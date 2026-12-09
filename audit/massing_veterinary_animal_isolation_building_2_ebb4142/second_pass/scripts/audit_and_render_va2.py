@@ -26,7 +26,7 @@ SCENE_NAME = f"Building_{ASSET_ID}"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
-OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r01")
+OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r02")
 
 THETA = -0.02208793
 COS_T, SIN_T = math.cos(THETA), math.sin(THETA)
@@ -386,9 +386,9 @@ def setup_render_env(samples=24, width=960, height=640):
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     scene.world = w
 
-    # Subtle matte campus context ground plane strictly below building apron (Z = -0.15)
+    # Subtle matte campus context ground plane strictly below building apron (Z = -0.15, wide horizon!)
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=90.0)
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=500.0)
     for v in bm.verts:
         v.co.z = -0.15
     me = bpy.data.meshes.new("Audit_Ground_Mesh")
@@ -444,8 +444,8 @@ def render_all_views(samples=24, width=960, height=640):
         ("ext_02_sw_hero", (-24.0, -32.0, 9.5), (0.0, -2.0, 2.6), 34.0, None),
         ("ext_03_nw_hero", (-24.0, 32.0, 10.5), (0.0, 2.0, 2.8), 34.0, None),
         ("ext_04_ne_hero", (24.0, 32.0, 10.5), (0.0, 2.0, 2.8), 34.0, None),
-        ("ext_05_east_elev", (34.0, 0.0, 3.2), (0.0, 0.0, 2.8), 42.0, None),
-        ("ext_06_west_elev", (-34.0, 0.0, 3.2), (0.0, 0.0, 2.8), 42.0, None),
+        ("ext_05_east_elev", (46.0, 0.0, 3.2), (0.0, 0.0, 2.8), 32.0, None),
+        ("ext_06_west_elev", (-46.0, 0.0, 3.2), (0.0, 0.0, 2.8), 32.0, None),
         ("ext_07_south_entry_close", (3.6, -27.2, 2.4), (-1.2, -18.5, 2.0), 32.0, None),
         ("ext_08_north_receiving_close", (4.5, 27.2, 2.5), (1.0, 18.5, 2.1), 32.0, None),
         ("ext_09_east_entry_plaque_close", (13.4, -14.4, 2.1), (6.45, -14.2, 1.85), 34.0, None),
@@ -471,8 +471,8 @@ def render_all_views(samples=24, width=960, height=640):
         ("int_06_iso103_swine_pens", (-1.75, 0.95, 1.60), (-5.1, 4.4, 0.95), 20.0),
         ("int_07_iso104_vet_lab", (1.80, -7.0, 1.60), (4.4, -11.2, 1.15), 20.0),
         ("int_08_iso105_ruminant_pens", (1.80, -5.5, 1.60), (5.0, -1.8, 1.00), 20.0),
-        ("int_09_iso106_autoclave_wash", (1.75, 5.7, 1.60), (5.0, 2.3, 1.25), 20.0),
-        ("int_10_north_receiving_storage", (1.85, 17.5, 1.60), (-3.8, 14.8, 1.15), 20.0),
+        ("int_09_iso106_autoclave_wash", (1.82, 4.30, 1.55), (4.85, 2.20, 1.22), 20.0),
+        ("int_10_north_receiving_storage", (1.92, 17.25, 1.58), (-2.60, 13.85, 1.05), 18.0),
         ("int_11_clinician_bas_office", (1.85, 7.2, 1.55), (4.8, 10.6, 1.15), 20.0),
         ("int_12_l2_hvac_interstitial", (0.0, -14.8, 4.55), (0.0, 4.0, 4.30), 20.0),
     ]

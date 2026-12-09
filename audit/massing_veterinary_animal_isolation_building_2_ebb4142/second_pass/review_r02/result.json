@@ -1,0 +1,238 @@
+{
+  "building_id": "massing_veterinary_animal_isolation_building_2_ebb4142",
+  "building_name": "Veterinary Animal Isolation Building 2 (VA2, 400 S. University St., R155)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
+  "asset_sha256": "a7f6478d4982575b31657a4ec3bdaa7f27a6723f9106b39bb80942b5dd9722aa",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T02:47:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.65,
+  "exterior_score": 10.0,
+  "interior_score": 8.65,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All EXT-R1-1 opening and framing issues fully resolved: East and West elevations (ext_05, ext_06) are completely uncropped showing all 38 m facades, corner bays, downspouts, planters, and East entry; all 3 exterior doors (ext_07, ext_08, ext_09) have crisp metal thresholds, kickplates, pull hardware, and clean vision-lite glazing; 0/27 blocked exterior glazing with Backfacing sky-reflective contrast."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "East entry wall sconce upgraded to a dark-bronze architectural wall-pack housing with inset white diffuser lens (ext_09); yellow safety bollards now have rounded dome caps (ext_08, ext_09); crisp left-to-right Purdue VA2 plaques and ABSL-2 signage (ext_07, ext_08, ext_09); recessed North/South canopies, dark-bronze HEPA louver banks, NW twin-fan rooftop chiller, 5 central exhaust stacks + 4 vents, and NE roof hatch with safety-yellow guardrail."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 942 12-vertex footprint (12.894 m E-W x 38.098 m N-S, -1.265 deg rotation) and exact manifest local bounds [-8.515, 9.314] x [-21.44, 21.422] x [-0.22, 6.902]; two-tone dark EPDM central roof membrane + pale-gray outer aprons, NW chiller, and stack layout match esri_world_imagery_va2_2026-10-26.jpg."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "All 4 concrete planter boxes upgraded from smooth rubber-ball clusters to crisp multi-frond dark-evergreen rosette shrubs in dark mulch (ext_07, ext_08); running-bond russet Purdue brick, Indiana limestone plinth/belt/coping, vertical corrugated pewter mechanical frieze, and expansion-jointed concrete walkway apron."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "Uncropped East/West elevations (ext_05, ext_06) and enlarged Audit_Ground horizon across ext_01..04; 0/0 SAT overlaps and clean material continuity across all 10 fresh post-save exterior renders."
+    }
+  },
+  "interior": {
+    "score": 8.65,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          "-0.55: A 6 cm Level 1 ceiling gap (u = 3.63..3.69) and 2 cm Level 2 concrete slab gap (u = 3.65..3.67) run the full length of the East wing (v = -18.7..+12.93), producing an unmistakable black slit across the ceiling of ISO 104 (int_07), ISO 105 (int_08), ISO 106 (int_09), and BAS Office (int_11), plus bright white light streaks leaking upward through the L2 deck in plan_02_l2_interstitial.png.",
+          "-0.25: Level 2 catwalk deck in int_12 remains a smooth mirror-glossy gray plank (unresolved INT-R1-4a) because VA2_Catwalk_BarGrating uses _mat_tile() vertical (X+Y, Z) coordinates that degenerate on a horizontal Z=const face, and the far North end of the catwalk terminates into a pitch-black louver void."
+        ],
+        "notes": "Major r01 structural fixes confirmed: raw brick gap in int_02 sealed, full floor-to-ceiling white subway tile in int_03 completed, raw brick door-jamb bleed in int_10 sealed, NE stairwell brightly lit in plan_01, and slotted stainless trench grates added in int_04/int_06/int_08. However, the continuous East-wing ceiling/L2-deck gap and smooth glossy catwalk must be fixed for 10/10."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.85,
+        "deductions": [
+          "-0.15: Thin vertical dark wall-joint seam lines remain visible on the left wall of int_10 and far-right corner of int_07, and wall waterer/mixing pipes in int_06 and int_08 terminate abruptly in mid-air on blank drywall without ceiling risers or wall escutcheons."
+        ],
+        "notes": "Mirrored CAUTION BIOHAZARD sign in ISO 101 (int_04 & int_01) is fixed and reads cleanly left-to-right across every suite; Autoclave framing (int_09) is unobstructed; Receiving Airlock (int_10) and BAS Office (int_11) now carry plausible biosecurity equipment and status displays."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.8,
+        "deductions": [
+          "-0.20: Bare smooth vertical blue cylinders still stand in for washdown hose reels in int_06, int_08, and int_10 (flanked by floating vertical copper/red pipes in int_06); floor weigh-scale readout in int_10 is a blank glowing white square without LCD digits; foreground rolling cart posts in int_09 terminate as open vertical rods without a push-handle crossbar, and twin plain white cylinders sit above the autoclave door."
+        ],
+        "notes": "Strong r02 upgrades across gowning lockers/hamper/shower (int_02), tiled shelter restroom w/ white-cross first-aid kit & sink P-trap (int_03), poultry isolator glove rings/sleeves (int_04), stocked BSC & curved ergonomic chairs (int_05, int_07, int_11), slatted swine pens & stainless feed hoppers (int_06), articulated Vet Lab base + upper cabinetry & exam table tray (int_07), ruminant hay racks (int_08), and autoclave control display + radial locking handwheel (int_09)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.8,
+        "deductions": [
+          "-0.20: VA2_Catwalk_BarGrating fails to render bar-grating or diamond-plate relief on the horizontal L2 catwalk (int_12), and the far-end L2 louver bay reads as a pitch-black void."
+        ],
+        "notes": "40/40 native invisible Cycles AREA lights (0 bad visible lights), 9/9 packed textures, clean inward-clear clerestory glazing across all rooms, illuminated open-web steel bar-joists and raised overhead process pipes in int_12."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R2-1",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Continuous 6 cm L1 ceiling slit & 2 cm L2 deck gap along East wing (int_07, int_08, int_09, int_11, plan_02) + L2 far-end black void (int_12)",
+        "details": "(a) In VA2_Slabs, the L1 ceiling slab splits at u=3.63..3.69 (6 cm gap) and the L2 concrete deck splits at u=3.65..3.67 (2 cm gap) along the entire East wing (v=-18.7..+12.93), creating an obvious dark ceiling slit in int_07, int_08, int_09, and int_11 and letting bright white L1 ceiling light bleed up onto the L2 floor in plan_02_l2_interstitial.png. Make both slabs single unbroken full-width slabs south of v=12.95 (splitting around the NE stair shaft ONLY for v=12.95..17.47) and tighten the wall-panel corner joints visible on the left wall of int_10 and right edge of int_07; (b) add a galvanized interior louver plenum backing/baffle and subtle end-bay fill lighting at the far North/South ends of Level 2 so int_12 does not terminate in a pitch-black rectangular hole."
+      },
+      {
+        "id": "INT-R2-2",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Unresolved INT-R1-4a: L2 catwalk deck still renders as a smooth mirror-glossy gray plank (int_12)",
+        "details": "VA2_Catwalk_BarGrating currently uses _mat_tile(), which maps (X+Y, Z) into ShaderNodeTexBrick; on the horizontal Z=const catwalk top face this degenerates into a uniform smooth glossy gray plank reflecting the yellow handrails in int_12. Replace with a true horizontal (X, Y) procedural galvanized bar-grating / diamond-plate material (crisp dark grating slots, metallic ~0.75, roughness ~0.48, bump strength >= 0.45) and/or physical transverse galvanized grating bars across the catwalk deck."
+      },
+      {
+        "id": "INT-R2-3",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Primitive blank blue-cylinder hose reels & floating pipes (int_06, int_08, int_10), blank scale LCD (int_10) & open cart poles (int_09)",
+        "details": "(a) Replace the smooth bare vertical blue cylinders representing washdown hose reels in int_06, int_08, and int_10 with wall-mounted stainless reel brackets, horizontal coiled blue hose rings, and a hanging spray nozzle, and connect the hot/cold mixing pipes in int_06 cleanly from a mixing valve up to the ceiling (or wall escutcheons) instead of starting/stopping in mid-air; (b) add wall escutcheon flanges or ceiling supply risers on pen waterer pipes in int_06 and int_08; (c) add a crisp packed digital LCD readout texture ('0.0 KG / TARE') on the floor weigh-scale head in int_10 (and optional biohazard symbol decal on the red step-on hamper in int_02); (d) cap/connect the foreground stainless cart's vertical corner rods in int_09 with a proper push-handle crossbar and detail the twin white cylinders above the autoclave door as bezeled steam indicator gauges."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_veterinary_animal_isolation_building_2_ebb4142/README.md",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_01_corridor_biosecurity.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_02_south_vestibule_gowning.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_03_shelter_restroom.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_04_iso101_poultry.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_05_iso102_rodent_ivc_bsc.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_06_iso103_swine_pens.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_07_iso104_vet_lab.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_08_iso105_ruminant_pens.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_09_iso106_autoclave_wash.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_10_north_receiving_storage.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_11_clinician_bas_office.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_12_l2_hvac_interstitial.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/plan_01_l1_occupied.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/plan_02_l2_interstitial.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+    "audit/veterinary_animal_isolation_building_2/sources/purdue_va2_fid942.geojson",
+    "audit/veterinary_animal_isolation_building_2/sources/purdue_va2_emergency_plan_2026-10-26.html",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/massing_veterinary_animal_isolation_building_2_ebb4142/README.md"
+  ],
+  "reviewed_views": [
+    "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_01_se_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_02_sw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_03_nw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_04_ne_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_05_east_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_06_west_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_07_south_entry_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_08_north_receiving_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_09_east_entry_plaque_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/ext_10_roof_ortho.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_01_corridor_biosecurity.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_02_south_vestibule_gowning.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_03_shelter_restroom.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_04_iso101_poultry.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_05_iso102_rodent_ivc_bsc.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_06_iso103_swine_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_07_iso104_vet_lab.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_08_iso105_ruminant_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_09_iso106_autoclave_wash.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_10_north_receiving_storage.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_11_clinician_bas_office.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/int_12_l2_hvac_interstitial.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/plan_01_l1_occupied.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r02/renders/plan_02_l2_interstitial.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R2-1",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Continuous 6 cm L1 ceiling slit & 2 cm L2 deck gap along East wing (int_07, int_08, int_09, int_11, plan_02) + L2 far-end black void (int_12)",
+      "details": "(a) In VA2_Slabs, the L1 ceiling slab splits at u=3.63..3.69 (6 cm gap) and the L2 concrete deck splits at u=3.65..3.67 (2 cm gap) along the entire East wing (v=-18.7..+12.93), creating an obvious dark ceiling slit in int_07, int_08, int_09, and int_11 and letting bright white L1 ceiling light bleed up onto the L2 floor in plan_02_l2_interstitial.png. Make both slabs single unbroken full-width slabs south of v=12.95 (splitting around the NE stair shaft ONLY for v=12.95..17.47) and tighten the wall-panel corner joints visible on the left wall of int_10 and right edge of int_07; (b) add a galvanized interior louver plenum backing/baffle and subtle end-bay fill lighting at the far North/South ends of Level 2 so int_12 does not terminate in a pitch-black rectangular hole."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Unresolved INT-R1-4a: L2 catwalk deck still renders as a smooth mirror-glossy gray plank (int_12)",
+      "details": "VA2_Catwalk_BarGrating currently uses _mat_tile(), which maps (X+Y, Z) into ShaderNodeTexBrick; on the horizontal Z=const catwalk top face this degenerates into a uniform smooth glossy gray plank reflecting the yellow handrails in int_12. Replace with a true horizontal (X, Y) procedural galvanized bar-grating / diamond-plate material (crisp dark grating slots, metallic ~0.75, roughness ~0.48, bump strength >= 0.45) and/or physical transverse galvanized grating bars across the catwalk deck."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Primitive blank blue-cylinder hose reels & floating pipes (int_06, int_08, int_10), blank scale LCD (int_10) & open cart poles (int_09)",
+      "details": "(a) Replace the smooth bare vertical blue cylinders representing washdown hose reels in int_06, int_08, and int_10 with wall-mounted stainless reel brackets, horizontal coiled blue hose rings, and a hanging spray nozzle, and connect the hot/cold mixing pipes in int_06 cleanly from a mixing valve up to the ceiling (or wall escutcheons) instead of starting/stopping in mid-air; (b) add wall escutcheon flanges or ceiling supply risers on pen waterer pipes in int_06 and int_08; (c) add a crisp packed digital LCD readout texture ('0.0 KG / TARE') on the floor weigh-scale head in int_10 (and optional biohazard symbol decal on the red step-on hamper in int_02); (d) cap/connect the foreground stainless cart's vertical corner rods in int_09 with a proper push-handle crossbar and detail the twin white cylinders above the autoclave door as bezeled steam indicator gauges."
+    }
+  ],
+  "uncertainties": [
+    "No public street-level photos exist for VA2 (interior campus veterinary precinct); exterior proportions, recessed N/S alcoves, two-tone EPDM roof, NW chiller, and exhaust stacks are verified from high-resolution Esri aerial imagery (2026-10-26) and Purdue GIS FID 942, while the 2-floor occupied + HVAC interstitial program is verified from the official Purdue OEP Building Emergency Plan."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend independently verified as a7f6478d4982575b31657a4ec3bdaa7f27a6723f9106b39bb80942b5dd9722aa (959,350 bytes, real .blend), matching r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against esri_world_imagery_va2_2026-10-26.jpg, Purdue GIS FID 942 GeoJSON, and Purdue OEP Building Emergency Plan."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior passes 10.0/10.0 with all EXT-R1-1 items resolved, but 3 material interior discrepancies remain in r02 (INT-R2-1 East-wing 6 cm ceiling & 2 cm L2 slab gap + L2 far-end void; INT-R2-2 smooth glossy L2 catwalk deck; INT-R2-3 blank blue-cylinder hose reels, floating stub pipes, blank scale LCD, and open cart poles)."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA a7f6478d4982575b31657a4ec3bdaa7f27a6723f9106b39bb80942b5dd9722aa confirms 58 objects (17 meshes, 40 lights, 1 root), 0 strays, 0 cameras, 0 fonts, 0 bad visible lights; r02/fresh_open_check.json reports 0/0 SAT overlaps and 0/27 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +30.2s to +255.0s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_veterinary_animal_isolation_building_2_ebb4142, Collection Asset_massing_veterinary_animal_isolation_building_2_ebb4142, AssetRoot, 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 9/9 packed images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms exact manifest local bounds [-8.515, 9.314] x [-21.44, 21.422] x [-0.22, 6.902] anchored at (-201.170017, -948.451900) matching Purdue GIS FID 942."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

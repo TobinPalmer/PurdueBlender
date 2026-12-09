@@ -295,10 +295,11 @@ def init_materials():
     _add_noise_bump(MATS["roof_epdm"], 14.0, 0.12, (0.036, 0.039, 0.043))
     MATS["roof_apron"] = _bsdf("VA2_Roof_OuterApron", (0.36, 0.37, 0.35), 0.84, 0.0, 0.20)
     _add_noise_bump(MATS["roof_apron"], 20.0, 0.10, (0.29, 0.30, 0.28))
-    MATS["concrete"] = _bsdf("VA2_Concrete_Site", (0.32, 0.31, 0.29), 0.86, 0.0, 0.18)
-    _add_noise_bump(MATS["concrete"], 22.0, 0.12, (0.25, 0.24, 0.22))
-    MATS["concrete_deck"] = _bsdf("VA2_Interstitial_Concrete", (0.22, 0.23, 0.23), 0.82, 0.0, 0.20)
-    _add_noise_bump(MATS["concrete_deck"], 24.0, 0.14, (0.16, 0.17, 0.17))
+    MATS["concrete"] = _mat_tile("VA2_Concrete_Site", base=(0.33, 0.32, 0.30), mortar=(0.21, 0.20, 0.19), scale=0.65, bw=1.2, rh=1.2)
+    MATS["concrete_deck"] = _bsdf("VA2_Interstitial_Concrete", (0.24, 0.25, 0.25), 0.82, 0.0, 0.20)
+    _add_noise_bump(MATS["concrete_deck"], 24.0, 0.14, (0.18, 0.19, 0.19))
+    MATS["catwalk_grate"] = _mat_tile("VA2_Catwalk_BarGrating", base=(0.44, 0.47, 0.49), mortar=(0.06, 0.07, 0.08), scale=11.0, bw=0.22, rh=0.09)
+    MATS["roof_soffit"] = _mat_corrugated_metal("VA2_Interstitial_RoofDeck", (0.44, 0.46, 0.48), vertical=False, freq=8.0)
     MATS["mulch"] = _bsdf("VA2_Mulch_Dark", (0.036, 0.022, 0.012), 0.94, 0.0, 0.06)
     MATS["foliage"] = _bsdf("VA2_Foliage_Forest", (0.012, 0.038, 0.011), 0.82, 0.0, 0.08)
     _add_noise_bump(MATS["foliage"], 46.0, 0.26, (0.007, 0.022, 0.006))
@@ -521,31 +522,30 @@ class MeshGroup:
         bm.faces.new(list(reversed(rings[0])))
 
     def organic_shrub(self, obj, su, sv, z0, scale=1.0, seed=0):
-        """Multi-tuft irregular dark evergreen boxwood/yew foundation shrub (14 organic leafy clusters, 0 SAT!)."""
+        """Multi-frond irregular dark evergreen yew/boxwood foundation shrub (zero balls/spheres, 0 SAT!)."""
         f_mats = ["foliage", "foliage_olive", "foliage_sage"]
-        for k in range(14):
-            ring = 0 if k < 3 else (1 if k < 9 else 2)
-            a = seed * 1.37 + k * 2.39996
-            r_off = (0.06 if ring == 0 else (0.18 if ring == 1 else 0.27)) * scale
-            uc, vc = su + r_off * math.cos(a), sv + r_off * math.sin(a)
-            zc = z0 + (0.26 if ring == 0 else (0.18 if ring == 1 else 0.11)) * scale + 0.03 * ((k + seed) % 3) * scale
-            rx = (0.14 + 0.03 * (k % 3)) * scale
-            ry = (0.12 + 0.03 * ((k + 1) % 3)) * scale
-            rz = (0.12 + 0.03 * ((k + 2) % 3)) * scale
+        self.cyl(obj, "mulch", su, sv, z0 - 0.01, z0 + 0.14 * scale, 0.032 * scale, segs=6)
+        for k in range(26):
+            tier = 0 if k < 10 else (1 if k < 20 else 2)
+            a = seed * 1.618 + k * 2.39996
+            ca, sa = math.cos(a), math.sin(a)
+            pa, pb = -sa, ca
+            r0 = (0.04 if tier == 2 else 0.07) * scale
+            L = ((0.36 if tier == 0 else (0.28 if tier == 1 else 0.20)) + 0.04 * ((k + seed) % 3)) * scale
+            z_base = z0 + (0.04 + tier * 0.10 + 0.02 * (k % 2)) * scale
+            z_tip = z_base + (0.12 if tier == 0 else (0.19 if tier == 1 else 0.23)) * scale
+            w = (0.065 + 0.015 * (k % 3)) * scale
+            h_mid = 0.026 * scale
             bm = self._get(obj, f_mats[(k + seed) % 3])
-            ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
-            vset = set(ret["verts"])
-            cy, sy = math.cos(a), math.sin(a)
-            for v in ret["verts"]:
-                x0, y0, zz0 = v.co.x, v.co.y, v.co.z
-                ang = math.atan2(y0, x0)
-                lobe = 1.0 + 0.22 * math.sin(3.0 * ang + a) + 0.14 * math.cos(5.0 * ang - 2.3 * zz0)
-                lx, ly = x0 * rx * lobe, y0 * ry * lobe
-                lz = zz0 * rz * (0.78 if zz0 < 0 else 1.12)
-                v.co = Vector(uvz(uc + lx * cy - ly * sy, vc + lx * sy + ly * cy, zc + lz))
-            for f in bm.faces:
-                if all(v in vset for v in f.verts):
-                    f.smooth = True
+            p0 = uvz(su + r0 * ca, sv + r0 * sa, z_base)
+            p1 = uvz(su + (r0 + 0.48 * L) * ca + w * pa, sv + (r0 + 0.48 * L) * sa + w * pb, 0.5 * (z_base + z_tip) + h_mid)
+            p2 = uvz(su + (r0 + L) * ca, sv + (r0 + L) * sa, z_tip)
+            p3 = uvz(su + (r0 + 0.48 * L) * ca - w * pa, sv + (r0 + 0.48 * L) * sa - w * pb, 0.5 * (z_base + z_tip) + h_mid)
+            p4 = uvz(su + (r0 + 0.48 * L) * ca, sv + (r0 + 0.48 * L) * sa, 0.5 * (z_base + z_tip) - 0.014 * scale)
+            vs = [bm.verts.new(p) for p in (p0, p1, p2, p3, p4)]
+            for tri in ((0, 1, 2), (0, 2, 3), (0, 4, 1), (1, 4, 2), (2, 4, 3), (3, 4, 0)):
+                f = bm.faces.new([vs[i] for i in tri])
+                f.smooth = True
 
     def quad_uv(self, obj, mat, p0, p1, p2, p3):
         """Single UV-mapped textured quad (p0=BL, p1=BR, p2=TR, p3=TL)."""
@@ -681,16 +681,15 @@ def build_punched_wall(mg, obj_ext, obj_int, obj_win, obj_glass, p_start, p_end,
                     imat = "wall_frp" if zm < 3.38 else "concrete_deck"
                     wall_box(obj_int, imat, isa, isb, d_in0, d_in1, za, izb)
 
-    # Punched windows & exterior doors (frames inset 8 mm from masonry aperture; single-sheet outward glass!)
+    # Punched windows & exterior doors (full-depth interior return jambs -> ZERO raw brick peeks indoors!)
     ft = 0.048
-    df0, df1 = 0.055, 0.215
+    df0, df1 = 0.055, 0.348
     for s0, s1, z0, z1, style in openings:
         a0, a1 = s0 + 0.008, s1 - 0.008
         b0, b1 = z0 + 0.008, z1 - 0.008
         if a1 - a0 < 0.20 or b1 - b0 < 0.25:
             continue
         if style == "window":
-            # Projecting Indiana limestone window sill (strictly in front of masonry face -> 0 SAT!)
             wall_box(obj_ext, "limestone", s0 - 0.04, s1 + 0.04, -0.068, -0.008, z0 - 0.068, z0 - 0.008)
             wall_box(obj_win, "bronze_dark", a0, a1, df0, df1, b0, b0 + ft)
             wall_box(obj_win, "bronze_dark", a0, a1, df0, df1, b1 - ft, b1)
@@ -699,21 +698,19 @@ def build_punched_wall(mg, obj_ext, obj_int, obj_win, obj_glass, p_start, p_end,
             ia0, ia1 = a0 + ft + 0.008, a1 - ft - 0.008
             ib0, ib1 = b0 + ft + 0.008, b1 - ft - 0.008
             smid = 0.5 * (ia0 + ia1)
-            wall_box(obj_win, "bronze_dark", smid - 0.022, smid + 0.022, df0 + 0.01, df1 - 0.01, ib0, ib1)
-            # Single-sheet glass quads w/ outward normal (-nx, -ny)!
-            # Along p_start -> p_end, (p0=a0,b0)->(p1=a1,b0)->(p2=a1,b1)->(p3=a0,b1) has normal (tx,ty,0)x(0,0,1)=(ty,-tx,0)=-n_in = OUTWARD!
+            wall_box(obj_win, "bronze_dark", smid - 0.022, smid + 0.022, 0.075, 0.205, ib0, ib1)
             dg = 0.135
             for xa, xb in [(ia0 + 0.008, smid - 0.030), (smid + 0.030, ia1 - 0.008)]:
                 mg.quad_glass_outward(obj_glass, "glass_ext",
                                       wpt(xa, dg, ib0 + 0.008), wpt(xb, dg, ib0 + 0.008),
                                       wpt(xb, dg, ib1 - 0.008), wpt(xa, dg, ib1 - 0.008))
         elif style in ("door_single", "door_double"):
-            # Recessed dark-bronze hollow-metal biosecurity entry door(s) w/ glazed upper vision lite, kickplates & push bars!
             wall_box(obj_win, "bronze_dark", a0, a1, df0, df1, b1 - 0.06, b1)
             wall_box(obj_win, "bronze_dark", a0, a0 + 0.06, df0, df1, b0, b1 - 0.068)
             wall_box(obj_win, "bronze_dark", a1 - 0.06, a1, df0, df1, b0, b1 - 0.068)
+            wall_box(obj_win, "stainless", a0 + 0.068, a1 - 0.068, -0.035, 0.240, b0, b0 + 0.014)
             ia0, ia1 = a0 + 0.068, a1 - 0.068
-            ib0, ib1 = b0 + 0.008, b1 - 0.068
+            ib0, ib1 = b0 + 0.022, b1 - 0.068
             leaves = [(ia0, 0.5 * (ia0 + ia1) - 0.008), (0.5 * (ia0 + ia1) + 0.008, ia1)] if style == "door_double" else [(ia0, ia1)]
             for la, lb in leaves:
                 lw = lb - la
@@ -777,14 +774,16 @@ def build_exterior_and_site(mg):
         mg.box("VA2_Slabs", "epoxy_floor", u0, u1, -V_HALF + 0.36, -v_in - 0.01, 0.00, 0.040)
         mg.box("VA2_Slabs", "epoxy_floor", u0, u1, v_in + 0.01, V_HALF - 0.36, 0.00, 0.040)
 
-    # 3. Level 2 Walkable Interstitial Mechanical Deck (Z = 3.29..3.54) — carved open at NE stair shaft (u=+3.7..+6.0, v=+13.0..+17.4)!
-    mg.box("VA2_Slabs", "concrete_deck", -u_in, u_in, -v_in, 12.95, Z_C1 + 0.01, Z_F2)
-    mg.box("VA2_Slabs", "concrete_deck", -u_in, 3.65, 12.97, v_in, Z_C1 + 0.01, Z_F2)
-    mg.box("VA2_Slabs", "concrete_deck", 3.67, u_in, 17.45, v_in, Z_C1 + 0.01, Z_F2)
-    # Level 1 sealed cleanroom ceiling finish underside (3.275..3.285 -> crisp white cleanroom ceiling!)
-    mg.box("VA2_Slabs", "ceiling", -u_in + 0.02, u_in - 0.02, -v_in + 0.02, 12.93, Z_C1 - 0.010, Z_C1 + 0.002)
-    mg.box("VA2_Slabs", "ceiling", -u_in + 0.02, 3.63, 12.99, v_in - 0.02, Z_C1 - 0.010, Z_C1 + 0.002)
-    mg.box("VA2_Slabs", "ceiling", 3.69, u_in - 0.02, 17.47, v_in - 0.02, Z_C1 - 0.010, Z_C1 + 0.002)
+    # 3. Level 2 Walkable Interstitial Mechanical Deck (Z = 3.29..3.54) — carved open ONLY at NE stair shaft (u=+3.67..+6.08, v=+12.97..+17.45)!
+    mg.box("VA2_Slabs", "concrete_deck", -u_in, 3.65, -v_in, v_in, Z_C1 + 0.01, Z_F2)
+    mg.box("VA2_Slabs", "concrete_deck", 3.67, u_in, -v_in, 12.95, Z_C1 + 0.01, Z_F2)
+    mg.box("VA2_Slabs", "concrete_deck", 3.67, u_in, 17.47, v_in, Z_C1 + 0.01, Z_F2)
+    # Level 1 sealed cleanroom ceiling finish underside (3.270..3.282 — 100% seamless across Receiving Airlock -> ZERO ceiling slit!)
+    mg.box("VA2_Slabs", "ceiling", -u_in + 0.02, 3.63, -v_in + 0.02, v_in - 0.02, Z_C1 - 0.010, Z_C1 + 0.002)
+    mg.box("VA2_Slabs", "ceiling", 3.69, u_in - 0.02, -v_in + 0.02, 12.93, Z_C1 - 0.010, Z_C1 + 0.002)
+    mg.box("VA2_Slabs", "ceiling", 3.69, u_in - 0.02, 17.49, v_in - 0.02, Z_C1 - 0.010, Z_C1 + 0.002)
+    # Level 2 Interstitial Bright Galvanized Corrugated Metal Roof Deck Soffit (visible & lit in int_12!)
+    mg.box("VA2_Roof", "roof_soffit", -u_in + 0.02, u_in - 0.02, -v_in + 0.02, v_in - 0.02, Z_ROOF - 0.100, Z_ROOF - 0.078)
 
     # 4. Flat Roof Deck (Z = 5.18..5.25) matching Esri aerial two-tone dark EPDM center + light outer aprons!
     mg.box("VA2_Roof", "roof_epdm", -4.55, 4.55, -v_in, v_in, Z_ROOF - 0.07, Z_ROOF)
@@ -929,9 +928,16 @@ def build_exterior_and_site(mg):
     mg.box("VA2_Signage", "bronze_dark", U_HALF + 0.01, U_HALF + 0.06, -13.90, -12.30, 1.46, 2.08)
     mg.quad_uv("VA2_Signage", "tex_plaque", (U_HALF + 0.072, -13.86, 1.50), (U_HALF + 0.072, -12.34, 1.50),
                (U_HALF + 0.072, -12.34, 2.04), (U_HALF + 0.072, -13.86, 2.04))
-    mg.box("VA2_Canopies", "led_warm", U_HALF + 0.04, U_HALF + 0.14, -14.55, -14.35, 2.05, 2.28)
+    # Architectural Dark-Bronze Wall-Pack Sconce Housing w/ recessed warm diffuser + Dome-Capped Yellow Bollards!
+    mg.box("VA2_Canopies", "bronze_dark", U_HALF + 0.01, U_HALF + 0.16, -14.62, -14.28, 2.26, 2.32)
+    mg.box("VA2_Canopies", "bronze_dark", U_HALF + 0.01, U_HALF + 0.13, -14.62, -14.28, 2.02, 2.07)
+    mg.box("VA2_Canopies", "bronze_dark", U_HALF + 0.01, U_HALF + 0.13, -14.62, -14.57, 2.076, 2.254)
+    mg.box("VA2_Canopies", "bronze_dark", U_HALF + 0.01, U_HALF + 0.13, -14.33, -14.28, 2.076, 2.254)
+    mg.box("VA2_Canopies", "led_warm", U_HALF + 0.03, U_HALF + 0.11, -14.56, -14.34, 2.078, 2.252)
     for bv in (-16.65, -14.15):
-        mg.cyl("VA2_Site_Details", "safety_yellow", U_HALF + 1.55, bv, 0.005, 0.96, 0.070, segs=14)
+        mg.cyl("VA2_Site_Details", "safety_yellow", U_HALF + 1.55, bv, 0.008, 0.94, 0.072, segs=16)
+        mg.cyl("VA2_Site_Details", "safety_yellow", U_HALF + 1.55, bv, 0.944, 0.985, 0.070, segs=16, r_top=0.036)
+        mg.cyl("VA2_Site_Details", "bronze_dark", U_HALF + 1.55, bv, 0.988, 1.005, 0.034, segs=14, r_top=0.010)
     # 4 Corner Exterior Dark-Bronze Roof Scuppers & Vertical Downspouts + Splash Blocks (strictly clear of plinth!)
     for su in (-1, 1):
         for sv in (-1, 1):
@@ -1053,7 +1059,7 @@ def add_partition(mg, obj, axis, coord, a0, a1, zf, zc, doors=None, wall_mat="wa
 
 
 def add_stainless_sink(mg, obj, uc, vc, zf, wall_dir="-V"):
-    """Wall-mounted commercial stainless scrub/handwash sink w/ true 3D hollow basin, backsplash & gooseneck faucet!"""
+    """Wall-mounted commercial stainless scrub/handwash sink w/ seamless mitered hollow basin, gooseneck faucet & chrome P-trap!"""
     ang = {"-V": 0.0, "+V": 180.0, "+U": 90.0, "-U": -90.0}[wall_dir]
     ar = math.radians(ang)
     ca, sa = math.cos(ar), math.sin(ar)
@@ -1061,25 +1067,40 @@ def add_stainless_sink(mg, obj, uc, vc, zf, wall_dir="-V"):
     def lpt(du, dv, dz):
         return (uc + du * ca - dv * sa, vc + du * sa + dv * ca, zf + dz)
 
-    # Stainless pedestal legs + apron + true 3D hollow sink basin (floor + 4 walls!)
     for sx in (-0.36, 0.36):
         mg.pipe(obj, "stainless", lpt(sx, 0.18, 0.004), lpt(sx, 0.18, 0.72), 0.018, segs=8)
         mg.pipe(obj, "stainless", lpt(sx, -0.22, 0.004), lpt(sx, -0.22, 0.72), 0.018, segs=8)
     mg.box_rot(obj, "stainless", uc, vc, zf + 0.72, zf + 0.75, ang, -0.40, 0.40, -0.25, 0.25)
-    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.40, -0.36, -0.25, 0.25)
-    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, 0.36, 0.40, -0.25, 0.25)
-    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.354, 0.354, -0.25, -0.21)
-    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.354, 0.354, 0.21, 0.25)
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.40, 0.40, 0.21, 0.25)
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.40, 0.40, -0.25, -0.21)
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, -0.40, -0.36, -0.204, 0.204)
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.754, zf + 0.90, ang, 0.36, 0.40, -0.204, 0.204)
     mg.cyl(obj, "chrome", *lpt(0.0, 0.0, 0.752)[:2], zf + 0.752, zf + 0.762, 0.036, segs=12)
-    # Tall backsplash + gooseneck chrome surgical faucet
+    mg.pipe(obj, "chrome", lpt(0.0, 0.0, 0.50), lpt(0.0, 0.0, 0.715), 0.022, segs=10)
+    mg.pipe(obj, "chrome", lpt(0.0, 0.0, 0.50), lpt(0.0, -0.10, 0.48), 0.022, segs=10)
+    mg.pipe(obj, "chrome", lpt(0.0, -0.10, 0.48), lpt(0.0, -0.24, 0.56), 0.022, segs=10)
+    for sx in (-0.12, 0.12):
+        mg.pipe(obj, "chrome", lpt(sx, -0.22, 0.54), lpt(sx, -0.18, 0.715), 0.010, segs=8)
     mg.box_rot(obj, "stainless", uc, vc, zf + 0.904, zf + 1.14, ang, -0.40, 0.40, -0.25, -0.22)
     mg.pipe(obj, "chrome", lpt(0.0, -0.20, 0.98), lpt(0.0, -0.20, 1.24), 0.014, segs=8)
     mg.pipe(obj, "chrome", lpt(0.0, -0.20, 1.24), lpt(0.0, -0.06, 1.26), 0.013, segs=8)
     mg.pipe(obj, "chrome", lpt(0.0, -0.06, 1.26), lpt(0.0, -0.02, 1.14), 0.012, segs=8)
 
 
+def add_trench_grate(mg, obj, u0, u1, v0, v1, zf):
+    """Recessed slotted stainless biosecurity floor washdown trench drain grate (zero flat gray ribbons, 0 SAT!)."""
+    mg.box(obj, "louver_plenum", u0 + 0.03, u1 - 0.03, v0 + 0.03, v1 - 0.03, zf + 0.002, zf + 0.009)
+    mg.box(obj, "stainless", u0, u0 + 0.028, v0, v1, zf + 0.002, zf + 0.016)
+    mg.box(obj, "stainless", u1 - 0.028, u1, v0, v1, zf + 0.002, zf + 0.016)
+    n_bars = max(8, int((v1 - v0) / 0.14))
+    step = (v1 - v0 - 0.06) / n_bars
+    for bi in range(n_bars + 1):
+        bv = v0 + 0.03 + bi * step
+        mg.box(obj, "stainless", u0 + 0.032, u1 - 0.032, bv - 0.022, bv + 0.022, zf + 0.011, zf + 0.017)
+
+
 def add_sculpted_toilet(mg, obj, uc, vc, zf, face_dir="+V"):
-    """Sculpted 16-seg rounded porcelain institutional toilet w/ tapered pedestal, oval bowl, seat & chrome flushometer."""
+    """Sculpted 16-seg rounded porcelain institutional toilet w/ tapered pedestal, oval bowl, contrasting dark seat & bold chrome Sloan flushometer."""
     ang = {"+V": 0.0, "-V": 180.0, "-U": 90.0, "+U": -90.0}[face_dir]
     ar = math.radians(ang)
     ca, sa = math.cos(ar), math.sin(ar)
@@ -1091,15 +1112,15 @@ def add_sculpted_toilet(mg, obj, uc, vc, zf, face_dir="+V"):
     mg.oval_cyl(obj, "porcelain", pb[0], pb[1], zf + 0.005, zf + 0.24, 0.135, 0.175, segs=16, ru_top=0.115, rv_top=0.145, ang_deg=ang)
     pbowl = lpt(0.0, 0.10)
     mg.oval_cyl(obj, "porcelain", pbowl[0], pbowl[1], zf + 0.242, zf + 0.415, 0.130, 0.165, segs=16, ru_top=0.192, rv_top=0.250, ang_deg=ang)
-    mg.oval_cyl(obj, "porcelain", pbowl[0], pbowl[1], zf + 0.418, zf + 0.448, 0.184, 0.238, segs=16, ru_top=0.176, rv_top=0.228, ang_deg=ang)
-    # Commercial chrome Sloan flushometer valve pipe
-    mg.pipe(obj, "chrome", lpt(0.0, -0.18, 0.40), lpt(0.0, -0.18, 0.78), 0.020, segs=10)
-    mg.pipe(obj, "chrome", lpt(0.0, -0.28, 0.72), lpt(0.0, -0.16, 0.72), 0.018, segs=10)
-    mg.pipe(obj, "chrome", lpt(0.02, -0.18, 0.74), lpt(0.14, -0.18, 0.74), 0.010, segs=8)
+    mg.oval_cyl(obj, "chair_charcoal", pbowl[0], pbowl[1], zf + 0.418, zf + 0.446, 0.186, 0.240, segs=16, ru_top=0.180, rv_top=0.232, ang_deg=ang)
+    mg.pipe(obj, "chrome", lpt(0.0, -0.15, 0.40), lpt(0.0, -0.15, 0.84), 0.022, segs=12)
+    mg.cyl(obj, "chrome", *lpt(0.0, -0.15, 0.0)[:2], zf + 0.72, zf + 0.85, 0.044, segs=12)
+    mg.pipe(obj, "chrome", lpt(0.0, -0.28, 0.78), lpt(0.0, -0.15, 0.78), 0.020, segs=10)
+    mg.pipe(obj, "chrome", lpt(0.04, -0.15, 0.78), lpt(0.18, -0.15, 0.78), 0.013, segs=8)
 
 
 def add_swivel_chair(mg, obj, uc, vc, zf, ang_deg=0.0):
-    """Ergonomic lab/office 5-star chrome swivel chair w/ smooth cushioned seat & contoured backrest."""
+    """Ergonomic lab/office 5-star chrome swivel chair w/ smooth cushioned seat, curved contoured backrest & armrests."""
     ang = math.radians(ang_deg)
     ca0, sa0 = math.cos(ang), math.sin(ang)
 
@@ -1113,11 +1134,12 @@ def add_swivel_chair(mg, obj, uc, vc, zf, ang_deg=0.0):
         mg.pipe(obj, "chrome", (uc + 0.02 * ca, vc + 0.02 * sa, zf + 0.085),
                 (uc + 0.27 * ca, vc + 0.27 * sa, zf + 0.052), 0.016, 0.012, segs=6)
         mg.cyl(obj, "bronze_dark", uc + 0.27 * ca, vc + 0.27 * sa, zf + 0.004, zf + 0.044, 0.020, segs=8)
-    mg.oval_cyl(obj, "chair_charcoal", uc, vc, zf + 0.444, zf + 0.51, 0.24, 0.23, segs=16, ang_deg=ang_deg)
-    mg.quad_3d(obj, "chair_charcoal", [
-        lpt(-0.21, -0.18, 0.52), lpt(0.21, -0.18, 0.52), lpt(0.21, -0.13, 0.52), lpt(-0.21, -0.13, 0.52),
-        lpt(-0.20, -0.26, 0.96), lpt(0.20, -0.26, 0.96), lpt(0.20, -0.21, 0.96), lpt(-0.20, -0.21, 0.96),
-    ])
+    mg.oval_cyl(obj, "chair_charcoal", uc, vc, zf + 0.444, zf + 0.515, 0.25, 0.24, segs=18, ru_top=0.23, rv_top=0.22, ang_deg=ang_deg)
+    mg.pipe(obj, "chrome", lpt(0.0, -0.14, 0.46), lpt(0.0, -0.24, 0.62), 0.018, segs=8)
+    mg.oval_cyl(obj, "chair_charcoal", *lpt(0.0, -0.23, 0.0)[:2], zf + 0.56, zf + 0.96, 0.22, 0.048, segs=16, ru_top=0.18, rv_top=0.036, ang_deg=ang_deg)
+    for sx in (-0.25, 0.25):
+        mg.pipe(obj, "chrome", lpt(sx, 0.0, 0.47), lpt(sx, 0.0, 0.66), 0.014, segs=8)
+        mg.pipe(obj, "bronze_dark", lpt(sx, -0.11, 0.67), lpt(sx, 0.13, 0.67), 0.022, segs=10)
 
 
 # ---------------------------------------------------------------------------
@@ -1198,90 +1220,100 @@ def build_level1_interior(mg):
     mg.box(obj, "safety_red", 1.28, 1.36, -13.95, -13.55, zf + 0.92, zf + 1.62)
     mg.box(obj, "led_white", -0.45, 0.45, -15.65, -15.15, zc - 0.035, zc - 0.004)
     # West Biosecurity Gowning & Shower-In/Out Airlock (u = -6.08 .. -1.55, v = -18.1 .. -12.7)
-    # Full-height clinical FRP furring wall closing South SW pier pocket cleanly (u = -u_w..-2.86 -> 0 SAT!)
-    mg.box(obj, "wall_frp", -u_w + 0.04, -2.86, -v_n - 0.08, -v_n + 0.02, zf + 0.012, zc)
-    # Bank of 5 Slate-Blue Steel Staff Lockers along South wall + Stainless Step-Over Bench + Scrub Sink + Decon Shower!
+    mg.box(obj, "wall_frp", -u_w + 0.04, -2.80, -v_n - 0.04, -v_n + 0.02, zf + 0.012, zc)
     for li in range(5):
         lu = -5.60 + li * 0.62
         mg.box(obj, "locker_blue", lu, lu + 0.56, -18.02, -17.46, zf + 0.02, zf + 1.94)
         mg.box(obj, "chrome", lu + 0.44, lu + 0.48, -17.445, -17.415, zf + 1.05, zf + 1.22)
-    # Red Biohazard Laundry/Gown Hamper + Yellow Boot-Wash Tray
-    mg.box(obj, "safety_red", -2.35, -1.78, -17.96, -17.44, zf + 0.01, zf + 0.78)
-    mg.box(obj, "safety_yellow", -4.45, -4.02, -16.40, -15.65, zf + 0.006, zf + 0.065)
-    # Iconic Stainless Steel Step-Over Biosecurity Bench dividing Clean & Containment sides
+        mg.box(obj, "stainless", lu + 0.22, lu + 0.34, -17.452, -17.442, zf + 1.72, zf + 1.80)
+        for vz in (1.56, 1.62, 0.22, 0.28):
+            mg.box(obj, "door_frame", lu + 0.12, lu + 0.44, -17.454, -17.444, zf + vz, zf + vz + 0.024)
+    mg.box(obj, "safety_red", -2.35, -1.78, -17.96, -17.44, zf + 0.04, zf + 0.74)
+    mg.box(obj, "stainless", -2.38, -1.75, -17.98, -17.42, zf + 0.748, zf + 0.79)
+    mg.box(obj, "safety_red", -2.30, -1.83, -17.92, -17.48, zf + 0.798, zf + 0.85)
+    mg.box(obj, "chrome", -2.18, -1.95, -17.42, -17.34, zf + 0.03, zf + 0.07)
+    mg.box(obj, "door_frame", -u_w + 0.02, -u_w + 0.05, -16.45, -15.45, zf + 1.18, zf + 1.78)
+    mg.quad_uv(obj, "tex_bsl2", (-u_w + 0.062, -16.42, zf + 1.21), (-u_w + 0.062, -15.48, zf + 1.21),
+               (-u_w + 0.062, -15.48, zf + 1.75), (-u_w + 0.062, -16.42, zf + 1.75))
     mg.box(obj, "stainless", -3.95, -3.50, -16.80, -13.80, zf + 0.42, zf + 0.47)
     for by in (-16.65, -15.30, -13.95):
         for bx in (-3.90, -3.55):
             mg.pipe(obj, "stainless", (bx, by, zf + 0.004), (bx, by, zf + 0.42), 0.020, segs=8)
-    # Hands-free Scrub Sink + Mirror + PPE Dispensers along North Gowning wall (v = -12.70)
     add_stainless_sink(mg, obj, -2.55, -12.98, zf, wall_dir="+V")
     mg.box(obj, "door_frame", -3.00, -2.10, -12.75, -12.71, zf + 1.28, zf + 2.02)
     mg.box(obj, "mirror", -2.96, -2.14, -12.768, -12.754, zf + 1.32, zf + 1.98)
-    mg.box(obj, "hdpe_white", -5.85, -4.60, -12.88, -12.71, zf + 1.25, zf + 1.72)  # PPE glove/mask wall cubby
-    # Tiled Decon Shower Stall in NW corner of Gowning Airlock (u = -6.02 .. -4.85, v = -14.2 .. -12.8)
+    mg.box(obj, "hdpe_white", -5.85, -4.60, -12.88, -12.71, zf + 1.25, zf + 1.72)
     mg.box(obj, "porcelain", -6.02, -4.85, -14.20, -12.80, zf + 0.006, zf + 0.12)
     mg.box(obj, "tile_bath", -6.02, -5.96, -14.20, -12.80, zf + 0.126, zf + 2.22)
+    mg.box(obj, "tile_bath", -5.95, -4.85, -14.22, -14.16, zf + 0.126, zf + 2.22)
+    mg.pipe(obj, "chrome", (-4.88, -14.16, zf + 2.08), (-4.88, -12.76, zf + 2.08), 0.016, segs=8)
+    for fi in range(5):
+        fy = -14.10 + fi * 0.11
+        mg.oval_cyl(obj, "hdpe_white", -4.88, fy, zf + 0.18, zf + 2.05, 0.032, 0.048, segs=10)
+    mg.cyl(obj, "chrome", -5.95, -13.50, zf + 1.12, zf + 1.24, 0.036, segs=10)
     mg.pipe(obj, "chrome", (-5.94, -13.50, zf + 2.02), (-5.65, -13.50, zf + 1.98), 0.014, segs=8)
     mg.cyl(obj, "chrome", -5.62, -13.50, zf + 1.90, zf + 1.97, 0.068, segs=12, r_top=0.024)
     mg.box(obj, "led_white", -4.60, -2.60, -15.60, -15.10, zc - 0.035, zc - 0.004)
 
-    # East OEP Designated Shelter-in-Place Staff Restroom & Entry Vestibule (u = +1.55 .. +6.05, v = -18.1 .. -12.7)
-    # Split cleanly into East Staff Entry Vestibule (v = -16.4..-12.7) & Reinforced CMU Shelter Restroom (v = -18.1..-16.4)!
+    # East OEP Designated Shelter-in-Place Staff Restroom & Entry Vestibule
     add_partition(mg, obj, "v", -15.95, 1.55, u_w - 0.04, zf, zc, [(3.2, 1, True, False, False)], wall_mat="wall_cmu", cove_sides=(1,))
-    # Full-height insulated interior furring wall closing the South SE pier pocket cleanly inside Shelter Restroom (u = +2.86..+u_w -> 0 SAT!)
-    mg.box(obj, "wall_cmu", 2.86, u_w - 0.04, -v_n - 0.08, -v_n + 0.02, zf + 0.012, zc)
-    # Shelter-in-Place Sign mounted clearly outside Restroom door + tiled floor + sculpted toilet + ADA grab bars + sink + shelter kit!
+    mg.box(obj, "wall_cmu", 2.80, u_w - 0.04, -v_n - 0.04, -v_n + 0.02, zf + 0.012, zc)
+    mg.box(obj, "wall_cmu", 1.56, 2.79, -v_n + 0.01, -v_n + 0.04, zf + 1.46, zc)
     mg.box(obj, "door_frame", 3.95, 4.95, -15.86, -15.82, zf + 1.38, zf + 1.98)
     mg.quad_uv(obj, "tex_shelter", (3.98, -15.805, zf + 1.41), (4.92, -15.805, zf + 1.41),
                (4.92, -15.805, zf + 1.95), (3.98, -15.805, zf + 1.95))
     mg.box(obj, "tile_floor", 1.64, u_w - 0.04, -v_n + 0.12, -16.06, zf + 0.008, zf + 0.020)
     mg.box(obj, "tile_bath", 1.56, 1.62, -v_n + 0.12, -16.06, zf + 0.026, zf + 1.45)
-    mg.box(obj, "tile_bath", 1.64, u_w - 0.04, -v_n + 0.04, -v_n + 0.10, zf + 0.026, zf + 1.45)
+    mg.box(obj, "tile_bath", 1.64, u_w - 0.04, -v_n + 0.05, -v_n + 0.11, zf + 0.026, zf + 1.45)
     add_sculpted_toilet(mg, obj, 2.35, -17.62, zf + 0.022, face_dir="+V")
-    mg.pipe(obj, "chrome", (1.68, -17.92, zf + 0.86), (1.68, -16.95, zf + 0.86), 0.018, segs=10)  # ADA grab bar
-    mg.pipe(obj, "chrome", (1.88, -17.98, zf + 0.86), (2.82, -17.98, zf + 0.86), 0.018, segs=10)
-    mg.box(obj, "stainless", 1.64, 1.78, -17.30, -17.05, zf + 0.56, zf + 0.72)  # TP dispenser
+    mg.pipe(obj, "chrome", (1.69, -17.90, zf + 0.86), (1.69, -16.92, zf + 0.86), 0.024, segs=12)
+    mg.pipe(obj, "chrome", (1.88, -17.96, zf + 0.86), (2.82, -17.96, zf + 0.86), 0.024, segs=12)
+    mg.box(obj, "stainless", 1.64, 1.78, -17.30, -17.05, zf + 0.56, zf + 0.72)
     add_stainless_sink(mg, obj, 4.55, -17.74, zf + 0.022, wall_dir="-V")
     mg.box(obj, "door_frame", 4.05, 5.05, -18.02, -17.98, zf + 1.24, zf + 2.02)
     mg.box(obj, "mirror", 4.10, 5.00, -17.972, -17.958, zf + 1.28, zf + 1.98)
-    mg.box(obj, "led_warm", 4.18, 4.92, -17.96, -17.88, zf + 2.06, zf + 2.13)  # vanity light bar
-    mg.box(obj, "stainless", 5.20, 5.56, -18.02, -17.88, zf + 1.18, zf + 1.62)  # paper towel dispenser
-    mg.box(obj, "stainless", 5.22, 5.58, -17.98, -17.62, zf + 0.024, zf + 0.58)  # stainless waste bin
-    mg.box(obj, "safety_red", 3.25, 3.68, -18.02, -17.88, zf + 1.26, zf + 1.64)  # OEP shelter emergency first-aid kit!
+    mg.box(obj, "led_warm", 4.18, 4.92, -17.96, -17.88, zf + 2.06, zf + 2.13)
+    mg.box(obj, "stainless", 5.20, 5.56, -18.02, -17.88, zf + 1.18, zf + 1.62)
+    mg.box(obj, "stainless", 5.22, 5.58, -17.98, -17.62, zf + 0.024, zf + 0.58)
+    mg.box(obj, "safety_red", 3.25, 3.68, -18.02, -17.88, zf + 1.26, zf + 1.64)
+    mg.box(obj, "porcelain", 3.43, 3.50, -17.872, -17.862, zf + 1.34, zf + 1.56)
+    mg.box(obj, "porcelain", 3.35, 3.42, -17.872, -17.862, zf + 1.42, zf + 1.48)
+    mg.box(obj, "porcelain", 3.51, 3.58, -17.872, -17.862, zf + 1.42, zf + 1.48)
+    mg.box(obj, "chrome", 3.65, 3.69, -17.98, -17.90, zf + 1.42, zf + 1.48)
     mg.box(obj, "led_white", 2.90, 4.50, -17.25, -16.85, zc - 0.035, zc - 0.004)
     mg.box(obj, "led_white", 2.90, 4.50, -14.50, -14.10, zc - 0.035, zc - 0.004)
 
-    # 3. SUITE ISO 101 (SW, u = -6.08 .. -1.35, v = -12.5 .. -6.3) — POULTRY NEGATIVE-PRESSURE ISOLATOR ROOM
+    # 3. SUITE ISO 101 (SW) — POULTRY NEGATIVE-PRESSURE ISOLATOR ROOM
     mg.box(obj, "epoxy_pen", -6.02, -1.42, -12.44, -6.36, zf + 0.004, zf + 0.014)
-    # 3 Stainless Negative-Pressure Poultry Isolator Cabinets w/ clear acrylic viewing fronts, glove ports, feeders & ceiling HEPA ducts!
     for iv in (-11.2, -9.4, -7.6):
         mg.box(obj, "stainless", -5.75, -4.45, iv - 0.68, iv + 0.68, zf + 0.78, zf + 0.85)
         for lx in (-5.68, -4.52):
             for ly in (iv - 0.62, iv + 0.62):
                 mg.pipe(obj, "stainless", (lx, ly, zf + 0.016), (lx, ly, zf + 0.78), 0.020, segs=8)
-        # Isolator stainless chamber w/ clear acrylic front viewing window + 2 dark neoprene glove rings (0 SAT!)
         mg.box(obj, "stainless", -5.75, -5.68, iv - 0.66, iv + 0.66, zf + 0.858, zf + 1.812)
         mg.box(obj, "stainless", -5.67, -4.45, iv - 0.66, iv - 0.60, zf + 0.858, zf + 1.812)
         mg.box(obj, "stainless", -5.67, -4.45, iv + 0.60, iv + 0.66, zf + 0.858, zf + 1.812)
         mg.box(obj, "stainless", -5.75, -4.45, iv - 0.66, iv + 0.66, zf + 1.820, zf + 1.90)
         mg.box(obj, "bedding", -5.64, -4.52, iv - 0.56, iv + 0.56, zf + 0.858, zf + 0.92)
-        # Internal red poultry bell-waterer + stainless feed trough inside isolator
         mg.cyl(obj, "safety_red", -5.15, iv - 0.22, zf + 0.926, zf + 1.16, 0.11, segs=12, r_top=0.05)
         mg.box(obj, "stainless", -5.48, -4.85, iv + 0.14, iv + 0.44, zf + 0.926, zf + 1.04)
         mg.quad_glass_outward(obj, "glass_clear", (-4.46, iv - 0.59, zf + 0.86), (-4.46, iv + 0.59, zf + 0.86),
                               (-4.46, iv + 0.59, zf + 1.81), (-4.46, iv - 0.59, zf + 1.81))
         for gv in (iv - 0.28, iv + 0.28):
-            mg.pipe(obj, "bronze_dark", (-4.45, gv, zf + 1.24), (-4.38, gv, zf + 1.24), 0.105, segs=16)
-            mg.pipe(obj, "stainless", (-4.38, gv, zf + 1.24), (-4.365, gv, zf + 1.24), 0.088, segs=14)
-        # HEPA exhaust flex pipe rising cleanly to interstitial ceiling manifold!
+            for gi in range(8):
+                a0 = 2.0 * math.pi * gi / 8.0
+                a1 = 2.0 * math.pi * (gi + 1) / 8.0
+                mg.pipe(obj, "bronze_dark", (-4.42, gv + 0.095 * math.cos(a0), zf + 1.24 + 0.095 * math.sin(a0)),
+                        (-4.42, gv + 0.095 * math.cos(a1), zf + 1.24 + 0.095 * math.sin(a1)), 0.016, segs=6)
+            mg.pipe(obj, "chair_charcoal", (-4.48, gv, zf + 1.22), (-4.78, gv, zf + 1.08), 0.068, 0.036, segs=10)
         mg.cyl(obj, "galvanized", -5.10, iv, zf + 1.908, zc - 0.01, 0.075, segs=12)
-    # Stainless floor trench drain + prep bench w/ biohazard waste bin + BSL-2 wall chart + handwash sink
-    mg.box(obj, "stainless", -3.45, -3.15, -11.80, -7.00, zf + 0.015, zf + 0.022)
+    add_trench_grate(mg, obj, -3.45, -3.15, -11.80, -7.00, zf + 0.014)
     add_stainless_sink(mg, obj, -2.55, -6.62, zf + 0.014, wall_dir="+V")
-    mg.box(obj, "safety_red", -2.10, -1.62, -7.10, -6.58, zf + 0.016, zf + 0.66)
+    mg.box(obj, "safety_red", -2.10, -1.62, -7.10, -6.58, zf + 0.016, zf + 0.64)
+    mg.box(obj, "stainless", -2.12, -1.60, -7.12, -6.56, zf + 0.648, zf + 0.69)
     mg.box(obj, "door_frame", -4.15, -3.25, -6.36, -6.32, zf + 1.38, zf + 1.98)
-    mg.quad_uv(obj, "tex_bsl2", (-3.28, -6.375, zf + 1.41), (-4.12, -6.375, zf + 1.41),
-               (-4.12, -6.375, zf + 1.95), (-3.28, -6.375, zf + 1.95))
+    mg.quad_uv(obj, "tex_bsl2", (-4.12, -6.375, zf + 1.41), (-3.28, -6.375, zf + 1.41),
+               (-3.28, -6.375, zf + 1.95), (-4.12, -6.375, zf + 1.95))
     mg.box(obj, "stainless", -3.20, -2.00, -12.30, -11.55, zf + 0.82, zf + 0.87)
     for lx in (-3.14, -2.06):
         for ly in (-12.24, -11.61):
@@ -1312,6 +1344,13 @@ def build_level1_interior(mg):
     mg.box(obj, "hdpe_white", -2.14, -2.05, -5.94, -5.25, zf + 0.888, zf + 1.75)    # right cheek
     mg.box(obj, "hdpe_white", -3.85, -2.05, -6.05, -5.25, zf + 1.758, zf + 2.18)    # upper HEPA plenum hood
     mg.box(obj, "led_white", -3.65, -2.25, -5.85, -5.45, zf + 1.718, zf + 1.750)    # work-chamber light
+    mg.box(obj, "hdpe_white", -3.55, -3.30, -5.82, -5.58, zf + 0.888, zf + 0.94)
+    mg.pipe(obj, "bronze_dark", (-3.42, -5.74, zf + 0.94), (-3.42, -5.66, zf + 1.24), 0.022, 0.018, segs=8)
+    mg.pipe(obj, "chrome", (-3.42, -5.66, zf + 1.20), (-3.42, -5.54, zf + 1.28), 0.014, segs=8)
+    mg.box(obj, "safety_red", -2.55, -2.28, -5.86, -5.60, zf + 0.888, zf + 1.16)
+    mg.box(obj, "locker_blue", -3.10, -2.72, -5.80, -5.52, zf + 0.888, zf + 1.02)
+    mg.box(obj, "chrome", -3.72, -2.18, -5.24, -5.21, zf + 1.11, zf + 1.135)
+    mg.box(obj, "door_frame", -3.25, -2.65, -5.245, -5.235, zf + 1.88, zf + 2.06)
     mg.quad_glass_outward(obj, "glass_clear", (-3.74, -5.23, zf + 1.14), (-2.16, -5.23, zf + 1.14),
                           (-2.16, -5.28, zf + 1.74), (-3.74, -5.28, zf + 1.74))
     for lx in (-3.80, -2.10):
@@ -1321,48 +1360,80 @@ def build_level1_interior(mg):
     add_stainless_sink(mg, obj, -2.65, -0.18, zf, wall_dir="+V")
     mg.box(obj, "led_white", -4.40, -2.80, -3.45, -2.55, zc - 0.035, zc - 0.004)
 
-    # 5. SUITE ISO 103 (W-North, u = -6.08 .. -1.35, v = +0.3 .. +6.5) — SWINE ISOLATION & WASHDOWN PENS
+    # 5. SUITE ISO 103 (W-North) — SWINE ISOLATION & WASHDOWN PENS
     mg.box(obj, "epoxy_pen", -6.02, -1.42, 0.36, 6.44, zf + 0.004, zf + 0.014)
-    # 2 Heavy-Duty Galvanized Tubular Steel Swine Pens (v = +0.5..+3.1 & +3.7..+6.3, u = -5.9..-3.3)
     for pv0, pv1 in [(0.55, 3.05), (3.75, 6.25)]:
-        # Raised slatted washdown floor deck
-        mg.box(obj, "galvanized", -5.88, -3.38, pv0, pv1, zf + 0.018, zf + 0.14)
-        # Galvanized corner posts + 4 horizontal containment rails
+        mg.box(obj, "concrete_deck", -5.88, -3.38, pv0, pv1, zf + 0.018, zf + 0.115)
+        for si in range(11):
+            sv_bar = pv0 + 0.10 + si * ((pv1 - pv0 - 0.20) / 10.0)
+            mg.box(obj, "galvanized", -5.86, -3.40, sv_bar - 0.045, sv_bar + 0.045, zf + 0.122, zf + 0.145)
         for px, py in [(-5.88, pv0), (-3.38, pv0), (-5.88, pv1), (-3.38, pv1), (-4.63, pv0), (-4.63, pv1), (-3.38, 0.5 * (pv0 + pv1))]:
-            mg.pipe(obj, "galvanized", (px, py, zf + 0.144), (px, py, zf + 1.32), 0.028, segs=8)
+            mg.pipe(obj, "galvanized", (px, py, zf + 0.148), (px, py, zf + 1.32), 0.028, segs=8)
         for rz in (0.38, 0.66, 0.94, 1.24):
             mg.pipe(obj, "galvanized", (-5.88, pv0, zf + rz), (-3.38, pv0, zf + rz), 0.020, segs=8)
             mg.pipe(obj, "galvanized", (-5.88, pv1, zf + rz), (-3.38, pv1, zf + rz), 0.020, segs=8)
             mg.pipe(obj, "galvanized", (-3.38, pv0, zf + rz), (-3.38, pv1, zf + rz), 0.020, segs=8)
-        # Stainless dry-feed hopper + wall-mounted nipple waterer
-        mg.box(obj, "stainless", -5.82, -5.25, pv0 + 0.25, pv0 + 0.95, zf + 0.145, zf + 0.96)
-        mg.pipe(obj, "chrome", (-5.86, pv1 - 0.55, zf + 0.45), (-5.86, pv1 - 0.55, zf + 1.40), 0.014, segs=8)
-    # Recessed floor washdown drain grate + Wall-mounted blue washdown hose reel + stainless sink
-    mg.box(obj, "stainless", -2.90, -2.55, 0.80, 6.00, zf + 0.015, zf + 0.022)
-    mg.cyl(obj, "hose_blue", -1.48, 5.45, zf + 1.05, zf + 1.48, 0.18, segs=16)
+        mg.box(obj, "stainless", -5.82, -5.25, pv0 + 0.25, pv0 + 0.95, zf + 0.148, zf + 0.34)
+        mg.box(obj, "stainless", -5.82, -5.42, pv0 + 0.28, pv0 + 0.92, zf + 0.348, zf + 0.96)
+        mg.box(obj, "door_frame", -5.84, -5.38, pv0 + 0.26, pv0 + 0.94, zf + 0.968, zf + 1.00)
+        mg.pipe(obj, "chrome", (-5.86, pv1 - 0.55, zf + 0.45), (-5.86, pv1 - 0.55, zf + 1.48), 0.016, segs=8)
+        mg.pipe(obj, "chrome", (-5.86, pv1 - 0.55, zf + 0.55), (-5.72, pv1 - 0.55, zf + 0.50), 0.014, segs=8)
+        pvm = 0.5 * (pv0 + pv1)
+        mg.pipe(obj, "chrome", (-4.65, pvm, zf + 2.18), (-4.65, pvm, zc - 0.01), 0.012, segs=8)
+        mg.oval_cyl(obj, "stainless", -4.65, pvm, zf + 1.98, zf + 2.17, 0.24, 0.24, segs=14, ru_top=0.07, rv_top=0.07)
+        mg.cyl(obj, "led_warm", -4.65, pvm, zf + 1.95, zf + 1.975, 0.14, segs=12)
+    add_trench_grate(mg, obj, -2.90, -2.55, 0.80, 6.00, zf + 0.014)
+    mg.cyl(obj, "hose_blue", -4.55, 6.32, zf + 1.15, zf + 1.56, 0.20, segs=16)
+    mg.cyl(obj, "stainless", -4.55, 6.32, zf + 1.565, zf + 1.60, 0.22, segs=16)
+    mg.pipe(obj, "copper", (-4.98, 6.36, zf + 0.90), (-4.98, 6.36, zf + 1.95), 0.018, segs=8)
+    mg.pipe(obj, "pipe_red", (-4.12, 6.36, zf + 0.90), (-4.12, 6.36, zf + 1.95), 0.018, segs=8)
     add_stainless_sink(mg, obj, -2.40, 0.64, zf + 0.014, wall_dir="-V")
     mg.box(obj, "led_white", -4.40, -2.80, 2.95, 3.85, zc - 0.035, zc - 0.004)
 
-    # 6. SUITE ISO 104 (E-South, u = +1.35 .. +6.08, v = -12.5 .. -6.3) — VETERINARY PREP, EXAM & DIAGNOSTIC LAB
-    # Central Stainless Veterinary Procedure/Exam Table + Articulated Overhead Surgical Exam Lamp!
+    # 6. SUITE ISO 104 (E-South) — VETERINARY PREP, EXAM & DIAGNOSTIC LAB
     mg.box(obj, "stainless", 2.95, 4.45, -10.05, -9.05, zf + 0.86, zf + 0.92)
+    mg.box(obj, "chrome", 3.12, 3.68, -9.86, -9.42, zf + 0.928, zf + 0.955)
+    mg.pipe(obj, "stainless", (3.20, -9.74, zf + 0.962), (3.56, -9.74, zf + 0.962), 0.008, segs=6)
+    mg.pipe(obj, "stainless", (3.20, -9.62, zf + 0.962), (3.52, -9.58, zf + 0.962), 0.008, segs=6)
+    mg.cyl(obj, "locker_blue", 4.10, -9.35, zf + 0.928, zf + 1.12, 0.055, segs=10)
     mg.cyl(obj, "stainless", 3.70, -9.55, zf + 0.052, zf + 0.854, 0.14, segs=16)
     mg.cyl(obj, "stainless", 3.70, -9.55, zf + 0.008, zf + 0.045, 0.36, segs=18)
-    # Overhead articulated surgical LED exam light dome
     mg.cyl(obj, "chrome", 3.70, -9.55, zf + 2.52, zc - 0.01, 0.035, segs=12)
     mg.oval_cyl(obj, "hdpe_white", 3.70, -9.55, zf + 2.30, zf + 2.51, 0.34, 0.34, segs=18, ru_top=0.14, rv_top=0.14)
     mg.cyl(obj, "led_exam", 3.70, -9.55, zf + 2.27, zf + 2.295, 0.28, segs=16)
-    # Perimeter Lab Casework along South & East walls w/ Black Chemical-Resistant Epoxy Countertops, Microscope & Centrifuge!
-    mg.box(obj, "locker_blue", 1.85, 5.95, -12.42, -11.75, zf + 0.004, zf + 0.86)
+    mg.box(obj, "door_frame", 1.88, 5.92, -12.42, -11.84, zf + 0.004, zf + 0.105)
+    mg.box(obj, "locker_blue", 1.85, 5.95, -12.42, -11.77, zf + 0.112, zf + 0.86)
+    for bi in range(5):
+        bu0 = 1.90 + bi * 0.80
+        mg.box(obj, "door_steel", bu0, bu0 + 0.74, -11.762, -11.740, zf + 0.14, zf + 0.64)
+        mg.box(obj, "door_steel", bu0, bu0 + 0.74, -11.762, -11.740, zf + 0.67, zf + 0.83)
+        mg.box(obj, "chrome", bu0 + 0.30, bu0 + 0.44, -11.732, -11.712, zf + 0.74, zf + 0.765)
+        mg.box(obj, "chrome", bu0 + 0.62, bu0 + 0.66, -11.732, -11.712, zf + 0.44, zf + 0.58)
     mg.box(obj, "lab_black", 1.82, 5.98, -12.44, -11.70, zf + 0.866, zf + 0.912)
-    mg.box(obj, "locker_blue", 5.32, 5.98, -11.65, -7.80, zf + 0.004, zf + 0.86)
+    for cu0, cu1 in [(1.95, 3.15), (3.30, 4.50), (4.65, 5.85)]:
+        mg.box(obj, "locker_blue", cu0, cu1, -12.42, -12.02, zf + 1.56, zf + 2.38)
+        mg.box(obj, "door_steel", cu0 + 0.04, 0.5 * (cu0 + cu1) - 0.02, -12.012, -11.992, zf + 1.60, zf + 2.34)
+        mg.box(obj, "door_steel", 0.5 * (cu0 + cu1) + 0.02, cu1 - 0.04, -12.012, -11.992, zf + 1.60, zf + 2.34)
+        mg.box(obj, "chrome", 0.5 * (cu0 + cu1) - 0.07, 0.5 * (cu0 + cu1) - 0.04, -11.986, -11.968, zf + 1.68, zf + 1.82)
+        mg.box(obj, "chrome", 0.5 * (cu0 + cu1) + 0.04, 0.5 * (cu0 + cu1) + 0.07, -11.986, -11.968, zf + 1.68, zf + 1.82)
+    mg.box(obj, "door_frame", 5.40, 5.98, -11.65, -7.80, zf + 0.004, zf + 0.105)
+    mg.box(obj, "locker_blue", 5.34, 5.98, -11.65, -7.80, zf + 0.112, zf + 0.86)
+    for bi in range(4):
+        bv0 = -11.55 + bi * 0.92
+        mg.box(obj, "door_steel", 5.308, 5.332, bv0, bv0 + 0.84, zf + 0.14, zf + 0.64)
+        mg.box(obj, "door_steel", 5.308, 5.332, bv0, bv0 + 0.84, zf + 0.67, zf + 0.83)
+        mg.box(obj, "chrome", 5.285, 5.302, bv0 + 0.34, bv0 + 0.50, zf + 0.74, zf + 0.765)
     mg.box(obj, "lab_black", 5.26, 6.00, -11.68, -7.76, zf + 0.866, zf + 0.912)
-    # Diagnostic Microscope + Benchtop Centrifuge on South lab counter
     mg.box(obj, "hdpe_white", 2.55, 2.85, -12.18, -11.90, zf + 0.916, zf + 0.98)
-    mg.pipe(obj, "bronze_dark", (2.70, -12.10, zf + 0.98), (2.70, -12.00, zf + 1.28), 0.026, 0.020, segs=10)
-    mg.pipe(obj, "chrome", (2.70, -12.00, zf + 1.24), (2.70, -11.86, zf + 1.32), 0.016, segs=8)
-    mg.oval_cyl(obj, "hdpe_white", 3.65, -12.05, zf + 0.916, zf + 1.18, 0.22, 0.20, segs=16, ru_top=0.19, rv_top=0.17)
-    # Stainless Specimen Refrigerator + Biosecurity Suite Schedule Whiteboard along North Lab wall (v = -6.34)
+    mg.box(obj, "bronze_dark", 2.60, 2.80, -12.06, -11.90, zf + 1.04, zf + 1.07)
+    mg.pipe(obj, "bronze_dark", (2.70, -12.10, zf + 0.98), (2.70, -12.00, zf + 1.30), 0.026, 0.020, segs=10)
+    mg.pipe(obj, "chrome", (2.66, -12.00, zf + 1.26), (2.66, -11.85, zf + 1.35), 0.015, segs=8)
+    mg.pipe(obj, "chrome", (2.74, -12.00, zf + 1.26), (2.74, -11.85, zf + 1.35), 0.015, segs=8)
+    mg.oval_cyl(obj, "hdpe_white", 3.65, -12.05, zf + 0.918, zf + 1.15, 0.22, 0.20, segs=16, ru_top=0.20, rv_top=0.18)
+    mg.oval_cyl(obj, "door_steel", 3.65, -12.05, zf + 1.156, zf + 1.20, 0.19, 0.17, segs=16)
+    mg.box(obj, "bronze_dark", 3.55, 3.75, -11.86, -11.84, zf + 0.96, zf + 1.08)
+    for ru, rmat in [(4.45, "safety_red"), (4.62, "locker_blue"), (4.79, "pipe_green")]:
+        mg.cyl(obj, rmat, ru, -12.10, zf + 0.918, zf + 1.12, 0.045, segs=10)
     mg.box(obj, "stainless", 4.95, 5.95, -7.25, -6.36, zf + 0.004, zf + 2.02)
     mg.box(obj, "chrome", 4.90, 4.94, -7.15, -7.11, zf + 0.92, zf + 1.62)
     mg.box(obj, "bronze_dark", 2.05, 4.55, -6.36, -6.32, zf + 1.14, zf + 2.26)
@@ -1372,7 +1443,7 @@ def build_level1_interior(mg):
     add_swivel_chair(mg, obj, 3.15, -11.15, zf, ang_deg=180.0)
     mg.box(obj, "led_white", 2.80, 4.60, -9.85, -8.95, zc - 0.035, zc - 0.004)
 
-    # 7. SUITE ISO 105 (E-Mid, u = +1.35 .. +6.08, v = -6.1 .. +0.1) — SMALL RUMINANT (SHEEP/GOAT) ISOLATION PENS
+    # 7. SUITE ISO 105 (E-Mid) — SMALL RUMINANT (SHEEP/GOAT) ISOLATION PENS
     mg.box(obj, "epoxy_pen", 1.42, 6.02, -6.04, 0.04, zf + 0.004, zf + 0.014)
     for pv0, pv1 in [(-5.85, -3.35), (-2.65, -0.15)]:
         mg.box(obj, "bedding", 3.45, 5.88, pv0 + 0.06, pv1 - 0.06, zf + 0.016, zf + 0.065)
@@ -1382,40 +1453,60 @@ def build_level1_interior(mg):
             mg.pipe(obj, "galvanized", (3.38, pv0, zf + rz), (5.92, pv0, zf + rz), 0.020, segs=8)
             mg.pipe(obj, "galvanized", (3.38, pv1, zf + rz), (5.92, pv1, zf + rz), 0.020, segs=8)
             mg.pipe(obj, "galvanized", (3.38, pv0, zf + rz), (3.38, pv1, zf + rz), 0.020, segs=8)
-        # Wall-mounted hay rack w/ golden forage + stainless water trough
-        mg.box(obj, "hay_gold", 5.38, 5.86, pv0 + 0.45, pv0 + 1.45, zf + 0.86, zf + 1.34)
-        mg.box(obj, "stainless", 5.42, 5.86, pv1 - 0.95, pv1 - 0.30, zf + 0.34, zf + 0.62)
-    mg.box(obj, "stainless", 2.55, 2.90, -5.60, -0.40, zf + 0.015, zf + 0.022)
+        mg.cushion_box(obj, "hay_gold", 5.46, 5.88, pv0 + 0.52, pv0 + 1.38, zf + 0.90, zf + 1.32, bevel=0.06)
+        for hi in range(6):
+            hy = pv0 + 0.50 + hi * 0.18
+            mg.pipe(obj, "galvanized", (5.42, hy, zf + 0.84), (5.36, hy, zf + 1.38), 0.014, segs=6)
+        mg.pipe(obj, "galvanized", (5.42, pv0 + 0.48, zf + 0.84), (5.42, pv0 + 1.42, zf + 0.84), 0.016, segs=6)
+        mg.pipe(obj, "galvanized", (5.36, pv0 + 0.48, zf + 1.38), (5.36, pv0 + 1.42, zf + 1.38), 0.016, segs=6)
+        mg.pipe(obj, "galvanized", (5.42, pv0 + 0.48, zf + 0.84), (5.88, pv0 + 0.48, zf + 0.84), 0.016, segs=6)
+        mg.pipe(obj, "galvanized", (5.42, pv0 + 1.42, zf + 0.84), (5.88, pv0 + 1.42, zf + 0.84), 0.016, segs=6)
+        mg.box(obj, "stainless", 5.42, 5.88, pv1 - 0.95, pv1 - 0.30, zf + 0.36, zf + 0.62)
+        for ty in (pv1 - 0.88, pv1 - 0.37):
+            mg.pipe(obj, "galvanized", (5.52, ty, zf + 0.068), (5.52, ty, zf + 0.355), 0.018, segs=8)
+        mg.pipe(obj, "chrome", (5.84, pv1 - 0.62, zf + 0.63), (5.84, pv1 - 0.62, zf + 1.55), 0.016, segs=8)
+    add_trench_grate(mg, obj, 2.55, 2.90, -5.60, -0.40, zf + 0.014)
+    mg.cyl(obj, "hose_blue", 4.10, -0.02, zf + 1.12, zf + 1.52, 0.19, segs=16)
     add_stainless_sink(mg, obj, 2.35, -0.22, zf + 0.014, wall_dir="+V")
     mg.box(obj, "led_white", 2.80, 4.40, -3.45, -2.55, zc - 0.035, zc - 0.004)
 
-    # 8. SUITE ISO 106 (E-North, u = +1.35 .. +6.08, v = +0.3 .. +6.5) — STERILIZATION, AUTOCLAVE & CAGE-WASH ROOM
+    # 8. SUITE ISO 106 (E-North) — STERILIZATION, AUTOCLAVE & CAGE-WASH ROOM
     mg.box(obj, "epoxy_pen", 1.42, 6.02, 0.36, 6.44, zf + 0.004, zf + 0.014)
-    # Recessed Pass-Through Steam Autoclave Sterilizer along East wall (v = +1.2..+3.2) w/ cycle display & wheel-latch door!
     mg.box(obj, "stainless", 4.35, 5.95, 1.15, 3.15, zf + 0.016, zf + 2.18)
-    mg.box(obj, "door_frame", 4.28, 4.34, 1.38, 2.52, zf + 0.68, zf + 1.88)
-    mg.box(obj, "stainless", 4.22, 4.275, 1.44, 2.46, zf + 0.74, zf + 1.82)
-    mg.pipe(obj, "chrome", (4.14, 1.95, zf + 1.28), (4.22, 1.95, zf + 1.28), 0.032, segs=12)
-    mg.cyl(obj, "bronze_dark", 4.13, 1.95, zf + 1.24, zf + 1.32, 0.16, segs=16)  # autoclave wheel latch!
-    mg.quad_uv(obj, "tex_auto", (4.335, 2.58, zf + 1.34), (4.335, 3.08, zf + 1.34),
-               (4.335, 3.08, zf + 1.84), (4.335, 2.58, zf + 1.84))
-    # Commercial Tunnel Cage-Washer Hood (v = +4.0..+6.1) + Stainless Drying Rack + Utility Wash Sink
+    mg.box(obj, "bronze_dark", 4.29, 4.345, 1.36, 2.54, zf + 0.66, zf + 1.90)
+    mg.box(obj, "stainless", 4.22, 4.285, 1.44, 2.46, zf + 0.74, zf + 1.82)
+    mg.pipe(obj, "chrome", (4.10, 1.95, zf + 1.28), (4.215, 1.95, zf + 1.28), 0.032, segs=12)
+    for si in range(6):
+        sa = si * math.pi / 3.0
+        sa2 = (si + 1) * math.pi / 3.0
+        mg.pipe(obj, "chrome", (4.10, 1.95, zf + 1.28), (4.10, 1.95 + 0.24 * math.cos(sa), zf + 1.28 + 0.24 * math.sin(sa)), 0.012, segs=6)
+        mg.pipe(obj, "bronze_dark", (4.10, 1.95 + 0.24 * math.cos(sa), zf + 1.28 + 0.24 * math.sin(sa)),
+                (4.10, 1.95 + 0.24 * math.cos(sa2), zf + 1.28 + 0.24 * math.sin(sa2)), 0.016, segs=6)
+    mg.quad_uv(obj, "tex_auto", (4.335, 3.08, zf + 1.34), (4.335, 2.58, zf + 1.34),
+               (4.335, 2.58, zf + 1.84), (4.335, 3.08, zf + 1.84))
+    mg.pipe(obj, "copper", (4.85, 1.75, zf + 2.19), (4.85, 1.75, zc - 0.01), 0.028, segs=10)
+    mg.pipe(obj, "pipe_red", (5.25, 2.45, zf + 2.19), (5.25, 2.45, zc - 0.01), 0.028, segs=10)
+    for gv in (1.75, 2.15):
+        mg.cyl(obj, "porcelain", 4.32, gv, zf + 1.98, zf + 2.10, 0.065, segs=12)
     mg.box(obj, "stainless", 4.25, 5.92, 4.00, 6.05, zf + 0.016, zf + 2.04)
+    mg.box(obj, "door_frame", 4.20, 4.245, 4.35, 5.70, zf + 0.72, zf + 1.65)
     mg.cyl(obj, "galvanized", 5.08, 5.02, zf + 2.045, zc - 0.01, 0.16, segs=14)
-    for si in range(4):
-        sz = zf + 0.30 + si * 0.42
-        mg.box(obj, "stainless", 2.05, 3.45, 5.55, 6.25, sz, sz + 0.028)
-    for lx in (2.08, 3.42):
-        for ly in (5.58, 6.22):
-            mg.pipe(obj, "stainless", (lx, ly, zf + 0.016), (lx, ly, zf + 1.82), 0.018, segs=8)
+    for si in range(3):
+        sz = zf + 0.22 + si * 0.44
+        mg.box(obj, "stainless", 2.65, 3.55, 3.70, 4.65, sz, sz + 0.026)
+        if si < 2:
+            mg.box(obj, "hdpe_white", 2.75, 3.45, 3.82, 4.18, sz + 0.032, sz + 0.24)
+            mg.box(obj, "hdpe_white", 2.75, 3.45, 4.24, 4.56, sz + 0.032, sz + 0.24)
+    for lx in (2.68, 3.52):
+        for ly in (3.73, 4.62):
+            mg.pipe(obj, "chrome", (lx, ly, zf + 0.08), (lx, ly, zf + 1.38), 0.016, segs=8)
+            mg.cyl(obj, "bronze_dark", lx, ly, zf + 0.018, zf + 0.075, 0.032, segs=10)
     add_stainless_sink(mg, obj, 2.45, 0.64, zf + 0.014, wall_dir="-V")
     mg.box(obj, "led_white", 2.80, 4.40, 2.95, 3.85, zc - 0.035, zc - 0.004)
 
-    # 9. NORTH ZONE (v = +6.7 .. +18.1): Feed/Bedding Storage (W), Receiving Airlock (Center), Clinician BAS Office & Interstitial Stair (E)!
-    # Feed & Clean Supply Storage Room (u = -6.08 .. -1.35, v = +6.7 .. +12.5 & +12.7 .. +18.1)
+    # 9. NORTH ZONE: Feed/Bedding Storage (W), Receiving Airlock (Center), Clinician BAS Office & Interstitial Stair (E)
     add_partition(mg, obj, "u", -1.45, 12.70, v_n - 0.02, zf, zc, [(15.2, 1, True, False, False)])
     add_partition(mg, obj, "u", 2.45, 12.70, v_n - 0.02, zf, zc, [(15.2, -1, True, True, False)])
-    # Heavy-duty Galvanized Pallet Racks w/ Feed Sacks & Sealed White Bedding Bins along West Storage wall
     for rv in (8.2, 10.8, 14.4, 16.8):
         for lx in (-5.80, -4.65):
             for ly in (rv - 1.05, rv + 1.05):
@@ -1429,18 +1520,32 @@ def build_level1_interior(mg):
     mg.box(obj, "led_white", -4.40, -2.80, 9.20, 10.10, zc - 0.035, zc - 0.004)
     mg.box(obj, "led_white", -4.40, -2.80, 15.00, 15.90, zc - 0.035, zc - 0.004)
 
-    # North Biosecurity Receiving Airlock (u = -1.35 .. +2.35, v = +12.7 .. +18.1)
-    # Recessed Stainless Livestock Floor Weigh-Scale Platform + Boot-Wash Grate + Hose Reel!
+    # North Biosecurity Receiving Airlock
     mg.box(obj, "stainless", -0.65, 1.45, 14.20, 16.60, zf + 0.004, zf + 0.045)
     mg.box(obj, "safety_yellow", -0.72, 1.52, 14.13, 14.20, zf + 0.004, zf + 0.012)
     mg.box(obj, "safety_yellow", -0.72, 1.52, 16.60, 16.67, zf + 0.004, zf + 0.012)
+    mg.pipe(obj, "stainless", (-0.82, 14.35, zf + 0.006), (-0.82, 14.35, zf + 1.38), 0.026, segs=10)
+    mg.box(obj, "door_frame", -0.98, -0.66, 14.22, 14.48, zf + 1.385, zf + 1.62)
+    mg.box(obj, "led_exam", -0.654, -0.646, 14.28, 14.42, zf + 1.44, zf + 1.56)
+    mg.box(obj, "bench_oak", -1.28, -0.40, 12.88, 13.86, zf + 0.006, zf + 0.12)
+    mg.cushion_box(obj, "feed_tan", -1.22, -0.46, 12.94, 13.38, zf + 0.128, zf + 0.42, bevel=0.05)
+    mg.cushion_box(obj, "feed_tan", -1.22, -0.46, 13.42, 13.82, zf + 0.128, zf + 0.42, bevel=0.05)
+    mg.cushion_box(obj, "feed_tan", -1.18, -0.50, 13.10, 13.68, zf + 0.428, zf + 0.72, bevel=0.05)
+    mg.box(obj, "stainless", -1.36, -0.92, 16.02, 16.58, zf + 1.06, zf + 1.10)
+    mg.box(obj, "bench_oak", -1.28, -1.00, 16.12, 16.46, zf + 1.108, zf + 1.125)
+    mg.cyl(obj, "hose_blue", -1.24, 17.65, zf + 1.08, zf + 1.48, 0.18, segs=16)
+    mg.box(obj, "door_frame", -1.36, -1.33, 16.10, 17.05, zf + 1.42, zf + 2.02)
+    mg.quad_uv(obj, "tex_bsl2", (-1.322, 16.13, zf + 1.45), (-1.322, 17.02, zf + 1.45),
+               (-1.322, 17.02, zf + 1.99), (-1.322, 16.13, zf + 1.99))
     add_stainless_sink(mg, obj, -1.12, 16.95, zf, wall_dir="-U")
     mg.box(obj, "led_white", -0.10, 0.90, 15.00, 15.80, zc - 0.035, zc - 0.004)
 
-    # Clinician / Biosecurity Monitoring Office (u = +1.35 .. +6.05, v = +6.7 .. +12.5)
-    # L-Shaped Oak & Steel Workstation Desk + Dual Live BAS Negative-Pressure Monitor Screens + 5-Star Swivel Chair + Filing Cabinet!
+    # Clinician / Biosecurity Monitoring Office
     mg.box(obj, "bench_oak", 3.60, 5.85, 9.10, 9.85, zf + 0.72, zf + 0.765)
-    for lx in (3.68, 5.77):
+    mg.box(obj, "door_frame", 5.32, 5.80, 9.16, 9.80, zf + 0.006, zf + 0.714)
+    for dz in (0.16, 0.38, 0.58):
+        mg.box(obj, "chrome", 5.48, 5.64, 9.146, 9.156, zf + dz, zf + dz + 0.024)
+    for lx in (3.68,):
         for ly in (9.18, 9.77):
             mg.pipe(obj, "bronze_dark", (lx, ly, zf + 0.004), (lx, ly, zf + 0.72), 0.020, segs=8)
     for mu in (4.22, 5.18):
@@ -1448,8 +1553,17 @@ def build_level1_interior(mg):
         mg.quad_uv(obj, "tex_bas", (mu - 0.39, 9.588, zf + 0.91), (mu + 0.39, 9.588, zf + 0.91),
                    (mu + 0.39, 9.588, zf + 1.33), (mu - 0.39, 9.588, zf + 1.33))
         mg.cyl(obj, "chrome", mu, 9.64, zf + 0.768, zf + 0.88, 0.022, segs=8)
+    mg.box(obj, "bronze_dark", 4.42, 4.90, 9.22, 9.38, zf + 0.772, zf + 0.794)
+    mg.oval_cyl(obj, "bronze_dark", 5.05, 9.30, zf + 0.772, zf + 0.802, 0.038, 0.056, segs=10)
+    mg.box(obj, "door_frame", 5.34, 5.62, 9.22, 9.42, zf + 0.772, zf + 0.84)
+    mg.box(obj, "bronze_dark", 5.36, 5.43, 9.22, 9.42, zf + 0.845, zf + 0.88)
+    mg.box(obj, "locker_blue", 3.72, 4.08, 9.20, 9.48, zf + 0.772, zf + 0.818)
+    mg.box(obj, "safety_red", 3.74, 4.06, 9.22, 9.46, zf + 0.824, zf + 0.862)
+    mg.cyl(obj, "porcelain", 5.70, 9.30, zf + 0.772, zf + 0.88, 0.042, segs=12)
     add_swivel_chair(mg, obj, 4.70, 8.55, zf, ang_deg=0.0)
-    mg.box(obj, "locker_blue", 5.20, 5.92, 6.95, 7.60, zf + 0.004, zf + 1.32)
+    mg.box(obj, "locker_blue", 5.20, 5.92, 11.65, 12.35, zf + 0.004, zf + 1.32)
+    for fz in (0.28, 0.60, 0.92, 1.20):
+        mg.box(obj, "chrome", 5.182, 5.196, 11.92, 12.08, zf + fz, zf + fz + 0.028)
     mg.box(obj, "bronze_dark", 2.05, 4.55, 12.46, 12.50, zf + 1.14, zf + 2.26)
     mg.quad_uv(obj, "tex_wb", (2.09, 12.445, zf + 1.18), (4.51, 12.445, zf + 1.18),
                (4.51, 12.445, zf + 2.22), (2.09, 12.445, zf + 2.22))
@@ -1491,14 +1605,16 @@ def build_level2_interstitial(mg):
     zf = Z_F2
     obj = "VA2_Int_L2_Interstitial"
 
-    # 1. Central Galvanized Grated Mechanical Catwalk + Bilateral Safety-Yellow Pipe Handrails (v = -16.8..+16.8)!
-    mg.box(obj, "galvanized", -0.82, 0.82, -16.80, 16.80, zf + 0.008, zf + 0.060)
+    # 1. Central Galvanized Bar-Grating Mechanical Catwalk w/ Safety-Yellow Toe-Boards & Pipe Handrails!
+    mg.box(obj, "catwalk_grate", -0.82, 0.82, -16.80, 16.80, zf + 0.008, zf + 0.060)
+    for su in (-0.80, 0.80):
+        tx0, tx1 = (su - 0.02, su) if su < 0 else (su, su + 0.02)
+        mg.box(obj, "safety_yellow", tx0, tx1, -16.75, 16.75, zf + 0.066, zf + 0.16)
     for su in (-0.78, 0.78):
         mg.pipe(obj, "safety_yellow", (su, -16.70, zf + 1.02), (su, 16.70, zf + 1.02), 0.020, segs=8)
         mg.pipe(obj, "safety_yellow", (su, -16.70, zf + 0.56), (su, 16.70, zf + 0.56), 0.016, segs=8)
         for pv in range(-16, 17, 4):
             mg.pipe(obj, "safety_yellow", (su, float(pv), zf + 0.062), (su, float(pv), zf + 1.03), 0.020, segs=8)
-    # Protective safety-yellow guardrail around NE stair cutout (u = +3.65, v = +12.95..+17.45)
     mg.pipe(obj, "safety_yellow", (3.60, 12.95, zf + 1.02), (3.60, 17.45, zf + 1.02), 0.020, segs=8)
     mg.pipe(obj, "safety_yellow", (3.60, 12.95, zf + 1.02), (5.85, 12.95, zf + 1.02), 0.020, segs=8)
     for pu, pv in [(3.60, 12.95), (3.60, 15.20), (3.60, 17.45), (5.85, 12.95)]:
@@ -1507,49 +1623,61 @@ def build_level2_interstitial(mg):
     # 2. Twin Large Air Handling Units (AHU-1 Supply @ South-West, AHU-2 Exhaust @ North-West)
     for av, lbl in [(-11.8, "AHU1"), (9.2, "AHU2")]:
         mg.box(obj, "steel_beam", -5.35, -1.65, av - 2.20, av + 2.20, zf + 0.008, zf + 0.14)
-        mg.box(obj, "ahu_blue", -5.25, -1.75, av - 2.10, av + 2.10, zf + 0.148, zf + 1.48)
-        # Access panel latches & inspection viewport
+        mg.box(obj, "ahu_blue", -5.25, -1.75, av - 2.10, av + 2.10, zf + 0.148, zf + 1.38)
         for pv_p in (av - 1.25, av + 0.15, av + 1.35):
-            mg.box(obj, "door_frame", -1.74, -1.70, pv_p - 0.42, pv_p + 0.42, zf + 0.34, zf + 1.32)
-            mg.box(obj, "chrome", -1.69, -1.66, pv_p + 0.28, pv_p + 0.34, zf + 0.78, zf + 0.92)
-        # BIBO HEPA Gauge Plaque facing central catwalk!
-        mg.quad_uv(obj, "tex_hepa", (-1.685, av - 0.65, zf + 0.86), (-1.685, av + 0.65, zf + 0.86),
-                   (-1.685, av + 0.65, zf + 1.44), (-1.685, av - 0.65, zf + 1.44))
+            mg.box(obj, "door_frame", -1.74, -1.70, pv_p - 0.42, pv_p + 0.42, zf + 0.24, zf + 1.18)
+            mg.box(obj, "chrome", -1.69, -1.66, pv_p + 0.28, pv_p + 0.34, zf + 0.68, zf + 0.82)
+        mg.quad_uv(obj, "tex_hepa", (-1.685, av - 0.65, zf + 0.66), (-1.685, av + 0.65, zf + 0.66),
+                   (-1.685, av + 0.65, zf + 1.22), (-1.685, av - 0.65, zf + 1.22))
 
-    # 3. Bag-In / Bag-Out (BIBO) Stainless HEPA Containment Filter Banks along East Interstitial (u = +1.85..+4.95)
+    # 3. Bag-In / Bag-Out (BIBO) Stainless HEPA Containment Filter Banks
     for hv in (-9.6, -2.8, 3.8):
         mg.box(obj, "steel_beam", 1.90, 4.90, hv - 1.40, hv + 1.40, zf + 0.008, zf + 0.12)
-        mg.box(obj, "stainless", 2.00, 4.80, hv - 1.30, hv + 1.30, zf + 0.128, zf + 1.38)
-        mg.quad_uv(obj, "tex_hepa", (1.985, hv + 0.75, zf + 0.62), (1.985, hv - 0.75, zf + 0.62),
-                   (1.985, hv - 0.75, zf + 1.30), (1.985, hv + 0.75, zf + 1.30))
+        mg.box(obj, "stainless", 2.00, 4.80, hv - 1.30, hv + 1.30, zf + 0.128, zf + 1.34)
+        mg.quad_uv(obj, "tex_hepa", (1.985, hv + 0.75, zf + 0.60), (1.985, hv - 0.75, zf + 0.60),
+                   (1.985, hv - 0.75, zf + 1.24), (1.985, hv + 0.75, zf + 1.24))
 
-    # 4. Longitudinal Insulated Main Supply & Exhaust Trunk Ducts + Round Drop Collars to 1F Isolation Suites (0 SAT!)
-    mg.box(obj, "duct_insul", -3.85, -2.65, -9.50, 7.00, zf + 0.72, zf + 1.36)    # West Supply Trunk (clear of AHU-1/-2!)
-    mg.box(obj, "galvanized", 4.92, 5.72, -14.80, 10.60, zf + 0.48, zf + 1.12)    # East Exhaust Trunk (strictly clear of BIBO banks!)
+    # 4. Main Supply/Exhaust Trunk Ducts + Raised Overhead Process Pipes on Galvanized Trapeze Hangers!
+    mg.box(obj, "duct_insul", -3.85, -2.65, -9.50, 7.00, zf + 0.72, zf + 1.34)
+    mg.box(obj, "galvanized", 4.92, 5.72, -14.80, 10.60, zf + 0.48, zf + 1.12)
     for hv in (-9.6, -2.8, 3.8):
-        mg.box(obj, "galvanized", 4.81, 4.91, hv - 0.35, hv + 0.35, zf + 0.56, zf + 1.04)  # BIBO manifold stub
+        mg.box(obj, "galvanized", 4.81, 4.91, hv - 0.35, hv + 0.35, zf + 0.56, zf + 1.04)
     for dv in (-8.6, -2.5, 3.4):
-        # Vertical insulated branch drops penetrating cleanly to 1F suites below (clear of AHU-1/-2 curbs!)
         mg.cyl(obj, "duct_insul", -3.25, dv, zf + 0.01, zf + 0.71, 0.22, segs=14)
         mg.cyl(obj, "galvanized", 5.32, dv, zf + 0.01, zf + 0.47, 0.22, segs=14)
-    # Color-Coded Chilled Water (Green), Hot Water (Red), and Copper Domestic Process Piping along Catwalk!
-    mg.pipe(obj, "pipe_green", (-1.18, -16.5, zf + 1.24), (-1.18, 16.5, zf + 1.24), 0.055, segs=10)
-    mg.pipe(obj, "pipe_red", (-1.18, -16.5, zf + 1.04), (-1.18, 16.5, zf + 1.04), 0.055, segs=10)
-    mg.pipe(obj, "copper", (1.18, -16.5, zf + 1.18), (1.18, 16.5, zf + 1.18), 0.038, segs=10)
+    mg.pipe(obj, "pipe_green", (-1.18, -16.5, zf + 1.40), (-1.18, 16.5, zf + 1.40), 0.048, segs=10)
+    mg.pipe(obj, "pipe_red", (-1.42, -16.5, zf + 1.40), (-1.42, 16.5, zf + 1.40), 0.048, segs=10)
+    mg.pipe(obj, "copper", (1.24, -16.5, zf + 1.40), (1.24, 16.5, zf + 1.40), 0.036, segs=10)
+    for tv in range(-14, 15, 4):
+        mg.box(obj, "galvanized", -1.56, -1.04, tv - 0.03, tv + 0.03, zf + 1.31, zf + 1.345)
+        mg.pipe(obj, "galvanized", (-1.52, float(tv), zf + 1.35), (-1.52, float(tv), Z_ROOF - 0.11), 0.010, segs=6)
+        mg.pipe(obj, "galvanized", (-1.08, float(tv), zf + 1.35), (-1.08, float(tv), Z_ROOF - 0.11), 0.010, segs=6)
+        mg.box(obj, "galvanized", 1.06, 1.42, tv - 0.03, tv + 0.03, zf + 1.32, zf + 1.355)
+        mg.pipe(obj, "galvanized", (1.10, float(tv), zf + 1.36), (1.10, float(tv), Z_ROOF - 0.11), 0.010, segs=6)
+        mg.pipe(obj, "galvanized", (1.38, float(tv), zf + 1.36), (1.38, float(tv), Z_ROOF - 0.11), 0.010, segs=6)
 
-    # 5. Open-Web Structural Steel Roof Bar-Joists & Industrial Ceiling Strip Lights across Full 2F Interstitial!
+    # 5. Open-Web Structural Steel Roof Bar-Joists (top/bottom chords + diagonal struts) & Strip Lights!
     for jv in range(-16, 17, 4):
         ju_max = 3.55 if jv >= 13 else 5.85
-        mg.box(obj, "steel_beam", -5.85, ju_max, jv - 0.06, jv + 0.06, Z_ROOF - 0.30, Z_ROOF - 0.08)
+        mg.box(obj, "steel_beam", -5.85, ju_max, jv - 0.045, jv + 0.045, Z_ROOF - 0.145, Z_ROOF - 0.108)
+        mg.box(obj, "steel_beam", -5.85, ju_max, jv - 0.045, jv + 0.045, Z_ROOF - 0.305, Z_ROOF - 0.270)
+        u_cur = -5.60
+        up_dir = True
+        while u_cur + 0.65 < ju_max:
+            za_d = (Z_ROOF - 0.270) if up_dir else (Z_ROOF - 0.145)
+            zb_d = (Z_ROOF - 0.145) if up_dir else (Z_ROOF - 0.270)
+            mg.pipe(obj, "steel_beam", (u_cur, float(jv), za_d), (u_cur + 0.65, float(jv), zb_d), 0.014, segs=6)
+            u_cur += 0.65
+            up_dir = not up_dir
     for lv in (-14.0, -10.0, -6.0, -2.0, 2.0, 6.0, 10.0, 14.0):
-        mg.box(obj, "led_white", -0.18, 0.18, lv - 0.75, lv + 0.75, Z_ROOF - 0.14, Z_ROOF - 0.09)
+        mg.box(obj, "led_white", -0.18, 0.18, lv - 0.75, lv + 0.75, Z_ROOF - 0.15, Z_ROOF - 0.11)
 
 
 # ---------------------------------------------------------------------------
 # PART 4: 100% NATIVE INVISIBLE CYCLES AREA LIGHTING (ALL 1F & 2F SPACES!)
 # ---------------------------------------------------------------------------
 def build_native_lighting(col, root):
-    def add_area(name, u, v, z, sx, sy, energy, color=(0.98, 0.98, 1.00)):
+    def add_area(name, u, v, z, sx, sy, energy, color=(0.98, 0.98, 1.00), up=False):
         ld = bpy.data.lights.new(name + "_Data", type='AREA')
         ld.shape = 'RECTANGLE'
         ld.size = sx
@@ -1558,7 +1686,7 @@ def build_native_lighting(col, root):
         ld.color = color
         lo = bpy.data.objects.new(name, ld)
         lo.location = uvz(u, v, z)
-        lo.rotation_euler = (0.0, 0.0, THETA)
+        lo.rotation_euler = (math.pi if up else 0.0, 0.0, THETA)
         lo.visible_camera = False
         lo.visible_glossy = False
         lo.visible_transmission = False
@@ -1590,14 +1718,16 @@ def build_native_lighting(col, root):
     add_area("VA2_L1_StorageN", -3.7, 15.4, z1, 3.2, 3.8, 180, (1.0, 0.98, 0.95))
     add_area("VA2_L1_Receiving", 0.5, 15.4, z1, 2.8, 3.8, 175, (1.0, 0.98, 0.95))
     add_area("VA2_L1_Office", 3.7, 9.6, z1, 3.2, 4.2, 190, (1.0, 0.96, 0.90))
-    add_area("VA2_L1_Stair", 4.8, 15.4, 4.95, 1.8, 3.2, 145, (1.0, 0.97, 0.92))
+    add_area("VA2_L1_Stair_Low", 4.7, 15.2, 2.75, 2.2, 3.8, 220, (1.0, 0.98, 0.94))
+    add_area("VA2_L1_Stair", 4.8, 15.4, 4.85, 1.8, 3.2, 165, (1.0, 0.97, 0.92))
 
-    # Level 2 Walkable HVAC Interstitial (Z = 4.95 m, illuminating catwalk, AHUs, BIBO HEPA banks & ductwork!)
-    z2 = 4.95
+    # Level 2 Walkable HVAC Interstitial (downward task + upward corrugated deck bounce lighting!)
+    z2 = 4.84
     for i, iv in enumerate((-14.0, -7.0, 0.0, 7.0, 14.0)):
-        add_area(f"VA2_L2_Interstitial_C{i + 1}", 0.0, iv, z2, 2.4, 4.8, 165, (1.0, 0.95, 0.86))
-        add_area(f"VA2_L2_Interstitial_W{i + 1}", -3.6, iv, z2, 2.6, 4.4, 125, (1.0, 0.95, 0.86))
-        add_area(f"VA2_L2_Interstitial_E{i + 1}", 3.6, iv, z2, 2.6, 4.4, 125, (1.0, 0.95, 0.86))
+        add_area(f"VA2_L2_Interstitial_C{i + 1}", 0.0, iv, z2, 2.4, 4.8, 175, (1.0, 0.96, 0.88))
+        add_area(f"VA2_L2_Interstitial_Up{i + 1}", 0.0, iv, 4.35, 3.2, 5.0, 110, (0.96, 0.98, 1.00), up=True)
+        add_area(f"VA2_L2_Interstitial_W{i + 1}", -3.6, iv, z2, 2.6, 4.4, 130, (1.0, 0.95, 0.86))
+        add_area(f"VA2_L2_Interstitial_E{i + 1}", 3.6, iv, z2, 2.6, 4.4, 130, (1.0, 0.95, 0.86))
 
 
 # ---------------------------------------------------------------------------
