@@ -1,0 +1,402 @@
+{
+  "building_id": "massing_first_street_towers_east_fste_c9b22d3",
+  "building_name": "First Street Towers, East / FSTE (1230 First St., R163)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend",
+  "asset_sha256": "183a99addc73ed48cee77df1eab0e86924d4777c464e636004066fbbd4378ff9",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T06:54:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.75,
+  "exterior_score": 8.65,
+  "interior_score": 6.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.85,
+      "deductions": [
+        {
+          "amount": 0.15,
+          "reason": "EXT-R1-2: Small render ground plane creates an unnatural dark navy-blue ocean horizon band reflected across upper-story windows (ext_01, ext_06, ext_10)."
+        }
+      ],
+      "notes": "0/370 blocked exterior glazing, crisp 4-sided pale Indiana limestone window surrounds, stacked 5-story wing-end limestone bay ribbons, twin-prow faceted bow glazing, and segmental-arched entry portals are well executed."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.25,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-1/2: Visible dark underside shadow slot/gap directly beneath the 2F faceted limestone bow projections where they meet the 1F brick/limestone cornice ledge (ext_09); West courtyard deciduous trees read as small stylized flat-plate bonsai sticks (ext_01..03, ext_11)."
+        }
+      ],
+      "notes": "Asymmetric H-plan massing, twin faceted limestone bow towers, 8 brick gables with limestone raking copings/slits, crisp FIRST STREET TOWERS portal signage & bronze plaque, and dark-bronze courtyard lamps/bollards closely match official photography and Esri aerial."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 651 asymmetric H-plan footprint (37.48 x 74.53 x 24.10 m) and analytical non-overlapping charcoal-slate multi-gable roof match esri_z19_fste_aerial.jpg cleanly in ext_11 and ext_12."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.0,
+      "deductions": [
+        {
+          "amount": 0.3,
+          "reason": "EXT-R1-1: West courtyard trees use sparse horizontal flat leaf plates on small stick trunks rather than natural fuller deciduous canopy forms or lush evergreen landscaping."
+        },
+        {
+          "amount": 0.2,
+          "reason": "EXT-R1-2: Undersized render ground plane leaves a stark dark navy-blue void band across the horizon of ext_02..05, ext_07..08, and ext_11."
+        }
+      ],
+      "notes": "Purdue variegated running-bond brick, warm cream Indiana limestone, charcoal architectural slate shingles, and continuous multi-frond evergreen foundation hedges look crisp."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.55,
+      "deductions": [
+        {
+          "amount": 0.3,
+          "reason": "EXT-R1-1: The two angled West courtyard Y-fork concrete sidewalks cut directly through the trunks/bases of the two inner courtyard trees (ext_01, ext_12)."
+        },
+        {
+          "amount": 0.15,
+          "reason": "EXT-R1-2: Dark navy horizon void band appears across 7 exterior views (ext_02..05, ext_07..08, ext_11)."
+        }
+      ],
+      "notes": "0/0 SAT overlaps and 27/27 fresh post-save renders confirmed; resolving the walkway-tree collision, bow soffit gap, and render horizon will bring exterior straight to 10.0/10.0."
+    }
+  },
+  "interior": {
+    "score": 6.75,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.65,
+        "deductions": [
+          {
+            "amount": 0.5,
+            "reason": "INT-R1-1: In int_08_f1_ada_restroom.png, a thin floating toilet partition panel cuts straight through the middle of the giant clear exterior window (exposing the toilet directly to the main West courtyard), vanity countertop sink cutouts show raw tan cabinet wood instead of recessed porcelain sink bowls, and the vanity cabinet floats ~12 cm off the tile floor without a toe-kick (lower cabinets in int_04_f1_community_kitchenette.png also float off the floor on the right without a toe-kick)."
+          },
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-2: In int_09_f2_west_bow_living_room.png, raw exterior red brick (under center-left window) and a bright green exterior lawn/slab gap (behind left potted plant) visibly peek into the 2F bow living room along the floor-to-wall perimeter."
+          },
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-2: In int_12_north_fire_stairwell.png, the upper concrete stair flight cuts diagonally across the top half of the exterior window and thin horizontal sunlight slits shine through gaps between stair treads and risers; visible seams also appear at right edge of fireplace column (int_03), back wall floor gap in Music Practice (int_06), back-right corner of Laundry (int_07), and top-right elevator shaft ceiling hairline (int_11)."
+          }
+        ],
+        "notes": "Full 6-floor H-plan zoning is ambitious and well structured, but the restroom stall/window collision, bow living room brick/lawn bleed, stair tread slits/window overlap, and floating cabinet bases must be sealed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.5,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-1: ADA restroom layout places an open toilet directly beneath a giant clear courtyard window split by a stall partition (int_08)."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-4: 2F corridor carpet runner stops abruptly mid-hall leaving a dark unlit barren cavern at the north wing junction (int_11)."
+          }
+        ],
+        "notes": "1F Grand Lobby desk & conical pendants match purdue_first_street_towers_openhouse_2009.jpg nicely; 22-room single-suite clusters with private en-suite baths match Purdue Residences specs."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.2,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-3: All computer monitors are blank flat baby-blue or grey rectangles with no bezels or UI graphics (int_02, int_05, int_10); swivel office chairs have a vertical white steel post poking through the back of flat sharp-edged rectangular plank backrests (int_05, int_10); sofas are razor-sharp square boxes with spherical yellow ball pillows (int_02, int_03, int_09)."
+          },
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-4: Titan Club billiard table has no pockets, no cues, and 1 lone ball on flat felt (int_03); Activity Room printer is a plain white box + dark slab (int_05); Music Practice piano sheet music is a blank white card (int_06); 2F coffee bar has a blank grey cube microwave and solid featureless upper cabinet slab (int_09); single suite desk has no drawer lines/pulls, keyboard, lamp, or books (int_10)."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-4: Resident Laundry (int_07) framing is dominated by an overexposed empty pure-white folding table filling the bottom third with zero laundry baskets, clothes, or detergent."
+          }
+        ],
+        "notes": "1F Lobby (int_01), Community Kitchenette upper detail (int_04), and framed Purdue artwork are strong anchors; upgrading furniture ergonomics, monitor graphics, and room props will elevate every space to 10/10."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-1: Restroom exterior window (int_08) uses clear glass directly over a toilet overlooking the public courtyard instead of frosted privacy glazing."
+          },
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-4: Far north wing corridor in int_11 is dark and unlit."
+          },
+          {
+            "amount": 0.15,
+            "reason": "EXT-R1-2: Undersized exterior ground plane leaves a dark blue ocean horizon stripe visible outside windows in int_01, int_02, int_05, int_09, and int_11."
+          }
+        ],
+        "notes": "174/174 native invisible Cycles AREA lights (0 bad_visible_lights) and 10/10 packed RGBA textures pass technically, and inward-facing single-sheet glazing is crystal clear."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "views": [
+          "int_08_f1_ada_restroom.png",
+          "int_04_f1_community_kitchenette.png"
+        ],
+        "summary": "Fix ADA restroom partition splitting clear exterior window, add recessed porcelain sink basins, frosted privacy glass, and grounded cabinet toe-kicks.",
+        "details": "In int_08_f1_ada_restroom.png: 1) Reconfigure stalls so NO partition panel touches or splits the exterior window, with full floor-mounted pilasters, headrails, chrome latches/hinges, TP dispenser, soap/paper-towel dispensers, and waste bin; 2) apply frosted privacy glazing to restroom exterior windows; 3) install real recessed white porcelain undermount sink bowls with chrome drains & curved faucets inside the countertop cutouts (eliminating exposed tan cabinet wood inside the holes); 4) add grounded dark recessed toe-kick plinths under the restroom vanity (int_08) AND under the lower cabinets in int_04_f1_community_kitchenette.png so neither cabinet floats above the tile floor."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "views": [
+          "int_09_f2_west_bow_living_room.png",
+          "int_12_north_fire_stairwell.png",
+          "int_03_f1_titan_club_lounge.png",
+          "int_06_f1_music_practice_suite.png",
+          "int_07_f1_resident_laundry.png",
+          "int_11_f2_corridor_elevators.png"
+        ],
+        "summary": "Seal exterior brick & lawn gap inside 2F Bow Living Room, fix stairwell tread light-slits & stair-window overlap, and close wall/ceiling seams.",
+        "details": "1) In int_09_f2_west_bow_living_room.png, seal the faceted bow window floor-to-wall perimeter so zero raw exterior red brick (under center-left window) and zero bright green lawn/slab gap (behind left potted plant) appear indoors. 2) In int_12_north_fire_stairwell.png, close the thin sunlight slits between stair treads and risers with solid monolithic concrete flights + smooth underside soffits, and adjust stairwell window vertical alignment so the upper concrete stair flight does not cut diagonally across the top half of the exterior window. 3) Seal the bright vertical light-leak sliver on the right side of the fireplace chimney breast (int_03), the floor-to-wall gap along the back wall of Music Practice (int_06, add baseboard), the back-right vertical corner seam in Laundry (int_07), and the top-right elevator shaft ceiling hairline (int_11)."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "views": [
+          "int_02_f1_lobby_to_west_portal.png",
+          "int_03_f1_titan_club_lounge.png",
+          "int_05_f1_activity_computer.png",
+          "int_09_f2_west_bow_living_room.png",
+          "int_10_f2_single_suite_ensuite.png"
+        ],
+        "summary": "Add packed screen graphics on all monitors, fix clipping office chair backs, and upgrade boxy sofas/sphere pillows.",
+        "details": "1) Replace all blank flat baby-blue/grey monitor slabs (int_02 reception desk, int_05 3 computer workstations, int_10 dorm desk) with crisp packed UI screen textures, dark bezels, keyboards & mice. 2) Fix swivel office chairs (int_05, int_10) where a vertical white steel post pokes through the back of flat sharp-edged rectangular plank backrests — upgrade both swivel chairs and blue study chairs to smooth curved ergonomic backs. 3) Upgrade razor-sharp box sofas with round yellow ball pillows (int_02, int_03, int_09) to plush beveled cushions and natural square/ellipsoid throw pillows."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "views": [
+          "int_03_f1_titan_club_lounge.png",
+          "int_05_f1_activity_computer.png",
+          "int_06_f1_music_practice_suite.png",
+          "int_07_f1_resident_laundry.png",
+          "int_09_f2_west_bow_living_room.png",
+          "int_10_f2_single_suite_ensuite.png",
+          "int_11_f2_corridor_elevators.png"
+        ],
+        "summary": "Enrich room props (billiards, printer, laundry, 2F coffee bar, dorm suite, sheet music) and light/carpet the far 2F corridor.",
+        "details": "1) int_03: add recessed corner/side pockets, cue rack/cues, and racked billiard balls on the pool table + subtle TV screen content. 2) int_05: replace the white cube + dark slab printer with a detailed multi-tray campus print kiosk (paper drawers, control panel, output slot) + wall whiteboard. 3) int_06: add printed musical score texture to the piano sheet music stand. 4) int_07: reframe/pull camera slightly so the overexposed white foreground table doesn't fill the bottom third, and add hollow laundry baskets with folded clothes, detergent bottles & lower table shelves. 5) int_09: add cabinet door seams/pulls to the 2F coffee bar upper wall cabinet and detail the microwave (window + keypad). 6) int_10: add drawer fronts/pulls on desk pedestal, desk lamp/books/keyboard, and richer bed/headboard framing. 7) int_11: illuminate the far north wing corridor and extend the carpet runner continuously into the wing junction."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_first_street_towers_east_fste_c9b22d3/README.md",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f1.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f2.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f3.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_01_f1_grand_lobby_desk.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_02_f1_lobby_to_west_portal.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_03_f1_titan_club_lounge.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_04_f1_community_kitchenette.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_05_f1_activity_computer.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_06_f1_music_practice_suite.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_07_f1_resident_laundry.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_08_f1_ada_restroom.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_09_f2_west_bow_living_room.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_10_f2_single_suite_ensuite.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_11_f2_corridor_elevators.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_12_north_fire_stairwell.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/esri_z19_fste_aerial.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_2009_exterior.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/first_street_towers_exterior_official_640x360.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_first_street_towers_east_fste_c9b22d3/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_01_west_courtyard_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_02_sw_oblique_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_03_nw_oblique_first_st.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_04_north_elev_first_st.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_05_ne_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_06_east_courtyard_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_07_se_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_08_south_elev.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_09_west_entry_closeup.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_10_sw_gable_bay_closeup.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_exterior/ext_12_aerial_roof_top.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f1.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f2.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/cutaway_f3.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_01_f1_grand_lobby_desk.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_02_f1_lobby_to_west_portal.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_03_f1_titan_club_lounge.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_04_f1_community_kitchenette.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_05_f1_activity_computer.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_06_f1_music_practice_suite.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_07_f1_resident_laundry.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_08_f1_ada_restroom.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_09_f2_west_bow_living_room.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_10_f2_single_suite_ensuite.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_11_f2_corridor_elevators.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r01/renders_interior/int_12_north_fire_stairwell.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": [
+        "ext_01_west_courtyard_hero.png",
+        "ext_02_sw_oblique_hero.png",
+        "ext_03_nw_oblique_first_st.png",
+        "ext_11_aerial_sw_oblique.png",
+        "ext_12_aerial_roof_top.png"
+      ],
+      "summary": "Fix West courtyard Y-walkways colliding through tree trunks and upgrade flat-plate bonsai trees.",
+      "details": "In ext_01 and ext_12, the two angled Y-fork concrete sidewalks pass directly through the trunks/bases of the two inner courtyard trees, and all 4 trees read as small stylized flat-plate bonsai sticks. Relocate trees cleanly into the open lawn triangles well clear of all concrete walkways (with dark-bark mulch rings) and sculpt fuller multi-tier natural deciduous canopies."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "views": [
+        "ext_01_west_courtyard_hero.png",
+        "ext_02_sw_oblique_hero.png",
+        "ext_03_nw_oblique_first_st.png",
+        "ext_04_north_elev_first_st.png",
+        "ext_05_ne_oblique.png",
+        "ext_07_se_oblique.png",
+        "ext_08_south_elev.png",
+        "ext_09_west_entry_closeup.png",
+        "ext_11_aerial_sw_oblique.png"
+      ],
+      "summary": "Seal dark underside slot under 2F faceted limestone bow projections and enlarge render ground plane to eliminate dark navy horizon void.",
+      "details": "1) Close the visible dark underside shadow slot beneath the 2F faceted limestone bow projections where they meet the 1F cornice ledge (ext_09) with a solid limestone soffit/corbel return. 2) Enlarge the temporary render ground plane in render_fste_r01.py to >= 2,000 m so the stark dark navy-blue ocean horizon band disappears from exterior views and upper window reflections."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_08_f1_ada_restroom.png",
+        "int_04_f1_community_kitchenette.png"
+      ],
+      "summary": "Fix ADA restroom stall splitting clear exterior window, hollow vanity sink cutouts, and floating cabinet bases.",
+      "details": "See interior.findings INT-R1-1."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": [
+        "int_09_f2_west_bow_living_room.png",
+        "int_12_north_fire_stairwell.png",
+        "int_03_f1_titan_club_lounge.png",
+        "int_06_f1_music_practice_suite.png",
+        "int_07_f1_resident_laundry.png",
+        "int_11_f2_corridor_elevators.png"
+      ],
+      "summary": "Seal exterior brick & lawn gap inside 2F Bow Living Room, fix stairwell tread slits & stair-window overlap, and close wall/ceiling seams.",
+      "details": "See interior.findings INT-R1-2."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": [
+        "int_02_f1_lobby_to_west_portal.png",
+        "int_03_f1_titan_club_lounge.png",
+        "int_05_f1_activity_computer.png",
+        "int_09_f2_west_bow_living_room.png",
+        "int_10_f2_single_suite_ensuite.png"
+      ],
+      "summary": "Add packed screen graphics on all monitors, fix clipping office chair backs, and upgrade boxy sofas/sphere pillows.",
+      "details": "See interior.findings INT-R1-3."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "views": [
+        "int_03_f1_titan_club_lounge.png",
+        "int_05_f1_activity_computer.png",
+        "int_06_f1_music_practice_suite.png",
+        "int_07_f1_resident_laundry.png",
+        "int_09_f2_west_bow_living_room.png",
+        "int_10_f2_single_suite_ensuite.png",
+        "int_11_f2_corridor_elevators.png"
+      ],
+      "summary": "Enrich room props (billiards, printer, laundry, 2F coffee bar, dorm suite, sheet music) and light/carpet the far 2F corridor.",
+      "details": "See interior.findings INT-R1-4."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Exact East-tower as-built interior CAD plans are not publicly published; room clusters, living rooms, and amenities are plausible reconstructions grounded in Purdue Residences specifications and purdue_first_street_towers_openhouse_2009.jpg."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend independently verified as 183a99addc73ed48cee77df1eab0e86924d4777c464e636004066fbbd4378ff9 (6,100,593 bytes), matching r01/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 4 primary visual sources verified (esri_z19_fste_aerial.jpg, purdue_first_street_towers_2009_exterior.jpg, first_street_towers_exterior_official_640x360.jpg, purdue_first_street_towers_openhouse_2009.jpg) plus Purdue GIS FID 651 GeoJSON and Purdue Residences HTML."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior finding groups (EXT-R1-1..2) and 4 interior finding groups (INT-R1-1..4) require r02 resolution prior to 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check and r01/fresh_open_check.json match exact saved SHA (186 objects, 11 meshes, 301,942 verts / 202,666 faces, 0/0 strict 2D-clipped SAT overlaps, 0/370 blocked glazing), AND 27/27 PNG renders strictly post-date .blend mtime (dt = +143.38s to +992.52s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_first_street_towers_east_fste_c9b22d3, Collection Asset_massing_first_street_towers_east_fste_c9b22d3, Root AssetRoot_massing_first_street_towers_east_fste_c9b22d3, 0 leaked objects, 0 cameras, 0 fonts, 0/174 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 10/10 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms identity world bounds [-875.2369, -317.0293, -0.1] to [-837.7539, -242.4952, 23.996] (37.483 x 74.5341 x 24.096 m) aligned to Purdue GIS FID 651 and esri_z19_fste_aerial.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
