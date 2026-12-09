@@ -19,9 +19,12 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from marwood_core import OX, OY, UX, UY, VX, VY, to_world
 
-# Allow revision folder override via --rev r01 (default r01)
+# Allow revision folder override via --rev r01 (default r01), optional --only prefixes, and --worker/--total sharding
 REV = "r01"
 AUDIT_ONLY = False
+ONLY_PREFIXES = None
+WORKER_IDX = 0
+WORKER_TOTAL = 1
 if "--" in sys.argv:
     args = sys.argv[sys.argv.index("--") + 1:]
     for i, a in enumerate(args):
@@ -29,6 +32,12 @@ if "--" in sys.argv:
             REV = args[i + 1]
         elif a == "--audit-only":
             AUDIT_ONLY = True
+        elif a == "--only" and i + 1 < len(args):
+            ONLY_PREFIXES = tuple(p.strip() for p in args[i + 1].split(",") if p.strip())
+        elif a == "--worker" and i + 1 < len(args):
+            WORKER_IDX = int(args[i + 1])
+        elif a == "--total" and i + 1 < len(args):
+            WORKER_TOTAL = int(args[i + 1])
 
 OUT_DIR = Path(__file__).resolve().parent / REV
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -361,7 +370,7 @@ def render_views():
         ("ext_08_oblique_nw.png",          (-16.0, 35.0,  9.5), ( 5.5, 17.5,  3.2), 28.0, None, 0.0),
         ("ext_09_oblique_se.png",          ( 28.0,-13.0,  9.5), ( 7.5, 10.5,  3.2), 28.0, None, 0.10),
         ("ext_10_oblique_ne.png",          ( 29.0, 39.0,  9.5), ( 8.0, 18.0,  3.2), 28.0, None, 0.10),
-        ("ext_11_aerial_top.png",          (  6.8, 15.0, 38.0), ( 6.8, 15.0,  3.0), None, 43.0, 0.0),
+        ("ext_11_aerial_top.png",          (  6.8, 15.0, 44.0), ( 6.8, 15.0,  3.0), None, 52.0, 0.0),
 
         # --- 11 INTERIOR ROOM VIEWS (exposure +0.55 for inviting well-lit photography!) ---
         ("int_01_foyer_stair.png",         ( 1.75,  8.10, 2.35), ( 5.20, 10.20, 2.15), 22.0, None, 0.55),
@@ -371,13 +380,20 @@ def render_views():
         ("int_05_study_alcove.png",        ( 5.80,  1.25, 2.35), ( 8.20,  3.60, 1.95), 22.0, None, 0.55),
         ("int_06_dining_hall.png",         ( 1.45, 21.40, 2.50), ( 5.20, 27.60, 1.95), 22.0, None, 0.50),
         ("int_07_commercial_kitchen.png",  ( 8.20, 21.85, 2.45), (11.50, 27.60, 1.90), 20.0, None, 0.50),
-        ("int_08_bathroom_1f.png",         ( 6.55, 11.75, 2.35), ( 9.85, 13.15, 1.80), 19.0, None, 0.55),
+        ("int_08_bathroom_1f.png",         ( 7.95, 11.65, 2.18), (10.15, 12.50, 1.55), 15.0, None, 0.55),
         ("int_09_bedroom_101.png",         ( 8.25, 16.20, 2.35), (13.40, 18.60, 1.85), 22.0, None, 0.55),
         ("int_10_suite_201_front_gable.png",( 4.35, 14.50, 5.25), ( 0.40, 14.50, 4.95), 20.0, None, 0.55),
         ("int_11_suite_202_2f_hall.png",   ( 8.25, 17.70, 5.25), (13.80, 17.70, 4.95), 20.0, None, 0.55),
     ]
 
-    for fname, loc, tgt, lens, ortho, exp in views:
+    def _wanted(fname, idx):
+        if ONLY_PREFIXES is not None:
+            return any(fname.startswith(p) for p in ONLY_PREFIXES)
+        return (idx % WORKER_TOTAL) == WORKER_IDX
+
+    for idx, (fname, loc, tgt, lens, ortho, exp) in enumerate(views):
+        if not _wanted(fname, idx):
+            continue
         scene.view_settings.exposure = exp
         cam = make_cam(scene, "TmpCam", loc, tgt, lens=lens or 28.0, ortho_scale=ortho)
         scene.render.filepath = str(OUT_DIR / fname)
@@ -388,9 +404,15 @@ def render_views():
     gnd_tmp = bpy.data.objects.get("TmpReviewGroundHorizon")
     if gnd_tmp:
         gnd_tmp.hide_render = True
-    _render_cutaway(scene, "plan_01_floor1_cutaway.png", z_cut=3.40, cam_loc=(6.8, 15.0, 28.0), cam_tgt=(6.8, 15.0, 1.2), ortho_scale=38.0)
-    _render_cutaway(scene, "plan_02_floor2_cutaway.png", z_cut=5.95, cam_loc=(6.8, 12.5, 24.0), cam_tgt=(6.8, 12.5, 4.4), ortho_scale=23.5, z_min_cut=3.85, hide_roof=True)
-    _render_cutaway(scene, "plan_03_section_oblique.png", z_cut=3.45, cam_loc=(-11.0, -7.0, 18.5), cam_tgt=(6.8, 14.5, 1.8), lens=30.0)
+    cutaways = [
+        ("plan_01_floor1_cutaway.png", dict(z_cut=3.40, cam_loc=(6.8, 15.2, 32.0), cam_tgt=(6.8, 15.2, 1.2), ortho_scale=48.0)),
+        ("plan_02_floor2_cutaway.png", dict(z_cut=5.95, cam_loc=(6.8, 12.5, 26.0), cam_tgt=(6.8, 12.5, 4.4), ortho_scale=28.5, z_min_cut=2.10, hide_roof=True)),
+        ("plan_03_section_oblique.png", dict(z_cut=3.45, cam_loc=(-11.0, -7.0, 18.5), cam_tgt=(6.8, 14.5, 1.8), lens=30.0)),
+    ]
+    for c_i, (fname, kw) in enumerate(cutaways):
+        if not _wanted(fname, len(views) + c_i):
+            continue
+        _render_cutaway(scene, fname, **kw)
 
 
 def _render_cutaway(scene, fname, z_cut, cam_loc, cam_tgt, ortho_scale=None, lens=30.0, z_min_cut=None, hide_roof=False):
@@ -432,7 +454,10 @@ def _render_cutaway(scene, fname, z_cut, cam_loc, cam_tgt, ortho_scale=None, len
 
 if __name__ == "__main__":
     t0 = time.time()
-    rep = run_audit()
+    if WORKER_IDX == 0 and ONLY_PREFIXES is None:
+        rep = run_audit()
+    else:
+        bpy.ops.wm.open_mainfile(filepath=str(BLEND_PATH))
     if not AUDIT_ONLY:
         render_views()
-        print(f"Completed 25 post-save Cycles views in {time.time() - t0:.1f}s -> {OUT_DIR}")
+        print(f"Completed Cycles views (worker {WORKER_IDX}/{WORKER_TOTAL}) in {time.time() - t0:.1f}s -> {OUT_DIR}")

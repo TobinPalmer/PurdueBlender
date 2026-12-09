@@ -179,41 +179,36 @@ class MeshGroup:
                          cap_bot=(k == 0), cap_top=(k == len(profile) - 2))
 
     def add_organic_shrub(self, uc, vc, z0, rx, ry, h, mat_main="MRW_Foliage", mat_dark="MRW_FoliageDark", seed=1):
-        """Dense fine-leaved multi-stem botanical foundation shrub (branching woody twigs + layered oval foliage sprays — zero faceted blobs!)."""
+        """Dense, lush, multi-tiered dark-evergreen botanical foundation shrub (rich inner sprigs + ~180 angled leaves — zero sparse twigs or faceted blobs!)."""
         rng = random.Random(seed)
-        # 6 inner branching woody stems fanning outward from mulch base
-        for s in range(6):
-            ang = 2.0 * math.pi * s / 6.0 + rng.uniform(-0.2, 0.2)
-            r_tip = min(rx, ry) * rng.uniform(0.32, 0.56)
-            sh = h * rng.uniform(0.45, 0.72)
-            self.add_cyl(uc + 0.03 * math.cos(ang), vc + 0.03 * math.sin(ang), 0.018, z0, z0 + sh * 0.55,
-                         "MRW_Bark", segs=5, r_top=0.012)
-            self.add_cyl(uc + r_tip * 0.5 * math.cos(ang), vc + r_tip * 0.5 * math.sin(ang), 0.012,
-                         z0 + sh * 0.45, z0 + sh, "MRW_Bark", segs=5, r_top=0.007)
-        # ~72 delicate small natural angled oval leaves distributed in dense multi-layer botanical canopy!
-        n_leaves = 72
+        # 5 short inner woody root stems tucked deep inside the dense evergreen foliage
+        for s in range(5):
+            ang = 2.0 * math.pi * s / 5.0 + rng.uniform(-0.2, 0.2)
+            self.add_cyl(uc + 0.03 * math.cos(ang), vc + 0.03 * math.sin(ang), 0.015, z0, z0 + h * 0.42,
+                         "MRW_Bark", segs=5, r_top=0.008)
+        # 180 dense overlapping botanical leaf-fronds distributed across 3 concentric canopy shells (inner shadow core + mid + outer tips!)
+        n_leaves = 180
         for i in range(n_leaves):
-            # Golden-angle spiral distribution on a natural organic mound shell
             t = (i + 0.5) / n_leaves
-            phi = math.acos(1.0 - 0.88 * t)  # 0 at top -> ~83 deg near base
-            theta = i * 2.399963 + rng.uniform(-0.18, 0.18)
-            r_shell = rng.uniform(0.55, 1.02)
+            phi = math.acos(1.0 - 0.96 * t)  # full dome right down to mulch base!
+            theta = i * 2.399963 + rng.uniform(-0.15, 0.15)
+            # 3 radial density layers so shrub reads rich, deep and non-transparent from every angle
+            layer = i % 3
+            r_shell = rng.uniform(0.32, 0.58) if layer == 0 else (rng.uniform(0.58, 0.84) if layer == 1 else rng.uniform(0.80, 1.04))
             lu = uc + rx * r_shell * math.sin(phi) * math.cos(theta)
             lv = vc + ry * r_shell * math.sin(phi) * math.sin(theta)
-            lz = z0 + h * (0.10 + 0.88 * math.cos(phi)) * rng.uniform(0.88, 1.05)
-            lz = max(z0 + 0.04, lz)
-            # Small natural botanical leaf diamond (8-12 cm long, 5-7 cm wide) tilted outward along radial branch direction
-            ll = min(rx, ry) * rng.uniform(0.24, 0.36)
-            lw = ll * rng.uniform(0.52, 0.68)
+            lz = z0 + h * (0.04 + 0.94 * math.cos(phi)) * rng.uniform(0.86, 1.04)
+            lz = max(z0 + 0.03, lz)
+            ll = min(rx, ry) * rng.uniform(0.28, 0.44)
+            lw = ll * rng.uniform(0.56, 0.76)
             dx, dy = math.cos(theta), math.sin(theta)
             px, py = -dy, dx
-            tilt_z = rng.uniform(0.02, 0.06) * (1.0 - 0.6 * t)
-            p_base = (lu - dx * ll * 0.30, lv - dy * ll * 0.30, lz - tilt_z * 0.5)
-            p_tip = (lu + dx * ll * 0.70, lv + dy * ll * 0.70, lz + tilt_z)
-            p_l = (lu + dx * ll * 0.15 + px * lw * 0.5, lv + dy * ll * 0.15 + py * lw * 0.5, lz + tilt_z * 0.4)
-            p_r = (lu + dx * ll * 0.15 - px * lw * 0.5, lv + dy * ll * 0.15 - py * lw * 0.5, lz + tilt_z * 0.4)
-            mat = mat_main if (i % 3 != 0) else mat_dark
-            # Slight thickness / folded leaf (two angled tris/quad so crisp from all viewing angles, zero coplanar SAT!)
+            tilt_z = rng.uniform(-0.02, 0.07) * (1.0 - 0.5 * t)
+            p_base = (lu - dx * ll * 0.35, lv - dy * ll * 0.35, lz - tilt_z * 0.4)
+            p_tip = (lu + dx * ll * 0.65, lv + dy * ll * 0.65, lz + tilt_z)
+            p_l = (lu + dx * ll * 0.12 + px * lw * 0.5, lv + dy * ll * 0.12 + py * lw * 0.5, lz + tilt_z * 0.5 + 0.015)
+            p_r = (lu + dx * ll * 0.12 - px * lw * 0.5, lv + dy * ll * 0.12 - py * lw * 0.5, lz + tilt_z * 0.5 - 0.010)
+            mat = mat_dark if (layer == 0 or i % 4 == 0) else mat_main
             self.add_quad(p_base, p_r, p_tip, p_l, mat)
 
     def add_indoor_plant(self, uc, vc, z0, h=0.85, seed=7):
@@ -470,6 +465,12 @@ def build_materials():
     m["MRW_FireGlow"] = _make_pbr("MRW_FireGlow", (0.85, 0.36, 0.06), rough=0.40)
     m["MRW_FireGlow"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.44, 0.08, 1.0)
     m["MRW_FireGlow"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 4.0
+    m["MRW_LampShade"] = _make_pbr("MRW_LampShade", (0.96, 0.90, 0.76), rough=0.35)
+    m["MRW_LampShade"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.91, 0.72, 1.0)
+    m["MRW_LampShade"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.4
+    m["MRW_EmeraldShade"] = _make_pbr("MRW_EmeraldShade", (0.04, 0.34, 0.14), rough=0.18)
+    m["MRW_EmeraldShade"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.08, 0.42, 0.18, 1.0)
+    m["MRW_EmeraldShade"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.65
 
     # 12 bespoke packed RGBA textures
     m["MRW_Tex_GableSign"] = _make_tex_mat("MRW_Tex_GableSign", "marwood_gable_sign.png", alpha_cutout=True, rough=0.68)

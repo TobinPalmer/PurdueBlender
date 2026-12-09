@@ -1,15 +1,52 @@
 """Detailed, zero-SAT cooperative house furniture library for Marwood Cooperative (FID 827)."""
+import math
+from marwood_core import to_world
+
+
+def _add_rounded_pillow_box(mg, uc, vc, z0, facing, f0, f1, s0, s1, za, zb, mat, bevel=0.045):
+    """Emit a smoothly beveled/chamfered plush cushion prism (no razor-sharp 90-degree LEGO edges!)."""
+    def pt(f, s, z):
+        if facing == "+u":
+            return (uc + f, vc + s, z0 + z)
+        elif facing == "-u":
+            return (uc - f, vc - s, z0 + z)
+        elif facing == "+v":
+            return (uc - s, vc + f, z0 + z)
+        else:
+            return (uc + s, vc - f, z0 + z)
+
+    b = min(bevel, (f1 - f0) * 0.28, (s1 - s0) * 0.28, (zb - za) * 0.35)
+    # 3 stacked bevel slices (bottom chamfer -> full waist -> top chamfer) using clean outward quads!
+    rings = [
+        (f0 + b, f1 - b, s0 + b, s1 - b, za),
+        (f0,     f1,     s0,     s1,     za + b),
+        (f0,     f1,     s0,     s1,     zb - b),
+        (f0 + b, f1 - b, s0 + b, s1 - b, zb),
+    ]
+    # Note: local (f, s, z) is ALWAYS right-handed (f x s = +z) for all 4 facing directions!
+    # Verify: +u -> (u,v,z); -u -> (-u,-v,z); +v -> (-u_is_s, +v_is_f => f=(0,1), s=(-1,0), f x s = +z!); -v -> (s=+u, f=-v => f=(0,-1), s=(1,0), f x s = +z!)
+    def ring_pts(r):
+        fa, fb, sa, sb, z = r
+        return [pt(fa, sa, z), pt(fb, sa, z), pt(fb, sb, z), pt(fa, sb, z)]
+
+    rp = [ring_pts(r) for r in rings]
+    for k in range(3):
+        a, b_r = rp[k], rp[k + 1]
+        for i in range(4):
+            j = (i + 1) % 4
+            mg.add_quad(a[i], a[j], b_r[j], b_r[i], mat)
+    # Bottom & top caps
+    mg.add_quad(rp[0][0], rp[0][3], rp[0][2], rp[0][1], mat)
+    mg.add_quad(rp[3][0], rp[3][1], rp[3][2], rp[3][3], mat)
 
 
 def add_plush_sofa(mg, uc, vc, z0, facing="+u", length=2.05, depth=0.88, mat="MRW_SofaLeather"):
-    """Plush 3-seat sofa with FULL-HEIGHT CLOSED UPHOLSTERED BACK PANEL (0 rear cushion poke-through & 0 SAT!).
-    facing: '+u', '-u', '+v', '-v' (direction a seated person faces).
-    """
+    """Plush softly-beveled sofa with rolled rounded armrests, contoured cushions, FULL-HEIGHT closed rear panel & plump tilted throw pillows!"""
     hl = length * 0.5
     hd = depth * 0.5
+    arm_w = 0.16
 
     def loc(f0, f1, s0, s1, za, zb, m):
-        """f in [-hd, +hd] along facing dir (-hd=back, +hd=front); s in [-hl, +hl] along sofa length."""
         if facing == "+u":
             mg.add_box(uc + f0, uc + f1, vc + s0, vc + s1, z0 + za, z0 + zb, m)
         elif facing == "-u":
@@ -19,35 +56,31 @@ def add_plush_sofa(mg, uc, vc, z0, facing="+u", length=2.05, depth=0.88, mat="MR
         elif facing == "-v":
             mg.add_box(uc + s0, uc + s1, vc - f1, vc - f0, z0 + za, z0 + zb, m)
 
-    # 4 dark-oak legs (Z = 0.00..0.11)
+    # 4 tapered dark-oak legs (Z = 0.00..0.11)
     for sf in (-hd + 0.08, hd - 0.08):
         for ss in (-hl + 0.09, hl - 0.09):
-            loc(sf - 0.035, sf + 0.035, ss - 0.035, ss + 0.035, 0.00, 0.11, "MRW_DarkWood")
-    # Solid lower base frame (Z = 0.11..0.28)
-    loc(-hd, hd, -hl, hl, 0.11, 0.28, mat)
-    # Full-height closed rear back panel (f = -hd..-hd+0.15, Z = 0.28..0.86, inset cleanly between armrests!)
-    arm_w = 0.16
-    loc(-hd, -hd + 0.15, -hl + arm_w, hl - arm_w, 0.28, 0.86, mat)
-    # Left & right armrests (full depth -hd..hd, Z = 0.28..0.66)
-    loc(-hd, hd, -hl, -hl + arm_w, 0.28, 0.66, mat)
-    loc(-hd, hd, hl - arm_w, hl, 0.28, 0.66, mat)
-    # 3 plush pillow-top seat & backrest cushions + accent throw pillows (strictly in front of closed rear panel -> 0 SAT!)
+            loc(sf - 0.032, sf + 0.032, ss - 0.032, ss + 0.032, 0.00, 0.11, "MRW_DarkWood")
+    # Solid lower base deck (Z = 0.11..0.28)
+    _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd, hd, -hl, hl, 0.11, 0.28, mat, bevel=0.025)
+    # Full-height closed rear back panel (softly rounded top edge, inset cleanly between armrests!)
+    _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd, -hd + 0.15, -hl + arm_w, hl - arm_w, 0.28, 0.85, mat, bevel=0.04)
+    # Softly rolled rounded armrests on left & right (full depth -hd..hd, Z = 0.28..0.68)
+    _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd, hd, -hl, -hl + arm_w, 0.28, 0.68, mat, bevel=0.055)
+    _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd, hd, hl - arm_w, hl, 0.28, 0.68, mat, bevel=0.055)
+
+    # Smoothly beveled plush seat & backrest cushions (zero sharp boxy steps!)
     n_cush = 3 if length > 1.55 else (2 if length > 1.05 else 1)
-    cw = (length - 2 * arm_w - 0.025 * (n_cush + 1)) / n_cush
+    cw = (length - 2 * arm_w - 0.024 * (n_cush + 1)) / n_cush
     for i in range(n_cush):
-        sa = -hl + arm_w + 0.025 + i * (cw + 0.025)
+        sa = -hl + arm_w + 0.024 + i * (cw + 0.024)
         sb = sa + cw
-        loc(-hd + 0.16, hd - 0.02, sa, sb, 0.28, 0.41, mat)
-        loc(-hd + 0.18, hd - 0.05, sa + 0.025, sb - 0.025, 0.41, 0.455, mat)  # beveled pillow crown
-        # Backrest cushion resting strictly in front of closed rear panel
-        loc(-hd + 0.155, -hd + 0.31, sa + 0.015, sb - 0.015, 0.458, 0.80, mat)
-        loc(-hd + 0.175, -hd + 0.33, sa + 0.04, sb - 0.04, 0.50, 0.77, mat)
-    # Rolled armrest crown caps + cozy cream/burgundy accent throw pillow at corner!
-    loc(-hd + 0.02, hd - 0.02, -hl + 0.02, -hl + arm_w - 0.02, 0.66, 0.70, mat)
-    loc(-hd + 0.02, hd - 0.02, hl - arm_w + 0.02, hl - 0.02, 0.66, 0.70, mat)
+        _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd + 0.155, hd - 0.015, sa, sb, 0.282, 0.455, mat, bevel=0.048)
+        _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd + 0.155, -hd + 0.34, sa + 0.01, sb - 0.01, 0.458, 0.82, mat, bevel=0.055)
+
+    # Plump softly-rounded diamond-contoured throw pillows tucked cleanly at sofa corners (zero stiff brick blocks!)
     if length > 1.55:
-        loc(-hd + 0.335, -hd + 0.45, -hl + arm_w + 0.05, -hl + arm_w + 0.34, 0.46, 0.72, "MRW_BeddingCream")
-        loc(-hd + 0.335, -hd + 0.45, hl - arm_w - 0.34, hl - arm_w - 0.05, 0.46, 0.72, "MRW_BeddingBurgundy")
+        _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd + 0.345, -hd + 0.47, -hl + arm_w + 0.04, -hl + arm_w + 0.36, 0.46, 0.72, "MRW_BeddingCream", bevel=0.055)
+        _add_rounded_pillow_box(mg, uc, vc, z0, facing, -hd + 0.345, -hd + 0.47, hl - arm_w - 0.36, hl - arm_w - 0.04, 0.46, 0.72, "MRW_BeddingBurgundy", bevel=0.055)
 
 
 def add_dining_chair(mg, uc, vc, z0, facing="+u", wood="MRW_OakFurn", seat_mat="MRW_SofaLeather"):

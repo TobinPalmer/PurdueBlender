@@ -13,6 +13,15 @@ from marwood_furniture import (
     add_pool_table,
     add_framed_art,
 )
+from marwood_details import (
+    add_sculpted_toilet,
+    add_gooseneck_faucet,
+    add_mantel_clock,
+    add_cased_interior_door,
+    add_craftsman_ceiling_light,
+    add_billiard_pendant,
+    add_porthole_washer,
+)
 
 
 def add_interior(mg):
@@ -37,8 +46,9 @@ def add_interior(mg):
     mg.add_box(0.24, 1.29, 11.64, 17.36, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 1: None})
     # Left Transition Bay ceiling (u=1.04..1.29, v=17.60..20.65)
     mg.add_box(1.04, 1.29, 17.60, 20.65, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 1: None, 3: None})
-    # Rear NE Wing 2F floor (u=11.11..14.66, v=14.94..20.41)
-    mg.add_box(11.11, 14.66, 14.94, 20.41, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 0: None})
+    # Rear NE Wing 2F floor split cleanly around NE wing North wall (0 ceiling sliver in int_09 & 0 SAT!)
+    mg.add_box(11.11, 13.30, 14.94, 20.65, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 0: None, 1: None, 3: None})
+    mg.add_box(13.30, 14.66, 14.94, 20.41, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 0: None})
     # Rear SE Wing ceiling (u=11.11..14.14, v=2.09..6.78)
     mg.add_box(11.11, 14.14, 2.09, 6.78, zc1, z2, "MRW_OakFloor", face_mats={4: "MRW_CeilingWhite", 0: None})
 
@@ -74,6 +84,44 @@ def add_interior(mg):
         (21.60, 23.10, z1, z1 + 2.30),
         (24.60, 27.00, z1 + 0.96, z1 + 2.15),
     ], "MRW_TileWall", "MRW_PlasterInt")
+
+    # =========================================================================
+    # 2B. OAK INTERIOR DOORWAY CASINGS, HINGED PANELED DOORS & CONTINUOUS BASEBOARDS (INT-R1-2!)
+    # =========================================================================
+    # Wide communal cased archways (open & welcoming)
+    add_cased_interior_door(mg, "v", 7.33, pt, 1.80, 3.40, z1, z1 + 2.35, with_leaf=False)  # Foyer <-> Rec Lounge
+    add_cased_interior_door(mg, "v", 7.33, pt, 6.40, 7.60, z1, z1 + 2.30, with_leaf=False)  # Mudroom <-> Study
+    add_cased_interior_door(mg, "u", 6.20, pt, 8.40, 9.70, z1, z1 + 2.30, with_leaf=False)  # Foyer <-> Mudroom
+    add_cased_interior_door(mg, "v", 20.58, pt, 2.20, 4.80, z1, z1 + 2.40, with_leaf=False)  # Living <-> Dining
+    add_cased_interior_door(mg, "v", 20.58, pt, 8.00, 9.20, z1, z1 + 2.30, with_leaf=True, open_deg=65, swing_side=1)  # Hall -> Kitchen
+    add_cased_interior_door(mg, "u", 7.50, pt, 21.60, 23.10, z1, z1 + 2.30, with_leaf=False)  # Dining <-> Kitchen
+    # Private room doors with realistic solid-oak paneled door leaves!
+    # 1F Communal Bathroom privacy door (closed/slightly ajar 10 deg inward so stalls are NEVER exposed to Living Room!)
+    add_cased_interior_door(mg, "u", 6.20, pt, 12.20, 13.15, z1, z1 + 2.20, with_leaf=True, open_deg=10, swing_side=1, hinge_at_s0=True)
+    # 1F Bedroom 101 & 102 ajar paneled oak doors
+    add_cased_interior_door(mg, "u", 6.20, pt, 18.00, 19.05, z1, z1 + 2.25, with_leaf=True, open_deg=60, swing_side=1, hinge_at_s0=False)
+    add_cased_interior_door(mg, "u", 8.47, pt, 5.40, 6.45, z1, z1 + 2.25, with_leaf=True, open_deg=58, swing_side=1, hinge_at_s0=False)
+
+    # Continuous 11cm solid-oak Tudor baseboards along 1F main room walls (strictly proud 16mm, zero door/cabinet clash!)
+    bh = 0.11
+    # Living Room & Foyer baseboards
+    mg.add_box(6.114, 6.13, 10.60, 12.11, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(6.114, 6.13, 13.24, 13.45, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(6.114, 6.13, 15.75, 16.25, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(0.24, 0.256, 11.65, 17.35, z1, z1 + bh, "MRW_OakFurn")
+    # Rec Lounge & Study baseboards
+    mg.add_box(3.49, 6.31, 7.244, 7.26, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(8.384, 8.40, 0.70, 5.31, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(1.30, 8.38, 0.69, 0.706, z1, z1 + bh, "MRW_OakFurn")
+    # Dining Hall baseboards (start west baseboard at v=20.90 clear of return step -> 0 SAT!)
+    mg.add_box(0.79, 0.806, 20.90, 29.40, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(0.81, 4.55, 29.394, 29.41, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(7.414, 7.43, 23.19, 29.40, z1, z1 + bh, "MRW_OakFurn")
+    # Bedroom 101 baseboards (split cleanly around Kitchen doorway casing & NE wing North wall -> 0 SAT!)
+    mg.add_box(6.28, 7.90, 20.494, 20.51, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(9.30, 13.28, 20.494, 20.51, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(13.30, 14.64, 20.394, 20.41, z1, z1 + bh, "MRW_OakFurn")
+    mg.add_box(14.644, 14.66, 14.95, 20.39, z1, z1 + bh, "MRW_OakFurn")
 
     # =========================================================================
     # 3. ENTRY FOYER & CLOSED-RISER SOLID-OAK STAIRCASE (u = 1.29..6.13, v = 7.40..11.40)
@@ -149,9 +197,9 @@ def add_interior(mg):
     for kb in range(8):
         vb = 14.18 + kb * (0.84 / 7.0)
         mg.add_box(5.41, 5.43, vb - 0.008, vb + 0.008, z1 + 0.18, z1 + 0.90, "MRW_DarkMetal")
-    # Heavy solid-oak mantel shelf + brass clock + 2 intramural Purdue trophies!
+    # Heavy solid-oak mantel shelf + detailed arched walnut/brass mantel clock + 2 intramural Purdue trophies!
     mg.add_box(5.24, 5.45, 13.60, 15.60, z1 + 1.28, z1 + 1.38, "MRW_DarkWood")
-    mg.add_box(5.28, 5.42, 14.48, 14.72, z1 + 1.38, z1 + 1.62, "MRW_Brass")  # mantel clock
+    add_mantel_clock(mg, 5.345, 14.60, z1 + 1.38, facing="-u")
     for vt in (13.85, 15.35):
         mg.add_lathe(5.35, vt, [(z1 + 1.38, 0.06), (z1 + 1.44, 0.025), (z1 + 1.64, 0.075), (z1 + 1.68, 0.055)], "MRW_Brass", segs=10)
     # Framed Purdue Bell Tower Print above fireplace mantel (facing -u!)
@@ -252,6 +300,13 @@ def add_interior(mg):
     mg.add_box(10.42, 12.33, 28.48, 29.40, z1 + 1.95, z1 + 2.38, "MRW_Stainless")  # matching exhaust hood
     mg.add_box(11.02, 11.72, 28.82, 29.35, z1 + 2.38, zc1, "MRW_Stainless")  # vertical exhaust duct
     mg.add_box(10.55, 12.20, 29.35, 29.40, z1 + 1.48, z1 + 1.52, "MRW_Chrome")  # backsplash utensil rail
+    # 4 hanging dark-metal/stainless ladles & spatulas suspended neatly from the range backsplash rail!
+    for idx_u, uu in enumerate((10.82, 11.18, 11.54, 11.90)):
+        mg.add_cyl(uu, 29.34, 0.008, z1 + 1.18, z1 + 1.48, "MRW_Stainless", segs=6)
+        if idx_u % 2 == 0:
+            mg.add_box(uu - 0.042, uu + 0.042, 29.33, 29.35, z1 + 1.07, z1 + 1.18, "MRW_DarkMetal")  # spatula blade
+        else:
+            mg.add_lathe(uu, 29.34, [(z1 + 1.08, 0.025), (z1 + 1.13, 0.048), (z1 + 1.18, 0.014)], "MRW_Stainless", segs=8)  # ladle cup
 
     # East sink counter run (u = 12.35..13.04, v = 26.00..29.39 — 100% intact closed front face + doors + toe-kick!)
     mg.add_box(12.42, 13.04, 26.00, 29.39, z1, z1 + 0.10, "MRW_DarkWood")
@@ -261,14 +316,20 @@ def add_interior(mg):
         mg.add_box(12.33, 12.35, kv - 0.30, kv + 0.30, z1 + 0.14, z1 + 0.80, "MRW_DarkWood")
         mg.add_box(12.315, 12.33, kv - 0.05, kv + 0.05, z1 + 0.66, z1 + 0.70, "MRW_Brass")
     mg.add_box(12.46, 12.92, 26.40, 27.40, z1 + 0.91, z1 + 0.93, "MRW_Stainless")  # double sink rim
-    mg.add_cyl(12.92, 26.90, 0.022, z1 + 0.93, z1 + 1.24, "MRW_Chrome", segs=8)
-    mg.add_box(12.74, 12.92, 26.88, 26.92, z1 + 1.22, z1 + 1.26, "MRW_Chrome")
+    add_gooseneck_faucet(mg, 12.70, 26.90, z1 + 0.93, facing="-u")
 
-    # Twin-door commercial stainless refrigerator against west kitchen wall (u = 7.59..8.45, v = 27.35..28.62)
-    mg.add_box(7.59, 8.45, 27.35, 28.62, z1, z1 + 2.10, "MRW_Stainless")
-    mg.add_box(8.45, 8.49, 27.93, 27.97, z1 + 0.95, z1 + 1.65, "MRW_Chrome")
-    mg.add_box(8.45, 8.49, 28.03, 28.07, z1 + 0.95, z1 + 1.65, "MRW_Chrome")
-    # Central stainless commercial prep island with recessed toe-kick, articulated panels, crock & bowls!
+    # Twin-door commercial stainless refrigerator with recessed toe-kick, split doors, ice dispenser & chrome handles!
+    mg.add_box(7.59, 8.40, 27.38, 28.59, z1, z1 + 0.08, "MRW_DarkMetal")  # recessed fridge toe-kick
+    mg.add_box(7.59, 8.43, 27.35, 28.62, z1 + 0.08, z1 + 2.10, "MRW_Stainless")
+    # Split door panels facing +u (v = 27.36..27.97 and 28.00..28.61) + dark center seam + water/ice dispenser!
+    mg.add_box(8.43, 8.455, 27.36, 27.97, z1 + 0.10, z1 + 2.08, "MRW_Stainless")
+    mg.add_box(8.43, 8.455, 28.00, 28.61, z1 + 0.10, z1 + 2.08, "MRW_Stainless")
+    mg.add_box(8.43, 8.45, 27.97, 28.00, z1 + 0.10, z1 + 2.08, "MRW_BlackMatte")  # center split seam
+    mg.add_box(8.455, 8.468, 27.54, 27.80, z1 + 1.14, z1 + 1.52, "MRW_DarkMetal")  # ice/water dispenser panel
+    mg.add_box(8.455, 8.495, 27.90, 27.94, z1 + 0.92, z1 + 1.72, "MRW_Chrome")  # twin vertical stainless handles
+    mg.add_box(8.455, 8.495, 28.03, 28.07, z1 + 0.92, z1 + 1.72, "MRW_Chrome")
+
+    # Central stainless commercial prep island with recessed toe-kick, articulated panels, stocked utensil crock & cutting board!
     mg.add_box(9.68, 10.62, 23.80, 26.60, z1, z1 + 0.10, "MRW_DarkWood")
     mg.add_box(9.62, 10.68, 23.72, 26.68, z1 + 0.10, z1 + 0.86, "MRW_OakFurn")
     for kv in (24.25, 25.20, 26.15):
@@ -277,8 +338,17 @@ def add_interior(mg):
         mg.add_box(9.585, 9.60, kv - 0.05, kv + 0.05, z1 + 0.66, z1 + 0.70, "MRW_Brass")
         mg.add_box(10.70, 10.715, kv - 0.05, kv + 0.05, z1 + 0.66, z1 + 0.70, "MRW_Brass")
     mg.add_box(9.55, 10.75, 23.64, 26.76, z1 + 0.86, z1 + 0.92, "MRW_Stainless")
+    # Stocked porcelain utensil crock w/ 4 wooden spoons & whisk + thick butcher-block cutting board & chef's knife!
     mg.add_cyl(10.15, 24.35, 0.085, z1 + 0.92, z1 + 1.12, "MRW_Porcelain", segs=12)
-    mg.add_lathe(10.15, 25.55, [(z1 + 0.92, 0.09), (z1 + 1.04, 0.16), (z1 + 1.07, 0.165)], "MRW_Stainless", segs=12)
+    for du_s, dv_s, hs, ms in ((-0.03, -0.02, 0.34, "MRW_OakFurn"), (0.03, -0.01, 0.37, "MRW_OakFurn"),
+                               (0.00, 0.035, 0.32, "MRW_DarkWood"), (-0.02, 0.025, 0.35, "MRW_Stainless")):
+        mg.add_cyl(10.15 + du_s, 24.35 + dv_s, 0.009, z1 + 1.12, z1 + 0.92 + hs, ms, segs=6)
+        mg.add_lathe(10.15 + du_s, 24.35 + dv_s, [(z1 + 0.92 + hs, 0.012), (z1 + 0.95 + hs, 0.026), (z1 + 0.98 + hs, 0.008)], ms, segs=8)
+    # Butcher-block cutting board + chef's knife + stainless mixing bowl on island!
+    mg.add_box(9.88, 10.42, 24.72, 25.18, z1 + 0.92, z1 + 0.955, "MRW_OakFurn")
+    mg.add_box(9.96, 10.08, 24.84, 24.88, z1 + 0.955, z1 + 0.975, "MRW_BlackMatte")  # knife handle
+    mg.add_box(10.08, 10.34, 24.845, 24.895, z1 + 0.955, z1 + 0.963, "MRW_Chrome")  # chef blade
+    mg.add_lathe(10.15, 25.65, [(z1 + 0.92, 0.09), (z1 + 1.04, 0.16), (z1 + 1.07, 0.165)], "MRW_Stainless", segs=14)
     # Weekly Marwood Kitchen & House Duty Roster on East wall strictly clear of window & door + South wall!
     add_framed_art(mg, "-u", 13.06, 24.03, z1 + 1.72, 0.56, 0.44, "MRW_Tex_DutyRoster", frame_mat="MRW_Stainless")
     add_framed_art(mg, "+v", 20.65, 10.90, z1 + 1.65, 1.15, 0.88, "MRW_Tex_DutyRoster", frame_mat="MRW_Stainless")
@@ -286,40 +356,74 @@ def add_interior(mg):
     # =========================================================================
     # 8. 1F COMMUNAL MEN'S BATHROOM (u = 6.27..11.11, v = 10.67..14.63) & MUDROOM/LAUNDRY (v = 7.40..10.53)
     # =========================================================================
-    # Seamless 3-sink quartz vanity along south bathroom wall with recessed toe-kick & articulated oak doors!
-    mg.add_box(7.24, 10.36, 10.68, 11.18, z1, z1 + 0.10, "MRW_DarkWood")  # toe-kick
+    # Extend crisp subway wall tile across East back window wall (u=11.09..11.11) cleanly segmented around frosted window!
+    add_wall_with_openings(mg, "-u", 11.09, 0.018, 10.68, 14.62, z1, zc1, [
+        (11.72, 13.48, 1.58, 2.94),
+    ], "MRW_TileWall", "MRW_TileWall")
+    # Seamless 3-sink quartz vanity along south bathroom wall with recessed toe-kick, articulated doors & curved gooseneck faucets!
+    mg.add_box(7.24, 10.36, 10.68, 11.18, z1, z1 + 0.10, "MRW_DarkWood")
     mg.add_box(7.20, 10.40, 10.68, 11.24, z1 + 0.10, z1 + 0.82, "MRW_OakFurn")
     for us_d in (7.52, 8.05, 8.58, 9.11, 9.64, 10.12):
         mg.add_box(us_d - 0.22, us_d + 0.22, 11.24, 11.26, z1 + 0.15, z1 + 0.77, "MRW_DarkWood")
         mg.add_box(us_d - 0.04, us_d + 0.04, 11.26, 11.275, z1 + 0.64, z1 + 0.68, "MRW_Chrome")
     mg.add_box(7.18, 10.42, 10.67, 11.28, z1 + 0.82, z1 + 0.87, "MRW_Quartz")
     for us in (7.75, 8.80, 9.85):
-        mg.add_cyl(us, 10.98, 0.18, z1 + 0.87, z1 + 0.89, "MRW_Porcelain", segs=14)
-        mg.add_cyl(us, 10.78, 0.018, z1 + 0.87, z1 + 1.04, "MRW_Chrome", segs=8)
-        mg.add_box(us - 0.018, us + 0.018, 10.78, 10.92, z1 + 1.02, z1 + 1.05, "MRW_Chrome")
-        mg.add_cyl(us + 0.24, 10.80, 0.035, z1 + 0.87, z1 + 0.99, "MRW_Stainless", segs=8)
+        add_gooseneck_faucet(mg, us, 11.00, z1 + 0.87, facing="+v")
+        # Brushed-stainless cylindrical soap pump beside each sink
+        mg.add_cyl(us + 0.26, 10.82, 0.032, z1 + 0.87, z1 + 0.99, "MRW_Stainless", segs=10)
+        mg.add_cyl(us + 0.26, 10.82, 0.010, z1 + 0.99, z1 + 1.03, "MRW_Chrome", segs=8)
+        mg.add_box(us + 0.25, us + 0.27, 10.82, 10.87, z1 + 1.02, z1 + 1.035, "MRW_Chrome")
         mg.add_box(us - 0.36, us + 0.36, 10.67, 10.70, z1 + 1.16, z1 + 2.02, "MRW_DarkWood")
         mg.add_box(us - 0.32, us + 0.32, 10.70, 10.71, z1 + 1.20, z1 + 1.98, "MRW_Mirror")
-    # Wall paper-towel dispenser & stainless waste bin
-    mg.add_box(6.50, 6.90, 10.67, 10.86, z1 + 1.25, z1 + 1.62, "MRW_Stainless")
-    mg.add_box(6.52, 6.88, 10.72, 11.02, z1, z1 + 0.62, "MRW_Stainless")
-    # 2 privacy toilet stalls (with open fronts clearly showing porcelain toilets & chrome grab bars!) + walk-in shower
-    for up in (7.50, 8.80, 10.10):
+    # Wall-mounted brushed-stainless paper-towel dispenser (w/ dark chute) & grounded waste bin on visible East wall beside vanity!
+    mg.add_box(10.90, 11.09, 11.18, 11.58, z1 + 1.18, z1 + 1.62, "MRW_Stainless")
+    mg.add_box(10.89, 10.90, 11.23, 11.53, z1 + 1.22, z1 + 1.27, "MRW_BlackMatte")
+    mg.add_box(10.76, 11.08, 11.18, 11.56, z1, z1 + 0.62, "MRW_Stainless")
+    mg.add_box(10.79, 11.05, 11.21, 11.53, z1 + 0.62, z1 + 0.635, "MRW_BlackMatte")
+
+    # 2 full commercial toilet stalls: dividers, floor-mounted front pilasters, brushed-chrome headrail & hinged doors (0 SAT!)
+    for up in (7.48, 8.78, 10.02):
         mg.add_box(up, up + 0.05, 13.45, 14.62, z1 + 0.22, z1 + 1.92, "MRW_Limestone")
-        mg.add_cyl(up + 0.025, 13.48, 0.022, z1, z1 + 0.22, "MRW_Chrome", segs=6)  # grounded pilaster foot
+        # Full floor-to-top front pilaster stacked cleanly ON TOP of stainless floor shoe (0 SAT!)
+        mg.add_box(up - 0.04, up + 0.10, 13.38, 13.44, z1, z1 + 0.08, "MRW_Stainless")
+        mg.add_box(up - 0.04, up + 0.10, 13.38, 13.44, z1 + 0.08, z1 + 1.95, "MRW_Limestone")
+    # Continuous brushed-chrome overhead headrail linking all 3 stall pilasters
+    mg.add_box(7.44, 10.14, 13.37, 13.45, z1 + 1.95, z1 + 2.00, "MRW_Chrome")
+    # Stall 1 door CLOSED (u=7.60..8.72, v=13.39..13.43, Z=z1+0.24..z1+1.88) + chrome pull & latch
+    mg.add_box(7.60, 8.72, 13.39, 13.43, z1 + 0.24, z1 + 1.88, "MRW_Limestone")
+    mg.add_box(8.52, 8.64, 13.37, 13.39, z1 + 0.96, z1 + 1.06, "MRW_Chrome")
+    # Stall 2 door CLEANLY SWUNG INWARD 78° from east pilaster into stall (strictly clear of toilet & divider -> 0 SAT!)
+    # Exposes the entire sculpted porcelain toilet, ADA rear/side chrome grab bars, and TP roll in int_08_bathroom_1f!
+    import math
+    rad_st = math.radians(78.0)
+    sd_w = 0.94
+    u_h, v_h = 9.98, 13.48
+    u_t = u_h - sd_w * math.cos(rad_st)
+    v_t = v_h + sd_w * math.sin(rad_st)
+    # Thin 3.6cm inward-swung stall door prism (thickness directed -u/-v so u stays in [9.75, 9.98], clear of toilet & divider!)
+    nu, nv = -math.sin(rad_st) * 0.036, -math.cos(rad_st) * 0.036
+    za_d, zb_d = z1 + 0.24, z1 + 1.88
+    mg.add_quad((u_h, v_h, za_d), (u_t, v_t, za_d), (u_t, v_t, zb_d), (u_h, v_h, zb_d), "MRW_Limestone")
+    mg.add_quad((u_t + nu, v_t + nv, za_d), (u_h + nu, v_h + nv, za_d), (u_h + nu, v_h + nv, zb_d), (u_t + nu, v_t + nv, zb_d), "MRW_Limestone")
+    mg.add_quad((u_h, v_h, zb_d), (u_t, v_t, zb_d), (u_t + nu, v_t + nv, zb_d), (u_h + nu, v_h + nv, zb_d), "MRW_Limestone")
+    mg.add_quad((u_t, v_t, za_d), (u_h, v_h, za_d), (u_h + nu, v_h + nv, za_d), (u_t + nu, v_t + nv, za_d), "MRW_Limestone")
+    mg.add_quad((u_t, v_t, za_d), (u_t + nu, v_t + nv, za_d), (u_t + nu, v_t + nv, zb_d), (u_t, v_t, zb_d), "MRW_Limestone")
+    mg.add_quad((u_h + nu, v_h + nv, za_d), (u_h, v_h, za_d), (u_h, v_h, zb_d), (u_h + nu, v_h + nv, zb_d), "MRW_Limestone")
+    # Sculpted multi-part porcelain toilets + ADA rear/side chrome grab bars + chrome TP roll dispensers in BOTH stalls!
     for ut in (8.15, 9.45):
-        mg.add_box(ut - 0.20, ut + 0.20, 14.35, 14.61, z1 + 0.38, z1 + 0.82, "MRW_Porcelain")
-        mg.add_cyl(ut, 14.12, 0.19, z1, z1 + 0.42, "MRW_Porcelain", segs=12)
+        add_sculpted_toilet(mg, ut, 14.32, z1, facing="-v")
         mg.add_box(ut - 0.38, ut + 0.38, 14.56, 14.61, z1 + 0.90, z1 + 0.94, "MRW_Chrome")  # ADA rear grab bar
-    # Walk-in shower pan + chrome showerhead (u = 10.15..11.10, v = 13.40..14.62)
-    mg.add_box(10.15, 11.10, 13.40, 14.62, z1, z1 + 0.08, "MRW_Quartz")
+        mg.add_box(ut - 0.62, ut - 0.56, 13.78, 14.28, z1 + 0.88, z1 + 0.92, "MRW_Chrome")  # side grab bar
+        mg.add_cyl(ut - 0.58, 13.86, 0.055, z1 + 0.64, z1 + 0.76, "MRW_Porcelain", segs=10)  # TP roll!
+    # Walk-in shower pan + chrome showerhead (u = 10.16..11.08, strictly clear of 3rd pilaster -> 0 SAT!)
+    mg.add_box(10.16, 11.08, 13.40, 14.62, z1, z1 + 0.08, "MRW_Quartz")
     mg.add_cyl(10.62, 14.48, 0.055, z1 + 2.05, z1 + 2.12, "MRW_Chrome", segs=8)
 
-    # Mudroom & Stacked Laundry alcove (u = 6.27..11.11, v = 7.40..10.53)
-    for ul in (8.05, 8.85):
-        mg.add_box(ul, ul + 0.72, 9.75, 10.50, z1, z1 + 0.92, "MRW_Porcelain")
-        mg.add_cyl(ul + 0.36, 9.74, 0.22, z1 + 0.26, z1 + 0.70, "MRW_DarkMetal", segs=10)
-    mg.add_box(9.62, 10.85, 9.85, 10.50, z1, z1 + 0.88, "MRW_OakFurn")  # folding bench/counter
+    # Mudroom & Upgraded Porthole Front-Load Laundry Units (u = 6.27..11.11, v = 7.40..10.53)
+    add_porthole_washer(mg, 7.98, 9.76, z1)
+    add_porthole_washer(mg, 8.78, 9.76, z1)
+    mg.add_box(9.62, 10.85, 9.85, 10.50, z1, z1 + 0.88, "MRW_OakFurn")  # folding counter
+    mg.add_box(9.85, 10.45, 9.96, 10.36, z1 + 0.88, z1 + 1.08, "MRW_BeddingNavy")  # folded towels stack!
 
     # =========================================================================
     # 9. 1F BROTHERHOOD BEDROOMS 101 (NE Wing) & 102 (SE Wing)
@@ -361,7 +465,9 @@ def add_interior(mg):
         (17.10, 18.25, z2, z2 + 1.20),
     ], "MRW_PlasterInt", "MRW_PlasterInt")
 
-    # 2F Front Gable Suite 201: twin beds oriented along u neatly inside high vaulted ridge (80cm headroom -> 0 roof poke!)
+    # 2F Front Gable Suite 201: sealed interior roof-eave knee walls (0 daylight sliver behind beds!) + twin beds & desk!
+    mg.add_box(0.24, 1.35, 11.64, 11.78, z2, 4.44, "MRW_PlasterInt")
+    mg.add_box(0.24, 1.35, 17.22, 17.36, z2, 4.44, "MRW_PlasterInt")
     mg.add_box(1.90, 3.80, 14.10, 14.90, z2 + 0.002, z2 + 0.012, "MRW_Tex_Rug")
     add_study_desk(mg, 0.72, 14.50, z2, facing="+u", with_cad=True)  # desk right under 2F front attic window!
     add_bed(mg, 2.95, 13.45, z2, head_dir="+u", duvet="MRW_BeddingNavy", bunk=False)
@@ -369,7 +475,9 @@ def add_interior(mg):
     add_dresser(mg, 4.35, 15.65, z2, facing="-u")
     add_framed_art(mg, "-u", 4.70, 13.45, z2 + 0.92, 0.62, 0.78, "MRW_Tex_DormPoster")
 
-    # 2F Rear NE Gable Suite 202 (two twin beds strictly under tall center ridge -> ZERO roof poke-through!)
+    # 2F Rear NE Gable Suite 202 (sealed eave closures + two twin beds strictly under tall center ridge -> 0 roof poke!)
+    mg.add_box(11.11, 14.66, 14.94, 15.08, z2, 4.40, "MRW_PlasterInt")
+    mg.add_box(11.11, 14.66, 20.27, 20.41, z2, 4.40, "MRW_PlasterInt")
     mg.add_box(9.40, 12.20, 17.30, 18.10, z2 + 0.002, z2 + 0.012, "MRW_Tex_Rug")
     add_bed(mg, 11.10, 16.55, z2, head_dir="-u", duvet="MRW_BeddingForest", bunk=False)
     add_bed(mg, 11.10, 18.85, z2, head_dir="-u", duvet="MRW_BeddingNavy", bunk=False)
@@ -381,12 +489,31 @@ def add_interior(mg):
     add_bed(mg, 7.75, 5.75, z2, head_dir="+u", duvet="MRW_BeddingBurgundy", bunk=False)
     add_dresser(mg, 6.20, 4.95, z2, facing="+v")
 
-    # 2F Upper Washroom (u = 7.40..9.01, v = 10.6..14.0)
-    mg.add_box(7.40, 8.95, 10.65, 11.20, z2, z2 + 0.84, "MRW_OakFurn")
-    mg.add_box(7.38, 8.97, 10.64, 11.22, z2 + 0.84, z2 + 0.89, "MRW_Quartz")
-    mg.add_cyl(8.18, 10.94, 0.17, z2 + 0.89, z2 + 0.91, "MRW_Porcelain", segs=10)
-    mg.add_box(8.10, 8.50, 13.60, 13.90, z2 + 0.38, z2 + 0.82, "MRW_Porcelain")
-    mg.add_cyl(8.30, 13.38, 0.18, z2, z2 + 0.42, "MRW_Porcelain", segs=10)
+    # 2F ENCLOSED PRIVATE UPPER WASHROOM (u = 7.15..9.01, v = 10.60..14.10 — full walls + cased privacy door!)
+    mg.add_box(7.15, 9.01, 10.46, 10.60, z2, 5.45, "MRW_PlasterInt")  # south enclosure wall
+    mg.add_box(7.15, 9.01, 14.10, 14.24, z2, 5.45, "MRW_PlasterInt")  # north enclosure wall
+    add_wall_with_openings(mg, "-u", 7.15, pt, 10.60, 14.10, z2, 5.45, [
+        (11.75, 12.65, z2, z2 + 1.32),
+    ], "MRW_PlasterInt", "MRW_TileWall")
+    add_cased_interior_door(mg, "u", 7.22, pt, 11.75, 12.65, z2, z2 + 1.32, with_leaf=True, open_deg=45, swing_side=1)
+    mg.add_box(7.40, 8.95, 10.62, 11.20, z2, z2 + 0.84, "MRW_OakFurn")
+    mg.add_box(7.38, 8.97, 10.61, 11.22, z2 + 0.84, z2 + 0.89, "MRW_Quartz")
+    add_gooseneck_faucet(mg, 8.18, 10.94, z2 + 0.89, facing="+v")
+    add_sculpted_toilet(mg, 8.30, 13.72, z2, facing="-v")
+
+    # =========================================================================
+    # 11. CRAFTSMAN TUDOR CEILING LIGHT FIXTURES & EMERALD-GLASS BILLIARD PENDANT (INT-R1-3!)
+    # =========================================================================
+    add_craftsman_ceiling_light(mg, 3.20,  9.60, zc1)  # Entry Foyer
+    add_craftsman_ceiling_light(mg, 3.20, 14.60, zc1)  # Formal Living Room
+    add_billiard_pendant(mg,        3.55,  3.15, zc1)  # Rec Lounge Pool Table Emerald Pendant!
+    add_craftsman_ceiling_light(mg, 7.20,  3.40, zc1)  # Academic Study Alcove
+    add_craftsman_ceiling_light(mg, 2.65, 25.10, zc1)  # Dining Hall West Table
+    add_craftsman_ceiling_light(mg, 5.25, 25.10, zc1)  # Dining Hall East Table
+    add_craftsman_ceiling_light(mg, 10.15, 25.20, zc1) # Commercial Kitchen
+    add_craftsman_ceiling_light(mg, 8.80, 12.40, zc1)  # 1F Communal Bathroom
+    add_craftsman_ceiling_light(mg, 11.20, 17.60, zc1) # Bedroom 101
+    add_craftsman_ceiling_light(mg, 11.20,  4.40, zc1) # Bedroom 102
 
 
 def add_interior_lights(collection, parent_obj):

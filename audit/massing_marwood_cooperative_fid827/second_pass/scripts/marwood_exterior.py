@@ -92,12 +92,12 @@ def add_exterior(mg):
     for vb in (13.45, 14.50, 15.55):
         add_scrolled_corbel(mg, -0.22, 0.00, vb - 0.06, vb + 0.06, 3.84, 4.04, "MRW_TudorTimber")
 
-    # Front Gable South & North return cheek walls (u = 0.24..1.05, v = 11.40..11.64 and v = 17.36..17.60)
-    add_wall_with_openings(mg, "-v", 11.40, wt, 0.24, 1.05, z_f1, z_wall_top, [
+    # Front Gable South & North return cheek walls raised to Z=4.22 so 0 roof-eave daylight gap inside 2F Suite 201!
+    add_wall_with_openings(mg, "-v", 11.40, wt, 0.24, 1.05, z_f1, 4.20, [
         (0.36, 0.80, 1.65, 2.85),
     ], "MRW_Stucco")
     add_tudor_window(mg, "-v", 11.40, 0.36, 0.80, 1.65, 2.85, wt, n_sashes=1, panes_v=3, quoins=True)
-    add_wall_with_openings(mg, "+v", 17.60, wt, 0.24, 0.80, z_f1, z_wall_top, [], "MRW_Stucco")
+    add_wall_with_openings(mg, "+v", 17.60, wt, 0.24, 0.80, z_f1, 4.20, [], "MRW_Stucco")
 
     # 3) Left Transition Bay (u = 0.80..1.04, v = 17.60..20.65)
     add_wall_with_openings(mg, "-u", 0.80, wt, 17.60, 20.65, z_f1, z_wall_top, [
@@ -154,10 +154,22 @@ def add_exterior(mg):
     add_tudor_window(mg, "+u", 13.30, 26.20, 27.60, 1.55, 2.85, wt, n_sashes=2, panes_v=3, quoins=True)
     _add_service_door(mg, "+u", 13.30, wt, 24.40, 25.32, z_f1, 2.95)
     mg.add_box(13.30, 13.33, 20.65, 29.65, 3.16, 3.28, "MRW_TudorTimber")
-    # Concrete kitchen service steps at u=13.30..14.55, v=24.2..25.5
+    # Concrete kitchen service steps + dark tubular steel handrails + exterior brass sconce (ext_06, ext_10)!
     mg.add_box(13.30, 14.35, 24.15, 25.55, 0.00, 0.72, "MRW_Concrete")
     mg.add_box(14.35, 14.70, 24.15, 25.55, 0.00, 0.48, "MRW_Concrete")
     mg.add_box(14.70, 15.05, 24.15, 25.55, 0.00, 0.24, "MRW_Concrete")
+    for vr in (24.22, 25.48):
+        mg.add_cyl(13.52, vr, 0.020, 0.72, 1.58, "MRW_DarkMetal", segs=8)
+        mg.add_cyl(14.30, vr, 0.020, 0.72, 1.58, "MRW_DarkMetal", segs=8)
+        mg.add_cyl(14.96, vr, 0.020, 0.24, 1.12, "MRW_DarkMetal", segs=8)
+        # Level landing rail + sloped step rail (non-overlapping at u=14.32 -> 0 SAT!)
+        mg.add_box(13.32, 14.32, vr - 0.022, vr + 0.022, 1.58, 1.62, "MRW_DarkMetal")
+        mg.add_quad((14.32, vr - 0.02, 1.58), (14.98, vr - 0.02, 1.12), (14.98, vr - 0.02, 1.16), (14.32, vr - 0.02, 1.62), "MRW_DarkMetal")
+        mg.add_quad((14.98, vr + 0.02, 1.12), (14.32, vr + 0.02, 1.58), (14.32, vr + 0.02, 1.62), (14.98, vr + 0.02, 1.16), "MRW_DarkMetal")
+        mg.add_quad((14.32, vr - 0.02, 1.62), (14.98, vr - 0.02, 1.16), (14.98, vr + 0.02, 1.16), (14.32, vr + 0.02, 1.62), "MRW_DarkMetal")
+    # Small brass exterior wall sconce right beside East kitchen service door
+    mg.add_box(13.30, 13.42, 25.48, 25.60, 2.28, 2.54, "MRW_Brass")
+    mg.add_box(13.34, 13.41, 25.50, 25.58, 2.32, 2.48, "MRW_LampShade")
 
     # 2) Rear NE Projecting Wing (u = 11.35..14.90, v = 14.70..20.65)
     # East end wall (u = 14.66..14.90, v = 14.70..20.65)
@@ -318,21 +330,22 @@ def add_exterior(mg):
     # Campus steel bike rack with 5 parked bicycles in front of left bay/north addition (exact match to photo!)
     add_bike_rack_and_bikes(mg, -0.58, 17.90, 0.04, n_bikes=5)
 
-    # Front mulch planting bed along raised dark-brick terrace + fuller lush organic foundation shrubs!
+    # Front mulch planting bed along raised dark-brick terrace + fuller, denser evergreen foundation shrubs!
     mg.add_box(-0.98, -0.15, 0.15, 10.75, 0.00, 0.05, "MRW_Mulch")
-    mg.add_organic_shrub(-0.56, 0.48, 0.05, 0.58, 0.60, 1.85, seed=11)  # lush evergreen at SSW right corner (photo match!)
-    mg.add_organic_shrub(-0.56, 2.75, 0.05, 0.44, 0.56, 0.70, seed=12)
-    mg.add_organic_shrub(-0.56, 5.20, 0.05, 0.44, 0.58, 0.66, seed=13)
-    mg.add_organic_shrub(-0.56, 7.65, 0.05, 0.44, 0.54, 0.68, seed=14)
-    mg.add_organic_shrub(-0.56, 10.15, 0.05, 0.40, 0.48, 0.62, seed=15)
-    # South & East perimeter organic foundation shrubs (kept strictly clear of windows & doors!)
+    mg.add_organic_shrub(-0.56, 0.48, 0.05, 0.62, 0.66, 1.95, seed=11)  # lush dark evergreen at SSW right corner!
+    mg.add_organic_shrub(-0.56, 2.50, 0.05, 0.48, 0.68, 0.76, seed=12)
+    mg.add_organic_shrub(-0.56, 4.45, 0.05, 0.46, 0.64, 0.72, seed=16)
+    mg.add_organic_shrub(-0.56, 6.40, 0.05, 0.48, 0.68, 0.74, seed=13)
+    mg.add_organic_shrub(-0.56, 8.20, 0.05, 0.46, 0.60, 0.70, seed=14)
+    mg.add_organic_shrub(-0.56, 10.05, 0.05, 0.44, 0.56, 0.68, seed=15)
+    # South & East perimeter lush evergreen foundation shrubs (strictly clear of windows & doors!)
     mg.add_box(1.10, 11.20, -0.55, 0.45, 0.00, 0.04, "MRW_Mulch")
-    mg.add_organic_shrub(1.85, -0.05, 0.04, 0.50, 0.44, 0.82, seed=21)
-    mg.add_organic_shrub(5.50, -0.05, 0.04, 0.52, 0.46, 0.78, seed=22)
-    mg.add_organic_shrub(9.80, -0.05, 0.04, 0.54, 0.46, 0.85, seed=23)
-    mg.add_organic_shrub(14.95, 1.95, 0.00, 0.52, 0.52, 0.92, seed=24)
-    mg.add_organic_shrub(15.45, 14.85, 0.00, 0.54, 0.54, 0.95, seed=25)
-    mg.add_organic_shrub(15.45, 20.55, 0.00, 0.54, 0.54, 0.98, seed=26)
+    mg.add_organic_shrub(1.85, -0.05, 0.04, 0.56, 0.48, 0.88, seed=21)
+    mg.add_organic_shrub(5.50, -0.05, 0.04, 0.58, 0.48, 0.84, seed=22)
+    mg.add_organic_shrub(9.80, -0.05, 0.04, 0.58, 0.48, 0.90, seed=23)
+    mg.add_organic_shrub(14.95, 1.95, 0.00, 0.58, 0.58, 0.98, seed=24)
+    mg.add_organic_shrub(15.45, 14.85, 0.00, 0.60, 0.60, 1.02, seed=25)
+    mg.add_organic_shrub(15.45, 20.55, 0.00, 0.60, 0.60, 1.05, seed=26)
 
 
 def _add_tudor_frieze(mg, face, pos_perp, s0, s1, z0, z1, n_panels=6):
@@ -416,4 +429,7 @@ def _add_service_door(mg, face, pos_u, wt, v0, v1, z0, z1):
     mg.add_box(um0, um1, dv1 - 0.14, dv1, z0 + 1.12, z0 + 1.88, "MRW_DoorWood")
     mg.add_quad((um1 - 0.02, dv0 + 0.14, z0 + 1.12), (um1 - 0.02, dv1 - 0.14, z0 + 1.12),
                 (um1 - 0.02, dv1 - 0.14, z0 + 1.88), (um1 - 0.02, dv0 + 0.14, z0 + 1.88), "MRW_GlassExt")
+    # Exterior AND interior chrome lever handles + escutcheon plates!
     mg.add_box(um1, um1 + 0.05, dv0 + 0.08, dv0 + 0.20, z0 + 0.98, z0 + 1.03, "MRW_Chrome")
+    mg.add_box(um0 - 0.03, um0, dv0 + 0.06, dv0 + 0.12, z0 + 0.92, z0 + 1.09, "MRW_Chrome")
+    mg.add_box(um0 - 0.06, um0 - 0.03, dv0 + 0.08, dv0 + 0.21, z0 + 0.98, z0 + 1.025, "MRW_Chrome")
