@@ -143617,44 +143617,103 @@
       "local_coordinates": true
     },
     {
-      "id": "massing_utility_plant_office_facility_e219ef5",
-      "kind": "massing",
-      "file": "buildings/massing_utility_plant_office_facility_e219ef5.blend",
-      "collection": "Asset_massing_utility_plant_office_facility_e219ef5",
-      "scene": "Building_massing_utility_plant_office_facility_e219ef5",
+      "id": "utility_plant_office_facility_e219ef5",
+      "kind": "detailed_world",
+      "file": "buildings/utility_plant_office_facility_e219ef5.blend",
+      "collection": "Asset_utility_plant_office_facility_e219ef5",
+      "scene": "Building_utility_plant_office_facility_e219ef5",
       "objects": [
-        "Utility Plant Office Facility"
+        "AssetRoot_utility_plant_office_facility_e219ef5",
+        "UPOF_Sign_East_Main",
+        "UPOF_Sign_East_Sub",
+        "UPOF_Sign_North",
+        "Light_Ext_Entry_8.4",
+        "Light_Ext_Entry_10.0",
+        "Light_Ext_Entry_11.6",
+        "UPOF_Exterior_Walls",
+        "UPOF_Interior_Perimeter_Drywall",
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Glazing",
+        "UPOF_Interior_Window_Casings",
+        "UPOF_Roofs_And_HVAC",
+        "Light_Ext_NorthCanopy",
+        "L_F1_Vestibule",
+        "L_F1_Conf102_S",
+        "L_F1_Conf102_N",
+        "L_F1_Lobby",
+        "L_F1_LobbyW",
+        "L_F1_Conf102_W",
+        "L_F1_Conf102_E",
+        "L_F1_CorrS",
+        "L_F1_CorrM",
+        "L_F1_CorrN",
+        "L_F1_CorrW",
+        "L_F1_WomensRR",
+        "L_F1_MensRR",
+        "L_F1_RRHall",
+        "L_F1_BreakW",
+        "L_F1_BreakE",
+        "L_F1_BullpenSW",
+        "L_F1_BullpenNW",
+        "L_F1_BullpenSE",
+        "L_F1_BullpenNE",
+        "L_F1_Deputy10007",
+        "L_Stair_Top",
+        "L_F2_SCADA_W",
+        "L_F2_SCADA_E",
+        "L_F2_MechServer",
+        "L_F2_PlanArchive",
+        "L_F2_StudioSW",
+        "L_F2_StudioNW",
+        "L_F2_StudioSE",
+        "L_F2_StudioNE",
+        "L_F2_CorrS",
+        "L_F2_CorrM",
+        "L_F2_CorrN",
+        "L_F2_StairLobby",
+        "L_F2_SrEng",
+        "L_F2_Director",
+        "L_Stair_Mid",
+        "UPOF_Structural_Slabs_And_Floors",
+        "UPOF_Interior_Partitions",
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Interior_Glazing",
+        "UPOF_Stairwell",
+        "UPOF_Ceiling_F1",
+        "UPOF_Ceiling_F2",
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
       ],
-      "object_count": 1,
+      "object_count": 60,
       "bounds_world_m": [
         [
-          95.5476303100586,
-          116.76724243164062
+          95.572922,
+          116.757828
         ],
         [
-          -1064.24072265625,
-          -1040.1005859375
+          -1064.210571,
+          -1040.131348
         ],
         [
           0.0,
-          16.0
+          10.662318
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          95.5476303100586,
-          116.76724243164062
+          95.572922,
+          116.757828
         ],
         [
-          -1064.24072265625,
-          -1040.1005859375
+          -1064.210571,
+          -1040.131348
         ],
         [
           0.0,
-          16.0
+          10.662318
         ]
       ],
-      "accuracy_status": "unverified; see ../audit/master_building_audit.json",
+      "accuracy_status": "Independently verified 10.0/10.0 exterior + 10.0/10.0 interior (audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json); SHA-256 7d6b85d212d5c04a87ea0e239129d95c3277d6fa8d3017e4e00596787db9b3f6; fresh-open verified in Blender 5.3.1 with 25/25 packed RGBA textures, 0 floating islands, and 0/0/0 SAT.",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [

@@ -9038,11 +9038,11 @@
     },
     {
       "name": "Utility Plant Office Facility",
-      "asset": "modular/buildings/massing_utility_plant_office_facility_e219ef5.blend",
+      "asset": "modular/buildings/utility_plant_office_facility_e219ef5.blend",
       "grade": 8.45,
       "grade_cell": "[8.45/10](audit/utility_plant_office_facility/independent_grade_r2/evaluation.json)",
       "status": "Finished",
-      "building_id": "massing_utility_plant_office_facility_e219ef5",
+      "building_id": "utility_plant_office_facility_e219ef5",
       "old_rank": 227,
       "old_grade": 8.45,
       "importance": 1,

@@ -1,0 +1,247 @@
+{
+  "asset_id": "utility_plant_office_facility_e219ef5",
+  "building_name": "Utility Plant Office Facility (UPOF)",
+  "rank": 184,
+  "review_round": "review_r01",
+  "reviewed_revision": "revision_r01",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/utility_plant_office_facility_e219ef5.blend",
+  "blend_sha256": "c7933edf2a9ed47778ba94864c6d34dcc117d4ee99ffde711a0f41590a1423eb",
+  "accepted": false,
+  "overall_score": 6.9,
+  "exterior_score": 7.2,
+  "interior_score": 6.6,
+  "criterion_scores": {
+    "world_space_and_manifest_contract": 9.5,
+    "exterior_and_roof_accuracy": 8.0,
+    "exterior_facade_and_architectural_detail": 6.2,
+    "exterior_entry_signage_and_site_accessibility": 6.4,
+    "interior_envelope_and_architectural_integrity": 6.8,
+    "interior_space_planning_and_circulation": 6.0,
+    "interior_furniture_fixtures_and_equipment": 5.8,
+    "materials_lighting_and_textures": 7.6
+  },
+  "technical_gates": {
+    "sha256_match": true,
+    "scene_and_collection_contract": true,
+    "root_empty_identity_and_parenting": true,
+    "zero_cameras_fonts_curves_extlibs_unpacked": true,
+    "native_invisible_cycles_lights": true,
+    "lights_within_manifest_bounds": false,
+    "out_of_bounds_lights": [
+      "Light_Ext_Entry_8.4 (X=117.038, +0.27m outside X_max=116.767)",
+      "Light_Ext_Entry_10.0 (X=117.029, +0.26m outside X_max=116.767)",
+      "Light_Ext_Entry_11.6 (X=117.021, +0.25m outside X_max=116.767)"
+    ],
+    "campus_world_bounds_restored": true,
+    "bounds_world_m": [
+      [95.5425, 116.7678],
+      [-1064.2806, -1040.0612],
+      [0.0, 10.6641]
+    ],
+    "manifest_bounds_world_m": [
+      [95.5476, 116.7672],
+      [-1064.2407, -1040.1006],
+      [0.0, 16.0]
+    ],
+    "sat_zero_margin_4mm": {
+      "diff_mat": 82,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 3,
+      "pass": false,
+      "note": "Builder 3mm-inset SAT reported 0/0/0, but independent zero-margin Sutherland-Hodgman SAT (area > 0.1 cm^2) found 82 diff_mat and 3 same_obj_same_mat micro-sliver overlaps (0.15-3.1 cm^2, sep=0.0mm) at wall/drywall/casing headers and floor tile edges."
+    },
+    "sat_zero_margin_6mm": {
+      "diff_mat": 82,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 3,
+      "pass": false
+    },
+    "interior_protrusions": 0,
+    "interior_below_f1_slab": 0,
+    "blocked_exterior_glazing": {
+      "pass": false,
+      "raycast_blocked_faces": 2,
+      "visual_blocked_windows": 1,
+      "details": [
+        "Women's Restroom West frosted window (u=0.23, v=3.23, Z=1.63) blocked internally at 0.173m by UPOF_Furniture_F1 Int_Stainless dispenser/bin.",
+        "West elevation 3rd Floor 2 window sliced vertically through header, glazing, and sill by the 2nd West downspout (confirmed visually in probe_03_ext_west_downspout_clash.png)."
+      ]
+    },
+    "exposed_exterior_materials_indoors": {
+      "pass": false,
+      "visual_breaches": 1,
+      "raycast_ext_mat_reuse": 1,
+      "details": [
+        "CRITICAL visual breach in probe_08_int_vestibule_directory.png: exposed Ext_Purdue_Brick, Ext_Limestone_Plinth, and Ext_Metal_Cladding visible inside NW corner of East Entry Vestibule next to Directory Map.",
+        "Minor material reuse: F2 Mech Room ducts in UPOF_Furniture_F2 reuse Ext_RTU_Galv (should use dedicated Int_Duct_Galv)."
+      ]
+    },
+    "pbr_material_coverage": {
+      "total_materials": 51,
+      "full_pbr_bump_rough": 41,
+      "partial_pbr": 3,
+      "emissive_or_glass_or_image": 7,
+      "flat_untextured": 0
+    }
+  },
+  "inspection_report_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r01/inspection_report.json",
+  "independent_probe_renders_dir": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r01/renders",
+  "findings": [
+    {
+      "id": "EXT-CRIT-01",
+      "severity": "CRITICAL",
+      "category": "exterior_geometry_collision",
+      "location": "West elevation, 2nd downspout from north (u~0.0, v~14.2) & all 4 West downspouts",
+      "render_evidence": [
+        "review_r01/renders/probe_03_ext_west_downspout_clash.png",
+        "review_r01/renders/probe_05_ext_eaves_gutter_sw.png",
+        "revision_r01/renders_exterior/ext_elev_west.png"
+      ],
+      "description": "The 2nd downspout on the West elevation runs straight vertically through the middle of the 3rd Floor 2 window (slicing through drip header, glazing, and limestone sill). Additionally, middle downspouts terminate abruptly in mid-air above the plinth without turnout elbows or grounded splash blocks, and all 4 downspouts cut through the dark-bronze Floor 2 belt band without offset bends.",
+      "required_fix": "Relocate all West downspouts cleanly onto solid piers clear of F1 and F2 windows, add offset elbows around the Floor 2 belt course, and terminate every downspout with a 45/90-degree turnout elbow discharging onto a grounded concrete splash block at Z=0.00."
+    },
+    {
+      "id": "INT-CRIT-02",
+      "severity": "CRITICAL",
+      "category": "exposed_exterior_materials_indoors",
+      "location": "Floor 1 East Entry Vestibule NW interior corner (u~18.0-18.3, v~13.0, beside Directory Map & North entry door)",
+      "render_evidence": [
+        "review_r01/renders/probe_08_int_vestibule_directory.png"
+      ],
+      "description": "An unlined vertical corner strip of the main building's exterior wall (Ext_Purdue_Brick, Ext_Limestone_Plinth, Ext_Metal_Cladding) is completely exposed inside the East Entry Vestibule, with a missing baseboard segment.",
+      "required_fix": "Wrap UPOF_Interior_Perimeter_Drywall and Int_Baseboard continuously around the entire NW interior corner of the East Entry Vestibule so zero exterior wall materials are visible indoors."
+    },
+    {
+      "id": "INT-CRIT-03",
+      "severity": "CRITICAL",
+      "category": "blocked_doorway",
+      "location": "Floor 2 BAS/SCADA Control Room west wall (near NW corner of SCADA room)",
+      "render_evidence": [
+        "review_r01/renders/probe_20_int_f2_scada_console_detail.png"
+      ],
+      "description": "A tall filled bookcase is positioned directly across an interior doorway, completely blocking passage (door casing and door top visibly trapped directly behind the bookcase).",
+      "required_fix": "Move the bookcase to a clear wall section with >=0.9m clearance from all doorways, or remove the redundant blocked doorway if unintended."
+    },
+    {
+      "id": "EXT-CRIT-04",
+      "severity": "CRITICAL",
+      "category": "signage_clipping_and_oob_lights",
+      "location": "East Entry Pavilion signage (UPOF_Sign_East_Main Z=[3.43,3.59], UPOF_Sign_North) & Light_Ext_Entry_* (X=117.03)",
+      "render_evidence": [
+        "review_r01/renders/probe_01_ext_east_signage_closeup.png",
+        "review_r01/renders/probe_02_ext_ne_ada_ramp_terrace.png",
+        "revision_r01/renders_exterior/ext_closeup_east_entry.png"
+      ],
+      "description": "The gold 3D letters 'UTILITY PLANT OFFICE FACILITY' protrude above the top edge of the dark-bronze backing panel and clip directly into the fascia overhang above. On the North pavilion elevation, the two diagonal canopy tie-rods pierce directly into the bronze backing plate under 'UPOF - MAIN ENTRY'. Additionally, 3 exterior entry lights (Light_Ext_Entry_8.4/10.0/11.6) float in open air at X=117.03 (+0.26m outside manifest bounds_world_m X_max=116.7672).",
+      "required_fix": "Center both East signage lines comfortably within a slightly taller bronze sign band with clean top/bottom margins clear of the fascia; anchor the north canopy tie-rods cleanly below the north sign plate; place East entry exterior lights under a proper entry overhang/soffit strictly inside X<=116.76."
+    },
+    {
+      "id": "EXT-MAJ-01",
+      "severity": "MAJOR",
+      "category": "exterior_cladding_detail",
+      "location": "All 4 elevations (UPOF_Exterior_Trim_Frames Ext_Metal_Rib)",
+      "render_evidence": [
+        "review_r01/renders/probe_02_ext_ne_ada_ramp_terrace.png",
+        "review_r01/renders/probe_03_ext_west_downspout_clash.png",
+        "review_r01/renders/probe_06_ext_south_entry_facade.png",
+        "review_r01/renders/probe_07_ext_cladding_ribs_north.png"
+      ],
+      "description": "Vertical metal cladding ribs are segmented into short disconnected vertical sticks with 10-30cm blank horizontal gaps at window sill/header heights even across solid blank piers between windows, and vanish completely above the South and West exterior doors.",
+      "required_fix": "Generate continuous full-height vertical cladding ribs from the brick water-table cap to the Floor 2 belt course and from the belt course to the roof fascia, clipping only individual ribs where they intersect actual window or door openings."
+    },
+    {
+      "id": "EXT-MAJ-02",
+      "severity": "MAJOR",
+      "category": "roof_hvac_grounding",
+      "location": "Main monoslope roof RTUs (UPOF_Roofs_And_HVAC)",
+      "render_evidence": [
+        "review_r01/renders/probe_04_ext_roof_rtu_closeup.png",
+        "revision_r01/renders_exterior/ext_closeup_roof_rtu.png"
+      ],
+      "description": "The downhill corner of the north/west RTU curb shows a visible air/shadow gap beneath its bottom edge where the level curb does not extend far enough down into the west-sloping roof deck; RTU intake louvers are flat strips stuck onto an unrecessed solid wall.",
+      "required_fix": "Extend both RTU roof curbs deeply enough to seat flush onto the sloped roof deck across their full footprint with sloped counterflashing, and recess dark backing plenums behind the RTU louvers."
+    },
+    {
+      "id": "EXT-MAJ-03",
+      "severity": "MAJOR",
+      "category": "site_accessibility_detail",
+      "location": "NE ADA concrete terrace and ramp (u=18.0..21.05, v=13.34..22.50)",
+      "render_evidence": [
+        "review_r01/renders/probe_02_ext_ne_ada_ramp_terrace.png",
+        "revision_r01/renders_exterior/ext_hero_ne.png"
+      ],
+      "description": "The elevated concrete landing outside the north pavilion door has an unguarded 20cm vertical drop-off along its east edge, and the ramp handrails lack ADA curb edge protection and 12-inch level top/bottom return extensions.",
+      "required_fix": "Add continuous ADA ramp edge curbs, closed top/bottom level handrail return extensions, and edge protection along the elevated landing drop-off within bounds_world_m."
+    },
+    {
+      "id": "INT-MAJ-04",
+      "severity": "MAJOR",
+      "category": "furniture_layout_orientation",
+      "location": "Floor 1 Building Deputy Office 100.07 (NE) & Floor 2 Senior Project Engineer Office (East-Central)",
+      "render_evidence": [
+        "review_r01/renders/probe_15_int_deputy_office_10007.png",
+        "review_r01/renders/probe_19_int_f2_senior_eng_office.png",
+        "revision_r01/renders_interior/int_07_deputy_office_10007.png"
+      ],
+      "description": "In both offices, the two blue visitor chairs are placed behind the occupant's task chair (facing the back of the occupant's head) instead of across the front of the desk facing the occupant.",
+      "required_fix": "Reorient the executive desks and place the visitor chairs properly on the front/guest side of each desk facing the occupant."
+    },
+    {
+      "id": "INT-MAJ-05",
+      "severity": "MAJOR",
+      "category": "furniture_collision_and_detail",
+      "location": "Floor 2 Plan / Blueprint Archive & Plotter Room (West-Central)",
+      "render_evidence": [
+        "review_r01/renders/probe_21_int_f2_plan_archive_plotter.png",
+        "revision_r01/renders_interior/int_11_f2_plan_archive.png"
+      ],
+      "description": "The roll plotter stands ~10cm directly in front of the 3rd steel flat-file drawer cabinet, physically blocking its drawers. The plotter is a crude primitive box with a hanging white slab, and the flat-file cabinets lack recessed drawer seams/frames.",
+      "required_fix": "Relocate the plotter clear of all flat-file cabinets with >=1.0m drawer pull clearance, sculpt a detailed large-format roll plotter (spindle roll, media catch basket, control panel, legs), add recessed drawer seams to the flat files, and include a drafting layout table."
+    },
+    {
+      "id": "INT-MAJ-06",
+      "severity": "MAJOR",
+      "category": "placeholder_furniture_and_fixtures",
+      "location": "Men's & Women's Restrooms, Reception Lobby, Breakroom, Room 102, F2 Mech/Server Room, Director Office",
+      "render_evidence": [
+        "review_r01/renders/probe_08_int_vestibule_directory.png",
+        "review_r01/renders/probe_09_int_reception_desk_lounge.png",
+        "review_r01/renders/probe_12_int_mens_urinal_and_stall.png",
+        "review_r01/renders/probe_18_int_f2_director_office_ne.png",
+        "review_r01/renders/probe_22_int_f2_mech_server_closeup.png",
+        "revision_r01/renders_interior/int_02_room102_conference.png",
+        "revision_r01/renders_interior/int_03_womens_restroom.png",
+        "revision_r01/renders_interior/int_05_breakroom_kitchen.png"
+      ],
+      "description": "Multiple hero interior fixtures and furnishings remain crude block placeholders: (1) Men's Restroom urinals are solid closed white cubes with a silver stick on top (no recessed hollow bowl or flushometer); (2) Reception desk is a solid closed wood cube with no knee-well/leg-space and a single standless monitor; (3) F2 Server Racks are solid gray boxes with 4 horizontal yellow bars, electrical switchgear panels are gray boxes with 1 yellow square, and racks sit in front of the south window; (4) Women's Restroom stainless dispenser/bin intrudes within 17cm of the West frosted window (blocked glazing) and the trash bin is a solid closed cube; (5) Lobby lounge chairs are stacked rectangular blocks, all task/conference chairs are sharp flat-slab boxes, breakroom uses rolling office chairs instead of café chairs, refrigerator lacks door split/toe-kick, cabinetry lacks vertical door seams, and round tables are visibly faceted (~16-sided).",
+      "required_fix": "Sculpt true hollow porcelain urinals with chrome flushometers; carve a real receptionist knee-well + dual monitors/keyboard/phone on the reception desk; upgrade server racks to recessed perforated-frame 42U racks with 1U/2U chassis/LEDs and conduit-fed switchgear placed clear of windows; move Women's Restroom dispenser clear of the window and add recessed trash chute; upgrade lounge, task, and café seating to contoured beveled furniture; smooth round tables (>=48 segments); detail breakroom refrigerator and cabinet door reveals."
+    },
+    {
+      "id": "TECH-MAJ-07",
+      "severity": "MAJOR",
+      "category": "zero_margin_sat_coplanar_overlaps",
+      "location": "Wall/drywall/casing headers (Z=4.95, 6.50), door trim/partitions (Z=6.19), floor zone edges (Z=0.20, 4.032), concrete walks (Z=0.0)",
+      "render_evidence": [
+        "review_r01/inspection_report.json"
+      ],
+      "description": "Independent zero-margin Sutherland-Hodgman SAT coplanar overlap audit found 82 diff_mat and 3 same_obj_same_mat micro-sliver overlaps (0.15-3.1 cm^2 at 0.0mm separation) that slipped past the builder's 3mm-inset SAT check.",
+      "required_fix": "Introduce clean 2-3mm clearances/recesses where exterior walls, interior perimeter drywall, window/door casings, floor finish zones, and exterior walks meet so zero-margin SAT passes 0 / 0 / 0 at both 4mm and 6mm."
+    },
+    {
+      "id": "INT-MIN-01",
+      "severity": "MINOR",
+      "category": "textures_and_interior_polish",
+      "location": "Vestibule Directory, SCADA displays, Ceilings, EXIT signs, Plants, Room 102, F2 CAD Studio, Stairwell, F2 Mech Room ducts",
+      "render_evidence": [
+        "review_r01/renders/probe_08_int_vestibule_directory.png",
+        "review_r01/renders/probe_10_int_room102_reverse_av.png",
+        "review_r01/renders/probe_14_int_f1_bullpen_detail.png",
+        "review_r01/renders/probe_20_int_f2_scada_console_detail.png",
+        "revision_r01/renders_interior/int_08_enclosed_stairwell.png",
+        "revision_r01/renders_interior/int_10_f2_eng_studio.png"
+      ],
+      "description": "Packed screen/directory images are ultra-low-res 256x144 abstract blocks with no readable text and duplicated across left/right SCADA wall panels; ACT ceilings lack a 2x4 T-bar ceiling tile grid; Room 102 has only 1 troffer and an empty credenza; EXIT signs are blurry red cubes; potted plants are 4-5 flat rectangular sticks; F2 CAD Studio has 5 desks instead of 6, no acoustic desk dividers, and a blank white blueprint sheet; stairwell mid-landing handrail terminates mid-air without a return/newel; F2 Mech ductwork reuses Ext_RTU_Galv.",
+      "required_fix": "Upgrade packed screen/directory textures to crisp >=1024px diagrams with legible labels and distinct SCADA panels; add procedural 2x4 T-bar grid + bump to Int_Ceiling_ACT; add framed EXIT sign housings, curved multi-leaf foliage plants, Room 102 coffee/AV props + additional troffer, printed blueprint texture on F2 CAD review table + 6th workstation, continuous stairwell handrail return at mid-landing, and dedicated Int_Duct_Galv material."
+    }
+  ]
+}

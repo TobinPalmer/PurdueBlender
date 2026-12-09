@@ -176,7 +176,7 @@ CREC retains its legacy massing filename and campus-world direct-link coordinate
 | University Church | [massing_university_church_84b2a1b.blend](buildings/massing_university_church_84b2a1b.blend) | 821 |
 | University Street Parking Garage (PGU) | [university_street_parking_garage_pgu_be81bec.blend](buildings/university_street_parking_garage_pgu_be81bec.blend) | 857 |
 | University Lutheran Church | [university_lutheran_church_20903f1.blend](buildings/university_lutheran_church_20903f1.blend) | 541 |
-| Utility Plant Office Facility | [massing_utility_plant_office_facility_e219ef5.blend](buildings/massing_utility_plant_office_facility_e219ef5.blend) | 361 |
+| Utility Plant Office Facility | [utility_plant_office_facility_e219ef5.blend](buildings/utility_plant_office_facility_e219ef5.blend) | 60 |
 | Village Bottle Shoppe | [massing_village_bottle_shoppe_6a17e23.blend](buildings/massing_village_bottle_shoppe_6a17e23.blend) | 1 |
 | Von’s Shops | [massing_von_s_d207e41.blend](buildings/massing_von_s_d207e41.blend) | 1 |
 | Veterinary Animal Isolation Building 2 (VA2) | [massing_veterinary_animal_isolation_building_2_ebb4142.blend](buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | 1113 |

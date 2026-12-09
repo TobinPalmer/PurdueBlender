@@ -1,0 +1,53 @@
+00:00.520  blend            | Read blend: "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/utility_plant_office_facility_e219ef5.blend"
+/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/render_probes_r02.py:84: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/render_probes_r02.py:111: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gmat.use_nodes = True
+00:34.554  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x01_east_elev.png'
+00:52.863  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x02_west_elev.png'
+01:08.712  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x03_north_elev.png'
+01:44.156  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x04_south_elev.png'
+02:01.958  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x05_hero_se.png'
+02:18.719  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x06_hero_ne.png'
+02:37.915  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x07_hero_sw.png'
+02:50.323  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x08_hero_nw.png'
+03:11.873  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x09_aerial_ne.png'
+03:47.293  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x10_east_signage_close.png'
+04:12.527  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x11_ne_ada_ramp_terrace.png'
+04:39.781  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x12_west_downspouts.png'
+04:55.168  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x13_roof_rtu_close.png'
+05:14.217  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x14_eaves_gutter_sw.png'
+05:36.988  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x15_south_entry_facade.png'
+06:03.389  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x16_cladding_ribs_north.png'
+06:25.196  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x17_west_door_close.png'
+06:50.456  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x18_se_corner_close.png'
+07:24.018  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x19_north_canopy_close.png'
+07:49.279  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x20_south_door_close.png'
+08:09.762  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x21_north_wall_low.png'
+08:40.401  render           | Saved: '/Users/tobin/Documents/Code/Blender/PurdueMap/audit/utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x22_east_pavilion_oblique.png'
+[RENDER] x01_east_elev.png
+[RENDER] x02_west_elev.png
+[RENDER] x03_north_elev.png
+[RENDER] x04_south_elev.png
+[RENDER] x05_hero_se.png
+[RENDER] x06_hero_ne.png
+[RENDER] x07_hero_sw.png
+[RENDER] x08_hero_nw.png
+[RENDER] x09_aerial_ne.png
+[RENDER] x10_east_signage_close.png
+[RENDER] x11_ne_ada_ramp_terrace.png
+[RENDER] x12_west_downspouts.png
+[RENDER] x13_roof_rtu_close.png
+[RENDER] x14_eaves_gutter_sw.png
+[RENDER] x15_south_entry_facade.png
+[RENDER] x16_cladding_ribs_north.png
+[RENDER] x17_west_door_close.png
+[RENDER] x18_se_corner_close.png
+[RENDER] x19_north_canopy_close.png
+[RENDER] x20_south_door_close.png
+[RENDER] x21_north_wall_low.png
+[RENDER] x22_east_pavilion_oblique.png
+[DONE] group ext
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

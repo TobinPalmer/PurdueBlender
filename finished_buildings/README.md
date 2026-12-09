@@ -96,3 +96,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Wayne T. and Mary T. Hockmeyer Hall of Structural Biology (HOCK) | `hockmeyer_hall_of_structural_biology_hock_4d524ab` | `r02` | 11 |
 | Thomas S. and Harvey D. Wilmeth Active Learning Center (WALC) | `walc` | `review_r03` | 14 |
 | Phi Kappa Sigma Fraternity — Alpha Xi Chapter (234 Littleton St.) | `phi_kappa_sigma_fid829` | `revision_r04` | 12 |
+| Utility Plant Office Facility (UPOF, 419 S. Grant St.) | `utility_plant_office_facility_e219ef5` | `revision_r04` | 12 |

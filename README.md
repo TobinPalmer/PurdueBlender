@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **109 / 232 buildings verified 10/10 (123 remaining).** Tobin: **94 / 116** (22 remaining, incl. user-handled R1 WALC). Tobin Mac: **11 / 35** (24 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **110 / 232 buildings verified 10/10 (122 remaining).** Tobin: **94 / 116** (22 remaining, incl. user-handled R1 WALC). Tobin Mac: **12 / 35** (23 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231; master blend owner) | 116 | **94** | **22** | 81.0% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **11** | **24** | 31.4% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **12** | **23** | 34.3% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **109** | **123** | **47.0%** |
+| **All campus buildings** | **232** | **110** | **122** | **47.4%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -223,7 +223,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_hull_all_american_marching_band_complex_665bcb7/) |
 | 182 | [Phi Kappa Sigma](modular/buildings/phi_kappa_sigma_fid829.blend) | Tobin Mac | **[10.0/10 (r04)](audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/phi_kappa_sigma_fid829/) |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | **[10.0/10 (r03)](audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/) |
-| 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Tobin Mac | [9.4/10 ext · 8.6/10 int (r03)](audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r03/result.json) |
+| 184 | [Utility Plant Office Facility](modular/buildings/utility_plant_office_facility_e219ef5.blend) | Tobin Mac | **[10.0/10 (r04)](audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/utility_plant_office_facility_e219ef5/) |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | [6.75/10 ext · 5.5/10 int (r01)](audit/massing_hillenbrand_hall_a71e418/second_pass/review_r01/result.json) |
 | 186 | [Sigma Alpha Epsilon](modular/buildings/massing_sigma_alpha_epsilon_fid849.blend) | Tobin Mac | [9.2/10 ext · 8.6/10 int (r02)](audit/massing_sigma_alpha_epsilon_fid849/second_pass/review_r02/result.json) |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_1089876362_14ecd2c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_1089876362_14ecd2c/) |
