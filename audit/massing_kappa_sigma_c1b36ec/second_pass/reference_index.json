@@ -2,8 +2,8 @@
   "building_id": "massing_kappa_sigma_c1b36ec",
   "name": "Kappa Sigma (historically Chi Chapter House; currently 308 North Street)",
   "address": "308 North Street, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated": "2026-12-09",
   "dossier": "research/second_pass/buildings/massing_kappa_sigma_c1b36ec/README.md",
   "coverage_matrix": "research/second_pass/buildings/massing_kappa_sigma_c1b36ec/coverage_matrix.md",
   "viewpoint_log": "research/second_pass/buildings/massing_kappa_sigma_c1b36ec/viewpoint_log.json",
@@ -19,12 +19,29 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (autumn leaf-on, post-fraternity signage)",
       "retrieved_at": "2026-12-08",
-      "native_px": [2048, 1362],
-      "saved_px": [1800, 1197],
+      "native_px": [
+        2048,
+        1362
+      ],
+      "saved_px": [
+        1800,
+        1197
+      ],
       "sha256": "011a9041dd492d7e5e4c2fc542cc1800c9764047aa9a54998ea6062cb03cf6c0",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_01_south_frontal.jpg",
-      "faces": ["south (center-west gable, central tudor hall, partial west & east wings, front terrace & street steps)"],
-      "viewpoint": {"pos_campus_m": [379.5, -182.0, 1.7], "heading_deg": 1.7, "pitch_deg": 4.0, "note": "eye-level across North Street"},
+      "faces": [
+        "south (center-west gable, central tudor hall, partial west & east wings, front terrace & street steps)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          379.5,
+          -182.0,
+          1.7
+        ],
+        "heading_deg": 1.7,
+        "pitch_deg": 4.0,
+        "note": "eye-level across North Street"
+      },
       "use": "Primary frontal South streetscape: North St curb/sidewalk steps, front lawn grade rise, Center-West gable 3 tiers, Central Tudor Hall 7-zone composition, 2 ornate chimneys, 3 south dormers, front terrace, and post-fraternity 308 North Street monument sign"
     },
     {
@@ -36,12 +53,30 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (autumn leaf-on)",
       "retrieved_at": "2026-12-08",
-      "native_px": [2048, 1362],
-      "saved_px": [1800, 1197],
+      "native_px": [
+        2048,
+        1362
+      ],
+      "saved_px": [
+        1800,
+        1197
+      ],
       "sha256": "d27052469d372c0b8e3d9b22f068c868aa991d5f98e67b474a39413d89262f23",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_02_south_elevated.jpg",
-      "faces": ["south (full 42.5m facade from west gable to east half-timbered gable)", "south roof slopes & jerkinhead main ridge"],
-      "viewpoint": {"pos_campus_m": [371.0, -196.0, 11.5], "heading_deg": 5.0, "pitch_deg": -4.0, "note": "elevated upper deck of Grant Street Parking Garage"},
+      "faces": [
+        "south (full 42.5m facade from west gable to east half-timbered gable)",
+        "south roof slopes & jerkinhead main ridge"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          371.0,
+          -196.0,
+          11.5
+        ],
+        "heading_deg": 5.0,
+        "pitch_deg": -4.0,
+        "note": "elevated upper deck of Grant Street Parking Garage"
+      },
       "use": "Full-width elevated view proving relative ridge heights across all 5 roof masses, west jerkinhead gablet on the 15.73m central ridge, West Gable upper 2-bay symmetry, Connector 3-light shed dormer + AC enclosure, and East parking lot context"
     },
     {
@@ -53,12 +88,30 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (autumn leaf-on)",
       "retrieved_at": "2026-12-08",
-      "native_px": [2048, 1362],
-      "saved_px": [1800, 1197],
+      "native_px": [
+        2048,
+        1362
+      ],
+      "saved_px": [
+        1800,
+        1197
+      ],
       "sha256": "5166803417e2cb360c7af07feda2b73353f3a0f055700838a505fe7fb690ca82",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_03_southwest_oblique.jpg",
-      "faces": ["south (west gable, connector, center-west gable)", "west (SW corner and covered west side-entry porch/stairs)"],
-      "viewpoint": {"pos_campus_m": [356.0, -172.0, 1.7], "heading_deg": 32.0, "pitch_deg": 8.0, "note": "SW front lawn oblique"},
+      "faces": [
+        "south (west gable, connector, center-west gable)",
+        "west (SW corner and covered west side-entry porch/stairs)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          356.0,
+          -172.0,
+          1.7
+        ],
+        "heading_deg": 32.0,
+        "pitch_deg": 8.0,
+        "note": "SW front lawn oblique"
+      },
       "use": "Proves West Wing SW corner, covered West side-entry awning canopy on slender black posts with raised stoop/railing, West Gable 2-column 1-over-1 windows, ground AC condensers, and Connector 3-light shed dormer"
     },
     {
@@ -70,12 +123,30 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (autumn leaf-on)",
       "retrieved_at": "2026-12-08",
-      "native_px": [2048, 1362],
-      "saved_px": [1800, 1197],
+      "native_px": [
+        2048,
+        1362
+      ],
+      "saved_px": [
+        1800,
+        1197
+      ],
       "sha256": "e256d80eae7bba06d16e23c4d2e2b75dbabd112bd30d1f28aa0d2bc9e9a1ccb1",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_04_southeast_halftimber.jpg",
-      "faces": ["south (east half-timbered gable & central hall)", "east (brick 1st floor, stucco/half-timber upper stories, 3 projecting pent window hoods)"],
-      "viewpoint": {"pos_campus_m": [397.5, -170.0, 1.7], "heading_deg": 335.0, "pitch_deg": 10.0, "note": "SE lawn / parking edge oblique"},
+      "faces": [
+        "south (east half-timbered gable & central hall)",
+        "east (brick 1st floor, stucco/half-timber upper stories, 3 projecting pent window hoods)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          397.5,
+          -170.0,
+          1.7
+        ],
+        "heading_deg": 335.0,
+        "pitch_deg": 10.0,
+        "note": "SE lawn / parking edge oblique"
+      },
       "use": "High-res proof of East Half-Timbered Cross-Gable Wing: brick 1st-floor base, white jetty belt cornice, cream stucco + grey vertical half-timbering, Tudor king-post/curved brackets in gable apex, AND 3 projecting gabled/pent window hoods on white brackets along the East elevation"
     },
     {
@@ -87,12 +158,30 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (autumn leaf-on)",
       "retrieved_at": "2026-12-08",
-      "native_px": [2048, 1362],
-      "saved_px": [1800, 1197],
+      "native_px": [
+        2048,
+        1362
+      ],
+      "saved_px": [
+        1800,
+        1197
+      ],
       "sha256": "5da9ff37c83bf170c0b181fdbc24f74861400785c64bf48b3d3c95c96eb3a1c4",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_05_portal_terrace_closeup.jpg",
-      "faces": ["south (center-west gable & central tudor hall close-up, front steps, terrace, portal, chimneys)"],
-      "viewpoint": {"pos_campus_m": [381.8, -169.5, 1.5], "heading_deg": 1.7, "pitch_deg": 6.0, "scale_px_per_m": 46.08, "note": "on entry walk at sidewalk stairs"},
+      "faces": [
+        "south (center-west gable & central tudor hall close-up, front steps, terrace, portal, chimneys)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          381.8,
+          -169.5,
+          1.5
+        ],
+        "heading_deg": 1.7,
+        "pitch_deg": 6.0,
+        "scale_px_per_m": 46.08,
+        "note": "on entry walk at sidewalk stairs"
+      },
       "use": "46.1 px/m photogrammetric reference for Center-West Gable (5-part segmental-arch F1 window, paired F2 window, single F3 window, lancet gable vent) and Central Tudor Hall (7 bays/zones, 2 ornate 3-ribbed brick chimneys with 2 clay pots each, 3 classical dormers, Roman-arched brick portal, wood door, fanlight, limestone plaques, terrace wall)"
     },
     {
@@ -104,12 +193,31 @@
       "license": "Public property listing reference",
       "capture_date": "c. 2024-2025 (summer)",
       "retrieved_at": "2026-12-08",
-      "native_px": [1086, 1448],
-      "saved_px": [1086, 1448],
+      "native_px": [
+        1086,
+        1448
+      ],
+      "saved_px": [
+        1086,
+        1448
+      ],
       "sha256": "9d4ecd30816a86dc09911ad10e8b4ed914de39cfb8b2c26083a8bf9022c54bd1",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_exterior_06_north_courtyard_deck.jpg",
-      "faces": ["north_courtyard_deck", "west_wing_east_courtyard_wall", "center_west_north_wing_west_courtyard_wall"],
-      "viewpoint": {"pos_campus_m": [366.5, -138.2, 6.0], "heading_deg": 1.7, "pitch_deg": -2.0, "note": "on z=4.45m 2nd-floor courtyard deck under z=7.15m 3rd-floor deck joists, looking north"},
+      "faces": [
+        "north_courtyard_deck",
+        "west_wing_east_courtyard_wall",
+        "center_west_north_wing_west_courtyard_wall"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          366.5,
+          -138.2,
+          6.0
+        ],
+        "heading_deg": 1.7,
+        "pitch_deg": -2.0,
+        "note": "on z=4.45m 2nd-floor courtyard deck under z=7.15m 3rd-floor deck joists, looking north"
+      },
       "use": "Proves 2-tier North Courtyard Timber Deck (brown composite decking, exposed upper deck wood joists overhead in southern half, open northern half with wood picket railing) and flanking red-brick courtyard return walls with white 1-over-1 windows, stone sills, diagonal flashing trim, and white downspouts"
     },
     {
@@ -121,12 +229,30 @@
       "license": "Public alumni chapter web reference",
       "capture_date": "undated winter (c. 2015-2022, fraternal K-Sigma signage present)",
       "retrieved_at": "2026-12-08",
-      "native_px": [844, 400],
-      "saved_px": [844, 400],
+      "native_px": [
+        844,
+        400
+      ],
+      "saved_px": [
+        844,
+        400
+      ],
       "sha256": "6e62b455d455f6ea358aed4e439dc47eab4c21f73971ca5ad18e925c554b7268",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_snow_elevated_south_leaf_off.jpg",
-      "faces": ["south (west connector, center-west gable, central hall, east half-timbered gable)", "roof"],
-      "viewpoint": {"pos_campus_m": [365.0, -195.0, 14.0], "heading_deg": 18.0, "pitch_deg": -6.0, "note": "elevated winter view from Grant Street Parking Garage"},
+      "faces": [
+        "south (west connector, center-west gable, central hall, east half-timbered gable)",
+        "roof"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          365.0,
+          -195.0,
+          14.0
+        ],
+        "heading_deg": 18.0,
+        "pitch_deg": -6.0,
+        "note": "elevated winter view from Grant Street Parking Garage"
+      },
       "use": "Leaf-off winter proof of tree-occluded bays: proves West Recessed Connector has 2 single 1-over-1 windows on F2 and 2 single 1-over-1 windows on F1 below the 3-light dormer; proves East Half-Timbered Gable has a paired 2-part window on F2 and wide arched window on F1; clearly outlines west jerkinhead gablet on central ridge"
     },
     {
@@ -137,12 +263,29 @@
       "license": "Public alumni newsletter archive",
       "capture_date": "spring 2003 (leaf-off)",
       "retrieved_at": "2026-12-08",
-      "native_px": [298, 198],
-      "saved_px": [298, 198],
+      "native_px": [
+        298,
+        198
+      ],
+      "saved_px": [
+        298,
+        198
+      ],
       "sha256": "5faef88553f388244b1ec8a300dd829c9ae5787096072d1b69a60b8544605aa9",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_2003_garage_elevated_south.jpg",
-      "faces": ["south (all 5 south zones unobscured in spring leaf-off)"],
-      "viewpoint": {"pos_campus_m": [358.0, -195.0, 16.0], "heading_deg": 24.0, "pitch_deg": -12.0, "note": "top deck of Grant Street Parking Garage"},
+      "faces": [
+        "south (all 5 south zones unobscured in spring leaf-off)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          358.0,
+          -195.0,
+          16.0
+        ],
+        "heading_deg": 24.0,
+        "pitch_deg": -12.0,
+        "note": "top deck of Grant Street Parking Garage"
+      },
       "use": "Unobscured leaf-off view of the West Gable South face proving strict 2x3 grid (2 windows on F3, 2 on F2, 2 on F1) and West Connector 2xF2 + 2xF1 windows"
     },
     {
@@ -153,12 +296,29 @@
       "license": "Public alumni newsletter archive",
       "capture_date": "late 2002 / winter 2003 (leaf-off)",
       "retrieved_at": "2026-12-08",
-      "native_px": [344, 157],
-      "saved_px": [344, 157],
+      "native_px": [
+        344,
+        157
+      ],
+      "saved_px": [
+        344,
+        157
+      ],
       "sha256": "a160391484745acb977e943a036ca30273e439618b77c8d85aef63df3313f2be",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_2003_winter_southwest_oblique.jpg",
-      "faces": ["south (west gable, connector, center-west gable, central hall)"],
-      "viewpoint": {"pos_campus_m": [384.0, -172.0, 1.6], "heading_deg": 335.0, "pitch_deg": 6.0, "note": "from SE lawn near monument sign looking NW"},
+      "faces": [
+        "south (west gable, connector, center-west gable, central hall)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          384.0,
+          -172.0,
+          1.6
+        ],
+        "heading_deg": 335.0,
+        "pitch_deg": 6.0,
+        "note": "from SE lawn near monument sign looking NW"
+      },
       "use": "Second independent leaf-off confirmation of West Gable 2x3 window grid and West Connector F1/F2 bays"
     },
     {
@@ -170,12 +330,29 @@
       "license": "Public alumni photo archive",
       "capture_date": "2001-10 (Homecoming House Dedication)",
       "retrieved_at": "2026-12-08",
-      "native_px": [800, 572],
-      "saved_px": [800, 572],
+      "native_px": [
+        800,
+        572
+      ],
+      "saved_px": [
+        800,
+        572
+      ],
       "sha256": "4706cfdce08e50cae9e0006ddb286539f5329d9480b58ca35a0b70276291a74d",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_2001_dedication_arch_portal.jpg",
-      "faces": ["south (main Roman-arched entrance portal close-up)"],
-      "viewpoint": {"pos_campus_m": [382.3, -155.5, 2.3], "heading_deg": 1.7, "pitch_deg": 5.0, "note": "on front brick terrace"},
+      "faces": [
+        "south (main Roman-arched entrance portal close-up)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          382.3,
+          -155.5,
+          2.3
+        ],
+        "heading_deg": 1.7,
+        "pitch_deg": 5.0,
+        "note": "on front brick terrace"
+      },
       "use": "Close-up of main Roman-arched entrance portal: stepped 3-order concentric brick arch rings, pale limestone keystone and springline impost blocks, white curved muntins in semicircular fanlight transom, and flanking carriage lanterns"
     },
     {
@@ -187,12 +364,28 @@
       "license": "Public alumni photo archive",
       "capture_date": "2019-2020 academic year",
       "retrieved_at": "2026-12-08",
-      "native_px": [3009, 2996],
-      "saved_px": [1600, 1593],
+      "native_px": [
+        3009,
+        2996
+      ],
+      "saved_px": [
+        1600,
+        1593
+      ],
       "sha256": "53281d749d37980af55f62ce76a4be0b4554cd8832030cb4f9c79c05740daf4f",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/chiks_2019_front_brick_crest_detail.jpg",
-      "faces": ["south (central tudor hall brick bond, lintels, sills, copper flashing, fraternal signage)"],
-      "viewpoint": {"pos_campus_m": [382.0, -162.0, 1.7], "heading_deg": 1.7, "pitch_deg": 8.0},
+      "faces": [
+        "south (central tudor hall brick bond, lintels, sills, copper flashing, fraternal signage)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          382.0,
+          -162.0,
+          1.7
+        ],
+        "heading_deg": 1.7,
+        "pitch_deg": 8.0
+      },
       "use": "Ultra-sharp close-up of variegated red-brown Tudor running/Flemish-header brick bond (~67 mm course pitch, raked tan mortar), soldier-course window lintels, splayed brick/limestone sills, red-painted/copper chimney step flashing, and historic K-Sigma + Star-and-Crescent crest positions"
     },
     {
@@ -204,13 +397,26 @@
       "license": "Public alumni web reference",
       "capture_date": "undated",
       "retrieved_at": "2026-10-26",
-      "native_px": [844, 400],
+      "native_px": [
+        844,
+        400
+      ],
       "local_path": [
         "audit/massing_kappa_sigma_c1b36ec/sources/kappa_sigma_chi_chapter_house_official.jpg",
         "audit/massing_kappa_sigma_c1b36ec/sources/kappa_sigma_chi_chapter_house_event_official.jpg"
       ],
-      "faces": ["south (center-west gable, central hall, partial east gable, fraternal monument sign)"],
-      "viewpoint": {"pos_campus_m": [385.5, -168.0, 1.6], "heading_deg": 345.0, "pitch_deg": 4.0},
+      "faces": [
+        "south (center-west gable, central hall, partial east gable, fraternal monument sign)"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          385.5,
+          -168.0,
+          1.6
+        ],
+        "heading_deg": 345.0,
+        "pitch_deg": 4.0
+      },
       "use": "Preserved first-pass fraternal-state photos showing sunlit winter lighting on the Center-West Gable, Central Hall, East Gable F1 5-part arched window behind leafless sapling, and former black/gold Kappa Sigma panel in the concrete monument sign"
     },
     {
@@ -222,12 +428,28 @@
       "capture_date": "2013 spring leaf-off",
       "retrieved_at": "2026-12-08",
       "native_resolution_m": 0.0762,
-      "saved_px": [1600, 1200],
+      "saved_px": [
+        1600,
+        1200
+      ],
       "sha256": "25c1675e758a190d523fe666497a4d21cd2a7bfbb7fcd722a5b8bf4cba1d4513",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
       "annotated_sheet": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_ortho_4way_and_dormer_ruler.jpg",
-      "faces": ["west (full West Wing wall, 3 west dormers, west entry canopy)", "roof", "north_courtyard_deck", "north_dormers"],
-      "viewpoint": {"pos_campus_m": [420.0, -142.0, 1500.0], "heading_deg": 270.0, "note": "3-inch leaf-off ortho with east camera offset exposing West Wing elevation, 3 west dormers, and all 4 north dormers"},
+      "faces": [
+        "west (full West Wing wall, 3 west dormers, west entry canopy)",
+        "roof",
+        "north_courtyard_deck",
+        "north_dormers"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          420.0,
+          -142.0,
+          1500.0
+        ],
+        "heading_deg": 270.0,
+        "note": "3-inch leaf-off ortho with east camera offset exposing West Wing elevation, 3 west dormers, and all 4 north dormers"
+      },
       "use": "Proves West Wing has 3 west-slope shed dormers (v=5.90, 9.74, 13.70m) over aligned West wall windows + SW side-entry porch; proves 4 north-slope dormers (u=25.0, 28.8, 32.7, 36.6m) along continuous v=14.57m north eave; proves FID 804 v60..v03 is an erroneous shadow clip across the north roof slope"
     },
     {
@@ -239,12 +461,26 @@
       "capture_date": "2018 spring leaf-off",
       "retrieved_at": "2026-12-08",
       "native_resolution_m": 0.1524,
-      "saved_px": [1600, 1200],
+      "saved_px": [
+        1600,
+        1200
+      ],
       "sha256": "03318595cb8afe27da0f2ccd190237d82efe9dda79fccb73594a68607262cb6d",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
       "annotated_sheet": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_ortho_4way_and_dormer_ruler.jpg",
-      "faces": ["roof (all ridges, hips, valleys, dormers, chimneys)", "north_courtyard_deck"],
-      "viewpoint": {"pos_campus_m": [375.0, -142.0, 1500.0], "heading_deg": 0.0, "note": "near-true-nadir 6-inch ortho registered in EPSG:3857 (0.055 m/px export)"},
+      "faces": [
+        "roof (all ridges, hips, valleys, dormers, chimneys)",
+        "north_courtyard_deck"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          375.0,
+          -142.0,
+          1500.0
+        ],
+        "heading_deg": 0.0,
+        "note": "near-true-nadir 6-inch ortho registered in EPSG:3857 (0.055 m/px export)"
+      },
       "use": "Zero-lean plan registration of all roof ridges, valleys, hips, jerkinhead ends, 2-tier North Courtyard Timber Deck (southern upper tier v=10.5..14.8m, northern lower tier v=14.8..18.66m), rooftop vents, and dark charcoal-grey shingle sRGB ~(51,57,63)"
     },
     {
@@ -256,12 +492,27 @@
       "capture_date": "2023-02-11 (leaf-off)",
       "retrieved_at": "2026-12-08",
       "native_resolution_m": 0.0762,
-      "saved_px": [1600, 1200],
+      "saved_px": [
+        1600,
+        1200
+      ],
       "sha256": "c16bb8f277b414459a45dd7ea3fc11864e6b0c38a086e75f3ca6d8e6a3b0942b",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
       "annotated_sheet": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_ortho_4way_and_dormer_ruler.jpg",
-      "faces": ["south", "roof", "north_courtyard_deck"],
-      "viewpoint": {"pos_campus_m": [375.0, -450.0, 1500.0], "heading_deg": 0.0, "note": "3-inch leaf-off ortho with south camera offset (northward roof lean)"},
+      "faces": [
+        "south",
+        "roof",
+        "north_courtyard_deck"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          375.0,
+          -450.0,
+          1500.0
+        ],
+        "heading_deg": 0.0,
+        "note": "3-inch leaf-off ortho with south camera offset (northward roof lean)"
+      },
       "use": "Recent 3-inch leaf-off confirmation of all 5 south facade zones, hipped north end of Center-West North Wing, North Courtyard Deck, and roof valleys (also matches Indiana_Current_Imagery)"
     },
     {
@@ -273,12 +524,27 @@
       "capture_date": "2005 spring leaf-off (post-2001 Phase II completion)",
       "retrieved_at": "2026-12-08",
       "native_resolution_m": 0.1524,
-      "saved_px": [1600, 1200],
+      "saved_px": [
+        1600,
+        1200
+      ],
       "sha256": "23ee6592484a5e670dbf8947d0d3e61cef1923ff11f9bca2298d64027ec6c5e5",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/indiana_gio_2005_ortho_6in_west_lean.jpg",
       "annotated_sheet": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_ortho_4way_and_dormer_ruler.jpg",
-      "faces": ["east (full sunlit East elevation & 3 projecting window hoods)", "west_wing_east_slope (2 courtyard dormers)", "roof"],
-      "viewpoint": {"pos_campus_m": [150.0, -142.0, 1500.0], "heading_deg": 90.0, "note": "6-inch leaf-off ortho with west camera offset exposing sunlit East wall and courtyard-east dormers"},
+      "faces": [
+        "east (full sunlit East elevation & 3 projecting window hoods)",
+        "west_wing_east_slope (2 courtyard dormers)",
+        "roof"
+      ],
+      "viewpoint": {
+        "pos_campus_m": [
+          150.0,
+          -142.0,
+          1500.0
+        ],
+        "heading_deg": 90.0,
+        "note": "6-inch leaf-off ortho with west camera offset exposing sunlit East wall and courtyard-east dormers"
+      },
       "use": "Exposes the entire sunlit East elevation (confirming all 3 projecting pent window hoods at v=2.62, 6.21, 9.79m plus NE wing east wall) and proves the 2 east-facing dormers on the West Wing slope overlooking the North Courtyard Deck"
     },
     {
@@ -290,10 +556,15 @@
       "license": "Public domain / Library of Congress open digital collection",
       "capture_date": "1951 (Insurance Maps of Lafayette / West Lafayette, Sheet 64)",
       "retrieved_at": "2026-12-08",
-      "saved_px": [1500, 1067],
+      "saved_px": [
+        1500,
+        1067
+      ],
       "sha256": "3a10711739e775fedf871ab143fe9c04448f2f93d9fb862a1c388dde5a0e04c6",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/loc_sanborn_1951_sheet64_308_north.jpg",
-      "faces": ["plan / historic phase boundary"],
+      "faces": [
+        "plan / historic phase boundary"
+      ],
       "viewpoint": null,
       "use": "Documents original 1920s Tudor Revival 'Fraternity Ho.' (then numbered 312 North St, between 320 North University Presbyterian Church and Fire Dept): proves 3-story brick main hall with straight continuous north wall, 2-story NW wing, and 'BR. 1ST' + half-timbered upper East cross-wing prior to the 1956/1962 & 2000-2001 West Wing and North Courtyard Deck additions"
     },
@@ -307,7 +578,13 @@
       "retrieved_at": "2026-12-08",
       "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/lidar_2018_ql2_metrics.json",
       "diagram_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_lidar_2018_and_footprint_zones.jpg",
-      "faces": ["roof", "ground_datum", "front_terrace", "north_courtyard_deck", "chimneys"],
+      "faces": [
+        "roof",
+        "ground_datum",
+        "front_terrace",
+        "north_courtyard_deck",
+        "chimneys"
+      ],
       "viewpoint": null,
       "use": "11,652-point EPSG:2968/6360 point cloud clip (cache SHA 256 recorded in lidar_2018_ql2_metrics.json): establishes Z_ref=187.90m NAVD88 grade, front terrace (0.82m deck / 1.80m coping), 2-tier north deck (4.45m / 7.15m), eaves (8.65-9.35m), ridges (West 13.38m, Connector 13.44m, CW South 12.05m, CW North 11.85m, Central Jerkinhead 15.73m, East Half-Timber 12.64m), and chimney tops (13.89m / 13.77m)"
     },
@@ -324,9 +601,446 @@
         "audit/massing_kappa_sigma_c1b36ec/sources/indiana_lidar_feature_410022_2026-10-26.json",
         "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/evidence_lidar_2018_and_footprint_zones.jpg"
       ],
-      "faces": ["footprint_perimeter", "dormer_and_hood_projections"],
+      "faces": [
+        "footprint_perimeter",
+        "dormer_and_hood_projections"
+      ],
       "viewpoint": null,
       "use": "Live FID 730 matches cached FID 804 (66 vertices) to 0.000000 m; combined registration with LiDAR 410022 and ORTHO-2013/2018 proves both (a) the first-pass audit's orthophoto_with_purdue_outline.png had a bbox-extent plotting bug, and (b) which FID 804 teeth are upper roof dormers/window hoods vs ground walls, plus the v60..v03 north-slope shadow clip"
+    },
+    {
+      "id": "INT-01",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-01.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_01_dining_hall_north_windows.jpg",
+      "faces": [
+        "interior_1F_main_dining_hall",
+        "north_wall_1F_windows_from_inside"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          23.5,
+          9.5,
+          2.2
+        ],
+        "heading_note": "looking ENE along 19.4m North Dining Hall"
+      },
+      "use": "Proves 1F Main Dining Hall (Mass D North, u=21.59..41.03, v=7.30..14.57m): 18x18 beige porcelain tile, 1.05m honey-oak raised-panel wainscot, 12+ walnut-top dining tables, 2x2 suspended ceiling, AND resolves Exterior Gap [G1] on 1F North wall (5 oak-cased bays: 1 single + 3 paired 1-over-1 + 1 single; 0 windows on NE Return East wall)",
+      "sha256": "974123d88d6a8d38ad5cb5c18a4cf19da4b2f52df309bfb88cf4f1c40f4b1738",
+      "saved_bytes": 339417
+    },
+    {
+      "id": "INT-02",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-03.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_02_dining_servery_passthrough.jpg",
+      "faces": [
+        "interior_1F_dining_servery",
+        "interior_1F_commercial_kitchen_interface"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          27.5,
+          11.0,
+          2.1
+        ],
+        "heading_note": "looking West at Dining Hall servery wall"
+      },
+      "use": "Proves West end of 1F Dining Hall: stainless-steel beverage island (Coca-Cola/juice/coffee), stainless cold-pan salad bar, grey steel commercial kitchen door, and 2 honey-oak-framed pass-through serving windows with rolling aluminum shutters",
+      "sha256": "834bec0719fbcc36b804a0178446cccfc6d9409fcb026009c310fab81c68849a",
+      "saved_bytes": 270591
+    },
+    {
+      "id": "INT-03",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-04.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        1086,
+        1448
+      ],
+      "saved_px": [
+        1086,
+        1448
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_03_resident_night_kitchen.jpg",
+      "faces": [
+        "interior_1F_resident_night_kitchen"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          12.5,
+          7.5,
+          2.1
+        ],
+        "heading_note": "inside 1F Resident Night Kitchen"
+      },
+      "use": "Proves after-hours Resident Night Kitchen: 6x6 terracotta-red quarry tile floor, cherry flat-panel upper/lower cabinets, white solid-surface L-countertop & sink, tan backsplash with dark-brown diamond tiles, microwave, and 2x2 ceiling w/ LED troffer",
+      "sha256": "22273036be187c57b314d0b68c73404648ebf3dc76867e71626550e25a75c2bc",
+      "saved_bytes": 318614
+    },
+    {
+      "id": "INT-04",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-05.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_04_east_lounge_fireplace.jpg",
+      "faces": [
+        "interior_1F_east_formal_lounge",
+        "interior_1F_library_french_doors"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          31.5,
+          5.5,
+          2.1
+        ],
+        "heading_note": "looking SSE toward East Chimney Fireplace and East French doors to Library"
+      },
+      "use": "Proves 1F East Formal / TV Lounge (Mass D SE, u=30.85..35.20, v=0.0..7.30m): East Chimney variegated brick Tudor arched fireplace + honey-oak mantel, C4 & C5 South windows, striped gray-taupe loop carpet, honey-oak chair rail, ceiling fans, and East 10-lite oak French double doors into Knotty-Pine Library",
+      "sha256": "318e38c93a3f5226cda1ac6640717c230f1645f1bd167151135c6b51ab7ee8cd",
+      "saved_bytes": 473830
+    },
+    {
+      "id": "INT-05",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-07.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1152
+      ],
+      "saved_px": [
+        1800,
+        1012
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_05_foyer_and_business_center.jpg",
+      "faces": [
+        "interior_1F_west_business_center",
+        "interior_1F_central_entry_foyer"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          22.8,
+          3.2,
+          2.1
+        ],
+        "heading_note": "looking ENE across Central Entry Foyer into East Lounge"
+      },
+      "use": "Proves symmetric Central Entry Foyer (u=27.60..30.85m: 45-degree diagonal 18x18 porcelain tile, dark walk-off runner, symmetric 10-lite oak French double doors + EXIT sign) and North wall of West Business Center (maple upper cabinets, computer/printer counter, commercial copier)",
+      "sha256": "9e89202dade609e4904a5cf3cf922b721b6aeb5650c45720a9c3cc174f692f1e",
+      "saved_bytes": 230908
+    },
+    {
+      "id": "INT-06",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-08.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_06_conference_west_fireplace.jpg",
+      "faces": [
+        "interior_1F_west_conference_room",
+        "interior_1F_billiards_french_doors"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          26.8,
+          5.2,
+          2.1
+        ],
+        "heading_note": "looking SSW at West Chimney Fireplace and West French doors to Billiards Room"
+      },
+      "use": "Proves 1F West Conference Room (Mass D SW, u=21.49..27.60m): West Chimney variegated brick Tudor arched fireplace + oak mantel, C2 window viewing z=1.80m Front Terrace parapet coping, C1 window viewing S3 brick return, wood Venetian blinds, conference table, ceiling fans, and West 10-lite oak French doors into Billiards Room",
+      "sha256": "71585200d55788b5388bd782b6e1eea7667179a87f5b1c73659fdfa12960409a",
+      "saved_bytes": 316318
+    },
+    {
+      "id": "INT-07",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-11.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_07_billiards_arched_window.jpg",
+      "faces": [
+        "interior_1F_game_billiards_room",
+        "south_zone_S3_5part_arch_interior"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          19.8,
+          4.8,
+          2.1
+        ],
+        "heading_note": "looking SSW inside Mass C1 (Zone S3) toward 3.73m 5-part segmental-arched window"
+      },
+      "use": "Proves 1F Game / Billiards Room (Mass C1, u=14.09..21.49, v=-1.35..6.80m): interior side of Zone S3 5-part segmental-arched South window (charcoal-bronze trim, wood Venetian blinds on lower lites, clear upper transoms), 1.05m honey-oak raised-panel wainscot, 18x18 porcelain tile, carved pool table, wall TV, and 2x2 ceiling w/ flush LED panels",
+      "sha256": "f656b3af40b2f766b8beaac6c9e09f65db04ec1dac678b971ffc7af772a38361",
+      "saved_bytes": 390474
+    },
+    {
+      "id": "INT-08",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-12.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1152
+      ],
+      "saved_px": [
+        1800,
+        1012
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_08_knotty_pine_library.jpg",
+      "faces": [
+        "interior_1F_knotty_pine_library",
+        "south_zone_S5_5part_arch_interior",
+        "east_wall_1F_windows_from_inside"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          36.2,
+          5.5,
+          2.1
+        ],
+        "heading_note": "looking ESE inside Mass E toward East windows and South S5 5-part arch"
+      },
+      "use": "Proves 1F Study Library / historic 'Boyd Room' (Mass E, u=35.20..41.72, v=-1.75..7.30m): full-height vertical tongue-and-groove knotty-pine plank walls & built-in bookshelves, striped carpet, study tables, interior side of Zone S5 5-part arched South window (right), AND resolves 2 single 1-over-1 East 1F windows (ahead)",
+      "sha256": "95e0426a3e22a3d6791d1d1bd3be9a0706fa18203a2595a5fad351c4e0439372",
+      "saved_bytes": 453842
+    },
+    {
+      "id": "INT-09",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-13.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1365
+      ],
+      "saved_px": [
+        1800,
+        1200
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_09_vaulted_theatre_south.jpg",
+      "faces": [
+        "interior_3F_vaulted_chapter_theatre_room",
+        "south_zone_S2_3light_dormer_interior"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          17.0,
+          8.8,
+          8.7
+        ],
+        "heading_note": "looking SSW inside 3F Vaulted Theatre Room toward Zone S2 3-light South shed dormer"
+      },
+      "use": "Proves 3F Cathedral-Vaulted Chapter / Theatre Room (Mass B, FFL=7.13m): steep ~42-deg amber tongue-and-groove wood roof decking, white collar beams & steel hanger rods, white sprinkler mains, 2 suspended linear LED fixtures, blonde LVT floor, wall TV, black leather sectional at Zone S2 3-light South dormer, and East fire-stair EXIT door",
+      "sha256": "de4d09a2401bcd200b44f545bd639384c6c13a35daf415b0a4d8640883926bd7",
+      "saved_bytes": 360813
+    },
+    {
+      "id": "INT-10",
+      "url": "https://308northstreet.com/images/gallery/commons/commons-14.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "CoStar / Apartments.com / 308 North Street Management",
+      "license": "Public property listing reference",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1152
+      ],
+      "saved_px": [
+        1800,
+        1012
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_10_vaulted_theatre_north_deck.jpg",
+      "faces": [
+        "interior_3F_vaulted_chapter_theatre_room",
+        "north_courtyard_upper_deck_door_interior"
+      ],
+      "viewpoint": {
+        "pos_uv_m": [
+          15.5,
+          2.2,
+          8.7
+        ],
+        "heading_note": "looking NNW inside 3F Vaulted Theatre Room toward z=7.13m Upper North Courtyard Deck"
+      },
+      "use": "Reverse view of 3F Vaulted Theatre Room locking FFL=7.13m directly to LiDAR Upper North Courtyard Deck: proves North 1-over-1 window looking at z=7.85m wood picket railing, flush steel exterior door onto z=7.13m deck, and West fire-stair EXIT door under ~42-deg stair soffit",
+      "sha256": "6574bc02c4c2825bc609bdc3d35384c4bce89fcff2900b0ac179ec47dcdf10fb",
+      "saved_bytes": 231336
+    },
+    {
+      "id": "INT-11",
+      "url": "https://308northstreet.com/images/gallery/rooms/rooms-07.jpg",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery",
+      "author": "308 North Street Management",
+      "license": "Public property listing reference (verified unretouched photograph)",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1536
+      ],
+      "saved_px": [
+        1800,
+        1350
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_11_dormer_bedroom_real.jpg",
+      "faces": [
+        "interior_3F_dormer_double_bedroom"
+      ],
+      "viewpoint": {
+        "pos_uv_m": null,
+        "heading_note": "inside typical 3F dormer double bedroom"
+      },
+      "use": "Verified real photograph of 3F dormer double bedroom: ~42-deg sloped drywall ceiling cheek w/ rectangular window dormer alcove, slate-blue-grey (#7E8599) 1-over-1 window & door trim, white-painted brick pier, medium oak LVT floor, oak bed ends, ceiling dome light & sprinkler heads",
+      "sha256": "32a6c89fa99308926ec51f53c6341c66cd07ffc7de878c8c3e888c662b928bef",
+      "saved_bytes": 335742
+    },
+    {
+      "id": "INT-12",
+      "url": "https://308northstreet.com/gallery.html#rooms",
+      "page_url": "https://308northstreet.com/gallery.html",
+      "provider": "308 North Street Official Property Gallery (6-panel composite of unstaged rooms-05, 06, 09, 12, 13 & commons-16)",
+      "author": "308 North Street Management",
+      "license": "Public property listing reference (100% verified unretouched photographs; AI-staged rooms-01..04,10,11 excluded)",
+      "capture_date": "c. 2024-2025",
+      "retrieved_at": "2026-12-09",
+      "native_px": [
+        2048,
+        1536
+      ],
+      "saved_px": [
+        1800,
+        1140
+      ],
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/second_pass/sources/308north_interior_12_real_suites_corridors_baths_laundry.jpg",
+      "faces": [
+        "interior_2F_double_bedrooms",
+        "interior_2F_3F_corridors",
+        "interior_2F_hardwood_suites",
+        "interior_private_and_communal_bathrooms",
+        "interior_1F_laundry"
+      ],
+      "viewpoint": null,
+      "use": "Six-panel verification sheet of unstaged real residential & service spaces: (A) rooms-05 corner VCT double w/ oak bunks & desks; (B) rooms-06 2-door oak wardrobe & 2F corridor w/ slate-blue lower dado; (C) rooms-09 dark oak hardwood 2-room suite w/ angled stair soffit; (D) rooms-12 suite toilet & shower stall; (E) rooms-13 communal charcoal phenolic stalls & cantilevered 3-sink granite vanity; (F) commons-16 free resident laundry w/ 4 top-load machines",
+      "sha256": "1ec5e24c3736453de8162e4e1c0873c551fb5e18f457350239ce41bf1079a632",
+      "saved_bytes": 265200
+    },
+    {
+      "id": "WEB-308NORTH-PROGRAM",
+      "url": "https://308northstreet.com/amenities.html",
+      "page_url": "https://308northstreet.com/faq.html",
+      "provider": "308 North Street Official Property Website (index, amenities, faq, policies)",
+      "author": "GLS Commercial Management / 308 North Street",
+      "license": "Public property listing text",
+      "capture_date": "2025-2026",
+      "retrieved_at": "2026-10-26 / 2026-12-08",
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/sources/308_north_street_current_housing_faq_2026-10-26.html",
+      "faces": [
+        "interior_program_and_unit_sizes"
+      ],
+      "viewpoint": null,
+      "use": "Establishes full interior program (main dining room for 18 meals/wk, salad bar, coffee/beverage station, resident night kitchen, study lounges, library room, conference room, business center w/ printer, 1st-floor TV lounge, theatre room, game room, free laundry, full sprinkler protection, OpenPath key-fob access) and room sizes (195-350 sq ft; doubles 214-300 sq ft; 2-room suites 195 or 300 sq ft/room)"
+    },
+    {
+      "id": "ARCH-CHIKS-NEWSLETTERS",
+      "url": "https://www.chikappasigma.org/publications-archive",
+      "page_url": "https://www.chikappasigma.org/photos",
+      "provider": "Chi Alumni Chapter of Kappa Sigma (The Chi Agitator Fall 2000 - Spring 2025 & 135th Anniversary History Book 2021)",
+      "author": "Chi Chapter Housing Corporation & Educational Foundation",
+      "license": "Public alumni publication archive",
+      "capture_date": "2000-2025",
+      "retrieved_at": "2026-12-08",
+      "local_path": "audit/massing_kappa_sigma_c1b36ec/sources/kappa_sigma_alumni_home_page_2026-10-26.html",
+      "faces": [
+        "construction_phases",
+        "gross_area_24250_sqft",
+        "historic_basement_and_boyd_room"
+      ],
+      "viewpoint": null,
+      "use": "Documents November 1922 opening, 1961 kitchen/warm-air dorm North Wing, 2000-2001 $3M / 24,250 sq ft Phase I & II reconstruction (Doug Kowert '60, VP Walsh Construction; 67-74 resident sleep-study rooms w/ private/semi-private baths, northward dining expansion, fire sprinklers), 'Boyd Room' memorabilia library, historic below-grade basement ('bum room'), and 2019-2020#8..12 in-house dining hall continuity"
     }
-  ]
+  ],
+  "interior_dossier": "research/second_pass/buildings/massing_kappa_sigma_c1b36ec/interior_layout.md"
 }

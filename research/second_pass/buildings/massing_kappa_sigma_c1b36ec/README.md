@@ -1,11 +1,11 @@
 # Kappa Sigma / 308 North Street (`massing_kappa_sigma_c1b36ec`) — Second-Pass Exterior Research Dossier
 
-**Queue rank:** 72 · **Stable ID:** `massing_kappa_sigma_c1b36ec` · **Owner:** Rossen · **Mode:** `exterior_only` (brief 1.6)  
+**Queue rank:** 72 · **Stable ID:** `massing_kappa_sigma_c1b36ec` · **Owner:** Rossen · **Scope:** Exterior + Interior (`AGENT.md` 10/10 target)  
 **Asset path:** `modular/buildings/massing_kappa_sigma_c1b36ec.blend` · **Collection:** `Asset_massing_kappa_sigma_c1b36ec` · **Scene:** `Building_massing_kappa_sigma_c1b36ec`  
 **Purdue GIS:** `SOKS` (`Kappa Sigma`, cached `FID 804` / live `FID 730`, `308 North St, West Lafayette, IN 47906`)  
-**Updated:** 2026-12-08 · **Status:** Construction-ready exterior dossier with explicit rear/alley ground-level gaps (`[G1]–[G3]`).
+**Updated:** 2026-12-09 · **Status:** Construction-ready exterior + interior dossier with explicit rear/alley/partition gaps (`[G1]–[G3]`, `[IG1]–[IG4]`).
 
-Companion files: [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_kappa_sigma_c1b36ec/second_pass/reference_index.json`](../../../../audit/massing_kappa_sigma_c1b36ec/second_pass/reference_index.json).
+Companion files: [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_kappa_sigma_c1b36ec/second_pass/reference_index.json`](../../../../audit/massing_kappa_sigma_c1b36ec/second_pass/reference_index.json).
 
 ---
 
@@ -150,14 +150,14 @@ All values below are **uncalibrated photographic sRGB observations** (`evidence_
 
 ---
 
-## 7. Interior Evidence Note (`exterior_only` Mode) & Construction Brief
+## 7. Interior Layout Cross-Reference & Construction Brief
 
-### 7.1 Interior Status & Public Evidence Inventory (Not Modelled — Brief 1.6)
+### 7.1 Full Second-Pass Interior Dossier ([`interior_layout.md`](interior_layout.md))
 - **Current first-pass asset interior:** **`none`** (`modular/buildings/massing_kappa_sigma_c1b36ec.blend` contains a single hollow/solid exterior shell mesh `Kappa Sigma` with `0` interior floor slabs, rooms, or furniture).
-- **Public interior evidence available for future passes (not built in `exterior_only` mode):**
-  1. `https://308northstreet.com/gallery.html`: **16 common-area photos** (`images/gallery/commons/commons-01.jpg`..`16.jpg`: wood-paneled Tudor dining hall/chapter room, leather lounge with fireplace, study library, theatre room, game room, commercial/night kitchen) and **14 bedroom/suite photos** (`images/gallery/rooms/rooms-01.jpg`..`14.jpg`).
-  2. `https://www.chikappasigma.org/photos/hall-of-fame-2022` & `homecoming-2002..2004`: Banquet photos inside the acoustic-tile/chandelier ground-floor dining hall and wood-paneled lounge.
-  3. No public architectural floor-plan drawing PDF is posted (`Purdue GIS` `Floorplans: G:\GIS\web_pages\html_pages\SOKS.html` is an internal network path for a privately owned Greek house).
+- **Complete interior evidence (`INT-01`..`INT-12`, documented in [`interior_layout.md`](interior_layout.md)):**
+  1. **Floor levels & gross area (`24,250 sq ft` / `2,253 m²`):** `1F` (`z = 0.82 m` locked to Front Terrace), `2F` (`z = 3.72 m` main wings + `z = 4.45 m` rear split locked to Lower North Deck), and `3F` (`z = 6.62 m` dormer wings + `z = 7.13 m` Cathedral-Vaulted Chapter/Theatre Hall locked flush to Upper North Deck), with the fully below-grade Basement (`z < 0.00 m`) excluded per `sp_render.py` ground rules.
+  2. **Interior-side resolution of exterior ground-floor windows (`INT-01` & `INT-08`):** `INT-01` (`Main Dining Hall`) proves the `1F` Central/NE North wall (`v = 14.57 m`, `u = 21.59..41.03 m`) has **5 window bays (`1` single + `3` paired `1-over-1` + `1` single)** and **`0` windows** on the `1F` NE Return East wall (`u = 41.03 m`); `INT-08` (`Knotty-Pine Library`) proves `2` single `1-over-1` `1F` East windows on `Mass E` (`u = 41.72 m`).
+  3. **Forensic source note:** `6` virtually/AI-staged listing edits (`rooms-01..04, 10, 11`) and off-site hotel banquet photos (`hall-of-fame-2022`, `homecoming-2003` at University Inn) were identified and excluded; all `12` saved interior references (`INT-01`..`INT-12`) are verified unretouched photographs.
 
 ### 7.2 Evidence-Led Construction Brief for the Modeler
 1. **Start clean in Campus World Coordinates:** Keep `AssetRoot` at `(0,0,0)` inside `Asset_massing_kappa_sigma_c1b36ec`; purge `essentials_brushes-gp_draw.blend` and external preview paths (`D10`).
