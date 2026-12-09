@@ -1,0 +1,313 @@
+{
+  "building_id": "northwest_chiller_plant",
+  "building_name": "Northwest Chiller Plant (NWCP, R207)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/northwest_chiller_plant.blend",
+  "asset_sha256": "b8b52b50521d4f429cdd62d8e82804bd41691e60b1d25eef2828316ec4f1e277",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T21:30:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.3,
+  "exterior_score": 9.15,
+  "interior_score": 7.3,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/180 blocked exterior glazing (bi-directional outward & inward BVH raycast); exact 24-bay x 2-row North Clerestory ribbon, giant 6x5 South & 4x5 West silver-mullioned curtain walls revealing the blue centrifugal chillers & color-coded ANSI piping indoors, 4x3 Control Room window showing live SCADA wall display, recessed brown sectional truck door, and recessed NW tan staff door match sv_01..10 1:1."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Remarkable ground-truth transformation from flat legacy box to authentic dual sweeping convex barrel-vault standing-seam metal roofs, exposed white tubular roof-truss bracing over the recessed NW staff entrance, twin white gooseneck vents & stainless exhaust stack, continuous limestone belt course & upper vertical brick soldier-course frieze, twin cream truck-bay bollards, bronze wall-pack light, NE auxiliary equipment yard, West fire hydrant, and 7 pure-leaf campus trees."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.10: Slight bottom frame crop on the South lawn trees & driveway in ext_10_aerial_top_north_up.png (pull back ~8%)."
+      ],
+      "notes": "Exact 6-vertex L-shaped Purdue GIS FID 74 local footprint (local bounds X=[-23.1152, 25.0], Y=[-24.1791, 24.0], Z=[-0.06, 10.86], strictly clear of adjacent East cooling tower at X >= +28.44 m) and 2018 3DEP LiDAR roof elevations (South vault 7.45->10.95 m, North wing 6.95->4.65 m)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.35: Exterior brick reads pale dusty mauve/lavender-gray across ext_01..09 due to bright mortar washout rather than the warm reddish-brown Purdue brick documented in sv_01_south_3rd_mid.jpg and sv_06_west_mccormick_nw.jpg.",
+        "-0.25: Dual curved standing-seam roofs read cool steel-blue gray (ext_01, ext_05, ext_09, ext_10) rather than the warm weathered bronze-taupe standing-seam metal roof clearly visible in sv_06_west_mccormick_nw.jpg and esri_z20_gis_overlay.png."
+      ],
+      "notes": "Indiana limestone belt course, dark charcoal curved fascia, silver aluminum mullions, warm-brown sectional truck door, and layered deciduous foliage read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        "-0.15: Pale mauve brick / cool slate-blue roof tone across exterior elevations & tight bottom margin in ext_10."
+      ],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.3,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          "-0.55: Elevated catwalk access staircase cuts diagonally straight across the front of the North Chiller Hall EXIT doorway and ANSI Piping Color Code wall sign (int_02, int_04, plan_03), AND the horizontal blue/cyan overhead chilled-water header pipes pass straight through the catwalk walking path and yellow safety handrail at chest height (int_04).",
+          "-0.25: Raw exterior red brick peeks out on interior window jamb returns (right edge of int_01_chiller_hall_wide.png and left jamb of West window in int_07_scada_ops_whiteboard.png), plus tight bottom crop on plan_01_full_plant_cutaway.png."
+        ],
+        "notes": "Spacious, brightly daylit high-bay industrial Chiller Hall under curved exposed white bowstring trusses and coherent North Wing mechanical/control/electrical/workshop/restroom layout with 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.15,
+        "deductions": [
+          "-0.55: In int_05_pump_bay_headers.png, a yellow cylindrical safety-shower/eyewash drum hovers completely detached in mid-air on the left wall (disconnected from the green vertical standpipe at far left), AND the vertical blue header pipe drop passes straight through the center suspended LED high-bay light fixture.",
+          "-0.30: Yellow overhead bridge crane banner text ('CAPACITY 15 TONS • NORTHWEST CHILLER PLANT • PURDUE UTILITIES') is clipped on both left & right ends (int_01, int_02, int_04), and the Workshop steel parts rack sits directly in front of the Pump Bay doorway (int_10)."
+        ],
+        "notes": "Outstanding authentic utility-plant storytelling: 4 giant 3,500-ton centrifugal chillers w/ live local HMI pedestals, 6 split-case pumps, Purdue Utilities SCADA Control Room w/ 5 grounded telemetry monitors & ops whiteboard, 12.47 kV Switchgear & VFD room, and Staff ADA Restroom/Locker Room."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.35,
+        "deductions": [
+          "-0.45: In int_10_maintenance_workshop.png, the yellow flammable safety cabinet is a 100% blank flat pale-yellow box (zero doors, seam, handle, or FLAMMABLE placard), the twin tool chests read pastel salmon-pink instead of glossy Craftsman red, the left workbench is a monolithic legless gray block with the bench vise cropped off-frame, and the parts rack holds uniform low-poly mint/blue 10-sided drums.",
+          "-0.20: Solid plain beige block PPE bench in Vestibule (int_08), plain gray cube coffee maker & blank credenza front in SCADA Control Room (int_06), and blank beige vanity front + plain matte-gray towel/waste boxes in ADA Restroom (int_11)."
+        ],
+        "notes": "Chiller Hall (int_01..03), SCADA Control Room (int_06..07), and 12.47 kV Switchgear/VFD Room (int_09) are standout showcase interiors."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.6,
+        "deductions": [
+          "-0.25: Vertical blue header pipe passes straight through a suspended LED high-bay fixture in Pump Bay (int_05).",
+          "-0.15: Raw exterior brick on inner window jambs (int_01, int_07), thin dark hairline vertical corner seam at back-left of Vestibule (int_08), and missing industrial cove baseboards in Control Room & Vestibule."
+        ],
+        "notes": "26/26 invisible native Cycles AREA lights (0 bad), 12/12 packed RGBA images (0 unpacked), 0/180 blocked glazing, clean acoustic ceilings & troffers."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "moderate",
+        "scope": "exterior",
+        "views": [
+          "ext_01_nw_hero_clerestory.png",
+          "ext_02_se_hero_barrel_vault.png",
+          "ext_05_elev_south_3rd_st.png",
+          "ext_09_oblique_ne_equipment.png",
+          "ext_10_aerial_top_north_up.png"
+        ],
+        "title": "Pale mauve brick washout & cool blue-gray roof tint (vs warm red-brown brick & bronze-taupe roof in sv_01/sv_06) + tight ext_10 bottom crop",
+        "details": "(a) Deepen & warm NWCP_Brick (darken/soften the bright mortar washout so all facades read rich warm Purdue reddish-brown brick matching sv_01 & sv_06 instead of dusty mauve-gray); (b) warm the dual barrel-vault standing-seam metal roofs from cool blue-slate gray to weathered warm bronze-taupe matching sv_06 & esri_z20; (c) pull back ext_10_aerial_top_north_up.png (and plan_01_full_plant_cutaway.png) ~8% so the South trees & driveway have clean green bottom margin."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "views": [
+          "int_02_chillers_hmi_closeup.png",
+          "int_04_catwalk_headers_staging.png",
+          "int_05_pump_bay_headers.png",
+          "plan_03_section_oblique_plant.png"
+        ],
+        "title": "Catwalk stair blocking EXIT door & sign (int_02/04), pipes cutting through catwalk & LED fixture (int_04/05), and floating detached eyewash drum (int_05)",
+        "details": "(a) Shift the Chiller Hall steel catwalk access staircase cleanly away from the North EXIT doorway and ANSI Piping Color Code chart (int_02, int_04, plan_03); (b) route the horizontal blue/cyan overhead header pipes cleanly above catwalk headroom (Z >= 6.0 m) or behind the walkway so they no longer pass straight through the catwalk deck & yellow safety railing (int_04); (c) in Pump Bay (int_05), connect the detached floating yellow safety-shower/eyewash drum directly onto the vertical green standpipe with proper piping/mounting brackets, and shift the center-top suspended LED fixture cleanly clear of the vertical blue header pipe drop."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "scope": "interior",
+        "views": [
+          "int_01_chiller_hall_wide.png",
+          "int_02_chillers_hmi_closeup.png",
+          "int_04_catwalk_headers_staging.png",
+          "int_07_scada_ops_whiteboard.png",
+          "int_10_maintenance_workshop.png"
+        ],
+        "title": "Clipped crane banner text (int_01/02/04), raw brick inner window jambs (int_01/07) & unarticulated Workshop props/blocking rack (int_10)",
+        "details": "(a) Add horizontal margin / slightly smaller font to tex_nwcp_crane_banner.png so 'CAPACITY 15 TONS • NORTHWEST CHILLER PLANT • PURDUE UTILITIES' reads 100% unclipped on the yellow crane girder; (b) line interior window jamb returns (right edge of int_01, left jamb of West window in int_07) with painted metal/CMU trim so zero raw exterior red brick peeks indoors; (c) in Workshop (int_10): articulate the blank pale-yellow flammable cabinet with twin recessed doors, center seam, locking handle & red FLAMMABLE placard; deepen pastel salmon-pink rolling tool chests to glossy Craftsman red; give the left maple workbench tubular steel legs/drawers & frame the blue bench vise cleanly in view; move the parts rack clear of the Pump Bay doorway and stock shelves with varied industrial valve/flange/box shapes instead of uniform 10-sided blocks."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "minor",
+        "scope": "interior",
+        "views": [
+          "int_06_scada_control_room.png",
+          "int_08_nw_entry_vestibule.png",
+          "int_11_restroom_locker_ada.png"
+        ],
+        "title": "Prop & trim polish in ADA Restroom (int_11), SCADA Control Room (int_06) & NW Vestibule (int_08)",
+        "details": "(a) In int_11_restroom_locker_ada.png: articulate the beige vanity front with recessed oak cabinet doors & handles, and upgrade the matte-gray towel dispenser & waste bin to brushed-stainless metallic finish w/ dark paper slot & open trash chute; (b) in int_06_scada_control_room.png: articulate the coffee credenza cabinet doors & replace the plain gray cube coffee maker with a carafe/brewer/mugs; (c) in int_08_nw_entry_vestibule.png: upgrade the solid beige PPE bench to tubular steel legs + slatted oak top, seal the thin dark hairline vertical corner seam at back-left, and add subtle dark rubber industrial cove baseboards in Control Room & Vestibule."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/northwest_chiller_plant/README.md",
+      "audit/northwest_chiller_plant/second_pass/r01/fresh_open_check.json",
+      "audit/northwest_chiller_plant/second_pass/sources/sv_01_south_3rd_mid.jpg",
+      "audit/northwest_chiller_plant/second_pass/sources/sv_06_west_mccormick_nw.jpg"
+    ],
+    "reviewed_views": [
+      "audit/northwest_chiller_plant/second_pass/r01/int_01_chiller_hall_wide.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_02_chillers_hmi_closeup.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_03_bridge_crane_clerestory.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_04_catwalk_headers_staging.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_05_pump_bay_headers.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_06_scada_control_room.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_07_scada_ops_whiteboard.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_08_nw_entry_vestibule.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_09_switchgear_vfd_room.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_10_maintenance_workshop.png",
+      "audit/northwest_chiller_plant/second_pass/r01/int_11_restroom_locker_ada.png",
+      "audit/northwest_chiller_plant/second_pass/r01/plan_01_full_plant_cutaway.png",
+      "audit/northwest_chiller_plant/second_pass/r01/plan_02_north_wing_rooms_plan.png",
+      "audit/northwest_chiller_plant/second_pass/r01/plan_03_section_oblique_plant.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/northwest_chiller_plant/second_pass/sources/sv_01_south_3rd_mid.jpg",
+    "audit/northwest_chiller_plant/second_pass/sources/sv_06_west_mccormick_nw.jpg",
+    "audit/northwest_chiller_plant/second_pass/sources/esri_z20_gis_overlay.png",
+    "audit/northwest_chiller_plant/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/northwest_chiller_plant/README.md"
+  ],
+  "reviewed_views": [
+    "audit/northwest_chiller_plant/second_pass/r01/ext_01_nw_hero_clerestory.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_02_se_hero_barrel_vault.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_03_south_3rd_closeup_door.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_04_sw_corner_windows.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_05_elev_south_3rd_st.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_06_elev_west_mccormick.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_07_elev_north_clerestory.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_08_elev_east_ne_pad.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_09_oblique_ne_equipment.png",
+    "audit/northwest_chiller_plant/second_pass/r01/ext_10_aerial_top_north_up.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_01_chiller_hall_wide.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_02_chillers_hmi_closeup.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_03_bridge_crane_clerestory.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_04_catwalk_headers_staging.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_05_pump_bay_headers.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_06_scada_control_room.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_07_scada_ops_whiteboard.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_08_nw_entry_vestibule.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_09_switchgear_vfd_room.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_10_maintenance_workshop.png",
+    "audit/northwest_chiller_plant/second_pass/r01/int_11_restroom_locker_ada.png",
+    "audit/northwest_chiller_plant/second_pass/r01/plan_01_full_plant_cutaway.png",
+    "audit/northwest_chiller_plant/second_pass/r01/plan_02_north_wing_rooms_plan.png",
+    "audit/northwest_chiller_plant/second_pass/r01/plan_03_section_oblique_plant.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_01_nw_hero_clerestory.png",
+        "ext_02_se_hero_barrel_vault.png",
+        "ext_05_elev_south_3rd_st.png",
+        "ext_09_oblique_ne_equipment.png",
+        "ext_10_aerial_top_north_up.png"
+      ],
+      "title": "Pale mauve brick washout & cool blue-gray roof tint (vs warm red-brown brick & bronze-taupe roof in sv_01/sv_06) + tight ext_10 bottom crop",
+      "details": "(a) Deepen & warm NWCP_Brick (darken/soften the bright mortar washout so all facades read rich warm Purdue reddish-brown brick matching sv_01 & sv_06 instead of dusty mauve-gray); (b) warm the dual barrel-vault standing-seam metal roofs from cool blue-slate gray to weathered warm bronze-taupe matching sv_06 & esri_z20; (c) pull back ext_10_aerial_top_north_up.png (and plan_01_full_plant_cutaway.png) ~8% so the South trees & driveway have clean green bottom margin."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_02_chillers_hmi_closeup.png",
+        "int_04_catwalk_headers_staging.png",
+        "int_05_pump_bay_headers.png",
+        "plan_03_section_oblique_plant.png"
+      ],
+      "title": "Catwalk stair blocking EXIT door & sign (int_02/04), pipes cutting through catwalk & LED fixture (int_04/05), and floating detached eyewash drum (int_05)",
+      "details": "(a) Shift the Chiller Hall steel catwalk access staircase cleanly away from the North EXIT doorway and ANSI Piping Color Code chart (int_02, int_04, plan_03); (b) route the horizontal blue/cyan overhead header pipes cleanly above catwalk headroom (Z >= 6.0 m) or behind the walkway so they no longer pass straight through the catwalk deck & yellow safety railing (int_04); (c) in Pump Bay (int_05), connect the detached floating yellow safety-shower/eyewash drum directly onto the vertical green standpipe with proper piping/mounting brackets, and shift the center-top suspended LED fixture cleanly clear of the vertical blue header pipe drop."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_01_chiller_hall_wide.png",
+        "int_02_chillers_hmi_closeup.png",
+        "int_04_catwalk_headers_staging.png",
+        "int_07_scada_ops_whiteboard.png",
+        "int_10_maintenance_workshop.png"
+      ],
+      "title": "Clipped crane banner text (int_01/02/04), raw brick inner window jambs (int_01/07) & unarticulated Workshop props/blocking rack (int_10)",
+      "details": "(a) Add horizontal margin / slightly smaller font to tex_nwcp_crane_banner.png so 'CAPACITY 15 TONS • NORTHWEST CHILLER PLANT • PURDUE UTILITIES' reads 100% unclipped on the yellow crane girder; (b) line interior window jamb returns (right edge of int_01, left jamb of West window in int_07) with painted metal/CMU trim so zero raw exterior red brick peeks indoors; (c) in Workshop (int_10): articulate the blank pale-yellow flammable cabinet with twin recessed doors, center seam, locking handle & red FLAMMABLE placard; deepen pastel salmon-pink rolling tool chests to glossy Craftsman red; give the left maple workbench tubular steel legs/drawers & frame the blue bench vise cleanly in view; move the parts rack clear of the Pump Bay doorway and stock shelves with varied industrial valve/flange/box shapes instead of uniform 10-sided blocks."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "minor",
+      "scope": "interior",
+      "views": [
+        "int_06_scada_control_room.png",
+        "int_08_nw_entry_vestibule.png",
+        "int_11_restroom_locker_ada.png"
+      ],
+      "title": "Prop & trim polish in ADA Restroom (int_11), SCADA Control Room (int_06) & NW Vestibule (int_08)",
+      "details": "(a) In int_11_restroom_locker_ada.png: articulate the beige vanity front with recessed oak cabinet doors & handles, and upgrade the matte-gray towel dispenser & waste bin to brushed-stainless metallic finish w/ dark paper slot & open trash chute; (b) in int_06_scada_control_room.png: articulate the coffee credenza cabinet doors & replace the plain gray cube coffee maker with a carafe/brewer/mugs; (c) in int_08_nw_entry_vestibule.png: upgrade the solid beige PPE bench to tubular steel legs + slatted oak top, seal the thin dark hairline vertical corner seam at back-left, and add subtle dark rubber industrial cove baseboards in Control Room & Vestibule."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Industrial plant interior rooms beyond exterior curtain-wall & clerestory sightlines are evidence-consistent reconstructions grounded in Purdue NWCP 14,000-ton centrifugal chiller specifications, GIS FID 74, and verified exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/northwest_chiller_plant.blend independently verified as b8b52b50521d4f429cdd62d8e82804bd41691e60b1d25eef2828316ec4f1e277 (1,886,431 bytes), exact match to r01/fresh_open_check.json and board #368."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "18 primary sources archived in audit/northwest_chiller_plant/second_pass/sources/ including 10 GSV captures (sv_01..10), Esri z19/z20 aerials + GIS overlays, Purdue GIS FID 74 JSON, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 exterior finding (EXT-R1-1) and 3 interior findings (INT-R1-1..3) require r02 resolution before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA b8b52b50521d4f429cdd62d8e82804bd41691e60b1d25eef2828316ec4f1e277 (31 objects, 4 meshes / 57,770 verts / 18,991 faces, 26/26 invisible AREA lights, 0 bad, 0/0 SAT overlaps, 0/180 blocked exterior glazing outward & inward) AND 24/24 PNG renders strictly post-date saved .blend (+266.3s..+3330.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=detailed Scene 'Scene', Collection Asset_northwest_chiller_plant, AssetRoot at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 12/12 packed TrueType RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local bounds X=[-23.1152, 25.0], Y=[-24.1791, 24.0], Z=[-0.06, 10.86] match Purdue GIS FID 74 L-shaped footprint and stay strictly clear of separate East cooling tower at X >= +28.44 m."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
