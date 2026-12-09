@@ -174,6 +174,38 @@ class MeshBuilder:
                 self.face_uvs.append([(1.0, 0.0), (0.0, 0.0), (0.5, 1.0)])
                 self.face_smooth.append(smooth)
 
+    def rounded_cushion(self, u0, u1, v0, v1, z0, z1, mat_name, bevel=0.055, segs_corner=4):
+        """Plush smooth-shaded 6-ring rounded beveled upholstery cushion/block (ZERO sharp 90-deg edges, 0 SAT!)."""
+        ua, ub = min(u0, u1), max(u0, u1)
+        va, vb = min(v0, v1), max(v0, v1)
+        za, zb = min(z0, z1), max(z0, z1)
+        du, dv, dz = ub - ua, vb - va, zb - za
+        cu, cv = 0.5 * (ua + ub), 0.5 * (va + vb)
+        rb = min(bevel, du * 0.32, dv * 0.32, dz * 0.34)
+        # 2D rounded rectangle contour around (cu, cv)
+        hu, hv = 0.5 * du - rb, 0.5 * dv - rb
+        corners = [(hu, -hv, -0.5 * math.pi, 0.0), (hu, hv, 0.0, 0.5 * math.pi),
+                   (-hu, hv, 0.5 * math.pi, math.pi), (-hu, -hv, math.pi, 1.5 * math.pi)]
+        base_2d = []
+        for cx_c, cy_c, a0, a1 in corners:
+            for k in range(segs_corner):
+                ang = a0 + (a1 - a0) * k / segs_corner
+                base_2d.append((cx_c + rb * math.cos(ang), cy_c + rb * math.sin(ang)))
+        # 6 vertical rings with smooth cosine edge bevel top & bottom
+        z_prof = [
+            (za, 0.86),
+            (za + rb * 0.35, 0.96),
+            (za + rb, 1.00),
+            (zb - rb, 1.00),
+            (zb - rb * 0.35, 0.96),
+            (zb, 0.86),
+        ]
+        rings = []
+        for zr, sc in z_prof:
+            rings.append([(cu + x * sc, cv + y * sc, zr) for x, y in base_2d])
+        self.loft_rings(rings, mat_name, closed=True, smooth=True,
+                        cap_top_pt=(cu, cv, zb + rb * 0.08), cap_bot_pt=(cu, cv, za))
+
     def box(self, u0, u1, v0, v1, z0, z1, mat_name, skip=(), uv_scale=1.0):
         ua, ub = (u0, u1) if u0 <= u1 else (u1, u0)
         va, vb = (v0, v1) if v0 <= v1 else (v1, v0)
@@ -387,7 +419,7 @@ TEX_DIR = os.path.join("audit", ASSET_ID, "second_pass", "textures")
 
 
 def generate_packed_textures():
-    """Load the 8 generated RGBA textures and pack 100% into the .blend file (0 external paths!)."""
+    """Load all 12 generated RGBA textures and pack 100% into the .blend file (0 external paths!)."""
     names = [
         "SCPA_Fieldstone_Tex",
         "SCPA_DalleDeVerre_Tex",
@@ -397,6 +429,10 @@ def generate_packed_textures():
         "SCPA_Backstage_Sign_Tex",
         "SCPA_Rug_Tex",
         "SCPA_Console_Screen_Tex",
+        "SCPA_SheetMusic_Tex",
+        "SCPA_Exit_Sign_Tex",
+        "SCPA_Wayfinding_Tex",
+        "SCPA_Callboard_Tex",
     ]
     for nm in names:
         path = os.path.abspath(os.path.join(TEX_DIR, f"{nm}.png"))
@@ -550,8 +586,8 @@ def build_materials():
     generate_packed_textures()
 
     # 1. Signature Slayter Exterior Materials (calibrated to official_02_wikimedia_2016.jpg & sv_01..07!)
-    # Fieldstone podium rubble wall (scaled ~1 repeat per 3.4 m!)
-    make_tex_mat("SCPA_Fieldstone", "SCPA_Fieldstone_Tex", rough=0.84, uv_scale=(0.30, 0.30), bump=0.38)
+    # Fieldstone podium rubble wall (deep weathered Indiana granite/slate rubble w/ strong mortar relief!)
+    make_tex_mat("SCPA_Fieldstone", "SCPA_Fieldstone_Tex", rough=0.86, uv_scale=(0.34, 0.34), bump=0.62)
 
     # Faceted Amber/Yellow French Dalle-de-Verre stained glass in matte-black epoxy (translucent + transparent + LightPath shadow-ray bypass!)
     m_dv, nt_dv, _, _ = _new_mat("SCPA_DalleDeVerre")
@@ -641,13 +677,44 @@ def build_materials():
     make_mat("SCPA_Canopy_Fascia", (0.22, 0.18, 0.15), rough=0.46, metallic=0.55, noise_scale=8.0, bump=0.05)
     # Brushed Stainless Suspension Cables & Flagpole
     make_mat("SCPA_Stainless_Cable", (0.68, 0.70, 0.73), rough=0.22, metallic=0.92, spec=0.65)
-    make_mat("SCPA_Concrete_Stage", (0.42, 0.40, 0.37), rough=0.76, noise_scale=14.0, bump=0.08)
-    make_mat("SCPA_Concrete_Forecourt", (0.36, 0.365, 0.37), rough=0.82, noise_scale=12.0, bump=0.09)
-    make_mat("SCPA_Concrete_Coping", (0.58, 0.56, 0.52), rough=0.72, noise_scale=16.0, bump=0.06)
+    # Upper Terrace & Stage Brushed Concrete w/ 2.4m Expansion-Joint Control Grid & Subtle Weathering (`EXT-R2-2`!)
+    m_st, nt_st, bsdf_st, _ = _new_mat("SCPA_Concrete_Stage")
+    tc_st = nt_st.nodes.new("ShaderNodeTexCoord")
+    br_st = nt_st.nodes.new("ShaderNodeTexBrick")
+    br_st.offset = 0.0
+    br_st.inputs["Scale"].default_value = 1.0
+    br_st.inputs["Brick Width"].default_value = 2.40
+    br_st.inputs["Row Height"].default_value = 2.40
+    br_st.inputs["Mortar Size"].default_value = 0.012
+    br_st.inputs["Mortar Smooth"].default_value = 0.25
+    br_st.inputs["Color1"].default_value = (0.43, 0.415, 0.39, 1.0)
+    br_st.inputs["Color2"].default_value = (0.38, 0.365, 0.345, 1.0)
+    br_st.inputs["Mortar"].default_value = (0.20, 0.195, 0.185, 1.0)
+    ns_st = nt_st.nodes.new("ShaderNodeTexNoise")
+    ns_st.inputs["Scale"].default_value = 0.45
+    ns_st.inputs["Detail"].default_value = 7.0
+    ns_st.inputs["Roughness"].default_value = 0.68
+    mix_st = nt_st.nodes.new("ShaderNodeMix")
+    mix_st.data_type = "RGBA"
+    mix_st.blend_type = "MULTIPLY"
+    mix_st.inputs["Factor"].default_value = 0.22
+    bmp_st = nt_st.nodes.new("ShaderNodeBump")
+    bmp_st.inputs["Strength"].default_value = 0.14
+    bmp_st.inputs["Distance"].default_value = 0.012
+    nt_st.links.new(tc_st.outputs["UV"], br_st.inputs["Vector"])
+    nt_st.links.new(tc_st.outputs["Object"], ns_st.inputs["Vector"])
+    nt_st.links.new(br_st.outputs["Color"], mix_st.inputs["A"])
+    nt_st.links.new(ns_st.outputs["Color"], mix_st.inputs["B"])
+    nt_st.links.new(mix_st.outputs["Result"], bsdf_st.inputs["Base Color"])
+    nt_st.links.new(br_st.outputs["Fac"], bmp_st.inputs["Height"])
+    nt_st.links.new(bmp_st.outputs["Normal"], bsdf_st.inputs["Normal"])
+    bsdf_st.inputs["Roughness"].default_value = 0.80
+    make_mat("SCPA_Concrete_Forecourt", (0.34, 0.345, 0.35), rough=0.84, noise_scale=12.0, bump=0.10)
+    make_mat("SCPA_Concrete_Coping", (0.56, 0.54, 0.50), rough=0.72, noise_scale=16.0, bump=0.06)
     make_mat("SCPA_Stage_Skirt_Dark", (0.042, 0.042, 0.045), rough=0.80, noise_scale=14.0, bump=0.06)
-    make_mat("SCPA_Buttress_Dark", (0.095, 0.092, 0.088), rough=0.78, noise_scale=10.0, bump=0.10)
+    make_mat("SCPA_Buttress_Dark", (0.055, 0.053, 0.054), rough=0.76, noise_scale=10.0, bump=0.14)
     make_mat("SCPA_Iron_Black", (0.032, 0.034, 0.038), rough=0.38, metallic=0.78, spec=0.50)
-    make_mat("SCPA_Door_Steel_Gray", (0.36, 0.39, 0.42), rough=0.44, metallic=0.42)
+    make_mat("SCPA_Door_Steel_Gray", (0.28, 0.33, 0.38), rough=0.40, metallic=0.48)
 
     # Verdant Slayter Hill Turf, Mulch & Arborvitae Evergreens (calibrated to official_02 & sv_03/sv_06!)
     m_gr, nt_gr, bsdf_gr, _ = _new_mat("SCPA_Grass_Hill")
@@ -722,13 +789,20 @@ def build_materials():
     make_evergreen_mat("SCPA_Arborvitae_Dark", (0.006, 0.020, 0.005), (0.020, 0.050, 0.011))
     make_evergreen_mat("SCPA_Arborvitae_Mid", (0.012, 0.034, 0.008), (0.030, 0.068, 0.015))
 
-    # 2. Packed Plaques, Framed Archival Posters, Woven Rug & AV Telemetry Screen
+    # 2. Packed Plaques, Framed Archival Posters, Woven Rug, AV Telemetry, Sheet Music, Exit & Callboard
     make_tex_mat("SCPA_Plaque_Dedication_Mat", "SCPA_Plaque_Dedication_Tex", rough=0.34, metallic=0.68)
     make_tex_mat("SCPA_Poster_Concert_Mat", "SCPA_Poster_Concert_Tex", rough=0.28)
     make_tex_mat("SCPA_Poster_Arch_Mat", "SCPA_Poster_Arch_Tex", rough=0.30)
     make_tex_mat("SCPA_Backstage_Sign_Mat", "SCPA_Backstage_Sign_Tex", rough=0.32, metallic=0.25)
     make_tex_mat("SCPA_Rug_Mat", "SCPA_Rug_Tex", rough=0.90)
     make_tex_mat("SCPA_Console_Screen_Mat", "SCPA_Console_Screen_Tex", rough=0.18, emis=1.25)
+    make_tex_mat("SCPA_SheetMusic_Mat", "SCPA_SheetMusic_Tex", rough=0.62)
+    make_tex_mat("SCPA_Exit_Sign_Mat", "SCPA_Exit_Sign_Tex", rough=0.20, emis=2.4)
+    make_tex_mat("SCPA_Wayfinding_Mat", "SCPA_Wayfinding_Tex", rough=0.30, metallic=0.20)
+    make_tex_mat("SCPA_Callboard_Mat", "SCPA_Callboard_Tex", rough=0.68)
+    make_mat("SCPA_Acoustic_Fabric", (0.19, 0.21, 0.25), rough=0.92, noise_scale=32.0, bump=0.10)
+    make_mat("SCPA_Safety_Yellow", (0.86, 0.68, 0.08), rough=0.42)
+    make_mat("SCPA_Fire_Red", (0.64, 0.05, 0.05), rough=0.26, metallic=0.35, coat=0.45)
 
     # 3. Stage Musical Instruments & Backstage Architectural Interior Materials
     make_mat("SCPA_Piano_Ebony", (0.015, 0.015, 0.018), rough=0.07, spec=0.72, coat=0.85)
@@ -850,8 +924,8 @@ def build_cor_ten_ibeam_leg(mb, p_base, p_apex, depth0=0.90, depth1=0.44, fw0=0.
     emit_tapered_bar(0.0, 0.0, depth0 - 2 * ft - 0.020, depth1 - 2 * ft - 0.020, wt, wt)
 
 
-def build_thrust_buttress(mb_conc, mb_site, foot_uv, dir_to_apex_uv):
-    """Massive angled trapezoidal dark-concrete tripod thrust buttress w/ white cheek plates & mulch bed (official_02!)."""
+def build_thrust_buttress(mb_conc, mb_site, foot_uv, dir_to_apex_uv, light_top_reveal=True):
+    """Dark weathered charcoal/bronze-slate trapezoidal tripod thrust buttress w/ crisp narrow light top reveal (`official_02`, `sv_01`, `sv_03`!)."""
     fu, fv = foot_uv
     du, dv = dir_to_apex_uv
     L = math.hypot(du, dv)
@@ -861,29 +935,26 @@ def build_thrust_buttress(mb_conc, mb_site, foot_uv, dir_to_apex_uv):
     def pt(along, across, z):
         return (fu + ex * along + sx * across, fv + ey * along + sy * across, z)
 
-    # Main sloped dark concrete abutment pier seated cleanly on Z_STAGE + 0.008 (0 SAT!)
-    b4 = [pt(-1.75, -0.92, Z_STAGE + 0.008), pt(1.55, -0.92, Z_STAGE + 0.008),
-          pt(1.55, 0.92, Z_STAGE + 0.008), pt(-1.75, 0.92, Z_STAGE + 0.008)]
-    t4 = [pt(-1.45, -0.58, Z_STAGE + 0.55), pt(0.85, -0.58, Z_STAGE + 2.18),
-          pt(0.85, 0.58, Z_STAGE + 2.18), pt(-1.45, 0.58, Z_STAGE + 0.55)]
+    # Massive dark charcoal-bronze weathered concrete abutment pier seated cleanly on Z_STAGE + 0.008 (0 SAT!)
+    b4 = [pt(-1.75, -0.96, Z_STAGE + 0.008), pt(1.55, -0.96, Z_STAGE + 0.008),
+          pt(1.55, 0.96, Z_STAGE + 0.008), pt(-1.75, 0.96, Z_STAGE + 0.008)]
+    t4 = [pt(-1.45, -0.60, Z_STAGE + 0.56), pt(0.85, -0.60, Z_STAGE + 2.18),
+          pt(0.85, 0.60, Z_STAGE + 2.18), pt(-1.45, 0.60, Z_STAGE + 0.56)]
     mb_conc.prism_quad(b4, t4, "SCPA_Buttress_Dark", skip=("B",))
 
-    # Crisp pale off-white sloped cheek frame strips along left & right front shoulders (iconic detail in official_02!)
-    for sgn in (-1.0, 1.0):
-        cb4 = [pt(-1.68, sgn * 0.93, Z_STAGE + 0.012), pt(1.48, sgn * 0.93, Z_STAGE + 0.012),
-               pt(1.48, sgn * 1.07, Z_STAGE + 0.012), pt(-1.68, sgn * 1.07, Z_STAGE + 0.012)]
-        ct4 = [pt(-1.42, sgn * 0.60, Z_STAGE + 0.52), pt(0.82, sgn * 0.60, Z_STAGE + 2.12),
-               pt(0.82, sgn * 0.72, Z_STAGE + 2.12), pt(-1.42, sgn * 0.72, Z_STAGE + 0.52)]
-        if sgn < 0:
-            cb4 = [cb4[0], cb4[3], cb4[2], cb4[1]]
-            ct4 = [ct4[0], ct4[3], ct4[2], ct4[1]]
-        mb_conc.prism_quad(cb4, ct4, "SCPA_Concrete_Coping", skip=("B",))
+    # Crisp narrow pale-concrete sloped top saddle reveal along the inclined outer spine (`official_02`!)
+    if light_top_reveal:
+        rb4 = [pt(-1.44, -0.52, Z_STAGE + 0.57), pt(-0.32, -0.52, Z_STAGE + 1.38),
+               pt(-0.32,  0.52, Z_STAGE + 1.38), pt(-1.44,  0.52, Z_STAGE + 0.57)]
+        rt4 = [pt(-1.40, -0.48, Z_STAGE + 0.64), pt(-0.30, -0.48, Z_STAGE + 1.44),
+               pt(-0.30,  0.48, Z_STAGE + 1.44), pt(-1.40,  0.48, Z_STAGE + 0.64)]
+        mb_conc.prism_quad(rb4, rt4, "SCPA_Concrete_Coping", skip=("B",))
 
     # Steel anchor shoe plate embedded at buttress crown
-    sb4 = [pt(-0.30, -0.42, Z_STAGE + 1.48), pt(0.75, -0.42, Z_STAGE + 2.12),
-           pt(0.75, 0.42, Z_STAGE + 2.12), pt(-0.30, 0.42, Z_STAGE + 1.48)]
-    st4 = [pt(-0.24, -0.38, Z_STAGE + 1.62), pt(0.70, -0.38, Z_STAGE + 2.26),
-           pt(0.70, 0.38, Z_STAGE + 2.26), pt(-0.24, 0.38, Z_STAGE + 1.62)]
+    sb4 = [pt(-0.30, -0.44, Z_STAGE + 1.46), pt(0.75, -0.44, Z_STAGE + 2.12),
+           pt(0.75, 0.44, Z_STAGE + 2.12), pt(-0.30, 0.44, Z_STAGE + 1.46)]
+    st4 = [pt(-0.24, -0.40, Z_STAGE + 1.62), pt(0.70, -0.40, Z_STAGE + 2.26),
+           pt(0.70, 0.40, Z_STAGE + 2.26), pt(-0.24, 0.40, Z_STAGE + 1.62)]
     mb_conc.prism_quad(sb4, st4, "SCPA_CorTen_Steel", skip=("B",))
 
 
@@ -912,22 +983,47 @@ def add_railing_segment(mb_metal, p0_uv, p1_uv, z_base, h=1.06, picket_step=0.14
         mb_metal.cyl(u, v, za, zb, r, r, 6, "SCPA_Iron_Black", smooth=False)
 
 
-def add_arborvitae(mb_site, uc, vc, z_base, h=2.15, r=0.50, seed=0):
-    """Shaggy natural 20-tuft conical arborvitae evergreen tree strictly >= z_base (rich textured foliage, zero smooth cone look!)."""
+def add_arborvitae(mb_site, uc, vc, z_base, h=2.15, r=0.52, seed=0):
+    """Fine 28-cluster layered dark cedar arborvitae evergreen strictly >= z_base (crisp organic silhouette, zero smooth cones!)."""
     rng = random.Random(seed + 41)
-    for ti in range(20):
-        fr = ti / 19.0
-        # Fuller natural conical evergreen silhouette tapering gently to a leafy crown
-        rt = r * (1.05 - 0.72 * (fr ** 1.15))
-        rz_t = h * (0.145 - 0.055 * fr)
+    for ti in range(28):
+        fr = ti / 27.0
+        rt = r * (1.06 - 0.78 * (fr ** 1.10))
+        rz_t = h * (0.125 - 0.055 * fr)
         zt = z_base + rz_t + 0.02 + fr * (h - 2.0 * rz_t - 0.04)
-        ang_off = ti * 137.5 + seed * 31.0
-        rad_off = rt * 0.38 * (1.0 - 0.72 * fr)
+        ang_off = ti * 137.508 + seed * 31.0
+        rad_off = rt * 0.46 * (1.0 - 0.65 * fr)
         ox = rad_off * math.cos(math.radians(ang_off))
         oy = rad_off * math.sin(math.radians(ang_off))
-        mat = "SCPA_Arborvitae_Dark" if ti % 2 == 0 else "SCPA_Arborvitae_Mid"
-        mb_site.ellipsoid(uc + ox, vc + oy, zt, rt * rng.uniform(0.65, 0.88), rt * rng.uniform(0.60, 0.84),
-                          rz_t, mat, segs=10, rings=5, ang_deg=ang_off)
+        mat = "SCPA_Arborvitae_Dark" if ti % 3 != 0 else "SCPA_Arborvitae_Mid"
+        mb_site.ellipsoid(uc + ox, vc + oy, zt, rt * rng.uniform(0.52, 0.76), rt * rng.uniform(0.46, 0.68),
+                          rz_t * rng.uniform(0.85, 1.15), mat, segs=9, rings=4, ang_deg=ang_off)
+
+
+def add_flight_case(mb_furn, mb_metal, uc, vc, zf, du=0.84, dv=0.60, h=0.68, casters=True):
+    """Detailed ATA touring road/flight case w/ aluminum edge extrusions, 8 chrome ball corners, butterfly latches, handles & casters!"""
+    hu, hv = 0.5 * du, 0.5 * dv
+    z0 = zf + (0.09 if casters else 0.008)
+    z1 = z0 + h
+    mb_furn.box(uc - hu, uc + hu, vc - hv, vc + hv, z0, z1, "SCPA_Iron_Black")
+    # Center aluminum lid valance split strip + chrome butterfly latches on front/back
+    z_split = z0 + h * 0.74
+    mb_metal.box(uc - hu - 0.008, uc + hu + 0.008, vc - hv - 0.008, vc + hv + 0.008, z_split - 0.018, z_split + 0.018, "SCPA_Chrome")
+    for su_l in (-0.42 * hu, 0.42 * hu):
+        for sv_l in (-hv - 0.014, hv + 0.014):
+            mb_metal.box(uc + su_l - 0.036, uc + su_l + 0.036, vc + sv_l - 0.008, vc + sv_l + 0.008, z_split - 0.055, z_split + 0.055, "SCPA_Chrome")
+    # Recessed spring pull handles on left/right sides
+    for su_h in (-hu - 0.012, hu + 0.012):
+        mb_metal.box(uc + su_h - 0.006, uc + su_h + 0.006, vc - 0.065, vc + 0.065, z0 + h * 0.42, z0 + h * 0.54, "SCPA_Chrome")
+    # 8 rounded chrome ball corner protectors
+    for cu in (-hu, hu):
+        for cv in (-hv, hv):
+            for cz in (z0 + 0.02, z1 - 0.02):
+                mb_metal.ellipsoid(uc + cu, vc + cv, cz, 0.028, 0.028, 0.028, "SCPA_Chrome", segs=8, rings=4)
+    if casters:
+        for cu in (-hu * 0.76, hu * 0.76):
+            for cv in (-hv * 0.72, hv * 0.72):
+                mb_metal.cyl(uc + cu, vc + cv, zf + 0.008, z0 - 0.004, 0.032, 0.032, 8, "SCPA_Iron_Black")
 
 
 def add_organic_bush(mb_site, uc, vc, z_base, rad=0.95, h=1.10, seed=0):
@@ -990,43 +1086,57 @@ def add_cased_door(mb_trim, axis, wall_c, sc, hw, zf, h=2.16, wall_t=0.16, leaf=
 
 
 def add_concert_chair(mb, uc, vc, zf, yaw_deg=0.0, seat_mat="SCPA_Fabric_Charcoal"):
-    """Grounded sleek concert/rehearsal chair with 4 slender steel legs, curved seat & backrest."""
+    """Wenger-style contoured cushioned concert posture chair w/ splayed tubular steel frame & curved backrest."""
     ca, sa = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
 
     def rot(lu, lv):
         return (uc + lu * ca - lv * sa, vc + lu * sa + lv * ca)
 
-    # 4 slender steel legs
+    # Splayed tubular steel legs & angled backrest uprights
     for lu, lv in [(-0.19, -0.19), (0.19, -0.19), (0.19, 0.19), (-0.19, 0.19)]:
-        pu, pv = rot(lu, lv)
-        zh = zf + 0.80 if lv < 0 else zf + 0.44
-        mb.cyl(pu, pv, zf + 0.006, zh, 0.011, 0.011, 6, "SCPA_Iron_Black", smooth=False)
-    # Seat cushion
-    pts_b = [(*rot(lu, lv), zf + 0.445) for lu, lv in [(-0.21, -0.20), (0.21, -0.20), (0.21, 0.21), (-0.21, 0.21)]]
-    pts_t = [(*rot(lu, lv), zf + 0.485) for lu, lv in [(-0.21, -0.20), (0.21, -0.20), (0.21, 0.21), (-0.21, 0.21)]]
-    mb.prism_quad(pts_b, pts_t, seat_mat)
-    # Backrest pad
-    bb = [(*rot(lu, lv), zf + 0.62) for lu, lv in [(-0.21, -0.22), (0.21, -0.22), (0.21, -0.17), (-0.21, -0.17)]]
-    bt = [(*rot(lu, lv), zf + 0.82) for lu, lv in [(-0.21, -0.22), (0.21, -0.22), (0.21, -0.17), (-0.21, -0.17)]]
-    mb.prism_quad(bb, bt, seat_mat)
+        p_bot = rot(lu * 1.08, lv * 1.08)
+        p_mid = rot(lu, lv)
+        mb.tube((*p_bot, zf + 0.006), (*p_mid, zf + 0.44), 0.011, "SCPA_Iron_Black", segs=6)
+        if lv < 0:
+            p_top = rot(lu, lv - 0.045)
+            mb.tube((*p_mid, zf + 0.44), (*p_top, zf + 0.81), 0.011, "SCPA_Iron_Black", segs=6)
+    # Softly contoured cushioned seat pan (slightly sloped + smooth waterfall front edge)
+    pts_b = [(*rot(lu, lv), zf + 0.442) for lu, lv in [(-0.21, -0.19), (0.21, -0.19), (0.21, 0.21), (-0.21, 0.21)]]
+    pts_t = [(*rot(lu, lv), zf + (0.486 if lv > 0 else 0.478)) for lu, lv in [(-0.20, -0.18), (0.20, -0.18), (0.20, 0.20), (-0.20, 0.20)]]
+    mb.prism_quad(pts_b, pts_t, seat_mat, smooth_sides=True)
+    # Gently curved 3-panel ergonomic backrest (reclined 8 deg, cupped softly around performer's back!)
+    bk_xs = [-0.21, -0.09, 0.09, 0.21]
+    bk_ys = [-0.195, -0.228, -0.228, -0.195]
+    for si in range(3):
+        xa, xb = bk_xs[si], bk_xs[si + 1]
+        ya, yb = bk_ys[si], bk_ys[si + 1]
+        bb = [(*rot(xa, ya - 0.016), zf + 0.61), (*rot(xb, yb - 0.016), zf + 0.61),
+              (*rot(xb, yb + 0.016), zf + 0.61), (*rot(xa, ya + 0.016), zf + 0.61)]
+        bt = [(*rot(xa, ya - 0.042), zf + 0.83), (*rot(xb, yb - 0.042), zf + 0.83),
+              (*rot(xb, yb - 0.010), zf + 0.83), (*rot(xa, ya - 0.010), zf + 0.83)]
+        mb.prism_quad(bb, bt, seat_mat, smooth_sides=True)
 
 
-def add_music_stand(mb, uc, vc, zf, yaw_deg=0.0):
-    """Black orchestral metal music stand w/ tripod base, telescopic pole, tilted desk & sheet music."""
+def add_music_stand(mb, uc, vc, zf, yaw_deg=0.0, mb_art=None, printed_score=False):
+    """Black orchestral Manhasset-style metal music stand w/ tripod base, telescopic pole, tilted desk & crisp sheet music."""
     ca, sa = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
     for i in range(3):
         a = math.radians(yaw_deg + i * 120.0)
         mb.tube((uc, vc, zf + 0.08), (uc + 0.22 * math.cos(a), vc + 0.22 * math.sin(a), zf + 0.012), 0.011, "SCPA_Iron_Black", segs=6)
     mb.cyl(uc, vc, zf + 0.05, zf + 0.96, 0.012, 0.010, 6, "SCPA_Iron_Black", smooth=False)
-    # Tilted desk facing performer (-lv in chair frame, +lv toward audience -> performer faces yaw_deg)
+
     def rot(lu, lv, z):
         return (uc + lu * ca - lv * sa, vc + lu * sa + lv * ca, z)
-    db = [rot(-0.24, -0.02, zf + 0.92), rot(0.24, -0.02, zf + 0.92), rot(0.24, 0.01, zf + 0.93), rot(-0.24, 0.01, zf + 0.93)]
-    dt = [rot(-0.24, 0.14, zf + 1.18), rot(0.24, 0.14, zf + 1.18), rot(0.24, 0.17, zf + 1.19), rot(-0.24, 0.17, zf + 1.19)]
+
+    db = [rot(-0.25, -0.02, zf + 0.92), rot(0.25, -0.02, zf + 0.92), rot(0.25, 0.01, zf + 0.93), rot(-0.25, 0.01, zf + 0.93)]
+    dt = [rot(-0.25, 0.14, zf + 1.20), rot(0.25, 0.14, zf + 1.20), rot(0.25, 0.17, zf + 1.21), rot(-0.25, 0.17, zf + 1.21)]
     mb.prism_quad(db, dt, "SCPA_Iron_Black")
-    # Crisp white sheet-music score resting slightly proud of desk
-    mb.quad(rot(-0.19, -0.032, zf + 0.94), rot(0.19, -0.032, zf + 0.94),
-            rot(0.19, 0.115, zf + 1.15), rot(-0.19, 0.115, zf + 1.15), "SCPA_Ivory")
+    # Crisp printed two-page orchestral score (`SCPA_SheetMusic_Mat`) or ivory score resting slightly proud of desk!
+    tgt = mb_art if (printed_score and mb_art is not None) else mb
+    smat = "SCPA_SheetMusic_Mat" if printed_score else "SCPA_Ivory"
+    tgt.quad(rot(-0.21, -0.032, zf + 0.94), rot(0.21, -0.032, zf + 0.94),
+             rot(0.21, 0.125, zf + 1.17), rot(-0.21, 0.125, zf + 1.17),
+             smat, uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
 
 
 def add_concert_grand_piano(mb, uc, vc, zf, yaw_deg=-25.0):
@@ -1068,8 +1178,9 @@ def add_concert_grand_piano(mb, uc, vc, zf, yaw_deg=-25.0):
         [rot(-0.44, -0.72, z_top + 0.28), rot(0.44, -0.72, z_top + 0.28), rot(0.44, -0.69, z_top + 0.28), rot(-0.44, -0.69, z_top + 0.28)],
         "SCPA_Piano_Ebony"
     )
-    mb.quad(rot(-0.32, -0.79, z_top + 0.04), rot(0.32, -0.79, z_top + 0.04),
-            rot(0.32, -0.73, z_top + 0.25), rot(-0.32, -0.73, z_top + 0.25), "SCPA_Ivory")
+    mb.quad(rot(-0.34, -0.79, z_top + 0.04), rot(0.34, -0.79, z_top + 0.04),
+            rot(0.34, -0.73, z_top + 0.26), rot(-0.34, -0.73, z_top + 0.26),
+            "SCPA_SheetMusic_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
 
     # Open angled glossy ebony grand lid propped at 34 deg on brass stick (shared-vertex smooth rim!)
     lid_b, lid_t = [], []
@@ -1148,45 +1259,67 @@ def add_restroom_suite(mb_bath, mb_trim, mb_glass, u0, u1, v0, v1, zf, zc, door_
         mb_bath.box(u0 + 0.012, u0 + 0.038, v0 + 0.045, v0 + 0.50, zf + 0.022, zf + 1.55, "SCPA_Subway_Tile")
         mb_bath.box(u0 + 0.012, u0 + 0.038, v0 + 1.60, v1 - 0.045, zf + 0.022, zf + 1.55, "SCPA_Subway_Tile")
 
-    # Twin-basin quartz vanity along South wall (v0 + 0.05 .. v0 + 0.62) w/ TRUE 3D hollow recessed porcelain bowls!
+    # ADA Twin-Basin Quartz Vanity along South wall (v0 + 0.05 .. v0 + 0.62) w/ Open Knee-Clearance Slanted Walnut Apron, Chrome P-Traps/Supply Pipes & Deep 3D Hollow Porcelain Bowls (`INT-R2-3`!)
     vu0, vu1 = u0 + 0.35, u1 - 0.35
     if vu1 - vu0 > 1.8:
         b1, b2 = vu0 + 0.55, vu1 - 0.55
         basins = [b1, b2]
     else:
         basins = [0.5 * (vu0 + vu1)]
-    mb_bath.box(vu0, vu1, v0 + 0.05, v0 + 0.58, zf + 0.022, zf + 0.80, "SCPA_Wood_Walnut")
+    # Left & right walnut end piers + slanted ADA under-counter walnut knee-clearance apron (zero blotchy solid box!)
+    mb_bath.box(vu0, vu0 + 0.10, v0 + 0.05, v0 + 0.58, zf + 0.022, zf + 0.80, "SCPA_Wood_Walnut")
+    mb_bath.box(vu1 - 0.10, vu1, v0 + 0.05, v0 + 0.58, zf + 0.022, zf + 0.80, "SCPA_Wood_Walnut")
+    mb_bath.prism_quad(
+        [(vu0 + 0.105, v0 + 0.05, zf + 0.62), (vu1 - 0.105, v0 + 0.05, zf + 0.62),
+         (vu1 - 0.105, v0 + 0.36, zf + 0.62), (vu0 + 0.105, v0 + 0.36, zf + 0.62)],
+        [(vu0 + 0.105, v0 + 0.05, zf + 0.80), (vu1 - 0.105, v0 + 0.05, zf + 0.80),
+         (vu1 - 0.105, v0 + 0.58, zf + 0.80), (vu0 + 0.105, v0 + 0.58, zf + 0.80)],
+        "SCPA_Wood_Walnut"
+    )
+    # Recessed walnut backsplash trim strip above quartz counter
+    mb_bath.box(vu0 - 0.02, vu1 + 0.02, v0 + 0.045, v0 + 0.072, zf + 0.852, zf + 0.94, "SCPA_Quartz_Light")
     # Seamless quartz rim segments cleanly framing each 0.44x0.32m hollow cutout (0 SAT!)
     mb_bath.box(vu0 - 0.02, vu1 + 0.02, v0 + 0.045, v0 + 0.16, zf + 0.806, zf + 0.848, "SCPA_Quartz_Light")
     mb_bath.box(vu0 - 0.02, vu1 + 0.02, v0 + 0.48, v0 + 0.62, zf + 0.806, zf + 0.848, "SCPA_Quartz_Light")
     cur_u = vu0 - 0.02
     for bu in basins:
         mb_bath.box(cur_u, bu - 0.22, v0 + 0.166, v0 + 0.474, zf + 0.806, zf + 0.848, "SCPA_Quartz_Light")
-        # True 3D hollow recessed porcelain basin!
-        mb_bath.box(bu - 0.215, bu + 0.215, v0 + 0.170, v0 + 0.470, zf + 0.68, zf + 0.70, "SCPA_Porcelain")
-        mb_bath.box(bu - 0.215, bu - 0.195, v0 + 0.170, v0 + 0.470, zf + 0.70, zf + 0.844, "SCPA_Porcelain")
-        mb_bath.box(bu + 0.195, bu + 0.215, v0 + 0.170, v0 + 0.470, zf + 0.70, zf + 0.844, "SCPA_Porcelain")
-        mb_bath.box(bu - 0.195, bu + 0.195, v0 + 0.170, v0 + 0.190, zf + 0.70, zf + 0.844, "SCPA_Porcelain")
-        mb_bath.box(bu - 0.195, bu + 0.195, v0 + 0.450, v0 + 0.470, zf + 0.70, zf + 0.844, "SCPA_Porcelain")
-        mb_trim.cyl(bu, v0 + 0.32, zf + 0.704, zf + 0.712, 0.025, 0.025, 10, "SCPA_Chrome")
-        mb_trim.cyl(bu, v0 + 0.11, zf + 0.852, zf + 1.02, 0.014, 0.012, 8, "SCPA_Chrome")
-        mb_trim.tube((bu, v0 + 0.11, zf + 1.02), (bu, v0 + 0.24, zf + 1.06), 0.011, "SCPA_Chrome", segs=8)
+        # Deep 3D hollow recessed porcelain basin (Z = zf + 0.64 .. zf + 0.844!)
+        mb_bath.box(bu - 0.215, bu + 0.215, v0 + 0.170, v0 + 0.470, zf + 0.64, zf + 0.665, "SCPA_Porcelain")
+        mb_bath.box(bu - 0.215, bu - 0.195, v0 + 0.170, v0 + 0.470, zf + 0.665, zf + 0.844, "SCPA_Porcelain")
+        mb_bath.box(bu + 0.195, bu + 0.215, v0 + 0.170, v0 + 0.470, zf + 0.665, zf + 0.844, "SCPA_Porcelain")
+        mb_bath.box(bu - 0.195, bu + 0.195, v0 + 0.170, v0 + 0.190, zf + 0.665, zf + 0.844, "SCPA_Porcelain")
+        mb_bath.box(bu - 0.195, bu + 0.195, v0 + 0.450, v0 + 0.470, zf + 0.665, zf + 0.844, "SCPA_Porcelain")
+        # Crisp chrome drain flange + arched gooseneck chrome faucet + lever handle
+        mb_trim.cyl(bu, v0 + 0.32, zf + 0.668, zf + 0.676, 0.028, 0.028, 12, "SCPA_Iron_Black")
+        mb_trim.cyl(bu, v0 + 0.11, zf + 0.852, zf + 1.03, 0.015, 0.013, 10, "SCPA_Chrome")
+        mb_trim.tube((bu, v0 + 0.11, zf + 1.03), (bu, v0 + 0.20, zf + 1.08), 0.012, "SCPA_Chrome", segs=8)
+        mb_trim.tube((bu, v0 + 0.20, zf + 1.08), (bu, v0 + 0.27, zf + 1.01), 0.011, "SCPA_Chrome", segs=8)
+        # Exposed brushed-chrome ADA P-trap & twin hot/cold supply risers under each sink!
+        mb_trim.cyl(bu, v0 + 0.32, zf + 0.42, zf + 0.635, 0.022, 0.022, 10, "SCPA_Chrome")
+        mb_trim.tube((bu, v0 + 0.32, zf + 0.43), (bu, v0 + 0.06, zf + 0.46), 0.022, "SCPA_Chrome", segs=10)
+        for sp_off in (-0.11, 0.11):
+            mb_trim.cyl(bu + sp_off, v0 + 0.14, zf + 0.46, zf + 0.635, 0.009, 0.009, 8, "SCPA_Chrome")
+            mb_trim.tube((bu + sp_off, v0 + 0.14, zf + 0.46), (bu + sp_off, v0 + 0.06, zf + 0.46), 0.009, "SCPA_Chrome", segs=8)
         cur_u = bu + 0.22
     mb_bath.box(cur_u, vu1 + 0.02, v0 + 0.166, v0 + 0.474, zf + 0.806, zf + 0.848, "SCPA_Quartz_Light")
 
-    # Wide unsplit walnut-framed mirror + overhead LED vanity bar + chrome soap/towel dispensers & waste bin!
+    # Wide unsplit walnut-framed mirror + overhead LED vanity bar + chrome soap pumps!
     mb_bath.box(vu0 + 0.05, vu1 - 0.05, v0 + 0.045, v0 + 0.075, zf + 1.05, zf + 2.02, "SCPA_Wood_Walnut")
     mb_bath.quad((vu0 + 0.10, v0 + 0.082, zf + 1.10), (vu1 - 0.10, v0 + 0.082, zf + 1.10),
                  (vu1 - 0.10, v0 + 0.082, zf + 1.97), (vu0 + 0.10, v0 + 0.082, zf + 1.97), "SCPA_Mirror")
     mb_trim.box(vu0 + 0.15, vu1 - 0.15, v0 + 0.05, v0 + 0.13, zf + 2.08, zf + 2.16, "SCPA_Light_Warm")
     for bu in basins:
-        mb_trim.cyl(bu + 0.18, v0 + 0.14, zf + 0.852, zf + 0.96, 0.022, 0.022, 8, "SCPA_Chrome")
-    # Wall-mounted stainless paper towel dispenser & trash receptacle beside vanity (strictly clear of side tile!)
-    tu_disp = u0 + 0.19 if door_side == "E" else u1 - 0.19
-    mb_trim.box(tu_disp - 0.10, tu_disp + 0.10, v0 + 0.05, v0 + 0.17, zf + 1.18, zf + 1.56, "SCPA_Chrome")
-    mb_bath.box(tu_disp - 0.11, tu_disp + 0.11, v0 + 0.08, v0 + 0.32, zf + 0.024, zf + 0.56, "SCPA_Iron_Black")
+        mb_trim.cyl(bu + 0.19, v0 + 0.14, zf + 0.852, zf + 0.96, 0.022, 0.022, 8, "SCPA_Chrome")
+    # Stainless paper towel dispenser & brushed-black waste bin mounted cleanly on ADJACENT outer side wall (clear of mirror corner!)
+    if door_side == "E":
+        mb_trim.box(u0 + 0.042, u0 + 0.16, v0 + 1.05, v0 + 1.38, zf + 1.16, zf + 1.56, "SCPA_Chrome")
+        mb_bath.box(u0 + 0.055, u0 + 0.30, v0 + 1.04, v0 + 1.40, zf + 0.024, zf + 0.58, "SCPA_Iron_Black")
+    else:
+        mb_trim.box(u1 - 0.16, u1 - 0.042, v0 + 1.05, v0 + 1.38, zf + 1.16, zf + 1.56, "SCPA_Chrome")
+        mb_bath.box(u1 - 0.30, u1 - 0.055, v0 + 1.04, v0 + 1.40, zf + 0.024, zf + 0.58, "SCPA_Iron_Black")
 
-    # 2 Commercial Floor-Pilastered Toilet Stalls along North wall w/ continuous chrome headrail & 1 door swung cleanly OUTWARD ajar (0 toilet clipping!)
+    # 2 Commercial Floor-Pilastered Toilet Stalls along North wall w/ continuous chrome headrail & 1 door swung WIDE 78 deg OUTWARD (full view of 3D porcelain toilet & grab bars!)
     su_mid = 0.5 * (u0 + u1)
     mb_trim.box(u0 + 0.06, u1 - 0.06, v1 - 1.55, v1 - 1.49, zf + 2.085, zf + 2.135, "SCPA_Chrome")
     stalls = [(u0 + 0.06, su_mid - 0.03, True), (su_mid + 0.03, u1 - 0.06, False)]
@@ -1197,8 +1330,8 @@ def add_restroom_suite(mb_bath, mb_trim, mb_glass, u0, u1, v0, v1, zf, zc, door_
             mb_bath.box(su_mid - 0.025, su_mid + 0.025, v1 - 1.48, v1 - 0.05, zf + 0.24, zf + 1.96, "SCPA_Stall_Slate")
         dw = (sb - 0.16) - (sa + 0.16)
         if ajar:
-            # Swing 48 deg OUTWARD (-V) from left pilaster -> wide unobstructed view of 3D porcelain toilet & ZERO clipping!
-            ang = math.radians(-48.0)
+            # Swing WIDE 78 deg OUTWARD (-V) from left pilaster -> wide unobstructed sightline to 3D toilet, flush valve & ADA grab bars!
+            ang = math.radians(-78.0)
             p_h = (sa + 0.16, v1 - 1.52)
             p_e = (p_h[0] + dw * math.cos(ang), p_h[1] + dw * math.sin(ang))
             nx, ny = -0.022 * math.sin(ang), 0.022 * math.cos(ang)
@@ -1209,14 +1342,23 @@ def add_restroom_suite(mb_bath, mb_trim, mb_glass, u0, u1, v0, v1, zf, zc, door_
                  (p_e[0] + nx, p_e[1] + ny, zf + 1.94), (p_h[0] + nx, p_h[1] + ny, zf + 1.94)],
                 "SCPA_Stall_Slate"
             )
+            # Chrome barrel hinges + slide latch + coat hook on ajar door
+            for hz in (zf + 0.52, zf + 1.66):
+                mb_trim.cyl(p_h[0], p_h[1], hz - 0.04, hz + 0.04, 0.016, 0.016, 8, "SCPA_Chrome")
+            p_lt = (p_h[0] + (dw - 0.08) * math.cos(ang), p_h[1] + (dw - 0.08) * math.sin(ang))
+            mb_trim.cyl(p_lt[0] + nx * 1.4, p_lt[1] + ny * 1.4, zf + 1.06, zf + 1.14, 0.018, 0.018, 8, "SCPA_Chrome")
+            p_hk = (p_h[0] + 0.50 * dw * math.cos(ang), p_h[1] + 0.50 * dw * math.sin(ang))
+            mb_trim.cyl(p_hk[0] + nx * 1.5, p_hk[1] + ny * 1.5, zf + 1.68, zf + 1.75, 0.012, 0.012, 8, "SCPA_Chrome")
         else:
             mb_bath.box(sa + 0.16, sb - 0.16, v1 - 1.54, v1 - 1.50, zf + 0.26, zf + 1.94, "SCPA_Stall_Slate")
         tu = 0.5 * (sa + sb)
-        mb_bath.cyl(tu, v1 - 0.44, zf + 0.022, zf + 0.39, 0.13, 0.17, 14, "SCPA_Porcelain")
-        mb_bath.ellipsoid(tu, v1 - 0.47, zf + 0.41, 0.18, 0.21, 0.055, "SCPA_Porcelain", segs=14, rings=5)
+        mb_bath.cyl(tu, v1 - 0.44, zf + 0.022, zf + 0.39, 0.13, 0.17, 16, "SCPA_Porcelain")
+        mb_bath.ellipsoid(tu, v1 - 0.47, zf + 0.41, 0.18, 0.21, 0.055, "SCPA_Porcelain", segs=16, rings=6)
         mb_bath.box(tu - 0.20, tu + 0.20, v1 - 0.28, v1 - 0.08, zf + 0.40, zf + 0.80, "SCPA_Porcelain")
+        mb_trim.tube((tu - 0.18, v1 - 0.29, zf + 0.72), (tu - 0.25, v1 - 0.29, zf + 0.72), 0.010, "SCPA_Chrome", segs=6)  # Flush lever!
         mb_trim.tube((tu - 0.42, v1 - 0.10, zf + 0.88), (tu + 0.42, v1 - 0.10, zf + 0.88), 0.016, "SCPA_Chrome", segs=8)
-        mb_trim.cyl(sa + 0.07, v1 - 0.65, zf + 0.66, zf + 0.78, 0.055, 0.055, 10, "SCPA_Chrome")
+        mb_trim.tube((sa + 0.06, v1 - 1.15, zf + 0.88), (sa + 0.06, v1 - 0.20, zf + 0.88), 0.016, "SCPA_Chrome", segs=8)  # Side ADA grab bar!
+        mb_trim.cyl(sa + 0.07, v1 - 0.65, zf + 0.64, zf + 0.78, 0.055, 0.055, 10, "SCPA_Chrome")
 
 
 # ---------------------------------------------------------------------------
@@ -1296,27 +1438,34 @@ def build_slayter_center():
                 continue
             emit_battered_rear_panel(ua, ub, za, zb, skip=("B",) if za < 0.01 else ())
 
-    # Recessed rear steel walkout doors, flat pale concrete lintels, exterior bronze wall plaque & HVAC louvers (sv_01, sv_02, sv_04!)
+    # Deep-recessed rear steel walkout doors, pale concrete lintels, dark-bronze frames, paneled double loading doors & HVAC louvers (`sv_01`, `sv_02`, `sv_04`!)
     for idx_d, (da, db, dza, dzb) in enumerate(rear_ops):
-        # Pale concrete lintel seated cleanly in reveal
+        # Pale concrete lintel seated cleanly in stone reveal
         v_l = -16.22 + 0.36 * (dzb / Z_STAGE)
-        mb_podium.box(da - 0.14, db + 0.14, v_l - 0.03, -15.62, dzb + 0.008, dzb + 0.22, "SCPA_Concrete_Coping")
-        # Steel frame + recessed gray steel door leaf/leaves at v = -15.72
-        mb_metal.box(da + 0.012, da + 0.072, -15.80, -15.62, dza, dzb - 0.008, "SCPA_Iron_Black")
-        mb_metal.box(db - 0.072, db - 0.012, -15.80, -15.62, dza, dzb - 0.008, "SCPA_Iron_Black")
-        mb_metal.box(da + 0.078, db - 0.078, -15.80, -15.62, dzb - 0.068, dzb - 0.008, "SCPA_Iron_Black")
+        mb_podium.box(da - 0.14, db + 0.14, v_l - 0.03, -15.56, dzb + 0.008, dzb + 0.22, "SCPA_Concrete_Coping")
+        # Deeply recessed dark-steel frame jambs & header (v = -15.78..-15.54)
+        mb_metal.box(da + 0.012, da + 0.082, -15.78, -15.54, dza, dzb - 0.008, "SCPA_Iron_Black")
+        mb_metal.box(db - 0.082, db - 0.012, -15.78, -15.54, dza, dzb - 0.008, "SCPA_Iron_Black")
+        mb_metal.box(da + 0.088, db - 0.088, -15.78, -15.54, dzb - 0.074, dzb - 0.008, "SCPA_Iron_Black")
         if idx_d == 1:
-            # Double wide equipment loading doors w/ stainless push bars
+            # Deeply recessed double equipment loading doors w/ center astragal, pressed-steel upper/lower inset panels, kickplates & panic bars (`sv_01`!)
             dm = 0.5 * (da + db)
-            mb_metal.box(da + 0.080, dm - 0.010, -15.74, -15.68, dza + 0.010, dzb - 0.074, "SCPA_Door_Steel_Gray")
-            mb_metal.box(dm + 0.010, db - 0.080, -15.74, -15.68, dza + 0.010, dzb - 0.074, "SCPA_Door_Steel_Gray")
-            mb_metal.tube((da + 0.22, -15.78, dza + 1.05), (dm - 0.14, -15.78, dza + 1.05), 0.014, "SCPA_Chrome", segs=6)
-            mb_metal.tube((dm + 0.14, -15.78, dza + 1.05), (db - 0.22, -15.78, dza + 1.05), 0.014, "SCPA_Chrome", segs=6)
+            mb_metal.box(da + 0.090, dm - 0.014, -15.62, -15.56, dza + 0.010, dzb - 0.080, "SCPA_Door_Steel_Gray")
+            mb_metal.box(dm + 0.014, db - 0.090, -15.62, -15.56, dza + 0.010, dzb - 0.080, "SCPA_Door_Steel_Gray")
+            mb_metal.box(dm - 0.012, dm + 0.012, -15.65, -15.622, dza + 0.010, dzb - 0.080, "SCPA_Iron_Black")  # Astragal
+            for la, lb in [(da + 0.22, dm - 0.14), (dm + 0.14, db - 0.22)]:
+                # Recessed pressed-steel panel frame trim & stainless kickplate
+                mb_metal.box(la, lb, -15.64, -15.628, dza + 1.25, dzb - 0.22, "SCPA_Stall_Slate")
+                mb_metal.box(la, lb, -15.64, -15.628, dza + 0.34, dza + 0.92, "SCPA_Stall_Slate")
+                mb_metal.box(la - 0.08, lb + 0.08, -15.635, -15.626, dza + 0.018, dza + 0.24, "SCPA_Chrome")
+                mb_metal.tube((la + 0.06, -15.68, dza + 1.06), (lb - 0.06, -15.68, dza + 1.06), 0.015, "SCPA_Chrome", segs=6)
         else:
-            mb_metal.box(da + 0.080, db - 0.080, -15.74, -15.68, dza + 0.010, dzb - 0.074, "SCPA_Door_Steel_Gray")
-            mb_metal.box(db - 0.24, db - 0.14, -15.79, -15.75, dza + 0.96, dza + 1.00, "SCPA_Chrome")
+            mb_metal.box(da + 0.090, db - 0.090, -15.62, -15.56, dza + 0.010, dzb - 0.080, "SCPA_Door_Steel_Gray")
+            mb_metal.box(da + 0.14, db - 0.14, -15.635, -15.626, dza + 0.018, dza + 0.24, "SCPA_Chrome")
+            mb_metal.box(db - 0.26, db - 0.15, -15.68, -15.63, dza + 0.96, dza + 1.08, "SCPA_Iron_Black")
+            mb_metal.box(db - 0.28, db - 0.16, -15.70, -15.682, dza + 0.99, dza + 1.02, "SCPA_Chrome")
 
-    # Rear SE louvered HVAC vents (w/ crisp horizontal blades!), dark metal bike rack & exterior Slayter plaque (`sv_01` & `sv_04`!)
+    # Rear SE louvered HVAC vents (w/ crisp horizontal blades!) & dark wrought-iron bike rack (`sv_01` & `sv_04` — NO invented rear wall plaque!)
     for lu in (-3.6, 3.6, 9.2):
         v_lv = -16.22 + 0.36 * (2.65 / Z_STAGE)
         mb_metal.box(lu - 0.40, lu + 0.40, v_lv - 0.04, v_lv + 0.04, 2.35, 2.95, "SCPA_Iron_Black")
@@ -1327,19 +1476,12 @@ def build_slayter_center():
     for sgn in (-1.0, 1.0):
         u_a, u_b = sorted([sgn * 14.23, sgn * 14.56])
         mb_podium.prism_quad(
-            [(u_a, -16.22, Z_GND), (u_b, -15.22, Z_GND), (u_b, -15.22, Z_GND), (u_a, -15.52, Z_GND)] if False else
             [(sgn * 14.24, -16.20, Z_GND), (sgn * 14.58, -15.22, Z_GND), (sgn * 14.00, -15.22, Z_GND), (sgn * 13.75, -15.52, Z_GND)] if sgn > 0 else
             [(-14.58, -15.22, Z_GND), (-14.24, -16.20, Z_GND), (-13.75, -15.52, Z_GND), (-14.00, -15.22, Z_GND)],
             [(sgn * 13.94, -15.86, Z_STAGE - 0.008), (sgn * 14.24, -15.22, Z_STAGE - 0.008), (sgn * 13.86, -15.22, Z_STAGE - 0.008), (sgn * 13.75, -15.52, Z_STAGE - 0.008)] if sgn > 0 else
             [(-14.24, -15.22, Z_STAGE - 0.008), (-13.94, -15.86, Z_STAGE - 0.008), (-13.75, -15.52, Z_STAGE - 0.008), (-13.86, -15.22, Z_STAGE - 0.008)],
             "SCPA_Fieldstone", skip=("B", "T")
         )
-    # Bronze wall sign right of center loading door
-    v_sg = -16.22 + 0.36 * (2.25 / Z_STAGE)
-    mb_metal.box(2.15, 3.85, v_sg - 0.06, v_sg - 0.015, 1.85, 2.65, "SCPA_CorTen_Steel")
-    mb_art.quad((2.18, v_sg - 0.072, 1.88), (3.82, v_sg - 0.072, 1.88),
-                (3.82, v_sg - 0.072, 2.62), (2.18, v_sg - 0.072, 2.62),
-                "SCPA_Plaque_Dedication_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
     # Wrought-iron bike rack near left rear door (`sv_01`!)
     mb_metal.box(-9.2, -7.2, -16.85, -16.25, 0.010, 0.045, "SCPA_Iron_Black")
     for bu in (-9.0, -8.55, -8.1, -7.65, -7.2):
@@ -1504,49 +1646,64 @@ def build_slayter_center():
     # Smooth curved green grass hillside apron wrapping front curved forecourt & tapering gently down flanks to Z=0.0!
     # Stays tightly around FID 228 so it looks natural from every single angle (front, flanks, rear & aerial!).
     n_turf = 28
-    # Build closed ring of inner contour (hugging podium wall & front forecourt arc) -> outer contour at Z = 0.0!
-    inner_ring = []
-    # Front curved forecourt arc (West -> East, Z = Z_FORE - 0.02 = 2.91 m)
+    # Smooth monotonic 36-point contour wrapping front forecourt & flanks w/ smooth outward normals (ZERO pinch creases below stairs & tightened uphill footprint!)
+    def sample_poly(pts, subs=3):
+        out = []
+        for idx_s in range(len(pts) - 1):
+            a, b = pts[idx_s], pts[idx_s + 1]
+            for k in range(subs):
+                t = k / subs
+                out.append((a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t, a[2] * (1 - t) + b[2] * t))
+        out.append(pts[-1])
+        return out
+
+    west_flank = [(-16.10, -10.80, 0.02), (-19.30, -1.80, 1.05), (-22.40, 7.20, 1.95), (-25.44, 16.24, Z_FORE - 0.12)]
+    front_arc = [(-22.20, 17.50, Z_FORE - 0.08), (-18.20, 18.80, Z_FORE - 0.05), (-14.80, 19.85, Z_FORE - 0.03)]
     for i in range(13):
         t = i / 12.0
-        u = -12.88 + 25.76 * t
+        u = -12.60 + 25.20 * t
         v = 20.15 + 2.18 * math.cos(0.5 * math.pi * (u / 12.88))
-        inner_ring.append((u, v + 0.04, Z_FORE - 0.02))
-    # East wing front & East flank sloping smoothly down from Z=2.90 at v=+16.2 down to Z=0.02 at v=-11.0!
-    inner_ring.extend([
-        (17.95, 18.62, Z_FORE - 0.05),
-        (25.44, 16.24, Z_FORE - 0.10),
-        (22.40, 7.20, 1.95),
-        (19.30, -1.80, 1.05),
-        (16.10, -10.80, 0.02),
-    ])
-    # West flank (symmetric, prepended in CCW order!)
-    west_inner = [
-        (-16.10, -10.80, 0.02),
-        (-19.30, -1.80, 1.05),
-        (-22.40, 7.20, 1.95),
-        (-25.44, 16.24, Z_FORE - 0.10),
-        (-17.95, 18.62, Z_FORE - 0.05),
-    ]
-    full_inner = west_inner + inner_ring  # Runs West-rear -> West-front -> Front-arc -> East-front -> East-rear!
+        front_arc.append((u, v + 0.04, Z_FORE - 0.02))
+    front_arc.extend([(14.80, 19.85, Z_FORE - 0.03), (18.20, 18.80, Z_FORE - 0.05), (22.20, 17.50, Z_FORE - 0.08)])
+    east_flank = [(25.44, 16.24, Z_FORE - 0.12), (22.40, 7.20, 1.95), (19.30, -1.80, 1.05), (16.10, -10.80, 0.02)]
+    raw_inner = sample_poly(west_flank, 2)[:-1] + front_arc + sample_poly(east_flank, 2)[1:]
+    # Gentle 1-pass Laplacian XY smoothing on interior vertices around stair transitions so outer normals never pinch!
+    full_inner = list(raw_inner)
+    for _ in range(2):
+        nxt = [full_inner[0]]
+        for i in range(1, len(full_inner) - 1):
+            if abs(full_inner[i][0]) > 13.0 and full_inner[i][1] > 16.4:
+                p_prev, p_cur, p_next = full_inner[i - 1], full_inner[i], full_inner[i + 1]
+                nxt.append((0.25 * p_prev[0] + 0.5 * p_cur[0] + 0.25 * p_next[0],
+                            0.25 * p_prev[1] + 0.5 * p_cur[1] + 0.25 * p_next[1], p_cur[2]))
+            else:
+                nxt.append(full_inner[i])
+        nxt.append(full_inner[-1])
+        full_inner = nxt
 
-    # Smooth outer toe at Z = 0.0 (offset ~6.5 m outward at the front hill, tapering to 0.8 m at v=-10.8!)
+    # Smooth outward-normal toe at Z = 0.0 (tightened 4.1 m front overhang -> zero pinch creases & clean FID footprint!)
     outer_ring = []
-    for u, v, z_in in full_inner:
-        r_off = 0.8 + (z_in / Z_FORE) * 5.8
-        ang = math.atan2(v - 2.0, u)
-        uo = u + r_off * math.cos(ang) * 0.92
-        vo = v + r_off * math.sin(ang) * 1.10
-        outer_ring.append((uo, vo, 0.005))
+    n_fi = len(full_inner)
+    for i, (u, v, z_in) in enumerate(full_inner):
+        p_prev = full_inner[max(0, i - 1)]
+        p_next = full_inner[min(n_fi - 1, i + 1)]
+        tx, ty = p_next[0] - p_prev[0], p_next[1] - p_prev[1]
+        tl = math.hypot(tx, ty) + 1e-6
+        # Outward normal pointing away from building center (0, 2): (-ty/tl, tx/tl)
+        nx_o, ny_o = -ty / tl, tx / tl
+        if nx_o * u + ny_o * (v - 2.0) < 0:
+            nx_o, ny_o = -nx_o, -ny_o
+        r_off = 0.75 + (z_in / Z_FORE) * 3.95
+        outer_ring.append((u + nx_o * r_off, v + ny_o * r_off, 0.005))
 
-    # Emit silky-smooth shared-vertex 8-tier curved hill slope from inner_ring down to outer_ring (ZERO facet creases!)
+    # Emit silky-smooth shared-vertex 8-tier curved hill slope from inner_ring down to outer_ring (ZERO facet or stair pinch creases!)
     turf_grid = []
     for i in range(len(full_inner)):
         p0, q0 = full_inner[i], outer_ring[i]
         row_t = []
         for k in range(9):
             t = k / 8.0
-            tz = 0.5 * (1.0 + math.cos(math.pi * t))  # 1 at top -> 0 smoothly tangent to Z=0 ground!
+            tz = 0.5 * (1.0 + math.cos(math.pi * t))
             row_t.append((p0[0] * (1 - t) + q0[0] * t, p0[1] * (1 - t) + q0[1] * t, p0[2] * tz + q0[2] * (1 - tz)))
         turf_grid.append(row_t)
     mb_site.grid_surface(turf_grid, "SCPA_Grass_Hill", flip=False, smooth=True, uv_scale=(4.0, 2.0))
@@ -1575,9 +1732,9 @@ def build_slayter_center():
     # =========================================================================
     # 3. MONUMENTAL COR-TEN STEEL TRIPOD, 3 THRUST BUTTRESSES, APEX SPIRE & 32 CABLES
     # =========================================================================
-    build_thrust_buttress(mb_podium, mb_site, FOOT_W_UV, (APEX_UV[0] - FOOT_W_UV[0], APEX_UV[1] - FOOT_W_UV[1]))
-    build_thrust_buttress(mb_podium, mb_site, FOOT_E_UV, (APEX_UV[0] - FOOT_E_UV[0], APEX_UV[1] - FOOT_E_UV[1]))
-    build_thrust_buttress(mb_podium, mb_site, FOOT_R_UV, (APEX_UV[0] - FOOT_R_UV[0], APEX_UV[1] - FOOT_R_UV[1]))
+    build_thrust_buttress(mb_podium, mb_site, FOOT_W_UV, (APEX_UV[0] - FOOT_W_UV[0], APEX_UV[1] - FOOT_W_UV[1]), light_top_reveal=True)
+    build_thrust_buttress(mb_podium, mb_site, FOOT_E_UV, (APEX_UV[0] - FOOT_E_UV[0], APEX_UV[1] - FOOT_E_UV[1]), light_top_reveal=True)
+    build_thrust_buttress(mb_podium, mb_site, FOOT_R_UV, (APEX_UV[0] - FOOT_R_UV[0], APEX_UV[1] - FOOT_R_UV[1]), light_top_reveal=False)
 
     # 3 Massive Tapered Wide-Flange Cor-Ten Steel Tripod Legs anchored deeply inside concrete thrust buttresses!
     build_cor_ten_ibeam_leg(mb_tripod, (FOOT_W_UV[0], FOOT_W_UV[1], Z_STAGE + 1.15), (APEX_UV[0], APEX_UV[1], Z_APEX),
@@ -1780,7 +1937,7 @@ def build_slayter_center():
     for ru in (-0.58, 0.58):
         mb_stage.cyl(ru, 8.08, Z_STAGE + 0.246, Z_STAGE + 1.12, 0.016, 0.016, 8, "SCPA_Brass")
     mb_stage.tube((-0.58, 8.08, Z_STAGE + 1.10), (0.58, 8.08, Z_STAGE + 1.10), 0.018, "SCPA_Brass", segs=8)
-    add_music_stand(mb_stage, 0.0, 7.12, Z_STAGE + 0.24, yaw_deg=180.0)
+    add_music_stand(mb_stage, 0.0, 7.12, Z_STAGE + 0.24, yaw_deg=180.0, mb_art=mb_art, printed_score=True)
 
     # 28 Orchestral Performer Chairs & 20 Music Stands arrayed cleanly in 3 concentric symphony arcs!
     arc_cfg = [
@@ -1900,9 +2057,13 @@ def build_slayter_center():
             mb_part.box(u_in + 0.02, u_out - 0.02, vs0, vs1, zs0, zs1, "SCPA_Concrete_Stage")
         mb_metal.tube((u_in + 0.08, -8.80, Z_B1 + 0.92), (u_in + 0.08, -4.75, Z_STAGE + 0.92), 0.020, "SCPA_Wood_Oak", segs=8)
         mb_metal.tube((u_out - 0.08, -8.80, Z_B1 + 0.92), (u_out - 0.08, -4.75, Z_STAGE + 0.92), 0.020, "SCPA_Wood_Oak", segs=8)
-        add_railing_segment(mb_metal, (u_in, -9.02), (u_out, -9.02), Z_STAGE)
-        add_railing_segment(mb_metal, (u_in, -9.02), (u_in, -4.60), Z_STAGE)
-        add_railing_segment(mb_metal, (u_out, -9.02), (u_out, -4.60), Z_STAGE)
+        # Raised concrete safety curbs framing all 3 sides of each upper-terrace stairwell cutout (`EXT-R2-2`!) + guardrails atop curbs
+        mb_podium.box(u_in - 0.18, u_out + 0.18, -9.20, -9.03, Z_STAGE + 0.008, Z_STAGE + 0.16, "SCPA_Concrete_Coping")
+        mb_podium.box(u_in - 0.18, u_in - 0.01, -9.02, -4.58, Z_STAGE + 0.008, Z_STAGE + 0.16, "SCPA_Concrete_Coping")
+        mb_podium.box(u_out + 0.01, u_out + 0.18, -9.02, -4.58, Z_STAGE + 0.008, Z_STAGE + 0.16, "SCPA_Concrete_Coping")
+        add_railing_segment(mb_metal, (u_in - 0.09, -9.11), (u_out + 0.09, -9.11), Z_STAGE + 0.166)
+        add_railing_segment(mb_metal, (u_in - 0.09, -9.04), (u_in - 0.09, -4.60), Z_STAGE + 0.166)
+        add_railing_segment(mb_metal, (u_out + 0.09, -9.04), (u_out + 0.09, -4.60), Z_STAGE + 0.166)
 
         # Restroom demising wall strictly clear of stair wall (u_out+0.14=9.19) & North/South walls (-3.68, -10.50)!
         u_rw = sgn * 9.35
@@ -1913,8 +2074,9 @@ def build_slayter_center():
         ru0, ru1 = sorted([sgn * 9.50, sgn * 13.43])
         add_restroom_suite(mb_bath, mb_metal, mb_glass, ru0, ru1, -10.50, -3.68, Z_B1, Z_B1_CEIL,
                            door_side=("W" if sgn > 0 else "E"))
-        add_ceiling_drum(mb_lum, 0.5 * (ru0 + ru1), -7.0, Z_B1_CEIL, 0.18, cool=True)
-        add_light(col, root, f"L_Restroom_{'E' if sgn > 0 else 'W'}", 0.5 * (ru0 + ru1), -7.0, Z_B1_CEIL - 0.16, 155.0, 1.6, 2.0, color=(1.0, 0.98, 0.95))
+        add_ceiling_drum(mb_lum, 0.5 * (ru0 + ru1), -5.6, Z_B1_CEIL, 0.20, cool=True)
+        add_ceiling_drum(mb_lum, 0.5 * (ru0 + ru1), -8.4, Z_B1_CEIL, 0.20, cool=True)
+        add_light(col, root, f"L_Restroom_{'E' if sgn > 0 else 'W'}", 0.5 * (ru0 + ru1), -7.0, Z_B1_CEIL - 0.16, 165.0, 1.8, 2.4, color=(1.0, 0.98, 0.95))
 
     # Continuous Dark Cove Baseboards across ALL Lower-Level non-tiled interior walls (0 gaps!)
     # Corridor walls
@@ -1930,7 +2092,7 @@ def build_slayter_center():
     mb_metal.box(1.24, 9.52, -3.415, -3.39, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
 
     # --- A. CENTRAL BACKSTAGE LOADING VESTIBULE & CORRIDOR (u in [-3.1, +3.1], v in [-15.3, -3.6]) ---
-    # Framed Purdue Bands Concert Poster (West wall, facing +U: left=-V, right=+V!) & Slayter Facility Plaque (East wall, facing -U: left=+V, right=-V!)
+    # Framed Purdue Bands Concert Poster (West wall, facing +U) & Slayter Facility Plaque (East wall, facing -U)
     mb_metal.box(-3.16, -3.11, -10.30, -8.70, Z_B1 + 1.15, Z_B1 + 2.65, "SCPA_Wood_Walnut")
     mb_art.quad((-3.095, -10.24, Z_B1 + 1.21), (-3.095, -8.76, Z_B1 + 1.21),
                 (-3.095, -8.76, Z_B1 + 2.59), (-3.095, -10.24, Z_B1 + 2.59),
@@ -1939,12 +2101,45 @@ def build_slayter_center():
     mb_art.quad((3.095, -8.46, Z_B1 + 1.51), (3.095, -10.54, Z_B1 + 1.51),
                 (3.095, -10.54, Z_B1 + 2.19), (3.095, -8.46, Z_B1 + 2.19),
                 "SCPA_Backstage_Sign_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    # Rolling Black Audio/Instrument Road Cases along corridor sides
+    # North Corridor Wall (v = -3.68): Framed Backstage Directional Directory (right), Fire Extinguisher Cabinet (left) & Glowing < EXIT > Sign above Rehearsal Doorway!
+    mb_metal.box(1.48, 2.92, -3.72, -3.68, Z_B1 + 1.32, Z_B1 + 2.04, "SCPA_Wood_Walnut")
+    mb_art.quad((1.54, -3.732, Z_B1 + 1.38), (2.86, -3.732, Z_B1 + 1.38),
+                (2.86, -3.732, Z_B1 + 1.98), (1.54, -3.732, Z_B1 + 1.98),
+                "SCPA_Wayfinding_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    # Recessed Fire Extinguisher Cabinet w/ 4-Bar Red Bezel Frame, White Interior Backbox & Visible Red Extinguisher Cylinder + Brass Valve!
+    mb_furn.box(-2.40, -1.98, -3.72, -3.67, Z_B1 + 1.14, Z_B1 + 1.86, "SCPA_Trim_White")
+    mb_metal.box(-2.43, -1.95, -3.76, -3.72, Z_B1 + 1.82, Z_B1 + 1.88, "SCPA_Fire_Red")
+    mb_metal.box(-2.43, -1.95, -3.76, -3.72, Z_B1 + 1.12, Z_B1 + 1.18, "SCPA_Fire_Red")
+    mb_metal.box(-2.43, -2.37, -3.76, -3.72, Z_B1 + 1.18, Z_B1 + 1.82, "SCPA_Fire_Red")
+    mb_metal.box(-2.01, -1.95, -3.76, -3.72, Z_B1 + 1.18, Z_B1 + 1.82, "SCPA_Fire_Red")
+    mb_metal.cyl(-2.19, -3.75, Z_B1 + 1.20, Z_B1 + 1.66, 0.068, 0.068, 12, "SCPA_Fire_Red")
+    mb_metal.cyl(-2.19, -3.75, Z_B1 + 1.665, Z_B1 + 1.75, 0.025, 0.020, 8, "SCPA_Brass")
+    mb_metal.box(-2.00, -1.97, -3.78, -3.762, Z_B1 + 1.44, Z_B1 + 1.56, "SCPA_Chrome")
+    # Crisp Glowing Red-on-White < EXIT > Sign mounted visibly above North Rehearsal Doorway (`int_04`!) + South Loading Door
+    mb_metal.box(-0.34, 0.34, -3.76, -3.67, Z_B1 + 2.48, Z_B1 + 2.76, "SCPA_Iron_Black")
+    mb_art.quad((-0.30, -3.772, Z_B1 + 2.51), (0.30, -3.772, Z_B1 + 2.51),
+                (0.30, -3.772, Z_B1 + 2.73), (-0.30, -3.772, Z_B1 + 2.73),
+                "SCPA_Exit_Sign_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    # Slightly ajar walnut doors w/ brushed-brass levers inside the side dressing-room doorways (`v = -6.20`)!
+    for sgn_d in (-1.0, 1.0):
+        u_hd = sgn_d * 3.33
+        v_hd = -5.66
+        ang_d = math.radians(52.0 if sgn_d < 0 else 128.0)
+        dw_d = 1.04
+        pe_u, pe_v = u_hd + dw_d * math.cos(ang_d), v_hd - dw_d * math.sin(ang_d)
+        nx_d, ny_d = -0.022 * math.sin(ang_d), -0.022 * math.cos(ang_d)
+        mb_furn.prism_quad(
+            [(u_hd - nx_d, v_hd - ny_d, Z_B1 + 0.012), (pe_u - nx_d, pe_v - ny_d, Z_B1 + 0.012),
+             (pe_u + nx_d, pe_v + ny_d, Z_B1 + 0.012), (u_hd + nx_d, v_hd + ny_d, Z_B1 + 0.012)],
+            [(u_hd - nx_d, v_hd - ny_d, Z_B1 + 2.10), (pe_u - nx_d, pe_v - ny_d, Z_B1 + 2.10),
+             (pe_u + nx_d, pe_v + ny_d, Z_B1 + 2.10), (u_hd + nx_d, v_hd + ny_d, Z_B1 + 2.10)],
+            "SCPA_Wood_Walnut"
+        )
+        pl_u, pl_v = u_hd + 0.88 * dw_d * math.cos(ang_d), v_hd - 0.88 * dw_d * math.sin(ang_d)
+        mb_metal.cyl(pl_u, pl_v, Z_B1 + 0.96, Z_B1 + 1.02, 0.022, 0.022, 8, "SCPA_Brass")
+    # 4 Detailed ATA Touring Road Cases (chrome ball corners, butterfly latches, handles & casters!) along corridor sides
     for rc_u, rc_v in [(-2.45, -14.2), (2.45, -14.2), (2.45, -9.2), (-2.45, -10.6)]:
-        mb_furn.box(rc_u - 0.42, rc_u + 0.42, rc_v - 0.30, rc_v + 0.30, Z_B1 + 0.09, Z_B1 + 0.78, "SCPA_Iron_Black")
-        mb_metal.box(rc_u - 0.43, rc_u + 0.43, rc_v - 0.31, rc_v + 0.31, Z_B1 + 0.62, Z_B1 + 0.66, "SCPA_Chrome")
-        for cu, cv in [(-0.32, -0.22), (0.32, -0.22), (0.32, 0.22), (-0.32, 0.22)]:
-            mb_metal.cyl(rc_u + cu, rc_v + cv, Z_B1 + 0.008, Z_B1 + 0.086, 0.036, 0.036, 8, "SCPA_Iron_Black")
+        add_flight_case(mb_furn, mb_metal, rc_u, rc_v, Z_B1, du=0.84, dv=0.60, h=0.68, casters=True)
     # Glowing Red EXIT Sign over Center Loading Doors + 3 Suspended Linear Pendants & Bright Native AREA Lights!
     mb_lum.box(-0.24, 0.24, -15.32, -15.24, Z_B1 + 2.48, Z_B1 + 2.66, "SCPA_Exit_Red")
     for lv_c in (-13.2, -9.5, -5.8):
@@ -1961,7 +2156,22 @@ def build_slayter_center():
     mb_art.quad((-1.48, 9.405, Z_B1 + 1.32), (1.48, 9.405, Z_B1 + 1.32),
                 (1.48, 9.405, Z_B1 + 2.88), (-1.48, 9.405, Z_B1 + 2.88),
                 "SCPA_Poster_Arch_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    # Glossy Ebony Studio Upright Piano along East Wall (u = +8.85, v = +3.2) w/ 88 keys, black sharps, brass pedals & sheet music!
+    # 4 Walnut-Framed Acoustic Fabric Wall Panels + Framed Archival Purdue Bands Poster along East Wall (`INT-R2-2`!)
+    for ev_p in (-1.6, 0.6, 5.8, 7.8):
+        mb_furn.box(9.48, 9.54, ev_p - 0.72, ev_p + 0.72, Z_B1 + 1.10, Z_B1 + 2.68, "SCPA_Wood_Walnut")
+        mb_furn.box(9.44, 9.476, ev_p - 0.64, ev_p + 0.64, Z_B1 + 1.18, Z_B1 + 2.60, "SCPA_Acoustic_Fabric")
+    # Framed Callboard / Concert Poster on East Wall flanking Upright Piano (strictly clear of acoustic panel at v>=5.08 -> 0 SAT!)
+    mb_metal.box(9.49, 9.54, 4.20, 4.96, Z_B1 + 1.30, Z_B1 + 2.50, "SCPA_Wood_Walnut")
+    mb_art.quad((9.475, 4.91, Z_B1 + 1.35), (9.475, 4.25, Z_B1 + 1.35),
+                (9.475, 4.25, Z_B1 + 2.45), (9.475, 4.91, Z_B1 + 2.45),
+                "SCPA_Poster_Concert_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    # 6 Suspended Acoustic Ceiling Cloud Baffles floating cleanly between linear LED pendants (`INT-R2-2`!)
+    for bu_c in (-6.0, 0.0, 6.0):
+        for bv_c in (-1.8, 2.9, 7.6):
+            mb_furn.box(bu_c - 1.15, bu_c + 1.15, bv_c - 0.55, bv_c + 0.55, Z_B1_CEIL - 0.24, Z_B1_CEIL - 0.18, "SCPA_Acoustic_Fabric")
+            for sx_b in (-0.95, 0.95):
+                mb_metal.cyl(bu_c + sx_b, bv_c, Z_B1_CEIL - 0.175, Z_B1_CEIL - 0.008, 0.006, 0.006, 5, "SCPA_Chrome")
+    # Glossy Ebony Studio Upright Piano along East Wall (u = +8.85, v = +3.2) w/ 88 keys, black sharps, brass pedals & printed musical score!
     mb_furn.box(8.85, 9.45, 2.45, 3.95, Z_B1 + 0.008, Z_B1 + 1.28, "SCPA_Piano_Ebony")
     mb_furn.box(8.56, 8.85, 2.48, 3.92, Z_B1 + 0.68, Z_B1 + 0.77, "SCPA_Piano_Ebony")
     mb_furn.quad((8.58, 2.56, Z_B1 + 0.778), (8.83, 2.56, Z_B1 + 0.778),
@@ -1971,93 +2181,126 @@ def build_slayter_center():
             continue
         ky_u = 2.60 + ki_u * 0.050
         mb_furn.box(8.70, 8.83, ky_u - 0.010, ky_u + 0.010, Z_B1 + 0.782, Z_B1 + 0.798, "SCPA_Piano_Ebony")
-    # Upright piano music desk sheet music + 3 brass pedals
-    mb_furn.quad((8.835, 2.95, Z_B1 + 0.90), (8.835, 3.45, Z_B1 + 0.90),
-                 (8.835, 3.45, Z_B1 + 1.16), (8.835, 2.95, Z_B1 + 1.16), "SCPA_Ivory")
+    mb_art.quad((8.835, 3.45, Z_B1 + 0.90), (8.835, 2.95, Z_B1 + 0.90),
+                (8.835, 2.95, Z_B1 + 1.18), (8.835, 3.45, Z_B1 + 1.18),
+                "SCPA_SheetMusic_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
     for py_u in (3.08, 3.20, 3.32):
         mb_metal.box(8.76, 8.85, py_u - 0.016, py_u + 0.016, Z_B1 + 0.04, Z_B1 + 0.07, "SCPA_Brass")
     mb_furn.box(7.92, 8.32, 2.80, 3.60, Z_B1 + 0.44, Z_B1 + 0.50, "SCPA_Fabric_Charcoal")
     for bu, bv in [(7.96, 2.84), (8.28, 2.84), (8.28, 3.56), (7.96, 3.56)]:
         mb_furn.cyl(bu, bv, Z_B1 + 0.008, Z_B1 + 0.44, 0.018, 0.022, 6, "SCPA_Piano_Ebony")
+    # Percussion & Instrument Stand Rack near Upright Piano (u = +7.8..+9.0, v = -1.2..+1.5): rolling trap table, snare drum & twin brass concert cymbals!
+    mb_furn.box(8.30, 9.10, -0.80, 0.60, Z_B1 + 0.80, Z_B1 + 0.85, "SCPA_Iron_Black")
+    mb_furn.box(8.34, 9.06, -0.76, 0.56, Z_B1 + 0.854, Z_B1 + 0.88, "SCPA_Fabric_Charcoal")
+    for tu_p in (8.36, 9.04):
+        for tv_p in (-0.74, 0.54):
+            mb_metal.cyl(tu_p, tv_p, Z_B1 + 0.008, Z_B1 + 0.798, 0.016, 0.016, 6, "SCPA_Iron_Black")
+    # Concert snare drum & twin crash cymbals on chrome stands beside trap table
+    mb_metal.cyl(7.65, 0.85, Z_B1 + 0.008, Z_B1 + 0.76, 0.014, 0.014, 8, "SCPA_Chrome")
+    mb_furn.cyl(7.65, 0.85, Z_B1 + 0.76, Z_B1 + 0.92, 0.19, 0.19, 16, "SCPA_Chrome")
+    mb_furn.cyl(7.65, 0.85, Z_B1 + 0.924, Z_B1 + 0.94, 0.185, 0.185, 16, "SCPA_Ivory")
+    for cv_c in (1.35, -1.25):
+        mb_metal.cyl(8.15, cv_c, Z_B1 + 0.008, Z_B1 + 1.28, 0.012, 0.012, 8, "SCPA_Chrome")
+        mb_metal.cyl(8.15, cv_c, Z_B1 + 1.28, Z_B1 + 1.31, 0.24, 0.04, 18, "SCPA_Brass")
 
-    # Ensemble Rehearsal Arc (East-Center: 10 Chairs + 6 Music Stands + Conductor Stand!)
-    add_music_stand(mb_furn, 3.2, 7.6, Z_B1, yaw_deg=0.0)
-    for r_i, (rad_r, n_c) in enumerate([(2.4, 4), (4.2, 6)]):
+    # Full 18-Chair 3-Row Symphony Ensemble Rehearsal Arc + 12 Music Stands + Conductor's Oak Podium & Stand (`INT-R2-2`!)
+    mb_furn.box(2.45, 3.65, 6.95, 8.05, Z_B1 + 0.008, Z_B1 + 0.14, "SCPA_Wood_Oak")
+    mb_furn.box(2.53, 3.57, 7.03, 7.97, Z_B1 + 0.146, Z_B1 + 0.18, "SCPA_Carpet_Rug")
+    add_music_stand(mb_furn, 3.05, 7.20, Z_B1 + 0.18, yaw_deg=0.0, mb_art=mb_art, printed_score=True)
+    for r_i, (rad_r, n_c) in enumerate([(2.3, 4), (3.8, 6), (5.4, 8)]):
         for ic in range(n_c):
-            ang_d = -42.0 + 84.0 * ic / (n_c - 1)
+            ang_d = -48.0 + 96.0 * ic / (n_c - 1)
             ang = math.radians(ang_d)
-            cu = 3.2 + rad_r * math.sin(ang)
-            cv = 7.6 - rad_r * math.cos(ang)
+            cu = 3.05 + rad_r * math.sin(ang)
+            cv = 7.40 - rad_r * math.cos(ang)
+            if cu < -1.8 or cu > 7.2 or cv < -2.2:
+                continue
             add_concert_chair(mb_furn, cu, cv, Z_B1, yaw_deg=-ang_d, seat_mat="SCPA_Fabric_Burgundy")
-            if ic % 2 == 0:
+            if ic % 2 == 0 or r_i == 0:
                 add_music_stand(mb_furn, cu - 0.65 * math.sin(ang), cv + 0.65 * math.cos(ang), Z_B1, yaw_deg=-ang_d)
 
     # Visiting Conductor / Soloist Green-Room Lounge Cluster (West Half: u in [-8.6, -2.5], v in [0.5, 7.2]!)
-    # Bespoke Mid-Century Woven Geometric Rug + Tailored Sofa w/ Plush Rounded Pillows + 2 Armchairs + Coffee Table Props + Floor Lamp + Refreshment Credenza!
+    # Bespoke Mid-Century Woven Geometric Rug + Plush Smooth Rounded Sofa & Armchairs + Soft Angled Cushions + Lush 18-Frond Palm + Paneled Credenza!
     mb_furn.box(-8.2, -3.2, 1.5, 6.2, Z_B1 + 0.006, Z_B1 + 0.016, "SCPA_Carpet_Rug", skip=("B", "T"))
     mb_art.quad((-8.2, 1.5, Z_B1 + 0.016), (-3.2, 1.5, Z_B1 + 0.016),
                 (-3.2, 6.2, Z_B1 + 0.016), (-8.2, 6.2, Z_B1 + 0.016),
                 "SCPA_Rug_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    # Tailored 3-seat charcoal sofa facing East w/ smooth rounded throw pillows & bolster arms (0 SAT!)
-    mb_furn.box(-7.80, -6.95, 2.40, 5.20, Z_B1 + 0.14, Z_B1 + 0.32, "SCPA_Fabric_Charcoal")
-    mb_furn.box(-7.80, -7.52, 2.40, 5.20, Z_B1 + 0.33, Z_B1 + 0.86, "SCPA_Fabric_Charcoal")
-    mb_furn.box(-7.50, -6.95, 2.40, 2.62, Z_B1 + 0.33, Z_B1 + 0.62, "SCPA_Fabric_Charcoal")
-    mb_furn.box(-7.50, -6.95, 4.98, 5.20, Z_B1 + 0.33, Z_B1 + 0.62, "SCPA_Fabric_Charcoal")
-    mb_furn.tube((-7.50, 2.51, Z_B1 + 0.63), (-6.95, 2.51, Z_B1 + 0.63), 0.11, "SCPA_Fabric_Charcoal", segs=12)
-    mb_furn.tube((-7.50, 5.09, Z_B1 + 0.63), (-6.95, 5.09, Z_B1 + 0.63), 0.11, "SCPA_Fabric_Charcoal", segs=12)
+    # Plush 3-seat charcoal sofa w/ smooth-beveled rounded_cushion base, back, arms & cushions (`INT-R2-2`!)
+    mb_furn.rounded_cushion(-7.80, -6.95, 2.40, 5.20, Z_B1 + 0.14, Z_B1 + 0.32, "SCPA_Fabric_Charcoal", bevel=0.045)
+    mb_furn.rounded_cushion(-7.82, -7.48, 2.40, 5.20, Z_B1 + 0.33, Z_B1 + 0.88, "SCPA_Fabric_Charcoal", bevel=0.065)
+    mb_furn.rounded_cushion(-7.50, -6.94, 2.38, 2.63, Z_B1 + 0.33, Z_B1 + 0.68, "SCPA_Fabric_Charcoal", bevel=0.065)
+    mb_furn.rounded_cushion(-7.50, -6.94, 4.97, 5.22, Z_B1 + 0.33, Z_B1 + 0.68, "SCPA_Fabric_Charcoal", bevel=0.065)
     for ci in range(3):
         vy0 = 2.66 + ci * 0.78
-        mb_furn.box(-7.50, -6.94, vy0, vy0 + 0.74, Z_B1 + 0.33, Z_B1 + 0.48, "SCPA_Fabric_Charcoal")
-        mb_furn.box(-7.50, -7.30, vy0 + 0.04, vy0 + 0.70, Z_B1 + 0.49, Z_B1 + 0.82, "SCPA_Fabric_Charcoal")
-    # 3 plush smooth-ellipsoid accent throw pillows on sofa (Purdue gold & burgundy!)
-    mb_furn.ellipsoid(-7.26, 2.88, Z_B1 + 0.64, 0.09, 0.22, 0.19, "SCPA_Fabric_Gold", segs=14, rings=7, ang_deg=12.0)
-    mb_furn.ellipsoid(-7.26, 3.80, Z_B1 + 0.64, 0.09, 0.24, 0.19, "SCPA_Fabric_Burgundy", segs=14, rings=7, ang_deg=0.0)
-    mb_furn.ellipsoid(-7.26, 4.72, Z_B1 + 0.64, 0.09, 0.22, 0.19, "SCPA_Fabric_Gold", segs=14, rings=7, ang_deg=-12.0)
+        mb_furn.rounded_cushion(-7.48, -6.92, vy0, vy0 + 0.74, Z_B1 + 0.33, Z_B1 + 0.49, "SCPA_Fabric_Charcoal", bevel=0.048)
+        mb_furn.rounded_cushion(-7.48, -7.26, vy0 + 0.03, vy0 + 0.71, Z_B1 + 0.50, Z_B1 + 0.85, "SCPA_Fabric_Charcoal", bevel=0.055)
+    # 3 soft angled pillow cushions resting naturally at a slight tilt against sofa back (NOT vertical circular pancakes!)
+    for pv_p, pmat_p in [(2.92, "SCPA_Fabric_Gold"), (3.80, "SCPA_Fabric_Burgundy"), (4.68, "SCPA_Fabric_Gold")]:
+        mb_furn.rounded_cushion(-7.26, -7.12, pv_p - 0.19, pv_p + 0.19, Z_B1 + 0.50, Z_B1 + 0.80, pmat_p, bevel=0.055)
     for lu, lv in [(-7.72, 2.48), (-7.02, 2.48), (-7.72, 5.12), (-7.02, 5.12)]:
         mb_furn.cyl(lu, lv, Z_B1 + 0.008, Z_B1 + 0.138, 0.022, 0.028, 8, "SCPA_Wood_Walnut")
     # Sleek Mid-Century Brass Floor Lamp beside North end of Sofa!
     mb_metal.cyl(-7.45, 5.65, Z_B1 + 0.022, Z_B1 + 0.055, 0.18, 0.16, 16, "SCPA_Brass")
     mb_metal.cyl(-7.45, 5.65, Z_B1 + 0.058, Z_B1 + 1.56, 0.014, 0.012, 10, "SCPA_Brass")
     mb_lum.cyl(-7.45, 5.65, Z_B1 + 1.48, Z_B1 + 1.76, 0.22, 0.17, 18, "SCPA_Light_Warm", cap_b=False, cap_t=False)
-    # Grounded Walnut Coffee Table w/ 4 Legs + Concert Programs, Ceramic Mugs & Small Brass Tray!
+    # Grounded Walnut Coffee Table w/ 4 Legs + Concert Programs, Ceramic Mugs & Brass Tray!
     mb_furn.box(-6.20, -5.20, 3.05, 4.55, Z_B1 + 0.42, Z_B1 + 0.47, "SCPA_Wood_Walnut")
     for lu, lv in [(-6.12, 3.12), (-5.28, 3.12), (-6.12, 4.48), (-5.28, 4.48)]:
         mb_furn.cyl(lu, lv, Z_B1 + 0.018, Z_B1 + 0.418, 0.022, 0.022, 8, "SCPA_Iron_Black")
-    mb_furn.box(-5.92, -5.52, 3.30, 3.68, Z_B1 + 0.478, Z_B1 + 0.502, "SCPA_Ivory")       # Concert score booklet
-    mb_metal.cyl(-5.68, 4.10, Z_B1 + 0.478, Z_B1 + 0.495, 0.18, 0.18, 16, "SCPA_Brass")    # Brass serving tray
-    mb_furn.cyl(-5.74, 4.04, Z_B1 + 0.500, Z_B1 + 0.60, 0.042, 0.045, 12, "SCPA_Porcelain") # Ceramic mug 1
-    mb_furn.cyl(-5.60, 4.15, Z_B1 + 0.500, Z_B1 + 0.60, 0.042, 0.045, 12, "SCPA_Porcelain") # Ceramic mug 2
-    # 2 Tailored Lounge Armchairs flanking coffee table w/ smooth gold lumbar pillows (strictly disjoint -> 0 SAT!)
+    mb_art.quad((-5.92, 3.30, Z_B1 + 0.478), (-5.52, 3.30, Z_B1 + 0.478),
+                (-5.52, 3.68, Z_B1 + 0.478), (-5.92, 3.68, Z_B1 + 0.478),
+                "SCPA_SheetMusic_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    mb_metal.cyl(-5.68, 4.10, Z_B1 + 0.478, Z_B1 + 0.495, 0.18, 0.18, 16, "SCPA_Brass")
+    mb_furn.cyl(-5.74, 4.04, Z_B1 + 0.500, Z_B1 + 0.60, 0.042, 0.045, 12, "SCPA_Porcelain")
+    mb_furn.cyl(-5.60, 4.15, Z_B1 + 0.500, Z_B1 + 0.60, 0.042, 0.045, 12, "SCPA_Porcelain")
+    # 2 Plush Smooth-Beveled Burgundy Lounge Armchairs (`rounded_cushion` — ZERO razor-sharp 90-deg boxes!)
     for ac_v, s_bk in [(1.85, -1.0), (5.75, 1.0)]:
-        mb_furn.box(-6.15, -5.25, ac_v - 0.42, ac_v + 0.42, Z_B1 + 0.14, Z_B1 + 0.34, "SCPA_Fabric_Burgundy")
-        v_bk0, v_bk1 = (ac_v - 0.42, ac_v - 0.22) if s_bk < 0 else (ac_v + 0.22, ac_v + 0.42)
-        v_st0, v_st1 = (ac_v - 0.20, ac_v + 0.40) if s_bk < 0 else (ac_v - 0.40, ac_v + 0.20)
-        mb_furn.box(-6.15, -5.25, v_bk0, v_bk1, Z_B1 + 0.348, Z_B1 + 0.84, "SCPA_Fabric_Burgundy")
-        mb_furn.box(-6.01, -5.39, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.48, "SCPA_Fabric_Burgundy")
-        mb_furn.box(-6.15, -6.03, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.60, "SCPA_Fabric_Burgundy")
-        mb_furn.box(-5.37, -5.25, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.60, "SCPA_Fabric_Burgundy")
-        mb_furn.ellipsoid(-5.70, ac_v + (-0.11 if s_bk < 0 else 0.11), Z_B1 + 0.62, 0.22, 0.08, 0.15, "SCPA_Fabric_Gold", segs=12, rings=6)
+        mb_furn.rounded_cushion(-6.16, -5.24, ac_v - 0.42, ac_v + 0.42, Z_B1 + 0.14, Z_B1 + 0.34, "SCPA_Fabric_Burgundy", bevel=0.05)
+        v_bk0, v_bk1 = (ac_v - 0.44, ac_v - 0.19) if s_bk < 0 else (ac_v + 0.19, ac_v + 0.44)
+        v_st0, v_st1 = (ac_v - 0.18, ac_v + 0.42) if s_bk < 0 else (ac_v - 0.42, ac_v + 0.18)
+        mb_furn.rounded_cushion(-6.16, -5.24, v_bk0, v_bk1, Z_B1 + 0.348, Z_B1 + 0.86, "SCPA_Fabric_Burgundy", bevel=0.065)
+        mb_furn.rounded_cushion(-5.98, -5.42, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.50, "SCPA_Fabric_Burgundy", bevel=0.05)
+        mb_furn.rounded_cushion(-6.18, -5.99, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.64, "SCPA_Fabric_Burgundy", bevel=0.06)
+        mb_furn.rounded_cushion(-5.41, -5.22, v_st0, v_st1, Z_B1 + 0.348, Z_B1 + 0.64, "SCPA_Fabric_Burgundy", bevel=0.06)
+        # Soft plump gold lumbar cushion leaning naturally against armchair back
+        pv_l = ac_v + (-0.11 if s_bk < 0 else 0.11)
+        mb_furn.rounded_cushion(-5.92, -5.48, pv_l - 0.065, pv_l + 0.065, Z_B1 + 0.51, Z_B1 + 0.74, "SCPA_Fabric_Gold", bevel=0.048)
         for lu_a in (-6.08, -5.32):
             for lv_a in (ac_v - 0.36, ac_v + 0.36):
                 mb_furn.cyl(lu_a, lv_a, Z_B1 + 0.018, Z_B1 + 0.138, 0.020, 0.025, 8, "SCPA_Wood_Walnut")
-    # Framed Slayter Hill Concert Poster on West Green-Room Wall above Sofa (facing +U: left=-V, right=+V!)
+    # Framed Slayter Hill Concert Poster on West Green-Room Wall above Sofa
     mb_metal.box(-9.54, -9.49, 2.95, 4.65, Z_B1 + 1.25, Z_B1 + 2.80, "SCPA_Wood_Walnut")
     mb_art.quad((-9.475, 3.01, Z_B1 + 1.31), (-9.475, 4.59, Z_B1 + 1.31),
                 (-9.475, 4.59, Z_B1 + 2.74), (-9.475, 3.01, Z_B1 + 2.74),
                 "SCPA_Poster_Concert_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    # Potted Parlor Palm beside Refreshment Credenza (organic 7-frond indoor plant!)
-    mb_furn.cyl(-9.05, 1.25, Z_B1 + 0.008, Z_B1 + 0.46, 0.18, 0.22, 14, "SCPA_Quartz_Light")
-    for fi_p in range(7):
-        ang_p = math.radians(fi_p * 51.4)
-        p_mid = (-9.05 + 0.22 * math.cos(ang_p), 1.25 + 0.22 * math.sin(ang_p), Z_B1 + 1.05 + 0.08 * (fi_p % 2))
-        p_tip = (-9.05 + 0.42 * math.cos(ang_p), 1.25 + 0.42 * math.sin(ang_p), Z_B1 + 1.28 + 0.06 * (fi_p % 3))
-        mb_site.tube((-9.05, 1.25, Z_B1 + 0.44), p_mid, 0.014, "SCPA_Arborvitae_Dark", r1=0.009, segs=6)
-        mb_site.ellipsoid(p_tip[0], p_tip[1], p_tip[2], 0.18, 0.08, 0.03,
-                          "SCPA_Arborvitae_Mid" if fi_p % 2 == 0 else "SCPA_Arborvitae_Dark", segs=8, rings=3, ang_deg=fi_p * 51.4)
-    # Detailed Refreshment Credenza & Coffee Station along West Wall (u = -9.45..-8.85, v = -2.6..+0.6)
-    mb_furn.box(-9.45, -8.85, -2.50, 0.50, Z_B1 + 0.008, Z_B1 + 0.88, "SCPA_Wood_Oak")
-    for dv_dr in (-1.85, -1.00, -0.15):
-        mb_metal.box(-8.842, -8.82, dv_dr - 0.012, dv_dr + 0.012, Z_B1 + 0.62, Z_B1 + 0.78, "SCPA_Brass")
+    # Lush 18-Frond Arching Parlor Palm in Sculpted Ceramic Planter beside Credenza (`INT-R2-2`!)
+    mb_furn.cyl(-9.05, 1.25, Z_B1 + 0.008, Z_B1 + 0.48, 0.19, 0.24, 16, "SCPA_Quartz_Light")
+    mb_furn.cyl(-9.05, 1.25, Z_B1 + 0.46, Z_B1 + 0.49, 0.21, 0.21, 14, "SCPA_Mulch")
+    for tier_p, (n_fr, r_fr, z_fr) in enumerate([(8, 0.38, 0.92), (10, 0.56, 1.34)]):
+        for fi_p in range(n_fr):
+            ang_p = math.radians(fi_p * (360.0 / n_fr) + tier_p * 18.0)
+            p_m = (-9.05 + r_fr * 0.45 * math.cos(ang_p), 1.25 + r_fr * 0.45 * math.sin(ang_p), Z_B1 + z_fr * 0.86)
+            p_t = (-9.05 + r_fr * math.cos(ang_p), 1.25 + r_fr * math.sin(ang_p), Z_B1 + z_fr - 0.08 * tier_p)
+            mb_site.tube((-9.05, 1.25, Z_B1 + 0.48), p_m, 0.011, "SCPA_Arborvitae_Dark", r1=0.007, segs=6)
+            mb_site.tube(p_m, p_t, 0.007, "SCPA_Arborvitae_Mid", r1=0.004, segs=5)
+            # 3 layered broad palm foliage fronds fanning along each arching stem!
+            for lf_k in (0.55, 0.80, 1.00):
+                lu_f = p_m[0] + (p_t[0] - p_m[0]) * lf_k
+                lv_f = p_m[1] + (p_t[1] - p_m[1]) * lf_k
+                lz_f = p_m[2] + (p_t[2] - p_m[2]) * lf_k + 0.03 * (1.0 - lf_k)
+                mb_site.ellipsoid(lu_f, lv_f, lz_f, 0.16, 0.075, 0.032,
+                                  "SCPA_Arborvitae_Mid" if (fi_p + tier_p) % 2 == 0 else "SCPA_Arborvitae_Dark",
+                                  segs=8, rings=4, ang_deg=math.degrees(ang_p))
+    # Detailed Refreshment Credenza w/ Recessed Dark Toe-Kick, 4 Framed Inset-Panel Doors, Brass Pulls & 3D Coffee Station (`INT-R2-2`!)
+    mb_furn.box(-9.45, -8.92, -2.48, 0.48, Z_B1 + 0.008, Z_B1 + 0.10, "SCPA_Baseboard_Dark")  # Recessed toe-kick!
+    mb_furn.box(-9.45, -8.86, -2.50, 0.50, Z_B1 + 0.106, Z_B1 + 0.88, "SCPA_Wood_Oak")
+    for di_c in range(4):
+        dv0 = -2.44 + di_c * 0.73
+        dv1 = dv0 + 0.68
+        mb_furn.box(-8.854, -8.832, dv0, dv1, Z_B1 + 0.14, Z_B1 + 0.84, "SCPA_Wood_Walnut")
+        mb_furn.box(-8.830, -8.820, dv0 + 0.04, dv1 - 0.04, Z_B1 + 0.18, Z_B1 + 0.80, "SCPA_Wood_Oak")
+        mb_metal.box(-8.816, -8.802, (dv1 - 0.07) if di_c % 2 == 0 else (dv0 + 0.05),
+                     (dv1 - 0.05) if di_c % 2 == 0 else (dv0 + 0.07), Z_B1 + 0.62, Z_B1 + 0.78, "SCPA_Brass")
     mb_furn.box(-9.46, -8.80, -2.54, 0.54, Z_B1 + 0.886, Z_B1 + 0.93, "SCPA_Quartz_Light")
     # Real 3D coffee brewer (tower body, upper brew head, warming plate, glass carafe w/ dark coffee) + stainless water urn + stacked mugs!
     mb_furn.box(-9.40, -9.18, -1.60, -1.24, Z_B1 + 0.936, Z_B1 + 1.34, "SCPA_Iron_Black")
@@ -2082,7 +2325,7 @@ def build_slayter_center():
         mb_furn.box(vu0, vu1, -4.22, -3.66, Z_B1 + 0.72, Z_B1 + 0.78, "SCPA_Quartz_Light")
         for su_leg in (vu0 + 0.08, 0.5 * (vu0 + vu1), vu1 - 0.08):
             mb_furn.box(su_leg - 0.04, su_leg + 0.04, -4.18, -3.68, Z_B1 + 0.008, Z_B1 + 0.715, "SCPA_Wood_Walnut")
-        # Wide unsplit Hollywood mirror + brushed-chrome bulb light bar + 8 glowing warm frosted vanity globes + counter props!
+        # Wide unsplit Hollywood mirror + brushed-chrome bulb light bar + 8 glowing warm frosted vanity globes!
         mb_furn.box(vu0 + 0.08, vu1 - 0.08, -3.68, -3.65, Z_B1 + 0.90, Z_B1 + 2.02, "SCPA_Wood_Walnut")
         mb_furn.quad((vu0 + 0.14, -3.695, Z_B1 + 0.96), (vu1 - 0.14, -3.695, Z_B1 + 0.96),
                      (vu1 - 0.14, -3.695, Z_B1 + 1.96), (vu0 + 0.14, -3.695, Z_B1 + 1.96), "SCPA_Mirror")
@@ -2090,42 +2333,71 @@ def build_slayter_center():
         for bi in range(8):
             bu_g = vu0 + 0.25 + (vu1 - vu0 - 0.50) * bi / 7.0
             mb_lum.ellipsoid(bu_g, -3.765, Z_B1 + 2.068, 0.044, 0.044, 0.044, "SCPA_Light_Warm", segs=10, rings=5)
-        # Dressing counter props: cosmetic tray, tissue box & water bottle!
-        mb_furn.box(vu0 + 0.35, vu0 + 0.58, -4.02, -3.86, Z_B1 + 0.786, Z_B1 + 0.88, "SCPA_Ivory")
-        mb_metal.box(vu1 - 0.72, vu1 - 0.38, -4.05, -3.82, Z_B1 + 0.786, Z_B1 + 0.805, "SCPA_Brass")
-        mb_furn.cyl(vu1 - 0.50, -3.92, Z_B1 + 0.810, Z_B1 + 0.94, 0.032, 0.028, 10, "SCPA_Porcelain")
-        # 3 Swivel Vanity Stools
+        # Richly Dressed Dressing Counter Props across ALL 3 Stations (`INT-R2-1`: makeup case, brush cup, tissue box, bottles & trays!)
+        # Station 1 (Left): Tissue box + popped white tissue + brass brush cup w/ 4 slender brushes
+        mb_furn.box(vu0 + 0.22, vu0 + 0.46, -4.04, -3.88, Z_B1 + 0.786, Z_B1 + 0.87, "SCPA_Ivory")
+        mb_furn.quad((vu0 + 0.30, -3.96, Z_B1 + 0.872), (vu0 + 0.38, -3.96, Z_B1 + 0.872),
+                     (vu0 + 0.40, -3.94, Z_B1 + 0.95), (vu0 + 0.28, -3.94, Z_B1 + 0.95), "SCPA_Porcelain")
+        mb_metal.cyl(vu0 + 0.62, -3.86, Z_B1 + 0.786, Z_B1 + 0.89, 0.038, 0.042, 12, "SCPA_Brass")
+        for bk_i in range(4):
+            mb_furn.tube((vu0 + 0.62, -3.86, Z_B1 + 0.86), (vu0 + 0.59 + bk_i * 0.02, -3.84 - (bk_i % 2) * 0.03, Z_B1 + 0.98), 0.005, "SCPA_Iron_Black", segs=5)
+        # Station 2 (Center): Open hinged black makeup palette case + mirror lid + hairspray bottle
+        uc_v = 0.5 * (vu0 + vu1)
+        mb_furn.box(uc_v - 0.16, uc_v + 0.16, -4.08, -3.84, Z_B1 + 0.786, Z_B1 + 0.84, "SCPA_Iron_Black")
+        mb_furn.prism_quad(
+            [(uc_v - 0.16, -3.85, Z_B1 + 0.84), (uc_v + 0.16, -3.85, Z_B1 + 0.84), (uc_v + 0.16, -3.83, Z_B1 + 0.84), (uc_v - 0.16, -3.83, Z_B1 + 0.84)],
+            [(uc_v - 0.16, -3.77, Z_B1 + 1.04), (uc_v + 0.16, -3.77, Z_B1 + 1.04), (uc_v + 0.16, -3.75, Z_B1 + 1.04), (uc_v - 0.16, -3.75, Z_B1 + 1.04)],
+            "SCPA_Iron_Black"
+        )
+        mb_metal.cyl(uc_v + 0.28, -3.88, Z_B1 + 0.786, Z_B1 + 0.98, 0.028, 0.028, 10, "SCPA_Chrome")
+        # Station 3 (Right): Brass cosmetic tray + porcelain lotion bottle + burgundy pouch + water bottle
+        mb_metal.box(vu1 - 0.76, vu1 - 0.34, -4.08, -3.80, Z_B1 + 0.786, Z_B1 + 0.806, "SCPA_Brass")
+        mb_furn.cyl(vu1 - 0.62, -3.90, Z_B1 + 0.810, Z_B1 + 0.94, 0.032, 0.026, 12, "SCPA_Porcelain")
+        mb_furn.rounded_cushion(vu1 - 0.54, vu1 - 0.38, -4.02, -3.90, Z_B1 + 0.810, Z_B1 + 0.89, "SCPA_Fabric_Burgundy", bevel=0.025)
+        mb_furn.cyl(vu1 - 0.22, -3.90, Z_B1 + 0.786, Z_B1 + 0.97, 0.034, 0.028, 12, "SCPA_Glass_Clear")
+        # Framed Performer Callboard on Inner Wall North of Doorway (`v = -5.45..-4.15`, 100% framed in `int_07`!)
+        u_dr_in = sgn * 3.43
+        u_cb = u_dr_in + (-0.015 if sgn < 0 else 0.015)
+        mb_metal.box(u_cb - 0.018, u_cb + 0.018, -5.45, -4.15, Z_B1 + 1.28, Z_B1 + 2.28, "SCPA_Wood_Walnut")
+        if sgn < 0:
+            mb_art.quad((u_cb - 0.022, -4.20, Z_B1 + 1.33), (u_cb - 0.022, -5.40, Z_B1 + 1.33),
+                        (u_cb - 0.022, -5.40, Z_B1 + 2.23), (u_cb - 0.022, -4.20, Z_B1 + 2.23),
+                        "SCPA_Callboard_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+        else:
+            mb_art.quad((u_cb + 0.022, -5.40, Z_B1 + 1.33), (u_cb + 0.022, -4.20, Z_B1 + 1.33),
+                        (u_cb + 0.022, -4.20, Z_B1 + 2.23), (u_cb + 0.022, -5.40, Z_B1 + 2.23),
+                        "SCPA_Callboard_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+        # 3 Swivel Vanity Stools w/ plush rounded seats & chrome footrest rings
         for si_s in range(3):
             su_s = vu0 + 0.55 + (vu1 - vu0 - 1.10) * si_s / 2.0
-            mb_furn.cyl(su_s, -4.72, Z_B1 + 0.008, Z_B1 + 0.04, 0.19, 0.19, 12, "SCPA_Chrome")
-            mb_furn.cyl(su_s, -4.72, Z_B1 + 0.045, Z_B1 + 0.50, 0.025, 0.025, 8, "SCPA_Chrome")
-            mb_furn.cyl(su_s, -4.72, Z_B1 + 0.505, Z_B1 + 0.56, 0.18, 0.18, 14, "SCPA_Fabric_Burgundy" if sgn < 0 else "SCPA_Fabric_Charcoal")
+            mb_furn.cyl(su_s, -4.72, Z_B1 + 0.008, Z_B1 + 0.04, 0.19, 0.19, 14, "SCPA_Chrome")
+            mb_furn.cyl(su_s, -4.72, Z_B1 + 0.045, Z_B1 + 0.50, 0.025, 0.025, 10, "SCPA_Chrome")
+            mb_furn.ellipsoid(su_s, -4.72, Z_B1 + 0.53, 0.185, 0.185, 0.045, "SCPA_Fabric_Burgundy" if sgn < 0 else "SCPA_Fabric_Charcoal", segs=16, rings=6)
         # Bank of 6 Full-Height Steel Performer Lockers along South wall (v = -10.48..-9.98)!
         for li in range(6):
             lu0 = vu0 + li * 0.48
             mb_furn.box(lu0 + 0.01, lu0 + 0.46, -10.48, -9.98, Z_B1 + 0.008, Z_B1 + 1.92, "SCPA_Locker_Steel")
             mb_metal.box(lu0 + 0.36, lu0 + 0.41, -9.97, -9.95, Z_B1 + 1.05, Z_B1 + 1.18, "SCPA_Chrome")
-        # Brushed-Chrome Garment Rack tucked neatly along Outer Stair Wall w/ Tapered Hung Concert Jackets on Chrome Hangers!
-        gr_u = sgn * 6.55
-        mb_metal.tube((gr_u, -8.40, Z_B1 + 0.04), (gr_u, -6.50, Z_B1 + 0.04), 0.016, "SCPA_Chrome", segs=6)
-        mb_metal.cyl(gr_u, -8.35, Z_B1 + 0.04, Z_B1 + 1.68, 0.015, 0.015, 6, "SCPA_Chrome")
-        mb_metal.cyl(gr_u, -6.55, Z_B1 + 0.04, Z_B1 + 1.68, 0.015, 0.015, 6, "SCPA_Chrome")
-        mb_metal.tube((gr_u, -8.40, Z_B1 + 1.66), (gr_u, -6.50, Z_B1 + 1.66), 0.016, "SCPA_Chrome", segs=6)
-        for gi in range(6):
-            gv_c = -8.15 + gi * 0.28
+        # Brushed-Chrome Garment Rack positioned neatly in mid-ground along Outer Stair Wall (`v = -7.65..-5.95`, 1.55m clear of `int_07` lens!) w/ Sculpted Contoured Concert Jackets/Gowns
+        gr_u = sgn * 6.58
+        mb_metal.tube((gr_u, -7.65, Z_B1 + 0.04), (gr_u, -5.95, Z_B1 + 0.04), 0.016, "SCPA_Chrome", segs=6)
+        mb_metal.cyl(gr_u, -7.60, Z_B1 + 0.04, Z_B1 + 1.68, 0.015, 0.015, 6, "SCPA_Chrome")
+        mb_metal.cyl(gr_u, -6.00, Z_B1 + 0.04, Z_B1 + 1.68, 0.015, 0.015, 6, "SCPA_Chrome")
+        mb_metal.tube((gr_u, -7.65, Z_B1 + 1.66), (gr_u, -5.95, Z_B1 + 1.66), 0.016, "SCPA_Chrome", segs=6)
+        for gi in range(5):
+            gv_c = -7.42 + gi * 0.31
             mb_metal.tube((gr_u, gv_c, Z_B1 + 1.66), (gr_u - 0.16, gv_c, Z_B1 + 1.54), 0.005, "SCPA_Chrome", segs=5)
             mb_metal.tube((gr_u, gv_c, Z_B1 + 1.66), (gr_u + 0.16, gv_c, Z_B1 + 1.54), 0.005, "SCPA_Chrome", segs=5)
             gmat = "SCPA_Fabric_Charcoal" if gi % 2 == 0 else "SCPA_Fabric_Burgundy"
-            # Tapered contoured concert jacket silhouette (broader shoulders tapering softly toward hem!)
-            mb_furn.prism_quad(
-                [(gr_u - 0.15, gv_c - 0.014, Z_B1 + 0.72), (gr_u + 0.15, gv_c - 0.014, Z_B1 + 0.72),
-                 (gr_u + 0.15, gv_c + 0.014, Z_B1 + 0.72), (gr_u - 0.15, gv_c + 0.014, Z_B1 + 0.72)],
-                [(gr_u - 0.19, gv_c - 0.018, Z_B1 + 1.52), (gr_u + 0.19, gv_c - 0.018, Z_B1 + 1.52),
-                 (gr_u + 0.19, gv_c + 0.018, Z_B1 + 1.52), (gr_u - 0.19, gv_c + 0.018, Z_B1 + 1.52)],
-                gmat
-            )
+            # Sculpted contoured draped concert jacket/gown (rounded shoulders, narrowed waist, flared hem, angled sleeves & white dress collar!)
+            mb_furn.ellipsoid(gr_u, gv_c, Z_B1 + 1.51, 0.18, 0.042, 0.06, gmat, segs=12, rings=5)       # Rounded sculpted shoulders
+            mb_furn.ellipsoid(gr_u, gv_c, Z_B1 + 1.54, 0.055, 0.032, 0.032, "SCPA_Ivory", segs=10, rings=4)  # Crisp white collar
+            z_hem = Z_B1 + (0.62 if gi % 2 == 1 else 0.92)  # Longer gowns alternating w/ concert tux jackets!
+            mb_furn.cyl(gr_u, gv_c, z_hem, Z_B1 + 1.49, 0.13 if gi % 2 == 1 else 0.11, 0.12, 12, gmat)  # Softly draped torso/skirt
+            # Left & right draped hanging jacket sleeves!
+            mb_furn.tube((gr_u - 0.16, gv_c, Z_B1 + 1.50), (gr_u - 0.21, gv_c, Z_B1 + 0.98), 0.036, gmat, r1=0.028, segs=8)
+            mb_furn.tube((gr_u + 0.16, gv_c, Z_B1 + 1.50), (gr_u + 0.21, gv_c, Z_B1 + 0.98), 0.036, gmat, r1=0.028, segs=8)
         # Continuous dark cove baseboards inside Dressing Rooms!
-        u_dr_in = sgn * 3.43
         mb_metal.box(min(vu0, vu1), max(vu0, vu1), -3.68, -3.655, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
         mb_metal.box(u_dr_in - 0.012, u_dr_in + 0.012, -10.48, -6.82, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
         mb_metal.box(u_dr_in - 0.012, u_dr_in + 0.012, -5.58, -3.68, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
@@ -2135,21 +2407,53 @@ def build_slayter_center():
             add_light(col, root, f"L_Dressing_{tag}_{lv_d:.0f}", sgn * 5.2, lv_d, Z_B1_CEIL - 0.46, 175.0, 2.2, 2.0)
 
     # --- D. SW INSTRUMENT & RISER STORAGE VAULT (u in [-13.3, -3.5], v in [-15.3, -10.7]) ---
-    # 3 Heavy Industrial Steel Racking Units loaded w/ Black Band Risers, Instrument Cases & Cable Reels + Baseboards!
-    for ru_st in (-12.4, -9.2, -5.0):
-        if abs(ru_st + 6.0) < 1.2:
-            continue
-        for c_u in (ru_st - 0.75, ru_st + 0.75):
-            for c_v in (-13.6, -12.7):
-                mb_metal.cyl(c_u, c_v, Z_B1 + 0.008, Z_B1 + 2.20, 0.025, 0.025, 6, "SCPA_Iron_Black")
-        for sz in (0.45, 1.15, 1.85):
-            mb_furn.box(ru_st - 0.78, ru_st + 0.78, -13.62, -12.68, Z_B1 + sz, Z_B1 + sz + 0.04, "SCPA_Wood_Oak")
-            mb_furn.box(ru_st - 0.62, ru_st + 0.62, -13.50, -12.80, Z_B1 + sz + 0.046, Z_B1 + sz + 0.42, "SCPA_Iron_Black")
-            mb_metal.box(ru_st - 0.63, ru_st + 0.63, -13.51, -12.79, Z_B1 + sz + 0.24, Z_B1 + sz + 0.27, "SCPA_Chrome")
-    # Stacked folding concert chairs & brass/black cable drums along North storage wall (v = -11.3)!
-    for cr_u in (-11.2, -8.0, -5.2):
-        mb_furn.cyl(cr_u, -11.35, Z_B1 + 0.008, Z_B1 + 0.42, 0.28, 0.28, 14, "SCPA_Iron_Black")
-        mb_metal.cyl(cr_u, -11.35, Z_B1 + 0.426, Z_B1 + 0.45, 0.30, 0.30, 14, "SCPA_Brass")
+    # 2 Heavy Steel Racking Units loaded w/ Detailed ATA Flight Cases & Labeled Storage Bins + Chair Cart, Nested Concert Risers, Stand Rack & Wall Cable Hooks (`INT-R2-4`!)
+    for idx_r, ru_st in enumerate((-12.3, -9.3)):
+        for c_u in (ru_st - 0.80, ru_st + 0.80):
+            for c_v in (-13.65, -12.75):
+                mb_metal.cyl(c_u, c_v, Z_B1 + 0.008, Z_B1 + 2.24, 0.025, 0.025, 6, "SCPA_Iron_Black")
+        for si_sh, sz in enumerate((0.42, 1.14, 1.84)):
+            mb_furn.box(ru_st - 0.82, ru_st + 0.82, -13.68, -12.72, Z_B1 + sz, Z_B1 + sz + 0.04, "SCPA_Wood_Oak")
+            if (idx_r + si_sh) % 2 == 0:
+                add_flight_case(mb_furn, mb_metal, ru_st, -13.20, Z_B1 + sz + 0.042, du=1.18, dv=0.66, h=0.44, casters=False)
+            else:
+                # Paired varied-color equipment totes (slate gray + amber gold!)
+                mb_furn.box(ru_st - 0.68, ru_st - 0.06, -13.52, -12.88, Z_B1 + sz + 0.046, Z_B1 + sz + 0.40, "SCPA_Stall_Slate")
+                mb_furn.box(ru_st - 0.70, ru_st - 0.04, -13.54, -12.86, Z_B1 + sz + 0.404, Z_B1 + sz + 0.45, "SCPA_Iron_Black")
+                mb_furn.box(ru_st + 0.06, ru_st + 0.68, -13.52, -12.88, Z_B1 + sz + 0.046, Z_B1 + sz + 0.36, "SCPA_Fabric_Gold")
+                mb_furn.box(ru_st + 0.04, ru_st + 0.70, -13.54, -12.86, Z_B1 + sz + 0.364, Z_B1 + sz + 0.41, "SCPA_Iron_Black")
+    # Rolling Nested Concert Riser Dolly along North Storage Wall (`u = -7.6..-5.2, v = -11.5..-10.85`): 3 stacked black/oak choral risers!
+    mb_metal.box(-7.55, -5.25, -11.55, -10.85, Z_B1 + 0.09, Z_B1 + 0.14, "SCPA_Iron_Black")
+    for cu_d in (-7.40, -5.40):
+        for cv_d in (-11.45, -10.95):
+            mb_metal.cyl(cu_d, cv_d, Z_B1 + 0.008, Z_B1 + 0.088, 0.036, 0.036, 8, "SCPA_Iron_Black")
+    for ri_s in range(3):
+        zr = Z_B1 + 0.15 + ri_s * 0.22
+        mb_furn.box(-7.50, -5.30, -11.50, -10.90, zr, zr + 0.14, "SCPA_Iron_Black")
+        mb_furn.box(-7.46, -5.34, -11.46, -10.94, zr + 0.144, zr + 0.18, "SCPA_Wood_Oak")
+    # Rolling Folding-Chair Storage Cart (`u = -10.9..-9.1, v = -11.6..-10.9`) loaded w/ 8 stacked concert chairs!
+    mb_metal.box(-10.85, -9.15, -11.55, -10.90, Z_B1 + 0.08, Z_B1 + 0.12, "SCPA_Iron_Black")
+    for cu_c in (-10.80, -9.20):
+        mb_metal.cyl(cu_c, -11.50, Z_B1 + 0.12, Z_B1 + 1.05, 0.016, 0.016, 6, "SCPA_Iron_Black")
+        mb_metal.cyl(cu_c, -10.95, Z_B1 + 0.12, Z_B1 + 1.05, 0.016, 0.016, 6, "SCPA_Iron_Black")
+    for ci_st in range(8):
+        cu_ch = -10.68 + ci_st * 0.19
+        mb_furn.box(cu_ch - 0.04, cu_ch + 0.04, -11.48, -10.98, Z_B1 + 0.14, Z_B1 + 0.96,
+                    "SCPA_Fabric_Burgundy" if ci_st % 2 == 0 else "SCPA_Fabric_Charcoal")
+    # Rolling Music-Stand Rack Cart (`u = -7.3..-5.8, v = -14.8..-14.1`) holding 6 nested black music stands!
+    mb_metal.box(-7.25, -5.85, -14.75, -14.15, Z_B1 + 0.08, Z_B1 + 0.12, "SCPA_Iron_Black")
+    mb_metal.tube((-7.20, -14.45, Z_B1 + 0.95), (-5.90, -14.45, Z_B1 + 0.95), 0.018, "SCPA_Chrome", segs=6)
+    for si_m in range(6):
+        su_m = -7.08 + si_m * 0.21
+        mb_furn.box(su_m - 0.02, su_m + 0.02, -14.68, -14.22, Z_B1 + 0.96, Z_B1 + 1.24, "SCPA_Iron_Black")
+        mb_metal.cyl(su_m, -14.45, Z_B1 + 0.12, Z_B1 + 0.95, 0.011, 0.011, 6, "SCPA_Iron_Black")
+    # Wall-Mounted Steel Cable-Hook Rack along North Storage Wall (`v = -10.72`) holding 5 coiled black XLR/power cable loops!
+    mb_metal.box(-12.80, -11.20, -10.76, -10.70, Z_B1 + 1.56, Z_B1 + 1.66, "SCPA_Chrome")
+    for ci_cb in range(5):
+        uc_cb = -12.60 + ci_cb * 0.30
+        mb_metal.tube((uc_cb, -10.76, Z_B1 + 1.61), (uc_cb, -10.88, Z_B1 + 1.61), 0.010, "SCPA_Chrome", segs=6)
+        mb_furn.cyl(uc_cb, -10.84, Z_B1 + 1.26, Z_B1 + 1.60, 0.095, 0.095, 12, "SCPA_Iron_Black")
+        mb_furn.cyl(uc_cb, -10.84, Z_B1 + 1.28, Z_B1 + 1.58, 0.055, 0.055, 10, "SCPA_Safety_Yellow")
     # Storage vault perimeter dark cove baseboards
     mb_metal.box(-13.42, -3.45, -10.70, -10.68, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
     mb_metal.box(-13.44, -13.42, -15.32, -10.70, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
@@ -2157,44 +2461,97 @@ def build_slayter_center():
     add_light(col, root, "L_Storage_SW", -8.8, -13.0, Z_B1_CEIL - 0.45, 220.0, 3.2, 2.6, color=(1.0, 0.97, 0.92))
 
     # --- E. SE AV SOUND-CONTROL, LIGHTING DIMMER & MECHANICAL ROOM (u in [+3.5, +13.3], v in [-15.3, -10.7]) ---
-    # Theatrical Lighting Dimmer & Audio Amplifier Racks w/ Chrome Rack-Unit Faceplates & Slim Status LEDs!
+    # Theatrical Lighting Dimmer & Audio Amplifier Racks w/ Chrome Rack-Unit Faceplates, Status LEDs & Vertical Conduits!
     for ru_rk in (8.6, 9.8, 11.0):
         mb_furn.box(ru_rk - 0.42, ru_rk + 0.42, -11.55, -10.80, Z_B1 + 0.008, Z_B1 + 2.15, "SCPA_Iron_Black")
+        mb_metal.cyl(ru_rk, -10.95, Z_B1 + 2.16, Z_B1_CEIL - 0.01, 0.022, 0.022, 8, "SCPA_HVAC_Galv")
         for rui in range(6):
             rz_u = Z_B1 + 0.40 + rui * 0.24
             mb_metal.box(ru_rk - 0.36, ru_rk + 0.36, -11.57, -11.555, rz_u, rz_u + 0.16, "SCPA_Stall_Slate")
             mb_metal.box(ru_rk - 0.32, ru_rk - 0.24, -11.59, -11.575, rz_u + 0.05, rz_u + 0.11, "SCPA_Chrome")
             mb_metal.box(ru_rk + 0.24, ru_rk + 0.32, -11.59, -11.575, rz_u + 0.05, rz_u + 0.11, "SCPA_Chrome")
         mb_lum.box(ru_rk - 0.30, ru_rk + 0.30, -11.58, -11.565, Z_B1 + 1.92, Z_B1 + 1.98, "SCPA_Screen_Blue")
-    # Digital Sound Mixing Console Desk w/ Fader Bank & SLEEK 3cm Thin Dual Monitors on Stands (ZERO thick blue bricks!)
+    # Digital Sound Mixing Console Desk w/ Sloped Fader Deck, Knobs, LED Meter Strip, Dual OLED Monitors & Nearfield Studio Speakers (`INT-R2-4`!)
     mb_furn.box(4.4, 7.2, -12.2, -11.2, Z_B1 + 0.74, Z_B1 + 0.80, "SCPA_Wood_Oak")
     for du_l in (4.5, 7.1):
         for dv_l in (-12.1, -11.3):
             mb_metal.cyl(du_l, dv_l, Z_B1 + 0.008, Z_B1 + 0.735, 0.025, 0.025, 6, "SCPA_Iron_Black")
-    mb_furn.box(4.8, 6.8, -12.08, -11.48, Z_B1 + 0.806, Z_B1 + 0.90, "SCPA_Iron_Black")
-    for fi_m in range(12):
-        fu_m = 4.95 + fi_m * 0.15
-        mb_metal.box(fu_m - 0.02, fu_m + 0.02, -12.00, -11.88, Z_B1 + 0.904, Z_B1 + 0.928, "SCPA_Chrome")
-    # Two sleek thin-bezel OLED studio monitors w/ DAW/DMX telemetry screens on slim pedestals at back of desk (v = -11.34..-11.30!)
+    # Sloped ergonomic mixing console body
+    mb_furn.prism_quad(
+        [(4.75, -12.10, Z_B1 + 0.806), (6.85, -12.10, Z_B1 + 0.806), (6.85, -11.46, Z_B1 + 0.806), (4.75, -11.46, Z_B1 + 0.806)],
+        [(4.75, -12.10, Z_B1 + 0.87), (6.85, -12.10, Z_B1 + 0.87), (6.85, -11.46, Z_B1 + 0.96), (4.75, -11.46, Z_B1 + 0.96)],
+        "SCPA_Iron_Black"
+    )
+    for fi_m in range(14):
+        fu_m = 4.88 + fi_m * 0.14
+        # Recessed channel fader track + white fader cap + rotary EQ knob!
+        fv_cap = -12.00 + 0.09 * ((fi_m * 3) % 4) / 3.0
+        fz_cap = Z_B1 + 0.885 + (fv_cap + 12.10) * 0.14
+        mb_metal.box(fu_m - 0.016, fu_m + 0.016, fv_cap - 0.016, fv_cap + 0.016, fz_cap, fz_cap + 0.024, "SCPA_Ivory")
+        mb_metal.cyl(fu_m, -11.74, Z_B1 + 0.918, Z_B1 + 0.945, 0.014, 0.014, 8, "SCPA_Chrome")
+        mb_metal.cyl(fu_m, -11.62, Z_B1 + 0.935, Z_B1 + 0.962, 0.014, 0.014, 8, "SCPA_Brass")
+    # Glowing console status strip & flanking nearfield studio monitor speakers on desk corners!
+    mb_lum.box(4.85, 6.75, -11.54, -11.50, Z_B1 + 0.955, Z_B1 + 0.972, "SCPA_Screen_Blue")
+    for su_sp in (4.56, 7.04):
+        mb_furn.box(su_sp - 0.12, su_sp + 0.12, -11.68, -11.34, Z_B1 + 0.806, Z_B1 + 1.14, "SCPA_Iron_Black")
+        mb_metal.cyl(su_sp, -11.69, Z_B1 + 0.88, Z_B1 + 0.89, 0.065, 0.065, 12, "SCPA_Safety_Yellow")
+    # Two sleek thin-bezel OLED studio monitors w/ DAW/DMX telemetry screens on slim pedestals at back of desk!
     for mu_c in (5.35, 6.25):
         mb_metal.cyl(mu_c, -11.32, Z_B1 + 0.806, Z_B1 + 0.98, 0.022, 0.022, 8, "SCPA_Iron_Black")
         mb_furn.box(mu_c - 0.34, mu_c + 0.34, -11.34, -11.30, Z_B1 + 0.98, Z_B1 + 1.38, "SCPA_Iron_Black")
         mb_art.quad((mu_c - 0.31, -11.350, Z_B1 + 1.01), (mu_c + 0.31, -11.350, Z_B1 + 1.01),
                     (mu_c + 0.31, -11.350, Z_B1 + 1.35), (mu_c - 0.31, -11.350, Z_B1 + 1.35),
                     "SCPA_Console_Screen_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    # Ergonomic 5-star rolling operator chair in front of digital mixing console!
+    # Contoured Ergonomic Studio Operator Chair w/ Curved Lumbar Backrest, Padded T-Armrests & 5-Star Base (`INT-R2-4`!)
     cu_op, cv_op = 5.80, -12.78
     mb_metal.cyl(cu_op, cv_op, Z_B1 + 0.05, Z_B1 + 0.44, 0.026, 0.022, 10, "SCPA_Chrome")
     for fi_ch in range(5):
         a_ch = math.radians(fi_ch * 72.0)
         mb_metal.tube((cu_op, cv_op, Z_B1 + 0.08), (cu_op + 0.28 * math.cos(a_ch), cv_op + 0.28 * math.sin(a_ch), Z_B1 + 0.03), 0.015, "SCPA_Iron_Black", segs=6)
-    mb_furn.ellipsoid(cu_op, cv_op, Z_B1 + 0.46, 0.24, 0.23, 0.042, "SCPA_Fabric_Charcoal", segs=14, rings=5)
-    mb_furn.box(cu_op - 0.21, cu_op + 0.21, cv_op - 0.23, cv_op - 0.17, Z_B1 + 0.52, Z_B1 + 0.94, "SCPA_Fabric_Charcoal")
-    # Galvanized HVAC Air-Handler Unit w/ Vertical Copper Risers & Inspection Panel + Baseboards!
+    mb_furn.ellipsoid(cu_op, cv_op, Z_B1 + 0.46, 0.24, 0.23, 0.045, "SCPA_Fabric_Charcoal", segs=16, rings=6)
+    # Curved 4-segment contoured ergonomic lumbar backrest + tubular spine + dual padded T-armrests!
+    mb_metal.tube((cu_op, cv_op - 0.14, Z_B1 + 0.42), (cu_op, cv_op - 0.24, Z_B1 + 0.62), 0.016, "SCPA_Iron_Black", segs=6)
+    cb_xs = [-0.22, -0.11, 0.0, 0.11, 0.22]
+    cb_ys = [-0.18, -0.23, -0.25, -0.23, -0.18]
+    for si_c in range(4):
+        xa, xb = cb_xs[si_c], cb_xs[si_c + 1]
+        ya, yb = cb_ys[si_c], cb_ys[si_c + 1]
+        mb_furn.prism_quad(
+            [(cu_op + xa, cv_op + ya - 0.022, Z_B1 + 0.56), (cu_op + xb, cv_op + yb - 0.022, Z_B1 + 0.56),
+             (cu_op + xb, cv_op + yb + 0.022, Z_B1 + 0.56), (cu_op + xa, cv_op + ya + 0.022, Z_B1 + 0.56)],
+            [(cu_op + xa, cv_op + ya - 0.045, Z_B1 + 0.96), (cu_op + xb, cv_op + yb - 0.045, Z_B1 + 0.96),
+             (cu_op + xb, cv_op + yb - 0.005, Z_B1 + 0.96), (cu_op + xa, cv_op + ya - 0.005, Z_B1 + 0.96)],
+            "SCPA_Fabric_Charcoal", smooth_sides=True
+        )
+    for sa_o in (-0.25, 0.25):
+        mb_metal.cyl(cu_op + sa_o, cv_op - 0.02, Z_B1 + 0.44, Z_B1 + 0.66, 0.014, 0.014, 6, "SCPA_Iron_Black")
+        mb_furn.rounded_cushion(cu_op + sa_o - 0.032, cu_op + sa_o + 0.032, cv_op - 0.14, cv_op + 0.10, Z_B1 + 0.66, Z_B1 + 0.70, "SCPA_Iron_Black", bevel=0.015)
+    # Detailed Galvanized HVAC Air-Handler Unit w/ Recessed Access Panels, Slatted Intake Louvers, Gauges, Flanged Copper Risers, Red Valves & NEMA Disconnect Boxes (`INT-R2-4`!)
     mb_furn.box(11.9, 13.3, -14.8, -12.4, Z_B1 + 0.008, Z_B1 + 1.95, "SCPA_HVAC_Galv")
     mb_furn.box(12.2, 13.0, -13.9, -13.1, Z_B1 + 1.96, Z_B1_CEIL - 0.02, "SCPA_HVAC_Galv")
+    mb_metal.box(12.16, 13.04, -13.94, -13.06, Z_B1 + 2.48, Z_B1 + 2.54, "SCPA_Stall_Slate")  # Duct flange collar
+    # 2 Recessed bolted service access panels + chrome latches on West face of HVAC unit (u = 11.88)
+    for pv_hv in (-14.15, -13.05):
+        mb_metal.box(11.875, 11.895, pv_hv - 0.44, pv_hv + 0.44, Z_B1 + 0.24, Z_B1 + 1.24, "SCPA_Stall_Slate")
+        mb_furn.box(11.862, 11.874, pv_hv - 0.38, pv_hv + 0.38, Z_B1 + 0.30, Z_B1 + 1.18, "SCPA_HVAC_Galv")
+        mb_metal.box(11.845, 11.860, pv_hv + 0.24, pv_hv + 0.32, Z_B1 + 0.68, Z_B1 + 0.80, "SCPA_Chrome")
+    # Slatted intake louver grille + twin circular brass pressure gauges on upper HVAC face
+    mb_metal.box(11.875, 11.895, -14.60, -13.45, Z_B1 + 1.38, Z_B1 + 1.82, "SCPA_Iron_Black")
+    for li_hv in range(5):
+        mb_metal.box(11.860, 11.874, -14.56, -13.49, Z_B1 + 1.42 + li_hv * 0.075, Z_B1 + 1.45 + li_hv * 0.075, "SCPA_Door_Steel_Gray")
+    for gv_p in (-13.10, -12.82):
+        mb_metal.cyl(11.86, gv_p, Z_B1 + 1.56, Z_B1 + 1.66, 0.065, 0.065, 12, "SCPA_Brass")
+        mb_furn.cyl(11.85, gv_p, Z_B1 + 1.57, Z_B1 + 1.65, 0.050, 0.050, 12, "SCPA_Ivory")
+    # Twin vertical copper risers w/ bolted pipe flanges & red handwheel shutoff valves!
     for pv_cu in (-14.5, -14.2):
-        mb_metal.cyl(11.75, pv_cu, Z_B1 + 0.01, Z_B1_CEIL - 0.02, 0.032, 0.032, 10, "SCPA_Copper_Timpani")
+        mb_metal.cyl(11.72, pv_cu, Z_B1 + 0.01, Z_B1_CEIL - 0.02, 0.032, 0.032, 10, "SCPA_Copper_Timpani")
+        mb_metal.cyl(11.72, pv_cu, Z_B1 + 1.15, Z_B1 + 1.22, 0.056, 0.056, 10, "SCPA_Brass")
+        mb_metal.cyl(11.63, pv_cu, Z_B1 + 1.38, Z_B1 + 1.46, 0.055, 0.055, 12, "SCPA_Fire_Red")  # Red valve wheel!
+    # 2 Wall-Mounted NEMA Electrical Disconnect Panels w/ Yellow Safety Decals & Steel EMT Conduits on North Wall (`u = 12.1..13.1`)
+    for eu_bx in (12.15, 12.85):
+        mb_furn.box(eu_bx - 0.22, eu_bx + 0.22, -10.92, -10.72, Z_B1 + 1.25, Z_B1 + 1.98, "SCPA_Door_Steel_Gray")
+        mb_metal.box(eu_bx - 0.10, eu_bx + 0.10, -10.935, -10.922, Z_B1 + 1.68, Z_B1 + 1.82, "SCPA_Safety_Yellow")
+        mb_metal.cyl(eu_bx, -10.80, Z_B1 + 1.99, Z_B1_CEIL - 0.01, 0.018, 0.018, 8, "SCPA_HVAC_Galv")
     mb_metal.box(3.45, 13.42, -10.70, -10.68, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
     mb_metal.box(13.42, 13.44, -15.32, -10.70, Z_B1 + 0.006, Z_B1 + 0.12, "SCPA_Baseboard_Dark")
     add_linear_pendant(mb_lum, 8.4, -13.0, Z_B1_CEIL, 2.6, 0.35, "U")

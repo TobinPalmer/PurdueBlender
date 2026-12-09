@@ -91,3 +91,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Campus Edge on Pierce (134 Pierce St.) | `massing_campus_edge_343e3d8` | `r03` | 11 |
 | Stewart Cooperative House (SOST, 800 Northwestern Ave.) | `massing_house_1089875810_8c9b95d` | `r02` | 11 |
 | Frances M. Shealy Residence Hall (SHLY, Windsor Halls) | `massing_shealy_frances_m_residence_hall_a210e50` | `r03` | 11 |
+| Slayter Center of Performing Arts (SCPA, 1209 W. Stadium Ave.) | `massing_slayter_center_for_performing_arts_f45259b` | `r03` | 11 |
