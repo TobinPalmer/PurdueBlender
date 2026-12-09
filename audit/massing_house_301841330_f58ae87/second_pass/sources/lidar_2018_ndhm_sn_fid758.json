@@ -1,0 +1,60 @@
+{
+  "tile": "in2018_29951885_12_ndhm.tif",
+  "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+  "zones": [
+    {
+      "zone": "ALL_FOOTPRINT",
+      "n": 372,
+      "p25_m": 10.95,
+      "median_m": 11.98,
+      "p75_m": 12.79,
+      "p90_m": 13.35,
+      "max_m": 15.04
+    },
+    {
+      "zone": "WEST_WING",
+      "n": 620,
+      "p25_m": 11.73,
+      "median_m": 12.59,
+      "p75_m": 13.21,
+      "p90_m": 13.88,
+      "max_m": 14.43
+    },
+    {
+      "zone": "CENTER_MAIN",
+      "n": 602,
+      "p25_m": 9.98,
+      "median_m": 11.88,
+      "p75_m": 12.62,
+      "p90_m": 12.99,
+      "max_m": 15.04
+    },
+    {
+      "zone": "EAST_CROSS_WING",
+      "n": 617,
+      "p25_m": 10.39,
+      "median_m": 11.54,
+      "p75_m": 12.28,
+      "p90_m": 12.87,
+      "max_m": 13.75
+    },
+    {
+      "zone": "EAST_NORTH_PROJ",
+      "n": 601,
+      "p25_m": 10.29,
+      "median_m": 11.16,
+      "p75_m": 11.96,
+      "p90_m": 12.52,
+      "max_m": 13.35
+    },
+    {
+      "zone": "SOUTH_COURTYARD_DECK",
+      "n": 49,
+      "p25_m": 11.55,
+      "median_m": 11.68,
+      "p75_m": 11.88,
+      "p90_m": 12.03,
+      "max_m": 12.59
+    }
+  ]
+}

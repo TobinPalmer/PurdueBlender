@@ -1,0 +1,126 @@
+{
+  "building_id": "massing_house_301841330_f58ae87",
+  "count": 24,
+  "sources": [
+    {
+      "file": "beta_zeta_fall_2019_newsletter_page2_900.jpg",
+      "bytes": 273701,
+      "sha256": "0f133ad04387afe65f62f7f4dd377e60b158ed384b8967fcdd0abc3cc08f45dd"
+    },
+    {
+      "file": "beta_zeta_spring_2022_page_0_900.jpg",
+      "bytes": 211234,
+      "sha256": "b4dc8c71a09b9ffa0a2e13d76cc485b22941278a77344d47ab3a104951bd4199"
+    },
+    {
+      "file": "beta_zeta_spring_2022_page_2_900.jpg",
+      "bytes": 222351,
+      "sha256": "eee9ee500a3c97fb39d7978d13f731c550199dd4ae075dcfaccb8c277f7ad75e"
+    },
+    {
+      "file": "esri_z19_sn_context.jpg",
+      "bytes": 164702,
+      "sha256": "e93838d9d3319eeba46a7cf06c1f9ee5ae812307519614e21f99e45743540f22"
+    },
+    {
+      "file": "esri_z20_sn_aerial.jpg",
+      "bytes": 141513,
+      "sha256": "b367c966b59b48644fbd21a681a66b66ac585fe677ecf3974794d3ceeb555a40"
+    },
+    {
+      "file": "gis_footprint_overlay_z20.jpg",
+      "bytes": 152346,
+      "sha256": "1a2f32ee7b303701642e9e3f834a5cd993f1d855cfb89a57ba90fd010b1b3e46"
+    },
+    {
+      "file": "gsv_01_tower_n_center_2023-07_wide.jpg",
+      "bytes": 147744,
+      "sha256": "ca7a4be288b40f663baa29799926eb6b8bf53b3a9bd25843c8d2007cdb32966c"
+    },
+    {
+      "file": "gsv_01_tower_n_center_2023-07_zoom.jpg",
+      "bytes": 144227,
+      "sha256": "d6b09a7cc9e20d5bb6c58334fc731331d32d6622ae9f6ba8d4418d765d9d65fd"
+    },
+    {
+      "file": "gsv_02_tower_nw_1_2023-07_wide.jpg",
+      "bytes": 138956,
+      "sha256": "2376b73b020363d9ab726baffc9bf63dfeae439d8413b6136684095429142999"
+    },
+    {
+      "file": "gsv_02_tower_nw_1_2023-07_zoom.jpg",
+      "bytes": 124969,
+      "sha256": "86914b9014da09399c8faa29abee2f2979dd48a5bcbea98660fba692a89c2e57"
+    },
+    {
+      "file": "gsv_03_tower_ne_1_2023-07_wide.jpg",
+      "bytes": 107302,
+      "sha256": "02d1e3b47564657f60710e71ff6324180455518f1fec91216520c88e5140b98c"
+    },
+    {
+      "file": "gsv_03_tower_ne_1_2023-07_zoom.jpg",
+      "bytes": 100673,
+      "sha256": "6fe6ce47aa7e433dbd8b47047a0a7e6ca4d2fe7ac5a338f3ee3dc609366eb2c2"
+    },
+    {
+      "file": "gsv_04_tower_nw_2_2023-07_wide.jpg",
+      "bytes": 114883,
+      "sha256": "04bc09058d3d5e4a66bab6e2cfe56bccd850119a9e03096b1377ba75c35fffe9"
+    },
+    {
+      "file": "gsv_04_tower_nw_2_2023-07_zoom.jpg",
+      "bytes": 96229,
+      "sha256": "5d13253c1c8e33c6ce9f502b15b057ea5d1dfe794e42ff203727c33e3a10d84b"
+    },
+    {
+      "file": "gsv_05_tower_ne_2_2023-07_wide.jpg",
+      "bytes": 83527,
+      "sha256": "62d34e71fdedc41258d4e8fd70b2f03b87cc9ae4dd230822fab3aa9202d654d1"
+    },
+    {
+      "file": "gsv_05_tower_ne_2_2023-07_zoom.jpg",
+      "bytes": 69226,
+      "sha256": "fa8e54452f0b75404769099f76b7deaca4cd13510821ff087f6b8853245d3cd2"
+    },
+    {
+      "file": "gsv_06_tower_e_hill_2026-04_wide.jpg",
+      "bytes": 217926,
+      "sha256": "0d63e7b803c6872e9682ce5e501c2f70031d3bb5df0a048b1e750f468b7d1db7"
+    },
+    {
+      "file": "gsv_06_tower_e_hill_2026-04_zoom.jpg",
+      "bytes": 181054,
+      "sha256": "62312e44753f7e50a145ad9355a94d0377cd577583c4ced50ad461711b6b9b13"
+    },
+    {
+      "file": "gsv_manifest.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1537,
+      "sha256": "ed51c42a7a89d13abf1b73af848400f917708ffb295999582d0bd7f41ef8b1fc"
+    },
+    {
+      "file": "lidar_2018_ndhm_sn_fid758.json",
+      "bytes": 1225,
+      "sha256": "e39694e2ad2e5e99ad391803773a875631c3d75d85316a87e82d72468c86742c"
+    },
+    {
+      "file": "purdue_gis_fid_758.json",
+      "bytes": 2258,
+      "sha256": "bee6dff111e9cfbc883f8c951983b176e00c147d95914f63c27e61b998bbb7f4"
+    },
+    {
+      "file": "sn_fid758_frame.json",
+      "bytes": 2336,
+      "sha256": "db99e5861a786b6a491c1356eec86e7b84dfcef659cfd208bf12c7cef65a4391"
+    },
+    {
+      "file": "tippecanoe_assessor_parcel_79-06-13-478-002.000-029.json",
+      "bytes": 923,
+      "sha256": "0823f9bcaea1472d757871d76d33fcab333dae47bf48d379e23dd2ddd281480b"
+    }
+  ]
+}
