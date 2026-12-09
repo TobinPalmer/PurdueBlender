@@ -1,9 +1,9 @@
 {
   "building_id": "massing_union_club_hotel_0d22460",
   "building_name": "Union Club Hotel (Purdue Memorial Union Club Hotel), 101 N Grant St / 201 N Grant St, West Lafayette",
-  "compiled_by": "Rossen second-pass modeler f249dab7 & split-research lead 6aed8bfb",
-  "compiled_at": "2026-12-07",
-  "mode": "exterior_only",
+  "compiled_by": "Rossen second-pass modeler f249dab7, split-research lead 6aed8bfb & interior research pass 39665aff",
+  "compiled_at": "2026-12-09",
+  "mode": "exterior_and_interior",
   "local_frame_note": "Model local frame = campus XY of the manifest (identity placement). Research local frame (x east from the GIS ring west edge, y north from the ring south edge): campus = (235.802 + x, -284.826 + y). Viewpoints below are in research-local metres.",
   "references": [
     {
@@ -213,8 +213,109 @@
         "audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_plan_L02_tile1_northup.jpg",
         "audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_plan_L02_tile2_northup.jpg",
         "audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_plan_L02_wall_strips_v.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_plans_bot2019_L01_to_L05_overview.jpg",
         "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/purdue_bot_uch_renovation_2019.pdf"
       ]
+    },
+    {
+      "id": "PFL-ENTRYWAY-360",
+      "kind": "interior_panorama",
+      "url": "https://www.purdueforlife.org/union-club-hotel-virtual-tour/",
+      "pano_url": "https://www.vpix.net/757664#413176",
+      "provider": "Purdue for Life Foundation official Union Club Hotel Virtual Tour (VPiX tour 757664, scene sc_413176_imgpanorama 'Union Club Entryway')",
+      "author": "Purdue for Life Foundation / VPiX 360",
+      "license": "Official Purdue public virtual tour; retained as research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020 (post-renovation; tour published 2020-10-01)",
+      "faces": ["INTERIOR E_part (x 24.5..30.0, y 9.0..26.2): vaulted plaster ceiling with dark heavy timber collar trusses open to the 6-pane ridge skylight", "freestanding grey wrap-around island sofa with glass fire pit and suspended white-veined marble chimney hood", "3 east windows (x=30.0) and 2 north windows (y=26.2)", "revolving glass entrance door + ADA door under porte-cochere", "bronze Boilermaker blacksmith statue on slate plinth and dark navy-charcoal panelled west wall with cognac leather booth alcoves", "dark-brown stained wide-plank white oak floor"],
+      "viewpoint": {"position_local_m": [28.5, 15.8], "height_m": 1.6, "heading": "360-deg cubemap inside E_part Entryway Lounge"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_entryway_skylight_fireplace.jpg"
+    },
+    {
+      "id": "PFL-MAINLOBBY-360",
+      "kind": "interior_panorama",
+      "url": "https://www.purdueforlife.org/union-club-hotel-virtual-tour/",
+      "pano_url": "https://www.vpix.net/757664#413177",
+      "provider": "Purdue for Life Foundation official Union Club Hotel Virtual Tour (VPiX tour 757664, scene sc_413177_imgpanorama 'Main Lobby')",
+      "author": "Purdue for Life Foundation / VPiX 360",
+      "license": "Official Purdue public virtual tour; retained as research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020 (post-renovation; tour published 2020-10-01)",
+      "faces": ["INTERIOR Main Lobby 2-storey atrium (S_body L01-L02, x 5.22..21.35, y 9.8..20.3): white Carrara marble Front Desk and 2-storey backlit ebonized bookcase/projection screen on north wall (x 16.5..20.5, y 17.8..20.0)", "central L02 Mezzanine Bridge (x 10.1..16.3, y 9.8..20.3) with dark-panelled fascia and black-framed clear glass balustrades flanking East and West 2-storey atrium voids", "east F2 clerestory pair (x=21.35, y=15.72) above E_part portal", "14-riser grand south oak staircase (x 15.6..19.5, y 4.8..9.8) stepping up +2.45 m to PMU / Leaps Coffee / Alumni Room, and SW corridor to South Elevator Lobby", "circular Purdue 1869 Seal floor medallion and black/Old-Gold/terracotta/cream geometric mosaic tile floor"],
+      "viewpoint": {"position_local_m": [18.2, 12.2], "height_m": 1.6, "heading": "360-deg cubemap in East 2-storey Atrium Void of Main Lobby"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_main_lobby_360_composite.jpg",
+      "extra_paths": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_design_details_elevator_plaid.jpg"
+      ]
+    },
+    {
+      "id": "MARR-INT-LOBBY",
+      "kind": "interior_photo",
+      "url": "https://www.marriott.com/en-us/hotels/indwk-the-union-club-hotel-at-purdue-university-autograph-collection/photos/",
+      "provider": "Marriott International official hotel photo gallery (interior design by KTGY Simeone Deary Design Group; architect HKS)",
+      "author": "Marriott / The Union Club Hotel",
+      "license": "All rights reserved; research evidence only",
+      "retrieved": "2026-12-09 (HTML retained 2026-10-30)",
+      "captured": "2020-2023 (post-renovation)",
+      "faces": ["INTERIOR Main Lobby Front Desk & 2-storey bookcase flanked by L02 bridges (ak-indwk-front-desk-79912)", "folding-panel Hidden Lobby Bar (ak-indwk-lobby-bar-30843, x 5.5..11.2, y 20.3..23.8 behind blind F1 pair y=21.88)", "West 2-storey Curtain-Wall Lounge looking out to Patio (ak-indwk-lobby-seating-20579, y 12.4..19.0)", "L02 Mezzanine '2nd Floor Lobby' library & lounge overlooking West curtain wall (ak-indwk-indwk---2nd-floor-lobby-32190)"],
+      "viewpoint": {"position_local_m": null, "heading": "multiple interior camera views across L01 & L02 Main Lobby Atrium"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_front_desk_and_hidden_bar.jpg",
+      "extra_paths": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_lobby_west_curtainwall_and_l2_bridge.jpg"
+      ]
+    },
+    {
+      "id": "MARR-INT-FITNESS",
+      "kind": "interior_photo",
+      "url": "https://www.marriott.com/en-us/hotels/indwk-the-union-club-hotel-at-purdue-university-autograph-collection/photos/",
+      "provider": "Marriott International official hotel photo gallery",
+      "author": "Marriott / The Union Club Hotel",
+      "license": "All rights reserved; research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-2023 (post-renovation)",
+      "faces": ["INTERIOR L01 West Fitness Center (ak-indwk-fitness-center-35922, S_body L01 west x 5.22..11.5, y 24.0..41.5, camera near y=40.5 looking south showing 3 west F1 window pairs at y=38.73, 34.13, 28.02 and 2 structural columns at x~9.6)", "Lobby Business Center nook (ak-indwk-business-center-29257)"],
+      "viewpoint": {"position_local_m": [8.2, 40.2], "height_m": 1.5, "heading": "south (180 deg) inside L01 Fitness Center"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_fitness_center_and_business_nook.jpg"
+    },
+    {
+      "id": "MARR-INT-ROOMS",
+      "kind": "interior_photo",
+      "url": "https://www.marriott.com/en-us/hotels/indwk-the-union-club-hotel-at-purdue-university-autograph-collection/photos/",
+      "pano_url": "https://www.vpix.net/757664#413181",
+      "provider": "Marriott International official gallery & Purdue for Life VPiX tour (scenes 413181, 413182, 413184, 413185, 413186)",
+      "author": "Marriott / Purdue for Life Foundation",
+      "license": "All rights reserved; research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-2023 (post-renovation)",
+      "faces": ["INTERIOR 182 guestrooms & suites across L01-L05: Standard King (1955 NorthBlock single 1.05 m window, ak-indwk-king-guest-room-58306), Standard Double/Two-Twin (1929/1939 paired window with roller shades, ak-indwk-standard-two-twin--47918), dorm-inspired desk & ebonized wardrobe (ak-indwk-guest-room-work-area-19469), bathroom with Purdue-shield backlit mirror (ak-indwk-guest-bathroom-12383)", "Tower Oriel Bay Suite (sc_413181/413182 & ak-indwk-indwk---bay-suite-couch-11245, x 24.5..32.17, y 40.85..47.3 looking east across Grant St), One-Bedroom Suite (90658), Presidential Living Room (77600)"],
+      "viewpoint": {"position_local_m": null, "heading": "typical guestrooms (NorthBlock & S_body/MidBlock) and Tower Oriel Bay Suite"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_king_and_double_guestrooms.jpg",
+      "extra_paths": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_bay_and_one_bedroom_suites.jpg"
+      ]
+    },
+    {
+      "id": "PMU-FNB-BOUNDARY",
+      "kind": "interior_photo_and_boundary_check",
+      "url": "https://www.vpix.net/757664#413179",
+      "provider": "Purdue for Life VPiX (scenes 413178, 413179, 413187, 413188, 413189) & Marriott gallery",
+      "author": "Purdue for Life Foundation / Marriott",
+      "license": "Research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020",
+      "faces": ["ADJACENT PMU EAST WING (south of y = 0.41 m party wall, inside FID 644): Leaps Coffee (y -8.5..0.0), Boiler Up Bar (y -8.8..+0.4), Show Kitchen / Chef's Table, and 8Eleven Bistro (y -22..-10). Reconciles why these F&B rooms lie south of FID 663 up the 14-riser UCH south grand stair; also documents that Boilerhouse Prime (Birck Golf Complex) and The Spa / Ballrooms (PMU 2nd/1st floors) are outside FID 663."],
+      "viewpoint": {"position_local_m": [18.0, -5.0], "height_m": 4.0, "heading": "south of y=0.41 party wall"},
+      "local_path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/int_pmu_junction_leaps_boilerup_8eleven.jpg"
+    },
+    {
+      "id": "PUR-OEP-BEP",
+      "kind": "emergency_plan",
+      "url": "https://www.purdue.edu/ehps/emergency_preparedness/bep.php",
+      "provider": "Purdue University Office of Emergency Preparedness (PMUC Building Emergency Plan)",
+      "license": "Public university safety document",
+      "retrieved": "2026-12-09",
+      "faces": ["Basement severe-weather shelter-in-place designation, evacuation protocol, primary assembly area (east side of Grant St opposite main entrance), secondary assembly area (Academy Park), indoor assembly (PMU Great Hall)"],
+      "local_path": "web reference (documented in interior_layout.md §3)"
     },
     {
       "id": "GIS-LIVE",

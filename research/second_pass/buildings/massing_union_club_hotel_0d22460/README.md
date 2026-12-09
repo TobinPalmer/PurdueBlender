@@ -274,3 +274,10 @@ Measured from `MARR-EXT-01` (`marr01_nblock_e.jpg`), `FLICKR-52518027190` (`0.14
 
 5. **`StairTower` Roof Deck — No Machine Room Box (REQ 11e — measured, remove box):**
    - **2D `1 m × 1 m` GIS-aligned LiDAR grid (`159` pts) + 5x `Esri z20 N`:** Across the entire interior `x = 6.5..15.5 m, y = 78.0..81.2 m` (covering `9.0..14.0 × 78.2..81.5`), `LiDAR max_z` is uniformly **`20.29 .. 20.49 m`** (`p50 = 20.40 m`), while the `21.18..21.55 m` returns form a hollow perimeter ring ONLY along the outer `StairTower` parapet walls (`x = 4.55, 17.50; y = 76.74, 82.60`). `Esri z20 N` confirms an open flat membrane roof inside the `21.25 m` perimeter parapet (only a tiny `~1 × 1 m` white roof-hatch curb at `x ~ 6.5, y ~ 79.5, z = 20.86 m`). **Remove the `x 9.0–14.0, y 78.2–81.5` brick machine-room box.**
+
+
+---
+
+## December 2026 Second-Pass Interior Evidence Pass (2026-12-09)
+
+Complete interior layout, split-level structural slab/ceiling datums across all 12 wing shells (`0` window-slab intersections), `PUR-BOT-2019` (`L01–L05`) room-by-room schedules (`182` rooms incl. `5×26 = 130` in `1955 NorthBlock`), `FID 663` vs `FID 644` south boundary reconciliation (proving the `y = 12.40..19.05 m` 2-storey west curtain wall opens into the **2-storey Main Lobby Atrium**, while `Leaps Coffee`, `Boiler Up Bar`, `Show Kitchen`, and `8Eleven Bistro` sit south of `y = 0.41 m` inside `PMU` `FID 644`), photometric Cycles linear-RGB material targets, and glazing visibility rules are documented in **[`interior_layout.md`](interior_layout.md)**.

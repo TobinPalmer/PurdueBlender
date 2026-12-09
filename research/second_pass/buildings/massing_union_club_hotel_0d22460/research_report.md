@@ -1,45 +1,39 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/massing_union_club_hotel_0d22460/research_report.md: updated gap register after closing G02-G10 and major west/north-wing parts of G01 (answering modeler RESEARCH REQUEST 1-7)
-- research/second_pass/buildings/massing_union_club_hotel_0d22460/README.md: appended December 2026 Second-Pass Research Addendum (16-wall GIS plan fit, LiDAR registration, newly recovered Purdue 360 & Flickr sources, complete per-face schedules, materials)
-- research/second_pass/buildings/massing_union_club_hotel_0d22460/coverage_matrix.md: canonical face x source coverage matrix
-- research/second_pass/buildings/massing_union_club_hotel_0d22460/discrepancy_checklist.md: canonical discrepancy checklist (#1-#13 all resolved)
-- research/second_pass/buildings/massing_union_club_hotel_0d22460/viewpoint_log.json: canonical solved camera & panorama viewpoint log
-- audit/massing_union_club_hotel_0d22460/second_pass/reference_index.json: added PFL-PATIO-360, FLICKR-52518027190, FLICKR-3667506224, FLICKR-4176911402, FLICKR-143788689, calibrated BoT L02/L04 sheets, and updated solved viewpoints/LiDAR offsets
-- audit/massing_union_club_hotel_0d22460/second_pass/coverage_matrix.md: synced with canonical dossier copy
-- audit/massing_union_club_hotel_0d22460/second_pass/discrepancy_checklist.md: synced with canonical dossier copy
-- audit/massing_union_club_hotel_0d22460/second_pass/viewpoint_log.json: synced with canonical dossier copy
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_overview.jpg: official Purdue 2020 west patio photo
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_north_westface.jpg: 2020 360 cubemap north face (S_body W, blind F1 pair, WBay, StairTower, 1955 North Block W)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_south_cantedbay.jpg: 2020 360 cubemap south face (S_body W single stack, SouthEnd W 5:1 common bond, 3-storey limestone CantedBay)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_east_brick_closeup.jpg: 2020 360 cubemap east close-up (1.2 m brick/mortar/limestone + 8Eleven doors)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_up_screen_eave.jpg: 2020 360 cubemap upward face (2-storey 8Eleven glass curtain wall, F3 cream pair, dentils, eave)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_west_pmu_context.jpg: 2020 360 cubemap west courtyard context
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_52518027190_2022_grant_st_nw.jpg: post-2020 daylight view (StairTower parallax, 1955 North Block red-orange brick, NCrossBay gable, N_proj)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_3667506224_2009_garage_elevated.jpg: pre-2020 CC BY-NC-ND 2.0 elevated Grant St Garage view (Porte N slope, E_part 6-pane skylight, S_body E, Tower, Mid E, N court)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_4176911402_2009_grant_st_leafoff.jpg: pre-2020 leaf-off March view (E_part E/N windows, S_body E F1-F3 notch)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_143788689_2006_grant_st_winter.jpg: pre-2020 winter leaf-off view
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_L02_gis_calibrated_south_mid.jpg: 16-wall GIS-calibrated L02 strips (south & middle, RMS 0.216 m)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_L02_gis_calibrated_north.jpg: 16-wall GIS-calibrated L02 strips (north W, court, N face, N_cross, N_proj)
-- audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_L04_roof_and_north_ruled.jpg: L04 roof plan & north wing ruled crop
+- research/second_pass/buildings/massing_union_club_hotel_0d22460/interior_layout.md: wrote full second-pass interior layout & evidence dossier (wing-by-wing split-level slab/ceiling schedule across L01-L06 with 0 window-slab intersections, Basement scope-exclusion note under sp_render rule, FID 663 vs PMU FID 644 F&B boundary proof, Entryway vaulted skylight/fireplace lounge, 2-storey Main Lobby atrium + Front Desk bookcase + L02 mezzanine bridge, Hidden Lobby Bar behind blind F1 pair, L01 West Fitness Center, Tower Oriel Bay Suite, 182-room L01-L05 schedule incl. 5x26=130 in 1955 NorthBlock, photometric linear-RGB material targets, glazing visibility rules, and explicit gaps)
+- research/second_pass/buildings/massing_union_club_hotel_0d22460/coverage_matrix.md: added 13-row interior spaces & levels coverage matrix
+- audit/massing_union_club_hotel_0d22460/second_pass/coverage_matrix.md: synced interior coverage matrix with canonical dossier copy
+- research/second_pass/buildings/massing_union_club_hotel_0d22460/README.md: appended December 2026 Second-Pass Interior Evidence Pass cross-reference pointer
+- research/second_pass/buildings/massing_union_club_hotel_0d22460/research_report.md: updated report for interior evidence pass while preserving exterior gap log below
+- audit/massing_union_club_hotel_0d22460/second_pass/reference_index.json: updated mode to exterior_and_interior and indexed PFL-ENTRYWAY-360, PFL-MAINLOBBY-360, MARR-INT-LOBBY, MARR-INT-FITNESS, MARR-INT-ROOMS, PMU-FNB-BOUNDARY, PUR-OEP-BEP, and L01-L05 plan overview
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_plans_bot2019_L01_to_L05_overview.jpg: 6-panel north-up GIS-ruled L01-L05 architectural plans & Exhibit A color renovation scope
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_entryway_skylight_fireplace.jpg: official Purdue 2020 VPiX sc_413176 + Marriott views of vaulted E_part skylight, timber trusses, marble fireplace & Boilermaker sculpture
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_main_lobby_360_composite.jpg: official Purdue 2020 VPiX sc_413177 4-direction Main Lobby atrium & geometric mosaic floor composite
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_front_desk_and_hidden_bar.jpg: Marriott post-2020 2-storey Front Desk bookcase & folding-panel Hidden Lobby Bar
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_lobby_west_curtainwall_and_l2_bridge.jpg: Marriott post-2020 West 2-storey Patio curtain-wall lounge & L02 mezzanine library bridge
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_fitness_center_and_business_nook.jpg: Marriott post-2020 L01 West Fitness Center (x 5.2-11.5, y 24.0-41.5) & Business Center nook
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_king_and_double_guestrooms.jpg: Marriott post-2020 Standard King (1955 wing), Standard Two-Twin (1929/1939 wing), desk/wardrobe & Purdue-shield mirror bathroom
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_marriott_bay_and_one_bedroom_suites.jpg: Marriott & VPiX Tower Oriel Bay Suite, One-Bedroom Suite & Presidential Suite
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_pmu_junction_leaps_boilerup_8eleven.jpg: adjacent south PMU F&B spaces (y < 0.41 m inside FID 644: Leaps Coffee, Boiler Up Bar, 8Eleven Bistro) for boundary verification
+- audit/massing_union_club_hotel_0d22460/second_pass/sources/int_vpix2020_design_details_elevator_plaid.jpg: official Purdue VPiX detail cards (Purdue-plaid elevator cab tile, embossed crest leather, shield mirror)
 
 Verified:
-- `16-wall 2D similarity fit` (`solve_exact_req2_3_4_5_6_7.py`) on `L02` (`img_13.jpg`) vs 53-vertex GIS ring -> `S = 18.18623 px/m`, `theta = +0.4980 deg`, `RMS = 0.216 m` (`max = 0.384 m`)
-- `LiDAR registration check` (`measure_exact_windows_and_dormers.py`, `master_verification.py`) -> `x_lidar = x_gis + 0.43 m` (`+/-0.08 m`), `y_lidar = y_gis - 0.50 m` (`+/-0.10 m`), open-ground median `h = +0.01..+0.11 m`
-- `MARR-EXT-01 ray-trace + FLICKR-52518027190 parallax` (`analyze_req2_4_5_7.py`) -> object behind Tower NE at `u=1215..1285` is `StairTower` east Gothic crown (`x 17.5, y 76.7..82.6, z 20.4..21.5 m`), not a stepped tower section; `NCrossBay` louvred front gable is at `x = 27.94..32.25 m` (centre `29.72 m`), matching `MARR-EXT-01` `u=1605`, `L02`, and `LiDAR` `18.7 m`
-- Visually inspected all committed JPEGs and rejected non-UCH candidates (`flickr_4427930558` = PMU west at Academy Park; `flickr_51070192757` = non-UCH building)
+- `python -c "import os, json; d=json.load(open('audit/massing_union_club_hotel_0d22460/second_pass/reference_index.json')); ps=[r['local_path'] for r in d['references'] if not r['local_path'].startswith(('cache','web'))]+[e for r in d['references'] for e in r.get('extra_paths',[])]; miss=[p for p in ps if not os.path.exists(p)]; ij=[os.path.getsize(p) for p in ps if os.path.basename(p).startswith('int_')]; print('refs', len(d['references']), 'miss', len(miss), 'int_jpgs', len(ij), 'max_bytes', max(ij))"` -> `refs 24 miss 0 int_jpgs 10 max_bytes 520547`
+- `2D cross-correlation & GIS-ring overlay on PUR-BOT-2019 Pages 5-9 (L01-L05)` -> verified `5 x 26 = 130` guestrooms in `1955 NorthBlock` (`~182` total keys across `L01-L05`), confirmed `Leaps Coffee`, `Boiler Up Bar`, `Show Kitchen`, and `8Eleven Bistro` sit south of `y = 0.41 m` inside `PMU` (`FID 644`), and matched `L01` West `"Room"` (`x 5.2-11.5, y 24.0-41.5`) to `ak-indwk-fitness-center-35922` (`3` west window pairs + `2` interior columns)
+- `Builder window-clearance check against modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_part{A,B,C}.py` -> verified every slab and ceiling in `interior_layout.md` §2 clears all exterior window heads/sills (`0` window-slab intersections across all 12 wing shells, including `CantedBay`/`BlockA` `z = 2.55 / 6.85 m` split-level, `CLinkUpper` `5.40 m`, `Main Lobby` `L02` East & West atrium cutouts, and `E_part` `3.65->6.95 m` skylight vault)
 
 Unverified:
-- Direct street-level ground photograph of the **1955 North Block north alley/street face (`y = 119.38 m`)** and ground-level view inside the enclosed **PMU service court along `Middle` Block west (`x = 14.16 m`)**: unobtainable from allowed public sources after searching Purdue e-Archives (`pbuildings`, `php/1336`, `debris` 1956, `msa5`, `puhistphot`), Purdue for Life 360 tour, Wikimedia Commons, Flickr, Esri/IndianaMap (`gisdata.in.gov` Imagery folder empty; `gis.tippecanoe.in.gov` HTTP 523/400), and architect/contractor pages (`dmr.bsu.edu` Cloudflare 403, `loc.gov` timeout, `purdueexponent.org` HTTP 429; Street View disallowed). Both faces are constrained to `+/-0.22 m` by `PUR-BOT-2019` (`L01-L05`), `LIDAR-2018`, and leaf-off `ESRI-Z20` oblique lean.
-- Exact absence of lettering on the porte-cochere north stone beam (`y = 17.71`) and exact ground-floor door/window sill height on `N_proj` east stair wall (`x = 34.94`, marked `N.I.C.` on `L02-L05`): estimated from architectural symmetry/stair function.
+- Basement (`B / L0`) interior floor plan and exact slab depth (`est. z ~ -3.40 m`): Purdue OEP BEP confirms Basement tornado shelter-in-place and `PUR-BOT-2019` `L01` locates the elevator/stair cores, but no Basement sheet was included in `PUR-BOT-2019` (excluded from 3D mesh per `AGENT_BRIEF.md` §1.5 `sp_render` ground-plane constraint).
+- Interior photographs inside unrenovated `N.I.C.` enclosed fire stairs (`StairTower`, `N_proj` north half, `South Stair`), `E_part` west BOH office (`x 21.35-24.6`), `CLinkUpper`, and `Tower` `L04` arched belfry room: footprints and openings are measured on `L01-L05` plans, while interior finishes are explicit estimates (`E`).
+- Direct street-level ground photograph of the **1955 North Block north alley/street face (`y = 119.38 m`)** and lower **PMU service court along `Middle` Block west (`x = 14.16 m`)** (constrained to `+/-0.22 m` by `PUR-BOT-2019` `L01-L05`, `LIDAR-2018`, and leaf-off `ESRI-Z20`).
 
 Skipped (out of scope):
-- Interior rooms/panoramas in `vpix.net/757664` (`Main Lobby`, `Leaps Coffee`, `Boiler Up Bar`, `8Eleven Bistro`, guest suites): building mode is `exterior_only` (`AGENT_BRIEF.md` 1.6)
-- Asset `.blend`, builder scripts, renders, `status.json`, `HANDOFF.md`, `change_log.md` (modeler write set)
+- Asset `.blend`, builder scripts (`modular/buildings/*`), Blender renders, `status.json`, `HANDOFF.md`, `change_log.md` (strictly research-only pass; builder write set untouched).
+- `RESEARCH REQUEST 12` exterior follow-up note from earlier paused session (`solve_req12.py` in cache): preserved intact below so no prior research context is lost; this pass was scoped specifically to interior evidence.
 
 Concerns:
-- `CantedBay` (`x 3.53..4.71, y 0.41..4.29`), `S_body` W F1 blind brick pair (`y 21.88`), `S_body` W 2-storey `8Eleven` glazed screen (`y 12.51..19.00`), `NCrossBay` position (`x 27.94..32.25` vs `r02` `21.6..26.2`), `NorthBlock` W/N 10-to-12 light schedules + cross gables, `Middle` W 2-vs-3 dormer count, and the `+0.50 m..+0.70 m` `y` shift from `r02` to the true GIS frame are all newly proven by `PFL-PATIO-360`, `ESRI-Z20`, `FLICKR-52518027190`, `LiDAR`, and the 16-wall `L02` fit — sent to modeler `f249dab7` for `r03`.
+- Current asset (`r02` / staged `r03`, `status.json` `interior_status.level = "none"`) has hollow exterior shells and opaque glass. When the builder adds interiors, it **must** (1) cut out both the West (`x 5.22-10.1, y 12.2-19.8`) and East (`x 16.3-21.35, y 10.0-19.8`) `L02` atrium voids in `S_body` around the `x 10.1-16.3` Mezzanine Bridge, (2) vault the `E_part` ceiling up to `6.95 m` under the 6-pane skylight (`EPartSkylightGlass`), (3) step the south PMU junction floor to `z = 2.55 m` (`CantedBay`, `SouthEnd`, `BlockA`) via the 14-riser south stair so no `3.65 m` slab cuts `CantedBay`/`BlockA` `F2` windows, and (4) NOT place `8Eleven Bistro`, `Boiler Up Bar`, `Leaps Coffee`, `The Spa`, or `Boilerhouse Prime` inside `FID 663` (they sit in `PMU` `FID 644` south of `y = 0.41 m` or off-campus at Birck Golf Complex).
 
 ---
 
