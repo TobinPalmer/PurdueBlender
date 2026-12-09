@@ -3,7 +3,7 @@
 **Official Current Name:** The Lee-Such Tower of the John Martinson Honors College *(spelled `Lees-Such Tower` in Purdue GIS `FID 544`, code `LEES`, Facility `#1682`; built and historically indexed as **Honors College and Residences North**, `HCRN`)*  
 **Address:** 1101 Third Street, West Lafayette, IN 47906  
 **Manifest ID:** `massing_honors_college_and_residences_north_3de3b7c` · **Exported Collection:** `Asset_massing_honors_college_and_residences_north_3de3b7c` · **Scene:** `Building_massing_honors_college_and_residences_north_3de3b7c`  
-**Queue Rank:** 96 (Rossen) · **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6) · **Target Reference Condition:** Completed post-2016 exterior (`2016–2026`, zero structural modifications verified across `2016`, `2018`, `2023`, and `2025` imagery)
+**Queue Rank:** 96 (Rossen) · **Mode:** `exterior_and_interior` (`AGENT.md` 10/10 exterior + interior target; full interior specification in [interior_layout.md](interior_layout.md)) · **Target Reference Condition:** Completed post-2016 condition (`2016–2026`, zero structural modifications verified across `2016`, `2018`, `2023`, and `2025` imagery)
 
 ---
 
@@ -68,7 +68,7 @@ In West Lafayette's numbered street grid west of Russell Street, street numbers 
 | `E31` | **SW Wing — North Inner Courtyard Wall** | `(-506.09, -88.82)` | `(-522.91, -88.92)` | `16.82` | `+90.3°` (N) |
 | `E32` | **SW Wing — NE Angled Inner Courtyard Wall** | `(-522.91, -88.92)` | `(-533.43, -78.52)` | `14.80` | `+45.3°` (NE) |
 | `E33–E37` | **SW Wing — Stepped WNW Double-Gable End** | `(-533.43, -78.52)` | `(-543.14, -88.34)` | `13.83` span (`8.33` ctr) | `+135.4°` (NW) |
-| `E38–E42` | **SW Wing — SW Angled Outer Wall + 1F Patio** | `(-543.14, -88.34)` | `(-528.55, -102.77)` | `20.52` (`+9.55×4.98` patio) | `-134.7°` (SW) |
+| `E38–E42` | **SW Wing — SW Angled Outer Wall + 1F Faculty Patio** | `(-543.14, -88.34)` | `(-528.55, -102.77)` | `20.52` (`+9.55×4.98` `"Faculty Patio"` on `S01`) | `-134.7°` (SW) |
 | `E43` | **SW Wing — South Outer Wall (Second St Lawn)** | `(-528.55, -102.77)` | `(-506.00, -102.63)` | `22.54` | `-89.7°` (S) |
 | `E44–E45` | **SW Glazed Hyphen — South Face** | `(-506.02, -99.65)` | `(-502.37, -99.63)` | `3.66` | `-89.7°` (S) |
 | `E46` | **East Bar — Outer SW West Wall** | `(-502.37, -99.63)` | `(-502.33, -105.96)` | `6.34` | `-179.7°` (W) |
@@ -91,7 +91,7 @@ In West Lafayette's numbered street grid west of Russell Street, street numbers 
 | **NW Wing & SW Wing (`4` Brick Floors + `5F` Dormer Roof)** | `13.83 m` wide L/angled arms (`X ∈ [-543.4, -506.0]`) | **`+14.36 m`** | **`+21.38 m`** (NW) / **`+21.32 m`** (SW) | **Measured (`1,498` NW & `1,437` SW pts):** Exact **`12:12` (`45.0°`)** hipped/mitered-L slate roofs (`6.92 m` half-span + `7.02 m` rise = `+21.38 m`); stepped WSW/WNW front gables peak at **`+19.80 m`**; `20` wing dormers cap at **`+17.55 m`**. |
 | **NW & SW 4-Story Recessed Glazed Hyphens** | `X ∈ [-506.4, -502.5]`, `Y ≈ -39.7` & `-95.7` | **`+14.36 m`** | **`+18.10 m`** | **Measured (`p50 = +18.11 m` & `+18.09 m`):** Narrower `~7.5 m` N–S span at `12:12` pitch; NW hyphen includes small courtyard-side flat curb at `+18.4 m` (`A01`). |
 | **Base Walls: South Generator Yard, SW Patio & East Areaways** | S Gen `(-511.2..-504.5, -108.5..-102.6)`; SW Patio `E39–E41`; E Areaways `X=-482..-480.6` | `0.00 m` | **`+3.28 m`** (Gen), **`+1.98 m`** (SW Patio), **`+0.45 m`** (Areaways) | **Measured (`LiDAR p25 = +3.29 m` & `+1.98 m`) + `P05, P10, P11, S01`.** |
-| **Aligned Interior Floor Slabs (`Consistent Across Wings`)** | Whole building (`FRP` concrete 1F transfer podium + cold-formed steel residential decks) | — | **`1F: +0.05 m`, `2F: +4.55 m`, `3F: +7.90 m`, `4F: +11.25 m`, `5F: +14.60 m`, `6F: +17.95 m`** | **Calibrated (`±0.10 m`)** from measured `+4.45 m` East bay soffit, `+8.15 m` Honors Hall 2F cornice, `+14.36 m` 4F wing eaves, and `+17.95 m` 5F East Bar eaves (`3.35 m` typical residential floor-to-floor). |
+| **Aligned Interior Floor Slabs (`Consistent Across Wings`)** | Whole building (`FRP` concrete 1F transfer podium + cold-formed steel residential decks; **`2F` cut open across `Honors Hall 1066`**) | — | **`1F: +0.05 m`, `2F: +4.55 m`, `3F: +7.90 m`, `4F: +11.25 m`, `5F: +14.60 m`, `6F: +17.95 m`** | **Calibrated (`±0.08 m`)** from measured `+4.45 m` East bay soffit, `+8.15 m` Honors Hall 2F cornice, `+14.36 m` 4F wing eaves, and `+17.95 m` 5F East Bar eaves (`3.35 m` typical residential floor-to-floor; note window sills sit **`+0.80 m` above** each slab per `P04`, putting the continuous `4F` Wing sill belt at **`+12.05 m`** and `5F` Bar sill belt at **`+15.40 m`**). |
 
 ---
 
@@ -140,7 +140,7 @@ Full camera coordinates, headings, heights, lighting states, and visibility limi
 4. **Honors Hall ("Great Hall") Courtyard Arcade (`P07, P08`):** Projects `1.65 m` West from `X = -502.55 m` to `X = -504.20 m` across `33.12 m`. Six `~1.15 m`-wide brick piers (with rectangular sconces at `Z ≈ +2.8 m`) frame `5` deeply recessed (`~0.28 m`) `3×3` dark-bronze curtain-wall bays (`Z = 0.00..+6.35 m`), crowned by `~1.1 m` of running-bond brick and a `~0.70 m` stepped pale-limestone frieze/cornice cap (`Z_top = +8.15 m`).
 5. **Masonry Trim, Basketweave Panels & Rainwater Goods (`P04, P05, P08`):**
    - **Base Plinth:** Smooth pale Indiana limestone water table (`Z = 0.00..+0.85 m`, proud `+0.05 m` of brick) with a chamfered top wash.
-   - **Horizontal Belt Courses:** `0.18 m`-tall pale limestone sill bands (`+0.03 m` proud) ONLY at `Z = +14.65 m` (`5F` sill on East Bar) and `Z = +11.25 m` (`4F` sill on NW/SW Wings), plus `Z = +17.45 m` across the South Lower Gable base (`P04, P05`).
+   - **Horizontal Belt Courses:** `0.18 m`-tall pale limestone sill bands (`+0.03 m` proud) ONLY at **`Z = +15.40 m`** (`5F` window sill on East Bar, `0.80 m` / `~12` brick courses above the `+14.60 m` `5F` curtain-wall floor spandrel in `P04`) and **`Z = +12.05 m`** (`4F` window sill on NW/SW Wings, `0.80 m` above the `+11.25 m` `4F` slab), plus `Z = +17.45 m` across the South Lower Gable base (`P04, P05`).
    - **5F South Gable Basketweave Spandrels (`P05`):** Two recessed rectangular panels (`~1.6 × 2.05 m`, inset `0.04 m`) of alternating `3×3` vertical/horizontal brick basketweave bond between `W1` and `W2` on `5F` of the South Lower Gable.
    - **Gutters & Downspouts:** Molded dark-bronze box eaves gutters (`~0.24 × 0.22 m`) at `Z = +17.95 m` (East Bar) and `+14.36 m` (Wings) feeding `0.12 × 0.12 m` square dark-bronze vertical downspouts at bay divisions (`2` per outer wing face, pavilion corners, and courtyard corners).
 
@@ -161,7 +161,7 @@ Cross-checked across neutral overcast daylight (`P02` — primary albedo anchor)
 
 ---
 
-## 7. Evidence-Led Construction Brief & Interior Presence Note (`exterior_only`)
+## 7. Evidence-Led Construction Brief & Cross-Link to `interior_layout.md` (`exterior_and_interior`)
 
 ### 7.1 Modeler Execution Summary
 1. **Start Clean Inside `Asset_massing_honors_college_and_residences_north_3de3b7c`:** Create `AssetRoot` at `(0, 0, 0)` identity transform, retain campus-world coordinates (`+0.3°` rotated `FID 544` vertices), keep `min Z >= 0.00 m`, and verify zero linked libraries / external images.
@@ -171,15 +171,12 @@ Cross-checked across neutral overcast daylight (`P02` — primary albedo anchor)
    - **NW & SW 4-Story Glazed Hyphens (`X ∈ [-506.4, -502.5] m`):** `1F` entry doors + `2F–4F` `2`-column curtain walls + `12:12` E–W slate roofs (`ridge +18.10 m`).
    - **NW Wing & SW Wing (`13.83 m` wide `L`/45°-angled arms):** `4` brick stories (`Z = 0..+14.36 m`) + `12:12` hipped/mitered slate roofs (`ridge +21.38 m` / `+21.32 m`) terminating in stepped double-gable ends (`+19.80 m` front / `+21.35 m` rear), plus the `37` total dormers, `+3.28 m` South generator wall, `+1.98 m` SW patio wall, and `2` `+0.45 m` East areaway curbs.
 
-### 7.2 Available Interior Evidence & Required Glazing Support (`AGENT_BRIEF.md` §1.6)
-- **Mode:** `exterior_only` — **do NOT spend modeling budget building full interior rooms/furniture**, and **do NOT create `interior_layout.md`**.
-- **Documented Public Interior Evidence (Recorded for Completeness):**
-  - *Honors Hall ("Great Hall", `1F+2F` West Courtyard):* Photographed in `P07`, `P09`, and cached `cso_10_13_Honors.jpg` / `tour_jmhc12.jpg` (400-seat event hall with arched dark-stained Indiana hardwood timber trusses, coffered white ceiling, circular bronze ring chandeliers, and wood bookcases).
-  - *Ground-Floor Academic & Retail Spaces:* Photographed in cached `cso_06_09` (STEAM Lab), `cso_07_10` / `tour_2025` (Learning Studio), `cso_13_17` / `powers_20_21` (`Cosi` retail bakery-cafe at NW Wing `1F` North), `tour_entrance` (North Entry vestibule), and `purdue_tour_reading_room.jpg`.
-  - *Residential Pod Layouts (`2F–6F`):* Purdue Housing diagrams `hcrn-3017-triple-or-quad.png` and `hcrn-3054--3060-triple-or-quad.png` + lounge/dorm photos `cso_05_06`, `cso_11_15`, `cso_14_18` (`~24`-student pod clusters around central study lounges at the cantilevered East/North glass bays).
-- **Baseline `interior_status` & Required Exterior-Only Glazing Fix:**
-  - Baseline exported collection `Asset_<id>` has **`interior_status: "none"`** (the first-pass schematic diagram lived in an unlinked secondary scene at `(0,0)`).
-  - To avoid exterior rubric deductions through transmissive glazing, add **`placeholder` glazing support inside `Asset_<id>`**: floor slabs at `Z = +0.05, +4.55, +7.90, +11.25, +14.60, +17.95 m` (trimmed cleanly behind curtain walls so no slab cuts across a single-pane opening!), warm medium-brown wood backing/columns `~3–4 m` behind Honors Hall's curtain wall (`P07`), and recessed off-white/warm-cream interior partition/blind backing planes `~0.35–0.80 m` behind residential and storefront windows. Record `"interior_status": {"level": "placeholder", ...}` in `status.json`.
+### 7.2 Complete Interior Architecture & Glazing Integration (`AGENT.md` 10/10 Scope — See [interior_layout.md](interior_layout.md))
+- **Mode Updated (`2026-12-09`):** Both exterior and interior scores are required under `AGENT.md`. Full floor-by-floor layout, room dimensions, vertical cores, calibrated interior shaders, and through-glazing rules are specified in **[interior_layout.md](interior_layout.md)** (backed by staged sources `I01`–`I12` and `T02` in `reference_index.json`).
+- **Key Interior Constraints Summary (`[E, M]`):**
+  - **North (`HCRN`/`LEES`) vs. South (`HCRS`) Attribution Correction:** `JMHC Guided Walking Tour` headings and room prefixes prove `STEAM Lab (HCRS 1076)`, `Reading Room`, `Computer Collaboratory`, `Community Living Room`, and `NISO (HCRS 1053–1054)` belong to **Honors South (`HCRS`)** — exclude from `HCRN`!
+  - **`1F` Program (`Z = +0.05..+3.70 m`, `+7.35 m` in `Honors Hall`):** North Main Vestibule & Hall Office (`+ Elevator 1E01`), NE **`Innovation Forum`** (`I02, I03`, flush Ø `4.2 m` interactive wood ring + `Vision Port` + Ø `1.5 m` LED ceiling drums), NW Wing **`Retail Dining Area` & Torch Hearth** (`I04, I05`), double-height **`Honors Hall ("Great Hall", HCRN 1066)`** (`12.50 × 33.12 m`, `X ∈ [-504.20, -491.70] m`, `6` arched Indiana-hardwood timber bents, `3×5` coffered ceiling, `2` rows of bronze ring chandeliers — **`2F` slab MUST be cut open here!** `I06, I07`), East Pillar Hallway & Faculty Offices (`1065–1093`), South **`Dean's Foyer` & Murdock `Office of the Dean` Suite (`1103–1104`)** (`I08`), SW Wing **`Honors Advising Complex` (`LEES 1134–1146`) + `2 Active Learning Studios`** (`I09, I10`), and SW WNW tip **Faculty-in-Residence Apartment + walled `Faculty Patio` (`E39–E41`)** (`S01`).
+  - **Residential Pod Floors (`2F–6F` East Bar, `2F–5F` NW/SW Wings, `2F–4F` Hyphens):** Built to Purdue Housing's 5 dimensioned `HCRN` room plans (`I01`, `HCRN 3017` Quad, `HCRN 3054–3060` Triple, `2F–5F` Double, `6F` Single & Double w/ `6'-4"` knee walls & `8'-8"` paired dormers), with **Pod Study Lounges** inside all `3` East cantilevered curtain bays (`2F–6F`) and the North Entry curtain bay (`3F–6F`) (`I11`), Indiana honey-oak dorm furniture (`I12`), and zero geometry below `Z = 0.00 m`.
 
 ---
 

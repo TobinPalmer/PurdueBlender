@@ -2,8 +2,8 @@
   "building_id": "massing_honors_college_and_residences_north_3de3b7c",
   "building_name": "Honors College and Residences North (officially renamed Lee-Such Tower in Q2 2025; GIS code LEES, FID 544)",
   "address": "1101 Third Street, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "coordinate_frame_note": "Simple massing retained in campus world coordinates (metres from 40.4274 N, -86.9137 W; +X East, +Y North, +Z Up; KX=84812.6335 m/deg, KY=111040.0 m/deg). Vertical datum Z = 0.00 m = 190.244 m NAVD88 (N Russell St / Second St Outdoor Plaza walk grade; strict min Z >= 0.00 m per sp_render.py SP_Ground constraint).",
   "references": [
     {
@@ -516,6 +516,413 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": null
+    },
+    {
+      "id": "I01",
+      "kind": "official_purdue_room_floorplans_and_cutaways",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I01_purdue_housing_hcrn_room_floorplans_2f_to_6f.jpg",
+        "bytes": 169333,
+        "width_px": 1600,
+        "height_px": 1080,
+        "sha256": "8415599954aa39d5cc1dac88bd35165d3fe14c7de4abef0c3a79217f661ccc99"
+      },
+      "url": "https://www.housing.purdue.edu/my-housing/options/residence-halls/honors-college.html (2015-10-14-double-room-a.jpg, hcrn-3054--3060-triple-or-quad.png, hcrn-3017-triple-or-quad.png, 2015-10-14-single-room.jpg, 2015-10-14-double-room-b.jpg)",
+      "provider": "Purdue University Residences (Official HCR / Lee-Such Tower Room Floor Plans & 3D Axonometric Cutaways)",
+      "author_license": "Official Purdue University Residences room layout diagrams; composite sheet retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2015-2026",
+      "faces_shown": [
+        "interior_plans (2F-6F residential bedrooms and roof dormer alcoves)"
+      ],
+      "features_shown": [
+        "5 official dimensioned HCRN room types: Floors 2-5 Double (11'-8\" x 18'-8\" / 17'-6\" cutaway, 1x W1), HCRN 3054-3060 Triple (19'-10\" x 18'-3\", 2x W1 + interior privacy divider), HCRN 3017 Quad (18'-2\" x 18'-0\", 1x W2), 6th Floor Single (11'-6\" x 11'-8\" / 17'-0\", 4'-0\" single dormer, 6'-4\" knee wall), and 6th Floor Double (19'-0\" x 11'-8\" / 17'-0\", 8'-8\" paired dormer, 6'-4\" knee wall); all closets 2'-10\" x 2'-10\""
+      ],
+      "interior_spaces_shown": [
+        "2F-5F Doubles, HCRN 3054-3060 Triples, HCRN 3017 Quads, and 5F/6F Dormer Attic Singles & Doubles"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I02",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I02_jmhc_tour_ne_lobby_and_innovation_forum_corner.jpg",
+        "bytes": 397830,
+        "width_px": 1200,
+        "height_px": 1600,
+        "sha256": "de1d57ecaee1673cbec8804a754f6310cdd69fd0b75ff59b3730e8252132a820"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Innovation%20Forum%20-%202.JPG",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "north (interior side of E81 4-col Third St storefront)",
+        "east (interior side of N Russell St 1F SF1 storefront)"
+      ],
+      "features_shown": [
+        "1st Floor NE Corner Innovation Forum looking NE across Third Street (Krach Leadership Center visible outside): dark charcoal-slate running-bond porcelain floor tile, curved modular forum bench, 2x2 white ACT ceiling (+3.70 m), 2 large circular glowing opal LED drum fixtures (dia ~1.5 m), white spotlight tracks, and black pedestal medallion case"
+      ],
+      "interior_spaces_shown": [
+        "1F NE Corner Lobby & Innovation Forum"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -488.2,
+          -36.5
+        ],
+        "position_basis": "Inside 1F NE Innovation Forum looking NE through E81 & E80 corner storefronts toward Third & Russell intersection",
+        "heading_deg": 35.0,
+        "camera_height_m": 1.65,
+        "perspective": "upright eye-level interior corner view"
+      }
+    },
+    {
+      "id": "I03",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I03_jmhc_tour_innovation_forum_interactive_ring_and_vision_port.jpg",
+        "bytes": 299024,
+        "width_px": 1200,
+        "height_px": 1600,
+        "sha256": "18421f1c07a7bcdd46ef02b300d69e1483108f24f9889c01ab1e6474a93d4940"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Innovation%20Forum.JPG",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "east (interior frosted graphic bay of North Pavilion 1F storefront)"
+      ],
+      "features_shown": [
+        "Signature circular interactive/programmable wood forum floor disc (~4.2 m dia) inset flush in dark slate tile, ringed by curved modular cushioned benches, 5-monitor Vision Port mural display, silver INNOVATION FORUM wall letters, circular opal LED drum fixture, and gallery track lights"
+      ],
+      "interior_spaces_shown": [
+        "1F NE Innovation Forum"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -488.5,
+          -31.5
+        ],
+        "position_basis": "Inside 1F NE Innovation Forum looking SE toward Vision Port and East SF1 bay",
+        "heading_deg": 135.0,
+        "camera_height_m": 1.65,
+        "perspective": "upright eye-level interior view"
+      }
+    },
+    {
+      "id": "I04",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I04_cso_nw_wing_1f_retail_dining_counter_and_torch_hearth.jpg",
+        "bytes": 373739,
+        "width_px": 1600,
+        "height_px": 1083,
+        "sha256": "3592c3abcca6b04ed48210dc013e76645e7c9a847b0f4949e6a3bb134d97cf12"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/17_Honors.jpg",
+      "provider": "CSO Architects Project Portfolio (Honors College Retail Dining / Cosi)",
+      "author_license": "Published design architect portfolio photograph; retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2016-2017",
+      "faces_shown": [
+        "nw_wing_north (interior of E15 Third St storefronts)",
+        "nw_wing_courtyard (interior of E23 courtyard windows)"
+      ],
+      "features_shown": [
+        "1st Floor NW Wing East half Retail Dining counter & cylindrical blackened-steel Hearth Oven (\"Honors College Torch\"), curved dark-cherry wood counter with glass sneeze guards & oak barstools, curved dropped drywall soffit (+3.05 m) over cream porcelain apron tile transitioning to dark walnut wood-plank dining floor"
+      ],
+      "interior_spaces_shown": [
+        "1F NW Wing Retail Dining Counter & Torch Hearth"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -509.5,
+          -42.5
+        ],
+        "position_basis": "SE side of NW Wing 1F Retail Dining space looking WNW past curved service counter and hearth toward seating hall",
+        "heading_deg": 295.0,
+        "camera_height_m": 1.6,
+        "perspective": "medium eye-level interior oblique"
+      }
+    },
+    {
+      "id": "I05",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I05_jmhc_tour_nw_wing_1f_retail_dining_seating_hall.jpg",
+        "bytes": 397284,
+        "width_px": 1200,
+        "height_px": 1600,
+        "sha256": "9bfd3357537c46d7727c2d944251369ecbd413e510a2f2c8bfa630e4212bf9d9"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Dining%20Area.JPG",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "nw_wing_courtyard (interior of E23 & E22 windows with Windsor Halls outside left)"
+      ],
+      "features_shown": [
+        "1st Floor NW Wing West/angled half Retail Dining & 24/7 Study Seating Hall: dark walnut wood-plank flooring, deep teal-blue rear accent wall, olive-tan frieze/column trim, black window bar tables + stools, dark wood dining tables with blonde-oak chairs, and 2x2 white ACT ceiling with dia ~1.5 m circular opal LED drum fixtures"
+      ],
+      "interior_spaces_shown": [
+        "1F NW Wing Retail Dining & Study Seating Hall"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -519.0,
+          -40.5
+        ],
+        "position_basis": "Center of NW Wing 1F looking SW down the 45-degree angled seating wing (Windsor Halls visible through E22/E23 courtyard glass on left)",
+        "heading_deg": 225.0,
+        "camera_height_m": 1.65,
+        "perspective": "upright eye-level interior axial view"
+      }
+    },
+    {
+      "id": "I06",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I06_cso_honors_hall_1066_looking_north.jpg",
+        "bytes": 467195,
+        "width_px": 1600,
+        "height_px": 900,
+        "sha256": "dca265d3d3f115743768333af7e8fecada6f3c678796382ad5e019c3a918fa7e"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/13_Honors.jpg",
+      "provider": "CSO Architects Project Portfolio (Honors Hall / Great Hall)",
+      "author_license": "Published design architect portfolio photograph; retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2016-2017",
+      "faces_shown": [
+        "west_courtyard (interior of 5 double-height 3x3 curtain bays E25-E27 on left)"
+      ],
+      "features_shown": [
+        "Double-height (1F+2F, Z=+0.05..+7.35 m, 12.50 x 33.12 m) Honors Hall (HCRN 1066) looking due North: 6 curved dark-stained Indiana hardwood timber arch bents spanning E-W across a 3x5 white acoustic coffered ceiling (proving 2F is OPEN TO BELOW across western 12.5 m of Center Pavilion!), 2 rows of circular two-tier bronze/opal chandeliers, wood-wrapped brick piers with opal sconces, East hardwood bookcase & corridor-door wall, North wood-paneled double-door wall, warm travertine-look porcelain tile floor, and Indiana-hardwood refectory tables"
+      ],
+      "interior_spaces_shown": [
+        "1F+2F Double-Height Honors Hall (\"Great Hall\", HCRN 1066) - North View"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -497.8,
+          -81.0
+        ],
+        "position_basis": "South end of Honors Hall (HCRN 1066) looking due North toward North Lobby double doors",
+        "heading_deg": 0.3,
+        "camera_height_m": 1.7,
+        "perspective": "wide axial interior view looking North"
+      }
+    },
+    {
+      "id": "I07",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I07_jmhc_tour_honors_hall_1066_looking_south_stage.jpg",
+        "bytes": 384247,
+        "width_px": 1600,
+        "height_px": 1027,
+        "sha256": "a0066d9df61e154d3f5d55540fd34ad619db86103f69a50ffff7fdb59ee94bf9"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/JMHC-12.jpg",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2022-2025",
+      "faces_shown": [
+        "west_courtyard (interior of E25-E27 curtain bays and courtyard doors on right)"
+      ],
+      "features_shown": [
+        "Opposite axial view of Honors Hall (HCRN 1066) looking due South toward Y=-84.03 m: resolves the South recessed wood-paneled stage & projection alcove (housing 3 concealed projector screens), East full-height hardwood bookcases & double doors (left), West double-height curtain wall (right), and 3x5 coffered ceiling"
+      ],
+      "interior_spaces_shown": [
+        "1F+2F Double-Height Honors Hall (\"Great Hall\", HCRN 1066) - South Stage View"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -498.0,
+          -54.0
+        ],
+        "position_basis": "North end of Honors Hall (HCRN 1066) looking due South toward stage wall",
+        "heading_deg": 180.3,
+        "camera_height_m": 1.65,
+        "perspective": "symmetrical axial interior view looking South"
+      }
+    },
+    {
+      "id": "I08",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I08_jmhc_tour_deans_foyer_suite_1103_south_bar.jpg",
+        "bytes": 291558,
+        "width_px": 1200,
+        "height_px": 1600,
+        "sha256": "b832fec9a8c408b70496e2cec74bc3094b8d844f52c2c72de4ec2496c5bd6897"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Office%20of%20the%20Dean.JPG",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "south (glimpse of South Plaza entrance vestibule glass at right edge)"
+      ],
+      "features_shown": [
+        "1st Floor South East-Bar Dean's Foyer & Tom and Marty Murdock Office of the Dean Suite: warm ochre-gold accent wall, dark walnut solid-core door + clear glass sidelite in dark-bronze aluminum frame, frosted backlit OFFICE OF THE DEAN transom sign, visible inner office plaque 1103 (HCRN/LEES 1103), upholstered foyer armchair, and 2x2 white ACT ceiling with recessed can downlights"
+      ],
+      "interior_spaces_shown": [
+        "1F South Dean's Foyer & Murdock Office of the Dean Suite (HCRN / LEES 1103-1104)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -493.5,
+          -104.5
+        ],
+        "position_basis": "Inside 1F South Dean's Foyer near South Plaza entrance vestibule looking SE at Suite 1103 entry",
+        "heading_deg": 120.0,
+        "camera_height_m": 1.65,
+        "perspective": "upright close interior view"
+      }
+    },
+    {
+      "id": "I09",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I09_jmhc_tour_sw_wing_1f_advising_complex_corridor.jpg",
+        "bytes": 291554,
+        "width_px": 1200,
+        "height_px": 1600,
+        "sha256": "f749c365947074fda496e344804b3861b8b9b754b4cbe765d90b2b73eb0f19ae"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Advising%20Complex.JPG",
+      "provider": "Purdue University John Martinson Honors College (Official Guided Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "sw_wing_interior_corridor (leading to WNW gable exit door E35)"
+      ],
+      "features_shown": [
+        "1st Floor SW Wing central corridor & Honors Advising Complex check-in (LEES 1134-1146): light cream 0.30x0.60 m porcelain corridor tile with transverse dark-espresso accent bands, off-white gypsum walls, dark walnut office/studio doors with sidelites and upper transoms in dark-bronze frames, 2x2 white ACT ceiling with transverse linear LED strips, and red EXIT sign at WNW wing-tip stair/exit"
+      ],
+      "interior_spaces_shown": [
+        "1F SW Wing Honors Advising Complex Corridor (LEES 1134-1146)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -512.0,
+          -95.5
+        ],
+        "position_basis": "East bend of 1F SW Wing corridor looking WNW down advising/learning-studio hallway",
+        "heading_deg": 290.0,
+        "camera_height_m": 1.65,
+        "perspective": "upright interior corridor perspective"
+      }
+    },
+    {
+      "id": "I10",
+      "kind": "official_purdue_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I10_jmhc_2025_sw_wing_1f_active_learning_studio.jpg",
+        "bytes": 339736,
+        "width_px": 1600,
+        "height_px": 1067,
+        "sha256": "7ea40170b87cd456c71d3ca2c09700c4ec28e78c75b5e5be98e992f2376d5f57"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/DPD-JMHC-MediaDay2025-126.jpg",
+      "provider": "Purdue University John Martinson Honors College (2025 Media Day / Walking Tour)",
+      "author_license": "Official Purdue University Honors College photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2025",
+      "faces_shown": [
+        "sw_wing_interior_classroom (corridor glass door at top-left)"
+      ],
+      "features_shown": [
+        "1st Floor SW Wing Active Learning Studio (one of two HONR seminar classrooms in HCRN, paired with cso_07_10_Honors.jpg & powers_06_15-14.jpg): warm mustard-ochre & olive-chartreuse accent walls, dual wall-mounted display monitors, instructor podium, dark-bronze framed corridor glass door, speckled beige resilient tile floor, 2x2 white ACT ceiling with linear LED troffers, and movable collaborative tables/chairs"
+      ],
+      "interior_spaces_shown": [
+        "1F SW Wing Active Learning Studio"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -520.0,
+          -98.5
+        ],
+        "position_basis": "Window side of 1F SW Wing Learning Studio looking toward interior corridor wall and dual monitors",
+        "heading_deg": 25.0,
+        "camera_height_m": 1.8,
+        "perspective": "medium interior classroom view"
+      }
+    },
+    {
+      "id": "I11",
+      "kind": "architect_portfolio_interior_composite",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I11_cso_upper_curtain_bay_pod_study_lounges_north_and_east.jpg",
+        "bytes": 251130,
+        "width_px": 1600,
+        "height_px": 580,
+        "sha256": "653df5bc0d69cf063474baded9ae7e37ec6710345d4098cebab66f2e26a0128e"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/06_Honors.jpg & https://www.csoinc.net/wp-content/uploads/2026/02/18_Honors.jpg",
+      "provider": "CSO Architects Project Portfolio (2F-6F Curtain-Wall Pod Study Lounges)",
+      "author_license": "Published design architect portfolio photographs; 2-panel composite retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2016-2017",
+      "faces_shown": [
+        "north (Panel A: interior of HCRN North Entry Curtain Bay E00-E10 on 5F looking due North toward Purdue Bell Tower & Cary Quad)",
+        "east (Panel B: identical 3-column + side-return cantilevered East Curtain-Wall Pod Lounge standard looking North at HCRN South Double-Gable)"
+      ],
+      "features_shown": [
+        "Exact interior architecture behind all 4 signature multi-story curtain-wall bays (3 cantilevered East bays 2F-6F + 1 North Entry bay 3F-6F): 3 front glass columns + 1 side return column, 2x2 white ACT ceiling with 2x2 LED troffers, patterned blue/grey or rust/beige carpet tile, House-colored modular sofas/ottomans (slate-blue & terracotta-red), high window bar tables + stools, TV stand, and adjacent corridor drinking-fountain/sink alcove"
+      ],
+      "interior_spaces_shown": [
+        "2F-6F Curtain-Wall Pod Study & TV Lounges (North Entry Bay & East Cantilevered Bays)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -492.5,
+          -30.5
+        ],
+        "position_basis": "Panel A inside HCRN 5F North Entry Curtain Bay (-492.5, -30.5 m) looking due North (0 deg); Panel B inside twin cantilevered East Curtain Bay looking North",
+        "heading_deg": 0.3,
+        "camera_height_m": 1.5,
+        "perspective": "two-panel eye-level interior curtain-bay comparison"
+      }
+    },
+    {
+      "id": "I12",
+      "kind": "architect_and_contractor_interior_framing_composite",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/I12_cso_typical_residential_dorm_room_and_south_hyphen_framing.jpg",
+        "bytes": 209901,
+        "width_px": 1600,
+        "height_px": 580,
+        "sha256": "8d28555aba2304c4fe1dd176bba807ed9a6e9935a3ad97cb5c7235537216a22b"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/15_Honors.jpg & https://powersandsons.com/wp-content/uploads/sites/14/2020/06/7-31.jpg",
+      "provider": "CSO Architects & Powers & Sons Construction Co. Portfolios",
+      "author_license": "Published architect/contractor portfolio photographs; 2-panel composite retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2015-2016",
+      "faces_shown": [
+        "residential_bedroom (Panel A: W1 punched window)",
+        "east_and_south_structural_frame (Panel B: 1F podium + 2F-6F decks)"
+      ],
+      "features_shown": [
+        "Panel A: Typical 2F-5F student bedroom interior with W1 dark-bronze window (upper hopper/transom + lower pane), warm tan accent window wall, off-white side walls, speckled terrazzo-look resilient tile floor, natural Indiana honey-oak lofted beds, 3-drawer dressers & desk hutches, and dark-grey fabric closet curtain",
+        "Panel B: Structural construction view proving 1F cast-in-place concrete transfer podium, 2F-5F cold-formed metal-stud bearing walls, and all 5 cantilevered steel floor slabs (2F, 3F, 4F, 5F, 6F) inside the East Curtain-Wall Lounge Bays"
+      ],
+      "interior_spaces_shown": [
+        "2F-5F Typical Student Dormitory Bedroom & Structural Slab Stack"
+      ],
+      "viewpoint": null
     }
   ],
   "additional_gis_and_archival_sources": [
@@ -558,6 +965,14 @@
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_honors_college_and_residences_north_3de3b7c/refs/raw_photos/commons_Rainbow_Over_Third_Street.jpg",
       "retrieval_date": "2026-12-08",
       "notes": "September 2019 4160x3120 CC-licensed photograph looking East down Third Street from Duhme/Krach crosswalk; right edge captures close profile of North Entry Bay's West side return, limestone pilaster, and NW Wing dormer."
+    },
+    {
+      "id": "T02",
+      "provider": "Purdue Office of Emergency Preparedness BEP (HCR Rev. 3/2026) & John Martinson Honors College Guided Walking Tour / Faculty & Advising Directories",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/hcr/ & https://www.honors.purdue.edu/admissions/walking-tour.php & https://www.honors.purdue.edu/academics/advising.php & https://www.honors.purdue.edu/about/faculty.php",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_honors_college_and_residences_north_3de3b7c/refs/jmhc_extracted_rooms.json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Establishes 6 above-grade stories + 1 basement connected to HCRS by underground tunnel; North Main Office (sump alarm + AED 1E01 outside elevator 1E01); 38 1st-floor offices per building; sequential HCRN/LEES 1F room inventory (HCRN 1066 Honors Hall, 1065/1073/1075/1083/1091/1093 East Bar offices, 1103-1104 Murdock Dean Suite, LEES 1134/1136/1140/1142/1146 SW Advising Complex + 2 Learning Studios); and proves STEAM Lab (HCRS 1076), Reading Room, Computer Collaboratory, and NISO (HCRS 1053-1054) reside in Honors South (HCRS)."
     }
   ]
 }
