@@ -214,6 +214,50 @@
       "focal_mm_35mm_equiv": null,
       "faces_covered": ["roof_all", "south_courtyard_sunlit_sills", "west_south_terrace", "east_south_end_bands", "site_neighbor_boundaries"],
       "limitations": "Uncompressed native 3-inch ImageServer export; resolves standing-seam ribs, all 5 rooftop penetrations, sunlit south lug sills, and clear spatial separation from FORS, EEL, FPRD, and PFEN."
+    },
+    {
+      "view_id": "V17_SANBORN_1951_INTERIOR_PLAN",
+      "source_id": "S16",
+      "type": "architectural_plan",
+      "capture_date": "1951",
+      "approx_local_xyz_m": [0.0, 0.0, 50.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["interior_all_wings_corridors", "elevator_shaft_E", "exterior_wall_thickness_16in", "east_wing_division_wall"],
+      "limitations": "Scale 100 ft = 1 in (~9.5 px/m; West affine RMSE = 0.069 m, East affine RMSE = 0.261 m); maps load-bearing exterior/corridor walls, central cross-axis portal, elevator shaft [E], and wing corridors, not modern light-gauge drywalled office subdivisions."
+    },
+    {
+      "view_id": "V18_INT_ARCHIVAL_LIBRARY_PULIB33",
+      "source_id": "S18",
+      "type": "interior_photo",
+      "capture_date": "c. 1909-1930",
+      "approx_local_xyz_m": null,
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["interior_1908_structural_bay", "reinforced_concrete_beam_ceiling", "f1_window_reveal_and_radiator", "mezzanine_wood_gallery"],
+      "limitations": "Historical Experiment Station Library fit-out prior to 1969 administrative remodeling and 1970 dropped acoustic ceilings; directly verifies the permanent reinforced-concrete beam-and-slab floor structure and 5.03 m story proportions."
+    },
+    {
+      "view_id": "V19_INT_2F_NORTH_ARCH_PB128",
+      "source_id": "S19",
+      "type": "interior_photo",
+      "capture_date": "c. 1950s",
+      "approx_local_xyz_m": [-1.98, 12.5, 9.1],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["interior_2f_north_central_room_N6", "north_2f_3x4_arched_window_reveal"],
+      "limitations": "Exposed for bright snowy exterior across State Street, silhouetting interior casing; confirms F02 = +7.53 m floor level sits directly beneath the Z = 7.65 m window sill with no mezzanine obstruction."
+    },
+    {
+      "view_id": "V20_GLAZING_THROUGH_VIEWS",
+      "source_id": "S21 (S03, S04, S06, S07, S08, S09, S14)",
+      "type": "glazing_inspection",
+      "capture_date": "2013-2026",
+      "approx_local_xyz_m": [10.0, 40.0, 1.6],
+      "compass_bearing_deg": 200.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["north_vestibule_and_foyer_sightline", "north_2f_arch_ceiling_pendant", "east_agad3_vestibule_and_e2_stairwell", "f1_f2_office_troffers_and_blinds"],
+      "limitations": "Daylight sky reflections partially veil unlit upper rooms, but shadow-lifted close-ups cleanly resolve portal sightlines, ceiling troffers, 2F N6 globe pendant, unblinded stair landings, and ~55% cream roller-blind distribution."
     }
   ]
 }

@@ -4,7 +4,7 @@
   "former_names": ["Agricultural Experiment Station Building (1908-1969)"],
   "address": "615 Mitch Daniels Blvd (formerly 615 W. State Street), West Lafayette, IN 47907-2053",
   "compiled": "2026-12-09",
-  "compiled_by": "Rossen second-pass research agent (exterior-only mode, brief 1.6; extended 2026-12-09 post-review_r01)",
+  "compiled_by": "Rossen second-pass research agent (exterior extended 2026-12-09 post-review_r01; interior evidence S16-S21 added 2026-12-09)",
   "local_frame": "metres, +X east, +Y north, placement_origin_xy_m = (-57.69633181530767, -443.67338239975965), WGS84 centroid (40.423404, -86.914380). North front faces Mitch Daniels Blvd (formerly W. State St); East face fronts Marsteller Street; South U-courtyard faces parking lot and Forestry Building; West face fronts lawn toward Pfendler and Whistler Halls.",
   "sources": [
     {
@@ -266,6 +266,110 @@
       "viewpoint": "Near-nadir orthophoto covering WGS84 [-86.9152, 40.4228] to [-86.9135, 40.4240].",
       "local_path": "audit/agricultural_administration_building/second_pass/sources/aerial_indianamap_2023_ortho_context.jpg",
       "sha256": "df0b594e7bc0e3f8ce9f527dc0dd77de37982e4b6ea467ba6a9718509eeea561"
+    },
+    {
+      "id": "S16",
+      "title": "1951 Library of Congress Sanborn Fire Insurance Map of West Lafayette, IN (Sheet 65, A.E.S. 200) & GIS-Registered Interior Structural Plan",
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0065/5320,500,1220,940/full/0/default.jpg",
+      "citation_url": "https://www.loc.gov/item/sanborn02386_006/",
+      "provider": "Library of Congress Geography and Map Division (Sanborn Map Company, 1951 revision)",
+      "author_license": "Public domain (U.S. Library of Congress)",
+      "retrieved": "2026-12-09",
+      "capture_date": "1951",
+      "faces": ["interior structural walls (all floors)", "Main E-W double-loaded corridor", "West Wing N-S corridor", "East Wing N-S corridor & 1928-29 division wall", "Passenger Elevator shaft [E]", "16-inch exterior masonry wall thickness"],
+      "features": "Calibrated to GIS FID 267 (West affine RMSE = 0.069 m, East affine RMSE = 0.261 m). Documents: '2 1/2 B', '38 ft' wall height, '16 / 16' (16 in. = 0.41 m) outer masonry walls, 'CONC. & TILE FL'S. WOOD RF.' (reinforced concrete & structural clay-tile slabs, wood-framed hipped roof), 'V.P. & 1 1/2 in. HOSE EA. FL.' at (-16.33, +5.62 m); 6 in. (0.15 m) double-loaded Main E-W Corridor (Y = +4.20..+7.45 m W to +3.73..+6.81 m E, ~3.15 m wide) with a ~3.30 m wide central N-S cross-axis portal gap (-5.70..-2.40 m); West Wing N-S Corridor (X = -26.95..-23.80 m, 3.15 m wide, aligned with S terrace door X=-25.64 m); enclosed masonry Passenger Elevator shaft '[E]' (X = +14.17..+17.70 m, Y = -8.49..-4.00 m, north cab door at X=+15.98, Y=-4.00 m); East Wing N-S Corridor (X = +17.61..+21.25 m, 'WALLS BSM ONLY'); and East Wing transverse division wall (Y = -14.17..-14.40 m, separating northern East Wing from 'CARP'R B'ST' 1928-29 south section).",
+      "viewpoint": "Scaled architectural/fire-insurance plan (100 ft = 1 inch, ~9.5 px/m native) + GIS-registered local-metre plan (1600x1150).",
+      "local_path": [
+        "audit/agricultural_administration_building/second_pass/sources/int_sanborn_1951_sheet0065_agad_crop.jpg",
+        "audit/agricultural_administration_building/second_pass/sources/int_sanborn_1951_gis_registered_plan.jpg"
+      ],
+      "sha256": "350b4fc8d1744061547c8866c32245ee5f429d02042073f20bc14b0cc29d8d3a"
+    },
+    {
+      "id": "S17",
+      "title": "Purdue University Office of Emergency Preparedness — Public AGAD Building Emergency Plan (BEP, rev. 2026-11-18)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/agad/",
+      "provider": "Purdue University Office of Emergency Preparedness (OEP)",
+      "author_license": "Purdue University; public safety documentation",
+      "retrieved": "2026-12-07 and parsed in full 2026-12-09",
+      "capture_date": "2026-11-18 (revision date)",
+      "faces": ["all 4 interior levels (Basement, 1st Floor, 2nd Floor, Storage Attic)", "3 staircases (east, middle, west)", "elevator", "Restroom 213", "Basement shelter hallway & AED"],
+      "features": "Authoritative current interior program & life-safety text: confirms exactly 4 floors ('AGAD has four floors, the top being the attic which is unoccupied and used solely for storage. The basement, first and second floors are offices or conference rooms. There are no classrooms in AGAD.'); 3 staircases (pull-type fire alarms on Basement & 1st floor 'by east stairs, by west stairs, and to the west of middle stairs'; 2nd floor 'by east stairs, by ladies restroom (room 213), and by west stairs'; Attic 'by room 304, near Exit light' + emergency stairs near Rooms 308 and 304); 1 elevator with alarm; AED in Basement just west of Room 14; Basement hallway tornado shelter; and room-level departmental roster (AgIT AGAD 4A, IPIA AGAD 102B, ARGE AGAD 107/109/110, Dean's Office AGAD 114, OAP AGAD 121, AgComm AGAD 206, Cooperative Extension AGAD 214).",
+      "viewpoint": "Official building safety & floor inventory text.",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/interior_hunt/bep_full_text.txt"
+    },
+    {
+      "id": "S18",
+      "title": "Purdue e-Archives pulibraries:33 — Agricultural Experiment Station Library Interior Photograph (c. 1909-1930)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/33",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/2/pulibraries:33/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author_license": "Purdue University Archives; educational/historical reference snapshot",
+      "retrieved": "2026-12-09 (raw 3988x2891; staged 1600x1160)",
+      "capture_date": "c. 1909-1930",
+      "faces": ["original 1908 interior structure, concrete ceiling beams, F1 window reveal & radiator, mezzanine wood stack gallery, floor & lighting"],
+      "features": "High-resolution interior photograph inside a 5.03 m (16.5 ft) monumental story of the 1908 Agricultural Experiment Station Building: directly documents the exposed reinforced-concrete beam-and-slab ceiling (transverse concrete beams aligned with masonry window piers), deep plastered exterior masonry piers, 3.32 m tall rectangular main-floor window (sill ~0.86 m above floor with cast-iron steam radiator beneath), hardwood strip flooring, 2-tier paneled-newel oak/hardwood mezzanine book-stack gallery with beaded board soffit, and suspended 2-arm metal pendant electric light fixtures.",
+      "viewpoint": "Interior eye-level oblique inside the Experiment Station Library looking along the window wall and mezzanine stair.",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/int_earchives_pulibraries_33_library.jpg",
+      "sha256": "63466df5a511b800816f1745c6a34a21c3b7338fd595711d202ef36e4fb345c4"
+    },
+    {
+      "id": "S19",
+      "title": "Purdue e-Archives pbuildings:128 — Interior View Looking North Out Monumental 2nd-Floor Central Arched Window (Bay N6)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/128",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/2/pbuildings:128/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author_license": "Purdue University Archives; educational/historical reference snapshot",
+      "retrieved": "2026-12-09 (594x510)",
+      "capture_date": "c. 1950s (winter view across State Street toward Memorial Mall)",
+      "faces": ["2nd-floor North Central Pavilion room/foyer (Edge E05, Bay N6)", "interior window reveal and sash of 4.60 x 4.30 m arched window"],
+      "features": "Proves directly from inside that the monumental 2nd-floor central arched window (Z = 7.65..11.95 m) serves a full-height 2nd-floor room/landing standing on the F02 = +7.53 m slab (~0.12 m sill curb above floor, eye height ~9.1 m), with deep dark-finished interior casing/reveal and NO intermediate mezzanine slab cutting across the arched opening.",
+      "viewpoint": "Interior eye level (~Z = 9.1 m, X = -1.98 m, Y = +12.5 m) looking due North (bearing 0 deg) through Bay N6.",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/int_earchives_pbuildings_128_2f_arch_window.jpg",
+      "sha256": "aa841886b3859e88ce96a4cc0565c93a3269c07f33bc459d294a0f32e7927e6f"
+    },
+    {
+      "id": "S20",
+      "title": "Purdue e-Archives Interior Lab/Admin Photos (psd:1393, psd:1476), Catalogues (ua175), BOT Renovations & College of Agriculture Directories",
+      "url": [
+        "https://earchives.lib.purdue.edu/digital/collection/psd/id/1393",
+        "https://earchives.lib.purdue.edu/digital/collection/psd/id/1476",
+        "https://earchives.lib.purdue.edu/digital/collection/ua175/id/31311",
+        "https://earchives.lib.purdue.edu/digital/collection/ua175/id/5713",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/46235",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/8063",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/2389",
+        "https://ag.purdue.edu/department/oap/index.html"
+      ],
+      "provider": "Purdue University Archives & Purdue College of Agriculture",
+      "author_license": "Purdue University; educational/historical reference snapshots & public directories",
+      "retrieved": "2026-12-09",
+      "capture_date": "1908-2026",
+      "faces": ["historic lab & executive office interiors", "building gross area (65,483 GSF)", "HVAC/sprinkler/attic renovations", "Floors B, 1, 2 room-use directory"],
+      "features": "Establishes 65,483 gross sq ft total area (bot:46235); 1908 fireproof reinforced-concrete floors & iron-and-slate stairs + 'high-light basement' (ua175:31311, 5713); Oct. 1930 attic remodeling & 3rd-floor finishing (bot:29142); 1969-70 central air-conditioning installation (bot:8063, explaining dropped acoustic ceilings); 1977 automatic sprinkler retrofit (bot:2389); permanent hallway bronze plaques for the Hovde Award (AESpar:26, 191, 437) and Distinguished Agriculture Alumni portraits; and current room assignments (Basement: 4A AgIT, 11 Employment Ctr, 14 Corridor/AED, 26 IPIA; Floor 1: 102B/104 IPIA & 4-H, 105/107/109/110 ARGE, 114/126 Dean's Office, 120 OMP, 121 Hageman Center for Student Achievement / OAP; Floor 2: 206 AgComm, 213 Restroom, 214 Extension/ASEC, 227 FNR).",
+      "viewpoint": "Interior archival photographs (1260x545 composite) + institutional records.",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/int_earchives_psd_1393_1476_labs_admin.jpg",
+      "sha256": "6820bf07efef42ad2b54dfcb3160322911033991e1257ac0bf76e05677b1df2f"
+    },
+    {
+      "id": "S21",
+      "title": "Exterior-Through-Glazing Interior Visibility Evidence Sheet (Derived from Purdue Official Photos S03, S04, S06, S07, S14)",
+      "url": [
+        "https://ag.purdue.edu/about/_media/agriculturaladministrationbuilding.jpg",
+        "https://ag.purdue.edu/department/oap/_media/agad-building_sunny.jpg",
+        "https://www.purdue.edu/uns/images/2017/turpin-sculpture.jpg",
+        "https://stories.purdue.edu/app/uploads/2023/03/AGAD-NEW-side-by-side-660x825-1.jpg",
+        "https://localist-images.azureedge.net/photos/40051716686218/huge/e27e0a24b83ad32fe7184944731eac43d227bc2b.jpg"
+      ],
+      "provider": "Purdue University (derived shadow-lifted glazing inspection sheet)",
+      "author_license": "Purdue University; research reference composite (1600x1060)",
+      "retrieved": "2026-12-09",
+      "capture_date": "2017-2026",
+      "faces": ["North Portal vestibule & see-through N-S central foyer", "North 2F 3x4 monumental arched window ceiling & pendant", "East AGAD3 accessible vestibule & Bay E2 2x7 stairwell", "F1/F2/Basement office windows, ceilings, troffers & roller blinds"],
+      "features": "Direct daylight glazing proof: (1) S04 & S14 show unobstructed sightline straight through the North Portal double doors, inner vestibule doors, and central N-S foyer out to the green South Courtyard; (2) S03 (and cached S09) show Bay N6 2nd-floor 3x4 arched window is 100% unblinded, revealing a warm cream ceiling (~Z=11.3 m) and suspended white circular globe/saucer pendant light; (3) S07 shows AGAD3 ground vestibule has warm cream walls, ~3500K ceiling lighting, and dark-bronze inner doors (with removable Purdue Ag display banners in upper transoms), while Bay E2 2x7 stair window above is 100% unblinded and reveals pale stairwell walls + intermediate landing behind the Z=8.85-9.02 m heavy transom; (4) S04, S06, S14 show F1/F2 offices have suspended 2x4 acoustic tile ceilings with recessed linear LED/fluorescent troffers, warm off-white walls, and cream roller blinds across ~55% of sashes (stopping at 0.32H, 0.62H, or full height).",
+      "viewpoint": "Multi-angle close-up glazing crops (North & East facades).",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/int_glazing_portals_and_windows_evidence.jpg",
+      "sha256": "ef386772984aa1ace5e4e2aa7a41b4e11f215f7775f44fbdf7e592dd43f59907"
     }
   ]
 }
