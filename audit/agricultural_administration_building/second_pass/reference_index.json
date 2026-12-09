@@ -3,8 +3,8 @@
   "building_name": "Agricultural Administration Building (AGAD)",
   "former_names": ["Agricultural Experiment Station Building (1908-1969)"],
   "address": "615 Mitch Daniels Blvd (formerly 615 W. State Street), West Lafayette, IN 47907-2053",
-  "compiled": "2026-12-07",
-  "compiled_by": "Rossen second-pass research lead (Split research mode, brief 1.7; exterior-only, brief 1.6)",
+  "compiled": "2026-12-09",
+  "compiled_by": "Rossen second-pass research agent (exterior-only mode, brief 1.6; extended 2026-12-09 post-review_r01)",
   "local_frame": "metres, +X east, +Y north, placement_origin_xy_m = (-57.69633181530767, -443.67338239975965), WGS84 centroid (40.423404, -86.914380). North front faces Mitch Daniels Blvd (formerly W. State St); East face fronts Marsteller Street; South U-courtyard faces parking lot and Forestry Building; West face fronts lawn toward Pfendler and Whistler Halls.",
   "sources": [
     {
@@ -38,7 +38,7 @@
       "retrieved": "2026-12-07",
       "capture_date": "2018-04-20",
       "faces": ["roof (all 12 facets)", "North pediment", "West wing south 1-story terrace", "South courtyard porch", "surrounding ground and East sunken walk"],
-      "features": "92,264 cropped returns (9,662 inside footprint+eave) in EPSG:2968 + NAVD88 ftUS. Local reference ground median 188.909 m NAVD88 (619.78 ftUS); East sunken accessible walk at -1.13 m relative to ground median; eave/cornice top ~14.66 m; primary roof pitch 38.1 deg +/- 0.3 deg (9.5:12) across all wings; main E-W ridge Z = 21.28 m (69.8 ft, matching GIS R=70); East wing ridge Z = 21.11 m; West wing ridge Z = 21.05 m; North pediment slope ~21.4 deg to apex Z = 16.72 m; West wing south 1-story flat roof deck Z = 3.43 m (parapet coping 3.54 m); South courtyard porch roof Z = 3.16-3.44 m.",
+      "features": "92,264 cropped returns (9,662 inside footprint+eave) in EPSG:2968 + NAVD88 ftUS. Local reference ground median 188.909 m NAVD88 (619.78 ftUS); East sunken accessible walk at -1.13 m relative to ground median; courtyard edge E12 low returns -0.21 m median (no deep open pit in LiDAR); eave/cornice top ~14.66 m; primary roof pitch 38.1 deg +/- 0.3 deg (9.5:12) across all wings; main E-W ridge Z = 21.28 m (69.8 ft, matching GIS R=70); East wing ridge Z = 21.11 m; West wing ridge Z = 21.05 m; XY-aligned North pediment slope 23.9-24.0 deg to corona apex Z = 17.08 m (pedestal cap 17.22 m); West wing south 1-story flat roof deck Z = 3.43 m (parapet coping 3.54 m); South courtyard porch roof Z = 3.16-3.44 m.",
       "viewpoint": "Airborne LiDAR point cloud + top-down elevation map and 3 orthographic cross-sections (1500x1050).",
       "local_path": "audit/agricultural_administration_building/second_pass/sources/lidar_3dep_2018_elevation_sections.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/agad_lidar_merged.npz",
@@ -54,7 +54,7 @@
       "retrieved": "2026-12-07 (raw 2000x1312 sha256 f1c191fb7e324221f397e8eae77e319fde625b00d7a31e7bca1c6d5ee1e37ab9; staged 1600x1050)",
       "capture_date": "Contemporary summer daylight (undated on page)",
       "faces": ["North facade (Edges 1, 2, 3, 4, 5, 6, 7, 8, 9 full width)", "North roof slope and central pediment"],
-      "features": "Near-orthographic frontal view across Mitch Daniels Blvd lawn: symmetrical 11-bay North front (3-bay W pavilion + 2-bay W hyphen + 1-bay pedimented center portal + 2-bay E hyphen + 3-bay E pavilion); terracotta-salmon standing-seam metal hipped roof; projecting modillion cornice and raking pediment; giant brick pilasters with carved stone capitals; 3x3 monumental central arched 2nd-floor window; raised limestone basement with segmental-arched double windows and dark-brick inset spandrel panels.",
+      "features": "Near-orthographic frontal view across Mitch Daniels Blvd lawn: symmetrical 11-bay North front (3-bay W pavilion + 2-bay W hyphen + 1-bay pedimented center portal + 2-bay E hyphen + 3-bay E pavilion); terracotta-salmon standing-seam metal hipped roof; projecting painted-metal modillion cornice and 24.0 deg raking pediment (corona apex 17.08 m, stone cap 17.22 m); giant brick pilasters with carved Ionic volute capitals (smooth necking on corner piers); 3x4 + arch-head monumental central 2nd-floor window; segmental-arched F2 paired windows and flat jack-arch F1 paired windows; raised limestone basement with segmental-arched double windows and dark-brick inset spandrel panels.",
       "viewpoint": "Pedestrian eye level (~1.6 m) on North front lawn sidewalk (~X = -2.0, Y = +62.0), looking due South (bearing 180 deg).",
       "local_path": "audit/agricultural_administration_building/second_pass/sources/photo_purdue_ag_north_elevation.jpg",
       "sha256": "d43ca98cb4bb0c64cf785591c7fc9b52b1084312d83836a6fa32d21584a4b58a"
@@ -69,7 +69,7 @@
       "retrieved": "2026-12-07 (raw 2000x1312 sha256 9d98c24a3690601b6a2b5cf6ecef6b385f2e4de5e3aaf83ec704b7a7766b75c5; staged 1600x1050)",
       "capture_date": "Contemporary summer daylight (undated on page)",
       "faces": ["North facade (Edges 9, 7, 5, 3, 1 oblique from NE/NNE? Note: walkway curves from NE, showing E hyphen on left, center portal in middle, W hyphen and 3-bay W pavilion on right!)"],
-      "features": "Close oblique of North entrance walk, 8-riser stone stair with 3 metal pipe handrails and stepped limestone cheek walls, 'ERECTED A.D. 1908.' arched limestone portal with Doric columns and sidelights, dark bronze 1-over-1 paired sash windows, crossette-eared stone lintels, limestone basement arches and recessed brick panels.",
+      "features": "Close oblique of North entrance walk, 7-riser stone stair with 3 metal pipe handrails and 2-tier bullnose-coped limestone cheek walls, 'ERECTED / A.D. 1908.' arched limestone portal with Tuscan columns and sidelights, dark bronze 3-tier paired sash windows, crossette-eared stone lintels, limestone basement arches and recessed brick panels.",
       "viewpoint": "Pedestrian eye level (~1.6 m) on NE approach walk (~X = +11.0, Y = +34.0), looking WSW (bearing ~225 deg) toward central portal and West pavilion.",
       "local_path": "audit/agricultural_administration_building/second_pass/sources/photo_purdue_oap_north_nw_oblique.jpg",
       "sha256": "8c97dfda8f991d522a4ff439b278870ed0c7bac609fe157e3c12b8835a57a5f3"
@@ -114,7 +114,7 @@
       "retrieved": "2026-10-25 and verified 2026-12-07 (660x825)",
       "capture_date": "2023 (published 2023-03-09)",
       "faces": ["East facade (Edge 10, Bays E1, E2, E3 around Y = +4.37 m)"],
-      "features": "Frontal close-up of East accessible entrance (AGAD3) on Marsteller St: sunken concrete walk between brick retaining walls with limestone coping; sloped ADA ramp rising north on right; 3-column (narrow-wide-narrow) x 5-row dark bronze glazed storefront portal (2.28 m x 5.66 m) in 2.94 m limestone surround with fluted keystone; half-story-shifted paired stair window above; flanking paired 1-over-1 windows (2.59 m x 3.07 m) with crossette-eared lintels; narrow segmental-arched basement windows (0.95 m x 1.57 m) and recessed dark-brick spandrel panels (1.93 m x 1.04 m).",
+      "features": "Frontal close-up of East accessible entrance (AGAD3) on Marsteller St: sunken concrete walk (-1.13 m) between brick retaining walls with limestone coping; sloped ADA ramp rising north on right; 3-column (0.56 m sidelight | 0.97 m center door/poster | 0.56 m sidelight) dark bronze glazed storefront portal (2.31 m W, head Z=+4.44 m) in 3.05 m limestone surround (lintel 4.42-4.81 m, stepped fluted keystone 4.40-5.11 m); half-story-shifted 2x7 paired stair window above (sill Z=6.16 m with drop corbels + outward L-shaped crossette bands Z=6.16-6.89 m meeting flanking pilasters); flanking 2.74 m W paired 3-tier windows (F1 3.36-6.68 m flat jack-arch + crossettes; F2 8.50-11.52 m segmental arch); narrow segmental-arched basement windows (0.95 x 1.56 m, Z=0.35-1.91 m, 0.66 m keystone to 2.57 m) and recessed dark-brick spandrel panels (1.94 x 1.06 m, Z=1.17-2.23 m).",
       "viewpoint": "Pedestrian eye level (~1.5 m above walk) on Marsteller St sidewalk (~X = +44.5, Y = +4.4), looking due West (bearing 270 deg).",
       "local_path": "audit/agricultural_administration_building/second_pass/sources/photo_purdue_stories_2023_east_entry.jpg",
       "sha256": "ce212eaaddaeb87775184cf23caef1675b09d5dffd74ac65357d601b55dcac99"
@@ -129,7 +129,7 @@
       "retrieved": "2026-12-07 (1023x591, sha256 9e9c36d272aff544e5e1491921d6d456d47c3e7fa1129bee02431ffbf6de5ce7d)",
       "capture_date": "2024-03-20 13:28:37",
       "faces": ["East facade (Edge 10, full 40.31 m length)", "North facade (Edges 9, 8, 7, 5, 3, 1)"],
-      "features": "Crucial contemporary leaf-off view proving the entire 40.31 m East wing shares uniform 1908 Beaux-Arts brick/limestone detailing, continuous modillion cornice, and terracotta standing-seam hipped roof: 8 bays total along Edge 10 (5 northern 1908 bays + intermediate brick pilaster + 3 southern extension bays).",
+      "features": "Crucial contemporary leaf-off view proving the entire 40.31 m East wing shares uniform Beaux-Arts brick/limestone detailing, continuous modillion cornice, and terracotta standing-seam hipped roof: 7 bays total along Edge 10 (4 northern 1908 bays E1-E4 incl. AGAD3 + 3 southern 1928-29 addition bays E5-E7 on a 5.00 m module, with giant pilasters ONLY at NE corner, Y=+7.00 m, Y=+1.73 m, and SE corner).",
       "viewpoint": "Pedestrian eye level (~1.6 m) near Mitch Daniels Blvd & Marsteller St (~X = +42.0, Y = +32.0), looking WSW (bearing ~235 deg).",
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/helper2_external/agad_flickr_courthouselover_53919953823.jpg",
       "sha256": "9e9c36d272aff544e5e1491921d6d56d47c3e7fa1129bee02431ffbf6de5ce7d"
@@ -144,7 +144,7 @@
       "retrieved": "2026-12-07 (768x1024, sha256 828b947774fc57ead9bfcac263c823a08e9840b91869446049113c745e8fdd02)",
       "capture_date": "2013-06-24 18:25:53",
       "faces": ["North facade central pavilion (Edge 5)"],
-      "features": "High-detail close-up of North entrance: 8 stone steps, 2-stepped cheek walls, 3 handrails; round Tuscan/Doric engaged columns, narrow sidelights, double dark-bronze glazed doors + 2x2 transom; carved 'ERECTED / A.D. 1908.' segmental tympanum with foliate keystone; 3x3 segmental-arched 2nd-floor window with triple keystone; brick pilasters with carved stone capitals; modillion cornice and raking triangular pediment with diamond stone block and apex finial block; terracotta standing-seam metal roof.",
+      "features": "High-detail close-up of North entrance: 7 stone risers, 2-stepped bullnose-coped cheek walls, 3 handrails; round Tuscan engaged columns, narrow sidelights over recessed dados, 3-column portal assembly (1.04 m left door/transom | 0.40 m center glazed mullion strip | 1.04 m right door/transom, transom bar Z=3.80 m); thin 0.28 m doorway lintel (Z=4.94-5.22 m) allowing the recessed tympanum ('ERECTED' Z=5.80 m, 'A.D. 1908.' Z=5.51 m, winged scroll cartouche Z=6.10 m) to sit cleanly above the doorway between taller column impost blocks (Z=4.94-5.73 m); 4.60x4.30 m (3x4 + arch head) 2nd-floor window in continuous 5.90 m stone frame; intermediate pilasters with carved Ionic volute capitals, outer corner scroll consoles + 4-block guttae drops; painted zinc-gray modillion cornice and 24.0 deg pediment (0.50x0.24 m lozenge Z=15.98 m, 1.55 m pedestal cap Z=17.22 m, 15.85 m side parapet cheeks); terracotta standing-seam metal roof.",
       "viewpoint": "Pedestrian eye level (~1.6 m) at Mitch Daniels Blvd sidewalk fence (~X = -2.0, Y = +56.0), telephoto looking due South (bearing 180 deg).",
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/helper2_external/agad_flickr_jacistarkey_9403214551.jpg",
       "sha256": "828b947774fc57ead9bfcac263c823a08e9840b91869446049113c745e8fdd02"
@@ -164,8 +164,8 @@
       "author_license": "Purdue University Archives; educational/historical reference snapshots",
       "retrieved": "2026-12-07",
       "capture_date": "1908-1918 (photos); 1907-1978 (BOT minutes); current (BEP)",
-      "faces": ["North facade (pb 120)", "East facade original 5-bay wing (pb 121)", "West facade full 5-bay elevation (pb 2862, pb 1313)"],
-      "features": "Establishes R. P. Daggett & Co. as 1907 architect and W. P. Jungclaus as contractor. pbuildings/2862 (NW oblique) exposes the entire 25.78 m West facade (Edge 0): 5 bays N->S (W1 paired windows over wide arched basement window; W2 grade-level stone-framed doorway + half-level-up paired stair window; W3, W4, W5 three single-window bays on Floors 1 & 2 over three single arched basement windows). Also documents historical differences (original 'AGRICULTURAL EXPERIMENT STATION' frieze inscription since bricked over; original clay tiles replaced 1965+/later by terracotta standing-seam metal; two tall brick chimneys since removed).",
+      "faces": ["North facade (pb 120)", "East facade original 4-bay 1908 wing (pb 121)", "West facade full 6-bay elevation (pb 2862, pb 1313)"],
+      "features": "Establishes R. P. Daggett & Co. as 1907 architect and W. P. Jungclaus as contractor, plus 1928-30 BOT records (bot/10470, 29142) documenting the 3-bay East Wing southward addition. High-zoom homography on pbuildings/2862 (NW oblique) resolves the entire 25.78 m West facade (Edge 00) as 6 bays N->S: Bay W1 (Y=+12.32 m) paired Beaux-Arts crossette windows over wide arched basement window, followed by 1 intermediate giant pilaster (Y=+8.45 m) and vertical limestone base step-down at Y=+7.16 m; then a pilaster-free brick run with low 1.72 m limestone plinth containing Bay W2 (Y=+5.95 m narrow brick-arched doorway + shifted stair window) and FOUR single windows W3 (+2.34 m), W4 (-0.83 m), W5 (-4.07 m), W6 (-7.10 m) with plain radial brick segmental arches and projecting stone lug sills.",
       "viewpoint": "Multiple historic ground obliques (NE and NW) + archival text.",
       "local_path": [
         "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_120_north_full.jpg",
@@ -207,13 +207,14 @@
       "retrieved": "2026-12-07",
       "capture_date": "1923-1925 (2046); 1929 (2018); 1978-11-04 (2088); c.1909-1912 (3054)",
       "faces": ["South courtyard main wall (Edges 13-17)", "West wing south 2-story wall & 1-story flat terrace (Edges 19-23)", "West wing east courtyard return (Edge 18)", "East wing south end & NE oblique"],
-      "features": "Resolves the South courtyard & West wing south end! pbuildings/2046 (1923-25) & 2088 (1978) show: (1) Main bar South courtyard wall has 7 bays (3 west on Edge 17 + 1 center entrance bay + 3 east on Edge 13) across Basement, Floor 1, and Floor 2; (2) West wing 1-story flat-roofed south terrace (Edges 20-22, Z=3.43 m) is ORIGINAL 1908 architecture with 3 basement-level bays (center door + flanking windows) and limestone parapet balustrade/coping; (3) West wing 2-story south wall above the terrace (Y=-9.6 m) has 4 single-window bays on Floors 1 & 2; (4) In 1978 (pb 2088) the East wing was still its original 5-bay length (~25.2 m), proving the 3-bay southward extension of the East wing (to 40.31 m) was added post-1978 in seamless matching 1908 Beaux-Arts masonry and standing-seam terracotta roof ( removing the tiny historic roof dormers and chimneys). pbuildings/3054 is the uncropped original of first-pass photo A2.",
-      "viewpoint": "Low- and medium-altitude oblique aerials looking NNW / N into the U-shaped south courtyard.",
+      "features": "Resolves the South courtyard, West wing south end, and East wing chronology! pbuildings/2046 (1923-25) & 2018 (1929) show: (1) Main bar South courtyard wall has 7 bays (3 west on Edge 17 + 1 center entrance bay + 3 east on Edge 13) across Basement, Floor 1, and Floor 2 using plain brick segmental arches and projecting stone lug sills; (2) West wing 1-story flat-roofed south terrace (Edges 20-22, Z=3.43 m) is ORIGINAL 1908 architecture with 3 basement-level bays (center door + flanking windows) and limestone parapet coping; (3) West wing 2-story south wall above the terrace (Y=-9.45 m) has 4 single-window bays on Floors 1 & 2; (4) Comparison of pb 2046 (1923-25, short 4-bay East wing) with pb 2018 & 2085 (1929, full 7-bay East wing reaching the 1912 Seed House) and BOT 10470/29142 proves the 3-bay southward addition to the East wing was built in 1928-1929 (NOT post-1978 — in 1978 pb 2088 the 3-story Forestry Building masks its south end!). Also includes 31-megapixel IIIF v2 master scan details from pbuildings:3054 (6552x4749) resolving sculpted Ionic pilaster capitals vs smooth corner necking, F2 segmental-arch crossettes, F1 flat jack-arch crossettes, rainwater leaders, and 3D pediment cheek parapets.",
+      "viewpoint": "Low- and medium-altitude oblique aerials looking NNW / N into the U-shaped south courtyard + 31 MP NE oblique detail scan.",
       "local_path": [
         "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_2046_south_aerial_1925.jpg",
         "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_2018_south_aerial_1929.jpg",
         "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_2088_south_aerial_1978.jpg",
-        "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_3054_ne_debris_uncropped.jpg"
+        "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_3054_ne_debris_uncropped.jpg",
+        "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_3054_31mp_details.jpg"
       ],
       "sha256": "a48a9962aecb215ea153976e2673875cb79efa2507b40ae7714b19333aa9b63b"
     },
@@ -236,6 +237,35 @@
       "features": "Confirms no additional public non-Street-View close-up photos exist for the utilitarian South courtyard parking lot or West walk between Pfendler and AGAD beyond S01, S02, S10, S11, and S12.",
       "viewpoint": "search audit log",
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/helper5_wide_aerials/manifest.json"
+    },
+    {
+      "id": "S14",
+      "title": "Purdue University Official Events Place Photograph — North Facade in Spring Overcast Daylight",
+      "url": "https://events.purdue.edu/agricultural_administration_building",
+      "image_url": "https://localist-images.azureedge.net/photos/40051716686218/huge/e27e0a24b83ad32fe7184944731eac43d227bc2b.jpg",
+      "provider": "Purdue University Official Events Calendar (Localist API)",
+      "author_license": "Purdue University; official public campus building reference snapshot",
+      "retrieved": "2026-12-09 (1200x800)",
+      "capture_date": "Contemporary early spring overcast daylight",
+      "faces": ["North facade full 11 bays (Edges 1, 2, 3, 4, 5, 6, 7, 8, 9)", "North roof slope and central pediment"],
+      "features": "Sparse early-spring leaf-out exposes West Pavilion Bays N1 & N2 (Edge E01) clearly from basement arches to roof, proving F2 segmental-arched paired windows and F1 flat jack-arch paired windows match across all North bays. Diffuse overcast sky provides an unshadowed, specular-free side-by-side color calibration across terracotta standing-seam roof, cool weathered zinc-gray painted-metal modillion cornice, warm cream Indiana limestone architrave/base, russet-maroon upper brick, and darker chocolate-maroon base spandrel panels.",
+      "viewpoint": "Pedestrian eye level (~1.5 m) north of Mitch Daniels Blvd multi-use path (~X = +4.5, Y = +64.0), looking SSW (bearing ~186 deg) past cast-aluminum 'AGRICULTURAL ADMINISTRATION' building sign.",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/photo_purdue_events_north_spring_overcast.jpg",
+      "sha256": "fafbbb4458931ccc01e3b873f22e2d4bb0f0130944fc617854f425d3f2a10dee"
+    },
+    {
+      "id": "S15",
+      "title": "IndianaMap DynamicWebMercator Native 3-inch Leaf-Off Orthophoto Context (AGAD + Neighboring Buildings)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap ImageServer",
+      "author_license": "Public domain (State of Indiana / IGIO)",
+      "retrieved": "2026-12-09 (1600x1400)",
+      "capture_date": "2023-02-11",
+      "faces": ["roof (all 12 facets + standing-seam ribs)", "South courtyard parking & walks", "West walk & separate equipment pad", "neighboring FORS, EEL, FPRD, PFEN boundaries"],
+      "features": "Uncompressed native ImageServer export showing crisp standing-seam ribs, all 5 rooftop vents/hatches, sunlit limestone lug sills along South courtyard (3+porch+3 on E13-E17, 4 on West wing S E19/E23, 3 on East wing S E11), 1-story West wing S flat-membrane terrace with stone parapet coping, and clear spatial separation from Forestry Building (FORS), Entomology Environmental Lab (EEL), Forest Products Building (FPRD), and Pfendler Hall (PFEN).",
+      "viewpoint": "Near-nadir orthophoto covering WGS84 [-86.9152, 40.4228] to [-86.9135, 40.4240].",
+      "local_path": "audit/agricultural_administration_building/second_pass/sources/aerial_indianamap_2023_ortho_context.jpg",
+      "sha256": "df0b594e7bc0e3f8ce9f527dc0dd77de37982e4b6ea467ba6a9718509eeea561"
     }
   ]
 }
