@@ -2,9 +2,9 @@
   "building_id": "winifred_parker_hall",
   "official_name": "Winifred Parker Hall (PKRW; formerly Griffin Residence Hall South / Third Street Suites)",
   "generated": "2026-12-08",
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior",
   "frame": "asset-local metres, +X east, +Y north, +Z up; origin = manifest placement_origin_xy_m (-544.25, 42.42499923706055) in campus frame",
-  "source_count": 20,
+  "source_count": 32,
   "sources": [
     {
       "id": "s01_sasaki_se_3rd_street_day",
@@ -419,14 +419,14 @@
         "1F 3rd St. Market glass storefront, main E-W retail concourse, orange lounge chairs, exposed white ductwork"
       ],
       "shows": [
-        "1F E-W concourse looking west past 3rd St. Market toward Starbucks and Krach Leadership Center, showing interior backing behind South storefront glass and exterior louvered canopy soffit visible at upper right"
+        "1F South E-W retail concourse looking EAST (heading ~90 deg, proven by South louvered canopy soffit outside right glass at Y=-30 m, 3rd St. Market interior glass storefront on left/north at Y~-24.8 m, Starbucks barista walking east from SW cafe, and Windsor Halls' pitched slate roof visible through SE glass doors pre-2020)"
       ],
       "viewpoint": {
         "local_xy": [
-          -14.0,
-          -27.5
+          -24.0,
+          -27.2
         ],
-        "heading_deg": 270,
+        "heading_deg": 90,
         "height_m": 1.6,
         "distance_m": 15,
         "perspective": "1F interior concourse",
@@ -800,6 +800,464 @@
       ],
       "size_bytes": 143834,
       "sha256": "c024cd465a0df0e90a256532ede615a21fda800e4275a478c8c68df82a8c8c83"
+    },
+    {
+      "id": "s21_scholer_1f_starbucks_service_counter",
+      "kind": "photograph (interior)",
+      "provider": "Scholer Corporation Portfolio (Third Street Suites Starbucks)",
+      "url": "http://www.scholer.com/images/portfolio/education/colleges_universities/pu_wl/third_st_starbucks/01.jpg",
+      "author": "Scott Pease Photography (for Scholer Corp.)",
+      "license": "Architect of Record portfolio image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "1F Starbucks service counter, espresso bar, pastry case, and queue stanchions",
+        "wood-plank portal wrap with illuminated STARBUCKS COFFEE sign and coiling aluminum security shutter track",
+        "exposed white-painted structural deck, spiral HVAC duct, and dome pendant lights",
+        "speckled grey-taupe large-format porcelain floor tile"
+      ],
+      "shows": [
+        "Frontal interior view of 1F Starbucks service bar looking west/southwest from the public retail concourse threshold: proves dark espresso-stained base cabinetry, cream solid-surface counter, walnut-toned wood fascia portal with coiling security grille track, exposed white ceiling plenum, and speckled grey-taupe tile floor (contradicting baseline's green partition wall and dark walnut floor)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -25.0,
+          -22.5
+        ],
+        "heading_deg": 255,
+        "height_m": 1.6,
+        "distance_m": 6.5,
+        "perspective": "interior frontal view of Starbucks counter",
+        "confidence": "calibrated to 1F SW retail zone"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s21_scholer_1f_starbucks_service_counter.jpg",
+      "dimensions_px": [
+        1600,
+        1110
+      ],
+      "original_dimensions_px": [
+        1729,
+        1200
+      ],
+      "size_bytes": 449528,
+      "sha256": "15386a128f35403209be54181ba94a23011771922f27bea32cf0be6ace1bbb06"
+    },
+    {
+      "id": "s22_scholer_1f_starbucks_seating_and_cloud",
+      "kind": "photograph (interior)",
+      "provider": "Scholer Corporation Portfolio (Third Street Suites Starbucks)",
+      "url": "http://www.scholer.com/images/portfolio/education/colleges_universities/pu_wl/third_st_starbucks/02.jpg",
+      "author": "Scott Pease Photography (for Scholer Corp.)",
+      "license": "Architect of Record portfolio image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "southwest 1F storefront interior side (V01-V03)"
+      ],
+      "interior": [
+        "1F Starbucks main seating lounge",
+        "curved wood-slat suspended ceiling cloud with white globe pendants",
+        "wood-paneled feature wall with framed coffee print, high-top tables, metal stools, and condiment counter"
+      ],
+      "shows": [
+        "Interior view of 1F Starbucks seating room looking west toward the Krach paseo storefront: proves curved suspended wood ceiling cloud with spherical white opal glass pendants over high-top bar tables, dark metal cafe chairs, and clear low-E storefront mullions"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -29.5,
+          -24.5
+        ],
+        "heading_deg": 280,
+        "height_m": 1.6,
+        "distance_m": 9.0,
+        "perspective": "interior oblique across Starbucks seating",
+        "confidence": "calibrated to SW storefront"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s22_scholer_1f_starbucks_seating_and_cloud.jpg",
+      "dimensions_px": [
+        1600,
+        1130
+      ],
+      "original_dimensions_px": [
+        1699,
+        1200
+      ],
+      "size_bytes": 423488,
+      "sha256": "f65c1dc687a7d654a604e5683a733480653250ef4118be6cb09c7de5a0f6797d"
+    },
+    {
+      "id": "s23_purdue_1f_concourse_and_market_glass",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (griffin-south-gallery)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-south-gallery/griffin-south-students.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2018-2021",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "1F South Retail Concourse study seating strip",
+        "1F 3rd St. Market (Boilermaker Market on Third Street) interior aluminum-and-glass storefront partition and coffee station"
+      ],
+      "shows": [
+        "Close-up of students studying at an orange-topped round cafe table along the 1F South Concourse directly outside the clear interior aluminum-framed glass partition of 3rd St. Market (coffee airpots and retail shelving visible behind glass)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -18.0,
+          -28.0
+        ],
+        "heading_deg": 15,
+        "height_m": 1.3,
+        "distance_m": 3.5,
+        "perspective": "interior close-up looking north into Market glass",
+        "confidence": "matched to s03 and s10 concourse furniture"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s23_purdue_1f_concourse_and_market_glass.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 191563,
+      "sha256": "1d72b2ca7e0cabc6963bf941e85ca17f4cc3b790953192c2489ca745b1df0462"
+    },
+    {
+      "id": "s24_purdue_1f_lounge_seating_and_storefront",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (griffin-south-gallery)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-south-gallery/griffin-south-students2.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2018-2021",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "1F collaborative study lounge and concourse seating",
+        "molded orange lounge armchairs, white high-stool chair, slatted return-air wall grille, and interior glass storefront partition"
+      ],
+      "shows": [
+        "Interior view of 1F collaborative seating cluster showing molded bright-orange lounge chairs, white cafe stool, architectural wall louver, and full-height clear interior storefront glazing along the ground-floor public spine"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -15.0,
+          -27.5
+        ],
+        "heading_deg": 35,
+        "height_m": 1.8,
+        "distance_m": 4.0,
+        "perspective": "elevated interior oblique",
+        "confidence": "1F South concourse lounge"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s24_purdue_1f_lounge_seating_and_storefront.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 282156,
+      "sha256": "523e9e36ffa045085be0b3573f8d5ea805faaf4676cb1040b2ce54af16d9f303"
+    },
+    {
+      "id": "s25_scholer_eir_staff_apartment_kitchen_living",
+      "kind": "photograph (interior)",
+      "provider": "Scholer Corporation Portfolio (Third Street Suites)",
+      "url": "http://www.scholer.com/images/portfolio/education/colleges_universities/pu_wl/third_st_suites/13.jpg",
+      "author": "Scott Pease Photography (for Scholer Corp.)",
+      "license": "Architect of Record portfolio image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "1F Executive-in-Residence (EiR) / Resident Education Coordinator (REC) apartment living room and full kitchen",
+        "dark espresso-stained maple shaker cabinets, raised breakfast bar island with 3 wood stools, stainless refrigerator/range/microwave, and 3 glass mini-pendants",
+        "quarter-turned oatmeal striated carpet tile transitioning to beige kitchen floor tile"
+      ],
+      "shows": [
+        "Interior photograph of the Third Street Suites (Winifred Parker Hall) on-campus Apartment (used by the Executive-in-Residence / REC live-in program): proves open-concept living room and peninsula kitchen, espresso-stained cabinetry, stainless appliances, beige solid-surface bar top, warm beige matte gypsum walls, and ~2.85 m gypsum ceiling with recessed downlights"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -14.0,
+          38.0
+        ],
+        "heading_deg": 75,
+        "height_m": 1.5,
+        "distance_m": 6.0,
+        "perspective": "interior apartment wide view",
+        "confidence": "program-evidenced 1F apartment (exact wing estimated in North Wing 1F)"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s25_scholer_eir_staff_apartment_kitchen_living.jpg",
+      "dimensions_px": [
+        1568,
+        1200
+      ],
+      "original_dimensions_px": [
+        1568,
+        1200
+      ],
+      "size_bytes": 464631,
+      "sha256": "3637d879c27e26d3499294b5252196a79b0c5de6422e6f49f06bcb493af703a3"
+    },
+    {
+      "id": "s26_purdue_suite_living_room_showroom",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (Winifred Parker Hall Suite Showroom)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/ur-griffin-south-suite-showroom-spring2021-mi-resize-8.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "2021-03",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "paired suite living-room window (1P) interior side"
+      ],
+      "interior": [
+        "2F-5F Suite Living Room (10'-11\" x 18'-5\" / 3.33 x 5.61 m)",
+        "paired window (1P) with central brick/drywall pier and 1-inch white horizontal mini-blinds",
+        "taupe-brown upholstered 3-seat sofa, side armchair, black round 4-seat study table, taupe striated carpet tile, and matte off-white gypsum walls"
+      ],
+      "shows": [
+        "Official Spring 2021 showroom photograph of a standard 4-person Suite Living Room: proves exact interior expression of the exterior Paired Window (1P) with ~0.78 m sill height, white horizontal blinds, taupe-brown carpet tile, vinyl wall base, and standard University Residences lounge/study furniture"
+      ],
+      "viewpoint": {
+        "type": "typical 2F-5F Suite Living Room interior",
+        "confidence": "verified showroom unit"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s26_purdue_suite_living_room_showroom.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 156745,
+      "sha256": "b9be0bfb58012346db2ee7071fd742423a703d3ce9738d1b8e7093b276225409"
+    },
+    {
+      "id": "s27_purdue_suite_entry_hall_and_corridor_door",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (Winifred Parker Hall Suite Showroom)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/ur-griffin-south-suite-showroom-spring2021-mi-resize-6.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "2021-03",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "2F-5F Suite internal entry vestibule/hallway (~1.05 m wide)",
+        "solid warm honey-oak flush suite entry and bedroom doors with satin-chrome lever hardware and electronic keycard lock",
+        "sightline into shared dual-sink bathroom vanity at end of internal suite hall, ceiling supply diffuser, and wall fire-alarm strobe"
+      ],
+      "shows": [
+        "Interior view looking from the Suite Living Room along the internal suite hallway toward the shared dual-sink bathroom, with the honey-oak suite entry door on the right wall: confirms door species/stain, dark metal door frames, taupe carpet tile, and gypsum ceiling (~2.74 m)"
+      ],
+      "viewpoint": {
+        "type": "typical 2F-5F Suite internal corridor",
+        "confidence": "verified showroom unit"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s27_purdue_suite_entry_hall_and_corridor_door.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 146232,
+      "sha256": "dce9d447ffd407456a63c0625cd6ed0d3df1f165f94e9eef2a6fa4850647afc0"
+    },
+    {
+      "id": "s28_purdue_suite_shared_dual_sink_bathroom",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (Winifred Parker Hall Suite Showroom)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/ur-griffin-south-suite-showroom-spring2021-mi-resize-5.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "2021-03",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "2F-5F Suite and Semi-Suite shared dual-sink vanity room and private toilet/shower compartment door",
+        "dual integral cultured-marble sinks on medium-oak base cabinet, twin tall mirrors, vertical linear wall sconces, and speckled beige resilient/tile floor"
+      ],
+      "shows": [
+        "Showroom photograph of the shared bathroom core serving both Suites and Semi-Suites: proves compartmentalized layout with an outer dual-sink vanity room and an inner private toilet/shower room behind a frosted-lite wood door"
+      ],
+      "viewpoint": {
+        "type": "typical 2F-5F shared bathroom core",
+        "confidence": "verified showroom unit"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s28_purdue_suite_shared_dual_sink_bathroom.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 191400,
+      "sha256": "7fd8c9ce38b12bcb50c93395e6c73fc994f90bc1b9a88b01b37ebb3541eabc0e"
+    },
+    {
+      "id": "s29_purdue_suite_double_bedroom_showroom",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University Residences Gallery (Winifred Parker Hall Suite Showroom)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/ur-griffin-south-suite-showroom-spring2021-mi-resize-4.jpg",
+      "author": "Purdue University Residences Marketing",
+      "license": "Purdue official web reference",
+      "capture_date": "2021-03",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "punched residential windows interior side"
+      ],
+      "interior": [
+        "2F-5F residential bedroom pair / double bedroom furnishing",
+        "Brill natural solid-oak desks with desktop organizers and built-in task lights, Brill oak beds with blue mattresses, central wall pier with digital thermostat, and 1-inch horizontal window blinds"
+      ],
+      "shows": [
+        "Official showroom view of residential sleeping/study bays showing natural honey-oak Brill modular furniture, deep drywall window reveals (~0.20 m), white horizontal mini-blinds, taupe striated carpet tile, and ~2.74 m white gypsum ceiling"
+      ],
+      "viewpoint": {
+        "type": "typical 2F-5F residential bedroom interior",
+        "confidence": "verified showroom unit"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s29_purdue_suite_double_bedroom_showroom.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 179049,
+      "sha256": "6a69ae41964022af38d045ad71a542a156ae33fa211b5edd2cc480d5a63295a2"
+    },
+    {
+      "id": "s30_purdue_pkrw_triple_room_east_window_2024",
+      "kind": "photograph (interior-to-exterior)",
+      "provider": "Purdue University Residences Gallery (griffin-hall-south-room-photos)",
+      "url": "https://housing.purdue.edu/images/_gallery/griffin-hall-south-room-photos/pkrw-triple-fall-2024-jw-4.jpg",
+      "author": "Purdue University Residences Marketing (JW, Fall 2024)",
+      "license": "Purdue official web reference",
+      "capture_date": "2024-09",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "east main facade paired window (1P) interior reveal and lower operable hopper sash"
+      ],
+      "interior": [
+        "Fall 2024 converted 3-bed Triple Room in an East-facing 1P unit",
+        "bunked and lofted Brill natural-oak beds (72 in. post height), 2-drawer/3-drawer dressers, silver-anodized window frame with lower hopper sash, and 1-inch white mini-blinds"
+      ],
+      "shows": [
+        "Fall 2024 photograph inside an East-facing Winifred Parker Hall (PKRW) 3-bed Triple room looking east toward Windsor Halls (Tudor brick gable and slate roof visible through upper sash): triangulates room to East Main Facade (V41-V30, 2F/3F) and proves clear silver-anodized interior window frame with operable lower hopper sash"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          2.5,
+          12.0
+        ],
+        "heading_deg": 90,
+        "height_m": 9.3,
+        "distance_m": 3.0,
+        "perspective": "interior bedroom looking east toward Windsor Halls",
+        "confidence": "triangulated from Windsor Halls sightline"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s30_purdue_pkrw_triple_room_east_window_2024.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 258246,
+      "sha256": "def8376ecd5aeca0c43f635dd4eab3cf40f019a21dbecaa24deef30b9ae8d5b8"
+    },
+    {
+      "id": "s31_purdue_brill_furniture_dimension_sheet",
+      "kind": "dimensioned furniture specification sheet",
+      "provider": "Purdue University Residences (parker-south.html linked Brill drawings)",
+      "url": "https://housing.purdue.edu/images/measurements/Brill-Desk-w-DTO.jpg",
+      "author": "Purdue University Residences / Brill Company",
+      "license": "Purdue official web diagram",
+      "capture_date": "2014-2026",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "Brill 40\"x23.75\"x30\"/54\" solid-oak desk and desktop organizer",
+        "Brill 85\"x38.25\"x36\"/72\" standard and lofted/bunked oak beds",
+        "Brill 36\"x24\"x23\"/30\" 2-drawer and 3-drawer oak dressers",
+        "52'-0\" (15.85 m) double-loaded wing width and Suite/Semi-Suite bay module reconciliation"
+      ],
+      "shows": [
+        "Compiled manufacturer isometric dimension drawings for all standard Winifred Parker Hall student-room furniture (linked from parker-south.html) alongside the metric reconciliation of Suite (3.33 m 1P + two 3.66 m 1S) and Semi-Suite (two 3.86 m 1S) modules within the 15.85 m wing bars"
+      ],
+      "viewpoint": {
+        "type": "orthographic/isometric specification sheet",
+        "confidence": "measured manufacturer dimensions"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s31_purdue_brill_furniture_dimension_sheet.jpg",
+      "dimensions_px": [
+        1600,
+        1020
+      ],
+      "original_dimensions_px": [
+        1600,
+        1020
+      ],
+      "size_bytes": 235751,
+      "sha256": "226282e2c8aaf84a46fa51e2cf15fd089984d258156595812c83146fb8d91051"
+    },
+    {
+      "id": "s32_pkrw_georegistered_interior_zoning_plans",
+      "kind": "georegistered interior zoning & vertical datum diagram",
+      "provider": "Derived from Purdue GIS FID 879, 2018 3DEP LiDAR, Sasaki/Scholer portfolios, and Purdue Residences unit specs",
+      "url": "https://housing.purdue.edu/my-housing/options/residence-halls/parker-south.html",
+      "author": "Second-pass interior research synthesis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-09",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "floor-to-facade alignment across all wings and curtain-wall spines"
+      ],
+      "interior": [
+        "1F zoning (Starbucks, 3rd St. Market, South Concourse, SE/East Lobbies, Front Desk, PKRW 159 Classroom, EiR Lounge & Apartment, North Courtyard Lounge, Stairs, Elevators)",
+        "2F-5F residential zoning (52-ft double-loaded bars, Suites, Semi-Suites, SE Sky Lounges, N & S Courtyard Spine Lounges, SW Corner Lounges, Stairs, Elevators)",
+        "calibrated vertical level datums (+0.02, +4.66, +7.93, +11.19, +14.45, +17.94 m) and below-grade Basement (-4.88 m) ground-plane exclusion"
+      ],
+      "shows": [
+        "Three-panel georegistered architectural diagram in asset-local metres mapping 1F public/academic/retail spaces, typical 2F-5F residential suite/lounge bars, curtain-wall transparency zones, and exact vertical slab/ceiling elevations"
+      ],
+      "viewpoint": {
+        "type": "orthographic floor-plan & section diagram",
+        "confidence": "georegistered to GIS FID 879 & 3DEP LiDAR"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s32_pkrw_georegistered_interior_zoning_plans.jpg",
+      "dimensions_px": [
+        1600,
+        1120
+      ],
+      "original_dimensions_px": [
+        1600,
+        1120
+      ],
+      "size_bytes": 201402,
+      "sha256": "5f7f806bef1b45dba5052cae7b169bbfd679503639dcf8f5cd1e3889faf82bbf"
     }
-  ]
+  ],
+  "updated": "2026-12-09"
 }
