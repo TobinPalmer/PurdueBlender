@@ -1,0 +1,308 @@
+{
+  "building_id": "massing_earhart_hall_0f14209",
+  "building_name": "Amelia Earhart Residence Hall (ERHT, 1275 First St., R165)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_earhart_hall_0f14209.blend",
+  "asset_sha256": "20786450b0b66d30ada7930b51930fd06338029936b98030008d181756e391ff",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T04:55:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.4,
+  "exterior_score": 7.85,
+  "interior_score": 6.4,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.35,
+      "deductions": [
+        "-0.30: Dining Court doors (ext_04) and 10-bay South Colonnade glazing (ext_05) are excessively mirror-reflective like chrome glass, reflecting the statue and shrubs sharply instead of showing dark charcoal-tinted architectural glass with subtle sky reflection and interior depth (pinola, sv_01, odyssey).",
+        "-0.25: Bright red-brown brick is visibly exposed behind the 5-column inner-courtyard tower windows across upper floors (ext_02, ext_03, ext_08, ext_09, ext_11) due to missing interior wall/ceiling liners on non-show tower levels.",
+        "-0.10: SE narrow glazed exit door beside the SE portico (ext_05) is a solid blank white lower slab without a glazed door lite, stile frame, or push-bar (sv_15)."
+      ],
+      "notes": "Exact 22-bay outer tower rhythm (2 + solid brick stairwell + 14 + stairwell + 2), single centered end-wall vertical window strips, 10-bay colonnade + 3-bay dining overlook, and 0/1,538 blocked glazing are well engineered."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.85,
+      "deductions": [
+        "-0.35: Amelia Earhart bronze statue (ext_04 vs pinola) reads as a shiny geometric Tin-Man robot built from disconnected smooth cylinders, a barrel chest, and sphere shoulders holding a smooth spindle rather than an organically sculpted dark-patinated cast-bronze figure holding a tapered airplane propeller.",
+        "-0.15: An awkward vertical red-brick corner wedge protrudes upward above the SE residential portico parapet junction with a shadow void behind it (ext_05 right vs sv_15).",
+        "-0.10: East Tower South wall 'EARHART HALL' brushed-aluminum dimensional letters (ext_01, ext_03 vs odyssey) are undersized and slightly hazy.",
+        "-0.05: North loading dock overhead doors (ext_10) lack dark dock seal gaskets, dock leveler plates, and loading-bay wall sconces/signage."
+      ],
+      "notes": "H-plan towers, 11 projecting limestone colonnade fins, SW/SE covered porticos, fluted rooftop mechanical penthouses with caged ladders, and circular statue plaza match real photography and aerials closely."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 61 footprint alignment and surveyed 2018 Indiana 3DEP LiDAR NDHM multi-tiered heights (21.0 m towers, 25.85 m tower penthouses, 6.45 m colonnade, 5.10 m porticos, 7.50/8.40 m central dining/core, 11.45 m central penthouse, 4.20/4.50 m north kitchen/dock wings) verified cleanly against esri_z19_earhart_clean.png in ext_11 and ext_12."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.40: Courtyard and planter shrubs (ext_04, ext_05) are smooth bright-green balls poked with sparse diamond leaves ('cactus/bowling balls') rather than dense, continuous, dark-evergreen trimmed boxwood hedges (sv_01, sv_02, sv_15, odyssey).",
+        "-0.20: Overly chrome-reflective exterior glass tint (ext_04, ext_05) and overly shiny brass-like statue bronze patina (ext_04)."
+      ],
+      "notes": "Warm Purdue russet brick, Indiana Bedford limestone ashlar base/belt/fins, pale-taupe tower spandrels, and white TPO roofs read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        "-0.25: Red brick showing inside upper inner-tower windows across all obliques/aerials (ext_02, ext_03, ext_08, ext_09, ext_11), SE portico brick parapet protrusion (ext_05), and a thin green grass sliver along the bottom edge of the North loading dock apron (ext_10)."
+      ],
+      "notes": "All 12 exterior renders strictly post-date the saved .blend with clean framing and 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 6.4,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.95,
+        "deductions": [
+          "-0.35: Large expanses of outdoor green grass appear inside the NW/NE 1-story wings and north dock corridor in cutaway_f1_commons_dining.png, alongside an empty mid-left room and a bare red-brick NW roof box instead of complete enclosed ground-floor slabs and back-of-house rooms.",
+          "-0.30: Continuous black ceiling-wall slit runs along the entire right wall of Commercial Kitchen (int_08) with raw dark exterior brick visible through the unframed right doorway; stark vertical black pier seam runs floor-to-ceiling on the far left of int_02; hairline ceiling-wall gap at upper left of int_10.",
+          "-0.25: West Stairwell (int_13) has a single bare floating wood rail strip with zero intermediate balusters/mid-rails/wall handrail and a horizontal wall slit at left; Community Restroom (int_12) right doorway ends as a raw thin unframed tile edge into the dark corridor.",
+          "-0.15: cutaway_f2_overlook_lounge.png is tightly zoomed onto only the south lounge strip with blown-out white roof blanks filling the upper half."
+        ],
+        "notes": "8-story tower vertical alignment, 0/1,538 blocked glazing, and 0/0 SAT overlaps are structurally solid foundations."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 1.95,
+        "deductions": [
+          "-0.40: Stairwell 'FLOOR 5' sign (int_13) is upside-down, horizontally mirrored, and half-buried behind the stair flight; green 'SALAD STOP | ON-THE-' sign (int_02) is clipped off mid-word on the right edge.",
+          "-0.35: Unpopulated ground-floor NW/NE wings in cutaway_f1, sparse commercial kitchen (int_08), and raw unframed rectangular wall opening into the kitchen in int_03.",
+          "-0.30: Residential F5 corridor doors (int_11) and lobby back door (int_01) are flat untrimmed wood rectangles without frames, lever handles, or room-number plaques; dining hall (int_03, int_05) has wide barren walls."
+        ],
+        "notes": "Overall H-plan zoning (Main Lobby, Earhart Dining Court marketplace stations, Colonnade seating, 2F Piano Lounge & Study Hub, Itasca Rec Lounge, Laundry, and double-loaded F5 dorm wings + restrooms + stairwells) is well-conceived."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.2,
+        "deductions": [
+          "-0.25: Smooth green cactus-ball potted plants sit indoors in Main Lobby (int_01) and Grand Piano Lounge (int_06); sofas across int_06, int_09, and int_11 are sharp square boxes with flat pancake seat discs and faceted hexagonal yellow ball pillows.",
+          "-0.20: Monolithic flat featureless counter boxes lacking cabinet doors, millwork reveals, pulls, or toe-kicks across Main Lobby desk (int_01), On-The-GO counter w/ blank gray slab POS (int_02), Totally Italian / Salad Stop counters (int_04), Study Hub kitchenette w/ box appliances (int_07), and Laundry folding table w/ solid cube baskets (int_14).",
+          "-0.20: Commercial front-load washers/dryers in Laundry (int_14) have flat square gray rectangles instead of circular stainless porthole glass doors, control panels, and card readers; Standard Double Dorm Room (int_10) is sparse with plain white block beds, flat board blankets, faceted cone lamps, bare desks, and empty walls.",
+          "-0.15: Itasca Rec Lounge (int_09) cue rack sticks clip down into the ping-pong table and ping-pong net is a thick solid white bar without paddles/balls; Mongolian Grill (int_03) and Boiler/Italian stations (int_04) use plain flat colored discs for food bowls/pans."
+        ],
+        "notes": "Grand piano silhouette (int_06), Amelia Earhart Electra 10E wall tribute (int_06, int_09, int_11), and marketplace station signage typography (int_03, int_04) are strong anchor elements."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.3,
+        "deductions": [
+          "-0.25: Commercial Kitchen (int_08) is dim and heavily pink-tinted from floor bounce; Study Hub desktop monitors, laptop, and giant whiteboard (int_07) are blank pure-white rectangles; Lobby wall plaque (int_01 left) is a blank gold rectangle.",
+          "-0.25: Recessed white light strips clip/cut awkwardly through the bottom of the maple ceiling beams in Colonnade Dining (int_05); sharp flat rectangular plank chair backrests appear across int_05, int_07, int_10, and int_11.",
+          "-0.20: Untextured flat gray corridor floor without carpet grain or cove baseboard (int_11); Community Restroom (int_12) stalls lack headrails, chrome hardware, and vanity soap/towel/waste accessories."
+        ],
+        "notes": "89/89 native invisible Cycles AREA lights (0 bad visible lights) and 9/9 packed RGBA images pass cleanly; inward-facing glazing in int_02, int_05, and int_10 is clear."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Upside-down/mirrored FLOOR 5 sign & bare railing (int_13), clipped ON-THE-GO sign & pier gap (int_02), raw kitchen brick & ceiling slit (int_08), unframed restroom opening (int_12)",
+        "details": "(a) In int_13, flip/orient the FLOOR 5 stairwell sign right-side-up and left-to-right and mount it cleanly on the upper landing wall clear of the stairs, seal the left horizontal wall slit, and add full stair guardrail balusters, mid-rails & wall-mounted handrail; (b) in int_02, resize/refit the 'SALAD STOP | ON-THE-GO!' sign so zero text clips off the right edge, and seal the vertical black pier seam on the far left; (c) in int_08, seal the continuous black ceiling-wall slit along the right wall, line the adjacent vestibule so zero raw exterior red brick is visible through the doorway, frame the kitchen pass-through doors (also in int_03), and brighten/neutralize kitchen lighting; (d) in int_12, frame the corridor entry doorway cleanly with a privacy baffle/return wall and add stall headrails, chrome latches/hinges, TP dispensers & vanity soap/towel/waste accessories; (e) seal the hairline upper-left ceiling seam in int_10."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Un-floored green grass inside NW/NE wings in cutaway_f1 & cropped/washed-out cutaway_f2",
+        "details": "(a) In cutaway_f1_commons_dining.png, add proper enclosed floor slabs, lined partitions, and plausible rooms across the NW/NE 1-story wings, north receiving corridor, and empty mid-left lobby back room (walk-in coolers/freezers, dry storage, dish room, mail/package office) so zero outdoor green grass or raw exterior brick roofs appear inside the ground-floor footprint; (b) reframe cutaway_f2_overlook_lounge.png to show the 2F commons & tower relationship cleanly without huge blown-out white roof voids."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Cactus-ball indoor plants, monolithic flat-box counters/kitchenette, boxy pancake-cushion sofas & flat chair backs (int_01..07, int_09..11, int_14)",
+        "details": "(a) Replace the spiky green ball plants in int_01 and int_06 with organic multi-stem leafy indoor plants; (b) articulate all monolithic beige/wood counters with millwork reveal panels, recessed toe-kicks, cabinet doors/pulls, and real fixtures (Lobby desk w/ monitors/keyboards/phone + framed heritage art replacing the blank gold rectangle + trimmed back door in int_01; On-The-GO angled POS terminal + stocked grab-and-go beverage coolers/food wraps in int_02; Study Hub kitchenette w/ cabinet doors, pulls, recessed stainless sink/faucet, windowed microwave & fridge in int_07); (c) replace sharp square box sofas + pancake discs + faceted hexagonal pillows (int_06, int_09, int_11) with beveled plush cushions/pillows and replace razor-sharp rectangular chair backs across int_05, int_07, int_10, int_11 with curved ergonomic shells; (d) fix ceiling light strips clipping through maple dining beams in int_05 and enrich dining stations (int_03, int_04, int_05) with textured quarry/wood flooring, woks/pizzas/utensils, tabletop caddies, and wall art."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Blank white monitors/whiteboard (int_07), sparse Dorm Room (int_10), square-window Laundry machines (int_14), untrimmed Corridor doors (int_11) & Rec Lounge props (int_09)",
+        "details": "(a) In int_07, add crisp screen graphics on all 3 computer monitors and the table laptop, plus diagrams/notes/marker tray on the whiteboard; (b) in int_10, upgrade the standard double dorm room with articulated bed frames/headboards/folded comforters, desk drawers/pulls/laptops/books, closet doors/dressers, smooth lamp shades, and wall posters/bulletin board; (c) in int_14, upgrade washers/dryers with circular stainless porthole glass doors, control panels & card readers, add woven laundry baskets w/ folded clothes on a legged folding table, detergent vending & wall signage; (d) in int_11, add door frames, lever handles, room number plaques, textured carpet & cove baseboards along the F5 corridor; (e) in int_09, raise the wall cue rack clear of the ping-pong table, replace the solid white ping-pong bar with a mesh net + paddles/balls, and add recessed pool pockets + rack of balls; (f) enrich Commercial Kitchen (int_08) with commercial range grates/knobs, shelving, prep sink & utensils."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_earhart_hall_0f14209/README.md",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f1_commons_dining.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f2_overlook_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f5_residential_towers.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_01_f1_main_lobby_front_desk.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_02_f1_dining_entry_onthego.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_03_f1_dining_mongolian_stations.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_04_f1_dining_italian_grill_salad.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_05_f1_dining_colonnade_seating.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_06_f2_grand_piano_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_07_f2_study_hub_kitchenette.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_08_f1_commercial_kitchen_dock.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_09_f1_itasca_rec_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_10_f5_standard_double_dorm_room.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_11_f5_corridor_study_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_12_f5_community_restroom_showers.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_13_f5_west_stairwell_tower.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_14_f1_central_laundry_room.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/esri_z19_earhart_clean.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/pinola_earhart_daw05955_L_2026-10-12.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/odyssey_earhart_exterior_2015.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_01_south_center_colonnade.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_02_sw_dining_entrance.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_05_west_south_macarthur.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_12_ne_corner_earhartdr.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_15_se_colonnade_entry.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_earhart_hall_0f14209/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_01_south_hero_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_02_sw_oblique_courtyard_hero.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_03_se_oblique_first_st_hero.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_04_dining_entry_statue_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_05_se_colonnade_portico_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_06_west_macarthur_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_07_east_earhartdr_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_08_nw_oblique_service_wing.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_09_ne_oblique_loading_dock.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_10_north_loading_dock_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_exterior/ext_12_aerial_roof_top.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f1_commons_dining.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f2_overlook_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/cutaway_f5_residential_towers.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_01_f1_main_lobby_front_desk.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_02_f1_dining_entry_onthego.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_03_f1_dining_mongolian_stations.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_04_f1_dining_italian_grill_salad.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_05_f1_dining_colonnade_seating.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_06_f2_grand_piano_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_07_f2_study_hub_kitchenette.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_08_f1_commercial_kitchen_dock.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_09_f1_itasca_rec_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_10_f5_standard_double_dorm_room.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_11_f5_corridor_study_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_12_f5_community_restroom_showers.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_13_f5_west_stairwell_tower.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r01/renders_interior/int_14_f1_central_laundry_room.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Tin-Man cylindrical Amelia Earhart statue & cactus-ball courtyard shrubs (ext_04, ext_05)",
+      "details": "(a) Re-sculpt the Amelia Earhart bronze statue (ext_04 vs pinola) with an organic continuous bronze silhouette (sculpted head/hair, tailored bomber jacket torso w/ collar & waist, natural hand resting on a tapered-blade airplane propeller w/ hub hole, relaxed trousers stride, dark weathered cast-bronze roughness ~0.45) instead of shiny disconnected Tin-Man cylinders/spheres; (b) replace the smooth bright-green balls poked with sparse diamond leaves ('cactus/bowling balls') in ext_04, ext_05, and tower foundation beds with dense, continuous dark-evergreen trimmed boxwood hedges (sv_01, sv_02, sv_15, odyssey)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Mirror-chrome exterior glazing (ext_04, ext_05) & raw red brick visible through inner-tower windows (ext_02, ext_03, ext_08, ext_09, ext_11)",
+      "details": "(a) Reduce outward mirror reflectivity on Dining Court doors and 10-bay South Colonnade glazing (ext_04, ext_05) and tune to deep charcoal-tinted architectural glass with subtle sky reflection and interior depth (pinola, sv_01, odyssey) rather than a funhouse chrome mirror reflecting the statue and shrubs; (b) line the interior backing walls behind all 8 residential tower floors (not just F1/F5) so zero raw exterior red-brown brick shows through the 5-column inner-courtyard windows across ext_02, ext_03, ext_08, ext_09, and ext_11."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "SE portico broken brick parapet wedge, solid white SE exit door & EARHART HALL lettering (ext_01, ext_03, ext_05, ext_10)",
+      "details": "(a) Eliminate the vertical red-brick wedge protruding above the SE residential portico parapet junction (ext_05 right) so the brick parapet runs flat and clean with limestone coping (sv_15); (b) add an upper glass lite, aluminum door frame, and horizontal push-bar to the blank white lower door slab in the SE narrow glazed exit bay (ext_05 vs sv_15); (c) enlarge and sharpen the brushed-aluminum dimensional 'EARHART HALL' letters on the East Tower South brick wall (ext_01, ext_03 vs odyssey) with zero backdrop haze; (d) add black dock seal gaskets, leveler plates, and bay lights to the North loading dock (ext_10) and remove the stray thin green grass strip along the bottom concrete apron."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Upside-down/mirrored FLOOR 5 sign & bare railing (int_13), clipped ON-THE-GO sign & pier gap (int_02), raw kitchen brick & ceiling slit (int_08), unframed restroom opening (int_12)",
+      "details": "(a) In int_13, flip/orient the FLOOR 5 stairwell sign right-side-up and left-to-right and mount it cleanly on the upper landing wall clear of the stairs, seal the left horizontal wall slit, and add full stair guardrail balusters, mid-rails & wall-mounted handrail; (b) in int_02, resize/refit the 'SALAD STOP | ON-THE-GO!' sign so zero text clips off the right edge, and seal the vertical black pier seam on the far left; (c) in int_08, seal the continuous black ceiling-wall slit along the right wall, line the adjacent vestibule so zero raw exterior red brick is visible through the doorway, frame the kitchen pass-through doors (also in int_03), and brighten/neutralize kitchen lighting; (d) in int_12, frame the corridor entry doorway cleanly with a privacy baffle/return wall and add stall headrails, chrome latches/hinges, TP dispensers & vanity soap/towel/waste accessories; (e) seal the hairline upper-left ceiling seam in int_10."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Un-floored green grass inside NW/NE wings in cutaway_f1 & cropped/washed-out cutaway_f2",
+      "details": "(a) In cutaway_f1_commons_dining.png, add proper enclosed floor slabs, lined partitions, and plausible rooms across the NW/NE 1-story wings, north receiving corridor, and empty mid-left lobby back room (walk-in coolers/freezers, dry storage, dish room, mail/package office) so zero outdoor green grass or raw exterior brick roofs appear inside the ground-floor footprint; (b) reframe cutaway_f2_overlook_lounge.png to show the 2F commons & tower relationship cleanly without huge blown-out white roof voids."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Cactus-ball indoor plants, monolithic flat-box counters/kitchenette, boxy pancake-cushion sofas & flat chair backs (int_01..07, int_09..11, int_14)",
+      "details": "(a) Replace the spiky green ball plants in int_01 and int_06 with organic multi-stem leafy indoor plants; (b) articulate all monolithic beige/wood counters with millwork reveal panels, recessed toe-kicks, cabinet doors/pulls, and real fixtures (Lobby desk w/ monitors/keyboards/phone + framed heritage art replacing the blank gold rectangle + trimmed back door in int_01; On-The-GO angled POS terminal + stocked grab-and-go beverage coolers/food wraps in int_02; Study Hub kitchenette w/ cabinet doors, pulls, recessed stainless sink/faucet, windowed microwave & fridge in int_07); (c) replace sharp square box sofas + pancake discs + faceted hexagonal pillows (int_06, int_09, int_11) with beveled plush cushions/pillows and replace razor-sharp rectangular chair backs across int_05, int_07, int_10, int_11 with curved ergonomic shells; (d) fix ceiling light strips clipping through maple dining beams in int_05 and enrich dining stations (int_03, int_04, int_05) with textured quarry/wood flooring, woks/pizzas/utensils, tabletop caddies, and wall art."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Blank white monitors/whiteboard (int_07), sparse Dorm Room (int_10), square-window Laundry machines (int_14), untrimmed Corridor doors (int_11) & Rec Lounge props (int_09)",
+      "details": "(a) In int_07, add crisp screen graphics on all 3 computer monitors and the table laptop, plus diagrams/notes/marker tray on the whiteboard; (b) in int_10, upgrade the standard double dorm room with articulated bed frames/headboards/folded comforters, desk drawers/pulls/laptops/books, closet doors/dressers, smooth lamp shades, and wall posters/bulletin board; (c) in int_14, upgrade washers/dryers with circular stainless porthole glass doors, control panels & card readers, add woven laundry baskets w/ folded clothes on a legged folding table, detergent vending & wall signage; (d) in int_11, add door frames, lever handles, room number plaques, textured carpet & cove baseboards along the F5 corridor; (e) in int_09, raise the wall cue rack clear of the ping-pong table, replace the solid white ping-pong bar with a mesh net + paddles/balls, and add recessed pool pockets + rack of balls; (f) enrich Commercial Kitchen (int_08) with commercial range grates/knobs, shelving, prep sink & utensils."
+    }
+  ],
+  "uncertainties": [
+    "North Loading Dock street-level details are reconstructed from Esri z19 leaf-off aerial, 2018 3DEP LiDAR NDHM, GIS FID 61 dock notches, and NE oblique sv_12; private residential floors and commercial kitchen interiors are plausible reconstructions calibrated to earhart_standard_room_layout.svg and Purdue Dining documentation."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_earhart_hall_0f14209.blend independently verified as 20786450b0b66d30ada7930b51930fd06338029936b98030008d181756e391ff (4,415,373 bytes, real .blend), matching r01/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "24 primary visual & GIS/LiDAR sources verified (esri_z19_earhart_clean.png, pinola, odyssey, sv_01..16, GIS FID 61, 2018 3DEP LiDAR NDHM, earhart_standard_room_layout.svg)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "3 exterior findings (EXT-R1-1..3) and 4 interior findings (INT-R1-1..4) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA 20786450b0b66d30ada7930b51930fd06338029936b98030008d181756e391ff confirms 96 objects (7 meshes, 89 lights), 0 strays, 0 cameras, 0 fonts, 0/89 bad visible lights; r01/fresh_open_check.json confirms 0/0 SAT overlaps across 146,686 faces and 0/1,538 blocked glazing; 29/29 PNG renders strictly post-date .blend mtime (dt = +103.7s to +1346.5s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_earhart_hall_0f14209 and Collection Asset_massing_earhart_hall_0f14209 with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 9/9 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms identity world bounds [-1001.07, -213.96, -0.14] to [-907.93, -135.79, 26.63] aligned with Purdue GIS FID 61 and 2018 3DEP LiDAR heights."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
