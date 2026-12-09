@@ -1,0 +1,95 @@
+{
+  "asset_path": "modular/buildings/convergence_center.blend",
+  "asset_bytes": 7071445,
+  "asset_sha256": "75355eb45f4148eff8425302e6bd3d4e6ef03a0344bf1f76bdf8353eaa3c0a05",
+  "contract": {
+    "scene_name": "Scene",
+    "scene_ok": true,
+    "sole_collection": "Asset_convergence_center",
+    "sole_collection_ok": true,
+    "coll_props": {
+      "building_id": "convergence_center",
+      "source_feature_id": 946,
+      "placement_origin_xy_m": [
+        -1131.698568664057,
+        -405.52500592356535
+      ],
+      "local_coordinates": true
+    },
+    "root_ok": true,
+    "total_objects": 76,
+    "mesh_objects": 7,
+    "light_objects": 68,
+    "total_verts": 99208,
+    "total_faces": 79968,
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0,
+    "unparented": [],
+    "preview_objs": [],
+    "massing_datablocks": 0,
+    "packed_images": 26,
+    "unpacked_images": [],
+    "bounds_m": {
+      "x": [
+        -20.4,
+        22.827
+      ],
+      "y": [
+        -51.5,
+        44.4
+      ],
+      "z": [
+        0.0,
+        23.45
+      ]
+    }
+  },
+  "sat": {
+    "4mm": {
+      "diff_mat": 0,
+      "cross_obj": 0,
+      "same_obj": 0,
+      "top_groups": [],
+      "top_diff": [],
+      "top_cross": [],
+      "top_same": []
+    },
+    "6mm": {
+      "diff_mat": 0,
+      "cross_obj": 0,
+      "same_obj": 0,
+      "top_groups": [],
+      "top_diff": [],
+      "top_cross": [],
+      "top_same": []
+    }
+  },
+  "integrity": {
+    "total_closed_shells": 11233,
+    "inverted_shells": 0,
+    "inverted_samples": [],
+    "non_manifold_edges": 0,
+    "non_manifold_objs": [],
+    "smooth_90deg_faces": 0
+  },
+  "floating": {
+    "total_components": 11233,
+    "grounded_components": 11233,
+    "floating_gt_18mm": 0,
+    "floating_groups": [],
+    "floating_samples": []
+  },
+  "glazing_lighting_uv": {
+    "ext_glazing_panes": 1758,
+    "blocked_ext_panes": 0,
+    "blocked_samples": [],
+    "sky_leaks": 0,
+    "sky_leak_samples": [],
+    "visible_area_lights": 0,
+    "mirrored_sign_art_uvs": 0,
+    "mirrored_samples": [],
+    "flat_2node_materials": 0,
+    "flat_samples": []
+  }
+}

@@ -1,0 +1,29 @@
+# R208 Convergence Center for Innovation and Collaboration (`convergence_center`) — Second-Pass `revision_r01` Changelog
+
+## Overview
+Complete ground-up museum-grade second-pass rebuild of **Convergence Center for Innovation and Collaboration** (`101 Foundry Drive`, Discovery Park District, West Lafayette, IN 47906; Purdue GIS `FID 946`), replacing the first-pass single-floor placeholder with a photorealistic 5-story architectural exterior and complete furnished 5-story interior verified against 19 primary visual and geospatial sources (`Esri z19`, `GIS FID 946`, official CSO Architects & Purdue photos, and 11 March/May 2026 Google Street View captures covering all 4 facades).
+
+## Exterior Architecture Upgrades (100% Source-Matched)
+- **Exact 3-Zone Stepped FID 946 Footprint & Massing:** Preserved exact `Asset_convergence_center` collection, custom properties (`building_id`, `source_feature_id=946`, `placement_origin_xy_m`, `local_coordinates=True`), `AssetRoot_convergence_center` at `(0, 0, 0)`, and exact North Wing / Recessed Connector / South Wing geometry (`Z_min = 0.0000 m`, parapet `Z = 21.25 m`, rooftop mechanical screen `Z = 23.45 m`).
+- **Iconic SW 2-Story Cantilevered White L-Portal & Double-Height Glass Atrium:** Column-free white ACM cantilevered frame (`1.65 m` projection) wrapping the South and West curtain walls, with a steel-framed glass entrance canopy and illuminated 3D `CONVERGENCE` channel letters.
+- **Iconic 4-Story NW `DISCOVERY PARK DISTRICT` Corner Tower:** Two-sided vertical perforated backlit corner blade rising from the L1 silver canopy (`Z = 4.53 m`) to `Z = 21.85 m` above the parapet with crisp, right-reading packed-RGBA typography.
+- **Authentic Multi-Zone Cladding & Fenestration Rhythm:**
+  - North Wing L1 recessed warm russet brick piers & limestone plinths beneath a projecting silver-grey ACM canopy; L2–L4 smooth pale-silver ACM panels; L5 dark vertical ribbed metal cladding with West roof-edge illuminated `CONVERGENCE` channel sign (`6` North, `11` West, `12` East 4-pane dark-bronze windows per floor).
+  - Central Recessed Connector featuring both West & East L1 steel-framed glass `CONVERGENCE` entrance canopies and L2–L5 4-story translucent white perforated metal veil screens proud of recessed glazing.
+  - South Wing clad in vertical ribbed light-silver metal panels (`8` South L3–L5 windows, `3` South East L1–L2 bays, `3` West L3–L5 bays, `3` East L1–L5 bays).
+- **Roof & Site Plaza:** Flat white TPO membrane, dark-charcoal parapet coping, massive central rectangular louvered mechanical screen enclosing twin rows of packaged AHUs, South Main Plaza with dark promenade stripes, both freestanding two-tone `convergence / 101 Foundry Drive` monument signs (South Plaza & NW corner), planter beds, modern wood-and-concrete benches, bistro tables, bike racks, West Foundry Dr patio railing, and East Kohler backup generator screened by evergreen arborvitaes.
+
+## Complete 5-Story Furnished Interior Upgrades
+- **Floor 1 Grand Double-Height Innovation Atrium (CSO Photo Match):** Matte-black structural steel I-beam columns & girders, slatted warm wood acoustic walls, twin fluted white `CONVERGENCE` reception desks backed by the signature black geometric-lattice media screen, vibrant mid-century lounge groupings (mustard, burgundy, slate-blue, teal, orange, charcoal tufted bench, walnut tables), and suspended spherical globe pendants.
+- **Floor 1 SW Glass-Walled Innovation Conference Room (CSO Photo Match):** Iconic white cylindrical structural columns, dark herringbone woven carpet, 4 long rows of walnut training tables & white/black chairs, 85" wall display monitor, suspended linear LED light bars, and full-height interior glass wall into the Atrium.
+- **Floor 1 Connector Feature Stair, NW Foundry Café & Carr Workplaces:** Open oak-and-steel feature stair rising to Floor 2, Foundry Café espresso bar/machine/pastry case/slatted backbar/bistro seating, West-Mid startup pitch room, and East Carr Workplaces coworking bays.
+- **Floor 2 Mezzanine Overlook, Sky-View Boardroom & Carr Offices:** U-shaped mezzanine with matte-black cable guardrails overlooking the Atrium, glass-walled 2F Sky-View Executive Boardroom with wood-slat acoustic ceiling, North breakroom kitchenette with tiled backsplash & stainless fridge, and pier-aligned glass-front perimeter suites.
+- **Floors 3, 4 & 5 Innovation Suites, Panoramic Boardrooms & Central Core:** Full South Wing panoramic executive boardrooms & lounges, glass-front perimeter offices, open innovation workstations, North breakrooms, and a continuous 5-story Central Core featuring a 3-car brushed-stainless passenger elevator bank (packed-RGBA floor indicators `"1"`–`"5"` & lit hall call buttons), tiled Men's & Women's restrooms (walnut/quartz vanities with 3 carved hollow recessed porcelain sinks, chrome faucets, backlit mirrors, grounded headrailed stalls & Men's urinals), and 2 enclosed U-shaped concrete fire stairwells with continuous diagonal sloped steel handrails.
+
+## Verifier-Parity Fresh-Open Blender 5.3.1 Technical Audit (`inspection_report.json`)
+All 16 technical gates passed at **literal zeroes**:
+- Contract: `scene_ok=True`, `sole_collection_ok=True`, `root_ok=True`, `0` unparented/cameras/fonts/libs/preview/`massing` datablocks, `26/26` packed RGBA textures.
+- Strict 2D-clipped same-facing BVH SAT: `4 mm` **`0 / 0 / 0`** (`diff / cross / same`), `6 mm` **`0 / 0 / 0`**.
+- Mesh integrity: **`0 / 11,233`** inverted closed shells, **`0`** non-manifold edges, **`0`** smooth 90° box faces.
+- Connected-component grounding (`> 18 mm`): **`0 / 11,233`** floating components.
+- Glazing, lighting & UVs: **`0 / 1,758`** blocked exterior panes, **`0`** upward sky leaks, **`0 / 68`** visible AREA lights, **`0`** mirrored signage/art UVs, **`0`** flat 2-node materials.
