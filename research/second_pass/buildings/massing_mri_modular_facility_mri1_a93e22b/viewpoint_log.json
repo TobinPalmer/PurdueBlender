@@ -1,0 +1,242 @@
+{
+  "building_id": "massing_mri_modular_facility_mri1_a93e22b",
+  "coordinate_frame_note": "Asset uses campus world coordinates (identity transform) over Purdue GIS FID 918 centroid (-147.2623, -690.9442) m, rotated 1.3405 deg CW from cardinal (+u = building East along az 91.34 deg, +v = building North along az 1.34 deg, +Z = metres above entrance threshold datum 188.52 m NAVD88). Note: physical building in 2023 ortho / 2018 LiDAR sits at (-145.51, -692.00) m; building_uvz_m below is given relative to the building's own center so matched-view cameras transfer directly to FID 918.",
+  "fid918_centroid_campus_xy_m": [
+    -147.2623,
+    -690.9442
+  ],
+  "principal_axis_cw_deg": 1.3405,
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_2023",
+      "source_id": "S01",
+      "type": "orthophoto_nadir",
+      "capture_date": "2023-02-11",
+      "building_uvz_m": [
+        0.0,
+        0.0,
+        600.0
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -147.26,
+        -690.94,
+        600.0
+      ],
+      "compass_bearing_deg": 0.0,
+      "camera_height_m": 600.0,
+      "distance_m": 600.0,
+      "perspective": "nadir_orthographic",
+      "faces_covered": [
+        "roof_deck_and_seams",
+        "parapet_coping_west_south_east",
+        "open_north_gutter_edge",
+        "rooftop_rtus_1_to_4_and_vents",
+        "site_walks_and_east_chiller_yard"
+      ],
+      "visibility_limits": "7.62 cm GSD nadir view; vertical facade walls not resolved."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "building_uvz_m": [
+        0.0,
+        0.0,
+        1200.0
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -147.26,
+        -690.94,
+        1200.0
+      ],
+      "compass_bearing_deg": null,
+      "camera_height_m": 1200.0,
+      "distance_m": 1200.0,
+      "perspective": "3d_point_cloud",
+      "faces_covered": [
+        "roof_deck_1.18deg_slope",
+        "west_south_east_parapet_heights",
+        "open_north_gutter_height",
+        "rtu_and_vent_heights",
+        "perimeter_ground_grades"
+      ],
+      "visibility_limits": "0.35-0.50 m point spacing; does not capture vertical window mullions under eaves."
+    },
+    {
+      "view_id": "V03_SW_OBLIQUE_MN_2016",
+      "source_id": "S03",
+      "type": "ground_photo_zero_tilt",
+      "capture_date": "2016-10",
+      "building_uvz_m": [
+        -21.5,
+        -24.0,
+        1.65
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -169.32,
+        -714.43,
+        1.65
+      ],
+      "compass_bearing_deg": 38.0,
+      "focal_mm_35mm_equiv": 32.0,
+      "camera_height_m": 1.65,
+      "distance_m": 21.5,
+      "perspective": "two_point_oblique_sw",
+      "faces_covered": [
+        "west_facade_full_E3",
+        "south_facade_full_E2",
+        "sw_corner_masonry_and_bands"
+      ],
+      "visibility_limits": "Zero-tilt unobstructed view of West and South walls; taken immediately prior to SW corner 'MRI' letters and window blinds."
+    },
+    {
+      "view_id": "V04_SW_CLOSE_HHS_SIGN",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "c. 2016-2017",
+      "building_uvz_m": [
+        -17.5,
+        -17.8,
+        1.65
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -165.17,
+        -708.33,
+        1.65
+      ],
+      "compass_bearing_deg": 44.0,
+      "focal_mm_35mm_equiv": 28.0,
+      "camera_height_m": 1.65,
+      "distance_m": 13.5,
+      "perspective": "close_oblique_sw",
+      "faces_covered": [
+        "sw_corner_mri_letters_west_and_south",
+        "south_facade_full_E2",
+        "west_facade_south_80pct_E3"
+      ],
+      "visibility_limits": "Crops northernmost ~3.5 m of West facade north of Door W1; unobstructed close-up of SW signage, blinds, and Door S3."
+    },
+    {
+      "view_id": "V05_SE_OBLIQUE_GSV_2026",
+      "source_id": "S05",
+      "type": "street_level_rectilinear",
+      "capture_date": "2026-03",
+      "gps_lat_lon": [
+        40.4210536,
+        -86.9150935
+      ],
+      "building_uvz_m": [
+        27.62,
+        -12.06,
+        2.5
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -119.93,
+        -703.64,
+        2.5
+      ],
+      "compass_bearing_deg": 321.1,
+      "focal_mm_35mm_equiv": 22.0,
+      "camera_height_m": 2.5,
+      "distance_m": 34.5,
+      "perspective": "oblique_se",
+      "faces_covered": [
+        "east_facade_full_E1",
+        "south_facade_oblique_E2",
+        "east_chiller_fence_and_risers"
+      ],
+      "visibility_limits": "Shrubs and wood chiller fence screen Z = 0..1.85 m along northern half of East wall (s = 5.5..17.07 m)."
+    },
+    {
+      "view_id": "V06_ENE_CORNER_GSV_2026",
+      "source_id": "S06",
+      "type": "street_level_rectilinear",
+      "capture_date": "2026-03",
+      "gps_lat_lon": [
+        40.4212298,
+        -86.9150458
+      ],
+      "building_uvz_m": [
+        31.2,
+        7.59,
+        2.5
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -115.89,
+        -684.08,
+        2.5
+      ],
+      "compass_bearing_deg": 312.2,
+      "focal_mm_35mm_equiv": 22.0,
+      "camera_height_m": 2.5,
+      "distance_m": 36.0,
+      "perspective": "oblique_ene",
+      "faces_covered": [
+        "ne_corner_parapet_end_E1_E0",
+        "north_alley_gap_to_nlsn"
+      ],
+      "visibility_limits": "Generator and wood fence screen lower NE wall below Z ~ 2.6 m."
+    },
+    {
+      "view_id": "V07_WSW_UNIVERSITY_ST_GSV_2026",
+      "source_id": "S07",
+      "type": "street_level_rectilinear",
+      "capture_date": "2026-03",
+      "gps_lat_lon": [
+        40.4210361,
+        -86.9160482
+      ],
+      "building_uvz_m": [
+        -53.28,
+        -15.9,
+        2.5
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -200.9,
+        -705.59,
+        2.5
+      ],
+      "compass_bearing_deg": 40.4,
+      "focal_mm_35mm_equiv": 22.0,
+      "camera_height_m": 2.5,
+      "distance_m": 54.0,
+      "perspective": "distant_oblique_wsw",
+      "faces_covered": [
+        "west_facade_E3",
+        "sw_corner_silhouette_vs_nlsn"
+      ],
+      "visibility_limits": "54 m distant view; bare oak tree crown partially crosses upper SW corner."
+    },
+    {
+      "view_id": "V08_WNW_UNIVERSITY_ST_GSV_2026",
+      "source_id": "S08",
+      "type": "street_level_rectilinear",
+      "capture_date": "2026-03",
+      "gps_lat_lon": [
+        40.4213064,
+        -86.9160451
+      ],
+      "building_uvz_m": [
+        -53.72,
+        14.11,
+        2.5
+      ],
+      "fid918_matched_campus_xyz_m": [
+        -200.64,
+        -675.58,
+        2.5
+      ],
+      "compass_bearing_deg": 67.4,
+      "focal_mm_35mm_equiv": 22.0,
+      "camera_height_m": 2.5,
+      "distance_m": 53.5,
+      "perspective": "distant_oblique_wnw",
+      "faces_covered": [
+        "west_facade_north_end_E3",
+        "nw_alley_fence_and_nlsn_1story_comparison"
+      ],
+      "visibility_limits": "Evergreen trees screen middle section of West wall (s = 4..12 m)."
+    }
+  ]
+}

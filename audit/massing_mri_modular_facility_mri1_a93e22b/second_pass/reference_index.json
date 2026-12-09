@@ -1,0 +1,563 @@
+{
+  "building_id": "massing_mri_modular_facility_mri1_a93e22b",
+  "building_name": "MRI Modular Facility (MRI1 / PMRI \u2014 Purdue Magnetic Resonance Imaging Facility)",
+  "rank": 116,
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "gis_fid": 918,
+  "bldg_abbr": "PMRI",
+  "alt_code": "MRI1",
+  "building_number": "1697",
+  "address": "750 S. University Street, West Lafayette, IN 47907",
+  "source_count": 14,
+  "sources": [
+    {
+      "source_id": "S01",
+      "title": "Indiana GIO 2023 3-inch (0.0762 m) Leaf-Off Orthophoto (via Esri World Imagery Zoom 20) + GIS/LiDAR Datum Overlay",
+      "provider": "Indiana Geographic Information Office (IGIO) / Esri World Imagery MapServer (Layer 4 OBJECTID 1294854, NICE_NAME Indiana2023)",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/395362/271128",
+      "citation_query_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4/query?geometry=-86.9154364,40.4211775&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&f=json",
+      "author_or_credits": "Indiana GIO, Esri, Maxar, Earthstar Geographics",
+      "license_or_terms": "Public state orthophoto / Esri World Imagery academic research viewing snapshot",
+      "capture_date": "2023-02-11",
+      "retrieval_date": "2026-12-09",
+      "crs": "EPSG:3857 Web Mercator tiles reprojected to campus XY (m); published horizontal accuracy 0.15 m, ground sample distance 0.0762 m",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s01_igio_2023_ortho_z20_clean.jpg",
+          "width": 1400,
+          "height": 1160,
+          "bytes": 211369,
+          "sha256": "5b435f0867a441bfb5e8f60bdf95c48715431f0140bda26096e9f6628d825e60"
+        },
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s01b_igio_2023_gis_lidar_overlay.jpg",
+          "width": 1400,
+          "height": 1160,
+          "bytes": 228104,
+          "sha256": "9974d3d0eddb49c1d537872ac86f56138ea18af6473b3ffd5d05abb9dc0a35e3"
+        }
+      ],
+      "faces_and_features_shown": [
+        "roof_membrane_and_modular_seams",
+        "parapet_coping_u_shape_west_south_east",
+        "open_north_gutter_edge_and_nlsn_alley",
+        "all_4_rooftop_hvac_rtus_and_4_vents",
+        "east_fenced_chiller_yard_and_walkways"
+      ],
+      "viewpoint": {
+        "type": "near_nadir_orthophoto",
+        "campus_xy_m": [
+          -145.5,
+          -692.0
+        ],
+        "building_uvz_m": [
+          0.0,
+          0.0,
+          600.0
+        ],
+        "bearing_deg": 0.0
+      },
+      "measurement_method": "20 px/m (5 cm/px) affine tile mosaic registered to WGS84/campus XY; cross-checked against verified neighbor NLSN FID 250 and 2018 3DEP LiDAR",
+      "uncertainty_and_limitations": "Near-nadir winter ortho (+/-0.15 m horizontal accuracy); demonstrates that Purdue GIS FID 918 is offset ~1.75 m West and ~1.06 m North from the physical structure in ortho/LiDAR."
+    },
+    {
+      "source_id": "S02",
+      "title": "USGS 3DEP / Indiana Statewide QL2 Airborne LiDAR Point Cloud (in2018_29951880_12.copc.laz) Plan & Cross-Sections",
+      "provider": "USGS 3D Elevation Program (3DEP) / Indiana Statewide LiDAR (Tippecanoe County QL2)",
+      "url": "https://tnmaccess.nationalmap.gov/api/v1/products?bbox=-86.9165,40.4202,-86.9144,40.4222&datasets=Lidar%20Point%20Cloud%20(LPC)",
+      "author_or_credits": "USGS / State of Indiana GIO (public domain)",
+      "license_or_terms": "Public domain (US/State government geospatial data)",
+      "capture_date": "2018-04-20 (LAZ header creation 2018-10-19; flown 18 months after MRI1 Oct 2016 completion)",
+      "retrieval_date": "2026-12-09",
+      "crs": "COMPD_CS NAD83(HARN) / Indiana West (ftUS, EPSG:2968) + NAVD88 height - Geoid12B (ftUS)",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s02_3dep_2018_lidar_plan_and_sections.jpg",
+          "width": 1520,
+          "height": 1060,
+          "bytes": 350897,
+          "sha256": "812a5395ae2fe4ac9380d82c2b3148b73d657ad89c3e38c376e6bfdc75ef85ac"
+        }
+      ],
+      "faces_and_features_shown": [
+        "perimeter_sidewalk_and_curb_ground_elevations",
+        "shed_roof_deck_plane_1.18_deg_south_to_north",
+        "three_sided_parapet_rim_west_south_east",
+        "open_north_gutter_edge_z_3.28m",
+        "four_rooftop_rtus_and_quench_vents_heights",
+        "east_chiller_yard_and_nlsn_pilot_plant_height_comparison"
+      ],
+      "viewpoint": {
+        "type": "airborne_lidar",
+        "campus_xy_m": [
+          -145.5,
+          -692.0
+        ],
+        "building_uvz_m": [
+          0.0,
+          0.0,
+          1200.0
+        ],
+        "bearing_deg": null
+      },
+      "measurement_method": "Exact pyproj WKT compound CRS transformation; 937-point RANSAC/LSTSQ plane fit on interior roof deck (RMSE = 0.019 m); connected-component clustering of rooftop equipment.",
+      "uncertainty_and_limitations": "QL2 vertical accuracy +/-0.05-0.10 m, nominal point spacing ~0.35-0.50 m (small <0.25 m pipes get 1-3 returns; parapet outer width includes ~0.25 m laser footprint dilation)."
+    },
+    {
+      "source_id": "S03",
+      "title": "Meyer Najem Construction Portfolio \u2014 SW Corner Architectural Photograph (Substantial Completion, Fall 2016)",
+      "provider": "Meyer Najem Construction (Design-Build Contractor Portfolio: Purdue Research Foundation, Purdue University MRI Facility)",
+      "url": "https://www.meyer-najem.com/wp-content/uploads/2026/09/0002Exter_medium.jpg",
+      "page_url": "https://www.meyer-najem.com/portfolio/higher-education-construction/higher-education-3/",
+      "author_or_credits": "Meyer Najem Construction",
+      "license_or_terms": "Publicly posted contractor portfolio reference snapshot (downscaled for academic verification)",
+      "capture_date": "c. October 2016 (immediately upon exterior completion, prior to corner MRI lettering and interior blinds)",
+      "retrieval_date": "2026-12-09",
+      "crs": "Zero-tilt perspective photograph (SW arris verticality error 0.00 deg over 338 px)",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s03_meyer_najem_2016_sw_oblique.jpg",
+          "width": 1280,
+          "height": 675,
+          "bytes": 219611,
+          "sha256": "1dbb911354c5524396095598f98b5835dd29b1a26b7467958c6a6c8e1165feaf"
+        }
+      ],
+      "faces_and_features_shown": [
+        "west_facade_full_nw_to_sw_17.07m",
+        "south_facade_full_sw_to_se_20.71m",
+        "all_68_brick_courses_and_5_limestone_courses_unobstructed",
+        "west_flush_service_door_w1_and_window_w2",
+        "south_windows_s1_s2_s4_s5_s6_and_asymmetric_entrance_s3",
+        "nw_alley_wood_privacy_fence"
+      ],
+      "viewpoint": {
+        "type": "ground_photo_zero_tilt",
+        "campus_xy_m": [
+          -167.2,
+          -714.4
+        ],
+        "building_uvz_m": [
+          -21.5,
+          -24.0,
+          1.65
+        ],
+        "bearing_deg": 38.0,
+        "distance_m": 21.5
+      },
+      "measurement_method": "Direct modular brick-course counting (5.412 px/course at SW arris) + 8-DOF homography rectification to 60 px/m orthographic planes.",
+      "uncertainty_and_limitations": "Captured just before pin-mounted SW corner 'MRI' letters and window blinds were installed (resolved by S04); East and North facades not visible."
+    },
+    {
+      "source_id": "S04",
+      "title": "Purdue HHS Life Science MRI Facility Official Exterior Banner \u2014 SW Corner Close Oblique with 'MRI' Signage",
+      "provider": "Purdue University College of Health and Human Sciences \u2014 Life Science MRI Facility",
+      "url": "https://www.purdue.edu/hhs/mri/images/MRI-Facility.JPG",
+      "page_url": "https://www.purdue.edu/hhs/mri/Locations/index.html",
+      "author_or_credits": "Purdue University Life Science MRI Facility",
+      "license_or_terms": "Official Purdue University public facility webpage image",
+      "capture_date": "c. late 2016-2017 (post-occupancy; blinds and SW corner 'MRI' letters installed)",
+      "retrieval_date": "2026-12-09",
+      "crs": "Ground-level perspective photograph (1506x613 px)",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s04_purdue_hhs_sw_corner_mri_sign.jpg",
+          "width": 1506,
+          "height": 613,
+          "bytes": 209939,
+          "sha256": "f443d32b5d95580dd080051de4dd02259d09eae7dda343e05d794b38dd49dc48"
+        }
+      ],
+      "faces_and_features_shown": [
+        "sw_corner_pin_mounted_brushed_aluminum_mri_letters_west_and_south",
+        "south_facade_full_sw_to_se_with_blinds_and_card_reader",
+        "west_facade_door_w1_to_sw_corner_in_shade"
+      ],
+      "viewpoint": {
+        "type": "ground_photo",
+        "campus_xy_m": [
+          -163.2,
+          -708.2
+        ],
+        "building_uvz_m": [
+          -17.5,
+          -17.8,
+          1.65
+        ],
+        "bearing_deg": 44.0,
+        "distance_m": 13.5
+      },
+      "measurement_method": "8-DOF homography rectification (60 px/m) cross-checked with S03 (bay positions agree within <=0.08 m).",
+      "uncertainty_and_limitations": "Left frame crops the northernmost ~3.5 m of the West wall north of Door W1 (fully covered in S03 and S08)."
+    },
+    {
+      "source_id": "S05",
+      "title": "March 2026 Leaf-Off Street-Level Rectilinear View \u2014 SE Oblique Showing Full East & South Facades",
+      "provider": "Repository existing NLSN second-pass archive (audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_east_oblique.jpg, pano PxJELHWPLBDGOnLhsnZHXQ)",
+      "url": "git:origin/master:audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_east_oblique.jpg",
+      "author_or_credits": "Google Street View capture archived in PurdueBlender repository (NLSN second-pass sources)",
+      "license_or_terms": "Existing repository reference archive (AGENT_BRIEF.md section 6)",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09",
+      "crs": "WGS84 camera GPS (40.4210536, -86.9150935), bearing 321.1 deg",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s05_gsv_2026_03_se_east_and_south.jpg",
+          "width": 1280,
+          "height": 860,
+          "bytes": 210597,
+          "sha256": "de655ae70e4d06585e12c20eabd26abbeb995837f5b2dd86a2cfa3be9d8c8a25"
+        }
+      ],
+      "faces_and_features_shown": [
+        "east_facade_full_se_to_ne_17.07m",
+        "east_window_e1_single_glazed_door_e2_window_e3",
+        "east_wall_three_sconces_and_vertical_chiller_risers",
+        "east_fenced_chiller_yard_and_generac_generator_context",
+        "south_facade_oblique_confirmation_2026"
+      ],
+      "viewpoint": {
+        "type": "street_level_rectilinear",
+        "campus_xy_m": [
+          -118.18,
+          -704.7
+        ],
+        "building_uvz_m": [
+          27.62,
+          -12.06,
+          2.5
+        ],
+        "bearing_deg": 321.1,
+        "distance_m": 34.5
+      },
+      "measurement_method": "8-DOF homography rectification of East facade (SE coping/lintel to NE coping/lintel) at 60 px/m.",
+      "uncertainty_and_limitations": "Foundation shrubs and wooden chiller fence screen the lower Z = 0..1.85 m brick/sill zone on the northern half of the East wall (s = 5.5..17.07 m)."
+    },
+    {
+      "source_id": "S06",
+      "title": "March 2026 Leaf-Off Street-Level View \u2014 ENE Oblique of NE Corner Parapet Termination & NLSN Alley",
+      "provider": "Repository existing NLSN second-pass archive (gsv_east_south.jpg, pano -yzL9VO0TggbXIyqmYneBA)",
+      "url": "git:origin/master:audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_east_south.jpg",
+      "author_or_credits": "Google Street View capture archived in PurdueBlender repository",
+      "license_or_terms": "Existing repository reference archive (AGENT_BRIEF.md section 6)",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09",
+      "crs": "WGS84 camera GPS (40.4212298, -86.9150458), bearing 312.2 deg",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s06_gsv_2026_03_east_south_ne_corner.jpg",
+          "width": 1280,
+          "height": 860,
+          "bytes": 233497,
+          "sha256": "0e130efa6bd992924099cfc754e9789605721c5a203269450ffc1f79c3c59452"
+        }
+      ],
+      "faces_and_features_shown": [
+        "ne_corner_parapet_and_limestone_frieze_termination",
+        "north_service_alley_clearance_to_nlsn_pilot_plant",
+        "east_generac_generator_and_wood_fence_context"
+      ],
+      "viewpoint": {
+        "type": "street_level_rectilinear",
+        "campus_xy_m": [
+          -114.14,
+          -685.14
+        ],
+        "building_uvz_m": [
+          31.2,
+          7.59,
+          2.5
+        ],
+        "bearing_deg": 312.2,
+        "distance_m": 36.0
+      },
+      "measurement_method": "Visual corner termination & relative height cross-check against NLSN 2-story Pilot Plant (Z = 10.60 m).",
+      "uncertainty_and_limitations": "Lower East/NE wall screened by emergency generator housing and wood fence."
+    },
+    {
+      "source_id": "S07",
+      "title": "March 2026 Leaf-Off Street-Level View \u2014 WSW View Across S. University Street",
+      "provider": "Repository existing NLSN second-pass archive (gsv_south_west_oblique.jpg, pano kl6QhLLH_g_r0mpwDZHbmg)",
+      "url": "git:origin/master:audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_south_west_oblique.jpg",
+      "author_or_credits": "Google Street View capture archived in PurdueBlender repository",
+      "license_or_terms": "Existing repository reference archive (AGENT_BRIEF.md section 6)",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09",
+      "crs": "WGS84 camera GPS (40.4210361, -86.9160482), bearing 40.4 deg",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s07_gsv_2026_03_sw_university_st.jpg",
+          "width": 1280,
+          "height": 860,
+          "bytes": 202550,
+          "sha256": "f8498baa7f29f2ebf7cdace3b9544b9575d8151744517510fdf5a818e0f0eb1c"
+        }
+      ],
+      "faces_and_features_shown": [
+        "west_facade_2026_condition_window_w2_and_nw_fence",
+        "overall_height_ratio_vs_nlsn_3_story_and_2_story_masses"
+      ],
+      "viewpoint": {
+        "type": "street_level_rectilinear",
+        "campus_xy_m": [
+          -199.15,
+          -706.65
+        ],
+        "building_uvz_m": [
+          -53.28,
+          -15.9,
+          2.5
+        ],
+        "bearing_deg": 40.4,
+        "distance_m": 54.0
+      },
+      "measurement_method": "2026 current-condition verification of West facade and NW wood alley fence.",
+      "uncertainty_and_limitations": "Distant (54 m) with bare oak tree branches partially crossing upper SW brickwork."
+    },
+    {
+      "source_id": "S08",
+      "title": "March 2026 Leaf-Off Street-Level View \u2014 WNW View of NW Corner & NLSN SW Skirt Adjacency",
+      "provider": "Repository existing NLSN second-pass archive (gsv_west_south.jpg, pano 1Ltl9OYWhZq4Gx_4tr0o8Q)",
+      "url": "git:origin/master:audit/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/gsv_west_south.jpg",
+      "author_or_credits": "Google Street View capture archived in PurdueBlender repository",
+      "license_or_terms": "Existing repository reference archive (AGENT_BRIEF.md section 6)",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09",
+      "crs": "WGS84 camera GPS (40.4213064, -86.9160451), bearing 67.4 deg",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s08_gsv_2026_03_west_south_nw_corner.jpg",
+          "width": 1280,
+          "height": 860,
+          "bytes": 217721,
+          "sha256": "d44fb97c9bd288be4477cb61c596e5cd9b0957dd4e5dc210e0bb2577ccdf0db7"
+        }
+      ],
+      "faces_and_features_shown": [
+        "west_facade_north_half_and_nw_corner",
+        "parapet_height_comparison_against_nlsn_1_story_sw_wing_5.25m"
+      ],
+      "viewpoint": {
+        "type": "street_level_rectilinear",
+        "campus_xy_m": [
+          -198.89,
+          -676.63
+        ],
+        "building_uvz_m": [
+          -53.72,
+          14.11,
+          2.5
+        ],
+        "bearing_deg": 67.4,
+        "distance_m": 53.5
+      },
+      "measurement_method": "Confirms MRI1 parapet (4.72 m) sits ~0.5 m lower than NLSN 1-story SW wing parapet (5.25 m) and shows NW alley wood fence.",
+      "uncertainty_and_limitations": "Conifer trees screen central portion of West facade (fully visible in S03)."
+    },
+    {
+      "source_id": "S09",
+      "title": "Purdue HHS MRI Facility Campus Location Map & Parking Guide",
+      "provider": "Purdue University College of Health and Human Sciences \u2014 Life Science MRI Facility",
+      "url": "https://www.purdue.edu/hhs/mri/Locations/Location.jpg",
+      "page_url": "https://www.purdue.edu/hhs/mri/Locations/index.html",
+      "author_or_credits": "Purdue University",
+      "license_or_terms": "Official Purdue University public facility map",
+      "capture_date": "c. 2016",
+      "retrieval_date": "2026-10-26 / 2026-12-09",
+      "crs": "Schematic campus map",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s09_purdue_hhs_location_map.jpg",
+          "width": 736,
+          "height": 704,
+          "bytes": 52802,
+          "sha256": "8837508d050f8bc7b5d7292d1d92d8cde01022d2d195d3176255be6195ea0f0f"
+        }
+      ],
+      "faces_and_features_shown": [
+        "official_address_750_s_university_street",
+        "subject_parking_two_mri_spaces_in_front_lot"
+      ],
+      "viewpoint": {
+        "type": "map_diagram",
+        "campus_xy_m": null,
+        "building_uvz_m": null,
+        "bearing_deg": 0.0
+      },
+      "measurement_method": "Context and visitor parking/entrance functional verification.",
+      "uncertainty_and_limitations": "Schematic diagram only; not to architectural scale."
+    },
+    {
+      "source_id": "S10",
+      "title": "Derived 60 px/m Orthographic Homography Elevation Sheet (South 2016, South HHS, East 2026, West 2016)",
+      "provider": "Derived photogrammetric rectification from S03, S04, and S05 anchored to Purdue GIS FID 918 + 2018 3DEP LiDAR",
+      "url": "local:s10_rectified_elevations_60px_per_m.jpg",
+      "author_or_credits": "Second-pass research photogrammetric calibration",
+      "license_or_terms": "Derived verification diagram from S03, S04, S05",
+      "capture_date": "2016 / 2026 sources rectified 2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "crs": "Orthographic wall coordinates (s in metres from left corner, Z in metres above entrance threshold datum 188.52 m NAVD88)",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s10_rectified_elevations_60px_per_m.jpg",
+          "width": 1267,
+          "height": 1228,
+          "bytes": 521437,
+          "sha256": "313a01015ea670c16114045ef602a02a865f117eec80c23d43b56d871b6ddc82"
+        }
+      ],
+      "faces_and_features_shown": [
+        "exact_bay_coordinates_south_east_west",
+        "brick_course_and_limestone_band_alignment_verification"
+      ],
+      "viewpoint": {
+        "type": "orthographic_rectification",
+        "campus_xy_m": null,
+        "building_uvz_m": null,
+        "bearing_deg": null
+      },
+      "measurement_method": "8-DOF projective homography per wall face at 60.0 px/m (1.67 cm/px).",
+      "uncertainty_and_limitations": "Horizontal bay edge precision +/-0.05 m on South/West (S03/S04) and +/-0.10 m on East (S05)."
+    },
+    {
+      "source_id": "S11",
+      "title": "Interior Evidence Note \u2014 GE Discovery MR750 3T Magnet Room & Modular Acoustic Ceiling (Meyer Najem 0005)",
+      "provider": "Meyer Najem Construction Portfolio",
+      "url": "https://www.meyer-najem.com/wp-content/uploads/2026/09/0005Purdue_MRI_medium.jpg",
+      "author_or_credits": "Meyer Najem Construction",
+      "license_or_terms": "Public contractor portfolio snapshot (retained for exterior-only interior evidence presence note)",
+      "capture_date": "c. October 2016",
+      "retrieval_date": "2026-12-09",
+      "crs": "Interior perspective",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s11_interior_ge3t_magnet_room_mn.jpg",
+          "width": 1280,
+          "height": 675,
+          "bytes": 119222,
+          "sha256": "259f618f47f1a952f5b11373cb4238ee06f582d90d4c0bff59d4714bd945e933"
+        }
+      ],
+      "faces_and_features_shown": [
+        "interior_ge_3t_magnet_room_windowless_rf_shielded_bay",
+        "suspended_2x2_acoustic_ceiling_with_blue_led_cove"
+      ],
+      "viewpoint": {
+        "type": "interior_photo",
+        "campus_xy_m": null,
+        "building_uvz_m": null,
+        "bearing_deg": null
+      },
+      "measurement_method": "Confirms MRI magnet rooms are windowless RF/lead-shielded interior enclosures (explaining blank northern/western brick zones).",
+      "uncertainty_and_limitations": "Interior modeling is out of scope in exterior_only mode."
+    },
+    {
+      "source_id": "S12",
+      "title": "Interior Evidence Note \u2014 Siemens MAGNETOM Prisma 3T Control Room 118A & RF Window (Meyer Najem 0040)",
+      "provider": "Meyer Najem Construction Portfolio",
+      "url": "https://www.meyer-najem.com/wp-content/uploads/2026/09/0040Purdue_MRI_medium.jpg",
+      "author_or_credits": "Meyer Najem Construction",
+      "license_or_terms": "Public contractor portfolio snapshot (retained for exterior-only interior evidence presence note)",
+      "capture_date": "c. October 2016",
+      "retrieval_date": "2026-12-09",
+      "crs": "Interior perspective",
+      "local_files": [
+        {
+          "file": "audit/massing_mri_modular_facility_mri1_a93e22b/second_pass/sources/s12_interior_siemens_control_room_mn.jpg",
+          "width": 1280,
+          "height": 675,
+          "bytes": 130425,
+          "sha256": "e3637b0222ddade29ba2d6ee9458c47577c81880b4c0aa4f5b4308c0d8c50a83"
+        }
+      ],
+      "faces_and_features_shown": [
+        "interior_control_room_118A_and_122A_numbering",
+        "rf_shielded_observation_window_into_siemens_3t_magnet_room"
+      ],
+      "viewpoint": {
+        "type": "interior_photo",
+        "campus_xy_m": null,
+        "building_uvz_m": null,
+        "bearing_deg": null
+      },
+      "measurement_method": "Documents room numbers (118A Siemens, 122A GE in companion 0008 photo) and interior finish palette.",
+      "uncertainty_and_limitations": "Interior modeling is out of scope in exterior_only mode."
+    },
+    {
+      "source_id": "S13",
+      "title": "Purdue University GIS BuildingShapesZip4 (FID 918) & BuildingShapes_view (FID 917) Official Footprint & Metadata",
+      "provider": "Purdue University Facilities / Enterprise GIS ArcGIS FeatureServer",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/918?f=pjson",
+      "author_or_credits": "Purdue University",
+      "license_or_terms": "Public university GIS service",
+      "capture_date": "BUILT 2016-10-01, OCCUPIED 2016-10-10; layer edited 2026-08-31",
+      "retrieval_date": "2026-10-26 / 2026-12-09",
+      "crs": "EPSG:3857 / EPSG:4326 converted to campus XY",
+      "local_files": [
+        {
+          "file": "git:origin/master:audit/mri_modular_facility/sources/feature_918_raw.json"
+        },
+        {
+          "file": "git:origin/master:audit/mri_modular_facility/sources/feature_918_wgs84.geojson"
+        }
+      ],
+      "faces_and_features_shown": [
+        "official_4_vertex_footprint_20.713m_x_17.069m_353.56m2",
+        "identity_PMRI_bldg_1697_750_S_University_St_1_level"
+      ],
+      "viewpoint": {
+        "type": "gis_vector_polygon",
+        "campus_xy_m": [
+          -147.26,
+          -690.94
+        ],
+        "building_uvz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bearing_deg": null
+      },
+      "measurement_method": "Exact 4-vertex polygon transformation: 20.7134 m (67.96 ft ~ 68'-0\") E-W x 17.0690 m (56.00 ft = 4 x 14'-0\" modular units) N-S.",
+      "uncertainty_and_limitations": "Exact CAD dimensions, but polygon placement in BuildingShapesZip4 is offset ~1.75 m West and ~1.06 m North relative to 2023 IGIO ortho and 2018 3DEP LiDAR."
+    },
+    {
+      "source_id": "S14",
+      "title": "Purdue MRI Facility Official Web Portals (Office of Research, College of Engineering GE 3T, College of HHS Siemens 3T)",
+      "provider": "Purdue University",
+      "url": "https://www.purdue.edu/mri/",
+      "related_urls": [
+        "https://research.purdue.edu/core-facility/purdue-mri-facility/",
+        "https://www.purdue.edu/hhs/mri/Locations/index.html",
+        "https://engineering.purdue.edu/mri/ge3t/index.php"
+      ],
+      "author_or_credits": "Purdue University",
+      "license_or_terms": "Public institutional documentation",
+      "capture_date": "2016-2026 (mri_3.jpg EXIF 2016-10-14 10:19:55)",
+      "retrieval_date": "2026-12-09",
+      "crs": "Not applicable",
+      "local_files": [
+        {
+          "file": "git:origin/master:audit/mri_modular_facility/sources/purdue_mri_office_research.html"
+        },
+        {
+          "file": "git:origin/master:audit/mri_modular_facility/sources/purdue_hhs_mri_locations.html"
+        }
+      ],
+      "faces_and_features_shown": [
+        "identity_MRI1_aka_PMRI_750_S_University_St",
+        "october_2016_opening_of_dual_3T_modular_building",
+        "two_labeled_MRI_visitor_parking_spots_in_front_of_east_entry"
+      ],
+      "viewpoint": {
+        "type": "institutional_documentation",
+        "campus_xy_m": null,
+        "building_uvz_m": null,
+        "bearing_deg": null
+      },
+      "measurement_method": "Cross-reference of building codes (MRI1 / PMRI / 1697), dual-scanner program, and site parking/entry usage.",
+      "uncertainty_and_limitations": "Text and interior scanner documentation; no dimensional architectural drawings."
+    }
+  ]
+}
