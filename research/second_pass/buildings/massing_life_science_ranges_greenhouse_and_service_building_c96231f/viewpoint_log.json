@@ -1,0 +1,194 @@
+{
+  "building_id": "massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+  "coordinate_frame": "building-local coordinates in metres (+X east, +Y north, +Z up above reference Class-2 perimeter ground datum Z0 = 188.870 m NAVD88 / 619.65 ftUS), centered on FID 915/914 bounding-box midpoint placement_origin_xy_m = [-440.05172262549604, -545.2148990903459]; campus world XYZ = (X_local - 440.0517, Y_local - 545.2149, Z_local)",
+  "placement_origin_xy_m": [-440.05172262549604, -545.2148990903459],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_ESRI_2023_Z20",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_local_xyz_m": [0.0, 0.0, 600.0],
+      "approx_campus_xyz_m": [-440.05, -545.21, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "all_80_outer_and_12_inner_fid915_edges",
+        "west_1s_brick_service_building_roof_and_east_overhang",
+        "east_west_connector_to_range_08",
+        "central_north_south_glazed_spine_corridor_and_north_connector",
+        "single_span_ew_ranges_01_03_05_07_08_09_10_11_12_roof_rafters",
+        "south_multi_gable_block_ranges_13_14_seven_ns_gables"
+      ],
+      "limitations": "Near-nadir 0.0762 m/px (3-inch) leaf-off winter orthophoto captured ~9 months before demolition of old Ranges #4 & #6; post-2025 NW Phenotyping Greenhouse footprint is supplied by the 2026-08-31 Purdue GIS FID 915/914 update and April 2026 ground photos (S05, S06)."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_local_xyz_m": [0.0, 0.0, 1000.0],
+      "approx_campus_xyz_m": [-440.05, -545.21, 1000.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "perimeter_class2_ground_datum_188.870m_navd88",
+        "west_brick_service_building_deck_3.89m_and_coping_4.15m",
+        "ew_single_gable_ranges_01_to_12_eave_2.75m_ridge_5.28_to_5.50m",
+        "south_block_ranges_13_14_seven_ns_gables_4.20m_to_6.61m_and_5.20m_spine",
+        "central_ns_spine_corridor_and_north_lsps_aapf_connector",
+        "adjacent_aapf_2017_roof_7.42m_and_11.30m_calibration_reference"
+      ],
+      "limitations": "QL2 airborne LiDAR (204,322 cropped points across tiles in2018_29951880_12 & in2018_29951885_12); establishes +/-0.05 m 3D elevations on all pre-2023 structures, predating the 2023-2025 Phenotyping Greenhouse."
+    },
+    {
+      "view_id": "V03_IGIO_MULTIYEAR_2005_TO_2023",
+      "source_id": "S03",
+      "type": "orthophoto_series",
+      "capture_date": "2005 / 2013 / 2018 / 2023",
+      "approx_local_xyz_m": [-20.0, 0.0, 1200.0],
+      "approx_campus_xyz_m": [-460.05, -545.21, 1200.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "2013_3inch_roof_glazing_bars_and_ridge_vents",
+        "service_building_rooftop_vents_east_canopy_and_notched_yard_V59_V64",
+        "north_gable_shadows_of_south_block_ranges_13_14",
+        "2017_replacement_of_range_02_by_aapf"
+      ],
+      "limitations": "Multi-epoch nadir/near-nadir series; 2013 3-inch tile resolves individual 0.94 m rafter spacing and rooftop vents with razor-sharp winter shadow geometry."
+    },
+    {
+      "view_id": "V04_ELEVATED_SSE_AERIAL_HERO",
+      "source_id": "S04",
+      "type": "elevated_oblique_photo",
+      "capture_date": "ca. 2018-2022",
+      "approx_local_xyz_m": [48.0, -128.0, 26.0],
+      "approx_campus_xyz_m": [-392.05, -673.21, 26.0],
+      "compass_bearing_deg": 335.0,
+      "blender_camera_estimate": {
+        "image_size": [2400, 1600],
+        "location_local_xyz_m": [48.0, -128.0, 26.0],
+        "target_local_xyz_m": [2.0, -18.0, 3.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 55.0,
+        "note": "Taken from upper floor/roof southeast of the south loop road looking NNW across Ranges #13-#14, Range #11, East Parking Lot 46, AAPF, LSPS, and Lilly Hall."
+      },
+      "faces_covered": [
+        "ranges_13_14_south_facade_E43_seven_ns_gables_12_hooded_fans_central_door",
+        "ranges_13_14_east_wall_E42_20_panes_5_bays_central_door",
+        "range_11_south_eave_wall_E39_5_hooded_fans_and_east_gable_E38",
+        "ranges_09_07_05_03_01_east_gables_and_ew_pitched_roofs"
+      ],
+      "limitations": "Pre-dates the 2023-2025 NW Phenotyping Greenhouse and screens the West S. Russell St Service Building behind the glass ranges."
+    },
+    {
+      "view_id": "V05_WEST_AS_BUILT_2026_PHENOTYPING_AND_SIGN",
+      "source_id": "S05",
+      "type": "ground_photo",
+      "capture_date": "2026-02_to_04",
+      "approx_local_xyz_m": [-52.5, 29.5, 1.65],
+      "approx_campus_xyz_m": [-492.55, -515.71, 1.65],
+      "compass_bearing_deg": 52.0,
+      "blender_camera_estimate": {
+        "image_size": [1200, 630],
+        "location_local_xyz_m": [-52.5, 29.5, 1.65],
+        "target_local_xyz_m": [-36.0, 39.0, 3.8],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0,
+        "note": "Pedestrian eye-level oblique on S. Russell St sidewalk just WSW of Service Building NW corner V70 (-46.72, +32.28), looking NE across the 2025 Phenotyping Greenhouse toward AAPF."
+      },
+      "faces_covered": [
+        "phenotyping_greenhouse_2025_west_facade_E72_E74",
+        "phenotyping_greenhouse_2025_south_ns_gable_return_above_service_roof",
+        "service_building_north_brick_wall_E70_black_coping_and_purdue_plaque",
+        "aapf_sw_brick_wall_interface"
+      ],
+      "limitations": "Dusk/overcast storm lighting highlights interior grow-light transmission and diffused polycarbonate upper cladding vs clear lower vision band; Brick Service Building blocks lower portion of the Phenotyping Greenhouse south of Y=+32.26 m."
+    },
+    {
+      "view_id": "V06_2026_OPENHOUSE_GLAZING_AND_ROOF_TRUSSES",
+      "source_id": "S06",
+      "type": "interior_through_glazing_photos",
+      "capture_date": "2026-02",
+      "approx_local_xyz_m": [-15.0, 34.0, 1.7],
+      "approx_campus_xyz_m": [-455.05, -511.21, 1.7],
+      "compass_bearing_deg": 35.0,
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": [
+        "phenotyping_greenhouse_2025_clear_single_pane_glass_roof_and_shade_curtains",
+        "galvanized_steel_portal_trusses_and_ns_gutter_columns",
+        "internal_ew_and_ns_glazed_corridors_and_conveyor_into_aapf"
+      ],
+      "limitations": "Six interior open-house photographs; in exterior_only mode used strictly to verify clear roof glass vs diffused perimeter wall glazing, truss geometry visible through glass, and the north brick abutment with AAPF."
+    },
+    {
+      "view_id": "V07_SE_CLOSE_ELEVATED_PB793",
+      "source_id": "S08",
+      "type": "archival_elevated_photo",
+      "capture_date": "ca. 1957-1959",
+      "approx_local_xyz_m": [61.0, 47.0, 14.5],
+      "approx_campus_xyz_m": [-379.05, -498.21, 14.5],
+      "compass_bearing_deg": 302.0,
+      "blender_camera_estimate": {
+        "image_size": [594, 510],
+        "location_local_xyz_m": [61.0, 47.0, 14.5],
+        "target_local_xyz_m": [28.0, 56.0, 3.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 42.0,
+        "note": "Taken from Lilly Hall West Wing upper window looking WNW across Range #1, Central Spine Corridor, and LSPS."
+      },
+      "faces_covered": [
+        "range_01_east_gable_E00_8_bays_16_panes_north_door",
+        "range_01_south_and_north_eave_walls_and_double_ridge_vents",
+        "central_ns_spine_corridor_east_glazing_and_concrete_base"
+      ],
+      "limitations": "Monochrome archival photo; structural bay module, concrete stem wall, gable door, and ridge vents match current orthophotos (S01, S03) and aerials (S04)."
+    },
+    {
+      "view_id": "V08_BOT_2022_EXHIBIT_A_PLAN",
+      "source_id": "S07",
+      "type": "official_site_plan",
+      "capture_date": "2022-02-04",
+      "approx_local_xyz_m": [0.0, 0.0, 800.0],
+      "approx_campus_xyz_m": [-440.05, -545.21, 800.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "range_numbering_1_3_5_7_to_14",
+        "t_shaped_corridor_and_phenotyping_greenhouse_zone",
+        "internal_compartment_subdivisions"
+      ],
+      "limitations": "2D schematic planning exhibit; authoritative for official range numbering, corridor topology, and project boundaries, not vertical dimensions."
+    },
+    {
+      "view_id": "V09_RUSSELL_ST_STUDY_AND_PHOTOGRAMMETRY",
+      "source_id": "S10",
+      "type": "architectural_study_and_context",
+      "capture_date": "2022-08-23",
+      "approx_local_xyz_m": [-62.0, 58.0, 1.7],
+      "approx_campus_xyz_m": [-502.05, -487.21, 1.7],
+      "compass_bearing_deg": 148.0,
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "service_building_west_russell_st_facade_E69_nw_recessed_entry_and_6_slot_vents",
+        "overall_sw_aerial_context_of_all_ranges_and_central_spine"
+      ],
+      "limitations": "Secondary architectural design rendering + surrounding site model; confirms 1-story Service Building West facade slot/louver rhythm and recessed NW entry, whereas Phenotyping Greenhouse roof orientation changed from E-W study bays to N-S ridges in the 2025 as-built (S05)."
+    },
+    {
+      "view_id": "V10_EAST_DUSK_GROWLAMP_GLOW",
+      "source_id": "S11",
+      "type": "ground_photo",
+      "capture_date": "contemporary",
+      "approx_local_xyz_m": [52.0, -32.0, 1.6],
+      "approx_campus_xyz_m": [-388.05, -577.21, 1.6],
+      "compass_bearing_deg": 310.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "east_gable_end_and_south_eave_exhaust_boxes_at_dusk"
+      ],
+      "limitations": "Low-resolution editorial dusk photo illustrating glazing translucency, 2-tier side wall rails, and side exhaust hoods."
+    }
+  ]
+}
