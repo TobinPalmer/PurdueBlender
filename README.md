@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **111 / 232 buildings verified 10/10 (121 remaining).** Tobin: **94 / 116** (22 remaining, incl. user-handled R1 WALC). Tobin Mac: **13 / 35** (22 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **112 / 232 buildings verified 10/10 (120 remaining).** Tobin: **95 / 116** (21 remaining, incl. user-handled R1 WALC). Tobin Mac: **13 / 35** (22 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **94** | **22** | 81.0% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **95** | **21** | 81.9% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **13** | **22** | 37.1% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **111** | **121** | **47.8%** |
+| **All campus buildings** | **232** | **112** | **120** | **48.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -230,7 +230,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 188 | [First Street Towers, West (FSTW)](modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | [8.6/10 ext · 6.0/10 int (r01)](audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r01/result.json) |
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | **[10.0/10 (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/) |
 | 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | In progress |
-| 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | [9.0/10 ext · 9.1/10 int (r02)](audit/south_hall/second_pass/review_r02/result.json) |
+| 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | **[10.0/10 (r03)](audit/south_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/south_hall/) |
 | 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Tobin Mac | In progress |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | [9.2/10 ext · 6.8/10 int (r01)](audit/benjamin_harrison_hall/second_pass/review_r01/result.json) |
 | 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |

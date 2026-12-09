@@ -149,11 +149,11 @@ def add_modular_sofa(mg, cx, cy, z0, length=2.4, depth=0.88, rz=0.0, mat_key="fa
         mg.box(px, py, z0 + 0.30, cw - 0.025, depth - 0.22, 0.22, mat_key, rz=rz)
         bx, by = cx + ca * off - nx * (depth * 0.5 - 0.12), cy + sa * off - ny * (depth * 0.5 - 0.12)
         mg.box(bx, by, z0 + 0.62, cw - 0.025, 0.18, 0.42, mat_key, rz=rz)
-    # Soft accent throw pillows tucked at both sofa corners
+    # Soft square accent throw cushions angled naturally into both sofa corners (NO upright floating eggs!)
     for side, pmat in ((-1, "fabric_linen"), (1, "rug_gold")):
-        tx = cx + ca * (side * (length * 0.5 - 0.30)) - nx * (depth * 0.5 - 0.28)
-        ty = cy + sa * (side * (length * 0.5 - 0.30)) - ny * (depth * 0.5 - 0.28)
-        mg.sphere(tx, ty, z0 + 0.56, 0.16, 0.12, 0.18, pmat, segs=12, rings=8)
+        tx = cx + ca * (side * (length * 0.5 - 0.30)) - nx * (depth * 0.5 - 0.30)
+        ty = cy + sa * (side * (length * 0.5 - 0.30)) - ny * (depth * 0.5 - 0.30)
+        mg.box(tx, ty, z0 + 0.54, 0.34, 0.13, 0.28, pmat, rz=rz - side * 0.48)
     # Sculpted side arms
     for side in (-1, 1):
         ax = cx + ca * (side * (length * 0.5 - 0.06))
@@ -296,16 +296,18 @@ def add_recessed_vanity(mg, cx, cy, z0, length=2.4, rz=0.0, n_sinks=3):
     """Articulated shaker oak/quartz vanity w/ zero-Z-fight recessed porcelain sinks, faucets, soap pumps & reflective mirror."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # users stand on +local_Y
-    # Grounded articulated oak vanity cabinet w/ recessed toe-kick & shaker doors w/ brushed pulls!
+    # Grounded articulated oak vanity cabinet (stops at z0+0.71 so recessed white porcelain bowls show cleanly!)
     mg.box(cx, cy - ny * 0.03, z0 + 0.055, length - 0.06, 0.46, 0.10, "black_metal", rz=rz)
-    mg.box(cx, cy, z0 + 0.46, length, 0.54, 0.72, "oak", rz=rz)
+    mg.box(cx, cy, z0 + 0.405, length, 0.54, 0.61, "oak", rz=rz)
+    # Front oak apron strip between z0+0.71..0.82 strictly in front of recessed sink bowls
+    mg.box(cx + nx * 0.23, cy + ny * 0.23, z0 + 0.765, length, 0.08, 0.11, "oak", rz=rz)
     n_doors = n_sinks * 2
     dw = length / n_doors
     for d in range(n_doors):
         off = -length * 0.5 + (d + 0.5) * dw
-        mg.box(cx + ca * off + nx * 0.28, cy + sa * off + ny * 0.28, z0 + 0.46, dw - 0.04, 0.022, 0.62, "oak_dark", rz=rz)
+        mg.box(cx + ca * off + nx * 0.28, cy + sa * off + ny * 0.28, z0 + 0.44, dw - 0.04, 0.022, 0.60, "oak_dark", rz=rz)
         mg.cyl(cx + ca * (off + (0.10 if d % 2 == 0 else -0.10)) + nx * 0.305,
-               cy + sa * (off + (0.10 if d % 2 == 0 else -0.10)) + ny * 0.305, z0 + 0.58, z0 + 0.72, 0.008, "steel", segs=8)
+               cy + sa * (off + (0.10 if d % 2 == 0 else -0.10)) + ny * 0.305, z0 + 0.56, z0 + 0.70, 0.008, "steel", segs=8)
     # Seamless white quartz deck (z0+0.82 .. z0+0.87) with clean openings over the 3 recessed porcelain basins!
     mg.box(cx, cy - ny * 0.19, z0 + 0.845, length, 0.18, 0.05, "quartz_white", rz=rz)
     mg.box(cx, cy + ny * 0.22, z0 + 0.845, length, 0.12, 0.05, "quartz_white", rz=rz)
@@ -319,18 +321,19 @@ def add_recessed_vanity(mg, cx, cy, z0, length=2.4, rz=0.0, n_sinks=3):
     for i in range(n_sinks):
         off = -length * 0.5 + (i + 0.5) * sp
         sx, sy = cx + ca * off + nx * 0.03, cy + sa * off + ny * 0.03
-        # Undermount recessed porcelain basin strictly BELOW quartz top (z0+0.73..0.818 -> ZERO Z-fighting!)
-        mg.box(sx, sy, z0 + 0.735, 0.44, 0.28, 0.02, "porcelain", rz=rz)
-        mg.box(sx - ca * 0.21, sy - sa * 0.21, z0 + 0.778, 0.025, 0.28, 0.08, "porcelain", rz=rz)
-        mg.box(sx + ca * 0.21, sy + sa * 0.21, z0 + 0.778, 0.025, 0.28, 0.08, "porcelain", rz=rz)
-        mg.box(sx - nx * 0.13, sy - ny * 0.13, z0 + 0.778, 0.44, 0.025, 0.08, "porcelain", rz=rz)
-        mg.box(sx + nx * 0.13, sy + ny * 0.13, z0 + 0.778, 0.44, 0.025, 0.08, "porcelain", rz=rz)
-        mg.cyl(sx, sy, z0 + 0.745, z0 + 0.752, 0.032, "steel", segs=12)  # chrome drain disc
-        # Brushed steel gooseneck faucet + counter-mounted stainless soap dispenser
+        # Crisp white undermount recessed porcelain basin (z0+0.72..0.82 -> 100% visible white porcelain, ZERO oak bottom!)
+        mg.box(sx, sy, z0 + 0.725, 0.46, 0.28, 0.02, "porcelain", rz=rz)
+        mg.box(sx - ca * 0.215, sy - sa * 0.215, z0 + 0.775, 0.03, 0.28, 0.09, "porcelain", rz=rz)
+        mg.box(sx + ca * 0.215, sy + sa * 0.215, z0 + 0.775, 0.03, 0.28, 0.09, "porcelain", rz=rz)
+        mg.box(sx - nx * 0.13, sy - ny * 0.13, z0 + 0.775, 0.46, 0.03, 0.09, "porcelain", rz=rz)
+        mg.box(sx + nx * 0.13, sy + ny * 0.13, z0 + 0.775, 0.46, 0.03, 0.09, "porcelain", rz=rz)
+        mg.cyl(sx, sy, z0 + 0.735, z0 + 0.744, 0.036, "steel", segs=12)  # shiny chrome drain strainer
+        # Brushed steel gooseneck faucet + distinct counter-mounted stainless soap pump dispenser!
         fx, fy = sx - nx * 0.18, sy - ny * 0.18
-        mg.cyl(fx, fy, z0 + 0.87, z0 + 1.04, 0.015, "steel", segs=10)
-        mg.box(fx + nx * 0.06, fy + ny * 0.06, z0 + 1.03, 0.022, 0.13, 0.022, "steel", rz=rz)
-        mg.cyl(fx + ca * 0.15, fy + sa * 0.15, z0 + 0.87, z0 + 0.96, 0.014, "steel", segs=8)
+        mg.cyl(fx, fy, z0 + 0.87, z0 + 1.05, 0.016, "steel", segs=10)
+        mg.box(fx + nx * 0.065, fy + ny * 0.065, z0 + 1.04, 0.022, 0.14, 0.022, "steel", rz=rz)
+        mg.cyl(fx + ca * 0.16, fy + sa * 0.16, z0 + 0.87, z0 + 0.99, 0.022, "steel", segs=10)
+        mg.box(fx + ca * 0.16 + nx * 0.035, fy + sa * 0.16 + ny * 0.035, z0 + 0.985, 0.016, 0.08, 0.016, "steel", rz=rz)
         if i < n_sinks - 1:
             mx, my = cx + ca * (off + sp * 0.5) + nx * 0.03, cy + sa * (off + sp * 0.5) + ny * 0.03
             mg.box(mx, my, z0 + 0.845, max(0.06, sp - 0.44), 0.26, 0.05, "quartz_white", rz=rz)

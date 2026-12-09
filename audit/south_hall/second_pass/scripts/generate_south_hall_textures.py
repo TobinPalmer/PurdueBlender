@@ -342,6 +342,37 @@ def main():
                 d.line([(nx + 5, ny), (nx + 5, ny - 28)], fill=(22, 22, 26, 255), width=2)
     save_tex("SH_SheetMusic.png", im)
 
+    # 20. Dedicated Sushi Boss Touchscreen POS Register UI (replaces parcel screen on Sushi Boss POS!)
+    im = Image.new("RGBA", (768, 512), (20, 26, 24, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 768, 72], fill=(16, 62, 40, 255))
+    d.text((28, 18), "SUSHI BOSS  •  ORDER CHECKOUT", fill=(235, 210, 145, 255), font=get_font(26, bold=True))
+    d.rectangle([28, 94, 460, 480], fill=(30, 36, 34, 255), outline=(90, 120, 100, 255), width=2)
+    items = [
+        ("1x  Purdue Boilermaker Roll", "$11.95"),
+        ("1x  Spicy Salmon Poke Bowl", "$13.50"),
+        ("1x  Matcha Brown Sugar Boba", "$5.75"),
+        ("1x  Edamame Side Cup", "$3.95"),
+    ]
+    for idx, (nm, pr) in enumerate(items):
+        yy = 122 + idx * 58
+        d.text((48, yy), nm, fill=(240, 242, 238, 255), font=get_font(22, bold=False))
+        d.text((370, yy), pr, fill=(215, 190, 125, 255), font=get_font(22, bold=True))
+        d.line([(44, yy + 38), (442, yy + 38)], fill=(55, 65, 60, 255), width=1)
+    d.text((48, 375), "BOILEREXPRESS / DINING DOLLARS", fill=(165, 210, 180, 255), font=get_font(18, bold=True))
+    d.text((48, 418), "TOTAL DUE:", fill=(255, 255, 255, 255), font=get_font(28, bold=True))
+    d.text((325, 418), "$35.15", fill=(235, 200, 110, 255), font=get_font(30, bold=True))
+    # Right keypad / tap-to-pay panel
+    d.rectangle([488, 94, 740, 290], fill=(22, 82, 54, 255), outline=(210, 180, 110, 255), width=3)
+    d.text((536, 138), "TAP ID CARD", fill=(255, 255, 255, 255), font=get_font(24, bold=True))
+    d.text((528, 184), "BoilerExpress", fill=(235, 210, 145, 255), font=get_font(22, bold=False))
+    d.text((545, 224), "Apple Pay", fill=(200, 225, 210, 255), font=get_font(20, bold=False))
+    d.rectangle([488, 315, 740, 390], fill=(207, 185, 145, 255))
+    d.text((514, 338), "COMPLETE ORDER", fill=(18, 22, 20, 255), font=get_font(22, bold=True))
+    d.rectangle([488, 410, 740, 480], fill=(42, 48, 46, 255), outline=(110, 120, 115, 255), width=2)
+    d.text((540, 432), "PRINT RECEIPT", fill=(220, 225, 222, 255), font=get_font(20, bold=False))
+    save_tex("SH_SushiBoss_POS.png", im)
+
 
 if __name__ == "__main__":
     main()

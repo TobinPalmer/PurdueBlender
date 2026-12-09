@@ -82,16 +82,17 @@ def add_interior_lighting(coll, root):
     for fi in range(1, 8):
         zl = FLOOR_Z[fi] + 2.58
         # Stacked Corner Social Lounges (visible through exterior 7-story glass bays!)
-        put(43.2, -48.4, zl, 3.8, 3.8, 220, WARM)
-        put(43.2, -38.0, zl, 3.2, 2.8, 180, WARM)
+        put(44.2, -48.4, zl, 3.4, 3.4, 220, WARM)
+        put(44.2, -38.0, zl, 3.0, 2.8, 180, WARM)
         put(3.5, -19.2, zl, 3.2, 2.8, 180, WARM)
         ax, ay = sw_xy(19.2, 0.0)
         put(ax, ay, zl, 3.0, 3.0, 180, WARM)
 
         if fi in (1, 4):  # Hero walkable L2 & L5
-            # Double rooms along East Wing South
-            for rx in (18.1, 21.9, 25.7, 29.5, 33.3, 37.1):
-                put(rx, -48.6, zl, 2.0, 3.2, 130, WARM)
+            # Double rooms along East Wing South (centered cleanly on exact PIER_XS room centers -> ZERO wall intersection!)
+            for k in range(3, 10):
+                rx = 4.09 + (k + 0.5) * 3.3674
+                put(rx, -48.6, zl, 1.6, 3.0, 140, WARM)
             # Single rooms, Study & Music Practice along East Wing North
             for rx in (17.5, 20.2, 22.9, 25.6):
                 put(rx, -37.6, zl, 1.6, 2.8, 110, WARM)

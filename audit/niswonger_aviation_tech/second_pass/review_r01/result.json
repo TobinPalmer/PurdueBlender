@@ -1,0 +1,280 @@
+{
+  "building_id": "niswonger_aviation_tech",
+  "building_name": "Niswonger Aviation Technology Building (NISW, R197)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/niswonger_aviation_tech.blend",
+  "asset_sha256": "c98de4068cebfbae2075f921866ca1f9db211e3b59aec94c41a97127f0366969",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T17:34:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.2,
+  "exterior_score": 8.2,
+  "interior_score": 6.2,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.8,
+      "deductions": [
+        "-0.20: Missing vertical end-mullion post on the SW corner of the sloping atrium glass wing (ext_02, ext_09) and thin horizontal dark parapet gap beneath the South clerestory ribbon (ext_09)."
+      ],
+      "notes": "0/188 blocked exterior glazing; 5-bay teal-blue West entrance storefront, ribbon windows, 1934 Control Tower 3F panoramic windows, and Hangar No. 1 tarmac bays match msktd_04, msktd_05, and esri_z20_nisw_overlay.jpg closely."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.35,
+      "deductions": [
+        "-0.15: Stray protruding dark-gray rectangular block near the NW brick corner (ext_03) and a tall vertical white drywall slab poking above the SW brick parapet left of the 1934 Control Tower (ext_08)."
+      ],
+      "notes": "Superb 1:1 recreation of Niswonger's cantilevered champagne-silver ACM canopy, NISWONGER AVIATION TECHNOLOGY nameplate, soaring mono-slope silver standing-seam wing roof, 1934 octagonal Control Tower w/ Indiana limestone belt courses, 2019 twin 8-fan rooftop chiller cluster, and safety-yellow airport curb."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.0,
+      "deductions": [
+        "-0.65: Critical missing West-facing exterior step wall on the 2-story SE wing immediately right of the 1934 Control Tower (ext_08_south_1934_tower_match.png), exposing a gaping black hollow void directly under the roof slab (also causing an outdoor sky hole inside Propulsion Hangar int_08).",
+        "-0.35: Four dark/white interior steel rafter corners poke straight UP through the sloping silver standing-seam atrium wing roof deck (ext_03, ext_04, ext_10)."
+      ],
+      "notes": "Exact 17-vertex OSM way 256667242 footprint (local bounds X=[-49.60, 20.50], Y=[-30.73, 45.80], Z=[-0.02, 10.18]) matches esri_z20_nisw_overlay.jpg and indiana_ortho_6in.jpg."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.3,
+      "deductions": [
+        "-0.20: Protruding white drywall slab above SW brick parapet (ext_08) and rafter clips breaking through the silver roof (ext_03, ext_04, ext_10)."
+      ],
+      "notes": "Rich variegated Purdue red brick, champagne-silver ACM fascia, teal-blue architectural glazing, pale limestone belt courses, and dark East rooftop AHUs read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        "-0.25: Slight left/right building edge cropping in ext_04_north_aviation_dr_elev.png and ext_06_east_elevation_full.png, plus exterior roof/step-wall defects across ext_03, ext_04, ext_08, and ext_10."
+      ],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +123.3s to +929.4s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 6.2,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.85: Widespread black ceiling-wall gaps & daylight leaks across 7 interior rooms: Café left wall (int_03), Avionics Lab left ceiling gap + vertical back-right outdoor daylight slit (int_07), Propulsion Hangar wide black horizontal back-wall gap + bright rectangular outdoor sky hole above yellow crane beam (int_08), 3F Control Tower 3-wall ceiling gap + pale-gray triangular floor gap in right corner (int_09), SATT Advising ceiling seam (int_10), ADA Restroom left & right ceiling gaps (int_11), and East Connector left & right ceiling gaps (int_12).",
+          "-0.70: Critical doorway collisions: Lecture Hall 149 chalkboard is mounted directly across an open doorway into the Atrium (int_04, also visible in int_01); SATT Advising plaque overhangs an open brown doorway directly beneath it (int_10); two red mechanic tool chests are parked directly blocking open doorways in Propulsion Hangar (int_08, right chest showing green outdoor grass behind it)."
+        ],
+        "notes": "Clean, completely populated and brightly lit L1 cutaway plans (plan_01, plan_02) with dedicated L2 upper floor mesh cleanly hidden in cutaways and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.05,
+        "deductions": [
+          "-0.55: All 22 lab/tower monitors float ~12 cm in mid-air with ZERO stands/pedestals across ATC Radar Lab (int_06: 12 monitors), Avionics UAS Lab (int_07: 6 monitors), and 3F Control Tower (int_09: 4 monitors).",
+          "-0.25: Line 3 of 'SCHOOL OF AVIATION & TRANSPORTATION TECHNOLOGY' clips/touches the left & right gold borders (int_03, int_10, int_12), and the right advising monitor overlaps the bottom of the sign in int_10.",
+          "-0.15: Floating linear white LED bars in Student Café (int_03) lack vertical suspension cables/rods."
+        ],
+        "notes": "Showstopping 1:1 MSKTD Atrium (int_01, int_02), Tiered Lecture Halls (int_04), Flight Simulator Bay (int_05), TRACON Radar Lab (int_06), Propulsion Hangar (int_08), and Heritage Gallery (int_12)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.30: Floating monitors lacking stands/keyboards (int_06, int_07, int_09) and monolithic un-articulated cabinets lacking door seams/pulls in Student Café (int_03 upper beige slab) and Avionics Lab (int_07 blank gray back cabinets).",
+          "-0.25: Doorway collisions in Lecture Hall (int_04), Hangar (int_08) & Advising Suite (int_10)."
+        ],
+        "notes": "Diagonal Clerestory Atrium w/ speckled terrazzo, cherry-wood alcoves, 1934 brick heritage wall, international flags & KLAF board (int_01, int_02), open-canopy jet FTD (int_05), cutaway turbofan jet engine + turboprop stand + airfoil ribs (int_08), and ADA Restroom fixture detail (int_11) are phenomenal."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.25,
+        "deductions": [
+          "-0.45: Pervasive black ceiling-wall gaps & outdoor sky/daylight slits across int_03 and int_07..12.",
+          "-0.30: Zero visible recessed ceiling light fixtures on the 3F Control Tower acoustic grid (int_09), and interior steel rafters clipping through the sloped corrugated atrium ceiling deck (int_01, int_02)."
+        ],
+        "notes": "59/59 invisible native Cycles AREA lights (0 bad visible lights), 23/23 packed RGBA images (0 unpacked), 0/188 blocked exterior glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "critical",
+        "scope": "exterior",
+        "title": "Missing 2-story SE step wall (ext_08), protruding SW white drywall slab (ext_08) & steel rafters poking through silver wing roof (ext_03, ext_04, ext_10)",
+        "details": "(a) Seal the missing West-facing brick step wall of the 2-story SE wing immediately right of the 1934 Control Tower (ext_08), closing both the gaping exterior black void AND the outdoor sky hole inside Propulsion Hangar (int_08); (b) lower the interior steel atrium rafters ~0.18 m so none of the 4 rafter triangles poke up through the sloping silver standing-seam roof deck (ext_03, ext_04, ext_10) or clip the interior corrugated ceiling (int_01, int_02); (c) trim/lower the tall vertical white drywall slab sticking above the SW brick parapet left of the Control Tower (ext_08)."
+      },
+      {
+        "id": "EXT-R1-2",
+        "severity": "moderate",
+        "scope": "exterior",
+        "title": "Missing SW atrium glass corner mullion (ext_02, ext_09), stray NW corner block (ext_03) & cropped North/East elevations (ext_04, ext_06)",
+        "details": "(a) Add the missing vertical corner mullion post framing the SW end of the sloping atrium glass wing and seal the thin dark horizontal parapet slit under the South clerestory (ext_02, ext_09); (b) remove or flush-integrate the stray protruding dark-gray rectangular block near the NW corner (ext_03); (c) pull back ext_04_north_aviation_dr_elev.png and ext_06_east_elevation_full.png ~12% so both left & right building ends frame cleanly with margin."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Widespread ceiling-wall black gaps, outdoor sky/daylight slits & 3F Tower floor gap (int_03, int_07..12)",
+        "details": "Extend room ceiling slabs cleanly over interior/exterior wall tops to eliminate ALL ceiling-wall black gaps across Student Café (int_03 left), Avionics Lab (int_07 left + seal vertical back-right corner outdoor daylight slit), Propulsion Hangar (int_08 full-width upper black back-wall gap + bright sky hole above yellow crane beam), 3F Control Tower (int_09 3-wall ceiling gap + extend dark floor slab to close the pale-gray triangular floor gap in the right corner), SATT Advising (int_10 ceiling seam), ADA Restroom (int_11 left & right ceiling gaps), and East Connector Gallery (int_12 left & right ceiling gaps)."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Doorway collisions: chalkboard over Lecture Hall doorway (int_04/01), sign over Advising doorway (int_10) & tool chests blocking Hangar doors (int_08)",
+        "details": "(a) Seal the centered doorway directly behind the chalkboard in Lecture Hall 149 (int_04 — also fixes the dark top half of that doorway in int_01), keeping Lecture Hall entries on the rear/side walls; (b) seal or shift the small brown doorway peeking directly underneath the SATT Advising plaque (int_10) and shift/lower the right monitor clear of the plaque; (c) move both red mechanic tool chests in Propulsion Hangar (int_08) onto solid wall spans completely clear of the open doorways (and add framed closed/lit doors so outdoor green grass doesn't show through open service bays)."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "scope": "interior",
+        "title": "22 floating monitors lacking stands (int_06, int_07, int_09), clipped SATT sign border (int_03/10/12), blank cabinets & missing suspension rods/fixtures",
+        "details": "(a) Ground ALL 22 floating monitors on solid pedestals/stands with keyboards across ATC Radar Lab (int_06: 12 monitors), Avionics UAS Lab (int_07: 6 monitors), and 3F Control Tower (int_09: 4 monitors); (b) add horizontal padding / slightly smaller font on line 3 of 'SCHOOL OF AVIATION & TRANSPORTATION TECHNOLOGY' so 'T' and 'Y' sit cleanly inside the gold border (int_03, int_10, int_12); (c) add vertical suspension rods to the two floating linear LED bars in Student Café (int_03), articulate upper Café cabinets (int_03) & Avionics back cabinets (int_07) with door seams & pulls, and add visible recessed LED ceiling troffers in 3F Control Tower (int_09)."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/niswonger_aviation_tech/README.md",
+      "audit/niswonger_aviation_tech/second_pass/r01/fresh_open_check.json",
+      "audit/niswonger_aviation_tech/second_pass/sources/msktd_contact_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/niswonger_aviation_tech/second_pass/r01/int_01_atrium_east_msktd06_match.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_02_atrium_west_msktd01_match.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_03_student_cafe_msktd02.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_04_lecture_hall_149_msktd03.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_05_flight_simulator_bay.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_06_atc_radar_tower_lab.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_07_avionics_uas_lab.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_08_propulsion_hangar_jet.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_09_tower_3f_flight_ops.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_10_satt_advising_suite.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_11_ada_student_restroom.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/int_12_east_connector_corridor.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/plan_01_campus_l1_cutaway.png",
+      "audit/niswonger_aviation_tech/second_pass/r01/plan_02_east_labs_atrium_zoom.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/niswonger_aviation_tech/second_pass/sources/msktd_contact_sheet.jpg",
+    "audit/niswonger_aviation_tech/second_pass/sources/esri_z20_nisw_overlay.jpg",
+    "audit/niswonger_aviation_tech/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/niswonger_aviation_tech/README.md"
+  ],
+  "reviewed_views": [
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_01_west_hero_msktd04_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_02_west_entrance_msktd05.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_03_nw_corner_aviation_dr.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_04_north_aviation_dr_elev.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_05_ne_hvac_spine_oblique.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_06_east_elevation_full.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_07_se_tarmac_control_tower.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_08_south_1934_tower_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_09_sw_tarmac_wing_hangar.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/ext_10_aerial_roof_hvac_ortho.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_01_atrium_east_msktd06_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_02_atrium_west_msktd01_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_03_student_cafe_msktd02.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_04_lecture_hall_149_msktd03.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_05_flight_simulator_bay.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_06_atc_radar_tower_lab.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_07_avionics_uas_lab.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_08_propulsion_hangar_jet.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_09_tower_3f_flight_ops.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_10_satt_advising_suite.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_11_ada_student_restroom.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/int_12_east_connector_corridor.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/plan_01_campus_l1_cutaway.png",
+    "audit/niswonger_aviation_tech/second_pass/r01/plan_02_east_labs_atrium_zoom.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "scope": "exterior",
+      "title": "Missing 2-story SE step wall (ext_08), protruding SW white drywall slab (ext_08) & steel rafters poking through silver wing roof (ext_03, ext_04, ext_10)",
+      "details": "(a) Seal the missing West-facing brick step wall of the 2-story SE wing immediately right of the 1934 Control Tower (ext_08), closing both the gaping exterior black void AND the outdoor sky hole inside Propulsion Hangar (int_08); (b) lower the interior steel atrium rafters ~0.18 m so none of the 4 rafter triangles poke up through the sloping silver standing-seam roof deck (ext_03, ext_04, ext_10) or clip the interior corrugated ceiling (int_01, int_02); (c) trim/lower the tall vertical white drywall slab sticking above the SW brick parapet left of the Control Tower (ext_08)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Missing SW atrium glass corner mullion (ext_02, ext_09), stray NW corner block (ext_03) & cropped North/East elevations (ext_04, ext_06)",
+      "details": "(a) Add the missing vertical corner mullion post framing the SW end of the sloping atrium glass wing and seal the thin dark horizontal parapet slit under the South clerestory (ext_02, ext_09); (b) remove or flush-integrate the stray protruding dark-gray rectangular block near the NW corner (ext_03); (c) pull back ext_04_north_aviation_dr_elev.png and ext_06_east_elevation_full.png ~12% so both left & right building ends frame cleanly with margin."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Widespread ceiling-wall black gaps, outdoor sky/daylight slits & 3F Tower floor gap (int_03, int_07..12)",
+      "details": "Extend room ceiling slabs cleanly over interior/exterior wall tops to eliminate ALL ceiling-wall black gaps across Student Café (int_03 left), Avionics Lab (int_07 left + seal vertical back-right corner outdoor daylight slit), Propulsion Hangar (int_08 full-width upper black back-wall gap + bright sky hole above yellow crane beam), 3F Control Tower (int_09 3-wall ceiling gap + extend dark floor slab to close the pale-gray triangular floor gap in the right corner), SATT Advising (int_10 ceiling seam), ADA Restroom (int_11 left & right ceiling gaps), and East Connector Gallery (int_12 left & right ceiling gaps)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Doorway collisions: chalkboard over Lecture Hall doorway (int_04/01), sign over Advising doorway (int_10) & tool chests blocking Hangar doors (int_08)",
+      "details": "(a) Seal the centered doorway directly behind the chalkboard in Lecture Hall 149 (int_04 — also fixes the dark top half of that doorway in int_01), keeping Lecture Hall entries on the rear/side walls; (b) seal or shift the small brown doorway peeking directly underneath the SATT Advising plaque (int_10) and shift/lower the right monitor clear of the plaque; (c) move both red mechanic tool chests in Propulsion Hangar (int_08) onto solid wall spans completely clear of the open doorways (and add framed closed/lit doors so outdoor green grass doesn't show through open service bays)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "22 floating monitors lacking stands (int_06, int_07, int_09), clipped SATT sign border (int_03/10/12), blank cabinets & missing suspension rods/fixtures",
+      "details": "(a) Ground ALL 22 floating monitors on solid pedestals/stands with keyboards across ATC Radar Lab (int_06: 12 monitors), Avionics UAS Lab (int_07: 6 monitors), and 3F Control Tower (int_09: 4 monitors); (b) add horizontal padding / slightly smaller font on line 3 of 'SCHOOL OF AVIATION & TRANSPORTATION TECHNOLOGY' so 'T' and 'Y' sit cleanly inside the gold border (int_03, int_10, int_12); (c) add vertical suspension rods to the two floating linear LED bars in Student Café (int_03), articulate upper Café cabinets (int_03) & Avionics back cabinets (int_07) with door seams & pulls, and add visible recessed LED ceiling troffers in 3F Control Tower (int_09)."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Aviation lab/hangar/tower interiors beyond the 6 MSKTD Architecture photographs are evidence-consistent reconstructions grounded in Purdue SATT facility documentation, OSM way 256667242, and verified exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/niswonger_aviation_tech.blend independently verified as c98de4068cebfbae2075f921866ca1f9db211e3b59aec94c41a97127f0366969 (1,595,346 bytes, real .blend), exact match to r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against 6 official MSKTD Architecture photos (msktd_contact_sheet.jpg), esri_z20_nisw_overlay.jpg, indiana_ortho_6in.jpg, OSM way 256667242, and Purdue BoT 2019 Airport HVAC PDF."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior findings (EXT-R1-1..2) and 3 interior findings (INT-R1-1..3) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA c98de4068cebfbae2075f921866ca1f9db211e3b59aec94c41a97127f0366969 confirms 69 objects (9 meshes / 34,188 faces, 1 empty AssetRoot at (0,0,0), 59/59 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/188 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +123.3s to +2143.6s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_niswonger_aviation_tech, Collection Asset_niswonger_aviation_tech, and AssetRoot_niswonger_aviation_tech with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 23/23 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local bounds X=[-49.5975, 20.5], Y=[-30.7263, 45.8], Z=[-0.02, 10.18] placed at (-1325.0, -1229.5) match OSM way 256667242 and esri_z20_nisw_overlay.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

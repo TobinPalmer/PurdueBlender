@@ -81,9 +81,9 @@ def build_level1(M, coll, root):
     # =========================================================================
     # 1. MAIN TERRAZZO LOBBY, 24-HR FRONT DESK & SMART PARCEL ALCOVE (East Wing)
     # =========================================================================
-    # White structural columns w/ deep obsidian white-veined marble plinths (MSKTD rendering!)
+    # White structural columns w/ clean honed dark charcoal stone plinths (ZERO cow-spot blotches!)
     for colx, coly in ((32.2, -49.2), (41.2, -49.2), (32.2, -39.2), (41.2, -39.2), (23.2, -44.2)):
-        mg_arch.box(colx, coly, z0 + 0.28, 0.64, 0.64, 0.56, "marble_dark")
+        mg_arch.box(colx, coly, z0 + 0.28, 0.64, 0.64, 0.56, "plinth_stone")
         mg_arch.box(colx, coly, (z0 + 0.56 + zc) * 0.5, 0.56, 0.56, zc - 0.56, "drywall")
 
     # Recessed coffered oak-slat ceiling bays + linear LEDs + white drum pendants
@@ -188,10 +188,10 @@ def build_level1(M, coll, root):
                      (9.0, -46.95, z0 + 1.48), (16.5, -46.95, z0 + 1.48), "glass_int")
     mg_glass.quad_uv((9.0, -46.95, z0 + 1.48), (16.5, -46.95, z0 + 1.48),
                      (16.5, -46.35, z0 + 1.48), (9.0, -46.35, z0 + 1.48), "glass_int")
-    # Sleek angled touchscreen POS register on brushed-steel stand + receipt printer + boba dispenser (NO dark cube!)
+    # Sleek angled touchscreen POS register w/ dedicated Sushi Boss checkout UI + receipt printer + boba dispenser
     mg_furn.box(18.6, -46.55, z0 + 1.02, 0.34, 0.32, 0.04, "black_metal")
     mg_furn.cyl(18.6, -46.55, z0 + 1.04, z0 + 1.22, 0.025, "steel", segs=10)
-    add_wall_screen(mg_furn, 18.6, -46.58, z0 + 1.28, 0.38, 0.26, math.pi, "tex_parcel", frame_mat="black_metal")
+    add_wall_screen(mg_furn, 18.6, -46.58, z0 + 1.28, 0.38, 0.26, math.pi, "tex_sushi_pos", frame_mat="black_metal")
     mg_furn.box(19.1, -46.55, z0 + 1.07, 0.16, 0.18, 0.12, "black_metal")  # receipt printer
     mg_furn.cyl(20.0, -46.55, z0 + 1.01, z0 + 1.56, 0.16, "steel", segs=14)
     for ci, cx in enumerate((6.8, 9.8, 12.8, 15.8, 18.8, 21.8)):
@@ -300,12 +300,16 @@ def build_level1(M, coll, root):
             mg_furn.cyl(dx + dw * 0.34, -21.97, z0 + 0.62, z0 + 0.78, 0.009, "steel", segs=8)
             mg_furn.box(dx, -22.23, z0 + 1.97, dw - 0.05, 0.025, 0.76, "oak")
             mg_furn.cyl(dx + dw * 0.34, -22.20, z0 + 1.66, z0 + 1.82, 0.009, "steel", segs=8)
-    # Recessed stainless kitchen sink + gooseneck faucet & countertop microwave + coffee maker!
-    mg_furn.box_mm(-23.0, -22.52, z0 + 0.925, -22.1, -22.08, z0 + 0.945, "steel")
-    mg_furn.cyl(-22.55, -22.54, z0 + 0.94, z0 + 1.24, 0.016, "steel", segs=10)
-    mg_furn.box(-22.55, -22.42, z0 + 1.23, 0.025, 0.24, 0.025, "steel")
-    mg_furn.box(-14.9, -22.34, z0 + 1.11, 0.56, 0.38, 0.34, "steel")         # stainless microwave
-    mg_furn.box(-14.95, -22.14, z0 + 1.11, 0.36, 0.02, 0.24, "black_metal")  # microwave door glass
+    # Prominently visible recessed stainless kitchen sink + tall curved gooseneck faucet in East-center bay (int_07!)
+    mg_furn.box_mm(-15.52, -22.52, z0 + 0.928, -14.62, -22.06, z0 + 0.946, "steel")
+    mg_furn.box_mm(-15.44, -22.46, z0 + 0.942, -14.70, -22.12, z0 + 0.950, "black_metal")
+    mg_furn.cyl(-15.07, -22.56, z0 + 0.93, z0 + 1.30, 0.018, "steel", segs=10)
+    mg_furn.box(-15.07, -22.42, z0 + 1.29, 0.028, 0.28, 0.028, "steel")
+    mg_furn.cyl(-15.07, -22.29, z0 + 1.21, z0 + 1.29, 0.015, "steel", segs=10)
+    mg_furn.cyl(-14.82, -22.56, z0 + 0.93, z0 + 1.06, 0.020, "steel", segs=10)  # stainless soap dispenser
+    # Countertop stainless microwave + coffee maker neatly on West-side counter
+    mg_furn.box(-21.8, -22.34, z0 + 1.11, 0.56, 0.38, 0.34, "steel")         # stainless microwave
+    mg_furn.box(-21.85, -22.14, z0 + 1.11, 0.36, 0.02, 0.24, "black_metal")  # microwave door glass
     mg_furn.box(-20.8, -22.34, z0 + 1.10, 0.24, 0.28, 0.34, "black_metal")   # coffee maker
     mg_furn.cyl(-20.8, -22.24, z0 + 0.94, z0 + 1.09, 0.07, "glass_int", segs=12)
     # Stainless range + chimney hood + French-door fridge
@@ -357,10 +361,15 @@ def build_level1(M, coll, root):
     # Articulated shaker oak/quartz 3-sink vanities (ZERO Z-fighting!) + paper towel dispenser & waste bin!
     add_recessed_vanity(mg_furn, -38.9, -22.40, z0, length=2.6, rz=0.0, n_sinks=3)
     add_recessed_vanity(mg_furn, -30.2, -22.40, z0, length=2.6, rz=0.0, n_sinks=3)
-    # Brushed stainless wall paper-towel dispenser & grounded stainless waste bin beside Women's vanity
+    # Brushed stainless wall paper-towel dispensers & grounded stainless waste bins (BOTH ends -> visible in int_10!)
     mg_furn.box(-40.65, -22.64, z0 + 1.48, 0.34, 0.14, 0.44, "steel")
     mg_furn.box(-40.65, -22.48, z0 + 0.34, 0.36, 0.28, 0.66, "steel")
     mg_furn.box(-40.65, -22.48, z0 + 0.675, 0.30, 0.22, 0.015, "black_metal")
+    # Prominently visible East-wall towel dispenser + grounded stainless waste bin right inside int_10 frame!
+    mg_furn.box(-34.58, -21.82, z0 + 1.46, 0.14, 0.36, 0.46, "steel")
+    mg_furn.box(-34.65, -21.82, z0 + 1.25, 0.02, 0.24, 0.03, "black_metal")  # towel slot
+    mg_furn.box(-34.68, -21.82, z0 + 0.36, 0.30, 0.38, 0.70, "steel")
+    mg_furn.box(-34.68, -21.82, z0 + 0.715, 0.24, 0.32, 0.018, "black_metal")
     # Floor-Pilastered Wide-Open ADA Toilet Stall (East side X = -36.8..-34.4, opening West toward camera for unobstructed view!)
     mg_arch.box_mm(-36.80, -20.84, z0 + 0.26, -34.48, -20.80, z0 + 2.02, "bronze")  # South stall privacy panel
     for py in (-20.82, -18.72):

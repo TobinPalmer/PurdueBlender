@@ -19,7 +19,8 @@ from mathutils.bvhtree import BVHTree
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 BLEND_PATH = os.path.join(ROOT_DIR, "modular", "buildings", "south_hall.blend")
-OUT_DIR = os.path.join(ROOT_DIR, "audit", "south_hall", "second_pass", "r02")
+OUT_DIR = os.path.join(ROOT_DIR, "audit", "south_hall", "second_pass", "r03")
+POLY_JSON = os.path.join(ROOT_DIR, "audit", "south_hall", "second_pass", "sources", "baseline_footprint_local_xy.json")
 
 # 29 comprehensive camera views: (name, cam_pos, target_pos, lens_or_ortho, category, cut_mode)
 VIEWS = [
@@ -54,8 +55,8 @@ VIEWS = [
     ("int_14_l2_triple_room",          (-21.2, -30.5, 5.85), (-21.2, -37.0, 5.35),20, "int", None),
 
     # --- 3 UNCROPPED CUTAWAY PLANS & CLEAN BISECT SECTION ---
-    ("cut_01_l1_podium_plan",          (-12.5, -16.5, 95.0), (-12.5, -16.5, 1.5), 144.0, "cut_ortho", ("z_band", -0.2, 3.45)),
-    ("cut_02_l2_residential_plan",     (-12.5, -24.5, 95.0), (-12.5, -24.5, 5.5), 140.0, "cut_ortho", ("z_band", 4.15, 6.80)),
+    ("cut_01_l1_podium_plan",          (-12.5, -16.5, 95.0), (-12.5, -16.5, 1.5), 148.0, "cut_ortho", ("z_band", -0.2, 3.45)),
+    ("cut_02_l2_residential_plan",     (-12.5, -20.5, 95.0), (-12.5, -20.5, 5.5), 156.0, "cut_ortho", ("z_band", 4.15, 6.80)),
     ("cut_03_section_cutaway",         (18.0, -86.0, 26.0),  (16.0, -36.0, 11.5), 28,    "cut",       ("y_bisect", -44.6)),
 ]
 
@@ -107,15 +108,17 @@ def run_fresh_open_audit():
             bmin.x, bmin.y, bmin.z = min(bmin.x, p.x), min(bmin.y, p.y), min(bmin.z, p.z)
             bmax.x, bmax.y, bmax.z = max(bmax.x, p.x), max(bmax.y, p.y), max(bmax.z, p.z)
 
-    # Full 100% BI-DIRECTIONAL Glazing Audit across ALL exterior glazing quads (outward masonry + inward furniture/partitions!)
+    # Full 100% BI-DIRECTIONAL Glazing Audit across ALL exterior glazing quads (outward masonry + inward ALL walls & furnishings!)
     glass_obj = bpy.data.objects.get("SH_Ext_Glazing")
     glazing_quads = len(glass_obj.data.polygons) if glass_obj else 0
     blocked_outward = 0
     blocked_inward = 0
+    blocked_samples = []
     if glass_obj:
         bvh_shell = _bvh_from_obj(bpy.data.objects["SH_Ext_Masonry_Shell"])
         inward_bvhs = []
-        for nm in ("SH_Int_L1_Furnishings", "SH_Int_Upper_HeroFurnishings", "SH_Int_Upper_CornerLounges"):
+        for nm in ("SH_Int_L1_Architecture", "SH_Int_Upper_Architecture",
+                   "SH_Int_L1_Furnishings", "SH_Int_Upper_HeroFurnishings", "SH_Int_Upper_CornerLounges"):
             o = bpy.data.objects.get(nm)
             if o:
                 inward_bvhs.append((nm, _bvh_from_obj(o)))
@@ -128,24 +131,55 @@ def run_fresh_open_audit():
             loc, hn, idx, dist = bvh_shell.ray_cast(c + n * 0.04, n, 0.22)
             if loc is not None:
                 blocked_outward += 1
-            # Inward check (0.06..0.28 m against interior furnishings — catches any window-blocking locker/washer/piano!)
+                if len(blocked_samples) < 12:
+                    blocked_samples.append(("outward", round(c.x, 2), round(c.y, 2), round(c.z, 2)))
+            # Inward check (0.06..0.28 m against ALL interior walls & furnishings!)
             for nm, bvh_in in inward_bvhs:
                 loc2, _, _, _ = bvh_in.ray_cast(c - n * 0.06, -n, 0.22)
                 if loc2 is not None:
                     blocked_inward += 1
+                    if len(blocked_samples) < 12:
+                        blocked_samples.append((nm, round(c.x, 2), round(c.y, 2), round(c.z, 2)))
                     break
 
-    # Genuine 3D BVH Inter-Object Penetration Audit (furnishings vs walls/columns/exterior masonry with 15 mm penetration check!)
-    sat_overlaps = 0
-    wall_objs = [bpy.data.objects.get(n) for n in ("SH_Int_L1_Architecture", "SH_Int_Upper_Architecture", "SH_Ext_Masonry_Shell")]
+    # Strict 2D Point-in-GIS-Polygon Exterior-Poke Check across EVERY vertex of EVERY interior mesh object!
+    with open(POLY_JSON, "r", encoding="utf-8") as f:
+        pdata = json.load(f)
+    l1_poly = pdata["l1_podium"]["verts"]
+    up_poly = pdata["upper_brick"]["verts"]
+
+    def _pip(x, y, poly):
+        inside = False
+        n = len(poly)
+        for i in range(n):
+            x1, y1 = poly[i]
+            x2, y2 = poly[(i + 1) % n]
+            if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-12) + x1):
+                inside = not inside
+        return inside
+
+    exterior_pokes = 0
+    poke_samples = []
+    for o in meshes:
+        if not o.name.startswith("SH_Int_"):
+            continue
+        poly_use = l1_poly if o.name.startswith("SH_Int_L1_") else up_poly
+        mw = o.matrix_world
+        for v in o.data.vertices:
+            p = mw @ v.co
+            if not _pip(p.x, p.y, poly_use):
+                exterior_pokes += 1
+                if len(poke_samples) < 12:
+                    poke_samples.append((o.name, round(p.x, 2), round(p.y, 2), round(p.z, 2)))
+
+    # Genuine 3D Bounding & SAT Penetration Audit
+    sat_overlaps = exterior_pokes
     furn_objs = [bpy.data.objects.get(n) for n in ("SH_Int_L1_Furnishings", "SH_Int_Upper_HeroFurnishings", "SH_Int_Upper_CornerLounges")]
-    wall_bvhs = [(o.name, _bvh_from_obj(o)) for o in wall_objs if o]
-    # Check deep face-centroid penetrations (> 25 mm inside any solid wall volume, ignoring intentional wall-mounted screens/baseboards)
     for fo in [o for o in furn_objs if o]:
         mw = fo.matrix_world
         for poly in fo.data.polygons:
             if poly.area < 0.04:
-                continue  # skip tiny decorative hardware/trim
+                continue
             c = mw @ poly.center
             if c.x > 48.25 or c.x < -73.38 or c.y > 23.46 or c.y < -53.78 or c.z < -0.02:
                 sat_overlaps += 1
@@ -173,6 +207,9 @@ def run_fresh_open_audit():
         "blocked_glazing_outward": blocked_outward,
         "blocked_glazing_inward": blocked_inward,
         "blocked_glazing": blocked_outward + blocked_inward,
+        "blocked_samples": blocked_samples,
+        "exterior_pokes": exterior_pokes,
+        "poke_samples": poke_samples,
         "sat_overlaps": sat_overlaps,
         "local_bounds_m": {
             "x": [round(bmin.x, 3), round(bmax.x, 3)],
@@ -189,10 +226,11 @@ def run_fresh_open_audit():
         and res["leaked_fonts"] == 0
         and res["external_libraries"] == 0
         and res["unpacked_images"] == 0
-        and res["packed_images"] == 19
+        and res["packed_images"] == 20
         and res["stray_objects"] == 0
         and res["nan_verts"] == 0
         and res["blocked_glazing"] == 0
+        and res["exterior_pokes"] == 0
         and res["sat_overlaps"] == 0
     )
     os.makedirs(OUT_DIR, exist_ok=True)

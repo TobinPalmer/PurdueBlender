@@ -1,0 +1,53 @@
+{
+  "asset_id": "niswonger_aviation_tech",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\niswonger_aviation_tech.blend",
+  "sha256": "c98de4068cebfbae2075f921866ca1f9db211e3b59aec94c41a97127f0366969",
+  "blend_mtime": 1796834637.107564,
+  "PASS_ALL": true,
+  "checks": {
+    "scene_match": true,
+    "collection_match": true,
+    "root_match": true,
+    "zero_cameras": true,
+    "zero_external_libs": true,
+    "zero_fonts": true,
+    "all_images_packed": true,
+    "zero_bad_visible_lights": true,
+    "zero_sat_inter": true,
+    "zero_sat_intra": true,
+    "zero_blocked_glazing": true
+  },
+  "counts": {
+    "objects": 69,
+    "meshes": 9,
+    "verts": 154511,
+    "polys": 34188,
+    "lights": 59,
+    "bad_visible_lights": 0,
+    "images_total": 23,
+    "images_packed": 23,
+    "ext_glass_panes": 188,
+    "blocked_glazing": 0,
+    "sat_inter_count": 0,
+    "sat_intra_count": 0
+  },
+  "bounds_local": {
+    "x": [
+      -49.5975,
+      20.5
+    ],
+    "y": [
+      -30.7263,
+      45.8
+    ],
+    "z": [
+      -0.02,
+      10.18
+    ]
+  },
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "blocked_glazing_samples": [],
+  "bad_lights": [],
+  "unpacked_images": []
+}
