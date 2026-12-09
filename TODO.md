@@ -85,3 +85,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256:** `68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca`
 - **Manifest Contract:** `id: "mccutcheon_hall"`, `kind: "detailed"` (local coordinates), `scene: "Building_mccutcheon_hall"`, `collection: "Asset_mccutcheon_hall"`, `root: "AssetRoot_mccutcheon_hall"`, `object_count: 97`, local bounds `X=[-37.743904, 33.692486]`, `Y=[-43.910091, 42.608089]`, `Z=[-0.03, 25.950001]`, 23/23 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/mccutcheon_hall.blend` (`Asset_mccutcheon_hall`) placement & fresh-open in `purdue_campus_master.blend` (note solar screen & entrances corrected 180° to true West McCutcheon Dr orientation — confirm master placement marker rotation/alignment and update Section 2 alignment table for R190 via `scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R200 — Alpha Phi Sorority (`house_301841331_735e92f`, renamed from `massing_house_301841331_735e92f`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/house_301841331_735e92f/second_pass/review_r02/result.json`](audit/house_301841331_735e92f/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/house_301841331_735e92f/`](finished_buildings/house_301841331_735e92f/) (12 renders)
+- **Asset Path:** [`modular/buildings/house_301841331_735e92f.blend`](modular/buildings/house_301841331_735e92f.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56` (pre-rename certified SHA-256: `33b4ffed8c471f0f958c1a552bcb1bfd75172007c3c3e0a0f1774c9c53966a55`)
+- **Manifest Contract:** `id: "house_301841331_735e92f"`, `kind: "detailed_world"`, `scene: "Building_house_301841331_735e92f"`, `collection: "Asset_house_301841331_735e92f"`, `root: "AssetRoot_house_301841331_735e92f"`, `object_count: 96`, world bounds `X=[-1138.119873, -1094.398193]`, `Y=[750.414307, 781.849548]`, `Z=[-0.1, 14.84]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/house_301841331_735e92f.blend` (`Asset_house_301841331_735e92f`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_house_301841331_735e92f` reference, update Section 2 alignment table link for R200, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

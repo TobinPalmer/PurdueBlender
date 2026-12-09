@@ -1,0 +1,33 @@
+{
+  "asset_id": "house_301841331_735e92f",
+  "sha256": "c4dd392a7a4af3cb8ebbc3f56ca3e75595282e4acee80d75f039d62df20c00d2",
+  "scenes": [
+    "Building_house_301841331_735e92f"
+  ],
+  "collections": [
+    "Asset_house_301841331_735e92f"
+  ],
+  "mesh_count": 16,
+  "area_light_count": 79,
+  "bad_lights": [],
+  "camera_count": 0,
+  "image_count": 10,
+  "unpacked_images": [],
+  "material_count": 59,
+  "flat_materials": [],
+  "total_components": 6540,
+  "closed_shells": 6540,
+  "inverted_closed_shells": 0,
+  "inverted_samples": [],
+  "same_obj_sat_4mm": 0,
+  "same_obj_sat_6mm": 0,
+  "cross_obj_sat_4mm": 0,
+  "cross_obj_sat_6mm": 0,
+  "same_4_samples": [],
+  "cross_4_samples": [],
+  "floating_furniture_clusters": 0,
+  "floating_samples": [],
+  "glazing_panes_checked": 303,
+  "blocked_glazing": 0,
+  "blocked_samples": []
+}

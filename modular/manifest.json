@@ -92780,44 +92780,139 @@
       ]
     },
     {
-      "id": "massing_house_301841331_735e92f",
-      "kind": "massing",
-      "file": "buildings/massing_house_301841331_735e92f.blend",
-      "collection": "Asset_massing_house_301841331_735e92f",
-      "scene": "Building_massing_house_301841331_735e92f",
+      "id": "house_301841331_735e92f",
+      "kind": "detailed_world",
+      "file": "buildings/house_301841331_735e92f.blend",
+      "collection": "Asset_house_301841331_735e92f",
+      "scene": "Building_house_301841331_735e92f",
       "objects": [
-        "House_301841331"
+        "AssetRoot_house_301841331_735e92f",
+        "Ext_Walls_Masonry",
+        "Ext_Waffle_Trim",
+        "Ext_Roof_Membrane",
+        "Ext_Roof_HVAC",
+        "Ext_Glazing_Frames",
+        "Ext_Glazing_Glass",
+        "Ext_Terrace_Canopy",
+        "Ext_Site_Patio_Stairs",
+        "Ext_Signage",
+        "Int_Slabs_Ceilings",
+        "Int_Partitions",
+        "Int_Millwork_Doors",
+        "Int_Stairs_Railings",
+        "Int_Lighting_Fixtures",
+        "Int_Furnishings",
+        "Int_Artwork",
+        "L1_Din_10",
+        "L1_Din_15",
+        "L1_Din_20",
+        "L1_Kitchen",
+        "L1_Pantry",
+        "L1_Chap_W",
+        "L1_Chap_E",
+        "L1_Laundry",
+        "L1_Work",
+        "L1_SE_Entry",
+        "L1_Lobby_E",
+        "L1_Lobby_W",
+        "L1_Corr_SW",
+        "L1_SW_Nook",
+        "L1_SW_Stair",
+        "L1_SE_Stair",
+        "L2_Sun_9",
+        "L2_Sun_14",
+        "L2_Sun_20",
+        "L2_TeaPantry",
+        "L2_Foyer",
+        "L2_StairAtrium",
+        "L2_Library",
+        "L2_Board_S",
+        "L2_Board_N",
+        "L2_HD_SitW",
+        "L2_HD_SitE",
+        "L2_HD_Bed",
+        "L2_HD_Bath",
+        "L2_Powder",
+        "L2_SE_Study",
+        "L2_SW_Nook",
+        "L2_Corr_SW",
+        "L2_SW_Stair",
+        "L2_SE_Stair",
+        "L3_CorrV_7",
+        "L3_CorrV_13",
+        "L3_CorrV_19",
+        "L3_CorrU_10",
+        "L3_CorrU_17",
+        "L3_CorrU_22",
+        "L3_BedNE_0",
+        "L3_BedNE_1",
+        "L3_BedNE_2",
+        "L3_BedCS_0",
+        "L3_BedCS_1",
+        "L3_BedCW_0",
+        "L3_BedCW_1",
+        "L3_BedNW_0",
+        "L3_BedNW_1",
+        "L3_BedSE",
+        "L3_CorrSE_Vest",
+        "L3_Bath",
+        "L3_LandingLounge",
+        "L3_SW_Study",
+        "L3_SW_Stair",
+        "L3_SE_Stair",
+        "L4_CorrV_7",
+        "L4_CorrV_13",
+        "L4_CorrV_19",
+        "L4_CorrU_10",
+        "L4_CorrU_17",
+        "L4_CorrU_22",
+        "L4_BedNE_0",
+        "L4_BedNE_1",
+        "L4_BedNE_2",
+        "L4_BedCS_0",
+        "L4_BedCS_1",
+        "L4_BedCW_0",
+        "L4_BedCW_1",
+        "L4_BedNW_0",
+        "L4_BedNW_1",
+        "L4_BedSE",
+        "L4_CorrSE_Vest",
+        "L4_Bath",
+        "L4_LandingLounge",
+        "L4_SW_Study",
+        "L4_SW_Stair",
+        "L4_SE_Stair"
       ],
-      "object_count": 1,
+      "object_count": 96,
       "bounds_world_m": [
         [
-          -1138.228271484375,
-          -1097.74267578125
+          -1138.119873,
+          -1094.398193
         ],
         [
-          750.2991333007812,
-          779.2090454101562
+          750.414307,
+          781.849548
         ],
         [
-          -0.10000002384185791,
-          8.260000228881836
+          -0.1,
+          14.84
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -1138.228271484375,
-          -1097.74267578125
+          -1138.119873,
+          -1094.398193
         ],
         [
-          750.2991333007812,
-          779.2090454101562
+          750.414307,
+          781.849548
         ],
         [
-          -0.10000002384185791,
-          8.260000228881836
+          -0.1,
+          14.84
         ]
       ],
-      "accuracy_status": "Independently graded 8.085/10; master linked-library fresh-open verified 2026-10-28; roof/story/interior estimates are documented in ../audit/alpha_phi_fid764/evidence.json.",
+      "accuracy_status": "second_pass_verified_10_of_10",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -92832,7 +92927,8 @@
           0.0,
           16.0
         ]
-      ]
+      ],
+      "independent_grade_file": "../audit/house_301841331_735e92f/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_house_301841332_9b3bd1f",

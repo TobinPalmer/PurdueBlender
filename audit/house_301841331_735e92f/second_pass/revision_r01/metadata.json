@@ -1,0 +1,367 @@
+{
+  "asset_id": "house_301841331_735e92f",
+  "revision": "revision_r01",
+  "blend_sha256": "c4dd392a7a4af3cb8ebbc3f56ca3e75595282e4acee80d75f039d62df20c00d2",
+  "audit_summary": {
+    "asset_id": "house_301841331_735e92f",
+    "sha256": "c4dd392a7a4af3cb8ebbc3f56ca3e75595282e4acee80d75f039d62df20c00d2",
+    "scenes": [
+      "Building_house_301841331_735e92f"
+    ],
+    "collections": [
+      "Asset_house_301841331_735e92f"
+    ],
+    "mesh_count": 16,
+    "area_light_count": 79,
+    "bad_lights": [],
+    "camera_count": 0,
+    "image_count": 10,
+    "unpacked_images": [],
+    "material_count": 59,
+    "flat_materials": [],
+    "total_components": 6540,
+    "closed_shells": 6540,
+    "inverted_closed_shells": 0,
+    "same_obj_sat_4mm": 0,
+    "same_obj_sat_6mm": 0,
+    "cross_obj_sat_4mm": 0,
+    "cross_obj_sat_6mm": 0,
+    "floating_furniture_clusters": 0,
+    "glazing_panes_checked": 303,
+    "blocked_glazing": 0
+  },
+  "renders": [
+    {
+      "file": "r01_ext_01_se_hero_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        44.0,
+        44.0,
+        14.0
+      ],
+      "tgt_uvz": [
+        16.0,
+        22.0,
+        6.2
+      ]
+    },
+    {
+      "file": "r01_ext_02_ne_terrace_closeup.png",
+      "category": "exterior",
+      "pos_uvz": [
+        30.5,
+        44.5,
+        4.2
+      ],
+      "tgt_uvz": [
+        15.0,
+        30.5,
+        6.0
+      ]
+    },
+    {
+      "file": "r01_ext_03_se_entry_portecochere.png",
+      "category": "exterior",
+      "pos_uvz": [
+        44.0,
+        19.5,
+        4.5
+      ],
+      "tgt_uvz": [
+        27.5,
+        23.0,
+        4.8
+      ]
+    },
+    {
+      "file": "r01_ext_04_courtyard_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        32.0,
+        0.5,
+        11.0
+      ],
+      "tgt_uvz": [
+        14.5,
+        16.5,
+        6.0
+      ]
+    },
+    {
+      "file": "r01_ext_05_courtyard_stairs_closeup.png",
+      "category": "exterior",
+      "pos_uvz": [
+        21.5,
+        6.5,
+        3.2
+      ],
+      "tgt_uvz": [
+        12.8,
+        13.5,
+        3.6
+      ]
+    },
+    {
+      "file": "r01_ext_06_nw_golf_facade.png",
+      "category": "exterior",
+      "pos_uvz": [
+        -24.0,
+        18.0,
+        10.5
+      ],
+      "tgt_uvz": [
+        4.0,
+        16.0,
+        6.5
+      ]
+    },
+    {
+      "file": "r01_ext_07_sw_tower_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        -14.0,
+        -14.0,
+        11.0
+      ],
+      "tgt_uvz": [
+        8.0,
+        10.0,
+        6.5
+      ]
+    },
+    {
+      "file": "r01_ext_08_firepit_patio_detail.png",
+      "category": "exterior",
+      "pos_uvz": [
+        33.5,
+        37.5,
+        3.8
+      ],
+      "tgt_uvz": [
+        22.5,
+        31.8,
+        2.2
+      ]
+    },
+    {
+      "file": "r01_ext_09_aerial_birdseye_s2n.png",
+      "category": "exterior",
+      "pos_uvz": [
+        32.0,
+        -12.0,
+        34.0
+      ],
+      "tgt_uvz": [
+        14.0,
+        18.0,
+        7.0
+      ]
+    },
+    {
+      "file": "r01_ext_10_topdown_roof_plan.png",
+      "category": "exterior",
+      "pos_uvz": [
+        14.0,
+        16.0,
+        52.0
+      ],
+      "tgt_uvz": [
+        14.0,
+        16.0,
+        13.6
+      ]
+    },
+    {
+      "file": "r01_int_01_l1_dining_hall.png",
+      "category": "interior",
+      "pos_uvz": [
+        8.2,
+        25.4,
+        1.75
+      ],
+      "tgt_uvz": [
+        19.5,
+        28.4,
+        1.45
+      ]
+    },
+    {
+      "file": "r01_int_02_l1_chapter_brick_lounge.png",
+      "category": "interior",
+      "pos_uvz": [
+        9.2,
+        11.4,
+        1.65
+      ],
+      "tgt_uvz": [
+        3.8,
+        5.0,
+        1.45
+      ]
+    },
+    {
+      "file": "r01_int_03_l1_commercial_kitchen.png",
+      "category": "interior",
+      "pos_uvz": [
+        5.4,
+        22.4,
+        1.75
+      ],
+      "tgt_uvz": [
+        1.4,
+        19.2,
+        1.25
+      ]
+    },
+    {
+      "file": "r01_int_04_l1_se_entry_vestibule.png",
+      "category": "interior",
+      "pos_uvz": [
+        27.2,
+        19.8,
+        1.7
+      ],
+      "tgt_uvz": [
+        25.4,
+        23.6,
+        1.45
+      ]
+    },
+    {
+      "file": "r01_int_05_l2_formal_sunroom_piano.png",
+      "category": "interior",
+      "pos_uvz": [
+        13.5,
+        25.2,
+        5.15
+      ],
+      "tgt_uvz": [
+        8.4,
+        28.8,
+        4.75
+      ]
+    },
+    {
+      "file": "r01_int_06_l2_sunroom_coffered_lounge.png",
+      "category": "interior",
+      "pos_uvz": [
+        11.2,
+        25.2,
+        5.15
+      ],
+      "tgt_uvz": [
+        20.5,
+        28.6,
+        4.95
+      ]
+    },
+    {
+      "file": "r01_int_07_l2_grand_floating_stair.png",
+      "category": "interior",
+      "pos_uvz": [
+        10.6,
+        22.6,
+        5.05
+      ],
+      "tgt_uvz": [
+        14.8,
+        20.2,
+        5.1
+      ]
+    },
+    {
+      "file": "r01_int_08_l2_executive_library.png",
+      "category": "interior",
+      "pos_uvz": [
+        18.4,
+        23.6,
+        5.1
+      ],
+      "tgt_uvz": [
+        22.2,
+        20.2,
+        4.7
+      ]
+    },
+    {
+      "file": "r01_int_09_l2_boardroom_golf.png",
+      "category": "interior",
+      "pos_uvz": [
+        4.4,
+        15.0,
+        5.1
+      ],
+      "tgt_uvz": [
+        1.8,
+        20.4,
+        4.65
+      ]
+    },
+    {
+      "file": "r01_int_10_l3_corridor_and_stair.png",
+      "category": "interior",
+      "pos_uvz": [
+        6.05,
+        6.2,
+        8.55
+      ],
+      "tgt_uvz": [
+        6.05,
+        20.5,
+        8.4
+      ]
+    },
+    {
+      "file": "r01_int_11_l3_sorority_bedroom_ne.png",
+      "category": "interior",
+      "pos_uvz": [
+        12.0,
+        25.2,
+        8.5
+      ],
+      "tgt_uvz": [
+        16.8,
+        29.4,
+        8.1
+      ]
+    },
+    {
+      "file": "r01_int_12_l3_communal_bathroom.png",
+      "category": "interior",
+      "pos_uvz": [
+        4.5,
+        21.2,
+        8.5
+      ],
+      "tgt_uvz": [
+        1.2,
+        18.4,
+        8.2
+      ]
+    },
+    {
+      "file": "r01_cut_01_level1_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 0.08,
+      "z_cut": 2.5300000000000002
+    },
+    {
+      "file": "r01_cut_02_level2_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 3.48,
+      "z_cut": 5.98
+    },
+    {
+      "file": "r01_cut_03_level3_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 6.98,
+      "z_cut": 9.33
+    },
+    {
+      "file": "r01_cut_04_level4_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 10.28,
+      "z_cut": 12.629999999999999
+    }
+  ]
+}

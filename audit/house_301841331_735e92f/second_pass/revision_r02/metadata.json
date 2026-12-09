@@ -1,0 +1,585 @@
+{
+  "asset_id": "house_301841331_735e92f",
+  "revision": "revision_r02",
+  "blend_sha256": "33b4ffed8c471f0f958c1a552bcb1bfd75172007c3c3e0a0f1774c9c53966a55",
+  "audit_summary": {
+    "asset_id": "house_301841331_735e92f",
+    "revision": "revision_r02",
+    "sha256": "33b4ffed8c471f0f958c1a552bcb1bfd75172007c3c3e0a0f1774c9c53966a55",
+    "blender_version": "5.3.1",
+    "scene_ok": true,
+    "collection_ok": true,
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "light_count": 79,
+    "bad_visible_lights": [],
+    "packed_images_count": 12,
+    "unpacked_images_count": 0,
+    "bounds_world_m": [
+      [
+        -1138.1199,
+        -1094.3982
+      ],
+      [
+        750.4143,
+        781.8495
+      ],
+      [
+        -0.1,
+        14.84
+      ]
+    ],
+    "mesh_count": 16,
+    "total_verts": 127404,
+    "total_faces": 98336,
+    "total_closed_shells": 10888,
+    "inverted_closed_shells": 0,
+    "non_manifold_edges": 0,
+    "mesh_inventory": [
+      {
+        "name": "Ext_Glazing_Frames",
+        "verts": 5248,
+        "faces": 3936,
+        "closed_shells": 656,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Glazing_Glass",
+        "verts": 2392,
+        "faces": 1794,
+        "closed_shells": 299,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Roof_HVAC",
+        "verts": 528,
+        "faces": 354,
+        "closed_shells": 45,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Roof_Membrane",
+        "verts": 264,
+        "faces": 198,
+        "closed_shells": 33,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Signage",
+        "verts": 520,
+        "faces": 360,
+        "closed_shells": 27,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Site_Patio_Stairs",
+        "verts": 13124,
+        "faces": 13860,
+        "closed_shells": 453,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Terrace_Canopy",
+        "verts": 2454,
+        "faces": 1850,
+        "closed_shells": 235,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Waffle_Trim",
+        "verts": 1976,
+        "faces": 1434,
+        "closed_shells": 223,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Ext_Walls_Masonry",
+        "verts": 2976,
+        "faces": 2232,
+        "closed_shells": 372,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Artwork",
+        "verts": 1856,
+        "faces": 1392,
+        "closed_shells": 232,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Furnishings",
+        "verts": 55562,
+        "faces": 41838,
+        "closed_shells": 4201,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Lighting_Fixtures",
+        "verts": 9912,
+        "faces": 6372,
+        "closed_shells": 402,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Millwork_Doors",
+        "verts": 18320,
+        "faces": 13512,
+        "closed_shells": 2176,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Partitions",
+        "verts": 5272,
+        "faces": 3954,
+        "closed_shells": 659,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Slabs_Ceilings",
+        "verts": 888,
+        "faces": 666,
+        "closed_shells": 111,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      },
+      {
+        "name": "Int_Stairs_Railings",
+        "verts": 6112,
+        "faces": 4584,
+        "closed_shells": 764,
+        "inverted_shells": 0,
+        "non_manifold_edges": 0
+      }
+    ],
+    "sat_overlaps_sameN_ge20cm2": {
+      "diff_4mm": 0,
+      "diff_6mm": 0,
+      "xobj_4mm": 0,
+      "xobj_6mm": 0,
+      "sobj_4mm": 0,
+      "sobj_6mm": 0
+    },
+    "sat_top_pairs": {},
+    "sat_seconds": 0.96,
+    "truly_floating_18mm_count": 0,
+    "ext_glazing_panes_checked": 598,
+    "blocked_exterior_glazing_count": 0,
+    "art_faces_checked": 61,
+    "mirrored_art_count": 0,
+    "direct_sky_leaks_count": 0,
+    "direct_sky_leaks": [],
+    "total_materials": 68,
+    "flat_2node_materials_count": 0,
+    "flat_2node_materials": [],
+    "audit_seconds": 6.7
+  },
+  "renders": [
+    {
+      "file": "r02_ext_01_se_hero_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        44.0,
+        44.0,
+        14.0
+      ],
+      "tgt_uvz": [
+        16.0,
+        22.0,
+        6.2
+      ]
+    },
+    {
+      "file": "r02_ext_02_ne_terrace_closeup.png",
+      "category": "exterior",
+      "pos_uvz": [
+        30.5,
+        44.5,
+        4.2
+      ],
+      "tgt_uvz": [
+        15.0,
+        30.5,
+        6.0
+      ]
+    },
+    {
+      "file": "r02_ext_03_se_entry_portecochere.png",
+      "category": "exterior",
+      "pos_uvz": [
+        44.0,
+        19.5,
+        4.5
+      ],
+      "tgt_uvz": [
+        27.5,
+        23.0,
+        4.8
+      ]
+    },
+    {
+      "file": "r02_ext_04_courtyard_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        32.0,
+        0.5,
+        11.0
+      ],
+      "tgt_uvz": [
+        14.5,
+        16.5,
+        6.0
+      ]
+    },
+    {
+      "file": "r02_ext_05_courtyard_stairs_closeup.png",
+      "category": "exterior",
+      "pos_uvz": [
+        21.5,
+        6.5,
+        3.2
+      ],
+      "tgt_uvz": [
+        12.8,
+        12.2,
+        3.4
+      ]
+    },
+    {
+      "file": "r02_ext_06_nw_golf_facade.png",
+      "category": "exterior",
+      "pos_uvz": [
+        -24.0,
+        18.0,
+        10.5
+      ],
+      "tgt_uvz": [
+        4.0,
+        16.0,
+        6.5
+      ]
+    },
+    {
+      "file": "r02_ext_07_sw_tower_oblique.png",
+      "category": "exterior",
+      "pos_uvz": [
+        -14.0,
+        -14.0,
+        11.0
+      ],
+      "tgt_uvz": [
+        8.0,
+        10.0,
+        6.5
+      ]
+    },
+    {
+      "file": "r02_ext_08_firepit_patio_detail.png",
+      "category": "exterior",
+      "pos_uvz": [
+        33.5,
+        37.5,
+        3.8
+      ],
+      "tgt_uvz": [
+        23.5,
+        32.2,
+        1.4
+      ]
+    },
+    {
+      "file": "r02_ext_09_aerial_birdseye_s2n.png",
+      "category": "exterior",
+      "pos_uvz": [
+        32.0,
+        -12.0,
+        34.0
+      ],
+      "tgt_uvz": [
+        14.0,
+        18.0,
+        7.0
+      ]
+    },
+    {
+      "file": "r02_ext_10_topdown_roof_plan.png",
+      "category": "exterior",
+      "pos_uvz": [
+        15.5,
+        17.5,
+        52.0
+      ],
+      "tgt_uvz": [
+        15.5,
+        17.5,
+        13.6
+      ]
+    },
+    {
+      "file": "r02_ext_11_se_signage_shrubs_proof.png",
+      "category": "exterior",
+      "pos_uvz": [
+        35.5,
+        21.8,
+        7.8
+      ],
+      "tgt_uvz": [
+        28.2,
+        21.0,
+        8.2
+      ]
+    },
+    {
+      "file": "r02_int_01_l1_dining_hall.png",
+      "category": "interior",
+      "pos_uvz": [
+        8.2,
+        25.4,
+        1.75
+      ],
+      "tgt_uvz": [
+        19.5,
+        28.4,
+        1.45
+      ]
+    },
+    {
+      "file": "r02_int_02_l1_chapter_brick_lounge.png",
+      "category": "interior",
+      "pos_uvz": [
+        9.2,
+        11.4,
+        1.65
+      ],
+      "tgt_uvz": [
+        3.8,
+        5.0,
+        1.45
+      ]
+    },
+    {
+      "file": "r02_int_03_l1_commercial_kitchen.png",
+      "category": "interior",
+      "pos_uvz": [
+        5.2,
+        22.0,
+        1.65
+      ],
+      "tgt_uvz": [
+        1.8,
+        19.2,
+        1.15
+      ]
+    },
+    {
+      "file": "r02_int_04_l1_se_entry_vestibule.png",
+      "category": "interior",
+      "pos_uvz": [
+        27.2,
+        19.8,
+        1.7
+      ],
+      "tgt_uvz": [
+        25.6,
+        23.6,
+        1.45
+      ]
+    },
+    {
+      "file": "r02_int_05_l2_formal_sunroom_piano.png",
+      "category": "interior",
+      "pos_uvz": [
+        13.2,
+        25.2,
+        5.1
+      ],
+      "tgt_uvz": [
+        8.6,
+        28.6,
+        4.65
+      ]
+    },
+    {
+      "file": "r02_int_06_l2_sunroom_coffered_lounge.png",
+      "category": "interior",
+      "pos_uvz": [
+        11.2,
+        25.2,
+        5.15
+      ],
+      "tgt_uvz": [
+        20.5,
+        28.6,
+        4.95
+      ]
+    },
+    {
+      "file": "r02_int_07_l2_grand_floating_stair.png",
+      "category": "interior",
+      "pos_uvz": [
+        10.6,
+        22.6,
+        5.05
+      ],
+      "tgt_uvz": [
+        14.8,
+        20.0,
+        5.0
+      ]
+    },
+    {
+      "file": "r02_int_08_l2_executive_library.png",
+      "category": "interior",
+      "pos_uvz": [
+        18.4,
+        23.6,
+        5.1
+      ],
+      "tgt_uvz": [
+        22.2,
+        20.2,
+        4.7
+      ]
+    },
+    {
+      "file": "r02_int_09_l2_boardroom_golf.png",
+      "category": "interior",
+      "pos_uvz": [
+        4.4,
+        15.0,
+        5.1
+      ],
+      "tgt_uvz": [
+        1.8,
+        20.4,
+        4.65
+      ]
+    },
+    {
+      "file": "r02_int_10_l3_corridor_doors_plaques.png",
+      "category": "interior",
+      "pos_uvz": [
+        6.05,
+        6.2,
+        8.55
+      ],
+      "tgt_uvz": [
+        6.05,
+        20.5,
+        8.4
+      ]
+    },
+    {
+      "file": "r02_int_11_l3_sorority_bedroom_ne.png",
+      "category": "interior",
+      "pos_uvz": [
+        12.0,
+        25.2,
+        8.5
+      ],
+      "tgt_uvz": [
+        16.8,
+        29.4,
+        8.1
+      ]
+    },
+    {
+      "file": "r02_int_12_l3_communal_bathroom.png",
+      "category": "interior",
+      "pos_uvz": [
+        4.5,
+        21.3,
+        8.5
+      ],
+      "tgt_uvz": [
+        1.5,
+        18.2,
+        8.1
+      ]
+    },
+    {
+      "file": "r02_int_13_stair_landing_guardrail_proof.png",
+      "category": "interior",
+      "pos_uvz": [
+        14.4,
+        22.4,
+        5.55
+      ],
+      "tgt_uvz": [
+        14.4,
+        19.0,
+        5.15
+      ]
+    },
+    {
+      "file": "r02_int_14_l3_lounge_partition_proof.png",
+      "category": "interior",
+      "pos_uvz": [
+        9.6,
+        22.4,
+        8.55
+      ],
+      "tgt_uvz": [
+        9.6,
+        18.2,
+        8.2
+      ]
+    },
+    {
+      "file": "r02_int_15_l3_east_corridor_plaques.png",
+      "category": "interior",
+      "pos_uvz": [
+        10.0,
+        23.6,
+        8.55
+      ],
+      "tgt_uvz": [
+        22.0,
+        23.6,
+        8.45
+      ]
+    },
+    {
+      "file": "r02_cut_01_level1_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 0.08,
+      "z_cut": 2.5300000000000002
+    },
+    {
+      "file": "r02_cut_02_level2_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 3.48,
+      "z_cut": 5.98
+    },
+    {
+      "file": "r02_cut_03_level3_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 6.98,
+      "z_cut": 9.33
+    },
+    {
+      "file": "r02_cut_04_level4_full_plan.png",
+      "category": "cutaway",
+      "z_bot": 10.28,
+      "z_cut": 12.629999999999999
+    }
+  ]
+}

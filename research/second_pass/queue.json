@@ -9812,11 +9812,11 @@
     },
     {
       "name": "Alpha Phi",
-      "asset": "modular/buildings/massing_house_301841331_735e92f.blend",
-      "grade": 8.085,
-      "grade_cell": "[8.085/10](audit/alpha_phi_fid764/independent_grade_r3/grade.md)",
-      "status": "Finished; master linked-library sync and fresh-open verified 2026-10-28; roof, height, story count and interior remain estimates",
-      "building_id": "massing_house_301841331_735e92f",
+      "asset": "modular/buildings/house_301841331_735e92f.blend",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r02)](audit/house_301841331_735e92f/second_pass/review_r02/result.json)** \u00b7 [Gallery](finished_buildings/house_301841331_735e92f/)",
+      "status": "Finished",
+      "building_id": "house_301841331_735e92f",
       "old_rank": 95,
       "old_grade": 8.085,
       "importance": 2,
@@ -9855,8 +9855,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.552631578947366,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/house_301841331_735e92f/README.md",
       "rank": 200
     },
     {
