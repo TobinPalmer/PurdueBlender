@@ -1,0 +1,136 @@
+{
+  "building_id": "massing_house_301841609_c6c9ac4",
+  "count": 26,
+  "files": [
+    {
+      "file": "cp_fid761_frame.json",
+      "bytes": 4416,
+      "sha256": "38ea4c6a4ef7e24c71904e3467a15f3ff815217281e58320e0b2c9368c2ecd45"
+    },
+    {
+      "file": "esri_z19_cp_context.jpg",
+      "bytes": 231319,
+      "sha256": "ad294af2b4e1aa79c3577465edea090ba4484efed50bbd255f0f03a2d1cd963f"
+    },
+    {
+      "file": "esri_z20_cp_gis_overlay.jpg",
+      "bytes": 244355,
+      "sha256": "83d0297f8b4da962fc80028f85af5339e8302993c655081e093edb35a992ad10"
+    },
+    {
+      "file": "esri_z20_cp_raw.jpg",
+      "bytes": 229805,
+      "sha256": "9cafbd6aac5cee9b0eac1ad866ce73c28fc601a2a4151233d289ab457c68a656"
+    },
+    {
+      "file": "gsv_01_wnw_road_2019-08_wide.jpg",
+      "bytes": 154606,
+      "sha256": "a09e9f0a70b1bfb8039247dc7f773624108ac3b1f49f11e03af9851bd2dc8849"
+    },
+    {
+      "file": "gsv_01_wnw_road_2019-08_zoom.jpg",
+      "bytes": 131814,
+      "sha256": "cb33396b0082a3383f6a7d7aa70f04503878bafe32e4a770e85803a89e1baf98"
+    },
+    {
+      "file": "gsv_02_west_road_2019-08_wide.jpg",
+      "bytes": 161524,
+      "sha256": "e0d3b5e655123ae22e91dbc4d6095b796e138b62e2ae80c0bbf0a675ea981a7d"
+    },
+    {
+      "file": "gsv_02_west_road_2019-08_zoom.jpg",
+      "bytes": 126014,
+      "sha256": "6420b583060ae83e3bcfaddd9bda6b18d0b7e0743cd6c34bc389eb7801d1351f"
+    },
+    {
+      "file": "gsv_03_nw_road_2019-08_wide.jpg",
+      "bytes": 162764,
+      "sha256": "e5ea502e4504bba2db23e3c6e4ce532533e48e94e1b83ba764dc0fe36eb86a2a"
+    },
+    {
+      "file": "gsv_03_nw_road_2019-08_zoom.jpg",
+      "bytes": 128051,
+      "sha256": "a2f64d98c784c8bb515195ad25df45c21078fd7e64353767b1b22460143379cc"
+    },
+    {
+      "file": "gsv_04_north_road_2019-08_wide.jpg",
+      "bytes": 205384,
+      "sha256": "b6fd82b080b8433274eaed39500a22bd951d2f41e3b74b4460769adc53dd76b3"
+    },
+    {
+      "file": "gsv_04_north_road_2019-08_zoom.jpg",
+      "bytes": 170673,
+      "sha256": "0616012d7c229701befb765e8662819dedfb1c41ef175bbd2792194e25f6f710"
+    },
+    {
+      "file": "gsv_05_wsw_road_2019-08_wide.jpg",
+      "bytes": 187812,
+      "sha256": "bca5eff0b7a0b0a256925b7afc011c2693d8e8b20e30da2a4ae3a51af1813f06"
+    },
+    {
+      "file": "gsv_05_wsw_road_2019-08_zoom.jpg",
+      "bytes": 165079,
+      "sha256": "088743caeaf85fe6d26f7e748893660b896db6be87a33855b319822730d2f497"
+    },
+    {
+      "file": "gsv_06_far_sw_2019-08_wide.jpg",
+      "bytes": 176932,
+      "sha256": "3a637eacdfb4e390f6a3a1c5cbe6b7abd46633fcb407aeb75e509b2e22704934"
+    },
+    {
+      "file": "gsv_06_far_sw_2019-08_zoom.jpg",
+      "bytes": 137568,
+      "sha256": "fe11f8968649241ec7cf0724235ad341b15437a14d27621edbf567badb46965d"
+    },
+    {
+      "file": "gsv_07_east_drive_2023-07_wide.jpg",
+      "bytes": 111866,
+      "sha256": "08144e6ec3cb607a9bc2bb1eabccd00249455c27367bb5207e936a4d090fa9d7"
+    },
+    {
+      "file": "gsv_07_east_drive_2023-07_zoom.jpg",
+      "bytes": 110272,
+      "sha256": "e377ea2d61b2ff7b7686d1b0c3a0988afbb1a7343b22cb636eace97bde5e8825"
+    },
+    {
+      "file": "gsv_08_se_road_2023-07_wide.jpg",
+      "bytes": 199041,
+      "sha256": "67ee8ec87948d7ce28d74dfd90162173bd4e4df2a90d988fcf5bce85504b3e67"
+    },
+    {
+      "file": "gsv_08_se_road_2023-07_zoom.jpg",
+      "bytes": 158384,
+      "sha256": "1f152362e2cf8470530aba5e0b5ea6ccab0c38912a8924440fbbfef563f3dc46"
+    },
+    {
+      "file": "gsv_09_2026-04_hero_wide.jpg",
+      "bytes": 186569,
+      "sha256": "b97620eea85c237e4f430819ac9e7c7d68d1111cb06c56b2db3cf9be54493dfd"
+    },
+    {
+      "file": "gsv_10_2026-04_monument_zoom.jpg",
+      "bytes": 138799,
+      "sha256": "aef75ea78964078912cffee82a66d2d41c2cc7789d30f962f8234b73154f3add"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 2233,
+      "sha256": "aab6761f1f7787645eff57a306caeff9105fea6f811ca281963d67b7de3fcaf8"
+    },
+    {
+      "file": "lidar_2018_ndhm_cp_fid761.json",
+      "bytes": 2780,
+      "sha256": "bff301d7981547bb1bdd219d1435917da0c45f9a2d2e12623972c961d1dbbf9d"
+    },
+    {
+      "file": "ndhm_cp_heatmap.png",
+      "bytes": 31865,
+      "sha256": "dc029758c5bee7f1acd5543692e5a2dc19b0e918e78fa4688bcd53e634eedda5"
+    },
+    {
+      "file": "purdue_gis_fid761_4326.json",
+      "bytes": 17260,
+      "sha256": "d1f630a8c1f95889f49e7900ccf7d77d74909a83755fe21b13b3a457295d4a04"
+    }
+  ]
+}
