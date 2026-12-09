@@ -105,3 +105,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | McCutcheon Hall (400 McCutcheon Dr.) | `mccutcheon_hall` | `revision_r02` | 12 |
 | Alpha Phi Sorority — Delta Mu Chapter (801 David Ross Rd.) | `house_301841331_735e92f` | `revision_r02` | 12 |
 | Alpha Chi Omega — Alpha Beta Chapter (851 David Ross Rd.) | `alpha_chi_omega_fid765` | `revision_r02` | 12 |
+| Delta Delta Delta — Gamma Iota Chapter (1200 Tower Dr.) | `house_301841333_affe21e` | `revision_r02` | 12 |

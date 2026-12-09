@@ -1,0 +1,139 @@
+{
+  "building_id": "house_301841333_affe21e",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_301841333_affe21e.blend",
+  "asset_sha256": "e79634be43bf7265be8dc7d6cf73069de8ce0e14357e8bf6478d6f961b92588f",
+  "file_size_bytes": 3182586,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_house_301841333_affe21e",
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "object_count": 57,
+    "mesh_count": 7,
+    "light_count": 49,
+    "total_verts": 109502,
+    "total_polys": 82906,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_any_ray_lights": [],
+    "packed_images": [
+      {
+        "name": "DDD_Composite",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_Crest",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_Landscape",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_WovenRug",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      }
+    ],
+    "unpacked_images": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -29.7283,
+      30.0006
+    ],
+    "y": [
+      -18.2296,
+      16.4033
+    ],
+    "z": [
+      0.0,
+      11.53
+    ],
+    "size": [
+      59.7289,
+      34.6329,
+      11.53
+    ]
+  },
+  "materials": {
+    "total_materials": 61,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 60
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 183232,
+    "results": {
+      "4mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 0,
+        "opp_normal_total": 34918,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 0,
+        "opp_normal_total": 41895,
+        "samples": []
+      }
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 8877,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_18mm_audit": {
+    "tol_mm": 18.0,
+    "total_islands": 5210,
+    "grounded_count": 5210,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "floating_25mm_audit": {
+    "tol_mm": 25.0,
+    "total_islands": 5210,
+    "grounded_count": 5210,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "glazing_blockage_audit": {
+    "total_glazing_polys": 326,
+    "blocked_count": 0,
+    "blocked_samples": []
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "DDD_ArtComposite",
+      "DDD_ArtCrest",
+      "DDD_ArtLandscape",
+      "DDD_RugWoven"
+    ],
+    "total_image_textured_faces": 35,
+    "mirrored_uv_face_count": 0,
+    "samples": []
+  }
+}

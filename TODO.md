@@ -105,3 +105,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256:** `409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23`
 - **Manifest Contract:** `id: "alpha_chi_omega_fid765"`, `kind: "detailed"` (local coordinates), `scene: "Building_alpha_chi_omega_fid765"`, `collection: "Asset_alpha_chi_omega_fid765"`, `root: "AssetRoot_alpha_chi_omega_fid765"`, `object_count: 71`, local bounds `X=[-17.235458, 19.883476]`, `Y=[-20.04142, 17.105021]`, `Z=[0.0, 12.14]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/alpha_chi_omega_fid765.blend` (`Asset_alpha_chi_omega_fid765`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment table for R202 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R194 — Delta Delta Delta Sorority (`house_301841333_affe21e`, renamed from `massing_house_301841333_affe21e`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/house_301841333_affe21e/second_pass/review_r02/result.json`](audit/house_301841333_affe21e/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/house_301841333_affe21e/`](finished_buildings/house_301841333_affe21e/) (12 renders)
+- **Asset Path:** [`modular/buildings/house_301841333_affe21e.blend`](modular/buildings/house_301841333_affe21e.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `7416e2b2cccd42054b9907e2eaf6c817877da953bf61a9eae2865ab8ab106e67` (pre-rename certified SHA-256: `e79634be43bf7265be8dc7d6cf73069de8ce0e14357e8bf6478d6f961b92588f`)
+- **Manifest Contract:** `id: "house_301841333_affe21e"`, `kind: "detailed"` (local coordinates), `scene: "Building_house_301841333_affe21e"`, `collection: "Asset_house_301841333_affe21e"`, `root: "AssetRoot_house_301841333_affe21e"`, `object_count: 57`, local bounds `X=[-29.728266, 30.000635]`, `Y=[-18.229616, 16.40328]`, `Z=[0.0, 11.53]`, 4/4 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/house_301841333_affe21e.blend` (`Asset_house_301841333_affe21e`) onto the `Placement_house_301841333_affe21e` marker in `purdue_campus_master.blend`, remove superseded `Asset_massing_house_301841333_affe21e` reference, update Section 2 alignment table link for R194, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

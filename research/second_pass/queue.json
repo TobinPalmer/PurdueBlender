@@ -9522,11 +9522,11 @@
     },
     {
       "name": "Delta Delta Delta",
-      "asset": "modular/buildings/massing_house_301841333_affe21e.blend",
-      "grade": 8.3,
-      "grade_cell": "[8.3/10](audit/delta_delta_delta/independent_grade_r1/result.json)",
-      "status": "Finished; FID 753 / Gamma Iota identity supported; height, roof and two-level interpretation remain estimated; 1200 vs. 898 Tower Dr label conflict remains",
-      "building_id": "massing_house_301841333_affe21e",
+      "asset": "modular/buildings/house_301841333_affe21e.blend",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r02)](audit/house_301841333_affe21e/second_pass/review_r02/result.json)** \u00b7 [Gallery](finished_buildings/house_301841333_affe21e/)",
+      "status": "Finished",
+      "building_id": "house_301841333_affe21e",
       "old_rank": 134,
       "old_grade": 8.3,
       "importance": 2,
@@ -9565,8 +9565,8 @@
       "prominence_points": 5.0,
       "grade_points": 8.421052631578945,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/house_301841333_affe21e/README.md",
       "rank": 194
     },
     {

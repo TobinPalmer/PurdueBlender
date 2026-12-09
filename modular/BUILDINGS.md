@@ -26,7 +26,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Animal Holding Facility | [massing_animal_holding_facility_4733f46.blend](buildings/massing_animal_holding_facility_4733f46.blend) | 1 |
 | Delta Tau Delta | [delta_tau_delta_e06b0b5.blend](buildings/delta_tau_delta_e06b0b5.blend) | 85 |
 | Delta Sigma Phi | [house_860826641_2c90f97.blend](buildings/house_860826641_2c90f97.blend) | 165 |
-| Delta Delta Delta (R1 independently graded 8.3/10; integrated) | [massing_house_301841333_affe21e.blend](buildings/massing_house_301841333_affe21e.blend) | 1328 |
+| Delta Delta Delta — Gamma Iota Chapter (second-pass 10.0/10.0 ext+int) | [house_301841333_affe21e.blend](buildings/house_301841333_affe21e.blend) | 57 |
 | Delta Upsilon | [massing_house_301841256_1cc7641.blend](buildings/massing_house_301841256_1cc7641.blend) | 14 |
 | Dudley Hall | [dudley_hall.blend](buildings/dudley_hall.blend) | 6 |
 | Circle K | [massing_circle_k_fa39c23.blend](buildings/massing_circle_k_fa39c23.blend) | 69 |
@@ -371,7 +371,7 @@ Zeta Beta Tau at FID 762 / 900 David Ross retains campus-world coordinates in th
 | Alpha Omicron Pi (R2 independently graded 8.4/10; accepted) | [massing_house_970455277_a3fb72a.blend](buildings/massing_house_970455277_a3fb72a.blend) | 1780 |
 | Windsor Halls (R4 independently graded 8.1/10; accepted) | [massing_windsor_halls_80aeb51.blend](buildings/massing_windsor_halls_80aeb51.blend) | 196 |
 | Pi Beta Phi (R1 independently graded 8.5/10; accepted) | [house_301838781_891384f.blend](buildings/house_301838781_891384f.blend) | 698 |
-| Delta Delta Delta (R1 independently graded 8.3/10; accepted) | [massing_house_301841333_affe21e.blend](buildings/massing_house_301841333_affe21e.blend) | 1328 |
+| Delta Delta Delta — Gamma Iota Chapter (second-pass 10.0/10.0 ext+int) | [house_301841333_affe21e.blend](buildings/house_301841333_affe21e.blend) | 57 |
 | Evans Scholars House (R1 independently graded 8.4/10; accepted) | [massing_house_301841610_b6ad6ed.blend](buildings/massing_house_301841610_b6ad6ed.blend) | 202 |
 | Gamma Phi Beta (independently graded 8.3/10; integrated and fresh-open PASS) | [gamma_phi_beta.blend](buildings/gamma_phi_beta.blend) | 255 |
 | West Lafayette Junior-Senior High School | [massing_west_lafayette_junior_senior_high_school_fa45bd1.blend](buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | 11 |
