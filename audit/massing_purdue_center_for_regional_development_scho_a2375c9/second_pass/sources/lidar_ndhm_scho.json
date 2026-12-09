@@ -1,0 +1,51 @@
+{
+  "tile": "in2018_29951890_12_ndhm.tif",
+  "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951890_12_ndhm.tif",
+  "zones": [
+    {
+      "zone": "ALL_FOOTPRINT",
+      "n": 325,
+      "p25_m": 6.56,
+      "median_m": 8.03,
+      "p75_m": 9.14,
+      "p90_m": 9.65,
+      "max_m": 13.19
+    },
+    {
+      "zone": "WEST_WING_1990",
+      "n": 514,
+      "p25_m": 6.37,
+      "median_m": 7.79,
+      "p75_m": 9.13,
+      "p90_m": 9.6,
+      "max_m": 9.72
+    },
+    {
+      "zone": "NORTH_EAST_MAIN_HOUSE",
+      "n": 365,
+      "p25_m": 5.09,
+      "median_m": 6.14,
+      "p75_m": 7.71,
+      "p90_m": 9.32,
+      "max_m": 13.19
+    },
+    {
+      "zone": "SOUTH_CROSS_WING",
+      "n": 436,
+      "p25_m": 7.34,
+      "median_m": 8.45,
+      "p75_m": 9.15,
+      "p90_m": 9.85,
+      "max_m": 10.27
+    },
+    {
+      "zone": "EAST_BAY_NORTHWESTERN",
+      "n": 446,
+      "p25_m": 6.14,
+      "median_m": 7.79,
+      "p75_m": 9.05,
+      "p90_m": 9.28,
+      "max_m": 10.5
+    }
+  ]
+}
