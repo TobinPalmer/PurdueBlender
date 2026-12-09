@@ -1,0 +1,200 @@
+{
+  "building_id": "massing_purdue_village_administration_building_3faae6c",
+  "building_name": "Purdue Village Administration Building (PVAB, R189)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_purdue_village_administration_building_3faae6c.blend",
+  "asset_sha256": "82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T17:04:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/22 blocked exterior glazing; exact North courtyard notch recessed dark-bronze storefront with 'PURDUE VILLAGE' transom graphic revealing the lit Reception Lobby (01_ext vs purdue_archives_building74.jpeg), NW 3-bay storefront + 4 tall floor-to-fascia brick-pier slot windows (03_ext vs sv_04), SW 3 brick-pier slot windows (09_ext), NE 4-bay covered loading dock overhead doors + 2-window drive-in bay door (04_ext, 05_ext vs sv_05), and SW/SE dock & service doors."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Uncanny 1:1 architectural match to purdue_archives_building74.jpeg, sv_01..09, and esri_z19_pvab_current_gis_overlay.jpg: true North courtyard notch public entry with pale vertically ribbed metal fascia/mansard wrapping full-height down the V2-V3 corner, dark reddish-brown brick return, wall-pack sconce, slatted bench, trash receptacle, crisp limestone monument sign, flower planters, recessed 4-bay covered NE loading dock portico w/ dock bumpers & concrete stairs/handrail, SW raised dock w/ canopy & guardrails, paired slatted SE rooftop RTUs, and 6 NW roof vents."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 14-vertex Purdue GIS FID 524 rotated footprint (theta=+45.29 deg, World bounds X=[-904.86, -831.45], Y=[-832.85, -759.14], Z=[-0.05, 7.01]) and 2018 3DEP LiDAR NDHM two-tier roof (4.15 m flat NW Admin Office Wing + 5.25/6.35 m low-slope gabled 67.7 x 31.1 m pre-engineered steel Warehouse/Shops Hall), cleanly framed and uncropped across all 12 exterior views including North-up top plan (12_ext)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Authentic pale off-white vertically ribbed office mansard/siding, warm taupe/tan vertically ribbed warehouse steel siding over 0.85 m exposed concrete stem wall, dark reddish-brown running-bond brick piers, dark-bronze storefront frames, white sectional overhead bay doors, and crisp monument/transom signage."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 12 exterior renders strictly post-date .blend mtime (dt = +277.3s to +1269.9s, 0 stale), watertight and consistent across every elevation, dock closeup, and aerial, with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete watertight 23,360 sq ft single-story layout partitioning the 4.15 m flat-roof NW Admin Office Wing and 5.25/6.35 m open-web steel gable-truss Shops & Warehouse Hall (13_cutaway, 14_cutaway), with zero ceiling-wall gaps, zero raw exterior brick indoors, framed walnut door casings, continuous wood baseboards in offices, and concrete control joints & forklift dock ramp in the warehouse."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Grounded directly in Purdue Archives Record 74 ('Married Student Housing Office, Shops and Storage Building', 1980) and verified exterior openings: Admin Reception Lobby w/ crisp PURDUE VILLAGE ADMINISTRATION BUILDING plaque & green EXIT sign (01_int, 02_int), Director's Suite & Housing Leasing Offices w/ PURDUE VILLAGE & WEST CAMPUS SITE MAP (03_int, 04_int), 10-seat Conference Room w/ PVAB OPERATIONS dashboard (05_int), Staff Breakroom Kitchenette (06_int), textbook 4-wall subway-tiled ADA Restroom (07_int), Work-Order Dispatch w/ PVAB MAINTENANCE DISPATCH & WORK-ORDER BOARD & parcel racks (08_int), Central Furnishings Warehouse (09_int), Maintenance Shops (10_int), Fleet Garage (11_int), and NE Interior Loading Dock w/ LOADING DOCK BAYS 1-4 header (12_int)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Standout industrial + institutional craftsmanship across every room: central warehouse aisle w/ 30+ teal/orange steel pallet rack bays stocked with mattresses/appliances/boxes, yellow safety striping & angled electric forklift lifting a palletized crate (09_int); Fleet Garage w/ sculpted non-mirrored Purdue Housing maintenance cargo van (painted cab pillars/roof, slatted chrome grille, glowing headlights, side decals) & zero-turn mower (11_int); textbook ADA Restroom w/ 4-wall subway tile wainscot, slate bullnose cap, double-sink maple vanity, reflective mirror, stainless towel/bin & open ADA stall exposing sculpted toilet/flushometer/grab bars (07_int); Staff Breakroom w/ French-door fridge, drip coffee brewer, subway backsplash & framed maple cabinets (06_int); open walnut bookcases, 4-drawer lateral file cabinets, smooth curved swivel chairs & open laptops across offices & conference room (03_int..05_int)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Crisp acoustic ceiling tile grids & LED troffers throughout office wing (01_int..07_int), open-web steel gable roof trusses & 18 high-bay LEDs across warehouse/shops/garage/dock (08_int..12_int), ceramic floor tiles & carpet-tile grids, zero pitch-black doorways or voids, 30/30 invisible native Cycles AREA lights (0 bad), 12/12 packed RGBA images (0 unpacked), 0/22 blocked exterior glazing."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_purdue_village_administration_building_3faae6c/README.md",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/fresh_open_check.json",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/purdue_archives_building74.jpeg"
+    ],
+    "reviewed_views": [
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/01_int_admin_reception_lobby.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/02_int_lobby_toward_storefront_entry.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/03_int_directors_office_suite.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/04_int_housing_leasing_office.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/05_int_staff_conference_room.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/06_int_staff_breakroom_kitchenette.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/07_int_ada_tiled_restroom.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/08_int_work_order_dispatch_and_mail.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/09_int_warehouse_central_aisle_forklift.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/10_int_plumbing_electrical_paint_shops.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/11_int_fleet_garage_van_and_mower.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/12_int_ne_interior_loading_dock_staging.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/13_cutaway_full_facility_plan.png",
+      "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/14_cutaway_office_wing_detail.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/purdue_archives_building74.jpeg",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/esri_z19_pvab_current_gis_overlay.jpg",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_02_airport_sw_zoom.jpg",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_04_north_lot_w_zoom.jpg",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/sources/sv_05_ne_harrison_zoom.jpg",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_purdue_village_administration_building_3faae6c/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/01_ext_north_courtyard_entry_photo_match.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/02_ext_north_oblique_office_and_dock.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/03_ext_nw_brick_slot_windows_facade.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/04_ext_ne_covered_4bay_loading_dock.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/05_ext_ne_drivein_bay_closeup.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/06_ext_east_corner_service_yard.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/07_ext_se_service_facade_full.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/08_ext_sw_raised_loading_dock.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/09_ext_west_office_warehouse_junction.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/10_ext_aerial_north_iso.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/11_ext_aerial_south_iso.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/12_ext_aerial_top_plan.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/01_int_admin_reception_lobby.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/02_int_lobby_toward_storefront_entry.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/03_int_directors_office_suite.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/04_int_housing_leasing_office.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/05_int_staff_conference_room.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/06_int_staff_breakroom_kitchenette.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/07_int_ada_tiled_restroom.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/08_int_work_order_dispatch_and_mail.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/09_int_warehouse_central_aisle_forklift.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/10_int_plumbing_electrical_paint_shops.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/11_int_fleet_garage_van_and_mower.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/12_int_ne_interior_loading_dock_staging.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/13_cutaway_full_facility_plan.png",
+    "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/14_cutaway_office_wing_detail.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts inside the NW Admin Office Wing and 23,360 sq ft Shops/Warehouse Hall are evidence-consistent reconstructions anchored to Purdue Archives Record 74, verified exterior storefronts/slot windows/loading docks, and 2018 3DEP LiDAR roof heights."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_purdue_village_administration_building_3faae6c.blend independently verified as 82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee (1,817,644 bytes, real .blend), exact match to r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against purdue_archives_building74.jpeg, esri_z19_pvab_current_gis_overlay.jpg, 2018 3DEP LiDAR NDHM, Purdue GIS FID 524, OSM way 283274993, and 18 Google Street View captures (sv_01..09)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 26 post-save renders (12 exterior + 12 interior + 2 cutaways) independently inspected with 0 unresolved discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee confirms 36 objects (6 meshes / 30,926 faces, 30/30 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/22 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +277.3s to +4595.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_purdue_village_administration_building_3faae6c and Collection Asset_massing_purdue_village_administration_building_3faae6c with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 12/12 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World bounds X=[-904.8613, -831.451], Y=[-832.8483, -759.1399], Z=[-0.048, 7.0142] match Purdue GIS FID 524 and esri_z19_pvab_current_gis_overlay.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_north_courtyard_entry_photo_match.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/01_ext_north_courtyard_entry_photo_match.png",
+    "02_ext_north_oblique_office_and_dock.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/02_ext_north_oblique_office_and_dock.png",
+    "03_ext_nw_brick_slot_windows_facade.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/03_ext_nw_brick_slot_windows_facade.png",
+    "04_ext_ne_covered_4bay_loading_dock.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/04_ext_ne_covered_4bay_loading_dock.png",
+    "05_ext_east_corner_service_yard.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/06_ext_east_corner_service_yard.png",
+    "06_ext_aerial_north_iso.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_exterior/10_ext_aerial_north_iso.png",
+    "07_int_admin_reception_lobby.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/01_int_admin_reception_lobby.png",
+    "08_int_directors_office_suite.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/03_int_directors_office_suite.png",
+    "09_int_staff_conference_room.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/05_int_staff_conference_room.png",
+    "10_int_ada_tiled_restroom.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/07_int_ada_tiled_restroom.png",
+    "11_int_warehouse_central_aisle_forklift.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/09_int_warehouse_central_aisle_forklift.png",
+    "12_cutaway_full_facility_plan.png": "audit/massing_purdue_village_administration_building_3faae6c/second_pass/r01/renders_interior/13_cutaway_full_facility_plan.png"
+  },
+  "valid": true
+}
