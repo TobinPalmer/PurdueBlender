@@ -1,0 +1,210 @@
+{
+  "building_id": "burton_morgan_center",
+  "building_name": "Burton D. Morgan Center for Entrepreneurship (MRGN, R157)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/burton_morgan_center.blend",
+  "asset_sha256": "648e742f805c629d50044aa869a5f064a54e68e510f3f556ebe322ff6c4e71bd",
+  "reviewer": "verifier-2 (independent visual reviewer; recorded verbatim from board #39)",
+  "reviewed_at": "2026-12-09T04:01:02Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.3,
+  "exterior_score": 7.1,
+  "interior_score": 6.3,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.0,
+      "deductions": [
+        "EXT-R1-1: Remove 4 invented 2x2 windows on NW pale-sage wall and invented 2F glazed window in ribbed silver west atrium shaft; narrow 3 protruding taupe bays with single narrow 2F north-side front window.",
+        "EXT-R1-2: Widen recessed 2-story east entry curtain wall from 2 bays to 4 bays with centered double glass doors, sidelights, pale-teal frosted top spandrel band, and narrow corner slot window inside north pier return.",
+        "EXT-R1-3: Add translucent frosted/pale-teal upper transom/spandrel glass bands on 1F and 2F across all 7 West bays and 6 South bays of SW glass pavilion; replace chunky center masonry pier on South curtain wall with slender silver mullion + brise-soleil.",
+        "EXT-R1-4: Tighten East ribbon windows to closely-spaced 8-bay (south) + 4-bay (north) mullions."
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.6,
+      "deductions": [
+        "EXT-R1-1: Extend low red-brick + limestone-cap E-W west garden wall ~10-12 m west along north side of walk and separate west canopy column cleanly from brick wall.",
+        "EXT-R1-2: Reposition teal V-folded butterfly canopy column to south-center of recessed east entry apron; batter rooftop clerestory monitor walls with ~60% south glass / ~40% north horizontal ribbed aluminum louvers; engrave north-pier limestone dedication plaque and remove freestanding black monument sign crammed in recess."
+      ]
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.6,
+      "deductions": [
+        "EXT-R1-3: Continue champagne-taupe/dark-grey composite parapet frieze (~0.8 m tall) over SE red-brick volume.",
+        "EXT-R1-4: Remove dark clipping sliver above north east-entry brick pier parapet corner; include top-down roof aerial matching esri_aerial_mrgn.jpg."
+      ]
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.2,
+      "deductions": [
+        "EXT-R1-4: Brighten exterior daylight/sky slightly, pull dark desk backs away from East ribbon glass, and clean abrupt thick lawn slab edge."
+      ]
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.7,
+      "deductions": [
+        "EXT-R1-1..4: Exterior window/canopy/parapet discrepancies relative to Goody Clancy & Purdue dedication reference photos."
+      ]
+    }
+  },
+  "interior": {
+    "score": 6.3,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.8,
+        "deductions": [
+          "INT-R1-1: Seal continuous dark ceiling/soffit slits along both sides of 2F atrium/monitor junction (int_10, int_11); remove intruding grey box ledge in int_10 and floating soffit stub in int_01; align 2F bridge landing plank seam; seal restroom mirror vertical wall seam (int_09); add continuous frameless glass guardrail + oak handrail along 2F Venture Commons stairwell drop-off (int_11) and terminate bridge balustrade into wall/post (int_10); frame and install doors/windows in all raw unframed cutouts (Atrium-to-Room-121, Pitch Boardroom, East Corridor office storefronts & north corridor closure)."
+        ]
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.0,
+        "deductions": [
+          "INT-R1-2: Populate empty L-shaped gray NE core on both 1F & 2F (plan_01, plan_02) with secondary egress stairwell and elevator shaft/doors; match purdue_interior_2006.jpg atrium maple/walnut paneling, white gypsum bridge soffit w/ recessed downlights, frameless glass balustrades, and dark charcoal-brown carpeted East Corridor w/ full-height butt-glazed glass office fronts."
+        ]
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.3,
+        "deductions": [
+          "INT-R1-3: Replace sharp plank chair backs & cube T-armrests with smooth curved ergonomic shells; upgrade Innovation Lab stools; finish back of suspended Morgan Cafe menu board, detail espresso machine & framed pastry case, stock reception desk; upgrade restroom (int_09) with undermount basins, chrome faucets, dispensers, frosted privacy glass, and ajar ADA stall; replace primitive bench boxes in Innovation Lab (int_07), detail Room 121 lectern, give Room 121 two distinct slides and bespoke CAD/seminar screens for Innovation Lab & 2F Seminar Studio."
+        ]
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.2,
+        "deductions": [
+          "INT-R1-4: Tune MRGN_Glass_Ext Geometry->Backfacing==1 inward face to near-pure Transparent BSDF (2-4% glossy tint, 0 milky roughness) to eliminate milky blue-grey haze and indoor LED mirror reflections across int_04, int_09, int_10, int_11; frame narrow west wing windows cleanly with visible exterior daylight."
+        ]
+      }
+    },
+    "findings": [
+      "INT-R1-1",
+      "INT-R1-2",
+      "INT-R1-3",
+      "INT-R1-4"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "research/second_pass/buildings/burton_morgan_center/README.md",
+    "audit/burton_morgan_center/second_pass/r01/fresh_open_check.json",
+    "audit/burton_morgan_center/second_pass/sources/purdue_dedication_image_2004.jpg",
+    "audit/burton_morgan_center/second_pass/sources/purdue_official_centers_image_2026.jpg",
+    "audit/burton_morgan_center/second_pass/sources/purdue_interior_2006.jpg",
+    "audit/burton_morgan_center/second_pass/sources/esri_aerial_mrgn.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193a-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193b-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193c-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193d-1.jpg"
+  ],
+  "reviewed_views": [
+    "audit/burton_morgan_center/second_pass/r01/ext_01_sw_hero_2004.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_02_west_elev.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_03_nw_oblique.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_04_north_elev.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_05_ne_oblique.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_06_east_vcanopy.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_07_se_oblique.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_08_south_pavilion.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_09_aerial_sw.png",
+    "audit/burton_morgan_center/second_pass/r01/ext_10_close_east_entry.png",
+    "audit/burton_morgan_center/second_pass/r01/int_01_f1_atrium_stair.png",
+    "audit/burton_morgan_center/second_pass/r01/int_02_f1_atrium_west.png",
+    "audit/burton_morgan_center/second_pass/r01/int_03_f1_cafe_lounge.png",
+    "audit/burton_morgan_center/second_pass/r01/int_04_f1_glass_pavilion.png",
+    "audit/burton_morgan_center/second_pass/r01/int_05_f1_pitch_boardroom.png",
+    "audit/burton_morgan_center/second_pass/r01/int_06_f1_room121_auditorium.png",
+    "audit/burton_morgan_center/second_pass/r01/int_07_f1_innovation_lab.png",
+    "audit/burton_morgan_center/second_pass/r01/int_08_f1_east_corridor.png",
+    "audit/burton_morgan_center/second_pass/r01/int_09_f1_restroom.png",
+    "audit/burton_morgan_center/second_pass/r01/int_10_f2_atrium_bridge.png",
+    "audit/burton_morgan_center/second_pass/r01/int_11_f2_venture_commons.png",
+    "audit/burton_morgan_center/second_pass/r01/int_12_f2_seminar_studio.png",
+    "audit/burton_morgan_center/second_pass/r01/plan_01_f1.png",
+    "audit/burton_morgan_center/second_pass/r01/plan_02_f2.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "West wing windows, ribbed west atrium shaft, protruding taupe bays & west brick garden wall"
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "East V-folded butterfly canopy column position, 4-bay east entry curtain wall, battered clerestory monitor & engraved dedication plaque"
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "SW Glass Pavilion frosted upper transom bands, slender South mullion/brise-soleil & SE parapet frieze"
+    },
+    {
+      "id": "EXT-R1-4",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "East ribbon mullion density, parapet corner clipping sliver, brighter daylight/lawn edge & top-down aerial"
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "2F atrium/monitor ceiling slits, missing Venture Commons stairwell glass guardrail & raw unframed wall cutouts"
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Empty NE core stairwell/elevator & Atrium/East Corridor match to purdue_interior_2006.jpg"
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Ergonomic chair/stool geometry, Morgan Cafe menu back/espresso/pastry case, restroom fixtures & bespoke room screens"
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Cloudy/reflective interior-side exterior glazing Backfacing==1 tuning"
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": { "result": "pass", "evidence": "Disk SHA-256 648e742f805c629d50044aa869a5f064a54e68e510f3f556ebe322ff6c4e71bd (1,359,100 bytes) matches r01/fresh_open_check.json." },
+    "reference_coverage": { "result": "pass", "evidence": "10 primary visual/GIS sources verified." },
+    "no_unresolved_material_discrepancy": { "result": "fail", "evidence": "8 itemized findings (EXT-R1-1..4, INT-R1-1..4) require resolution in r02." },
+    "reopen": { "result": "pass", "evidence": "24/24 renders strictly post-date .blend (+19.67s..+390.25s, 0 stale); 0/0 SAT, 0/155 blocked glazing." },
+    "collection": { "result": "pass", "evidence": "Exact manifest Scene / Asset_burton_morgan_center / AssetRoot_burton_morgan_center, 54/54 invisible lights, 0 cameras/fonts/ext libs." },
+    "portability": { "result": "pass", "evidence": "8/8 packed RGBA images, 0 unpacked." },
+    "no_footprint_regression": { "result": "pass", "evidence": "Dual-axis GIS FID 80 local bounds verified." }
+  },
+  "failed_gates": ["no_unresolved_material_discrepancy"],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}
