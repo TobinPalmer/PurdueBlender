@@ -7,8 +7,9 @@
   ],
   "address": "175 S University Street, West Lafayette, IN 47907-2063",
   "rank": 82,
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior",
   "compiled": "2026-12-08",
+  "updated_at": "2026-12-09",
   "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) centered on Purdue GIS FID 238/549 polygon centroid at campus world XY = [-233.02125685161437, -509.4598104037796] m (lat 40.422812, lon -86.916448). Reference East sidewalk ground datum Z0 = 188.989 m NAVD88 (620.04 ftUS).",
   "sources": [
     {
@@ -292,6 +293,142 @@
       "dimensions_px": [1400, 788],
       "bytes": 266210,
       "sha256": "d307113213706b9307daeee2ba117de2308f15b51cbf3c4dcdece637f8b61642"
+    },
+    {
+      "id": "S18",
+      "title": "Design Collaborative Interior Photograph 1 — 1st-Floor N/S Terrazzo Corridor & Opperman Commons East Windows",
+      "url": "https://designcollaborative.com/dc-project/purdue-university-biochemistry-building-student-collaboration/",
+      "media_url": "https://designcollaborative.com/wp-content/uploads/2025/07/Purude-University-Biochemistry-Student-Collaboration-1.jpg",
+      "provider": "Design Collaborative (Fort Wayne, IN — Architect/Interior Designer for BCHM Student Collaboration Renovation)",
+      "author_license": "Design Collaborative published project portfolio photograph (2025)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Autumn 2024 - 2025 (autumn foliage & Whistler Hall visible across S University St)",
+      "faces": ["1st-Floor Wing A N/S Corridor (looking North)", "Opperman Commons East exterior wall (Bays E12-E14) & North accent wall"],
+      "features": "Proves exact location of Opperman Commons on the East side of Wing A (two 3x3-pane dark-bronze windows with cast-iron steam radiators looking East across S University St at Whistler Hall); documents historic two-tone polished terrazzo corridor floor (#CABDA5 center, #6C6358 border, brass divider strips), glazed buff ceramic tile dado (#D6CAB2), North End Stairwell wood/glass door with green EXIT sign, stainless corner guard, lime-green wall (#9DB847), exposed white concrete beam/deck ceiling, and linear LED strip lighting.",
+      "viewpoint": {"position_local_m": [13.2, 8.2, 1.6], "heading_deg": 35, "height_m": 1.6, "distance_m": 8.5, "perspective": "interior_corridor_to_ne_wide"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s18_dc_opperman_commons_corridor_east_windows.jpg",
+      "dimensions_px": [1600, 900],
+      "bytes": 254769,
+      "sha256": "638e8e1f3c3ed4f801ff60d7035116deacb805d25cfa8c63fec30c8b5e95fe3f"
+    },
+    {
+      "id": "S19",
+      "title": "Design Collaborative Interior Photograph 2 — Opperman Commons South Mural, Orange Pipe Bar, & Passenger Elevator 1",
+      "url": "https://designcollaborative.com/dc-project/purdue-university-biochemistry-building-student-collaboration/",
+      "media_url": "https://designcollaborative.com/wp-content/uploads/2025/07/Purude-University-Biochemistry-Student-Collaboration-2.jpg",
+      "provider": "Design Collaborative",
+      "author_license": "Design Collaborative published project portfolio photograph (2025)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Autumn 2024 - 2025",
+      "faces": ["Opperman Commons South feature wall & high-top counter", "1st-Floor Wing A N/S Corridor (looking South) & Passenger Elevator 1"],
+      "features": "Identifies official space name 'Department of Biochemistry / Opperman Commons' in raised 3D white acrylic lettering on olive-moss graphic wall (#6F7E36); documents beveled orange/green/grey hexagonal felt acoustic tiles + whiteboard, three glossy orange ceiling-to-counter steel pipes curving into white high-top island bar (4 barstools), movable study tables, freestanding square white plaster column with mounted TV, and Passenger Elevator 1 hoistway doors on the West wall of the N/S corridor.",
+      "viewpoint": {"position_local_m": [21.2, 16.5, 1.6], "heading_deg": 215, "height_m": 1.6, "distance_m": 9.0, "perspective": "interior_ne_to_sw_wide"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s19_dc_opperman_commons_south_mural_and_elevator.jpg",
+      "dimensions_px": [1600, 900],
+      "bytes": 274458,
+      "sha256": "8145fbfbc48a1042690107b9f5fe31762cd8841a9de806904842278611ea1e9f"
+    },
+    {
+      "id": "S20",
+      "title": "Design Collaborative Interior Photograph 3 — Opperman Commons Study Booths & Opposite West Corridor Lounge Alcove",
+      "url": "https://designcollaborative.com/dc-project/purdue-university-biochemistry-building-student-collaboration/",
+      "media_url": "https://designcollaborative.com/wp-content/uploads/2025/07/Purude-University-Biochemistry-Student-Collaboration-3.jpg",
+      "provider": "Design Collaborative",
+      "author_license": "Design Collaborative published project portfolio photograph (2025)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Autumn 2024 - 2025",
+      "faces": ["Opperman Commons central booths", "1st-Floor Wing A West Corridor Lounge Alcove & return-air grille wall"],
+      "features": "View looking West across back-to-back charcoal/lime upholstered study booths and white tables toward the N/S terrazzo corridor, revealing a matching open West Lounge Alcove (lime-green accent wall, vertical linear LED sconce, dark grey loveseat, sunlit terrazzo) and adjacent corridor wall with twin recessed return-air grilles.",
+      "viewpoint": {"position_local_m": [21.8, 13.8, 1.5], "heading_deg": 265, "height_m": 1.5, "distance_m": 8.5, "perspective": "interior_east_to_west_wide"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s20_dc_opperman_commons_west_alcove_booth_view.jpg",
+      "dimensions_px": [1600, 900],
+      "bytes": 281162,
+      "sha256": "ce9a04c677fccdef79aafaea48fe55b152ba39a11194efa9eecfa7b375c5c2b6"
+    },
+    {
+      "id": "S21",
+      "title": "Design Collaborative Interior Details (2-Panel) — Hexagonal Molecular Acoustic Tiles, Booths, & Orange Pipe Bar",
+      "url": "https://designcollaborative.com/dc-project/purdue-university-biochemistry-building-student-collaboration/",
+      "media_url": "https://designcollaborative.com/wp-content/uploads/2025/07/Purude-University-Biochemistry-Seating-with-Hex-scaled.jpg",
+      "provider": "Design Collaborative (composite with Purude-University-Biochemistry-Orange-Pipes-scaled.jpg)",
+      "author_license": "Design Collaborative published project portfolio photographs (2025)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Autumn 2024 - 2025",
+      "faces": ["Opperman Commons South wall acoustic array, booth upholstery, & orange pipe bar detail"],
+      "features": "Close-up material and color calibration for beveled felt hexagonal acoustic panels (#E05A24 orange, #627A34 moss green, #9A9E9F heather grey), 3D white molecular chemical structures, coral/charcoal booth seating, turquoise molded chairs, charcoal rubber cove base, linear plank carpet (#686662), and glossy orange ceiling-baffle/pipe bar assembly.",
+      "viewpoint": {"position_local_m": [18.5, 11.5, 1.5], "heading_deg": 185, "height_m": 1.5, "distance_m": 3.5, "perspective": "interior_detail_composite"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s21_dc_opperman_commons_hex_panels_and_pipes.jpg",
+      "dimensions_px": [1600, 1191],
+      "bytes": 260184,
+      "sha256": "67f1e48079dc41d37dc3c854b8a0600dc362bb08375ed80b5a5108ee306430ba"
+    },
+    {
+      "id": "S22",
+      "title": "Purdue Department of Biochemistry — Opperman Imaging Facility & Active Research Lab Interiors (3-Panel)",
+      "url": "https://ag.purdue.edu/department/biochem/research/opperman-facility.html",
+      "media_url": "https://ag.purdue.edu/department/biochem/research/media/imaging-machine-1.jpg",
+      "provider": "Purdue University College of Agriculture / Department of Biochemistry (imaging-machine-1..3.jpg)",
+      "author_license": "Purdue University official departmental research photographs",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces": ["Active BCHM Research / Opperman Imaging Laboratory interior walls, door, ceiling, benchtops, & window blinds"],
+      "features": "Authentic photographs inside active BCHM research/imaging lab space documenting white-painted running-bond CMU / glazed block lab walls (#E6E3DC), warm honey-oak 1-lite vision-panel lab door (#A87442) with cream trim, matte black epoxy-resin benchtops (#222325), exposed white overhead piping under painted concrete slab ceiling, suspended 4000 K linear LED strip fixtures, and dark-bronze exterior window mullion with white horizontal Venetian mini-blinds.",
+      "viewpoint": {"position_local_m": [18.0, 22.0, 6.7], "heading_deg": 90, "height_m": 1.55, "distance_m": 2.5, "perspective": "interior_lab_3panel_composite"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s22_purdue_opperman_imaging_lab_interiors.jpg",
+      "dimensions_px": [1520, 500],
+      "bytes": 137381,
+      "sha256": "89ec997db598a40ecb4c29f95f7c6a77a51449887ef2e0dc1862ebcd76c3fc84"
+    },
+    {
+      "id": "S23",
+      "title": "Purdue Department of Biochemistry Contact Header — Elevated Contemporary Daylight View of Full East Facade",
+      "url": "https://ag.purdue.edu/department/biochem/about-us/contact-us.html",
+      "media_url": "https://ag.purdue.edu/department/biochem/_media/department-of-biochemistry-1.jpg",
+      "provider": "Purdue University College of Agriculture / Department of Biochemistry",
+      "author_license": "Purdue University official departmental photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Spring 2021-2025 (taken from upper floor of Whistler Hall across S University St)",
+      "faces": ["Full 19-bay East elevation (E08, E06, E04)", "East clay-tile hipped roof, 3 copper dormers, Cupola, & rooftop fume-hood stacks"],
+      "features": "High-resolution contemporary color reference for through-glazing appearance across all 3 stories of the East facade: dark-bronze 3-tier replacement frames with crisp cream-white horizontal Venetian blinds lowered to varied heights (~35-85% in labs/offices; open in select 1F bays), red terra-cotta roof tiles, verdigris-green copper dormers and cupola lantern, and rooftop exhaust flues.",
+      "viewpoint": {"position_local_m": [82.0, 6.0, 14.5], "heading_deg": 271, "height_m": 14.5, "distance_m": 59.0, "perspective": "elevated_frontal_daylight_photograph"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s23_purdue_biochem_east_elevated_daylight.jpg",
+      "dimensions_px": [1200, 800],
+      "bytes": 274030,
+      "sha256": "73b342b809d69d25aae52101383df646f8d0ccc80e6a6f7d17b230beda1b2581"
+    },
+    {
+      "id": "S24",
+      "title": "Synthesis Incorporated OISC Renovation BIM Interior Study 1 — 1st-Floor OISC Entry Reception & Office Suite (NOT a Photograph)",
+      "url": "https://www.synthinc.com/projects/purdue-university-biochemistry-building-office-of-the-state-chemist-lab-renovation-",
+      "media_url": "https://static.wixstatic.com/media/1f734b_2271f914c65047e5b09a5e3379fa1f39~mv2.png",
+      "provider": "Synthesis Incorporated (Architect/Engineer for Purdue OISC 18,000 SF Renovation)",
+      "author_license": "Synthesis Incorporated portfolio design rendering (explicitly labeled non-photographic BIM rendering)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2024 architectural design rendering",
+      "faces": ["1981 SW Annex 1st-Floor (A1xx) OISC Reception Lobby & Office Corridor"],
+      "features": "Architect's interior BIM rendering of the renovated 1st-floor OISC office/reception zone (Wing F): L-shaped reception desk with light metallic-grey front panels and warm oak transaction counter, dark charcoal linear carpet tile (#686662), warm cream-white drywall (#E6E3DC) with black rubber cove base, and 2x4 white acoustic tile ceiling with flat 2x4 LED troffer panels.",
+      "viewpoint": {"position_local_m": [-20.0, -11.5, 2.0], "heading_deg": 260, "height_m": 1.6, "distance_m": 6.0, "perspective": "architect_bim_interior_rendering"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s24_synthesis_oisc_1f_reception_bim_render.jpg",
+      "dimensions_px": [1600, 900],
+      "bytes": 151422,
+      "sha256": "ae26f6907de415fead338cc00c1aadd6922d121560816b100326f43a9a561243"
+    },
+    {
+      "id": "S25",
+      "title": "Synthesis Incorporated OISC Renovation BIM Interior Study 2 — Open Regulatory Research Laboratory (NOT a Photograph)",
+      "url": "https://www.synthinc.com/projects/purdue-university-biochemistry-building-office-of-the-state-chemist-lab-renovation-",
+      "media_url": "https://static.wixstatic.com/media/1f734b_db612268438d4cc092af577d0c8bc76a~mv2.png",
+      "provider": "Synthesis Incorporated",
+      "author_license": "Synthesis Incorporated portfolio design rendering (explicitly labeled non-photographic BIM rendering)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2023-2024 architectural design rendering",
+      "faces": ["1981 SW Annex 2nd-Floor (A2xx) / Main 2nd-Floor OISC Renovated Open Research Laboratory"],
+      "features": "Architect's interior BIM rendering of the renovated OISC stacked open laboratory (PID B-1-25-2-02): exposed white-painted structural steel beams and open corrugated metal deck ceiling, suspended linear LED light fixtures, overhead utility service drops, pale off-white seamless chemical vinyl flooring (#DAD8D2), warm honey-oak base cabinets (#A87442), matte black epoxy-resin countertops (#222325) with black gooseneck sinks, central island reagent racks, white upper wall cabinets, and interior corridor vision glass.",
+      "viewpoint": {"position_local_m": [-22.0, -6.0, 6.0], "heading_deg": 230, "height_m": 1.6, "distance_m": 9.0, "perspective": "architect_bim_interior_rendering"},
+      "local_path": "audit/biochemistry_building/second_pass/sources/s25_synthesis_oisc_open_lab_bim_render.jpg",
+      "dimensions_px": [1600, 900],
+      "bytes": 205205,
+      "sha256": "e4ba472b5e47bd6256367d33b8d91e7bd7395ad0f240bdaa1643c7145bd89b2c"
     }
   ],
   "text_and_vector_records": [
@@ -319,6 +456,38 @@
       "title": "OpenStreetMap Way 117396603 (Biochemistry Building) and Entrance Node 8723491264",
       "url": "https://www.openstreetmap.org/way/117396603",
       "notes": "Confirms West Stairwell entrance node 8723491264 at local (-41.13, -12.93) m, service parking lot 44 (SMTH) to NW, S University St sidewalks/crossings to East, and Agriculture Mall walkways to South."
+    },
+    {
+      "id": "D05",
+      "title": "Purdue Department of Biochemistry — 2022 Full Building Emergency Plan PDF & 2022-23 Quick Reference PDF",
+      "url": "https://ag.purdue.edu/department/biochem/_docs/bchm-building-emergency-plan.pdf",
+      "secondary_url": "https://ag.purdue.edu/department/biochem/_docs/bep-quick-reference-2022-23.pdf",
+      "notes": "13-page official BEP (revised 06/17/2022) and 2-page Quick Reference establishing: 'stairwells and exits are at the end of every hall'; Dept Head office BCHM 121A; AED at BCHM A151; Annex Basement 1/4 BCHM Imaging Facility; 2F room BCHM 225 and BSL-2 BCHM 209; 3F Animal Science room BCHM 326 and BSL-2 BCHM 310 north/south; Solvent Storage BCHM 019C; Compressed gas lab BCHM A253."
+    },
+    {
+      "id": "D06",
+      "title": "Purdue University Open Course & Room Scheduling OData API (api.purdue.io) — BCHM Scheduled Rooms & Course Meetings",
+      "url": "https://api.purdue.io/odata/Rooms?$filter=Building/ShortCode%20eq%20%27BCHM%27",
+      "notes": "Identifies all 8 scheduled instructional/seminar spaces in BCHM and their exact historical/active course usage: University Classrooms BCHM 105 (584 lecture sections; wireless mic + Wacom + projector) & BCHM 102 (422 lecture/recitation sections; projector); Active Teaching Laboratories BCHM 107 (246 lab sections: BCHM 22100, 30900, 32200) & BCHM 112 (108 lab sections through 2027: BCHM 10100, 22100, 30900, 32200, 49500); Teaching Prep Lab BCHM 116; Departmental Seminar/Conference Rooms BCHM 101 & BCHM 109; and 2nd-floor Seminar/Lab Room BCHM 206."
+    },
+    {
+      "id": "D07",
+      "title": "Purdue College of Agriculture — Department of Biochemistry Staff/Faculty Directory, Departmental Awards, Shipping/Receiving, & Research Facilities",
+      "url": "https://ag.purdue.edu/department/biochem/about-us/staff.html",
+      "notes": "Verifies exact room assignments across BCHM: Storeroom BCHM 017 (LN2 fill), Shipping/Receiving & Operations BCHM 018, Clinical Faculty BCHM 010, Seminar Room BCHM 101 (Arnold Kent Balls & Henry Moses award plaques), Business Office Suite BCHM 103 & 103A, Instructional Lab Specialist / Teaching Prep BCHM 116, Main Office & Poster Printing BCHM 120, Academic Advising BCHM 121, Main Foyer (Don Carlson & Linda Siersema award plaques), Academic IT Office BCHM 204, Faculty Offices BCHM 211 (Chapple), BCHM 214A (M. Hall), & BCHM A343B (Mydy), and Opperman Imaging Facility."
+    },
+    {
+      "id": "D08",
+      "title": "BCHM ISP Audit Meeting Minutes (06/14/2022) & Design Collaborative Project Narrative (2025)",
+      "url": "https://ag.purdue.edu/department/biochem/_docs/isp-audit-meeting-minutes_6.14.22.pdf",
+      "secondary_url": "https://designcollaborative.com/dc-project/purdue-university-biochemistry-building-student-collaboration/",
+      "notes": "ISP Audit minutes verify BCHM 109 as a 1st-floor meeting/conference room and BCHM 225 as a 2nd-floor office; Design Collaborative narrative documents the architecture, MEP, lighting, furniture, and environmental graphics scope of the 1st-floor Opperman Commons renovation."
+    },
+    {
+      "id": "D09",
+      "title": "Indiana Commission for Higher Education / State Budget Committee — Purdue Biochemistry Building OISC Lab Renovations (PID B-1-25-2-02)",
+      "url": "https://www.in.gov/che/",
+      "notes": "Authorizes $16,500,000 auxiliary-funded renovation of ~19,000 GSF in the Biochemistry Building for the Office of the Indiana State Chemist, transitioning offices to adjacent rooms while vertically stacking modernized research/testing laboratories and upgrading MEP infrastructure across three floors."
     }
   ]
 }

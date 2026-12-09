@@ -1,14 +1,14 @@
 # Biochemistry Building (`biochemistry_building`) — Second-Pass Exterior Research Dossier
 
 - **Stable Asset ID:** `biochemistry_building` (superseding `massing_biochemistry_building_a267b8d`)
-- **Queue Rank / Owner / Mode:** Rank `82` | `Rossen` | `exterior_only` (`AGENT_BRIEF.md` §1.6, `SESSION_2026-12-08.md` §C)
+- **Queue Rank / Owner / Scope:** Rank `82` | `Rossen` | Exterior + Interior (`AGENT.md` 10/10 exterior & interior target; full interior dossier in [interior_layout.md](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/research/second_pass/buildings/biochemistry_building/interior_layout.md))
 - **Official Name & Code:** Biochemistry Building (`BCHM`, Purdue Facility `4000-WADM-1015`)
 - **Historical Name:** Agricultural Chemistry Building (`1938–1955`)
 - **Street Address:** `175 S University Street, West Lafayette, IN 47907-2063`
 - **Exported Collection & Asset Path:** `Asset_biochemistry_building` (`AssetRoot` at identity) in [biochemistry_building.blend](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/biochemistry_building.blend)
 - **Manifest Placement Origin (Campus XY):** `[-233.02125685161437, -509.4598104037796]` m (`lat 40.422812°, lon -86.916448°`)
 - **Reference Ground Datum (`Z0`):** `188.989 m` NAVD88 (`620.04 ftUS`) along the East (`175 S University St`) sidewalk (2018 USGS 3DEP QL2 LiDAR median class-2 ground).
-- **Compiled:** `2026-12-08` | **Provenance Index:** [reference_index.json](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/biochemistry_building/second_pass/reference_index.json)
+- **Compiled:** `2026-12-08` (exterior) / `2026-12-09` (interior extension) | **Provenance Index:** [reference_index.json](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/biochemistry_building/second_pass/reference_index.json)
 
 ---
 
@@ -201,8 +201,8 @@ Cross-comparing sunny SE oblique (`S01`), shaded frontal (`S02`), historical Kod
    - Place all exported objects under `AssetRoot` (`EMPTY` at `(0,0,0)`) inside `Asset_biochemistry_building`, convert any text inscriptions (`BIOCHEMISTRY`, `AGRICULTURAL CHEMISTRY`) to clean mesh geometry (avoid font-portability differences), and ensure `0` linked libraries and `0` external images (`fresh_open_check.py`).
 2. **Split the 34-Vertex Polygon into Six Clean Sub-Volumes (Never One Extrusion):**
    - Partition the GIS ring along its exact re-entrant vertices into **Wing A** (`East 3S + deck-on-hip`), **Wing B** (`South 3S + portico + deck-on-hip`), **Wing C** (`Inner Corner 1S flat +5.50 m`), **Wing D** (`NW 1S flat +4.39 m`), **Wing E** (`Hyphen 3S flat +11.93 m`), and **Wing F** (`1981 Annex 3S flat +12.54 m` + **West Stair Tower `+15.35 m`** + **Penthouse `+18.39 m`**).
-3. **Build True Cutout Windows + Interior Floor Slabs / Blind Backing (`exterior_only` §1.6):**
-   - Cut real recessed window openings (`0.15–0.20 m` deep brick reveals) and place simple horizontal interior floor slabs at `z = +1.35, +5.15, +9.15 m` (Wings A/B) and `z = +0.40, +4.45, +8.50 m` (Wing F) plus recessed pale blind/room backing planes so zero voids, black boxes, light leaks, or slab-across-window defects appear in any of the 13 `sp_render.py` views. Retain or cleanly re-import the 6 baseline interior lab props inside a ground-floor lab room so `interior_status` (`placeholder`) has no regression.
+3. **Build True Cutout Windows + Full Multi-Floor Interior Layout ([interior_layout.md](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/research/second_pass/buildings/biochemistry_building/interior_layout.md)):**
+   - Cut real recessed window openings (`0.15–0.20 m` deep brick reveals) and model the full multi-wing interior specified in [interior_layout.md](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/research/second_pass/buildings/biochemistry_building/interior_layout.md): horizontal floor slabs at `z = +1.35, +5.15, +9.15, +12.50 m` (Wings A/B) and `z = +0.40, +4.45, +8.50 m` (Wing F), L-shaped two-tone terrazzo corridors (`N/S` & `E/W` halls), 4 stairwells + 2 elevators, 1st-floor **Opperman Commons** (`S18`–`S21`), classrooms (`102, 105`), teaching labs (`107, 112, 116`), OISC `A1` reception (`S24`), `2F/3F` wet research labs + OISC Seed Lab (`S22`, `S25`), and varied white horizontal Venetian blinds (`S23`) with zero below-grade (`Z < 0.00 m`) geometry.
 4. **Execute Signature Landmarks with High Geometric Precision:**
    - Model both **4-pilaster Indiana limestone centerpieces** (`East E06` with `BIOCHEMISTRY` + 2 fluted globe-lantern pylons; `South E11` + `1-bay side returns E10/E12` with `AGRICULTURAL CHEMISTRY` frieze + 2 hanging hexagonal lanterns + triple-fluted keystone), all **carved spandrel/frieze relief panels** (procedural relief geometry), all **17 barrel-vaulted verdigris-copper dormers**, and the **`+24.66 m` two-stage brick-and-copper Cupola** at `(+14.23, +6.57) m`.
 
