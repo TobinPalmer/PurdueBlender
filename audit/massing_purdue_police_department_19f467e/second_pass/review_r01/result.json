@@ -1,0 +1,294 @@
+{
+  "building_id": "massing_purdue_police_department_19f467e",
+  "building_name": "Purdue Police Department / Oliver Perkins Terry House (TERY, R159)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_purdue_police_department_19f467e.blend",
+  "asset_sha256": "cdceeccb3a3ca2918dab8ae09f1714b2f919fc2859138c17c9e56e6810516aac",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T09:00:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.05,
+  "exterior_score": 9.15,
+  "interior_score": 7.05,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/190 blocked exterior glazing (including frosted privacy restroom clerestories); continuous Mid-Century bronze-mullioned ribbon glazing with russet-tan porcelain spandrels, recessed East/South/West bronze glazed doors, and SW sally-port sectional garage door match purdue_terry_house_photo.jpg and world_imagery_tery_area.jpg cleanly."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.4,
+      "deductions": [
+        "-0.10: In ext_09_south_monument_bluelight.png, the two low-poly flower clusters flanking the South brick-and-limestone monument sign sit directly on bare concrete plaza slabs with no brick/stone planter curbing or soil mulch bed beneath them."
+      ],
+      "notes": "Remarkable 1:1 match to purdue_terry_house_photo.jpg and world_imagery_tery_area.jpg: 1957 Mid-Century low-slung silhouette, stepped terracotta-red fascia, centered projecting East Entrance Canopy w/ 3 bays of diagonal X-bracing atop brick planter knee wall w/ limestone coping + PUPD bronze pier plaque, exact rooftop cylindrical HVAC trunk & branch duct network on steel cradles + 6 NE exhaust vents, tan-roofed SW sally-port canopy, fenced yellow standby generator, South monument sign, and Purdue Blue Light emergency phone column."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.10: Temporary render ground plane stops too close to the camera in ext_02, ext_03, and ext_04, leaving a dark-blue ocean horizon band right above the lawn edge (expand render-only ground plane to ~4,000 m and clip_end to 5,000 m)."
+      ],
+      "notes": "Exact 13-vertex Purdue GIS FID 275 world footprint (X=[-745.2299, -700.4604], Y=[-603.8441, -536.4174], Z=[-3.18, 5.495]) and rooftop mechanical proportions match Esri World Imagery accurately."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.95,
+      "deductions": [
+        "-0.35: Foundation perennial flower beds (ext_01, ext_05, ext_08, ext_09) consist of large angular low-poly green/purple/pink flat diamond shards rather than lush fine-leaved flowering lavender/rose perennial mounds per purdue_terry_house_photo.jpg, and the dark-brown mulch bed slab in ext_08 sits visibly raised on top of the lawn with an exposed sharp rectangular edge.",
+        "-0.20: The 3 SW evergreens (ext_03, ext_04, ext_06) look sparse and skeletal with wide empty sky gaps between thin horizontal branch tiers rather than dense, naturally layered evergreen conifers."
+      ],
+      "notes": "Running-bond Purdue red brick, terracotta-red roof fascia, warm bronze mullions, russet-tan porcelain spandrels, limestone coping, and galvanized rooftop ductwork look crisp and authentic."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.10: Dark-blue horizon edge in ext_02..04 and raised mulch-slab edge in ext_08."
+      ],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +74.5s to +181.6s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.05,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          "-0.45: In int_09_ada_restroom_stalls.png (top-left/center right behind the rightmost frosted clerestory window mullion), a vertical strip of raw exterior red brick is visibly peeking indoors.",
+          "-0.35: In int_11_basement_stairwell.png (and visible in plan_00_basement_mech.png), a rectangular ceiling light fixture hangs mid-shaft directly across the center stair handrail, and the lower stair flight is completely blown out into blinding pure-white overexposure."
+        ],
+        "notes": "Complete 1F + utility basement floorplan (plan_01_f1_main.png, plan_00_basement_mech.png) matching Purdue BEP and GIS -9.7 ft basement elevation with 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.55,
+        "deductions": [
+          "-0.25: In int_09_ada_restroom_stalls.png, the camera angle is so shallow along the left stall partitions that zero toilets, flushometers, grab bars, or TP dispensers are visible inside even the open middle stall; back/vanity walls lack ceramic tile wainscot and there is no waste bin beneath the paper-towel dispenser.",
+          "-0.20: In int_01_public_lobby_desk.png, visitor seating is behind the camera leaving a lone bare coffee table in empty foreground space while the back-left corridor opens into an unlit dark void; in int_04_chief_executive_office.png, ceremonial flagpoles are missing/out of frame and the back-left wall is bare; in int_13_interrogation_room.png, the one-way observation window uses clear transparent glass instead of a dark reflective one-way mirror face."
+        ],
+        "notes": "Strong BEP-grounded PUPD/OEP program: Public Lobby & Front Desk (Rm 100), Hardened 911 Dispatch Center (Rm 173), EOC/Roll-Call Briefing (Rm 176/170), Chief Executive Office (Rm 149), Detectives Suite (Rm 158) + Interrogation Room, Patrol Squad Bullpen & 12-unit Locker Room, Records Vault & Evidence, Officer Break Room, ADA Restrooms, Terrazzo Main Corridor w/ AED, and Utility Basement."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          "-0.35: Primitive blank boxes in int_12_basement_mech_ups.png: switchgear is a giant blank smooth pastel-blue rectangle leaning against the back wall, twin hydronic boilers are featureless smooth matte coral-pink cubes with a single flat gray slab, and the 3 UPS server racks are plain gray boxes with 4 giant glowing white bars protruding from their faces.",
+          "-0.30: Blocky LEGO-spine swivel office chairs across 6 rooms (int_03, int_04, int_05, int_06, int_08, int_13) with razor-sharp 90-deg box cushions, giant protruding rectangular spine blocks on the rear backrests, and rigid floating bar armrests.",
+          "-0.20: Spiky low-poly indoor ficus (int_01), featureless blank brown/white cube banker's boxes & blank black/blue intake table slabs (int_07), blank gray radio/PC cubes on Dispatch consoles (int_02), plain flat executive desk front (int_04), and interior brown doors lacking stainless lever handles/kickplates (int_03..05, int_08, int_09)."
+        ],
+        "notes": "911 Dispatch triple-screen CAD consoles & EOC status wall (int_02), fluted walnut Front Desk & PUPD crest (int_01), vented patrol lockers & 6-slot radio charger (int_06), and walnut kitchenette (int_08) establish a compelling police HQ foundation."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          "-0.35: Blinding pure-white overexposure washing out the lower stair flight in int_11_basement_stairwell.png, paired with noticeably dim/underlit shadows in int_01 back-left hallway, int_05 Detectives left corner, int_06 Patrol Squad Room, and int_10 foreground corridor.",
+          "-0.30: Raw exterior red brick peeking inside int_09_ada_restroom_stalls.png and clear un-tinted glass on the Interrogation Room one-way observation window (int_13).",
+          "-0.20: Missing ceramic wall tile wainscot on vanity/back walls of int_09 and visible dark vertical drywall panel seam lines above interior doorways (int_03, int_04, int_08, int_09)."
+        ],
+        "notes": "37/37 invisible native Cycles lights (0 bad visible lights), 20/20 packed RGBA textures (0 unpacked), crisp terrazzo flooring and acoustic grid ceilings."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Raw exterior red brick peeking inside ADA Restroom & unframed stalls/tile/trash (int_09)",
+        "details": "In int_09_ada_restroom_stalls.png: (a) seal the interior drywall/jamb return at the top-right end of the frosted clerestory window so zero raw exterior red brick peeks indoors; (b) reposition/angle the int_09 camera (and/or swing an ADA stall door cleanly) so a sculpted porcelain toilet, chrome flushometer, horizontal stainless grab bars, and TP dispenser are clearly visible alongside the 3-sink vanity; (c) add continuous ceramic wall tile wainscot across the vanity and back walls plus a stainless waste bin beneath the paper-towel dispenser."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Mid-shaft hanging light fixture blocking handrail & blown-out white overexposure in Basement Stairwell (int_11, plan_00)",
+        "details": "In int_11_basement_stairwell.png (and plan_00_basement_mech.png): move the stairwell light fixture cleanly onto the stairwell ceiling/wall clear of the center handrail & flight shaft, lower the stairwell light intensity so the lower flight and landing are evenly exposed without blinding pure-white blowout, and frame int_11 from a natural eye-level landing angle showing grounded handrails, risers, nosings, and basement entry door cleanly."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Primitive blank boxes in Basement Mechanical/UPS Room (int_12) & Records Vault (int_07)",
+        "details": "(a) In int_12_basement_mech_ups.png, replace the blank pastel-blue switchgear slab with a detailed multi-section steel electrical switchgear cabinet (panel doors, vertical seams, breaker handles, meters, yellow high-voltage warning decals, top conduit runs); detail the twin hydronic boilers with pressure gauges, burner access hatches, shutoff valves/flanges, dark base plinths & circulation pumps; upgrade the 3 UPS server racks with dark perforated mesh doors, 1U/2U equipment bays, subtle green/blue status LEDs & recessed handles (removing the giant protruding white bars); (b) in int_07_records_vault_evidence.png, detail the archival banker's boxes with overlapping box lids, hand-hold slots & white front evidence label stickers, and replace the blank intake table slabs with realistic evidence bags/logbook/clipboard/barcode scanner."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Blocky LEGO-spine swivel chairs across 6 rooms (int_03..06, int_08, int_13) & door/furniture polish",
+        "details": "(a) Replace the sharp 90-deg box swivel chairs (and giant protruding vertical rear backrest blocks) with contoured curved ergonomic office chairs (beveled cushions, curved backrests with slim rear support stem, rounded armrests) in int_03, int_04, int_05, int_06, int_13, and sleek curved cafe chairs in Officer Break Room (int_08); (b) add stainless lever handles & kickplates to interior wood doors and eliminate the dark vertical drywall seams above doorways (int_03, int_04, int_08, int_09); (c) in int_01, include visitor lounge seating + framed lobby props (magazines/brochures) in frame and upgrade the spiky indoor ficus to a graceful multi-stem leafy plant; (d) in int_04, add recessed wood panel molding on the executive desk front and bring the ceremonial U.S. & Indiana/Purdue flagpoles + framed PUPD wall art visibly into the int_04 frame; (e) in int_02, detail the blank gray desk boxes into desktop radio consoles/handsets; (f) in int_08, add coffee maker, mugs & wall bulletin board."
+      },
+      {
+        "id": "INT-R1-5",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Underlit/dim interior zones (int_01, int_05, int_06, int_10) & clear Interrogation one-way mirror (int_13)",
+        "details": "(a) Brighten ceiling illumination in the back-left corridor visible from Lobby (int_01), the dark left half of Detectives Suite (int_05), the Patrol Squad Room (int_06), and the foreground camera bay of Main Corridor (int_10, also framing the BEP AED cabinet more clearly); (b) give the Interrogation Room observation window (int_13) a dark reflective one-way mirror shader from the interview-room side (and add a subtle ceiling CCTV dome visible in frame)."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_purdue_police_department_19f467e/README.md",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_01_public_lobby_desk.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_02_dispatch_911_center.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_03_eoc_briefing_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_04_chief_executive_office.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_05_detectives_suite_158.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_06_patrol_squad_lockers.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_07_records_vault_evidence.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_08_officer_break_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_09_ada_restroom_stalls.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_10_main_corridor_aed.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_11_basement_stairwell.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_12_basement_mech_ups.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_13_interrogation_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/plan_00_basement_mech.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r01/plan_01_f1_main.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_purdue_police_department_19f467e/second_pass/sources/purdue_terry_house_photo.jpg",
+    "audit/massing_purdue_police_department_19f467e/second_pass/sources/world_imagery_tery_area.jpg",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_purdue_police_department_19f467e/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_01_east_hero_photo_match.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_02_ne_oblique_hero.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_03_se_plaza_hero.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_04_sw_sallyport_oblique.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_05_east_elevation_full.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_06_west_elevation_patrol.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_07_north_elevation_full.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_08_east_canopy_closeup.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_09_south_monument_bluelight.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/ext_10_aerial_roof_hvac.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_01_public_lobby_desk.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_02_dispatch_911_center.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_03_eoc_briefing_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_04_chief_executive_office.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_05_detectives_suite_158.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_06_patrol_squad_lockers.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_07_records_vault_evidence.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_08_officer_break_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_09_ada_restroom_stalls.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_10_main_corridor_aed.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_11_basement_stairwell.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_12_basement_mech_ups.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/int_13_interrogation_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/plan_00_basement_mech.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r01/plan_01_f1_main.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Angular low-poly foundation flower beds, raised mulch slab edge, bare-concrete South flowers & sparse SW evergreens (ext_01, ext_03..06, ext_08, ext_09)",
+      "details": "(a) Replace the angular flat diamond-shard perennial shrubs (ext_01, ext_08, ext_09) with denser fine-leaved rounded flowering lavender/rose perennial clusters matching purdue_terry_house_photo.jpg, inset/flush the dark-brown mulch bed cleanly into grade with subtle dark landscape edging so it does not sit as a raised slab in ext_08, and add recessed mulch/curbed planter beds beneath the flowers flanking the South monument sign (ext_09); (b) thicken and layer the 3 SW conifer evergreens (ext_03, ext_04, ext_06) with fuller overlapping multi-tier evergreen boughs eliminating the skeletal empty sky gaps between tiers."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "minor",
+      "scope": "exterior",
+      "title": "Dark-blue horizon band visible above temporary render ground plane (ext_02..04)",
+      "details": "Expand the temporary render-only ground plane in render_tery_review.py (e.g. 4,000 m with camera clip_end = 5,000 m) so the thin dark-blue ocean horizon band disappears cleanly across ext_02, ext_03, and ext_04."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Raw exterior red brick peeking inside ADA Restroom & unframed stalls/tile/trash (int_09)",
+      "details": "In int_09_ada_restroom_stalls.png: (a) seal the interior drywall/jamb return at the top-right end of the frosted clerestory window so zero raw exterior red brick peeks indoors; (b) reposition/angle the int_09 camera (and/or swing an ADA stall door cleanly) so a sculpted porcelain toilet, chrome flushometer, horizontal stainless grab bars, and TP dispenser are clearly visible alongside the 3-sink vanity; (c) add continuous ceramic wall tile wainscot across the vanity and back walls plus a stainless waste bin beneath the paper-towel dispenser."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Mid-shaft hanging light fixture blocking handrail & blown-out white overexposure in Basement Stairwell (int_11, plan_00)",
+      "details": "In int_11_basement_stairwell.png (and plan_00_basement_mech.png): move the stairwell light fixture cleanly onto the stairwell ceiling/wall clear of the center handrail & flight shaft, lower the stairwell light intensity so the lower flight and landing are evenly exposed without blinding pure-white blowout, and frame int_11 from a natural eye-level landing angle showing grounded handrails, risers, nosings, and basement entry door cleanly."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Primitive blank boxes in Basement Mechanical/UPS Room (int_12) & Records Vault (int_07)",
+      "details": "(a) In int_12_basement_mech_ups.png, replace the blank pastel-blue switchgear slab with a detailed multi-section steel electrical switchgear cabinet (panel doors, vertical seams, breaker handles, meters, yellow high-voltage warning decals, top conduit runs); detail the twin hydronic boilers with pressure gauges, burner access hatches, shutoff valves/flanges, dark base plinths & circulation pumps; upgrade the 3 UPS server racks with dark perforated mesh doors, 1U/2U equipment bays, subtle green/blue status LEDs & recessed handles (removing the giant protruding white bars); (b) in int_07_records_vault_evidence.png, detail the archival banker's boxes with overlapping box lids, hand-hold slots & white front evidence label stickers, and replace the blank intake table slabs with realistic evidence bags/logbook/clipboard/barcode scanner."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Blocky LEGO-spine swivel chairs across 6 rooms (int_03..06, int_08, int_13) & door/furniture polish",
+      "details": "(a) Replace the sharp 90-deg box swivel chairs (and giant protruding vertical rear backrest blocks) with contoured curved ergonomic office chairs (beveled cushions, curved backrests with slim rear support stem, rounded armrests) in int_03, int_04, int_05, int_06, int_13, and sleek curved cafe chairs in Officer Break Room (int_08); (b) add stainless lever handles & kickplates to interior wood doors and eliminate the dark vertical drywall seams above doorways (int_03, int_04, int_08, int_09); (c) in int_01, include visitor lounge seating + framed lobby props (magazines/brochures) in frame and upgrade the spiky indoor ficus to a graceful multi-stem leafy plant; (d) in int_04, add recessed wood panel molding on the executive desk front and bring the ceremonial U.S. & Indiana/Purdue flagpoles + framed PUPD wall art visibly into the int_04 frame; (e) in int_02, detail the blank gray desk boxes into desktop radio consoles/handsets; (f) in int_08, add coffee maker, mugs & wall bulletin board."
+    },
+    {
+      "id": "INT-R1-5",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Underlit/dim interior zones (int_01, int_05, int_06, int_10) & clear Interrogation one-way mirror (int_13)",
+      "details": "(a) Brighten ceiling illumination in the back-left corridor visible from Lobby (int_01), the dark left half of Detectives Suite (int_05), the Patrol Squad Room (int_06), and the foreground camera bay of Main Corridor (int_10, also framing the BEP AED cabinet more clearly); (b) give the Interrogation Room observation window (int_13) a dark reflective one-way mirror shader from the interview-room side (and add a subtle ceiling CCTV dome visible in frame)."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts follow Purdue BEP room numbers/functions (Lobby 100, Admin Services 149, Special Services/Detectives 158, Building Deputy/Roll Call 170, Hardened 911 Dispatch 173, OEP/EOC 176, Records Vault, Utility Basement -9.7 ft) with plausible evidence-consistent police headquarters furnishings."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_purdue_police_department_19f467e.blend independently verified as cdceeccb3a3ca2918dab8ae09f1714b2f919fc2859138c17c9e56e6810516aac (1,849,759 bytes, real .blend), matching r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against purdue_terry_house_photo.jpg, world_imagery_tery_area.jpg, Purdue GIS FID 275, and Purdue TERY BEP."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior findings (EXT-R1-1..2) and 5 interior findings (INT-R1-1..5) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA cdceeccb3a3ca2918dab8ae09f1714b2f919fc2859138c17c9e56e6810516aac confirms 48 objects (10 meshes, 37/37 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/190 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +74.5s to +899.14s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_purdue_police_department_19f467e, Collection Asset_massing_purdue_police_department_19f467e, and AssetRoot_massing_purdue_police_department_19f467e at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 20/20 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World XY bounds X=[-745.2299, -700.4604], Y=[-603.8441, -536.4174], Z=[-3.18, 5.495] match Purdue GIS FID 275 and world_imagery_tery_area.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
