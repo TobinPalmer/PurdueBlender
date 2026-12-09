@@ -1,0 +1,206 @@
+{
+  "building_id": "massing_earhart_hall_0f14209",
+  "building_name": "Amelia Earhart Residence Hall (ERHT, 1275 First St., R165)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_earhart_hall_0f14209.blend",
+  "asset_sha256": "9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T06:16:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All EXT-R1-2 and EXT-R1-3 window and opening findings 100% resolved and visually verified across ext_01..12: retuned ERHT_Ext_Glass outward reflection to deep charcoal-tinted architectural glass showing warm interior depth in Dining Court doors and 10-bay South Colonnade glazing (ext_04, ext_05 vs pinola, sv_01, odyssey); lined all 8 residential tower levels eliminating raw red brick behind every 5-column inner-courtyard window across ext_02, ext_03, ext_08, ext_09, and ext_11; upgraded SE narrow glazed exit door beside the SE portico with an upper glass lite, aluminum stile frame, and push-bar (ext_05 vs sv_15); exact 22-bay outer tower rhythm, centered end-wall vertical window strips, and 0/1,539 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "All EXT-R1-1 and EXT-R1-3 architectural signature upgrades verified: organically lofted continuous dark-patinated cast-bronze Amelia Earhart statue holding a tapered-blade airplane propeller atop the inscribed rounded Indiana limestone pedestal on its circular brick-paver plaza (ext_04 vs pinola); replaced SE portico brick parapet wedge with a clean flush Indiana limestone return (ext_05 vs sv_15); enlarged and sharpened brushed-aluminum EARHART HALL dimensional lettering on the East Tower South wall (ext_01, ext_03 vs odyssey); equipped the North Receiving Dock with black rubber dock seals, steel dock leveler plates, rubber bumpers, 3 canopy wall-pack sconces, yellow bollards, and crisp EARHART DINING | RECEIVING DOCK signage (ext_10)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 61 footprint alignment and surveyed 2018 Indiana 3DEP LiDAR NDHM multi-tiered H-plan heights (21.0 m towers, 25.85 m fluted penthouses w/ caged ladders, 6.45 m 10-bay colonnade, 5.10 m porticos, 7.50/8.40 m central dining/core, 11.45 m central penthouse, 4.20/4.50 m north service/dock wings); carbon-copy top-down aerial ext_12_aerial_roof_top.png matching esri_z19_earhart_clean.png."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Replaced smooth cactus/bowling-ball shrubs with continuous multi-frond trimmed evergreen courtyard and foundation hedges (ext_01..05, ext_08..09); dark-patinated weathered bronze statue patina, warm russet Purdue running-bond brick, Indiana Bedford limestone ashlar base/belt/fins, pale-taupe tower spandrels, and crisp white TPO roofs."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight seams and consistent materials across all 12 fresh post-save exterior views (ext_01..12); exact 0/0 strict SAT diff/same overlaps across 172,183 audited faces and zero exterior clipping or regressions."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-1 and INT-R1-2 structural and enclosure findings 100% resolved: enclosed and populated all ground-floor NW/NE wings, walk-in coolers/freezers, dish/dry pantry, north receiving hall, mailroom, and RHD office in cutaway_f1_commons_dining.png (zero green grass or bare exterior brick blocks indoors); reframed cutaway_f2_overlook_lounge.png cleanly across both 2F towers and central commons; sealed kitchen right ceiling-wall slit with stainless cove trim and framed stainless double swinging doors with vision windows hiding raw exterior brick (int_08, int_03); sealed far-left pier seam in int_02 and upper-left ceiling seam in int_10; framed restroom doorway cleanly (int_12); built smooth 3D sloped plaster stairwell waist soffits with full vertical steel balusters, dual mid-rails, oak handrails, and wall handrail (int_13)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-1, INT-R1-2, and INT-R1-4 signage and corridor-detail findings resolved: eliminated upside-down/mirrored/occluded stairwell sign (int_13); un-clipped SALAD STOP | ON-THE-GO! sign cleanly in int_02; articulated full 8-story H-plan residential wings with walnut door frames, chrome lever handles, room plaques, slate-blue carpet tiles, and cove baseboards (int_11, cutaway_f5); complete Earhart Dining Court marketplace, Colonnade seating, Commercial Kitchen, Main Lobby, Grand Piano Lounge, Study Hub, Itasca Rec Lounge, and Central Laundry program."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-3 and INT-R1-4 furniture, millwork, and equipment upgrades verified across int_01..14: slatted walnut/maple Lobby desk w/ toe-kick, dual live monitors, 5x10 brass mailbox bank, crisp heritage plaque, trimmed double doors & multi-stem leafy Ficus plant (int_01); On-The-GO slatted counter w/ angled TAP MEAL SWIPE POS & stocked grab-and-go shelves (int_02); Mongolian Grill, Totally Italian & Boiler Grill marketplace counters w/ toe-kicks, mullions, sneeze guards & framed kitchen doors (int_03, int_04); Colonnade dining booths & curved ergonomic chairs w/ ceiling lights clear of maple beams (int_05); Grand Piano Lounge w/ articulated credenza & plush beveled sofas + square pillows (int_06); Study Hub w/ FLIGHT MECHANICS whiteboard, live Brightspace screens on monitors/laptops & full shaker kitchenette (int_07); neutral bright Commercial Kitchen w/ range grates, knobs, ovens, stockpots & prep tables (int_08); Itasca Rec Lounge w/ raised cue rack, mesh ping-pong net + paddles & pocketed pool table w/ balls (int_09); Standard Double Dorm Room w/ headboard/drawer beds, folded bedding, smooth lamps, drawer desks, curved chairs & Electra 10E poster (int_10); Community Restroom w/ framed doorway, stall headrails/hardware/TP, recessed sinks & accessories (int_12); Central Laundry w/ 3D circular chrome porthole washers/dryers, BoilerExpress readers, legged folding table, hollow baskets & wall sign (int_14)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "100% native invisible Cycles illumination (90/90 AREA lights, 0 bad_visible_lights) paired with 12/12 packed RGBA textures; neutralized bright Commercial Kitchen lighting (int_08); lowered Colonnade fixtures cleanly clear of maple ceiling beams (int_05); crystal-clear outward glazing views across int_02, int_05, and int_10."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_earhart_hall_0f14209/README.md",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f1_commons_dining.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f2_overlook_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f5_residential_towers.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_01_f1_main_lobby_front_desk.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_02_f1_dining_entry_onthego.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_03_f1_dining_mongolian_stations.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_04_f1_dining_italian_grill_salad.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_05_f1_dining_colonnade_seating.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_06_f2_grand_piano_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_07_f2_study_hub_kitchenette.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_08_f1_commercial_kitchen_dock.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_09_f1_itasca_rec_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_10_f5_standard_double_dorm_room.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_11_f5_corridor_study_lounge.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_12_f5_community_restroom_showers.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_13_f5_west_stairwell_tower.png",
+      "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_14_f1_central_laundry_room.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/esri_z19_earhart_clean.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/pinola_earhart_daw05955_L_2026-10-12.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/odyssey_earhart_exterior_2015.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_01_south_center_colonnade.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_02_sw_dining_entrance.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/sources/sv_15_se_colonnade_entry.jpg",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/massing_earhart_hall_0f14209/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_01_south_hero_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_02_sw_oblique_courtyard_hero.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_03_se_oblique_first_st_hero.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_04_dining_entry_statue_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_05_se_colonnade_portico_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_06_west_macarthur_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_07_east_earhartdr_elevation.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_08_nw_oblique_service_wing.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_09_ne_oblique_loading_dock.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_10_north_loading_dock_closeup.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_12_aerial_roof_top.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f1_commons_dining.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f2_overlook_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f5_residential_towers.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_01_f1_main_lobby_front_desk.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_02_f1_dining_entry_onthego.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_03_f1_dining_mongolian_stations.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_04_f1_dining_italian_grill_salad.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_05_f1_dining_colonnade_seating.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_06_f2_grand_piano_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_07_f2_study_hub_kitchenette.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_08_f1_commercial_kitchen_dock.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_09_f1_itasca_rec_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_10_f5_standard_double_dorm_room.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_11_f5_corridor_study_lounge.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_12_f5_community_restroom_showers.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_13_f5_west_stairwell_tower.png",
+    "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_14_f1_central_laundry_room.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: North Loading Dock street-level details are reconstructed from Esri z19 leaf-off aerial, 2018 3DEP LiDAR NDHM, GIS FID 61 dock notches, and NE oblique sv_12; private residential floors and back-of-house kitchen rooms are plausible reconstructions aligned with earhart_standard_room_layout.svg and Purdue Dining documentation."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_earhart_hall_0f14209.blend independently verified as 9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b (7,495,564 bytes), matching r02/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 24 primary visual & GIS/LiDAR sources verified (esri_z19_earhart_clean.png, pinola, odyssey, sv_01..16, GIS FID 61, 2018 3DEP LiDAR NDHM, earhart_standard_room_layout.svg)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 7 review_r01 finding groups (EXT-R1-1..3 and INT-R1-1..4) are 100% resolved and visually verified across all 29 fresh post-save r02 renders with zero regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check and r02/fresh_open_check.json match exact saved SHA 9e11c7296230218556ce242da19bedc0b7293cad396e6315c8622b362034c05b (97 objects, 7 meshes, 408,688 verts / 253,469 faces, 0/0 SAT overlaps across 172,183 faces, 0/1,539 blocked glazing), AND 29/29 PNG renders strictly post-date .blend mtime (dt = +111.40s to +1198.67s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_earhart_hall_0f14209 and Collection Asset_massing_earhart_hall_0f14209, 0 leaked objects, 0 cameras, 0 fonts, 0/90 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 12/12 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms identity world bounds [-1001.0724, -213.958, -0.14] to [-907.9324, -135.791, 26.63] (93.14 x 78.167 x 26.77 m) aligned to Purdue GIS FID 61 and 2018 3DEP LiDAR heights with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_south_hero_elevation.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_01_south_hero_elevation.png",
+    "02_ext_sw_oblique_courtyard_hero.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_02_sw_oblique_courtyard_hero.png",
+    "03_ext_se_oblique_first_st_hero.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_03_se_oblique_first_st_hero.png",
+    "04_ext_dining_entry_statue_closeup.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_04_dining_entry_statue_closeup.png",
+    "05_ext_se_colonnade_portico_closeup.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_05_se_colonnade_portico_closeup.png",
+    "06_ext_aerial_sw_oblique.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "07_int_f1_main_lobby_front_desk.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_01_f1_main_lobby_front_desk.png",
+    "08_int_f1_dining_colonnade_seating.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_05_f1_dining_colonnade_seating.png",
+    "09_int_f2_grand_piano_lounge.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_06_f2_grand_piano_lounge.png",
+    "10_int_f2_study_hub_kitchenette.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_07_f2_study_hub_kitchenette.png",
+    "11_int_f5_standard_double_dorm_room.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/int_10_f5_standard_double_dorm_room.png",
+    "12_cutaway_f1_commons_dining.png": "audit/massing_earhart_hall_0f14209/second_pass/r02/renders_interior/cutaway_f1_commons_dining.png"
+  },
+  "valid": true
+}
