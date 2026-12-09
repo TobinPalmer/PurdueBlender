@@ -1,0 +1,296 @@
+{
+  "building_id": "massing_crosswalk_commons_7c01ecd",
+  "building_name": "Crosswalk Commons (R205, 925 Hilltop Drive)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_crosswalk_commons_7c01ecd.blend",
+  "asset_sha256": "b1a43c76a05951e6f219c4c3ec55011ef90a9b1621cbaa401771516524c0033b",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T21:44:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.65,
+  "exterior_score": 9.45,
+  "interior_score": 7.65,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/173 blocked exterior glazing outward AND inward; iconic 2-story bronze-mullioned SE glass community pavilion revealing the teal Great Room, cherry columns, drum chandelier & mezzanine indoors, 4-story glazed East stairwell, clean white-framed residential windows, and frosted privacy glass on stacked ADA/Suite bathrooms match gsv_01..06 & cw_web_06/09/10 closely."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.25,
+      "deductions": [
+        "-0.15: On the East Logo Tower (ext_04_east_logo_tower_gsv01.png), the compass star on the left edge of the red 'Crosswalk commons' logo slightly touches the bronze stairwell window trim, and a short bright-white rectangular strip breaks uniformity on the top-left quarter of the parapet coping.",
+        "-0.10: Close-up deciduous trees in ext_02 & ext_04 show a few sparse disconnected flat green triangles."
+      ],
+      "notes": "Uncanny 1:1 recreation of 925 Hilltop Drive: rotated-UV-native stacked Indiana ledgestone, warm tan & espresso horizontal lap siding, russet North brick, cantilevered South entrance canopy, brick patio w/ 2 crimson umbrellas & café tables, tan-limestone Crosswalk commons / 925 Hilltop Drive monument sign, path bollards, white TPO flat roof w/ 8 paired HVAC condenser racks, and striped North parking lot."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.10: Tiny white interior slab corner specks poke out along the SW step corner of the espresso-brown/tan siding in ext_03_sw_west_wing_gsv03.png (just left of the L1 window and at the top-left L4 roof parapet corner)."
+      ],
+      "notes": "Locked cleanly to 14-vertex OSM way 231217849 footprint (theta=-12.200 deg) and 2018 3DEP LiDAR heights (main parapet 13.10 m, East Tower crown 14.35 m; world bounds X=[-870.3867, -790.0933], Y=[776.2248, 836.3619], Z=[-0.02, 14.45])."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deductions": [
+        "-0.10: Uneven white parapet patch on top-left East Tower coping (ext_04) and sparse flat-triangle tree cards in close-ups (ext_02, ext_04)."
+      ],
+      "notes": "Stacked ledgestone, tan & espresso clapboard siding, russet brick, dark-bronze mullions, crimson patio umbrellas, and white TPO membrane match official photography accurately."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.10: Minor SW corner specks (ext_03) and East Tower parapet strip/logo spacing (ext_04)."
+      ],
+      "notes": "All 10 exterior views (ext_01..10) frame cleanly with generous margins and strictly post-date .blend mtime (0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.65,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.35,
+        "deductions": [
+          "-0.45: In int_12_l2_secured_corridor.png, a framed 'WELCOME HOME TO PURDUE' canvas sign hangs floating in mid-air straight across the open doorway at the far East end of the L2 corridor.",
+          "-0.20: Missing continuous wall baseboards across int_05, int_06, int_08, int_10, int_11, and int_12."
+        ],
+        "notes": "100% populated L1 & L2 floor plans (plan_01, plan_02) with concrete stairs in both stairwells, crisp 2-story Great Room / Mezzanine Overlook (int_01..03, int_09), and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          "-0.30: In int_11_l2_student_bedroom.png, the walnut bed headboard overlaps the lower-left corner of the exterior window opening, and the 'WELCOME HOME TO PURDUE' wall art duplicates int_10.",
+          "-0.25: In int_07_ada_restroom_1f.png, the sculpted porcelain toilet on the bottom-right is half-cropped off-frame (and waste bin is out of view); in int_08_resident_laundry_1f.png, the granite folding counter & laundry baskets are cropped behind the camera leaving the foreground bare.",
+          "-0.25: In int_10_l2_apt_living_kitchen.png, the left edge of 'CROSSWALK COMMONS • 925 HILLTOP DR' is clipped on the Smart TV display."
+        ],
+        "notes": "Remarkably faithful 1:1 reconstructions of official crosswalkcommons.com interior photos: 2-story Great Room w/ striped carpet, ledgestone wall & teal fireplace (int_01..02), Game Lounge (int_03), Curved Reception Lobby (int_04 — 10/10!), Mezzanine Overlook (int_09 — 10/10!), and Seminar Room (int_06)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.35: Razor-sharp 90-degree flat-block LEGO armrests, seat cushions, and stark upright brick-like throw pillows on all Great Room, Game Lounge & Apartment sofas/armchairs (int_01, int_02, int_03, int_10).",
+          "-0.20: Floating detached white barstool backrests lacking rear support posts & monolithic plain dark-gray box espresso machine in Bistro Café (int_05), plus monolithic featureless brown TV media console (int_10) & plain box nightstand (int_11)."
+        ],
+        "notes": "Welcome Lobby (int_04), Mezzanine Overlook (int_09), L2 Shaker Apartment Kitchen (int_10), and 1F ADA Restroom vanity/mirror/LED bar (int_07) look crisp."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.65,
+        "deductions": [
+          "-0.20: Detached floating barstool backrests & bright baby-blue kitchen backsplash slab clashing with the terracotta Bistro palette (int_05).",
+          "-0.15: Missing wall baseboards across int_05, int_06, int_08, and int_10..12."
+        ],
+        "notes": "27/27 invisible native Cycles AREA lights (0 bad), 19/19 packed RGBA images (0 unpacked), 0/173 blocked glazing, crisp troffers in every room."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "moderate",
+        "scope": "exterior",
+        "views": [
+          "ext_02_south_pavilion_patio.png",
+          "ext_03_sw_west_wing_gsv03.png",
+          "ext_04_east_logo_tower_gsv01.png"
+        ],
+        "title": "Tiny SW corner slab specks (ext_03), East Tower logo spacing & uneven parapet strip (ext_04), and slightly sparse close-up tree triangles",
+        "details": "(a) In ext_03_sw_west_wing_gsv03.png, inset the interior slab corners ~0.12 m inside the SW step siding wall to eliminate the tiny white corner specks left of the L1 window and at the top-left L4 roof corner; (b) in ext_04_east_logo_tower_gsv01.png, shift the red 'Crosswalk commons' logo +0.25 m right clear of the bronze stairwell window trim, and make the East Tower top parapet coping uniform (removing the short bright-white top-left strip); (c) tighten/densify close-up deciduous tree crowns slightly to reduce sparse isolated green triangles (ext_02, ext_04)."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "views": [
+          "int_05_bistro_cafe_cw11.png",
+          "int_07_ada_restroom_1f.png",
+          "int_08_resident_laundry_1f.png",
+          "int_11_l2_student_bedroom.png",
+          "int_12_l2_secured_corridor.png"
+        ],
+        "title": "Floating painting across open L2 corridor doorway (int_12), detached barstool backrests (int_05), bed overlapping window (int_11) & cropped restroom/laundry props (int_07/08)",
+        "details": "(a) In int_12_l2_secured_corridor.png, remove or relocate the framed 'WELCOME HOME TO PURDUE' canvas currently floating in mid-air straight across the open doorway at the far East end of the L2 corridor; (b) in int_05_bistro_cafe_cw11.png, connect every floating white barstool backrest to its seat/pedestal with a chrome rear spine post, articulate the plain dark-gray box espresso machine w/ chrome groupheads/drip tray/buttons, and replace the stark baby-blue backsplash panel with warm tile/terracotta matching cw_web_11; (c) in int_11_l2_student_bedroom.png, shift the bed headboard ~0.40 m clear of the exterior window opening and use distinct wall art (not duplicating int_10); (d) pull int_07 camera back ~0.40 m so the sculpted porcelain toilet on bottom-right & waste bin frame cleanly uncropped, and re-angle int_08 slightly left/back so the granite folding counter & laundry baskets appear in view."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "scope": "interior",
+        "views": [
+          "int_01_great_room_fp_cw13.png",
+          "int_02_great_room_pingpong.png",
+          "int_03_south_game_lounge_cw20.png",
+          "int_05_bistro_cafe_cw11.png",
+          "int_06_seminar_study_room.png",
+          "int_08_resident_laundry_1f.png",
+          "int_10_l2_apt_living_kitchen.png",
+          "int_11_l2_student_bedroom.png",
+          "int_12_l2_secured_corridor.png"
+        ],
+        "title": "Razor-sharp LEGO sofas/armchairs/pillows (int_01..03, int_10), blank TV console/nightstand, clipped TV header & missing baseboards",
+        "details": "(a) Bevel/soften the sharp 90-degree flat-block armrests, seat cushions, and stark upright brick-like throw pillows on all Great Room, Game Lounge & Apartment sofas/armchairs (int_01..03, int_10); (b) articulate the monolithic plain brown TV media console (int_10, plus add horizontal padding so 'CROSSWALK COMMONS' isn't clipped on the left edge of the TV display!) and plain box nightstand (int_11) with cabinet/drawer fronts & pulls; (c) add continuous wall baseboards across int_05, int_06, int_08, int_10, int_11, and int_12."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_crosswalk_commons_7c01ecd/README.md",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/fresh_open_check.json",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/sources/official_gallery_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_01_great_room_fp_cw13.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_02_great_room_pingpong.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_03_south_game_lounge_cw20.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_04_welcome_lobby_cw14.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_05_bistro_cafe_cw11.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_06_seminar_study_room.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_07_ada_restroom_1f.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_08_resident_laundry_1f.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_09_l2_mezzanine_overlook.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_10_l2_apt_living_kitchen.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_11_l2_student_bedroom.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_12_l2_secured_corridor.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/plan_01_level1_commons_plan.png",
+      "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/plan_02_level2_suites_plan.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/sources/gsv_contact_sheet.jpg",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/sources/official_gallery_sheet.jpg",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_crosswalk_commons_7c01ecd/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_01_se_hero_cw10_match.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_02_south_pavilion_patio.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_03_sw_west_wing_gsv03.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_04_east_logo_tower_gsv01.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_05_ne_parking_gsv04_match.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_06_north_parking_elev.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_07_nw_corner_oblique.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_08_west_stair_elevation.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_09_south_full_elevation.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/ext_10_aerial_roof_tpo_ortho.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_01_great_room_fp_cw13.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_02_great_room_pingpong.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_03_south_game_lounge_cw20.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_04_welcome_lobby_cw14.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_05_bistro_cafe_cw11.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_06_seminar_study_room.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_07_ada_restroom_1f.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_08_resident_laundry_1f.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_09_l2_mezzanine_overlook.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_10_l2_apt_living_kitchen.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_11_l2_student_bedroom.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/int_12_l2_secured_corridor.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/plan_01_level1_commons_plan.png",
+    "audit/massing_crosswalk_commons_7c01ecd/second_pass/r01/plan_02_level2_suites_plan.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_02_south_pavilion_patio.png",
+        "ext_03_sw_west_wing_gsv03.png",
+        "ext_04_east_logo_tower_gsv01.png"
+      ],
+      "title": "Tiny SW corner slab specks (ext_03), East Tower logo spacing & uneven parapet strip (ext_04), and slightly sparse close-up tree triangles",
+      "details": "(a) In ext_03_sw_west_wing_gsv03.png, inset the interior slab corners ~0.12 m inside the SW step siding wall to eliminate the tiny white corner specks left of the L1 window and at the top-left L4 roof corner; (b) in ext_04_east_logo_tower_gsv01.png, shift the red 'Crosswalk commons' logo +0.25 m right clear of the bronze stairwell window trim, and make the East Tower top parapet coping uniform (removing the short bright-white top-left strip); (c) tighten/densify close-up deciduous tree crowns slightly to reduce sparse isolated green triangles (ext_02, ext_04)."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_05_bistro_cafe_cw11.png",
+        "int_07_ada_restroom_1f.png",
+        "int_08_resident_laundry_1f.png",
+        "int_11_l2_student_bedroom.png",
+        "int_12_l2_secured_corridor.png"
+      ],
+      "title": "Floating painting across open L2 corridor doorway (int_12), detached barstool backrests (int_05), bed overlapping window (int_11) & cropped restroom/laundry props (int_07/08)",
+      "details": "(a) In int_12_l2_secured_corridor.png, remove or relocate the framed 'WELCOME HOME TO PURDUE' canvas currently floating in mid-air straight across the open doorway at the far East end of the L2 corridor; (b) in int_05_bistro_cafe_cw11.png, connect every floating white barstool backrest to its seat/pedestal with a chrome rear spine post, articulate the plain dark-gray box espresso machine w/ chrome groupheads/drip tray/buttons, and replace the stark baby-blue backsplash panel with warm tile/terracotta matching cw_web_11; (c) in int_11_l2_student_bedroom.png, shift the bed headboard ~0.40 m clear of the exterior window opening and use distinct wall art (not duplicating int_10); (d) pull int_07 camera back ~0.40 m so the sculpted porcelain toilet on bottom-right & waste bin frame cleanly uncropped, and re-angle int_08 slightly left/back so the granite folding counter & laundry baskets appear in view."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_01_great_room_fp_cw13.png",
+        "int_02_great_room_pingpong.png",
+        "int_03_south_game_lounge_cw20.png",
+        "int_05_bistro_cafe_cw11.png",
+        "int_06_seminar_study_room.png",
+        "int_08_resident_laundry_1f.png",
+        "int_10_l2_apt_living_kitchen.png",
+        "int_11_l2_student_bedroom.png",
+        "int_12_l2_secured_corridor.png"
+      ],
+      "title": "Razor-sharp LEGO sofas/armchairs/pillows (int_01..03, int_10), blank TV console/nightstand, clipped TV header & missing baseboards",
+      "details": "(a) Bevel/soften the sharp 90-degree flat-block armrests, seat cushions, and stark upright brick-like throw pillows on all Great Room, Game Lounge & Apartment sofas/armchairs (int_01..03, int_10); (b) articulate the monolithic plain brown TV media console (int_10, plus add horizontal padding so 'CROSSWALK COMMONS' isn't clipped on the left edge of the TV display!) and plain box nightstand (int_11) with cabinet/drawer fronts & pulls; (c) add continuous wall baseboards across int_05, int_06, int_08, int_10, int_11, and int_12."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Private apartment suites & per-floor service rooms beyond the 10 official crosswalkcommons.com common-area photographs are evidence-consistent reconstructions."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_crosswalk_commons_7c01ecd.blend independently verified as b1a43c76a05951e6f219c4c3ec55011ef90a9b1621cbaa401771516524c0033b (1,076,652 bytes), exact match to r01/fresh_open_check.json and board #377."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "53 primary sources archived in audit/massing_crosswalk_commons_7c01ecd/second_pass/sources/ including 16 GSV captures, 22 official crosswalkcommons.com exterior/interior photos (cw_web_01..22), Esri z19/z20 + 6-inch Indiana ortho, OSM way 231217849, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 exterior finding (EXT-R1-1) and 2 interior finding groups (INT-R1-1..2) require r02 polish before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA b1a43c76a05951e6f219c4c3ec55011ef90a9b1621cbaa401771516524c0033b (38 objects, 10 meshes / 78,640 verts / 19,054 faces, 27/27 invisible AREA lights, 0 bad, 0/0 SAT overlaps, 0/173 blocked exterior glazing outward & inward) AND 24/24 PNG renders strictly post-date saved .blend (+159.8s..+3141.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=massing Scene Building_massing_crosswalk_commons_7c01ecd, Collection Asset_massing_crosswalk_commons_7c01ecd, AssetRoot at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 19/19 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X=[-870.3867, -790.0933], Y=[776.2248, 836.3619], Z=[-0.02, 14.45] match 14-vertex OSM way 231217849 and 2018 3DEP LiDAR heights (parapet 13.10 m, East Tower 14.35 m)."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

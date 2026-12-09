@@ -1,6 +1,4 @@
-"""Strictly post-save Cycles review renderer (24 views: 10 ext + 11 int + 3 floor cutaways) for Phi Kappa Tau."""
-import hashlib
-import json
+"""Strictly post-save Cycles review renderer (26 views: 10 ext + 13 int + 3 floor cutaways) for Phi Kappa Tau."""
 import os
 import sys
 import time
@@ -12,9 +10,8 @@ ASSET_ID = "massing_phi_kappa_tau_139b9d7"
 BLEND_PATH = os.path.join(REPO, "modular", "buildings", f"{ASSET_ID}.blend")
 OUT_BASE = os.path.join(REPO, "audit", ASSET_ID, "second_pass")
 
-# (name, cam_pos, target_pos, lens, mode)  mode: 'ext', 'int', 'plan1', 'plan2', 'plan3'
 VIEWS = [
-    # 10 Exterior views (matching every street-level & aerial angle!)
+    # 10 Exterior views
     ("ext_01_west_hero", (560.5, 93.45, 5.2), (588.0, 93.45, 5.4), 28, "ext"),
     ("ext_02_sw_chauncey", (567.0, 72.0, 5.2), (590.5, 91.5, 5.2), 28, "ext"),
     ("ext_03_nw_chauncey", (567.0, 115.0, 5.2), (590.5, 95.5, 5.2), 28, "ext"),
@@ -23,20 +20,20 @@ VIEWS = [
     ("ext_06_north_gable", (594.0, 126.5, 4.8), (594.0, 108.0, 5.2), 30, "ext"),
     ("ext_07_east_clapboard", (624.0, 95.0, 5.4), (600.5, 95.0, 5.6), 30, "ext"),
     ("ext_08_se_alley_lot", (616.0, 73.0, 4.6), (598.5, 89.5, 4.8), 28, "ext"),
-    ("ext_09_aerial_sw", (562.0, 68.0, 26.0), (593.5, 93.5, 4.5), 32, "ext"),
-    ("ext_10_aerial_ne", (624.0, 122.0, 26.0), (593.5, 93.5, 4.5), 32, "ext"),
-    # 11 Interior views (every social room, kitchen, billiards, 1F/2F baths, study, suite, chapter room, laundry!)
+    ("ext_09_aerial_sw", (558.5, 64.5, 27.5), (593.5, 93.5, 4.5), 30, "ext"),
+    ("ext_10_aerial_ne", (625.0, 123.0, 27.0), (593.5, 93.5, 4.5), 30, "ext"),
+    # 13 Interior views (reframed baths & laundry to clearly show toilets, showers, folding counter!)
     ("int_01_foyer_crest", (588.9, 93.45, 2.75), (594.1, 92.50, 2.75), 22, "int"),
-    ("int_02_foyer_stairs", (589.1, 92.20, 2.70), (593.8, 95.80, 3.15), 22, "int"),
+    ("int_02_foyer_stairs", (589.1, 92.20, 2.70), (594.4, 95.80, 3.15), 22, "int"),
     ("int_03_parlor_fireplace", (589.3, 84.30, 2.65), (593.9, 86.55, 2.65), 22, "int"),
     ("int_04_parlor_piano", (589.4, 85.40, 2.65), (592.75, 89.60, 2.45), 24, "int"),
     ("int_05_dining_hall", (589.0, 97.60, 2.80), (592.0, 103.50, 2.40), 22, "int"),
     ("int_06_kitchen", (599.5, 98.20, 2.80), (595.5, 103.20, 2.45), 22, "int"),
-    ("int_07_billiards_rec", (595.4, 85.65, 2.80), (597.4, 89.60, 2.40), 21, "int"),
-    ("int_08_f1_ada_bath", (596.65, 92.95, 2.75), (598.45, 93.45, 2.35), 20, "int"),
+    ("int_07_billiards_rec", (595.2, 85.65, 2.80), (597.4, 89.60, 2.40), 21, "int"),
+    ("int_08_f1_ada_bath", (596.52, 93.10, 2.72), (598.75, 93.10, 2.15), 16, "int"),
     ("int_09_f2_study_lib", (589.0, 96.20, 5.85), (592.4, 91.60, 5.55), 22, "int"),
-    ("int_10_f2_communal_bath", (596.05, 92.55, 5.95), (598.45, 93.35, 5.35), 20, "int"),
-    ("int_11_f3_laundry", (596.1, 91.00, 8.75), (598.1, 94.30, 8.55), 20, "int"),
+    ("int_10_f2_communal_bath", (596.55, 93.55, 5.82), (598.40, 91.35, 5.15), 16, "int"),
+    ("int_11_f3_laundry", (595.95, 92.05, 8.85), (598.45, 92.65, 8.20), 16, "int"),
     ("int_12_f3_chapter_room", (593.5, 96.40, 8.70), (592.4, 90.50, 8.40), 20, "int"),
     ("int_13_f2_brother_suite", (588.9, 89.20, 5.80), (592.6, 84.80, 5.20), 21, "int"),
     # 3 Clean Orthographic Floor Cutaways (1F, 2F, 3F!)
@@ -47,7 +44,7 @@ VIEWS = [
 
 
 def parse_args():
-    rev, batch = "r01", "all"
+    rev, batch = "r02", "all"
     if "--" in sys.argv:
         args = sys.argv[sys.argv.index("--") + 1:]
         for i, a in enumerate(args):
@@ -70,16 +67,32 @@ def setup_world_and_sun(scene):
     sky.sky_type = 'SINGLE_SCATTERING'
     sky.sun_disc = True
     sky.sun_elevation = 0.56
-    sky.sun_rotation = 2.25
+    sky.sun_rotation = 2.15
     sky.air_density = 1.0
-    bg.inputs["Strength"].default_value = 0.58
+    bg.inputs["Strength"].default_value = 0.42
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     return sky
 
 
+def add_temp_surround_ground(scene):
+    """Temporary wide campus green ground plane for review renders ONLY (never saved into .blend!)."""
+    bpy.ops.mesh.primitive_plane_add(size=240.0, location=(594.0, 93.5, -0.075))
+    plane = bpy.context.active_object
+    plane.name = "_TempReviewSurroundGround"
+    mat = bpy.data.materials.new("_TempSurroundTurf")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = (0.045, 0.105, 0.028, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.94
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.05
+    plane.data.materials.append(mat)
+    return plane
+
+
 def apply_cutaway(mode):
-    """For orthographic floorplans, cleanly hide upper floors & roof via viewport/render visibility or bisect."""
     roof = bpy.data.objects.get("PKT_Exterior_Roof")
     f2 = bpy.data.objects.get("PKT_Int_F2_All")
     f3 = bpy.data.objects.get("PKT_Int_F3_All")
@@ -101,7 +114,6 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
-    # Auto-enable GPU (OPTIX/CUDA) if present, else fast denoised CPU!
     prefs = bpy.context.preferences.addons['cycles'].preferences
     used_gpu = False
     for backend in ('OPTIX', 'CUDA'):
@@ -128,8 +140,8 @@ def main():
     scene.cycles.glossy_bounces = 2
     scene.cycles.transparent_max_bounces = 4
     scene.view_settings.view_transform = 'AgX'
-    scene.view_settings.exposure = 0.15
     sky = setup_world_and_sun(scene)
+    add_temp_surround_ground(scene)
     int_lights = [o for o in bpy.data.objects if o.type == 'LIGHT']
 
     cam_data = bpy.data.cameras.new("ReviewCam")
@@ -140,7 +152,6 @@ def main():
     out_dir = os.path.join(OUT_BASE, rev)
     os.makedirs(out_dir, exist_ok=True)
 
-    # Filter batch
     if batch == "ext":
         todo = [v for v in VIEWS if v[4] == "ext"]
     elif batch == "int1":
@@ -150,21 +161,19 @@ def main():
     else:
         todo = VIEWS
 
-    # For cutaway slicing of exterior shell & 1F/2F ceilings cleanly, use camera clip_start!
     for (name, pos, tgt, lens, mode) in todo:
         t0 = time.time()
         apply_cutaway(mode)
-        # Warm directional daylight on whichever exterior facade we are viewing!
         if name in ("ext_06_north_gable", "ext_07_east_clapboard", "ext_08_se_alley_lot", "ext_10_aerial_ne"):
-            sky.sun_rotation = 5.35  # Morning sun illuminating East & North facades
+            sky.sun_rotation = 5.35
         else:
-            sky.sun_rotation = 2.15  # Afternoon sun illuminating West Chauncey & South facades
+            sky.sun_rotation = 2.15
         cam_obj.location = Vector(pos)
         direction = Vector(tgt) - Vector(pos)
         cam_obj.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
         for l_obj in int_lights:
             l_obj.hide_render = (mode == "ext")
-        scene.view_settings.exposure = -0.25 if mode == "ext" else 0.15
+        scene.view_settings.exposure = -0.35 if mode == "ext" else 0.18
         if mode.startswith("plan"):
             cam_data.type = 'ORTHO'
             cam_data.ortho_scale = 34.0

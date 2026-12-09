@@ -1,0 +1,51 @@
+{
+  "asset_id": "massing_phi_kappa_tau_139b9d7",
+  "rev": "r02",
+  "blend_sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+  "blend_bytes": 1629504,
+  "objects": 32,
+  "lights": 22,
+  "invisible_lights": 22,
+  "packed_images": 17,
+  "unpacked_images": [],
+  "building_bounds": {
+    "x": [
+      583.738,
+      602.04
+    ],
+    "y": [
+      78.37,
+      108.53
+    ],
+    "z": [
+      0.0,
+      12.75
+    ]
+  },
+  "glazing": {
+    "panes": 58,
+    "blocked": 0,
+    "details": []
+  },
+  "sat": {
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "inter_samples": [],
+    "intra_samples": []
+  },
+  "checks": {
+    "scene_match": true,
+    "collection_match": true,
+    "root_at_origin": true,
+    "zero_strays": true,
+    "zero_cameras": true,
+    "zero_fonts": true,
+    "zero_libraries": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_blocked_glazing": true,
+    "zero_sat_overlaps": true,
+    "bounds_match_fid820": true
+  },
+  "PASS_ALL": true
+}

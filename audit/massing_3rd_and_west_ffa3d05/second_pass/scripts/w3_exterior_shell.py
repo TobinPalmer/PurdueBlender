@@ -281,11 +281,11 @@ def build_exterior_shell(b_shell):
                                      0.85, 0.55, 3.6, 2.00, "CharcoalACM", "CharcoalACM")
                 elif kind == "horiz_ribbon":
                     # Note: F1 ADA Restroom (Y=[-83.2..-76.4]) frosted privacy window at s in [21.30, 27.10]!
-                    _add_window_band(b_shell, p0, t, n_out, a + 0.01, 21.25, FLOOR_Z[0], FLOOR_Z[1],
+                    _add_window_band(b_shell, p0, t, n_out, a + 0.01, 21.29, FLOOR_Z[0], FLOOR_Z[1],
                                      0.95, 0.70, 4.1, 2.45, "BrickNorman", "BrickNorman")
                     _add_window_band(b_shell, p0, t, n_out, 21.30, 27.10, FLOOR_Z[0], FLOOR_Z[1],
                                      1.35, 0.85, 2.9, 1.85, "BrickNorman", "BrickNorman", glass_mat="GlassFrosted")
-                    _add_window_band(b_shell, p0, t, n_out, 27.15, c - 0.01, FLOOR_Z[0], FLOOR_Z[1],
+                    _add_window_band(b_shell, p0, t, n_out, 27.11, c - 0.01, FLOOR_Z[0], FLOOR_Z[1],
                                      0.95, 0.70, 4.1, 2.45, "BrickNorman", "BrickNorman")
                     for fl in range(1, 5):
                         _add_window_band(b_shell, p0, t, n_out, a + 0.01, c - 0.01, FLOOR_Z[fl], FLOOR_Z[fl + 1],
@@ -445,30 +445,45 @@ def build_exterior_shell(b_shell):
     roof_ring = inset_ring_ccw(FOOTPRINT_CCW, WALL_T + 0.03)
     b_shell.poly_prism(roof_ring, ROOF_Z - 0.28, ROOF_Z, "RoofTPO", mat_top="RoofTPO", mat_bot="CeilingWhite")
 
-    # 4 rooftop stair/elevator bulkheads (verified in dpd_drone_04/05 & dpd_ext_north_elev)
+    # 4 rooftop stair/elevator bulkheads (aligned vertically to F1/F2 shafts + architectural louvers, doors & coping!)
     bulkheads = [
         (-1409.5, -23.0, 6.2, 4.4, 2.85),   # NW stairwell/elevator
         (-1409.5, -96.5, 6.2, 4.4, 2.85),   # SW stairwell
-        (-1317.0, -96.5, 6.4, 4.6, 2.85),   # SE elevator/stair
-        (-1325.0, -57.5, 7.6, 5.2, 2.95),   # Central Bar / East Wing main elevator & AHU penthouse
+        (-1328.8, -96.7, 6.4, 4.6, 2.85),   # SE elevator/stair (aligned to South Wing SE shaft!)
+        (-1339.4, -62.0, 5.0, 4.2, 2.95),   # Central Bar main elevator & AHU penthouse (aligned vertically!)
     ]
     for bx, by, lx, ly, bh in bulkheads:
-        b_shell.box_xy(bx - lx * 0.5, bx + lx * 0.5, by - ly * 0.5, by + ly * 0.5, ROOF_Z + 0.010, ROOF_Z + bh, "WhitePanel", mat_top="RoofTPO")
-        # Louvered dark grille on penthouse
-        b_shell.box_xy(bx - lx * 0.35, bx + lx * 0.35, by - ly * 0.5 - 0.05, by - ly * 0.5 - 0.010, ROOF_Z + 0.55, ROOF_Z + bh - 0.45, "MechDark")
+        b_shell.box_xy(bx - lx * 0.5, bx + lx * 0.5, by - ly * 0.5, by + ly * 0.5, ROOF_Z + 0.010, ROOF_Z + bh - 0.14, "WhitePanel", mat_top="RoofTPO")
+        # Dark charcoal parapet coping cap around penthouse roof
+        b_shell.box_xy(bx - lx * 0.5 - 0.08, bx + lx * 0.5 + 0.08, by - ly * 0.5 - 0.08, by + ly * 0.5 + 0.08, ROOF_Z + bh - 0.13, ROOF_Z + bh, "CharcoalACM", mat_top="RoofTPO")
+        # Horizontal dark mechanical louver bands on South & North penthouse faces
+        for iz in range(3):
+            lz0 = ROOF_Z + 0.72 + iz * 0.52
+            b_shell.box_xy(bx - lx * 0.36, bx + lx * 0.36, by - ly * 0.5 - 0.06, by - ly * 0.5 - 0.010, lz0, lz0 + 0.34, "MechDark")
+            b_shell.box_xy(bx - lx * 0.36, bx + lx * 0.36, by + ly * 0.5 + 0.010, by + ly * 0.5 + 0.06, lz0, lz0 + 0.34, "MechDark")
+        # Framed steel penthouse roof access door on East face (+X)
+        b_shell.box_xy(bx + lx * 0.5 + 0.010, bx + lx * 0.5 + 0.06, by - 0.52, by + 0.52, ROOF_Z + 0.02, ROOF_Z + 2.20, "BronzeFrame")
+        b_shell.box_xy(bx + lx * 0.5 + 0.068, bx + lx * 0.5 + 0.095, by - 0.44, by + 0.44, ROOF_Z + 0.06, ROOF_Z + 2.12, "SteelDark")
 
-    # Organized rows of rooftop VRF condenser units on rails (matches dpd_drone_04_0055 & dpd_drone_05_0061!)
+    # Organized rows of detailed rooftop VRF condenser units (circular top fan shrouds + side louver bands!)
     vrf_zones = [
         # North Wing roof
         [(-1395 + i * 5.2, -21.0 + dy) for i in range(12) for dy in (-2.2, 2.0)],
         # West Wing roof
         [(-1409.5 + dx, -36.0 - i * 5.4) for i in range(10) for dx in (-2.0, 2.0)],
-        # South Wing roof
-        [(-1395 + i * 5.4, -96.8 + dy) for i in range(12) for dy in (-2.0, 2.0)],
-        # Central Amenity Bar roof
-        [(-1336 - i * 4.8, -58.2 - i * 0.52 + dy) for i in range(8) for dy in (-1.9, 1.9)],
+        # South Wing roof (keep clear of SE bulkhead at -1328.8)
+        [(-1395 + i * 5.4, -96.8 + dy) for i in range(11) for dy in (-2.0, 2.0)],
+        # Central Amenity Bar roof (strictly West of Central penthouse at -1339.4)
+        [(-1346 - i * 4.8, -59.2 - i * 0.52 + dy) for i in range(6) for dy in (-1.9, 1.9)],
     ]
     for zone in vrf_zones:
         for ux, uy in zone:
-            b_shell.box_xy(ux - 0.62, ux + 0.62, uy - 0.36, uy + 0.36, ROOF_Z + 0.02, ROOF_Z + 1.18, "MechSilver")
-            b_shell.box_xy(ux - 0.50, ux + 0.50, uy - 0.26, uy + 0.26, ROOF_Z + 1.188, ROOF_Z + 1.24, "MechDark")
+            # Steel dunnage rails + silver VRF cabinet body
+            b_shell.box_xy(ux - 0.62, ux + 0.62, uy - 0.36, uy + 0.36, ROOF_Z + 0.02, ROOF_Z + 1.16, "MechSilver")
+            # Horizontal dark intake louver bands on front/back faces
+            b_shell.box_xy(ux - 0.54, ux + 0.54, uy - 0.39, uy - 0.368, ROOF_Z + 0.24, ROOF_Z + 0.96, "MechDark")
+            b_shell.box_xy(ux - 0.54, ux + 0.54, uy + 0.368, uy + 0.39, ROOF_Z + 0.24, ROOF_Z + 0.96, "MechDark")
+            # Twin dark circular top fan shrouds + center motor hubs!
+            for fdx in (-0.30, 0.30):
+                b_shell.cyl_z(ux + fdx, uy, ROOF_Z + 1.168, ROOF_Z + 1.24, 0.24, "MechDark", segs=12)
+                b_shell.cyl_z(ux + fdx, uy, ROOF_Z + 1.248, ROOF_Z + 1.27, 0.08, "SteelSilver", segs=8)

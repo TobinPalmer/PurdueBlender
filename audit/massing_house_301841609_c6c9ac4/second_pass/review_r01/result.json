@@ -1,0 +1,272 @@
+{
+  "building_id": "massing_house_301841609_c6c9ac4",
+  "building_name": "Circle Pines Cooperative (1000 David Ross Rd, GIS FID 761, R211)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841609_c6c9ac4.blend",
+  "asset_sha256": "66428534f78f6e7ef878132efe232f7191e9d6990eaf505238ca224b9cdbadbf",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T21:44:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.4,
+  "exterior_score": 9.1,
+  "interior_score": 7.4,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Super faithful Mid-Century Modern opening rhythm matching gsv_01..10: 4 wide North front picture windows w/ white aluminum eyebrow canopies, recessed central vestibule w/ paired white-framed full-glass double doors revealing the staircase indoors & 3-pane 2F clerestory lounge window, stacked vertical aluminum windows along the 11-bay SW pilaster wing w/ authentic window AC units, and 0/77 blocked exterior glazing outward & inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.05,
+      "deductions": [
+        {
+          "amount": 0.45,
+          "reason": "EXT-R1-1: Deciduous trees around the SW, East & North lawns (ext_04..10) are sparse flat-umbrella V-sticks with detached green diamond-confetti cards floating in mid-air; East courtyard picnic patio sits isolated on grass with no connecting rear exit path/door (ext_07, ext_10)."
+        }
+      ],
+      "notes": "Showstopping photo-matched architectural details: smooth 3D overlapping Royal-Blue serif 'CP' monogram casting real shadows on dark tapestry brick, historic black vintage cannon on spoked iron wheels, golden ornamental reed fountain grasses, 3 lush 18-tier pyramidal pines + American flag, cantilevered brick/white entry canopy, 11-bay SW brick pilaster crenellations, and Twin-Brick-Pier limestone monument sign!"
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 44-vertex CCW Purdue GIS FID 761 L-shaped footprint w/ stepped East rear pilaster fins and 2018 3DEP LiDAR-corrected 2-story heights (Z=[-0.06, 8.05]); razor-clean inset white EPDM/TPO roof with zero parapet Z-fighting, proud corner caps, setback mechanical bulkhead & 3 louvered fan-shrouded HVAC condensers (ext_09..11)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.45,
+      "deductions": [
+        {
+          "amount": 0.05,
+          "reason": "EXT-R1-1: Sparse flat deciduous leaf cards slightly detract from the rich dark tapestry brick & evergreen pine palette."
+        }
+      ],
+      "notes": "Authentic Mid-Century dark red-brown multi-tone tapestry brick, crisp white concrete sills/eyebrows/base, dark-bronze coping, royal-blue CP metal, and clean white TPO roof membrane."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.6,
+      "deductions": [
+        {
+          "amount": 0.4,
+          "reason": "EXT-R1-2: ext_11_aerial_roof_ortho.png, cut_01_l1_plan.png, and cut_02_l2_plan.png clip the top NW and bottom SE ends of the L-shaped building & West parking lot right off the frame edges; ext_01_west_hero_gsv_match.png clips the Twin-Brick-Pier 'CIRCLE PINES COOPERATIVE' monument sign right off the far-right margin."
+        }
+      ],
+      "notes": "25/25 strictly post-save PNGs (+199.1s..+1961.0s, 0 stale), exact disk SHA-256 match, 0 SAT overlaps, 0 exterior pokes."
+    }
+  },
+  "interior": {
+    "score": 7.4,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.15,
+        "deductions": [
+          {
+            "amount": 0.55,
+            "reason": "INT-R1-2: Three vertical strips of raw dark exterior tapestry brick + a green exterior grass sliver at the floor base peek inside along the stepped East wall of Dining Hall (int_04 right); three vertical strips of raw exterior brick peek inside the right wall of Billiards Lounge (int_06 right) + vertical brick sliver between front windows in 2F Clerestory Lounge (int_09) & window reveal slivers (int_06..07); bright blue sky daylight leaks along the upper-right wall/ceiling corner of 2F Member Suite (int_10)."
+          },
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-2: Main Foyer switchback staircase mid-landing has an unsupported floating white slab stub sticking ~0.6 m to the right and lacks a guardrail along the open right side of the lower flight & mid-landing (int_01)."
+          }
+        ],
+        "notes": "Crisp 2-story architectural section (cut_03) and smooth-soffit stair shaft once stepped-wall liners, 2F Suite ceiling seam, and mid-landing rail/stub are resolved."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.05,
+        "deductions": [
+          {
+            "amount": 0.75,
+            "reason": "INT-R1-1: Left exterior window in 2F Communal Bath (int_11) is 100% clear un-frosted glass showing exterior brick & blue sky indoors; int_11 camera aims straight into a giant closed tan toilet stall door blocking 60% of the frame; BOTH int_08 (1F ADA Restroom) and int_11 omit the entire vanity/sinks/mirror (and shower stall in int_11) out of frame, leave back/right walls untiled, and show invisible white-on-white towel/trash boxes."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-3 & INT-R1-4: 2F Member Suite (int_10) leaves study desks, chairs & laptops completely out of frame; 2F Clerestory Lounge (int_09) duplicates the Kitchen 'HOUSE DUTIES & MEAL SCHEDULE' board texture from int_05."
+          }
+        ],
+        "notes": "Impressive 100% full-footprint furnishing across ~52+ beds (cut_01, cut_02), authentic cooperative dining hall, commercial kitchen, study commons, and monument sign view from 2F lounge!"
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.5,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-3: Leather sofas in Living Room & 2F Lounge (int_02, int_03, int_09) have faceted turtle-shell half-dome throw pillows and sharp 90-degree flat-box tan club chairs; walnut upright piano in int_03 lacks raised black sharp keys & sheet music; 2F Member Suite (int_10) has a blank solid-cube nightstand & flat slab beds."
+          },
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-4: Billiards Lounge (int_06) lacks cue sticks/wall cue rack & sofa coffee table; Main Foyer (int_01) lacks entry console/plant under the heritage plaque."
+          }
+        ],
+        "notes": "Tapestry-brick fireplace hearth w/ brass screen & Bell Tower art, 48-seat cooperative dining tables, spherical billiards w/ 3-shade pine pendant, and Study Commons are awesome anchors."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-1, INT-R1-3 & INT-R1-4: Clear glass in 2F Communal Bath (int_11) & partial-wall tile in int_08/int_11; missing ceiling light fixture & pale invisible white rug in 2F Member Suite (int_10); Commercial Kitchen stainless steel reads overly bright near-white (int_05)."
+          }
+        ],
+        "notes": "Crisp 2x2 ACT ceilings, flush LED lights, oak plank floors, quarry-slate foyer tile, and 4-wall square subway tile in Kitchen look great."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "views": [
+        "ext_04_sw_cp_cannon_detail.png",
+        "ext_05_sw_dorm_pilaster_wing.png",
+        "ext_06_se_rear_dorm_wing.png",
+        "ext_07_east_courtyard_patio.png",
+        "ext_08_north_rear_elev.png",
+        "ext_09_aerial_sw_iso.png",
+        "ext_10_aerial_ne_iso.png"
+      ],
+      "issue": "Deciduous trees around the SW, East & North lawns are sparse flat-umbrella V-sticks with detached green diamond-confetti cards floating in mid-air; East courtyard picnic patio sits isolated on grass with no connecting rear exit walkway/door.",
+      "fix": "Replace sparse diamond-confetti deciduous trees with dense multi-branch, multi-cluster organic crowns anchored cleanly onto secondary limbs; connect the East picnic patio to a rear doorway/walkway."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "minor",
+      "views": [
+        "ext_01_west_hero_gsv_match.png",
+        "ext_11_aerial_roof_ortho.png",
+        "cut_01_l1_plan.png",
+        "cut_02_l2_plan.png"
+      ],
+      "issue": "ext_11, cut_01, and cut_02 clip the top NW and bottom SE tips of the L-shaped building & West parking lot right off the frame edges; ext_01 clips the Twin-Brick-Pier 'CIRCLE PINES COOPERATIVE' monument sign right off the far-right margin.",
+      "fix": "Zoom ext_11, cut_01 & cut_02 out ~12-15% for clean margins on all 4 sides, and slightly widen/pan ext_01 (or add monument framing) so the Twin-Brick-Pier monument sign frames uncropped."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_08_l1_tiled_ada_restroom.png",
+        "int_11_l2_communal_bath.png"
+      ],
+      "issue": "Left exterior window in 2F Communal Bath (int_11) is 100% clear un-frosted glass showing exterior brick & blue sky indoors; int_11 aims straight into a giant closed tan stall door blocking 60% of the shot; BOTH int_08 & int_11 omit the entire vanity/sinks/mirror (and shower stall in int_11) out of frame, lack subway tile on back/right walls, and show pale white-on-white towel/trash boxes.",
+      "fix": "Apply 100% frosted privacy glazing to ALL bathroom windows (including int_11 left!); tile all 4 walls in square subway tile; give towel dispenser & waste bin brushed-stainless finish; reframe BOTH int_08 & int_11 to clearly show the articulated vanity/sinks/mirror, open ADA stall (sculpted toilet + chrome grab bars + TP), shower stall (in int_11), towel/bin & frosted windows."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": [
+        "int_01_l1_foyer_stair_crest.png",
+        "int_04_l1_coop_dining_hall.png",
+        "int_06_l1_rec_billiards_tv.png",
+        "int_07_l1_study_commons.png",
+        "int_09_l2_clerestory_lounge.png",
+        "int_10_l2_member_suite.png"
+      ],
+      "issue": "Raw dark exterior tapestry brick strips & green floor-base sliver peek inside Dining Hall East wall (int_04 right), Billiards Lounge right wall (int_06 right), 2F Clerestory front wall (int_09) & window reveals (int_06..07); bright blue sky leaks along the upper-right wall/ceiling corner of 2F Member Suite (int_10); Foyer switchback stair mid-landing has an unsupported floating white stub sticking right & lacks a right-side guardrail (int_01).",
+      "fix": "Seal interior drywall liners & floor/window jamb casings continuously over all stepped GIS bay offsets in int_04, int_06, int_07 & int_09; close the upper-right wall/ceiling sky seam in int_10; remove the floating right mid-landing stub & add a grounded right guardrail/wall return on the Foyer stair (int_01)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": [
+        "int_02_l1_living_fireplace.png",
+        "int_03_l1_living_piano_lounge.png",
+        "int_09_l2_clerestory_lounge.png",
+        "int_10_l2_member_suite.png"
+      ],
+      "issue": "Leather sofas have faceted half-dome turtle-shell throw pillows & club chairs are sharp 90-degree flat boxes (int_02, int_03, int_09); walnut upright piano lacks raised black sharp keys & printed sheet music (int_03); 2F Member Suite (int_10) has a blank solid-cube nightstand, flat slab beds, pale invisible rug, no ceiling light fixture & leaves study desks/chairs out of frame.",
+      "fix": "Replace dome pillows w/ tilted cushioned square pillows & softly bevel club chairs; add black ebony sharp keys & printed sheet music to upright piano (int_03); articulate 2F Suite nightstand w/ drawers, slatted oak headboards, royal-blue/pine rug, flush ceiling light & reframe to include study desks, chairs & Brightspace laptops (int_10)."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "minor",
+      "views": [
+        "int_01_l1_foyer_stair_crest.png",
+        "int_05_l1_commercial_kitchen.png",
+        "int_06_l1_rec_billiards_tv.png",
+        "int_09_l2_clerestory_lounge.png"
+      ],
+      "issue": "Billiards Lounge lacks cue sticks/wall cue rack & sofa coffee table (int_06); 2F Clerestory Lounge duplicates Kitchen's 'HOUSE DUTIES & MEAL SCHEDULE' texture (int_09); Kitchen stainless steel reads overly pale white & 3-bay sink faucet is out of frame (int_05); Foyer plaque wall is slightly bare underneath (int_01).",
+      "fix": "Add billiard cues, wall cue rack & small coffee table in int_06; give int_09 a unique 'HOUSE MEETINGS & EVENTS' board texture; deepen Kitchen brushed-stainless albedo slightly & show 3-bay sink/faucet in int_05; add an oak entry console/plant under the Foyer heritage plaque in int_01."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_house_301841609_c6c9ac4.blend = 66428534f78f6e7ef878132efe232f7191e9d6990eaf505238ca224b9cdbadbf (2,048,603 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 25/25 PNG renders (ext_01..11, int_01..11, cut_01..03) strictly post-date saved .blend mtime (min_dt = +199.11s, max_dt = +1960.96s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_house_301841609_c6c9ac4, collection Asset_massing_house_301841609_c6c9ac4, kind=massing world coords locked to 44-vertex Purdue GIS FID 761 & 2018 3DEP LiDAR heights (X=[-929.298,-879.03], Y=[800.97,865.722], Z=[-0.06,8.05])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "8 semantic meshes (71,268 verts / 45,928 faces, 0 NaNs), 23/23 invisible native Cycles AREA lights (0 bad), 14/14 packed RGBA images (0 unpacked, 0 external libs), 0 strays/cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0 SAT overlaps, 0 exterior pokes, 0/77 blocked exterior glazing outward & inward."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 9.10/10.0 (2 findings: EXT-R1-1..2) and Interior 7.40/10.0 (4 findings: INT-R1-1..4); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_01_west_hero_gsv_match.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_02_front_entry_cp_hero.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_03_nw_4bay_pines_flag.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_04_sw_cp_cannon_detail.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_05_sw_dorm_pilaster_wing.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_06_se_rear_dorm_wing.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_07_east_courtyard_patio.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_08_north_rear_elev.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_09_aerial_sw_iso.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_10_aerial_ne_iso.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/ext_11_aerial_roof_ortho.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_01_l1_foyer_stair_crest.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_02_l1_living_fireplace.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_03_l1_living_piano_lounge.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_04_l1_coop_dining_hall.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_05_l1_commercial_kitchen.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_06_l1_rec_billiards_tv.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_07_l1_study_commons.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_08_l1_tiled_ada_restroom.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_09_l2_clerestory_lounge.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_10_l2_member_suite.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/int_11_l2_communal_bath.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/cut_01_l1_plan.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/cut_02_l2_plan.png",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/cut_03_section_cutaway.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_house_301841609_c6c9ac4/README.md",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/r01/fresh_open_check.json",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_09_2026-04_hero_wide.jpg",
+    "audit/massing_house_301841609_c6c9ac4/second_pass/sources/gsv_01_wnw_road_2019-08_zoom.jpg"
+  ],
+  "recommended_gallery_renders": []
+}

@@ -24,11 +24,13 @@ def _new_mat(name):
     return m, nt, bsdf, out
 
 
-def _pbr(name, col_srgb, rough=0.65, metal=0.0, coat=0.0, bump_scale=0.0, bump_str=0.0):
+def _pbr(name, col_srgb, rough=0.65, metal=0.0, coat=0.0, bump_scale=0.0, bump_str=0.0, spec=0.45):
     m, nt, bsdf, _ = _new_mat(name)
     bsdf.inputs["Base Color"].default_value = lin(*col_srgb)
     bsdf.inputs["Roughness"].default_value = rough
     bsdf.inputs["Metallic"].default_value = metal
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
     if coat > 0.0 and "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = coat
     if bump_scale > 0.0 and bump_str > 0.0:
@@ -72,7 +74,7 @@ def _brick_mat(name, col1, col2, mortar, scale=6.5, rough=0.78, mortar_sz=0.013,
     return m
 
 
-def _img_mat(name, filename, rough=0.45, metal=0.0, coat=0.0, tile=(1.0, 1.0), alpha_cutout=False, emit=0.0, bump_str=0.0):
+def _img_mat(name, filename, rough=0.45, metal=0.0, coat=0.0, tile=(1.0, 1.0), alpha_cutout=False, emit=0.0, bump_str=0.0, val_mul=1.0, spec=0.40):
     m, nt, bsdf, out = _new_mat(name)
     img_path = os.path.join(TEX_DIR, filename)
     img = bpy.data.images.load(img_path, check_existing=True)
@@ -84,9 +86,17 @@ def _img_mat(name, filename, rough=0.45, metal=0.0, coat=0.0, tile=(1.0, 1.0), a
     mp.inputs["Scale"].default_value = (tile[0], tile[1], 1.0)
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if abs(val_mul - 1.0) > 1e-3:
+        hsv = nt.nodes.new("ShaderNodeHueSaturation")
+        hsv.inputs["Value"].default_value = val_mul
+        nt.links.new(tex.outputs["Color"], hsv.inputs["Color"])
+        nt.links.new(hsv.outputs["Color"], bsdf.inputs["Base Color"])
+    else:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = rough
     bsdf.inputs["Metallic"].default_value = metal
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
     if coat > 0.0 and "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = coat
     if emit > 0.0 and "Emission Color" in bsdf.inputs:
@@ -149,13 +159,13 @@ def _emissive(name, col_srgb, strength=6.0):
 def build_materials():
     mats = {}
     # Exterior Masonry & Cladding (photo-matched to pkt_house_416_chauncey.png & gsv_01..06!)
-    mats["brick_red"] = _brick_mat("pkt_brick_red", (0.43, 0.15, 0.10), (0.34, 0.11, 0.08), (0.50, 0.46, 0.42), scale=5.8, rough=0.84, mortar_sz=0.011, spec=0.25)
-    mats["brick_tan"] = _brick_mat("pkt_brick_tan", (0.70, 0.58, 0.41), (0.60, 0.49, 0.34), (0.64, 0.59, 0.51), scale=5.8, rough=0.80, mortar_sz=0.011, spec=0.25)
-    mats["cmu_plinth"] = _img_mat("pkt_cmu_plinth", "pkt_cmu_plinth.png", rough=0.88, tile=(1.5, 1.5), bump_str=0.28)
-    mats["clapboard_grey"] = _img_mat("pkt_clapboard_grey", "pkt_clapboard_siding.png", rough=0.58, tile=(1.0, 1.25), bump_str=0.22)
-    mats["limestone_white"] = _pbr("pkt_limestone_white", (0.88, 0.87, 0.83), rough=0.68, bump_scale=18.0, bump_str=0.06)
-    mats["white_trim"] = _pbr("pkt_white_trim", (0.93, 0.93, 0.91), rough=0.40)
-    mats["shingle_roof"] = _brick_mat("pkt_shingle_roof", (0.14, 0.15, 0.17), (0.10, 0.11, 0.13), (0.05, 0.05, 0.06), scale=4.8, rough=0.94, mortar_sz=0.016, spec=0.10)
+    mats["brick_red"] = _brick_mat("pkt_brick_red", (0.41, 0.14, 0.09), (0.32, 0.10, 0.07), (0.48, 0.44, 0.40), scale=5.8, rough=0.86, mortar_sz=0.011, spec=0.18)
+    mats["brick_tan"] = _brick_mat("pkt_brick_tan", (0.68, 0.56, 0.39), (0.58, 0.47, 0.32), (0.62, 0.57, 0.49), scale=5.8, rough=0.82, mortar_sz=0.011, spec=0.18)
+    mats["cmu_plinth"] = _img_mat("pkt_cmu_plinth", "pkt_cmu_plinth.png", rough=0.88, tile=(1.5, 1.5), bump_str=0.28, val_mul=0.85, spec=0.15)
+    mats["clapboard_grey"] = _img_mat("pkt_clapboard_grey", "pkt_clapboard_siding.png", rough=0.74, tile=(1.0, 1.35), bump_str=0.26, val_mul=0.72, spec=0.14)
+    mats["limestone_white"] = _pbr("pkt_limestone_white", (0.85, 0.84, 0.80), rough=0.74, bump_scale=18.0, bump_str=0.06, spec=0.18)
+    mats["white_trim"] = _pbr("pkt_white_trim", (0.90, 0.90, 0.88), rough=0.48, spec=0.22)
+    mats["shingle_roof"] = _brick_mat("pkt_shingle_roof", (0.09, 0.10, 0.11), (0.06, 0.07, 0.08), (0.03, 0.03, 0.04), scale=5.0, rough=0.95, mortar_sz=0.016, spec=0.04)
     mats["wrought_iron"] = _pbr("pkt_wrought_iron", (0.10, 0.11, 0.12), rough=0.38, metal=0.82)
     mats["galv_metal"] = _pbr("pkt_galv_metal", (0.62, 0.64, 0.66), rough=0.36, metal=0.88)
     mats["tan_gutter"] = _pbr("pkt_tan_gutter", (0.76, 0.72, 0.64), rough=0.45, metal=0.25)
@@ -178,10 +188,10 @@ def build_materials():
     mats["asphalt_lot"] = _pbr("pkt_asphalt_lot", (0.22, 0.23, 0.25), rough=0.88, bump_scale=32.0, bump_str=0.16)
     mats["mulch_red"] = _pbr("pkt_mulch_red", (0.34, 0.16, 0.11), rough=0.95, bump_scale=34.0, bump_str=0.26)
     mats["tree_bark"] = _pbr("pkt_tree_bark", (0.28, 0.22, 0.17), rough=0.92, bump_scale=18.0, bump_str=0.28)
-    mats["foliage_dark"] = _pbr("pkt_foliage_dark", (0.14, 0.28, 0.11), rough=0.72)
-    mats["foliage_mid"] = _pbr("pkt_foliage_mid", (0.20, 0.39, 0.14), rough=0.68)
-    mats["foliage_light"] = _pbr("pkt_foliage_light", (0.28, 0.48, 0.18), rough=0.66)
-    mats["foliage_blossom"] = _pbr("pkt_foliage_blossom", (0.90, 0.86, 0.84), rough=0.62)
+    mats["foliage_dark"] = _pbr("pkt_foliage_dark", (0.12, 0.25, 0.09), rough=0.86, spec=0.06)
+    mats["foliage_mid"] = _pbr("pkt_foliage_mid", (0.17, 0.34, 0.12), rough=0.84, spec=0.06)
+    mats["foliage_light"] = _pbr("pkt_foliage_light", (0.23, 0.42, 0.15), rough=0.84, spec=0.06)
+    mats["foliage_blossom"] = _pbr("pkt_foliage_blossom", (0.80, 0.56, 0.62), rough=0.82, spec=0.06)
 
     # Interior Finishes
     mats["plaster_warm"] = _pbr("pkt_plaster_warm", (0.89, 0.86, 0.80), rough=0.78)
@@ -189,7 +199,7 @@ def build_materials():
     mats["ceiling_white"] = _pbr("pkt_ceiling_white", (0.93, 0.93, 0.91), rough=0.84)
     mats["oak_floor"] = _img_mat("pkt_oak_floor", "pkt_oak_planks.png", rough=0.40, tile=(0.8, 0.8), bump_str=0.08)
     mats["ceramic_floor"] = _img_mat("pkt_ceramic_floor", "pkt_ceramic_floor.png", rough=0.38, tile=(1.5, 1.5), bump_str=0.10)
-    mats["kitchen_tile"] = _pbr("pkt_kitchen_tile", (0.48, 0.24, 0.18), rough=0.52)
+    mats["kitchen_tile"] = _brick_mat("pkt_kitchen_tile", (0.46, 0.21, 0.15), (0.42, 0.19, 0.14), (0.26, 0.22, 0.20), scale=6.0, rough=0.50, mortar_sz=0.022, spec=0.30)
     mats["subway_tile"] = _brick_mat("pkt_subway_tile", (0.94, 0.94, 0.93), (0.91, 0.92, 0.91), (0.68, 0.70, 0.72), scale=7.5, rough=0.24)
     mats["carpet_corr"] = _pbr("pkt_carpet_corr", (0.34, 0.16, 0.17), rough=0.92, bump_scale=40.0, bump_str=0.08)
     mats["carpet_dorm"] = _pbr("pkt_carpet_dorm", (0.46, 0.44, 0.40), rough=0.92, bump_scale=36.0, bump_str=0.08)
@@ -229,6 +239,7 @@ def build_materials():
     mats["sign_laundry"] = _img_mat("pkt_sign_laundry", "pkt_laundry_sign.png", rough=0.36)
     mats["screen_tv_mackey"] = _img_mat("pkt_screen_tv", "pkt_tv_mackey.png", rough=0.14, emit=1.6)
     mats["art_purdue"] = _img_mat("pkt_art_purdue", "pkt_art_purdue.png", rough=0.38)
+    mats["art_dining"] = _img_mat("pkt_art_dining", "pkt_art_dining.png", rough=0.38)
     mats["sign_door_plaque"] = _img_mat("pkt_sign_door_plaque", "pkt_door_plaque.png", rough=0.35)
     mats["art_sheet_music"] = _img_mat("pkt_art_sheet_music", "pkt_sheet_music.png", rough=0.65)
     return mats

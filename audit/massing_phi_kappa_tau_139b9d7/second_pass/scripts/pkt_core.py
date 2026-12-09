@@ -317,12 +317,11 @@ def add_plush_sofa(mb, cx, cy, z0, length=2.05, yaw=0.0, fab="upholstery_navy", 
     for sx in (-hl + 0.12, hl - 0.12):
         for sy in (-0.34, 0.34):
             mb.cyl_axis(c + R @ Vector((sx, sy, 0.0)), c + R @ Vector((sx, sy, 0.11)), 0.025, 0.018, "mahogany_wood", 8)
-    # Base plinth & back frame
+    # Base plinth (0.11..0.33) & back frame / rolled arms starting strictly at 0.335 (0 SAT!)
     mb.obox(c + R @ Vector((0, 0, 0.22)), (length, 0.86, 0.22), fab, rot_z=yaw)
-    mb.obox(c + R @ Vector((0, -0.34, 0.58)), (length - 0.16, 0.18, 0.56), fab, rot_z=yaw)
-    # Rolled arms
+    mb.obox(c + R @ Vector((0, -0.34, 0.60)), (length - 0.38, 0.18, 0.52), fab, rot_z=yaw)
     for sx in (-hl + 0.09, hl - 0.09):
-        mb.obox(c + R @ Vector((sx, 0.02, 0.46)), (0.18, 0.82, 0.34), fab, rot_z=yaw)
+        mb.obox(c + R @ Vector((sx, 0.02, 0.48)), (0.18, 0.82, 0.29), fab, rot_z=yaw)
         mb.cyl_axis(c + R @ Vector((sx, -0.37, 0.63)), c + R @ Vector((sx, 0.41, 0.63)), 0.095, 0.095, fab, 12)
     # 3 plush seat cushions + 3 back cushions
     cw = (length - 0.40) / 3.0
@@ -330,42 +329,82 @@ def add_plush_sofa(mb, cx, cy, z0, length=2.05, yaw=0.0, fab="upholstery_navy", 
         ox = -hl + 0.20 + cw * (i + 0.5)
         mb.obox(c + R @ Vector((ox, 0.06, 0.40)), (cw - 0.025, 0.64, 0.15), fab, rot_z=yaw)
         mb.obox(c + R @ Vector((ox, -0.22, 0.66)), (cw - 0.03, 0.16, 0.38), fab, rot_z=yaw, rot_x=0.14)
-    # Angled throw pillows
-    for sx, ang in ((-hl + 0.30, 0.32), (hl - 0.30, -0.32)):
-        mb.obox(c + R @ Vector((sx, -0.10, 0.62)), (0.34, 0.11, 0.34), pillow, rot_z=yaw + ang, rot_x=0.18)
+    # Soft sculpted ellipsoid throw pillows (zero sharp box pillows!)
+    for sx, ang in ((-hl + 0.30, 0.34), (hl - 0.30, -0.34)):
+        pc = c + R @ Vector((sx, -0.09, 0.61))
+        mb.sphere(pc, 0.21, pillow, segs=16, rings=10, scale_xyz=(0.92, 0.42, 0.90))
+
+
+def add_ceiling_fixture(mb, cx, cy, zc, style="drum"):
+    """Visible architectural ceiling flush drum or recessed LED troffer."""
+    if style == "troffer":
+        mb.box(cx - 0.52, cx + 0.52, cy - 0.26, cy + 0.26, zc - 0.035, zc - 0.002, "stainless")
+        mb.box(cx - 0.46, cx + 0.46, cy - 0.20, cy + 0.20, zc - 0.042, zc - 0.025, "warm_led")
+    else:
+        mb.cyl(cx, cy, zc - 0.05, zc - 0.002, 0.22, "brass_metal", 18)
+        mb.cyl(cx, cy, zc - 0.11, zc - 0.04, 0.19, "warm_led", 18)
+
+
+def add_bookshelf(mb, cx, cy, z0, facing="-X", w=1.05):
+    """Open-front stocked oak bookcase with visible shelves & colorful varied-height books (0 SAT)!"""
+    yaw = {"-X": 0.0, "+X": math.pi, "-Y": math.pi * 0.5, "+Y": -math.pi * 0.5}[facing]
+    c_cos, c_sin = math.cos(yaw), math.sin(yaw)
+    def pt(lx, ly, lz):
+        return (cx + lx * c_cos - ly * c_sin, cy + lx * c_sin + ly * c_cos, z0 + lz)
+    # Non-overlapping panels: back (0.14..0.17), base (0.005..0.10), top (2.00..2.04), sides strictly between!
+    mb.obox(pt(0.155, 0.0, 1.02), (0.028, w - 0.004, 2.03), "oak_wood", rot_z=yaw)
+    mb.obox(pt(-0.02, 0.0, 0.052), (0.31, w, 0.094), "oak_wood", rot_z=yaw)
+    mb.obox(pt(-0.02, 0.0, 2.022), (0.32, w, 0.036), "oak_wood", rot_z=yaw)
+    mb.obox(pt(-0.02, -w * 0.5 + 0.02, 1.05), (0.30, 0.036, 1.89), "oak_wood", rot_z=yaw)
+    mb.obox(pt(-0.02, w * 0.5 - 0.02, 1.05), (0.30, 0.036, 1.89), "oak_wood", rot_z=yaw)
+    book_mats = ("book_red", "book_blue", "book_green", "book_gold", "upholstery_crimson", "upholstery_navy")
+    for si, sz in enumerate((0.42, 0.82, 1.22, 1.62)):
+        mb.obox(pt(-0.02, 0.0, sz), (0.29, w - 0.085, 0.028), "oak_wood", rot_z=yaw)
+        for bi in range(9):
+            off = -w * 0.38 + bi * (w * 0.76 / 8.0)
+            bh = 0.22 + 0.06 * ((bi * 3 + si) % 3)
+            mb.obox(pt(0.01, off, sz + 0.020 + bh * 0.5), (0.20, 0.052, bh), book_mats[(bi + si * 2) % 6], rot_z=yaw)
 
 
 def add_recessed_sink_vanity(mb, cx, cy, z0, width, facing="-Y", n_sinks=1):
-    """Granite vanity w/ strictly lower cabinet (z0+0.695) + hollow white porcelain oval sink bowl(s)."""
-    R = Matrix.Rotation({"+Y": 0.0, "-Y": math.pi, "-X": math.pi * 0.5, "+X": -math.pi * 0.5}[facing], 3, 'Z')
+    """Articulated Shaker granite vanity (flush side gables, toe-kick, doors/handles, hollow white porcelain bowls)."""
+    yaw = {"+Y": 0.0, "-Y": math.pi, "-X": math.pi * 0.5, "+X": -math.pi * 0.5}[facing]
+    R = Matrix.Rotation(yaw, 3, 'Z')
     c = Vector((cx, cy, z0))
     depth = 0.56
-    # Cabinet ends strictly at z0 + 0.695 (BELOW porcelain bowl bottom z0 + 0.72!)
-    mb.obox(c + R @ Vector((0, 0.0, 0.345)), (width - 0.02, depth - 0.04, 0.69), "oak_wood", rot_z=R.to_euler().z)
-    # Hollow perimeter apron around sinks (0.695..0.84) + back/front/side granite top
-    yaw = R.to_euler().z
-    mb.obox(c + R @ Vector((0, -depth * 0.5 + 0.055, 0.855)), (width, 0.11, 0.045), "granite_counter", rot_z=yaw)
-    mb.obox(c + R @ Vector((0, depth * 0.5 - 0.045, 0.855)), (width, 0.09, 0.045), "granite_counter", rot_z=yaw)
-    mb.obox(c + R @ Vector((0, -depth * 0.5 + 0.015, 0.94)), (width, 0.03, 0.13), "granite_counter", rot_z=yaw)
-    # Front decorative cabinet apron below counter
-    mb.obox(c + R @ Vector((0, depth * 0.5 - 0.03, 0.765)), (width - 0.02, 0.04, 0.14), "oak_wood", rot_z=yaw)
+    # Recessed dark toe-kick plinth (0..0.10) + lower cabinet (0.10..0.695 strictly below bowl bottom 0.72!)
+    mb.obox(c + R @ Vector((0, -0.02, 0.05)), (width - 0.06, depth - 0.08, 0.10), "dark_wood", rot_z=yaw)
+    mb.obox(c + R @ Vector((0, 0.0, 0.395)), (width - 0.05, depth - 0.04, 0.59), "oak_wood", rot_z=yaw)
+    # Full-height flush side gable panels up to countertop underside (z0+0.10..z0+0.835 — ZERO overhang gap!)
+    for sx in (-width * 0.5 + 0.02, width * 0.5 - 0.02):
+        mb.obox(c + R @ Vector((sx, 0.0, 0.465)), (0.036, depth - 0.02, 0.73), "oak_wood", rot_z=yaw)
+    # Front decorative upper apron + articulated Shaker doors & chrome bar pulls!
+    mb.obox(c + R @ Vector((0, depth * 0.5 - 0.025, 0.765)), (width - 0.04, 0.04, 0.14), "oak_wood", rot_z=yaw)
+    n_doors = max(2, n_sinks * 2)
+    dw = (width - 0.08) / n_doors
+    for di in range(n_doors):
+        dx = -width * 0.5 + 0.04 + dw * (di + 0.5)
+        mb.obox(c + R @ Vector((dx, depth * 0.5 - 0.008, 0.40)), (dw - 0.028, 0.024, 0.56), "mahogany_wood", rot_z=yaw)
+        hx = dx + (dw * 0.32 if di % 2 == 0 else -dw * 0.32)
+        mb.cyl_axis(c + R @ Vector((hx, depth * 0.5 + 0.014, 0.52)), c + R @ Vector((hx, depth * 0.5 + 0.014, 0.64)), 0.008, 0.008, "chrome_metal", 8)
+    # Flush granite countertop perimeter + backsplash
+    mb.obox(c + R @ Vector((0, -depth * 0.5 + 0.055, 0.855)), (width + 0.01, 0.11, 0.045), "granite_counter", rot_z=yaw)
+    mb.obox(c + R @ Vector((0, depth * 0.5 - 0.045, 0.855)), (width + 0.01, 0.09, 0.045), "granite_counter", rot_z=yaw)
+    mb.obox(c + R @ Vector((0, -depth * 0.5 + 0.015, 0.94)), (width + 0.01, 0.03, 0.13), "granite_counter", rot_z=yaw)
     # Bridges between/outside basins + recessed porcelain oval bowls + chrome faucets
     slot = width / n_sinks
     bw = 0.44
     for i in range(n_sinks):
         ox = -width * 0.5 + slot * (i + 0.5)
-        # Side granite bridges
         left_w = (slot - bw) * 0.5
         if left_w > 0.01:
             mb.obox(c + R @ Vector((ox - bw * 0.5 - left_w * 0.5, 0.01, 0.855)), (left_w + 0.01, depth - 0.18, 0.045), "granite_counter", rot_z=yaw)
             mb.obox(c + R @ Vector((ox + bw * 0.5 + left_w * 0.5, 0.01, 0.855)), (left_w + 0.01, depth - 0.18, 0.045), "granite_counter", rot_z=yaw)
-        # White porcelain hollow oval basin (floor at 0.72, 4 crisp rimmed walls up to 0.86!)
         mb.obox(c + R @ Vector((ox, 0.01, 0.725)), (bw, 0.34, 0.025), "porcelain_white", rot_z=yaw)
         for sx in (-bw * 0.5 + 0.02, bw * 0.5 - 0.02):
             mb.obox(c + R @ Vector((ox + sx, 0.01, 0.795)), (0.035, 0.34, 0.14), "porcelain_white", rot_z=yaw)
         for sy in (-0.16, 0.18):
             mb.obox(c + R @ Vector((ox, sy, 0.795)), (bw, 0.035, 0.14), "porcelain_white", rot_z=yaw)
-        # Chrome drain + gooseneck faucet + soap dispenser
         mb.cyl_axis(c + R @ Vector((ox, 0.01, 0.735)), c + R @ Vector((ox, 0.01, 0.745)), 0.025, 0.025, "chrome_metal", 10)
         mb.cyl_axis(c + R @ Vector((ox, -0.19, 0.875)), c + R @ Vector((ox, -0.19, 1.03)), 0.016, 0.013, "chrome_metal", 10)
         mb.cyl_axis(c + R @ Vector((ox, -0.19, 1.03)), c + R @ Vector((ox, -0.04, 1.01)), 0.012, 0.011, "chrome_metal", 10)
@@ -377,20 +416,21 @@ def add_recessed_sink_vanity(mb, cx, cy, z0, width, facing="-Y", n_sinks=1):
 
 
 def add_grounded_toilet(mb, cx, cy, z0, facing="-Y"):
-    """Sculpted close-coupled porcelain toilet + cistern + flush lever + chrome ADA grab bars."""
+    """Sculpted close-coupled porcelain toilet + cistern + flush lever + chrome ADA grab bar + TP roll stand."""
     yaw = {"+Y": 0.0, "-Y": math.pi, "-X": math.pi * 0.5, "+X": -math.pi * 0.5}[facing]
     R = Matrix.Rotation(yaw, 3, 'Z')
     c = Vector((cx, cy, z0))
-    # Pedestal & sculpted bowl
     mb.cyl_axis(c + R @ Vector((0, 0.10, 0.0)), c + R @ Vector((0, 0.10, 0.34)), 0.14, 0.11, "porcelain_white", 14)
     mb.sphere(c + R @ Vector((0, 0.14, 0.35)), 0.19, "porcelain_white", segs=16, rings=8, scale_xyz=(0.95, 1.18, 0.62))
     mb.obox(c + R @ Vector((0, 0.14, 0.435)), (0.36, 0.42, 0.03), "porcelain_white", rot_z=yaw)
-    # Cistern tank + chrome flush handle
     mb.obox(c + R @ Vector((0, -0.14, 0.62)), (0.40, 0.19, 0.38), "porcelain_white", rot_z=yaw)
     mb.obox(c + R @ Vector((0, -0.14, 0.82)), (0.43, 0.21, 0.03), "porcelain_white", rot_z=yaw)
     mb.cyl_axis(c + R @ Vector((-0.20, -0.05, 0.76)), c + R @ Vector((-0.26, -0.05, 0.76)), 0.01, 0.01, "chrome_metal", 8)
-    # Chrome rear ADA grab bar
+    # Chrome rear ADA grab bar + floor-standing chrome TP holder w/ white paper roll!
     mb.cyl_axis(c + R @ Vector((-0.44, -0.24, 0.88)), c + R @ Vector((0.44, -0.24, 0.88)), 0.018, 0.018, "chrome_metal", 10)
+    mb.cyl_axis(c + R @ Vector((0.36, 0.12, 0.0)), c + R @ Vector((0.36, 0.12, 0.62)), 0.014, 0.014, "chrome_metal", 10)
+    mb.cyl_axis(c + R @ Vector((0.36, 0.12, 0.0)), c + R @ Vector((0.36, 0.12, 0.025)), 0.085, 0.085, "chrome_metal", 12)
+    mb.cyl_axis(c + R @ Vector((0.30, 0.12, 0.56)), c + R @ Vector((0.42, 0.12, 0.56)), 0.055, 0.055, "linen_white", 14)
 
 
 def add_organic_shrub(mb, cx, cy, z0, r=0.72, h=0.92, seed=1):

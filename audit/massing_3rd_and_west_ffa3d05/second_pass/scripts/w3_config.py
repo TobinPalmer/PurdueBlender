@@ -188,23 +188,29 @@ class BMBuilder:
         n_out = Vector((t.y, -t.x, 0.0))
         self.box_aligned(Vector((cx, cy, 0.0)), t, n_out, -lx * 0.5, lx * 0.5, -ly * 0.5, ly * 0.5, z0, z1, mat, mat_top=mat_top)
 
-    def leaf_tuft(self, cx, cy, cz, rx, ry, rz, yaw_deg, mat: str):
-        """Organic 8-face faceted diamond/octahedron foliage cluster (zero blocky Minecraft cubes!)."""
+    def sphere_cluster(self, cx, cy, cz, rx, ry, rz, mat: str, subdivs=2, smooth=True, yaw_deg=0.0):
+        """Smooth-shaded organic ellipsoid/sphere (used for lush tree canopies, rounded shrubs, river cobbles & glass globes)."""
+        res = bmesh.ops.create_icosphere(self.bm, subdivisions=subdivs, radius=1.0)
+        verts = res["verts"]
         r = math.radians(yaw_deg)
         c, s = math.cos(r), math.sin(r)
-        ring = [(rx, 0.0), (0.0, ry), (-rx, 0.0), (0.0, -ry)]
-        v_ring = [self.bm.verts.new(Vector((cx + dx * c - dy * s, cy + dx * s + dy * c, cz))) for dx, dy in ring]
-        v_top = self.bm.verts.new(Vector((cx, cy, cz + rz)))
-        v_bot = self.bm.verts.new(Vector((cx, cy, cz - rz * 0.72)))
+        for v in verts:
+            x, y, z = v.co.x * rx, v.co.y * ry, v.co.z * rz
+            v.co.x = cx + x * c - y * s
+            v.co.y = cy + x * s + y * c
+            v.co.z = cz + z
         mid = self._mid(mat)
-        for i in range(4):
-            j = (i + 1) % 4
-            for tri in ((v_ring[i], v_ring[j], v_top), (v_ring[j], v_ring[i], v_bot)):
-                try:
-                    f = self.bm.faces.new(tri)
+        seen = set()
+        for v in verts:
+            for f in v.link_faces:
+                if f not in seen:
+                    seen.add(f)
                     f.material_index = mid
-                except ValueError:
-                    pass
+                    f.smooth = smooth
+
+    def leaf_tuft(self, cx, cy, cz, rx, ry, rz, yaw_deg, mat: str):
+        """Smooth rounded organic foliage cluster (replaces faceted octahedra)."""
+        self.sphere_cluster(cx, cy, cz, rx, ry, rz, mat, subdivs=2, smooth=True, yaw_deg=yaw_deg)
 
     def poly_prism(self, ring_xy, z0: float, z1: float, mat: str, mat_top=None, mat_bot=None):
         """Extrude CCW 2D polygon into a watertight prism (triangulates concave caps cleanly!)."""
