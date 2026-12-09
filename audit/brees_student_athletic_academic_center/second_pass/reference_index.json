@@ -1,0 +1,288 @@
+{
+  "schema_version": "2.0",
+  "building_id": "brees_student_athletic_academic_center",
+  "official_name": "Drew and Brittany Brees Student-Athlete Academic Center (with attached Holloway Gymnasium)",
+  "abbreviation": "BRES",
+  "facility_code": "4000-WATH-1096",
+  "building_number": "1096",
+  "address": "1000 N. John R. Wooden Drive, West Lafayette, IN 47907-2118",
+  "queue_rank": 154,
+  "research_mode": "exterior_plus_interior_dossier",
+  "updated_utc": "2026-12-09T09:10:00Z",
+  "coordinate_frame": "local_meters_centered_at_placement_origin (placement_origin_xy_m = [-243.35271339058767, 745.9921385884661] relative to 40.4274N, -86.9137E; +X East, +Y North, +Z Up; building-aligned axes +U at +2.735 deg CCW from +X, +V at +92.735 deg CCW from +X)",
+  "vertical_datum_z0_navd88_m": 193.673,
+  "vertical_datum_basis": "Median Class-2 ground elevation across South, Southwest, and East pedestrian concourses (193.673 m NAVD88 = 635.41 ft US survey; Purdue GIS Elevation attribute = 636.8 ft = 194.097 m)",
+  "quarantined_or_excluded_sources": [
+    {
+      "file_or_url": "audit/mackey_arena/second_pass/sources/sv_01..sv_09_*.jpg",
+      "reason": "EXCLUDED PER BRIEF SECTION 6: Street View snapshots captured from undocumented/unofficial endpoints are prohibited for second-pass research."
+    },
+    {
+      "file_or_url": "audit/mackey_arena/second_pass/sources/exponent_drone_2025_01.jpg & exponent_drone_2025_05.jpg",
+      "reason": "NEIGHBOR MISIDENTIFICATION GUARD: Drone looks NW/N across Mackey Arena's East/South concourses; the gabled brick hall adjacent to Mackey in those frames is Ward L. Lambert Fieldhouse (LAMB, FID 261), not Holloway Gymnasium / BRES."
+    },
+    {
+      "file_or_url": "https://purduesports360.com/",
+      "reason": "INACTIVE EXTERNAL HOST (checked 2026-12-09): Linked as '360 Tour' on purduesports.com/facilities/holloway-gymnasium, but Skyway Interactive now returns 'Virtual Tour Unavailable / inactive-tour'."
+    }
+  ],
+  "summary_counts": {
+    "committed_image_snapshots": 11,
+    "exterior_photos_and_obliques": 3,
+    "interior_photos": 4,
+    "architectural_plans": 1,
+    "aerial_orthophotos_and_lidar": 3,
+    "text_and_gis_datasets_in_cache_or_repo": 9
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "filename": "S01_purdue_west_facade_sign_banner_ivy.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S01_purdue_west_facade_sign_banner_ivy.jpg",
+      "category": "exterior_photo_official",
+      "provider": "Purdue University Events / Purdue Athletics",
+      "author": "Purdue University Marketing & Athletics Communications",
+      "license": "Purdue University official public venue photograph",
+      "url": "https://localist-images.azureedge.net/photos/40100423165002/card%402x/165f2d98622def2b85a5a24a280b7b72bbf40b7a.jpg",
+      "page_url": "https://events.purdue.edu/drew_and_brittany_brees_student-athlete_academic_center",
+      "capture_date": "ca. 2012-2019 (post-2011 Brees naming signage installation, summer leaf-on)",
+      "retrieved_date": "2026-12-09",
+      "width": 956,
+      "height": 620,
+      "bytes": 307997,
+      "sha256": "78afae9aa554c7f7a6152b380bdbd3638dbe6f931cd7a9f319e0bd087c1f2eed",
+      "shows": [
+        "West facade (V22->V23, 2-story Brees wing) looking ENE from John R. Wooden Drive sidewalk",
+        "16-rib dark architectural bronze upper fascia band + flat metal coping cap",
+        "3D brushed gold pin-mounted signage: 'DREW and BRITTANY BREES / Student-Athlete Academic Center'",
+        "Boston ivy massing & framed 'CHAMPIONS / P / SCHOLARS / CITIZENS' athlete collage banner on north half of V22->V23",
+        "Single F2 slit window with notched lintel hood + paired F2 and F1 slit windows on south half of V22->V23",
+        "Southward-sloping grass hillside berm burying F1 on north and exposing F1 windows on south"
+      ],
+      "approx_viewpoint_local_xyz_m": [-44.5, -3.5, 4.2],
+      "approx_heading_deg_from_north": 68.0
+    },
+    {
+      "id": "S02",
+      "filename": "S02_west_facade_brick_and_fascia_calibration.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S02_west_facade_brick_and_fascia_calibration.jpg",
+      "category": "derived_calibration_sheet",
+      "provider": "Derived photogrammetric brick-course and fascia calibration from S01 + S05 LiDAR",
+      "author": "PurdueBlender Second-Pass Research",
+      "license": "Project audit derivative of S01",
+      "url": "https://events.purdue.edu/drew_and_brittany_brees_student-athlete_academic_center",
+      "capture_date": "2026-12-09 (derived from S01)",
+      "retrieved_date": "2026-12-09",
+      "width": 1600,
+      "height": 960,
+      "bytes": 433682,
+      "sha256": "e4e1584fe474a712d1978ac0120b01031f56d1c5b818cf2909c1492cd10f8694",
+      "shows": [
+        "3-course = 8 in (67.7 mm/course) brick-course vertical calibration of F2 window (2.25 m), spandrel (2.23 m), F1 window (1.55 m), and 16-rib fascia (2.41 m incl. coping)",
+        "3-brick opening width (0.61 m = 24 in), 3.5-brick pair pier (0.71 m = 28 in), and notched lintel hood detail"
+      ],
+      "approx_viewpoint_local_xyz_m": [-44.5, -3.5, 4.2],
+      "approx_heading_deg_from_north": 68.0
+    },
+    {
+      "id": "S03",
+      "filename": "S03_indianamap_2023_ortho_tight_annotated.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S03_indianamap_2023_ortho_tight_annotated.jpg",
+      "category": "aerial_orthophoto",
+      "provider": "Indiana Geographic Information Office (IGIO) — Indiana Current Imagery (2023 3-inch leaf-off)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (IndianaMap / IGIO open geospatial data)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage?bbox=-86.91730,40.43355,-86.91580,40.43465&bboxSR=4326&size=1800,1600&imageSR=3857&format=jpg&f=image",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "retrieved_date": "2026-12-09",
+      "width": 1800,
+      "height": 860,
+      "bytes": 260154,
+      "sha256": "3929a601c2ae2a93a2eed6c210916d3314f1ce2dbf2473dbf3a785d6fe40391e",
+      "shows": [
+        "All roof membranes, parapets, copings, drains, and stepped roof divisions across FID 255 (V00..V25)",
+        "Holloway Gymnasium high-bay roof with 2 barrel-top exhaust penthouses",
+        "Brees 2-story West roof with L-shaped white HVAC ductwork near SW equipment zone",
+        "1-story North vestibule + dark barrel entrance canopy, NW 2F entry walk off Wooden Dr, 1-story South/SE concourse apron, and Weist Plaza"
+      ],
+      "approx_viewpoint_local_xyz_m": [0.0, 0.0, 600.0],
+      "approx_heading_deg_from_north": 0.0
+    },
+    {
+      "id": "S04",
+      "filename": "S04_esri_z20_and_context_ortho.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S04_esri_z20_and_context_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "provider": "Indiana GIO (2023) & Esri World Imagery Zoom 20 (Maxar/Earthstar Geographics)",
+      "author": "IGIO / Esri World Imagery",
+      "license": "IGIO public domain + project Esri tile reference (tools/tiles.py)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "capture_date": "2021-2023",
+      "retrieved_date": "2026-12-09",
+      "width": 1800,
+      "height": 840,
+      "bytes": 306941,
+      "sha256": "a562dd5e60c99383be1804fccc0547b6dfe151250eb8f688a476acb5a231259b",
+      "shows": [
+        "Precinct boundaries with Ross-Ade Stadium (west across Wooden Dr), Mollenkopf Athletic Center (north), Mackey Arena & Sally and Bob Weist Plaza (southeast/east)"
+      ],
+      "approx_viewpoint_local_xyz_m": [0.0, 0.0, 800.0],
+      "approx_heading_deg_from_north": 0.0
+    },
+    {
+      "id": "S05",
+      "filename": "S05_lidar_2018_heightmap_and_sections.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S05_lidar_2018_heightmap_and_sections.jpg",
+      "category": "lidar_elevation_analysis",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR 2017-2018 (Tile in2018_29951885_12, EPSG:2966/NAVD88 Geoid12B ftUS)",
+      "author": "USGS / State of Indiana (segmented in laspy)",
+      "license": "Public domain (US Government / State of Indiana)",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/",
+      "capture_date": "2018 (Tippecanoe County leaf-off QL2 LiDAR)",
+      "retrieved_date": "2026-12-09",
+      "width": 1800,
+      "height": 960,
+      "bytes": 599221,
+      "sha256": "2b47fe7080ebd31f3b7ab995becca5f4c94388feee769c373f2c8171569fea66",
+      "shows": [
+        "118,446-point segmented LiDAR heightmap and orthogonal E-W / N-S cross-sections relative to Z0 = 193.673 m NAVD88",
+        "Exact 3-tier roof planes (+4.65 m 1-story aprons, +9.05/+9.49 m 2-story Brees wing, +14.16/+14.67 m Holloway high bay + +16.80 m barrel penthouses) and +5.30 m Wooden Dr grade rise"
+      ],
+      "approx_viewpoint_local_xyz_m": [0.0, 0.0, 500.0],
+      "approx_heading_deg_from_north": 0.0
+    },
+    {
+      "id": "S06",
+      "filename": "S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "category": "exterior_oblique_composite",
+      "provider": "Wikimedia Commons (CC BY-SA 4.0 Ross-Ade 2021 drone & Mackey 2016 ground photo), Trevor Mahlmann / Purdue aerials, and HNTB Architecture portfolio",
+      "author": "Wikimedia Commons contributors / Trevor Mahlmann / HNTB",
+      "license": "CC BY-SA 4.0 (Panels A & C) + architect/editorial portfolio reference crops (Panels B & D)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mackey_Arena_Purdue_University_2016_02.jpg",
+      "capture_date": "2011-2021",
+      "retrieved_date": "2026-12-09",
+      "width": 1600,
+      "height": 1080,
+      "bytes": 424180,
+      "sha256": "1f52504ccadc89dcc419df10955ef64409bba171e41e70e0848b031e9837537c",
+      "shows": [
+        "Panel A (NW elevated): Brees West & North 2-story facades, NW 2F vestibule V23..V26, Holloway North & West high-bay brick + dark fascia, and 2 arched dark rooftop penthouses",
+        "Panel B (SW aerial): John Wooden Statue plaza, 1-story SW brick/dark-fascia entry wing V20->V21 with recessed dark doorway, and 2-story Brees south setback wall",
+        "Panel C (SSE ground): BRES 1-story South brick wall + dark ribbed parapet fascia + pale base plinth behind John Wooden Statue",
+        "Panel D (SE/East context): Sally & Bob Weist Plaza and Mackey North Entrance immediately adjacent to Holloway SE Fan Entrance"
+      ],
+      "approx_viewpoint_local_xyz_m": [-110.0, 95.0, 52.0],
+      "approx_heading_deg_from_north": 135.0
+    },
+    {
+      "id": "S07",
+      "filename": "S07_bot_2018_first_floor_plan_calibrated.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S07_bot_2018_first_floor_plan_calibrated.jpg",
+      "category": "architectural_floor_plan",
+      "provider": "Purdue University Board of Trustees — Physical Facilities Committee (Feb 9, 2018; Exhibit A dated Jan 17, 2018, Populous)",
+      "author": "Purdue Administrative Operations / Populous",
+      "license": "Public record (Purdue Board of Trustees meeting packet)",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2018/02.%20feb/pfc/Brees%20Student-Athlete%20Academic%20Center%20First%20Floor%20Renovation.pdf",
+      "capture_date": "2018-01-17",
+      "retrieved_date": "2026-10-27",
+      "width": 1760,
+      "height": 1380,
+      "bytes": 277875,
+      "sha256": "57d73a14314ea4158ddf93c3a8fe70278b1a1b464d45df16c9ced378e93ca8de",
+      "shows": [
+        "Complete 1F room layout, square footages, door swings, stairwells, structural columns, operable partition wall, Holloway North exit doors, and wrestling circles",
+        "Exact georegistration to FID 255 vertices V00..V25 at 24.20 px/m (+/-0.15 m alignment)"
+      ],
+      "approx_viewpoint_local_xyz_m": [-17.0, 7.0, 50.0],
+      "approx_heading_deg_from_north": 0.0
+    },
+    {
+      "id": "S08",
+      "filename": "S08_int_garmong_vanguard_and_open_study_1f.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S08_int_garmong_vanguard_and_open_study_1f.jpg",
+      "category": "interior_photo_contractor",
+      "provider": "Garmong Construction Services (CMc portfolio: Purdue University Brees Academic Center)",
+      "author": "C.H. Garmong & Son, Inc.",
+      "license": "Contractor portfolio public project documentation",
+      "url": "https://garmong.net/project/purdue-university-brees-academic-center/",
+      "capture_date": "ca. Spring 2019 (post-completion)",
+      "retrieved_date": "2026-12-09",
+      "width": 1600,
+      "height": 1180,
+      "bytes": 423603,
+      "sha256": "fd40e2308aabfa279dd5c1d4347993b4a41f97d930eba586630f2f71b859b911",
+      "shows": [
+        "1F Vanguard Study Hall (2,442 SF) looking north toward Office (149 SF), Learning Specialist (170 SF), and Entry/Mentor Lockers vestibule door",
+        "1F Open Study Area (1,055 SF) Old Gold collaboration wall, booths, curved taupe sectional, charcoal/gold plank carpet, black soffit cloud + 2x2 ACT, linear LEDs"
+      ],
+      "approx_viewpoint_local_xyz_m": [-8.0, 6.0, 1.6],
+      "approx_heading_deg_from_north": 0.0
+    },
+    {
+      "id": "S09",
+      "filename": "S09_int_garmong_group_study_corridor_1f.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S09_int_garmong_group_study_corridor_1f.jpg",
+      "category": "interior_photo_contractor",
+      "provider": "Garmong Construction Services (CMc portfolio)",
+      "author": "C.H. Garmong & Son, Inc.",
+      "license": "Contractor portfolio public project documentation",
+      "url": "https://garmong.net/wp-content/uploads/2024/04/Purdue-University-Brees-Academic-Center-banner-image-4.jpg",
+      "capture_date": "ca. Spring 2019",
+      "retrieved_date": "2026-12-09",
+      "width": 1560,
+      "height": 560,
+      "bytes": 218069,
+      "sha256": "e84898b80d38c7c53fbc51f352c6526a6989ebf724f12fb83bcda5f5c8abd540",
+      "shows": [
+        "1F Group Study Corridor & 8 glass-fronted Group Study Rooms (matte-black aluminum storefront frames, white dual-monitor desks, 2x2 ACT + LED troffers)"
+      ],
+      "approx_viewpoint_local_xyz_m": [-22.0, 4.0, 1.6],
+      "approx_heading_deg_from_north": 90.0
+    },
+    {
+      "id": "S10",
+      "filename": "S10_int_dividable_classroom_1f_and_brees_lounge_2f.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S10_int_dividable_classroom_1f_and_brees_lounge_2f.jpg",
+      "category": "interior_photo_official",
+      "provider": "Purdue Athletics (purduesports.com Academic Services & Holloway pages)",
+      "author": "Purdue Athletics Communications",
+      "license": "Purdue University official athletics photography",
+      "url": "https://purduesports.com/academic-services",
+      "capture_date": "2019-2025",
+      "retrieved_date": "2026-12-09",
+      "width": 1650,
+      "height": 620,
+      "bytes": 211593,
+      "sha256": "84049353ef3c3022e1743cf1ed7bb556e208eeda361a7cbf1638ec6016c19bf3",
+      "shows": [
+        "Panel A: 1F Dividable Classroom (470 + 740 = 1,210 SF) with stacked grey accordion operable partition, dual wall displays, projector, mobile hexagonal tables",
+        "Panel B: 2F Brees Academic Performance Center student lounge with Drew Brees #15 full-wall mural, maple bar tables, leather sofa, 2x4 ACT ceiling"
+      ],
+      "approx_viewpoint_local_xyz_m": [-19.0, -3.5, 1.6],
+      "approx_heading_deg_from_north": 85.0
+    },
+    {
+      "id": "S11",
+      "filename": "S11_int_holloway_gymnasium_belin_court.jpg",
+      "local_path": "audit/brees_student_athletic_academic_center/second_pass/sources/S11_int_holloway_gymnasium_belin_court.jpg",
+      "category": "interior_photo_official",
+      "provider": "Purdue Athletics (purduesports.com/holloway-gymnasium-2)",
+      "author": "Purdue Athletics Communications",
+      "license": "Purdue University official athletics photography",
+      "url": "https://storage.googleapis.com/purduesports-com-prod/2025/05/16/mM1cTNOEjcT71V0tQgfLlJcD4YguJjmhy14lU1kR.jpg",
+      "page_url": "https://purduesports.com/holloway-gymnasium-2",
+      "capture_date": "ca. 2023-2025 match day",
+      "retrieved_date": "2026-12-09",
+      "width": 675,
+      "height": 449,
+      "bytes": 162415,
+      "sha256": "e02564b1ac1aa725855c36e73ed1c02eca5b8cb4351911b5a1e3dec3b83d169b",
+      "shows": [
+        "Holloway Gymnasium interior (Belin Court): maple volleyball floor with Motion-P & black border, 2,288-capacity black bleachers/chairbacks, unpainted brick/CMU walls, NCAA & Big Ten banners, exposed tan open-web steel roof trusses, spiral ducts, center-hung LED scoreboard"
+      ],
+      "approx_viewpoint_local_xyz_m": [-1.0, -17.0, 7.5],
+      "approx_heading_deg_from_north": 35.0
+    }
+  ]
+}

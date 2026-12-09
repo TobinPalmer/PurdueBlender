@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0",
+  "building_id": "brees_student_athletic_academic_center",
+  "official_name": "Drew and Brittany Brees Student-Athlete Academic Center (with attached Holloway Gymnasium)",
+  "coordinate_convention": "local_meters_centered_at_placement_origin (origin_world_xy = [-243.35271339058767, 745.9921385884661]; +X East, +Y North, +Z Up above Z0 = 193.673 m NAVD88)",
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_id": "S01",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S01_purdue_west_facade_sign_banner_ivy.jpg",
+      "approx_camera_local_xyz_m": [-44.5, -3.5, 4.2],
+      "approx_camera_world_xyz_m": [-287.85, 742.49, 4.2],
+      "view_azimuth_deg": 68.0,
+      "camera_type": "Eye-level DSLR architectural/campus photograph from John R. Wooden Drive sidewalk (956x620)",
+      "capture_period": "2012-2019 (summer leaf-on, post-2011 Brees naming signage)",
+      "lighting": "Bright high overcast / filtered afternoon daylight on West facade",
+      "faces_visible": [
+        "West 2-story Brees facade (V22->V23, U=-31.93m, V=-17.34..+23.85m): full central and south-central bays, 16-rib bronze fascia, 3D gold lettering, Boston ivy, Champions/Scholars/Citizens banner, single F2 slit window, paired F2/F1 slit windows, and sloping grass berm"
+      ],
+      "occlusions_and_limits": "Boston ivy obscures brickwork on north half of V22->V23 (V=+2..+18m); frame crops south of V=-16m (before 1-story SW step V21->V22) and north of V=+21m (before NW 2F vestibule V23..V26)."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_id": "S06 (Panel A)",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "approx_camera_local_xyz_m": [-115.0, 105.0, 55.0],
+      "approx_camera_world_xyz_m": [-358.35, 850.99, 55.0],
+      "view_azimuth_deg": 135.0,
+      "camera_type": "Elevated drone oblique from North-Northwest over Ross-Ade Stadium bowl (CC BY-SA 4.0, 1920x1080 native)",
+      "capture_period": "Summer 2021",
+      "lighting": "Midday sunlight from south-southwest",
+      "faces_visible": [
+        "West 2-story Brees facade (V22->V23) + NW 2F projecting entry vestibule (V23..V26->V01)",
+        "West 1-story SW wing (V20->V21) behind John Wooden Statue",
+        "North 2-story Brees wall (V01->V02) & Holloway North high-bay brick/fascia wall (V05->V06)",
+        "Holloway West upper clerestory brick/fascia wall (U=-2.46m, Z=+9.05..+14.67m)",
+        "All 3 roof levels + 2 arched dark exhaust penthouses on Holloway roof"
+      ],
+      "occlusions_and_limits": "Distant aerial crop (340x225 px native region); deciduous trees along North lawn partially screen lower half of V01..V06 including North 1-story vestibule V02..V05."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_id": "S06 (Panel B)",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "approx_camera_local_xyz_m": [-140.0, -165.0, 95.0],
+      "approx_camera_world_xyz_m": [-383.35, 580.99, 95.0],
+      "view_azimuth_deg": 32.0,
+      "camera_type": "High oblique aerial from South-Southwest of Ross-Ade Stadium looking NNE along John R. Wooden Drive",
+      "capture_period": "2022-2023 (Ross-Ade SEZ construction epoch)",
+      "lighting": "Crisp late-afternoon WSW sunlight raking West and South facades",
+      "faces_visible": [
+        "West 1-story SW wing (V20->V21): red brick, dark bronze parapet fascia, recessed dark-glazed recruit/guest entry bay behind John Wooden Statue",
+        "West 2-story Brees facade (V22->V23) & South 2-story setback wall (V=-21.0m)",
+        "South 1-story concourse wall western segment (V16..V20)"
+      ],
+      "occlusions_and_limits": "Right edge of source frame clips east of U=-18m; resolution is medium-far aerial."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_id": "S06 (Panel C)",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "approx_camera_local_xyz_m": [-8.0, -95.0, 1.7],
+      "approx_camera_world_xyz_m": [-251.35, 650.99, 1.7],
+      "view_azimuth_deg": 342.0,
+      "camera_type": "Eye-level ground photograph from John R. Wooden Drive / Mackey Arena West crosswalk looking NNW (CC BY-SA 4.0)",
+      "capture_period": "May 2016",
+      "lighting": "Clear morning sunlight from ESE",
+      "faces_visible": [
+        "South 1-story apron western bay (V18..V20) directly behind John Wooden Statue: running-bond red brick, pale concrete/limestone base plinth, and dark horizontal-ribbed parapet fascia"
+      ],
+      "occlusions_and_limits": "Mackey Arena's triangular NW ticket pavilion (foreground center-right) occludes central and eastern segments of BRES South facade (V08..V18)."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_id": "S06 (Panel D)",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S06_aerial_obliques_nw_sw_sse_composite.jpg",
+      "approx_camera_local_xyz_m": [82.0, 28.0, 2.2],
+      "approx_camera_world_xyz_m": [-161.35, 773.99, 2.2],
+      "view_azimuth_deg": 232.0,
+      "camera_type": "Architectural dusk photograph across Sally & Bob Weist Plaza toward Mackey North Entrance & SE concourse throat (HNTB)",
+      "capture_period": "ca. 2011-2012",
+      "lighting": "Blue-hour dusk with warm interior illumination",
+      "faces_visible": [
+        "Immediate SE plaza paving, lighting standards, and Mackey North Entrance / SDAC drum framing the 10m East pedestrian concourse leading to Holloway SE Fan Entrance"
+      ],
+      "occlusions_and_limits": "Frame crops at right edge just east of Holloway's SE corner V07; Holloway East elevation (V06->V07) itself is not directly captured at eye level."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_id": "S03 & S04",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S03_indianamap_2023_ortho_tight_annotated.jpg",
+      "approx_camera_local_xyz_m": [0.0, 0.0, 600.0],
+      "approx_camera_world_xyz_m": [-243.35, 745.99, 600.0],
+      "view_azimuth_deg": 0.0,
+      "camera_type": "3-inch leaf-off vertical aerial orthophoto (IGIO 2023) + Esri Z20 nadir mosaic",
+      "capture_period": "Spring 2023 (IGIO) & 2021-2023 (Esri)",
+      "lighting": "Direct midday early-spring sun from SSE casting crisp roof-step shadows northward",
+      "faces_visible": [
+        "Complete roof assembly (all 3 tiers, parapets, copings, 2 Holloway barrel penthouses, SW white L-ductwork, North barrel entry canopy, perimeter walks, Weist Plaza, and Mackey NW concourse interface)"
+      ],
+      "occlusions_and_limits": "Near-nadir view does not resolve vertical window/door Mullions on East (V06->V07) or central South (V08..V17) walls."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_id": "S08, S09, S10, S11",
+      "file": "audit/brees_student_athletic_academic_center/second_pass/sources/S08_int_garmong_vanguard_and_open_study_1f.jpg",
+      "approx_camera_local_xyz_m": [-8.0, 6.0, 1.6],
+      "approx_camera_world_xyz_m": [-251.35, 751.99, 1.6],
+      "view_azimuth_deg": 0.0,
+      "camera_type": "Eight interior architectural & athletics photographs (Garmong CMc 2019 + PurdueSports 2019-2025)",
+      "capture_period": "2019-2025",
+      "lighting": "Interior architectural LED lighting",
+      "faces_visible": [
+        "1F Vanguard Study Hall, 1F Open Study Area, 1F Group Study Corridor & Rooms, 1F Dividable Classroom, 1F North Vestibule interior glazed doors, 2F Brees Lounge, and Holloway Gymnasium (Belin Court, bleachers, walls, roof trusses)"
+      ],
+      "occlusions_and_limits": "Covers all signature renovated 1F academic spaces, 2F lounge, and Holloway court; does not show Newell Training Room interior or individual 2F advisor offices."
+    }
+  ]
+}
