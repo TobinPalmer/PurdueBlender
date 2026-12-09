@@ -2336,12 +2336,12 @@ def add_kitchen_block(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: float,
     _rbox(mb, loc, yaw, 0.425, -hl + 0.72, 1.15, 0.020, 0.020, 0.54, M["Int_Chrome"])
     _rbox(mb, loc, yaw, 0.402, -hl + 0.72, 1.38, 0.030, 0.016, 0.016, M["Int_Chrome"])
     _rbox(mb, loc, yaw, 0.402, -hl + 0.72, 0.92, 0.030, 0.016, 0.016, M["Int_Chrome"])
-    # Cabinets & granite countertop on rest of run (backsplash cleanly inset 24mm from upper cabinets -> 0 SAT!)
+    # Cabinets & granite countertop on rest of run (backsplash rises seamlessly to upper cabinet underside -> ZERO white slit!)
     c0, c1 = -hl + 0.86, hl
     cm, cl = 0.5 * (c0 + c1), c1 - c0
     _rbox(mb, loc, yaw, 0.0, cm, 0.43, 0.62, cl, 0.86, M["Int_Wood_Walnut"])
     _rbox(mb, loc, yaw, 0.01, cm, 0.88, 0.66, cl + 0.02, 0.04, M["Int_Counter_Granite"])
-    _rbox(mb, loc, yaw, -0.270, cm, 1.17, 0.020, cl - 0.04, 0.52, M["Int_Subway_Tile"])
+    _rbox(mb, loc, yaw, -0.270, cm, 1.19, 0.020, cl - 0.02, 0.58, M["Int_Subway_Tile"])
     _rbox(mb, loc, yaw, -0.14, cm, 1.82, 0.34, cl, 0.68, M["Int_Wood_Walnut"])
     # Range burners, oven door & over-range microwave near +y end
     _rbox(mb, loc, yaw, 0.33, c1 - 0.42, 0.45, 0.022, 0.68, 0.62, M["Int_Plastic_Dark"])
@@ -2354,16 +2354,39 @@ def add_kitchen_block(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: float,
 
 
 def add_toilet_and_vanity(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: float, yaw: float):
-    """Compact apartment/restroom bathroom set: sculpted porcelain toilet + granite vanity + framed mirror flush on wall. Wall at -x, front +x."""
+    """Apartment bathroom set: sculpted porcelain toilet + shaker walnut vanity w/ hollowed recessed porcelain sink + framed mirror. Wall at -x, front +x."""
     loc = _loc(cu, cv, z0, yaw)
-    # Vanity at y = +0.55 with granite backsplash rising smoothly into framed espresso mirror (0mm floating!)
-    _rbox(mb, loc, yaw, 0.26, 0.55, 0.42, 0.52, 0.96, 0.84, M["Int_Wood_Walnut"])
-    _rbox(mb, loc, yaw, 0.27, 0.55, 0.86, 0.54, 0.98, 0.04, M["Int_Counter_Granite"])
-    _rbox(mb, loc, yaw, 0.020, 0.55, 0.98, 0.040, 0.92, 0.20, M["Int_Wood_Walnut"])  # vanity riser connecting counter -> mirror
-    _rbox(mb, loc, yaw, 0.26, 0.55, 0.888, 0.34, 0.44, 0.016, M["Int_Porcelain"])
+    # Recessed dark toe-kick + shaker walnut vanity cabinet at y = +0.55 (R02-F02: carved sink + doors + pulls!)
+    _rbox(mb, loc, yaw, 0.22, 0.55, 0.05, 0.44, 0.94, 0.10, M["Int_Espresso_Trim"])
+    _rbox(mb, loc, yaw, 0.26, 0.55, 0.41, 0.52, 0.96, 0.62, M["Int_Wood_Walnut"])  # z=0.10..0.72 (below sink bowl!)
+    # Side & front/back upper apron panels (z=0.72..0.84) enclosing the recessed porcelain sink basin cleanly
+    _rbox(mb, loc, yaw, 0.26, 0.55 - 0.34, 0.78, 0.52, 0.28, 0.12, M["Int_Wood_Walnut"])
+    _rbox(mb, loc, yaw, 0.26, 0.55 + 0.34, 0.78, 0.52, 0.28, 0.12, M["Int_Wood_Walnut"])
+    _rbox(mb, loc, yaw, 0.07, 0.55, 0.78, 0.14, 0.40, 0.12, M["Int_Wood_Walnut"])
+    _rbox(mb, loc, yaw, 0.48, 0.55, 0.78, 0.08, 0.40, 0.12, M["Int_Wood_Walnut"])
+    # Twin shaker cabinet doors with espresso frames & vertical chrome pulls on front (+x)
+    for dy_d, py_d in ((-0.22, -0.06), (+0.22, +0.06)):
+        _rbox(mb, loc, yaw, 0.526, 0.55 + dy_d, 0.46, 0.014, 0.40, 0.64, M["Int_Espresso_Trim"])
+        _rbox(mb, loc, yaw, 0.535, 0.55 + dy_d, 0.46, 0.008, 0.32, 0.54, M["Int_Wood_Walnut"])
+        _rbox(mb, loc, yaw, 0.552, 0.55 + py_d, 0.62, 0.016, 0.016, 0.14, M["Int_Chrome"])
+    # 4-piece granite countertop framing a TRUE open cutout (x=0.14..0.44, y=0.35..0.75) at z=0.84..0.88!
+    _rbox(mb, loc, yaw, 0.07, 0.55, 0.86, 0.14, 0.98, 0.04, M["Int_Counter_Granite"])       # rear strip x=0.00..0.14
+    _rbox(mb, loc, yaw, 0.49, 0.55, 0.86, 0.10, 0.98, 0.04, M["Int_Counter_Granite"])       # front strip x=0.44..0.54
+    _rbox(mb, loc, yaw, 0.29, 0.55 - 0.345, 0.86, 0.30, 0.29, 0.04, M["Int_Counter_Granite"])  # left strip
+    _rbox(mb, loc, yaw, 0.29, 0.55 + 0.345, 0.86, 0.30, 0.29, 0.04, M["Int_Counter_Granite"])  # right strip
+    # True recessed/hollowed porcelain undermount sink basin (floor z=0.73..0.75, 4 inner basin walls z=0.75..0.875 + chrome drain!)
+    _rbox(mb, loc, yaw, 0.29, 0.55, 0.74, 0.30, 0.40, 0.02, M["Int_Porcelain"])
+    _rbox(mb, loc, yaw, 0.15, 0.55, 0.812, 0.02, 0.40, 0.125, M["Int_Porcelain"])
+    _rbox(mb, loc, yaw, 0.43, 0.55, 0.812, 0.02, 0.40, 0.125, M["Int_Porcelain"])
+    _rbox(mb, loc, yaw, 0.29, 0.36, 0.812, 0.26, 0.02, 0.125, M["Int_Porcelain"])
+    _rbox(mb, loc, yaw, 0.29, 0.74, 0.812, 0.26, 0.02, 0.125, M["Int_Porcelain"])
+    dx_s, dy_s = loc(0.28, 0.55, 0.0)[:2]
+    mb.add_cylinder(dx_s, dy_s, z0 + 0.750, z0 + 0.760, 0.026, 0.026, 10, M["Int_Chrome"])
+    # Vanity backsplash riser + gooseneck chrome faucet + framed espresso mirror (0mm floating!)
+    _rbox(mb, loc, yaw, 0.020, 0.55, 0.98, 0.040, 0.92, 0.20, M["Int_Wood_Walnut"])
     fx, fy = loc(0.08, 0.55, 0.0)[:2]
-    mb.add_cylinder(fx, fy, z0 + 0.88, z0 + 1.04, 0.013, 0.011, 8, M["Int_Chrome"])
-    mb.add_horiz_cyl(loc(0.08, 0.55, 1.03), loc(0.22, 0.55, 1.04), 0.011, 8, M["Int_Chrome"])
+    mb.add_cylinder(fx, fy, z0 + 0.88, z0 + 1.05, 0.013, 0.011, 8, M["Int_Chrome"])
+    mb.add_horiz_cyl(loc(0.08, 0.55, 1.04), loc(0.24, 0.55, 1.05), 0.011, 8, M["Int_Chrome"])
     _rbox(mb, loc, yaw, 0.018, 0.55, 1.48, 0.036, 0.92, 0.86, M["Int_Espresso_Trim"])
     _rbox(mb, loc, yaw, 0.040, 0.55, 1.48, 0.010, 0.84, 0.78, M["Int_Mirror"])
     # Sculpted porcelain toilet at y = -0.45
@@ -2374,32 +2397,49 @@ def add_toilet_and_vanity(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: fl
 
 
 def add_stairwell(mb: MeshBuilder, M: dict, u0: float, v0: float, z_bot: float, z_top: float):
-    """Full switchback concrete-and-steel fire stair flight between floor z_bot and z_top inside [u0..u0+4.6, v0..v0+3.6]."""
+    """Full switchback concrete-and-steel fire stair flight inside [u0..u0+4.6, v0..v0+3.6] with tread-mounted handrails,
+    sloped steel side stringers, sealed landings, and enclosed ground under-stair base (R02-F01)."""
     z_mid = 0.5 * (z_bot + z_top)
     n_s = 9
     u_s, u_e = u0 + 0.70, u0 + 3.40
     td = (u_e - u_s) / n_s
     rise = (z_mid - z_bot) / n_s
-    # Flight 1 (south run v0+0.15..v0+1.60, ascending +u)
+    # Ground floor light-gray concrete slab seated cleanly on Z_F1 (top z_bot+0.012 -> ZERO dark carpet bleed, ZERO SAT!)
+    if z_bot < 0.5:
+        mb.add_box(u0 + 0.07, v0 + 0.07, z_bot, u0 + 4.53, v0 + 3.53, z_bot + 0.012, M["Int_Stair_Concrete"])
+    # Flight 1 (south run v0+0.08..v0+1.60, ascending +u) — posts seated 60mm ON tread tops at v0+1.54 + flush flat steel side stringer!
     for i in range(n_s):
         su0 = u_s + i * td
         sz1 = z_bot + (i + 1) * rise
-        mb.add_box(su0, v0 + 0.15, max(z_bot, sz1 - 0.22), su0 + td, v0 + 1.60, sz1, M["Int_Stair_Concrete"])
-    mb.add_horiz_cyl((u_s, v0 + 1.64, z_bot + 0.98), (u_e, v0 + 1.64, z_mid + 0.98), 0.020, 8, M["Int_Stainless"])
-    for i in range(0, n_s + 1, 2):
-        mb.add_cylinder(u_s + i * td, v0 + 1.64, z_bot + i * rise, z_bot + i * rise + 0.98, 0.013, 0.013, 6, M["Int_Steel_Painted"])
-    # Mid-landing
-    mb.add_box(u_e, v0 + 0.15, z_mid - 0.18, u0 + 4.45, v0 + 3.45, z_mid, M["Int_Stair_Concrete"])
-    # Flight 2 (north run v0+1.95..v0+3.40, ascending -u)
+        sz0 = z_bot + 0.012 if (z_bot < 0.5) else max(z_bot, sz1 - 0.34)
+        mb.add_box(su0, v0 + 0.08, sz0, su0 + td, v0 + 1.60, sz1, M["Int_Stair_Concrete"])
+    du_f, dz_f = (u_e - u_s), (z_mid - z_bot)
+    L_str = math.hypot(du_f, dz_f)
+    ang_str = math.atan2(dz_f, du_f)
+    # Flush flat rectangular steel cheek stringer plate on outside open face (v0+1.592..v0+1.628, cleanly below step nosings & Z>=0!)
+    mb.add_rotated_box(0.5 * (u_s + u_e), v0 + 1.610, 0.5 * (z_bot + z_mid) - 0.10, L_str - 0.14, 0.036, 0.18, 0.0, M["Int_Steel_Painted"], pitch=-ang_str)
+    mb.add_horiz_cyl((u_s + 0.10, v0 + 1.54, z_bot + rise + 0.96), (u_e - 0.06, v0 + 1.54, z_mid + 0.96), 0.020, 8, M["Int_Stainless"])
+    for i in range(0, n_s, 2):
+        pu_p = u_s + (i + 0.5) * td
+        pz_tread = z_bot + (i + 1) * rise
+        pz_rail = z_bot + rise + 0.96 + ((pu_p - (u_s + 0.10)) / max(0.01, (u_e - 0.06) - (u_s + 0.10))) * (z_mid - (z_bot + rise))
+        mb.add_cylinder(pu_p, v0 + 1.54, pz_tread, pz_rail, 0.014, 0.014, 8, M["Int_Steel_Painted"])
+    # Mid-landing sealed flush to East, North & South shaft walls and overlapping top/bottom risers (0mm light slit!)
+    mb.add_box(u_e - 0.02, v0 + 0.07, z_mid - 0.24, u0 + 4.53, v0 + 3.53, z_mid, M["Int_Stair_Concrete"])
+    # Flight 2 (north run v0+1.95..v0+3.52, ascending -u) — posts seated 60mm ON tread tops at v0+2.01 + flush flat steel side stringer!
     for i in range(n_s):
         su1 = u_e - i * td
         sz1 = z_mid + (i + 1) * rise
-        mb.add_box(su1 - td, v0 + 1.95, sz1 - 0.22, su1, v0 + 3.40, sz1, M["Int_Stair_Concrete"])
-    mb.add_horiz_cyl((u_e, v0 + 1.91, z_mid + 0.98), (u_s, v0 + 1.91, z_top + 0.98), 0.020, 8, M["Int_Stainless"])
-    for i in range(0, n_s + 1, 2):
-        mb.add_cylinder(u_e - i * td, v0 + 1.91, z_mid + i * rise, z_mid + i * rise + 0.98, 0.013, 0.013, 6, M["Int_Steel_Painted"])
-    # Upper landing connecting to corridor
-    mb.add_box(u0 + 0.10, v0 + 0.15, z_top - 0.18, u_s, v0 + 3.45, z_top, M["Int_Stair_Concrete"])
+        mb.add_box(su1 - td, v0 + 1.95, sz1 - 0.34, su1, v0 + 3.52, sz1, M["Int_Stair_Concrete"])
+    mb.add_rotated_box(0.5 * (u_s + u_e), v0 + 1.940, 0.5 * (z_mid + z_top) - 0.10, L_str - 0.14, 0.036, 0.18, 0.0, M["Int_Steel_Painted"], pitch=+ang_str)
+    mb.add_horiz_cyl((u_e - 0.10, v0 + 2.01, z_mid + rise + 0.96), (u_s + 0.06, v0 + 2.01, z_top + 0.96), 0.020, 8, M["Int_Stainless"])
+    for i in range(0, n_s, 2):
+        pu_p = u_e - (i + 0.5) * td
+        pz_tread = z_mid + (i + 1) * rise
+        pz_rail = z_mid + rise + 0.96 + (((u_e - 0.10) - pu_p) / max(0.01, (u_e - 0.10) - (u_s + 0.06))) * (z_top - (z_mid + rise))
+        mb.add_cylinder(pu_p, v0 + 2.01, pz_tread, pz_rail, 0.014, 0.014, 8, M["Int_Steel_Painted"])
+    # Upper landing sealed flush to West/North/South shaft walls & Flight 2 top riser (ZERO soffit light-slit!)
+    mb.add_box(u0 + 0.07, v0 + 0.07, z_top - 0.24, u_s + 0.06, v0 + 3.53, z_top, M["Int_Stair_Concrete"])
 
 
 def add_wall_panel_art(mb: MeshBuilder, M: dict, cu: float, cv: float, zc: float,
@@ -2498,25 +2538,42 @@ def add_coffee_table_4leg(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: fl
 
 
 def add_bathtub_alcove(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: float, yaw: float):
-    """Hollowed porcelain/fiberglass alcove bathtub with raised rim, chrome riser, spout, showerhead & curtain rod."""
+    """Hotel-grade hollowed porcelain alcove bathtub with 3-wall ceramic subway-tile shower surround, chrome spout/mixer/showerhead/drain,
+    wall-mounted chrome curtain rod & pleated white linen shower curtain (R02-F02 — ZERO 4-pole cage!)."""
     loc = _loc(cu, cv, z0, yaw)
-    porc, ch = M["Int_Porcelain"], M["Int_Chrome"]
-    # Floor pan + 4 raised walls forming hollowed tub basin (length 1.50 along y, depth 0.74 along x)
+    porc, ch, tile, curt = M["Int_Porcelain"], M["Int_Chrome"], M["Int_Subway_Tile"], M["Int_Paper_White"]
+    # Hollowed porcelain tub basin (length 1.50 along y, depth 0.74 along x, rim z=0.44) + chrome drain plate
     _rbox(mb, loc, yaw, 0.0, 0.0, 0.04, 0.74, 1.50, 0.08, porc)
     _rbox(mb, loc, yaw, -0.33, 0.0, 0.26, 0.08, 1.50, 0.36, porc)
     _rbox(mb, loc, yaw, 0.33, 0.0, 0.26, 0.08, 1.50, 0.36, porc)
     _rbox(mb, loc, yaw, 0.0, -0.71, 0.26, 0.58, 0.08, 0.36, porc)
     _rbox(mb, loc, yaw, 0.0, 0.71, 0.26, 0.58, 0.08, 0.36, porc)
-    # Full-height vertical chrome shower riser anchored cleanly to tub end rim + spout + showerhead + braced curtain rod
-    rx, ry = loc(0.0, -0.71, 0.0)[:2]
-    mb.add_cylinder(rx, ry, z0 + 0.42, z0 + 1.94, 0.012, 0.012, 8, ch)
-    mb.add_horiz_cyl(loc(0.0, -0.71, 0.56), loc(0.0, -0.54, 0.55), 0.014, 8, ch)
-    mb.add_horiz_cyl(loc(0.0, -0.71, 1.92), loc(0.0, -0.52, 1.86), 0.012, 8, ch)
-    # Chrome shower curtain rod + end vertical posts anchored cleanly onto tub corners (0mm floating anywhere!)
-    for sy_r in (-0.71, 0.71):
-        px_r, py_r = loc(0.33, sy_r, 0.0)[:2]
-        mb.add_cylinder(px_r, py_r, z0 + 0.42, z0 + 1.98, 0.011, 0.011, 8, ch)
-    mb.add_horiz_cyl(loc(0.33, -0.72, 1.98), loc(0.33, 0.72, 1.98), 0.014, 8, ch)
+    dx_t, dy_t = loc(0.0, -0.46, 0.0)[:2]
+    mb.add_cylinder(dx_t, dy_t, z0 + 0.080, z0 + 0.090, 0.032, 0.032, 10, ch)
+    # 3-wall ceramic subway-tile shower surround rising cleanly from tub rim z=0.44 to z=2.16 + crisp porcelain bullnose trim!
+    _rbox(mb, loc, yaw, -0.345, 0.0, 1.30, 0.045, 1.50, 1.72, tile)     # back tiled wall (-x)
+    _rbox(mb, loc, yaw, 0.015, -0.725, 1.30, 0.70, 0.045, 1.72, tile)   # plumbing tiled end wall (-y)
+    _rbox(mb, loc, yaw, 0.015, +0.725, 1.30, 0.70, 0.045, 1.72, tile)   # foot tiled end wall (+y)
+    # Crisp white porcelain top bullnose cap trim
+    _rbox(mb, loc, yaw, -0.345, 0.0, 2.175, 0.055, 1.52, 0.030, porc)
+    _rbox(mb, loc, yaw, 0.015, -0.725, 2.175, 0.72, 0.055, 0.030, porc)
+    _rbox(mb, loc, yaw, 0.015, +0.725, 2.175, 0.72, 0.055, 0.030, porc)
+    # Complete chrome tub-shower fixture set mounted flush on tiled -y plumbing wall: spout, mixer dial/lever & showerhead rose!
+    mb.add_horiz_cyl(loc(0.0, -0.70, 0.58), loc(0.0, -0.54, 0.57), 0.016, 10, ch)  # tub spout
+    mb.add_horiz_cyl(loc(0.0, -0.70, 1.08), loc(0.0, -0.66, 1.08), 0.068, 14, ch)  # circular mixing escutcheon
+    mb.add_horiz_cyl(loc(0.0, -0.66, 1.08), loc(0.0, -0.59, 1.04), 0.014, 8, ch)   # single-lever mixer handle
+    mb.add_horiz_cyl(loc(0.0, -0.70, 1.94), loc(0.0, -0.52, 1.88), 0.013, 8, ch)   # angled shower arm
+    mb.add_horiz_cyl(loc(0.0, -0.53, 1.88), loc(0.0, -0.49, 1.84), 0.055, 14, ch)  # wide circular showerhead rose
+    # Wall-mounted chrome shower curtain rod spanning cleanly between the two tiled end walls (ZERO rim poles!) + pleated white curtain!
+    mb.add_horiz_cyl(loc(0.32, -0.705, 2.02), loc(0.32, +0.705, 2.02), 0.014, 10, ch)
+    for sy_f in (-0.695, +0.695):
+        mb.add_horiz_cyl(loc(0.32, sy_f - 0.012, 2.02), loc(0.32, sy_f + 0.012, 2.02), 0.032, 10, ch)
+    # Soft pleated white linen shower curtain drawn neatly to the +y half (6 undulating pleats + 6 chrome rings!)
+    for pk in range(6):
+        py_c = 0.20 + pk * 0.092
+        px_off = 0.32 + (0.022 if pk % 2 == 0 else -0.022)
+        _rbox(mb, loc, yaw, px_off, py_c, 1.07, 0.024, 0.088, 1.84, curt)
+        mb.add_horiz_cyl(loc(0.32, py_c - 0.008, 2.01), loc(0.32, py_c + 0.008, 2.01), 0.024, 8, ch)
 
 
 def add_open_cubby_shelf(mb: MeshBuilder, M: dict, cu: float, cv: float, z0: float, yaw: float, length: float = 1.95):
@@ -2974,15 +3031,37 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
         mb_f1.add_horiz_cyl((tu_c - 0.36, v_wall - 0.08, z_rf + 0.88), (tu_c - 0.36, v_wall, z_rf + 0.88), 0.015, 8, M["Int_Chrome"])
         mb_f1.add_horiz_cyl((tu_c + 0.36, v_wall - 0.08, z_rf + 0.88), (tu_c + 0.36, v_wall, z_rf + 0.88), 0.015, 8, M["Int_Chrome"])
 
-    # Helper to place twin-sink walnut/granite vanity + twin chrome faucets + wide framed mirror + vanity light + paper towel & trash!
+    # Helper to place twin-sink walnut/granite vanity w/ TRUE recessed hollowed porcelain basins, shaker doors & toe-kick (R02-F02!)
     def _add_restroom_vanity(v_wall: float):
-        # Vanity along solid South wall (v_wall -> +v), u=48.5..51.5
-        mb_f1.add_box(48.50, v_wall, z_rf, 51.50, v_wall + 0.54, z_rf + 0.84, M["Int_Wood_Walnut"])
-        mb_f1.add_box(48.46, v_wall, z_rf + 0.84, 51.54, v_wall + 0.56, z_rf + 0.88, M["Int_Counter_Granite"])
+        # Recessed dark toe-kick + walnut cabinet lower body (z_rf+0.10..z_rf+0.72) + upper apron around twin cutouts
+        mb_f1.add_box(48.54, v_wall, z_rf, 51.46, v_wall + 0.46, z_rf + 0.10, M["Int_Espresso_Trim"])
+        mb_f1.add_box(48.50, v_wall, z_rf + 0.10, 51.50, v_wall + 0.54, z_rf + 0.72, M["Int_Wood_Walnut"])
+        # Upper cabinet apron piers (z_rf+0.72..z_rf+0.84) cleanly clear of both recessed bowls at su=49.30 & 50.70!
+        for ua0, ua1 in ((48.50, 49.06), (49.54, 50.46), (50.94, 51.50)):
+            mb_f1.add_box(ua0, v_wall, z_rf + 0.72, ua1, v_wall + 0.54, z_rf + 0.84, M["Int_Wood_Walnut"])
+        mb_f1.add_box(48.50, v_wall, z_rf + 0.72, 51.50, v_wall + 0.15, z_rf + 0.84, M["Int_Wood_Walnut"])
+        mb_f1.add_box(48.50, v_wall + 0.46, z_rf + 0.72, 51.50, v_wall + 0.54, z_rf + 0.84, M["Int_Wood_Walnut"])
+        # 4 Shaker cabinet doors with espresso frames & vertical brushed-chrome pulls across front (+v)
+        for di, du_c in enumerate((48.90, 49.64, 50.36, 51.10)):
+            mb_f1.add_box(du_c - 0.32, v_wall + 0.54, z_rf + 0.14, du_c + 0.32, v_wall + 0.556, z_rf + 0.78, M["Int_Espresso_Trim"])
+            mb_f1.add_box(du_c - 0.25, v_wall + 0.556, z_rf + 0.21, du_c + 0.25, v_wall + 0.566, z_rf + 0.71, M["Int_Wood_Walnut"])
+            pu_h = du_c + (0.20 if di % 2 == 0 else -0.20)
+            mb_f1.add_box(pu_h - 0.008, v_wall + 0.566, z_rf + 0.54, pu_h + 0.008, v_wall + 0.584, z_rf + 0.68, M["Int_Chrome"])
+        # Granite countertop built around TWO true open cutouts (u=49.08..49.52 & 50.48..50.92, v=v_wall+0.16..v_wall+0.46)
+        mb_f1.add_box(48.46, v_wall, z_rf + 0.84, 51.54, v_wall + 0.16, z_rf + 0.88, M["Int_Counter_Granite"])
+        mb_f1.add_box(48.46, v_wall + 0.46, z_rf + 0.84, 51.54, v_wall + 0.56, z_rf + 0.88, M["Int_Counter_Granite"])
+        for cu0, cu1 in ((48.46, 49.08), (49.52, 50.48), (50.92, 51.54)):
+            mb_f1.add_box(cu0, v_wall + 0.16, z_rf + 0.84, cu1, v_wall + 0.46, z_rf + 0.88, M["Int_Counter_Granite"])
+        # Twin recessed/hollowed porcelain undermount sink basins + chrome drains + chrome faucets!
         for su in (49.30, 50.70):
-            mb_f1.add_box(su - 0.24, v_wall + 0.14, z_rf + 0.88, su + 0.24, v_wall + 0.46, z_rf + 0.896, M["Int_Porcelain"])
-            mb_f1.add_cylinder(su, v_wall + 0.09, z_rf + 0.88, z_rf + 1.04, 0.013, 0.011, 8, M["Int_Chrome"])
-            mb_f1.add_horiz_cyl((su, v_wall + 0.09, z_rf + 1.03), (su, v_wall + 0.24, z_rf + 1.04), 0.011, 8, M["Int_Chrome"])
+            mb_f1.add_box(su - 0.22, v_wall + 0.16, z_rf + 0.73, su + 0.22, v_wall + 0.46, z_rf + 0.75, M["Int_Porcelain"])
+            mb_f1.add_box(su - 0.22, v_wall + 0.16, z_rf + 0.75, su - 0.20, v_wall + 0.46, z_rf + 0.875, M["Int_Porcelain"])
+            mb_f1.add_box(su + 0.20, v_wall + 0.16, z_rf + 0.75, su + 0.22, v_wall + 0.46, z_rf + 0.875, M["Int_Porcelain"])
+            mb_f1.add_box(su - 0.20, v_wall + 0.16, z_rf + 0.75, su + 0.20, v_wall + 0.18, z_rf + 0.875, M["Int_Porcelain"])
+            mb_f1.add_box(su - 0.20, v_wall + 0.44, z_rf + 0.75, su + 0.20, v_wall + 0.46, z_rf + 0.875, M["Int_Porcelain"])
+            mb_f1.add_cylinder(su, v_wall + 0.31, z_rf + 0.750, z_rf + 0.760, 0.026, 0.026, 10, M["Int_Chrome"])
+            mb_f1.add_cylinder(su, v_wall + 0.09, z_rf + 0.88, z_rf + 1.05, 0.013, 0.011, 8, M["Int_Chrome"])
+            mb_f1.add_horiz_cyl((su, v_wall + 0.09, z_rf + 1.04), (su, v_wall + 0.25, z_rf + 1.05), 0.011, 8, M["Int_Chrome"])
         # Wide framed mirror + chrome vanity light bar
         mb_f1.add_box(48.62, v_wall, z_rf + 1.08, 51.38, v_wall + 0.036, z_rf + 1.94, M["Int_Espresso_Trim"])
         mb_f1.add_box(48.68, v_wall + 0.036, z_rf + 1.14, 51.32, v_wall + 0.048, z_rf + 1.88, M["Int_Mirror"])
@@ -3026,10 +3105,17 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
         mb_f1.add_horiz_cyl((uu_c, 61.12, z_rf + 1.34), (uu_c, 61.22, z_rf + 1.34), 0.014, 8, M["Int_Chrome"])
     add_recessed_can(mb_f1, M, 48.6, 59.2, Z_C1)
     add_recessed_can(mb_f1, M, 51.2, 59.2, Z_C1)
-    # Fitness Childcare furnishings (u=36.3..41.3, v=27.4..33.2) + 2 ACT troffers
-    add_table_set(mb_f1, M, 38.8, 30.4, Z_F1, 0.0, 1.10, 1.10, 0.52, M["Int_Wood_Maple"], 4, M["Int_Plastic_Purple"], child_scale=0.68, round_top=True)
-    add_open_cubby_shelf(mb_f1, M, 36.26, 30.4, Z_F1, 0.0, length=1.80)
-    add_ceiling_troffer(mb_f1, M, 38.8, 30.4, Z_C1)
+    # Fitness Childcare furnishings (u=36.1..41.4, v=27.2..33.4) — vibrant Preschool VCT floor, bright cream walls, ABC charts & 2 ACT troffers (R02-F03!)
+    mb_slab.add_box(36.08, 27.24, Z_F1, 41.42, 33.42, Z_F1 + 0.010, M["Tex_Preschool_Tile"], 1.0)
+    mb_wall.add_box(36.08, 27.30, Z_F1 + 0.12, 36.11, 33.40, Z_C1 - 0.02, M["Int_Drywall_Warm"])
+    mb_wall.add_box(36.12, 33.39, Z_F1 + 0.12, 41.40, 33.42, Z_C1 - 0.02, M["Int_Drywall_Warm"])
+    mb_wall.add_box(36.12, 27.24, Z_F1 + 0.12, 39.18, 27.27, Z_C1 - 0.02, M["Int_Drywall_Warm"])
+    add_wall_panel_art(mb_f1, M, 38.8, 33.38, Z_F1 + 1.72, 0.0, -1.0, 1.55, 0.98, M["Tex_Preschool_ABC"])
+    add_wall_panel_art(mb_f1, M, 36.12, 30.3, Z_F1 + 1.72, 1.0, 0.0, 1.55, 0.98, M["Tex_Preschool_ABC"])
+    add_table_set(mb_f1, M, 39.0, 30.3, Z_F1 + 0.010, 0.0, 1.10, 1.10, 0.52, M["Int_Wood_Maple"], 4, M["Int_Plastic_Purple"], child_scale=0.68, round_top=True)
+    add_open_cubby_shelf(mb_f1, M, 36.28, 30.3, Z_F1 + 0.010, 0.0, length=1.80)
+    add_ceiling_troffer(mb_f1, M, 38.8, 29.2, Z_C1)
+    add_ceiling_troffer(mb_f1, M, 38.8, 31.8, Z_C1)
 
     # --- 5. STUDENT STUDY LOUNGE / FIREPLACE GREAT ROOM & MULTIPURPOSE ROOM (kjg_photo_06 & 07!) ---
     # Signature Coffered Ceiling + 4 Brass Edison Ring Chandeliers + 8 Coffer Recessed Can Downlights (u=21..43, v=64.5..73.5)
@@ -3124,7 +3210,7 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
         (61.0, 18.0, 180.0, "L1_Preschool_E"), (39.0, 5.5, 150.0, "L1_Preschool_SW"),
         (61.0, 5.5, 160.0, "L1_Preschool_SE"), (63.0, 28.5, 140.0, "L1_Preschool_Entry"),
         (49.5, 56.1, 140.0, "L1_Restroom_S"), (49.5, 59.5, 140.0, "L1_Restroom_N"),
-        (38.8, 30.4, 150.0, "L1_Childcare"),
+        (38.5, 30.3, 360.0, "L1_Childcare"), (40.4, 30.3, 260.0, "L1_Childcare_Entry"),
     ]
     for lu, lv, en, ln in l1_lights:
         lz = (Z_GYM_CEIL - 0.35) if "Gym" in ln else (Z_C1 - 0.10)
@@ -3149,11 +3235,17 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
             n_doors = [(su0 + 1.20, su0 + 2.20, z_fl + 2.15, "vision")] if (st_idx == 1 and fl_st >= 2) else None
             add_partition(mb_wall, mb_trim, mb_iglass, "v", sv0 + 3.60, su0 + 0.08, su0 + 4.52, z_fl, z_cl, M,
                           doors=n_doors, wall_mat=M["Int_Drywall_Beige"])
-            # Wall-mounted linear LED stairwell luminaire flush on East shaft wall + AREA light
+            # Wall-mounted linear LED stairwell luminaire flush on East shaft wall + upper & mid-flight AREA lights (R02-F01!)
             mb_stair.add_box(su0 + 4.46, sv0 + 1.25, z_fl + 2.35, su0 + 4.53, sv0 + 2.35, z_fl + 2.45, M["Int_Trim_White"])
             mb_stair.add_box(su0 + 4.44, sv0 + 1.29, z_fl + 2.36, su0 + 4.46, sv0 + 2.31, z_fl + 2.44, M["Int_Luminaire_Lens"])
             add_native_light(f"L{fl_st}_Stair{'N' if st_idx == 0 else 'S'}", "AREA", su0 + 2.30, sv0 + 1.80, z_cl - 0.14,
-                             95.0, (1.0, 0.96, 0.92), 1.4, 1.4, coll, root)
+                             115.0, (1.0, 0.96, 0.92), 1.6, 1.6, coll, root)
+            if fl_st <= 3:
+                add_native_light(f"L{fl_st}_Stair{'N' if st_idx == 0 else 'S'}_Mid", "AREA", su0 + 3.40, sv0 + 1.80, z_fl + 1.85,
+                                 75.0, (1.0, 0.96, 0.92), 1.1, 1.1, coll, root)
+            if fl_st == 1:
+                add_native_light(f"L1_Stair{'N' if st_idx == 0 else 'S'}_Low", "AREA", su0 + 1.80, sv0 + 2.70, z_fl + 1.45,
+                                 85.0, (1.0, 0.96, 0.92), 1.2, 1.2, coll, root)
 
     bed_pal = [M["Int_Fabric_Navy"], M["Int_Fabric_Teal"], M["Int_Fabric_Coral"], M["Int_Fabric_Sage"]]
     floor_specs = [
@@ -3174,7 +3266,7 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
             (33.62, 44.16, 0.72, 9.95),    # SW South leg
             (31.88, 33.62, 6.49, 10.48),   # SW Brick Balcony Tower interior alcove floor/ceiling!
             (52.68, 68.51, 0.32, 9.95),    # SE South leg
-            (59.10, 67.68, 28.50, 32.65),  # SE tower north of Stairwell S
+            (59.10, 67.68, 28.38, 32.65),  # SE tower north of Stairwell S (sealed flush over v=28.40 partition -> 0 ceiling crack!)
         ]
         # Seamless drywall reveal & ceiling soffit sealing SW Brick Tower step & South court 270-deg L-corners (ZERO exterior siding indoors!)
         mb_wall.add_box(33.24, 6.17, zf, 33.64, 6.51, zc, M["Int_Drywall_Warm"])
@@ -3466,15 +3558,34 @@ def build_slabs_ceilings_and_interiors(M: dict, coll, root):
         add_table_set(mb_f, M, 51.4, 20.6, zf, 0.0, 1.05, 1.05, 0.75, M["Int_Wood_Walnut"], 4, M["Int_Wood_Maple"])
         add_ceiling_fan_light(mb_f, M, 50.8, 23.0, zc)
 
-        # 12. SE FLOOR RESIDENT LAUNDRY & STUDY LOUNGE (u=59.10..67.68, v=28.50..32.65 — ZERO dead-space alcoves!)
-        mb_slab.add_box(59.16, 28.56, zf, 67.62, 32.58, zf + 0.008, M["Int_Restroom_Tile"], 1.0)
+        # 12. SE FLOOR RESIDENT LAUNDRY & STUDY LOUNGE (u=59.10..67.68, v=28.40..32.65 — R02-F03 detailed front-load units + West-wall counter!)
+        mb_slab.add_box(59.16, 28.48, zf, 67.62, 32.58, zf + 0.008, M["Int_Restroom_Tile"], 1.0)
+        # 3 detailed commercial stacked front-load stainless washer/dryers flush against South partition wall (v=28.48..29.24)
         for wu_l in (64.20, 65.25, 66.30):
-            mb_f.add_box(wu_l - 0.36, 28.60, zf + 0.008, wu_l + 0.36, 29.36, zf + 1.88, M["Int_Stainless"])
-            mb_f.add_box(wu_l - 0.24, 29.36, zf + 0.28, wu_l + 0.24, 29.39, zf + 0.78, M["Int_Plastic_Dark"])
-            mb_f.add_box(wu_l - 0.24, 29.36, zf + 1.16, wu_l + 0.24, 29.39, zf + 1.66, M["Int_Plastic_Dark"])
-        mb_f.add_box(64.00, 31.65, zf + 0.008, 66.80, 32.35, zf + 0.90, M["Int_Wood_Walnut"])
-        mb_f.add_box(63.95, 31.60, zf + 0.90, 66.85, 32.40, zf + 0.95, M["Int_Counter_Granite"])
-        add_table_set(mb_f, M, 61.6, 30.8, zf + 0.008, 0.0, 1.10, 1.10, 0.75, M["Int_Wood_Maple"], 4, M["Int_Fabric_Navy"], round_top=True)
+            mb_f.add_box(wu_l - 0.36, 28.48, zf + 0.008, wu_l + 0.36, 29.24, zf + 1.88, M["Int_Stainless"])
+            # Horizontal washer/dryer stack seam & central dark control strip with green LED readout + twin chrome rotary dials
+            mb_f.add_box(wu_l - 0.35, 29.24, zf + 0.90, wu_l + 0.35, 29.255, zf + 0.93, M["Int_Plastic_Dark"])
+            mb_f.add_box(wu_l - 0.32, 29.24, zf + 0.94, wu_l + 0.32, 29.275, zf + 1.08, M["Int_Plastic_Dark"])
+            mb_f.add_box(wu_l - 0.24, 29.275, zf + 0.985, wu_l - 0.06, 29.288, zf + 1.035, M["Int_LED_Green"])
+            for du_d in (0.08, 0.21):
+                mb_f.add_horiz_cyl((wu_l + du_d, 29.275, zf + 1.01), (wu_l + du_d, 29.305, zf + 1.01), 0.022, 10, M["Int_Chrome"])
+            # Lower washer & upper dryer circular front-load chrome door bezels, dark tinted porthole glass & pull handles
+            for zc_d in (zf + 0.50, zf + 1.46):
+                mb_f.add_horiz_cyl((wu_l, 29.24, zc_d), (wu_l, 29.272, zc_d), 0.235, 18, M["Int_Chrome"])
+                mb_f.add_horiz_cyl((wu_l, 29.272, zc_d), (wu_l, 29.286, zc_d), 0.175, 18, M["Int_Plastic_Dark"])
+                mb_f.add_box(wu_l + 0.22, 29.272, zc_d - 0.075, wu_l + 0.25, 29.306, zc_d + 0.075, M["Int_Chrome"])
+        # Walnut & granite laundry folding counter placed on the 100% solid windowless West wall (u=59.10..59.84, clear of North windows!)
+        mb_f.add_box(59.12, 29.04, zf + 0.008, 59.72, 31.76, zf + 0.10, M["Int_Espresso_Trim"])
+        mb_f.add_box(59.12, 29.00, zf + 0.10, 59.78, 31.80, zf + 0.90, M["Int_Wood_Walnut"])
+        for dv_c in (29.48, 30.40, 31.32):
+            mb_f.add_box(59.78, dv_c - 0.40, zf + 0.14, 59.796, dv_c + 0.40, zf + 0.84, M["Int_Espresso_Trim"])
+            mb_f.add_box(59.796, dv_c - 0.33, zf + 0.21, 59.806, dv_c + 0.33, zf + 0.77, M["Int_Wood_Walnut"])
+            mb_f.add_box(59.806, dv_c + 0.26, zf + 0.56, 59.824, dv_c + 0.278, zf + 0.70, M["Int_Chrome"])
+        mb_f.add_box(59.10, 28.96, zf + 0.90, 59.84, 31.84, zf + 0.95, M["Int_Counter_Granite"])
+        # Laundry basket & detergent bottle seated flush on folding countertop
+        mb_f.add_box(59.26, 29.40, zf + 0.95, 59.68, 29.96, zf + 1.23, M["Int_Fabric_Teal"])
+        mb_f.add_cylinder(59.46, 30.35, zf + 0.95, zf + 1.22, 0.075, 0.065, 10, M["Int_Plastic_Purple"])
+        add_table_set(mb_f, M, 62.1, 30.9, zf + 0.008, 0.0, 1.10, 1.10, 0.75, M["Int_Wood_Maple"], 4, M["Int_Fabric_Navy"], round_top=True)
         add_ceiling_troffer(mb_f, M, 62.0, 30.6, zc, yaw=math.pi * 0.5)
         add_ceiling_troffer(mb_f, M, 65.4, 30.6, zc, yaw=math.pi * 0.5)
 
@@ -3611,7 +3722,7 @@ def resolve_coplanar_overlaps(max_rounds: int = 35, thresh: float = 0.0068, new_
             oj, pj, vj0, vj1, vj2, nj, dj, tuj, tvj = meta[j]
             if oi == oj and pi == pj:
                 continue
-            if ni.dot(nj) < 0.9980:
+            if ni.dot(nj) < 0.9940:
                 continue
             if min(abs(ni.dot(vj0) - di), abs(ni.dot(vj1) - di), abs(ni.dot(vj2) - di)) > thresh:
                 continue
