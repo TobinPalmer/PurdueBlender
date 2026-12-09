@@ -1813,11 +1813,15 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
 # ==============================================================================
 # 6. HIGH-CRAFT INTERIOR ARCHITECTURAL MILLWORK, APPLIANCES, PLUMBING & FURNITURE
 # ==============================================================================
+MILLWORK_REG: list = []      # (axis, wall_face, out_dir, s0, s1, z_flr) of every placed baseboard+crown run
+OPENING_BLOCKERS: list = []  # (axis, plane_lo, plane_hi, s_lo, s_hi) door/cased-opening casings clear of baseboards
+
 def add_baseboard_crown(g: MeshGroup, axis: str, wall_face: float, out_dir: int, s0: float, s1: float,
                         z_flr: float, z_clg: float, wainscot: bool = False):
     """Continuous white baseboard (11cm), optional raised-panel wainscoting (1.02m) & ceiling crown molding (8cm)."""
     if s1 <= s0 + 0.12:
         return
+    MILLWORK_REG.append((axis, wall_face, out_dir, s0, s1, z_flr))
     def _strip(d0, d1, za, zb, mat="PKS_WhiteTrim"):
         c0, c1 = (wall_face + d0, wall_face + d1) if out_dir > 0 else (wall_face - d1, wall_face - d0)
         if axis == "U":
@@ -1835,6 +1839,7 @@ def add_baseboard_crown(g: MeshGroup, axis: str, wall_face: float, out_dir: int,
 
 def add_cased_opening_trim(g: MeshGroup, axis: str, wall_c: float, wall_t: float, s0: float, s1: float, z_flr: float, z_top: float):
     """Molded white architrave casing wrapping BOTH faces of a wide interior cased archway (F03!)."""
+    OPENING_BLOCKERS.append((axis, wall_c - 0.04, wall_c + wall_t + 0.04, s0 - 0.13, s1 + 0.13))
     for d0, d1 in ((wall_c - 0.028, wall_c - 0.008), (wall_c + wall_t + 0.008, wall_c + wall_t + 0.028)):
         if axis == "V":
             g.add_box(d0, d1, s0 - 0.09, s0 - 0.008, z_flr + 0.014, z_top + 0.005, "PKS_WhiteTrim")
@@ -1854,6 +1859,7 @@ def add_interior_door(g_int: MeshGroup, g_furn: MeshGroup, axis: str, wall_c: fl
     - 3 brass barrel hinges + sculpted circular brass escutcheon roses & L-shaped curved lever handles on BOTH sides!
     """
     hs = w * 0.5
+    OPENING_BLOCKERS.append((axis, wall_c - 0.04, wall_c + INT_T + 0.04, s_c - hs - 0.10, s_c + hs + 0.10))
     if axis == "V":
         u0, u1 = wall_c - 0.018, wall_c + INT_T + 0.018
         um = wall_c + INT_T * 0.5
@@ -2037,12 +2043,14 @@ def add_sofa(g: MeshGroup, u: float, v: float, z0: float, length: float, depth: 
             g.add_box(au0, au1, v0 + 0.02, v1 - 0.02, z0 + 0.295, z0 + 0.57, fabric)
             g.add_tube((ac, v0 + 0.03, z0 + 0.58), (ac, v1 - 0.03, z0 + 0.58), 0.078, fabric, 12)
         if facing == "N":
-            g.add_box(u0 + 0.16, u1 - 0.16, v0, v0 + 0.15, z0 + 0.295, z0 + 0.82, fabric)
+            g.add_box(u0 + 0.16, u1 - 0.16, v0, v0 + 0.15, z0 + 0.295, z0 + 0.745, fabric)
+            g.add_tube((u0 + 0.18, v0 + 0.075, z0 + 0.745), (u1 - 0.18, v0 + 0.075, z0 + 0.745), 0.062, fabric, 14)
             cv0, cv1 = v0 + 0.16, v1 - 0.02
             bv = v0 + 0.22
             pv = v0 + 0.34
         else:
-            g.add_box(u0 + 0.16, u1 - 0.16, v1 - 0.15, v1, z0 + 0.295, z0 + 0.82, fabric)
+            g.add_box(u0 + 0.16, u1 - 0.16, v1 - 0.15, v1, z0 + 0.295, z0 + 0.745, fabric)
+            g.add_tube((u0 + 0.18, v1 - 0.075, z0 + 0.745), (u1 - 0.18, v1 - 0.075, z0 + 0.745), 0.062, fabric, 14)
             cv0, cv1 = v0 + 0.02, v1 - 0.16
             bv = v1 - 0.22
             pv = v1 - 0.34
@@ -2072,11 +2080,13 @@ def add_sofa(g: MeshGroup, u: float, v: float, z0: float, length: float, depth: 
             g.add_box(u0 + 0.02, u1 - 0.02, av0, av1, z0 + 0.295, z0 + 0.57, fabric)
             g.add_tube((u0 + 0.03, ac, z0 + 0.58), (u1 - 0.03, ac, z0 + 0.58), 0.078, fabric, 12)
         if facing == "E":
-            g.add_box(u0, u0 + 0.15, v0 + 0.16, v1 - 0.16, z0 + 0.295, z0 + 0.82, fabric)
+            g.add_box(u0, u0 + 0.15, v0 + 0.16, v1 - 0.16, z0 + 0.295, z0 + 0.745, fabric)
+            g.add_tube((u0 + 0.075, v0 + 0.18, z0 + 0.745), (u0 + 0.075, v1 - 0.18, z0 + 0.745), 0.062, fabric, 14)
             cu0, cu1 = u0 + 0.16, u1 - 0.02
             bu = u0 + 0.22; pu = u0 + 0.34
         else:
-            g.add_box(u1 - 0.15, u1, v0 + 0.16, v1 - 0.16, z0 + 0.295, z0 + 0.82, fabric)
+            g.add_box(u1 - 0.15, u1, v0 + 0.16, v1 - 0.16, z0 + 0.295, z0 + 0.745, fabric)
+            g.add_tube((u1 - 0.075, v0 + 0.18, z0 + 0.745), (u1 - 0.075, v1 - 0.18, z0 + 0.745), 0.062, fabric, 14)
             cu0, cu1 = u0 + 0.02, u1 - 0.16
             bu = u1 - 0.22; pu = u1 - 0.34
         nc = 3 if length >= 1.75 else (2 if length >= 1.25 else 1)
@@ -2751,8 +2761,17 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     sv0, sv1 = 3.55, 7.05
     # 4 Tubular stainless legs + cross-bracing
     for lu in (su0 + 0.06, su1 - 0.06):
+        # Outer legs run all the way up into the drainboard undersides (flanged mounting sockets, zero air gap!)
         for lv in (sv0 + 0.10, sv1 - 0.10):
-            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.012, Z_1_FLR + 0.56, 0.022, "PKS_Stainless", 10)
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.012, Z_1_FLR + 0.852, 0.022, "PKS_Stainless", 10)
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.828, Z_1_FLR + 0.851, 0.040, "PKS_Stainless", 12)
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.012, Z_1_FLR + 0.030, 0.030, "PKS_Chrome", 10)  # adjustable foot
+        # Inner legs carry the basin bowl floor
+        for lv in (4.27, 6.33):
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.012, Z_1_FLR + 0.562, 0.022, "PKS_Stainless", 10)
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.012, Z_1_FLR + 0.030, 0.030, "PKS_Chrome", 10)
+    for lv in (sv0 + 0.10, sv1 - 0.10):  # lower end stringers tie the outer leg pairs together
+        g_furn.add_tube((su0 + 0.06, lv, Z_1_FLR + 0.24), (su1 - 0.06, lv, Z_1_FLR + 0.24), 0.016, "PKS_Stainless", 8)
     g_furn.add_tube((su0 + 0.06, sv0 + 0.10, Z_1_FLR + 0.24), (su0 + 0.06, sv1 - 0.10, Z_1_FLR + 0.24), 0.016, "PKS_Stainless", 8)
     g_furn.add_tube((su1 - 0.06, sv0 + 0.10, Z_1_FLR + 0.24), (su1 - 0.06, sv1 - 0.10, Z_1_FLR + 0.24), 0.016, "PKS_Stainless", 8)
     # Recessed hollow sink basin floor (Z+0.56..0.60) + front/back aprons + 2 internal dividers + left/right fluted drainboards + backsplash!
@@ -2894,8 +2913,15 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(19.25, 19.64, 11.35, 13.95, Z_2_FLR + 1.48, Z_2_FLR + 1.52, "PKS_WhiteTrim")
     for du, dv, dm in ((19.44, 11.65, "PKS_DetergentBlue"), (19.44, 11.95, "PKS_DetergentOrg"),
                        (19.44, 12.55, "PKS_DetergentBlue"), (19.44, 13.35, "PKS_DetergentOrg")):
-        g_furn.add_box(du - 0.08, du + 0.08, dv - 0.07, dv + 0.07, Z_2_FLR + 1.528, Z_2_FLR + 1.80, dm)
-        g_furn.add_cyl(du, dv, Z_2_FLR + 1.805, Z_2_FLR + 1.85, 0.032, "PKS_WhiteTrim", 10)
+        # Molded HDPE detergent jug: tapered round-cornered body, sculpted shoulder, neck, ribbed cap & looped handle
+        zb = Z_2_FLR + 1.528
+        g_furn.add_cyl(du, dv, zb, zb + 0.20, 0.068, dm, 16, r_top=0.062)
+        g_furn.add_sphere(du, dv, zb + 0.20, 0.062, 0.062, 0.055, dm, 14, 8)
+        g_furn.add_cyl(du, dv, zb + 0.235, zb + 0.275, 0.030, dm, 12)
+        g_furn.add_cyl(du, dv, zb + 0.272, zb + 0.312, 0.036, "PKS_WhiteTrim", 12)
+        g_furn.add_tube((du - 0.050, dv, zb + 0.205), (du - 0.100, dv, zb + 0.185), 0.010, dm, 8)
+        g_furn.add_tube((du - 0.100, dv, zb + 0.185), (du - 0.100, dv, zb + 0.105), 0.010, dm, 8)
+        g_furn.add_tube((du - 0.100, dv, zb + 0.105), (du - 0.058, dv, zb + 0.090), 0.010, dm, 8)
     # North utility sink & stainless folding shelf (u=17.85..18.75, v=13.70..14.30)
     g_furn.add_box(17.85, 18.72, 13.72, 14.30, Z_2_FLR + 0.52, Z_2_FLR + 0.84, "PKS_Porcelain")
     g_furn.add_box(17.92, 18.65, 13.80, 14.22, Z_2_FLR + 0.844, Z_2_FLR + 0.86, "PKS_Stainless")
@@ -3068,6 +3094,142 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
                      [(18.90, 1.40, "N")], [(17.82, 18.52, 4.20, 5.32, "E")])
     add_communal_bathroom(g_int, g_furn, 17.74, 22.68, 5.54, 10.86, Z_3_FLR, Z_3_CLG_S, "3F")
 
+
+# ==============================================================================
+# 7b. GEOMETRY-DRIVEN CONTINUOUS BASEBOARD + CROWN COMPLETION PASS (review_r02 F02)
+# ==============================================================================
+MILLWORK_EXCLUDE_UV = [   # (u0, u1, v0, v1, applies_to)  applies_to: "both" | "base"
+    (17.60, 22.80, 5.40, 10.95, "both"),    # 2F/3F communal baths (tiled walls)
+    (10.80, 18.50, 33.70, 37.70, "both"),   # 1F bath (tiled)
+    (15.00, 22.70, 0.30, 8.40, "both"),     # 1F commercial kitchen (tile / stainless)
+    (9.00, 10.80, 20.00, 24.70, "both"),    # front-entrance portal reveals (exterior door casing)
+    (16.60, 17.80, 22.00, 24.40, "base"),   # Great Room limestone fireplace + hearth (sits on the wall)
+]
+FLOOR_ZONES = [(Z_1_FLR, (Z_1_CLG,)), (Z_2_FLR, (Z_2_CLG,)), (Z_3_FLR, (Z_3_CLG_S, Z_3_CLG_M))]
+SOUTH_WING_V_MAX = 10.95   # South Wing (9.20 ceiling) lies at v <= 10.88; Main House 3F (9.54 ceiling) at v >= 11.22
+MAIN_HOUSE_V_MIN = 11.15
+CORNER_INSET_V = 0.026     # V-axis runs stop short of the perpendicular U-axis run's 24 mm trim at inside corners
+
+def _merge_iv(ivs, gap=0.03):
+    ivs = sorted(ivs)
+    out = []
+    for a, b in ivs:
+        if out and a <= out[-1][1] + gap:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+def _subtract_iv(base, cuts):
+    res = []
+    for a, b in base:
+        segs = [[a, b]]
+        for c0, c1 in cuts:
+            nxt = []
+            for x0, x1 in segs:
+                if c1 <= x0 or c0 >= x1:
+                    nxt.append([x0, x1])
+                else:
+                    if c0 > x0: nxt.append([x0, c0])
+                    if c1 < x1: nxt.append([c1, x1])
+            segs = nxt
+        res.extend(segs)
+    return res
+
+def add_missing_millwork(g_src_list, g_out: MeshGroup):
+    """Scan every vertical interior plaster wall face; wherever a baseboard (floor) or crown (ceiling) run is
+    missing, add one that is continuous to the corners and stops only at door / cased-opening casings."""
+    wall_mats = {"PKS_PlasterWall", "PKS_LibraryWall", "PKS_ChapterWall"}
+    groups = {}   # (axis, plane_cm, out_dir) -> list of (s0, s1, z0, z1, plane)
+    for g in g_src_list:
+        for f in g.bm.faces:
+            if g.mat_list[f.material_index] not in wall_mats:
+                continue
+            f.normal_update()
+            n = f.normal
+            if abs(n.z) > 0.02:
+                continue
+            nu = n.x * COS_T + n.y * SIN_T
+            nv = -n.x * SIN_T + n.y * COS_T
+            pts = [world_to_uv(v.co.x, v.co.y) for v in f.verts]
+            zs = [v.co.z for v in f.verts]
+            us = [p[0] for p in pts]; vs = [p[1] for p in pts]
+            if abs(nu) > 0.98:
+                axis, plane, s0, s1, od = "V", sum(us) / len(us), min(vs), max(vs), (1 if nu > 0 else -1)
+            elif abs(nv) > 0.98:
+                axis, plane, s0, s1, od = "U", sum(vs) / len(vs), min(us), max(us), (1 if nv > 0 else -1)
+            else:
+                continue
+            if s1 - s0 < 0.20:
+                continue
+            groups.setdefault((axis, round(plane, 2), od), []).append((s0, s1, min(zs), max(zs), plane))
+    n_base = n_crown = 0
+
+    def excluded(axis, plane, od, s_a, s_b, kind):
+        sm = 0.5 * (s_a + s_b)
+        pu, pv = (plane + od * 0.05, sm) if axis == "V" else (sm, plane + od * 0.05)
+        return any(x0 <= pu <= x1 and y0 <= pv <= y1 and (ap == "both" or kind == "base")
+                   for x0, x1, y0, y1, ap in MILLWORK_EXCLUDE_UV)
+
+    def emit_runs(axis, plane, od, merged, cov, blk, flr, clg, kind):
+        nonlocal n_base, n_crown
+        # a run end is "natural" (a real inside corner) when it coincides with the end of the merged wall interval
+        runs = _subtract_iv(merged, cov)
+        runs = _subtract_iv(runs, blk)
+        for a, b in runs:
+            if b - a < 0.03:
+                continue
+            nat_a = any(abs(a - A) < 1e-6 for A, _ in merged)
+            nat_b = any(abs(b - B) < 1e-6 for _, B in merged)
+            if axis == "V":
+                a2 = a + (CORNER_INSET_V if nat_a else 0.0)
+                b2 = b - (CORNER_INSET_V if nat_b else 0.0)
+            else:
+                a2, b2 = a, b
+            if b2 - a2 < 0.03 or excluded(axis, plane, od, a2, b2, kind):
+                continue
+            _emit_millwork(g_out, axis, plane, od, a2, b2, flr, clg, base=(kind == "base"), crown=(kind == "crown"))
+            if kind == "base": n_base += 1
+            else: n_crown += 1
+            if os.environ.get("PKS_DEBUG"):
+                print(f"{kind.upper()} {axis} plane={plane:.3f} od={od:+d} s=[{a2:.2f},{b2:.2f}] flr={flr} clg={clg}")
+
+    for (axis, _pc, od), faces in groups.items():
+        plane = sum(f[4] for f in faces) / len(faces)
+        for flr, clgs in FLOOR_ZONES:
+            cov = [(r[3] + 0.01, r[4] - 0.01) for r in MILLWORK_REG
+                   if r[0] == axis and r[2] == od and abs(r[1] - plane) < 0.04 and abs(r[5] - flr) < 0.02]
+            blk = [(b[3], b[4]) for b in OPENING_BLOCKERS
+                   if b[0] == axis and b[1] - 0.05 <= plane <= b[2] + 0.05]
+            if axis == "U" and abs(plane - 0.34) < 0.05 and flr == Z_1_FLR:
+                blk = blk + [(12.40, 14.40)]   # South Garden patio-door casing (interior casing boxes)
+            base_iv = [(f[0], f[1]) for f in faces if f[2] <= flr + 0.02 and f[3] >= flr + 0.20 and f[2] >= flr - 3.4]
+            merged = [m for m in _merge_iv(base_iv) if m[1] - m[0] >= 0.60]
+            emit_runs(axis, plane, od, merged, cov, blk, flr, None, "base")
+            for clg in clgs:
+                civ = [(f[0], f[1]) for f in faces if f[2] <= clg - 0.12 and f[3] >= clg - 0.005 and f[2] >= flr - 0.5]
+                if flr == Z_3_FLR:   # split 3F between South Wing (9.20) and Main House (9.54) ceilings by v
+                    lo, hi = (-1e9, SOUTH_WING_V_MAX) if clg == Z_3_CLG_S else (MAIN_HOUSE_V_MIN, 1e9)
+                    if axis == "U":
+                        civ = civ if lo <= plane <= hi else []
+                    else:
+                        civ = [(max(a, lo), min(b, hi)) for a, b in civ if min(b, hi) - max(a, lo) > 0.2]
+                cm = [m for m in _merge_iv(civ) if m[1] - m[0] >= 0.60]
+                emit_runs(axis, plane, od, cm, cov, [], flr, clg, "crown")
+    print(f"[millwork pass] added {n_base} baseboard runs, {n_crown} crown runs")
+
+def _emit_millwork(g, axis, wall_face, out_dir, s0, s1, z_flr, z_clg, base: bool, crown: bool):
+    def _strip(d0, d1, za, zb):
+        c0, c1 = (wall_face + d0, wall_face + d1) if out_dir > 0 else (wall_face - d1, wall_face - d0)
+        if axis == "U":
+            g.add_box(s0, s1, c0, c1, za, zb, "PKS_WhiteTrim")
+        else:
+            g.add_box(c0, c1, s0, s1, za, zb, "PKS_WhiteTrim")
+    if base:
+        _strip(0.008, 0.024, z_flr + 0.014, z_flr + 0.125)
+    if crown:
+        _strip(0.008, 0.032, z_clg - 0.090, z_clg - 0.010)
+
 # ==============================================================================
 # 8. SCENE ASSEMBLY, NATIVE CYCLES LIGHT CREATION & SAVE
 # ==============================================================================
@@ -3095,6 +3257,8 @@ def build_all():
 
     build_materials()
     LIGHTS_SPEC.clear()
+    MILLWORK_REG.clear()
+    OPENING_BLOCKERS.clear()
 
     g_shell = MeshGroup("PKS_ExteriorShell")
     g_roof  = MeshGroup("PKS_Roofs")
@@ -3105,6 +3269,7 @@ def build_all():
 
     build_exterior(g_shell, g_roof, g_trim, g_glass, scene)
     build_interior(g_int, g_furn)
+    add_missing_millwork([g_int, g_shell], g_furn)
 
     objs = [grp.finalize(coll, root) for grp in (g_shell, g_roof, g_trim, g_glass, g_int, g_furn)]
 
