@@ -1,0 +1,270 @@
+{
+  "building_id": "ross_ade",
+  "building_name": "Ross-Ade Stadium (STDM; 850 Steven C. Beering Drive)",
+  "mode": "exterior_only",
+  "target_reference_condition": "Contemporary post-Phase-1 Renovation (Autumn 2023 - 2026) condition rotated 15.19 deg CCW from due North: single continuous sunken-to-steel horseshoe bowl (Sections 101-130, +0.95 m inner wall, +9.50 m mid-bowl cross-aisle & 360-deg concourse, +17.25 m top seats / +18.50 m upper rim), 6-level 2001-2003 HNTB West Pavilion (+41.55 m cambered silver roof, +43.15 m 360-ft light catwalk, +45.14 m central Gate K penthouse), 9 perimeter red-brick concourse pavilions (+13.70 m coping) & 4 North tensile canopies (+14.90 m), 2017 Musco 11-column East Light Truss Bridge (+41.80 m) & 4 corner monopoles (+41.86 m N, +46.54 m S), 2019 375-ft North LED ribbon board, 2020 45.82x17.30 m Rohrman Video Board on 4 columns, 2023 Populous South End Zone (Sections 31-34, 132-138, Junction Terrace, +9.50 m concourse bridge, SE Tyler Trent Student Gate), 2023 NE Tiller Tunnel & The Rail Yard (between Sections 112 & 113) with giant gold TILLER parapet letters, and 4 historic 1924 South Gate brick ticket booths (STDM1-4). Exclude separate campus buildings FID 216 (RAD, 2024 Athlete Dining) and FID 231 (RALR).",
+  "distinct_viewpoint_count": 14,
+  "duplicate_or_derived_views_excluded_from_count": [
+    "Esri World Imagery Z20 mosaic S03 (same Feb 11, 2023 Indiana GIO aerial sortie as S01/S02; grouped into VP-01)",
+    "Smoot Construction 7559-G.jpg, 7559-J.jpg, 7559-02..05.jpg (adjacent camera angles on Beering Dr and bowl duplicating S10/VP-06, S11/VP-07, and S12/VP-08; retained in cache/ross_ade/refs/smoot/ only)",
+    "Wikimedia Commons C07_RossAde.JPG (2007 SW-to-NE bowl snapshot superseded by higher-resolution 2021 S06 and 2023 S08/S14/S16B)",
+    "Purdue Athletics PF02 (20230902_FB_FresnoSt_JF_9975.jpg — crowd closeup duplicating PF01/PF03/PF04)",
+    "Populous / Summit architectural design renderings in S18 Tiles A, B, C (3-stadium-view-above-gate-a, 7-team-entrance, 9-student-athlete-dining — explicitly excluded from photographic viewpoint count per research_standard.md and used only as labeled design-study supplements)",
+    "Smoot Construction interior photos S19 Tiles A-D (used strictly for through-glazing interior backing documentation, excluded from exterior camera count)"
+  ],
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_ids": ["S01", "S02", "S03", "S04", "S20"],
+      "description": "Near-nadir Feb 2023 3-inch leaf-off Indiana GIO orthophoto, Purdue CAD GIS FID 212 vector footprint, & 2018 USGS 3DEP QL2 LiDAR point cloud across full stadium & athletics precinct",
+      "camera_position_local_m_est": [0.0, 0.0, 1800.0],
+      "camera_position_campus_m_est": [-403.2, 805.2, 1800.0],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 1800.0,
+      "camera_height_above_local_grade_m_est": 1800.0,
+      "perspective": "near-nadir aerial orthophoto (EPSG:3857) + orthographic LiDAR heightmap & cross-sections",
+      "capture_date": "2023-02-11 (ortho) / 2018 (LiDAR) / 2024-2026 (CAD GIS)",
+      "faces_covered": [
+        "15.19 deg CCW stadium footprint, West Pavilion cambered roof & +45.14 m Gate K penthouse, all 9 concourse brick pavilion roofs, 4 North tensile canopies, 11-column East Light Truss, 4 corner monopoles, STDM1-4 South Gate booths, and active Feb 2023 excavation trenches of South End Zone & NE Tiller Tunnel"
+      ],
+      "local_files": [
+        "audit/ross_ade/second_pass/sources/S01_indianamap_2023_ortho_tight.jpg",
+        "audit/ross_ade/second_pass/sources/S01b_indianamap_2023_gis_cad_overlay.jpg",
+        "audit/ross_ade/second_pass/sources/S02_indianamap_2023_ortho_context.jpg",
+        "audit/ross_ade/second_pass/sources/S03_esri_z20_ross_ade_mosaic.jpg",
+        "audit/ross_ade/second_pass/sources/S04_lidar_2018_heightmap_and_sections.jpg"
+      ],
+      "visibility_limits": "Feb 2023 ortho predates Sept 2023 completion of SEZ & Tiller Tunnel; completed state verified by VP-04, VP-05, VP-09, VP-10, VP-11."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_ids": ["S06"],
+      "description": "High NNW drone aerial looking SSE across Ross-Ade Drive, North exterior steel bowl & rim signage, West Pavilion, East 11-pole Light Truss, and 2020 Rohrman Board",
+      "camera_position_local_m_est": [-65.0, 235.0, 95.0],
+      "camera_position_campus_m_est": [-468.2, 1040.2, 95.0],
+      "heading_deg_est": 162.0,
+      "distance_m_est": 245.0,
+      "camera_height_above_local_grade_m_est": 85.5,
+      "perspective": "elevated NNW-to-SSE aerial hero",
+      "capture_date": "2021-06-27",
+      "faces_covered": [
+        "North exterior open black steel upper-bowl framing, curved North dark fascia with ROHRMAN FIELD / ROSS-ADE STADIUM & 2 Motion P logos, 4 white tensile canopies at Gates F & G, N/NW/NE concourse brick pavilions, West Pavilion N end & E field facade, 11-pole East Light Truss, 4 corner monopoles, and 2020 Rohrman Board N screen"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S06_commons_2021_north_aerial_hero.jpg"],
+      "visibility_limits": "Captured summer 2021 before 2023 SEZ & NE Tiller Tunnel; resolved by VP-04 & VP-09."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_ids": ["S07"],
+      "description": "High SSE drone aerial looking NNW across Mackey/South Plaza, 4 historic 1924 brick ticket booths (STDM1-4), full 30-section horseshoe bowl, and West Pavilion",
+      "camera_position_local_m_est": [95.0, -255.0, 115.0],
+      "camera_position_campus_m_est": [-308.2, 550.2, 115.0],
+      "heading_deg_est": 338.0,
+      "distance_m_est": 265.0,
+      "camera_height_above_local_grade_m_est": 113.5,
+      "perspective": "elevated SSE-to-NNW aerial oblique",
+      "capture_date": "c. 2016",
+      "faces_covered": [
+        "4 historic 1924 South Gate ticket booths STDM1-4, full 30-section lower/upper horseshoe bowl & +9.5 m cross-aisle, PURDUE north lower-bowl lettering, East concourse brick pavilions PAV-E1..SE, and West Pavilion S end & E field facade"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S07_mahlmann_south_aerial_bowl_pavilion.jpg"],
+      "visibility_limits": "Pre-2017 lights & pre-2020/2023 South End Zone; used strictly for unchanged horseshoe bowl, Pavilion, East pavilions, and STDM1-4."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_ids": ["S08"],
+      "description": "Elevated NW bowl-rim / low-drone view on Sept 1, 2023 looking SE across completed 2023 South End Zone, Rohrman Board, East 11-pole Light Truss, and NE Tiller Tunnel",
+      "camera_position_local_m_est": [-90.0, 85.0, 58.0],
+      "camera_position_campus_m_est": [-493.2, 890.2, 58.0],
+      "heading_deg_est": 145.0,
+      "distance_m_est": 160.0,
+      "camera_height_above_local_grade_m_est": 44.0,
+      "perspective": "elevated NW-to-SE oblique across bowl",
+      "capture_date": "2023-09-01",
+      "faces_covered": [
+        "Completed 2023 South End Zone (Sections 31-34 band benches, 132-138 student rail seating & central patio, SW Junction Terrace), Rohrman Board on 4 columns, full East bowl + 11-pole Light Truss + East concourse brick pavilions, and NE Tiller Tunnel cut with gold TILLER parapet letters"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S08_purdue_2023_sep01_completed_sez_aerial.jpg"],
+      "visibility_limits": "Camera sits near NW corner of West Pavilion, cropping Pavilion street face (covered by VP-06 & VP-07)."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_ids": ["S09"],
+      "description": "Autumn 2023 NW drone oblique above Beering Drive showing West Pavilion cambered roof & +45.14 m penthouse, completed 2023 SEZ concourse ring, and East sideline",
+      "camera_position_local_m_est": [-135.0, 110.0, 82.0],
+      "camera_position_campus_m_est": [-538.2, 915.2, 82.0],
+      "heading_deg_est": 140.0,
+      "distance_m_est": 195.0,
+      "camera_height_above_local_grade_m_est": 68.0,
+      "perspective": "elevated NW-to-SE stadium oblique",
+      "capture_date": "Autumn 2023",
+      "faces_covered": [
+        "West Pavilion cambered standing-seam roof, +45.14 m central Gate K penthouse, 360-ft East roof light catwalk, completed 2023 South End Zone wraparound concourse, Rohrman Board, and East concourse buildings"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S09_summit_2023_gameday_sez_aerial_oblique.jpg"],
+      "visibility_limits": "South exterior under-concourse wall faces away from camera (covered by VP-10 & S18A)."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_ids": ["S10"],
+      "description": "Eye-level SW street oblique from Steven C. Beering Drive looking NNE along West Pavilion street facade, Gate K VIP tower, South colonnade, and South end wall",
+      "camera_position_local_m_est": [-128.0, -102.0, 8.5],
+      "camera_position_campus_m_est": [-531.2, 703.2, 8.5],
+      "heading_deg_est": 28.0,
+      "distance_m_est": 62.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "two-point SW architectural street oblique",
+      "capture_date": "c. 2003-2004",
+      "faces_covered": [
+        "West Pavilion West Beering Dr facade: central projecting Gate K VIP tower (twin brick/metal piers + 4x8 curtainwall + Motion P), South 3-bay double-height colonnade (2 round silver columns + recessed curtainwall), 2-story silver Alucobond upper mass with 2 horizontal ribbon windows, and South end wall vertical glass slot + Motion P"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S10_smoot_west_pavilion_sw_street_oblique.jpg"],
+      "visibility_limits": "Foreshortens North colonnade beyond Gate K; resolved symmetrically by VP-07 (S11)."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_ids": ["S11"],
+      "description": "Eye-level NW hilltop street oblique from Steven C. Beering Drive looking SE at West Pavilion North end wall, North colonnade, Gate K tower, and NW Gate H/I concourse",
+      "camera_position_local_m_est": [-152.0, 52.0, 15.5],
+      "camera_position_campus_m_est": [-555.2, 857.2, 15.5],
+      "heading_deg_est": 132.0,
+      "distance_m_est": 68.0,
+      "camera_height_above_local_grade_m_est": 1.8,
+      "perspective": "two-point NW architectural street oblique",
+      "capture_date": "c. 2003-2004",
+      "faces_covered": [
+        "West Pavilion North end wall (red-brick base with dark-brick & limestone bands, silver metal upper cladding, vertical dark glass slot with Motion P, NE cantilevered field-glass corner), North 3-bay double-height colonnade, Gate K tower, and NW grass hillside slope to Gate H/I"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S11_smoot_west_pavilion_nw_street_oblique.jpg"],
+      "visibility_limits": "South half past Gate K foreshortened; resolved by VP-06 (S10)."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_ids": ["S12", "S13"],
+      "description": "Frontal & close NE-to-WSW cross-bowl architectural views of West Pavilion East field facade & West sideline lower/upper seating sections (101-110)",
+      "camera_position_local_m_est": [68.0, -3.0, 16.0],
+      "camera_position_campus_m_est": [-335.2, 802.2, 16.0],
+      "heading_deg_est": 255.0,
+      "distance_m_est": 145.0,
+      "camera_height_above_local_grade_m_est": 16.0,
+      "perspective": "orthogonal frontal East-to-West elevation (S13) + close field-level oblique (S12)",
+      "capture_date": "2004 (S12) / 2011-08-22 (S13)",
+      "faces_covered": [
+        "Full 8-bay East field elevation of West Pavilion: F02 covered Gold Club Terrace, F03 recessed Club glass ribbon, F04 & F05 18-suite 3-pane curtainwalls, F06 2-bay S VIP glass (PURDUE UNIVERSITY) + 4-bay central Shively Media Center press strip + 2-bay N VIP glass (ROSS-ADE STADIUM), plus West bowl vomitories & gold upper Sections 104-107"
+      ],
+      "local_files": [
+        "audit/ross_ade/second_pass/sources/S12_smoot_west_pavilion_east_field_facade.jpg",
+        "audit/ross_ade/second_pass/sources/S13_commons_west_pavilion_frontal_elevation.jpg"
+      ],
+      "visibility_limits": "Pre-2017 roof light catwalk; catwalk added along identical East roof fascia in VP-05 & VP-12."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_ids": ["S14"],
+      "description": "Field-level & mid-bowl SW-to-NE views into completed Sept 2023 NE Tiller Tunnel arched concrete portal, The Rail Yard 6-tier deck, Boilermaker Special pad, and gold TILLER letters",
+      "camera_position_local_m_est": [-8.0, 12.0, 2.0],
+      "camera_position_campus_m_est": [-411.2, 817.2, 2.0],
+      "heading_deg_est": 38.0,
+      "distance_m_est": 58.0,
+      "camera_height_above_local_grade_m_est": 2.0,
+      "perspective": "frontal & close field-level views into NE bowl cut (Sections 112-113)",
+      "capture_date": "2023-09-02 to 2023-10",
+      "faces_covered": [
+        "Board-formed dark grey concrete Tiller Tunnel portal (6.4 m arch, double gates, gold Motion P, sloped flank retaining walls), 6-row stepped Rail Yard table/drink-rail seating above tunnel, upper Special pad, gold TILLER / TUNNEL parapet signage, and adjacent 375-ft North LED ribbon board"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S14_purdue_tiller_tunnel_and_railyard_2023.jpg"],
+      "visibility_limits": "Shows stadium-interior portal of Tiller Tunnel; outer Kozuch berm portal documented by S01 & S18B."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_ids": ["S15"],
+      "description": "Eye-level SE plaza & Wooden Drive views looking NW at Tyler Trent Student Gate wrought-iron arch, stepped concrete retaining wall, and South rear cladding of 2020 Rohrman Video Board",
+      "camera_position_local_m_est": [62.0, -142.0, 3.0],
+      "camera_position_campus_m_est": [-341.2, 663.2, 3.0],
+      "heading_deg_est": 318.0,
+      "distance_m_est": 42.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "eye-level SE exterior approach (Tiles B & C) + N frontal scoreboard elevation (Tile A)",
+      "capture_date": "2020-10 (Tile A) / 2023-10 (Tiles B & C)",
+      "faces_covered": [
+        "Tyler Trent Student Gate black wrought-iron arch with gold TYLER TRENT T2 STUDENT GATE lettering on cylindrical concrete piers, stepped concrete retaining wall, Rohrman Board 4 rectangular dark steel columns, and South rear dark metal panel facade with ROHRMAN FIELD / ROSS-ADE STADIUM & giant Motion P"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S15_purdue_rohrman_board_and_tyler_trent_gate.jpg"],
+      "visibility_limits": "Under-bridge ground doors further west under Rohrman Board partially shadowed; supplemented by S18A."
+    },
+    {
+      "viewpoint_id": "VP-11",
+      "source_ids": ["S15", "S16"],
+      "description": "Elevated gameday views from inside completed Sept 2, 2023 South End Zone upper patio (S15D) and SW Junction Terrace (S16B) looking North & NE across Rohrman Field",
+      "camera_position_local_m_est": [-32.0, -102.0, 10.8],
+      "camera_position_campus_m_est": [-435.2, 703.2, 10.8],
+      "heading_deg_est": 15.0,
+      "distance_m_est": 135.0,
+      "camera_height_above_local_grade_m_est": 9.5,
+      "perspective": "elevated concourse/terrace views from S & SW across bowl",
+      "capture_date": "2023-09-02",
+      "faces_covered": [
+        "2023 SEZ white-topped drink-rail patio counters (S15D), SW Junction Terrace black high-top tables & picket guardrails (S16B), Section 31 band aisle, BOILERMAKERS & PURDUE black/gold endzones, West Pavilion East glass, 11-pole East Light Truss, 375-ft North LED ribbon board, and NE TILLER letters"
+      ],
+      "local_files": [
+        "audit/ross_ade/second_pass/sources/S15_purdue_rohrman_board_and_tyler_trent_gate.jpg",
+        "audit/ross_ade/second_pass/sources/S16_purdue_night_lights_and_pavilion_views.jpg"
+      ],
+      "visibility_limits": "Interior bowl views only."
+    },
+    {
+      "viewpoint_id": "VP-12",
+      "source_ids": ["S16"],
+      "description": "North upper-bowl night view looking SSE between illuminated 11-pole East Light Truss & 360-ft West Pavilion catwalk (S16A), dusk Pavilion glow (S16C), and close SSW-to-NNE Pavilion SE corner detail (S16D)",
+      "camera_position_local_m_est": [-22.0, 62.0, 16.0],
+      "camera_position_campus_m_est": [-425.2, 867.2, 16.0],
+      "heading_deg_est": 165.0,
+      "distance_m_est": 150.0,
+      "camera_height_above_local_grade_m_est": 16.0,
+      "perspective": "axial night bowl view (Tile A), dusk NE-to-SW view (Tile C), & close SE Pavilion upward oblique (Tile D)",
+      "capture_date": "2004 (Tile C) / 2017-2022 (Tiles A, D)",
+      "faces_covered": [
+        "All 11 tubular columns & 360-ft horizontal box truss of East Musco light bridge, 360-ft West Pavilion roof light catwalk, Pavilion S end return & 1-bay (3-pane) SE glass corner wrap across F03-F06, and ~3200 K warm interior ceiling glow"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S16_purdue_night_lights_and_pavilion_views.jpg"],
+      "visibility_limits": "Night exposure in Tile A silhouettes lower bowl seats; resolved by daylight views VP-04 & VP-08."
+    },
+    {
+      "viewpoint_id": "VP-13",
+      "source_ids": ["S17"],
+      "description": "Eye-level ENE exterior context view from Kozuch practice field looking WSW across John R. Wooden Drive & NE grassy berm toward Ross-Ade Stadium",
+      "camera_position_local_m_est": [210.0, 125.0, 11.0],
+      "camera_position_campus_m_est": [-193.2, 930.2, 11.0],
+      "heading_deg_est": 242.0,
+      "distance_m_est": 230.0,
+      "camera_height_above_local_grade_m_est": 1.8,
+      "perspective": "distant eye-level ENE-to-WSW precinct context",
+      "capture_date": "2018",
+      "faces_covered": [
+        "NE grassy hillside berm (+9.2 m), NE concourse red-brick pavilions with buff limestone coping, exposed black structural steel framing of NE/N upper bowl, rear elevation of 11-pole East Light Truss & NE/NW monopoles, and West Pavilion skyline"
+      ],
+      "local_files": ["audit/ross_ade/second_pass/sources/S17_populous_northeast_context_from_kozuch.jpg"],
+      "visibility_limits": "Pre-2023 NE Tiller Tunnel berm trench & pre-2024 neighboring RAD building."
+    },
+    {
+      "viewpoint_id": "VP-14",
+      "source_ids": ["S05", "S18"],
+      "description": "Official 2025/2026 Purdue Athletics Gate & Section plan diagram (S05) and 2023 Populous bowl radial diagram (S18D)",
+      "camera_position_local_m_est": [0.0, 0.0, 1000.0],
+      "camera_position_campus_m_est": [-403.2, 805.2, 1000.0],
+      "heading_deg_est": 164.8,
+      "distance_m_est": 1000.0,
+      "camera_height_above_local_grade_m_est": 1000.0,
+      "perspective": "orthographic official stadium plan diagrams",
+      "capture_date": "2023 (S18D) / 2025-08-26 (S05)",
+      "faces_covered": [
+        "Authoritative spatial index of Gates A-M, EE, GG, Sections 101-138 & 31-34, Junction Terrace, NE Tiller Tunnel & Rail Yard cut between Sections 112-113, and concourse restroom/concession pavilions"
+      ],
+      "local_files": [
+        "audit/ross_ade/second_pass/sources/S05_purdue_2026_official_gate_section_map.jpg",
+        "audit/ross_ade/second_pass/sources/S18_purdue_sez_and_dining_design_studies.jpg"
+      ],
+      "visibility_limits": "2D schematic plan; 3D coordinates & heights taken from S01, S04, and S20."
+    }
+  ]
+}
