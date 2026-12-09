@@ -1,0 +1,90 @@
+{
+  "asset_id": "massing_purdue_football_performance_complex_f106c29",
+  "source_count": 12,
+  "sources": [
+    {
+      "file": "esri_aerial_kfpc_z18_context.jpg",
+      "bytes": 519946,
+      "sha256": "0638adeabe53285fbdfa2aa92883a724f9a2711f1e3a5201d5c1b5a302d98316",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "note": "Esri World Imagery wider athletics context (Ross-Ade, Mollenkopf, outdoor practice fields, John R Wooden Dr)"
+    },
+    {
+      "file": "esri_aerial_kfpc_z19_detail.jpg",
+      "bytes": 348181,
+      "sha256": "25b3a5434929ddf19e6e69d0dbee72e9583d7df5b651d3341d02bb91c0d47312",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "note": "Esri World Imagery tight roof, West plaza planters & South turf lane detail"
+    },
+    {
+      "file": "frp_kfpc_entrance_photo.jpg",
+      "bytes": 144658,
+      "sha256": "bdc0261514cc5d27bfe7cde6f7b9254e881aa1932622330ea21d44c2326cb054",
+      "url": "https://frpinc.com/projects/purdue-university-football-performance-complex/",
+      "note": "FRP Inc. West entrance hero photo: champagne wing canopy, 5 parallel splayed stainless columns, 1228 & KOZUCH sign"
+    },
+    {
+      "file": "populous_01_ext_hero_radecic.jpg",
+      "bytes": 475166,
+      "sha256": "0409ac9733b8cebd12fdfd6f450fe8dea05c0b3f4673f0eac4bc3f054f56decd",
+      "url": "https://populous.com/uploads/2018/01/PUTF_0301_ChristyRadecic.jpg",
+      "note": "Populous official NW prow & 2F outdoor recruiting balcony w/ cable railing under golden-bronze soffit"
+    },
+    {
+      "file": "populous_02_radecic_0248.jpg",
+      "bytes": 218149,
+      "sha256": "7d16ef565fb69b43ba6750613a6b54ed61e551fd57ebe50adc0cb1ff7f28a294",
+      "url": "https://populous.com/uploads/2018/01/PUTF_0248_ChristyRadecic-1200x900-c-center.jpg",
+      "note": "Populous official full North elevation panorama across practice fields showing V-inflected roofline & 3-level glazing"
+    },
+    {
+      "file": "populous_03_welcome_lobby.jpg",
+      "bytes": 177835,
+      "sha256": "18ef582fc546ad190d4d9a62eed299156cf5de6ab8eb91d689a01ff0e1266ca5",
+      "url": "https://populous.com/uploads/2018/01/Purdue_Football_Complex_Welcome-1200x900-c-center.jpg",
+      "note": "Populous official interior photo of 3-story Blake Lobby: LED schedule wall, PURDUE FOOTBALL BLAKE LOBBY, Cradle of QBs & lounge"
+    },
+    {
+      "file": "populous_04_training_1.jpg",
+      "bytes": 192920,
+      "sha256": "57a6495259d6ec2fe0076df10d13d79982f57d2af41bbd3f123876f41a5929e0",
+      "url": "https://populous.com/uploads/2018/01/Purdue_Training_Populous_1-1200x900-c-center.jpeg",
+      "note": "Populous official North facade & outdoor turf practice field scale reference with players"
+    },
+    {
+      "file": "populous_05_training_2.jpg",
+      "bytes": 173202,
+      "sha256": "6d9b9de0e352ac0861e73f4ab1e35f7db636a08faaaa53e7116a8e9349972ee7",
+      "url": "https://populous.com/uploads/2018/01/Purdue_Training_Populous-2-1200x900-c-center.jpeg",
+      "note": "Populous official interior photo of Hydrotherapy Recovery Suite: twin mosaic plunge pools, dark tile pier, Motion P & gold PURDUE FOOTBALL walls"
+    },
+    {
+      "file": "populous_06_mobile_hero.jpg",
+      "bytes": 164062,
+      "sha256": "ffb3433726952521583b0f0d8f3a8d52b8072186b46a15d570ea99197bfe2dcd",
+      "url": "https://populous.com/uploads/2018/01/PurdueFootballComplex_Populous_mobile.jpg",
+      "note": "Populous official close-up of NW Motion P aerospace fin, 1228 fascia, splayed stainless column & Blake Lobby interior"
+    },
+    {
+      "file": "purdue_athletics_kfpc_exterior.jpg",
+      "bytes": 121705,
+      "sha256": "0b2db53ef67340ef3d7e579c2694cc34c1a605bf759a184e11aa7e3b10b43da4",
+      "url": "https://purduesports.com/facilities/kozuch-football-performance-complex",
+      "note": "Purdue Athletics official NW prow hero photo: giant black Motion P fin, 1228 corner, 5 splayed columns"
+    },
+    {
+      "file": "purdue_gis_fpc_fid1202.geojson",
+      "bytes": 2355,
+      "sha256": "12cde2fca2a961dd3cec831cec5f1fd3ebc6cb617a84216c8ee62c6a7ec641d6",
+      "url": "https://mapsweb.lib.purdue.edu/arcgis/rest/services/Purdue/campus/MapServer/0/query?where=OBJECTID%3D1202&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "note": "Authoritative Purdue GIS Layer 0 FID 1202 (FPC, 22 vertices, 115,053 sq ft)"
+    },
+    {
+      "file": "lidar_2018_3dep_samples.json",
+      "bytes": 277,
+      "sha256": "73e4a6a3b0f5061aa85f8aac4deb598d460c4f26bbd784ef157470799a76fa14",
+      "url": "https://epqs.nationalmap.gov/v1/json",
+      "note": "Bare-earth site datum at Kozuch FPC; roof heights calibrated photogrammetrically to 11.65-14.55 m AGL matching Populous photos & manifest Z=[0.0, 14.55]"
+    }
+  ]
+}

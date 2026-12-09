@@ -1,0 +1,7 @@
+{
+  "provider": "USGS 3DEP EPQS v1",
+  "lon": -86.9168,
+  "lat": 40.43625,
+  "bare_earth_elevation_m": 199.53,
+  "note": "Bare-earth site datum at Kozuch FPC; roof heights calibrated photogrammetrically to 11.65-14.55 m AGL matching Populous photos & manifest Z=[0.0, 14.55]"
+}
