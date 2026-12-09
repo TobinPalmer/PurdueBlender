@@ -2,8 +2,8 @@
   "building_id": "kappa_delta",
   "name": "Kappa Delta (Theta Nu Chapter)",
   "address": "358 Northwestern Avenue, West Lafayette, IN 47906",
-  "compiled": "2026-12-08",
-  "compiled_by": "Rossen second-pass research agent (exterior-only mode, brief 1.6 / addendum C)",
+  "compiled": "2026-12-09 (updated with S15-S25 interior evidence)",
+  "compiled_by": "Rossen second-pass research agent (exterior 2026-12-08 + interior 2026-12-09, AGENT.md 10/10 exterior+interior standard)",
   "local_frame": "Asset coordinates are metres (+X east, +Y north, +Z up) centred on placement_origin_xy_m = [379.0652355612492, -12.38651211152874] (approx lon -86.90923045, lat 40.42728845). Building-aligned plan axes: u_axis = [+0.633795, -0.773501] (bearing 140.67 deg, from NW Fowler front u=-17.46 m to SE parking lot u=+17.45 m, total span 34.91 m) and v_axis = [+0.773501, +0.633795] (bearing 50.67 deg, from SW Northwestern front v=-11.27 m to NE rear alley v=+11.80 m, main span 22.44 m).",
   "sources": [
     {
@@ -15,7 +15,11 @@
       "author_license": "Wells & Wells Construction, Inc.; copyright reserved; retained as downscaled research reference",
       "retrieved": "2026-10-30 (repo snapshot); re-indexed 2026-12-08 (1280 x 720, 333,807 bytes, sha256 faa449f3eda7792bbef7240ccad29f249028c57181ec67d9b921f27ec1a1ad2a)",
       "capture_date": "2022-12-10 (embedded image caption: '358 Northwestern Ave. / West Lafayette, IN / December 10th, 2022 / West View')",
-      "faces": ["SW (Northwestern Ave principal front, full 4-zone elevation)", "roof (front & side slopes, dormers, chimney, central sunken HVAC roof well)", "NW patio & SE parking lot context"],
+      "faces": [
+        "SW (Northwestern Ave principal front, full 4-zone elevation)",
+        "roof (front & side slopes, dormers, chimney, central sunken HVAC roof well)",
+        "NW patio & SE parking lot context"
+      ],
       "features": "Full 4-zone SW elevation: Zone SW-1 (3-bay taller hipped NW corner tower with 2 ground arches, 3 tall F2 windows, 3 F3 Juliet-balcony windows, brick dentil frieze, round-headed dormer), Zone SW-2 (recessed 2-story white panelled 'KAPPA DELTA' portal with metal hood, 7-riser stairs & curved brick cheek walls, 2 F3 windows, eyebrow dormer), Zone SW-3 (projecting front gable with wide 4-mullion ground window, 2x2 paired F2/F3 windows, blind gable brick panel, pale brick chimney on SE slope), Zone SW-4 (set-back 3-bay SE wing with 2 ground arches behind switchback ADA ramp + inset South corner loggia, 3 single F2/F3 windows); central sunken white TPO mechanical roof well with VRV/condensing units.",
       "viewpoint": "Elevated drone oblique across Northwestern Ave (~u=-1.5 m, v=-52 m, z=+22 m), heading ~50.7 deg NE, downward pitch ~20 deg (see viewpoint_log.json V01).",
       "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_22_sw_aerial_2022.jpg"
@@ -29,7 +33,10 @@
       "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
       "retrieved": "2026-10-30; downscaled 2026-12-08 (1800 x 1199, 623,987 bytes, sha256 60ba5737c631d4dd385cabb46e71a1139dd7d6c05282b766af50f27a2e31831b)",
       "capture_date": "late 2022 / 2023 (post-completion; Wix upload metadata 2024-10-31)",
-      "faces": ["SW (Northwestern Ave full 4-zone elevation, upward crisp oblique)", "SE return of Zone SW-1 & NW return of Zone SW-3"],
+      "faces": [
+        "SW (Northwestern Ave full 4-zone elevation, upward crisp oblique)",
+        "SE return of Zone SW-1 & NW return of Zone SW-3"
+      ],
       "features": "High-resolution detail of SW-1 3x3 segmental-arched ground windows with soldier arches, wall lantern, limestone F1-F2 belt course, 2x3 F2 & F3 dark-bronze windows, 3 black iron Juliet guards, dentil brick frieze; SW-2 1.01 m brick recess and 0.61 m projecting 2-story white panelled portal, eyebrow dormer; SW-3 gable return, 4-light wide ground window, paired upper windows, ADA ramp brick walls; SW-4 ground arches and corner loggia.",
       "viewpoint": "Low lawn position west of Zone SW-1 (~u=-14.5 m, v=-21.0 m, z=+1.3 m), looking ESE/E upward along SW facade (V02).",
       "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_18_sw_oblique.jpg"
@@ -43,7 +50,9 @@
       "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
       "retrieved": "2026-10-30; downscaled 2026-12-08 (1800 x 1199, 513,807 bytes, sha256 86b73450ea22be89daf23abcfb6ce41c5ca1bab710d0f7036b06d2d9c1cff913)",
       "capture_date": "late 2022 / 2023 (post-completion; Wix upload metadata 2024-10-31)",
-      "faces": ["NW (Fowler Ave secondary front, full 3-zone tripartite composition)"],
+      "faces": [
+        "NW (Fowler Ave secondary front, full 3-zone tripartite composition)"
+      ],
       "features": "Full NW facade (7.51 m + 6.30 m + 7.52 m): left projecting front-gabled wing with 4-column white wood pergola/trellis, oval bullseye window, double glass door, semicircular Solis-brick seat wall with limestone coping, 2 paired 4-pane windows per upper floor and recessed brick gable niche; middle 1.22 m recessed connector with 2 segmental-arched dining windows, 3 wall lanterns, circular 'KD' stone medallion, 2 wide ornamental iron balcony railings along the F1-F2 belt course, and 1 single window per bay on F2 & F3; right taller 3-bay corner tower pavilion with double glass entry + sidelights/transom under curved standing-seam metal ogee canopy on 4 white scroll-cut brackets, 3 tall 2x3 F2 windows, 3 tall 2x3 F3 windows with Juliet guards, dentil brick frieze, and round-headed dormer.",
       "viewpoint": "NW lawn near semicircular terrace (~u=-27.5 m, v=-2.5 m, z=+1.4 m), looking SE at NW facade (V03).",
       "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_19_nw_fowler_facade.jpg"
@@ -60,7 +69,11 @@
       "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
       "retrieved": "2026-10-30; downscaled 2026-12-08 (Photo 20: 1800 x 1199, sha256 56a266265b2f9d4031b9f513d16e67f1b991751a964cb534b31534976c1beaf0; Photo 21: 1199 x 1800, sha256 369d48aaa79b4276d55b37b597ac6f16e803570b1eb6efe8dc2023ec9792c34d)",
       "capture_date": "late 2022 (yellow step ladder still on SW terrace in both shots)",
-      "faces": ["NW (full 3-zone facade)", "SW (full 4-zone facade)", "West corner junction (u=-17.46, v=-11.26)"],
+      "faces": [
+        "NW (full 3-zone facade)",
+        "SW (full 4-zone facade)",
+        "West corner junction (u=-17.46, v=-11.26)"
+      ],
       "features": "Proves exact 90-degree junction between NW facade (Photo 19, left) and SW facade (Photo 18/22, right) at the West corner downspout, including the incised limestone cornerstone ('KAPPA DELTA / THETA NU / CHAPTER / EST. 2015 / cornerstone / set 2022') on the SW face just right of the corner downspout, BOTH round-headed dormers on the NW and SW slopes of the corner tower roof, and the curved NW concrete approach walk.",
       "viewpoint": "Photo 20: ~8.5 m west of corner (u=-23.5, v=-17.5, z=+1.5 m) looking East; Photo 21: ~14 m west along curved walk (u=-28.0, v=-19.0, z=+1.4 m) looking East (V04, V05).",
       "local_path": [
@@ -76,7 +89,12 @@
       "author_license": "Wells & Wells Construction, Inc.; copyright reserved; composite proof sheet",
       "retrieved": "2026-10-30 (audit/kappa_delta/sources/architect_images/); composite built 2026-12-08 (1600 x 1067, sha256 987efe592c1f3056709ed5829483f0cb6e9cdfa84a644cbd6597fac66377d04b)",
       "capture_date": "late 2022 / 2023",
-      "faces": ["SW (outward through lobby 2-story glazing #16 and SE dining arches #3)", "SE South Corner Loggia (outward through inner window #4 showing hanging lantern)", "NW + SW corner pavilion (dining #6 & F2 lounge #17)", "First-floor House Director's Apartment window (#9)"],
+      "faces": [
+        "SW (outward through lobby 2-story glazing #16 and SE dining arches #3)",
+        "SE South Corner Loggia (outward through inner window #4 showing hanging lantern)",
+        "NW + SW corner pavilion (dining #6 & F2 lounge #17)",
+        "First-floor House Director's Apartment window (#9)"
+      ],
       "features": "Project text names Cline Design as architect, October 2022 completion, 28 bedrooms, 64 beds, 28,411 SF, '4 Story New Construction Sorority... House Directors Apartment and Parking Area on the First Floor.' Photo #4 proves a single 2x2 rectangular window on the inner SE-facing wall (u=+14.51 m) inside the South Corner Loggia; Photo #3 proves white interior wainscot behind the 2 SW-4 ground arches; Photo #16 proves the 1+4+1 (6-column x 3-row) 2nd-floor stair-hall window and 6-lite white double doors.",
       "viewpoint": "Interior views looking outward through exterior fenestration.",
       "local_path": "audit/kappa_delta/second_pass/sources/ww_interior_outward_window_proofs.jpg"
@@ -92,7 +110,12 @@
       "author_license": "Lanz, Inc.; copyright reserved; retained as small research snapshots",
       "retrieved": "2026-12-08 (5 images, 41 KB to 151 KB)",
       "capture_date": "2022 late construction (NE rear alley, kitchen & roof well) and 2025-04-30 upload (SW entry signage & NW monument sign)",
-      "faces": ["NE (Rear / Alley full 5-zone elevation!)", "central sunken mechanical roof well (close-up on deck!)", "SW (main portal close-up with '358' house numbers)", "NW (overcast daylight & freestanding 'K-Delta' monument sign)"],
+      "faces": [
+        "NE (Rear / Alley full 5-zone elevation!)",
+        "central sunken mechanical roof well (close-up on deck!)",
+        "SW (main portal close-up with '358' house numbers)",
+        "NW (overcast daylight & freestanding 'K-Delta' monument sign)"
+      ],
       "features": "Resolves three major prior gaps: (1) Text explicitly confirms '3 story sorority / Basement / Post tension construction with wood framed walls / Project completed fall of 2022', reconciling Wells & Wells' '4 Story' total level count. (2) Kappa-Delta-Purdue-IN-1.png photographs the entire NE Rear Alley facade from NW looking SE: NE-5 right brick wing + white door, NE-4 narrow white horizontal lap-siding hyphen (F1 white louver, 1 window F2/F3), NE-3 projecting 1-story brick kitchen base (2 square windows + round stainless exhaust fan + 3 wall vents) under a 2-story white vertical board-and-batten gable (2 paired windows F2/F3), NE-2 2-bay white horizontal lap-siding hyphen (3 F1 openings + rear door, 2 paired windows F2/F3), and NE-1 left full-height brick gable wing (2 single windows per floor). (3) roof-top-hvac-units.png shows the sunken cream TPO flat roof well enclosed by ~1.1 m white parapet walls and inward dark shingle slopes, holding two central rows of beige Daikin VRV towers and perimeter grey condensing cubes. (4) Shows black '358' numbers right of SW portal and freestanding brick/limestone 'K-Delta' monument sign on NW corner lawn.",
       "viewpoint": "V08 (NE alley ground view from ~u=-15, v=+21 looking SE), V09 (NW street corner looking ESE), V10 (SW sidewalk close-up), V11 (standing inside central roof well looking NW).",
       "local_path": [
@@ -111,7 +134,11 @@
       "author_license": "Google; retained repo verification thumbnails (900 x 600)",
       "retrieved": "2026-10-30 (repo)",
       "capture_date": "2026-03",
-      "faces": ["SW (Zones SW-2, SW-3, SW-4 & ADA ramp/stairs in Station A yaw 0)", "SE (raking view along SE parking-lot wall, brick piers, bollards & upper windows in Station A yaw 90)", "NW (full tripartite facade, pergola & adjacent 6-story 4-UP building in Station B yaw 90 & yaw 180)"],
+      "faces": [
+        "SW (Zones SW-2, SW-3, SW-4 & ADA ramp/stairs in Station A yaw 0)",
+        "SE (raking view along SE parking-lot wall, brick piers, bollards & upper windows in Station A yaw 90)",
+        "NW (full tripartite facade, pergola & adjacent 6-story 4-UP building in Station B yaw 90 & yaw 180)"
+      ],
       "features": "Calibrated 90-deg HFOV (f=450 px) pinhole geometry from known WGS84 station coordinates locks vertical Z datums to +/-0.12 m (Tower eave +12.29 m above F1 threshold, Main eave +11.44 m, F1-F2 belt +4.56..4.74 m). Station A yaw 0 resolves the SW-4 ground arches, 6-riser stair, switchback ADA ramp, and South Corner Loggia (2 hanging lanterns + inner East door). Station A yaw 90 resolves the SE parking-lot retaining wall, open ground-floor tuck-under parking piers, steel bollards, SE downspout, and raking upper-floor windows.",
       "viewpoint": "Two distinct curb stations only (yaw rotations grouped per station): V06 = Station A local (-9.88, -30.86) m; V07 = Station B local (-37.26, +35.93) m.",
       "local_path": [
@@ -129,7 +156,11 @@
       "author_license": "Creative Commons Zero (CC0, public domain)",
       "retrieved": "2026-12-08 (1200 x 1200 over 80 x 80 m EPSG:3857 window, 0.067 m/px display from 0.0762 m/px native 3-inch GSD; sha256 d1326e74828edd62ffe6301fe7df4d23f6eba99268aa1d9841ecaeb6ed77e113)",
       "capture_date": "spring 2023 leaf-off campaign (post-completion)",
-      "faces": ["roof (all slopes, 3 dormers, chimney, central sunken TPO well & HVAC layout)", "SW oblique facade", "NW patio, SE parking lot & dumpster enclosure, NE alley stalls"],
+      "faces": [
+        "roof (all slopes, 3 dormers, chimney, central sunken TPO well & HVAC layout)",
+        "SW oblique facade",
+        "NW patio, SE parking lot & dumpster enclosure, NE alley stalls"
+      ],
       "features": "At 7.62 cm native resolution, resolves every hip, valley, ridge, gable, both round-headed dormers on the NW tower, the SW-2 eyebrow dormer, the rectangular chimney on the SE slope of SW-3, the white sloped curb at the SE end of the central mechanical roof well, 12 Daikin HVAC units inside the sunken well, the NW semicircular terrace, SW stairs/ramp, SE 11-stall concrete lot + masonry trash enclosure, and NE alley parking.",
       "viewpoint": "Near-vertical aerial orthophoto with slight SW->NE off-nadir sensor lean (V12).",
       "local_path": [
@@ -145,7 +176,12 @@
       "author_license": "Creative Commons Zero (CC0, public domain)",
       "retrieved": "2026-12-08 (320 x 320 native 0.5 ftUS / 0.1524 m px window via HTTP Range read, upscaled 3x to 960 x 960; sha256 2223f4fd1c0d25528835a9e08740a1c942b338bfb84150625bf75531fbca47d5)",
       "capture_date": "summer 2025 leaf-on campaign",
-      "faces": ["roof", "NE (Rear / Alley full sunlit oblique!)", "SE (Parking-Lot sunlit oblique showing ground tuck-under shadow bays!)", "adjacent completed 4-UP building"],
+      "faces": [
+        "roof",
+        "NE (Rear / Alley full sunlit oblique!)",
+        "SE (Parking-Lot sunlit oblique showing ground tuck-under shadow bays!)",
+        "adjacent completed 4-UP building"
+      ],
       "features": "Opposite off-nadir lean (NE/SE -> NW/SW) relative to 2023 ortho: directly exposes all 5 zones and window columns along the NE Rear Alley facade (matching S06 LANZ-01) AND illuminates the SE Parking-Lot facade, confirming the South Corner Loggia arch, recessed mid-SE bay, and 3 open ground-floor tuck-under parking bays along u=+17.45 m.",
       "viewpoint": "Orthophoto in EPSG:2968 NAD83(HARN) Indiana West ftUS with slight ENE/ESE off-nadir lean (V13).",
       "local_path": [
@@ -165,7 +201,14 @@
       "author_license": "Public government record (Tippecanoe County APC)",
       "retrieved": "2026-10-30 (PDFs in repo); 311,180 vector CAD segments extracted & calibrated 2026-12-08 (sha256 7698c1b5b23221ebd47a13370b74b3e0119cb6dc720fd4d9bb632e7bbcb1ecf2)",
       "capture_date": "2020-01-16 (S-4898 survey) and 2022-07-14 (L101 vector CAD plan)",
-      "faces": ["complete multi-wing wall perimeter (SW, NW, NE, SE)", "SE 3-stall first-floor tuck-under parking bay", "South Corner Loggia", "SW stairs & switchback ADA ramp", "NW semicircular patio", "NE & SE parking stalls"],
+      "faces": [
+        "complete multi-wing wall perimeter (SW, NW, NE, SE)",
+        "SE 3-stall first-floor tuck-under parking bay",
+        "South Corner Loggia",
+        "SW stairs & switchback ADA ramp",
+        "NW semicircular patio",
+        "NE & SE parking stalls"
+      ],
       "features": "Exact vector CAD plan at 1\"=20' (1.100000 PDF pt = 1.000000 ftUS = 0.304801 m): outer wall envelope is 34.91 m x 22.445 m, agreeing with OSM way 860903232 (34.67 x 22.442 m) to +/-0.04 m on all 4 sides while supplying exact meter coordinates of every wing projection, recess, stair, ramp, patio, corner loggia, and the 3 covered first-floor tuck-under parking stalls (u=+10.42..+17.45 m, v=+1.60..+10.81 m). Note: 6-story renderings on Sheet A100 of the same packet depict the adjacent 4-UP apartment building, NOT Kappa Delta.",
       "viewpoint": "Orthographic engineering plan.",
       "local_path": [
@@ -184,7 +227,9 @@
       "author_license": "ODbL 1.0 (OSM); public GIS data",
       "retrieved": "2026-10-27 / 2026-10-30; live OSM v2 re-verified 2026-12-08",
       "capture_date": "2022-10-12T20:53:03Z (OSM way v2)",
-      "faces": ["outer 4-corner bounding envelope & campus placement origin"],
+      "faces": [
+        "outer 4-corner bounding envelope & campus placement origin"
+      ],
       "features": "4-corner bounding polygon (34.51-34.75 m x 22.23-22.44 m, area 773.29 m2) establishing the verified asset origin [379.06523556, -12.38651211]. Purdue BuildingShapes has no polygon for 358 Northwestern Ave.",
       "viewpoint": "GIS plan.",
       "local_path": "research/second_pass/buildings/kappa_delta/sources/osm_way_860903232_snapshot_2026-10-27.osm"
@@ -200,7 +245,10 @@
       "author_license": "Esri reference only; LiDAR public domain",
       "retrieved": "2026-12-08 (Esri 12-tile mosaic sha256 e25c335596b1fb9cb668dfd3e5fe195476fbbb405ba77923b687e987cfba98ed; 26,917 class-2 ground returns queried from 61.9 MB COPC in cache)",
       "capture_date": "2017-2018 leaf-off (LiDAR, pre-construction); current mosaic (Esri)",
-      "faces": ["roof context", "surveyed NAVD88 site ground slope"],
+      "faces": [
+        "roof context",
+        "surveyed NAVD88 site ground slope"
+      ],
       "features": "USGS TNM query confirms only 2013 and 2017/2018 LiDAR exist for Tippecanoe County (no post-2022 building roof points). However, 2018 QL2 ground returns establish the 1.43 m NW-to-NE natural grade rise across the parcel (NW Fowler corner 186.50 m, SW Northwestern curb 187.04 m, SE parking curb 187.85 m, NE alley 187.93 m NAVD88), explaining the elevated SW retaining terrace and ADA ramp.",
       "viewpoint": "Nadir aerial / airborne LiDAR.",
       "local_path": "audit/kappa_delta/second_pass/sources/aerial_esri_z20_context.jpg"
@@ -216,7 +264,10 @@
       "author_license": "Public web & municipal records",
       "retrieved": "2026-10-30 & 2026-12-08",
       "capture_date": "2020-2023",
-      "faces": ["all brick facades (masonry product identity)", "chronology reconciliation"],
+      "faces": [
+        "all brick facades (masonry product identity)",
+        "chronology reconciliation"
+      ],
       "features": "Identifies the exterior pale warm-greige/cream brick as custom 'Solis Blend' manufactured by Taylor Clay Products (Salisbury, NC) and supplied via Brick Works, Inc. BZA-2031 records the superseded Feb 2020 3-story/60-bed concept.",
       "viewpoint": "Textual & archival metadata.",
       "local_path": "research/second_pass/buildings/kappa_delta/sources/county_bza_2031_minutes_2020-02-26.pdf"
@@ -237,6 +288,213 @@
       "faces": [],
       "features": "Documents exhausted public repositories; leaves only a direct close-up ground photo of the upper SE parking-lot bedroom windows and as-built architectural elevation sheets as explicit minor gaps.",
       "viewpoint": "N/A",
+      "local_path": "cache only"
+    },
+    {
+      "id": "S15",
+      "title": "Wells & Wells / Cline Design Interior Photo #01 (Uncropped 2560x1705) — F1 Double-Height Main Entrance Foyer, Curved Switchback Stair & Central Elevator",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_9290fcb8274849a7b03964a5de3d4167~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-12-09 (1600 x 1066, 252,699 bytes, sha256 785569894b2d646252c732da4199327d59125e99fc5df5a3836864d47104684f)",
+      "capture_date": "late 2022 / 2023 (post-completion)",
+      "faces": [
+        "Interior F1 & F2 — Zone SW-2 Double-Height Entrance Foyer, Curved Switchback Staircase, Central Elevator & Formal Living Portal"
+      ],
+      "features": "Full uncropped inward view from SW-2 threshold looking NE/N: honed cream/travertine-veined porcelain tile floor, octagonal grey-washed wood foyer table, curved switchback stair (dark walnut treads, white risers/stringers/balusters, panelled box newels, curved F2 gallery balcony), two-tier 12-shade brass chandelier, brushed stainless-steel passenger elevator straight ahead at u~=-2.8 m, v~=-1.8 m, and 3x3 divided-light interior windows flanking the wide cased opening into the SW-3 Formal Living Room.",
+      "viewpoint": "Interior F1 just inside SW-2 front doors (~u=-2.5 m, v=-9.8 m, z=+2.4 m), looking NE/N.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_01_f1_foyer_grand_stair_elevator.jpg"
+    },
+    {
+      "id": "S16",
+      "title": "Wells & Wells / Cline Design Interior Photo #16 (Uncropped 1705x2560) — F2 Curved Stair Gallery Looking Out SW-2 Portal & 6x3 Grand Window",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_a36dc2109789499dada4f778846bcbd8~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-12-09 (1066 x 1600, 290,283 bytes, sha256 2699d45b671bc1386c84285997c5f0caade35fd46aeddabbbba8cc8e94d456a9)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F2 & F1 — Zone SW-2 Curved Stair Gallery & Outward SW-2 Glazing"
+      ],
+      "features": "Proves the mandatory F2 slab cutout (u=-6.35..-0.95 m, v=-10.80..-4.20 m) behind the 6x3 (1+4+1) grand stair-hall window (Z=+5.30..+8.50 m) and white 6-lite double doors + 1x3 sidelights (Z=+0.95..+4.03 m), plus dark walnut treads, curved F2 balcony landing seating area, and suspended 2-tier brass chandelier.",
+      "viewpoint": "Interior F2 upper stair landing (~u=-6.2 m, v=-3.0 m, z=+7.1 m), looking SW/SE downward toward Northwestern Ave.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_16_f2_stair_gallery_sw_portal.jpg"
+    },
+    {
+      "id": "S17",
+      "title": "Wells & Wells / Cline Design Interior Photo #02 (Uncropped 2560x1705) — F1 Formal Living Room / Parlor & Fireplace (Zone SW-3)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_f6912ccf05c244439cce8a459a2d2907~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-12-09 (1600 x 1066, 216,935 bytes, sha256 a27520dd017ce4659382d161681e7ab23b081991e1afb728a3dd6fb912dfb4f7)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F1 — Zone SW-3 Formal Living Room / Parlor (u=+0.42..+8.55 m, v=-11.27..-1.80 m)"
+      ],
+      "features": "Registers the SW-3 Formal Living Room directly beneath the exterior SW-3 brick chimney (u~=+6.35 m, v~=-7.20 m): traditional white-mantel fireplace with black stone surround on SE wall, doorway to F1 corridor on left, darker espresso-oak plank flooring (#947A6D), white perimeter wainscoting, coffered ceiling with white/gold tiered leaf chandelier, two facing white linen sofas on cream trellis rug, and round white game table with 4 chairs near SW-3 window.",
+      "viewpoint": "Interior F1 near SW-3 4-bay window (~u=+2.2 m, v=-9.8 m, z=+2.4 m), looking ENE toward fireplace.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_02_f1_formal_living_parlor_fireplace.jpg"
+    },
+    {
+      "id": "S18",
+      "title": "Wells & Wells / Cline Design Interior Photos #03 & #04 (Uncropped Pair) — F1 Sage-Green Private / Alumnae Dining Room (Zone SW-4)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_61f27a9249804abc8ee4de44c1c0a819~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_07bdf79afa544cf695144bc9e32883da~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled 2-panel research reference",
+      "retrieved": "2026-12-09 (1600 x 555, 183,672 bytes, sha256 9e1093e7f32f9e0c1050f11ead637df7c9f1f880e2244cb92acb3b4d193691b8)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F1 — Zone SW-4 Sage-Green Private Dining Room (u=+8.55..+14.51 m, v=-10.27..-3.50 m) & South Corner Loggia Inner Window"
+      ],
+      "features": "Locks all 4 walls of the SW-4 ground room: 2 segmental-arched 3x2 dark-bronze windows on SW (v=-10.27 m) above 1.55 m crisp white recessed-panel wainscoting (forming the +0.65 m exterior wainscot sill), soft sage-green upper walls (#9A9D7A), stepped white tray ceiling with 2 open geometric brass lantern chandeliers, white French double glass doors on NW/NE, 1 single 2x2 rectangular window on SE (u=+14.51 m) looking into the open South Corner Loggia (hanging lantern visible), oval bleached-oak table for 8, and TV over light-wood buffet.",
+      "viewpoint": "Photo #03 from NW corner looking SE; Photo #04 from SW corner looking NE/E.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_03_04_f1_private_dining_sage_pair.jpg"
+    },
+    {
+      "id": "S19",
+      "title": "Wells & Wells Interior Photos #06 (Main Chapter Dining Hall) & #07 (Member Servery) + Lanz Photo #04 (NE-3 Commercial Kitchen)",
+      "url": [
+        "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+        "https://lanzinc.com/case-studies/kappa-delta-purdue-358-northwestern-ave-west-lafayette-in-47906/"
+      ],
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_0d934d01fc094cad9dfd84ba0645f645~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_99c66d21737f49cb8c29565f97b2d112~mv2.jpg",
+        "https://lanzinc.com/wp-content/uploads/2023/08/Kappa-Delta-Purdue-IN-4.png"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates; Lanz, Inc.",
+      "author_license": "Wells & Wells Construction & Lanz, Inc.; copyright reserved; downscaled research references",
+      "retrieved": "2026-12-09 (1600 x 1066, 306,557 bytes, sha256 399173aaee9a3683673cda37032370525d86621490a3c169b1a398d3ce58d4e4); 2026-12-09 (1600 x 586, 195,055 bytes, sha256 3efb35479bde8493fa7e23c9d538f5e4ae212473ca326bb07a92791cef1746f8)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F1 — Main Chapter Dining Hall (Zones SW-1, NW-Right, NW-Mid, u=-17.46..-7.76 m, v=-11.26..+2.57 m)",
+        "Interior F1 — Member Servery / Salad Bar & Zone NE-3 Commercial Kitchen (u=-10.63..+1.89 m, v=+3.20..+11.08 m)"
+      ],
+      "features": "Photo #06 proves the ~150 m2 Main Dining Hall occupies the entire west/northwest ground wing (2 SW-1 arches + NW-Right storefront doors + 2 NW-Mid arches), with honey-oak LVP flooring (#A17E64), white wainscoting on walls and square columns, recessed 2x2 acoustic ceiling trays with 6-arm brass chandeliers, wood dining tables & chairs, and 4 sage-chartreuse swivel club chairs (#A2987B). Photo #07 shows the adjoining Member Servery (white octagon-and-black-dot mosaic tile, louvered white salad/buffet island with sneeze guard, rectangular brass 6-candle chandelier, subway tile, reach-in cooler). Lanz #04 proves the NE-3 Commercial Kitchen (exposed cast-in-place post-tensioned concrete slab ceiling, suspended stainless Type I exhaust hood, white FRP + black cookline panels, and the square 2x2 window at u~=-6.3 m).",
+      "viewpoint": "Photo #06 looking WNW across dining hall; Photo #07 looking NNW across servery; Lanz #04 looking NW inside NE-3 kitchen.",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/int_ww_06_f1_main_dining_hall_arches.jpg",
+        "audit/kappa_delta/second_pass/sources/int_ww_07_lanz4_f1_servery_and_kitchen.jpg"
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Wells & Wells / Cline Design Interior Photos #09, #10 & #05 (Uncropped 3-Panel) — F1 House Director's Apartment & Green-Vanity ADA Restroom",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_3b1ee6cb69cd4a048e9ef930a40bbce7~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_69b10d207ba94b099f423276af2815bf~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_d73a7e0911384178bb77073a73729448~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled 3-panel research reference",
+      "retrieved": "2026-12-09 (1600 x 458, 129,475 bytes, sha256 074cd63d67cdf3ce0458289146989b55615920d62278443ae60fc7af736e2f39)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F1 — House Director's Apartment (SE/NE Ground Zone) & Single-User ADA Restroom"
+      ],
+      "features": "Photos #09 and #10 show opposite views of the First-Floor House Director's Suite: honey-oak LVP planks, white 5-blade ceiling fan, paired 4x2 dark-bronze window with blinds, mauve-taupe tufted sofa with white poufs, 2 floral armchairs, and L-shaped white Shaker kitchen (stainless refrigerator, electric range, over-range microwave, undermount sink in white quartz counter, stainless dishwasher) plus suite bedroom/closet doors. Photo #05 shows the ADA Restroom with honed cream porcelain tile, deep forest-green (#414B43) Shaker vanity with brass pulls, arched brass mirror, sconce, brass lantern, and grab-bar toilet.",
+      "viewpoint": "Opposite corners of F1 House Director's Suite (#09, #10) and ADA Restroom (#05).",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_09_10_05_f1_director_suite_and_ada_bath.jpg"
+    },
+    {
+      "id": "S21",
+      "title": "Wells & Wells / Cline Design Interior Photos #17 (F2 Lounge) & Newly Recovered #15 (F3 Purdue 'P' Lounge) — Stacked NW Corner Tower Lounges",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_74c70edde43e441aa416f884a694fa93~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_60d6fa3cc4fb4289a149cbdba1543739~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled 2-panel research reference",
+      "retrieved": "2026-12-09 (1600 x 555, 178,916 bytes, sha256 a190ad2757fcd6dd1861a359875d014ad262e5b51c2c0d22564267a157c589b7)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F2 — NW Corner Tower White Lounge (u=-17.46..-7.76 m, v=-11.26..-3.73 m, Z=+5.60 m)",
+        "Interior F3 — NW Corner Tower 'Purdue' Navy Lounge (u=-17.46..-7.76 m, v=-11.26..-3.73 m, Z=+9.10 m)"
+      ],
+      "features": "Definitive vertical registration of both upper floors of the raised NW Corner Tower: Photo #17 shows F2 (3 tall 2x3 windows on one wall + tall 2x3 windows on perpendicular corner wall with NO Juliet rails outside, stepped tray ceiling at Z=+8.78..+8.90 m with 2 white ceiling fans, charcoal-brown carpet #82757D, cream sectional with green KD pillows on diamond rug). Newly recovered Photo #15 (8a6348_60d6fa3cc4fb4289a149cbdba1543739~mv2.jpg, omitted from first-pass crops) shows F3 directly above — proven by the black wrought-iron F3 Juliet balcony balusters visible outside all 3 tall 2x3 windows — featuring a dark navy (#30333D) sectional with gold pillows, 2 round white study tables, and a framed Purdue 'P' emblem flanked by two B&W Purdue campus photos.",
+      "viewpoint": "Interior F2 (#17) and F3 (#15) NW Corner Tower lounges looking toward SW-1 / NW-Right corner windows.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_17_15_tower_f2_and_f3_purdue_lounges.jpg"
+    },
+    {
+      "id": "S22",
+      "title": "Wells & Wells / Cline Design Interior Photos #08 (Upper-Floor 2-Window Bedroom) & #13 (Group Study Room)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_945c91f58fd2455e990766428c2a0a55~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_a5bf218fdadc4e41b886f87b1b212989~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled 2-panel research reference",
+      "retrieved": "2026-12-09 (1600 x 555, 148,402 bytes, sha256 663ca2b94fd3bee159730d3f771920536af589b0f2bdcf17562c291b22d9d90d)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior F2 & F3 — Typical Perimeter Residential Bedrooms (28 Rooms / 64 Beds) & Interior Core Group Study Room"
+      ],
+      "features": "Photo #08 documents upper-floor bedroom finishes: warm honey-oak LVP plank floor (#BA9783, not carpet), matte off-white drywall (#DCD9D9), flat ceiling with 5-blade white ceiling fan, 2 single 2x2 dark-bronze windows with dark horizontal blinds flanking a structural wall pier, upholstered bed with grey duvet, cream nightstands, and 6-drawer dresser with TV. Photo #13 documents a windowless Group Study Room: taupe loop carpet, 2x2 ft white acoustic grid with 2x2 flat LED panel troffers, perimeter white study counters + 3 round white collaboration tables, and kelly/forest-green (#4C6D4D) upholstered swivel task chairs.",
+      "viewpoint": "Interior upper-floor bedroom (#08) and windowless core study room (#13).",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_08_13_upper_bedroom_and_study_room.jpg"
+    },
+    {
+      "id": "S23",
+      "title": "Wells & Wells / Cline Design Interior Photos #11, #12 & #14 (Uncropped 3-Panel) — Subterranean Basement Chapter Room, Media Lounge & Fitness Studio",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_3e3908724ec7494f9d014bcc6cc74805~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_e7d7f7973ddc4904aa053c89f6e333a1~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_6abc28502a9f4c779dca7ce709e988fb~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled 3-panel research reference",
+      "retrieved": "2026-12-09 (1600 x 378, 132,826 bytes, sha256 d6c99af18cae02d65cce1afaec6e0979c2f43cbe88f3a4dbdd83a6028e19bb51)",
+      "capture_date": "late 2022 / 2023",
+      "faces": [
+        "Interior Subterranean Basement (Documented in interior_layout.md §3; excluded from .blend per sp_render min_z >= 0.00 m rule)"
+      ],
+      "features": "Documents the three main windowless subterranean Basement spaces: (1) Chapter / Ritual Room (#11): 80+ dusty slate-blue (#7D94A0) perforated stacking chairs over rustic oak LVP planks, 1.0 m white chair-rail wainscoting, brass sconces, 2 pairs of white 6-panel rear double doors, and coffered/2x2 ceiling with 6 large circular white drum fixtures; (2) Media / Rec Lounge (#12): taupe loop carpet, 2x2 ceiling + soffit cans, wall TV over fluted wood console, 2 cream modular sectionals; (3) Fitness / Yoga Studio (#14): speckled athletic carpet, pale mint-sage walls (#B5BAB9), 4-bay white-framed interior glass storefront to wainscoted basement hall, full-length exercise mirror, and 2x2 LED troffers.",
+      "viewpoint": "Interior subterranean Basement rooms (#11, #12, #14).",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_ww_11_12_14_basement_chapter_lounge_fitness.jpg"
+    },
+    {
+      "id": "S24",
+      "title": "Calibrated (u, v) Interior Room-Use & Window-Alignment Diagram on TBIRD Sheet L101 Vector CAD Footprint (Floor 1 & Floors 2-3)",
+      "url": "https://www.tippecanoe.in.gov/AgendaCenter/ViewFile/Item/13106?fileID=26100",
+      "provider": "Synthesized from TBIRD L101 Vector CAD (S10), Wells & Wells #01-#17 (S15-S23), and Lanz MEP Case Study (S06)",
+      "author_license": "Derived research diagram over public-record CAD shell",
+      "retrieved": "2026-12-09 (1600 x 760, 179,389 bytes, sha256 7c94bd22837abefdf09d47309e9bbe45bb8dcb63cea3cf25f0a13cda2bcedc99)",
+      "capture_date": "2026-12-09",
+      "faces": [
+        "Interior Floor 1 (Z=+0.95 m) and Floors 2-3 (Z=+5.60 m, +9.10 m) full multi-wing plan"
+      ],
+      "features": "Maps all measured [M], photo-registered [P], text-verified [T], and architecturally estimated [E] interior zones onto the exact 1-metre (u, v) coordinate grid, highlighting the mandatory SW-2 F2 foyer slab cutout, central elevator, open South Corner Loggia & 3 SE tuck-under parking bays, stacked NW Corner Tower lounges, ~14 perimeter bedrooms/floor, and enclosed NE/SE exit stairs.",
+      "viewpoint": "Orthographic (u, v) plan diagram.",
+      "local_path": "audit/kappa_delta/second_pass/sources/int_floor_zoning_cad_uv_diagram.jpg"
+    },
+    {
+      "id": "S25",
+      "title": "National Sorority Context (The Angelos Spring 2023 Summary & Nautilus Management) and Negative Interior Floor-Plan / Evacuation-Placard Searches",
+      "url": [
+        "https://kappadelta.org/",
+        "https://purdue.kappadelta.org/",
+        "https://www.purdue.edu/operations/emergency-preparedness/building-emergency-plans/"
+      ],
+      "provider": "Kappa Delta Sorority / Nautilus Management; Purdue OEP; IDHS / Tippecanoe County",
+      "author_license": "Public web metadata",
+      "retrieved": "2026-12-09",
+      "capture_date": "2023-2026",
+      "faces": [
+        "Interior program corroboration & explicit public-plan gap documentation"
+      ],
+      "features": "Confirms Spring 2023 Angelos feature describing Theta Nu's fall-2022 'forever home' (~30,000 GSF / 28,411 SF net scope, formal living room, fitness room, chapter room) under Kappa Delta's Nautilus Management housing network, and documents that private Greek residences have no public CAD floor plans or wall-mounted fire-evacuation placards on Purdue OEP, Cline Design, or municipal portals.",
+      "viewpoint": "Textual & archival search log.",
       "local_path": "cache only"
     }
   ]

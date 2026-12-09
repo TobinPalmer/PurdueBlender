@@ -1,6 +1,6 @@
 # Kappa Delta (Theta Nu) — exterior second pass
 
-**Research status (updated 2026-12-08):** Construction-ready exterior second-pass dossier completed (`mode: exterior_only`, rank 62); prior October 2026 dossier preserved below in full, followed by the **2026-12-08 Construction-Ready Second-Pass Specification (§1–§11)** resolving facade compass registration, the 3-story+basement chronology, TBIRD vector CAD multi-wing plan (`±0.04 m`), NE rear alley & SE tuck-under parking elevations, vertical datums, central sunken HVAC roof well, and custom `Solis Blend` masonry palette. **Scope:** research only; no Blender asset, builder script, placement, or master scene was changed.
+**Research status (updated 2026-12-09):** Construction-ready exterior **and** interior second-pass dossier completed (rank 62; interior evidence added in [`interior_layout.md`](interior_layout.md) per `AGENT.md` 10/10 exterior+interior target); prior October 2026 dossier preserved below in full, followed by the **2026-12-08 Construction-Ready Second-Pass Specification (§1–§8)** resolving facade compass registration, the 3-story+basement chronology, TBIRD vector CAD multi-wing plan (`±0.04 m`), NE rear alley & SE tuck-under parking elevations, vertical datums, central sunken HVAC roof well, and custom `Solis Blend` masonry palette. **Scope:** research only; no Blender asset, builder script, placement, or master scene was changed.
 
 ## Identification and dated design record
 
@@ -76,8 +76,8 @@ Use the OSM four-corner outline as a provisional plan envelope with the queue or
 
 # 2026-12-08 Second-Pass Construction-Ready Exterior Specification
 
-**Building ID:** `kappa_delta` · **Queue rank:** 62 · **Mode:** `exterior_only` (Brief §1.6 / Addendum §C)  
-**Companion files:** [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../audit/kappa_delta/second_pass/reference_index.json`](../../../audit/kappa_delta/second_pass/reference_index.json)
+**Building ID:** `kappa_delta` · **Queue rank:** 62 · **Target scope:** Exterior + Interior (`AGENT.md` 10/10 standard; see [`interior_layout.md`](interior_layout.md))  
+**Companion files:** [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../audit/kappa_delta/second_pass/reference_index.json`](../../../audit/kappa_delta/second_pass/reference_index.json)
 
 ## 1. Identity, Compass Registration, and Floor-Count Reconciliation
 
@@ -254,10 +254,9 @@ Colors below are **photographic daylight estimates** cross-checked across sunny 
 | **Central Roof Well Membrane** | **White/cream TPO single-ply membrane** (`S06 V11, S08`) | `#F0ECE1` | **Warm cream-white `#DDD8CB`** | Matte weathered membrane (`roughness ~0.72`). |
 | **Juliet Guards, Balcony Rails, Lanterns & `358`** | **Matte black powder-coated wrought iron / steel** | `#222224` | **Matte iron-black `#1A1A1C`** | `metallic ~0.60, roughness ~0.40`. *(ADA ramp pipe rails are galvanized/painted dark grey `#4A4C4E`.)* |
 
-## 7. Interior Evidence & Baseline Asset Note (`mode: exterior_only`, Brief §1.6)
+## 7. Complete Second-Pass Interior Evidence Specification (`2026-12-09`)
 
-- **Public Interior Evidence Available (Not Modeled in Exterior-Only Pass):** Wells & Wells photos `1–17` (`audit/kappa_delta/sources/architect_images/`) and Lanz (`S06`) document the double-height SW entrance lobby & switchback oak/white stair (`#1, #16`), NW/SW corner dining room (`#6`), SE private dining room (`#3, #4`), servery & commercial kitchen (`#7`, `Lanz #4`), parlors/lounges (`#2, #10, #12, #17`), study room (`#13`), F1 House Director's studio (`#9`), bedrooms/baths (`#5, #8`), and basement chapter/fitness rooms (`#11, #14`).
-- **Existing Asset Interior Status (`kappa_delta.blend`):** Contains sub-collection `Schematic_Interior_kappa_delta` (`partial` / schematic 3-floor plates, corridor/room partitions, first-floor lounge/dining/kitchen/switchback stair, and upper bed/desk boxes; `build_summary.json`). Per Brief §1.6, **preserve existing interior objects** and adjust slab/partition bounds only where needed so nothing clips outside the newly carved multi-wing exterior walls, the SE tuck-under parking bays, or across the `SW-2` 2-story stair window, and so glazing shows realistic interior depth/blinds without voids or light leaks.
+- **Full Interior Layout & Evidence Dossier:** See [`interior_layout.md`](interior_layout.md) (`S15–S25`) for the complete 4-level vertical reconciliation (`Basement` + `F1/F2/F3`), `sp_render` below-grade exclusions (`WW #11` Chapter Room, `WW #12` Media Lounge, `WW #14` Fitness Studio), window-safe slab/ceiling clearances (including the `SW-2` 2-story foyer cutout and raised `NW Corner Tower` ceilings), all 17 uncropped `2560 × 1705` Wells & Wells interior photographs (including newly recovered `WW #15` proving the `F3` Purdue `"P"` Lounge via exterior F3 Juliet rails), `NE-3` Commercial Kitchen (`Lanz #04`), sampled sRGB/linear material targets, glazing visibility rules, and the `Schematic_Interior_kappa_delta` discrepancy audit.
 
 ## 8. Explicit Remaining Gaps & Unsuccessful Searches
 
