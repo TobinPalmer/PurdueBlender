@@ -1,0 +1,46 @@
+# Facade & Feature Coverage Matrix — Cary Quadrangle West (`CQW`)
+
+- **Building ID:** `massing_cary_quadrangle_west_cqw_3d47a7d` (Rank 122, Mode: `exterior_only`)
+- **Reference Index:** [reference_index.json](../../../../audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/reference_index.json)
+- **Viewpoint Log:** [viewpoint_log.json](viewpoint_log.json)
+
+## Source Key
+- **S01 / S01b:** Official Purdue Residences SE Drone Oblique (`src_01_purdue_housing_aerial_cary_quad.jpg` + CQW detail crop `src_01b`)
+- **S02 / S02b:** Wikimedia Commons Ross-Ade Southward Drone Aerial (`src_02_wikimedia_ross_ade_aerial_south.jpg` + CQW north crop `src_02b`)
+- **S03:** IndianaMap 2023 Leaf-Off Orthophoto (`src_03_indiana_2023_orthophoto_cqw.jpg`)
+- **S04:** IndianaMap 2018 Leaf-Off Orthophoto (`src_04_indiana_2018_orthophoto_cqw.jpg`)
+- **S05:** Esri World Imagery z19 Mosaic (`src_05_esri_world_imagery_z19_cqw.jpg`)
+- **S06:** Purdue News 2004 Ford Dining Exterior w/ CQW West Facade Edge (`src_06_purdue_news_2004_ford_ext_cqw_west.jpg`)
+- **S07:** Wikimedia Commons 2016 Cary Quad Masonry/Slate Daylight Reference (`src_07_wikimedia_2016_cary_masonry_palette.jpg`)
+- **S08:** Purdue Campus GIS `FID 60` (`129` vertices) + 2023 Ortho Overlay (`src_08_cqw_gis_fid60_2023_ortho_overlay.jpg`)
+- **S09:** Indiana 2018 3DEP 5-ft LiDAR NDHM (`495` interior samples, `src_09_cqw_lidar_2018_ndhm_profile.jpg`)
+- **S10:** SchoolDesigns / *AS&U* 2003 CQW Renovation Portfolio (`src_10_schooldesigns_2003_cqw_interiors.jpg`)
+- **S11:** Purdue Historic Buildings Database Record 10 (`purdue_historic_building_10_record.json`)
+- **S12:** Verified 10/10 Sibling Dossier for Cary Quadrangle East (`CQE`, `cary_quadrangle_east_cqe_230c813`)
+
+---
+
+## 1. Exterior Elevation, Roof & Massing Coverage Matrix
+
+| Facade / Architectural Zone | Local `(u_c, v)` Extent | Plan / Footprint (`S08`) | Elevation / Height (`S09`) | Visual Imagery (`S01`–`S07`) | Sibling / Archive Cross-Check (`S10`–`S12`) | Evidence Status & Remaining Uncertainty |
+|---|---|---|---|---|---|---|
+| **Overall Core & Pavilion Footprint** | `u_c ∈ [-6.817, +6.817] m`, `v ∈ [-42.215, +42.215] m` | **Measured** (`84.430 m × 12.796 m` core = `277 ft × 42 ft`; `+0.317 m` mid-wing; `+0.419 m` cross-gables) | **Measured** (`N=495` interior pixels) | **Observed** (`S01, S02, S03, S04, S05`) | **Corroborated** (`S11` 1938 Scholer Corp.; `S12` `42 ft` core width) | **Verified.** Grade-level window areaway curbs (`+0.965..1.219 m`) separated from structural masonry planes. |
+| **East Courtyard — South End Bay (`S5`)** | `u_c = +6.398 m`, `v ∈ [-42.215, -37.313] m` | **Measured** (`4.902 m` length) | **Measured** (eave `~10.74 m`) | **Observed** (`S01/S01b` clear view of `2` plain window columns × `3` brick floors) | **Corroborated** (`4.0 ft` longer than `CQE` 1-column end bay) | **Verified** (`2` columns × `1F–3F`). |
+| **East Courtyard — South Cross-Gable (`S4`)** | `u_c = +6.817 m`, `v ∈ [-37.313, -28.524] m` | **Measured** (`8.788 m` width, `+0.419 m` proj.) | **Measured** (cross-ridge `~14.6 m`) | **Observed** (`S01/S01b` clear view of corner quoins, `3×3` quoined windows, attic slit, plinth windows) | **Corroborated** (`S12` identical `8.79 m` pavilion) | **Verified.** |
+| **East Courtyard — South-Outer (`S3`), Mid-Wing (`S2`), & South-Inner (`S1`) Bays** | `u_c = +6.398 / +6.715 m`, `v ∈ [-28.524, -7.137] m` | **Measured** (`7.671 m` + `6.045 m` + `7.671 m`; areaways + `3.023 m` portal gap at `v=-8.18 m`) | **Measured** (eave `~10.74 m`, ridge `16.02 m` med.) | **Observed** (`S01/S01b` shows `3` plain + `1` coupled quoined + `3` plain on `2F–3F`; `S03/S04` show walk to `v=-8.18 m`) | **Corroborated** (`S12`) | **Verified** (`2F–3F` observed; `1F` South Courtyard Portal at `v = -8.18 m` inferred from `S03` walk + `S08` areaway gap + symmetry with observed North Portal at `v = +8.18 m`, partially behind shrub in `S01b`). |
+| **East Courtyard — Central Cross-Gable (`C0`)** | `u_c = +6.817 m`, `v ∈ [-7.137, +7.137] m` | **Measured** (`14.275 m` width; `3` symmetric `2.845 m` basement areaways at `v = -4.115, 0, +4.115 m`) | **Measured** (cross-ridge `15.97 m` med.) | **Observed** (`S01/S01b` shows `2 \| 2 \| 2` coupled quoined windows on **all 3 floors `1F–3F`**, limestone frieze between `2F–3F`, triple arched attic window) | **Distinguished from `S12`** (`CQW` has no central East door at `v=0`; courtyard portals flank at `v=±8.18 m`) | **Verified.** Frieze inscription text unreadable at `S01` drone distance (estimated `Franklin Levering Cary Hall West` or blank carved band). |
+| **East Courtyard — North-Inner (`N1`), Mid-Wing (`N2`), North-Outer (`N3`), Cross-Gable (`N4`), & End (`N5`)** | `u_c = +6.398..+6.817 m`, `v ∈ [+7.137, +42.215] m` | **Measured** (`FID 60` areaways give exact centers `v = +17.831, +21.895, +24.689, +27.483 m`) | **Measured** (`S09`) | **Observed** (`S01/S01b` shows `1F` North Courtyard Portal at `v=+8.18 m`, `N1`, `N2`, and `N4`; `N5` screened by autumn tree canopy) | **Corroborated** (exact mirror of `S1–S5` in `S03, S04, S08`) | **Verified** (`N1–N4` observed; `N5` `2`-column layout mirrored from observed `S5` and identical `4.902 m` `FID 60` wall). |
+| **South Gable End & SE Loading Dock** | `v = -42.215 m`, `u_c ∈ [-6.398, +6.398] m` | **Measured** (`12.796 m` flush wall) | **Measured** (`S09` `19.80 m` chimney above sunken dock court) | **Observed** (`S01/S01b`: tall limestone walk-out basement w/ central door, `1F–3F` `1 \| 2 \| 1` quoined windows, arched attic window, 3-pot chimney, SE dark metal dock canopy) | **Distinguished from `S12`** (`CQW` has sunken service court + `1\|2\|1` on `1F` instead of raised stair portal) | **Verified.** Exact depth/column details under SE loading-dock canopy partially in shadow (`S01b, S03`). |
+| **North Gable End (`Tower Dr` Face)** | `v = +42.215 m`, `u_c ∈ [-6.398, +6.398] m` | **Measured** (`12.796 m` wall w/ central `1.117 m × 0.317 m` recessed portal at `u_c = 0`) | **Measured** (`S09` `17.72 m` chimney) | **Partially Observed** (`S02/S02b` resolves `3F` `1 \| 2 \| 1` quoined windows, arched attic window, verge & chimney; `S03` confirms `1F–3F` 3-column alignment; `1F–2F` screened by trees in `S02`) | **Corroborated** (`S12` North Gable portal + `1\|2\|1` upper floors) | **High Confidence (1F–2F details estimated from `FID 60` portal recess + `S03` + `S12` sibling).** |
+| **West Elevation (`N. Russell St` Street Front)** | `u_c = -6.398..-6.817 m`, `v ∈ [-42.215, +42.215] m` | **Measured** (`FID 60` gives exact bay steps, window-column centers `v = +8.179..+32.919 m`, and splayed central portal `v ∈ [-1.295, +1.295] m`) | **Measured** (`S09` West eave & cross-ridges match East) | **Partially Observed** (`S06` resolves southern West plinth, brick, plain `1F–3F` window column, quoins, dormer & slate; `S02, S03, S04` resolve all 6 West dormers, 3 West cross-gables & wide Russell St central stair) | **Corroborated** (`S12` East street-front portal & `2\|Portal\|2` / `2\|2\|2` Central Cross-Gable) | **Plan & Roof Verified; Central/North Wall Elevation Inferred from `FID 60` Areaways + `S06` + `S03` + `S12` Sibling** (no unoccluded frontal street-level photo of West Central Portal in public non-GSV archives). |
+| **Roof Slopes, 12 Dormers, 2 Mechanical Wells & 4 Chimneys** | Entire roof (`Z = 10.74 .. 18.45 m`) | **Measured** (`S03, S04, S08`) | **Measured** (`S09` ridge `16.02 m` med., chimneys `17.72–19.80 m`) | **Observed** (`S01, S02, S03, S04, S05, S06`) | **Corroborated** (`S07, S12`) | **Verified.** Both recessed mechanical wells sit on the **East (Courtyard)** slope (`v ≈ ±26.8 m`), mirror-opposite `CQE`'s West-slope wells. |
+| **Materials & Neutral Daylight Palette** | Whole exterior | — | — | **Observed** (`S01, S02, S03, S04, S06, S07`) | **Corroborated** (`S11, S12`) | **Verified** across autumn oblique (`S01`), summer midday (`S02, S06, S07`), and spring leaf-off (`S03, S04`). |
+
+---
+
+## 2. Interior Evidence Status (`exterior_only` Mode)
+
+| Space / Level | Public Evidence Available | Current First-Pass Asset Status | Scope Action for Second Pass (`exterior_only`) |
+|---|---|---|---|
+| **Basement Common Lounge, Kitchenette & Laundry** | **Observed (`S10`)**: 4 published photos (`508asu112a..d`) from Rowland Design / Scholer Corp. Aug 2003 renovation (`56,322 sq.ft.`, `$8.90M`) showing curved dropped soffits, cylindrical columns, translucent glass partition, tile/carpet floor, laundry washers, and interior face of 3 rectangular plinth windows. | **`none`** (`0` interior objects; hollow extruded shell) | Out of scope to model rooms/furniture (`exterior_only`). Provide only dark/neutral floor slabs, ceilings, or glazing backing planes so exterior views show zero through-glass voids or slab-cutting defects. |
+| **Floors 1–3 Double-Suite Residential Wings & Lounges** | **Partial (`Purdue Housing SVGs`)**: `cary_rmlayout_1..4.svg` (`housing.purdue.edu`) document typical renovated suite furniture layouts; no full building-wide floor plans or evacuation maps are publicly posted without Purdue login. | **`none`** | Out of scope (`exterior_only`); record `interior_status.level = "none"` (or `"placeholder"` once glazing backing/slabs are added by builder). |

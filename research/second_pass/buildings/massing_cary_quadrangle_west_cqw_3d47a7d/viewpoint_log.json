@@ -1,0 +1,180 @@
+{
+  "building_id": "massing_cary_quadrangle_west_cqw_3d47a7d",
+  "building_name": "Franklin Levering Cary Quadrangle (West) (CQW)",
+  "rank": 122,
+  "mode": "exterior_only",
+  "updated_utc": "2026-12-09",
+  "distinct_viewpoint_count": 7,
+  "viewpoint_policy_note": "Detail crops (S01b from S01; S02b from S02) are logged under derived_crops of their parent camera position and are NOT counted as additional viewpoints. First-pass mistagged archive photos (purdue_earchives_image_180..182) are listed under rejected_misidentified_sources because they depict Cary Quadrangle South (CQS), not CQW.",
+  "viewpoints": [
+    {
+      "view_id": "V01",
+      "source_id": "S01",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_01_purdue_housing_aerial_cary_quad.jpg",
+      "derived_crops": [
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_01b_purdue_housing_aerial_cqw_crop.jpg"
+      ],
+      "provider": "Purdue University Residences (housing.purdue.edu)",
+      "capture_date": "circa 2018-2022 (autumn foliage)",
+      "camera_position_campus_xy_m_approx": [-335.0, 445.0],
+      "camera_height_m_approx": 55.0,
+      "distance_to_building_m_approx": 155.0,
+      "view_heading_deg_approx": 312.0,
+      "perspective": "elevated_oblique_from_southeast",
+      "faces_visible": [
+        "East (Courtyard) full elevation",
+        "South Gable End full elevation",
+        "East & South slate roof slopes"
+      ],
+      "features_resolved": [
+        "Full N-S bay rhythm along East courtyard elevation (2-window end bay, 3-window quoined South cross-gable, 3-window outer bay, coupled mid-wing bay, 3-bay inner wing, 2|2|2 Central cross-gable w/ limestone frieze & triple attic window, North courtyard arched entrance portal at v=+8.18m, North mid-wing bay, North cross-gable)",
+        "Full South Gable End (walk-out limestone ashlar plinth with central grade door, 1F-3F 1|2|1 quoined windows, arched attic gable window, South apex 3-pot chimney, SE loading-dock canopy)",
+        "Two open recessed rooftop mechanical wells on the East roof slope, 6 East hipped slate dormers, and all 4 triple-pot brick/limestone chimneys"
+      ],
+      "visibility_limits": "Autumn deciduous canopy at NE courtyard partially obscures North End Bay (v > +36 m) at 1F-3F; small courtyard shrubs partially screen 1F window sills near v = -8.2 m; West (N Russell St) elevation and North Gable End are hidden on far sides."
+    },
+    {
+      "view_id": "V02",
+      "source_id": "S02",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_02_wikimedia_ross_ade_aerial_south.jpg",
+      "derived_crops": [
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_02b_wikimedia_ross_ade_cqw_north_crop.jpg"
+      ],
+      "provider": "Wikimedia Commons (File:Ross-Ade_Stadium.jpg)",
+      "capture_date": "circa 2023-2024 (summer leaf-on)",
+      "camera_position_campus_xy_m_approx": [-395.0, 960.0],
+      "camera_height_m_approx": 95.0,
+      "distance_to_building_m_approx": 405.0,
+      "view_heading_deg_approx": 186.0,
+      "perspective": "distant_elevated_oblique_from_north",
+      "faces_visible": [
+        "North Gable End (3F, attic gable, and apex chimney)",
+        "East & West steep slate roof slopes and cross-gables"
+      ],
+      "features_resolved": [
+        "North Gable End upper composition: 3F single | coupled-double | single quoined windows, single arched-top quoined attic window, limestone raking verge coping, alternating corner quoins, and North apex chimney",
+        "Symmetrical East & West roof slopes with 3 hipped dormers per wing slope, Central & South cross-gable projections, and freestanding 7.58 m separation from CQNW"
+      ],
+      "visibility_limits": "Long focal distance (~405 m); Tower Drive street trees obscure 1F and 2F of the North Gable End; Ross-Ade Stadium light pole crosses slightly east of the North Gable centerline; West facade wall below eave is in steep foreshortening behind Russell St trees."
+    },
+    {
+      "view_id": "V03",
+      "source_id": "S03",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_03_indiana_2023_orthophoto_cqw.jpg",
+      "derived_crops": [],
+      "provider": "Indiana Geographic Information Office / IndianaMap (Indiana_2023_Imagery)",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "camera_position_campus_xy_m_approx": [-447.3, 660.0],
+      "camera_height_m_approx": 1200.0,
+      "distance_to_building_m_approx": 1205.0,
+      "view_heading_deg_approx": 180.0,
+      "perspective": "high_altitude_near_nadir_from_north",
+      "faces_visible": [
+        "Roof plan (all slopes)",
+        "North Gable End (steep high-angle oblique)",
+        "Surrounding walkways, stairs, loading court, and basement areaways"
+      ],
+      "features_resolved": [
+        "Exact positions of all 12 hipped dormers (6 West, 6 East), 3 E-W cross-gables, 4 triple-pot chimneys (white limestone caps with 3 dark flue pots visible), and 2 East-slope recessed mechanical wells",
+        "North Gable End 1F-3F 3-column window alignment (single | coupled | single)",
+        "Broad concrete/limestone pedestrian walk & steps centered on West Central Cross-Gable (v=0.0 m) from N Russell St; East courtyard entry walks at v=+8.2 m and v=-8.2 m; basement window areaway wells"
+      ],
+      "visibility_limits": "Near-nadir aerial resolution (~0.15 m/px) resolves massing, roof apertures, and column count on North Gable, but cannot resolve fine molding profiles or West wall muntin details."
+    },
+    {
+      "view_id": "V04",
+      "source_id": "S04",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_04_indiana_2018_orthophoto_cqw.jpg",
+      "derived_crops": [],
+      "provider": "Indiana Geographic Information Office / IndianaMap (Indiana_2018_Imagery)",
+      "capture_date": "Spring 2018 (leaf-off)",
+      "camera_position_campus_xy_m_approx": [-447.3, 556.8],
+      "camera_height_m_approx": 1500.0,
+      "distance_to_building_m_approx": 1500.0,
+      "view_heading_deg_approx": 0.0,
+      "perspective": "true_nadir_ortho",
+      "faces_visible": [
+        "Roof plan (all slopes)",
+        "West & East site approaches"
+      ],
+      "features_resolved": [
+        "Independent leaf-off nadir check contemporaneous with 2018 3DEP LiDAR confirming zero structural roof/footprint changes between 2018 and 2023, sunlit variegated warm brown-charcoal roof slate color, and West Russell St central entrance stairway"
+      ],
+      "visibility_limits": "True nadir perspective shows minimal vertical wall area."
+    },
+    {
+      "view_id": "V05",
+      "source_id": "S05",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_05_esri_world_imagery_z19_cqw.jpg",
+      "derived_crops": [],
+      "provider": "Esri World Imagery (zoom 19 tile mosaic)",
+      "capture_date": "recent leaf-off aerial",
+      "camera_position_campus_xy_m_approx": [-447.3, 556.8],
+      "camera_height_m_approx": 1500.0,
+      "distance_to_building_m_approx": 1500.0,
+      "view_heading_deg_approx": 0.0,
+      "perspective": "nadir_ortho_context",
+      "faces_visible": [
+        "Roof plan and wider Russell St / Ford Dining / CQNW / CQS block context"
+      ],
+      "features_resolved": [
+        "Confirms campus streetscape relationship across N Russell St to Fred and Mary Ford Dining Court (29.08 m clearance) and courtyard geometry"
+      ],
+      "visibility_limits": "Zoom-19 resolution (~0.30 m/px); vertical facades not resolved."
+    },
+    {
+      "view_id": "V06",
+      "source_id": "S06",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_06_purdue_news_2004_ford_ext_cqw_west.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University News Service / Purdue Libraries e-Archives (pbuildings:2726)",
+      "capture_date": "2004",
+      "camera_position_campus_xy_m_approx": [-535.0, 482.0],
+      "camera_height_m_approx": 1.7,
+      "distance_to_building_m_approx": 102.0,
+      "view_heading_deg_approx": 58.0,
+      "perspective": "ground_eye_level_from_wsw",
+      "faces_visible": [
+        "West (N Russell St) elevation — southern recessed bay & adjacent projecting quoined edge"
+      ],
+      "features_resolved": [
+        "Direct eye-level confirmation that CQW's West (N Russell St) facade uses the identical Collegiate Gothic vocabulary as its East facade: buff Indiana limestone ashlar basement plinth with punched rectangular basement window, red-brown brick wall, plain limestone-silled/linteled 1F-3F sash windows in the recessed bay, alternating buff limestone corner quoins on the adjacent projecting bay, hipped slate roof dormer, and variegated brown-charcoal slate roof"
+      ],
+      "visibility_limits": "Only ~1.5 bays at the southern portion of the West facade appear past the right edge of Ford Dining Court; central and northern portions of the West facade are occluded behind Ford Dining Court."
+    },
+    {
+      "view_id": "V07",
+      "source_id": "S07",
+      "file": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_07_wikimedia_2016_cary_masonry_palette.jpg",
+      "derived_crops": [],
+      "provider": "Wikimedia Commons (Julian Herzog, CC BY 4.0)",
+      "capture_date": "2016-08-14",
+      "camera_position_campus_xy_m_approx": [-362.0, 432.0],
+      "camera_height_m_approx": 1.7,
+      "distance_to_building_m_approx": 150.0,
+      "view_heading_deg_approx": 350.0,
+      "perspective": "ground_eye_level_material_calibration_context",
+      "faces_visible": [
+        "Adjacent Cary Quadrangle South (1939-1940 Scholer masonry/slate/chimney specification)"
+      ],
+      "features_resolved": [
+        "High-resolution neutral-daylight material and color calibration for Walter Scholer's 1937-1940 Cary Quadrangle expansion units: variegated red-brown brick running bond, warm buff Indiana limestone ashlar & alternating quoins, dark bronze window frames, variegated brown-green-charcoal slate shingles, and cylindrical red-terracotta chimney pots (CQW itself is occluded behind dense Stadium Ave / courtyard summer trees on the left)"
+      ],
+      "visibility_limits": "CQW proper is screened behind summer deciduous trees to the northwest of CQS."
+    }
+  ],
+  "rejected_misidentified_sources": [
+    {
+      "files": [
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d/sources/purdue_earchives_image_180_external_shot_of_cary_quad_resid.jpg",
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d/sources/purdue_earchives_image_181_exterior_photograph_of_cary_hall.jpg",
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d/sources/purdue_earchives_image_182_exterior_photograph_of_cary_hall.jpg"
+      ],
+      "reason": "Attached to Purdue Historic Buildings Database record 10 under the generic complex tag 'Cary Quadrangle', but all three photographs actually show Cary Quadrangle South (CQS, FID 653, 1016 W Stadium Ave) looking north across Spitzer Court at the quadruple crenellated gatehouse towers and central Gothic oriel. Must NOT be used to model CQW."
+    }
+  ],
+  "missing_viewpoint_coverage": [
+    "Direct unoccluded street-level frontal photography along N. Russell Street covering the West Central Cross-Gable main entrance portal (v = 0.0 m) and northern West bays (no public Wikimedia/Flickr/Purdue e-Archives street-level photo of CQW's Russell St frontage exists in allowed public repositories;Unofficial Street View endpoints are prohibited).",
+    "Close ground-level frontal photography of the North Gable End entrance portal at v = +42.215 m (1F-2F screened by Tower Drive trees in V02; portal recess width 1.117 m and depth 0.317 m are measured from FID 60)."
+  ]
+}
