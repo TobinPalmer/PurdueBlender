@@ -1,0 +1,79 @@
+{
+  "asset_id": "south_hall",
+  "count": 10,
+  "sources": [
+    {
+      "file": "purdue_gis_south_hall_fid528.geojson",
+      "bytes": 4135,
+      "sha256": "a75fdcc8e2c7426ec495ef4e0fcd8e51af3fad36795b971ace26c951000aa917",
+      "type": "gis_footprint",
+      "source": "Purdue CampusBasemap MapServer/0 FID 528"
+    },
+    {
+      "file": "esri_aerial_south_hall_z19.jpg",
+      "bytes": 426697,
+      "sha256": "370a726c901ef5bb8750973e48e056ece8e2d550f679eed882f5023964d04134",
+      "type": "aerial",
+      "zoom": 19,
+      "source": "Esri World_Imagery"
+    },
+    {
+      "file": "esri_aerial_gis_fid528_overlay.png",
+      "bytes": 2244370,
+      "sha256": "fd621bd5d8e74afc76f457a0e42505be9a0dd10355c8fb6ff3f5eb76a3c8d634",
+      "type": "gis_overlay",
+      "zoom": 19,
+      "source": "Esri z19 + Purdue GIS FID 528"
+    },
+    {
+      "file": "esri_aerial_south_hall_z18_context.jpg",
+      "bytes": 439975,
+      "sha256": "f9eec374e2813f3a163823e357d12415fb3a686aa620958c8635e13be4c7fbb6",
+      "type": "aerial",
+      "zoom": 18,
+      "source": "Esri World_Imagery"
+    },
+    {
+      "file": "purdue_sh_room_single.png",
+      "bytes": 30638,
+      "sha256": "2e1e537c68a6bda9d88706a97b17951630c4660c3e47067c3b2381fa3ca06415",
+      "type": "official_room_layout",
+      "url": "https://housing.purdue.edu/images/measurements/layouts/s-h-room-layouts-all_20250918_single.png"
+    },
+    {
+      "file": "purdue_sh_room_double.png",
+      "bytes": 32647,
+      "sha256": "74ab7b79b45f03122dc0b8ea2ac3b1a3bb878447d9a9071ca6c1c2881f939ffb",
+      "type": "official_room_layout",
+      "url": "https://housing.purdue.edu/images/measurements/layouts/s-h-room-layouts-all_20250918_double.png"
+    },
+    {
+      "file": "purdue_sh_room_triple.png",
+      "bytes": 33028,
+      "sha256": "016c648cfe458aac1cddf110eeae26d3ace01d253d74d2d0685e769b532adf83",
+      "type": "official_room_layout",
+      "url": "https://housing.purdue.edu/images/measurements/layouts/s-h-room-layouts-all_20250918_triple.png"
+    },
+    {
+      "file": "purdue_southhall_exterior_construction_2026.jpg",
+      "bytes": 226462,
+      "sha256": "0f503ea462991214c1971581ea25f1d4d37efa46c5cb6ec2cea8568b4368cdae",
+      "type": "official_photo_rendering",
+      "source": "Purdue University / MSKTD 2026 South Hall Exterior Photo"
+    },
+    {
+      "file": "purdue_southhall_mainfloor_2026.jpg",
+      "bytes": 119993,
+      "sha256": "63a22e1f5406e8f4940ddc031fed9e14cbf77e7b068f52638744069bbb80eb90",
+      "type": "official_photo_rendering",
+      "source": "Purdue University / MSKTD 2026 South Hall Main Floor Interior Rendering"
+    },
+    {
+      "file": "usgs_3dep_south_hall_elevation.json",
+      "bytes": 160,
+      "sha256": "39d453ad7f6ad951be9b60097acfd0e2358a290716de91f9ce3a1cb71eaf6cbe",
+      "type": "lidar_epqs",
+      "url": "https://epqs.nationalmap.gov/v1/json?x=-86.9267&y=40.426&wkid=4326&units=Meters"
+    }
+  ]
+}
