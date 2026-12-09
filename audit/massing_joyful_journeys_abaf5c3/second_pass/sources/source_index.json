@@ -1,0 +1,90 @@
+{
+  "asset_id": "massing_joyful_journeys_abaf5c3",
+  "source_count": 14,
+  "sources": [
+    {
+      "file": "esri_z19_clean.png",
+      "bytes": 879901,
+      "sha256": "58aa0608875e6f499a6d6cd71e5247aba2eceb97ff9c700d3c95b0b0fd783d05",
+      "note": "Esri World Imagery z19 wide aerial of 600 Lindberg Rd (Joyful Journey) & Lindberg/Salisbury intersection"
+    },
+    {
+      "file": "esri_z20_clean.png",
+      "bytes": 636797,
+      "sha256": "003f5527ea842da1f1ff04ea9b7caf3a9c44ba3be743b8a561347fa2757c140a",
+      "note": "Esri World Imagery z20 close aerial revealing hipped/gabled brown shingle roof, North fenced garden & curved SE drop-off loop"
+    },
+    {
+      "file": "gsv_panos.json",
+      "bytes": 1501,
+      "sha256": "c8fb4a183e0f594454586731356de47e718ad42f0d69d826cf6acc141499b49d",
+      "note": "Discovered Google Street View panoids surrounding 600 Lindberg Rd across Lindberg Rd & N Salisbury St"
+    },
+    {
+      "file": "jj_footprint_calibrated.json",
+      "bytes": 1178,
+      "sha256": "5eae09a4aa5be2d32fd0efb1e66658261c526ec38079be90ce6a57cdb2bbb915",
+      "note": "Exact 12-vertex world ring from baseline .blend rotated +17.87 deg into orthogonal local UV frame"
+    },
+    {
+      "file": "ndhm_heights_jj_2018.json",
+      "bytes": 258,
+      "sha256": "17cc53b591d8a823ac7ef23dd6f883f056a69df802dd063bcf4372a71f56719d",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM heights (in2018_29951890_12_ndhm.tif): p10=3.13m, med=4.72m, p90=6.46m, max=7.95m"
+    },
+    {
+      "file": "sv_01_south_lindberg_mid.jpg",
+      "bytes": 193959,
+      "sha256": "cd14ef42f2c9515afde3e82ae70cca1b725465b205a4eabfb5663869a042a355",
+      "note": "GSV South Lindberg Rd hero: rustic fieldstone front gable w/ barn-red shutters, covered porch, taupe siding & white rooftop cupola"
+    },
+    {
+      "file": "sv_02_east_road_mid.jpg",
+      "bytes": 181935,
+      "sha256": "200478117da6545322b62f02e4eb6f602bb6c57b30d1e61df25796b0c83d6a1a",
+      "note": "GSV East Salisbury St: 2-story East pavilion w/ stone 1F base, taupe lap siding 2F, white gable wall-dormer & rounded concrete drop-off bulb"
+    },
+    {
+      "file": "sv_03_south_lindberg_sw.jpg",
+      "bytes": 182091,
+      "sha256": "653b1fab16c2ee772da50ff421f7863207a26afe0da7d7ed861ff73527fec0d3",
+      "note": "GSV SW Lindberg Rd: 1-story West taupe siding wing, hipped roof & 3 tall conical arborvitae evergreens"
+    },
+    {
+      "file": "sv_04_east_road_ne.jpg",
+      "bytes": 128986,
+      "sha256": "0dff1b30fb15dd35c5fca975532a4c9fb8d87457cd7cdd9709b151e522ff149e",
+      "note": "GSV NE Salisbury St: 2-story East hipped wing, North taupe rear wing, tan vinyl fenced garden courtyard & American flagpole"
+    },
+    {
+      "file": "sv_05_south_lindberg_se.jpg",
+      "bytes": 160472,
+      "sha256": "acbb147305c4c719dcb1977392b117aef70e5ae7b2d1d5d0aa4a844328ca3b70",
+      "note": "GSV SE intersection hero: full building overview from Lindberg/Salisbury showing 2F East wing, stone gable, cupola, porch & corner 600/Joyful Journey signage"
+    },
+    {
+      "file": "sv_06_west_road_mid.jpg",
+      "bytes": 183435,
+      "sha256": "7dd4e735f1b2c6026bbe9131e1a562a81945aabe4768d75f0894b4be975540e7",
+      "note": "GSV West Lindberg approach showing SW elevation & tree screening"
+    },
+    {
+      "file": "sv_07_north_drive.jpg",
+      "bytes": 141327,
+      "sha256": "9f493c115838d5316c26f622da4a58df15f616cbce465a3c8a31db3b17d11379",
+      "note": "GSV North Salisbury approach confirming 2-story hipped East wing & rear roof profile"
+    },
+    {
+      "file": "sv_08_south_lindberg_far_e.jpg",
+      "bytes": 68108,
+      "sha256": "463156d5305163ca36ffca9a913d6106d44954de3646a91116c54a2db77c2451",
+      "note": "GSV far East Lindberg overview"
+    },
+    {
+      "file": "sv_09_south_lindberg_far_w.jpg",
+      "bytes": 180334,
+      "sha256": "ed1164a3787cf9a404ee69598f9639bda1fd14a9b6a5befcd250cffebd12846e",
+      "note": "GSV far West Lindberg overview"
+    }
+  ]
+}
