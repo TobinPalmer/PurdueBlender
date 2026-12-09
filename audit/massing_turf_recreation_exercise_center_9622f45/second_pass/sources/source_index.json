@@ -1,0 +1,201 @@
+{
+  "building_id": "massing_turf_recreation_exercise_center_9622f45",
+  "building_name": "Turf Recreation Exercise Center (TREC)",
+  "gis_objectid": 312,
+  "bldg_abbr": "TREC",
+  "address": "1252 Third Street, West Lafayette, IN 47906 (part of 355 N. Martin Jischke Dr. CoRec complex)",
+  "architect": "Moody Nolan, Inc. / BSA LifeStructures (2010-2011, .06M)",
+  "baseline_blend_sha256": "0c1b2f2325b55d0092dcb4f4290007c63086ebd5d89938f0faad951e1e502554",
+  "source_count": 27,
+  "sources": [
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/esri_z19_oid312_overlay.jpg",
+      "provider": "Esri World Imagery z19 + Purdue GIS OID 312",
+      "description": "Exact 32-vertex Purdue GIS Feature OID 312 outline registered over Esri z19 aerial showing all North wall architectural recesses",
+      "bytes": 180648,
+      "sha256": "c2c78c2690c1401243a44816dcfb29756dc3a6705c1ab5b5192d9e4601a9682e"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/esri_z19_trec_aerial.jpg",
+      "provider": "Esri World Imagery z19 (3x4 stitched)",
+      "description": "Leaf-off vertical aerial of TREC showing white/light-gray gabled standing-seam metal roof with N-S ridge, E-W transverse seam bands, adjacent tennis courts (W), Hull Field (SW), outdoor basketball courts (N), sand volleyball (E), and CoRec roundabout (NE)",
+      "bytes": 177019,
+      "sha256": "83e23f8c1433fd22309603ee097dccec8fd76bedf2bfe31ce0e927c1068c63e5"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_01.jpg",
+      "provider": "Purdue Athletics Official Gallery (purduesports.com)",
+      "description": "Interior turf view looking toward end wall: tapered steel portal frames, white insulated roof deck with purlins, high-bay LEDs, black perimeter/divider netting, white soccer goal, white and gold turf lines, upper clerestory windows",
+      "bytes": 34812,
+      "sha256": "68c381449cbc6115a7a6593aa44867731ffa902ed0a979b4a9c42f5ad2bc4396"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_02.jpg",
+      "provider": "Purdue Athletics Official Gallery (purduesports.com)",
+      "description": "Elevated interior turf overlook from North mezzanine/platform showing full-width synthetic green turf with alternating mowed stripes, large gold center circle, white soccer penalty boxes, exposed galvanized HVAC duct, cream walls with dark padded column bumpers, tapered steel frames and LED high-bay array",
+      "bytes": 31408,
+      "sha256": "d7a9f60ecb319f8ffd4c77822fe32052d0808b163f00c69e35b1350c4144220f"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_03.jpg",
+      "provider": "Purdue Athletics Official Gallery (purduesports.com)",
+      "description": "Interior turf corner view showing retractable batting/divider netting, white soccer goal, far gable wall with elevated black-and-gold scoreboard, upper louvers, and clerestory daylight ribbon",
+      "bytes": 41283,
+      "sha256": "42859e709f7f3397d95223a0e93a51489980f027b12353687d76844736fdb7b4"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_01_ne_corner_entry.jpg",
+      "provider": "Google Street View (2023-07, pano EsK4enRejLT811FJvh7A-Q)",
+      "description": "Hero NE oblique showing 2-story silver-mullion glazed corner lobby tower, cantilevered flat silver ACM canopy wrapping NE corner, double glazed East entry doors, continuous East clerestory ribbon, red-brown brick base, pale vertical-rib upper metal cladding, downspouts, and North gable features",
+      "bytes": 136964,
+      "sha256": "98582597b8f44c92337bc2b1ae56ca028f0fb30a329d439178d879673d65bb0e"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_02_east_wall_close.jpg",
+      "provider": "Google Street View (2023-07, pano hPmlCnXJSH0hUP8CNcsQCA)",
+      "description": "Close East elevation across lawn and sand volleyball court showing 8-bay brick base, pale ribbed metal upper wall, high clerestory windows, vertical louvers, downspouts, bike racks, and gabled standing-seam roof",
+      "bytes": 140660,
+      "sha256": "dd0fd0d6cacf02e096aacbbc850b05d91e9d6be8dd2e6e1b4df16fbc0e4c1776"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_03_east_wall_south.jpg",
+      "provider": "Google Street View (2023-07, pano hPmlCnXJSH0hUP8CNcsQCA)",
+      "description": "SE oblique along East facade showing south end of clerestory band, red-brown brick base, vertical downspouts, and sand volleyball courts",
+      "bytes": 139461,
+      "sha256": "3ae94b0aded427c9ec9e9087d924ef6d43b9120c36d45b3fe96b660949bb5f12"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_04_north_gable_full.jpg",
+      "provider": "Google Street View (2023-07, pano saOwAwh1-834TGyX16erGw)",
+      "description": "Close North brick facade detail showing recessed outdoor hi-lo stainless steel drinking fountain alcove (matching GIS vertices 9-12), FDC standpipe, brick soldier-course cap, gravel splash strip, and concrete sidewalk",
+      "bytes": 154310,
+      "sha256": "ec6543fb9f3ad07ab638e318e2cd43f04a174b349accc554237c5fdf05214b67"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_05_north_west_gable.jpg",
+      "provider": "Google Street View (2023-07, pano _KebNrPXPeRqs8_fNo9aWA)",
+      "description": "NW corner looking SE along full West facade: brick base with soldier course, pale vertical-rib metal upper cladding, continuous high clerestory window ribbon, tall vertical louver, maroon personnel exit door, white overhead roll-up garage door with yellow bollards, pad-mounted transformer, and gas meter",
+      "bytes": 131312,
+      "sha256": "30fe67b08e38b871af2743bd893552977a8c7c23936006c1ba9a64bbde7bbcd6"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_06_west_wall_nw.jpg",
+      "provider": "Google Street View (2023-07, pano Y0Pi3QMotbEaE7Wl5yg2cw)",
+      "description": "West elevation oblique next to fenced tennis courts showing West clerestory ribbon, downspout bay rhythm, vertical louver, maroon service door, and transformer pad",
+      "bytes": 135344,
+      "sha256": "d700d843e741f37ffa5a19386a657aa11659edd3b7907cc85defffd763de1eb8"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_07_west_wall_far.jpg",
+      "provider": "Google Street View (2023-07, pano sQd9Qgr7oMwDnYKG3EJFBA)",
+      "description": "Distant NW/West elevation across tennis courts confirming continuous West clerestory and gabled roofline",
+      "bytes": 127328,
+      "sha256": "b3c1b69c3ab94d0bb2532a54419ba8f42512a2ee03d55a9cb79d5ba33227a6b3"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_08_south_from_3rd_se.jpg",
+      "provider": "Google Street View (2026-04, pano 2L84cWB3npvnrv3pN3xR2Q)",
+      "description": "South approach from W. 3rd St showing TREC pale gabled roof peak rising behind the Purdue Fire/Operations station",
+      "bytes": 108869,
+      "sha256": "12c2462529a63d703a938f967113e698052b6ad8901bed698a5784500f111024"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_09_south_from_3rd_sw.jpg",
+      "provider": "Google Street View (2026-04, pano BTyGJv3S-bq1stY4xrcZ2w)",
+      "description": "SW panoramic view across Hull Field showing TREC South gable (red-brown brick lower wall, pale vertical-rib metal gable upper wall, upper louver), West clerestory wall, and separate dark-gray 2020 Purdue Bands storage building to SE",
+      "bytes": 106525,
+      "sha256": "babc8ef7ebb4072d0cae283c6f2344f5d30845fc931d567cb75ecbc0d1dedafd"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_10_north_full_wide.jpg",
+      "provider": "Google Street View (2023-07, pano 3urK9MYkuRfA433tEFIUpw)",
+      "description": "Close North facade detail showing recessed brick exterior restroom alcove with recessed cheek doors (matching GIS vertices 13-24) and adjacent outdoor drinking fountain niche",
+      "bytes": 147675,
+      "sha256": "8504f3252c9cb43a70c030de82c78af610d7248d02420227ec9bce103f93d0f5"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_11_south_gable_zoom.jpg",
+      "provider": "Google Street View (2026-04, pano BTyGJv3S-bq1stY4xrcZ2w)",
+      "description": "Telephoto zoom of TREC South and SW gable confirming red-brown brick base, pale vertical-rib metal gable, clean roof rake trim, and boundary separation from the adjacent gray Bands annex",
+      "bytes": 107195,
+      "sha256": "af876021f8286a0456ceecdbc4088ea1bb465135c6729a3f36a8d0ffb1a9a6a7"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_east_facade_zoom_mid.jpg",
+      "provider": "Google Street View (2023-07, pano TdL92OGnlFSS8CxGuVLKDA)",
+      "description": "Zoomed East elevation mid-north bays showing high clerestory glazing ribbon and structural bay rhythm",
+      "bytes": 152954,
+      "sha256": "3ac5083eae5e60252d1487ba6c588213a03dc5a59278bc55889d66e9bf8778ca"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_east_facade_zoom_north.jpg",
+      "provider": "Google Street View (2023-07, pano TdL92OGnlFSS8CxGuVLKDA)",
+      "description": "Zoomed East elevation North end toward NE glazed lobby corner",
+      "bytes": 155668,
+      "sha256": "4ef2580a3aa461be252d47bb519d4bd319061d6d3ebd0b8db481c39f9fa5afd2"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_east_facade_zoom_south.jpg",
+      "provider": "Google Street View (2023-07, pano TdL92OGnlFSS8CxGuVLKDA)",
+      "description": "Zoomed East elevation South-center bays showing standing-seam roof pitch, pale metal upper wall, vertical louvers, and red-brown brick base",
+      "bytes": 139210,
+      "sha256": "bdd09af97dabfa3ba4f222522365bd0c16a1093d4e78dbbde5bdf6a056180681"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_ne_east_wall.jpg",
+      "provider": "Google Street View (2023-07, pano CKWL7p3cJEsDPH5hReovcw)",
+      "description": "Close NE corner lobby view showing silver storefront mullions, open glazed East entry door, ADA push-button bollard, concrete apron, and interior light reflections",
+      "bytes": 130019,
+      "sha256": "1aee6bdc71014024e9d4ff34edd854cfd85c759eccef5e97507558b3f2299d16"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_ne_east_wall_down.jpg",
+      "provider": "Google Street View (2023-07, pano CKWL7p3cJEsDPH5hReovcw)",
+      "description": "East sidewalk perspective from NE entry looking South along East facade pilasters, downspouts, benches, and blue emergency phone",
+      "bytes": 139006,
+      "sha256": "6c8a337d9bfc43d848c0d6849c1fffea955fb021fa829e7f1c46ef2452a3896c"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_ne_entry_close.jpg",
+      "provider": "Google Street View (2023-07, pano CKWL7p3cJEsDPH5hReovcw)",
+      "description": "Close NE lobby and North Control Office 2x2 punched window, upper wide horizontal louver, and recessed outdoor drinking fountain alcove",
+      "bytes": 127665,
+      "sha256": "71c5b7d11c8d1d74d8633129957bd501176b040481ba77e65c652c4c7eb49d7a"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_ne_entry_up.jpg",
+      "provider": "Google Street View (2023-07, pano CKWL7p3cJEsDPH5hReovcw)",
+      "description": "Lower glazing and brick base joint detail at NE corner entrance",
+      "bytes": 136985,
+      "sha256": "6e16528951e455fb0313cdb48dbafbf3e8cf31a9144a87316872046dfa963bea"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_ne_north_gable.jpg",
+      "provider": "Google Street View (2023-07, pano CKWL7p3cJEsDPH5hReovcw)",
+      "description": "Full North gable perspective from NE corner looking West showing all three horizontal upper gable louvers, punched office window, two recessed brick niches, and symmetric roof pitch",
+      "bytes": 124867,
+      "sha256": "3990e585304e7cacdbb930a4412f69a640384246e08b38e6ae44c4d43410727a"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_roundabout_e_trec.jpg",
+      "provider": "Google Street View (2023-07, pano TdL92OGnlFSS8CxGuVLKDA)",
+      "description": "CoRec roundabout looking West across sand volleyball courts toward full TREC East elevation and standing-seam gable roof",
+      "bytes": 146401,
+      "sha256": "d8a9cfa3d4509adcf07ae41515e2ebeb09fdc3ff0c2c9945005e99708232f659"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_roundabout_ne_trec.jpg",
+      "provider": "Google Street View (2023-07, pano x15Vi8emHc-FERjw6Qt_Bw)",
+      "description": "NE CoRec roundabout approach toward TREC",
+      "bytes": 173430,
+      "sha256": "bf4c909334713c67eb81fe7bbb3a3284eb890f4ebe5e43c392f812a5dfe1e443"
+    },
+    {
+      "file": "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_south_869238.jpg",
+      "provider": "Google Street View (2026-04, pano lP8z0WhF7avCevN-rlJ33w)",
+      "description": "SE approach from W. 3rd St looking NW toward TREC roofline and Boilermaker Aquatic Center",
+      "bytes": 113348,
+      "sha256": "85296b270f7c952dc1f6c3da62b9e20bd7293755395a7e4e7f70a41dea2f1e12"
+    }
+  ]
+}
