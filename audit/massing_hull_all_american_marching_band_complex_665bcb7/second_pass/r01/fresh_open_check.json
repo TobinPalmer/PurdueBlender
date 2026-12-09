@@ -1,0 +1,39 @@
+{
+  "sha256": "04a2dcfb5417321b395d4d04d38b414bde8c502b8f8cfd47bd0eaf979f52be51",
+  "scene": "Building_massing_hull_all_american_marching_band_complex_665bcb7",
+  "collection": "Asset_massing_hull_all_american_marching_band_complex_665bcb7",
+  "root": "AssetRoot_massing_hull_all_american_marching_band_complex_665bcb7",
+  "objects_in_collection": 23,
+  "meshes": 6,
+  "lights": 16,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 10,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "bounds_local_min": [
+    -7.1147,
+    -10.2493,
+    0.0
+  ],
+  "bounds_local_max": [
+    6.983,
+    10.7437,
+    7.6313
+  ],
+  "size_m": [
+    14.0977,
+    20.993,
+    7.6313
+  ],
+  "total_faces": 8290,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 14,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
