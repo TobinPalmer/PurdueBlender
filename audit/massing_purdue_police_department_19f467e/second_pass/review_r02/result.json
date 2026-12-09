@@ -1,0 +1,198 @@
+{
+  "building_id": "massing_purdue_police_department_19f467e",
+  "building_name": "Purdue Police Department / Oliver Perkins Terry House (TERY, R159)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_purdue_police_department_19f467e.blend",
+  "asset_sha256": "3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T10:04:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/190 blocked exterior glazing (including frosted privacy restroom clerestories); continuous Mid-Century bronze-mullioned ribbon glazing with russet-tan porcelain spandrels, recessed East/South/West bronze glazed doors, and SW sally-port sectional garage door match purdue_terry_house_photo.jpg and world_imagery_tery_area.jpg accurately."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 match to purdue_terry_house_photo.jpg and world_imagery_tery_area.jpg: 1957 Mid-Century low-slung silhouette, stepped terracotta-red roof fascia, centered projecting East Entrance Canopy w/ 3 bays of diagonal X-bracing atop brick planter knee wall w/ limestone coping + PUPD bronze pier plaque, exact Esri rooftop cylindrical HVAC trunk & branch duct network on steel cradles + 6 NE exhaust vents, tan-roofed SW sally-port canopy, fenced yellow standby generator, South monument sign now flanked by limestone-curbed mulch planter beds (EXT-R1-1 resolved), and Purdue Blue Light emergency phone column."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 13-vertex Purdue GIS FID 275 world footprint (X=[-745.2299, -700.4604], Y=[-603.8441, -536.4174], Z=[-3.18, 5.495]) and rooftop mechanical proportions match Esri World Imagery; expanded render ground plane (4,500 m, clip_end = 6,000 m) yields clean seamless grass-to-sky horizon across all views (EXT-R1-2 resolved)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Running-bond Purdue red brick, terracotta-red roof fascia, warm bronze mullions, russet-tan porcelain spandrels, limestone coping, galvanized rooftop ductwork, delicate fine-leaved flowering lavender/rose perennials in flush bronze-edged mulch beds (ext_01, ext_08), limestone-curbed South monument planters (ext_09), and lush 14-tier full-canopy SW evergreen conifers (ext_03, ext_04, ext_06 — EXT-R1-1 resolved)."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +164.3s to +333.0s, 0 stale), mutually consistent with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete 1F + utility basement floorplan (plan_01_f1_main.png, plan_00_basement_mech.png) matching Purdue BEP and GIS -9.7 ft elevation with 0/0 SAT overlaps. INT-R1-1 and INT-R1-2 completely resolved: interior ceramic tile liner cleanly seals the SE restroom wall past the rightmost clerestory (zero raw exterior red brick indoors in int_09); floating mid-shaft stairwell light & white blowout eliminated in int_11/plan_00 with a clean wall-mounted bulkhead sconce and balanced stairwell exposure."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete BEP-grounded PUPD/OEP program across all rooms: Public Lobby & Front Desk (Rm 100 w/ lounge seating, coffee table & illuminated corridor), Hardened 911 Dispatch Center (Rm 173 w/ triple-screen CAD & Motorola radio turrets), EOC/Roll-Call Briefing (Rm 176/170), Chief Executive Office (Rm 149 w/ brass-trimmed walnut desk, twin draped ceremonial flagpoles & PUPD wall art), Detectives Suite (Rm 158 w/ furnished SE EOC nook) + Interrogation Room (w/ Backfacing one-way smoked reflective mirror, red REC indicator & ceiling CCTV dome), Patrol Squad Bullpen & 12-unit Locker Room, Records Vault & Evidence, Officer Break Room, ADA Restrooms (w/ wide-open ADA Stall 3 showing porcelain toilet/flushometer/grab bars, 4-wall tile wainscot w/ granite cap, 3-sink grounded vanity, towel dispenser & stainless bin), Terrazzo Main Corridor w/ clearly framed BEP AED cabinet, and Utility Basement."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-3 and INT-R1-4 items fully resolved: Basement Mech/UPS (int_12) upgraded with detailed deep-crimson commercial boilers (gauges, burner hatches, brass valves, copper risers & green circulation pumps), 3-bay industrial steel switchgear (ammeters, disconnects, HV decals, latches, vents & EMT conduits), and 3 detailed 42U UPS racks (9 2U bays w/ pinpoint LEDs); Records Vault (int_07) upgraded with overhanging-lid hand-hold labeled banker's boxes + bench scale, evidence box, clipboard & logbook; all swivel chairs upgraded to smooth 10-segment curved ergonomic shells (int_02..06, int_13) & slender 4-leg curved break-room cafe chairs (int_08); stainless kickplates & lever handles on interior wood doors + zero drywall seams above doorways; fine-leaved indoor ficus (int_01)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "40/40 invisible native Cycles lights (0 bad visible lights), 20/20 packed RGBA textures (0 unpacked), balanced illumination across all previously dim zones (int_01, int_05, int_06, int_10, int_11), crisp Backfacing one-way mirror in Interrogation (int_13 vs int_05), frosted privacy restroom clerestories, and seamless terrazzo & acoustic grid ceilings."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_purdue_police_department_19f467e/README.md",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/fresh_open_check.json",
+      "audit/massing_purdue_police_department_19f467e/second_pass/review_r01/result.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_01_public_lobby_desk.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_02_dispatch_911_center.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_03_eoc_briefing_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_04_chief_executive_office.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_05_detectives_suite_158.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_06_patrol_squad_lockers.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_07_records_vault_evidence.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_08_officer_break_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_09_ada_restroom_stalls.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_10_main_corridor_aed.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_11_basement_stairwell.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_12_basement_mech_ups.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_13_interrogation_room.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/plan_00_basement_mech.png",
+      "audit/massing_purdue_police_department_19f467e/second_pass/r02/plan_01_f1_main.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_purdue_police_department_19f467e/second_pass/sources/purdue_terry_house_photo.jpg",
+    "audit/massing_purdue_police_department_19f467e/second_pass/sources/world_imagery_tery_area.jpg",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/fresh_open_check.json",
+    "audit/massing_purdue_police_department_19f467e/second_pass/review_r01/result.json",
+    "research/second_pass/buildings/massing_purdue_police_department_19f467e/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_01_east_hero_photo_match.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_02_ne_oblique_hero.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_03_se_plaza_hero.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_04_sw_sallyport_oblique.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_05_east_elevation_full.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_06_west_elevation_patrol.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_07_north_elevation_full.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_08_east_canopy_closeup.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_09_south_monument_bluelight.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_10_aerial_roof_hvac.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_01_public_lobby_desk.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_02_dispatch_911_center.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_03_eoc_briefing_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_04_chief_executive_office.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_05_detectives_suite_158.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_06_patrol_squad_lockers.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_07_records_vault_evidence.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_08_officer_break_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_09_ada_restroom_stalls.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_10_main_corridor_aed.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_11_basement_stairwell.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_12_basement_mech_ups.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_13_interrogation_room.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/plan_00_basement_mech.png",
+    "audit/massing_purdue_police_department_19f467e/second_pass/r02/plan_01_f1_main.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts follow Purdue BEP room numbers/functions (Lobby 100, Admin Services 149, Special Services/Detectives 158, Building Deputy/Roll Call 170, Hardened 911 Dispatch 173, OEP/EOC 176, Records Vault, Utility Basement -9.7 ft) with plausible evidence-consistent police headquarters furnishings."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_purdue_police_department_19f467e.blend independently verified as 3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1 (2,175,612 bytes, real .blend), matching r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against purdue_terry_house_photo.jpg, world_imagery_tery_area.jpg, Purdue GIS FID 275, and Purdue TERY BEP."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 7 r01 findings (EXT-R1-1..2 and INT-R1-1..5) completely resolved across all 25 post-save r02 renders; 0 remaining exterior or interior discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 3de1861fb6b3862b11f883c7ce37a6f0b490ca80c9e5ba5299a518fea5e80ba1 confirms 51 objects (10 meshes, 40/40 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/190 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +164.27s to +1134.43s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_purdue_police_department_19f467e, Collection Asset_massing_purdue_police_department_19f467e, and AssetRoot_massing_purdue_police_department_19f467e at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 20/20 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World XY bounds X=[-745.2299, -700.4604], Y=[-603.8441, -536.4174], Z=[-3.18, 5.495] match Purdue GIS FID 275 and world_imagery_tery_area.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_east_hero_photo_match.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_01_east_hero_photo_match.png",
+    "02_ext_east_canopy_closeup.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_08_east_canopy_closeup.png",
+    "03_ext_south_monument_bluelight.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_09_south_monument_bluelight.png",
+    "04_ext_ne_oblique_hero.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_02_ne_oblique_hero.png",
+    "05_ext_sw_sallyport_oblique.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_04_sw_sallyport_oblique.png",
+    "06_ext_aerial_roof_hvac.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/ext_10_aerial_roof_hvac.png",
+    "07_int_public_lobby_desk.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_01_public_lobby_desk.png",
+    "08_int_dispatch_911_center.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_02_dispatch_911_center.png",
+    "09_int_chief_executive_office.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_04_chief_executive_office.png",
+    "10_int_interrogation_room.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_13_interrogation_room.png",
+    "11_int_basement_mech_ups.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/int_12_basement_mech_ups.png",
+    "12_plan_f1_main.png": "audit/massing_purdue_police_department_19f467e/second_pass/r02/plan_01_f1_main.png"
+  },
+  "valid": true
+}
