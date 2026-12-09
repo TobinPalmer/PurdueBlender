@@ -1,0 +1,17 @@
+{
+  "building_id": "alpha_chi_omega_fid765",
+  "building_name": "Alpha Chi Omega — Alpha Beta Chapter (851 David Ross Rd)",
+  "gis_fid": 765,
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-1081.086543521541, 817.2396545775244],
+  "principal_bearing_deg": 46.28,
+  "viewpoints": [
+    {"id": "V01", "source": "second_pass/sources/axo_2016_ext_crop.png", "angle": "South-West oblique front hero", "shows": "2 brick stories + steep black-slate mansard, 6 white arched dormers, SW corner brick chimney, 3-arch portico, 2F 4-column loggia w/ central arch & gold lyre, dark green-bronze cornice"},
+    {"id": "V02", "source": "second_pass/sources/axo_real_front_crop.png", "angle": "Close-up front SE portico (post-2017 real photo)", "shows": "As-built cream-limestone 3-arch arcade, cream 2F columns & central arch, cream classical triangular pediment w/ bold 3D dark AXO Greek letters, black wrought-iron balcony railing"},
+    {"id": "V03", "source": "second_pass/sources/axo_2015_ext_crop.png", "angle": "Pre-renovation front oblique from David Ross Rd", "shows": "2 brick stories + steep mansard w/ white arched dormers, SW chimney, front lawn & AXO stone monument piers"},
+    {"id": "V04", "source": "second_pass/sources/esri_z20_aerial.png", "angle": "Nadir winter leaf-off aerial z20", "shows": "Flat dark-membrane upper mansard roof deck, rooftop vents & central flue, mansard dormer perimeter, NE rear brick patio courtyard & walk, SW service apron"},
+    {"id": "V05", "source": "second_pass/sources/esri_z20_gis_fid765_overlay.png", "angle": "Nadir GIS FID 765 overlay on Esri z20", "shows": "Exact 19-vertex orthogonal T-footprint (37.66m x 27.63m) aligned to real walls within <=15cm"},
+    {"id": "V06", "source": "second_pass/sources/axo_2016_lounge_crop.png", "angle": "Interior KJG rendering — Renovated Common/Billiard Lounge", "shows": "Slate-blue walls w/ white chair rail/wainscot/crown, chalkboard quote wall, arched white snack bar, billiard + ping-pong tables under red cone pendants, charcoal sofas w/ green throw & chevron pillows, Alpha Chi Omega lyre stair wall"},
+    {"id": "V07", "source": "second_pass/sources/axo_2016_dining_crop.png", "angle": "Interior KJG rendering — Renovated Dining Room & Rear Patio", "shows": "Floor-to-ceiling black-mullioned windows & French patio doors w/ pleated white drapes, dark walnut dining tables & spindle chairs looking onto brick-walled patio w/ stacked-stone outdoor fireplace & crimson umbrellas"}
+  ]
+}
