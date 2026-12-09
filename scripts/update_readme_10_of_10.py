@@ -14,6 +14,7 @@ import argparse
 import glob
 import json
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -25,6 +26,53 @@ FINISHED_DIR = ROOT / "finished_buildings"
 FILE_STEM_TO_ID = {
     "physics_building_phys_3bf42f3": "physics_building",
 }
+
+
+def _repo_index() -> tuple[set[str], set[str]]:
+    """Return (files, dirs) tracked in git HEAD, gracefully empty if unavailable."""
+    try:
+        out = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", "HEAD"],
+            cwd=str(ROOT),
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        return set(), set()
+    files = set(out.splitlines())
+    dirs: set[str] = set()
+    for p in files:
+        parts = p.split("/")
+        for i in range(1, len(parts)):
+            dirs.add("/".join(parts[:i]))
+    return files, dirs
+
+
+def _resolve_renamed_massing_links(cell: str, git_files: set[str], git_dirs: set[str]) -> str:
+    """Rewrite stale massing_<id> relative markdown links when the renamed <id> target exists."""
+    def _repl(match: re.Match) -> str:
+        target = match.group(1)
+        if target.startswith(("http://", "https://", "mailto:")) or "massing_" not in target:
+            return match.group(0)
+        fixed = re.sub(r"(^|/)massing_", r"\1", target)
+        if fixed == target:
+            return match.group(0)
+        t_clean = target.rstrip("/")
+        f_clean = fixed.rstrip("/")
+        # 1. If the original massing_ target exists locally on disk, keep it.
+        if (ROOT / t_clean).exists():
+            return match.group(0)
+        # 2. If the renamed non-massing target exists locally on disk (e.g. staged git mv), use it.
+        if (ROOT / f_clean).exists():
+            return f"]({fixed})"
+        # 3. For sparse-checkout paths not on disk, check git HEAD tree.
+        t_in_git = t_clean in git_files or t_clean in git_dirs
+        f_in_git = f_clean in git_files or f_clean in git_dirs
+        if not t_in_git and f_in_git:
+            return f"]({fixed})"
+        return match.group(0)
+
+    return re.sub(r"\]\(([^)#]+)\)", _repl, cell)
 
 
 def _to_float(val) -> float | None:
@@ -247,9 +295,13 @@ def update_upgrades_section(
     text: str,
     verified: dict[str, dict],
     latest_reviews: dict[str, dict] | None = None,
+    git_files: set[str] | None = None,
+    git_dirs: set[str] | None = None,
 ) -> tuple[str, dict]:
     if latest_reviews is None:
         latest_reviews = find_latest_reviews()
+    if git_files is None or git_dirs is None:
+        git_files, git_dirs = _repo_index()
 
     m = re.search(
         r"<!-- building-upgrades-table:start -->\s*(.*?)\s*<!-- building-upgrades-table:end -->",
@@ -280,6 +332,8 @@ def update_upgrades_section(
 
         rank_str, asset_cell, owner_raw = parts[0], parts[1], parts[2]
         prev_status = parts[3] if len(parts) > 3 else ""
+        asset_cell = _resolve_renamed_massing_links(asset_cell, git_files, git_dirs)
+        prev_status = _resolve_renamed_massing_links(prev_status, git_files, git_dirs)
         owner = normalize_owner(owner_raw)
         bm = re.search(r"modular/buildings/([^)`]+)\.blend", asset_cell)
         stem = bm.group(1) if bm else None
@@ -361,7 +415,11 @@ def update_upgrades_section(
     return text, stats
 
 
-def update_alignment_summary(text: str) -> tuple[str, dict]:
+def update_alignment_summary(
+    text: str,
+    git_files: set[str] | None = None,
+    git_dirs: set[str] | None = None,
+) -> tuple[str, dict]:
     m = re.search(
         r"<!-- alignment-table:start -->\s*(.*?)\s*<!-- alignment-table:end -->",
         text,
@@ -369,14 +427,27 @@ def update_alignment_summary(text: str) -> tuple[str, dict]:
     )
     if not m:
         return text, {}
+    if git_files is None or git_dirs is None:
+        git_files, git_dirs = _repo_index()
 
+    table_lines = m.group(1).splitlines()
+    header = table_lines[0]
+    sep = table_lines[1]
+    updated_align_rows = []
     total = verified_total = 0
-    for line in m.group(1).splitlines()[2:]:
+    for line in table_lines[2:]:
         if not line.startswith("|"):
+            updated_align_rows.append(line)
             continue
         parts = [p.strip() for p in line.strip("|").split("|")]
         if len(parts) < 5 or not parts[0].isdigit():
+            updated_align_rows.append(line)
             continue
+        new_asset_cell = _resolve_renamed_massing_links(parts[1], git_files, git_dirs)
+        if new_asset_cell != parts[1]:
+            parts[1] = new_asset_cell
+            line = "| " + " | ".join(parts) + " |"
+        updated_align_rows.append(line)
         pos_status = parts[4].lower()
         is_verified = pos_status.startswith("verified") or "**verified" in pos_status
         total += 1
@@ -395,7 +466,15 @@ def update_alignment_summary(text: str) -> tuple[str, dict]:
         f"| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **{total}** | **{verified_total}** | **{rem}** | **{pct_str}** |",
         "<!-- alignment-progress:end -->",
     ])
+    new_align_table_block = "\n".join([
+        "<!-- alignment-table:start -->",
+        header,
+        sep,
+        *updated_align_rows,
+        "<!-- alignment-table:end -->",
+    ])
     text = replace_marker_block(text, "alignment-progress", align_block)
+    text = replace_marker_block(text, "alignment-table", new_align_table_block)
     return text, {
         "alignment_total": total,
         "alignment_verified": verified_total,
@@ -409,10 +488,11 @@ def main() -> None:
     args = parser.parse_args()
 
     orig_text = README_PATH.read_text(encoding="utf-8")
+    git_files, git_dirs = _repo_index()
     verified = find_verified_10_of_10()
     latest_reviews = find_latest_reviews()
-    text, upgrade_stats = update_upgrades_section(orig_text, verified, latest_reviews)
-    text, align_stats = update_alignment_summary(text)
+    text, upgrade_stats = update_upgrades_section(orig_text, verified, latest_reviews, git_files, git_dirs)
+    text, align_stats = update_alignment_summary(text, git_files, git_dirs)
     if args.dry_run:
         orig_lines = orig_text.splitlines()
         new_lines = text.splitlines()
