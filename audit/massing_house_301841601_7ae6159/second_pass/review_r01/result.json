@@ -1,0 +1,265 @@
+{
+  "building_id": "massing_house_301841601_7ae6159",
+  "building_name": "Delta Zeta Sorority — Xi Omega Chapter (825 Hilltop Drive, SODZ, FID 752, R195)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841601_7ae6159.blend",
+  "asset_sha256": "cd4b4d7861267bbf2ba5118088d40657f72a98817b71f38216e66a91920a36b1",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T18:16:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.35,
+  "exterior_score": 9.35,
+  "interior_score": 7.35,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Uncanny 1:1 window & opening fidelity to sv_08/sv_09/sv_10/sv_11: twin 2.5-story 6x2 white multipane atrium windows cleanly revealing the white grand staircase & L2 balcony indoors, monumental 24-segment recessed semicircular brick arch portal w/ black double doors & transom, paired 2-over-2 white windows across all 3 South cross-gables, 2 East cross-gables & attic peaks, uniform double-sided acid-etched frosted privacy glass on both East L2 Communal Bathroom windows (ext_03, ext_04, int_11), clean centered rear West entrance canopy clear of flanking windows (ext_07), and 0/315 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.25,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-1: The retaining plinth beneath the black-granite 'Delta Zeta / 825' monument sign (ext_01..03) is a smooth flat beige rectangular slab instead of the stacked tan landscape-block retaining wall with gravel bed & ornamental shrubs shown in sv_08/sv_09."
+        }
+      ],
+      "notes": "Extraordinary photo-matched architecture: 45-degree SE Grand Entrance Gable with carved Delta-Zeta limestone keystone crest, twin carriage lanterns, raised brick terrace w/ black wrought-iron railings, 7-step staircase w/ 3 handrails & 6 bollards, white Delta Zeta welcome sign, crisp black-granite 825 monument sign, twin-flue central brick chimney, lush foundation boxwoods, and charming pink-blossoming Eastern Redbud tree on the Hilltop Drive lawn."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 11-vertex Purdue GIS FID 752 L-wing + chamfered SE pavilion footprint and 2018 3DEP LiDAR-verified 2.5-story roof heights (6.45 m eaves, 10.25/10.65 m wing ridges, 12.25 m SE gable peak, 13.55 m twin-flue chimney). Watertight, razor-clean 45-degree roof valley intersections matching esri_z19_dz_clean.jpg 1:1 (ext_10, plan_03)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.2,
+      "deductions": [
+        {
+          "amount": 0.3,
+          "reason": "EXT-R1-1: Sunlit brick albedo reads slightly pale sand-beige compared to sv_08/sv_09's warmer variegated golden honey-brown brick, and roof shingles read light warm-taupe/grey instead of rich dark charcoal-brown architectural shingles (ext_01..06, ext_10 vs sv_08 & esri_z19_dz_clean.jpg)."
+        }
+      ],
+      "notes": "Horizontal brick UVs across all gables & facades, crisp white trim/downspouts, and frosted bathroom glazing are super clean."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        {
+          "amount": 0.1,
+          "reason": "EXT-R1-1: Orthographic plans plan_01_level1_common.png, plan_02_level2_suites.png, and plan_03_roof_aerial_top.png slightly clip the bottom SE entry walkway/bollards and far-left parking lot edges."
+        }
+      ],
+      "notes": "25/25 strictly post-save PNGs (+255.7s..+1598.3s, 0 stale), exact SHA-256 match, and 0/0 5-axis 3D SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.35,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.85,
+        "deductions": [
+          {
+            "amount": 0.75,
+            "reason": "INT-R1-1: In int_01_rotunda_grand_stair.png, int_02_rotunda_balcony_view.png, and plan_02_level2_suites.png, the Grand Staircase's sloped walnut handrail shoots ~1.5 m past the top step into mid-air like a floating lance, the top step overhangs past the balcony edge, and the horizontal L2 balcony guardrail runs continuously across the top of the stairs blocking egress onto Level 2."
+          },
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-1: Full-height raw exterior tan brick columns/walls are exposed indoors inside the SE Grand Entrance Rotunda (left atrium column, far-right atrium corner, and above the black entrance doors in int_02); in int_12_l3_attic_gable_loft.png, the right end of the nearest oak collar beam stops ~5 cm short of the sloped drywall."
+          }
+        ],
+        "notes": "Complete 3-level zoning (L1 Rotunda/Parlor/Dining/Kitchen/Study/Chapter Room, L2 10 furnished suites + Communal Bath, L3 Attic Loft) aligns cleanly to the exterior windows once the Rotunda stair landing & interior drywall lining are fixed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.35,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-2: In int_07_academic_study_library.png, 'QUIET STUDY HOURS' collides directly into 'SUN-THU' with zero space and lines 3-5 overflow/clip past the right border of the board; in int_08_chapter_ritual_room.png, the outer left Delta and outer right Zeta on 'Delta-Zeta • DELTA ZETA • Delta-Zeta' clip over the gold frame border."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-3: In int_04_parlor_piano_lounge.png, the ebony piano bench sits ~0.8 m too far back from the keyboard for a pianist to reach; in int_01/int_02, the inlaid Delta-Zeta marble floor medallion is mostly hidden behind the foreground balcony rail or out of frame."
+          }
+        ],
+        "notes": "Excellent floor-by-floor sorority house planning (plan_01, plan_02) and magazine-grade L2 Communal Bathroom layout (int_11) and Commercial Kitchen (int_06)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-3: Parlor fireplace (int_03) has a solid glowing pale-orange rectangular brick bar inside an open black frame lacking logs/grate/mesh screen bars and a completely bare coffee table; Study Library green 'bankers lamps' (int_07) are solid rectangular green bricks on sticks; Chapter Ritual Room (int_08) has flat stiff rectangular sign-paddle flags, a plain blocky trapezoid podium, and widely scattered single chairs."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-4: Grand Dining Hall (int_05) shows solid magenta cups without flowers, duplicates the exact 3-circle pink print from int_04, and doesn't show the chafing buffet in frame; Kitchen (int_06) has a bare white far perimeter counter; L2 Communal Bath (int_11) lacks a visible stainless towel dispenser, waste bin & showerhead/curtain rod."
+          }
+        ],
+        "notes": "Softly beveled parlor sofas (int_03), glossy ebony Baby Grand Piano (int_04), articulated shaker kitchen island (int_06), L2 SE Suite w/ Redbud blossoms outside (int_09), L2 Communal Bath (int_11), and L3 Attic Loft (int_12) are already standout highlights!"
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-4: L1 common rooms (int_03..08) lack continuous white baseboards and framed doorway trim casings; the piano half of the Parlor (int_04) lacks a ceiling light fixture and printed musical staves on the blank sheet music; int_12 clips a foreground white pendant lamp in the upper-right frame edge."
+          }
+        ],
+        "notes": "Warm lighting, crisp ceramic bathroom/kitchen tile grids, and 100% uniform frosted bathroom privacy glass look terrific."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "views": [
+        "ext_01_se_hero_photo_match.png",
+        "ext_02_se_arch_sign_closeup.png",
+        "ext_03_east_hilltop_elevation.png",
+        "ext_05_south_wing_3gables.png",
+        "ext_10_aerial_roof_overview.png",
+        "plan_01_level1_common.png",
+        "plan_02_level2_suites.png",
+        "plan_03_roof_aerial_top.png"
+      ],
+      "issue": "Brick albedo is slightly pale sand-beige and roof shingles light taupe-grey compared to sv_08/sv_09's warmer golden honey-brown brick & dark charcoal-brown shingles; the monument sign plinth is a smooth flat beige block instead of a stacked tan landscape-block retaining wall w/ gravel & ornamental shrubs (sv_09); plan_01..03 slightly clip the bottom walkway/bollards and far-left parking lot edges.",
+      "fix": "Warm/deepen brick slightly toward golden honey-brown and deepen shingles toward dark charcoal-brown matching sv_08/sv_09; articulate the monument retaining plinth as coursed landscape blocks topped with gravel & low shrubs; pull plan_01..03 ortho scale out ~6-8% for clean margin on all 4 sides."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_01_rotunda_grand_stair.png",
+        "int_02_rotunda_balcony_view.png",
+        "int_12_l3_attic_gable_loft.png",
+        "plan_02_level2_suites.png"
+      ],
+      "issue": "Grand Staircase's sloped walnut handrail shoots ~1.5 m past the top step into mid-air, the top step overhangs past the balcony edge, and the L2 balcony guardrail runs continuously across the stair top blocking egress onto Level 2; raw exterior tan brick columns/walls are exposed indoors inside the SE Rotunda (int_02); nearest L3 collar beam stops ~5 cm short of the right sloped drywall (int_12).",
+      "fix": "Land the top stair step flush into the L2 balcony slab, open a clean walkable landing gap in the L2 balcony guardrail, and join the sloped walnut handrail smoothly into a grounded walnut landing newel post connected to the L2 guardrail; wrap all interior SE Rotunda columns/returns/entry header in painted drywall/trim so zero raw exterior brick appears indoors; frame int_01/int_02 to showcase the inlaid Delta-Zeta marble floor medallion; extend L3 collar beam cleanly into right sloped drywall."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_07_academic_study_library.png",
+        "int_08_chapter_ritual_room.png"
+      ],
+      "issue": "On 'XI OMEGA ACADEMIC STUDY CENTER' (int_07), 'QUIET STUDY HOURS' collides directly into 'SUN-THU' with zero space and lines 3-5 overflow past the right border; on the Chapter Ritual Room banner (int_08), outer left Delta and outer right Zeta clip over the gold frame border.",
+      "fix": "Adjust column spacing and font sizes in gen_dz_textures.py so all lines on both boards fit cleanly inside their borders with generous margins."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": [
+        "int_03_parlor_fireplace_crest.png",
+        "int_04_parlor_piano_lounge.png",
+        "int_07_academic_study_library.png",
+        "int_08_chapter_ritual_room.png"
+      ],
+      "issue": "Fireplace has a flat glowing pale-orange brick bar inside an empty frame & bare coffee table (int_03); piano bench sits ~0.8 m too far from the keyboard, sheet music is blank white & room lacks ceiling light/accent seating (int_04); green bankers lamps are solid rectangular bricks on sticks (int_07); ritual flags are flat stiff rectangular paddles, podium is a plain trapezoid block & chairs are widely scattered (int_08).",
+      "fix": "Add charred oak logs, grate, warm layered embers & vertical spark-screen bars + coffee-table books/rose vase (int_03); move piano bench ~0.5 m closer to keys, add printed sheet music, ceiling chandelier & accent chair (int_04); sculpt curved emerald-glass bankers lamp shades w/ weighted bases (int_07); build angled draped flags on brass finial poles, paneled lectern w/ mic & neat ritual seating rows (int_08)."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "moderate",
+      "views": [
+        "int_03_parlor_fireplace_crest.png",
+        "int_04_parlor_piano_lounge.png",
+        "int_05_grand_dining_hall.png",
+        "int_06_commercial_kitchen.png",
+        "int_07_academic_study_library.png",
+        "int_08_chapter_ritual_room.png",
+        "int_11_l2_communal_bathroom.png",
+        "int_12_l3_attic_gable_loft.png"
+      ],
+      "issue": "Missing white baseboards & doorway trim casings across L1 rooms (int_03..08); Dining Hall (int_05) has flowerless magenta cups, duplicated pink-circle art from int_04 & chafing buffet out of frame; Kitchen far perimeter counter is bare white (int_06); L2 Communal Bath lacks visible stainless towel dispenser, waste bin & showerhead/curtain rod (int_11); int_12 clips a foreground white pendant lamp in the upper-right corner.",
+      "fix": "Add continuous white baseboards & doorway trim casings on L1; add rose blossoms, unique Dining Hall art & visible buffet servery in int_05; detail Kitchen far counter w/ cabinet doors & coffee/prep props in int_06; add stainless towel dispenser, waste bin & showerhead/rod in int_11; adjust int_12 camera slightly clear of the foreground right pendant."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_house_301841601_7ae6159.blend = cd4b4d7861267bbf2ba5118088d40657f72a98817b71f38216e66a91920a36b1 (1,603,471 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 25/25 PNG renders (ext_01..10, int_01..12, plan_01..03) strictly post-date saved .blend mtime (min_dt = +255.72s, max_dt = +1598.31s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_house_301841601_7ae6159, collection Asset_massing_house_301841601_7ae6159, root AssetRoot_massing_house_301841601_7ae6159, kind=massing world coords locked to 11-vertex Purdue GIS FID 752 & 2018 3DEP LiDAR heights (Z=[-0.042, 13.55])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "15 semantic meshes (51,751 verts / 31,183 polys), 20/20 invisible native Cycles AREA lights (0 bad), 12/12 packed RGBA images (0 unpacked, 0 external libs), 0 strays/cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 5-axis 3D SAT overlaps (inter/intra); 0/315 blocked exterior glazing (uniform acid-etched frosted privacy glass on both East L2 Communal Bathroom windows)."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 9.35/10.0 (1 polish item: EXT-R1-1) and Interior 7.35/10.0 (4 surgical items: INT-R1-1..4); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_01_se_hero_photo_match.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_02_se_arch_sign_closeup.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_03_east_hilltop_elevation.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_04_ne_oblique_hilltop.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_05_south_wing_3gables.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_06_sw_oblique_parking.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_07_west_gable_lot.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_08_nw_courtyard_rear.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_09_north_elevation.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/ext_10_aerial_roof_overview.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_01_rotunda_grand_stair.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_02_rotunda_balcony_view.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_03_parlor_fireplace_crest.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_04_parlor_piano_lounge.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_05_grand_dining_hall.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_06_commercial_kitchen.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_07_academic_study_library.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_08_chapter_ritual_room.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_09_l2_sorority_suite_se.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_10_l2_corridor_gallery.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_11_l2_communal_bathroom.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/int_12_l3_attic_gable_loft.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/plan_01_level1_common.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/plan_02_level2_suites.png",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/renders/plan_03_roof_aerial_top.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_house_301841601_7ae6159/README.md",
+    "audit/massing_house_301841601_7ae6159/second_pass/r01/fresh_open_check.json",
+    "audit/massing_house_301841601_7ae6159/second_pass/sources/esri_z19_dz_clean.jpg",
+    "audit/massing_house_301841601_7ae6159/second_pass/sources/esri_z19_dz_gis_overlay.jpg",
+    "audit/massing_house_301841601_7ae6159/second_pass/sources/sv_08_se_entry_full_roof.jpg",
+    "audit/massing_house_301841601_7ae6159/second_pass/sources/sv_09_se_entry_arch_sign_closeup.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
