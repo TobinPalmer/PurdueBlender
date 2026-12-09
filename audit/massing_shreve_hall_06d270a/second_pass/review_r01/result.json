@@ -1,0 +1,312 @@
+{
+  "building_id": "massing_shreve_hall_06d270a",
+  "building_name": "Eleanor B. Shreve Residence Hall (SHRV, R169)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_shreve_hall_06d270a.blend",
+  "asset_sha256": "3716e149400ed24a2bb8e12b2ba501a138a4bedc6dc42df87e52396c269b7865",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T10:25:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.55,
+  "exterior_score": 9.1,
+  "interior_score": 6.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/577 blocked exterior glazing; exact 22-bay outer tower rhythm (2 + 2-bay stairwell + 14 + 2-bay stairwell + 2), 1 centered vertical column on all 4 end walls, 10-bay 2-story North URSC limestone colonnade glazing (Bay 1 double doors), NW/NE glazed lobby porticos, and South clerestories match sv_01..14 and esri_z19_shreve_clean.png accurately."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.3,
+      "deductions": [
+        "-0.20: Twin 25.85 m tower rooftop penthouses and the central 11.55 m mechanical penthouse (01_ext..03_ext, 07_ext..11_ext) read as smooth bright-white boxes with plain flat dark-gray rectangular stickers rather than pale silver-gray vertically fluted corrugated metal siding with realistic louvered intake vents (sv_01, sv_02, sv_06)."
+      ],
+      "notes": "Superb multi-tier H-plan architecture calibrated to 2018 3DEP LiDAR & sv_01..14: twin 8-story towers w/ Indiana limestone base & brushed-aluminum SHREVE HALL lettering on both North end walls, 10-bay North URSC limestone colonnade, NW/NE 2-tier covered entry porticos, raised North courtyard terrace, bronze dedication plaque, and South loading dock."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.10: Exterior render framing & horizon polish: 07_ext_west_macarthur_facade.png, 08_ext_east_earhartdr_facade.png, and 12_ext_aerial_top_plan.png crop the North/South ends of the 74 m towers (and 12_ext is oriented South-up), while 10_ext_sw_oblique_aerial.png shows a dark-blue ocean horizon line above the render ground plane."
+      ],
+      "notes": "Exact Purdue GIS FID 258 world footprint (91.45 x 82.50 x 26.26 m) and 2018 LiDAR step heights (21.0 m towers, 25.85 m penthouses, 6.45 m URSC colonnade, 5.15 m porticos, 7.5 m commons, 8.4 m spine, 4.2 m SW/SE wings) match esri_z19_shreve_clean.png."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.0,
+      "deductions": [
+        "-0.35: Tower brick reads as pale washed-out salmon-pink/peach (01_ext..08_ext vs sv_01, sv_02) due to overly bright white mortar and pale brick albedo; deepen to Purdue's rich variegated warm russet-red/terracotta brick with subtler medium-gray mortar matching sv_02.",
+        "-0.15: Smooth bright-white rooftop penthouse cladding with blank flat dark-gray square stickers instead of vertically fluted pale-silver metal siding & slatted louvers."
+      ],
+      "notes": "Indiana Bedford limestone base/fins, warm taupe spandrel ribbons, silver awning mullions, brushed-aluminum SHREVE HALL lettering, and multi-frond shrubs read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.10: Cropped tower ends in 07_ext, 08_ext, 12_ext and dark-blue horizon line in 10_ext."
+      ],
+      "notes": "All 12 exterior renders strictly post-date .blend mtime (dt = +99.0s to +1126.9s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 6.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.3,
+        "deductions": [
+          "-0.50: In 11_int_f5_tiled_community_restroom.png, a continuous dark black ceiling-wall gap runs along the entire upper perimeter of both walls.",
+          "-0.20: Bare unframed rectangular doorway wall cutouts lacking jamb/header trim casing and room baseboards across 05_int, 07_int, 02_int..04_int, 08_int..10_int."
+        ],
+        "notes": "Complete multi-floor H-plan interior across F1, F2, and all 8 tower stories (12_cutaway..14_cutaway) partitioned strictly on brick piers with 0/0 SAT overlaps and 0 raw exterior brick indoors."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.15,
+        "deductions": [
+          "-0.35: Severe ~2.5x-3x horizontal aspect-ratio stretching on signage & whiteboards (01_int Lobby SHREVE HALL heritage plaque, also partially obstructed by a desk monitor; 02_int/03_int SHREVE URSC STUDY BOARD whiteboard; 04_int ELEANOR B. SHREVE HALL heritage frame), PLUS text clipping across/past the right black frame on lines 1 & 3 of SHREVE HALL CENTRAL LAUNDRY (07_int).",
+          "-0.30: In 11_int_f5_tiled_community_restroom.png, zero visible ceramic tile grid lines on floors or walls, monolithic wood vanity slab (no doors/pulls/toe-kick), blank matte-white box towel dispenser & trash bin, vertical stick faucets without spouts/soap dispensers, and toilet stalls are completely behind the camera (no toilet/grab bars visible directly).",
+          "-0.20: SW Rec Room TV (05_int) reuses the 'PURDUE ENGINEERING • TEAM DESIGN REVIEW' slide instead of Purdue Athletics / recreation TV content, and F2 URSC private glass study rooms (08_int) show bare empty walls inside."
+        ],
+        "notes": "Ambitious, authentic Shreve Hall / URSC interior program covering 1F Lobby & Front Desk, 1F URSC Study Hall & Purdue IT Lab, Grand Piano Lounge, SW Rec Room & Kitchenette, SE Central Laundry, 2F URSC Overlook & Conference Rooms, and 8-story residential towers."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.05,
+        "deductions": [
+          "-0.40: Primitive blank boxes in Laundry (07_int: solid maroon/blue cubes as baskets, bare yellow cylinder as detergent, plain white/gray cubes w/ flat gray squares as washers/dryers without circular glass portholes/controls/dispensers), Kitchenette (06_int: plain gray box fridge, blank gray box microwave, solid matte-black cube stove w/ no burners/oven window/knobs, un-articulated upper cabinets), and Rec Room (05_int: solid thick white plank ping-pong net w/ no paddles, lone isolated loveseat, bare billiards table w/ no cues/rack/pendant).",
+          "-0.35: All ergonomic swivel chairs across 6 rooms (02_int, 03_int, 06_int, 08_int, 09_int, 10_int) have backrests split into 4 separate vertical rectangular planks with visible slits/gaps between them instead of a continuous smooth curved backrest.",
+          "-0.20: Sparse bare tables (02_int, 08_int, 09_int), flat matte gray rug slab in Conference Room A (09_int), stiff stark-white flat square throw pillows (01_int, 04_int), and bare right wall in F5 dorm room (10_int)."
+        ],
+        "notes": "Slatted walnut front desk, white URSC structural columns & IT lab workstations, ebony grand piano, and authentic 11.5' x 16' F5 double dorm room provide a great architectural core."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.05,
+        "deductions": [
+          "-0.45: Pitch-black unlit doorway/corridor voids behind Lobby front desk (01_int), south of Grand Piano Lounge (04_int), and behind Rec Room billiards (05_int); dim gloomy single-troffer lighting in Rec Room (05_int), Kitchenette (06_int), and Conference Room A (09_int).",
+          "-0.30: Missing ceramic tile grid texture in F5 Community Restroom (11_int) and flat smooth featureless gray/blue plastic floors with zero baseboards or acoustic ceiling grid texture across commons (02_int..09_int, 10_int).",
+          "-0.20: Continuous black ceiling-wall gap in 11_int and unframed wall cutouts in 05_int and 07_int."
+        ],
+        "notes": "128/128 invisible native Cycles lights (0 bad visible lights), 12/12 packed RGBA images (0 unpacked), zero raw exterior brick indoors."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "moderate",
+        "scope": "exterior",
+        "title": "Pale pinkish tower brick albedo & smooth white penthouses with blank gray square stickers (01_ext..11_ext)",
+        "details": "(a) Deepen the tower brick face albedo to Purdue's rich variegated warm russet-red/terracotta brick and tone down the bright white mortar to medium warm-gray so the towers match sv_01 and sv_02 rather than pale washed-out peach/salmon; (b) give the twin 25.85 m tower penthouses and central 11.55 m mechanical penthouse pale silver-gray vertically fluted corrugated metal siding and replace the 3 flat blank dark-gray square stickers with realistic slatted HVAC louver banks (matching sv_02)."
+      },
+      {
+        "id": "EXT-R1-2",
+        "severity": "minor",
+        "scope": "exterior",
+        "title": "Cropped tower ends in West/East/Top renders (07_ext, 08_ext, 12_ext) & dark-blue horizon line (10_ext)",
+        "details": "Pull back the 07_ext, 08_ext, and 12_ext (oriented North-up) render cameras ~12% so the full 74 m towers frame cleanly with margin, and expand the temporary render ground plane (~4,000 m, clip_end = 5,000 m) to eliminate the dark-blue ocean horizon line in 10_ext_sw_oblique_aerial.png."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Continuous dark ceiling-wall gap, missing tile texture, monolithic vanity & unframed stalls in F5 Restroom (11_int)",
+        "details": "In 11_int_f5_tiled_community_restroom.png: (a) seal the continuous dark black ceiling-wall gap running around the entire upper room perimeter; (b) apply visible ceramic tile grid textures to both the floor and 4-wall tile wainscot (w/ bullnose cap); (c) articulate the monolithic vanity with recessed dark toe-kick, cabinet doors/pulls, curved chrome gooseneck faucets & soap dispensers; upgrade the blank white box towel dispenser & trash bin to brushed stainless with towel slot/chute; (d) reposition/angle the 11_int camera (with middle/ADA stall door open) so a porcelain toilet, flushometer, stainless grab bars & TP dispenser are clearly visible in the same shot as the vanity."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Severely stretched ~2.5x-3x plaques/whiteboards (01_int..04_int) & text clipping past border on Laundry sign (07_int)",
+        "details": "(a) Match the physical board aspect ratios to their packed texture aspect ratios (or regenerate textures at the exact board aspect ratio) so the Lobby SHREVE HALL heritage plaque (01_int, also shifting the desk monitor clear of the plaque text), the SHREVE URSC STUDY BOARD whiteboard (02_int, 03_int), and the Grand Lounge ELEANOR B. SHREVE HALL heritage frame (04_int) have crisp 1:1 unstretched typography; (b) add horizontal margin / reduce font size on the SHREVE HALL CENTRAL LAUNDRY sign (07_int) so lines 1 and 3 stay cleanly inside the inner black border."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Pitch-black unlit doorway/corridor voids & gloomy single-light rooms (01_int, 03_int..06_int, 09_int)",
+        "details": "Add warm balanced ceiling lighting into the corridors/alcoves visible behind the Lobby front desk (01_int), south of Grand Piano Lounge (04_int), and behind SW Rec Room billiards (05_int) so zero pitch-black voids appear through open doorways, and brighten ceiling illumination + add troffer grids in SW Rec Room (05_int), Community Kitchenette (06_int), and Conference Room A (09_int)."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Primitive blank boxes in Laundry (07_int), Kitchenette (06_int) & Rec Room (05_int)",
+        "details": "(a) In 07_int Laundry, upgrade washers/dryers with recessed circular dark-glass porthole doors, chrome drum rims, top control panels/dials, soap drawers & Purdue ID card reader kiosk; replace solid maroon/blue cube baskets & yellow cylinder with hollow 4-wall vented laundry baskets holding folded clothes + detailed HE detergent jugs w/ handles & caps; (b) in 06_int Kitchenette, detail the fridge (split doors, stainless handles, water dispenser), microwave (dark glass door, handle, keypad), stove/oven (4 spiral/glass cooktop burners, oven window, handle, control knobs), visible subway-tile backsplash, and upper cabinet door seams/pulls; (c) in 05_int Rec Room, replace the engineering review slide on the TV with Purdue Athletics / recreation TV content, replace the thick solid white ping-pong plank with a thin mesh net + paddles/balls, add billiard cues/wall cue rack/overhead pendant & a cohesive lounge seating group."
+      },
+      {
+        "id": "INT-R1-5",
+        "severity": "major",
+        "scope": "interior",
+        "title": "4-plank split-slat swivel chair backrests (02_int, 03_int, 06_int, 08_int..10_int) & missing baseboards/casings/props",
+        "details": "(a) Replace the 4-plank gapped chair backrests across all swivel chairs with a single continuous smooth curved ergonomic backrest shell; (b) add dark baseboards around walls/columns, framed wood/aluminum doorway casings on open cutouts (05_int, 07_int), subtle carpet-tile & acoustic ceiling-grid textures across commons (02_int..09_int); (c) soften the stiff stark-white flat square throw pillows (01_int, 04_int), add meeting notebooks/laptops/speakerphone & subtle rug pattern in Conference Room A (09_int), show HDMI screens/whiteboards inside 2F URSC glass study rooms (08_int), and add a framed Purdue banner/bulletin board on the bare right wall of the F5 dorm room (10_int)."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_shreve_hall_06d270a/README.md",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/fresh_open_check.json",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_ursc_interior_2021.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/01_int_f1_main_lobby_front_desk.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/02_int_f1_ursc_study_hall_colonnade.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/03_int_f1_ursc_it_computer_lab.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/04_int_f1_grand_piano_lounge.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/05_int_f1_sw_rec_room_billiards.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/06_int_f1_sw_community_kitchenette.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/07_int_f1_se_central_laundry.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/08_int_f2_ursc_overlook_study_rooms.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/09_int_f2_conference_room_a.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/10_int_f5_standard_double_dorm_room.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/11_int_f5_tiled_community_restroom.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/12_cutaway_f1_commons_and_towers.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/13_cutaway_f2_ursc_and_conference.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/14_cutaway_f5_residential_towers.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_01_north_center_colonnade.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_02_nw_entry_tower.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/esri_z19_shreve_clean.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_ursc_interior_2021.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_shreve_hall_06d270a/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/01_ext_north_hero_elevation.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/02_ext_nw_oblique_3rd_macarthur.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/03_ext_ne_oblique_3rd_earhartdr.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/04_ext_north_ursc_colonnade_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/05_ext_ne_portico_and_signage_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/06_ext_nw_portico_and_tower_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/07_ext_west_macarthur_facade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/08_ext_east_earhartdr_facade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/09_ext_south_service_court_elevation.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/10_ext_sw_oblique_aerial.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/11_ext_aerial_north_iso.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_exterior/12_ext_aerial_top_plan.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/01_int_f1_main_lobby_front_desk.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/02_int_f1_ursc_study_hall_colonnade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/03_int_f1_ursc_it_computer_lab.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/04_int_f1_grand_piano_lounge.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/05_int_f1_sw_rec_room_billiards.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/06_int_f1_sw_community_kitchenette.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/07_int_f1_se_central_laundry.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/08_int_f2_ursc_overlook_study_rooms.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/09_int_f2_conference_room_a.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/10_int_f5_standard_double_dorm_room.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/11_int_f5_tiled_community_restroom.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/12_cutaway_f1_commons_and_towers.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/13_cutaway_f2_ursc_and_conference.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r01/renders_interior/14_cutaway_f5_residential_towers.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Pale pinkish tower brick albedo & smooth white penthouses with blank gray square stickers (01_ext..11_ext)",
+      "details": "(a) Deepen the tower brick face albedo to Purdue's rich variegated warm russet-red/terracotta brick and tone down the bright white mortar to medium warm-gray so the towers match sv_01 and sv_02 rather than pale washed-out peach/salmon; (b) give the twin 25.85 m tower penthouses and central 11.55 m mechanical penthouse pale silver-gray vertically fluted corrugated metal siding and replace the 3 flat blank dark-gray square stickers with realistic slatted HVAC louver banks (matching sv_02)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "minor",
+      "scope": "exterior",
+      "title": "Cropped tower ends in West/East/Top renders (07_ext, 08_ext, 12_ext) & dark-blue horizon line (10_ext)",
+      "details": "Pull back the 07_ext, 08_ext, and 12_ext (oriented North-up) render cameras ~12% so the full 74 m towers frame cleanly with margin, and expand the temporary render ground plane (~4,000 m, clip_end = 5,000 m) to eliminate the dark-blue ocean horizon line in 10_ext_sw_oblique_aerial.png."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Continuous dark ceiling-wall gap, missing tile texture, monolithic vanity & unframed stalls in F5 Restroom (11_int)",
+      "details": "In 11_int_f5_tiled_community_restroom.png: (a) seal the continuous dark black ceiling-wall gap running around the entire upper room perimeter; (b) apply visible ceramic tile grid textures to both the floor and 4-wall tile wainscot (w/ bullnose cap); (c) articulate the monolithic vanity with recessed dark toe-kick, cabinet doors/pulls, curved chrome gooseneck faucets & soap dispensers; upgrade the blank white box towel dispenser & trash bin to brushed stainless with towel slot/chute; (d) reposition/angle the 11_int camera (with middle/ADA stall door open) so a porcelain toilet, flushometer, stainless grab bars & TP dispenser are clearly visible in the same shot as the vanity."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Severely stretched ~2.5x-3x plaques/whiteboards (01_int..04_int) & text clipping past border on Laundry sign (07_int)",
+      "details": "(a) Match the physical board aspect ratios to their packed texture aspect ratios (or regenerate textures at the exact board aspect ratio) so the Lobby SHREVE HALL heritage plaque (01_int, also shifting the desk monitor clear of the plaque text), the SHREVE URSC STUDY BOARD whiteboard (02_int, 03_int), and the Grand Lounge ELEANOR B. SHREVE HALL heritage frame (04_int) have crisp 1:1 unstretched typography; (b) add horizontal margin / reduce font size on the SHREVE HALL CENTRAL LAUNDRY sign (07_int) so lines 1 and 3 stay cleanly inside the inner black border."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Pitch-black unlit doorway/corridor voids & gloomy single-light rooms (01_int, 03_int..06_int, 09_int)",
+      "details": "Add warm balanced ceiling lighting into the corridors/alcoves visible behind the Lobby front desk (01_int), south of Grand Piano Lounge (04_int), and behind SW Rec Room billiards (05_int) so zero pitch-black voids appear through open doorways, and brighten ceiling illumination + add troffer grids in SW Rec Room (05_int), Community Kitchenette (06_int), and Conference Room A (09_int)."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Primitive blank boxes in Laundry (07_int), Kitchenette (06_int) & Rec Room (05_int)",
+      "details": "(a) In 07_int Laundry, upgrade washers/dryers with recessed circular dark-glass porthole doors, chrome drum rims, top control panels/dials, soap drawers & Purdue ID card reader kiosk; replace solid maroon/blue cube baskets & yellow cylinder with hollow 4-wall vented laundry baskets holding folded clothes + detailed HE detergent jugs w/ handles & caps; (b) in 06_int Kitchenette, detail the fridge (split doors, stainless handles, water dispenser), microwave (dark glass door, handle, keypad), stove/oven (4 spiral/glass cooktop burners, oven window, handle, control knobs), visible subway-tile backsplash, and upper cabinet door seams/pulls; (c) in 05_int Rec Room, replace the engineering review slide on the TV with Purdue Athletics / recreation TV content, replace the thick solid white ping-pong plank with a thin mesh net + paddles/balls, add billiard cues/wall cue rack/overhead pendant & a cohesive lounge seating group."
+    },
+    {
+      "id": "INT-R1-5",
+      "severity": "major",
+      "scope": "interior",
+      "title": "4-plank split-slat swivel chair backrests (02_int, 03_int, 06_int, 08_int..10_int) & missing baseboards/casings/props",
+      "details": "(a) Replace the 4-plank gapped chair backrests across all swivel chairs with a single continuous smooth curved ergonomic backrest shell; (b) add dark baseboards around walls/columns, framed wood/aluminum doorway casings on open cutouts (05_int, 07_int), subtle carpet-tile & acoustic ceiling-grid textures across commons (02_int..09_int); (c) soften the stiff stark-white flat square throw pillows (01_int, 04_int), add meeting notebooks/laptops/speakerphone & subtle rug pattern in Conference Room A (09_int), show HDMI screens/whiteboards inside 2F URSC glass study rooms (08_int), and add a framed Purdue banner/bulletin board on the bare right wall of the F5 dorm room (10_int)."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Private residential floor plans and back-of-house commons rooms are evidence-consistent reconstructions anchored to Purdue's 11.5' x 16' dorm room standard, closet/furniture diagrams, URSC interior photography (purdue_shreve_ursc_interior_2021.jpg), and verified exterior window/stairwell/blank-core architecture."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_shreve_hall_06d270a.blend independently verified as 3716e149400ed24a2bb8e12b2ba501a138a4bedc6dc42df87e52396c269b7865 (11,491,221 bytes, real .blend), matching r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against sv_01..14, esri_z19_shreve_clean.png, 2018 3DEP LiDAR NDHM, Purdue GIS FID 258, and purdue_shreve_ursc_interior_2021.jpg."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior findings (EXT-R1-1..2) and 5 interior findings (INT-R1-1..5) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 3716e149400ed24a2bb8e12b2ba501a138a4bedc6dc42df87e52396c269b7865 confirms 139 objects (11 meshes, 128/128 invisible lights), 0 strays, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/577 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +99.04s to +3803.9s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_shreve_hall_06d270a and Collection Asset_massing_shreve_hall_06d270a with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 12/12 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World XY bounds X=[-1000.9612, -909.5074], Y=[-107.5649, -25.0611], Z=[-0.06, 26.20] match Purdue GIS FID 258 and esri_z19_shreve_clean.png."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

@@ -1,0 +1,44 @@
+{
+  "asset_id": "massing_purdue_football_performance_complex_f106c29",
+  "sha256": "e4a2aa623237b6e6dd46e94792696c28bda8501f050a05bcc306e96d5e080600",
+  "scene_name": "Building_massing_purdue_football_performance_complex_f106c29",
+  "collection_ok": true,
+  "root_ok": true,
+  "local_coordinates": true,
+  "placement_origin_xy_m": [
+    -266.617178,
+    982.336821
+  ],
+  "mesh_count": 20,
+  "verts": 92140,
+  "faces": 55327,
+  "materials": 68,
+  "packed_images": 19,
+  "unpacked_images": [],
+  "lights_count": 60,
+  "bad_visible_lights": [],
+  "cameras": [],
+  "fonts": [],
+  "strays": [],
+  "external_libs": [],
+  "bbox_x": [
+    -88.816,
+    89.41
+  ],
+  "bbox_y": [
+    -30.85,
+    28.187
+  ],
+  "bbox_z": [
+    -0.25,
+    14.55
+  ],
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_ext_total": 460,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": [],
+  "PASS_ALL": true
+}
