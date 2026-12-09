@@ -1,0 +1,81 @@
+{
+  "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+  "queue_id": "R198",
+  "building_name": "Redeemer Lutheran Church",
+  "address": "510 East Lindberg Avenue, West Lafayette, IN 47906",
+  "osm_way_id": 473799725,
+  "revision": "revision_r01",
+  "builder_script": "modular/buildings/build_massing_redeemer_lutheran_church_2e5ce2f_second_pass.py",
+  "blend_file": "modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend",
+  "blend_bytes": 1948729,
+  "sha256": "98b0469b0235e513d38a2be2c6aa67fe4cf600410c0caca944b5acb71cff5a40",
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES (METAL GPU, 64 spp, OpenImageDenoise)",
+  "world_space_contract": {
+    "scene_name": "Building_massing_redeemer_lutheran_church_2e5ce2f",
+    "collection_name": "Asset_massing_redeemer_lutheran_church_2e5ce2f",
+    "root_empty_name": "AssetRoot_massing_redeemer_lutheran_church_2e5ce2f",
+    "root_location": [0.0, 0.0, 0.0],
+    "world_bbox_min": [-25.9706, 2067.3369, 0.0],
+    "world_bbox_max": [7.2947, 2112.9084, 8.2203],
+    "footprint_vertices": 24,
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0,
+    "unparented_objects": 0,
+    "bad_lights": 0
+  },
+  "geometry_summary": {
+    "mesh_objects": 6,
+    "meshes": [
+      "RLC_Ext_Shell",
+      "RLC_Ext_Roof_Trim",
+      "RLC_Ext_Glazing_Doors",
+      "RLC_Int_Structure",
+      "RLC_Int_Sanctuary_Furnishings",
+      "RLC_Int_Wings_Furnishings"
+    ],
+    "total_vertices": 21600,
+    "total_polygons": 18110,
+    "interior_area_lights": 17,
+    "total_materials": 57,
+    "flat_untextured_materials": 0,
+    "packed_rgba_textures": [
+      "redeemer_luther_rose.png",
+      "redeemer_antependium_purple.png",
+      "redeemer_stained_glass_gable.png",
+      "redeemer_stained_glass_side.png",
+      "redeemer_liturgical_banners.png"
+    ],
+    "unpacked_images": 0
+  },
+  "technical_audit": {
+    "audit_report": "audit/massing_redeemer_lutheran_church_2e5ce2f/second_pass/revision_r01/audit_report.json",
+    "sat_4mm_same_facing": 0,
+    "sat_4mm_opposite_facing": 0,
+    "sat_6mm_same_facing": 0,
+    "sat_6mm_opposite_facing": 0,
+    "closed_manifold_shells": 1788,
+    "inverted_shells": 0,
+    "floating_furniture_islands_ge_25mm": 0,
+    "interior_footprint_protrusions": 0,
+    "glazing_panes_checked": 178,
+    "blocked_glazing_panes": 0
+  },
+  "renders": [
+    "renders/r01_ext_01_sw_prow_hero.png",
+    "renders/r01_ext_02_west_salisbury.png",
+    "renders/r01_ext_03_south_lindberg.png",
+    "renders/r01_ext_04_ne_chancel.png",
+    "renders/r01_ext_05_north_parking.png",
+    "renders/r01_ext_06_aerial_top.png",
+    "renders/r01_int_01_sanctuary_hero.png",
+    "renders/r01_int_02_altar_closeup.png",
+    "renders/r01_int_03_pulpit_reverse.png",
+    "renders/r01_int_04_narthex_balcony.png",
+    "renders/r01_int_05_fellowship_hall.png",
+    "renders/r01_int_06_kitchen.png",
+    "renders/r01_int_07_preschool.png",
+    "renders/r01_cut_01_plan_cutaway.png"
+  ]
+}
