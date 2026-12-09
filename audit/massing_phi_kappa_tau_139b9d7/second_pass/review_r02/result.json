@@ -1,0 +1,202 @@
+{
+  "building_id": "massing_phi_kappa_tau_139b9d7",
+  "building_name": "Phi Kappa Tau Fraternity — Lambda Chapter (416 N Chauncey Ave, GIS FID 820, R213)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_phi_kappa_tau_139b9d7.blend",
+  "asset_sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T21:42:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/58 blocked exterior glazing verified bi-directionally (0.02..0.45 m inward & outward across 4 quadrants); center 2F East window is 100% clear of stairwell obstruction (ext_07); rear 1F East door articulated w/ 6-panel molding, 4-pane vision lite, chrome lever & brass kickplate (ext_07..08); Georgian West window rhythm, flared keystone lintels, 4 mini-pedimented 1F windows flanking the engraved 416 mahogany door, and frosted restroom glazing match gsv_02 & gsv_06 1:1."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "100% faithful 416 N Chauncey Ave Georgian chapter house: 4-column white Tuscan portico w/ crimson alpha Phi-Kappa-Tau pediment & wrought-iron rails, compact light-grey attic dormers cleanly clear of portico cornice tips (ext_04), twin projecting tan-brick pavilion towers w/ alternating Indiana limestone quoins, split-face grey CMU plinth, NW FDC plaque, East clapboard gabled bays, basketball hoop, safety rail & bike rack."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 820 footprint & 2018 3DEP LiDAR heights (X=[583.738, 602.04], Y=[78.37, 108.53], Z=[0.0, 12.75]); South brick gable diagonal shading seam 100% eliminated (ext_05); uniform deep matte charcoal shingles across main and dormer roof slopes (ext_01..03, ext_09..10)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich balanced Georgian red brick, tan pavilion brick, Indiana limestone quoins, un-blown cool light-grey East clapboard, deep matte charcoal roof shingles, and soft pink-and-green blooming crabapple & green deciduous foliage with zero blown-out specular highlights."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views strictly post-date saved .blend (+50.4s..+218.4s, 0 stale), green campus surround turf eliminates black aerial void (ext_09..10), and ext_09 cleanly frames the entire SW crabapple tree."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 10.0,
+    "max_score": 10.0,
+    "accepted": true,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Stair shaft relocated into the East Stair Bay making 2F & 3F crimson corridors 100% continuous North-to-South (plan_02, plan_03); closed mahogany stair stringer, sealed drywall stairwell rim & warm drywall under-stair wall (int_01..02); Dining upper-left ceiling/brick sealed (int_05); Billiards right bay ceiling slit sealed (int_07); Parlor SE floor sliver sealed (int_03, plan_01); left Parlor bookcase shifted cleanly clear of fireplace mantel."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "ALL 2F (8) & 3F (6) bedroom study desks & chairs cleanly relocated onto solid walls well clear of every doorway (int_13, plan_02, plan_03); BOTH 2F showerheads relocated off frosted windows onto the solid tiled divider wall w/ chrome supply arms, valves & curtain rod (int_10); sculpted toilets, chrome ADA grab bars & TP holders cleanly unobstructed in BOTH 1F ADA Bath (int_08) & 2F Communal Bath (int_10)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Billiards navy sofa rotated 180 deg facing Mackey Arena TV w/ unclipped scoreboard ('PURDUE 84 — IU 66 | 2ND 02:14'), articulated Shaker media console + soundbar + 6-cue wall rack (int_07); 3F Chapter Room split crimson-cushioned pews w/ center runner aisle + paneled lectern cleanly below Phi-Kappa-Tau banner (int_12); articulated Shaker bath vanities w/ handles & toe-kicks (int_08, int_10); soft plump ellipsoid throw pillows (int_03, int_07); dressed Parlor coffee table + furnished SW reading nook (plan_01); unique Purdue Bell Tower Lambda Chapter heritage print in Dining Hall (int_05)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Visible LED troffers & flush brass drum ceiling lights across Kitchen (int_06, w/ hood exhaust duct & quarry tile grout grid), 2F Study Library (int_09, w/ twin stocked oak bookcases & glowing desk lamps), 3F Laundry (int_11, w/ folding counter & hollow blue baskets), 3F Chapter Room (int_12, w/ brightly lit 3F corridor), and 2F Brother Suite (int_13, w/ nightstand & glowing lamp); continuous baseboards & crisp white doorway casings across F1-F3."
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_01_west_hero.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_02_sw_chauncey.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_03_nw_chauncey.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_04_portico_closeup.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_05_south_gable.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_06_north_gable.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_07_east_clapboard.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_08_se_alley_lot.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_09_aerial_sw.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_10_aerial_ne.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_01_foyer_crest.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_02_foyer_stairs.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_03_parlor_fireplace.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_04_parlor_piano.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_05_dining_hall.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_06_kitchen.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_07_billiards_rec.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_08_f1_ada_bath.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_09_f2_study_lib.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_10_f2_communal_bath.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_11_f3_laundry.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_12_f3_chapter_room.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_13_f2_brother_suite.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/plan_01_level1.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/plan_02_level2.png",
+    "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/plan_03_level3.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 1629504,
+    "disk_blend_sha256": "498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 26,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 50.4,
+    "renders_max_post_save_dt_s": 218.4,
+    "independent_blender_check": {
+      "scene": "Building_massing_phi_kappa_tau_139b9d7",
+      "collection": "Asset_massing_phi_kappa_tau_139b9d7",
+      "root": "AssetRoot_massing_phi_kappa_tau_139b9d7",
+      "objects": 32,
+      "meshes": 9,
+      "verts": 55084,
+      "faces": 44082,
+      "nan_verts": 0,
+      "lights_total": 22,
+      "lights_visible_camera": 0,
+      "lights_visible_glossy": 0,
+      "images_packed": 17,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_inter_count": 0,
+      "sat_intra_count": 0,
+      "glass_panes_checked": 58,
+      "blocked_glass_count": 0,
+      "bounds_bldg_min": [583.738, 78.37, 0.0],
+      "bounds_bldg_max": [602.04, 108.53, 12.75]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_phi_kappa_tau_139b9d7.blend verified independently as 498aca3b5a57e339946a665c61072eee1bd7ff9c7f1d83150a0f62808874c4f5 (1,629,504 bytes), exact match to r02/fresh_open_check.json and board #376."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "14 primary sources verified in audit/massing_phi_kappa_tau_139b9d7/second_pass/sources/ including 6-side GSV (gsv_02_west_front_2023-07.jpg, gsv_06_east_alley_2026-03.jpg), Purdue GIS FID 820, and 2018 3DEP LiDAR."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 7 prior review_r01 items (TECH-R1-1, EXT-R1-1..2, INT-R1-1..4) verified 100% resolved with zero regressions across direct visual inspection of all 26 r02 PNGs."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (9 meshes, 55,084 verts / 44,082 faces, 0 NaNs, 0/0 inter & intra 3D SAT overlaps, 0/58 bi-directional 4-quadrant blocked exterior glazing) AND 26/26 PNGs strictly post-date saved .blend (+50.4s..+218.4s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_phi_kappa_tau_139b9d7, Collection Asset_massing_phi_kappa_tau_139b9d7, AssetRoot at (0,0,0), 22/22 camera- & glossy-invisible native Cycles lights (0 visible artifacts), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 17/17 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X=[583.738, 602.04], Y=[78.37, 108.53], Z=[0.0, 12.75] locked cleanly to Purdue GIS FID 820 & 2018 3DEP LiDAR with zero footprint regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_west_hero.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_01_west_hero.png",
+    "02_ext_sw_chauncey.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_02_sw_chauncey.png",
+    "03_ext_portico_closeup.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_04_portico_closeup.png",
+    "04_ext_east_clapboard.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_07_east_clapboard.png",
+    "05_ext_aerial_sw.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_09_aerial_sw.png",
+    "06_ext_aerial_ne.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/ext_10_aerial_ne.png",
+    "07_int_foyer_crest.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_01_foyer_crest.png",
+    "08_int_parlor_fireplace.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_03_parlor_fireplace.png",
+    "09_int_dining_hall.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_05_dining_hall.png",
+    "10_int_billiards_rec.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_07_billiards_rec.png",
+    "11_int_f2_study_lib.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/int_09_f2_study_lib.png",
+    "12_plan_level2.png": "audit/massing_phi_kappa_tau_139b9d7/second_pass/r02/plan_02_level2.png"
+  },
+  "valid": true
+}
