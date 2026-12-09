@@ -1,0 +1,48 @@
+{
+  "PASS_ALL": true,
+  "asset_id": "massing_the_pete_dye_clubhouse_a3a9641",
+  "sha256": "eb7d7d0ea1b4a8bb023e152a41501f2f77c2866dfb7bd03f09a5e5fff9e14cf9",
+  "bytes": 1675234,
+  "scene": "Building_massing_the_pete_dye_clubhouse_a3a9641",
+  "collection": "Asset_massing_the_pete_dye_clubhouse_a3a9641",
+  "objects": 22,
+  "meshes": 6,
+  "total_faces": 50039,
+  "lights_total": 16,
+  "lights_bad": 0,
+  "packed_images": 16,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "bounds_bldg_min": [
+    -1064.4821,
+    1241.0767,
+    -0.22
+  ],
+  "bounds_bldg_max": [
+    -1019.1237,
+    1278.3376,
+    15.79
+  ],
+  "bounds_world_min": [
+    -1099.0828,
+    1204.4856,
+    -0.22
+  ],
+  "bounds_world_max": [
+    -987.6096,
+    1309.7836,
+    15.79
+  ],
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_top_groups": [],
+  "same_top_groups": [],
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 95,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
