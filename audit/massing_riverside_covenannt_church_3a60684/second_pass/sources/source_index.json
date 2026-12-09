@@ -1,0 +1,121 @@
+{
+  "building_id": "massing_riverside_covenannt_church_3a60684",
+  "count": 23,
+  "files": [
+    {
+      "file": "esri_z19_rcc_context.jpg",
+      "bytes": 224910,
+      "sha256": "2a8707f70c9c0f61dbee89c1b396682b0786486923889d910b9f612f3c48e127"
+    },
+    {
+      "file": "esri_z20_rcc_overlay.jpg",
+      "bytes": 209803,
+      "sha256": "8118b769cb02a21754ebec15e904f93fd7e03763d7877a40ea2569762c684252"
+    },
+    {
+      "file": "esri_z20_rcc_raw.jpg",
+      "bytes": 206538,
+      "sha256": "af0c2f357e62a3e4383ac782e22712cb7c4050a93c9a883d77d7956f904cdfb4"
+    },
+    {
+      "file": "gsv_01_north_road_2019-08_wide.jpg",
+      "bytes": 155327,
+      "sha256": "cd0e9430f48cc41b97ef98ff90c3366425ca8716b4439995d6598f80bf9fd005"
+    },
+    {
+      "file": "gsv_01_north_road_2019-08_zoom.jpg",
+      "bytes": 134142,
+      "sha256": "c299363f9db196c12186826a602f10e7c43438b56dc9006b3e567f4d806dfe1a"
+    },
+    {
+      "file": "gsv_02_west_road_2009-06_wide.jpg",
+      "bytes": 191285,
+      "sha256": "7cecec6b71054b43460f192cf2ffba2a6dc2b943cdadbee1cdf0d5acd0f32f6c"
+    },
+    {
+      "file": "gsv_02_west_road_2009-06_zoom.jpg",
+      "bytes": 132678,
+      "sha256": "3cb8ebc246ac009f59d40b77b12e89780c3297f66e29fabfcad50db60387f7ba"
+    },
+    {
+      "file": "gsv_03_sw_road_2009-06_wide.jpg",
+      "bytes": 229488,
+      "sha256": "bac763e5b93724597846e5d0389b8060826e9c65f4876c8bd10303a4c2a81b0d"
+    },
+    {
+      "file": "gsv_03_sw_road_2009-06_zoom.jpg",
+      "bytes": 167220,
+      "sha256": "94119b793f4b39641c89de3106bc0261ecf0667f05d5ce696f6cfec6b4f44c8c"
+    },
+    {
+      "file": "gsv_04_ne_road_2019-08_wide.jpg",
+      "bytes": 157950,
+      "sha256": "e4f096413af15ff741a5a692f5da90c97e2273ed713bd3a44fea1f8740e3dd2f"
+    },
+    {
+      "file": "gsv_04_ne_road_2019-08_zoom.jpg",
+      "bytes": 113884,
+      "sha256": "ea9117cdf799ae6c99cabe6298fc31b12b5e92d9195c529f43f71f4c3f17cb42"
+    },
+    {
+      "file": "gsv_05_nw_road_2023-09_wide.jpg",
+      "bytes": 141554,
+      "sha256": "f3627bfcdec171df604cea0985aadf1caab40b98c0524e2833322dc00577b66e"
+    },
+    {
+      "file": "gsv_05_nw_road_2023-09_zoom.jpg",
+      "bytes": 125425,
+      "sha256": "f21748ee09affe3e8832df14f206898be180fb94de07d0e5553fba2f187de03b"
+    },
+    {
+      "file": "gsv_06_south_road_2009-06_wide.jpg",
+      "bytes": 275925,
+      "sha256": "acdca3ffe21a91d38e1a41034ba527b8d07d427a139edb57db2eba82f25959b1"
+    },
+    {
+      "file": "gsv_06_south_road_2009-06_zoom.jpg",
+      "bytes": 200445,
+      "sha256": "9b1bd43fd6f6c89b1d40c626cb780efcc91393ecb2485235541dc05da28a390d"
+    },
+    {
+      "file": "gsv_07_east_road_2019-08_wide.jpg",
+      "bytes": 141909,
+      "sha256": "1593cec7a22961d51bc46b403daa35862827b1d51fb582040a706afe6102c2c4"
+    },
+    {
+      "file": "gsv_07_east_road_2019-08_zoom.jpg",
+      "bytes": 122796,
+      "sha256": "db364c6b0bb91c518bd0b0b26570fe97feac8d0287951a68351e05045e4b697d"
+    },
+    {
+      "file": "gsv_08_far_nw_2023-09_wide.jpg",
+      "bytes": 117915,
+      "sha256": "c66ec41a0bfc7c0c485134ee2a0a43ad8c9d30321719f62761e9e851e162c5e3"
+    },
+    {
+      "file": "gsv_08_far_nw_2023-09_zoom.jpg",
+      "bytes": 115725,
+      "sha256": "2a1880225352fd64528bd976ecad32dd32fffbf1d9bf78d26e2e3955a5b183c3"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 2486,
+      "sha256": "7e4a4c529898f313b6f843ea846c68b5f83692a7f9a9a98d33db0c97140d845b"
+    },
+    {
+      "file": "lidar_2018_ndhm_rcc.json",
+      "bytes": 3214,
+      "sha256": "b4183d77344c26fbd11abb5447a56a1ba3fa1e2f1e79b503c0e87367745e5889"
+    },
+    {
+      "file": "ndhm_rcc_heatmap.png",
+      "bytes": 21954,
+      "sha256": "7ead571085f96b5bcdf0203761bf6e7e0d0e21333882cbe5671f268987cb8431"
+    },
+    {
+      "file": "rcc_frame.json",
+      "bytes": 843,
+      "sha256": "db200bcee6596b67ddd50bd345f69ac4c51bdef7ce5a2873278c1ea1ecac7aca"
+    }
+  ]
+}
