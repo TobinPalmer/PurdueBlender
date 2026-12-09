@@ -1,0 +1,498 @@
+{
+ "building_id": "stewart_center",
+ "revision": "r03",
+ "asset_path": "modular/buildings/stewart_center.blend",
+ "asset_sha256": "f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c",
+ "reviewer": "independent second-pass visual reviewer (primary, session round 1 of 3)",
+ "reviewed_at": "2026-12-09T03:21:11-05:00",
+ "review_type": "primary",
+ "score": 8.9,
+ "max_score": 10,
+ "criteria": {
+  "windows_and_openings": {
+   "max": 3.0,
+   "awarded": 2.7,
+   "deductions": [
+    {
+     "points": 0.15,
+     "reason": "West Foyer: upper glazing is 4 columns x 2 rows where ea_1324 shows 4 x 3 above the grille band; the door leaves render as dark near-opaque panels where the photo shows glazed doors with visible mullions",
+     "evidence": "comparisons/ea_1324_vs_match_ea_1324.jpg",
+     "view": "match_ea_1324, ext_west_foyer"
+    },
+    {
+     "points": 0.15,
+     "reason": "Loeb west entrance: 3 large dark panes over red-brown panels with recessed door bays at each end, where ea_1336 shows a flush, white-framed multi-light (about 7 light) screen in its limestone frame (recess is a documented deviation, still visible)",
+     "evidence": "comparisons/ea_1336_vs_rv_west_eye_loeb.jpg",
+     "view": "rv_west_eye_loeb, sp west"
+    }
+   ]
+  },
+  "signature_features": {
+   "max": 2.5,
+   "awarded": 2.25,
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "West-wing limestone relief is a squarish geometric plaque at mid height; ea_1327 shows a tall figurative relief high on the wall",
+     "evidence": "comparisons/ea_1327_vs_eye_west.jpg",
+     "view": "sp eye_west, rv_sw_low"
+    },
+    {
+     "points": 0.1,
+     "reason": "Loeb house rear (west) wall built straight where the plans show a curve (documented deviation; changes the NW massing seen in sp northwest)",
+     "evidence": "pmu_plan_first; HANDOFF deviations",
+     "view": "sp northwest, rv_nw_high"
+    },
+    {
+     "points": 0.05,
+     "reason": "1913 east end gable is a plain classical pediment; ea_lib_1904 shows a richer limestone-trimmed gable (survival of the ornament after 1958 is uncertain)",
+     "evidence": "comparisons/ea_lib_1904_vs_ext_east_gable.jpg",
+     "view": "ext_east_gable"
+    }
+   ]
+  },
+  "proportions_and_roof": {
+   "max": 2.0,
+   "awarded": 1.9,
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "Fly-tower roof skylight and the NE court flat deck are not confirmed by any photograph (orthophoto resolution only); fly-tower south wall at Y 7.5 vs 7.2; otherwise massing, hips, 11 dormers and the Z 24.0 vent agree with LiDAR and the aerial",
+     "evidence": "sp roof; comparisons/ea_2770_aerial_2005_vs_match_ea_2770_aerial_2005.jpg",
+     "view": "sp roof, rv_nw_high"
+    }
+   ]
+  },
+  "materials_and_colour": {
+   "max": 1.5,
+   "awarded": 1.1,
+   "deductions": [
+    {
+     "points": 0.3,
+     "reason": "Brick reads salmon-pink in every neutral-light view (sp and reviewer views); the drone and modern photos show a deep red-brown brick with dark headers. Both main and pavilion walls are affected, so the whole building reads lighter and pinker than the real one",
+     "evidence": "comparisons/pmu_stewart_1_se_drone_vs_match_pmu_stewart_1_se_drone.jpg, comparisons/pced_stew_clean_vs_match_pced_stew_clean.jpg",
+     "view": "all exterior views"
+    },
+    {
+     "points": 0.1,
+     "reason": "Roof tile reads orange-salmon where the drone photos show a saturated terracotta red",
+     "evidence": "comparisons/pmu_stewart_1_se_drone_vs_match_pmu_stewart_1_se_drone.jpg",
+     "view": "sp southeast, rv_south_eye"
+    }
+   ]
+  },
+  "consistency_and_cleanliness": {
+   "max": 1.0,
+   "awarded": 0.95,
+   "deductions": [
+    {
+     "points": 0.05,
+     "reason": "The main-range spandrel stripe pattern reads busy and orange at distance against the photos' dark ribbed panels; no coplanar seams, black bands or floating parts were found",
+     "evidence": "renders/south.jpg",
+     "view": "sp south, rv_south_eye"
+    }
+   ]
+  }
+ },
+ "evidence": {
+  "comparison_sheets": [
+   "comparisons/bot_stew326_trustees_2024_vs_int_trustees.jpg",
+   "comparisons/conv_loeb_house_vs_int_loeb_stage.jpg",
+   "comparisons/ea_1321_vs_match_ea_1321.jpg",
+   "comparisons/ea_1324_vs_match_ea_1324.jpg",
+   "comparisons/ea_1326_vs_match_ea_1326.jpg",
+   "comparisons/ea_1327_vs_eye_west.jpg",
+   "comparisons/ea_1330_vs_match_ea_1330.jpg",
+   "comparisons/ea_1332_vs_match_ea_1332.jpg",
+   "comparisons/ea_1336_vs_rv_west_eye_loeb.jpg",
+   "comparisons/ea_1340_vs_int_hsse.jpg",
+   "comparisons/ea_1346_vs_int_lounge.jpg",
+   "comparisons/ea_1348_vs_match_ea_1348.jpg",
+   "comparisons/ea_1350_vs_int_foyer.jpg",
+   "comparisons/ea_1355_vs_int_foyer_north.jpg",
+   "comparisons/ea_2770_aerial_2005_vs_match_ea_2770_aerial_2005.jpg",
+   "comparisons/ea_lib_1904_vs_ext_east_gable.jpg",
+   "comparisons/pced_academy_park_stew_ne_vs_ext_ne_north.jpg",
+   "comparisons/pced_fowler_IMG_0953_vs_int_fowler.jpg",
+   "comparisons/pced_loeb_IMG_9719_vs_int_loeb_house.jpg",
+   "comparisons/pced_stew_clean_vs_match_pced_stew_clean.jpg",
+   "comparisons/pmu_plan_first_vs_plan_f1.jpg",
+   "comparisons/pmu_plan_second_vs_plan_f2.jpg",
+   "comparisons/pmu_plan_third_vs_plan_f3.jpg",
+   "comparisons/pmu_stewart_1_se_drone_vs_match_pmu_stewart_1_se_drone.jpg",
+   "comparisons/pt_welcome_5114_vs_int_welcome.jpg",
+   "comparisons/pulibraries_150_pavilions_crop_vs_ext_se_pav.jpg",
+   "comparisons/pulibraries_150_south_1982_vs_match_pulibraries_150_south_1982.jpg",
+   "comparisons/ringel_gallery_pyp6_vs_int_ringel.jpg",
+   "comparisons/wa_admissions_lounge_vs_int_admissions.jpg",
+   "comparisons/wa_theater_vs_int_theatre.jpg"
+  ],
+  "key_renders": [
+   "renders/eye_north.jpg",
+   "renders/int_attic.jpg",
+   "renders/int_classroom.jpg",
+   "renders/int_south_lobby.jpg",
+   "renders/northwest.jpg",
+   "renders/roof.jpg",
+   "renders/rv_ne_low.jpg",
+   "renders/rv_sec_y-30.jpg",
+   "renders/rv_sw_low.jpg",
+   "renders/sec_loeb_y22.jpg",
+   "renders/south.jpg",
+   "renders/southeast.jpg"
+  ],
+  "window_counts": "window_counts.md",
+  "viewpoint_coverage": "viewpoint_coverage.json",
+  "reviewer_render_dir": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\stewart_center\\review_r03",
+  "fresh_open_check": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\stewart_center\\review_r03\\fresh_open_check.json",
+  "probe": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\stewart_center\\review_r03\\probe_r03.json",
+  "prior_review": "audit/stewart_center/second_pass/review_r01/result.json (r01: ext 6.60, int 7.30)"
+ },
+ "reviewed_views": [
+  "sp/south",
+  "sp/north",
+  "sp/east",
+  "sp/west",
+  "sp/southeast",
+  "sp/southwest",
+  "sp/northeast",
+  "sp/northwest",
+  "sp/roof",
+  "sp/eye_south",
+  "sp/eye_north",
+  "sp/eye_east",
+  "sp/eye_west",
+  "views/rv_south_eye",
+  "views/rv_north_eye",
+  "views/rv_east_eye",
+  "views/rv_west_eye_loeb",
+  "views/rv_nw_high",
+  "views/rv_se_mid",
+  "views/rv_ne_low",
+  "views/rv_sw_low",
+  "views/ext_west_foyer",
+  "views/ext_sw_pav",
+  "views/ext_se_pav",
+  "views/ext_ne_north",
+  "views/ext_east_gable",
+  "views/ext_west_setback",
+  "views/glass_south",
+  "views/glass_west",
+  "views/glass_loeb_west",
+  "views/glass_welcome",
+  "views/match_pmu_stewart_1_se_drone",
+  "views/match_pced_stew_clean",
+  "views/match_wm_hawkins_se_oblique",
+  "views/match_pulibraries_150_south_1982",
+  "views/match_ea_1324",
+  "views/match_ea_1332",
+  "views/match_ea_1348",
+  "views/match_ea_1321",
+  "views/match_ea_1326",
+  "views/match_ea_1330",
+  "views/match_ea_2770_aerial_2005"
+ ],
+ "findings": [
+  {
+   "facade_or_feature": "Exterior brick (all faces)",
+   "problem": "Brick reads salmon-pink in neutral light; photos show deep red-brown with dark headers",
+   "required_correction": "Darken and desaturate the brick base colour toward the drone photo (about sRGB 120/55/45 average including mortar), add darker header/clinker variation, and re-check it against pmu_stewart_1_se_drone in the sp lighting",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Interior outer-wall linings",
+   "problem": "Exterior brick shows as the inside face of outer walls in classrooms, lounges, Welcome, Admissions, Trustees, Loeb lobby and south lobby",
+   "required_correction": "Add a plaster or painted lining (or panelling where photographed) on the inner face of every outer wall, keeping window reveals; keep brick visible only where a photo shows it",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Loeb Playhouse house",
+   "problem": "No vertical acoustic battens or framed wall panels, no cove lighting lines, plain balcony face, seats bright red",
+   "required_correction": "Model the vertical battens and framed panels on both side walls, add emissive cove strips at each ceiling step and on the balcony fascia, and change seat fabric to maroon (conv_loeb_house)",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "West Foyer mural",
+   "problem": "Pale abstract marbled texture where ea_1350 shows a dark, dense figurative mural",
+   "required_correction": "Replace the mural material with a darker, high-contrast figurative pattern (procedural or the documented image) across the full band, and lower the foyer exposure so the coffers and terrazzo read",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Welcome Center 1F",
+   "problem": "Single open room; plan shows offices 102A-E and a conference room; no chevron carpet, video wall or Boilermaker Station desk",
+   "required_correction": "Partition offices 102A-E and the conference room per pmu_plan_first, add the yellow/black chevron carpet, the video wall and the curved wood Boilermaker Station desk (pt_welcome_5114)",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Loeb west entrance",
+   "problem": "3 large dark panes over red-brown panels with recessed door bays; ea_1336 shows a flush white-framed multi-light screen",
+   "required_correction": "Bring the door bays flush and subdivide the screen into about 7 white-framed lights with doors in the same plane, no solid lower panels",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "West Foyer bays",
+   "problem": "Upper glazing 4x2 not 4x3; door leaves read as dark solid panels",
+   "required_correction": "Add a third transom row to each upper grid and give the doors clear glass with light frames and sidelights (ea_1324)",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Admissions and theatre pre-event lobby",
+   "problem": "Generic grey rooms; photos show clad columns, wood, orange furniture, chevron floor and wood panelling",
+   "required_correction": "Add the column cladding, wood accents and coloured furniture in Admissions, and wood panelling, chevron floor and bench in the pre-event lobby (wa_admissions_lounge, wa_theater_preevent)",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "HSSE library plan",
+   "problem": "Study rooms orthogonal; plan shows canted polygonal rooms around the rotunda",
+   "required_correction": "Re-cut the study rooms and carrel blocks to the canted outlines in pmu_plan_first",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "West-wing relief",
+   "problem": "Squarish geometric plaque at mid height; ea_1327 shows a tall figurative relief high on the wall",
+   "required_correction": "Make the relief a tall portrait panel (about 1:1.6) set high on the wall, with sculpted relief depth",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Roof tile",
+   "problem": "Reads orange-salmon instead of terracotta red",
+   "required_correction": "Shift the tile base colour toward a saturated terracotta red and add per-tile variation",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Vertical circulation",
+   "problem": "Loeb lobby well stops at 0.0 and stair rooms are only built to +5.2 (documented)",
+   "required_correction": "Carry the stair rooms and the lobby well through to the floors they serve",
+   "priority": "low"
+  }
+ ],
+ "uncertainties": [
+  "No street-level photograph of the north service side; north openings judged on plans, orthophotos and LiDAR.",
+  "Brick and tile colour judged in the neutral sp lighting; photos vary with sun and season, but every modern photo is darker and redder than the model.",
+  "Whether the 1913 gable ornament in ea_lib_1904 survived the 1958 work is not documented; deduction kept small.",
+  "Fly-tower skylight and NE court deck are consistent with orthophotos but no oblique photo confirms them.",
+  "The NE entrance recess upper windows render with dark sashes; no photo is sharp enough to confirm the frame colour.",
+  "Pre-event lobby judged on the modeler render int_preevent (same SHA); the reviewer camera set did not include it."
+ ],
+ "gates": {
+  "identity": {
+   "pass": true,
+   "note": "asset SHA f89b20617d0f; cache copy and fresh-open SHA match"
+  },
+  "reference_coverage": {
+   "pass": true,
+   "note": "all 8 compass faces plus roof covered by references and reviewer renders (viewpoint_coverage.json); north service side judged on plans, orthophotos and LiDAR"
+  },
+  "no_unresolved_material_discrepancy": {
+   "pass": true,
+   "note": "r01 discrepancies (invented porch, invented north openings, pavilion subdivision, setback windows, 1H15 doors, 1913 gable) are all resolved; remaining items are finish and fidelity deductions, not contradictions of the evidence"
+  },
+  "reopen": {
+   "pass": true,
+   "note": "fresh open in Blender 5.2.3 LTS: scene, collection and identity root present, 1181 objects"
+  },
+  "collection": {
+   "pass": true,
+   "note": "all 1181 objects under the identity root EMPTY, none without material"
+  },
+  "portability": {
+   "pass": true,
+   "note": "no linked libraries, no external images"
+  },
+  "no_footprint_regression": {
+   "pass": true,
+   "note": "bounds X -74.30..64.25 Y -58.025..42.16 Z 0..24.0 inside registry local_bounds; Z 24.0 above registry 22.5 is the LiDAR-backed fly-tower vent"
+  }
+ },
+ "acceptance_threshold": 9.5,
+ "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+ "accepted": false,
+ "interior": {
+  "score": 8.15,
+  "max_score": 10,
+  "criteria": {
+   "levels_and_vertical_structure": {
+    "max": 3.0,
+    "awarded": 2.8,
+    "deductions": [
+     {
+      "points": 0.2,
+      "reason": "The Loeb lobby well stops at 0.0 and the stair rooms are built only to +5.2 (documented); otherwise 1F/2F/3F slabs, the attic room 462, the Loeb rake, balcony and 2H10 slab all line up with the windows in the sections",
+      "evidence": "views/sec_loeb_y22, views/rv_sec_y-30, views/sec_south_y-40",
+      "view": "sections"
+     }
+    ]
+   },
+   "layout_against_plans": {
+    "max": 3.0,
+    "awarded": 2.55,
+    "deductions": [
+     {
+      "points": 0.2,
+      "reason": "Welcome Center is one open room; pmu_plan_first shows offices 102A-E and a conference room along its south side",
+      "evidence": "comparisons/pmu_plan_first_vs_plan_f1.jpg",
+      "view": "plan_f1, int_welcome"
+     },
+     {
+      "points": 0.15,
+      "reason": "HSSE study rooms and carrels are orthogonal boxes; the plan shows the polygonal (canted) study rooms around the rotunda",
+      "evidence": "comparisons/pmu_plan_first_vs_plan_f1.jpg",
+      "view": "plan_f1, int_hsse"
+     },
+     {
+      "points": 0.1,
+      "reason": "Admissions visit rooms and offices along the south wall are simplified to an open floor with cubicles",
+      "evidence": "comparisons/pmu_plan_first_vs_plan_f1.jpg",
+      "view": "plan_f1, int_admissions"
+     }
+    ]
+   },
+   "signature_spaces": {
+    "max": 2.0,
+    "awarded": 1.3,
+    "deductions": [
+     {
+      "points": 0.25,
+      "reason": "Loeb house: side walls lack the vertical acoustic battens and framed panels, the ceiling coves lack their lighting lines, the balcony face is plain, and the seats are bright red where the photos show maroon",
+      "evidence": "comparisons/conv_loeb_house_vs_int_loeb_stage.jpg, comparisons/pced_loeb_IMG_9719_vs_int_loeb_house.jpg",
+      "view": "int_loeb_stage, int_loeb_house"
+     },
+     {
+      "points": 0.2,
+      "reason": "West Foyer mural is a pale abstract marbled texture; ea_1350 shows a dark, dense figurative mural over the full band",
+      "evidence": "comparisons/ea_1350_vs_int_foyer.jpg",
+      "view": "int_foyer"
+     },
+     {
+      "points": 0.15,
+      "reason": "Welcome Center and Admissions lose their identity: no yellow/black chevron carpet, video wall or Boilermaker Station desk; no wood and orange furniture or clad columns in Admissions",
+      "evidence": "comparisons/pt_welcome_5114_vs_int_welcome.jpg, comparisons/wa_admissions_lounge_vs_int_admissions.jpg",
+      "view": "int_welcome, int_admissions"
+     },
+     {
+      "points": 0.1,
+      "reason": "Theatre pre-event lobby is a bare grey room; wa_theater_preevent shows wood panelling, a chevron floor, graphics and a bench",
+      "evidence": "audit/stewart_center/second_pass/r03/comparisons/wa_theater_preevent_vs_int_preevent.jpg",
+      "view": "int_preevent (modeler render, same SHA)"
+     }
+    ]
+   },
+   "materials_lighting_glazing": {
+    "max": 2.0,
+    "awarded": 1.5,
+    "deductions": [
+     {
+      "points": 0.4,
+      "reason": "The exterior brick shows as the interior finish of the outer walls in classrooms, lounges, Welcome, Admissions, Trustees 326, the Loeb lobby and the south lobby; the reference photos show painted or panelled walls (e.g. Trustees: light walls; Admissions: white walls and clad columns)",
+      "evidence": "comparisons/bot_stew326_trustees_2024_vs_int_trustees.jpg, renders/int_classroom.jpg, renders/int_south_lobby.jpg",
+      "view": "int_classroom, int_lounge, int_welcome, int_trustees, int_loeb_lobby, int_south_lobby"
+     },
+     {
+      "points": 0.1,
+      "reason": "West Foyer is blown out to near-white, flattening the coffered ceiling and terrazzo",
+      "evidence": "comparisons/ea_1350_vs_int_foyer.jpg",
+      "view": "int_foyer"
+     }
+    ]
+   }
+  },
+  "findings": [
+   {
+    "facade_or_feature": "Interior outer-wall linings",
+    "problem": "Exterior brick shows as the inside face of outer walls in classrooms, lounges, Welcome, Admissions, Trustees, Loeb lobby and south lobby",
+    "required_correction": "Add a plaster or painted lining (or panelling where photographed) on the inner face of every outer wall, keeping window reveals; keep brick visible only where a photo shows it",
+    "priority": "high"
+   },
+   {
+    "facade_or_feature": "Loeb Playhouse house",
+    "problem": "No vertical acoustic battens or framed wall panels, no cove lighting lines, plain balcony face, seats bright red",
+    "required_correction": "Model the vertical battens and framed panels on both side walls, add emissive cove strips at each ceiling step and on the balcony fascia, and change seat fabric to maroon (conv_loeb_house)",
+    "priority": "high"
+   },
+   {
+    "facade_or_feature": "West Foyer mural",
+    "problem": "Pale abstract marbled texture where ea_1350 shows a dark, dense figurative mural",
+    "required_correction": "Replace the mural material with a darker, high-contrast figurative pattern (procedural or the documented image) across the full band, and lower the foyer exposure so the coffers and terrazzo read",
+    "priority": "medium"
+   },
+   {
+    "facade_or_feature": "Welcome Center 1F",
+    "problem": "Single open room; plan shows offices 102A-E and a conference room; no chevron carpet, video wall or Boilermaker Station desk",
+    "required_correction": "Partition offices 102A-E and the conference room per pmu_plan_first, add the yellow/black chevron carpet, the video wall and the curved wood Boilermaker Station desk (pt_welcome_5114)",
+    "priority": "medium"
+   },
+   {
+    "facade_or_feature": "Admissions and theatre pre-event lobby",
+    "problem": "Generic grey rooms; photos show clad columns, wood, orange furniture, chevron floor and wood panelling",
+    "required_correction": "Add the column cladding, wood accents and coloured furniture in Admissions, and wood panelling, chevron floor and bench in the pre-event lobby (wa_admissions_lounge, wa_theater_preevent)",
+    "priority": "medium"
+   },
+   {
+    "facade_or_feature": "HSSE library plan",
+    "problem": "Study rooms orthogonal; plan shows canted polygonal rooms around the rotunda",
+    "required_correction": "Re-cut the study rooms and carrel blocks to the canted outlines in pmu_plan_first",
+    "priority": "low"
+   },
+   {
+    "facade_or_feature": "Vertical circulation",
+    "problem": "Loeb lobby well stops at 0.0 and stair rooms are only built to +5.2 (documented)",
+    "required_correction": "Carry the stair rooms and the lobby well through to the floors they serve",
+    "priority": "low"
+   }
+  ],
+  "evidence": [
+   "bot_stew326_trustees_2024_vs_int_trustees.jpg",
+   "conv_loeb_house_vs_int_loeb_stage.jpg",
+   "ea_1340_vs_int_hsse.jpg",
+   "ea_1346_vs_int_lounge.jpg",
+   "ea_1350_vs_int_foyer.jpg",
+   "ea_1355_vs_int_foyer_north.jpg",
+   "pced_fowler_IMG_0953_vs_int_fowler.jpg",
+   "pced_loeb_IMG_9719_vs_int_loeb_house.jpg",
+   "pmu_plan_first_vs_plan_f1.jpg",
+   "pmu_plan_second_vs_plan_f2.jpg",
+   "pmu_plan_third_vs_plan_f3.jpg",
+   "pt_welcome_5114_vs_int_welcome.jpg",
+   "ringel_gallery_pyp6_vs_int_ringel.jpg",
+   "wa_admissions_lounge_vs_int_admissions.jpg",
+   "wa_theater_vs_int_theatre.jpg"
+  ],
+  "reviewed_views": [
+   "views/int_loeb_house",
+   "views/int_loeb_stage",
+   "views/int_loeb_lobby",
+   "views/int_foyer",
+   "views/int_foyer_north",
+   "views/int_fowler",
+   "views/int_theatre",
+   "views/int_hsse",
+   "views/int_ringel",
+   "views/int_corridor",
+   "views/int_admissions",
+   "views/int_welcome",
+   "views/int_trustees",
+   "views/int_classroom",
+   "views/int_attic",
+   "views/int_south_lobby",
+   "views/int_lounge",
+   "views/plan_f1",
+   "views/plan_f2",
+   "views/plan_f3",
+   "views/sec_loeb_y22",
+   "views/sec_south_y-40",
+   "views/sec_hsse_x-27",
+   "views/sec_theatre_x20",
+   "views/rv_sec_x-60",
+   "views/rv_sec_x40",
+   "views/rv_sec_y-30"
+  ],
+  "accepted": false,
+  "scope_exclusions": [
+   "Ground level (-3.0) and Basement (-7.0) not modelled (interior_layout.md section 4; sp_render ground constraint)",
+   "Back-of-house rooms without any photograph are judged on plans only"
+  ]
+ },
+ "overall_accepted": false,
+ "valid": true,
+ "gates_failed": []
+}

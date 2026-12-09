@@ -1,0 +1,318 @@
+{
+ "building_id": "stewart_center",
+ "revision": "r03",
+ "rows": [
+  {
+   "facade": "S",
+   "section": "Fowler block X -74..-43.4",
+   "floor": "1F-3F",
+   "reference": "0 windows; blank panels between limestone pilasters; 1 solid service double door",
+   "model": "0 windows; panels and pilasters; solid door at grade",
+   "match": "yes",
+   "sources": "ea_1332, ea_1328, ea_1321",
+   "render": "match_ea_1321, ext_sw_pav"
+  },
+  {
+   "facade": "S",
+   "section": "SW pavilion 1H17",
+   "floor": "1F",
+   "reference": "3 bays; glazed double doors + 2-light transom",
+   "model": "3 bays; 2-leaf glazed doors + 2-light transom",
+   "match": "yes",
+   "sources": "pulibraries_150_pavilions_crop, pulibraries_150_south_1982",
+   "render": "ext_sw_pav"
+  },
+  {
+   "facade": "S",
+   "section": "SW pavilion",
+   "floor": "2F",
+   "reference": "light-grey ribbed spandrel + 2-light glazing per bay",
+   "model": "light-grey ribbed spandrel + 2-light glazing",
+   "match": "yes",
+   "sources": "pulibraries_150_pavilions_crop",
+   "render": "ext_sw_pav"
+  },
+  {
+   "facade": "S",
+   "section": "SW pavilion",
+   "floor": "3F",
+   "reference": "3 windows, 2-light",
+   "model": "3 windows, 2-light",
+   "match": "yes",
+   "sources": "pulibraries_150_pavilions_crop, ea_1328",
+   "render": "ext_sw_pav"
+  },
+  {
+   "facade": "S",
+   "section": "Main section",
+   "floor": "1F/2F",
+   "reference": "8 bays, 4 lights, reddish-brown ribbed spandrel",
+   "model": "8 bays, 4 lights, red-brown ribbed spandrel",
+   "match": "yes",
+   "sources": "ea_1332, ea_1348, pmu_stewart_1_se_drone",
+   "render": "rv_south_eye, match_pmu_stewart_1_se_drone"
+  },
+  {
+   "facade": "S",
+   "section": "Main section",
+   "floor": "3F",
+   "reference": "8 windows, 3-light",
+   "model": "8 windows, 3-light",
+   "match": "yes",
+   "sources": "ea_1332, pmu_stewart_1_se_drone",
+   "render": "rv_south_eye"
+  },
+  {
+   "facade": "S",
+   "section": "SE pavilion 1H16",
+   "floor": "1F/2F/3F",
+   "reference": "as SW pavilion",
+   "model": "as SW pavilion",
+   "match": "yes",
+   "sources": "pmu_stewart_1_se_drone, pulibraries_150_pavilions_crop",
+   "render": "ext_se_pav"
+  },
+  {
+   "facade": "S",
+   "section": "East section",
+   "floor": "1F/2F/3F",
+   "reference": "3 bays per floor",
+   "model": "3 / 3 / 3",
+   "match": "yes",
+   "sources": "ea_1348, pmu_stewart_1_se_drone",
+   "render": "rv_se_mid"
+  },
+  {
+   "facade": "W",
+   "section": "Loeb west face",
+   "floor": "1F",
+   "reference": "wide flush glazed lobby entrance, ~7 light white-framed lights in a limestone frame",
+   "model": "glazing Y 15-29.5 in a limestone frame, but 3 large dark panes plus 2 recessed door bays (documented deviation)",
+   "match": "count yes / subdivision and depth no",
+   "sources": "ea_1336, ea_1323, pced_stew_clean",
+   "render": "rv_west_eye_loeb"
+  },
+  {
+   "facade": "W",
+   "section": "Loeb west face",
+   "floor": "3F",
+   "reference": "6 small square windows",
+   "model": "6",
+   "match": "yes",
+   "sources": "ea_1336, pced_stew_clean",
+   "render": "rv_west_eye_loeb"
+  },
+  {
+   "facade": "W",
+   "section": "West Foyer",
+   "floor": "1F-2F",
+   "reference": "3 bays, 4x3 upper glazing above a grille band, glazed doors",
+   "model": "3 bays, 4-column upper glazing in 2 rows, grille band, dark near-opaque door leaves",
+   "match": "bays yes / grid rows and door glazing no",
+   "sources": "ea_1324, ea_1331",
+   "render": "match_ea_1324, ext_west_foyer"
+  },
+  {
+   "facade": "W",
+   "section": "Pier windows flanking the Foyer",
+   "floor": "1F",
+   "reference": "3 south + 2 north",
+   "model": "3 + 2",
+   "match": "yes",
+   "sources": "pced_stew_clean",
+   "render": "ext_west_foyer"
+  },
+  {
+   "facade": "W",
+   "section": "West wing",
+   "floor": "1F-2F",
+   "reference": "0 windows, 1 tall figurative limestone relief",
+   "model": "0 windows, 1 relief panel (squarer, geometric)",
+   "match": "windows yes / relief shape partial",
+   "sources": "ea_1327, ea_1338",
+   "render": "sp eye_west, rv_sw_low"
+  },
+  {
+   "facade": "W",
+   "section": "Main-block west setback",
+   "floor": "3F",
+   "reference": "3 three-light windows at Y -2.6, -9.8, -17.2",
+   "model": "3 at Y -2.6, -9.8, -17.2",
+   "match": "yes",
+   "sources": "pced_stew_clean, pmu_plan_third",
+   "render": "ext_west_setback"
+  },
+  {
+   "facade": "W",
+   "section": "South-wing west setback X -43.4",
+   "floor": "3F",
+   "reference": "1 three-light at Y ~-29.8",
+   "model": "1 at Y -29.8",
+   "match": "yes",
+   "sources": "ea_1335, pmu_plan_third",
+   "render": "ext_west_setback"
+  },
+  {
+   "facade": "E",
+   "section": "South-wing east face",
+   "floor": "1F/2F/3F",
+   "reference": "3 bays per floor",
+   "model": "3 / 3 / 3",
+   "match": "yes",
+   "sources": "ea_1348, oep_stew_1f_se_aed_plan",
+   "render": "rv_east_eye"
+  },
+  {
+   "facade": "E",
+   "section": "East entrance 1H15",
+   "floor": "1F",
+   "reference": "2 pairs of double doors",
+   "model": "2 pairs (Y -30.9..-27.5)",
+   "match": "yes",
+   "sources": "oep_stew_1f_se_aed_plan",
+   "render": "rv_east_eye"
+  },
+  {
+   "facade": "E",
+   "section": "Storage 101 window",
+   "floor": "1F-3F",
+   "reference": "1 per floor",
+   "model": "1 per floor",
+   "match": "yes",
+   "sources": "oep_stew_1f_se_aed_plan",
+   "render": "rv_east_eye"
+  },
+  {
+   "facade": "E",
+   "section": "1913 south end pavilion",
+   "floor": "1F/2F",
+   "reference": "3 openings, gable trim, tall arched window",
+   "model": "3 openings (Y -16, -4.2 + central triple), pediment, arched window",
+   "match": "yes (gable ornament simplified)",
+   "sources": "ea_lib_1904, ea_lib_780_plan_1913",
+   "render": "ext_east_gable"
+  },
+  {
+   "facade": "E",
+   "section": "NE block neck",
+   "floor": "1F/2F",
+   "reference": "2-3 per floor",
+   "model": "2 per floor",
+   "match": "yes",
+   "sources": "ea_lib_780_plan_1913",
+   "render": "rv_east_eye"
+  },
+  {
+   "facade": "E",
+   "section": "NE block north wing",
+   "floor": "1F/2F",
+   "reference": "5 per floor",
+   "model": "5 per floor",
+   "match": "yes",
+   "sources": "pmu_plan_first/second",
+   "render": "rv_east_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Loeb north wall",
+   "floor": "1F",
+   "reference": "egress doors, no windows",
+   "model": "egress door(s) with rails, no windows",
+   "match": "yes",
+   "sources": "pmu_plan_first",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Loeb north wall",
+   "floor": "2F/3F",
+   "reference": "0 windows",
+   "model": "0",
+   "match": "yes",
+   "sources": "pmu_plan_second/third",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Fly tower north + returns",
+   "floor": "all",
+   "reference": "blank brick",
+   "model": "blank brick",
+   "match": "yes",
+   "sources": "indiana_ortho_2023_leafoff, pmu_plan_first",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Scene-shop north wall",
+   "floor": "1F",
+   "reference": "1 double egress door ~1.8 m",
+   "model": "1 double door ~1.8 m",
+   "match": "yes",
+   "sources": "pmu_plan_first",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Main north wall",
+   "floor": "2F",
+   "reference": "6",
+   "model": "6",
+   "match": "yes",
+   "sources": "pmu_plan_second",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Main north wall",
+   "floor": "3F",
+   "reference": "6",
+   "model": "6",
+   "match": "yes",
+   "sources": "pmu_plan_third",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Loading dock",
+   "floor": "1F",
+   "reference": "covered dock",
+   "model": "covered dock with doors",
+   "match": "yes",
+   "sources": "pmu_plan_first, lidar2017",
+   "render": "rv_north_eye"
+  },
+  {
+   "facade": "N",
+   "section": "Stacks wing north end",
+   "floor": "1F/2F",
+   "reference": "3 bays",
+   "model": "3 bays",
+   "match": "yes",
+   "sources": "pced_academy_park_stew_ne",
+   "render": "rv_ne_low"
+  },
+  {
+   "facade": "N",
+   "section": "NE entrance recess",
+   "floor": "1F",
+   "reference": "white glazed double doors + transom, narrow windows each side, landing, steps, ramp, no porch",
+   "model": "doors X 30.6-34 with transom, narrow windows at 28.5 / 35.5, steps, ramp with rails, no porch",
+   "match": "yes",
+   "sources": "pced_academy_park_stew_ne, lidar2017",
+   "render": "ext_ne_north"
+  },
+  {
+   "facade": "N",
+   "section": "NE wing north end",
+   "floor": "1F/2F",
+   "reference": "3 bays",
+   "model": "3 bays",
+   "match": "yes",
+   "sources": "pced_academy_park_stew_ne",
+   "render": "rv_ne_low"
+  }
+ ],
+ "matched": 28,
+ "total": 31
+}

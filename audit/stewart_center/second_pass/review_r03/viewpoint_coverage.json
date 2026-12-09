@@ -1,0 +1,29 @@
+{
+  "building_id": "stewart_center",
+  "revision": "r03",
+  "reviewer_renders": "cache/stewart_center/review_r03/sp (13 sp_render views, 16 spp) and cache/stewart_center/review_r03/views (57 views, scale 0.6, 16 spp); key renders downsized in review_r03/renders",
+  "exterior": {
+    "south": {"refs": ["pulibraries_150_south_1982", "pulibraries_150_pavilions_crop", "ea_1332", "ea_1348", "pmu_stewart_1_se_drone", "ea_1328_facade_1958"], "views": ["sp/south", "sp/eye_south", "views/rv_south_eye", "views/ext_sw_pav", "views/ext_se_pav", "views/match_pulibraries_150_south_1982", "views/match_ea_1332"], "covered": true},
+    "southeast": {"refs": ["pmu_stewart_1_se_drone", "ea_1348", "wm_hawkins_se_oblique"], "views": ["sp/southeast", "views/rv_se_mid", "views/match_pmu_stewart_1_se_drone", "views/match_ea_1348", "views/match_wm_hawkins_se_oblique"], "covered": true},
+    "east": {"refs": ["ea_lib_1904", "ea_lib_780_plan_1913", "oep_stew_1f_se_aed_plan", "pmu_plan_first"], "views": ["sp/east", "sp/eye_east", "views/rv_east_eye", "views/ext_east_gable"], "covered": true},
+    "northeast": {"refs": ["pced_academy_park_stew_ne", "indiana_ortho_2023_leafoff", "lidar2017_zoom"], "views": ["sp/northeast", "views/rv_ne_low", "views/ext_ne_north"], "covered": true},
+    "north": {"refs": ["pmu_plan_first", "pmu_plan_second", "pmu_plan_third", "indiana_ortho_2018_leafoff", "lidar2017_heightmap"], "views": ["sp/north", "sp/eye_north", "views/rv_north_eye"], "covered": true, "note": "no street-level photograph of the north service side exists in the source set; judged on plans, orthophotos and LiDAR"},
+    "northwest": {"refs": ["ea_1336", "ea_1323", "indiana_ortho_2023_leafoff"], "views": ["sp/northwest", "views/rv_nw_high"], "covered": true},
+    "west": {"refs": ["pced_stew_clean", "ea_1324", "ea_1331", "ea_1336", "ea_1327", "ea_1338", "ea_1326"], "views": ["sp/west", "sp/eye_west", "views/rv_west_eye_loeb", "views/ext_west_foyer", "views/ext_west_setback", "views/match_ea_1324", "views/match_pced_stew_clean", "views/match_ea_1326"], "covered": true},
+    "southwest": {"refs": ["ea_1321", "ea_1330", "ea_1327"], "views": ["sp/southwest", "views/rv_sw_low", "views/match_ea_1321", "views/match_ea_1330"], "covered": true},
+    "roof": {"refs": ["ea_2770_aerial_2005", "indiana_ortho_2023_leafoff", "aerial_overlay_z20", "lidar2017_heightmap"], "views": ["sp/roof", "views/rv_nw_high", "views/match_ea_2770_aerial_2005"], "covered": true}
+  },
+  "interior": {
+    "west_foyer": {"refs": ["ea_1350", "ea_1355"], "views": ["views/int_foyer", "views/int_foyer_north", "views/rv_sec_x-60"]},
+    "loeb_playhouse": {"refs": ["conv_loeb_house", "pced_loeb_IMG_9719", "ea_1359", "conv_loeb_seating_map", "ea_2806_2807_loeb_plans"], "views": ["views/int_loeb_house", "views/int_loeb_stage", "views/int_loeb_lobby", "views/sec_loeb_y22"]},
+    "fowler_hall": {"refs": ["pced_fowler_IMG_0953", "conv_fowler_seating_map"], "views": ["views/int_fowler"]},
+    "theatre": {"refs": ["wa_theater", "wa_theater_preevent"], "views": ["views/int_theatre", "views/sec_theatre_x20"]},
+    "hsse_library_ringel": {"refs": ["ea_1340", "libblog_hsse_asc_sheet", "ringel_gallery_pyp6", "hsse_3d_map_2021"], "views": ["views/int_hsse", "views/int_ringel", "views/sec_hsse_x-27"]},
+    "welcome_admissions": {"refs": ["pt_welcome_5114", "pt_welcome_5070", "wa_admissions_lounge", "wa_admissions_desk", "pmu_admissions_01"], "views": ["views/int_welcome", "views/int_admissions"]},
+    "trustees_326": {"refs": ["bot_stew326_trustees_2024"], "views": ["views/int_trustees"]},
+    "corridors_lounges_classrooms": {"refs": ["ea_1344", "ea_1346"], "views": ["views/int_corridor", "views/int_lounge", "views/int_classroom", "views/int_south_lobby"]},
+    "attic_462": {"refs": ["pmu_plan_third", "interior_layout.md"], "views": ["views/int_attic", "views/rv_sec_y-30"]},
+    "plans_sections": {"refs": ["pmu_plan_first", "pmu_plan_second", "pmu_plan_third"], "views": ["views/plan_f1", "views/plan_f2", "views/plan_f3", "views/sec_south_y-40", "views/rv_sec_y-30", "views/rv_sec_x40", "views/rv_sec_x-60"]},
+    "below_grade": {"refs": ["pmu_plan_ground", "pmu_plan_basement"], "views": [], "note": "Ground (-3.0) and Basement (-7.0) not modelled; scope exclusion per interior_layout.md section 4"}
+  }
+}
