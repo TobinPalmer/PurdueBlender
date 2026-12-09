@@ -1,0 +1,272 @@
+{
+  "manifest_entry": {
+    "id": "massing_provenance_apartments_005_960f6b0",
+    "kind": "massing",
+    "file": "buildings/massing_provenance_apartments_005_960f6b0.blend",
+    "collection": "Asset_massing_provenance_apartments_005_960f6b0",
+    "scene": "Building_massing_provenance_apartments_005_960f6b0",
+    "objects": [
+      "Provenance Apartments.005"
+    ],
+    "object_count": 1,
+    "bounds_world_m": [
+      [
+        -1573.270263671875,
+        -1523.542724609375
+      ],
+      [
+        -466.8532409667969,
+        -447.56915283203125
+      ],
+      [
+        0.0,
+        11.399999618530273
+      ]
+    ],
+    "exterior_bounds_world_m": [
+      [
+        -1573.270263671875,
+        -1523.542724609375
+      ],
+      [
+        -466.8532409667969,
+        -447.56915283203125
+      ],
+      [
+        0.0,
+        11.399999618530273
+      ]
+    ],
+    "accuracy_status": "independently graded 8.3/10 in r4; pass, awaiting integration into purdue_campus_master.blend. County construction plan sheet C1.4 labels Building F / 143 and Purdue GIS FID 506 crosswalk to the same building. The GIS is pre-planning/roof-level, not a surveyed wall line; heights, roof, and facade remain partly estimated. See ../audit/massing_provenance_apartments_005_960f6b0/independent_grade_r4.json",
+    "placement_transform": "identity; object coordinates retained in campus world space",
+    "source_bounds_world_m": [
+      [
+        -1573.270263671875,
+        -1523.542724609375
+      ],
+      [
+        -466.8532409667969,
+        -447.56915283203125
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "master_visibility": "excluded from master: residential housing outside the current Greek/cooperative/Evans Scholars scope"
+  },
+  "scenes": [
+    "Building_massing_provenance_apartments_005_960f6b0"
+  ],
+  "active_scene": "Building_massing_provenance_apartments_005_960f6b0",
+  "collections": [
+    "Asset_massing_provenance_apartments_005_960f6b0",
+    "Preview_massing_provenance_apartments_005_960f6b0"
+  ],
+  "objects": [
+    {
+      "name": "Camera_Provenance005_Southwest",
+      "type": "CAMERA",
+      "loc": [
+        -1600.4065,
+        -520.2112,
+        38.0
+      ],
+      "parent": null
+    },
+    {
+      "name": "Camera_Provenance005_Top",
+      "type": "CAMERA",
+      "loc": [
+        -1548.4065,
+        -457.2112,
+        90.0
+      ],
+      "parent": null
+    },
+    {
+      "name": "Key softbox",
+      "type": "LIGHT",
+      "loc": [
+        -1573.4065,
+        -482.2112,
+        46.0
+      ],
+      "parent": null
+    },
+    {
+      "name": "Provenance Apartments.005",
+      "type": "MESH",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": null,
+      "verts": 132,
+      "polys": 44,
+      "bounds_x": [
+        -1573.2703,
+        -1523.5427
+      ],
+      "bounds_y": [
+        -466.8532,
+        -447.5692
+      ],
+      "bounds_z": [
+        0.0,
+        11.4
+      ]
+    }
+  ],
+  "bottom_ring_xy": [
+    {
+      "obj": "Provenance Apartments.005",
+      "zmin": 0.0,
+      "pts": [
+        [
+          -1570.2867,
+          -461.2962
+        ],
+        [
+          -1573.2703,
+          -461.2911
+        ],
+        [
+          -1573.2487,
+          -448.6149
+        ],
+        [
+          -1570.2271,
+          -448.6201
+        ],
+        [
+          -1570.2252,
+          -447.5692
+        ],
+        [
+          -1563.1176,
+          -447.5813
+        ],
+        [
+          -1563.118,
+          -447.8877
+        ],
+        [
+          -1558.6503,
+          -447.8954
+        ],
+        [
+          -1558.6498,
+          -447.5905
+        ],
+        [
+          -1551.5421,
+          -447.6027
+        ],
+        [
+          -1551.5426,
+          -447.9091
+        ],
+        [
+          -1542.2264,
+          -447.9251
+        ],
+        [
+          -1542.226,
+          -447.6187
+        ],
+        [
+          -1535.1182,
+          -447.6309
+        ],
+        [
+          -1535.1187,
+          -447.9357
+        ],
+        [
+          -1530.651,
+          -447.9434
+        ],
+        [
+          -1530.6504,
+          -447.637
+        ],
+        [
+          -1523.5427,
+          -447.6492
+        ],
+        [
+          -1523.5757,
+          -466.8532
+        ],
+        [
+          -1530.7738,
+          -466.8409
+        ],
+        [
+          -1530.7732,
+          -466.5345
+        ],
+        [
+          -1535.1505,
+          -466.527
+        ],
+        [
+          -1535.151,
+          -466.8334
+        ],
+        [
+          -1542.2588,
+          -466.8212
+        ],
+        [
+          -1542.2583,
+          -466.5148
+        ],
+        [
+          -1551.5745,
+          -466.4988
+        ],
+        [
+          -1551.575,
+          -466.8052
+        ],
+        [
+          -1558.6826,
+          -466.793
+        ],
+        [
+          -1558.6821,
+          -466.4866
+        ],
+        [
+          -1563.0593,
+          -466.4791
+        ],
+        [
+          -1563.0599,
+          -466.7856
+        ],
+        [
+          -1570.2961,
+          -466.7732
+        ]
+      ]
+    }
+  ],
+  "total_bounds": {
+    "x": [
+      -1573.2703,
+      -1523.5427
+    ],
+    "y": [
+      -466.8532,
+      -447.5692
+    ],
+    "z": [
+      0.0,
+      11.4
+    ]
+  }
+}

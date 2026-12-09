@@ -1,0 +1,40 @@
+# Rank 227: Provenance Apartments 005 — Building F / 143 (`massing_provenance_apartments_005_960f6b0`)
+
+## 1. Authoritative Identity, Manifest Contract & Footprint Calibration
+- **Asset ID:** `massing_provenance_apartments_005_960f6b0`
+- **Building Name:** Provenance Apartments — Building F (`BLDG F / 143`, Purdue GIS `FID 506`, `Building_F = 4000-WHFS-1509`, Discovery Park District, West Lafayette, IN 47906)
+- **Architect / Developer:** Studio M Architecture + Planning / Old Town Companies (Completed 2022–2023)
+- **Manifest Contract (`modular/manifest.json`):**
+  - `kind`: `massing` (**WORLD campus coordinates**, identity placement transform)
+  - `file`: `modular/buildings/massing_provenance_apartments_005_960f6b0.blend`
+  - `scene`: `Building_massing_provenance_apartments_005_960f6b0`
+  - `collection`: `Asset_massing_provenance_apartments_005_960f6b0`
+  - `root`: `AssetRoot_massing_provenance_apartments_005_960f6b0` at `(0.0, 0.0, 0.0)`
+- **Exact 32-Vertex Purdue GIS FID 506 World Footprint:**
+  - World bounds: `X ∈ [-1573.2703, -1523.5427]` (`49.73 m` E–W), `Y ∈ [-466.8532, -447.5692]` (`19.28 m` N–S), `Z ∈ [0.00, 11.40 m]` (3 stories: eave `8.90 m`, 4-gable ridge peaks `11.40 m`).
+  - Orientation: Almost due E–W (`theta = -0.098°`, `CX = -1548.4065`, `CY = -457.2112`).
+  - Exact stepped-bay geometry in local `(u, v)` frame (`u ∈ [-24.86, +24.86]`, `v ∈ [-9.64, +9.64]`):
+    - **West Connector & Stair Core (`u = -24.86..-14.71`, `v = -4.08..+8.60` step-out at West wing):** Flat white TPO roof (`Z = 9.05 m`) + rooftop stair access bulkhead (`Z = 10.65 m`), recessed warm horizontal cedar wood siding & matte-black architectural metal panels.
+    - **Central 4-Gable Brick Apartment Block (`u = -14.71..+24.86`, `v = -9.64..+9.64`):** Four repeating 3-story Dutch/Canal-house front-gabled bays along BOTH South (`-v`) and North (`+v`) facades with alternating `±0.31 m` facade relief step-ins/step-outs locked directly to the 32 FID 506 vertices!
+
+## 2. Primary Visual Sources Archived (`audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/`, 31 SHA-256-indexed files)
+1. **Purdue GIS FID 506 & Baseline Inspection (`official_purdue_fid506.json`, `baseline_blend_info.json`, `county_plan_sheet_C1_4_apartment_cluster.png`):** Confirms exact 32-vertex footprint, `BLDG F / 143` placement between `BLDG E / 144` (West) and `BLDG G / 142` (East), South concrete entry walkways, and North resident parking lot.
+2. **2025 6-Inch Indiana Orthophoto & Esri z19/z20 Aerials (`indiana_current_orthophoto_2025_raw.jpg`, `indiana_2025_fid506_overlay.jpg`, `esri_z19_prov005_context.jpg`, `esri_z20_prov005_raw.jpg`, `esri_z20_prov005_overlay.jpg`):** Explicitly proves the **hybrid roof geometry** — two rows of **4 pitched dark charcoal-slate cross-gable roof fronts** along South & North facades framing a **bright white flat TPO central roof well** containing paired grey HVAC condensers and a white West mechanical/stair penthouse box! Also verifies the 4 South concrete entry walkways, lawn bays, and full-width North resident parking lot.
+3. **Studio M Official Architectural Photography (`studio_m_photo_1.jpg`, `studio_m_photo_2.jpg`, `studio_m_photo_poi26.jpg`):** Directly documents the exact 3-story 4-gable row-block Provenance architecture:
+   - Warm light buff/greige running-bond brick (`studio_m_photo_1` central 4-gable block!) accented by a dark charcoal brick base plinth, crisp dark charcoal horizontal brick belt courses between L1/L2 and L2/L3, and dark charcoal soldier-course window lintels.
+   - Steep pitched charcoal asphalt shingle gable roofs with thin matte-black metal rake fascias & black downspouts.
+   - 2-column fenestration per gable bay: tall matte-black 2×2 divided-lite windows paired with L2/L3 **French-door Juliet balconies w/ vertical black wrought-iron railings** directly above L1 **private recessed stoop entries w/ concrete steps & black tubular handrails**.
+   - Warm horizontal **cedar wood siding & matte-black metal paneling** on the recessed vertical West/East connector bays.
+   - Signature dark-charcoal brick & limestone **Provenance sunburst-gold monument sign** (`studio_m_photo_poi26.jpg`) along the South street edge.
+4. **Official `provenanceapartments.com` Interior Gallery (`official_gallery/prov_web_01..18.jpg`, `official_gallery_sheet.jpg`):** Directly documents the exact interior palette & fixtures:
+   - **Open-Concept Living & Dining (`prov_web_01, 10..15`):** Bright gallery-white walls, smoked-grey wide-plank flooring, matte-black baseboards & doors, tall matte-black 2×2 windows & Juliet balcony doors, charcoal-grey 3-seat sofa w/ burnt-orange leather & striped pillows, round white-marble & black-iron coffee table over cream rug, dark fluted-charcoal low media credenza, pastel abstract framed art & floor lamps.
+   - **Two-Tone European Kitchen (`prov_web_03..09`):** Flat-panel matte-white upper cabinets, natural white-oak flat-panel lower cabinets w/ matte-black pulls, white quartz waterfall island w/ 4 black barstools & 3 slender matte-black cylinder pendants, stainless steel fridge/range/microwave, undermount stainless sink w/ matte-black gooseneck faucet & quartz backsplash.
+   - **Modern Suite Bathroom (`prov_web_16..18`):** Natural white-oak vanity w/ matte-black pulls, white quartz counter, matte-black framed mirror + linear LED vanity bar, matte-black faucet, sculpted white porcelain toilet, white walk-in shower enclosure w/ matte-black curtain rod & vibrant orange/teal/forest-green striped shower curtain, frosted privacy glass where exterior-facing.
+
+## 3. Second-Pass Build Plan (Targeting 10.0/10.0 Exterior + 10.0/10.0 Interior)
+- **Exterior:** Exact 32-vertex FID 506 world shell with rotated-UV-native brick/cedar/shingle materials (zero UV skew), 4 South & 4 North pitched charcoal-slate gable roofs + bright white TPO center well + paired rooftop HVAC condensers + West stair penthouse, warm buff/greige brick w/ dark charcoal plinth, belt courses & soldier lintels, matte-black 2×2 Backfacing glazing, L2/L3 Juliet balconies w/ vertical wrought-iron pickets, L1 stoop entries w/ steps & handrails, West cedar/black-metal stair connector w/ glazed lobby entry, Provenance charcoal-brick sunburst monument sign on South street lawn, 4 South entry walks + landscaped mulch beds + lush 760-card branching street trees, and striped North resident parking lot.
+- **Walkable 3-Story Interior (`12` showcase interior views + `3` uncropped floor-plan cutaways `L1–L3`):**
+  - **Level 1:** West Secured Entry Vestibule & Mail/Package Lounge + Stairwell; **Showcase Unit 101 Open-Concept Living Room & Juliet/Entry Bay** (`prov_web_01/11/14`); **Showcase Unit 101 Two-Tone White/Oak Waterfall Island Kitchen** (`prov_web_03..09`); **Showcase Unit 101 Primary Bedroom Suite**; **Showcase Unit 101 Modern Oak-Vanity & Striped-Curtain Bathroom** (`prov_web_16..18`); **Community Study & Co-Working Lounge**; **1F Resident Fitness Alcove / Bike & Package Center**; plus 100% furnished remaining L1 apartments (`102`, `103`, `104`).
+  - **Level 2:** **L2 Secured Double-Loaded Corridor** (smoked-grey planks, matte-black baseboards & numbered matte-black suite doors, framed art, LED troffers); **Showcase Unit 202 Corner Living & Juliet Balcony Suite**; **Showcase Unit 202 Kitchen & Dining Bar**; **Showcase Unit 202 Primary Bedroom & Walk-In Closet**; **Showcase Unit 202 Modern Bath**; plus 100% furnished remaining L2 suites (`201`, `203`, `204`).
+  - **Level 3:** **Showcase Unit 303 Vaulted-Gable Top-Floor Penthouse Loft** (exposed angled gable ceiling under the pitched roof!) + 100% furnished L3 suites & watertight upper partitions (zero see-through exterior windows!).
+- **Strict Technical Gates:** `PASS_ALL = true`, `0/0` inter/intra 3D SAT overlaps, `0` blocked exterior glazing outward & inward, `100%` invisible native Cycles AREA lights, `100%` packed 2×-supersampled TrueType RGBA textures, `0` leaked cameras/fonts/external libs, `25+` strictly post-save Cycles renders (`STALE = 0`).

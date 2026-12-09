@@ -1,0 +1,162 @@
+{
+  "asset_id": "massing_provenance_apartments_005_960f6b0",
+  "fid": 506,
+  "building": "Building F / 143 (1509)",
+  "sources": [
+    {
+      "file": "baseline_blend_info.json",
+      "bytes": 5522,
+      "sha256": "ae9bcecc7c6e8f7f5bc0df76a14bb9d5ff1aecc6bcaaae62d9686b8dd4be471d"
+    },
+    {
+      "file": "county_plan_sheet_C1_4_apartment_cluster.png",
+      "bytes": 24625,
+      "sha256": "02558b0ca3bf30afd22aa557b62ab1b8afecc99744aff9186c347ca1b0f5f1b5"
+    },
+    {
+      "file": "esri_z19_prov005_context.jpg",
+      "bytes": 156209,
+      "sha256": "3b096dbaf20463257894dcde62972a750d4c407cc64b390a34906cb4c00a1f99"
+    },
+    {
+      "file": "esri_z20_prov005_overlay.jpg",
+      "bytes": 98200,
+      "sha256": "5fe17717264b84c86406eb28199342c8c44b89c5b06cbacbbdf5450ac9e7cbaa"
+    },
+    {
+      "file": "esri_z20_prov005_raw.jpg",
+      "bytes": 94150,
+      "sha256": "16951258e129a979a05a920deb35506279a08f7a61c82b23be5d37359737aa32"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "file": "indiana_2025_fid506_overlay.jpg",
+      "bytes": 296780,
+      "sha256": "dc6c01e3fba8577936c2ac292cc6b644ac3ac13daecb898be1b07c2212a7cd9b"
+    },
+    {
+      "file": "indiana_current_orthophoto_2025_raw.jpg",
+      "bytes": 282021,
+      "sha256": "09f039b4809a4deb5619e4a2bb163d853d38fea276d41c33d28adeaefadff429"
+    },
+    {
+      "file": "official_gallery_sheet.jpg",
+      "bytes": 695396,
+      "sha256": "27dae86bea521bcf04a6b78f1c8fdca7b13b3fd0f186205a83d4ce618541478b"
+    },
+    {
+      "file": "official_purdue_fid506.json",
+      "bytes": 3283,
+      "sha256": "fc1e70a573329bfaee054992238d13f3968542c884c9607295ce342f54ba1009"
+    },
+    {
+      "file": "studio_m_photo_1.jpg",
+      "bytes": 296985,
+      "sha256": "fa7a25be119535e8c2dafdb466c76b6fb7af878d0bcaf55cf3ff9792de540623"
+    },
+    {
+      "file": "studio_m_photo_2.jpg",
+      "bytes": 338584,
+      "sha256": "857ba7f87d9ac0639849f3006bd371e382a0ed31e5fa8dba92508c3d639982bd"
+    },
+    {
+      "file": "studio_m_photo_poi26.jpg",
+      "bytes": 336346,
+      "sha256": "54824b6313633d5e8cb1cb27c83960574b50b3f5852e0b07481170171dd6c8e4"
+    },
+    {
+      "file": "official_gallery/prov_web_01.jpg",
+      "bytes": 123098,
+      "sha256": "fd1b98a5378cb717e55bd82dcac8737f4dcf666df0ca8690255ea1550e8e122c"
+    },
+    {
+      "file": "official_gallery/prov_web_02.jpg",
+      "bytes": 336908,
+      "sha256": "c09217bdc2bf41584b59410a290b6ca55cee2147dd707263d78bc8b932e58777"
+    },
+    {
+      "file": "official_gallery/prov_web_03.jpg",
+      "bytes": 244939,
+      "sha256": "b4597f0c4bd8d50b6b274833a83fab03a25b8993dabfdc0fa231553cbae04cda"
+    },
+    {
+      "file": "official_gallery/prov_web_04.jpg",
+      "bytes": 86874,
+      "sha256": "1e2dfd30e20b4df358a19953ccbae97cc9a566c6a6176805735006021fc2ef9e"
+    },
+    {
+      "file": "official_gallery/prov_web_05.jpg",
+      "bytes": 265634,
+      "sha256": "155042cd6027bd2e2a72b7b5e94e052adf39f8b42dad15be5bcb2978bfb3c831"
+    },
+    {
+      "file": "official_gallery/prov_web_06.jpg",
+      "bytes": 93308,
+      "sha256": "e4bff4e0ca06cd51da9be4b2da31ac8ff2af36110274075ee834dd87a5065a37"
+    },
+    {
+      "file": "official_gallery/prov_web_07.jpg",
+      "bytes": 200627,
+      "sha256": "315e071fdc6723477bda2b2c8c016f6a4037177d3931757332877f7680d1063b"
+    },
+    {
+      "file": "official_gallery/prov_web_08.jpg",
+      "bytes": 71957,
+      "sha256": "0d7ea42b14075c0c2a5ecca2cd4dc047a57757aeaa4c7b208526cee35b6f3af8"
+    },
+    {
+      "file": "official_gallery/prov_web_09.jpg",
+      "bytes": 118403,
+      "sha256": "8bcfb9f2dc273fa46cdefff71946bbce109be75aab9b8fa4ddc2926cf72bfde7"
+    },
+    {
+      "file": "official_gallery/prov_web_10.jpg",
+      "bytes": 118494,
+      "sha256": "ea0ed75c43b7fa20bf2b04c8f892173367405d784c4ee00822caf6aa6402d585"
+    },
+    {
+      "file": "official_gallery/prov_web_11.jpg",
+      "bytes": 322469,
+      "sha256": "40b94734016a9fee3538f630d69633b2dd0a6bde9eb53bb7fda0da61cd6b60eb"
+    },
+    {
+      "file": "official_gallery/prov_web_12.jpg",
+      "bytes": 106827,
+      "sha256": "46801efb380473224042c32870a523e5ba68dcf993586ac17f205b0439d87f0f"
+    },
+    {
+      "file": "official_gallery/prov_web_13.jpg",
+      "bytes": 129050,
+      "sha256": "696c6c0f7688edc6c74f89a1ffdcbca8c45e26f360d0d14091b11901dd9f0c4d"
+    },
+    {
+      "file": "official_gallery/prov_web_14.jpg",
+      "bytes": 278435,
+      "sha256": "5a0779abcf949de252eaea6289133ab315b614892ccac883f69a152544a4a75a"
+    },
+    {
+      "file": "official_gallery/prov_web_15.jpg",
+      "bytes": 93418,
+      "sha256": "1d5e2b3070427480ef60593e88507094f3bc2e76bda0cecf83d5552ee5467ca4"
+    },
+    {
+      "file": "official_gallery/prov_web_16.jpg",
+      "bytes": 201791,
+      "sha256": "7336b07d01b175712bdca62ad8010eacd83868d401cc6b5239ec077700197560"
+    },
+    {
+      "file": "official_gallery/prov_web_17.jpg",
+      "bytes": 70174,
+      "sha256": "969272291cb583b7ea22c8f370fadee128a5e466f10e8fa2d269b5670620f032"
+    },
+    {
+      "file": "official_gallery/prov_web_18.jpg",
+      "bytes": 92347,
+      "sha256": "b3b5e48a9cd36062e4300e757cd4745753ac4ff252639cc5cdad690a40f2b053"
+    }
+  ]
+}
