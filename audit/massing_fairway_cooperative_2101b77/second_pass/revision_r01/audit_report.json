@@ -1,0 +1,95 @@
+{
+  "asset_id": "massing_fairway_cooperative_2101b77",
+  "revision": "revision_r01",
+  "blend_sha256": "3bb90fc875a36ef6d982f39157cf5032302b1a2484d869b5fa803cc2b017a825",
+  "blend_bytes": 1063169,
+  "collections": [
+    "Asset_massing_fairway_cooperative_2101b77"
+  ],
+  "mesh_objects": 15,
+  "lights": 58,
+  "visible_lights": 0,
+  "cameras": 0,
+  "fonts": 0,
+  "libraries": 0,
+  "world_bounds": {
+    "x": [
+      -1151.5553,
+      -1116.7104
+    ],
+    "y": [
+      488.0323,
+      533.5378
+    ],
+    "z": [
+      0.0,
+      13.79
+    ]
+  },
+  "sat": {
+    "triangles_tested": 83432,
+    "elapsed_s": 0.56,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 2670,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 16,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 734,
+          "samples": []
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 2670,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 16,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 734,
+          "samples": []
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 5842,
+    "inverted_total": 0,
+    "samples": []
+  },
+  "floating": {
+    "furn_objs": [
+      "FCH_Furniture_L0_Basement",
+      "FCH_Furniture_L1_Main",
+      "FCH_Furniture_L2_Upper",
+      "FCH_Site_Patios_Gazebo_Furn"
+    ],
+    "floating_gt_18mm": 0,
+    "samples": []
+  },
+  "glazing": {
+    "panes_tested": 114,
+    "blocked": 0,
+    "samples": []
+  },
+  "shaders": {
+    "total_materials": 68,
+    "flat_2node_shaders": [],
+    "missing_unpacked_images": [],
+    "mirrored_tex_panels": []
+  }
+}
