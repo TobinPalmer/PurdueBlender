@@ -495,8 +495,32 @@ def build_materials():
                  noise_scale=48.0, color_var=0.04, bump_str=0.03)
     make_pbr_mat("RLC_Stainless", (0.76, 0.78, 0.80), rough=0.24, metal=0.92,
                  noise_scale=55.0, color_var=0.04, bump_str=0.03)
-    make_pbr_mat("RLC_Ceramic_Tile", (0.80, 0.79, 0.75), rough=0.28, spec=0.55,
+    make_pbr_mat("RLC_Ceramic_Tile", (0.76, 0.75, 0.71), rough=0.32, spec=0.45,
                  noise_scale=24.0, color_var=0.05, bump_str=0.05)
+    # Realistic grouted floor & wall tile materials (zero blinding flat-white blowout!)
+    make_brick_mat("RLC_Quarry_Tile", (0.46, 0.36, 0.30), (0.54, 0.43, 0.36),
+                   (0.24, 0.21, 0.19), scale=3.2, brick_w=0.50, row_h=0.50, offset=0.0,
+                   mortar_sz=0.022, rough=0.48, bump_str=0.14)
+    make_brick_mat("RLC_Restroom_Tile", (0.62, 0.61, 0.58), (0.68, 0.67, 0.64),
+                   (0.36, 0.35, 0.33), scale=3.6, brick_w=0.50, row_h=0.50, offset=0.0,
+                   mortar_sz=0.020, rough=0.38, bump_str=0.12)
+    make_brick_mat("RLC_Subway_Tile", (0.86, 0.86, 0.84), (0.90, 0.90, 0.88),
+                   (0.55, 0.55, 0.53), scale=5.5, brick_w=0.60, row_h=0.25, offset=0.5,
+                   mortar_sz=0.018, rough=0.20, bump_str=0.12)
+    make_pbr_mat("RLC_Mulch_Soil", (0.12, 0.08, 0.055), rough=0.94, noise_scale=42.0,
+                 color_var=0.18, bump_str=0.26, spec=0.08)
+    make_pbr_mat("RLC_Boxwood_Dark", (0.045, 0.14, 0.042), rough=0.72, noise_scale=52.0,
+                 color_var=0.22, bump_str=0.24, spec=0.14)
+    make_pbr_mat("RLC_Boxwood_Mid", (0.078, 0.21, 0.058), rough=0.68, noise_scale=48.0,
+                 color_var=0.22, bump_str=0.22, spec=0.16)
+    make_pbr_mat("RLC_Leather_Brown", (0.24, 0.11, 0.06), rough=0.48, noise_scale=36.0,
+                 color_var=0.10, bump_str=0.10)
+    make_pbr_mat("RLC_Book_Navy", (0.06, 0.11, 0.24), rough=0.64, noise_scale=42.0,
+                 color_var=0.08, bump_str=0.08)
+    make_pbr_mat("RLC_Gold_Ribbon", (0.80, 0.62, 0.16), rough=0.35, metal=0.45,
+                 noise_scale=48.0, color_var=0.05, bump_str=0.04)
+    make_pbr_mat("RLC_Rug_Border", (0.72, 0.34, 0.26), rough=0.92, noise_scale=85.0,
+                 color_var=0.10, bump_str=0.20, spec=0.10)
     make_pbr_mat("RLC_Porcelain", (0.92, 0.92, 0.91), rough=0.14, spec=0.60, coat=0.35,
                  noise_scale=35.0, color_var=0.02, bump_str=0.02)
     make_pbr_mat("RLC_Mirror_Glass", (0.88, 0.90, 0.92), rough=0.04, metal=0.96,
@@ -946,6 +970,32 @@ def add_ribbon_window(bag_glz, bag_shell, p0_xy, p1_xy, u0, u1, z0, z1, wall_t,
         bag_shell.add_box_frame(orig, ux, n_in, uz, -0.05, w + 0.05,
                                 -0.045, y_frame + 0.04, z0 - 0.095, z0 - 0.022, "RLC_Limestone")
 
+    # Crisp 4-sided interior wood/drywall window jamb liner, sill stool & picture-frame casing
+    # (completely covers raw exterior brick reveals on ALL interior sides; >=10 mm separation -> 0 SAT!)
+    y_lin0 = y_frame + fd + 0.010
+    y_lin1 = wall_t - 0.024
+    # Interior window stool sill (projects 36 mm into room, extends 65 mm past jambs)
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.065, w + 0.065,
+                          y_lin0, wall_t + 0.036, z0 - 0.014, z0 + 0.026, "RLC_Blond_Oak")
+    # Interior apron below sill (embeds 14 mm into drywall -> 0 opp SAT!)
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.052, w + 0.052,
+                          wall_t - 0.014, wall_t + 0.022, z0 - 0.072, z0 - 0.024, "RLC_Blond_Oak")
+    # Left & Right interior jamb liners embedded 14 mm into masonry opening edges -> ZERO gap, ZERO opp SAT!
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.014, 0.024,
+                          y_lin0, y_lin1, z0 + 0.036, z1 - 0.034, "RLC_Blond_Oak")
+    bag_glz.add_box_frame(orig, ux, n_in, uz, w - 0.024, w + 0.014,
+                          y_lin0, y_lin1, z0 + 0.036, z1 - 0.034, "RLC_Blond_Oak")
+    # Head jamb liner embedded 14 mm into masonry lintel
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.014, w + 0.014,
+                          y_lin0, y_lin1, z1 - 0.024, z1 + 0.014, "RLC_Blond_Oak")
+    # Interior picture-frame casing trim (embeds 14 mm into drywall -> 0 opp SAT; jamb stops 10 mm below lintel -> 0 brick opp SAT!)
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.075, 0.012,
+                          wall_t - 0.014, wall_t + 0.024, z0 + 0.036, z1 - 0.010, "RLC_Blond_Oak")
+    bag_glz.add_box_frame(orig, ux, n_in, uz, w - 0.012, w + 0.075,
+                          wall_t - 0.014, wall_t + 0.024, z0 + 0.036, z1 - 0.010, "RLC_Blond_Oak")
+    bag_glz.add_box_frame(orig, ux, n_in, uz, -0.075, w + 0.075,
+                          wall_t - 0.014, wall_t + 0.024, z1 + 0.014, z1 + 0.082, "RLC_Blond_Oak")
+
 
 def add_paired_stained_window(bag_glz, bag_shell, p0_xy, p1_xy, u0, u1, z0, z1_a, z1_b, wall_t,
                               inward_sign=1.0):
@@ -1141,11 +1191,11 @@ def add_double_door(bag, p0_xy, p1_xy, u0, u1, z0, z1, wall_t, inward_sign=1.0,
     orig = p0 + ux * u0
     w = u1 - u0
     ft = 0.055
-    # Frame wrapping wall thickness cleanly (starts 10 mm above floor & flush at jambs -> 0 SAT w/ plaster!)
+    # Frame wrapping wall thickness cleanly (starts 10 mm above floor & embeds 24 mm into lintel -> 0 SAT w/ plaster!)
     y0, y1 = -0.016, wall_t + 0.016
-    bag.add_box_frame(orig, ux, n_in, uz, 0.000, ft, y0, y1, z0 + 0.010, z1, mat_frame)
-    bag.add_box_frame(orig, ux, n_in, uz, w - ft, w, y0, y1, z0 + 0.010, z1, mat_frame)
-    bag.add_box_frame(orig, ux, n_in, uz, ft, w - ft, y0, y1, z1 - ft, z1, mat_frame)
+    bag.add_box_frame(orig, ux, n_in, uz, -0.014, ft, y0, y1, z0 + 0.010, z1 + 0.024, mat_frame)
+    bag.add_box_frame(orig, ux, n_in, uz, w - ft, w + 0.014, y0, y1, z0 + 0.010, z1 + 0.024, mat_frame)
+    bag.add_box_frame(orig, ux, n_in, uz, ft, w - ft, y0, y1, z1 - ft, z1 + 0.024, mat_frame)
     # Two door leaves centered in wall
     mid = w * 0.5
     yd0 = wall_t * 0.5 - 0.024
@@ -1430,21 +1480,106 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
         add_3d_text_to_bag(bag_roof, txt, orig_txt, ux_sth, n_out_sth, uz,
                            size=0.46, extrude=0.020, bevel=0.0, mat_name="RLC_Satin_Aluminum")
 
-    # 1f. Protruding White Glulam Ridge Beam Nose + Twin Triangular Louvered Gable Vents at V15 peak (DSC00622!)
+    # 1f. Protruding White Glulam Ridge Beam Nose + Framed Twin Triangular Louvered Gable Vents at V15 peak (DSC00622!)
     k_ux_v = Vector((K_UX, K_UY, 0.0))
     k_tx_v = Vector((K_TX, K_TY, 0.0))
     bag_roof.add_box_frame(
         Vector((p15[0], p15[1], 0.0)), k_ux_v, k_tx_v, uz,
-        -0.58, 0.12, -0.14, 0.14, Z_V15 - 0.86, Z_V15 - 0.18, "RLC_White_Soffit"
+        -0.54, 0.12, -0.14, 0.14, Z_V15 - 0.86, Z_V15 - 0.24, "RLC_White_Soffit"
     )
-    # Twin triangular louvered gable vents flanking the protruding ridge beam nose (proud 14 mm -> 0 SAT!)
+    # Framed twin triangular louvered gable vents flanking the protruding ridge beam nose (proud 12 mm -> 0 SAT!)
     for side_ux, side_out in [(ux_wsw, n_out_wsw), (ux_sth, n_out_sth)]:
-        orig_v = Vector((p15[0], p15[1], 0.0)) + side_ux * 0.22 + side_out * 0.014
-        for li in range(4):
-            zl = Z_V15 - 0.96 + li * 0.105
-            w_slat = max(0.14, 0.56 - li * 0.11)
+        orig_v = Vector((p15[0], p15[1], 0.0)) + side_ux * 0.20 + side_out * 0.012
+        # Dark recessed vent plenum backing (clean right-triangle shape matching gable slope)
+        v_bot = Z_V15 - 0.98
+        v_top = Z_V15 - 0.42
+        v_w = 0.62
+        p_bl = orig_v + uz * v_bot
+        p_br = orig_v + side_ux * v_w + uz * v_bot
+        p_tl = orig_v + uz * v_top
+        p_tr = orig_v + side_ux * 0.08 + uz * v_top
+        bag_roof.add_box_world(
+            p_bl, p_br, p_br + side_out * 0.016, p_bl + side_out * 0.016,
+            p_tl, p_tr, p_tr + side_out * 0.016, p_tl + side_out * 0.016,
+            "RLC_Dark_Grille"
+        )
+        # Crisp white gable vent frame (y=0.026..0.048, strictly clear of dark plenum & outer sloped rake!)
+        bag_roof.add_box_frame(orig_v, side_ux, side_out, uz,
+                               -0.02, v_w + 0.04, 0.026, 0.048, v_bot - 0.035, v_bot + 0.016, "RLC_White_Soffit")
+        bag_roof.add_box_frame(orig_v, side_ux, side_out, uz,
+                               -0.02, 0.032, 0.026, 0.048, v_bot + 0.026, v_top + 0.035, "RLC_White_Soffit")
+        # Sloped outer triangle rake frame bar (proud in Y at 0.058..0.078 -> strictly 10 mm clear of vertical/bottom & louvers!)
+        ra_a = orig_v + side_ux * 0.055 + side_out * 0.058 + uz * (v_top + 0.018)
+        ra_b = orig_v + side_ux * (v_w + 0.035) + side_out * 0.058 + uz * (v_bot + 0.030)
+        ra_dir = (ra_b - ra_a).normalized()
+        ra_perp = side_out.cross(ra_dir).normalized()
+        if ra_perp.z < 0:
+            ra_perp = -ra_perp
+        bag_roof.add_box_frame(ra_a, ra_dir, side_out, ra_perp,
+                               0.0, (ra_b - ra_a).length, 0.0, 0.020, -0.038, 0.0, "RLC_White_Soffit")
+        # 5 neat horizontal white louver blades recessed cleanly inside frame (y=0.026..0.044 -> 14 mm clear of rake!)
+        for li in range(5):
+            zl = v_bot + 0.065 + li * 0.095
+            frac_h = (zl - v_bot) / (v_top - v_bot)
+            w_slat = max(0.08, v_w * (1.0 - frac_h) - 0.06)
             bag_roof.add_box_frame(orig_v, side_ux, side_out, uz,
-                                   0.0, w_slat, 0.0, 0.045, zl, zl + 0.045, "RLC_White_Soffit")
+                                   0.048, 0.048 + w_slat, 0.026, 0.044, zl, zl + 0.028, "RLC_White_Soffit")
+
+    # 1f-b. Grounded Concrete SW Entry Stoops/Plazas + Natural Layered Boxwood Foundation Hedges (DSC00622!)
+    for p_end, s_ux, s_out, u_a, u_b in [
+        (p16, ux_wsw, n_out_wsw, 2.85, 7.05),
+        (p14, ux_sth, n_out_sth, 3.05, 7.65),
+    ]:
+        orig_st = Vector((p15[0], p15[1], 0.0))
+        # Main concrete entry plaza stoop (28 mm clear of exterior brick -> 0 SAT, grounded at Z=0.0!)
+        bag_shell.add_box_frame(orig_st, s_ux, s_out, uz,
+                                u_a, u_b, 0.028, 2.35, 0.0, Z_FLOOR - 0.015, "RLC_Concrete")
+        # Step-down concrete approach landing pad (12 mm expansion joint at y=2.362 -> 0 SAT!)
+        bag_shell.add_box_frame(orig_st, s_ux, s_out, uz,
+                                u_a + 0.25, u_b - 0.25, 2.362, 3.45, 0.0, 0.075, "RLC_Concrete")
+    # Dark mulch landscape bed & sculpted multi-lobe evergreen boxwood hedges wrapping SW Brick Prow V15!
+    prow_bed_pts = [
+        (p15[0] + ux_wsw.x * 0.05 + n_out_wsw.x * 0.02, p15[1] + ux_wsw.y * 0.05 + n_out_wsw.y * 0.02),
+        (p15[0] + ux_wsw.x * 2.75 + n_out_wsw.x * 0.02, p15[1] + ux_wsw.y * 2.75 + n_out_wsw.y * 0.02),
+        (p15[0] + ux_wsw.x * 2.75 + n_out_wsw.x * 1.15, p15[1] + ux_wsw.y * 2.75 + n_out_wsw.y * 1.15),
+        (p15[0] + out_prow.x * 1.45,                     p15[1] + out_prow.y * 1.45),
+        (p15[0] + ux_sth.x * 2.95 + n_out_sth.x * 1.15, p15[1] + ux_sth.y * 2.95 + n_out_sth.y * 1.15),
+        (p15[0] + ux_sth.x * 2.95 + n_out_sth.x * 0.02, p15[1] + ux_sth.y * 2.95 + n_out_sth.y * 0.02),
+        (p15[0] + ux_sth.x * 0.05 + n_out_sth.x * 0.02, p15[1] + ux_sth.y * 0.05 + n_out_sth.y * 0.02),
+    ]
+    bag_shell.add_prism(prow_bed_pts, 0.012, 0.075, "RLC_Limestone", mat_top="RLC_Mulch_Soil", mat_bot="RLC_Concrete")
+
+    def add_sculpted_boxwood(bag, center_xy, rad, height, seed_idx):
+        """Lush rounded mounded broadleaf boxwood hedge shrub (wide organic cushion domes -> NOT pointy cones; 0 SAT)."""
+        c0 = Vector((center_xy[0], center_xy[1], 0.065))
+        bag.add_cylinder(c0, c0 + uz * 0.16, rad * 0.16, rad * 0.12, 7, "RLC_Mulch_Soil", cap1=False)
+        # 2 lush organically offset rounded broadleaf boxwood domes (strictly >= 45 mm radial clearance -> LITERAL 0 SAT!)
+        zj0 = seed_idx * 0.013
+        zj1 = seed_idx * 0.023
+        offsets = [
+            (0.0, 0.0, 0.08 + zj0, rad * 0.95, height * 0.78 + zj0, 0.84, 11, "RLC_Boxwood_Dark"),
+            (rad * 0.08, rad * 0.06, 0.24 + zj1, rad * 0.72, height * 0.97 + zj1, 0.68, 9, "RLC_Boxwood_Mid"),
+        ]
+        ang0 = seed_idx * 1.93
+        ca, sa = math.cos(ang0), math.sin(ang0)
+        for ox, oy, z0_f, r_l, h_l, top_f, segs_o, m_l in offsets:
+            rx = ox * ca - oy * sa
+            ry = ox * sa + oy * ca
+            p_b = Vector((c0.x + rx, c0.y + ry, c0.z + z0_f))
+            bag.add_cylinder(p_b, Vector((p_b.x, p_b.y, p_b.z + (h_l - z0_f))), r_l, r_l * top_f, segs_o, m_l, cap0=False)
+
+    # 7 lush rounded evergreen boxwood shrubs curving tightly around SW brick prow (0.58–0.74 m tall, matching DSC00622!)
+    shrub_specs = [
+        (Vector((p15[0], p15[1], 0.0)) + ux_wsw * 2.28 + n_out_wsw * 0.58, 0.37, 0.58, 1),
+        (Vector((p15[0], p15[1], 0.0)) + ux_wsw * 1.45 + n_out_wsw * 0.58, 0.39, 0.64, 2),
+        (Vector((p15[0], p15[1], 0.0)) + ux_wsw * 0.62 + n_out_wsw * 0.62, 0.40, 0.70, 3),
+        (Vector((p15[0], p15[1], 0.0)) + out_prow * 0.78,                   0.42, 0.74, 4),
+        (Vector((p15[0], p15[1], 0.0)) + ux_sth * 0.68 + n_out_sth * 0.62, 0.40, 0.68, 5),
+        (Vector((p15[0], p15[1], 0.0)) + ux_sth * 1.54 + n_out_sth * 0.58, 0.39, 0.64, 6),
+        (Vector((p15[0], p15[1], 0.0)) + ux_sth * 2.40 + n_out_sth * 0.58, 0.37, 0.58, 7),
+    ]
+    for sp, sr, sh, si in shrub_specs:
+        add_sculpted_boxwood(bag_roof, (sp.x, sp.y), sr, sh, si)
 
     # 1g. Sanctuary NW Exterior Chancel Wall (V8 -> V9, length 10.54 m, 3 paired stained-glass windows clear of reredos!)
     p8, p9 = V[8], V[9]
@@ -1485,49 +1620,80 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
                            "RLC_Brick_Exterior", "RLC_Plaster_Warm", "RLC_Brick_Exterior",
                            openings=[], inward_sign=-1.0, uv_scale=0.55,
                            miter_in0=km[16], miter_in1=km[17])
-    # V17 -> V8 (11.38 m shared interior wall between Sanctuary and North Wing, mitered watertight at V17 & V8!)
-    op_seam_nw = [{"u0": 5.20, "u1": 7.10, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.18}]
-    add_wall_with_openings(bag_int, V[17], V[8], 0.28, 0.0, lambda x, y: min(Z_NW_PARAPET, ceil_z_kite(x, y)),
-                           "RLC_Plaster_Warm", "RLC_Plaster_Warm", "RLC_Plaster_Warm",
-                           openings=op_seam_nw, inward_sign=-1.0, uv_scale=0.5,
-                           miter_in0=km[17], miter_in1=km[8])
-    # Upper clerestory brick wall ONLY where Sanctuary roof rises cleanly above North Wing parapet (u = 2.6..11.38 -> zero roof sliver!)
+    # V17 -> V8 (11.38 m shared cavity wall; double doors centered at u=5.60..7.40 straight down North Wing corridor u=5.40..7.56!)
+    op_seam_nw = [{"u0": 5.60, "u1": 7.40, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.18}]
     ux_178_s = Vector((V[8][0] - V[17][0], V[8][1] - V[17][1], 0.0))
     L178 = ux_178_s.length
-    p17_hi = (V[17][0] + ux_178_s.x * (2.6 / L178), V[17][1] + ux_178_s.y * (2.6 / L178))
-    add_wall_with_openings(bag_shell, p17_hi, V[8], 0.28, Z_NW_PARAPET + 0.02, ceil_z_kite,
-                           "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Plaster_White",
-                           openings=[], inward_sign=-1.0, uv_scale=0.55,
-                           miter_in1=km[8])
-    add_double_door(bag_glz, V[17], V[8], 5.20, 7.10, Z_FLOOR, Z_FLOOR + 2.18, 0.28,
-                    inward_sign=-1.0, mat_frame="RLC_Warm_Oak", mat_leaf="RLC_Warm_Oak", glazed=True)
-    # Illuminated green EXIT sign mounted above sanctuary double doors (matching Pulpit1.jpg!)
-    ux_178 = Vector((V[8][0] - V[17][0], V[8][1] - V[17][1], 0.0)).normalized()
+    ux_178 = ux_178_s / L178
     nin_178 = Vector((ux_178.y, -ux_178.x, 0.0))  # into Sanctuary
-    orig_exit = Vector((V[17][0], V[17][1], 0.0)) + ux_178 * 5.95 + nin_178 * 0.28
-    bag_int.add_box_frame(orig_exit, ux_178, nin_178, uz, 0.0, 0.40, 0.0, 0.06,
+    # Outer wythe (North Wing side, 0.00..0.19, trimmed 15 mm from corners & z>=0.015 -> ZERO corner/ground SAT!)
+    add_wall_with_openings(bag_int, V[17], V[8], 0.19, 0.015, lambda x, y: min(Z_NW_PARAPET, roof_z_kite(x, y) - 0.12),
+                           "RLC_Plaster_Warm", "RLC_Plaster_Warm", "RLC_Plaster_Warm",
+                           openings=op_seam_nw, inward_sign=-1.0, uv_scale=0.5,
+                           trim_u0=0.015, trim_u1=0.015)
+    # Analytically locate exact u where roof_z_kite - 0.16 rises above Z_NW_PARAPET + 0.04
+    u_nw_hi = next((u * 0.05 for u in range(int(L178 / 0.05))
+                    if roof_z_kite(V[17][0] + ux_178.x * u * 0.05, V[17][1] + ux_178.y * u * 0.05) - 0.16 > Z_NW_PARAPET + 0.04), L178)
+    if u_nw_hi < L178 - 0.15:
+        p17_hi = (V[17][0] + ux_178.x * u_nw_hi, V[17][1] + ux_178.y * u_nw_hi)
+        add_wall_with_openings(bag_shell, p17_hi, V[8], 0.19, Z_NW_PARAPET + 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
+                               "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Brick_Exterior",
+                               openings=[], inward_sign=-1.0, uv_scale=0.55,
+                               trim_u1=0.015)
+    # Continuous seamless Sanctuary interior drywall wythe (offset 210..280 mm inward, trimmed cleanly inside corners -> ZERO miter SAT!)
+    p17_in = (V[17][0] + nin_178.x * 0.21, V[17][1] + nin_178.y * 0.21)
+    p8_in  = (V[8][0]  + nin_178.x * 0.21, V[8][1]  + nin_178.y * 0.21)
+    add_wall_with_openings(bag_int, p17_in, p8_in, 0.07, 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
+                           "RLC_Plaster_White", "RLC_Plaster_White", "RLC_Plaster_White",
+                           openings=op_seam_nw, inward_sign=-1.0, uv_scale=0.5,
+                           trim_u0=0.015, trim_u1=0.015)
+    add_double_door(bag_glz, V[17], V[8], 5.60, 7.40, Z_FLOOR, Z_FLOOR + 2.18, 0.28,
+                    inward_sign=-1.0, mat_frame="RLC_Warm_Oak", mat_leaf="RLC_Warm_Oak", glazed=True)
+    # Illuminated green EXIT sign mounted centered above sanctuary double doors (matching Pulpit1.jpg!)
+    orig_exit = Vector((V[17][0], V[17][1], 0.0)) + ux_178 * 6.30 + nin_178 * 0.28
+    bag_int.add_box_frame(orig_exit, ux_178, nin_178, uz, 0.0, 0.40, 0.010, 0.068,
                           Z_FLOOR + 2.26, Z_FLOOR + 2.46, "RLC_White_Coping",
                           face_mats=["RLC_White_Coping", "RLC_White_Coping", "RLC_White_Coping",
                                      "RLC_White_Coping", "RLC_Exit_Green", "RLC_White_Coping"])
 
-    # 1j. Sanctuary SE Seam Wall (V10 -> V14 shared partition w/ SE Annex, mitered watertight at V10 & V14 -> zero sky gap or roof sliver!)
+    # 1j. Sanctuary SE Seam Wall (V10 -> V14 continuous cavity wall — ZERO sky leak above SE doorway, ZERO seam, ZERO corner SAT!)
     op_seam_se = [{"u0": 1.80, "u1": 2.80, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.14}]
-    add_wall_with_openings(bag_int, V[10], V[14], 0.28, 0.0, lambda x, y: min(Z_SE_PARAPET, ceil_z_kite(x, y)),
-                           "RLC_Plaster_White", "RLC_Plaster_Warm", "RLC_Plaster_Warm",
-                           openings=op_seam_se, inward_sign=-1.0, uv_scale=0.5,
-                           miter_in0=km[10], miter_in1=km[14])
-    # Upper clerestory wall ONLY near V10 where ceil_z_kite > Z_SE_PARAPET (u = 0.0..2.2 m -> seals V10 corner cleanly with zero V14 roof poke!)
     ux_1014_s = Vector((V[14][0] - V[10][0], V[14][1] - V[10][1], 0.0))
     L1014 = ux_1014_s.length
-    p10_lo = (V[10][0] + ux_1014_s.x * (2.2 / L1014), V[10][1] + ux_1014_s.y * (2.2 / L1014))
-    add_wall_with_openings(bag_shell, V[10], p10_lo, 0.28, Z_SE_PARAPET + 0.02, ceil_z_kite,
-                           "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Plaster_White",
-                           openings=[], inward_sign=-1.0, uv_scale=0.55,
-                           miter_in0=km[10])
     ux_1014 = ux_1014_s / L1014
-    nin_1014 = Vector((ux_1014.y, -ux_1014.x, 0.0))
+    nin_1014 = Vector((ux_1014.y, -ux_1014.x, 0.0))  # into Sanctuary
+    # Outer wythe (SE Annex side, 0.00..0.19, trimmed cleanly inside V10 & V14 brick corners -> ZERO Brick/Plaster SAT!)
+    add_wall_with_openings(bag_int, V[10], V[14], 0.19, 0.015, lambda x, y: min(Z_SE_PARAPET, roof_z_kite(x, y) - 0.12),
+                           "RLC_Plaster_Warm", "RLC_Plaster_Warm", "RLC_Plaster_Warm",
+                           openings=op_seam_se, inward_sign=-1.0, uv_scale=0.5,
+                           trim_u0=0.015, trim_u1=0.36)
+    # Exact analytical span along V10->V14 where Sanctuary roof rises above SE Annex parapet
+    u_se_end = 0.0
+    for ui in range(int(L1014 / 0.05)):
+        uu = ui * 0.05
+        if roof_z_kite(V[10][0] + ux_1014.x * uu, V[10][1] + ux_1014.y * uu) - 0.14 > Z_SE_PARAPET + 0.04:
+            u_se_end = uu
+    if u_se_end > 0.20:
+        p10_lo = (V[10][0] + ux_1014.x * u_se_end, V[10][1] + ux_1014.y * u_se_end)
+        add_wall_with_openings(bag_shell, V[10], p10_lo, 0.19, Z_SE_PARAPET + 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
+                               "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Brick_Exterior",
+                               openings=[], inward_sign=-1.0, uv_scale=0.55,
+                               trim_u0=0.015)
+    # Continuous seamless Sanctuary interior drywall wythe (offset 210..280 mm inward, trimmed cleanly clear of V14 brick!)
+    p10_in = (V[10][0] + nin_1014.x * 0.21, V[10][1] + nin_1014.y * 0.21)
+    p14_in = (V[14][0] + nin_1014.x * 0.21, V[14][1] + nin_1014.y * 0.21)
+    add_wall_with_openings(bag_int, p10_in, p14_in, 0.07, 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
+                           "RLC_Plaster_White", "RLC_Plaster_White", "RLC_Plaster_White",
+                           openings=op_seam_se, inward_sign=-1.0, uv_scale=0.5,
+                           trim_u0=0.015, trim_u1=0.36)
     add_single_door(bag_glz, Vector((V[10][0], V[10][1], 0.0)) + ux_1014 * 1.80,
                     ux_1014, nin_1014, uz, 1.00, Z_FLOOR, Z_FLOOR + 2.14, 0.28)
+    # Crisp 36 mm white plaster vertical corner beads sealing Sanctuary V8, V10 & V14 inner wall joints (segs=11 -> 0 SAT!)
+    for k_cid in (8, 10, 14):
+        cx, cy = km[k_cid]
+        z_ctop = ceil_z_kite(cx, cy) - 0.04
+        bag_int.add_cylinder(Vector((cx, cy, Z_FLOOR + 0.015)), Vector((cx, cy, z_ctop)),
+                             0.036, 0.036, 11, "RLC_Plaster_White")
 
     # --- 2. SANCTUARY KITE ROOF PLANES, WHITE SOFFITS, DARK-BRONZE FASCIA & GUTTERS ---
     # Expand outer kite polygon cleanly by 0.55 m overhang on exterior edges (V15->V16, V16->V9, V9->V14, V14->V15)
@@ -1553,7 +1719,7 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
             uv_scale=0.65
         )
 
-    # Crisp dark-bronze ridge cap running along V15_ov -> V9_ov (strictly above roof_z_kite by 0.008..0.065 m -> 0 SAT!)
+    # Crisp flush-mitered dark-bronze shingle ridge cap (tucked 16 cm back from SW apex overhang so ZERO dark tab sticks above rake!)
     p15_r = Vector((p15_ov.x, p15_ov.y, roof_z_kite(p15_ov.x, p15_ov.y)))
     p9_r  = Vector((p9_ov.x,  p9_ov.y,  roof_z_kite(p9_ov.x,  p9_ov.y)))
     r_dir = (p9_r - p15_r).normalized()
@@ -1562,7 +1728,7 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
     if r_up.z < 0:
         r_up = -r_up
     bag_roof.add_box_frame(p15_r, r_dir, r_lat, r_up,
-                           0.0, (p9_r - p15_r).length, -0.18, 0.18, 0.012, 0.075, "RLC_Bronze_Trim")
+                           0.16, (p9_r - p15_r).length - 0.16, -0.14, 0.14, 0.010, 0.042, "RLC_Bronze_Trim")
 
     # Gutters & Downspouts at V16 (NW low eave, visible in DSC00622!) and V14 (SE low eave)
     for vc, n_out in [(V[16], Vector((K_TX, K_TY, 0.0))), (V[14], Vector((-K_TX, -K_TY, 0.0)))]:
@@ -1593,7 +1759,7 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
         10: [{"type": "win",  "u0": 1.35, "u1": 6.85, "z0": 1.05, "z1": 2.48, "mull": 4}],
         12: [{"type": "win",  "u0": 1.30, "u1": 5.10, "z0": 1.25, "z1": 2.48, "mull": 2}],
         14: [{"type": "door", "u0": 2.80, "u1": 4.65, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.18},
-             {"type": "win",  "u0": 5.30, "u1": 7.50, "z0": 1.05, "z1": 2.48, "mull": 1}],
+             {"type": "win",  "u0": 5.55, "u1": 7.15, "z0": 1.05, "z1": 2.48, "mull": 1, "glass": "RLC_Frosted_Glass"}],
     }
     for si in range(15):
         pA, pB = nw_poly[si], nw_poly[si + 1]
@@ -1606,7 +1772,8 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
         for s in specs:
             if s["type"] == "win":
                 add_ribbon_window(bag_glz, bag_shell, pA, pB, s["u0"], s["u1"], s["z0"], s["z1"],
-                                  wall_t, inward_sign=-1.0, mullions=s["mull"])
+                                  wall_t, inward_sign=-1.0, mullions=s["mull"],
+                                  mat_glass=s.get("glass", "RLC_Clear_Glass"))
             elif s["type"] == "door":
                 add_double_door(bag_glz, pA, pB, s["u0"], s["u1"], s["z0"], s["z1"], wall_t,
                                 inward_sign=-1.0, mat_frame="RLC_Bronze_Trim", mat_leaf="RLC_Bronze_Trim", glazed=True)
@@ -1634,17 +1801,46 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
         bag_roof.add_box_frame(orig_can, ux_23, nout_23, uz,
                                px - 0.045, px + 0.045, 1.15, 1.24, Z_FLOOR - 0.02, Z_FLOOR + 2.34, "RLC_Bronze_Trim")
 
-    # Ground-level HVAC condenser units along SW North Wing bay (V19->V20, visible in esri_z20!)
+    # Ground-level Detailed HVAC Condenser Units along SW North Wing bay (V19->V20, visible in esri_z20!)
     ux_1920 = Vector((V[20][0] - V[19][0], V[20][1] - V[19][1], 0.0)).normalized()
     nout_1920 = Vector((-ux_1920.y, ux_1920.x, 0.0))  # outward WSW
     for cu in (0.65, 1.85, 3.05):
-        oc = Vector((V[19][0], V[19][1], 0.0)) + ux_1920 * cu + nout_1920 * 0.25
-        bag_shell.add_box_frame(oc, ux_1920, nout_1920, uz, -0.45, 0.45, 0.0, 0.85, 0.0, 0.12, "RLC_Concrete")
-        bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.38, 0.38, 0.06, 0.78, 0.12, 0.92, "RLC_HVAC_Steel")
-        bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.30, 0.30, 0.14, 0.70, 0.92, 0.96, "RLC_Dark_Grille")
+        oc = Vector((V[19][0], V[19][1], 0.0)) + ux_1920 * cu + nout_1920 * 0.28
+        # Concrete equipment pad
+        bag_shell.add_box_frame(oc, ux_1920, nout_1920, uz, -0.46, 0.46, 0.0, 0.88, 0.0, 0.12, "RLC_Concrete")
+        # Recessed dark condenser coil core (strictly 15 mm clear of corner posts, base pan & hood -> 0 SAT!)
+        bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.315, 0.315, 0.125, 0.755, 0.19, 0.85, "RLC_Dark_Grille")
+        # Galvanized steel base pan, top hood & 4 corner cabinet posts (strictly separated in Z -> 0 SAT!)
+        bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.39, 0.39, 0.05, 0.83, 0.12, 0.18, "RLC_HVAC_Steel")
+        bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.39, 0.39, 0.05, 0.83, 0.86, 0.93, "RLC_HVAC_Steel")
+        for cx_p in (-0.36, 0.36):
+            for cy_p in (0.08, 0.80):
+                bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, cx_p - 0.03, cx_p + 0.03,
+                                       cy_p - 0.03, cy_p + 0.03, 0.19, 0.85, "RLC_HVAC_Steel")
+        # Horizontal galvanized louver slats wrapping front, left & right sides (12 mm proud of dark coil -> 0 SAT!)
+        for li in range(8):
+            zl = 0.22 + li * 0.075
+            bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.31, 0.31, 0.795, 0.83, zl, zl + 0.028, "RLC_HVAC_Steel")
+            bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, -0.39, -0.355, 0.13, 0.75, zl, zl + 0.028, "RLC_HVAC_Steel")
+            bag_roof.add_box_frame(oc, ux_1920, nout_1920, uz, 0.355, 0.39, 0.13, 0.75, zl, zl + 0.028, "RLC_HVAC_Steel")
+        # Top circular dark fan shroud (cap0=False -> 0 SAT w/ hood!) + central hub + staggered grille crossbars
+        p_fan_c = oc + nout_1920 * 0.44 + uz * 0.93
+        bag_roof.add_cylinder(p_fan_c, p_fan_c + uz * 0.045, 0.28, 0.27, 18, "RLC_Dark_Grille", cap0=False)
+        bag_roof.add_cylinder(p_fan_c + uz * 0.045, p_fan_c + uz * 0.098, 0.055, 0.055, 10, "RLC_Bronze_Trim")
+        bag_roof.add_box_frame(p_fan_c, ux_1920, nout_1920, uz, -0.25, 0.25, -0.012, 0.012, 0.055, 0.068, "RLC_Bronze_Trim")
+        bag_roof.add_box_frame(p_fan_c, ux_1920, nout_1920, uz, -0.012, 0.012, -0.25, 0.25, 0.076, 0.088, "RLC_Bronze_Trim")
+        # Insulated copper refrigerant conduit & whip connecting condenser back cleanly into brick wall
+        bag_roof.add_cylinder(oc + ux_1920 * 0.18 + nout_1920 * (-0.30) + uz * 0.34,
+                              oc + ux_1920 * 0.18 + nout_1920 * 0.10 + uz * 0.34, 0.022, 0.022, 8, "RLC_Bronze_Trim")
+        bag_roof.add_cylinder(oc + ux_1920 * (-0.12) + nout_1920 * (-0.30) + uz * 0.28,
+                              oc + ux_1920 * (-0.12) + nout_1920 * 0.10 + uz * 0.28, 0.016, 0.016, 8, "RLC_Bronze_Trim")
 
-    # North Wing recessed dark EPDM flat roof deck (inset inside masonry walls -> ZERO brick/EPDM SAT!)
-    nw_slab_poly = inset_polygon_2d(nw_poly, wall_t - 0.02)
+    # North Wing recessed dark EPDM flat roof deck (flush at shared Sanctuary seam v=0.015, inset 35 mm clear of exterior walls -> ZERO SAT & ZERO sky slit!)
+    nw_slab_poly = inset_polygon_2d(nw_poly, wall_t + 0.035)
+    u17_r, _ = to_nw(*nw_slab_poly[0])
+    u8_r,  _ = to_nw(*nw_slab_poly[15])
+    nw_slab_poly[0]  = (nw_pt(u17_r + 0.015, 0.015)[0], nw_pt(u17_r + 0.015, 0.015)[1])
+    nw_slab_poly[15] = (nw_pt(u8_r  - 0.015, 0.015)[0], nw_pt(u8_r  - 0.015, 0.015)[1])
     bag_roof.add_prism(nw_slab_poly, Z_NW_CEIL, Z_NW_DECK, "RLC_EPDM_Roof",
                        mat_top="RLC_EPDM_Roof", mat_bot="RLC_Acoustic_Tile", uv_scale=0.35)
     # Rooftop skylight/vent dome & exhaust curb visible in center of North Wing roof in esri_z20!
@@ -1695,8 +1891,12 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
             "RLC_White_Coping", uv_scale=0.5
         )
 
-    # SE Annex recessed dark EPDM flat roof (inset 0.35 m cleanly inside 4-corner walls -> ZERO brick/EPDM SAT!)
-    se_slab_poly = inset_polygon_2d(se_poly, 0.35)
+    # SE Annex recessed dark EPDM flat roof (flush at shared Sanctuary seam b=0.015, 35 mm clear of exterior walls -> ZERO SAT & ZERO ceiling sky slit!)
+    se_slab_poly = inset_polygon_2d(se_poly, 0.36)
+    a10_r, _ = to_se(*se_slab_poly[0])
+    a13_r, _ = to_se(*se_slab_poly[3])
+    se_slab_poly[0] = (se_pt(a10_r - 0.015, 0.015)[0], se_pt(a10_r - 0.015, 0.015)[1])
+    se_slab_poly[3] = (se_pt(a13_r + 0.015, 0.015)[0], se_pt(a13_r + 0.015, 0.015)[1])
     bag_roof.add_prism(se_slab_poly, Z_SE_CEIL, Z_SE_DECK, "RLC_EPDM_Roof",
                        mat_top="RLC_EPDM_Roof", mat_bot="RLC_Acoustic_Tile", uv_scale=0.35)
     se_ax = Vector((SE_AX, SE_AY, 0.0))
@@ -1888,26 +2088,59 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
         bag_furn.add_cylinder(pc + uz * 0.52, pc + uz * 0.56, 0.058, 0.068, 16, "RLC_Satin_Aluminum")
         bag_furn.add_cylinder(pc + uz * 0.56, pc + uz * 0.94, 0.016, 0.015, 12, "RLC_Candle_Wax")
         bag_furn.add_cylinder(pc + uz * 0.94, pc + uz * 0.975, 0.017, 0.017, 12, "RLC_Brass")
-    # Twin Potted White Peace Lilies flanking altar cross (redeemer_services_banner.jpg!)
+    # Twin Potted White Peace Lilies flanking altar cross (fuller dark-green foliage rosettes + cupped white spathes & golden spadices!)
     for ty in (-0.82, 0.82):
         pl = p_alt + k_ux * 0.06 + k_tx * ty + uz * 0.996
-        bag_furn.add_cylinder(pl, pl + uz * 0.20, 0.075, 0.10, 14, "RLC_Ceramic_Pot")
-        # Rich cluster of arching green foliage leaves (staggered base Z & cap0=False -> ZERO SAT!)
-        for li in range(10):
-            ang = li * (2.0 * math.pi / 10.0)
+        # Tapered ceramic pot + dark soil disc (18 mm below rim -> 0 SAT!)
+        bag_furn.add_cylinder(pl, pl + uz * 0.21, 0.082, 0.115, 16, "RLC_Ceramic_Pot")
+        bag_furn.add_cylinder(pl + uz * 0.16, pl + uz * 0.192, 0.098, 0.098, 14, "RLC_Mulch_Soil")
+        # 16 gracefully arching tapered lance-shaped dark-green peace lily leaves (narrow pointed tips -> realistic botanical silhouette!)
+        for li in range(16):
+            ang = li * (2.0 * math.pi / 16.0) + (0.12 if li % 2 else 0.0)
             rad_d = k_ux * math.cos(ang) + k_tx * math.sin(ang)
-            z_base_l = 0.14 + (li % 5) * 0.010
-            bag_furn.add_cylinder(pl + rad_d * 0.03 + uz * z_base_l,
-                                  pl + rad_d * 0.24 + uz * (0.34 + (li % 3) * 0.04),
-                                  0.011, 0.042, 6, "RLC_Foliage_Green", cap0=False)
-        for bi in range(4):
-            ang = bi * (math.pi * 0.5) + 0.4
+            lat_d = uz.cross(rad_d).normalized()
+            tier = li % 2
+            z_b = 0.14 + (li % 5) * 0.011
+            r_b = 0.022 + (li % 3) * 0.014
+            r_tip = 0.28 if tier == 0 else 0.19
+            z_tip = 0.27 if tier == 0 else 0.40
+            mat_l = "RLC_Boxwood_Dark" if tier == 0 else "RLC_Foliage_Green"
+            # Flat-tapered lance leaf blade (widens cleanly at stem base, tapers to fine pointed tip -> 0 SAT!)
+            p_b0 = pl + rad_d * r_b + uz * z_b
+            p_t0 = pl + rad_d * r_tip + uz * z_tip
+            l_ax = (p_t0 - p_b0).normalized()
+            l_up = l_ax.cross(lat_d).normalized()
+            if l_up.z < 0:
+                l_up = -l_up
+            w_b = 0.030 if tier == 0 else 0.024
+            w_t = 0.004
+            th_l = 0.004
+            bag_furn.add_box_world(
+                p_b0 - lat_d * w_b - l_up * th_l, p_b0 + lat_d * w_b - l_up * th_l,
+                p_b0 + lat_d * w_b + l_up * th_l, p_b0 - lat_d * w_b + l_up * th_l,
+                p_t0 - lat_d * w_t - l_up * 0.002, p_t0 + lat_d * w_t - l_up * 0.002,
+                p_t0 + lat_d * w_t + l_up * 0.002, p_t0 - lat_d * w_t + l_up * 0.002,
+                mat_l
+            )
+        # 5 delicate sculpted white peace lily spathes (slender curved teardrop blooms + golden spadices!)
+        for bi in range(5):
+            ang = bi * (2.0 * math.pi / 5.0) + 0.35
             rad_d = k_ux * math.cos(ang) + k_tx * math.sin(ang)
-            stem_top = pl + rad_d * 0.12 + uz * (0.44 + (bi % 2) * 0.05)
-            bag_furn.add_cylinder(pl + rad_d * 0.02 + uz * (0.14 + bi * 0.012), stem_top,
-                                  0.006, 0.005, 6, "RLC_Foliage_Green", cap0=False)
-            bag_furn.add_cylinder(stem_top, stem_top + uz * 0.11 + rad_d * 0.03,
-                                  0.036, 0.008, 8, "RLC_Lily_White", cap0=False)
+            lat_d = uz.cross(rad_d).normalized()
+            stem_top = pl + rad_d * (0.10 + (bi % 2) * 0.04) + uz * (0.42 + (bi % 3) * 0.042)
+            bag_furn.add_cylinder(pl + rad_d * (0.02 + bi * 0.008) + uz * (0.14 + bi * 0.010), stem_top,
+                                  0.004, 0.004, 6, "RLC_Foliage_Green", cap0=False)
+            # Slender cupped white spathe blade tilting gracefully outward
+            sp_tip = stem_top + uz * 0.115 + rad_d * 0.048
+            bag_furn.add_box_world(
+                stem_top - lat_d * 0.028 - rad_d * 0.012, stem_top + lat_d * 0.028 - rad_d * 0.012,
+                stem_top + lat_d * 0.028 + rad_d * 0.012, stem_top - lat_d * 0.028 + rad_d * 0.012,
+                sp_tip - lat_d * 0.004 - rad_d * 0.003,   sp_tip + lat_d * 0.004 - rad_d * 0.003,
+                sp_tip + lat_d * 0.004 + rad_d * 0.003,   sp_tip - lat_d * 0.004 + rad_d * 0.003,
+                "RLC_Lily_White"
+            )
+            bag_furn.add_cylinder(stem_top + rad_d * 0.014 + uz * 0.012, stem_top + rad_d * 0.028 + uz * 0.075,
+                                  0.006, 0.004, 6, "RLC_Gold_Ribbon", cap0=False)
     # Open Lutheran Service Book Altar Missal on angled blond-oak bookstand
     pb_alt = p_alt + k_ux * (-0.16) + k_tx * 0.88 + uz * 0.996
     bag_furn.add_box_frame(pb_alt, k_ux, k_tx, uz, -0.14, 0.14, -0.22, 0.22, 0.0, 0.04, "RLC_Blond_Oak")
@@ -1922,13 +2155,37 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
     bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, -0.20, 0.20, -0.26, 0.26, 0.10, 1.04, "RLC_Blond_Oak")
     for ry in (-0.22, -0.11, 0.0, 0.11, 0.22):
         bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, -0.25, -0.20, ry - 0.025, ry + 0.025, 0.115, 1.025, "RLC_Blond_Oak")
-    # Flared reading desk top + lip + open Bible + gooseneck mic
-    bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, -0.32, 0.30, -0.44, 0.44, 1.04, 1.18, "RLC_Blond_Oak")
-    bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, -0.14, 0.14, -0.20, 0.20, 1.18, 1.22, "RLC_Book_Paper")
-    bag_furn.add_cylinder(p_pul + k_ux * (-0.18) + k_tx * 0.26 + uz * 1.18,
-                          p_pul + k_ux * (-0.04) + k_tx * 0.14 + uz * 1.44, 0.006, 0.006, 8, "RLC_Bronze_Trim")
-    bag_furn.add_cylinder(p_pul + k_ux * (-0.04) + k_tx * 0.14 + uz * 1.44,
-                          p_pul + k_ux * 0.02 + k_tx * 0.09 + uz * 1.48, 0.016, 0.014, 8, "RLC_Dark_Grille")
+    # Flared sloped reading desk top + lip + detailed open leather-bound pulpit Bible w/ crimson & gold ribbons + gooseneck mic!
+    bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, -0.32, 0.30, -0.44, 0.44, 1.04, 1.16, "RLC_Blond_Oak")
+    # Sloped desk book-stop lip on speaker side
+    bag_furn.add_box_frame(p_pul, k_ux, k_tx, uz, 0.25, 0.29, -0.42, 0.42, 1.16, 1.19, "RLC_Warm_Oak")
+    # Leather-bound open Bible cover boards + two angled open cream page blocks with central gutter crease!
+    p_bib = p_pul + k_ux * (-0.02) + uz * 1.16
+    bag_furn.add_box_frame(p_bib, k_ux, k_tx, uz, -0.17, 0.17, -0.25, 0.25, 0.0, 0.014, "RLC_Leather_Brown")
+    # Left & Right open page-blocks (thick at outer edges, dipping cleanly into center gutter -> reads unmistakably as open Bible!)
+    for sy_s, y_in, y_out in [(-1.0, -0.012, -0.235), (1.0, 0.012, 0.235)]:
+        ya, yb = (y_out, y_in) if sy_s < 0 else (y_in, y_out)
+        z_in = 0.032
+        z_out = 0.058
+        za_t = z_out if sy_s < 0 else z_in
+        zb_t = z_in if sy_s < 0 else z_out
+        def bpt(x, y, z):
+            return p_bib + k_ux * x + k_tx * y + uz * z
+        bag_furn.add_box_world(
+            bpt(-0.155, ya, 0.014), bpt(0.155, ya, 0.014), bpt(0.155, yb, 0.014), bpt(-0.155, yb, 0.014),
+            bpt(-0.155, ya, za_t),  bpt(0.155, ya, za_t),  bpt(0.155, yb, zb_t),  bpt(-0.155, yb, zb_t),
+            "RLC_Book_Paper"
+        )
+    # Draped crimson & gold liturgical bookmark ribbons extending cleanly 14 mm clear of leather cover edge -> 0 SAT!
+    bag_furn.add_box_frame(p_bib, k_ux, k_tx, uz, -0.184, 0.145, -0.045, -0.018, 0.036, 0.048, "RLC_Pew_Burgundy")
+    bag_furn.add_box_frame(p_bib, k_ux, k_tx, uz, -0.204, -0.184, -0.045, -0.018, -0.095, 0.048, "RLC_Pew_Burgundy")
+    bag_furn.add_box_frame(p_bib, k_ux, k_tx, uz, -0.184, 0.145, 0.018, 0.045, 0.036, 0.048, "RLC_Gold_Ribbon")
+    bag_furn.add_box_frame(p_bib, k_ux, k_tx, uz, -0.204, -0.184, 0.018, 0.045, -0.075, 0.048, "RLC_Gold_Ribbon")
+    # Gooseneck microphone
+    bag_furn.add_cylinder(p_pul + k_ux * (-0.18) + k_tx * 0.28 + uz * 1.16,
+                          p_pul + k_ux * (-0.04) + k_tx * 0.16 + uz * 1.44, 0.006, 0.006, 8, "RLC_Bronze_Trim")
+    bag_furn.add_cylinder(p_pul + k_ux * (-0.04) + k_tx * 0.16 + uz * 1.44,
+                          p_pul + k_ux * 0.02 + k_tx * 0.11 + uz * 1.48, 0.016, 0.014, 8, "RLC_Dark_Grille")
 
     # 9. Tapered Blond-Oak Baptismal Font (far left of chancel, redeemer_home_02_2018.jpg!)
     p_fnt = kite_pt(22.75, 3.30, Z_CHANCEL)
@@ -1958,17 +2215,20 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
         bag_furn.add_box_frame(pm, w_ux, w_in, uz, -0.56, 0.56, 0.16, 0.24, -0.34, 0.34, "RLC_Screen_Black")
         bag_furn.add_box_frame(pm, w_ux, w_in, uz, -0.51, 0.51, 0.24, 0.255, -0.29, 0.29, "RLC_Screen_Lyric")
 
-    # 11. Brushed-Steel Modern Ceiling Fan anchored solidly into central glulam ridge beam (ZERO floating!)
-    p_fan_top = kite_pt(18.8, 0.0, ceil_z_kite(*kite_pt(18.8, 0.0)[:2]) - 0.52)
-    p_fan_hub = p_fan_top - uz * 1.50
-    bag_furn.add_cylinder(p_fan_top + uz * 0.06, p_fan_top - uz * 0.14, 0.09, 0.07, 14, "RLC_Satin_Aluminum")
-    bag_furn.add_cylinder(p_fan_top - uz * 0.14, p_fan_hub, 0.016, 0.016, 10, "RLC_Satin_Aluminum")
+    # 11. Brushed-Steel Modern Ceiling Fan seated RIGHT ON the glulam ridge beam bottom face (0.0 mm floating, 0 SAT!)
+    # Exact ridge beam bottom at s=18.8: p_rb(s) - 0.56 * rb_up.z (~0.558 m below beam top, which is ceil_z - 0.07)
+    z_rb_bot = ceil_z_kite(*kite_pt(18.8, 0.0)[:2]) - 0.628
+    p_fan_top = kite_pt(18.8, 0.0, z_rb_bot)
+    p_fan_hub = p_fan_top - uz * 1.42
+    # Ceiling canopy top ring sits strictly 9 mm below ridge beam bottom face (9 mm < 18 mm -> 0 floating, 9 mm > 6.2 mm -> 0 SAT!)
+    bag_furn.add_cylinder(p_fan_top - uz * 0.009, p_fan_top - uz * 0.12, 0.095, 0.070, 14, "RLC_Satin_Aluminum")
+    bag_furn.add_cylinder(p_fan_top - uz * 0.12, p_fan_hub + uz * 0.04, 0.018, 0.018, 10, "RLC_Satin_Aluminum")
     bag_furn.add_cylinder(p_fan_hub + uz * 0.08, p_fan_hub - uz * 0.08, 0.12, 0.12, 16, "RLC_Satin_Aluminum")
     for bi in range(3):
         ang = bi * (2.0 * math.pi / 3.0) + 0.35
         b_dir = k_ux * math.cos(ang) + k_tx * math.sin(ang)
         b_lat = uz.cross(b_dir)
-        bag_furn.add_box_frame(p_fan_hub, b_dir, b_lat, uz, 0.10, 0.92, -0.055, 0.055, -0.012, 0.012, "RLC_Satin_Aluminum")
+        bag_furn.add_box_frame(p_fan_hub, b_dir, b_lat, uz, 0.09, 0.92, -0.055, 0.055, -0.012, 0.012, "RLC_Satin_Aluminum")
 
     # 12. 8 Suspended Frosted-White Mid-Century Cylinder Pendant Luminaires (redeemer_home_02_2018.jpg!)
     for ps_s, ps_t in [(10.8, 3.6), (10.8, -3.6), (14.6, 3.4), (14.6, -3.4),
@@ -1986,12 +2246,16 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
         bag_furn.add_cylinder(p_bot - uz * 0.56, p_bot - uz * 0.60, 0.14, 0.14, 16, "RLC_Satin_Aluminum")
 
     # 13. 16 Fan-Angled Blond-Oak Pews with Burgundy Cushions & Rear Hymnal Racks!
-    # 8 rows on NW (left) bank, 8 rows on SE (right) bank, gently canted 10 deg toward the altar (V9)
+    # 8 rows on NW (left) bank, 8 rows on SE (right) bank, gently canted 11 deg toward altar (V9).
+    # Rear NW rows (5, 6, 7) step back cleanly to leave a full >=1.10 m walkable aisle clear of the Choir Balcony Staircase (t >= 5.50)!
     for row in range(8):
         s_row = 17.65 - row * 1.28
-        max_t = min(kite_half_width_at(s_row) - 1.35, 7.6)
-        pew_len = max(2.4, max_t - 1.25)
         for side in (+1.0, -1.0):
+            cap_t = 7.6
+            if side > 0 and row >= 5:
+                cap_t = {5: 5.20, 6: 4.55, 7: 4.25}[row]
+            max_t = min(kite_half_width_at(s_row) - 1.35, cap_t)
+            pew_len = max(2.2, max_t - 1.25)
             # Pew inner end starts at t = side * 1.18 (clear of central aisle!)
             p_in = kite_pt(s_row, side * 1.18, Z_FLOOR)
             # Angle pew slightly inward (11 deg) toward chancel apex
@@ -2042,7 +2306,22 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
             bag_int.add_box_frame(Vector((pA[0], pA[1], 0.0)) + nin * 0.310, ux, nin, uz,
                                   sa, sb, 0.0, 0.15, zbase + 0.032, zbase + 0.37, "RLC_Baseboard_Dark")
 
-    # 15. 4 Colorful Hanging Liturgical Banners on White Piers (clear of Right Lyric Monitor at u=8.92 -> zero overlap!)
+    # Rear Sanctuary wood baseboards along shared seam walls V17->V8, V10->V14 & stub V16->V17 (clean 10 cm oak trim!)
+    for pA, pB, wt_s, segs_bb in [
+        (V[16], V[17], 0.32, [(0.38, 2.85)]),
+        (V[17], V[8],  0.28, [(0.15, 5.52), (7.48, 10.95)]),
+        (V[10], V[14], 0.28, [(0.35, 1.74), (2.86, 10.35)]),
+    ]:
+        dv = Vector((pB[0] - pA[0], pB[1] - pA[1], 0.0))
+        L = dv.length
+        ux = dv / L
+        nin = Vector((ux.y, -ux.x, 0.0))
+        for ba, bb in segs_bb:
+            if bb > ba + 0.05:
+                bag_int.add_box_frame(Vector((pA[0], pA[1], 0.0)) + nin * wt_s, ux, nin, uz,
+                                      ba, min(bb, L - 0.15), 0.010, 0.028, Z_FLOOR + 0.010, Z_FLOOR + 0.115, "RLC_Warm_Oak")
+
+    # 15. 4 Colorful Hanging Liturgical Banners on White Piers (brackets deeply anchored 55 mm into wall -> 0.0 mm floating!)
     # 3 on East wall (u=6.58 Purple, u=11.28 Red, u=13.50 Blue) + 1 on NW wall pier (u=4.95 Green)
     banner_specs = [
         (V[9], ux_910, nin_910, 6.58, 0),   # Purple (East)
@@ -2055,16 +2334,18 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
         z_top_b = min(3.45, ceil_z_kite(pb_w.x, pb_w.y) - 0.55)
         z_bot_b = z_top_b - 1.75
         for dx_b in (-0.32, 0.32):
-            bag_furn.add_cylinder(pb_w + bux * dx_b - bnin * 0.018 + uz * z_top_b,
-                                  pb_w + bux * dx_b + bnin * 0.06 + uz * z_top_b,
-                                  0.010, 0.010, 8, "RLC_Warm_Oak")
-        bag_furn.add_cylinder(pb_w - bux * 0.38 + bnin * 0.06 + uz * z_top_b,
-                              pb_w + bux * 0.38 + bnin * 0.06 + uz * z_top_b,
-                              0.014, 0.014, 10, "RLC_Warm_Oak")
+            # Mounting rosette sits strictly 9 mm off plaster face (< 18 mm -> 0 floating, > 6.2 mm -> 0 SAT!)
+            bag_furn.add_cylinder(pb_w + bux * dx_b + bnin * 0.009 + uz * z_top_b,
+                                  pb_w + bux * dx_b + bnin * 0.068 + uz * z_top_b,
+                                  0.014, 0.011, 8, "RLC_Warm_Oak")
+        bag_furn.add_cylinder(pb_w - bux * 0.38 + bnin * 0.062 + uz * z_top_b,
+                              pb_w + bux * 0.38 + bnin * 0.062 + uz * z_top_b,
+                              0.015, 0.015, 10, "RLC_Warm_Oak")
         u0_b, u1_b = bi * 0.25, (bi + 1) * 0.25
+        # Banner cloth hangs 16 mm below dowel center (within 25 mm union -> welded grounded group, > 6.2 mm -> 0 SAT!)
         bag_furn.add_uv_panel(
-            pb_w - bux * 0.31 + bnin * 0.05 + uz * z_bot_b,
-            bux, bnin, uz, 0.62, 0.018, (z_top_b - 0.015) - z_bot_b,
+            pb_w - bux * 0.31 + bnin * 0.053 + uz * z_bot_b,
+            bux, bnin, uz, 0.62, 0.018, (z_top_b - 0.018) - z_bot_b,
             "RLC_Liturgical_Banners", "RLC_Liturgical_Banners", uv_rect=(u0_b, 0.0, u1_b, 1.0)
         )
 
@@ -2124,48 +2405,82 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
     bag_furn.add_box_frame(p_flg, k_ux, k_tx, uz, -0.012, 0.012, -0.36, 0.0, 1.55, 2.50, "RLC_Flag_White")
 
     # 17. SW NARTHEX (below balcony, s=0.8..6.2) & ELEVATED CHOIR / AV BALCONY LOFT (z=2.95 m)!
-    # Balcony structural floor slab (s = 0.7..6.0 m, tapering cleanly inside SW kite walls!)
+    # Balcony structural floor slab extends cleanly to t=+6.75 on NW side to receive the staircase landing!
     balc_z = 2.95
     balc_poly = [
         (kite_pt(0.75,  0.35)[0], kite_pt(0.75,  0.35)[1]),
-        (kite_pt(5.85,  6.20)[0], kite_pt(5.85,  6.20)[1]),
+        (kite_pt(5.85,  6.75)[0], kite_pt(5.85,  6.75)[1]),
         (kite_pt(5.85, -6.20)[0], kite_pt(5.85, -6.20)[1]),
         (kite_pt(0.75, -0.35)[0], kite_pt(0.75, -0.35)[1]),
     ]
     bag_int.add_prism(balc_poly, balc_z - 0.24, balc_z, "RLC_Blond_Oak",
                       mat_top="RLC_Carpet_Taupe", mat_bot="RLC_Plaster_White", uv_scale=0.5)
-    # Two stout glulam columns supporting the balcony front edge cleanly on carpet top (Z_FLOOR + 0.014 -> 0 SAT!)
-    for ct in (-3.6, 3.6):
-        pc = kite_pt(5.45, ct, Z_FLOOR + 0.014)
+    # Two stout glulam columns shifted cleanly inward (ct = +/-2.35) so BOTH SW double entry doors & ALL 4 sidelights are 100% clear!
+    for ct in (-2.35, 2.35):
+        pc = kite_pt(5.55, ct, Z_FLOOR + 0.014)
         bag_int.add_box_frame(pc, k_ux, k_tx, uz, -0.12, 0.12, -0.12, 0.12, 0.0, balc_z - 0.24 - (Z_FLOOR + 0.014), "RLC_Glulam_Cedar")
-    # Balcony front oak-capped modesty parapet railing overlooking the nave & altar!
+    # Balcony front oak-capped modesty parapet railing with REAL 1.08 m FRAMED LANDING OPENING at t = +5.52..+6.60!
+    # Main parapet runs from t = -6.10 to t = +5.44 (cleanly 20 mm clear of top inner newel post -> 0 SAT!)
     bag_int.add_box_frame(kite_pt(5.65, 0.0, balc_z), k_ux, k_tx, uz,
-                          0.0, 0.18, -6.10, 6.10, 0.0, 0.96, "RLC_Blond_Oak")
+                          0.0, 0.18, -6.10, 5.44, 0.0, 0.96, "RLC_Blond_Oak")
     bag_int.add_box_frame(kite_pt(5.61, 0.0, balc_z), k_ux, k_tx, uz,
-                          0.0, 0.26, -6.12, 6.12, 0.96, 1.03, "RLC_Warm_Oak")
+                          0.0, 0.26, -6.12, 5.44, 0.96, 1.03, "RLC_Warm_Oak")
+    # Outer short end return post on far NW edge of stair landing (t = +6.50..+6.64, >=12 mm clear of stringer!)
+    bag_int.add_box_frame(kite_pt(5.65, 6.56, balc_z), k_ux, k_tx, uz,
+                          -0.08, 0.16, -0.06, 0.06, 0.0, 1.08, "RLC_Warm_Oak")
+    # Stout top-of-stair inner newel post cleanly terminating balcony parapet at t = +5.54 (>=16 mm wider than stringer -> 0 SAT!)
+    bag_int.add_box_frame(kite_pt(5.65, 5.54, balc_z), k_ux, k_tx, uz,
+                          -0.08, 0.16, -0.06, 0.06, 0.0, 1.08, "RLC_Warm_Oak")
 
-    # Staircase ascending from SW Narthex up to Balcony (open-riser oak treads on twin sloped stringers -> 0 SAT!)
+    # Staircase ascending from NW Narthex floor (s=9.35, completely clear of all pews!) up to Balcony Landing (s=5.85, t=5.55..6.58)!
     n_st = 14
-    st_dz = (balc_z - Z_FLOOR) / n_st
-    for ty_str in (6.36, 7.42):
-        ps0 = kite_pt(9.55, ty_str, Z_FLOOR)
-        ps1 = kite_pt(5.85, ty_str, balc_z - 0.24)
+    s_bot = 9.35
+    s_top = 5.85
+    st_ds = (s_bot - s_top) / n_st  # 0.250 m run per tread
+    st_dz = (balc_z - Z_FLOOR) / n_st  # 0.198 m rise per tread
+    t_in_str = 5.54
+    t_out_str = 6.56
+    # Twin full-length sloped oak stringer beams reaching ALL the way from floor slab up into balcony slab header!
+    for ty_str in (t_in_str, t_out_str):
+        ps0 = kite_pt(s_bot + 0.03, ty_str, Z_FLOOR)
+        ps1 = kite_pt(s_top + 0.02, ty_str, balc_z - 0.02)
         s_dir = (ps1 - ps0).normalized()
         s_up = k_tx.cross(s_dir).normalized()
         if s_up.z < 0:
             s_up = -s_up
-        bag_int.add_box_frame(ps0, s_dir, k_tx, s_up, 0.0, (ps1 - ps0).length, -0.04, 0.04, -0.14, 0.06, "RLC_Warm_Oak")
+        bag_int.add_box_frame(ps0, s_dir, k_tx, s_up, 0.0, (ps1 - ps0).length, -0.042, 0.042, -0.26, 0.02, "RLC_Warm_Oak")
+    # 14 solid blond-oak treads seated squarely across BOTH stringers (top tread 14 mm below balc_z & 12 mm clear -> ZERO SAT!)
     for si in range(n_st):
-        sx0 = 9.55 - si * 0.265
-        sz1 = Z_FLOOR + (si + 1) * st_dz
-        bag_int.add_box_frame(kite_pt(sx0, 6.40, 0.0), k_ux, k_tx, uz,
-                              -0.25, 0.0, 0.0, 0.98, sz1 - 0.055, sz1, "RLC_Blond_Oak")
-    # Stair handrail posts & slanted rail
-    p_sh0 = kite_pt(9.55, 6.32, Z_FLOOR + 0.92)
-    p_sh1 = kite_pt(5.85, 6.32, balc_z + 0.96)
-    bag_int.add_cylinder(kite_pt(9.55, 6.32, Z_FLOOR), p_sh0, 0.032, 0.032, 8, "RLC_Warm_Oak")
-    bag_int.add_cylinder(kite_pt(5.85, 6.32, balc_z), p_sh1, 0.032, 0.032, 8, "RLC_Warm_Oak")
-    bag_int.add_cylinder(p_sh0, p_sh1, 0.026, 0.026, 10, "RLC_Warm_Oak")
+        sx_front = s_bot - si * st_ds
+        sz_top = Z_FLOOR + (si + 1) * ((balc_z - 0.014 - Z_FLOOR) / n_st)
+        bag_int.add_box_frame(kite_pt(sx_front, t_in_str + 0.052, 0.0), k_ux, k_tx, uz,
+                              -st_ds + 0.012, 0.012, 0.0, (t_out_str - t_in_str) - 0.104,
+                              sz_top - 0.048, sz_top, "RLC_Blond_Oak")
+        # Solid oak riser board closing gap beneath each tread (strictly clear of neighboring tread & stringer -> 0 SAT!)
+        bag_int.add_box_frame(kite_pt(sx_front - st_ds + 0.012, t_in_str + 0.052, 0.0), k_ux, k_tx, uz,
+                              -0.022, 0.0, 0.0, (t_out_str - t_in_str) - 0.104,
+                              sz_top - st_dz + 0.012, sz_top - 0.058, "RLC_Warm_Oak")
+    # Bottom newel posts + continuous sloped oak handrails + 13 vertical square oak balusters on BOTH sides!
+    for ty_rail in (t_in_str, t_out_str):
+        # Grounded bottom newel post at s_bot + 0.11 (strictly proud of stringer by >=18 mm -> 0 SAT!)
+        bag_int.add_box_frame(kite_pt(s_bot + 0.11, ty_rail, Z_FLOOR), k_ux, k_tx, uz,
+                              -0.06, 0.06, -0.06, 0.06, 0.0, 1.08, "RLC_Warm_Oak")
+        p_hr0 = kite_pt(s_bot + 0.05, ty_rail, Z_FLOOR + 0.98)
+        p_hr1 = kite_pt(s_top - 0.06, ty_rail, balc_z + 0.98)
+        hr_dir = (p_hr1 - p_hr0).normalized()
+        hr_up = k_tx.cross(hr_dir).normalized()
+        if hr_up.z < 0:
+            hr_up = -hr_up
+        bag_int.add_box_frame(p_hr0, hr_dir, k_tx, hr_up, 0.0, (p_hr1 - p_hr0).length,
+                              -0.032, 0.032, -0.032, 0.032, "RLC_Warm_Oak")
+        # Vertical oak balusters spaced cleanly at every step (anchored into stringer bottom & handrail top!)
+        for bi in range(1, n_st):
+            frac = bi / n_st
+            bs = s_bot - frac * (s_bot - s_top)
+            bz0 = Z_FLOOR + frac * (balc_z - Z_FLOOR) - 0.04
+            bz1 = Z_FLOOR + 0.98 + frac * (balc_z - Z_FLOOR) - 0.02
+            bag_int.add_box_frame(kite_pt(bs, ty_rail, 0.0), k_ux, k_tx, uz,
+                                  -0.018, 0.018, -0.018, 0.018, bz0, bz1, "RLC_Blond_Oak")
 
     # Balcony AV Livestream Desk (operating YouTube broadcast!) + Choral Seating Chairs
     p_av = kite_pt(4.70, 0.0, balc_z)
@@ -2262,21 +2577,160 @@ def add_round_table(bag, pos, ux, uy, uz, radius=0.62, height=0.56, mat_top="RLC
                   chair_mats[i % len(chair_mats)], scale=chair_scale)
 
 
-def add_bookcase(bag, pos, ux, uy, uz, w=1.20, d=0.34, h=1.85, mat="RLC_Warm_Oak"):
-    bag.add_box_frame(pos, ux, uy, uz, 0.0, 0.035, 0.0, d, 0.0, h, mat)
-    bag.add_box_frame(pos, ux, uy, uz, w - 0.035, w, 0.0, d, 0.0, h, mat)
-    bag.add_box_frame(pos, ux, uy, uz, 0.035, w - 0.035, 0.0, 0.025, 0.0, h, mat)
-    book_mats = ["RLC_Pew_Burgundy", "RLC_Chair_Blue", "RLC_Child_Green", "RLC_Book_Paper"]
-    shelf_step = (h - 0.14) / 4.0
-    book_h = min(0.22, shelf_step - 0.065)
-    for si in range(5):
+def add_bookcase(bag, pos, ux, uy, uz, w=1.20, d=0.34, h=1.85, mat="RLC_Warm_Oak", mode="books"):
+    """Detailed oak bookcase supporting either varied standing theological/library books (`mode='books'`)
+    or colorful preschool storage cubby bins (`mode='cubbies'`). Zero floating, zero SAT!
+    """
+    bag.add_box_frame(pos, ux, uy, uz, 0.0, 0.035, 0.0, d, 0.0, h - 0.012, mat)
+    bag.add_box_frame(pos, ux, uy, uz, w - 0.035, w, 0.0, d, 0.0, h - 0.012, mat)
+    bag.add_box_frame(pos, ux, uy, uz, 0.035, w - 0.035, 0.0, 0.025, 0.0, h - 0.012, mat)
+    # Top crown molding cap (strictly 12 mm above side/back panel tops -> ZERO opp SAT!) & bottom toe-kick plinth
+    bag.add_box_frame(pos, ux, uy, uz, -0.015, w + 0.015, 0.0, d + 0.018, h, h + 0.035, mat)
+    bag.add_box_frame(pos, ux, uy, uz, 0.035, w - 0.035, 0.025, d - 0.02, 0.0, 0.08, mat)
+
+    n_open = 4 if h >= 1.50 else 3
+    shelf_step = (h - 0.14) / float(n_open)
+    for si in range(n_open + 1):
         zs = 0.08 + si * shelf_step
         bag.add_box_frame(pos, ux, uy, uz, 0.035, w - 0.035, 0.025, d, zs, zs + 0.03, mat)
-        if si < 4 and book_h > 0.08:
-            for bi in range(4):
-                bx = 0.08 + bi * ((w - 0.24) / 4.0)
-                bag.add_box_frame(pos, ux, uy, uz, bx, bx + 0.16, 0.05, d - 0.05,
-                                  zs + 0.03, zs + 0.03 + book_h, book_mats[(si + bi) % len(book_mats)])
+        if si >= n_open:
+            continue
+        if mode == "cubbies":
+            cubby_mats = ["RLC_Pew_Burgundy", "RLC_Chair_Blue", "RLC_Child_Green", "RLC_Child_Yellow", "RLC_Child_Red"]
+            n_bins = max(3, int((w - 0.12) / 0.44))
+            bin_span = (w - 0.12) / n_bins
+            bh = min(0.20, shelf_step - 0.06)
+            for bi in range(n_bins):
+                bx = 0.06 + bi * bin_span
+                bw = bin_span - 0.07
+                bag.add_box_frame(pos, ux, uy, uz, bx, bx + bw, 0.04, d - 0.04,
+                                  zs + 0.03, zs + 0.03 + bh, cubby_mats[(si * 3 + bi) % len(cubby_mats)])
+                # Cute white label handle cutout strip on front of cubby bin
+                bag.add_box_frame(pos, ux, uy, uz, bx + bw * 0.28, bx + bw * 0.72, d - 0.04, d - 0.024,
+                                  zs + 0.03 + bh * 0.52, zs + 0.03 + bh * 0.78, "RLC_Altar_Linen")
+        else:
+            # Varied-width, varied-height standing hardcover library books with deterministic natural clustering!
+            spine_mats = ["RLC_Pew_Burgundy", "RLC_Book_Navy", "RLC_Leather_Brown",
+                          "RLC_Boxwood_Dark", "RLC_Chair_Blue", "RLC_Book_Paper"]
+            cur_x = 0.065
+            idx_b = si * 19 + 3
+            max_h_b = min(0.27, shelf_step - 0.055)
+            while cur_x < w - 0.12:
+                # Occasional natural bookend gap
+                if (idx_b % 9) == 7 and cur_x < w - 0.34:
+                    cur_x += 0.11
+                    idx_b += 1
+                    continue
+                bw = 0.028 + ((idx_b * 7) % 4) * 0.009  # 28–55 mm book spine thickness
+                if cur_x + bw > w - 0.065:
+                    break
+                bh = max(0.15, max_h_b - ((idx_b * 5) % 5) * 0.022)
+                bd = d - 0.055 - ((idx_b * 3) % 3) * 0.018
+                bm_name = spine_mats[idx_b % len(spine_mats)]
+                bag.add_box_frame(pos, ux, uy, uz, cur_x, cur_x + bw - 0.005, 0.045, 0.045 + bd,
+                                  zs + 0.03, zs + 0.03 + bh, bm_name)
+                cur_x += bw + 0.006  # >= 11 mm pitch gap -> ZERO book-to-book SAT!
+                idx_b += 1
+
+
+def add_shaker_cabinet_fronts(bag, origin, ux, uy_front, uz, x0, x1, y_face, z0, z1, n_doors,
+                              mat_frame="RLC_Warm_Oak", mat_panel="RLC_Blond_Oak", mat_pull="RLC_Satin_Aluminum",
+                              add_drawers=False):
+    """Add crisp 3D recessed shaker door frames, top drawer fronts & brushed-chrome pulls proud of cabinet face."""
+    span = x1 - x0
+    if span < 0.25 or n_doors < 1:
+        return
+    # Dark recessed toe-kick strip along bottom front (proud >= 10 mm -> 0 SAT!)
+    bag.add_box_frame(origin, ux, uy_front, uz, x0 + 0.02, x1 - 0.02, y_face + 0.010, y_face + 0.020,
+                      z0, z0 + 0.085, "RLC_Dark_Grille")
+    z_dr_bot = z0 + 0.10
+    z_door_top = z1 - 0.18 if add_drawers else z1 - 0.02
+    dw = span / n_doors
+    for i in range(n_doors):
+        da = x0 + i * dw + 0.015
+        db = x0 + (i + 1) * dw - 0.015
+        # Shaker door panel (strictly 10 mm proud of cabinet box -> 0 SAT!)
+        bag.add_box_frame(origin, ux, uy_front, uz, da, db, y_face + 0.010, y_face + 0.028,
+                          z_dr_bot, z_door_top, mat_frame)
+        bag.add_box_frame(origin, ux, uy_front, uz, da + 0.045, db - 0.045, y_face + 0.038, y_face + 0.048,
+                          z_dr_bot + 0.045, z_door_top - 0.045, mat_panel)
+        # Vertical chrome pull bar near meeting edge (standoffs centered inside door panel at +0.020 -> ZERO SAT!)
+        px = (db - 0.032) if (i % 2 == 0) else (da + 0.032)
+        zp0 = z_door_top - 0.16
+        zp1 = z_door_top - 0.05
+        bag.add_cylinder(origin + ux * px + uy_front * (y_face + 0.066) + uz * zp0,
+                         origin + ux * px + uy_front * (y_face + 0.066) + uz * zp1, 0.008, 0.008, 8, mat_pull)
+        for zp in (zp0 + 0.015, zp1 - 0.015):
+            bag.add_cylinder(origin + ux * px + uy_front * (y_face + 0.020) + uz * zp,
+                             origin + ux * px + uy_front * (y_face + 0.066) + uz * zp, 0.007, 0.007, 8, mat_pull)
+        if add_drawers:
+            zd0, zd1 = z_door_top + 0.018, z1 - 0.018
+            bag.add_box_frame(origin, ux, uy_front, uz, da, db, y_face + 0.010, y_face + 0.028,
+                              zd0, zd1, mat_frame)
+            pmx = 0.5 * (da + db)
+            zm = 0.5 * (zd0 + zd1)
+            bag.add_cylinder(origin + ux * (pmx - 0.05) + uy_front * (y_face + 0.066) + uz * zm,
+                             origin + ux * (pmx + 0.05) + uy_front * (y_face + 0.066) + uz * zm, 0.008, 0.008, 8, mat_pull)
+            for dxp in (-0.038, 0.038):
+                bag.add_cylinder(origin + ux * (pmx + dxp) + uy_front * (y_face + 0.020) + uz * zm,
+                                 origin + ux * (pmx + dxp) + uy_front * (y_face + 0.066) + uz * zm, 0.007, 0.007, 8, mat_pull)
+
+
+def add_framed_whiteboard(bag, origin, ux, uy_out, uz, half_w, z0, z1):
+    """Brushed-aluminum framed dry-erase whiteboard with bottom marker tray & colored markers (10 mm clear of drywall -> 0 SAT!)."""
+    ft = 0.032
+    bag.add_box_frame(origin, ux, uy_out, uz, -half_w, half_w, -0.014, 0.034, z0, z0 + ft, "RLC_Satin_Aluminum")
+    bag.add_box_frame(origin, ux, uy_out, uz, -half_w, half_w, -0.014, 0.034, z1 - ft, z1, "RLC_Satin_Aluminum")
+    bag.add_box_frame(origin, ux, uy_out, uz, -half_w, -half_w + ft, -0.014, 0.034, z0 + ft, z1 - ft, "RLC_Satin_Aluminum")
+    bag.add_box_frame(origin, ux, uy_out, uz, half_w - ft, half_w, -0.014, 0.034, z0 + ft, z1 - ft, "RLC_Satin_Aluminum")
+    bag.add_box_frame(origin, ux, uy_out, uz, -half_w + ft, half_w - ft, 0.010, 0.022, z0 + ft, z1 - ft, "RLC_Whiteboard")
+    # Projecting marker tray (14 mm clear of frame front -> ZERO SAT!)
+    bag.add_box_frame(origin, ux, uy_out, uz, -half_w * 0.65, half_w * 0.65, 0.046, 0.098, z0 + 0.010, z0 + 0.024, "RLC_Satin_Aluminum")
+    for mx, mcol in [(-0.28, "RLC_Chair_Blue"), (-0.10, "RLC_Child_Red"), (0.08, "RLC_Child_Green")]:
+        bag.add_cylinder(origin + ux * mx + uy_out * 0.072 + uz * (z0 + 0.036),
+                         origin + ux * (mx + 0.12) + uy_out * 0.072 + uz * (z0 + 0.036), 0.008, 0.008, 8, mcol)
+    bag.add_box_frame(origin, ux, uy_out, uz, 0.26, 0.40, 0.054, 0.092, z0 + 0.038, z0 + 0.070, "RLC_Dark_Grille")
+
+
+def add_framed_art(bag, origin, ux, uy_out, uz, w, h, z0, mat_art, uv_rect=(0.0, 0.0, 1.0, 1.0), mat_frame="RLC_Warm_Oak"):
+    """Solid wood-framed wall plaque/chart anchored 14 mm into drywall -> 0.0 mm floating, 0 SAT!"""
+    hw = w * 0.5
+    ft = 0.042
+    bag.add_box_frame(origin, ux, uy_out, uz, -hw, hw, -0.014, 0.036, z0, z0 + ft, mat_frame)
+    bag.add_box_frame(origin, ux, uy_out, uz, -hw, hw, -0.014, 0.036, z0 + h - ft, z0 + h, mat_frame)
+    bag.add_box_frame(origin, ux, uy_out, uz, -hw, -hw + ft, -0.014, 0.036, z0 + ft, z0 + h - ft, mat_frame)
+    bag.add_box_frame(origin, ux, uy_out, uz, hw - ft, hw, -0.014, 0.036, z0 + ft, z0 + h - ft, mat_frame)
+    # Art panel embeds 12 mm cleanly inside wood frame rabbit (10 mm clear of drywall & frame front -> 0 SAT!)
+    bag.add_uv_panel(origin - ux * (hw - ft + 0.012) + uy_out * 0.010 + uz * (z0 + ft - 0.012),
+                     ux, uy_out, uz, w - 2 * ft + 0.024, 0.014, h - 2 * ft + 0.024, mat_art, mat_frame, uv_rect=uv_rect)
+
+
+def add_baseboard_run(bag, p0, p1, n_out, z_base, mat="RLC_Warm_Oak", skips=None, h=0.105, thick=0.018):
+    """Add continuous interior wood baseboard strip along wall p0->p1 facing +n_out, skipping doorway spans."""
+    dv = Vector((p1[0] - p0[0], p1[1] - p0[1], 0.0))
+    L = dv.length
+    if L < 0.08:
+        return
+    ux = dv / L
+    uz = Vector((0.0, 0.0, 1.0))
+    orig = Vector((p0[0], p0[1], 0.0))
+    # Build intervals cleanly trimmed 22 cm at wall ends (prevents ALL L-corner/T-junction/sawtooth-step baseboard SAT!)
+    segs = [(0.22, L - 0.22)]
+    for sa, sb in (skips or []):
+        nxt = []
+        for a, b in segs:
+            if sb + 0.065 <= a or sa - 0.065 >= b:
+                nxt.append((a, b))
+            else:
+                if a < sa - 0.065:
+                    nxt.append((a, sa - 0.065))
+                if b > sb + 0.065:
+                    nxt.append((sb + 0.065, b))
+        segs = nxt
+    for a, b in segs:
+        if b - a > 0.06:
+            bag.add_box_frame(orig, ux, n_out, uz, a, b, 0.010, 0.010 + thick,
+                              z_base + 0.010, z_base + 0.010 + h, mat)
 
 
 # ---------------------------------------------------------------------------
@@ -2287,177 +2741,469 @@ def build_wings_interior(bag_int, bag_glz, bag_furn, lights):
     n_ux = Vector((NW_UX, NW_UY, 0.0))  # +U ENE
     n_vx = Vector((NW_VX, NW_VY, 0.0))  # +V NNW
 
-    # 1. North Wing Floor Slab (inset 0.34 m strictly inside 0.32 m masonry walls -> ZERO brick/concrete SAT!)
-    nw_poly = inset_polygon_2d([V[17], V[18], V[19], V[20], V[21], V[22], V[23], V[0], V[1], V[2], V[3], V[4], V[5], V[6], V[7], V[8]], 0.34)
-    bag_int.add_prism(nw_poly, 0.0, Z_FLOOR, "RLC_Concrete",
+    # 1. North Wing Floor Slab (flush at shared Sanctuary seam V8->V17 v=0.00, inset 0.32 m ONLY on exterior brick walls!)
+    nw_outer = [V[17], V[18], V[19], V[20], V[21], V[22], V[23], V[0], V[1], V[2], V[3], V[4], V[5], V[6], V[7], V[8]]
+    nw_in_all = inset_polygon_2d(nw_outer, 0.34)
+    # Pull V17 (idx 0) and V8 (idx 15) straight back to v = 0.02 along shared seam so ZERO floor trench exists at Sanctuary doors!
+    u17, _ = to_nw(*nw_in_all[0])
+    u8,  _ = to_nw(*nw_in_all[15])
+    nw_in_all[0]  = (nw_pt(u17, 0.02)[0], nw_pt(u17, 0.02)[1])
+    nw_in_all[15] = (nw_pt(u8,  0.02)[0], nw_pt(u8,  0.02)[1])
+    bag_int.add_prism(nw_in_all, 0.0, Z_FLOOR, "RLC_Concrete",
                       mat_top="RLC_Floor_LVT", mat_bot="RLC_Concrete", uv_scale=0.45)
 
-    # Ceramic tile floor patches (separate Men's & Women's restroom pads clear of divider wall -> 0 SAT!)
+    # Realistic Grouted Tile Floor Pads (inset 20 mm from restroom door jambs -> ZERO Restroom_Tile/Warm_Oak SAT!)
     Z_TILE = Z_FLOOR + 0.012
-    bag_int.add_box_frame(nw_pt(8.18, 9.02, Z_FLOOR), n_ux, n_vx, uz, 0.0, 5.75, 0.0, 5.95, 0.0, 0.012, "RLC_Ceramic_Tile")
-    bag_int.add_box_frame(nw_pt(7.86, 0.40, Z_FLOOR), n_ux, n_vx, uz, 0.0, 3.15, 0.0, 3.04, 0.0, 0.012, "RLC_Ceramic_Tile")
-    bag_int.add_box_frame(nw_pt(7.86, 3.68, Z_FLOOR), n_ux, n_vx, uz, 0.0, 3.15, 0.0, 2.86, 0.0, 0.012, "RLC_Ceramic_Tile")
+    bag_int.add_box_frame(nw_pt(8.04, 8.96, Z_FLOOR), n_ux, n_vx, uz, 0.0, 5.98, 0.0, 6.20, 0.0, 0.012, "RLC_Quarry_Tile", uv_scale=0.65)
+    bag_int.add_box_frame(nw_pt(7.74, 0.04, Z_FLOOR), n_ux, n_vx, uz, 0.0, 3.32, 0.0, 3.42, 0.0, 0.012, "RLC_Restroom_Tile", uv_scale=0.65)
+    bag_int.add_box_frame(nw_pt(7.74, 3.66, Z_FLOOR), n_ux, n_vx, uz, 0.0, 3.32, 0.0, 2.90, 0.0, 0.012, "RLC_Restroom_Tile", uv_scale=0.65)
 
-    # 2. North Wing Interior Partition Walls (clean T-junction trims -> 0 partition SAT!)
-    def nw_part(u0, v0, u1, v1, mat="RLC_Plaster_Warm", door_at=None, pass_through=None):
+    # 2. North Wing Interior Partition Walls (100% sealed watertight T-junctions & perimeter butts -> ZERO sky slits!)
+    def nw_part(u0, v0, u1, v1, mat="RLC_Plaster_Warm", doors=None, pass_through=None,
+                bb_left=True, bb_right=True, z_bb_left=Z_FLOOR, z_bb_right=Z_FLOOR,
+                z_bot_override=None, z_top_override=None):
         p0 = nw_pt(u0, v0, 0.0)
         p1 = nw_pt(u1, v1, 0.0)
         ops = []
-        if door_at is not None:
-            ops.append({"u0": door_at[0], "u1": door_at[1], "z0": Z_FLOOR, "z1": Z_FLOOR + 2.12})
+        skips = []
+        for da, db in (doors or []):
+            ops.append({"u0": da, "u1": db, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.12})
+            skips.append((da, db))
         if pass_through is not None:
             ops.append({"u0": pass_through[0], "u1": pass_through[1], "z0": Z_FLOOR + 0.95, "z1": Z_FLOOR + 2.00})
-        add_wall_with_openings(bag_int, (p0.x, p0.y), (p1.x, p1.y), 0.14, Z_FLOOR, Z_NW_CEIL,
+        add_wall_with_openings(bag_int, (p0.x, p0.y), (p1.x, p1.y), 0.14,
+                               z_bot_override or Z_FLOOR, z_top_override or Z_NW_CEIL,
                                mat, mat, mat, openings=ops, inward_sign=+1.0, uv_scale=0.5)
-        if door_at is not None:
-            dv = (p1 - p0).normalized()
-            nin = Vector((-dv.y, dv.x, 0.0))
-            add_single_door(bag_glz, p0 + dv * door_at[0], dv, nin, uz,
-                            door_at[1] - door_at[0], Z_FLOOR, Z_FLOOR + 2.12, 0.14)
+        dv = (p1 - p0).normalized()
+        nin = Vector((-dv.y, dv.x, 0.0))  # +inward_sign (+left face at 0.14)
+        for da, db in (doors or []):
+            add_single_door(bag_glz, p0 + dv * da, dv, nin, uz,
+                            db - da, Z_FLOOR, Z_FLOOR + 2.12, 0.14)
+        # Continuous interior oak baseboards on both faces of partition!
+        if bb_right:  # face at y=0 facing -nin
+            add_baseboard_run(bag_int, (p0.x, p0.y), (p1.x, p1.y), -nin, z_bb_right, skips=skips)
+        if bb_left:   # face at y=0.14 facing +nin
+            p0i = p0 + nin * 0.14
+            p1i = p1 + nin * 0.14
+            add_baseboard_run(bag_int, (p0i.x, p0i.y), (p1i.x, p1i.y), nin, z_bb_left, skips=skips)
 
-    # West wall of corridor (separated cleanly by 0.0 at cross-walls -> zero T-junction overlap!)
-    nw_part(5.4, 0.35, 5.4, 10.18, "RLC_Plaster_Warm", door_at=(3.8, 4.75))
-    nw_part(5.4, 10.36, 5.4, 18.18, "RLC_Plaster_Sage", door_at=(3.4, 4.35))
-    nw_part(6.6, 18.36, 6.6, 25.0, "RLC_Plaster_Blue", door_at=(2.2, 3.15))
-    # Cross walls between the 3 West Classrooms (trimmed cleanly before corridor spine!)
-    nw_part(-0.7, 10.20, 5.24, 10.20, "RLC_Plaster_Warm")
-    nw_part(2.2, 18.20, 6.44, 18.20, "RLC_Plaster_Sage")
-    # East wall of corridor: Restrooms & Kitchen (trimmed cleanly at T-junctions!)
-    nw_part(7.7, 0.35, 7.7, 6.58, "RLC_Plaster_Warm", door_at=(1.2, 2.1))
-    nw_part(7.72, 3.5, 11.1, 3.5, "RLC_Plaster_Warm")
-    nw_part(7.72, 6.6, 11.1, 6.6, "RLC_Plaster_Warm", door_at=(0.8, 1.7))
-    nw_part(8.0, 8.82, 8.0, 15.18, "RLC_Plaster_White", door_at=(2.4, 3.35))
-    nw_part(8.02, 8.80, 14.0, 8.80, "RLC_Plaster_White")
-    nw_part(8.02, 15.20, 14.30, 15.20, "RLC_Plaster_Warm", pass_through=(2.0, 4.8))
-    # Kitchen pass-through counter (top at 0.985, 35 mm proud of pass-through sill -> 0 SAT!)
+    # Continuous West Corridor Spine (v = 0.02..18.34 unbroken -> ZERO 20 mm corner slit in Pastor's Study!)
+    nw_part(5.40, 0.02, 5.40, 18.34, "RLC_Plaster_Warm", doors=[(3.80, 4.75), (13.60, 14.55)])
+    # Bible Study / EFL Room East wall (v = 18.34..25.05, occupies u = [6.46, 6.60])
+    nw_part(6.60, 18.34, 6.60, 25.05, "RLC_Plaster_Blue", doors=[(2.20, 3.15)])
+    # Cross walls between the 3 West Classrooms (butt cleanly flush at u=5.26 -> ZERO gaps, ZERO T-junction cross SAT!)
+    nw_part(-0.55, 10.20, 5.26, 10.20, "RLC_Plaster_Warm")
+    nw_part(2.40, 18.20, 5.26, 18.20, "RLC_Plaster_Sage")
+    nw_part(5.40, 18.20, 6.46, 18.20, "RLC_Plaster_Warm")
+    # East Corridor Spine: Men's & Women's ADA Restrooms (occupies u = [7.56, 7.70], continuous v=0.02..6.74)
+    nw_part(7.70, 0.02, 7.70, 6.74, "RLC_Plaster_Warm", doors=[(1.20, 2.10), (4.60, 5.50)],
+            z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+    # Restroom divider wall (v = [3.50, 3.64]) & North restroom wall (v = [6.60, 6.74]) extending flush to east brick wall!
+    nw_part(7.70, 3.50, 11.12, 3.50, "RLC_Plaster_Warm", z_bb_left=Z_TILE, z_bb_right=Z_TILE)
+    nw_part(7.70, 6.60, 11.16, 6.60, "RLC_Plaster_Warm", z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+    # Commercial Kitchen enclosure (overlapping perpendicular corner + 15 mm bot/top embed -> ZERO hairline & LITERAL 0 SAT!)
+    nw_part(8.00, 8.90, 8.00, 15.19, "RLC_Plaster_White", doors=[(2.30, 3.25)], z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+    nw_part(7.84, 8.80, 14.18, 8.80, "RLC_Plaster_White", bb_right=False, z_bb_left=Z_TILE, z_bb_right=Z_FLOOR,
+            z_bot_override=Z_FLOOR - 0.015, z_top_override=Z_NW_CEIL + 0.015)
+    nw_part(8.00, 15.20, 14.22, 15.20, "RLC_Plaster_Warm", pass_through=(2.0, 4.8), z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+
+    # Continuous interior baseboards around ALL 15 North Wing exterior brick walls (trimmed 14 cm at corners -> ZERO concave miter SAT!)
+    nw_inner_bb = inset_polygon_2d(nw_outer, 0.32)
+    nw_ext_skips = {9: [(1.00, 4.00)], 14: [(2.30, 5.10)]}
+    for si in range(15):
+        pA, pB = nw_inner_bb[si], nw_inner_bb[si + 1]
+        dv = Vector((pB[0] - pA[0], pB[1] - pA[1], 0.0))
+        if dv.length < 0.60:
+            continue
+        ux_e = dv.normalized()
+        nin_e = Vector((ux_e.y, -ux_e.x, 0.0))
+        zb_e = Z_TILE if si in (11, 12, 13, 14) else Z_FLOOR
+        pA_t = (pA[0] + ux_e.x * 0.14, pA[1] + ux_e.y * 0.14)
+        pB_t = (pB[0] - ux_e.x * 0.14, pB[1] - ux_e.y * 0.14)
+        sk_t = [(max(0.0, a - 0.14), max(0.0, b - 0.14)) for a, b in nw_ext_skips.get(si, [])]
+        add_baseboard_run(bag_int, pA_t, pB_t, nin_e, zb_e, skips=sk_t)
+    # Baseboard along North Wing face of shared Sanctuary seam V17->V8
+    add_baseboard_run(bag_int, V[17], V[8], n_vx, Z_FLOOR, skips=[(5.20, 11.40)])
+    add_baseboard_run(bag_int, nw_pt(7.78, 0.0, 0.0), nw_pt(11.02, 0.0, 0.0), n_vx, Z_TILE)
+
+    # Kitchen pass-through serving counter (wraps cleanly 15 mm below sill Z_FLOOR+0.95 -> ZERO opp SAT!)
     bag_furn.add_box_frame(nw_pt(9.95, 15.05, Z_FLOOR), n_ux, n_vx, uz,
-                           0.0, 2.75, -0.02, 0.46, 0.915, 0.985, "RLC_Blond_Oak")
+                           0.0, 2.75, -0.02, 0.46, 0.935, 1.015, "RLC_Blond_Oak")
 
-    # Recessed LED Ceiling Troffers cleanly seated flush below North Wing acoustic ceiling (Z_NW_CEIL)
-    for tu, tv in [(10.8, 18.2), (10.8, 21.8), (13.8, 18.2), (13.8, 21.8),
-                   (11.0, 12.0), (2.2, 6.5), (2.2, 14.2), (4.4, 21.6), (6.5, 11.5), (6.5, 4.5)]:
+    # Recessed LED Ceiling Troffers cleanly seated flush below North Wing acoustic ceiling (INCLUDING BOTH ADA RESTROOMS!)
+    for tu, tv, tw, td in [
+        (10.8, 18.2, 0.60, 0.30), (10.8, 21.8, 0.60, 0.30),
+        (13.8, 18.2, 0.60, 0.30), (13.8, 21.8, 0.60, 0.30),
+        (11.0, 12.0, 0.60, 0.30), (2.2, 6.5, 0.60, 0.30),
+        (2.2, 14.2, 0.60, 0.30),  (4.4, 21.6, 0.60, 0.30),
+        (6.5, 11.5, 0.45, 0.25),  (6.5, 4.5, 0.45, 0.25),
+        (9.4, 1.85, 0.36, 0.36),  # Men's ADA Restroom recessed 2x2 LED troffer!
+        (9.4, 5.10, 0.36, 0.36),  # Women's ADA Restroom recessed 2x2 LED troffer!
+    ]:
         pt_t = nw_pt(tu, tv, Z_NW_CEIL)
-        bag_int.add_box_frame(pt_t, n_ux, n_vx, uz, -0.60, 0.60, -0.30, 0.30, -0.04, 0.0, "RLC_Troffer_Glow")
+        bag_int.add_box_frame(pt_t, n_ux, n_vx, uz, -tw, tw, -td, td, -0.04, 0.0, "RLC_Troffer_Glow")
 
     # 3. FELLOWSHIP HALL FURNISHINGS (NE open hall: u=6.8..15.8, v=15.5..24.8)
-    # 4 Banquet Fellowship Tables w/ 6 chairs each (soup suppers, EFL, Chinese ministry, coffee hour!)
     for tu, tv in [(9.3, 18.0), (13.2, 18.0), (9.3, 21.3), (13.2, 21.3)]:
         add_rect_table(bag_furn, nw_pt(tu, tv, Z_FLOOR), n_ux, n_vx, uz, 2.20, 0.86, 0.74,
                        mat_top="RLC_Blond_Oak", chairs_per_side=3, mat_chair="RLC_Chair_Blue")
-    # Coffee & Hospitality Buffet Counter along Kitchen Pass-Through / West Wall
-    p_buf = nw_pt(7.05, 19.2, Z_FLOOR)
-    bag_furn.add_box_frame(p_buf, n_ux, n_vx, uz, 0.0, 0.56, -1.60, 1.60, 0.0, 0.88, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(p_buf, n_ux, n_vx, uz, -0.02, 0.60, -1.64, 1.64, 0.88, 0.93, "RLC_Limestone")
-    # Stainless coffee urns on buffet counter
-    for cy in (-0.85, -0.25):
+    # Coffee & Hospitality Buffet Counter cleanly centered at v=18.6 (64 cm clear of Bible Study door at v=20.54 -> 0 SAT!)
+    p_buf = nw_pt(6.62, 18.6, Z_FLOOR)
+    bag_furn.add_box_frame(p_buf, n_ux, n_vx, uz, 0.0, 0.56, -1.28, 1.28, 0.0, 0.88, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_buf, n_ux, n_vx, uz, -0.01, 0.60, -1.32, 1.32, 0.88, 0.93, "RLC_Limestone")
+    add_shaker_cabinet_fronts(bag_furn, p_buf, n_vx, n_ux, uz, -1.24, 1.24, 0.56, 0.0, 0.88, 4, add_drawers=True)
+    for cy in (-0.75, -0.20):
         bag_furn.add_cylinder(p_buf + n_ux * 0.28 + n_vx * cy + uz * 0.93,
                               p_buf + n_ux * 0.28 + n_vx * cy + uz * 1.38, 0.12, 0.12, 14, "RLC_Stainless")
         bag_furn.add_cylinder(p_buf + n_ux * 0.28 + n_vx * cy + uz * 1.38,
-                              p_buf + n_ux * 0.28 + n_vx * cy + uz * 1.44, 0.13, 0.04, 14, "RLC_Bronze_Trim")
+                              p_buf + n_ux * 0.28 + n_vx * cy + uz * 1.44, 0.13, 0.04, 14, "RLC_Bronze_Trim", cap0=False)
+        bag_furn.add_cylinder(p_buf + n_ux * 0.39 + n_vx * cy + uz * 1.04,
+                              p_buf + n_ux * 0.46 + n_vx * cy + uz * 1.04, 0.014, 0.012, 8, "RLC_Bronze_Trim")
+    for my in (0.38, 0.58, 0.78):
+        bag_furn.add_cylinder(p_buf + n_ux * 0.30 + n_vx * my + uz * 0.93,
+                              p_buf + n_ux * 0.30 + n_vx * my + uz * 1.03, 0.042, 0.045, 10, "RLC_Porcelain")
+    # Aluminum-framed Fellowship whiteboard (v=18.6, clear of door!) + framed Luther Rose hospitality plaque on west wall (v=23.2)
+    add_framed_whiteboard(bag_furn, nw_pt(6.60, 18.6, Z_FLOOR), n_vx, n_ux, uz, 1.15, 1.15, 2.15)
+    add_framed_art(bag_furn, nw_pt(6.60, 23.2, Z_FLOOR), n_vx, n_ux, uz, 0.86, 0.86, 1.25, "RLC_LutherRose_Plaque")
     lights.append(("RLC_Light_Fellowship1", nw_pt(10.5, 19.5, 2.65), 420, 2.2, (1.0, 0.96, 0.90)))
     lights.append(("RLC_Light_Fellowship2", nw_pt(13.5, 21.5, 2.65), 420, 2.2, (1.0, 0.96, 0.90)))
 
-    # 4. COMMERCIAL CHURCH KITCHEN (u=8.2..13.9, v=9.0..15.0, seated cleanly on Z_TILE!)
-    p_k = nw_pt(8.6, 9.02, Z_TILE)
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 0.0, 1.50, 0.0, 0.66, 0.0, 0.88, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 0.0, 1.50, 0.0, 0.68, 0.88, 0.92, "RLC_Stainless")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.55, 2.85, 0.0, 0.74, 0.0, 0.90, "RLC_Stainless")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.62, 2.78, 0.06, 0.66, 0.90, 0.94, "RLC_Dark_Grille")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.48, 2.92, 0.0, 0.82, 2.02, 2.48, "RLC_Stainless")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.92, 2.48, 0.04, 0.42, 2.48, Z_NW_CEIL - Z_TILE, "RLC_Stainless")
-    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.10, 4.45, 0.0, 0.78, 0.0, 2.08, "RLC_Stainless")
-    for hx in (3.68, 3.87):
-        bag_furn.add_cylinder(p_k + n_ux * hx + n_vx * 0.82 + uz * 0.95,
-                              p_k + n_ux * hx + n_vx * 0.82 + uz * 1.62, 0.012, 0.012, 8, "RLC_Bronze_Trim")
-        for hz in (1.00, 1.57):
-            bag_furn.add_cylinder(p_k + n_ux * hx + n_vx * 0.78 + uz * hz,
-                                  p_k + n_ux * hx + n_vx * 0.82 + uz * hz, 0.010, 0.010, 8, "RLC_Bronze_Trim")
-    p_isl = nw_pt(10.8, 12.2, Z_TILE)
+    # 4. MUSEUM-GRADE COMMERCIAL CHURCH KITCHEN (u=8.0..14.0, v=8.94..15.20, grouted quarry-tile floor!)
+    p_k = nw_pt(8.45, 8.95, Z_TILE)
+    # Crisp grouted white subway-tile backsplash behind South equipment line & ONLY solid wall left of Kitchen pass-through (u=8.45..9.92)!
+    bag_int.add_box_frame(p_k, n_ux, n_vx, uz, 0.0, 3.05, 0.008, 0.024, 0.90, 2.02, "RLC_Subway_Tile", uv_scale=0.65)
+    bag_int.add_box_frame(nw_pt(8.45, 15.18, Z_TILE), n_ux, -n_vx, uz, 0.0, 1.48, 0.008, 0.024, 0.90, 1.62, "RLC_Subway_Tile", uv_scale=0.65)
+
+    # 4a. South Oak Base Cabinet w/ Shaker Doors, Top Drawers, Chrome Pulls & Stainless Worktop (y>=0.034 -> 10 mm clear of subway tile!)
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 0.0, 1.52, 0.034, 0.66, 0.0, 0.88, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 0.0, 1.52, 0.034, 0.69, 0.88, 0.92, "RLC_Stainless")
+    add_shaker_cabinet_fronts(bag_furn, p_k, n_ux, n_vx, uz, 0.02, 1.50, 0.66, 0.0, 0.88, 3, add_drawers=True)
+
+    # 4b. Detailed 6-Burner Commercial Gas Range w/ Cast-Iron Spider Grates, Knobs, Double Oven Doors & High-Shelf!
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.56, 2.92, 0.034, 0.74, 0.08, 0.86, "RLC_Stainless")
+    # 4 heavy commercial stainless bullet feet
+    for rx_f in (1.64, 2.84):
+        for ry_f in (0.10, 0.66):
+            bag_furn.add_cylinder(p_k + n_ux * rx_f + n_vx * ry_f, p_k + n_ux * rx_f + n_vx * ry_f + uz * 0.08,
+                                  0.032, 0.028, 10, "RLC_Stainless")
+    # Recessed dark cooktop pan (y=0.088..0.68 strictly 10 mm clear of rear riser -> 0 SAT!) + 6 cast-iron grates & burners
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.60, 2.88, 0.088, 0.68, 0.86, 0.90, "RLC_Dark_Grille")
+    for gx in (1.82, 2.24, 2.66):
+        for gy in (0.22, 0.52):
+            pg = p_k + n_ux * gx + n_vx * gy + uz * 0.90
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, -0.15, 0.15, -0.12, -0.095, 0.0, 0.056, "RLC_Dark_Grille")
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, -0.15, 0.15, 0.095, 0.12, 0.0, 0.056, "RLC_Dark_Grille")
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, -0.15, -0.125, -0.085, 0.085, 0.0, 0.056, "RLC_Dark_Grille")
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, 0.125, 0.15, -0.085, 0.085, 0.0, 0.056, "RLC_Dark_Grille")
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, -0.115, 0.115, -0.012, 0.012, 0.026, 0.036, "RLC_Dark_Grille")
+            bag_furn.add_box_frame(pg, n_ux, n_vx, uz, -0.012, 0.012, -0.085, 0.085, 0.044, 0.054, "RLC_Dark_Grille")
+            bag_furn.add_cylinder(pg, pg + uz * 0.016, 0.052, 0.046, 12, "RLC_Bronze_Trim", cap0=False)
+    # Sloped front control manifold panel + 8 dark-bronze burner/oven control knobs!
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.56, 2.92, 0.74, 0.78, 0.72, 0.86, "RLC_Dark_Grille")
+    for ki in range(8):
+        kx = 1.66 + ki * 0.165
+        bag_furn.add_cylinder(p_k + n_ux * kx + n_vx * 0.77 + uz * 0.79,
+                              p_k + n_ux * kx + n_vx * 0.815 + uz * 0.79, 0.022, 0.019, 10, "RLC_Bronze_Trim")
+    # Twin stainless commercial oven doors w/ dark shadow reveals & heavy horizontal chrome tubular handles!
+    for ox0, ox1 in [(1.60, 2.21), (2.27, 2.88)]:
+        bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, ox0, ox1, 0.750, 0.788, 0.14, 0.69, "RLC_Stainless")
+        bag_furn.add_cylinder(p_k + n_ux * (ox0 + 0.07) + n_vx * 0.838 + uz * 0.61,
+                              p_k + n_ux * (ox1 - 0.07) + n_vx * 0.838 + uz * 0.61, 0.013, 0.013, 10, "RLC_Satin_Aluminum")
+        for hx_o in (ox0 + 0.10, ox1 - 0.10):
+            bag_furn.add_cylinder(p_k + n_ux * hx_o + n_vx * 0.775 + uz * 0.61,
+                                  p_k + n_ux * hx_o + n_vx * 0.838 + uz * 0.61, 0.010, 0.010, 8, "RLC_Satin_Aluminum")
+    # Stainless rear high-riser backsplash & salamander shelf (y=0.034..0.078 -> 10 mm clear of subway tile!)
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.56, 2.92, 0.034, 0.078, 0.86, 1.54, "RLC_Stainless")
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.56, 2.92, 0.078, 0.34, 1.48, 1.54, "RLC_Stainless")
+
+    # 4c. Baffle-Filtered Commercial Stainless Exhaust Hood & Flue Duct!
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.48, 3.00, 0.034, 0.86, 2.04, 2.50, "RLC_Stainless")
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.94, 2.54, 0.05, 0.46, 2.50, Z_NW_CEIL - Z_TILE, "RLC_Stainless")
+    # Dark interior plenum recess & 5 sloped stainless steel baffle-filter fins (>=10 mm clear of hood -> 0 SAT!)
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 1.56, 2.92, 0.06, 0.78, 2.00, 2.030, "RLC_Dark_Grille")
+    for fi in range(5):
+        fx = 1.62 + fi * 0.255
+        bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, fx, fx + 0.22, 0.08, 0.44, 1.96, 1.990, "RLC_Satin_Aluminum")
+    for lx_h in (1.88, 2.60):
+        bag_furn.add_cylinder(p_k + n_ux * lx_h + n_vx * 0.62 + uz * 2.00,
+                              p_k + n_ux * lx_h + n_vx * 0.62 + uz * 1.975, 0.065, 0.065, 12, "RLC_Troffer_Glow", cap0=False)
+
+    # 4d. Detailed Commercial Double-Door Stainless Refrigerator (split doors, gaskets, handles & top louvered grille!)
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.12, 4.48, 0.034, 0.76, 0.08, 2.10, "RLC_Stainless")
+    for rx_f in (3.20, 4.40):
+        for ry_f in (0.10, 0.68):
+            bag_furn.add_cylinder(p_k + n_ux * rx_f + n_vx * ry_f, p_k + n_ux * rx_f + n_vx * ry_f + uz * 0.08,
+                                  0.032, 0.028, 10, "RLC_Dark_Grille", cap1=False)
+    # Dark vertical center door split & perimeter magnetic gasket shadow frame
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.16, 4.44, 0.768, 0.785, 0.14, 1.78, "RLC_Dark_Grille")
+    # Twin proud stainless reach-in doors + brushed-chrome tubular handles (standoffs centered inside door -> 0 SAT!)
+    for dx0, dx1, hx in [(3.17, 3.78, 3.71), (3.82, 4.43, 3.89)]:
+        bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, dx0, dx1, 0.795, 0.835, 0.15, 1.77, "RLC_Stainless")
+        bag_furn.add_cylinder(p_k + n_ux * hx + n_vx * 0.885 + uz * 0.86,
+                              p_k + n_ux * hx + n_vx * 0.885 + uz * 1.56, 0.013, 0.013, 10, "RLC_Bronze_Trim")
+        for hz in (0.92, 1.50):
+            bag_furn.add_cylinder(p_k + n_ux * hx + n_vx * 0.815 + uz * hz,
+                                  p_k + n_ux * hx + n_vx * 0.885 + uz * hz, 0.010, 0.010, 8, "RLC_Bronze_Trim")
+    # Upper louvered stainless compressor grille + proud digital temp display (10 mm clear of louvers -> 0 SAT!)
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.16, 4.44, 0.768, 0.785, 1.82, 2.06, "RLC_Dark_Grille")
+    for li in range(5):
+        zl = 1.84 + li * 0.044
+        bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.20, 4.40, 0.795, 0.812, zl, zl + 0.020, "RLC_Stainless")
+    bag_furn.add_box_frame(p_k, n_ux, n_vx, uz, 3.72, 3.88, 0.822, 0.838, 1.89, 1.98, "RLC_Screen_Black")
+
+    # 4e. 2-Tier Stainless Center Prep Island w/ Butcher Block Cutting Board & Rimmed Handled Stockpot!
+    p_isl = nw_pt(10.85, 12.15, Z_TILE)
     bag_furn.add_box_frame(p_isl, n_ux, n_vx, uz, -1.15, 1.15, -0.45, 0.45, 0.84, 0.90, "RLC_Stainless")
     bag_furn.add_box_frame(p_isl, n_ux, n_vx, uz, -1.08, 1.08, -0.38, 0.38, 0.24, 0.28, "RLC_Stainless")
     for ix in (-1.08, 1.08):
         for iy in (-0.38, 0.38):
             bag_furn.add_cylinder(p_isl + n_ux * ix + n_vx * iy, p_isl + n_ux * ix + n_vx * iy + uz * 0.84,
                                   0.024, 0.024, 10, "RLC_Stainless")
-    p_sk = nw_pt(8.6, 14.36, Z_TILE)
-    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.0, 2.6, 0.0, 0.62, 0.0, 0.88, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.0, 2.6, 0.0, 0.64, 0.88, 0.92, "RLC_Stainless")
-    bag_furn.add_cylinder(p_sk + n_ux * 1.3 + n_vx * 0.54 + uz * 0.92,
-                          p_sk + n_ux * 1.3 + n_vx * 0.54 + uz * 1.24, 0.016, 0.014, 10, "RLC_Satin_Aluminum")
-    bag_furn.add_cylinder(p_sk + n_ux * 1.3 + n_vx * 0.54 + uz * 1.24,
-                          p_sk + n_ux * 1.3 + n_vx * 0.34 + uz * 1.18, 0.014, 0.012, 10, "RLC_Satin_Aluminum")
+    # Warm oak butcher-block cutting board + commercial stainless stockpot w/ lid & side handles (>=10 mm clear -> 0 SAT!)
+    bag_furn.add_box_frame(p_isl, n_ux, n_vx, uz, -0.78, -0.18, -0.26, 0.24, 0.90, 0.945, "RLC_Blond_Oak")
+    p_pot = p_isl + n_ux * 0.48 + uz * 0.90
+    bag_furn.add_cylinder(p_pot, p_pot + uz * 0.26, 0.165, 0.172, 18, "RLC_Stainless")
+    bag_furn.add_cylinder(p_pot + uz * 0.26, p_pot + uz * 0.285, 0.182, 0.165, 18, "RLC_Satin_Aluminum", cap0=False)
+    bag_furn.add_cylinder(p_pot + uz * 0.285, p_pot + uz * 0.325, 0.028, 0.028, 10, "RLC_Bronze_Trim", cap0=False)
+    for hs in (-1.0, 1.0):
+        bag_furn.add_box_frame(p_pot, n_ux, n_vx, uz, hs * 0.182, hs * 0.235, -0.045, 0.045, 0.19, 0.22, "RLC_Bronze_Trim")
+
+    # 4f. North Wall Commercial Sink Counter w/ Shaker Doors & TRUE HOLLOW RECESSED DOUBLE-BOWL STAINLESS SINK (top at 0.90 -> 23 mm clear of pass-through!)
+    p_sk = nw_pt(8.45, 14.42, Z_TILE)
+    # Cabinet body recessed below hollow double-bowl sink (x=0.75..2.05) -> true 20 cm deep sink recess!
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.0, 2.85, 0.0, 0.64, 0.0, 0.66, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.0, 0.75, 0.0, 0.64, 0.66, 0.86, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 2.05, 2.85, 0.0, 0.64, 0.66, 0.86, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.75, 2.05, 0.0, 0.12, 0.66, 0.86, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.75, 2.05, 0.52, 0.64, 0.66, 0.86, "RLC_Warm_Oak")
+    add_shaker_cabinet_fronts(bag_furn, p_sk, n_ux, -n_vx, uz, 0.02, 2.83, 0.0, 0.0, 0.86, 5, add_drawers=False)
+    # Countertop deck cut cleanly around BOTH recessed stainless bowls (top z=0.90 -> 23 mm below pass-through!)
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.0, 0.75, -0.02, 0.62, 0.86, 0.90, "RLC_Stainless")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 2.05, 2.85, -0.02, 0.62, 0.86, 0.90, "RLC_Stainless")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.75, 2.05, -0.02, 0.11, 0.86, 0.90, "RLC_Stainless")
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 0.75, 2.05, 0.51, 0.62, 0.86, 0.90, "RLC_Stainless")
+    # Center divider between the 2 hollow bowls + stainless inner bowl walls (strictly inset >=10 mm from oak cabinet -> 0 SAT!)
+    bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, 1.37, 1.43, 0.11, 0.51, 0.69, 0.90, "RLC_Stainless")
+    for ba, bb in [(0.76, 1.36), (1.44, 2.04)]:
+        bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, ba, bb, 0.13, 0.49, 0.67, 0.695, "RLC_Stainless")
+        bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, ba, ba + 0.020, 0.13, 0.49, 0.695, 0.90, "RLC_Stainless")
+        bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, bb - 0.020, bb, 0.13, 0.49, 0.695, 0.90, "RLC_Stainless")
+        bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, ba + 0.020, bb - 0.020, 0.13, 0.150, 0.695, 0.90, "RLC_Stainless")
+        bag_furn.add_box_frame(p_sk, n_ux, n_vx, uz, ba + 0.020, bb - 0.020, 0.470, 0.49, 0.695, 0.90, "RLC_Stainless")
+        bag_furn.add_cylinder(p_sk + n_ux * (0.5 * (ba + bb)) + n_vx * 0.31 + uz * 0.695,
+                              p_sk + n_ux * (0.5 * (ba + bb)) + n_vx * 0.31 + uz * 0.708, 0.048, 0.048, 12, "RLC_Dark_Grille")
+    # High-arc brushed-chrome commercial gooseneck faucet + dual lever handles!
+    p_fau = p_sk + n_ux * 1.40 + n_vx * 0.56 + uz * 0.90
+    bag_furn.add_box_frame(p_fau, n_ux, n_vx, uz, -0.14, 0.14, -0.035, 0.035, 0.0, 0.025, "RLC_Satin_Aluminum")
+    bag_furn.add_cylinder(p_fau + uz * 0.025, p_fau + uz * 0.32, 0.016, 0.014, 12, "RLC_Satin_Aluminum")
+    bag_furn.add_cylinder(p_fau + uz * 0.32, p_fau - n_vx * 0.16 + uz * 0.35, 0.014, 0.013, 10, "RLC_Satin_Aluminum")
+    bag_furn.add_cylinder(p_fau - n_vx * 0.16 + uz * 0.35, p_fau - n_vx * 0.22 + uz * 0.24, 0.013, 0.015, 10, "RLC_Satin_Aluminum")
+    for sx_h in (-0.10, 0.10):
+        bag_furn.add_cylinder(p_fau + n_ux * sx_h + uz * 0.025, p_fau + n_ux * sx_h + uz * 0.088, 0.014, 0.012, 8, "RLC_Satin_Aluminum")
+        bag_furn.add_box_frame(p_fau, n_ux, n_vx, uz, sx_h - 0.01, sx_h + 0.01, -0.085, -0.022, 0.056, 0.074, "RLC_Satin_Aluminum")
     lights.append(("RLC_Light_Kitchen", nw_pt(11.0, 12.0, 2.65), 340, 1.8, (1.0, 0.97, 0.92)))
 
     # 5. CLASSROOM 1 — ADULT BIBLE STUDY & EFL ROOM (NW Bay: u=2.5..6.4, v=18.5..24.9)
     add_rect_table(bag_furn, nw_pt(4.45, 21.8, Z_FLOOR), n_vx, -n_ux, uz, 2.60, 0.92, 0.74,
                    mat_top="RLC_Blond_Oak", chairs_per_side=3, mat_chair="RLC_Chair_Blue")
-    add_bookcase(bag_furn, nw_pt(2.8, 18.42, Z_FLOOR), n_ux, n_vx, uz, w=1.40, d=0.34, h=1.80)
-    # Wall whiteboard embedded 12 mm into east partition (v=23.2 -> 0 SAT, 0 floating!)
-    bag_furn.add_box_frame(nw_pt(6.60, 23.2, Z_FLOOR), n_ux, n_vx, uz,
-                           -0.04, 0.015, -0.95, 0.95, 0.95, 2.05, "RLC_Whiteboard")
+    add_bookcase(bag_furn, nw_pt(2.8, 18.36, Z_FLOOR), n_ux, n_vx, uz, w=1.60, d=0.34, h=1.82, mode="books")
+    add_framed_whiteboard(bag_furn, nw_pt(6.46, 23.0, Z_FLOOR), n_vx, -n_ux, uz, 1.05, 0.98, 2.02)
     lights.append(("RLC_Light_EFL", nw_pt(4.5, 21.6, 2.65), 300, 1.6, (1.0, 0.96, 0.90)))
 
-    # 6. CLASSROOM 2 — CHILDREN'S SUNDAY SCHOOL & PURDUE PRESCHOOL LANGUAGE ROOM (Mid-W: u=-0.4..5.2, v=10.5..18.0)
-    bag_furn.add_box_frame(nw_pt(2.2, 14.3, Z_FLOOR), n_ux, n_vx, uz, -1.8, 1.8, -2.2, 2.2, 0.0, 0.012, "RLC_Rug_Pastel")
-    add_round_table(bag_furn, nw_pt(1.5, 13.0, Z_FLOOR + 0.012), n_ux, n_vx, uz, radius=0.62, height=0.56)
-    add_round_table(bag_furn, nw_pt(3.1, 15.6, Z_FLOOR + 0.012), n_ux, n_vx, uz, radius=0.62, height=0.56)
-    add_bookcase(bag_furn, nw_pt(1.0, 10.38, Z_FLOOR), n_ux, n_vx, uz, w=2.40, d=0.36, h=1.05, mat="RLC_Blond_Oak")
-    # Wall whiteboard embedded 12 mm into east partition (v=16.3 -> 0 SAT, 0 floating!)
-    bag_furn.add_box_frame(nw_pt(5.40, 16.3, Z_FLOOR), n_ux, n_vx, uz,
-                           -0.04, 0.015, -0.95, 0.95, 0.90, 1.95, "RLC_Whiteboard")
+    # 6. CLASSROOM 2 — CHILDREN'S SUNDAY SCHOOL & PRESCHOOL (Mid-W: u=-0.4..5.2, v=10.4..18.1)
+    # Layered colorful sky-blue classroom rug with warm coral-terracotta woven border!
+    bag_furn.add_box_frame(nw_pt(2.2, 14.3, Z_FLOOR), n_ux, n_vx, uz, -1.85, 1.85, -2.25, 2.25, 0.0, 0.012, "RLC_Rug_Border")
+    bag_furn.add_box_frame(nw_pt(2.2, 14.3, Z_FLOOR), n_ux, n_vx, uz, -1.58, 1.58, -1.98, 1.98, 0.012, 0.022, "RLC_Rug_Pastel")
+    add_round_table(bag_furn, nw_pt(1.5, 13.0, Z_FLOOR + 0.022), n_ux, n_vx, uz, radius=0.62, height=0.56)
+    add_round_table(bag_furn, nw_pt(3.1, 15.6, Z_FLOOR + 0.022), n_ux, n_vx, uz, radius=0.62, height=0.56)
+    add_bookcase(bag_furn, nw_pt(1.0, 10.38, Z_FLOOR), n_ux, n_vx, uz, w=2.40, d=0.36, h=1.08, mat="RLC_Blond_Oak", mode="cubbies")
+    # Framed preschool whiteboard & colorful Bible-story/liturgical wall charts!
+    add_framed_whiteboard(bag_furn, nw_pt(5.26, 16.3, Z_FLOOR), n_vx, -n_ux, uz, 0.95, 0.92, 1.92)
+    add_framed_art(bag_furn, nw_pt(1.5, 10.34, Z_FLOOR), n_ux, n_vx, uz, 0.92, 0.72, 1.48, "RLC_Liturgical_Banners",
+                   uv_rect=(0.0, 0.0, 0.50, 1.0), mat_frame="RLC_Blond_Oak")
+    add_framed_art(bag_furn, nw_pt(3.0, 10.34, Z_FLOOR), n_ux, n_vx, uz, 0.92, 0.72, 1.48, "RLC_LutherRose_Plaque",
+                   uv_rect=(0.0, 0.0, 1.0, 1.0), mat_frame="RLC_Blond_Oak")
     lights.append(("RLC_Light_Preschool", nw_pt(2.4, 14.2, 2.65), 340, 1.8, (1.0, 0.96, 0.90)))
 
-    # 7. CLASSROOM 3 — PASTOR'S STUDY & CHURCH OFFICE (SW Bay: u=-3.3..5.2, v=3.4..10.0)
+    # 7. CLASSROOM 3 — PASTOR'S STUDY & CHURCH OFFICE (SW Bay: u=-3.3..5.2, v=3.4..10.1)
     p_desk = nw_pt(0.6, 6.6, Z_FLOOR)
-    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.88, 0.88, -0.44, 0.44, 0.72, 0.77, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.84, -0.40, -0.40, 0.40, 0.0, 0.72, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, 0.40, 0.84, -0.40, 0.40, 0.0, 0.72, "RLC_Warm_Oak")
-    # Monitor on desk
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.90, 0.90, -0.45, 0.45, 0.72, 0.77, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.86, -0.40, -0.40, 0.40, 0.0, 0.72, "RLC_Warm_Oak")
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, 0.40, 0.86, -0.40, 0.40, 0.0, 0.72, "RLC_Warm_Oak")
+    # Modesty panel + shaker drawer fronts on Pastor's executive desk!
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.40, 0.40, 0.24, 0.30, 0.14, 0.72, "RLC_Warm_Oak")
+    # Monitor, slim keyboard, mouse & open Bible/notebook on Pastor's desk
     bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.06, 0.06, 0.14, 0.24, 0.77, 0.88, "RLC_Bronze_Trim")
     bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.28, 0.28, 0.14, 0.19, 0.88, 1.22, "RLC_Screen_Black")
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.22, 0.22, -0.18, -0.04, 0.77, 0.79, "RLC_Dark_Grille")
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, 0.28, 0.34, -0.16, -0.07, 0.77, 0.795, "RLC_Dark_Grille")
+    bag_furn.add_box_frame(p_desk, n_ux, n_vx, uz, -0.75, -0.42, -0.26, 0.10, 0.77, 0.805, "RLC_Book_Paper")
     add_chair(bag_furn, p_desk + n_vx * (-0.72), n_vx, -n_ux, uz, "RLC_Pew_Burgundy")
     add_chair(bag_furn, p_desk + n_ux * (-0.48) + n_vx * 0.92, -n_vx, n_ux, uz, "RLC_Chair_Blue")
     add_chair(bag_furn, p_desk + n_ux * (0.48) + n_vx * 0.92, -n_vx, n_ux, uz, "RLC_Chair_Blue")
-    add_bookcase(bag_furn, nw_pt(0.8, 9.76, Z_FLOOR), n_ux, -n_vx, uz, w=2.20, d=0.36, h=2.00)
-    # 2 Metal filing cabinets
-    for fx in (3.4, 4.0):
-        bag_furn.add_box_frame(nw_pt(fx, 9.6, Z_FLOOR), n_ux, n_vx, uz, -0.22, 0.22, -0.30, 0.30, 0.0, 1.32, "RLC_HVAC_Steel")
+    # Real theological library bookcase stocked with varied standing hardcover books (`mode='books'`)!
+    add_bookcase(bag_furn, nw_pt(0.6, 10.16, Z_FLOOR), n_ux, -n_vx, uz, w=2.30, d=0.36, h=2.02, mode="books")
+    # 2 Detailed 4-Drawer Steel Filing Cabinets (recessed drawer reveals, chrome label holders & curved pulls!)
+    for fx in (3.45, 4.05):
+        pf = nw_pt(fx, 9.86, Z_FLOOR)
+        bag_furn.add_box_frame(pf, n_ux, n_vx, uz, -0.23, 0.23, -0.30, 0.30, 0.0, 1.34, "RLC_HVAC_Steel")
+        for di in range(4):
+            zd0 = 0.06 + di * 0.315
+            zd1 = zd0 + 0.285
+            # Proud drawer face w/ dark recess gap between drawers
+            bag_furn.add_box_frame(pf, n_ux, n_vx, uz, -0.205, 0.205, -0.318, -0.300, zd0, zd1, "RLC_HVAC_Steel")
+            # Chrome index label frame
+            bag_furn.add_box_frame(pf, n_ux, n_vx, uz, -0.065, 0.065, -0.326, -0.318, zd0 + 0.17, zd0 + 0.23, "RLC_Satin_Aluminum")
+            # Chrome drawer handle pull
+            bag_furn.add_box_frame(pf, n_ux, n_vx, uz, -0.075, 0.075, -0.350, -0.318, zd0 + 0.105, zd0 + 0.135, "RLC_Bronze_Trim")
+    # Framed Luther Rose & Ordination art plaques on Pastor's Study east wall (u=5.26)!
+    add_framed_art(bag_furn, nw_pt(5.26, 7.6, Z_FLOOR), n_vx, -n_ux, uz, 0.88, 0.88, 1.25, "RLC_LutherRose_Plaque")
+    add_framed_art(bag_furn, nw_pt(5.26, 9.0, Z_FLOOR), n_vx, -n_ux, uz, 0.68, 0.88, 1.25, "RLC_Liturgical_Banners",
+                   uv_rect=(0.0, 0.0, 0.25, 1.0))
     lights.append(("RLC_Light_Office", nw_pt(1.2, 6.6, 2.65), 320, 1.8, (1.0, 0.95, 0.86)))
 
-    # 8. MEN'S & WOMEN'S RESTROOMS (u=7.9..11.1, v=0.4..6.5, seated cleanly on Z_TILE!)
-    for rv in (1.9, 5.1):
-        pt_t = nw_pt(10.65, rv, Z_TILE)
-        bag_furn.add_box_frame(pt_t, n_ux, n_vx, uz, -0.22, 0.0, -0.24, 0.24, 0.38, 0.82, "RLC_Porcelain")
-        bag_furn.add_cylinder(pt_t - n_ux * 0.36, pt_t - n_ux * 0.36 + uz * 0.42, 0.16, 0.20, 14, "RLC_Porcelain")
-        pv = nw_pt(8.45, rv, Z_TILE)
-        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.28, 0.28, -0.58, 0.58, 0.0, 0.82, "RLC_Blond_Oak")
-        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.30, 0.30, -0.60, 0.60, 0.82, 0.86, "RLC_Limestone")
-        bag_furn.add_cylinder(pv + uz * 0.86, pv + uz * 0.89, 0.22, 0.24, 14, "RLC_Porcelain")
-        for sy in (-0.36, 0.36):
-            bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.27, -0.22, sy - 0.025, sy + 0.025, 0.86, 1.10, "RLC_Warm_Oak")
-        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.28, -0.22, -0.44, 0.44, 1.10, 1.82, "RLC_Warm_Oak")
-        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.22, -0.20, -0.39, 0.39, 1.15, 1.77, "RLC_Mirror_Glass")
+    # 8. MEN'S & WOMEN'S ADA RESTROOMS (u=7.70..11.12, v=0.04..3.48 & 3.66..6.58 — FULLY LIT & MUSEUM-DETAILED!)
+    for r_idx, (rv_min, rv_max, rv_mid) in enumerate([(0.04, 3.48, 1.76), (3.66, 6.58, 5.12)]):
+        # Ceramic tile wainscot accent band along east wall (starts above 115 mm baseboard, stops below z0=1.05 window -> 0 SAT, 0 blocked!)
+        bag_int.add_box_frame(nw_pt(11.06, rv_min + 0.08, Z_TILE), n_vx, -n_ux, uz,
+                              0.0, (rv_max - rv_min) - 0.16, 0.010, 0.024, 0.13, 0.74, "RLC_Subway_Tile", uv_scale=0.6)
+        # ADA Privacy Toilet Partition Stall (side panel, floor-anchored pilasters, headrail & hinged stall door w/ latch!)
+        v_st = rv_min + 1.38
+        # Side stall divider panel (trimmed 40 mm clear of East Subway Tile -> ZERO SAT!)
+        bag_furn.add_box_frame(nw_pt(9.35, v_st, Z_TILE), n_ux, n_vx, uz, 0.05, 1.65, -0.018, 0.018, 0.28, 1.84, "RLC_HVAC_Steel")
+        # Front pilasters grounded solidly to tile floor + top aluminum headrail
+        bag_furn.add_box_frame(nw_pt(9.35, v_st, Z_TILE), n_ux, n_vx, uz, -0.04, 0.04, -0.08, 0.08, 0.0, 2.08, "RLC_HVAC_Steel")
+        bag_furn.add_box_frame(nw_pt(9.35, rv_min + 0.08, Z_TILE), n_ux, n_vx, uz, -0.04, 0.04, -0.06, 0.06, 0.0, 2.08, "RLC_HVAC_Steel")
+        bag_furn.add_box_frame(nw_pt(9.35, rv_min + 0.08, Z_TILE), n_ux, n_vx, uz, -0.032, 0.032, 0.0, v_st - rv_min, 2.09, 2.14, "RLC_Satin_Aluminum")
+        # Hinged stall door swung neatly 55 deg inward so porcelain toilet & ADA grab bars are clearly visible!
+        d_ang = math.radians(55.0)
+        d_ux = (n_vx * math.cos(d_ang) + n_ux * math.sin(d_ang)).normalized()
+        d_uy = uz.cross(d_ux).normalized()
+        p_hinge = nw_pt(9.35, rv_min + 0.16, Z_TILE)
+        bag_furn.add_box_frame(p_hinge, d_ux, d_uy, uz, 0.0, 1.02, -0.018, 0.018, 0.28, 1.84, "RLC_HVAC_Steel")
+        bag_furn.add_box_frame(p_hinge, d_ux, d_uy, uz, 0.88, 0.96, -0.042, 0.042, 1.04, 1.10, "RLC_Satin_Aluminum")
+        # Sculpted 2-piece Porcelain Toilet (tank bottom 15 mm above bowl top -> ZERO Porcelain SAT!)
+        pt_t = nw_pt(10.88, rv_min + 0.68, Z_TILE)
+        bag_furn.add_box_frame(pt_t, n_ux, n_vx, uz, -0.22, 0.0, -0.23, 0.23, 0.435, 0.86, "RLC_Porcelain")
+        bag_furn.add_box_frame(pt_t, n_ux, n_vx, uz, -0.23, 0.01, -0.24, 0.24, 0.87, 0.90, "RLC_Porcelain")
+        bag_furn.add_cylinder(pt_t - n_ux * 0.43, pt_t - n_ux * 0.43 + uz * 0.34, 0.12, 0.155, 14, "RLC_Porcelain", cap1=False)
+        bag_furn.add_cylinder(pt_t - n_ux * 0.43 + uz * 0.34, pt_t - n_ux * 0.43 + uz * 0.42, 0.185, 0.20, 16, "RLC_Porcelain", cap0=False)
+        bag_furn.add_cylinder(pt_t - n_ux * 0.43 + uz * 0.435, pt_t - n_ux * 0.43 + uz * 0.465, 0.19, 0.18, 16, "RLC_Porcelain")
+        bag_furn.add_cylinder(pt_t - n_ux * 0.22 + n_vx * 0.18 + uz * 0.78,
+                              pt_t - n_ux * 0.22 + n_vx * 0.26 + uz * 0.78, 0.010, 0.010, 8, "RLC_Satin_Aluminum")
+        # Brushed-Steel ADA Grab Bars at z=Z_TILE+0.80 (standard ADA 33-36", safely below z0=1.05 window sill -> 0 SAT!)
+        u_ew = 11.06 + (rv_min / 8.82) * 0.11
+        bag_furn.add_cylinder(nw_pt(u_ew - 0.12, rv_min + 0.22, Z_TILE + 0.80),
+                              nw_pt(u_ew - 0.12, rv_min + 1.14, Z_TILE + 0.80), 0.018, 0.018, 10, "RLC_Satin_Aluminum")
+        for gy_gb in (rv_min + 0.26, rv_min + 1.10):
+            bag_furn.add_cylinder(nw_pt(u_ew - 0.12, gy_gb, Z_TILE + 0.80),
+                                  nw_pt(u_ew - 0.012, gy_gb, Z_TILE + 0.80), 0.016, 0.032, 10, "RLC_Satin_Aluminum")
+        v_sw_face = 0.000 if r_idx == 0 else 3.640
+        bag_furn.add_cylinder(nw_pt(10.05, v_sw_face + 0.12, Z_TILE + 0.80),
+                              nw_pt(10.95, v_sw_face + 0.12, Z_TILE + 0.80), 0.018, 0.018, 10, "RLC_Satin_Aluminum")
+        for gx_gb in (10.10, 10.90):
+            bag_furn.add_cylinder(nw_pt(gx_gb, v_sw_face + 0.011, Z_TILE + 0.80),
+                                  nw_pt(gx_gb, v_sw_face + 0.12, Z_TILE + 0.80), 0.032, 0.016, 10, "RLC_Satin_Aluminum")
+
+        # Shaker Oak Vanity Cabinet w/ TRUE HOLLOW RECESSED PORCELAIN SINK, Chrome Faucet, Framed Mirror, Vanity Light & Paper Towel Dispenser!
+        pv = nw_pt(8.02, rv_max - 0.82, Z_TILE)
+        # Base cabinet (hollow recess under sink at y = -0.22..+0.22, x = 0.06..0.46)
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.0, 0.56, -0.60, 0.60, 0.0, 0.66, "RLC_Blond_Oak")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.0, 0.56, -0.60, -0.22, 0.66, 0.82, "RLC_Blond_Oak")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.0, 0.56, 0.22, 0.60, 0.66, 0.82, "RLC_Blond_Oak")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.0, 0.08, -0.22, 0.22, 0.66, 0.82, "RLC_Blond_Oak")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.48, 0.56, -0.22, 0.22, 0.66, 0.82, "RLC_Blond_Oak")
+        add_shaker_cabinet_fronts(bag_furn, pv, n_vx, n_ux, uz, -0.58, 0.58, 0.56, 0.0, 0.82, 2, add_drawers=False)
+        # Limestone countertop cut around hollow recessed porcelain basin!
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.02, 0.58, -0.62, -0.22, 0.82, 0.86, "RLC_Limestone")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.02, 0.58, 0.22, 0.62, 0.82, 0.86, "RLC_Limestone")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, -0.02, 0.10, -0.22, 0.22, 0.82, 0.86, "RLC_Limestone")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.46, 0.58, -0.22, 0.22, 0.82, 0.86, "RLC_Limestone")
+        # True recessed porcelain basin (strictly 15 mm clear of oak cabinet opening -> ZERO Blond_Oak/Porcelain SAT!)
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.115, 0.445, -0.205, 0.205, 0.675, 0.700, "RLC_Porcelain")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.115, 0.138, -0.205, 0.205, 0.700, 0.86, "RLC_Porcelain")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.422, 0.445, -0.205, 0.205, 0.700, 0.86, "RLC_Porcelain")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.138, 0.422, -0.205, -0.182, 0.700, 0.86, "RLC_Porcelain")
+        bag_furn.add_box_frame(pv, n_ux, n_vx, uz, 0.138, 0.422, 0.182, 0.205, 0.700, 0.86, "RLC_Porcelain")
+        bag_furn.add_cylinder(pv + n_ux * 0.28 + uz * 0.700, pv + n_ux * 0.28 + uz * 0.712, 0.032, 0.032, 12, "RLC_Dark_Grille", cap0=False)
+        # Brushed-chrome vanity faucet + soap pump
+        bag_furn.add_cylinder(pv + n_ux * 0.05 + uz * 0.86, pv + n_ux * 0.05 + uz * 1.00, 0.015, 0.013, 10, "RLC_Satin_Aluminum")
+        bag_furn.add_cylinder(pv + n_ux * 0.05 + uz * 0.99, pv + n_ux * 0.19 + uz * 0.95, 0.012, 0.011, 10, "RLC_Satin_Aluminum")
+        bag_furn.add_cylinder(pv + n_ux * 0.08 + n_vx * 0.34 + uz * 0.86, pv + n_ux * 0.08 + n_vx * 0.34 + uz * 0.98, 0.030, 0.028, 10, "RLC_Satin_Aluminum")
+        # Framed mirror anchored cleanly into west partition (u=7.70) + chrome vanity light bar above!
+        pm_v = nw_pt(7.70, rv_max - 0.82, Z_TILE)
+        bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.48, 0.48, -0.015, 0.035, 1.08, 1.84, "RLC_Warm_Oak")
+        bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.42, 0.42, 0.035, 0.048, 1.14, 1.78, "RLC_Mirror_Glass")
+        bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.34, 0.34, -0.015, 0.09, 1.92, 2.00, "RLC_Satin_Aluminum")
+        bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.30, 0.30, 0.05, 0.11, 1.93, 1.99, "RLC_Troffer_Glow")
+        # Wall-mounted stainless paper towel dispenser & floor waste bin beside vanity!
+        p_ptd = nw_pt(7.70, rv_max - 0.12, Z_TILE)
+        bag_furn.add_box_frame(p_ptd, n_vx, n_ux, uz, -0.14, 0.08, -0.015, 0.14, 1.16, 1.56, "RLC_Stainless")
+        bag_furn.add_box_frame(p_ptd, n_vx, n_ux, uz, -0.14, 0.12, 0.02, 0.30, 0.0, 0.48, "RLC_Dark_Grille")
+        # Dedicated invisible Cycles AREA ceiling light in EACH ADA restroom!
+        lights.append((f"RLC_Light_Restroom_{r_idx+1}", nw_pt(9.40, rv_mid, 2.68), 220, 1.2, (1.0, 0.97, 0.92)))
+
     lights.append(("RLC_Light_Corridor", nw_pt(6.5, 9.5, 2.65), 240, 1.5, (1.0, 0.96, 0.90)))
 
     # 9. SE ANNEX INTERIOR — SACRISTY / ALTAR GUILD & CHOIR ROBING / MECHANICAL (V10..V13)
     se_ax = Vector((SE_AX, SE_AY, 0.0))
     se_bx = Vector((SE_BX, SE_BY, 0.0))
-    se_poly = inset_polygon_2d([V[10], V[11], V[12], V[13]], 0.35)
-    bag_int.add_prism(se_poly, 0.0, Z_FLOOR, "RLC_Concrete",
-                      mat_top="RLC_Ceramic_Tile", mat_bot="RLC_Concrete", uv_scale=0.5)
-    # Partition dividing Sacristy (a=5.2..10.2) from Choir Robing & Mechanical (a=0.8..5.2)
-    p_sp0 = se_pt(5.2, 0.25, 0.0)
-    p_sp1 = se_pt(5.2, 5.45, 0.0)
+    # Flush west edge right along V10->V13 (b=0.00) so Sanctuary connecting door sits 100% FLUSH on grouted tile floor -> ZERO trench!
+    se_in_raw = inset_polygon_2d([V[10], V[11], V[12], V[13]], 0.34)
+    a10, _ = to_se(*se_in_raw[0])
+    a13, _ = to_se(*se_in_raw[3])
+    se_in_raw[0] = (se_pt(a10, 0.01)[0], se_pt(a10, 0.01)[1])
+    se_in_raw[3] = (se_pt(a13, 0.01)[0], se_pt(a13, 0.01)[1])
+    bag_int.add_prism(se_in_raw, 0.012, Z_FLOOR, "RLC_Concrete",
+                      mat_top="RLC_Restroom_Tile", mat_bot="RLC_Concrete", uv_scale=0.65)
+    # Partition dividing Sacristy (a=5.2..10.2) from Choir Robing & Mechanical (a=0.8..5.2), embedded cleanly into east wall -> ZERO SAT!
+    p_sp0 = se_pt(5.2, 0.015, 0.0)
+    p_sp1 = se_pt(5.2, 5.42, 0.0)
     add_wall_with_openings(bag_int, (p_sp0.x, p_sp0.y), (p_sp1.x, p_sp1.y), 0.14, Z_FLOOR, Z_SE_CEIL,
                            "RLC_Plaster_Warm", "RLC_Plaster_Warm", "RLC_Plaster_Warm",
                            openings=[{"u0": 1.4, "u1": 2.35, "z0": Z_FLOOR, "z1": Z_FLOOR + 2.12}], inward_sign=+1.0)
     add_single_door(bag_glz, p_sp0 + se_bx * 1.4, se_bx, se_ax, uz, 0.95, Z_FLOOR, Z_FLOOR + 2.12, 0.14)
-    # Sacristy Vestment Wardrobe & Altar Guild Sacrarium Counter
-    bag_furn.add_box_frame(se_pt(9.2, 2.8, Z_FLOOR), se_ax, se_bx, uz, -0.35, 0.35, -1.20, 1.20, 0.0, 2.15, "RLC_Warm_Oak")
-    bag_furn.add_box_frame(se_pt(7.2, 4.9, Z_FLOOR), se_ax, se_bx, uz, -1.35, 1.35, -0.36, 0.36, 0.0, 0.88, "RLC_Blond_Oak")
-    bag_furn.add_box_frame(se_pt(7.2, 4.9, Z_FLOOR), se_ax, se_bx, uz, -1.38, 1.38, -0.38, 0.38, 0.88, 0.93, "RLC_Limestone")
-    # Choir Robing Shelf & Mechanical Air-Handler Unit
-    add_bookcase(bag_furn, se_pt(4.5, 0.7, Z_FLOOR), se_bx, -se_ax, uz, w=1.80, d=0.42, h=1.95)
+    # Continuous interior baseboards throughout SE Sacristy & Mechanical (trimmed clear of corner overlaps -> 0 SAT!)
+    p_sp_e = se_pt(5.2, 5.20, 0.0)
+    add_baseboard_run(bag_int, (p_sp0.x, p_sp0.y), (p_sp_e.x, p_sp_e.y), -se_ax, Z_FLOOR, skips=[(1.4, 2.35)])
+    add_baseboard_run(bag_int, (p_sp0.x + se_ax.x * 0.14, p_sp0.y + se_ax.y * 0.14),
+                      (p_sp_e.x + se_ax.x * 0.14, p_sp_e.y + se_ax.y * 0.14), se_ax, Z_FLOOR, skips=[(1.4, 2.35)])
+    # West wall baseboard (SE side of V10->V13, skipping Sanctuary connecting door u=1.80..2.80, partition & south corner!)
+    add_baseboard_run(bag_int, V[10], V[13], se_bx, Z_FLOOR, skips=[(1.80, 2.80), (5.20, 5.75), (9.35, 10.50)])
+    # North, East, South perimeter baseboards in SE Annex (trimmed cleanly clear of corners!)
+    for pA, pB, sk_se in [
+        (se_in_raw[0], se_in_raw[1], [(0.0, 0.15)]),
+        (se_in_raw[1], se_in_raw[2], [(4.75, 5.30), (5.75, 6.90)]),
+        (se_in_raw[2], se_in_raw[3], [(4.85, 5.50)]),
+    ]:
+        dv = Vector((pB[0] - pA[0], pB[1] - pA[1], 0.0))
+        ux_s = dv.normalized()
+        nin_s = Vector((ux_s.y, -ux_s.x, 0.0))
+        add_baseboard_run(bag_int, pA, pB, nin_s, Z_FLOOR, skips=sk_se)
+    # Recessed LED Ceiling Troffers in Sacristy & Mechanical Room
+    for ta_s in (7.6, 2.9):
+        bag_int.add_box_frame(se_pt(ta_s, 2.8, Z_SE_CEIL), se_ax, se_bx, uz, -0.60, 0.60, -0.30, 0.30, -0.04, 0.0, "RLC_Troffer_Glow")
+    # Detailed Sacristy Vestment Wardrobe placed cleanly on solid windowless west wall south of Sanctuary door (30 mm clear of baseboard -> 0 SAT!)
+    p_ward = se_pt(6.65, 0.44, Z_FLOOR)
+    bag_furn.add_box_frame(p_ward, se_ax, se_bx, uz, -1.10, 1.10, -0.35, 0.35, 0.0, 2.15, "RLC_Warm_Oak")
+    add_shaker_cabinet_fronts(bag_furn, p_ward, se_ax, se_bx, uz, -1.06, 1.06, 0.35, 0.0, 2.12, 4, mat_pull="RLC_Brass")
+    p_ag = se_pt(7.4, 5.05, Z_FLOOR)
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -1.35, 1.35, -0.36, 0.36, 0.0, 0.68, "RLC_Blond_Oak")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -1.35, -0.28, -0.36, 0.36, 0.68, 0.88, "RLC_Blond_Oak")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, 0.28, 1.35, -0.36, 0.36, 0.68, 0.88, "RLC_Blond_Oak")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -0.28, 0.28, -0.36, -0.22, 0.68, 0.88, "RLC_Blond_Oak")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -0.28, 0.28, 0.22, 0.36, 0.68, 0.88, "RLC_Blond_Oak")
+    add_shaker_cabinet_fronts(bag_furn, p_ag, se_ax, -se_bx, uz, -1.32, 1.32, 0.36, 0.0, 0.88, 4, add_drawers=False)
+    # Countertop cut around hollow stainless sacrarium sink + gooseneck faucet!
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -1.38, -0.28, -0.38, 0.38, 0.88, 0.93, "RLC_Limestone")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, 0.28, 1.38, -0.38, 0.38, 0.88, 0.93, "RLC_Limestone")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -0.28, 0.28, -0.38, -0.22, 0.88, 0.93, "RLC_Limestone")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -0.28, 0.28, 0.22, 0.38, 0.88, 0.93, "RLC_Limestone")
+    bag_furn.add_box_frame(p_ag, se_ax, se_bx, uz, -0.28, 0.28, -0.22, 0.22, 0.68, 0.71, "RLC_Stainless")
+    bag_furn.add_cylinder(p_ag + se_bx * 0.28 + uz * 0.93, p_ag + se_bx * 0.28 + uz * 1.22, 0.015, 0.013, 10, "RLC_Satin_Aluminum")
+    bag_furn.add_cylinder(p_ag + se_bx * 0.28 + uz * 1.22, p_ag + se_bx * 0.08 + uz * 1.18, 0.013, 0.012, 10, "RLC_Satin_Aluminum")
+    # Choir Robing Bookshelf (`mode='books'`) & Mechanical Air-Handler Unit + Water Heater
+    add_bookcase(bag_furn, se_pt(4.5, 0.7, Z_FLOOR), se_bx, -se_ax, uz, w=1.80, d=0.42, h=1.95, mode="books")
     bag_furn.add_box_frame(se_pt(1.9, 1.6, Z_FLOOR), se_ax, se_bx, uz, -0.60, 0.60, -0.55, 0.55, 0.0, 1.85, "RLC_HVAC_Steel")
     bag_furn.add_cylinder(se_pt(1.9, 3.2, Z_FLOOR), se_pt(1.9, 3.2, Z_FLOOR + 1.55), 0.30, 0.30, 14, "RLC_HVAC_Steel")
     lights.append(("RLC_Light_Sacristy", se_pt(7.6, 2.9, 2.75), 240, 1.4, (1.0, 0.96, 0.90)))

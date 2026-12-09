@@ -1,0 +1,56 @@
+{
+  "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+  "sha256": "13a263dc02102575cf6113bbe56ae45f541e1d201a47ff0117bbc06bf9bc1994",
+  "mesh_count": 6,
+  "total_verts": 32758,
+  "total_polys": 25937,
+  "light_count": 19,
+  "contract": {
+    "scene_ok": true,
+    "collection_ok": true,
+    "root_empty_ok": true,
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0,
+    "unparented": [],
+    "bad_lights": [],
+    "total_materials": 66,
+    "flat_materials": [],
+    "packed_images": [
+      "redeemer_antependium_purple.png",
+      "redeemer_liturgical_banners.png",
+      "redeemer_luther_rose.png",
+      "redeemer_stained_glass_gable.png",
+      "redeemer_stained_glass_side.png"
+    ],
+    "unpacked_images": []
+  },
+  "sat": {
+    "sat_4mm": {
+      "same": 0,
+      "opp": 0
+    },
+    "sat_6mm": {
+      "same": 0,
+      "opp": 0
+    },
+    "top_groups": [],
+    "samples": []
+  },
+  "closed_shell_normals": {
+    "closed_shells": 2893,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_islands": {
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "glazing_and_protrusions": {
+    "int_protrusions": 0,
+    "int_protrusion_samples": [],
+    "glazing_panes_checked": 178,
+    "blocked_glazing_count": 0,
+    "blocked_glazing_samples": []
+  }
+}
