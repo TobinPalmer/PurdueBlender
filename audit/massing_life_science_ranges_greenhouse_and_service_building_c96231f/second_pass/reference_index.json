@@ -1,0 +1,447 @@
+{
+  "building_id": "massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+  "building_name": "Life Science Ranges Greenhouse & Service Building (LSR)",
+  "official_codes": [
+    "LSR",
+    "Building 1110",
+    "4000-WADM-1110",
+    "Purdue GIS FID 915 (2026-10-26 snapshot) / live FID 914"
+  ],
+  "addresses": [
+    "180 S. Russell Street, West Lafayette, IN 47907-2043 (Purdue GIS FID 915/914)",
+    "915 Mitch Daniels Boulevard, West Lafayette, IN 47907 (Lilly Greenhouses & Plant Growth Facility mailing address)"
+  ],
+  "rank": 120,
+  "owner": "Rossen",
+  "mode": "exterior_only",
+  "compiled": "2026-12-09",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7/6)",
+  "local_frame": "Detailed building-local coordinates (metres, +X east, +Y north, +Z up above reference perimeter Class-2 ground datum Z0 = 188.870 m NAVD88 / 619.65 ftUS), centered on the FID 915/914 bounding-box midpoint placement_origin_xy_m = [-440.05172262549604, -545.2148990903459] (lat 40.422490, lon -86.918888). Campus world XYZ = (X_local - 440.0517, Y_local - 545.2149, Z_local). Bounded on West by S. Russell Street (opposite Ray W. Herrick Laboratories, 177 S. Russell St), on North-West by Ag Alumni Seed Phenotyping Facility (AAPF, 160 S. Russell St, separate GIS FID 915 live), on North by Life Science Plant and Soils Laboratory (LSPS, 150 S. Russell St, FID 916 live) & Lilly Hall of Life Sciences (LILY, FID 278), on East by Parking Lot 46 & Life Science Animal Building (LSA, 190 S. Russell St, FID 537), and on South by landscaped loop drive opposite Creighton Hall of Animal Sciences (CRTN, 270 S. Russell St).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Esri World Imagery Z20 Leaf-Off Orthophoto (IGIO 2023-02-11 3-Inch Source) & Local-XY / FID 915 Sub-Volume Overlay",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO) via Esri World Imagery + Purdue Campus GIS",
+      "author_license": "State of Indiana public orthophoto / Esri World Imagery research reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-02-11 (verified via MapServer/4 citation SRC_DATE=20230211, SRC_RES=0.0762 m, SRC_ACC=0.15 m; FID 915 edited 2026-08-31)",
+      "faces": [
+        "All 80 outer & 12 inner GIS footprint vertices (7,305.66 m2 net area)",
+        "West 1-story Brick Service Building flat roof & E-W connector to Range #8",
+        "Central North-South glazed connecting spine corridor & North LSPS/AAPF connector",
+        "Single-span E-W greenhouse ranges (#1, #3, #5, #7-#12) & 7-gable N-S South Block (Ranges #13-#14)",
+        "Post-2025 Phenotyping Greenhouse footprint (V71..V76 + H00..H11) & boundary exclusions (AAPF, LSPS, SE shed, W transformer pads)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          600.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 600.0,
+        "distance_m": 600.0,
+        "perspective": "near_nadir_orthophoto_and_calibrated_grid"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s01_esri_2023_z20_ortho_and_fid915_grid.jpg",
+      "dimensions_px": [
+        1600,
+        1004
+      ],
+      "bytes": 397591,
+      "sha256": "9a44b54b0894eda9be5a47edee50ba4bba2b8591ab514b392b2cec37785ae030"
+    },
+    {
+      "id": "S02",
+      "title": "USGS / Indiana Statewide 3DEP QL2 LiDAR Point Cloud (Tiles in2018_29951880_12 & in2018_29951885_12) \u2014 Plan DSM & 3 Cross-Sections",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+      "secondary_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / U.S. Geological Survey 3DEP",
+      "author_license": "Public domain (State of Indiana / USGS 3DEP)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-04-20 (EPSG:2968 NAD83 HARN Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "faces": [
+        "Perimeter Class-2 ground datum Z0 = 188.870 m NAVD88 (619.65 ftUS)",
+        "West 1-story Brick Service Building flat roof deck (+3.89 m) & parapet (+4.15 m)",
+        "Single-span E-W Greenhouse Ranges #1, #3, #5, #7-#12 (eaves +2.75 m, single ridges +5.28..+5.50 m)",
+        "South Block Ranges #13-#14 7 North-South Gables (4W + 2E wide gables: eave +4.20 m, ridge +6.60..6.61 m; central Spine Gable: ridge +5.20 m)",
+        "Central N-S Spine Corridor (+2.75 m eave, +3.65..+4.10 m ridge) & North Connector (+3.66..+6.46 m)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1000.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 1000.0,
+        "distance_m": 1000.0,
+        "perspective": "airborne_lidar_dsm_and_orthographic_sections"
+      },
+      "cache_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\refs\\lsr_lidar_2018.npz",
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s02_lidar_3dep_2018_heightmap_and_sections.jpg",
+      "dimensions_px": [
+        1560,
+        1080
+      ],
+      "bytes": 537737,
+      "sha256": "625061a1e91b70b546cf39b6e6a429d3d456ba26da1595ad358ecb6ee491e6c9"
+    },
+    {
+      "id": "S03",
+      "title": "Indiana GIO Multi-Epoch Orthophotos (2005 6-in, 2013 3-in, 2018 6-in, 2023 6-in)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "secondary_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2005, Spring 2013 (0.076 m/px), Spring 2018, and Feb. 2023",
+      "faces": [
+        "All historical & existing roof rafters, ridge vents, and courtyard shadows",
+        "West Brick Service Building East overhang canopy & E-W Range #8 connector",
+        "2017 replacement of original Range #2 by AAPF"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -20.0,
+          0.0,
+          1200.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 1200.0,
+        "distance_m": 1200.0,
+        "perspective": "multi_epoch_nadir_orthophotos"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s03_igio_multiyear_orthos_2005_2013_2018_2023.jpg",
+      "dimensions_px": [
+        1560,
+        1200
+      ],
+      "bytes": 405827,
+      "sha256": "853a389b3fbf1e65c991e5899befab2afe891aeea50718ebf5ffa8f732956f91"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue Botany & Plant Pathology Official Elevated SSE-to-NNW Color Aerial Photograph + 1:1 South/East Detail Crop",
+      "url": "https://ag.purdue.edu/department/btny/lilly-greenhouse/index.html",
+      "media_url": "https://ag.purdue.edu/department/btny/lilly-greenhouse/_media/greenhouse-aerial.jpg",
+      "provider": "Purdue University College of Agriculture, Department of Botany and Plant Pathology",
+      "author_license": "Purdue University official facility photograph",
+      "retrieval_date": "2026-10-26 / verified 2026-12-09",
+      "capture_date": "ca. 2018-2022 (post-2017 AAPF white high-bay completion, pre-2023 Range #4/#6 demolition; early spring leaf-off)",
+      "faces": [
+        "South Multi-Gable Block Ranges #13-#14 South facade (E43) & East facade (E42)",
+        "Range #11 South eave wall (E39) & East gable end (E38)",
+        "Ranges #9, #7, #5, #3, #1 East gable ends & pitched glass roofs",
+        "SE detached utility shed & East Parking Lot 46"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          48.0,
+          -128.0,
+          26.0
+        ],
+        "heading_deg": 335.0,
+        "height_m": 26.0,
+        "distance_m": 95.0,
+        "perspective": "elevated_sse_to_nnw_oblique"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s04_purdue_btny_elevated_sse_aerial_and_zoom.jpg",
+      "dimensions_px": [
+        1600,
+        1420
+      ],
+      "bytes": 522812,
+      "sha256": "15cba7d6f10d7994c9856533b1a472c7787acb8d2e241caf6113aa01866246b2"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue Institute for Plant Sciences As-Built West Exterior Photograph \u2014 2025 Phenotyping Greenhouse & Greenhouse Service Building Sign",
+      "url": "https://ag.purdue.edu/news/2026/04/purdue-institute-for-plant-sciences-opens-new-high-tech-greenhouses.html",
+      "media_url": "https://ag.purdue.edu/news/2026/04/_media/new-lilly-greenhouses-social-photo.jpg",
+      "provider": "Purdue University College of Agriculture, Agricultural Communications",
+      "author_license": "Purdue University official news photograph",
+      "retrieval_date": "2026-10-26 / verified 2026-12-09",
+      "capture_date": "ca. Feb.-April 2026 (published 2026-04-27; facility completed Fall 2025)",
+      "faces": [
+        "2025 Phenotyping Greenhouse West S. Russell St facade (E72-E74: 4-col North vestibule + 8-col tall wall)",
+        "2025 Phenotyping Greenhouse South N-S multi-gable return wall above Service Building",
+        "West Brick Service Building North brick return wall (E70), black metal fascia coping, and official Purdue plaque",
+        "AAPF SW brick louver wall interface (left background) & West pad-mounted transformers"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -52.5,
+          29.5,
+          1.65
+        ],
+        "heading_deg": 52.0,
+        "height_m": 1.65,
+        "distance_m": 14.5,
+        "perspective": "ground_wsw_to_ene_architectural_oblique"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s05_purdue_2026_west_phenotyping_and_service_sign.jpg",
+      "dimensions_px": [
+        1199,
+        630
+      ],
+      "bytes": 154259,
+      "sha256": "b40c3409a1d7a07fd2b49c3e48ef8815ccebfa7438f20329cca2976d54c983c4"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue Ag News (2026-04-27) Open-House Interior/Glazing Composite \u2014 Clear Glass Roof, Galvanized Trusses, AAPF Brick Interface & Conveyor",
+      "url": "https://ag.purdue.edu/news/2026/04/purdue-institute-for-plant-sciences-opens-new-high-tech-greenhouses.html",
+      "provider": "Purdue University College of Agriculture, Agricultural Communications",
+      "author_license": "Purdue University official news photographs",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Feb. 2026 open house (published 2026-04-27)",
+      "faces": [
+        "2025 Phenotyping Greenhouse clear single-pane glass roof, internal shade curtains & galvanized steel trusses",
+        "Internal E-W & N-S glazed corridors visible through exterior glazing",
+        "Northern abutment against AAPF (2017) red-brick & carved limestone south wall",
+        "Automated pot conveyor & Rytec high-speed roll-up door into AAPF"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -15.0,
+          34.0,
+          1.7
+        ],
+        "heading_deg": 35.0,
+        "height_m": 1.7,
+        "distance_m": 8.0,
+        "perspective": "interior_and_through_glazing_reference_sheet"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s06_purdue_2026_phenotyping_interior_and_glazing_sheet.jpg",
+      "dimensions_px": [
+        1560,
+        1040
+      ],
+      "bytes": 400742,
+      "sha256": "3f018b1d29d269c651069df779f43e89b3ce27a00840410b45bf90d5ca4b8f3d"
+    },
+    {
+      "id": "S07",
+      "title": "Purdue Board of Trustees Physical Facilities Committee Approval Packet & Exhibit A Site Plan (2022-02-04)",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/01.%20feb/pfc/LSR%20Phenotyping%20Greenhouse.pdf",
+      "provider": "Purdue University Board of Trustees, Physical Facilities Committee",
+      "author_license": "Purdue University public institutional governance record",
+      "retrieval_date": "2026-10-26",
+      "capture_date": "2022-01-26 memo / 2022-02-04 Board approval",
+      "faces": [
+        "Official numbering & layout of Ranges #1, #3, #5, #7-#14",
+        "2025 Phenotyping Greenhouse replacement zone (former Ranges #4 & #6) and T-shaped blue corridor",
+        "West Service Building, Central N-S Spine Corridor, AAPF (2017), LSPS & Lilly Hall boundaries"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          800.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 800.0,
+        "distance_m": 800.0,
+        "perspective": "official_architectural_site_plan"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s07_purdue_bot_2022_exhibit_a_site_plan.jpg",
+      "dimensions_px": [
+        1600,
+        1236
+      ],
+      "bytes": 167043,
+      "sha256": "6ac6f1872833d7e83aad2b655e320c72ac5c418898c733d33004e59cd24c8980"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue e-Archives pbuildings:793 (PPBUC00720) \u2014 Close Elevated SE Oblique of Range #1, Range #3 & Central N-S Spine Corridor",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/793",
+      "media_url": "https://earchives.lib.purdue.edu/digital/iiif/2/pbuildings:793/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections",
+      "author_license": "Copyright Purdue University Libraries (archival research reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 1957-1959",
+      "faces": [
+        "Range #1 full East gable end (E00: 8 structural bays / 16 sub-panes + right-bay personnel door), South & North eave walls, concrete stem wall & continuous double-hinged ridge vents",
+        "Range #3 North roof slope",
+        "Central N-S Connecting Spine Corridor East wall & low-pitched glass gable roof"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          61.0,
+          47.0,
+          14.5
+        ],
+        "heading_deg": 302.0,
+        "height_m": 14.5,
+        "distance_m": 22.0,
+        "perspective": "elevated_se_to_nw_close_oblique"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s08_earchives_pb793_se_range1_and_spine_closeup.jpg",
+      "dimensions_px": [
+        594,
+        510
+      ],
+      "bytes": 78274,
+      "sha256": "2331e8ea40a8423deeb33ec82f2699ee75ad10b7c426a97e4c82d986ab432a0d"
+    },
+    {
+      "id": "S09",
+      "title": "Purdue e-Archives Historical Campus Aerial Obliques (pbuildings:2117 ENE 1978, pbuildings:2088 SSE 1978, pbuildings:1127/2782 2003)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2117",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2088",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections",
+      "author_license": "Copyright Purdue University Libraries",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1978-09-16 & 1978-11-04 (top), 2003-10 (bottom)",
+      "faces": [
+        "Original 6-row E-W greenhouse complex & West Brick Service Building from ENE and SSE prior to South Ranges #13-#14 and AAPF"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          290.0,
+          215.0,
+          220.0
+        ],
+        "heading_deg": 235.0,
+        "height_m": 220.0,
+        "distance_m": 380.0,
+        "perspective": "distant_aerial_oblique_sheet"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s09_earchives_1978_2003_campus_aerial_obliques.jpg",
+      "dimensions_px": [
+        1400,
+        1000
+      ],
+      "bytes": 260999,
+      "sha256": "568f645d01d9790a41fc3fe6a3cfaff541db646dafe44736c2c55a5cc3542fe8"
+    },
+    {
+      "id": "S10",
+      "title": "Erdy McHenry Architecture 2022 Master-Plan Study & S. Russell Street Photogrammetry Context (Explicitly Labeled Architectural Study)",
+      "url": "https://em-arc.com/PHENOTYPING-GREENHOUSE",
+      "secondary_url": "https://www.pepperconstruction.com/project/purdue-university-life-sciences-phenotyping-greenhouse",
+      "provider": "Erdy McHenry Architecture / Pepper Construction (BSA LifeStructures Architect of Record)",
+      "author_license": "Architectural portfolio study visual (explicitly labeled design study; superseded on Phenotyping Greenhouse roof orientation/wall cladding by S05/S06 as-built photos)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2022-08-23",
+      "faces": [
+        "West Brick Service Building West S. Russell St facade (E69: NW recessed gray metal entry bay + 6 white-louvered vertical slot openings in 1-story dark-red brick)",
+        "Overall complex massing context (Ranges #1, #3, #5, #7-#14 + Central N-S Spine Corridor)",
+        "Documented 22-ft (6.71 m) design structural clearance of Phase-1 Phenotyping Greenhouse"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -62.0,
+          58.0,
+          1.7
+        ],
+        "heading_deg": 148.0,
+        "height_m": 1.7,
+        "distance_m": 38.0,
+        "perspective": "architectural_study_and_site_photogrammetry_context"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s10_erdy_mchenry_2022_study_and_russell_service_context.jpg",
+      "dimensions_px": [
+        1560,
+        1280
+      ],
+      "bytes": 446160,
+      "sha256": "fa3e1eb5ef5853e2c1467b008d39b7edcb5e00ccc1e52a2fff27d95105f52a6b"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue Alumnus \u2014 Lilly / Campus Research Greenhouses Daylight Interior & Dusk Supplemental Grow-Light Reference",
+      "url": "https://purduealumnus.org/greenhouses/campus/",
+      "provider": "Purdue Alumni Association (Purdue Alumnus)",
+      "author_license": "Purdue Alumni Association editorial photography",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Contemporary feature",
+      "faces": [
+        "Single-span gable glasshouse framing, aluminum purlins, concrete stem wall, side exhaust fan boxes & glazing transmission behavior"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          52.0,
+          -32.0,
+          1.6
+        ],
+        "heading_deg": 310.0,
+        "height_m": 1.6,
+        "distance_m": 16.0,
+        "perspective": "ground_dusk_and_interior_reference"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s11_purdue_alumnus_greenhouse_day_and_dusk_glow.jpg",
+      "dimensions_px": [
+        1280,
+        520
+      ],
+      "bytes": 192204,
+      "sha256": "25a832c7a6afa31cc6831ab18528443518d32452237b6846481be726de4bc804"
+    },
+    {
+      "id": "S12",
+      "title": "First-Pass Baseline Asset Diagnostic Sheet (SHA b90ada781e76... Renders & Candidate/GIS IoU 0.8757 Overlay)",
+      "url": "audit/life_science_ranges_greenhouse_and_service_building_c96231f/README.md",
+      "provider": "PurdueBlender repository first-pass audit record (2026-10-26)",
+      "author_license": "Internal repository baseline diagnostic (NOT real-building evidence)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-10-26",
+      "faces": [
+        "Baseline model renders (exterior_oblique.png, roof_plan.png) and 8-rectangle IoU 0.8757 overlay for discrepancy verification"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -125.0,
+          -155.0,
+          115.0
+        ],
+        "heading_deg": 38.9,
+        "height_m": 115.0,
+        "distance_m": 230.0,
+        "perspective": "baseline_model_diagnostic"
+      },
+      "local_path": "audit/massing_life_science_ranges_greenhouse_and_service_building_c96231f/second_pass/sources/s12_first_pass_baseline_renders_and_iou_audit.jpg",
+      "dimensions_px": [
+        1560,
+        980
+      ],
+      "bytes": 206909,
+      "sha256": "79339ed6ba2dec933fa3dfd801e6f7f80dfc7a5cfb58a8805dd580211eb5ec8b"
+    }
+  ],
+  "vector_and_text_records": [
+    {
+      "id": "S13",
+      "title": "Purdue Enterprise GIS BuildingShapesZip4 (FID 915 / Live FID 914) + Neighboring FIDs (AAPF 915, LSPS 916, LILY 278, LSA 537) + OpenStreetMap",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "secondary_url": "https://overpass-api.de/api/interpreter",
+      "provider": "Purdue University Campus GIS & OpenStreetMap Contributors (ODbL)",
+      "retrieval_date": "2026-10-26 / live re-queried 2026-12-09",
+      "capture_date": "Layer edited 2026-08-31T16:13:41Z (includes post-2025 Phenotyping Greenhouse footprint!)",
+      "cache_paths": [
+        "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\first_pass_audit\\sources\\purdue_gis_fid915.geojson",
+        "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\refs\\purdue_gis_neighbors.geojson",
+        "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\refs\\osm_lsr_block.json"
+      ],
+      "notes": "80-vertex outer ring + 12-vertex inner courtyard hole (7,305.66 m2 net area, BLDG_ABBR=LSR, BUILDING_1=1110, ADDRESS='180 S Russell Street', Elevation=620.1 ftUS, R=17 ft, NUM_LEVELS=2, Extrution=12). Also identifies two stale OSM massing ghosts in modular/manifest.json (massing_house_159752239_8e7a81a & massing_house_587549840_07f2e96) overlapping LSR for Tobin's future master cleanup."
+    },
+    {
+      "id": "S14",
+      "title": "Pepper Construction, BSA LifeStructures & Greenhouse Design LLC Project Records \u2014 Purdue Life Sciences Phenotyping Greenhouse",
+      "url": "https://www.pepperconstruction.com/project/purdue-university-life-sciences-phenotyping-greenhouse",
+      "secondary_url": "https://www.greenhousedesign.us/architect-teams",
+      "provider": "Pepper Construction (CMc) & Greenhouse Design LLC",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-2025 construction record",
+      "cache_paths": [
+        "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\refs\\web_pepper1.html",
+        "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_life_science_ranges_greenhouse_and_service_building_c96231f\\refs\\web_ghdesign.html"
+      ],
+      "notes": "Confirms BSA LifeStructures as Architect of Record (with Greenhouse Design LLC consultation following Erdy McHenry's 2022 master plan) and Pepper Construction as Construction Manager for the $20M, ~20,000 GSF (18,654 sq ft net) LEED v4 Phenotyping Greenhouse completed Fall 2025."
+    }
+  ]
+}
