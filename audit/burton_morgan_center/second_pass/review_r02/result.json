@@ -1,0 +1,202 @@
+{
+  "building_id": "burton_morgan_center",
+  "building_name": "Burton D. Morgan Center for Entrepreneurship (MRGN, 1201 Mitch Daniels Blvd., R157)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/burton_morgan_center.blend",
+  "asset_sha256": "94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T05:10:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All EXT-R1-1..4 window and opening findings 100% resolved and visually verified across ext_01..11 against purdue_dedication_image_2004.jpg, purdue_official_centers_image_2026.jpg, and schooldesigns_511as193a..d-1.jpg: removed all 4 invented NW 2x2 windows and the invented 2F west atrium tower window (ext_01..03, ext_09); narrowed 3 protruding west taupe bays with high north-side 2F front windows and recessed dark south-return slits (ext_01..03); added translucent pale-teal frosted upper transom/spandrel bands on both 1F and 2F across all 7 West bays and 6 continuous slender South pavilion bays with horizontal brise-soleil (ext_01, ext_07, ext_08); widened recessed 2-story East entry to 4 full bays with centered double doors, frosted pale-teal top spandrel, and tall vertical corner slot window inside the north pier return (ext_06, ext_07, ext_10); tightened East wing ribbon windows to crisp 1+8+4+1 rhythm with desks pulled back from glass (ext_05, ext_06); frosted privacy glazing on North restroom windows (ext_04); 0/121 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Uncanny 1:1 architectural match to Goody Clancy's 2004 Discovery Park gateway building: sculptural V-folded East butterfly steel canopy supported on its single teal steel column at south-center with short wing canting south and long upward-sweeping north wing spanning across the 4-bay glazed entrance to the north brick pier corner with glowing recessed soffit downlights (ext_06, ext_10 vs schooldesigns_511as193d-1.jpg); inward-sloping battered rooftop clerestory monitor split ~60% south frosted glazed lantern / ~40% north horizontal ribbed aluminum louvers (ext_06, ext_10); teal rain-leader scupper on south pier and crisp engraved limestone dedication plaque on north pier (ext_10); champagne-taupe composite parapet frieze continuing cleanly across the SE red-brick volume (ext_07, ext_08 vs purdue_dedication_image_2004.jpg); full 10.36 m east-west red-brick + limestone-cap garden screen wall cleanly separated south of the relocated west canopy column (ext_01, ext_02, ext_09 vs schooldesigns_511as193c-1.jpg & esri_aerial_mrgn.jpg)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact dual-axis Purdue GIS FID 80 footprint (+6.91 deg angled south pavilion & angled east wing) and 11.66 m (38.2 ft) battered monitor height matching GIS Extrution=38 ft; clean light-grey TPO roof membranes, sloped west wing roof, rooftop vents/hatch, and uncropped top-down aerial ext_11_aerial_topdown.png matching esri_aerial_mrgn.jpg with zero parapet clipping."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Deep russet running-bond Purdue brick, pale sage-silver horizontal-scored metal panels, brushed ribbed silver monitor aluminum, champagne-taupe composite cladding, translucent pale-teal frosted spandrel/transom glass contrasting cleanly against sky-reflective vision glazing, engraved MRGN_Limestone_Plaque, organic multi-frond shrubs in dark mulch beds, flush lawn grade, and brightened crisp Nishita daylight across ext_01..11."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight exterior seams across all 11 fresh post-save exterior views (ext_01..11); zero parapet corner clipping, zero canopy-wall overlap, clean open-lawn monument sign placement, and exact 0/0 strict 6.0 mm SAT diff/same overlaps across 64,216 audited faces."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-1 structural, guardrail, and door-framing findings 100% resolved across both floors: sealed roof-to-monitor parapet curbs eliminating all dark ceiling slits in int_10 and int_11; removed bottom-right floating box ledge (int_10) and upper-right soffit stub (int_01); unified 2F bridge landing plank seam (int_10); sealed left restroom wall liner seam (int_09); added continuous frameless glass guardrail + oak top rail along 2F Venture Commons open stair edge (int_11) and wrapped north bridge balustrade cleanly into the atrium wall (int_10); framed and installed doors/windows in every opening (Room 121 oak double doors with stage pulled cleanly back + steps & clear acoustic panels in int_02/int_06, Pitch Boardroom framed interior window + glazed exterior door in int_05, and East Corridor framed glass suite doors + glazed north double exit doors in int_08)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-2 layout and primary-photo alignment findings 100% resolved: populated the NE core on both 1F and 2F with a complete secondary switchback egress stairwell and passenger elevator shaft/lobby (plan_01_f1.png, plan_02_f2.png); matched Atrium and East Corridor directly to official primary photo purdue_interior_2006.jpg with full-height blonde maple panels & crisp dark walnut horizontal reveals (int_01, int_02, int_08, int_10), crisp white 2F bridge soffit with recessed circular downlights (int_01, int_02), dark charcoal-brown carpeted East corridor, 2x2 ACT ceiling grid, glowing header cove strip, and full-height butt-glazed aluminum glass office fronts with framed doors (int_08)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-3 furniture, fixture, and custom-graphic upgrades verified: smooth beveled curved-lumbar ergonomic chairs across all conference, cafe, lecture, office, and seminar rooms (int_01, int_03, int_05, int_06, int_11, int_12) and 4-legged chrome ring stools in Innovation Lab (int_07); finished dark-bronze & maple MORGAN CAFE back sign facing the atrium (int_01), 2-group espresso machine, framed 2-tier glass pastry case, and equipped reception desk (int_01..03); upgraded Restrooms (int_09) with undermount recessed porcelain sinks, sleek curved chrome faucets, soap/towel dispensers, frosted privacy window, and ajar ADA stall; Room 121 detailed oak lectern and TWO distinct crisp presentation slides (int_06); Innovation Lab benchtop oscilloscopes, PCBs, glass-enclosed 3D printers, labeled totes, filament spools, and unique MRGN_CAD_Screen monitors (int_07); 2F Seminar Studio unique ENTR 48000 slide and open laptops (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "100% native invisible Cycles illumination (56/56 AREA lights, 0 bad_visible_lights) paired with 13/13 packed RGBA textures; INT-R1-4 resolved with single-sheet Geometry->Backfacing==1 inward face tuned to 97.5% transparent eliminating milky haze and indoor LED mirror reflections across int_01..04 and int_10..11 while translucent upper transom bands cleanly screen ceiling plenums."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/burton_morgan_center/README.md",
+      "audit/burton_morgan_center/second_pass/sources/purdue_interior_2006.jpg",
+      "audit/burton_morgan_center/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/burton_morgan_center/second_pass/r02/plan_01_f1.png",
+      "audit/burton_morgan_center/second_pass/r02/plan_02_f2.png",
+      "audit/burton_morgan_center/second_pass/r02/int_01_f1_atrium_stair.png",
+      "audit/burton_morgan_center/second_pass/r02/int_02_f1_atrium_west.png",
+      "audit/burton_morgan_center/second_pass/r02/int_03_f1_morgan_cafe.png",
+      "audit/burton_morgan_center/second_pass/r02/int_04_f1_pavilion_lounge.png",
+      "audit/burton_morgan_center/second_pass/r02/int_05_f1_pitch_boardroom.png",
+      "audit/burton_morgan_center/second_pass/r02/int_06_f1_lecture_121.png",
+      "audit/burton_morgan_center/second_pass/r02/int_07_f1_innovation_lab.png",
+      "audit/burton_morgan_center/second_pass/r02/int_08_f1_east_corridor.png",
+      "audit/burton_morgan_center/second_pass/r02/int_09_f1_restroom.png",
+      "audit/burton_morgan_center/second_pass/r02/int_10_f2_atrium_bridge.png",
+      "audit/burton_morgan_center/second_pass/r02/int_11_f2_venture_commons.png",
+      "audit/burton_morgan_center/second_pass/r02/int_12_f2_seminar_studio.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/burton_morgan_center/second_pass/sources/purdue_dedication_image_2004.jpg",
+    "audit/burton_morgan_center/second_pass/sources/purdue_official_centers_image_2026.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193a-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193b-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193c-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/schooldesigns_511as193d-1.jpg",
+    "audit/burton_morgan_center/second_pass/sources/purdue_interior_2006.jpg",
+    "audit/burton_morgan_center/second_pass/sources/esri_aerial_mrgn.jpg",
+    "audit/burton_morgan_center/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/burton_morgan_center/README.md"
+  ],
+  "reviewed_views": [
+    "audit/burton_morgan_center/second_pass/r02/ext_01_sw_hero_2004.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_02_west_elev.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_03_nw_oblique.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_04_north_elev.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_05_ne_oblique.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_06_east_vcanopy.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_07_se_oblique.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_08_south_pavilion.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_09_aerial_sw.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_10_close_east_entry.png",
+    "audit/burton_morgan_center/second_pass/r02/ext_11_aerial_topdown.png",
+    "audit/burton_morgan_center/second_pass/r02/plan_01_f1.png",
+    "audit/burton_morgan_center/second_pass/r02/plan_02_f2.png",
+    "audit/burton_morgan_center/second_pass/r02/int_01_f1_atrium_stair.png",
+    "audit/burton_morgan_center/second_pass/r02/int_02_f1_atrium_west.png",
+    "audit/burton_morgan_center/second_pass/r02/int_03_f1_morgan_cafe.png",
+    "audit/burton_morgan_center/second_pass/r02/int_04_f1_pavilion_lounge.png",
+    "audit/burton_morgan_center/second_pass/r02/int_05_f1_pitch_boardroom.png",
+    "audit/burton_morgan_center/second_pass/r02/int_06_f1_lecture_121.png",
+    "audit/burton_morgan_center/second_pass/r02/int_07_f1_innovation_lab.png",
+    "audit/burton_morgan_center/second_pass/r02/int_08_f1_east_corridor.png",
+    "audit/burton_morgan_center/second_pass/r02/int_09_f1_restroom.png",
+    "audit/burton_morgan_center/second_pass/r02/int_10_f2_atrium_bridge.png",
+    "audit/burton_morgan_center/second_pass/r02/int_11_f2_venture_commons.png",
+    "audit/burton_morgan_center/second_pass/r02/int_12_f2_seminar_studio.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking interior reconstruction note: Private/undocumented rooms without public photography (Room 121 rear geometry, Innovation Lab, 2F Seminar Studio, Restrooms) are plausible, evidence-consistent reconstructions aligned with official Goody Clancy and Purdue Discovery Park program specifications."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/burton_morgan_center.blend verified as 94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c (2,457,947 bytes), matching r02/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 8 primary visual sources verified (purdue_dedication_image_2004.jpg, purdue_official_centers_image_2026.jpg, schooldesigns_511as193a..d-1.jpg, purdue_interior_2006.jpg, esri_aerial_mrgn.jpg) plus Purdue GIS FID 80 JSON and official project documentation."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 8 review_r01 finding groups (EXT-R1-1..4 and INT-R1-1..4) are 100% resolved and visually verified across all 25 fresh post-save r02 renders with zero regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check and r02/fresh_open_check.json match exact saved SHA 94973ec004b636ca367b1a72d197f0997f82b9d7317db52069c43fd5e95e261c (146 objects, 89 meshes, 112,468 verts / 64,216 faces, 0/0 strict 6.0 mm SAT overlaps, 0/121 blocked exterior glazing), AND 25/25 PNG renders strictly post-date the saved .blend (dt = +17.00s to +367.67s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene 'Scene', Collection ['Asset_burton_morgan_center'], Root ['AssetRoot_burton_morgan_center'], 0 leaked objects, 0 cameras, 0 fonts, 0/56 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 13/13 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms local bounds X[-23.2, 17.5], Y[-33.0, 32.0], Z[-0.045, 11.66], preserving exact dual-axis Purdue GIS FID 80 building footprint, 10.36 m east-west west garden screen wall matching esri_aerial_mrgn.jpg, and 11.66 m (38.2 ft) monitor height matching GIS Extrution=38 ft."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_sw_hero_2004.png": "audit/burton_morgan_center/second_pass/r02/ext_01_sw_hero_2004.png",
+    "02_ext_east_vcanopy.png": "audit/burton_morgan_center/second_pass/r02/ext_06_east_vcanopy.png",
+    "03_ext_close_east_entry.png": "audit/burton_morgan_center/second_pass/r02/ext_10_close_east_entry.png",
+    "04_ext_south_pavilion.png": "audit/burton_morgan_center/second_pass/r02/ext_08_south_pavilion.png",
+    "05_ext_west_elev.png": "audit/burton_morgan_center/second_pass/r02/ext_02_west_elev.png",
+    "06_ext_aerial_sw.png": "audit/burton_morgan_center/second_pass/r02/ext_09_aerial_sw.png",
+    "07_int_f1_atrium_stair.png": "audit/burton_morgan_center/second_pass/r02/int_01_f1_atrium_stair.png",
+    "08_int_f1_east_corridor.png": "audit/burton_morgan_center/second_pass/r02/int_08_f1_east_corridor.png",
+    "09_int_f1_lecture_121.png": "audit/burton_morgan_center/second_pass/r02/int_06_f1_lecture_121.png",
+    "10_int_f1_innovation_lab.png": "audit/burton_morgan_center/second_pass/r02/int_07_f1_innovation_lab.png",
+    "11_int_f2_atrium_bridge.png": "audit/burton_morgan_center/second_pass/r02/int_10_f2_atrium_bridge.png",
+    "12_plan_f1.png": "audit/burton_morgan_center/second_pass/r02/plan_01_f1.png"
+  },
+  "valid": true
+}
