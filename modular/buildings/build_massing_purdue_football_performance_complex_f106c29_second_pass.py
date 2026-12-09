@@ -72,10 +72,11 @@ def build_native_lighting(col, root):
     add_area("KFPC_L_TrainingBay_N", -33.6, 10.5, z1, 7.6, 8.0, 950, (0.98, 0.99, 1.00))
     add_area("KFPC_L_TrainingBay_S", -33.6, 1.2, z1, 7.6, 8.0, 950, (0.98, 0.99, 1.00))
 
-    # 3. Level 1 Boilermaker Player Locker Room & ADA Restroom Core
+    # 3. Level 1 Boilermaker Player Locker Room & ADA Restroom Core (bright overhead locker lighting + Weight Room corridor threshold fill!)
     for i, lu in enumerate((-20.0, -10.8, -1.5, 7.5, 16.5)):
-        add_area(f"KFPC_L_Locker_{i+1}", lu, 10.5, z1, 7.8, 13.0, 880, (1.00, 0.97, 0.90))
-    add_area("KFPC_L_BathL1", 28.0, -0.4, z1, 6.4, 7.6, 780, (0.99, 0.98, 0.96))
+        add_area(f"KFPC_L_Locker_{i+1}", lu, 9.5, z1, 7.8, 13.0, 1350, (1.00, 0.97, 0.90))
+    add_area("KFPC_L_LockerDoorFill", 28.5, 12.5, z1, 6.2, 6.0, 950, (1.00, 0.96, 0.88))
+    add_area("KFPC_L_BathL1", 28.0, -0.4, z1, 6.4, 7.6, 820, (0.99, 0.98, 0.96))
 
     # 4. Level 1-2 Soaring Double-Height Dauch Strength & Conditioning Weight Room
     for i, lu in enumerate((38.0, 48.0, 58.0, 68.0, 78.0)):

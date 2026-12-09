@@ -191,28 +191,21 @@ def build_exterior_and_site(mg):
     mg.box("KFPC_Slabs", "ceil_dark", U_EAST_ST - ins + 0.006, U_E - ins, V_E_STEP + ins, V_N_MAIN - ins, Z_L2_CEIL, Z_L3 - 0.05)
     mg.box("KFPC_Slabs", "floor_carpet", U_EAST_ST - ins + 0.006, U_E - ins, V_E_STEP + ins, V_N_MAIN - ins, Z_L3 - 0.045, Z_L3)
 
-    # Main Roof Deck (white TPO) + Acoustic Level 3 Ceiling + Open-Top Slatted Mechanical Screen Walls & 3D AHUs!
+    # Main Roof Deck (clean flat white TPO matching esri_aerial_kfpc_z19_detail.jpg!) + authentic low-profile white/silver vents & curbs!
     mg.prism_z("KFPC_Roof", "ceil_grid", ring_l1, Z_L3_CEIL + 0.004, Z_L3_CEIL + 0.12)
     mg.prism_z("KFPC_Roof", "roof_tpo", ring_l1, Z_ROOF_DECK, Z_ROOF_DECK + 0.16)
     zr = Z_ROOF_DECK + 0.175
-    for mu0, mu1, mv0, mv1, mh in [(-14.0, 22.0, 6.0, 17.5, 1.55), (44.0, 72.0, -14.0, 8.0, 1.48)]:
-        # 4 disjoint charcoal perimeter screen walls + stainless coping cap
-        mg.box("KFPC_Roof_HVAC", "charcoal", mu0, mu1, mv0, mv0 + 0.18, zr, zr + mh)
-        mg.box("KFPC_Roof_HVAC", "charcoal", mu0, mu1, mv1 - 0.18, mv1, zr, zr + mh)
-        mg.box("KFPC_Roof_HVAC", "charcoal", mu0, mu0 + 0.18, mv0 + 0.20, mv1 - 0.20, zr, zr + mh)
-        mg.box("KFPC_Roof_HVAC", "charcoal", mu1 - 0.18, mu1, mv0 + 0.20, mv1 - 0.20, zr, zr + mh)
-        # Detailed 3D rooftop Air-Handling Units (AHUs) + circular exhaust fan shrouds inside screen enclosure!
-        n_ahu = 3 if (mu1 - mu0) > 30 else 2
-        span_u = (mu1 - mu0 - 3.6) / n_ahu
-        for ai in range(n_ahu):
-            au0 = mu0 + 1.8 + ai * span_u
-            au1 = au0 + span_u - 1.4
-            mg.box("KFPC_Roof_HVAC", "stainless_saf", au0, au1, mv0 + 1.8, mv1 - 1.8, zr + 0.02, zr + mh - 0.18)
-            for fv in (mv0 + 4.0, mv1 - 4.0):
-                mg.cyl("KFPC_Roof_HVAC", "steel_black", 0.5 * (au0 + au1), fv, zr + mh - 0.16, zr + mh + 0.06, 0.72, segs=14)
-                mg.cyl("KFPC_Roof_HVAC", "charcoal", 0.5 * (au0 + au1), fv, zr + mh + 0.072, zr + mh + 0.11, 0.56, segs=12)
-    # White roof access hatch near North Tower
-    mg.box("KFPC_Roof_HVAC", "stainless_saf", -34.0, -32.2, 12.0, 13.8, zr, zr + 0.42)
+    # Authentic linear row of 11 small square white/silver exhaust curbs along center-south edge above Mollenkopf (Esri aerial!)
+    for vi in range(11):
+        vu = -17.5 + vi * 1.95
+        mg.box("KFPC_Roof_HVAC", "stainless_saf", vu - 0.42, vu + 0.42, 4.10, 4.94, zr, zr + 0.48)
+        mg.box("KFPC_Roof_HVAC", "roof_tpo", vu - 0.46, vu + 0.46, 4.06, 4.98, zr + 0.492, zr + 0.56)
+    # Subtle low-profile white/silver rooftop exhaust curbs & roof hatch matching exact small dots on esri_aerial_kfpc_z19_detail.jpg
+    for cu, cv, cw, ch in [(-55.0, 14.5, 0.72, 0.44), (-55.0, 4.5, 0.72, 0.44), (-34.0, 13.0, 1.25, 0.46),
+                           (-6.0, 16.2, 0.85, 0.46), (22.0, 14.0, 0.85, 0.46), (56.0, 11.0, 0.90, 0.48),
+                           (56.0, -8.0, 0.90, 0.48), (68.0, 2.0, 0.80, 0.44)]:
+        mg.box("KFPC_Roof_HVAC", "stainless_saf", cu - cw * 0.5, cu + cw * 0.5, cv - cw * 0.5, cv + cw * 0.5, zr, zr + ch)
+        mg.box("KFPC_Roof_HVAC", "roof_tpo", cu - cw * 0.54, cu + cw * 0.54, cv - cw * 0.54, cv + cw * 0.54, zr + ch + 0.012, zr + ch + 0.07)
 
     # ALL 22 EXACT EXTERIOR WALLS (Watertight corner trims T = 0.25 -> 0 SAT!)
     T = 0.25
@@ -239,6 +232,14 @@ def build_exterior_and_site(mg):
     build_curtain_wall(mg, (U_TOW_E, V_N_TOW), (U_TOW_W, V_N_TOW), mode="tower_charcoal", doors=[(9.5, 15.0)], trim_s=0.0, trim_e=0.0)
     build_curtain_wall(mg, (U_TOW_W, V_N_TOW), (U_TOW_W, V_N_MAIN), mode="tower_charcoal", trim_s=T, trim_e=T)
     build_curtain_wall(mg, (U_TOW_W, V_N_MAIN), (U_W, V_N_MAIN), mode="north_glazed", doors=[(16.0, 21.0), (40.0, 45.0)], trim_s=0.0, trim_e=T)
+    # Watertight full-height structural corner seal mullions closing ALL 4 inner step-corner daylight slits (0 leaks in int_11/12/14, 0 SAT!)
+    for su0, su1, sv0, sv1 in [
+        (U_MOLL_W - 0.23, U_MOLL_W - 0.012, V_S_MOLL + 0.012, V_S_MOLL + 0.23),   # SW Mollenkopf step corner
+        (U_MOLL_E + 0.012, U_MOLL_E + 0.23, V_S_MOLL + 0.012, V_S_MOLL + 0.23),   # SE Mollenkopf step corner (seals int_12 sunlight slit!)
+        (U_TOW_W + 0.012, U_TOW_W + 0.23, V_N_MAIN - 0.23, V_N_MAIN + 0.23),      # NW North-tower step corner (seals int_11/14 daylight gap!)
+        (U_TOW_E - 0.23, U_TOW_E - 0.012, V_N_MAIN - 0.23, V_N_MAIN + 0.23),      # NE North-tower step corner
+    ]:
+        mg.box("KFPC_Ext_Walls", "charcoal", su0, su1, sv0, sv1, Z_L1 + 0.006, Z_FASCIA_BOT - 0.012)
 
     # ICONIC POPULOUS WEST CANTILEVERED AEROSPACE CANOPY, 5 PARALLEL SPLAYED SAF COLUMNS, NW MOTION-P FIN & 1228 SIGN!
     u_can_out = -89.20

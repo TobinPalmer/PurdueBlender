@@ -74,36 +74,86 @@ def add_ajar_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False,
 
 
 def add_partition(mg, obj, axis, coord, a0, a1, zf, zc, doors=None, wall_mat="wall_light", cove_sides=(1, -1)):
-    """Full-height partition cleanly split around cased doors + dark baseboards (0 SAT!)."""
+    """Seamless single-mesh drywall partition cut around cased doors (ZERO vertical/horizontal wall seams, 0 SAT!)."""
     doors = sorted(doors or [], key=lambda d: d[0])
     h_dr = 2.18
+    openings = []
     segs = []
     cur = a0
     for d in doors:
         dp, side, open_leaf, door_mat, vision, plaque_mat = d[:6]
         hw = d[6] if len(d) > 6 else 0.50
-        da, db = dp - hw - 0.072, dp + hw + 0.072
+        da, db = dp - hw - 0.076, dp + hw + 0.076
+        openings.append((da, db, zf + h_dr + 0.076))
         if da > cur + 0.02:
             segs.append((cur, da))
-        if axis == "u":
-            mg.box(obj, wall_mat, coord - 0.07, coord + 0.07, da + 0.006, db - 0.006, zf + h_dr + 0.072, zc - 0.012)
-        else:
-            mg.box(obj, wall_mat, da + 0.006, db - 0.006, coord - 0.07, coord + 0.07, zf + h_dr + 0.072, zc - 0.012)
         add_ajar_door(mg, obj, axis, coord, dp, zf, side, open_leaf, door_mat, vision, plaque_mat, hw=hw)
         cur = db
     if a1 > cur + 0.02:
         segs.append((cur, a1))
+    mg.seamless_wall_with_doors(obj, wall_mat, axis, coord, a0, a1, zf + 0.032, zc - 0.012, openings, half_t=0.07)
     for sa, sb in segs:
         if axis == "u":
-            mg.box(obj, wall_mat, coord - 0.07, coord + 0.07, sa, sb, zf + 0.026, zc - 0.012)
             for cs in cove_sides:
                 c0, c1 = (coord + 0.080, coord + 0.094) if cs > 0 else (coord - 0.094, coord - 0.080)
                 mg.box(obj, "base_cove", c0, c1, sa + 0.01, sb - 0.01, zf + 0.032, zf + 0.13)
         else:
-            mg.box(obj, wall_mat, sa, sb, coord - 0.07, coord + 0.07, zf + 0.026, zc - 0.012)
             for cs in cove_sides:
                 c0, c1 = (coord + 0.080, coord + 0.094) if cs > 0 else (coord - 0.094, coord - 0.080)
                 mg.box(obj, "base_cove", sa + 0.01, sb - 0.01, c0, c1, zf + 0.032, zf + 0.13)
+
+
+def add_football_helmet(mg, obj, uc, vc, zf, ang_deg=0.0, with_stand=False):
+    """Authentic rounded spherical metallic gold Purdue football helmet w/ black tubular steel facemask & center stripe!"""
+    ar = math.radians(ang_deg)
+    ca, sa = math.cos(ar), math.sin(ar)
+
+    def lpt(du, dv, dz):
+        return (uc + du * ca - dv * sa, vc + du * sa + dv * ca, zf + dz)
+
+    zb = 0.0
+    if with_stand:
+        mg.box_rot(obj, "wood_walnut", uc, vc, zf + 0.012, zf + 0.048, ang_deg, -0.13, 0.13, -0.15, 0.15)
+        mg.cyl(obj, "gold_purdue", uc, vc, zf + 0.058, zf + 0.088, 0.022, segs=10)
+        zb = 0.088
+    # Smooth rounded metallic Purdue Old Gold helmet shell (sphere centered cleanly above shelf/stand!)
+    zc_h = zf + zb + 0.145
+    mg.sphere(obj, "gold_purdue", uc, vc, zc_h, 0.135, rx=0.125, ry=0.148, rz=0.132, segs=16, rings=10, ang_deg=ang_deg)
+    # Matte-black top center stripe & lower chin trim
+    mg.sphere(obj, "steel_black", uc, vc, zc_h + 0.012, 0.132, rx=0.018, ry=0.142, rz=0.128, segs=10, rings=8, ang_deg=ang_deg)
+    # Curved black steel tubular facemask protruding cleanly in front (+V direction)!
+    for dz_bar, r_arc in [(-0.045, 0.165), (-0.005, 0.172), (0.032, 0.162)]:
+        pts = []
+        for k in range(5):
+            th = math.radians(-58.0 + k * 29.0)
+            pts.append(lpt(r_arc * 0.72 * math.sin(th), r_arc * math.cos(th), zb + 0.145 + dz_bar))
+        for k in range(4):
+            mg.pipe(obj, "steel_black", pts[k], pts[k + 1], 0.006, segs=6)
+    for du_v in (-0.048, 0.048):
+        mg.pipe(obj, "steel_black", lpt(du_v, 0.152, zb + 0.095), lpt(du_v, 0.158, zb + 0.178), 0.006, segs=6)
+
+
+def add_open_laptop(mg, obj, uc, vc, zf, ang_deg=0.0):
+    """Realistic open angled laptop computer (aluminum base + glowing screen tilted 108 deg, 0 SAT!)."""
+    ar = math.radians(ang_deg)
+    ca, sa = math.cos(ar), math.sin(ar)
+
+    def lpt(du, dv, dz):
+        return (uc + du * ca - dv * sa, vc + du * sa + dv * ca, zf + dz)
+
+    # Thin aluminum base & keyboard deck
+    mg.box_rot(obj, "steel_black", uc, vc, zf + 0.012, zf + 0.026, ang_deg, -0.17, 0.17, -0.11, 0.11)
+    # Angled open display lid (hinged at dv = +0.11, tilting gently back to dv = +0.17, dz = +0.23)
+    p00, p10 = lpt(-0.17, 0.112, 0.030), lpt(0.17, 0.112, 0.030)
+    p11, p01 = lpt(0.17, 0.175, 0.235), lpt(-0.17, 0.175, 0.235)
+    t = 0.010
+    b00, b10 = lpt(-0.17, 0.112 + t, 0.030), lpt(0.17, 0.112 + t, 0.030)
+    b11, b01 = lpt(0.17, 0.175 + t, 0.235), lpt(-0.17, 0.175 + t, 0.235)
+    mg.quad_3d(obj, "steel_black", [p00, p10, b10, b00, p01, p11, b11, b01])
+    # Glowing inner display bezel panel facing sitter (-V)
+    s00, s10 = lpt(-0.152, 0.104, 0.048), lpt(0.152, 0.104, 0.048)
+    s11, s01 = lpt(0.152, 0.162, 0.220), lpt(-0.152, 0.162, 0.220)
+    mg.quad_uv(obj, "led_white", s00, s10, s11, s01)
 
 
 def add_football_locker(mg, obj, uc, vc, zf, ang_deg=0.0):
@@ -115,12 +165,12 @@ def add_football_locker(mg, obj, uc, vc, zf, ang_deg=0.0):
     mg.box_rot(obj, "charcoal", uc, vc, zf + 2.160, zf + 2.26, ang_deg, -0.43, 0.43, -0.35, 0.36)        # Top header valance
     mg.box_rot(obj, "gold_purdue", uc, vc, zf + 2.18, zf + 2.24, ang_deg, -0.36, 0.36, 0.370, 0.384)     # Gold player nameplate bar
     mg.box_rot(obj, "led_gold", uc, vc, zf + 2.130, zf + 2.150, ang_deg, -0.34, 0.34, 0.10, 0.24)        # Warm LED locker glow
-    # Upper helmet & shoulder-pad cubby shelf + gold helmet accent!
+    # Upper helmet & shoulder-pad cubby shelf + TRUE SPHERICAL GOLD PURDUE FOOTBALL HELMET w/ black facemask!
     mg.box_rot(obj, "wood_walnut", uc, vc, zf + 1.66, zf + 1.71, ang_deg, -0.370, 0.370, -0.285, 0.28)
     ar = math.radians(ang_deg)
     ca, sa = math.cos(ar), math.sin(ar)
-    hx, hy = uc - 0.04 * sa, vc + 0.04 * ca
-    mg.oval_cyl(obj, "gold_purdue", hx, hy, zf + 1.722, zf + 2.00, 0.14, 0.16, segs=12, ru_top=0.11, rv_top=0.12, ang_deg=ang_deg)
+    hx, hy = uc - 0.02 * sa, vc + 0.02 * ca
+    add_football_helmet(mg, obj, hx, hy, zf + 1.72, ang_deg=ang_deg, with_stand=False)
     # Lower bench seat w/ padded black leather cushion + shoe cubby underneath!
     mg.box_rot(obj, "charcoal", uc, vc, zf + 0.032, zf + 0.436, ang_deg, -0.370, 0.370, -0.285, 0.34)
     mg.box_rot(obj, "leather_black", uc, vc, zf + 0.448, zf + 0.51, ang_deg, -0.37, 0.37, -0.24, 0.35)
@@ -200,24 +250,39 @@ def add_club_chair(mg, obj, uc, vc, zf, ang_deg=0.0, mat="fabric_cream"):
 
 
 def add_auditorium_chair(mg, obj, uc, vc, zf, ang_deg=0.0):
-    """Sculpted curved-back NCAA football team auditorium stadium chair w/ chrome post & oak tablet arm (0 SAT!)."""
+    """Sleek central T-pedestal NCAA stadium theatre chair w/ smooth curved ergonomic shell & oak tablet arm (0 SAT!)."""
     ar = math.radians(ang_deg)
     ca, sa = math.cos(ar), math.sin(ar)
 
     def lpt(du, dv, dz):
         return (uc + du * ca - dv * sa, vc + du * sa + dv * ca, zf + dz)
 
-    for sx in (-0.24, 0.24):
-        mg.box_rot(obj, "steel_black", uc, vc, zf + 0.012, zf + 0.396, ang_deg, sx - 0.026, sx + 0.026, -0.09, 0.09)
-    mg.oval_cyl(obj, "leather_black", uc, vc, zf + 0.408, zf + 0.486, 0.25, 0.23, segs=14, ru_top=0.24, rv_top=0.22, ang_deg=ang_deg)
-    pb = lpt(0.0, -0.21, 0.0)
-    mg.oval_cyl(obj, "leather_black", pb[0], pb[1], zf + 0.498, zf + 1.03, 0.25, 0.062, segs=14, ru_top=0.22, rv_top=0.050, ang_deg=ang_deg)
-    mg.box_rot(obj, "gold_purdue", uc, vc, zf + 0.90, zf + 0.98, ang_deg, -0.16, 0.16, -0.145, -0.130)
-    mg.pipe(obj, "chrome", lpt(0.24, 0.04, 0.42), lpt(0.24, 0.06, 0.628), 0.016, segs=8)
-    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.640, zf + 0.672, ang_deg, 0.14, 0.33, -0.04, 0.26)
+    # Sleek tapered central cast-aluminum T-pedestal + floor base plate
+    mg.cyl(obj, "steel_black", uc, vc, zf + 0.012, zf + 0.036, 0.13, segs=12)
+    mg.cyl(obj, "steel_black", uc, vc, zf + 0.048, zf + 0.396, 0.044, segs=12)
+    # Contoured cushioned leather seat
+    mg.oval_cyl(obj, "leather_black", uc, vc, zf + 0.408, zf + 0.486, 0.25, 0.23, segs=16, ru_top=0.24, rv_top=0.22, ang_deg=ang_deg)
+    # Smooth 8-segment curved ergonomic contoured theatre backrest shell!
+    n_s = 8
+    ib, ob, it, ot = [], [], [], []
+    for k in range(n_s + 1):
+        fr = -1.0 + 2.0 * (k / n_s)
+        x_w = 0.24 * fr
+        y_c = -0.21 + 0.055 * (fr * fr)
+        z_t = 0.99 + 0.05 * (1.0 - fr * fr)
+        ib.append(lpt(x_w, y_c + 0.025, 0.500))
+        ob.append(lpt(x_w, y_c - 0.030, 0.500))
+        it.append(lpt(x_w * 0.90, y_c - 0.020, z_t))
+        ot.append(lpt(x_w * 0.90, y_c - 0.072, z_t))
+    mg.curved_arc_shell(obj, "leather_black", ib, ob, it, ot)
+    mg.box_rot(obj, "gold_purdue", uc, vc, zf + 0.90, zf + 0.97, ang_deg, -0.14, 0.14, -0.215, -0.200)
+    # Sleek chrome armrest post + sculpted oak swing-out writing tablet
+    mg.pipe(obj, "chrome", lpt(0.24, 0.03, 0.43), lpt(0.24, 0.05, 0.628), 0.015, segs=8)
+    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.640, zf + 0.672, ang_deg, 0.14, 0.32, -0.04, 0.26)
 
 
 def add_swivel_chair(mg, obj, uc, vc, zf, ang_deg=0.0, mat="leather_black"):
+    """Contoured ergonomic 5-star executive task chair w/ smooth curved lumbar shell (0 SAT!)."""
     ang = math.radians(ang_deg)
     ca0, sa0 = math.cos(ang), math.sin(ang)
 
@@ -232,8 +297,20 @@ def add_swivel_chair(mg, obj, uc, vc, zf, ang_deg=0.0, mat="leather_black"):
                 (uc + 0.27 * ca, vc + 0.27 * sa, zf + 0.056), 0.015, 0.012, segs=6)
         mg.cyl(obj, "steel_black", uc + 0.27 * ca, vc + 0.27 * sa, zf + 0.004, zf + 0.044, 0.020, segs=8)
     mg.oval_cyl(obj, mat, uc, vc, zf + 0.450, zf + 0.515, 0.25, 0.24, segs=16, ru_top=0.23, rv_top=0.22, ang_deg=ang_deg)
-    mg.pipe(obj, "chrome", lpt(0.0, -0.24, 0.47), lpt(0.0, -0.28, 0.60), 0.016, segs=8)
-    mg.oval_cyl(obj, mat, *lpt(0.0, -0.24, 0.0)[:2], zf + 0.56, zf + 0.98, 0.22, 0.044, segs=16, ru_top=0.18, rv_top=0.036, ang_deg=ang_deg)
+    mg.pipe(obj, "chrome", lpt(0.0, -0.22, 0.47), lpt(0.0, -0.27, 0.58), 0.016, segs=8)
+    # Smooth 8-segment curved ergonomic lumbar backrest shell!
+    n_s = 8
+    ib, ob, it, ot = [], [], [], []
+    for k in range(n_s + 1):
+        fr = -1.0 + 2.0 * (k / n_s)
+        x_w = 0.225 * fr
+        y_c = -0.225 + 0.060 * (fr * fr)
+        z_t = 0.94 + 0.055 * (1.0 - fr * fr)
+        ib.append(lpt(x_w, y_c + 0.022, 0.555))
+        ob.append(lpt(x_w, y_c - 0.026, 0.555))
+        it.append(lpt(x_w * 0.88, y_c - 0.032, z_t))
+        ot.append(lpt(x_w * 0.88, y_c - 0.076, z_t))
+    mg.curved_arc_shell(obj, mat, ib, ob, it, ot)
     for sx in (-0.265, 0.265):
         mg.pipe(obj, "chrome", lpt(sx, 0.0, 0.47), lpt(sx, 0.0, 0.642), 0.014, segs=8)
         mg.pipe(obj, "steel_black", lpt(sx, -0.11, 0.674), lpt(sx, 0.13, 0.674), 0.020, segs=8)

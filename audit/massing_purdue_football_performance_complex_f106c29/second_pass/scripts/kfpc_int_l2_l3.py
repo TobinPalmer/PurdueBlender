@@ -16,7 +16,8 @@ from kfpc_core import (
     Z_L2, Z_L2_CEIL, Z_L3, Z_L3_CEIL,
 )
 from kfpc_fixtures import (
-    add_partition, add_auditorium_chair, add_swivel_chair, add_trophy_pedestal, add_club_chair,
+    add_partition, add_auditorium_chair, add_swivel_chair, add_trophy_pedestal,
+    add_club_chair, add_football_helmet, add_open_laptop,
 )
 
 
@@ -33,18 +34,19 @@ def build_interior_l2_l3(mg):
         (16.0, 1, 1, "wood_walnut", True, "tex_suite", 0.65),
         (-1.2, 1, -1, "wood_walnut", True, "tex_suite", 0.65),
     ], wall_mat="wall_dark")
-    # 4 Stepped Carpeted Auditorium Tiers w/ 14 sculpted chairs per row (7 left + center aisle + 7 right = 56 seats!)
+    # 4 Dramatic Stepped Carpeted Auditorium Tiers (0.32 m crisp risers w/ gold step nosings + 56 sculpted central-pedestal chairs!)
     for ti in range(4):
         tu0 = -50.80 + ti * 3.40
-        tu1 = tu0 + 3.32
-        tz_top = zf2 + (4 - ti) * 0.24
+        tu1 = tu0 + 3.30
+        tz_top = zf2 + (4 - ti) * 0.32
         mg.box(obj_au, "floor_carpet", tu0, tu1, -2.60, 14.80, zf2 + 0.012, tz_top)
-        mg.box(obj_au, "gold_purdue", tu1 + 0.012, tu1 + 0.048, -2.60, 14.80, tz_top - 0.036, tz_top - 0.002)
+        mg.box(obj_au, "charcoal", tu1 + 0.012, tu1 + 0.036, -2.60, 14.80, zf2 + 0.012, tz_top - 0.048)
+        mg.box(obj_au, "gold_purdue", tu1 + 0.012, tu1 + 0.046, -2.60, 14.80, tz_top - 0.036, tz_top - 0.002)
         for ci in range(7):
             add_auditorium_chair(mg, obj_au, tu0 + 1.50, -1.85 + ci * 1.02, tz_top, ang_deg=-90.0)
             add_auditorium_chair(mg, obj_au, tu0 + 1.50, 7.65 + ci * 1.02, tz_top, ang_deg=-90.0)
         # Warm gold LED aisle step guide strips flanking the center aisle (v = 5.0..6.8)
-        mg.box(obj_au, "led_gold", tu1 + 0.012, tu1 + 0.032, 5.05, 6.75, tz_top - 0.09, tz_top - 0.05)
+        mg.box(obj_au, "led_gold", tu1 + 0.048, tu1 + 0.068, 5.05, 6.75, tz_top - 0.14, tz_top - 0.09)
     # Massive Triple-Panel Glowing Game-Film Breakdown Cinema Screen on East Wall (u = -29.22, facing West -U!)
     mg.box(obj_au, "steel_black", -29.36, -29.22, -1.20, 13.60, zf2 + 0.72, zf2 + 3.52)
     mg.quad_uv(obj_au, "tex_aud_screen",
@@ -86,13 +88,32 @@ def build_interior_l2_l3(mg):
     mg.box(obj_lg, "led_white", bu - 0.88, bu + 0.88, bv - 0.10, bv + 0.10, zc2 - 1.15, zc2 - 1.13)
     for pu in (bu - 0.70, bu + 0.70):
         mg.pipe(obj_lg, "steel_black", (pu, bv, zc2 - 0.928), (pu, bv, zc2 - 0.02), 0.014, segs=8)
-    # Championship Table-Tennis (Ping-Pong) Table w/ White Net at (-19.5, 7.6)!
+    # Championship Table-Tennis (Ping-Pong) Table w/ Slim Mesh Net, Posts, Red/Black Paddles & Ball at (-19.5, 7.6)!
     pu, pv = -19.50, 7.60
     mg.box(obj_lg, "book_navy", pu - 1.37, pu + 1.37, pv - 0.76, pv + 0.76, zf2 + 0.72, zf2 + 0.77)
-    mg.box(obj_lg, "hdpe_white", pu - 0.012, pu + 0.012, pv - 0.80, pv + 0.80, zf2 + 0.782, zf2 + 0.92)
+    # Slim steel end posts + thin dark mesh net + crisp white top tape
+    for py_n in (pv - 0.80, pv + 0.80):
+        mg.cyl(obj_lg, "steel_black", pu, py_n, zf2 + 0.774, zf2 + 0.925, 0.010, segs=8)
+    mg.box(obj_lg, "charcoal", pu - 0.004, pu + 0.004, pv - 0.785, pv + 0.785, zf2 + 0.782, zf2 + 0.900)
+    mg.box(obj_lg, "hdpe_white", pu - 0.005, pu + 0.005, pv - 0.785, pv + 0.785, zf2 + 0.910, zf2 + 0.924)
+    # 2 resting paddles + white ping-pong ball on table
+    for p_u, p_v, p_m in [(pu - 0.85, pv - 0.25, "safety_red"), (pu + 0.82, pv + 0.28, "steel_black")]:
+        mg.oval_cyl(obj_lg, p_m, p_u, p_v, zf2 + 0.782, zf2 + 0.796, 0.085, 0.075, segs=12)
+        mg.box(obj_lg, "wood_oak", p_u - 0.16, p_u - 0.085, p_v - 0.018, p_v + 0.018, zf2 + 0.782, zf2 + 0.796)
+    mg.sphere(obj_lg, "hdpe_white", pu + 0.24, pv - 0.18, zf2 + 0.800, 0.020, segs=10, rings=6)
     for lx in (pu - 1.05, pu + 1.05):
         for ly in (pv - 0.56, pv + 0.56):
             mg.box(obj_lg, "steel_black", lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, zf2 + 0.028, zf2 + 0.708)
+    # Wall-mounted Walnut Billiard Cue Rack w/ 4 Vertical Oak Cues + Framed Purdue Heritage Art on Lounge Walls!
+    mg.box(obj_lg, "wood_walnut", -13.40, -11.80, 3.46, 3.56, zf2 + 0.82, zf2 + 2.18)
+    for cu_r in (-13.05, -12.75, -12.45, -12.15):
+        mg.pipe(obj_lg, "wood_oak", (cu_r, 3.59, zf2 + 0.88), (cu_r, 3.59, zf2 + 2.12), 0.014, 0.008, segs=8)
+    mg.box(obj_lg, "steel_black", -23.50, -16.80, 3.45, 3.56, zf2 + 1.05, zf2 + 3.15)
+    mg.quad_uv(obj_lg, "tex_cradle_qb", (-16.92, 3.578, zf2 + 1.12), (-23.38, 3.578, zf2 + 1.12),
+               (-23.38, 3.578, zf2 + 3.08), (-16.92, 3.578, zf2 + 3.08))
+    mg.box(obj_lg, "steel_black", 5.64, 5.70, 15.80, 19.60, zf2 + 1.15, zf2 + 3.10)
+    mg.quad_uv(obj_lg, "tex_history", (5.622, 19.50, zf2 + 1.22), (5.622, 15.90, zf2 + 1.22),
+               (5.622, 15.90, zf2 + 3.03), (5.622, 19.50, zf2 + 3.03))
     # Leather Sectional Gaming/Media Lounge + CORRECTLY ORIENTED Giant Wall Screen + Area Rug + Club Chairs + Oak Hydration Bar!
     mg.quad_uv(obj_lg, "tex_lobby_rug", (-11.60, 5.40, zf2 + 0.028), (-2.40, 5.40, zf2 + 0.028),
                (-2.40, 11.40, zf2 + 0.028), (-11.60, 11.40, zf2 + 0.028))
@@ -130,7 +151,7 @@ def build_interior_l2_l3(mg):
 
     # --- 2c. POSITION MEETING ROOMS (u = +5.9..+32.0) & EAST MEZZANINE DINING/STUDY OVERLOOK ---
     obj_pm = "KFPC_Int_L2_PositionRooms"
-    add_partition(mg, obj_pm, "v", 12.80, 5.92, 31.90, zf2, zc2, [
+    add_partition(mg, obj_pm, "v", 12.80, 5.92, 31.88, zf2, zc2, [
         (7.4, 1, 1, "wood_walnut", True, "tex_suite", 0.55),
         (20.6, 1, 1, "wood_walnut", True, "tex_suite", 0.55),
     ], wall_mat="wall_light")
@@ -149,12 +170,21 @@ def build_interior_l2_l3(mg):
         for cu in (ru_c - 2.60, ru_c - 1.30, ru_c, ru_c + 1.30, ru_c + 2.60):
             add_swivel_chair(mg, obj_pm, cu, 1.90, zf2 + 0.030, ang_deg=0.0)
             add_swivel_chair(mg, obj_pm, cu, 6.10, zf2 + 0.030, ang_deg=180.0)
-            mg.box(obj_pm, "steel_black", cu - 0.16, cu + 0.16, 2.95, 3.22, zf2 + 0.782, zf2 + 0.802)  # Laptop base
-            mg.box(obj_pm, "book_gold", cu - 0.14, cu + 0.14, 4.78, 5.04, zf2 + 0.782, zf2 + 0.815)    # Playbook binder
-        # Tactical Pro Spread Playbook Dry-Erase Whiteboard on North Partition Wall (100% clear of doorway!)
+            add_open_laptop(mg, obj_pm, cu, 3.08, zf2 + 0.77, ang_deg=0.0)
+            mg.box(obj_pm, "book_gold", cu - 0.14, cu + 0.14, 4.78, 5.04, zf2 + 0.782, zf2 + 0.818)    # Playbook binder
+            mg.cyl(obj_pm, "stainless_saf", cu + 0.28, 3.05, zf2 + 0.782, zf2 + 0.97, 0.032, segs=10)  # Water bottle
+        # Tactical Pro Spread Playbook Dry-Erase Whiteboard + Aluminum Marker Tray w/ Markers & Wall Game-Film TV!
         mg.box(obj_pm, "steel_black", ru_c - 2.80, ru_c + 2.80, 12.66, 12.71, zf2 + 1.05, zf2 + 2.85)
         mg.quad_uv(obj_pm, "tex_playbook", (ru_c - 2.74, 12.648, zf2 + 1.10), (ru_c + 2.74, 12.648, zf2 + 1.10),
                    (ru_c + 2.74, 12.648, zf2 + 2.80), (ru_c - 2.74, 12.648, zf2 + 2.80))
+        mg.box(obj_pm, "mullion_silver", ru_c - 1.80, ru_c + 1.80, 12.56, 12.68, zf2 + 0.99, zf2 + 1.032)
+        for mx, mm in [(ru_c - 0.45, "safety_red"), (ru_c - 0.15, "book_navy"), (ru_c + 0.15, "steel_black")]:
+            mg.box(obj_pm, mm, mx - 0.08, mx + 0.08, 12.58, 12.62, zf2 + 1.044, zf2 + 1.064)
+        # Wall-mounted game-film monitor on East partition wall
+        eu_tv = 18.88 if ru_c < 19.0 else 31.88
+        mg.box(obj_pm, "steel_black", eu_tv - 0.06, eu_tv, 4.40, 8.60, zf2 + 1.15, zf2 + 2.75)
+        mg.quad_uv(obj_pm, "tex_aud_screen", (eu_tv - 0.075, 8.50, zf2 + 1.22), (eu_tv - 0.075, 4.50, zf2 + 1.22),
+                   (eu_tv - 0.075, 4.50, zf2 + 2.68), (eu_tv - 0.075, 8.50, zf2 + 2.68))
         # South-wall walnut credenza + ceiling LED troffers
         mg.box(obj_pm, "wood_walnut", ru_c - 2.40, ru_c + 2.40, -4.65, -4.05, zf2 + 0.030, zf2 + 0.82)
         mg.box(obj_pm, "counter_quartz", ru_c - 2.46, ru_c + 2.46, -4.70, -4.00, zf2 + 0.832, zf2 + 0.88)
@@ -197,15 +227,20 @@ def build_interior_l2_l3(mg):
     mg.box(obj_l3, "floor_oak", -53.70, -30.20, 11.34, 21.45, zf3 + 0.006, zf3 + 0.016)
     mg.quad_uv(obj_l3, "tex_lobby_rug", (-49.50, 13.00, zf3 + 0.028), (-36.50, 13.00, zf3 + 0.028),
                (-36.50, 20.00, zf3 + 0.028), (-49.50, 20.00, zf3 + 0.028))
-    # Custom Executive Walnut L-Desk w/ Articulated Drawers, Chrome Pulls, Dual Monitors, Keyboard & Lamp!
+    # Custom Executive Walnut L-Desk w/ Recessed Toe-Kicks, Articulated Drawers, Gold Pulls, Dual Monitors, Lamp & Spherical Helmet!
     mg.box(obj_l3, "wood_walnut", -48.20, -45.20, 16.40, 17.50, zf3 + 0.73, zf3 + 0.78)
     mg.box(obj_l3, "wood_walnut", -48.20, -47.20, 14.40, 16.388, zf3 + 0.73, zf3 + 0.78)
-    mg.box(obj_l3, "wood_walnut", -48.10, -47.30, 14.48, 15.20, zf3 + 0.040, zf3 + 0.718)
-    mg.box(obj_l3, "wood_walnut", -46.00, -45.28, 16.46, 17.44, zf3 + 0.040, zf3 + 0.718)
-    for dz0, dz1 in [(0.08, 0.27), (0.29, 0.48), (0.50, 0.69)]:
+    mg.box(obj_l3, "charcoal", -48.04, -47.36, 14.54, 15.16, zf3 + 0.040, zf3 + 0.112)
+    mg.box(obj_l3, "wood_walnut", -48.10, -47.30, 14.48, 15.20, zf3 + 0.124, zf3 + 0.718)
+    mg.box(obj_l3, "charcoal", -45.94, -45.34, 16.52, 17.38, zf3 + 0.040, zf3 + 0.112)
+    mg.box(obj_l3, "wood_walnut", -46.00, -45.28, 16.46, 17.44, zf3 + 0.124, zf3 + 0.718)
+    # Articulated oak/walnut drawer fronts & gold pulls on BOTH visible pedestal faces (facing camera & corridor!)
+    for dz0, dz1 in [(0.16, 0.33), (0.35, 0.51), (0.53, 0.69)]:
         zc_d = 0.5 * (dz0 + dz1)
         mg.box(obj_l3, "wood_oak", -45.268, -45.248, 16.50, 17.40, zf3 + dz0, zf3 + dz1)
         mg.box(obj_l3, "gold_purdue", -45.236, -45.216, 16.86, 17.04, zf3 + zc_d - 0.012, zf3 + zc_d + 0.012)
+        mg.box(obj_l3, "wood_oak", -48.128, -48.112, 14.52, 15.16, zf3 + dz0, zf3 + dz1)
+        mg.box(obj_l3, "gold_purdue", -48.148, -48.138, 14.76, 14.92, zf3 + zc_d - 0.012, zf3 + zc_d + 0.012)
     for mu in (-47.00, -46.15):
         mg.box(obj_l3, "steel_black", mu - 0.34, mu + 0.34, 17.18, 17.24, zf3 + 0.90, zf3 + 1.32)
         mg.cyl(obj_l3, "chrome", mu, 17.21, zf3 + 0.792, zf3 + 0.888, 0.020, segs=8)
@@ -213,22 +248,28 @@ def build_interior_l2_l3(mg):
     add_swivel_chair(mg, obj_l3, -46.55, 15.70, zf3 + 0.040, ang_deg=0.0)
     add_swivel_chair(mg, obj_l3, -47.10, 18.20, zf3 + 0.040, ang_deg=180.0)
     add_swivel_chair(mg, obj_l3, -45.90, 18.20, zf3 + 0.040, ang_deg=180.0)
-    # Executive 8-Seat Conference Table + Trophy Credenza + Framed Blake Lobby Graphic on West Wall!
+    # Executive 8-Seat Conference Table + Trophy Pedestal (shifted clear of plaque!) + Articulated Credenza!
     mg.box(obj_l3, "wood_walnut", -41.40, -36.80, 15.40, 17.40, zf3 + 0.73, zf3 + 0.78)
     for lx in (-40.60, -37.60):
         mg.box(obj_l3, "steel_black", lx - 0.08, lx + 0.08, 15.80, 17.00, zf3 + 0.040, zf3 + 0.718)
     for cu in (-40.6, -39.1, -37.6):
         add_swivel_chair(mg, obj_l3, cu, 14.70, zf3 + 0.040, ang_deg=0.0)
         add_swivel_chair(mg, obj_l3, cu, 18.10, zf3 + 0.040, ang_deg=180.0)
-    add_trophy_pedestal(mg, obj_l3, -32.20, 16.40, zf3 + 0.028, w=0.86, d=0.86)
-    # Gold desk lamp & commemorative helmet on Head Coach L-desk + South-wall credenza
+    add_trophy_pedestal(mg, obj_l3, -32.20, 13.30, zf3 + 0.028, w=0.86, d=0.86)
+    # Gold desk lamp & TRUE SPHERICAL GOLD PURDUE HELMET w/ black facemask on walnut trophy stand!
     mg.cyl(obj_l3, "gold_purdue", -47.70, 15.10, zf3 + 0.792, zf3 + 0.82, 0.11, segs=12)
     mg.pipe(obj_l3, "gold_purdue", (-47.70, 15.10, zf3 + 0.832), (-47.70, 15.10, zf3 + 1.24), 0.014, segs=8)
     mg.cyl(obj_l3, "fabric_cream", -47.70, 15.10, zf3 + 1.252, zf3 + 1.44, 0.15, segs=14, r_top=0.11)
-    mg.oval_cyl(obj_l3, "gold_purdue", -47.70, 16.95, zf3 + 0.792, zf3 + 1.06, 0.14, 0.16, segs=12, ru_top=0.11, rv_top=0.12)
-    mg.box(obj_l3, "wood_walnut", -39.50, -33.50, 11.42, 12.02, zf3 + 0.028, zf3 + 0.82)
+    add_football_helmet(mg, obj_l3, -47.70, 16.95, zf3 + 0.784, ang_deg=-50.0, with_stand=True)
+    # Articulated South-wall walnut credenza w/ recessed dark toe-kick, 6 framed oak cabinet doors & gold handles!
+    mg.box(obj_l3, "charcoal", -39.44, -33.56, 11.46, 11.96, zf3 + 0.028, zf3 + 0.110)
+    mg.box(obj_l3, "wood_walnut", -39.50, -33.50, 11.42, 12.02, zf3 + 0.122, zf3 + 0.82)
     mg.box(obj_l3, "counter_quartz", -39.58, -33.42, 11.38, 12.06, zf3 + 0.832, zf3 + 0.88)
-    # Framed 'HISTORY & TRADITION' Purdue Heritage Graphic on East Wall (replaces Blake Lobby header!)
+    for ci_c in range(6):
+        cu_c = -38.95 + ci_c * 0.98
+        mg.box(obj_l3, "wood_oak", cu_c - 0.44, cu_c + 0.44, 12.032, 12.048, zf3 + 0.18, zf3 + 0.76)
+        mg.box(obj_l3, "gold_purdue", cu_c - 0.03, cu_c + 0.03, 12.058, 12.070, zf3 + 0.56, zf3 + 0.70)
+    # Framed 'HISTORY & TRADITION' Purdue Heritage Graphic on East Wall (100% clear of trophy stand!)
     mg.box(obj_l3, "steel_black", -30.18, -30.12, 14.80, 18.00, zf3 + 0.90, zf3 + 2.75)
     mg.quad_uv(obj_l3, "tex_history", (-30.195, 17.92, zf3 + 0.96), (-30.195, 14.88, zf3 + 0.96),
                (-30.195, 14.88, zf3 + 2.69), (-30.195, 17.92, zf3 + 2.69))
@@ -241,8 +282,13 @@ def build_interior_l2_l3(mg):
         cu = -21.20 + ci * 2.20
         add_swivel_chair(mg, obj_l3, cu, 14.45, zf3 + 0.012, ang_deg=0.0)
         add_swivel_chair(mg, obj_l3, cu, 18.55, zf3 + 0.012, ang_deg=180.0)
-        mg.box(obj_l3, "steel_black", cu - 0.16, cu + 0.16, 15.48, 15.74, zf3 + 0.792, zf3 + 0.812)
-        mg.box(obj_l3, "book_gold", cu - 0.14, cu + 0.14, 17.24, 17.50, zf3 + 0.792, zf3 + 0.822)
+        add_open_laptop(mg, obj_l3, cu, 15.62, zf3 + 0.78, ang_deg=0.0)
+        mg.box(obj_l3, "book_gold", cu - 0.14, cu + 0.14, 17.24, 17.50, zf3 + 0.792, zf3 + 0.826)
+        mg.cyl(obj_l3, "stainless_saf", cu + 0.28, 17.35, zf3 + 0.792, zf3 + 0.98, 0.032, segs=10)
+    # East-wall walnut credenza in War Room
+    mg.box(obj_l3, "charcoal", 3.22, 3.82, 13.60, 19.40, zf3 + 0.012, zf3 + 0.105)
+    mg.box(obj_l3, "wood_walnut", 3.16, 3.86, 13.55, 19.45, zf3 + 0.118, zf3 + 0.82)
+    mg.box(obj_l3, "counter_quartz", 3.10, 3.88, 13.48, 19.52, zf3 + 0.832, zf3 + 0.88)
     # Massive Illuminated Magnetic Recruiting & Depth Chart Board on South Partition (v = 11.32, 100% unobstructed!)
     mg.box(obj_l3, "steel_black", -21.50, -7.50, 11.29, 11.36, zf3 + 0.85, zf3 + 2.82)
     mg.quad_uv(obj_l3, "tex_depthchart", (-7.62, 11.375, zf3 + 0.92), (-21.38, 11.375, zf3 + 0.92),

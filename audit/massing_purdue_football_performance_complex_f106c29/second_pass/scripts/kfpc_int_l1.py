@@ -93,12 +93,15 @@ def build_interior_l1(mg):
         mg.box(obj_lb, "wood_oak", su0, su0 + 0.38, 17.60, 20.60, sz - 0.06, sz)
     for sv_s in (17.42, 20.78):
         mg.pipe(obj_lb, "steel_black", (-74.60, sv_s, zf + 0.08), (-65.20, sv_s, Z_L2 - 0.14), 0.12, segs=8)
-        mg.pipe(obj_lb, "stainless_saf", (-74.50, sv_s, zf + 1.05), (-65.10, sv_s, Z_L2 + 1.02), 0.028, segs=8)
-        for pi in range(5):
-            t_p = (pi + 0.5) / 5.0
-            pu = -74.50 + t_p * 9.40
-            pz_b = zf + 0.22 + t_p * (Z_L2 - zf - 0.34)
-            mg.cyl(obj_lb, "stainless_saf", pu, sv_s, pz_b + 0.06, pz_b + 0.88, 0.018, segs=8)
+        mg.pipe(obj_lb, "stainless_saf", (-74.60, sv_s, zf + 0.98), (-65.10, sv_s, Z_L2 + 1.04), 0.028, segs=8)
+        # Grounded bottom newel post at tread 1 (u = -74.60) + 4 intermediate stanchions + top landing post!
+        mg.cyl(obj_lb, "stainless_saf", -74.60, sv_s, zf + 0.024, zf + 0.96, 0.024, segs=10)
+        for pi in range(1, 5):
+            t_p = pi / 5.0
+            pu = -74.60 + t_p * 9.50
+            pz_b = zf + 0.22 + t_p * (Z_L2 - zf - 0.32)
+            mg.cyl(obj_lb, "stainless_saf", pu, sv_s, pz_b + 0.06, pz_b + 0.86, 0.018, segs=8)
+        mg.cyl(obj_lb, "stainless_saf", -65.10, sv_s, Z_L2 + 0.024, Z_L2 + 1.02, 0.022, segs=10)
     # 2F Atrium Overlook Glass Balustrade along v = 16.56 (u = -65.20..-54.20, aligned cleanly with stair landing!)
     mg.box(obj_lb, "stainless_saf", -65.20, -54.20, 16.52, 16.60, Z_L2 + 0.01, Z_L2 + 0.12)
     mg.pipe(obj_lb, "stainless_saf", (-65.20, 16.56, Z_L2 + 1.12), (-54.20, 16.56, Z_L2 + 1.12), 0.026, segs=8)
@@ -164,7 +167,7 @@ def build_interior_l1(mg):
     # Recessed Glowing Cove Ceiling Soffit above the central hydrotherapy pier (populous_05_training_2.jpg!)
     mg.box(obj_hy, "led_gold", -48.10, -48.00, 3.80, 15.75, zc1 - 0.08, zc1 - 0.012)
     mg.box(obj_hy, "led_gold", -44.40, -44.30, 3.80, 15.75, zc1 - 0.08, zc1 - 0.012)
-    # Adjacent Athletic Training & Taping Bay (u = -38.4..-29.15, v = -4.9..+16.0): Bright clinical suite w/ 6 articulated taping tables & rehab credenza!
+    # Adjacent Athletic Training & Taping Bay (u = -38.4..-29.15, v = -4.9..+16.0): Bright clinical suite w/ detailed taping tables, hydrocollators & cabinetry!
     mg.box(obj_hy, "floor_gym", -38.38, -29.15, -4.90, 15.95, zf + 0.010, zf + 0.020)
     for ti in range(6):
         tv_t = -2.20 + ti * 2.85
@@ -174,15 +177,41 @@ def build_interior_l1(mg):
             mg.box(obj_hy, "wood_oak", -34.588, -34.570, tv_t + dv_d - 0.16, tv_t + dv_d + 0.16, zf + 0.20, zf + 0.70)
             mg.box(obj_hy, "chrome", -34.558, -34.544, tv_t + dv_d - 0.06, tv_t + dv_d + 0.06, zf + 0.60, zf + 0.63)
         mg.cushion_box(obj_hy, "leather_black", -36.85, -34.55, tv_t - 0.45, tv_t + 0.45, zf + 0.788, zf + 0.90, bevel=0.04)
-        mg.cyl(obj_hy, "hdpe_white", -36.55, tv_t - 0.25, zf + 0.912, zf + 1.03, 0.065, segs=10)
-    # East-wall Clinical Quartz Rehab & Hydrocollator Credenza + Upper Supply Cabinets + Framed Graphic!
-    mg.box(obj_hy, "wood_walnut", -30.10, -29.28, -1.20, 11.40, zf + 0.032, zf + 0.88)
+        # Detailed athletic taping caddy (organizer tray + 2 white tape rolls + gold pre-wrap roll!)
+        mg.box(obj_hy, "steel_black", -36.74, -36.32, tv_t - 0.38, tv_t - 0.06, zf + 0.912, zf + 0.945)
+        mg.cyl(obj_hy, "hdpe_white", -36.62, tv_t - 0.28, zf + 0.956, zf + 1.03, 0.052, segs=10)
+        mg.cyl(obj_hy, "hdpe_white", -36.44, tv_t - 0.28, zf + 0.956, zf + 1.03, 0.052, segs=10)
+        mg.cyl(obj_hy, "gold_purdue", -36.53, tv_t - 0.14, zf + 0.956, zf + 1.045, 0.045, segs=10)
+    # East-wall Articulated Clinical Walnut/Quartz Rehab Credenza (recessed toe-kick, cabinet doors/drawers/pulls!) + Detailed Hydrocollators!
+    mg.box(obj_hy, "charcoal", -29.96, -29.28, -1.16, 11.36, zf + 0.032, zf + 0.115)
+    mg.box(obj_hy, "wood_walnut", -30.10, -29.28, -1.20, 11.40, zf + 0.128, zf + 0.88)
     mg.box(obj_hy, "counter_quartz", -30.18, -29.24, -1.28, 11.48, zf + 0.892, zf + 0.95)
+    for di in range(8):
+        dv_c = -0.40 + di * 1.50
+        mg.box(obj_hy, "wood_oak", -30.128, -30.112, dv_c - 0.64, dv_c + 0.64, zf + 0.18, zf + 0.64)
+        mg.box(obj_hy, "wood_oak", -30.128, -30.112, dv_c - 0.64, dv_c + 0.64, zf + 0.67, zf + 0.84)
+        mg.box(obj_hy, "chrome", -30.148, -30.138, dv_c - 0.08, dv_c + 0.08, zf + 0.74, zf + 0.77)
+        mg.box(obj_hy, "chrome", -30.148, -30.138, dv_c - 0.04, dv_c + 0.04, zf + 0.50, zf + 0.60)
     for ci in range(4):
         cv_c = 0.0 + ci * 2.80
         mg.box(obj_hy, "wood_walnut", -29.85, -29.28, cv_c - 1.15, cv_c + 1.15, zf + 1.65, zf + 2.40)
         mg.box(obj_hy, "chrome", -29.88, -29.862, cv_c - 0.06, cv_c + 0.06, zf + 1.78, zf + 1.94)
-        mg.box(obj_hy, "stainless_saf", -29.95, -29.40, cv_c - 0.35, cv_c + 0.35, zf + 0.962, zf + 1.34)
+        # Detailed stainless steel hydrocollator heating unit (rubber feet, tank, hinged lid, black arched handle, dial gauge & switch!)
+        for fx in (-29.90, -29.45):
+            for fy in (cv_c - 0.28, cv_c + 0.28):
+                mg.cyl(obj_hy, "steel_black", fx, fy, zf + 0.962, zf + 0.992, 0.024, segs=8)
+        mg.box(obj_hy, "stainless_saf", -29.95, -29.40, cv_c - 0.34, cv_c + 0.34, zf + 1.004, zf + 1.32)
+        mg.box(obj_hy, "chrome", -29.98, -29.38, cv_c - 0.36, cv_c + 0.36, zf + 1.332, zf + 1.362)
+        mg.pipe(obj_hy, "steel_black", (-29.68, cv_c - 0.14, zf + 1.405), (-29.68, cv_c + 0.14, zf + 1.405), 0.014, segs=8)
+        mg.box(obj_hy, "hdpe_white", -29.972, -29.962, cv_c - 0.055, cv_c + 0.055, zf + 1.16, zf + 1.27)
+        mg.box(obj_hy, "safety_red", -29.972, -29.962, cv_c + 0.12, cv_c + 0.18, zf + 1.18, zf + 1.24)
+    # Sports-medicine wall graphic, wall clock & stainless paper-towel dispenser on Training Bay walls
+    mg.box(obj_hy, "steel_black", -38.36, -38.30, 8.20, 11.40, zf + 1.35, zf + 2.85)
+    mg.quad_uv(obj_hy, "tex_history", (-38.285, 8.28, zf + 1.42), (-38.285, 11.32, zf + 1.42),
+               (-38.285, 11.32, zf + 2.78), (-38.285, 8.28, zf + 2.78))
+    mg.box(obj_hy, "steel_black", -33.85, -33.35, 15.88, 15.94, zf + 2.45, zf + 2.95)
+    mg.box(obj_hy, "hdpe_white", -33.80, -33.40, 15.856, 15.868, zf + 2.50, zf + 2.90)
+    mg.box(obj_hy, "stainless_saf", -29.42, -29.26, 11.80, 12.22, zf + 1.28, zf + 1.72)
     # Recessed bright ceiling LED troffers over Athletic Training Bay
     for lv_l in (-1.0, 4.0, 9.0, 13.5):
         for lu_l in (-36.0, -31.8):
@@ -214,20 +243,37 @@ def build_interior_l1(mg):
     mg.box(obj_lk, "counter_quartz", 8.85, 19.15, -2.12, -1.12, zf + 0.992, zf + 1.05)
     for hu in (10.8, 12.6, 14.4, 16.2, 18.0):
         mg.oval_cyl(obj_lk, "gold_purdue", hu, -1.62, zf + 1.062, zf + 1.34, 0.14, 0.16, segs=12, ru_top=0.11, rv_top=0.12)
-    # Central Player Lounge Islands & Giant Overhead Illuminated Motion-P Locker Ceiling Halo!
+    # Central Player Lounge Tufted Leather Benches on Walnut Frames & Stainless Legs + Black-and-Gold Purdue Runner Rugs!
     for lu_i in (-20.0, -10.8, 6.0, 15.2):
-        mg.cushion_box(obj_lk, "leather_black", lu_i - 0.85, lu_i + 0.85, 6.40, 10.60, zf + 0.088, zf + 0.48, bevel=0.05)
-        mg.box(obj_lk, "gold_purdue", lu_i - 0.88, lu_i + 0.88, 6.38, 10.62, zf + 0.032, zf + 0.076)
-    # Illuminated Locker Room Header Banner on West Wall (u = -28.50, facing +U!)
-    mg.box(obj_lk, "steel_black", -28.56, -28.50, 6.00, 14.00, zf + 2.40, zf + 3.80)
-    mg.quad_uv(obj_lk, "tex_locker_hdr", (-28.485, 6.10, zf + 2.46), (-28.485, 13.90, zf + 2.46),
-               (-28.485, 13.90, zf + 3.74), (-28.485, 6.10, zf + 3.74))
-    for lu in (-22.0, -12.0, -2.0, 8.0, 18.0):
-        for lv in (7.5, 14.5):
-            mg.box(obj_lk, "led_gold", lu - 1.20, lu + 1.20, lv - 0.14, lv + 0.14, zc1 - 0.04, zc1 - 0.004)
+        mg.quad_uv(obj_lk, "tex_lobby_rug", (lu_i - 2.60, 4.90, zf + 0.030), (lu_i + 2.60, 4.90, zf + 0.030),
+                   (lu_i + 2.60, 12.10, zf + 0.030), (lu_i - 2.60, 12.10, zf + 0.030))
+        for bx in (lu_i - 0.68, lu_i + 0.68):
+            for by in (6.55, 8.50, 10.45):
+                mg.cyl(obj_lk, "stainless_saf", bx, by, zf + 0.042, zf + 0.228, 0.028, segs=10)
+        mg.box(obj_lk, "wood_walnut", lu_i - 0.80, lu_i + 0.80, 6.40, 10.60, zf + 0.240, zf + 0.335)
+        mg.box(obj_lk, "gold_purdue", lu_i - 0.82, lu_i + 0.82, 6.38, 10.62, zf + 0.265, zf + 0.305)
+        for ci_b in range(3):
+            bv0 = 6.44 + ci_b * 1.38
+            mg.cushion_box(obj_lk, "leather_black", lu_i - 0.78, lu_i + 0.78, bv0, bv0 + 1.32, zf + 0.348, zf + 0.50, bevel=0.05)
+    # Illuminated Locker Room Header Banner raised cleanly ABOVE lockers on West Wall (u = -28.50, z = 2.68..3.94, 0 overlap!)
+    mg.box(obj_lk, "steel_black", -28.56, -28.50, 5.40, 14.00, zf + 2.68, zf + 3.96)
+    mg.quad_uv(obj_lk, "tex_locker_hdr", (-28.485, 5.50, zf + 2.74), (-28.485, 13.90, zf + 2.74),
+               (-28.485, 13.90, zf + 3.90), (-28.485, 5.50, zf + 3.90))
+    # Framed Purdue Football Heritage Wall Graphics along South Locker Wall (v = 3.28, facing North +V!)
+    mg.box(obj_lk, "steel_black", -23.60, -16.40, 3.24, 3.30, zf + 0.90, zf + 3.20)
+    mg.quad_uv(obj_lk, "tex_cradle_qb", (-16.52, 3.318, zf + 0.98), (-23.48, 3.318, zf + 0.98),
+               (-23.48, 3.318, zf + 3.12), (-16.52, 3.318, zf + 3.12))
+    mg.box(obj_lk, "steel_black", -13.60, -8.00, 3.24, 3.30, zf + 0.90, zf + 3.20)
+    mg.quad_uv(obj_lk, "tex_history", (-8.12, 3.318, zf + 0.98), (-13.48, 3.318, zf + 0.98),
+               (-13.48, 3.318, zf + 3.12), (-8.12, 3.318, zf + 3.12))
+    # Overhead Gold & White Linear Locker Bay Ceiling Halo Strips (disjoint -> 0 SAT!)
+    for lu in (-20.0, -10.8, -1.5, 6.0, 15.2):
+        for lv in (5.00, 12.00, 15.20):
+            mg.box(obj_lk, "led_gold", lu - 1.40, lu + 1.40, lv - 0.16, lv + 0.16, zc1 - 0.04, zc1 - 0.004)
+        mg.box(obj_lk, "led_white", lu - 0.22, lu + 0.22, 5.50, 11.50, zc1 - 0.036, zc1 - 0.004)
 
     # Level 1 ADA Restroom Core (u = 24.10..31.90, v = -5.0..+4.2): Complete 4-wall tile wainscot, twin-basin vanity & open ADA stall!
-    add_partition(mg, obj_lk, "v", 4.20, 24.10, 31.90, zf, zc1, [], wall_mat="wall_light")
+    add_partition(mg, obj_lk, "v", 4.20, 24.12, 31.88, zf, zc1, [], wall_mat="wall_light")
     mg.box(obj_lk, "floor_slate", 24.12, 31.88, -4.96, 4.10, zf + 0.010, zf + 0.020)
     # Continuous 4-wall ceramic tile wainscot (z = 0.032..1.52) w/ dark slate cap!
     mg.box(obj_lk, "tile_bath", 24.12, 24.18, -4.88, 4.02, zf + 0.032, zf + 1.52)
