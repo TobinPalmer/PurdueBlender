@@ -1,0 +1,2618 @@
+{
+  "articles_and_essays": null,
+  "cite_this": {
+    "apa": "Historic American Buildings Survey, C., Wright, F. L., Cardozo, R., Feng, X., Gu, W., Huang, Y. [...] Cai, H. (1933) <cite>Samara House, Woodland Avenue, West Lafayette, Tippecanoe County, IN</cite>. Tippecanoe County West Lafayette Indiana, 1933. McPartland, M. &amp; Stranieri, M., transs Documentation Compiled After. [Photograph] Retrieved from the Library of Congress, https://www.loc.gov/item/in0561/.",
+    "chicago": "Historic American Buildings Survey, Creator, Frank Lloyd Wright, Raquele Cardozo, Xiaofei Feng, Wenfei Gu, Yuanwan Huang, Huzefa Jawadwala, et al. <cite>Samara House, Woodland Avenue, West Lafayette, Tippecanoe County, IN</cite>. Tippecanoe County West Lafayette Indiana, 1933. translateds by Mcpartland, Marymitter, and Stranieri, Marcellamitter Documentation Compiled After. Photograph. https://www.loc.gov/item/in0561/.",
+    "mla": "Historic American Buildings Survey, Creator, et al. <cite>Samara House, Woodland Avenue, West Lafayette, Tippecanoe County, IN</cite>. trans by Mcpartland, Marymitter, and Stranieri, Marcellamitter Documentation Compiled After. Photograph. Retrieved from the Library of Congress, &lt;www.loc.gov/item/in0561/&gt;."
+  },
+  "item": {
+    "_version_": 1821168183535468544,
+    "access_restricted": false,
+    "aka": [
+      "https://www.loc.gov/pictures/item/in0561/",
+      "http://www.loc.gov/item/in0561/",
+      "http://www.loc.gov/pictures/item/in0561/",
+      "https://www.loc.gov/pictures/collection/hh/item/in0561/",
+      "http://www.loc.gov/pictures/collection/hh/item/in0561/",
+      "https://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0561/data/in0561data.pdf",
+      "http://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0561/data/in0561data.pdf",
+      "https://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0561/data/in0561cap.pdf",
+      "http://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0561/data/in0561cap.pdf",
+      "https://stage.loc.gov/pictures/search/?q=photograph: in0561&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+      "http://stage.loc.gov/pictures/search/?q=photograph: in0561&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+      "https://stage.loc.gov/pictures/search/?q=drawing: in0561&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+      "http://stage.loc.gov/pictures/search/?q=drawing: in0561&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+      "http://www.loc.gov/resource/hhh.in0561data/",
+      "http://www.loc.gov/resource/hhh.in0561cap/",
+      "http://www.loc.gov/resource/hhh.in0561.sheet/",
+      "http://www.loc.gov/resource/hhh.in0561.sheet",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00001a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00002a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00003a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00004a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00005a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00006a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00007a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00008a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00009a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00010a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00011a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00012a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00013a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00014a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00015a",
+      "http://www.loc.gov/resource/hhh.in0561.sheet.00016a"
+    ],
+    "call_number": "HABS IN-247",
+    "campaigns": [],
+    "contributor_names": [
+      "Historic American Buildings Survey, creator",
+      "Wright, Frank Lloyd",
+      "Cardozo, Raquele, field team",
+      "Feng, Xiaofei, field team",
+      "Gu, Wenfei, field team",
+      "Huang, Yuanwan, field team",
+      "Jawadwala, Huzefa, field team",
+      "Li, Junhao, field team",
+      "Murray, Patrick, field team",
+      "Sun, Rubo, field team",
+      "Tian, Naitian, field team",
+      "Wang, Yixuan, field team",
+      "Zhao, Bing, field team",
+      "Zhang, Xinrui, field team",
+      "Yin, Hongxi, faculty sponsor",
+      "Washington University in St. Louis, sponsor",
+      "McPartland, Mary, transmitter",
+      "Stranieri, Marcella, transmitter",
+      "Mumford, Eric, faculty sponsor",
+      "Voyles, Rebecca, faculty sponsor",
+      "Voyles, John, faculty sponsor",
+      "Moore, Bob, faculty sponsor",
+      "Zhang, Wenzhao, field team",
+      "Dine, Dennis, field team",
+      "Murray, Patrick, field team",
+      "Zhang, Henry, field team",
+      "Lin, Yi Chun, field team",
+      "Hasheminasab, Seyyed Meghdad, field team",
+      "Cai, Hubo, field team"
+    ],
+    "contributors": [
+      {
+        "cai, hubo": "https://www.loc.gov/search/?fa=contributor:cai,+hubo&fo=json"
+      },
+      {
+        "cardozo, raquele": "https://www.loc.gov/search/?fa=contributor:cardozo,+raquele&fo=json"
+      },
+      {
+        "dine, dennis": "https://www.loc.gov/search/?fa=contributor:dine,+dennis&fo=json"
+      },
+      {
+        "feng, xiaofei": "https://www.loc.gov/search/?fa=contributor:feng,+xiaofei&fo=json"
+      },
+      {
+        "gu, wenfei": "https://www.loc.gov/search/?fa=contributor:gu,+wenfei&fo=json"
+      },
+      {
+        "hasheminasab, seyyed meghdad": "https://www.loc.gov/search/?fa=contributor:hasheminasab,+seyyed+meghdad&fo=json"
+      },
+      {
+        "historic american buildings survey": "https://www.loc.gov/search/?fa=contributor:historic+american+buildings+survey&fo=json"
+      },
+      {
+        "huang, yuanwan": "https://www.loc.gov/search/?fa=contributor:huang,+yuanwan&fo=json"
+      },
+      {
+        "jawadwala, huzefa": "https://www.loc.gov/search/?fa=contributor:jawadwala,+huzefa&fo=json"
+      },
+      {
+        "li, junhao": "https://www.loc.gov/search/?fa=contributor:li,+junhao&fo=json"
+      },
+      {
+        "lin, yi chun": "https://www.loc.gov/search/?fa=contributor:lin,+yi+chun&fo=json"
+      },
+      {
+        "mcpartland, mary": "https://www.loc.gov/search/?fa=contributor:mcpartland,+mary&fo=json"
+      },
+      {
+        "moore, bob": "https://www.loc.gov/search/?fa=contributor:moore,+bob&fo=json"
+      },
+      {
+        "mumford, eric": "https://www.loc.gov/search/?fa=contributor:mumford,+eric&fo=json"
+      },
+      {
+        "murray, patrick": "https://www.loc.gov/search/?fa=contributor:murray,+patrick&fo=json"
+      },
+      {
+        "stranieri, marcella": "https://www.loc.gov/search/?fa=contributor:stranieri,+marcella&fo=json"
+      },
+      {
+        "sun, rubo": "https://www.loc.gov/search/?fa=contributor:sun,+rubo&fo=json"
+      },
+      {
+        "tian, naitian": "https://www.loc.gov/search/?fa=contributor:tian,+naitian&fo=json"
+      },
+      {
+        "voyles, john": "https://www.loc.gov/search/?fa=contributor:voyles,+john&fo=json"
+      },
+      {
+        "voyles, rebecca": "https://www.loc.gov/search/?fa=contributor:voyles,+rebecca&fo=json"
+      },
+      {
+        "wang, yixuan": "https://www.loc.gov/search/?fa=contributor:wang,+yixuan&fo=json"
+      },
+      {
+        "washington university in st. louis": "https://www.loc.gov/search/?fa=contributor:washington+university+in+st.+louis&fo=json"
+      },
+      {
+        "wright, frank lloyd": "https://www.loc.gov/search/?fa=contributor:wright,+frank+lloyd&fo=json"
+      },
+      {
+        "yin, hongxi": "https://www.loc.gov/search/?fa=contributor:yin,+hongxi&fo=json"
+      },
+      {
+        "zhang, henry": "https://www.loc.gov/search/?fa=contributor:zhang,+henry&fo=json"
+      },
+      {
+        "zhang, wenzhao": "https://www.loc.gov/search/?fa=contributor:zhang,+wenzhao&fo=json"
+      },
+      {
+        "zhang, xinrui": "https://www.loc.gov/search/?fa=contributor:zhang,+xinrui&fo=json"
+      },
+      {
+        "zhao, bing": "https://www.loc.gov/search/?fa=contributor:zhao,+bing&fo=json"
+      }
+    ],
+    "control_number": "in0561",
+    "created": "2023-10-20T19:46:15Z",
+    "created_published": [
+      "Documentation compiled after 1933"
+    ],
+    "created_published_date": "Documentation compiled after 1933",
+    "description": [
+      "Photo(s): 19 | Measured Drawing(s): 16 | Data Page(s): 10 | Photo Caption Page(s): 1"
+    ],
+    "digitized": true,
+    "display_offsite": true,
+    "extract_timestamp": "2025-01-13T20:18:12.355Z",
+    "extract_urls": [
+      "http://www.loc.gov/pictures/collection/hh/item/in0561/#hh-2"
+    ],
+    "format": [
+      {
+        "photo, print, drawing": "https://www.loc.gov/search/?fa=original_format:photo,+print,+drawing&fo=json"
+      }
+    ],
+    "group": [
+      "hh-2",
+      "habshaer-group-2"
+    ],
+    "hassegments": true,
+    "id": "http://www.loc.gov/item/in0561/",
+    "image_url": [
+      "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001_150px.jpg#h=100&w=150",
+      "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001r.jpg#h=427&w=640",
+      "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001v.jpg#h=683&w=1024"
+    ],
+    "index": 1,
+    "item": {
+      "call_number": "HABS IN-247",
+      "contributor_names": [
+        "Wright, Frank Lloyd,  ",
+        "Cardozo, Raquele, field team ",
+        "Feng, Xiaofei, field team ",
+        "Gu, Wenfei, field team ",
+        "Huang, Yuanwan, field team ",
+        "Jawadwala, Huzefa, field team ",
+        "Li, Junhao, field team ",
+        "Murray, Patrick, field team ",
+        "Sun, Rubo, field team ",
+        "Tian, Naitian, field team ",
+        "Wang, Yixuan, field team ",
+        "Zhao, Bing, field team ",
+        "Zhang, Xinrui, field team ",
+        "Yin, Hongxi, faculty sponsor ",
+        "Washington University in St. Louis, sponsor ",
+        "McPartland, Mary, transmitter ",
+        "Stranieri, Marcella, transmitter ",
+        "Mumford, Eric, faculty sponsor ",
+        "Voyles, Rebecca, faculty sponsor ",
+        "Voyles, John, faculty sponsor ",
+        "Moore, Bob, faculty sponsor ",
+        "Zhang, Wenzhao, field team ",
+        "Dine, Dennis, field team ",
+        "Murray, Patrick, field team ",
+        "Zhang, Henry, field team ",
+        "Lin, Yi Chun, field team ",
+        "Hasheminasab, Seyyed Meghdad, field team ",
+        "Cai, Hubo, field team "
+      ],
+      "control_number": "in0561",
+      "created": "2023-10-20T19:46:15Z",
+      "created_published": "Documentation compiled after 1933",
+      "created_published_date": "Documentation compiled after 1933",
+      "creators": [
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Historic%20American%20Buildings%20Survey&co=hh",
+          "role": "creator",
+          "title": "Historic American Buildings Survey"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Wright%2C%20Frank%20Lloyd&co=hh",
+          "role": "",
+          "title": "Wright, Frank Lloyd"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Cardozo%2C%20Raquele&co=hh",
+          "role": "field team",
+          "title": "Cardozo, Raquele"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Feng%2C%20Xiaofei&co=hh",
+          "role": "field team",
+          "title": "Feng, Xiaofei"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Gu%2C%20Wenfei&co=hh",
+          "role": "field team",
+          "title": "Gu, Wenfei"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Huang%2C%20Yuanwan&co=hh",
+          "role": "field team",
+          "title": "Huang, Yuanwan"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Jawadwala%2C%20Huzefa&co=hh",
+          "role": "field team",
+          "title": "Jawadwala, Huzefa"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Li%2C%20Junhao&co=hh",
+          "role": "field team",
+          "title": "Li, Junhao"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Murray%2C%20Patrick&co=hh",
+          "role": "field team",
+          "title": "Murray, Patrick"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Sun%2C%20Rubo&co=hh",
+          "role": "field team",
+          "title": "Sun, Rubo"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Tian%2C%20Naitian&co=hh",
+          "role": "field team",
+          "title": "Tian, Naitian"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Wang%2C%20Yixuan&co=hh",
+          "role": "field team",
+          "title": "Wang, Yixuan"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Zhao%2C%20Bing&co=hh",
+          "role": "field team",
+          "title": "Zhao, Bing"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Zhang%2C%20Xinrui&co=hh",
+          "role": "field team",
+          "title": "Zhang, Xinrui"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Yin%2C%20Hongxi&co=hh",
+          "role": "faculty sponsor",
+          "title": "Yin, Hongxi"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Washington%20University%20in%20St.%20Louis&co=hh",
+          "role": "sponsor",
+          "title": "Washington University in St. Louis"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=McPartland%2C%20Mary&co=hh",
+          "role": "transmitter",
+          "title": "McPartland, Mary"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Stranieri%2C%20Marcella&co=hh",
+          "role": "transmitter",
+          "title": "Stranieri, Marcella"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Mumford%2C%20Eric&co=hh",
+          "role": "faculty sponsor",
+          "title": "Mumford, Eric"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Voyles%2C%20Rebecca&co=hh",
+          "role": "faculty sponsor",
+          "title": "Voyles, Rebecca"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Voyles%2C%20John&co=hh",
+          "role": "faculty sponsor",
+          "title": "Voyles, John"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Moore%2C%20Bob&co=hh",
+          "role": "faculty sponsor",
+          "title": "Moore, Bob"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Zhang%2C%20Wenzhao&co=hh",
+          "role": "field team",
+          "title": "Zhang, Wenzhao"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Dine%2C%20Dennis&co=hh",
+          "role": "field team",
+          "title": "Dine, Dennis"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Murray%2C%20Patrick&co=hh",
+          "role": "field team",
+          "title": "Murray, Patrick"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Zhang%2C%20Henry&co=hh",
+          "role": "field team",
+          "title": "Zhang, Henry"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Lin%2C%20Yi%20Chun&co=hh",
+          "role": "field team",
+          "title": "Lin, Yi Chun"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Hasheminasab%2C%20Seyyed%20Meghdad&co=hh",
+          "role": "field team",
+          "title": "Hasheminasab, Seyyed Meghdad"
+        },
+        {
+          "link": "https://www.loc.gov/pictures/related/?fi=name&q=Cai%2C%20Hubo&co=hh",
+          "role": "field team",
+          "title": "Cai, Hubo"
+        }
+      ],
+      "display_offsite": true,
+      "id": "in0561",
+      "latitude / longitude": "40.438585,-86.916583",
+      "link": "https://www.loc.gov/pictures/item/in0561/",
+      "medium_brief": "Photo(s): 19, Measured Drawing(s): 16, Data Page(s): 10, Photo Caption Page(s): 1",
+      "mediums": [
+        "Photo(s): 19 ",
+        "Measured Drawing(s): 16 ",
+        "Data Page(s): 10 ",
+        "Photo Caption Page(s): 1 "
+      ],
+      "modified": "2024-12-13T20:00:31Z",
+      "notes": [
+        "2021 Charles E. Peterson Prize, Third Place",
+        "Significance: The Samara House is a dwelling designed by Frank Lloyd Wright in the late  1950s. It is an excellent example of a &#8220;Usonian&#8221; style of the house designed by the world-renowned architect. Wright designed the architecture, landscape on the property, and was responsible for the fixed as well as movable furniture. The house stands testament today to Wright&#8217;s Usonian ideals and can be considered a magnificent example of his later work. It has been designated a National Historic Landmark structure in 2015. It is also listed in the Indiana Register of Historic Sites and Structures as of April 22, 1992, and in the National Register of Historic Places on December 16, 1992.  ",
+        "Unprocessed Field note material exists for this structure: N2496 ",
+        "Survey number: HABS IN-247 ",
+        "Building/structure dates: 1956 Initial Construction ",
+        "National Register of Historic Places NRIS Number: 92000679 "
+      ],
+      "other_title": [
+        "John E. and Catherine E. Christian House"
+      ],
+      "part_of": "Historic American Buildings Survey (Library of Congress)",
+      "part_of_group": "Survey Number in0561",
+      "place": [
+        {
+          "latitude": "40.438585",
+          "link": "https://www.loc.gov/pictures/related/?fi=place&q=Indiana--Tippecanoe%20County--West%20Lafayette&co=hh",
+          "longitude": "-86.916583",
+          "title": "Indiana--Tippecanoe County--West Lafayette"
+        }
+      ],
+      "raw_collections": [
+        "diof",
+        "hh",
+        "survey"
+      ],
+      "repository": "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print",
+      "resource_links": [
+        "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561data.pdf",
+        "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561cap.pdf",
+        "https://stage.loc.gov/pictures/search/?q=Photograph: in0561&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+        "https://stage.loc.gov/pictures/search/?q=Drawing: in0561&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+      ],
+      "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "service_low": "https://memory.loc.gov/pp/notdig.gif?q=in0561.photos.1&c=19&st=gallery",
+      "service_medium": "https://memory.loc.gov/pp/notdig.gif?q=in0561.photos.1&c=19&st=gallery",
+      "source_created": "1970-01-01T00:00:00Z",
+      "source_modified": "2023-10-20T19:46:00Z",
+      "subject_headings": [
+        "brick",
+        "Modern architectural elements",
+        "domestic life",
+        "houses",
+        "Indiana--Tippecanoe County--West Lafayette"
+      ],
+      "thumb_gallery": "https://www.loc.gov/pictures/static/data/media/in0/in0561/in0561/in0561/gallery.jpg",
+      "title": "Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN"
+    },
+    "language": [
+      "english"
+    ],
+    "languages": [
+      {
+        "english": "https://www.loc.gov/search/?fa=language:english&fo=json"
+      }
+    ],
+    "latitude / longitude": "40.438585,-86.916583",
+    "latlong": [
+      40.438585,
+      -86.916583
+    ],
+    "link": "https://www.loc.gov/pictures/item/in0561/",
+    "location": [
+      "tippecanoe county",
+      "west lafayette",
+      "indiana"
+    ],
+    "location_str": "",
+    "locations": [
+      {
+        "indiana": "https://www.loc.gov/search/?fa=location:indiana&fo=json"
+      },
+      {
+        "tippecanoe county": "https://www.loc.gov/search/?fa=location:tippecanoe+county&fo=json"
+      },
+      {
+        "west lafayette": "https://www.loc.gov/search/?fa=location:west+lafayette&fo=json"
+      }
+    ],
+    "locations_str": [
+      null
+    ],
+    "lonlat": [
+      -86.916583,
+      40.438585
+    ],
+    "medium": [
+      "Photo(s): 19 ",
+      "Measured Drawing(s): 16 ",
+      "Data Page(s): 10 ",
+      "Photo Caption Page(s): 1 "
+    ],
+    "medium_brief": "Photo(s): 19, Measured Drawing(s): 16, Data Page(s): 10, Photo Caption Page(s): 1",
+    "mime_type": [
+      "image/gif",
+      "application/pdf"
+    ],
+    "modified": "2024-12-13T20:00:31Z",
+    "notes": [
+      "2021 Charles E. Peterson Prize, Third Place",
+      "Significance: The Samara House is a dwelling designed by Frank Lloyd Wright in the late  1950s. It is an excellent example of a &#8220;Usonian&#8221; style of the house designed by the world-renowned architect. Wright designed the architecture, landscape on the property, and was responsible for the fixed as well as movable furniture. The house stands testament today to Wright&#8217;s Usonian ideals and can be considered a magnificent example of his later work. It has been designated a National Historic Landmark structure in 2015. It is also listed in the Indiana Register of Historic Sites and Structures as of April 22, 1992, and in the National Register of Historic Places on December 16, 1992.  ",
+      "Unprocessed Field note material exists for this structure: N2496 ",
+      "Survey number: HABS IN-247 ",
+      "Building/structure dates: 1956 Initial Construction ",
+      "National Register of Historic Places NRIS Number: 92000679 "
+    ],
+    "online_format": [
+      "image",
+      "pdf"
+    ],
+    "original_format": [
+      "photo, print, drawing"
+    ],
+    "other_formats": [],
+    "other_title": [
+      "John E. and Catherine E. Christian House"
+    ],
+    "part_of_group": "Survey Number in0561",
+    "partof": [
+      {
+        "count": 45882,
+        "title": "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?fo=json"
+      },
+      {
+        "count": 419428,
+        "title": "american memory",
+        "url": "https://www.loc.gov/search/?fa=partof:american+memory&fo=json"
+      },
+      {
+        "count": 1163635,
+        "title": "prints and photographs division",
+        "url": "https://www.loc.gov/search/?fa=partof:prints+and+photographs+division&fo=json"
+      }
+    ],
+    "place": [
+      {
+        "latitude": "40.438585",
+        "link": "https://www.loc.gov/pictures/related/?fi=place&q=Indiana--Tippecanoe%20County--West%20Lafayette&co=hh",
+        "longitude": "-86.916583",
+        "title": "Indiana--Tippecanoe County--West Lafayette"
+      }
+    ],
+    "raw_collections": [
+      "diof",
+      "hh",
+      "survey"
+    ],
+    "related": {
+      "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=in0561&st=gallery&sb=call_number#focus"
+    },
+    "repository": [
+      "Library of Congress Prints and Photographs Division Washington,      D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print"
+    ],
+    "reproductions": [
+      "<h4>If Digital Images Are Displaying</h4>\r\n<p>You can download online images yourself.  Alternatively, you can  purchase copies of various types through Library of Congress Duplication  Services.</p>\r\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/collections/historic-american-buildings-landscapes-and-engineering-records/about-this-collection/technical-information/\">Digitizing the Collection</a> for further details about the digital images).</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number and Item Number that appear under the  photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2). </li>\r\n\t\t<li>If possible, include a printout of the photograph. </li>\r\n\t</ul>\r\n\t<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals. </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet  Number (e.g., \"Sheet 1 of 4\"), which appear on the edge of the drawing.  (NOTE: These numbers are visible in the Tiff \"Reference Image\" display.) </li>\r\n\t\t<li>If possible, include a printout of the drawing. </li>\r\n\t</ul>\r\n\t<li><strong>Data Pages</strong></li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number in the catalog record. </li>\r\n\t</ul>\r\n</ul>\r\n<h4>If Digital Images Are Not Displaying</h4>\r\n<p>In the rare case that a digital image for HABS/HAER/HALS  documentation is not displaying online, select images for reproduction  through one of these methods:</p>\r\n<ul class=\"plain margin-bottom-double-li list-plain-extra-margin\">\r\n\t<li>Visit the Prints &amp; Photographs Reading Room and request to  view the group (general information about service in the reading room is  available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR </li>\r\n\t<li>P&amp;P reading room staff can provide up to 15 quick copies of  items per calendar year (many original items in the holdings are too old  or fragile to make such copies, but generally HABS/HAER/HALS materials  are in good enough condition to be placed on photocopy machines). For  assistance, see our <a href=\"https://ask.loc.gov/prints-photographs/\">Ask a Librarian</a> page OR </li>\r\n\t<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>). </li>\r\n\t<li>You can purchase copies of various types, including quick  copies, through Library of Congress Duplication Services (price lists,  contact information, and order forms for Library of Congress Duplication  Services are available on the <a href=\"https://www.loc.gov/preserv/pds/\">Duplication Services Web site</a>): </li>\r\n\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t<li>Make note of the Call Number listed above. </li>\r\n\t\t<li>Look at the Medium field above. If it lists more than one item: </li>\r\n\t\t<ul class=\"plain margin-bottom-single-li\">\r\n\t\t\t<li>The entire group can be ordered as photocopies or high-quality copies. </li>\r\n\t\t\t<li>All the items in a particular medium (e.g., all drawings, all  photographs) can be ordered as photocopies or high-quality copies. </li>\r\n\t\t</ul>\r\n\t</ul>\r\n</ul>\r\n"
+    ],
+    "resource_links": [
+      "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561data.pdf",
+      "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561cap.pdf",
+      "https://stage.loc.gov/pictures/search/?q=Photograph: in0561&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true",
+      "https://stage.loc.gov/pictures/search/?q=Drawing: in0561&fi=number&op=PHRASE&va=exact&co =hh&st=gallery&sg = true"
+    ],
+    "resources": [
+      {
+        "caption": "Drawings from Survey HABS IN-247 ",
+        "files": 16,
+        "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001_150px.jpg",
+        "url": "https://www.loc.gov/resource/hhh.in0561.sheet"
+      },
+      {
+        "caption": "Data Pages from Survey HABS IN-247 ",
+        "files": 1,
+        "image": "/static/images/original-format/manuscript-mixed-material.svg"
+      },
+      {
+        "caption": "Photo Captions from Survey HABS IN-247 ",
+        "files": 1,
+        "image": "/static/images/original-format/manuscript-mixed-material.svg"
+      }
+    ],
+    "rights": [
+      "<p>The Library of Congress does not&nbsp;own rights to material  in its collections. Therefore, it does not license or charge permission fees  for use of such material and cannot grant or deny permission to publish or  otherwise distribute the material. </p>\n<p>Ultimately, it is the researcher's obligation to assess copyright or other use restrictions and  obtain permission from third parties when necessary before publishing or  otherwise distributing materials found in the Library's collections. </p>\n<p>For information about reproducing,  publishing, and citing material from this collection, as well as access to the  original items, see: <a href=\"https://www.loc.gov/rr/print/res/114_habs.html\">Historic American Buildings Survey/Historic American Engineering Record/Historic American Landscape Survey (HABS/HAER/HALS) Collection - Rights and Restrictions Information</a> </p>\n\n"
+    ],
+    "rights_advisory": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "rights_information": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+    "score": 18.89603,
+    "shard": "00",
+    "shelf_id": "HABS IN-247",
+    "site": [
+      "pictures"
+    ],
+    "source_collection": "Historic American Buildings Survey (Library of Congress)",
+    "source_created": "1970-01-01T00:00:00Z",
+    "source_modified": "2000-01-01T12:00:00Z",
+    "subject": [
+      "brick",
+      "domestic life",
+      "modern architectural elements",
+      "houses"
+    ],
+    "subject_headings": [
+      "brick",
+      "Modern architectural elements",
+      "domestic life",
+      "houses",
+      "Indiana--Tippecanoe County--West Lafayette"
+    ],
+    "subjects": [
+      {
+        "brick": "https://www.loc.gov/search/?fa=subject:brick&fo=json"
+      },
+      {
+        "domestic life": "https://www.loc.gov/search/?fa=subject:domestic+life&fo=json"
+      },
+      {
+        "houses": "https://www.loc.gov/search/?fa=subject:houses&fo=json"
+      },
+      {
+        "modern architectural elements": "https://www.loc.gov/search/?fa=subject:modern+architectural+elements&fo=json"
+      }
+    ],
+    "thumb_gallery": "https://www.loc.gov/pictures/static/data/media/in0/in0561/in0561/in0561/gallery.jpg",
+    "timestamp": "2025-01-13T20:48:41.102Z",
+    "title": "Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+    "type": [
+      "still image"
+    ],
+    "unrestricted": true,
+    "url": "https://www.loc.gov/item/in0561/"
+  },
+  "latlong": "40.438585,-86.916583",
+  "more_like_this": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/in0547/",
+        "http://www.loc.gov/item/in0547/",
+        "http://www.loc.gov/pictures/item/in0547/",
+        "https://www.loc.gov/pictures/collection/hh/item/in0547/",
+        "http://www.loc.gov/pictures/collection/hh/item/in0547/",
+        "https://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0547/data/in0547data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0547/data/in0547data.pdf",
+        "https://stage.loc.gov/pictures/search/?q=drawing: in0547&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: in0547&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.in0547data/",
+        "http://www.loc.gov/resource/hhh.in0547.sheet/",
+        "http://www.loc.gov/resource/hhh.in0547.sheet"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "green, adam j.",
+        "historic american landscapes survey",
+        "au, dennis m.",
+        "stevens, christopher m.",
+        "peters, william wesley",
+        "ball state university, department of landscape architecture",
+        "cairns, malcolm",
+        "baas, christopher",
+        "mcpartland, mary",
+        "wright, frank lloyd"
+      ],
+      "description": [
+        "Measured Drawing(s): 1 | Data Page(s): 17"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T20:18:12.355Z",
+      "group": [
+        "hh-2",
+        "habshaer-group-2"
+      ],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/in0547/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0547/sheet/00001_150px.jpg#h=100&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0547/sheet/00001r.jpg#h=427&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0547/sheet/00001v.jpg#h=683&w=1024"
+      ],
+      "index": 1,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        37.978383,
+        -87.537181
+      ],
+      "location": [
+        "vanderburgh county",
+        "evansville",
+        "indiana"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -87.537181,
+        37.978383
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 32.898914,
+      "shelf_id": "HALS IN-10",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "gardens - modernist",
+        "flagstone",
+        "houses",
+        "modern architectural elements",
+        "landscapes",
+        "domestic life"
+      ],
+      "timestamp": "2025-01-13T20:48:41.102Z",
+      "title": "Peters-Margedant House, 1506 East Indiana Street, Evansville, Vanderburgh County, IN",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/in0547/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/ar1159/",
+        "http://www.loc.gov/item/ar1159/",
+        "http://www.loc.gov/pictures/item/ar1159/",
+        "https://www.loc.gov/pictures/collection/hh/item/ar1159/",
+        "http://www.loc.gov/pictures/collection/hh/item/ar1159/",
+        "https://cdn.loc.gov/master/pnp/habshaer/ar/ar1100/ar1159/data/ar1159data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/ar/ar1100/ar1159/data/ar1159data.pdf",
+        "https://stage.loc.gov/pictures/search/?q=drawing: ar1159&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: ar1159&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.ar1159data/",
+        "http://www.loc.gov/resource/hhh.ar1159.sheet/",
+        "http://www.loc.gov/resource/hhh.ar1159.sheet"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "herman, gregory",
+        "fay jones school of architecture and design, university of arkansas",
+        "demarco, norman",
+        "arzola, robert r.",
+        "umierski, stephan",
+        "sylvester, dylan",
+        "jones, euine fay",
+        "demarco, louise",
+        "historic american buildings survey",
+        "university of arkansas",
+        "moorman, barbara",
+        "mcpartland, mary",
+        "wright, frank lloyd"
+      ],
+      "description": [
+        "Measured Drawing(s): 1 | Data Page(s): 9"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T19:17:40.200Z",
+      "group": [
+        "hh-0",
+        "habshaer-group-0"
+      ],
+      "hassegments": false,
+      "id": "http://www.loc.gov/item/ar1159/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ar/ar1100/ar1159/sheet/00001_150px.jpg#h=100&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ar/ar1100/ar1159/sheet/00001r.jpg#h=427&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ar/ar1100/ar1159/sheet/00001v.jpg#h=683&w=1024"
+      ],
+      "index": 2,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        36.041862,
+        -94.21283
+      ],
+      "location": [
+        "fayetteville",
+        "arkansas",
+        "washington county"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -94.21283,
+        36.041862
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 31.893484,
+      "shelf_id": "HABS AR-57",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "fireplaces",
+        "houses",
+        "geometric patterns",
+        "modern architectural elements",
+        "open plan buildings",
+        "domestic life",
+        "redwood"
+      ],
+      "timestamp": "2025-01-13T19:31:01.125Z",
+      "title": "Norman and Louise DeMarco House, 3444 West Finger Road, Fayetteville, Washington County, AR",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/ar1159/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/mi0750/",
+        "http://www.loc.gov/item/mi0750/",
+        "http://www.loc.gov/pictures/item/mi0750/",
+        "https://www.loc.gov/pictures/collection/hh/item/mi0750/",
+        "http://www.loc.gov/pictures/collection/hh/item/mi0750/",
+        "https://cdn.loc.gov/master/pnp/habshaer/mi/mi0700/mi0750/data/mi0750data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/mi/mi0700/mi0750/data/mi0750data.pdf",
+        "https://cdn.loc.gov/master/pnp/habshaer/mi/mi0700/mi0750/data/mi0750cap.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/mi/mi0700/mi0750/data/mi0750cap.pdf",
+        "https://stage.loc.gov/pictures/search/?q=photograph: mi0750&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=photograph: mi0750&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "https://stage.loc.gov/pictures/search/?q=drawing: mi0750&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: mi0750&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.mi0750data/",
+        "http://www.loc.gov/resource/hhh.mi0750cap/",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet/",
+        "http://www.loc.gov/resource/hhh.mi0750.photos/",
+        "http://www.loc.gov/resource/hhh.mi0750.photos",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391495p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391496p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391497p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391498p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391499p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391500p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391501p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391502p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391503p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391504p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391505p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391506p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391507p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391508p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391509p",
+        "http://www.loc.gov/resource/hhh.mi0750.photos.391510p",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00001a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00002a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00003a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00004a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00005a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00006a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00007a",
+        "http://www.loc.gov/resource/hhh.mi0750.sheet.00008a"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "arora, darpan p.",
+        "turner, harold",
+        "lunkenheimer company",
+        "lutomski shurly, mary ann affleck",
+        "affleck, gregor p.",
+        "kieltyka, andrew a.",
+        "lawrence technological university",
+        "affleck, gregor s.",
+        "historic american buildings survey",
+        "mcpartland, mary",
+        "bloomfield plumbing company",
+        "affleck, elizabeth b.",
+        "wright, frank lloyd"
+      ],
+      "description": [
+        "Photo(s): 16 | Measured Drawing(s): 8 | Data Page(s): 38 | Photo Caption Page(s): 1"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T20:17:40.222Z",
+      "group": [
+        "hh-3",
+        "habshaer-group-3"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/mi0750/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/mi/mi0700/mi0750/photos/391495p_150px.jpg#h=120&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/mi/mi0700/mi0750/photos/391495pr.jpg#h=510&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/mi/mi0700/mi0750/photos/391495pv.jpg#h=816&w=1024"
+      ],
+      "index": 3,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        42.588024,
+        -83.24988
+      ],
+      "location": [
+        "bloomfield hills",
+        "oakland county",
+        "michigan"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -83.24988,
+        42.588024
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 31.893484,
+      "shelf_id": "HABS MI-120",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "brick walls",
+        "houses",
+        "cypress",
+        "loggias",
+        "modern architectural elements",
+        "flat roofs",
+        "cantilevers",
+        "domestic life",
+        "skylights"
+      ],
+      "timestamp": "2025-01-13T20:45:25.315Z",
+      "title": "Gregor S. and Elizabeth B. Affleck House, 925 Bloomfieldwoods Court, Bloomfield Hills, Oakland County, MI",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/mi0750/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/ms0362/",
+        "http://www.loc.gov/item/ms0362/",
+        "http://www.loc.gov/pictures/item/ms0362/",
+        "https://www.loc.gov/pictures/collection/hh/item/ms0362/",
+        "http://www.loc.gov/pictures/collection/hh/item/ms0362/",
+        "https://cdn.loc.gov/master/pnp/habshaer/ms/ms0300/ms0362/data/ms0362data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/ms/ms0300/ms0362/data/ms0362data.pdf",
+        "https://stage.loc.gov/pictures/search/?q=drawing: ms0362&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: ms0362&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.ms0362data/",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet/",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00001a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00002a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00003a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00004a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00005a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00006a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00007a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00008a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00009a",
+        "http://www.loc.gov/resource/hhh.ms0362.sheet.00010a"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "wiener, samuel b",
+        "strode, katherine",
+        "jordan, nathan",
+        "davidson, lisa pfueller",
+        "howard, logan",
+        "wiener, william b, sr",
+        "carwile, guy w.",
+        "alegrett, daniela valera",
+        "historic american buildings survey",
+        "mcpartland, mary",
+        "louisiana tech university",
+        "somers, jim"
+      ],
+      "description": [
+        "Measured Drawing(s): 10 | Data Page(s): 5"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T21:10:11.910Z",
+      "group": [
+        "hh-4",
+        "habshaer-group-4"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/ms0362/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ms/ms0300/ms0362/sheet/00001_150px.jpg#h=101&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ms/ms0300/ms0362/sheet/00001r.jpg#h=432&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/ms/ms0300/ms0362/sheet/00001v.jpg#h=691&w=1024"
+      ],
+      "index": 4,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        32.34026,
+        -90.167118
+      ],
+      "location": [
+        "mississippi",
+        "jackson",
+        "hinds county"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -90.167118,
+        32.34026
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 30.400475,
+      "shelf_id": "HABS MS-206",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "gypsum board",
+        "mahogany",
+        "terrazzo floors",
+        "piers (supporting elements)",
+        "slabs (structural elements)",
+        "flemish bond",
+        "brick",
+        "shed roofs",
+        "picture windows",
+        "common bond",
+        "gardens",
+        "modern architectural elements",
+        "siding (material)",
+        "running bond",
+        "domestic life",
+        "casement windows"
+      ],
+      "timestamp": "2025-01-13T21:13:58.595Z",
+      "title": "Dr. William B. Wiener Jr. House, 228 Ridge Drive, Jackson, Hinds County, MS",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/ms0362/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/in0585/",
+        "http://www.loc.gov/item/in0585/",
+        "http://www.loc.gov/pictures/item/in0585/",
+        "https://www.loc.gov/pictures/collection/hh/item/in0585/",
+        "http://www.loc.gov/pictures/collection/hh/item/in0585/",
+        "https://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0585/data/in0585data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/in/in0500/in0585/data/in0585data.pdf",
+        "https://stage.loc.gov/pictures/search/?q=drawing: in0585&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: in0585&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.in0585data/",
+        "http://www.loc.gov/resource/hhh.in0585.sheet/",
+        "http://www.loc.gov/resource/hhh.in0585.sheet",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00001a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00002a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00003a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00004a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00005a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00006a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00007a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00008a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00009a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00010a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00011a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00012a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00013a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00014a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00015a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00016a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00017a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00018a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00019a",
+        "http://www.loc.gov/resource/hhh.in0585.sheet.00020a"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "kiley, dan",
+        "newfields",
+        "miller, xenia",
+        "marmolejo, morgan",
+        "shahi, dakshata",
+        "girard, alexander h.",
+        "mcpartland, mary",
+        "haley, brenna",
+        "historic american buildings survey",
+        "ball state university",
+        "saarinen, eero",
+        "ebarra, lilly",
+        "spodek, jonathan c.",
+        "wallace, dane",
+        "minett, emily",
+        "payne, taylor",
+        "miller, j. irwin",
+        "rufer, ryan",
+        "lanter, laney",
+        "rodriguez, marcos, iii",
+        "herron, colin"
+      ],
+      "description": [
+        "Measured Drawing(s): 20 | Data Page(s): 4"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T20:18:12.355Z",
+      "group": [
+        "hh-2",
+        "habshaer-group-2"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/in0585/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0585/sheet/00001_150px.jpg#h=100&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0585/sheet/00001r.jpg#h=427&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0585/sheet/00001v.jpg#h=683&w=1024"
+      ],
+      "index": 5,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        39.22719,
+        -85.922865
+      ],
+      "location": [
+        "bartholomew county",
+        "indiana",
+        "columbus"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -85.922865,
+        39.22719
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 30.108572,
+      "shelf_id": "HABS IN-249",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "domestic life",
+        "modern architectural elements",
+        "houses"
+      ],
+      "timestamp": "2025-01-13T20:48:41.102Z",
+      "title": "J. Irwin and Xenia Miller House, 2860 Washington Street, Columbus, Bartholomew County, IN",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/in0585/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "https://www.loc.gov/pictures/item/az0718/",
+        "http://www.loc.gov/item/az0718/",
+        "http://www.loc.gov/pictures/item/az0718/",
+        "https://www.loc.gov/pictures/collection/hh/item/az0718/",
+        "http://www.loc.gov/pictures/collection/hh/item/az0718/",
+        "https://cdn.loc.gov/master/pnp/habshaer/az/az0700/az0718/data/az0718data.pdf",
+        "http://cdn.loc.gov/master/pnp/habshaer/az/az0700/az0718/data/az0718data.pdf",
+        "https://stage.loc.gov/pictures/search/?q=drawing: az0718&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://stage.loc.gov/pictures/search/?q=drawing: az0718&fi=number&op=phrase&va=exact&co =hh&st=gallery&sg = true",
+        "http://www.loc.gov/resource/hhh.az0718data/",
+        "http://www.loc.gov/resource/hhh.az0718.sheet/",
+        "http://www.loc.gov/resource/hhh.az0718.sheet",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00001a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00002a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00003a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00004a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00005a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00006a",
+        "http://www.loc.gov/resource/hhh.az0718.sheet.00007a"
+      ],
+      "campaigns": [],
+      "contributor": [
+        "perez, adam m.",
+        "morin, mark r.",
+        "rosales, karina d.",
+        "wright, olgivanna hinzenberg",
+        "knox, jazmyne",
+        "entz-white",
+        "loredo, francisco a.",
+        "mcpartland, mary",
+        "long, doug p.",
+        "frank lloyd wright foundation",
+        "pemberton, sue ann",
+        "wright, crystal e.",
+        "historic american buildings survey",
+        "university of texas at san antonio, school of architecture + planning",
+        "vasquez, ashley m.",
+        "reed, megan suzanne",
+        "longoria, arthur",
+        "lee, benjamin j.",
+        "ramirez, erin a.",
+        "alvarez, samuel j.",
+        "knott, isaac e.",
+        "jeon, taejoo",
+        "xu, zhao (stephanie)",
+        "wright, frank lloyd"
+      ],
+      "description": [
+        "Measured Drawing(s): 7 | Data Page(s): 11"
+      ],
+      "digitized": true,
+      "extract_timestamp": "2025-01-13T19:17:43.170Z",
+      "group": [
+        "hh-0",
+        "habshaer-group-0"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/az0718/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0700/az0718/sheet/00001_150px.jpg#h=100&w=150",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0700/az0718/sheet/00001r.jpg#h=425&w=640",
+        "https://tile.loc.gov/storage-services/service/pnp/habshaer/az/az0700/az0718/sheet/00001v.jpg#h=680&w=1024"
+      ],
+      "index": 6,
+      "language": [
+        "english"
+      ],
+      "latlong": [
+        33.606879,
+        -111.845576
+      ],
+      "location": [
+        "maricopa county",
+        "scottsdale",
+        "arizona"
+      ],
+      "location_str": "",
+      "lonlat": [
+        -111.845576,
+        33.606879
+      ],
+      "mime_type": [
+        "image/gif",
+        "application/pdf"
+      ],
+      "online_format": [
+        "image",
+        "pdf"
+      ],
+      "original_format": [
+        "photo, print, drawing"
+      ],
+      "partof": [
+        "historic american buildings survey/historic american engineering record/historic american landscapes survey",
+        "prints and photographs division",
+        "american memory"
+      ],
+      "score": 28.123472,
+      "shelf_id": "HABS AZ-218-G",
+      "site": [
+        "pictures"
+      ],
+      "subject": [
+        "world heritage sites",
+        "modern architectural elements",
+        "masonry (building materials)",
+        "domestic life",
+        "living rooms",
+        "skylights",
+        "redwood"
+      ],
+      "timestamp": "2025-01-13T19:34:14.870Z",
+      "title": "Taliesin West, Garden Room, 12621 North Frank Lloyd Wright Boulevard, Scottsdale, Maricopa County, AZ",
+      "type": [
+        "still image"
+      ],
+      "url": "https://www.loc.gov/item/az0718/"
+    }
+  ],
+  "notice": {
+    "info": "The Thomas Jefferson Building will be closed to the public and researchers at 4:00 p.m. today, December 8, \ndue to a private event. Reading rooms and reader registration stations in the Jefferson Building only will \nclose at 3:30 p.m. and all public and researchers must exit the Jefferson Building no later than 4:00 p.m.",
+    "status": "production"
+  },
+  "options": {
+    "access_group": [
+      ""
+    ],
+    "access_group_raw": "",
+    "all": null,
+    "api_version": "1",
+    "app_context": null,
+    "application_shim": null,
+    "application_version": "$Revision$",
+    "attribute": null,
+    "attribute!": null,
+    "attribute_map": null,
+    "cache_tags": [
+      "hh-2",
+      "habshaer-group-2",
+      "hh-0",
+      "habshaer-group-0",
+      "hh-3",
+      "habshaer-group-3",
+      "hh-4",
+      "habshaer-group-4",
+      "sanborn"
+    ],
+    "callback": null,
+    "clip": null,
+    "clip_image_width": null,
+    "clip_rotation": null,
+    "content_filter": null,
+    "content_replacement": "",
+    "count": null,
+    "dates": null,
+    "default_count": 25,
+    "delimiter": null,
+    "digital_id": null,
+    "display_level": null,
+    "distance": null,
+    "downloadOption": null,
+    "duration": 1.2980494499206543,
+    "embed": [],
+    "embed!": [],
+    "error_response_status": null,
+    "excludeTerms": null,
+    "facetLimits": "",
+    "facetPrefix": null,
+    "facet_count": null,
+    "facet_style": null,
+    "field": null,
+    "format": "json",
+    "host": "www.loc.gov",
+    "ical": false,
+    "id": "in0561/",
+    "iiif": false,
+    "index": null,
+    "inputEncoding": "UTF-8",
+    "item": null,
+    "items": null,
+    "keys": null,
+    "language": null,
+    "latlong": null,
+    "method": "GET",
+    "newSearch": null,
+    "new_clip_url": false,
+    "onsite": false,
+    "operator": null,
+    "outputEncoding": "UTF-8",
+    "page_campaigns": [],
+    "path_info": "/item/in0561/",
+    "port": "443",
+    "proxypath": null,
+    "query_string": "fo=json",
+    "redirect_proxy": false,
+    "redirect_to_item": null,
+    "referer": "",
+    "region": "",
+    "release_id": 123456789,
+    "request_host": "www.loc.gov",
+    "request_params": {
+      "fo": [
+        "json"
+      ]
+    },
+    "request_url": "https://www.loc.gov/item/in0561/?fo=json",
+    "resource": "",
+    "resource_sequence": null,
+    "scheme": "https",
+    "searchIn": null,
+    "searchTerms": "",
+    "segments": null,
+    "shards": [
+      "00"
+    ],
+    "site_id": null,
+    "site_type": null,
+    "solrQuery": "",
+    "sortBy": null,
+    "sortOrder": null,
+    "startPage": null,
+    "style": null,
+    "suggested": null,
+    "target": null,
+    "template": "layouts/item/layout",
+    "timestamp": 1796806627.4670167,
+    "tz_aware": null,
+    "unionFacets": "",
+    "webcast_permalink": null
+  },
+  "related": {
+    "group_record": null,
+    "lot_link": null,
+    "neighbors": "https://www.loc.gov/pictures/related/?&co=hh&pk=in0561&st=gallery&sb=call_number#focus",
+    "survey_link": null
+  },
+  "related_items": [
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_001/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861885",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861885/"
+      ],
+      "campaigns": [],
+      "date": "1885-07",
+      "dates": [
+        "1885-07"
+      ],
+      "description": [
+        "Jul 1885. 16 sheet(s)."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_001/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861885/02386_1885-0001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861885/02386_1885-titl.gif#h=150&w=126",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861885:02386_1885-titl/full/pct:12.5/0/default.jpg#h=956&w=806",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861885:02386_1885-titl/full/pct:25/0/default.jpg#h=1912&w=1612"
+      ],
+      "index": 1,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2018-07-06t10:57:00"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_001/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_001/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_002/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861892",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861892/"
+      ],
+      "campaigns": [],
+      "date": "1892-06",
+      "dates": [
+        "1892-06"
+      ],
+      "description": [
+        "Jun 1892. 21 sheet(s)."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_002/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861892/02386_1892-0001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861892/02386_1892-titl.gif#h=150&w=126",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861892:02386_1892-titl/full/pct:12.5/0/default.jpg#h=956&w=806",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861892:02386_1892-titl/full/pct:25/0/default.jpg#h=1912&w=1612"
+      ],
+      "index": 2,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2018-07-06t10:57:00"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_002/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_002/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_003/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861899",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861899/"
+      ],
+      "campaigns": [],
+      "date": "1899-02",
+      "dates": [
+        "1899-02"
+      ],
+      "description": [
+        "Feb 1899. 33 sheet(s)."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_003/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861899/02386_1899-0001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861899/02386_1899-titl.gif#h=150&w=126",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861899:02386_1899-titl/full/pct:12.5/0/default.jpg#h=956&w=806",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861899:02386_1899-titl/full/pct:25/0/default.jpg#h=1912&w=1612"
+      ],
+      "index": 3,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2018-07-06t10:57:00"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_003/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_003/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_004/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861907",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861907/"
+      ],
+      "campaigns": [],
+      "date": "1907-01",
+      "dates": [
+        "1907-01"
+      ],
+      "description": [
+        "Jan 1907. 39 sheet(s). Sheet 10 wanting."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_004/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861907/02386_1907-0001.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861907/02386_1907-titl.gif#h=150&w=126",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861907:02386_1907-titl/full/pct:12.5/0/default.jpg#h=956&w=806",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861907:02386_1907-titl/full/pct:25/0/default.jpg#h=1912&w=1612"
+      ],
+      "index": 4,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2020-04-21t15:08:46"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_004/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_004/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_005/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861915",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861915/"
+      ],
+      "campaigns": [],
+      "date": "1915",
+      "dates": [
+        "1915"
+      ],
+      "description": [
+        "1915. 71 sheet(s). Map of congested district. Bound."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_005/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861915/02386_1915-0000.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861915/02386_1915-titl.gif#h=150&w=127",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861915:02386_1915-titl/full/pct:12.5/0/default.jpg#h=959&w=812",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861915:02386_1915-titl/full/pct:25/0/default.jpg#h=1919&w=1624"
+      ],
+      "index": 5,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2020-04-21t15:08:46"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_005/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_005/"
+    },
+    {
+      "access_restricted": false,
+      "aka": [
+        "http://www.loc.gov/item/sanborn02386_006/",
+        "https://hdl.loc.gov/loc.gmd/g4094lm.g4094lm_g023861951",
+        "http://www.loc.gov/resource/g4094lm.g4094lm_g023861951/"
+      ],
+      "campaigns": [],
+      "date": "1951",
+      "dates": [
+        "1951"
+      ],
+      "description": [
+        "1915 - Mar 1951. 76 sheet(s). 019. Map of congested district."
+      ],
+      "digitized": true,
+      "extract_timestamp": "2024-10-08T18:06:06.408Z",
+      "group": [
+        "sanborn"
+      ],
+      "hassegments": true,
+      "id": "http://www.loc.gov/item/sanborn02386_006/",
+      "image_url": [
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861951/02386_1951-0000.gif",
+        "https://tile.loc.gov/storage-services/service/gmd/gmd409m/g4094m/g4094lm/g4094lm_g023861951/02386_1951-covr.gif#h=150&w=136",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-covr/full/pct:12.5/0/default.jpg#h=974&w=885",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-covr/full/pct:25/0/default.jpg#h=1948&w=1770"
+      ],
+      "index": 6,
+      "language": [
+        "english"
+      ],
+      "location": [
+        "tippecanoe county",
+        "united states",
+        "indiana",
+        "lafayette"
+      ],
+      "mime_type": [
+        "image/gif",
+        "image/jpg",
+        "image/jp2"
+      ],
+      "number": [
+        "2020-04-21t15:08:46"
+      ],
+      "online_format": [
+        "image"
+      ],
+      "original_format": [
+        "map"
+      ],
+      "partof": [
+        "geography and map division",
+        "american memory",
+        "sanborn maps"
+      ],
+      "score": 12.230009,
+      "shelf_id": "http://www.loc.gov/item/sanborn02386_006/",
+      "site": [
+        "ammem"
+      ],
+      "timestamp": "2024-10-08T18:40:28.940Z",
+      "title": "Sanborn Fire Insurance Map from Lafayette, Tippecanoe County, Indiana.",
+      "type": [
+        "cartographic"
+      ],
+      "url": "https://www.loc.gov/item/sanborn02386_006/"
+    }
+  ],
+  "reproductions": "<h3>If Digital Images Are Displaying</h3>\n\n<p>You can download online images yourself.  Alternatively, you can purchase copies of various types through Library of Congress Duplication Services.</p>\n\n<p>HABS/HAER/HALS materials have generally been scanned at high resolution that is suitable for most publication purposes (see <a href=\"/ppoc/hh/resources/digitizing.html\">Digitizing the Collection</a> for further details about the digital images).</p>\n\n<ul>\n<p>\n<li><strong>Photographs--</strong>All photographs are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Call Number and Item Number that appear under the photograph in the multiple-image display (e.g., HAER, NY,52-BRIG,4-2).\n</li>\n<li>If possible, include a printout of the photograph.\n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Drawings--</strong>All drawings are printed from digital files to preserve the fragile originals.\n</li>\n<ul>\n<li>Make note of the Survey Number (e.g., HAER NY - 143) and Sheet Number (e.g., &quot;Sheet 1 of 4&quot;), which appear on the edge of the drawing. (NOTE: These numbers are visible in the Tiff &quot;Reference Image&quot; display.)\n</li>\n<li>If possible, include a printout of the drawing. \n</li>\n</ul>\n</p>\n\n<p>\n<li><strong>Data Pages</strong>\n</li>\n<ul>\n<li>Make note of the Call Number in the catalog record.\n</li>\n</ul>\n</p>\n</ul>\n\n<h3>If Digital Images Are Not Displaying</h3>\n\n<p>In the rare case that a digital image for HABS/HAER/HALS documentation is not displaying online, select images for reproduction through one of these methods:</p>\n<ul>\n<p>\n<li>Visit the Prints & Photographs Reading Room and request to view the group (general information about service in the reading room is available at: <a href=\"https://www.loc.gov/rr/print/info/001_ref.html\">https://www.loc.gov/rr/print/info/001_ref.html</a>). It is best to contact reference staff in advance (see: <a href=\"https://www.loc.gov/rr/print/address.html\">https://www.loc.gov/rr/print/address.html</a>) to make sure the material is on site.  OR\n</li>\n</p>\n\n<p>\n<li>P&amp;P reading room staff can provide up to 15 quick copies of items per calendar year (many original items in the holdings are too old or fragile to make such copies, but generally HABS/HAER/HALS materials are in good enough condition to be placed on photocopy machines). For assistance, see our <a href=\"https://www.loc.gov/rr/askalib/ask-print.html\">Ask a Librarian</a> page OR\n</li>\n</p>\n\n<p>\n<li>Hire a freelance researcher to do further selection for you (a list of researchers in available at: <a href=\"https://www.loc.gov/rr/print/resource/013_pic.html\">https://www.loc.gov/rr/print/resource/013_pic.html</a>).\n</li>\n</p>\n\n<p>\n<li>You can purchase copies of various types, including quick copies, through Library of Congress Duplication Services (price lists, contact information, and order forms for Library of Congress Duplication Services are available on the <a href=\"https://www.loc.gov/duplicationservices/\">Duplication Services Web site</a>):\n</li>\n</p>\n\n<ul>\n<li>Make note of the Call Number listed above. \n</li>\n<li>Look at the Medium field above. If it lists more than one item: \n</li>\n<ul>\n<li>The entire group can be ordered as photocopies or high-quality copies. \n</li>\n<li>All the items in a particular medium (e.g., all drawings, all photographs) can be ordered as photocopies or high-quality copies.   \n</li>\n</ul>\n</ul>\n</ul>",
+  "resources": [
+    {
+      "caption": "Drawings from Survey HABS IN-247 ",
+      "files": [
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 3198116,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00001a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 7015,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 62799,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 137536,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00001a",
+            "mimetype": "application/json",
+            "title": "1. Cover sheet - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 3371528,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00002a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6775,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00002_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 76898,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00002r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 169312,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00002v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00002a",
+            "mimetype": "application/json",
+            "title": "2. Site plan - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 3115838,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00003a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 7233,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00003_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 63984,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00003r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 133592,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00003v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00003a",
+            "mimetype": "application/json",
+            "title": "3. Floor plan - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2609370,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00004a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6435,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00004_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 41202,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00004r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 88200,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00004v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00004a",
+            "mimetype": "application/json",
+            "title": "4. Southeast and southwest elevations - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2611254,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00005a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6359,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00005_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 44113,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00005r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 92694,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00005v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00005a",
+            "mimetype": "application/json",
+            "title": "5. Northeast and northwest elevations - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2672962,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00006a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6647,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00006_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 45292,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00006r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 89517,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00006v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00006a",
+            "mimetype": "application/json",
+            "title": "6. Sections - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2603024,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00007a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6498,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00007_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 41869,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00007r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 80727,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00007v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00007a",
+            "mimetype": "application/json",
+            "title": "7. Sections - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2639898,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00008a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6444,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00008_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 39440,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00008r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 72328,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00008v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00008a",
+            "mimetype": "application/json",
+            "title": "8. Window details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2627296,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00009a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 5982,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00009_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 46006,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00009r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 96359,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00009v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00009a",
+            "mimetype": "application/json",
+            "title": "9. Wall details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2949848,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00010a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6730,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00010_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 56037,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00010r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 110064,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00010v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00010a",
+            "mimetype": "application/json",
+            "title": "10. Entrance gate details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 3035962,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00011a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6734,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00011_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 51481,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00011r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 107708,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00011v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00011a",
+            "mimetype": "application/json",
+            "title": "11. Entrance gate details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2587280,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00012a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6397,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00012_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 35596,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00012r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 69853,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00012v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00012a",
+            "mimetype": "application/json",
+            "title": "12. Details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2402286,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00013a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6582,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00013_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 39205,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00013r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 70357,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00013v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00013a",
+            "mimetype": "application/json",
+            "title": "13. Details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2329118,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00014a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6061,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00014_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 35911,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00014r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 66794,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00014v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00014a",
+            "mimetype": "application/json",
+            "title": "14. Details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2462966,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00015a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6581,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00015_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 39719,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00015r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 66994,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00015v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00015a",
+            "mimetype": "application/json",
+            "title": "15. Details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ],
+        [
+          {
+            "height": 0,
+            "levels": 1,
+            "mimetype": "image/tiff",
+            "size": 2404994,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/sheet/00016a.tif",
+            "width": 0
+          },
+          {
+            "height": 100,
+            "levels": 1,
+            "mimetype": "image/jpg",
+            "size": 6299,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00016_150px.jpg",
+            "width": 150
+          },
+          {
+            "height": 427,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 37193,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00016r.jpg",
+            "width": 640
+          },
+          {
+            "height": 683,
+            "levels": 1,
+            "mimetype": "image/jpeg",
+            "size": 70882,
+            "type": "drawing",
+            "url": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00016v.jpg",
+            "width": 1024
+          },
+          {
+            "aka": "https://www.loc.gov/resource/hhh.in0561.sheet.00016a",
+            "mimetype": "application/json",
+            "title": "16. Details - Samara House, 1301 Woodland Avenue, West Lafayette, Tippecanoe County, IN",
+            "use": "caption"
+          }
+        ]
+      ],
+      "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/in/in0500/in0561/sheet/00001_150px.jpg",
+      "url": "https://www.loc.gov/resource/hhh.in0561.sheet"
+    },
+    {
+      "caption": "Data Pages from Survey HABS IN-247 ",
+      "files": [
+        [
+          {
+            "height": 1,
+            "levels": 1,
+            "mimetype": "application/pdf",
+            "size": 363270,
+            "type": "data",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561data.pdf",
+            "width": 1
+          }
+        ]
+      ],
+      "image": "/static/images/original-format/manuscript-mixed-material.svg"
+    },
+    {
+      "caption": "Photo Captions from Survey HABS IN-247 ",
+      "files": [
+        [
+          {
+            "height": 1,
+            "levels": 1,
+            "mimetype": "application/pdf",
+            "size": 85898,
+            "type": "cap",
+            "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/in/in0500/in0561/data/in0561cap.pdf",
+            "width": 1
+          }
+        ]
+      ],
+      "image": "/static/images/original-format/manuscript-mixed-material.svg"
+    }
+  ],
+  "thesaurus_entry": null,
+  "timestamp": 1796806628765,
+  "unrestricted": true
+}

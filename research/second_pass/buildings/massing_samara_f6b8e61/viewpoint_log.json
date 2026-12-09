@@ -1,0 +1,283 @@
+{
+  "building_id": "massing_samara_f6b8e61",
+  "building_name": "SAMARA (John E. and Catherine E. Christian House)",
+  "address": "1301 Woodland Avenue, West Lafayette, IN 47906",
+  "compiled_at": "2026-12-09",
+  "viewpoints": [
+    {
+      "id": "VP01",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_02.jpg",
+      "type": "measured_site_plan",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Site, Roof Plan, Pergola Cutout, Carport, Orientation",
+      "perspective": "orthographic_top",
+      "distance": "site_wide",
+      "notes": "Confirms exact alignment relative to Northwestern Ave & Woodland Ave, roof perimeter, and NE pergola cutout."
+    },
+    {
+      "id": "VP02",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_03.jpg",
+      "type": "measured_floor_plan",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "All 11 Interior Rooms, Exterior Walls, Terraces, Tool Crib",
+      "perspective": "orthographic_plan",
+      "distance": "building_full",
+      "notes": "Exact 85'-7 7/8\" x 68'-0 1/8\" measured plan on 4'-0\" Usonian grid."
+    },
+    {
+      "id": "VP03",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_04.jpg",
+      "type": "measured_elevations",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "WSW Entry/Living Wall (HABS Southeast) & SSE/SSW Carport/Terrace (HABS Southwest)",
+      "perspective": "orthographic_elevation",
+      "distance": "building_full",
+      "notes": "Exact vertical datums: Entrance 0'-0\", Bottom Roof 6'-7 3/4\", Roof Surface 9'-6 1/2\", Chimney 14'-4 1/2\"."
+    },
+    {
+      "id": "VP04",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_05.jpg",
+      "type": "measured_elevations",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "NNW Driveway/Bedroom Wing (HABS Northwest) & ENE Garden/Pergola (HABS Northeast)",
+      "perspective": "orthographic_elevation",
+      "distance": "building_full",
+      "notes": "Shows continuous pergola perimeter fascia, 6-bay living clerestory, dining wing, and bedroom ribbon windows."
+    },
+    {
+      "id": "VP05",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_06.jpg",
+      "type": "measured_sections",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Longitudinal Sections A-A & B-B",
+      "perspective": "orthographic_section",
+      "distance": "building_full",
+      "notes": "Confirms -1'-10\" sunken living room drop, built-in banquette + 4 bookshelves, central fireplace, kitchen & private wing ceiling heights."
+    },
+    {
+      "id": "VP06",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_07.jpg",
+      "type": "measured_sections",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Transverse Sections C-C & D-D",
+      "perspective": "orthographic_section",
+      "distance": "building_full",
+      "notes": "Proves carport/tool crib sit at lower -1'-10\" living datum with 3 exterior steps rising to Entrance 0'-0\"."
+    },
+    {
+      "id": "VP07",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_08.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Main Entrance Glazing & Terrace French Doors",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "Exact 4'-1\" entry bays & 3'-10 1/2\" French door pairs."
+    },
+    {
+      "id": "VP08",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_09.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Living Room 3 Vertical Slot Windows",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "Exact 1'-5 1/2\" openings, 2'-9 3/4\" brick piers, sloped brick sills."
+    },
+    {
+      "id": "VP09",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_13.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Folded Copper Fascia & Pierced Samara Clerestory Panel",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "2'-0\" copper V-chevron module and 4'-0\" x 1'-1 1/2\" winged-seed clerestory cutout."
+    },
+    {
+      "id": "VP10",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_14.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Samara Motif Garden Bench",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "8'-0\" chevron mahogany slab bench on 3 stone piers."
+    },
+    {
+      "id": "VP11",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_15.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Samara Hanging Pendant Light & Soleri Wind Bells 1-2",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "Exact dimensions of pierced copper eave lantern."
+    },
+    {
+      "id": "VP12",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_16.jpg",
+      "type": "architectural_detail",
+      "provider": "Library of Congress / HABS IN-247",
+      "source_date": "2021-05",
+      "face_or_zone": "Paolo Soleri Wind Bell 3 (Entry Corner)",
+      "perspective": "orthographic_detail",
+      "distance": "near",
+      "notes": "7-tier ribbed bell with diamond clapper at entry overhang corner."
+    },
+    {
+      "id": "VP13",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/esri_z19_samara_3x3.jpg",
+      "type": "aerial_imagery",
+      "provider": "ESRI World Imagery (z19)",
+      "source_date": "leaf-off_recent",
+      "face_or_zone": "Roof Silhouette, Pergola Cutout, Carport, Site Context",
+      "perspective": "nadir_aerial",
+      "distance": "far",
+      "notes": "Verifies exact campus world orientation (-63.5 deg), ENE pergola opening, and WSW carport projection."
+    },
+    {
+      "id": "VP14",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_SAMARA-exterior-from-garden-Alexander-Vertikoff-2300px.jpg",
+      "type": "exterior_photo",
+      "provider": "samara-house.org / Alexander Vertikoff",
+      "source_date": "pre-2025",
+      "face_or_zone": "WSW Entry & Carport Approach",
+      "perspective": "eye_level_oblique",
+      "distance": "medium",
+      "notes": "Hero view of cantilevered carport, tool crib, 3 glazed entry bays, mahogany door, Cherokee red steps, Soleri Wind Bell #3, copper fascia."
+    },
+    {
+      "id": "VP15",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_03_Daguerre.Lafayette.10.24-17-ZF-7296-04169-1-001-020-scaled.jpg",
+      "type": "exterior_photo",
+      "provider": "samara-house.org / Indiana Landmarks (Daguerre)",
+      "source_date": "2024-10",
+      "face_or_zone": "Entry Soffit, Copper Fascia, Soleri Wind Bell #3, Brick & Mahogany Door",
+      "perspective": "eye_level_closeup",
+      "distance": "near",
+      "notes": "2024 post-restoration color reference for verdigris copper patina, cream soffit downlights, mahogany finish, and Attica brick."
+    },
+    {
+      "id": "VP16",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_01_samara-footer-bg.jpeg",
+      "type": "exterior_photo",
+      "provider": "samara-house.org",
+      "source_date": "2021-05",
+      "face_or_zone": "ENE Living Room Terrace Corner, Pergola & Copper Fascia",
+      "perspective": "low_upward_oblique",
+      "distance": "near",
+      "notes": "Confirms wrap-around roof corner, deep 3D folded copper fascia, open pergola rafters, banded posts, and brick parapet."
+    },
+    {
+      "id": "VP17",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/wp_00_John_E_and_Catherine_E_Christian_House_1301_Woodland_Av.jpg",
+      "type": "exterior_photo",
+      "provider": "Wikimedia Commons / DPLA",
+      "source_date": "archival_color",
+      "face_or_zone": "NNW Bedroom Wing Ribbon Windows, Carport & Brick Driveway",
+      "perspective": "eye_level_oblique",
+      "distance": "medium",
+      "notes": "Confirms high ribbon windows over brick sill wall, folded copper fascia, and brick-paved driveway."
+    },
+    {
+      "id": "VP18",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/wp_03_Samara_John_E_Christian_House_Entrance_jpg.jpg",
+      "type": "exterior_photo",
+      "provider": "Wikimedia Commons",
+      "source_date": "archival_color",
+      "face_or_zone": "NNW/Carport Approach, Chimney & White Marble Gravel Upper Roof",
+      "perspective": "eye_level_oblique",
+      "distance": "medium",
+      "notes": "Confirms upper roof white gravel/clean copper edge, red brick chimney, Samara hanging light, and open carport span."
+    },
+    {
+      "id": "VP19",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_05_Daguerre.Lafayette.10.24-67-ZF-7296-04169-1-044-scaled.jpg",
+      "type": "interior_photo",
+      "provider": "samara-house.org / Indiana Landmarks (Daguerre)",
+      "source_date": "2024-10",
+      "face_or_zone": "Sunken Living Room, Pierced Clerestory, Banquette, Bookshelves & Furniture",
+      "perspective": "eye_level_interior",
+      "distance": "medium",
+      "notes": "Primary 2024 color reference for living room architecture, pierced Samara clerestory, green banquette, Taliesin lamp, writing desk, Wright chairs & Samara rug."
+    },
+    {
+      "id": "VP20",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_Sharing-Your-Love-for-Samara.jpg",
+      "type": "interior_photo",
+      "provider": "samara-house.org",
+      "source_date": "2024-2025",
+      "face_or_zone": "Living Room Fireplace, Hearth, 3 Dining Steps, 6-Bay Samara Clerestory & Pergola",
+      "perspective": "eye_level_interior",
+      "distance": "medium",
+      "notes": "Primary reference for red-lit fireplace firebox, wrought-iron grate, Cherokee red hearth slab, 6 pierced clerestory bays, and pergola posts outside."
+    },
+    {
+      "id": "VP21",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/wp_05_Samara_John_E_Christian_House_Lounge_jpg.jpg",
+      "type": "interior_photo",
+      "provider": "Wikimedia Commons",
+      "source_date": "archival_color",
+      "face_or_zone": "Living Room Banquette, 3 Slot Windows, Hassocks, Coffee Tables & Samara Rug",
+      "perspective": "eye_level_interior",
+      "distance": "medium",
+      "notes": "Confirms full 22-ft banquette, colorful magenta/orange/yellow pillows, 4 bookshelves across 3 slot windows, cubic hassocks, and recessed square ceiling panel."
+    },
+    {
+      "id": "VP22",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_04_Daguerre.Lafayette.10.24-65-ZF-7296-04169-1-042-scaled.jpg",
+      "type": "interior_photo",
+      "provider": "samara-house.org / Indiana Landmarks (Daguerre)",
+      "source_date": "2024-10",
+      "face_or_zone": "Elevated Dining Room, Slab Table, High-Back Samara Chairs & Japanese Screen",
+      "perspective": "eye_level_interior",
+      "distance": "near",
+      "notes": "Primary 2024 reference for dining table, 5-cutout Samara chairs (lime & oatmeal cushions), mitered glass corner, Taliesin corner lamp, and 4-panel floral screen."
+    },
+    {
+      "id": "VP23",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/wp_01_John_E_and_Catherine_E_Christian_House_1301_Woodland_Av.jpg",
+      "type": "interior_photo",
+      "provider": "Wikimedia Commons / DPLA",
+      "source_date": "archival_color",
+      "face_or_zone": "Living-to-Dining Steps, Mahogany Media Credenza & Horizontal Wood Paneling",
+      "perspective": "eye_level_interior",
+      "distance": "near",
+      "notes": "Confirms 3 golden-carpeted steps up to dining, mahogany credenza, horizontal board-and-batten paneling, and fireplace brick sconce."
+    },
+    {
+      "id": "VP24",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/wp_04_Samara_John_E_Christian_House_Hall_jpg.jpg",
+      "type": "interior_photo",
+      "provider": "Wikimedia Commons",
+      "source_date": "archival_color",
+      "face_or_zone": "Private Wing Hallway",
+      "perspective": "eye_level_interior",
+      "distance": "near",
+      "notes": "Confirms horizontal mahogany board-and-batten walls, flush closet doors w/ carved wood pulls, golden carpet, brick pier, and recessed circular ceiling lights."
+    },
+    {
+      "id": "VP25",
+      "file": "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_06_IMG_5982-scaled-e1743189391633.jpg",
+      "type": "interior_detail",
+      "provider": "samara-house.org",
+      "source_date": "2025",
+      "face_or_zone": "Living Room Slot Windows, Raked Brick Mortar & Bookshelf Detail",
+      "perspective": "frontal_closeup",
+      "distance": "near",
+      "notes": "Exact brick bond, deeply raked horizontal joints, flush vertical joints, mahogany sill/jamb trim, and chartreuse upholstery texture."
+    }
+  ]
+}

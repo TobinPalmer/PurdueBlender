@@ -1,0 +1,225 @@
+{
+  "version": "0.6",
+  "generator": "openstreetmap-cgimap 2.1.1 (3898841 spike-06.openstreetmap.org)",
+  "copyright": "OpenStreetMap and contributors",
+  "attribution": "http://www.openstreetmap.org/copyright",
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "elements": [
+    {
+      "type": "node",
+      "id": 10045037730,
+      "lat": 40.438503,
+      "lon": -86.916471,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037731,
+      "lat": 40.438583,
+      "lon": -86.916523,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037732,
+      "lat": 40.438593,
+      "lon": -86.916496,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037733,
+      "lat": 40.438652,
+      "lon": -86.916534,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037734,
+      "lat": 40.438635,
+      "lon": -86.91658,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037735,
+      "lat": 40.438702,
+      "lon": -86.916624,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037736,
+      "lat": 40.438675,
+      "lon": -86.916697,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037737,
+      "lat": 40.438639,
+      "lon": -86.916674,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037738,
+      "lat": 40.438592,
+      "lon": -86.916799,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037739,
+      "lat": 40.438533,
+      "lon": -86.916761,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037740,
+      "lat": 40.438565,
+      "lon": -86.916675,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037741,
+      "lat": 40.438516,
+      "lon": -86.916643,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037742,
+      "lat": 40.438531,
+      "lon": -86.916601,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 10045037743,
+      "lat": 40.43847,
+      "lon": -86.916561,
+      "timestamp": "2022-09-22T14:12:41Z",
+      "version": 1,
+      "changeset": 126507431,
+      "user": "MNReid",
+      "uid": 12429027
+    },
+    {
+      "type": "node",
+      "id": 11081566184,
+      "lat": 40.4385501,
+      "lon": -86.9166654,
+      "timestamp": "2023-08-01T17:39:38Z",
+      "version": 1,
+      "changeset": 139311397,
+      "user": "Yzzyx",
+      "uid": 20028085,
+      "tags": {
+        "entrance": "main"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11081566185,
+      "lat": 40.4386139,
+      "lon": -86.9167408,
+      "timestamp": "2023-08-01T17:39:38Z",
+      "version": 1,
+      "changeset": 139311397,
+      "user": "Yzzyx",
+      "uid": 20028085
+    },
+    {
+      "type": "way",
+      "id": 1096999543,
+      "timestamp": "2023-11-28T14:07:56Z",
+      "version": 4,
+      "changeset": 144550675,
+      "user": "Yzzyx",
+      "uid": 20028085,
+      "nodes": [
+        10045037730,
+        10045037731,
+        10045037732,
+        10045037733,
+        10045037734,
+        10045037735,
+        10045037736,
+        10045037737,
+        11081566185,
+        10045037738,
+        10045037739,
+        10045037740,
+        11081566184,
+        10045037741,
+        10045037742,
+        10045037743,
+        10045037730
+      ],
+      "tags": {
+        "architect": "Frank Lloyd Wright",
+        "architect:wikidata": "Q5604",
+        "building": "house",
+        "name": "Samara",
+        "source": "microsoft/BuildingFootprints",
+        "wikidata": "Q12068110",
+        "wikipedia": "en:Samara (house)"
+      }
+    }
+  ]
+}
