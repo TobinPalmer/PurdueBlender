@@ -333,3 +333,79 @@ All widths, pitches and heights below are estimates from photos and aerials, not
 - Fresh open: scene, collection and root present, root at identity, 1802 objects (1766 meshes), no linked libraries,
   no external images, no objects without a material. World bounds x -93.808..89.695, y -42.32..21.632,
   z -0.10..22.911 m.
+
+
+## r10 status (closed 2026-12-09, not reviewed)
+
+r10 (SHA-256 796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f) was built and saved in the cache only
+(`cache/neil_armstrong_hall/assets/r10_cand.blend`). Only its check set and fresh-open check exist
+(`r10/wip/check`, `r10/fresh_open_r10.json`). It was never fully rendered, committed as the asset, or reviewed. Five
+partial interior PNGs with no settings record were moved out of the tree to
+`cache/neil_armstrong_hall/r10_partial_interior/`. All r10 changes are carried into r11, which supersedes it.
+
+## r11 (2026-12-09) — asset SHA-256 `3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc`
+
+1,410,093 bytes, 1804 objects (1768 meshes), saved by Blender 5.2.3 LTS. The r09 asset was also saved by 5.2.3, so
+there is no 5.3 overwrite issue. Built from release **"r11 b"** (`build_neil_armstrong_hall_second_pass_r11.py`
+sha256 dc5bb9ad…, `build_neil_armstrong_hall_interior_r11.py` 9b178eda…), run on a fresh copy of the r09 asset.
+A first build from release "r11 a" (asset e6dbf4c7…, before the smooth red and statue edits) was discarded unreviewed
+and its renders were deleted.
+
+Starting point: the independent review **review_r09** (exterior 6.20, interior 7.25; gates failed:
+`no_unresolved_material_discrepancy`, `no_footprint_regression`). r10 had already fixed most of its high-priority
+items: the z -1.40 strays (now z min -0.10), the roof penthouse and east roof court, the east tower and SE door bay,
+the NW doors-bay glazing with its vestibule, skywalk bridges and X-37B, the ARMS 1010 150-seat hall, and the full
+13-view sp_render set. r11 adds the remaining fixes below.
+
+### Exterior
+
+- **Red sloped band: flat and smooth (USER-CONFIRMED FACT, 2026-12-09).** Evidence: the Esri World Imagery aerial,
+  confirmed by the user. The band has no ridges, seams, or tile or brick courses. The r8-r10 brick-texture panel
+  joints (3.0 x 1.5 m "mortar" lines in `ARMS_SP_Mayflower_Red_ACM`) are removed. The material is now a plain
+  Mayflower Red ACM with no bump or normal map. The band geometry was already a smooth triangulated surface. The
+  same change is applied in the GIS variant.
+- **South curtain wall sunshades** (review_r09 "heavy opaque shelves"; Kawneer Versoleil type): open slatted
+  sunshades, 3 thin blades per level on outriggers. The vertical fins are removed.
+- **Rear entrance** (review_r09; L1 plan vestibule 1036): 2 door pairs (modules 1-2 and 5-6). Modules 0, 3, 4 and 7
+  are fixed panels with a mid-rail. The door jambs now use the frame material and stop at z 3.1, which removes the
+  black corner artifact. Not done: the angled vestibule that review_r09 also mentioned (open item).
+- **West wing SW face** (review_r09; DD_24): the extra middle limestone belt course is removed
+  (`wing_bands(mids=())` on the NW and SW faces), and so is the stray limestone bar at c+2.4. The two small upper
+  windows get a near-flush limestone head and sill, plus a fin at the transom.
+- **West wing courtyard SE and NE faces:** sills and lintels added to the punched windows. On the SE face the sunshade
+  fins are raised onto the window head.
+- **Statue** (review_r09 "undersized recessed statue tucked under the NW bay"; 2016_01 photo): moved about 8 m out
+  onto the open plaza, along the NW doors bay's outward normal, to about (-78.2, 16.8).
+
+### Interior
+
+- The W3 glass top floors (`wing_W3`, `se_W3`) use a dimmer lamp material (`lamp_dim`, emission 0.8 instead of 3.0).
+  This fixes review_r09's "W3 light grids glare through the ribbon glazing".
+
+### Footprint (human-review item; unchanged on purpose)
+
+The main asset keeps the user's r3-r8 west wing: the straight 45-degree west wall, the curved glass top floor bowing
+4 m, and the widened NW face. The coordinator agreed (2026-12-09). The placement audit's IoU 0.722 and 8.86 m centroid
+offset against Purdue GIS FID 399 therefore remain. This is a user decision, so it is recorded as a human-review item
+and not changed silently. A **GIS-aligned variant** of the west wing was built separately for comparison and is
+**not** sent for review: `variants/r11_gis_west_wall/` (its README has both footprints' IoU and offset, and how to
+promote it).
+
+### Checks
+
+- Static: undef_check 0 problems; facade harness 0 conflicts on all 9 faces.
+- Build log: `ARMS_INT release r11 b`; window check 0 slab or ceiling crossings (7 slab edges hidden behind
+  floor-line transoms); `ARMS_SP_DONE 1804`; no `ARMS_INT_ERROR` or `ARMS_EXT_SOFT_ERROR`.
+- Fresh open (`r11/fresh_open_r11.json`): scene, collection and root present; root at identity; no libraries; no
+  external images; no objects without a material. World bounds x -93.808..89.695, y -42.32..21.632,
+  z -0.10..22.911 m.
+- Renders (one final_pass run, 1000 px, 24 samples, Cycles CPU): interior 16, plans 4, matched 17, sp_render views 13.
+  Comparison sheets: `r11/comparisons/` (39). Run record: `r11/render_meta.json`.
+
+### Uncertainties and open items
+
+- Blade count and spacing of the sunshades, rear door module positions, and the statue spot are estimates from photos.
+- The rear entrance's angled vestibule is not modelled.
+- A thin vertical white post next to the SW entrance pier (visible in `matched/close_SW_wing_curve.png`) may be a
+  stray. Check it next revision.
+- The west wing footprint is the user's design, not GIS (see above).

@@ -5,15 +5,15 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "r10 interior module (build_neil_armstrong_hall_interior_r10.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby and vestibule, ARMS 1010 150-seat tiered hall, high bay, east lobby open to the east tower, SE wing rooms/corridor, corridors/offices (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet reviewed.",
+    "summary": "r11 interior module (build_neil_armstrong_hall_interior_r11.py): r10 interior (slabs L1/L2/L3 + west wing W2/W3, atrium with Apollo capsule replica, NW lobby/vestibule with X-37B, ARMS 1010 150-seat tiered hall, high bay, east lobby open to the east tower, SE wing rooms/corridor, corridors/offices; layout mostly estimates, labelled in interior_layout.md) plus dimmed W3 top-floor lamps (review_r09 glare). Below-grade levels documented, not modelled.",
     "evidence": [
       "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md"
     ],
-    "checked_revision": "r10 (built, not reviewed)"
+    "checked_revision": "r11 (built, rendered, not yet reviewed)"
   },
-  "phase": "paused",
-  "current_revision": "r10",
-  "current_asset_sha256": "796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f",
+  "phase": "in_review",
+  "current_revision": "r11",
+  "current_asset_sha256": "3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc",
   "reviews": [
     {
       "review": "review_r02",
@@ -27,16 +27,29 @@
       "type": "primary (October 2026 batch, exterior-only)",
       "reviewer_conversation_id": null,
       "result": "audit/neil_armstrong_hall/second_pass/review_r02/review_r02.json"
+    },
+    {
+      "review": "review_r09",
+      "revision": "r09",
+      "asset_sha256": "98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543",
+      "score": 6.2,
+      "interior_score": 7.25,
+      "accepted": false,
+      "interior_accepted": false,
+      "gates_passed": false,
+      "type": "independent (Tobin run, commit bdd5bec9e)",
+      "reviewer_conversation_id": null,
+      "result": "audit/neil_armstrong_hall/second_pass/review_r09/result.json"
     }
   ],
-  "best_score": 0.0,
-  "best_interior_score": 0.0,
+  "best_score": 6.95,
+  "best_interior_score": 7.25,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "PAUSED 2026-12-08T03:17Z (coordinator). r10 is built and saved in the cache only: cache/neil_armstrong_hall/assets/r10_cand.blend, SHA-256 796b4dce86da..., 1,393,556 bytes, 1802 objects; check set + fresh-open done (r10/wip/check, r10/fresh_open_r10.json). modular/buildings/neil_armstrong_hall.blend still holds r09 (98cdcb520153...). Resume: re-queue final_pass sets plans,interior and matched,views on r10_cand.blend (commands in HANDOFF 'Paused 2026-12-08T03:20Z'), then sheets, docs, copy the asset, commit, primary review in review_r10. Split research mode: research lead 2c73419b-d280-43c9-b352-95015faa4590, nothing pending.",
-  "updated_at": "2026-12-08T03:20:00Z"
+  "notes": "r11 built (release r11 b), fully rendered (r11/), asset committed; awaiting independent review in review_r11. r10 closed unrendered/unreviewed. Footprint keeps the user r3-r8 west wing (coordinator-agreed human-review item); GIS-aligned comparison variant in variants/r11_gis_west_wall/ (not for review). Red band smooth: user-confirmed 2026-12-09 (Esri World Imagery).",
+  "updated_at": "2026-12-09T10:30:00Z"
 }

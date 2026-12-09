@@ -1,0 +1,1277 @@
+{
+ "matched_2016_01_NW": {
+  "file": "matched_2016_01_NW.jpg",
+  "px": [
+   2080,
+   548
+  ],
+  "bytes": 161011,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_01",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+    "source_px": [
+     1920,
+     2471
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\match_2016_01_NW.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\match_2016_01_NW.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_2016_03_NWfar": {
+  "file": "matched_2016_03_NWfar.jpg",
+  "px": [
+   2451,
+   548
+  ],
+  "bytes": 251169,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_03",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+    "source_px": [
+     1920,
+     1288
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\match_2016_03_NWfar.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\match_2016_03_NWfar.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_photo5_point_W": {
+  "file": "matched_photo5_point_W.jpg",
+  "px": [
+   2455,
+   548
+  ],
+  "bytes": 230871,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_05",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_05.jpg",
+    "source_px": [
+     1920,
+     1282
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\photo5_point_W.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\photo5_point_W.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_arch_W": {
+  "file": "matched_arch_W.jpg",
+  "px": [
+   2369,
+   548
+  ],
+  "bytes": 232342,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons, between the Purdue arch",
+    "file": "sources\\Neil_Armstrong_Hall_Between_the_Purdue_Arch.jpg",
+    "source_px": [
+     1920,
+     1440
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\match_arch_W.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\match_arch_W.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_point_below": {
+  "file": "matched_point_below.jpg",
+  "px": [
+   2326,
+   548
+  ],
+  "bytes": 299279,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_04 (nearby view, not the same camera)",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_04.jpg",
+    "source_px": [
+     1920,
+     1537
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\point_below.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\point_below.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_figA_entrance": {
+  "file": "matched_figA_entrance.jpg",
+  "px": [
+   2327,
+   548
+  ],
+  "bytes": 214165,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Stadium Ave entrance (nearby view, not the same camera)",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.jpg",
+    "source_px": [
+     1786,
+     1426
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\figA_entrance.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\figA_entrance.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_dd24_wing_side": {
+  "file": "matched_dd24_wing_side.jpg",
+  "px": [
+   2402,
+   548
+  ],
+  "bytes": 230268,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons DD_24 (2012)",
+    "file": "sources\\Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+    "source_px": [
+     1920,
+     1375
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\dd24_wing_side.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\dd24_wing_side.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_close_SW_wing_curve": {
+  "file": "matched_close_SW_wing_curve.jpg",
+  "px": [
+   2402,
+   548
+  ],
+  "bytes": 243220,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons DD_24 (2012)",
+    "file": "sources\\Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+    "source_px": [
+     1920,
+     1375
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\close_SW_wing_curve.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\close_SW_wing_curve.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_drone_NW": {
+  "file": "matched_drone_NW.jpg",
+  "px": [
+   2538,
+   548
+  ],
+  "bytes": 329408,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: user-provided drone photo (NW)",
+    "file": "sources\\user_provided_drone_NW.jpg",
+    "source_px": [
+     960,
+     768
+    ]
+   },
+   {
+    "label": "research: 32 L3 columns annotated",
+    "file": "sources\\annotated_north_brick_32cols.jpg",
+    "source_px": [
+     1551,
+     658
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\drone_NW.png",
+    "source_px": [
+     1200,
+     960
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_close_north_windows": {
+  "file": "matched_close_north_windows.jpg",
+  "px": [
+   1604,
+   548
+  ],
+  "bytes": 196669,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Kawneer Stadium Ave hero (other angle)",
+    "file": "sources\\kawneer_stadium_ave_hero.jpg",
+    "source_px": [
+     1400,
+     950
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\close_north_windows.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_south_ortho_cols": {
+  "file": "views_south_ortho_cols.jpg",
+  "px": [
+   3883,
+   548
+  ],
+  "bytes": 179119,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "research: 15 south columns on the 2023 ortho",
+    "file": "sources\\annotated_south_brick_15cols.jpg",
+    "source_px": [
+     1554,
+     266
+    ]
+   },
+   {
+    "label": "after: r11 views/south",
+    "file": "r11\\views\\south.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_2016_02_courtyard": {
+  "file": "matched_2016_02_courtyard.jpg",
+  "px": [
+   2455,
+   548
+  ],
+  "bytes": 244402,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_02",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+    "source_px": [
+     1920,
+     1282
+    ]
+   },
+   {
+    "label": "before: r09 (Cycles)",
+    "file": "r09\\matched\\match_2016_02_courtyard.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\match_2016_02_courtyard.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_close_rear_doors": {
+  "file": "matched_close_rear_doors.jpg",
+  "px": [
+   1618,
+   548
+  ],
+  "bytes": 233596,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: user-provided rear entrance 2 (other angle)",
+    "file": "sources\\user_provided_rear_entrance_2.jpg",
+    "source_px": [
+     1024,
+     683
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\close_rear_doors.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_user_rear_mid": {
+  "file": "matched_user_rear_mid.jpg",
+  "px": [
+   2466,
+   548
+  ],
+  "bytes": 298546,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: user-provided rear entrance 1",
+    "file": "sources\\user_provided_rear_entrance_1.jpg",
+    "source_px": [
+     1596,
+     1050
+    ]
+   },
+   {
+    "label": "before: r0 (EEVEE)",
+    "file": "baseline\\r0_match_user_rear_mid.png",
+    "source_px": [
+     1600,
+     1000
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\match_user_rear_mid.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_close_SE_wing": {
+  "file": "matched_close_SE_wing.jpg",
+  "px": [
+   2076,
+   548
+  ],
+  "bytes": 208615,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: dbwm_2 (SE wing, other angle)",
+    "file": "sources\\dbwm_neil_armstrong_2.jpg",
+    "source_px": [
+     462,
+     600
+    ]
+   },
+   {
+    "label": "before: r0 (EEVEE)",
+    "file": "baseline\\r0_close_SE_wing.png",
+    "source_px": [
+     1600,
+     1000
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\close_SE_wing.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "matched_close_east_entrance": {
+  "file": "matched_close_east_entrance.jpg",
+  "px": [
+   2352,
+   548
+  ],
+  "bytes": 200577,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: dbwm_1 (east entrance, other angle)",
+    "file": "sources\\dbwm_neil_armstrong_1.jpg",
+    "source_px": [
+     780,
+     600
+    ]
+   },
+   {
+    "label": "before: r0 (EEVEE)",
+    "file": "baseline\\r0_close_east_entrance.png",
+    "source_px": [
+     1600,
+     1000
+    ]
+   },
+   {
+    "label": "after: r11 (Cycles)",
+    "file": "r11\\matched\\close_east_entrance.png",
+    "source_px": [
+     1200,
+     750
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_north": {
+  "file": "views_north.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 42511,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/north",
+    "file": "baseline_next30\\north.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/north",
+    "file": "r11\\views\\north.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_south": {
+  "file": "views_south.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 39707,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/south",
+    "file": "baseline_next30\\south.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/south",
+    "file": "r11\\views\\south.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_east": {
+  "file": "views_east.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 24593,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/east",
+    "file": "baseline_next30\\east.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/east",
+    "file": "r11\\views\\east.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_west": {
+  "file": "views_west.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 26665,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/west",
+    "file": "baseline_next30\\west.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/west",
+    "file": "r11\\views\\west.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_northeast": {
+  "file": "views_northeast.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 36768,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/northeast",
+    "file": "baseline_next30\\northeast.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/northeast",
+    "file": "r11\\views\\northeast.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_northwest": {
+  "file": "views_northwest.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 42206,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/northwest",
+    "file": "baseline_next30\\northwest.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/northwest",
+    "file": "r11\\views\\northwest.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_southeast": {
+  "file": "views_southeast.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 36724,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/southeast",
+    "file": "baseline_next30\\southeast.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/southeast",
+    "file": "r11\\views\\southeast.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_southwest": {
+  "file": "views_southwest.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 38681,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/southwest",
+    "file": "baseline_next30\\southwest.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/southwest",
+    "file": "r11\\views\\southwest.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_roof": {
+  "file": "views_roof.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 51627,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/roof",
+    "file": "baseline_next30\\roof.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/roof",
+    "file": "r11\\views\\roof.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_eye_north": {
+  "file": "views_eye_north.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 65020,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/eye_north",
+    "file": "baseline_next30\\eye_north.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/eye_north",
+    "file": "r11\\views\\eye_north.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_eye_south": {
+  "file": "views_eye_south.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 56244,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/eye_south",
+    "file": "baseline_next30\\eye_south.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/eye_south",
+    "file": "r11\\views\\eye_south.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_eye_east": {
+  "file": "views_eye_east.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 40545,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/eye_east",
+    "file": "baseline_next30\\eye_east.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/eye_east",
+    "file": "r11\\views\\eye_east.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "views_eye_west": {
+  "file": "views_eye_west.jpg",
+  "px": [
+   1684,
+   548
+  ],
+  "bytes": 48596,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "before: r8 baseline_next30/eye_west",
+    "file": "baseline_next30\\eye_west.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   },
+   {
+    "label": "after: r11 views/eye_west",
+    "file": "r11\\views\\eye_west.png",
+    "source_px": [
+     1100,
+     682
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_atrium_capsule": {
+  "file": "interior_atrium_capsule.jpg",
+  "px": [
+   2080,
+   548
+  ],
+  "bytes": 216279,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2025 atrium with capsule",
+    "file": "sources\\commons_interior_capsule_2025.jpg",
+    "source_px": [
+     1200,
+     1600
+    ]
+   },
+   {
+    "label": "r11 atrium_sw",
+    "file": "r11\\interior\\atrium_sw.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   },
+   {
+    "label": "r11 atrium_balcony",
+    "file": "r11\\interior\\atrium_balcony.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_atrium_2007": {
+  "file": "interior_atrium_2007.jpg",
+  "px": [
+   1991,
+   548
+  ],
+  "bytes": 262511,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Purdue 2007 atrium",
+    "file": "sources\\purdue2007_armstrong-atrium.jpg",
+    "source_px": [
+     1060,
+     1600
+    ]
+   },
+   {
+    "label": "reference: Purdue 2007 Apollo rig",
+    "file": "sources\\purdue2007_armstrong-apollo-rig.jpg",
+    "source_px": [
+     1600,
+     1045
+    ]
+   },
+   {
+    "label": "r11 atrium_sw",
+    "file": "r11\\interior\\atrium_sw.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_nw_lobby": {
+  "file": "interior_nw_lobby.jpg",
+  "px": [
+   1233,
+   548
+  ],
+  "bytes": 91907,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2013 lunar sample display",
+    "file": "sources\\commons_lunar_sample_display_2013.jpg",
+    "source_px": [
+     896,
+     1200
+    ]
+   },
+   {
+    "label": "r11 nw_lobby",
+    "file": "r11\\interior\\nw_lobby.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_corridor": {
+  "file": "interior_corridor.jpg",
+  "px": [
+   1525,
+   548
+  ],
+  "bytes": 113054,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Sensors 2020 fig. 5 corridors (finishes)",
+    "file": "sources\\mdpi_sensors2020_fig5_basement_corridors.jpg",
+    "source_px": [
+     715,
+     547
+    ]
+   },
+   {
+    "label": "r11 corridor_l2",
+    "file": "r11\\interior\\corridor_l2.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_north_glass": {
+  "file": "interior_north_glass.jpg",
+  "px": [
+   1249,
+   548
+  ],
+  "bytes": 117552,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_01 (NW glass)",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+    "source_px": [
+     1920,
+     2471
+    ]
+   },
+   {
+    "label": "r11 north_glass_ext",
+    "file": "r11\\interior\\north_glass_ext.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_south_cw": {
+  "file": "interior_south_cw.jpg",
+  "px": [
+   1624,
+   548
+  ],
+  "bytes": 229755,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Commons 2016_02 (courtyard curtain wall)",
+    "file": "sources\\Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+    "source_px": [
+     1920,
+     1282
+    ]
+   },
+   {
+    "label": "r11 south_cw_ext",
+    "file": "r11\\interior\\south_cw_ext.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_east_tower": {
+  "file": "interior_east_tower.jpg",
+  "px": [
+   2366,
+   548
+  ],
+  "bytes": 169198,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: dbwm_1 (east entrance, exterior)",
+    "file": "sources\\dbwm_neil_armstrong_1.jpg",
+    "source_px": [
+     780,
+     600
+    ]
+   },
+   {
+    "label": "r11 tower_lobby",
+    "file": "r11\\interior\\tower_lobby.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   },
+   {
+    "label": "r11 east_lobby",
+    "file": "r11\\interior\\east_lobby.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "interior_se_wing": {
+  "file": "interior_se_wing.jpg",
+  "px": [
+   2090,
+   548
+  ],
+  "bytes": 136597,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: dbwm_2 (SE wing, exterior)",
+    "file": "sources\\dbwm_neil_armstrong_2.jpg",
+    "source_px": [
+     462,
+     600
+    ]
+   },
+   {
+    "label": "r11 se_wing_lab",
+    "file": "r11\\interior\\se_wing_lab.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   },
+   {
+    "label": "r11 classroom_e",
+    "file": "r11\\interior\\classroom_e.png",
+    "source_px": [
+     1000,
+     620
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "plan_L1": {
+  "file": "plan_L1.jpg",
+  "px": [
+   1950,
+   548
+  ],
+  "bytes": 140854,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: Sensors 2020 fig. 4 entrance plan",
+    "file": "sources\\mdpi_sensors2020_fig4_entrance_plan.jpg",
+    "source_px": [
+     745,
+     955
+    ]
+   },
+   {
+    "label": "reference: fig. 4b plan",
+    "file": "sources\\researchgate_sensors2020_fig4b_plan.jpg",
+    "source_px": [
+     800,
+     600
+    ]
+   },
+   {
+    "label": "r11 plan L1",
+    "file": "r11\\plans\\plan_L1.png",
+    "source_px": [
+     1800,
+     1116
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ },
+ "cache_only_ecn_east_SE": {
+  "file": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/neil_armstrong_hall/scratch/r11_sheets\\cache_only_ecn_east_SE.jpg",
+  "px": [
+   1392,
+   548
+  ],
+  "bytes": 79120,
+  "quality": 88,
+  "chosen": [
+   {
+    "label": "reference: ECN rooftop webcam 2009-05-06 (citation only, not stored)",
+    "file": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/neil_armstrong_hall/scratch/ecn_cam02_2009_05_06_14.jpg",
+    "source_px": [
+     640,
+     480
+    ]
+   },
+   {
+    "label": "r11 ecn_east_SE",
+    "file": "r11\\matched\\ecn_east_SE.png",
+    "source_px": [
+     1200,
+     900
+    ]
+   }
+  ],
+  "missing": [],
+  "note": ""
+ }
+}

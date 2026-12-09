@@ -243,21 +243,14 @@ def brick_material():
 
 
 def panel_material():
-    """Mayflower Red ACM with the cladding's panel joints (about 3.0 x 1.5 m panels, 2016_01 / 2016_03)."""
+    """Mayflower Red ACM: flat, smooth panels.
+    r11 (user-confirmed 2026-12-09 from the Esri World Imagery aerial): the red sloped band has NO ridges, seams or
+    tile/brick courses, so the r8-r10 brick-texture panel joints (3.0 x 1.5 m 'mortar' lines) are removed; plain
+    uniform colour, no bump or normal map."""
     m, nt, b = principled("ARMS_SP_Mayflower_Red_ACM", (0.24, 0.036, 0.016), rough=0.38, metal=0.3)
-    uv = nt.nodes.new("ShaderNodeTexCoord")
-    br = nt.nodes.new("ShaderNodeTexBrick")
-    br.offset = 0.5
-    br.inputs["Scale"].default_value = 1.0
-    br.inputs["Brick Width"].default_value = 3.0
-    br.inputs["Row Height"].default_value = 1.5
-    br.inputs["Mortar Size"].default_value = 0.025
-    br.inputs["Color1"].default_value = (0.24, 0.036, 0.016, 1)
-    br.inputs["Color2"].default_value = (0.225, 0.033, 0.015, 1)
-    br.inputs["Mortar"].default_value = (0.09, 0.015, 0.008, 1)
-    br.inputs["Bias"].default_value = 0.0
-    nt.links.new(uv.outputs["UV"], br.inputs["Vector"])
-    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    for n in [n for n in nt.nodes if n.type in ("TEX_BRICK", "TEX_COORD", "BUMP", "NORMAL_MAP")]:
+        nt.nodes.remove(n)   # rebuilding on an asset that still carries the old joint nodes
+    b.inputs["Base Color"].default_value = (0.24, 0.036, 0.016, 1)
     return m
 
 
@@ -695,27 +688,37 @@ def build_bar(mb):
            (1.2, 9.2, 3.4, 4.2, "win"), (9.2, L - 0.05, 0.6, 4.2, "win")]
     wall(mb, A, B, 0.0, BAR_H, 0.3, ops, mat="seawolf", mullions=None)   # r09: solid up to the wall top (was 16.4)
     LBL = CURTAIN_X[1] - CURTAIN_X[0] - 3.3   # r09: blades on the western ~6.25 of 7.25 bays (RESEARCH ANSWER 7d)
+    # r11 (review_r09: "heavy opaque shelves / egg-crate"): Versoleil outrigger system = per level three slim louvre
+    # blades with open gaps, held 0.25 m off the glass on short cantilevered outrigger arms at the mullion lines (no
+    # full-height vertical fins); Kawneer project record + 2016_02 / user rear photo 2
+    yS = BAR[0][1]
     for z in [5.0 + 1.1 * k for k in range(10)]:
-        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), LBL, 0.9, z, z + 0.06)
-    for x in [CURTAIN_X[0] + k * LBL / 6 for k in range(7)]:
-        mb.box("frame", (x - 0.04, BAR[0][1] - 1.0), (1, 0), (0, 1), 0.08, 1.0, 4.8, BAR_H - 1.0)
+        for (d0, dz) in ((0.25, 0.0), (0.52, 0.05), (0.79, 0.10)):
+            mb.box("frame", (CURTAIN_X[0], yS - d0 - 0.17), (1, 0), (0, 1), LBL, 0.17, z + dz, z + dz + 0.025)
+        for x in [CURTAIN_X[0] + k * LBL / 6 for k in range(7)]:
+            mb.box("frame", (x - 0.02, yS - 1.0), (1, 0), (0, 1), 0.04, 1.0, z - 0.12, z - 0.02)
     for (za, zb) in ((5.7, 6.1), (11.7, 12.1)):  # floor-line transoms at the L2 / L3 slab levels (r09)
         mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.1), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.12, za, zb)
     mb.box("seawolf", (CURTAIN_X[1] - 9.6, BAR[0][1] - 2.2), (1, 0), (0, 1), 9.0, 2.2, 3.5, 3.9)
-    # four pairs of glass doors in dark aluminium frames: stiles, head and bottom rails, push bars
+    # r11: TWO pairs of glass doors (L1 plan: vestibule 1036 "two pairs of double doors"; review_r09) in dark
+    # aluminium frames, fixed glazed panels with mullions between and beside them (was four pairs)
     y0, x0 = BAR[0][1] - 0.9, CURTAIN_X[1] - 9.2
-    for k in range(9):
+    for k in range(9):   # stiles / mullions on a 1.0 m module
         mb.box("steel", (x0 + k * 1.0 - 0.06, y0), (1, 0), (0, 1), 0.12, 0.16, 0.0, 2.75)
     mb.box("steel", (x0, y0), (1, 0), (0, 1), 8.0, 0.16, 0.0, 0.18)
     mb.box("steel", (x0, y0), (1, 0), (0, 1), 8.0, 0.16, 2.62, 2.8)
     mb.box("steel", (x0 - 0.3, y0), (1, 0), (0, 1), 8.6, 0.9, 3.1, 3.5)
-    for k in range(8):
+    for k in (1, 2, 5, 6):   # door leaves: pairs at modules 1-2 and 5-6; push bars only on the leaves
         mb.box("frame", (x0 + k * 1.0 + 0.12, y0 - 0.08), (1, 0), (0, 1), 0.76, 0.06, 1.0, 1.06)
+    for k in (0, 3, 4, 7):   # fixed panels: mid-rail at push-bar height in the frame colour
+        mb.box("steel", (x0 + k * 1.0, y0), (1, 0), (0, 1), 1.0, 0.16, 0.95, 1.05)
     # door glass set in the same plane as the frames
     mb.box("glass", (x0, y0 + 0.06), (1, 0), (0, 1), 8.0, 0.04, 0.18, 2.62)
     mb.box("glass", (x0, y0 + 0.06), (1, 0), (0, 1), 8.0, 0.04, 2.8, 3.1)
     for xs in (x0 - 0.3, x0 + 8.0):   # door jambs closing the gap back to the curtain wall
-        mb.box("steel", (xs, y0), (1, 0), (0, 1), 0.3, 0.9, 0.0, 3.3)
+        # r11: pale frame colour, stopping under the steel head (the dark jamb tops poking into the head read as a
+        # black corner artifact in review_r09)
+        mb.box("frame", (xs, y0), (1, 0), (0, 1), 0.3, 0.9, 0.0, 3.1)
     mb.box("lime", (CURTAIN_X[1] - 10.0, BAR[0][1] - 6.0), (1, 0), (0, 1), 10.0, 6.0, -0.05, 0.1)   # entry pad
     # roof membrane, deck under the red roof and a pale fascia band between the wall tops and the red soffit
     flat_poly(mb, "roof", BAR, BAR_H - 0.3)
@@ -830,10 +833,18 @@ def door_leaves(mb, A, t, nn, u0, u1, n, z1=2.6):
 
 def unit_trim(mb, A, t, nn, ops):
     """r09 west wing: bold limestone lintel and sill (no jambs) round each window unit (README row 190)."""
+    # r11 (review_r09 "projecting grey hoods"; DD_24): near-flush pale limestone head and sill, no hood
     for o in ops:
         u0, u1, z0, z1 = o[:4]
-        mb.box("lime", A + t * (u0 - 0.3) + nn * 0.12, t, -nn, u1 - u0 + 0.6, 0.2, z1, z1 + 0.45)
-        mb.box("lime", A + t * (u0 - 0.15) + nn * 0.1, t, -nn, u1 - u0 + 0.3, 0.16, z0 - 0.18, z0)
+        mb.box("lime", A + t * (u0 - 0.15) + nn * 0.04, t, -nn, u1 - u0 + 0.3, 0.12, z1, z1 + 0.3)
+        mb.box("lime", A + t * (u0 - 0.1) + nn * 0.07, t, -nn, u1 - u0 + 0.2, 0.14, z0 - 0.15, z0)
+
+
+def transom_fins(mb, A, t, nn, ops, f=0.3):
+    """r11: slim sunshade fin across each small window at its transom, f of the height down from the head (DD_24)."""
+    for o in ops:
+        z = o[3] - f * (o[3] - o[2])
+        mb.box("frame", A + t * (o[0] - 0.05), t, nn, o[1] - o[0] + 0.1, 0.45, z, z + 0.05)
 
 
 def build_sw_wing(mb):
@@ -849,13 +860,14 @@ def build_sw_wing(mb):
     tfins(mb, A, t, nn, ops[:1])
     fins(mb, A, t, nn, ops[1:])
     wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
-    wing_bands(mb, A, B)
+    wing_bands(mb, A, B, mids=())   # r11: no mid belt course on the NW / SW faces (DD_24, review_r09)
     # SE (courtyard) face: mostly blank brick with one row of small windows under sunshade fins (rear photos)
     A, B = W_SB, W_E
     _, t, nn, L = seg_frame(A, B)
     ops = punched(L - 4.0, [(5.6, 7.2)], pitch=3.4, pair=False, w=1.2)
     ops = [(o[0] + 2.0, o[1] + 2.0, o[2], o[3]) for o in ops]
-    fins(mb, A, t, nn, ops)
+    trim(mb, A, t, nn, ops)   # r11: sills / lintels on the courtyard return windows (review_r09 "bare punched holes")
+    fins(mb, A, t, nn, [(o[0], o[1], o[2], o[3] + 0.25) for o in ops])   # fin sits on top of the limestone head
     wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
     wing_bands(mb, A, B)
     # SW (west) face: the brick block's straight west wall from the W to the S corner (only the glass top floor above
@@ -885,15 +897,16 @@ def build_sw_wing(mb):
         tall = [o for o in sops if len(o) == 4 and o[3] - o[2] > 5]
         unit_trim(mb, A, t, nn, tall)
         tfins(mb, A, t, nn, tall)
-        fins(mb, A, t, nn, [(o[0] - s0, o[1] - s0) + o[2:] for o in small if s0 <= o[0] and o[1] <= s1])
+        sm = [(o[0] - s0, o[1] - s0) + o[2:] for o in small if s0 <= o[0] and o[1] <= s1]
+        unit_trim(mb, A, t, nn, sm)        # r11: limestone head + sill on the two small windows (DD_24)
+        transom_fins(mb, A, t, nn, sm)     # r11: fin at the transom, not above the head (DD_24)
         wall(mb, A, B, 0.0, WING_BRICK, 0.4, sops, mullions=1 if s0 <= c <= s1 else None)   # r09: 2-column entrance window
-        wing_bands(mb, A, B)
+        wing_bands(mb, A, B, mids=())
         if s0 <= c <= s1:   # side entrance on this piece; A + t * c lands on it
             A = A - t * s0
             door_leaves(mb, A, t, nn, c - 2.2, c + 2.2, 4, z1=3.2)   # two pairs of doors
             mb.box("seawolf", A + t * (c - 2.6), t, nn, 5.2, 1.8, 3.4, 3.7)                        # flat canopy
             mb.box("lime", A + t * (c - 3.4) + nn * 0.35, t, -nn, 0.8, 0.75, 0.0, WING_TOP + 0.7)   # tall limestone pier
-            mb.box("lime", A + t * (c + 2.4) + nn * 0.15, t, -nn, 0.4, 0.55, 0.0, WING_BRICK)
             for k in range(3):   # steps down to the walk, with a landing
                 mb.box("lime", A + t * (c - 4.5) + nn * (3.6 - 0.8 * k), t, -nn, 9.0, 0.8 + 0.8 * k + (1.2 if k == 2 else 0),
                        -0.1, -0.05 + 0.05 * k)   # r09: kept above -0.1 (they hung to -0.6 below grade)
@@ -905,7 +918,9 @@ def build_sw_wing(mb):
     k = (BAR_S_Y - A.y) / d.y
     B = A + d * k
     _, t, nn, L = seg_frame(A, B)
-    wall(mb, A, B, 0.0, WING_BRICK, 0.4, punched(L, [(5.2, 7.2), (9.2, 11.2)], pitch=3.2, pair=False, w=1.0))
+    ops = punched(L, [(5.2, 7.2), (9.2, 11.2)], pitch=3.2, pair=False, w=1.0)
+    trim(mb, A, t, nn, ops)   # r11: sills / lintels (review_r09)
+    wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
     wing_bands(mb, A, B)
     # r09: roof clipped to the wing outside the bar (the r8 polygon ran on under the bar and cut its L3 floor), with
     # the opening for the wing stair up to the glass top floor
@@ -1262,7 +1277,9 @@ DELETE_PREFIX = ("ARMS_East_", "ARMS_West_", "ARMS_R5_", "ARMS_R6_", "ARMS_R12_9
                  "ARMS_Gold_Lettering_Band", "ARMS_Atrium_Terrazzo_Floor", "ARMS_Moon_Plaza", "Apollo11_Bootprint",
                  "ARMS_Plaza_", "ARMS_Bike_Rack", "ARMS_LED_Bollard", "ARMS_SP_")
 STATUE = ("ARMS_Statue_",)
-STATUE_OFFSET = Vector((-75.95, -2.3, 0.0))     # in front of the entrance corner under the roof point (photos)
+# r11: 8 m further out along the NW doors bay's outward normal (-0.652, 0.758), onto the open plaza clear of the red
+# roof's shadow (review_r09 "undersized recessed statue tucked under the NW bay"; 2016_01 photo shows it out front)
+STATUE_OFFSET = Vector((-75.95 - 5.2, -2.3 + 6.1, 0.0))
 INTERIOR_OFFSET = Vector((-4.0, 18.0, 0.0))    # interior program moved inside the corrected main bar
 
 

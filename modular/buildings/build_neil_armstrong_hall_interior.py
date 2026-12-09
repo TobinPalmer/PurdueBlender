@@ -178,6 +178,8 @@ def add_materials(MM):
     _brick(nt, b, (0.85, 0.85, 0.83), (0.83, 0.83, 0.81), (0.62, 0.62, 0.62), 1.2, 0.6, 0.012)
     M["ceiling"] = m
     M["lamp"] = _mat(P + "Lamp_Panel", (0.95, 0.95, 0.92), 0.5, emit=3.0, ecol=(1.0, 0.95, 0.86))[0]
+    # r11: dimmer panels for the glass top floors (review_r09: W3 light grids glare through the ribbon glazing)
+    M["lamp_dim"] = _mat(P + "Lamp_Panel_Dim", (0.90, 0.90, 0.88), 0.5, emit=0.8, ecol=(1.0, 0.95, 0.86))[0]
     M["oak"] = _mat(P + "Oak_Door", (0.45, 0.30, 0.17), 0.5)[0]
     M["whitepanel"] = _mat(P + "White_Panel", (0.82, 0.82, 0.80), 0.4)[0]
     M["whitesteel"] = _mat(P + "White_Steel", (0.86, 0.86, 0.85), 0.35, 0.3)[0]
@@ -361,7 +363,8 @@ def slab(mb, outer, holes, ztop, top="terrazzo", th=0.3, under="plaster", edge="
     SLABS.append((O, H, ztop, th, label))
 
 
-def ceiling(mb, outer, holes, z, ax=(1.0, 0.0), pitch=(3.0, 2.4), lamps=True, mat="ceiling", label="", top=None):
+def ceiling(mb, outer, holes, z, ax=(1.0, 0.0), pitch=(3.0, 2.4), lamps=True, mat="ceiling", label="", top=None,
+            lamp="lamp"):
     """Lay-in ceiling (faces down) with 1.2 x 0.6 m emissive panels on a grid inside the outline. mat=None: lamps only
     (on a slab soffit at z). top: underside of the slab above, for bulkheads round the holes (stair openings)."""
     if not outer or len(outer) < 3:
@@ -394,7 +397,7 @@ def ceiling(mb, outer, holes, z, ax=(1.0, 0.0), pitch=(3.0, 2.4), lamps=True, ma
             corners = [c + ux * sx * 0.75 + uy * sy * 0.45 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             if all(inpoly(p, O, H) for p in corners):
                 q = [c + ux * sx * 0.6 + uy * sy * 0.3 for sx, sy in ((-1, -1), (-1, 1), (1, 1), (1, -1))]
-                mb.quad("lamp", [Vector((p.x, p.y, z - 0.012)) for p in q])
+                mb.quad(lamp, [Vector((p.x, p.y, z - 0.012)) for p in q])
 
 
 def sloped_quad(mb, mat, p0, p1, z0, z1, h):
@@ -1785,7 +1788,7 @@ def west_wing(mb):
     if G["TOP_FLOORS"]:
         o, hs = G["TOP_FLOORS"][0]
         H = [[V2(q) for q in h] for h in hs]
-        ceiling(mb, o, [], 14.55, ax=U, label="wing_W3")
+        ceiling(mb, o, [], 14.55, ax=U, label="wing_W3", lamp="lamp_dim")
         n += furnish(T, "office", o, L3, ax=U, holes=H, margin=0.8)
         h = G["WING_STAIR_HOLE"]
         hole_rails(mb, h, L3, (wpt(1.65, 30.9), wpt(3.5, 30.9)))
@@ -1944,7 +1947,7 @@ def se_wing(mb):
             ceiling(mb, tw, [], (L2 if z == L1 else L3) - TH, ax=U2, mat=None, label="tw_%d" % int(z))
     if len(G["TOP_FLOORS"]) > 1:
         o, hs = G["TOP_FLOORS"][1]
-        ceiling(mb, o, [], 14.55, ax=U2, label="se_W3")
+        ceiling(mb, o, [], 14.55, ax=U2, label="se_W3", lamp="lamp_dim")
         n += furnish(T, "office", o, L3, ax=U2, holes=[rect(sx0 - 1.2, sy0 - 1.2, sx1 + 1.2, sy1 + 1.2)], margin=0.8)
         hole_rails(mb, st, L3, (Vector((sx0, sy0 + 1.7)), Vector((sx0, sy1))))
     LOG.append("SE wing: %d furniture sets; inner triangle K1 (%.2f,%.2f) K3 (%.2f,%.2f) K2 (%.2f,%.2f)" % (

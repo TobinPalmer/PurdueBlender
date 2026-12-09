@@ -1,0 +1,429 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r11_cand.blend",
+ "asset_sha256": "3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc",
+ "engine": "CYCLES CPU",
+ "samples": 24,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -0.12000000149011612,
+ "run_complete": true,
+ "cameras": [
+  {
+   "name": "match_2016_01_NW",
+   "loc": [
+    -96,
+    43,
+    1.7
+   ],
+   "look": [
+    -70,
+    8,
+    14
+   ],
+   "lens": 24,
+   "sun": [
+    60,
+    120
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "match_2016_01_NW.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_2016_03_NWfar",
+   "loc": [
+    -152,
+    48,
+    2
+   ],
+   "look": [
+    -60,
+    10,
+    14
+   ],
+   "lens": 45,
+   "sun": [
+    60,
+    120
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "match_2016_03_NWfar.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "photo5_point_W",
+   "loc": [
+    -125,
+    5,
+    1.7
+   ],
+   "look": [
+    -75,
+    12,
+    14
+   ],
+   "lens": 35,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "photo5_point_W.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_arch_W",
+   "loc": [
+    -136,
+    8,
+    2
+   ],
+   "look": [
+    -75,
+    5,
+    12
+   ],
+   "lens": 35,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "match_arch_W.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "point_below",
+   "loc": [
+    -82,
+    2,
+    1.7
+   ],
+   "look": [
+    -64,
+    8,
+    18
+   ],
+   "lens": 24,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "point_below.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "figA_entrance",
+   "loc": [
+    -102,
+    34,
+    1.7
+   ],
+   "look": [
+    -68,
+    8,
+    13
+   ],
+   "lens": 26,
+   "sun": [
+    60,
+    120
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "figA_entrance.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "dd24_wing_side",
+   "loc": [
+    -104,
+    -24,
+    1.7
+   ],
+   "look": [
+    -74,
+    2,
+    10
+   ],
+   "lens": 26,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "dd24_wing_side.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_SW_wing_curve",
+   "loc": [
+    -105,
+    -50,
+    5
+   ],
+   "look": [
+    -68,
+    -15,
+    10
+   ],
+   "lens": 35,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_SW_wing_curve.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "drone_NW",
+   "loc": [
+    -112,
+    72,
+    46
+   ],
+   "look": [
+    -22,
+    2,
+    6
+   ],
+   "lens": 28,
+   "sun": [
+    60,
+    160
+   ],
+   "res": [
+    1200,
+    960
+   ],
+   "file": "drone_NW.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_north_windows",
+   "loc": [
+    -2,
+    34,
+    1.7
+   ],
+   "look": [
+    -8,
+    17,
+    7.5
+   ],
+   "lens": 32,
+   "sun": [
+    55,
+    160
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_north_windows.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_2016_02_courtyard",
+   "loc": [
+    -19,
+    -16,
+    1.7
+   ],
+   "look": [
+    -45,
+    -6,
+    9
+   ],
+   "lens": 20,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "match_2016_02_courtyard.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_rear_doors",
+   "loc": [
+    -36,
+    -34,
+    1.7
+   ],
+   "look": [
+    -34,
+    -12,
+    6
+   ],
+   "lens": 28,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_rear_doors.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_dock",
+   "loc": [
+    14,
+    -30,
+    1.7
+   ],
+   "look": [
+    18.5,
+    -12.25,
+    3.5
+   ],
+   "lens": 30,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_dock.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_user_rear_mid",
+   "loc": [
+    2,
+    -45,
+    2
+   ],
+   "look": [
+    9,
+    -13,
+    9
+   ],
+   "lens": 28,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "match_user_rear_mid.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_SE_wing",
+   "loc": [
+    75,
+    -60,
+    6
+   ],
+   "look": [
+    50,
+    -22,
+    10
+   ],
+   "lens": 35,
+   "sun": [
+    45,
+    45
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_SE_wing.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "ecn_east_SE",
+   "loc": [
+    118,
+    -84,
+    20
+   ],
+   "look": [
+    66,
+    -18,
+    8
+   ],
+   "lens": 30,
+   "sun": [
+    45,
+    200
+   ],
+   "sun_energy": 1.2,
+   "sky": 0.8,
+   "res": [
+    1200,
+    900
+   ],
+   "file": "ecn_east_SE.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_east_entrance",
+   "loc": [
+    105,
+    -2,
+    4
+   ],
+   "look": [
+    55,
+    2,
+    9
+   ],
+   "lens": 30,
+   "sun": [
+    45,
+    90
+   ],
+   "res": [
+    1200,
+    750
+   ],
+   "file": "close_east_entrance.png",
+   "hidden_objects": 0
+  }
+ ]
+}

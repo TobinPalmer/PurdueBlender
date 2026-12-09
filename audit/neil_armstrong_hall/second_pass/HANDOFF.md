@@ -198,3 +198,31 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 ## Placement audit finding (coordinator, 2026-12-08) - fix in the next revision
 Read-only placement audit (cache\_placement_audit\report.md, overlay cache\_placement_audit\overlays\r018_neil_armstrong_hall.jpg) rated this asset **misplaced** (centroid 8.86 m, rot 1.57 deg, IoU 0.722 vs Purdue GIS FID 399 ARMS). The marker is correct: do NOT move it (placement is Tobin-only anyway).
 The problem is asset geometry in build_neil_armstrong_hall_second_pass.py: the curved SW wing and NW red roof point overshoot ~12.8 m west (X_min -202.81 m vs GIS -189.97 m) across the Stadium Mall promenade (check W_W = W_W0 - U_DIAG * 10.9 and SW_SAG = 4.0). Also below-grade geometry reaches z_min -1.40 m; raise it. Verify the footprint against the GIS polygon after fixing.
+
+
+## State 2026-12-09 (supersedes all sections above; second-pass builder turn 1)
+
+- **r11 is built, fully rendered and committed** as `modular/buildings/neil_armstrong_hall.blend`, SHA-256
+  `3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc` (1,410,093 bytes, Blender 5.2.3 LTS).
+  The previous asset (r09) was also saved by 5.2.3, so no 5.3 asset was overwritten. Cache copy:
+  `cache/neil_armstrong_hall/assets/r11_3a6e87d65e17.blend`.
+- Release "r11 b": `build_neil_armstrong_hall_second_pass_r11.py` + `build_neil_armstrong_hall_interior_r11.py`.
+  The working builders (no suffix) match it except for the release tag.
+- Renders: `r11/` (interior 16, plans 4, matched 17, views 13, comparisons 39, `render_meta.json`,
+  `fresh_open_r11.json`). `r11/wip/check` is WIP and is not committed.
+- r10 is closed (built in the cache, never fully rendered or reviewed). Its partial interior PNGs were moved to
+  `cache/neil_armstrong_hall/r10_partial_interior/`.
+- Next review folder: **review_r11**. The 3-review cap applies: review_r09 (Tobin's independent review) was the first
+  review of this run, so review_r11 is the second.
+- **USER-CONFIRMED FACT (2026-12-09):** the red sloped band surfaces are flat and smooth, with no ridges, seams or
+  tile/brick courses. Evidence: the Esri World Imagery aerial plus the user's confirmation. r11 removed the brick-joint
+  texture. Never add panel seams back.
+- **Footprint (TODO_handoff, human-review item):** the main asset keeps the user's r3-r8 west wing (45-degree west
+  wall, curved top floor with a 4 m bow), as agreed with the coordinator. The placement audit gap against GIS FID 399
+  (IoU about 0.72, centroid offset about 8.9 m) is therefore a known, deliberate deviation for the user to decide on.
+- **GIS variant (comparison only, not reviewed):** `variants/r11_gis_west_wall/`. It has the variant blend, the
+  generated builder and patch, a fresh-open check, matched renders, footprint metrics and an overlay against
+  GIS/ortho, side-by-side sheets, and a README with promotion steps. It was committed separately. Do not promote it
+  without a coordinator or user decision.
+- Open items for r12: the rear entrance's angled vestibule (review_r09); a possible stray thin white post beside the
+  SW entrance pier (`r11/matched/close_SW_wing_curve.png`); anything review_r11 finds.

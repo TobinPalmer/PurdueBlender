@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\neil_armstrong_hall\\assets\\r11_cand.blend",
+ "asset_sha256": "3a6e87d65e17930275d440a61fa9d1482efd01fd4bb5ddb350dfb8717f9033fc",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1804,
+ "mesh_count": 1768,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -93.808,
+   89.695
+  ],
+  [
+   -42.32,
+   21.632
+  ],
+  [
+   -0.1,
+   22.911
+  ]
+ ],
+ "evidence_tag_counts": {}
+}
