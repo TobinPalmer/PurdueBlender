@@ -1,0 +1,165 @@
+{
+  "building_id": "massing_house_1089876362_14ecd2c",
+  "building_name": "Kappa Delta Rho Fraternity — Theta Chapter (1134 Northwestern Ave., SOKDR, FID 801, R187)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_house_1089876362_14ecd2c.blend",
+  "asset_sha256": "172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T16:28:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Super faithful Tudor Revival window & opening rhythm verified across ext_01..11 against gsv_01..10: twin octagonal limestone turrets w/ paired dark-bronze casements & angled lancets cleanly revealing the Middlebury Blue billiard table w/ spherical balls & cues inside NW turret; broad 3-part Great Room picture window flanked by twin lancets showing the glowing fireplace, spark screen & KDR crest; 3 West hipped dormers & 3 East shed-hipped dormers; North Wing 4-pane ribbon window revealing the clean Exec Office crest/art & emerald bankers lamp + clear F1 kitchen windows; SW carved limestone entry portal w/ oak door & brass kickplate; frosted 2F bathroom glazing; 0/154 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-2 fully resolved: Princeton Orange K-P-Delta letters on NW turret are now cleanly alpha-mapped directly onto the coursed Indiana limestone ashlar casting crisp real shadows with zero sticker backing (ext_01..05); lush dense 84-frond evergreen foundation shrubs w/ mulch collars wrap West, South, North & East facades; twin flat-parapet octagonal turrets, cantilevered 2F cream stucco w/ espresso Tudor half-timbering, double-gable North elevation, carved circular KDR Coat-of-Arms medallion over entry, raised limestone terrace w/ carved K-Delta-P center plinth & twin Middlebury Blue porch benches, corbeled limestone chimney, and brushed-silver flagpole flying wavy 3D US & KDR flags."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-1 fully resolved across ext_01..11: zero bookcase poke through the North Wing East slate slope (ext_09), zero pale attic corners poking through the main slate roof slopes (ext_01..03, ext_08..10), zero pale diagonal dormer cutout seam lines, and zero brown floor sliver at the SW turret base (ext_04). Exact 20-vertex Purdue GIS FID 801 footprint (max_err = 0.05893 m) and 2018 3DEP LiDAR-verified truncated-ridge slate roof + flat EPDM crown deck (9.85 m) & chimney (11.52 m)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Authentic random-coursed buff Indiana limestone ashlar, warm-cream Tudor stucco, deep espresso-charcoal half-timbering & window mullions, textured charcoal slate shingles, and Middlebury Blue & Princeton Orange KDR Theta Chapter accents."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "EXT-R1-3 fully resolved: ext_11_top_plan_aerial.png and ext_08_east_rear_elev.png are cleanly pulled back with generous uncropped green-turf margins on all sides. 26/26 post-save PNGs (+149.8s..+1926.5s, 0 stale), exact SHA-256 match, and 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1 & INT-R1-3 fully resolved: convex turret floor/ceiling slabs and floor-to-ceiling plaster inner miter corner pilasters completely seal all 5 NW turret facets on both F1 (int_07) and F2 (int_11) with zero floor slits, zero dark ceiling gaps, and zero raw exterior limestone indoors; Exec Office (int_09) is cleanly cleared of protruding exterior half-timbers and roof-buried bookcase; Grand Foyer L-shaped oak staircase (int_01, int_04) features continuous sloped walnut handrails on lower left, lower right, and upper flights joining cleanly into the 2F balustrade + brass-finial newels + enclosed mid-landing soffit; Library bookcase cleanly shifted clear of doorway."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-2 & INT-R1-4 fully resolved: F2 Communal Bathroom (int_10) relocates towel dispenser & waste bin onto solid tiled wall well clear of doorway, adds framed ajar oak privacy door w/ brass lever, sculpted elongated oval porcelain toilet w/ Sloan flushometer & rear/side chrome ADA grab bars, and 3-sink granite vanity w/ true 3D cutout hollow undermount porcelain basins, gooseneck faucets & soap pumps; Great Room upright mahogany piano faces cleanly forward w/ ivory & black keys + sheet music (int_02, int_03); Commercial Kitchen 6-burner range & exhaust hood shifted South clear of North windows (int_06)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-4 & INT-R1-5 fully resolved: Chesterfield sofas upgraded w/ cylindrical rolled armrests & contrasting KDR throw pillows; Great Room fireplace upgraded w/ wrought-iron 3-panel spark screen, stacked oak logs & glowing deep-amber coal embers (int_02); Library & Exec Office sculpted emerald-glass bankers lamps (int_04, int_09); wide wrap-around curved ergonomic chairs across Library, Dining, Bedrooms & Office; NW Billiards upgraded to smooth 16-seg 3D spherical balls, 2 cue sticks on felt & flared-chrome-base footrest-ring barstools (int_07); Commercial Kitchen upgraded w/ terracotta quarry tile grid, burner knobs, tempered oven doors, overhead pot rack w/ hanging pans, mixing bowl, knife & walnut doorway casing (int_05, int_06); F3 Attic Cold Dorm collar beams cleanly spaced between bunk bays clear of posts + detailed beveled/clasped aisle footlockers (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-5 fully resolved: Foyer 6-arm brass chandelier (int_01), Library brass pendant (int_04), twin 4-lamp Dining chandeliers (int_05), Kitchen flush LED troffers (int_06), circular brass F2 ceiling drum lights (visible through ext_04/ext_05 glazing), beveled bed pillows, continuous dark-oak baseboards across all rooms, mosaic bathroom tile, terracotta quarry kitchen tile, and zero raw exterior materials peeking inside."
+      }
+    }
+  },
+  "accepted": true,
+  "overall_accepted": true,
+  "findings": [],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_house_1089876362_14ecd2c.blend = 172bc7431fbd6016a8682f9e26d7ca9df5bd390a0f80a620f858892b9c601fb7 (1,415,191 bytes), exact match to r02/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 26/26 PNG renders (ext_01..11, int_01..12, plan_01..03) strictly post-date saved .blend mtime (min_dt = +149.85s, max_dt = +1926.48s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_house_1089876362_14ecd2c, collection Asset_massing_house_1089876362_14ecd2c, root AssetRoot_massing_house_1089876362_14ecd2c, kind=massing world coords locked to 20-vertex GIS FID 801 (max_err=0.05893 m) & 2018 3DEP LiDAR roof heights."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "30 objects (8 meshes: 92,380 verts / 21,514 faces; 21/21 invisible native Cycles AREA lights, 0 bad), 17/17 packed RGBA images (0 unpacked, 0 external_libs), 0 leaked cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 SAT overlaps (diff/same); 0/154 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": true,
+      "details": "Exterior 10.0/10.0 and Interior 10.0/10.0 across all 26 reviewed views; all 8 r01 findings (EXT-R1-1..3, INT-R1-1..5) verified resolved with zero remaining discrepancies."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_01_west_front_hero.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_02_sw_oblique_photo.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_03_nw_oblique_gable.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_04_west_terrace_entry.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_05_nw_turret_kdr_close.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_06_south_wing_elev.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_07_north_double_gable.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_08_east_rear_elev.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_09_ne_aerial_iso.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_10_sw_aerial_roof.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/ext_11_top_plan_aerial.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_01_f1_grand_foyer.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_02_f1_great_room_fire.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_03_f1_great_room_piano.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_04_f1_south_library.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_05_f1_dining_hall.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_06_f1_commercial_kitchen.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_07_f1_nw_billiards.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_08_f2_bedroom_suite_wc.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_09_f2_exec_office.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_10_f2_communal_bath.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_11_f2_nw_turret_suite.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/int_12_f3_attic_cold_dorm.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/plan_01_f1_cutaway_iso.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/plan_02_f2_cutaway_iso.png",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/renders/plan_03_f3_cutaway_iso.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_house_1089876362_14ecd2c/README.md",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/r02/fresh_open_check.json",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_01_west_front_full_2023-07.jpg",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_03_sw_oblique_full_2023-07.jpg",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/sources/gsv_08_nw_gable_turret_2023-07.jpg",
+    "audit/massing_house_1089876362_14ecd2c/second_pass/sources/indiana_2023_orthophoto_kdr_crop.png"
+  ],
+  "recommended_gallery_renders": [
+    "finished_buildings/massing_house_1089876362_14ecd2c/01_ext_west_front_hero.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/02_ext_sw_oblique_photo.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/03_ext_nw_oblique_gable.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/04_ext_nw_turret_kdr_close.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/05_ext_north_double_gable.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/06_ext_sw_aerial_roof.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/07_int_f1_grand_foyer.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/08_int_f1_great_room_fire.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/09_int_f1_dining_hall.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/10_int_f1_nw_billiards.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/11_int_f3_attic_cold_dorm.png",
+    "finished_buildings/massing_house_1089876362_14ecd2c/12_plan_f1_cutaway_iso.png"
+  ]
+}
