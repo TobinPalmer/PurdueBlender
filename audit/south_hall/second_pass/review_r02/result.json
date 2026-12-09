@@ -1,0 +1,295 @@
+{
+  "building_id": "south_hall",
+  "revision": "r02",
+  "asset_path": "modular/buildings/south_hall.blend",
+  "asset_sha256": "a2edd0dfa94df19eb69feef09414f07e4d51d8f425061a67f5d982fba01e1ce1",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T16:23:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 9.0,
+  "exterior_score": 9.0,
+  "interior_score": 9.1,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.6,
+      "deductions": [
+        {
+          "id": "EXT-R2-1",
+          "points": -0.4,
+          "reason": "Independent Blender 5.3 bi-directional raycast across all 773 exterior glazing quads detected 9 upper-floor windows blocked internally by SH_Int_Upper_Architecture partition walls (X=-34.94, Y=-18.27 on L2/L5 and X=-7.43, Y=-0.15 on L2..L8), and green outdoor grass is still faintly visible straight through L3-L7 left-wing windows in ext_07 and far-right bays in ext_11."
+        }
+      ],
+      "notes": "Huge r02 upgrade: crisp 1.54:1 portrait residential windows, clean perimeter-framed curtain-wall corner lounges with slim dark mullions, and unmistakable recessed commercial double glass entry doors under both canopies and the North Link."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "All EXT-R1-2 architectural findings resolved: 45-degree diagonal canopy tension rods bolted into facade brackets (ext_02, ext_05, ext_12), perimeter-framed SW and North glazed lounge curtain walls matching purdue_southhall_exterior_construction_2026.jpg, crisp alpha-mapped SOUTH HALL and THE DATA MINE signage, and recessed double entry vestibules."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 528 local footprint (bldg-only X=[-73.546, 51.325], Y=[-53.997, 23.630], Z=[-0.06, 27.723]), upgraded louvered rooftop mechanical screens with fans/exhaust curbs/roof hatch, and uncropped ext_09/ext_10 aerials."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich deepened russet-brown variegated Purdue brick matching real 2026 construction photography, crisp Indiana limestone trim, and 260-tuft organic multi-hue deciduous trees grounded in limestone-curbed mulch planters with dense multi-frond shrubs (EXT-R1-1 fully resolved)."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.4,
+      "deductions": [
+        {
+          "id": "EXT-R2-1",
+          "points": -0.6,
+          "reason": "Interior dorm desks, dressers, and glowing table lamps protrude straight out through the exterior brick corner wall into open air on Floor 2 and Floor 5 at the NE courtyard return (clearly visible dead-center in ext_07_ne_courtyard_hero.png and on Floor 5 in ext_08_north_elev.png)."
+        }
+      ],
+      "notes": "Eliminating the L2/L5 NE-corner exterior furniture pokes and aligning the 9 partition-blocked upper windows will lock the entire exterior at 10.0/10.0."
+    }
+  },
+  "interior": {
+    "score": 9.1,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.8,
+        "deductions": [
+          {
+            "id": "INT-R2-3",
+            "points": -0.2,
+            "reason": "cut_02_l2_residential_plan.png slightly crops the very top tip of the North Dining Link roof edge, and int_11 shows a thin daylight wedge at the upper right ceiling/wall seam; also 9 upper partition walls terminate behind exterior windows (EXT-R2-1)."
+          }
+        ],
+        "notes": "Massive r02 leap: all L2 wings and L3-L8 perimeter corridors are partitioned, East Wing bedroom walls align cleanly with brick piers (zero sliced window in int_11), cut_01 is fully uncropped, and cut_03 is a razor-clean vertical section with zero slab overhang artifacts."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.9,
+        "deductions": [
+          {
+            "id": "INT-R2-3",
+            "points": -0.1,
+            "reason": "Music practice room (int_13) lost its right-wall acoustic wood slats from r01 and the music stand sits empty facing away; L2 Central Spine North half still has two bare open white floor bays flanking the North leg corridor in cut_02."
+          }
+        ],
+        "notes": "Smart Parcel Lockers cleanly relocated to the solid West wall (int_02), Lab 104 door cleanly clear of JupyterLab displays (int_04), washers moved off windows behind quartz bulkhead (int_08), piano moved solidly onto West wall (int_13), and connecting North glass doors added (int_09)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "id": "INT-R2-1",
+            "points": -0.15,
+            "reason": "Sushi Boss angled POS terminal screen in int_03_l1_sushi_boss.png mistakenly reuses the 'PURDUE SMART LOCKERS' kiosk texture instead of a Sushi Boss POS checkout display."
+          },
+          {
+            "id": "INT-R2-2",
+            "points": -0.15,
+            "reason": "L1 ADA Restroom vanity cutouts in int_10_l1_ada_restroom.png expose tan oak wood at the bottom of the 3 sink basins instead of hollow white porcelain undermount bowls with chrome drains, and soap pumps/towel dispenser/waste bin are not visible in frame."
+          }
+        ],
+        "notes": "Transformed signature spaces: full-wall glossy forest-green subway tile & linear-LED fascia in Sushi Boss (int_03), watertight subway-tiled ADA Restroom with floor-pilastered wide-open stall & sculpted toilet/grab bars (int_10), open mesh ping-pong net & RGB esports towers (int_06), globe-pendant kitchen w/ backsplash & footrest stools (int_07), crisp graphical arrow in Dining Link (int_09), and unique Floor 2 Social Lounge Smart TV (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "id": "INT-R2-1",
+            "points": -0.15,
+            "reason": "Front desk waterfall counter and column plinths in int_01 (and visible in ext_12) still use a high-contrast white/black cow-spot camo blotch pattern rather than sleek dark charcoal stone plinths and deep obsidian white-veined marble matching purdue_southhall_mainfloor_2026.jpg."
+          },
+          {
+            "id": "INT-R2-2",
+            "points": -0.15,
+            "reason": "Sofa throw pillows in int_06 and int_12 stand upright on end like smooth white/beige eggs rather than natural tilted square cushions, and the int_12 coffee table is bare."
+          }
+        ],
+        "notes": "Physical LED troffers, pendants, flush bedroom lights, and 2x2 ACT ceiling coffers added across all spaces; 81/81 invisible native Cycles lights (0 bad), 19/19 packed images."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R2-1",
+        "severity": "moderate",
+        "views": ["int_01_l1_lobby_front_desk.png", "int_03_l1_sushi_boss.png", "ext_12_detail_canopy_brick.png"],
+        "summary": "Sushi Boss POS screen displays 'PURDUE SMART LOCKERS' texture (int_03), and Lobby column plinths & waterfall marble still show high-contrast white/black cow-spot camo blotches (int_01).",
+        "required_fix": "Create/assign a dedicated Sushi Boss POS checkout screen texture to the angled register in int_03 (replacing the Smart Lockers image); darken the lobby waterfall marble shader to deep charcoal/obsidian with fine delicate white veins and switch column plinths to clean uniform dark charcoal stone matching purdue_southhall_mainfloor_2026.jpg."
+      },
+      {
+        "id": "INT-R2-2",
+        "severity": "moderate",
+        "views": ["int_06_l1_game_esports_lounge.png", "int_10_l1_ada_restroom.png", "int_12_l2_corner_social_lounge.png"],
+        "summary": "ADA Restroom sink cutouts show tan wood bottoms instead of white porcelain bowls + missing visible soap/towel/waste accessories (int_10); upright egg-shaped throw pillows on sofas (int_06, int_12) and bare coffee table (int_12).",
+        "required_fix": "Line all 3 recessed vanity cutouts in int_10 with crisp white hollow porcelain undermount basins + chrome drains, add soap pumps beside faucets and place the brushed-stainless towel dispenser & waste bin visibly on the tiled right wall; flatten/tilt sofa throw pillows into natural leaning square cushions in int_06/int_12 and add small tabletop props (book/laptop/mug) on the int_12 coffee table."
+      },
+      {
+        "id": "INT-R2-3",
+        "severity": "minor",
+        "views": ["cut_02_l2_residential_plan.png", "int_11_l2_double_room.png", "int_13_l2_music_practice.png"],
+        "summary": "cut_02 slightly clips the North Dining Link roof tip, int_11 has a thin upper-right ceiling light sliver, and int_13 lost its acoustic oak wall slats & faces an empty music stand away.",
+        "required_fix": "Increase cut_02 ortho scale ~8% so 100% of the footprint has green margin on all sides (and furnish/partition the two bare L2 North-corridor bays if visible); close the tiny upper-right wall/ceiling daylight wedge in int_11; restore vertical acoustic oak wall slats and add printed sheet music on the angled tripod stand in int_13 (also verify a visible recessed stainless sink/faucet in int_07 Kitchen)."
+      }
+    ],
+    "evidence": [
+      "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_single.png",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_double.png",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_triple.png",
+      "research/second_pass/buildings/south_hall/README.md",
+      "audit/south_hall/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/south_hall/second_pass/r02/cut_01_l1_podium_plan.png",
+      "audit/south_hall/second_pass/r02/cut_02_l2_residential_plan.png",
+      "audit/south_hall/second_pass/r02/cut_03_section_cutaway.png",
+      "audit/south_hall/second_pass/r02/int_01_l1_lobby_front_desk.png",
+      "audit/south_hall/second_pass/r02/int_02_l1_lobby_lounge_parcels.png",
+      "audit/south_hall/second_pass/r02/int_03_l1_sushi_boss.png",
+      "audit/south_hall/second_pass/r02/int_04_l1_datamine_lab104.png",
+      "audit/south_hall/second_pass/r02/int_05_l1_datamine_corridor.png",
+      "audit/south_hall/second_pass/r02/int_06_l1_game_esports_lounge.png",
+      "audit/south_hall/second_pass/r02/int_07_l1_community_kitchen.png",
+      "audit/south_hall/second_pass/r02/int_08_l1_laundry_room.png",
+      "audit/south_hall/second_pass/r02/int_09_l1_north_dining_link.png",
+      "audit/south_hall/second_pass/r02/int_10_l1_ada_restroom.png",
+      "audit/south_hall/second_pass/r02/int_11_l2_double_room.png",
+      "audit/south_hall/second_pass/r02/int_12_l2_corner_social_lounge.png",
+      "audit/south_hall/second_pass/r02/int_13_l2_music_practice.png",
+      "audit/south_hall/second_pass/r02/int_14_l2_triple_room.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/south_hall/second_pass/sources/purdue_southhall_exterior_construction_2026.jpg",
+    "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg",
+    "audit/south_hall/second_pass/sources/esri_aerial_gis_fid528_overlay.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_single.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_double.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_triple.png",
+    "audit/south_hall/second_pass/sources/baseline_footprint_local_xy.json",
+    "audit/south_hall/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/south_hall/README.md"
+  ],
+  "reviewed_views": [
+    "audit/south_hall/second_pass/r02/ext_01_se_hero_macarthur.png",
+    "audit/south_hall/second_pass/r02/ext_02_east_macarthur_entry.png",
+    "audit/south_hall/second_pass/r02/ext_03_south_harrison_elev.png",
+    "audit/south_hall/second_pass/r02/ext_04_sw_diagonal_hero.png",
+    "audit/south_hall/second_pass/r02/ext_05_west_datamine_entry.png",
+    "audit/south_hall/second_pass/r02/ext_06_nw_north_link_hero.png",
+    "audit/south_hall/second_pass/r02/ext_07_ne_courtyard_hero.png",
+    "audit/south_hall/second_pass/r02/ext_08_north_elev.png",
+    "audit/south_hall/second_pass/r02/ext_09_aerial_se_iso.png",
+    "audit/south_hall/second_pass/r02/ext_10_aerial_nw_iso.png",
+    "audit/south_hall/second_pass/r02/ext_11_detail_corner_lounge.png",
+    "audit/south_hall/second_pass/r02/ext_12_detail_canopy_brick.png",
+    "audit/south_hall/second_pass/r02/cut_01_l1_podium_plan.png",
+    "audit/south_hall/second_pass/r02/cut_02_l2_residential_plan.png",
+    "audit/south_hall/second_pass/r02/cut_03_section_cutaway.png",
+    "audit/south_hall/second_pass/r02/int_01_l1_lobby_front_desk.png",
+    "audit/south_hall/second_pass/r02/int_02_l1_lobby_lounge_parcels.png",
+    "audit/south_hall/second_pass/r02/int_03_l1_sushi_boss.png",
+    "audit/south_hall/second_pass/r02/int_04_l1_datamine_lab104.png",
+    "audit/south_hall/second_pass/r02/int_05_l1_datamine_corridor.png",
+    "audit/south_hall/second_pass/r02/int_06_l1_game_esports_lounge.png",
+    "audit/south_hall/second_pass/r02/int_07_l1_community_kitchen.png",
+    "audit/south_hall/second_pass/r02/int_08_l1_laundry_room.png",
+    "audit/south_hall/second_pass/r02/int_09_l1_north_dining_link.png",
+    "audit/south_hall/second_pass/r02/int_10_l1_ada_restroom.png",
+    "audit/south_hall/second_pass/r02/int_11_l2_double_room.png",
+    "audit/south_hall/second_pass/r02/int_12_l2_corner_social_lounge.png",
+    "audit/south_hall/second_pass/r02/int_13_l2_music_practice.png",
+    "audit/south_hall/second_pass/r02/int_14_l2_triple_room.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "critical",
+      "views": ["ext_07_ne_courtyard_hero.png", "ext_08_north_elev.png", "ext_11_detail_corner_lounge.png"],
+      "summary": "Interior L2 & L5 dorm furniture pokes straight out of the exterior NE courtyard brick wall into open air (ext_07, ext_08); 9 upper-floor exterior windows are blocked internally by SH_Int_Upper_Architecture partition walls; L3-L7 East-wing windows still show faint outdoor grass through hollow bays.",
+      "required_fix": "Pull all NE-corner L2 and L5 room furniture strictly inside the exterior brick wall (zero pokes in ext_07/ext_08); shift the two offending upper partition walls (X=-34.94, Y=-18.27 on L2/L5 and X=-7.43, Y=-0.15 on L2..L8) onto masonry piers so independent bi-directional glazing audit reports 0/773 blocked by SH_Int_Upper_Architecture; ensure full-length opaque corridor/room backing across East Wing L3-L8 so zero green grass is seen through windows in ext_07 and ext_11."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "moderate",
+      "views": ["int_01_l1_lobby_front_desk.png", "int_03_l1_sushi_boss.png", "ext_12_detail_canopy_brick.png"],
+      "summary": "Sushi Boss POS screen reuses 'PURDUE SMART LOCKERS' texture (int_03); Lobby column plinths & waterfall marble still show high-contrast white/black cow-spot camo blotches (int_01).",
+      "required_fix": "Assign a dedicated Sushi Boss POS checkout texture to the angled register in int_03; refine lobby front desk waterfall marble to deep obsidian/charcoal with delicate thin white veins and switch column plinths to clean uniform dark charcoal stone matching purdue_southhall_mainfloor_2026.jpg."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "moderate",
+      "views": ["int_06_l1_game_esports_lounge.png", "int_10_l1_ada_restroom.png", "int_12_l2_corner_social_lounge.png"],
+      "summary": "Restroom vanity sink cutouts expose tan oak wood instead of white porcelain basins + dispensers/bin not visible (int_10); upright egg-shaped throw pillows (int_06, int_12) & bare coffee table (int_12).",
+      "required_fix": "Line all 3 recessed vanity basins in int_10 with white porcelain bowls + chrome drains, add soap pumps beside faucets and place towel dispenser & waste bin visibly on the tiled right wall; reshape upright egg pillows into natural leaning square sofa cushions in int_06/int_12 and add small props on the int_12 coffee table."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "minor",
+      "views": ["cut_02_l2_residential_plan.png", "int_11_l2_double_room.png", "int_13_l2_music_practice.png"],
+      "summary": "cut_02 slightly clips North Link top tip, int_11 has a thin upper-right ceiling light sliver, and int_13 lost its right-wall acoustic oak slats & has an empty music stand facing away.",
+      "required_fix": "Zoom cut_02 out ~8% for full uncropped margin on all 4 sides, seal the tiny upper-right ceiling/wall daylight wedge in int_11, and restore vertical acoustic oak wall slats + printed sheet music on the angled music stand in int_13 (also verify visible recessed sink/faucet in int_07)."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/south_hall.blend verified independently as a2edd0dfa94df19eb69feef09414f07e4d51d8f425061a67f5d982fba01e1ce1 (6,333,563 bytes), exact match to r02/fresh_open_check.json and board #247."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 11 primary sources verified in audit/south_hall/second_pass/sources/ including purdue_southhall_exterior_construction_2026.jpg, purdue_southhall_mainfloor_2026.jpg, esri_aerial_gis_fid528_overlay.png, Purdue GIS FID 528, USGS 3DEP, and official Single/Double/Triple room layouts."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "4 focused remaining findings identified in r02: EXT-R2-1 (L2/L5 NE-corner furniture poking through exterior brick wall in ext_07/ext_08 + 9 upper partition-blocked windows + faint L3-L7 see-through grass) and INT-R2-1..3 (Sushi Boss POS Smart Lockers texture, cow-spot lobby marble plinths, tan wood inside restroom sink cutouts, egg pillows, cut_02 slight top crop, int_13 slats)."
+    },
+    "reopen": {
+      "result": "fail",
+      "evidence": "29/29 PNG renders strictly post-date saved .blend (+125.1s..+1125.0s, 0 stale) and asset_sha256 matches disk, HOWEVER independent Blender 5.3 bi-directional raycast detected 9 upper-floor exterior glazing quads blocked internally by SH_Int_Upper_Architecture partition walls (X=-34.94, Y=-18.27 on L2/L5; X=-7.43, Y=-0.15 on L2..L8) — builder's inward check only tested furnishings and missed SH_Int_Upper_Architecture."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_south_hall, Collection Asset_south_hall, AssetRoot_south_hall at (0,0,0), 12 meshes (315,216 verts / 254,049 faces, 0 NaNs), 81/81 invisible native Cycles AREA lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 19/19 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Building-only local bounds X=[-73.546, 51.325], Y=[-53.997, 23.630], Z=[-0.06, 27.723] align exactly with modular/manifest.json and Purdue GIS FID 528 local footprint (overall bounds X=[-73.546, 54.311], Y=[-58.537, 23.630] include perimeter plaza/planters)."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy",
+    "reopen"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
