@@ -33,48 +33,31 @@ def save_2x(img: Image.Image, name: str):
     print(f"  TEX {name}: {out.size}")
 
 
-def draw_3w_logo_on(dr: ImageDraw.ImageDraw, x0, y0, scale=1.0, dark_3=False):
-    """Draw the signature architectural '3rd & West' emblem matching dpd_drone_02_0038.jpg."""
-    s = scale
-    # Stylized geometric yellow block '3' on left
-    bx0, by0 = x0, y0
-    bw, bh = int(210 * s), int(250 * s)
-    # Outer yellow rectangle block w/ cutout notch forming bold '3'
-    dr.rectangle((bx0, by0, bx0 + bw, by0 + bh), fill=GOLD)
-    cut_col = CHARCOAL if dark_3 else (64, 48, 44, 255)
-    # Left cutouts forming stylized '3' silhouette
-    dr.rectangle((bx0 + int(34 * s), by0 + int(36 * s), bx0 + int(152 * s), by0 + int(104 * s)), fill=cut_col)
-    dr.rectangle((bx0 + int(34 * s), by0 + int(146 * s), bx0 + int(152 * s), by0 + int(214 * s)), fill=cut_col)
-    dr.rectangle((bx0, by0 + int(68 * s), bx0 + int(105 * s), by0 + int(104 * s)), fill=cut_col)
-    dr.rectangle((bx0, by0 + int(146 * s), bx0 + int(105 * s), by0 + int(182 * s)), fill=cut_col)
-    # Inner white '3' highlight contour
-    dr.text((bx0 + int(18 * s), by0 - int(18 * s)), "3", font=fnt(FONT_BOLD, int(235 * s)), fill=GOLD)
-    # 'rd &' top right, 'West' bottom right
-    dr.text((bx0 + int(224 * s), by0 + int(10 * s)), "rd", font=fnt(FONT_BOLD, int(118 * s)), fill=WHITE)
-    dr.text((bx0 + int(368 * s), by0 + int(24 * s)), "&", font=fnt(FONT_BOLD, int(102 * s)), fill=GOLD)
-    dr.text((bx0 + int(222 * s), by0 + int(130 * s)), "West", font=fnt(FONT_BOLD, int(124 * s)), fill=WHITE)
+def _draw_open_gold_3(dr: ImageDraw.ImageDraw, bx0: int, by0: int, w: int, h: int):
+    """Draw bold OPEN stylized geometric Purdue-gold numeral '3' (matching dpd_drone_02_0038 & dpd_int_lobby1)."""
+    bar_h = int(h * 0.185)
+    spine_w = int(w * 0.24)
+    # Clean open '3': top bar, right spine, indented center bar, bottom bar (NO closed left vertical bar!)
+    # Subtle rounded architectural chamfer on right corners
+    dr.rectangle((bx0 + int(w * 0.04), by0, bx0 + w, by0 + bar_h), fill=GOLD)
+    dr.rectangle((bx0 + int(w * 0.24), by0 + int(h * 0.405), bx0 + w, by0 + int(h * 0.405) + bar_h), fill=GOLD)
+    dr.rectangle((bx0 + int(w * 0.04), by0 + h - bar_h, bx0 + w, by0 + h), fill=GOLD)
+    dr.rectangle((bx0 + w - spine_w, by0, bx0 + w, by0 + h), fill=GOLD)
+    # Subtle architectural inner bevel notch on top-left & bottom-left tips so '3' reads crisply at any distance
+    dr.rectangle((bx0 + int(w * 0.04), by0, bx0 + int(w * 0.16), by0 + int(bar_h * 1.28)), fill=GOLD)
+    dr.rectangle((bx0 + int(w * 0.04), by0 + h - int(bar_h * 1.28), bx0 + int(w * 0.16), by0 + h), fill=GOLD)
 
 
 def gen_ext_logo():
     # Transparent-alpha exterior logo mounted directly on V3 Norman brick!
     im = Image.new("RGBA", (1280, 640), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    # Draw crisp opaque stylized '3' (gold block with transparent cutouts)
-    bx0, by0 = 120, 120
-    # Top bar, middle bar, bottom bar, right spine of stylized architectural '3'
-    dr.rectangle((bx0, by0, bx0 + 300, by0 + 70), fill=GOLD)
-    dr.rectangle((bx0 + 85, by0 + 165, bx0 + 300, by0 + 235), fill=GOLD)
-    dr.rectangle((bx0, by0 + 330, bx0 + 300, by0 + 400), fill=GOLD)
-    dr.rectangle((bx0 + 215, by0, bx0 + 300, by0 + 400), fill=GOLD)
-    # Subtle gold framing bracket on left of '3'
-    dr.rectangle((bx0, by0, bx0 + 48, by0 + 400), fill=GOLD)
-    dr.ellipse((bx0 + 125, by0 + 150, bx0 + 225, by0 + 250), fill=(0, 0, 0, 0))
-    dr.rectangle((bx0 + 48, by0 + 70, bx0 + 215, by0 + 165), fill=(0, 0, 0, 0))
-    dr.rectangle((bx0 + 48, by0 + 235, bx0 + 215, by0 + 330), fill=(0, 0, 0, 0))
+    bx0, by0 = 110, 115
+    _draw_open_gold_3(dr, bx0, by0, 290, 410)
     # Crisp white 'rd', gold '&', crisp white 'West'
-    dr.text((bx0 + 324, by0 + 8), "rd", font=fnt(FONT_BOLD, 195), fill=WHITE)
-    dr.text((bx0 + 570, by0 + 30), "&", font=fnt(FONT_BOLD, 168), fill=GOLD)
-    dr.text((bx0 + 320, by0 + 206), "West", font=fnt(FONT_BOLD, 205), fill=WHITE)
+    dr.text((bx0 + 320, by0 + 6), "rd", font=fnt(FONT_BOLD, 198), fill=WHITE)
+    dr.text((bx0 + 572, by0 + 28), "&", font=fnt(FONT_BOLD, 172), fill=GOLD)
+    dr.text((bx0 + 316, by0 + 210), "West", font=fnt(FONT_BOLD, 208), fill=WHITE)
     save_2x(im, "tex_3w_ext_logo.png")
 
 
@@ -89,9 +72,14 @@ def gen_entry_1401():
 
 
 def gen_lobby_logo():
-    im = Image.new("RGBA", (1024, 512), CHARCOAL)
+    # Transparent-alpha lobby logo mounted directly on CharcoalWall (ZERO darker rectangle plaque!)
+    im = Image.new("RGBA", (1280, 640), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    draw_3w_logo_on(dr, 180, 128, scale=1.05, dark_3=True)
+    bx0, by0 = 110, 115
+    _draw_open_gold_3(dr, bx0, by0, 290, 410)
+    dr.text((bx0 + 320, by0 + 6), "rd", font=fnt(FONT_BOLD, 198), fill=WHITE)
+    dr.text((bx0 + 572, by0 + 28), "&", font=fnt(FONT_BOLD, 172), fill=GOLD)
+    dr.text((bx0 + 316, by0 + 210), "West", font=fnt(FONT_BOLD, 208), fill=WHITE)
     save_2x(im, "tex_3w_lobby_logo.png")
 
 

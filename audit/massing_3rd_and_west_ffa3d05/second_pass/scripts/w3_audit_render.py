@@ -299,8 +299,8 @@ def render_exterior(rev_dir: Path, samples=22, shard=None, only=None):
     shots = [
         # 1. Exact Hero Photo Match (NE 3rd & East Plaza looking WSW into North Courtyard — matches dpd_ext_exterior.jpg!)
         ("01_ext_ne_plaza_hero_photo_match.png",   (-1270.0, -8.0, 3.8),   (-1342.0, -48.0, 9.0),  24.0, None, False),
-        # 2. Close-up of '3rd & West' V3 Brick Pier, '1401' Main Entry & North Courtyard
-        ("02_ext_main_entry_signage_courtyard.png",(-1298.0, -34.0, 3.2),  (-1328.0, -52.0, 8.8),  28.0, None, False),
+        # 2. Close-up of '3rd & West' V3 Brick Pier, '1401' Main Entry & North Courtyard (generous sky margin!)
+        ("02_ext_main_entry_signage_courtyard.png",(-1294.0, -31.0, 3.6),  (-1328.0, -52.0, 10.6), 25.0, None, False),
         # 3. NE 5-Story Glazed Study Column & Stepped North Facade along 3rd St
         ("03_ext_north_3rd_st_study_column.png",   (-1285.0, 26.0, 6.5),   (-1358.0, -18.0, 9.0),  28.0, None, False),
         # 4. NW Corner (3rd & McCormick) Cantilevered Canopy & West McCormick Facade
@@ -311,8 +311,8 @@ def render_exterior(rev_dir: Path, samples=22, shard=None, only=None):
         ("06_ext_se_east_facade_drone_match.png",  (-1275.0, -134.0, 11.0),(-1318.0, -76.0, 9.5),  28.0, None, False),
         # 7. North Courtyard Interior Landscape & Bent Central Amenity Bar
         ("07_ext_north_courtyard_vista.png",       (-1324.0, -37.0, 3.8),  (-1385.0, -48.0, 7.5),  24.0, None, False),
-        # 8. South Courtyard Outdoor Kitchen Patio & Hammock Grove (clear unobstructed vista past pole lamp!)
-        ("08_ext_south_courtyard_hammocks.png",    (-1383.0, -77.8, 2.3),  (-1348.0, -72.5, 5.0),  22.0, None, False),
+        # 8. South Courtyard Outdoor Kitchen Patio, Complete Uncropped 4-Bay Hammock Grove & Curved River-Rock Bioswale!
+        ("08_ext_south_courtyard_hammocks.png",    (-1398.5, -78.6, 2.5),  (-1355.0, -73.2, 4.6),  24.0, None, False),
         # 9. Aerial NE Isometric Overview
         ("09_ext_aerial_ne_iso.png",               (-1248.0, 48.0, 62.0),  (-1362.0, -58.0, 6.0),  30.0, None, False),
         # 10. Aerial SW Isometric Overview
@@ -373,10 +373,10 @@ def render_interior(rev_dir: Path, samples=22, shard=None, only=None):
         ("06_int_leasing_study_suite.png",         (-1352.5, -58.6, 1.65), (-1362.0, -55.4, 1.25), 20.0),
         # 7. Purdue-Gold Mailroom & Parcel Lounge w/ Brass Cone Pendants (dpd_int_mail!)
         ("07_int_purdue_gold_mailroom.png",        (-1311.6, -65.6, 1.70), (-1320.0, -72.0, 1.25), 20.0),
-        # 8. 1F Ground-Floor Tiled ADA Restroom (shows BOTH Double Vanity/Mirror AND Unobstructed Toilet/Grab Bars!)
-        ("08_int_f1_ada_tiled_restroom.png",       (-1310.6, -77.6, 1.58), (-1314.2, -80.2, 1.05), 15.0),
-        # 9. 24/7 Fitness Center & Yoga Studio
-        ("09_int_fitness_center_and_yoga.png",     (-1311.5, -99.8, 1.85), (-1320.5, -86.5, 1.40), 20.0),
+        # 8. 1F Ground-Floor 2-Stall Tiled ADA Restroom (100% UNCROPPED Double Vanity/Mirror, Both Frosted Windows, Unobstructed ADA Toilet & Closed Stall 2!)
+        ("08_int_f1_ada_tiled_restroom.png",       (-1315.85, -78.40, 1.54),(-1311.5, -80.2, 1.12), 14.0),
+        # 9. 24/7 Fitness Center & Yoga Studio (frames foreground teal Yoga Mats, Dumbbell Rack, Squat Racks, Bench, Treadmills & Sealed Mirror Wall!)
+        ("09_int_fitness_center_and_yoga.png",     (-1311.2, -101.8, 1.88),(-1319.8, -90.2, 1.35), 20.0),
         # 10. Showcase Suite 204 Two-Tone Kitchen & Cognac Sectional Living Room (dpd_int_unit_kitchen!)
         ("10_int_suite204_kitchen_living.png",     (-1325.2, -62.4, 5.85), (-1328.8, -54.8, 5.45), 20.0),
         # 11. Showcase Suite 204 Furnished Double Bedroom w/ Bunk Bed & Desks (dpd_int_unit_beds!)
