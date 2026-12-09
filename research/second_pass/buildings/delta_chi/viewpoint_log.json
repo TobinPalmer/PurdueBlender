@@ -1,0 +1,191 @@
+{
+  "building_id": "delta_chi",
+  "frame": "Local asset metres (Collection Asset_delta_chi, AssetRoot at [0, 0, 0]; manifest placement_origin_xy_m = [-496.696637, 238.535261] in Purdue campus metres from geographic origin [-86.9137, 40.4274]): +X east, +Y north, +Z up; z = 0.000 m at surrounding East/South sidewalk & lawn grade (190.247 m NAVD88 = 624.17 ftUS). Building structural axes are rotated +0.6 deg CCW (N-S wing axis azimuth ~359.4 deg; E-W cross-wing axis azimuth ~89.4 deg).",
+  "note": "Camera positions in local metres are derived from iPhone EXIF GPS + compass bearings refined against perspective vanishing points of the verified footprint (S01–S04), archival sightlines relative to N. Russell St curb/walkway geometry (S06–S08), and georeferenced nadir orthophoto/LiDAR sensors (S10–S14). Derived detail crops (S05) and grid overlays (S13) are grouped with their parent sources under 'also' rather than counted as separate camera positions.",
+  "distinct_exterior_camera_count": 9,
+  "viewpoints": [
+    {
+      "reference": "S01",
+      "also": ["S05"],
+      "faces": [
+        "1952 South Cross-Wing South Elevation (Bays S-2..S-9) in direct afternoon sun",
+        "Unobstructed white triangular front-gable pediment (P-S) and boxed molded eave cornice",
+        "0.30 m wall-plane setback at X = -4.85 m between West 3-bay section (S-1..S-3) and Center+East 6-bay section (S-4..S-9)",
+        "South gable dormer D-S4 (1-over-1 sash, white lap-sided cheeks, charcoal gable roof)",
+        "SE lawn dual flagpoles and N. Russell St background"
+      ],
+      "camera_local_m": {
+        "x": -12.5,
+        "y": -24.5,
+        "z": 1.65,
+        "basis": "EXIF GPS (40.429417, -86.919456, +/-19.0 m) refined by 26mm-eq perspective vanishing points on South wall and stoop"
+      },
+      "heading_deg_cw_from_north": 58.0,
+      "distance_m": 15.0,
+      "elevation_type": "eye-level oblique (SW looking ENE)",
+      "focal_length_35mm_eq": 26,
+      "capture_date": "2020-07-23T15:01:16-04:00",
+      "visibility_limits": "Westernmost bay S-1 is outside left frame; dormers D-S1..D-S3, D-S5, D-S6 are foreshortened above cornice or clipped by upper/right frame."
+    },
+    {
+      "reference": "S02",
+      "also": [],
+      "faces": [
+        "1952 South Cross-Wing South Elevation medium-close oblique (Bays S-2..S-9)",
+        "SW corner gas meter & conduit riser, 1F 6-over-6 sashes, 4-12-4 tripartite windows, recessed Georgian portal, 2x4 brick grille, and 5-section SE Colonial box bay window"
+      ],
+      "camera_local_m": {
+        "x": -10.99,
+        "y": -23.86,
+        "z": 1.60,
+        "basis": "EXIF GPS (40.429333, -86.919686, +/-5.1 m) + compass heading 60.9 deg M"
+      },
+      "heading_deg_cw_from_north": 60.9,
+      "distance_m": 13.5,
+      "elevation_type": "eye-level medium-close oblique (SW looking ENE)",
+      "focal_length_35mm_eq": 30,
+      "capture_date": "2020-09-15T14:18:31-04:00",
+      "visibility_limits": "Upper apex of pediment P-S and dormers clipped by top of frame; Bay S-1 outside left frame."
+    },
+    {
+      "reference": "S03",
+      "also": ["S05"],
+      "faces": [
+        "1952 South Cross-Wing South Elevation (Bays S-2..S-9) under neutral diffuse overcast sky",
+        "Dormer D-S4, limestone sills, matte black front door, coach lanterns, concrete stoop (+0.80 m) with 3 steps, foreground concrete walkway, and split-face grey CMU retaining wall"
+      ],
+      "camera_local_m": {
+        "x": -17.35,
+        "y": -25.09,
+        "z": 1.65,
+        "basis": "iPhone 12 Pro EXIF GPS (40.429322, -86.919761, +/-6.2 m) + compass heading 55.0 deg M"
+      },
+      "heading_deg_cw_from_north": 55.0,
+      "distance_m": 18.5,
+      "elevation_type": "eye-level wide oblique (SW looking NE)",
+      "focal_length_35mm_eq": 26,
+      "capture_date": "2021-08-06T14:56:43-04:00",
+      "visibility_limits": "Foreground tree branch partially screens center of pediment P-S; Bay S-1 cropped at left edge."
+    },
+    {
+      "reference": "S04",
+      "also": ["S05"],
+      "faces": [
+        "1952 South Cross-Wing South Elevation (Bays S-2..S-9) from 2.2 m further south, clearing tree leaves below pediment P-S",
+        "Full pediment triangle, Dormer D-S4, stoop steps, and foundation planting beds"
+      ],
+      "camera_local_m": {
+        "x": -17.35,
+        "y": -27.25,
+        "z": 1.65,
+        "basis": "iPhone 12 Pro EXIF GPS (40.429303, -86.919761, +/-4.9 m) + compass heading 65.3 deg M"
+      },
+      "heading_deg_cw_from_north": 65.3,
+      "distance_m": 20.0,
+      "elevation_type": "eye-level wide oblique (SSW looking ENE)",
+      "focal_length_35mm_eq": 26,
+      "capture_date": "2021-08-06T14:56:45-04:00",
+      "visibility_limits": "Bay S-1 outside left frame; dormers D-S1..D-S3, D-S5, D-S6 hidden by perspective/foliage."
+    },
+    {
+      "reference": "S06",
+      "also": [],
+      "faces": [
+        "Complete East Gable End of 1952 South Cross-Wing (facing N. Russell St): central projecting brick chimney CH-E with sloped shoulders, 2 1F windows, 3 2F windows, 2 3F attic windows + triangular louver, and boxed cornice returns",
+        "Complete 9-bay (3+3+3) South Elevation and all 6 South gable dormers (D-S1..D-S6)"
+      ],
+      "camera_local_m": {
+        "x": 24.0,
+        "y": -30.0,
+        "z": 1.65,
+        "basis": "Reconstructed from SE corner two-point perspective on N. Russell St east sidewalk"
+      },
+      "heading_deg_cw_from_north": 318.0,
+      "distance_m": 26.0,
+      "elevation_type": "eye-level two-facade corner oblique (SE looking NW)",
+      "focal_length_35mm_eq": 45,
+      "capture_date": "1952-11 (1953 Debris p. 388)",
+      "visibility_limits": "Pre-dates Oct 1986 North Wing addition, shutter removal, and removal of 1952 1-story wrought-iron porch & low SE brick garden wall."
+    },
+    {
+      "reference": "S07",
+      "also": [],
+      "faces": [
+        "Full 9-bay South Elevation in leaf-off winter conditions, directly exposing West Bays S-1, S-2, S-3 on 1F & 2F",
+        "All 6 South gable dormers (D-S1..D-S6), West chimney cap CH-W, and East gable wall w/ chimney CH-E"
+      ],
+      "camera_local_m": {
+        "x": 16.0,
+        "y": -38.0,
+        "z": 1.65,
+        "basis": "Reconstructed from SSE lawn/walkway sightline across 427 N. Russell north yard"
+      },
+      "heading_deg_cw_from_north": 335.0,
+      "distance_m": 28.0,
+      "elevation_type": "eye-level distant silhouette oblique (SSE looking NNW)",
+      "focal_length_35mm_eq": 50,
+      "capture_date": "1960-01 (1960 Debris p. 455)",
+      "visibility_limits": "Pre-dates Oct 1986 North Wing addition and shutter/porch removal; halftone print resolution."
+    },
+    {
+      "reference": "S08",
+      "also": ["S09"],
+      "faces": [
+        "1986 North Wing East Elevation central entrance bay facing N. Russell St",
+        "Shallow-pedimented white '501' entablature canopy, flanking running-bond brick piers, concrete-capped brick cheek walls (+0.77 m), 4-riser steps with 3 pipe handrails, and recessed double-door vestibule"
+      ],
+      "camera_local_m": {
+        "x": 19.5,
+        "y": 8.8,
+        "z": 1.55,
+        "basis": "Frontal symmetry on East entrance walkway centerline Y = +8.88 m from N. Russell St sidewalk"
+      },
+      "heading_deg_cw_from_north": 270.0,
+      "distance_m": 11.5,
+      "elevation_type": "eye-level frontal elevation (East looking due West)",
+      "focal_length_35mm_eq": 50,
+      "capture_date": "1987-09 (1988 Debris p. 135)",
+      "visibility_limits": "Tight framing on central entrance bay; flanking North/South window bays and upper monitor cropped; lower door panels partially screened by standing chapter members."
+    },
+    {
+      "reference": "S10",
+      "also": ["S12"],
+      "faces": [
+        "Overhead nadir roof & sunlit South facade view (2023 3-inch leaf-off orthophoto + Esri z20)",
+        "Current charcoal asphalt shingle roof, 6 South dormers + pediment, 2 North-slope dormers, 6 East monitor dormers, 3 chimneys, East '501' portico, North 1-story vestibule, walkways, parking, and basketball half-court"
+      ],
+      "camera_local_m": {
+        "x": 0.0,
+        "y": -5.0,
+        "z": 500.0,
+        "basis": "Georeferenced Web Mercator nadir aerial orthophoto ( slight ~3 deg S-looking off-nadir angle exposing South brick wall)"
+      },
+      "heading_deg_cw_from_north": 0.0,
+      "distance_m": 500.0,
+      "elevation_type": "overhead nadir / near-nadir aerial",
+      "focal_length_35mm_eq": null,
+      "capture_date": "2023-03",
+      "visibility_limits": "Vertical North, East, and West wall openings not directly resolved except via sill/reveal shadows and cast roof/wall shadows."
+    },
+    {
+      "reference": "S11",
+      "also": ["S13", "S14"],
+      "faces": [
+        "Overhead 3-inch leaf-off 2013 orthophoto + zero-parallax 2018 QL2 3DEP LiDAR 3D point cloud",
+        "Stepped 3rd-floor monitor walls (X = -5.0 m & +5.05 m), smooth dormer-free West roof slope, 6 East monitor dormers, 2-flue caps on all 3 chimneys, 2 NW valley exhaust curbs, and 5 West ground HVAC condensers"
+      ],
+      "camera_local_m": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 500.0,
+        "basis": "Georeferenced 0.075 m/px county orthophoto + NAD83(HARN)/NAVD88 airborne LiDAR"
+      },
+      "heading_deg_cw_from_north": 0.0,
+      "distance_m": 500.0,
+      "elevation_type": "overhead nadir aerial + 3D LiDAR elevation dataset",
+      "focal_length_35mm_eq": null,
+      "capture_date": "2013-03 (ortho) / 2018-04 (QL2 LiDAR)",
+      "visibility_limits": "Vertical wall fenestration on North, West, and non-portico East bays of the 1986 North Wing is unseen in ground-level photos and remains constrained only by massing, eave/sill heights, and dormer rhythm."
+    }
+  ]
+}
