@@ -1,0 +1,413 @@
+{
+  "building_id": "dauch_alumni_center",
+  "building_name": "Dick & Sandy Dauch Alumni Center (DAUC)",
+  "address": "403 W Wood Street, West Lafayette, IN 47907-2007",
+  "rank": 114,
+  "mode": "exterior_only",
+  "compiled": "2026-12-09",
+  "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) centered on Purdue GIS FID 71 polygon centroid at campus world XY = [241.19898675231826, -618.1852061961912] m (lat 40.421833, lon -86.910856). Reference South lawn/plaza ground datum Z0 = 185.054 m NAVD88 (607.13 ftUS).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue for Life Official High-Angle Northeast Oblique Photograph (DauchAlumniCenter_2560x2560)",
+      "url": "https://www.purdueforlife.org/dauch-alumni-center/",
+      "media_url": "https://www.purdueforlife.org/app/uploads/DauchAlumniCenter_2560x2560.jpg",
+      "provider": "Purdue for Life Foundation (WordPress Media ID 77949)",
+      "author_license": "Purdue for Life Foundation / Purdue University official promotional photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2014-2019 (late spring leaf-on; uploaded to Purdue for Life portal)",
+      "faces": [
+        "East Grant Street elevation (v021-v026)",
+        "Curved Northeast 2-story brick-and-glass drum (v006-v021)",
+        "Central 3-story Spurgeon Hall East clerestory & North curtainwall",
+        "North W Wood Street 3-story West Wing facade & projecting entrance portal",
+        "Flat membrane roofs of 2-story East Wing and 3-story West Wing + 4 cylindrical rooftop exhaust fans & RTU"
+      ],
+      "features": "Elevated oblique shot from Wood Street Parking Garage across the W Wood St & S Grant St intersection. Resolves 6 ground-floor round-arched windows on the 0.914 m projecting Grant St 1-story arcade, 6 second-floor rectangular windows with circular ring transom medallions ([ O ]), 1 recessed 2-story glazed bay at the south end of the arcade, 7 tall 2-story vertical glazed bays around the R=9.14 m NE drum, 19x2 East clerestory panes on Spurgeon Hall with 5 visible round white interior columns, 6x6 North atrium curtainwall panes under a cantilevered white soffit + bullnose limestone fascia, projecting North brick segmental-arch portal, 26-bay North West Wing aluminum-fin curtainwall box (+ 1 West return bay), and 4 silver cylindrical rooftop upblast fans.",
+      "viewpoint": {
+        "position_local_m": [48.0, 56.0, 19.5],
+        "heading_deg": 218,
+        "height_m": 19.5,
+        "distance_m": 62.0,
+        "perspective": "elevated_northeast_three_quarter_oblique"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s01_pfl_77949_ne_elevated_aerial.jpg",
+      "dimensions_px": [1600, 1600],
+      "bytes": 468087,
+      "sha256": "86553ee8d14d416ba8603c7b2017fdfa7f9bc4ede229d9ee5644daedf8396464"
+    },
+    {
+      "id": "S02",
+      "title": "Purdue e-Archives Newly Completed Northeast Street Oblique with Sapling Landscaping (pbuildings:1106)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1106",
+      "media_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1106/full/1600,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections / University News Service (Nikon D1X)",
+      "author_license": "Purdue University Libraries Archives and Special Collections (educational/research access)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2004-07-13",
+      "faces": [
+        "Full North W Wood Street elevation (Ground Floor + Floors 2-3)",
+        "Curved Northeast 2-story drum & diagonal plaza sign wall",
+        "East Grant Street elevation & SE 2-story corner pavilion"
+      ],
+      "features": "Captured 3 months before dedication when street trees were newly planted saplings, exposing all 8 Floor-1 round-arched windows beneath the 26-bay North West Wing curtainwall box (aligned 1 bay east overhang + 7x[2 arch + 1 pier] + 2 arch + 2 NW cantilever overhang = 26 bays), the 1 recessed 2-story glazed bay + projecting 2-story SE brick corner pavilion (with upper louver and lower opening) on Grant St, the 6 Grant St ground-floor arches, the diagonal brick-and-limestone NE corner sign wall, 3 dark-bronze flagpoles, and black fluted acorn streetlamps.",
+      "viewpoint": {
+        "position_local_m": [44.0, 36.0, 1.7],
+        "heading_deg": 230,
+        "height_m": 1.7,
+        "distance_m": 42.0,
+        "perspective": "eye_level_northeast_two_point_oblique"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s02_earchives_pb1106_2004_ne_saplings.jpg",
+      "dimensions_px": [1600, 852],
+      "bytes": 202058,
+      "sha256": "2b49c4c4711a8dd48ec74238435db90850bc074c5216b61bcc89f4d5642503e8"
+    },
+    {
+      "id": "S03",
+      "title": "Purdue for Life Close-Up of North Arched Entrance Portal and Spurgeon Hall Curtainwall (Media 355459)",
+      "url": "https://www.purdueforlife.org/about/",
+      "media_url": "https://www.purdueforlife.org/app/uploads/174f094e5b261873a7f4f50f1a62fb1f6790d8a2.jpg",
+      "provider": "Purdue for Life Foundation (WordPress Media ID 355459)",
+      "author_license": "Purdue for Life Foundation official photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2018-2023",
+      "faces": [
+        "North Entrance segmental-arch brick portal (403 W Wood St)",
+        "North Spurgeon Hall 3-story 6-bay curtainwall & recessed hyphen slot",
+        "North brick signage bay ('DICK & SANDY DAUCH / ALUMNI CENTER') & circular limestone medallion"
+      ],
+      "features": "Close architectural view detailing the freestanding red-brick entrance arch with soldier-course brick voussoirs, limestone impost blocks and bullnose cap coping (+7.07 m), inner flat metal-and-stone canopy (+3.96 m) on round pale limestone columns, ADA west ramp and central steps with black pipe railings, recessed dark-glazed hyphen slot, 6x6 atrium curtainwall grid, 1-bay vertical slot window with carved limestone circle panel, and two-line dark dimensional wall lettering.",
+      "viewpoint": {
+        "position_local_m": [22.0, 34.0, 1.6],
+        "heading_deg": 205,
+        "height_m": 1.6,
+        "distance_m": 22.0,
+        "perspective": "near_nne_upward_architectural_closeup"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s03_pfl_355459_north_arch_and_atrium.jpg",
+      "dimensions_px": [1600, 1071],
+      "bytes": 433995,
+      "sha256": "656aa63ea30819d6d6f588dea518641ff2d5ba555f63a24602e4e4c565258976"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue for Life North-Northeast Eye-Level Oblique Along W Wood Street (Media 237311)",
+      "url": "https://www.purdueforlife.org/about/",
+      "media_url": "https://www.purdueforlife.org/app/uploads/Dauch_Alumni_Center-scaled.jpeg",
+      "provider": "Purdue for Life Foundation (WordPress Media ID 237311; uncropped parent of Dauch_Alumni_Center_2.jpg)",
+      "author_license": "Purdue for Life Foundation official photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2016-2021",
+      "faces": [
+        "North W Wood Street 26-bay aluminum-fin curtainwall box & West end return",
+        "North entrance portal & Spurgeon Hall glass atrium",
+        "Northeast curved 2-story drum (northern bays)"
+      ],
+      "features": "High-resolution view down W Wood Street confirming 26 front-facing vertical bays (24 bays under 12 bullnose limestone cornice stones + 2 cantilevered NW corner bays in front of the R=0.907 m rounded brick step-back) + 1 glazed West return bay on the projecting Floors 2-3 pewter-green aluminum curtainwall box, 5 stacked glass tiers per bay, projecting vertical fin mullions, and continuous +14.94 m bullnose limestone parapet cornice.",
+      "viewpoint": {
+        "position_local_m": [32.0, 33.0, 1.7],
+        "heading_deg": 240,
+        "height_m": 1.7,
+        "distance_m": 35.0,
+        "perspective": "medium_ene_street_oblique"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s04_pfl_237311_north_wood_st_oblique.jpg",
+      "dimensions_px": [1600, 1071],
+      "bytes": 433168,
+      "sha256": "ea9321e876ae2f7ef4642e6a753c6a47b89de21f0c8723ec45121d2675b7e499"
+    },
+    {
+      "id": "S05",
+      "title": "Home of Purdue Frontal View of Northeast Curved Drum and Plaza Sign Wall",
+      "url": "https://www.homeofpurdue.com/listing/dauch-alumni-center/31/",
+      "media_url": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/westlafayettein/Dauch-Alumni-Center-a48977b5b47d48c_a4897991-a53c-3fff-8865f8d88ebccf26.jpg",
+      "provider": "Home of Purdue / Visit Lafayette - West Lafayette CVB",
+      "author_license": "Visit Lafayette - West Lafayette public tourism listing photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2015-2021",
+      "faces": [
+        "Northeast diagonal brick-and-limestone identity wall & 3 flagpoles",
+        "Curved Northeast 2-story drum (all 7 tall glazed bays)",
+        "East Grant Street northern bays & Atrium clerestory corner"
+      ],
+      "features": "Direct frontal shot of the diagonal NE corner garden sign wall: red-brick base and flanking end piers with buff limestone caps, recessed long buff limestone inscription slab reading 'DAUCH ALUMNI CENTER / PURDUE UNIVERSITY' in incised dark bronze/black serif capitals, 3 tapered dark-bronze flagpoles behind, and exact mullion layout of the 7 curved 2-story drum bays (2 panes wide x 4 tiers below continuous limestone transom band + 2-pane clerestory transom above).",
+      "viewpoint": {
+        "position_local_m": [37.0, 26.0, 1.6],
+        "heading_deg": 225,
+        "height_m": 1.6,
+        "distance_m": 20.0,
+        "perspective": "near_frontal_northeast_corner"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s05_homeofpurdue_ne_curve_and_sign.jpg",
+      "dimensions_px": [1600, 1072],
+      "bytes": 470124,
+      "sha256": "4ef72aff87e6a10ca94b51d6976fd198f934c96ad3441718a609cd0cd95c1850"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue Official Campus Map Building Popup Photograph (DAUC.jpg)",
+      "url": "https://www.purdue.edu/campus-map/campus-buildings/DAUC.jpg",
+      "provider": "Purdue University Administrative Operations / Campus Map",
+      "author_license": "Purdue University official campus map photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2012-2018",
+      "faces": [
+        "Northeast intersection context (W Wood St & S Grant St)",
+        "Curved NE 2-story wing, North Atrium, and North West Wing"
+      ],
+      "features": "Wider-angle street-level capture from across the Wood & Grant intersection showing sidewalk geometry, diagonal NE plaza wall relationship to crosswalks, and whole-building silhouette from pedestrian height.",
+      "viewpoint": {
+        "position_local_m": [48.0, 38.0, 1.7],
+        "heading_deg": 228,
+        "height_m": 1.7,
+        "distance_m": 46.0,
+        "perspective": "wide_eye_level_northeast_oblique"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s06_purdue_campus_map_dauc.jpg",
+      "dimensions_px": [350, 233],
+      "bytes": 24797,
+      "sha256": "1796bd9977969a0bb8454b3cecf86f072a273759356855c673324eb35816eb28"
+    },
+    {
+      "id": "S07",
+      "title": "Esri World Imagery Zoom-20 Orthophoto (IGIO 2023-02-11 3-inch Leaf-Off Capture, Unaltered)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO Indiana2023) via Esri World Imagery",
+      "author_license": "State of Indiana public domain statewide orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023-02-11 (SRC_RES=0.0762 m / 3 in)",
+      "faces": [
+        "All roof membranes, parapets, and rooftop mechanical equipment",
+        "North Y-shaped entrance plaza and NE diagonal sign plaza",
+        "South paved courtyard, SW 1-story roof, and SE chiller yard"
+      ],
+      "features": "Resolves dark gray/charcoal EPDM/modified-bitumen flat roofs, pale paver walkway pads on roofs, 4 cylindrical exhaust fans + rectangular RTU west of the Spurgeon Hall monitor, white rooftop unit near SW corner, 4x3 grid of buff courtyard concrete squares with brick bands, and surrounding sidewalks/parking.",
+      "viewpoint": {
+        "position_local_m": [0.0, -5.0, 1500.0],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "nadir_orthophoto_slight_south_lean"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s07_esri_2023_ortho_clean.jpg",
+      "dimensions_px": [879, 724],
+      "bytes": 119395,
+      "sha256": "2690f6b53046fbac6a1c58c5dd64997e8ab31cf83cfb12e318f8813ebfb8b5ca"
+    },
+    {
+      "id": "S08",
+      "title": "Indiana GIO 2023 Tight High-Magnification Roof and South Courtyard Orthophoto",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO DynamicWebMercator/Indiana_2023_Imagery)",
+      "author_license": "State of Indiana public domain GIS imagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023 (leaf-off 3-inch Tippecanoe County capture)",
+      "faces": [
+        "South Courtyard facade (v038-v049) & paved patio enclosure",
+        "South Accessible Entrance plaza (DAUC2, v033-v036)",
+        "Southeast mechanical chiller screen enclosure (south of v026-v027)",
+        "All 5 distinct roof elevation tiers"
+      ],
+      "features": "Slight South-to-North off-nadir angle resolves the 3 semicircular black iron garden arbors along the south courtyard fence, 8 brick/limestone fence piers, 2 symmetrical projecting horizontal canopy/brise-soleil bars with semicircular threshold pads on the South 3-story courtyard wall, the walled SE chiller enclosure containing 2 rectangular chiller pads, and 6 small white roof vents/skylight curbs along the east edge of the Atrium monitor.",
+      "viewpoint": {
+        "position_local_m": [0.0, -10.0, 1500.0],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "tight_nadir_orthophoto_slight_south_lean"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s08_igio_2023_tight_roof_and_courtyard.jpg",
+      "dimensions_px": [1600, 1260],
+      "bytes": 161811,
+      "sha256": "153cdcd89c1a9fb2db00e33ebd58dd2df40c86dd0fdfd71ae3bb8f0860fd892a"
+    },
+    {
+      "id": "S09",
+      "title": "Multi-Epoch Indiana GIO Orthophoto Comparison (2005, 2013, 2018, 2023) — Resolving West Elevation",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Indiana Geographic Information Office (Indiana_2005_Imagery, Indiana_2013_Imagery, Indiana_2018_Imagery, Indiana_Current_Imagery)",
+      "author_license": "State of Indiana public domain statewide orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2005, 2013, 2018, 2023",
+      "faces": [
+        "West 3-story elevation (v059-v077, directly visible via off-nadir west lean in 2005 and 2013)",
+        "All roofs, North plaza, South courtyard, and SE service enclosure across 18 years"
+      ],
+      "features": "Proves 18-year structural invariance from 2005 to 2023 and provides direct oblique visual resolution of the otherwise unphotographed West elevation in both 2005 (sunlit) and 2013 (high-contrast), resolving a solid ~5.8 m NW brick corner pier, 7 three-story recessed dark window bays (W1-W7) separated by red-brick piers, and 1 vertical stairwell glazing slot (W8) on the narrow SW 3-story leg.",
+      "viewpoint": {
+        "position_local_m": [-220.0, 0.0, 1500.0],
+        "heading_deg": 90,
+        "height_m": 1500.0,
+        "distance_m": 1515.0,
+        "perspective": "multi_epoch_aerial_west_oblique_lean"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s09_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "dimensions_px": [1600, 1340],
+      "bytes": 423933,
+      "sha256": "776ed9a5a1b44b336891e37ceaf33c3afbdee8d23428c59aa3bd7bdbff149575"
+    },
+    {
+      "id": "S10",
+      "title": "Purdue GIS FID 71 Footprint Overlay + 2018 USGS 3DEP QL2 LiDAR DSM Plan and E-W / N-S Elevation Sections",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_30001880_12.copc.laz",
+      "provider": "Indiana DNR / USGS 3DEP 2018 QL2 LiDAR (Purdue iDiF COPC) + Purdue GIS BuildingShapes FID 71",
+      "author_license": "U.S. Geological Survey / State of Indiana public domain + Purdue GIS",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018 LiDAR (EPSG:2968 NAD83 HARN Indiana West ftUS; NAVD88 Geoid12B ftUS); 2026-10-24 / 2026-12-08 GIS",
+      "faces": [
+        "All 109 GIS perimeter vertices, roof tiers, parapets, canopies, and surrounding ground grades"
+      ],
+      "features": "Quantifies 23,105 LiDAR points relative to South Lawn Z0 = 185.054 m NAVD88: North entrance canopy +3.96 m & portal arch coping +7.07 m; SW 1-story roof +4.76 m; Grant St 1-story arcade ledge +4.99 m; East 2-story roof membrane +9.63 m & parapet coping +9.85 m; South-Central 2-story roof +9.80 m; West 3-story roof membrane +13.93 m & parapet coping +14.94 m; Spurgeon Hall atrium monitor roof +14.91 m; rooftop exhaust fans +15.83 to +16.37 m.",
+      "viewpoint": {
+        "position_local_m": [0.0, 0.0, 500.0],
+        "heading_deg": 0,
+        "height_m": 500.0,
+        "distance_m": 500.0,
+        "perspective": "orthographic_plan_and_cross_sections"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s10_gis_footprint_and_lidar_2018_dsm.jpg",
+      "dimensions_px": [1600, 1220],
+      "bytes": 452914,
+      "sha256": "fa829b3a0aab1f41d7655ed08bf713642b01626331e60328a3765606aeb938ae"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue for Life Interior View of Spurgeon Hall of Spirit Looking North Through Atrium Glazing (Media 355732)",
+      "url": "https://www.purdueforlife.org/",
+      "media_url": "https://www.purdueforlife.org/app/uploads/Dauch-2-scaled.jpg",
+      "provider": "Purdue for Life Foundation (WordPress Media ID 355732)",
+      "author_license": "Purdue for Life Foundation official photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2021-2023",
+      "faces": [
+        "Through-glazing backdrop of Spurgeon Hall of Spirit (North 3-story curtainwall & interior West arcade)"
+      ],
+      "features": "Documents interior architecture directly visible through the large clear exterior North and East atrium curtainwalls: 2-story buff plaster wall with round-arched gallery openings along the West side of the atrium, brick feature pier inscribed 'HAIL PURDUE!', mezzanine balcony railing, Boilermaker Special replica, and golden Pinnacle star monument.",
+      "viewpoint": {
+        "position_local_m": [13.5, -2.0, 6.2],
+        "heading_deg": 350,
+        "height_m": 6.2,
+        "distance_m": 16.0,
+        "perspective": "interior_mezzanine_looking_north"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s11_pfl_355732_spurgeon_hall_interior.jpg",
+      "dimensions_px": [1600, 1068],
+      "bytes": 412338,
+      "sha256": "dff2d66e79a21720ffd9306eecb91a7ecfb8770eb120683c968f2389c43ef0b2"
+    },
+    {
+      "id": "S12",
+      "title": "Purdue e-Archives 2004 Dedication View Inside Spurgeon Hall of Spirit (pbuildings:2815)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2815",
+      "media_url": "https://earchives.lib.purdue.edu/digital/api/singleitem/image/pbuildings/2815/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author_license": "Purdue University Libraries Archives and Special Collections",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2004-10-15",
+      "faces": [
+        "Spurgeon Hall of Spirit atrium floor & East/South interior backdrop"
+      ],
+      "features": "Elevated dedication-day photograph confirming the full 3-story open atrium volume of Spurgeon Hall of Spirit, terrazzo floor, Pinnacle monument, and Boilermaker Special.",
+      "viewpoint": {
+        "position_local_m": [10.0, 8.0, 9.5],
+        "heading_deg": 160,
+        "height_m": 9.5,
+        "distance_m": 14.0,
+        "perspective": "interior_upper_gallery_looking_sse"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s12_earchives_pb2815_2004_dedication_atrium.jpg",
+      "dimensions_px": [682, 1077],
+      "bytes": 133786,
+      "sha256": "7f523166c4c493936a08f29fa8eecd8dce96b6aa64faabbb062c05f5fb72f7b2"
+    },
+    {
+      "id": "S13",
+      "title": "Flickr 3rd-Floor Spurgeon Hall Clerestory & Interior Column Detail (Photo 6489612723)",
+      "url": "https://www.flickr.com/photos/dashdrum/6489612723/",
+      "media_url": "https://live.staticflickr.com/7034/6489612723_5e36ce672a_b.jpg",
+      "provider": "Flickr user Dash Drum (46272347@N00)",
+      "author_license": "Public Flickr post (saved downscaled reference snapshot)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2011-12-09",
+      "faces": [
+        "3rd-floor Spurgeon Hall gallery glazing, interior cylindrical column, and North/East clerestory mullion grid"
+      ],
+      "features": "Shows 3rd-floor wood/metal double glass doors opening onto the Spurgeon Hall upper gallery/bridge, white cylindrical steel/plaster column inside the curtainwall, and interior railing height relative to exterior mullions.",
+      "viewpoint": {
+        "position_local_m": [7.5, 4.0, 10.4],
+        "heading_deg": 75,
+        "height_m": 10.4,
+        "distance_m": 8.0,
+        "perspective": "interior_third_floor_looking_out_clerestory"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s13_flickr_6489612723_3rd_floor_view.jpg",
+      "dimensions_px": [614, 1023],
+      "bytes": 86202,
+      "sha256": "27a6f114d9262cea8fb5fca75c5375b46e5304da02a4ed9298989a4062121d8b"
+    },
+    {
+      "id": "S14",
+      "title": "Purdue for Life Wide Golden-Hour Northeast Oblique Resolving Full Grant St SE Corner Pavilion (Media 70650)",
+      "url": "https://www.purdueforlife.org/dauch-alumni-center/22_one_dauch_1365x533web/",
+      "media_url": "https://www.purdueforlife.org/app/uploads/22_ONE_Dauch_1365x533web.jpg",
+      "provider": "Purdue for Life Foundation (WordPress Media ID 70650)",
+      "author_license": "Purdue for Life Foundation official photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2018-2022 (uploaded 2022-06-17; late-afternoon golden hour)",
+      "faces": [
+        "Full East Grant Street elevation including uncropped SE 2-story brick corner pavilion (v025-v026)",
+        "Curved Northeast 2-story drum & diagonal plaza sign wall",
+        "North Spurgeon Hall glowing 3-story atrium & North West Wing curtainwall"
+      ],
+      "features": "Uncropped wide-angle golden-hour view from across S Grant St & W Wood St. Directly resolves the full 4.40 m-wide SE 2-story projecting brick corner pavilion (v025-v026, stepped-out +9.85 m bullnose limestone cornice, upper 2nd-floor horizontal intake louver, and recessed F1 opening), the 1.52 m recessed 2-story glazed bay (v024-v025) immediately north of it, warm interior illumination inside Spurgeon Hall of Spirit, and low-sun brick/limestone color warmth.",
+      "viewpoint": {
+        "position_local_m": [47.0, 35.0, 1.7],
+        "heading_deg": 232,
+        "height_m": 1.7,
+        "distance_m": 45.0,
+        "perspective": "wide_eye_level_northeast_golden_hour_oblique"
+      },
+      "local_path": "audit/dauch_alumni_center/second_pass/sources/s14_pfl_70650_ne_golden_hour_se_pavilion.jpg",
+      "dimensions_px": [1365, 533],
+      "bytes": 225132,
+      "sha256": "b21e8d561cc69720d13ef7bc2dc996273cc40a319bdd81bfe8f4aa1618a37149"
+    }
+  ],
+  "vector_and_document_records": [
+    {
+      "id": "D01",
+      "title": "Purdue University BuildingShapes ArcGIS Feature 71 (Live FID 223) — DAUC Primary Footprint & Attributes",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "local_path": "audit/dauch_alumni_center/dauch_alumni_center_gis_feature_71.json",
+      "retrieval_date": "2026-10-24 (verified live 2026-12-08 as FID 223 in BuildingShapes_view)",
+      "crs": "EPSG:4326 WGS84 snapshot (109 unique perimeter vertices; planar area 1,801.68 m2)",
+      "notes": "Records BLDG_ABBR=DAUC, ADDRESS=403 W Wood Street, BUILT=2002-05-01, OCCUPIED=2003-11-21, NUM_LEVELS=4, B=-16, F01=0, F02=15.3, F03=29.3, F04=43.3, R=49 (feet relative to F01 datum ~607.6 ftUS)."
+    },
+    {
+      "id": "D02",
+      "title": "Purdue University ArcGIS BldgAccessibleEntry_view & campus_buildings Metadata (DAUC1, DAUC2, GSF=69,154)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+      "retrieval_date": "2026-12-08",
+      "crs": "EPSG:4326 WGS84",
+      "notes": "Locates ADA entrance DAUC1 at local (+9.90, +15.46) m (North main entrance on W Wood St) and DAUC2 at local (+9.21, -13.33) m (South entrance off parking plaza). campus_buildings FID 90 records GIS_BID=BID0002086, GIS_AREA=19,405.06 sq ft, ASF=43,999, NSF=62,607, GSF=69,154, STRUCTURE1=STL SKEL."
+    },
+    {
+      "id": "D03",
+      "title": "Purdue Campus Facilities and Buildings Historic Database Entry 19 & Archives UA 137 Finding Aid",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/19",
+      "secondary_url": "https://archives.lib.purdue.edu/repositories/2/resources/1484",
+      "retrieval_date": "2026-10-27 / 2026-12-08",
+      "notes": "Confirms architect CSO Architects, contractor Kettelhut Construction Inc., construction 2002-2004, dedication October 15, 2004, 69,154 GSF, three above-grade stories of red brick and glass, Spurgeon Hall of Spirit, and Edward Prusiecki Banquet Room."
+    },
+    {
+      "id": "D04",
+      "title": "OpenStreetMap Building & Surroundings Extract (403 W Wood St)",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-86.912656,40.420333,-86.909056,40.423333",
+      "retrieval_date": "2026-12-08",
+      "crs": "EPSG:4326 WGS84 (cached in cache/dauch_alumni_center/refs/osm_dauch.osm)",
+      "notes": "Corroborates street alignments of W Wood St (north), S Grant St (east), Sheetz St/parking drives (west/south), and neighboring Wood Street Parking Garage (north) and Ernest C. Young Hall (northeast)."
+    }
+  ]
+}

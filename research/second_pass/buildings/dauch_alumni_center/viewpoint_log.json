@@ -1,0 +1,223 @@
+{
+  "building_id": "dauch_alumni_center",
+  "building_name": "Dick & Sandy Dauch Alumni Center (DAUC)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "local_coordinate_note": "Camera positions in local asset frame (metres, +X east, +Y north, +Z above South Lawn datum Z0 = 185.054 m NAVD88). Distinct camera locations only; crops of the same photograph (e.g., Dauch_Alumni_Center_2.jpg from Dauch_Alumni_Center-scaled.jpeg, or Dauch-1.jpg from DauchAlumniCenter_2560x2560.jpg) are consolidated into a single viewpoint.",
+  "viewpoints": [
+    {
+      "view_id": "VP01",
+      "source_id": "S01",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s01_pfl_77949_ne_elevated_aerial.jpg",
+      "type": "elevated_oblique_photograph_color",
+      "capture_date": "ca. 2014-2019",
+      "camera_position_local_m": [48.0, 56.0, 19.5],
+      "view_direction_bearing_deg": 218,
+      "distance_m": 62.0,
+      "perspective": "elevated_northeast_three_quarter_oblique",
+      "faces_visible": [
+        "East Grant Street elevation (6 F1 round arches on +4.99 m step-out + 6 F2 rectangular windows w/ circle transom medallions)",
+        "Curved NE 2-story drum (all 7 tall 2-story bays + bullnose limestone coping at +9.85 m)",
+        "Central Spurgeon Hall East clerestory (all 19x2 lights + 5 interior round white columns) & North 6x6 curtainwall",
+        "North segmental-arch brick entrance portal (+7.07 m) & inner canopy (+3.96 m)",
+        "North West Wing brick signage bay & 26-bay aluminum-fin curtainwall box (+ 1 West return bay)",
+        "East 2-story & West 3-story flat dark-gray membrane roofs + 4 cylindrical exhaust fans & rectangular RTU"
+      ],
+      "visibility_limits": "Leaf-on street trees along W Wood St partially screen the North West Wing Floor-1 round-arched windows (resolved completely by VP02); southern edge of Grant St SE corner cropped at left frame (resolved by VP02, VP07, VP08)."
+    },
+    {
+      "view_id": "VP02",
+      "source_id": "S02",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s02_earchives_pb1106_2004_ne_saplings.jpg",
+      "type": "ground_photograph_archival_digital_color",
+      "capture_date": "2004-07-13",
+      "camera_position_local_m": [44.0, 36.0, 1.7],
+      "view_direction_bearing_deg": 230,
+      "distance_m": 42.0,
+      "perspective": "eye_level_northeast_two_point_oblique",
+      "faces_visible": [
+        "Full North W Wood St elevation including ALL 8 Floor-1 round-arched windows under the 26-bay curtainwall box",
+        "North projecting segmental-arch portal & Spurgeon Hall glass entry",
+        "Curved NE 2-story drum (7 tall bays) & diagonal NE plaza brick/limestone sign wall + 3 flagpoles",
+        "Full East Grant St elevation including 6 F1 arches, 6 F2 windows, 1 recessed 2-story glazed bay (v024-v025), AND the 2-story SE corner brick pavilion (v025-v026) w/ upper louver & lower opening"
+      ],
+      "visibility_limits": "Eye-level perspective conceals flat roof membranes behind parapets (resolved by VP01, VP07-VP10)."
+    },
+    {
+      "view_id": "VP03",
+      "source_id": "S03",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s03_pfl_355459_north_arch_and_atrium.jpg",
+      "type": "ground_photograph_contemporary_color_closeup",
+      "capture_date": "ca. 2018-2023",
+      "camera_position_local_m": [22.0, 34.0, 1.6],
+      "view_direction_bearing_deg": 205,
+      "distance_m": 22.0,
+      "perspective": "near_nne_upward_architectural_closeup",
+      "faces_visible": [
+        "North Entrance segmental-arch brick portal, soldier-brick arch ring, limestone imposts/coping, inner canopy & round columns, ADA ramp & steps",
+        "North Spurgeon Hall 6-bay x 6-tier glass curtainwall, cantilevered white soffit, and recessed dark-glass hyphen slot",
+        "North brick signage pier ('DICK & SANDY DAUCH / ALUMNI CENTER') and 1-bay vertical slot window w/ square limestone circle-medallion panel"
+      ],
+      "visibility_limits": "Tight framing crops western half of the 26-bay North curtainwall box and eastern half of the NE drum."
+    },
+    {
+      "view_id": "VP04",
+      "source_id": "S04",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s04_pfl_237311_north_wood_st_oblique.jpg",
+      "type": "ground_photograph_contemporary_color",
+      "capture_date": "ca. 2016-2021",
+      "camera_position_local_m": [32.0, 33.0, 1.7],
+      "view_direction_bearing_deg": 240,
+      "distance_m": 35.0,
+      "perspective": "medium_ene_street_oblique",
+      "faces_visible": [
+        "North West Wing 26-bay projecting pewter-green aluminum-fin curtainwall box (24 bays under 12 cornice blocks + 2 cantilevered NW bays) + 1-bay glazed West end return",
+        "NW rounded/stepped brick corner above curtainwall",
+        "North entrance portal & Spurgeon Hall glass atrium"
+      ],
+      "visibility_limits": "Summer street trees obscure Floor-1 round arches on W Wood St (resolved by VP02)."
+    },
+    {
+      "view_id": "VP05",
+      "source_id": "S05",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s05_homeofpurdue_ne_curve_and_sign.jpg",
+      "type": "ground_photograph_contemporary_color_frontal",
+      "capture_date": "ca. 2015-2021",
+      "camera_position_local_m": [37.0, 26.0, 1.6],
+      "view_direction_bearing_deg": 225,
+      "distance_m": 20.0,
+      "perspective": "near_frontal_northeast_corner",
+      "faces_visible": [
+        "Diagonal NE plaza red-brick & buff-limestone identity wall ('DAUCH ALUMNI CENTER / PURDUE UNIVERSITY') & 3 flagpoles",
+        "Curved NE 2-story drum (all 7 tall bays with 2x4 lower lights, limestone transom band, and 2-pane clerestory transoms)",
+        "Northern bays of Grant St arcade"
+      ],
+      "visibility_limits": "Ornamental shrubs in front of drum partially screen lower sills of bays 2, 4, and 6 (resolved by VP02)."
+    },
+    {
+      "view_id": "VP06",
+      "source_id": "S06",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s06_purdue_campus_map_dauc.jpg",
+      "type": "ground_photograph_contemporary_color_wide",
+      "capture_date": "ca. 2012-2018",
+      "camera_position_local_m": [48.0, 38.0, 1.7],
+      "view_direction_bearing_deg": 228,
+      "distance_m": 46.0,
+      "perspective": "wide_eye_level_northeast_oblique",
+      "faces_visible": [
+        "NE street corner sidewalks/crosswalks, diagonal sign wall, NE curved drum, North atrium, and North West Wing"
+      ],
+      "visibility_limits": "Low web popup resolution (350x233 px); used for wide corner context confirmation."
+    },
+    {
+      "view_id": "VP07",
+      "source_id": "S07",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s07_esri_2023_ortho_clean.jpg",
+      "type": "aerial_orthophoto_leaf_off_3in",
+      "capture_date": "2023-02-11",
+      "camera_position_local_m": [0.0, -5.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "perspective": "nadir_orthophoto_slight_south_lean",
+      "faces_visible": [
+        "All 5 roof tiers, paver walkways, 4 exhaust fans, RTUs, North plaza walks, NE sign plaza, South courtyard grid, and SE chiller yard"
+      ],
+      "visibility_limits": "Near-nadir viewing angle; north ground plaza lies in winter building shadow."
+    },
+    {
+      "view_id": "VP08",
+      "source_id": "S08",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s08_igio_2023_tight_roof_and_courtyard.jpg",
+      "type": "aerial_orthophoto_tight_south_lean",
+      "capture_date": "2023",
+      "camera_position_local_m": [0.0, -10.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "perspective": "tight_nadir_orthophoto_slight_south_lean",
+      "faces_visible": [
+        "South Courtyard patio (4x3 concrete/brick grid, 8 brick/stone fence piers, 3 black iron garden arbors)",
+        "Upper South courtyard 3-story wall (2 symmetrical horizontal canopy/brise-soleil bars + semicircular entry pads)",
+        "South Accessible Entrance walk (DAUC2) and SE walled chiller enclosure"
+      ],
+      "visibility_limits": "Steep overhead angle foreshortens vertical South wall window mullions below the 2 canopy bars."
+    },
+    {
+      "view_id": "VP09",
+      "source_id": "S09",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s09_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "type": "aerial_orthophoto_multi_epoch_west_oblique",
+      "capture_date": "2005, 2013, 2018, 2023",
+      "camera_position_local_m": [-220.0, 0.0, 1500.0],
+      "view_direction_bearing_deg": 90,
+      "distance_m": 1515.0,
+      "perspective": "off_nadir_west_to_east_aerial_lean",
+      "faces_visible": [
+        "Full West 3-story elevation (v059-v077): solid ~5.8 m NW pier, 7 three-story recessed window bays (W1-W7), and 1 SW stairwell slot (W8)",
+        "South Courtyard iron fence/lamp shadows (2013) and SE chiller yard pads"
+      ],
+      "visibility_limits": "Oblique aerial pixel scale (~8-10 cm/px) resolves bay count, pier spacing, and 3-story vertical stacking on West face, but not fine muntin sub-bars."
+    },
+    {
+      "view_id": "VP10",
+      "source_id": "S10",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s10_gis_footprint_and_lidar_2018_dsm.jpg",
+      "type": "airborne_lidar_dsm_and_sections",
+      "capture_date": "2018",
+      "camera_position_local_m": [0.0, 0.0, 500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 500.0,
+      "perspective": "orthographic_plan_and_elevation_sections",
+      "faces_visible": [
+        "All roof planes, parapets, 1-story step-outs, North entrance arch/canopy, SE screen wall, and surrounding ground grades"
+      ],
+      "visibility_limits": "QL2 point spacing (~0.5-0.7 m) measures horizontal/roof/parapet elevations to ~0.05-0.10 m, not vertical wall window sills."
+    },
+    {
+      "view_id": "VP11",
+      "source_id": "S11",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s11_pfl_355732_spurgeon_hall_interior.jpg",
+      "type": "interior_glazing_backdrop_photograph",
+      "capture_date": "ca. 2021-2023",
+      "camera_position_local_m": [13.5, -2.0, 6.2],
+      "view_direction_bearing_deg": 350,
+      "distance_m": 16.0,
+      "perspective": "interior_mezzanine_looking_north_toward_curtainwall",
+      "faces_visible": [
+        "Interior rear of North 6x6 Spurgeon Hall curtainwall and interior West 2-story round-arched gallery wall visible from exterior"
+      ],
+      "visibility_limits": "Interior perspective; used strictly to verify through-glazing floor/gallery levels and backdrop elements in exterior_only mode."
+    },
+    {
+      "view_id": "VP12",
+      "source_id": "S13",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s13_flickr_6489612723_3rd_floor_view.jpg",
+      "type": "interior_to_exterior_clerestory_detail",
+      "capture_date": "2011-12-09",
+      "camera_position_local_m": [7.5, 4.0, 10.4],
+      "view_direction_bearing_deg": 75,
+      "distance_m": 8.0,
+      "perspective": "third_floor_gallery_looking_east_through_clerestory",
+      "faces_visible": [
+        "3rd-floor Spurgeon Hall East clerestory mullions, cylindrical white structural column, and 3rd-floor gallery railing"
+      ],
+      "visibility_limits": "Close interior-to-exterior framing."
+    },
+    {
+      "view_id": "VP13",
+      "source_id": "S14",
+      "file": "audit/dauch_alumni_center/second_pass/sources/s14_pfl_70650_ne_golden_hour_se_pavilion.jpg",
+      "type": "ground_photograph_contemporary_color_golden_hour",
+      "capture_date": "ca. 2018-2022",
+      "camera_position_local_m": [47.0, 35.0, 1.7],
+      "view_direction_bearing_deg": 232,
+      "distance_m": 45.0,
+      "perspective": "wide_eye_level_northeast_golden_hour_oblique",
+      "faces_visible": [
+        "Full East Grant St elevation including uncropped 4.40 m SE 2-story brick corner pavilion (v025-v026, upper louver + F1 opening + stepped-out +9.85 m cornice) and 1.52 m recessed 2-story glazed bay (v024-v025)",
+        "Curved NE 2-story drum, NE plaza sign wall, North Spurgeon Hall atrium w/ warm interior illumination, and North West Wing 26-bay curtainwall"
+      ],
+      "visibility_limits": "Eye-level oblique foreshortens western bays of W Wood St and conceals flat roof membranes behind parapets."
+    }
+  ],
+  "missing_viewpoint_summary": "No close eye-level ground photographs from the South parking lot/courtyard or West drive were found on public non-gated sources (Purdue media, e-Archives, Wikimedia Commons, Flickr, KartaView). West bay layout (7 three-story bays + 1 SW stairwell slot) is directly resolved via 2005/2013 off-nadir aerial orthophotos (VP09), and South courtyard layout/arbors/canopies/entrances are resolved via 2013/2023 leaf-off orthophotos (VP07, VP08), GIS accessible entry DAUC2 (D02), and 2018 QL2 LiDAR (VP10). Fine muntin bars on South and West wall windows remain explicitly estimated from the matching 2004 CSO Architects facade vocabulary."
+}
