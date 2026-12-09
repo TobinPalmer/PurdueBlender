@@ -1,0 +1,68 @@
+{
+  "usgs_epqs_bare_earth_m": {
+    "location": {
+      "x": -86.90428998080593,
+      "y": 40.42335633020485,
+      "spatialReference": {
+        "wkid": 4326,
+        "latestWkid": 4326
+      }
+    },
+    "locationId": 0,
+    "value": "173.892089844",
+    "rasterId": 48263,
+    "resolution": 1
+  },
+  "in2018_dsm": [
+    {
+      "label": "centroid",
+      "lon": -86.90428998080593,
+      "lat": 40.42335633020485,
+      "value": null
+    },
+    {
+      "label": "north_wing",
+      "lon": -86.90425998080593,
+      "lat": 40.42344633020485,
+      "value": null
+    },
+    {
+      "label": "south_wing",
+      "lon": -86.90433998080593,
+      "lat": 40.423286330204846,
+      "value": null
+    },
+    {
+      "label": "lawn_w",
+      "lon": -86.90450998080593,
+      "lat": 40.42335633020485,
+      "value": null
+    }
+  ],
+  "in2018_dem": [
+    {
+      "label": "centroid",
+      "lon": -86.90428998080593,
+      "lat": 40.42335633020485,
+      "value": null
+    },
+    {
+      "label": "north_wing",
+      "lon": -86.90425998080593,
+      "lat": 40.42344633020485,
+      "value": null
+    },
+    {
+      "label": "south_wing",
+      "lon": -86.90433998080593,
+      "lat": 40.423286330204846,
+      "value": null
+    },
+    {
+      "label": "lawn_w",
+      "lon": -86.90450998080593,
+      "lat": 40.42335633020485,
+      "value": null
+    }
+  ]
+}

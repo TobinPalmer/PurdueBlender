@@ -1,0 +1,83 @@
+[
+  {
+    "name": "parking_lot_wnw",
+    "u": -6.0,
+    "v": 20.0,
+    "lon": -86.9044312,
+    "lat": 40.4234795,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "front_walk_wnw",
+    "u": -4.0,
+    "v": 10.0,
+    "lon": -86.9044579,
+    "lat": 40.4233899,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "flat_roof_north",
+    "u": 6.5,
+    "v": 25.0,
+    "lon": -86.9042726,
+    "lat": 40.4234745,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "main_ridge_mid",
+    "u": 6.5,
+    "v": 11.0,
+    "lon": -86.9043401,
+    "lat": 40.4233595,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "main_ridge_s",
+    "u": 6.5,
+    "v": 5.0,
+    "lon": -86.9043691,
+    "lat": 40.4233102,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "front_gable",
+    "u": 2.5,
+    "v": 15.0,
+    "lon": -86.9043639,
+    "lat": 40.4234071,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "rear_wing_ne",
+    "u": 13.0,
+    "v": 16.0,
+    "lon": -86.9042461,
+    "lat": 40.4233766,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "rear_wing_se",
+    "u": 13.0,
+    "v": 4.0,
+    "lon": -86.904304,
+    "lat": 40.423278,
+    "dsm": null,
+    "dem": null
+  },
+  {
+    "name": "east_lawn",
+    "u": 22.0,
+    "v": 10.0,
+    "lon": -86.9041782,
+    "lat": 40.4232942,
+    "dsm": null,
+    "dem": null
+  }
+]
