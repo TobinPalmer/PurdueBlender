@@ -1,0 +1,482 @@
+{
+ "building_id": "potter_engineering",
+ "revision": "r04",
+ "asset_path": "modular/buildings/potter_engineering.blend",
+ "asset_sha256": "6d082f19a8f1907c0590a22f1e930e2c3b3b83f476d01e047a9ac60e6eab809c",
+ "expected_sha256": "6d082f19a8f1907c0590a22f1e930e2c3b3b83f476d01e047a9ac60e6eab809c",
+ "reviewer": "independent second-pass reviewer (primary, session round 2)",
+ "reviewed_at": "2026-12-09T10:21:01+00:00",
+ "review_type": "primary",
+ "review_mode": "exterior_and_interior",
+ "score": 8.9,
+ "score_unrounded": 8.9,
+ "max_score": 10,
+ "criteria": {
+  "windows_and_openings": {
+   "max": 3.0,
+   "awarded": 2.6,
+   "deductions": [
+    {
+     "points": 0.25,
+     "reason": "F2/F3 precast windows are 1.20 m wide x 0.60 m tall (2:1, 74% of the 1.63 m bay, 0.72 m2). In the near-frontal archives_166 photo the F2 windows measure about 0.88 x 0.74 m (about 1.2:1, 55% of the bay; scale from the 4.27 m floor pitch); the study text gives 5.4 sf (0.50 m2) windows. About 200 windows on all four precast faces read as horizontal slits instead of near-square openings.",
+     "evidence": "archives_166 (crop: cache crops/a166_north.jpg), study_text p.48/116/140",
+     "view": "cmp_precast_window_size.jpg, rv_north_close, rv_south_terrace"
+    },
+    {
+     "points": 0.1,
+     "reason": "D-tower slots on the straight east walls are 0.30 m wide; sv_southeast_entry_2017 measures them about 0.5 m wide x 1.1 m tall (scale from the 19 m tower height). The count (1 per floor, F2 and F3) is right.",
+     "evidence": "sv_southeast_entry_2017, purdue_exterior_full",
+     "view": "cmp_se_entry.jpg, rv_se_dscf1157"
+    },
+    {
+     "points": 0.05,
+     "reason": "Window positions on the NW and south-projection F2/F3 brick faces are estimates with no photo (coverage gap). Supported points are reduced.",
+     "evidence": "coverage_matrix.md gap list, change_log r04 uncertainties",
+     "view": "rv_south_proj_sw, rv_nw_loading"
+    }
+   ]
+  },
+  "signature_architecture": {
+   "max": 2.5,
+   "awarded": 2.2,
+   "deductions": [
+    {
+     "points": 0.15,
+     "reason": "The precast egg-crate reads shallow and flat. In DSCF1157 and the terrace photo the fins and floor ledges throw deep, full-height shadow cells. The model's fins (about 0.41 m) throw thin shadows.",
+     "evidence": "purdue_exterior_full (crop dscf_east.jpg), study_terrace_panels",
+     "view": "cmp_dscf1157_east.jpg, cmp_terrace_south.jpg"
+    },
+    {
+     "points": 0.1,
+     "reason": "Entrance approaches are simplified. The SE entrance in DSCF1157 and sv_southeast_entry has a broad multi-flight stair with brick cheek walls up to the canopy; the model has a small stoop. The brick-walled ramp with stone caps (study_ramp) is not identifiable in the model.",
+     "evidence": "purdue_exterior_full, sv_southeast_entry_2017, study_ramp",
+     "view": "cmp_dscf1157_east.jpg, cmp_se_entry.jpg, rv_ne_archives166"
+    },
+    {
+     "points": 0.05,
+     "reason": "Loading dock bollards: the photo shows about 4 bollards in a tight row beside a railed walk at the left of the dock; the model spreads 5 across the platform face.",
+     "evidence": "study_loading_dock",
+     "view": "cmp_loading_dock.jpg, rv_nw_loading"
+    }
+   ]
+  },
+  "proportions_massing_roof": {
+   "max": 2.0,
+   "awarded": 1.9,
+   "deductions": [
+    {
+     "points": 0.05,
+     "reason": "The penthouse north and east faces and the hidden tower sides have no photo; their massing comes from LiDAR only (coverage gap).",
+     "evidence": "lidar_2018, ecn_cam18_west_2015 (W/S faces only)",
+     "view": "rv_roof_oblique_se, official roof"
+    },
+    {
+     "points": 0.05,
+     "reason": "The roof plan matches the 2023 ortho (fan clusters NE 8 and E 4, penthouse strip and arm, west roof step). The small vent/hatch pattern on the west roof and the north-roof parapet step are slightly simplified.",
+     "evidence": "indianamap_ortho_2023",
+     "view": "official/roof.png, rv_roof_oblique_se"
+    }
+   ]
+  },
+  "materials_colour": {
+   "max": 1.5,
+   "awarded": 1.35,
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "The brick is one uniform tiled texture. It lacks the pale horizontal stone/soldier course lines at floor levels that are visible on the NE bay and tower in cam68 2020. The precast is very smooth and uniform.",
+     "evidence": "ecn_cam68_ne_2020, archives_166",
+     "view": "cmp_cam68_ne.jpg, rv_ne_tower_slots"
+    },
+    {
+     "points": 0.05,
+     "reason": "The precast tone renders cool grey-cream. Photos show a warmer tan-beige aggregate (archives_166, DSCF1157).",
+     "evidence": "archives_166, purdue_exterior_full",
+     "view": "cmp_archives_166.jpg, cmp_dscf1157_east.jpg"
+    }
+   ]
+  },
+  "consistency": {
+   "max": 1.0,
+   "awarded": 0.85,
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "The modeler's matched comparison cameras are poorly registered (archives_166, sv_north_panels, terrace_panels, purdue_exterior: too close or wrong position), so they do not demonstrate the match. The reviewer's own cameras were needed.",
+     "evidence": "audit/potter_engineering/second_pass/r04/comparisons/*",
+     "view": "contact_comparisons.jpg vs reviewer cmp_*.jpg"
+    },
+    {
+     "points": 0.05,
+     "reason": "The official roof view crops the building (the south and east parts fall outside the frame), so the roof cannot be checked in one image.",
+     "evidence": "r04 official roof.jpg",
+     "view": "renders/official/roof.png"
+    }
+   ]
+  }
+ },
+ "evidence": [
+  "cmp_archives_166.jpg",
+  "cmp_dscf1157_east.jpg",
+  "cmp_cam18_west.jpg",
+  "cmp_cam68_ne.jpg",
+  "cmp_nw_loading.jpg",
+  "cmp_loading_dock.jpg",
+  "cmp_terrace_south.jpg",
+  "cmp_se_entry.jpg",
+  "cmp_precast_window_size.jpg",
+  "contact_reviewer.jpg",
+  "viewpoint_coverage.json"
+ ],
+ "reviewed_views": [
+  "rv_ne_archives166",
+  "rv_se_dscf1157",
+  "rv_dock_under_canopy",
+  "rv_nw_loading",
+  "rv_west_cam18_like",
+  "rv_ne_cam68_like",
+  "rv_ne_tower_slots",
+  "rv_se_tower_slots",
+  "rv_west_brick_triplets",
+  "rv_south_terrace",
+  "rv_north_close",
+  "rv_roof_oblique_se",
+  "rv_south_proj_sw",
+  "rv_glz_east_storefront",
+  "rv_glz_north_F2",
+  "rv_glz_west_room141",
+  "official: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west",
+  "modeler r04 contact_official.jpg, contact_comparisons.jpg, details/"
+ ],
+ "window_count_table": [
+  {
+   "facade": "North precast (y 51.75)",
+   "floor": "F2 / F3",
+   "reference": "18 modules (plan fin ticks; archives_166 and sv_north_panels partial)",
+   "model": "18 / 18",
+   "match": "count yes; size no (1.20x0.60 vs ~0.88x0.74)"
+  },
+  {
+   "facade": "North brick base",
+   "floor": "F1",
+   "reference": "1 small square window per brick bay (archives_166)",
+   "model": "1 per bay",
+   "match": "yes"
+  },
+  {
+   "facade": "East precast (x 58.3)",
+   "floor": "F2 / F3",
+   "reference": "~30 modules (DSCF1157 fin count, plan ticks)",
+   "model": "30 / 30",
+   "match": "count yes; size no"
+  },
+  {
+   "facade": "East F1 (Malott 102)",
+   "floor": "F1",
+   "reference": "3 full-bay storefronts k1-k3 (DSCF1157, plan p.53)",
+   "model": "3 storefronts + small windows elsewhere",
+   "match": "yes"
+  },
+  {
+   "facade": "South precast (y 2.15)",
+   "floor": "F2 / F3",
+   "reference": "14 modules (terrace photo, plan ticks)",
+   "model": "14 / 14",
+   "match": "count yes; size no"
+  },
+  {
+   "facade": "South F1 storefront",
+   "floor": "F1",
+   "reference": "7 brick-pier bays of dark glazing (terrace photo)",
+   "model": "7",
+   "match": "yes"
+  },
+  {
+   "facade": "West precast",
+   "floor": "F2 / F3",
+   "reference": "14 modules + 2-module strip (cam18, plan ticks)",
+   "model": "14 + 2",
+   "match": "yes (cam18 resolution only)"
+  },
+  {
+   "facade": "West brick zone (x 8.7)",
+   "floor": "F1 / F2 / F3",
+   "reference": "2 triplets per floor (cam18 F2/F3; plan + CAD p.175 F1)",
+   "model": "2 triplets each floor (6 per floor)",
+   "match": "yes"
+  },
+  {
+   "facade": "NW brick wall above dock (y 42)",
+   "floor": "F2 / F3",
+   "reference": "a pair of small windows per floor (sv_northwest_loading)",
+   "model": "2 / 2 + dock door and roll-up door at F1",
+   "match": "yes"
+  },
+  {
+   "facade": "NE / SE tower straight east walls",
+   "floor": "F2 / F3",
+   "reference": "1 slot per floor (DSCF1157, sv_southeast_entry, cam68)",
+   "model": "1 / 1 each tower",
+   "match": "count yes; width 0.30 vs ~0.5 m"
+  },
+  {
+   "facade": "Tower curved walls",
+   "floor": "all",
+   "reference": "0 openings",
+   "model": "0",
+   "match": "yes"
+  },
+  {
+   "facade": "Penthouse strip / arm",
+   "floor": "PH",
+   "reference": "fins, no windows (cam18); arm brick, windowless",
+   "model": "same",
+   "match": "yes (N/E faces unphotographed)"
+  }
+ ],
+ "findings": [
+  {
+   "facade_or_feature": "All precast faces: F2/F3 windows",
+   "problem": "Windows are 1.20 x 0.60 m horizontal slits; the photo measures about 0.88 x 0.74 m (55% of bay) and the study gives 5.4 sf.",
+   "required_correction": "Resize every precast window to about 0.88-0.90 m wide x 0.72-0.75 m tall, keeping the head at the band (F2 head 6.25 -> sill about 5.50; F3 head 10.50 -> sill about 9.75); recheck against archives_166 with a registered camera.",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Precast egg-crate (E/S/N)",
+   "problem": "Fins and ledges read shallow; photo shadows are much deeper.",
+   "required_correction": "Deepen the fin and floor-ledge projection (about 0.6-0.7 m clear of the recessed panel) so the egg-crate shadow cells match DSCF1157/terrace.",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "D-tower slots",
+   "problem": "Slots are 0.30 m wide; the photo reads about 0.5 m wide x 1.1 m tall.",
+   "required_correction": "Widen the four slots to about 0.45-0.5 m and keep 1.1 m height and position.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "SE and NE entrance approaches",
+   "problem": "The SE entrance has a small stoop instead of the broad multi-flight stair with brick cheek walls; the brick-walled ramp with stone caps (study_ramp) is not identifiable.",
+   "required_correction": "Model the SE broad stair and landing with brick cheek walls and rails per DSCF1157/sv_southeast_entry, and the brick-walled ramp per study_ramp at its entrance (locate from the civil plan p.67).",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Brick and precast materials",
+   "problem": "Uniform brick with no floor-level pale course lines; precast too cool grey and smooth.",
+   "required_correction": "Add thin pale course bands at floor levels on the tower/bay brick (cam68) and warm the precast toward tan-beige with subtle aggregate variation.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "NW loading dock",
+   "problem": "5 bollards spread across the platform; the photo shows about 4 in a tight row beside a railed walk.",
+   "required_correction": "Re-place the bollards as a tight row beside the railed walk at the west end of the dock per study_loading_dock.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Comparison evidence",
+   "problem": "The modeler's matched cameras are not registered to the photos; the official roof view crops the building.",
+   "required_correction": "Re-register the matched cameras (archives_166, sv_north_panels, terrace, purdue_exterior) and make the roof framing show the whole building.",
+   "priority": "medium"
+  }
+ ],
+ "uncertainties": [
+  "Precast window size is measured from one near-frontal photo (archives_166) at about 10% accuracy; sv_northwest is too oblique to confirm. 5.4 sf from the study text supports a smaller window than modelled.",
+  "Penthouse north/east faces, the south-projection west face and NW F2/F3 window positions have no photos.",
+  "Location of the study_ramp brick-walled ramp is not confirmed by the reviewer."
+ ],
+ "gates": {
+  "identity": {
+   "result": "pass",
+   "evidence": "SHA-256 of modular/buildings/potter_engineering.blend matched 6d082f19... at the start and the end of the review; scene Building_potter_engineering, collection Asset_potter_engineering, root AssetRoot_potter_engineering (cache fresh_open.json)."
+  },
+  "reference_coverage": {
+   "result": "pass",
+   "evidence": "Every main face has at least one photo (N: archives_166, sv_north_panels; E: DSCF1157, cam68; S: terrace photo, sv_south_distant; W: cam18 2015; NW dock: sv_northwest, study_loading_dock; roof: 2023 ortho + LiDAR). Gaps (penthouse N/E faces, south-projection west face, NW F2/F3 window positions) are listed in viewpoint_coverage.json and reduce supported points."
+  },
+  "no_unresolved_material_discrepancy": {
+   "result": "fail",
+   "evidence": "The precast window size/proportion on all four precast faces (about 200 windows: 1.20 x 0.60 m modelled vs about 0.88 x 0.74 m measured in archives_166 and 5.4 sf documented) is a measurable, facade-wide discrepancy that is still open; see cmp_precast_window_size.jpg."
+  },
+  "reopen": {
+   "result": "pass",
+   "evidence": "Fresh open of a byte-identical copy in Blender 5.2.3 LTS (file version 5.2.45, not 5.3): 162 objects, 160 meshes, no errors; all 13 official views and 28 reviewer views rendered."
+  },
+  "collection": {
+   "result": "pass",
+   "evidence": "All objects are in Asset_potter_engineering under AssetRoot_potter_engineering at identity transform; no stray scene objects."
+  },
+  "portability": {
+   "result": "pass",
+   "evidence": "No linked libraries, no external images, no objects without material (fresh_open.json)."
+  },
+  "no_footprint_regression": {
+   "result": "pass",
+   "evidence": "World bounds x 0.36..58.80, y -8.185..59.37, z 0..18.98 agree with r03 (y min -8.07 -> -8.185 from the 0.15 m window hoods only); the plan outline matches the 2023 ortho."
+  }
+ },
+ "acceptance_threshold": 9.5,
+ "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+ "accepted": false,
+ "interior": {
+  "score": 9.1,
+  "score_unrounded": 9.1,
+  "max_score": 10,
+  "criteria": {
+   "floor_levels_slabs": {
+    "max": 3.0,
+    "awarded": 2.95,
+    "deductions": [
+     {
+      "points": 0.05,
+      "reason": "F1/F2/F3 slabs and ceilings are consistent with the window heads in the y=20 section. The penthouse mechanical floor and stair 4S04 have no dedicated interior view to verify.",
+      "evidence": "plans_2016 p.57 floor-to-floor 14'-0\"",
+      "view": "rv_cut_y20_north, rv_cut_x35_east"
+     }
+    ]
+   },
+   "layout_follows_evidence": {
+    "max": 3.0,
+    "awarded": 2.75,
+    "deductions": [
+     {
+      "points": 0.1,
+      "reason": "Much of F1 is unfurnished: open area 160, which interior_layout.md says is furnished as lab benches, is mostly bare, and the north rooms 127/136 are empty boxes.",
+      "evidence": "interior_layout.md F1",
+      "view": "rv_cut_F1_oblique, rv_cut_y20_north"
+     },
+     {
+      "points": 0.05,
+      "reason": "The drone arena now sits over the northern west-window triplet (x 9.25-12.75, y 28-33.6). This agrees with dronearena.png but contradicts the coordinates in interior_layout.md (y 30.7-35.4, north of the triplet); the documentation is not reconciled.",
+      "evidence": "smart_lab_facilities dronearena.png, interior_layout.md line 70",
+      "view": "cmp_room141.jpg"
+     },
+     {
+      "points": 0.05,
+      "reason": "Rooms 254/256, which have a documented exposed waffle slab and strip lights, are not modelled as such (only 337 is).",
+      "evidence": "study_potr_interior_labs p.232-233",
+      "view": "rv_cut_F2_oblique"
+     },
+     {
+      "points": 0.05,
+      "reason": "Of room 141 (3,278 sf), only a small square carpeted SMART-lab patch is fitted out; the rest of the L-shaped room reads as generic VCT.",
+      "evidence": "interior_layout.md Room 141",
+      "view": "rv_cut_F1_oblique"
+     }
+    ]
+   },
+   "signature_interior_spaces": {
+    "max": 2.0,
+    "awarded": 1.65,
+    "deductions": [
+     {
+      "points": 0.15,
+      "reason": "The D-tower stairwell 'exposed aggregate' wall finish renders as a multicolour (pink/green/violet) confetti noise texture. It does not read as grey/tan exposed-aggregate concrete.",
+      "evidence": "study_text pp.159/188",
+      "view": "rv_int_tower_NE"
+     },
+     {
+      "points": 0.1,
+      "reason": "Room 141: the carpet reads as a large two-tone checkerboard, not the small-scale quarter-turn striped tan parquet tiles, and the walls are light grey, not cream/beige.",
+      "evidence": "smart_lab_facilities (dronearena, workbench frames)",
+      "view": "cmp_room141.jpg"
+     },
+     {
+      "points": 0.1,
+      "reason": "Furniture in Malott Commons, K.S. Fu 234 and room 141 is slab-built (flat board chairs and blocky sofas). It is plausible but not faithful.",
+      "evidence": "study text p.271 (teaming lounge, 50-seat room)",
+      "view": "rv_int_malott, rv_int_room234"
+     }
+    ]
+   },
+   "interior_materials_ceilings_lighting_glazing": {
+    "max": 2.0,
+    "awarded": 1.75,
+    "deductions": [
+     {
+      "points": 0.1,
+      "reason": "The D-tower stairwell is badly underlit; most of the flight and walls are near-black.",
+      "evidence": "-",
+      "view": "rv_int_tower_NE"
+     },
+     {
+      "points": 0.1,
+      "reason": "Room 337 renders dark, and its benches are tan/brown with black tops. The p.242 photo and interior_layout.md give red-orange casework for 337.",
+      "evidence": "study_potr_interior_labs p.242, interior_layout.md materials",
+      "view": "cmp_labs_205_337.jpg"
+     },
+     {
+      "points": 0.05,
+      "reason": "Corridor doors are plain oak slabs in dark frames, without the documented narrow vision lites or gold-on-black room signs.",
+      "evidence": "study_text pp.225/243",
+      "view": "rv_int_corridor_F2"
+     }
+    ]
+   }
+  },
+  "findings": [
+   {
+    "facade_or_feature": "D-tower stairwells",
+    "problem": "Exposed-aggregate walls render as a multicolour confetti texture, and the stair is near-black.",
+    "required_correction": "Replace with a grey/tan pebble exposed-aggregate material (neutral hue, small grain) and add a ceiling/landing fixture per floor so the flights read.",
+    "priority": "high"
+   },
+   {
+    "facade_or_feature": "Room 141 SMART lab",
+    "problem": "Giant two-tone checker carpet and grey walls; only a small patch fitted out.",
+    "required_correction": "Use a small-scale tan striped quarter-turn carpet tile (~0.5 m tiles) and cream/beige walls; extend the lab fit-out (benches, pegboards, printers) over the documented ~1,200 sf; reconcile arena coordinates in interior_layout.md with the model.",
+    "priority": "medium"
+   },
+   {
+    "facade_or_feature": "Room 337 waffle lab",
+    "problem": "Dark; casework tan instead of red-orange.",
+    "required_correction": "Give 337 red-orange base cabinets with black tops per p.242 and raise the strip-light output modestly.",
+    "priority": "medium"
+   },
+   {
+    "facade_or_feature": "F1 open area 160 / north rooms",
+    "problem": "Largely empty.",
+    "required_correction": "Furnish 160 with lab/workshop benches and the north rooms 127/136 with lab casework per interior_layout.md.",
+    "priority": "low"
+   },
+   {
+    "facade_or_feature": "Rooms 254/256",
+    "problem": "Documented waffle slabs not modelled.",
+    "required_correction": "Swap the dropped ceilings in 254/256 for exposed waffle with strip lights like 337.",
+    "priority": "low"
+   },
+   {
+    "facade_or_feature": "Corridors and furniture",
+    "problem": "Doors without vision lites/signs; slab-built chairs and sofas.",
+    "required_correction": "Add narrow vision lites and gold-on-black signs to corridor doors; give chairs/sofas simple seat/back/leg forms.",
+    "priority": "low"
+   }
+  ],
+  "evidence": [
+   "cmp_room141.jpg",
+   "cmp_labs_205_337.jpg",
+   "contact_reviewer_interior.jpg"
+  ],
+  "reviewed_views": [
+   "rv_int_malott",
+   "rv_int_room141_arena",
+   "rv_int_room205",
+   "rv_int_room234",
+   "rv_int_room337_waffle",
+   "rv_int_tower_NE",
+   "rv_int_corridor_F2",
+   "rv_cut_y20_north",
+   "rv_cut_x35_east",
+   "rv_cut_F1_oblique",
+   "rv_cut_F2_oblique",
+   "rv_cut_F3_oblique"
+  ],
+  "accepted": false,
+  "scope_exclusions": [
+   "Basement (finished floor -4.06 m) - documented in interior_layout.md 'Below grade (not modelled: sp_render ground constraint)'; not deducted.",
+   "Mezzanine M060 (-1.72 m) in basement room B060A - same documented exclusion; not deducted.",
+   "Below-grade stair/elevator runs (1S04, 1S05 flights, 1E01/1E02 basement stops) and the dock apron depression - same exclusion."
+  ]
+ },
+ "overall_accepted": false,
+ "valid": true,
+ "render_cache": "cache/potter_engineering/review_r04/renders (outside the repo, beside the working copy)"
+}

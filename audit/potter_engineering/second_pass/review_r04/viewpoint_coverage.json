@@ -1,0 +1,27 @@
+{
+ "building_id": "potter_engineering",
+ "revision": "r04",
+ "faces": {
+  "north_precast_and_brick_base": {"references": ["archives_166", "sv_north_panels_2017", "sv_north_entry_2017"], "reviewer_views": ["rv_ne_archives166", "rv_north_close", "rv_glz_north_F2"], "coverage": "good (near-frontal archives_166 gives window size)", "gaps": []},
+  "east_precast_and_F1": {"references": ["purdue_exterior_full", "purdue_exterior", "ecn_cam68_ne_2020", "sv_southeast_entry_2017"], "reviewer_views": ["rv_se_dscf1157", "rv_glz_east_storefront", "rv_ne_cam68_like"], "coverage": "good (oblique)", "gaps": []},
+  "south_precast_terrace_storefront": {"references": ["study_terrace_panels", "sv_south_distant_2017"], "reviewer_views": ["rv_south_terrace"], "coverage": "good", "gaps": []},
+  "south_projection_and_SW_stair": {"references": ["ecn_cam18_west_2015 (distant)", "indianamap_ortho_2023"], "reviewer_views": ["rv_south_proj_sw"], "coverage": "partial", "gaps": ["west face of the south projection has no ground photo"]},
+  "west_precast_and_brick_triplets": {"references": ["ecn_cam18_west_2015", "plans_2016 / CAD p.175"], "reviewer_views": ["rv_west_cam18_like", "rv_west_brick_triplets", "rv_glz_west_room141"], "coverage": "moderate (distant elevated webcam)", "gaps": ["no ground photo of the west face"]},
+  "nw_loading_dock_and_lean_to": {"references": ["sv_northwest_loading_2017", "study_loading_dock"], "reviewer_views": ["rv_nw_loading", "rv_dock_under_canopy"], "coverage": "good", "gaps": ["NW F2/F3 window positions on the brick west return are estimated"]},
+  "NE_SE_D_towers": {"references": ["archives_166", "ecn_cam68_ne_2020", "purdue_exterior_full", "sv_southeast_entry_2017"], "reviewer_views": ["rv_ne_archives166", "rv_se_dscf1157", "rv_ne_cam68_like"], "coverage": "good for the east/curved faces", "gaps": ["the reviewer's dedicated slot cameras missed; the slots were checked in rv_se_dscf1157 and rv_ne_archives166 instead", "tower back sides hidden"]},
+  "penthouse": {"references": ["ecn_cam18_west_2015", "lidar_2018", "indianamap_ortho_2023"], "reviewer_views": ["rv_west_cam18_like", "rv_roof_oblique_se"], "coverage": "W/S faces photo, N/E LiDAR only", "gaps": ["penthouse north and east faces unphotographed"]},
+  "roof": {"references": ["indianamap_ortho_2023", "esri_aerial", "lidar_2018"], "reviewer_views": ["official roof", "rv_roof_oblique_se"], "coverage": "good", "gaps": []}
+ },
+ "interior_spaces": {
+  "room_141_smart_lab": {"references": ["smart_lab_facilities"], "reviewer_views": ["rv_int_room141_arena", "rv_cut_F1_oblique"], "coverage": "photo"},
+  "room_205_lab": {"references": ["study_potr_interior_labs p.221"], "reviewer_views": ["rv_int_room205"], "coverage": "photo"},
+  "room_337_waffle_lab": {"references": ["study_potr_interior_labs p.242"], "reviewer_views": ["rv_int_room337_waffle"], "coverage": "photo"},
+  "rooms_254_256": {"references": ["study_potr_interior_labs p.232-233"], "reviewer_views": ["rv_cut_F2_oblique"], "coverage": "photo; not modelled as waffle"},
+  "malott_commons": {"references": ["study_text p.271, plan p.53"], "reviewer_views": ["rv_int_malott", "rv_glz_east_storefront"], "coverage": "text + plan only"},
+  "ks_fu_234": {"references": ["study_text p.271, plan p.54"], "reviewer_views": ["rv_int_room234"], "coverage": "text + plan only"},
+  "d_tower_stairs": {"references": ["study_text pp.159/188"], "reviewer_views": ["rv_int_tower_NE"], "coverage": "text only"},
+  "corridors": {"references": ["study_text pp.128/225/243"], "reviewer_views": ["rv_int_corridor_F2"], "coverage": "text + photo of doors"},
+  "penthouse_mechanical": {"references": ["plan p.56"], "reviewer_views": [], "coverage": "not separately rendered"}
+ },
+ "gaps_reducing_points": ["NW F2/F3 window positions (windows -0.05)", "penthouse N/E faces (massing -0.05)", "penthouse interior not verified (floors -0.05)"]
+}
