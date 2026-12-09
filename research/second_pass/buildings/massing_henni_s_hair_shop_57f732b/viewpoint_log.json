@@ -1,0 +1,148 @@
+{
+  "building_id": "massing_henni_s_hair_shop_57f732b",
+  "coordinate_frame": "campus world coordinates retained directly (placement_transform = 'identity; object coordinates retained in campus world space'; metres, +X east, +Y north, +Z up above reference East Northwestern Ave sidewalk Class-2 ground datum Z0 = 184.654 m NAVD88 / 605.82 ftUS), anchored on verified OSM way/116427257 corners P0_SW=(462.379,-309.491), P1_SE=(474.176,-309.580), P2_NE=(474.219,-303.317), P3_NW=(462.489,-303.017)",
+  "placement_origin_xy_m": null,
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_ESRI_2023_Z20",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [468.3, -306.3, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "main_ew_gable_roof_ridge_and_slopes",
+        "south_slope_skylight_and_east_blade_sign_arm",
+        "north_1.45m_pedestrian_alley_and_corner_awning_return",
+        "south_zero_lot_line_abutment_with_123_127_northwestern",
+        "west_rear_1s_vestibule_and_parcel_parking_court"
+      ],
+      "limitations": "Near-nadir 0.0762 m/px (3-inch) leaf-off winter orthophoto; documents horizontal roof/alley/parcel layout and +0.87 m E / +0.17 m N datum offset relative to OSM way/116427257."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [468.3, -306.3, 1000.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "east_sidewalk_class2_ground_datum_184.654m_navd88",
+        "north_and_south_29.2deg_gable_roof_planes_eave_7.42m_ridge_9.22m",
+        "east_storefront_awning_2.97m_and_north_corner_return_awning_3.03m",
+        "west_rear_1s_vestibule_4.50m_and_grade_rise_0.95m",
+        "neighbor_roof_constraints_117_and_123_127_northwestern"
+      ],
+      "limitations": "QL2 airborne LiDAR (41,860 cropped points from in2018_30001885_12.copc.laz; 183 main-roof inliers with RMSE 0.041-0.070 m); does not resolve vertical window mullions."
+    },
+    {
+      "view_id": "V03_IGIO_2013_3INCH_SLIGHT_EAST_AERIAL",
+      "source_id": "S03",
+      "type": "slight_oblique_orthophoto_series",
+      "capture_date": "2005 / 2013 / 2018 / 2023",
+      "approx_campus_xyz_m": [485.0, -306.3, 900.0],
+      "compass_bearing_deg": 270.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "north_and_south_rectangular_roof_skylights",
+        "three_ridge_plumbing_vent_stacks_and_six_static_box_vents",
+        "east_gable_full_triangle_including_centered_3f_attic_window_and_2f_pair",
+        "east_projecting_blade_sign_at_s_2.72m_and_sub_sill_ac_unit",
+        "west_rear_1s_stair_vestibule_and_sw_hvac_condenser"
+      ],
+      "limitations": "2013 3-inch (0.076 m/px) sensor angle slightly east of nadir exposes the entire East gable peak and centered 3F attic window missed by street-level cropping in S05."
+    },
+    {
+      "view_id": "V04_OFFICIAL_2025_SE_STOREFRONT_OBLIQUE",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "ca. 2023-2025",
+      "approx_campus_xyz_m": [477.4, -309.2, 1.55],
+      "compass_bearing_deg": 322.0,
+      "blender_camera_estimate": {
+        "image_size": [1600, 821],
+        "location_campus_xyz_m": [477.4, -309.2, 1.55],
+        "target_campus_xyz_m": [474.1, -306.1, 1.45],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 26.0,
+        "note": "Pedestrian eye-level close oblique on Northwestern Ave sidewalk just SE of P1_SE looking NW across the entire 1F storefront toward the North alley stairs."
+      },
+      "faces_covered": [
+        "east_1f_warm_cream_running_bond_brick_and_charcoal_rowlock_sills",
+        "east_1f_south_2.30m_display_window_flush_0.94m_door_transom_and_north_2.00m_window",
+        "door_and_window_vinyl_typography_and_neon_open_sign",
+        "open_steel_truss_awning_soffit_and_round_drum_lights"
+      ],
+      "limitations": "Tight 1F storefront framing crops above the awning valance (Z ~ 3.0 m); neutral daylight provides primary color reference for brick, sills, and aluminum."
+    },
+    {
+      "view_id": "V05_2022_NE_STREET_OBLIQUE_GABLE_AND_ALLEY",
+      "source_id": "S05",
+      "type": "ground_photo",
+      "capture_date": "2022-03-25 (post date)",
+      "approx_campus_xyz_m": [478.2, -301.9, 1.60],
+      "compass_bearing_deg": 232.0,
+      "blender_camera_estimate": {
+        "image_size": [749, 514],
+        "location_campus_xyz_m": [478.2, -301.9, 1.60],
+        "target_campus_xyz_m": [472.6, -306.2, 3.85],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 24.0,
+        "note": "Wide-angle upward oblique on Northwestern Ave sidewalk NE of the North alley mouth looking WSW across both the East front gable and North pedestrian alley facade."
+      },
+      "faces_covered": [
+        "east_1f_storefront_and_black_awning_valance_lettering",
+        "east_brick_header_cap_3.88m_and_projecting_hennis_blade_sign",
+        "east_2f_two_segmental_arched_2lite_windows_sub_sill_ac_and_classical_eave_returns",
+        "north_1f_2.35m_brick_and_awning_return_1.54m_window_2_soffit_lights_and_blank_tan_wall",
+        "north_2f_single_white_sash_window_and_unbroken_western_lap_siding",
+        "south_exposed_upper_se_siding_wedge_above_123_northwestern"
+      ],
+      "limitations": "Top edge crops the East gable peak above Z ~ 7.5 m (resolved by S02 & S03); cool blue shadow shifts cream brick toward cool gray unless cross-calibrated against S04."
+    },
+    {
+      "view_id": "V06_NE_CORNER_INTERIOR_OUT_GLAZING",
+      "source_id": "S06",
+      "type": "interior_through_glazing_photo",
+      "capture_date": "ca. 2024-2025",
+      "approx_campus_xyz_m": [472.4, -305.2, 1.25],
+      "compass_bearing_deg": 42.0,
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "north_return_window_N1_1_and_east_north_window_E1_3_interior_corner_pier",
+        "north_alley_grade_and_adjacent_117_northwestern_stairs",
+        "ne_waiting_lounge_backing_visible_through_storefront_glass"
+      ],
+      "limitations": "Interior-out view used in exterior_only mode strictly to verify NE corner pier thickness, North return window alignment, and foreground objects visible through glazing."
+    },
+    {
+      "view_id": "V07_ARCHIVED_2011_WEST_REAR_WINDOW_AXIS",
+      "source_id": "S06",
+      "type": "interior_axial_photo_to_rear_wall",
+      "capture_date": "2011-02-08",
+      "approx_campus_xyz_m": [473.4, -306.3, 1.55],
+      "compass_bearing_deg": 271.0,
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "west_rear_wall_E3_1f_south_central_sunlit_window_and_nw_exit_hallway",
+        "south_party_wall_E0_and_north_alley_wall_E2_confirmed_zero_1f_side_windows"
+      ],
+      "limitations": "Archived official banner photo looking straight West through the salon; directly verifies zero ground-floor side windows behind the corner return and proves the sunlit 1F West rear window."
+    },
+    {
+      "view_id": "V08_WIKIMEDIA_OPPOSING_NORTHWESTERN_STREETSCAPE",
+      "source_id": "S07",
+      "type": "ground_context_photo",
+      "capture_date": "2005-09",
+      "approx_campus_xyz_m": [482.0, -318.0, 1.65],
+      "compass_bearing_deg": 65.0,
+      "focal_mm_35mm_equiv": 50.0,
+      "faces_covered": [
+        "opposing_128_136_northwestern_historic_red_brick_facade_reflected_in_S04_and_seen_in_S06"
+      ],
+      "limitations": "Faces ENE toward the opposite side of Northwestern Ave (20.2 m from 121 Northwestern); establishes streetscape context and confirms camera orientation of S04 and S06."
+    }
+  ]
+}
