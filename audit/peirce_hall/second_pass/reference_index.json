@@ -1,7 +1,7 @@
 {
   "building_id": "peirce_hall",
   "mode": "exterior-only (brief 1.6)",
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "dossier": "research/second_pass/buildings/peirce_hall/README.md",
   "findings": "research/second_pass/buildings/peirce_hall/second_pass_findings.md",
   "coverage_matrix": "research/second_pass/buildings/peirce_hall/coverage_matrix.md",
@@ -23,13 +23,30 @@
       "local_path": "audit/peirce_hall/second_pass/sources/purdue_events_peirce_west_original_1200x799.jpg",
       "legacy_card_path": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
       "faces": ["west", "low_zone_west"],
-      "viewpoint": {"pos_local_m": [-47.3, 3.6, 1.6], "heading_deg": 90.0, "pitch_deg": 2.0, "scale_px_per_m": 36.5},
-      "use": "Full-res (36.5 px/m) west 3x3x3 schedule, muntin profiles, ~0.10 m blind-panel reveals, ~55 mm brick course pitch, calibrated brick/mortar/limestone/louvre sRGB samples",
+      "viewpoint": {"pos_local_m": [-32.83, 3.64, 2.15], "heading_deg": 90.14, "pitch_deg": 4.5, "focal_px": 486, "scale_px_per_m": 36.5},
+      "use": "Full-res (36.5 px/m) West 3x3x3 schedule, muntin profiles, ~0.10 m blind-panel reveals, ~55 mm brick course pitch, calibrated brick/mortar/limestone/louvre sRGB samples; 27-window camera fit extrapolates SW corner to y ~ -6.3..-6.5 m (confirming MainS colinearity with NotchN at y = -6.50 m)",
       "zooms": [
         "audit/peirce_hall/second_pass/evidence/p1/p1_zoom_ground_row.jpg",
         "audit/peirce_hall/second_pass/evidence/p1/p1_zoom_top_row.jpg",
         "audit/peirce_hall/second_pass/evidence/p1/p1_zoom_sw_low_zone.jpg"
       ]
+    },
+    {
+      "id": "OEP-PLAN-2026",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/PRCE-1st-floor.png",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/prce/",
+      "provider": "Purdue University Office of Emergency Preparedness (Public Building Emergency Plan, rev. 2026-04-03)",
+      "author": "Purdue University Physical Facilities / Administrative Operations",
+      "license": "Purdue public safety / facilities web publication",
+      "capture_date": "2026-04-03 (current BEP revision)",
+      "retrieved": "2026-12-09",
+      "native_px": [1059, 814],
+      "scale_px_per_m": 22.034,
+      "local_path": "audit/peirce_hall/second_pass/sources/purdue_oep_prce_1st_floor_plan_2026.jpg",
+      "annotated_sheet": "audit/peirce_hall/second_pass/sources/evidence_oep_1st_floor_registered_to_gis.jpg",
+      "faces": ["all_ground_floor_walls", "north_ground", "east_ground", "notch_north_ground", "wing_east_ground", "west_ground", "low_zone_plan", "main_south_wall_line"],
+      "viewpoint": null,
+      "use": "4.5 cm/px architectural CAD 1st-floor plan proving: (1) ZERO ground-floor windows on North-East (Rooms 177A/177/180), East (Rooms 180-184), NotchN (Rooms 184-195), and WingE (Rooms 152A/150); (2) ONE outward-swinging East exit door at y = +8.70 m (y +8.25..+9.16 m) between Rooms 180 & 181; (3) 3 ground windows on North Centre-West (Rooms 165/167, x = -9.46, -7.83, -6.22 m) and 2 glazed ground windows on North NW (Rooms 163/164, x = -14.64, -13.18 m); (4) MainS and NotchN are a single continuous colinear structural wall at y = -6.50 m; (5) Room 151 occupies the SW 1-storey mechanical enclosure with west exterior steps"
     },
     {
       "id": "PS-SIGN",
@@ -40,10 +57,11 @@
       "capture_date": "2014-04-01 16:31:42",
       "retrieved": "2026-10-30",
       "native_px": [2448, 3264],
-      "local_path": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg",
-      "faces": ["west (north end)", "north (NW group)"],
-      "viewpoint": {"pos_local_m": [-40.0, 34.0, 1.2], "heading_deg": 135.0, "pitch_deg": 8.0},
-      "use": "NW blank corner (~3.0 m), NW service door at x ~ -16.5 with broad ~1.15 m white surround and white upper louvre down to ~0.92 m, blind middle panels, sunlit brick colour"
+      "local_path": "audit/peirce_hall/second_pass/sources/commons_2014_psyc_sign_peirce_nw_1200x1600.jpg",
+      "neighbor_path": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg",
+      "faces": ["west (north & middle groups)", "north (NW group bays 1-2 & NW blank corner)"],
+      "viewpoint": {"pos_local_m": [-32.98, 29.91, 2.5], "heading_deg": 154.53, "pitch_deg": 23.22, "focal_px": 2891},
+      "use": "NW blank corner (~3.0 m), North NW Bay 1 grade-level louvred intake/service bay (white upper louvre panel z ~0.92..2.05 m + dark recessed lower opening) + edge of Bay 2 ground window, Bays 1-2 middle blind panels with limestone sills, Bays 1-2 top 6-over-6 windows, and West north/middle bays"
     },
     {
       "id": "WB-BANNER-2010",
@@ -55,9 +73,9 @@
       "retrieved": "2026-12-07",
       "native_px": [707, 300],
       "local_path": "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg",
-      "faces": ["north (NW group and centre-west group)"],
-      "viewpoint": {"pos_local_m": [-36.0, 32.0, 1.6], "heading_deg": 125.0, "pitch_deg": 2.0, "note": "estimate from Third St sidewalk"},
-      "use": "Unobscured ground-level view of North face west segment: proves BOTH the NW 3-bay group (door+louvre + 2 double-hung windows) AND the previously unverified centre-west 3-bay group (3 white double-hung windows at x ~ -11.04, -9.50, -7.96 behind low hedge); diffuse brick colour sample"
+      "faces": ["west (north & middle ground groups, receding south)", "north (blank NW corner return only)"],
+      "viewpoint": {"pos_local_m": [-28.0, 26.0, 1.6], "heading_deg": 168.0, "pitch_deg": 1.0, "note": "RE-ATTRIBUTED in review_r02: looks SSE down University St sidewalk past PSYC sign toward yellow hydrant & CL50 columns; depicts WEST face, NOT North centre-west"},
+      "use": "Confirms West face ground row (Bay 1-2 glazed, Bay 3 at y=+7.16 white upper louvre over glass, Bays 4-6 glazed behind low hedge), blank NW return of North face, and diffuse shaded brick/base colour"
     },
     {
       "id": "WB-BLDG1-2002",
@@ -69,9 +87,9 @@
       "retrieved": "2026-12-07",
       "native_px": [372, 371],
       "local_path": "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg",
-      "faces": ["north (NW group and lower centre-west bays)"],
-      "viewpoint": {"pos_local_m": [-34.0, 29.0, 1.6], "heading_deg": 135.0, "pitch_deg": 8.0},
-      "use": "Sunlit view of North NW 3-bay group across all 3 tiers (3 top 6-over-6, 3 middle blind recessed panels with pale sills, door+2 ground windows) plus partial centre-west ground windows; independent sunlit brick colour cross-check"
+      "faces": ["west (north 3-bay group across all 3 rows + partial middle ground group)"],
+      "viewpoint": {"pos_local_m": [-29.0, 25.0, 1.6], "heading_deg": 160.0, "pitch_deg": 8.0, "note": "RE-ATTRIBUTED in review_r02: depicts WEST face north group behind PSYC sign looking SSE, NOT North face"},
+      "use": "Independent sunlit colour cross-check on West north 3-bay group (3 top 6-over-6, 3 middle blind panels + stone sills, Bay 3 louvred upper sash on ground)"
     },
     {
       "id": "SC-SV",
@@ -82,9 +100,10 @@
       "capture_date": "2017-09",
       "retrieved": "2026-10-29",
       "local_path": "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png",
-      "faces": ["north (east segment, x 7.2..17.3)", "east (north group)"],
+      "review_crop_path": "audit/peirce_hall/second_pass/review_r01/cmp_scsv_zoom_ne_corner.jpg",
+      "faces": ["north (east segment, x 4.67..19.63)", "east (north group, y 6..12.71)"],
       "viewpoint": {"pos_local_m": [58.6, 31.6, 2.5], "heading_deg": 240.0, "pitch_deg": 12.0},
-      "use": "Proves North face east segment has 6 real tall white-framed glazed middle-row windows (3+3) and 6 top-row windows, matching the East-face window family"
+      "use": "Proves North-East segment has 6 tall white-framed glazed middle windows (3+3) + 6 top windows AND solid windowless brick ground wall (with small dark utility plaque at x ~ +12.55 m); proves East north group has solid brick below outer bays and recessed East exit door top behind iron railing at y ~ +8.70 m"
     },
     {
       "id": "SC-N-FAR",
@@ -101,7 +120,51 @@
       ],
       "faces": ["east (north group and partial middle group)"],
       "viewpoint": {"pos_local_m": [83.0, 27.0, 2.5], "heading_deg": 240.0, "pitch_deg": 5.0},
-      "use": "Confirms real tall glazed middle-row windows on East north group and north bays of East middle group"
+      "use": "Confirms tall glazed middle-row windows on East north group and north bays of East middle group"
+    },
+    {
+      "id": "EARCH-2617",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2617/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives pbuildings/2617)",
+      "author": "Dave Umberger / Purdue University News Service",
+      "license": "Purdue e-Archives public digital collection reference",
+      "capture_date": "2007-10-30",
+      "retrieved": "2026-12-08",
+      "native_px": [2400, 1503],
+      "local_path": "audit/peirce_hall/second_pass/sources/earchives_2617_2007_sse_aerial_oblique_1600.jpg",
+      "detail_crop_path": "audit/peirce_hall/second_pass/sources/earchives_2617_2618_2007_south_elevations_crop.jpg",
+      "faces": ["main_south", "projection_south", "wing_south_roof_step", "wing_east", "notch_north_wall", "east (grazing)", "roof"],
+      "viewpoint": {"pos_local_m": [71.17, -225.08, 108.06], "heading_deg": 351.45, "pitch_deg": -22.19, "focal_px": 1646},
+      "use": "Direct real-photo proof of entire south side: MainS 3 top 6-over-6 windows, ProjS windowless off-white cladding (mean sRGB 226,217,207) with dark bronze/charcoal sheet-metal cap flashing (mean sRGB 145,134,125, NOT pale limestone), Wing roof dark metal cap & step onto CL50 roof, NotchN 4+3 top windows + 3 east tall glazed middle windows + blind brick under west 4, and mottled weathered grey roof membrane"
+    },
+    {
+      "id": "EARCH-2618",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2618/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives pbuildings/2618)",
+      "author": "Dave Umberger / Purdue University News Service",
+      "license": "Purdue e-Archives public digital collection reference",
+      "capture_date": "2007-10-30",
+      "retrieved": "2026-12-08",
+      "native_px": [2400, 1506],
+      "local_path": "audit/peirce_hall/second_pass/sources/earchives_2617_2618_2007_south_elevations_crop.jpg",
+      "faces": ["main_south", "projection_south", "wing_roof", "notch_north_wall", "roof"],
+      "viewpoint": {"pos_local_m": [150.14, -1190.92, 448.35], "heading_deg": 353.12, "pitch_deg": -20.27, "focal_px": 6238},
+      "use": "Far SSE telephoto (~5 px/m) confirming MainS 3 top windows at x ~ -16.44, -14.84, -13.23 m (~0.5 m west of r02), SW corner at y ~ -6.5 m, ProjS pale cladding + dark perimeter cap, and NotchN 4+3 top + 3 east tall glazed middle windows"
+    },
+    {
+      "id": "EARCH-2621-2616",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2621/full/max/0/default.jpg",
+      "url_2616": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2616/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2621 & pbuildings/2616)",
+      "author": "Dave Umberger / Purdue University News Service",
+      "license": "Purdue e-Archives public digital collection reference",
+      "capture_date": "2007-10-30",
+      "retrieved": "2026-12-09",
+      "native_px": [[2464, 1662], [2400, 1587]],
+      "local_path": "audit/peirce_hall/second_pass/sources/earchives_2621_2616_2007_ene_and_wsw_crops.jpg",
+      "faces": ["east (upper/middle + NE ground door/alley glimpse)", "north (east segment upper/middle)", "main_south (west end)", "west (SW corner)"],
+      "viewpoint": {"pos_local_m": [210.0, 95.0, 95.0], "heading_deg": 245.0, "pitch_deg": -20.0, "note": "2621 from ENE behind Bell Tower; 2616 from WSW over University Hall"},
+      "use": "Opposing ENE & WSW real colour aerial obliques confirming East & NE tall glazed middle windows, sunken east walk step-down, and SW MainS/CL50 relationship"
     },
     {
       "id": "ORTHO-2013",
@@ -114,24 +177,25 @@
       "native_resolution_m": 0.0762,
       "local_path": "audit/peirce_hall/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
       "annotated_sheet": "audit/peirce_hall/second_pass/sources/evidence_2013_east_face_and_winge_annotated.jpg",
-      "faces": ["east (all 9 bays)", "wing_east (x +3.74, all 3 bays)", "roof", "notch_low_element"],
-      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 270.0, "note": "3-inch ortho with +X camera offset (dx_coping = -1.46 m, dy_coping = -0.08 m), exposing sunlit East and WingE walls"},
-      "use": "Proves East face has all 3x3=9 bays on top AND 3x3=9 real glazed windows on middle row (north, middle, and south groups); proves WingE (x +3.74) has a 3-bay glazed group at y = -7.75, -9.30, -10.85 (top + tall glazed middle windows, NOT 1 blind bay); shows east areaway iron railing and sunlit 0.88 m concrete pad in SE notch"
+      "colinearity_sheet": "audit/peirce_hall/second_pass/sources/evidence_mains_notchn_colinear_3way_ortho.jpg",
+      "faces": ["east (all 9 bays)", "wing_east (x +3.74, all 3 bays)", "roof", "notch_low_element", "main_south_coping_line"],
+      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 270.0, "note": "3-inch ortho with +X camera offset (dx_coping = -1.46 m, dy_coping = -0.08 m)"},
+      "use": "Proves East face 9 top + 9 tall glazed middle windows; WingE 3 top + 3 tall glazed middle windows at y = -7.75, -9.30, -10.85 m; NE sunken door railing (y +9.2..+11.8 m) & red fire Siamese (+12.2 m); 0.88 m SE notch concrete pad; MainS/NotchN colinearity at y = -6.50..-6.55 m"
     },
     {
       "id": "ORTHO-2023",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
       "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
       "author": "State of Indiana IGIO",
-      "license": "Public domain (State of Indiana open GIS framework data)",
+      "license": "Public domain",
       "capture_date": "2023-02-11 (leaf-off)",
       "retrieved": "2026-12-07",
       "native_resolution_m": 0.0762,
       "local_path": "audit/peirce_hall/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
       "annotated_sheet": "audit/peirce_hall/second_pass/sources/evidence_ortho_4way_projection_south.jpg",
       "faces": ["main_south_above_low_zone", "projection_south", "notch_north_wall", "wing_south_party_wall", "roof"],
-      "viewpoint": {"pos_local_m": [0.0, -400.0, 1500.0], "heading_deg": 0.0, "note": "3-inch leaf-off ortho with northward building lean (~16 deg)"},
-      "use": "Confirms MainS 3 top windows (x -15.97, -14.38, -12.77, pitch ~1.60 m) + 3 middle sill marks; ProjS uniform off-white windowless cladding; NotchN 4-bay blind-middle group (x ~5.4-10.0) + 3-bay glazed-middle group (x ~13.9-17.0); CL50 roof abutting WingS; membrane sRGB ~(99,97,97)"
+      "viewpoint": {"pos_local_m": [0.0, -400.0, 1500.0], "heading_deg": 0.0, "note": "3-inch leaf-off ortho with NNW building lean"},
+      "use": "Same-height SW-corner-registered MainS 3 top windows at x = -16.44, -14.84, -13.23 m (pitch 1.60 m) + 3 middle blind sill marks; ProjS windowless pale cladding; NotchN 4 blind-middle bays (5.39..10.01) + 3 glazed-middle bays (13.93..17.01); MainS/NotchN colinearity"
     },
     {
       "id": "ORTHO-2018",
@@ -144,9 +208,9 @@
       "native_resolution_m": 0.1524,
       "local_path": "audit/peirce_hall/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
       "annotated_sheet": "audit/peirce_hall/second_pass/sources/evidence_roof_units_2018_2013_registered.jpg",
-      "faces": ["roof", "wing_south_party_wall", "projection_roof"],
-      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 0.0, "note": "near-true-nadir ortho registered directly to GIS roof coping edges (px x 103..1086 = -19.65..+19.63 m, px y 98..722 = +12.71..-12.71 m; removes +0.5 m EPSG/LiDAR datum shift)"},
-      "use": "GIS-roof-edge-registered rooftop equipment (cross-verified on ORTHO-2013 3-in): NW unit chain x=-14.45..-12.95, y=+3.5..+9.9; SW fan (-10.9, -2.8) 1.4 m sq with x=-10.9 horizontal south flue over MainS coping; NE unit x=+3.4..+4.6, y=+8.4..+10.0 (+ low south hood y=+7.4..+8.4); SE small white vent (+5.8, +0.1) 0.6 m sq; membrane sRGB (108,109,98)"
+      "faces": ["roof", "wing_south_party_wall", "projection_roof", "psyc_connector"],
+      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 0.0, "note": "near-true-nadir ortho registered to GIS roof coping edges"},
+      "use": "GIS-coping-registered rooftop equipment positions, MainS/NotchN nadir colinearity, and mottled grey membrane sRGB (108,109,98)"
     },
     {
       "id": "ORTHO-2005",
@@ -159,36 +223,41 @@
       "native_resolution_m": 0.1524,
       "local_path": "audit/peirce_hall/second_pass/sources/indiana_gio_2005_ortho_6in_west_lean.jpg",
       "faces": ["west", "projection_west (x -10.0)"],
-      "viewpoint": {"pos_local_m": [-400.0, 0.0, 1500.0], "heading_deg": 90.0, "note": "6-inch ortho with -X camera offset exposing sunlit West face and ProjW"},
-      "use": "Proves ProjW (x -10.0, y -9.0..-7.0) is solid off-white windowless cladding matching ProjS"
+      "viewpoint": {"pos_local_m": [-400.0, 0.0, 1500.0], "heading_deg": 90.0},
+      "use": "Proves ProjW (x = -10.0, y = -9.0..-6.5) is solid off-white windowless cladding matching ProjS"
     },
     {
       "id": "EARCH-2770",
       "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2770/full/full/0/default.jpg",
-      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2770)",
       "author": "Purdue University Libraries",
       "license": "Purdue e-Archives public digital collection reference",
-      "capture_date": "c. 2005",
+      "capture_date": "2005-01-06",
       "retrieved": "2026-12-07",
       "native_px": [2000, 1362],
       "local_path": "audit/peirce_hall/second_pass/sources/earchives_2770_2005_se_aerial_oblique_crop.jpg",
       "faces": ["roofline", "south/east upper massing context"],
-      "viewpoint": {"pos_local_m": [260.0, -210.0, 95.0], "heading_deg": 308.0, "pitch_deg": -16.0, "note": "SE aerial oblique across Memorial Mall"},
-      "use": "Confirms Peirce Hall upper orange-red brick massing, continuous pale coping, and tight party-wall abutment behind CL50 north stair/roof mass"
+      "viewpoint": {"pos_local_m": [260.0, -210.0, 95.0], "heading_deg": 308.0, "pitch_deg": -16.0},
+      "use": "Contextual SE aerial across Memorial Mall"
     },
     {
-      "id": "SANBORN-1951",
+      "id": "SANBORN-1951-AND-BOT",
       "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0063/1500,4400,1900,1300/full/0/default.jpg",
-      "provider": "Library of Congress Geography and Map Division",
-      "author": "Sanborn Map Company",
-      "license": "Public domain / Library of Congress open digital collection",
-      "capture_date": "1951 (Lafayette / West Lafayette Sheet 63)",
-      "retrieved": "2026-12-07",
-      "native_px": [1900, 1300],
+      "bot_urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/23542",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/4250",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/5679",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/5929"
+      ],
+      "provider": "Library of Congress (Sanborn 1951 Sheet 63) & Purdue e-Archives Board of Trustees Minutes",
+      "author": "Sanborn Map Company / Purdue Board of Trustees",
+      "license": "Public domain / Purdue e-Archives",
+      "capture_date": "1951 / 1966-03-02 / 1980-11-21 / 1988-06-24 / 1989-05-05",
+      "retrieved": "2026-12-09",
       "local_path": "audit/peirce_hall/second_pass/sources/loc_sanborn_1951_sheet63_peirce_82b.jpg",
-      "faces": ["plan / historic phase footprint"],
+      "faces": ["plan / construction chronology"],
       "viewpoint": null,
-      "use": "Documents Biology Bldg 82B (Peirce Hall): built 1934, originally '1B' (1 high-bay storey + basement, 20' = 6.1 m), 'Fireproof Constr'n, Conc. Fl. & Rf., Br. Walls (16 in)', with central south neck (modern WingS) connecting to 1905 2B (32') wing; explains blind 2nd-floor bays and later 1980 3rd-floor/ProjS vertical addition"
+      "use": "Documents 1934 fireproof 1B (20') 82B base, 1966 $513k J. L. Simmons remodeling of Stanley Coulter Annex - North, 1980 addition & renaming to Peirce Hall, and 1989 Scholer Corp / Kettelhut razing of 1904 south wing & Class of 1950 construction"
     },
     {
       "id": "GIS-LIVE",
@@ -203,9 +272,9 @@
         "audit/peirce_hall/second_pass/sources/purdue_gis_prce_neighbors_2026.geojson",
         "audit/peirce_hall/second_pass/sources/purdue_gis_ada_entries_2026.geojson"
       ],
-      "faces": ["footprint", "wing_south_party_wall", "floor_levels"],
+      "faces": ["footprint", "wing_south_party_wall", "psyc_connector", "floor_levels"],
       "viewpoint": null,
-      "use": "Exact 13-decimal-place shared edge between PRCE (FID 506) and CL50 (FID 534) along y = -12.71 (x -18.80..+3.74); PRCE elevation fields in feet above datum: F01=9.5 ft (2.90 m), F02=26.1 ft (7.96 m), F03=36.6 ft (11.16 m), R=37.0 ft (11.28 m); confirms zero standalone ADA entrances on PRCE"
+      "use": "PRCE FID 506 exact 13-decimal shared edge with CL50 FID 534 along y = -12.71 (x -18.80..+3.74), PSYC FID 551 connector along y = +12.71 (x -4.670..+4.673), elevations F01=9.5 ft (2.90 m), F02=26.1 ft (7.96 m), F03=36.6 ft (11.16 m), R=37.0 ft (11.28 m), zero standalone PRCE ADA entries"
     },
     {
       "id": "LIDAR",
@@ -222,7 +291,7 @@
       ],
       "faces": ["roof", "all heights", "wing_south_party_wall", "low_zone", "notch_low_element"],
       "viewpoint": null,
-      "use": "Measured heights above grade (189.87 m NAVD88): main roof 10.81-10.85 m, coping 11.28-11.40 m, projection roof 10.90 m (edge 10.98-11.00 m), WingS continuous into CL50 at 11.02-11.03 m, low zone 3.11 m (edge 3.50 m), notch pad 0.88 m; +0.5 m eastward registration offset vs GIS noted"
+      "use": "Heights above grade (189.87 m NAVD88): main roof 10.81-10.85 m, coping 11.28-11.40 m, projection roof 10.90 m (edge 10.98-11.00 m), Wing roof 10.84 m stepping to CL50 main roof 10.17-10.25 m (northern CL50 curb/mechanical band 10.64-11.03 m), low zone 3.11 m (south curb 3.50 m), notch pad 0.88 m; MainS & NotchN south roof edges agree within 0.01-0.16 m in LiDAR Y"
     }
   ],
   "baseline_renders": "audit/peirce_hall/second_pass/baseline_next30/",
@@ -231,6 +300,12 @@
       "sp_render": "audit/peirce_hall/second_pass/r01/sp/",
       "matched_and_close_views": "audit/peirce_hall/second_pass/r01/views/",
       "comparisons": "audit/peirce_hall/second_pass/r01/comparisons/"
+    },
+    "r02": {
+      "sp_render": "audit/peirce_hall/second_pass/r02/sp/",
+      "matched_and_close_views": "audit/peirce_hall/second_pass/r02/views/",
+      "comparisons": "audit/peirce_hall/second_pass/r02/comparisons/",
+      "independent_review": "audit/peirce_hall/second_pass/review_r02/result.json"
     }
   },
   "builder": "modular/buildings/build_peirce_hall_second_pass.py",

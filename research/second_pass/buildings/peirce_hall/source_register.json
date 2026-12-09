@@ -1,17 +1,29 @@
 {
-  "review_date": "2026-12-07",
-  "earlier_checkpoint_date": "2026-10-30",
+  "review_date": "2026-12-09",
+  "earlier_checkpoint_dates": ["2026-10-30", "2026-12-07"],
   "stable_id": "peirce_hall",
   "sources": [
+    {
+      "id": "OEP-PLAN-2026",
+      "provider": "Purdue University Office of Emergency Preparedness (Public BEP)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/PRCE-1st-floor.png",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/prce/",
+      "local_file": "audit/peirce_hall/second_pass/sources/purdue_oep_prce_1st_floor_plan_2026.jpg",
+      "annotated_file": "audit/peirce_hall/second_pass/sources/evidence_oep_1st_floor_registered_to_gis.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "Revision 2026-04-03",
+      "format": "JPEG from 1059x814 PNG (101,538 B; registered @ 22.034 px/m = 4.5 cm/px)",
+      "sha256": "ff12dd1aa2b095d8d27a87df009c5073ab48bdc04eedc971a6c5bb3a3fa125ea",
+      "annotated_sha256": "f00bae062d8d03a7c85fd3bd0a16a4c5b17e6f19acd0144cd18052e53e34e496"
+    },
     {
       "id": "P1-ORIG",
       "provider": "Purdue Events (Localist API v2)",
       "url": "https://localist-images.azureedge.net/photos/40102458412925/original/dcd8f86af992cb56cc847a7bbf16fdaae69d1eff.jpg",
       "local_file": "audit/peirce_hall/second_pass/sources/purdue_events_peirce_west_original_1200x799.jpg",
-      "cache_original_sha256": "f4fd67b06f275d6d9474717a7a6a190fb7a6f8ca57900d827792b2bd750cc53b",
       "retrieved": "2026-12-07",
       "source_date": "Uploaded 2022-05-30T12:52:50-04:00; capture date/photographer unstated",
-      "format": "JPEG, 1200x799 (repo copy optimized JPEG 427,095 B)",
+      "format": "JPEG, 1200x799 (427,095 B)",
       "sha256": "9695b5eb24d57b390723e84341a79067aac0a6f1be9f543bfc9768ddadc782f0"
     },
     {
@@ -35,12 +47,55 @@
       "sha256": "95270a96b1e998f73507df0d74d05d55b11f186c25e8caed95ba74f4d3dd0855"
     },
     {
+      "id": "PS-SIGN",
+      "provider": "Wikimedia Commons (CC BY-SA 3.0, author Mickrine)",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Psychological_Sciences_Sign.JPG",
+      "local_file": "audit/peirce_hall/second_pass/sources/commons_2014_psyc_sign_peirce_nw_1200x1600.jpg",
+      "retrieved": "2026-10-30",
+      "source_date": "2014-04-01 16:31:42 (EXIF)",
+      "format": "JPEG, 1200x1600 upright (751,174 B; from 2448x3264 native)",
+      "sha256": "f52f4f4d86ceae9096ac42fe4717d23b3ea691e67c4c5c46e9c6288b784d18db"
+    },
+    {
+      "id": "EARCH-2617",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2617)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2617/full/max/0/default.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/earchives_2617_2007_sse_aerial_oblique_1600.jpg",
+      "detail_crop_file": "audit/peirce_hall/second_pass/sources/earchives_2617_2618_2007_south_elevations_crop.jpg",
+      "retrieved": "2026-12-08",
+      "source_date": "2007-10-30 (Dave Umberger, Purdue News Service)",
+      "format": "JPEG, 1600x1002 (612,109 B; from 2400x1503 IIIF)",
+      "sha256": "fad98552da36f4e74f3a9cbafbe795e4b7f45f5a5629a54e6a30498e6316aafb",
+      "detail_crop_sha256": "54b30d6bbe8ac2ff2428b1c0ad196b072df2109153f86a4a7f38ba124b220a22"
+    },
+    {
+      "id": "EARCH-2618",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2618)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2618/full/max/0/default.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/earchives_2617_2618_2007_south_elevations_crop.jpg",
+      "retrieved": "2026-12-08",
+      "source_date": "2007-10-30 (Dave Umberger, Purdue News Service)",
+      "format": "JPEG crop sheet, 1470x355 (121,526 B; from 2400x1506 IIIF)",
+      "sha256": "54b30d6bbe8ac2ff2428b1c0ad196b072df2109153f86a4a7f38ba124b220a22"
+    },
+    {
+      "id": "EARCH-2621-2616",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2621 & pbuildings/2616)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2621/full/max/0/default.jpg",
+      "url_2616": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2616/full/max/0/default.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/earchives_2621_2616_2007_ene_and_wsw_crops.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "2007-10-30 (Dave Umberger, Purdue News Service)",
+      "format": "JPEG crop sheet, 1430x545 (255,704 B; 1:1 native crops from 2464x1662 and 2400x1587 IIIF)",
+      "sha256": "928c6c875b4e3b8628d7a169d7deb1855f226157d4d94072947cbc1f8c2375e3"
+    },
+    {
       "id": "WB-BANNER-2010",
       "provider": "Internet Archive Wayback Machine / Purdue Dept. of Psychological Sciences",
       "url": "https://web.archive.org/web/20100403085544im_/http://www.psych.purdue.edu:80/images/stories/banners/Psych.png",
       "local_file": "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg",
       "retrieved": "2026-12-07",
-      "source_date": "Archived 2010-04-03; capture date <= 2010",
+      "source_date": "Archived 2010-04-03; depicts West face looking SSE (filename retained from 2026-12-07)",
       "format": "JPEG from 707x300 PNG",
       "sha256": "7293f84ab0f349c517e54e7f721aaa441c8353697d26f00cf17aee1d57b50898"
     },
@@ -50,7 +105,7 @@
       "url": "https://web.archive.org/web/20020326194732im_/http://psych.purdue.edu:80/gfx/building1.jpg",
       "local_file": "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg",
       "retrieved": "2026-12-07",
-      "source_date": "Archived 2002-03-26 (earliest 2001-02-02)",
+      "source_date": "Archived 2002-03-26 (earliest 2001-02-02); depicts West face north group looking SSE",
       "format": "JPEG, 372x371",
       "sha256": "fcae1ec0d827a18e8bd29ea7f24dec02609e41dec546137cb13170e3e9dd9e28"
     },
@@ -59,21 +114,24 @@
       "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
       "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
+      "annotated_file": "audit/peirce_hall/second_pass/sources/evidence_2013_east_face_and_winge_annotated.jpg",
+      "colinearity_file": "audit/peirce_hall/second_pass/sources/evidence_mains_notchn_colinear_3way_ortho.jpg",
       "retrieved": "2026-12-07",
       "source_date": "2013 statewide leaf-off 3-inch (0.0762 m/px) aerial orthophotography",
-      "format": "JPEG, 1250x850 (50x34 m @ 0.04 m/px)",
-      "sha256": "891fcd98bb0e52b24478f38ef37f8244437c74df526ceb7e604fada5e49490a6"
+      "format": "JPEG, 1250x850",
+      "sha256": "891fcd98bb0e52b24478f38ef37f8244437c74df526ceb7e604fada5e49490a6",
+      "colinearity_sha256": "0713b05eb51754df4d2252ea19ec07bb734973324434299fae596477186e8b38"
     },
     {
       "id": "ORTHO-2018",
       "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
       "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "annotated_roof_sheet": "audit/peirce_hall/second_pass/sources/evidence_roof_units_2018_2013_registered.jpg",
       "retrieved": "2026-12-07",
       "source_date": "2018 statewide leaf-off 6-inch (0.1524 m/px) true-nadir orthophotography",
       "format": "JPEG, 1250x850",
       "sha256": "d791af179f4febb71bc123cce250c53894092eacb66111a18bfbd51eaa119d6d",
-      "annotated_roof_sheet": "audit/peirce_hall/second_pass/sources/evidence_roof_units_2018_2013_registered.jpg",
       "annotated_roof_sheet_sha256": "949e929fc9292b608d47850b6929b1da4794e960882d123b28ee62005419b7b4"
     },
     {
@@ -98,12 +156,12 @@
     },
     {
       "id": "EARCH-2770",
-      "provider": "Purdue University Libraries e-Archives (pbuildings)",
+      "provider": "Purdue University Libraries e-Archives (pbuildings/2770)",
       "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2770/full/full/0/default.jpg",
       "local_file": "audit/peirce_hall/second_pass/sources/earchives_2770_2005_se_aerial_oblique_crop.jpg",
       "retrieved": "2026-12-07",
-      "source_date": "c. 2005 campus aerial oblique across Memorial Mall",
-      "format": "JPEG crop, 620x175 (from 2000x1362 IIIF)",
+      "source_date": "2005-01-06 campus aerial oblique across Memorial Mall",
+      "format": "JPEG crop, 620x175",
       "sha256": "e86d9dde64e9f1288d96343d425d94e0b263779d4d1c24a452b174f9b484d9d7"
     },
     {
@@ -115,6 +173,20 @@
       "source_date": "1951 Sanborn Fire Insurance Map, Lafayette/West Lafayette Sheet 63",
       "format": "JPEG, 1500x1026",
       "sha256": "62e6e639ef51d3e13b3fe76284eae790e23c4229c828fe8cb7ffdff77d4fd4e4"
+    },
+    {
+      "id": "BOT-MINUTES",
+      "provider": "Purdue University Libraries e-Archives (Board of Trustees Minutes)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/23542",
+      "additional_urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/4250",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/5679",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/5929"
+      ],
+      "local_file": "",
+      "retrieved": "2026-12-09",
+      "source_date": "1966-03-02, 1980-11-21, 1988-06-24, 1989-05-05",
+      "format": "JSON/Transcript via CONTENTdm API"
     },
     {
       "id": "GIS-LIVE",
