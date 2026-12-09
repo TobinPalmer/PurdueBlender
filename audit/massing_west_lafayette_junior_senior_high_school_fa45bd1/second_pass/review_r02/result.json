@@ -1,0 +1,242 @@
+{
+  "building_id": "massing_west_lafayette_junior_senior_high_school_fa45bd1",
+  "building_name": "West Lafayette Junior-Senior High School (WLJSHS, R183)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend",
+  "asset_sha256": "c16bc9025491b40ba3055e2dd6299fea863e67cafac255e1db877b19d12ab38e",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T15:02:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 9.1,
+  "exterior_score": 10.0,
+  "interior_score": 9.1,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "EXT-R1-2 resolved: 0/246 blocked exterior glazing; tall 2-story bronze-mullioned center bay is now centered directly above the East Grant St Main Entrance Portico with 5 classroom bays south and clear glazed double entry doors (solid brick pier removed, ext_02, ext_08); finished 2-story interiors sit behind West elevation windows (ext_09); 3-story Learning Stair curved curtain wall reveals the atrium & Media Center cleanly (ext_01)."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-3 resolved: WEST LAFAYETTE JUNIOR / SENIOR HIGH SCHOOL (ext_02) and JAMES R. GUY ACADEMIC WING (ext_03) converted to crisp transparent-alpha lettering mounted directly onto buff-brick and limestone panels with zero protruding matte backing slabs; darkened crisp MAIN ENTRANCE portico plaque (ext_08); NE Limestone Corner Tower wraps monolithically around corner with zero red-brick sliver (ext_01); campus deciduous trees upgraded to multi-scale fine foliage grounded in square limestone-curbed mulch planters."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-1 resolved: 100% watertight exterior shell across all 10 exterior views — NW loading bay & upper wall behind NW tower sealed with concrete dock, overhead rollup door & roof-grounded mechanical screen (ext_04); South Dining-Commons/Varsity-Gym junction and Door 12 west return completely sealed (ext_06); Central Academic Core upper West wall sealed (ext_09); SW Aux Gym/Dining Commons & East Wing roof steps sealed cleanly (ext_10) with continuous SE Varsity Gym parapet coping (ext_07)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich variegated red-brown brick, warm buff brick with crimson horizontal stripe, pale limestone precast panels, brushed aluminum curtain-wall mullions, crisp digital marquee graphics, and clean raised-look exterior typography directly on masonry."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +135.1s to +809.6s, 0 stale), watertight and consistent across all elevations and aerials, with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 9.1,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.7,
+        "deductions": [
+          "-0.30: In plan_01_campus_l1_cutaway.png and plan_02_east_academic_zoom.png, the newly added Central Student Commons/Guidance room (X=162..183, Y=978..1005), West Band/Classrooms (X=88..134, Y=978..1008), and upper Learning Stair landing render as solid pitch-black unlit/unclipped rectangles."
+        ],
+        "notes": "INT-R1-1 resolved across all eye-level rooms: Varsity Gym roof & corner sky gap 100% sealed (int_12); Locker Corridor ceiling-wall gap & right-edge sky sliver 100% sealed (int_05); Main Lobby & PAC Lobby ceiling gaps and Auditorium stage light slits 100% sealed (int_03, int_09, int_10); framed bronze doorway casings and dark baseboards added throughout."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.65,
+        "deductions": [
+          "-0.35: In int_01_learning_stair_atrium.png, the middle thick black diagonal stripe of the KJG atrium wall mural is drawn directly OVER the lettering, obliterating 'D' in 'RED DEVIL PRIDE' ('RE█ DEVIL PRIDE') and covering 'R. G' in 'JAMES R. GUY ACADEMIC WING'."
+        ],
+        "notes": "INT-R1-2 & INT-R1-3 resolved across int_02..int_10 & int_12: PAC Slate Lobby KELLY FAMILY PERFORMING ARTS CENTER sign (padded cleanly within border) and 3-poster illuminated Playbill display case now sit cleanly on unbroken dark-slate wall clear of auditorium portals (int_10); Main Lobby desk backdrop sealed cleanly with active monitors (int_03); ADA Student Restroom tightened to crisp human-scale proportions with reflective mirror, articulated 8-door oak vanity, brushed-stainless towel dispenser/bin, closed framed privacy door & wide-open ADA Stall 1 exposing sculpted toilet/tank/flushometer/grab bars/TP dispenser (int_06); Aquatic Center crimson wall stripes cleanly between clerestory windows (int_07, int_08)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.85,
+        "deductions": [
+          "-0.15: In int_11_dining_commons_cafeteria.png, a thin bright-white horizontal light bar floats completely ungrounded in mid-air across the entire width of the room directly in front of the 'RDP SKILLET EXPRESS Pizzeria' sign with zero vertical suspension rods or soffit housing."
+        ],
+        "notes": "INT-R1-4 resolved across int_02..int_10 & int_12: Richard Wachs Aquatic Center with backstroke pennant ropes, stainless ladders & high-bay LEDs (int_07, int_08); Kelly Auditorium with pleated crimson curtains, glowing cloud downlights & oak armrests (int_09); PAC Lobby with legged tufted crimson velvet bench & 6 warm recessed downlights (int_10); Varsity Gym with 5 crisp IHSAA State Champions banners, open 8-strand rope basketball nets & 8 high-bay LED luminaires (int_12); Mid-Century legged lobby armchairs & 3-piece brass trophies (int_03); articulated STEM cabinets, ceiling LCD projector & glowing oscilloscope monitors with keyboards (int_04); brightened Media Center with varied book heights & active computers (int_02)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.9,
+        "deductions": [
+          "-0.10: Solid pitch-black unlit/unclipped rooms in L1 cutaway renders (plan_01, plan_02), plus slight residual overlap of the far hoop hanger pole over the left 'R' of 'RED DEVILS' on the Varsity Gym scoreboard (int_12)."
+        ],
+        "notes": "Acoustic ceiling tile grids added across int_01..int_06; 67/67 invisible native Cycles lights (0 bad visible lights); 27/27 packed RGBA images (0 unpacked); 0/246 blocked exterior glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R2-1",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Black diagonal stripe drawn directly over mural lettering in Learning Stair Atrium (int_01)",
+        "details": "In int_01_learning_stair_atrium.png, the middle thick black diagonal stripe of the KJG wall mural overlaps and obliterates 'D' in 'RED DEVIL PRIDE' ('RE█ DEVIL PRIDE') and 'R. G' in 'JAMES R. GUY ACADEMIC WING'. Redraw the mural texture so diagonal black chevrons frame ONLY the left and right margins cleanly clear of the centered text block (or draw all lettering cleanly over solid white background)."
+      },
+      {
+        "id": "INT-R2-2",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Floating ungrounded horizontal white light bar crossing Dining Commons servery sign (int_11)",
+        "details": "In int_11_dining_commons_cafeteria.png, a thin bright-white horizontal tube hovers unsupported in mid-air across the width of the room directly in front of the 'RDP SKILLET EXPRESS Pizzeria' sign with zero vertical suspension rods or soffit housing. Either mount it cleanly inside a recessed under-soffit housing/sneeze-guard canopy bar with vertical supports clear of the sign text, or remove the floating mid-air bar."
+      },
+      {
+        "id": "INT-R2-3",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Solid pitch-black unclipped/unlit rooms in L1 cutaways (plan_01, plan_02) + minor far hoop pole overlap on scoreboard 'R' (int_12)",
+        "details": "(a) In plan_01_campus_l1_cutaway.png and plan_02_east_academic_zoom.png, the Central Student Commons/Guidance suite (X=162..183, Y=978..1005), West Band/Classrooms (X=88..134, Y=978..1008), and upper Learning Stair landing render as solid pitch-black rectangles because unclipped upper-floor slabs/ceilings block sunlight & cutaway visibility (or lack room fill lights) — ensure the cutaway Z-clip cleanly slices away all L2 slabs/ceilings above Z=3.4 m and illuminates the newly populated NW/Central rooms evenly in plan_01 & plan_02; (b) in int_12_varsity_red_devils_gym.png, slightly offset the camera/scoreboard (~0.5 m higher or camera shifted slightly left/right) so the far hoop support pole clears the 'R' of 'RED DEVILS' completely."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/fresh_open_check.json",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_01_learning_stair_atrium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_02_library_media_center.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_03_main_lobby_trophy_cases.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_04_stem_physics_classroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_05_locker_corridor_spine.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_06_ada_student_restroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_07_aquatic_center_natatorium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_08_aquatic_deck_lanes.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_09_kelly_auditorium_stage.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_10_pac_slate_lobby.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_11_dining_commons_cafeteria.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_12_varsity_red_devils_gym.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/plan_01_campus_l1_cutaway.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/plan_02_east_academic_zoom.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/esri_z19_wljshs_overlay.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_images/1ef8ff260e0c444887bfb229d99c1537.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_02_east_main_grant.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_04_north_leslie_e.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_05_north_leslie_w.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_07_west_aquatic_sw.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_08_south_athletic.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_01_ne_james_guy_photo_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_02_east_grant_main_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_03_north_james_guy_tower.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_04_nw_leslie_loading_bay.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_05_sw_aquatic_center_hero.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_06_south_athletic_door12.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_07_se_varsity_gym_colonnade.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_08_east_canopy_marquee.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_09_west_elevation_full.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/ext_10_aerial_roof_hvac.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_01_learning_stair_atrium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_02_library_media_center.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_03_main_lobby_trophy_cases.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_04_stem_physics_classroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_05_locker_corridor_spine.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_06_ada_student_restroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_07_aquatic_center_natatorium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_08_aquatic_deck_lanes.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_09_kelly_auditorium_stage.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_10_pac_slate_lobby.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_11_dining_commons_cafeteria.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/int_12_varsity_red_devils_gym.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/plan_01_campus_l1_cutaway.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r02/plan_02_east_academic_zoom.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R2-1",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Black diagonal stripe drawn directly over mural lettering in Learning Stair Atrium (int_01)",
+      "details": "In int_01_learning_stair_atrium.png, the middle thick black diagonal stripe of the KJG wall mural overlaps and obliterates 'D' in 'RED DEVIL PRIDE' ('RE█ DEVIL PRIDE') and 'R. G' in 'JAMES R. GUY ACADEMIC WING'. Redraw the mural texture so diagonal black chevrons frame ONLY the left and right margins cleanly clear of the centered text block (or draw all lettering cleanly over solid white background)."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Floating ungrounded horizontal white light bar crossing Dining Commons servery sign (int_11)",
+      "details": "In int_11_dining_commons_cafeteria.png, a thin bright-white horizontal tube hovers unsupported in mid-air across the width of the room directly in front of the 'RDP SKILLET EXPRESS Pizzeria' sign with zero vertical suspension rods or soffit housing. Either mount it cleanly inside a recessed under-soffit housing/sneeze-guard canopy bar with vertical supports clear of the sign text, or remove the floating mid-air bar."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Solid pitch-black unclipped/unlit rooms in L1 cutaways (plan_01, plan_02) + minor far hoop pole overlap on scoreboard 'R' (int_12)",
+      "details": "(a) In plan_01_campus_l1_cutaway.png and plan_02_east_academic_zoom.png, the Central Student Commons/Guidance suite (X=162..183, Y=978..1005), West Band/Classrooms (X=88..134, Y=978..1008), and upper Learning Stair landing render as solid pitch-black rectangles because unclipped upper-floor slabs/ceilings block sunlight & cutaway visibility (or lack room fill lights) — ensure the cutaway Z-clip cleanly slices away all L2 slabs/ceilings above Z=3.4 m and illuminates the newly populated NW/Central rooms evenly in plan_01 & plan_02; (b) in int_12_varsity_red_devils_gym.png, slightly offset the camera/scoreboard (~0.5 m higher or camera shifted slightly left/right) so the far hoop support pole clears the 'R' of 'RED DEVILS' completely."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior corridor/classroom/restroom partition layouts beyond the 16 photographed KJG Architecture showcase spaces are evidence-consistent reconstructions anchored to OSM way 283537867, S-4749 site survey, and real exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend independently verified as c16bc9025491b40ba3055e2dd6299fea863e67cafac255e1db877b19d12ab38e (2,694,624 bytes, real .blend), exact match to r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against 16 official KJG Architecture post-renovation photographs (kjg_contact_sheet.jpg, 1ef8ff260e), 8 Google Street View captures (sv_01..08), esri_z19_wljshs_overlay.jpg, OSM way 283537867, and Tippecanoe County S-4749 survey."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior is 10.0/10.0 with 0 discrepancies; 3 minor-to-major surgical interior items remain (INT-R2-1..3) before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA c16bc9025491b40ba3055e2dd6299fea863e67cafac255e1db877b19d12ab38e confirms 76 objects (8 meshes / 62,220 faces, 1 empty AssetRoot, 67/67 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/246 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +135.1s to +1129.7s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_west_lafayette_junior_senior_high_school_fa45bd1, Collection Asset_massing_west_lafayette_junior_senior_high_school_fa45bd1, and AssetRoot_massing_west_lafayette_junior_senior_high_school_fa45bd1 with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 27/27 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World bounds X=[83.0465, 236.5], Y=[892.713, 1034.0], Z=[0.0, 11.44] match OSM way 283537867 and esri_z19_wljshs_overlay.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
