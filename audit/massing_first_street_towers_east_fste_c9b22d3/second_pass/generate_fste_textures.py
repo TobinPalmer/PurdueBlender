@@ -229,6 +229,156 @@ def make_rug_pattern():
     img.save(OUT / "fste_rug_pattern.png")
 
 
+def make_monitor_ui():
+    """Crisp Purdue IT / Brightspace student desktop UI screen (for lobby desk, computer lab & suite desks!)."""
+    W, H = 960, 560
+    img = Image.new("RGBA", (W, H), (22, 26, 34, 255))
+    d = ImageDraw.Draw(img)
+    gold = (207, 168, 82, 255)
+    ivory = (244, 242, 236, 255)
+    # Top Purdue Brightspace nav bar
+    d.rectangle([0, 0, W, 62], fill=(20, 20, 22, 255))
+    d.rectangle([0, 58, W, 64], fill=gold)
+    d.text((28, 16), "PURDUE", font=load_font(28, bold=True, serif=True), fill=gold)
+    d.text((178, 20), "Brightspace  ·  First Street Towers Portal", font=load_font(22, bold=True), fill=ivory)
+    d.rectangle([W - 180, 14, W - 26, 48], fill=(48, 56, 68, 255), outline=gold, width=2)
+    d.text((W - 158, 21), "BOILER UP", font=load_font(18, bold=True), fill=gold)
+    # Left sidebar menu
+    d.rectangle([0, 64, 210, H - 38], fill=(30, 34, 42, 255))
+    for i, item in enumerate(("Dashboard", "ME 270 Statics", "CS 159 C Prog", "MA 265 Linear", "FSTE Dining", "Calendar")):
+        yy = 90 + i * 56
+        if i == 0:
+            d.rectangle([14, yy - 6, 196, yy + 36], fill=(56, 48, 30, 255), outline=gold, width=2)
+        d.text((28, yy + 4), item, font=load_font(19, bold=(i == 0)), fill=gold if i == 0 else (210, 214, 220, 255))
+    # Main content cards (2x2 grid)
+    cards = [
+        (234, 88, 575, 290, "ME 270 • STATICS", "HW 7: Truss Equilibrium — Due Fri", (52, 84, 120, 255)),
+        (595, 88, 936, 290, "CS 159 • LAB 09", "Pointers & Arrays — Score: 98%", (46, 102, 74, 255)),
+        (234, 310, 575, 502, "MA 265 • LINEAR ALG", "Eigenvalues & Projections", (124, 62, 46, 255)),
+        (595, 310, 936, 502, "FSTE RESIDENCE", "Titan Club Study Night · 7:00 PM", (132, 102, 38, 255)),
+    ]
+    for x0, y0, x1, y1, title, sub, col in cards:
+        d.rectangle([x0, y0, x1, y1], fill=(242, 244, 247, 255), outline=(180, 184, 192, 255), width=2)
+        d.rectangle([x0, y0, x1, y0 + 54], fill=col)
+        d.text((x0 + 16, y0 + 15), title, font=load_font(20, bold=True), fill=ivory)
+        d.text((x0 + 16, y0 + 72), sub, font=load_font(15, bold=True), fill=(36, 40, 48, 255))
+        for r in range(3):
+            d.rectangle([x0 + 16, y0 + 112 + r * 24, x1 - 40 - r * 35, y0 + 124 + r * 24], fill=(208, 212, 220, 255))
+    # Bottom taskbar
+    d.rectangle([0, H - 38, W, H], fill=(16, 18, 24, 255))
+    d.text((22, H - 29), "Purdue ITAP Workstation  •  1230 W. First St.", font=load_font(16, bold=False), fill=(180, 184, 192, 255))
+    img.save(OUT / "fste_monitor_ui.png")
+
+
+def make_tv_campus():
+    """Crisp Purdue Boilermakers / First Street Towers digital welcome screen for Titan Club TV."""
+    W, H = 1280, 720
+    img = Image.new("RGBA", (W, H), (20, 22, 28, 255))
+    d = ImageDraw.Draw(img)
+    gold = (207, 168, 82, 255)
+    ivory = (244, 240, 232, 255)
+    # Stylized geometric gold-and-black Boilermaker campus broadcast banner
+    d.rectangle([28, 28, W - 28, H - 28], outline=gold, width=6)
+    d.rectangle([48, 48, W - 48, 158], fill=(32, 28, 20, 255), outline=gold, width=2)
+    draw_centered(d, 78, "PURDUE UNIVERSITY  •  FIRST STREET TOWERS", load_font(36, bold=True, serif=True), gold, W)
+    # Center sports / campus feature graphic
+    d.rectangle([76, 192, 760, 560], fill=(38, 54, 74, 255), outline=gold, width=3)
+    d.ellipse([278, 228, 558, 508], fill=(214, 174, 82, 255))
+    d.rectangle([386, 268, 450, 500], fill=(138, 50, 34, 255))
+    d.polygon([(380, 270), (418, 216), (456, 270)], fill=(24, 26, 30, 255))
+    d.rectangle([76, 488, 760, 560], fill=(22, 24, 28, 230))
+    d.text((104, 510), "BOILERMAKERS LIVE  •  PURDUE CAMPUS", font=load_font(24, bold=True), fill=ivory)
+    # Right schedule panel
+    d.rectangle([792, 192, W - 76, 560], fill=(30, 34, 42, 255), outline=(92, 86, 72, 255), width=2)
+    d.text((820, 216), "EAST TOWER EVENTS", font=load_font(26, bold=True), fill=gold)
+    d.line([820, 258, W - 104, 258], fill=gold, width=3)
+    events = [
+        ("6:00 PM", "Titan Club Billiards"),
+        ("7:30 PM", "2F Bow Study Group"),
+        ("9:00 PM", "Movie Night Lounge"),
+        ("ALL DAY", "Free 1F Laundry"),
+    ]
+    for i, (tm, ev) in enumerate(events):
+        yy = 286 + i * 64
+        d.text((820, yy), tm, font=load_font(20, bold=True), fill=gold)
+        d.text((942, yy), ev, font=load_font(20, bold=False), fill=ivory)
+    draw_centered(d, 610, "HAIL PURDUE!   •   TITAN CLUB LOUNGE   •   CHANNEL 04", load_font(30, bold=True), ivory, W)
+    img.save(OUT / "fste_tv_campus.png")
+
+
+def make_sheet_music():
+    """Crisp printed musical staff & notes score for Music Practice Suite upright piano."""
+    W, H = 960, 620
+    img = Image.new("RGBA", (W, H), (248, 244, 234, 255))
+    d = ImageDraw.Draw(img)
+    ink = (26, 26, 30, 255)
+    # Center fold line (open two-page music book)
+    d.line([(W // 2, 16), (W // 2, H - 16)], fill=(195, 190, 178, 255), width=4)
+    d.rectangle([14, 14, W - 14, H - 14], outline=(180, 174, 160, 255), width=3)
+    # Page titles
+    d.text((135, 34), "HAIL PURDUE!", font=load_font(30, bold=True, serif=True), fill=ink)
+    d.text((590, 34), "ALLEGRO MODERATO", font=load_font(24, bold=True, serif=True), fill=ink)
+    # Draw 4 grand-staff systems per page with barlines, clefs, noteheads, stems & beams
+    for page_x in (44, W // 2 + 32):
+        pw = W // 2 - 76
+        for sys_i in range(4):
+            y0 = 96 + sys_i * 124
+            for staff_off in (0, 48):
+                for ln in range(5):
+                    yy = y0 + staff_off + ln * 8
+                    d.line([(page_x, yy), (page_x + pw, yy)], fill=ink, width=2)
+            # Left brace & barlines
+            d.line([(page_x, y0), (page_x, y0 + 80)], fill=ink, width=4)
+            for bx in (page_x + pw // 3, page_x + 2 * pw // 3, page_x + pw):
+                d.line([(bx, y0), (bx, y0 + 80)], fill=ink, width=2)
+            # Rhythmic notes with stems & beams
+            for ni in range(10):
+                nx = page_x + 28 + ni * ((pw - 42) // 10)
+                ny_t = y0 + 8 + ((ni * 7 + sys_i * 3) % 5) * 6
+                ny_b = y0 + 52 + ((ni * 5 + sys_i * 2) % 4) * 6
+                d.ellipse([nx - 5, ny_t - 4, nx + 5, ny_t + 4], fill=ink)
+                d.line([(nx + 5, ny_t), (nx + 5, ny_t - 24)], fill=ink, width=2)
+                d.ellipse([nx - 5, ny_b - 4, nx + 5, ny_b + 4], fill=ink)
+                d.line([(nx - 5, ny_b), (nx - 5, ny_b + 22)], fill=ink, width=2)
+                if ni % 2 == 1:
+                    prev_x = page_x + 28 + (ni - 1) * ((pw - 42) // 10)
+                    d.line([(prev_x + 5, ny_t - 24), (nx + 5, ny_t - 24)], fill=ink, width=4)
+    img.save(OUT / "fste_sheet_music.png")
+
+
+def make_whiteboard_notes():
+    """Crisp collegiate dry-erase study whiteboard with equations & diagrams."""
+    W, H = 1280, 640
+    img = Image.new("RGBA", (W, H), (246, 248, 250, 255))
+    d = ImageDraw.Draw(img)
+    blue = (28, 72, 152, 255)
+    red = (176, 36, 36, 255)
+    green = (32, 118, 62, 255)
+    black = (36, 38, 44, 255)
+    d.rectangle([10, 10, W - 10, H - 10], outline=(196, 200, 208, 255), width=6)
+    d.text((54, 42), "ME 270 / MA 265 STUDY SESSION  —  FSTE ACTIVITY ROOM", font=load_font(32, bold=True), fill=blue)
+    d.line([(54, 92), (W - 54, 92)], fill=blue, width=3)
+    # Left column: Equilibrium equations
+    d.text((64, 126), "1. Static Equilibrium:", font=load_font(28, bold=True), fill=black)
+    d.text((92, 174), "ΣFx = 0    ΣFy = 0    ΣMz = 0", font=load_font(30, bold=False), fill=blue)
+    d.text((64, 244), "2. Beam Bending Stress:", font=load_font(28, bold=True), fill=black)
+    d.text((92, 294), "σ = - M · y / I       I = b h³ / 12", font=load_font(30, bold=False), fill=red)
+    d.text((64, 372), "3. Eigenvalue Problem:", font=load_font(28, bold=True), fill=black)
+    d.text((92, 422), "det(A - λI) = 0   ⇒   Av = λv", font=load_font(30, bold=False), fill=green)
+    d.text((64, 512), "Exam Review: Thu 7:00 PM @ 2F West Bow Lounge!", font=load_font(26, bold=True), fill=red)
+    # Right column: Truss diagram
+    d.rectangle([760, 130, 1210, 490], outline=(210, 214, 220, 255), width=3)
+    pts = [(820, 410), (985, 210), (1150, 410), (985, 410)]
+    d.line([pts[0], pts[1], pts[2], pts[0]], fill=blue, width=6)
+    d.line([pts[1], pts[3]], fill=blue, width=5)
+    for px, py in pts:
+        d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=red)
+    d.line([(985, 148), (985, 200)], fill=red, width=6)
+    d.text((1000, 152), "P = 12 kN", font=load_font(26, bold=True), fill=red)
+    d.text((885, 434), "L = 6.0 m", font=load_font(24, bold=True), fill=green)
+    img.save(OUT / "fste_whiteboard_notes.png")
+
+
 if __name__ == "__main__":
     make_bronze_plaque()
     make_portal_header()
@@ -239,4 +389,8 @@ if __name__ == "__main__":
     make_purdue_art_1()
     make_purdue_art_2()
     make_rug_pattern()
+    make_monitor_ui()
+    make_tv_campus()
+    make_sheet_music()
+    make_whiteboard_notes()
     print("FSTE_TEXTURES_GENERATED", sorted(p.name for p in OUT.glob("*.png")))
