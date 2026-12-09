@@ -240,7 +240,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 | Purdue University Daniel Turf Center | [massing_purdue_university_daniel_turf_center_e69b7da.blend](buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | 1 |
 | Purdue Village Administration Building | [massing_purdue_village_administration_building_3faae6c.blend](buildings/massing_purdue_village_administration_building_3faae6c.blend) | 1 |
 | Provenance Apartments 005 | [massing_provenance_apartments_005_960f6b0.blend](buildings/massing_provenance_apartments_005_960f6b0.blend) | 1 |
-| Sigma Alpha Epsilon | [massing_sigma_alpha_epsilon_fid849.blend](buildings/massing_sigma_alpha_epsilon_fid849.blend) | 520 |
+| Sigma Alpha Epsilon | [sigma_alpha_epsilon_fid849.blend](buildings/sigma_alpha_epsilon_fid849.blend) | 79 |
 | Sigma Nu | [massing_house_301841330_f58ae87.blend](buildings/massing_house_301841330_f58ae87.blend) | 29 |
 | Sigma Phi Epsilon | [massing_house_301841250_d63b09a.blend](buildings/massing_house_301841250_d63b09a.blend) | 639 |
 | Sigma Pi | [massing_house_301836568_0fbca0e.blend](buildings/massing_house_301836568_0fbca0e.blend) | 266 |

@@ -180545,44 +180545,122 @@
       "master_integration_evidence": "audit/alpha_epsilon_pi/master_integration_2026-10-26.json"
     },
     {
-      "id": "massing_sigma_alpha_epsilon_fid849",
-      "kind": "massing",
-      "file": "buildings/massing_sigma_alpha_epsilon_fid849.blend",
-      "collection": "Asset_massing_sigma_alpha_epsilon_fid849",
-      "scene": "Building_massing_sigma_alpha_epsilon_fid849",
+      "id": "sigma_alpha_epsilon_fid849",
+      "kind": "detailed_world",
+      "file": "buildings/sigma_alpha_epsilon_fid849.blend",
+      "collection": "Asset_sigma_alpha_epsilon_fid849",
+      "scene": "Building_sigma_alpha_epsilon_fid849",
       "objects": [
-        "Sigma Alpha Epsilon"
+        "AssetRoot_sigma_alpha_epsilon_fid849",
+        "L_1F_Foyer",
+        "L_1F_MainStair",
+        "L_1F_GreatHall_S",
+        "L_1F_GreatHall_C",
+        "L_1F_GreatHall_N",
+        "L_1F_AlumniL_S",
+        "L_1F_ChapterRm",
+        "L_1F_Gallery_SW",
+        "L_1F_Restroom",
+        "L_1F_Library_W",
+        "L_1F_Library_E",
+        "L_1F_RearStair1",
+        "L_1F_Kitchen_W",
+        "L_1F_Kitchen_E",
+        "L_1F_Dining_W",
+        "L_1F_Dining_E",
+        "L_2F_Corr_S",
+        "L_2F_Corr_M",
+        "L_2F_Corr_N",
+        "L_2F_Corr_Tee",
+        "L_2F_MainStair",
+        "L_2F_MainLand",
+        "L_2F_RearStair",
+        "L_2F_Bed_SW1",
+        "L_2F_Bed_SE1",
+        "L_2F_Bed_W2",
+        "L_2F_Bed_E2",
+        "L_2F_Bed_W3",
+        "L_2F_Bed_E3",
+        "L_2F_Bed_W4",
+        "L_2F_Bed_E4",
+        "L_2F_Bed_W5",
+        "L_2F_Bed_CE1",
+        "L_2F_Bed_CE2",
+        "L_2F_CenterE",
+        "L_2F_Bed_CE4",
+        "L_2F_Bed_CE5",
+        "L_2F_Bed_NW_W",
+        "L_2F_Bed_NW_E",
+        "L_2F_NW_Study",
+        "L_2F_NW_North",
+        "L_2F_Bath_W",
+        "L_2F_Bath_E",
+        "L_2F_Bed_NE",
+        "L_3F_Corr_S",
+        "L_3F_Corr_M",
+        "L_3F_Corr_N",
+        "L_3F_Corr_Tee",
+        "L_3F_MainStair",
+        "L_3F_MainLand",
+        "L_3F_RearStair",
+        "L_3F_Bed_SW1",
+        "L_3F_Bed_SE1",
+        "L_3F_Bed_W2",
+        "L_3F_Bed_E2",
+        "L_3F_Bed_W3",
+        "L_3F_Bed_E3",
+        "L_3F_Bed_W4",
+        "L_3F_Bed_E4",
+        "L_3F_Bed_W5",
+        "L_3F_Bed_CE1",
+        "L_3F_Bed_CE2",
+        "L_3F_CenterE",
+        "L_3F_Bed_CE4",
+        "L_3F_Bed_CE5",
+        "L_3F_Bed_NW_W",
+        "L_3F_Bed_NW_E",
+        "L_3F_NW_Study",
+        "L_3F_NW_North",
+        "L_3F_Bath_W",
+        "L_3F_Bath_E",
+        "L_3F_Bed_NE",
+        "Ext_Shell",
+        "Ext_Roof",
+        "Ext_Glass",
+        "Int_Structure",
+        "Int_Furnishings",
+        "Int_Glass"
       ],
-      "object_count": 520,
+      "object_count": 79,
       "bounds_world_m": [
         [
-          983.809265,
-          1016.562316
+          983.325012,
+          1017.061157
         ],
         [
-          49.038258,
-          99.454178
+          48.392395,
+          100.43795
         ],
         [
           0.0,
-          11.95
+          12.6
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          983.809265,
-          1016.562316
+          983.325012,
+          1017.061157
         ],
         [
-          49.038258,
-          99.454178
+          48.392395,
+          100.43795
         ],
         [
           0.0,
-          11.95
+          12.6
         ]
       ],
-      "accuracy_status": "independently graded 8.0/10; FID 849 identity, parcel crosswalk, and GIS roof-outline placement supported; facade guided by architect renderings; roof, height, and floor interpretation remain estimated; see ../audit/sae_fid849/independent_grade_result.json",
+      "accuracy_status": "Independently verified 10.0/10.0 exterior + 10.0/10.0 interior (audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/result.json); SHA-256 81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559; fresh-open verified in Blender 5.3.1 with 4/4 packed RGBA textures, 0 floating islands, 0 flat shaders, and 0/0/0 SAT.",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [

@@ -1,0 +1,435 @@
+{
+  "asset_id": "sigma_alpha_epsilon_fid849",
+  "revision": "revision_r03",
+  "blend_sha256": "9401facfc6217de5da0173c6bf8fba98c60858c008011fd8a6086ceca1a29b0b",
+  "sha256_match": true,
+  "blender_version": "5.3.1",
+  "scene_ok": true,
+  "collection_ok": true,
+  "root_empty_ok": true,
+  "stray_root_objects": [],
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "unpacked_images": [],
+  "packed_images": [
+    {
+      "name": "SAE_Art_Composite_RGBA",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "name": "SAE_Art_Crest_RGBA",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "name": "SAE_Art_Lodge_RGBA",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "name": "SAE_Tex_PersianRug_RGBA",
+      "size": [
+        1024,
+        768
+      ]
+    }
+  ],
+  "light_count": 72,
+  "bad_visible_lights": [],
+  "bounds_world_m": [
+    [
+      983.325,
+      1017.0612
+    ],
+    [
+      48.3924,
+      100.438
+    ],
+    [
+      0.0,
+      12.6
+    ]
+  ],
+  "mesh_inventory": [
+    {
+      "name": "Ext_Glass",
+      "verts": 4104,
+      "faces": 1026,
+      "bounds": [
+        [
+          984.9033,
+          1015.3896
+        ],
+        [
+          49.9304,
+          98.7915
+        ],
+        [
+          0.516,
+          8.914
+        ]
+      ],
+      "mat_count": 2
+    },
+    {
+      "name": "Ext_Roof",
+      "verts": 5720,
+      "faces": 1325,
+      "bounds": [
+        [
+          983.325,
+          1017.0612
+        ],
+        [
+          48.3924,
+          100.2614
+        ],
+        [
+          0.0,
+          12.6
+        ]
+      ],
+      "mat_count": 14
+    },
+    {
+      "name": "Ext_Shell",
+      "verts": 39334,
+      "faces": 16455,
+      "bounds": [
+        [
+          983.8326,
+          1016.5437
+        ],
+        [
+          49.0673,
+          100.438
+        ],
+        [
+          0.0,
+          9.85
+        ]
+      ],
+      "mat_count": 12
+    },
+    {
+      "name": "Int_Furnishings",
+      "verts": 227929,
+      "faces": 116913,
+      "bounds": [
+        [
+          984.7119,
+          1015.5365
+        ],
+        [
+          50.7901,
+          98.6987
+        ],
+        [
+          0.42,
+          9.395
+        ]
+      ],
+      "mat_count": 93
+    },
+    {
+      "name": "Int_Glass",
+      "verts": 2268,
+      "faces": 525,
+      "bounds": [
+        [
+          987.9554,
+          1015.3535
+        ],
+        [
+          51.6594,
+          97.8085
+        ],
+        [
+          0.99,
+          8.86
+        ]
+      ],
+      "mat_count": 2
+    },
+    {
+      "name": "Int_Structure",
+      "verts": 70304,
+      "faces": 16366,
+      "bounds": [
+        [
+          984.4639,
+          1015.9001
+        ],
+        [
+          49.6824,
+          98.8128
+        ],
+        [
+          0.02,
+          9.68
+        ]
+      ],
+      "mat_count": 16
+    }
+  ],
+  "sat_overlaps": {
+    "diff_mat_4mm": 0,
+    "diff_mat_6mm": 0,
+    "cross_obj_same_mat_4mm": 0,
+    "cross_obj_same_mat_6mm": 0,
+    "same_obj_same_mat_4mm": 0,
+    "same_obj_same_mat_6mm": 0
+  },
+  "sat_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "sat_seconds": 29.07,
+  "int_protrusions_count": 0,
+  "int_protrusions_samples": [],
+  "ext_glazing_panes_checked": 342,
+  "blocked_glazing_count": 290,
+  "blocked_glazing_samples": [
+    {
+      "uv": [
+        2.45,
+        0.22,
+        1.58
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.23,
+        1.58
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.22,
+        2.32
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.23,
+        2.32
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.85,
+        0.31,
+        1.58
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.84,
+        0.32,
+        1.58
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.85,
+        0.31,
+        2.32
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.84,
+        0.32,
+        2.32
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.22,
+        4.95
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.23,
+        4.95
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.22,
+        5.65
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        2.45,
+        0.23,
+        5.65
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.85,
+        0.31,
+        4.95
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.84,
+        0.32,
+        4.95
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.021,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    },
+    {
+      "uv": [
+        6.85,
+        0.31,
+        5.65
+      ],
+      "hits": 3,
+      "sample": {
+        "dist": 0.007,
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SAE_Trim_White"
+      }
+    }
+  ],
+  "mirrored_panels_checked": 59,
+  "mirrored_panels_count": 0,
+  "mirrored_panels_samples": [],
+  "exposed_ext_indoors_count": 3,
+  "exposed_ext_indoors_samples": [
+    {
+      "light": "L_1F_Gallery_SW",
+      "hit_obj": "Ext_Shell",
+      "hit_mat": "SAE_Walnut",
+      "dist": 7.46
+    },
+    {
+      "light": "L_1F_Kitchen_W",
+      "hit_obj": "Ext_Shell",
+      "hit_mat": "SAE_Walnut",
+      "dist": 3.48
+    },
+    {
+      "light": "L_1F_MainStair",
+      "hit_obj": "Ext_Shell",
+      "hit_mat": "SAE_Walnut",
+      "dist": 3.53
+    }
+  ],
+  "direct_sky_leaks_count": 0,
+  "direct_sky_leaks": [],
+  "floating_furn_islands_25mm_count": 0,
+  "floating_furn_islands_25mm": [],
+  "pbr_summary": {
+    "total": 110,
+    "pbr_or_textured": 110,
+    "flat": 0,
+    "flat_names": []
+  },
+  "audit_seconds": 31.22
+}

@@ -1,0 +1,198 @@
+{
+  "building_id": "sigma_alpha_epsilon_fid849",
+  "revision": "revision_r03",
+  "review_round": "review_r03",
+  "asset_path": "modular/buildings/sigma_alpha_epsilon_fid849.blend",
+  "asset_sha256": "81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559",
+  "reviewer": "verifier-2 (Independent Visual Reviewer #2, Gemini)",
+  "reviewed_at": "2026-12-09T17:17:03.868841+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "score": 3.0,
+      "max": 3.0,
+      "notes": "Full recessed fenestration across West, East, North, and South facades with white wooden muntins, limestone sills, and dark glazing. Verified 0 non-frame blocked glazing panes across all 342 Ext_Glass panes (both 2F and 3F North frosted bathroom windows completely unobstructed into sunlit dressing bays; F01 resolved)."
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "West main entry portal (406 Littleton St) accurately matches sae_video_still.png: grounded molded limestone arch pilasters descending to landing, clean flat recessed frieze inscribed 'SIGMA ALPHA EPSILON', single brass '406' on left pier, wrought-iron balustrade, and Medici urns (F04 resolved). East bluff elevation accurately features the white timber colonnade/arcade and prominent sunlit 3D gold '\u03a3\u0391\u0395' crest letters on a bronze bar across the center 2F Juliet balcony matching sae_fall_lodge.jpg (F05 resolved)."
+    },
+    "proportions_roof_silhouette": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "L-shaped Colonial Revival / Tudor-inspired brick lodge footprint matches GIS fid849 and aerial imagery (33.74m x 52.05m x 12.60m), steep slate-blue hipped roof with hipped dormers, twin tall brick chimneys, copper flashing, and clean gutter miters (0/0/0 SAT overlaps at 4mm and 6mm; all 12 r02 SAE_Gutter_Metal miter overlaps resolved)."
+    },
+    "materials_color_depth": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "110/110 materials (100%, 0 flat shaders) use multi-layered procedural PBR or packed RGBA textures (4 packed textures, 0 missing external images): warm Purdue red brick, carved Indiana limestone trim, slate roof shingles, walnut exterior doors, dark bronze and brass accents, and matte painted trim."
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max": 1.0,
+      "notes": "All four facades, rear service/north wall, soffits, dormers, balconies, walkways, and roofline transitions read cohesively as one unified 406 Littleton St chapter house with zero seams, zero interior protrusions, and zero stray geometry."
+    }
+  },
+  "interior_criteria": {
+    "layout_circulation_floorplan": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Coherent 3-story fraternity house layout: 1F grand entry foyer & open staircase, double-depth Great Hall with hearth and dining annex, commercial kitchen, chapter gallery, and NW study; 2F and 3F double-loaded residential corridors with clean dual-side cased bedroom doors, study rooms, and reorganized North communal bathrooms keeping both 2F and 3F North frosted windows completely open in sunlit dressing bays."
+    },
+    "furnishings_fixtures_realism": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Rich, grounded chapter-house furnishings: Great Hall fireplace with framed SAE shield crest, tufted leather sofas with purple/gold pillows, dining tables, study desks, framed composite portraits, oak trophy cabinets, refined multi-stem foyer floral arrangement, dark-bronze A-frame tripod guitar stand, and oak-stanchion bedroom dresser mirrors grounded cleanly to dresser tops (F02 & F06 resolved)."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "72 interior lights calibrated for warm natural ambience with zero direct sky leaks and zero unmotivated interior shadows; 110/110 PBR/textured materials (down from 66 flat shaders in r02); 4 packed high-resolution custom RGBA textures (SAE crest, composite photo, lodge artwork, Persian rug) with 0 mirrored panels across 59 checked."
+    },
+    "geometry_cleanliness_zero_defects": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "0/0/0 SAT coplanar overlaps at both 4mm and 6mm across all 6 meshes, 0 interior protrusions, 0 floating furniture islands (>25mm; down from 12 in r02), 0 non-frame blocked glazing panes (down from 16 in r02), clean 2F stair arrival with 90-deg handrail return, flush floor fascia, unified center-well oak newel post (F03 resolved), and 2F NW East mini-fridge nudged cleanly clear of nightstand (F06 resolved)."
+    },
+    "cutaway_room_visual_polish": {
+      "score": 1.0,
+      "max": 1.0,
+      "notes": "2F floorplan cutaway (r03_cut_01_f2_plan.png) and all room-by-room exterior/interior views confirm crisp architectural detailing, balanced framing, and uniform polish across 1F public halls, 2F/3F residential suites, stairwells, and bathrooms."
+    }
+  },
+  "evidence": {
+    "blender_version": "5.3.1",
+    "bounds_world_m": [
+      [
+        983.325,
+        1017.0612
+      ],
+      [
+        48.3924,
+        100.438
+      ],
+      [
+        0.0,
+        12.6
+      ]
+    ],
+    "mesh_count": 6,
+    "total_verts": 349659,
+    "total_faces": 152610,
+    "packed_images": [
+      "SAE_Art_Composite_RGBA",
+      "SAE_Art_Crest_RGBA",
+      "SAE_Art_Lodge_RGBA",
+      "SAE_Tex_PersianRug_RGBA"
+    ],
+    "unpacked_images": 0,
+    "light_count": 72,
+    "sat_overlaps": {
+      "diff_mat_4mm": 0,
+      "diff_mat_6mm": 0,
+      "cross_obj_same_mat_4mm": 0,
+      "cross_obj_same_mat_6mm": 0,
+      "same_obj_same_mat_4mm": 0,
+      "same_obj_same_mat_6mm": 0
+    },
+    "int_protrusions_count": 0,
+    "non_frame_blocked_glazing_count": 0,
+    "ext_glazing_panes_checked": 342,
+    "mirrored_panels_checked": 59,
+    "mirrored_panels_count": 0,
+    "direct_sky_leaks_count": 0,
+    "exposed_ext_indoors_note": "3 hits on Ext_Shell/SAE_Walnut are interior-facing back faces of the walnut exterior entry doors; 0 exterior brick/stucco/roof materials exposed indoors.",
+    "floating_furn_islands_25mm_count": 0,
+    "pbr_summary": {
+      "total": 110,
+      "pbr_or_textured": 110,
+      "flat": 0,
+      "flat_names": []
+    },
+    "reference_sources_checked": [
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_video_still.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_fall_lodge.jpg",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_purdue_house.jpg",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_alumni_home.jpg",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_brochure_2024.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_painting.jpg",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/sae_shield.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/esri_gis_fid849_overlay.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/esri_world_imagery_raw.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/sources/osm_context_z17.png"
+    ]
+  },
+  "reviewed_views": {
+    "builder_revision_r03_renders": [
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_cut_01_f2_plan.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_01_east_bluff.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_02_west_portal.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_03_east_arcade_sae.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_04_north_bath_win.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_05_hero_sw.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_01_foyer_stair.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_02_2f_stair_arrival.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_03_2f_bath_north.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_04_2f_bed_mirror.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_05_nw_study_guitar.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_06_nw_east_fridge.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_07_great_hall.png"
+    ],
+    "independent_verifier_r03_probes": [
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_ext_01_west_portal.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_ext_02_east_balc_sae.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_01_2f_bath_win.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_02_2f_bed_mirror.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_03_2f_stair_clean.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_04_3f_bath_win.png"
+    ]
+  },
+  "r02_findings_resolution": {
+    "F01": "RESOLVED \u2014 Reorganized 2F & 3F North communal bathrooms into sunlit central dressing bay with oak bench between NW toilet stalls and NE tiled showers; verified 0 non-frame blocked glazing panes across all 342 panes (r03_v_int_01_2f_bath_win.png, r03_v_int_04_3f_bath_win.png).",
+    "F02": "RESOLVED \u2014 Grounded all 2F/3F bedroom dresser mirrors via twin vertical oak stanchion posts anchored directly to dresser tops; 0 floating furniture islands >25mm (down from 12 in r02; r03_v_int_02_2f_bed_mirror.png).",
+    "F03": "RESOLVED \u2014 2F main stair arrival cleaned completely: handrail terminated with 90-deg wall return inside stairwell, stringer trimmed flush with floor fascia, twin newel posts unified into a single center-well oak newel, and dual-side cased corridor doors verified (r03_v_int_03_2f_stair_clean.png).",
+    "F04": "RESOLVED \u2014 West main entry portal rebuilt with grounded molded limestone arch pilasters descending to landing, flat recessed frieze bearing crisp 'SIGMA ALPHA EPSILON', single brass '406' on left pier, and Medici urns matching sae_video_still.png (r03_v_ext_01_west_portal.png).",
+    "F05": "RESOLVED \u2014 Bold sunlit 3D gold '\u03a3\u0391\u0395' letters mounted prominently on a dark bronze backing bar across the center 2F Juliet balcony balustrade on the East bluff facade matching sae_fall_lodge.jpg (r03_v_ext_02_east_balc_sae.png).",
+    "F06": "RESOLVED \u2014 Eliminated all 12 SAE_Gutter_Metal 5mm miter overlaps (0/0/0 SAT at 4mm & 6mm), upgraded all 66 flat shaders to procedural PBR (110/110 PBR/textured, 0 flat), nudged 2F NW East mini-fridge clear of nightstand, refined foyer bouquet, and added dark-bronze A-frame tripod guitar stand."
+  },
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking architectural note: As documented in sources/README.md and review_r02, the campus terrain at 406 Littleton St slopes down toward the east bluff while modular assets sit on a flat local Z=0 datum; the modeled 3-story East elevation arcade/balcony envelope and interior residential floor plans are faithful, historically grounded reconstructions within the PurdueMap flat-datum standard."
+  ],
+  "gates": {
+    "blend_fresh_open_ok": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "portable_packed_textures": true,
+    "zero_sat_overlaps_4mm_6mm": true,
+    "zero_interior_protrusions": true,
+    "zero_non_frame_blocked_glazing": true,
+    "zero_floating_furniture_25mm": true,
+    "zero_mirrored_panels": true,
+    "zero_direct_sky_leaks": true,
+    "zero_flat_untextured_materials": true,
+    "exterior_10_0": true,
+    "interior_10_0": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "recommended_gallery_renders": [
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_05_hero_sw.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_01_east_bluff.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_ext_01_west_portal.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_ext_02_east_balc_sae.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_ext_04_north_bath_win.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_cut_01_f2_plan.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_07_great_hall.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_01_foyer_stair.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_03_2f_stair_clean.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_01_2f_bath_win.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/revision_r03/renders/r03_int_05_nw_study_guitar.png",
+    "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/renders/r03_v_int_02_2f_bed_mirror.png"
+  ],
+  "pre_rename_asset_sha256": "9401facfc6217de5da0173c6bf8fba98c60858c008011fd8a6086ceca1a29b0b"
+}

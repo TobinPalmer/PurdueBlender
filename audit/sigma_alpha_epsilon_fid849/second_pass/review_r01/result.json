@@ -1,0 +1,206 @@
+{
+  "building_id": "sigma_alpha_epsilon_fid849",
+  "rank": 186,
+  "building_name": "Sigma Alpha Epsilon - Indiana Beta",
+  "address": "406 Littleton St, West Lafayette, IN 47906",
+  "review_round": "review_r01",
+  "reviewed_revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/sigma_alpha_epsilon_fid849.blend",
+  "asset_sha256": "827c658b8e3ce41a9d027d1cdf8f0da693c5f699acbde13db060839724fbd4f5",
+  "accepted": false,
+  "verdict": "NOT ACCEPTED (ext 8.0 / int 7.8). building-envelope, footprint orientation, west portico, brick arcade, dormers, chimneys and a fully furnished 3-floor interior are strong and match the references. Remaining gaps: pale-white stucco and pale roof vs the real tan stucco and charcoal roof, tile-grid floor texture, box-like furniture, an oversized sparse NW room, templated bedrooms, and unverified coplanar-overlap counts in the prior inspection that contradict the builder's 0 claim.",
+  "overall_score": 7.9,
+  "exterior_score": 8.0,
+  "interior_score": 7.8,
+  "criterion_scores": {
+    "ext_footprint_and_": 9.0,
+    "ext_roof_dormers_and_drainage": 8.0,
+    "ext_facade_brick_stucco_and_trim": 8.0,
+    "ext_entry_portico_and_signage": 9.0,
+    "ext_materials_and_color_vs_reference": 7.0,
+    "int_enclosure_ceilings_and_partitions": 8.5,
+    "int_circulation_stairs_and_safety": 8.0,
+    "int_room_layout_and_clearances": 7.5,
+    "int_architectural_trim_and_hardware": 8.5,
+    "int_furniture_fixtures_and_art": 7.0,
+    "int_materials_and_lighting": 7.5
+  },
+  "technical_gates": {
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "mesh_objects": 6,
+    "cycles_lights": 68,
+    "cameras": 0,
+    "packed_images": 4,
+    "interior_inside_gis_ring": true,
+    "exterior_outside_ring_at_portico_and_eaves_only": true,
+    "sat_coplanar_overlaps_reused_from_prior_inspection_not_rerun": true,
+    "sat_diff_mat_4mm_count_prior": 3189,
+    "sat_same_obj_same_mat_4mm_count_prior": 1078,
+    "sat_zero_overlaps_gate_passed": false,
+    "direct_sky_leak_lights_prior": 2,
+    "exposed_exterior_materials_indoors_prior": 0,
+    "all_stairs_corridors_lit_visual": true,
+    "asset_not_modified_by_review": true
+  },
+  "method": "Re-opened the exact saved .blend read-only in Blender 5.3 background (v2_render.py, Cycles Metal, temp ground and sky, never saved). Rendered 12 exterior probes from all sides/aerials/roof, 9 neutral-exposure close-ups, 3 floor plan ortho cutaways, 3 sections and 24 eye-level interior probes on all 3 floors with camera positions derived from the plan images. Compared with sae_purdue_house.jpg, sae_fall_lodge.jpg, sae_brochure_2024.png, sae_alumni_home.jpg and web descriptions (406 Littleton St, ~1925 brick and stucco lodge, Great Hall, dining, chapter library, 39 sleep/study rooms). The prior review_r01/inspect_and_render.py and inspection_report.json (empty baseline footprint; unreliable glazing check) were used only for the SAT and sky-leak numbers, flagged above as reused and not independently re-run.",
+  "findings": [
+    {
+      "id": "R1-E01",
+      "severity": "major",
+      "area": "exterior materials",
+      "text": "Stucco upper walls render near-white (albedo ~0.78/0.74/0.65 linear, washes to white under sun). Real SAE lodge photos (sae_purdue_house.jpg, sae_fall_lodge.jpg) show warm tan/beige stucco. Darken/warm the stucco albedo (~0.55/0.45/0.32 linear) so it reads tan next to the brick base.",
+      "evidence": [
+        "v2_renders/c06_hero_sw_neutral.png",
+        "v2_renders/c07_hero_se_neutral.png"
+      ]
+    },
+    {
+      "id": "R1-E02",
+      "severity": "major",
+      "area": "exterior roof",
+      "text": "Hipped roofs read pale grey-beige in neutral-exposure renders; reference roof is dark charcoal asphalt shingle. Lower shingle albedo/tint and raise roughness so the roof reads dark charcoal.",
+      "evidence": [
+        "v2_renders/c03_roof_dormers_close.png",
+        "v2_renders/c09_roof_nw_close.png"
+      ]
+    },
+    {
+      "id": "R1-E03",
+      "severity": "minor",
+      "area": "exterior brick",
+      "text": "Brick base reads dark maroon/purple-ish; the reference is a warmer rose-red brick. Shift hue slightly toward red-orange.",
+      "evidence": [
+        "v2_renders/c06_hero_sw_neutral.png"
+      ]
+    },
+    {
+      "id": "R1-E04",
+      "severity": "minor",
+      "area": "exterior dormers/roof",
+      "text": "Thin white horizontal fascia bars sit at roof level between the three dormers (c03); the reference has one dominant central pedimented dormer with smaller flanking ones. Remove the stray bars and make the dormer hierarchy match the photo.",
+      "evidence": [
+        "v2_renders/c03_roof_dormers_close.png"
+      ]
+    },
+    {
+      "id": "R1-T01",
+      "severity": "major",
+      "area": "technical / z-fighting",
+      "text": "The prior inspection_report.json SAT audit (reused, not independently re-run by me) reports 3189 diff-material and 1078 same-object same-material coplanar overlaps at 4 mm (diff_mat mostly Ext_Glass vs Ext_Shell SAE_Trim_White at exactly 6.0 mm, plus Int_Black_Metal at 5 mm). This contradicts the builder's 0-overlap claim. The reference gate (Sigma Chi r03) requires 0/0/0 at 4 mm and 6 mm. Resolve by offsetting glass panes and trim by >=8 mm or removing the duplicate faces, then re-run the SAT gate and attach the output.",
+      "evidence": [
+        "inspection_report.json#sat_coplanar_audit"
+      ]
+    },
+    {
+      "id": "R1-T02",
+      "severity": "minor",
+      "area": "technical / lights",
+      "text": "Prior inspection reports 2 direct sky-leak lights (L_1F_ChapterRm eye, L_3F_Corr_N ceiling). Move them inside their room volumes or confirm they are inside the ceiling void.",
+      "evidence": [
+        "inspection_report.json#exposed_exterior_indoors"
+      ]
+    },
+    {
+      "id": "R1-T03",
+      "severity": "note",
+      "area": "footprint",
+      "text": "Ext_Shell/Ext_Roof extend beyond the 16-vertex GIS ring at the west entry portico (up to ~2.7 m, still within the facade plane of the recessed court) and at the eaves (~0.8 m). Acceptable architecturally; the builder should state the tolerance explicitly. Interior meshes are fully inside the ring."
+    },
+    {
+      "id": "R1-I01",
+      "severity": "major",
+      "area": "interior floors",
+      "text": "Floor material reads as a square tile/parquet grid with visible repeat seams in the hall, foyer and bedrooms, not continuous honey-oak strip hardwood as in sae_alumni_home.jpg. Use a long-plank strip texture, random per-board tone, and larger UV scale with no visible tile repeat.",
+      "evidence": [
+        "v2_renders/i11_f1_foyer_to_stair.png",
+        "v2_renders/i15_f2_nw_big_room.png",
+        "v2_renders/i06_f1_library_nw.png"
+      ]
+    },
+    {
+      "id": "R1-I02",
+      "severity": "major",
+      "area": "interior furniture fidelity",
+      "text": "Furniture is low-poly boxes: block sofas with cube cushions, slab coffee tables, plain box desks and chairs, plank beds. Needs bevels/rounded arms, tufted or segmented cushions, a proper headboard, bedding, and mattress thickness. Compare the Great Hall in sae_alumni_home.jpg.",
+      "evidence": [
+        "v2_renders/i07_f1_south_chapter_room.png",
+        "v2_renders/i03_f1_great_hall_north_to_south.png",
+        "v2_renders/i21_f3_center_lounge.png"
+      ]
+    },
+    {
+      "id": "R1-I03",
+      "severity": "major",
+      "area": "interior layout",
+      "text": "The 2F/3F NW room is about 9x9 m with a single bed and desk, which is oversized and sparse and has no dividing logic. Subdivide into two or three bedrooms, or turn it into a study/common room with proper furnishing.",
+      "evidence": [
+        "v2_renders/i15_f2_nw_big_room.png",
+        "v2_renders/i23_f3_nw_room.png"
+      ]
+    },
+    {
+      "id": "R1-I04",
+      "severity": "minor",
+      "area": "interior repetition",
+      "text": "About 15 bedroom cells per floor use an identical template (bed, desk, blue chair, monitor). Vary layout, mirror, add closets, personal items and bedding colours so the rooms are not obvious clones.",
+      "evidence": [
+        "v2_renders/i14_f2_balcony_bedroom.png",
+        "v2_renders/i19_f2_south_wing_bedroom.png"
+      ]
+    },
+    {
+      "id": "R1-I05",
+      "severity": "minor",
+      "area": "interior stairs",
+      "text": "The open-string foyer stair treads and risers are white boxes cantilevered from the wall with thin black balusters, and the upper flight looks like floating slabs without a visible stringer or support. Add a stringer or carriage and newel posts, and give the underside a finished soffit.",
+      "evidence": [
+        "v2_renders/i11_f1_foyer_to_stair.png",
+        "v2_renders/s01_section_west_stairs.png"
+      ]
+    },
+    {
+      "id": "R1-I06",
+      "severity": "minor",
+      "area": "interior partitions",
+      "text": "The 2F south-wing bedroom W5 appears open to the landing (partition missing or doorway too wide), as flagged in the builder's own partition check. Close it or add a door.",
+      "evidence": [
+        "v2_renders/i18_f2_main_stair_landing.png"
+      ]
+    },
+    {
+      "id": "R1-I07",
+      "severity": "minor",
+      "area": "interior lighting/exposure",
+      "text": "Interiors are well lit and have no unlit pockets, but the window views show a flat horizon band and the ceiling cove reads orange-pink from the warm lights. Soften the light colour and consider a neutral ceiling tint.",
+      "evidence": [
+        "v2_renders/i03_f1_great_hall_north_to_south.png"
+      ]
+    },
+    {
+      "id": "R1-I08",
+      "severity": "note",
+      "area": "attic",
+      "text": "The attic is not modelled (closed black roof void in sections). Acceptable for a building-envelope asset, but note it for the complete-interior bar.",
+      "evidence": [
+        "v2_renders/s02_section_north_foyer_hall.png"
+      ]
+    }
+  ],
+  "inspection_report_path": "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/inspection_report.json",
+  "probe_renders_dir": "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/",
+  "recommended_gallery_renders": {
+    "exterior": [
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/c06_hero_sw_neutral.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/c07_hero_se_neutral.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/c01_portal_close.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/c02_east_arcade_close.png"
+    ],
+    "interior": [
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/i03_f1_great_hall_north_to_south.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/i06_f1_library_nw.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/i11_f1_foyer_to_stair.png",
+      "audit/sigma_alpha_epsilon_fid849/second_pass/review_r01/v2_renders/i21_f3_center_lounge.png"
+    ]
+  }
+}

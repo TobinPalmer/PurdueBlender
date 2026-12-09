@@ -9134,11 +9134,11 @@
     },
     {
       "name": "Sigma Alpha Epsilon",
-      "asset": "modular/buildings/massing_sigma_alpha_epsilon_fid849.blend",
+      "asset": "modular/buildings/sigma_alpha_epsilon_fid849.blend",
       "grade": 8.0,
       "grade_cell": "[8.0/10](audit/sae_fid849/independent_grade_result.json); master sync and fresh-open placement PASS 2026-10-27; roof, height and facade remain estimated",
       "status": "Finished; linked-library sync and fresh-open placement verification PASS 2026-10-27; model-specific uncertainty remains documented in its evidence record",
-      "building_id": "massing_sigma_alpha_epsilon_fid849",
+      "building_id": "sigma_alpha_epsilon_fid849",
       "old_rank": 88,
       "old_grade": 8.0,
       "importance": 2,
