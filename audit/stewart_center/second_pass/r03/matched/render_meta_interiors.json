@@ -1,0 +1,430 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\stewart_center.blend",
+ "blender": "5.2.3 LTS",
+ "engine": "CYCLES CPU",
+ "samples": 24,
+ "denoise": true,
+ "views": {
+  "match_pced_stew_clean": {
+   "kind": "persp",
+   "camera": [
+    -150,
+    -40,
+    40
+   ],
+   "target": [
+    -4.690914572345889,
+    12.888181864110898,
+    4.0
+   ],
+   "lens_or_ortho_scale": 31.176914536239792,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1328": {
+   "kind": "persp",
+   "camera": [
+    -90,
+    -110,
+    1.6
+   ],
+   "target": [
+    25.131397208144122,
+    -43.528856829700246,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1321": {
+   "kind": "persp",
+   "camera": [
+    -95,
+    -95,
+    1.6
+   ],
+   "target": [
+    1.4210854715202004e-14,
+    1.4210854715202004e-14,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1338": {
+   "kind": "persp",
+   "camera": [
+    -75,
+    -70,
+    1.6
+   ],
+   "target": [
+    -60.76776826307316,
+    10.714997102219371,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1334": {
+   "kind": "persp",
+   "camera": [
+    -160,
+    -50,
+    1.6
+   ],
+   "target": [
+    1.7820323027550842,
+    -6.650635094610969,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1329": {
+   "kind": "persp",
+   "camera": [
+    -130,
+    -35,
+    1.6
+   ],
+   "target": [
+    2.065372859283258,
+    -11.713311547584919,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1327": {
+   "kind": "persp",
+   "camera": [
+    -75,
+    -70,
+    1.6
+   ],
+   "target": [
+    -68.35260451961524,
+    5.980078017937174,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1324": {
+   "kind": "persp",
+   "camera": [
+    -95,
+    -3,
+    1.6
+   ],
+   "target": [
+    0.0,
+    -2.9999999999999942,
+    6.0
+   ],
+   "lens_or_ortho_scale": 38.60112456917206,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1348": {
+   "kind": "persp",
+   "camera": [
+    110,
+    -120,
+    25
+   ],
+   "target": [
+    -5.000000000000028,
+    -5.000000000000028,
+    4.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1335": {
+   "kind": "persp",
+   "camera": [
+    -150,
+    -10,
+    1.6
+   ],
+   "target": [
+    0.0,
+    -9.999999999999991,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1323": {
+   "kind": "persp",
+   "camera": [
+    -120,
+    40,
+    1.6
+   ],
+   "target": [
+    -1.1815812191305355,
+    -3.2463677188127917,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1339": {
+   "kind": "persp",
+   "camera": [
+    -100,
+    -90,
+    1.6
+   ],
+   "target": [
+    -14.366059997797166,
+    12.054555645622258,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1330": {
+   "kind": "persp",
+   "camera": [
+    -85,
+    -15,
+    1.6
+   ],
+   "target": [
+    -27.733894301563907,
+    33.051968170516865,
+    6.0
+   ],
+   "lens_or_ortho_scale": 38.60112456917206,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1332": {
+   "kind": "persp",
+   "camera": [
+    -5,
+    -150,
+    1.6
+   ],
+   "target": [
+    -5.0,
+    0.0,
+    6.0
+   ],
+   "lens_or_ortho_scale": 49.454593550183205,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1331": {
+   "kind": "persp",
+   "camera": [
+    -78,
+    -5,
+    1.6
+   ],
+   "target": [
+    -7.517297694143522,
+    20.653605669977594,
+    6.0
+   ],
+   "lens_or_ortho_scale": 34.57767828548099,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1326": {
+   "kind": "persp",
+   "camera": [
+    -90,
+    -20,
+    1.6
+   ],
+   "target": [
+    -27.33775447486606,
+    32.57986710888006,
+    6.0
+   ],
+   "lens_or_ortho_scale": 38.60112456917206,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_1336": {
+   "kind": "persp",
+   "camera": [
+    -120,
+    40,
+    1.6
+   ],
+   "target": [
+    -1.1815812191305355,
+    -3.2463677188127917,
+    6.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_pmu_stewart_1_se_drone": {
+   "kind": "persp",
+   "camera": [
+    45,
+    -82,
+    18
+   ],
+   "target": [
+    13.381707973028906,
+    4.870543385825243,
+    4.0
+   ],
+   "lens_or_ortho_scale": 38.60112456917206,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_pulibraries_150_south_1982": {
+   "kind": "persp",
+   "camera": [
+    -4,
+    -135,
+    14
+   ],
+   "target": [
+    0.7134338772088089,
+    -0.024913659973606173,
+    4.0
+   ],
+   "lens_or_ortho_scale": 43.45584412271571,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_ea_2770_aerial_2005": {
+   "kind": "persp",
+   "camera": [
+    -220,
+    -190,
+    110
+   ],
+   "target": [
+    -4.022288980572114,
+    4.467204480083012,
+    4.0
+   ],
+   "lens_or_ortho_scale": 49.454593550183205,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "match_wm_hawkins_se_oblique": {
+   "kind": "persp",
+   "camera": [
+    210,
+    -230,
+    42
+   ],
+   "target": [
+    -10.000000000000057,
+    -10.000000000000057,
+    4.0
+   ],
+   "lens_or_ortho_scale": 57.08870644253783,
+   "resolution": [
+    900,
+    600
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  }
+ },
+ "asset_sha256": "f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c"
+}

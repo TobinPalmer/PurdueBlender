@@ -1,4 +1,14 @@
-# stewart_center second pass: HANDOFF (Rossen modeler 19ed0924)
+# stewart_center second pass: HANDOFF (Rossen modeler 19ed0924, continued by builder 74e8b4c3)
+
+## 2026-12-09 07:20Z update (session 2026-12-08 addendum: 3-review cap, coordinator workflow spawns reviewers)
+- The 2026-12-08 r03 jobs A/B never got a slot (killed by a restart). r03 was rebuilt from the frozen builder in ONE
+  chain job (`run_revision.ps1 -Rev r03 -Prev r01 -Steps build,fresh,sp,int,matched -IntViews <29 views>`), non-staged.
+- **r03 is now the official asset**: sha `f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c`, 1181 objects,
+  oob 0, notes [], fresh_open_check clean, Blender 5.2.3; cache copy `assets/r03_f89b20617d0f.blend`. Renders in `r03/`
+  (13 sp views, 29 interiors, 21 matched, 34 comparison pairs, before/after vs r01). No black seams visible in the sp set.
+- Next reviewer folder: `audit/stewart_center/second_pass/review_r03` (review 1 of 3 this session).
+- The live builder has small uncommitted-at-build r04 WIP (Admissions P plate, `wkst_pod`); it is NOT in r03.
+- Old jobs/staging below (task-2520/2558, `r03b/`) are obsolete; `cache/r03b` and `r03/steps_override.txt` were removed.
 
 Updated 2026-12-08 03:00Z (after the ~02:19Z server restart killed the staged r02 run task-2242).
 

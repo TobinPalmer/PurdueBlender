@@ -1,33 +1,48 @@
 {
   "building_id": "stewart_center",
   "rank": 16,
-  "agent_conversation_id": "19ed0924-9357-433e-8825-73d38311f26b",
+  "agent_conversation_id": "74e8b4c3-88e2-44cf-9796-2da3ad48c524",
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre (180, faces west), upper-floor meeting rooms, Trustees Room, Attic Room 462. Below-grade Ground/Basement documented only (brief 1.5). review_r01 scored the r01 interior 7.30; r03 not yet reviewed.",
-    "evidence": ["research/second_pass/buildings/stewart_center/interior_layout.md", "audit/stewart_center/second_pass/review_r01/result.json"],
-    "checked_revision": "r01"
+    "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre (180, faces west), upper-floor meeting rooms, Trustees Room, Attic Room 462. Below-grade Ground/Basement documented only (brief 1.5). review_r01 scored the r01 interior 7.30; r03 (built 2026-12-09, 29 interior views) awaits review_r03.",
+    "evidence": [
+      "research/second_pass/buildings/stewart_center/interior_layout.md",
+      "audit/stewart_center/second_pass/review_r01/result.json"
+    ],
+    "checked_revision": "r03"
   },
-  "phase": "building",
+  "phase": "in_review",
   "current_revision": "r03",
-  "current_asset_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
+  "current_asset_sha256": "f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c",
   "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
   "reviews": [
-    {"revision": "r01", "type": "primary", "folder": "audit/stewart_center/second_pass/review_r01",
-     "reviewer_conversation_id": "17d1c53d-bc51-40a4-a6a5-b2c4ae098a39",
-     "asset_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
-     "exterior_score": 6.60, "interior_score": 7.30, "gates_all_pass": false,
-     "failed_gates": ["no_unresolved_material_discrepancy"], "accepted": false, "reviewed_at": "2026-12-08T02:00:03Z"}
+    {
+      "revision": "r01",
+      "type": "primary",
+      "folder": "audit/stewart_center/second_pass/review_r01",
+      "reviewer_conversation_id": "17d1c53d-bc51-40a4-a6a5-b2c4ae098a39",
+      "asset_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
+      "exterior_score": 6.6,
+      "interior_score": 7.3,
+      "gates_all_pass": false,
+      "failed_gates": [
+        "no_unresolved_material_discrepancy"
+      ],
+      "accepted": false,
+      "reviewed_at": "2026-12-08T02:00:03Z"
+    }
   ],
-  "best_score": 6.60,
-  "best_interior_score": 7.30,
+  "best_score": 6.6,
+  "best_interior_score": 7.3,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r02 (builder commit with research answers 1-14) was built and rendered as a STAGED asset only (audit/.../r02/, cache r02/); never installed or reviewed because the renders still showed coplanar black seams. r03 = r02 + coplanar twin-face resolver, West Foyer frames, foyer coffers/mural/floor, Fowler diffusers, Ringel open room, ballast decks (builder commit f9c5299b). r03 run started ~02:58Z on 2026-12-08 as job A (build, fresh, sp, matched) plus job B (interiors); current_asset_sha256 stays r01 until the r03 build is verified.",
-  "updated_at": "2026-12-08T03:00:00Z"
+  "notes": "r02 = staged unreviewed intermediate. r03 (frozen builder f9c5299b = r02 + coplanar twin-face resolver, West Foyer frames, foyer coffers/mural/terrazzo, Fowler diffusers, Ringel open room, ballast decks) built and rendered 2026-12-09 00:27-02:12 EST in one chain job: BUILD_OK 1181 objects, oob 0, notes [], fresh_open_check clean, sp + 29 interiors + 21 matched. Installed as the official asset; awaiting review 1 of 3 (session cap) in review_r03.",
+  "updated_at": "2026-12-09T07:20:00Z",
+  "session_2026_12_08_review_rounds_used": 0,
+  "next_review_folder": "audit/stewart_center/second_pass/review_r03"
 }

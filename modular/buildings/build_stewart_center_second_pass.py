@@ -2529,8 +2529,8 @@ for k in range(4):
     ysolid('Admissions', 'GoldWall', -36.185, -36.177,
            [(x0, Z1 + 0.15), (x0 + 0.11, Z1 + 0.15), (x0 + 0.41, Z1 + 0.93), (x0 + 0.30, Z1 + 0.93)])
 box('Admissions', 'BlackMatte', -13.35, -12.55, -36.2, -36.185, Z1 + 0.30, Z1 + 0.90)  # P plate
-for a0, a1, b0, b1 in ((-13.15, -13.05, 0.40, 0.80), (-13.15, -12.80, 0.72, 0.80), (-12.88, -12.80, 0.58, 0.80),
-                       (-13.15, -12.80, 0.58, 0.65)):
+for a0, a1, b0, b1 in ((-12.75, -12.65, 0.40, 0.80), (-13.10, -12.65, 0.72, 0.80), (-13.10, -13.02, 0.58, 0.80),
+                       (-13.10, -12.65, 0.58, 0.65)):                               # P read from the north (stem east)
     box('Admissions', 'GoldWall', a0, a1, -36.185, -36.177, Z1 + b0, Z1 + b1)
 for xx in (-13.2, -11.85, -10.5):
     box('Admissions', 'Screen', xx - 0.28, xx + 0.28, -36.78, -36.75, Z1 + 1.12, Z1 + 1.45)
@@ -2607,21 +2607,26 @@ for x0, x1, y0, y1, cx, cy, face in ((1.12, 5.17, -36.6, -33.15, 3.15, -34.9, 'S
 ROOMS_ADM += [(8.2, 11.1, -36.6, -33.15), (9.79, 11.1, -40.6, -37.8), (-3.75, -0.32, -42.31, -40.6),
               (-3.75, 1.12, -36.6, -33.15)]
 box('Admissions', 'DeskWhite', 9.9, 11.04, -36.5, -35.9, Z1, Z1 + 0.92)              # 119.1 kitchenette (E)
-for cx in (4.67, 9.2):                                                                # WKST 2x2 pods (PLAN)
-    cy = -43.45
-    box('Admissions', 'Partition', cx - 1.75, cx + 1.75, cy - 0.025, cy + 0.025, Z1, Z1 + 1.25)
-    box('Admissions', 'Partition', cx - 0.025, cx + 0.025, cy - 1.6, cy + 1.6, Z1, Z1 + 1.25)
+def wkst_pod(cx, cy, group='Admissions'):
+    """2x2 workstation pod (PLAN 'WKST'): partition spine and cross screen 1.25 m high, white desks with end
+    panels, monitors and task chairs (sizes E)."""
+    box(group, 'Partition', cx - 1.75, cx + 1.75, cy - 0.025, cy + 0.025, Z1, Z1 + 1.25)
+    box(group, 'Partition', cx - 0.025, cx + 0.025, cy - 1.6, cy + 1.6, Z1, Z1 + 1.25)
     for sx in (-1, 1):
         for sy in (-1, 1):
             xa, xb = sorted((cx + sx * 0.05, cx + sx * 1.7))
             ya, yb = sorted((cy + sy * 0.05, cy + sy * 0.80))
-            box('Admissions', 'DeskWhite', xa, xb, ya, yb, Z1 + 0.72, Z1 + 0.75)
+            box(group, 'DeskWhite', xa, xb, ya, yb, Z1 + 0.72, Z1 + 0.75)
             ea, eb = (xb - 0.03, xb) if sx > 0 else (xa, xa + 0.03)
-            box('Admissions', 'DeskWhite', ea, eb, ya, yb, Z1, Z1 + 0.72)
+            box(group, 'DeskWhite', ea, eb, ya, yb, Z1, Z1 + 0.72)
             sxc = cx + sx * 0.9
-            box('Admissions', 'Screen', sxc - 0.25, sxc + 0.25, cy + sy * 0.12 - 0.015, cy + sy * 0.12 + 0.015,
+            box(group, 'Screen', sxc - 0.25, sxc + 0.25, cy + sy * 0.12 - 0.015, cy + sy * 0.12 + 0.015,
                 Z1 + 0.80, Z1 + 1.12)
-            task_chair(sxc, cy + sy * 1.15, 'S' if sy > 0 else 'N')
+            task_chair(sxc, cy + sy * 1.15, 'S' if sy > 0 else 'N', group=group)
+
+
+for cx in (4.67, 9.2):                                                                # WKST 2x2 pods (PLAN)
+    wkst_pod(cx, -43.45)
 # lounge groups in the window gaps between the huddle rooms, plus one by the mural (PHOTO; positions E)
 LOUNGE_ADM = [(g, -44.3, g - 1.45, g + 1.45, -45.85, -42.75) for g in (-26.05, -18.7, -12.05, -5.4)]
 LOUNGE_ADM.append((-18.5, -36.95, -20.6, -16.4, -38.7, -35.2))

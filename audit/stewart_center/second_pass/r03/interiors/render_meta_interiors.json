@@ -1,0 +1,566 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\stewart_center.blend",
+ "blender": "5.2.3 LTS",
+ "engine": "CYCLES CPU",
+ "samples": 24,
+ "denoise": true,
+ "views": {
+  "plan_f1": {
+   "kind": "plan",
+   "camera": [
+    -5.0,
+    -4.0,
+    4.3
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 152.0,
+   "resolution": [
+    1350,
+    975
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 149
+  },
+  "plan_f2": {
+   "kind": "plan",
+   "camera": [
+    -5.0,
+    -4.0,
+    8.4
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 152.0,
+   "resolution": [
+    1350,
+    975
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 89
+  },
+  "plan_f3": {
+   "kind": "plan",
+   "camera": [
+    -5.0,
+    -4.0,
+    12.2
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 152.0,
+   "resolution": [
+    1350,
+    975
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 25
+  },
+  "sec_loeb_y22": {
+   "kind": "secy",
+   "camera": [
+    -38.0,
+    21.9,
+    11.5
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 78.0,
+   "resolution": [
+    1350,
+    675
+   ],
+   "exposure": 0.6,
+   "hidden_objects": 780
+  },
+  "sec_south_y-40": {
+   "kind": "secy",
+   "camera": [
+    -5.0,
+    -40.5,
+    7.0
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 140.0,
+   "resolution": [
+    1500,
+    525
+   ],
+   "exposure": 0.6,
+   "hidden_objects": 6
+  },
+  "sec_hsse_x-27": {
+   "kind": "secx",
+   "camera": [
+    -27.5,
+    -10.0,
+    7.0
+   ],
+   "target": null,
+   "lens_or_ortho_scale": 100.0,
+   "resolution": [
+    1350,
+    600
+   ],
+   "exposure": 0.6,
+   "hidden_objects": 916
+  },
+  "int_loeb_house": {
+   "kind": "persp",
+   "camera": [
+    -63.5,
+    22.0,
+    3.0
+   ],
+   "target": [
+    -38.0,
+    22.0,
+    4.8
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.6,
+   "hidden_objects": 0
+  },
+  "int_loeb_stage": {
+   "kind": "persp",
+   "camera": [
+    -35.5,
+    22.0,
+    2.9
+   ],
+   "target": [
+    -64.0,
+    22.0,
+    6.0
+   ],
+   "lens_or_ortho_scale": 15.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 0.5,
+   "hidden_objects": 0
+  },
+  "int_loeb_lobby": {
+   "kind": "persp",
+   "camera": [
+    -68.3,
+    15.0,
+    2.7
+   ],
+   "target": [
+    -73.7,
+    23.0,
+    2.6
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 2.2,
+   "hidden_objects": 0
+  },
+  "int_foyer_north": {
+   "kind": "persp",
+   "camera": [
+    -62.5,
+    -1.5,
+    2.6
+   ],
+   "target": [
+    -62.5,
+    6.8,
+    4.4
+   ],
+   "lens_or_ortho_scale": 18.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_fowler": {
+   "kind": "persp",
+   "camera": [
+    -44.4,
+    -40.5,
+    2.4
+   ],
+   "target": [
+    -66.0,
+    -40.5,
+    3.6
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.6,
+   "hidden_objects": 0
+  },
+  "int_foyer": {
+   "kind": "persp",
+   "camera": [
+    -69.0,
+    -31.0,
+    2.7
+   ],
+   "target": [
+    -57.5,
+    -17.0,
+    4.0
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_hsse": {
+   "kind": "persp",
+   "camera": [
+    -50.0,
+    -25.0,
+    2.8
+   ],
+   "target": [
+    -27.4,
+    -10.5,
+    2.0
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_ringel": {
+   "kind": "persp",
+   "camera": [
+    -36.6,
+    -26.8,
+    2.7
+   ],
+   "target": [
+    -36.6,
+    -19.0,
+    2.6
+   ],
+   "lens_or_ortho_scale": 15.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_corridor": {
+   "kind": "persp",
+   "camera": [
+    -40.0,
+    -30.35,
+    2.7
+   ],
+   "target": [
+    40.0,
+    -30.35,
+    2.6
+   ],
+   "lens_or_ortho_scale": 22.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_admissions": {
+   "kind": "persp",
+   "camera": [
+    -27.5,
+    -45.0,
+    2.7
+   ],
+   "target": [
+    8.0,
+    -36.0,
+    2.6
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_welcome": {
+   "kind": "persp",
+   "camera": [
+    40.8,
+    -38.0,
+    2.7
+   ],
+   "target": [
+    59.0,
+    -41.0,
+    2.3
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_theatre": {
+   "kind": "persp",
+   "camera": [
+    29.3,
+    -10.0,
+    2.9
+   ],
+   "target": [
+    12.4,
+    -12.5,
+    2.4
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_trustees": {
+   "kind": "persp",
+   "camera": [
+    -30.0,
+    -48.6,
+    10.7
+   ],
+   "target": [
+    -38.5,
+    -40.5,
+    10.2
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_classroom": {
+   "kind": "persp",
+   "camera": [
+    10.3,
+    -45.5,
+    10.7
+   ],
+   "target": [
+    -9.0,
+    -36.0,
+    10.0
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_lounge": {
+   "kind": "persp",
+   "camera": [
+    58.6,
+    -26.9,
+    2.7
+   ],
+   "target": [
+    31.0,
+    -21.0,
+    2.3
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "int_preevent": {
+   "kind": "persp",
+   "camera": [
+    29.2,
+    -27.0,
+    2.6
+   ],
+   "target": [
+    13.0,
+    -21.5,
+    2.0
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "glass_south": {
+   "kind": "persp",
+   "camera": [
+    -10.0,
+    -72.0,
+    3.0
+   ],
+   "target": [
+    -10.0,
+    -46.0,
+    3.5
+   ],
+   "lens_or_ortho_scale": 32.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "glass_west": {
+   "kind": "persp",
+   "camera": [
+    -97.0,
+    -12.0,
+    3.0
+   ],
+   "target": [
+    -70.0,
+    -12.0,
+    4.5
+   ],
+   "lens_or_ortho_scale": 32.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "glass_loeb_west": {
+   "kind": "persp",
+   "camera": [
+    -97.0,
+    22.0,
+    3.0
+   ],
+   "target": [
+    -74.0,
+    22.0,
+    5.0
+   ],
+   "lens_or_ortho_scale": 30.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  },
+  "int_teamstore": {
+   "kind": "persp",
+   "camera": [
+    19.8,
+    -29.0,
+    2.7
+   ],
+   "target": [
+    19.8,
+    -40.0,
+    2.4
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_south_lobby": {
+   "kind": "persp",
+   "camera": [
+    27.0,
+    -48.6,
+    2.7
+   ],
+   "target": [
+    36.5,
+    -35.0,
+    3.0
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.2,
+   "hidden_objects": 0
+  },
+  "int_attic": {
+   "kind": "persp",
+   "camera": [
+    -15.0,
+    -17.8,
+    14.3
+   ],
+   "target": [
+    -38.0,
+    -4.0,
+    13.4
+   ],
+   "lens_or_ortho_scale": 16.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 1.4,
+   "hidden_objects": 0
+  },
+  "ext_west_foyer": {
+   "kind": "persp",
+   "camera": [
+    -90.0,
+    -9.0,
+    3.4
+   ],
+   "target": [
+    -72.0,
+    -2.4,
+    4.4
+   ],
+   "lens_or_ortho_scale": 26.0,
+   "resolution": [
+    1200,
+    675
+   ],
+   "exposure": 0.0,
+   "hidden_objects": 0
+  }
+ },
+ "asset_sha256": "f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c"
+}
