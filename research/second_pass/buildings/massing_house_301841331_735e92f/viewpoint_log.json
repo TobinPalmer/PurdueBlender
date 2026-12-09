@@ -1,0 +1,117 @@
+{
+  "asset_id": "massing_house_301841331_735e92f",
+  "building_name": "Alpha Phi Sorority (Delta Mu Chapter)",
+  "purdue_gis_fid": 648,
+  "bldg_abbr": "SOAF",
+  "building_number": "6905",
+  "address": "801 David Ross Rd, West Lafayette, IN 47906",
+  "coordinates_wgs84": [40.434269, -86.926885],
+  "osm_way_id": 301841331,
+  "baseline_blend_sha256": "0e588ffdb41aa611cab94cbd04b336adfe816af8c0fe6962c46a28782c060f03",
+  "sources": [
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/osm_way_301841331_full.json",
+      "kind": "vector_footprint",
+      "view": "top_down",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/purdue_gis_alphaphi.geojson",
+      "kind": "official_gis_footprint",
+      "view": "top_down",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/esri_z19_aerial.png",
+      "kind": "orthophoto",
+      "view": "top_down_z19",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/esri_z20_aerial.png",
+      "kind": "orthophoto",
+      "view": "top_down_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/esri_z20_gis_overlay.png",
+      "kind": "orthophoto_gis_overlay",
+      "view": "top_down_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_z19_aerial.png",
+      "kind": "orthophoto",
+      "view": "top_down_z19",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/google_z20_aerial.png",
+      "kind": "orthophoto",
+      "view": "top_down_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z20_south_looking_north.jpg",
+      "kind": "birdseye_oblique",
+      "view": "south_looking_north_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_south_looking_north.jpg",
+      "kind": "birdseye_oblique",
+      "view": "south_looking_north_z21",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z20_east_looking_west.jpg",
+      "kind": "birdseye_oblique",
+      "view": "east_looking_west_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_east_looking_west.jpg",
+      "kind": "birdseye_oblique",
+      "view": "east_looking_west_z21",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z20_north_looking_south.jpg",
+      "kind": "birdseye_oblique",
+      "view": "north_looking_south_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_north_looking_south.jpg",
+      "kind": "birdseye_oblique",
+      "view": "north_looking_south_z21",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z20_west_looking_east.jpg",
+      "kind": "birdseye_oblique",
+      "view": "west_looking_east_z20",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/bing_birdseye_z21_west_looking_east.jpg",
+      "kind": "birdseye_oblique",
+      "view": "west_looking_east_z21",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/hplegacy_alpha_phi_exterior.png",
+      "kind": "street_level_photo",
+      "view": "northeast_facade_closeup",
+      "source_url": "https://www.hplegacyinc.com/wp-content/uploads/2023/10/Alpha-Phi-Sorority.png",
+      "status": "inspected"
+    },
+    {
+      "file": "audit/massing_house_301841331_735e92f/second_pass/sources/panhellenic_alphaphi_02.jpg",
+      "kind": "exterior_and_interior_collage",
+      "view": "entry_courtyard_sunroom_lounge_stair",
+      "source_url": "https://www.purduepanhellenic.com/cost/alpha-phi",
+      "status": "inspected"
+    }
+  ]
+}
