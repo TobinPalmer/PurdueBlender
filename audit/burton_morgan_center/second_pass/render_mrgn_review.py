@@ -277,11 +277,11 @@ def setup_world(is_exterior: bool):
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
     if is_exterior:
-        bg.inputs["Color"].default_value = (0.36, 0.48, 0.64, 1.0)
-        bg.inputs["Strength"].default_value = 0.85
+        bg.inputs["Color"].default_value = (0.48, 0.64, 0.86, 1.0)
+        bg.inputs["Strength"].default_value = 1.15
     else:
-        bg.inputs["Color"].default_value = (0.42, 0.54, 0.68, 1.0)
-        bg.inputs["Strength"].default_value = 0.52
+        bg.inputs["Color"].default_value = (0.50, 0.66, 0.84, 1.0)
+        bg.inputs["Strength"].default_value = 0.72
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
 
@@ -301,15 +301,15 @@ def add_review_sun(az_deg: float, el_deg: float, strength: float = 3.6):
 def add_temp_horizon_ground():
     """Temporary wide horizon turf plane for exterior renders ONLY (never saved to .blend!)."""
     bm = bmesh.new()
-    vs = [bm.verts.new(Vector((x, y, -0.25))) for x, y in [(-320, -320), (320, -320), (320, 320), (-320, 320)]]
+    vs = [bm.verts.new(Vector((x, y, -0.045))) for x, y in [(-320, -320), (320, -320), (320, 320), (-320, 320)]]
     bm.faces.new(vs)
     me = bpy.data.meshes.new("Audit_Ground")
     bm.to_mesh(me)
     bm.free()
     m = bpy.data.materials.new("Audit_Ground_Mat")
     m.use_nodes = True
-    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.085, 0.140, 0.052, 1.0)
-    m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.94
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.085, 0.168, 0.044, 1.0)
+    m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.93
     me.materials.append(m)
     obj = bpy.data.objects.new("Audit_Ground", me)
     bpy.context.scene.collection.objects.link(obj)
@@ -335,16 +335,16 @@ def render_review_set(out_dir: str, only_names: set[str] | None = None, samples_
     abs_blend = os.path.abspath(BLEND_PATH)
 
     ext_views = [
-        ("ext_01_sw_hero_2004",    (-38.0, -52.0, 4.2),   ( 0.0, -14.0, 5.2), 34.0, 215.0, 34.0),
-        ("ext_02_west_elev",       (-68.0,   0.0, 5.2),   (-4.0,   0.0, 5.0), 32.0, 240.0, 36.0),
-        ("ext_03_nw_oblique",      (-42.0,  50.0, 5.5),   ( 0.0,   4.0, 4.8), 32.0, 295.0, 34.0),
+        ("ext_01_sw_hero_2004",    (-44.0, -54.0, 4.2),   (-2.0, -14.0, 5.2), 34.0, 215.0, 36.0),
+        ("ext_02_west_elev",       (-74.0,   0.0, 5.2),   (-6.0,   0.0, 5.0), 32.0, 240.0, 38.0),
+        ("ext_03_nw_oblique",      (-46.0,  50.0, 5.5),   (-2.0,   4.0, 4.8), 32.0, 295.0, 36.0),
         ("ext_04_north_elev",      ( -2.0,  62.0, 4.8),   (-2.0,  16.0, 4.5), 34.0, 330.0, 38.0),
-        ("ext_05_ne_oblique",      ( 40.0,  48.0, 5.5),   ( 2.0,   4.0, 4.8), 32.0,  55.0, 36.0),
-        ("ext_06_east_vcanopy",    ( 48.0, -34.0, 3.8),   ( 8.0,  -4.0, 4.8), 28.0, 125.0, 32.0),
-        ("ext_07_se_oblique",      ( 36.0, -54.0, 4.2),   ( 4.0, -16.0, 5.2), 34.0, 150.0, 34.0),
-        ("ext_08_south_pavilion",  ( -1.0, -58.0, 3.8),   ( 0.0, -24.0, 5.0), 34.0, 185.0, 36.0),
-        ("ext_09_aerial_sw",       (-46.0, -52.0, 38.0),  ( 0.0,  -2.0, 4.5), 32.0, 210.0, 46.0),
-        ("ext_10_close_east_entry",( 29.0, -20.5, 2.6),   (10.0, -17.0, 4.8), 28.0, 125.0, 34.0),
+        ("ext_05_ne_oblique",      ( 40.0,  48.0, 5.5),   ( 2.0,   4.0, 4.8), 32.0,  55.0, 38.0),
+        ("ext_06_east_vcanopy",    ( 48.0, -34.0, 3.8),   ( 8.0,  -4.0, 4.8), 28.0, 125.0, 34.0),
+        ("ext_07_se_oblique",      ( 38.0, -54.0, 4.2),   ( 4.0, -16.0, 5.2), 34.0, 150.0, 36.0),
+        ("ext_08_south_pavilion",  ( -1.0, -58.0, 3.8),   ( 0.0, -24.0, 5.0), 34.0, 185.0, 38.0),
+        ("ext_09_aerial_sw",       (-50.0, -52.0, 42.0),  (-2.0,  -2.0, 4.5), 32.0, 210.0, 46.0),
+        ("ext_10_close_east_entry",( 30.2, -12.6, 2.5),   (10.0, -14.8, 5.0), 26.0, 120.0, 36.0),
     ]
     bpy.ops.wm.open_mainfile(filepath=abs_blend)
     scene = bpy.context.scene
@@ -359,18 +359,37 @@ def render_review_set(out_dir: str, only_names: set[str] | None = None, samples_
     scene.render.resolution_x = 1024
     scene.render.resolution_y = 576
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = 0.15
+    scene.view_settings.exposure = 0.25
     setup_world(is_exterior=True)
     gnd = add_temp_horizon_ground()
     for (nm, pos, tgt, lens, az, el) in ext_views:
         if only_names and nm not in only_names:
             continue
-        sun = add_review_sun(az, el, 3.8)
+        sun = add_review_sun(az, el, 4.4)
         cam = setup_camera(f"Cam_{nm}", pos, tgt, lens)
         scene.render.filepath = os.path.abspath(os.path.join(out_dir, f"{nm}.png"))
         bpy.ops.render.render(write_still=True)
         bpy.data.objects.remove(cam, do_unlink=True)
         bpy.data.objects.remove(sun, do_unlink=True)
+    # Top-down orthographic roof aerial matching Esri orthophoto (EXT-R1-4!)
+    if not only_names or "ext_11_aerial_topdown" in only_names:
+        scene.render.resolution_x = 768
+        scene.render.resolution_y = 1024
+        sun = add_review_sun(195.0, 56.0, 4.2)
+        cd = bpy.data.cameras.new("Cam_ext_11_aerial_topdown")
+        cd.type = "ORTHO"
+        cd.ortho_scale = 72.0
+        cam = bpy.data.objects.new("Cam_ext_11_aerial_topdown", cd)
+        scene.collection.objects.link(cam)
+        cam.location = Vector((-2.5, -0.5, 65.0))
+        cam.rotation_euler = (0.0, 0.0, 0.0)
+        scene.camera = cam
+        scene.render.filepath = os.path.abspath(os.path.join(out_dir, "ext_11_aerial_topdown.png"))
+        bpy.ops.render.render(write_still=True)
+        bpy.data.objects.remove(cam, do_unlink=True)
+        bpy.data.objects.remove(sun, do_unlink=True)
+        scene.render.resolution_x = 1024
+        scene.render.resolution_y = 576
     bpy.data.objects.remove(gnd, do_unlink=True)
 
     p_at_cam  = s_to_local(21.2, 12.6, 1.85); p_at_tgt  = s_to_local( 8.5, 11.4, 3.20)

@@ -346,13 +346,181 @@ def make_modern_rug():
     _save(img, "MRGN_Rug_Tex.png")
 
 
+def make_lecture_screen_right():
+    """Second distinct presentation slide for Room 121 right display (Commercialization & IP)."""
+    W, H = 1280, 720
+    img = Image.new("RGBA", (W, H), (18, 23, 30, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 18], fill=(207, 185, 145, 255))
+    d.rectangle([0, 18, W, 118], fill=(26, 32, 42, 255))
+    f_tag = _font(24, bold=True)
+    f_h2 = _font(32, bold=True)
+    f_body = _font(22, bold=False)
+    d.text((54, 34), "PURDUE DISCOVERY PARK  •  TECHNOLOGY COMMERCIALIZATION", fill=(207, 185, 145, 255), font=f_tag)
+    d.text((54, 66), "Global Patent Portfolio & Seed-Stage Spinout Pipeline", fill=(246, 246, 244, 255), font=f_h2)
+
+    # Left: Donut / Sector Breakdown
+    d.rounded_rectangle([54, 155, 610, 662], radius=14, fill=(26, 32, 42, 255), outline=(74, 86, 104, 255), width=2)
+    d.text((84, 182), "SPINOUT SECTORS (2004–2025)", fill=(207, 185, 145, 255), font=f_tag)
+    cx, cy, r_out, r_in = 205, 420, 128, 68
+    slices = [
+        (0, 130, (68, 126, 158), "Life Sciences   36%"),
+        (130, 235, (186, 152, 86), "Adv. Mfg/Aero  29%"),
+        (235, 310, (66, 138, 98), "AgTech/Energy  21%"),
+        (310, 360, (148, 86, 112), "AI & Software   14%"),
+    ]
+    for a0, a1, col, _ in slices:
+        d.pieslice([cx - r_out, cy - r_out, cx + r_out, cy + r_out], a0, a1, fill=col + (255,))
+    d.ellipse([cx - r_in, cy - r_in, cx + r_in, cy + r_in], fill=(26, 32, 42, 255))
+    d.text((cx - 46, cy - 22), "310+", fill=(246, 244, 238, 255), font=_font(36, bold=True))
+    d.text((cx - 44, cy + 20), "VENTURES", fill=(185, 192, 202, 255), font=_font(16, bold=True))
+    ly = 270
+    for _, _, col, lbl in slices:
+        d.rectangle([365, ly + 4, 385, ly + 24], fill=col + (255,))
+        d.text((396, ly), lbl, fill=(224, 228, 234, 255), font=_font(18, bold=False))
+        ly += 68
+
+    # Right: 4 Milestone KPI Cards
+    kpis = [
+        ("BURTON D. MORGAN PRIZE", "$100K Annual Competition", "Student teams pitch live in Room 121", (186, 152, 86)),
+        ("IP & PATENT LICENSING", "1,400+ Active Patents", "Purdue Research Foundation OTC", (68, 126, 158)),
+        ("CAPITAL RAISED", "$680M+ Venture Capital", "Seed, SBIR & Series A syndicates", (66, 138, 98)),
+    ]
+    ky = 155
+    for hdr, big, sub, col in kpis:
+        d.rounded_rectangle([650, ky, 1226, ky + 150], radius=14, fill=(28, 34, 44, 255), outline=col + (255,), width=3)
+        d.rectangle([650, ky, 668, ky + 150], fill=col + (255,))
+        d.text((692, ky + 16), hdr, fill=(207, 185, 145, 255), font=_font(20, bold=True))
+        d.text((692, ky + 48), big, fill=(246, 246, 244, 255), font=_font(34, bold=True))
+        d.text((692, ky + 98), sub, fill=(186, 194, 206, 255), font=f_body)
+        ky += 178
+    _save(img, "MRGN_Lecture_Screen_R.png")
+
+
+def make_cad_screen():
+    """Dark-mode 3D CAD Mechanical Assembly & PCB Schematic for Innovation Lab monitors."""
+    W, H = 1024, 576
+    img = Image.new("RGBA", (W, H), (22, 26, 32, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 46], fill=(34, 40, 48, 255))
+    d.text((20, 12), "PURDUE INNOVATION LAB CAD  —  MEMS_SENSOR_REV_B.STEP", fill=(210, 220, 232, 255), font=_font(20, bold=True))
+    # Left toolbar
+    d.rectangle([0, 46, 175, H], fill=(28, 33, 40, 255))
+    tools = ["Assembly Tree", "  • Housing_Top", "  • PCB_Sensor_v2", "  • Battery_LiPo", "  • Mount_Bracket", "  • Seal_O_Ring", "Mesh: 48,210 tri", "Tolerance: ±0.05"]
+    ty = 66
+    for i, t in enumerate(tools):
+        col = (207, 185, 145, 255) if i == 0 else (182, 192, 206, 255)
+        d.text((14, ty), t, fill=col, font=_font(16, bold=(i == 0)))
+        ty += 34
+    # Main CAD viewport grid
+    vx0, vy0, vx1, vy1 = 190, 60, 760, 558
+    d.rectangle([vx0, vy0, vx1, vy1], fill=(16, 22, 30, 255), outline=(64, 78, 96, 255), width=2)
+    for gx in range(vx0 + 30, vx1, 40):
+        d.line([(gx, vy0), (gx, vy1)], fill=(26, 36, 48, 255), width=1)
+    for gy in range(vy0 + 30, vy1, 40):
+        d.line([(vx0, gy), (vx1, gy)], fill=(26, 36, 48, 255), width=1)
+    # Isometric 3D wireframe mechanical housing + gear
+    d.polygon([(340, 290), (480, 210), (620, 290), (480, 370)], outline=(82, 196, 224, 255), fill=(26, 56, 74, 255))
+    d.polygon([(340, 290), (480, 370), (480, 465), (340, 385)], outline=(82, 196, 224, 255), fill=(22, 46, 62, 255))
+    d.polygon([(620, 290), (480, 370), (480, 465), (620, 385)], outline=(82, 196, 224, 255), fill=(18, 38, 52, 255))
+    d.ellipse([425, 255, 535, 325], outline=(235, 198, 112, 255), width=4)
+    d.ellipse([458, 275, 502, 305], outline=(112, 224, 152, 255), width=3)
+    d.text((vx0 + 16, vy0 + 12), "PERSPECTIVE  [SHADED + WIREFRAME]", fill=(120, 210, 232, 255), font=_font(16, bold=True))
+    # Right PCB / Telemetry panel
+    d.rectangle([776, 60, 1008, 310], fill=(20, 44, 34, 255), outline=(74, 158, 104, 255), width=2)
+    d.text((790, 72), "PCB LAYOUT v2.4", fill=(138, 232, 168, 255), font=_font(17, bold=True))
+    for rx, ry in [(810, 120), (885, 120), (810, 195), (900, 210)]:
+        d.rectangle([rx, ry, rx + 58, ry + 42], fill=(42, 48, 56, 255), outline=(207, 185, 145, 255), width=2)
+    d.line([(839, 162), (839, 195)], fill=(207, 185, 145, 255), width=3)
+    d.line([(868, 141), (885, 141)], fill=(207, 185, 145, 255), width=3)
+    d.rectangle([776, 326, 1008, 558], fill=(28, 33, 42, 255), outline=(72, 84, 102, 255), width=2)
+    d.text((790, 340), "3D PRINT TELEMETRY", fill=(207, 185, 145, 255), font=_font(17, bold=True))
+    d.text((790, 378), "Nozzle:  215 °C\nBed:     60 °C\nLayer:   142 / 240\nETA:     01h 18m\nStatus:  PRINTING", fill=(214, 222, 232, 255), font=_font(18, bold=False))
+    _save(img, "MRGN_CAD_Screen.png")
+
+
+def make_seminar_screen():
+    """Room 218 New Ventures Seminar Studio bespoke financial & customer discovery slide."""
+    W, H = 1280, 720
+    img = Image.new("RGBA", (W, H), (242, 244, 247, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 108], fill=(28, 38, 48, 255))
+    d.rectangle([0, 108, W, 118], fill=(196, 166, 108, 255))
+    d.text((48, 22), "MRGN ROOM 218  •  NEW VENTURES SEMINAR STUDIO", fill=(207, 185, 145, 255), font=_font(22, bold=True))
+    d.text((48, 54), "ENTR 48000 — Unit Economics & Customer Discovery Workshop", fill=(248, 248, 246, 255), font=_font(32, bold=True))
+    # 3x2 Lean Canvas Grid
+    cols = [
+        (48, 420, "VALUE PROPOSITION", "• Automated field diagnostics\n• 62% faster lab turnaround\n• Plug-and-play IoT sensor"),
+        (444, 836, "CUSTOMER SEGMENTS", "• Midwest ag cooperatives\n• Regional biotech labs\n• Purdue pilot partners"),
+        (860, 1232, "REVENUE STREAMS", "• Hardware lease: $180/mo\n• SaaS analytics: $95/mo\n• Enterprise SLA support"),
+    ]
+    for x0, x1, hdr, body in cols:
+        d.rounded_rectangle([x0, 150, x1, 405], radius=12, fill=(255, 255, 255, 255), outline=(194, 202, 214, 255), width=2)
+        d.rectangle([x0, 150, x1, 162], fill=(52, 94, 124, 255))
+        d.text((x0 + 20, 178), hdr, fill=(32, 52, 72, 255), font=_font(22, bold=True))
+        d.line([(x0 + 20, 214), (x1 - 20, 214)], fill=(207, 185, 145, 255), width=2)
+        d.text((x0 + 20, 232), body, fill=(58, 64, 74, 255), font=_font(21, bold=False))
+    # Bottom Financial Projection Chart
+    d.rounded_rectangle([48, 435, 1232, 678], radius=12, fill=(255, 255, 255, 255), outline=(194, 202, 214, 255), width=2)
+    d.text((74, 456), "5-YEAR UNIT ECONOMICS PROJECTION  (ARR vs. CAC PAYBACK)", fill=(32, 52, 72, 255), font=_font(22, bold=True))
+    vals = [("Y1", 0.16), ("Y2", 0.30), ("Y3", 0.52), ("Y4", 0.74), ("Y5", 0.94)]
+    for i, (yr, v) in enumerate(vals):
+        bx = 110 + i * 215
+        bh = int(v * 145)
+        d.rectangle([bx, 636 - bh, bx + 95, 636], fill=(64, 118, 146, 255))
+        d.text((bx + 32, 644), yr, fill=(70, 76, 86, 255), font=_font(20, bold=True))
+    _save(img, "MRGN_Seminar_Screen.png")
+
+
+def make_cafe_back():
+    """Designer walnut & brushed-gold architectural backing for Morgan Café hanging sign (faces Atrium!)."""
+    W, H = 1024, 512
+    img = Image.new("RGBA", (W, H), (54, 34, 20, 255))
+    d = ImageDraw.Draw(img)
+    # Vertical architectural walnut slat texture
+    for x in range(0, W, 32):
+        d.rectangle([x, 0, x + 28, H], fill=(62, 39, 23, 255))
+        d.line([(x + 28, 0), (x + 28, H)], fill=(32, 19, 10, 255), width=4)
+    # Brushed Purdue gold architectural perimeter frame & center band
+    d.rectangle([20, 20, W - 20, H - 20], outline=(198, 168, 112, 255), width=8)
+    d.rectangle([40, 40, W - 40, H - 40], outline=(128, 106, 68, 255), width=2)
+    d.rectangle([160, 155, W - 160, H - 155], fill=(32, 36, 42, 255), outline=(198, 168, 112, 255), width=4)
+    d.text((285, 190), "MORGAN CAFÉ", fill=(246, 240, 226, 255), font=_font(58, bold=True))
+    d.line([(230, 268), (W - 230, 268)], fill=(198, 168, 112, 255), width=3)
+    d.text((242, 288), "ESPRESSO  •  PASTRIES  •  DISCOVERY PARK", fill=(207, 185, 145, 255), font=_font(24, bold=True))
+    _save(img, "MRGN_Cafe_Back.png")
+
+
+def make_limestone_plaque():
+    """Engraved Indiana limestone cornerstone dedication plaque for East brick pier (511as193d)."""
+    W, H = 768, 320
+    img = Image.new("RGBA", (W, H), (212, 205, 190, 255))
+    d = ImageDraw.Draw(img)
+    for y in range(0, H, 4):
+        c = 206 + (y % 8)
+        d.line([(0, y), (W, y)], fill=(c, c - 6, c - 18, 255), width=1)
+    d.rectangle([14, 14, W - 14, H - 14], outline=(136, 128, 112, 255), width=5)
+    d.rectangle([26, 26, W - 26, H - 26], outline=(168, 160, 144, 255), width=2)
+    d.text((68, 58), "BURTON D. MORGAN CENTER", fill=(68, 64, 56, 255), font=_font(40, bold=True))
+    d.text((138, 116), "FOR ENTREPRENEURSHIP", fill=(82, 78, 68, 255), font=_font(32, bold=True))
+    d.line([(96, 172), (W - 96, 172)], fill=(128, 120, 106, 255), width=3)
+    d.text((112, 196), "PURDUE UNIVERSITY  •  DISCOVERY PARK", fill=(90, 84, 74, 255), font=_font(23, bold=True))
+    d.text((208, 240), "DEDICATED OCTOBER 21, 2004", fill=(102, 96, 84, 255), font=_font(21, bold=False))
+    _save(img, "MRGN_Limestone_Plaque.png")
+
+
 if __name__ == "__main__":
     make_exterior_sign()
     make_dedication_plaque()
     make_directory_board()
     make_lecture_screen()
+    make_lecture_screen_right()
     make_pitch_screen()
+    make_cad_screen()
+    make_seminar_screen()
     make_cafe_menu()
+    make_cafe_back()
+    make_limestone_plaque()
     make_whiteboard()
     make_modern_rug()
-    print("All 8 MRGN textures generated successfully.")
+    print("All 13 MRGN textures generated successfully.")
