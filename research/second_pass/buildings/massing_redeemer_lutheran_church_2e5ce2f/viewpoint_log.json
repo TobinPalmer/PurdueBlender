@@ -1,0 +1,143 @@
+{
+  "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+  "rank": 198,
+  "building_name": "Redeemer Lutheran Church",
+  "address": "510 East Lindberg Avenue, West Lafayette, IN 47906",
+  "osm_way_id": 473799725,
+  "center_latlon": [40.4462252, -86.9138913],
+  "retrieved_at": "2026-12-09",
+  "sources_dir": "audit/massing_redeemer_lutheran_church_2e5ce2f/second_pass/sources",
+  "viewpoints": [
+    {
+      "file": "osm_way_473799725_full.json",
+      "provider": "OpenStreetMap API v0.6",
+      "view": "Exact 24-vertex building polygon and tags for Way 473799725",
+      "url": "https://api.openstreetmap.org/api/0.6/way/473799725/full.json"
+    },
+    {
+      "file": "esri_z19_aerial.png",
+      "provider": "Esri World Imagery (Zoom 19)",
+      "view": "Stitched 768x768 nadir ortho of Redeemer Lutheran Church, N. Salisbury St, E. Lindberg Ave, and north parking lot"
+    },
+    {
+      "file": "esri_z19_closeup.png",
+      "provider": "Esri World Imagery (Zoom 19)",
+      "view": "Building roof and entry plaza closeup"
+    },
+    {
+      "file": "esri_z20_aerial.png",
+      "provider": "Esri World Imagery (Zoom 20)",
+      "view": "High-res Zoom 20 nadir ortho with SSW afternoon sun shadows"
+    },
+    {
+      "file": "esri_z20_building_zoom.png",
+      "provider": "Esri World Imagery (Zoom 20)",
+      "view": "Cropped high-detail building roof and shadow calibration image (north wing shadow 39.6 px = 3.9 m, V9 chancel peak shadow 58.2 px = 5.8 m)"
+    },
+    {
+      "file": "esri_osm_overlay.png",
+      "provider": "Esri World Imagery z19 + OSM Way 473799725 + .blend footprint",
+      "view": "Indexed V0-V23 footprint overlay proving kite sanctuary, stepped 3-bay north wing, and SE flat-roofed annex"
+    },
+    {
+      "file": "bing_z19_aerial.png",
+      "provider": "Bing Maps Aerial (Zoom 19)",
+      "view": "Morning ESE-sun nadir ortho proving straight SW-NE sanctuary ridge and WSW shadow heights"
+    },
+    {
+      "file": "google_z19_aerial.png",
+      "provider": "Google Maps Satellite (Zoom 19)",
+      "view": "Midday nadir ortho confirming south entry plaza drop-off, V15 corner boxwood shrubs, white roof coping, and SE annex RTUs"
+    },
+    {
+      "file": "redeemer_blog_DSC00622.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "High-res exterior hero view of SW Entry Prow (V15): sawtooth brick corner, Cross (WSW), Redeemer Lutheran Church letters (South), twin stained-glass gables, double entry doors, protruding white ridge beam & louvered vents",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1587436648023-BIUXKT9EPHSF600CP0VB/DSC00622.jpg"
+    },
+    {
+      "file": "redeemer_home_02_2018.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "High-res full sanctuary interior from elevated SW balcony looking NE toward V9 chancel: glulam ridge/rafters, T&G wood ceiling, curved stacked-bond brick reredos, altar, cross, lectern, font, pendant lights, ceiling fan, side stained-glass windows, fan-angled pews",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1542057790462-7YEQALC02D75EHRMK20L/Home+Page.JPG"
+    },
+    {
+      "file": "redeemer_services_banner.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Close-up of cantilevered blond-oak altar, satin-aluminum blade cross, candlesticks, purple Luther-Rose antependium, peace lilies, and vertical-ribbed stacked-bond brick reredos",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1491536550746-Z6QPB0K22J9ZUOBUW3S3/Services.JPG"
+    },
+    {
+      "file": "redeemer_sermons_Pulpit1.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Reverse nave view from fluted blond-oak pulpit looking back over burgundy-cushioned pews, 4 sequential side window bays with purple/green/red/blue banners, and rear double entry doors with exit sign",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1491679925525-RUYARFIC8E04WPXYE2I0/Pulpit1.jpg"
+    },
+    {
+      "file": "redeemer_services_DSC03193.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Interior close-up of sloped dark-bronze grid stained-glass gable window (ruby/amber/yellow/clear textured glass)",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1490931537974-YT1VXNZDQDIC25XWBCGL/DSC03193.JPG"
+    },
+    {
+      "file": "redeemer_classes_DSC03221.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Close-up of warm red-brown running-bond brickwork and mounted Luther Rose wall plaque",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1491700039940-Q3HFDHVEUHM2ZKDALYA3/DSC03221.JPG"
+    },
+    {
+      "file": "redeemer_home_01_DSC03217.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Official Redeemer Lutheran Church Luther Rose seal artwork",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1492748450182-2DVWXRPBN8TLSY2OX656/DSC03217.JPG"
+    },
+    {
+      "file": "redeemer_music_DSC02791.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Warm oak Baldwin upright piano detail",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1491079064789-8Y6RHATLPUZ9L44G523H/DSC02791.JPG"
+    },
+    {
+      "file": "redeemer_home_03_DSC03321.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Open Lutheran Service Book hymnal on altar fair linen",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1556217713188-GWPLF6FMKV1PW2YU9FMQ/DSC03321.JPG"
+    },
+    {
+      "file": "redeemer_blog_Day33.jpg",
+      "provider": "Redeemer Lutheran Church Official Website (redeemerwlin.org)",
+      "view": "Stained-glass color wash across interior running-bond brick wall",
+      "url": "https://images.squarespace-cdn.com/content/v1/5887f6b6f5e231fe41ec7deb/1587435879212-EWAPC42CN4DXOV4V8Y20/Day+33.JPG"
+    },
+    {
+      "file": "yt_streams_0_vY1vqwarPm8.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary worship service still showing human scale at chancel, worship band, and Advent banners"
+    },
+    {
+      "file": "yt_streams_1_Fz65AdnW8NA.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary worship service still (alternate week)"
+    },
+    {
+      "file": "yt_streams_2_eTErICYU6-c.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary worship service still (alternate week)"
+    },
+    {
+      "file": "yt_videos_0_6U-yx0JVRPs.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary chancel & nave wide view during worship"
+    },
+    {
+      "file": "yt_videos_1__djU3N5YOzY.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary chancel close-up with Korg keyboard, pulpit, altar & front pew"
+    },
+    {
+      "file": "yt_videos_2_0lA7DXkVIio.jpg",
+      "provider": "YouTube @redeemerlutheranchurchwest9972",
+      "view": "Sanctuary ceiling glulam rafters, white cylinder pendants, and chancel wall details"
+    }
+  ]
+}
