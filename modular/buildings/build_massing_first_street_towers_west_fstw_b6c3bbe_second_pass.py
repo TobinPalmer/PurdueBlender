@@ -1199,9 +1199,15 @@ def add_faceted_bow_tower(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: Me
         else:
             g_glass.quad((u_dr, va, 2.46), (u_dr, vb, 2.46), (u_dr, vb, zbb), (u_dr, va, zba), "glass_entry")
 
-    # Portal Floor Slab flush at FLOOR_Z[0] with lobby terrazzo (0 raised vestibule step!) + recessed Entry Mat
-    g_shell.box(u_s0 + 0.008, u_s1 - 0.008, -3.78, +3.78, 0.010, FLOOR_Z[0] - 0.001, "concrete", {"U": "terrazzo_dark"})
-    g_shell.box(u_a0 + 0.008, u_a1 - 0.008, -2.43, +2.43, 0.010, FLOOR_Z[0] - 0.001, "concrete", {"U": "terrazzo_dark"})
+    # Portal Floor Slab abutting spine slab edge (±4.996) seamlessly (0.0mm crack, 0 SAT!) through vestibule & arch at FLOOR_Z[0]=0.350
+    u_fl_in = (U_SP_W + T_EXT + 0.004) if side == "W" else (U_SP_E - T_EXT - 0.004)
+    u_vf0, u_vf1 = (min(u_fl_in, u_p_in), max(u_fl_in, u_p_in))
+    seam_omit = {"E": None} if side == "W" else {"W": None}
+    arch_omit = {"E": None} if side == "W" else {"W": None}
+    g_shell.box(u_vf0, u_vf1, -3.796, +3.796, 0.010, FLOOR_Z[0], "concrete", {"U": "terrazzo_dark", "W": None, "E": None})
+    g_shell.box(u_a0 + (0.004 if side == "W" else 0.0), u_a1 - (0.0 if side == "W" else 0.004), -2.43, +2.43, 0.010, FLOOR_Z[0], "concrete", {"U": "terrazzo_dark", **arch_omit})
+    for va_f1, vb_f1 in ((-6.56, -4.168), (+4.168, +6.56)):
+        g_shell.box(min(u_sp, u_fl_in), max(u_sp, u_fl_in), va_f1, vb_f1, 0.010, FLOOR_Z[0], "concrete", {"U": "terrazzo_dark", **seam_omit})
     g_trim.box(min(u_sp + sgn * 0.25, u_dr - sgn * 0.15), max(u_sp + sgn * 0.25, u_dr - sgn * 0.15),
                -1.60, +1.60, FLOOR_Z[0] + 0.003, FLOOR_Z[0] + 0.011, "entry_mat")
 
@@ -1889,16 +1895,17 @@ def add_stair_flight(g: MeshBuilder, u0: float, u1: float, v0: float, v1: float,
             pr = 0.022 if k in (0, 6) else 0.012
             g.cylinder(rx, vp, zp + 0.025, zp + 0.98, pr, "dark_bronze", 8)
 
-    # Continuous wall-mounted ADA steel tubular handrail + 3 flush wall-return brackets & rosettes anchored solidly to shaft wall
+    # Continuous wall-mounted ADA steel tubular handrail + 3 flush wall-return brackets & rosettes (0 coplanar cap overlap!)
     if wall_rail_side in ("W", "E"):
         wx = (u0 + 0.055) if wall_rail_side == "W" else (u1 - 0.055)
         w_wall = (u0 - 0.034) if wall_rail_side == "W" else (u1 + 0.034)
-        w_ros = (u0 - 0.024) if wall_rail_side == "W" else (u1 + 0.024)
+        w_ros  = (u0 - 0.020) if wall_rail_side == "W" else (u1 + 0.020)
+        w_stem = (u0 - 0.027) if wall_rail_side == "W" else (u1 + 0.027)
         g.cyl_axis((wx, va_r, za_r + 0.90), (wx, vb_r, zb_r + 0.90), 0.018, "dark_bronze", 8)
         for t in (0.12, 0.50, 0.88):
             vp = va_r + t * (vb_r - va_r)
             zp = za_r + t * (zb_r - za_r) + 0.90
-            g.cyl_axis((wx, vp, zp), (w_wall, vp, zp), 0.010, "dark_bronze", 6)
+            g.cyl_axis((wx, vp, zp), (w_stem, vp, zp), 0.010, "dark_bronze", 6)
             g.cyl_axis((w_ros, vp, zp), (w_wall, vp, zp), 0.026, "dark_bronze", 8)
 
 
@@ -2535,9 +2542,9 @@ def add_single_student_suite(g_s: MeshBuilder, g_f: MeshBuilder, g_gl: MeshBuild
         g_f.box(bu_a + 0.028, bu_b - 0.028, bed_v0 + 0.055, bed_v1 - 0.055, z_flr + 0.408, z_flr + 0.59, "bed_white")
         tv0, tv1 = (bed_v0 + 0.045, bed_v0 + 0.64) if win_side == "S" else (bed_v1 - 0.64, bed_v1 - 0.045)
         g_f.box(bu_a + 0.015, bu_b - 0.015, tv0, tv1, z_flr + 0.598, z_flr + 0.628, accent)
-        pv_c = (bed_v1 - 0.26) if win_side == "S" else (bed_v0 + 0.26)
-        g_f.sphere(0.5 * (bu_a + bu_b), pv_c, z_flr + 0.655, 0.34, 0.16, 0.075, "bed_white", 12, 6)
-        g_f.sphere(0.5 * (bu_a + bu_b), pv_c + (-0.14 if win_side == "S" else +0.14), z_flr + 0.645, 0.24, 0.11, 0.065, accent, 10, 5)
+        pv_c = (bed_v1 - 0.24) if win_side == "S" else (bed_v0 + 0.24)
+        g_f.sphere(0.5 * (bu_a + bu_b), pv_c, z_flr + 0.655, 0.34, 0.15, 0.075, "bed_white", 12, 6)
+        g_f.sphere(0.5 * (bu_a + bu_b), pv_c + (-0.27 if win_side == "S" else +0.27), z_flr + 0.648, 0.24, 0.10, 0.065, accent, 10, 5)
 
         # Brill-Style Oak Study Desk + 3-Drawer Pedestal w/ Pulls + Brightspace Monitor + Desk Lamp & Textbooks!
         du0, du1 = u1 - 0.66, u1 - 0.06
@@ -2608,10 +2615,20 @@ def add_single_student_suite(g_s: MeshBuilder, g_f: MeshBuilder, g_gl: MeshBuild
         add_toilet(g_f, t_u, bv1 - 0.42, z_flr + 0.020, facing=t_face)
         add_vanity_sink(g_f, "V", t_u, bv0 + 0.08, bv1 - 0.78, z_flr + 0.020, out_dir=u_dir, n_sinks=1, h=0.84, mirror=True)
 
-        # Baseboards inside terminal-wing bedroom + around en-suite bathroom enclosure
+        # Complete continuous perimeter baseboards inside terminal-wing bedroom (all walls incl. exterior window wall & bathroom wall!)
         add_baseboard(g_f, "U", v0, +1, u0 + 0.01, u1 - 0.01, z_flr)
         add_baseboard(g_f, "U", v1, -1, ru0, ru1, z_flr)
         add_baseboard(g_f, "U", bv0 - 0.12, -1, bu0, bu1, z_flr)
+        if win_side == "W":
+            add_baseboard(g_f, "V", u0, +1, v0 + 0.02, v1 - 0.02, z_flr)
+            add_baseboard(g_f, "V", u1, -1, v0 + 0.02, bv0 - 0.13, z_flr)
+            add_baseboard(g_f, "V", bw_u, -1, bv0 - 0.12, bv0 + 0.03, z_flr)
+            add_baseboard(g_f, "V", bw_u, -1, bv0 + 0.87, v1 - 0.02, z_flr)
+        else:
+            add_baseboard(g_f, "V", u1, -1, v0 + 0.02, v1 - 0.02, z_flr)
+            add_baseboard(g_f, "V", u0, +1, v0 + 0.02, bv0 - 0.13, z_flr)
+            add_baseboard(g_f, "V", bw_u + 0.12, +1, bv0 - 0.12, bv0 + 0.03, z_flr)
+            add_baseboard(g_f, "V", bw_u + 0.12, +1, bv0 + 0.87, v1 - 0.02, z_flr)
 
         # Grounded Twin-XL Oak Bed WITH 4 SOLID LEGS & PANELED HEADBOARD + WALNUT CAP (0 floating beds!)
         bu_a, bu_b = (ru0 + 0.44, min(ru1 - 0.08, ru0 + 2.34)) if win_side == "W" else (max(ru0 + 0.08, ru1 - 2.34), ru1 - 0.44)
@@ -2626,9 +2643,9 @@ def add_single_student_suite(g_s: MeshBuilder, g_f: MeshBuilder, g_gl: MeshBuild
         g_f.box(bu_a + 0.055, bu_b - 0.055, bed_v0_t + 0.03, bed_v1_t - 0.03, z_flr + 0.408, z_flr + 0.60, "bed_white")
         tu0, tu1 = (bu_a + 0.045, bu_a + 0.60) if win_side == "W" else (bu_b - 0.60, bu_b - 0.045)
         g_f.box(tu0, tu1, bed_v0_t + 0.02, bed_v1_t - 0.02, z_flr + 0.608, z_flr + 0.635, accent)
-        pu_p = (bu_b - 0.25) if win_side == "W" else (bu_a + 0.25)
-        g_f.sphere(pu_p, bed_v0_t + 0.49, z_flr + 0.665, 0.16, 0.32, 0.072, "bed_white", 12, 6)
-        g_f.sphere(pu_p + (-0.14 if win_side == "W" else +0.14), bed_v0_t + 0.49, z_flr + 0.655, 0.11, 0.22, 0.062, accent, 10, 5)
+        pu_p = (bu_b - 0.23) if win_side == "W" else (bu_a + 0.23)
+        g_f.sphere(pu_p, bed_v0_t + 0.49, z_flr + 0.665, 0.15, 0.32, 0.072, "bed_white", 12, 6)
+        g_f.sphere(pu_p + (-0.27 if win_side == "W" else +0.27), bed_v0_t + 0.49, z_flr + 0.658, 0.10, 0.22, 0.062, accent, 10, 5)
 
         # Brill Desk + 3-drawer pedestal + monitor + ergonomic chair
         du0, du1 = (ru0 + 0.46, min(ru1 - 0.08, ru0 + 1.66)) if win_side == "W" else (max(ru0 + 0.08, ru1 - 1.66), ru1 - 0.46)
@@ -2960,12 +2977,16 @@ def build_ground_floor(g_s: MeshBuilder, g_f: MeshBuilder, g_gl: MeshBuilder):
     add_potted_ficus(g_f, -4.35, -5.80, zf + 0.008)
     add_potted_ficus(g_f, -4.35, +5.80, zf + 0.008)
     add_potted_ficus(g_f, +4.25, -5.80, zf + 0.008)
-    # Main Lobby Warm Pendants + Glowing EXIT signs over West & East Entry Portals
+    # Main Lobby Warm Pendants + Ceiling-Suspended Glowing EXIT Signs over East & West Entry Portals (twin conduit stems + canopies -> 0 floating!)
     add_ceiling_fixture(g_f, "LT_F1_Lobby_W", -2.20, 0.00, zc, power=240.0, kind="pendant", size=(0.90, 0.90))
     add_ceiling_fixture(g_f, "LT_F1_Lobby_E", +2.50, -1.40, zc, power=220.0, kind="pendant", size=(0.90, 0.90))
     add_ceiling_fixture(g_f, "LT_F1_Lobby_S", -1.90, -4.00, zc, power=200.0, kind="pendant", size=(0.85, 0.85))
-    g_f.add_sign_panel("E", U_SP_W + T_EXT + 0.01, 0.0, zf + 2.65, 0.42, 0.18, "mat_exit_sign", frame_mat="dark_bronze", bezel=0.014)
-    g_f.add_sign_panel("W", U_SP_E - T_EXT - 0.01, 0.0, zf + 2.65, 0.42, 0.18, "mat_exit_sign", frame_mat="dark_bronze", bezel=0.014)
+    for ex_dir, ex_u, ex_rod_u in (("E", U_SP_W + T_EXT + 0.01, U_SP_W + T_EXT + 0.024),
+                                   ("W", U_SP_E - T_EXT - 0.01, U_SP_E - T_EXT - 0.024)):
+        g_f.add_sign_panel(ex_dir, ex_u, 0.0, zf + 2.65, 0.42, 0.18, "mat_exit_sign", frame_mat="dark_bronze", bezel=0.014)
+        for rv in (-0.14, +0.14):
+            g_f.cylinder(ex_rod_u, rv, zf + 2.748, zc - 0.010, 0.008, "dark_bronze", 8)
+            g_f.cylinder(ex_rod_u, rv, zc - 0.018, zc - 0.002, 0.032, "dark_bronze", 10)
 
     # ------------------------------------------------------------------
     # 2. 1F DUAL ADA RESTROOMS (u = -4.98..-1.74, v = +7.20..+13.66)
