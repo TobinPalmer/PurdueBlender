@@ -4,22 +4,22 @@
   "official_name": "Bechtel Innovation Design Center",
   "abbreviation": "BIDC",
   "queue_rank": 84,
-  "research_mode": "exterior_only",
-  "updated_utc": "2026-12-08T07:05:00Z",
+  "research_mode": "exterior_and_interior",
+  "updated_utc": "2026-12-09T10:55:00Z",
   "placement_origin_xy_m": [
     -431.493128,
     14.837793
   ],
   "vertical_datum_z0_navd88_m": 190.1,
   "summary_counts": {
-    "committed_image_snapshots": 26,
-    "exterior_photos": 6,
-    "interior_glazing_support_photos": 7,
+    "committed_image_snapshots": 37,
+    "exterior_photos": 7,
+    "interior_and_glazing_photos": 16,
     "design_intent_renderings": 1,
     "cad_plans_and_maps": 4,
     "aerial_orthophotos": 4,
-    "derived_calibration_sheets": 4,
-    "gis_lidar_and_text_datasets": 7
+    "derived_calibration_sheets": 5,
+    "gis_lidar_and_text_datasets": 8
   },
   "sources": [
     {
@@ -211,12 +211,15 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-07",
-      "camera_viewpoint": "Interior of Room 137 Multipurpose High-Bay looking North toward e04",
+      "camera_viewpoint": "Floor 1 Room 103 Gene Haas Manufacturing (Woodshop west bay, local ~[-14.0, +1.0, 1.6] m) looking SSE (~155 deg) toward 1S01 monumental stair & 1H02 SW vestibule",
       "faces_covered": [
-        "North (interior elevation of Door #1, Door #2, and upper clerestory transoms Z=+4.05..+6.65 m)"
+        "Interior: Rm 103 Woodshop",
+        "Interior: 1S01 Monumental Stair & Central Atrium glazed partition",
+        "South-West: 1H02 glass vestibule (from inside)"
       ],
       "features_verified": [
-        "Proves clear aluminum-framed multi-lite clerestory transom windows (Z\u2248+4.05..+6.65 m) sit directly above the coiling door hoods of BOTH North overhead doors beneath the +7.32 m high-bay roof deck!"
+        "Light-grey epoxy concrete shop floor, cyan-blue painted lower drywall partition with grey hollow-metal door, and full-height clear aluminum interior storefront glazing above",
+        "Monumental stair 1S01 diagonal stainless-steel & glass guardrail and Floor 2 curved grey ceiling cloud visible through interior atrium glazing, plus 1H02 SW vestibule glass to street"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P07_purdue_2025_north_highbay_doors_interior.jpg",
       "bytes": 458292,
@@ -238,13 +241,15 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-08",
-      "camera_viewpoint": "Floor 2 Design Studio (203) looking South-Southwest toward West barcode slots & SW sloped return",
+      "camera_viewpoint": "Floor 2 Room 203 Design Studio (local ~[-13.5, -1.5, 6.2] m) looking SE (~135 deg) across Central Atrium & 2H01 South Lounge",
       "faces_covered": [
-        "West (Floor 2 slot windows interior)",
-        "South & SW Return (Floor 2 sloped curtain wall interior)"
+        "South (Floor 2 sloped curtain wall interior)",
+        "Interior: 203 Design Studio, Central Atrium, 2H01 South Lounge, 221 Cafe magenta alcove"
       ],
       "features_verified": [
-        "Verifies Floor 2 West narrow vertical slot window sills (~0.90 m above F2 slab, Z\u2248+5.55 m) & heads (Z\u2248+7.95 m), 4-column SW West curtain-wall return, and outward-tilting steel columns along South curtain wall"
+        "6-person white CAD/CAM workstation bench with CNC simulator consoles, charcoal carpet tile with neon geometric linework, and exposed white open-web steel bar joists & round spiral HVAC ducts",
+        "Curved light-grey elliptical drywall ceiling cloud with recessed LED downlights supported by 3 exposed raw mill-scale dark-grey wide-flange steel columns beside 2S01",
+        "Warm horizontal reclaimed-oak plank column/wall piers, vivid magenta painted 221 Cafe/media alcove, purple lounge armchairs in 2H01, and outward-tilted (~9.1 deg) perimeter steel columns"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P08_shive_hattery_n20_f2_west_south_glazing.jpg",
       "bytes": 275607,
@@ -266,13 +271,15 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-09",
-      "camera_viewpoint": "Floor 2 east of central atrium looking West across Open-To-Below void toward West wall e01",
+      "camera_viewpoint": "Floor 2 Collaboration Lounge 2H01 (east-central, local ~[+1.5, -8.5, 6.2] m) looking West (~268 deg) across 2S01 Monumental Stair toward SW Curtain Wall & West Wall e01",
       "faces_covered": [
-        "West (Floor 2 slot windows)",
-        "Roof (central pentagonal atrium clerestory daylight zone)"
+        "South & SW Return (Floor 2 sloped curtain wall interior)",
+        "West (Floor 2 barcode slot windows & upper clerestory ribbon)",
+        "Interior: 2H01 Lounge, 2S01 Monumental Stair, Central Atrium"
       ],
       "features_verified": [
-        "Confirms staggered narrow/medium vertical slot window rhythm along West wall e01, glass atrium guardrails, angled monumental stair 1S01/2S01, and high-level daylight from the +11.61 m pentagonal atrium monitor"
+        "Top landing of monumental stair 2S01 with clear tempered glass guardrail in aluminum shoe + round brushed stainless handrail, dark grey treads, and raw wide-flange steel columns",
+        "D-shaped media collaboration table, cyan/charcoal U-shaped banquette with silver bar counter, reclaimed-oak pier, and West wall narrow slot windows + upper clerestory ribbon window (Z~+8.05..+9.40 m)"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P09_shive_hattery_n22_f2_atrium_west_slots.jpg",
       "bytes": 257398,
@@ -294,13 +301,15 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-10",
-      "camera_viewpoint": "Floor 1 Room 103 looking SW toward West barcode slots & 1H02 entrance vestibule",
+      "camera_viewpoint": "Floor 1 Room 103 Gene Haas Manufacturing (SW Woodshop bay, local ~[-14.2, -8.0, 1.6] m) looking NE (~38 deg) toward 103B Hot Work, 137 High Bay, 103A Office & Central Atrium",
       "faces_covered": [
-        "West (Floor 1 slot windows)",
-        "South-West (1H02 glass vestibule & SW corner)"
+        "West (Floor 1 slotted CMU interior wall)",
+        "North (137 High-Bay coiling door glimpsed through open 103N portal)",
+        "Interior: 103 Wood/Metal Shop, 103B Hot Work exterior, 103A Operations Office, Central Atrium west glass wall"
       ],
       "features_verified": [
-        "Verifies Floor 1 West narrow vertical slot windows (sill Z\u2248+0.90 m, head Z\u2248+3.05 m) and full-height glazing of SW vestibule 1H02"
+        "Unpainted grey slotted acoustic CMU on West wall, vivid cyan-blue painted slotted CMU enclosure of 103B Hot Work, and vivid lime-green (chartreuse) enclosed 103A Manufacturing Operations office with wrap-around windows",
+        "Double-height clear aluminum glass atrium enclosure on right with warm reclaimed-oak pier, grey check-in/consultation desk against cyan wall, epoxy concrete floor, and suspended linear LED bars + overhead power cord busways"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P10_shive_hattery_n33_f1_west_slots_vestibule.jpg",
       "bytes": 285280,
@@ -322,12 +331,15 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-11",
-      "camera_viewpoint": "Floor 2 Collaboration Lounge (2H01) looking SE along sloped South curtain wall",
+      "camera_viewpoint": "Floor 2 Room 203 Design Studio (central-north, local ~[-9.5, +1.5, 6.2] m) looking WSW (~235 deg) toward West Wall e01, SW Curtain-Wall Return & 2H01",
       "faces_covered": [
-        "South (Floor 2 sloped curtain wall interior, bays 2..7)"
+        [
+          "West (Floor 2 barcode slot windows F2-W06..W10 & upper clerestory ribbon window Z~+8.05..+9.40 m)",
+          "SW & South sloped curtain wall (background)"
+        ]
       ],
       "features_verified": [
-        "Shows outward-leaning structural columns (~9\u00b0 tilt matching exterior slope), floor-to-ceiling vision glass above F2 slab (Rows 2-5), and exterior tubular sunshades visible through glass"
+        "Proves Floor 2 West wall inside 203 Design Studio has flat light-grey interior wall panels up to Z~+7.95 m punctured by narrow vertical barcode slots PLUS a continuous horizontal clerestory window band above (Z~+8.05..+9.40 m), with white round HSS perimeter columns inset just inside the wall"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P11_purdue_2026_f2_south_sloped_cw_interior.jpg",
       "bytes": 381257,
@@ -367,7 +379,7 @@
     {
       "id": "P13",
       "filename": "P13_purdue_2017_f1_south_storefront_interior.jpg",
-      "category": "interior_glazing_support_photo",
+      "category": "exterior_across_street_from_neighbor_interior",
       "source_name": "Purdue University BIDC 2017 Media \u2014 Floor 1 Lobby (1H01) Angled South Storefront",
       "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-Foul-weather-gathering-spot.jpg",
       "page_url": "https://www.purdue.edu/bidc/",
@@ -376,12 +388,12 @@
       "retrieval_date": "2026-12-08",
       "design_intent_only": false,
       "viewpoint_id": "VP-13",
-      "camera_viewpoint": "Floor 1 South corridor 1H01 looking SSE through angled storefront e14 toward 3rd St",
+      "camera_viewpoint": "Interior of Honors College & Residences North (HCRN) ground-floor lobby (BEP Secondary/Foul-Weather Assembly Area across 3rd & Russell) looking NE (~45 deg) across intersection AT BIDC SW corner",
       "faces_covered": [
-        "South (Floor 1 angled storefront e14 interior mullions & ceiling soffit)"
+        "South-West exterior of BIDC (seen across 3rd & Russell through HCRN lobby windows; interior foreground is HCRN, NOT BIDC)"
       ],
       "features_verified": [
-        "Confirms 2-tier ground-floor storefront mullion division (tall lower vision lite + upper transom lite below +3.35 m canopy soffit) along e14"
+        "PROVENANCE CORRECTION (2026-12-09): Foreground tiled lobby & round ottomans belong to Honors College North (the BEP foul-weather evacuation assembly spot), NOT BIDC 1H01; through the HCRN windows, BIDC's SW dark-charcoal canopy, BECHTEL INNOVATION DESIGN CENTER spandrel sign, and sloped F2 curtain wall are visible across 3rd & Russell"
       ],
       "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P13_purdue_2017_f1_south_storefront_interior.jpg",
       "bytes": 307444,
@@ -512,7 +524,7 @@
       "filename": "MAP1_purdue_bep_site_context.jpg",
       "category": "site_context_diagram",
       "source_name": "Purdue BIDC Building Emergency Plan (BEP) Site Exits & Assembly Map",
-      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-shelter-in-place-location.jpg",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-evacuation-map.png",
       "page_url": "https://www.purdue.edu/bidc/policies/building-emergency-plan/",
       "license_or_terms": "Purdue University safety/operations diagram",
       "capture_date": "2017",
@@ -532,7 +544,8 @@
       "height_px": 689,
       "original_width_px": 583,
       "original_height_px": 689,
-      "sha256": "890b18ff61434ecc499693faeff33af3eb42afd182f096a9ca63efd56bc621a1"
+      "sha256": "890b18ff61434ecc499693faeff33af3eb42afd182f096a9ca63efd56bc621a1",
+      "notes": "BEP site map showing BIDC, BCC, and HCRN assembly location (cached as bidc_2017_bep_cap.png; distinct from BIDC-BEP-shelter-in-place-location.jpg which is P22 Basement South Hallway)."
     },
     {
       "id": "A01",
@@ -767,6 +780,314 @@
       "original_width_px": 1600,
       "original_height_px": 1140,
       "sha256": "96087d64ecd210d5e8da3fb8393085c9f462b9074cd6bccad5293517b1bda4a2"
+    },
+    {
+      "id": "P14",
+      "filename": "P14_shive_hattery_n17_f2_atrium_banquette_columns.jpg",
+      "category": "interior_photo_architect",
+      "source_name": "Shive-Hattery Portfolio Photo N17 \u2014 Floor 2 Central Atrium (2H01/203) Looking NW",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N17_1200X800.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio documentation image (permitted research snapshot)",
+      "capture_date": "2017-2018",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-14",
+      "camera_viewpoint": "Floor 2 Collaboration Lounge 2H01 (south of Central Atrium, local ~[-1.0, -9.5, 6.2] m) looking WNW (~305 deg) across 5-sided Open-To-Below void toward 203 Design Studio & 229 Prototyping",
+      "faces_covered": [
+        "Interior: Floor 2 2H01 Lounge, 5-Sided Central Atrium Void, 229 Prototyping south glass wall, 203 Design Studio, Pentagonal Atrium Monitor throat"
+      ],
+      "features_verified": [
+        "Cyan/charcoal U-shaped lounge banquette wrapped by silver work counter, charcoal carpet tile with multi-color geometric linework, and D-shaped collaboration tables",
+        "Curved grey elliptical floating drywall ceiling cloud with perimeter LED downlights over 3 raw mill-scale wide-flange I-columns, adjacent curved white 2x2 acoustic ceiling cloud, and clear glass guardrail with stainless top rail",
+        "Full-height glass wall of 229 Prototyping on right, pentagonal atrium clerestory monitor throat above, and 203 Design Studio across void with diagonal steel brace & north high-bay overlook windows"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P14_shive_hattery_n17_f2_atrium_banquette_columns.jpg",
+      "bytes": 210395,
+      "width_px": 1200,
+      "height_px": 800,
+      "original_width_px": 1200,
+      "original_height_px": 800,
+      "sha256": "e9d65e23e0ba0777e3fa5da2439847cb44b2267dbc3fad4a095a33f3dbfef7b9"
+    },
+    {
+      "id": "P15",
+      "filename": "P15_shive_hattery_n29_f1_south_corridor_oak_portals.jpg",
+      "category": "interior_photo_architect",
+      "source_name": "Shive-Hattery Portfolio Photo N29 \u2014 Floor 1 South Collaboration Corridor (1H01) Looking West",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N29_1200X800.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio documentation image (permitted research snapshot)",
+      "capture_date": "2017-2018",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-15",
+      "camera_viewpoint": "Floor 1 South Corridor 1H01 (east-central, local ~[+10.5, -13.2, 1.6] m) looking West (~272 deg) toward 1H02 Entrance Vestibule",
+      "faces_covered": [
+        "Interior: Floor 1 1H01 South Collaboration Corridor, 103 Gene Haas Manufacturing south glass storefront wall, 1H02 vestibule doors",
+        "South: e10 & e14 storefront interior piers"
+      ],
+      "features_verified": [
+        "Series of warm horizontal reclaimed-oak plank inverted-U portal frames spanning across 1H01 between south storefront piers and north shop-glass piers",
+        "Light-grey textured cementitious wood-fiber (Tectum) acoustic ceiling panels between oak portal beams and zig-zag/diagonal suspended white linear LED bar fixtures",
+        "Full-height 2-tier clear-anodized aluminum interior storefront glass wall (y~-10.8 m) into 103 Gene Haas Manufacturing with 6-seat D-shaped high-top media tables & magenta/orange stools, and charcoal neon-linework carpet transitioning to concrete at 1H02"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P15_shive_hattery_n29_f1_south_corridor_oak_portals.jpg",
+      "bytes": 271569,
+      "width_px": 1200,
+      "height_px": 800,
+      "original_width_px": 1200,
+      "original_height_px": 800,
+      "sha256": "585abd388f76a872c01748573f56c8f23999eb794422ec8204efb86c2754218d"
+    },
+    {
+      "id": "P16",
+      "filename": "P16_purdue_2026_f2_design_studio_north_overlook.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Floor 2 Design Studio (203) Looking NNE (IMG_3389-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2026/02/IMG_3389-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025-2026 (uploaded 2026-02)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-16",
+      "camera_viewpoint": "Floor 2 Room 203 Design Studio (south-west, local ~[-11.5, -3.5, 6.1] m) looking NNE (~22 deg) toward 137 High-Bay Overlook Wall, 203D & 229 Prototyping",
+      "faces_covered": [
+        "Interior: Floor 2 203 Design Studio, 203E wood double doors, north interior overlook wall into 137 High Bay, 203D curved ceiling cloud, 229 Prototyping entrance"
+      ],
+      "features_verified": [
+        "Flush natural maple double doors at 203E (left), two-tier interior aluminum overlook windows along y=+5.55 m (lower vision band Z~+5.55..+6.85 m & upper clerestory band Z~+7.75..+9.00 m) looking into 137 Multipurpose High Bay",
+        "White-painted square HSS column, curved white floating elliptical ceiling cloud over 203D/north atrium edge, exposed white steel bar joists & spiral ducts, and vivid red-orange accent wall at 229 Prototyping (right)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P16_purdue_2026_f2_design_studio_north_overlook.jpg",
+      "bytes": 303337,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "1f40c09aad83d67636d75730477c3b79b176b4f95d029348ffe7a4fc71f5bf8d"
+    },
+    {
+      "id": "P17",
+      "filename": "P17_purdue_2021_f1_monumental_stair_1s01.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Monumental Stair 1S01 Frontal View (campus-impact.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2021/04/campus-impact.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (permitted research snapshot)",
+      "capture_date": "2019-2020 (uploaded 2021-04)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-17",
+      "camera_viewpoint": "Floor 1 Lobby 1H01 at foot of Monumental Stair 1S01 (local ~[-10.8, -11.0, 1.6] m) looking NNE (~30 deg) directly up 1S01",
+      "faces_covered": [
+        "Interior: 1S01 Monumental Stair (West upward flight & East downward BS01 opening), BIDC-103S glass door, 203C dark soffit, reclaimed-oak east stair wall"
+      ],
+      "features_verified": [
+        "Confirms twin side-by-side diagonal lanes of 1S01: West flight rises straight NNE (with mid-landing) to Floor 2, while East opening descends to Basement BS01 beneath a matte dark-charcoal horizontal ceiling soffit (203C)",
+        "Full-height clear aluminum glass wall & BIDC-103S glass door into 103 on left, warm horizontal reclaimed-oak plank wall with recessed white fire-extinguisher cabinet on right, and glass/stainless guardrails"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P17_purdue_2021_f1_monumental_stair_1s01.jpg",
+      "bytes": 111223,
+      "width_px": 1080,
+      "height_px": 599,
+      "original_width_px": 1080,
+      "original_height_px": 599,
+      "sha256": "b5f8b8f6d4c3f47ebb50d0b3f7fdc4896ef6fcf10443cdeef200eb2f3dbb57d9"
+    },
+    {
+      "id": "P18",
+      "filename": "P18_purdue_2017_f1_gene_haas_shop_wide.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Room 103 Gene Haas Manufacturing Wide View (BIDC_crew_2017_blur.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/08/BIDC_crew_2017_blur.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2017",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-18",
+      "camera_viewpoint": "Floor 1 Room 103 Gene Haas Manufacturing (central bay, local ~[-2.0, -1.0, 1.6] m) looking ESE/NE toward 103A lime-green office & East acoustic CMU wall",
+      "faces_covered": [
+        "Interior: Floor 1 103 Gene Haas Manufacturing (Metal Shop), 103A office corner, East shop wall"
+      ],
+      "features_verified": [
+        "Seamless light-grey glossy epoxy concrete shop floor, vivid lime-green painted slotted acoustic CMU corner of 103A Manufacturing Operations office (left), and unpainted light-grey slotted acoustic CMU walls",
+        "White-painted steel wide-flange columns/beams, exposed white metal deck & spiral ducts, suspended diagonal white LED linear bars, and Haas CNC machining centers"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P18_purdue_2017_f1_gene_haas_shop_wide.jpg",
+      "bytes": 185441,
+      "width_px": 1920,
+      "height_px": 1080,
+      "original_width_px": 5333,
+      "original_height_px": 3000,
+      "sha256": "2d957a86d1e73a573c67a61065e635cfceda84add44d6bab7fc66a00df3b10cb"
+    },
+    {
+      "id": "P19",
+      "filename": "P19_purdue_2025_f1_cnc_atrium_glazing_interface.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Haas UMC-500SS CNC & Central Atrium Glass Wall (IMG_9722-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/09/IMG_9722-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025 (uploaded 2025-09)",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-19",
+      "camera_viewpoint": "Floor 1 Room 103 Gene Haas Manufacturing (east of atrium, local ~[+6.5, -4.5, 1.6] m) looking WNW (~290 deg) across CNC bay toward Central Atrium glass wall",
+      "faces_covered": [
+        "Interior: Floor 1 103 CNC Metal Shop, double-height Central Atrium east/north glazing & reclaimed-oak pier"
+      ],
+      "features_verified": [
+        "Direct proof of Shive-Hattery 'see-and-be-seen' transparency: Haas UMC-500SS 5-axis CNC & DoALL bandsaw sit directly beside the full-height clear glass enclosure of the Central Atrium and its warm reclaimed-oak pier"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P19_purdue_2025_f1_cnc_atrium_glazing_interface.jpg",
+      "bytes": 348211,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "82c4f6641e7f7f138068286206b4218ab08064781f75e7ec22bf2062bfd2814e"
+    },
+    {
+      "id": "P20",
+      "filename": "P20_purdue_2025_f1_103b_hot_work_interior.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Room 103B Hot Work / Blacksmithing Interior (IMG_0101-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/09/IMG_0101-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/resources/blacksmithing/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025 (uploaded 2025-09)",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-20",
+      "camera_viewpoint": "Floor 1 Room 103B Hot Work (local ~[-13.5, +5.8, 1.5] m) looking NW toward West slot window F1-W02",
+      "faces_covered": [
+        "Interior: Floor 1 103B Hot Work / Welding & Blacksmithing Cell",
+        "West: F1-W01..W03 slot window interior"
+      ],
+      "features_verified": [
+        "Glossy white square ceramic/glazed tile wainscot (~1.9 m high) on interior walls of 103B Hot Work, white upper gypsum/CMU, red translucent welding curtain, yellow Coal Iron Works 16-ton forging press, Baileigh drill press, and narrow West barcode slot window"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P20_purdue_2025_f1_103b_hot_work_interior.jpg",
+      "bytes": 260586,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "9887c4f7978440b4eba18a199acd277d4c609c7b997cdc18fe4c144bb7d8e806"
+    },
+    {
+      "id": "P21",
+      "filename": "P21_purdue_2019_f2_229_prototyping_3d_printers.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University Photo (Alex Kumar) \u2014 Floor 2 Room 229 Printing & Prototyping Lab",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2019/09/Printing-and-Prototyping-1.jpg",
+      "page_url": "https://www.purdue.edu/bidc/resources/printing-and-prototyping/",
+      "license_or_terms": "Purdue University official media (Alex Kumar, 2019)",
+      "capture_date": "2019",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-21",
+      "camera_viewpoint": "Floor 2 Room 229 Prototyping (local ~[+2.0, +0.2, 5.8] m) looking ESE (~105 deg) along 3D printer counter toward BIDC-229E & East Corridor 2H01",
+      "faces_covered": [
+        "Interior: Floor 2 229 Printing & Prototyping, Central Atrium north glass wall, 2H01 East Corridor & 230/232 Restroom entry wall"
+      ],
+      "features_verified": [
+        "Dark charcoal-brown resilient sheet vinyl lab floor in 229, light-grey laminate base cabinets with white speckled solid-surface countertop & 3D printer line, and clear aluminum glass wall on right overlooking Central Atrium",
+        "Through open BIDC-229E doorway across East Corridor 2H01: cyan transom accent, flush natural maple restroom portal, sculpted 3D wavy white feature wall tile, and twin recessed stainless bottle-filling water coolers outside 230/232"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P21_purdue_2019_f2_229_prototyping_3d_printers.jpg",
+      "bytes": 107852,
+      "width_px": 1400,
+      "height_px": 500,
+      "original_width_px": 1400,
+      "original_height_px": 500,
+      "sha256": "4d6e91e4e7f5d0b20cacb73cebdfbc5c78197c8b4a78776be0df28b7ebdc6e0f"
+    },
+    {
+      "id": "P22",
+      "filename": "P22_purdue_2017_bsmt_south_hallway_bh01_stair.jpg",
+      "category": "interior_photo_below_grade_documentation",
+      "source_name": "Purdue BIDC Building Emergency Plan \u2014 Bechtel Center Basement South Hallway (BIDC-BEP-shelter-in-place-location.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-shelter-in-place-location.jpg",
+      "page_url": "https://www.purdue.edu/bidc/policies/building-emergency-plan/",
+      "license_or_terms": "Purdue University official safety/facility media (downscaled JPEG)",
+      "capture_date": "2017-10",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-22",
+      "camera_viewpoint": "Below-grade Basement South Hallway BH01 (shelter-in-place zone, local ~[-8.5, -12.0, -2.6] m) looking NE (~55 deg) past BS01 stair toward B011 Electronics, B012 Soft Materials & East Corridor",
+      "faces_covered": [
+        "Interior (Below Grade, documented unmodeled): Basement BH01 hallway, BS01 stair flight, B011 Electronics & B012 Soft Materials glass storefronts"
+      ],
+      "features_verified": [
+        "Direct visual proof of below-grade Basement architecture: dark-grey precast treads with twin non-slip strips & glass/stainless guardrail on BS01, sealed grey concrete floor, and chamfered raw cast-in-place square concrete columns",
+        "White-framed interior glass storefront walls & double doors (BIDC-B011S into B011 Electronics on left; B012 Soft Materials on right), vivid lime-green wall east of B011S, vivid cyan/teal feature wall at East corridor turn, and white gypsum ceiling with recessed LED downlights"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P22_purdue_2017_bsmt_south_hallway_bh01_stair.jpg",
+      "bytes": 279515,
+      "width_px": 1920,
+      "height_px": 1080,
+      "original_width_px": 4608,
+      "original_height_px": 2592,
+      "sha256": "b34ae3d15a2d6fd0b0490f26ddc99fd56cc2790bc545cbae24d31fff8232bd90"
+    },
+    {
+      "id": "P23",
+      "filename": "P23_purdue_2017_oversized_elevator_1e01_cab.jpg",
+      "category": "interior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Oversized Project Elevator 1E01 at Level 1 (PER_car_elevator_blur.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/11/PER_car_elevator_blur-1.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2017-11",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-23",
+      "camera_viewpoint": "Floor 1 East Corridor 1H01 at x~+12.8 m, y~+6.2 m looking East (~90 deg) into open Elevator 1E01 cab",
+      "faces_covered": [
+        "Interior: Floor 1 1E01 Elevator hoistway wall, stainless doors & extra-deep freight/passenger cab"
+      ],
+      "features_verified": [
+        "Stacked-bond ~200x200 mm light-grey glazed/painted architectural block/tile on 1E01 hoistway front wall ('LEVEL 1' tactile plaque), wide brushed stainless-steel doors, and extra-deep (~1.8 x 2.7 m) cab accommodating a full Formula SAE vehicle"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P23_purdue_2017_oversized_elevator_1e01_cab.jpg",
+      "bytes": 110511,
+      "width_px": 1600,
+      "height_px": 1200,
+      "original_width_px": 4032,
+      "original_height_px": 3024,
+      "sha256": "8dbb5123be3242a9195f9998c08456f2f7a1cbe230b82d050c36bf2dd642592f"
+    },
+    {
+      "id": "D5",
+      "filename": "D5_interior_plans_local_grid_and_stairs.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Second-Pass Sheet D5: 3-Level Interior Room, Column, Glazed-Partition, Void & Stair Metric Calibration Grid",
+      "url": "local://derived/D5_interior_plans_local_grid_and_stairs.jpg",
+      "page_url": "local://audit/bechtel_innovation_design_center_bidc/second_pass/sources/",
+      "license_or_terms": "Derived calibration overlay on Purdue official CAD plans PLAN1, PLAN2, PLAN3 registered to FID 912",
+      "capture_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D5",
+      "camera_viewpoint": "Orthographic North-Up 2 m local coordinate grid across Floor 1, Floor 2, and Basement + 4 zoomed 1 m stair/core insets",
+      "faces_covered": [
+        "Interior: All rooms, columns, doors, glazed partitions, Open-To-Below voids, stairs (1S01/2S01/BS01 & 1S02/2S02/BS02), and elevator core across F1, F2, BSMT"
+      ],
+      "features_verified": [
+        "Sub-decimeter local (x, y) coordinates of every interior partition, glass storefront wall, structural column, twin-lane monumental stair 1S01/2S01/BS01, NE enclosed stair 1S02/2S02/BS02, and elevator 1E01/2E01/BE01"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D5_interior_plans_local_grid_and_stairs.jpg",
+      "bytes": 512585,
+      "width_px": 1800,
+      "height_px": 1220,
+      "original_width_px": 1800,
+      "original_height_px": 1220,
+      "sha256": "afd30f3fed6447dc4cc448d37767ad3a52742f44bd1a2ec3b4576eb62e79eb4b"
     }
   ],
   "datasets_and_documents": [
@@ -827,6 +1148,14 @@
       "url": "https://www.purdue.edu/bidc/policies/receiving-policy/",
       "retrieval_date": "2026-12-08",
       "notes": "Documents North loading/receiving operations, Room 143 Receiving, Room 137 Multipurpose high-bay overhead doors, and North Plaza 40-ft shipping container."
+    },
+    {
+      "id": "H4",
+      "type": "emergency_plan_and_lab_pages",
+      "source_name": "Purdue Office of Emergency Preparedness BEP (Rev. 07/02/2026) & BIDC Resource/Access Policies (48 WP pages)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/bidc/",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms room assignments & staff directories (103A Safety/Mfg Ops, 103B Hot Works, 122 Large Conf, 126 AED/hallway, 137 High Bay, 137B Paint Booth, 143 Receiving; 203 Design Studio, 203A-C Small Meeting, 220 Large Conf, 221 Cafe, 222 Operations/Deputy Office, 223 Small Meeting Alcove, 225 Facility Mgr Office, 229 Printing & Prototyping, 241 PESC / Fabrics; Basement B003 Assembly, B011 Electronics, B012 Soft Materials, B035 Stores, BH01 South Hallway tornado shelter)."
     }
   ]
 }

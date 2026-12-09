@@ -1,13 +1,13 @@
 # Bechtel Innovation Design Center (`bechtel_innovation_design_center_bidc`) — Second-Pass Exterior Architectural Dossier
 
 - **Building ID:** `bechtel_innovation_design_center_bidc`
-- **Queue Rank / Mode:** Rank `84` · Mode `exterior_only` (exterior shell, roof/equipment, canopies, signage, and glazing-visible interior shell cues; `interior_layout.md` omitted per Brief §1.6)
+- **Queue Rank / Mode:** Rank `84` · Mode `exterior_and_interior` (exterior shell, roof/equipment, canopies, signage, and full above-grade interior layout in [`interior_layout.md`](interior_layout.md))
 - **Official Name & Abbreviation:** Bechtel Innovation Design Center (`BIDC`)
 - **Street Address:** 1090 3rd Street, West Lafayette, IN 47907 (NE corner of 3rd Street & North Russell Street)
 - **Authoritative Identifiers:** Purdue Campus GIS `FID = 912` (`BUILDING_1 = 1698`) · Purdue Historic Campus Buildings `OBJECTID = 767` (`buildingidlong = 321`) · OpenStreetMap `Way 693623661`
 - **Placement Origin (Campus World Meters):** `placement_origin_xy_m = [-431.493128, 14.837793]` (relative to `40.4274° N, -86.9137° E`; `111,040.0 m/deg` lat, `84,743.51 m/deg` lon)
 - **Local Vertical Datum (`Z = 0.00 m`):** `190.10 m NAVD88` (`623.69 ftUS`, 2018 Indiana 3DEP QL2 LiDAR surrounding finished concrete apron/sidewalk datum; all modeled geometry must satisfy `Z >= 0.00 m`)
-- **Reference Index & Snapshots:** [`audit/bechtel_innovation_design_center_bidc/second_pass/reference_index.json`](../../../../audit/bechtel_innovation_design_center_bidc/second_pass/reference_index.json) (`26` local snapshots `P01..P13`, `R01`, `PLAN1..PLAN3`, `MAP1`, `A01..A04`, `D1..D4` + `7` GIS/LiDAR/OSM/HTML datasets)
+- **Reference Index & Snapshots:** [`audit/bechtel_innovation_design_center_bidc/second_pass/reference_index.json`](../../../../audit/bechtel_innovation_design_center_bidc/second_pass/reference_index.json) (`37` local snapshots `P01..P23`, `R01`, `PLAN1..PLAN3`, `MAP1`, `A01..A04`, `D1..D5` + `8` GIS/LiDAR/OSM/BEP/HTML datasets)
 
 ---
 
@@ -157,9 +157,9 @@ Ordered **West → East** along the 3rd Street ground plane (`PLAN1`, `P01..P03`
    - **South Face (`e18`, `4.366 m` wide at `y = -17.005 m`):** **`4` equal fixed clear-anodized storefront lites** (`~1.09 m` wide each) over a `0.15 m` concrete curb (`Z = +0.15..+3.35 m`), with an intermediate horizontal transom bar at `Z ≈ +2.25 m`. **Zero doors on the South face** (`P01`, `PLAN1`).
    - **West Return (`e19` south segment, `y ∈ [-17.00, -14.55] m`, `2.45 m` deep at `x = -17.38 m`):** **Primary public double glass entrance doors (`BIDC-1`)** (`~1.83 m` pair width × `2.20 m` door height + `1.15 m` glazed transom above, opening west onto the Russell/3rd corner plaza, `PLAN1`, `P01`).
    - **East Return (`e17`, `y ∈ [-17.01, -14.56] m`, `2.45 m` deep at `x = -13.02 m`):** **Secondary public double glass entrance doors** (`~1.83 m × 2.20 m` + transom, opening east under the covered canopy walk alongside `e14`, `PLAN1`, `P01`, `P03`).
-3. **Angled Central Storefront `e14` (`x = -12.576 → +2.013 m`, `y = -14.181 → -15.742 m`, length `14.672 m`, canted `6.0°` SSE):**
+- **Angled Central Storefront `e14` (`x = -12.576 → +2.013 m`, `y = -14.181 → -15.742 m`, length `14.672 m`, canted `6.0°` SSE):**
    - Sheltered beneath the dark charcoal canopy (`Z = 0.00..+3.35 m`).
-   - Divided by **`3` dark-charcoal rectangular column covers** (`~0.38 m` wide) into **`4` equal structural storefront bays** (`~3.38 m` each); each bay is split by a central silver mullion into **`2` vision lites (`~1.69 m` wide)** with a horizontal transom bar at `Z ≈ +2.35 m` (`8` lower tall vision lites + `8` upper transom lites total, `P01`, `P03`, `P13`).
+   - Divided by **`3` dark-charcoal rectangular column covers** (`~0.38 m` wide) into **`4` equal structural storefront bays** (`~3.38 m` each); each bay is split by a central silver mullion into **`2` vision lites (`~1.69 m` wide)** with a horizontal transom bar at `Z ≈ +2.35 m` (`8` lower tall vision lites + `8` upper transom lites total, `P01`, `P03`, `P15`; note `P13` is an exterior view from inside Honors College North across 3rd & Russell—see [`interior_layout.md`](interior_layout.md) §1.2).
 4. **Recessed South-East Storefront `e10` (`x = +2.536 → +12.919 m`, `y = -15.78 m`, length `10.383 m`, `Z = 0.00..+3.65 m`):**
    - Recessed `~1.95 m` north behind the overhanging Floor 2 sloped curtain wall (`P01`, `P02`).
    - **Critical Material Transition:** Between `x = +2.54 m` (East Canopy Pier) and `x = +12.92 m` (East Silver Fin), the ground-floor wall transitions to **running-bond red brick**! Divided by **`2` red-brick piers** (`~0.85 m` wide at `x ≈ +5.95 m` and `x ≈ +9.26 m`, matching `PLAN1`) into **`3` recessed silver-aluminum 2×2 storefront windows** (`~2.75 m` wide each, sill `Z ≈ +0.45 m`, mid-transom `Z ≈ +2.35 m`, head `Z ≈ +3.45 m`, `P01`, `P02`).
@@ -297,12 +297,9 @@ Per the Research Standard, pre-completion rendering `R01` is flagged `design_int
 
 ---
 
-## 7. Interior Evidence Inventory & Glazing-Visible Shell Cues (`exterior_only` Mode — Brief §1.6)
+## 7. Full Interior Architectural Specification (`exterior_and_interior` Mode)
 
-Per Brief §1.6 and `SESSION_2026-12-08.md`, `bechtel_innovation_design_center_bidc` is scoped **`exterior_only`**, so a separate `interior_layout.md` is intentionally not created. However, BIDC has **exceptionally rich official interior documentation** already archived in this pass if an interior pass is ever scheduled later:
-- **Floor Plans (`PLAN1`, `PLAN2`, `PLAN3`):** Full room numbers, door IDs, structural steel column grid, central 5-sided atrium (`Open To Below`) with angled monumental stair `1S01/2S01`, `137 Multipurpose` double-height high-bay void, `137B Paint Booth`, `103 Gene Haas Manufacturing`, `103B Hot Work`, `203 Design Studio`, `229 Prototyping`, `241 PESC`, and full basement (`B003..B041`).
-- **Committed Interior / Threshold Photos (`P05..P13`):** 9 high-resolution photographs covering `137 Multipurpose`, `103 Gene Haas Manufacturing`, `1H01` South corridor, `203 Design Studio`, `2H01` South lounge, and the central atrium. (Over 45 additional shop/equipment media items were also indexed from `purdue.edu/bidc/wp-json/wp/v2/media` during research.)
-- **Exterior-Glazing Support Cues (Relevant to `exterior_only` Visual Fidelity):** Because the `31 m × 6.3 m` South/SW curtain wall uses clear low-iron vision glass (`P01`, `P02`, `P03`), a simple floor slab at **`Z = +4.65 m`**, interior ceiling plane at **`Z = +9.60 m`** (warm wood/tan acoustic ceiling clouds), and the **`7` outward-tilted round grey structural columns** just inside the South glass dramatically improve exterior daylight/twilight realism without requiring full room partitioning.
+Complete floor-by-floor interior evidence, room coordinates, structural column grid, double-height `Open To Below` voids (`5-Sided Central Atrium` + `NW 137 High Bay`), twin-lane angled monumental stair (`1S01/2S01/BS01`), PBR finish/accent color targets, exterior-through-glazing sightlines, and documented below-grade Basement exclusions (`B003..B041`, `sp_render.py` `Z >= 0` constraint) are detailed in **[`interior_layout.md`](interior_layout.md)** (`PLAN1..PLAN3`, `D5`, `H4`, `P05..P12`, `P14..P23`). Note also from `P11`, `P09`, and `P01` (`interior_layout.md` §1.2) that Course 5 (`Z ≈ +8.05..+9.40 m`) of West wall `e01` along `203 Design Studio` contains an upper horizontal clerestory window band above the `10` Floor 2 narrow barcode slots (`Z = +5.55..+7.95 m`).
 
 ---
 

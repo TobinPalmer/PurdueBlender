@@ -8,205 +8,506 @@
       "viewpoint_id": "VP-01",
       "source_id": "P01",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P01_shive_hattery_n48_sw_hero.jpg",
-      "approx_camera_local_xyz_m": [-36.0, -33.0, 1.8],
+      "approx_camera_local_xyz_m": [
+        -36.0,
+        -33.0,
+        1.8
+      ],
       "view_azimuth_deg": 48.0,
       "camera_type": "2-point rectified architectural tilt-shift photograph (vertical sensor plane)",
       "capture_period": "2017-2018 blue-hour twilight",
       "lighting": "Cool blue-hour sky with warm ~3500K interior studio illumination",
-      "faces_visible": ["South (full)", "West (full oblique)", "NW rooftop louver screen (West face)", "SE recessed brick return (lower/upper right)"],
+      "faces_visible": [
+        "South (full)",
+        "West (full oblique)",
+        "NW rooftop louver screen (West face)",
+        "SE recessed brick return (lower/upper right)"
+      ],
       "occlusions_and_limits": "Two young street trees partially overlap mullions in South Bays 2 and 7; narrow East alley (e05) and North facade (e04) are self-occluded."
     },
     {
       "viewpoint_id": "VP-02",
       "source_id": "P02",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P02_purdue_dsc0066_south_twilight.jpg",
-      "approx_camera_local_xyz_m": [4.0, -38.0, 1.7],
+      "approx_camera_local_xyz_m": [
+        4.0,
+        -38.0,
+        1.7
+      ],
       "view_azimuth_deg": 348.0,
       "camera_type": "Wide-angle rectilinear DSLR photograph",
       "capture_period": "2017-2019 twilight",
       "lighting": "Dusk twilight with interior lights and streetlamps active",
-      "faces_visible": ["South (full frontal-SSE)", "SE recessed brick return", "SW return (steeply foreshortened)"],
+      "faces_visible": [
+        "South (full frontal-SSE)",
+        "SE recessed brick return",
+        "SW return (steeply foreshortened)"
+      ],
       "occlusions_and_limits": "Streetlamp poles and young plaza trees partially cross South Bays 3 and 6; West wall e01 north of SW return is occluded."
     },
     {
       "viewpoint_id": "VP-03",
       "source_id": "P03",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P03_purdue_2017_dedication_south_canopy.jpg",
-      "approx_camera_local_xyz_m": [-11.5, -24.5, 1.6],
+      "approx_camera_local_xyz_m": [
+        -11.5,
+        -24.5,
+        1.6
+      ],
       "view_azimuth_deg": 24.0,
       "camera_type": "Medium-wide DSLR press photograph (2580x1717 original)",
       "capture_period": "2017-09-23 (Dedication ceremony)",
       "lighting": "Clear early-autumn afternoon sunlight from WSW",
-      "faces_visible": ["South (central dark charcoal canopy, Row 1 spandrel signage, Row 2 vision glass, angled storefront e14, East canopy pier v11..v14)"],
-      "occlusions_and_limits": "Close framing crops above Row 3 sunshade and east of x≈+4 m; dedication guests stand in front of lower e14 glass."
+      "faces_visible": [
+        "South (central dark charcoal canopy, Row 1 spandrel signage, Row 2 vision glass, angled storefront e14, East canopy pier v11..v14)"
+      ],
+      "occlusions_and_limits": "Close framing crops above Row 3 sunshade and east of x\u2248+4 m; dedication guests stand in front of lower e14 glass."
     },
     {
       "viewpoint_id": "VP-04",
       "source_id": "P04",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P04_purdue_2025_north_overhead_doors_brick.jpg",
-      "approx_camera_local_xyz_m": [-13.5, 20.5, 1.55],
+      "approx_camera_local_xyz_m": [
+        -13.5,
+        20.5,
+        1.55
+      ],
       "view_azimuth_deg": 145.0,
       "camera_type": "High-resolution 32-MP digital camera (6960x4640 original)",
       "capture_period": "2025",
       "lighting": "Diffuse open-sky North Plaza daylight",
-      "faces_visible": ["North (e04 loading bays x in [-14.5, -4.0] m: Door #1, 7-brick center pier, Door #2, and NW galvanized steel canopy Z=+3.48 m)"],
+      "faces_visible": [
+        "North (e04 loading bays x in [-14.5, -4.0] m: Door #1, 7-brick center pier, Door #2, and NW galvanized steel canopy Z=+3.48 m)"
+      ],
       "occlusions_and_limits": "Bottom crop starts ~0.78 m above concrete apron; top crop stops just above +3.53 m steel canopy, occluding the upper high-bay clerestory transoms (captured in VP-07) and East half of North wall."
     },
     {
       "viewpoint_id": "VP-05",
       "source_id": "P05",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P05_purdue_2026_north_door_plaza_container.jpg",
-      "approx_camera_local_xyz_m": [-7.5, 14.2, 1.6],
+      "approx_camera_local_xyz_m": [
+        -7.5,
+        14.2,
+        1.6
+      ],
       "view_azimuth_deg": 22.0,
       "camera_type": "Standard DSLR/mirrorless threshold view",
       "capture_period": "2025-2026",
       "lighting": "Interior shop lighting + bright exterior North Plaza daylight",
-      "faces_visible": ["North (Door #2 red-brick exterior jamb reveal, concrete apron, yellow bollard, white 40-ft shipping container on North Plaza)"],
+      "faces_visible": [
+        "North (Door #2 red-brick exterior jamb reveal, concrete apron, yellow bollard, white 40-ft shipping container on North Plaza)"
+      ],
       "occlusions_and_limits": "Framed through open Door #2; upper North wall is above frame."
     },
     {
       "viewpoint_id": "VP-06",
       "source_id": "P06",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P06_purdue_2025_north_coiling_door_view.jpg",
-      "approx_camera_local_xyz_m": [-12.0, 14.5, 1.5],
+      "approx_camera_local_xyz_m": [
+        -12.0,
+        14.5,
+        1.5
+      ],
       "view_azimuth_deg": 325.0,
       "camera_type": "Standard DSLR/mirrorless threshold view",
       "capture_period": "2025",
       "lighting": "Daylight",
-      "faces_visible": ["North (Door #1 partially lowered horizontal-ribbed grey coiling steel slats, galvanized guide channel, red-brick jamb)"],
+      "faces_visible": [
+        "North (Door #1 partially lowered horizontal-ribbed grey coiling steel slats, galvanized guide channel, red-brick jamb)"
+      ],
       "occlusions_and_limits": "Close threshold framing."
     },
     {
       "viewpoint_id": "VP-07",
       "source_id": "P07",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P07_purdue_2025_north_highbay_doors_interior.jpg",
-      "approx_camera_local_xyz_m": [-9.5, 7.5, 1.65],
-      "view_azimuth_deg": 5.0,
+      "approx_camera_local_xyz_m": [
+        -14.0,
+        1.0,
+        1.6
+      ],
+      "view_azimuth_deg": 155.0,
       "camera_type": "Interior wide-angle shop photograph looking North",
       "capture_period": "2025",
       "lighting": "LED high-bay lighting + North daylight through upper clerestory transoms",
-      "faces_visible": ["North (interior elevation of Door #1, Door #2, coiling hoods, and upper aluminum clerestory transom windows Z=+4.05..+6.65 m)"],
-      "occlusions_and_limits": "Interior viewpoint; confirms exterior Frieda Parker Hall brick visible directly through the upper North clerestory windows above the +3.48 m canopy."
+      "faces_visible": [
+        "Interior: 103 Woodshop",
+        "Interior: 1S01 Monumental Stair & Central Atrium glass",
+        "1H02 SW Vestibule"
+      ],
+      "occlusions_and_limits": "Interior shop viewpoint looking SSE toward 1S01 & 1H02."
     },
     {
       "viewpoint_id": "VP-08",
       "source_id": "P08",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P08_shive_hattery_n20_f2_west_south_glazing.jpg",
-      "approx_camera_local_xyz_m": [-13.5, -1.5, 6.2],
-      "view_azimuth_deg": 205.0,
+      "approx_camera_local_xyz_m": [
+        -13.5,
+        -1.5,
+        6.2
+      ],
+      "view_azimuth_deg": 135.0,
       "camera_type": "2-point rectified interior architectural photograph",
       "capture_period": "2017-2018 (leaf-off winter/early spring)",
       "lighting": "Balanced interior + natural daylight",
-      "faces_visible": ["West (Floor 2 barcode slot windows F2-W07..W10)", "SW Return (all 4 sloped curtain-wall columns)", "South (west bays & outward-tilted steel columns)"],
+      "faces_visible": [
+        "Interior: 203 Design Studio, Central Atrium, 2H01 Lounge, 221 Cafe magenta alcove",
+        "South (Floor 2 sloped curtain wall)"
+      ],
       "occlusions_and_limits": "Interior viewpoint."
     },
     {
       "viewpoint_id": "VP-09",
       "source_id": "P09",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P09_shive_hattery_n22_f2_atrium_west_slots.jpg",
-      "approx_camera_local_xyz_m": [4.5, -3.5, 6.2],
-      "view_azimuth_deg": 275.0,
+      "approx_camera_local_xyz_m": [
+        1.5,
+        -8.5,
+        6.2
+      ],
+      "view_azimuth_deg": 268.0,
       "camera_type": "2-point rectified interior architectural photograph",
       "capture_period": "2017-2018",
       "lighting": "Interior + high atrium clerestory daylight",
-      "faces_visible": ["West (Floor 2 barcode slots F2-W04..W08)", "Central 5-sided atrium void & stair 2S01"],
+      "faces_visible": [
+        "Interior: 2H01 Lounge, 2S01 Stair, Central Atrium",
+        "South & SW sloped curtain wall",
+        "West F2 slot windows & upper clerestory"
+      ],
       "occlusions_and_limits": "Interior viewpoint."
     },
     {
       "viewpoint_id": "VP-10",
       "source_id": "P10",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P10_shive_hattery_n33_f1_west_slots_vestibule.jpg",
-      "approx_camera_local_xyz_m": [-8.5, -5.0, 1.6],
-      "view_azimuth_deg": 225.0,
+      "approx_camera_local_xyz_m": [
+        -14.2,
+        -8.0,
+        1.6
+      ],
+      "view_azimuth_deg": 38.0,
       "camera_type": "2-point rectified interior architectural photograph",
       "capture_period": "2017-2018",
       "lighting": "Interior shop lighting + West/SW daylight",
-      "faces_visible": ["West (Floor 1 barcode slots F1-W11..W14)", "SW 1H02 glazed vestibule"],
+      "faces_visible": [
+        "Interior: 103 Wood/Metal Shop, 103B cyan CMU box, 103A lime-green office, Central Atrium west glass & check-in desk",
+        "North (137 coiling door glimpsed)"
+      ],
       "occlusions_and_limits": "Interior viewpoint."
     },
     {
       "viewpoint_id": "VP-11",
       "source_id": "P11",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P11_purdue_2026_f2_south_sloped_cw_interior.jpg",
-      "approx_camera_local_xyz_m": [-11.0, -11.5, 6.2],
-      "view_azimuth_deg": 118.0,
+      "approx_camera_local_xyz_m": [
+        -9.5,
+        1.5,
+        6.2
+      ],
+      "view_azimuth_deg": 235.0,
       "camera_type": "Wide-angle interior photograph",
       "capture_period": "2025-2026",
       "lighting": "Daylight through South sloped curtain wall",
-      "faces_visible": ["South (Floor 2 sloped curtain wall Bays 2..7, outward-leaning steel columns, Rows 2..5 mullions, exterior sunshades)"],
+      "faces_visible": [
+        "West (Floor 2 barcode slot windows & upper clerestory ribbon Z~+8.05..+9.40 m)",
+        "SW & South sloped curtain wall"
+      ],
       "occlusions_and_limits": "Interior viewpoint."
     },
     {
       "viewpoint_id": "VP-12",
       "source_id": "P12",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P12_purdue_2025_f1_west_slot_window_closeup.jpg",
-      "approx_camera_local_xyz_m": [-16.2, -4.3, 1.5],
+      "approx_camera_local_xyz_m": [
+        -16.2,
+        -4.3,
+        1.5
+      ],
       "view_azimuth_deg": 260.0,
       "camera_type": "Close-up interior photograph",
       "capture_period": "2025",
       "lighting": "West afternoon daylight",
-      "faces_visible": ["West (single F1 narrow 0.27 m slot window frame, ~0.20 m wall reveal, ~0.90 m sill height)"],
+      "faces_visible": [
+        "West (single F1 narrow 0.27 m slot window frame, ~0.20 m wall reveal, ~0.90 m sill height)"
+      ],
       "occlusions_and_limits": "Single-slot close-up."
     },
     {
       "viewpoint_id": "VP-13",
       "source_id": "P13",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P13_purdue_2017_f1_south_storefront_interior.jpg",
-      "approx_camera_local_xyz_m": [-9.0, -12.5, 1.6],
-      "view_azimuth_deg": 135.0,
+      "approx_camera_local_xyz_m": [
+        -48.0,
+        -45.0,
+        1.6
+      ],
+      "view_azimuth_deg": 45.0,
       "camera_type": "Wide-angle interior photograph",
       "capture_period": "2017",
       "lighting": "Daylight + corridor lighting",
-      "faces_visible": ["South (Floor 1 angled storefront e14 lower vision lites + upper transom bar)"],
-      "occlusions_and_limits": "Interior viewpoint."
+      "faces_visible": [
+        "BIDC SW Exterior seen across 3rd & Russell from inside Honors College North lobby (HCRN EAA)"
+      ],
+      "occlusions_and_limits": "Foreground lobby is Honors College North (BEP foul-weather gathering spot), NOT BIDC 1H01."
     },
     {
       "viewpoint_id": "VP-A01",
       "source_id": "A01",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A01_igio_2023_3in_leafoff_ortho.jpg",
-      "approx_camera_local_xyz_m": [0.0, 0.0, 1500.0],
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1500.0
+      ],
       "view_azimuth_deg": 0.0,
       "camera_type": "Statewide 3-inch digital aerial orthophoto (slight NNW relief displacement dx=-0.027*Z, dy=+0.168*Z)",
       "capture_period": "Spring 2023 leaf-off",
       "lighting": "Clear mid-morning sunlight from SSE (sharp northward shadows)",
-      "faces_visible": ["Roof (all tiers)", "East parapet coping", "North canopies & 137B duct shadow", "South plaza"],
+      "faces_visible": [
+        "Roof (all tiers)",
+        "East parapet coping",
+        "North canopies & 137B duct shadow",
+        "South plaza"
+      ],
       "occlusions_and_limits": "Vertical wall faces below overhangs are occluded except for slight South/East relief."
     },
     {
       "viewpoint_id": "VP-A02",
       "source_id": "A02",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A02_igio_2018_leafoff_ortho.jpg",
-      "approx_camera_local_xyz_m": [0.0, 0.0, 1500.0],
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1500.0
+      ],
       "view_azimuth_deg": 0.0,
       "camera_type": "Statewide leaf-off aerial orthophoto (contemporaneous with 2018 3DEP LiDAR)",
       "capture_period": "Spring 2018 leaf-off",
       "lighting": "Clear sunlight from SSE",
-      "faces_visible": ["Roof (all tiers)", "Site perimeter immediately post-completion"],
+      "faces_visible": [
+        "Roof (all tiers)",
+        "Site perimeter immediately post-completion"
+      ],
       "occlusions_and_limits": "Vertical wall faces occluded."
     },
     {
       "viewpoint_id": "VP-A03",
       "source_id": "A03",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A03_igio_2025_6in_leafon_ortho.jpg",
-      "approx_camera_local_xyz_m": [-220.0, -40.0, 1500.0],
+      "approx_camera_local_xyz_m": [
+        -220.0,
+        -40.0,
+        1500.0
+      ],
       "view_azimuth_deg": 80.0,
       "camera_type": "6-inch leaf-on COG ortho tile with useful eastward off-nadir angle exposing West wall e01",
       "capture_period": "Summer 2025 leaf-on",
       "lighting": "High summer sunlight",
-      "faces_visible": ["Roof (all tiers)", "West wall e01 (oblique view of silver panels & vertical barcode slots)", "North Plaza container"],
+      "faces_visible": [
+        "Roof (all tiers)",
+        "West wall e01 (oblique view of silver panels & vertical barcode slots)",
+        "North Plaza container"
+      ],
       "occlusions_and_limits": "East wall e05 is on the back side of sensor lean; summer street tree crowns partially shade SW sidewalk."
     },
     {
       "viewpoint_id": "VP-A04",
       "source_id": "A04",
       "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A04_esri_world_imagery_z20_mosaic.jpg",
-      "approx_camera_local_xyz_m": [0.0, 0.0, 1800.0],
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1800.0
+      ],
       "view_azimuth_deg": 0.0,
       "camera_type": "True-nadir aerial tile mosaic (zoom 20)",
       "capture_period": "2022-2024 leaf-off",
       "lighting": "Clear sunlight from SE",
-      "faces_visible": ["Roof (minimal relief lean)", "Surrounding block context (Hagle Hall, Russell St, 3rd St, East fraternity alley)"],
+      "faces_visible": [
+        "Roof (minimal relief lean)",
+        "Surrounding block context (Hagle Hall, Russell St, 3rd St, East fraternity alley)"
+      ],
       "occlusions_and_limits": "True nadir; vertical walls not directly visible."
+    },
+    {
+      "viewpoint_id": "VP-14",
+      "source_id": "P14",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P14_shive_hattery_n17_f2_atrium_banquette_columns.jpg",
+      "approx_camera_local_xyz_m": [
+        -1.0,
+        -9.5,
+        6.2
+      ],
+      "view_azimuth_deg": 305.0,
+      "camera_type": "2-point rectified interior architectural photograph",
+      "capture_period": "2017-2018",
+      "lighting": "Daylight from South CW & Central Atrium Monitor + recessed LED downlights",
+      "faces_visible": [
+        "Interior: 2H01 cyan U-banquette, 5-sided Atrium Void, 3 raw steel columns, curved grey ceiling cloud, 229 Prototyping glass wall, 203 Design Studio"
+      ],
+      "occlusions_and_limits": "Interior Floor 2 viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-15",
+      "source_id": "P15",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P15_shive_hattery_n29_f1_south_corridor_oak_portals.jpg",
+      "approx_camera_local_xyz_m": [
+        10.5,
+        -13.2,
+        1.6
+      ],
+      "view_azimuth_deg": 272.0,
+      "camera_type": "2-point rectified interior architectural photograph",
+      "capture_period": "2017-2018",
+      "lighting": "South storefront daylight + diagonal suspended LED linear bars",
+      "faces_visible": [
+        "Interior: 1H01 South Corridor reclaimed-oak portals, Tectum ceiling, 103 south glass storefront wall, 1H02 vestibule"
+      ],
+      "occlusions_and_limits": "Interior Floor 1 viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-16",
+      "source_id": "P16",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P16_purdue_2026_f2_design_studio_north_overlook.jpg",
+      "approx_camera_local_xyz_m": [
+        -11.5,
+        -3.5,
+        6.1
+      ],
+      "view_azimuth_deg": 22.0,
+      "camera_type": "Wide-angle interior DSLR photograph",
+      "capture_period": "2025-2026",
+      "lighting": "Interior linear LEDs + high-bay daylight",
+      "faces_visible": [
+        "Interior: 203 Design Studio north overlook windows into 137 High Bay, 203E wood doors, 203D curved cloud, 229 red-orange accent wall"
+      ],
+      "occlusions_and_limits": "Audience seated in foreground."
+    },
+    {
+      "viewpoint_id": "VP-17",
+      "source_id": "P17",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P17_purdue_2021_f1_monumental_stair_1s01.jpg",
+      "approx_camera_local_xyz_m": [
+        -10.8,
+        -11.0,
+        1.6
+      ],
+      "view_azimuth_deg": 30.0,
+      "camera_type": "Frontal interior group photograph on stair",
+      "capture_period": "2019-2020",
+      "lighting": "Atrium daylight + shop LEDs",
+      "faces_visible": [
+        "Interior: 1S01 upward West flight, BS01 downward East opening under dark 203C soffit, BIDC-103S glass door, reclaimed-oak right wall"
+      ],
+      "occlusions_and_limits": "Students partially cover lower treads."
+    },
+    {
+      "viewpoint_id": "VP-18",
+      "source_id": "P18",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P18_purdue_2017_f1_gene_haas_shop_wide.jpg",
+      "approx_camera_local_xyz_m": [
+        -2.0,
+        -1.0,
+        1.6
+      ],
+      "view_azimuth_deg": 75.0,
+      "camera_type": "Wide-angle interior photograph",
+      "capture_period": "2017",
+      "lighting": "Suspended linear LED shop lighting",
+      "faces_visible": [
+        "Interior: 103 Gene Haas Manufacturing epoxy floor, 103A lime-green slotted CMU, East grey slotted acoustic CMU wall, CNC mills"
+      ],
+      "occlusions_and_limits": "Slight background blur applied by Purdue web media."
+    },
+    {
+      "viewpoint_id": "VP-19",
+      "source_id": "P19",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P19_purdue_2025_f1_cnc_atrium_glazing_interface.jpg",
+      "approx_camera_local_xyz_m": [
+        6.5,
+        -4.5,
+        1.6
+      ],
+      "view_azimuth_deg": 290.0,
+      "camera_type": "Medium-wide interior shop photograph",
+      "capture_period": "2025",
+      "lighting": "Shop LEDs + Atrium daylight",
+      "faces_visible": [
+        "Interior: 103 CNC bay (Haas UMC-500SS) adjacent to double-height Central Atrium glass wall & reclaimed-oak pier"
+      ],
+      "occlusions_and_limits": "CNC enclosure occupies left foreground."
+    },
+    {
+      "viewpoint_id": "VP-20",
+      "source_id": "P20",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P20_purdue_2025_f1_103b_hot_work_interior.jpg",
+      "approx_camera_local_xyz_m": [
+        -13.5,
+        5.8,
+        1.5
+      ],
+      "view_azimuth_deg": 310.0,
+      "camera_type": "Interior lab photograph",
+      "capture_period": "2025",
+      "lighting": "Shop LED + West slot daylight",
+      "faces_visible": [
+        "Interior: 103B Hot Work white square ceramic tile wainscot, welding curtain, forging press, West slot window"
+      ],
+      "occlusions_and_limits": "Medium framing inside 103B."
+    },
+    {
+      "viewpoint_id": "VP-21",
+      "source_id": "P21",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P21_purdue_2019_f2_229_prototyping_3d_printers.jpg",
+      "approx_camera_local_xyz_m": [
+        2.0,
+        0.2,
+        5.8
+      ],
+      "view_azimuth_deg": 105.0,
+      "camera_type": "Wide panoramic interior lab photograph",
+      "capture_period": "2019",
+      "lighting": "Interior LED + Atrium daylight",
+      "faces_visible": [
+        "Interior: 229 Prototyping 3D printer counter, Atrium south glass wall, 2H01 East Corridor wavy 3D white tile & water coolers outside 230/232"
+      ],
+      "occlusions_and_limits": "Banner crop."
+    },
+    {
+      "viewpoint_id": "VP-22",
+      "source_id": "P22",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P22_purdue_2017_bsmt_south_hallway_bh01_stair.jpg",
+      "approx_camera_local_xyz_m": [
+        -8.5,
+        -12.0,
+        -2.6
+      ],
+      "view_azimuth_deg": 55.0,
+      "camera_type": "Wide-angle interior smartphone/camera photograph",
+      "capture_period": "2017-10",
+      "lighting": "Recessed LED ceiling downlights",
+      "faces_visible": [
+        "Interior (Below Grade): BH01 South Hallway, BS01 stair, B011 Electronics & B012 Soft Materials glass storefronts, lime-green & cyan accent walls"
+      ],
+      "occlusions_and_limits": "Below-grade level (documented exclusion per sp_render ground constraint)."
+    },
+    {
+      "viewpoint_id": "VP-23",
+      "source_id": "P23",
+      "file": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P23_purdue_2017_oversized_elevator_1e01_cab.jpg",
+      "approx_camera_local_xyz_m": [
+        12.8,
+        6.2,
+        1.5
+      ],
+      "view_azimuth_deg": 90.0,
+      "camera_type": "Interior corridor/cab photograph",
+      "capture_period": "2017-11",
+      "lighting": "Corridor & elevator LEDs",
+      "faces_visible": [
+        "Interior: 1E01 oversized freight/passenger elevator grey block front wall, stainless doors & deep cab"
+      ],
+      "occlusions_and_limits": "Soft peripheral blur applied by Purdue web media."
     }
   ]
 }
