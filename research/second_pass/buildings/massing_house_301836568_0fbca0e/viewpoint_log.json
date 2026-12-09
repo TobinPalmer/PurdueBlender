@@ -159,6 +159,89 @@
       },
       "matched_view": "m_ortho_2012_roof_east",
       "official_views": ["roof", "east", "northeast", "north"]
+    },
+    {
+      "reference": "INT-FORMAL-ALCOVE",
+      "also": ["INT-1912-STAIR-FORMAL"],
+      "faces": [
+        "Interior 1F 1912 Formal Living Room NW Alcove (G-NW 3-light West box bay + 3-window North loggia wall with dark wood blinds, Tudor oak casings & dark oak strip floor) and 1912 Main Oak Staircase (Zone W2)"
+      ],
+      "estimated_camera": {
+        "loc": [-434.2, -152.0, 2.35],
+        "target": [-437.8, -149.2, 2.15],
+        "heading_deg": 315,
+        "pitch_deg": -3,
+        "lens_mm_36": 35.0,
+        "basis": "Eye-level camera on First Deck (+0.92 m + 1.43 m eye) looking NW into G-NW Formal Room Alcove; 2048 x 1536 px"
+      },
+      "matched_view": "int_1f_formal_alcove_nw",
+      "official_views": []
+    },
+    {
+      "reference": "INT-FORMAL-HEARTH",
+      "also": ["INT-FORMAL-PORTAL"],
+      "faces": [
+        "Interior 1F 1912 Formal Living Room CH-1 red-brick fireplace with trapezoidal hammered-copper hood, fluted dark-oak pilasters, 3-sash diamond-pane leaded interior casement window, 4-panel oak French doors (Y = -159.0 m), and black leather seating"
+      ],
+      "estimated_camera": {
+        "loc": [-436.2, -154.8, 2.45],
+        "target": [-432.2, -156.0, 2.10],
+        "heading_deg": 100,
+        "pitch_deg": -5,
+        "lens_mm_36": 35.0,
+        "basis": "Eye-level camera looking ESE toward CH-1 (-432.6, -156.1) fireplace; INT-FORMAL-PORTAL rotates 80 deg clockwise to heading 180 deg; 2048 x 1536 px"
+      },
+      "matched_view": "int_1f_formal_hearth_east",
+      "official_views": []
+    },
+    {
+      "reference": "INT-BILLIARDS",
+      "faces": [
+        "Interior 1F Billiards & Foosball Lounge (G-WC + Zone W4 North): green-felt pool table, 3-shade stained-glass lamp, foosball, wood dart alcove, 11 hanging paddles, and G-WC 4-light casement + Zone W4 French doors across 0.52 m wall step"
+      ],
+      "estimated_camera": {
+        "loc": [-433.2, -163.2, 2.40],
+        "target": [-438.8, -163.8, 2.20],
+        "heading_deg": 270,
+        "pitch_deg": -2,
+        "lens_mm_36": 35.0,
+        "basis": "Standing on east side of Billiards Room looking due West (-X) across pool table toward N. Russell St openings; 2048 x 1536 px"
+      },
+      "matched_view": "int_1f_billiards_west",
+      "official_views": []
+    },
+    {
+      "reference": "INT-SW-LOBBY",
+      "faces": [
+        "Interior 1F 1989 SW Ceremonial Entry Lobby: diagonal terracotta-tan floor tile, royal-purple accent wall with donor plaque & pass-through, oak vestibule EXIT door, and golden-oak turned-baluster staircase"
+      ],
+      "estimated_camera": {
+        "loc": [-433.0, -173.8, 2.40],
+        "target": [-437.0, -170.5, 2.45],
+        "heading_deg": 325,
+        "pitch_deg": 0,
+        "lens_mm_36": 35.0,
+        "basis": "Standing in SE corner of 1989 SW Entry Lobby looking NW toward vestibule EXIT door & 1989 oak stair; 2048 x 1536 px"
+      },
+      "matched_view": "int_1f_sw_lobby_stair",
+      "official_views": []
+    },
+    {
+      "reference": "INT-DINING-HALL",
+      "also": ["INT-KITCHEN-SERVING", "INT-UPPER-DECKS"],
+      "faces": [
+        "Interior 1F 1989 SE Chapter Dining Hall (X = -430.6..-420.1, Y = -175.95..-164.0 m): 2x4 acoustic grid, fluorescent troffers, white ceiling fans, composites, two banquet rows + burgundy restaurant chairs, F-E2 & F-S3 2-light windows with valances, F-S2 Courtyard EXIT door, and North stainless serving line"
+      ],
+      "estimated_camera": {
+        "loc": [-424.5, -165.0, 2.45],
+        "target": [-425.2, -175.0, 2.20],
+        "heading_deg": 180,
+        "pitch_deg": -2,
+        "lens_mm_36": 35.0,
+        "basis": "Looking due South (-Y) from North serving end of 1989 SE Dining Hall toward F-S3 South gable wall & F-S2 Courtyard EXIT door; 2048 x 1536 px"
+      },
+      "matched_view": "int_1f_dining_hall_south",
+      "official_views": []
     }
   ],
   "close_up_views": {

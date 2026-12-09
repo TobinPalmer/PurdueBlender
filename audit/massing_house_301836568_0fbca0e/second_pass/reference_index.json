@@ -1,8 +1,8 @@
 {
   "building_id": "massing_house_301836568_0fbca0e",
   "building_name": "Sigma Pi Fraternity, Eta Chapter (SOSP), 130 N. Russell Street, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated": "2026-12-09",
   "frame": "Purdue campus world metres (massing asset, placement_transform: identity; AssetRoot at [0,0,0]): +X east, +Y north, +Z up, geographic origin (-86.9137, 40.4274); X = (lon + 86.9137) * 111412.84 * cos(radians(40.4274)), Y = (lat - 40.4274) * 111040.0; z = 0.00 m at surrounding sidewalk/lawn grade (622.83 ftUS = 189.84 m NAVD88). GIS FID 776 campus bounds: X [-439.161, -419.635] m, Y [-179.706, -146.539] m.",
   "sources": [
     {
@@ -271,6 +271,241 @@
       "faces": ["Baseline model comparison only (NOT real-building truth): documents 180-deg East-vs-West orientation inversion, extruded flat box, and melted IDW LiDAR roof skin"],
       "viewpoint": {"pos_campus_m": [-381.4, -199.1, 17.5], "heading_deg": 307, "note": "Orthographic SE-looking-NW preview from build_massing_house_301836568_0fbca0e.py"},
       "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/R5-BASELINE_preview_1200.jpg"
+    },
+    {
+      "id": "INT-1912-STAIR-FORMAL",
+      "title": "Restore Eta Day (Sep 2004) — 1912 Main Oak Staircase, NW Formal Room Alcove & Oak French Doors",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/restore_eta_day/formal_room.jpg",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/restore_eta_day/kitch_backer.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University (live ICS chapter archive)",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "2004-08-28 (EXIF) / uploaded 2004-09-12",
+      "retrieved": "2026-12-09",
+      "native_px": [640, 480],
+      "stored_px": [1560, 580],
+      "sha256": "f143e4b78231e5cddbed3d0626ccb53ea65b2843a09ca8ad19c568dacf3ab6a1",
+      "faces": [
+        "interior_1F_1912_foyer_and_main_staircase: open dark-stained oak staircase rising East-to-West along Zone W2 (Y ~ -154 m), wall-mounted wood phone/closet cabinet, and heavy fluted dark-oak portal pier",
+        "interior_1F_formal_living_room: NW sun alcove (G-NW West canted/box bay + North loggia interior casements), black tufted leather sofas, high 3-sash diamond-pane leaded interior casement window, and 4-panel glazed oak French-door partition (Y ~ -159.0 m)"
+      ],
+      "viewpoint": {"pos_campus_m": [-431.8, -154.5, 2.35], "heading_deg": 320, "note": "Panel A looks NW across Formal Room toward G-NW alcove & 1912 main stair; Panel B looks South toward Billiards partition"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-1912-STAIR-FORMAL_staircase_and_alcove_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_restore_eta_day_formal_room.jpg"
+    },
+    {
+      "id": "INT-FORMAL-ALCOVE",
+      "title": "Homecoming October 16, 2004 — 1912 Formal Living Room NW Alcove & G-NW Bay Windows (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/12.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "604f3823ab42f756bb8620d8e2dd368024c4c894e35e14ee2ab0e5486f588cf5",
+      "faces": [
+        "interior_1F_formal_alcove_GNW: left 3-window canted/angled West bay facing N. Russell St + right 3-window North bay looking into the 3-bay open brick corner loggia (brick loggia piers visible outside glass)",
+        "interior_materials: dark-stained walnut/espresso oak strip flooring (#583C34), wide Tudor dark-oak casings/baseboards/crown molding, dark wood Venetian blinds, and sage-olive plaster walls"
+      ],
+      "viewpoint": {"pos_campus_m": [-434.2, -152.0, 2.35], "heading_deg": 315, "pitch_deg": -3, "lens_mm_36_est": 35, "note": "Standing at SE threshold of G-NW Formal Room Alcove looking NW"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-ALCOVE_hc2004_12_bay_windows_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_12.jpg"
+    },
+    {
+      "id": "INT-FORMAL-HEARTH",
+      "title": "Homecoming October 16, 2004 — 1912 Formal Living Room Brick Fireplace & Hammered-Copper Hood (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/11.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "0b6b00928670f0d78b494a8aac630d7a6e56a9bfdc365ff5b4924144c7f000bf",
+      "faces": [
+        "interior_1F_formal_living_room_hearth: CH-1 red-brick fireplace surround (campus X ~ -432.6, Y ~ -156.1 m) with monumental trapezoidal hammered-copper hood (#8D3E23), fluted dark-oak pilasters, high 3-sash diamond-pane leaded interior casement window to right, and 2004 black tufted leather sofas & armchairs"
+      ],
+      "viewpoint": {"pos_campus_m": [-436.2, -154.8, 2.45], "heading_deg": 100, "pitch_deg": -5, "lens_mm_36_est": 35, "note": "Looking East/ESE toward CH-1 fireplace and East interior wall of 1912 Formal Room"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-HEARTH_hc2004_11_copper_hood_fireplace_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_11.jpg"
+    },
+    {
+      "id": "INT-FORMAL-PORTAL",
+      "title": "Homecoming October 16, 2004 — 1912 Formal Room Looking South Through Glazed Oak French Doors (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/4.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "b6d1f33d79fc694b036b2256193a864db21e5a5ce5217af2d42c05b6fe17b307",
+      "faces": [
+        "interior_1F_formal_to_billiards_partition: 90-degree clockwise rotation from INT-FORMAL-HEARTH proving the 3-sash diamond-pane leaded window sits on the East wall (left) perpendicular to the wide 4-panel multi-lite oak French-door & sidelight partition (Y ~ -159.0 m) into the Billiards Room; also shows 5-blade wood ceiling fan, brass bowl pendant, white textured plaster ceiling, and sage-olive walls (#817C75)"
+      ],
+      "viewpoint": {"pos_campus_m": [-434.2, -153.5, 2.40], "heading_deg": 180, "pitch_deg": -2, "lens_mm_36_est": 35, "note": "Standing in 1912 Formal Room looking due South (-Y) into G-WC Billiards Room"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-FORMAL-PORTAL_hc2004_04_french_doors_to_billiards_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_4.jpg"
+    },
+    {
+      "id": "INT-BILLIARDS",
+      "title": "Homecoming October 16, 2004 — First-Deck Billiards & Foosball Room (G-WC & Zone W4 North)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/16.jpg",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/26.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled 2-panel research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1580, 610],
+      "sha256": "53d454899b6bd5f2e31c99ae6367baa9653b6bd37861d5a825d6b3296d50e6c6",
+      "faces": [
+        "interior_1F_billiards_room: spans G-WC + Zone W4 North (Y ~ -159.0..-167.4 m, X ~ -439.1..-432.2 m); Panel A looks West (-X) proving both Zone W4 French terrace doors (left) and G-WC 4-light casement ribbon (right) with the 0.52 m 1912/1989 West wall step at Y = -164.80 m; Panel B looks South (-Y) showing foosball table, wood dartboard alcove, East hall doorway + fire strobe, and South wall row of 11 wooden paddles"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.2, -163.2, 2.40], "heading_deg": 270, "note": "Panel A looks West (-X) toward N. Russell St bays; Panel B looks South (-Y) from Formal Room portal"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-BILLIARDS_hc2004_16_26_pool_room_west_bays_1580.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_16.jpg"
+    },
+    {
+      "id": "INT-SW-LOBBY",
+      "title": "Homecoming October 16, 2004 — 1989 SW Ceremonial Entry Lobby, Purple Donor Wall & Golden-Oak Staircase (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/6.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "09abb867bc5b6142afd3e1648f7212cc50c9fdd5d05d107cdad86f0aaa49b863",
+      "faces": [
+        "interior_1F_1989_sw_entry_lobby: diagonal-laid warm terracotta-beige ceramic tile floor (#957962), Sigma Pi royal-purple accent wall (#5D4C5D) with black-and-brass 1989 donor recognition plaque, beverage/coat pass-through counter, fire-alarm pull/strobe, half-glazed oak vestibule EXIT door, and natural golden-oak turned-baluster staircase ascending into Zone W4 South's 4 stepped stairwell windows"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.0, -173.8, 2.40], "heading_deg": 325, "pitch_deg": -2, "lens_mm_36_est": 35, "note": "Standing inside 1989 SW Entry Lobby looking NW toward vestibule EXIT door & 1989 oak stair"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-SW-LOBBY_hc2004_06_1989_stair_and_purple_foyer_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_6.jpg"
+    },
+    {
+      "id": "INT-DINING-HALL",
+      "title": "Homecoming October 16, 2004 — 1989 Chapter Dining Hall, Banquet Tables & South Courtyard Exit",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/1.jpg",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/21.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled 2-panel research snapshot",
+      "captured": "2004-10-16",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "native_px": [2048, 1536],
+      "stored_px": [1580, 610],
+      "sha256": "1da66d73236d771328d807c83bbc8aa7d091300c5dca015377c473100cfbefd6",
+      "faces": [
+        "interior_1F_1989_dining_hall (X ~ -430.5..-420.1, Y ~ -175.9..-164.0 m): white 2x4 ft acoustic drop ceiling with recessed 2x4 fluorescent troffers and white 5-blade ceiling fans, warm tan walls (#8A7040) lined with framed annual composites, speckled light-beige commercial tile floor, two long banquet table rows with burgundy wood restaurant chairs, wood-cased 2-light exterior windows on F-E2 & F-S3 with pleated valances & blinds, and F-S2 South Courtyard oak EXIT door"
+      ],
+      "viewpoint": {"pos_campus_m": [-424.5, -165.0, 2.45], "heading_deg": 180, "note": "Looking South (-Y) down the 1989 SE Dining Hall toward F-S3 G-SE South wall and F-S2 Courtyard EXIT door"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-DINING-HALL_hc2004_01_21_banquet_and_south_exit_1580.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_21.jpg"
+    },
+    {
+      "id": "INT-KITCHEN-SERVING",
+      "title": "Homecoming & Restore Eta 2004 — First-Deck Commercial Kitchen & Stainless Cafeteria Serving Line",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/20.jpg",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/restore_eta_day/carlos.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled 4-panel research snapshot",
+      "captured": "2004-08-28 & 2004-10-16",
+      "retrieved": "2026-12-09",
+      "stored_px": [1560, 1160],
+      "sha256": "be63e2442523730f9e04a4f3f52d6dab4319723371c7d411ce81132823200703",
+      "faces": [
+        "interior_1F_commercial_kitchen (NE junction X ~ -432.0..-419.7, Y ~ -164.0..-158.8 m): stainless-steel sneeze-guard serving counter & pass-through along Y ~ -164.0 m Dining Hall north wall, double charcoal metal doors with square vision lites + Pepsi machine, commercial stainless reach-in refrigerators, range hood, dish sinks, pastel yellow walls, and high 2-light kitchen daylight windows"
+      ],
+      "viewpoint": {"pos_campus_m": [-425.0, -161.5, 2.40], "heading_deg": 180, "note": "Panels A-B look North inside Dining Hall at Kitchen serving wall; Panels C-D show inside Commercial Kitchen"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-KITCHEN-SERVING_hc20_23_carlos_westerkamp_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_restore_eta_day_westerkamp.jpg"
+    },
+    {
+      "id": "INT-UPPER-DECKS",
+      "title": "Homecoming 2004 & Restore Eta 2006 — Stairwell Landing & 2nd/3rd Deck Residential Corridors",
+      "url": "https://web.archive.org/web/20070208031511id_/http://web.ics.purdue.edu:80/%7Esigpieta/restore_06/images/dsc00699.jpg",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/15.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University (live ICS + Internet Archive)",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled 4-panel research snapshot",
+      "captured": "2004-10-16 & 2006",
+      "retrieved": "2026-12-08 (indexed for interior 2026-12-09)",
+      "stored_px": [1560, 1160],
+      "sha256": "0056e76222bd21aa43e9d8d371ca1e106db82178bd5d52c54c709478b73d5fa7",
+      "faces": [
+        "interior_stairwell_and_2F_3F_corridors: Panel A shows composite hall with purple/oak door trim; Panel B (dsc00692) shows dog-leg carpeted stairwell intermediate landing & window; Panels C-D (dsc00698, dsc00699) show straight double-loaded 2nd/3rd Deck residential corridors with speckled olive-tan VCT flooring (#A89D50), warm sand drywall, slate-blue hollow-metal door frames (#2F3E3B), numbered golden-oak flush bedroom doors, 2x4 acoustic tile ceiling, 4-ft wraparound fluorescent strips, fire strobes, and end-corridor EXIT door"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.8, -162.0, 5.15], "heading_deg": 0, "note": "Stairwell landing and 2nd/3rd Deck double-loaded residential hallways"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-UPPER-DECKS_corridors_stairs_doors_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_site/restore_06_images_dsc00699.jpg"
+    },
+    {
+      "id": "INT-BASEMENT-SCHOLARSHIP",
+      "title": "Restore Eta Day (Sep 2004) — 1F G-SW Scholarship Room & Excluded Below-Grade Basement Bar/Dance Rooms",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/restore_eta_day/dan.jpg",
+      "related_url": "https://web.archive.org/web/20090202001922id_/http://web.ics.purdue.edu:80/~sigpieta/basement.html",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled 4-panel research snapshot",
+      "captured": "2004-08-28",
+      "retrieved": "2026-12-09",
+      "stored_px": [1560, 1160],
+      "sha256": "455aeee6b325c83c9f04ff45a48da1c2391b3a9e3be829a1feabd3b330d5a7e1",
+      "faces": [
+        "interior_1F_scholarship_study_room (G-SW South, Panel A dan.jpg): beige 12x12 tile floor, tan drywall, slate-blue door frame, and golden-oak 2-light window looking out at red-brick exterior cheek & parked cars",
+        "interior_below_grade_basement (excluded z < 0.00 m per sp_render rule, Panels B-D stillson.jpg, oneill.jpg, couch.jpg): basement Bar Room (grey/black dado walls, drywall ceiling, fluorescent shop light), Dance Floor (2x6 wood stage removal, red fire pull station), and purple-and-gold trimmed basement stair doorway"
+      ],
+      "viewpoint": {"pos_campus_m": [-436.5, -176.5, 2.35], "heading_deg": 270, "note": "Panel A inside 1F G-SW Scholarship Room looking West; Panels B-D in unmodeled below-grade basement"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/INT-BASEMENT-SCHOLARSHIP_dan_stillson_oneill_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_restore_eta_day_dan.jpg"
+    },
+    {
+      "id": "ETA-2005-NEWS",
+      "aliases": ["ETA-2004-NEWS"],
+      "title": "The Eta Data Alumni Newsletters (Nov 2004 Issue MMIV No. 1 & Apr 2005 Issue MMV No. 1)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/etadata/etadata2004.pdf",
+      "related_url": "https://web.ics.purdue.edu/~sigpieta/web/etadata/etadata2005.pdf",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "captured": "November 2004 & April 2005",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "Primary textual inventory of all 4 occupied levels ('basement', 'first deck', 'second deck', 'third deck'): foyer, stairways up to 2nd/3rd decks & down to basement, formal room + 'alcove of the formal room' (1931-35 memoir) + 2004 leather furniture, dining room + restaurant chairs, kitchen, scholarship room ('old TV room'), remodeled 2nd-deck bathroom, historic 3rd-deck cold-air sleeping, and basement bar room, dance floor & furnaces. Note: Apr 2005 p. 1 ACE Project photo shows Lilly Hall of Life Sciences lobby, NOT Sigma Pi."
+      ],
+      "viewpoint": null,
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_etadata_etadata2005.pdf"
+    },
+    {
+      "id": "PURDUE-OCH-SOSP",
+      "title": "Purdue University Off-Campus Housing Official Listing — Sigma Pi Fraternity (ID ocpjv0sz75)",
+      "url": "https://offcampushousing.purdue.edu/housing/property/sigma-pi-fraternity/ocpjv0sz75",
+      "provider": "Purdue University Off-Campus Housing Services",
+      "retrieved": "2026-12-09 (first-pass visual check 2026-10-26)",
+      "faces": [
+        "Documents current residential room standard at 130 N. Russell St: individual private single-occupancy bedrooms averaging 10 x 12 ft (3.05 x 3.66 m = 11.15 m2) furnished with twin bed, dresser, desk, and chair; shared restrooms/showers; community laundry room; central A/C; and required chapter meal plan"
+      ],
+      "viewpoint": null,
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301836568_0fbca0e/refs/first_pass_audit/source_register.json"
+    },
+    {
+      "id": "TIPP-PARCELS2-OWNER",
+      "title": "Tippecanoe County GIS Public Parcels2 Layer 10 — Deeded Private Greek Ownership Record",
+      "url": "https://maps.tippecanoe.in.gov/server/rest/services/Parcels2/MapServer/10/query?geometry=-86.918806,40.425919&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "provider": "Tippecanoe County GIS / Assessor",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "Confirms private Greek ownership ('SIGMA PI CHAPTER HOUSE OF PURDUE UNIVERSITY', Parcel 79-07-19-176-045.000-026, PIN 164019000794, Class 699 Exempt Other, Legal 'LOT 1 ETA CHAPTER SIGMA PI SD REPLAT OF LOTS 41-44 UNIVERSITY PARK SD') and Purdue GIS FID 776 Building #6976 ('OWNER = GREEK', 'PU_Occupie = N', internal placeholder 'G:\\GIS\\web_pages\\html_pages\\SOSP.html'), explaining the verified absence of public Purdue Facilities floor plans or BEP evacuation diagrams"
+      ],
+      "viewpoint": null,
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301836568_0fbca0e/refs/tipp_Parcels2_10.json"
     }
   ]
 }

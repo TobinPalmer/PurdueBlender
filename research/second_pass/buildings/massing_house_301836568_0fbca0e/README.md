@@ -1,12 +1,12 @@
 # Sigma Pi (`massing_house_301836568_0fbca0e`) — Second-Pass Exterior Research Dossier
 
 - **Queue rank:** 86 · **Stable asset ID:** `massing_house_301836568_0fbca0e` · **Second-pass owner:** Rossen
-- **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6; `SESSION_2026-12-08.md` §C)
+- **Mode:** `exterior_and_interior` (`AGENT.md` 10/10 exterior + interior target; interior dossier added 2026-12-09 in [`interior_layout.md`](interior_layout.md))
 - **Official identity:** Sigma Pi Fraternity, Eta Chapter (`BUILDING_N = "Sigma Pi"`, `BLDG_ABBR = "SOSP"`, Purdue GIS `FID 776`, OpenStreetMap `way/301836568`, Tippecanoe County Parcel `79-07-19-176-045.000-026`)
 - **Street address & block context:** **130 N. Russell Street, West Lafayette, IN 47906** — SE corner of N. Russell Street (West) and 2nd Street (North)
 - **Target reference condition:** Post-1989 expanded Tudor Revival chapter house as directly photographed in 2004–2006 (`BNW-2006`, `ETA-2004-P6`, `B93-2006`, `HC-2004-14`, `HC-2004-FP`) and verified unaltered in 3D massing, roof planes, dormers, and chimneys through 2018 QL2 3DEP LiDAR (`LIDAR-2018`) and 2023–2025 3-inch leaf-off orthophotography (`IND-ORT-2023`)
 - **Research date:** 2026-12-08 · **Phase:** Research only (no `.blend` asset, builder script, or shared file modified)
-- **Companion files:** [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../../audit/massing_house_301836568_0fbca0e/second_pass/reference_index.json`](../../../../audit/massing_house_301836568_0fbca0e/second_pass/reference_index.json) · First-pass audit: `audit/sigma_pi/`
+- **Companion files:** [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../../audit/massing_house_301836568_0fbca0e/second_pass/reference_index.json`](../../../../audit/massing_house_301836568_0fbca0e/second_pass/reference_index.json) · First-pass audit: `audit/sigma_pi/`
 
 ---
 
@@ -153,14 +153,12 @@ Uncelebrated photographic RGB cues below are **calibrated visual guides** cross-
 
 ---
 
-## 7. Exterior-Only Interior Evidence Note & Glazing Support (`AGENT_BRIEF.md` §1.6)
+## 7. Interior Evidence Cross-Reference & Glazing Support (`interior_layout.md`)
 
-- **Interior modeling is out of scope** (`mode: exterior_only`). Per `AGENT_BRIEF.md` §1.6 and user direction, we record existing interior evidence solely for project inventory and to prevent exterior glazing defects:
+- **Full interior evidence is now in scope and documented in [`interior_layout.md`](interior_layout.md)** (added 2026-12-09 per `AGENT.md` 10/10 exterior + interior directive):
   - **Current Asset (`R5`) Interior Status:** **`none`** — `modular/buildings/massing_house_301836568_0fbca0e.blend` is a single-skin hollow extruded polygon (`SigmaPi_Stucco_Shell_FID776`) with zero interior floor slabs, walls, or stairs.
-  - **Documented Public Interior Evidence (`cached in refs/sigpieta_site/ & sigpieta_live/` for future interior passes):**
-    1. *The Eta Data* (Nov 2004, pp. 2 & 6; Apr 2005, p. 1): names **4 occupied levels** — **Basement** (bar room, dance floor, mechanical/furnace room), **First Deck** (foyer with wood main staircase & directory board, formal living room with copper-hooded stone fireplace & leather seating, dining room with composite plaques, scholarship/old TV room, kitchen), **Second Deck** (dormitory corridor, study/sleeping rooms, remodeled bathroom), and **Third Deck** (upper gable/dormer rooms & corridor).
-    2. Retained chapter interior photos (`2004–2006`): `etadata2005.pdf` p. 1 (foyer staircase), `web/homecoming/1,2,3,7,19..25.jpg` & `restore_06/dsc00704..708.jpg` (dining room), `web/homecoming/4,5,11,12,26.jpg` & `restore_eta_day/formal_room.jpg` (formal room fireplace, pool table, bay window), `restore_06/dsc00692,698,699.jpg` (stairwell landing & 2nd/3rd deck corridors), and `basement.html` / `restore_eta_day/stillson.jpg` (basement bar room).
-  - **Exterior Glazing Backing Requirement:** Add clean dark-matte floor slabs (`z = 0.92, 3.55, 6.55 m` in 1912 wing; `z = 0.92, 4.05, 7.05 m` in `G-SW`), **cut slab openings behind both 4-window stepped stairwell bays (`Y = -154.0..-157.0 m` and `Y = -167.5..-170.5 m`) so NO slab ever bisects a stepped stairwell window**, and place dark interior backing walls/blinds `~1.0–1.5 m` behind all exterior glass so renders show realistic depth with zero hollow voids or light leaks.
+  - **Verified 4-Level Program (`interior_layout.md` §§1–4):** `First Deck` (`z = +0.92 m`: 1912 West Foyer & Main Oak Staircase, 1912 Formal Living Room with `CH-1` brick fireplace + hammered-copper hood + 3-sash diamond-leaded interior window + NW 6-window bay alcove, Billiards/Foosball Room across `G-WC`/`Zone W4`, 1989 SW Royal-Purple Entry Lobby & Golden-Oak Staircase, `G-SW` Scholarship Room, `112 m²` SE Chapter Dining Hall, and NE Commercial Stainless Kitchen), `Second Deck` (`+3.55 m` in 1912 wing; `+4.05 m` in 1989 wing: double-loaded VCT corridors, `~19` private `10×12 ft` bedrooms, `2` tiled baths), `Third Deck` (`+6.55 m` / `+7.05 m`: `~14` gable/dormer bedrooms & central corridor under the `12.12–12.27 m` flat deck), and excluded below-grade `Basement` (`z ≈ -1.85 m`: Bar Room, Dance Floor, Laundry, Furnaces — omitted below `z = 0.00 m` per `sp_render.py` rule). *(Note: `etadata2005.pdf` p. 1's green-marble `DIRECTORY` photo is Lilly Hall of Life Sciences, NOT Sigma Pi.)*
+  - **Glazing & Slab Alignment Requirement:** Place slabs at `z = +0.92, +3.55, +6.55 m` (`1912`) and `z = +0.92, +4.05, +7.05 m` (`1989`), **cut full stairwell openings (`Y = -153.4..-157.2 m` and `Y = -167.4..-170.8 m`) through both `2F` and `3F` slabs so NO slab ever crosses a stepped stairwell window**, and model the real interior rooms, blinds, and valances per [`interior_layout.md`](interior_layout.md) §4.
 
 ---
 
