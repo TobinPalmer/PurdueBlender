@@ -235,14 +235,14 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | [9.2/10 ext · 6.8/10 int (r01)](audit/benjamin_harrison_hall/second_pass/review_r01/result.json) |
 | 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | [9.35/10 ext · 7.35/10 int (r01)](audit/massing_house_301841601_7ae6159/second_pass/review_r01/result.json) |
-| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | In progress |
+| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | [7.8/10 ext · 5.5/10 int (r01)](audit/massing_faith_west_community_center_84aa829/second_pass/review_r01/result.json) |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | **[10.0/10 (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/) |
 | 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | In progress |
-| 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | Remaining |
+| 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | [9.5/10 ext · 8.1/10 int (r01)](audit/massing_house_301841330_f58ae87/second_pass/review_r01/result.json) |
 | 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | In progress |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | Remaining |
-| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | Remaining |
-| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | Remaining |
+| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | In progress |
+| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | [8.1/10 ext · 7.1/10 int (r01)](audit/massing_house_301841608_d56a4c4/second_pass/review_r01/result.json) |
 | 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | Remaining |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | Remaining |
 | 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | Remaining |
