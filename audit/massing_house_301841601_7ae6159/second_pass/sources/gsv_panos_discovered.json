@@ -1,0 +1,86 @@
+[
+  {
+    "file": "sv_01_south_hilltop_center.jpg",
+    "label": "south_hilltop_center",
+    "panoid": "hSiSwxTPgKdzap4F2Z1IWw",
+    "date": "2023-07",
+    "world_xy": [
+      -801.6,
+      696.0
+    ],
+    "yaw": 321.1,
+    "pitch": 8
+  },
+  {
+    "file": "sv_02_sw_hilltop_oblique.jpg",
+    "label": "sw_hilltop_oblique",
+    "panoid": "PFzjIUUGQpspHyRWJ-yo1g",
+    "date": "2023-07",
+    "world_xy": [
+      -871.1,
+      667.3
+    ],
+    "yaw": 27.7,
+    "pitch": 8
+  },
+  {
+    "file": "sv_03_far_sw_hilltop.jpg",
+    "label": "far_sw_hilltop",
+    "panoid": "dPz8gxnetq4dOCg2iWFEww",
+    "date": "2023-07",
+    "world_xy": [
+      -890.3,
+      669.9
+    ],
+    "yaw": 36.5,
+    "pitch": 8
+  },
+  {
+    "file": "sv_04_east_drive_south.jpg",
+    "label": "east_drive_south",
+    "panoid": "OylspGn-hSXRfITPgDVWtQ",
+    "date": "2023-07",
+    "world_xy": [
+      -797.4,
+      715.8
+    ],
+    "yaw": 319.2,
+    "pitch": 8
+  },
+  {
+    "file": "sv_05_east_drive_north.jpg",
+    "label": "east_drive_north",
+    "panoid": "6yUyU5laGIfdrxFTtlVfvA",
+    "date": "2023-07",
+    "world_xy": [
+      -789.0,
+      745.3
+    ],
+    "yaw": 262.7,
+    "pitch": 8
+  },
+  {
+    "file": "sv_06_north_rear_lot.jpg",
+    "label": "north_rear_lot",
+    "panoid": "EMafUFZ-YjFsLuv0IdbIjQ",
+    "date": "2023-07",
+    "world_xy": [
+      -785.7,
+      755.1
+    ],
+    "yaw": 252.6,
+    "pitch": 8
+  },
+  {
+    "file": "sv_07_west_side_drive.jpg",
+    "label": "west_side_drive",
+    "panoid": "w3drHIRrrK3eolYme7Xk_g",
+    "date": "2023-07",
+    "world_xy": [
+      -792.2,
+      735.5
+    ],
+    "yaw": 274.2,
+    "pitch": 8
+  }
+]

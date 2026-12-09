@@ -1,0 +1,139 @@
+{
+  "asset_id": "massing_house_301841601_7ae6159",
+  "source_count": 19,
+  "sources": [
+    {
+      "file": "dz_chapter_photo_dzxiomega_ho_03.jpg",
+      "bytes": 834324,
+      "sha256": "a1df9eeaabb04ee3817bb9ed5c09c9a7149faf1468f2a53a5be0a4b311fcdca5",
+      "url": "https://static.wixstatic.com/media/b7fe0c_0740edc8f71c48cf81756a6975e55ebc~mv2.jpg",
+      "note": "Official Delta Zeta Xi Omega photo from https://www.dzxiomega.org/"
+    },
+    {
+      "file": "dz_world_polygon.json",
+      "bytes": 1361,
+      "sha256": "928586df3b58260d6e21803e50c95401be7635a9f2100564e76fe626644154f1",
+      "url": "derived from purdue_gis_fid752_3857.json",
+      "note": "11-vertex Delta Zeta footprint in campus world XY and principal-axis UV meters"
+    },
+    {
+      "file": "dzxiomega_home.html",
+      "bytes": 540362,
+      "sha256": "447a9fd454f450d869afd7edd0ccb1ccb3597b90d7ea75e46e069f54f06923dd",
+      "url": "https://www.dzxiomega.org/",
+      "note": "Official Delta Zeta Xi Omega chapter page (https://www.dzxiomega.org/)"
+    },
+    {
+      "file": "esri_z19_dz_clean.jpg",
+      "bytes": 171893,
+      "sha256": "29765738fc2c1011580a7051dba90cd72d5e25d73930caad0e5aeb2743f35003",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "note": "Esri World Imagery z19 clean aerial centered on Delta Zeta (825 Hilltop Dr)"
+    },
+    {
+      "file": "esri_z19_dz_gis_overlay.jpg",
+      "bytes": 178285,
+      "sha256": "830f97a0c251144d64a83cb147d7e36174406c3511688dbeb82e37af2e866d28",
+      "url": "Esri World Imagery z19 + Purdue GIS FID 752",
+      "note": "Esri z19 aerial with labeled 11-vertex Purdue GIS FID 752 footprint overlay"
+    },
+    {
+      "file": "esri_z20_dz_clean.jpg",
+      "bytes": 191625,
+      "sha256": "8322a993c10fe98e4155fed19996e5a9c19dbc99863e14f5e770870ebf4db593",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "note": "Esri World Imagery z20 clean aerial centered on Delta Zeta (825 Hilltop Dr)"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1619,
+      "sha256": "0f232c8f0481eae8c2929f6f3b703475b66dc78b632ca297dc82ab9dc3bc6680",
+      "url": "Google Street View SingleImageSearch",
+      "note": "Discovered GSV panoramas surrounding Delta Zeta (825 Hilltop Dr)"
+    },
+    {
+      "file": "ndhm_dz_heatmap.png",
+      "bytes": 47464,
+      "sha256": "e995ca7610f85b4ea6ec6ce8857bc63db2cd8763bb23809d96511f51bd5b0ce7",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM heightmap (meters above ground) in UV building space w/ GIS FID 752 outline"
+    },
+    {
+      "file": "ndhm_heights_dz_2018.json",
+      "bytes": 1278,
+      "sha256": "fbe8e5a68f25a5d9eeeebd82546e13fe05fa5f9b21e65c2543ecf8df645ad43c",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM per-zone heights over Delta Zeta"
+    },
+    {
+      "file": "purdue_gis_fid752_3857.json",
+      "bytes": 15205,
+      "sha256": "c3d16fe68e057a0e808443c7e3a3b45030ea6584fa779dae7b485e978a863d96",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?objectIds=752",
+      "note": "Purdue GIS BuildingShapesZip4 FID 752 (Delta Zeta, SODZ, 825 Hilltop Dr, 11 vertices, WKID 3857)"
+    },
+    {
+      "file": "sv_01_south_hilltop_center.jpg",
+      "bytes": 184336,
+      "sha256": "4637038c967bdf268388d25866103a0ac76aeb65bc835b17bd161180920958e0",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=hSiSwxTPgKdzap4F2Z1IWw&yaw=321.1&thumbfov=68",
+      "note": "GSV south_hilltop_center (date=2023-07, world_xy=(-801.6,696.0), yaw=321.1, pitch=8)"
+    },
+    {
+      "file": "sv_04_east_drive_south.jpg",
+      "bytes": 183138,
+      "sha256": "fd46772096c66daa1ddf40081e00b40b0c6c5a4789551744d2b5b8a75a23581d",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=OylspGn-hSXRfITPgDVWtQ&yaw=319.2&thumbfov=68",
+      "note": "GSV east_drive_south (date=2023-07, world_xy=(-797.4,715.8), yaw=319.2, pitch=8)"
+    },
+    {
+      "file": "sv_05_east_drive_north.jpg",
+      "bytes": 162973,
+      "sha256": "e90dd6e5272f58c2ece00a801d68362ed7bbd2e9648f9753961a7998a80d4776",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=6yUyU5laGIfdrxFTtlVfvA&yaw=262.7&thumbfov=68",
+      "note": "GSV east_drive_north (date=2023-07, world_xy=(-789.0,745.3), yaw=262.7, pitch=8)"
+    },
+    {
+      "file": "sv_06_north_rear_lot.jpg",
+      "bytes": 164308,
+      "sha256": "d0340eac4feff4e5a3d8c55151050ade497278ff7cf57d71c4658a1d2aaea1e2",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=EMafUFZ-YjFsLuv0IdbIjQ&yaw=252.6&thumbfov=70",
+      "note": "GSV north_rear_lot (date=2023-07, world_xy=(-785.7,755.1), yaw=252.6, pitch=8)"
+    },
+    {
+      "file": "sv_07_west_side_drive.jpg",
+      "bytes": 174781,
+      "sha256": "c314ae62ba13211440731e6c52a09a5d46c064caa3c5fef4fb1ed351f1780f5e",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=w3drHIRrrK3eolYme7Xk_g&yaw=274.2&thumbfov=70",
+      "note": "GSV west_side_drive (date=2023-07, world_xy=(-792.2,735.5), yaw=274.2, pitch=8)"
+    },
+    {
+      "file": "sv_08_se_entry_full_roof.jpg",
+      "bytes": 131983,
+      "sha256": "23dddfd07f2e2d656ae6cbf5e90821ccc916072eb5169c3b11726393df6f8696",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=-12&panoid=hSiSwxTPgKdzap4F2Z1IWw&yaw=321.1&thumbfov=74",
+      "note": "Upward-pitched full SE Grand Entrance Gable Tower, carved DZ crest & roofline (date=2023-07, yaw=321.1, pitch=-12, fov=74)"
+    },
+    {
+      "file": "sv_09_se_entry_arch_sign_closeup.jpg",
+      "bytes": 161511,
+      "sha256": "91532aa2a1e9a8763a33825b4d86bf201466c6a04f58698d8b34f2511705f951",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=-4&panoid=hSiSwxTPgKdzap4F2Z1IWw&yaw=322.1&thumbfov=48",
+      "note": "Closeup of SE brick arch, carved DZ crest, doors, lanterns & XI OMEGA 825 monument sign (date=2023-07, yaw=322.1, pitch=-4, fov=48)"
+    },
+    {
+      "file": "sv_10_south_wing_gables.jpg",
+      "bytes": 138091,
+      "sha256": "85ca011a30cb467b4d769c2eff1730c894f400f34ae326cbdd8064c9cef8e649",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=-8&panoid=hSiSwxTPgKdzap4F2Z1IWw&yaw=303.1&thumbfov=66",
+      "note": "South wing cross-gables & left Delta Zeta welcome sign from Hilltop Dr (date=2023-07, yaw=303.1, pitch=-8, fov=66)"
+    },
+    {
+      "file": "sv_11_east_wing_full_roof.jpg",
+      "bytes": 152377,
+      "sha256": "6a23caf377b5dfbb2dd027bbd49d68975407e9320bc541f62aa2f702cbfa4c70",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=-10&panoid=OylspGn-hSXRfITPgDVWtQ&yaw=327.2&thumbfov=74",
+      "note": "Upward-pitched East Hilltop Dr wing full roofline, twin gables & central chimney (date=2023-07, yaw=327.2, pitch=-10, fov=74)"
+    }
+  ]
+}
