@@ -126,15 +126,20 @@
     },
     {
       "id": "V08",
-      "source": "S17 (Structurepoint 2017 interior-outward photos spoint_00, spoint_03, spoint_04)",
-      "faces": ["NW upper bays 1-6 (inside->out)", "NE upper bays 1-3 (inside->out)", "SW upper bays 1-3 (inside->out)", "NW ground bays 4-5 (inside->out)"],
-      "elevation_class": "1F eye level (~1.5 m) & 2F eye level (~5.0 m)",
-      "distance_class": "interior near (3-10 m)",
-      "perspective": "3 distinct interior camera stations (2F looking NE, 2F looking SW, 1F looking NNW)",
+      "source": "S17 / S21a-d (Structurepoint 2017 interior photos spoint_00, spoint_01, spoint_03, spoint_04)",
+      "faces": [
+        "2F open studio: SE upper bays 1-6, SW upper bays 1-3 & Corner D stair (spoint_00 looking SSW)",
+        "2F open studio: SW upper bays 1-3, Corner D Teal Shaft & NW upper bays 6-2 (spoint_04 looking WSW)",
+        "1F Corner A Teaming Room looking SW across Touchdown Desks to Corner C oak doors, SW EXIT door & Corner D stair (spoint_01)",
+        "1F Work Cafe, under-stair sink, Corner D stair & NW ground bays 3-5 (spoint_03 looking NNW)"
+      ],
+      "elevation_class": "1F eye level (~1.5 m) & 2F eye level (~4.3 m, 1.5 m above z_2F=2.84 m)",
+      "distance_class": "interior near (3-13 m)",
+      "perspective": "4 distinct interior camera stations (2F Corner A->SSW, 2F Corner B->WSW, 1F Corner A->SW, 1F center->NNW)",
       "capture_date": "2017-08-17",
-      "status": "registered by window bays and exterior ME herringbone brick background",
+      "status": "registered by exterior campus backgrounds (Potter areaway on SE, WALC north gable on SW, Gatewood brick wall on NW)",
       "camera": {"type": "interior wide-angle architectural views"},
-      "visibility_limits": "Shows interior side of window frames, glazing bars, clear glass, and white roller shades; does not show exterior brick face of NW bays 1-4."
+      "visibility_limits": "Shows interior layout, finishes, frames, glazing bars, and roller shades across 1F/2F; interiors behind closed 1F Corner C and Corner B doors are not visible."
     },
     {
       "id": "V09",
@@ -207,6 +212,21 @@
       "status": "converted from EPSG:2968 + NAVD88 ftUS (Geoid12B) to local metres above ground median 189.668 m",
       "camera": {"type": "airborne laser scan"},
       "visibility_limits": "Vertical precision +/-0.03 m on planar roof/ground; horizontal point spacing ~0.5-0.7 m cannot measure thin stone mouldings."
+    },
+    {
+      "id": "V15",
+      "source": "S22a & S22b (Purdue CoE 2018 'Re-Envisioning' p.11 interior photographs Im1 & Im3)",
+      "faces": [
+        "1F NE end: Corner A glass Teaming Room, NE center glass Focus Booth (u_NE=4.18 m), NW ground bays 1-2 & Corner B north partition (S22a)",
+        "2F NW window aisle looking SW toward NW pilaster #1 (EXIT), 2-tier lockers, Teal Shaft, Corner D stair & SW central arch (S22b)"
+      ],
+      "elevation_class": "1F eye level (~1.55 m) & 2F eye level (~4.35 m)",
+      "distance_class": "interior near (3-10 m)",
+      "perspective": "2 distinct interior camera stations (1F center looking ENE; 2F NW bay 3 looking SW)",
+      "capture_date": "2017-2018 (post-renovation)",
+      "status": "registered to S21c, S21d, S21a and exterior WALC/Gatewood window views",
+      "camera": {"type": "interior architectural views"},
+      "visibility_limits": "Completes 360-degree interior visual coverage of all open/glazed spaces on both floors; closed-door 1F Corner C and Corner B rooms remain unphotographed internally."
     }
   ],
   "official_render_views": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west"

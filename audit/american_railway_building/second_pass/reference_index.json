@@ -1,7 +1,7 @@
 {
   "building_id": "american_railway_building",
-  "compiled": "2026-12-07",
-  "compiled_by": "Rossen second-pass agent (exterior-only mode, brief 1.6)",
+  "compiled": "2026-12-09",
+  "compiled_by": "Rossen second-pass agent (exterior + interior research)",
   "local_frame": "metres, +X east, +Y north, origin campus XY (83.03792572, 60.04324341). Faces of the GIS FID 107 rectangle: SW = entrance face (D->C, 8.282 m), SE = long face with the storefront door (C->B, 15.855 m), NE = short face toward the ME building (B->A), NW = long face toward the alley (A->D). Building axis rotated 39.37 deg (ex = NE).",
   "sources": [
     {
@@ -79,7 +79,7 @@
       "features": "Six arched upper windows in three pairs (dark fanlight, transom, tall pale-green pane, lower bar, short bottom pane, black/dark-bronze frames), tapered stone keystones, brick rowlock arch rings, stone sill course; four ground windows with soldier lintels and stone sills; black aluminium double full-glass storefront door centred about 7.93 m from C, with two barn lights; cornice band, brick parapet, stone coping; stone corner blocks; bronze vertical-slat fence with double gate and 'NO PARKING TOW AWAY ZONE' sign starting at the east corner B; small bronze canopy at far right; ME building beyond.",
       "viewpoint": "Fitted pinhole camera (research_spoint02_fit.json): local (30.83, -5.50, 1.15) m, heading 193.37 deg (math, from +X), Blender rotation (90, 0, 103.37) deg, 43.2 mm on 36 mm sensor, shift_x 0.4825, shift_y 0.1666, 1600 x 789. 19.5 m from the SE face plane.",
       "local_path": "audit/american_railway_building/second_pass/sources/photo_structurepoint_02_exterior.jpg",
-      "other_images_on_page": "spoint_00, 01, 03, 04 (cached in cache/american_railway_building/sources/): interior renovation photos; spoint_00 (facing NE) and spoint_04 (facing SW) show all six NW upper arched windows and all three NE upper windows (rect-arch-rect) from inside, confirming identical post-2017 black/dark-bronze 3-tier sash frames, semicircular fanlights, springing transom bars and lower glazing bars on NW and NE."
+      "other_images_on_page": "spoint_00, 01, 03, 04 (indexed in full as S21 below): post-2017 interior renovation photos. Exterior-background matching against S06 proves spoint_00 looks SSW across all 6 SE upper arches (Potter red areaway lean-to & conifer outside SE bay 6) toward SW rect-arch-rect (WALC brick/limestone north gable outside SW arch) and the Corner D stair; spoint_04 looks WSW across SW rect-arch-rect, the Corner D Teal Shaft/stair, and NW upper arches 6-2 (Gatewood flat brick wall across NW alley)."
     },
     {
       "id": "S06",
@@ -256,9 +256,9 @@
       "author_license": "American Structurepoint; copyright reserved; downscaled composite reference sheet for exterior window/frieze verification",
       "retrieved": "2026-12-09 from cached 2026-12-07 originals (1600 x 1080 composite, sha256 1270f9c529415f0d667884f5fcf775c671dc93b93ad94e76ba1c776d8c6e4985)",
       "capture_date": "2017-08-17 (post-renovation)",
-      "faces": ["NE (full upper face B->A + ground windows #1 and #2 seen through gate slat gaps)", "NW (all 6 upper arches in spoint_00/04 + ground bays 4-5 in spoint_03)", "SW (upper windows from inside in spoint_04)"],
-      "features": "Closes git-committed visual evidence for NE and NW interior-outward sash: (1) spoint_02 native 2096x1034 NE crop directly shows BOTH Corner B and Corner A capped limestone blocks, continuous lower vertical-soldier and upper stretcher+rowlock frieze belts across the entire NE face, plain brick frieze panel (proving zero NE tablet and zero NE louver), plain brick above NE upper rectangular windows (proving zero '1926' blocks on NE), NE upper rect-arch-rect black frames & roller shades, small white wall sensor/conduit box (u_NE ~1.45 m, z ~2.65-2.90 m), Corner B limestone base quoin + 3-course soldier water table, AND through the vertical slat gaps of the 1.95 m khaki fence directly reveals the glass panes and white limestone sills (z=1.21-1.39 m) of NE ground windows #1 (u_NE=1.89 m) and #2 (u_NE=4.18 m); (2) spoint_00 & spoint_04 confirm all 6 NW upper arches and 3 NE upper windows from inside; (3) spoint_03 (1F Work Cafe) confirms NW ground windows (bays 4-5) have identical matte-black single-pane rectangular frames with top-mounted white roller shades.",
-      "viewpoint": "spoint_02 fitted exterior oblique (V04) + 3 post-2017 interior eye-level wide views (2F NE, 2F SW, 1F NW/NE).",
+      "faces": ["NE (full upper face B->A + ground windows #1 and #2 seen through gate slat gaps in spoint_02)", "SE & SW upper bays from inside (spoint_00)", "NW & SW upper bays from inside (spoint_04)", "NW ground bays 3-4 & SW ground-left bay from inside (spoint_03)"],
+      "features": "Closes git-committed visual evidence for NE exterior and interior-outward sash: (1) spoint_02 native 2096x1034 NE crop directly shows BOTH Corner B and Corner A capped limestone blocks, continuous lower vertical-soldier and upper stretcher+rowlock frieze belts across the entire NE face, plain brick frieze panel (proving zero NE tablet and zero NE louver), plain brick above NE upper rectangular windows (proving zero '1926' blocks on NE), NE upper rect-arch-rect black frames & roller shades, small white wall sensor/conduit box (u_NE ~1.45 m, z ~2.65-2.90 m), Corner B limestone base quoin + 3-course soldier water table, AND through the vertical slat gaps of the 1.95 m khaki fence directly reveals the glass panes and white limestone sills (z=1.21-1.39 m) of NE ground windows #1 (u_NE=1.89 m) and #2 (u_NE=4.18 m); (2) spoint_00 (looking SSW) & spoint_04 (looking WSW) confirm post-2017 3-tier black sash across SE, NW, and SW upper bays from inside; (3) spoint_03 (1F Work Cafe looking NNW) confirms NW ground windows (bays 3-4) and SW ground-left window have identical matte-black single-pane rectangular frames with top-mounted white roller shades.",
+      "viewpoint": "spoint_02 fitted exterior oblique (V04) + 3 post-2017 interior eye-level wide views (2F SSW, 2F WSW, 1F NNW).",
       "local_path": "audit/american_railway_building/second_pass/sources/photo_structurepoint_ne_and_outward_windows.jpg"
     },
     {
@@ -306,6 +306,93 @@
       "features": "Quantifies review_r02's -0.15 materials deduction: on identical matched SW pier crops, S03 overcast brick has linear RGB mean [0.201, 0.111, 0.101], chroma [0.487, 0.270, 0.243] (confirmed by S10 [0.486, 0.293, 0.221] and S11 4K [0.474, 0.298, 0.228]) and unit contrast std_lin [0.125, 0.091, 0.085], whereas r02 rendered at chroma [0.510, 0.268, 0.221] (+0.023 too red) and std_lin [0.060, 0.044, 0.039] (0.48x real contrast). Provides target 4-class linear RGB brick unit albedos ([0.055, 0.021, 0.020] 20% flashed charcoal-purple; [0.095, 0.039, 0.035] 20% dark purple-brown; [0.155, 0.075, 0.066] 40% mid red-brown; [0.270, 0.150, 0.130] 20% warm buff-salmon), ~9-10 mm cool light-grey mortar [0.44, 0.43, 0.41], and limestone ashlar jointing/weathering streaks.",
       "viewpoint": "calibrated patch comparison",
       "local_path": "audit/american_railway_building/second_pass/sources/material_brick_limestone_calibration.jpg"
+    },
+    {
+      "id": "S21",
+      "title": "American Structurepoint 2017 completed interior renovation photographs (spoint_00, spoint_01, spoint_03, spoint_04)",
+      "url": "https://www.structurepoint.com/product-page/purdue-university-american-railway-building-renovations",
+      "image_url": [
+        "https://static.wixstatic.com/media/8ec4b1_de79b0f2e4d54bf0818a0e77d91feec2~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_9e70d7f974024147842205fff326ba99~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_2dabf989d5da4179b7a3f0b0e2c53360~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_7e73636634f84765b1997cdbcf40cbd1~mv2.jpg"
+      ],
+      "provider": "American Structurepoint (architect/engineer portfolio)",
+      "author_license": "American Structurepoint; copyright reserved; downscaled <=1600 px JPEGs retained as architectural reference",
+      "retrieved": "2026-12-09 from 2026-12-07 cached originals (1440x815 and 1600x789, sha256 f4af618c..., 6b6bfa88..., 4579df78..., 6a10d315...)",
+      "capture_date": "2017-08-17 (post-renovation)",
+      "faces": [
+        "interior Floor 2 open graduate workspace & Corner D stair landing (spoint_00, spoint_04)",
+        "interior Floor 1 Corner A glass Teaming Room, 6-station Touchdown Desk Island & Corner C restroom/mech doors (spoint_01)",
+        "interior Floor 1 Work Cafe, under-stair kitchenette sink & Corner D dog-leg switchback stair (spoint_03)"
+      ],
+      "features": "Primary interior visual evidence across both floors: (1) spoint_00 (2F from near Corner A looking SSW) shows exposed red-brown running-bond brick walls (~8 brick courses + 10 cm dark vinyl cove base below z=3.48 m sills -> 2F finished floor z=2.84 m), two white drywall structural pilasters per long wall (x_from_SW=5.51, 10.35 m), matte-black painted open-plenum roof structure (z=6.85 m) with black spiral ductwork, suspended white rectangular acoustic baffles & linear LED bars (z~5.98-6.35 m), grey parquet carpet tiles, warm-grey workstation cubicles with frosted-glass stackers & dual monitor arms, teal-backed task chairs, two banks of cool-grey 2-tier metal lockers, and the Teal Shaft + blue-grey steel/cable/oak stair guardrail at Corner D; (2) spoint_04 (2F from near Corner B looking WSW) shows SW rect-arch-rect, full-height Teal Shaft at SE corner of Corner D stair, and NW arches 6-2; (3) spoint_01 (1F inside Corner A glass Teaming Room looking SW) shows round light-oak teaming table with silver power trough & 4 light-grey mesh chairs, brushed-aluminium double sliding glass door, 6-station white touchdown desk island with frosted screen & white power hutches, open matte-white 1F structural ceiling (z=2.68 m) + white baffles/LEDs & dropped grey-white soffit (z=2.50 m), SW full-lite entrance door with EXIT sign, 1F grey lockers, and Corner C cream drywall core with three medium-oak flush doors (charcoal frames), oak upper cabinets & printer counter; (4) spoint_03 (1F looking NNW at Corner D) shows slate-blue steel channel switchback stair (8+8 risers, mid-landing z=1.46 m at SW ground-left window u_SW=1.91 m, stainless cable infill, oak handrail), wood-look LVT landing + walk-off mat at SW door, under-stair oak kitchenette cabinet with stainless sink & teal/orange/cream/blue tile backsplash, Teal Shaft, taupe waterfall high-top Work Cafe table with 6 orange-pad stools, and white hydronic fin-tube baseboard heaters.",
+      "viewpoint": "Four interior eye-level wide architectural camera stations (see viewpoint_log.json V08).",
+      "local_path": [
+        "audit/american_railway_building/second_pass/sources/interior_structurepoint_00_2f_looking_sw.jpg",
+        "audit/american_railway_building/second_pass/sources/interior_structurepoint_04_2f_looking_wsw.jpg",
+        "audit/american_railway_building/second_pass/sources/interior_structurepoint_01_1f_teaming_to_sw.jpg",
+        "audit/american_railway_building/second_pass/sources/interior_structurepoint_03_1f_work_cafe_stair.jpg"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "Purdue College of Engineering 'Re-Envisioning: Space Master Plan 2017-2027' (2018) p. 11 interior photographs (Im1 & Im3) plus 2015 pre-renovation 1F corridor photo",
+      "url": "https://engineering.purdue.edu/Engr/AboutUs/News/Spotlights/2018/purdue-engineering-unveils-space-master-plan-2017-2027/Re-Envisioning.pdf",
+      "provider": "Purdue University College of Engineering (and MSKTD 2015 p.104 inset)",
+      "author_license": "Purdue University; copyright reserved; reference only",
+      "retrieved": "2026-12-09 from cached Re-Envisioning.pdf (Im1 662x416, Im3 469x553; composite 1520x940 sha256 8b59310eabab28098194db19d7301810d5cd2d76c1cb5d26dcb2d371bfac079c)",
+      "capture_date": "2017-2018 (S22a, S22b post-renovation) and pre-2015 (S02 p.104 inset)",
+      "faces": [
+        "interior Floor 1 NE end: Corner A glass Teaming Room + adjacent NE glass Focus Booth (S22a)",
+        "interior Floor 2 NW aisle looking SW toward Corner D stair, Teal Shaft & SW central arch (S22b)",
+        "pre-2017 Floor 1 west corridor & demolished straight stair (inset)"
+      ],
+      "features": "Resolves the two remaining 1F/2F views not covered by S21: (1) S22a directly shows BOTH side-by-side brushed-aluminium glazed pods along the NE end of Floor 1 — the larger Corner A Teaming Room on the left (x_from_SW ~12.25-15.45 m, v_from_SE ~4.65-7.88 m; round table, grey chairs, NW bay 1 window, blank north half of NE brick wall, wall scheduling tablet) and the compact Focus Booth on the right (x_from_SW ~12.95-15.45 m, v_from_SE ~2.85-4.65 m; height-adjustable white desk, wall-mounted monitor on shared white divider wall, orange-pad chair, and NE ground window #2 at u_NE=4.18 m with drawn white roller shade), meeting the solid white north wall of the Student Org / BDF suite at v_from_SE ~2.85 m; (2) S22b looks SW down the 2F NW window aisle past white hot desks under NW arches, NW pilaster #1 with green EXIT sign, cool-grey 2-tier lockers on left, Teal Shaft, descending Corner D steel/cable stair, and WALC seen outside the SW central arch; page text states 'Dedicated workspace for 40+ ME graduate students'.",
+      "viewpoint": "1F center looking ENE into Corner A & NE wall (S22a); 2F NW aisle near bay 3 looking SW toward Corner D (S22b); see viewpoint_log.json V15.",
+      "local_path": "audit/american_railway_building/second_pass/sources/interior_purdue_reenvisioning_2018_pods_and_2f.jpg"
+    },
+    {
+      "id": "S23",
+      "title": "Purdue ME-RAIL-HAMP Study (2015) Existing 1st & 2nd Floor Plans (pp. 98-99), SMAS Room Schedules (pp. 102-103), Code Study (p. 25), and Cost/MEP Narratives (pp. 97, 107-117, 204-205)",
+      "url": "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/ME-RAIL-HAMP%20Study.pdf",
+      "provider": "MSKTD & Associates / Ralph Gerdes Consultants / Purdue SMAS",
+      "author_license": "Purdue University / MSKTD; copyright reserved; reference only",
+      "retrieved": "2026-12-09 from cached PDF (1600 x 1180 composite, sha256 b6e6c45413947a20b1c2d71df22a6ac48c70421443a658747e0f3ff8... / b6e6c45413947a20b1c2d71df22a6ac48c7c52b38eae72e8daa25924c3e01db2)",
+      "capture_date": "2015-06-22 / 2015-06-30",
+      "faces": ["interior Floor 1 & Floor 2 existing pre-2017 plans", "SMAS room schedules", "below-grade absence proof"],
+      "features": "Establishes: (1) Zero basement / slab-on-grade construction (p. 25 Gerdes Code Study: '1926 Two (2) story building'; p. 97: 1F 1,250 GSF + 2F 1,250 GSF = 2,500 GSF; p. 101: Basement N/A, Ground N/A; p. 115: 'above slab on grade'; p. 204: Basement 0 SF); (2) Existing BDF telecommunications room 109 (97 SF) sits in Corner B (SE-NE corner, x_from_SW ~12.35-15.45 m, v_from_SE ~0.40-2.85 m) and p. 116 specifies verbatim: 'The existing BDF telecommunications room located within Railway on the first floor shall remain in its current location and is not included as part of any renovation to the building'; (3) Existing Women's Restroom 101 (56 SF), Men's Restroom 103 (75 SF), and Mechanical/Janitor 105 (22 SF, water heater + service sink) sat in the SW-SE Corner C quadrant (x_from_SW ~0.40-6.35 m, v_from_SE ~0.40-3.45 m), matching the renovated 3-oak-door plumbing/mech core photographed in S21c (spoint_01).",
+      "viewpoint": "orthographic floor plans & SMAS tables",
+      "local_path": "audit/american_railway_building/second_pass/sources/study_plan_existing_1f_2f_and_schedules.jpg"
+    },
+    {
+      "id": "S24",
+      "title": "Measured 2017 As-Built Interior Floor Plans (1F & 2F) and Brick-Calibrated Vertical Section Diagram",
+      "url": "derived from S02, S03, S05, S07, S10, S11 (4K), S21, S22, S23, and S25",
+      "provider": "Rossen second-pass interior research synthesis",
+      "author_license": "analytical construction diagram",
+      "retrieved": "2026-12-09 (1600 x 1100, sha256 b163b1c02ec421979e8f032961a44065415601877c70421443a658747e0f3ff8)",
+      "capture_date": "2026-12-09",
+      "faces": ["interior Floor 1 plan", "interior Floor 2 plan", "transverse building section"],
+      "features": "Plots the complete 2017 as-built Floor 1 and Floor 2 layouts in metric building coordinates (x_from_SW in [0, 15.855], v_from_SE in [0, 8.282]) with [M]/[E]/[Est] provenance tags and brick-course-verified vertical datums (1F slab z=0.02-0.08 m, 1F window sills 1.39 m & heads 2.35 m, stair mid-landing 1.46 m, 1F bulkhead 2.50 m & white open plenum 2.68 m, 2F slab 2.68-2.84 m, 2F window sills 3.48 m & crowns 6.06 m, 2F white baffles 5.98-6.32 m & black open deck 6.85 m below the 7.10-7.60 m NW attic louver).",
+      "viewpoint": "orthographic metric plan & section diagram",
+      "local_path": "audit/american_railway_building/second_pass/sources/diagram_asbuilt_2017_interior_floorplans.jpg"
+    },
+    {
+      "id": "S25",
+      "title": "Purdue OEP Building Emergency Plan (2026-03-30) and Purdue OMEGA (Official Mechanical Engineering Graduate Association) student-organization office reference",
+      "url": [
+        "https://www.purdue.edu/operations/emergency-preparedness/rail/",
+        "https://www.purdueomega.com/"
+      ],
+      "provider": "Purdue University Office of Emergency Preparedness & Purdue OMEGA",
+      "author_license": "Purdue University; public web text",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-03-30 (OEP revision)",
+      "faces": ["interior Floor 1 & Floor 2 occupancy, room numbering & emergency shelter"],
+      "features": "OEP BEP states verbatim: 'The first floor has a student org office, focus booth, touchdown desk space, and work cafe. The second floor consists of 20 mixed resident and hot desks in an open concept plan. The building is secured via card access and is not generally open to the public.' Severe weather shelter note confirms zero basement ('very small building with windows on all sides... move to the Mechanical Engineering building... If unable to safely leave the building, move to the first floor in the area directly underneath the stairway') and 'AED: NOT IN RAIL BUILDING'. Purdue OMEGA references identify RAIL 114 as OMEGA's ME graduate student organization office on Floor 1.",
+      "viewpoint": "programmatic & life-safety text",
+      "local_path": "research/second_pass/buildings/american_railway_building/interior_layout.md"
     }
   ]
 }
