@@ -1,0 +1,238 @@
+{
+  "building_id": "massing_von_s_d207e41",
+  "building_name": "Von's Shops (315–329 W. State Street Commercial Block)",
+  "coordinate_frame": "Campus world space in metres (+X east, +Y north, +Z up above local Class-2 perimeter ground median Z0 = 185.566 m NAVD88 = 608.81 ftUS); placement_transform = identity; footprint centroid = (413.843, -408.086) m.",
+  "principal_axis_rotation_note": "Block is rotated ~2.1 deg clockwise from cardinal along W. State Street: North wall (Edge E7, 43.486 m) outward normal = (+0.0365, +0.9993) [az 2.09 deg NNE]; West Pierce St. wall (Edge E0, 20.110 m) outward normal = (-0.99997, +0.0072) [az 270.41 deg W]; East parking-lot wall (Edge E6, 26.140 m) outward normal = (+0.9961, -0.0880) [az 95.05 deg E, slightly splayed 5 deg]; South rear edges E1/E3/E5 outward normals = az 181.6–182.8 deg S.",
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_2023",
+      "source_id": "S01",
+      "type": "near_nadir_orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [412.0, -405.0, 600.0],
+      "distance_to_building_m": 600.0,
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "roof_mass_A_gabled_shingle_and_9_vents",
+        "roof_central_lightwell_slot",
+        "roof_mass_B_black_epdm_3story_and_stepped_rear_2story_1story",
+        "roof_mass_C_white_tpo_1story_and_8pane_skylight",
+        "perimeter_all_8_vertices_V0_to_V7"
+      ],
+      "limitations": "7.62 cm leaf-off resolution with slight ~2-3 deg SW off-nadir lean; resolves roof equipment, copings, skylight panes, and rear condensers, but hides vertical wall openings under eaves/awnings."
+    },
+    {
+      "view_id": "V02_ORTHO_IGIO_2018_NADIR",
+      "source_id": "S02",
+      "type": "true_nadir_orthophoto",
+      "capture_date": "2018-04",
+      "approx_campus_xyz_m": [411.8, -403.1, 650.0],
+      "distance_to_building_m": 650.0,
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "roof_all_3_masses_zero_relief_lean",
+        "north_mansard_canopy_projection_plan",
+        "south_rear_apron_and_condensers"
+      ],
+      "limitations": "15 cm resolution; true nadir eliminates tall-wall lean, pinning exact party-wall X coordinates (410.0 m, 411.3 m, 423.3 m) and 1.45 m north canopy overhang."
+    },
+    {
+      "view_id": "V03_LIDAR_3DEP_2018",
+      "source_id": "S03",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04",
+      "approx_campus_xyz_m": [411.8, -403.1, 1200.0],
+      "distance_to_building_m": 1200.0,
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "ground_datum_all_4_sides",
+        "all_roof_planes_parapets_skylight_chimney_antenna"
+      ],
+      "limitations": "QL2 point spacing (~0.55 m); directly measures roof plane slopes/heights to RMSE 0.021–0.062 m, but narrow parapet widths (~0.30 m) and small chimney tops receive sparse edge returns."
+    },
+    {
+      "view_id": "V04_NW_CORNER_STATE_PIERCE_2012",
+      "source_id": "S04",
+      "secondary_source_ids": ["S05"],
+      "type": "ground_photo_three_quarter",
+      "capture_date": "2012-04-14",
+      "approx_campus_xyz_m": [376.5, -373.5, 1.7],
+      "distance_to_building_m": 21.0,
+      "compass_bearing_deg": 124.0,
+      "blender_rotation_deg": [90.0, 0.0, -124.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "north_E7_mass_A_319_329_all_6_bays_F1_F2_attic",
+        "north_E7_mass_B_317_both_bays_F1_F2_F3_attic",
+        "north_E7_mass_C_315_parapet_and_awning_west_end",
+        "west_E0_mass_A_pierce_st_full_elevation",
+        "mass_B_west_upper_brick_party_wall"
+      ],
+      "limitations": "Traffic signal mast arm partially crosses one attic vent of Mass A Bay W3, and streetlamp pole partially crosses one mullion of Mass B East bay; Mass C (315) ground-floor display window at far left is foreshortened."
+    },
+    {
+      "view_id": "V05_EAST_PARKING_MURAL_CLOSE_WINTER",
+      "source_id": "S06",
+      "type": "ground_photo_oblique",
+      "capture_date": "c. 2015–2022",
+      "approx_campus_xyz_m": [442.5, -398.0, 1.65],
+      "distance_to_building_m": 9.8,
+      "compass_bearing_deg": 286.0,
+      "blender_rotation_deg": [98.0, 0.0, 74.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "east_E6_mass_C_north_14m_mural_and_windows_E6_1_to_E6_4",
+        "mass_B_east_upper_brick_wall_mural_cornice_4_windows_chimney",
+        "north_mansard_canopy_east_end_profile_and_soffit"
+      ],
+      "limitations": "Framing crops bottom ~0.45 m of Edge E6 (omitting 6th mural bar 'POSTERS • VIDEO', resolved in S10/S14) and omits southern 12 m of Edge E6 (resolved in S07/S11)."
+    },
+    {
+      "view_id": "V06_EAST_WALL_CLEANERS_SIGN_CLOSE_2026",
+      "source_id": "S07",
+      "type": "ground_photo_closeup",
+      "capture_date": "2026-04-16",
+      "approx_campus_xyz_m": [436.5, -410.0, 1.65],
+      "distance_to_building_m": 4.8,
+      "compass_bearing_deg": 275.0,
+      "blender_rotation_deg": [104.0, 0.0, 85.0],
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": [
+        "east_E6_mass_C_south_central_cleaners_sign_and_window_E6_8"
+      ],
+      "limitations": "Close detail framing of 1 bay (~5 m span); ideal for brick coursing, mortar color, limestone sill profile, 5x4 steel window + red iron grille, terracotta coping, and floodlight."
+    },
+    {
+      "view_id": "V07_NORTH_315_BOOKSTORE_FRONT_2026",
+      "source_id": "S08",
+      "type": "street_level_oblique",
+      "capture_date": "2026-05",
+      "approx_campus_xyz_m": [428.0, -384.6, 2.5],
+      "distance_to_building_m": 7.5,
+      "compass_bearing_deg": 129.0,
+      "blender_rotation_deg": [90.0, 0.0, -129.0],
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "north_E7_mass_C_315_display_window_bulkhead_door_awning",
+        "east_E6_mass_C_ne_corner_pier"
+      ],
+      "limitations": "Young street tree foliage partially screens the oval 'Von's BOOKS' sign mounted on the mansard slope above the 4-pane display window."
+    },
+    {
+      "view_id": "V08_NORTH_317_319_STOREFRONTS_2026",
+      "source_id": "S09",
+      "type": "street_level_oblique",
+      "capture_date": "2026-05",
+      "approx_campus_xyz_m": [407.7, -383.8, 2.5],
+      "distance_to_building_m": 9.0,
+      "compass_bearing_deg": 113.4,
+      "blender_rotation_deg": [92.0, 0.0, -113.4],
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "north_E7_mass_B_317_F1_storefronts_double_doors_cards_jewelry_signs_and_F2_F3_upper",
+        "north_E7_mass_A_east_corner_pilaster_and_door"
+      ],
+      "limitations": "Summer street tree at X ~ 418 m screens eastern edge of Mass B's F2 windows; confirms 2026 paint/signage match 2012 S04."
+    },
+    {
+      "view_id": "V09_NE_INTERSECTION_DISTANT_2026",
+      "source_id": "S10",
+      "type": "street_level_distant_oblique",
+      "capture_date": "2026-03",
+      "approx_campus_xyz_m": [475.8, -382.6, 2.5],
+      "distance_to_building_m": 46.0,
+      "compass_bearing_deg": 234.8,
+      "blender_rotation_deg": [92.0, 0.0, 125.2],
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": [
+        "mass_B_east_upper_3story_wall_all_5_F3_bays",
+        "east_E6_north_mural_all_6_bars_to_grade",
+        "north_E7_full_block_oblique_silhouette"
+      ],
+      "limitations": "46 m distance + Jimmy John's 1-story roof occludes southern ground-level windows of Edge E6, while exposing the entire upper 3-story East wall and full 6-bar mural height."
+    },
+    {
+      "view_id": "V10_SE_REAR_PARKING_LOT_2015",
+      "source_id": "S11",
+      "type": "street_level_rear_oblique",
+      "capture_date": "2015-07",
+      "approx_campus_xyz_m": [439.8, -440.9, 2.5],
+      "distance_to_building_m": 26.0,
+      "compass_bearing_deg": 350.0,
+      "blender_rotation_deg": [92.0, 0.0, 10.0],
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": [
+        "east_E6_full_26m_length_all_8_openings",
+        "south_E5_mass_C_rear_wall_and_window",
+        "south_E3_mass_B_rear_1story_loading_bay",
+        "mass_B_south_3story_brick_wall_and_fire_escape",
+        "mass_B_east_3story_brick_wall"
+      ],
+      "limitations": "Wooden utility pole with transformer partially crosses the junction between Edge E3 and Edge E5; western half of Edge E3 and Edge E2 are off the left frame edge."
+    },
+    {
+      "view_id": "V11_SW_PIERCE_REAR_ALLEY_VIEW",
+      "source_id": "S12",
+      "type": "street_level_rear_oblique",
+      "capture_date": "c. 2019–2022",
+      "approx_campus_xyz_m": [381.5, -422.0, 2.5],
+      "distance_to_building_m": 16.0,
+      "compass_bearing_deg": 75.0,
+      "blender_rotation_deg": [92.0, 0.0, -75.0],
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "west_E0_south_corner_V1",
+        "south_E1_west_end_and_rear_parking_apron"
+      ],
+      "limitations": "Large deciduous tree in SW yard heavily screens upper and central portions of South wall Edge E1."
+    },
+    {
+      "view_id": "V12_UNDER_AWNING_SOFFIT_2011",
+      "source_id": "S13",
+      "type": "ground_photo_pedestrian",
+      "capture_date": "2011-08-30",
+      "approx_campus_xyz_m": [426.0, -389.2, 1.65],
+      "distance_to_building_m": 1.2,
+      "compass_bearing_deg": 292.0,
+      "blender_rotation_deg": [90.0, 0.0, 68.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "north_mansard_canopy_underside_soffit_and_downlights"
+      ],
+      "limitations": "Shows underside soffit framing and downlights clearly; storefront glass to the left is outside right-leaning frame."
+    },
+    {
+      "view_id": "V13_NORTH_317_FRONTAL_UPWARD_ARCHIVAL",
+      "source_id": "S14",
+      "type": "ground_photo_upward_frontal",
+      "capture_date": "2005-11-30",
+      "approx_campus_xyz_m": [420.0, -381.0, 1.65],
+      "distance_to_building_m": 10.5,
+      "compass_bearing_deg": 195.0,
+      "blender_rotation_deg": [108.0, 0.0, -165.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "north_E7_mass_B_317_F3_pilasters_attic_frieze_cornice"
+      ],
+      "limitations": "Monochrome newsprint halftone; fire ladder and firefighters occlude F2/F1 below, while providing the clearest straight-on spacing check of Mass B's F3 4+1 windows and attic vents."
+    },
+    {
+      "view_id": "V14_WEST_PIERCE_FRONTAL_HISTORIC",
+      "source_id": "S15",
+      "type": "ground_photo_frontal_historic",
+      "capture_date": "c. 1950s",
+      "approx_campus_xyz_m": [381.0, -399.0, 1.65],
+      "distance_to_building_m": 9.0,
+      "compass_bearing_deg": 90.0,
+      "blender_rotation_deg": [90.0, 0.0, -90.0],
+      "focal_mm_35mm_equiv": 40.0,
+      "faces_covered": [
+        "west_E0_pierce_st_F1_two_high_bar_windows_and_wall_signage"
+      ],
+      "limitations": "Historical B&W close-up prior to cream wall painting and corner mansard awning addition; confirms exact proportions and limestone sills of the 2 high Pierce St. bar windows."
+    }
+  ]
+}
