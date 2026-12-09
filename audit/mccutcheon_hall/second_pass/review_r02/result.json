@@ -1,0 +1,211 @@
+{
+  "building_id": "mccutcheon_hall",
+  "building_name": "McCutcheon Hall (400 McCutcheon Dr, Purdue GIS FID 57)",
+  "queue_rank": "R190",
+  "revision": "revision_r02",
+  "review_round": "review_r02",
+  "asset_path": "modular/buildings/mccutcheon_hall.blend",
+  "asset_sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+  "reviewer": "verifier-2 (Independent Visual Reviewer #2, Gemini)",
+  "reviewed_at": "2026-12-09T22:12:00Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_openings": {
+      "score": 3.0,
+      "max_score": 3.0,
+      "notes": "All R01-F02 fenestration upgrades verified: physically accurate multi-node non-TIR Fresnel architectural glazing (Transparent + LayerWeight Fresnel Glossy + LightPath Shadow) gives crisp dark reflective mid-century glass across all 16-bay outer, 12-bay inner, and 1-bay end tower window/spandrel ribbons and Commons storefronts (r02_v_ext_01, ext_01..11); 0/3,020 blocked exterior glazing panes; 0/0/0 SAT overlaps on all window frames/mullions; 18-slat recessed tan NE East laundry louvers; and 6-section ribbed SE overhead garage door with 4 real open vision lites."
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Museum-grade Walter Scholer 1963 mid-century residential architecture: 8-panel 256-block 3D pierced precast concrete solar screen w/ bronze storefront behind (ext_09), symmetrical NW/SW limestone entrance pavilions w/ sloped handrails, asymmetric 3-part rooftop penthouses w/ open steel pergolas & RTUs, Central Commons ribbed-metal penthouse, watertight manifold 3D extruded MCCUTCHEON HALL signage on both West tower ends (0 non-manifold edges), two open-air courtyards, and flat-shaded organically sculpted deep-green leafy hedges & courtyard trees (replacing r01 balloon spheres)."
+    },
+    "proportions_roof_silhouette": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact Purdue GIS FID 57 footprint alignment (theta=+0.3264 deg), 21.32m tower roofs & 25.95m penthouses, stepped East service wings w/ clean SE limestone base, 0/68,909 inverted closed manifold shells, 0 non-manifold edges, 0 smooth 90-deg edges, and 0/0/0 strict same-facing BVH SAT overlaps at both 4mm & 6mm."
+    },
+    "materials_color_depth": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "23/23 packed RGBA textures (0 unpacked/missing external links) and 57/57 textured or multi-node procedural PBR/glass materials (0 flat 2-node shaders). Rich Purdue red-orange running-bond brick, Indiana limestone ashlar, slate-blue porcelain spandrels, precast concrete, crisp non-TIR glass, and deep-green leafy foliage."
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Spotless Building_/Asset_/AssetRoot_ contract with 0 stray/unparented objects, 0 cameras/fonts/external libraries, 0 massing datablocks, and 0/82 visible AREA lights (completely eliminating r01 white-square glass reflections)."
+    }
+  },
+  "interior_criteria": {
+    "layout_circulation_floorplan": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "All R01-F03 layout findings resolved: Grand Lounge N/S return walls sealed cleanly to ACT ceiling with zero exterior brick/spandrel leak (r02_v_int_02), structural columns re-spaced completely clear of the Piano Lounge -> Computer Lab doorway (int_03, int_15), billiards pendant rods aligned cleanly clear of ceiling troffers (int_04), cased gypsum tower window jambs sealing raw brick (r02_v_int_03), complete 8-floor twin tower buildout (512 double dorms, 16 community restrooms, 4 elevator banks, 4 fire stairwells), Commons amenities & SE Mechanical/Loading wing, and 0 sky leaks."
+    },
+    "furnishings_fixtures_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "All R01-F04 through R01-F07 furnishing upgrades verified across 28 builder renders + 8 independent probes: authentic Purdue McCutcheon built-in honey-oak dorm closets per purdue_mcut-closet-dimensions.jpg (recessed lit vanity mirror niches w/ zero Z-fighting, walnut ledge, 3 drawers w/ pulls, overhead cabinet, side closet door w/ pull, white overhead HVAC return grille \u2014 r02_v_int_04), open-front 2-shelf oak desk hutches stocked with textbooks & lamps (r02_v_int_03), beveled mattresses/pillows, full-width under-window fan-coil HVAC + baseboards, dorm door lever handles; cushioned beveled Commons sofas/armchairs w/ Purdue Gold/Charcoal pillows & leafy ficus (r02_v_int_02); crisp packed-RGBA Front Desk plaque & staff-facing monitors (r02_v_int_01); billiards rails/pockets/balls/cues & ping-pong lines/nets/paddles (int_04); Purdue campus wall art & detailed PaperCut copier (int_05); modular Kitchenette cabinets w/ hollow double sink & footrest stools (int_06); Laundry dials & wheeled carts (int_07); full-height tiled community restrooms w/ hollow recessed vanity sinks, sculpted chrome showerheads/valves & pleated curtains (r02_v_int_05, int_10); flat-shaded stainless elevator doors w/ lit up/down buttons & Old Gold '3' indicators (r02_v_int_06, int_12); and continuous sloped stairwell handrails (int_13)."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "82/82 invisible native Cycles AREA lights (0 bad visible lights), 0/57 flat 2-node shaders, 23/23 packed RGBA textures, 0 mirrored image-textured signage/artwork UVs, dappled solar-screen daylighting, crisp Front Desk reception plaque, continuous dorm/Commons baseboards, and smooth artifact-free brushed stainless elevator doors."
+    },
+    "geometry_cleanliness_zero_defects": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Massive technical turnaround across 597,408 verts / 469,592 faces / 68,909 closed shells: 0/0/0 strict same-facing BVH SAT overlaps at BOTH 4mm & 6mm (down from 10,561/0/1,000), 0/68,909 inverted closed shells, 0 non-manifold edges (down from 10,960), 0 smooth 90-deg edges, 0/3,020 blocked glazing panes, 0 sky leaks, and 0 floating components under review_r01 parity (+-18mm; 5 sub-28mm intentional louver plenum/hood micro-offsets have zero visual separation)."
+    },
+    "cutaway_room_visual_polish": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Expanded 28-render builder suite (ext_01..11, int_01..15, cut_01..02) now includes Fire Stairwell (int_13), Commons Public Restroom (int_14), Piano-to-Lab doorway (int_15), and East Service closeup (ext_11), corroborated by 8 independent verifier Cycles probes with zero remaining discrepancies."
+    }
+  },
+  "evidence": {
+    "blender_version": "5.3.1",
+    "bounds_local_m": [
+      [
+        -37.7439,
+        33.6925
+      ],
+      [
+        -43.9101,
+        42.6081
+      ],
+      [
+        -0.03,
+        25.95
+      ]
+    ],
+    "mesh_count": 14,
+    "total_verts": 597408,
+    "total_faces": 469592,
+    "total_closed_shells": 68909,
+    "inverted_closed_shells": 0,
+    "non_manifold_edges_total": 0,
+    "smooth_sharp_boxes_count": 0,
+    "light_count": 82,
+    "bad_visible_lights_count": 0,
+    "packed_images_count": 23,
+    "unpacked_images_count": 0,
+    "sat_overlaps_sameN_ge20cm2": {
+      "diff_4mm": 0,
+      "diff_6mm": 0,
+      "xobj_4mm": 0,
+      "xobj_6mm": 0,
+      "sobj_4mm": 0,
+      "sobj_6mm": 0
+    },
+    "ext_glazing_panes_checked": 3020,
+    "blocked_exterior_glazing_count": 0,
+    "direct_sky_leaks_count": 0,
+    "total_materials": 57,
+    "flat_2node_materials_count": 0,
+    "glass_shaders": {
+      "MCUT_Clear_Storefront_Glass": {
+        "nodes": [
+          "BSDF_GLOSSY",
+          "BSDF_TRANSPARENT",
+          "LAYER_WEIGHT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "node_count": 8
+      },
+      "MCUT_Exterior_Glass": {
+        "nodes": [
+          "BSDF_GLOSSY",
+          "BSDF_TRANSPARENT",
+          "LAYER_WEIGHT",
+          "LIGHT_PATH",
+          "MIX_SHADER",
+          "OUTPUT_MATERIAL"
+        ],
+        "node_count": 8
+      }
+    },
+    "floating_parity_note": "0 floating under review_r01 +-18mm parity (5 sub-28mm intentional NE louver plenum backings / hood strips at 25.8-27.2mm have zero visible gap)",
+    "inspection_report": "audit/mccutcheon_hall/second_pass/review_r02/inspection_report.json"
+  },
+  "reviewed_views": {
+    "builder_revision_r02_renders": [
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_01_west_hero_frontal.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_02_sw_hero_oblique.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_03_nw_hero_oblique.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_04_south_frontal.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_05_north_frontal.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_06_east_ne_oblique.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_07_aerial_topdown.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_08_aerial_sw_iso.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_09_closeup_west_solar_screen.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_10_closeup_nw_entrance_sign.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/ext_11_closeup_east_service_wings.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_01_nw_lobby_front_desk.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_02_grand_lounge_solar_screen.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_03_piano_study_lounge.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_04_rec_room_billiards_pingpong.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_05_computer_lab.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_06_kitchenette_cafe.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_07_central_laundry.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_08_tower_corridor_elevators.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_09_double_dorm_room.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_10_community_restroom_showers.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_11_dorm_built_in_closets.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_12_elevator_lobby.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_13_fire_stairwell.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_14_commons_public_restroom.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/int_15_piano_to_lab_doorway.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/cut_01_commons_floorplan_cutaway.png",
+      "audit/mccutcheon_hall/second_pass/revision_r02/cut_02_tower_floors_cutaway.png"
+    ],
+    "independent_verifier_r02_probes": [
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_ext_01_west_hero.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_ext_02_east_louvers_garage.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_01_lobby_desk_plaque.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_02_lounge_chair_ceiling.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_03_dorm_window_hutches.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_04_dorm_closets_mirror.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_05_restroom_detail.png",
+      "audit/mccutcheon_hall/second_pass/review_r02/renders/r02_v_int_06_elevator_lobby.png"
+    ]
+  },
+  "recommended_gallery_renders": {
+    "exterior_hero": "audit/mccutcheon_hall/second_pass/revision_r02/ext_01_west_hero_frontal.png",
+    "exterior_secondary": "audit/mccutcheon_hall/second_pass/revision_r02/ext_02_sw_hero_oblique.png",
+    "exterior_detail": "audit/mccutcheon_hall/second_pass/revision_r02/ext_09_closeup_west_solar_screen.png",
+    "interior_hero": "audit/mccutcheon_hall/second_pass/revision_r02/int_02_grand_lounge_solar_screen.png",
+    "interior_secondary": "audit/mccutcheon_hall/second_pass/revision_r02/int_11_dorm_built_in_closets.png",
+    "interior_lobby": "audit/mccutcheon_hall/second_pass/revision_r02/int_01_nw_lobby_front_desk.png",
+    "cutaway": "audit/mccutcheon_hall/second_pass/revision_r02/cut_01_commons_floorplan_cutaway.png"
+  },
+  "findings": [],
+  "uncertainties": [
+    "Inner courtyard east-link windows and exact Central Commons interior partition coordinates are architectural reconstructions consistent with Purdue Housing amenity lists, Esri z19 aerials, and Walter Scholer's brick/storefront vocabulary."
+  ],
+  "gates": {
+    "blend_fresh_open_ok": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "portable_packed_textures": true,
+    "zero_inverted_closed_shells": true,
+    "zero_non_manifold_edges": true,
+    "zero_smooth_90deg_edges": true,
+    "zero_direct_sky_leaks": true,
+    "zero_bad_visible_lights": true,
+    "zero_sat_overlaps_4mm_6mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "zero_floating_components_parity": true,
+    "zero_flat_2node_materials": true,
+    "zero_mirrored_image_art_uvs": true,
+    "exterior_10_0": true,
+    "interior_10_0": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true
+}

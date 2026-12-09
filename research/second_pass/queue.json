@@ -9331,8 +9331,8 @@
     {
       "name": "Mccutcheon Hall",
       "asset": "modular/buildings/mccutcheon_hall.blend",
-      "grade": 8.1,
-      "grade_cell": "8.1/10",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r02)](audit/mccutcheon_hall/second_pass/review_r02/result.json)** \u00b7 [Gallery](finished_buildings/mccutcheon_hall/)",
       "status": "Finished",
       "building_id": "mccutcheon_hall",
       "old_rank": 46,
@@ -9373,8 +9373,8 @@
       "prominence_points": 10.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/mccutcheon_hall/README.md",
       "rank": 190
     },
     {

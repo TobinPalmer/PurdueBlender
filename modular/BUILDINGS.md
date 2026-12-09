@@ -78,7 +78,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Matthews Hall (MTHW) | [massing_matthews_hall_mthw_9326885.blend](buildings/massing_matthews_hall_mthw_9326885.blend) | 1 |
 | Philip E. Nelson Hall of Food Science (NLSN) | [philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend](buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | 1 |
 | Virginia C. Meredith Residence Hall (MRDH) | [meredith_hall_4bb4188.blend](buildings/meredith_hall_4bb4188.blend) | 1 |
-| Mccutcheon Hall | [mccutcheon_hall.blend](buildings/mccutcheon_hall.blend) | 219 |
+| Mccutcheon Hall | [mccutcheon_hall.blend](buildings/mccutcheon_hall.blend) | 97 |
 | McDonald's | [mcdonald_s_ab77b70.blend](buildings/mcdonald_s_ab77b70.blend) | 1 |
 | Our Saviour Lutheran Church | [massing_our_saviour_lutheran_church_118afa2.blend](buildings/massing_our_saviour_lutheran_church_118afa2.blend) | 1 |
 | Mechanical Engineering | [mechanical_engineering.blend](buildings/mechanical_engineering.blend) | 55 |

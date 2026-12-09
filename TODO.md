@@ -75,3 +75,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `75bb9adb74ccf42c1ae317e65c5cb7e7320911a966283fa6642db84b9dc50cd1` (pre-rename certified SHA-256: `403019e4725ce4a38b61be09cbbb4bffef0ff1a0d13db089d1c5942cc332e183`)
 - **Manifest Contract:** `id: "faith_west_community_center_84aa829"`, `kind: "detailed_world"`, `scene: "Building_faith_west_community_center_84aa829"`, `collection: "Asset_faith_west_community_center_84aa829"`, `root: "AssetRoot_faith_west_community_center_84aa829"`, `object_count: 135`, world bounds `X=[-701.71405, -634.425049]`, `Y=[2139.630127, 2225.858398]`, `Z=[0.0, 15.88]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/faith_west_community_center_84aa829.blend` (`Asset_faith_west_community_center_84aa829`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_faith_west_community_center_84aa829` reference, update Section 2 alignment table link for R196, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R190 — McCutcheon Hall (`mccutcheon_hall`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/mccutcheon_hall/second_pass/review_r02/result.json`](audit/mccutcheon_hall/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/mccutcheon_hall/`](finished_buildings/mccutcheon_hall/) (12 renders)
+- **Asset Path:** [`modular/buildings/mccutcheon_hall.blend`](modular/buildings/mccutcheon_hall.blend) (no `massing_` prefix; verified 0 `massing` datablocks)
+- **Verified Asset SHA-256:** `68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca`
+- **Manifest Contract:** `id: "mccutcheon_hall"`, `kind: "detailed"` (local coordinates), `scene: "Building_mccutcheon_hall"`, `collection: "Asset_mccutcheon_hall"`, `root: "AssetRoot_mccutcheon_hall"`, `object_count: 97`, local bounds `X=[-37.743904, 33.692486]`, `Y=[-43.910091, 42.608089]`, `Z=[-0.03, 25.950001]`, 23/23 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/mccutcheon_hall.blend` (`Asset_mccutcheon_hall`) placement & fresh-open in `purdue_campus_master.blend` (note solar screen & entrances corrected 180° to true West McCutcheon Dr orientation — confirm master placement marker rotation/alignment and update Section 2 alignment table for R190 via `scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

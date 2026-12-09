@@ -1,0 +1,421 @@
+{
+  "asset_id": "mccutcheon_hall",
+  "revision": "revision_r02",
+  "blend_sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+  "sha256_match": true,
+  "blender_version": "5.3.1",
+  "scene_ok": true,
+  "collection_ok": true,
+  "root_ok": true,
+  "stray_objects": [],
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "massing_leaks": [],
+  "light_count": 82,
+  "bad_visible_lights": [],
+  "packed_images_count": 23,
+  "unpacked_images_count": 0,
+  "bounds_local_m": [
+    [
+      -37.7439,
+      33.6925
+    ],
+    [
+      -43.9101,
+      42.6081
+    ],
+    [
+      -0.03,
+      25.95
+    ]
+  ],
+  "mesh_count": 14,
+  "total_verts": 597408,
+  "total_faces": 469592,
+  "total_closed_shells": 68909,
+  "inverted_closed_shells": 0,
+  "inverted_samples": [],
+  "non_manifold_edges_total": 0,
+  "smooth_sharp_boxes": [],
+  "mesh_inventory": [
+    {
+      "name": "MCUT_Commons_Interior_Architecture",
+      "verts": 2256,
+      "faces": 1692,
+      "closed_shells": 282,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Commons_Interior_Furnishings",
+      "verts": 15336,
+      "faces": 13520,
+      "closed_shells": 1237,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Commons_Glazing",
+      "verts": 3024,
+      "faces": 2268,
+      "closed_shells": 378,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Commons_Shell",
+      "verts": 19520,
+      "faces": 14608,
+      "closed_shells": 2424,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Signage_And_Courtyards",
+      "verts": 18344,
+      "faces": 34504,
+      "closed_shells": 468,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Fenestration",
+      "verts": 45456,
+      "faces": 34092,
+      "closed_shells": 5682,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Penthouses",
+      "verts": 1296,
+      "faces": 936,
+      "closed_shells": 144,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Shell",
+      "verts": 2288,
+      "faces": 1716,
+      "closed_shells": 286,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "verts": 206752,
+      "faces": 154764,
+      "closed_shells": 24370,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_NorthTower_Interior_Structure",
+      "verts": 37712,
+      "faces": 28004,
+      "closed_shells": 4574,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Sign_NorthTower_West",
+      "verts": 480,
+      "faces": 360,
+      "closed_shells": 60,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Sign_SouthTower_West",
+      "verts": 480,
+      "faces": 360,
+      "closed_shells": 60,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_SouthTower_Interior_Rooms_Furnishings",
+      "verts": 206752,
+      "faces": 154764,
+      "closed_shells": 24370,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_SouthTower_Interior_Structure",
+      "verts": 37712,
+      "faces": 28004,
+      "closed_shells": 4574,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    }
+  ],
+  "sat_overlaps_sameN_ge20cm2": {
+    "diff_4mm": 0,
+    "diff_6mm": 0,
+    "xobj_4mm": 0,
+    "xobj_6mm": 0,
+    "sobj_4mm": 0,
+    "sobj_6mm": 0
+  },
+  "sat_top_pairs": {},
+  "sat_samples": [],
+  "sat_seconds": 34.98,
+  "truly_floating_18mm_count": 5,
+  "truly_floating_18mm_samples": [
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Brushed_Stainless"
+      ],
+      "zmin": 1.47,
+      "uvz": [
+        -2.6,
+        5.69,
+        1.49
+      ]
+    },
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Brushed_Stainless"
+      ],
+      "zmin": 1.47,
+      "uvz": [
+        0.6,
+        5.69,
+        1.49
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Shell",
+      "mats": [
+        "MCUT_Dark_Bronze_Storefront",
+        "MCUT_Interior_Gypsum"
+      ],
+      "zmin": 1.11,
+      "uvz": [
+        17.65,
+        19.1,
+        2.7
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Shell",
+      "mats": [
+        "MCUT_Dark_Bronze_Storefront",
+        "MCUT_Interior_Gypsum"
+      ],
+      "zmin": 1.11,
+      "uvz": [
+        21.95,
+        19.1,
+        2.7
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Shell",
+      "mats": [
+        "MCUT_Dark_Bronze_Storefront",
+        "MCUT_Interior_Gypsum"
+      ],
+      "zmin": 1.11,
+      "uvz": [
+        26.25,
+        19.1,
+        2.7
+      ]
+    }
+  ],
+  "floating_seconds": 42.59,
+  "ext_glazing_panes_checked": 3020,
+  "blocked_exterior_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "direct_sky_leaks_count": 0,
+  "direct_sky_leaks": [],
+  "total_materials": 57,
+  "flat_2node_materials_count": 0,
+  "flat_2node_materials": [],
+  "glass_shaders": {
+    "MCUT_Clear_Storefront_Glass": {
+      "nodes": [
+        "BSDF_GLOSSY",
+        "BSDF_TRANSPARENT",
+        "LAYER_WEIGHT",
+        "LIGHT_PATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL"
+      ],
+      "node_count": 8
+    },
+    "MCUT_Exterior_Glass": {
+      "nodes": [
+        "BSDF_GLOSSY",
+        "BSDF_TRANSPARENT",
+        "LAYER_WEIGHT",
+        "LIGHT_PATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL"
+      ],
+      "node_count": 8
+    }
+  },
+  "art_faces_checked": 917,
+  "mirrored_art_count": 96,
+  "mirrored_art_samples": [
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        36.895,
+        2.362
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        37.055,
+        2.452
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.47,
+        36.895,
+        2.452
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.45,
+        36.895,
+        2.362
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.45,
+        37.055,
+        2.452
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.43,
+        36.895,
+        2.452
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        36.895,
+        5.014
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        37.055,
+        5.104
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.47,
+        36.895,
+        5.104
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.45,
+        36.895,
+        5.014
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.45,
+        37.055,
+        5.104
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        21.43,
+        36.895,
+        5.104
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        36.895,
+        7.666
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.45,
+        37.055,
+        7.756
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Structure",
+      "mat": "MCUT_Exit_Sign_Red",
+      "uvz": [
+        -21.47,
+        36.895,
+        7.756
+      ]
+    }
+  ],
+  "audit_seconds": 205.76
+}

@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **125 / 232 buildings verified 10/10 (107 remaining).** Tobin: **104 / 116** (12 remaining, incl. user-handled R1 WALC). Tobin Mac: **17 / 35** (18 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **126 / 232 buildings verified 10/10 (106 remaining).** Tobin: **104 / 116** (12 remaining, incl. user-handled R1 WALC). Tobin Mac: **18 / 35** (17 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231; master blend owner) | 116 | **104** | **12** | 89.7% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **17** | **18** | 48.6% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **18** | **17** | 51.4% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **125** | **107** | **53.9%** |
+| **All campus buildings** | **232** | **126** | **106** | **54.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -229,7 +229,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_1089876362_14ecd2c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_1089876362_14ecd2c/) |
 | 188 | [First Street Towers, West (FSTW)](modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | **[10.0/10 (r03)](audit/first_street_towers_west_fstw_b6c3bbe/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/first_street_towers_west_fstw_b6c3bbe/) |
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | **[10.0/10 (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/) |
-| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | [8.6/10 ext · 6.4/10 int (r01)](audit/mccutcheon_hall/second_pass/review_r01/result.json) |
+| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | **[10.0/10 (r02)](audit/mccutcheon_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mccutcheon_hall/) |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | **[10.0/10 (r03)](audit/south_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/south_hall/) |
 | 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/samara_f6b8e61.blend) | Tobin Mac | **[10.0/10 (r02)](audit/samara_f6b8e61/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/samara_f6b8e61/) |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | **[10.0/10 (r02)](audit/benjamin_harrison_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/benjamin_harrison_hall/) |
