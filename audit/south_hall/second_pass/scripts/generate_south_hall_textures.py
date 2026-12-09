@@ -248,11 +248,13 @@ def main():
     draw_centered(d, (90, 568, 1190, 642), "PURDUE 84   •   FINAL   •   MACKEY ARENA LIVE", get_font(40, True), WHITE)
     save_tex("SH_Esports_Screen.png", im)
 
-    # 13. North Dining Link Wayfinding Sign
+    # 13. North Dining Link Wayfinding Sign (crisp graphical gold arrow polygon — zero ASCII '->'!)
     im = Image.new("RGBA", (1280, 320), (22, 26, 30, 255))
     d = ImageDraw.Draw(im)
     d.rectangle([14, 14, 1266, 306], outline=GOLD_HI, width=5)
-    draw_centered(d, (40, 36, 1240, 162), "HILLENBRAND DINING COURT  ->", get_font(56, True), WHITE)
+    draw_centered(d, (40, 36, 1080, 162), "HILLENBRAND DINING COURT", get_font(56, True), WHITE)
+    # Graphical right-pointing gold arrow at x=1090..1215, y=99
+    d.polygon([(1085, 86), (1162, 86), (1162, 62), (1216, 99), (1162, 136), (1162, 112), (1085, 112)], fill=GOLD_HI)
     draw_centered(d, (40, 172, 1240, 272), "SOUTH HALL NORTH DINING LINK  •  800 SEATS", get_font(36, True), GOLD_HI)
     save_tex("SH_Hillenbrand_Link_Sign.png", im)
 
@@ -267,11 +269,11 @@ def main():
     draw_centered(d, (60, 765, 964, 845), "WEST LAFAYETTE, INDIANA  •  EST. 1869", get_font(32, False), (205, 210, 218, 255))
     save_tex("SH_Heritage_Art.png", im)
 
-    # 15. Glowing Institutional '< EXIT >' Sign
+    # 15. Glowing Institutional 'EXIT' Sign
     im = Image.new("RGBA", (512, 192), (18, 18, 20, 255))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([12, 12, 500, 180], radius=10, fill=(195, 22, 22, 255), outline=(238, 238, 238, 255), width=6)
-    draw_centered(d, (16, 16, 496, 176), "<  EXIT  >", get_font(86, True), WHITE)
+    draw_centered(d, (16, 16, 496, 176), "EXIT", get_font(96, True), WHITE)
     save_tex("SH_Exit_Sign.png", im)
 
     # 16. Suite & Room Architectural Plaque
@@ -282,6 +284,63 @@ def main():
     draw_centered(d, (24, 58, 488, 166), "SOUTH HALL", get_font(54, True), WHITE)
     draw_centered(d, (24, 178, 488, 256), "PURDUE RESIDENCES", get_font(32, True), GOLD_HI)
     save_tex("SH_Room_Plaque.png", im)
+
+    # 17. Deep Forest-Green Glossy Subway Tile Wall (Sushi Boss full back wall)
+    im = Image.new("RGBA", (1024, 1024), FOREST)
+    d = ImageDraw.Draw(im)
+    for gy in range(0, 1024, 64):
+        d.line([(0, gy), (1024, gy)], fill=(14, 46, 30, 255), width=3)
+        off = 64 if (gy // 64) % 2 else 0
+        for gx in range(off, 1024, 128):
+            d.line([(gx, gy), (gx, gy + 64)], fill=(14, 46, 30, 255), width=3)
+            d.rectangle([gx + 4, gy + 4, gx + 124, gy + 12], fill=(40, 108, 72, 255))  # subtle glaze highlight
+    save_tex("SH_SushiBoss_TileWall.png", im)
+
+    # 18. Upper Floor Corner Social Lounge Smart TV (unique campus media display, distinct from L1 lobby!)
+    im = Image.new("RGBA", (1280, 720), (14, 20, 32, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 1280, 118], fill=(18, 22, 28, 255))
+    d.rectangle([0, 114, 1280, 122], fill=GOLD_HI)
+    draw_motion_p(d, 90, 59, 44, fill=BLACK, border=GOLD_HI, bw=4)
+    d.text((155, 34), "BOILERMAKER CAMPUS LIFE  •  FLOOR 2 SOCIAL LOUNGE", font=get_font(34, True), fill=WHITE)
+    # Stylized Ross-Ade / West Lafayette sunset graphic + event cards
+    d.rounded_rectangle([54, 160, 760, 660], radius=16, fill=(26, 44, 68, 255), outline=GOLD, width=3)
+    draw_centered(d, (74, 185, 740, 260), "SATURDAY AT ROSS-ADE STADIUM", get_font(36, True), GOLD_HI)
+    draw_centered(d, (74, 275, 740, 390), "BOILER UP!  HAMMER DOWN!", get_font(44, True), WHITE)
+    d.rounded_rectangle([140, 430, 670, 610], radius=12, fill=(18, 24, 34, 255), outline=(110, 165, 138, 255), width=3)
+    draw_centered(d, (150, 448, 660, 525), "PURDUE  31   —   17  VISITOR", get_font(38, True), GOLD_HI)
+    draw_centered(d, (150, 535, 660, 595), "BIG TEN NETWORK  •  LIVE 4K HD", get_font(26, False), WHITE)
+    # Right sidebar events
+    d.rounded_rectangle([798, 160, 1226, 660], radius=16, fill=(24, 30, 40, 255), outline=(110, 165, 138, 255), width=3)
+    draw_centered(d, (815, 180, 1210, 245), "THIS WEEK IN SOUTH HALL", get_font(28, True), GOLD_HI)
+    evts = [("MON 7 PM", "DATA MINE HACK NIGHT"), ("WED 6 PM", "SUSHI BOSS STUDY BREAK"),
+            ("THU 8 PM", "ESPORTS TOURNAMENT"), ("FRI 4 PM", "MUSIC LOUNGE OPEN MIC")]
+    for i, (t, title) in enumerate(evts):
+        yy = 272 + i * 92
+        d.rounded_rectangle([824, yy, 1200, yy + 74], radius=8, fill=(36, 44, 56, 255))
+        d.text((842, yy + 10), t, font=get_font(21, True), fill=GOLD_HI)
+        d.text((842, yy + 38), title, font=get_font(22, True), fill=WHITE)
+    save_tex("SH_Lounge_Screen.png", im)
+
+    # 19. Crisp Printed Sheet Music (for Music Practice Room upright piano & stand!)
+    im = Image.new("RGBA", (768, 512), (246, 243, 234, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([12, 12, 756, 500], outline=(60, 56, 50, 255), width=3)
+    d.line([(384, 14), (384, 498)], fill=(140, 134, 124, 255), width=3)  # center book fold
+    draw_centered(d, (24, 28, 370, 74), "HAIL PURDUE! (PIANO)", get_font(26, True), (24, 24, 26, 255))
+    draw_centered(d, (398, 28, 744, 74), "OP. 24  •  ALLEGRO", get_font(24, True), (24, 24, 26, 255))
+    for page_x in (34, 408):
+        for st in range(4):
+            y0 = 96 + st * 96
+            for ln in range(5):
+                d.line([(page_x, y0 + ln * 11), (page_x + 324, y0 + ln * 11)], fill=(36, 36, 40, 255), width=2)
+            # Crisp eighth/quarter notes across staff
+            for ni in range(9):
+                nx = page_x + 28 + ni * 32
+                ny = y0 + ((ni * 17 + st * 11) % 36) + 4
+                d.ellipse([nx - 6, ny - 5, nx + 6, ny + 5], fill=(22, 22, 26, 255))
+                d.line([(nx + 5, ny), (nx + 5, ny - 28)], fill=(22, 22, 26, 255), width=2)
+    save_tex("SH_SheetMusic.png", im)
 
 
 if __name__ == "__main__":

@@ -129,13 +129,13 @@ def add_club_chair(mg, cx, cy, z0, facing_ang, mat_key="fabric_sage"):
     for a in (0.7, 2.4, 3.9, 5.6):
         lx, ly = cx + math.cos(facing_ang + a) * 0.27, cy + math.sin(facing_ang + a) * 0.27
         mg.cyl(lx, ly, z0 + 0.01, z0 + 0.20, 0.024, "oak", segs=8)
-    mg.cyl(cx, cy, z0 + 0.21, z0 + 0.44, 0.34, mat_key, segs=16)
+    mg.cyl(cx, cy, z0 + 0.21, z0 + 0.44, 0.34, mat_key, segs=22)
     back_a = facing_ang + math.pi
-    mg.curved_arc_shell(cx, cy, z0 + 0.22, z0 + 0.78, 0.27, 0.37, back_a - 1.48, back_a + 1.48, mat_key, segs=12)
+    mg.curved_arc_shell(cx, cy, z0 + 0.22, z0 + 0.78, 0.27, 0.37, back_a - 1.48, back_a + 1.48, mat_key, segs=20)
 
 
 def add_modular_sofa(mg, cx, cy, z0, length=2.4, depth=0.88, rz=0.0, mat_key="fabric_sage"):
-    """Multi-cushion lobby/lounge modular sofa with oak plinth & throw pillows."""
+    """Multi-cushion lobby/lounge modular sofa with oak plinth & plump throw pillows."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # facing +local_Y
     # Oak plinth base
@@ -149,6 +149,11 @@ def add_modular_sofa(mg, cx, cy, z0, length=2.4, depth=0.88, rz=0.0, mat_key="fa
         mg.box(px, py, z0 + 0.30, cw - 0.025, depth - 0.22, 0.22, mat_key, rz=rz)
         bx, by = cx + ca * off - nx * (depth * 0.5 - 0.12), cy + sa * off - ny * (depth * 0.5 - 0.12)
         mg.box(bx, by, z0 + 0.62, cw - 0.025, 0.18, 0.42, mat_key, rz=rz)
+    # Soft accent throw pillows tucked at both sofa corners
+    for side, pmat in ((-1, "fabric_linen"), (1, "rug_gold")):
+        tx = cx + ca * (side * (length * 0.5 - 0.30)) - nx * (depth * 0.5 - 0.28)
+        ty = cy + sa * (side * (length * 0.5 - 0.30)) - ny * (depth * 0.5 - 0.28)
+        mg.sphere(tx, ty, z0 + 0.56, 0.16, 0.12, 0.18, pmat, segs=12, rings=8)
     # Sculpted side arms
     for side in (-1, 1):
         ax = cx + ca * (side * (length * 0.5 - 0.06))
@@ -208,12 +213,16 @@ def add_dorm_bed(mg, cx, cy, z0, rz=0.0, throw_mat="fabric_navy"):
     mg.box(cx, cy, z0 + 0.44, L - 0.06, W - 0.04, 0.14, "oak", rz=rz)
     # Under-bed storage drawer
     mg.box(cx, cy, z0 + 0.19, 1.30, W - 0.14, 0.34, "oak_dark", rz=rz)
-    # Quilted linen mattress
+    # Quilted linen mattress + draped comforter overhang + plump smooth curved pillow!
     mg.box(cx, cy, z0 + 0.63, L - 0.10, W - 0.08, 0.20, "fabric_linen", rz=rz)
-    # Folded Boilermaker blanket at foot of bed
-    mg.box(cx + ca * 0.52, cy + sa * 0.52, z0 + 0.745, 0.78, W - 0.06, 0.045, throw_mat, rz=rz)
-    # Plush pillow at headboard
-    mg.box(cx - ca * 0.68, cy - sa * 0.68, z0 + 0.79, 0.40, 0.64, 0.13, "white_gloss", rz=rz)
+    mg.box(cx + ca * 0.42, cy + sa * 0.42, z0 + 0.742, 0.96, W - 0.04, 0.042, throw_mat, rz=rz)
+    # Soft side drapes of comforter over mattress edges
+    for side in (-1, 1):
+        mg.box(cx + ca * 0.42 - sa * (side * (W * 0.5 - 0.025)),
+               cy + sa * 0.42 + ca * (side * (W * 0.5 - 0.025)), z0 + 0.64, 0.96, 0.025, 0.22, throw_mat, rz=rz)
+    # Plump smooth ellipsoid pillow at headboard
+    mg.sphere(cx - ca * 0.66, cy - sa * 0.66, z0 + 0.795,
+              0.21 if abs(ca) > 0.5 else 0.34, 0.34 if abs(ca) > 0.5 else 0.21, 0.085, "white_gloss", segs=14, rings=8)
 
 
 def add_dorm_desk(mg, cx, cy, z0, rz=0.0, chair_mat="fabric_char"):
@@ -250,95 +259,124 @@ def add_wardrobe(mg, cx, cy, z0, rz=0.0):
         mg.cyl(cx + ca * side + nx * 0.33, cy + sa * side + ny * 0.33, z0 + 0.98, z0 + 1.24, 0.011, "steel", segs=8)
 
 
-def add_sculpted_toilet(mg, cx, cy, z0, rz=0.0, ada=False):
-    """Multi-piece sculpted porcelain toilet w/ chrome flushometer, TP roll & optional ADA grab bars."""
+def add_sculpted_toilet(mg, cx, cy, z0, rz=0.0, ada=False, wall_side=+1):
+    """Multi-piece sculpted hollow porcelain toilet w/ chrome flushometer & wall-anchored ADA grab bars (ZERO floating cubes!)."""
     ca, sa = math.cos(rz), math.sin(rz)
-    nx, ny = -sa, ca  # faces +local_Y
-    mg.cyl(cx + nx * 0.10, cy + ny * 0.10, z0 + 0.01, z0 + 0.39, 0.14, "porcelain", segs=12)
-    mg.sphere(cx + nx * 0.18, cy + ny * 0.18, z0 + 0.38, 0.18, 0.23, 0.10, "porcelain", segs=12, rings=8)
-    mg.cyl(cx + nx * 0.18, cy + ny * 0.18, z0 + 0.43, z0 + 0.46, 0.17, "white_gloss", segs=12)
-    mg.box(cx - nx * 0.18, cy - ny * 0.18, z0 + 0.62, 0.42, 0.18, 0.38, "porcelain", rz=rz)
-    mg.cyl(cx - nx * 0.18, cy - ny * 0.18, z0 + 0.82, z0 + 0.94, 0.022, "steel", segs=8)
+    nx, ny = -sa, ca  # faces +local_Y (user approaches from +local_Y)
+    # Tapered pedestal base + sculpted oval porcelain bowl + rimmed seat + porcelain tank + chrome flushometer
+    mg.cyl(cx + nx * 0.06, cy + ny * 0.06, z0 + 0.01, z0 + 0.33, 0.13, "porcelain", segs=16)
+    mg.sphere(cx + nx * 0.14, cy + ny * 0.14, z0 + 0.35, 0.18, 0.24, 0.11, "porcelain", segs=16, rings=10)
+    # Open-ring sculpted seat rim (4 curved arc quarters around recessed dark drain center -> true hollow toilet!)
+    mg.curved_arc_shell(cx + nx * 0.14, cy + ny * 0.14, z0 + 0.42, z0 + 0.455, 0.11, 0.175, 0.0, 2.0 * math.pi, "white_gloss", segs=18)
+    mg.cyl(cx + nx * 0.14, cy + ny * 0.14, z0 + 0.31, z0 + 0.34, 0.08, "black_metal", segs=12)
+    # Rear porcelain cistern tank + chrome flush lever + Sloan flushometer supply pipe
+    mg.box(cx - nx * 0.18, cy - ny * 0.18, z0 + 0.62, 0.40, 0.18, 0.38, "porcelain", rz=rz)
+    mg.box(cx - nx * 0.18, cy - ny * 0.18, z0 + 0.82, 0.43, 0.20, 0.03, "porcelain", rz=rz)
+    mg.cyl(cx - nx * 0.18, cy - ny * 0.18, z0 + 0.83, z0 + 0.96, 0.022, "steel", segs=10)
+    mg.box(cx + ca * 0.15 - nx * 0.08, cy + sa * 0.15 - ny * 0.08, z0 + 0.76, 0.10, 0.02, 0.02, "steel", rz=rz)
     if ada:
-        # Rear horizontal stainless ADA grab bar + side L-grab bar
-        mg.box(cx, cy - ny * 0.34, z0 + 0.86, 0.92, 0.04, 0.04, "steel", rz=rz)
-        mg.box(cx - ca * 0.44 + nx * 0.15, cy - sa * 0.44 + ny * 0.15, z0 + 0.86, 0.04, 0.96, 0.04, "steel", rz=rz)
-        # TP dispenser on side
-        mg.box(cx - ca * 0.44 + nx * 0.32, cy - sa * 0.44 + ny * 0.32, z0 + 0.62, 0.12, 0.14, 0.14, "steel", rz=rz)
+        # Rear horizontal stainless ADA grab bar anchored with flanges directly onto rear tiled wall (-0.34 m)
+        rx0, ry0 = cx - nx * 0.32, cy - ny * 0.32
+        mg.box(rx0, ry0, z0 + 0.88, 0.92, 0.035, 0.035, "steel", rz=rz)
+        for off in (-0.42, 0.42):
+            mg.box(rx0 + ca * off - nx * 0.04, ry0 + sa * off - ny * 0.04, z0 + 0.88, 0.06, 0.07, 0.06, "steel", rz=rz)
+        # Side stainless ADA grab bar + wall-mounted jumbo TP dispenser anchored strictly on wall_side (+1 or -1) tiled wall!
+        sw = wall_side * 0.48
+        sx0, sy0 = cx + ca * sw + nx * 0.16, cy + sa * sw + ny * 0.16
+        mg.box(sx0, sy0, z0 + 0.88, 0.035, 0.96, 0.035, "steel", rz=rz)
+        for off in (-0.42, 0.42):
+            mg.box(sx0 + ca * (wall_side * 0.04) + nx * off,
+                   sy0 + sa * (wall_side * 0.04) + ny * off, z0 + 0.88, 0.07, 0.06, 0.06, "steel", rz=rz)
+        # Wall-mounted stainless jumbo TP dispenser on solid side wall (cleanly clear of toilet bowl!)
+        tx0, ty0 = cx + ca * (wall_side * 0.46) + nx * 0.36, cy + sa * (wall_side * 0.46) + ny * 0.36
+        mg.box(tx0, ty0, z0 + 0.62, 0.10, 0.24, 0.24, "steel", rz=rz)
 
 
 def add_recessed_vanity(mg, cx, cy, z0, length=2.4, rz=0.0, n_sinks=3):
-    """Floating quartz vanity with true 3D recessed porcelain sink basins, faucets & backlit mirror."""
+    """Articulated shaker oak/quartz vanity w/ zero-Z-fight recessed porcelain sinks, faucets, soap pumps & reflective mirror."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # users stand on +local_Y
-    # Apron & floating quartz deck with flush recessed cutouts around porcelain basins (zero gaps!)
-    mg.box(cx, cy, z0 + 0.72, length, 0.54, 0.16, "oak_dark", rz=rz)
-    mg.box(cx, cy - ny * 0.18, z0 + 0.84, length, 0.20, 0.06, "quartz_white", rz=rz)
-    mg.box(cx, cy + ny * 0.22, z0 + 0.84, length, 0.12, 0.06, "quartz_white", rz=rz)
-    # Left & right end quartz caps closing outer edges cleanly
+    # Grounded articulated oak vanity cabinet w/ recessed toe-kick & shaker doors w/ brushed pulls!
+    mg.box(cx, cy - ny * 0.03, z0 + 0.055, length - 0.06, 0.46, 0.10, "black_metal", rz=rz)
+    mg.box(cx, cy, z0 + 0.46, length, 0.54, 0.72, "oak", rz=rz)
+    n_doors = n_sinks * 2
+    dw = length / n_doors
+    for d in range(n_doors):
+        off = -length * 0.5 + (d + 0.5) * dw
+        mg.box(cx + ca * off + nx * 0.28, cy + sa * off + ny * 0.28, z0 + 0.46, dw - 0.04, 0.022, 0.62, "oak_dark", rz=rz)
+        mg.cyl(cx + ca * (off + (0.10 if d % 2 == 0 else -0.10)) + nx * 0.305,
+               cy + sa * (off + (0.10 if d % 2 == 0 else -0.10)) + ny * 0.305, z0 + 0.58, z0 + 0.72, 0.008, "steel", segs=8)
+    # Seamless white quartz deck (z0+0.82 .. z0+0.87) with clean openings over the 3 recessed porcelain basins!
+    mg.box(cx, cy - ny * 0.19, z0 + 0.845, length, 0.18, 0.05, "quartz_white", rz=rz)
+    mg.box(cx, cy + ny * 0.22, z0 + 0.845, length, 0.12, 0.05, "quartz_white", rz=rz)
+    mg.box(cx, cy - ny * 0.26, z0 + 0.92, length, 0.03, 0.11, "quartz_white", rz=rz)  # backsplash curb
     sp = length / n_sinks
-    end_w = max(0.08, (sp - 0.44) * 0.5 + 0.02)
+    end_w = max(0.08, (sp - 0.44) * 0.5)
     mg.box(cx - ca * (length * 0.5 - end_w * 0.5) + nx * 0.03,
-           cy - sa * (length * 0.5 - end_w * 0.5) + ny * 0.03, z0 + 0.84, end_w, 0.34, 0.06, "quartz_white", rz=rz)
+           cy - sa * (length * 0.5 - end_w * 0.5) + ny * 0.03, z0 + 0.845, end_w, 0.26, 0.05, "quartz_white", rz=rz)
     mg.box(cx + ca * (length * 0.5 - end_w * 0.5) + nx * 0.03,
-           cy + sa * (length * 0.5 - end_w * 0.5) + ny * 0.03, z0 + 0.84, end_w, 0.34, 0.06, "quartz_white", rz=rz)
+           cy + sa * (length * 0.5 - end_w * 0.5) + ny * 0.03, z0 + 0.845, end_w, 0.26, 0.05, "quartz_white", rz=rz)
     for i in range(n_sinks):
         off = -length * 0.5 + (i + 0.5) * sp
         sx, sy = cx + ca * off + nx * 0.03, cy + sa * off + ny * 0.03
-        # True 3D recessed porcelain basin floor + 4 flush porcelain inner walls
-        mg.box(sx, sy, z0 + 0.75, 0.46, 0.32, 0.02, "porcelain", rz=rz)
-        mg.box(sx - ca * 0.23, sy - sa * 0.23, z0 + 0.81, 0.04, 0.32, 0.12, "porcelain", rz=rz)
-        mg.box(sx + ca * 0.23, sy + sa * 0.23, z0 + 0.81, 0.04, 0.32, 0.12, "porcelain", rz=rz)
-        mg.box(sx - nx * 0.15, sy - ny * 0.15, z0 + 0.81, 0.46, 0.04, 0.12, "porcelain", rz=rz)
-        mg.box(sx + nx * 0.15, sy + ny * 0.15, z0 + 0.81, 0.46, 0.04, 0.12, "porcelain", rz=rz)
-        # Gooseneck brushed steel faucet
-        fx, fy = sx - nx * 0.19, sy - ny * 0.19
-        mg.cyl(fx, fy, z0 + 0.87, z0 + 1.02, 0.016, "steel", segs=8)
-        mg.box(fx + nx * 0.06, fy + ny * 0.06, z0 + 1.01, 0.024, 0.13, 0.024, "steel", rz=rz)
-        # Fill quartz spacers cleanly between sinks
+        # Undermount recessed porcelain basin strictly BELOW quartz top (z0+0.73..0.818 -> ZERO Z-fighting!)
+        mg.box(sx, sy, z0 + 0.735, 0.44, 0.28, 0.02, "porcelain", rz=rz)
+        mg.box(sx - ca * 0.21, sy - sa * 0.21, z0 + 0.778, 0.025, 0.28, 0.08, "porcelain", rz=rz)
+        mg.box(sx + ca * 0.21, sy + sa * 0.21, z0 + 0.778, 0.025, 0.28, 0.08, "porcelain", rz=rz)
+        mg.box(sx - nx * 0.13, sy - ny * 0.13, z0 + 0.778, 0.44, 0.025, 0.08, "porcelain", rz=rz)
+        mg.box(sx + nx * 0.13, sy + ny * 0.13, z0 + 0.778, 0.44, 0.025, 0.08, "porcelain", rz=rz)
+        mg.cyl(sx, sy, z0 + 0.745, z0 + 0.752, 0.032, "steel", segs=12)  # chrome drain disc
+        # Brushed steel gooseneck faucet + counter-mounted stainless soap dispenser
+        fx, fy = sx - nx * 0.18, sy - ny * 0.18
+        mg.cyl(fx, fy, z0 + 0.87, z0 + 1.04, 0.015, "steel", segs=10)
+        mg.box(fx + nx * 0.06, fy + ny * 0.06, z0 + 1.03, 0.022, 0.13, 0.022, "steel", rz=rz)
+        mg.cyl(fx + ca * 0.15, fy + sa * 0.15, z0 + 0.87, z0 + 0.96, 0.014, "steel", segs=8)
         if i < n_sinks - 1:
             mx, my = cx + ca * (off + sp * 0.5) + nx * 0.03, cy + sa * (off + sp * 0.5) + ny * 0.03
-            mg.box(mx, my, z0 + 0.84, max(0.08, sp - 0.44), 0.34, 0.06, "quartz_white", rz=rz)
-    # Backlit mirror above vanity
-    mg.box(cx - nx * 0.23, cy - ny * 0.23, z0 + 1.56, length - 0.08, 0.03, 0.96, "mirror", rz=rz)
-    mg.box(cx - nx * 0.24, cy - ny * 0.24, z0 + 2.06, length - 0.12, 0.04, 0.04, "lamp_glow", rz=rz)
+            mg.box(mx, my, z0 + 0.845, max(0.06, sp - 0.44), 0.26, 0.05, "quartz_white", rz=rz)
+    # Framed reflective mirror & warm backlit LED bar
+    mg.box(cx - nx * 0.24, cy - ny * 0.24, z0 + 1.56, length - 0.04, 0.03, 1.00, "bronze", rz=rz)
+    mg.box(cx - nx * 0.225, cy - ny * 0.225, z0 + 1.56, length - 0.12, 0.015, 0.92, "mirror", rz=rz)
+    mg.box(cx - nx * 0.24, cy - ny * 0.24, z0 + 2.09, length - 0.10, 0.04, 0.035, "lamp_glow", rz=rz)
 
 
 def add_front_load_washer(mg, cx, cy, z0, rz=0.0):
-    """Commercial stainless front-load washer/dryer with circular dark-glass porthole & chrome ring."""
+    """Commercial stainless front-load washer/dryer w/ rotary dial, LED panel & recessed circular glass porthole."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # door faces +local_Y
     mg.box(cx, cy, z0 + 0.49, 0.68, 0.70, 0.98, "steel", rz=rz)
-    # Top control bezel & detergent drawer
+    # Top control bezel, detergent drawer, rotary chrome cycle dial & glowing digital readout
     mg.box(cx, cy + ny * 0.355, z0 + 0.90, 0.64, 0.025, 0.14, "black_metal", rz=rz)
-    mg.box(cx - ca * 0.18 + nx * 0.365, cy - sa * 0.18 + ny * 0.365, z0 + 0.90, 0.18, 0.015, 0.08, "white_gloss", rz=rz)
-    mg.box(cx + ca * 0.14 + nx * 0.365, cy + sa * 0.14 + ny * 0.365, z0 + 0.90, 0.14, 0.012, 0.05, "lamp_glow", rz=rz)
-    # Circular porthole chrome ring & dark inner drum glass (cylinder rotated horizontal along +local_Y)
+    mg.box(cx - ca * 0.20 + nx * 0.365, cy - sa * 0.20 + ny * 0.365, z0 + 0.90, 0.17, 0.018, 0.08, "white_gloss", rz=rz)
+    mg.cyl(cx + nx * 0.37, cy + ny * 0.37, z0 + 0.90 - 0.015, z0 + 0.90 + 0.015, 0.036, "steel", segs=12, rx=math.pi * 0.5, rz=rz)
+    mg.box(cx + ca * 0.18 + nx * 0.365, cy + sa * 0.18 + ny * 0.365, z0 + 0.90, 0.14, 0.012, 0.05, "lamp_glow", rz=rz)
+    # Recessed circular porthole chrome ring, dark glass drum window & door latch handle
     px, py = cx + nx * 0.355, cy + ny * 0.355
-    mg.cyl(px, py, z0 + 0.47 - 0.025, z0 + 0.47 + 0.025, 0.22, "steel", segs=18, rx=math.pi * 0.5, rz=rz)
-    mg.cyl(px + nx * 0.015, py + ny * 0.015, z0 + 0.47 - 0.018, z0 + 0.47 + 0.018, 0.17, "black_metal", segs=16, rx=math.pi * 0.5, rz=rz)
+    mg.cyl(px, py, z0 + 0.47 - 0.025, z0 + 0.47 + 0.025, 0.22, "steel", segs=22, rx=math.pi * 0.5, rz=rz)
+    mg.cyl(px + nx * 0.015, py + ny * 0.015, z0 + 0.47 - 0.018, z0 + 0.47 + 0.018, 0.17, "black_metal", segs=20, rx=math.pi * 0.5, rz=rz)
+    mg.box(px + ca * 0.19 + nx * 0.02, py + sa * 0.19 + ny * 0.02, z0 + 0.47, 0.03, 0.03, 0.12, "steel", rz=rz)
 
 
 def add_upright_piano(mg, cx, cy, z0, rz=0.0):
-    """Sculpted oak upright music practice piano w/ 88-key keyboard, music rack, pedals & bench."""
+    """Sculpted oak upright music practice piano w/ 88-key keyboard, printed sheet music, brass pedals & bench."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # pianist sits on +local_Y
     mg.box(cx, cy, z0 + 0.64, 1.48, 0.40, 1.26, "oak_dark", rz=rz)
-    mg.box(cx, cy + ny * 0.14, z0 + 0.72, 1.44, 0.34, 0.08, "oak_dark", rz=rz)
-    # Ivory white key bed + ebony black sharp keys
-    mg.box(cx, cy + ny * 0.22, z0 + 0.775, 1.28, 0.16, 0.028, "white_gloss", rz=rz)
-    for k in range(-9, 10):
-        if k % 3 != 0:
-            kx = cx + ca * (k * 0.062) + nx * 0.18
-            ky = cy + sa * (k * 0.062) + ny * 0.18
-            mg.box(kx, ky, z0 + 0.798, 0.022, 0.09, 0.022, "black_metal", rz=rz)
-    # Music desk & sheet music
-    mg.box(cx, cy + ny * 0.21, z0 + 0.99, 0.52, 0.02, 0.28, "white_gloss", rz=rz)
+    mg.box(cx + nx * 0.14, cy + ny * 0.14, z0 + 0.72, 1.44, 0.34, 0.08, "oak_dark", rz=rz)
+    # Ivory white key bed + 25 ebony black sharp keys (offset cleanly along +local_Y = (nx, ny) for any rz!)
+    mg.box(cx + nx * 0.22, cy + ny * 0.22, z0 + 0.775, 1.32, 0.16, 0.028, "white_gloss", rz=rz)
+    for k in range(-12, 13):
+        if k % 7 not in (0, 3):
+            kx = cx + ca * (k * 0.048) + nx * 0.18
+            ky = cy + sa * (k * 0.048) + ny * 0.18
+            mg.box(kx, ky, z0 + 0.798, 0.018, 0.09, 0.022, "black_metal", rz=rz)
+    # Crisp printed sheet music ('HAIL PURDUE!') on oak music desk
+    add_wall_screen(mg, cx + nx * 0.21, cy + ny * 0.21, z0 + 0.99, 0.54, 0.34, rz, "tex_sheet_music", frame_mat="oak")
     # 3 Brass foot pedals
     for p in (-0.11, 0.0, 0.11):
         mg.box(cx + ca * p + nx * 0.21, cy + sa * p + ny * 0.21, z0 + 0.07, 0.032, 0.09, 0.024, "gold", rz=rz)
     # Matching oak piano bench
-    bx, by = cx + nx * 0.68, cy + ny * 0.68
+    bx, by = cx + nx * 0.70, cy + ny * 0.70
     mg.box(bx, by, z0 + 0.47, 0.76, 0.34, 0.06, "fabric_char", rz=rz)
     for sx in (-0.32, 0.32):
         for sy in (-0.13, 0.13):
@@ -346,23 +384,30 @@ def add_upright_piano(mg, cx, cy, z0, rz=0.0):
 
 
 def add_billiards_table(mg, cx, cy, z0, rz=0.0):
-    """8-ft regulation Purdue billiards table w/ oak rails, green felt, billiard balls & linear pendant."""
+    """8-ft regulation Purdue billiards table w/ pockets, oak rails, green felt, racked balls, cues & linear pendant."""
     ca, sa = math.cos(rz), math.sin(rz)
     mg.box(cx, cy, z0 + 0.77, 2.52, 1.38, 0.14, "oak_dark", rz=rz)
     mg.box(cx, cy, z0 + 0.845, 2.26, 1.12, 0.02, "felt_green", rz=rz)
-    # Raised oak perimeter cushion rails (cleanly above table deck, rotated for any rz)
+    # Raised oak perimeter cushion rails + 6 recessed dark corner/side pocket liners
     mg.box(cx - sa * 0.62, cy + ca * 0.62, z0 + 0.875, 2.50, 0.12, 0.06, "oak", rz=rz)
     mg.box(cx + sa * 0.62, cy - ca * 0.62, z0 + 0.875, 2.50, 0.12, 0.06, "oak", rz=rz)
     mg.box(cx - ca * 1.19, cy - sa * 1.19, z0 + 0.875, 0.12, 1.10, 0.06, "oak", rz=rz)
     mg.box(cx + ca * 1.19, cy + sa * 1.19, z0 + 0.875, 0.12, 1.10, 0.06, "oak", rz=rz)
+    for px in (-1.14, 0.0, 1.14):
+        for py in (-0.56, 0.56):
+            mg.cyl(cx + ca * px - sa * py, cy + sa * px + ca * py, z0 + 0.85, z0 + 0.91, 0.062, "black_metal", segs=12)
     for sx in (-1.04, 1.04):
         for sy in (-0.48, 0.48):
             mg.box(cx + ca * sx - sa * sy, cy + sa * sx + ca * sy, z0 + 0.35, 0.14, 0.14, 0.70, "oak_dark", rz=rz)
-    # Racked billiard balls on felt
-    for bi, (bx, by, mk) in enumerate([(-0.55, 0.0, "white_gloss"), (0.48, 0.0, "gold"),
-                                       (0.56, 0.05, "sushi_orange"), (0.56, -0.05, "fabric_navy"),
-                                       (0.64, 0.0, "black_metal")]):
-        mg.sphere(cx + ca * bx - sa * by, cy + sa * bx + ca * by, z0 + 0.885, 0.03, 0.03, 0.03, mk, segs=8, rings=6)
+    # Full 10-ball triangle rack + cue ball + 2 resting pool cues on side rail!
+    balls = [(-0.62, 0.0, "white_gloss"), (0.44, 0.0, "gold"),
+             (0.51, 0.036, "sushi_orange"), (0.51, -0.036, "fabric_navy"),
+             (0.58, 0.072, "sushi_red"), (0.58, 0.0, "black_metal"), (0.58, -0.072, "sushi_green"),
+             (0.65, 0.108, "fabric_navy"), (0.65, 0.036, "gold"), (0.65, -0.036, "sushi_orange"), (0.65, -0.108, "sushi_red")]
+    for (bx, by, mk) in balls:
+        mg.sphere(cx + ca * bx - sa * by, cy + sa * bx + ca * by, z0 + 0.885, 0.028, 0.028, 0.028, mk, segs=10, rings=6)
+    # Pool cue resting neatly along front rail
+    mg.cyl(cx - ca * 0.25 - sa * 0.62, cy - sa * 0.25 + ca * 0.62, z0 + 0.92 - 0.72, z0 + 0.92 + 0.72, 0.011, "oak", segs=8, ry=math.pi * 0.5, rz=rz)
     # Suspended architectural linear pool-table pendant
     mg.box(cx, cy, z0 + 2.38, 1.65, 0.32, 0.14, "bronze", rz=rz)
     mg.box(cx, cy, z0 + 2.30, 1.56, 0.26, 0.02, "lamp_glow", rz=rz)
@@ -371,25 +416,51 @@ def add_billiards_table(mg, cx, cy, z0, rz=0.0):
 
 
 def add_ping_pong_table(mg, cx, cy, z0, rz=0.0):
-    """Tournament blue ping-pong table w/ white lines, thin net & paddles."""
+    """Tournament blue ping-pong table w/ open fine mesh net, clamped posts, paddles & ball."""
     ca, sa = math.cos(rz), math.sin(rz)
     mg.box(cx, cy, z0 + 0.76, 2.74, 1.52, 0.04, "pingpong_blue", rz=rz)
-    mg.box(cx, cy, z0 + 0.785, 2.70, 0.02, 0.006, "white_gloss", rz=rz)
-    mg.box(cx, cy, z0 + 0.86, 0.014, 1.68, 0.15, "white_gloss", rz=rz)
+    # Crisp white perimeter & center lines
+    mg.box(cx, cy, z0 + 0.784, 2.70, 0.02, 0.005, "white_gloss", rz=rz)
+    # Clamped black steel net posts + thin white top net tape + open fine vertical/horizontal mesh wires!
+    for sy in (-0.82, 0.82):
+        mg.cyl(cx - sa * sy, cy + ca * sy, z0 + 0.74, z0 + 0.935, 0.014, "black_metal", segs=8)
+    mg.box(cx, cy, z0 + 0.928, 0.008, 1.64, 0.016, "white_gloss", rz=rz)
+    for hz in (0.81, 0.85, 0.89):
+        mg.box(cx, cy, z0 + hz, 0.004, 1.62, 0.004, "black_metal", rz=rz)
+    for k in range(-7, 8):
+        sy = k * 0.11
+        mg.box(cx - sa * sy, cy + ca * sy, z0 + 0.855, 0.004, 0.004, 0.135, "black_metal", rz=rz)
+    # Two resting ping-pong paddles & white ball
+    for px, py in ((-0.95, 0.35), (0.95, -0.35)):
+        mg.cyl(cx + ca * px - sa * py, cy + sa * px + ca * py, z0 + 0.785, z0 + 0.80, 0.08, "sushi_red", segs=12)
+        mg.box(cx + ca * (px - 0.11) - sa * py, cy + sa * (px - 0.11) + ca * py, z0 + 0.792, 0.11, 0.026, 0.014, "oak", rz=rz)
+    mg.sphere(cx + ca * 0.55, cy + sa * 0.55, z0 + 0.802, 0.02, 0.02, 0.02, "white_gloss", segs=8, rings=6)
     for sx in (-0.95, 0.95):
         for sy in (-0.52, 0.52):
             mg.cyl(cx + ca * sx - sa * sy, cy + sa * sx + ca * sy, z0 + 0.01, z0 + 0.74, 0.028, "black_metal", segs=8)
 
 
+def add_ceiling_troffer(mg, cx, cy, z_ceil, sx=1.20, sy=0.60, rz=0.0):
+    """Recessed architectural 2x4 LED ceiling troffer flush with ceiling."""
+    mg.box(cx, cy, z_ceil - 0.015, sx + 0.06, sy + 0.06, 0.03, "white_gloss", rz=rz)
+    mg.box(cx, cy, z_ceil - 0.032, sx, sy, 0.012, "lamp_glow", rz=rz)
+
+
+def add_flush_light(mg, cx, cy, z_ceil, r=0.22):
+    """Circular architectural recessed/flush-mount LED ceiling fixture for residential rooms."""
+    mg.cyl(cx, cy, z_ceil - 0.05, z_ceil, r + 0.03, "white_gloss", segs=18)
+    mg.cyl(cx, cy, z_ceil - 0.06, z_ceil - 0.048, r, "lamp_glow", segs=16)
+
+
 def add_potted_plant(mg, cx, cy, z0, scale=1.0, seed=1):
-    """Ceramic architectural indoor planter with sculpted organic foliage."""
+    """Ceramic architectural indoor planter with multi-frond organic botanical foliage."""
     rng = random.Random(seed)
-    mg.cyl(cx, cy, z0 + 0.01, z0 + 0.48 * scale, 0.22 * scale, "white_gloss", segs=14)
-    mg.cyl(cx, cy, z0 + 0.44 * scale, z0 + 0.49 * scale, 0.19 * scale, "mulch", segs=12)
-    for i in range(6):
-        a = i * (2.0 * math.pi / 6.0) + rng.uniform(-0.2, 0.2)
-        ox = cx + math.cos(a) * 0.14 * scale
-        oy = cy + math.sin(a) * 0.14 * scale
-        oz = z0 + (0.72 + rng.uniform(0.0, 0.34)) * scale
-        mg.sphere(ox, oy, oz, 0.16 * scale, 0.14 * scale, 0.10 * scale,
-                  "foliage" if i % 2 == 0 else "foliage_alt", segs=8, rings=6)
+    mg.cyl(cx, cy, z0 + 0.01, z0 + 0.48 * scale, 0.22 * scale, "white_gloss", segs=16)
+    mg.cyl(cx, cy, z0 + 0.44 * scale, z0 + 0.49 * scale, 0.19 * scale, "mulch", segs=14)
+    hues = ("foliage", "foliage_alt", "foliage_hi")
+    for i in range(18):
+        a = rng.uniform(0.0, 2.0 * math.pi)
+        d = rng.uniform(0.03, 0.22) * scale
+        oz = z0 + rng.uniform(0.55, 1.05) * scale
+        s = rng.uniform(0.08, 0.15) * scale
+        mg._leaf_tuft(cx + math.cos(a) * d, cy + math.sin(a) * d, oz, s * 1.2, s * 0.9, s * 0.7, a, hues[i % 3])
