@@ -1,0 +1,37 @@
+{
+  "hull_center": {
+    "lon": -86.924235,
+    "lat": 40.428075,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "height_m": null
+  },
+  "hull_field_w": {
+    "lon": -86.92455,
+    "lat": 40.428075,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "height_m": null
+  },
+  "trec_sw_eave": {
+    "lon": -86.92455,
+    "lat": 40.42826,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "height_m": null
+  },
+  "trec_ridge_mid": {
+    "lon": -86.92428,
+    "lat": 40.42842,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "height_m": null
+  },
+  "fire_stn_roof": {
+    "lon": -86.92395,
+    "lat": 40.42765,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "height_m": null
+  }
+}
