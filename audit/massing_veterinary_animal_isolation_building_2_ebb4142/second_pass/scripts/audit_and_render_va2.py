@@ -26,7 +26,7 @@ SCENE_NAME = f"Building_{ASSET_ID}"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
-OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r02")
+OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r03")
 
 THETA = -0.02208793
 COS_T, SIN_T = math.cos(THETA), math.sin(THETA)
@@ -540,10 +540,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--rev", type=str, default="r03")
     ap.add_argument("--samples", type=int, default=24)
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--height", type=int, default=640)
     args = ap.parse_args(argv)
+
+    global OUT_DIR
+    OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{args.rev}")
 
     res = audit_blend()
     if args.render and not args.audit_only:

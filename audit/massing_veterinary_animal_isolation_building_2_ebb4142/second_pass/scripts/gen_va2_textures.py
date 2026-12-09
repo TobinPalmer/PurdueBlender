@@ -205,6 +205,81 @@ def gen_suite_plaque():
     img.save(OUT / "tex_va2_suite_plaque.png")
 
 
+def gen_scale_lcd():
+    """Digital livestock floor weigh-scale LCD indicator faceplate ('0.0 KG / TARE')."""
+    W, H = 512, 320
+    img = Image.new("RGBA", (W, H), (36, 40, 46, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([10, 10, W - 11, H - 11], outline=(146, 154, 164, 255), width=6)
+    # Header label
+    center_text(d, W, 22, "DIGITAL PLATFORM SCALE  •  MAX 500 KG", get_font(19, True), (208, 216, 226, 255))
+    # Backlit emerald-green LCD readout box
+    d.rectangle([28, 56, W - 28, 206], fill=(20, 62, 46, 255), outline=(124, 168, 148, 255), width=5)
+    d.text((46, 68), "GROSS", fill=(134, 228, 174, 255), font=get_font(20, True))
+    d.text((150, 68), "ZERO", fill=(134, 228, 174, 255), font=get_font(20, True))
+    d.text((242, 68), "TARE", fill=(238, 214, 92, 255), font=get_font(20, True))
+    d.text((346, 68), "STABLE", fill=(134, 228, 174, 255), font=get_font(20, True))
+    center_text(d, W, 102, "0.0 KG", get_font(78, True), (126, 255, 172, 255))
+    # Tactile membrane keypad row below LCD
+    keys = [("ZERO", (42, 104, 152, 255)), ("TARE", (42, 128, 86, 255)), ("HOLD", (166, 112, 28, 255)), ("PRINT", (68, 76, 86, 255))]
+    for i, (lbl, col) in enumerate(keys):
+        kx0 = 32 + i * 116
+        d.rectangle([kx0, 226, kx0 + 100, 286], fill=col, outline=(196, 204, 212, 255), width=3)
+        bb = d.textbbox((0, 0), lbl, font=get_font(22, True))
+        d.text((kx0 + (100 - (bb[2] - bb[0])) // 2, 244), lbl, fill=(246, 248, 250, 255), font=get_font(22, True))
+    img.save(OUT / "tex_va2_scale_lcd.png")
+
+
+def gen_bio_decal():
+    """High-contrast biohazard waste hamper warning decal."""
+    W, H = 384, 384
+    img = Image.new("RGBA", (W, H), (222, 146, 24, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([10, 10, W - 11, H - 11], outline=(24, 24, 26, 255), width=8)
+    center_text(d, W, 26, "BIOHAZARD", get_font(44, True), (20, 22, 24, 255))
+    # Stylized geometric trefoil emblem
+    cx, cy = W // 2, 188
+    d.ellipse([cx - 82, cy - 82, cx + 82, cy + 82], fill=(232, 162, 34, 255), outline=(22, 22, 24, 255), width=6)
+    for k in range(3):
+        a = math.radians(90 + k * 120)
+        ex, ey = cx + int(36 * math.cos(a)), cy - int(36 * math.sin(a))
+        d.ellipse([ex - 30, ey - 30, ex + 30, ey + 30], outline=(20, 20, 22, 255), width=10)
+    d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(232, 162, 34, 255), outline=(20, 20, 22, 255), width=5)
+    d.rectangle([28, 294, W - 28, 352], fill=(24, 26, 28, 255))
+    center_text(d, W, 308, "INFECTIOUS WASTE", get_font(28, True), (242, 206, 72, 255))
+    img.save(OUT / "tex_va2_bio_decal.png")
+
+
+def gen_steam_gauge():
+    """Circular stainless-bezeled autoclave steam pressure/temperature dial gauge."""
+    W, H = 384, 384
+    img = Image.new("RGBA", (W, H), (44, 48, 52, 255))
+    d = ImageDraw.Draw(img)
+    cx, cy = W // 2, H // 2
+    # Outer metallic bezel & crisp white face
+    d.ellipse([8, 8, W - 9, H - 9], fill=(74, 78, 84, 255), outline=(26, 28, 32, 255), width=8)
+    d.ellipse([26, 26, W - 27, H - 27], fill=(244, 245, 242, 255), outline=(36, 40, 44, 255), width=6)
+    # Red high-pressure warning arc (upper-right quadrant)
+    d.arc([48, 48, W - 49, H - 49], start=-55, end=35, fill=(198, 36, 32, 255), width=12)
+    # Graduation tick marks
+    for i in range(13):
+        ang = math.radians(225 - i * 22.5)
+        r0 = 114 if (i % 2 == 0) else 126
+        r1 = 148
+        x0, y0 = cx + int(r0 * math.cos(ang)), cy - int(r0 * math.sin(ang))
+        x1, y1 = cx + int(r1 * math.cos(ang)), cy - int(r1 * math.sin(ang))
+        d.line([(x0, y0), (x1, y1)], fill=(26, 28, 32, 255), width=(6 if i % 2 == 0 else 3))
+    center_text(d, W, 114, "STEAM", get_font(26, True), (34, 40, 48, 255))
+    center_text(d, W, 248, "PSI / °C", get_font(26, True), (34, 40, 48, 255))
+    # Indicator needle pointing cleanly to ~15 PSI operating mark
+    n_ang = math.radians(62)
+    nx, ny = cx + int(118 * math.cos(n_ang)), cy - int(118 * math.sin(n_ang))
+    bx, by = cx - int(32 * math.cos(n_ang)), cy + int(32 * math.sin(n_ang))
+    d.line([(bx, by), (nx, ny)], fill=(196, 28, 28, 255), width=9)
+    d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=(32, 34, 38, 255), outline=(140, 146, 152, 255), width=4)
+    img.save(OUT / "tex_va2_steam_gauge.png")
+
+
 if __name__ == "__main__":
     gen_exterior_plaque()
     gen_bsl2_sign()
@@ -215,4 +290,7 @@ if __name__ == "__main__":
     gen_autoclave_panel()
     gen_hepa_gauge()
     gen_suite_plaque()
-    print("Generated 9 VA2 textures in", OUT)
+    gen_scale_lcd()
+    gen_bio_decal()
+    gen_steam_gauge()
+    print("Generated 12 VA2 textures in", OUT)
