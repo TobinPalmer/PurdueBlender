@@ -2,8 +2,8 @@
   "building_id": "massing_alpha_kappa_lambda_88dda6c",
   "building_name": "Alpha Kappa Lambda (Kappa Chapter House)",
   "address": "417 Waldron Street, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "coordinate_frame_note": "Simple massing retained in campus world coordinates (X east, Y north, Z up in metres from geographic origin 40.4274 N, -86.9137 W; KX=84812.6335 m/deg, KY=111040.0 m/deg). Vertical datum Z = 0.00 m = 189.45 m NAVD88 (East front sidewalk / porch walk apron grade; strict min Z >= 0.00 m per sp_render.py SP_Ground rule).",
   "references": [
     {
@@ -39,7 +39,10 @@
         "White curtains/blinds faintly visible behind Volume 2 2F and 3F sliding windows"
       ],
       "viewpoint": {
-        "world_xy_m": [-373.5, 138.5],
+        "world_xy_m": [
+          -373.5,
+          138.5
+        ],
         "position_basis": "calibrated from monument sign (-377.4, 140.8), chimney (-385.2, 147.0), and background 425 Waldron sightlines",
         "heading_deg": 318.0,
         "camera_height_m": 1.65,
@@ -75,10 +78,13 @@
         "Foyer lighting/reflections through portico glazing"
       ],
       "viewpoint": {
-        "world_xy_m": [-373.0, 137.9],
+        "world_xy_m": [
+          -373.0,
+          137.9
+        ],
         "position_basis": "estimated on East concrete front walk centered on portico axis Y=137.9 m",
         "heading_deg": 271.5,
-        "camera_height_m": 1.70,
+        "camera_height_m": 1.7,
         "perspective": "close frontal eye-level view looking due West up East portico steps"
       }
     },
@@ -106,10 +112,13 @@
         "Interior foyer confirmation of recessed wood entrance door + full-height sidelights + symmetrical flanking 1/1 windows with horizontal blinds"
       ],
       "interior_spaces_shown": [
-        "P3b shows Volume 1 East entry foyer (marble/terrazzo floor, 3 steps up into recessed front door alcove, dark wood trim, flanking 1/1 windows with horizontal venetian blinds; unscored per exterior-only mode)"
+        "P3b shows Volume 1 East entry foyer (polished beige-taupe veined marble floor, 3 risers up into recessed front door alcove, black wrought-iron handrail, dark oak trim, flanking 1/1 windows with horizontal venetian blinds; supplemented by full-height view I1)"
       ],
       "viewpoint": {
-        "world_xy_m": [-380.8, 139.2],
+        "world_xy_m": [
+          -380.8,
+          139.2
+        ],
         "position_basis": "estimated on Volume 1 raised East porch terrace looking ENE past flagpole toward 402 Waldron St",
         "heading_deg": 72.0,
         "camera_height_m": 3.35,
@@ -139,7 +148,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-371.5, 137.9],
+        "world_xy_m": [
+          -371.5,
+          137.9
+        ],
         "position_basis": "estimated on East front walk looking due West at Volume 1 portico",
         "heading_deg": 271.5,
         "camera_height_m": 1.65,
@@ -173,7 +185,10 @@
         "H2b bottom-right inset corner shows interior wood-paneled trophy shelf"
       ],
       "viewpoint": {
-        "world_xy_m": [-376.5, 162.5],
+        "world_xy_m": [
+          -376.5,
+          162.5
+        ],
         "position_basis": "estimated in NE parking lot looking SW into Volume 2 / Volume 3 re-entrant courtyard (H2a) and WSW at Volume 2 East/re-entrant entry (H2b)",
         "heading_deg": 232.0,
         "camera_height_m": 1.65,
@@ -204,7 +219,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-374.0, 126.0],
+        "world_xy_m": [
+          -374.0,
+          126.0
+        ],
         "position_basis": "historical SE oblique of pre-remodel Volume 1 (H3a)",
         "heading_deg": 310.0,
         "camera_height_m": 1.65,
@@ -222,7 +240,7 @@
         "sha256": "de308050c25d8f1b4158cf5ca7d10302c2f2bc7b51e2ad3dd4bc3cb4813c5101"
       },
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage?bbox=-9675741.849,4928419.634,-9675657.849,4928509.634&bboxSR=3857&imageSR=3857&size=1400,1500&format=png&interpolation=RSP_BilinearInterpolation&f=image",
-      "provider": "Indiana Geographic Information Office (IGIO) — Indiana_2013_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Indiana_2013_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
       "author_license": "Public domain State of Indiana orthoimagery",
       "retrieval_date": "2026-12-08",
       "capture_date": "Spring 2013 (leaf-off)",
@@ -232,12 +250,15 @@
       ],
       "features_shown": [
         "Five 3-story vertical paired-window & white-spandrel stacks on Volume 2 West elevation (Y = 145.2, 147.8, 150.4, 153.8, 157.0 m)",
-        "Volume 3 West elevation step-in (~2.1 m East) with 2 vertical window stacks (Y ≈ 162.2 & 169.2 m) and North wall mechanical/hatch projection at X=-396.8, Y=170.4 m",
+        "Volume 3 West elevation step-in (~2.1 m East) with 2 vertical window stacks (Y \u2248 162.2 & 169.2 m) and North wall mechanical/hatch projection at X=-396.8, Y=170.4 m",
         "Exact plan geometry of Volume 1 cross-gable portico, East walk, diagonal monument sign (-377.4, 140.8), flagpole (-378.4, 140.2), South walled patio, and 2 SW ground HVAC condensers"
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-392.0, 150.0],
+        "world_xy_m": [
+          -392.0,
+          150.0
+        ],
         "position_basis": "georeferenced EPSG:3857 3-inch state orthophoto with slight eastward off-nadir relief",
         "heading_deg": 0.0,
         "camera_height_m": null,
@@ -255,7 +276,7 @@
         "sha256": "c6c1c85c562a4c1eb318c43fad78fd03a1e98b23cbcaac18517c64f641be85de"
       },
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675741.849,4928419.634,-9675657.849,4928509.634&bboxSR=3857&imageSR=3857&size=1400,1500&format=png&interpolation=RSP_BilinearInterpolation&f=image",
-      "provider": "Indiana Geographic Information Office (IGIO) — Indiana_2023_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Indiana_2023_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
       "author_license": "Public domain State of Indiana orthoimagery",
       "retrieval_date": "2026-12-08",
       "capture_date": "Spring 2023 (leaf-off)",
@@ -264,13 +285,16 @@
         "south (slight northward off-nadir slant directly resolves Volume 1 South brick wall, SE South-facing cross-gable, 3x2 window bays + attic vent, South patio wall, SW condensers, and Volume 2 South step)"
       ],
       "features_shown": [
-        "Volume 1 South elevation: 3 bays x 2 floors of white-framed windows (X ≈ -393.8, -389.2, -385.8 m) + attic gable louver under SE South cross-gable",
-        "Volume 2 South return wall (Y=142.7 m, X∈[-403.6,-396.1] m): 3rd-floor Neo-Mansard shingle slope + centered vertical window/spandrel stack at X ≈ -399.8 m",
+        "Volume 1 South elevation: 3 bays x 2 floors of white-framed windows (X \u2248 -393.8, -389.2, -385.8 m) + attic gable louver under SE South cross-gable",
+        "Volume 2 South return wall (Y=142.7 m, X\u2208[-403.6,-396.1] m): 3rd-floor Neo-Mansard shingle slope + centered vertical window/spandrel stack at X \u2248 -399.8 m",
         "Current white TPO/PVC membrane roofs across both Volume 2 and Volume 3 (replacing Volume 2's pre-2018 dark EPDM)"
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-392.0, 150.0],
+        "world_xy_m": [
+          -392.0,
+          150.0
+        ],
         "position_basis": "georeferenced EPSG:3857 3-inch state orthophoto with slight northward off-nadir relief",
         "heading_deg": 0.0,
         "camera_height_m": null,
@@ -355,6 +379,246 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": null
+    },
+    {
+      "id": "I1",
+      "kind": "official_chapter_interior_photo",
+      "file_meta": {
+        "id": "I1",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I1_insideakl_2022_winter_cover_east_foyer_full_height.jpg",
+        "bytes": 239841,
+        "width_px": 1560,
+        "height_px": 942,
+        "sha256": "cc06dd22e40355c1044ff668636ca390e0880813072eb140bf0c1a1fe0f7533a"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0048.-InsideAKL-Winter-2022.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, InsideAKL Winter 2022 (Front Cover & p. 2 caption)",
+      "author_license": "Published Alpha Kappa Lambda fraternity magazine photograph; retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "December 2022",
+      "faces_shown": [
+        "interior (Volume 1 Double-Height East Entrance Foyer looking East toward recessed front door and portico clerestory)"
+      ],
+      "features_shown": [
+        "Three veined-marble steps (+1.15 -> +1.78 m) ascending into white recessed entry vestibule",
+        "Honey-oak stained paneled entrance door (overhead hydraulic closer) and vertical sidelights with horizontal blinds",
+        "Wide white-trimmed rectangular dark-tinted glass transom (+3.95..+4.70 m) and 2-pane triangular pedimented gable clerestory (+4.78..+5.55 m)",
+        "Pointed/gable drywall archway reveal and white classical dentil crown cornice (~+5.75 m ceiling)",
+        "Symmetrical flanking 1/1 windows (V1_E1_W1 & V1_E1_W2) with medium-dark stained oak casings and dark horizontal venetian blinds"
+      ],
+      "interior_spaces_shown": [
+        "Volume 1 Double-Height Sunken East Marble Entrance Foyer (Z = +1.15 -> +5.75 m) and flanking +1.78 m parlor alcoves"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -387.4,
+          137.95
+        ],
+        "position_basis": "centered inside Volume 1 East foyer looking due East along portico entrance axis Y=137.95 m",
+        "heading_deg": 88.2,
+        "camera_height_m": 2.65,
+        "perspective": "frontal interior foyer view looking East across sunken marble steps up into double-height clerestory arch"
+      }
+    },
+    {
+      "id": "I2",
+      "kind": "official_chapter_interior_photo_composite",
+      "file_meta": {
+        "id": "I2",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I2_insideakl_2022_spring_chapter_reception_room_and_storefront.jpg",
+        "bytes": 324443,
+        "width_px": 1560,
+        "height_px": 1178,
+        "sha256": "8666a8a2bc1fdd64de91de3255e86158b62d0012c903c6d12f96e27f2a42899f"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, InsideAKL March-April 2022 (printed p. 8 / PDF p. 10, top-right native streams obj82 & obj80)",
+      "author_license": "Published Alpha Kappa Lambda fraternity magazine photographs; retained downscaled for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. February-March 2022",
+      "faces_shown": [
+        "interior (1st-floor Courtyard Reception / Chapter Social Hall looking toward Vol. 2B NE parking-lot storefront door)"
+      ],
+      "features_shown": [
+        "12x12 inch mottled cream-beige commercial VCT tile flooring",
+        "Medium-dark stained oak raised-panel wainscot dado (0.00..1.10 m) with ~0.12 m projecting oak cap ledge and baseboard",
+        "Smooth warm cream painted upper drywall with centered round white wall clock",
+        "White 2x4 suspended acoustic T-bar ceiling (~2.55 m clear) with flush 2x4 LED troffer light panels",
+        "Dark-bronze anodized aluminum commercial glass exit door, overhead closer, rectangular glass transom, and sidelight looking East onto NE parking court (Vol. 2B)"
+      ],
+      "interior_spaces_shown": [
+        "Volume 2 / Volume 3 1st-Floor Courtyard Reception & Chapter Social Hall (Z = +1.05 m) and Vol. 2B NE Storefront Entry (+0.15 m)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -397.5,
+          156.5
+        ],
+        "position_basis": "estimated inside 1F Courtyard Reception Hall looking SE/ENE toward Vol. 2B dark-bronze storefront exit door (X=-391.75, Y=152.85..154.95 m)",
+        "heading_deg": 105.0,
+        "camera_height_m": 2.75,
+        "perspective": "interior eye-level reception views looking toward oak-wainscoted wall and NE courtyard exit door"
+      }
+    },
+    {
+      "id": "I3",
+      "kind": "archival_housing_specification_and_rendering",
+      "file_meta": {
+        "id": "I3",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I3_logos_1969_april_new_houses_kappa_program_and_courtyard.jpg",
+        "bytes": 784554,
+        "width_px": 1540,
+        "height_px": 1353,
+        "sha256": "046f1aa7c5ed97c565c8d06f5e9f3d4f8379b1105b45b6cab7049842a6495599"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0094.-The-Logos-April-1969.pdf & https://akl.org/wp-content/uploads/sites/2017/2025/05/0093.-The-Logos-November-1968.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, The Logos (Vol. 39 No. 1 Nov. 1968 p. 7 & Vol. 39 No. 3 April 1969 p. 17, 'New Houses: Kappa, Purdue')",
+      "author_license": "Open-access Alpha Kappa Lambda historical magazine archive",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "October 1968 - April 1969",
+      "faces_shown": [
+        "east (1968 architectural completion rendering of Volume 2 East chimney & Volume 3 East dormitory facade prior to tree canopy)",
+        "north (Volume 2 North 3-column x 3-story curtain-wall spandrel bay & two-story central entryway)"
+      ],
+      "features_shown": [
+        "Official $300,000 Kappa Chapter house completion report (May 1967 - October 1968, dedicated Oct. 26, 1968)",
+        "Resolves Volume 3 East's southern 3-story dormitory window/spandrel stack (Y \u2248 160.5 m) symmetrical with the northern stack (Y \u2248 167.2 m)"
+      ],
+      "interior_spaces_shown": [
+        "Official program: 64 men housed in two-man study rooms (grouped into 5 study areas) and separate sleeping dormitories; two-story central entryway; large 1st-floor formal living room; lower-level dining and lounge areas"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I4",
+      "kind": "archival_yearbook_interior_photo",
+      "file_meta": {
+        "id": "I4",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I4_purdue_debris_1998_two_story_central_entryway_and_gallery.jpg",
+        "bytes": 761877,
+        "width_px": 1560,
+        "height_px": 1359,
+        "sha256": "49c727b5a3b928ad571f8a5c1b27f9c800e0ffa0650d3526aa98253e72bafdad"
+      },
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/61798/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries Digital Collections (e-Archives), 1998 Purdue Debris Yearbook, p. 251 (pointer 61798)",
+      "author_license": "Purdue University Archives open digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1997-1998",
+      "faces_shown": [
+        "interior (high-angle view from 2F mezzanine gallery looking down into the 1968 Two-Story Central Entryway & 1F living space)"
+      ],
+      "features_shown": [
+        "2nd-floor balcony/gallery walkway surfaced in speckled grey-tan terrazzo tile with ~0.95 m solid white knee-wall guardrail and dark wood cap rail",
+        "1st-floor carpeted living/foyer floor with black baby grand piano beneath wide dropped drywall soffit beam",
+        "Multi-pane geometric patterned/leaded glass interior partition screen and dark-trimmed corridor doorway"
+      ],
+      "interior_spaces_shown": [
+        "Volume 2 Two-Story Central Entryway (Z = +1.05 -> +6.72 m), 2F Terrazzo Gallery (+4.28 m), and 1F Piano / Living Alcove"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -391.2,
+          149.2
+        ],
+        "position_basis": "estimated on 2F central terrazzo gallery looking down into Two-Story Central Entryway",
+        "heading_deg": 65.0,
+        "camera_height_m": 6.0,
+        "perspective": "elevated 2F balcony down-angle across double-height central entryway"
+      }
+    },
+    {
+      "id": "I5",
+      "kind": "archival_yearbook_interior_composite",
+      "file_meta": {
+        "id": "I5",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I5_purdue_debris_1979_1999_parlor_trophy_room_and_wainscot.jpg",
+        "bytes": 303551,
+        "width_px": 1540,
+        "height_px": 1014,
+        "sha256": "862677d4cf68bdffaa8a349a024df93cb4dac8cd44cdb0809a5475c3f6bd0838"
+      },
+      "url": "https://archive.org/details/debris1979purd/page/285 & https://earchives.lib.purdue.edu/digital/iiif/debris/55908/full/max/0/default.jpg",
+      "provider": "Purdue University Archives, 1979 Debris (p. 285, leaf 311) & 1999 Debris (p. 210, pointer 55908)",
+      "author_license": "Open-access digitized Purdue University yearbook archive",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1978-1979 & 1998-1999",
+      "faces_shown": [
+        "interior (1st-floor Trophy Parlor, cased room archway, and AKL Kappa crest wooden podium)"
+      ],
+      "features_shown": [
+        "Vertical grooved wood paneling, smooth plaster upper wall, dark wood trophy shelf/mantle, and wooden shield plaques (1979)",
+        "Wide stained-oak cased opening between 1st-floor parlors and custom stained-wood AKL Kappa Chapter crest podium (1999)"
+      ],
+      "interior_spaces_shown": [
+        "Volume 1 / Volume 2 1st-Floor Trophy Parlor & Formal Living Spaces"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I6",
+      "kind": "archival_basement_and_gfa_reconciliation",
+      "file_meta": {
+        "id": "I6",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I6_logos_1950_fall_basement_kitchen_dining_rec_origin.jpg",
+        "bytes": 300249,
+        "width_px": 1540,
+        "height_px": 715,
+        "sha256": "1114cbc43aabedac9dc2dd198201bf5727a81551fe92fae89133f5a3f6a85b9b"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0053.-The-Logos-Fall-1950.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, The Logos Fall 1950 (p. 4) + Tippecanoe County Assessor Layer 63 (16,406 sq ft)",
+      "author_license": "Open-access Alpha Kappa Lambda magazine archive & public county GIS",
+      "retrieval_date": "2026-10-25 / 2026-12-09",
+      "capture_date": "Fall 1950 & 2018-2025",
+      "faces_shown": [
+        "interior (below-grade lower-level documentation and 4-level GFA reconciliation)"
+      ],
+      "features_shown": [
+        "Documents 417 Waldron St's lower-level kitchen, dining room, and recreation room origin (1950) and reconciles Tippecanoe Assessor FinishLivingArea = 16,406 sq ft (1,524.2 m2)"
+      ],
+      "interior_spaces_shown": [
+        "Below-grade Lower Level (Kitchen, Dining Hall, Chapter/Recreation Lounge \u2014 documented, not modelled below Z=0.00 m per sp_render.py rule)"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I7",
+      "kind": "through_glazing_and_zoning_synthesis",
+      "file_meta": {
+        "id": "I7",
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I7_through_glazing_day_night_and_interior_floor_zoning_diagram.jpg",
+        "bytes": 278725,
+        "width_px": 1560,
+        "height_px": 914,
+        "sha256": "6633137b54e560938dbaed02f35302a2a83fdf6c0740cb88ac2eed4a9cd35907"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0056.-InsideAKL-Winter-2024.pdf & https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "provider": "InsideAKL Winter 2024 (p. 9 bottom-right Fall 2024 night photo) + InsideAKL March-April 2022 (P1) + Calibrated Campus-World Zoning Diagram",
+      "author_license": "Published Alpha Kappa Lambda magazine photographs & derived zoning diagram",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2022-03 & 2024-10..11",
+      "faces_shown": [
+        "east (daylight P1 vs Fall 2024 night-lit Volume 2 East 2F study room window V2_E2_W1 and monument sign)",
+        "interior (calibrated campus-world X/Y/Z slab and room-zoning map)"
+      ],
+      "features_shown": [
+        "Fall 2024 night photo confirms warm cream interior drywall/ceiling, silver center mullion, zero slab-cut, and half-drawn dark curtain inside V2_E2_W1 (+4.90..+6.15 m), plus NE porch corner soffit floodlight",
+        "Calibrated campus-world interior zoning and vertical slab-clearance schedule across Volumes 1, 2, 2B, and 3"
+      ],
+      "interior_spaces_shown": [
+        "Volume 2 East 2F Two-Man Study Room (seen at night through V2_E2_W1) and full house level/zoning synthesis"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -374.2,
+          139.2
+        ],
+        "position_basis": "Fall 2024 night view in front of monument sign (-377.4, 140.8) looking WNW up through V2_E2_W1",
+        "heading_deg": 308.0,
+        "camera_height_m": 1.45,
+        "perspective": "close low-angle night view looking WNW across monument sign into lit 2F study window"
+      }
     }
   ],
   "additional_gis_and_archival_sources": [

@@ -1,8 +1,8 @@
 {
   "building_id": "massing_alpha_kappa_lambda_88dda6c",
-  "building_name": "Alpha Kappa Lambda — Kappa Chapter House (417 Waldron Street)",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "building_name": "Alpha Kappa Lambda \u2014 Kappa Chapter House (417 Waldron Street)",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "coordinate_note": "Simple massing retained in campus world coordinates (metres from 40.4274 N, -86.9137 W; +X East, +Y North, Z=0.00 m at East front sidewalk / walk apron grade = 189.45 m NAVD88). Unreferenced terrestrial photographs have camera positions estimated from pinhole perspective lock against georeferenced 3-inch orthophoto & LiDAR landmarks and are explicitly labeled.",
   "viewpoints": [
     {
@@ -12,13 +12,19 @@
       "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
       "capture_date": "ca. 2022-02..03",
       "retrieval_date": "2026-10-25",
-      "resolution_px": [535, 702],
+      "resolution_px": [
+        535,
+        702
+      ],
       "faces_covered": [
         "east (Volume 2 East 3-story Neo-Mansard wing, stepped brick chimney, AKL wall letters, blind gable pediment, 1st-floor mansard pent, and NE corner of Volume 1)",
         "south (upper South return wall of Volume 2 above Volume 1 roof/cornice)",
         "site_foreground (engraved East face of arched Indiana limestone monument sign, brick piers, and flagpole)"
       ],
-      "camera_position_world_xy_m": [-373.5, 138.5],
+      "camera_position_world_xy_m": [
+        -373.5,
+        138.5
+      ],
       "camera_position_status": "estimated_from_3pt_sightline_alignment (monument sign -377.4,140.8; chimney -385.2,147.0; neighbor 425 Waldron)",
       "camera_height_m": 1.65,
       "distance_m": 14.5,
@@ -34,13 +40,19 @@
       "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
       "capture_date": "ca. 2022-02..03",
       "retrieval_date": "2026-10-25",
-      "resolution_px": [699, 560],
+      "resolution_px": [
+        699,
+        560
+      ],
       "faces_covered": [
         "east (Volume 1 classical fluted-column portico, split-face CMU terrace, metal picket guardrails, 7-riser concrete steps, and recessed 1st-floor entrance/windows)"
       ],
-      "camera_position_world_xy_m": [-373.0, 137.9],
+      "camera_position_world_xy_m": [
+        -373.0,
+        137.9
+      ],
       "camera_position_status": "estimated_on_east_portico_walk_axis",
-      "camera_height_m": 1.70,
+      "camera_height_m": 1.7,
       "distance_m": 7.2,
       "heading_deg": 271.5,
       "perspective": "close frontal eye-level view looking due West up East portico steps",
@@ -54,11 +66,17 @@
       "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
       "capture_date": "ca. 2022-02..03",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [328, 477],
+      "resolution_px": [
+        328,
+        477
+      ],
       "faces_covered": [
         "east (close detail of square fluted portico column, north terrace metal picket railing, flagpole, and West/rear face of monument sign)"
       ],
-      "camera_position_world_xy_m": [-380.8, 139.2],
+      "camera_position_world_xy_m": [
+        -380.8,
+        139.2
+      ],
       "camera_position_status": "estimated_on_elevated_portico_terrace",
       "camera_height_m": 3.35,
       "distance_m": 4.5,
@@ -70,15 +88,21 @@
     {
       "id": "H1",
       "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H1_purdue_debris_2001_remodeled_east_portico.jpg",
-      "provider": "Purdue University Libraries e-Archives — 2001 Debris Yearbook, p. 163 (pointer 55461)",
+      "provider": "Purdue University Libraries e-Archives \u2014 2001 Debris Yearbook, p. 163 (pointer 55461)",
       "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/55461/pct:5,4,65,42/1400,/0/default.jpg",
       "capture_date": "2000-2001",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [1039, 1400],
+      "resolution_px": [
+        1039,
+        1400
+      ],
       "faces_covered": [
         "east (complete 3-bay width of Volume 1 remodeled brick portico, all 4 fluted columns, rear pilasters, recessed entrance alcove, and north/south portico bays)"
       ],
-      "camera_position_world_xy_m": [-371.5, 137.9],
+      "camera_position_world_xy_m": [
+        -371.5,
+        137.9
+      ],
       "camera_position_status": "estimated_on_east_portico_walk_axis",
       "camera_height_m": 1.65,
       "distance_m": 8.8,
@@ -90,16 +114,22 @@
     {
       "id": "H2a",
       "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H2_purdue_debris_1977_1979_northeast_courtyard_facades.jpg",
-      "provider": "Internet Archive / Purdue Archives — 1977 Debris Yearbook, p. 286 (leaf 292)",
+      "provider": "Internet Archive / Purdue Archives \u2014 1977 Debris Yearbook, p. 286 (leaf 292)",
       "url": "https://archive.org/details/debris1977purd/page/286",
       "capture_date": "1976-1977",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [1031, 770],
+      "resolution_px": [
+        1031,
+        770
+      ],
       "faces_covered": [
         "east (Volume 2 East brick wall & chimney; Volume 3 East Neo-Mansard dormitory facade and 3-story window/spandrel/PTAC stack)",
         "north (Volume 2 North 3-story 3-column curtain-wall spandrel bay facing parking lot)"
       ],
-      "camera_position_world_xy_m": [-376.5, 162.5],
+      "camera_position_world_xy_m": [
+        -376.5,
+        162.5
+      ],
       "camera_position_status": "estimated_in_northeast_parking_lot",
       "camera_height_m": 1.65,
       "distance_m": 18.0,
@@ -111,15 +141,21 @@
     {
       "id": "H2b",
       "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H2_purdue_debris_1977_1979_northeast_courtyard_facades.jpg",
-      "provider": "Internet Archive / Purdue Archives — 1979 Debris Yearbook, p. 285 (leaf 311)",
+      "provider": "Internet Archive / Purdue Archives \u2014 1979 Debris Yearbook, p. 285 (leaf 311)",
       "url": "https://archive.org/details/debris1979purd/page/285",
       "capture_date": "1978-1979",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [2577, 1938],
+      "resolution_px": [
+        2577,
+        1938
+      ],
       "faces_covered": [
         "east (Volume 2 chimney stepped limestone shoulder, brick bond, and re-entrant corner 1st-floor storefront entrance door + sidelight + transom + stairwell strip)"
       ],
-      "camera_position_world_xy_m": [-375.5, 149.5],
+      "camera_position_world_xy_m": [
+        -375.5,
+        149.5
+      ],
       "camera_position_status": "estimated_in_parking_lot_south_aisle",
       "camera_height_m": 1.65,
       "distance_m": 11.0,
@@ -131,16 +167,22 @@
     {
       "id": "A1",
       "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/A1_igio_2013_3in_ortho_west_windows_and_grid.jpg",
-      "provider": "Indiana Geographic Information Office (IGIO) — 2013 3-inch Leaf-Off Orthoimagery",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 2013 3-inch Leaf-Off Orthoimagery",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
       "capture_date": "2013-03..04",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [1600, 1065],
+      "resolution_px": [
+        1600,
+        1065
+      ],
       "faces_covered": [
         "roof (complete overhead plan of Volumes 1, 2, 3, portico, terrace, monument sign, flagpole, and rooftop curbs)",
         "west (off-nadir slant resolves all 5 three-story window/spandrel stacks on Volume 2 West wall and 2 stacks on Volume 3 West wall)"
       ],
-      "camera_position_world_xy_m": [-392.0, 150.0],
+      "camera_position_world_xy_m": [
+        -392.0,
+        150.0
+      ],
       "camera_position_status": "georeferenced_epsg3857_orthophoto",
       "camera_height_m": null,
       "distance_m": null,
@@ -152,16 +194,22 @@
     {
       "id": "A2",
       "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/A2_igio_2023_3in_ortho_south_elevation_and_grid.jpg",
-      "provider": "Indiana Geographic Information Office (IGIO) — 2023 3-inch Leaf-Off Orthoimagery",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 2023 3-inch Leaf-Off Orthoimagery",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
       "capture_date": "2023-03..04",
       "retrieval_date": "2026-12-08",
-      "resolution_px": [1600, 1065],
+      "resolution_px": [
+        1600,
+        1065
+      ],
       "faces_covered": [
         "roof (current white TPO membranes on Volumes 2 & 3, dark charcoal Neo-Mansard skirts, and Volume 1 cross-gable/hip shingle roofs)",
         "south (off-nadir slant resolves Volume 1 South brick facade, SE South cross-gable, 3x2 window bays + attic louver, South walled patio, SW HVAC condensers, and Volume 2 South step)"
       ],
-      "camera_position_world_xy_m": [-392.0, 150.0],
+      "camera_position_world_xy_m": [
+        -392.0,
+        150.0
+      ],
       "camera_position_status": "georeferenced_epsg3857_orthophoto",
       "camera_height_m": null,
       "distance_m": null,
@@ -169,6 +217,110 @@
       "perspective": "3-inch overhead aerial with ~8 deg northward off-nadir slant",
       "lighting": "bright sunlit leaf-off spring daylight",
       "limitations": "Deciduous tree crown branches partially cross SE portico corner; North wall (Y=170.4 m) faces away from northward sensor tilt."
+    },
+    {
+      "id": "I1",
+      "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I1_insideakl_2022_winter_cover_east_foyer_full_height.jpg",
+      "provider": "InsideAKL Magazine (Winter 2022, Front Cover & p. 2)",
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0048.-InsideAKL-Winter-2022.pdf",
+      "capture_date": "2022-12",
+      "retrieval_date": "2026-12-09",
+      "resolution_px": [
+        1560,
+        942
+      ],
+      "faces_covered": [
+        "interior_foyer_east (full double-height Volume 1 East marble foyer, 3 marble steps, front door + sidelights, rectangular & triangular gable transoms, dentil cornice, and flanking 1/1 windows)"
+      ],
+      "camera_position_world_xy_m": [
+        -387.4,
+        137.95
+      ],
+      "camera_position_status": "estimated_inside_vol1_sunken_east_foyer",
+      "camera_height_m": 2.65,
+      "distance_m": 3.5,
+      "heading_deg": 88.2,
+      "perspective": "frontal interior foyer view looking due East",
+      "lighting": "warm indoor evening illumination",
+      "limitations": "Chapter members stand on marble steps; upper transoms, gable archway, dentil cornice, and flanking oak-trimmed windows are completely unobstructed."
+    },
+    {
+      "id": "I2",
+      "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I2_insideakl_2022_spring_chapter_reception_room_and_storefront.jpg",
+      "provider": "InsideAKL Magazine (March-April 2022, PDF p. 10, streams obj82 & obj80)",
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "capture_date": "ca. 2022-02..03",
+      "retrieval_date": "2026-12-09",
+      "resolution_px": [
+        1560,
+        1178
+      ],
+      "faces_covered": [
+        "interior_reception_1f (12x12 VCT floor, stained-oak raised-panel wainscot dado & ledge, cream upper drywall, 2x4 acoustic ceiling w/ LED troffers, and Vol. 2B dark-bronze storefront exit door)"
+      ],
+      "camera_position_world_xy_m": [
+        -397.5,
+        156.5
+      ],
+      "camera_position_status": "estimated_inside_1f_courtyard_reception_room",
+      "camera_height_m": 2.75,
+      "distance_m": 5.5,
+      "heading_deg": 105.0,
+      "perspective": "interior eye-level reception views looking toward NE parking-lot storefront exit",
+      "lighting": "flush 2x4 LED troffer illumination + East courtyard daylight through storefront glass",
+      "limitations": "Standing attendees partially screen lower floor center; floor tile, wainscot dado/ledge, wall clock, ceiling grid, and storefront door/transom are clearly resolved."
+    },
+    {
+      "id": "I4",
+      "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I4_purdue_debris_1998_two_story_central_entryway_and_gallery.jpg",
+      "provider": "Purdue University Libraries e-Archives \u2014 1998 Debris Yearbook, p. 251 (pointer 61798)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/61798/full/max/0/default.jpg",
+      "capture_date": "1997-1998",
+      "retrieval_date": "2026-12-09",
+      "resolution_px": [
+        1560,
+        1359
+      ],
+      "faces_covered": [
+        "interior_central_entryway (1968 Two-Story Central Entryway, 2F speckled terrazzo gallery walkway & knee-wall rail, 1F baby grand piano under dropped soffit, and patterned leaded-glass screen)"
+      ],
+      "camera_position_world_xy_m": [
+        -391.2,
+        149.2
+      ],
+      "camera_position_status": "estimated_on_2f_central_terrazzo_gallery",
+      "camera_height_m": 6.0,
+      "distance_m": 4.8,
+      "heading_deg": 65.0,
+      "perspective": "elevated 2F balcony down-angle into double-height central entryway",
+      "lighting": "indoor flash (monochrome halftone)",
+      "limitations": "Group portrait fills lower stair/floor center; 2F terrazzo gallery, knee-wall rail, dropped soffit, grand piano, patterned glass screen, and doorway are resolved."
+    },
+    {
+      "id": "I7B",
+      "source_file": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/I7_through_glazing_day_night_and_interior_floor_zoning_diagram.jpg",
+      "provider": "InsideAKL Magazine (Winter 2024, p. 9 bottom-right)",
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0056.-InsideAKL-Winter-2024.pdf",
+      "capture_date": "2024-10..11",
+      "retrieval_date": "2026-12-09",
+      "resolution_px": [
+        1560,
+        914
+      ],
+      "faces_covered": [
+        "east (monument sign at night, NE porch soffit floodlight, and night-lit interior of Volume 2 East 2F study room through V2_E2_W1)"
+      ],
+      "camera_position_world_xy_m": [
+        -374.2,
+        139.2
+      ],
+      "camera_position_status": "estimated_in_front_of_monument_sign",
+      "camera_height_m": 1.45,
+      "distance_m": 12.5,
+      "heading_deg": 308.0,
+      "perspective": "low-angle night oblique looking WNW across monument sign into lit 2F window",
+      "lighting": "night flash + warm interior study-room ceiling light",
+      "limitations": "Night exposure; confirms cream interior study-room walls/ceiling, silver center mullion, zero slab-cut, and dark curtain on right pane."
     }
   ]
 }
