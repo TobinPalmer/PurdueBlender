@@ -2,8 +2,8 @@
   "building_id": "massing_house_301840872_582df9d",
   "building_name": "Delta Gamma Sorority — Beta Iota Chapter (SODG)",
   "address": "303 Waldron Street, West Lafayette, IN 47906",
-  "compiled": "2026-12-08",
-  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7)",
+  "compiled": "2026-12-09",
+  "compiled_by": "Rossen second-pass research agents (2026-12-08 exterior pass + 2026-12-09 interior layout & through-glazing pass)",
   "local_frame": "Campus world coordinates directly (kind = massing, placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above adopted reference base grade Z0 = 188.714 m NAVD88 / 619.14 ftUS at the East Waldron Street sidewalk). NW corner of W. 3rd Street (South) and N. Waldron Street (East); West rear alley faces Bechtel Innovation Design Center (BIDC, 1090 3rd St); North 10-stall parking lot borders Kappa Kappa Gamma (325 Waldron St).",
   "sources": [
     {
@@ -16,15 +16,27 @@
       "license": "Public domain (State of Indiana open GIS orthophotography)",
       "retrieved": "2026-12-08",
       "capture_date": "2013 spring leaf-off (left) & 2023-02-11 leaf-off (right; Esri/IGIO citation OBJECTID 1294854, SRC_RES=0.0762 m, SRC_ACC=0.15 m)",
-      "faces": ["roof (perimeter brown shingle hip slopes, flat black EPDM central deck, 4 white dome skylights, NE & SE brick chimneys, East curved barrel dormer, SW & NW cross-gables)", "East raised front patio & central 6-riser steps", "West rear canopy & L-shaped concrete ADA ramp", "South AC condensers & SE lawn anchor/sign"],
+      "faces": [
+        "roof (perimeter brown shingle hip slopes, flat black EPDM central deck, 4 white dome skylights, NE & SE brick chimneys, East curved barrel dormer, SW & NW cross-gables)",
+        "East raised front patio & central 6-riser steps",
+        "West rear canopy & L-shaped concrete ADA ramp",
+        "South AC condensers & SE lawn anchor/sign"
+      ],
       "viewpoint": {
         "type": "orthophoto_pair_with_campus_xy_rulers",
-        "approx_campus_xyz_m": [-391.0, 14.5, 600.0],
+        "approx_campus_xyz_m": [
+          -391.0,
+          14.5,
+          600.0
+        ],
         "heading_deg": 0.0,
         "height_m": 600.0
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s01_igio_2013_2023_ortho_1m_rulers.jpg",
-      "size_px": [1600, 800],
+      "size_px": [
+        1600,
+        800
+      ],
       "bytes": 228274,
       "sha256": "7ec07c754d2e942ee487c5dc5f1867d21b51cd44accb2b526caf58731dbb1636"
     },
@@ -37,15 +49,25 @@
       "license": "Public domain (State of Indiana open GIS orthophotography)",
       "retrieved": "2026-12-08",
       "capture_date": "2005, 2013, 2018, and 2023-02-11",
-      "faces": ["roof & site evolution 2005-2023", "surrounding context (3rd & Waldron Motion P, bollards, BIDC to West, HAGL to SW, PGU to SE, 325 Waldron to North)"],
+      "faces": [
+        "roof & site evolution 2005-2023",
+        "surrounding context (3rd & Waldron Motion P, bollards, BIDC to West, HAGL to SW, PGU to SE, 325 Waldron to North)"
+      ],
       "viewpoint": {
         "type": "orthophoto_multiyear_context",
-        "approx_campus_xyz_m": [-391.0, 14.5, 600.0],
+        "approx_campus_xyz_m": [
+          -391.0,
+          14.5,
+          600.0
+        ],
         "heading_deg": 0.0,
         "height_m": 600.0
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s02_igio_multiyear_2005_2023_context.jpg",
-      "size_px": [1520, 760],
+      "size_px": [
+        1520,
+        760
+      ],
       "bytes": 266564,
       "sha256": "740e6c756ca085f3a93e10ab7b3cd0b4efe0907f735905d68abbc40485428348"
     },
@@ -58,16 +80,31 @@
       "license": "Public domain",
       "retrieved": "2026-12-08",
       "capture_date": "2018-04-20 (LAS header 2018-10-19; EPSG:2966 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
-      "faces": ["all roof slopes & flat EPDM central deck", "SW & NW cross-gables", "East barrel dormer", "NE & SE chimneys & skylights", "East raised front patio", "West rear canopy & ADA ramp", "directional street/alley/parking grades"],
+      "faces": [
+        "all roof slopes & flat EPDM central deck",
+        "SW & NW cross-gables",
+        "East barrel dormer",
+        "NE & SE chimneys & skylights",
+        "East raised front patio",
+        "West rear canopy & ADA ramp",
+        "directional street/alley/parking grades"
+      ],
       "viewpoint": {
         "type": "airborne_lidar",
-        "approx_campus_xyz_m": [-391.0, 14.5, 1200.0],
+        "approx_campus_xyz_m": [
+          -391.0,
+          14.5,
+          1200.0
+        ],
         "heading_deg": null,
         "height_m": 1200.0
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s03_lidar_3dep_2018_planes_and_sections.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301840872_582df9d/refs/dg_lidar_2018_crop.npz",
-      "size_px": [1500, 950],
+      "size_px": [
+        1500,
+        950
+      ],
       "bytes": 442440,
       "sha256": "0678c1654a38bd4481c4858e33e3400be90e3430b50653da67241839cfc077c1"
     },
@@ -81,15 +118,28 @@
       "license": "(c) Purdue University; official public press release photograph; downscaled research snapshot (2580x1720 raw cached)",
       "retrieved": "2026-12-08",
       "capture_date": "Summer 2020 (Third Street Student Success Corridor completion)",
-      "faces": ["South elevation (E00: 1990 West addition bays, eave step, white-louvered SW cross-gable, 4 AC condensers, SE blue spruce)", "East elevation (E13: 3 shuttered Georgian bays; E06-E12: 3-bay taupe stucco pavilion, curved barrel dormer, arched fanlight, doors; E04: NE brick wing)", "East raised patio, brick retaining walls, 6-riser steps & handrails", "Roof (brown shingles, flat black EPDM deck, 4 white dome skylights, roof vents, SE & NE red-brick chimneys)", "Site context (SE 'DELTA GAMMA' brick sign, lawn anchor, Motion P intersection)"],
+      "faces": [
+        "South elevation (E00: 1990 West addition bays, eave step, white-louvered SW cross-gable, 4 AC condensers, SE blue spruce)",
+        "East elevation (E13: 3 shuttered Georgian bays; E06-E12: 3-bay taupe stucco pavilion, curved barrel dormer, arched fanlight, doors; E04: NE brick wing)",
+        "East raised patio, brick retaining walls, 6-riser steps & handrails",
+        "Roof (brown shingles, flat black EPDM deck, 4 white dome skylights, roof vents, SE & NE red-brick chimneys)",
+        "Site context (SE 'DELTA GAMMA' brick sign, lawn anchor, Motion P intersection)"
+      ],
       "viewpoint": {
         "type": "elevated_oblique_photo",
-        "approx_campus_xyz_m": [-314.0, -28.0, 17.5],
+        "approx_campus_xyz_m": [
+          -314.0,
+          -28.0,
+          17.5
+        ],
         "heading_deg": 298.0,
         "height_m": 17.5
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s04_purdue_news_2020_elevated_se_hero.jpg",
-      "size_px": [1600, 1067],
+      "size_px": [
+        1600,
+        1067
+      ],
       "bytes": 635223,
       "sha256": "6575ca0c8ee607d93702b1b178a961c1f9d893c2358028ef6ee3e27d62153f09"
     },
@@ -102,15 +152,28 @@
       "license": "(c) Purdue University; derived research calibration crop",
       "retrieved": "2026-12-08",
       "capture_date": "Summer 2020",
-      "faces": ["South elevation (E00) eave step & cross-gable louver detail", "SE brick wing East face (E13) all 3 shuttered bays", "Central stucco pavilion & curved black standing-seam barrel dormer", "NE brick wing East face (E04) southern bay", "SE & NE chimneys & 4 skylight domes"],
+      "faces": [
+        "South elevation (E00) eave step & cross-gable louver detail",
+        "SE brick wing East face (E13) all 3 shuttered bays",
+        "Central stucco pavilion & curved black standing-seam barrel dormer",
+        "NE brick wing East face (E04) southern bay",
+        "SE & NE chimneys & 4 skylight domes"
+      ],
       "viewpoint": {
         "type": "elevated_oblique_1to1_crop",
-        "approx_campus_xyz_m": [-314.0, -28.0, 17.5],
+        "approx_campus_xyz_m": [
+          -314.0,
+          -28.0,
+          17.5
+        ],
         "heading_deg": 298.0,
         "height_m": 17.5
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s05_purdue_news_2020_south_east_detail.jpg",
-      "size_px": [1000, 540],
+      "size_px": [
+        1000,
+        540
+      ],
       "bytes": 264338,
       "sha256": "47be889bb24e2be2de88ddb33e2cd1bcde230b3e6b7d916e4b877a7e5b14a794"
     },
@@ -124,15 +187,29 @@
       "license": "Copyright reserved; downscaled research comparison snapshot (2744x3662 raw cached)",
       "retrieved": "2026-12-08",
       "capture_date": "2018-02 (winter overcast neutral daylight)",
-      "faces": ["Central 3-bay Neo-Georgian stucco pavilion (Edges E06-E12)", "Curved barrel dormer & semi-elliptical leaded fanlight window", "3-part L2 center window & 3x4-muntin L2 flanking windows", "Gold/brass 'Δ Γ' relief letters & black wall floodlight", "Keystone molded white entablatures, leaded bevelled transoms & twin black coach lanterns", "East brick patio wall, precast concrete coping & carved '303' Indiana limestone plaque"],
+      "faces": [
+        "Central 3-bay Neo-Georgian stucco pavilion (Edges E06-E12)",
+        "Curved barrel dormer & semi-elliptical leaded fanlight window",
+        "3-part L2 center window & 3x4-muntin L2 flanking windows",
+        "Gold/brass 'Δ Γ' relief letters & black wall floodlight",
+        "Keystone molded white entablatures, leaded bevelled transoms & twin black coach lanterns",
+        "East brick patio wall, precast concrete coping & carved '303' Indiana limestone plaque"
+      ],
       "viewpoint": {
         "type": "ground_photo_closeup_frontal_east",
-        "approx_campus_xyz_m": [-368.5, 13.8, 1.55],
+        "approx_campus_xyz_m": [
+          -368.5,
+          13.8,
+          1.55
+        ],
         "heading_deg": 271.0,
         "height_m": 1.55
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s06_chapter_2018_east_pavilion_303_closeup.jpg",
-      "size_px": [1199, 1600],
+      "size_px": [
+        1199,
+        1600
+      ],
       "bytes": 362844,
       "sha256": "a4f2cd0215b97aa7925271137b8cd499cf73492a996ee2e24ab5695201636de1"
     },
@@ -146,15 +223,28 @@
       "license": "Copyright reserved; research comparison snapshot",
       "retrieved": "2026-12-08",
       "capture_date": "c. 2017-2018 recruitment/Bid Day",
-      "faces": ["Full central 3-bay stucco pavilion (E06-E12)", "NE red-brick wing East face (E04: L2 12-light/6-over-6 windows, white 2-panel shutters, L1 windows, white-framed basement window at grade)", "SE red-brick wing inner bay (E13)", "Bronze/black downspouts at V13 & V06 brick-to-stucco junctions", "East brick patio wall & coping"],
+      "faces": [
+        "Full central 3-bay stucco pavilion (E06-E12)",
+        "NE red-brick wing East face (E04: L2 12-light/6-over-6 windows, white 2-panel shutters, L1 windows, white-framed basement window at grade)",
+        "SE red-brick wing inner bay (E13)",
+        "Bronze/black downspouts at V13 & V06 brick-to-stucco junctions",
+        "East brick patio wall & coping"
+      ],
       "viewpoint": {
         "type": "ground_photo_frontal_east",
-        "approx_campus_xyz_m": [-364.5, 14.2, 1.65],
+        "approx_campus_xyz_m": [
+          -364.5,
+          14.2,
+          1.65
+        ],
         "heading_deg": 271.0,
         "height_m": 1.65
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s07_chapter_2018_east_full_frontal.jpg",
-      "size_px": [896, 602],
+      "size_px": [
+        896,
+        602
+      ],
       "bytes": 218904,
       "sha256": "f9bf01365d985a2c02e8cdf9ae4d2a279590533a8f8f6e6803b3c0b697785aa6"
     },
@@ -168,15 +258,25 @@
       "license": "(c) Purdue Panhellenic Association; downscaled research snapshot",
       "retrieved": "2026-12-08",
       "capture_date": "c. 2024-2026",
-      "faces": ["Bottom-left panel: close-up of current warm-greige central entry double doors (E09), leaded 3-arch transom, keystone entablature, twin black coach lanterns, wall floodlight, and flanking recessed doors (E11 & E07)", "Top-left panel: East porch red-brick retaining wall, limestone coping & SE brick wing"],
+      "faces": [
+        "Bottom-left panel: close-up of current warm-greige central entry double doors (E09), leaded 3-arch transom, keystone entablature, twin black coach lanterns, wall floodlight, and flanking recessed doors (E11 & E07)",
+        "Top-left panel: East porch red-brick retaining wall, limestone coping & SE brick wing"
+      ],
       "viewpoint": {
         "type": "ground_photo_porch_closeup",
-        "approx_campus_xyz_m": [-374.5, 14.2, 1.60],
+        "approx_campus_xyz_m": [
+          -374.5,
+          14.2,
+          1.6
+        ],
         "heading_deg": 271.0,
-        "height_m": 1.60
+        "height_m": 1.6
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s08_panhellenic_2026_entrance_and_porch.jpg",
-      "size_px": [1112, 599],
+      "size_px": [
+        1112,
+        599
+      ],
       "bytes": 202435,
       "sha256": "1659212235ae5f67434ce135fe8b078473ccc203564123098bd1a1725b21eedd"
     },
@@ -190,15 +290,24 @@
       "license": "Copyright reserved; research comparison snapshot",
       "retrieved": "2026-12-08",
       "capture_date": "2014-08 (Bid Day 2014)",
-      "faces": ["1959 brick wing L1 windows close-up: polychrome red face brick with dark purple-black clinker headers & crisp white mortar, rowlock brick sill, recessed white paneled wood spandrel apron under 8-over-8 / 6-over-6 Georgian sash, and white 2-panel Georgian shutters"],
+      "faces": [
+        "1959 brick wing L1 windows close-up: polychrome red face brick with dark purple-black clinker headers & crisp white mortar, rowlock brick sill, recessed white paneled wood spandrel apron under 8-over-8 / 6-over-6 Georgian sash, and white 2-panel Georgian shutters"
+      ],
       "viewpoint": {
         "type": "ground_photo_wall_closeup",
-        "approx_campus_xyz_m": [-375.5, 5.0, 1.50],
+        "approx_campus_xyz_m": [
+          -375.5,
+          5.0,
+          1.5
+        ],
         "heading_deg": 271.0,
-        "height_m": 1.50
+        "height_m": 1.5
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s09_chapter_2014_brick_window_shutter_detail.jpg",
-      "size_px": [750, 1334],
+      "size_px": [
+        750,
+        1334
+      ],
       "bytes": 194078,
       "sha256": "865081fc63839e138396c8cb2f8fb90d3dcfbf98433682b1559de5da1a701ec2"
     },
@@ -212,15 +321,26 @@
       "license": "Public domain IGIO orthophotos + downscaled architectural portfolio comparison crop",
       "retrieved": "2026-12-08",
       "capture_date": "2013 spring (West strip), 2023-02-11 (South strip), c. 2018 (BIDC dusk photo)",
-      "faces": ["West rear facade (E01-E02, 29.49 m: 9-10 upper window bays, rear entry canopy at Y=10.0-11.5 m, L-shaped concrete ADA ramp at Y=11.5-19.8 m)", "South facade (E00, 22.44 m: all window bays & 4 AC condensers)", "SW corner & West hip/gable silhouette from 3rd & Russell St"],
+      "faces": [
+        "West rear facade (E01-E02, 29.49 m: 9-10 upper window bays, rear entry canopy at Y=10.0-11.5 m, L-shaped concrete ADA ramp at Y=11.5-19.8 m)",
+        "South facade (E00, 22.44 m: all window bays & 4 AC condensers)",
+        "SW corner & West hip/gable silhouette from 3rd & Russell St"
+      ],
       "viewpoint": {
         "type": "offnadir_aerial_strips_and_west_ground_context",
-        "approx_campus_xyz_m": [-455.0, -18.0, 1.70],
+        "approx_campus_xyz_m": [
+          -455.0,
+          -18.0,
+          1.7
+        ],
         "heading_deg": 78.0,
-        "height_m": 1.70
+        "height_m": 1.7
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s10_west_and_south_offnadir_and_bidc_view.jpg",
-      "size_px": [1500, 1270],
+      "size_px": [
+        1500,
+        1270
+      ],
       "bytes": 232336,
       "sha256": "23d4b84138fa63ce111fda009b062f8509874cc3c01ec826fb1ce868a827ec0e"
     },
@@ -234,15 +354,26 @@
       "license": "Public university digital archive; educational/research use",
       "retrieved": "2026-12-08",
       "capture_date": "1959-1960 (left) and 1976-1977 (right)",
-      "faces": ["Original 1959 South Brick Wing (E00 east half & E13 3 shuttered bays)", "Original 1959 North Brick Wing (E04 & courtyard bays)", "Pre-infill open East courtyard & 2-story white stucco recessed center bar"],
+      "faces": [
+        "Original 1959 South Brick Wing (E00 east half & E13 3 shuttered bays)",
+        "Original 1959 North Brick Wing (E04 & courtyard bays)",
+        "Pre-infill open East courtyard & 2-story white stucco recessed center bar"
+      ],
       "viewpoint": {
         "type": "archival_ground_photos",
-        "approx_campus_xyz_m": [-358.0, -12.0, 1.60],
+        "approx_campus_xyz_m": [
+          -358.0,
+          -12.0,
+          1.6
+        ],
         "heading_deg": 308.0,
-        "height_m": 1.60
+        "height_m": 1.6
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s11_debris_1960_1977_original_ushaped_house.jpg",
-      "size_px": [1580, 560],
+      "size_px": [
+        1580,
+        560
+      ],
       "bytes": 183909,
       "sha256": "88e6f34d8ed926daf7caba895318e2117da8228f20de68d446577395e1ce781c"
     },
@@ -260,15 +391,26 @@
       "license": "Public university digital archive; educational/research use",
       "retrieved": "2026-12-08",
       "capture_date": "1972, 1990, 1993, and Fall 1999",
-      "faces": ["1959 brick wing staggered corner quoins, 8-over-8 sash & 2-panel wood spandrel aprons (1972)", "East front steps, handrails, '303' carved limestone plaque & 'Δ Γ' brick emblem (1993 & 2000)", "Completed Neo-Georgian stucco courtyard infill transoms (Fall 1999)"],
+      "faces": [
+        "1959 brick wing staggered corner quoins, 8-over-8 sash & 2-panel wood spandrel aprons (1972)",
+        "East front steps, handrails, '303' carved limestone plaque & 'Δ Γ' brick emblem (1993 & 2000)",
+        "Completed Neo-Georgian stucco courtyard infill transoms (Fall 1999)"
+      ],
       "viewpoint": {
         "type": "archival_multi_view_sheet",
-        "approx_campus_xyz_m": [-366.0, 14.2, 1.60],
+        "approx_campus_xyz_m": [
+          -366.0,
+          14.2,
+          1.6
+        ],
         "heading_deg": 271.0,
-        "height_m": 1.60
+        "height_m": 1.6
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s12_debris_1972_1990_1993_2000_evolution.jpg",
-      "size_px": [1550, 1100],
+      "size_px": [
+        1550,
+        1100
+      ],
       "bytes": 451644,
       "sha256": "c64ad699a264a1a5e8843b6d1e7bffdf83be7e617c7ae59a8a9b59a73f6f1c8b"
     },
@@ -281,7 +423,9 @@
       "license": "Public institutional governance document",
       "retrieved": "2026-12-08",
       "capture_date": "2025-11-13 / Approved 2025-12-12",
-      "faces": ["Campus block & parcel confirmation: 303 Waldron St (0.36 ac) + 401 Waldron St lot (0.14 ac) acquired for $8.3M and leased back to Beta Iota of Delta Gamma while new house is planned at 500 N. Russell / 503 Waldron"],
+      "faces": [
+        "Campus block & parcel confirmation: 303 Waldron St (0.36 ac) + 401 Waldron St lot (0.14 ac) acquired for $8.3M and leased back to Beta Iota of Delta Gamma while new house is planned at 500 N. Russell / 503 Waldron"
+      ],
       "viewpoint": {
         "type": "official_campus_map_and_resolution",
         "approx_campus_xyz_m": null,
@@ -290,7 +434,10 @@
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s13_purdue_bot_2025_exhibit_a_map.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301840872_582df9d/refs/purdue_bot_delta_gamma_real_estate_111325.pdf",
-      "size_px": [1000, 880],
+      "size_px": [
+        1000,
+        880
+      ],
       "bytes": 119562,
       "sha256": "ab5e528446aaf97b9f6ae27cdba29ca4a14176b6d292287252a22c233504b4d7"
     },
@@ -303,15 +450,24 @@
       "license": "Copyright reserved; downscaled research overview (noted per brief 1.6 exterior_only rule)",
       "retrieved": "2026-12-08",
       "capture_date": "2018-02",
-      "faces": ["Interior spaces noted for brief 1.6 & exterior glazing backing: proves white 1-inch horizontal mini-blinds behind bedroom sash windows and warm interior lighting in main-floor lounge"],
+      "faces": [
+        "Interior spaces noted for brief 1.6 & exterior glazing backing: proves white 1-inch horizontal mini-blinds behind bedroom sash windows and warm interior lighting in main-floor lounge"
+      ],
       "viewpoint": {
         "type": "interior_reference_collage",
-        "approx_campus_xyz_m": [-390.0, 14.5, 2.5],
+        "approx_campus_xyz_m": [
+          -390.0,
+          14.5,
+          2.5
+        ],
         "heading_deg": null,
         "height_m": 2.5
       },
       "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s14_interior_evidence_2018_overview.jpg",
-      "size_px": [1060, 820],
+      "size_px": [
+        1060,
+        820
+      ],
       "bytes": 254338,
       "sha256": "9e6c751be9fa843fbe59e4da8361c283d2b8bcbfafe0c7e3daac420bb3ca26cb"
     },
@@ -324,10 +480,16 @@
       "license": "Public ArcGIS FeatureServer record",
       "retrieved": "2026-10-28 (verified 2026-12-08)",
       "capture_date": "Current campus GIS dataset",
-      "faces": ["14-vertex building wall perimeter (22.44 m E-W x 29.50 m N-S, 657.41 m2 campus XY area) including the exact 0.55-0.64 m stepped central East entrance pavilion (Edges E06-E12)"],
+      "faces": [
+        "14-vertex building wall perimeter (22.44 m E-W x 29.50 m N-S, 657.41 m2 campus XY area) including the exact 0.55-0.64 m stepped central East entrance pavilion (Edges E06-E12)"
+      ],
       "viewpoint": {
         "type": "vector_footprint",
-        "approx_campus_xyz_m": [-384.78, 15.12, 0.0],
+        "approx_campus_xyz_m": [
+          -384.78,
+          15.12,
+          0.0
+        ],
         "heading_deg": null,
         "height_m": null
       },
@@ -342,7 +504,9 @@
       "license": "Public domain state government record",
       "retrieved": "2026-10-28 (decoded 2026-12-08)",
       "capture_date": "2026-04",
-      "faces": ["Confirms 303 Waldron St scale and floor count: nearly 18,000 GSF residential property with two stories and a basement (superseding Purdue GIS placeholder NUM_LEVELS=1)"],
+      "faces": [
+        "Confirms 303 Waldron St scale and floor count: nearly 18,000 GSF residential property with two stories and a basement (superseding Purdue GIS placeholder NUM_LEVELS=1)"
+      ],
       "viewpoint": {
         "type": "state_budget_record",
         "approx_campus_xyz_m": null,
@@ -350,6 +514,289 @@
         "height_m": null
       },
       "local_path": "audit/delta_gamma_fid783/sources/indiana_state_budget_committee_april_2026_minutes.pdf"
+    },
+    {
+      "id": "S17",
+      "title": "2018 Chapter Blog Formal Banquet Dining Hall Photographs — Twin Chandeliers, Structural Pilaster Bay, Reclaimed Plank Wall, 16-Lite French Doors & Window Blinds",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/08/senior-dinners/",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/group-e1518114318758.jpg",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/speech-e1518113463616.jpg",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/dg-dessert-e1518113848602.jpg"
+      ],
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison plate (3028x4032 raw cached)",
+      "retrieved": "2026-12-08 (staged for interior pass 2026-12-09)",
+      "capture_date": "2018-02",
+      "faces": [
+        "Interior Level 1 — Formal Banquet Dining Hall (Room 102): two coffered ceiling bays divided by wide white structural pilasters & cross-beam (1959/1990 bearing seam), twin 12-light brushed-nickel candelabra chandeliers, perimeter recessed LED cans, sea-salt gray upper frieze, reclaimed horizontal driftwood/barnwood plank wall, white-cased window with 1-inch white mini-blinds, white 16-lite French double doors with 4-lite transom to Living Room/Foyer, open left serving portal, fire-extinguisher cabinet, white baseboard convector, charcoal-slate floor tile, and espresso banquet tables & slat-back chairs"
+      ],
+      "viewpoint": {
+        "type": "interior_ground_photos",
+        "approx_campus_xyz_m": [
+          -399.5,
+          4.8,
+          2.75
+        ],
+        "heading_deg": 90.0,
+        "height_m": 2.75
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s17_l1_formal_dining_hall_2018.jpg",
+      "size_px": [
+        1560,
+        1080
+      ],
+      "bytes": 322123,
+      "sha256": "55d595f1c2a4b02dd96bb66329af1f387162a967c3dec9b0b2fa00e7196d2aab"
+    },
+    {
+      "id": "S18",
+      "title": "2018 Chapter Blog Resident 24/7 Kitchenette & Adjacent Commercial Kitchen Hot-Food Serving Line",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0416.jpg",
+        "https://purduesororityblogger.wordpress.com/2018/02/08/senior-dinners/",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/food-e1518113018242.jpg"
+      ],
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison plate",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "2018-02",
+      "faces": [
+        "Interior Level 1 — Resident Kitchenette & Coffee Bar (Room 105): honey-oak raised-panel upper/base cabinets, glossy black L-counter & peninsula, stainless-steel rolling counter fire shutter to commercial kitchen, microwave, and 3 commercial Airpot coffee dispensers",
+        "Interior Level 1 — Commercial Kitchen & Serving Line (Room 104): 4-well stainless-steel steam table with tray slide, commercial 6-burner range/convection oven, stainless prep racks, and dark quarry floor tile"
+      ],
+      "viewpoint": {
+        "type": "interior_ground_photos",
+        "approx_campus_xyz_m": [
+          -393.0,
+          12.5,
+          2.55
+        ],
+        "heading_deg": 270.0,
+        "height_m": 2.55
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s18_l1_kitchenette_and_commercial_kitchen_2018.jpg",
+      "size_px": [
+        1560,
+        880
+      ],
+      "bytes": 299467,
+      "sha256": "73c0e1bd819a755150a213c5724d3cd38479be6c2d135953c42053646441c631"
+    },
+    {
+      "id": "S19",
+      "title": "2018 Chapter Blog Basement Social Lounge ('The Bum') & Attached Academic Study Room ('The Binder Room')",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0435.jpg",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0439.jpg"
+      ],
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison plate",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "2018-02",
+      "faces": [
+        "Interior Basement (documented; omitted below Z=0.00m per sp_render constraint) — 'The Bum' Social Lounge (B01): two high daylight basement hopper windows (Z=0.25..0.85m) with blue geometric valances, central white round Lally column, ceiling fans & recessed warm cans, olive-taupe walls with 'I <3 DG' / bronze anchor / ship's wheel, oatmeal carpet, tufted cognac leather Chesterfield sectional, and cream wingback armchairs",
+        "Interior Basement — 'The Binder Room' (B02): open cased doorway looking directly into The Bum, 45-degree diagonal black-and-white 12x12 checkerboard VCT tile, 2x4 ACT ceiling, ductless mini-split AC head, full-length white laminate study counter with 7 black task chairs, slate chalkboard ('Delta Gamma'), and twin binder shelves"
+      ],
+      "viewpoint": {
+        "type": "interior_basement_photos",
+        "approx_campus_xyz_m": [
+          -387.0,
+          6.0,
+          -0.2
+        ],
+        "heading_deg": 135.0,
+        "height_m": -0.2
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s19_basement_bum_lounge_and_binder_room_2018.jpg",
+      "size_px": [
+        1560,
+        640
+      ],
+      "bytes": 239004,
+      "sha256": "df72ba4c15d9e5ae620609ee60dbca27a0fa59ac64a2d9cacfb5abdde1b8012c"
+    },
+    {
+      "id": "S20",
+      "title": "2018 Chapter Blog Level 2 '3-Man' & '4-Man' Study/Dressing Suites, CMU Exterior Wall, White Mini-Blinds & Shared Twin Daybed",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/2018/02/20/the-sleeping-arrangements-at-303/",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0426.jpg",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/daybed.jpg",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0431.jpg"
+      ],
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison plate",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "2018-02",
+      "faces": [
+        "Interior Level 2 — Resident 3-to-5 Person Study/Dressing Suites (Rooms 201-223): painted biscuit-tan CMU exterior wall (1990 West addition paired sash windows), crisp 1-inch white horizontal mini-blinds with floral box valances, side-by-side dark-espresso student desks under windows, matching 6-drawer espresso dressers & 2-door wardrobes, single shared dark-espresso twin daybed per suite, tan broadloom carpet, and white ceiling fan/light"
+      ],
+      "viewpoint": {
+        "type": "interior_l2_suite_photos",
+        "approx_campus_xyz_m": [
+          -398.5,
+          6.0,
+          6.35
+        ],
+        "heading_deg": 270.0,
+        "height_m": 6.35
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s20_l2_study_bedrooms_and_daybed_2018.jpg",
+      "size_px": [
+        1560,
+        960
+      ],
+      "bytes": 317274,
+      "sha256": "923ccd3e57d22503c56fc91ff8f942d733bb221a872d0ff2ba0681f15449476a"
+    },
+    {
+      "id": "S21",
+      "title": "2018 Chapter Blog Level 3 'Cold Air' 80-Bed Top-Floor Bunk Dormitory Photograph & Detail",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/2018/02/20/the-sleeping-arrangements-at-303/",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0422.jpg"
+      ],
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison plate",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "2018-02",
+      "faces": [
+        "Interior Level 3 (Attic / Top Floor under Z=10.75m EPDM deck) — 'Cold Air' 80-Bed Communal Dormitory (Room 301): glossy reddish-cherry strip hardwood floor, ~2.40 m off-white ceiling, tightly spaced rows of 2-tier stained-oak bunk beds (~40 double bunks), and full-width black-and-white geometric blackout curtains"
+      ],
+      "viewpoint": {
+        "type": "interior_l3_dorm_photo",
+        "approx_campus_xyz_m": [
+          -391.0,
+          14.5,
+          9.5
+        ],
+        "heading_deg": 0.0,
+        "height_m": 9.5
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s21_l3_cold_air_bunk_dormitory_2018.jpg",
+      "size_px": [
+        1360,
+        920
+      ],
+      "bytes": 305182,
+      "sha256": "ab8b4e239fee53f3839adef1186250b313d2ded614f3596801b7e2ea9a702058"
+    },
+    {
+      "id": "S22",
+      "title": "Archival Purdue Debris Interior Photographs (1961 p. 454, 1966 p. 307 Brick Fireplace Hearth, 1990 p. 186 Addition Room) & 2026 Panhellenic Plank Wall",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/42357",
+      "secondary_urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/38258",
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/58517",
+        "https://www.purduepanhellenic.com/cost/delta-gamma"
+      ],
+      "provider": "Purdue University Libraries e-Archives (Purdue Debris) & Purdue Panhellenic Association",
+      "author": "Purdue Debris (1961, 1966, 1990) & Purdue Panhellenic",
+      "license": "Public university digital archive & chapter composite snapshot; educational/research use",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "1961, 1965-1966, 1989-1990, and c. 2025",
+      "faces": [
+        "Interior Level 1 — 1959 SE Formal Living Room (Room 103): red-brick fireplace hearth & white mantel aligned with measured SE Chimney (-385.10, 3.52), full-height window draperies, and formal seating/carpeting",
+        "Interior Level 1 — Formal Dining/Event Reclaimed Plank Wall ('do good' neon recruitment sign, confirming continued presence in 2025-2026)",
+        "Interior Level 2 — 1989-1990 West Addition student suite"
+      ],
+      "viewpoint": {
+        "type": "archival_and_contemporary_interior_sheet",
+        "approx_campus_xyz_m": [
+          -384.0,
+          5.0,
+          2.5
+        ],
+        "heading_deg": null,
+        "height_m": 2.5
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s22_archival_debris_and_panhellenic_interiors.jpg",
+      "size_px": [
+        1560,
+        920
+      ],
+      "bytes": 231844,
+      "sha256": "9acf8a1dba1ffd28700c4d09af825c8f449c422eab7ea6905882b95035e98ac7"
+    },
+    {
+      "id": "S23",
+      "title": "Native-Pixel Through-Glazing Inspection Plate Across East Stucco Pavilion, Barrel Dormer, Patio Doors & 1959/1990 Brick Wings",
+      "url": "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0412.jpg",
+      "secondary_urls": [
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/court-senior-dinner.png",
+        "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/03/blogg.png",
+        "https://www.purdue.edu/uns/images/2020/cline-thirdstreetP.jpg"
+      ],
+      "provider": "Derived 1:1 through-glazing calibration plate from S04, S06, S09 & Senior Dinner post",
+      "author": "Rebecca Cline (Purdue News) & Beta Iota resident blog",
+      "license": "Derived research verification plate",
+      "retrieved": "2026-12-09",
+      "capture_date": "2014-08, 2018-02, and 2020-08",
+      "faces": [
+        "E09 Barrel Dormer Lunette (Z=8.38..9.52m): frosted/etched decorative leaded glass with anchor/garland motif",
+        "E09 3-Part L2 Window & E11/E07 3x4 L2 Windows (Z=6.20..7.72m): closed/partially lowered crisp white 1-inch horizontal mini-blinds",
+        "E09 Bevelled Leaded Transom (Z=3.20..3.85m): directly reveals warm golden multi-candle Grand Foyer chandelier & cream crown moulding inside Room 101!",
+        "E11 Flanking Patio Door (Z=1.02..3.12m): white gathered sheer privacy curtain behind 6-lite door glass",
+        "1959 & 1990 Brick Wing L1/L2 Windows (E13, E04, E00): white 1-inch horizontal mini-blinds at varied heights + warm 2700K interior table-lamp glow on L1"
+      ],
+      "viewpoint": {
+        "type": "through_glazing_multi_view_plate",
+        "approx_campus_xyz_m": [
+          -368.5,
+          13.8,
+          1.55
+        ],
+        "heading_deg": 271.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s23_through_glazing_inspection_east_and_south.jpg",
+      "size_px": [
+        1560,
+        980
+      ],
+      "bytes": 299245,
+      "sha256": "208fe585f0791b4cdf057ae379d0b646b29c4b15894adec20e1f07c4d3ed5bee"
+    },
+    {
+      "id": "S24",
+      "title": "Calibrated Multi-Level Interior Zoning Plans (L1, L2, L3 & Basement Reference) & East-West Vertical Clearance Section on FID 783",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D783&outFields=*&returnGeometry=true&outSR=3857&f=pjson",
+      "provider": "Second-pass architectural synthesis (Purdue GIS FID 783 + 2018 3DEP LiDAR S03 + Interior Photographic Evidence S14, S17-S23)",
+      "author": "Rossen second-pass interior research agent",
+      "license": "Project research synthesis diagram",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-12-09",
+      "faces": [
+        "Complete 4-level room-use zoning plans in orthogonal building-local metres (u_W, v_S) registered to FID 783 with mathematically verified >=0.38m partition-to-opening clearances across all 14 edges",
+        "East-West longitudinal vertical cross-section proving zero floor-slab or ceiling intersections across L1 (Z=+1.02m), L2 (Z=+4.85m), and L3 (Z=+8.05m), plus SP_Ground Z=0.00m enforcement"
+      ],
+      "viewpoint": {
+        "type": "architectural_plan_and_section_synthesis",
+        "approx_campus_xyz_m": [
+          -391.01,
+          14.42,
+          0.0
+        ],
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s24_calibrated_interior_zoning_and_section.jpg",
+      "size_px": [
+        1560,
+        1120
+      ],
+      "bytes": 236522,
+      "sha256": "621d657021c12272f98d54486e4494340d4bc8a034ebc677aca1866393d6dd2d"
     }
   ]
 }

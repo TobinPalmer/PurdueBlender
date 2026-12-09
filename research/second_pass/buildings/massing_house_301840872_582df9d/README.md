@@ -1,11 +1,11 @@
 # Delta Gamma Sorority (Beta Iota Chapter) — Second-Pass Exterior Research Dossier
 
 - **Queue / README Rank:** 76 · **Stable ID:** `massing_house_301840872_582df9d` · **Model Owner:** Rossen
-- **Mode:** `exterior_only` (addendum section C; brief sections 1.6, 1.7, 6)
+- **Target Scope:** `exterior_and_interior` (`AGENT.md` 10/10 exterior + 10/10 interior target; exterior dossier compiled `2026-12-08`, interior dossier added `2026-12-09`)
 - **Official Identity:** Beta Iota Chapter of Delta Gamma Sorority (`SODG`), Purdue Building `#6925`, ArcGIS `BuildingShapesZip4` Layer 0 **FID 783** (`GlobalID {9A6B8762-C063-4618-AB52-5E114886CA6D}`), OSM Way `301840872`, **303 Waldron Street**, West Lafayette, IN 47906
-- **Updated:** 2026-12-08 · **Status:** **Construction-ready exterior brief** (reconciles all prior 1951 / 1959 U-plan / rectangular-GIS conflicts via primary 1955–2000 *Purdue Debris* archives, 2005–2023 3-inch IGIO orthophotos, 2018 3DEP QL2 LiDAR plane fits at `0.020–0.104 m` RMSE, 2020 Purdue News `2580×1720` elevated SE hero photography, and 2014–2026 chapter/Panhellenic facade close-ups; explicit North rear wall ground-photo gap documented in Section 8).
+- **Updated:** 2026-12-09 · **Status:** **Construction-ready exterior + interior brief** (reconciles all prior 1951 / 1959 U-plan / rectangular-GIS conflicts via primary 1955–2000 *Purdue Debris* archives, 2005–2023 3-inch IGIO orthophotos, 2018 3DEP QL2 LiDAR plane fits at `0.020–0.104 m` RMSE, 2020 Purdue News `2580×1720` elevated SE hero photography, 2014–2026 chapter/Panhellenic facade close-ups, and 2018–2026 + archival interior photography in [`interior_layout.md`](interior_layout.md); explicit North rear wall ground-photo gap documented in Section 8).
 
-Companion files: [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_house_301840872_582df9d/second_pass/reference_index.json`](../../../../audit/massing_house_301840872_582df9d/second_pass/reference_index.json).
+Companion files: [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_house_301840872_582df9d/second_pass/reference_index.json`](../../../../audit/massing_house_301840872_582df9d/second_pass/reference_index.json).
 
 ---
 
@@ -201,7 +201,7 @@ Cross-checked across winter overcast neutral daylight (`S06`), crisp summer sun 
 
 ---
 
-## 7. Evidence-Led Construction Brief & Interior Evidence Note (`exterior_only`)
+## 7. Evidence-Led Construction Brief & Interior Companion (`interior_layout.md`)
 
 1. **Preserve asset contract & footprint (`AGENT_BRIEF.md` sections 1.6 & 5):**
    - Keep `Asset_massing_house_301840872_582df9d` in **campus world coordinates** (`placement_origin_xy_m = null`), create `AssetRoot` at `(0, 0, 0)` identity transform parenting all objects, and enforce **`min_z = 0.000 m`** across every mesh.
@@ -210,9 +210,8 @@ Cross-checked across winter overcast neutral daylight (`S06`), crisp summer sun 
    - **1959 Red-Brick Georgian Wings (`E13`, `E04–E05`, `E00-East`, `E03-East`):** `Z_eave = 8.80 m`, polychrome red+clinker brick to grade, staggered corner quoins, `8-over-8` white sash + white 2-panel shutters, and recessed white 2-panel wood spandrel aprons under every L1 sash.
    - **c. 1994–1999 Neo-Georgian Stucco Central Pavilion (`E06–E12`):** Smooth warm-greige stucco, `0.55 m` projecting `E09` tower, curved black standing-seam barrel dormer (`Z_apex = 9.83 m`) + arched fanlight, 3-part L2 window, gold `Δ Γ`, floodlight, 3 keystone-entablature doors with leaded transoms, and twin coach lanterns.
    - **1989–1990 West Brick Addition (`E00-West`, `E01–E02`, `E03-West`):** Lower `Z_eave = 8.06 m` (`-0.74 m` step!), unshuttered `6-over-6` white windows, SW & NW white-louvered asymmetric cross-gables (`X = -395.55 m`, `peaks 10.93 / 10.85 m`), and West rear canopy + ADA ramp.
-3. **Interior Presence & Existing Interior Evidence (`AGENT_BRIEF.md` section 1.6):**
-   - **Current asset interior status (`partial` / `placeholder`):** Single mesh `House_301840872` currently contains 3 schematic floor plates (`Z = 0.18, 3.60, 7.20 m`) and 3 schematic furniture groupings (`lounge, bedroom, 4-bunk module`, `schematic_interior_cutaway.png`). Per brief 1.6, **separate/carry over those existing interior room objects** rather than deleting them, adjust floor slabs to **`Z = 1.02 m` (`L1`), `Z = 4.85 m` (`L2`), and `Z = 8.05 m` (`L3`)** so **zero slabs cut across any window or transom**, and add recessed interior backing/ceiling planes + varied white horizontal mini-blinds behind upper windows.
-   - **Real interior evidence noted (out of scope for modeling):** Six 2018 resident blog photographs (`S14`, cached in `gold_photos/wpgal_01..06`) document the columned L1 main lounge, checkerboard-floor study/dining hall, galley kitchen, 2-person bedrooms with white mini-blinds, and top-floor `"cold air"` bunk room; Purdue GIS `Floorplans` references internal path `G:\GIS\web_pages\html_pages\SODG.html` (not publicly hosted).
+3. **Complete Multi-Level Interior & Through-Glazing Specification (see [`interior_layout.md`](interior_layout.md) & `S17`–`S24`):**
+   - Follow [`interior_layout.md`](interior_layout.md) in full (`AGENT_BRIEF.md` §1.5): place floor slabs at **`Z = +1.02 m` (`L1`), `Z = +4.85 m` (`L2`), and `Z = +8.05 m` (`L3`)** (`zero window/transom cuts`), build the calibrated `L1` Grand East Foyer (`101`, warm chandelier behind `E09` transom), two-bay Formal Banquet Dining Hall (`102`, twin 12-light chandeliers, structural pilasters, driftwood plank wall, `16-lite` French doors), SE Formal Living Room & Hearth (`103`), Commercial Kitchen (`104`) & Honey-Oak Kitchenette (`105`), `L2` 3–5 woman Study/Dressing Suites (`201–225`, window desks + 1 daybed/room + white mini-blinds), and `L3` `"Cold Air"` 80-bed double-bunk dormitory (`301`, cherry hardwood + ~40 oak bunks + blackout curtains), while omitting the below-grade Basement (`"The Bum"` & `"Binder Room"`, `S19`) below `Z = 0.00 m` per `sp_render.py` ground constraint (`back Z = 0.25..0.85 m` basement hoppers with `Z >= +0.02 m` interior shadowboxes).
 
 ---
 
