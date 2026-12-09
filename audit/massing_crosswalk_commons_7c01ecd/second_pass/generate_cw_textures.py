@@ -235,17 +235,43 @@ def make_signage():
     draw_centered(d, W, 396, "GLOBAL COMMUNITY  •  WEST LAFAYETTE", get_font(26, True), (214, 192, 148, 255))
     save_rgba(im, "cw_sign_art.png")
 
-    # 6. Smart TV / Reception Monitor UI
+    # 5b. Unique Showcase Bedroom Campus Art: Purdue Bell Tower at Golden Hour (distinct from cw_sign_art!)
+    W, H = 768, 512
+    im = Image.new("RGBA", (W, H), (234, 198, 146, 255))
+    d = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / float(H)
+        r = int(42 * (1 - t) + 216 * t) if t < 0.68 else int(58 + 20 * (t - 0.68))
+        g = int(68 * (1 - t) + 148 * t) if t < 0.68 else int(76 + 15 * (t - 0.68))
+        b = int(108 * (1 - t) + 102 * t) if t < 0.68 else int(56 + 10 * (t - 0.68))
+        d.line([(0, y), (W, y)], fill=(r, g, b, 255))
+    # Warm golden sun + Purdue Bell Tower silhouette + brick piers + campus trees
+    d.ellipse([510, 128, 616, 234], fill=(252, 224, 146, 255))
+    d.rectangle([336, 98, 432, 376], fill=(138, 62, 46, 255))
+    d.rectangle([348, 80, 420, 104], fill=(178, 166, 142, 255))
+    d.polygon([(384, 42), (350, 82), (418, 82)], fill=(96, 110, 104, 255))
+    d.ellipse([362, 126, 406, 170], fill=(242, 234, 210, 255), outline=(62, 54, 46, 255), width=3)
+    for px in (354, 376, 398):
+        d.rectangle([px, 192, px + 14, 342], fill=(82, 40, 32, 255))
+    for tx, tr in [(120, 62), (210, 52), (565, 58), (660, 68)]:
+        d.ellipse([tx - tr, 300 - tr // 2, tx + tr, 368], fill=(44, 72, 46, 255))
+    d.rectangle([0, 392, W, H], fill=(28, 38, 50, 255))
+    d.rectangle([18, 18, W - 18, H - 18], outline=(232, 214, 172, 255), width=6)
+    draw_centered(d, W, 412, "PURDUE BELL TOWER  •  WEST LAFAYETTE", get_font(30, True), (248, 242, 226, 255))
+    draw_centered(d, W, 456, "BOILER UP  •  EST. 1869", get_font(22, True), (214, 192, 148, 255))
+    save_rgba(im, "cw_sign_art_campus.png")
+
+    # 6. Smart TV / Reception Monitor UI (generous horizontal margins -> zero edge clipping!)
     W, H = 640, 384
     im = Image.new("RGBA", (W, H), (22, 30, 42, 255))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 62], fill=(40, 102, 114, 255))
-    draw_centered(d, W, 16, "CROSSWALK COMMONS  •  925 HILLTOP DR", get_font(24, True), (252, 252, 252, 255))
-    draw_compass_star(d, 118, 205, 62, 20)
-    d.text((208, 130), "RESIDENT PORTAL", font=get_font(32, True), fill=(242, 246, 250, 255))
-    d.text((208, 182), "Suites 101 - 408  •  Wi-Fi Active", font=get_font(22, False), fill=(196, 214, 224, 255))
-    d.text((208, 224), "Next Bus Loop 15:  4 min", font=get_font(24, True), fill=(112, 236, 152, 255))
-    d.text((208, 268), "Office Hours:  9 AM - 5 PM", font=get_font(22, False), fill=(214, 192, 148, 255))
+    draw_centered(d, W, 19, "CROSSWALK COMMONS  •  925 HILLTOP DR", get_font(20, True), (252, 252, 252, 255))
+    draw_compass_star(d, 118, 205, 58, 18)
+    d.text((202, 130), "RESIDENT PORTAL", font=get_font(30, True), fill=(242, 246, 250, 255))
+    d.text((202, 182), "Suites 101 - 408  •  Wi-Fi Active", font=get_font(21, False), fill=(196, 214, 224, 255))
+    d.text((202, 224), "Next Bus Loop 15:  4 min", font=get_font(23, True), fill=(112, 236, 152, 255))
+    d.text((202, 268), "Office Hours:  9 AM - 5 PM", font=get_font(21, False), fill=(214, 192, 148, 255))
     save_rgba(im, "cw_sign_monitor.png")
 
     # 7. Illuminated EXIT Sign

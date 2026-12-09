@@ -169,8 +169,7 @@ def build_exterior_and_site(pts_uv, b_ext, b_roof, b_int, b_glass, b_site):
                 ta = 0.05 + k * 0.112
                 tb = ta + 0.048
                 for z_fl in (Z_L1_TOP, Z_L2, Z_L3, Z_L4):
-                    gm = "glass_frosted" if (k == 7 and z_fl in (Z_L1_TOP, Z_L2)) else "glass_ext"
-                    wins.append((ta, tb, z_fl + 0.90, z_fl + 2.38, "trim_white", gm))
+                    wins.append((ta, tb, z_fl + 0.90, z_fl + 2.38, "trim_white", "glass_ext"))
         elif i == 3:
             # Central South Ledgestone Step Pier (V3->V4, cw_web_10!)
             bands = [(0.0, Z_L3, "ledgestone"), (Z_L3, zt - 0.18, "siding_tan"), (zt - 0.18, zt, "coping_tan")]
@@ -221,10 +220,9 @@ def build_exterior_and_site(pts_uv, b_ext, b_roof, b_int, b_glass, b_site):
                 ta = 0.08 + k * 0.185
                 tb = ta + 0.082
                 for z_fl in (Z_L1_TOP, Z_L2, Z_L3, Z_L4):
-                    if k == 2 and z_fl == Z_L1_TOP:
-                        continue  # Solid behind North Main Entrance Portico doors
-                    gm = "glass_frosted" if (k == 4 and z_fl == Z_L1_TOP) else "glass_ext"
-                    wins.append((ta, tb, z_fl + 0.90, z_fl + 2.38, "trim_white", gm))
+                    if k in (2, 4) and z_fl == Z_L1_TOP:
+                        continue  # Solid behind North Main Entrance Portico doors & Bistro Kitchenette cabinets!
+                    wins.append((ta, tb, z_fl + 0.90, z_fl + 2.38, "trim_white", "glass_ext"))
         elif i == 12:
             # NORTH WEST RESIDENTIAL WING PARKING-LOT FACADE (V12->V13, u=+4.5..-32.6, gsv_04!)
             bands = [(0.0, 0.35, "concrete"), (0.35, Z_L3, "brick_russet"), (Z_L3, zt - 0.18, "siding_tan"), (zt - 0.18, zt, "coping_tan")]
@@ -248,8 +246,8 @@ def build_exterior_and_site(pts_uv, b_ext, b_roof, b_int, b_glass, b_site):
     # -----------------------------------------------------------------------
     # SIGNATURE ARCHITECTURAL FEATURES (gsv_01..04, cw_web_06, 09, 10!)
     # -----------------------------------------------------------------------
-    # 1. Transparent-Alpha "Crosswalk commons" Compass-Star Logo on East Tower Siding (cw_web_09 & gsv_01!)
-    b_ext.sign_on_wall("+U", 31.86, 4.35, 8.55, 4.10, 1.35, "CW_Sign_LogoAlpha", frame_mat=None)
+    # 1. Transparent-Alpha "Crosswalk commons" Compass-Star Logo on East Tower Siding (strictly clear of stairwell window trim!)
+    b_ext.sign_on_wall("+U", 31.86, 4.82, 8.55, 3.65, 1.24, "CW_Sign_LogoAlpha", frame_mat=None)
     # 2. Cantilevered Dark-Bronze South Commons Entrance Canopy (u=6.2..11.6, v=-10.2..-8.0, Z=3.05..3.52, cw_web_10!)
     b_ext.box(6.2, 11.6, -10.25, -8.02, 3.05, 3.52, "bronze_dark")
     b_ext.box(6.25, 11.55, -10.20, -8.05, 3.00, 3.03, "emit_warm")
@@ -270,14 +268,14 @@ def build_exterior_and_site(pts_uv, b_ext, b_roof, b_int, b_glass, b_site):
     tris = tessellate_polygon([[Vector((u, v, 0.0)) for u, v in pts_in]])
     for t in tris:
         b_ext.face_uv([(pts_in[v][0], pts_in[v][1], 0.08) for v in t], "concrete")
-    # Main white TPO flat roof (Z=12.60..12.84) + East Tower raised roof (Z=13.85..14.08) + West Tower step wall!
-    b_roof.box(-32.20, -28.60, -5.50, 7.12, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
-    b_roof.box(-28.58, 4.75, -8.85, 7.12, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
-    b_roof.box(4.78, 28.55, -7.90, 8.75, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
-    b_roof.box(28.80, 31.65, -3.02, 7.20, Z_TOWER_PARAPET - 0.45, Z_TOWER_PARAPET - 0.22, "roof_tpo")
-    # Vertical tan siding West step wall of raised East Tower above main parapet (inset inside outer walls -> 0/0 SAT!)
-    b_roof.box(28.58, 28.78, -2.65, 6.85, Z_ROOF + 0.26, Z_TOWER_PARAPET - 0.04, "siding_tan")
-    b_roof.box(28.56, 28.80, -2.65, 6.85, Z_TOWER_PARAPET + 0.02, Z_TOWER_PARAPET + 0.10, "coping_tan")
+    # Main white TPO flat roof strictly inset >=0.22 m inside parapets (ZERO SW corner specks & uniform East Tower coping!)
+    b_roof.box(-31.85, -28.35, -5.10, 6.85, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
+    b_roof.box(-28.20, 4.75, -8.55, 6.85, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
+    b_roof.box(4.78, 28.50, -7.75, 8.60, Z_ROOF, Z_ROOF + 0.24, "roof_tpo")
+    b_roof.box(28.85, 31.40, -2.65, 6.75, Z_TOWER_PARAPET - 0.45, Z_TOWER_PARAPET - 0.22, "roof_tpo")
+    # Vertical tan siding West step wall of raised East Tower flush with parapet coping (100% uniform crown in ext_04!)
+    b_roof.box(28.58, 28.78, -2.65, 6.75, Z_ROOF + 0.26, Z_TOWER_PARAPET - 0.10, "siding_tan")
+    b_roof.box(28.56, 28.80, -2.65, 6.75, Z_TOWER_PARAPET - 0.08, Z_TOWER_PARAPET, "coping_tan")
     # 8 Paired Grey Rooftop HVAC Condenser Clusters matching exact esri_z20_cw_overlay.jpg layout!
     hvac_locs = [(-26.5, 2.5), (-18.0, 2.0), (-22.0, -4.5), (-11.0, -4.5),
                  (1.5, 2.0), (7.5, 2.0), (1.5, -4.5), (7.5, -4.5), (25.2, 2.0), (25.2, -4.5)]

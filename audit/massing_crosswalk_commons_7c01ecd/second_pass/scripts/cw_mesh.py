@@ -90,6 +90,28 @@ class MeshBucketUV:
         for pts_w, uvs in faces:
             self._face_world(pts_w, mat_key, [(u * 0.5, v * 0.5) for u, v in uvs])
 
+    def bevel_box(self, u0, u1, v0, v1, z0, z1, mat_key, yaw=0.0, bev=0.045, segs=2):
+        """Softly beveled smooth-shaded box for plush upholstered cushions, armrests & throw pillows."""
+        if u1 <= u0 + 1e-4 or v1 <= v0 + 1e-4 or z1 <= z0 + 1e-4:
+            return
+        cu, cv, cz = 0.5 * (u0 + u1), 0.5 * (v0 + v1), 0.5 * (z0 + z1)
+        du, dv, dz = 0.5 * (u1 - u0), 0.5 * (v1 - v0), 0.5 * (z1 - z0)
+        ca, sa = math.cos(yaw), math.sin(yaw)
+        tmp = bmesh.new()
+        bmesh.ops.create_cube(tmp, size=2.0)
+        for v in tmp.verts:
+            v.co.x *= du
+            v.co.y *= dv
+            v.co.z *= dz
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=min(bev, du * 0.45, dv * 0.45, dz * 0.45),
+                        segments=max(3, segs), profile=0.5, affect="EDGES", clamp_overlap=True)
+        for f in tmp.faces:
+            pts_w = [uvz_to_world(cu + v.co.x * ca - v.co.y * sa, cv + v.co.x * sa + v.co.y * ca, cz + v.co.z) for v in f.verts]
+            nf = self._face_world(pts_w, mat_key)
+            if nf is not None:
+                nf.smooth = True
+        tmp.free()
+
     def prism_poly(self, pts_uv, z0, z1, mat_key, side_mat=None):
         """Vertical prism from a CCW polygon in (u, v) space."""
         n = len(pts_uv)
@@ -189,30 +211,32 @@ class MeshBucketUV:
             self._face_world([p0, p1, p2], mats[rng.randrange(3)])
 
     def organic_tree(self, cu, cv, z0, height=7.8, crown_r=2.8, seed=200):
-        """Multi-branch mature deciduous tree with 260 layered 3-hue organic leaf cards (zero balloons!)."""
+        """Multi-branch mature deciduous tree with 760 tightly clustered 3-hue organic leaf cards (zero balloons/sparse tris!)."""
         rng = random.Random(seed)
         trunk_h = height * 0.42
         self.cylinder_z(cu, cv, z0, z0 + trunk_h, 0.20, "bark", segs=10)
         mats = ("foliage_a", "foliage_b", "foliage_c")
+        clusters = [(cu, cv, z0 + height * 0.78, crown_r * 0.58)]
         for b in range(6):
-            ba = b * (2.0 * math.pi / 6.0) + rng.uniform(-0.2, 0.2)
-            bu = cu + crown_r * 0.58 * math.cos(ba)
-            bv = cv + crown_r * 0.58 * math.sin(ba)
-            bz = z0 + height * rng.uniform(0.68, 0.84)
+            ba = b * (2.0 * math.pi / 6.0) + rng.uniform(-0.18, 0.18)
+            bu = cu + crown_r * 0.52 * math.cos(ba)
+            bv = cv + crown_r * 0.52 * math.sin(ba)
+            bz = z0 + height * rng.uniform(0.64, 0.80)
             self.pipe((cu, cv, z0 + trunk_h * 0.82), (bu, bv, bz), 0.085, "bark", segs=6)
-        cz = z0 + height * 0.68
-        for _ in range(440):
+            clusters.append((bu, bv, bz, crown_r * 0.48))
+        for _ in range(760):
+            cx, cy, cz_c, cr = clusters[rng.randrange(len(clusters))]
             a = rng.uniform(0, 2.0 * math.pi)
-            phi = rng.uniform(-0.42 * math.pi, 0.48 * math.pi)
-            rr = crown_r * (0.28 + 0.72 * (rng.random() ** 0.5))
-            lu = cu + rr * math.cos(phi) * math.cos(a)
-            lv = cv + rr * math.cos(phi) * math.sin(a)
-            lz = cz + rr * 0.74 * math.sin(phi)
-            sz = rng.uniform(0.42, 0.72)
+            phi = rng.uniform(-0.45 * math.pi, 0.48 * math.pi)
+            rr = cr * (rng.random() ** 0.55)
+            lu = cx + rr * math.cos(phi) * math.cos(a)
+            lv = cy + rr * math.cos(phi) * math.sin(a)
+            lz = cz_c + rr * 0.76 * math.sin(phi)
+            sz = rng.uniform(0.28, 0.50)
             yaw = rng.uniform(0, 2.0 * math.pi)
             p0 = uvz_to_world(lu, lv, lz)
-            p1 = uvz_to_world(lu + sz * math.cos(yaw), lv + sz * math.sin(yaw), lz + rng.uniform(-0.18, 0.28))
-            p2 = uvz_to_world(lu + sz * math.cos(yaw + 1.8), lv + sz * math.sin(yaw + 1.8), lz + rng.uniform(0.10, 0.36))
+            p1 = uvz_to_world(lu + sz * math.cos(yaw), lv + sz * math.sin(yaw), lz + rng.uniform(-0.14, 0.22))
+            p2 = uvz_to_world(lu + sz * math.cos(yaw + 1.8), lv + sz * math.sin(yaw + 1.8), lz + rng.uniform(0.08, 0.28))
             self._face_world([p0, p1, p2], mats[rng.randrange(3)])
 
     def to_object(self, col, root):
@@ -260,13 +284,15 @@ def add_curved_chair(b, cu, cv, z0, yaw=0.0, mat_seat="fabric_charcoal", style="
         return (cu + lu * ca - lv * sa, cv + lu * sa + lv * ca)
 
     if style == "stool":
-        # High-top bistro barstool (cw_web_11, cw_web_19!)
+        # High-top bistro barstool w/ connected chrome rear spine post (zero floating backrest, cw_web_11/19!)
         b.cylinder_z(cu, cv, z0 + 0.018, z0 + 0.045, 0.24, "chrome", segs=12)
         b.cylinder_z(cu, cv, z0 + 0.062, z0 + 0.72, 0.024, "chrome", segs=8)
         b.cylinder_z(cu, cv, z0 + 0.26, z0 + 0.285, 0.18, "chrome", segs=12)
-        b.cylinder_z(cu, cv, z0 + 0.74, z0 + 0.79, 0.20, mat_seat, segs=14)
-        su, sv = loc(0.0, -0.17)
-        b.box(su - 0.16, su + 0.16, sv - 0.03, sv + 0.03, z0 + 0.806, z0 + 1.05, mat_seat, yaw=yaw)
+        b.cylinder_z(cu, cv, z0 + 0.74, z0 + 0.79, 0.20, mat_seat, segs=16)
+        su, sv = loc(0.0, -0.18)
+        b.pipe((cu, cv, z0 + 0.71), (su, sv, z0 + 0.77), 0.016, "chrome", segs=6)
+        b.pipe((su, sv, z0 + 0.76), (su, sv, z0 + 0.94), 0.016, "chrome", segs=6)
+        b.bevel_box(su - 0.16, su + 0.16, sv - 0.028, sv + 0.028, z0 + 0.815, z0 + 1.05, mat_seat, yaw=yaw, bev=0.018)
         return
 
     # 5-star office or 4-leg lounge/dining chair (>=15 mm vertical stem clearance -> 0/0 SAT!)
@@ -289,7 +315,7 @@ def add_curved_chair(b, cu, cv, z0, yaw=0.0, mat_seat="fabric_charcoal", style="
 
 
 def add_sofa(b, cu, cv, z0, length=2.10, yaw=0.0, mat="leather_brown", pillow_mat="fabric_rust"):
-    """Plush multi-cushion lounge sofa with grounded walnut legs, rolled/beveled arms & angled pillows!"""
+    """Plush softly-beveled lounge sofa/armchair with walnut legs, rounded cushions/arms & soft throw pillows!"""
     hl = 0.5 * length
     ca, sa = math.cos(yaw), math.sin(yaw)
 
@@ -300,15 +326,35 @@ def add_sofa(b, cu, cv, z0, length=2.10, yaw=0.0, mat="leather_brown", pillow_ma
         for lv in (-0.34, 0.34):
             pu, pv = loc(lu, lv)
             b.cylinder_z(pu, pv, z0 + 0.018, z0 + 0.12, 0.032, "walnut", segs=8)
-    b.box(cu - hl, cu + hl, cv - 0.42, cv + 0.42, z0 + 0.14, z0 + 0.44, mat, yaw=yaw)
+    # Softly beveled base plinth + divided plush seat cushions + rounded backrest & arms + soft cushions!
+    b.bevel_box(cu - hl, cu + hl, cv - 0.42, cv + 0.42, z0 + 0.14, z0 + 0.30, mat, yaw=yaw, bev=0.035)
+    n_cush = 3 if length >= 1.9 else (2 if length >= 1.3 else 1)
+    c_span = (length - 0.36) / float(n_cush)
+    for k in range(n_cush):
+        lcu = -(hl - 0.18) + (k + 0.5) * c_span
+        su, sv = loc(lcu, 0.04)
+        b.bevel_box(su - c_span * 0.48, su + c_span * 0.48, sv - 0.34, sv + 0.34, z0 + 0.32, z0 + 0.46, mat, yaw=yaw, bev=0.055)
     bu, bv = loc(0.0, -0.32)
-    b.box(bu - hl + 0.18, bu + hl - 0.18, bv - 0.10, bv + 0.10, z0 + 0.46, z0 + 0.88, mat, yaw=yaw)
+    b.bevel_box(bu - hl + 0.18, bu + hl - 0.18, bv - 0.11, bv + 0.11, z0 + 0.48, z0 + 0.90, mat, yaw=yaw, bev=0.065)
     for sgn in (-1.0, 1.0):
         au, av = loc(sgn * (hl - 0.08), 0.00)
-        b.box(au - 0.08, au + 0.08, av - 0.40, av + 0.40, z0 + 0.46, z0 + 0.66, mat, yaw=yaw)
+        b.bevel_box(au - 0.085, au + 0.085, av - 0.40, av + 0.40, z0 + 0.32, z0 + 0.66, mat, yaw=yaw, bev=0.055)
         if pillow_mat:
-            pu, pv = loc(sgn * (hl - 0.34), -0.14)
-            b.box(pu - 0.18, pu + 0.18, pv - 0.06, pv + 0.06, z0 + 0.47, z0 + 0.78, pillow_mat, yaw=yaw - sgn * 0.28)
+            pu, pv = loc(sgn * (hl - 0.34), -0.10)
+            b.bevel_box(pu - 0.17, pu + 0.17, pv - 0.075, pv + 0.075, z0 + 0.48, z0 + 0.77, pillow_mat, yaw=yaw - sgn * 0.28, bev=0.055)
+
+
+def add_baseboard(b, axis, pos, a0, a1, z0, mat="cherry_wood", side=1):
+    """Crisp continuous interior wall baseboard strictly >=16 mm clear of wall & floor (0/0 SAT!)."""
+    if a1 <= a0 + 0.04:
+        return
+    off0 = pos + side * 0.016
+    off1 = pos + side * 0.036
+    p0, p1 = min(off0, off1), max(off0, off1)
+    if axis == "U":
+        b.box(p0, p1, a0, a1, z0 + 0.016, z0 + 0.125, mat)
+    else:
+        b.box(a0, a1, p0, p1, z0 + 0.016, z0 + 0.125, mat)
 
 
 def build_partition(b_int, axis, pos, a0, a1, z0, z1, doors=None, mat="plaster_cream", thick=0.14):

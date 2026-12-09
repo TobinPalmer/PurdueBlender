@@ -295,6 +295,7 @@ def build_materials(tex_dir):
         ("CW_Sign_Events", "cw_sign_events.png", 0.15),
         ("CW_Sign_Laundry", "cw_sign_laundry.png", 0.0),
         ("CW_Sign_Art", "cw_sign_art.png", 0.0),
+        ("CW_Sign_ArtCampus", "cw_sign_art_campus.png", 0.0),
         ("CW_Sign_Monitor", "cw_sign_monitor.png", 1.35),
         ("CW_Sign_Exit", "cw_sign_exit.png", 2.4),
     ]:
