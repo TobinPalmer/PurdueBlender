@@ -1,0 +1,1290 @@
+{
+  "building_id": "massing_house_301841333_affe21e",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_house_301841333_affe21e.blend",
+  "asset_sha256": "b28a295bcd2f7a9c66726653fe10ac860fb798f9825e8d86481687ca19ee1407",
+  "file_size_bytes": 2268398,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_massing_house_301841333_affe21e",
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "object_count": 52,
+    "mesh_count": 7,
+    "light_count": 44,
+    "total_verts": 78494,
+    "total_polys": 56914,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "visible_any_ray_lights": [],
+    "packed_images": [
+      {
+        "name": "DDD_Composite",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_Crest",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_Landscape",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "DDD_WovenRug",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      }
+    ],
+    "unpacked_images": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -29.1366,
+      29.1722
+    ],
+    "y": [
+      -18.2296,
+      16.4033
+    ],
+    "z": [
+      0.0,
+      11.12
+    ],
+    "size": [
+      58.3088,
+      34.6329,
+      11.12
+    ]
+  },
+  "roof_section_z_m": {
+    "central_spine": {
+      "min_z": 3.7,
+      "max_z": 7.5
+    },
+    "west_cross_wing": {
+      "min_z": 7.4,
+      "max_z": 10.62
+    },
+    "east_cross_wing": {
+      "min_z": 9.906,
+      "max_z": 10.62
+    },
+    "west_end_bay": {
+      "min_z": 7.4,
+      "max_z": 9.906
+    },
+    "east_end_bay": {
+      "min_z": 7.4,
+      "max_z": 9.906
+    }
+  },
+  "materials": {
+    "total_materials": 60,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 59
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 129168,
+    "results": {
+      "4mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 11,
+        "opp_normal_total": 27414,
+        "samples": [
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -16.634,
+              4.368,
+              0.586
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.95,
+            "pos": [
+              -16.634,
+              4.368,
+              0.635
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -16.634,
+              4.368,
+              0.635
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.9,
+            "pos": [
+              -16.635,
+              4.348,
+              0.62
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.86,
+            "pos": [
+              -16.635,
+              4.348,
+              0.62
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.38,
+            "pos": [
+              -15.937,
+              4.303,
+              0.571
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -15.937,
+              4.303,
+              0.651
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.95,
+            "pos": [
+              -15.937,
+              4.303,
+              0.651
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.86,
+            "pos": [
+              -15.935,
+              4.321,
+              0.595
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.23,
+            "pos": [
+              -15.939,
+              4.274,
+              0.58
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.9,
+            "pos": [
+              -15.936,
+              4.313,
+              0.62
+            ]
+          }
+        ]
+      },
+      "6mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 11,
+        "opp_normal_total": 32122,
+        "samples": [
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -16.634,
+              4.368,
+              0.586
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.95,
+            "pos": [
+              -16.634,
+              4.368,
+              0.635
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -16.634,
+              4.368,
+              0.635
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.9,
+            "pos": [
+              -16.635,
+              4.348,
+              0.62
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.86,
+            "pos": [
+              -16.635,
+              4.348,
+              0.62
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.38,
+            "pos": [
+              -15.937,
+              4.303,
+              0.571
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.61,
+            "pos": [
+              -15.937,
+              4.303,
+              0.651
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.95,
+            "pos": [
+              -15.937,
+              4.303,
+              0.651
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.86,
+            "pos": [
+              -15.935,
+              4.321,
+              0.595
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.23,
+            "pos": [
+              -15.939,
+              4.274,
+              0.58
+            ]
+          },
+          {
+            "cat": "same_obj_same_mat",
+            "pair": "DDD_InteriorFurnishings:DDD_FireLog <-> DDD_InteriorFurnishings:DDD_FireLog",
+            "dist_mm": 0.0,
+            "area_cm2": 0.9,
+            "pos": [
+              -15.936,
+              4.313,
+              0.62
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 6913,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_18mm_audit": {
+    "tol_mm": 18.0,
+    "total_islands": 3775,
+    "grounded_count": 3479,
+    "floating_count": 296,
+    "floating_samples": [
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 888.0,
+        "uv_center": [
+          -20.85,
+          -11.8
+        ],
+        "z_range": [
+          4.888,
+          4.948
+        ],
+        "size_m": [
+          0.422,
+          0.072,
+          0.06
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 888.0,
+        "uv_center": [
+          11.58,
+          -11.8
+        ],
+        "z_range": [
+          4.888,
+          4.948
+        ],
+        "size_m": [
+          0.422,
+          0.072,
+          0.06
+        ]
+      },
+      {
+        "mat": "DDD_LampWarm",
+        "faces": 14,
+        "min_gap_mm": 576.3,
+        "uv_center": [
+          21.49,
+          -5.06
+        ],
+        "z_range": [
+          5.048,
+          5.208
+        ],
+        "size_m": [
+          0.219,
+          0.219,
+          0.16
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 538.0,
+        "uv_center": [
+          -20.41,
+          -12.5
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 538.0,
+        "uv_center": [
+          12.02,
+          -12.5
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_SofaCerulean",
+        "faces": 6,
+        "min_gap_mm": 506.0,
+        "uv_center": [
+          -20.85,
+          -12.01
+        ],
+        "z_range": [
+          4.506,
+          4.542
+        ],
+        "size_m": [
+          0.431,
+          0.408,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_SofaCerulean",
+        "faces": 6,
+        "min_gap_mm": 506.0,
+        "uv_center": [
+          11.58,
+          -12.01
+        ],
+        "z_range": [
+          4.506,
+          4.542
+        ],
+        "size_m": [
+          0.431,
+          0.408,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          -20.94,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          -20.85,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          -20.76,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          11.49,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          11.58,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 504.0,
+        "uv_center": [
+          11.67,
+          -11.8
+        ],
+        "z_range": [
+          4.504,
+          4.88
+        ],
+        "size_m": [
+          0.033,
+          0.019,
+          0.376
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 498.0,
+        "uv_center": [
+          -21.05,
+          -11.8
+        ],
+        "z_range": [
+          4.498,
+          4.882
+        ],
+        "size_m": [
+          0.039,
+          0.039,
+          0.384
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 498.0,
+        "uv_center": [
+          -20.66,
+          -11.8
+        ],
+        "z_range": [
+          4.498,
+          4.882
+        ],
+        "size_m": [
+          0.039,
+          0.039,
+          0.384
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 498.0,
+        "uv_center": [
+          11.38,
+          -11.8
+        ],
+        "z_range": [
+          4.498,
+          4.882
+        ],
+        "size_m": [
+          0.039,
+          0.039,
+          0.384
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 498.0,
+        "uv_center": [
+          11.77,
+          -11.8
+        ],
+        "z_range": [
+          4.498,
+          4.882
+        ],
+        "size_m": [
+          0.039,
+          0.039,
+          0.384
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 20,
+        "min_gap_mm": 483.4,
+        "uv_center": [
+          25.2,
+          2.5
+        ],
+        "z_range": [
+          3.65,
+          3.694
+        ],
+        "size_m": [
+          0.438,
+          0.438,
+          0.044
+        ]
+      },
+      {
+        "mat": "DDD_LampWarm",
+        "faces": 20,
+        "min_gap_mm": 482.6,
+        "uv_center": [
+          25.2,
+          2.5
+        ],
+        "z_range": [
+          3.54,
+          3.648
+        ],
+        "size_m": [
+          0.398,
+          0.398,
+          0.108
+        ]
+      },
+      {
+        "mat": "DDD_LampWarm",
+        "faces": 14,
+        "min_gap_mm": 476.0,
+        "uv_center": [
+          -17.84,
+          -5.06
+        ],
+        "z_range": [
+          5.048,
+          5.208
+        ],
+        "size_m": [
+          0.219,
+          0.219,
+          0.16
+        ]
+      },
+      {
+        "mat": "DDD_LampWarm",
+        "faces": 14,
+        "min_gap_mm": 476.0,
+        "uv_center": [
+          14.51,
+          -5.06
+        ],
+        "z_range": [
+          5.048,
+          5.208
+        ],
+        "size_m": [
+          0.219,
+          0.219,
+          0.16
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 14,
+        "min_gap_mm": 475.0,
+        "uv_center": [
+          -20.41,
+          -12.5
+        ],
+        "z_range": [
+          4.772,
+          4.808
+        ],
+        "size_m": [
+          0.149,
+          0.149,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 14,
+        "min_gap_mm": 475.0,
+        "uv_center": [
+          12.02,
+          -12.5
+        ],
+        "z_range": [
+          4.772,
+          4.808
+        ],
+        "size_m": [
+          0.149,
+          0.149,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 460.0,
+        "uv_center": [
+          -20.85,
+          -12.0
+        ],
+        "z_range": [
+          4.46,
+          4.496
+        ],
+        "size_m": [
+          0.477,
+          0.477,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_WarmOak",
+        "faces": 6,
+        "min_gap_mm": 460.0,
+        "uv_center": [
+          11.58,
+          -12.0
+        ],
+        "z_range": [
+          4.46,
+          4.496
+        ],
+        "size_m": [
+          0.477,
+          0.477,
+          0.036
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 458.7,
+        "uv_center": [
+          -17.84,
+          -5.06
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 458.7,
+        "uv_center": [
+          -10.95,
+          -5.06
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 458.7,
+        "uv_center": [
+          -10.95,
+          7.19
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 458.7,
+        "uv_center": [
+          -26.33,
+          -3.65
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      },
+      {
+        "mat": "DDD_Brass",
+        "faces": 10,
+        "min_gap_mm": 458.7,
+        "uv_center": [
+          14.51,
+          -5.06
+        ],
+        "z_range": [
+          4.81,
+          5.068
+        ],
+        "size_m": [
+          0.024,
+          0.024,
+          0.258
+        ]
+      }
+    ]
+  },
+  "floating_25mm_audit": {
+    "tol_mm": 25.0,
+    "total_islands": 3775,
+    "grounded_count": 3756,
+    "floating_count": 19,
+    "floating_samples": [
+      {
+        "mat": "DDD_Brass",
+        "faces": 20,
+        "min_gap_mm": 483.4,
+        "uv_center": [
+          25.2,
+          2.5
+        ],
+        "z_range": [
+          3.65,
+          3.694
+        ],
+        "size_m": [
+          0.438,
+          0.438,
+          0.044
+        ]
+      },
+      {
+        "mat": "DDD_LampWarm",
+        "faces": 20,
+        "min_gap_mm": 482.6,
+        "uv_center": [
+          25.2,
+          2.5
+        ],
+        "z_range": [
+          3.54,
+          3.648
+        ],
+        "size_m": [
+          0.398,
+          0.398,
+          0.108
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 8,
+        "min_gap_mm": 73.4,
+        "uv_center": [
+          4.13,
+          4.13
+        ],
+        "z_range": [
+          1.464,
+          1.567
+        ],
+        "size_m": [
+          0.153,
+          0.166,
+          0.103
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 60,
+        "min_gap_mm": 71.8,
+        "uv_center": [
+          4.2,
+          4.06
+        ],
+        "z_range": [
+          1.542,
+          1.598
+        ],
+        "size_m": [
+          0.219,
+          0.157,
+          0.056
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 8,
+        "min_gap_mm": 66.9,
+        "uv_center": [
+          -3.22,
+          -6.17
+        ],
+        "z_range": [
+          1.378,
+          1.481
+        ],
+        "size_m": [
+          0.153,
+          0.166,
+          0.103
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 8,
+        "min_gap_mm": 66.9,
+        "uv_center": [
+          2.83,
+          -6.17
+        ],
+        "z_range": [
+          1.378,
+          1.481
+        ],
+        "size_m": [
+          0.153,
+          0.166,
+          0.103
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 8,
+        "min_gap_mm": 66.9,
+        "uv_center": [
+          -21.32,
+          -12.37
+        ],
+        "z_range": [
+          1.378,
+          1.481
+        ],
+        "size_m": [
+          0.153,
+          0.166,
+          0.103
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 8,
+        "min_gap_mm": 66.9,
+        "uv_center": [
+          -11.02,
+          -12.37
+        ],
+        "z_range": [
+          1.378,
+          1.481
+        ],
+        "size_m": [
+          0.153,
+          0.166,
+          0.103
+        ]
+      },
+      {
+        "mat": "DDD_FireLog",
+        "faces": 12,
+        "min_gap_mm": 66.7,
+        "uv_center": [
+          -16.6,
+          2.9
+        ],
+        "z_range": [
+          0.614,
+          0.706
+        ],
+        "size_m": [
+          0.706,
+          0.156,
+          0.091
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 60,
+        "min_gap_mm": 64.5,
+        "uv_center": [
+          -3.15,
+          -6.24
+        ],
+        "z_range": [
+          1.457,
+          1.513
+        ],
+        "size_m": [
+          0.219,
+          0.157,
+          0.056
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 60,
+        "min_gap_mm": 64.5,
+        "uv_center": [
+          2.9,
+          -6.24
+        ],
+        "z_range": [
+          1.457,
+          1.513
+        ],
+        "size_m": [
+          0.219,
+          0.157,
+          0.056
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 60,
+        "min_gap_mm": 64.5,
+        "uv_center": [
+          -21.25,
+          -12.44
+        ],
+        "z_range": [
+          1.457,
+          1.513
+        ],
+        "size_m": [
+          0.219,
+          0.157,
+          0.056
+        ]
+      },
+      {
+        "mat": "DDD_PlantLeaf",
+        "faces": 60,
+        "min_gap_mm": 64.5,
+        "uv_center": [
+          -10.95,
+          -12.44
+        ],
+        "z_range": [
+          1.457,
+          1.513
+        ],
+        "size_m": [
+          0.219,
+          0.157,
+          0.056
+        ]
+      },
+      {
+        "mat": "DDD_Chrome",
+        "faces": 12,
+        "min_gap_mm": 44.0,
+        "uv_center": [
+          -18.8,
+          4.42
+        ],
+        "z_range": [
+          1.205,
+          1.235
+        ],
+        "size_m": [
+          3.111,
+          0.303,
+          0.03
+        ]
+      },
+      {
+        "mat": "DDD_Chrome",
+        "faces": 10,
+        "min_gap_mm": 36.1,
+        "uv_center": [
+          -12.56,
+          12.7
+        ],
+        "z_range": [
+          1.31,
+          2.01
+        ],
+        "size_m": [
+          0.028,
+          0.028,
+          0.7
+        ]
+      },
+      {
+        "mat": "DDD_Chrome",
+        "faces": 10,
+        "min_gap_mm": 36.1,
+        "uv_center": [
+          -12.44,
+          12.7
+        ],
+        "z_range": [
+          1.31,
+          2.01
+        ],
+        "size_m": [
+          0.028,
+          0.028,
+          0.7
+        ]
+      },
+      {
+        "mat": "DDD_Chrome",
+        "faces": 10,
+        "min_gap_mm": 36.1,
+        "uv_center": [
+          -11.46,
+          12.7
+        ],
+        "z_range": [
+          1.31,
+          2.01
+        ],
+        "size_m": [
+          0.028,
+          0.028,
+          0.7
+        ]
+      },
+      {
+        "mat": "DDD_Chrome",
+        "faces": 10,
+        "min_gap_mm": 36.1,
+        "uv_center": [
+          -11.34,
+          12.7
+        ],
+        "z_range": [
+          1.31,
+          2.01
+        ],
+        "size_m": [
+          0.028,
+          0.028,
+          0.7
+        ]
+      },
+      {
+        "mat": "DDD_FireLog",
+        "faces": 12,
+        "min_gap_mm": 34.3,
+        "uv_center": [
+          -16.6,
+          2.9
+        ],
+        "z_range": [
+          0.534,
+          0.626
+        ],
+        "size_m": [
+          0.706,
+          0.156,
+          0.091
+        ]
+      }
+    ]
+  },
+  "glazing_blockage_audit": {
+    "total_glazing_polys": 306,
+    "blocked_count": 0,
+    "blocked_samples": []
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "DDD_ArtComposite",
+      "DDD_ArtCrest",
+      "DDD_ArtLandscape",
+      "DDD_RugWoven"
+    ],
+    "total_image_textured_faces": 19,
+    "mirrored_uv_face_count": 0,
+    "samples": []
+  }
+}

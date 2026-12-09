@@ -233,7 +233,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | **[10.0/10 (r03)](audit/south_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/south_hall/) |
 | 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/samara_f6b8e61.blend) | Tobin Mac | **[10.0/10 (r02)](audit/samara_f6b8e61/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/samara_f6b8e61/) |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | **[10.0/10 (r02)](audit/benjamin_harrison_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/benjamin_harrison_hall/) |
-| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |
+| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | [7.9/10 ext · 6.7/10 int (r01)](audit/massing_house_301841333_affe21e/second_pass/review_r01/result.json) |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841601_7ae6159/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841601_7ae6159/) |
 | 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | [9.8/10 ext · 8.7/10 int (r02)](audit/massing_faith_west_community_center_84aa829/second_pass/review_r02/result.json) |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | **[10.0/10 (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/) |
@@ -248,7 +248,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | Remaining |
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | Remaining |
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | Remaining |
-| 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | In progress |
+| 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | [8.65/10 ext · 7.55/10 int (r01)](audit/massing_house_301841603_654031c/second_pass/review_r01/result.json) |
 | 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Rossen | Remaining |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | Remaining |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | Remaining |
