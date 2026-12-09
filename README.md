@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **98 / 232 buildings verified 10/10 (134 remaining).** Tobin: **84 / 116** (32 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **99 / 232 buildings verified 10/10 (133 remaining).** Tobin: **85 / 116** (31 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **84** | **32** | 72.4% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **85** | **31** | 73.3% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **98** | **134** | **42.2%** |
+| **All campus buildings** | **232** | **99** | **133** | **42.7%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -198,7 +198,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Rossen | Remaining |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | **[10.0/10 (r02)](audit/burton_morgan_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/burton_morgan_center/) |
 | 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | **[10.0/10 (r03)](audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/) |
-| 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | In progress |
+| 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_police_department_19f467e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_police_department_19f467e/) |
 | 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | **[10.0/10 (r02)](audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/morgan_j_burke_boilermaker_aquatic_center/) |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | **[10.0/10 (r02)](audit/massing_animal_holding_facility_4733f46/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_animal_holding_facility_4733f46/) |
 | 162 | [Smalley Center](modular/buildings/massing_smalley_center_1902608.blend) | Tobin Mac | **[10.0/10 (r03)](audit/massing_smalley_center_1902608/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_smalley_center_1902608/) |
