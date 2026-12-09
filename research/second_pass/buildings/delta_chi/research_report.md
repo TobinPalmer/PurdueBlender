@@ -27,7 +27,7 @@ Changed:
 - audit/delta_chi/second_pass/sources/s15_501russell_se_living_room_window_crosscheck.jpg: 1600x1200 SE Living Room interior cross-check confirming East Gable 1F south window and South 5-section box bay glazing
 
 Verified:
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\delta_chi\scripts\verify_dossier.py` -> `VERIFY_OK: 15 sources (max 998952 bytes, all sha256 matched), 9 viewpoints, 5 dossier files`
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\delta_chi\scripts\verify_dossier.py` -> `VERIFY_OK: 15 sources (max 998863 bytes, all sha256 matched), 9 viewpoints, 5 dossier files`
 - `python audit/second_pass_rossen_next30/tools/git_sync.py --building delta_chi --status` -> `(clean)` after final git_sync commit
 
 Unverified:
