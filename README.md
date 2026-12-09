@@ -217,7 +217,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | **[10.0/10 (r02)](audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/david_and_bonnie_brunner_farm_animal_hospital/) |
 | 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Tobin Mac | **[10.0/10 (r03)](audit/massing_sigma_chi_fid828/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_sigma_chi_fid828/) |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | **[10.0/10 (r02)](audit/massing_marwood_cooperative_fid827/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_marwood_cooperative_fid827/) |
-| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin Mac | [8.5/10 ext · 7.8/10 int (r02)](audit/massing_beta_theta_pi_fid826/second_pass/review_r02/result.json) |
+| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin Mac | [9.4/10 ext · 8.0/10 int (r03)](audit/massing_beta_theta_pi_fid826/second_pass/review_r03/result.json) |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_football_performance_complex_f106c29/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_football_performance_complex_f106c29/) |
 | 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Rossen | Remaining |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_hull_all_american_marching_band_complex_665bcb7/) |
@@ -236,8 +236,8 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | Remaining |
 | 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | In progress |
-| 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | Remaining |
-| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | Remaining |
+| 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | [8.2/10 ext · 6.2/10 int (r01)](audit/niswonger_aviation_tech/second_pass/review_r01/result.json) |
+| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | In progress |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | Remaining |
 | 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | Remaining |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | Remaining |
