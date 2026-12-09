@@ -34,13 +34,13 @@ def _add_window_assembly(mb, axis, wall_out, wall_in, sa, sb, za, zb, nx, nz, gl
             mb.add_box(sa - 0.14, sb + 0.14, yo, y0 - 0.002, zb + 0.004, zb + 0.336, "NWCP_Limestone")
         else:
             mb.add_box(sa - 0.14, sb + 0.14, y1 + 0.002, yo, zb + 0.004, zb + 0.336, "NWCP_Limestone")
-        # Aluminum perimeter frame
+        # Full-depth anodized aluminum jamb/head/sill casing (completely shields exterior brick returns from indoors — 0 raw brick jambs!)
         f = 0.055
         yc = 0.5 * (y0 + y1)
-        mb.add_box(sa, sa + f, yc - 0.07, yc + 0.07, za, zb, "NWCP_AlumFrame")
-        mb.add_box(sb - f, sb, yc - 0.07, yc + 0.07, za, zb, "NWCP_AlumFrame")
-        mb.add_box(sa + f + 0.002, sb - f - 0.002, yc - 0.07, yc + 0.07, za, za + f, "NWCP_AlumFrame")
-        mb.add_box(sa + f + 0.002, sb - f - 0.002, yc - 0.07, yc + 0.07, zb - f, zb, "NWCP_AlumFrame")
+        mb.add_box(sa + 0.002, sa + f, y0, y1, za, zb, "NWCP_AlumFrame")
+        mb.add_box(sb - f, sb - 0.002, y0, y1, za, zb, "NWCP_AlumFrame")
+        mb.add_box(sa + f + 0.002, sb - f - 0.002, y0, y1, za, za + f, "NWCP_AlumFrame")
+        mb.add_box(sa + f + 0.002, sb - f - 0.002, y0, y1, zb - f, zb, "NWCP_AlumFrame")
         # Vertical & horizontal muntin bars staggered strictly in depth (0 SAT!)
         iw, ih = (sb - sa - 2 * f) / nx, (zb - za - 2 * f) / nz
         for i in range(1, nx):
@@ -69,10 +69,10 @@ def _add_window_assembly(mb, axis, wall_out, wall_in, sa, sb, za, zb, nx, nz, gl
             mb.add_box(x1 + 0.002, xo, sa - 0.14, sb + 0.14, zb + 0.004, zb + 0.336, "NWCP_Limestone")
         f = 0.055
         xc = 0.5 * (x0 + x1)
-        mb.add_box(xc - 0.07, xc + 0.07, sa, sa + f, za, zb, "NWCP_AlumFrame")
-        mb.add_box(xc - 0.07, xc + 0.07, sb - f, sb, za, zb, "NWCP_AlumFrame")
-        mb.add_box(xc - 0.07, xc + 0.07, sa + f + 0.002, sb - f - 0.002, za, za + f, "NWCP_AlumFrame")
-        mb.add_box(xc - 0.07, xc + 0.07, sa + f + 0.002, sb - f - 0.002, zb - f, zb, "NWCP_AlumFrame")
+        mb.add_box(x0, x1, sa + 0.002, sa + f, za, zb, "NWCP_AlumFrame")
+        mb.add_box(x0, x1, sb - f, sb - 0.002, za, zb, "NWCP_AlumFrame")
+        mb.add_box(x0, x1, sa + f + 0.002, sb - f - 0.002, za, za + f, "NWCP_AlumFrame")
+        mb.add_box(x0, x1, sa + f + 0.002, sb - f - 0.002, zb - f, zb, "NWCP_AlumFrame")
         iw, ih = (sb - sa - 2 * f) / nx, (zb - za - 2 * f) / nz
         for i in range(1, nx):
             ym = sa + f + i * iw

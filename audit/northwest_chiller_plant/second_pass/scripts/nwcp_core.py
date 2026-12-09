@@ -301,7 +301,7 @@ def build_materials():
         br.inputs["Color2"].default_value = (*c2, 1.0)
         br.inputs["Mortar"].default_value = (*mortar, 1.0)
         br.inputs["Scale"].default_value = scale
-        br.inputs["Mortar Size"].default_value = 0.015
+        br.inputs["Mortar Size"].default_value = 0.008
         br.inputs["Brick Width"].default_value = bw
         br.inputs["Row Height"].default_value = bh
         nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
@@ -333,12 +333,12 @@ def build_materials():
         b.inputs["Roughness"].default_value = rough
         mats[name] = m
 
-    # Exterior Purdue Red Brick, Vertical Soldier Frieze, Limestone & Curved Standing-Seam Metal Roof
-    brick_shader("NWCP_Brick", (0.38, 0.145, 0.095), (0.27, 0.105, 0.072), (0.56, 0.54, 0.50), scale=1.0, bw=0.24, bh=0.085, rough=0.82)
-    brick_shader("NWCP_BrickSoldier", (0.37, 0.14, 0.092), (0.28, 0.108, 0.075), (0.55, 0.53, 0.49), scale=1.0, bw=0.085, bh=0.24, rough=0.82)
-    pbr("NWCP_Limestone", (0.74, 0.72, 0.67), rough=0.72)
-    pbr("NWCP_RoofMetal", (0.36, 0.34, 0.29), rough=0.38, metal=0.68)  # Authentic bronze-taupe standing-seam metal (sv_06/09/esri_z20)
-    pbr("NWCP_RoofFascia", (0.17, 0.16, 0.145), rough=0.35, metal=0.65)
+    # Exterior Purdue Red Brick (rich warm reddish-brown matching sv_01/04/06!), Vertical Soldier Frieze, Limestone & Weathered Bronze-Taupe Roof
+    brick_shader("NWCP_Brick", (0.34, 0.088, 0.048), (0.22, 0.056, 0.032), (0.36, 0.33, 0.29), scale=1.0, bw=0.24, bh=0.085, rough=0.82)
+    brick_shader("NWCP_BrickSoldier", (0.33, 0.085, 0.046), (0.23, 0.058, 0.033), (0.35, 0.32, 0.28), scale=1.0, bw=0.085, bh=0.24, rough=0.82)
+    pbr("NWCP_Limestone", (0.72, 0.69, 0.63), rough=0.72)
+    pbr("NWCP_RoofMetal", (0.33, 0.27, 0.19), rough=0.46, metal=0.42)  # Authentic weathered warm bronze-taupe standing-seam metal (sv_06/09/esri_z20)
+    pbr("NWCP_RoofFascia", (0.16, 0.14, 0.115), rough=0.38, metal=0.55)
     pbr("NWCP_AlumFrame", (0.68, 0.71, 0.74), rough=0.28, metal=0.78)
     pbr("NWCP_BrownDoor", (0.28, 0.185, 0.145), rough=0.48, metal=0.25)  # South sectional overhead door (sv_01)
     pbr("NWCP_TanDoor", (0.62, 0.54, 0.44), rough=0.45, metal=0.20)      # NW staff entrance door (sv_06)
@@ -397,12 +397,12 @@ def build_materials():
     pbr("NWCP_CabinetGray", (0.42, 0.45, 0.49), rough=0.42, metal=0.45)
     pbr("NWCP_Chrome", (0.84, 0.86, 0.88), rough=0.10, metal=0.96)
     pbr("NWCP_Mirror", (0.90, 0.92, 0.94), rough=0.02, metal=0.98)
-    pbr("NWCP_SafetyYellow", (0.88, 0.66, 0.06), rough=0.36, metal=0.20)
+    pbr("NWCP_SafetyYellow", (0.86, 0.62, 0.03), rough=0.36, metal=0.20)
     pbr("NWCP_ChillerBlue", (0.10, 0.28, 0.48), rough=0.34, metal=0.45)
     pbr("NWCP_PipeCHWS", (0.09, 0.38, 0.74), rough=0.32, metal=0.35)
     pbr("NWCP_PipeCHWR", (0.18, 0.64, 0.76), rough=0.32, metal=0.35)
     pbr("NWCP_PipeCondGreen", (0.12, 0.50, 0.24), rough=0.34, metal=0.35)
-    pbr("NWCP_PipeFireRed", (0.72, 0.11, 0.10), rough=0.32, metal=0.30)
+    pbr("NWCP_PipeFireRed", (0.58, 0.045, 0.038), rough=0.24, metal=0.28)  # Glossy Craftsman red tool chests & fire standpipe
     pbr("NWCP_OrangeEquip", (0.84, 0.34, 0.06), rough=0.36, metal=0.25)
     pbr("NWCP_OakWood", (0.62, 0.45, 0.28), rough=0.48)
     pbr("NWCP_Walnut", (0.28, 0.18, 0.11), rough=0.45)
@@ -427,6 +427,7 @@ def build_materials():
         ("NWCP_Tex_DoorSign",    "tex_nwcp_door_sign.png",   0.0,  0.35),
         ("NWCP_Tex_Exit",        "tex_nwcp_exit.png",        1.6,  0.22),
         ("NWCP_Tex_Blueprint",   "tex_nwcp_blueprint.png",   0.0,  0.35),
+        ("NWCP_Tex_Flammable",   "tex_nwcp_flammable.png",   0.0,  0.32),
     ]
     for mname, fn, emit_s, rgh in tex_defs:
         p = os.path.join(TEX_DIR, fn)

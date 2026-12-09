@@ -232,15 +232,25 @@ def make_pipe_legend():
         d.text((290, y+60), sub, fill=(85, 92, 102, 255), font=fnt(F_MONO, 26), anchor="lm")
     save_2x(im, "tex_nwcp_pipe_legend.png")
 
-# 9. tex_nwcp_crane_banner.png — Overhead 15-Ton Bridge Crane Girder Stencil
+# 9. tex_nwcp_crane_banner.png — Overhead 15-Ton Bridge Crane Girder Stencil (generous horizontal margins!)
 def make_crane_banner():
     W, H = 2048, 320
     im = Image.new("RGBA", (W, H), (225, 168, 22, 255))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 24), fill=(24, 24, 24, 255))
     d.rectangle((0, H-24, W, H), fill=(24, 24, 24, 255))
-    d.text((W//2, H//2), "CAPACITY  15 TONS   •   NORTHWEST CHILLER PLANT   •   PURDUE UTILITIES", fill=(18, 18, 20, 255), font=fnt(F_BOLD, 56), anchor="mm")
+    d.text((W//2, H//2), "CAPACITY 15 TONS   •   NORTHWEST CHILLER PLANT   •   PURDUE UTILITIES", fill=(18, 18, 20, 255), font=fnt(F_BOLD, 42), anchor="mm")
     save_2x(im, "tex_nwcp_crane_banner.png")
+
+# 13. tex_nwcp_flammable.png — OSHA Flammable Liquid Safety Cabinet Hazard Placard
+def make_flammable():
+    W, H = 960, 480
+    im = Image.new("RGBA", (W, H), (235, 188, 24, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((18, 18, W-18, H-18), fill=(195, 24, 24, 255), outline=(22, 22, 22, 255), width=12)
+    d.text((W//2, 165), "FLAMMABLE", fill=(255, 255, 255, 255), font=fnt(F_BOLD, 118), anchor="mm")
+    d.text((W//2, 325), "KEEP FIRE AWAY", fill=(252, 218, 48, 255), font=fnt(F_BOLD, 78), anchor="mm")
+    save_2x(im, "tex_nwcp_flammable.png")
 
 # 10. tex_nwcp_door_sign.png — Exterior/Interior Industrial Room Sign ("NORTHWEST CHILLER PLANT / AUTHORIZED PERSONNEL")
 def make_door_sign():
@@ -304,4 +314,5 @@ if __name__ == "__main__":
     make_door_sign()
     make_exit()
     make_blueprint()
-    print("ALL 12 NWCP TEXTURES GENERATED!")
+    make_flammable()
+    print("ALL 13 NWCP TEXTURES GENERATED!")

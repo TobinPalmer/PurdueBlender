@@ -137,9 +137,9 @@ def build_north_wing_interiors(mb, mb_ceil):
     mb.add_box(x0, x0 + tl, y0, wa, 1.20, 3.70, "NWCP_Drywall")
     mb.add_box(x0, x0 + tl, wb, NW_RECESS_Y - TW - 0.01, 1.20, 3.70, "NWCP_Drywall")
     _add_curved_liner_north(mb, x0, x0 + tl, y0, NW_RECESS_Y - TW - 0.01, 3.70, mat="NWCP_Drywall", segs=10)
-    # Vestibule West inner liner at NW_RECESS_X + TW + 0.01 (X = -14.93, Y = 18.20..y1) + interior staff door leaf (0 raw brick!)
+    # Vestibule West inner liner at NW_RECESS_X + TW + 0.01 (X = -14.93, Y = 18.185..y1) sealed flush into South partition -> 0 corner seam!
     vx0 = NW_RECESS_X + TW + 0.01
-    mb.add_box(vx0, vx0 + tl, NW_RECESS_Y, 18.90, z0, 3.245, "NWCP_Drywall")
+    mb.add_box(vx0, vx0 + tl, 18.185, 18.90, z0, 3.245, "NWCP_Drywall")
     mb.add_box(vx0, vx0 + tl, 20.00, y1, z0, 3.245, "NWCP_Drywall")
     mb.add_box(vx0, vx0 + tl, 18.90, 20.00, 2.24, 3.245, "NWCP_Drywall")
     # Interior face of commercial NW staff entrance door w/ vision lite & chrome push-bar (zero raw brick indoors!)
@@ -193,10 +193,10 @@ def build_north_wing_interiors(mb, mb_ceil):
     for (tx, ty) in [(-14.2, 7.2), (-10.0, 7.2), (-14.2, 14.0), (-10.0, 14.0), (-11.2, 19.6)]:
         mb_ceil.add_box(tx - 0.65, tx + 0.65, ty - 0.34, ty + 0.34, 3.22, 3.25, "NWCP_AlumFrame")
         mb_ceil.add_box(tx - 0.58, tx + 0.58, ty - 0.28, ty + 0.28, 3.21, 3.22, "NWCP_TrofferEmit")
-    # Suspended industrial LED troffers in high-ceiling Pump Bay, Switchgear Room & Workshop (on mb_ceil!)
+    # Suspended industrial LED troffers in high-ceiling Pump Bay, Switchgear Room & Workshop (strictly clear of pipe drops at X=3.2/4.6/5.6!)
     for (tx, ty, tz) in [
         (-5.2, 13.5, 4.10), (-1.4, 13.5, 4.10), (-5.2, 18.2, 3.85), (-1.4, 18.2, 3.85),
-        (3.4, 7.5, 4.55), (7.6, 7.5, 4.55), (3.4, 11.8, 4.35), (7.6, 11.8, 4.35),
+        (1.8, 7.5, 4.55), (7.6, 7.5, 4.55), (2.2, 11.8, 4.35), (7.8, 11.8, 4.35),
         (3.4, 17.6, 3.90), (7.6, 17.6, 3.90), (-3.4, 7.2, 4.50),
     ]:
         mb_ceil.add_box(tx - 0.62, tx + 0.62, ty - 0.28, ty + 0.28, tz, tz + 0.06, "NWCP_DarkSteel")
@@ -215,10 +215,16 @@ def build_north_wing_interiors(mb, mb_ceil):
     for dy in (6.5, 8.2):
         mb.add_cyl(9.4, dy, 0.48, z0, z0 + 1.45, "NWCP_PipeCHWR", segs=14)
         mb.add_cyl(9.4, dy, 0.50, z0 + 1.45, z0 + 1.52, "NWCP_DarkSteel", segs=14)
-    # Green Emergency Safety Shower + Yellow Eyewash Bowl (X=9.5, Y=11.5)
-    mb.add_cyl(9.55, 11.5, 0.032, z0, z0 + 2.35, "NWCP_PipeCondGreen", segs=8)
-    mb.add_cyl(9.20, 11.5, 0.16, z0 + 2.25, z0 + 2.36, "NWCP_SafetyYellow", segs=10)
-    mb.add_cyl(9.25, 11.5, 0.18, z0 + 0.96, z0 + 1.06, "NWCP_SafetyYellow", segs=10)
+    # Connected OSHA Emergency Safety Shower & Eyewash Station (X=9.55, Y=11.5 -> 100% piped to standpipe, ZERO floating drum!)
+    mb.add_cyl(9.55, 11.5, 0.14, z0, z0 + 0.04, "NWCP_DarkSteel", segs=12)              # Floor anchor flange
+    mb.add_cyl(9.55, 11.5, 0.032, z0 + 0.04, z0 + 2.38, "NWCP_PipeCondGreen", segs=10)  # Vertical green standpipe
+    mb.add_cyl(9.18, 9.55, 0.028, 11.5, z0 + 2.34, "NWCP_PipeCondGreen", segs=8, axis="x") # Overhead horizontal arm
+    mb.add_lathe(9.18, 11.5, [(z0 + 2.16, 0.15), (z0 + 2.26, 0.08), (z0 + 2.32, 0.03)], "NWCP_SafetyYellow", segs=14) # Tapered shower head
+    mb.add_cyl(9.42, 11.5, 0.012, z0 + 1.55, z0 + 2.32, "NWCP_Chrome", segs=6)          # Shower pull-rod
+    mb.add_cyl(9.22, 9.55, 0.026, 11.5, z0 + 0.98, "NWCP_PipeCondGreen", segs=8, axis="x") # Eyewash branch pipe
+    mb.add_lathe(9.22, 11.5, [(z0 + 0.94, 0.04), (z0 + 1.00, 0.17), (z0 + 1.08, 0.18)], "NWCP_SafetyYellow", segs=14) # Eyewash bowl
+    mb.add_cyl(9.16, 11.5, 0.014, z0 + 1.08, z0 + 1.15, "NWCP_Chrome", segs=8)          # Eyewash nozzle L
+    mb.add_cyl(9.28, 11.5, 0.014, z0 + 1.08, z0 + 1.15, "NWCP_Chrome", segs=8)          # Eyewash nozzle R
 
     # =========================================================================
     # ROOM 2: SCADA PLANT CONTROL ROOM (X=-16.6..-7.4, Y=+10.2..+18.0)
@@ -248,21 +254,44 @@ def build_north_wing_interiors(mb, mb_ceil):
         for bk in range(10):
             bx = -9.28 + bk * 0.16
             mb.add_box(bx, bx + 0.11, 17.48, 17.88, sz + 0.035, sz + 0.30, "NWCP_PipeCHWS" if bk % 3 == 0 else ("NWCP_PipeFireRed" if bk % 3 == 1 else "NWCP_ChairNavy"))
-    # Control Room Coffee Credenza on South-East corner (clear of doorway!)
-    mb.add_box(-9.80, -8.10, 10.22, 10.88, z0, z0 + 0.86, "NWCP_Walnut")
-    mb.add_box(-9.84, -8.06, 10.20, 10.92, z0 + 0.86, z0 + 0.90, "NWCP_Limestone")
-    mb.add_box(-9.50, -9.15, 10.35, 10.68, z0 + 0.90, z0 + 1.28, "NWCP_DarkSteel")  # Coffee brewer
+    # Articulated Control Room Coffee Credenza (twin doors, chrome handles, brewer w/ glass carafe & mug) + Dark Industrial Baseboards!
+    mb.add_box(-9.80, -8.10, 10.22, 10.88, z0 + 0.08, z0 + 0.86, "NWCP_Walnut")
+    mb.add_box(-9.76, -8.14, 10.24, 10.80, z0, z0 + 0.08, "NWCP_DarkSteel")  # Recessed toe-kick
+    for dx0, dx1 in [(-9.74, -8.98), (-8.92, -8.16)]:
+        mb.add_box(dx0, dx1, 10.88, 10.905, z0 + 0.14, z0 + 0.80, "NWCP_OakWood")
+        hx = dx1 - 0.09 if dx0 < -9.2 else dx0 + 0.09
+        mb.add_box(hx - 0.014, hx + 0.014, 10.908, 10.935, z0 + 0.54, z0 + 0.72, "NWCP_Chrome")
+    mb.add_box(-9.84, -8.06, 10.20, 10.93, z0 + 0.86, z0 + 0.90, "NWCP_Limestone")
+    # Articulated Commercial Coffee Brewer + Glass Carafe + White Ceramic Mug
+    mb.add_box(-9.55, -9.12, 10.30, 10.48, z0 + 0.90, z0 + 1.32, "NWCP_DarkSteel")   # Rear tower
+    mb.add_box(-9.55, -9.12, 10.48, 10.74, z0 + 1.18, z0 + 1.32, "NWCP_Chrome")      # Brew head
+    mb.add_box(-9.55, -9.12, 10.48, 10.74, z0 + 0.90, z0 + 0.95, "NWCP_DarkSteel")   # Hotplate base
+    mb.add_cyl(-9.33, 10.60, 0.09, z0 + 0.955, z0 + 1.14, "NWCP_Walnut", segs=12)    # Coffee carafe
+    mb.add_cyl(-8.65, 10.58, 0.045, z0 + 0.905, z0 + 1.00, "NWCP_Porcelain", segs=10)# Ceramic mug
+    # Dark rubber cove baseboards across Control Room walls (East, South, North, West)
+    mb.add_box(-7.415, -7.39, 10.20, 18.00, z0, z0 + 0.10, "NWCP_DarkSteel")
+    mb.add_box(x0 + tl + 0.005, -9.85, 10.185, 10.21, z0, z0 + 0.10, "NWCP_DarkSteel")
+    mb.add_box(x0 + tl + 0.005, -11.42, 17.99, 18.015, z0, z0 + 0.10, "NWCP_DarkSteel")
 
     # =========================================================================
     # ROOM 3: NW STAFF ENTRY VESTIBULE (X=-14.8..-7.4, Y=+18.2..+21.05)
     # =========================================================================
     add_framed_sign(mb, "-y", y1 - tl, -11.20, 1.85, 2.15, 1.02, "NWCP_Tex_Plaque", "NWCP_DarkSteel")
     add_framed_sign(mb, "+y", 18.19, -13.00, 1.65, 1.45, 1.00, "NWCP_Tex_LOTO", "NWCP_DarkSteel")
-    # PPE Bench & Hard-Hat Shelf on North wall beside plaque
-    mb.add_box(-14.40, -12.60, 20.52, 21.02, z0, z0 + 0.46, "NWCP_OakWood")
+    # Slatted Oak & Tubular Steel PPE Bench + Hard-Hat Wall Shelf on North wall
+    for lx in (-14.28, -12.72):
+        for ly in (20.58, 20.96):
+            mb.add_box(lx - 0.025, lx + 0.025, ly - 0.025, ly + 0.025, z0, z0 + 0.42, "NWCP_DarkSteel")
+    mb.add_box(-14.25, -12.75, 20.56, 20.60, z0 + 0.14, z0 + 0.18, "NWCP_DarkSteel")
+    for sy_b in (20.54, 20.69, 20.84):
+        mb.add_box(-14.40, -12.60, sy_b, sy_b + 0.12, z0 + 0.425, z0 + 0.47, "NWCP_OakWood")
     mb.add_box(-14.40, -12.60, 20.68, 21.02, z0 + 1.55, z0 + 1.60, "NWCP_DarkSteel")
     for hx in (-14.1, -13.5, -12.9):
         mb.add_lathe(hx, 20.84, [(z0 + 1.60, 0.12), (z0 + 1.70, 0.11), (z0 + 1.76, 0.05)], "NWCP_SafetyYellow", segs=10)
+    # Dark rubber industrial cove baseboards in Vestibule
+    mb.add_box(vx0 + tl + 0.005, -7.40, y1 - tl - 0.025, y1 - tl - 0.002, z0, z0 + 0.10, "NWCP_DarkSteel")
+    mb.add_box(vx0 + tl + 0.005, -11.42, 18.185, 18.21, z0, z0 + 0.10, "NWCP_DarkSteel")
+    mb.add_box(-10.08, -7.40, 18.185, 18.21, z0, z0 + 0.10, "NWCP_DarkSteel")
 
     # =========================================================================
     # ROOM 4: 12.47 kV MEDIUM-VOLTAGE SWITCHGEAR & VFD ROOM (X=-7.15..+0.55, Y=+10.2..+21.05)
@@ -296,27 +325,55 @@ def build_north_wing_interiors(mb, mb_ceil):
     # =========================================================================
     # ROOM 5: MAINTENANCE WORKSHOP & PARTS CRIB (X=+0.8..+10.35, Y=+14.3..+21.05)
     # =========================================================================
-    # Heavy Maple Butcher-Block Workbenches along North wall (Y=20.15..20.98) w/ Blue Vise & Pegboard
-    mb.add_box(2.00, 6.80, 20.18, 20.98, z0, z0 + 0.86, "NWCP_DarkSteel")
+    # Articulated Maple Butcher-Block Workbench (4 heavy tubular corner legs, lower shelf, 3 drawers + chrome pulls + cast-iron blue bench vise!)
+    for lx in (2.06, 6.74):
+        for ly in (20.22, 20.94):
+            mb.add_box(lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, z0, z0 + 0.855, "NWCP_DarkSteel")
+    mb.add_box(2.11, 6.69, 20.24, 20.92, z0 + 0.22, z0 + 0.26, "NWCP_GalvSteel")     # Lower steel tool shelf
+    for drx in (2.30, 3.85, 5.40):
+        mb.add_box(drx, drx + 1.15, 20.24, 20.88, z0 + 0.68, z0 + 0.85, "NWCP_CabinetGray")
+        mb.add_box(drx + 0.35, drx + 0.80, 20.20, 20.238, z0 + 0.75, z0 + 0.79, "NWCP_Chrome")
     mb.add_box(1.94, 6.86, 20.12, 21.02, z0 + 0.86, z0 + 0.94, "NWCP_OakWood")
-    mb.add_box(3.20, 3.55, 20.18, 20.48, z0 + 0.94, z0 + 1.18, "NWCP_PipeCHWS")  # Heavy bench vise
+    # Sculpted Cast-Iron Blue Bench Vise (base + jaws + chrome screw handle) prominently on workbench
+    mb.add_box(5.60, 5.95, 20.18, 20.52, z0 + 0.945, z0 + 1.06, "NWCP_PipeCHWS")
+    mb.add_box(5.64, 5.91, 20.18, 20.28, z0 + 1.062, z0 + 1.20, "NWCP_PipeCHWS")
+    mb.add_box(5.64, 5.91, 20.38, 20.48, z0 + 1.062, z0 + 1.20, "NWCP_PipeCHWS")
+    mb.add_cyl(5.775, 20.06, 0.015, 20.175, z0 + 1.02, "NWCP_Chrome", segs=8, axis="y")
     add_framed_sign(mb, "-y", y1 - tl, 4.40, 1.85, 1.50, 1.05, "NWCP_Tex_LOTO", "NWCP_DarkSteel")
-    # Two Red Rolling Mechanic Tool Chests + Safety-Yellow Flammable Storage Cabinet (East wall X=9.4..10.25)
+    # Two Glossy Craftsman-Red Rolling Tool Chests on casters (East wall X=9.4..10.25)
     for ry in (15.0, 16.5):
-        mb.add_box(9.45, 10.25, ry, ry + 1.25, z0 + 0.08, z0 + 1.05, "NWCP_PipeFireRed")
-        for dr in range(4):
-            dz = z0 + 0.16 + dr * 0.21
-            mb.add_box(9.42, 9.45, ry + 0.08, ry + 1.17, dz, dz + 0.03, "NWCP_Chrome")
-    mb.add_box(9.40, 10.25, 18.20, 19.60, z0, z0 + 1.85, "NWCP_SafetyYellow")  # Flammable safety cabinet
-    # Central Steel Parts Shelving Rack stocked w/ spare flanged valves & gaskets (posts strictly outside shelf plates -> 0 SAT!)
-    for rx in (2.34, 3.80, 5.26):
-        for ry in (16.48, 17.32):
-            mb.add_box(rx - 0.03, rx + 0.03, ry - 0.03, ry + 0.03, z0, z0 + 2.05, "NWCP_DarkSteel")
+        for cx_w in (9.54, 10.16):
+            for cy_w in (ry + 0.12, ry + 1.13):
+                mb.add_cyl(cx_w, cy_w, 0.04, z0, z0 + 0.075, "NWCP_DarkSteel", segs=8)
+        mb.add_box(9.45, 10.25, ry, ry + 1.25, z0 + 0.08, z0 + 1.08, "NWCP_PipeFireRed")
+        mb.add_box(9.42, 10.26, ry - 0.01, ry + 1.26, z0 + 1.082, z0 + 1.12, "NWCP_DarkSteel")  # Rubber work mat top
+        for dr in range(5):
+            dz = z0 + 0.15 + dr * 0.18
+            mb.add_box(9.42, 9.448, ry + 0.08, ry + 1.17, dz, dz + 0.028, "NWCP_Chrome")
+    # Articulated OSHA Yellow Flammable Liquid Safety Cabinet (twin recessed doors, center seam, chrome lock handle & FLAMMABLE placard!)
+    mb.add_box(9.42, 10.25, 18.20, 19.60, z0, z0 + 1.88, "NWCP_SafetyYellow")
+    mb.add_box(9.39, 9.418, 18.26, 18.88, z0 + 0.08, z0 + 1.80, "NWCP_SafetyYellow")  # Left door leaf
+    mb.add_box(9.39, 9.418, 18.92, 19.54, z0 + 0.08, z0 + 1.80, "NWCP_SafetyYellow")  # Right door leaf
+    mb.add_box(9.395, 9.418, 18.885, 18.915, z0 + 0.08, z0 + 1.80, "NWCP_DarkSteel")  # Center door reveal seam
+    mb.add_box(9.35, 9.388, 18.84, 18.88, z0 + 0.88, z0 + 1.08, "NWCP_Chrome")        # Locking lever handle
+    mb.add_quad((9.385, 19.44, z0 + 1.22), (9.385, 18.36, z0 + 1.22),
+                (9.385, 18.36, z0 + 1.66), (9.385, 19.44, z0 + 1.66), "NWCP_Tex_Flammable")
+    # Steel Parts Shelving Rack shifted strictly West of Pump Bay doorway (X=1.3..4.1, Y=15.0..15.8 -> 100% clear of X=4.6..6.4 doorway!)
+    for rx in (1.30, 2.70, 4.10):
+        for ry in (15.00, 15.80):
+            mb.add_box(rx - 0.03, rx + 0.03, ry - 0.03, ry + 0.03, z0, z0 + 2.02, "NWCP_DarkSteel")
     for sh in range(4):
-        sz = z0 + 0.25 + sh * 0.50
-        mb.add_box(2.38, 5.22, 16.52, 17.28, sz, sz + 0.04, "NWCP_GalvSteel")
-        for gx in (2.8, 3.6, 4.5):
-            mb.add_cyl(gx, 16.90, 0.14, sz + 0.045, sz + 0.30, "NWCP_PipeCHWS" if sh % 2 == 0 else "NWCP_PipeCondGreen", segs=10)
+        sz = z0 + 0.24 + sh * 0.48
+        mb.add_box(1.34, 4.06, 15.04, 15.76, sz, sz + 0.035, "NWCP_GalvSteel")
+        # Varied industrial parts: blue plastic parts bins, flanged gate valves w/ red handwheels, stacked cardboard/metal supply boxes!
+        mb.add_box(1.52, 2.04, 15.16, 15.62, sz + 0.04, sz + 0.26, "NWCP_PipeCHWS" if sh % 2 == 0 else "NWCP_OakWood")
+        mb.add_box(2.14, 2.58, 15.18, 15.60, sz + 0.04, sz + 0.22, "NWCP_CabinetGray" if sh % 2 == 0 else "NWCP_PipeCHWS")
+        # Flanged industrial gate valve assembly (horizontal body + vertical bonnet + red handwheel!)
+        mb.add_cyl(2.88, 3.24, 0.09, 15.40, sz + 0.14, "NWCP_PipeCondGreen", segs=12, axis="x")
+        mb.add_cyl(3.06, 15.40, 0.04, sz + 0.23, sz + 0.36, "NWCP_DarkSteel", segs=8)
+        mb.add_cyl(3.06, 15.40, 0.11, sz + 0.365, sz + 0.39, "NWCP_PipeFireRed", segs=12)
+        # Stacked gasket/fitting box on right bay
+        mb.add_box(3.45, 3.92, 15.16, 15.64, sz + 0.04, sz + 0.28, "NWCP_OakWood")
 
     # =========================================================================
     # ROOM 6: STAFF ADA RESTROOM & LOCKER ROOM (X=-16.6..-7.4, Y=+4.35..+10.0)
@@ -330,17 +387,25 @@ def build_north_wing_interiors(mb, mb_ceil):
     mb.add_box(x0 + tl + 0.03, -7.40, 9.97, 10.01, 1.55, 1.62, "NWCP_WainscotCap")
     mb.add_box(x0 + tl + 0.03, -7.40, y0 + 0.085, y0 + 0.11, z0, 1.55, "NWCP_SubwayTile")
     mb.add_box(x0 + tl + 0.03, -7.40, y0 + 0.085, y0 + 0.12, 1.55, 1.62, "NWCP_WainscotCap")
-    # 2-Sink Oak & Limestone Vanity along North wall (X=-15.8..-12.6, Y=9.25..9.96) + Metallic Mirror + Faucets
-    mb.add_box(-15.80, -12.60, 9.28, 9.95, z0, z0 + 0.78, "NWCP_OakWood")
+    # Articulated 2-Sink Oak & Limestone Vanity (recessed toe-kick, 4 framed cabinet doors + chrome pulls!) + Mirror + Faucets
+    mb.add_box(-15.76, -12.64, 9.34, 9.95, z0, z0 + 0.08, "NWCP_DarkSteel")        # Recessed toe-kick
+    mb.add_box(-15.80, -12.60, 9.28, 9.95, z0 + 0.08, z0 + 0.78, "NWCP_OakWood")
+    for k in range(4):
+        dx0 = -15.72 + k * 0.78
+        mb.add_box(dx0, dx0 + 0.72, 9.255, 9.278, z0 + 0.13, z0 + 0.72, "NWCP_OakWood")
+        hx = dx0 + 0.62 if k % 2 == 0 else dx0 + 0.10
+        mb.add_box(hx - 0.012, hx + 0.012, 9.228, 9.252, z0 + 0.50, z0 + 0.66, "NWCP_Chrome")
     mb.add_box(-15.84, -12.56, 9.24, 9.96, z0 + 0.78, z0 + 0.84, "NWCP_Limestone")
     for sx in (-15.00, -13.40):
         _add_faucet(mb, sx, 9.60, z0 + 0.84, facing="-y")
         mb.add_box(sx - 0.42, sx + 0.42, 9.94, 9.97, z0 + 1.12, z0 + 2.02, "NWCP_OakWood")
         mb.add_quad((sx - 0.37, 9.935, z0 + 1.17), (sx + 0.37, 9.935, z0 + 1.17),
                     (sx + 0.37, 9.935, z0 + 1.97), (sx - 0.37, 9.935, z0 + 1.97), "NWCP_Mirror")
-    # Stainless Paper Towel Dispenser & Waste Bin beside vanity (X=-11.90, Y=9.88)
-    mb.add_box(-12.10, -11.72, 9.76, 9.96, z0 + 1.18, z0 + 1.56, "NWCP_GalvSteel")
-    mb.add_box(-12.14, -11.68, 9.62, 9.96, z0, z0 + 0.56, "NWCP_GalvSteel")
+    # Articulated Brushed-Stainless Paper Towel Dispenser (dark bottom slot) & Waste Bin (recessed dark open chute!)
+    mb.add_box(-12.10, -11.72, 9.76, 9.96, z0 + 1.18, z0 + 1.56, "NWCP_Chrome")
+    mb.add_box(-12.04, -11.78, 9.76, 9.86, z0 + 1.15, z0 + 1.178, "NWCP_DarkSteel")  # Towel dispensing slot underneath
+    mb.add_box(-12.14, -11.68, 9.62, 9.96, z0, z0 + 0.56, "NWCP_Chrome")
+    mb.add_box(-12.08, -11.74, 9.66, 9.90, z0 + 0.562, z0 + 0.585, "NWCP_DarkSteel") # Dark open waste chute top
     # Grounded Pilastered ADA Stall (Wide-Open Stall 1 + Closed Stall 2) along West wall (0 SAT!)
     mb.add_box(-16.55, -14.745, 6.35, 6.42, z0 + 0.24, z0 + 1.96, "NWCP_StallGray")  # Divider
     mb.add_box(-16.55, -14.745, 8.15, 8.22, z0 + 0.24, z0 + 1.96, "NWCP_StallGray")  # North wall of Stall 2

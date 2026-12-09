@@ -198,7 +198,7 @@ def get_views():
         ("ext_07_elev_north_clerestory",   (1.5, 72.0, 5.5),     (1.5, 0.0, 5.5),     66, "ORTHO", False, False),
         ("ext_08_elev_east_ne_pad",        (72.0, 1.5, 5.5),     (0.0, 1.5, 5.5),     66, "ORTHO", False, False),
         ("ext_09_oblique_ne_equipment",    (44.0, 44.0, 18.0),   (3.0, 2.0, 4.0),     34, "PERSP", False, False),
-        ("ext_10_aerial_top_north_up",     (1.5, 1.0, 88.0),     (1.5, 1.0, 0.0),     78, "ORTHO", False, False),
+        ("ext_10_aerial_top_north_up",     (1.5, 0.0, 88.0),     (1.5, 0.0, 0.0),     88, "ORTHO", False, False),
         # --- INTERIOR (11 views covering EVERY room & bay!) ---
         ("int_01_chiller_hall_wide",       (-15.5, -15.8, 3.4),  (8.5, -5.5, 2.8),    19, "PERSP", True,  False),
         ("int_02_chillers_hmi_closeup",    (-6.8, -15.6, 2.1),   (-2.8, -9.2, 1.9),   24, "PERSP", True,  False),
@@ -209,10 +209,10 @@ def get_views():
         ("int_07_scada_ops_whiteboard",    (-8.4, 16.8, 1.95),   (-14.2, 11.4, 1.45), 18, "PERSP", True,  False),
         ("int_08_nw_entry_vestibule",      (-8.2, 18.7, 1.78),   (-13.8, 20.1, 1.48), 18, "PERSP", True,  False),
         ("int_09_switchgear_vfd_room",     (-3.6, 10.9, 1.95),   (-3.2, 19.2, 1.65),  17, "PERSP", True,  False),
-        ("int_10_maintenance_workshop",    (1.4, 18.8, 1.95),    (7.8, 16.8, 1.35),   18, "PERSP", True,  False),
+        ("int_10_maintenance_workshop",    (1.3, 17.6, 1.95),    (8.2, 18.2, 1.25),   18, "PERSP", True,  False),
         ("int_11_restroom_locker_ada",     (-8.5, 8.8, 1.85),    (-15.8, 6.2, 1.25),  16.5, "PERSP", True,  False),
         # --- CUTAWAYS (3 uncropped architectural plan & section views hiding NWCP_Roof & NWCP_Interior_Ceilings!) ---
-        ("plan_01_full_plant_cutaway",     (1.5, 1.0, 82.0),     (1.5, 1.0, 0.0),     80, "ORTHO", False, True),
+        ("plan_01_full_plant_cutaway",     (1.5, 0.0, 82.0),     (1.5, 0.0, 0.0),     88, "ORTHO", False, True),
         ("plan_02_north_wing_rooms_plan",  (-3.2, 12.8, 52.0),   (-3.2, 12.8, 0.0),   40, "ORTHO", False, True),
         ("plan_03_section_oblique_plant",  (-38.0, -34.0, 28.0), (1.0, 1.0, 2.5),     34, "PERSP", False, True),
     ]
