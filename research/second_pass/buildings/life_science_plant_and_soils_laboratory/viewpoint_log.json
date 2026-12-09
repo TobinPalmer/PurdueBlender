@@ -1,0 +1,271 @@
+{
+  "building_id": "life_science_plant_and_soils_laboratory",
+  "building_name": "Life Science Plant and Soils Laboratory (LSPS)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "local_coordinate_note": "Positions in local asset frame (metres, +X east, +Y north, +Z above perimeter reference datum G_REF = 189.60 m NAVD88; West Lot 47 = 189.37-189.49 m, North/East asphalt = 189.68-189.74 m). Multiple crops/rotations of one panorama count as a single camera station per research_standard.md.",
+  "viewpoints": [
+    {
+      "view_id": "VP01",
+      "source_id": "S01",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s01_ppdl_east_entrance_and_window_closeup.jpg",
+      "type": "ground_photograph_contemporary_color_highres",
+      "capture_date": "ca. 2021-2024",
+      "camera_position_local_m": [34.8, -3.5, 1.5],
+      "view_direction_bearing_deg": 271,
+      "distance_m": 3.9,
+      "focal_length_mm_equiv": null,
+      "perspective": "eye_level_frontal_architectural_closeup",
+      "faces_visible": [
+        "East elevation (V07-V08, central-north columns E3 East Hallway Exit double doors + E4 Room 116 window + Reserved Parking sign)"
+      ],
+      "visibility_limits": "Tight ~4.4 m x 3.0 m close-up on F01 masonry, door portal, and window surround (615.2 px/m brick-course gauge); crops below F02 sill and South fenced chiller pad."
+    },
+    {
+      "view_id": "VP02",
+      "source_id": "S02",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s02_purdue_aerial_sw_oblique_lsps_and_ranges.jpg",
+      "type": "elevated_photograph_contemporary_color",
+      "capture_date": "ca. 2018-2022",
+      "camera_position_local_m": [-95.0, -195.0, 26.0],
+      "view_direction_bearing_deg": 28,
+      "distance_m": 215.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "elevated_sw_to_ne_campus_oblique",
+      "faces_visible": [
+        "South elevation eastern half (V08-V09, F02 ribbon bays S07-S12)",
+        "2018 1-story flat dark-charcoal South Connector (V09-V10-V11-V12)",
+        "Main flat roof membrane, limestone parapet coping, and silver exhaust stacks",
+        "North Ramp Corridor sloped roof/parapet meeting Lilly Hall (V03-V06)"
+      ],
+      "visibility_limits": "Western half of South elevation (S01-S05) is screened by the 2018 AAPF building + white rooftop penthouse; F01 eastern windows (S08-S12) sit below greenhouse Range #1 gable ridges."
+    },
+    {
+      "view_id": "VP03",
+      "source_id": "S03",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s03_earchives_pb793_se_elevated_oblique.jpg",
+      "type": "elevated_photograph_archival_bw",
+      "capture_date": "ca. 1957-1959",
+      "camera_position_local_m": [48.0, -34.0, 14.5],
+      "view_direction_bearing_deg": 302,
+      "distance_m": 32.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "elevated_se_to_nw_close_two_point_oblique",
+      "faces_visible": [
+        "Full South elevation end-to-end (V08->V01, all 12 bays S01-S12 on F02 and both 5-bay ribbons on F01)",
+        "East elevation southern bay E1 (V07-V08 F01 & F02 limestone-framed punched windows + SE corner pier)",
+        "Full main flat roof, parapet coping, central bulkhead, and exhaust blowers",
+        "North Ramp Corridor East wall, stepped windows, and sloped parapet into Lilly Hall (V05-V06)"
+      ],
+      "visibility_limits": "Historical B&W print taken prior to 2017-2018 AAPF construction (shows original pitched-glass South greenhouse corridor instead of the current 2018 flat dark-charcoal 1-story South Connector, and original dark roof prior to white TPO re-roofing). Northern half of East wall (V07-V08) extends past right frame edge."
+    },
+    {
+      "view_id": "VP04",
+      "source_id": "S04",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s04_earchives_pb791_792_nw_context.jpg",
+      "type": "ground_photograph_archival_bw",
+      "capture_date": "ca. 1955-1960",
+      "camera_position_local_m": [-62.0, 74.0, 1.7],
+      "view_direction_bearing_deg": 148,
+      "distance_m": 78.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "ground_nw_to_se_medium_far_oblique",
+      "faces_visible": [
+        "North elevation western half (V02-V03, F01 & F02 limestone-framed ribbon bays visible past Lilly Hall's West Wing in pbuildings:791)"
+      ],
+      "visibility_limits": "Only westernmost bays of V02-V03 peek out past Lilly Hall's 3-story West Wing; eastern bays of V02-V03 and V06-V07 are behind Lilly Hall."
+    },
+    {
+      "view_id": "VP05",
+      "source_id": "S05",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s05_ecn_cam92_2026_mjis_to_lsps_west_nw.jpg",
+      "type": "elevated_webcam_contemporary_color_4k",
+      "capture_date": "2026-12-07T12:50:00-05:00",
+      "camera_position_local_m": [-145.0, -88.0, 22.0],
+      "view_direction_bearing_deg": 56,
+      "distance_m": 145.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "elevated_wsw_to_ene_telephoto_context",
+      "faces_visible": [
+        "Northwest corner (V02) upper brick pier & parapet coping",
+        "Westernmost upper surround edge of North elevation (V02-V03 F02)"
+      ],
+      "visibility_limits": "Lower F01 and southern half of West wall (V01-V02) are occluded in the foreground by AAPF's west brick parapet and Nursing & Pharmacy (125 S Russell St)."
+    },
+    {
+      "view_id": "VP06",
+      "source_id": "S06",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s06_ecn_cam87_2026_lily_to_lot47_and_russell.jpg",
+      "type": "elevated_webcam_contemporary_color_4k",
+      "capture_date": "2026-12-07T12:50:00-05:00",
+      "camera_position_local_m": [-28.0, 42.0, 17.5],
+      "view_direction_bearing_deg": 255,
+      "distance_m": 45.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "elevated_ene_to_wsw_site_context",
+      "faces_visible": [
+        "West approach context: Surface Parking Lot 47 ('West of LSPS') & S Russell Street corridor"
+      ],
+      "visibility_limits": "Camera is mounted on Lilly Hall north-west of LSPS aimed WSW, so LSPS sits immediately south (left) of the camera field of view."
+    },
+    {
+      "view_id": "VP07",
+      "source_id": "S07",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s07_iggio_2013_3inch_ortho_lsps_and_west_oblique.jpg",
+      "type": "aerial_orthophoto_3inch_leafoff_oblique_relief",
+      "capture_date": "Spring 2013",
+      "camera_position_local_m": [-120.0, -20.0, 1400.0],
+      "view_direction_bearing_deg": 85,
+      "distance_m": 1405.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "near_nadir_aerial_slight_west_to_east_lean",
+      "faces_visible": [
+        "Full roof plan & all rooftop mechanical units/quad curbs",
+        "West elevation (V01-V02) glancing oblique",
+        "North Ramp Corridor West face (V03-V04: all 4 stepped window columns RW1-RW4 on F01 & F02) + gravel roof",
+        "NE re-entrant 1-story utility annex & East fenced chiller yard",
+        "South & SW basement light-well areaways"
+      ],
+      "visibility_limits": "North main wall (V02-V03, V06-V07) is in deep north shadow; predates 2017-2018 AAPF & flat South Connector."
+    },
+    {
+      "view_id": "VP08",
+      "source_id": "S08",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s08_iggio_2023_ortho_gis_fid917_overlay.jpg",
+      "type": "aerial_orthophoto_6inch_leafoff",
+      "capture_date": "2023",
+      "camera_position_local_m": [0.0, 0.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "nadir_orthophoto_with_gis_overlay",
+      "faces_visible": [
+        "All 12 GIS perimeter edges (V01-V12)",
+        "Current white TPO roof & 4 drainage sumps",
+        "2018 1-story South Connector roof & AAPF interface",
+        "East PPDL parking stalls & fenced mechanical pad"
+      ],
+      "visibility_limits": "True/near-nadir orthorectification conceals vertical wall faces."
+    },
+    {
+      "view_id": "VP09",
+      "source_id": "S09",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s09_esri_z20_campus_context_mosaic.jpg",
+      "type": "aerial_tile_mosaic_z20",
+      "capture_date": "2023",
+      "camera_position_local_m": [0.0, 0.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "nadir_campus_block_mosaic",
+      "faces_visible": [
+        "Complete LSPS roof, connectors, courtyards, and surrounding Life Sciences block"
+      ],
+      "visibility_limits": "Nadir overhead view only; predates 2024-2025 demolition of LSR Ranges #3/#4 further south."
+    },
+    {
+      "view_id": "VP10",
+      "source_id": "S11",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s11_lidar_3dep_2018_dsm_and_sections.jpg",
+      "type": "lidar_point_cloud_dsm_and_sections",
+      "capture_date": "2018-04-20",
+      "camera_position_local_m": [0.0, 0.0, 1000.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1000.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "orthographic_plan_and_ew_ns_profiles",
+      "faces_visible": [
+        "All horizontal/sloped roof surfaces, parapet rims, North Ramp slope, South Connector roof, East chiller skid, and perimeter ground datums"
+      ],
+      "visibility_limits": "QL2 airborne point density (~4-6 pts/m2) resolves roof planes/parapets to +-0.08 m and major rooftop units, but does not sample vertical window mullions."
+    },
+    {
+      "view_id": "VP11",
+      "source_id": "S13",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s13_earchives_campus_aerial_obliques_1978_2003.jpg",
+      "type": "aerial_oblique_archival_bw_and_color",
+      "capture_date": "1978-09-16 (ENE) & 1978-11-04 (SSE)",
+      "camera_position_local_m": [280.0, 140.0, 220.0],
+      "view_direction_bearing_deg": 240,
+      "distance_m": 350.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "distant_high_altitude_campus_obliques",
+      "faces_visible": [
+        "East & South elevations from ENE (pb:2117)",
+        "South elevation from SSE (pb:2088)"
+      ],
+      "visibility_limits": "Low scan resolution (600-611 px full campus frame) confirms 2-story massing and ribbon band proportions only."
+    },
+    {
+      "view_id": "VP12",
+      "source_id": "S14",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s14_erdy_mchenry_site_photogrammetry_context.jpg",
+      "type": "secondary_site_photogrammetry_context",
+      "capture_date": "2022-08-23 (pre-2018 photogrammetry mesh)",
+      "camera_position_local_m": [-65.0, -110.0, 95.0],
+      "view_direction_bearing_deg": 32,
+      "distance_m": 158.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "aerial_sw_to_ne_3d_photogrammetry_context",
+      "faces_visible": [
+        "South elevation eastern half (V08-V09)",
+        "East elevation (V07-V08)",
+        "North Ramp Corridor West face (V03-V04)"
+      ],
+      "visibility_limits": "Secondary architectural master-plan background using low-poly aerial photogrammetry mesh; used strictly to cross-check gross opening positions on East/Bridge, never for fine trim or roof color."
+    },
+    {
+      "view_id": "VP13",
+      "source_id": "S15 (top panel: zF89UtypZAfSySoD4nYI_w)",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s15_repo_lilly_dossier_lot47_west_and_ramp_context.jpg",
+      "type": "ground_photograph_repo_cross_audit_leafoff_color",
+      "capture_date": "2026-03",
+      "camera_position_local_m": [-49.88, 11.43, 2.5],
+      "view_direction_bearing_deg": 125,
+      "distance_m": 24.3,
+      "focal_length_mm_equiv": 24,
+      "perspective": "eye_level_wnw_to_ese_across_lot47",
+      "faces_visible": [
+        "Full West elevation end-to-end (V01-V02: 4.83 m solid NW stairwell wall + 4 columns W4, W3 Exit Door/F02 window, W2, W1 F01 window/F02 louver + 2.66 m SW pier)",
+        "North elevation western half (V02-V03, leaf-off contemporary color)",
+        "North Ramp Corridor West elevation (V03-V04, stepped single 1-over-1 windows RW2-RW4)",
+        "Adjacent AAPF grey metal-panel & brick facade separated south of V01"
+      ],
+      "visibility_limits": "Southernmost F01 window on North Ramp (RW1) and easternmost bays of V02-V03 are partially screened by bare courtyard shrubs; yaw90+yaw180 are logged as one single panorama station."
+    },
+    {
+      "view_id": "VP14",
+      "source_id": "S15 (bottom-left panel: sv_west_south)",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s15_repo_lilly_dossier_lot47_west_and_ramp_context.jpg",
+      "type": "ground_photograph_repo_cross_audit_color",
+      "capture_date": "2019-08",
+      "camera_position_local_m": [-66.72, 7.30, 2.5],
+      "view_direction_bearing_deg": 65,
+      "distance_m": 36.3,
+      "focal_length_mm_equiv": 28,
+      "perspective": "street_level_wsw_to_ene_from_russell_st",
+      "faces_visible": [
+        "West elevation northern half (V01-V02: solid NW brick corner + Column W4 F01 & F02)",
+        "North elevation western bays (V02-V03)",
+        "North Ramp Corridor upper windows (V03-V04) & Lilly Hall SW ADA ramp"
+      ],
+      "visibility_limits": "Southern half of West wall extends right of frame; summer canopy screens lower North courtyard."
+    },
+    {
+      "view_id": "VP15",
+      "source_id": "S15 (bottom-right panel: sv_south_service_mid)",
+      "file": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s15_repo_lilly_dossier_lot47_west_and_ramp_context.jpg",
+      "type": "ground_photograph_repo_cross_audit_color",
+      "capture_date": "2019-08",
+      "camera_position_local_m": [-67.57, -23.56, 2.5],
+      "view_direction_bearing_deg": 79,
+      "distance_m": 38.2,
+      "focal_length_mm_equiv": 27,
+      "perspective": "street_level_wsw_to_ene_aapf_boundary_check",
+      "faces_visible": [
+        "Neighboring AAPF (160 S Russell St) west facade & Lot 47 boundary south-west of LSPS"
+      ],
+      "visibility_limits": "LSPS itself sits north-east behind AAPF and the Lot 47 gap at left; retained specifically because first-pass audits misattributed AAPF's grey panels and glazed entrance in this exact view to LSPS."
+    }
+  ]
+}

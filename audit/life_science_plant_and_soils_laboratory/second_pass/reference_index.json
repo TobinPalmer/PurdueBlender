@@ -232,7 +232,7 @@
         "East fenced mechanical yard",
         "South & West basement light-well areaways"
       ],
-      "features": "At ~5.2 cm/px resampled export, slight off-nadir camera west of LSPS directly resolves: (1) West Wall (V01-V02) symmetrical 3-bay composition \u2014 South paired window stack (F01+F02), Center ground-level West Exit Door aligned with concrete walk, North paired window stack (F01+F02); (2) North Ramp Corridor West Wall (V03-V04) \u2014 4 stepped paired window bays on F01 and 4 on F02; (3) 1-story dark-roofed utility annex in NE re-entrant corner (X=[+0.55,+3.1], Y=[+3.6,+10.1]); (4) East fenced chiller/generator pad (X=[+31.0,+38.2], Y=[-11.2,-5.2]); and (5) crisp NW shadows locating all rooftop Quad Curbs, south-center bulkhead, 4 round exhaust fans, and ~14 fume-hood/dryer stacks.",
+      "features": "At ~5.2 cm/px resampled export, slight off-nadir camera west of LSPS resolves: (1) West Wall (V01-V02) window/door rhythm and sidewalk alignment (refined at eye level by S15 into 4 single-window/door columns W1-W4 south of a 4.83 m solid brick NW stairwell wall); (2) North Ramp Corridor West Wall (V03-V04) 4 stepped single 1-over-1 window columns at 3.15 m spacing on F01 and F02 (confirmed at eye level by S15); (3) 1-story dark-roofed utility annex in NE re-entrant corner (X=[+0.55,+3.1], Y=[+3.6,+10.1]); (4) East fenced chiller/generator pad (X=[+31.0,+38.2], Y=[-11.2,-6.0]); and (5) crisp NW shadows locating all rooftop Quad Curbs, south-center bulkhead, 4 round exhaust fans, and ~14 fume-hood/dryer stacks.",
       "viewpoint": {
         "position_local_m": [
           -120.0,
@@ -481,6 +481,42 @@
       ],
       "bytes": 485322,
       "sha256": "2cc598fda3ecce5c056db403a962e08ea9043e096f312ebf85d7ed692eab0711"
+    },
+    {
+      "id": "S15",
+      "title": "Existing Repository Lilly Hall Dossier/Audit Captures (March 2026 Lot 47 Station + Aug 2019 Russell St Obliques)",
+      "url": "origin/master:research/second_pass/buildings/lilly_hall_e7fc13e/sources/streetview_zF89UtypZAfSySoD4nYI_w_yaw90.jpg",
+      "secondary_url": "origin/master:audit/lilly_hall_e7fc13e/second_pass/sources/sv_west_south.jpg",
+      "provider": "Existing repository dossier/audit in origin/master (retrieved 2026-10-30 / 2026-12-07 for Lilly Hall; read via git show per AGENT_BRIEF.md section 6)",
+      "author_license": "Repository cross-audit reference (Google Street View captures previously archived in origin/master; zero external undocumented requests)",
+      "retrieval_date": "2026-12-09 (read from origin/master commit 6db32ac39)",
+      "capture_date": "2026-03 (top Lot 47 leaf-off station zF89UtypZAfSySoD4nYI_w) & 2019-08 (bottom Russell St stations)",
+      "faces": [
+        "Full West elevation (V01-V02, all 4 columns W1-W4 + NW solid brick stairwell wall)",
+        "Northwest corner (V02) & Southwest corner (V01)",
+        "North elevation \u2014 West half (V02-V03, leaf-off contemporary color)",
+        "North Ramp Corridor West elevation (V03-V04, stepped single 1-over-1 windows)",
+        "Neighboring AAPF (160 S Russell St) separation & transformer pad"
+      ],
+      "features": "Decisive March 2026 leaf-off eye-level view from Parking Lot 47 (-49.88, +11.43 m) resolving: (1) Full West Wall (V01-V02): 4.83 m solid red-brown brick NW stairwell expanse (Y=+4.13 to -0.71 m), followed southward by 4 columns at 2.58 m c/c \u2014 W4 (Y=-1.38 m, 1-over-1 window on F01 & F02), W3 (Y=-3.96 m, West Hallway Double Exit Doors in 1.87 m 3-sided limestone portal with clamshell light + 1-over-1 window on F02), W2 (Y=-6.54 m, 1-over-1 window on F01 & F02), green Purdue building plaque at Y=-7.82 m, W1 (Y=-9.12 m, 1-over-1 window on F01 + white horizontal aluminum mechanical louver in 4-sided limestone surround on F02), and 2.66 m solid brick SW corner pier; (2) Vertical photogrammetric calibration matching S01 to +-7 mm (F02 floor-to-floor = +3.51 m, F02 surround = +4.11..+6.13 m, coping = +7.97..+8.28 m); (3) North Ramp Corridor (V03-V04) stepped single 1-over-1 windows in 4-sided limestone surrounds; and (4) bottom-right proof that the grey metal-panel & precast facade from first-pass reviews belongs to neighboring AAPF, not LSPS.",
+      "viewpoint": {
+        "position_local_m": [
+          -49.88,
+          11.43,
+          2.5
+        ],
+        "heading_deg": 125,
+        "height_m": 2.5,
+        "distance_m": 24.3,
+        "perspective": "eye_level_oblique_lot47_and_russell_st_sheet"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s15_repo_lilly_dossier_lot47_west_and_ramp_context.jpg",
+      "dimensions_px": [
+        1600,
+        1120
+      ],
+      "bytes": 412550,
+      "sha256": "65151c31b83cdb9da7fa2f52139f500e2e8d5f27c1dd91e40bdfa3c7f9c7e109"
     }
   ],
   "text_and_vector_records": [
@@ -522,6 +558,15 @@
       "url": "https://earchives.lib.purdue.edu/digital/collection/php/id/1336",
       "retrieval_date": "2026-12-08",
       "notes": "Documents Walter Scholer & Associates as architect of the Life Sciences Building complex (begun 1950 with the Plant and Soils Laboratory / Agronomy unit, completed through 1959 and named Lilly Hall of Life Sciences), explaining the shared 6-course Common bond brick, buff Indiana limestone ribbon surrounds, and 4-sash lab bay module."
+    },
+    {
+      "id": "D06",
+      "title": "Purdue Archives Historic Facilities & Buildings Database Captures (Records 122 Lilly Hall & 66 Life Science Animal Building)",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/122",
+      "secondary_url": "https://collections.lib.purdue.edu/campus/buildings/66",
+      "local_path": "origin/master:research/second_pass/buildings/lilly_hall_e7fc13e/sources/purdue_historic_buildings_record_122_2026-10-30.md",
+      "retrieval_date": "2026-10-30 / read via git show 2026-12-09",
+      "notes": "Confirms Scholer Corporation (architect) and Kettelhut Construction (general contractor) across the unified 1950-1959 Life Sciences complex (Lilly Hall, Life Science Plant and Soils Laboratory, Life Science Ranges, and Life Science Animal Building) and confirms strict building-ID separation between FID 581 (LILY), FID 917/916 (LSPS), FID 915 (LSR/AAPF), and FID 231 (LSA)."
     }
   ]
 }
