@@ -31,27 +31,43 @@ def draw_centered(draw, box, text, font, fill):
     draw.text((x0 + (x1 - x0 - tw) / 2 - bb[0], y0 + (y1 - y0 - th) / 2 - bb[1]), text, font=font, fill=fill)
 
 
-def draw_motion_p(draw, cx, cy, scale, fill=(14, 15, 18, 255), border=(206, 184, 136, 255), bw=8):
-    """Draw iconic forward-slanted Purdue Motion P silhouette cleanly with crisp border."""
+def draw_motion_p(draw, cx, cy, scale, fill=(14, 15, 18, 255), border=(206, 184, 136, 255), bw=8, hole_fill=None):
+    """Draw iconic forward-slanted Purdue Motion P silhouette w/ smooth rounded outer bowl & crisp slanted counter cutout."""
     def pt(x, y):
         return (cx + x * scale, cy + y * scale)
+    # Smooth 20-segment rounded outer bowl matching populous_06_mobile_hero.jpg!
+    bowl_arc = []
+    for k in range(21):
+        ang = math.radians(82.0 - k * (168.0 / 20.0))  # bottom-right (+82 deg) -> top-right (-86 deg)
+        # Slanted ellipse centered at (0.34, -0.28), rx=0.50, ry=0.44 with forward italic shear (-0.18 * dy)
+        dy = 0.43 * math.sin(ang)
+        dx = 0.49 * math.cos(ang) - 0.16 * dy
+        bowl_arc.append(pt(0.32 + dx, -0.29 + dy))
     outer = [
-        pt(-0.78, 0.72), pt(-0.02, 0.72), pt(0.06, 0.44), pt(-0.18, 0.44),
-        pt(-0.08, 0.14), pt(0.42, 0.14), pt(0.76, -0.02), pt(0.86, -0.32),
-        pt(0.74, -0.62), pt(0.42, -0.72), pt(-0.46, -0.72), pt(-0.56, -0.44),
-        pt(-0.34, -0.44), pt(-0.62, 0.44), pt(-0.84, 0.44),
+        pt(-0.80, 0.72), pt(-0.02, 0.72), pt(0.06, 0.44), pt(-0.18, 0.44),
+        pt(-0.08, 0.14), pt(0.28, 0.14),
+    ] + bowl_arc + [
+        pt(-0.46, -0.72), pt(-0.56, -0.44), pt(-0.34, -0.44), pt(-0.62, 0.44), pt(-0.86, 0.44),
     ]
+    # Crisp forward-slanted inner counter cutout hole (exact parallelogram w/ rounded right end!)
     hole = [
-        pt(-0.02, -0.14), pt(0.32, -0.14), pt(0.44, -0.26), pt(0.40, -0.42), pt(0.08, -0.42),
+        pt(-0.02, -0.14), pt(0.28, -0.14), pt(0.38, -0.20), pt(0.42, -0.30),
+        pt(0.38, -0.40), pt(0.28, -0.44), pt(0.08, -0.44),
     ]
-    # Border polygon via thick outline + inner fill
+    hole_outer = [
+        pt(-0.06, -0.10), pt(0.30, -0.10), pt(0.42, -0.18), pt(0.47, -0.30),
+        pt(0.42, -0.42), pt(0.30, -0.48), pt(0.04, -0.48),
+    ]
     draw.polygon(outer, fill=border, outline=border)
     for i in range(len(outer)):
         draw.line([outer[i], outer[(i + 1) % len(outer)]], fill=border, width=bw)
-    # Inset fill
-    inner = [((px - cx) * 0.92 + cx, (py - cy) * 0.92 + cy) for px, py in outer]
+    inner = [((px - cx) * 0.93 + cx, (py - cy) * 0.93 + cy) for px, py in outer]
     draw.polygon(inner, fill=fill)
-    draw.polygon(hole, fill=border)
+    if hole_fill is not None:
+        draw.polygon(hole_outer, fill=border)
+        draw.polygon(hole, fill=hole_fill)
+    else:
+        draw.polygon(hole, fill=border)
 
 
 def save_tex(name, img):
@@ -69,10 +85,10 @@ def main():
     WHITE = (244, 244, 240, 255)
     SILVER = (195, 200, 206, 255)
 
-    # 1. Giant Recessed Black Motion P on Transparent Alpha RGBA (seamlessly overlays champagne-gold fin!)
+    # 1. Giant Recessed Black Motion P on Transparent Alpha RGBA w/ AUTHENTIC SLANTED CHAMPAGNE-GOLD COUNTER CUTOUT!
     im = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    draw_motion_p(d, 512, 512, 415, fill=(18, 20, 24, 255), border=(84, 78, 64, 255), bw=14)
+    draw_motion_p(d, 512, 512, 415, fill=(16, 18, 22, 255), border=(92, 85, 70, 255), bw=14, hole_fill=(0, 0, 0, 0))
     save_tex("KFPC_MotionP_Ext_Tex.png", im)
 
     # 2. Exterior Address '1228' on Transparent Alpha RGBA

@@ -1,0 +1,413 @@
+{
+  "building_id": "massing_purdue_fire_department_520430b",
+  "building_name": "Clayton W. Dement Fire Station / Purdue Fire Department (1250 W. Third St., DMNT, R173)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_purdue_fire_department_520430b.blend",
+  "asset_sha256": "416254a14beeb48c7318d2c1a356b30df35ec8cdb2591f577f6b777a219e3d80",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T11:25:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 5.55,
+  "exterior_score": 8.95,
+  "interior_score": 5.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Super crisp 360-degree opening match verified against April 2026 GSV sv_01..08: 6 white horizontal-ribbed sectional drive-through overhead bay doors (3 South + 3 North) each with 4 transparent single-sheet vision lites cleanly revealing Engine 11, Truck 11, and Medic 11 inside; West wing white exit door & twin dark-bronze square windows; East recessed bronze glazed main entry door, Watch picture window, wall AC/louver, SE clerestory, East living-quarters windows & green side-door awning; 0/63 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.25,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-2: In ext_01, ext_02, and ext_03, both the US Flag and the stiff small crimson rectangular pennant underneath it float with a visible blue-sky gap away from the flagpole shaft instead of attaching cleanly to the pole/halyard."
+        }
+      ],
+      "notes": "Phenomenal Mid-Century Modern station detailing: authentic exposed precast concrete roof-beam tails along BOTH East & West upper eaves of the Apparatus Hall, concrete South bay header beam, yellow & white painted concrete apron bay stripes, bright yellow Purdue fire hydrant, brick planter bench, crisp PURDUE / FIRE DEPARTMENT Maltese-cross limestone plaque, East cedar vertical-board privacy fence, and lush dense multi-frond dark-green boxwood & burgundy barberry hedges."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.45,
+      "deductions": [
+        {
+          "amount": 0.55,
+          "reason": "EXT-R1-1: On the West/NW edge of the 4.80 m Apparatus Hall roof (ext_08 top-right, ext_09 top center-right, ext_10 top center-left), a separate narrow red fascia bar projects ~0.6 m West of the standing-seam roof deck with a visible channel/step between them, creating a protruding red horn/double-fascia kink not present in esri_z19_dmnt_clean.png."
+        }
+      ],
+      "notes": "Major ground-truth correction verified against 2018 3DEP LiDAR, Purdue GIS FID 211 (R=15.5 ft), and sv_01..08: eliminated the legacy invented 14.6 m corrugated CoRec hall in favor of the true 4.80/3.90/3.70/3.30 m 1-story Mid-Century Modern fire station."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Variegated Purdue running-bond red-brown brick (super crisp in ext_05/ext_06), deep crimson-red overhanging metal fascias, raw light-buff precast concrete lintel & beam tails, light-gray standing-seam Apparatus Hall roof, weathered cedar patio fence, and clean turf horizon."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-3: ext_01_south_hero_photo_match.png clips both left (West wing window/hedge) and right (SE bay/hedge) ends off-frame; ext_07_east_elevation_patio.png clips the US flag & SE/NE ends; ext_08_north_rear_drive_thru.png clips the left East-North edge; ext_10_aerial_roof_hvac.png clips the bottom SE corner."
+        }
+      ],
+      "notes": "Zero stale renders (26/26 post-save +19.6s..+616.0s) and exact 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 5.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.35,
+        "deductions": [
+          {
+            "amount": 0.85,
+            "reason": "INT-R1-1: Bright green outdoor grass peeks indoors along the entire corridor wall-floor base in int_05, inside BOTH Apparatus Bay doorway thresholds in int_03/int_04, and at the bottom-left Apparatus Bay corner in int_01; raw exterior red brick peeks indoors in BOTH back corners + front-right corner of Watch/Dispatch (int_06), behind the Chief's bookcase (int_07), and at the far corridor wall (int_05); continuous black ceiling-wall gap along the entire right wall of int_06, vertical black wall gap beside the Heritage plaque in int_05, and misaligned 80%-blind white window cutout on the right wall of int_06."
+          },
+          {
+            "amount": 0.8,
+            "reason": "INT-R1-2: In int_12_restroom_and_fitness.png, BOTH dark-brown toilet stall partitions completely float in mid-air with zero floor-mounted pilasters and no overhead headrail bar; in int_11_bunkroom_quarters.png (and visible through the doorway in int_12), ALL bunkroom bed frames float ~20 cm above the floor with zero legs touching the floor."
+          }
+        ],
+        "notes": "Adding one continuous full-footprint interior floor/subfloor base slab spanning all walls & thresholds and extending interior drywall corners will immediately seal the shell."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "amount": 0.75,
+            "reason": "INT-R1-3: Clipped wall signage in 4 rooms — int_05 Heritage Plaque clips left/right gold borders, int_06 Hydrant Map clips both ends ('URDUE UNIVERSITY...HYDRANT MA'), int_10 CPR/ICS Whiteboard clips 'ICS COMMAND STRUCTURE' and 'RUCK 11...SEARCH' past the red border, and int_08 Doppler TV bottom ticker clips at edges; furniture blocks exterior windows in int_04 (turnout lockers block lower half of West window) and int_14 (tall silver drying cabinet & yellow SCBA tanks block ~60%+ of West window); in int_13 the far red barbell plates press into the right window wall; in int_07 the Fire Chief's CAD monitor & keyboard face AWAY from the Chief's chair toward the visitors."
+          },
+          {
+            "amount": 0.55,
+            "reason": "INT-R1-2: In int_12_restroom_and_fitness.png, NO porcelain toilet, flushometer, grab bars, or shower are visible behind the jammed foreground wall, and the floating stall door hovers directly in front of an unframed doorway staring straight at a floating bunkroom bed."
+          }
+        ],
+        "notes": "Great 9-zone 24/7 fire station programmatic layout with authentic 3-truck drive-through Apparatus Bay (Engine 11, Truck 11, Medic 11 matching pufd_engine11_ladder_bay_2013.jpg), Watch/Dispatch, Chief's Suite, Dayroom, Kitchen/Dining, CPR Training, Bunkroom, Restroom, Fitness, and Decon/Workshop."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          {
+            "amount": 0.6,
+            "reason": "INT-R1-4: Primitive/low-poly props across rooms — 4-tier geometric origami-triangle ficus trees (int_05, int_07); truncated-cone brass fire bell on blank beige cube (int_05) and upside-down truncated-cone white Chief's helmet (int_07); rigid tan rectangular pillow turnout coats & bare vertical cylinder boots (int_04); straight 4-legged dining chairs & tiny box radio in Watch/Dispatch (int_06); plain beige pillow & red brick for CPR manikin/AED (int_10); coarse 10-sided barbell plates & stick-peg treadmill (int_13); 10-sided extractor porthole & valve-less yellow SCBA cylinders (int_14); blank white kitchen backsplash, blank oven front, blank island base & bare dining table (int_09)."
+          },
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-5: Unframed interior doorway cutouts & bare door leaves lacking frames/hinges/handles (int_03, int_08, int_10, int_11, int_12), vertical drywall panel seams around windows/doorways (int_04, int_07..14), and an awkward wall recess behind the right half of the int_10 whiteboard."
+          }
+        ],
+        "notes": "The 3-Bay Apparatus Hall with sculpted Engine 11, Truck 11 aerial boom, Medic 11, open-web trusses & Plymovent hoses (int_01..03) and the Dayroom beveled recliners/status boards (int_08) are awesome highlights — preserve them while bringing all support rooms up to 10/10!"
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.35,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-2: int_12_restroom_and_fitness.png has flat featureless off-white walls and floor with zero visible subway-tile wainscot or ceramic floor tile grid."
+          },
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-5: Blank unfixtured flat ceilings lacking recessed LED troffers/downlights across int_06..10 and int_12..14, missing wall baseboards, and cutaway_f1_full_station.png crops the NE/SE corners at the frame edge."
+          }
+        ],
+        "notes": "22/22 invisible native Cycles AREA lights (0 bad_lights), 12/12 packed RGBA textures, clean apparatus hall LED high-bays."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "views": [
+          "int_01_apparatus_bay_hero.png",
+          "int_03_truck11_aerial_medic.png",
+          "int_04_turnout_gear_wall.png",
+          "int_05_lobby_heritage.png",
+          "int_06_watch_dispatch_cad.png",
+          "int_07_chief_office.png"
+        ],
+        "issue": "Envelope & shell leaks: bright green outdoor grass peeks indoors along the entire corridor wall-floor base (int_05), inside BOTH Apparatus Bay doorway thresholds (int_03, int_04), and at the bottom-left Apparatus Bay corner (int_01); raw exterior red brick peeks indoors in Watch/Dispatch back & right corners (int_06), behind the Chief's bookcase (int_07), and at the far corridor wall (int_05); continuous black ceiling-wall gap on right wall of int_06, vertical black wall gap beside Heritage plaque (int_05), and misaligned 80%-blind white window cutout on right wall of int_06.",
+        "fix": "Add one continuous full-footprint interior floor/subfloor base slab spanning under all walls and doorway thresholds so zero exterior grass or floor slits appear anywhere; extend interior drywall corners cleanly to eliminate all raw exterior brick indoors; seal the right ceiling-wall gap in int_06 and vertical plaque wall gap in int_05; align the int_06 right-wall interior window opening cleanly with the exterior Watch window glazing."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "views": [
+          "int_11_bunkroom_quarters.png",
+          "int_12_restroom_and_fitness.png"
+        ],
+        "issue": "Floating geometry & incomplete restroom: in int_12, BOTH dark-brown toilet stall partitions float completely in mid-air (no floor pilasters, no headrail), NO toilet/flushometer/grab bars/shower are visible, walls & floor lack visible tile grids, and the stall door hovers right in front of an unframed doorway looking straight at a floating bunkroom bed; in int_11, ALL bunkroom beds float ~20 cm above the floor with zero legs.",
+        "fix": "Rebuild int_12 Crew Restroom with visible subway-tile wainscot + ceramic floor tile grid, floor-anchored stall pilasters + chrome headrail + cleanly open stall door revealing a sculpted porcelain toilet/flushometer/grab bars/TP dispenser, a framed privacy entry door separating restroom from bunkroom, and an unobstructed camera framing both the double-sink vanity and open stall; ground all bunkroom beds in int_11 on solid oak legs/plinth bases resting flush on the floor."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "critical",
+        "views": [
+          "int_04_turnout_gear_wall.png",
+          "int_05_lobby_heritage.png",
+          "int_06_watch_dispatch_cad.png",
+          "int_07_chief_office.png",
+          "int_08_dayroom_recliners_tv.png",
+          "int_10_training_cpr_class.png",
+          "int_13_fitness_pt_room.png",
+          "int_14_west_decon_workshop.png"
+        ],
+        "issue": "Clipped signage text across int_05 Heritage Plaque, int_06 Hydrant Map ('URDUE UNIVERSITY...HYDRANT MA'), int_10 CPR/ICS Whiteboard ('ICS COMMAND STRUCTURE' / 'RUCK 11...SEARCH'), and int_08 Doppler ticker; furniture blocks exterior windows in int_04 (turnout lockers) and int_14 (tall silver drying cabinet & SCBA cylinders); barbell plates press into the right window wall in int_13; Fire Chief's CAD monitor & keyboard face backwards toward visitors instead of the Chief in int_07.",
+        "fix": "Regenerate and re-pack all 4 signage textures with generous margins so zero characters clip; shift int_04 turnout lockers and int_14 drying cabinet/SCBA cylinders clear of exterior windows; center int_13 squat rack away from the right wall so barbell plates clear cleanly; rotate int_07 Fire Chief's monitor & keyboard 180 degrees to face the Chief's chair."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "views": [
+          "int_04_turnout_gear_wall.png",
+          "int_05_lobby_heritage.png",
+          "int_06_watch_dispatch_cad.png",
+          "int_07_chief_office.png",
+          "int_09_kitchen_dining_hall.png",
+          "int_10_training_cpr_class.png",
+          "int_13_fitness_pt_room.png",
+          "int_14_west_decon_workshop.png"
+        ],
+        "issue": "Primitive/low-poly props: origami-triangle ficus trees (int_05, int_07), truncated-cone brass bell on blank cube (int_05) & white Chief's helmet cone (int_07), rigid rectangular pillow turnout coats & bare cylinder boots (int_04), straight 4-legged dining chairs & tiny box radio in Watch/Dispatch (int_06), beige pillow/red brick CPR props (int_10), 10-sided barbell plates & stick-peg treadmill (int_13), 10-sided extractor porthole & valve-less SCBA tanks (int_14), and unarticulated kitchen backsplash/oven/island/table (int_09).",
+        "fix": "Upgrade indoor ficus trees to organic multi-branch foliage; sculpt realistic curved fire bell w/ clapper/molded pedestal & rounded Chief's helmet w/ brim/brass shield; upgrade turnout coats to tapered shoulder/sleeve silhouettes w/ L-shaped boots; put rolling 5-star ergonomic swivel chairs & detailed radio turret in int_06; sculpt contoured CPR torso & labeled AED case in int_10; upgrade int_13 plates to smooth 28-seg circles & realistic side-rail treadmill; smooth int_14 porthole & add SCBA brass valves/manifold; add visible subway-tile backsplash, oven window/handle, island cabinet doors/toe-kick & table settings in int_09."
+      },
+      {
+        "id": "INT-R1-5",
+        "severity": "moderate",
+        "views": [
+          "int_03_truck11_aerial_medic.png",
+          "int_04_turnout_gear_wall.png",
+          "int_06_watch_dispatch_cad.png",
+          "int_07_chief_office.png",
+          "int_08_dayroom_recliners_tv.png",
+          "int_09_kitchen_dining_hall.png",
+          "int_10_training_cpr_class.png",
+          "int_11_bunkroom_quarters.png",
+          "int_12_restroom_and_fitness.png",
+          "int_13_fitness_pt_room.png",
+          "int_14_west_decon_workshop.png",
+          "cutaway_f1_full_station.png"
+        ],
+        "issue": "Unframed interior doorways & bare door leaves lacking casings/hinges/handles (int_03, int_08, int_10, int_11, int_12); vertical drywall panel seam lines around windows/doorways & awkward wall recess behind the int_10 whiteboard; blank unfixtured ceilings in int_06..10 & int_12..14; cutaway_f1_full_station.png crops NE/SE corners.",
+        "fix": "Add trim door casings, lever handles & baseboards across rooms; make interior walls seamless around openings & flush behind the int_10 whiteboard; add recessed LED ceiling troffers/downlights across int_06..10 & int_12..14; pull back cutaway_f1_full_station.png ~10%."
+      }
+    ],
+    "reviewed_views": [
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_01_apparatus_bay_hero.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_02_engine11_pump_detail.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_03_truck11_aerial_medic.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_04_turnout_gear_wall.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_05_lobby_heritage.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_06_watch_dispatch_cad.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_07_chief_office.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_08_dayroom_recliners_tv.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_09_kitchen_dining_hall.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_10_training_cpr_class.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_11_bunkroom_quarters.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_12_restroom_and_fitness.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_13_fitness_pt_room.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_14_west_decon_workshop.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/cutaway_f1_full_station.png",
+      "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/cutaway_apparatus_bay_detail.png"
+    ],
+    "accepted": false
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": [
+        "ext_08_north_rear_drive_thru.png",
+        "ext_09_nw_oblique_rear.png",
+        "ext_10_aerial_roof_hvac.png"
+      ],
+      "issue": "On the West/NW side of the 4.80 m Apparatus Hall roof, a separate narrow red fascia bar projects ~0.6 m West of the standing-seam metal roof deck with a visible channel/step between them, creating a protruding red horn/double-fascia kink not present in esri_z19_dmnt_clean.png.",
+      "fix": "Unify the Apparatus Hall standing-seam metal roof deck and crimson fascia into one clean continuous watertight rectangular roof edge across the full v04..v13 span with zero double-fascia horn."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "views": [
+        "ext_01_south_hero_photo_match.png",
+        "ext_02_sw_oblique_west_wing.png",
+        "ext_03_se_oblique_east_wing.png"
+      ],
+      "issue": "Both the US Flag and the stiff small crimson rectangular pennant below it float with a visible blue-sky gap away from the flagpole shaft.",
+      "fix": "Attach the US Flag hoist cleanly right against the flagpole shaft (with halyard/rings) and shape/attach the crimson pennant cleanly to the pole."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "minor",
+      "views": [
+        "ext_01_south_hero_photo_match.png",
+        "ext_07_east_elevation_patio.png",
+        "ext_08_north_rear_drive_thru.png",
+        "ext_10_aerial_roof_hvac.png"
+      ],
+      "issue": "ext_01 clips both far-left and far-right ends of the South facade; ext_07 clips the US flag & SE/NE corners; ext_08 clips the left East-North edge; ext_10 clips the bottom SE corner.",
+      "fix": "Pull back ext_01, ext_07, ext_08, and ext_10 by ~12-20% so the entire fire station frames cleanly with comfortable margins."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_01_apparatus_bay_hero.png",
+        "int_03_truck11_aerial_medic.png",
+        "int_04_turnout_gear_wall.png",
+        "int_05_lobby_heritage.png",
+        "int_06_watch_dispatch_cad.png",
+        "int_07_chief_office.png"
+      ],
+      "issue": "Bright green outdoor grass peeks indoors along the entire corridor base (int_05) and Apparatus Bay doorway thresholds/corner (int_01, int_03, int_04); raw exterior red brick peeks indoors in int_05, int_06, and int_07; continuous black ceiling-wall gap on right wall & misaligned 80%-blind window cutout in int_06; vertical black wall slit beside Heritage plaque in int_05.",
+      "fix": "Add one continuous full-footprint interior floor/subfloor base slab spanning under all walls/thresholds; seal interior drywall corners to hide all raw exterior brick; close the ceiling-wall & plaque wall gaps and align int_06's interior window reveal cleanly with the exterior Watch window."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": [
+        "int_11_bunkroom_quarters.png",
+        "int_12_restroom_and_fitness.png"
+      ],
+      "issue": "In int_12, BOTH dark-brown toilet stall partitions float completely in mid-air (no floor pilasters, no headrail), no toilet/grab bars/shower/tile grids are visible, and the stall door hovers right in front of an unframed doorway to the bunkroom; in int_11, ALL bunkroom beds float ~20 cm above the floor.",
+      "fix": "Rebuild int_12 with visible subway-tile wainscot & floor tile grid, floor-mounted stall pilasters + headrail + open stall exposing sculpted porcelain toilet/flushometer/grab bars/TP dispenser, framed privacy restroom door, and clean camera framing; ground all int_11 beds on solid oak legs/plinths."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "critical",
+      "views": [
+        "int_04_turnout_gear_wall.png",
+        "int_05_lobby_heritage.png",
+        "int_06_watch_dispatch_cad.png",
+        "int_07_chief_office.png",
+        "int_08_dayroom_recliners_tv.png",
+        "int_10_training_cpr_class.png",
+        "int_13_fitness_pt_room.png",
+        "int_14_west_decon_workshop.png"
+      ],
+      "issue": "Clipped signage text in int_05, int_06, int_08, and int_10; furniture blocks exterior windows in int_04 (turnout lockers) and int_14 (drying cabinet & SCBA tanks); barbell plates press into right window wall in int_13; Chief's CAD monitor & keyboard face backwards toward visitors in int_07.",
+      "fix": "Pad & re-pack all 4 signage textures so zero characters clip; shift lockers, drying cabinet/SCBA tanks, and squat rack clear of windows/walls; rotate Chief's monitor & keyboard 180 degrees to face the Chief."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "views": [
+        "int_04_turnout_gear_wall.png",
+        "int_05_lobby_heritage.png",
+        "int_06_watch_dispatch_cad.png",
+        "int_07_chief_office.png",
+        "int_09_kitchen_dining_hall.png",
+        "int_10_training_cpr_class.png",
+        "int_13_fitness_pt_room.png",
+        "int_14_west_decon_workshop.png"
+      ],
+      "issue": "Origami-triangle ficus trees (int_05, int_07), truncated-cone bell/helmet (int_05, int_07), rigid pillow turnout coats & cylinder boots (int_04), straight 4-leg dining chairs in Watch/Dispatch (int_06), pillow/brick CPR props (int_10), 10-sided barbell plates & stick treadmill (int_13), 10-sided extractor porthole & valve-less SCBA tanks (int_14), and unarticulated kitchen details (int_09).",
+      "fix": "Upgrade indoor foliage, fire bell & Chief's helmet, tapered turnout coats/boots, 5-star rolling dispatch chairs/radio turret, contoured CPR torso/AED, smooth 28-seg plates & side-rail treadmill, extractor/SCBA valves, and kitchen subway tile/oven/island/table props."
+    },
+    {
+      "id": "INT-R1-5",
+      "severity": "moderate",
+      "views": [
+        "int_03_truck11_aerial_medic.png",
+        "int_04_turnout_gear_wall.png",
+        "int_06_watch_dispatch_cad.png",
+        "int_07_chief_office.png",
+        "int_08_dayroom_recliners_tv.png",
+        "int_09_kitchen_dining_hall.png",
+        "int_10_training_cpr_class.png",
+        "int_11_bunkroom_quarters.png",
+        "int_12_restroom_and_fitness.png",
+        "int_13_fitness_pt_room.png",
+        "int_14_west_decon_workshop.png",
+        "cutaway_f1_full_station.png"
+      ],
+      "issue": "Unframed doorways & bare door leaves lacking frames/handles; vertical drywall seams & recess behind int_10 whiteboard; blank unfixtured ceilings in int_06..10 & int_12..14; cropped cutaway_f1_full_station.png.",
+      "fix": "Add doorway casings/handles/baseboards, smooth seamless walls around openings & behind int_10 whiteboard, recessed LED ceiling fixtures across int_06..10 & int_12..14, and pull back cutaway_f1_full_station.png ~10%."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_purdue_fire_department_520430b.blend = 416254a14beeb48c7318d2c1a356b30df35ec8cdb2591f577f6b777a219e3d80 (2,196,229 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 26/26 PNG renders (10 exterior + 14 interior + 2 cutaways) strictly post-date saved .blend mtime (min_dt = +19.6s, max_dt = +616.0s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_purdue_fire_department_520430b, collection Asset_massing_purdue_fire_department_520430b, root AssetRoot_massing_purdue_fire_department_520430b, kind=detailed local coords anchored to 14-vertex GIS FID 211 with LiDAR-verified 4.80/3.90/3.70/3.30 m roof tiers (correcting legacy 14.6 m CoRec misattribution)."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "15 meshes (88,518 verts / 31,644 polys), 22/22 invisible native Cycles AREA lights (0 bad_lights), 12/12 packed TrueType RGBA images (0 unpacked, 0 external_libs), 0 strays/cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 SAT overlaps (inter/intra); 0/63 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 8.95/10.0 (3 findings: EXT-R1-1..3) and Interior 5.55/10.0 (5 findings: INT-R1-1..5); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_01_south_hero_photo_match.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_02_sw_oblique_west_wing.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_03_se_oblique_east_wing.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_04_closeup_3bays_doors.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_05_closeup_east_plaque.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_06_closeup_west_hydrant.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_07_east_elevation_patio.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_08_north_rear_drive_thru.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_09_nw_oblique_rear.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/ext_10_aerial_roof_hvac.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_01_apparatus_bay_hero.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_02_engine11_pump_detail.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_03_truck11_aerial_medic.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_04_turnout_gear_wall.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_05_lobby_heritage.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_06_watch_dispatch_cad.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_07_chief_office.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_08_dayroom_recliners_tv.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_09_kitchen_dining_hall.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_10_training_cpr_class.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_11_bunkroom_quarters.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_12_restroom_and_fitness.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_13_fitness_pt_room.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/int_14_west_decon_workshop.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/cutaway_f1_full_station.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/renders/cutaway_apparatus_bay_detail.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_purdue_fire_department_520430b/README.md",
+    "audit/massing_purdue_fire_department_520430b/second_pass/r01/fresh_open_check.json",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/sv_01_south_front_wide.jpg",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/sv_05_closeup_east_plaque.jpg",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/sv_06_closeup_west_wing.jpg",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/sv_08_far_se_third_st.jpg",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/esri_z19_dmnt_clean.png",
+    "audit/massing_purdue_fire_department_520430b/second_pass/sources/pufd_engine11_ladder_bay_2013.jpg"
+  ],
+  "recommended_gallery_renders": []
+}

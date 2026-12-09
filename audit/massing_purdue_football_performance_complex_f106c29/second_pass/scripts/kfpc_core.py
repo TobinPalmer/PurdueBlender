@@ -624,6 +624,65 @@ class MeshGroup:
             except ValueError:
                 pass
 
+    def sphere(self, obj, mat, uc, vc, zc, r, rx=None, ry=None, rz=None, segs=16, rings=10, ang_deg=0.0):
+        """Build a smooth rounded UV ellipsoid/sphere (for authentic gold football helmets & athletic balls!)."""
+        bm = self._get(obj, mat)
+        rx = rx if rx is not None else r
+        ry = ry if ry is not None else r
+        rz = rz if rz is not None else r
+        ar = math.radians(ang_deg)
+        ca, sa = math.cos(ar), math.sin(ar)
+
+        def spt(x, y, z):
+            return W(uc + x * ca - y * sa, vc + x * sa + y * ca, zc + z)
+
+        top = bm.verts.new(spt(0.0, 0.0, rz))
+        bot = bm.verts.new(spt(0.0, 0.0, -rz))
+        grid = []
+        for ri in range(1, rings):
+            phi = math.pi * (ri / rings)
+            sp, cp = math.sin(phi), math.cos(phi)
+            ring = []
+            for si in range(segs):
+                th = 2.0 * math.pi * si / segs
+                ring.append(bm.verts.new(spt(rx * sp * math.cos(th), ry * sp * math.sin(th), rz * cp)))
+            grid.append(ring)
+        for si in range(segs):
+            sn = (si + 1) % segs
+            bm.faces.new([top, grid[0][si], grid[0][sn]]).smooth = True
+            bm.faces.new([bot, grid[-1][sn], grid[-1][si]]).smooth = True
+        for ri in range(len(grid) - 1):
+            for si in range(segs):
+                sn = (si + 1) % segs
+                bm.faces.new([grid[ri][si], grid[ri + 1][si], grid[ri + 1][sn], grid[ri][sn]]).smooth = True
+
+    def seamless_wall_with_doors(self, obj, mat, axis, coord, a0, a1, z0, z1, openings, half_t=0.07):
+        """Single seamless polygon-cut drywall slab with doorway cutouts touching z0 -> ZERO vertical/horizontal wall seams!"""
+        bm = self._get(obj, mat)
+        prof = [(a0, z0)]
+        for da, db, zh in sorted(openings):
+            if da > a0 + 0.02 and db < a1 - 0.02:
+                prof.extend([(da, z0), (da, zh), (db, zh), (db, z0)])
+        prof.extend([(a1, z0), (a1, z1), (a0, z1)])
+
+        def pt(a, d, z):
+            return W(coord + d, a, z) if axis == "u" else W(a, coord + d, z)
+
+        vp = [bm.verts.new(pt(a, +half_t, z)) for a, z in prof]
+        vm = [bm.verts.new(pt(a, -half_t, z)) for a, z in prof]
+        try:
+            bm.faces.new(vp)
+            bm.faces.new(list(reversed(vm)))
+        except ValueError:
+            pass
+        n = len(prof)
+        for i in range(n):
+            j = (i + 1) % n
+            try:
+                bm.faces.new([vp[i], vm[i], vm[j], vp[j]])
+            except ValueError:
+                pass
+
     def build_objects(self, col, root):
         by_obj = {}
         for (oname, mkey), bm in self.bms.items():
