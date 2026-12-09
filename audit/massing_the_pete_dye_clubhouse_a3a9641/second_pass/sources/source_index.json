@@ -1,0 +1,227 @@
+{
+  "count": 37,
+  "sources": [
+    {
+      "file": "baseline_blend_info.json",
+      "bytes": 135636,
+      "sha256": "f7be022034ad9e20bebce754147185fb810233928675a57a71fa4b412ba22c1c",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "bhp_web_01.jpg",
+      "bytes": 399861,
+      "sha256": "5ac3d3a758c775aef6fec8ee0a8d1a384e47b605e565c8239680d067571377c7",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-background-mobile-01-679c01078ca93.jpg"
+    },
+    {
+      "file": "bhp_web_02.jpg",
+      "bytes": 569377,
+      "sha256": "7112a669bc5d0c57c394da30fd8156e650a58b120dab0e2fa731890e69c8923d",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-gallery-04-68079687e3627.jpg"
+    },
+    {
+      "file": "bhp_web_03.jpg",
+      "bytes": 407956,
+      "sha256": "85935e9042ec47ebd608d5a28155484b5725ef2241912b680e848ac0c6d06f0f",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-gallery-03-68079686dfbc0.jpg"
+    },
+    {
+      "file": "bhp_web_04.jpg",
+      "bytes": 530386,
+      "sha256": "ee7e1786f1456a251ee074d4f43f53f1c03f996a816b537e239857e0faabb951",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-homepage-header-05-695fe1a911a63.jpg"
+    },
+    {
+      "file": "bhp_web_05.jpg",
+      "bytes": 206849,
+      "sha256": "13d7b5f957a3842d86094be7af05feb78a7695dd28a39420126514a050e85c32",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouse-about-background-desktop-6764325c0ce2a-67a27b3290b98.jpg"
+    },
+    {
+      "file": "bhp_web_06.jpg",
+      "bytes": 591969,
+      "sha256": "056803a4254def719066be0692c62a113974c61c8133e98d620562996f8e33a4",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-homepage-header-01-ai-695fe1a49b7d0.jpg"
+    },
+    {
+      "file": "bhp_web_07.jpg",
+      "bytes": 665172,
+      "sha256": "237ba01957804125d0fbdc633880416bfec14947f1f2da967b5cb60ddd744bc4",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-gallery-02-68079685c0fe5.jpg"
+    },
+    {
+      "file": "bhp_web_08.jpg",
+      "bytes": 509252,
+      "sha256": "87dc667d1bd46f822086092fdc6966c199e3a88e1ceccf4bf1bff95715f31c74",
+      "source_url": "https://symphony.cdn.tambourine.com/boilerhouse-prime/media/boilerhouseprime-homepage-header-04-695fe1a831d2d.jpg"
+    },
+    {
+      "file": "ces_web_01.jpg",
+      "bytes": 192129,
+      "sha256": "6ed8195e9a8cb2b4111255e00ac2e721b2b78225b594e37a06e267afa6f9ff80",
+      "source_url": "http://static1.squarespace.com/static/5086a47de4b022321f615476/t/6945987e9e309b73747d462e/1766168702745/37-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_02.jpg",
+      "bytes": 767057,
+      "sha256": "2166c3d34e124763c28c0178d8dd5b8e1cf94507d79dba09f123929a9ff5d3d7",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/432dbe3f-6818-491e-9954-0c1ee7f32104/03-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_03.jpg",
+      "bytes": 1183944,
+      "sha256": "4f3a0c608730a2cc1324ed77b3f8e6ba4ea21d2fe591b63cbba33a5598babf4c",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167952469-V1T25HO5CSH9UQ1FWEDZ/13-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_04.jpg",
+      "bytes": 905759,
+      "sha256": "38e87a600a206c88b625b6679423b598c741c635926e9f4e899526a47e950138",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167926780-HMORUOEEF43PY6RGXC71/08-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_05.jpg",
+      "bytes": 1043239,
+      "sha256": "0c6b2e1648480b5a573b532a9948861ec66aa15cb38f9fd7934f13f4fec24662",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167932279-6Q2QKWVLHJQ6Y3DDP3X8/09-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_06.jpg",
+      "bytes": 1857323,
+      "sha256": "926f6f6b8878807b49e5b6d7a90e398723012cd3f6c71ca4957cbc6a98af7b5b",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167911262-QA7VO1KYZ9TWS75YGZ45/06-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "ces_web_07.jpg",
+      "bytes": 1271063,
+      "sha256": "34a8a629dd471ac07d343b9edb5194884abf194f465801dab9685a7256d772a1",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167939096-6DZZ5HL0NK379S06QHDL/09-Birck+Boilermaker+Golf+Complex.jpg"
+    },
+    {
+      "file": "ces_web_08.jpg",
+      "bytes": 725224,
+      "sha256": "895e34c43f56cbf8b2ca5e0a334f735cec578cd9fde8c593c810d4f0e8fdbba6",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/5086a47de4b022321f615476/1766167972409-UZH5CHHLXU7YFAC3QADA/31-%28Pete+Dye+Clubhouse%29.jpg"
+    },
+    {
+      "file": "esri_z18_golf_context.png",
+      "bytes": 783608,
+      "sha256": "7b1b48ebfcaeacc011245be957e93ffae76667e51ff468cf386b0be7700628d0",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "esri_z19_aerial.png",
+      "bytes": 1938712,
+      "sha256": "be80b458dffe067dd1fc3ee67be9dfd06b594bb35908c04e7936102e49909e15",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "esri_z19_footprint_overlay.png",
+      "bytes": 1940781,
+      "sha256": "0caf5b416a3b885b78b0cc084fa9597d35c9b9e6cd6cd7768261d640a4e7f556",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "exterior_04.webp",
+      "bytes": 396526,
+      "sha256": "afbda23e5cdf4d223eb259a47aab73ba3046c121c5faeb7018bd753f8df44f17",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "exterior_08.webp",
+      "bytes": 302454,
+      "sha256": "f6250f35e5ab9c1f6339f893d015942ab1dfab5eaa3be580ec4e9999350daa49",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "exterior_13.webp",
+      "bytes": 449456,
+      "sha256": "eb41a19a02bfa36dfd6d1b10a061ebc41ce4e2727fd6b021ea6b34d840b0c67a",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "exterior_37.webp",
+      "bytes": 288460,
+      "sha256": "25246d19897cda1ee3103b512d9a223db6c2cc61165c3f19135b4ca86112a123",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "golf_complex_09.webp",
+      "bytes": 484587,
+      "sha256": "49f454d39e115ebc9dba93ba0644cc8b0dd24a8ed2adec91ff08f69adfd1efd0",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "ktgy_bhp_01.jpg",
+      "bytes": 1571405,
+      "sha256": "623938e2e48af658eea91ef956a6464d41f8bc40889ff883a0df95a7a0eaa715",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-41.jpg"
+    },
+    {
+      "file": "ktgy_bhp_02.jpg",
+      "bytes": 782685,
+      "sha256": "2e99f45a8800c1642cd13e7de69671a36c27b85d2c3e28fbf93c5957882d9623",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24.jpg"
+    },
+    {
+      "file": "ktgy_bhp_03.jpg",
+      "bytes": 123797,
+      "sha256": "f30d4019bae4a67edbf91fb8b0b8290efabc2408fc4022a44b9937eceb5c2d84",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-1024x666.jpg"
+    },
+    {
+      "file": "ktgy_bhp_04.jpg",
+      "bytes": 76594,
+      "sha256": "ea8c8c2ef497e9aba5d0727300940e85e299949cc4aba3a92ac61bb463eee554",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-768x500.jpg"
+    },
+    {
+      "file": "ktgy_bhp_05.jpg",
+      "bytes": 242441,
+      "sha256": "47e8915e9c7773e721ebd9bbbe095670ea173da7bd4c2ad2e1727c16e0a1f3ab",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-1536x1000.jpg"
+    },
+    {
+      "file": "ktgy_bhp_06.jpg",
+      "bytes": 389949,
+      "sha256": "718e416708763648d74c87c38e6c37608a62fda4bcef22448fd2f3e4134a8b6d",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-2048x1333.jpg"
+    },
+    {
+      "file": "ktgy_bhp_07.jpg",
+      "bytes": 56831,
+      "sha256": "f6fa8bde218cf37951cbc8d7bc7f71177e89d5beeb268dd4b10a95fc1831c064",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-640x417.jpg"
+    },
+    {
+      "file": "ktgy_bhp_08.jpg",
+      "bytes": 350918,
+      "sha256": "b298220f2ef1a92e3611b11967bf567cac556a404c087da8a8020b9f8e65b17c",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-24-1920x1250.jpg"
+    },
+    {
+      "file": "ktgy_bhp_09.jpg",
+      "bytes": 795374,
+      "sha256": "b376e4c6b19903452275c2a46293168bd4e4434895f8ee4113cc4f1497b125cb",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-33-scaled-e1746744004148.jpg"
+    },
+    {
+      "file": "ktgy_bhp_10.jpg",
+      "bytes": 145838,
+      "sha256": "bea74272bce0a3ad19ed1838f61261655b93241341aacbf436cb9e8e74775984",
+      "source_url": "https://ktgy.com/wp-content/uploads/2025/05/041525_KTGY_BOILERHOUSE-33-scaled-e1746744004148-960x1024.jpg"
+    },
+    {
+      "file": "osm_footprint_geometry.json",
+      "bytes": 691,
+      "sha256": "7cfe644f50f6ecd2ccac32d34aeaee004eaa96cbd2c44b7c5f12cbefdfa2d08b",
+      "source_url": "local/osm/esri/ce_solutions"
+    },
+    {
+      "file": "osm_way_1319175917.json",
+      "bytes": 1283,
+      "sha256": "b0efcb966b52914e9a92573caae8528ae8fe9050bfe7018ea6e63251d41a74f1",
+      "source_url": "local/osm/esri/ce_solutions"
+    }
+  ]
+}
