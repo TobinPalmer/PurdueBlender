@@ -129,11 +129,16 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
     # -----------------------------------------------------------------------
     # ROOM 7: HOLLEMAN-NISWONGER FLIGHT SIMULATOR BAY (SE Wing, X=4.4..16.2, Y=-30.2..-12.0!)
     # -----------------------------------------------------------------------
-    b_int.box(4.4, 16.4, -30.2, -12.0, 0.09, z0, "carpet")
-    b_ceil.box(4.4, 16.4, -30.2, -12.0, Z_L1_CEIL, Z_L1_CEIL + 0.10, "acoustic_dark")
-    # Stop X=4.2 partition cleanly at Y=-27.0 (strictly inside e09 angled exterior wall -> ZERO exterior poke in ext_08!)
-    build_seamless_partition(b_int, "X", 4.2, -27.0, 6.2, doors=[(-24.5, -22.5, "door"), (-16.0, -14.0, "door"), (-4.0, -2.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
-    build_seamless_partition(b_int, "Y", -11.8, 4.4, 16.2, doors=[(6.0, 7.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
+    b_int.box(4.3, 16.6, -30.3, -11.9, 0.09, z0, "carpet")
+    b_ceil.box(4.15, 16.8, -30.5, -11.82, Z_L1_CEIL, Z_L1_CEIL + 0.10, "acoustic_dark")
+    # Stop X=4.2 partition cleanly at Y=-27.0 (strictly inside e09 -> ZERO exterior poke!); extend top to Z_L1_CEIL+0.05!
+    build_seamless_partition(b_int, "X", 4.2, -27.0, 6.2, doors=[(-24.5, -22.5, "door"), (-16.0, -14.0, "door"), (-4.0, -2.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    build_seamless_partition(b_int, "Y", -11.8, 4.3, 16.4, doors=[(6.0, 7.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # Closed walnut-framed fire doors w/ chrome kickplates inside Hangar->Sim/ATC doorways (ZERO outdoor grass behind tool chests!)
+    for dy_d0, dy_d1 in [(-15.92, -14.08), (-3.92, -2.08)]:
+        b_furn.box(4.14, 4.26, dy_d0, dy_d1, z0 + 0.02, z0 + 2.08, "walnut")
+        b_furn.box(4.10, 4.12, dy_d0 + 0.06, dy_d1 - 0.06, z0 + 0.04, z0 + 0.34, "chrome")
+        b_furn.box(4.10, 4.12, dy_d1 - 0.28, dy_d1 - 0.16, z0 + 0.94, z0 + 1.24, "chrome")
     # 2 Full-Cockpit Jet Flight Training Devices + Instructor Operator Stations (IOS)!
     _add_flight_simulator(b_furn, 9.8, -25.6, z0)
     _add_flight_simulator(b_furn, 9.8, -16.8, z0)
@@ -153,17 +158,20 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
     # -----------------------------------------------------------------------
     # ROOM 8: AIR TRAFFIC CONTROL (ATC) TOWER & TRACON RADAR LAB (X=4.4..16.2, Y=-11.6..+5.0!)
     # -----------------------------------------------------------------------
-    b_int.box(4.4, 16.2, -11.6, 5.2, 0.09, z0, "carpet")
-    b_ceil.box(4.4, 16.2, -11.6, 5.2, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    build_seamless_partition(b_int, "Y", 5.4, 4.4, 16.2, doors=[(6.0, 8.2, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
+    b_int.box(4.3, 16.3, -11.7, 5.3, 0.09, z0, "carpet")
+    b_ceil.box(4.10, 16.5, -11.78, 5.38, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    build_seamless_partition(b_int, "Y", 5.4, 4.30, 16.4, doors=[(6.0, 8.2, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
     # 180-deg Panoramic Tower Cab Projection Screen along East wall (X=15.6)!
     b_furn.sign_on_wall("-X", 15.85, -3.2, 2.05, 11.5, 2.15, "NISW_Sign_Runway", frame_mat="steel_dark")
-    # 6 Dual-Screen ATC TRACON Radar Scope Workstations in two clean rows facing East panorama!
+    # 6 Dual-Screen ATC TRACON Radar Scope Workstations w/ grounded monitor pedestals & keyboards!
     for rx in (7.8, 11.4):
         for ry in (-8.2, -3.2, 1.8):
             b_furn.box(rx - 0.55, rx + 0.55, ry - 1.35, ry + 1.35, z0 + 0.72, z0 + 0.78, "steel_dark")
             b_furn.box(rx - 0.45, rx + 0.45, ry - 1.25, ry + 1.25, z0 + 0.018, z0 + 0.70, "steel_gunmetal")
             for dy_sc in (-0.52, 0.52):
+                b_furn.box(rx + 0.06, rx + 0.32, ry + dy_sc - 0.16, ry + dy_sc + 0.16, z0 + 0.798, z0 + 0.822, "steel_gunmetal")
+                b_furn.box(rx + 0.16, rx + 0.23, ry + dy_sc - 0.04, ry + dy_sc + 0.04, z0 + 0.810, z0 + 0.96, "steel_gunmetal")
+                b_furn.box(rx - 0.38, rx - 0.14, ry + dy_sc - 0.24, ry + dy_sc + 0.24, z0 + 0.798, z0 + 0.820, "steel_gunmetal")
                 b_furn.box(rx + 0.15, rx + 0.24, ry + dy_sc - 0.34, ry + dy_sc + 0.34, z0 + 0.86, z0 + 1.44, "steel_dark")
                 b_furn.quad_uv((rx + 0.125, ry + dy_sc + 0.30, z0 + 0.90), (rx + 0.125, ry + dy_sc - 0.30, z0 + 0.90),
                                (rx + 0.125, ry + dy_sc - 0.30, z0 + 1.40), (rx + 0.125, ry + dy_sc + 0.30, z0 + 1.40), "NISW_Sign_Radar")
@@ -174,16 +182,15 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
             add_troffer(b_ceil, col, root, f"L_ATC_{int(lx)}_{int(ly)}", lx, ly, Z_L1_CEIL, 0.60, 1.20, 185.0, (0.92, 0.96, 1.0))
 
     # -----------------------------------------------------------------------
-    # ROOM 9: AVIONICS & UNMANNED AERIAL SYSTEMS (UAS) LAB (NE Wing, X=4.4..19.2, Y=13.0..33.4!)
+    # ROOM 9: AVIONICS & UNMANNED AERIAL SYSTEMS (UAS) LAB (NE Wing, X=4.3..19.6, Y=12.9..33.5!)
+    # ONE continuous unified East Spine ceiling slab covering Gallery + Avionics + ADA Restroom + Vestibule (0/0 SAT!)
     # -----------------------------------------------------------------------
-    b_int.box(4.4, 19.2, 13.0, 33.4, 0.09, z0, "terrazzo")
-    b_ceil.box(4.4, 19.2, 13.0, 33.4, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    build_seamless_partition(b_int, "Y", 12.8, 4.4, 19.2, doors=[(6.5, 9.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
-    # East Connector Hall — PURDUE AVIATION HERITAGE & MODEL AIRCRAFT GALLERY (X=4.4..19.2, Y=5.6..12.6!)
-    b_int.box(4.4, 19.2, 5.6, 12.6, 0.09, z0, "terrazzo")
-    b_ceil.box(4.4, 19.2, 5.6, 12.6, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    b_int.box(15.2, 19.2, 33.8, 42.4, 0.09, z0, "terrazzo")
-    b_ceil.box(15.2, 19.2, 33.8, 42.4, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    b_int.box(4.3, 19.6, 12.9, 33.5, 0.09, z0, "terrazzo")
+    b_ceil.box(4.10, 19.75, 5.42, 42.72, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    build_seamless_partition(b_int, "Y", 12.8, 4.30, 19.70, doors=[(6.5, 9.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # East Connector Hall — PURDUE AVIATION HERITAGE & MODEL AIRCRAFT GALLERY (X=4.3..19.6, Y=5.5..12.7!)
+    b_int.box(4.3, 19.6, 5.5, 12.7, 0.09, z0, "terrazzo")
+    b_int.box(15.1, 19.6, 33.7, 42.6, 0.09, z0, "terrazzo")
     # Continuous cherry-wood wainscot + stainless bumper rails on North & South Gallery walls (strictly clear of doors & e12!)
     b_furn.box(9.4, 18.8, 12.56, 12.68, z0 + 0.02, z0 + 1.15, "cherry_wood")
     b_furn.box(9.4, 18.8, 12.50, 12.54, z0 + 0.92, z0 + 1.00, "chrome")
@@ -217,21 +224,31 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
     add_troffer(b_ceil, col, root, "L_EastConn_1", 9.0, 9.1, Z_L1_CEIL, 0.65, 1.30, 220.0)
     add_troffer(b_ceil, col, root, "L_EastConn_2", 15.0, 9.1, Z_L1_CEIL, 0.65, 1.30, 220.0)
     add_troffer(b_ceil, col, root, "L_RestVest", 17.2, 38.0, Z_L1_CEIL, 0.65, 1.25, 190.0)
-    # Avionics Lab Wall Boards + Back Wall Equipment Cabinets (North Y=33.3 & West X=4.4)!
+    # Avionics Lab Wall Boards + Articulated Back Wall Equipment Cabinets (strictly clear of 15.8..17.6 door!)
     b_furn.sign_on_wall("+X", 4.35, 23.0, 2.05, 3.60, 1.40, "NISW_Sign_SATT", frame_mat="purdue_gold")
-    b_furn.sign_on_wall("-Y", 11.5, 33.42, 2.02, 4.40, 1.55, "NISW_Sign_Lecture", frame_mat="steel_dark")
-    for cx_cab in (6.8, 11.5, 16.2):
-        b_furn.box(cx_cab - 1.1, cx_cab + 1.1, 32.70, 33.40, z0 + 0.02, z0 + 0.94, "steel_gunmetal")
-        b_furn.box(cx_cab - 1.12, cx_cab + 1.12, 32.68, 33.42, z0 + 0.96, z0 + 1.02, "laminate_white")
-    # 6 Anti-Static Avionics & UAS Workbenches w/ glowing PFD oscilloscopes + sculpted UAS drones!
+    b_furn.sign_on_wall("-Y", 10.6, 33.42, 2.02, 4.40, 1.55, "NISW_Sign_Lecture", frame_mat="steel_dark")
+    # Closed walnut door in Avionics->Restroom Vestibule doorway (15.8..17.6)
+    b_furn.box(15.88, 17.52, 33.54, 33.66, z0 + 0.02, z0 + 2.08, "walnut")
+    b_furn.box(16.02, 16.14, 33.50, 33.52, z0 + 0.92, z0 + 1.22, "chrome")
+    for cx_cab in (6.5, 10.2, 13.8):
+        b_furn.box(cx_cab - 1.05, cx_cab + 1.05, 32.78, 33.40, z0 + 0.02, z0 + 0.94, "steel_dark")
+        b_furn.box(cx_cab - 1.08, cx_cab + 1.08, 32.72, 33.42, z0 + 0.96, z0 + 1.02, "laminate_white")
+        # Paired articulated steel cabinet doors & brushed-chrome pulls (INT-R1-3!)
+        for dx_dr in (-0.98, 0.04):
+            b_furn.box(cx_cab + dx_dr, cx_cab + dx_dr + 0.94, 32.72, 32.76, z0 + 0.08, z0 + 0.90, "steel_gunmetal")
+            b_furn.box(cx_cab + dx_dr + 0.40, cx_cab + dx_dr + 0.54, 32.68, 32.70, z0 + 0.76, z0 + 0.80, "chrome")
+    # 6 Anti-Static Avionics & UAS Workbenches w/ grounded PFD oscilloscopes + keyboards + sculpted UAS drones!
     for bx in (8.6, 14.4):
         for by in (17.5, 23.2, 29.0):
             b_furn.box(bx - 1.45, bx + 1.45, by - 0.65, by + 0.65, z0 + 0.78, z0 + 0.84, "laminate_white")
             for dx in (-1.28, 1.28):
                 for dy in (-0.52, 0.52):
                     b_furn.cylinder_z(bx + dx, by + dy, z0 + 0.018, z0 + 0.762, 0.025, "steel_dark", segs=8)
-            # Glowing avionics PFD test monitor + UAS quadcopter drone on each bench!
-            b_furn.box(bx - 0.95, bx - 0.25, by + 0.15, by + 0.24, z0 + 0.90, z0 + 1.34, "steel_dark")
+            # Grounded avionics PFD test monitor (solid fused base plate + stand + keyboard!) + UAS drone on each bench!
+            b_furn.box(bx - 0.78, bx - 0.42, by + 0.06, by + 0.30, z0 + 0.858, z0 + 0.882, "steel_gunmetal")
+            b_furn.box(bx - 0.64, bx - 0.56, by + 0.16, by + 0.23, z0 + 0.870, z0 + 0.98, "steel_gunmetal")
+            b_furn.box(bx - 0.85, bx - 0.35, by - 0.32, by - 0.10, z0 + 0.858, z0 + 0.878, "steel_dark")
+            b_furn.box(bx - 0.95, bx - 0.25, by + 0.15, by + 0.24, z0 + 0.902, z0 + 1.34, "steel_dark")
             b_furn.quad_uv((bx - 0.91, by + 0.125, z0 + 0.94), (bx - 0.29, by + 0.125, z0 + 0.94),
                            (bx - 0.29, by + 0.125, z0 + 1.30), (bx - 0.91, by + 0.125, z0 + 1.30), "NISW_Sign_PFD")
             _add_uas_drone(b_furn, bx + 0.65, by, z0 + 0.84)
@@ -242,13 +259,19 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
             add_troffer(b_ceil, col, root, f"L_Avion_{int(lx)}_{int(ly)}", lx, ly, Z_L1_CEIL, 0.60, 1.25, 220.0)
 
     # -----------------------------------------------------------------------
-    # ROOM 10: HISTORIC 1934 SOUTH HANGAR PROPULSION & COMPOSITES LAB (X=-25.5..+3.9, Y=-20.0..+6.2!)
+    # ROOM 10: HISTORIC 1934 SOUTH HANGAR PROPULSION & COMPOSITES LAB (X=-25.5..+4.1, Y=-20.0..+6.2!)
+    # Full-height South partition (to Z=6.39) & East upper wall (Z=3.52..6.39) -> crosses roof slab cleanly (0/0 SAT & ZERO sky hole!)
     # -----------------------------------------------------------------------
-    b_int.box(-25.5, 3.9, -20.0, 6.2, 0.09, z0, "concrete_floor")
-    build_seamless_partition(b_int, "Y", -20.2, -25.5, 3.9, doors=[(-12.5, -9.0, "door")], z0=z0 + 0.018, z1=4.58)
+    b_int.box(-25.6, 4.1, -20.2, 6.3, 0.09, z0, "concrete_floor")
+    build_seamless_partition(b_int, "Y", -20.2, -25.8, 4.1, doors=[(-12.5, -9.0, "door")], z0=z0 + 0.018, z1=6.39)
+    # Upper East Hangar plaster closure wall above L1 partition (Z=3.52..6.39) -> closes sky hole above yellow crane beam!
+    b_int.box(4.12, 4.24, -20.10, 6.22, Z_L1_CEIL + 0.08, 6.39, "plaster")
+    # Closed twin steel hangar service doors at Y=-20.2 (-12.5..-9.0) so zero unframed void shows
+    b_furn.box(-12.42, -9.08, -20.26, -20.14, z0 + 0.02, z0 + 2.08, "steel_gunmetal")
+    b_furn.box(-10.82, -10.68, -20.12, -20.10, z0 + 0.92, z0 + 1.24, "chrome")
     # South Tarmac Corridor / Flight Line Briefing Vestibule (Y=-26.6..-20.4, X=-25.4..+3.9)
     b_int.box(-25.4, 3.9, -26.6, -20.4, 0.09, z0, "terrazzo")
-    b_ceil.box(-25.4, 3.9, -26.6, -20.4, 3.85, 3.95, "act_ceil")
+    b_ceil.box(-25.6, 4.15, -26.8, -20.2, 3.85, 3.95, "act_ceil")
     for lx in (-20.0, -10.5, -1.0):
         add_troffer(b_ceil, col, root, f"L_SouthCorr_{int(lx)}", lx, -23.5, 3.85, 0.65, 1.30, 190.0)
     # Hero Cutaway High-Bypass Turbofan Jet Engine on Steel Maintenance Stand + Yellow Safety Perimeter Stripes!
@@ -276,7 +299,8 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
         b_furn.box(wx - 1.35, wx + 1.35, wy - 0.08, wy + 0.08, z0 + 0.96, z0 + 1.08, "purdue_gold")
         for rx_r in (-1.10, -0.55, 0.0, 0.55, 1.10):
             b_furn.box(wx + rx_r - 0.04, wx + rx_r + 0.04, wy - 0.42, wy + 0.42, z0 + 0.93, z0 + 1.12, "alu_silver")
-    for ty in (-15.5, -9.5, -3.5, 2.2):
+    # Red mechanic tool chests strictly on solid East wall spans CLEAR of (-16..-14) and (-4..-2) doorways (INT-R1-2!)
+    for ty in (-18.2, -11.4, -6.6, 1.8):
         b_furn.box(2.85, 3.75, ty - 0.65, ty + 0.65, z0 + 0.10, z0 + 1.12, "tool_red")
         b_furn.box(2.82, 3.78, ty - 0.68, ty + 0.68, z0 + 1.14, z0 + 1.19, "steel_dark")
         for dz in (0.30, 0.55, 0.80, 1.00):
@@ -292,28 +316,32 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
             add_area_light(col, root, f"L_Hangar_{int(lx)}_{int(ly)}", lx, ly, 5.10, 3.2, 4.2, 560.0)
 
     # -----------------------------------------------------------------------
-    # ROOM 11: 3RD-FLOOR HISTORIC 1934 CONTROL TOWER OBSERVATION DECK (X=-14.2..-6.9, Y=-28.0..-20.2, Z=6.75..9.50!)
-    # Warm lined plaster + blonde oak wainscot over upper tower walls (ZERO raw exterior brick indoors!)
+    # ROOM 11: 3RD-FLOOR HISTORIC 1934 CONTROL TOWER OBSERVATION DECK (X=-14.4..-6.7, Y=-28.6..-20.0, Z=6.75..9.50!)
+    # Full chamfered floor & ceiling slabs + lined plaster walls meeting ceiling -> ZERO ceiling/floor gaps (INT-R1-1!)
     # -----------------------------------------------------------------------
-    b_l2.box(-14.2, -6.9, -27.2, -20.1, 6.62, 6.76, "carpet")
-    b_l2.prism_quad((-14.1, -27.22), (-13.0, -28.32), (-8.2, -28.44), (-7.0, -27.22), 6.62, 6.76, "carpet")
-    b_l2.box(-14.2, -6.9, -27.2, -20.1, 9.42, 9.52, "act_ceil")
-    # Interior warm plaster & oak wainscot lining on North, West & East upper tower walls (>=30 mm clear of corners & brick!)
-    b_l2.box(-14.36, -14.26, -27.00, -20.16, 6.78, 9.40, "plaster")
-    b_l2.box(-14.24, -14.18, -26.95, -20.26, 6.80, 7.82, "oak_light")
-    b_l2.box(-6.86, -6.76, -27.00, -20.16, 6.78, 9.40, "plaster")
-    b_l2.box(-6.94, -6.88, -26.95, -20.26, 6.80, 7.82, "oak_light")
-    b_l2.box(-14.22, -6.90, -20.14, -20.04, 6.78, 9.40, "plaster")
+    b_l2.box(-14.39, -6.81, -27.20, -20.05, 6.62, 6.76, "carpet")
+    b_l2.prism_quad((-14.39, -27.22), (-13.20, -28.48), (-8.04, -28.60), (-6.81, -27.22), 6.62, 6.76, "carpet")
+    b_l2.box(-14.46, -6.66, -27.22, -19.98, 9.42, 9.52, "act_ceil")
+    b_l2.prism_quad((-14.46, -27.24), (-13.20, -28.50), (-8.02, -28.62), (-6.66, -27.24), 9.42, 9.52, "act_ceil")
+    # Interior warm plaster & oak wainscot lining extending cleanly into ceiling (Z=9.47 -> ZERO 3-wall ceiling gap!)
+    b_l2.box(-14.36, -14.26, -27.14, -20.16, 6.78, 9.47, "plaster")
+    b_l2.box(-14.24, -14.18, -27.10, -20.26, 6.80, 7.82, "oak_light")
+    b_l2.box(-6.86, -6.76, -27.14, -20.16, 6.78, 9.47, "plaster")
+    b_l2.box(-6.94, -6.88, -27.10, -20.26, 6.80, 7.82, "oak_light")
+    b_l2.box(-14.22, -6.90, -20.14, -20.04, 6.78, 9.47, "plaster")
     b_l2.box(-14.14, -6.98, -20.22, -20.16, 6.80, 7.82, "oak_light")
     b_l2.sign_on_wall("+X", -14.16, -23.8, 8.45, 2.20, 0.95, "NISW_Sign_SATT", frame_mat="purdue_gold")
-    # Curved Dark-Walnut Flight Dispatch & Tower Observation Console overlooking runways (-Y) w/ 4 glowing displays!
+    # Curved Dark-Walnut Flight Dispatch Console w/ 4 GROUNDED monitor stands, keyboards & radio mics!
     b_l2.box(-12.9, -8.3, -26.8, -25.8, 6.78, 7.58, "walnut")
     b_l2.box(-13.0, -8.2, -26.9, -25.7, 7.60, 7.66, "granite")
     for dx_s, m_s in [(-12.2, "NISW_Sign_Radar"), (-11.1, "NISW_Sign_Board"), (-10.0, "NISW_Sign_PFD"), (-8.9, "NISW_Sign_Radar")]:
-        b_l2.box(dx_s - 0.44, dx_s + 0.44, -26.42, -26.34, 7.72, 8.24, "steel_dark")
+        b_l2.box(dx_s - 0.18, dx_s + 0.18, -26.52, -26.26, 7.678, 7.702, "steel_gunmetal")
+        b_l2.box(dx_s - 0.04, dx_s + 0.04, -26.41, -26.35, 7.690, 7.82, "steel_gunmetal")
+        b_l2.box(dx_s - 0.24, dx_s + 0.24, -26.10, -25.86, 7.678, 7.698, "steel_dark")
+        b_l2.box(dx_s - 0.44, dx_s + 0.44, -26.42, -26.34, 7.722, 8.24, "steel_dark")
         b_l2.quad_uv((dx_s + 0.40, -26.315, 7.76), (dx_s - 0.40, -26.315, 7.76),
                      (dx_s - 0.40, -26.315, 8.20), (dx_s + 0.40, -26.315, 8.20), m_s)
-        b_l2.pipe((dx_s, -25.92, 7.68), (dx_s, -25.78, 7.92), 0.010, "chrome", segs=6)
+        b_l2.pipe((dx_s + 0.34, -25.92, 7.68), (dx_s + 0.34, -25.78, 7.92), 0.010, "chrome", segs=6)
     # Aeronautical Sectional Chart Briefing Table & Stairwell Safety Rail on East side of Tower Cab!
     b_l2.box(-8.6, -7.2, -23.6, -21.8, 7.52, 7.58, "oak_light")
     for cx_t in (-8.45, -7.35):
@@ -322,7 +350,9 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
     b_l2.quad_uv((-8.45, -23.40, 7.605), (-7.35, -23.40, 7.605), (-7.35, -22.00, 7.605), (-8.45, -22.00, 7.605), "NISW_Sign_Lecture")
     add_curved_chair(b_l2, -11.6, -24.9, 6.77, yaw=math.pi, mat_seat="fabric_navy", style="office")
     add_curved_chair(b_l2, -9.6, -24.9, 6.77, yaw=math.pi, mat_seat="fabric_navy", style="office")
-    add_area_light(col, root, "L_Tower3F", -10.6, -24.2, 9.25, 3.2, 3.2, 360.0)
+    # Two visible recessed LED ceiling troffers mounted flush on 3F Control Tower ceiling grid (INT-R1-3!)
+    add_troffer(b_l2, col, root, "L_Tower3F_W", -11.8, -24.4, 9.42, 0.60, 1.25, 220.0)
+    add_troffer(b_l2, col, root, "L_Tower3F_E",  -9.4, -24.4, 9.42, 0.60, 1.25, 220.0)
 
     # -----------------------------------------------------------------------
     # LEVEL 2 EAST SPINE ACADEMIC OFFICES & CLASSROOMS (STRICTLY IN `b_l2` -> ZERO L1 PLAN SHADOWS!)
