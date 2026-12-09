@@ -1,6 +1,21 @@
 # Mechanical Engineering second pass (Rossen batch): handoff
 
-Updated: 2026-12-08 03:20Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
+Updated: 2026-12-09 06:50Z (builder f4efc76d-0fb6-44e7-946a-271d6e54eba7)
+
+## r05 READY FOR REVIEW 2026-12-09
+
+- review_r04 (independent, Tobin's run, commit bdd5bec9e): exterior 8.05, interior 8.70, not accepted (gates
+  reference_coverage, no_unresolved_material_discrepancy). Recorded in status.json (session round 1 of 3 used).
+- r05 sha `23c40401fa483cfd5065b3ee82f44c72f1d4231762b03a18ac74c3f25ffaeb13` on disk (Blender 5.2.3; the r04 asset
+  it replaces was also 5.2.3, so nothing from a 5.3 save is lost). Builder `_r05.py` from `tools/r05_parts/`;
+  current builder `build_mechanical_engineering_second_pass.py` = copy of `_r05.py`.
+- Renders: `r05/` (13 official), `r05/interior/` (42), `r05/comparisons/` (79 sheets before r04); new-process
+  fresh-open on the official path in `r05/fresh_open_r05.json`.
+- Next review folder: `review_r05` (session round 2 of 3). Open items not fixed in r05 are listed at the end of
+  change_log r05 (penthouses, atrium storefront, portal stair openness, 6 behind-glass hits, bar partitions).
+- The base Tobin r02 asset was missing from cache/ (cache was empty); it was restored from the local git LFS
+  object `e8439df6...` into `cache/mechanical_engineering/assets/base_tobin_r02_e8439df6be09.blend`.
+- `review_r03/` (partial notes, not a review) and `_r04_try.py` (scratch) stay uncommitted.
 
 ## r04 READY FOR REVIEW 2026-12-08 06:35Z
 

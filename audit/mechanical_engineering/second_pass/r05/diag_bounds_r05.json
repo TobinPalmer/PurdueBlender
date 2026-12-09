@@ -1,0 +1,471 @@
+{
+ "objects": [
+  {
+   "name": "ME_SP_1932_North_Wing_brick_old",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.8,
+     "n_verts": 40,
+     "centroid_uv": [
+      42.15,
+      18.8
+     ],
+     "z_values": [
+      19.35,
+      19.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_int_wall",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.8,
+     "n_verts": 16,
+     "centroid_uv": [
+      42.15,
+      18.8
+     ],
+     "z_values": [
+      19.35,
+      19.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_stone",
+   "hidden": false,
+   "out": {
+    "ymax": {
+     "value": 58.144,
+     "n_verts": 6,
+     "centroid_uv": [
+      69.84,
+      -0.17
+     ],
+     "z_values": [
+      2.8,
+      3.4,
+      15.8,
+      16.2
+     ]
+    },
+    "zmax": {
+     "value": 19.96,
+     "n_verts": 64,
+     "centroid_uv": [
+      42.15,
+      18.8
+     ],
+     "z_values": [
+      19.35,
+      19.51,
+      19.8,
+      19.96
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_copper",
+   "hidden": false,
+   "out": {
+    "ymax": {
+     "value": 58.6,
+     "n_verts": 2,
+     "centroid_uv": [
+      70.23,
+      -0.5
+     ],
+     "z_values": [
+      15.67,
+      16.02
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_tile_old",
+   "hidden": false,
+   "out": {
+    "ymax": {
+     "value": 58.6,
+     "n_verts": 1,
+     "centroid_uv": [
+      70.23,
+      -0.5
+     ],
+     "z_values": [
+      16.02
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_memb_dark",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.8,
+     "n_verts": 8,
+     "centroid_uv": [
+      42.15,
+      18.8
+     ],
+     "z_values": [
+      19.35,
+      19.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_vent",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.9,
+     "n_verts": 210,
+     "centroid_uv": [
+      35.2,
+      10.6
+     ],
+     "z_values": [
+      19.75,
+      19.9
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_stone",
+   "hidden": false,
+   "out": {
+    "xmin": {
+     "value": -54.471,
+     "n_verts": 14,
+     "centroid_uv": [
+      -30.39,
+      4.36
+     ],
+     "z_values": [
+      0.0,
+      0.6,
+      3.4,
+      4.0,
+      12.95,
+      13.25
+     ]
+    },
+    "zmax": {
+     "value": 21.81,
+     "n_verts": 104,
+     "centroid_uv": [
+      11.41,
+      49.32
+     ],
+     "z_values": [
+      19.1,
+      19.26,
+      21.65,
+      21.81
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_brick_gw",
+   "hidden": false,
+   "out": {
+    "xmin": {
+     "value": -54.75,
+     "n_verts": 5,
+     "centroid_uv": [
+      -28.69,
+      2.21
+     ],
+     "z_values": [
+      15.46,
+      15.5,
+      15.75
+     ]
+    },
+    "zmax": {
+     "value": 21.7,
+     "n_verts": 344,
+     "centroid_uv": [
+      -5.59,
+      37.68
+     ],
+     "z_values": [
+      19.2,
+      19.35,
+      19.6,
+      20.0,
+      21.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_int_wall_gw",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 21.7,
+     "n_verts": 92,
+     "centroid_uv": [
+      3.37,
+      43.96
+     ],
+     "z_values": [
+      19.2,
+      20.0,
+      21.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_brick_soldier",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.12,
+     "n_verts": 84,
+     "centroid_uv": [
+      -14.13,
+      28.82
+     ],
+     "z_values": [
+      19.12
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_tile_gw",
+   "hidden": false,
+   "out": {
+    "xmin": {
+     "value": -55.176,
+     "n_verts": 4,
+     "centroid_uv": [
+      -32.17,
+      5.74
+     ],
+     "z_values": [
+      15.46,
+      15.7
+     ]
+    },
+    "zmax": {
+     "value": 23.0,
+     "n_verts": 13,
+     "centroid_uv": [
+      -17.51,
+      25.01
+     ],
+     "z_values": [
+      19.2,
+      19.72,
+      23.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_metal_dark",
+   "hidden": false,
+   "out": {
+    "xmin": {
+     "value": -55.176,
+     "n_verts": 6,
+     "centroid_uv": [
+      -33.16,
+      6.97
+     ],
+     "z_values": [
+      15.11,
+      15.35,
+      15.46,
+      15.7
+     ]
+    },
+    "zmax": {
+     "value": 19.8,
+     "n_verts": 24,
+     "centroid_uv": [
+      -2.43,
+      32.36
+     ],
+     "z_values": [
+      19.2,
+      19.37,
+      19.72,
+      19.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_memb_white",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 21.0,
+     "n_verts": 4,
+     "centroid_uv": [
+      20.6,
+      47.8
+     ],
+     "z_values": [
+      21.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_precast_buff",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 23.0,
+     "n_verts": 4,
+     "centroid_uv": [
+      -12.02,
+      32.32
+     ],
+     "z_values": [
+      23.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_glass_dark",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 20.6,
+     "n_verts": 56,
+     "centroid_uv": [
+      -12.02,
+      32.32
+     ],
+     "z_values": [
+      20.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Gatewood_metal_panel",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 23.3,
+     "n_verts": 28,
+     "centroid_uv": [
+      11.33,
+      45.74
+     ],
+     "z_values": [
+      23.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Interior_Gatewood_Court_int_white",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.4,
+     "n_verts": 4,
+     "centroid_uv": [
+      -12.02,
+      32.31
+     ],
+     "z_values": [
+      19.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Interior_Gatewood_Court_ceil_g3",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.4,
+     "n_verts": 13,
+     "centroid_uv": [
+      -14.14,
+      32.83
+     ],
+     "z_values": [
+      19.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Interior_Gatewood_Court_int_wall",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.4,
+     "n_verts": 12,
+     "centroid_uv": [
+      -15.87,
+      30.67
+     ],
+     "z_values": [
+      19.2,
+      19.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Interior_Gatewood_Court_int_light",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.398,
+     "n_verts": 296,
+     "centroid_uv": [
+      -11.59,
+      31.81
+     ],
+     "z_values": [
+      19.38,
+      19.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "ME_SP_Interior_Gatewood_Court_int_wall_gw",
+   "hidden": false,
+   "out": {
+    "zmax": {
+     "value": 19.2,
+     "n_verts": 4,
+     "centroid_uv": [
+      -0.8,
+      45.15
+     ],
+     "z_values": [
+      19.2
+     ]
+    }
+   }
+  }
+ ]
+}

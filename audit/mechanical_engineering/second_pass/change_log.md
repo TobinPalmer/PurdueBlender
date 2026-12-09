@@ -3,6 +3,45 @@
 Agent: Rossen second-pass agent, conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d. Mode: exterior and interior
 (brief section 1.5). Source ids (M.., I.., T..) refer to `reference_index.json` in this folder.
 
+## r05 (2026-12-09)
+
+- **Asset:** SHA-256 `23c40401fa483cfd5065b3ee82f44c72f1d4231762b03a18ac74c3f25ffaeb13` (3,627,088 bytes, Blender 5.2.3),
+  300 objects / 290 meshes. Cache copy `cache/mechanical_engineering/assets/r05_23c40401fa48.blend`.
+- **Base:** Tobin r02 `e8439df6be09...` (restored from the local LFS object, byte copy), edited in the stage copy by
+  `modular/buildings/build_mechanical_engineering_second_pass_r05.py` (assembled from `tools/r05_parts/`; it was
+  `tools/r04_parts/` + the changes below). Build + 13 official views + 42 me_views in one job (1980 s), stage file
+  byte-copied to the official path; new-process fresh-open on the official path (`r05/fresh_open_r05.json`).
+- **Input:** independent review_r04 (exterior 8.05, interior 8.70, not accepted; failed gates reference_coverage,
+  no_unresolved_material_discrepancy). One fix per finding:
+  - E1 1932 attic triple window: three 0.70 m lights (were 0.44) between 0.25 m stone mullions, continuous stone
+    head and sill 2.9 m wide (M01, M21, ren22_p01; widths estimated on the 2.10 m door frame).
+  - E2 1932 crest: portrait chamfered octagon, outer border 1.40 x 1.60 m (was 1.72 x 1.04 landscape), centre
+    lowered 9.42 -> 8.80 so it sits close over the keystone; shield and scrolls rescaled (estimates, ren22_p01/M01).
+  - E3 1932 portal fanlight radius 0.92 -> 1.02 m (fills the 2.10 m door frame, gallery_10/12), wall void top
+    6.04 -> 6.17. The "shouldered door head" was not modelled.
+  - E4 copper gutters/downpipes/fascia now dark bronze-patina (0.07, 0.10, 0.085); 1932 crown membrane darkened
+    (0.10 -> 0.04 grey); 1932 roof tile slightly darker/browner.
+  - E5 Gatewood brick deeper and more variegated (0.21/0.14 red-brown, was 0.27/0.20 orange).
+  - E6 Gatewood F2/F3/F4 windows: narrow side lights (mullions at 0.2 / 0.8 of the width) and two transoms
+    = 3 columns x 3 rows (scholer 0727-35 close-up); `window()` now accepts mullion fractions.
+  - E7 1929 roof: red gable band widened 11.7 m -> 15.5 m (u 29.6-45.1, symmetric about the ridge) with a new darker
+    brown-red tile. NOT made full width: research README (M13) describes a central red band with flanking grey
+    zones, which contradicts the reviewer's "full width" reading; this is a compromise, flagged as uncertain.
+  - E8 1932 NE end ground-level row: glass-block panels (new gridded `Glass_Block_Grid` material). Evidence M05
+    (2015); research notes they may not have survived later renovations.
+  - E9 Gatewood: '2011' carved on the SW corner stone (M02), plaque lettering larger and in brighter bronze.
+    Right vestibule glazing not widened (segment is only 4.96 m wide; left as r04).
+  - I1 interior light panels 1.0 -> 2.4, LED slots 3.0 -> 5.0; balustrade glass lighter tint and weaker glancing
+    reflection.
+  - I2 classroom 1130: one 14 m dark slate-blue chalkboard with tray (replaces two whiteboards) and horizontal grey
+    panel reveals on the front and aisle walls (I15).
+  - I4 room 1057 (and twin): second whiteboard on the opposite partition. Window wall still not green.
+- **Not addressed in r05 (still open):** E10 penthouse detailing; I3 atrium ground storefront glazing (wall identity
+  in I18 not resolved); portal-stair openness (I27); the 6 behind-glass drycheck hits (unchanged: floor-slab edges
+  behind Gatewood door glass, a 1929 partition end behind a window jamb, two chairs 0.57 m behind Gatewood glass);
+  the 1932 bar partition shift vs the 2025 plans.
+- **Renders:** `r05/` 13 official views, `r05/interior/` 42 views, `r05/comparisons/` 79 sheets (before r04).
+
 ## r04 (2026-12-08)
 
 ### Identity

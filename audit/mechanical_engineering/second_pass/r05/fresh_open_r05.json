@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\cache\\mechanical_engineering\\stage_r05\\me_r05_stage.blend",
+ "asset_sha256": "23c40401fa483cfd5065b3ee82f44c72f1d4231762b03a18ac74c3f25ffaeb13",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 300,
+ "mesh_count": 290,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -55.176,
+   62.785
+  ],
+  [
+   -33.895,
+   58.6
+  ],
+  [
+   0.0,
+   23.3
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

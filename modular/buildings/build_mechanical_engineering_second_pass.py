@@ -1,11 +1,11 @@
-"""Mechanical Engineering second-pass rebuild, revision r04 (rank 2, Rossen; exterior and interior).
+"""Mechanical Engineering second-pass rebuild, revision r05 (rank 2, Rossen; exterior and interior).
 
 Run headless on the saved library, which it edits in place and saves:
     blender -b modular/buildings/mechanical_engineering.blend --python modular/buildings/build_mechanical_engineering_second_pass.py
 
 Assembled by audit/mechanical_engineering/second_pass/tools/assemble_r03.py from the Rossen local r5 builder
-(audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the r04 parts
-in audit/mechanical_engineering/second_pass/tools/r04_parts/. Base asset for this run: the Tobin second-pass r02
+(audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the r05 parts
+in audit/mechanical_engineering/second_pass/tools/r05_parts/. Base asset for this run: the Tobin second-pass r02
 library (sha256 e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9), which still carries the
 first-pass interior (first-pass asset sha256 06dd926b...).
 
@@ -587,7 +587,8 @@ def mats():
     # old wings: darker variegated red-brown with light mortar (M01, M11, NE-corner study photo)
     M["brick_old"] = brick(PFX + "Brick_1930s_RedBrown", (0.19, 0.06, 0.038), (0.14, 0.045, 0.03), (0.42, 0.39, 0.34))
     # Gatewood: brighter orange-red blend (M02 daylight, M12); soldier-course heads over the windows
-    M["brick_gw"] = brick(PFX + "Brick_Gatewood_Red", (0.27, 0.075, 0.04), (0.20, 0.055, 0.032), (0.46, 0.43, 0.38))
+    # r05 (review_r04 E5): deeper, more variegated Gatewood red-brown (M02/M12 closeups, scholer photo)
+    M["brick_gw"] = brick(PFX + "Brick_Gatewood_Red", (0.21, 0.062, 0.036), (0.14, 0.042, 0.027), (0.44, 0.41, 0.36))
     M["brick_soldier"] = brick(PFX + "Brick_Gatewood_Soldier_Course", (0.25, 0.07, 0.038), (0.20, 0.055, 0.032),
                                (0.46, 0.43, 0.38), rot=math.radians(90))
     M["brick_pat"] = brick(PFX + "Brick_Patterned_Panel", (0.13, 0.042, 0.028), (0.24, 0.08, 0.05), (0.40, 0.37, 0.32),
@@ -597,23 +598,30 @@ def mats():
                              (0.64, 0.59, 0.50), bump=0.12)
     M["stone"] = principled(PFX + "Limestone_Smooth", (0.50, 0.42, 0.30), rough=0.8, spec=0.2)[0]
     M["stone_old"] = principled(PFX + "Limestone_Weathered_Carved", (0.40, 0.34, 0.25), rough=0.9, spec=0.15)[0]
-    M["copper"] = principled(PFX + "Copper_Patina_Gutter", (0.20, 0.31, 0.25), rough=0.6, metal=0.3)[0]
+    # r05 (E4): the gutters/downpipes read as dark weathered bronze-patina, not bright verdigris
+    M["copper"] = principled(PFX + "Copper_Patina_Gutter", (0.07, 0.10, 0.085), rough=0.55, metal=0.4)[0]
     M["frame"] = principled(PFX + "Window_Frame_DarkBronze", (0.035, 0.03, 0.025), rough=0.45, metal=0.5)[0]
     M["glass"] = glass_mat(PFX + "Glass_Clear_Window", (0.80, 0.84, 0.86))
     M["glass_dark"] = principled(PFX + "Glass_Dark_Basement", (0.05, 0.07, 0.09), rough=0.06, metal=0.4)[0]
     M["door_glass"] = glass_mat(PFX + "Entry_Glass_Warm", (0.82, 0.80, 0.74), refl=(0.9, 0.88, 0.84))
-    M["rail_glass"] = glass_mat(PFX + "Int_Balcony_Glass", (0.86, 0.90, 0.88), add=0.06)
+    # r05 (review_r04 I1): clearer balustrade glass - lighter tint, weaker glancing reflection
+    M["rail_glass"] = glass_mat(PFX + "Int_Balcony_Glass", (0.95, 0.97, 0.96), add=-0.04)
     M["glassblock"] = principled(PFX + "Glass_Block", (0.30, 0.36, 0.38), rough=0.35, spec=0.6)[0]
-    M["tile_old"] = tile(PFX + "Roof_Tile_1932", (0.28, 0.055, 0.035), (0.24, 0.045, 0.03))
+    # r05 (E8): lighter gridded glass-block panel for the NE end basement row (M05, 2015)
+    M["glassblock_grid"] = brick(PFX + "Glass_Block_Grid", (0.46, 0.52, 0.53), (0.40, 0.46, 0.48), (0.62, 0.62, 0.60),
+                                 w=0.19, h=0.19, bump=0.2)
+    M["tile_old"] = tile(PFX + "Roof_Tile_1932", (0.24, 0.05, 0.032), (0.19, 0.04, 0.026))
+    # r05 (E7): 1929 roof band reads darker brown-red than the 1932 tile in M13/M14
+    M["tile_1929"] = tile(PFX + "Roof_Tile_1929", (0.17, 0.045, 0.03), (0.13, 0.035, 0.024))
     M["tile_gw"] = tile(PFX + "Roof_Tile_Gatewood", (0.30, 0.07, 0.04), (0.26, 0.06, 0.035))
-    M["memb_dark"] = principled(PFX + "Roof_Membrane_Dark", (0.10, 0.105, 0.11), rough=0.9)[0]
+    M["memb_dark"] = principled(PFX + "Roof_Membrane_Dark", (0.04, 0.042, 0.045), rough=0.9)[0]
     M["memb_gray"] = principled(PFX + "Roof_Membrane_Gray", (0.30, 0.30, 0.29), rough=0.9)[0]
     M["memb_white"] = principled(PFX + "Roof_Membrane_White", (0.72, 0.72, 0.70), rough=0.85)[0]
     M["metal_dark"] = principled(PFX + "Eave_Gutter_Dark", (0.06, 0.06, 0.055), rough=0.4, metal=0.6)[0]
     M["metal_panel"] = principled(PFX + "Rooftop_Metal_Panel", (0.55, 0.57, 0.58), rough=0.4, metal=0.6)[0]
     M["vent"] = principled(PFX + "Roof_Vent_Terracotta", (0.33, 0.10, 0.06), rough=0.6)[0]
     M["letter"] = principled(PFX + "Engraved_Lettering", (0.30, 0.28, 0.23), rough=0.9)[0]
-    M["bronze"] = principled(PFX + "Bronze_Lettering", (0.30, 0.18, 0.08), rough=0.35, metal=0.85)[0]
+    M["bronze"] = principled(PFX + "Bronze_Lettering", (0.50, 0.34, 0.14), rough=0.3, metal=0.9)[0]
     M["bronze_dark"] = principled(PFX + "Bronze_Plaque", (0.10, 0.065, 0.035), rough=0.4, metal=0.8)[0]
     # ---- r04 exterior additions: portal limestone and carving (M20, M21, M23), Gatewood light-well precast (M19),
     # 1942 roof duct (M16, M17), entrance ramps and guards (M21, M16)
@@ -626,6 +634,7 @@ def mats():
     # ---- interior finishes (atrium, lab and classroom photos; see interior_layout.md)
     M["int_wall"] = principled(PFX + "Int_Wall_Cream_Plaster", (0.72, 0.68, 0.58), rough=0.85, spec=0.2)[0]
     M["int_wall_gw"] = principled(PFX + "Int_Wall_Gatewood_Beige", (0.70, 0.62, 0.50), rough=0.85, spec=0.2)[0]
+    M["chalkboard"] = principled(PFX + "Int_Chalkboard_Slate", (0.035, 0.045, 0.062), rough=0.85, spec=0.15)[0]  # r05 I2
     M["int_white"] = principled(PFX + "Int_Wall_Lab_White", (0.80, 0.80, 0.78), rough=0.85, spec=0.2)[0]
     M["wainscot"] = principled(PFX + "Int_Wainscot_GrayGreen", (0.25, 0.30, 0.26), rough=0.45, spec=0.4)[0]
     M["terrazzo"] = noise_mat(PFX + "Int_Floor_Terrazzo", (0.52, 0.50, 0.46), (0.74, 0.72, 0.67), 38.0, 0.35)
@@ -638,7 +647,7 @@ def mats():
     M["wood"] = principled(PFX + "Int_Wood_Handrail", (0.33, 0.19, 0.09), rough=0.45, spec=0.4)[0]
     M["column"] = principled(PFX + "Int_Column_DarkBrown", (0.13, 0.075, 0.045), rough=0.4, spec=0.4)[0]
     M["metal_rail"] = principled(PFX + "Int_Metal_Rail", (0.09, 0.09, 0.09), rough=0.35, metal=0.7)[0]
-    M["int_light"] = emit(PFX + "Int_Ceiling_Light_Panel", (1.0, 0.96, 0.88), 1.0)
+    M["int_light"] = emit(PFX + "Int_Ceiling_Light_Panel", (1.0, 0.96, 0.88), 2.4)   # r05 I1: brighter (was 1.0)
     M["desk"] = principled(PFX + "Int_Desk_Top", (0.55, 0.45, 0.32), rough=0.5)[0]
     M["furn_dark"] = principled(PFX + "Int_Furniture_Dark_Base", (0.10, 0.10, 0.10), rough=0.6, metal=0.3)[0]
     M["chair"] = principled(PFX + "Int_Chair_Black", (0.03, 0.03, 0.03), rough=0.6)[0]
@@ -661,7 +670,7 @@ def mats():
     M["inlay_dark"] = principled(PFX + "Int_Floor_Inlay_DarkGray", (0.11, 0.11, 0.115), rough=0.35, spec=0.4)[0]
     M["ceil_corr"] = ceiling_tile(PFX + "Int_Ceiling_LayIn_2x2_White", -BAR_DEG, c=(0.86, 0.86, 0.85),
                                   line=(0.64, 0.64, 0.63), size=0.6096)
-    M["led_slot"] = emit(PFX + "Int_Linear_LED_Slot", (1.0, 0.98, 0.94), 3.0)
+    M["led_slot"] = emit(PFX + "Int_Linear_LED_Slot", (1.0, 0.98, 0.94), 5.0)   # r05 I1: brighter (was 3.0)
     M["oak_door"] = principled(PFX + "Int_Door_Red_Oak_Veneer", (0.42, 0.18, 0.06), rough=0.45, spec=0.4)[0]
     M["frame_grey"] = principled(PFX + "Int_Frame_Hollow_Metal_LightGray", (0.42, 0.44, 0.45), rough=0.4, metal=0.5)[0]
     M["frost"] = principled(PFX + "Int_Glass_Frosted_Film", (0.78, 0.80, 0.80), rough=0.3, spec=0.5)[0]
@@ -779,17 +788,17 @@ FAM = {
                 pier=(0.55, 0.10, 3.4, 15.45)),
     # Gatewood: tall floor-1 windows, blank band at the high-bay labs, floor-2 and floor-3 rows (2024 photos)
     "gw16": dict(pitch=3.25, end=1.2, mat="brick_gw", heads="brick_soldier",
-                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
-                       ("3", 13.25, 15.35, 1.5, 1, [0.5])], pier=(1.02, 0.12, 0.6, 15.6)),
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, (0.2, 0.8), [0.3, 0.72]),
+                       ("3", 13.25, 15.35, 1.5, (0.2, 0.8), [0.45, 0.8])], pier=(1.02, 0.12, 0.6, 15.6)),
     "gw20": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
-                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
-                       ("3", 13.25, 15.35, 1.5, 1, [0.5]), ("4", 16.7, 18.9, 1.5, 1, [0.5])],
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, (0.2, 0.8), [0.3, 0.72]),
+                       ("3", 13.25, 15.35, 1.5, (0.2, 0.8), [0.45, 0.8]), ("4", 16.7, 18.9, 1.5, (0.2, 0.8), [0.45, 0.8])],
                  pier=(1.0, 0.12, 0.6, 19.35)),
     "gw18": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
-                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
-                       ("3", 13.25, 15.35, 1.5, 1, [0.5])], pier=(1.0, 0.12, 0.6, 15.6)),
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, (0.2, 0.8), [0.3, 0.72]),
+                       ("3", 13.25, 15.35, 1.5, (0.2, 0.8), [0.45, 0.8])], pier=(1.0, 0.12, 0.6, 15.6)),
     "gw13": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
-                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75])],
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, (0.2, 0.8), [0.3, 0.72])],
                  pier=(1.0, 0.12, 0.6, 12.7)),
     # 1929 / 1942: basement rows sit below the raised ground floors (crawl space), so they get dark glass
     "1929": dict(pitch=4.5, end=1.4, mat="brick_old",
@@ -864,8 +873,10 @@ def window(mb, A, t, out, u0, u1, za, zb, nm, transom, inset=0.2, glass="glass")
     mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, za, za + fw)
     mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, zb - fw, zb)
     w = u1 - u0
-    for k in range(1, nm + 1):
-        uu = u0 + w * k / (nm + 1) - 0.03
+    # r05: nm may be a tuple of mullion fractions (Gatewood narrow side lights) instead of an even count
+    fr = list(nm) if isinstance(nm, (list, tuple)) else [k / (nm + 1) for k in range(1, nm + 1)]
+    for f in fr:
+        uu = u0 + w * f - 0.03
         mb.box("frame", p + t * uu, t, inw, 0.06, 0.06, za, zb)
     for tr in (transom if isinstance(transom, (list, tuple)) else ([transom] if transom else [])):
         zt = za + (zb - za) * tr
@@ -973,14 +984,17 @@ def build_1932(mb):
         c = s_pc + side * 3.63
         for (za, zb, tr) in ((0.40, 2.15, [0.5]), (4.05, 6.35, [1 / 3, 2 / 3]), (kz, 9.82, [1 / 3, 2 / 3])):
             extra.append((c - 0.39, c + 0.39, za, zb, 0, tr))
-    for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, M21)
-        extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
-    extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.04, 0, None, "void"))  # portal opening (built separately)
+    # r05 (review_r04 E1): the attic triple window is wider - three 0.70 m lights between 0.25 m stone mullions
+    # under a continuous stone head and sill (M01, M21, ren22_p01; widths estimated on the 2.10 m door frame)
+    for k in (-0.95, 0.0, 0.95):
+        extra.append((s_pc + k - 0.35, s_pc + k + 0.35, 13.2, 15.05, 0, None))
+    extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.17, 0, None, "void"))  # portal opening (built separately)
     facade(mb, A, B, 16.2, fam, openings_extra=extra, bands=old_bands, gaps=[(s_pc - 2.2, s_pc + 2.2)],
            gaps_z=8.0, bay_at=bay_at, pier_at=pier_at)
-    for sg in (-1, 1):  # stone mullions and head of the triple window (M21)
-        mb.box("stone_portal", A + t * (s_pc + sg * 0.31 - 0.09), t, out, 0.18, 0.08, 13.05, 15.15)
-    mb.box("stone_portal", A + t * (s_pc - 0.92), t, out, 1.84, 0.08, 15.05, 15.3)
+    for sg in (-1, 1):  # stone mullions of the triple window (M21)
+        mb.box("stone_portal", A + t * (s_pc + sg * 0.475 - 0.125), t, out, 0.25, 0.08, 13.2, 15.05)
+    mb.box("stone_portal", A + t * (s_pc - 1.45), t, out, 2.9, 0.10, 15.05, 15.32)   # continuous head
+    mb.box("stone_portal", A + t * (s_pc - 1.45), t, out, 2.9, 0.12, 12.98, 13.24)   # continuous sill
     C = A + t * s_pc
     old_portal(mb, C, t, out)
     portal_ramps(mb, C, t, out)
@@ -1001,7 +1015,9 @@ def build_1932(mb):
     for uu, so in ((s_pc - pv, 0.10), (s_pc + pv, 0.10), (0.40, 0.10), (L - 0.35, 0.03)):  # copper downpipes (M21, M23)
         mb.box("copper", A + t * (uu - 0.08) + out * so, t, out, 0.16, 0.14, 0.0, 15.6)
     # NE end (u = L): 4 bays
-    fam_ne = dict(fam, pitch=4.0)
+    # r05 (review_r04 E8): the NE end basement openings are glass-block panels in the latest photo (M05, 2015);
+    # research notes they may have changed in later renovations
+    fam_ne = dict(fam, pitch=4.0, rows=[("b", 0.4, 2.25, 1.6, 0, None, "glassblock_grid")] + list(fam["rows"][1:]))
     facade(mb, uv(L, 19.55), uv(L, 0), 16.2, fam_ne, bands=old_bands)
     A2, B2 = Vector(uv(L, 19.55)), Vector(uv(L, 0))
     t2 = (B2 - A2).normalized()
@@ -1063,6 +1079,10 @@ def build_g1(mb):
         elif kind == "corner":
             mb.box("stone", A + (B - A).normalized() * 0.85 + (Vector((-(B - A).y, (B - A).x)).normalized() * -0.05),
                    (B - A).normalized(), Vector((-(B - A).y, (B - A).x)).normalized() * -1, 0.8, 0.06, 0.7, 1.5)
+            # r05 (review_r04 E9): the corner stone carries the date '2011' (M02)
+            tq = (B - A).normalized()
+            Pq = A + tq * 1.25 + Vector((tq.y, -tq.x)) * 0.115
+            TEXTS.append(("GW_Cornerstone_2011", "2011", 0.2, (Pq.x, Pq.y, 1.02), math.atan2(tq.y, tq.x), "letter"))
         facade(mb, A, B, z, None, openings_extra=ex, wall_mat="brick_gw", ignore=("g1",), bands=GW_BANDS16,
                heads="brick_soldier")
         if v == 2.30 and kind is None:  # stone caps on the narrow piers (2024 Commons photo)
@@ -1122,8 +1142,8 @@ def gw_portal(mb, A, B, v_door):
     mb.box("bronze_dark", at(1.15, 0.515), t, inw, 1.7, 0.015, 4.85, 5.2)
     C = at(sc, 0.518)
     hdg = math.atan2(t.y, t.x)
-    TEXTS.append(("GW_Plaque_0", "ROGER B. GATEWOOD WING", 0.12, (C.x, C.y, 5.02), hdg, "bronze"))
-    TEXTS.append(("GW_Plaque_1", "OF MECHANICAL ENGINEERING", 0.07, (C.x, C.y, 4.885), hdg, "bronze"))
+    TEXTS.append(("GW_Plaque_0", "ROGER B. GATEWOOD WING", 0.13, (C.x, C.y, 5.03), hdg, "bronze"))
+    TEXTS.append(("GW_Plaque_1", "OF MECHANICAL ENGINEERING", 0.085, (C.x, C.y, 4.885), hdg, "bronze"))
     # voussoir ring with inner and outer fasciae, keystone, tympanum
     Cc = at(sc)
     n = 18
@@ -1321,7 +1341,9 @@ def build_1929(mb):
         a, b = ip[i], ip[(i + 1) % 4]
         mb.poly("brick_old", [Vector((b.x, b.y, 11.7)), Vector((a.x, a.y, 11.7)), Vector((a.x, a.y, 12.9)),
                               Vector((b.x, b.y, 12.9))])
-    u0, u1, ur = 31.5, 43.2, 37.35
+    # r05 (review_r04 E7): the central red roof band is wider and darker than r04 in M13/M14 (still flanked by gray
+    # membrane, research README M13) - widened symmetrically about the ridge from 11.7 m to 15.5 m (estimate)
+    u0, u1, ur = 29.6, 45.1, 37.35
     v0, v1, vh = 19.55, 66.0, 61.0
     a, b, c, d = uv(u0, v0), uv(u1, v0), uv(u1, v1), uv(u0, v1)
     r0, r1 = uv(ur, v0), uv(ur, vh)
@@ -1329,9 +1351,9 @@ def build_1929(mb):
     def P3(p, z):
         return Vector((p.x, p.y, z))
     zr, ze = 14.9, 11.75
-    mb.poly("tile_old", [P3(a, ze), P3(d, ze), P3(r1, zr), P3(r0, zr)][::-1])
-    mb.poly("tile_old", [P3(b, ze), P3(r0, zr), P3(r1, zr), P3(c, ze)][::-1])
-    mb.poly("tile_old", [P3(d, ze), P3(c, ze), P3(r1, zr)][::-1])
+    mb.poly("tile_1929", [P3(a, ze), P3(d, ze), P3(r1, zr), P3(r0, zr)][::-1])
+    mb.poly("tile_1929", [P3(b, ze), P3(r0, zr), P3(r1, zr), P3(c, ze)][::-1])
+    mb.poly("tile_1929", [P3(d, ze), P3(c, ze), P3(r1, zr)][::-1])
     mb.poly("brick_old", [P3(a, ze), P3(r0, zr), P3(b, ze)][::-1])
 
 
@@ -1580,7 +1602,9 @@ def old_portal(mb, C, t, out):
     r04 (research REQ 12d/f): outer radius 2.15, smooth circular extrados - the 45/135 blocks end flush on the
     arc and only the apex keystone projects (0.07 m)."""
     C = Vector((C.x, C.y))
-    R0, R1, R2, R3 = 0.92, 1.33, 1.56, 2.15  # fanlight / inner order / carved band / outer order radii
+    # r05 (review_r04 E3): fanlight radius widened to the 2.10 m door frame (M21 gallery_10/12: the fanlight spans
+    # the full door-frame width), inner order unchanged
+    R0, R1, R2, R3 = 1.02, 1.33, 1.56, 2.15  # fanlight / inner order / carved band / outer order radii
     zs, zi, dp = 5.15, 4.64, -0.45           # spring line, impost (lintel bottom), door plane behind the wall face
     fi, fb, fo = 0.30, 0.47, 0.55              # fronts of the inner order, carved band and outer order
     S = "stone_portal"
@@ -1692,23 +1716,25 @@ def relief(mb, mat, C, t, out, zc, pts, d0, d1):
         mb.poly(mat, [F[i], Bk[i], Bk[j], F[j]])
 
 
-def crest_1932(mb, C, t, out, zc=9.42):
+def crest_1932(mb, C, t, out, zc=8.80):
     """Carved limestone crest centred over the portal between the second- and third-floor windows (M20, M21,
     M23; research ANSWER 10): 1.46 x 0.80 m elongated octagon in a patterned-brick border, moulded frame, carved
     field with a relief shield and ribbon scrolls. Sizes and height are estimates scaled on the M21 door frame."""
     C = Vector((C.x, C.y))
-    octa_e(mb, "brick_pat", C, t, out, zc, 0.86, 0.52, 0.26, 0.0, 0.02)
-    octa_e(mb, "stone_portal", C, t, out, zc, 0.73, 0.40, 0.18, 0.0, 0.08)
-    octa_e(mb, "stone_portal", C, t, out, zc, 0.66, 0.33, 0.15, 0.08, 0.12)
-    octa_e(mb, "stone_carved", C, t, out, zc, 0.56, 0.26, 0.12, 0.12, 0.125)
-    shield = [(0.16, 0.18), (-0.16, 0.18), (-0.16, -0.02), (-0.12, -0.13), (-0.06, -0.2), (0.0, -0.23),
-              (0.06, -0.2), (0.12, -0.13), (0.16, -0.02)]
+    # r05 (review_r04 E2): the crest is a larger, slightly portrait chamfered octagon seated close above the
+    # keystone (ren22_p01, M01, M05); outer border 1.40 x 1.60 m, centre lowered from 9.42 to 8.80 (estimates)
+    octa_e(mb, "brick_pat", C, t, out, zc, 0.70, 0.80, 0.30, 0.0, 0.02)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.60, 0.70, 0.24, 0.0, 0.08)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.53, 0.63, 0.20, 0.08, 0.12)
+    octa_e(mb, "stone_carved", C, t, out, zc, 0.45, 0.55, 0.16, 0.12, 0.125)
+    shield = [(0.20, 0.26), (-0.20, 0.26), (-0.20, -0.03), (-0.15, -0.18), (-0.08, -0.27), (0.0, -0.31),
+              (0.08, -0.27), (0.15, -0.18), (0.20, -0.03)]
     relief(mb, "stone_carved", C, t, out, zc, shield, 0.125, 0.19)
     for sg in (-1, 1):  # ribbon scrolls either side of the shield, curled ends
-        rib = [(0.19, -0.05), (0.47, 0.0), (0.47, 0.07), (0.19, 0.03)]
+        rib = [(0.22, -0.08), (0.38, -0.04), (0.38, 0.04), (0.22, 0.0)]
         relief(mb, "stone_carved", C, t, out, zc, [(sg * x, z) for x, z in (rib if sg > 0 else rib[::-1])],
               0.125, 0.16)
-        disc_seg(mb, "stone_carved", C + t * (sg * 0.49), t, out, zc + 0.035, 0.05, 0, 360, 0.125, 0.165, n=10)
+        disc_seg(mb, "stone_carved", C + t * (sg * 0.40), t, out, zc, 0.045, 0, 360, 0.125, 0.165, n=10)
 
 
 def hip_roof(mb, poly, z_eave, ridge_d, z_ridge, roof_mat, top_mat=None, over=0.45, well=None, fascia="metal_dark",
@@ -2455,6 +2481,10 @@ def collab(mb, F, a0, b0, a1, b1, z):
     for s in (-1, 1):
         chair(mb, F, ca, cb + s * 1.95, z, face="-b" if s > 0 else "+b", mat="chair_grey")
     wboard(mb, F, a1 - 0.03, cb - 2.25, a1 - 0.012, cb + 2.25, z)
+    # r05 (review_r04 I4): second whiteboard on the opposite (left in I32) partition, clear of the side door
+    lb0 = b0 + 0.4 if not side else max(b0 + 0.4, 2.85)
+    if b1 - 0.4 - lb0 > 1.5:
+        wboard(mb, F, a0 + 0.012, lb0, a0 + 0.03, min(b1 - 0.4, lb0 + 3.6), z)
 
 
 def bar_features(mb):
@@ -3326,8 +3356,16 @@ def classroom_1130(mb):
             n = int((s1 - s0) / 0.7)
             for j in range(n):
                 chair(mb, F, s0 + (s1 - s0) * (j + 0.5) / n, v1 - 1.05, h, face="+b")
-    wboard(mb, F, 12.5, 39.42, 18.2, 39.45, 0.15)
-    wboard(mb, F, 19.0, 39.42, 24.7, 39.45, 0.15)
+    # r05 (review_r04 I2, I15 photo): one long dark slate chalkboard with a chalk tray instead of two whiteboards,
+    # and horizontal wood rails across the front wall (heights are photo estimates)
+    F.box(mb, "chalkboard", 11.6, 39.39, 25.6, 39.45, 1.0, 2.0)
+    F.box(mb, "frame_grey", 11.6, 39.33, 25.6, 39.45, 0.96, 1.0)
+    for k in range(6):   # horizontal panel reveals on the front wall above the board (I15)
+        zr = 2.45 + 0.62 * k
+        F.box(mb, "frame_grey", 10.675, 39.43, 26.8, 39.45, zr, zr + 0.025)
+    for k in range(7):   # and on the aisle-side wall above the doors
+        zr = 2.45 + 0.62 * k
+        F.box(mb, "frame_grey", 10.675, 19.6, 10.695, 39.43, zr, zr + 0.025)
     F.box(mb, "wood", 17.9, 37.0, 19.3, 37.6, 0.15, 1.1)   # lectern / instructor station
     F.box(mb, "board", 14.5, 39.4, 23.2, 39.42, 3.3, 6.6)  # projection screen
     lights(mb, F, 11.0, 19.9, 26.4, 39.1, 7.3, sa=2.4, sb=2.4)
