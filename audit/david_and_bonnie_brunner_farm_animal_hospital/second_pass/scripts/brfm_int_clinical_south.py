@@ -24,13 +24,13 @@ def build_interior_clinical_south(mg):
     # =========================================================================
     obj_sf = "BRFM_Int_SmallFarm"
     mg.box(obj_sf, "floor_clinical", -8.40, 12.04, 4.50, 14.42, zf + 0.010, zf + 0.018)
-    # Partition dividing Room 187 (v = 8.9..14.4) from Small Ruminant Corridor 1H09 (v = 4.5..8.8)
+    # Partition dividing Room 187 (v = 8.9..14.4) from Small Ruminant Corridor 1H09 (v = 4.5..8.8) w/ ajar biosecure clinical doors!
     add_partition(mg, obj_sf, "v", 8.85, -8.42, 12.10, zf, zb, [
-        (-4.5, -1, True, "stainless", False, "tex_rm187", 0.72),  # Iconic wide stainless door w/ 'FARM ANIMAL TREATMENT 187'!
-        (5.5, -1, True, "stainless", True, "tex_suite", 0.56),
+        (-4.5, -1, 1, "stainless_brushed", True, "tex_rm187", 0.72),  # Iconic wide stainless door w/ 'FARM ANIMAL TREATMENT 187'!
+        (5.5, -1, 1, "stainless_brushed", True, "tex_suite", 0.56),
     ], wall_mat="wall_cmu")
-    add_partition(mg, obj_sf, "u", 3.10, 8.95, 14.42, zf, zb, [(11.5, 1, True, "stainless", True, None)], wall_mat="wall_cmu")
-    add_partition(mg, obj_sf, "u", 12.15, 4.50, 14.42, zf, zb, [(7.2, -1, True, "stainless", True, "tex_suite")], wall_mat="wall_cmu")
+    add_partition(mg, obj_sf, "u", 3.10, 8.95, 14.42, zf, zb, [(11.5, 1, -1, "stainless_brushed", True, None)], wall_mat="wall_cmu")
+    add_partition(mg, obj_sf, "u", 12.15, 4.50, 14.42, zf, zb, [(7.2, -1, 1, "stainless_brushed", True, "tex_suite")], wall_mat="wall_cmu")
 
     # 6 Goat/Sheep/Swine Pens (1210..1220) along South side of Corridor 1H09 (exact match to pvm_int_small_farm_treatment_01.jpg!)
     for pi in range(6):
@@ -66,8 +66,8 @@ def build_interior_clinical_south(mg):
     mg.box(obj_sf, "locker_blue", 3.40, 11.60, 13.86, 14.32, zf + 1.58, zf + 2.38)
     mg.oval_cyl(obj_sf, "hdpe_white", 5.20, 13.90, zf + 0.935, zf + 1.18, 0.22, 0.22, segs=14)
     mg.box(obj_sf, "stainless", 10.60, 11.80, 9.20, 10.10, zf + 0.018, zf + 2.08)  # Vaccine/drug refrigerator
-    for su in (4.8, 7.6):
-        mg.box(obj_sf, "locker_blue", su - 0.90, su + 0.90, 9.05, 9.60, zf + 0.018, zf + 1.96)
+    for su in (7.4, 9.4):
+        mg.box(obj_sf, "locker_blue", su - 0.88, su + 0.88, 9.05, 9.60, zf + 0.018, zf + 1.96)
     for lu in (-6.5, -2.5, 1.5, 5.5, 9.5):
         for lv in (7.4, 11.6):
             mg.cyl(obj_sf, "stainless", lu, lv, zb - 0.08, zb - 0.008, 0.24, segs=14)
@@ -111,11 +111,20 @@ def build_interior_clinical_south(mg):
     for du_r in (-1.05, 1.05):
         mg.pipe(obj_ct, "steel_dark", (tu_c + du_r, tv_c + 0.65, zf + 0.135), (tu_c + du_r, tv_c + 0.45, zf + 1.35), 0.052, segs=10)
         mg.pipe(obj_ct, "chrome", (tu_c + du_r, tv_c + 0.60, zf + 0.45), (tu_c + du_r, tv_c + 0.45, zf + 1.48), 0.028, segs=8)
-    mg.box(obj_ct, "stainless", tu_c - 1.48, tu_c + 1.48, tv_c + 0.28, tv_c + 0.44, zf + 0.14, zf + 1.72)
-    # Twin bold vertical bright-orange leather belly restraint straps hanging on the stainless tilt-table!
+    mg.box(obj_ct, "stainless_brushed", tu_c - 1.48, tu_c + 1.48, tv_c + 0.28, tv_c + 0.44, zf + 0.14, zf + 1.72)
+    # Brushed-stainless tilt-table backrest architectural panel seams, perimeter flange & 2 rows of stainless fastener bosses (pvm_int_cattle_treatment_area_02.jpg!)
+    mg.box(obj_ct, "chrome", tu_c - 1.48, tu_c + 1.48, tv_c + 0.268, tv_c + 0.278, zf + 1.66, zf + 1.72)
+    mg.box(obj_ct, "chrome", tu_c - 1.48, tu_c + 1.48, tv_c + 0.268, tv_c + 0.278, zf + 0.14, zf + 0.20)
+    for rz_rib in (0.68, 1.18):
+        mg.box(obj_ct, "steel_dark", tu_c - 1.44, tu_c + 1.44, tv_c + 0.270, tv_c + 0.278, zf + rz_rib, zf + rz_rib + 0.014)
+    for fu in (-1.22, -0.82, -0.18, 0.18, 0.82, 1.22):
+        for fz in (0.48, 0.94, 1.42):
+            mg.pipe(obj_ct, "chrome", (tu_c + fu, tv_c + 0.260, zf + fz), (tu_c + fu, tv_c + 0.278, zf + fz), 0.022, segs=8)
+    # Twin bold vertical bright-orange leather belly restraint straps w/ stainless D-ring anchor buckles!
     for du_s in (-0.52, 0.52):
+        mg.box(obj_ct, "chrome", tu_c + du_s - 0.105, tu_c + du_s + 0.105, tv_c + 0.236, tv_c + 0.264, zf + 1.644, zf + 1.70)
         mg.box(obj_ct, "strap_orange", tu_c + du_s - 0.09, tu_c + du_s + 0.09, tv_c + 0.24, tv_c + 0.275, zf + 0.92, zf + 1.64)
-    # Heavy overhead tubular gantry arch + grounded floor-anchored steel flanking stanchions + overhead reels & yellow pendants!
+    # Heavy overhead tubular gantry arch + grounded floor-anchored steel flanking stanchions + ceiling cord-reel housings & yellow pendants!
     for sx in (tu_c - 1.85, tu_c + 1.85):
         mg.cyl(obj_ct, "rubber_black", sx, tv_c - 0.35, zf + 0.004, zf + 0.12, 0.075, segs=12)
         mg.cyl(obj_ct, "galvanized", sx, tv_c - 0.35, zf + 0.124, zf + 3.25, 0.062, segs=12)
@@ -124,22 +133,28 @@ def build_interior_clinical_south(mg):
         mg.cyl(obj_ct, "galvanized", sx, tv_c + 0.04, zf + 0.104, zf + 1.74, 0.046, segs=10)
         mg.box(obj_ct, "galvanized", sx - 0.28, sx + 0.28, tv_c - 0.22, tv_c + 0.04, zf + 0.10, zf + 1.74)
         mg.box(obj_ct, "steel_dark", sx - 0.36, sx + 0.36, tv_c - 0.48, tv_c + 0.10, zf + 1.75, zf + 1.96)
-        # Yellow push-button hydraulic pendant control hanging cleanly from overhead reel
-        mg.pipe(obj_ct, "rubber_black", (sx, tv_c - 0.58, zf + 1.72), (sx, tv_c - 0.58, zb - 0.18), 0.012, segs=6)
+        # Ceiling-mounted white spring-retractable cord-reel housing where each power drop cord meets the corrugated ceiling!
+        mg.box(obj_ct, "galvanized", sx - 0.14, sx + 0.14, tv_c - 0.68, tv_c - 0.48, zb - 0.045, zb - 0.008)
+        mg.box(obj_ct, "hdpe_white", sx - 0.10, sx + 0.10, tv_c - 0.65, tv_c - 0.51, zb - 0.20, zb - 0.050)
+        mg.pipe(obj_ct, "hdpe_white", (sx - 0.085, tv_c - 0.58, zb - 0.26), (sx + 0.085, tv_c - 0.58, zb - 0.26), 0.135, segs=14)
+        mg.pipe(obj_ct, "rubber_black", (sx - 0.058, tv_c - 0.58, zb - 0.26), (sx + 0.058, tv_c - 0.58, zb - 0.26), 0.115, segs=12)
+        mg.box(obj_ct, "steel_dark", sx - 0.045, sx + 0.045, tv_c - 0.63, tv_c - 0.53, zb - 0.42, zb - 0.36)
+        # Yellow push-button hydraulic pendant control hanging cleanly from ceiling cord-reel housing!
+        mg.pipe(obj_ct, "rubber_black", (sx, tv_c - 0.58, zf + 1.72), (sx, tv_c - 0.58, zb - 0.42), 0.012, segs=6)
         mg.box(obj_ct, "safety_yellow", sx - 0.065, sx + 0.065, tv_c - 0.64, tv_c - 0.52, zf + 1.54, zf + 1.72)
     mg.pipe(obj_ct, "galvanized", (tu_c - 1.85, tv_c - 0.35, zf + 3.20), (tu_c + 1.85, tv_c - 0.35, zf + 3.20), 0.064, segs=10)
     for rz in (2.25, 2.55, 2.85):
         mg.pipe(obj_ct, "galvanized", (tu_c - 1.85, tv_c - 0.35, zf + rz), (tu_c + 1.85, tv_c - 0.35, zf + rz), 0.024, segs=8)
     add_surgical_lamp(mg, obj_ct, tu_c - 0.85, tv_c + 1.15, zb, z_head=2.50, arm_du=0.35, arm_dv=-0.50)
     add_surgical_lamp(mg, obj_ct, tu_c + 0.85, tv_c + 1.15, zb, z_head=2.50, arm_du=-0.35, arm_dv=-0.50)
-    # Caution Hoist/Chute Sign + Red Hose Reels + Corrugated Ceiling Saucer LEDs
+    # Caution Hoist/Chute Sign + Red Hose Reels + Corrugated Ceiling Saucer LEDs (strictly clear of Isolation corner!)
     mg.box(obj_ct, "bronze_dark", 12.02, 12.06, -0.50, 0.70, zf + 1.48, zf + 2.22)
     mg.quad_uv(obj_ct, "tex_hoist_sign", (12.005, 0.66, zf + 1.52), (12.005, -0.46, zf + 1.52),
                (12.005, -0.46, zf + 2.18), (12.005, 0.66, zf + 2.18))
     add_red_hose_reel(mg, obj_ct, 12.06, 2.80, zf, wall_dir="+U", z_mount=2.50)
     add_red_hose_reel(mg, obj_ct, 12.06, -5.80, zf, wall_dir="+U", z_mount=2.50)
-    for lu in (-8.5, -3.5, 1.5, 6.5, 10.5):
-        for lv in (-6.2, -1.6, 2.8):
+    for lu in (-6.6, -2.4, 1.8, 6.0, 10.0):
+        for lv in (-6.2, -1.6, 2.1):
             mg.cyl(obj_ct, "stainless", lu, lv, zb - 0.08, zb - 0.008, 0.24, segs=14)
             mg.cyl(obj_ct, "led_white", lu, lv, zb - 0.095, zb - 0.082, 0.20, segs=14)
 
@@ -152,13 +167,13 @@ def build_interior_clinical_south(mg):
     # Lowered cleanroom surgical ceiling soffit over Surgery 120 (Z_SURG_CEIL = 4.05) w/ curved hoist slot!
     mg.box(obj_sg, "ceiling", 12.26, 25.80, -1.40, 14.40, Z_SURG_CEIL, Z_SURG_CEIL + 0.14)
     add_partition(mg, obj_sg, "u", 12.15, -8.40, 4.48, zf, zb, [
-        (-2.2, -1, True, "stainless", True, "tex_suite", 0.85),
+        (-2.2, -1, -1, "stainless_brushed", True, "tex_suite", 0.85),
     ], wall_mat="wall_cmu")
     add_partition(mg, obj_sg, "v", -1.45, 12.24, 25.80, zf, zs, [
-        (19.0, 1, True, "stainless", False, None, 1.05),  # Wide recovery stall portal into 124!
+        (19.0, 1, 1, "stainless_brushed", False, None, 1.05),  # Wide recovery stall portal swinging into Surgery 120!
     ], wall_mat="wall_cmu")
     add_partition(mg, obj_sg, "v", -8.40, 12.24, 25.80, zf, zb, [
-        (22.6, -1, True, "stainless", True, "tex_suite", 0.72),
+        (22.6, -1, -1, "stainless_brushed", True, "tex_suite", 0.72),
     ], wall_mat="wall_cmu")
 
     # Heavy Galvanized Cattle Surgical Restraint Pen/Stocks right in center of Surgery 120 (pvm_int_surgery_01.jpg!)
@@ -169,15 +184,39 @@ def build_interior_clinical_south(mg):
     # Twin Articulated Ceiling Multi-LED Surgical Domes over the surgical restraint pen!
     add_surgical_lamp(mg, obj_sg, 17.60, 6.40, zs, z_head=2.52, arm_du=0.45, arm_dv=-0.20)
     add_surgical_lamp(mg, obj_sg, 19.60, 6.40, zs, z_head=2.52, arm_du=-0.45, arm_dv=0.20)
-    # Split Brushed Stainless Wall & Base Surgical Cabinets flanking North Surgery Door (u = 18.0 100% clear!)
+    # Gleaming Brushed-Stainless Sloped-Top Surgical Cabinets w/ Door Seams, Bar Pulls, Scrub Sink & Countertop Instruments (pvm_int_surgery_01.jpg!)
     for ca, cb in [(13.00, 16.80), (19.20, 23.20)]:
-        mg.box(obj_sg, "stainless", ca, cb, 13.50, 14.32, zf + 0.022, zf + 0.90)
-        mg.box(obj_sg, "stainless", ca, cb, 13.86, 14.32, zf + 1.56, zf + 2.48)
-        n_c = max(3, int((cb - ca) / 1.0))
+        # Base cabinet carcass + raised brushed-stainless counter + backsplash
+        mg.box(obj_sg, "stainless_brushed", ca, cb, 13.52, 14.32, zf + 0.022, zf + 0.88)
+        mg.box(obj_sg, "stainless", ca - 0.02, cb + 0.02, 13.48, 14.34, zf + 0.886, zf + 0.925)
+        mg.box(obj_sg, "stainless_brushed", ca, cb, 14.28, 14.34, zf + 0.930, zf + 1.08)
+        # Upper wall cabinet w/ sanitary sloped dust-cap top!
+        mg.box(obj_sg, "stainless_brushed", ca, cb, 13.86, 14.32, zf + 1.56, zf + 2.48)
+        mg.quad_3d(obj_sg, "stainless_brushed", [
+            (ca, 13.86, zf + 2.484), (cb, 13.86, zf + 2.484), (cb, 14.32, zf + 2.484), (ca, 14.32, zf + 2.484),
+            (ca, 14.24, zf + 2.66), (cb, 14.24, zf + 2.66), (cb, 14.32, zf + 2.66), (ca, 14.32, zf + 2.66),
+        ])
+        # Individual cabinet door leaf seams (dark reveals) + brushed chrome vertical bar pulls!
+        n_c = max(4, int((cb - ca) / 0.82))
+        dw = (cb - ca) / n_c
         for ci in range(n_c):
-            cu_c = ca + 0.10 + ci * ((cb - ca - 0.20) / n_c)
-            mg.box(obj_sg, "chrome", cu_c + 0.40, cu_c + 0.44, 13.825, 13.855, zf + 1.66, zf + 1.90)
-            mg.box(obj_sg, "chrome", cu_c + 0.40, cu_c + 0.44, 13.465, 13.495, zf + 0.56, zf + 0.78)
+            cu0 = ca + ci * dw
+            if ci > 0:
+                mg.box(obj_sg, "bronze_dark", cu0 - 0.009, cu0 + 0.009, 13.848, 13.860, zf + 1.58, zf + 2.46)
+                mg.box(obj_sg, "bronze_dark", cu0 - 0.009, cu0 + 0.009, 13.508, 13.520, zf + 0.06, zf + 0.86)
+            pu_h = cu0 + (dw - 0.08 if ci % 2 == 0 else 0.08)
+            mg.box(obj_sg, "chrome", pu_h - 0.012, pu_h + 0.012, 13.822, 13.854, zf + 1.66, zf + 1.90)
+            mg.box(obj_sg, "chrome", pu_h - 0.012, pu_h + 0.012, 13.472, 13.506, zf + 0.58, zf + 0.80)
+        # Countertop surgical instrument trays, sterile canisters & folded drape packs!
+        mg.box(obj_sg, "chrome", ca + 0.45, ca + 1.05, 13.68, 14.08, zf + 0.930, zf + 0.965)
+        mg.box(obj_sg, "locker_blue", ca + 1.25, ca + 1.80, 13.70, 14.10, zf + 0.930, zf + 1.04)
+        for ku in (ca + 2.15, ca + 2.42, ca + 2.68):
+            mg.cyl(obj_sg, "chrome", ku, 13.94, zf + 0.930, zf + 1.12, 0.068, segs=12)
+            mg.cyl(obj_sg, "hdpe_white", ku, 13.94, zf + 1.124, zf + 1.155, 0.072, segs=12)
+    # Recessed scrub sink basin w/ tall chrome gooseneck faucet on right surgical counter
+    mg.box(obj_sg, "steel_dark", 22.15, 22.90, 13.66, 14.12, zf + 0.928, zf + 0.942)
+    mg.pipe(obj_sg, "chrome", (22.52, 14.18, zf + 0.93), (22.52, 14.18, zf + 1.24), 0.016, segs=8)
+    mg.pipe(obj_sg, "chrome", (22.52, 14.18, zf + 1.24), (22.52, 13.94, zf + 1.21), 0.014, segs=8)
     add_stainless_sink(mg, obj_sg, 24.40, 14.00, zf + 0.020, wall_dir="+V")
     # Large Glowing Wall-Mounted Veterinary Radiology / PACS Flat-Screen TV on East Wall (clear of v=4.5 door frame!)
     mg.box(obj_sg, "bronze_dark", 25.66, 25.76, 5.60, 8.40, zf + 1.25, zf + 2.75)
@@ -200,11 +239,20 @@ def build_interior_clinical_south(mg):
         mg.cyl(obj_sg, "pipe_green", 15.28, cy_o2, zf + 0.20, zf + 1.14, 0.082, segs=12)
         mg.cyl(obj_sg, "chrome", 15.28, cy_o2, zf + 1.145, zf + 1.24, 0.028, segs=10)
     add_red_hose_reel(mg, obj_sg, 25.74, 11.40, zf, wall_dir="+U", z_mount=2.45)
-    # Recessed Surgical Rectangular LED Troffers + Stainless HEPA Laminar Diffusers!
+    # Recessed Surgical Rectangular LED Troffers + Louvered Stainless HEPA Laminar Diffusers (pvm_int_surgery_01.jpg!)
     for lu in (14.8, 18.6, 22.4):
         for lv in (1.6, 6.4, 11.2):
             mg.box(obj_sg, "led_white", lu - 0.65, lu + 0.65, lv - 0.30, lv + 0.30, zs - 0.030, zs - 0.004)
-            mg.box(obj_sg, "stainless", lu - 0.55, lu + 0.55, lv + 0.55, lv + 1.25, zs - 0.020, zs - 0.004)
+            # Multi-blade louvered HEPA laminar diffuser (frame + dark plenum + 7 brushed-stainless louver blades!)
+            du0, du1, dv0, dv1 = lu - 0.55, lu + 0.55, lv + 0.55, lv + 1.25
+            mg.box(obj_sg, "louver_plenum", du0 + 0.05, du1 - 0.05, dv0 + 0.05, dv1 - 0.05, zs - 0.012, zs - 0.004)
+            mg.box(obj_sg, "bronze_dark", du0, du1, dv0, dv0 + 0.045, zs - 0.026, zs - 0.004)
+            mg.box(obj_sg, "bronze_dark", du0, du1, dv1 - 0.045, dv1, zs - 0.026, zs - 0.004)
+            mg.box(obj_sg, "bronze_dark", du0, du0 + 0.045, dv0 + 0.048, dv1 - 0.048, zs - 0.026, zs - 0.004)
+            mg.box(obj_sg, "bronze_dark", du1 - 0.045, du1, dv0 + 0.048, dv1 - 0.048, zs - 0.026, zs - 0.004)
+            for bi in range(7):
+                bv_d = dv0 + 0.08 + bi * ((dv1 - dv0 - 0.16) / 6.0)
+                mg.box(obj_sg, "stainless_brushed", du0 + 0.052, du1 - 0.052, bv_d - 0.018, bv_d + 0.018, zs - 0.026, zs - 0.014)
 
     # Padded Induction & Recovery Stall 124 (u = 12.24..25.80, v = -8.30..-1.55)
     mg.box(obj_sg, "rubber_black", 12.40, 21.80, -8.20, -1.65, zf + 0.018, zf + 0.042)
@@ -276,10 +324,10 @@ def build_interior_clinical_south(mg):
     # =========================================================================
     obj_es = "BRFM_Int_EastSupport"
     add_partition(mg, obj_es, "u", 25.92, V_E_S + 0.08, V_E_N + 0.04, zf, zb, [
-        (-11.0, -1, False, "stainless", False, "tex_suite"),
-        (-3.5, -1, False, "stainless", False, "tex_suite"),
-        (4.5, -1, True, "stainless", False, "tex_suite"),
-        (11.8, -1, False, "stainless", False, "tex_suite"),
+        (-11.0, -1, False, "stainless_brushed", False, "tex_suite"),
+        (-3.5, -1, False, "stainless_brushed", False, "tex_suite"),
+        (4.5, -1, 1, "stainless_brushed", True, "tex_suite"),
+        (11.8, -1, False, "stainless_brushed", False, "tex_suite"),
     ], wall_mat="wall_cmu")
     for pv in (-8.2, 0.0, 8.8):
         add_partition(mg, obj_es, "v", pv, 26.02, U_E_OUT - 0.38, zf, zb, [], wall_mat="wall_cmu")

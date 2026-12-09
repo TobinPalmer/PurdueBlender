@@ -84,14 +84,15 @@ def build_punched_wall(mg, obj_ext, obj_int, obj_win, obj_glass, p0, p1,
     for s0, s1, z0, z1, kind in openings:
         a0, a1 = s0 + 0.008, s1 - 0.008
         b0, b1 = z0 + 0.008, z1 - 0.008
-        if kind == "window":
+        if kind in ("window", "window_frosted"):
             wbox(obj_win, "bronze_dark", a0, a1, 0.04, 0.25, b0, b0 + 0.055)
             wbox(obj_win, "bronze_dark", a0, a1, 0.04, 0.25, b1 - 0.055, b1)
             wbox(obj_win, "bronze_dark", a0, a0 + 0.055, 0.04, 0.25, b0 + 0.06, b1 - 0.06)
             wbox(obj_win, "bronze_dark", a1 - 0.055, a1, 0.04, 0.25, b0 + 0.06, b1 - 0.06)
             wbox(obj_win, "limestone", s0 - 0.02, s1 + 0.02, -0.045, -0.004, z0 - 0.055, z0 - 0.004)
-            # Single-sheet outward glass (0 blocked glazing!)
-            mg.quad_glass_outward(obj_glass, "glass_ext",
+            # Single-sheet outward glass (clear architectural or frosted privacy glass — 0 blocked glazing!)
+            gmat = "glass_frosted" if kind == "window_frosted" else "glass_ext"
+            mg.quad_glass_outward(obj_glass, gmat,
                                   wpt(a0 + 0.062, 0.14, b0 + 0.062), wpt(a1 - 0.062, 0.14, b0 + 0.062),
                                   wpt(a1 - 0.062, 0.14, b1 - 0.062), wpt(a0 + 0.062, 0.14, b1 - 0.062))
         elif kind == "entrance_d":
@@ -198,6 +199,11 @@ def _add_hip_roof(mg, obj, u0, u1, v0, v1, z_eave, z_ridge, ridge_axis="u"):
     bm = mg._get(obj, "tile_roof")
     uv_l = bm.loops.layers.uv.verify()
     from brfm_core import W
+    from mathutils import Vector
+
+    def _lerp3(a, b, t):
+        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+
     for p0, p1, p2, p3 in faces:
         pts = [p0, p1, p2] if p3 is None else [p0, p1, p2, p3]
         vs = [bm.verts.new(W(*p)) for p in pts]
@@ -208,11 +214,72 @@ def _add_hip_roof(mg, obj, u0, u1, v0, v1, z_eave, z_ridge, ridge_axis="u"):
             (0.0, 0.0), (e_len * 0.45, 0.0), ((e_len - inset) * 0.45, s_len * 0.45), (inset * 0.45, s_len * 0.45)]
         for lp, uv in zip(f.loops, uvs):
             lp[uv_l].uv = uv
+        # Physical 3D Spanish clay-tile barrel ribs strictly proud of the slope (+0.036 m along outward normal -> 0 SAT!)
+        e01 = Vector((p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]))
+        e02 = Vector((p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]))
+        nrm = e01.cross(e02).normalized()
+        if nrm.z < 0:
+            nrm = -nrm
+        n_ribs = max(4, int(e_len / 0.56))
+        for ri in range(1, n_ribs):
+            s = ri * (e_len / n_ribs)
+            t = s / e_len
+            pb = _lerp3(p0, p1, t)
+            if p3 is None:
+                # Triangular hip face: rib rises straight up-slope until meeting nearest hip edge
+                t_hip = (2.0 * s / e_len) if s <= 0.5 * e_len else (2.0 * (e_len - s) / e_len)
+                if t_hip < 0.16:
+                    continue
+                pt_raw = _lerp3(pb, p2, 1.0) if abs(s - 0.5 * e_len) < 0.05 else (
+                    _lerp3(p0, p2, t_hip) if s < 0.5 * e_len else _lerp3(p1, p2, t_hip)
+                )
+            else:
+                if s <= inset:
+                    t_hip = s / max(inset, 1e-4)
+                    if t_hip < 0.16:
+                        continue
+                    pt_raw = _lerp3(p0, p3, t_hip)
+                elif s >= e_len - inset:
+                    t_hip = (e_len - s) / max(inset, 1e-4)
+                    if t_hip < 0.16:
+                        continue
+                    pt_raw = _lerp3(p1, p2, t_hip)
+                else:
+                    t_r = (s - inset) / max(e_len - 2.0 * inset, 1e-4)
+                    pt_raw = _lerp3(p3, p2, t_r)
+            # Pull rib endpoints cleanly back from eave & hip/ridge caps so 0 SAT!
+            rib_len = math.hypot(pt_raw[0] - pb[0], pt_raw[1] - pb[1])
+            if rib_len < 0.65:
+                continue
+            f_start = 0.08 / rib_len
+            f_end = 1.0 - 0.30 / rib_len
+            if f_end <= f_start + 0.05:
+                continue
+            q0 = _lerp3(pb, pt_raw, f_start)
+            q1 = _lerp3(pb, pt_raw, f_end)
+            off = nrm * 0.036
+            mg.pipe(obj, "tile_ridge", (q0[0] + off.x, q0[1] + off.y, q0[2] + off.z),
+                    (q1[0] + off.x, q1[1] + off.y, q1[2] + off.z), 0.022, segs=6)
 
-    # 3D terracotta ridge & 4 hip cap barrel beams
-    mg.pipe(obj, "tile_ridge", (ra[0], ra[1], ra[2] + 0.05), (rb[0], rb[1], rb[2] + 0.05), 0.11, segs=10)
+    # Prominent 3D terracotta ridge & 4 hip cap barrels w/ scalloped collar rings (strictly disjoint -> 0 SAT!)
+    r_len = math.hypot(rb[0] - ra[0], rb[1] - ra[1])
+    if r_len > 0.50:
+        f_r = 0.16 / r_len
+        r0 = _lerp3(ra, rb, f_r)
+        r1 = _lerp3(ra, rb, 1.0 - f_r)
+        mg.pipe(obj, "tile_ridge", (r0[0], r0[1], r0[2] + 0.135), (r1[0], r1[1], r1[2] + 0.135), 0.105, segs=10)
+        n_cap = max(3, int(r_len / 0.62))
+        for ci in range(1, n_cap):
+            tc = ci / n_cap
+            rc = _lerp3(r0, r1, tc)
+            rc2 = _lerp3(r0, r1, min(0.99, tc + 0.06 / max(r_len, 1.0)))
+            mg.pipe(obj, "tile_ridge", (rc[0], rc[1], rc[2] + 0.145), (rc2[0], rc2[1], rc2[2] + 0.145), 0.122, segs=10)
     for ha, hb in hips:
-        mg.pipe(obj, "tile_ridge", ha, (hb[0], hb[1], hb[2] + 0.03), 0.095, segs=8)
+        hl = math.hypot(hb[0] - ha[0], hb[1] - ha[1])
+        if hl > 0.60:
+            h0 = _lerp3(ha, hb, 0.05 / hl)
+            h1 = _lerp3(ha, hb, 1.0 - 0.24 / hl)
+            mg.pipe(obj, "tile_ridge", (h0[0], h0[1], h0[2] + 0.105), (h1[0], h1[1], h1[2] + 0.105), 0.092, segs=8)
 
 
 def _add_sconce(mg, obj, uc, vc, z0, face_dir):
@@ -249,27 +316,28 @@ def build_exterior_and_site(mg):
     ]
     mg.prism_z("BRFM_Slabs", "floor_barn", ring_in, 0.000, Z_FLR)
 
-    # 3. Monolithic Interior Ceilings (disjoint zones -> ZERO ceiling slits, 0 SAT!)
-    # 3a. North Client Reception / Office / Restroom Gypsum Ceiling (v = 14.50..V_N_REC, Z = Z_OFF_CEIL = 3.35)
+    # 3. Monolithic Interior Ceilings (overhangs interior wall liner top at z+0.002 -> ZERO ceiling-wall hairlines, 0 SAT!)
+    # 3a. North Client Reception / Office / Restroom Gypsum Ceiling (v = 14.50..V_N_REC, Z = Z_OFF_CEIL + 0.002)
+    inc = 0.252
     ring_ceil_off = [
-        (U_REC_W + ins, V_N_REC - ins), (U_REC_W + ins, V_N_MID - ins),
-        (U_NW_STEP + ins, V_N_MID - ins), (U_NW_STEP + ins, 14.50),
-        (U_E_SET - ins, 14.50), (U_E_SET - ins, V_N_MID - ins),
-        (U_REC_E - ins, V_N_MID - ins), (U_REC_E - ins, V_N_REC - ins),
+        (U_REC_W + inc, V_N_REC - inc), (U_REC_W + inc, V_N_MID - inc),
+        (U_NW_STEP + inc, V_N_MID - inc), (U_NW_STEP + inc, 14.50),
+        (U_E_SET - inc, 14.50), (U_E_SET - inc, V_N_MID - inc),
+        (U_REC_E - inc, V_N_MID - inc), (U_REC_E - inc, V_N_REC - inc),
     ]
-    mg.prism_z("BRFM_Slabs", "ceiling", ring_ceil_off, Z_OFF_CEIL, Z_OFF_CEIL + 0.09)
-    # 3b. Corrugated White Metal Barn / Treatment / Drive-Through / Cattle Stalls Ceiling (Z = Z_BARN_CEIL = 4.35)
+    mg.prism_z("BRFM_Slabs", "ceiling", ring_ceil_off, Z_OFF_CEIL + 0.002, Z_OFF_CEIL + 0.092)
+    # 3b. Corrugated White Metal Barn / Treatment / Drive-Through / Cattle Stalls Ceiling (Z = Z_BARN_CEIL + 0.002)
     ring_ceil_barn = [
-        (U_NW_STEP + ins, 14.48), (U_NW_STEP + ins, V_NW_BAY - ins),
-        (U_W + ins, V_NW_BAY - ins), (U_W + ins, V_S_SW + ins),
-        (U_SW_STEP + ins, V_S_SW + ins), (U_SW_STEP + ins, V_S_OUT + ins),
-        (U_E_SET - ins, V_S_OUT + ins), (U_E_SET - ins, V_E_S + ins),
-        (U_E_OUT - ins, V_E_S + ins), (U_E_OUT - ins, V_E_N - ins),
-        (U_E_SET - ins, V_E_N - ins), (U_E_SET - ins, 14.48),
+        (U_NW_STEP + inc, 14.48), (U_NW_STEP + inc, V_NW_BAY - inc),
+        (U_W + inc, V_NW_BAY - inc), (U_W + inc, V_S_SW + inc),
+        (U_SW_STEP + inc, V_S_SW + inc), (U_SW_STEP + inc, V_S_OUT + inc),
+        (U_E_SET - inc, V_S_OUT + inc), (U_E_SET - inc, V_E_S + inc),
+        (U_E_OUT - inc, V_E_S + inc), (U_E_OUT - inc, V_E_N - inc),
+        (U_E_SET - inc, V_E_N - inc), (U_E_SET - inc, 14.48),
     ]
-    mg.prism_z("BRFM_Slabs", "ceil_corrugated", ring_ceil_barn, Z_BARN_CEIL, Z_BARN_CEIL + 0.09)
+    mg.prism_z("BRFM_Slabs", "ceil_corrugated", ring_ceil_barn, Z_BARN_CEIL + 0.002, Z_BARN_CEIL + 0.092)
     # Step closure fascia sealing Z_OFF_CEIL..Z_BARN_CEIL along v = 14.49!
-    mg.box("BRFM_Slabs", "wall_cmu", U_NW_STEP + ins, U_E_SET - ins, 14.44, 14.52, Z_OFF_CEIL + 0.096, Z_BARN_CEIL - 0.006)
+    mg.box("BRFM_Slabs", "wall_cmu", U_NW_STEP + ins, U_E_SET - ins, 14.44, 14.52, Z_OFF_CEIL + 0.098, Z_BARN_CEIL - 0.006)
 
     # 4. ALL 16 EXACT ORTHOGONAL EXTERIOR WALLS (Watertight corner trim T = 0.248, 0 SAT!)
     T = 0.248
@@ -295,7 +363,7 @@ def build_exterior_and_site(mg):
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
                        (U_NW_STEP, V_N_MID - T), (U_NW_STEP, V_NW_BAY), 0.00, Z_PARA_LOW,
                        [(1.45, 2.55, 0.04, 2.24, "door_single")],
-                       frieze_z0=4.95, z_int_max=Z_BARN_CEIL, int_mat="wall_cmu", int_trim_s=0.14, int_trim_e=0.02)
+                       frieze_z0=4.95, z_int_max=Z_OFF_CEIL, int_mat="wall_cmu", int_trim_s=0.14, int_trim_e=0.02)
     # Edge 3->4: NW Drive-Through EXIT Facade (u: -17.60-0.008 -> -30.40 at v = 19.29, L = 12.79 m)
     # Closed roll-up 128A (s=1.0..4.2) + WIDE OPEN Drive-Through EXIT Bay 1H11 (s=6.8..11.6)!
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
@@ -343,15 +411,15 @@ def build_exterior_and_site(mg):
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
                        (U_E_OUT - T, V_E_N), (U_E_SET, V_E_N), 0.00, z_hip_w, [],
                        frieze_z0=5.15, z_int_max=Z_BARN_CEIL, int_mat="wall_cmu", int_trim_s=0.14, int_trim_e=0.02)
-    # Edge 12->13: NE Setback Wall (v: 14.41+0.008 -> 22.33 at u = 26.26, L = 7.91 m)
+    # Edge 12->13: NE Setback Wall (v: 14.41+0.008 -> 22.33 at u = 26.26, L = 7.91 m) — frosted restroom privacy windows!
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
                        (U_E_SET, V_E_N + 0.008), (U_E_SET, V_N_MID), 0.00, Z_PARA_LOW,
-                       [(3.40, 4.70, 1.15, 2.55, "window"), (5.30, 6.60, 1.15, 2.55, "window")],
+                       [(3.40, 4.70, 1.15, 2.55, "window_frosted"), (5.30, 6.60, 1.15, 2.55, "window_frosted")],
                        frieze_z0=4.95, z_int_max=Z_OFF_CEIL, int_mat="wall_office", int_trim_s=0.02, int_trim_e=0.38)
-    # Edge 13->14: North Flat-Roof Middle East Wall (u: 26.26-T -> 15.70 at v = 22.33, L = 10.31 m)
+    # Edge 13->14: North Flat-Roof Middle East Wall (u: 26.26-T -> 15.70 at v = 22.33, L = 10.31 m) — frosted restroom privacy windows!
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
                        (U_E_SET - T, V_N_MID), (U_REC_E, V_N_MID), 0.00, Z_PARA_LOW,
-                       [(2.10, 3.15, 1.15, 2.66, "window"), (7.20, 8.25, 1.15, 2.66, "window")],
+                       [(2.10, 3.15, 1.15, 2.66, "window_frosted"), (7.20, 8.25, 1.15, 2.66, "window_frosted")],
                        frieze_z0=4.95, z_int_max=Z_OFF_CEIL, int_mat="wall_office", int_trim_s=0.14, int_trim_e=0.02)
     # Edge 14->15: Reception East Return Wall (v: 22.33+0.008 -> 25.99-T at u = 15.70, L = 3.40 m)
     build_punched_wall(mg, "BRFM_Ext_Walls", "BRFM_Int_Liner", "BRFM_Win_Frames", "BRFM_Glass_Ext",
@@ -440,7 +508,7 @@ def build_exterior_and_site(mg):
     mg.box("BRFM_Site_Apron", "asphalt", U_W - 2.40, U_REC_W - 0.04, V_NW_BAY + 0.02, V_N_MID - 0.02, -0.14, 0.00)
     mg.box("BRFM_Site_Apron", "asphalt", U_W - 2.40, -14.20, V_N_MID, V_N_REC + 2.40, -0.14, 0.00)
     mg.box("BRFM_Site_Apron", "concrete", -14.18, U_REC_W - 0.02, V_N_MID + 0.02, V_N_REC + 0.20, -0.14, 0.01)
-    mg.box("BRFM_Site_Apron", "grass", -14.18, U_REC_E + 2.20, V_N_REC + 0.22, V_N_REC + 2.60, -0.14, 0.01)
+    mg.box("BRFM_Site_Apron", "grass", -14.18, U_REC_E + 2.20, V_N_REC + 0.22, V_N_REC + 3.10, -0.14, 0.01)
     # Blue ADA accessible diagonal stripes on NW asphalt apron (strictly disjoint -> 0 SAT!)
     for bi in range(4):
         bu = -19.50 + bi * 1.15
@@ -450,18 +518,17 @@ def build_exterior_and_site(mg):
     mg.box("BRFM_Site_Apron", "concrete", U_W - 1.60, U_E_SET + 1.60, V_S_OUT - 3.60, V_S_OUT - 0.02, -0.14, 0.00)
     mg.box("BRFM_Site_Apron", "concrete", U_W - 1.60, U_SW_STEP - 0.02, V_S_OUT, V_S_SW - 0.02, -0.14, 0.00)
     # Iconic Dark-Brown 4-Rail Wooden Pasture Fence wrapping NW Lawn (exact photo match!)
-    fence_pts = [(-13.8, V_N_REC + 2.20), (-7.2, V_N_REC + 2.20), (-7.2, V_N_REC + 0.55), (U_REC_E + 1.80, V_N_REC + 2.20)]
     for fi_u in (-13.6, -11.4, -9.2, -7.2, -4.6, -2.0, 0.6, 3.2, 5.8, 8.4, 11.0, 13.6, 16.2):
-        mg.box("BRFM_Site_Fence", "fence_dark", fi_u - 0.06, fi_u + 0.06, V_N_REC + 2.14, V_N_REC + 2.26, 0.01, 1.42)
+        mg.box("BRFM_Site_Fence", "fence_dark", fi_u - 0.06, fi_u + 0.06, V_N_REC + 2.58, V_N_REC + 2.70, 0.01, 1.42)
     for rz in (0.34, 0.68, 1.02, 1.34):
-        mg.box("BRFM_Site_Fence", "fence_dark", -13.60, 16.20, V_N_REC + 2.265, V_N_REC + 2.31, rz, rz + 0.11)
+        mg.box("BRFM_Site_Fence", "fence_dark", -13.60, 16.20, V_N_REC + 2.705, V_N_REC + 2.75, rz, rz + 0.11)
     # Crisp dark-bronze vertical corner seal at Entrance D concave inner corner (0 pinhole, 0 SAT!)
     mg.box("BRFM_Ext_Walls", "bronze_dark", U_REC_W - 0.042, U_REC_W - 0.008, V_N_MID + 0.008, V_N_MID + 0.042, 0.02, Z_PARA_LOW - 0.02)
-    # Ornamental young landscape tree in mulch ring (clear of Entrance D plaque!) + multi-frond evergreen planter shrubs!
-    mg.cyl("BRFM_Site_Planters", "mulch", -11.60, V_N_REC + 1.30, 0.012, 0.075, 0.68, segs=16)
-    mg.organic_tree("BRFM_Site_Foliage", -11.60, V_N_REC + 1.30, 0.07, height=3.5, seed=175)
+    # Ornamental young landscape tree in mulch ring further North/East along pasture fence (100% clear of ENTRANCE D!) + evergreen shrubs!
+    mg.cyl("BRFM_Site_Planters", "mulch", -5.80, V_N_REC + 1.85, 0.012, 0.072, 0.56, segs=16)
+    mg.organic_tree("BRFM_Site_Foliage", -5.80, V_N_REC + 1.85, 0.07, height=3.15, seed=175)
     for pu0, pu1, pv0, pv1, n_sh, sd in [
-        (-5.6, 14.2, V_N_REC + 0.26, V_N_REC + 1.35, 7, 19),
+        (-4.0, 14.2, V_N_REC + 0.26, V_N_REC + 1.25, 7, 19),
         (U_E_OUT + 0.24, U_E_OUT + 1.35, -13.5, 12.5, 8, 43),
     ]:
         mg.box("BRFM_Site_Planters", "limestone", pu0, pu1, pv0, pv1, 0.008, 0.20)

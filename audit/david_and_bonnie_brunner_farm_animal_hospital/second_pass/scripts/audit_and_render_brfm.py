@@ -14,7 +14,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ASSET_ID = "david_and_bonnie_brunner_farm_animal_hospital"
-SCENE_NAME = f"Building_{ASSET_ID}"
+SCENE_NAME = "Scene"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
@@ -363,7 +363,7 @@ def render_views(part="all", samples=24, width=960, height=640, only=None):
             ("int_01_reception_lobby", (-5.4, 22.4, 1.55), (-1.0, 18.0, 1.45), 19.0),
             ("int_02_conference_107", (8.8, 24.4, 1.55), (4.2, 20.8, 1.25), 20.0),
             ("int_03_clinician_office_109", (14.6, 24.4, 1.55), (10.4, 20.8, 1.20), 20.0),
-            ("int_04_ada_restroom_113", (17.2, 17.8, 1.52), (18.6, 20.6, 1.10), 18.0),
+            ("int_04_ada_restroom_113", (19.95, 18.25, 1.54), (17.50, 20.85, 1.12), 17.0),
             ("int_05_corridor_north_1h03", (-14.0, 15.88, 1.58), (12.0, 15.88, 1.45), 22.0),
             ("int_06_drive_through_1h11", (-27.2, -16.5, 1.75), (-26.8, 14.0, 1.65), 20.0),
             ("int_07_chute_crowding_tub", (-19.5, -9.8, 1.85), (-15.5, -1.5, 1.25), 19.0),

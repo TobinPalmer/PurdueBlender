@@ -87,10 +87,12 @@ def build_native_lighting(col, root):
     add_area("BRFM_L_Pharm", 7.6, 11.6, zb, 7.4, 4.4, 420, (0.98, 0.99, 1.0))
     add_area("BRFM_L_PharmS", 7.6, 6.8, zb, 6.4, 3.2, 340, (0.98, 0.99, 1.0))
 
-    # 5. Zone 6: Central Cattle Treatment Arena (142) — High-Output Clinical Arena Lighting!
-    for i, au in enumerate((-8.0, -2.4, 3.6, 8.8)):
-        add_area(f"BRFM_L_ArenaN_{i+1}", au, 1.6, zb, 4.8, 4.6, 520, (0.98, 0.99, 1.0))
-        add_area(f"BRFM_L_ArenaS_{i+1}", au, -4.4, zb, 4.8, 5.2, 520, (0.98, 0.99, 1.0))
+    # 5. Zone 6: Central Cattle Treatment Arena (142) — High-Output Clinical Arena Lighting (100% clear of Isolation walls!)
+    add_area("BRFM_L_ArenaN_1", -6.5, 0.0, zb, 3.2, 3.6, 480, (0.98, 0.99, 1.0))
+    add_area("BRFM_L_ArenaS_1", -7.2, -4.4, zb, 4.4, 4.8, 500, (0.98, 0.99, 1.0))
+    for i, au in enumerate((-2.4, 3.6, 8.8), start=2):
+        add_area(f"BRFM_L_ArenaN_{i}", au, 1.4, zb, 4.4, 4.2, 520, (0.98, 0.99, 1.0))
+        add_area(f"BRFM_L_ArenaS_{i}", au, -4.4, zb, 4.4, 4.8, 520, (0.98, 0.99, 1.0))
 
     # 6. Zone 7: Anesthesia & Large-Animal Surgery Complex (120) + Recovery Stall (124)
     for i, su in enumerate((15.4, 21.8)):

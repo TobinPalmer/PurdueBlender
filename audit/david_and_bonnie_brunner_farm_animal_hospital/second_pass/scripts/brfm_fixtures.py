@@ -5,15 +5,45 @@ All geometry strictly 0-SAT and matched to official PVM Virtual Tour photography
 import math
 
 
+def _add_ajar_leaf(mg, obj, uc, vc, zf, ang_deg, width, h_dr, door_mat, vision):
+    """Propped-open 3D door leaf w/ optional recessed vision lite, dual stainless kickplates, chrome lever & hinges (0 SAT!)."""
+    ar = math.radians(ang_deg)
+    ca, sa = math.cos(ar), math.sin(ar)
+
+    def lpt(du, dv, dz):
+        return (uc + du * ca - dv * sa, vc + du * sa + dv * ca, zf + dz)
+
+    a0, a1 = 0.028, max(0.45, width - 0.04)
+    if vision and (a1 - a0) > 0.62:
+        vw0, vw1 = a0 + 0.5 * (a1 - a0) - 0.19, a0 + 0.5 * (a1 - a0) + 0.19
+        mg.box_rot(obj, door_mat, uc, vc, zf + 0.024, zf + 1.24, ang_deg, a0, a1, -0.022, 0.022)
+        mg.box_rot(obj, door_mat, uc, vc, zf + 1.94, zf + h_dr - 0.008, ang_deg, a0, a1, -0.022, 0.022)
+        mg.box_rot(obj, door_mat, uc, vc, zf + 1.246, zf + 1.934, ang_deg, a0, vw0, -0.022, 0.022)
+        mg.box_rot(obj, door_mat, uc, vc, zf + 1.246, zf + 1.934, ang_deg, vw1, a1, -0.022, 0.022)
+        mg.quad_glass_outward(obj, "glass_clear",
+                              lpt(vw0 + 0.008, 0.0, 1.254), lpt(vw1 - 0.008, 0.0, 1.254),
+                              lpt(vw1 - 0.008, 0.0, 1.926), lpt(vw0 + 0.008, 0.0, 1.926))
+    else:
+        mg.box_rot(obj, door_mat, uc, vc, zf + 0.024, zf + h_dr - 0.008, ang_deg, a0, a1, -0.022, 0.022)
+    # Brushed stainless bottom kickplates & tubular chrome lever handles on BOTH faces + overhead closer bar!
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.032, zf + 0.28, ang_deg, a0 + 0.03, a1 - 0.03, 0.025, 0.033)
+    mg.box_rot(obj, "stainless", uc, vc, zf + 0.032, zf + 0.28, ang_deg, a0 + 0.03, a1 - 0.03, -0.033, -0.025)
+    mg.box_rot(obj, "chrome", uc, vc, zf + 0.98, zf + 1.02, ang_deg, a1 - 0.16, a1 - 0.05, 0.028, 0.068)
+    mg.box_rot(obj, "chrome", uc, vc, zf + 0.98, zf + 1.02, ang_deg, a1 - 0.16, a1 - 0.05, -0.068, -0.028)
+    mg.box_rot(obj, "stainless", uc, vc, zf + h_dr - 0.11, zf + h_dr - 0.04, ang_deg, a0 + 0.08, a0 + 0.34, 0.026, 0.058)
+    for hz in (0.34, 1.08, 1.82):
+        mg.cyl(obj, "chrome", *lpt(0.014, 0.0, 0.0)[:2], zf + hz - 0.04, zf + hz + 0.04, 0.010, segs=6)
+
+
 def add_hospital_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False,
                       door_mat="stainless", vision=True, plaque_mat="tex_suite", hw=0.52):
-    """Cased hospital/office door w/ optional vision lite, kickplate, lever & architectural room plaque."""
+    """Cased hospital/office door w/ optional vision lite, kickplate, lever, propped-open ajar leaf & architectural room plaque."""
     h_dr = 2.16
     if axis == "u":
         mg.box(obj, "bronze_dark", coord - 0.088, coord + 0.088, pos - hw - 0.065, pos - hw, zf + 0.002, zf + h_dr + 0.065)
         mg.box(obj, "bronze_dark", coord - 0.088, coord + 0.088, pos + hw, pos + hw + 0.065, zf + 0.002, zf + h_dr + 0.065)
         mg.box(obj, "bronze_dark", coord - 0.088, coord + 0.088, pos - hw + 0.004, pos + hw - 0.004, zf + h_dr + 0.004, zf + h_dr + 0.065)
-        if not open_leaf:
+        if open_leaf is False:
             if vision:
                 mg.box(obj, door_mat, coord - 0.024, coord + 0.024, pos - hw + 0.008, pos + hw - 0.008, zf + 0.008, zf + 1.24)
                 mg.box(obj, door_mat, coord - 0.024, coord + 0.024, pos - hw + 0.008, pos + hw - 0.008, zf + 1.94, zf + h_dr - 0.004)
@@ -27,6 +57,11 @@ def add_hospital_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False,
             mg.box(obj, "stainless", coord - 0.040, coord - 0.032, pos - hw + 0.04, pos + hw - 0.04, zf + 0.02, zf + 0.28)
             hx = coord + (0.036 if side > 0 else -0.072)
             mg.box(obj, "chrome", hx, hx + 0.036, pos + 0.26, pos + 0.38, zf + 0.98, zf + 1.02)
+        elif open_leaf != "none":
+            s_sgn = (1 if open_leaf > 0 else -1) if isinstance(open_leaf, (int, float)) and not isinstance(open_leaf, bool) else (-1 if side > 0 else 1)
+            leaf_w = min(1.06, 2.0 * hw - 0.04)
+            ang = 90.0 - s_sgn * 74.0
+            _add_ajar_leaf(mg, obj, coord + s_sgn * 0.105, pos - hw + 0.03, zf, ang, leaf_w, h_dr, door_mat, vision)
         if plaque_mat:
             px = coord + (0.088 if side > 0 else -0.104)
             mg.box(obj, "bronze_dark", px, px + 0.016, pos + hw + 0.14, pos + hw + 0.44, zf + 1.44, zf + 1.66)
@@ -41,7 +76,7 @@ def add_hospital_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False,
         mg.box(obj, "bronze_dark", pos - hw - 0.065, pos - hw, coord - 0.088, coord + 0.088, zf + 0.002, zf + h_dr + 0.065)
         mg.box(obj, "bronze_dark", pos + hw, pos + hw + 0.065, coord - 0.088, coord + 0.088, zf + 0.002, zf + h_dr + 0.065)
         mg.box(obj, "bronze_dark", pos - hw + 0.004, pos + hw - 0.004, coord - 0.088, coord + 0.088, zf + h_dr + 0.004, zf + h_dr + 0.065)
-        if not open_leaf:
+        if open_leaf is False:
             if vision:
                 mg.box(obj, door_mat, pos - hw + 0.008, pos + hw - 0.008, coord - 0.024, coord + 0.024, zf + 0.008, zf + 1.24)
                 mg.box(obj, door_mat, pos - hw + 0.008, pos + hw - 0.008, coord - 0.024, coord + 0.024, zf + 1.94, zf + h_dr - 0.004)
@@ -51,8 +86,15 @@ def add_hospital_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False,
                                       (pos + 0.21, coord, zf + 1.926), (pos - 0.21, coord, zf + 1.926))
             else:
                 mg.box(obj, door_mat, pos - hw + 0.008, pos + hw - 0.008, coord - 0.024, coord + 0.024, zf + 0.008, zf + h_dr - 0.004)
+            mg.box(obj, "stainless", pos - hw + 0.04, pos + hw - 0.04, coord + 0.032, coord + 0.040, zf + 0.02, zf + 0.28)
+            mg.box(obj, "stainless", pos - hw + 0.04, pos + hw - 0.04, coord - 0.040, coord - 0.032, zf + 0.02, zf + 0.28)
             hy = coord + (0.036 if side > 0 else -0.072)
             mg.box(obj, "chrome", pos + 0.26, pos + 0.38, hy, hy + 0.036, zf + 0.98, zf + 1.02)
+        elif open_leaf != "none":
+            s_sgn = (1 if open_leaf > 0 else -1) if isinstance(open_leaf, (int, float)) and not isinstance(open_leaf, bool) else (-1 if side > 0 else 1)
+            leaf_w = min(1.06, 2.0 * hw - 0.04)
+            ang = s_sgn * 74.0
+            _add_ajar_leaf(mg, obj, pos - hw + 0.03, coord + s_sgn * 0.105, zf, ang, leaf_w, h_dr, door_mat, vision)
         if plaque_mat:
             py = coord + (0.088 if side > 0 else -0.104)
             mg.box(obj, "bronze_dark", pos + hw + 0.14, pos + hw + 0.44, py, py + 0.016, zf + 1.44, zf + 1.66)

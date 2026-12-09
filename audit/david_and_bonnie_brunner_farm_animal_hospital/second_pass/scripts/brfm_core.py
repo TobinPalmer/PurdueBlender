@@ -10,7 +10,7 @@ import random
 from mathutils import Vector, Matrix
 
 ASSET_ID = "david_and_bonnie_brunner_farm_animal_hospital"
-SCENE_NAME = f"Building_{ASSET_ID}"
+SCENE_NAME = "Scene"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 OUT_BLEND = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
@@ -266,6 +266,107 @@ def _mat_glass_arch(name, tint_out=(0.20, 0.32, 0.40), tint_in=(0.92, 0.95, 0.98
     return m
 
 
+def _mat_glass_frosted(name, tint=(0.86, 0.90, 0.92), rough=0.38):
+    """Translucent acid-etched privacy glass for exterior restroom windows (diffused daylight, zero clear exterior view!)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.diffuse_color = (*tint, 0.78)
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    tr_shad = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr_shad.inputs["Color"].default_value = (0.78, 0.82, 0.85, 1.0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = (*tint, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.0
+    transl = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    transl.inputs["Color"].default_value = (0.90, 0.94, 0.96, 1.0)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ns = nt.nodes.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value = 95.0
+    ns.inputs["Detail"].default_value = 5.0
+    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.14
+    bmp.inputs["Distance"].default_value = 0.004
+    nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    nt.links.new(bmp.outputs["Normal"], transl.inputs["Normal"])
+    mx_f = nt.nodes.new("ShaderNodeMixShader")
+    mx_f.inputs["Fac"].default_value = 0.58
+    nt.links.new(bsdf.outputs["BSDF"], mx_f.inputs[1])
+    nt.links.new(transl.outputs["BSDF"], mx_f.inputs[2])
+    mx_sh = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mx_sh.inputs["Fac"])
+    nt.links.new(mx_f.outputs["Shader"], mx_sh.inputs[1])
+    nt.links.new(tr_shad.outputs["BSDF"], mx_sh.inputs[2])
+    nt.links.new(mx_sh.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def _mat_clay_tile_roof(name, filename):
+    """Rich Spanish barrel clay-tile roof combining packed texture + crisp wave-rib/course bump relief."""
+    path = os.path.abspath(os.path.join(TEX_DIR, filename))
+    img = bpy.data.images.load(path, check_existing=True)
+    img.pack()
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.extension = 'REPEAT'
+    nt.links.new(tc.outputs["UV"], tex.inputs["Vector"])
+    # High-frequency Spanish barrel-tile vertical ribs (X) + horizontal lap courses (Y) in UV space
+    wav_u = nt.nodes.new("ShaderNodeTexWave")
+    wav_u.wave_type = 'BANDS'
+    wav_u.bands_direction = 'X'
+    wav_u.wave_profile = 'SIN'
+    wav_u.inputs["Scale"].default_value = 14.0
+    nt.links.new(tc.outputs["UV"], wav_u.inputs["Vector"])
+    wav_v = nt.nodes.new("ShaderNodeTexWave")
+    wav_v.wave_type = 'BANDS'
+    wav_v.bands_direction = 'Y'
+    wav_v.wave_profile = 'SAW'
+    wav_v.inputs["Scale"].default_value = 9.0
+    nt.links.new(tc.outputs["UV"], wav_v.inputs["Vector"])
+    comb_h = nt.nodes.new("ShaderNodeMath")
+    comb_h.operation = 'MULTIPLY_ADD'
+    comb_h.inputs[1].default_value = 0.72
+    nt.links.new(wav_u.outputs["Fac"], comb_h.inputs[0])
+    m_v = nt.nodes.new("ShaderNodeMath")
+    m_v.operation = 'MULTIPLY'
+    m_v.inputs[1].default_value = 0.28
+    nt.links.new(wav_v.outputs["Fac"], m_v.inputs[0])
+    nt.links.new(m_v.outputs["Value"], comb_h.inputs[2])
+    # Modulate base terracotta tone with rib crevices for crisp aerial & street readability
+    mix_c = nt.nodes.new("ShaderNodeMix")
+    mix_c.data_type = 'RGBA'
+    mix_c.blend_type = 'MULTIPLY'
+    mix_c.inputs["Factor"].default_value = 0.42
+    nt.links.new(tex.outputs["Color"], mix_c.inputs["A"])
+    mix_s = nt.nodes.new("ShaderNodeMix")
+    mix_s.data_type = 'RGBA'
+    mix_s.inputs["A"].default_value = (0.48, 0.38, 0.34, 1.0)
+    mix_s.inputs["B"].default_value = (1.00, 0.98, 0.96, 1.0)
+    nt.links.new(comb_h.outputs["Value"], mix_s.inputs["Factor"])
+    nt.links.new(mix_s.outputs["Result"], mix_c.inputs["B"])
+    nt.links.new(mix_c.outputs["Result"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.46
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.36
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.58
+    bmp.inputs["Distance"].default_value = 0.032
+    nt.links.new(comb_h.outputs["Value"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
 def _mat_emit(name, color, strength=5.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -309,8 +410,9 @@ def init_materials():
     MATS["brick"] = _mat_brick("BRFM_Brick_Purdue", c1=(0.24, 0.068, 0.032), c2=(0.135, 0.038, 0.018), mortar=(0.38, 0.35, 0.30), scale=3.4)
     MATS["limestone"] = _bsdf("BRFM_Indiana_Limestone", (0.58, 0.54, 0.46), 0.76, 0.0, 0.24)
     _add_noise_bump(MATS["limestone"], 18.0, 0.12, (0.48, 0.44, 0.38))
-    MATS["tile_roof"] = _mat_image("BRFM_Roof_ClayTile", "BRFM_Tile_Roof_Tex.png", rough=0.58, repeat=True, bump=0.22)
-    MATS["tile_ridge"] = _bsdf("BRFM_Roof_ClayRidge", (0.28, 0.075, 0.036), 0.56, 0.0, 0.28)
+    MATS["tile_roof"] = _mat_clay_tile_roof("BRFM_Roof_ClayTile", "BRFM_Tile_Roof_Tex.png")
+    MATS["tile_ridge"] = _bsdf("BRFM_Roof_ClayRidge", (0.34, 0.088, 0.042), 0.46, 0.0, 0.36)
+    _add_noise_bump(MATS["tile_ridge"], 24.0, 0.14, (0.24, 0.062, 0.030))
     MATS["roof_tpo"] = _bsdf("BRFM_Roof_WhiteTPO", (0.74, 0.75, 0.74), 0.72, 0.0, 0.22)
     _add_noise_bump(MATS["roof_tpo"], 12.0, 0.08, (0.64, 0.65, 0.65))
     MATS["bronze_dark"] = _bsdf("BRFM_Anodized_DarkBronze", (0.042, 0.038, 0.035), 0.36, 0.72, 0.56)
@@ -333,6 +435,7 @@ def init_materials():
 
     # Glazing
     MATS["glass_ext"] = _mat_glass_arch("BRFM_Glass_Exterior", (0.20, 0.32, 0.40), (0.92, 0.95, 0.98), reflect_out=0.42, rough=0.02)
+    MATS["glass_frosted"] = _mat_glass_frosted("BRFM_Glass_FrostedPrivacy", (0.86, 0.90, 0.92), rough=0.38)
     MATS["glass_clear"] = _mat_glass_arch("BRFM_Glass_ClearInterior", (0.88, 0.93, 0.96), (0.92, 0.95, 0.98), reflect_out=0.05, rough=0.015)
 
     # Interior Finishes (matched directly to official PVM Virtual Tour photography!)
@@ -355,6 +458,8 @@ def init_materials():
     MATS["galvanized"] = _bsdf("BRFM_Galvanized_CattleSteel", (0.52, 0.55, 0.57), 0.38, 0.78, 0.58)
     _add_noise_bump(MATS["galvanized"], 48.0, 0.06, (0.44, 0.47, 0.49), dist=0.004)
     MATS["stainless"] = _bsdf("BRFM_Stainless_316", (0.68, 0.71, 0.73), 0.22, 0.92, 0.70)
+    MATS["stainless_brushed"] = _bsdf("BRFM_Stainless_Brushed", (0.48, 0.51, 0.54), 0.20, 0.96, 0.78)
+    _add_noise_bump(MATS["stainless_brushed"], 85.0, 0.05, (0.42, 0.45, 0.48), dist=0.003)
     MATS["chrome"] = _bsdf("BRFM_Chrome", (0.84, 0.86, 0.88), 0.10, 0.96, 0.82)
     MATS["steel_dark"] = _bsdf("BRFM_Steel_DarkChute", (0.07, 0.075, 0.08), 0.42, 0.68, 0.48)
     MATS["rubber_black"] = _bsdf("BRFM_Rubber_Mat", (0.036, 0.038, 0.040), 0.76, 0.0, 0.22)
@@ -595,35 +700,46 @@ class MeshGroup:
             f = bm.faces.new([v0, v1, v2, v3])
             f.smooth = True
 
-    def organic_tree(self, obj, uc, vc, z0, height=3.8, seed=7):
-        """Lush multi-branch ornamental deciduous landscape tree matching pvm_int_drive_through_unloading_02.jpg!"""
-        self.cyl(obj, "bark", uc, vc, z0, z0 + height * 0.42, 0.085, segs=12, r_top=0.055)
-        self.cyl(obj, "bark", uc, vc, z0 + height * 0.42, z0 + height * 0.72, 0.054, segs=10, r_top=0.022)
+    def organic_tree(self, obj, uc, vc, z0, height=3.2, seed=7):
+        """Refined multi-branch ornamental deciduous landscape tree w/ fine leafy canopy (pvm_int_drive_through_unloading_02.jpg!)."""
+        self.cyl(obj, "bark", uc, vc, z0, z0 + height * 0.42, 0.068, segs=12, r_top=0.044)
+        self.cyl(obj, "bark", uc, vc, z0 + height * 0.42, z0 + height * 0.78, 0.043, segs=10, r_top=0.016)
         rng = random.Random(seed)
         fmats = ["foliage", "foliage_olive", "foliage_sage"]
-        # 8 ascending natural limbs + dense multi-layered leafy crown (180 organic diamond leaf cards!)
-        for b in range(8):
-            az = b * (2.0 * math.pi / 8.0) + 0.25
-            z_b = z0 + height * (0.34 + 0.07 * (b % 3))
-            r_b = 0.78 - 0.12 * (b % 3)
-            self.pipe(obj, "bark", (uc, vc, z_b), (uc + r_b * math.cos(az), vc + r_b * math.sin(az), z_b + 0.68), 0.024, 0.010, segs=6)
-        for k in range(180):
-            h_f = (k / 180.0)
-            z_l = z0 + height * (0.34 + 0.64 * h_f) + rng.uniform(-0.14, 0.14)
-            # Natural ovoid deciduous crown profile (fullest in middle, tapering smoothly at top & bottom)
-            profile = math.sin(max(0.05, min(0.98, h_f)) * math.pi) ** 0.72
-            rad_max = 1.18 * profile + 0.12
-            az = k * 2.39996 + rng.uniform(-0.35, 0.35)
-            rr = rad_max * rng.uniform(0.22, 1.0)
+        # 12 ascending limbs + secondary fine twigs
+        twig_tips = []
+        for b in range(12):
+            az = b * (2.0 * math.pi / 12.0) + rng.uniform(-0.18, 0.18)
+            h_f = 0.34 + 0.38 * (b / 12.0)
+            z_b = z0 + height * h_f
+            r_b = (0.58 - 0.22 * (b / 12.0)) * (height / 3.2)
+            px1, py1, pz1 = uc + r_b * math.cos(az), vc + r_b * math.sin(az), z_b + 0.52
+            self.pipe(obj, "bark", (uc, vc, z_b), (px1, py1, pz1), 0.018, 0.007, segs=6)
+            twig_tips.append((px1, py1, pz1))
+            for sgn in (-1, 1):
+                az2 = az + sgn * 0.42
+                px2 = px1 + 0.26 * math.cos(az2)
+                py2 = py1 + 0.26 * math.sin(az2)
+                pz2 = pz1 + 0.24
+                self.pipe(obj, "bark", (px1, py1, pz1), (px2, py2, pz2), 0.007, 0.004, segs=5)
+                twig_tips.append((px2, py2, pz2))
+        # 420 fine, delicate organic leaves clustered densely in a tapered conical-ovoid ornamental crown!
+        for k in range(420):
+            h_f = k / 420.0
+            z_l = z0 + height * (0.33 + 0.67 * h_f) + rng.uniform(-0.08, 0.08)
+            profile = (math.sin(max(0.04, min(0.98, h_f)) * math.pi) ** 0.78) * (1.0 - 0.28 * h_f)
+            rad_max = 0.78 * (height / 3.2) * profile + 0.06
+            az = k * 2.39996 + rng.uniform(-0.45, 0.45)
+            rr = rad_max * (rng.uniform(0.18, 1.0) ** 0.65)
             ca, sa = math.cos(az), math.sin(az)
             bm = self._get(obj, fmats[(k + seed) % 3])
-            pitch = rng.uniform(-0.18, 0.22)
-            leaf_l = rng.uniform(0.28, 0.44)
-            leaf_w = rng.uniform(0.16, 0.24)
+            pitch = rng.uniform(-0.10, 0.14)
+            leaf_l = rng.uniform(0.12, 0.19)
+            leaf_w = rng.uniform(0.058, 0.092)
             p0 = W(uc + rr * ca, vc + rr * sa, z_l)
-            p1 = W(uc + (rr + leaf_l * 0.52) * ca, vc + (rr + leaf_l * 0.52) * sa, z_l + pitch)
-            p2 = W(uc + (rr + leaf_l) * ca, vc + (rr + leaf_l) * sa, z_l + pitch * 1.4)
-            side = Vector((-sa * COS_T - ca * SIN_T, -sa * SIN_T + ca * COS_T, rng.uniform(-0.35, 0.35))).normalized()
+            p1 = W(uc + (rr + leaf_l * 0.50) * ca, vc + (rr + leaf_l * 0.50) * sa, z_l + pitch)
+            p2 = W(uc + (rr + leaf_l) * ca, vc + (rr + leaf_l) * sa, z_l + pitch * 1.3)
+            side = Vector((-sa * COS_T - ca * SIN_T, -sa * SIN_T + ca * COS_T, rng.uniform(-0.45, 0.45))).normalized()
             vs = [bm.verts.new(p0), bm.verts.new(p1 + side * leaf_w), bm.verts.new(p2), bm.verts.new(p1 - side * leaf_w)]
             bm.faces.new(vs).smooth = True
 

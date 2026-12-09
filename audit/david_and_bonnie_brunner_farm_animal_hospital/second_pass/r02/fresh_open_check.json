@@ -1,0 +1,44 @@
+{
+  "asset_id": "david_and_bonnie_brunner_farm_animal_hospital",
+  "sha256": "eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92",
+  "scene_name": "Scene",
+  "collection_ok": true,
+  "root_ok": true,
+  "local_coordinates": true,
+  "placement_origin_xy_m": [
+    220.99837938145174,
+    -1034.971977165294
+  ],
+  "mesh_count": 24,
+  "verts": 59060,
+  "faces": 38014,
+  "materials": 83,
+  "packed_images": 19,
+  "unpacked_images": [],
+  "lights_count": 61,
+  "bad_visible_lights": [],
+  "cameras": [],
+  "fonts": [],
+  "strays": [],
+  "external_libs": [],
+  "bbox_x": [
+    -32.734,
+    32.413
+  ],
+  "bbox_y": [
+    -27.759,
+    29.471
+  ],
+  "bbox_z": [
+    -0.24,
+    8.711
+  ],
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_ext_total": 27,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": [],
+  "PASS_ALL": true
+}
