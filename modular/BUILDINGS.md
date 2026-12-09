@@ -95,7 +95,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | R. B. Wetherill Laboratory of Chemistry | [wetherill_laboratory_of_chemistry.blend](buildings/wetherill_laboratory_of_chemistry.blend) | 362 |
 | Rawls Hall | [rawls_hall.blend](buildings/rawls_hall.blend) | 761 |
 | Ross Ade | [ross_ade.blend](buildings/ross_ade.blend) | 2118 |
-| SAMARA (John and Catherine Christian House) | [massing_samara_f6b8e61.blend](buildings/massing_samara_f6b8e61.blend) | 1102 |
+| SAMARA (John and Catherine Christian House) | [samara_f6b8e61.blend](buildings/samara_f6b8e61.blend) | 24 |
 | Smith Hall | [massing_smith_hall_4c2018f.blend](buildings/massing_smith_hall_4c2018f.blend) | 1 |
 | South Hall | [south_hall.blend](buildings/south_hall.blend) | 25 |
 | St. Thomas Aquinas Center | [st_thomas_aquinas_5535390.blend](buildings/st_thomas_aquinas_5535390.blend) | 1275 |
@@ -154,7 +154,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Ray W. Herrick Laboratories | [ray_w_herrick_laboratories.blend](buildings/ray_w_herrick_laboratories.blend) | 80 |
 | Redeemer Lutheran Church | [massing_redeemer_lutheran_church_2e5ce2f.blend](buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | 1 |
 
-SAMARA retains its legacy massing filename and campus-coordinate direct link for compatibility with the existing master. Its measured geometry, independent grade, and remaining registration uncertainty are documented in the [SAMARA evidence record](../audit/samara/EVIDENCE.md).
+SAMARA has been upgraded to 10.0/10.0 exterior + interior and renamed from `massing_samara_f6b8e61.blend` to `samara_f6b8e61.blend` (campus-world coordinates preserved). Its second-pass verification record is in [`audit/samara_f6b8e61/second_pass/review_r02/result.json`](../audit/samara_f6b8e61/second_pass/review_r02/result.json) (legacy first-pass archive in [SAMARA evidence record](../audit/samara/EVIDENCE.md)).
 
 CREC retains its legacy massing filename and campus-world direct-link coordinates for compatibility with the existing master. Its independently graded geometry (8.1/10) and remaining roof/interior uncertainty are documented in the [CREC evidence record](../audit/france_a_cordova_rec_center/source_record.json).
 | Honors College and Residences North / Lees-Such Tower | [massing_honors_college_and_residences_north_3de3b7c.blend](buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | 58 |

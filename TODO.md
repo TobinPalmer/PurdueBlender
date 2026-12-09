@@ -55,3 +55,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `2abcd077ef781d17bf82e5c441f53f844764f1dc2aa0690e83fe7ed67b43d267` (pre-rename certified SHA-256: `e2613054500111348a402d74bd3365739dbf0a6fb671f2d58dc73fc3a7f47eef`)
 - **Manifest Contract:** `id: "first_street_towers_west_fstw_b6c3bbe"`, `kind: "detailed_world"`, `scene: "Building_first_street_towers_west_fstw_b6c3bbe"`, `collection: "Asset_first_street_towers_west_fstw_b6c3bbe"`, `root: "AssetRoot_first_street_towers_west_fstw_b6c3bbe"`, `object_count: 298`, world bounds `X=[-1005.016724, -967.534607]`, `Y=[-316.804626, -242.270599]`, `Z=[-0.1, 23.996]`, 14/14 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend` (`Asset_first_street_towers_west_fstw_b6c3bbe`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_first_street_towers_west_fstw_b6c3bbe` reference, update Section 2 alignment table link for R188, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R192 — SAMARA (John and Catherine Christian House) (`samara_f6b8e61`, renamed from `massing_samara_f6b8e61`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/samara_f6b8e61/second_pass/review_r02/result.json`](audit/samara_f6b8e61/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/samara_f6b8e61/`](finished_buildings/samara_f6b8e61/) (12 renders)
+- **Asset Path:** [`modular/buildings/samara_f6b8e61.blend`](modular/buildings/samara_f6b8e61.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82` (pre-rename certified SHA-256: `3c43d7a50b47ee1547dead84fe27776465682f249e357806887296aa55cd211f`)
+- **Manifest Contract:** `id: "samara_f6b8e61"`, `kind: "detailed_world"`, `scene: "Building_samara_f6b8e61"`, `collection: "Asset_samara_f6b8e61"`, `object_count: 24`, world bounds `X=[-261.922607, -233.463974]`, `Y=[1227.950195, 1254.812134]`, `Z=[0.0, 5.195]`, 22/22 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/samara_f6b8e61.blend` (`Asset_samara_f6b8e61`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_samara_f6b8e61` reference, update Section 2 alignment table link for R192, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

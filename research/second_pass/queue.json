@@ -3003,7 +3003,7 @@
         -328.982779967274,
         72.93172959588443
       ],
-      "location_basis": "Official Purdue GIS FID766 geometric centroid; name “Twin Pines,” address 322 Waldron St and owner COOP corroborated by the active cooperative contact page and Purdue 2023 story.",
+      "location_basis": "Official Purdue GIS FID766 geometric centroid; name \u201cTwin Pines,\u201d address 322 Waldron St and owner COOP corroborated by the active cooperative contact page and Purdue 2023 story.",
       "location_conflict": "Purdue GIS FID766 outline differs from named OSM way 301934836 around the same facility (intersection-over-union about 0.738); use GIS centroid for ranking and retain wall-boundary conflict in the dossier.",
       "official_feature_ids": [
         766
@@ -3053,7 +3053,7 @@
         -330.5271846902686
       ],
       "location_basis": "Official Purdue GIS FID803 geometric centroid; name Hillel Foundation and address 912 W. State St. corroborated by the 2019 county records and Purdue Hillel address history.",
-      "location_conflict": "County records describe an 845 ft² proposed addition toward Waldron; completion and whether the FID803 ring includes it are unresolved. Use the official centroid for ranking and retain the outline/phase uncertainty in the dossier.",
+      "location_conflict": "County records describe an 845 ft\u00b2 proposed addition toward Waldron; completion and whether the FID803 ring includes it are unresolved. Use the official centroid for ranking and retain the outline/phase uncertainty in the dossier.",
       "official_feature_ids": [
         803
       ],
@@ -5046,7 +5046,7 @@
       "asset": "modular/buildings/massing_windsor_halls_80aeb51.blend",
       "grade": 8.1,
       "grade_cell": "[8.1/10](audit/windsor_halls/independent_grade_r4/result.json)",
-      "status": "Finished; Warren, Wood, Vawter, and Dining Court shells match FIDs 63–66; master fresh-open PASS; roofs/heights are estimated and interiors schematic",
+      "status": "Finished; Warren, Wood, Vawter, and Dining Court shells match FIDs 63\u201366; master fresh-open PASS; roofs/heights are estimated and interiors schematic",
       "building_id": "massing_windsor_halls_80aeb51",
       "old_rank": 16,
       "old_grade": 8.1,
@@ -5824,7 +5824,7 @@
       "asset": "modular/buildings/delta_chi.blend",
       "grade": 8.0,
       "grade_cell": "[8.0/10](audit/delta_chi/independent_grade_r1/result.json)",
-      "status": "Finished; 501 N Russell is source-supported; master fresh-open verified; FID 846 “SODC” label remains unresolved; roof, entry, planting and schematic interior retain documented limits",
+      "status": "Finished; 501 N Russell is source-supported; master fresh-open verified; FID 846 \u201cSODC\u201d label remains unresolved; roof, entry, planting and schematic interior retain documented limits",
       "building_id": "delta_chi",
       "old_rank": 79,
       "old_grade": 8.0,
@@ -6121,7 +6121,7 @@
       "rank": 123
     },
     {
-      "name": "Von’s Shops",
+      "name": "Von\u2019s Shops",
       "asset": "modular/buildings/massing_von_s_d207e41.blend",
       "grade": 8.35,
       "grade_cell": "[8.35/10](audit/von_s/independent_grade_r1/grade_report.md)",
@@ -6663,7 +6663,7 @@
       "rank": 134
     },
     {
-      "name": "France A. Córdova Recreational Sports Center",
+      "name": "France A. C\u00f3rdova Recreational Sports Center",
       "asset": "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend",
       "grade": 8.1,
       "grade_cell": "8.1/10",
@@ -8894,7 +8894,7 @@
       "rank": 180
     },
     {
-      "name": "Bob & Trudy Hull “All-American” Marching Band Complex",
+      "name": "Bob & Trudy Hull \u201cAll-American\u201d Marching Band Complex",
       "asset": "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend",
       "grade": 8.4,
       "grade_cell": "[8.4/10](audit/hull_all_american_marching_band_complex/independent_grade_current/result.json)",
@@ -9428,11 +9428,11 @@
     },
     {
       "name": "SAMARA (John and Catherine Christian House)",
-      "asset": "modular/buildings/massing_samara_f6b8e61.blend",
-      "grade": 8.6,
-      "grade_cell": "[8.6/10](audit/samara/independent_grade.json)",
+      "asset": "modular/buildings/samara_f6b8e61.blend",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r02)](audit/samara_f6b8e61/second_pass/review_r02/result.json)** \u00b7 [Gallery](finished_buildings/samara_f6b8e61/)",
       "status": "Finished",
-      "building_id": "massing_samara_f6b8e61",
+      "building_id": "samara_f6b8e61",
       "old_rank": 75,
       "old_grade": 8.6,
       "importance": 3,
@@ -9469,8 +9469,8 @@
       "prominence_points": 10.0,
       "grade_points": 6.842105263157898,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/samara_f6b8e61/README.md",
       "rank": 192
     },
     {
@@ -11103,7 +11103,7 @@
       "rank": 225
     },
     {
-      "name": "The Caretaker’s Cottage",
+      "name": "The Caretaker\u2019s Cottage",
       "asset": "modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend",
       "grade": 8.1,
       "grade_cell": "[8.1/10](audit/massing_the_caretaker_s_cottage_6b24af9/independent_grade_r2.json); master sync and fresh-open placement PASS 2026-10-27",
