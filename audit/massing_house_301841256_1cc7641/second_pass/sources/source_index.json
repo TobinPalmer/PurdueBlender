@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_house_301841256_1cc7641",
+  "files": [
+    {
+      "file": "du_fid751_frame.json",
+      "bytes": 1194,
+      "sha256": "cd47f17b6f51b6af09123e536930d778bc15c270f5b43ba7c4b74a7dd21ce93f"
+    },
+    {
+      "file": "esri_z19_du_aerial.jpg",
+      "bytes": 149426,
+      "sha256": "507f1894ec936aff38ea5dc653a79fb4c4d34a85df6eb0d7b508e096cdaba00e"
+    },
+    {
+      "file": "esri_z20_du_aerial.jpg",
+      "bytes": 120640,
+      "sha256": "ad989e10e723a93668802936380e743ac12dfc2331d58c02367e0055b7b47d31"
+    },
+    {
+      "file": "gis_footprint_overlay_z20.jpg",
+      "bytes": 129859,
+      "sha256": "6fa722b8a5f1b6e4394ce6faa2f4469c7e0549541ff70c0be15fe83c88dcfdee"
+    },
+    {
+      "file": "gsv_01_stadium_s_center_2023-07_wide.jpg",
+      "bytes": 194706,
+      "sha256": "c92c7f68baf48a94d0f82d833ddb1d144bca42c20587acf2ad37f0349129025a"
+    },
+    {
+      "file": "gsv_01_stadium_s_center_2023-07_zoom.jpg",
+      "bytes": 182122,
+      "sha256": "8745068e14c1f52f3fce4091bb1e455791ff621c7b038d5a2747aa109d51c050"
+    },
+    {
+      "file": "gsv_02_stadium_se_near_2023-07_wide.jpg",
+      "bytes": 208635,
+      "sha256": "7d1437533d85edaf1c4c4f8baf4c8bf120d80c282e2e7f8c757bfffe25da1bf8"
+    },
+    {
+      "file": "gsv_02_stadium_se_near_2023-07_zoom.jpg",
+      "bytes": 176354,
+      "sha256": "6ef13cef7bb77eaf941d622c3e47cbbeffe37c8ae2b7fc10763710dbb9f2169b"
+    },
+    {
+      "file": "gsv_03_stadium_sw_near_2023-07_wide.jpg",
+      "bytes": 170986,
+      "sha256": "d79dfa516b5d1cec637d665d2316c08fa9115f26200fbcb1f7fc668fd830c35c"
+    },
+    {
+      "file": "gsv_03_stadium_sw_near_2023-07_zoom.jpg",
+      "bytes": 155683,
+      "sha256": "66a697fba613201daa7a1403422b09449a843b9facfb9188ad2f7d58163eb864"
+    },
+    {
+      "file": "gsv_04_stadium_se_far_2023-07_wide.jpg",
+      "bytes": 189495,
+      "sha256": "6e73318684dcc78339bf6603d7a6955dcc65d540801c4adb34ae8fbb79dd484a"
+    },
+    {
+      "file": "gsv_04_stadium_se_far_2023-07_zoom.jpg",
+      "bytes": 174471,
+      "sha256": "81962187a4c2cee8a45041ec5870617441149471bd58f251ad1ec4075b739430"
+    },
+    {
+      "file": "gsv_05_stadium_sw_far_2023-07_wide.jpg",
+      "bytes": 133165,
+      "sha256": "5ffacfc92e63a4f2b9aac64df219c37a7244fc08f34bc14aa63e4ecab3ad2f7d"
+    },
+    {
+      "file": "gsv_05_stadium_sw_far_2023-07_zoom.jpg",
+      "bytes": 144741,
+      "sha256": "8ea7fef224689a7e1904edd20689c4ee3d5cef0f071c517ec493daa84efdbff3"
+    },
+    {
+      "file": "gsv_06_stadium_e_far_2023-07_wide.jpg",
+      "bytes": 143689,
+      "sha256": "b4c4f8e39c5100cf7d3ae2c3cb2b0f9d78d1ed79897a9e37dad041c2cbbddd64"
+    },
+    {
+      "file": "gsv_06_stadium_e_far_2023-07_zoom.jpg",
+      "bytes": 147799,
+      "sha256": "89f0c2cd7b3e788d803f50f3689c202863ec950aeba07e60316d6061d771cd34"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1536,
+      "sha256": "018307437d87c9693521dc51d5f664c2b70e20317a83683d00b69b448fe4b6f4"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "lidar_ndhm_heights.json",
+      "bytes": 953,
+      "sha256": "7e6a62b95a94234581c497cf75510331202850df1198dfcb43ff3466c5935e1a"
+    },
+    {
+      "file": "ndhm_du_heatmap.png",
+      "bytes": 9047,
+      "sha256": "bf7f4e32ea2d9fc6b94efdda85c471d842979af06b05fa2ec744c97d4c5f21b4"
+    },
+    {
+      "file": "official_du_house_2023.jpg",
+      "bytes": 137075,
+      "sha256": "e0ce1f87eedc5358c3b90452c9e86fb8ff7064a0d0daa8590d16697ca6e85a4e"
+    },
+    {
+      "file": "purdue_gis_fid751.json",
+      "bytes": 1980,
+      "sha256": "50d8f985d397a90f7b328c98ad0957276dd6fbc4c8a50a98bf39f767a686812c"
+    }
+  ]
+}

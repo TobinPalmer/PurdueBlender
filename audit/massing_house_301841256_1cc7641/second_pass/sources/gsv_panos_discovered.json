@@ -1,0 +1,81 @@
+[
+  {
+    "panoid": "NkhBcTovLmZr92yUiBEN9Q",
+    "lat": 40.431573096478424,
+    "lon": -86.92613023154597,
+    "date": "2023-07",
+    "lx": 3.21,
+    "ly": -33.18,
+    "dist_m": 33.3,
+    "yaw": 354.5,
+    "probes": [
+      "stadium_s_center"
+    ]
+  },
+  {
+    "panoid": "tFmiIbSN_7ynzEQGBNcVRQ",
+    "lat": 40.431577335295366,
+    "lon": -86.92648936634411,
+    "date": "2023-07",
+    "lx": -27.25,
+    "ly": -32.71,
+    "dist_m": 42.6,
+    "yaw": 39.8,
+    "probes": [
+      "stadium_sw_near"
+    ]
+  },
+  {
+    "panoid": "iC0_wdwYTfsjUXxzWbKrIg",
+    "lat": 40.4315770886101,
+    "lon": -86.92672618897696,
+    "date": "2023-07",
+    "lx": -47.34,
+    "ly": -32.74,
+    "dist_m": 57.6,
+    "yaw": 55.3,
+    "probes": [
+      "stadium_sw_far",
+      "stadium_w_drive"
+    ]
+  },
+  {
+    "panoid": "tfEjAV6gBnUd68RnFyJkag",
+    "lat": 40.43156903790655,
+    "lon": -86.92589218286858,
+    "date": "2023-07",
+    "lx": 23.4,
+    "ly": -33.63,
+    "dist_m": 41.0,
+    "yaw": 325.2,
+    "probes": [
+      "stadium_se_near"
+    ]
+  },
+  {
+    "panoid": "RFUWsjoK1ICGgDyNLiXxSw",
+    "lat": 40.431564934223104,
+    "lon": -86.92565245122097,
+    "date": "2023-07",
+    "lx": 43.73,
+    "ly": -34.09,
+    "dist_m": 55.4,
+    "yaw": 307.9,
+    "probes": [
+      "stadium_se_far"
+    ]
+  },
+  {
+    "panoid": "zob_bWk7hTKsK1nlmbllXg",
+    "lat": 40.43156143447141,
+    "lon": -86.92541501174985,
+    "date": "2023-07",
+    "lx": 63.86,
+    "ly": -34.48,
+    "dist_m": 72.6,
+    "yaw": 298.4,
+    "probes": [
+      "stadium_e_far"
+    ]
+  }
+]
