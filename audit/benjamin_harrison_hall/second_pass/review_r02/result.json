@@ -1,0 +1,197 @@
+{
+  "building_id": "benjamin_harrison_hall",
+  "building_name": "Benjamin Harrison Residence Hall (HARR, R193)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/benjamin_harrison_hall.blend",
+  "asset_sha256": "9a72c01aa50f90ec3c1a12c295e89810a909f801f82237f4509c68067449c83e",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T19:03:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/1,592 blocked exterior glazing; exact 16 vertical sky-blue enamel spandrel/3-tier awning window ribbons on all 4 long tower facades + 1 offset ribbon on narrow end walls, recessed 8-bay breeze-block glazed East pavilion, NE & SE glazed entrances, and West service windows match purdue_harrison_exterior_hero.jpg, purdue_harrison_entrance_and_tower.jpg, and sv_01..10."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "All EXT-R1-1 items cleanly resolved: NE bike rack bicycles upgraded to thin hollow 12-segment rubber tires/rims with tubular frames & chrome handlebars (ext_02); all campus deciduous trees & continuous foundation boxwood hedges rebuilt with layered 3-tone organic leaf canopies (ext_01..05, ext_07..11); iconic 8-bay 3D precast breeze-block solar screen, brushed-aluminum HARRISON HALL lettering, dual cooling-tower pergolas, and central fluted monitor match reference photography 1:1."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "ext_11_aerial_top_north_up.png expanded with clean generous margins on all 4 sides; exact corrected East-West MacArthur Drive orientation locked to 28-vertex Purdue GIS FID 85 (local bounds X=[-38.5, 44.6402], Y=[-49.5407, 49.1806], Z=[-0.06, 26.08]) and 2018 3DEP LiDAR NDHM across all 16 roof/courtyard zones."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "HARR_Brick deepened toward rich Purdue reddish-brown campus brick (ext_01, ext_02, ext_04, ext_08, ext_09), paired cleanly with Indiana limestone plinths, sky-blue enamel spandrels, pale precast breeze blocks, dark-teal vertical mullions, and fluted aluminum rooftop penthouses."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 11 exterior views (ext_01..11) frame cleanly without edge clipping, strictly post-date .blend mtime (0 stale), and agree seamlessly across elevations, obliques, closeups, and aerial ortho."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Both East & West Floor 3 corridor end walls sealed with punched drywall inner liners & window jambs (zero raw exterior brick in int_09 & int_11); continuous walnut baseboards across 1F commons; plan_01_floor1_commons_cutaway.png expanded with generous margins on all 4 sides; complete 8-story tower floor slabs & 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-1 & INT-R1-2 items cleanly resolved: HARRISON GRILLÉ MENU mounted strictly on solid kitchen wall clear of Rec doorway & exhaust hood (int_03); HARRISON CENTRAL LAUNDRY sign raised 21 cm clear above stacked dryers with glowing BOILEREXPRESS kiosk on North wall (int_07); both Study Commons bookshelves rotated 180° showing stocked colorful books (int_06); 1F ADA Restroom reframed showing all 3 vanity sinks/mirrors + dispenser/bin + wide-open ADA Stall 2 with toilet & grab bars (int_08); dedicated student Fall Class Schedule & Purdue Football corkboard in Dorm N314 (int_10)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-3 craftsmanship items resolved: chamfered beveled lounge sofas & pillows (int_02, int_10, int_11), contoured Harrison Grillé diner booths with oak outer shells, top rails & recessed dark-walnut toe-kicks (int_04), Cavalier Rec Lounge reframed with zero dark doorway void showcasing ping-pong paddles/ball, oak billiards w/ emerald pendants, Cavalier Club crest & Mackey Arena TV lounge (int_05), and Laundry baskets filled with folded clothes + looped detergent jug handles (int_07)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "28/28 invisible native Cycles AREA lights (0 bad), 16/16 packed TrueType RGBA images (0 unpacked), 0/1,592 blocked exterior glazing; visible flush LED ceiling troffers added in Central Laundry (int_07), 1F ADA Restroom (int_08), F3 Dorm N314 (int_10), and F3 Courtyard Lounge (int_11); dark-slate wainscot bullnose cap in 1F Restroom (int_08); procedural oak plank, speckled terrazzo & carpet-tile shaders across all spaces."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/benjamin_harrison_hall/README.md",
+      "audit/benjamin_harrison_hall/second_pass/r02/fresh_open_check.json",
+      "audit/benjamin_harrison_hall/second_pass/sources/purdue_harrison_exterior_hero.jpg"
+    ],
+    "reviewed_views": [
+      "audit/benjamin_harrison_hall/second_pass/r02/int_01_main_lobby_front_desk.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_02_lobby_piano_lounge.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_03_harrison_grille_counter.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_04_harrison_grille_booths.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_05_cavalier_rec_billiards.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_06_study_commons_music.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_07_central_laundry.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_08_restroom_1f_ada.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_09_f3_corridor_elevators.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_10_f3_dorm_room_n314.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/int_11_f3_courtyard_lounge.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/plan_01_floor1_commons_cutaway.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/plan_02_floor3_north_tower_cutaway.png",
+      "audit/benjamin_harrison_hall/second_pass/r02/plan_03_section_oblique_commons.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/benjamin_harrison_hall/second_pass/sources/purdue_harrison_exterior_hero.jpg",
+    "audit/benjamin_harrison_hall/second_pass/sources/purdue_harrison_entrance_and_tower.jpg",
+    "audit/benjamin_harrison_hall/second_pass/sources/esri_z19_harrison_gis_overlay.jpg",
+    "audit/benjamin_harrison_hall/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/benjamin_harrison_hall/README.md"
+  ],
+  "reviewed_views": [
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_01_east_hero_photo_match.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_02_ne_entrance_closeup.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_03_breeze_block_closeup.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_04_elev_east_macarthur.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_05_elev_south_state_st.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_06_elev_west_service.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_07_elev_north_first_st.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_08_oblique_se_hero.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_09_oblique_ne_hero.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_10_oblique_nw_rooftops.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/ext_11_aerial_top_north_up.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_01_main_lobby_front_desk.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_02_lobby_piano_lounge.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_03_harrison_grille_counter.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_04_harrison_grille_booths.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_05_cavalier_rec_billiards.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_06_study_commons_music.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_07_central_laundry.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_08_restroom_1f_ada.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_09_f3_corridor_elevators.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_10_f3_dorm_room_n314.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/int_11_f3_courtyard_lounge.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/plan_01_floor1_commons_cutaway.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/plan_02_floor3_north_tower_cutaway.png",
+    "audit/benjamin_harrison_hall/second_pass/r02/plan_03_section_oblique_commons.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Private residential floor plans and back-of-house commons rooms are evidence-consistent reconstructions anchored to Purdue's 11'-4\" x 16'-0\" dorm room standard, OEP building emergency plan, Purdue GIS FID 85, and verified exterior breeze-block/tower architecture."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/benjamin_harrison_hall.blend independently verified as 9a72c01aa50f90ec3c1a12c295e89810a909f801f82237f4509c68067449c83e (3,542,484 bytes, real .blend), exact match to r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against purdue_harrison_exterior_hero.jpg, purdue_harrison_entrance_and_tower.jpg, purdue_harrison_facade_window_detail.jpg, esri_z19_harrison_gis_overlay.jpg, 2018 3DEP LiDAR NDHM, sv_01..10, and Purdue GIS FID 85."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "0 unresolved findings across all 25 exterior, interior, and cutaway renders; every r01 finding (EXT-R1-1, INT-R1-1..3) verified 100% resolved."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 9a72c01aa50f90ec3c1a12c295e89810a909f801f82237f4509c68067449c83e confirms 31 objects (2 meshes / 180,716 verts / 70,081 faces, 1 empty AssetRoot at (0,0,0), 28/28 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms PASS_ALL=true, 0/0 SAT overlaps, and 0/1,592 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +305.5s to +4686.7s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_benjamin_harrison_hall, Collection Asset_benjamin_harrison_hall, and AssetRoot_benjamin_harrison_hall with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 16/16 packed TrueType RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local bounds X=[-38.5, 44.6402], Y=[-49.5407, 49.1806], Z=[-0.06, 26.08] placed at (-1110, -260) match Purdue GIS FID 85 and esri_z19_harrison_gis_overlay.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "10.0/10.0 exterior and 10.0/10.0 interior with all 7 gates passing",
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_east_hero.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_01_east_hero_photo_match.png",
+    "02_ext_ne_entrance_closeup.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_02_ne_entrance_closeup.png",
+    "03_ext_breeze_block_closeup.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_03_breeze_block_closeup.png",
+    "04_ext_oblique_se_hero.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_08_oblique_se_hero.png",
+    "05_ext_oblique_ne_hero.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_09_oblique_ne_hero.png",
+    "06_ext_aerial_top_ortho.png": "audit/benjamin_harrison_hall/second_pass/r02/ext_11_aerial_top_north_up.png",
+    "07_int_lobby_piano_lounge.png": "audit/benjamin_harrison_hall/second_pass/r02/int_02_lobby_piano_lounge.png",
+    "08_int_harrison_grille_booths.png": "audit/benjamin_harrison_hall/second_pass/r02/int_04_harrison_grille_booths.png",
+    "09_int_cavalier_rec_billiards.png": "audit/benjamin_harrison_hall/second_pass/r02/int_05_cavalier_rec_billiards.png",
+    "10_int_restroom_1f_ada.png": "audit/benjamin_harrison_hall/second_pass/r02/int_08_restroom_1f_ada.png",
+    "11_int_f3_dorm_room_n314.png": "audit/benjamin_harrison_hall/second_pass/r02/int_10_f3_dorm_room_n314.png",
+    "12_int_section_oblique_commons.png": "audit/benjamin_harrison_hall/second_pass/r02/plan_03_section_oblique_commons.png"
+  },
+  "valid": true
+}
