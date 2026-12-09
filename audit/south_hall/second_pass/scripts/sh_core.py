@@ -199,22 +199,24 @@ def _terrazzo_mat(name):
 
 
 def _marble_mat(name):
-    """Deep charcoal-black marble w/ delicate thin white veining (matches MSKTD front desk & plinths)."""
+    """Deep obsidian-charcoal marble w/ ultra-delicate hairline white veins (ZERO cow-spot blotches!)."""
     m, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     wav = nt.nodes.new("ShaderNodeTexWave")
     wav.wave_type = "BANDS"
-    wav.inputs["Scale"].default_value = 1.6
-    wav.inputs["Distortion"].default_value = 9.5
-    wav.inputs["Detail"].default_value = 7.0
+    wav.bands_direction = "DIAGONAL"
+    wav.inputs["Scale"].default_value = 5.2
+    wav.inputs["Distortion"].default_value = 7.5
+    wav.inputs["Detail"].default_value = 8.0
+    wav.inputs["Detail Scale"].default_value = 2.0
     nt.links.new(tc.outputs["Object"], wav.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.0
-    ramp.color_ramp.elements[0].color = (0.032, 0.036, 0.042, 1.0)
-    el_dk = ramp.color_ramp.elements.new(0.86)
-    el_dk.color = (0.048, 0.052, 0.058, 1.0)
-    ramp.color_ramp.elements[2].position = 0.96
-    ramp.color_ramp.elements[2].color = (0.72, 0.70, 0.66, 1.0)
+    ramp.color_ramp.elements[0].color = (0.024, 0.027, 0.032, 1.0)
+    el_dk = ramp.color_ramp.elements.new(0.94)
+    el_dk.color = (0.036, 0.039, 0.045, 1.0)
+    ramp.color_ramp.elements[2].position = 0.988
+    ramp.color_ramp.elements[2].color = (0.66, 0.65, 0.62, 1.0)
     nt.links.new(wav.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.14
@@ -338,6 +340,7 @@ def build_materials():
     M["concrete"] = _simple_mat("SH_Concrete", (0.62, 0.60, 0.57), rough=0.80, noise_scale=7.0, noise_amp=0.12, bump_dist=0.006)
     M["terrazzo"] = _terrazzo_mat("SH_Terrazzo_Lobby")
     M["marble_dark"] = _marble_mat("SH_Marble_Dark")
+    M["plinth_stone"] = _simple_mat("SH_Plinth_DarkStone", (0.048, 0.052, 0.058), rough=0.34, coat=0.25, noise_scale=28.0, noise_amp=0.08)
     M["quartz_white"] = _simple_mat("SH_Quartz_White", (0.88, 0.87, 0.84), rough=0.18, coat=0.25)
     M["oak"] = _simple_mat("SH_Oak_Natural", (0.56, 0.40, 0.24), rough=0.44, noise_scale=10.0, noise_amp=0.16, bump_dist=0.004)
     M["oak_dark"] = _simple_mat("SH_Oak_Coffered", (0.36, 0.24, 0.14), rough=0.46, noise_scale=9.0, noise_amp=0.14, bump_dist=0.004)
@@ -390,6 +393,7 @@ def build_materials():
     M["tex_plaque"] = _tex_mat("SH_Tex_Plaque", "SH_Room_Plaque.png", rough=0.30)
     M["tex_lounge_tv"] = _tex_mat("SH_Tex_LoungeTV", "SH_Lounge_Screen.png", rough=0.18, emit=1.1)
     M["tex_sheet_music"] = _tex_mat("SH_Tex_SheetMusic", "SH_SheetMusic.png", rough=0.55)
+    M["tex_sushi_pos"] = _tex_mat("SH_Tex_SushiPOS", "SH_SushiBoss_POS.png", rough=0.18, emit=1.0)
     return M
 
 

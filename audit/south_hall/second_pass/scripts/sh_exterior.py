@@ -45,8 +45,8 @@ def _is_frosted_bay(x, y, floor_idx):
     # L1 Central Restrooms along North face of Central Spine
     if floor_idx == 0 and -43.5 <= x <= -26.2 and -19.2 <= y <= -17.4:
         return True
-    # Upper floor centralized pod restrooms (North side of Central Spine)
-    if floor_idx >= 1 and -35.0 <= x <= -27.5 and -19.2 <= y <= -17.4:
+    # Upper floor centralized pod restrooms (North side of Central Spine, aligned to exact brick piers -36.56..-26.81)
+    if floor_idx >= 1 and -36.5 <= x <= -26.8 and -19.2 <= y <= -17.4:
         return True
     return False
 
