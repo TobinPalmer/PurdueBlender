@@ -1,0 +1,344 @@
+{
+  "building_id": "massing_house_301841608_d56a4c4",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841608_d56a4c4.blend",
+  "asset_sha256": "6f8d61a62c79a86efcef86382c029904fa838fb582d10642e8cb2886ae511fe1",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T18:50:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.1,
+  "exterior_score": 8.1,
+  "interior_score": 7.1,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.9,
+      "deductions": [
+        {
+          "id": "INT-R1-1",
+          "points": -0.1,
+          "reason": "Interior L2 suite partition wall slices across an exterior window bay behind the left bed in int_10_l2_sorority_suite.png (though all 77 exterior glazing quads pass bi-directional center raycasts)."
+        }
+      ],
+      "notes": "Accurate white-cased hopper/casement windows, 4-bay SW sunroom ribbon windows, 4-window 2F foyer clerestory group, paired crimson-red double entry doors w/ sidelights & transom, frosted bathroom glazing, and 0/77 blocked glazing outward and inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.2,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.3,
+          "reason": "Front-lawn red AGD photo chair is a rigid solid slab lacking wooden backrest slats & angled Adirondack profile (ext_01..03, ext_11 vs gsv_01); rear rooftop HVAC boxes lack architectural louvers/fan tops (ext_06, ext_08..10)."
+        }
+      ],
+      "notes": "Uncanny 1:1 front street match to gsv_01..03: dual triangular pediment gables with circular medallions and 3D dark-charcoal Α Γ Δ letters on both NW & SW facades, columned charcoal-shingle hipped portico, white tubular ADA ramp, globe lamp post, 1-story flat-roofed SW sunroom, curved-top Indiana limestone Alpha Gamma Delta monument sign, and crisp white rooftop penthouse."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.6,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.4,
+          "reason": "Every outer corner of the white flat-roof parapet coping on the rear wings has a missing black square corner gap (visible in ext_06, ext_07, ext_09, ext_10), and a dark horizontal corner gap appears at the right top of the 1-story SW Sunroom parapet (ext_03, ext_11)."
+        }
+      ],
+      "notes": "Exact 30-vertex Purdue GIS FID 757 footprint alignment (building world bounds X=[-897.417, -846.407], Y=[863.892, 903.270], Z=[-0.060, 10.760]) and 2018 3DEP LiDAR multi-tier roof calibration (pitched front SW roof + 1F sunroom + stepped white-TPO rear wings + rooftop penthouse)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.9,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.35,
+          "reason": "Severe coplanar Z-fighting zebra stripes run across the upper stucco parapet trim bands of the rear wings in ext_04, ext_05, ext_06, and ext_07."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.25,
+          "reason": "Close-up deciduous trees in ext_05, ext_06, and ext_07 read as sparse floating diamond/octahedron paper kites separated by wide air gaps."
+        }
+      ],
+      "notes": "Warm pale-greige stucco, crisp white trim, charcoal architectural shingle pitched roof, and white TPO flat roofs match gsv_01..03 closely once coplanar Z-fighting and foliage density are fixed."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.5,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.5,
+          "reason": "Parapet Z-fighting stripes and missing coping corners recur across ext_03..07, ext_09, and ext_10; ext_02 frames slightly tight on the far-left facade edge."
+        }
+      ],
+      "notes": "Resolving the parapet Z-fighting, coping corners, chair/HVAC articulation, and denser tree clusters will bring exterior quality to 10/10."
+    }
+  },
+  "interior": {
+    "score": 7.1,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.1,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.6,
+            "reason": "Grand staircase in int_01 uses disconnected floating horizontal handrail dashes instead of a continuous sloped rail, lacks a smooth underside stair soffit, and its 2F horizontal balcony guardrail runs straight across the top of the stairs blocking egress onto Level 2; left partition wall in int_10 slices directly across an exterior window bay behind the left bed."
+          },
+          {
+            "id": "INT-R1-4",
+            "points": -0.3,
+            "reason": "Large NE and North rear sections of Level 2 in cut_02_l2_plan.png are empty unpartitioned bare floor (only 1 isolated bed in the entire NE wing) and the 2F stairwell opening shows outdoor green lawn in cut_02."
+          }
+        ],
+        "notes": "Two full stories align cleanly with exterior heights and cut_01/cut_03 show strong multi-room layout; fixing the foyer staircase, L2 bedroom pier alignment, and L2 NE/North wing partitioning will complete the floor plates."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.4,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.3,
+            "reason": "Second toilet in int_11_l2_communal_bathroom.png sits completely exposed in the open middle of the bathroom floor with zero stall partition around it."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.3,
+            "reason": "Sunlit SW Red-Chair Parlor (int_03 vs DSC_0160) omits the signature scrolled black AGD wall monogram, framed beveled mirror, and crystal floor lamp from the view, and crops the 3rd red chair; Commercial Kitchen (int_06) crops the 3-bay sink off the far-left edge."
+          }
+        ],
+        "notes": "Faithful adaptation of all 5 real Beta Xi FHC interior photographs (DSC_0154..0212): 2-story Carrara Foyer & Purpose mural, Fireplace/Piano Parlor w/ triple-circle bronze mirror, SW Red-Chair Parlor, Second Sitting Lounge, and Beamed Chapter Dining Hall."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.3,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.35,
+            "reason": "Grand Piano lid in int_02 floats completely flat and horizontal instead of hinged/angled ~28 degrees on a brass prop stick, with an anomalous white subway-tile recessed panel directly behind the piano; sofa/armchairs in int_02 and int_04 have sharp blocky arms."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.35,
+            "reason": "Chapter Dining Hall (int_05 vs DSC_0200) lacks the standing Α Γ Δ credenza letters, has a white subway-tile bleed patch on the buffet wall, flat ribbon wall drapes, and thin plank chairs; Kitchen (int_06) has bare beige wall behind the commercial range and flat white octagonal pucks on the prep island."
+          }
+        ],
+        "notes": "High-impact centerpieces (Purpose mural, triple-circle mirror, dining chandeliers/fans, Study Library whiteboard & bookshelves, bright bathrooms) will hit museum grade once these specific prop/bleed fixes land."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.3,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.4,
+            "reason": "Subway-tile wall texture in int_08, int_11, and inappropriately on the Study Library left wall in int_07 is horizontally stretched with repeating vertical grey column artifacts."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.3,
+            "reason": "All swivel chairs in int_07 have floating curved backrests with zero vertical spine connecting them to the seat (and dark unlit rear doorway); int_10 Sorority Suite has a bare ceiling with zero light fixture; int_09 sofa throw pillows are rigid sharp bricks."
+          }
+        ],
+        "notes": "26/26 invisible native Cycles AREA lights (0 bad), 16/16 packed RGBA images, and 0/77 blocked glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "views": ["int_01_l1_grand_foyer_purpose.png", "int_02_l1_fireplace_piano.png", "int_10_l2_sorority_suite.png"],
+        "summary": "Disconnected floating handrail dashes, blocking 2F guardrail & raw stair underside in int_01; flat floating piano lid & subway-tile wall bleed behind piano in int_02; partition wall slicing exterior window & bare ceiling in int_10.",
+        "required_fix": "Build continuous sloped espresso handrails & white balusters on both switchback stair flights, add a smooth sloped underside drywall stair soffit, and open a clean walkable passage in the 2F balcony guardrail at the top of the stairs (int_01); hinge/angle the Grand Piano lid ~28 degrees on a brass prop stick, replace the subway-tile alcove behind the piano with clean solid wall/door casing, and soften sofa cushions/arms (int_02); align the L2 suite left partition strictly onto a masonry pier clear of exterior windows and add a flush ceiling light fixture (int_10)."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "views": ["int_07_l1_study_library.png", "int_08_l1_ada_guest_restroom.png", "int_11_l2_communal_bathroom.png"],
+        "summary": "Exposed unstalled 2nd toilet in the open middle of 2F Communal Bathroom (int_11); horizontally stretched subway-tile UV artifacts in int_08/int_11 and misplaced subway tile on Study Library wall (int_07).",
+        "required_fix": "Enclose the 2nd toilet in int_11 inside a matching pilastered stall compartment (Stall 1 wide open, Stall 2 enclosed/ajar); fix subway-tile UV tiling aspect ratio across all tiled bathroom walls so tiles read crisp without repeating vertical grey blotches (int_08, int_11), and replace the subway tile on the Study Library left wall (int_07) with warm drywall or wood paneling."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "views": ["int_03_l1_red_chair_sunroom.png", "int_05_l1_chapter_dining.png", "int_06_l1_commercial_kitchen.png", "int_07_l1_study_library.png"],
+        "summary": "Missing AGD wall monogram, mirror, floor lamp & cropped 3rd chair in int_03; buffet wall tile bleed, missing Α Γ Δ credenza letters & flat drapes in int_05; cropped 3-bay sink, bare range wall & puck bowls in int_06; floating swivel-chair backrests & dark doorway in int_07.",
+        "required_fix": "Frame all 3 crimson nailhead club chairs with visible scrolled AGD wall monogram, framed beveled mirror & crystal floor lamp in int_03 (DSC_0160); remove the white tile patch bleeding onto the Dining buffet wall, add standing Α Γ Δ credenza letters, pleated 3D Red/Buff/Green drapes & contoured chairs in int_05 (DSC_0200); extend subway tile cleanly behind the Kitchen commercial range/hood, bring the 3-bay stainless sink & pre-rinse sprayer cleanly into frame, and replace octagonal pucks with hollow stainless mixing bowls in int_06; add black backrest support spines to all swivel chairs and warmly light the corridor beyond the open doorway in int_07."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "moderate",
+        "views": ["cut_02_l2_plan.png", "int_09_l2_sisterhood_lounge.png"],
+        "summary": "Empty unpartitioned L2 NE and North rear wings in cut_02_l2_plan.png (and green outdoor grass visible in foyer stairwell void); rigid brick throw pillows in int_09.",
+        "required_fix": "Partition and furnish the remaining L2 NE and North rear residential wings into matching 2-bed sorority suites (zero bare warehouse voids in cut_02), keep the L1 Carrara foyer floor visible beneath the 2-story stairwell opening in cut_02, and soften the sofa throw cushions in int_09."
+      }
+    ],
+    "evidence": [
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0212-485x485.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0154-485x485.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0160-485x485.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0198-485x485.jpg",
+      "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0200-485x485.jpg",
+      "research/second_pass/buildings/massing_house_301841608_d56a4c4/README.md",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_01_l1_plan.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_02_l2_plan.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_03_section_cutaway.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_01_l1_grand_foyer_purpose.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_02_l1_fireplace_piano.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_03_l1_red_chair_sunroom.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_04_l1_second_parlor.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_05_l1_chapter_dining.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_06_l1_commercial_kitchen.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_07_l1_study_library.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_08_l1_ada_guest_restroom.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_09_l2_sisterhood_lounge.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_10_l2_sorority_suite.png",
+      "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_11_l2_communal_bathroom.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_01_nw_road_2019-08_wide.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_02_sw_road_2019-08_wide.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/gsv_03_far_sw_2019-08_zoom.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/esri_z20_agd_gis_overlay.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0212-485x485.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0154-485x485.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0160-485x485.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0198-485x485.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/sources/DSC_0200-485x485.jpg",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_house_301841608_d56a4c4/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_01_nw_hero_gsv_match.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_02_sw_front_portico_hero.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_03_sw_sunroom_se_wing.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_04_nw_pediment_monument.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_05_se_rear_wings.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_06_ne_wooded_wings.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_07_north_rear_elev.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_08_aerial_sw_iso.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_09_aerial_ne_iso.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_10_aerial_roof_ortho.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/ext_11_detail_portico_letters.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_01_l1_plan.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_02_l2_plan.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/cut_03_section_cutaway.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_01_l1_grand_foyer_purpose.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_02_l1_fireplace_piano.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_03_l1_red_chair_sunroom.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_04_l1_second_parlor.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_05_l1_chapter_dining.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_06_l1_commercial_kitchen.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_07_l1_study_library.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_08_l1_ada_guest_restroom.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_09_l2_sisterhood_lounge.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_10_l2_sorority_suite.png",
+    "audit/massing_house_301841608_d56a4c4/second_pass/r01/int_11_l2_communal_bathroom.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": ["ext_03_sw_sunroom_se_wing.png", "ext_04_nw_pediment_monument.png", "ext_05_se_rear_wings.png", "ext_06_ne_wooded_wings.png", "ext_07_north_rear_elev.png", "ext_09_aerial_ne_iso.png", "ext_10_aerial_roof_ortho.png", "ext_11_detail_portico_letters.png"],
+      "summary": "Coplanar Z-fighting zebra stripes along rear-wing upper stucco parapet bands (ext_04..07), missing black square corner gaps on rear flat-roof parapet coping (ext_06, ext_07, ext_09, ext_10), and dark corner seam on 1-story SW Sunroom parapet (ext_03, ext_11).",
+      "required_fix": "Offset upper stucco parapet trim bands cleanly +0.02-0.03 m proud of the wall plane (zero Z-fighting!), cap/miter every rear parapet coping corner cleanly (zero black corner squares!), and close the horizontal seam on the SW Sunroom parapet corner."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "views": ["ext_01_nw_hero_gsv_match.png", "ext_02_sw_front_portico_hero.png", "ext_03_sw_sunroom_se_wing.png", "ext_05_se_rear_wings.png", "ext_06_ne_wooded_wings.png", "ext_07_north_rear_elev.png", "ext_08_aerial_sw_iso.png", "ext_09_aerial_ne_iso.png"],
+      "summary": "Blocky slab red lawn photo chair, sparse diamond-kite close-up tree clusters, plain boxy rooftop HVAC units, and slightly tight left edge on ext_02.",
+      "required_fix": "Articulate the red lawn AGD chair with slatted wooden backrest/seat boards & angled Adirondack profile (gsv_01); densify deciduous tree canopies with finer organic leaf clusters (replacing sparse floating diamond kites in ext_05..07); add louvers/fan grilles to the 3 rear rooftop HVAC units; nudge ext_02 camera back slightly for clean left margin."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": ["int_01_l1_grand_foyer_purpose.png", "int_02_l1_fireplace_piano.png", "int_10_l2_sorority_suite.png"],
+      "summary": "Floating stair-stepped handrail dashes, blocking 2F guardrail & raw stair underside in int_01; flat floating piano lid & subway-tile wall bleed behind piano in int_02; partition wall slicing exterior window & missing ceiling light in int_10.",
+      "required_fix": "Build continuous sloped espresso handrails & smooth drywall underside stair soffit and open a walkable passage in the 2F balcony guardrail at the top of the stairs (int_01); hinge/angle the Grand Piano lid ~28 degrees on a brass prop stick, replace the subway-tile panel behind the piano with clean solid wall/door casing, and soften sofa cushions/arms (int_02); align the L2 suite left partition strictly onto a stucco pier clear of exterior windows and add a flush ceiling light (int_10)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": ["int_07_l1_study_library.png", "int_08_l1_ada_guest_restroom.png", "int_11_l2_communal_bathroom.png"],
+      "summary": "Exposed unstalled 2nd toilet in the open middle of 2F Communal Bathroom (int_11); horizontally stretched subway-tile UVs with vertical grey column artifacts in int_08/int_11 and misplaced subway tile on Study Library left wall (int_07).",
+      "required_fix": "Enclose the 2nd toilet in int_11 inside a matching pilastered stall compartment (Stall 1 wide open, Stall 2 enclosed/ajar); fix subway-tile UV aspect ratio across all tiled bathroom walls (int_08, int_11) and replace the misplaced subway tile on Study Library's left wall (int_07) with warm drywall or paneling."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": ["int_03_l1_red_chair_sunroom.png", "int_05_l1_chapter_dining.png", "int_06_l1_commercial_kitchen.png", "int_07_l1_study_library.png"],
+      "summary": "Missing AGD monogram, mirror, crystal floor lamp & cropped 3rd chair in int_03; buffet wall tile bleed, missing Α Γ Δ credenza letters & flat drapes in int_05; cropped 3-bay sink, bare range wall & puck bowls in int_06; floating swivel-chair backrests & dark doorway in int_07.",
+      "required_fix": "Showcase all 3 crimson nailhead club chairs with visible scrolled AGD wall monogram, framed mirror & crystal floor lamp in int_03 (DSC_0160); remove the white tile bleed on the Dining buffet wall, add standing Α Γ Δ credenza letters, pleated 3D Red/Buff/Green drapes & contoured chairs in int_05 (DSC_0200); extend subway tile behind Kitchen range/hood, frame the 3-bay stainless sink & sprayer cleanly in int_06, and replace octagonal pucks with hollow stainless mixing bowls; add black backrest support spines to all swivel chairs and light the corridor beyond the doorway in int_07."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "moderate",
+      "views": ["cut_02_l2_plan.png", "int_09_l2_sisterhood_lounge.png"],
+      "summary": "Empty unpartitioned L2 NE and North rear wings in cut_02_l2_plan.png (plus green lawn showing in stairwell void); sharp brick throw pillows in int_09.",
+      "required_fix": "Partition and furnish the remaining L2 NE and North rear residential wings into matching 2-bed sorority suites, keep L1 Carrara foyer floor visible inside the 2F stairwell opening in cut_02, and soften sofa throw cushions in int_09."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_house_301841608_d56a4c4.blend verified independently as 6f8d61a62c79a86efcef86382c029904fa838fb582d10642e8cb2886ae511fe1 (2,090,575 bytes), exact match to r01/fresh_open_check.json and board #292."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "22 primary sources verified in audit/massing_house_301841608_d56a4c4/second_pass/sources/ including GSV 2019/2023 captures, Esri z20 GIS overlay, Purdue GIS FID 757, 2018 3DEP LiDAR NDHM, and 5 real Beta Xi FHC interior photographs (DSC_0154..0212)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "6 itemized finding groups (EXT-R1-1..2, INT-R1-1..4) identified directly from visual inspection of all 25 r01 PNGs."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (9 meshes, 68,902 verts / 64,033 faces, 0 NaNs, 0/0 SAT overlaps, 0 exterior pokes, 0/77 blocked glazing outward and inward across all interior meshes) AND 25/25 PNGs strictly post-date saved .blend (+93.2s..+706.2s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_house_301841608_d56a4c4, Collection Asset_massing_house_301841608_d56a4c4, 26/26 invisible native Cycles AREA lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 16/16 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Building world bounds X=[-897.417, -846.407], Y=[863.892, 903.270], Z=[-0.060, 10.760] accurately match Purdue GIS FID 757 and 2018 3DEP LiDAR heights with zero footprint regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
