@@ -1,0 +1,41 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_marwood_cooperative_fid827.blend",
+  "blend_sha256": "3cd93441223b6f62e1b1cd018fce291c1b5996b8bf60843e0591bdebb1a63eac",
+  "blend_mtime": 1796811378.868214,
+  "scene_name": "Building_massing_marwood_cooperative_fid827",
+  "collection_present": true,
+  "root_empty_present": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mesh_objects": 2,
+  "light_objects": 14,
+  "bad_visible_lights": [],
+  "leaked_cameras": 0,
+  "leaked_fonts": 0,
+  "packed_images": 12,
+  "unpacked_images": [],
+  "total_verts": 79754,
+  "total_faces": 19462,
+  "world_bounds_m": {
+    "x": [
+      777.574,
+      812.6465
+    ],
+    "y": [
+      -466.3911,
+      -424.4194
+    ],
+    "z": [
+      -0.05,
+      9.32
+    ]
+  },
+  "sat_overlap_count": 0,
+  "sat_overlaps_sample": [],
+  "glass_face_count": 243,
+  "blocked_glass_count": 0,
+  "blocked_glass_sample": []
+}
