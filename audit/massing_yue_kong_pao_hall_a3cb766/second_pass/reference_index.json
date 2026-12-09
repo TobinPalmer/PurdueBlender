@@ -2,7 +2,7 @@
   "building_id": "massing_yue_kong_pao_hall_a3cb766",
   "name": "Yue-Kong Pao Hall of Visual and Performing Arts (PAO)",
   "generated": "2026-12-09",
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior",
   "frames": {
     "campus_xy": "metres, +X east, +Y north; project conversion X=(lon+86.9137)*111412.84*cos(40.4274 deg), Y=(lat-40.4274)*111040.0; massing asset retains campus world coordinates directly (placement_origin_xy_m = null / identity).",
     "vertical_z": "metres above reference ground (187.334 m NAVD88 median outside footprint; South plaza +0.12 m, West Marsteller +0.20 m, North service -0.02 m, East Sheetz -0.64 m)."
@@ -361,6 +361,212 @@
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_west_bays_oblique.jpg",
       "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\pass2_web\\lps_purdue02-lg.jpg",
       "sha256": "a55458738ba94efe888b8a13d1a22cd013f0e09c479a1004a1ac7d0519e37493"
+    },
+    {
+      "id": "Rueff_galleries_floorplan_pdf",
+      "provider": "Purdue University, Patti and Rusty Rueff Galleries (Wayback Archive of RueffGalleriesFloorplan.pdf & Floor Plan.html)",
+      "url": "https://web.archive.org/web/2024id_/https://www.cla.purdue.edu/academic/rueffschool/rueffgalleries/Forms/RueffGalleriesFloorplan.pdf",
+      "page_url": "https://www.cla.purdue.edu/academic/rueffschool/rueffgalleries/Forms/Floor%20Plan.html",
+      "author": "Purdue University Galleries",
+      "license": "Purdue University official exhibitor floor plan & specifications (reference)",
+      "retrieved": "2026-12-09",
+      "captured": "ca. 2016-2024",
+      "faces_or_spaces": [
+        "Level 1 Patti and Rusty Rueff Galleries dimensioned floor plan: West Gallery (27'-9\" x 25'-3\"), East Gallery (24'-6 1/8\" x 41'-10\"), 11'-2\" partial center divider, 12.5-ft (3.81 m) drywall wall height, wood floors",
+        "Monumental Symmetrical Central Staircase (F01 -> F02): opposing lower flights along north concourse wall turning into twin parallel center flights on Bay 4 axis, plus 16'-0\" under-stair storage"
+      ],
+      "viewpoint": "Orthographic dimensioned architectural plan (north-up).",
+      "evidence_type": "measured (exact imperial ft-in gallery & central staircase dimensions)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_rueff_galleries_floorplan.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\interior_web\\rueff_RueffGalleriesFloorplan.pdf",
+      "sha256": "130e0ea4415fd4f4677a417df0e532c9a7892b33678a08f9ff02d2f7314aa09f"
+    },
+    {
+      "id": "Rueff_galleries_interior_photos",
+      "provider": "Purdue University Galleries / Rueff School of Design, Art, and Performance",
+      "url": "https://www.cla.purdue.edu/academic/rueffschool/galleries/images/PYP6.jpg",
+      "companion_url": "https://www.cla.purdue.edu/academic/rueffschool/rueffgalleries/images/Spring2016/UnderGradBanner.jpg",
+      "author": "Purdue University Galleries",
+      "license": "Purdue University official web asset (downscaled research comparison)",
+      "retrieved": "2026-12-09",
+      "captured": "2016 (Spring2016 UnderGradBanner) & ca. 2018-2024 (PYP6)",
+      "faces_or_spaces": [
+        "Interior of Patti and Rusty Rueff Galleries (F01): 12.5-ft white painted drywall walls with white baseboard, 45-degree diagonal natural maple hardwood strip flooring, white 2x2 ceiling with exhibition track lighting & movable white pedestals"
+      ],
+      "viewpoint": "Interior eye-level views across Rueff Galleries looking toward gallery passage and exhibition walls.",
+      "evidence_type": "corroboration (photographic verification of gallery finishes, floor-to-ceiling proportions, and lighting)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_rueff_galleries_photos.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\interior_web\\purdue_galleries_pyp6.jpg",
+      "sha256": "db95af954cb2d2849f525264867c11e8e5e1b28aa2238d9a4cad7186b6c92805"
+    },
+    {
+      "id": "PTF_p14_hansen_mennen_lobby",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, p. 14)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS / College of Liberal Arts",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Dorothy Runk Mennen Lobby (F01 SE behind E1-E3): dusty mauve curved theatre house wall, brushed silver 'NANCY T. HANSEN THEATRE' lettering, framed portrait, cherry/taupe soffit fascia, sage-grey carpet, green upholstered benches, and west portal looking into the sunlit 3-story South Concourse (buff floor tile & F02 balcony)",
+        "Nancy T. Hansen Theatre First Level Lobby & Orchestra Seating Plan (TICKETS box office, soundlocks, proscenium stage, crimson seats & cherry side reflectors)"
+      ],
+      "viewpoint": "Orthographic L1 theatre plan + eye-level photo in Mennen Lobby looking WNW toward South Concourse + house oblique photo.",
+      "evidence_type": "measured (plan layout + photographic interior materials)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_mennen_lobby_and_plan_p14.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p14.png",
+      "sha256": "c6d032f05385b0b6d8f9c6d8122cef92d5e1f6248267d4ed4a2e89d55036d454"
+    },
+    {
+      "id": "PTF_p15_p16_hansen_upper_and_gallery",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, pp. 15-16)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS / College of Liberal Arts",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Nancy T. Hansen Theatre Upper Seating Plan (p. 15: SOUND CONTROL mix desk, TECH AREAs, side loges) & Gallery Level Plan (p. 16: 3 overhead CATWALK bridges, FOLLOWSPOT, DIMMER ROOM, FLY GALLERY)",
+        "4 Jon Denker interior photos: upper gallery view toward proscenium, catwalk view toward glass-windowed Technical Control Booth (+17 ft) & crimson upper wall, fly gallery view toward auditorium, and followspot view"
+      ],
+      "viewpoint": "Orthographic upper/gallery theatre plans + elevated catwalk/gallery interior viewpoints.",
+      "evidence_type": "measured (catwalk, control booth, and fly gallery layout + finishes)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_upper_and_gallery_p15_p16.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p15.png",
+      "sha256": "e484fc113c8f8104749d8a6365ff5bb853462884c5325f5af0429ecc490aa4fb"
+    },
+    {
+      "id": "PTF_p18_hansen_auditorium_frontal",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, p. 18)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Nancy T. Hansen Theatre symmetrical view from proscenium stage looking south across all 300 crimson-upholstered seats, stepped aisles with warm step lights, cantilevered cherry-wood side loge boxes (201-212) & acoustic side reflectors, crimson upper wall band, rear glass Technical Control Booth, and black steel catwalks"
+      ],
+      "viewpoint": "Center of Hansen proscenium stage (approx u=74.2, v=25.5, z=1.6 m) looking due South (heading ~182 deg).",
+      "evidence_type": "measured (auditorium symmetry, tier rises, cherry/crimson/black material palette)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_auditorium_from_stage_p18.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p18.png",
+      "sha256": "120bc69b65c998f3f41f8335fc5135b49dc1ca3c9574d963bdc51bd9aa3c4408"
+    },
+    {
+      "id": "Hansen_seating_chart_2015",
+      "provider": "Purdue University Department of Theatre (Wayback Archive of Nancy_T_Hansen_Theatre_seating.pdf)",
+      "url": "https://web.archive.org/web/20150209033417id_/http://www.cla.purdue.edu:80/theatre/documents/Nancy%20T%20Hansen%20Theatre%20seating.pdf",
+      "author": "Purdue University College of Liberal Arts",
+      "license": "Purdue University official seating chart",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "2015-02-09 (Wayback snapshot)",
+      "faces_or_spaces": [
+        "Exact 300-seat breakdown of Nancy T. Hansen Theatre: Pit Row BB (17 seats), Lower Orchestra Rows A-F (145 seats across center + house left/right), Cross-Aisle ENTER 1 & 2, Upper Stadium Rows G-M (126 seats incl. 4 ADA spaces & Audio Control cutout), and 12 stepped side-wall loge chairs (201-212)"
+      ],
+      "viewpoint": "Plan-view seating diagram (stage at bottom).",
+      "evidence_type": "measured (exact 300-seat row & bank counts)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_hansen_seating_chart.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\Nancy_T_Hansen_Theatre_seating.pdf",
+      "sha256": "21ae208d75241d268d29cc23da85b5684822934a78ed7b874e1d458b11843050"
+    },
+    {
+      "id": "PTF_p20_mallett_lobby_and_theatre",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, p. 20)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Carole and Gordon Mallett Theatre Lobby (F01, u=54.5..62.5, v=37.8..40.2): curved deep royal-blue drum vestibule wall, silver 'CAROLE AND GORDON MALLETT THEATRE' lettering, donor portrait, cherry soundlock doors, glowing white circular ceiling oculus, ochre side walls & terracotta floor tile",
+        "Mallett Black-Box Studio interior (B1/B2): thrust stage & crimson seating risers, wrap-around black steel technical gallery (+14 ft = 4.27 m) & overhead walkable tension-wire grid (+20 ft = 6.10 m)"
+      ],
+      "viewpoint": "Eye-level corridor view looking north at Mallett drum lobby (u~58.5, v~34) + elevated west technical-gallery views.",
+      "evidence_type": "measured (Mallett drum lobby architecture, tension-wire grid & gallery finishes)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_mallett_lobby_and_theatre_p20.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p20.png",
+      "sha256": "aa313e3a6a1ae2ee7a83dbcfe67d8500e9d4a2fffa6536f9c5ea73bec786e445"
+    },
+    {
+      "id": "PTF_p09_p11_stage_door_and_l2_labs",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, pp. 9 & 11)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Loading Door to Hansen Stage (F01, u~78..82, v=36.2): ~5.5 m tall warm-maple acoustic sliding elephant door opening from backstage corridor onto trapped stage & crimson house",
+        "Lighting Design Lab C5 (F02, suspended black steel pipe grid & luminaires) & Costume Construction Lab C6 (F02, 2,250 sq ft: speckled blue-grey VCT floor, maple cutting tables, dress forms, 2x2 ceiling with linear strip lights & north window)"
+      ],
+      "viewpoint": "Interior eye-level views in backstage corridor, C5 Lighting Lab, and C6 Costume Shop.",
+      "evidence_type": "corroboration (photographic verification of backstage & F02 lab finishes)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_stage_door_and_l2_labs_p09_p11.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p11.png",
+      "sha256": "1f4327001540643c880de600bb347155e6e262e9d40bc7314fdf0affdd9a40d5"
+    },
+    {
+      "id": "PTF_p07_lower_recording_and_music_labs",
+      "provider": "Purdue University Department of Theatre (PurdueTheatreFacilities.pdf, p. 7)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Jon Denker, Purdue CAPS",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07 (indexed for interior 2026-12-09)",
+      "captured": "ca. 2006-2008",
+      "faces_or_spaces": [
+        "Lower Level (B = -4.88 m, documented under sp_render ground constraint): C1 Audio Recording Studio (910 sq ft, grand piano, oak floor, acoustic panels & curtains), C2 Recording Control Room (750 sq ft, mixing console, terracotta-orange double acoustic doors), and C3 Music Computer Lab (953 sq ft, MIDI/Mac workstations)"
+      ],
+      "viewpoint": "Interior eye-level views of below-grade audio and music technology rooms.",
+      "evidence_type": "corroboration (below-grade documentation per brief 1.5)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_lower_recording_and_music_labs_p07.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities_p7.png",
+      "sha256": "e4e584511a14743b7a4e51bc6b5fa05a3f2bfdeb35cb8a13014d3b6bc15e271a"
+    },
+    {
+      "id": "Purdue_UNS_2005_dedication_interiors",
+      "provider": "Purdue University News Service (Wayback Archive of 2005-09-12 Pao Hall Dedication Release & Press Photos)",
+      "url": "https://web.archive.org/web/20061008203746/http://news.uns.purdue.edu/html3month/2005/050912.Sigman.Pao.html",
+      "image_urls": [
+        "https://web.archive.org/web/20061008203746id_/http://news.uns.purdue.edu/images/+2005/pao-bust.jpg",
+        "https://web.archive.org/web/20061008203746id_/http://news.uns.purdue.edu/images/+2005/paohall-movement.jpg",
+        "https://web.archive.org/web/20061008203746id_/http://news.uns.purdue.edu/images/+2005/paohall-weaving.jpg"
+      ],
+      "author": "Purdue University News Service",
+      "license": "Purdue University press release photos (downscaled research comparison)",
+      "retrieved": "2026-12-09",
+      "captured": "2005-09-12",
+      "faces_or_spaces": [
+        "Bronze portrait bust of Sir Yue-Kong Pao on buff limestone pedestal in main concourse (pao-bust.jpg)",
+        "Double-height North Movement / Modern Dance Studio (PAO 1171 / north studio, u=31.5..49.8, v=39.2..50.95): dark charcoal Marley sprung floor, cherry-framed full mirror wall, sloped wood acoustic cove, cherry double doors, and 2 high F02 North paired 2-lite windows (paohall-movement.jpg)",
+        "F03 North Computerized Weaving & Textiles Studio: maple worktables, wooden floor looms, cream drywall, and paired 2-lite hopper windows along v=50.95 (paohall-weaving.jpg); release text verifies 28-ft Hansen proscenium, 65-ft grid, trapped stage, and Herbert & Janice Wilson Green Room"
+      ],
+      "viewpoint": "Interior press photographs from main concourse, double-height north movement/dance studio, and 3rd-floor north weaving studio.",
+      "evidence_type": "measured (proves interior frames & proportions of F02/F03 North paired windows, Marley/mirror studio finishes, and Pao bust)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/int_uns_2005_dedication_studios_bust.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\interior_web\\uns_2005_movement.jpg",
+      "sha256": "eed96a4737d7a8c23f2ecf8bae933dd030c5a6819e6ff25647e32c68d8370172"
+    },
+    {
+      "id": "Purdue_OEP_PAO_BEP_and_Rueff_Specs_2026",
+      "provider": "Purdue Office of Emergency Preparedness (BEP) & CLA Rueff School Program / Directory Pages",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/pao/",
+      "related_urls": [
+        "https://www.cla.purdue.edu/academic/rueffschool/dance/index.html",
+        "https://www.cla.purdue.edu/academic/rueffschool/dance/performance/index.html",
+        "https://www.cla.purdue.edu/academic/rueffschool/directory/index.html"
+      ],
+      "author": "Purdue University OEP & College of Liberal Arts",
+      "license": "Public official Purdue safety and academic documentation",
+      "retrieved": "2026-12-09",
+      "captured": "2025-10-15 / 2026",
+      "faces_or_spaces": [
+        "Official PAO Building Emergency Plan: confirms 4 floors (3 above-ground floors + large basement), main-floor exit counts (4 south, 1 east, 1 west, north exits to loading/work court, plus basement-to-dock stairwell just east of elevator), PAO 1190 Admin, PAO 1114/B121 Building Deputy, and PAO 3121F Slide Library",
+        "Dance Program & Directory room-use zoning: two 2,400 sq ft sprung-wood dance studios (PAO 1179 100-seat Dance Studio Theatre & PAO 1171 Modern Dance Studio) and 60+ room assignments across B121-B197, 1107-1190, 2101-2197, and 3119-3169"
+      ],
+      "viewpoint": "Official building emergency plan & room-use schedules (HTML saved in cache).",
+      "evidence_type": "measured (floor count, emergency egress verification, dance studio square footage, and per-floor room numbering)",
+      "local_path": null,
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\interior_web\\oep_pao.html"
     }
   ]
 }
