@@ -287,6 +287,65 @@ def make_directory():
     im.save(TEX_DIR / "tex_harr_directory.png")
 
 
+def make_dorm_board():
+    im = Image.new("RGBA", (1024, 640), (172, 128, 82, 255))
+    dr = ImageDraw.Draw(im)
+    for x in range(16, 1008, 22):
+        for y in range(16, 624, 22):
+            dr.rectangle((x, y, x + 3, y + 3), fill=(146, 104, 62, 255))
+    # Student weekly class schedule card (left)
+    dr.rectangle((48, 52, 505, 588), fill=(250, 250, 246, 255), outline=(90, 96, 108, 255), width=3)
+    dr.ellipse((266, 60, 286, 80), fill=(36, 98, 178, 255))
+    dr.rectangle((48, 92, 505, 148), fill=(24, 24, 28, 255))
+    draw_centered(dr, 276, 106, "FALL CLASS SCHEDULE", font(28, True), (218, 194, 140, 255))
+    sched = [
+        ("MWF  9:30", "ME 270 Statics — WALC 1055"),
+        ("MWF 11:30", "MA 265 Linear Algebra — PHYS"),
+        ("TTh  1:30", "CS 240 C Programming — LWSN"),
+        ("TTh  3:30", "ECON 251 Micro — KRAN"),
+        ("Wed  7:30", "Study Group — Harrison 1F"),
+    ]
+    for i, (tm, cl) in enumerate(sched):
+        yy = 176 + i * 76
+        dr.text((70, yy), tm, font=font(22, True), fill=(158, 38, 42, 255))
+        dr.text((70, yy + 30), cl, font=font(20, False), fill=(38, 42, 50, 255))
+    # Purdue Football & Ross-Ade ticket stub (top-right)
+    dr.rectangle((545, 56, 976, 295), fill=(24, 24, 28, 255), outline=(207, 185, 145, 255), width=5)
+    dr.ellipse((750, 64, 770, 84), fill=(218, 194, 140, 255))
+    draw_centered(dr, 760, 102, "PURDUE FOOTBALL", font(34, True), (225, 202, 148, 255))
+    draw_centered(dr, 760, 152, "ROSS-ADE STADIUM  •  STUDENT SECTION", font(19, True), (240, 240, 240, 255))
+    draw_centered(dr, 760, 198, "SAT 3:30 PM  •  BOILER UP!", font(26, True), (235, 198, 108, 255))
+    # Sticky notes & campus postcard (bottom-right)
+    dr.rectangle((545, 330, 745, 578), fill=(252, 238, 152, 255), outline=(188, 174, 92, 255), width=3)
+    dr.ellipse((635, 338, 655, 358), fill=(185, 34, 34, 255))
+    draw_centered(dr, 645, 378, "TO DO:", font(24, True), (32, 32, 36, 255))
+    for i, ln in enumerate(["• Lab 4 Report", "• Call Mom", "• Laundry Sun", "• Grille w/ Roomie"]):
+        dr.text((562, 422 + i * 34), ln, font=font(19, False), fill=(44, 44, 48, 255))
+    dr.rectangle((775, 330, 976, 578), fill=(226, 240, 252, 255), outline=(92, 128, 168, 255), width=3)
+    dr.ellipse((865, 338, 885, 358), fill=(42, 138, 72, 255))
+    draw_centered(dr, 875, 380, "HARRISON", font(26, True), (24, 48, 86, 255))
+    draw_centered(dr, 875, 418, "ROOM N314", font(24, True), (156, 38, 42, 255))
+    draw_centered(dr, 875, 474, "Go Boilers!", font(24, False), (42, 54, 68, 255))
+    im.save(TEX_DIR / "tex_harr_dorm_board.png")
+
+
+def make_boilerexpress():
+    im = Image.new("RGBA", (512, 640), (22, 28, 38, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle((16, 16, 496, 624), outline=(207, 185, 145, 255), width=6)
+    dr.rectangle((30, 30, 482, 135), fill=(207, 185, 145, 255))
+    draw_centered(dr, 256, 50, "BOILEREXPRESS", font(44, True), (18, 18, 22, 255))
+    draw_centered(dr, 256, 100, "LAUNDRY CARD KIOSK", font(20, True), (36, 34, 30, 255))
+    dr.rectangle((48, 168, 464, 430), fill=(32, 48, 72, 255), outline=(140, 170, 205, 255), width=4)
+    draw_centered(dr, 256, 205, "TAP PURDUE ID CARD", font(28, True), (245, 248, 252, 255))
+    draw_centered(dr, 256, 265, "Wash Cycle: $1.75", font(24, False), (225, 204, 158, 255))
+    draw_centered(dr, 256, 312, "Dry Cycle:  $1.50", font(24, False), (225, 204, 158, 255))
+    draw_centered(dr, 256, 366, "SELECT MACHINE #1–#13", font(22, True), (132, 224, 168, 255))
+    dr.rectangle((96, 470, 416, 560), fill=(185, 156, 98, 255))
+    draw_centered(dr, 256, 498, "START CYCLE", font(30, True), (18, 18, 22, 255))
+    im.save(TEX_DIR / "tex_harr_boilerexpress.png")
+
+
 def main():
     make_front_desk()
     make_grille_sign()
@@ -302,7 +361,9 @@ def main():
     make_exit_sign()
     make_room_plaque()
     make_directory()
-    print(f"Generated 14 crisp TrueType RGBA textures in {TEX_DIR}")
+    make_dorm_board()
+    make_boilerexpress()
+    print(f"Generated 16 crisp TrueType RGBA textures in {TEX_DIR}")
 
 
 if __name__ == "__main__":

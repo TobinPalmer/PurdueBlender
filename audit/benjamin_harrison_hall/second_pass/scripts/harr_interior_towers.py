@@ -7,6 +7,7 @@ from harr_core import (
     add_gooseneck_faucet,
     add_curved_chair,
     add_open_laptop,
+    add_beveled_box,
 )
 from harr_exterior import (
     TOWER_X0, TOWER_X1, NT_Y0, NT_Y1, ST_Y0, ST_Y1,
@@ -25,13 +26,13 @@ def _add_dorm_bed(mb, cx, cy, z0, head_dir="+x", duvet="HARR_BeddingNavy"):
         mx0, mx1 = min(hx1, fx1), max(hx0, fx0)
         mb.add_box(mx0, mx1, y0 + 0.02, y1 - 0.02, z0 + 0.34, z0 + 0.44, "HARR_OakWood")
         mb.add_box(mx0 + 0.02, mx1 - 0.02, y0 + 0.03, y1 - 0.03, z0 + 0.44, z0 + 0.62, "HARR_WhiteGloss")
-        # Duvet covering lower 72% & plump pillow at headboard
+        # Duvet covering lower 72% & plump beveled pillow at headboard
         if head_dir == "+x":
-            mb.add_box(mx0 + 0.02, mx1 - 0.48, y0 + 0.025, y1 - 0.025, z0 + 0.62, z0 + 0.66, duvet)
-            mb.add_box(mx1 - 0.44, mx1 - 0.08, y0 + 0.10, y1 - 0.10, z0 + 0.62, z0 + 0.76, "HARR_WhiteGloss")
+            add_beveled_box(mb, mx0 + 0.02, mx1 - 0.48, y0 + 0.025, y1 - 0.025, z0 + 0.62, z0 + 0.67, 0.02, duvet)
+            add_beveled_box(mb, mx1 - 0.44, mx1 - 0.08, y0 + 0.10, y1 - 0.10, z0 + 0.62, z0 + 0.77, 0.055, "HARR_WhiteGloss")
         else:
-            mb.add_box(mx0 + 0.48, mx1 - 0.02, y0 + 0.025, y1 - 0.025, z0 + 0.62, z0 + 0.66, duvet)
-            mb.add_box(mx0 + 0.08, mx0 + 0.44, y0 + 0.10, y1 - 0.10, z0 + 0.62, z0 + 0.76, "HARR_WhiteGloss")
+            add_beveled_box(mb, mx0 + 0.48, mx1 - 0.02, y0 + 0.025, y1 - 0.025, z0 + 0.62, z0 + 0.67, 0.02, duvet)
+            add_beveled_box(mb, mx0 + 0.08, mx0 + 0.44, y0 + 0.10, y1 - 0.10, z0 + 0.62, z0 + 0.77, 0.055, "HARR_WhiteGloss")
     else:
         x0, x1, y0, y1 = cx - 0.49, cx + 0.49, cy - 1.02, cy + 1.02
         hy0, hy1 = (y1 - 0.06, y1) if head_dir == "+y" else (y0, y0 + 0.06)
@@ -42,11 +43,11 @@ def _add_dorm_bed(mb, cx, cy, z0, head_dir="+x", duvet="HARR_BeddingNavy"):
         mb.add_box(x0 + 0.02, x1 - 0.02, my0, my1, z0 + 0.34, z0 + 0.44, "HARR_OakWood")
         mb.add_box(x0 + 0.03, x1 - 0.03, my0 + 0.02, my1 - 0.02, z0 + 0.44, z0 + 0.62, "HARR_WhiteGloss")
         if head_dir == "+y":
-            mb.add_box(x0 + 0.025, x1 - 0.025, my0 + 0.02, my1 - 0.48, z0 + 0.62, z0 + 0.66, duvet)
-            mb.add_box(x0 + 0.10, x1 - 0.10, my1 - 0.44, my1 - 0.08, z0 + 0.62, z0 + 0.76, "HARR_WhiteGloss")
+            add_beveled_box(mb, x0 + 0.025, x1 - 0.025, my0 + 0.02, my1 - 0.48, z0 + 0.62, z0 + 0.67, 0.02, duvet)
+            add_beveled_box(mb, x0 + 0.10, x1 - 0.10, my1 - 0.44, my1 - 0.08, z0 + 0.62, z0 + 0.77, 0.055, "HARR_WhiteGloss")
         else:
-            mb.add_box(x0 + 0.025, x1 - 0.025, my0 + 0.48, my1 - 0.02, z0 + 0.62, z0 + 0.66, duvet)
-            mb.add_box(x0 + 0.10, x1 - 0.10, my0 + 0.08, my0 + 0.44, z0 + 0.62, z0 + 0.76, "HARR_WhiteGloss")
+            add_beveled_box(mb, x0 + 0.025, x1 - 0.025, my0 + 0.48, my1 - 0.02, z0 + 0.62, z0 + 0.67, 0.02, duvet)
+            add_beveled_box(mb, x0 + 0.10, x1 - 0.10, my0 + 0.08, my0 + 0.44, z0 + 0.62, z0 + 0.77, 0.055, "HARR_WhiteGloss")
 
 
 def _add_dorm_desk(mb, cx, cy, z0, facing="+x"):
@@ -82,9 +83,9 @@ def _furnish_double_dorm(mb, x0, x1, y0, y1, z0, door_on_south=True):
         # Built-in oak wardrobe closet + dresser near corridor wall
         mb.add_box(x0 + 0.06, x0 + 0.62, y0 + 0.08, y0 + 0.92, z0, z0 + 2.05, "HARR_DarkWalnut")
         mb.add_box(x1 - 0.62, x1 - 0.06, y0 + 0.08, y0 + 0.92, z0, z0 + 2.05, "HARR_DarkWalnut")
-        # Purdue Bell Tower poster on West wall & Cork Bulletin Board on East wall (clearly visible in int_10!)
+        # Purdue Bell Tower poster on West wall & Unique Student Schedule Corkboard on East wall!
         add_framed_art(mb, "+x", x0 + 0.02, y1 - 1.55, z0 + 1.48, 0.72, 0.94, "HARR_Tex_DormPoster", frame_mat="HARR_DarkWalnut")
-        add_framed_art(mb, "-x", x1 - 0.02, y1 - 1.55, z0 + 1.48, 0.96, 0.64, "HARR_Tex_CorkBoard", frame_mat="HARR_OakWood")
+        add_framed_art(mb, "-x", x1 - 0.02, y1 - 1.55, z0 + 1.48, 0.96, 0.64, "HARR_Tex_DormBoard", frame_mat="HARR_OakWood")
     else:
         # Exterior window on South (y0), corridor door on North (y1)
         _add_dorm_bed(mb, x0 + 0.58, y0 + 1.25, z0, head_dir="-y", duvet="HARR_BeddingBurg")
@@ -94,7 +95,11 @@ def _furnish_double_dorm(mb, x0, x1, y0, y1, z0, door_on_south=True):
         mb.add_box(x0 + 0.06, x0 + 0.62, y1 - 0.92, y1 - 0.08, z0, z0 + 2.05, "HARR_DarkWalnut")
         mb.add_box(x1 - 0.62, x1 - 0.06, y1 - 0.92, y1 - 0.08, z0, z0 + 2.05, "HARR_DarkWalnut")
         add_framed_art(mb, "+x", x0 + 0.02, y0 + 1.55, z0 + 1.48, 0.72, 0.94, "HARR_Tex_DormPoster", frame_mat="HARR_DarkWalnut")
-        add_framed_art(mb, "-x", x1 - 0.02, y0 + 1.55, z0 + 1.48, 0.96, 0.64, "HARR_Tex_CorkBoard", frame_mat="HARR_OakWood")
+        add_framed_art(mb, "-x", x1 - 0.02, y0 + 1.55, z0 + 1.48, 0.96, 0.64, "HARR_Tex_DormBoard", frame_mat="HARR_OakWood")
+    # Visible flush-mounted ceiling LED troffer centered in every dorm room!
+    zc_r = z0 + FL_H - 0.20
+    mb.add_box(cx - 0.45, cx + 0.45, cy - 0.24, cy + 0.24, zc_r - 0.025, zc_r - 0.002, "HARR_AlumFrame")
+    mb.add_box(cx - 0.41, cx + 0.41, cy - 0.20, cy + 0.20, zc_r - 0.032, zc_r - 0.025, "HARR_LampGlow")
 
 
 def _build_tower_structural_floors(mb, is_north):
@@ -137,17 +142,24 @@ def _build_showcase_floor3_north(mb):
         mb.add_box(tx - 0.55, tx + 0.55, 36.60, 37.10, zc - 0.085, zc - 0.062, "HARR_AlumFrame")
         mb.add_box(tx - 0.50, tx + 0.50, 36.64, 37.06, zc - 0.092, zc - 0.085, "HARR_LampGlow")
 
-    # 2. Clean Drywall Inner Liners + Crisp Aluminum Interior Window Reveal Jambs (0 raw exterior brick visible in int_10/int_11!)
+    # 2. Clean Drywall Inner Liners along ALL 4 exterior walls of Floor 3 (North, South, East & West end walls -> ZERO raw brick!)
     f3_ops = [(bc - BAY_W * 0.5, bc + BAY_W * 0.5, z0 + 0.86, zc - 0.06) for bc in BAY_CENTERS]
     add_wall_with_openings(mb, "y", y1 - 0.04, 0.04, x0, x1, z0, zc - 0.06, f3_ops, "HARR_Drywall")
     add_wall_with_openings(mb, "y", y0, 0.04, x0, x1, z0, zc - 0.06, f3_ops, "HARR_Drywall")
+    # East & West corridor end-wall drywall liners punched strictly around single end-wall window ribbon (NT_Y1-5.10..NT_Y1-3.60)
+    end_op = [(NT_Y1 - 5.10, NT_Y1 - 3.60, z0 + 0.86, zc - 0.06)]
+    add_wall_with_openings(mb, "x", x1 - 0.04, 0.04, y0 + 0.04, y1 - 0.04, z0, zc - 0.06, end_op, "HARR_Drywall")
+    add_wall_with_openings(mb, "x", x0, 0.04, y0 + 0.04, y1 - 0.04, z0, zc - 0.06, end_op, "HARR_Drywall")
+    for xa_r, xb_r in ((x1 - 0.04, TOWER_X1 - 0.24), (TOWER_X0 + 0.24, x0 + 0.04)):
+        mb.add_box(xa_r, xb_r, NT_Y1 - 5.10, NT_Y1 - 5.06, z0 + 0.86, zc - 0.06, "HARR_Drywall")
+        mb.add_box(xa_r, xb_r, NT_Y1 - 3.64, NT_Y1 - 3.60, z0 + 0.86, zc - 0.06, "HARR_Drywall")
+        mb.add_box(xa_r, xb_r, NT_Y1 - 5.06, NT_Y1 - 3.64, z0 + 0.86, z0 + 0.90, "HARR_Limestone")
     for bc in BAY_CENTERS:
         ba, bb = bc - BAY_W * 0.5, bc + BAY_W * 0.5
-        # Inner reveal trims spanning drywall face to exterior aluminum frame (strictly clear of glass -> 0 SAT!)
         for ya_r, yb_r in ((y1 - 0.04, NT_Y1 - 0.24), (NT_Y0 + 0.24, y0 + 0.04)):
             mb.add_box(ba, ba + 0.035, ya_r, yb_r, z0 + 0.86, zc - 0.06, "HARR_Drywall")
             mb.add_box(bb - 0.035, bb, ya_r, yb_r, z0 + 0.86, zc - 0.06, "HARR_Drywall")
-            mb.add_box(ba + 0.035, bb - 0.035, ya_r, yb_r, z0 + 0.86, z0 + 0.90, "HARR_Limestone")  # crisp interior window sill!
+            mb.add_box(ba + 0.035, bb - 0.035, ya_r, yb_r, z0 + 0.86, z0 + 0.90, "HARR_Limestone")
 
     # 3. Partition Bay X-Boundaries (strictly at midpoints between window ribbons!)
     # BAY_CENTERS[i] = -27.40 + i * 4.09 -> midpoints = -25.355 + i * 4.09
@@ -230,6 +242,10 @@ def _build_showcase_floor3_north(mb):
         add_curved_chair(mb, dx, 34.05, zl, facing="-y", seat_mat="HARR_ChairBlue")
         add_open_laptop(mb, dx, 32.85, zl + 0.77, facing="-y")
     add_framed_art(mb, "-x", 23.62, 33.30, z0 + 1.48, 2.20, 1.10, "HARR_Tex_Whiteboard", frame_mat="HARR_AlumFrame")
+    # 2 visible flush-mounted LED ceiling troffers in Floor 3 Courtyard Lounge!
+    for lx_t in (18.4, 21.8):
+        mb.add_box(lx_t - 0.55, lx_t + 0.55, 33.05, 33.55, zc - 0.085, zc - 0.062, "HARR_AlumFrame")
+        mb.add_box(lx_t - 0.50, lx_t + 0.50, 33.09, 33.51, zc - 0.092, zc - 0.085, "HARR_LampGlow")
 
     # 6. Floor 3 Tower Community Restroom (tile floor overlay z0+0.008..0.020, all fixtures grounded on zr=z0+0.020 -> 0 SAT!)
     mb.add_box(-13.00, -4.98, 38.00, 42.80, z0 + 0.008, z0 + 0.020, "HARR_TileFloor")

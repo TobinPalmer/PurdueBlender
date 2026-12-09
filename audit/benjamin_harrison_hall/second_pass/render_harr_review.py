@@ -348,17 +348,17 @@ def render_views():
         ("ext_08_oblique_se_hero.png",         ( 88.0, -82.0, 34.0), (  6.0,  -4.0,  8.5), 28.0, None, 0.0),
         ("ext_09_oblique_ne_hero.png",         ( 88.0,  82.0, 34.0), (  6.0,   4.0,  8.5), 28.0, None, 0.0),
         ("ext_10_oblique_nw_rooftops.png",     (-88.0,  82.0, 38.0), (  2.0,   2.0, 10.5), 28.0, None, 0.10),
-        ("ext_11_aerial_top_north_up.png",     (  2.0,   0.0,140.0), (  2.0,   0.0,  8.0), None, 152.0, 0.0),
+        ("ext_11_aerial_top_north_up.png",     (  2.0,   0.0,150.0), (  2.0,   0.0,  8.0), None, 164.0, 0.0),
 
         # --- 11 INTERIOR SHOWCASE VIEWS (1F Commons + Floor 3 North Tower!) ---
         ("int_01_main_lobby_front_desk.png",   ( 20.5,  10.8,  2.3), (  9.5,  14.5,  2.0), 20.0, None, 0.45),
         ("int_02_lobby_piano_lounge.png",      ( 15.2,   4.2,  2.3), ( 22.8,  13.2,  1.6), 20.0, None, 0.45),
         ("int_03_harrison_grille_counter.png", ( 20.5,  -7.5,  2.3), (  9.5,  -3.6,  2.0), 20.0, None, 0.45),
         ("int_04_harrison_grille_booths.png",  ( 14.5, -17.5,  2.3), ( 24.5,  -8.0,  1.7), 20.0, None, 0.40),
-        ("int_05_cavalier_rec_billiards.png",  ( -1.5, -16.8,  2.4), ( -7.8,  -8.5,  1.6), 20.0, None, 0.45),
+        ("int_05_cavalier_rec_billiards.png",  (-11.4, -17.2,  2.35),( -2.2,  -7.0,  1.55), 18.0, None, 0.45),
         ("int_06_study_commons_music.png",     (  5.5,  15.5,  2.4), ( -6.5,   4.5,  1.7), 20.0, None, 0.45),
         ("int_07_central_laundry.png",         (-14.2,  -2.2,  2.3), (-22.5,   4.8,  1.6), 20.0, None, 0.45),
-        ("int_08_restroom_1f_ada.png",         (-17.8,  11.6,  2.05),(-23.6,  13.2,  1.42), 16.0, None, 0.45),
+        ("int_08_restroom_1f_ada.png",         (-15.0,  13.6,  2.00),(-22.6,  12.0,  1.38), 14.2, None, 0.45),
         ("int_09_f3_corridor_elevators.png",   (  1.5,  36.85, 7.3), ( 14.0,  36.85, 7.1), 20.0, None, 0.45),
         ("int_10_f3_dorm_room_n314.png",       (  1.2,  38.45, 7.25),(  1.2,  42.50, 6.85), 18.0, None, 0.45),
         ("int_11_f3_courtyard_lounge.png",     ( 16.5,  35.10, 7.30),( 22.8,  32.60, 6.85), 18.0, None, 0.45),
@@ -383,7 +383,7 @@ def render_views():
     if gnd_tmp:
         gnd_tmp.hide_render = True
     cutaways = [
-        ("plan_01_floor1_commons_cutaway.png", dict(z_cut=4.80, cam_loc=(2.0, 0.0, 105.0), cam_tgt=(2.0, 0.0, 1.5), ortho_scale=138.0)),
+        ("plan_01_floor1_commons_cutaway.png", dict(z_cut=4.80, cam_loc=(2.0, 0.0, 118.0), cam_tgt=(2.0, 0.0, 1.5), ortho_scale=156.0)),
         ("plan_02_floor3_north_tower_cutaway.png", dict(z_cut=7.65, z_min_cut=5.45, cam_loc=(3.0, 36.8, 55.0), cam_tgt=(3.0, 36.8, 6.2), ortho_scale=76.0)),
         ("plan_03_section_oblique_commons.png", dict(z_cut=4.80, cam_loc=(56.0, -36.0, 38.0), cam_tgt=(4.0, 0.0, 1.5), lens=28.0)),
     ]

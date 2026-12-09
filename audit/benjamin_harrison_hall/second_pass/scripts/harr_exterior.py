@@ -478,17 +478,39 @@ def _build_site_and_landscape(mb):
     add_hedge_row(mb, 36.45, 37.65, 31.2, 36.8, 0.0, h=0.88, seed=5)
     add_hedge_row(mb, 36.45, 37.65, -36.8, -31.2, 0.0, h=0.88, seed=7)
 
-    # Black U-loop bike racks + detailed bicycles beside North Tower East wall (strictly east of walkway -> 0 SAT!)
+    # Black U-loop bike racks + realistic hollow-rim bicycles beside North Tower East wall (zero solid grey discs!)
     mb.add_box(38.55, 42.20, 31.50, 42.20, -0.015, 0.025, "HARR_Concrete")
     for k in range(6):
         yb = 32.5 + k * 1.65
-        mb.add_cyl(39.2, yb, 0.025, 0.025, 0.80, "HARR_DarkSteel", segs=8)
-        mb.add_cyl(40.0, yb, 0.025, 0.025, 0.80, "HARR_DarkSteel", segs=8)
-        mb.add_box(39.18, 40.02, yb - 0.025, yb + 0.025, 0.80, 0.85, "HARR_DarkSteel")
+        mb.add_cyl(39.2, yb, 0.024, 0.025, 0.80, "HARR_DarkSteel", segs=8)
+        mb.add_cyl(40.0, yb, 0.024, 0.025, 0.80, "HARR_DarkSteel", segs=8)
+        mb.add_box(39.18, 40.02, yb - 0.024, yb + 0.024, 0.80, 0.85, "HARR_DarkSteel")
         if k % 2 == 0:
-            mb.add_cyl(38.95, yb + 0.22, 0.31, yb + 0.28, 0.34, "HARR_DarkSteel", segs=12, axis="y")
-            mb.add_cyl(40.15, yb + 0.22, 0.31, yb + 0.28, 0.34, "HARR_DarkSteel", segs=12, axis="y")
-            mb.add_box(38.95, 40.15, yb + 0.23, yb + 0.27, 0.62, 0.67, "HARR_BlueSpandrel")
+            # Hollow 12-segment thin rubber tire/rim rings (r=0.31, tire thickness 0.032m!) + tubular frame & handlebars
+            by_w = yb + 0.25
+            for wx in (38.95, 40.15):
+                r_o, r_i = 0.32, 0.275
+                yc0, yc1 = by_w - 0.022, by_w + 0.022
+                for si in range(12):
+                    a0 = 2.0 * math.pi * si / 12.0
+                    a1 = 2.0 * math.pi * ((si + 1) % 12) / 12.0
+                    c0, s0, c1, s1 = math.cos(a0), math.sin(a0), math.cos(a1), math.sin(a1)
+                    # Outer tire face, inner rim face & left/right sidewalls
+                    mb.add_quad((wx + r_o * c0, yc0, 0.345 + r_o * s0), (wx + r_o * c1, yc0, 0.345 + r_o * s1),
+                                (wx + r_o * c1, yc1, 0.345 + r_o * s1), (wx + r_o * c0, yc1, 0.345 + r_o * s0), "HARR_DarkSteel")
+                    mb.add_quad((wx + r_i * c1, yc0, 0.345 + r_i * s1), (wx + r_i * c0, yc0, 0.345 + r_i * s0),
+                                (wx + r_i * c0, yc1, 0.345 + r_i * s0), (wx + r_i * c1, yc1, 0.345 + r_i * s1), "HARR_AlumFrame")
+                    mb.add_quad((wx + r_i * c0, yc0, 0.345 + r_i * s0), (wx + r_o * c0, yc0, 0.345 + r_o * s0),
+                                (wx + r_o * c1, yc0, 0.345 + r_o * s1), (wx + r_i * c1, yc0, 0.345 + r_i * s1), "HARR_DarkSteel")
+                    mb.add_quad((wx + r_o * c0, yc1, 0.345 + r_o * s0), (wx + r_i * c0, yc1, 0.345 + r_i * s0),
+                                (wx + r_i * c1, yc1, 0.345 + r_i * s1), (wx + r_o * c1, yc1, 0.345 + r_o * s1), "HARR_DarkSteel")
+            # Slim bike frame top tube strictly between seat & head tubes (0 SAT!), seat post + saddle & handlebars
+            fmat = "HARR_BlueSpandrel" if k == 0 else ("HARR_FireRed" if k == 2 else "HARR_BeddingGold")
+            mb.add_box(39.37, 40.03, by_w - 0.015, by_w + 0.015, 0.68, 0.72, fmat)        # top tube (clear of posts!)
+            mb.add_cyl(39.35, by_w, 0.016, 0.36, 0.88, fmat, segs=6)                       # seat tube
+            mb.add_box(39.25, 39.46, by_w - 0.06, by_w + 0.06, 0.88, 0.92, "HARR_DarkSteel")  # saddle
+            mb.add_cyl(40.05, by_w, 0.016, 0.36, 0.90, fmat, segs=6)                       # head/fork stem
+            mb.add_box(40.02, 40.08, by_w - 0.24, by_w + 0.24, 0.90, 0.94, "HARR_Chrome")  # handlebars ON TOP of stem
 
     # Mature deciduous campus shade trees in mulched beds on East MacArthur Quad & South/North lawns
     tree_specs = [
