@@ -1,0 +1,668 @@
+{
+  "asset_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+  "asset_sha256": "6db3576f1a1be8fb0e44de513755afc2e4337224f501c90b1d51e49af67ffd39",
+  "asset_bytes": 2284429,
+  "blender_version": "5.3.1",
+  "scene_name": "Building_alpha_chi_omega_fid765",
+  "collections": [
+    "Asset_alpha_chi_omega_fid765"
+  ],
+  "root_objects": [
+    "AssetRoot_alpha_chi_omega_fid765"
+  ],
+  "object_count": 67,
+  "mesh_count": 11,
+  "light_count": 55,
+  "invisible_lights": 55,
+  "total_verts": 59457,
+  "total_faces": 45873,
+  "pre_render_cameras": 0,
+  "pre_render_fonts": 0,
+  "pre_render_libraries": 0,
+  "packed_images": [
+    "AXO_Tex_carnation",
+    "AXO_Tex_centennial",
+    "AXO_Tex_chalkboard",
+    "AXO_Tex_chevron",
+    "AXO_Tex_composite",
+    "AXO_Tex_crest",
+    "AXO_Tex_exit_sign",
+    "AXO_Tex_lyre_wall",
+    "AXO_Tex_monitor_ui",
+    "AXO_Tex_persian_rug",
+    "AXO_Tex_purdue_art",
+    "AXO_Tex_triptych"
+  ],
+  "unpacked_images": [],
+  "massing_leaks": [],
+  "local_bounds_m": {
+    "x": [
+      -17.2355,
+      19.8835
+    ],
+    "y": [
+      -20.0414,
+      17.105
+    ],
+    "z": [
+      0.0,
+      12.14
+    ]
+  },
+  "sat_4mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "sat_6mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "sat_samples": [],
+  "closed_shells_total": 4685,
+  "closed_shells_inverted": 5,
+  "inverted_samples": [
+    {
+      "obj": "AXO_F2_Structure",
+      "faces": 6,
+      "vol": -8e-06,
+      "center": [
+        -8.059,
+        -12.45,
+        4.61
+      ]
+    },
+    {
+      "obj": "AXO_F2_Structure",
+      "faces": 6,
+      "vol": -8e-06,
+      "center": [
+        -5.897,
+        -11.836,
+        4.61
+      ]
+    },
+    {
+      "obj": "AXO_F2_Structure",
+      "faces": 6,
+      "vol": -8e-06,
+      "center": [
+        12.072,
+        6.955,
+        4.61
+      ]
+    },
+    {
+      "obj": "AXO_F2_Structure",
+      "faces": 6,
+      "vol": -8e-06,
+      "center": [
+        -7.865,
+        7.648,
+        4.61
+      ]
+    },
+    {
+      "obj": "AXO_F3_Structure",
+      "faces": 6,
+      "vol": -8e-06,
+      "center": [
+        -8.35,
+        5.838,
+        7.91
+      ]
+    }
+  ],
+  "furnishing_islands_total": 2689,
+  "floating_groups_gt18mm_count": 20,
+  "floating_groups_gt18mm": [
+    {
+      "obj": "AXO_F1_Furnishings",
+      "min_dist_m": 0.0206,
+      "center": [
+        6.089,
+        0.507,
+        2.07
+      ],
+      "size": [
+        0.817,
+        0.783,
+        0.84
+      ],
+      "mats": [
+        "AXO_Art_Composite2026",
+        "AXO_Wood_DarkWalnut"
+      ]
+    },
+    {
+      "obj": "AXO_F1_Furnishings",
+      "min_dist_m": 0.0345,
+      "center": [
+        -7.561,
+        -17.862,
+        2.37
+      ],
+      "size": [
+        0.856,
+        0.82,
+        0.824
+      ],
+      "mats": [
+        "AXO_Art_PurduePrint",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F1_Furnishings",
+      "min_dist_m": 0.0245,
+      "center": [
+        11.395,
+        6.779,
+        2.1
+      ],
+      "size": [
+        0.815,
+        0.78,
+        0.836
+      ],
+      "mats": [
+        "AXO_Art_Composite2026",
+        "AXO_Wood_DarkWalnut"
+      ]
+    },
+    {
+      "obj": "AXO_F1_Furnishings",
+      "min_dist_m": 0.0445,
+      "center": [
+        -15.304,
+        7.371,
+        2.17
+      ],
+      "size": [
+        1.422,
+        1.485,
+        2.034
+      ],
+      "mats": [
+        "AXO_Art_ChalkboardMural",
+        "AXO_Wood_DarkWalnut"
+      ]
+    },
+    {
+      "obj": "AXO_F1_Furnishings",
+      "min_dist_m": 0.0245,
+      "center": [
+        -7.096,
+        6.904,
+        2.15
+      ],
+      "size": [
+        1.037,
+        0.993,
+        0.984
+      ],
+      "mats": [
+        "AXO_Art_PurduePrint",
+        "AXO_Wood_DarkWalnut"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.0245,
+      "center": [
+        -5.084,
+        5.173,
+        5.37
+      ],
+      "size": [
+        0.572,
+        0.548,
+        1.01
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.0529,
+      "center": [
+        -5.199,
+        -17.699,
+        5.37
+      ],
+      "size": [
+        0.496,
+        0.517,
+        0.894
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.0445,
+      "center": [
+        17.619,
+        6.162,
+        5.37
+      ],
+      "size": [
+        0.496,
+        0.517,
+        0.894
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.933,
+      "center": [
+        9.189,
+        0.587,
+        5.37
+      ],
+      "size": [
+        0.517,
+        0.496,
+        0.894
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.933,
+      "center": [
+        -3.896,
+        -2.099,
+        5.37
+      ],
+      "size": [
+        0.496,
+        0.517,
+        0.894
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.0555,
+      "center": [
+        -15.092,
+        5.141,
+        5.37
+      ],
+      "size": [
+        0.517,
+        0.496,
+        0.894
+      ],
+      "mats": [
+        "AXO_Art_RedCarnation",
+        "AXO_Metal_LyreGold"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -6.049,
+        -11.795,
+        9.871
+      ],
+      "size": [
+        11.658,
+        11.703,
+        0.091
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -4.303,
+        -9.998,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        10.211,
+        5.179,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        12.975,
+        8.07,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -1.537,
+        5.482,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -9.709,
+        4.027,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -5.368,
+        9.145,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        -9.829,
+        9.399,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    },
+    {
+      "obj": "AXO_F3_Furnishings",
+      "min_dist_m": 0.024,
+      "center": [
+        5.002,
+        -2.293,
+        9.882
+      ],
+      "size": [
+        0.438,
+        0.436,
+        0.068
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    }
+  ],
+  "glazing_and_3f_dormers": {
+    "total_panes": 84,
+    "short_range_ext_blocked": 0,
+    "dormer_3f_total": 23,
+    "dormer_3f_blocked_by_solid_f3_wall": 23,
+    "dormer_3f_blocked_by_roof": 23,
+    "dormer_3f_samples": [
+      {
+        "pane_idx": 61,
+        "center": [
+          -4.686,
+          -17.865,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 62,
+        "center": [
+          -2.475,
+          -15.552,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 63,
+        "center": [
+          2.052,
+          -13.973,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 3.42
+      },
+      {
+        "pane_idx": 64,
+        "center": [
+          14.161,
+          -1.31,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 3.42
+      },
+      {
+        "pane_idx": 65,
+        "center": [
+          15.529,
+          3.275,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 66,
+        "center": [
+          17.741,
+          5.588,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 67,
+        "center": [
+          -10.26,
+          -15.938,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 68,
+        "center": [
+          -12.284,
+          -14.003,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 69,
+        "center": [
+          18.285,
+          8.486,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      },
+      {
+        "pane_idx": 70,
+        "center": [
+          13.84,
+          12.736,
+          8.494
+        ],
+        "dist_to_solid_f3_wall_m": 1.24
+      }
+    ]
+  },
+  "materials_total": 75,
+  "flat_2node_materials": [],
+  "image_uv_quads_total": 468,
+  "image_uv_quads_mirrored": 0,
+  "floor_diagnostics": {
+    "AXO_F1_Structure": {
+      "mat_areas_m2": {
+        "AXO_Site_Concrete": 565.61,
+        "AXO_Int_HardwoodOak": 564.49,
+        "AXO_Int_CeilingPlaster": 548.1,
+        "AXO_Int_BedroomCarpet": 548.1,
+        "AXO_Int_CreamPlaster": 367.95,
+        "AXO_Int_MillworkWhite": 98.49,
+        "AXO_Int_CrispWhite": 45.0,
+        "AXO_Wood_WarmOak": 30.79,
+        "AXO_Wood_DarkWalnut": 17.74,
+        "AXO_Int_LoungeSlate": 4.01,
+        "AXO_Wood_Mahogany": 4.0,
+        "AXO_Int_FoyerMarble": 0.87,
+        "AXO_Metal_LyreGold": 0.14
+      },
+      "upward_horizontal_surfaces_m2": {
+        "AXO_Int_HardwoodOak@z=0.35": 564.49,
+        "AXO_Int_BedroomCarpet@z=3.65": 548.1,
+        "AXO_Int_CreamPlaster@z=3.45": 8.29,
+        "AXO_Int_LoungeSlate@z=3.45": 1.57,
+        "AXO_Wood_WarmOak@z=2.0": 0.99,
+        "AXO_Int_FoyerMarble@z=0.35": 0.87,
+        "AXO_Int_CrispWhite@z=1.83": 0.76,
+        "AXO_Wood_WarmOak@z=1.56": 0.6,
+        "AXO_Wood_WarmOak@z=1.33": 0.6,
+        "AXO_Wood_WarmOak@z=0.62": 0.6,
+        "AXO_Wood_WarmOak@z=0.86": 0.6,
+        "AXO_Wood_WarmOak@z=1.8": 0.6
+      }
+    },
+    "AXO_F2_Structure": {
+      "mat_areas_m2": {
+        "AXO_Int_CreamPlaster": 682.67,
+        "AXO_Int_CeilingPlaster": 548.1,
+        "AXO_Int_BedroomCarpet": 548.1,
+        "AXO_Int_MillworkWhite": 116.38,
+        "AXO_Int_CarnationBlush": 68.34,
+        "AXO_Wood_DarkWalnut": 58.34,
+        "AXO_Wood_WarmOak": 30.79,
+        "AXO_Wood_Mahogany": 4.0,
+        "AXO_Metal_LyreGold": 0.44
+      },
+      "upward_horizontal_surfaces_m2": {
+        "AXO_Int_BedroomCarpet@z=6.95": 548.1,
+        "AXO_Int_CreamPlaster@z=6.75": 14.21,
+        "AXO_Int_CarnationBlush@z=6.75": 2.81,
+        "AXO_Wood_WarmOak@z=5.3": 0.99,
+        "AXO_Int_MillworkWhite@z=5.77": 0.65,
+        "AXO_Wood_WarmOak@z=4.86": 0.6,
+        "AXO_Wood_WarmOak@z=4.63": 0.6,
+        "AXO_Wood_WarmOak@z=3.92": 0.6,
+        "AXO_Wood_WarmOak@z=4.16": 0.6,
+        "AXO_Wood_WarmOak@z=5.1": 0.6,
+        "AXO_Wood_WarmOak@z=5.33": 0.6,
+        "AXO_Wood_WarmOak@z=4.39": 0.6
+      }
+    },
+    "AXO_F3_Structure": {
+      "mat_areas_m2": {
+        "AXO_Int_CreamPlaster": 996.59,
+        "AXO_Int_CarnationBlush": 77.71,
+        "AXO_Int_OliveSageWall": 43.72,
+        "AXO_Wood_DarkWalnut": 25.52,
+        "AXO_Int_MillworkWhite": 23.2,
+        "AXO_Wood_Mahogany": 0.8,
+        "AXO_Metal_LyreGold": 0.19
+      },
+      "upward_horizontal_surfaces_m2": {
+        "AXO_Int_CreamPlaster@z=9.92": 21.83,
+        "AXO_Int_CarnationBlush@z=9.92": 2.5,
+        "AXO_Int_OliveSageWall@z=9.92": 1.06,
+        "AXO_Wood_DarkWalnut@z=9.06": 0.25,
+        "AXO_Int_MillworkWhite@z=9.14": 0.23,
+        "AXO_Wood_Mahogany@z=7.91": 0.23,
+        "AXO_Int_MillworkWhite@z=9.06": 0.05,
+        "AXO_Metal_LyreGold@z=7.92": 0.03,
+        "AXO_Int_MillworkWhite@z=9.07": 0.03,
+        "AXO_Int_MillworkWhite@z=7.85": 0.01,
+        "AXO_Metal_LyreGold@z=7.9": 0.0
+      }
+    }
+  }
+}
