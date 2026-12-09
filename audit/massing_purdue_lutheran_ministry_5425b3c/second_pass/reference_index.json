@@ -2,8 +2,8 @@
   "building_id": "massing_purdue_lutheran_ministry_5425b3c",
   "building_name": "Purdue Lutheran Ministry (PLM \u2014 'The Little Yellow House')",
   "address": "330 West Fowler Avenue, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "coordinate_frame_note": "Local metres relative to placement_origin_xy_m [345.768593, 45.942800] (centroid of OSM way/860901812 under project equirectangular transform from 40.4274, -86.9137); +X East, +Y North, Z=0 at South front patio / sidewalk grade (186.54 m NAVD88).",
   "references": [
     {
@@ -354,6 +354,453 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": null
+    },
+    {
+      "id": "IN1",
+      "kind": "official_interior_glazing_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN1_plm_south_entry_glass_and_ceiling_light_2025.jpg",
+        "bytes": 277419,
+        "width_px": 1020,
+        "height_px": 1360,
+        "sha256": "8967a7921d728aaf6d637809aab41093e18ea2153a13453521c69ddd10383454"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/library/design_assets/Welcome/About/doodle_sign.jpg",
+      "page_url": "https://www.plm.org/connect",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2024-2025",
+      "faces_shown": [
+        "south (close-up through S1_D1 glazed entry sidelight)"
+      ],
+      "features_shown": [
+        "Clear entry glass reflection of yellow-tan wood front stair pickets and across-street Fowler Ave houses",
+        "Interior 2x4 ft surface fluorescent ceiling light fixture inside 1-story South Enclosed Porch",
+        "Pale cream interior window sill/base trim"
+      ],
+      "interior_spaces_shown": [
+        "Room 101 \u2014 1-story South Enclosed Sunporch / Entry Vestibule"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.2,
+          -8.3
+        ],
+        "position_basis": "close eye-level exterior view at South front landing looking NNE into S1_D1 sidelight",
+        "heading_deg": 15.0,
+        "camera_height_m": 2.55,
+        "perspective": "close-up through South entry glass"
+      }
+    },
+    {
+      "id": "IN2",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN2_plm_porch_vestibule_floor_and_inner_door_2025.jpg",
+        "bytes": 60888,
+        "width_px": 500,
+        "height_px": 500,
+        "sha256": "c80d95b3c776f2af3cb3aac05014bc853f99df4d8a6a4b770e30a194b9aa5884"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/member/blessing.jpg",
+      "page_url": "https://www.plm.org/leaders",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2024-2025",
+      "faces_shown": [
+        "interior_1f_porch"
+      ],
+      "features_shown": [
+        "Cool grey striated wood-plank LVP flooring running N-S inside Room 101 South Enclosed Porch",
+        "Charcoal geometric ribbed walk-off entry mat at S1_D1 threshold",
+        "Soft sage-green & off-white interior porch walls with crisp white 0.10 m baseboard",
+        "White-cased interior doorway at y = -5.85 m with open honey-oak flush wood door transitioning flush onto dark-grey striated commercial carpet"
+      ],
+      "interior_spaces_shown": [
+        "Room 101 \u2014 1-story South Enclosed Porch / Vestibule",
+        "Room 102 \u2014 Front Foyer carpet threshold"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.8,
+          -7.2
+        ],
+        "position_basis": "standing just inside S1_D1 looking NNE toward y = -5.85 m interior doorway",
+        "heading_deg": 20.0,
+        "camera_height_m": 1.15,
+        "perspective": "high-angle interior close-up inside South entry vestibule"
+      }
+    },
+    {
+      "id": "IN3",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN3_plm_nw_dining_west_window_W1_W1_2024.jpg",
+        "bytes": 275595,
+        "width_px": 1210,
+        "height_px": 908,
+        "sha256": "fc7d930c172ad3e0848929add22ba243389fdb7ca85f5f3d7a633ac69638a809"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 3)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Dec 2024",
+      "faces_shown": [
+        "interior_1f_nw_dining",
+        "west (interior face of W1_W1)"
+      ],
+      "features_shown": [
+        "Interior face of West 1st-floor North window W1_W1 (y in [+0.90, +2.00] m) with white wood casing, 1-inch white horizontal mini-blinds, and red brick of 400 Northwestern Ave visible outside",
+        "Warm cream painted vertical V-groove wood wall paneling (~0.20 m pitch) and white baseboard",
+        "2x2 ft white acoustic ceiling tile grid at Z = +3.50 m",
+        "Grey striated wood-plank LVP floor, natural pine dining table/bench, grey fabric side chair, oak corkboard, and dark-framed copper amphora relief on north side of W1_W1"
+      ],
+      "interior_spaces_shown": [
+        "Room 103 \u2014 1st-Floor NW Fellowship Dining & Coffee Room"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -1.2,
+          1.4
+        ],
+        "position_basis": "registered to W1_W1 window (y_ctr = +1.45 m) and NW corner amphora relief",
+        "heading_deg": 275.0,
+        "camera_height_m": 1.6,
+        "perspective": "eye-level interior view looking West (-X) toward W1_W1"
+      }
+    },
+    {
+      "id": "IN4",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN4_plm_nw_dining_united_by_faith_north_view_2024.jpg",
+        "bytes": 436558,
+        "width_px": 1440,
+        "height_px": 1080,
+        "sha256": "8bafc49830bae5220cfb365fe88141464591d6f474ff015b55914993cf606084"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 1)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Nov-Dec 2024",
+      "faces_shown": [
+        "interior_1f_nw_dining",
+        "interior_1f_rear_kitchenette"
+      ],
+      "features_shown": [
+        "North bearing wall (y_in = +3.41 m) with white 'United by Faith' student-autographed mural wall, 'Coffee Station' wood sign, and 'EAT' wire basket",
+        "Left West wall showing same dark-framed copper amphora relief and natural pine dining bench as IN3",
+        "Continuous cool grey wood-plank LVP flooring running N-S through open cased doorway (x in [-0.95, -0.05] m) into Vol. 3 Kitchenette",
+        "Sightline through doorway showing Vol. 3 light-oak sink counter on right, North-wall clock, 'choose faith over worry' whiteboard, red fire extinguisher, and rear alcove/door"
+      ],
+      "interior_spaces_shown": [
+        "Room 103 \u2014 1st-Floor NW Fellowship Dining & Coffee Room",
+        "Room 105 \u2014 1st-Floor North Rear Wing Kitchenette"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.1,
+          0.2
+        ],
+        "position_basis": "standing in south half of Room 103 looking North (+Y) toward 'United by Faith' wall and Vol. 3 doorway",
+        "heading_deg": 8.0,
+        "camera_height_m": 1.65,
+        "perspective": "wide interior view looking North (+Y)"
+      }
+    },
+    {
+      "id": "IN5",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN5_plm_coffee_station_hutch_closeup_2024.jpg",
+        "bytes": 233648,
+        "width_px": 908,
+        "height_px": 1210,
+        "sha256": "bc56ca68b3c1a31098779c4203f457868f006e3a4a2811dd21a5fbda527311c1"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 5)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2024",
+      "faces_shown": [
+        "interior_1f_nw_dining"
+      ],
+      "features_shown": [
+        "Close-up of natural birch/pine Coffee Station storage hutch (3 dovetailed drawers + open lower shelves), stainless microwave, coffee maker, framed 'COFFEE' poster, and 'United by Faith' signed left wall"
+      ],
+      "interior_spaces_shown": [
+        "Room 103 \u2014 1st-Floor NW Fellowship Dining & Coffee Room"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.2,
+          1.9
+        ],
+        "position_basis": "close oblique facing North wall Coffee Station",
+        "heading_deg": 350.0,
+        "camera_height_m": 1.55,
+        "perspective": "medium close-up of Coffee Station cabinetry and worktable"
+      }
+    },
+    {
+      "id": "IN6",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN6_plm_rear_wing_pantry_cabinets_2024.jpg",
+        "bytes": 345431,
+        "width_px": 1210,
+        "height_px": 908,
+        "sha256": "e09595a72cbf40e673a038f9a70f3c0069bbe9aabe851e96d9f10b8d135b79b6"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 4)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Summer-Fall 2024",
+      "faces_shown": [
+        "interior_1f_rear_kitchenette"
+      ],
+      "features_shown": [
+        "Summer 2024 kitchenette/pantry upgrade in Vol. 3 (1-story North Rear Wing): two new honey-oak lower base cabinets with grey-speckled laminate counter on left (West), 3 tiers of white ventilated wire snack/food shelves above, windowless West/North wall matching exterior V2, grey curtain alcove at center, and right sink counter + 'choose faith over worry' whiteboard"
+      ],
+      "interior_spaces_shown": [
+        "Room 105 \u2014 1st-Floor North Rear Wing Student Pantry & Kitchenette"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -0.3,
+          3.8
+        ],
+        "position_basis": "standing at Room 103/105 doorway looking NW into Vol. 3 pantry",
+        "heading_deg": 330.0,
+        "camera_height_m": 1.6,
+        "perspective": "wide view of West pantry cabinets and North alcove in Vol. 3"
+      }
+    },
+    {
+      "id": "IN7",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN7_plm_rear_wing_kitchenette_sink_2024.jpg",
+        "bytes": 251545,
+        "width_px": 908,
+        "height_px": 1210,
+        "sha256": "69e4a6fdc10846ea0d33e198d76c43db3bb67b8e8ab06d0d6bc729cef91d5be5"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 4)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2024",
+      "faces_shown": [
+        "interior_1f_rear_kitchenette"
+      ],
+      "features_shown": [
+        "Double-bowl stainless steel sink set in grey-speckled granite-look laminate counter over honey-oak cabinets on East side of Room 105",
+        "Grey grommet curtain alcove on left revealing white upright refrigerator inside",
+        "Cream vertical-grooved wall paneling, 'choose faith over worry' board, red fire extinguisher, grey LVP floor, and closed honey-oak flush wood door w/ brass knob on far right leading to Room 106 East Restroom/Utility"
+      ],
+      "interior_spaces_shown": [
+        "Room 105 \u2014 1st-Floor North Rear Wing Kitchenette",
+        "Door to Room 106 \u2014 Non-ADA Main-Floor Restroom"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -0.1,
+          3.9
+        ],
+        "position_basis": "looking NNE along East sink counter of Room 105",
+        "heading_deg": 12.0,
+        "camera_height_m": 1.65,
+        "perspective": "eye-level view of kitchenette sink, fridge alcove, and restroom door"
+      }
+    },
+    {
+      "id": "IN8",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN8_plm_east_lounge_south_view_grid_ceiling_2024.jpg",
+        "bytes": 241921,
+        "width_px": 1210,
+        "height_px": 908,
+        "sha256": "c5ff20293323dc24f3902ffe599b12590a9e8618e3c15dfcedc64ffd6c01f2cf"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 5)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2024",
+      "faces_shown": [
+        "interior_1f_east_lounge"
+      ],
+      "features_shown": [
+        "Complete wide view of Room 104 Main Student Lounge ('The Big Room') looking South (-Y): 2x2 ft white acoustic drop ceiling (Z = +3.50 m) with four 2x4 ft recessed flat LED troffers",
+        "Medium-dark cool grey striated low-pile commercial carpet",
+        "Warm cream painted vertical V-groove wood wall paneling on all walls with ZERO East exterior windows (confirming G-1 on 1F!)",
+        "Grey 3-seat fabric sofa & blue bulletin board on East (left) wall; TV, rolling cart, Purdue 'P' flag, and corner torchiere lamp on South (far) wall; whiteboards & open honey-oak door on West (right) spine wall"
+      ],
+      "interior_spaces_shown": [
+        "Room 104 \u2014 1st-Floor East Main Student Lounge ('The Big Room')"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          0.4,
+          2.8
+        ],
+        "position_basis": "standing just inside NW Lounge door looking SSE across full room",
+        "heading_deg": 162.0,
+        "camera_height_m": 1.85,
+        "perspective": "elevated wide-angle diagonal view across East Student Lounge"
+      }
+    },
+    {
+      "id": "IN9",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN9_plm_east_lounge_southeast_sofa_and_door_2024.jpg",
+        "bytes": 281825,
+        "width_px": 1210,
+        "height_px": 908,
+        "sha256": "40577d79f2dc6b09ac35ff9506f275ace464fc40c9105ec9f6175a7e52aa4376"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 5)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Dec 2024",
+      "faces_shown": [
+        "interior_1f_east_lounge"
+      ],
+      "features_shown": [
+        "Looking SE across Room 104 Student Lounge: medium-grey textured fabric 3-seat track-arm sofa against windowless East wall, two framed pig canvas prints, blue cork bulletin board, corner torchiere lamp, Purdue 'P' banner on South wall, black folding game tables, grey club chairs, and closed honey-oak flush wood door at NE corner (left edge)"
+      ],
+      "interior_spaces_shown": [
+        "Room 104 \u2014 1st-Floor East Main Student Lounge ('The Big Room')"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          0.8,
+          1.8
+        ],
+        "position_basis": "looking ESE/SE toward East sofa wall and SE corner",
+        "heading_deg": 130.0,
+        "camera_height_m": 1.65,
+        "perspective": "medium-wide oblique of Lounge seating and NE door"
+      }
+    },
+    {
+      "id": "IN10",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN10_plm_east_lounge_whiteboards_west_doorway_2024.jpg",
+        "bytes": 377678,
+        "width_px": 1440,
+        "height_px": 1080,
+        "sha256": "2c12b15846d014a10824e82a21cad18d245ec3d85dfc57a9c4d7878bbe25cc4f"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "page_url": "https://www.plm.org/givenow",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report (p. 5)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Oct 2024",
+      "faces_shown": [
+        "interior_1f_east_lounge",
+        "interior_1f_nw_dining"
+      ],
+      "features_shown": [
+        "West spine partition wall (x = +0.08 m) of Room 104 Student Lounge: black Beverage mini-fridge on wood drum stand at SW corner (left), three contiguous 4x3 ft aluminum-framed dry-erase whiteboards, open honey-oak door leaf, and cased doorway at y in [+2.35, +3.25] m looking West (-X) directly at Room 103's grey LVP floor and West-wall copper amphora relief"
+      ],
+      "interior_spaces_shown": [
+        "Room 104 \u2014 1st-Floor East Student Lounge",
+        "Sightline into Room 103 \u2014 NW Dining & Coffee Room"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          2.9,
+          0.8
+        ],
+        "position_basis": "standing near East wall of Lounge looking West (-X) at spine wall and doorway into Room 103",
+        "heading_deg": 272.0,
+        "camera_height_m": 1.65,
+        "perspective": "frontal interior elevation of West spine wall and cross-house doorway"
+      }
+    },
+    {
+      "id": "IN11",
+      "kind": "official_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN11_plm_staff_room_chimney_bookcase_carpet_2025.jpg",
+        "bytes": 477717,
+        "width_px": 1020,
+        "height_px": 1360,
+        "sha256": "ef4ea5cf3b27ed9ef55518c71d437039d1415ffc710b281976904aac976e40cd"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/library/design_assets/Welcome/About/candid_staff_photo.jpg",
+      "page_url": "https://www.plm.org/about",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "author_license": "Official Purdue Lutheran Ministry website / annual report photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2024-2025",
+      "faces_shown": [
+        "interior_1f_office_lounge"
+      ],
+      "features_shown": [
+        "Dark-grey striated commercial carpet, grey textured armchair/loveseat, stepped cream drywall chimney-breast corner with white 0.10 m baseboard, white 4-shelf bookcase tucked in alcove, and white storage bench"
+      ],
+      "interior_spaces_shown": [
+        "Room 102A / Main-Floor Office-Lounge Chimney Alcove"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.8,
+          -1.8
+        ],
+        "position_basis": "interior close oblique facing stepped chimney-breast bookcase alcove",
+        "heading_deg": 25.0,
+        "camera_height_m": 1.45,
+        "perspective": "medium interior view of furniture, carpet, baseboard, and bookcase alcove"
+      }
+    },
+    {
+      "id": "IN12",
+      "kind": "derived_interior_plan_diagram",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/IN12_plm_interior_floorplans_and_section_diagram.jpg",
+        "bytes": 263154,
+        "width_px": 1600,
+        "height_px": 1120,
+        "sha256": "d32b40ea6bbd9e0f8f1fb304dfda09e9f718bfa783dc96e9b7427b17a1bce557"
+      },
+      "url": "local_derived_interior_diagram",
+      "provider": "Derived metric 1F/2F floor-plan & N-S vertical section synthesis from 2018 QL2 LiDAR (D1), Tippecanoe Assessor Sketch Layer 37 (G4), Wayback Moving.htm (I4), and 2024-2025 PLM interior photographs (IN1-IN11)",
+      "author_license": "Repository research synthesis diagram",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-09",
+      "faces_shown": [
+        "interior_1f",
+        "interior_2f",
+        "section_ns"
+      ],
+      "features_shown": [
+        "Metric local-coordinate room boundaries, doorways, window alignments, slab thicknesses, and N-S elevation section proving zero window/slab collisions and Z >= 0.00 m compliance"
+      ],
+      "interior_spaces_shown": [
+        "All Floor 1 rooms (101 Sunporch, 102A/B Staff & Pastor Offices + 1S1 Stair, 103 NW Dining/Coffee, 104 East Student Lounge, 105 Pantry/Kitchenette, 106 Restroom) and Floor 2 layout (201 Hall, 202/203/205B Study/Bedrooms, 204 Kitchen, 205A Bath)"
+      ],
+      "viewpoint": null
     }
   ],
   "additional_gis_and_text_sources": [
@@ -387,7 +834,39 @@
       "url": "https://www.plm.org/ & https://osluth.org/locations/purdue-lutheran-ministry-plm/",
       "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/official_plm_location_page_2026-10-26.html",
       "retrieval_date": "2026-12-08",
-      "notes": "Confirms identity ('The Little Yellow House', 330 W Fowler Ave, pin 40.4277913, -86.909616), distinct from Our Saviour Lutheran Church (300 W Fowler Ave) and University Lutheran Church (460 Northwestern Ave). Also confirms interior photo img_4056_2.jpg exists in cache (candlelight table on speckled beige/grey tile floor; unscored per exterior-only mode)."
+      "notes": "Confirms identity ('The Little Yellow House', 330 W Fowler Ave, pin 40.4277913, -86.909616), distinct from Our Saviour Lutheran Church (300 W Fowler Ave) and University Lutheran Church (460 Northwestern Ave). Note: homepage candle photo img_4056_2.jpg depicts Wednesday 'Breaking Bread' in Our Saviour Lutheran Church's lower-level Fellowship Hall (300 W Fowler Ave), not inside 330 W Fowler Ave."
+    },
+    {
+      "id": "G4_sketch",
+      "provider": "Tippecanoe County Assessor GIS MapServer Layer 37 ('2018 Sketch Check'), Record 1964662019 (FIDs 159937, 159938, 159939)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/37/query?where=Record%3D%271964662019%27&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "local_path": "cache/massing_purdue_lutheran_ministry_5425b3c/refs/tippecanoe_layer_37_geom.json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Decomposes 330 W Fowler Ave into 3 exact building-sketch polygons matching FinishLivingArea=1,616 sq ft to the exact sq ft: FID 159937 Main 2-Story Block (24x26 ft x 2 = 1,248 sq ft), FID 159938 South 1-Story Enclosed Porch (22x8 ft = 176 sq ft), and FID 159939 North 1-Story Rear Wing (24x8 ft = 192 sq ft); confirms all 3 above-grade volumes are conditioned finished space and basement has 0 finished sq ft."
+    },
+    {
+      "id": "I3_report2024",
+      "provider": "Purdue Lutheran Ministry 2024 Annual Report PDF (Pastor Kristin Rice)",
+      "url": "https://faithconnector.s3.amazonaws.com/12158/files/2024_Annual_Report.pdf",
+      "local_path": "cache/massing_purdue_lutheran_ministry_5425b3c/refs/interior_candidates/2024_Annual_Report.pdf",
+      "retrieval_date": "2026-12-09",
+      "notes": "5-page official 2024 report linked from www.plm.org/givenow. Documents Summer 2024 PLM House kitchenette remodel ('installed two new kitchen cabinets and added counter space in the kitchenette', p. 4) and supplies high-resolution interior photos IN3-IN10 of the PLM House alongside disambiguated photos of Our Saviour Lutheran Church Fellowship Hall."
+    },
+    {
+      "id": "I4_moving2007",
+      "provider": "Purdue Lutheran Ministry archived 'The Great Move of PLM' checklist (FileCabinet/Moving.htm)",
+      "url": "https://web.archive.org/web/20070207093111/http://www.plm.org:80/FileCabinet/Moving.htm",
+      "local_path": "cache/massing_purdue_lutheran_ministry_5425b3c/refs/interior_discovery_2.json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Explicitly inventories all three levels of 330 W Fowler Ave upon PLM's move-in: 'At 330 - Main Floor' (Pastor's office, Secretary's office, Couch room, the big room, demolished reception desk/room, bathroom, furnace room, back door), 'At 330 - Upstairs' (Kitchen with refrigerator & oven, bathroom, hallway with ceiling air-intake vent, bedrooms with closets \u2014 historic '330 1/2' flat), and 'At 330 - Basement'."
+    },
+    {
+      "id": "I5_live2025",
+      "provider": "Purdue Lutheran Ministry live subpages (www.plm.org/directions, /students, /connect, /leaders, /givenow)",
+      "url": "https://www.plm.org/directions",
+      "local_path": "cache/massing_purdue_lutheran_ministry_5425b3c/refs/interior_discovery_2.json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms current building accessibility & operations: stairs at main entrance, main-floor restroom is not wheelchair accessible, keypad access code for 24/7 student study/lounge access, stocked pantry & pour-over coffee hours, Sunday Brunch at PLM House vs Wednesday Breaking Bread in Our Saviour Lutheran Church lower-level Fellowship Hall."
     }
   ]
 }
