@@ -1022,7 +1022,7 @@ def get_exterior_openings() -> dict[int, list[tuple]]:
     #          Laundry (2F) / NW-North Bedroom (3F) (u=1.65..6.2 => s=11.6..16.15)
     for z0, z1 in ((4.55, 6.05), (7.62, 8.95)):
         op[6].append((2.15, 1.40, z0, z1, "rect", False))
-        op[6].append((6.65, 1.40, z0 + 0.35, z1, "rect", True))   # Bathroom frosted privacy glass above stalls!
+        op[6].append((6.65, 1.24, z0 + 0.35, z1, "rect", True))   # Bathroom frosted privacy glass in open sunlit bay!
         op[6].append((13.90, 1.50, z0, z1, "rect", False))
 
     # Edge 07: North-West Wing West Wall (P07->P08, L=6.407, v=50.12->43.72)
@@ -1388,11 +1388,12 @@ def build_exterior_shell(shell: MeshBag, int_bag: MeshBag, glass_bag: MeshBag):
             px = sa + k * bw / n_pick
             shell.add_edge_box(e3, px - 0.009, px + 0.009, -0.30, -0.28, 4.548, 5.172, "SAE_Dark_Bronze")
 
-    # East Showcase Gold 'ΣΑΕ' 3D Beveled Letters centered over middle arch (s=12.40, z=3.95, clear of belt & balcony!)
+    # East Showcase Gold 'ΣΑΕ' 3D Beveled Letters mounted prominently on front balustrade of center 2F Juliet balcony (sae_fall_lodge.jpg!)
     t3 = (e3.world(1.0, 0.0, 0.0) - e3.world(0.0, 0.0, 0.0)).normalized()
     n3 = (e3.world(0.0, -1.0, 0.0) - e3.world(0.0, 0.0, 0.0)).normalized()
-    add_beveled_3d_text_to_bag(shell, "ΣΑΕ", e3.world(12.40, -0.06, 4.03), t3, n3,
-                               size=0.40, extrude=0.028, mat_name="SAE_Gold_Brass", bevel=0.007)
+    shell.add_edge_box(e3, 11.72, 13.08, -0.332, -0.318, 4.64, 5.06, "SAE_Dark_Bronze")
+    add_beveled_3d_text_to_bag(shell, "ΣΑΕ", e3.world(12.40, -0.368, 4.85), t3, n3,
+                               size=0.44, extrude=0.022, mat_name="SAE_Gold_Brass", bevel=0.006)
 
     # 5. West-Northwest Main Entry Courtyard Portico (Edge 13, L=6.987, recessed 2.64m!)
     # Projects cleanly into the courtyard recess (d from -0.012 out to -2.45m, staying inside X>=984!)
@@ -1443,10 +1444,18 @@ def build_exterior_shell(shell: MeshBag, int_bag: MeshBag, glass_bag: MeshBag):
         shell.add_cyl_z(u_urn, v_urn, 1.438, 1.468, 0.162, 0.135, 20, "SAE_Dark_Bronze", cap_bot=False, cap_top=True)
         shell.add_cyl_z(u_urn, v_urn, 1.468, 1.545, 0.095, 0.028, 16, "SAE_Dark_Bronze", cap_bot=False, cap_top=True)
 
-    # Limestone Segmented Arch Portal & Entablature Beam spanning between the piers
+    # Limestone Segmented Arch Portal & Entablature Beam spanning between the piers (flat frieze band + slender lower architrave)
+    shell.add_edge_box(e13, sc - 2.78, sc + 2.78, -2.495, -2.468, 3.928, 3.968, "SAE_Limestone")
     shell.add_edge_box(e13, sc - 2.75, sc + 2.75, -2.46, -0.012, 3.928, 4.30, "SAE_Limestone")
     # Closed Portico Ceiling Soffit (d in [-2.42, -0.018], z in [3.83, 3.908], 12mm clear of pier cap & beam!)
     shell.add_edge_box(e13, sc - 1.80, sc + 1.80, -2.40, -0.018, 3.83, 3.908, "SAE_Trim_White")
+    # Grounded Molded Limestone Arch Pilasters supporting both springlines of the inner semicircular arch down to the portico landing!
+    for side in (-1, 1):
+        pa = sc + (1.38 if side > 0 else -1.62)
+        pb = sc + (1.62 if side > 0 else -1.38)
+        shell.add_edge_box(e13, pa - 0.030, pb + 0.030, -0.215, -0.014, 0.408, 0.62, "SAE_Limestone", skip_faces={"z-"})  # plinth base
+        shell.add_edge_box(e13, pa, pb, -0.18, -0.014, 0.62, 2.38, "SAE_Limestone", skip_faces={"z-", "z+"})              # pilaster shaft
+        shell.add_edge_box(e13, pa - 0.035, pb + 0.035, -0.22, -0.014, 2.38, 2.48, "SAE_Limestone")                       # molded impost capital
     # Framed Segmented Limestone Arch Trim inside the entry bay (around the walnut doors)
     for k in range(14):
         a0 = math.pi * k / 14; a1 = math.pi * (k + 1) / 14
@@ -1483,16 +1492,14 @@ def build_exterior_shell(shell: MeshBag, int_bag: MeshBag, glass_bag: MeshBag):
     shell.add_quad(bl, bl + n_sl, fl + n_sl, fl, "SAE_Trim_White")
     shell.add_quad(fr, fr + n_sl, br + n_sl, br, "SAE_Trim_White")
 
-    # Smooth Beveled 3D Signage on West Entry Portico ('ΣΑΕ', 'SIGMA ALPHA EPSILON', '406')
+    # Smooth Beveled 3D Signage on West Entry Portico ('ΣΑΕ', 'SIGMA ALPHA EPSILON' centered in flat frieze, single '406' on left pier)
     t13 = (e13.world(1.0, 0.0, 0.0) - e13.world(0.0, 0.0, 0.0)).normalized()
     n13 = (e13.world(0.0, -1.0, 0.0) - e13.world(0.0, 0.0, 0.0)).normalized()
     add_beveled_3d_text_to_bag(shell, "ΣΑΕ", e13.world(sc, hd0 - 0.04, 4.62), t13, n13,
                                size=0.58, extrude=0.024, mat_name="SAE_Gold_Brass", bevel=0.007)
-    add_beveled_3d_text_to_bag(shell, "SIGMA ALPHA EPSILON", e13.world(sc, -2.49, 4.11), t13, n13,
-                               size=0.22, extrude=0.018, mat_name="SAE_Gold_Brass", bevel=0.004)
+    add_beveled_3d_text_to_bag(shell, "SIGMA ALPHA EPSILON", e13.world(sc, -2.490, 4.13), t13, n13,
+                               size=0.175, extrude=0.016, mat_name="SAE_Gold_Brass", bevel=0.003)
     add_beveled_3d_text_to_bag(shell, "406", e13.world(sc - 2.25, -2.35, 3.22), t13, n13,
-                               size=0.24, extrude=0.018, mat_name="SAE_Gold_Brass", bevel=0.0)
-    add_beveled_3d_text_to_bag(shell, "406", e13.world(sc + 2.25, -2.35, 3.22), t13, n13,
                                size=0.24, extrude=0.018, mat_name="SAE_Gold_Brass", bevel=0.0)
 
     # 6. East Terrace Low Brick Steps at Center Arch (Edge 03, s=12.40, tight to facade)
@@ -1680,9 +1687,9 @@ def build_roof_system(roof: MeshBag, glass_bag: MeshBag):
         roof.add_cyl_axis(e.world(ds_s, -0.48, 9.75), e.world(ds_s, -0.155, 9.48), 0.040, 10, "SAE_Gutter_Metal")
         # Kick-out spout elbow at bottom
         roof.add_cyl_axis(e.world(ds_s, -0.155, 0.22), e.world(ds_s, -0.34, 0.13), 0.040, 10, "SAE_Gutter_Metal")
-        # Wall mounting straps
+        # Wall mounting straps (outer face 15mm proud of downspout pipe outer facet -> 0 SAT overlap!)
         for sz in (2.2, 5.2, 8.2):
-            roof.add_edge_box(e, ds_s - 0.06, ds_s + 0.06, -0.20, -0.012, sz, sz + 0.04, "SAE_Gutter_Metal")
+            roof.add_edge_box(e, ds_s - 0.06, ds_s + 0.06, -0.210, -0.012, sz, sz + 0.04, "SAE_Gutter_Metal")
         # Grounded Concrete Splash Block (skip z- resting on grade)
         roof.add_edge_box(e, ds_s - 0.18, ds_s + 0.18, -0.82, -0.16, 0.00, 0.09, "SAE_Concrete", skip_faces={"z-"})
 
@@ -2118,14 +2125,16 @@ def _stair_run(bag: MeshBag, v0: float, v1: float, s0: float, sgn: float, z_foot
     P(x_n, z_end - T, riser_mat)                 # soffit (sloped) back toward the foot
     P(x_c, z_b, riser_mat)                       # flat bottom back to the start
     _extrude_xz_loop(bag, W, pts, v0, v1, mats, cap_mat=side_mat, sgn=sgn)
-    # Sloped skirt / stringer boards on both open sides (proud 30 mm, embedded 12 mm into the run)
+    # Sloped skirt / stringer boards on both open sides (top clipped cleanly flush at z_end -> zero spike above upper slab!)
     top_off, bot_off = 0.050, 0.055
     def z_line(x): return z_foot + r + slope * (x + nos)
     def z_soff(x): return z_end - T - (x_n - x) * slope
     xa, xb = -skirt_pre, x_n + skirt_post
     x_cc = x_n - (z_end - T - bot_off - (z_b - 0.015)) / slope
     z_bs = z_b - 0.015
-    sk = [(xa, z_bs), (x_cc, z_bs), (xb, z_soff(xb) - bot_off), (xb, z_line(xb) + top_off), (xa, z_line(xa) + top_off)]
+    z_sk_top = z_end - 0.010
+    x_top = max(xa + 0.01, min(xb - 0.01, (z_sk_top - (z_foot + r + top_off)) / slope - nos))
+    sk = [(xa, z_bs), (x_cc, z_bs), (xb, z_soff(xb) - bot_off), (xb, z_sk_top), (x_top, z_sk_top), (xa, min(z_sk_top, z_line(xa) + top_off))]
     for va, vb in ((v0 - 0.030, v0 + 0.012), (v1 - 0.012, v1 + 0.030)):
         _extrude_xz_loop(bag, W, sk, va, vb, skirt_mat, sgn=sgn)
     return x_n
@@ -2133,7 +2142,9 @@ def _stair_run(bag: MeshBag, v0: float, v1: float, s0: float, sgn: float, z_foot
 def _add_u_stair_flight(bag: MeshBag, u_min: float, u_max: float, v_min: float, v_max: float,
                         z0: float, z1: float, tread_mat: str = "Int_Oak_Trim",
                         riser_mat: str = "Int_Trim_White", rail_mat: str = "Int_Oak_Trim",
-                        open_south: bool = True, open_east: bool = True):
+                        open_south: bool = True, open_east: bool = True,
+                        north_wall_v: float | None = None,
+                        shared_top_newel: bool = False, shared_bot_newel: bool = False):
     """
     Switchback U-stair from z0 to z1 inside [u_min, u_max] x [v_min, v_max]:
       - Run 1 (south half) climbs East->West from u_max to the mid landing at z_mid
@@ -2220,13 +2231,20 @@ def _add_u_stair_flight(bag: MeshBag, u_min: float, u_max: float, v_min: float, 
 
     # Anchored newel posts at every rail transition (seated cleanly on treads/slabs with >=20mm edge clearance!)
     _newel(u_bot, vr_s0, z0 + dz1, z0 + 0.96)            # Run 1 outer bottom (seated on 1st tread)
-    _newel(u_bot, vr_s1, z0 + dz1, z0 + 0.96)            # Run 1 inner bottom (seated on 1st tread)
+    if not shared_bot_newel:
+        _newel(u_bot, vr_s1, z0 + dz1, z0 + 0.96)        # Run 1 inner bottom (when not merged into 2F unified center newel)
     _newel(u_lnd, vr_s0, z_mid, z_mid + 0.96)            # Landing SE turn (top of Run 1 outer)
     _newel(u_wst, vr_s0, z_mid, z_mid + 0.96)            # Landing SW corner
     _newel(u_wst, vr_n1, z_mid, z_mid + 0.96)            # Landing NW corner
     _newel(u_lnd, vr_s1, z_mid, z_mid + 0.96)            # Landing center-well Run 1 turn
     _newel(u_lnd, vr_n0, z_mid, z_mid + 0.96)            # Landing center-well Run 2 start
-    _newel(u_bot, vr_n0, z1, z1 + 0.96)                  # Run 2 inner top (seated on top tread)
+    if shared_top_newel:
+        # Single unified architectural center-well newel on 2F receiving BOTH 1F->2F arrival rail & 2F->3F departure rail!
+        bag.add_box_uv(u_bot - 0.042, u_bot + 0.042, vr_s1 - 0.042, vr_n0 + 0.042, z1, z1 + 0.96, rail_mat, skip_faces={"z-", "z+"})
+        bag.add_box_uv(u_bot - 0.050, u_bot + 0.050, vr_s1 - 0.050, vr_n0 + 0.050, z1 + 0.96, z1 + 0.982, rail_mat, skip_faces={"z+"})
+        bag.add_box_uv(u_bot - 0.058, u_bot + 0.058, vr_s1 - 0.058, vr_n0 + 0.058, z1 + 0.982, z1 + 1.006, rail_mat, skip_faces={"z-"})
+    else:
+        _newel(u_bot, vr_n0, z1, z1 + 0.96)              # Run 2 inner top (seated on top tread)
 
     # Run 1 outer + inner sloped balustrades (terminating cleanly at newel faces)
     _sloped_balustrade(u_bot, z0 + 0.90, u_lnd, z_mid + 0.90, vr_s0, _z_tread_run1, n_bal=15)
@@ -2242,12 +2260,25 @@ def _add_u_stair_flight(bag: MeshBag, u_min: float, u_max: float, v_min: float, 
                skirt_pre=0.01, skirt_post=0.01)
     # Run 2 inner open-well sloped balustrade
     _sloped_balustrade(u_lnd, z_mid + 0.90, u_bot, z1 + 0.90, vr_n0, _z_tread_run2, n_bal=15)
-    # Run 2 north wall-side oak handrail on clean single-strut bronze wall brackets
-    bag.add_cyl_axis(uv_to_world(u_run0 + 0.06, vr_n1, z_mid + 0.90), uv_to_world(u_max - 0.06, vr_n1, z1 + 0.90), 0.024, 10, rail_mat)
-    for frac in (0.15, 0.50, 0.85):
-        ub = (u_run0 + 0.06) + ((u_max - 0.06) - (u_run0 + 0.06)) * frac
-        zb = (z_mid + 0.90) + (z1 - z_mid) * frac
-        bag.add_cyl_axis(uv_to_world(ub, v_max + 0.015, zb - 0.085), uv_to_world(ub, vr_n1, zb - 0.020), 0.008, 6, "SAE_Dark_Bronze", cap0=False, cap1=False)
+    # Run 2 north wall-side oak handrail: anchored cleanly to north wall with 90-deg returns inside stairwell (zero spear!)
+    if north_wall_v is not None:
+        v_hr = north_wall_v - 0.065
+        u_ha = u_run0 + 0.12
+        u_hb = u_max - 0.30
+        z_ha = z_mid + 0.90 + (z1 - z_mid) * (u_ha - u_run0) / (u_max - u_run0)
+        z_hb = z_mid + 0.90 + (z1 - z_mid) * (u_hb - u_run0) / (u_max - u_run0)
+        bag.add_cyl_axis(uv_to_world(u_ha, v_hr, z_ha), uv_to_world(u_hb, v_hr, z_hb), 0.024, 10, rail_mat, cap0=True, cap1=True)
+        # Clean 90-degree horizontal wall returns at both ends anchoring rail squarely into north enclosure wall
+        bag.add_cyl_axis(uv_to_world(u_ha, v_hr, z_ha), uv_to_world(u_ha, north_wall_v + 0.015, z_ha), 0.022, 8, rail_mat, cap0=False, cap1=False)
+        bag.add_cyl_axis(uv_to_world(u_hb, v_hr, z_hb), uv_to_world(u_hb, north_wall_v + 0.015, z_hb), 0.022, 8, rail_mat, cap0=False, cap1=False)
+        for frac in (0.25, 0.55, 0.80):
+            ub = u_ha + (u_hb - u_ha) * frac
+            zb = z_ha + (z_hb - z_ha) * frac
+            bag.add_cyl_axis(uv_to_world(ub, north_wall_v + 0.015, zb - 0.068), uv_to_world(ub, v_hr, zb - 0.018), 0.008, 6, "SAE_Dark_Bronze", cap0=False, cap1=False)
+    else:
+        _newel(u_lnd, vr_n1, z_mid, z_mid + 0.96)
+        _newel(u_bot, vr_n1, z1, z1 + 0.96)
+        _sloped_balustrade(u_lnd, z_mid + 0.90, u_bot, z1 + 0.90, vr_n1, _z_tread_run2, n_bal=15)
 
 def _add_exit_sign(bag: MeshBag, u: float, v: float, z: float, facing: str = "v"):
     if facing == "v":
@@ -2414,7 +2445,7 @@ def build_interior_structure(int_bag: MeshBag, coll, root):
         # Enclosed Rear Service Stairwell (u in [3.88, 6.20], v in [38.35, 44.08])
         _add_partition_v(int_bag, 38.35, 3.88, 6.12, zf, zc, doors=[])
         _add_partition_u(int_bag, 3.88, 38.44, 44.08, zf, zc, doors=[], skip_ends={"v+"})
-        _add_partition_u(int_bag, 6.20, 38.44, 44.00, zf, zc, doors=[(40.80, 0.92, 2.15, 1)])
+        _add_partition_u(int_bag, 6.20, 38.44, 44.00, zf, zc, doors=[(40.80, 0.92, 2.15, 2)])
 
         # C. Central East Bluff Side (u in [8.10, u_east_main_in], v in [19.50, 44.08]):
         #    5 Bays matching the 5 exterior East windows cleanly:
@@ -2497,9 +2528,11 @@ def build_interior_structure(int_bag: MeshBag, coll, root):
     # ==========================================================================
     # 1. Main Grand Oak Staircase (1F->2F and 2F->3F) inside MAIN_STAIR_CUT (u in [3.16, 6.18], v in [30.85, 33.76])
     _add_u_stair_flight(int_bag, 3.18, 6.16, 30.88, 33.72, Z_1_FLR, Z_2_FLR,
-                        "Int_Oak_Trim", "Int_Trim_White", "Int_Oak_Trim")
+                        "Int_Oak_Trim", "Int_Trim_White", "Int_Oak_Trim",
+                        north_wall_v=33.79, shared_top_newel=True, shared_bot_newel=False)
     _add_u_stair_flight(int_bag, 3.18, 6.16, 30.88, 33.72, Z_2_FLR, Z_3_FLR,
-                        "Int_Oak_Trim", "Int_Trim_White", "Int_Oak_Trim")
+                        "Int_Oak_Trim", "Int_Trim_White", "Int_Oak_Trim",
+                        north_wall_v=33.79, shared_top_newel=False, shared_bot_newel=True)
     # 2F Main Stairwell Guardrails on ALL open edges (south edge v=30.80 along down-void & east landing edge!)
     _add_balustrade_uv(int_bag, (3.22, 30.78), (6.16, 30.78), Z_2_FLR, 0.98)
     # 3F Main Stairwell Guardrails wrapping ALL 3 open edges around the 3F stairwell opening!
@@ -2985,6 +3018,10 @@ def it_dresser(f, w=1.10, d=0.48, h=0.82, wood="Int_Oak_Trim", mirror=True, rows
             f.ax((kx, d + 0.005, zc), (kx, d + 0.045, zc), 0.014, 8, "SAE_Gold_Brass", cap=(False, True))
     if mirror and glass is not None:
         mw = w * 0.62
+        # Twin vertical wood vanity mirror stanchions grounding the mirror directly onto the dresser top (zero floating, >=10mm inset!)
+        for sx in (-1, 1):
+            px = sx * (mw * 0.5 - 0.055)
+            f.box(px - 0.020, px + 0.020, 0.042, 0.064, h, h + 0.18, wood, skip=("z-", "z+"))
         f.box(-mw / 2, mw / 2, 0.03, 0.075, h + 0.18, h + 0.98, wood, skip=("y-",), r=0.012)
         f.box(-mw / 2 + 0.05, mw / 2 - 0.05, 0.062, 0.088, h + 0.23, h + 0.93, "SAE_Mirror", skip=("y-",), bag=glass)
 
@@ -3005,12 +3042,19 @@ def it_beanbag(f, x, y, mat="Int_Fabric_Burgundy", r=0.45):
     f.cyl(x, y, 0.30, 0.52, r * 0.82, r * 0.50, segs=16, mat=mat, cap=(False, True))
 
 def it_guitar(f, x, y, mat="Int_Guitar_Wood"):
-    """Acoustic guitar standing against a wall (axis-aligned), face toward +y."""
-    f.box(x - 0.20, x + 0.20, y, y + 0.10, 0.06, 0.30, mat, skip=("z-",), r=0.03, segs=2)
-    f.box(x - 0.16, x + 0.16, y, y + 0.10, 0.26, 0.58, mat, r=0.03, segs=2)
-    f.box(x - 0.03, x + 0.03, y + 0.015, y + 0.055, 0.56, 1.00, "Int_Walnut" if "Int_Walnut" in MATS else "SAE_Walnut", skip=("y-",))
-    f.box(x - 0.05, x + 0.05, y + 0.005, y + 0.07, 0.98, 1.08, mat, r=0.01)
-    f.cyl(x, y + 0.101, 0.40, 0.412, 0.05, segs=12, mat="Int_Firebox_Soot", cap=(True, True))
+    """Acoustic guitar seated cleanly in a dark-bronze A-frame tripod floor stand, face toward +y."""
+    # Dark-bronze A-frame guitar floor stand (grounded at z=0 with twin cradle arms & rear stabilizer leg)
+    for sx in (-1, 1):
+        f.ax((x + sx * 0.14, y + 0.15, 0.006), (x + sx * 0.05, y + 0.04, 0.40), 0.009, 8, "SAE_Dark_Bronze")
+        f.ax((x + sx * 0.12, y + 0.02, 0.065), (x + sx * 0.12, y + 0.15, 0.065), 0.009, 8, "SAE_Dark_Bronze")
+    f.ax((x, y - 0.04, 0.006), (x, y + 0.04, 0.39), 0.009, 8, "SAE_Dark_Bronze")
+    f.ax((x - 0.06, y + 0.04, 0.39), (x + 0.06, y + 0.04, 0.39), 0.010, 8, "SAE_Dark_Bronze")
+    # Acoustic guitar body & neck resting on stand cradle
+    f.box(x - 0.20, x + 0.20, y, y + 0.10, 0.072, 0.31, mat, skip=("z-",), r=0.03, segs=2)
+    f.box(x - 0.16, x + 0.16, y, y + 0.10, 0.27, 0.59, mat, r=0.03, segs=2)
+    f.box(x - 0.03, x + 0.03, y + 0.015, y + 0.055, 0.57, 1.01, "Int_Walnut" if "Int_Walnut" in MATS else "SAE_Walnut", skip=("y-",))
+    f.box(x - 0.05, x + 0.05, y + 0.005, y + 0.07, 0.99, 1.09, mat, r=0.01)
+    f.cyl(x, y + 0.101, 0.41, 0.422, 0.05, segs=12, mat="Int_Firebox_Soot", cap=(True, True))
 
 def it_backpack(f, x, y, mat="Int_Fabric_Navy"):
     f.box(x - 0.15, x + 0.15, y - 0.08, y + 0.08, 0.0, 0.42, mat, skip=("z-",), r=0.03, segs=2)
@@ -3596,7 +3640,7 @@ def _bedroom(furn, glass, rm, fi, double=False, rooms_idx=0, study=False):
             cu, cv, face = rm.frame_at(wl, t)
             it_dresser(Fr(furn, cu, cv, zf, face), 1.10, 0.48, 0.82, wood, mirror=True, glass=glass)
     if rng.random() < 0.35:
-        res = rm.place(0.56, 0.58, 0.85, margin=0.06)
+        res = rm.place(0.56, 0.58, 0.85, margin=0.22, reg_d=0.95)
         if res:
             cu, cv, face = rm.frame_at(res[0], res[1])
             it_fridge(Fr(furn, cu, cv, zf, face))
@@ -3639,6 +3683,16 @@ def _bedroom(furn, glass, rm, fi, double=False, rooms_idx=0, study=False):
             ru0, ru1, rv0, rv1 = ru - rh / 2, ru + rh / 2, rv - rw / 2, rv + rw / 2
         ru0, ru1 = max(ru0, rm.u0 + 0.30), min(ru1, rm.u1 - 0.30)
         rv0, rv1 = max(rv0, rm.v0 + 0.30), min(rv1, rm.v1 - 0.30)
+        # Keep rugs cleanly clear of open door leaves (0.92m swing clearance)
+        for du, dv in rm.doors:
+            if abs(du - rm.u0) < 0.35:
+                ru0 = max(ru0, rm.u0 + 0.92)
+            elif abs(du - rm.u1) < 0.35:
+                ru1 = min(ru1, rm.u1 - 0.92)
+            elif abs(dv - rm.v0) < 0.35:
+                rv0 = max(rv0, rm.v0 + 0.92)
+            elif abs(dv - rm.v1) < 0.35:
+                rv1 = min(rv1, rm.v1 - 0.92)
         recs = [r_ for r_ in _REC[rec0:] if abs(r_[0] - zf) < 1e-6]
         def _fx(e, ia, ib):
             for _ in range(6):
@@ -3831,31 +3885,38 @@ def _foyer(furn, glass, z1):
     f.cyl(0, 0, 0.62, 0.70, 0.18, 0.28, segs=24, mat="Int_Mahogany", cap=(False, False))
     f.cyl(0, 0, 0.70, 0.730, 0.545, 0.562, segs=36, mat="Int_Mahogany", cap=(True, False))
     f.cyl(0, 0, 0.730, 0.755, 0.562, 0.554, segs=36, mat="Int_Mahogany", cap=(False, True))
-    # Sculpted classical brass urn centerpiece with lush layered botanical bouquet
-    f.cyl(0, 0, 0.755, 0.79, 0.105, 0.068, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
-    f.cyl(0, 0, 0.79, 0.90, 0.068, 0.145, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
-    f.cyl(0, 0, 0.90, 0.985, 0.145, 0.105, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
-    f.cyl(0, 0, 0.985, 1.025, 0.105, 0.135, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
-    # Rounded layered foliage cushion + soft multi-bloom floral cluster (royal purple, gold, ivory)
-    f.cyl(0, 0, 1.015, 1.07, 0.11, 0.19, segs=16, mat="Int_Plant_Green", cap=(False, False))
-    f.cyl(0, 0, 1.07, 1.13, 0.19, 0.14, segs=16, mat="Int_Plant_Green", cap=(False, True))
-    for k in range(8):
-        a = k * math.pi * 0.25 + 0.2
-        lx, ly = 0.145 * math.cos(a), 0.145 * math.sin(a)
-        f.cyl(lx, ly, 1.038, 1.095, 0.052, 0.036, segs=10, mat="Int_Plant_Green", cap=(False, True))
+    # Refined sculpted classical brass urn centerpiece with delicate organic foliage & floral rose clusters
+    f.cyl(0, 0, 0.755, 0.785, 0.100, 0.062, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
+    f.cyl(0, 0, 0.785, 0.895, 0.062, 0.138, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
+    f.cyl(0, 0, 0.895, 0.975, 0.138, 0.095, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
+    f.cyl(0, 0, 0.975, 1.015, 0.095, 0.122, segs=24, mat="SAE_Gold_Brass", cap=(False, False))
+    # Arching botanical foliage stems & soft leaf sprigs radiating from the urn mouth (strictly separated >=12mm)
+    for k in range(10):
+        a = k * (2.0 * math.pi / 10.0) + 0.15
+        r_tip = 0.20 if k % 2 == 0 else 0.165
+        z_tip = 1.105 if k % 2 == 0 else 1.135
+        f.ax((0.03 * math.cos(a), 0.03 * math.sin(a), 1.00), (r_tip * math.cos(a), r_tip * math.sin(a), z_tip), 0.005, 6, "Int_Plant_Green", cap=(False, False))
+        # Tapered organic leaf sprig at stem tip
+        lx, ly, lz = r_tip * math.cos(a), r_tip * math.sin(a), z_tip
+        f.cyl(lx, ly, lz - 0.010, lz + 0.014, 0.024, 0.012, segs=12, mat="Int_Plant_Green", cap=(False, True))
+    # Multi-tiered soft rounded floral rose/hydrangea blossoms in SAE purple, champagne gold & ivory
     blooms = (
-        (0.0, 0.0, 1.17, 0.062, "Int_Fabric_Purple"),
-        (0.085, 0.045, 1.135, 0.052, "Int_Fabric_Gold"),
-        (-0.085, 0.050, 1.14, 0.052, "Int_Fabric_Cream"),
-        (0.055, -0.085, 1.13, 0.050, "Int_Fabric_Cream"),
-        (-0.065, -0.075, 1.135, 0.052, "Int_Fabric_Purple"),
-        (0.0, 0.095, 1.125, 0.048, "Int_Fabric_Gold"),
-        (0.115, -0.025, 1.11, 0.044, "Int_Fabric_Purple"),
-        (-0.115, -0.015, 1.11, 0.044, "Int_Fabric_Gold"),
+        (0.0, 0.0, 1.24, 0.044, "Int_Fabric_Cream"),
+        (0.058, 0.034, 1.205, 0.038, "Int_Fabric_Purple"),
+        (-0.060, 0.030, 1.210, 0.038, "Int_Fabric_Gold"),
+        (0.012, -0.064, 1.200, 0.038, "Int_Fabric_Purple"),
+        (-0.052, -0.052, 1.182, 0.035, "Int_Fabric_Cream"),
+        (0.072, -0.044, 1.178, 0.035, "Int_Fabric_Gold"),
+        (0.008, 0.076, 1.178, 0.035, "Int_Fabric_Purple"),
+        (-0.100, 0.005, 1.162, 0.032, "Int_Fabric_Purple"),
+        (0.106, 0.012, 1.162, 0.032, "Int_Fabric_Cream"),
+        (0.048, 0.092, 1.158, 0.030, "Int_Fabric_Gold"),
+        (-0.054, 0.086, 1.158, 0.030, "Int_Fabric_Cream"),
     )
     for bx, by, bz, br, bm in blooms:
-        f.cyl(bx, by, bz - br * 0.65, bz, br * 0.75, br, segs=12, mat=bm, cap=(False, False))
-        f.cyl(bx, by, bz, bz + br * 0.65, br, br * 0.55, segs=12, mat=bm, cap=(False, True))
+        f.ax((bx * 0.25, by * 0.25, 1.00), (bx, by, bz - br * 0.65), 0.0045, 6, "Int_Plant_Green", cap=(False, False))
+        f.cyl(bx, by, bz - br * 0.72, bz, br * 0.65, br, segs=14, mat=bm, cap=(False, False))
+        f.cyl(bx, by, bz, bz + br * 0.72, br, br * 0.45, segs=14, mat=bm, cap=(False, True))
     # Neat stack of 2 fraternity history volumes resting beside the urn
     it_books(f, 0.29, -0.18, 0.755, ("Int_Fabric_Purple", "Int_Fabric_Gold"), 2)
     _rug(furn, 3.85, 7.75, 27.15, 29.75, z1, "Int_Persian_Rug")
@@ -4249,8 +4310,8 @@ def _add_communal_bathroom(bag: MeshBag, glass: MeshBag, z0: float):
     _bk_bin(fw, bag, 0.0, 0.19, r=0.165, h=0.62)
     fh = _BkF(0.0, 0.0, "+v", zf)  # global-u / global-v frame (x = u, y = v)
 
-    # ---- 3. Three toilet stalls along the (slightly skewed) north wall ----
-    stall_us = [8.27, 9.27, 10.27, 11.27]
+    # ---- 3. Two spacious toilet stalls along NW wall (u=8.27..10.29, strictly clear of North frosted window u=10.55..11.78!) ----
+    stall_us = [8.27, 9.28, 10.29]
     for i, su in enumerate(stall_us):
         vw = v_north_in(su) - 0.05
         # floor-anchored pilaster at the door line + chrome foot
@@ -4258,10 +4319,10 @@ def _add_communal_bathroom(bag: MeshBag, glass: MeshBag, z0: float):
         bag.add_box_uv(su - 0.04, su + 0.04, 48.15, 48.29, zf, zf + 0.10, "SAE_Chrome", skip_faces={"z-"})
         if i > 0:  # divider panel, lifted 0.28 m off the floor
             bag.add_box_uv(su - 0.022, su + 0.022, 48.30, vw, zf + 0.28, zf + 1.92, "Int_Stall_Panel")
-    bag.add_box_uv(8.20, 11.33, 48.145, 48.295, zf + 2.06, zf + 2.12, "SAE_Chrome")
+    bag.add_box_uv(8.20, 10.35, 48.145, 48.295, zf + 2.06, zf + 2.12, "SAE_Chrome")
     # wall-side end pilaster return panel for stall 1 (west) so it reads as an enclosed stall
     bag.add_box_uv(8.27 - 0.022, 8.27 + 0.022, 48.30, v_north_in(8.27) - 0.05, zf + 0.28, zf + 1.92, "Int_Stall_Panel")
-    for k in range(3):
+    for k in range(2):
         ua, ub = stall_us[k], stall_us[k + 1]
         um = 0.5 * (ua + ub)
         # hinges (bridge pilaster -> door)
@@ -4285,21 +4346,26 @@ def _add_communal_bathroom(bag: MeshBag, glass: MeshBag, z0: float):
             bag.add_rbox_uv(8.215, 8.345, 49.02, 49.30, zf + 0.62, zf + 0.80, "SAE_Chrome", bevel=0.012, segs=2)
         else:
             bag.add_rbox_uv(ua + 0.010, ua + 0.145, 49.02, 49.30, zf + 0.62, zf + 0.80, "SAE_Chrome", bevel=0.012, segs=2)
-    # ---- 4. Three tiled shower bays along the north-east wall ----
-    sh_us = [11.45, 12.28, 13.11, 13.94]
+    # ---- 3b. Open sunlit daylight window bay (u=10.35..11.94, 100% clear of frosted window!) w/ low oak dressing bench ----
+    bag.add_rbox_uv(10.65, 11.65, 49.36, 49.82, zf + 0.38, zf + 0.44, "Int_Oak_Trim", bevel=0.010, segs=2)
+    for bu in (10.74, 11.56):
+        for bv in (49.44, 49.74):
+            bag.add_box_uv(bu - 0.025, bu + 0.025, bv - 0.025, bv + 0.025, zf, zf + 0.38, "Int_Oak_Trim", skip_faces={"z-", "z+"})
+    # ---- 4. Two spacious tiled shower bays along NE wall (u=11.98..13.94, strictly clear of North window!) ----
+    sh_us = [11.98, 12.96, 13.94]
     for su in sh_us:
         bag.add_box_uv(su - 0.04, su + 0.04, 48.43, v_north_in(su) - 0.05, zf, zf + 2.15, "Int_Tile_Subway", skip_faces={"z-"})
-    bag.add_cyl_axis(uv_to_world(11.45, 48.50, zf + 2.02), uv_to_world(13.94, 48.50, zf + 2.02), 0.016, 12, "SAE_Chrome")
-    for k in range(3):
+    bag.add_cyl_axis(uv_to_world(11.98, 48.50, zf + 2.02), uv_to_world(13.94, 48.50, zf + 2.02), 0.016, 12, "SAE_Chrome")
+    for k in range(2):
         ua, ub = sh_us[k] + 0.06, sh_us[k + 1] - 0.06
         um = 0.5 * (ua + ub)
         # raised tile curb between the piers
         bag.add_box_uv(sh_us[k] + 0.05, sh_us[k + 1] - 0.05, 48.30, 48.46, zf, zf + 0.12, "Int_Tile_Subway", skip_faces={"z-"})
-        # pleated one-sided curtain (bay 0 pushed open, bays 1-2 mostly drawn)
-        frac = 0.40 if k == 0 else (0.86 if k == 1 else 0.62)
+        # pleated one-sided curtain (bay 0 partly open, bay 1 mostly drawn)
+        frac = 0.46 if k == 0 else 0.78
         n_pl = 8
         cw = (ub - ua) * frac
-        cu0 = ua if k != 2 else ub - cw
+        cu0 = ua if k == 0 else ub - cw
         for p in range(n_pl):
             pu0 = cu0 + p * cw / n_pl
             pu1 = cu0 + (p + 1) * cw / n_pl
@@ -4308,7 +4374,6 @@ def _add_communal_bathroom(bag: MeshBag, glass: MeshBag, z0: float):
             bag.add_quad(uv_to_world(pu0, pv0, zf + 0.20), uv_to_world(pu1, pv1, zf + 0.20),
                          uv_to_world(pu1, pv1, zf + 1.99), uv_to_world(pu0, pv0, zf + 1.99), "Int_Shower_Curtain")
         # fixtures in the local north-wall frame
-        um = um + (0.16 if k == 0 else 0.0)
         fs = _BkF(um, v_north_in(um) - 0.05, "-v", zf)
         fs.cyl(bag, 0.0, 0.03, 1.00, 2.00, 0.0145, 0.0145, 10, "SAE_Chrome", cb=False, ct=False)
         fs.rod(bag, (0.0, 0.03, 2.00), (0.0, 0.20, 1.93), 0.0145, "SAE_Chrome", 9, False, False)
@@ -4317,15 +4382,14 @@ def _add_communal_bathroom(bag: MeshBag, glass: MeshBag, z0: float):
         fs.rod(bag, (0.0, 0.0, 1.07), (0.0, 0.075, 1.07), 0.028, "SAE_Chrome", 12, False, True)
         fs.box(bag, -0.055, 0.055, 0.040, 0.085, 1.055, 1.085, "SAE_Chrome", bevel=0.006, segs=1)
         # soap shelf + two bottles
-        if k != 0:
-            fs.box(bag, -0.30, -0.10, -0.03, 0.12, 0.92, 0.95, "SAE_Chrome", bevel=0.008, segs=1)
-            fs.box(bag, -0.27, -0.21, 0.02, 0.08, 0.96, 1.16, ("Bk_Plastic_Teal" if k != 1 else "Bk_Plastic_Orange"), bevel=0.012, segs=2)
-            fs.box(bag, -0.19, -0.13, 0.03, 0.09, 0.96, 1.10, "Bk_Plastic_Blue", bevel=0.012, segs=2)
+        fs.box(bag, -0.30, -0.10, -0.03, 0.12, 0.92, 0.95, "SAE_Chrome", bevel=0.008, segs=1)
+        fs.box(bag, -0.27, -0.21, 0.02, 0.08, 0.96, 1.16, ("Bk_Plastic_Teal" if k == 1 else "Bk_Plastic_Orange"), bevel=0.012, segs=2)
+        fs.box(bag, -0.19, -0.13, 0.03, 0.09, 0.96, 1.10, "Bk_Plastic_Blue", bevel=0.012, segs=2)
         # floor drain
         fs.cyl(bag, 0.0, 0.72, 0.0, 0.012, 0.065, 0.065, 11, "SAE_Chrome", cb=False, ct=True)
     # ---- 5. Bath mat + floor drain in the open floor ----
-    bag.add_rbox_uv(11.65, 13.75, 47.55, 48.05, zf, zf + 0.016, "Bk_Rug_Navy", bevel=0.006, segs=1, skip_faces={"z-"})
-    bag.add_cyl_z(10.05, 47.30, zf, zf + 0.012, 0.085, 0.085, 12, "SAE_Chrome", cap_bot=False)
+    bag.add_rbox_uv(12.05, 13.85, 47.55, 48.05, zf, zf + 0.016, "Bk_Rug_Navy", bevel=0.006, segs=1, skip_faces={"z-"})
+    bag.add_cyl_z(11.15, 47.30, zf, zf + 0.012, 0.085, 0.085, 12, "SAE_Chrome", cap_bot=False)
 
 
 def _add_restroom_1f(furn: MeshBag, glass: MeshBag, z1: float):
@@ -4795,7 +4859,7 @@ _ROOM_TABLE = [
     ("R10", (8.22, 14.30, 24.52, 28.68), [(8.10, 26.60)], {"w": 8.17}, (), False, False),
     ("R11", (8.22, 14.08, 34.52, 38.88), [(8.10, 36.70)], {"w": 8.17}, (), False, False),
     ("R12", (8.22, 13.95, 39.12, 43.95), [(8.10, 41.50)], {"w": 8.17}, (), False, False),
-    ("NWW", (-5.05, -1.20, 36.96, 42.95), [(-1.85, 36.93)], {"s": 36.93, "e": -1.17}, (), True, False),
+    ("NWW", (-5.05, -1.20, 36.96, 42.95), [(-1.85, 36.93)], {"e": -1.17}, (), True, False),
     ("NWE", (-0.98, 3.08, 36.96, 43.05), [(0.90, 36.93)], {"s": 36.93, "w": -1.03, "e": 3.13}, _E_NW_WIN, True, False),
     ("NWS", (-2.45, 3.08, 33.99, 36.75), [(3.20, 36.20), (-1.85, 36.79), (0.90, 36.79)], {"n": 36.79, "e": 3.13}, (), False, True),
     ("NE", (14.22, 17.22, 44.38, 50.10), [(14.10, 44.95)], {"w": 14.17}, (), False, False),
@@ -4884,6 +4948,35 @@ def main():
 
     for bag in (ext_shell, ext_roof, ext_glass, int_struc, int_furn, int_glass):
         bag.finalize(coll, root)
+
+    # Enrich all remaining flat Principled BSDF materials with subtle procedural micro-roughness & bump (0 flat shaders!)
+    for m in bpy.data.materials:
+        if not m.node_tree:
+            continue
+        nodes = m.node_tree.nodes
+        bsdf = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None:
+            continue
+        has_tex = any("TEX_" in n.type for n in nodes)
+        em_or_glass = any(n.type == "EMISSION" for n in nodes) or (
+            bsdf.inputs["Transmission Weight"].default_value > 0.2
+            or bsdf.inputs["Emission Strength"].default_value > 0.05
+            or bsdf.inputs["Metallic"].default_value > 0.7
+        )
+        linked = bsdf.inputs["Base Color"].is_linked or bsdf.inputs["Roughness"].is_linked or bsdf.inputs["Normal"].is_linked
+        if has_tex or em_or_glass or linked:
+            continue
+        nm_lo = m.name.lower()
+        r0 = float(bsdf.inputs["Roughness"].default_value)
+        if any(k in nm_lo for k in ("fabric", "rug", "towel", "curtain", "ironboard", "wicker", "cork", "bark")):
+            sc, det, st = 85.0, 6.0, 0.08
+        elif any(k in nm_lo for k in ("plaster", "ceiling", "trim", "terracotta", "cardboard", "book", "poster", "board")):
+            sc, det, st = 36.0, 5.0, 0.04
+        else:
+            sc, det, st = 28.0, 4.0, 0.025
+        _, mp = _coord(m.node_tree, use_uv=False)
+        _add_noise_bump(m.node_tree, bsdf, mp, scale=sc, detail=det, strength=st, dist=0.002,
+                        rough_range=(max(0.06, r0 - 0.06), min(0.98, r0 + 0.06)))
 
     # Purge ALL unused font datablocks, cameras, stray curves/meshes so 0 font datablocks remain!
     for fnt in list(bpy.data.fonts):
