@@ -1,0 +1,213 @@
+{
+  "building_id": "american_railway_building",
+  "compiled": "2026-12-09",
+  "frame": "local metres, +X east, +Y north, origin campus XY (83.03792572, 60.04324341); ground = z 0 (2018 LiDAR ground median 189.668 m NAVD88). Building frame: origin O = (-0.478138, -0.657878), +x along long axis SW->NE (+39.37 deg CCW from +X, L = 15.855 m), +y SE->NW (W = 8.282 m). Corners: A(+L/2,+W/2) N, B(+L/2,-W/2) E, C(-L/2,-W/2) S, D(-L/2,+W/2) W.",
+  "conventions": "math heading = view direction counter-clockwise from +X; compass bearing = clockwise from north; Blender camera rotation_euler (deg) = (90 - pitch, 0, math_heading - 90).",
+  "viewpoints": [
+    {
+      "id": "V01",
+      "source": "S01 / S13 (1926 Purdue ME History & e-Archives CISOPTR=1871 print)",
+      "faces": ["SW", "SE"],
+      "elevation_class": "ground (~1.5 m)",
+      "distance_class": "medium (~20-25 m)",
+      "perspective": "two-face corner oblique looking N across Corner C",
+      "capture_date": "c. 1926",
+      "status": "approximate (historic reference only)",
+      "camera": {
+        "location_local_m": "approx (-8 to -10, -24 to -28, 1.5)",
+        "view": "toward Corner C, SW face on left, SE face on right"
+      },
+      "visibility_limits": "Pre-renovation 1926 sash and original SE bay-4 single door with steps (superseded by 2017 storefront); confirms original 1926 frieze belts, corner blocks, tapered keystones, and twin date stones."
+    },
+    {
+      "id": "V02",
+      "source": "S02 p.104 (pre-2015 MSKTD study embedded photograph)",
+      "faces": ["SW (near-frontal)", "NW (steep raking oblique of all 6 upper arches)"],
+      "elevation_class": "ground (1.48 m)",
+      "distance_class": "medium (~14 m)",
+      "perspective": "near-frontal SW with raking NW alley strip",
+      "capture_date": "before 2015-06",
+      "status": "fitted pinhole camera",
+      "camera": {
+        "location_local_m": [-21.09, -9.25, 1.48],
+        "compass_bearing_deg": 69.8,
+        "math_heading_deg": 20.2,
+        "blender_rotation_deg": [90.0, 0.0, -69.8],
+        "focal_mm_36mm_sensor": 43.86,
+        "shift_y": 0.239,
+        "render_size": [744, 852]
+      },
+      "visibility_limits": "Low resolution (660x758) and pre-2017 state (window AC units, older SW door, former SW frieze louver since bricked in); confirms absence of a NW frieze louver near Corner A."
+    },
+    {
+      "id": "V03",
+      "source": "S03 (Purdue Emergency Preparedness 'Rail-Building-1.jpg', uploaded 2026-03)",
+      "faces": ["SW (full)", "SE (oblique)", "service court beyond Corner B"],
+      "elevation_class": "ground (1.36 m, upward 11.7 deg)",
+      "distance_class": "near-medium (8.4 m from SW plane, 11-15 m range)",
+      "perspective": "two-face corner oblique from SSW of Corner C",
+      "capture_date": "post-2017 summer (current condition, uploaded 2026-03)",
+      "status": "fitted pinhole v2 (research_s03_fit.json, rms 3.04 px)",
+      "camera": {
+        "location_local_m": [-7.832, -17.383, 1.360],
+        "location_building_frame_m": [-16.294, -8.264],
+        "compass_bearing_deg": 18.74,
+        "math_heading_deg": 71.26,
+        "blender_rotation_deg": [101.66, 0.22, -18.74],
+        "focal_mm_36mm_sensor": 29.30,
+        "render_size": [1396, 930]
+      },
+      "visibility_limits": "Summer shrubs obscure SE ground window sills and SE storefront lower half; overcast sky glare washes out shallow carving on left '1926' block (resolved by S10 and S11 4K)."
+    },
+    {
+      "id": "V04",
+      "source": "S05 / S17 (American Structurepoint spoint_02, 2096x1034, Canon EOS 5DS)",
+      "faces": ["SE (full length)", "NE (full upper face B->A + ground windows #1-#2 through gate slats)", "SE khaki yard gate"],
+      "elevation_class": "ground (1.15 m, architectural shift)",
+      "distance_class": "medium (19.46 m from SE plane)",
+      "perspective": "two-face corner oblique from ESE looking WNW toward Corner B",
+      "capture_date": "2017-08-17 (EXIF)",
+      "status": "fitted pinhole with lens shift (research_spoint02_fit.json, vertical rms 1.09 px)",
+      "camera": {
+        "location_local_m": [30.829, -5.503, 1.152],
+        "distance_to_SE_face_m": 19.46,
+        "math_heading_deg": 193.37,
+        "blender_rotation_deg": [90.0, 0.0, 103.37],
+        "focal_mm_36mm_sensor": 43.204,
+        "shift_x": 0.4825,
+        "shift_y": 0.1666,
+        "render_size": [1600, 789]
+      },
+      "visibility_limits": "Shrubs partly obscure left jamb of SE storefront (resolved by leaf-off S10); NE lower blank wall behind FID 110 (u_NE > 5 m) is hidden behind the 1.95 m khaki gate, though NE ground windows #1 and #2 (glass + stone sills) are visible through the vertical slat gaps."
+    },
+    {
+      "id": "V05",
+      "source": "S10 (Purdue CoE 2018 'Re-Envisioning' p.11 leaf-off photo, 991x1046)",
+      "faces": ["SW (full)", "SE (full length including unobscured ground floor & landing pad)", "SE khaki gate + ME fence beyond"],
+      "elevation_class": "ground (~1.6 m)",
+      "distance_class": "medium (~14-18 m)",
+      "perspective": "two-face corner oblique from SSW (opposing S05 on SE)",
+      "capture_date": "winter/early spring 2017-2018 (leaf-off)",
+      "status": "reviewer-fitted camera (match_s10) + plumb-line homography",
+      "camera": {
+        "location_local_m": "approx (-11.5, -20.5, 1.60)",
+        "view": "NNE across Corner C, exposing entire SE ground floor through leafless dormant twigs"
+      },
+      "visibility_limits": "NE and NW faces hidden behind building mass."
+    },
+    {
+      "id": "V06",
+      "source": "S11 (Flickr 46819928604, 4K 3262x3914 master, Brandon Bartoszek)",
+      "faces": ["SW (full near-frontal at 4.45 mm/px)", "NW (bays 5 and 6 + Bay 6 frieze louver)"],
+      "elevation_class": "ground (~1.6 m)",
+      "distance_class": "medium-far (~26-30 m with long lens)",
+      "perspective": "near-frontal SW with sunlit NW alley bays 5-6",
+      "capture_date": "2018-05-28 10:35:56 (EXIF)",
+      "status": "2D planar homography on SW (rms 1.63 px; 4.45 mm/px native in 4K)",
+      "camera": {
+        "location_local_m": "WSW of Corner D across 3rd St walk (~28 m range, telephoto)",
+        "view": "ENE across Corner D"
+      },
+      "visibility_limits": "Gatewood Wing's south corner occludes NW bays 1-4 from this station; two campus pedestrian lamp posts stand in front of SW bay 1 and bay 3."
+    },
+    {
+      "id": "V07",
+      "source": "S12 (Flickr 64974700, BoilerMap, 800x600)",
+      "faces": ["SW (dead-on frontal)", "NW (all 6 bays, raking full-length view)"],
+      "elevation_class": "ground (~1.6 m)",
+      "distance_class": "medium (~18 m)",
+      "perspective": "frontal SW + grazing full-length NW alley",
+      "capture_date": "2005-11-19 (EXIF, pre-Gatewood & pre-2017 renovation)",
+      "status": "registered to SW/NW corners",
+      "camera": {
+        "location_local_m": "NW of SW face plane looking NE down the full 15.86 m NW wall"
+      },
+      "visibility_limits": "Pre-2017 sash, AC units, and former SW concrete ramp/louver (superseded in 2017); uniquely proves 6-bay count and zero doors across the entire NW wall."
+    },
+    {
+      "id": "V08",
+      "source": "S17 (Structurepoint 2017 interior-outward photos spoint_00, spoint_03, spoint_04)",
+      "faces": ["NW upper bays 1-6 (inside->out)", "NE upper bays 1-3 (inside->out)", "SW upper bays 1-3 (inside->out)", "NW ground bays 4-5 (inside->out)"],
+      "elevation_class": "1F eye level (~1.5 m) & 2F eye level (~5.0 m)",
+      "distance_class": "interior near (3-10 m)",
+      "perspective": "3 distinct interior camera stations (2F looking NE, 2F looking SW, 1F looking NNW)",
+      "capture_date": "2017-08-17",
+      "status": "registered by window bays and exterior ME herringbone brick background",
+      "camera": {"type": "interior wide-angle architectural views"},
+      "visibility_limits": "Shows interior side of window frames, glazing bars, clear glass, and white roller shades; does not show exterior brick face of NW bays 1-4."
+    },
+    {
+      "id": "V09",
+      "source": "S18 (Purdue ECN WebCam cam18, Math Sciences Building roof, 1920x1080)",
+      "faces": ["SW (full)", "roof (full membrane & 4-sided parapet)", "NW alley & NE gap context"],
+      "elevation_class": "high elevated (~35 m AGL)",
+      "distance_class": "distant (~210 m WSW, telephoto)",
+      "perspective": "elevated oblique looking ENE",
+      "capture_date": "2015-01-15 & 2015-06-11 (pre-WALC steel, pre-2017 sash replacement)",
+      "status": "fixed rooftop webcam station",
+      "camera": {"location_note": "Math Sciences Building roof looking ENE across WALC excavation"},
+      "visibility_limits": "Distant pixel scale (~6 cm/px) and pre-2017 sash; directly confirms flat grey roof membrane, 4-sided parapet, central vent shadow, and absence of roof hatches/RTUs."
+    },
+    {
+      "id": "V10",
+      "source": "S19a (Purdue Libraries WALC opening elevated photo, 2017-08-02, 1650x1268)",
+      "faces": ["SW (upper storey & tablet)", "roof", "WALC-to-RAIL 13.7 m clearance"],
+      "elevation_class": "elevated (~22-28 m AGL)",
+      "distance_class": "distant (~160 m WSW)",
+      "perspective": "elevated oblique looking ENE past Gatewood & WALC",
+      "capture_date": "2017-08-02 (post-2017 RAIL renovation)",
+      "status": "contextual elevated oblique",
+      "camera": {"location_note": "WSW of WALC/Bell Tower looking ENE"},
+      "visibility_limits": "Lower SW ground storey screened by trees; confirms post-2017 matte-black upper sash and clean grey roof membrane."
+    },
+    {
+      "id": "V11",
+      "source": "S19b (wenyuzhang Flickr 23053681713 aerial, CC BY 2.0, 2015-09-14)",
+      "faces": ["roof", "SW", "NW alley context"],
+      "elevation_class": "airborne high oblique (~250-350 m AGL)",
+      "distance_class": "aerial",
+      "perspective": "steep oblique from WSW looking ENE",
+      "capture_date": "2015-09-14",
+      "status": "contextual aerial oblique",
+      "camera": {"type": "aircraft handheld DSLR oblique"},
+      "visibility_limits": "Small pixel footprint on RAIL; confirms roof massing and site relationship between Gatewood, RAIL, Potter, and WALC."
+    },
+    {
+      "id": "V12",
+      "source": "S14 (Indiana GIO 2023 3-inch Leaf-Off Orthoimagery, 0.0762 m/px native, CC0)",
+      "faces": ["roof (all vents & drain)", "SW + SE slight nadir lean", "SE landing pad", "FID 110 yard"],
+      "elevation_class": "nadir aerial",
+      "distance_class": "orthophoto (7.62 cm GSD)",
+      "perspective": "near-vertical orthophoto with slight SSE->NNW lean",
+      "capture_date": "spring 2023 leaf-off",
+      "status": "4-corner coping 2D homography (+/-0.12 m)",
+      "camera": {"type": "georeferenced orthophoto (Web Mercator / EPSG:2968)"},
+      "visibility_limits": "NW alley and FID 110 interior in building shadow due to south sun."
+    },
+    {
+      "id": "V13",
+      "source": "S15 (Indiana GIO 2025 6-inch Leaf-On COG in2025_30001885_06.tif, 0.1524 m/px, CC0)",
+      "faces": ["roof", "NW alley floor (unshadowed)", "FID 110 yard pad & fence", "ME south canopy separation"],
+      "elevation_class": "nadir aerial (high summer sun)",
+      "distance_class": "orthophoto (15.24 cm GSD)",
+      "perspective": "vertical orthophoto",
+      "capture_date": "summer 2025",
+      "status": "georeferenced EPSG:2968 NAD83(HARN) Indiana West ftUS",
+      "camera": {"type": "orthophoto"},
+      "visibility_limits": "15 cm GSD resolves roof vents, yard pad, and clean NW alley floor, not fine facade mouldings."
+    },
+    {
+      "id": "V14",
+      "source": "S07 (Indiana 2017-2018 QL2 LiDAR COPC in2018_30001885_12.copc.laz)",
+      "faces": ["roof membrane plane", "parapet coping z=9.66 m", "FID 110 yard z=2.0-2.7 m", "surrounding grade"],
+      "elevation_class": "airborne LiDAR",
+      "distance_class": "point cloud (n=465 inner roof, n=242 edge, n=46 FID 110)",
+      "perspective": "3D point cloud",
+      "capture_date": "2018-04-20 (2017-2018 campaign)",
+      "status": "converted from EPSG:2968 + NAVD88 ftUS (Geoid12B) to local metres above ground median 189.668 m",
+      "camera": {"type": "airborne laser scan"},
+      "visibility_limits": "Vertical precision +/-0.03 m on planar roof/ground; horizontal point spacing ~0.5-0.7 m cannot measure thin stone mouldings."
+    }
+  ],
+  "official_render_views": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west"
+}

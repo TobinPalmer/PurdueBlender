@@ -154,19 +154,21 @@
     },
     {
       "id": "S11",
-      "title": "Flickr photograph 46819928604 (Brandon Bartoszek / eridony), post-2017 SW entrance face and NW alley face",
+      "title": "Flickr photograph 46819928604 (Brandon Bartoszek / eridony), post-2017 SW entrance face and NW alley face (853x1024 + 4K 3262x3914 master)",
       "url": "https://www.flickr.com/photos/eridony/46819928604/",
-      "image_url": "https://live.staticflickr.com/7907/46819928604_f2204bd825_b.jpg",
+      "image_url": "https://live.staticflickr.com/7907/46819928604_c778b0ecd3_4k.jpg",
+      "image_url_b": "https://live.staticflickr.com/7907/46819928604_f2204bd825_b.jpg",
       "provider": "Flickr (photographer: Brandon Bartoszek)",
-      "author_license": "Brandon Bartoszek, All Rights Reserved (Flickr license 0); retained as downscaled research reference only",
-      "retrieved": "2026-12-07 (853 x 1024, sha256 2683f9b249153b84ebf849e638d3b310f1e9f550012d3a99636ff378cc437035)",
+      "author_license": "Brandon Bartoszek, All Rights Reserved (Flickr license 0); full 4K cached outside git, downscaled research crops retained for visual reference",
+      "retrieved": "2026-12-07 (853 x 1024 _b, sha256 2683f9b249153b84ebf849e638d3b310f1e9f550012d3a99636ff378cc437035); 2026-12-09 (3262 x 3914 _4k cached in cache/american_railway_building/refs/flickr_46819928604_4k.jpg; detail sheet sha256 6e2f9969dbbb13bfc0b23bbf1aaa3c5fc021e3d3ef62f1b4d7aaac720badebbd)",
       "capture_date": "2018-05-28 10:35:56 (Flickr EXIF dateTaken)",
-      "faces": ["SW (full, near-frontal)", "NW (bays 5 and 6 near corner D, post-2017 renovation)"],
-      "features": "Post-2017 NW alley elevation in crisp morning sun: confirms black/dark-bronze 3-tier arched upper windows (dark semicircular fanlight, springing transom bar, tall vision pane with interior white roller shade, lower glazing bar, short bottom pane), narrow rectangular limestone keystones, limestone impost blocks, brick rowlock arch rings, limestone sills, rectangular ground windows with 3-course soldier lintels and frosted/tinted glass (all pre-2017 window AC units removed), continuous upper and lower frieze soldier belts, 3-course vertical-soldier base course, AND an active dark rectangular 8-blade louver vent (~0.41 m wide x ~0.50 m high, z ~7.10-7.60 m) in the NW frieze centred over the 6th NW arch (u_NW = 13.81 m from corner A). On SW: grazing sun proves BOTH left (u 1.91 m) and right (u 6.37 m) limestone blocks are symmetrically centred over the upper windows and BOTH are inscribed '1926'; confirms 3-stone tablet joints between RAILWAY|ASSOCIATION and ASSOCIATION|BUILDING and recessed border frame.",
-      "viewpoint": "Ground level ~1.6 m, WSW of corner D across 3rd St walk, looking ENE (2D planar homography fitted to SW brick face, rms 1.63 px).",
+      "faces": ["SW (full, near-frontal at 4.45 mm/px in 4K)", "NW (bays 5 and 6 near corner D, post-2017 renovation)"],
+      "features": "Post-2017 NW alley & SW entrance faces in crisp morning sun (4K 3262x3914 resolves 4.4-4.6 mm/px): (1) SW tablet is FOUR limestone ashlar blocks ('AMERICAN | RAILWAY | ASSOCIATION | BUILDING') with THREE flush vertical mortar joints at 24.65% (1.400 m), 46.70% (2.653 m) and 77.38% (4.395 m) of the 5.68 m tablet (confirming a hairline mortar joint between AMERICAN and RAILWAY invisible in 853x1024, cross-verified in S10 and S03), ~3.9 cm outer perimeter raised margin with NO interior vertical bars, and 0.319 m V-incised condensed Roman serif capitals; (2) BOTH SW limestone blocks over upper windows u=1.91 and 6.37 m are symmetrically centred (0.41 x 0.29 m) and BOTH are incised '1926'; (3) SW limestone door surround is a classical shouldered ('eared' / crossette) architrave: 0.222 m vertical jambs (plinth joint z=0.26, mid joint z=1.00, necking joint z=2.16 m) stepping outward +0.050 m per side into 1.528 m wide crossette ears at z=2.09-2.66 m, stepped inner fascia reveal, and projecting 0.067 m top cornice cap; (4) Gooseneck RLM barn sconces have 0.142 m wall plates (z=1.90 m, u_SW=2.99 / 5.33 m), 0.080 m cylindrical socket necks, and shallow flared saucer reflector brims 0.245 m dia (r=0.122 m, only ~0.045 m brim height, -18.7% smaller than r02's r=0.150 m dome); (5) SW upper flanking rectangular windows and SW ground-left window have clear reflective Low-E glass with interior white roller shades (NOT opaque frosted-mint glass); (6) Limestone cornice (z=7.83-8.31 m) has a 3-part moulded profile and 7 ashlar stones (~1.28 m joint pitch on SW), corner blocks have 0.07 m overhanging top caps (z=7.035-7.105 m), and keystones taper subtly from 0.14 m bottom to 0.236 m top; (7) NW frieze carries an active dark 8-blade louver (6.0 vertical bricks = 0.41 m wide x 7 courses = 0.50 m tall, z=7.105-7.605 m) centred over NW bay 6 (u_NW=13.81 m).",
+      "viewpoint": "Ground level ~1.6 m, WSW of corner D across 3rd St walk, looking ENE (2D planar homography fitted to SW brick face, rms 1.63 px; 4.45 mm/px on SW door/tablet in 4K).",
       "local_path": [
         "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_alley.jpg",
-        "audit/american_railway_building/second_pass/sources/proof_sw_tablet_blocks_louver.jpg"
+        "audit/american_railway_building/second_pass/sources/proof_sw_tablet_blocks_louver.jpg",
+        "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_4k_details.jpg"
       ]
     },
     {
@@ -239,6 +241,71 @@
       "features": "Resolves D13 completely: Phase 1 (structure id=89, OBJECTID=50, 1926-1997, 2,800 sq ft, $25,000, name history: American Railway Building 1926-1955, Mechanical Engineering Annex 1955-1986, Student Services Annex #2 1986-1994, American Railway Building 1994-present) is a 5-point ring matching current GIS FID 107 to 0.03 m at all four corners. Phase 2 (structure id=640, OBJECTID=52, 1997-present) states verbatim: 'In 1997 an air conditioning unit was added to the American Railway building.' Its 8-point polygon (Shape__Area 247.19 vs 226.99 Web-Mercator m2) is literally FID 107 unioned with FID 110 (the 3.67 m NE equipment yard). The 1926 brick building shell never changed in 1997.",
       "viewpoint": "plan / GIS vector rings",
       "local_path": "audit/american_railway_building/second_pass/sources/map_historic_db_phases_overlay.jpg"
+    },
+    {
+      "id": "S17",
+      "title": "American Structurepoint 2017 native NE exterior crop (spoint_02) and interior-outward window reference sheet (spoint_00, spoint_03, spoint_04)",
+      "url": "https://www.structurepoint.com/product-page/purdue-university-american-railway-building-renovations",
+      "image_url": [
+        "https://static.wixstatic.com/media/8ec4b1_ef4e9508884c44678387f12200a29f47~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_de79b0f2e4d54bf0818a0e77d91feec2~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_2dabf989d5da4179b7a3f0b0e2c53360~mv2.jpg",
+        "https://static.wixstatic.com/media/8ec4b1_7e73636634f84765b1997cdbcf40cbd1~mv2.jpg"
+      ],
+      "provider": "American Structurepoint (architect/engineer portfolio)",
+      "author_license": "American Structurepoint; copyright reserved; downscaled composite reference sheet for exterior window/frieze verification",
+      "retrieved": "2026-12-09 from cached 2026-12-07 originals (1600 x 1080 composite, sha256 1270f9c529415f0d667884f5fcf775c671dc93b93ad94e76ba1c776d8c6e4985)",
+      "capture_date": "2017-08-17 (post-renovation)",
+      "faces": ["NE (full upper face B->A + ground windows #1 and #2 seen through gate slat gaps)", "NW (all 6 upper arches in spoint_00/04 + ground bays 4-5 in spoint_03)", "SW (upper windows from inside in spoint_04)"],
+      "features": "Closes git-committed visual evidence for NE and NW interior-outward sash: (1) spoint_02 native 2096x1034 NE crop directly shows BOTH Corner B and Corner A capped limestone blocks, continuous lower vertical-soldier and upper stretcher+rowlock frieze belts across the entire NE face, plain brick frieze panel (proving zero NE tablet and zero NE louver), plain brick above NE upper rectangular windows (proving zero '1926' blocks on NE), NE upper rect-arch-rect black frames & roller shades, small white wall sensor/conduit box (u_NE ~1.45 m, z ~2.65-2.90 m), Corner B limestone base quoin + 3-course soldier water table, AND through the vertical slat gaps of the 1.95 m khaki fence directly reveals the glass panes and white limestone sills (z=1.21-1.39 m) of NE ground windows #1 (u_NE=1.89 m) and #2 (u_NE=4.18 m); (2) spoint_00 & spoint_04 confirm all 6 NW upper arches and 3 NE upper windows from inside; (3) spoint_03 (1F Work Cafe) confirms NW ground windows (bays 4-5) have identical matte-black single-pane rectangular frames with top-mounted white roller shades.",
+      "viewpoint": "spoint_02 fitted exterior oblique (V04) + 3 post-2017 interior eye-level wide views (2F NE, 2F SW, 1F NW/NE).",
+      "local_path": "audit/american_railway_building/second_pass/sources/photo_structurepoint_ne_and_outward_windows.jpg"
+    },
+    {
+      "id": "S18",
+      "title": "Purdue College of Engineering ECN Archive WebCam cam18 ('ENAD/ALC Project', Math Sciences roof fixed camera, 2015 winter & summer)",
+      "url": "https://engineering.purdue.edu/ECN/WebCam/cam18",
+      "image_url": [
+        "https://engineering.purdue.edu/ECN/WebCam/cam18/2015_01_15_14.jpg",
+        "https://engineering.purdue.edu/ECN/WebCam/cam18/2015_06_11_12.jpg"
+      ],
+      "provider": "Purdue University Engineering Computer Network (ECN)",
+      "author_license": "Purdue University; public webcam archive; reference only",
+      "retrieved": "2026-12-09 (1920 x 1080 originals in cache; composite 1600 x 1060 sha256 75b99b7cc1f3061ae0a83279b85fa360a0296bea1707be584644139ff1ad99fc)",
+      "capture_date": "2015-01-15 14:50 and 2015-06-11 12:50 (after ENAD/Power Plant demolition and before WALC steel erection; pre-2017 RAIL window renovation)",
+      "faces": ["SW (full, elevated)", "roof (full membrane & 4-sided parapet from ~35 m elevation)", "NW alley & NE context"],
+      "features": "Distinct high-elevation oblique viewpoint (~35 m AGL on Math Sciences Building looking ENE across open WALC excavation): directly shows the entire flat light-grey roof membrane enclosed by the 4-sided brick parapet and limestone coping, central longitudinal vent shadow with zero roof hatches or rooftop HVAC units, SW tablet and twin '1926' blocks, and the narrow NW/NE clearances to Gatewood Wing and ME 1929 wing.",
+      "viewpoint": "Elevated fixed camera (~35 m AGL on Math Sciences Building, ~210 m WSW of RAIL, looking ENE).",
+      "local_path": "audit/american_railway_building/second_pass/sources/photo_elevated_obliques_ecn_walc.jpg"
+    },
+    {
+      "id": "S19",
+      "title": "Post-2017 Purdue Libraries WALC opening elevated photograph (2017-08-02) and wenyuzhang Flickr CC BY 2.0 aerial oblique (2015-09-14)",
+      "url": [
+        "https://blogs.lib.purdue.edu/news/2017/08/02/wilmeth-active-learning-center-open-aug-7/",
+        "https://www.flickr.com/photos/wenyuzhang/23053681713/"
+      ],
+      "provider": "Purdue University Libraries (S19a, also in repo at research/second_pass/buildings/walc/sources/purdue_2017_day.jpg) and wenyuzhang / Flickr (S19b)",
+      "author_license": "S19a Purdue University (reference only); S19b Creative Commons Attribution 2.0 Generic (CC BY 2.0, wenyuzhang)",
+      "retrieved": "2026-12-09 (compiled in photo_elevated_obliques_ecn_walc.jpg, sha256 75b99b7cc1f3061ae0a83279b85fa360a0296bea1707be584644139ff1ad99fc)",
+      "capture_date": "2017-08-02 (S19a, post-2017 renovation) and 2015-09-14 (S19b, pre-2017 renovation)",
+      "faces": ["SW (upper storey & tablet, post-2017)", "roof", "NW alley context"],
+      "features": "S19a provides an elevated WSW view immediately after the summer 2017 RAIL renovation, confirming the newly installed matte-black SW upper sash, limestone tablet, both '1926' blocks, light-grey roof membrane, and 13.7 m clearance to WALC's NW brick end; S19b provides a steeper airborne WSW->ENE oblique over the roof and Gatewood alley.",
+      "viewpoint": "S19a elevated drone/tower WSW of WALC looking ENE; S19b airborne oblique from WSW.",
+      "local_path": "audit/american_railway_building/second_pass/sources/photo_elevated_obliques_ecn_walc.jpg"
+    },
+    {
+      "id": "S20",
+      "title": "Multi-view brick & limestone material/colour calibration analysis (S03 overcast, S11 4K morning sun, S10 crisp daylight vs r02 matched render)",
+      "url": "derived from S03, S10, S11 (4K) and audit/american_railway_building/second_pass/r02/comparisons/s03_crop_upper_sw.jpg",
+      "provider": "Rossen second-pass research analysis",
+      "author_license": "analytical comparison sheet for model calibration",
+      "retrieved": "2026-12-09 (1540 x 760, sha256 6ae53407be1fc5e9316ff42d8f234596abc063c48d7a1d239ea1f4789a9c928b)",
+      "capture_date": "2026-12-09",
+      "faces": ["all brick walls", "all Indiana limestone trim"],
+      "features": "Quantifies review_r02's -0.15 materials deduction: on identical matched SW pier crops, S03 overcast brick has linear RGB mean [0.201, 0.111, 0.101], chroma [0.487, 0.270, 0.243] (confirmed by S10 [0.486, 0.293, 0.221] and S11 4K [0.474, 0.298, 0.228]) and unit contrast std_lin [0.125, 0.091, 0.085], whereas r02 rendered at chroma [0.510, 0.268, 0.221] (+0.023 too red) and std_lin [0.060, 0.044, 0.039] (0.48x real contrast). Provides target 4-class linear RGB brick unit albedos ([0.055, 0.021, 0.020] 20% flashed charcoal-purple; [0.095, 0.039, 0.035] 20% dark purple-brown; [0.155, 0.075, 0.066] 40% mid red-brown; [0.270, 0.150, 0.130] 20% warm buff-salmon), ~9-10 mm cool light-grey mortar [0.44, 0.43, 0.41], and limestone ashlar jointing/weathering streaks.",
+      "viewpoint": "calibrated patch comparison",
+      "local_path": "audit/american_railway_building/second_pass/sources/material_brick_limestone_calibration.jpg"
     }
   ]
 }
