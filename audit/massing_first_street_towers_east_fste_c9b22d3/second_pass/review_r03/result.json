@@ -1,0 +1,201 @@
+{
+  "building_id": "massing_first_street_towers_east_fste_c9b22d3",
+  "building_name": "First Street Towers, East / FSTE (1230 First St., R163)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend",
+  "asset_sha256": "dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T09:04:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Zero exterior regressions in r03 (ext_01, ext_09 verified): crisp 4-sided pale Indiana limestone window surrounds, frosted privacy glazing on 1F West restroom windows, 5-story wing-end limestone bay ribbons, twin faceted bow windows, segmental-arched glazed entry portals, clean 4,000 m sky-to-lawn horizon reflections, and 0/370 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Carved Indiana limestone cantilevered corbel soffit sealing the 2F faceted bow underside cleanly to the 1F cornice ledge (ext_09); 4 fuller multi-pitch deciduous courtyard trees centered cleanly in all 4 open lawn quadrants with dark-mulch tree rings well clear of Y-fork concrete sidewalks (ext_01..03, ext_11, ext_12); crisp FIRST STREET TOWERS portal signage & bronze plaque, 8 brick gables with limestone raking copings & slits, and dark-bronze lamps/bollards."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 651 asymmetric H-plan footprint (37.483 x 74.5341 x 24.096 m) and analytical non-overlapping charcoal-slate multi-gable roof match esri_z19_fste_aerial.jpg cleanly."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Variegated Purdue running-bond brick, warm cream Indiana limestone, charcoal architectural slate shingles, frosted privacy restroom glass, lush multi-frond evergreen foundation hedges, natural deciduous courtyard trees, and clean sky-to-lawn horizon."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight exterior seams and zero walkway/tree collisions across all 12 fresh post-save exterior views; exact 0/0 strict 2D-clipped SAT overlaps across 237,408 audited faces."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R2-1 100% resolved and visually verified in int_08_f1_ada_restroom.png: ADA toilet stall door now swings cleanly 60 deg outward from the West pilaster into the open aisle with zero intersection against the side partition wall, horizontal chrome grab bar, rear grab bar, or toilet paper dispenser; grounded dark-bronze recessed toe-kicks under restroom vanity and kitchenette cabinets; 2F Bow Living Room brick/lawn seams 100% sealed; monolithic cast-in-place stepped concrete fire stairs with smooth soffits & clear mid-landing windows; fireplace, music, laundry, and elevator shaft seams cleanly sealed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete 6-story First Street Towers East residence hall program matching Purdue Residences specs and purdue_first_street_towers_openhouse_2009.jpg across cutaway_f1..f3 and int_01..12: 1F Grand Lobby w/ tiered oak/slate desk & 3 conical pendants, 5x6 brass mailboxes, Titan Club Lounge, Community Kitchenette, Activity/Computer Room, Music Practice Suite, Resident Laundry, Dual 1F ADA Restrooms, Twin Elevators, Dual 6-story Fire Stairwells, and 2F-6F 22-suite-per-floor clusters w/ private en-suite baths & twin daylight bow living rooms."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Reframed int_08_f1_ada_restroom.png clearly displays both the complete ADA stall (porcelain toilet, rear/side chrome grab bars, TP dispenser, outward-swung 60 deg door, frosted window) and the complete double-sink quartz vanity (both 5-sided recessed porcelain undermount bowls, both curved chrome gooseneck faucets, soap dispensers, mirror, stainless wall paper-towel dispenser, oak doors w/ reveals/pulls & dark toe-kick); museum-grade furnishings and custom textures across every other room (Brightspace UI monitors, curved ergonomic chairs, plush beveled sofas w/ square pillows, brass-collared billiard pockets + Purdue TV, 3-tray ITAP print kiosk + ME 270/MA 265 whiteboard, printed HAIL PURDUE! sheet music, oak laundry tables w/ hollow baskets & detergent jugs, paneled 2F coffee bar, and richly furnished single suite)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "203/203 invisible native Cycles AREA lights (0 bad_visible_lights), 14/14 packed RGBA textures, glowing frosted privacy glazing on 1F restroom windows, brightly lit carpeted 2F corridor, and crystal-clear outward views with clean sky-to-lawn horizon."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_first_street_towers_east_fste_c9b22d3/README.md",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f1.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f2.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f3.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_01_f1_grand_lobby_desk.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_02_f1_lobby_to_west_portal.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_03_f1_titan_club_lounge.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_04_f1_community_kitchenette.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_05_f1_activity_computer.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_06_f1_music_practice_suite.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_07_f1_resident_laundry.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_08_f1_ada_restroom.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_09_f2_west_bow_living_room.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_10_f2_single_suite_ensuite.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_11_f2_corridor_elevators.png",
+      "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_12_north_fire_stairwell.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/esri_z19_fste_aerial.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_2009_exterior.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/first_street_towers_exterior_official_640x360.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/sources/purdue_first_street_towers_openhouse_2009.jpg",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/massing_first_street_towers_east_fste_c9b22d3/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_01_west_courtyard_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_02_sw_oblique_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_03_nw_oblique_first_st.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_04_north_elev_first_st.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_05_ne_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_06_east_courtyard_hero.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_07_se_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_08_south_elev.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_09_west_entry_closeup.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_10_sw_gable_bay_closeup.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_12_aerial_roof_top.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f1.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f2.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f3.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_01_f1_grand_lobby_desk.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_02_f1_lobby_to_west_portal.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_03_f1_titan_club_lounge.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_04_f1_community_kitchenette.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_05_f1_activity_computer.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_06_f1_music_practice_suite.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_07_f1_resident_laundry.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_08_f1_ada_restroom.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_09_f2_west_bow_living_room.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_10_f2_single_suite_ensuite.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_11_f2_corridor_elevators.png",
+    "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_12_north_fire_stairwell.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Exact East-tower as-built interior CAD plans are not publicly published; room clusters, living rooms, and amenities are plausible reconstructions grounded in Purdue Residences specifications and purdue_first_street_towers_openhouse_2009.jpg."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend independently verified as dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e (7,237,476 bytes), matching r03/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 4 primary visual sources verified (esri_z19_fste_aerial.jpg, purdue_first_street_towers_2009_exterior.jpg, first_street_towers_exterior_official_640x360.jpg, purdue_first_street_towers_openhouse_2009.jpg) plus Purdue GIS FID 651 GeoJSON and Purdue Residences HTML."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All review_r01 (EXT-R1-1..2, INT-R1-1..4) and review_r02 (INT-R2-1) findings are 100% resolved and visually verified across the fresh post-save r03 render suite with zero regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json matches exact saved SHA dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e (215 objects, 237,408 faces, 0/0 strict 2D-clipped SAT overlaps, 0/370 blocked glazing), AND 27/27 PNG renders strictly post-date .blend mtime (dt = +675s to +1427s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms exact manifest Scene Building_massing_first_street_towers_east_fste_c9b22d3, Collection Asset_massing_first_street_towers_east_fste_c9b22d3, 0 leaked objects, 0 cameras, 0 fonts, 0/203 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms 14/14 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms identity world bounds [-875.2369, -317.0293, -0.1] to [-837.7539, -242.4952, 23.996] (37.483 x 74.5341 x 24.096 m) aligned to Purdue GIS FID 651 and esri_z19_fste_aerial.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_west_courtyard_hero.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_01_west_courtyard_hero.png",
+    "02_ext_sw_oblique_hero.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_02_sw_oblique_hero.png",
+    "03_ext_east_courtyard_hero.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_06_east_courtyard_hero.png",
+    "04_ext_west_entry_closeup.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_09_west_entry_closeup.png",
+    "05_ext_aerial_sw_oblique.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "06_ext_aerial_roof_top.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_exterior/ext_12_aerial_roof_top.png",
+    "07_int_f1_grand_lobby_desk.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_01_f1_grand_lobby_desk.png",
+    "08_int_f1_titan_club_lounge.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_03_f1_titan_club_lounge.png",
+    "09_int_f1_community_kitchenette.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_04_f1_community_kitchenette.png",
+    "10_int_f1_ada_restroom.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_08_f1_ada_restroom.png",
+    "11_int_f2_west_bow_living_room.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/int_09_f2_west_bow_living_room.png",
+    "12_cutaway_f1.png": "audit/massing_first_street_towers_east_fste_c9b22d3/second_pass/r03/renders_interior/cutaway_f1.png"
+  },
+  "valid": true
+}
