@@ -4,7 +4,7 @@
 **Baseline Git LFS SHA-256:** `ab95fa4f704d7955f49ea355d79b7497b61f2fbbda8132f7882edeaeb12a04b9` (`306,628` bytes; `509` objects in `manifest.json`: `502` meshes + curves/font + `AssetRoot_massing_house_301841251_8a9a05b`)  
 **First-Pass Builder:** `modular/buildings/build_massing_house_301841251_8a9a05b.py` (first-pass score `8.35/10` in `audit/acacia/independent_grade_r2/result.json`)  
 **Known Baseline Renders Inspected:** `audit/acacia/exterior.png` (West elevation) and `audit/acacia/interior.png` (1F plan cutaway); side-by-side comparison saved in `audit/massing_house_301841251_8a9a05b/second_pass/sources/s15_baseline_vs_evidence_discrepancy_sheet.jpg` (`S15`)  
-**Mode:** `exterior_only` (target `10/10`, minimum acceptance `≥ 9.5/10` on official exterior rubric with all 7 gates passing)
+**Mode:** `exterior_and_interior` (`AGENT.md` target `10/10` on both exterior and interior rubrics, minimum acceptance `≥ 9.5/10` with all 7 gates passing)
 
 ---
 
@@ -76,3 +76,14 @@
 10. **D-10: Blue-Slate Roof, Washed-Out Purple-Brown Noise Brick, and Teal Opaque Windows.**
     - *Baseline (`S15`):* Uniform cool blue-grey roof (`0.055, 0.05, 0.045` rendered slate-blue under blue sky), streaky vertical noise brick, grey-white porch, opaque blue windows.
     - *Evidence (`S03` bright noon sunlight vs. `S01`/`S02` twilight, §6):* Model **variegated polychrome clay shingle tiles** (`terra-cotta red, weathered slate-brown, muted olive-green`) on the `12:12` main roof, cross-gable, and all 13 dormers; **bright white TPO membrane** on the North Tower flat deck; **multi-tone warm red-brown running-bond brick** with pale mortar joints; **warm cream-buff Indiana limestone** trim/quoins/copings; **deep espresso-brown (`#342824`)** half-timber framing over **warm ivory (`#ECE8DF`)** stucco; and **warm `2700 K` amber illumination** inside the `ACACIA` porch arch and sconces.
+
+---
+
+### Priority 5 — Interior Split-Level Floor Slabs, Double-Height Entry Atrium & Signature Tudor Spaces (`10.0 pts` Interior Rubric)
+
+11. **D-11: Flat Unsplit Interior Slabs (`+0.12, +3.25, +6.45, +9.52 m`), Missing Double-Height Entry Atrium, Wrong Staircase, and Unaligned Partitions.**
+    - *Baseline (`build_massing_house_301841251_8a9a05b.py` lines 251–295):* Placed `4` uniform flat slabs across the truncated 10-vertex polygon (`missing split-levels, cutting straight behind the 2F Entry Cross-Gable windows, and missing Vol. D Sun Room & Vol. E Stair Tower`), rotated `1F` bedrooms along the West wall instead of the North Tower (`101–105`), floated `30` stair treads in a windowless NW cube, and omitted the `Library` ceiling beams/fireplace, `Heritage` arches/trophy cases, `NE Stair`, and `SE Castle Stair`.
+    - *Evidence (`interior_layout.md`, `S16`–`S25`):*
+      - **Floor Slabs & `sp_render` Rule (`3.0 pts`):** Keep `Z >= 0.00 m` (exclude Basement `FF 90'-3" / 89'-3"` under `interior.scope_exclusions`; place dark shadow-boxes behind `+0.02..+0.50 m` basement hoppers). Model **`1F` flush at `+0.65 m`** (`SW Sun Room +0.50 m`, `SE Stair +0.60 m`), **`2F` split at `Y = -2.25 m` firewall** (`+3.50 m` North Wing/Sub-Bay vs. `+3.88 m` Main Tudor & SW Deck, with **`OPEN TO BELOW` Atrium cutout** at `X ∈ [-5.60, -1.85], Y ∈ [-8.35, -2.48] m`!), and **`3F` split at `Y = -2.25 m`** (`+6.31 m` North Tower vs. `+6.70 m` Main Attic clipped inside `45°` rafters).
+      - **Evidence-Backed Layout & Signature Spaces (`5.0 pts`):** Build the **Fall 2024 Double-Height Entry Atrium & N→S Grand Mahogany Staircase** (`S20`), **`1F` `Library`** (`4` E–W dark ceiling box beams, central Tudor fireplace + sconces + triangle emblem, grand piano, sofas, `S21, S22`), **`Heritage Room`** (flanking segmental plaster arches, `12`-seat table, N/S glass trophy cases, `S17, S21`), **`Study Hall`** (`3` 8-seat tables), **`Founders' Room`**, **`SW Sun Room`** (interior limestone quoins, `S24a`), **`1F–3F` Baths**, **`NE Dogleg Stair`**, **`SE Castle Stair`** (aligned to `3` stepped slits), and pier-aligned **`Rooms 101–105, 201–215, 301–305` + Attic Dormer Rooms**.
+      - **Interior Materials & Glazing Clarity (`2.0 pts`):** Apply `#C6B5A8` porcelain Lobby tile, `#8E562E` oak strip floors, `#DFD8CB` ivory plaster, `#462B24` mahogany beams/stairs, `#5A5E62` bedroom carpet, and warm `2700–3000 K` interior lighting with zero voids or slab intersections visible through any exterior window.

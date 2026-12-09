@@ -1,9 +1,9 @@
 # Acacia Fraternity (Samekh Chapter / Former Oliver Perkins Terry House) — Second-Pass Exterior Research Dossier
 
-- **Queue rank:** 98 · **Stable asset ID:** `massing_house_301841251_8a9a05b` · **Second-pass owner:** Rossen · **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6, `SESSION_2026-12-08.md` §C)
+- **Queue rank:** 98 · **Stable asset ID:** `massing_house_301841251_8a9a05b` · **Second-pass owner:** Rossen · **Mode:** `exterior_and_interior` (`AGENT.md` 10/10 exterior + interior target; interior specification added `2026-12-09` in [interior_layout.md](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/research/second_pass/buildings/massing_house_301841251_8a9a05b/interior_layout.md))
 - **Official identity:** Acacia Fraternity (`Purdue / Samekh Chapter`, `BLDG_ABBR = SOA`, `BUILDING_1 = 6901`), **608 Waldron Street, West Lafayette, IN 47906**; Purdue GIS `BuildingShapesZip4` **`FID 791`** (live service re-indexed as **`FID 703`**, `D01`); OpenStreetMap **`way/301841251`** (`D02`); Tippecanoe County Assessor **`Parcel 79-07-19-126-005.000-026`** (`PIN 164017000158`, `University Park 3rd Addition`, Wabash Township, `FinishLivingArea = 17,035 sq ft`, `Grade = B+2`, `Layer 37 Sketch Record 89162527`, `D03`).
 - **Target exterior condition:** Current **post-Fall 2024 ("Renew Acacia" Phase 1 completed)** exterior condition verified across **Purdue University's January 5, 2026 official VPSL photograph** (`S01`), **Acacia's Fall 2024 completed front porch & Summer 2024 daylight photographs** (`S02`, `S04`), **RLTurner Corporation's Summer 2024 bright-daylight groundbreaking photograph** (`S03`), **high-resolution archival West elevation & portal photographs** (`S05`, `S06`), **2025 NW neighbor context** (`S07`), **2013 & 2023 3-inch (`7.6 cm/px`) leaf-off IGIO state orthophotos** (`S09`, `S10`), **2005 & 2018 IGIO orthophotos** (`S11`), and **2018 USGS 3DEP QL2 LiDAR** (`S12`), cross-checked and reconciled against **Renew Acacia architectural CAD elevations and plans** (`S13`, `S14`).
-- **Compiled:** `2026-12-08` · **Status:** Construction-ready exterior specification with explicit gap & conflict register. Research only; no `.blend` asset or builder modified.
+- **Compiled:** `2026-12-08` (exterior) · **Extended:** `2026-12-09` (interior `S16`–`S25`) · **Status:** Construction-ready exterior & interior specification with explicit gap & conflict register. Research only; no `.blend` asset or builder modified.
 
 ---
 
@@ -176,13 +176,9 @@ Cross-checked across bright Summer noon sunlight (`S03`, `S04`), 1970s sunny col
 
 ---
 
-## 7. Interior Evidence Presence & Glazing Support Note (`exterior_only` Mode)
+## 7. Interior Layout & Glazing Specification Cross-Reference (`exterior_and_interior` Mode)
 
-Per `AGENT_BRIEF.md` §1.6 and `SESSION_2026-12-08.md` §C, interior modeling is out of scope (`mode: exterior_only`).
-- **Provisional Baseline Asset Interior Status (`ab95fa4f704d...`):** `partial` — `build_massing_house_301841251_8a9a05b.py` (lines 251–295) contains `55` schematic interior objects (`Interior floor 1..4`, corridor/room partitions, `Heritage room central table` + 12 chairs, `Library bookshelves`, `Study hall table` + chairs, beds/desks, 30 stair treads, and 3 text labels). **Crucial defect to watch:** `House_301841251` in baseline was an **uncut solid brick prism** with opaque blue window cubes pasted outside, so if real recessed glazed openings are cut in the second pass, carry over/re-align floor slabs (`Z = +0.65, +3.44/+3.88, +6.31/+6.70 m`) and simple interior room/blind backing so zero voids, sky leaks, or slab-across-window intersections appear through glazing (`AGENT_BRIEF.md` §1.6).
-- **Public Interior Evidence Identified (Logged Only, Not Modeled):**
-  1. **Renew Acacia 4-Level Architectural Floor Plans (`S14`):** Full room layouts for Basement (`Dining Room, Kitchen, Bistro, Chapter Room, Game Room`), 1st Floor (`Lobby/Atrium, Founders' Room, Library, Heritage Room, Study Hall, Sun Room, 6 N-Wing Bedrooms`), 2nd Floor (`Open-to-Below Atrium, Rooftop Deck, Bath, Study/Bedrooms`), and 3rd Floor (`N-Tower & Main Attic Study/Bedrooms`).
-  2. **Chapter Interior Photographs & Renderings (cached in `cache/massing_house_301841251_8a9a05b/refs/purdueacacia_media/`):** Grand oak staircase (`546039_1093c...jpg`), wood-paneled chapter/dining hall (`bdef5e_660b...jpg`, `bdef5e_f801...jpg`), and 3rd-floor study room rendering (`a4b1da_5775...jpg`).
+Per `AGENT.md`, both exterior and interior 10/10 scores are required. Full georegistered interior specifications, split-level floor slabs (`FF 100'-0"` = `+0.65 m`, `SW Sun Room +0.50 m`, `2F` `+3.50 m` vs `+3.88 m`, `3F` `+6.31 m` vs `+6.70 m`, plus Basement scope exclusion `< Z = 0.00 m`), double-height Entry Atrium & Grand Staircase (`S20`), 1st-floor Tudor `Library` / `Heritage Room` / `Study Hall` (`S21`, `S22`), calibrated `sRGB` interior swatches, and through-glazing rules are documented in **[interior_layout.md](file:///C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/research/second_pass/buildings/massing_house_301841251_8a9a05b/interior_layout.md)** (`sources S16–S25`).
 
 ---
 

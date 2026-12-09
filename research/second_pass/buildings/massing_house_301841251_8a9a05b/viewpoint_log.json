@@ -1,8 +1,8 @@
 {
   "building_id": "massing_house_301841251_8a9a05b",
   "building_name": "Acacia Fraternity (Samekh Chapter / Former Oliver Perkins Terry House, 608 Waldron St)",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "local_coordinate_note": "Positions in local asset metres (+X East, +Y North, +Z above West upper front lawn datum Z0 = 191.300 m NAVD88) centered on manifest placement_origin_xy_m = [-325.72923278808594, 363.0310821533203]. Terrestrial camera positions without EXIF GPS are triangulated from sightlines against 3-inch IGIO orthophotos & 3DEP LiDAR landmarks and explicitly labeled.",
   "viewpoints": [
     {
@@ -207,6 +207,54 @@
         "4-level floor plans (S14 — Basement, 1F, 2F, 3F window/door rhythms)"
       ],
       "visibility_limits": "Architectural drawings mix existing conditions with unbuilt future-phase concepts (East 3F shed dormer & 1F South-porch French doors); reconciled strictly against 2023-2026 photos/orthos."
+    },
+    {
+      "view_id": "VP13",
+      "source_id": "S20",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s20_purdueacacia_2025_lobby_atrium_grand_staircase.jpg",
+      "type": "interior_photograph_contemporary_color",
+      "capture_date": "ca. July 2025 (published 2025-07-21 on purdueacacia.org/post/look-who-stopped-by)",
+      "camera_position_local_m": [-4.9, -5.5, 1.55],
+      "camera_position_status": "estimated_inside_1f_entry_lobby_near_west_portal",
+      "view_direction_bearing_deg": 92.0,
+      "distance_m": 3.4,
+      "perspective": "interior_eye_level_east_across_renovated_atrium",
+      "faces_visible": [
+        "1st-Floor Entry Lobby & Double-Height Atrium (pale greige porcelain tile floor, warm ivory plaster walls, West-wall recessed niche, espresso-mahogany Grand Staircase climbing N->S to 2F balcony fascia, and South doorway into Library)"
+      ],
+      "visibility_limits": "Eight standing tour participants partially screen lower stair stringer; upper stringer, starting newel, balusters, floor tile, and Library doorway are clearly resolved."
+    },
+    {
+      "view_id": "VP14",
+      "source_id": "S21",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s21_purdueacacia_contemporary_library_beams_and_fireplace.jpg",
+      "type": "interior_photograph_contemporary_color",
+      "capture_date": "ca. 2023-2025",
+      "camera_position_local_m": [-3.2, -14.5, 1.55],
+      "camera_position_status": "estimated_inside_1f_library_near_center_west_window",
+      "view_direction_bearing_deg": 90.0,
+      "distance_m": 5.2,
+      "perspective": "interior_eye_level_east_toward_fireplace_and_heritage_arches",
+      "faces_visible": [
+        "1st-Floor Library / Great Room looking East (+X): medium-amber oak strip floor, 4 transverse dark-wood ceiling box beams over textured ivory plaster, central fireplace chimneybreast + brown mantel hood + sconces + lighted right-triangle emblem, and flanking N & S segmental plaster arches into Heritage Room (showing trophy case & exit sign)"
+      ],
+      "visibility_limits": "Group pose screens lower firebox opening (resolved in archival hearth close-up VP15 / S22b)."
+    },
+    {
+      "view_id": "VP15",
+      "source_id": "S22",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s22_purdueacacia_archival_library_north_view_and_hearth.jpg",
+      "type": "interior_photograph_archival_bw_sheet",
+      "capture_date": "ca. 1970-1978",
+      "camera_position_local_m": [-1.2, -17.5, 1.45],
+      "camera_position_status": "estimated_inside_south_half_of_1f_library_looking_north",
+      "view_direction_bearing_deg": 0.0,
+      "distance_m": 8.5,
+      "perspective": "interior_longitudinal_north_view_and_fireplace_closeup",
+      "faces_visible": [
+        "Complete 5-bay ceiling rhythm of 1st-Floor Library looking North (+Y) toward cased Lobby doorway, West multi-light window casings/radiator, East segmental arch to Heritage Room, and hammered metal fireplace hood with Gothic sconces"
+      ],
+      "visibility_limits": "Monochrome archival prints (true daylight/indoor colors calibrated from VP13/S20 and VP14/S21)."
     }
   ]
 }
