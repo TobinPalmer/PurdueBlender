@@ -10,7 +10,7 @@
   "purdue_gis_fid": 699,
   "assessor_parcel": "79-07-19-126-004.000-026 (PIN 164017000147, Record 92427567; Lots 16-19 Block 2 University Park 3rd Addition)",
   "rank": 112,
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior (updated 2026-12-09 with S18-S27 & EV6 interior dossier extension)",
   "reference_date": "2025-12-30 (post-Phase I-III renovation exterior state)",
   "compiled": "2026-12-09",
   "coordinate_frame": "Campus world metres (+X East, +Y North, +Z Up; placement_transform = identity in modular/manifest.json; local projection x=(lon+86.9137)*111412.84*cos(radians(40.4274)), y=(lat-40.4274)*111040.0). OSM 301841250 shell bounds X=[-330.626, -312.112], Y=[376.470, 416.700], centroid=(-321.381, 398.061). Reference building ground datum Z_REF = 191.620 m NAVD88 (628.67 ftUS; median Class 2 bare-earth ground across upper west lawn terrace, south slot, and east rear alley).",
@@ -31,20 +31,27 @@
       ],
       "features": "Primary post-renovation benchmark: proves Summer 2024 unified red clay barrel-tile roof across both 1917 Main Block and post-1951 South Addition, dark-red standing-seam metal roof on 2-bay South Addition West shed dormer, 4 metal ridge vents along South Addition spine, removal of former 1917 central chimney above roofline, extant North red-brick chimney & South buff-brick chimney, all dark-bronze Pella casement/mulled windows across F1-F3, two white-framed basement French door pairs in NW sunken terrace, tiered front brick porch with red benches & crimson entry doors, and full W Stadium Ave / Waldron St / Cary Quad South / Acacia site context.",
       "viewpoint": {
-        "campus_xy_z_m": [-378.0, 401.0, 27.5],
+        "campus_xy_z_m": [
+          -378.0,
+          401.0,
+          27.5
+        ],
         "heading_deg": 91.0,
         "height_m": 29.0,
         "distance_m": 50.0,
         "perspective": "elevated_drone_west_frontal_oblique"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s01_drone_2025_12_west_aerial_oblique.jpg",
-      "dimensions_px": [1800, 600],
+      "dimensions_px": [
+        1800,
+        600
+      ],
       "bytes": 434772,
       "sha256": "eda55330d4fb0216eb309502b5572f0f9e31de02d9ec7573ff7a935b9ddef600"
     },
     {
       "id": "S02",
-      "title": "Purdue SigEp Chapter Facility Gallery — Post-Phase III Daylight West/SW Elevation",
+      "title": "Purdue SigEp Chapter Facility Gallery \u2014 Post-Phase III Daylight West/SW Elevation",
       "url": "https://purdue.sigep.org/about/chapter-facility/",
       "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/nggallery/690-waldron/DSC03186.JPG",
       "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter (NextGEN Gallery 690-waldron)",
@@ -56,16 +63,23 @@
         "South return wall of NW Gable & South return wall of SW Gable (partial)",
         "Northern bays of South Cruciform Addition"
       ],
-      "features": "Primary clear-sky daylight color & material reference for post-renovation state: multi-tone dark red-brown/plum-tan 1917 Brazil clay tapestry brick, slightly warmer buff-brown brick on South Addition, sunlit red clay barrel roof tiles, warm cream stucco & dark-umber half-timbering in clipped jerkinhead gables, heavy curved wood brackets under 2F tile pent canopy, Indiana limestone ΣΦΕ plaque, stone spheres & lozenge inlays on 1F brick porch parapet, black wrought-iron 2F balcony railing, and dark architectural bronze Pella windows on all three stories.",
+      "features": "Primary clear-sky daylight color & material reference for post-renovation state: multi-tone dark red-brown/plum-tan 1917 Brazil clay tapestry brick, slightly warmer buff-brown brick on South Addition, sunlit red clay barrel roof tiles, warm cream stucco & dark-umber half-timbering in clipped jerkinhead gables, heavy curved wood brackets under 2F tile pent canopy, Indiana limestone \u03a3\u03a6\u0395 plaque, stone spheres & lozenge inlays on 1F brick porch parapet, black wrought-iron 2F balcony railing, and dark architectural bronze Pella windows on all three stories.",
       "viewpoint": {
-        "campus_xy_z_m": [-349.5, 392.5, 1.65],
+        "campus_xy_z_m": [
+          -349.5,
+          392.5,
+          1.65
+        ],
         "heading_deg": 66.0,
         "height_m": 1.65,
         "distance_m": 22.0,
         "perspective": "ground_wsw_daylight_two_point_oblique"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s02_sigep_2025_08_west_daylight.jpg",
-      "dimensions_px": [1600, 900],
+      "dimensions_px": [
+        1600,
+        900
+      ],
       "bytes": 392140,
       "sha256": "ec16b6ae767e1b10209524d1a644bbd82f89c406847c7e7a880c5caa1d94757f"
     },
@@ -85,20 +99,27 @@
       ],
       "features": "Resolves all lit fenestration bays on the South Addition and SW Gable South return without tree foliage obstruction: 1x2 bay on e07 north, 2x3 mulled bay under 2-bay West shed dormer on e07 south, recessed South Stem e09 1x2 + 3F attic window, two lit windows on SW Gable South return (e06), and Cary Quad South across W Stadium Ave at far left.",
       "viewpoint": {
-        "campus_xy_z_m": [-350.0, 375.5, 1.65],
+        "campus_xy_z_m": [
+          -350.0,
+          375.5,
+          1.65
+        ],
         "heading_deg": 46.0,
         "height_m": 1.65,
         "distance_m": 28.0,
         "perspective": "ground_sw_wide_night_oblique"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s03_sigep_2025_05_sw_full_night.jpg",
-      "dimensions_px": [1600, 900],
+      "dimensions_px": [
+        1600,
+        900
+      ],
       "bytes": 258832,
       "sha256": "af071d22b5ed0e4c2a92864fb419e8fcb2b86406fbff4c0d1c7779451a04faba"
     },
     {
       "id": "S04",
-      "title": "Preserved First-Pass Official Chapter Header — Nighttime NW-to-SE Oblique of Central Veranda & Loggia",
+      "title": "Preserved First-Pass Official Chapter Header \u2014 Nighttime NW-to-SE Oblique of Central Veranda & Loggia",
       "url": "https://purdue.sigep.org/about/",
       "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2025/05/690waldron-header.png",
       "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter (preserved from origin/master:audit/sigma_phi_epsilon/sources/official_chapter_house_2025.png)",
@@ -112,20 +133,27 @@
       ],
       "features": "Distinct NW upper-lawn viewpoint proving the lit 2nd-floor window on the North return cheek of the SW Gable (e04 v04-v05 opening onto the 2F veranda), 3-bay 2F loggia fenestration behind wrought-iron railing, 6-light 3F shed dormer, curved timber brackets, and warm interior illumination through the 1F Sunroom West paired window.",
       "viewpoint": {
-        "campus_xy_z_m": [-345.0, 409.5, 1.65],
+        "campus_xy_z_m": [
+          -345.0,
+          409.5,
+          1.65
+        ],
         "heading_deg": 112.0,
         "height_m": 1.65,
         "distance_m": 17.5,
         "perspective": "ground_wnw_night_oblique"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s04_sigep_2025_05_west_center_night.jpg",
-      "dimensions_px": [1600, 534],
+      "dimensions_px": [
+        1600,
+        534
+      ],
       "bytes": 241005,
       "sha256": "ad9602961ccdd91479f1933f099ca3c6ab530b08b17bbfd213a4b84d1f29d43b"
     },
     {
       "id": "S05",
-      "title": "Larson-Danielson Construction Portfolio Photograph — November 2024 Mid-Renovation Daylight West View",
+      "title": "Larson-Danielson Construction Portfolio Photograph \u2014 November 2024 Mid-Renovation Daylight West View",
       "url": "https://ldconstruction.com/project/sigma-phi-epsilon-renovations/",
       "media_url": "https://ldconstruction.com/wp-content/uploads/2024/11/Indiana-SPE_0005_House.jpg",
       "provider": "Larson-Danielson Construction Co., Inc. (Construction Manager at Risk)",
@@ -138,20 +166,27 @@
       ],
       "features": "Documents exact Phase I/II transition: new red clay barrel-tile roof and new dark-bronze Pella windows already installed on F2 and F3 while F1 temporarily retained white multi-pane sash prior to Summer 2025 Phase III; crisp daylight detail of dark-bronze window mullions (#302F34) and sand volleyball court.",
       "viewpoint": {
-        "campus_xy_z_m": [-353.0, 386.0, 1.65],
+        "campus_xy_z_m": [
+          -353.0,
+          386.0,
+          1.65
+        ],
         "heading_deg": 60.0,
         "height_m": 1.65,
         "distance_m": 26.5,
         "perspective": "ground_wsw_across_volleyball_court"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s05_ld_2024_11_west_renovation_daylight.jpg",
-      "dimensions_px": [1200, 820],
+      "dimensions_px": [
+        1200,
+        820
+      ],
       "bytes": 366845,
       "sha256": "aaa8f63d153d7a2549b3a20b7d755387e70d111399958fa289e33ec70e13cf5d"
     },
     {
       "id": "S06",
-      "title": "Purdue SigEp AVC High-Resolution Overcast NW Oblique — 1-Story Sunroom, North Chimney & North Return",
+      "title": "Purdue SigEp AVC High-Resolution Overcast NW Oblique \u2014 1-Story Sunroom, North Chimney & North Return",
       "url": "https://purduesigep.org/",
       "media_url": "https://purduesigep.org/wp-content/uploads/2023/10/SPE-PU-House@3x-scaled.jpg",
       "provider": "Indiana Alpha Alumni & Volunteer Corporation (purduesigep.org)",
@@ -165,20 +200,27 @@
       ],
       "features": "Best ground-level view of the NW corner & North side: resolves 1-story brick Sunroom (paired West window, limestone coping, iron balcony guardrail, copper/dark downspout, 6 brick steps at far left to North Patio), tall exterior red-brick North Chimney with corbeled neck & limestone band, 2 second-floor windows on the North wall east/west of the chimney, 1-bay shingled/sided shed dormer (NWD1) on the NW Gable's north slope, and neutral overcast tapestry brick color (#75666F).",
       "viewpoint": {
-        "campus_xy_z_m": [-346.5, 417.5, 1.60],
+        "campus_xy_z_m": [
+          -346.5,
+          417.5,
+          1.6
+        ],
         "heading_deg": 118.0,
-        "height_m": 1.60,
+        "height_m": 1.6,
         "distance_m": 18.0,
         "perspective": "ground_nw_overcast_oblique"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s06_avc_pre2024_nw_oblique_sunroom_chimney.jpg",
-      "dimensions_px": [1600, 799],
+      "dimensions_px": [
+        1600,
+        799
+      ],
       "bytes": 348683,
       "sha256": "a68c9e5d8d387123712dd7072a415eec0d9217ec27a1f054d4b83f6de1d69209"
     },
     {
       "id": "S07",
-      "title": "Purdue SigEp September 17, 2024 Chapter Group Photograph — Tiered Front Porch Masonry & Steps Close-Up",
+      "title": "Purdue SigEp September 17, 2024 Chapter Group Photograph \u2014 Tiered Front Porch Masonry & Steps Close-Up",
       "url": "https://purdue.sigep.org/",
       "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2025/05/fa-24_chapterphoto091724.png",
       "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
@@ -190,20 +232,27 @@
       ],
       "features": "High-resolution close-up of the stepped brick terrace cheek piers, cast/cut Indiana limestone cap slabs (~90 mm thick with drip overhang), recessed diamond/lozenge limestone inlays set in soldier/header brick frames, running-bond multi-tone wire-cut brick courses, and red wooden porch benches.",
       "viewpoint": {
-        "campus_xy_z_m": [-340.5, 404.3, 1.65],
+        "campus_xy_z_m": [
+          -340.5,
+          404.3,
+          1.65
+        ],
         "heading_deg": 90.0,
         "height_m": 1.65,
         "distance_m": 9.5,
         "perspective": "near_frontal_west_porch_steps_closeup"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s07_sigep_2024_09_porch_masonry_closeup.jpg",
-      "dimensions_px": [1600, 534],
+      "dimensions_px": [
+        1600,
+        534
+      ],
       "bytes": 228516,
       "sha256": "67fbea6d8cf6d40fd42196c0f853ec6b22b00af2e62e3ba819cfa555b2092f24"
     },
     {
       "id": "S08",
-      "title": "Purdue SigEp Spring 2025 Sand Slam Photograph — Close-Up of 1917 Tapestry Brick Bond & Porch Parapet",
+      "title": "Purdue SigEp Spring 2025 Sand Slam Photograph \u2014 Close-Up of 1917 Tapestry Brick Bond & Porch Parapet",
       "url": "https://purdue.sigep.org/",
       "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2025/05/sp-25_sandslamev.png",
       "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
@@ -215,20 +264,27 @@
       ],
       "features": "Direct sunlit close-up resolving individual Brazil clay wire-cut brick units (~203 x 57 mm face, ~67 mm vertical course pitch, ~10-12 mm raked buff mortar joints, M1 median #A0734F), soldier-course flat window lintels, limestone sills, and limestone lozenge inlay in the porch wing wall.",
       "viewpoint": {
-        "campus_xy_z_m": [-337.5, 398.5, 1.45],
+        "campus_xy_z_m": [
+          -337.5,
+          398.5,
+          1.45
+        ],
         "heading_deg": 88.0,
         "height_m": 1.45,
         "distance_m": 6.8,
         "perspective": "close_frontal_masonry_detail"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s08_sigep_2025_04_porch_and_brick_closeup.jpg",
-      "dimensions_px": [1600, 534],
+      "dimensions_px": [
+        1600,
+        534
+      ],
       "bytes": 183128,
       "sha256": "49332f0fa8d7629777f3beaff3c1ac481ac7cfe6e7e474fe813cb5c98b5e6826"
     },
     {
       "id": "S09",
-      "title": "Indiana Alpha Fall 2023 Newsletter p. 6 — 'Opening the Red Doors' Entrance Portal & Golden Heart Close-Up",
+      "title": "Indiana Alpha Fall 2023 Newsletter p. 6 \u2014 'Opening the Red Doors' Entrance Portal & Golden Heart Close-Up",
       "url": "https://purduesigep.org/alumni/newsletter-archives/",
       "media_url": "https://purduesigep.org/wp-content/uploads/2025/11/fall-2023-newsletter.pdf",
       "provider": "Indiana Alpha Alumni & Volunteer Corporation (From the Heart Newsletter, Fall 2023, p. 6)",
@@ -238,22 +294,29 @@
       "faces": [
         "Recessed West Entrance Portal inside 1F Brick Veranda (e02-e03 midpoint near v03)"
       ],
-      "features": "Definitive close-up of the signature 'Red Doors' portal: satin crimson-red (#7F1F1E) double 8-light wood French entry doors (2x4 divided lights per leaf over solid lower rail, NO sidelights and NO transom) set directly within a segmental brick arch on the recessed wall, herringbone/running-bond red-brick porch floor, pendant porch lantern, illuminated gold-and-white ΣΦΕ skull-and-crossbones Golden Heart shield mounted on the porch lintel beam, and interior Foyer glimpse.",
+      "features": "Definitive close-up of the signature 'Red Doors' portal: satin crimson-red (#7F1F1E) double 8-light wood French entry doors (2x4 divided lights per leaf over solid lower rail, NO sidelights and NO transom) set directly within a segmental brick arch on the recessed wall, herringbone/running-bond red-brick porch floor, pendant porch lantern, illuminated gold-and-white \u03a3\u03a6\u0395 skull-and-crossbones Golden Heart shield mounted on the porch lintel beam, and interior Foyer glimpse.",
       "viewpoint": {
-        "campus_xy_z_m": [-331.2, 404.3, 2.35],
+        "campus_xy_z_m": [
+          -331.2,
+          404.3,
+          2.35
+        ],
         "heading_deg": 90.0,
         "height_m": 1.55,
         "distance_m": 3.6,
         "perspective": "under_porch_axial_portal_closeup"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s09_newsletter_2023_red_doors_portal_closeup.jpg",
-      "dimensions_px": [1600, 1079],
+      "dimensions_px": [
+        1600,
+        1079
+      ],
       "bytes": 446411,
       "sha256": "0ee6c634c8b6810917f5fdb37683fff2064f9109f6a53888283876827a22d900"
     },
     {
       "id": "S10",
-      "title": "Purdue SigEp Historical Archive Composite — c.1948-52 East Rear Alley View, c.1950 West Porch & 1924 Aerial",
+      "title": "Purdue SigEp Historical Archive Composite \u2014 c.1948-52 East Rear Alley View, c.1950 West Porch & 1924 Aerial",
       "url": "https://purduesigep.org/chapter-awards/local-fraternity-history/",
       "media_url": "https://purduesigep.org/wp-content/uploads/2023/10/SPE-Purdue-archive1-623x499-1.jpg",
       "provider": "Indiana Alpha Alumni & Volunteer Corporation Historical Archive (composite of archive1, BrotherPhoto, Stadium)",
@@ -267,20 +330,27 @@
       ],
       "features": "S10a is the ONLY known ground-level photograph of the East Rear Elevation from the alley: proves Mass C (e17 v17-v18) mirrors the West cross-gables with a clipped jerkinhead gable roof, heavy curved eaves brackets, 3F gable windows, 2F/1F multi-pane windows, and an iron fire-escape stair on the adjacent East wall north/south of the wing, with Cary Quad South visible at the north end of the alley.",
       "viewpoint": {
-        "campus_xy_z_m": [-306.5, 382.0, 1.60],
+        "campus_xy_z_m": [
+          -306.5,
+          382.0,
+          1.6
+        ],
         "heading_deg": 348.0,
-        "height_m": 1.60,
+        "height_m": 1.6,
         "distance_m": 16.0,
         "perspective": "ground_east_alley_looking_nnw_composite"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s10_archival_east_alley_and_1924_aerial.jpg",
-      "dimensions_px": [1560, 980],
+      "dimensions_px": [
+        1560,
+        980
+      ],
       "bytes": 354978,
       "sha256": "ea0e9052267cf85389fa438ccabe7f2bc6a91c37e7faff0cd09663c1338e973b"
     },
     {
       "id": "S11",
-      "title": "Neighbor & Municipal Composite — Summer 2024 Daylight South Return (via 608 Waldron) & 2024-07-02 City MOT North Aerial",
+      "title": "Neighbor & Municipal Composite \u2014 Summer 2024 Daylight South Return (via 608 Waldron) & 2024-07-02 City MOT North Aerial",
       "url": "https://rlturner.com/news-coverage-purdue-university-acacia-fraternity/ & https://www.westlafayette.in.gov/files/assets/city/v/1/administration/documents/board-of-public-works-and-safety/2024/07.02.24.pdf",
       "media_url": "https://rlturner.com/wp-content/uploads/2024/07/Acacia-groundgreaking.jpg",
       "provider": "RLTurner Corporation (S11a) & City of West Lafayette Engineering Dept. Board of Public Works Packet, July 2, 2024, pp. 36-37 (S11b)",
@@ -293,20 +363,27 @@
       ],
       "features": "S11a resolves the exact 2x2 window grid (two 2F windows above two 1F windows) and heavy curved wood corner bracket on the South return wall of the 1917 SW Gable (e06); S11b documents the July 2024 W Stadium Ave sidewalk closure and fire-sprinkler main trench entering the North elevation patio.",
       "viewpoint": {
-        "campus_xy_z_m": [-345.2, 353.5, 1.60],
+        "campus_xy_z_m": [
+          -345.2,
+          353.5,
+          1.6
+        ],
         "heading_deg": 24.0,
-        "height_m": 1.60,
+        "height_m": 1.6,
         "distance_m": 42.0,
         "perspective": "telephoto_south_return_and_municipal_north_oblique_composite"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s11_neighbor_2024_south_return_and_north_mot.jpg",
-      "dimensions_px": [1560, 820],
+      "dimensions_px": [
+        1560,
+        820
+      ],
       "bytes": 324761,
       "sha256": "bba8a16f0999270439bfe94c1af009f2a87e4270edd4c7147c8f70e156328ecb"
     },
     {
       "id": "S12",
-      "title": "Indiana Statewide Imagery 2023 (3-inch GSD, Leaf-Off) — Tight Building & Site Orthophoto",
+      "title": "Indiana Statewide Imagery 2023 (3-inch GSD, Leaf-Off) \u2014 Tight Building & Site Orthophoto",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
       "media_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675601.519,4928759.222,-9675521.369,4928854.184&bboxSR=3857&imageSR=3857&size=1400,1600&format=jpg&f=image",
       "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography Program",
@@ -318,20 +395,27 @@
       ],
       "features": "3-inch leaf-off orthophoto immediately preceding the 2024 reroofing; slight northward camera lean directly resolves the buff-tan brick South Gable end (e10 v10-v11) and central projecting buff-brick South Chimney stack facing 608 Waldron.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 370.0, 1500.0],
+        "campus_xy_z_m": [
+          -321.4,
+          370.0,
+          1500.0
+        ],
         "heading_deg": 0.0,
         "height_m": 1500.0,
         "distance_m": 1500.0,
         "perspective": "near_nadir_3inch_ortho"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s12_igio_2023_ortho_3in_tight.jpg",
-      "dimensions_px": [1400, 1600],
+      "dimensions_px": [
+        1400,
+        1600
+      ],
       "bytes": 165575,
       "sha256": "f94ac624c97c610491eb66f1a12320bff78bbc3ef03e605d050fc5290e0aee00"
     },
     {
       "id": "S13",
-      "title": "Indiana Statewide Imagery 2018 (6-inch GSD, True Nadir) — Tight Planimetric Orthophoto",
+      "title": "Indiana Statewide Imagery 2018 (6-inch GSD, True Nadir) \u2014 Tight Planimetric Orthophoto",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
       "media_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-9675601.519,4928759.222,-9675521.369,4928854.184&bboxSR=3857&imageSR=3857&size=1400,1600&format=jpg&f=image",
       "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography Program",
@@ -343,20 +427,27 @@
       ],
       "features": "Zero-lean true-nadir planimetric reference proving exact XY registration of ridges, hips, valleys, chimneys, porch, sunroom, and North Patio against OSM 301841250 and 2018 QL2 LiDAR.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 1800.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          1800.0
+        ],
         "heading_deg": 0.0,
         "height_m": 1800.0,
         "distance_m": 1800.0,
         "perspective": "true_nadir_6inch_ortho"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s13_igio_2018_ortho_6in_nadir.jpg",
-      "dimensions_px": [1400, 1600],
+      "dimensions_px": [
+        1400,
+        1600
+      ],
       "bytes": 204680,
       "sha256": "a6b6b7d4e8bd1982157568344a511539aacdb85de2a4edbc0ef66bc6e1b45e2c"
     },
     {
       "id": "S14",
-      "title": "Indiana Statewide Imagery 2013 (3-inch GSD, Sunlit) — High-Contrast Roof, Dormers & Patio Orthophoto",
+      "title": "Indiana Statewide Imagery 2013 (3-inch GSD, Sunlit) \u2014 High-Contrast Roof, Dormers & Patio Orthophoto",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
       "media_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage?bbox=-9675601.519,4928759.222,-9675521.369,4928854.184&bboxSR=3857&imageSR=3857&size=1400,1600&format=jpg&f=image",
       "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography Program",
@@ -368,20 +459,27 @@
       ],
       "features": "Sharpest overhead image in all epochs: crisply resolves barrel-tile courses, two North hip-slope dormers (ND1, ND2), East slope shed dormer (ED1), NW North-slope shed dormer (NWD1), East Gable Wing south-slope mechanical curb, North Patio stone/concrete paver grid + brick/iron perimeter wall, and 7 concrete steps at Waldron St.",
       "viewpoint": {
-        "campus_xy_z_m": [-315.0, 405.0, 1500.0],
+        "campus_xy_z_m": [
+          -315.0,
+          405.0,
+          1500.0
+        ],
         "heading_deg": 250.0,
         "height_m": 1500.0,
         "distance_m": 1500.0,
         "perspective": "near_nadir_3inch_sharp_ortho"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s14_igio_2013_ortho_3in_tight.jpg",
-      "dimensions_px": [1400, 1600],
+      "dimensions_px": [
+        1400,
+        1600
+      ],
       "bytes": 345545,
       "sha256": "f4569f71c503b5f4ffc343d7e1950b1bc04b19fdbfafada5a111cb3023df641e"
     },
     {
       "id": "S15",
-      "title": "Indiana Statewide Imagery 2005 (6-inch GSD) — Historical Site & Roof Verification Orthophoto",
+      "title": "Indiana Statewide Imagery 2005 (6-inch GSD) \u2014 Historical Site & Roof Verification Orthophoto",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
       "media_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer/exportImage?bbox=-9675601.519,4928759.222,-9675521.369,4928854.184&bboxSR=3857&imageSR=3857&size=1400,1600&format=jpg&f=image",
       "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography Program",
@@ -393,20 +491,27 @@
       ],
       "features": "Confirms that all four major building masses (1917 Main Block, 1F North Sunroom + Walled Patio, East Gable Wing, and South Cruciform Addition) were structurally unchanged from 2005 through 2025, prior to the Summer 2024 reroofing of the South Addition.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 1800.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          1800.0
+        ],
         "heading_deg": 0.0,
         "height_m": 1800.0,
         "distance_m": 1800.0,
         "perspective": "near_nadir_6inch_ortho"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s15_igio_2005_ortho_6in_tight.jpg",
-      "dimensions_px": [1400, 1600],
+      "dimensions_px": [
+        1400,
+        1600
+      ],
       "bytes": 339542,
       "sha256": "e4a59963d6054c92f3039124c91fef3d251219b5985f682ab0709fa950a338bd"
     },
     {
       "id": "S16",
-      "title": "Indiana Statewide Imagery 2023 (3-inch GSD) — Wide Neighborhood & Parcel Boundary Context",
+      "title": "Indiana Statewide Imagery 2023 (3-inch GSD) \u2014 Wide Neighborhood & Parcel Boundary Context",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
       "media_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675657.179,4928715.397,-9675456.804,4928905.318&bboxSR=3857&imageSR=3857&size=1600,1480&format=jpg&f=image",
       "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography Program",
@@ -418,20 +523,27 @@
       ],
       "features": "Establishes exact site boundaries so neighboring buildings, alley parking across the property line, and Cary Quad South are never merged into this asset.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 2200.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          2200.0
+        ],
         "heading_deg": 0.0,
         "height_m": 2200.0,
         "distance_m": 2200.0,
         "perspective": "wide_nadir_site_context_ortho"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s16_igio_2023_wide_site_context.jpg",
-      "dimensions_px": [1600, 1480],
+      "dimensions_px": [
+        1600,
+        1480
+      ],
       "bytes": 280669,
       "sha256": "45f6a0df51423950107ab17688d9385d5f704d3670dd2246a981208a9b272243"
     },
     {
       "id": "S17",
-      "title": "Library of Congress Sanborn Fire Insurance Map — Lafayette / West Lafayette (1951 Revision, Sheet 68)",
+      "title": "Library of Congress Sanborn Fire Insurance Map \u2014 Lafayette / West Lafayette (1951 Revision, Sheet 68)",
       "url": "https://www.loc.gov/item/sanborn02386_005/",
       "media_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0068/full/1800,/0/default.jpg",
       "provider": "Library of Congress Geography and Map Division (IIIF Image Service)",
@@ -443,20 +555,347 @@
       ],
       "features": "Proves 1917 original footprint on Lots 17-19 Block 2 University Park 3rd Addition: pink 'FRAT HO' (brick bearing walls), '2 1/2 B' (2.5 stories + basement), tile/non-combustible roof symbol 'o', 1-story brick North Sunroom projection ('1'), 1-story recessed West Porch ('1'), projecting East Rear Wing toward 12-ft alley, and proves Lot 16 to the south was VACANT in 1951 (dating the South Cruciform Addition to post-1951).",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 0.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "cartographic_plan_map"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s17_loc_sanborn_1951_sheet68_690_waldron.jpg",
-      "dimensions_px": [1400, 1494],
+      "dimensions_px": [
+        1400,
+        1494
+      ],
       "bytes": 277069,
       "sha256": "9e244e34494b0bec66dcfd8aacca47698b7e79bd103b6ccfd7f1a34f841a564c"
     },
     {
+      "id": "S18",
+      "title": "Purdue SigEp Facility Gallery (DSC02363) \u2014 1F Foyer Looking West at Red Doors Portal & Oak Trophy Partition",
+      "url": "https://purdue.sigep.org/meet-our-chapter/about-our-chapter/photo-gallery/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/01/DSC02363-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter photo gallery media",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 (uploaded January 2026, post-Phase III completion)",
+      "faces": [
+        "Interior: 1st-Floor Foyer (West wall e02-e03 & North glazed Trophy Partition at Y=408.22 m)"
+      ],
+      "features": "Directly resolves the interior side of the double 8-light main entrance doors (quarter-sawn oak interior finish, EXIT sign above, red veranda benches & brick piers visible outside), north and south flanking veranda windows, black/tan leather Foyer seating, oak wainscoting, refinished N-S oak strip floor, coffered oak-beam ceiling with alabaster bowl chandeliers, and the glazed quarter-sawn oak Trophy Partition leading north into the Great Hall.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -322.2,
+          403.0,
+          2.35
+        ],
+        "heading_deg": 292.0,
+        "height_m": 1.55,
+        "distance_m": 5.5,
+        "perspective": "interior_1f_foyer_looking_wnw"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s18_sigep_2026_01_foyer_west_red_doors_and_trophy_partition.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 239471,
+      "sha256": "4ddb9a1fd7d0d97f90bedd4f71c32b8ec8bca3d66f6cf73d97fd17e6bffd26a9"
+    },
+    {
+      "id": "S19",
+      "title": "Purdue SigEp Facility Gallery (DSC03138) \u2014 1F Foyer Looking SSE at Main Stair Portal, Guest Restroom Door & Oak Sideboard",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03138-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter facility gallery photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 / Early 2026 (post-Phase III)",
+      "faces": [
+        "Interior: 1st-Floor Foyer (East wall X=-321.5 m & South wall Y=400.45 m)"
+      ],
+      "features": "Resolves the East wall wide cased oak portal (flanked by rectangular sconces) opening into the enclosed Main Stairwell / East-West hallway, adjacent paneled oak door to the Phase III Guest Restroom, South wall vintage quarter-sawn oak buffet/trophy cabinet beneath framed crest, cool light-grey plaster walls (#C3C7CC), and coffered oak box-beam ceiling.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -325.8,
+          407.5,
+          2.35
+        ],
+        "heading_deg": 152.0,
+        "height_m": 1.55,
+        "distance_m": 6.2,
+        "perspective": "interior_1f_foyer_looking_sse"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s19_sigep_2025_08_foyer_looking_se_stair_portal_and_sideboard.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 219908,
+      "sha256": "76ebde3ba4f972fd80bf1dcdf7f8c3f4a89ae00bc755d0165688298f1592138a"
+    },
+    {
+      "id": "S20",
+      "title": "Purdue SigEp Facility Gallery (DSC03156) \u2014 1F Great Hall Looking WSW at Trophy Partition, West e00 Windows & Grand Piano",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03156-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter facility gallery photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 / Early 2026 (post-Phase III)",
+      "faces": [
+        "Interior: 1st-Floor Great Hall (South Trophy Partition Y=408.22 m & West NW Gable wall e00 X=-330.62 m)"
+      ],
+      "features": "Resolves the Great Hall's West wall with two paired 12-light dark-bronze Pella casements looking across Waldron Street, Mike Ellis's black baby grand piano in the NW corner, saddle-brown leather sofas & patterned armchairs, full-width glazed quarter-sawn oak Trophy Cabinet partition on the South wall, and Phase III structural steel ceiling beams clad in quarter-sawn oak.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -321.0,
+          415.0,
+          2.35
+        ],
+        "heading_deg": 242.0,
+        "height_m": 1.55,
+        "distance_m": 8.5,
+        "perspective": "interior_1f_great_hall_looking_wsw"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s20_sigep_2025_08_great_hall_nw_windows_piano_and_trophy_case.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 256510,
+      "sha256": "c8cbebb0e62a3fe0fc1b1092f9ca9716a9e42787854b430236d38b0133bb111b"
+    },
+    {
+      "id": "S21",
+      "title": "Purdue SigEp Facility Gallery (DSC03151) \u2014 1F Great Hall Looking NNE at Sunroom Arch, North Fireplace & 4-Stop Elevator",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03151-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter facility gallery photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 / Early 2026 (post-Phase III)",
+      "faces": [
+        "Interior: 1st-Floor Great Hall (North wall e20 Y=416.69 m & East wall X=-319.5 m)"
+      ],
+      "features": "Key spatial anchor: proves (1) segmental oak archway into Mass B 1-Story North Sunroom at X=-326.2 m, (2) 1917 brick fireplace & oak mantel at X=-324.2 m directly beneath the extant +12.02 m North Brick Chimney, (3) paired dark-bronze North window at X=-321.5 m looking onto the Walled North Patio, and (4) the Phase III brushed-stainless 4-stop Passenger Elevator on the East wall at X=-319.5 m.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -328.8,
+          409.5,
+          2.35
+        ],
+        "heading_deg": 54.0,
+        "height_m": 1.55,
+        "distance_m": 8.8,
+        "perspective": "interior_1f_great_hall_looking_nne"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s21_sigep_2025_08_great_hall_north_sunroom_arch_fireplace_elevator.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 224580,
+      "sha256": "45fe3bccdb40549f3fb5daeda7c4835c4b3eb5637cf0c6dfed0a36a1cec3810e"
+    },
+    {
+      "id": "S22",
+      "title": "Purdue SigEp Facility Gallery (DSC03170 + DSC03169) \u2014 1F North Sunroom / Study Lounge Looking North & West",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03170-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter facility gallery photographs (2-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 / Early 2026 (post-Phase III)",
+      "faces": [
+        "Interior: Mass B 1-Story North Sunroom (North 3-unit window Y=420.55 m & West 2-unit window X=-327.80 m)"
+      ],
+      "features": "Resolves the interior of Mass B: triple dark-bronze North window overlooking Walled North Patio & Cary Quad South, paired dark-bronze West window overlooking Waldron St, projecting chimney pilaster at SE corner, striated grey carpet tile, 2x2 ACT ceiling at Z=+3.55 m, oak baseboards, study desk, and lounge seating.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -323.5,
+          417.5,
+          2.35
+        ],
+        "heading_deg": 350.0,
+        "height_m": 1.55,
+        "distance_m": 3.5,
+        "perspective": "interior_1f_north_sunroom_two_view_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s22_sigep_2025_08_north_sunroom_study_lounge_composite.jpg",
+      "dimensions_px": [
+        1600,
+        518
+      ],
+      "bytes": 121004,
+      "sha256": "2ea158f7e67f23ef92171a0351b7e2d4bfcea356aa4919c1aacaab01ccb5bcf3"
+    },
+    {
+      "id": "S23",
+      "title": "Larson-Danielson Portfolio (0003_Room + 0000_Room) \u2014 Remodeled 3rd-Floor East Shed-Dormer Study Lounge & NW Cross-Gable Room",
+      "url": "https://ldconstruction.com/project/sigma-phi-epsilon-renovations/",
+      "media_url": "https://ldconstruction.com/wp-content/uploads/2024/11/Indiana-SPE_0003_Room.jpg",
+      "provider": "Larson-Danielson Construction Co., Inc. (CMr)",
+      "author_license": "Public contractor project portfolio photographs (2-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. August-November 2024 (completed Phase I 3rd-floor remodel)",
+      "faces": [
+        "Interior: 3rd Floor Common Study Space behind ED1 East Shed Dormer & 3rd Floor NW Cross-Gable Sleeping Room (e00 + NWD1)"
+      ],
+      "features": "Proves (1) the 3F Common Study Lounge sits behind ED1 on the East slope with 5 paired (10-sash) dark-bronze casements overlooking Mass C's clay-tile roof & the East Alley, 2 interior borrowed-light corridor windows, structural post, and striated carpet tile; and (2) the 3F NW Cross-Gable quad has e00's 4-unit West ribbon (~0.75 m sill height above Z=+6.80 m LVP floor), NWD1's 2-unit North dormer (~1.15 m sill height), and 28.8 deg sloped attic soffits.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -319.2,
+          403.0,
+          8.35
+        ],
+        "heading_deg": 45.0,
+        "height_m": 1.55,
+        "distance_m": 6.5,
+        "perspective": "interior_3f_study_lounge_and_nw_gable_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s23_ld_2024_11_3f_east_dormer_study_lounge_and_nw_gable_quad.jpg",
+      "dimensions_px": [
+        1600,
+        598
+      ],
+      "bytes": 209310,
+      "sha256": "1c066fe9f0448d2c041b57d3155eaa71a3e413fe3235e9545144f30dd4a2c5a1"
+    },
+    {
+      "id": "S24",
+      "title": "Larson-Danielson Portfolio (0001_Hallway + 0002_Room + water-fountain) \u2014 3F N-S Corridor, Hip-Dormer Room & Exposed 1917 Central Chimney",
+      "url": "https://ldconstruction.com/project/sigma-phi-epsilon-renovations/",
+      "media_url": "https://ldconstruction.com/wp-content/uploads/2024/11/Indiana-SPE_0001_Hallway.jpg",
+      "provider": "Larson-Danielson Construction Co., Inc. (CMr)",
+      "author_license": "Public contractor project portfolio photographs (3-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "November 2024 / June 2025",
+      "faces": [
+        "Interior: 3rd-Floor N-S Central Corridor, North Hip-Dormer Bedroom (ND1/ND2), and Central Chimney / South Stair Alcove (X=-323.5, Y=392.8 m)"
+      ],
+      "features": "Proves that although the obsolete 1917 central brick chimney (X=-323.5, Y=392.8 m) was demolished above the roofline in Summer 2024, its multi-tone brick shaft was preserved indoors across floors next to a dark walnut feature wall, stainless Elkay bottle-filling fountain, and South Stairwell EXIT.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -320.6,
+          402.0,
+          8.35
+        ],
+        "heading_deg": 180.0,
+        "height_m": 1.55,
+        "distance_m": 8.0,
+        "perspective": "interior_3f_corridor_dormer_and_chimney_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s24_ld_2024_11_3f_corridor_dormer_room_and_chimney_fountain.jpg",
+      "dimensions_px": [
+        1596,
+        438
+      ],
+      "bytes": 134244,
+      "sha256": "88d26ef213547a06840e0c85071d9f93825ff6913aa47aac967f8f743916ef49"
+    },
+    {
+      "id": "S25",
+      "title": "Purdue SigEp Facility Gallery (DSC03324 + DSC03326 + DSC03341) \u2014 Renovated 2F/1F Corridor, East Night Kitchen & Chimney Fountain",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03324-scaled.jpg",
+      "provider": "Sigma Phi Epsilon, Indiana Alpha Chapter",
+      "author_license": "Official public chapter facility gallery photographs (3-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. Late 2025 (post-Phase II/III)",
+      "faces": [
+        "Interior: 2nd/1st Floor N-S Residential Corridor, East-Wall Night Kitchen, and Central Chimney Drinking-Fountain Alcove"
+      ],
+      "features": "Documents the double-loaded N-S residential corridor on 2F/1F (LVP plank floor, 2x2 ACT ceiling w/ 2x2 LED troffers, solid oak doors w/ narrow vertical vision lites), the East-wall Night Kitchen (natural maple cabinets, beige laminate counter, stainless sink, black refrigerator, paired dark-bronze window overlooking East Alley utility wires), and the stacked lower-floor Elkay fountain beside the 1917 brick chimney.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -320.5,
+          396.0,
+          5.5
+        ],
+        "heading_deg": 180.0,
+        "height_m": 1.55,
+        "distance_m": 9.0,
+        "perspective": "interior_2f_corridor_night_kitchen_and_fountain_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s25_sigep_2025_08_2f_corridor_night_kitchen_and_chimney_vestibule.jpg",
+      "dimensions_px": [
+        1596,
+        398
+      ],
+      "bytes": 102748,
+      "sha256": "dd5eeeb0216ed9d762845235077470aa8789eb01ac3f6ea61b378f6b653f90bc"
+    },
+    {
+      "id": "S26",
+      "title": "Larson-Danielson & SigEp Gallery (ld_bathroom + DSC03121 + DSC03337 + DSC03129) \u2014 Gang Bathrooms, Showers & Laundry Rooms",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/",
+      "media_url": "https://ldconstruction.com/wp-content/uploads/2025/06/Indiana-SPE_bathroom.png",
+      "provider": "Larson-Danielson Construction Co. & Sigma Phi Epsilon Indiana Alpha",
+      "author_license": "Public contractor & chapter facility gallery photographs (4-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "June 2025 - August 2025",
+      "faces": [
+        "Interior: 1F-3F Renovated Gang Bathrooms, Multi-Stall Showers, and Floor Laundry Rooms"
+      ],
+      "features": "Resolves wet-core finishes installed on all three residential floors: cool grey ceramic wall tile with dark charcoal accent band, solid-surface white multi-sink vanities, grey phenolic toilet & shower partitions, molded fiberglass shower stalls, and per-floor laundry rooms (top-load washer, front-load dryer, utility sink).",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -316.0,
+          396.0,
+          5.5
+        ],
+        "heading_deg": 90.0,
+        "height_m": 1.55,
+        "distance_m": 4.0,
+        "perspective": "interior_wet_cores_and_laundry_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s26_sigep_2025_08_renovated_bathrooms_showers_and_laundry.jpg",
+      "dimensions_px": [
+        1560,
+        984
+      ],
+      "bytes": 216878,
+      "sha256": "8c8ee6ea05fbee177e2dd85ab2cbec8a434a41a052e8149e6f674bed71792cb4"
+    },
+    {
+      "id": "S27",
+      "title": "Walkout Basement Recreation Room (DSC03222 + DSC03230) & 1928 R.W. Speidel Archival Great Hall / Dining Room Photographs",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/ & https://purduesigep.org/chapter-awards/local-fraternity-history/",
+      "media_url": "https://purdue.sigep.org/wp-content/uploads/sites/207/2026/08/DSC03230-scaled.jpg",
+      "provider": "Sigma Phi Epsilon Indiana Alpha & R. W. Speidel Historical Archive (April 5, 1928)",
+      "author_license": "Public chapter gallery & 1928 historical archive photographs (4-view composite)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2025 (S27a-b) & 1928-04-05 (S27c-d)",
+      "faces": [
+        "Interior: NW Walkout Basement Recreation Room (Z=-1.65 m behind e00) & 1928 Original Great Hall, Main Staircase, and Dining Room"
+      ],
+      "features": "S27a-b verify the NW Walkout Basement Rec Room behind e00's two white French door pairs (oak interior trim, wainscoting, tile floor at Z=-1.65 m, 2x2 ACT at Z=+0.62 m, ping-pong table & leather sofas; unmodelled below Z=0.00 m due to sp_render ground rule); S27c-d document the original 1917/1928 open Main Staircase on the East side of the Foyer and the original beamed Dining Room.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -326.5,
+          412.5,
+          -0.1
+        ],
+        "heading_deg": 270.0,
+        "height_m": 1.55,
+        "distance_m": 4.8,
+        "perspective": "interior_basement_and_1928_archival_composite"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/s27_walkout_basement_rec_room_and_1928_archival_interiors.jpg",
+      "dimensions_px": [
+        1560,
+        1024
+      ],
+      "bytes": 291697,
+      "sha256": "02befa85a10a5949cab7d91b6a16082eb682a85a1226552075011d5071720e3a"
+    },
+    {
       "id": "EV1",
-      "title": "Derived Diagnostic Sheet 1 — Footprint Reconciliation (OSM vs Purdue GIS vs Assessor) & 2018 3DEP QL2 LiDAR Cross-Sections",
+      "title": "Derived Diagnostic Sheet 1 \u2014 Footprint Reconciliation (OSM vs Purdue GIS vs Assessor) & 2018 3DEP QL2 LiDAR Cross-Sections",
       "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
       "provider": "Derived from USGS/Indiana 2018 3DEP QL2 LiDAR, OSM Way 301841250, Purdue GIS FID 699, and Tippecanoe County Assessor Layer 37",
       "author_license": "Internal research diagnostic figure from open geospatial datasets",
@@ -467,20 +906,27 @@
       ],
       "features": "Quantifies exact XY discrepancies of OSM 301841250 (omission of 1F West Porch, NW Sunken Basement Terrace, 1F North Sunroom, and Walled North Patio) and plots Class 1/Class 2 LiDAR elevations above Z_REF = 191.620 m NAVD88.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 0.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "orthographic_plan_and_sections"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_footprint_reconciliation_and_lidar_2018.jpg",
-      "dimensions_px": [1600, 1080],
+      "dimensions_px": [
+        1600,
+        1080
+      ],
       "bytes": 421578,
       "sha256": "81364d4d95b1e58125ce7c884eae083ee7461c723895721861d0be174fd089c0"
     },
     {
       "id": "EV2",
-      "title": "Derived Diagnostic Sheet 2 — Multi-Epoch Orthophoto Registration (2005-2023) & Summer 2024 Roof Evolution",
+      "title": "Derived Diagnostic Sheet 2 \u2014 Multi-Epoch Orthophoto Registration (2005-2023) & Summer 2024 Roof Evolution",
       "url": "https://purdue.sigep.org/ & https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/",
       "provider": "Derived from IGIO 2005/2013/2018/2023 Orthophotos & Dec 30, 2025 Drone (S01)",
       "author_license": "Internal research diagnostic figure",
@@ -491,20 +937,27 @@
       ],
       "features": "Side-by-side proof of the Summer 2024 reroof replacing the green South Addition roof with matching red clay barrel tile + dark-red standing-seam shed dormer + 4 ridge vents, and removal of the 1917 interior chimney above the roofline.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 0.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "multi_epoch_comparison_sheet"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_ortho_4epoch_and_roof_evolution.jpg",
-      "dimensions_px": [1600, 1160],
+      "dimensions_px": [
+        1600,
+        1160
+      ],
       "bytes": 527307,
       "sha256": "083bde38e964b154c619385464f65cdf8ed9de7380258c11f9c8c6551f21d3e1"
     },
     {
       "id": "EV3",
-      "title": "Derived Diagnostic Sheet 3 — West Principal Elevation Calibrated Bay Sequence (S01 + S02 + S03)",
+      "title": "Derived Diagnostic Sheet 3 \u2014 West Principal Elevation Calibrated Bay Sequence (S01 + S02 + S03)",
       "url": "https://purdue.sigep.org/",
       "provider": "Derived from S01, S02, and S03",
       "author_license": "Internal research diagnostic figure",
@@ -515,20 +968,27 @@
       ],
       "features": "Annotated bay-by-bay opening schedule cross-verification from North Patio (Y=426.5 m) to South Stem (Y=376.5 m).",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 90.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "annotated_elevation_sheet"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_west_elevation_calibrated_rulers.jpg",
-      "dimensions_px": [1600, 1180],
+      "dimensions_px": [
+        1600,
+        1180
+      ],
       "bytes": 585103,
       "sha256": "780b8e63fe745eb5c011cec002291a95db7bc68ab1cafccd081648f1ec98d167"
     },
     {
       "id": "EV4",
-      "title": "Derived Diagnostic Sheet 4 — North Sunroom/Chimney, South Return, East Rear Gable & Red-Door Portal Details",
+      "title": "Derived Diagnostic Sheet 4 \u2014 North Sunroom/Chimney, South Return, East Rear Gable & Red-Door Portal Details",
       "url": "https://purduesigep.org/ & https://purdue.sigep.org/",
       "provider": "Derived from S06, S07, S09, S10a, S11a, and S14",
       "author_license": "Internal research diagnostic figure",
@@ -539,20 +999,27 @@
       ],
       "features": "Consolidates secondary-elevation and entrance-portal architectural evidence onto a single builders' reference plate.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 0.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "detail_enlargement_sheet"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_north_east_south_and_portal_details.jpg",
-      "dimensions_px": [1600, 1140],
+      "dimensions_px": [
+        1600,
+        1140
+      ],
       "bytes": 480479,
       "sha256": "b0c586c03fe4055370b054638cd5232951ba0a19b75d70c50ec8fe37bf95501f"
     },
     {
       "id": "EV5",
-      "title": "Derived Diagnostic Sheet 5 — Calibrated Multi-View Material & Color Swatches (M1-M12)",
+      "title": "Derived Diagnostic Sheet 5 \u2014 Calibrated Multi-View Material & Color Swatches (M1-M12)",
       "url": "https://purdue.sigep.org/ & https://ldconstruction.com/",
       "provider": "Derived empirical median sRGB & Blender linear RGB patches from S01, S02, S05, S06, S08, and S09",
       "author_license": "Internal research diagnostic figure",
@@ -563,16 +1030,54 @@
       ],
       "features": "Visually verified surface crop patches alongside median sRGB hex and scene-linear RGB values across sunlit, winter diffuse, and overcast exposures.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 0.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
         "heading_deg": 0.0,
         "height_m": 0.0,
         "distance_m": 0.0,
         "perspective": "material_swatch_chart"
       },
       "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_material_swatches_calibrated.jpg",
-      "dimensions_px": [1600, 980],
+      "dimensions_px": [
+        1600,
+        980
+      ],
       "bytes": 203629,
       "sha256": "2e642b2b6e87c995f155eb5332a28daf88ae6f4b7315063ff9b322b406bf7020"
+    },
+    {
+      "id": "EV6",
+      "title": "Derived Diagnostic Sheet 6 \u2014 Georegistered Interior Floor-Zoning Plans (1F-3F), Vertical Slab Clearance Section & Swatches (IM1-IM10)",
+      "url": "https://purdue.sigep.org/meet-our-chapter/chapter-facility/ & https://ldconstruction.com/project/sigma-phi-epsilon-renovations/",
+      "provider": "Derived from S18-S27, OSM Way 301841250, Tippecanoe Assessor Sketch Record 92427567, and 2018 3DEP QL2 LiDAR",
+      "author_license": "Internal research diagnostic synthesis figure",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-09 synthesis",
+      "faces": [
+        "Interior floor plans (1F +0.80 m, 2F +3.98 m, 3F +6.80 m), E-W vertical section, and calibrated interior material swatches IM1-IM10"
+      ],
+      "features": "Maps evidenced [E] and architecturally constrained [Est] interior rooms in exact campus world metres, proves zero floor-slab intersections across all F1-F3 windows while honoring the Z >= 0.00 m sp_render ground constraint, and tabulates empirical sRGB/linear RGB values for IM1-IM10.",
+      "viewpoint": {
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          0.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 0.0,
+        "distance_m": 0.0,
+        "perspective": "orthographic_interior_plans_section_and_swatches"
+      },
+      "local_path": "audit/massing_house_301841250_d63b09a/second_pass/sources/evidence_interior_zoning_levels_and_swatches.jpg",
+      "dimensions_px": [
+        1600,
+        1160
+      ],
+      "bytes": 243941,
+      "sha256": "08dd88ff61aeae6e01c8c8ac555b5ee792fde42cc979feacafc804eb66a69c96"
     },
     {
       "id": "LIDAR_JSON",
@@ -587,7 +1092,11 @@
       ],
       "features": "115,530-point clip in EPSG:2968 (NAD83 HARN Indiana West ftUS) + NAVD88 Geoid12B converted to campus metres relative to Z_REF = 191.620 m NAVD88, plus M1-M12 calibrated color swatches.",
       "viewpoint": {
-        "campus_xy_z_m": [-321.4, 398.0, 600.0],
+        "campus_xy_z_m": [
+          -321.4,
+          398.0,
+          600.0
+        ],
         "heading_deg": 0.0,
         "height_m": 600.0,
         "distance_m": 600.0,
