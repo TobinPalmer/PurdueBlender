@@ -1,0 +1,2801 @@
+{
+  "blender_version": "5.3.0",
+  "filepath": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\walc.blend",
+  "scenes": [
+    "Building_walc"
+  ],
+  "active_scene": "Building_walc",
+  "collections": {
+    "Asset_walc": {
+      "objects": 51,
+      "all_objects": 51,
+      "children": []
+    }
+  },
+  "roots": {
+    "AssetRoot_walc": {
+      "type": "EMPTY",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "is_identity": true,
+      "children_count": 50
+    }
+  },
+  "linked_libraries": [],
+  "images": [
+    {
+      "name": "walc_brick_basketweave.png",
+      "filepath": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\building-model-geometry-fe019a\\audit\\walc\\second_pass\\textures\\walc_brick_basketweave.png",
+      "source": "FILE",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    },
+    {
+      "name": "walc_brick_running.png",
+      "filepath": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\building-model-geometry-fe019a\\audit\\walc\\second_pass\\textures\\walc_brick_running.png",
+      "source": "FILE",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true
+    }
+  ],
+  "external_unpacked_images": [],
+  "missing_images": [],
+  "total_objects": 51,
+  "total_meshes": 49,
+  "total_verts": 115928,
+  "total_polys": 89312,
+  "overall_bounds": {
+    "x": [
+      -18.84,
+      44.75
+    ],
+    "y": [
+      -44.42,
+      45.84
+    ],
+    "z": [
+      -5.05,
+      22.4
+    ]
+  },
+  "below_zero_objects": [
+    {
+      "name": "WALC_SP_Interior_chair",
+      "z_min": -4.58,
+      "z_max": 11.42
+    },
+    {
+      "name": "WALC_SP_Interior_glass",
+      "z_min": -5.0,
+      "z_max": 14.9
+    },
+    {
+      "name": "WALC_SP_Interior_light",
+      "z_min": -0.4,
+      "z_max": 15.3
+    },
+    {
+      "name": "WALC_SP_Interior_screen",
+      "z_min": -3.8,
+      "z_max": 13.5
+    },
+    {
+      "name": "WALC_SP_Interior_slab",
+      "z_min": -5.05,
+      "z_max": 10.5
+    },
+    {
+      "name": "WALC_SP_Interior_steel",
+      "z_min": -5.0,
+      "z_max": 18.689
+    },
+    {
+      "name": "WALC_SP_Interior_table",
+      "z_min": -4.28,
+      "z_max": 11.26
+    },
+    {
+      "name": "WALC_SP_Interior_white",
+      "z_min": -5.0,
+      "z_max": 18.6
+    },
+    {
+      "name": "WALC_SP_Walls_brick",
+      "z_min": -5.0,
+      "z_max": 15.6
+    },
+    {
+      "name": "WALC_SP_Walls_white",
+      "z_min": -5.0,
+      "z_max": 15.6
+    },
+    {
+      "name": "WALC_SP_WestRange_stone",
+      "z_min": -5.0,
+      "z_max": 17.73
+    }
+  ],
+  "objects_without_material": [],
+  "objects_without_uv": [],
+  "materials_count": 34,
+  "materials": [
+    {
+      "name": "WALC_SP_Accent_Red",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.55,
+            0.05,
+            0.04,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.7,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Book_Spines",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.35,
+            0.18,
+            0.1,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.8,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Brick_Basketweave",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.25,
+            0.11,
+            0.09,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.88,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "VECT_MATH",
+          "name": "Vector Math"
+        },
+        {
+          "type": "TEX_IMAGE",
+          "name": "Image Texture",
+          "image": "walc_brick_basketweave.png"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Brick_Running",
+      "use_nodes": true,
+      "users": 3,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.25,
+            0.11,
+            0.09,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.88,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "VECT_MATH",
+          "name": "Vector Math"
+        },
+        {
+          "type": "TEX_IMAGE",
+          "name": "Image Texture",
+          "image": "walc_brick_running.png"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Canopy_Verdigris",
+      "use_nodes": true,
+      "users": 2,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.26,
+            0.3,
+            0.2,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.15,
+          "roughness_linked": false,
+          "metallic": 0.3,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Carpet",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.3,
+            0.31,
+            0.32,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 1.0,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Chair_Charcoal",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.06,
+            0.06,
+            0.065,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.7,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Concrete_Column",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.55,
+            0.55,
+            0.53,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.9,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Concrete_Slab",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.62,
+            0.62,
+            0.6,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.8,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Flat_Roof",
+      "use_nodes": true,
+      "users": 2,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.16,
+            0.16,
+            0.17,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.9,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Frame_Bronze_Taupe",
+      "use_nodes": true,
+      "users": 2,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.3,
+            0.22,
+            0.14,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.45,
+          "roughness_linked": false,
+          "metallic": 0.5,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Glass",
+      "use_nodes": true,
+      "users": 4,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.035,
+            0.05,
+            0.055,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.02,
+          "roughness_linked": false,
+          "metallic": 0.75,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Gutter_Bronze",
+      "use_nodes": true,
+      "users": 3,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.09,
+            0.067,
+            0.05,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.4,
+          "roughness_linked": false,
+          "metallic": 0.7,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Lamp_Glow",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            1.0,
+            0.9,
+            0.7,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.6,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0,
+          "emission_strength": 4.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Letter_Bronze",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.22,
+            0.155,
+            0.09,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.4,
+          "roughness_linked": false,
+          "metallic": 0.8,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Light_Panel",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            1.0,
+            1.0,
+            0.97,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.6,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0,
+          "emission_strength": 4.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Limestone",
+      "use_nodes": true,
+      "users": 3,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.6,
+            0.54,
+            0.45,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.8,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Mural_Sepia",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.32,
+            0.29,
+            0.25,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.9,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Painting",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.3,
+            0.25,
+            0.18,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.8,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Rail_Glass",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.55,
+            0.62,
+            0.62,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.05,
+          "roughness_linked": false,
+          "metallic": 0.2,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Roof_Tile",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.19,
+            0.075,
+            0.065,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.75,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Screen",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.9,
+            0.9,
+            0.9,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.6,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Soffit_Warm_Dark",
+      "use_nodes": true,
+      "users": 2,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.045,
+            0.031,
+            0.022,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.7,
+          "roughness_linked": false,
+          "metallic": 0.1,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Stage_Curtain",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.55,
+            0.38,
+            0.12,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.9,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Steel_Dark",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.08,
+            0.08,
+            0.08,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.4,
+          "roughness_linked": false,
+          "metallic": 0.8,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Table_White",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.85,
+            0.85,
+            0.83,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.5,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Table_Wood",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.36,
+            0.21,
+            0.11,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.4,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Theatre_Seat",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.1,
+            0.1,
+            0.11,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.8,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Upholstery",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.3,
+            0.33,
+            0.34,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.9,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Wall_White",
+      "use_nodes": true,
+      "users": 4,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.8,
+            0.8,
+            0.78,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.85,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Window_Frame_Taupe",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.33,
+            0.3,
+            0.26,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.45,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Wood_Dark",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.3,
+            0.17,
+            0.09,
+            1.0
+          ],
+          "base_color_linked": false,
+          "roughness": 0.5,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Wood_Floor",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.42,
+            0.3,
+            0.2,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.6,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    },
+    {
+      "name": "WALC_SP_Wood_Slats",
+      "use_nodes": true,
+      "users": 1,
+      "nodes": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF",
+          "base_color": [
+            0.34,
+            0.2,
+            0.11,
+            1.0
+          ],
+          "base_color_linked": true,
+          "roughness": 0.6,
+          "roughness_linked": false,
+          "metallic": 0.0,
+          "transmission": 0.0,
+          "alpha": 1.0
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "AssetRoot_walc",
+      "type": "EMPTY",
+      "parent": null,
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false
+    },
+    {
+      "name": "WALC_SP_Interior_books",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 184,
+      "polys": 138,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Book_Spines"
+      ],
+      "bounds": {
+        "x": [
+          16.547,
+          24.24
+        ],
+        "y": [
+          -17.689,
+          18.151
+        ],
+        "z": [
+          5.65,
+          7.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_carpet",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 517,
+      "polys": 265,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Carpet"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          40.0
+        ],
+        "y": [
+          -44.3,
+          43.9
+        ],
+        "z": [
+          0.16,
+          10.5
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_chair",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 30000,
+      "polys": 22500,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Chair_Charcoal"
+      ],
+      "bounds": {
+        "x": [
+          -14.717,
+          36.669
+        ],
+        "y": [
+          -41.773,
+          41.833
+        ],
+        "z": [
+          -4.58,
+          11.42
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_column",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 720,
+      "polys": 372,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Concrete_Column"
+      ],
+      "bounds": {
+        "x": [
+          -7.936,
+          13.914
+        ],
+        "y": [
+          -15.35,
+          16.35
+        ],
+        "z": [
+          0.0,
+          15.3
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_curtain",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8,
+      "polys": 6,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Stage_Curtain"
+      ],
+      "bounds": {
+        "x": [
+          -10.6,
+          -1.0
+        ],
+        "y": [
+          -42.9,
+          -42.7
+        ],
+        "z": [
+          1.0,
+          6.5
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_eave",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8,
+      "polys": 6,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Soffit_Warm_Dark"
+      ],
+      "bounds": {
+        "x": [
+          -15.841,
+          3.59
+        ],
+        "y": [
+          -38.0,
+          -18.207
+        ],
+        "z": [
+          7.5,
+          7.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_fabric",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 128,
+      "polys": 96,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Upholstery"
+      ],
+      "bounds": {
+        "x": [
+          -8.543,
+          -6.743
+        ],
+        "y": [
+          -15.425,
+          13.775
+        ],
+        "z": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 1408,
+      "polys": 1128,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Glass"
+      ],
+      "bounds": {
+        "x": [
+          -11.625,
+          36.909
+        ],
+        "y": [
+          -34.486,
+          42.699
+        ],
+        "z": [
+          -5.0,
+          14.9
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_lampshade",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 840,
+      "polys": 546,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Lamp_Glow"
+      ],
+      "bounds": {
+        "x": [
+          -10.02,
+          -1.48
+        ],
+        "y": [
+          -14.804,
+          17.32
+        ],
+        "z": [
+          6.65,
+          11.0
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_light",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 4616,
+      "polys": 3462,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Light_Panel"
+      ],
+      "bounds": {
+        "x": [
+          -14.294,
+          36.817
+        ],
+        "y": [
+          -42.333,
+          42.48
+        ],
+        "z": [
+          -0.4,
+          15.3
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_mural",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8,
+      "polys": 6,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Mural_Sepia"
+      ],
+      "bounds": {
+        "x": [
+          14.534,
+          14.584
+        ],
+        "y": [
+          -11.834,
+          11.166
+        ],
+        "z": [
+          0.5,
+          10.0
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_painting",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8,
+      "polys": 6,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Painting"
+      ],
+      "bounds": {
+        "x": [
+          -6.2,
+          -2.4
+        ],
+        "y": [
+          -17.75,
+          -17.68
+        ],
+        "z": [
+          9.5,
+          13.0
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_railglass",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 80,
+      "polys": 64,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Rail_Glass"
+      ],
+      "bounds": {
+        "x": [
+          3.6,
+          14.134
+        ],
+        "y": [
+          -17.8,
+          16.4
+        ],
+        "z": [
+          0.05,
+          15.2
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_red",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 60,
+      "polys": 36,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Accent_Red"
+      ],
+      "bounds": {
+        "x": [
+          -6.9,
+          -5.7
+        ],
+        "y": [
+          -16.571,
+          14.971
+        ],
+        "z": [
+          0.0,
+          1.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_screen",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 184,
+      "polys": 138,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Screen"
+      ],
+      "bounds": {
+        "x": [
+          -15.955,
+          29.14
+        ],
+        "y": [
+          -28.197,
+          42.017
+        ],
+        "z": [
+          -3.8,
+          13.5
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_seat",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 5024,
+      "polys": 3768,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Theatre_Seat"
+      ],
+      "bounds": {
+        "x": [
+          -14.718,
+          2.466
+        ],
+        "y": [
+          -33.617,
+          -19.723
+        ],
+        "z": [
+          0.56,
+          3.24
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_slab",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 1626,
+      "polys": 1588,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Concrete_Slab"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          42.1
+        ],
+        "y": [
+          -44.3,
+          43.9
+        ],
+        "z": [
+          -5.05,
+          10.5
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_slats",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 14,
+      "polys": 8,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wood_Slats"
+      ],
+      "bounds": {
+        "x": [
+          -10.2,
+          3.6
+        ],
+        "y": [
+          -18.0,
+          16.4
+        ],
+        "z": [
+          4.5,
+          18.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_steel",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 31672,
+      "polys": 24506,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Steel_Dark"
+      ],
+      "bounds": {
+        "x": [
+          -14.507,
+          36.969
+        ],
+        "y": [
+          -41.563,
+          42.759
+        ],
+        "z": [
+          -5.0,
+          18.689
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_table",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8270,
+      "polys": 5928,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Table_White"
+      ],
+      "bounds": {
+        "x": [
+          -14.453,
+          36.599
+        ],
+        "y": [
+          -41.133,
+          41.193
+        ],
+        "z": [
+          -4.28,
+          11.26
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_tablewood",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 208,
+      "polys": 156,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Table_Wood"
+      ],
+      "bounds": {
+        "x": [
+          -7.45,
+          27.09
+        ],
+        "y": [
+          -17.719,
+          18.774
+        ],
+        "z": [
+          6.22,
+          6.26
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_white",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 3474,
+      "polys": 3497,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wall_White"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          42.1
+        ],
+        "y": [
+          -44.3,
+          43.9
+        ],
+        "z": [
+          -5.0,
+          18.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_wood",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 2728,
+      "polys": 2046,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wood_Dark"
+      ],
+      "bounds": {
+        "x": [
+          -14.712,
+          24.29
+        ],
+        "y": [
+          -43.4,
+          18.131
+        ],
+        "z": [
+          0.0,
+          13.2
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Interior_woodfloor",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 536,
+      "polys": 406,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wood_Floor"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          42.1
+        ],
+        "y": [
+          -44.3,
+          43.9
+        ],
+        "z": [
+          0.0,
+          10.5
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Name_Letters",
+      "type": "FONT",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "body": "THOMAS S. AND HARVEY D. WILMETH ACTIVE LEARNING CENTER",
+      "materials": [
+        "WALC_SP_Letter_Bronze"
+      ]
+    },
+    {
+      "name": "WALC_SP_Roofs_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 48,
+      "polys": 48,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Brick_Running"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          39.1
+        ],
+        "y": [
+          -39.7,
+          43.9
+        ],
+        "z": [
+          15.6,
+          17.25
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_eave",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 2204,
+      "polys": 1878,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Soffit_Warm_Dark"
+      ],
+      "bounds": {
+        "x": [
+          -18.7,
+          41.8
+        ],
+        "y": [
+          -41.5,
+          45.7
+        ],
+        "z": [
+          15.55,
+          19.56
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_flat",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 99,
+      "polys": 98,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Flat_Roof"
+      ],
+      "bounds": {
+        "x": [
+          -15.4,
+          39.9
+        ],
+        "y": [
+          -44.3,
+          21.8
+        ],
+        "z": [
+          16.0,
+          19.4
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 480,
+      "polys": 396,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Frame_Bronze_Taupe"
+      ],
+      "bounds": {
+        "x": [
+          5.14,
+          16.86
+        ],
+        "y": [
+          -14.86,
+          13.36
+        ],
+        "z": [
+          16.4,
+          18.8
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 24,
+      "polys": 24,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Glass"
+      ],
+      "bounds": {
+        "x": [
+          5.2,
+          16.8
+        ],
+        "y": [
+          -14.8,
+          13.3
+        ],
+        "z": [
+          16.4,
+          18.8
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_gutter",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 320,
+      "polys": 196,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Gutter_Bronze"
+      ],
+      "bounds": {
+        "x": [
+          -18.84,
+          41.94
+        ],
+        "y": [
+          -41.64,
+          45.84
+        ],
+        "z": [
+          0.25,
+          17.44
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_roof",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 18,
+      "polys": 10,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Roof_Tile"
+      ],
+      "bounds": {
+        "x": [
+          -18.7,
+          41.8
+        ],
+        "y": [
+          -41.5,
+          45.7
+        ],
+        "z": [
+          15.9,
+          22.4
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 64,
+      "polys": 48,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Limestone"
+      ],
+      "bounds": {
+        "x": [
+          -17.02,
+          39.22
+        ],
+        "y": [
+          -39.82,
+          44.02
+        ],
+        "z": [
+          16.8,
+          17.25
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Roofs_white",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 63,
+      "polys": 28,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wall_White"
+      ],
+      "bounds": {
+        "x": [
+          -15.4,
+          39.9
+        ],
+        "y": [
+          -44.3,
+          21.8
+        ],
+        "z": [
+          15.6,
+          19.1
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 1896,
+      "polys": 1511,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Brick_Running"
+      ],
+      "bounds": {
+        "x": [
+          -17.06,
+          42.1
+        ],
+        "y": [
+          -44.3,
+          44.06
+        ],
+        "z": [
+          -5.0,
+          15.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_brickd",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 1328,
+      "polys": 1002,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Brick_Basketweave"
+      ],
+      "bounds": {
+        "x": [
+          -16.895,
+          42.106
+        ],
+        "y": [
+          -44.263,
+          43.906
+        ],
+        "z": [
+          1.61,
+          16.75
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_canopy",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 8,
+      "polys": 6,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Canopy_Verdigris"
+      ],
+      "bounds": {
+        "x": [
+          42.15,
+          44.75
+        ],
+        "y": [
+          -12.85,
+          -7.65
+        ],
+        "z": [
+          3.55,
+          3.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_flat",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 10,
+      "polys": 8,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Flat_Roof"
+      ],
+      "bounds": {
+        "x": [
+          30.5,
+          42.1
+        ],
+        "y": [
+          -18.0,
+          17.6
+        ],
+        "z": [
+          7.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 1168,
+      "polys": 876,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Glass"
+      ],
+      "bounds": {
+        "x": [
+          -16.692,
+          39.8
+        ],
+        "y": [
+          -44.057,
+          43.7
+        ],
+        "z": [
+          1.0,
+          14.3
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_gutter",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 64,
+      "polys": 48,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Gutter_Bronze"
+      ],
+      "bounds": {
+        "x": [
+          42.094,
+          44.7
+        ],
+        "y": [
+          -12.7,
+          -7.8
+        ],
+        "z": [
+          3.41,
+          4.414
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 3267,
+      "polys": 2494,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Limestone"
+      ],
+      "bounds": {
+        "x": [
+          -17.02,
+          42.24
+        ],
+        "y": [
+          -44.42,
+          44.02
+        ],
+        "z": [
+          -0.05,
+          14.8
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_wframe",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 7952,
+      "polys": 6840,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Window_Frame_Taupe"
+      ],
+      "bounds": {
+        "x": [
+          -16.752,
+          39.86
+        ],
+        "y": [
+          -44.117,
+          43.76
+        ],
+        "z": [
+          1.0,
+          14.3
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_Walls_white",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 904,
+      "polys": 282,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wall_White"
+      ],
+      "bounds": {
+        "x": [
+          -16.9,
+          42.1
+        ],
+        "y": [
+          -43.982,
+          43.902
+        ],
+        "z": [
+          -5.0,
+          15.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 396,
+      "polys": 312,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Brick_Running"
+      ],
+      "bounds": {
+        "x": [
+          -7.8,
+          -7.3
+        ],
+        "y": [
+          -17.5,
+          15.7
+        ],
+        "z": [
+          0.0,
+          4.6
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_canopy",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 56,
+      "polys": 42,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Canopy_Verdigris"
+      ],
+      "bounds": {
+        "x": [
+          -12.7,
+          -10.55
+        ],
+        "y": [
+          -17.2,
+          15.4
+        ],
+        "z": [
+          4.15,
+          4.2
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 2148,
+      "polys": 1755,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Frame_Bronze_Taupe"
+      ],
+      "bounds": {
+        "x": [
+          -12.75,
+          -7.5
+        ],
+        "y": [
+          -17.2,
+          15.4
+        ],
+        "z": [
+          0.0,
+          15.25
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 184,
+      "polys": 138,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Glass"
+      ],
+      "bounds": {
+        "x": [
+          -10.3,
+          -7.47
+        ],
+        "y": [
+          -17.05,
+          15.25
+        ],
+        "z": [
+          0.0,
+          14.9
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_gutter",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 192,
+      "polys": 144,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Gutter_Bronze"
+      ],
+      "bounds": {
+        "x": [
+          -15.878,
+          -11.772
+        ],
+        "y": [
+          -18.502,
+          16.702
+        ],
+        "z": [
+          14.145,
+          16.05
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 488,
+      "polys": 380,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Limestone"
+      ],
+      "bounds": {
+        "x": [
+          -12.05,
+          -7.7
+        ],
+        "y": [
+          -18.55,
+          16.75
+        ],
+        "z": [
+          -5.0,
+          17.73
+        ]
+      }
+    },
+    {
+      "name": "WALC_SP_WestRange_white",
+      "type": "MESH",
+      "parent": "AssetRoot_walc",
+      "collections": [
+        "Asset_walc"
+      ],
+      "modifiers": [],
+      "hide_render": false,
+      "hide_viewport": false,
+      "verts": 226,
+      "polys": 76,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "WALC_SP_Wall_White"
+      ],
+      "bounds": {
+        "x": [
+          -10.2,
+          -7.45
+        ],
+        "y": [
+          -17.4,
+          15.6
+        ],
+        "z": [
+          0.0,
+          17.68
+        ]
+      }
+    }
+  ]
+}

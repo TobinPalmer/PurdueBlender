@@ -27,20 +27,20 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **90 / 232 buildings verified 10/10 (142 remaining).** Tobin: **76 / 116** (40 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **91 / 232 buildings verified 10/10 (141 remaining).** Tobin: **77 / 116** (39 remaining). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **76** | **40** | 65.5% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **77** | **39** | 66.4% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **90** | **142** | **38.8%** |
+| **All campus buildings** | **232** | **91** | **141** | **39.2%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
 | Rank | Building / asset | Owner | 10/10 status |
 | ---: | --- | --- | --- |
-| 1 | [Walc](modular/buildings/walc.blend) | Tobin | User-handled (remaining) |
+| 1 | [Walc](modular/buildings/walc.blend) | Tobin | **[10.0/10 (r03)](audit/walc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/walc/) |
 | 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.05/10 ext · 8.7/10 int (r04)](audit/mechanical_engineering/second_pass/review_r04/result.json) |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | **[10.0/10 (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/) |

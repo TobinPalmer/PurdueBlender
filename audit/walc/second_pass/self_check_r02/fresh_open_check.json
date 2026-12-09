@@ -1,0 +1,108 @@
+{
+  "blender_version": [
+    5,
+    3,
+    0
+  ],
+  "objects": 68,
+  "polys": 142542,
+  "materials": 46,
+  "bounds_local": {
+    "min": [
+      -18.84,
+      -44.44,
+      -5.05
+    ],
+    "max": [
+      43.72,
+      45.84,
+      22.536
+    ]
+  },
+  "linked_libraries": 0,
+  "images": [
+    {
+      "name": "walc_boilerhouse_mural.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_boilerhouse_mural.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_book_spines.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_book_spines.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_brick_basketweave.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_brick_basketweave.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_brick_running.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_brick_running.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_carpet_commons.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_carpet_commons.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_carpet_reading.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_carpet_reading.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_limestone_ashlar.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_limestone_ashlar.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "walc_reading_room_mural.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_reading_room_mural.png",
+      "packed": true,
+      "size": [
+        1024,
+        640
+      ]
+    },
+    {
+      "name": "walc_roof_tile.png",
+      "filepath": "//..\\..\\audit\\walc\\second_pass\\textures\\walc_roof_tile.png",
+      "packed": true,
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "bad_image_paths": [],
+  "interior_protrusions": []
+}
