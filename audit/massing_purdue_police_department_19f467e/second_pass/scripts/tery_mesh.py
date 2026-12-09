@@ -233,67 +233,83 @@ class MeshBucket:
 
     def shrub_perennial(self, cu, cv, z_base, radius, height, foliage_mat="foliage",
                         bloom_mat=None, seed=1):
-        """Lush mounded bushy perennial shrub (42 layered angled leafy tufts + tiny blossom clusters)."""
-        # 3 concentric rounded dome rings of small overlapping organic foliage tufts (not spiky aloe blades!)
+        """Dense fine-leaved mounded perennial shrub (84 delicate narrow leaves + 42 tiny flower florets)."""
+        # 4 concentric densely packed dome rings of fine small organic leaves (zero chunky diamond shards!)
         rings = [
-            (18, 0.72, 0.96, 0.18, 0.56),
-            (14, 0.40, 0.76, 0.42, 0.84),
-            (10, 0.10, 0.44, 0.68, 1.00),
+            (28, 0.62, 0.98, 0.08, 0.42),
+            (24, 0.42, 0.84, 0.28, 0.68),
+            (18, 0.20, 0.62, 0.52, 0.88),
+            (14, 0.04, 0.36, 0.72, 1.00),
         ]
         idx = 0
         for count, r_in_f, r_out_f, z_lo_f, z_hi_f in rings:
             for k in range(count):
                 idx += 1
                 hsh = (seed * 73 + idx * 31) % 97
-                ang = 2.0 * math.pi * (k / float(count)) + (hsh - 48) * 0.012
+                ang = 2.0 * math.pi * (k / float(count)) + (hsh - 48) * 0.015
                 ca, sa = math.cos(ang), math.sin(ang)
                 pa, pb = -sa, ca
-                r0 = radius * r_in_f * (0.85 + 0.3 * (hsh % 5) / 4.0)
+                r0 = radius * r_in_f * (0.86 + 0.26 * (hsh % 5) / 4.0)
                 r1 = radius * r_out_f * (0.88 + 0.24 * ((hsh // 5) % 5) / 4.0)
+                # Keep individual leaf blades compact & delicate (<= 0.22 m long, 0.065 m wide!)
+                r_len = min(0.22, max(0.11, r1 - r0))
+                r1 = r0 + r_len
                 rm = 0.5 * (r0 + r1)
-                z0 = z_base + height * z_lo_f * (0.85 + 0.25 * (hsh % 3) / 2.0)
-                z1 = z_base + height * z_hi_f * (0.88 + 0.22 * ((hsh // 3) % 3) / 2.0)
-                zm = 0.5 * (z0 + z1) + height * 0.08
-                wf = radius * 0.19
+                z0 = z_base + height * z_lo_f * (0.86 + 0.22 * (hsh % 3) / 2.0)
+                z1 = z_base + height * z_hi_f * (0.88 + 0.20 * ((hsh // 3) % 3) / 2.0)
+                zm = 0.5 * (z0 + z1) + 0.035
+                wf = min(0.065, radius * 0.085)
                 p0 = self.frame.uv_to_world(cu + ca * r0, cv + sa * r0, z0)
                 p1 = self.frame.uv_to_world(cu + ca * rm + pa * wf, cv + sa * rm + pb * wf, zm)
-                p2 = self.frame.uv_to_world(cu + ca * r1, cv + sa * r1, z1 - height * 0.08)
+                p2 = self.frame.uv_to_world(cu + ca * r1, cv + sa * r1, z1 - 0.03)
                 p3 = self.frame.uv_to_world(cu + ca * rm - pa * wf, cv + sa * rm - pb * wf, zm)
                 self._add_face([p0, p1, p2, p3], foliage_mat, smooth=True)
-                # Dense petite flower floret clusters nestled across outer & upper dome
-                if bloom_mat is not None and (idx % 3 != 0):
-                    br = rm * (0.92 + 0.14 * (hsh % 3))
-                    bz = z1 + 0.02 + 0.05 * ((hsh // 7) % 3)
-                    bw = 0.065
+                # Delicate tiny blossom floret clusters nestled across outer & upper foliage dome
+                if bloom_mat is not None and (idx % 2 == 0):
+                    br = rm * (0.94 + 0.10 * (hsh % 3))
+                    bz = z1 + 0.015 + 0.035 * ((hsh // 7) % 3)
+                    bw = 0.032
                     bu = cu + ca * br
                     bv = cv + sa * br
-                    f0 = self.frame.uv_to_world(bu - ca * bw, bv - sa * bw, bz - 0.03)
-                    f1 = self.frame.uv_to_world(bu + pa * bw, bv + pb * bw, bz + 0.03)
-                    f2 = self.frame.uv_to_world(bu + ca * bw, bv + sa * bw, bz + 0.08)
-                    f3 = self.frame.uv_to_world(bu - pa * bw, bv - pb * bw, bz + 0.03)
+                    f0 = self.frame.uv_to_world(bu - ca * bw, bv - sa * bw, bz - 0.018)
+                    f1 = self.frame.uv_to_world(bu + pa * bw, bv + pb * bw, bz + 0.018)
+                    f2 = self.frame.uv_to_world(bu + ca * bw, bv + sa * bw, bz + 0.045)
+                    f3 = self.frame.uv_to_world(bu - pa * bw, bv - pb * bw, bz + 0.018)
                     self._add_face([f0, f1, f2, f3], bloom_mat, smooth=True)
 
     def evergreen_tree(self, cu, cv, z_base, radius=1.55, height=4.4, seed=1):
-        """Multi-tier organic coniferous spruce/pine tree matching SW corner of aerial."""
-        self.cylinder_z(cu, cv, z_base, z_base + height * 0.62, radius * 0.09, "bark", segs=10)
-        n_tiers = 7
+        """Lush densely layered 14-tier coniferous spruce/pine tree (zero skeletal sky gaps!)."""
+        self.cylinder_z(cu, cv, z_base, z_base + height * 0.72, radius * 0.09, "bark", segs=10)
+        n_tiers = 14
         for t in range(n_tiers):
             frac = t / float(n_tiers - 1)
-            zt = z_base + height * (0.16 + 0.76 * frac)
-            rt = radius * (1.0 - 0.74 * frac)
-            n_boughs = 11 - (t // 2)
+            zt = z_base + height * (0.10 + 0.85 * frac)
+            rt = radius * (1.02 - 0.80 * (frac ** 0.92))
+            n_boughs = 16 - (t // 3)
             for b in range(n_boughs):
-                ang = 2.0 * math.pi * (b / float(n_boughs)) + t * 0.52 + (seed % 7) * 0.3
+                ang = 2.0 * math.pi * (b / float(n_boughs)) + t * 0.43 + (seed % 7) * 0.3
+                hsh = (seed * 29 + t * 17 + b * 11) % 19
                 ca, sa = math.cos(ang), math.sin(ang)
                 pa, pb = -sa, ca
-                wb = rt * 0.26
-                p0 = self.frame.uv_to_world(cu + ca * 0.08, cv + sa * 0.08, zt + 0.14)
-                p1 = self.frame.uv_to_world(cu + ca * rt * 0.58 + pa * wb,
-                                            cv + sa * rt * 0.58 + pb * wb, zt + 0.02)
-                p2 = self.frame.uv_to_world(cu + ca * rt, cv + sa * rt, zt - 0.22)
-                p3 = self.frame.uv_to_world(cu + ca * rt * 0.58 - pa * wb,
-                                            cv + sa * rt * 0.58 - pb * wb, zt + 0.02)
+                r_var = rt * (0.88 + 0.22 * (hsh / 18.0))
+                wb = r_var * 0.34
+                # Main outward drooping spruce bough
+                p0 = self.frame.uv_to_world(cu + ca * 0.05, cv + sa * 0.05, zt + 0.20)
+                p1 = self.frame.uv_to_world(cu + ca * r_var * 0.55 + pa * wb,
+                                            cv + sa * r_var * 0.55 + pb * wb, zt + 0.04)
+                p2 = self.frame.uv_to_world(cu + ca * r_var, cv + sa * r_var, zt - 0.26)
+                p3 = self.frame.uv_to_world(cu + ca * r_var * 0.55 - pa * wb,
+                                            cv + sa * r_var * 0.55 - pb * wb, zt + 0.04)
                 self._add_face([p0, p1, p2, p3], "evergreen", smooth=True)
+                # Secondary angled upper sub-frond filling any vertical gap between tiers!
+                if b % 2 == 0:
+                    q0 = self.frame.uv_to_world(cu + ca * 0.08, cv + sa * 0.08, zt + 0.28)
+                    q1 = self.frame.uv_to_world(cu + ca * r_var * 0.42 + pa * wb * 0.8,
+                                                cv + sa * r_var * 0.42 + pb * wb * 0.8, zt + 0.14)
+                    q2 = self.frame.uv_to_world(cu + ca * r_var * 0.78, cv + sa * r_var * 0.78, zt - 0.06)
+                    q3 = self.frame.uv_to_world(cu + ca * r_var * 0.42 - pa * wb * 0.8,
+                                                cv + sa * r_var * 0.42 - pb * wb * 0.8, zt + 0.14)
+                    self._add_face([q0, q1, q2, q3], "evergreen", smooth=True)
 
     def build_object(self, collection, parent_obj):
         mesh = bpy.data.meshes.new(self.name)

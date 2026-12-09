@@ -346,7 +346,7 @@ def setup_audit_environment(scene, fr):
     bsdf.inputs["Base Color"].default_value = (0.055, 0.135, 0.032, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.92
     bm = bmesh.new()
-    s = 2500.0
+    s = 4500.0
     # 4 outer lawn quads leaving a clean cutout over the central basement/stairwell pit (u=-7..5, v=-4..3.5)!
     for (u0, u1, v0, v1) in [
         (-s, +s, 3.6, +s),
@@ -410,7 +410,7 @@ def point_camera(cam, eye_w, target_w, lens=28.0, ortho_scale=None):
         cam.data.type = "PERSP"
         cam.data.lens = lens
     cam.data.clip_start = 0.05
-    cam.data.clip_end = 500.0
+    cam.data.clip_end = 6000.0
 
 
 def build_view_specs(fr):
@@ -429,19 +429,19 @@ def build_view_specs(fr):
         ("ext_10_aerial_roof_hvac", "ext", (u_e + 36.0, -34.0, 44.0), (0.0, 0.0, 2.5), 32.0, 1280, 720, 0.0),
 
         # --- 13 INTERIOR VIEWS ---
-        ("int_01_public_lobby_desk", "int", (13.8, -8.8, 1.65), (8.4, 0.2, 1.45), 20.0, 1280, 720, 0.65),
+        ("int_01_public_lobby_desk", "int", (14.3, -9.3, 1.62), (8.4, -0.6, 1.38), 18.0, 1280, 720, 0.65),
         ("int_02_dispatch_911_center", "int", (0.2, -5.0, 1.78), (-3.0, -11.6, 1.32), 20.0, 1280, 720, 0.70),
         ("int_03_eoc_briefing_room", "int", (14.1, 3.9, 1.68), (8.2, 11.2, 1.38), 20.0, 1280, 720, 0.60),
-        ("int_04_chief_executive_office", "int", (14.1, 20.0, 1.62), (9.4, 23.0, 1.25), 22.0, 1280, 720, 0.60),
-        ("int_05_detectives_suite_158", "int", (1.4, 28.4, 1.68), (-4.2, 20.4, 1.22), 20.0, 1280, 720, 0.60),
-        ("int_06_patrol_squad_lockers", "int", (-14.2, 0.8, 1.70), (-8.4, 8.8, 1.28), 20.0, 1280, 720, 0.60),
+        ("int_04_chief_executive_office", "int", (14.1, 20.0, 1.62), (8.6, 22.8, 1.28), 19.0, 1280, 720, 0.60),
+        ("int_05_detectives_suite_158", "int", (1.4, 28.4, 1.68), (-4.2, 20.4, 1.22), 20.0, 1280, 720, 0.65),
+        ("int_06_patrol_squad_lockers", "int", (-14.2, 0.8, 1.70), (-8.4, 8.8, 1.28), 20.0, 1280, 720, 0.65),
         ("int_07_records_vault_evidence", "int", (1.6, 4.2, 1.68), (-3.4, 10.6, 1.25), 20.0, 1280, 720, 0.75),
         ("int_08_officer_break_room", "int", (-14.2, 27.6, 1.68), (-10.2, 16.2, 1.24), 20.0, 1280, 720, 0.60),
-        ("int_09_ada_restroom_stalls", "int", (14.5, -20.5, 1.56), (9.2, -21.8, 1.05), 16.0, 1280, 720, 0.65),
-        ("int_10_main_corridor_aed", "int", (3.7, -8.0, 1.65), (3.7, 6.0, 1.55), 24.0, 1280, 720, 0.65),
-        ("int_11_basement_stairwell", "int", (-3.7, -0.8, 1.48), (-5.2, 2.0, -1.25), 20.0, 1280, 720, 0.85),
-        ("int_12_basement_mech_ups", "int", (-3.2, -1.8, -1.35), (1.8, 0.2, -1.55), 20.0, 1280, 720, 0.90),
-        ("int_13_interrogation_room", "int", (-1.8, 15.5, 1.62), (-4.4, 18.2, 1.22), 18.0, 1280, 720, 0.75),
+        ("int_09_ada_restroom_stalls", "int", (14.6, -19.8, 1.54), (10.2, -22.2, 1.02), 16.0, 1280, 720, 0.60),
+        ("int_10_main_corridor_aed", "int", (3.3, -1.8, 1.60), (4.2, 5.2, 1.48), 21.0, 1280, 720, 0.65),
+        ("int_11_basement_stairwell", "int", (-3.6, -0.6, 1.28), (-5.2, 2.2, -1.35), 19.0, 1280, 720, 0.25),
+        ("int_12_basement_mech_ups", "int", (-3.2, -1.8, -1.35), (1.8, 0.2, -1.55), 20.0, 1280, 720, 0.45),
+        ("int_13_interrogation_room", "int", (-1.8, 15.5, 1.60), (-4.4, 18.2, 1.38), 18.0, 1280, 720, 0.75),
 
         # --- 2 ORTHOGRAPHIC CUTAWAY FLOORPLANS ---
         ("plan_00_basement_mech", "plan_b1", (-0.8, -0.3, 4.0), (-0.8, -0.3, -2.0), 14.5, 1200, 1200, 0.70),

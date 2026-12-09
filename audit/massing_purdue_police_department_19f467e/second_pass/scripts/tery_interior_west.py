@@ -8,13 +8,22 @@ troffers & invisible Cycles AREA lights for R159 TERY.
 import math
 from tery_core import Z_B1, Z_B1_CEIL, Z_F1, Z_FLOOR_TOP, Z_F1_CEIL
 from tery_furniture import (
+    add_cafe_chair,
     add_ergonomic_chair,
     add_locker_unit,
     add_monitor_set,
     add_workstation_desk,
 )
 from tery_interior_east import build_interior_partition
-from tery_mesh import add_troffer_and_light
+from tery_mech_props import (
+    add_bankers_box,
+    add_detailed_boiler,
+    add_detailed_switchgear,
+    add_detailed_ups_rack,
+    add_dispatch_radio_turret,
+    add_evidence_intake_props,
+)
+from tery_mesh import add_area_light, add_troffer_and_light
 
 
 def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass, b_base):
@@ -34,7 +43,7 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
         b_furn.box(cu - 1.25, cu + 1.25, cv - 0.46, cv + 0.46, z0 + 0.72, z0 + 0.77, "granite")
         b_furn.box(cu - 1.18, cu + 1.18, cv - 0.40, cv + 0.40, z0 + 0.01, z0 + 0.715, "steel_dark")
         add_monitor_set(b_furn, cu, cv - 0.14, z0 + 0.77, yaw=0.0, count=3, screen_mat="TERY_CAD_Screen")
-        b_furn.box(cu - 1.05, cu - 0.80, cv - 0.12, cv + 0.16, z0 + 0.775, z0 + 0.89, "steel_dark")
+        add_dispatch_radio_turret(b_furn, cu - 0.92, cv + 0.02, z0 + 0.77)
         add_ergonomic_chair(b_furn, cu, cv + 0.78, z0, yaw=math.pi)
     # Sergeant Supervisor Podium
     b_furn.box(0.8, 1.9, -5.6, -4.6, z0 + 0.01, z0 + 1.08, "walnut")
@@ -56,19 +65,28 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
             b_furn.box(-6.01, -5.985, fv - 0.54, fv + 0.54, z0 + dz, z0 + dz + 0.27, "steel_locker")
             b_furn.box(-5.975, -5.955, fv - 0.14, fv + 0.14, z0 + dz + 0.16, z0 + dz + 0.19, "chrome")
     b_furn.sign_on_wall("-U", 2.31, 25.4, 1.76, 2.60, 1.30, "TERY_Whiteboard_Briefing", frame_mat="chrome")
+    # Populate South-East Detectives nook (left background of int_05!) w/ EOC sector map & case file cabinet!
+    b_furn.sign_on_wall("+V", 0.55, 14.90, 1.76, 2.20, 1.12, "TERY_EOC_Map", frame_mat="walnut")
+    b_furn.box(1.50, 2.26, 16.0, 17.3, z0 + 0.01, z0 + 1.38, "steel_locker")
+    for dz in (0.08, 0.40, 0.72, 1.04):
+        b_furn.box(1.465, 1.490, 16.06, 17.24, z0 + dz, z0 + dz + 0.27, "steel_locker")
+        b_furn.box(1.440, 1.460, 16.50, 16.80, z0 + dz + 0.16, z0 + dz + 0.19, "chrome")
 
     # Dedicated Enclosed Interrogation Room (u = -6.6..-1.4, v = 14.9..19.0) w/ One-Way Observation Window!
     build_interior_partition(b_wall, "U", -1.4, 14.92, 19.02, doors=[(16.2, 17.3, "ajar")])
-    # North partition w/ recessed observation window (u = -5.2..-2.6, Z = 1.05..2.25)
+    # North partition w/ fully framed 4-sided bronze recessed observation window (ZERO edge daylight slit!)
     b_wall.box(-6.58, -5.22, 18.93, 19.07, z0 + 0.008, Z_F1_CEIL - 0.008, "plaster")
     b_wall.box(-2.58, -1.48, 18.93, 19.07, z0 + 0.008, Z_F1_CEIL - 0.008, "plaster")
     b_wall.box(-5.22, -2.58, 18.93, 19.07, z0 + 0.008, 1.04, "plaster")
     b_wall.box(-5.22, -2.58, 18.93, 19.07, 2.26, Z_F1_CEIL - 0.008, "plaster")
     b_furn.box(-5.22, -2.58, 18.90, 19.10, 1.045, 1.09, "bronze")
     b_furn.box(-5.22, -2.58, 18.90, 19.10, 2.21, 2.255, "bronze")
-    b_iglass.quad_uv((-5.18, 19.00, 1.10), (-2.62, 19.00, 1.10),
-                     (-2.62, 19.00, 2.20), (-5.18, 19.00, 2.20), "glass_int")
-    # Acoustic baffles, bolted steel interview table, 3 chairs & ceiling CCTV camera dome
+    b_furn.box(-5.22, -5.16, 18.90, 19.10, 1.095, 2.205, "bronze")  # Left vertical jamb mullion
+    b_furn.box(-2.64, -2.58, 18.90, 19.10, 1.095, 2.205, "bronze")  # Right vertical jamb mullion
+    # Wound so normal faces +V (Detectives=clear front, Interrogation -V=dark smoked one-way mirror!)
+    b_iglass.quad_uv((-2.62, 19.00, 1.08), (-5.18, 19.00, 1.08),
+                     (-5.18, 19.00, 2.22), (-2.62, 19.00, 2.22), "glass_oneway")
+    # Acoustic baffles, bolted steel interview table, 3 chairs, visible ceiling CCTV dome & REC light!
     for au in (-5.4, -3.9, -2.4):
         b_furn.box(au - 0.55, au + 0.55, 14.90, 14.96, 1.10, 2.40, "accent_navy")
     b_furn.box(-4.8, -3.0, 16.4, 17.5, z0 + 0.72, z0 + 0.77, "oak_light")
@@ -80,8 +98,11 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
     add_ergonomic_chair(b_furn, -3.9, 15.95, z0, yaw=0.0, mat_seat="steel_dark")
     add_ergonomic_chair(b_furn, -4.3, 17.95, z0, yaw=math.pi, mat_seat="fabric_navy")
     add_ergonomic_chair(b_furn, -3.4, 17.95, z0, yaw=math.pi, mat_seat="fabric_navy")
-    b_furn.cylinder_z(-6.2, 15.2, Z_F1_CEIL - 0.22, Z_F1_CEIL - 0.04, 0.09, "steel_dark", segs=12)
-    b_furn.box(-1.60, -1.52, 17.55, 17.85, 2.30, 2.42, "emit_red")  # Recording indicator light
+    # Prominent NW ceiling CCTV dome camera + chrome collar + glowing red RECORDING indicator above mirror!
+    b_furn.cylinder_z(-5.85, 18.45, Z_F1_CEIL - 0.08, Z_F1_CEIL - 0.018, 0.14, "chrome", segs=16)
+    b_furn.cylinder_z(-5.85, 18.45, Z_F1_CEIL - 0.22, Z_F1_CEIL - 0.085, 0.11, "steel_dark", segs=16)
+    b_furn.box(-4.15, -3.65, 18.88, 18.92, 2.38, 2.50, "steel_dark")
+    b_furn.box(-4.08, -3.72, 18.85, 18.875, 2.41, 2.47, "emit_red")
 
     # -----------------------------------------------------------------------
     # ROOM 6: PATROL SQUAD BULLPEN & OFFICER LOCKER ROOM (u=-15.5..-6.8, v=-1.1..14.7)
@@ -119,19 +140,17 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
         for sz in (0.58, 1.12, 1.66, 2.20):
             b_furn.box(su - 0.40, su + 0.40, 4.6, 13.2, z0 + sz, z0 + sz + 0.03, "galv")
             for bv in range(5, 13):
-                bcol = "paper_white" if (bv + int(sz * 3)) % 2 == 0 else "oak_light"
-                b_furn.box(su - 0.30, su + 0.30, bv - 0.26, bv + 0.26,
-                           z0 + sz + 0.038, z0 + sz + 0.38, bcol)
+                bcol = "paper_white" if (bv + int(sz * 3)) % 2 == 0 else "kraft_tan"
+                add_bankers_box(b_furn, su, bv, z0 + sz + 0.03, body_mat=bcol)
         for pv in (4.65, 7.5, 10.35, 13.15):
             for side in (-0.38, 0.38):
                 b_furn.box(su + side - 0.025, su + side + 0.025, pv - 0.025, pv + 0.025,
                            z0 + 0.085, z0 + 2.30, "steel_dark")
-    # Stainless Chain-of-Custody Evidence Intake Table + Digital Scale & Log Binder
+    # Stainless Chain-of-Custody Evidence Intake Table w/ Digital Scale, Sealed Evidence Bag, Clipboard & Logbook!
     b_furn.box(0.4, 1.9, 5.0, 7.4, z0 + 0.84, z0 + 0.89, "chrome")
     for tu, tv in [(0.5, 5.1), (1.8, 5.1), (0.5, 7.3), (1.8, 7.3)]:
         b_furn.cylinder_z(tu, tv, z0 + 0.01, z0 + 0.835, 0.028, "chrome", segs=10)
-    b_furn.box(0.85, 1.45, 5.8, 6.4, z0 + 0.898, z0 + 0.96, "steel_dark")
-    b_furn.box(0.80, 1.30, 6.65, 7.05, z0 + 0.898, z0 + 0.93, "accent_navy")
+    add_evidence_intake_props(b_furn, z0 + 0.89)
 
     # -----------------------------------------------------------------------
     # ROOM 8: OFFICER BREAK ROOM & KITCHENETTE (u=-15.5..-6.8, v=14.9..29.8)
@@ -164,14 +183,20 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
     b_furn.box(-10.1, -9.25, 15.04, 15.52, z0 + 0.928, z0 + 1.28, "steel_dark")
     b_furn.box(-10.02, -9.52, 15.528, 15.542, z0 + 0.98, z0 + 1.22, "bronze")
     b_furn.box(-9.45, -9.32, 15.528, 15.542, z0 + 0.98, z0 + 1.22, "chrome")
-    # 3 Cafe Dining Tables w/ 4 Chairs each
+    # Commercial stainless coffee maker, glass carafe & ceramic mugs on counter + East wall bulletin board!
+    b_furn.box(-14.25, -13.75, 15.05, 15.48, z0 + 0.928, z0 + 1.38, "steel_dark")
+    b_furn.cylinder_z(-14.00, 15.36, z0 + 0.94, z0 + 1.14, 0.085, "bronze", segs=12)
+    for mu_m, mcol in [(-13.45, "paper_white"), (-13.22, "accent_navy"), (-12.99, "fascia_red")]:
+        b_furn.cylinder_z(mu_m, 15.42, z0 + 0.928, z0 + 1.04, 0.042, mcol, segs=10)
+    b_furn.sign_on_wall("-U", -6.78, 18.8, 1.72, 2.10, 1.10, "TERY_Whiteboard_Briefing", frame_mat="walnut")
+    # 3 Cafe Dining Tables w/ 4 slender 4-leg curved Cafe Chairs each!
     for tv in (19.0, 23.2, 27.0):
         b_furn.box(-12.4, -9.8, tv - 0.55, tv + 0.55, z0 + 0.72, z0 + 0.76, "oak_light")
         for lu in (-12.1, -10.1):
             b_furn.cylinder_z(lu, tv, z0 + 0.01, z0 + 0.715, 0.036, "steel_dark", segs=12)
         for cu in (-11.7, -10.5):
-            add_ergonomic_chair(b_furn, cu, tv - 0.92, z0, yaw=0.0, mat_seat="fabric_navy")
-            add_ergonomic_chair(b_furn, cu, tv + 0.92, z0, yaw=math.pi, mat_seat="fabric_navy")
+            add_cafe_chair(b_furn, cu, tv - 0.92, z0, yaw=0.0, mat_seat="fabric_navy")
+            add_cafe_chair(b_furn, cu, tv + 0.92, z0, yaw=math.pi, mat_seat="fabric_navy")
 
     # -----------------------------------------------------------------------
     # ROOM 9B: SW PATROL EQUIPMENT / ARMORY & BOOKING PROCESSING ROOMS (plan_01!)
@@ -228,50 +253,50 @@ def build_west_core_and_basement(fr, col, root, b_wall, b_ceil, b_furn, b_iglass
     b_furn.pipe((-6.50, -1.00, z0 + 1.02), (-4.66, -1.00, z0 + 1.02), 0.028, "steel_dark", segs=10)
     b_furn.pipe((-6.50, -1.00, z0 + 0.02), (-6.50, -1.00, z0 + 1.02), 0.028, "steel_dark", segs=10)
     b_furn.pipe((-4.66, -1.00, z0 + 0.02), (-4.66, -1.00, z0 + 1.02), 0.028, "steel_dark", segs=10)
-    # Twin Hydronic Boilers + Copper Risers + 911 UPS/Server Racks + Switchgear
+    # Detailed Commercial Mechanical Plant: Twin Boilers, Switchgear Cabinet, 911 UPS Racks & Overhead Duct!
     for bu in (1.2, 3.2):
-        b_base.box(bu - 0.62, bu + 0.62, 0.8, 2.3, Z_B1 + 0.01, Z_B1 + 0.14, "concrete_raw")
-        b_base.box(bu - 0.56, bu + 0.56, 0.9, 2.2, Z_B1 + 0.148, Z_B1 + 1.72, "boiler_red")
-        b_base.box(bu - 0.36, bu + 0.36, 0.84, 0.892, Z_B1 + 1.05, Z_B1 + 1.48, "steel_dark")
-        b_base.pipe((bu - 0.22, 1.55, Z_B1 + 1.73), (bu - 0.22, 1.55, -0.45), 0.048, "pipe_copper", segs=12)
-        b_base.pipe((bu + 0.22, 1.55, Z_B1 + 1.73), (bu + 0.22, 1.55, -0.45), 0.048, "pipe_copper", segs=12)
+        add_detailed_boiler(b_base, bu, Z_B1)
     b_base.pipe((-2.2, 1.55, -0.45), (4.4, 1.55, -0.45), 0.055, "pipe_copper", segs=12)
     b_base.box(-2.4, 4.4, -0.2, 0.4, -0.68, -0.34, "galv")
     for ru in (-1.2, 0.2, 1.6):
-        b_base.box(ru - 0.42, ru + 0.42, -3.35, -2.55, Z_B1 + 0.01, Z_B1 + 2.08, "steel_dark")
-        for sz in (0.6, 1.0, 1.4, 1.8):
-            b_base.box(ru - 0.32, ru + 0.32, -2.54, -2.51, Z_B1 + sz, Z_B1 + sz + 0.04, "emit_blue")
-    b_base.box(4.42, 4.78, -2.6, -0.4, Z_B1 + 0.01, Z_B1 + 2.04, "steel_locker")
+        add_detailed_ups_rack(b_base, ru, Z_B1)
+    add_detailed_switchgear(b_base, 4.80, -2.6, -0.3, Z_B1)
+    # Wall-mounted industrial stairwell bulkhead sconce on North landing wall (ZERO floating shaft fixture!)
+    b_base.box(-5.0, -4.2, 2.80, 2.89, -0.58, -0.42, "steel_dark")
+    b_base.box(-4.94, -4.26, 2.74, 2.79, -0.55, -0.45, "emit_warm")
 
     # -----------------------------------------------------------------------
     # ALL 1F & BASEMENT CEILING TROFFERS + INVISIBLE NATIVE CYCLES AREA LIGHTS
     # -----------------------------------------------------------------------
     troffer_specs = [
-        ("Lobby_1", 8.5, -5.2, 120.0), ("Lobby_2", 12.6, -5.2, 120.0), ("Lobby_Desk", 8.0, 1.2, 100.0),
-        ("Dispatch_1", -4.2, -10.8, 105.0), ("Dispatch_2", -0.4, -10.8, 105.0),
-        ("Dispatch_3", -4.2, -7.0, 105.0), ("Dispatch_4", -0.4, -7.0, 105.0),
-        ("EOC_1", 10.1, 6.2, 120.0), ("EOC_2", 10.1, 11.2, 120.0),
-        ("Admin_1", 10.5, 17.0, 115.0), ("Chief_1", 10.5, 22.4, 120.0),
-        ("Detect_1", -2.8, 22.4, 115.0), ("Detect_2", -2.8, 26.8, 115.0),
-        ("Interrog_1", -3.9, 17.0, 105.0),
-        ("Patrol_1", -11.0, 3.2, 120.0), ("Patrol_2", -11.0, 9.6, 120.0),
-        ("Vault_1", -3.2, 8.8, 110.0), ("Vault_2", 0.6, 8.8, 110.0),
-        ("Break_1", -11.2, 18.5, 115.0), ("Break_2", -11.2, 25.0, 115.0),
-        ("Train_1", 10.2, -14.2, 115.0),
-        ("Restroom_1", 9.6, -21.2, 120.0), ("Restroom_2", 13.0, -21.2, 110.0),
-        ("Corr_N", 3.7, 16.0, 90.0), ("Corr_M", 3.7, 4.0, 90.0),
-        ("Corr_S", 3.7, -14.0, 90.0), ("Corr_SV", 0.2, -27.0, 90.0),
-        ("Corr_W", -10.0, -2.5, 90.0), ("Stair_Top", -4.6, 1.0, 95.0),
-        ("Prep_SW", -2.2, -19.5, 95.0),
+        ("Lobby_1", 8.5, -5.2, 130.0), ("Lobby_2", 12.6, -5.2, 130.0), ("Lobby_Desk", 8.0, 1.2, 110.0),
+        ("Dispatch_1", -4.2, -10.8, 115.0), ("Dispatch_2", -0.4, -10.8, 115.0),
+        ("Dispatch_3", -4.2, -7.0, 115.0), ("Dispatch_4", -0.4, -7.0, 115.0),
+        ("EOC_1", 10.1, 6.2, 130.0), ("EOC_2", 10.1, 11.2, 130.0),
+        ("Admin_1", 10.5, 17.0, 120.0), ("Chief_1", 10.5, 22.4, 130.0),
+        ("Detect_1", -2.2, 22.4, 155.0), ("Detect_2", -2.2, 26.8, 155.0), ("Detect_West", -5.0, 24.4, 150.0),
+        ("Interrog_1", -3.9, 17.0, 115.0),
+        ("Patrol_1", -11.6, 3.2, 170.0), ("Patrol_2", -11.6, 9.6, 170.0), ("Patrol_Lockers", -8.4, 6.0, 150.0),
+        ("Vault_1", -3.2, 8.8, 125.0), ("Vault_2", 0.6, 8.8, 125.0),
+        ("Break_1", -11.2, 18.5, 125.0), ("Break_2", -11.2, 25.0, 125.0),
+        ("Train_1", 10.2, -14.2, 120.0),
+        ("Restroom_1", 9.6, -21.2, 125.0), ("Restroom_2", 13.0, -21.2, 120.0),
+        ("Corr_N", 3.7, 16.0, 155.0), ("Corr_M", 3.7, 4.0, 165.0),
+        ("Corr_LobbyArch", 3.7, -2.5, 175.0), ("Corr_S", 3.7, -14.0, 155.0),
+        ("Corr_SV", 0.2, -27.0, 115.0), ("Corr_W", -10.0, -2.5, 145.0),
+        ("Stair_Top", -4.6, 1.0, 70.0),
+        ("Prep_SW", -2.2, -19.5, 110.0),
     ]
     for tname, tu, tv, te in troffer_specs:
         add_troffer_and_light(b_ceil, col, root, fr, f"Light_{tname}", tu, tv, Z_F1_CEIL, energy=te)
 
+    # Basement Mechanical Room ceiling troffers (strictly outside stairwell shaft -> ZERO mid-shaft hanging light!)
     for bname, bu, bv, be in [
-        ("Base_Boilers", 1.8, 0.8, 340.0),
-        ("Base_Servers", -0.2, -1.6, 340.0),
-        ("Base_Mid", -1.4, 0.8, 280.0),
-        ("Base_Stair", -4.6, 0.6, 260.0),
+        ("Base_Boilers", 1.8, 0.8, 220.0),
+        ("Base_Servers", -0.2, -1.6, 220.0),
+        ("Base_Mid", -1.4, 0.8, 160.0),
     ]:
         add_troffer_and_light(b_base, col, root, fr, f"Light_{bname}", bu, bv, Z_B1_CEIL,
                               sx=0.35, sy=1.10, energy=be)
+    # Gentle invisible stairwell landing bounce light (no floating housing in shaft, zero whiteout!)
+    add_area_light(col, root, fr, "Light_Base_StairLanding", -4.6, 2.25, -0.45, 0.80, 0.40, 65.0)

@@ -338,6 +338,40 @@ def build_tery_materials(images):
     m["glass_ext"] = _make_glass_material("TERY_Glass_Exterior", mode="exterior")
     m["glass_int"] = _make_glass_material("TERY_Glass_Interior", mode="interior")
     m["glass_frosted"] = _make_glass_material("TERY_Glass_Frosted", mode="frosted")
+    # True one-way police observation mirror: clear from Detectives (+V front), dark smoked mirror from Interrogation (-V back)!
+    mat_ow = bpy.data.materials.new("TERY_Glass_OneWayMirror")
+    mat_ow.use_nodes = True
+    nt_ow = mat_ow.node_tree
+    nt_ow.nodes.clear()
+    out_ow = nt_ow.nodes.new("ShaderNodeOutputMaterial")
+    geom_ow = nt_ow.nodes.new("ShaderNodeNewGeometry")
+    lp_ow = nt_ow.nodes.new("ShaderNodeLightPath")
+    tr_front = nt_ow.nodes.new("ShaderNodeBsdfTransparent")
+    tr_front.inputs["Color"].default_value = (0.78, 0.84, 0.88, 1.0)
+    gl_front = nt_ow.nodes.new("ShaderNodeBsdfGlossy")
+    gl_front.inputs["Color"].default_value = (0.70, 0.78, 0.84, 1.0)
+    gl_front.inputs["Roughness"].default_value = 0.03
+    mix_f = nt_ow.nodes.new("ShaderNodeMixShader")
+    mix_f.inputs["Fac"].default_value = 0.14
+    nt_ow.links.new(tr_front.outputs["BSDF"], mix_f.inputs[1])
+    nt_ow.links.new(gl_front.outputs["BSDF"], mix_f.inputs[2])
+    # Smoked dark mirror on Interrogation room side (Backfacing = 1)
+    bsdf_b = nt_ow.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf_b.inputs["Base Color"].default_value = (0.04, 0.055, 0.07, 1.0)
+    bsdf_b.inputs["Metallic"].default_value = 0.88
+    bsdf_b.inputs["Roughness"].default_value = 0.04
+    mix_bf = nt_ow.nodes.new("ShaderNodeMixShader")
+    nt_ow.links.new(geom_ow.outputs["Backfacing"], mix_bf.inputs["Fac"])
+    nt_ow.links.new(mix_f.outputs["Shader"], mix_bf.inputs[1])
+    nt_ow.links.new(bsdf_b.outputs["BSDF"], mix_bf.inputs[2])
+    tr_sh = nt_ow.nodes.new("ShaderNodeBsdfTransparent")
+    tr_sh.inputs["Color"].default_value = (0.85, 0.88, 0.90, 1.0)
+    mix_sh = nt_ow.nodes.new("ShaderNodeMixShader")
+    nt_ow.links.new(lp_ow.outputs["Is Shadow Ray"], mix_sh.inputs["Fac"])
+    nt_ow.links.new(mix_bf.outputs["Shader"], mix_sh.inputs[1])
+    nt_ow.links.new(tr_sh.outputs["BSDF"], mix_sh.inputs[2])
+    nt_ow.links.new(mix_sh.outputs["Shader"], out_ow.inputs["Surface"])
+    m["glass_oneway"] = mat_ow
     m["mirror"] = _make_principled(
         "TERY_Mirror", (0.86, 0.89, 0.91), rough=0.02, metallic=0.98, spec=0.70,
     )
@@ -447,7 +481,13 @@ def build_tery_materials(images):
         "TERY_Pipe_Copper", (0.68, 0.34, 0.18), rough=0.28, metallic=0.92, spec=0.55,
     )
     m["boiler_red"] = _make_principled(
-        "TERY_Boiler_Red", (0.44, 0.07, 0.06), rough=0.34, metallic=0.55, spec=0.45,
+        "TERY_Boiler_Red", (0.34, 0.036, 0.030), rough=0.32, metallic=0.58, spec=0.48,
+    )
+    m["pump_green"] = _make_principled(
+        "TERY_Pump_Green", (0.045, 0.19, 0.085), rough=0.34, metallic=0.52, spec=0.45,
+    )
+    m["kraft_tan"] = _make_principled(
+        "TERY_Kraft_Tan", (0.46, 0.34, 0.20), rough=0.84, spec=0.10,
     )
     m["paper_white"] = _make_principled(
         "TERY_Paper_White", (0.86, 0.85, 0.82), rough=0.85, spec=0.10,
