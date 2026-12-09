@@ -8,58 +8,108 @@
   ],
   "address": "608 Waldron Street, West Lafayette, IN 47906",
   "rank": 98,
-  "mode": "exterior_only",
-  "compiled": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "compiled": "2026-12-09",
   "local_frame": "Local coordinates in metres (+X East, +Y North, +Z Up) centered on manifest placement_origin_xy_m = [-325.72923278808594, 363.0310821533203] (lat 40.430669 N, lon -86.917541 W). Reference ground datum Z0 = 191.300 m NAVD88 (627.62 ftUS, West upper front lawn / porch approach grade).",
   "sources": [
     {
       "id": "S01",
-      "title": "Purdue University VPSL Featured News Hero Photograph — Completed Fall 2024 SW Oblique",
+      "title": "Purdue University VPSL Featured News Hero Photograph \u2014 Completed Fall 2024 SW Oblique",
       "url": "https://www.purdue.edu/vpsl/news/featured-stories/2026_0105-fscl-house-improvements.php",
       "media_url": "https://www.purdue.edu/vpsl/images/news/fscl-home-improvement-hero-800x400.jpg",
       "provider": "Purdue University Office of the Vice Provost for Student Life (published January 5, 2026)",
       "author_license": "Purdue University official public news photograph",
       "retrieval_date": "2026-12-08",
       "capture_date": "ca. Fall 2024 - 2025 (post-Phase 1 completion)",
-      "faces": ["West full elevation", "South full elevation (Sun Room, 2F Deck, South Gable, SE Castle Tower, North Tower S return)"],
+      "faces": [
+        "West full elevation",
+        "South full elevation (Sun Room, 2F Deck, South Gable, SE Castle Tower, North Tower S return)"
+      ],
       "features": "Proves complete as-built Fall 2024 exterior across West and South faces: 3-story North Tower (2x3 W windows, diagonal ACACIA letters, parapet notches), 1-bay covered ACACIA portico, open South Patio with 4 brick piers & black iron rails preserving all 3 original 1F segmental-arch windows, 4 paired 2F half-timber casements (zero diagonal braces), 2 West dormers, twin-pot ridge chimney, enclosed West French door & 2 South quoined picture-window arches on SW 1-story Sun Room, 2F rooftop deck parapet + corner stone ball finials, South brick gable 3F window + stone kneelers, and 4-merlon SE Crenellated Castle Stair Tower.",
-      "viewpoint": {"position_local_m": [-22.5, -28.0, 1.65], "heading_deg": 48.0, "height_m": 1.65, "distance_m": 24.0, "perspective": "medium_sw_two_point_oblique"},
+      "viewpoint": {
+        "position_local_m": [
+          -22.5,
+          -28.0,
+          1.65
+        ],
+        "heading_deg": 48.0,
+        "height_m": 1.65,
+        "distance_m": 24.0,
+        "perspective": "medium_sw_two_point_oblique"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s01_purdue_vpsl_2026_sw_completed_exterior.jpg",
-      "dimensions_px": [800, 400],
+      "dimensions_px": [
+        800,
+        400
+      ],
       "bytes": 85741,
       "sha256": "2b169c30d9573f7634f6655bf152779fe28ba42ede1e7e8e074b8ade19b9acdf"
     },
     {
       "id": "S02",
-      "title": "Purdue Acacia Official Chapter Photograph — Fall 2024 Completed West Portico & North Patio Close-Up",
+      "title": "Purdue Acacia Official Chapter Photograph \u2014 Fall 2024 Completed West Portico & North Patio Close-Up",
       "url": "https://www.purdueacacia.org/renew-acacia",
       "media_url": "https://static.wixstatic.com/media/546039_6fb97cc4367b400e815e61fdacb25f4d~mv2.jpg",
       "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia Capital Campaign)",
       "author_license": "Official Purdue Acacia chapter website photograph",
       "retrieval_date": "2026-10-26 / verified 2026-12-08",
       "capture_date": "Fall 2024",
-      "faces": ["West entry portico & cross-gable", "West recessed Founders' brick bay & North Patio", "North Tower South return wall"],
+      "faces": [
+        "West entry portico & cross-gable",
+        "West recessed Founders' brick bay & North Patio",
+        "North Tower South return wall"
+      ],
       "features": "High-resolution frontal view of completed Fall 2024 portico: brick-and-limestone front piers with matte-black warm up/down sconces, flat limestone entablature, warm-amber halo-lit ACACIA segmental arch, 5 concrete steps + iron rails, preserved 1927 carved limestone Tudor surround & open oak door (showing interior stair), flanking lancet windows, 2 paired casements + 4-panel apex in entry cross-gable, white stepped firewall flashing on roof, plain brick Founders'/206 recessed bay, and North Tower diagonal ACACIA letters + 3 South return windows.",
-      "viewpoint": {"position_local_m": [-20.0, -5.5, 1.60], "heading_deg": 89.0, "height_m": 1.60, "distance_m": 12.0, "perspective": "medium_close_frontal_west"},
+      "viewpoint": {
+        "position_local_m": [
+          -20.0,
+          -5.5,
+          1.6
+        ],
+        "heading_deg": 89.0,
+        "height_m": 1.6,
+        "distance_m": 12.0,
+        "perspective": "medium_close_frontal_west"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s02_purdueacacia_2024_west_porch_closeup.jpg",
-      "dimensions_px": [1204, 1599],
+      "dimensions_px": [
+        1204,
+        1599
+      ],
       "bytes": 309972,
       "sha256": "2dd2d780028b403cc9c033a38251967e05e1c198b56133bd2503711cb59ac6b6"
     },
     {
       "id": "S03",
-      "title": "RLTurner Corporation Daylight Groundbreaking Photograph — North Tower & Tudor Entry Gable Color Reference",
+      "title": "RLTurner Corporation Daylight Groundbreaking Photograph \u2014 North Tower & Tudor Entry Gable Color Reference",
       "url": "https://rlturner.com/news-coverage-purdue-university-acacia-fraternity/",
       "media_url": "https://rlturner.com/wp-content/uploads/2024/07/Acacia-groundgreaking.jpg",
       "provider": "RLTurner Corporation (General Contractor, Zionsville, IN)",
       "author_license": "Public contractor project news photograph",
       "retrieval_date": "2026-12-08",
       "capture_date": "Summer 2024 (uploaded July 2024)",
-      "faces": ["North Tower West & South elevations", "West Entry Cross-Gable & South return cheek", "Main West Tudor wall & roof"],
+      "faces": [
+        "North Tower West & South elevations",
+        "West Entry Cross-Gable & South return cheek",
+        "Main West Tudor wall & roof"
+      ],
       "features": "Primary bright-sunlight color & material truth: proves original 1927 roof is variegated polychrome clay tile (terra-cotta red, olive-green, slate-brown) with verdigris green copper valleys, warm multi-tone red-brown tapestry brick, smooth cream-buff Indiana limestone belt courses & U-shaped battlement notch copings, espresso-brown half-timbering (zero diagonal braces) over ivory stucco, and half-timbered side cheeks on the entry cross-gable.",
-      "viewpoint": {"position_local_m": [-19.5, -9.5, 1.60], "heading_deg": 55.0, "height_m": 1.60, "distance_m": 14.5, "perspective": "close_daylight_wsw_to_ene_oblique"},
+      "viewpoint": {
+        "position_local_m": [
+          -19.5,
+          -9.5,
+          1.6
+        ],
+        "heading_deg": 55.0,
+        "height_m": 1.6,
+        "distance_m": 14.5,
+        "perspective": "close_daylight_wsw_to_ene_oblique"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s03_rlturner_2024_daylight_nw_oblique.jpg",
-      "dimensions_px": [1600, 922],
+      "dimensions_px": [
+        1600,
+        922
+      ],
       "bytes": 553218,
       "sha256": "87b21f388d84e46f8f613f9bd1d55e22f46a73b11e60cc6a671a1296e24423b5"
     },
@@ -72,11 +122,28 @@
       "author_license": "Official Purdue Acacia chapter website media",
       "retrieval_date": "2026-12-08",
       "capture_date": "Late Summer 2024",
-      "faces": ["Main West 2-story Tudor wall", "Fall 2024 portico & South Patio 4 brick piers", "West roof slope (WD1, WD2, chimney)"],
+      "faces": [
+        "Main West 2-story Tudor wall",
+        "Fall 2024 portico & South Patio 4 brick piers",
+        "West roof slope (WD1, WD2, chimney)"
+      ],
       "features": "Daylight verification of all 4 paired 2F casement bays south of the entry cross-gable, all 4 stone-capped brick piers & black wrought-iron guardrails along the open South Patio, preserved 1F segmental-arch windows, exact count of 2 West dormers (WD1 & WD2), twin-pot brick ridge chimney, and stepped stone corbel at the South Gable west eave.",
-      "viewpoint": {"position_local_m": [-23.0, -16.5, 1.65], "heading_deg": 68.0, "height_m": 1.65, "distance_m": 18.5, "perspective": "medium_wsw_daylight_oblique"},
+      "viewpoint": {
+        "position_local_m": [
+          -23.0,
+          -16.5,
+          1.65
+        ],
+        "heading_deg": 68.0,
+        "height_m": 1.65,
+        "distance_m": 18.5,
+        "perspective": "medium_wsw_daylight_oblique"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s04_purdueacacia_2024_summer_west_facade.jpg",
-      "dimensions_px": [1290, 958],
+      "dimensions_px": [
+        1290,
+        958
+      ],
       "bytes": 245435,
       "sha256": "cb142da5a06f8b036eba8f00aae27aeefbebaeec03af61fa0a3642e246c42560"
     },
@@ -89,28 +156,58 @@
       "author_license": "Published chapter historical archive photograph",
       "retrieval_date": "2026-12-08",
       "capture_date": "ca. 1975-1990 (leaf-off)",
-      "faces": ["Complete West elevation from North Tower (left) to SW Sun Room (right)"],
+      "faces": [
+        "Complete West elevation from North Tower (left) to SW Sun Room (right)"
+      ],
       "features": "Straight-on full-width West elevation from Waldron Street resolving 2 basement well windows + 2x3 6-over-6 windows + 3 merlons on North Tower, 1F/2F Founders' recessed bay, 1927 carved stone Tudor surround + 2 flanking lancets, 3-light + two 4-light 1F arched windows, 4 paired 2F casements, 2 West dormers, ridge chimney, and pre-2024 open SW Sun Room arch.",
-      "viewpoint": {"position_local_m": [-36.0, -7.5, 1.65], "heading_deg": 88.0, "height_m": 1.65, "distance_m": 31.0, "perspective": "distant_frontal_west_elevation"},
+      "viewpoint": {
+        "position_local_m": [
+          -36.0,
+          -7.5,
+          1.65
+        ],
+        "heading_deg": 88.0,
+        "height_m": 1.65,
+        "distance_m": 31.0,
+        "perspective": "distant_frontal_west_elevation"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s05_purdueacacia_archival_full_west_elevation.jpg",
-      "dimensions_px": [1600, 1080],
+      "dimensions_px": [
+        1600,
+        1080
+      ],
       "bytes": 486052,
       "sha256": "f2ac4d98a5308085e7330458cc2210db7c8f29edb4ac77316a0e430f68b09280"
     },
     {
       "id": "S06",
-      "title": "Purdue Acacia Alumni Scrapbook Color Close-Up — 1927 Carved Limestone Tudor Portal, Lancet & Brickwork",
+      "title": "Purdue Acacia Alumni Scrapbook Color Close-Up \u2014 1927 Carved Limestone Tudor Portal, Lancet & Brickwork",
       "url": "https://www.purdueacacia.org/alumni-scrapebook",
       "media_url": "https://static.wixstatic.com/media/546039_637dedad41fc4fa29d1f099d72a08b23~mv2.jpg",
       "provider": "Acacia Fraternity, Purdue Chapter Alumni Scrapbook",
       "author_license": "Published chapter historical archive photograph",
       "retrieval_date": "2026-12-08",
       "capture_date": "ca. 1968-1974",
-      "faces": ["West entry portal, flanking lancet, 1F brick arch, and 2F half-timber apron"],
+      "faces": [
+        "West entry portal, flanking lancet, 1F brick arch, and 2F half-timber apron"
+      ],
       "features": "Close architectural detail of the preserved 1927 stepped Indiana limestone Tudor doorway surround, diamond-leaded quarrel lancet glazing, 3-course segmental brick relieving arch, multi-tone wire-cut brick bond & pale mortar joints, and half-timber stud/sill profiles.",
-      "viewpoint": {"position_local_m": [-13.5, -5.5, 1.65], "heading_deg": 89.0, "height_m": 1.65, "distance_m": 7.8, "perspective": "near_frontal_detail_closeup"},
+      "viewpoint": {
+        "position_local_m": [
+          -13.5,
+          -5.5,
+          1.65
+        ],
+        "heading_deg": 89.0,
+        "height_m": 1.65,
+        "distance_m": 7.8,
+        "perspective": "near_frontal_detail_closeup"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s06_purdueacacia_color_portal_and_brick_closeup.jpg",
-      "dimensions_px": [1600, 1078],
+      "dimensions_px": [
+        1600,
+        1078
+      ],
       "bytes": 438529,
       "sha256": "ec0ab15afd8f08e4878b0e25a8a399db576fef35c24f9a4a33cf09c077663b2e"
     },
@@ -122,28 +219,61 @@
       "author_license": "Official fraternity chapter website photographs",
       "retrieval_date": "2026-12-08",
       "capture_date": "2024-2025",
-      "faces": ["North Tower North elevation (western 2 columns of 1F-3F windows)", "North Tower West elevation & NW corner", "690 Waldron neighbor separation"],
+      "faces": [
+        "North Tower North elevation (western 2 columns of 1F-3F windows)",
+        "North Tower West elevation & NW corner",
+        "690 Waldron neighbor separation"
+      ],
       "features": "Directly resolves the western 2 columns of white 6-over-6 windows, red-brown brick, and both continuous Indiana limestone belt courses wrapping onto the North elevation (Y=+7.55 m) of Acacia's North Tower facing 690 Waldron St.",
-      "viewpoint": {"position_local_m": [-26.0, 32.0, 1.65], "heading_deg": 145.0, "height_m": 1.65, "distance_m": 30.0, "perspective": "nw_to_se_oblique_context"},
+      "viewpoint": {
+        "position_local_m": [
+          -26.0,
+          32.0,
+          1.65
+        ],
+        "heading_deg": 145.0,
+        "height_m": 1.65,
+        "distance_m": 30.0,
+        "perspective": "nw_to_se_oblique_context"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s07_nw_corner_and_690_waldron_context.jpg",
-      "dimensions_px": [1560, 980],
+      "dimensions_px": [
+        1560,
+        980
+      ],
       "bytes": 375793,
       "sha256": "cae08bc880a4a8d631748ef8aa88505e8669d7dd09b698887217d80191a75f59"
     },
     {
       "id": "S08",
-      "title": "Purdue Debris Archival Composite — 1960 Move-In to 608 Waldron (debris:36925) & 2005 Corner Sign (debris:65622)",
+      "title": "Purdue Debris Archival Composite \u2014 1960 Move-In to 608 Waldron (debris:36925) & 2005 Corner Sign (debris:65622)",
       "url": "https://earchives.lib.purdue.edu/iiif/2/debris:36925/full/1200,/0/default.jpg",
       "secondary_url": "https://earchives.lib.purdue.edu/iiif/2/debris:65622/full/1200,/0/default.jpg",
-      "provider": "Purdue University Libraries e-Archives — 1960 Debris (p. 373) & 2005 Debris (p. 177, photo by Eric Crawford)",
+      "provider": "Purdue University Libraries e-Archives \u2014 1960 Debris (p. 373) & 2005 Debris (p. 177, photo by Eric Crawford)",
       "author_license": "Purdue University Archives open digital yearbook collection",
       "retrieval_date": "2026-12-08",
       "capture_date": "1959-11 & 2004-2005",
-      "faces": ["North Wing brick entry context (1959)", "SW lawn corner limestone monument sign (outside asset bounds)"],
+      "faces": [
+        "North Wing brick entry context (1959)",
+        "SW lawn corner limestone monument sign (outside asset bounds)"
+      ],
       "features": "Documents Thanksgiving 1959 transfer of 608 Waldron (with 3-story North Wing already extant) from Oliver Perkins Terry House to Acacia, plus close-up of the diagonal Indiana limestone corner sign at 6th/Tower & Waldron.",
-      "viewpoint": {"position_local_m": [-21.0, -40.5, 1.50], "heading_deg": 45.0, "height_m": 1.50, "distance_m": 3.5, "perspective": "archival_context_and_sign_closeup"},
+      "viewpoint": {
+        "position_local_m": [
+          -21.0,
+          -40.5,
+          1.5
+        ],
+        "heading_deg": 45.0,
+        "height_m": 1.5,
+        "distance_m": 3.5,
+        "perspective": "archival_context_and_sign_closeup"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s08_debris_1960_movein_and_2005_corner_sign.jpg",
-      "dimensions_px": [1520, 570],
+      "dimensions_px": [
+        1520,
+        570
+      ],
       "bytes": 166734,
       "sha256": "673e171e0157ee4e5a25cba44fbc76b18a6d45f8054ade0c302517906f3ea5ef"
     },
@@ -152,15 +282,32 @@
       "title": "Indiana GIO Spring 2013 3-Inch Leaf-Off Orthophoto with Calibrated 2m Local Grid & GIS FID 791 Overlay",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
       "tile_url": "https://gisimageryingov.s3.us-east-2.amazonaws.com/imageryoptimized/statewide/2013/SPW/03in/in2013_29981887_03.tif",
-      "provider": "Indiana Geographic Information Office (IGIO) — Tippecanoe County 2013 3-inch (0.0762 m) Orthoimagery",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Tippecanoe County 2013 3-inch (0.0762 m) Orthoimagery",
       "author_license": "State of Indiana public domain GIS orthoimagery",
       "retrieval_date": "2026-12-08",
       "capture_date": "Spring 2013",
-      "faces": ["All roof slopes & flat decks", "East 2-tier dormers & 1F alley vestibule", "West facade windows (slight W->E off-nadir)"],
+      "faces": [
+        "All roof slopes & flat decks",
+        "East 2-tier dormers & 1F alley vestibule",
+        "West facade windows (slight W->E off-nadir)"
+      ],
       "features": "Sharpest overhead calibration (7.6 cm/px): resolves polychrome red/green/slate clay tiles, 2 West dormers, 4 upper 3F East dormers + 7 lower 2F East dormers (=13 dormers total), twin-pot ridge chimney, SE Castle Tower 4-merlon battlements, SW 2F rooftop deck, 1F East alley vestibule, and West wall window stacks.",
-      "viewpoint": {"position_local_m": [-180.0, 0.0, 1500.0], "heading_deg": 90.0, "height_m": 1500.0, "distance_m": 1510.0, "perspective": "calibrated_3inch_ortho_slight_west_lean"},
+      "viewpoint": {
+        "position_local_m": [
+          -180.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 90.0,
+        "height_m": 1500.0,
+        "distance_m": 1510.0,
+        "perspective": "calibrated_3inch_ortho_slight_west_lean"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s09_igio_2013_3in_ortho_calibrated_grid.jpg",
-      "dimensions_px": [1400, 1456],
+      "dimensions_px": [
+        1400,
+        1456
+      ],
       "bytes": 426949,
       "sha256": "a640f0f5be07c89ac39b557441a86616c759233855512a0a25c86b5a5f728995"
     },
@@ -169,15 +316,31 @@
       "title": "Indiana GIO / Esri 2023-02-11 3-Inch Leaf-Off Orthophoto with Calibrated 2m Local Grid & GIS FID 791 Overlay",
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
       "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4 (OBJECTID 1294854, SRC_DATE=20230211, SRC_RES=0.0762m)",
-      "provider": "Indiana Geographic Information Office (IGIO) — 2023 Tippecanoe County 3-inch / 6-inch Leaf-Off Orthoimagery",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 2023 Tippecanoe County 3-inch / 6-inch Leaf-Off Orthoimagery",
       "author_license": "State of Indiana public domain GIS orthoimagery",
       "retrieval_date": "2026-12-08",
       "capture_date": "2023-02-11",
-      "faces": ["All current roof planes", "South elevations (South brick gable, SW Sun Room deck, SE Tower, North Tower S return via S->N lean)"],
+      "faces": [
+        "All current roof planes",
+        "South elevations (South brick gable, SW Sun Room deck, SE Tower, North Tower S return via S->N lean)"
+      ],
       "features": "Resolves undisclosed Esri date as 2023-02-11; confirms bright white TPO membrane on North Tower (+ hatch at X=+6.5, Y=+5.8 m), white stepped firewall coping at Y=-2.20 m, unchanged 2 West + 11 East gabled dormers, and South gable 3F/2F fenestration.",
-      "viewpoint": {"position_local_m": [0.0, -240.0, 1500.0], "heading_deg": 0.0, "height_m": 1500.0, "distance_m": 1520.0, "perspective": "calibrated_3inch_ortho_slight_south_lean"},
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -240.0,
+          1500.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 1500.0,
+        "distance_m": 1520.0,
+        "perspective": "calibrated_3inch_ortho_slight_south_lean"
+      },
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s10_igio_2023_3in_ortho_calibrated_grid.jpg",
-      "dimensions_px": [1400, 1456],
+      "dimensions_px": [
+        1400,
+        1456
+      ],
       "bytes": 239289,
       "sha256": "95bc263c207a88e5a762ca5e195b4e34dd4616b828aa1a59a010a72bfc206f7f"
     },
@@ -189,11 +352,17 @@
       "author_license": "Public domain State/County GIS & ODbL OpenStreetMap",
       "retrieval_date": "2026-12-08",
       "capture_date": "2005, 2013, 2018, 2023",
-      "faces": ["Roof chronology (2005-2023)", "Plan footprint & neighbor boundaries"],
+      "faces": [
+        "Roof chronology (2005-2023)",
+        "Plan footprint & neighbor boundaries"
+      ],
       "features": "Proves 2013->2018 EPDM-to-white-TPO reroofing of North Tower, proves unchanged 13-dormer main roof across 2005-2023, and reconciles Purdue GIS FID 791 (which includes the SE Crenellated Stair Tower V02-V05) against OSM way/301841251 and Tippecanoe Assessor 3-volume sketch.",
       "viewpoint": null,
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s11_multi_epoch_orthos_and_footprint_reconciliation.jpg",
-      "dimensions_px": [1560, 920],
+      "dimensions_px": [
+        1560,
+        920
+      ],
       "bytes": 299256,
       "sha256": "0942983456ed9268653de9bace871674eeb6e7d547b816d547e5523446dd1181"
     },
@@ -205,11 +374,16 @@
       "author_license": "Public domain USGS 3DEP / State of Indiana elevation data",
       "retrieval_date": "2026-12-08",
       "capture_date": "2018-04",
-      "faces": ["All 3D roof planes, dormers, chimney, parapets, decks, and surrounding bare-earth grades"],
+      "faces": [
+        "All 3D roof planes, dormers, chimney, parapets, decks, and surrounding bare-earth grades"
+      ],
       "features": "49,666 points: proves exact 45.03 deg West / 45.21 deg East (12:12) asymmetric catslide roof (RMSE 0.069-0.084 m), ridge X=+1.52 m / Z=+12.27 m, W eave +6.60 m, E catslide eave +3.45 m, 4 upper East dormers (+9.52 m), 7 lower East dormers (+7.10 m), 2 West dormers (+9.55 m), W entry gable (+8.70 m), N sub-bay ridge (+11.30 m), North Tower deck (+9.70 m, RMSE 0.022 m) / parapet (+10.45 m), chimney (+14.08/+14.33 m), SE tower (+9.64 m), and SW 2F deck (+4.56 m).",
       "viewpoint": null,
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s12_lidar_2018_3d_planes_and_cross_sections.jpg",
-      "dimensions_px": [1560, 960],
+      "dimensions_px": [
+        1560,
+        960
+      ],
       "bytes": 426814,
       "sha256": "b619cff15100a4d3b9c9018140bd8eb5266baba486fbd6e605f75490e3565bd6"
     },
@@ -222,28 +396,39 @@
       "author_license": "Published chapter campaign architectural drawings",
       "retrieval_date": "2026-10-26 / annotated 2026-12-08",
       "capture_date": "ca. 2022",
-      "faces": ["East orthographic elevation (S13a)", "South orthographic elevation (S13b)"],
+      "faces": [
+        "East orthographic elevation (S13a)",
+        "South orthographic elevation (S13b)"
+      ],
       "features": "Supplies exact finished-floor datums (Basement 90'-3\", 1F 100'-0\", 2F 110'-7\", 3F 119'-10\"), verified South elevation (SW Sun Room 2 quoined arches, 2F deck, South gable, SE Castle Tower 3 stepped stair slits & 4 merlons), 1F East Study Hall windows, and North Tower 1x3 East windows; annotates the 3F East shed-dormer band as an unbuilt future phase.",
       "viewpoint": null,
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s13_renew_acacia_cad_east_and_south_elevations_labeled.jpg",
-      "dimensions_px": [1560, 1180],
+      "dimensions_px": [
+        1560,
+        1180
+      ],
       "bytes": 199155,
       "sha256": "7d570aba0b504c1890948dcfeea74adb5a0b38be8988140395396b62d7c697e0"
     },
     {
       "id": "S14",
-      "title": "Renew Acacia Architectural CAD Four-Level Floor Plans (Basement, 1st, 2nd, 3rd Floors — Cardinal Labeled)",
+      "title": "Renew Acacia Architectural CAD Four-Level Floor Plans (Basement, 1st, 2nd, 3rd Floors \u2014 Cardinal Labeled)",
       "url": "https://www.purdueacacia.org/renew-acacia",
       "media_url": "https://static.wixstatic.com/media/a4b1da_ee75b61b4b324a1abea4621896a5fa34~mv2.jpeg, f6aeba7b, f1a12c76, 8bf1c3fa",
       "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia architectural drawing set)",
       "author_license": "Published chapter campaign architectural plans",
       "retrieval_date": "2026-10-26 & 2026-12-08",
       "capture_date": "ca. 2022",
-      "faces": ["Plan openings on North, South, East, and West across Basement, 1F, 2F, and 3F"],
+      "faces": [
+        "Plan openings on North, South, East, and West across Basement, 1F, 2F, and 3F"
+      ],
       "features": "Establishes North=Left, West=Bottom, South=Right, East=Top orientation; verifies 6-room North Tower North-wall window rhythm (1F-3F), 1F East vestibule & basement bulkhead, Sun Room FF 99'-6\" & SE Stair FF 99'-10\", 2F Rooftop Deck doors/windows, and interior room layout (logged for exterior_only glazing support).",
       "viewpoint": null,
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s14_renew_acacia_cad_four_level_plans_labeled.jpg",
-      "dimensions_px": [1560, 1020],
+      "dimensions_px": [
+        1560,
+        1020
+      ],
       "bytes": 235089,
       "sha256": "c798470430a02ac06261b1fa5003db904a05c9997381199ed0f464804865bf23"
     },
@@ -255,33 +440,294 @@
       "author_license": "Repository second-pass research artifact",
       "retrieval_date": "2026-12-08",
       "capture_date": "2026-12-08",
-      "faces": ["West", "South", "North Tower", "Roof & Dormers"],
+      "faces": [
+        "West",
+        "South",
+        "North Tower",
+        "Roof & Dormers"
+      ],
       "features": "Side-by-side visual proof of baseline errors (fake windowless NW cube, missing 19.15m North Tower, wrong porch/patio, fake diagonal braces, 3 boxy dormers vs 2 West + 11 East dormers, missing SW Sun Room & SE Castle Tower, wrong roof/brick materials).",
       "viewpoint": null,
       "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s15_baseline_vs_evidence_discrepancy_sheet.jpg",
-      "dimensions_px": [1560, 1020],
+      "dimensions_px": [
+        1560,
+        1020
+      ],
       "bytes": 351651,
       "sha256": "363801d1aa495b2980323c499b581a0e6d67af38c9ba6802f4528e4dbb07f9d9"
+    },
+    {
+      "id": "S16",
+      "title": "Renew Acacia Architectural CAD Basement Floor Plan (Georegistered Local Metres)",
+      "url": "https://www.purdueacacia.org/renew-acacia",
+      "media_url": "https://static.wixstatic.com/media/a4b1da_ee75b61b4b324a1abea4621896a5fa34~mv2.jpeg",
+      "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia architectural drawing set)",
+      "author_license": "Published chapter campaign architectural plan",
+      "retrieval_date": "2026-10-26 / georegistered 2026-12-09",
+      "capture_date": "ca. 2022",
+      "faces": [
+        "Interior Basement layout (Dining Room, Bistro, 24/7, Serving, Kitchen, Pantry, Laundry, Restrooms, Mechanical, Workshop, Study Lounge, Chapter Room, Game Room, SE Walkout)"
+      ],
+      "features": "Full-resolution georegistered Basement plan establishing FF 90'-3\" (Z=-2.32 m) in Main House and FF 89'-3\" (Z=-2.63 m) in North Wing Dining/Bistro/Kitchen (renovated Summer 2025), 15-riser center stair, East bulkhead stair, and SE walkout vestibule/patio (documented for completeness; omitted below Z=0.00 m per sp_render ground rule).",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s16_renew_acacia_cad_basement_plan_georegistered.jpg",
+      "dimensions_px": [
+        1600,
+        975
+      ],
+      "bytes": 141892,
+      "sha256": "f90646c385c1e8623c4fb3b0ea6d570d0b267f98c87ce39a6b5b9979df29ac57"
+    },
+    {
+      "id": "S17",
+      "title": "Renew Acacia Architectural CAD 1st-Floor Plan (Georegistered Local Metres)",
+      "url": "https://www.purdueacacia.org/renew-acacia",
+      "media_url": "https://static.wixstatic.com/media/a4b1da_f6aeba7b55dc452eb3ff1567a4b5aab2~mv2.jpeg",
+      "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia architectural drawing set)",
+      "author_license": "Published chapter campaign architectural plan",
+      "retrieval_date": "2026-10-26 / georegistered 2026-12-09",
+      "capture_date": "ca. 2022",
+      "faces": [
+        "Interior 1st Floor (Lobby/Atrium, Grand Stair, Founders' Room, Rooms 101-105, ADA Bath, Ladies Lounge, Library, Central Fireplace, Heritage Room, Study Hall, SW Sun Room, N & SE Stairs)"
+      ],
+      "features": "Georegistered 1st-floor plan (0.42% isotropic fit to Purdue GIS FID 791): proves flush FF 100'-0\" (Z=+0.65 m) across North Wing & Main House, 6\" step down to SW Sun Room FF 99'-6\" (Z=+0.50 m), SE Stair FF 99'-10\" (Z=+0.60 m), 4 transverse Library/Heritage ceiling beams, central fireplace, trophy cases, and Rooms 101-105.",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s17_renew_acacia_cad_1f_plan_georegistered.jpg",
+      "dimensions_px": [
+        1600,
+        1092
+      ],
+      "bytes": 212056,
+      "sha256": "6d343cc4ac19139821707afe256a56613cc118294e39b9c62d7018753f4f045f"
+    },
+    {
+      "id": "S18",
+      "title": "Renew Acacia Architectural CAD 2nd-Floor Plan (Georegistered Local Metres)",
+      "url": "https://www.purdueacacia.org/renew-acacia",
+      "media_url": "https://static.wixstatic.com/media/a4b1da_f1a12c76273d44bc8e2d9c600a95ce53~mv2.jpeg",
+      "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia architectural drawing set)",
+      "author_license": "Published chapter campaign architectural plan",
+      "retrieval_date": "2026-10-26 / georegistered 2026-12-09",
+      "capture_date": "ca. 2022",
+      "faces": [
+        "Interior 2nd Floor (Open-to-Below Entry Atrium, Split-Level Corridor, Alpha Room 201 & Rooms 202-215, Central Bath, Laundry, SW Rooftop Deck, N & SE Stairs)"
+      ],
+      "features": "Proves 2-riser (1'-3\" = 0.38 m) split-level at Y=-2.20 m firewall between North Wing/Sub-Bay FF 109'-4\" (Z=+3.50 m, aligning with +3.44 m exterior belt course) and Main Tudor Body/SW Rooftop Deck FF 110'-7\" (Z=+3.88 m), plus OPEN TO BELOW Atrium behind the 2F cross-gable casements.",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s18_renew_acacia_cad_2f_plan_georegistered.jpg",
+      "dimensions_px": [
+        1600,
+        1007
+      ],
+      "bytes": 166065,
+      "sha256": "c06bb0713548b7979e80de90785053f388eb8f0a5b8743cb68d78e1487fc28a5"
+    },
+    {
+      "id": "S19",
+      "title": "Renew Acacia Architectural CAD 3rd-Floor Plan (Georegistered Local Metres)",
+      "url": "https://www.purdueacacia.org/renew-acacia",
+      "media_url": "https://static.wixstatic.com/media/a4b1da_8bf1c3fa12224dc08cacd34e0b8e6859~mv2.jpeg",
+      "provider": "Acacia Fraternity, Purdue Chapter (Renew Acacia architectural drawing set)",
+      "author_license": "Published chapter campaign architectural plan",
+      "retrieval_date": "2026-10-26 / georegistered 2026-12-09",
+      "capture_date": "ca. 2022",
+      "faces": [
+        "Interior 3rd Floor (North Tower Renovated Study/Bedrooms 301-305, North Bath, Laundry/Janitor, Main Attic Study/Bedrooms, N & SE Stairs)"
+      ],
+      "features": "Proves 2-riser (1'-3\" = 0.39 m) split-level between renovated North Tower FF 118'-7\" (Z=+6.31 m, Rooms 301-305 & North Bath) and Main Attic FF 119'-10\" (Z=+6.70 m); documents flue shaft alignment and reconciles unbuilt 50-man dormer expansion against as-built 2 West + 4 East upper dormers.",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s19_renew_acacia_cad_3f_plan_georegistered.jpg",
+      "dimensions_px": [
+        1600,
+        1036
+      ],
+      "bytes": 166324,
+      "sha256": "fbd6b72e3beb6ce223afeb9e7382c6fa3faf09b1724a3ec11581bd4742d46bf9"
+    },
+    {
+      "id": "S20",
+      "title": "Purdue Acacia July 2025 Interior Tour Photograph \u2014 Renovated Front Entry Lobby & Double-Height Atrium Staircase",
+      "url": "https://www.purdueacacia.org/post/look-who-stopped-by",
+      "media_url": "https://static.wixstatic.com/media/a4b1da_1093c19fba514c64b6fb47807e4f32d2~mv2.jpg",
+      "provider": "Acacia Fraternity, Purdue Chapter Blog (\"Look Who Stopped By!\", published July 21, 2025)",
+      "author_license": "Official Purdue Acacia chapter website photograph",
+      "retrieval_date": "2026-12-08 / indexed 2026-12-09",
+      "capture_date": "ca. July 2025 (post-Fall 2024 Phase 1 Atrium renovation)",
+      "faces": [
+        "Interior 1st-Floor Entry Lobby & Double-Height Atrium looking East (+X) toward Grand Staircase & Library Doorway"
+      ],
+      "features": "Primary contemporary interior reference for the Fall 2024 renovated Atrium: pale warm greige porcelain tile floor (#C6B5A8), warm ivory plaster walls, recessed West-wall niche, espresso-mahogany turned starting newel/balusters/closed stringer climbing N->S (-Y) to 2F balcony fascia, and dark wood-cased Library doorway.",
+      "viewpoint": {
+        "position_local_m": [
+          -4.9,
+          -5.5,
+          1.55
+        ],
+        "heading_deg": 92.0,
+        "height_m": 1.55,
+        "distance_m": 3.4,
+        "perspective": "interior_eye_level_east_across_lobby"
+      },
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s20_purdueacacia_2025_lobby_atrium_grand_staircase.jpg",
+      "dimensions_px": [
+        1600,
+        988
+      ],
+      "bytes": 317875,
+      "sha256": "bacfb8d2f4d1d55f65caf9750cebfff8ed2ea6a628120fbd760c5f20d729eb48"
+    },
+    {
+      "id": "S21",
+      "title": "Purdue Acacia Contemporary Interior Photograph \u2014 1st-Floor Library / Great Room Beams, Fireplace & Heritage Arches",
+      "url": "https://www.purdueacacia.org/",
+      "media_url": "https://static.wixstatic.com/media/bdef5e_660b01fdf1974d73b55b4f106edeb76e~mv2.jpg",
+      "provider": "Acacia Fraternity, Purdue Chapter",
+      "author_license": "Official Purdue Acacia chapter website photograph",
+      "retrieval_date": "2026-12-08 / indexed 2026-12-09",
+      "capture_date": "ca. 2023-2025",
+      "faces": [
+        "Interior 1st-Floor Library / Living Room looking East (+X) into Heritage Room"
+      ],
+      "features": "Resolves warm medium-amber oak strip hardwood floor, 4 transverse dark-wood ceiling box beams over white textured plaster ceiling, projecting central chimneybreast with brown mantel hood, warm wall sconces, illuminated Acacia Pythagorean right-triangle emblem, and N & S segmental plaster arches into Heritage Room (showing trophy case & exit sign).",
+      "viewpoint": {
+        "position_local_m": [
+          -3.2,
+          -14.5,
+          1.55
+        ],
+        "heading_deg": 90.0,
+        "height_m": 1.55,
+        "distance_m": 5.2,
+        "perspective": "interior_eye_level_east_in_library"
+      },
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s21_purdueacacia_contemporary_library_beams_and_fireplace.jpg",
+      "dimensions_px": [
+        1290,
+        1010
+      ],
+      "bytes": 263245,
+      "sha256": "01c8b4aec8619d66f42f72ec1a2d36a23d1f3362bcdf45a8a8a9c872e9026b64"
+    },
+    {
+      "id": "S22",
+      "title": "Purdue Acacia Alumni Scrapbook Interior Sheet \u2014 1st-Floor Library Looking North & Central Fireplace Hearth Close-Up",
+      "url": "https://www.purdueacacia.org/alumni-scrapebook",
+      "media_url": "https://static.wixstatic.com/media/546039_98c2e0d9addb4a4b9eec5047c89d6b9c~mv2.jpg & 546039_13c4ea46d92f4d509df6e8d4d94d664e~mv2.jpg",
+      "provider": "Acacia Fraternity, Purdue Chapter Alumni Scrapbook",
+      "author_license": "Published chapter historical archive photographs",
+      "retrieval_date": "2026-12-08 / indexed 2026-12-09",
+      "capture_date": "ca. 1970-1978",
+      "faces": [
+        "Interior 1st-Floor Library looking North (+Y) toward Lobby doorway",
+        "Central Library Fireplace hearth & Gothic sconces"
+      ],
+      "features": "Verifies all 5 ceiling plaster bays separated by 4 dark wood box beams, West window wood casings & drapes, North cased double doorway into Entry Lobby, East segmental arch into Heritage Room, and hammered copper/bronze vertical fireplace hood panels.",
+      "viewpoint": {
+        "position_local_m": [
+          -1.2,
+          -17.5,
+          1.45
+        ],
+        "heading_deg": 0.0,
+        "height_m": 1.45,
+        "distance_m": 8.5,
+        "perspective": "interior_north_along_library_axis"
+      },
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s22_purdueacacia_archival_library_north_view_and_hearth.jpg",
+      "dimensions_px": [
+        1576,
+        868
+      ],
+      "bytes": 247687,
+      "sha256": "d5b9fc06224206787b952fe258b70c5e51894a62f13f867e6b7708cd8cc449e6"
+    },
+    {
+      "id": "S23",
+      "title": "Purdue Acacia Interior Sheet \u2014 Contemporary Wood-Paneled Chapter Room & Archival Dining Room Board Paneling",
+      "url": "https://www.purdueacacia.org/",
+      "media_url": "https://static.wixstatic.com/media/bdef5e_f8019002f464473a8d65de87ed5f8747~mv2.jpg & 546039_beb298264da7477d81be84d4abbd1499~mv2.jpg",
+      "provider": "Acacia Fraternity, Purdue Chapter",
+      "author_license": "Official Purdue Acacia chapter website photographs",
+      "retrieval_date": "2026-12-08 / indexed 2026-12-09",
+      "capture_date": "ca. 2023-2025 (left) & ca. 1970-1975 (right)",
+      "faces": [
+        "Interior Basement Chapter Room looking West (-X)",
+        "Interior Basement North-Wing Dining Room"
+      ],
+      "features": "Documents Basement Chapter Room (golden vertical wood board paneling above raised medium-oak wainscoting, recessed projection SCREEN on West wall matching S16 CAD, illuminated carved G emblem, blue-grey carpet) and vertical wood board paneling in Dining Room (logged under below-grade scope exclusion).",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s23_purdueacacia_chapter_room_and_dining_wood_paneling.jpg",
+      "dimensions_px": [
+        1576,
+        681
+      ],
+      "bytes": 267711,
+      "sha256": "68f85a37895b89e978d47ea178e69be79dcd9b9b536c3b08e0943d6473601fce"
+    },
+    {
+      "id": "S24",
+      "title": "SW Sun Room Cut-Limestone Interior Window Quoins (Photo) & Renew Acacia Study Room / Library Walkthrough Rendering",
+      "url": "https://www.purdueacacia.org/alumni-scrapebook & https://www.purdueacacia.org/renew-acacia",
+      "media_url": "https://static.wixstatic.com/media/546039_4c596d4026b54d62bf07c460b36e2383~mv2.jpg & a4b1da_577529b12daf45b5960381c6d6d84a5df002.jpg",
+      "provider": "Acacia Fraternity, Purdue Chapter (Alumni Scrapbook & Renew Acacia Animation)",
+      "author_license": "Published chapter archive photograph & campaign architectural rendering",
+      "retrieval_date": "2026-12-08 / indexed 2026-12-09",
+      "capture_date": "ca. 1972 (left photo) & ca. 2022 (right rendering)",
+      "faces": [
+        "Interior SW Sun Room limestone window reveal",
+        "Interior Study Room & Library architectural rendering"
+      ],
+      "features": "Left real photo proves smooth ashlar Indiana limestone quoins wrap inside the SW Sun Room multi-pane window jambs; right campaign rendering corroborates Library grand piano, fireplace, and beam layout while illustrating the Renew Acacia study-room finish palette (exposed brick accent wall, glazed wood door, grey carpet).",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s24_purdueacacia_sun_room_quoins_and_study_room_concept.jpg",
+      "dimensions_px": [
+        1576,
+        661
+      ],
+      "bytes": 219540,
+      "sha256": "50d4725ca8056eaf2d72a67edc69afb060d5ff0dcc21b608d23c2c0118b6175a"
+    },
+    {
+      "id": "S25",
+      "title": "Calibrated E-W Catslide & N-S Split-Level Interior Floor-Slab and Window Sill/Head Alignment Diagram",
+      "url": "local_derived_diagram",
+      "provider": "Repository synthesis from S12 (2018 3DEP LiDAR), S13/S16-S19 (Renew Acacia CAD), and S01-S06/S20-S21",
+      "author_license": "Repository second-pass research artifact",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-09",
+      "faces": [
+        "E-W cross-section at Y=-14.5 m",
+        "N-S longitudinal split-level section across Y=[+7.55, -24.04] m"
+      ],
+      "features": "Visually verifies zero floor-slab intersections across exterior windows, 2-riser (0.38 m) split-level steps at Y=-2.20 m firewall on 2F & 3F, double-height Entry Atrium clearance behind 2F cross-gable casements, 12:12 catslide dormer geometry, and Z>=0.00 m ground boundary.",
+      "viewpoint": null,
+      "local_path": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s25_interior_section_and_glazing_alignment_diagram.jpg",
+      "dimensions_px": [
+        1560,
+        932
+      ],
+      "bytes": 111578,
+      "sha256": "001b69d11afe90cc79d011a086e2d1075fcb43bcde1620e4d5b6e2d8e7a8af99"
     }
   ],
   "vector_and_cadastral_records": [
     {
       "id": "D01",
-      "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 — FID 791 (live re-indexed FID 703, BLDG_ABBR='SOA', BUILDING_1='6901')",
+      "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 \u2014 FID 791 (live re-indexed FID 703, BLDG_ABBR='SOA', BUILDING_1='6901')",
       "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D'SOA'&outFields=*&returnGeometry=true&outSR=4326&f=json",
       "retrieval_date": "2026-12-08",
       "notes": "14-vertex building ring (461.88 m2 WGS84 / 462.10 m2 EPSG:2968; local X=[-8.825, +10.688] m, Y=[-24.042, +7.606] m); includes the 4.51 x 3.50 m SE Crenellated Castle Stair Tower (V02-V05)."
     },
     {
       "id": "D02",
-      "provider": "OpenStreetMap Contributors (ODbL) — way/301841251",
+      "provider": "OpenStreetMap Contributors (ODbL) \u2014 way/301841251",
       "url": "https://api.openstreetmap.org/api/0.6/way/301841251/full",
       "retrieval_date": "2026-12-08",
       "notes": "10-vertex building polygon tagged addr:housenumber='608' (459.07 m2; local X=[-8.984, +10.454] m, Y=[-20.895, +7.598] m); agrees with D01 at IoU=0.933 except omits southernmost 3.15 m (SW Sun Room & SE Stair Tower)."
     },
     {
       "id": "D03",
-      "provider": "Tippecanoe County Assessor GIS MapServer — Layers 37 (Sketch Record 89162527), 58 (Parcel 79-07-19-126-005.000-026), 68 (Improvements), 80 (Address)",
+      "provider": "Tippecanoe County Assessor GIS MapServer \u2014 Layers 37 (Sketch Record 89162527), 58 (Parcel 79-07-19-126-005.000-026), 68 (Improvements), 80 (Address)",
       "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
       "retrieval_date": "2026-12-08",
       "notes": "608 WALDRON ST, University Park 3rd Addition, FinishLivingArea=17,035 sq ft, Grade=B+2; Layer 37 decomposes Acacia into FID 160616 (62'x20' 3-story North Tower), FID 160618 (33'x72' 2.5-story Tudor Core + W Entry + SE Tower), and FID 160617 (13'x72' 1F Study Hall under East catslide)."
