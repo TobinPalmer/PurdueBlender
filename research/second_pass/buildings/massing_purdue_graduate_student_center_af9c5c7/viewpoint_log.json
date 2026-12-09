@@ -1,9 +1,9 @@
 {
   "building_id": "massing_purdue_graduate_student_center_af9c5c7",
   "building_name": "Purdue Graduate Student Center",
-  "updated_at": "2026-12-07",
-  "coordinate_frame": "Local asset metres (+X east, +Y north, +Z up above sidewalk 190.18 m NAVD88; origin at campus XY [153.0099, 261.4364])",
-  "distinct_camera_stations_count": 7,
+  "updated_at": "2026-12-09",
+  "coordinate_frame": "Local asset metres (+X east, +Y north, +Z up above pier-base plaza ~190.28 m / outer curb 190.18 m NAVD88; origin at campus XY [153.0099, 261.4364])",
+  "distinct_camera_stations_count": 10,
   "viewpoints": [
     {
       "view_id": "REF-01",
@@ -13,12 +13,13 @@
       "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
       "capture_date": "2018-2025 (uploaded 2025-09-04)",
       "camera_station_type": "ground_perspective",
-      "position_local_xy_m_estimated": [-26.16, -13.99],
-      "height_m_estimated": 1.43,
-      "heading_deg_estimated": 43.6,
-      "solved_lens_36mm_mm": 17.6,
-      "faces_resolved": ["SW frontage (Piers 1-3, Bay 1 storefront/sign, Bay 2 brick wall + Windows 1-2)", "NW return fascia & open walk-through portal", "Host garage SW spandrels"],
-      "limitations": "No EXIF GPS; black crosswalk signal pole partially overlaps left edge of Pier 2 (resolved by Pier 1 and REF-02); crops right at Pier 3."
+      "position_local_xy_m_estimated": [-19.29, -20.37],
+      "position_local_xy_m_alt_unshifted_pnp": [-26.16, -13.99],
+      "height_m_estimated": 1.05,
+      "heading_deg_estimated": 14.1,
+      "solved_lens_36mm_mm": 16.9,
+      "faces_resolved": ["SW frontage (Piers 1-3, Bay 1 2x4 graphics/doors/'504 NORTHWESTERN AVE.' transom/sign, Bay 2 brick wall + Windows 1-2 + planters & slab bench)", "NW return fascia, open walk-through portal, 1.06m jamb pier & ~1.05m precast knee wall", "Host garage SW spandrels"],
+      "limitations": "No EXIF GPS; black crosswalk signal pole partially overlaps left edge of Pier 2 (resolved by Pier 1 and REF-02); background 1.06m NW jamb pier at (-10.30, -7.85..-6.79) projects right beside the 90-deg bronze lobby corner post (resolved by REF-02 & REF-15); crops right at Pier 3."
     },
     {
       "view_id": "REF-02",
@@ -102,7 +103,7 @@
       "position_local_xy_m_measured": [0.0, 0.0],
       "height_m_measured": 0.0,
       "heading_deg_measured": 0,
-      "faces_resolved": ["True nadir plan & vertical elevations: sidewalk 190.18 m NAVD88, sloped flat roof +3.92..4.18 m, outer parapet coping +4.32 m, SE arcade top +4.32 m, garage slab +14.37 m"],
+      "faces_resolved": ["True nadir plan & vertical elevations: outer curb 190.18 m / pier-base plaza ~190.28 m NAVD88, sloped flat roof +3.72..3.98 m above pier base, outer parapet coping +4.04..4.07 m above pier base (+4.14 m median / +4.32 m p75 above curb), SE arcade top, garage slab +14.37 m"],
       "limitations": "Captures exposed outer 6.95-7.15 m roof/parapet projection and SE arcade; interior PGSC roof beneath concrete garage decks is occluded by upper decks."
     },
     {
@@ -132,6 +133,49 @@
       "heading_deg_measured": 0,
       "faces_resolved": ["Exact 9-vertex ground-floor enclosed wall plan of PGSC", "Collinear colonnade dashed line & 6 square pier symbols (Piers 1-6)", "60-deg parking stalls directly abutting v7-v6 & v8-v7, drive aisle east of v1-v0, and elevator/stair core at v1"],
       "limitations": "2D ground plan without elevation heights or window mullions."
+    },
+    {
+      "view_id": "REF-15",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref15_purdue_ece_2013_opposing_nnw_oblique.jpg",
+      "raw_resolution": "1000x750",
+      "provider": "Purdue University Elmore Family School of ECE (Wang Hall Construction Archive, DSC01135.jpg)",
+      "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_05_09/DSC01135.jpg",
+      "capture_date": "2013-05-09",
+      "camera_station_type": "opposing_ground_telephoto_oblique",
+      "position_local_xy_m_estimated": [-15.94, -46.20],
+      "height_m_estimated": 1.65,
+      "heading_deg_estimated": 349.0,
+      "solved_lens_36mm_mm": 70.2,
+      "faces_resolved": ["Pier 1 SW face & SE return face", "Opposing SSE->NNW view through Bay 1 walkway & 4.79m NW portal", "90-deg dark-bronze lobby corner post & clear see-through NW-facing lobby glazing (2+ bays)", "1.06m NW brick jamb pier & ~1.05m precast concrete garage knee wall", "Unbroken 19-course brick fascia prior to 2014 PGSC sign"],
+      "limitations": "Captured May 2013 between Jan 2013 VIC relocation and Aug 2014 PGSC opening (pre-signage, pre-vinyl graphics); crops right at Bay 1 left grid column."
+    },
+    {
+      "view_id": "REF-16",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref16_purdue_ece_2013_wang_roof_se_oblique.jpg",
+      "raw_resolution": "1000x667",
+      "provider": "Purdue University Elmore Family School of ECE (Wang Hall Construction Archive, IMG_1754.jpg)",
+      "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/IMG_1754.jpg",
+      "capture_date": "2013-11-06",
+      "camera_station_type": "elevated_rooftop_oblique_nw",
+      "position_local_xy_m_estimated": [-42.0, 48.0],
+      "height_m_estimated": 18.5,
+      "heading_deg_estimated": 132.0,
+      "faces_resolved": ["PGNW upper parking deck & parapet spandrels from NW", "South concrete elevator/stair tower (at v1) NW & SW faces", "Northwestern Ave tree/sidewalk corridor alongside PGSC"],
+      "limitations": "Upper garage parapet and street trees partially screen the lower 1-story PGSC roof deck from this angle."
+    },
+    {
+      "view_id": "REF-17",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref17_purdue_earchives_1986_debris_winter_sw_view.jpg",
+      "raw_resolution": "2385x1992 crop from 3508x4744 page scan",
+      "provider": "Purdue Libraries e-Archives (1986 Debris yearbook, p. 472, debris/55191)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/55191",
+      "capture_date": "1985-12 to 1986-02 (winter 1985-1986)",
+      "camera_station_type": "historic_elevated_building_view",
+      "position_local_xy_m_estimated": [-185.0, -145.0],
+      "height_m_estimated": 14.0,
+      "heading_deg_estimated": 52.0,
+      "faces_resolved": ["Full unobstructed SW elevation of newly built 5-level Parking Garage VI west wing prior to MSEE construction", "All 6 collinear ground-level Visitor Information Center / colonnade bays (Piers 1-6) running to the south stair/elevator core (v1)", "1973 4-tier eastern garage wing behind v1"],
+      "limitations": "Halftone monochrome yearbook print; Visitor Information Center ground floor is in final winter fit-out (completed Spring 1986 per bot/4847)."
     }
   ]
 }

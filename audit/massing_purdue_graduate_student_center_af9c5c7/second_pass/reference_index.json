@@ -2,7 +2,7 @@
   "building_id": "massing_purdue_graduate_student_center_af9c5c7",
   "building_name": "Purdue Graduate Student Center",
   "address": "504 Northwestern Avenue, West Lafayette, IN 47906",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "mode": "exterior_only",
   "sources": [
     {
@@ -21,12 +21,12 @@
       ],
       "viewpoint": {
         "local_xy_m_approx": [
-          -38.0,
-          -14.0
+          -19.29,
+          -20.37
         ],
-        "heading_deg_approx": 58,
-        "height_m_approx": 1.6,
-        "type": "ground perspective"
+        "heading_deg_approx": 14.1,
+        "height_m_approx": 1.05,
+        "type": "ground perspective (level-camera brick-scale solve; unshifted PnP [-26.16, -13.99], heading 43.6 deg)"
       },
       "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref01_purdue_ogsps_pgsc_main_wide.jpg",
       "dimensions_px": [
@@ -256,7 +256,7 @@
       "retrieval_date": "2026-12-07",
       "capture_date": "2017\u20132018 leaf-off QL2 LiDAR flight (published 2021-01-18)",
       "faces_shown": [
-        "Measured 3D point cloud plan & SW-to-NE cross-section: sidewalk z=0.00m (190.18m NAVD88), flat roof z=+3.92..4.18m, parapet coping z=+4.32m, SE arcade z=+4.32m, garage top slab z=+14.37m"
+        "Measured 3D point cloud plan & SW-to-NE cross-section: outer curb 190.18m / pier-base ~190.28m NAVD88, flat roof z=+3.72..3.98m above pier base, parapet coping z=+4.04..4.07m above pier base (+4.14m median / +4.32m p75 above curb), SE arcade top, garage top slab z=+14.37m"
       ],
       "viewpoint": {
         "local_xy_m_approx": [
@@ -314,7 +314,7 @@
       "retrieval_date": "2026-12-07",
       "capture_date": "2018\u20132025",
       "faces_shown": [
-        "Close detail of Pier 2 (4-brick = 0.813m width, 7-stretcher + 1-header American common bond), fascia upper & lower soldier courses, central header band, metal coping, and Window 1 with stacked soldier-course spandrels above and below"
+        "Close detail of Pier 2 (4.5-stretcher = 9-header = 0.914m width per REF-14; 8-stretcher + 1-header American common bond per REF-13), fascia upper & lower soldier courses, central header band, metal coping, and Window 1 with stacked soldier-course spandrels above and below"
       ],
       "viewpoint": {
         "local_xy_m_approx": [
@@ -421,6 +421,171 @@
       ],
       "bytes": 366455,
       "sha256": "810dff62dba47c22d0cd5393bfa34fdb5e73661cac0b135ed479504af7a6c173"
+    },
+    {
+      "id": "REF-15",
+      "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_05_09/DSC01135.jpg",
+      "source_page": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/index.html",
+      "provider": "Purdue University Elmore Family School of Electrical and Computer Engineering (Wang Hall Construction Photo Archive)",
+      "author": "Purdue University ECE",
+      "license": "Purdue University public web photo archive (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-05-09",
+      "faces_shown": [
+        "Pier 1 SW face & SE return face from opposing SSE->NNW oblique",
+        "Bay 1 open walkway, 1.06m NW brick jamb pier, 4.79m NW portal, and ~1.05m pale precast concrete garage knee wall",
+        "90-deg dark-bronze lobby storefront corner post and clear see-through NW-facing lobby glazing (2+ bays) prior to 2014 vinyl film",
+        "Unbroken 19-course brick fascia prior to August 2014 PGSC lettering"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -15.94,
+          -46.20
+        ],
+        "heading_deg_approx": 349.0,
+        "height_m_approx": 1.65,
+        "type": "opposing ground telephoto oblique (70.2 mm solved lens)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref15_purdue_ece_2013_opposing_nnw_oblique.jpg",
+      "dimensions_px": [
+        1000,
+        750
+      ],
+      "bytes": 146875,
+      "sha256": "2e895abdba4b9ca791481cddf70ff71622e4d93690983021ee3038f5a6bf3c36"
+    },
+    {
+      "id": "REF-16",
+      "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/IMG_1754.jpg",
+      "source_page": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/index.html",
+      "provider": "Purdue University Elmore Family School of ECE (Wang Hall Construction Photo Archive)",
+      "author": "Purdue University ECE",
+      "license": "Purdue University public web photo archive (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-11-06",
+      "faces_shown": [
+        "Host Northwestern Ave Parking Garage (PGNW) upper parking deck & parapet spandrels from NW",
+        "South concrete elevator/stair tower (at v1) NW & SW faces",
+        "Northwestern Avenue sidewalk/tree corridor adjacent to PGSC"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -42.0,
+          48.0
+        ],
+        "heading_deg_approx": 132.0,
+        "height_m_approx": 18.5,
+        "type": "elevated rooftop oblique from Seng-Liang Wang Hall roof"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref16_purdue_ece_2013_wang_roof_se_oblique.jpg",
+      "dimensions_px": [
+        1000,
+        667
+      ],
+      "bytes": 142752,
+      "sha256": "91c0ac8b43b9023cdc883b93a62d35f5c79e2636abe7aec11f9935b0718465ca"
+    },
+    {
+      "id": "REF-17",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/55191/full/max/0/default.jpg",
+      "source_page": "https://earchives.lib.purdue.edu/digital/collection/debris/id/55191",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives, 1986 Debris p. 472)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections (historic yearbook reference crop)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "winter 1985-1986 (published Spring 1986)",
+      "faces_shown": [
+        "Full unobstructed SW elevation of newly constructed 5-level Parking Garage VI west wing prior to MSEE construction",
+        "All 6 collinear ground-level Visitor Information Center / arcade bays (Piers 1-6) running to the south stair/elevator core (v1)",
+        "Original 1973 4-tier eastern garage wing behind v1"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -185.0,
+          -145.0
+        ],
+        "heading_deg_approx": 52.0,
+        "height_m_approx": 14.0,
+        "type": "historic elevated winter view from Hovde Hall across Engineering Mall"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref17_purdue_earchives_1986_debris_winter_sw_view.jpg",
+      "dimensions_px": [
+        1600,
+        1336
+      ],
+      "bytes": 540311,
+      "sha256": "1449b808867e7e350f7c4d999f24f0bc44984bd8a6d477ae5db0ab9f6a7b2264"
+    },
+    {
+      "id": "REF-18",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Derived 3-view architectural verification sheet from REF-01, REF-02 (Purdue OGSPS), and REF-15 (Purdue ECE)",
+      "author": "Purdue University (annotated 3-view detail proof)",
+      "license": "Purdue University public web media (annotated detail)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-2025",
+      "faces_shown": [
+        "Panel A (REF-02 3x lifted): 90-deg dark-bronze aluminum lobby corner post (zero brick column at glazed corner) + pendant security camera + recessed downlight",
+        "Panel B (REF-01 3x): ray-cast proof that x=952..967 brick strip is the background 1.06m NW jamb pier at (-10.30, -7.85..-6.79), plus '504 / NORTHWESTERN AVE.' door transom lettering and 4x2 PURDUE/GRADUATE/STUDENT/CENTER graphics",
+        "Panel C (REF-15 3x lifted): opposing NNW view showing Pier 1 SE return, ~1.05m precast concrete garage knee wall, and clear NW lobby glazing"
+      ],
+      "viewpoint": {
+        "type": "multi-view architectural detail verification sheet"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref18_lobby_corner_and_transom_3view_proof.jpg",
+      "dimensions_px": [
+        1440,
+        1040
+      ],
+      "bytes": 277030,
+      "sha256": "1349b592ecf393a7e1d8649d7e7b8319ec110d367a68c2242dacc678275b4ece"
+    },
+    {
+      "id": "REF-19",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/bot/5136/full/1400,/0/default.jpg",
+      "source_page": "https://earchives.lib.purdue.edu/digital/collection/bot/id/5136",
+      "provider": "Purdue University Libraries e-Archives (Board of Trustees Minutes: 1984-11-16 p. 26 bot/5136 & 1985-06-28 p. 22 bot/4847; also 1973-11-08 bot/314, 1986-06-27 bot/5408, 2014-09-26 bot/52881)",
+      "author": "The Trustees of Purdue University",
+      "license": "Public university archival governance record",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1984-11-16 and 1985-06-28",
+      "faces_shown": [
+        "Primary archival proof that Walter Scholer and Associates (architect) and Contect Engineering, Inc. (engineering subcontractor) designed the 1985-1986 Parking Garage No. 6 west expansion and ground-floor Visitor Information Center (notice to proceed June 1985; garage Jan 1986; Visitor's Center Spring 1986)"
+      ],
+      "viewpoint": {
+        "type": "archival Board of Trustees minutes scan"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref19_purdue_bot_1984_1985_scholer_vic_minutes.jpg",
+      "dimensions_px": [
+        1470,
+        900
+      ],
+      "bytes": 435423,
+      "sha256": "8cce37013a2ee686e2752263de21ab7d77abaf552af6b83c5e2f0c5af9c90f41"
+    },
+    {
+      "id": "REF-20",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/20260410_131221-1536x1410.jpg",
+      "source_page": "https://www.purdue.edu/operations/emergency-preparedness/wang/",
+      "provider": "Purdue University Office of Emergency Preparedness / Space Management",
+      "author": "Purdue University",
+      "license": "Purdue University public emergency preparedness map (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-04-10",
+      "faces_shown": [
+        "Official 2026 Space Management vector boundary of PGSC nested at the SW corner of PGNW, confirming unbroken S exterior wall (v2-v1) and emergency assembly point in front of PGSC"
+      ],
+      "viewpoint": {
+        "type": "2D official facility/emergency plan"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref20_purdue_bep_2026_space_map_pgsc_pgnw.jpg",
+      "dimensions_px": [
+        1400,
+        1285
+      ],
+      "bytes": 329159,
+      "sha256": "13440b8f8375355dabca57c47c1d735c2776603f379be5f6dd48ea87ae82fdb9"
     },
     {
       "id": "GIS-01",
