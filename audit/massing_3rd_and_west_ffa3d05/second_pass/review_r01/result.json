@@ -1,0 +1,309 @@
+{
+  "building_id": "massing_3rd_and_west_ffa3d05",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_3rd_and_west_ffa3d05.blend",
+  "asset_sha256": "bca7c71135562f4395a31547fd5eb00cbdf10632f0049e0a9b9b719193ed1cfe",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T19:45:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.6,
+  "exterior_score": 8.6,
+  "interior_score": 7.6,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Outstanding glazing discipline: 0/1,976 blocked exterior glass faces outward & inward, crisp full-height 5-story NE Corner Study Column (V13) revealing all 5 sunlit interior floors, floor-to-ceiling F1 Central Amenity Bar curtain walls linking both courtyards, and exact horizontal ribbon/punched window cadence matching dpd_ext_exterior.jpg and dpd_drone_01..05."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.1,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.4,
+          "reason": "The signature gold '3' glyph in the '3rd & West' sign on the V3 brick pier (01_ext, 02_ext, and matching lobby wall 01_int) renders as a heavy closed yellow square box with a tiny notch rather than the bold stylized gold numeral '3' seen in dpd_drone_02_0038.jpg and dpd_ext_exterior.jpg; rooftop VRF condensers and 4 bulkheads are plain untextured white cubes lacking top fan rings/louver bands."
+        }
+      ],
+      "notes": "Exact SCB architectural language: V3 Norman brick pier + 1401 recessed glazed entry + 5-story vertical corner glass strip, V13 5-story glass Corner Study Column + F5 glazed loft, cantilevered dark metal roof canopies over NW/SW/SE brick towers, stepped 3rd St & alternating McCormick Rd facades, and dual courtyards."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.1,
+          "reason": "South Courtyard hammocks (08_ext) are bare thin curved sheets without hanging ropes/spreader bars and the foreground left hammock clips oddly at frame edge; curved river-rock bioswales (dpd_drone_03_0048.jpg, dpd_ext_courtyard.jpg) are missing."
+        }
+      ],
+      "notes": "Exact 14-vertex CCW G-shaped campus world footprint locked 0.000 m to OSM way/1324500897 & manifest exterior_bounds_world_m (building X=[-1418.176, -1307.722], Y=[-105.239, -12.821], Z=[-0.18, 20.95]), crisp 5-story vertical datum, bright white TPO roofs, and uncropped North-up aerial top plan (12_ext)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.9,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.6,
+          "reason": "Every deciduous tree canopy (01_ext, 02_ext, 04_ext, 07_ext, 08_ext, 02_int, 06_int) is composed of large sharp flat-shaded low-poly diamond octahedra floating around branches (several completely detached in mid-air in 07_ext), foundation shrubs read as spiky crystal stars, and a shrub sits directly inside the bottom-right U-loop bike rack in 07_ext."
+        }
+      ],
+      "notes": "Warm Norman running-bond brick, crisp off-white fiber-cement panels, deep charcoal spandrel/F5 metal panels, brick plaza pavers, and concrete paths match 2025 photography closely once foliage geometry is upgraded."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.7,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.3,
+          "reason": "02_ext_main_entry_signage_courtyard.png clips the top edge of the '3rd & West' hero brick pier signage; diamond-octahedron tree canopies and the misshapen '3' logo recur across exterior and interior window vistas."
+        }
+      ],
+      "notes": "All 12 exterior views are fresh post-save Cycles renders with consistent sun lighting and zero stale files."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 7.6,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 2.3,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.3,
+            "reason": "Conference Room (05_int) and Leasing Suite (06_int) lack the signature black-framed glass partition walls shown in dpd_int_meeting.jpg and dpd_int_study.jpg, leaving the bookshelf mural wall free-standing in open space."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.25,
+            "reason": "Unsealed ceiling/wall gap above the Fitness Center mirror wall in 09_int exposes exterior daylight/structure; 1F ADA Restroom (08_int) has an awkward over-wide open bay with an isolated lone post and cropped vanity."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.15,
+            "reason": "13_cutaway and 14_cutaway leave NW/SW/NE corner shafts and the West Wing F1 Game/Kitchen lounge very sparse without explicit stair/elevator core enclosures matching the 4 rooftop bulkheads."
+          }
+        ],
+        "notes": "Complete multi-story walkable layout covering Grand Lobby, Social Commons, Arched Booth Corridor, Bookshelf Conference Room, Leasing Suite, Purdue-Gold Mailroom, 1F ADA Restroom, Fitness/Yoga Center, Showcase Suite 204, F5 Corner Glass Study Loft, and uncropped F1 & F2 floor plan cutaways."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, wall art & restroom/kitchen craft",
+        "max": 3.5,
+        "awarded": 2.5,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.5,
+            "reason": "Two framed artworks ('PURDUE • DISCOVERY PARK' and 'BASKET BALL') in 07_int_purdue_gold_mailroom.png float in mid-air directly across the exterior glass windows instead of hanging on a solid charcoal wall (dpd_int_mail.jpg)."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.5,
+            "reason": "Suite 204 kitchen cabinets (10_int) are raw flat unarticulated boxes with zero Shaker door/drawer grooves or pulls, stainless oven/dishwasher/microwave lack burners/knobs/handles/control strips, 04_int floor strips sit as raised gapped planks over tile, 06_int & 09_int ceilings lack visible light fixtures, and 08_int restroom lacks a properly framed 2-stall layout + full visible mirror/vanity/frosted window."
+          }
+        ],
+        "notes": "Boilermaker Special locomotive hex-tile mosaic (01_int, 02_int), 4-tier spiral gold chandelier, smooth curved matte-black arches (04_int), graphic bookshelf mural (05_int), and Purdue-gold numbered mailbox islands w/ brass cone pendants (07_int) closely match the real 2025 photography."
+      },
+      "furniture_materials_and_craft": {
+        "label": "Furniture detailing, textiles & realism",
+        "max": 3.5,
+        "awarded": 2.8,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.7,
+            "reason": "Severe primitive-box furniture/material artifacts across multiple rooms: mangled gold '3' logo on grey plaque + rigid yellow box curtains + Minecraft-cube armchairs in 01_int/02_int; light-grey (instead of matte-black) dome pendants & blocky banquette in 03_int/12_int; pale washed-out front faces on Booths 2-4 + cylindrical (not globe) lamps in 04_int; bare 4-pole squat racks, flat T-block bench, missing dumbbells & yoga mats in 09_int; flat unarticulated beige L-sectional in 10_int; blank cuboid dresser, blank under-bed drawer box, missing upper bunk rail & pale-blue mattresses in 11_int."
+          }
+        ],
+        "notes": "Once articulated cabinetry, cushions, appliances, matte-black pendants, globe lamps, and rounded lounge seating are refined, the interior fidelity to dpd_int_*.jpg will reach 10/10 museum quality."
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/01_ext_ne_plaza_hero_photo_match.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/02_ext_main_entry_signage_courtyard.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/03_ext_north_3rd_st_study_column.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/04_ext_nw_mccormick_west_facade.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/05_ext_sw_south_elevation.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/06_ext_se_east_facade_drone_match.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/07_ext_north_courtyard_vista.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/08_ext_south_courtyard_hammocks.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/09_ext_aerial_ne_iso.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/10_ext_aerial_sw_iso.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/11_ext_aerial_courtyards_rooftop.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_exterior/12_ext_aerial_top_plan.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/01_int_grand_lobby_mosaic_desk.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/02_int_lobby_courtyard_armchairs.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/03_int_social_commons_banquette.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/04_int_arched_study_booths.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/05_int_bookshelf_conference_room.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/06_int_leasing_study_suite.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/07_int_purdue_gold_mailroom.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/08_int_f1_ada_tiled_restroom.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/09_int_fitness_center_and_yoga.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/10_int_suite204_kitchen_living.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/11_int_suite204_double_bedroom.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/12_int_f5_corner_glass_study_loft.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/13_cutaway_f1_amenity_and_courtyards.png",
+    "audit/massing_3rd_and_west_ffa3d05/second_pass/r01/renders_interior/14_cutaway_f2_residential_plan.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": [
+        "01_ext_ne_plaza_hero_photo_match.png",
+        "02_ext_main_entry_signage_courtyard.png",
+        "04_ext_nw_mccormick_west_facade.png",
+        "07_ext_north_courtyard_vista.png",
+        "08_ext_south_courtyard_hammocks.png",
+        "02_int_lobby_courtyard_armchairs.png",
+        "06_int_leasing_study_suite.png"
+      ],
+      "summary": "Low-poly floating sharp diamond-octahedron tree canopies (several detached in mid-air in 07_ext), spiky crystal-star foundation shrubs, and a flowering shrub colliding inside the bottom-right U-loop bike rack in 07_ext.",
+      "required_fix": "Replace coarse 8-tri diamond octahedra with organic, dense, smooth-shaded multi-scale leaf-cluster canopies anchored directly onto branching limbs (zero floating detached diamonds), upgrade foundation shrubs to rounded organic multi-mound evergreen/ornamental shrubs, and shift the bottom-right North Courtyard shrub cleanly clear of the bike rack."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "views": [
+        "01_ext_ne_plaza_hero_photo_match.png",
+        "02_ext_main_entry_signage_courtyard.png",
+        "08_ext_south_courtyard_hammocks.png",
+        "09_ext_aerial_ne_iso.png",
+        "10_ext_aerial_sw_iso.png",
+        "11_ext_aerial_courtyards_rooftop.png",
+        "12_ext_aerial_top_plan.png"
+      ],
+      "summary": "Mangled '3' glyph in '3rd & West' hero brick pier signage (reads as a closed gold box instead of stylized '3' in dpd_drone_02_0038.jpg), clipped top of signage in 02_ext, bare sheet hammocks & missing curved river-rock bioswales in 08_ext, and untextured plain white rooftop VRF cubes & bulkheads in 09_ext..12_ext.",
+      "required_fix": "Redraw the '3rd & West' texture/logo so the bold Purdue-gold '3' clearly reads as an open stylized numeral '3' matching dpd_drone_02_0038.jpg & dpd_int_lobby1.jpg; tilt 02_ext camera slightly upward so the full pier sign is unclipped; add taut ropes/spreader bars tying every hammock to its timber posts + curved grey river-rock bioswales in both courtyards (dpd_ext_courtyard.jpg, dpd_drone_03_0048.jpg); add top circular fan shrouds & side louver detail on rooftop VRF units and louvers/doors on the 4 white bulkheads."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "views": [
+        "05_int_bookshelf_conference_room.png",
+        "06_int_leasing_study_suite.png",
+        "07_int_purdue_gold_mailroom.png"
+      ],
+      "summary": "Two framed artworks float in mid-air directly across exterior glass windows in 07_int_purdue_gold_mailroom.png; Bookshelf Conference Room (05_int) and Leasing Suite (06_int) are missing black-framed glass partition walls (dpd_int_meeting.jpg, dpd_int_study.jpg) and 06_int lacks ceiling light fixtures.",
+      "required_fix": "Move the two Mailroom framed prints onto the solid charcoal interior wall above the black parcel lockers (matching dpd_int_mail.jpg) with brass picture lights — zero artwork overlapping glass; enclose the Bookshelf Conference Room and Leasing Suite with crisp black-mullioned glass storefront partitions & doors (keeping 0/0 SAT and 0 blocked exterior glazing) + dark baseboards + recessed ceiling downlights in 06_int."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "01_int_grand_lobby_mosaic_desk.png",
+        "02_int_lobby_courtyard_armchairs.png",
+        "03_int_social_commons_banquette.png",
+        "04_int_arched_study_booths.png",
+        "08_int_f1_ada_tiled_restroom.png",
+        "09_int_fitness_center_and_yoga.png",
+        "10_int_suite204_kitchen_living.png",
+        "11_int_suite204_double_bedroom.png",
+        "12_int_f5_corner_glass_study_loft.png"
+      ],
+      "summary": "Unarticulated primitive-box furniture/appliances, material mismatches, and structural rough spots across showcase interiors: boxy armchairs, rigid box curtains & mangled logo plaque (01_int..02_int); light-grey pendants & blocky banquette (03_int, 12_int); raised gapped floor planks, pale Booth 2-4 faces & cylindrical lamps (04_int); awkward lone-post restroom stall & cropped vanity (08_int); open ceiling/wall gap above gym mirrors, bare 4-pole racks, flat bench & missing dumbbells/yoga mats/ceiling lights (09_int); completely unarticulated flat-box kitchen cabinets, bare oven/dishwasher/microwave & prism sectional (10_int); blank cuboid dresser, blank under-bed box, missing upper bunk rail & pale mattresses (11_int).",
+      "required_fix": "1) Lobby (01_int..02_int): fix gold '3' logo directly on charcoal wall (no darker rectangle plaque), replace solid yellow box pillars with undulating pleated drapery panels, upgrade armchairs to rounded/channeled curved barrel chairs (dpd_int_lobby1.jpg). 2) Commons & F5 Loft (03_int, 12_int): make oversized dome pendants matte-black exteriors, articulate cushioned mustard banquette w/ throw pillows & refine F5 loft seating/decor. 3) Arched Booths (04_int): make cream geometric floor stripes flush in the charcoal tile floor, unify all 4 arched portal front faces to deep matte-black timber (dpd_int_booths.jpg), and replace white cylinders with warm spherical glass globe pendants on curved brass stems. 4) 1F ADA Restroom (08_int): tighten proportions to a crisp 2-stall architectural bay (Stall 2 enclosed w/ closed door + ADA Stall 1 open 65 deg framing sculpted toilet, flushometer, TP dispenser & dual chrome grab bars — zero isolated mid-room post), frame the full double-sink vanity, hollow bowls, chrome faucets, wide reflective mirror, soap/towel dispensers, waste bin & visible frosted privacy window in-shot. 5) Fitness/Yoga (09_int): seal wall floor-to-ceiling behind the gym mirror (eliminating the exposed upper gap!), add cross-braces/safety bars to squat racks, upholstered bench, 2-tier dumbbell rack, 4 yoga mats on oak floor & suspended linear LED ceiling lights. 6) Suite 204 (10_int..11_int): add crisp 3D Shaker panel doors/drawer fronts + matte-black pulls on kitchen cabinets, detail oven (4 burners, knobs, black glass window & handle), microwave & dishwasher (top black control bar + handle), articulate tufted cognac L-sectional cushions; add drawer fronts/cutout pulls on bedroom dresser & under-bed chests, upper bunk safety rail, deep quilted navy mattresses w/ blankets & desk laptop/lamp."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "minor",
+      "views": [
+        "13_cutaway_f1_amenity_and_courtyards.png",
+        "14_cutaway_f2_residential_plan.png"
+      ],
+      "summary": "Sparse NW/SW/NE corner bays & West Wing F1 Game/Community Kitchen lounge in cutaways without enclosed stair/elevator vertical circulation shafts matching the 4 rooftop bulkheads.",
+      "required_fix": "Add architectural stair/elevator core enclosures at the 4 shaft corners on F1 & F2 cutaways (aligned to the 4 rooftop bulkheads) and enrich the West Wing F1 Community Kitchen & Game Lounge (quartz island, billiards table, sectional & media wall) so both cutaways read as fully developed floor plans."
+    }
+  ],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 3049895,
+    "disk_blend_sha256": "bca7c71135562f4395a31547fd5eb00cbdf10632f0049e0a9b9b719193ed1cfe",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 26,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 381.0,
+    "renders_max_post_save_dt_s": 1997.6,
+    "independent_blender_check": {
+      "scene": "Building_massing_3rd_and_west_ffa3d05",
+      "collection": "Asset_massing_3rd_and_west_ffa3d05",
+      "objects": 29,
+      "meshes": 7,
+      "verts": 141156,
+      "faces": 114141,
+      "nan_verts": 0,
+      "lights_total": 22,
+      "lights_bad": 0,
+      "images_packed": 14,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_diff_overlaps": 0,
+      "sat_same_overlaps": 0,
+      "glass_faces_checked": 1976,
+      "blocked_glass_count": 0,
+      "bounds_bldg_min": [-1418.176, -105.2394, -0.18],
+      "bounds_bldg_max": [-1307.7224, -12.8208, 20.95],
+      "bounds_all_min": [-1427.5, -113.5, -0.18],
+      "bounds_all_max": [-1297.5, -3.5, 20.95]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_3rd_and_west_ffa3d05.blend verified independently as bca7c71135562f4395a31547fd5eb00cbdf10632f0049e0a9b9b719193ed1cfe (3,049,895 bytes), exact match to r01/fresh_open_check.json and board #336."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "31 SHA-256-indexed primary sources verified in audit/massing_3rd_and_west_ffa3d05/second_pass/sources/ including OSM way/1324500897, Esri z19 aerial + overlay, 5 June 2025 DJI drone captures (dpd_drone_01..05), 8 completed exterior photos, and 12 completed 2025 Discovery Park District interior photos."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "5 itemized finding groups (EXT-R1-1..2, INT-R1-1..3) identified directly from visual inspection of all 26 r01 PNGs against 2025 exterior & interior reference photography."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (7 meshes, 141,156 verts / 114,141 faces, 0 NaNs, 0/0 SAT overlaps, 0/1,976 blocked glazing outward & inward) AND 26/26 PNGs strictly post-date saved .blend (+381.0s..+1997.6s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_3rd_and_west_ffa3d05, Collection Asset_massing_3rd_and_west_ffa3d05, 22/22 invisible native Cycles AREA lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 14/14 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "14-vertex CCW G-shaped world footprint (building bounds X=[-1418.176, -1307.722], Y=[-105.239, -12.821], Z=[-0.18, 20.95]) accurately matches OSM way/1324500897 and manifest exterior_bounds_world_m with cantilevered V0/V1/V2 canopies and zero footprint regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
