@@ -1,0 +1,30 @@
+{
+  "asset_id": "massing_house_970455277_a3fb72a",
+  "building_name": "Alpha Omicron Pi (Phi Upsilon Chapter House)",
+  "verified_address": "242 S. Grant Street, West Lafayette, IN 47906",
+  "gis_feature_id": 929,
+  "gis_bldg_abbr": "PR88",
+  "osm_way_true": 970455222,
+  "osm_way_old_misattributed": 970455277,
+  "recommended_master_relocation_xy_m": [307.5, -753.6],
+  "old_master_placement_xy_m": [308.7021, -719.9723],
+  "local_coordinates": true,
+  "sources": [
+    {"id": "S01", "file": "krittenbrink_aoii_00_1-GRN7972-HDR-Dark-Pavement.jpg", "view": "Exterior SW oblique hero (S. Grant & Harrison)", "resolution": "1381x790"},
+    {"id": "S02", "file": "krittenbrink_aoii_01_3-GRN8025-HDR-Dark-Pavement.jpg", "view": "Exterior direct West front elevation (S. Grant St)", "resolution": "1381x790"},
+    {"id": "S03", "file": "krittenbrink_aoii_02_4-GRN7999-HDR.jpg", "view": "Exterior SE/East rear oblique & parking structure", "resolution": "1381x790"},
+    {"id": "S04", "file": "krittenbrink_aoii_03_5-DSC-5988.jpg", "view": "Exterior North/NW wicker outdoor lounge terrace", "resolution": "1381x790"},
+    {"id": "S05", "file": "krittenbrink_aoii_04_8-DSC-5789.jpg", "view": "Interior L1 Grand Marble & Antique-Mirror Foyer", "resolution": "1381x790"},
+    {"id": "S06", "file": "krittenbrink_aoii_05_11-DSC-5740.jpg", "view": "Interior L1 Sky-Blue Coffered Formal Dining Hall", "resolution": "1381x790"},
+    {"id": "S07", "file": "krittenbrink_aoii_06_13-DSC-5971.jpg", "view": "Interior L1 15-Lite Sliding Pocket Doors to Chapter Room", "resolution": "1381x790"},
+    {"id": "S08", "file": "krittenbrink_aoii_07_14-SC-5819.jpg", "view": "Interior L1 Deep-Teal Chapter Study & Plaid Reading Nook", "resolution": "1381x790"},
+    {"id": "S09", "file": "krittenbrink_aoii_08_16-DSC-6060.jpg", "view": "Interior Residential Lounge & 4-Level Grand Staircase", "resolution": "1381x790"},
+    {"id": "S10", "file": "krittenbrink_aoii_09_17-GRN7953-HDR.jpg", "view": "Interior Built-In White Bunk & 4-Desk Sorority Suite", "resolution": "1381x790"},
+    {"id": "S11", "file": "krittenbrink_aoii_10_19-GRN7944-HDR.jpg", "view": "Interior Seafoam-Teal Hex-Tile Communal Bathroom", "resolution": "1381x790"},
+    {"id": "S12", "file": "krittenbrink_aoii_11_20-DSC-5917.jpg", "view": "Interior Mailroom Cubbies & Coat Hook Mudroom", "resolution": "1381x790"},
+    {"id": "S13", "file": "aoii_official_01.jpg", "view": "West porch brick, white railing & red ALPHA OMICRON PI bench", "resolution": "1512x2016"},
+    {"id": "S14", "file": "aoii_official_02.jpg", "view": "West portico smooth limestone column, plinth & black carriage lantern", "resolution": "1536x2048"},
+    {"id": "S15", "file": "esri_z20_242_grant_fid929_overlay.png", "view": "Esri z20 aerial w/ 17-vertex FID 929 footprint overlay", "resolution": "720x720"},
+    {"id": "S16", "file": "google_z20_242_grant_fid929_overlay.png", "view": "Google z20 aerial w/ SE HVAC well & East parking deck", "resolution": "720x720"}
+  ]
+}
