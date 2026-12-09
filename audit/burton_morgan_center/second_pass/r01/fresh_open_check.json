@@ -1,0 +1,52 @@
+{
+  "asset_id": "burton_morgan_center",
+  "sha256": "648e742f805c629d50044aa869a5f064a54e68e510f3f556ebe322ff6c4e71bd",
+  "scene": "Scene",
+  "collections": [
+    "Asset_burton_morgan_center"
+  ],
+  "root_empty": [
+    "AssetRoot_burton_morgan_center"
+  ],
+  "mesh_count": 75,
+  "verts": 76416,
+  "faces": 29350,
+  "light_count": 54,
+  "bad_visible_lights": [],
+  "camera_count": 0,
+  "font_count": 0,
+  "material_count": 53,
+  "packed_images": [
+    "MRGN_Cafe_Menu",
+    "MRGN_Directory_Tex",
+    "MRGN_Lecture_Screen",
+    "MRGN_Lobby_Dedication",
+    "MRGN_Pitch_Screen",
+    "MRGN_Rug_Tex",
+    "MRGN_Sign_Exterior",
+    "MRGN_Whiteboard_Tex"
+  ],
+  "unpacked_images": [],
+  "libraries": [],
+  "bounds_local": {
+    "x": [
+      -15.8,
+      16.5
+    ],
+    "y": [
+      -32.6,
+      31.6
+    ],
+    "z": [
+      -0.24,
+      11.66
+    ]
+  },
+  "sat_diff_count": 0,
+  "sat_same_count": 0,
+  "sat_diff_top": [],
+  "sat_same_top": [],
+  "glazing_total_panes": 155,
+  "glazing_blocked_count": 0,
+  "glazing_blocked": []
+}
