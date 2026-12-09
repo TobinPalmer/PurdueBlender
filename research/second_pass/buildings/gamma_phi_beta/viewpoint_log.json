@@ -1,0 +1,74 @@
+{
+  "building_id": "gamma_phi_beta",
+  "registry_id": "R212",
+  "name": "Gamma Phi Beta — Delta Iota Chapter House",
+  "address": "810 David Ross Rd, West Lafayette, IN 47906",
+  "gis_fid": 759,
+  "bldg_abbr": "SOGFB",
+  "osm_way_id": 301841329,
+  "coordinates_wgs84": [40.433767, -86.925847],
+  "usgs_ground_elevation_m": 203.78,
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-1030.3176174569167, 706.9364654213132],
+  "footprint_area_geodesic_m2": 671.1901,
+  "principal_axes_deg": {
+    "u_ene": 24.4188,
+    "v_nnw": 114.4188
+  },
+  "sources": [
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/purdue_gis_FID759.json",
+      "type": "gis_footprint",
+      "provider": "Purdue ArcGIS BuildingShapesZip4 Layer 0 FID 759",
+      "coverage": "exact 12-vertex footprint"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/osm_way_301841329.json",
+      "type": "osm_cross_check",
+      "provider": "OpenStreetMap API v0.6 Way 301841329",
+      "coverage": "coordinate and site verification"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/usgs_epqs_ground_elev.json",
+      "type": "elevation",
+      "provider": "USGS EPQS",
+      "coverage": "203.78 m NAVD88"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/google_z20_aerial_gis_overlay.png",
+      "type": "aerial_overhead",
+      "provider": "Google Satellite z20 (3x3 stitched)",
+      "coverage": "roof deck, twin stair tower penthouses, mechanicals, walkways, GIS overlay"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/esri_z20_aerial_gis_overlay.png",
+      "type": "aerial_overhead",
+      "provider": "Esri World Imagery z20 (3x3 stitched)",
+      "coverage": "footprint alignment and overhang cross-check"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/bing_z19_aerial.png",
+      "type": "aerial_overhead",
+      "provider": "Microsoft Bing Maps Aerial z19 (3x3 stitched)",
+      "coverage": "roof standing seams, SSE entry canopy shadow, twin stair towers"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/official_delta_iota_house_fall_1979.jpg",
+      "type": "archival_exterior_oblique",
+      "provider": "Gamma Phi Beta International Archives (Fall 1979)",
+      "coverage": "overhanging silver ribbed roof fascia, rising fluted stair tower, dark L1 masonry base, continuous 2-story recessed window slots, matching ribbed entry canopy"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/crescent_fall_1979_p3-03.png",
+      "type": "archival_publication_and_interior_photo",
+      "provider": "The Crescent of Gamma Phi Beta, Fall 1979, p. 3",
+      "coverage": "Drogo G. Panich architecture + actual dining room reception photo showing wisteria mural, brass chandelier, woven chairs, rattan/peach/blue contemporary decor, Levolor blinds, Marimekko living quarters"
+    },
+    {
+      "file": "audit/gamma_phi_beta/second_pass/sources/panhellenic_gpb_2026.png",
+      "type": "modern_color_photo",
+      "provider": "Purdue Panhellenic Association (2026)",
+      "coverage": "current full-color exterior chocolate-bronze vertical ribbed steel siding, cream corner trim, bronze glazing, modern chapter identity"
+    }
+  ]
+}
