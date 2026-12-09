@@ -1,0 +1,329 @@
+{
+  "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend",
+  "asset_sha256": "13a263dc02102575cf6113bbe56ae45f541e1d201a47ff0117bbc06bf9bc1994",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -25.9706,
+      7.2947
+    ],
+    "y": [
+      2065.1077,
+      2112.9084
+    ],
+    "z": [
+      -0.0247,
+      8.1759
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_massing_redeemer_lutheran_church_2e5ce2f"
+    ],
+    "collections": [
+      "Asset_massing_redeemer_lutheran_church_2e5ce2f"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "redeemer_antependium_purple.png",
+      "redeemer_liturgical_banners.png",
+      "redeemer_luther_rose.png",
+      "redeemer_stained_glass_gable.png",
+      "redeemer_stained_glass_side.png"
+    ],
+    "bad_lights": [],
+    "lights_count": 19,
+    "mesh_count": 6,
+    "mesh_names": [
+      "RLC_Ext_Glazing_Doors",
+      "RLC_Ext_Roof_Trim",
+      "RLC_Ext_Shell",
+      "RLC_Int_Sanctuary_Furnishings",
+      "RLC_Int_Structure",
+      "RLC_Int_Wings_Furnishings"
+    ],
+    "total_verts": 32758
+  },
+  "materials_total": 66,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 53205,
+    "elapsed_s": 0.22,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 124,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 1,
+          "oppN": 101,
+          "samples": [
+            {
+              "obj1": "RLC_Ext_Roof_Trim",
+              "mat1": "RLC_Satin_Aluminum",
+              "obj2": "RLC_Ext_Roof_Trim",
+              "mat2": "RLC_Satin_Aluminum",
+              "dist_mm": 0.65,
+              "area_m2": 0.00014,
+              "xyz": [
+                -13.7,
+                2069.07,
+                4.96
+              ]
+            }
+          ]
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 124,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 1,
+          "oppN": 101,
+          "samples": [
+            {
+              "obj1": "RLC_Ext_Roof_Trim",
+              "mat1": "RLC_Satin_Aluminum",
+              "obj2": "RLC_Ext_Roof_Trim",
+              "mat2": "RLC_Satin_Aluminum",
+              "dist_mm": 0.65,
+              "area_m2": 0.00014,
+              "xyz": [
+                -13.7,
+                2069.07,
+                4.96
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 2893,
+    "inverted_total": 0,
+    "non_manifold_edges": 639,
+    "samples": []
+  },
+  "floating": {
+    "floating_gt_18mm": 0,
+    "floating_gt_25mm": 0,
+    "samples_18mm": []
+  },
+  "glazing_uvs_and_sky": {
+    "large_glazing_panes_checked": 176,
+    "blocked_glazing_count": 16,
+    "blocked_samples": [
+      {
+        "idx": 229,
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -15.8,
+          2072.13,
+          4.54
+        ]
+      },
+      {
+        "idx": 477,
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -11.4,
+          2069.06,
+          4.55
+        ]
+      },
+      {
+        "idx": 579,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -6.27,
+          2088.94,
+          2.49
+        ]
+      },
+      {
+        "idx": 583,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -5.29,
+          2089.36,
+          2.56
+        ]
+      },
+      {
+        "idx": 669,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -4.2,
+          2089.82,
+          2.62
+        ]
+      },
+      {
+        "idx": 673,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -3.22,
+          2090.24,
+          2.69
+        ]
+      },
+      {
+        "idx": 759,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -2.13,
+          2090.7,
+          2.75
+        ]
+      },
+      {
+        "idx": 763,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -1.15,
+          2091.12,
+          2.82
+        ]
+      },
+      {
+        "idx": 849,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          1.87,
+          2087.96,
+          2.8
+        ]
+      },
+      {
+        "idx": 853,
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          1.78,
+          2086.9,
+          2.74
+        ]
+      }
+    ],
+    "uv_image_quads_total": 174,
+    "uv_image_quads_mirrored": 48,
+    "uv_mirrored_samples": [
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -15.98,
+          2072.53,
+          4.47
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -15.97,
+          2072.54,
+          4.47
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -16.35,
+          2073.39,
+          4.31
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -16.33,
+          2073.39,
+          4.31
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -16.71,
+          2074.23,
+          4.16
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -16.69,
+          2074.24,
+          4.16
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -17.08,
+          2075.08,
+          4.0
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Gable",
+        "xyz": [
+          -17.06,
+          2075.09,
+          4.0
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -6.04,
+          2089.05,
+          2.5
+        ]
+      },
+      {
+        "obj": "RLC_Ext_Glazing_Doors",
+        "mat": "RLC_StainedGlass_Side",
+        "xyz": [
+          -6.04,
+          2089.03,
+          2.5
+        ]
+      }
+    ],
+    "direct_sky_leaks_count": 0,
+    "direct_sky_leaks": []
+  }
+}
