@@ -1,0 +1,42 @@
+{
+  "blend_path": "C:/Users/Tobin/Documents/Blender/PurdueMap\\modular\\buildings\\massing_house_301841609_c6c9ac4.blend",
+  "blend_bytes": 2048603,
+  "asset_sha256": "66428534f78f6e7ef878132efe232f7191e9d6990eaf505238ca224b9cdbadbf",
+  "scene_name": "Building_massing_house_301841609_c6c9ac4",
+  "collection_ok": true,
+  "mesh_objects": 8,
+  "total_verts": 71268,
+  "total_faces": 45928,
+  "light_count": 23,
+  "bad_visible_lights": 0,
+  "leaked_cameras": 0,
+  "leaked_fonts": 0,
+  "external_libraries": 0,
+  "unpacked_images": 0,
+  "packed_images": 14,
+  "stray_objects": 0,
+  "nan_verts": 0,
+  "glazing_quads": 77,
+  "blocked_glazing_outward": 0,
+  "blocked_glazing_inward": 0,
+  "blocked_glazing": 0,
+  "blocked_samples": [],
+  "exterior_pokes": 0,
+  "poke_samples": [],
+  "sat_overlaps": 0,
+  "building_bounds_world_m": {
+    "x": [
+      -929.298,
+      -879.03
+    ],
+    "y": [
+      800.97,
+      865.722
+    ],
+    "z": [
+      -0.06,
+      8.05
+    ]
+  },
+  "PASS_ALL": true
+}
