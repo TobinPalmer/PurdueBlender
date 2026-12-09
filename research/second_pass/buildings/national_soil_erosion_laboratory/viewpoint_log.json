@@ -1,0 +1,217 @@
+{
+  "building_id": "national_soil_erosion_laboratory",
+  "building_name": "National Soil Erosion Research Laboratory (NSERL / SOIL)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "local_coordinate_note": "Positions in local asset frame (metres, +X east, +Y north, +Z above perimeter reference datum G_REF = 188.30 m NAVD88; East Plaza = 188.28 m, West Service Apron = 188.30 m, North High-Bay Lawn = 188.33 m, South Parking Drive = 187.79 m). Multiple crops or zoom levels of one photograph/panorama are counted as a single camera station per research_standard.md.",
+  "viewpoints": [
+    {
+      "view_id": "VP01",
+      "source_id": "S01 / S02",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s01_east_main_entrance_2018_closeup.jpg",
+      "type": "ground_photograph_contemporary_color_highres",
+      "capture_date": "ca. Summer 2017 - Feb 2018",
+      "camera_position_local_m": [39.7, 5.6, 1.55],
+      "view_direction_bearing_deg": 272,
+      "distance_m": 7.5,
+      "focal_length_mm_equiv": 28,
+      "perspective": "eye_level_frontal_architectural_closeup",
+      "faces_visible": [
+        "East Main Entrance Pavilion facade (V08-V09, spanning Y=+0.1 m to Y=+10.5 m of the 12.882 m wall)"
+      ],
+      "visibility_limits": "High-resolution (2048x1367, 188.2 px/m brick gauge) close-up resolving brick bond, mortar, coping cap, 2 expansion joints, all 4 brushed-aluminum sign lines, 2.70x2.26 m recessed alcove & bronze storefront, round concrete planter, and 2003 ASAE USLE plaque; crops ~1.6 m south of north corner V08 and obscures lower base corners behind two ornamental shrubs."
+    },
+    {
+      "view_id": "VP02",
+      "source_id": "S03",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s03_usda_ars_official_east_pavilion_and_drop_tower.jpg",
+      "type": "ground_photograph_official_color",
+      "capture_date": "ca. late 1990s - 2000s (pre-2018 sign update)",
+      "camera_position_local_m": [54.0, 1.5, 1.6],
+      "view_direction_bearing_deg": 284,
+      "distance_m": 22.5,
+      "focal_length_mm_equiv": 50,
+      "perspective": "eye_level_ese_to_wnw_medium_oblique",
+      "faces_visible": [
+        "East Main Entrance Pavilion full 12.882 m width (V08-V09)",
+        "East Pavilion North Return (V07-V08, upper portion behind blossoming tree)",
+        "Southeast Setback Elevation northern portion (V10-V01)",
+        "M3 Square Brick Rainfall Simulator Drop Tower (East & North faces + coping + lightning rod)",
+        "M1 West High-Bay Hydraulics Wing upper east step silhouette"
+      ],
+      "visibility_limits": "Low-resolution official web banner (384x162 native) taken prior to the 2018 brushed-aluminum signage update and circular planter installation; lower half of V07-V08 is screened by a blossoming crabapple/redbud tree."
+    },
+    {
+      "view_id": "VP03",
+      "source_id": "S04 (top-left)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
+      "type": "street_level_capture_contemporary_leafoff",
+      "capture_date": "2026-03",
+      "camera_position_local_m": [-72.0, 44.0, 2.5],
+      "view_direction_bearing_deg": 152,
+      "distance_m": 46.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "ground_nnw_to_sse_oblique_from_harrison_st",
+      "faces_visible": [
+        "North High-Bay Elevation (V03-V04, upper solid red-brown brick & dark-bronze coping)",
+        "West High-Bay Elevation northern portion (V02-V03, above 7-tree arborvitae screen)",
+        "M3 Square Brick Rainfall Simulator Drop Tower (North & West faces + dark-bronze coping)"
+      ],
+      "visibility_limits": "Lower ~3.5 m of NW corner is screened by the 7 upright columnar arborvitaes bordering the West Chiller Yard and by Hockmeyer Hall's NE NMR wing on the right."
+    },
+    {
+      "view_id": "VP04",
+      "source_id": "S04 (top-right)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
+      "type": "street_level_capture_service_drive",
+      "capture_date": "2019-08",
+      "camera_position_local_m": [-56.0, 38.0, 2.5],
+      "view_direction_bearing_deg": 168,
+      "distance_m": 28.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "ground_n_to_s_service_drive_oblique",
+      "faces_visible": [
+        "West Chiller & Equipment Yard chain-link enclosure",
+        "West High-Bay upper brick parapet (V02-V03)",
+        "M3 Rainfall Simulator Drop Tower upper brick mass"
+      ],
+      "visibility_limits": "Leaf-on summer foliage and a temporary white construction/storage trailer (since removed by 2023) partially screen the lower West High-Bay wall."
+    },
+    {
+      "view_id": "VP05",
+      "source_id": "S04 (bottom-left)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
+      "type": "street_level_capture_contemporary_leafoff",
+      "capture_date": "2026-03",
+      "camera_position_local_m": [-98.0, -78.0, 2.5],
+      "view_direction_bearing_deg": 50,
+      "distance_m": 84.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "ground_sw_to_ne_oblique_past_hockmeyer",
+      "faces_visible": [
+        "Southwest High-Bay Corner (V02)",
+        "West High-Bay southern brick wall (V02-V03) & SW sunken loading dock yellow bollards",
+        "South High-Bay brick segment western corner (V02-S3)"
+      ],
+      "visibility_limits": "Viewed through bare winter branches of young deciduous street trees at ~84 m distance; central/eastern South wall extends past the right frame edge."
+    },
+    {
+      "view_id": "VP06",
+      "source_id": "S04 (bottom-right)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
+      "type": "street_level_capture_context",
+      "capture_date": "2022-07",
+      "camera_position_local_m": [42.0, 38.0, 2.5],
+      "view_direction_bearing_deg": 135,
+      "distance_m": 45.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "ground_nw_to_se_street_corridor_context",
+      "faces_visible": [
+        "South Russell Street / Ahlers Drive east-side streetscape opposite NSERL"
+      ],
+      "visibility_limits": "Looks SE toward Creighton Hall (270 S. Russell St) from the Harrison/Russell intersection, establishing street curb, sidewalk, and vertical scale context opposite NSERL (275 S. Russell St)."
+    },
+    {
+      "view_id": "VP07",
+      "source_id": "S05 / S07",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s05_igio_2013_3inch_ortho_calibrated_local_grid.jpg",
+      "type": "aerial_orthophoto_3inch_leafoff",
+      "capture_date": "Spring 2013",
+      "camera_position_local_m": [-25.0, -40.0, 1400.0],
+      "view_direction_bearing_deg": 20,
+      "distance_m": 1401.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "near_nadir_3inch_orthophoto",
+      "faces_visible": [
+        "All 3 white TPO roof planes (M1, M2, M3), dark-bronze parapet copings, and L-shaped seam (V05-S1-S2-S3)",
+        "All rooftop mechanical equipment, 37 small roof drain/vent curbs, and crossover ladder",
+        "All 4 perimeter concrete aprons, sidewalks, West Chiller Yard (8-fan skid), SW sunken dock, and East Plaza"
+      ],
+      "visibility_limits": "Near-nadir overhead geometry provides +-0.10 m planimetric accuracy; vertical wall faces are foreshortened and North walls cast ~3.5-5.5 m shadows."
+    },
+    {
+      "view_id": "VP08",
+      "source_id": "S06 / S07",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s06_igio_2023_3inch_ortho_south_oblique_and_context.jpg",
+      "type": "aerial_orthophoto_3inch_south_slant",
+      "capture_date": "Spring 2023",
+      "camera_position_local_m": [0.0, -260.0, 1400.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1424.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "off_nadir_south_to_north_slant_orthophoto",
+      "faces_visible": [
+        "Complete South Elevation (V01-V02, 52.731 m) in sunlit foreshortened oblique",
+        "Complete East Pavilion South Return (V09-V10, 10.892 m) in sunlit foreshortened oblique",
+        "All current 2023 white TPO roof planes, diamond drainage crickets, and rooftop units"
+      ],
+      "visibility_limits": "Steep (~10.5 deg off-nadir) south-to-north slant clearly proves absence of windows across V01-V02 and V09-V10 and locates step S3 and the X=-5.2 m South Exit, but cannot resolve fine brick mortar texture on vertical walls."
+    },
+    {
+      "view_id": "VP09",
+      "source_id": "S07 (left column)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s07_multi_epoch_orthos_and_4wall_zooms_2005_2023.jpg",
+      "type": "aerial_orthophoto_6inch_leafoff",
+      "capture_date": "Spring 2005",
+      "camera_position_local_m": [90.0, -80.0, 1400.0],
+      "view_direction_bearing_deg": 312,
+      "distance_m": 1405.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "near_nadir_slight_se_slant_orthophoto",
+      "faces_visible": [
+        "Pre-renovation dark grey/black EPDM roof planes & 3 diamond drainage crickets",
+        "Slight east-slant glimpse of East Pavilion (V08-V09) & SE Setback Wall (V10-V01)",
+        "SW sunken loading dock concrete retaining walls & West Chiller Yard"
+      ],
+      "visibility_limits": "6-inch resolution (~15 cm/px); shows pre-2013 dark EPDM roof membrane (superseded by current white TPO in S05/S06)."
+    },
+    {
+      "view_id": "VP10",
+      "source_id": "S08",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s08_esri_z20_campus_precinct_and_gis_osm_map.jpg",
+      "type": "aerial_tile_mosaic_zoom20",
+      "capture_date": "2023 mosaic",
+      "camera_position_local_m": [0.0, 0.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "nadir_precinct_mosaic",
+      "faces_visible": [
+        "Full NSERL roof plan and surrounding Hockmeyer / Herrick / Creighton / Lot 51-52 block"
+      ],
+      "visibility_limits": "Zoom-20 tile resolution (~15 cm/px); overhead view only."
+    },
+    {
+      "view_id": "VP11",
+      "source_id": "S09",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s09_lidar_3dep_2018_ql2_dsm_and_sections.jpg",
+      "type": "airborne_lidar_point_cloud_ql2",
+      "capture_date": "2018-04-20",
+      "camera_position_local_m": [0.0, 0.0, 1000.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1000.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "3d_point_cloud_dsm_and_orthogonal_sections",
+      "faces_visible": [
+        "3D elevations of M1 (+7.30 m deck / +7.65 m coping), M2 (+5.35 m deck / +5.68 m coping), M3 Drop Tower (+11.76 m deck / +12.02 m coping), 11 rooftop equipment clusters, West Chiller skid, and perimeter ground grades"
+      ],
+      "visibility_limits": "QL2 point spacing (~0.55 m nominal, +-0.08 m vertical RMSE) measures horizontal roof decks, parapets, and major mechanical units accurately, but does not sample vertical doorway cutouts beneath overhangs."
+    },
+    {
+      "view_id": "VP12",
+      "source_id": "S10 (right column)",
+      "file": "audit/national_soil_erosion_laboratory/second_pass/sources/s10_earchives_bot_1980_and_discovery_park_aerials.jpg",
+      "type": "aerial_oblique_archival_color",
+      "capture_date": "2004-07-24 (pb:2710) & 2008-03-21 (pb:2830)",
+      "camera_position_local_m": [40.0, 120.0, 260.0],
+      "view_direction_bearing_deg": 235,
+      "distance_m": 300.0,
+      "focal_length_mm_equiv": null,
+      "perspective": "elevated_ne_to_sw_campus_aerial_oblique",
+      "faces_visible": [
+        "West Discovery Park site context immediately west/northwest of NSERL prior to Hockmeyer Hall completion"
+      ],
+      "visibility_limits": "Airplane wing in pb:2710 masks NSERL itself in the lower-right foreground while documenting the flat terrain datum and adjacent Discovery Park context."
+    }
+  ]
+}

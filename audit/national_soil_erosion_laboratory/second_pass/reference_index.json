@@ -1,0 +1,424 @@
+{
+  "building_id": "national_soil_erosion_laboratory",
+  "building_name": "National Soil Erosion Research Laboratory (NSERL / SOIL)",
+  "official_codes": [
+    "SOIL",
+    "NSERL",
+    "Building 1196",
+    "4000-WOTH-1196"
+  ],
+  "addresses": [
+    "275 South Russell Street, West Lafayette, IN 47907-2077 (USDA-ARS Official Address & Facade Lettering)",
+    "Russell Street, West Lafayette, IN 47907-2077 (Purdue GIS BuildingShapesZip4 FID 242 / Live FID 557; corridor south of Harrison St now signed Ahlers Drive in OSM)"
+  ],
+  "rank": 148,
+  "owner": "Rossen",
+  "mode": "exterior_only",
+  "compiled": "2026-12-09",
+  "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) centered on the Purdue GIS FID 242 / FID 557 bounding-box midpoint at campus world XY = [-548.283, -674.398] m (exact [-548.283393, -674.397642] m; lat 40.4213265, lon -86.9201648). Reference perimeter ground datum G_REF = 188.30 m NAVD88 (East Plaza = 188.28 m, West Service Apron = 188.30 m, North High-Bay Lawn = 188.33 m, South Parking Drive = 187.79 m; GIS Elevation = 617.8 ft = 188.31 m).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "2018 NSERL Visitor Group Photograph at East Main Entrance Pavilion (275 South Russell Street)",
+      "url": "https://ppgta.ufms.br/files/2018/02/Grupo-Purdue.jpg",
+      "secondary_url": "origin/master:audit/batchC_national_soil_erosion/purdue_researchers_at_nserl_exterior.jpg",
+      "provider": "UFMS PPGTA / Purdue NSERL Visiting Researchers Archive (retained in origin/master first-pass audit)",
+      "author_license": "Public academic institutional news photograph (downscaled from 2048x1367 archival copy)",
+      "retrieval_date": "2026-10-24 / verified via git show 2026-12-09",
+      "capture_date": "ca. Summer 2017 - Feb 2018",
+      "faces": [
+        "East Main Entrance Pavilion (V08-V09, 12.882 m wide facade facing S. Russell St)"
+      ],
+      "features": "High-resolution (2048x1367 original, 188.2 px/m vertical & 189.5 px/m horizontal modular brick gauge) frontal eye-level photograph of the East Main Entrance Pavilion (V08-V09): variegated dark red-brown running-bond brick with pale buff-grey mortar, two vertical sealant expansion joints (CJ-1 at Y=+0.52m, CJ-2 at Y=+4.90m), dark-bronze sheet-metal parapet coping, 4-line brushed satin cast-aluminum pin-mounted signage ('NATIONAL SOIL EROSION RESEARCH LABORATORY' / 'AGRICULTURAL RESEARCH SERVICE' / 'U.S. DEPARTMENT OF AGRICULTURE' + '275 SOUTH RUSSELL STREET'), 2.70 m x 2.26 m deeply recessed (~1.80 m) entrance alcove with dark-bronze aluminum double glazed doors, sidelights and transom, circular exposed-aggregate flower planter, V-forked concrete walk, yew hedge, and slanted concrete pedestal bearing the 2003 ASAE USLE Historic Landmark bronze plaque.",
+      "viewpoint": {
+        "position_local_m": [
+          39.7,
+          5.6,
+          1.55
+        ],
+        "heading_deg": 272,
+        "height_m": 1.55,
+        "distance_m": 7.5,
+        "perspective": "near_frontal_eye_level_closeup"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s01_east_main_entrance_2018_closeup.jpg",
+      "dimensions_px": [
+        1600,
+        1068
+      ],
+      "bytes": 750845,
+      "sha256": "a5dcb9298d44704084af95c8ed58d0254de903937455ac4dfb0effb476c538b1"
+    },
+    {
+      "id": "S02",
+      "title": "Photogrammetric Brick-Course & Signage Calibration Overlay on S01 (188.2 px/m Gauge)",
+      "url": "origin/master:audit/batchC_national_soil_erosion/purdue_researchers_at_nserl_exterior.jpg",
+      "provider": "Derived photogrammetric measurement sheet on S01 (2048x1367 original)",
+      "author_license": "Research measurement overlay on S01",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2017-2018",
+      "faces": [
+        "East Main Entrance Pavilion (V08-V09)"
+      ],
+      "features": "Autocorrelation-verified modular brick ruler (3 courses = 0.2032 m = 38.25 px -> 188.24 px/m vertical; 2 stretchers = 0.4064 m = 77.0 px -> 189.47 px/m horizontal) establishing: East Pavilion brick top Z = +5.59 m, dark-bronze coping top Z = +5.74 m (matching 3DEP LiDAR +5.68 m within 6 cm), recessed alcove 2.70 m W x 2.26 m H at Y = [+4.90, +7.60] m, Line 1 width 9.40 m / height 0.255 m at Z = +4.42 m, Lines 2-3 width 3.93/3.81 m / height 0.154 m at Z = +3.96/+3.66 m, Line 4 ('275 SOUTH RUSSELL STREET') width 2.41 m / height 0.106 m at Z = +2.77 m.",
+      "viewpoint": {
+        "position_local_m": [
+          39.7,
+          5.6,
+          1.55
+        ],
+        "heading_deg": 272,
+        "height_m": 1.55,
+        "distance_m": 7.5,
+        "perspective": "calibrated_photogrammetric_overlay"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s02_east_entrance_photogrammetric_calibration.jpg",
+      "dimensions_px": [
+        1600,
+        1068
+      ],
+      "bytes": 781877,
+      "sha256": "c312b7d87b43860d415639eafafbedfc06f8d02478492fbcddcfb3d8beef702d"
+    },
+    {
+      "id": "S03",
+      "title": "USDA-ARS Official NSERL Entrance Oblique (lab2.jpg) & Indoor Hydraulics/Rainfall Reference Sheet",
+      "url": "https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/main/",
+      "media_url": "https://www.ars.usda.gov/ARSUserFiles/50201000/lab2.jpg",
+      "secondary_url": "https://www.ars.usda.gov/oc/images/photos/apr97/k7567-11/",
+      "provider": "U.S. Department of Agriculture, Agricultural Research Service (USDA-ARS)",
+      "author_license": "U.S. Federal Government public domain work (17 U.S.C. 105)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. late 1990s - 2000s (lab2.jpg, pre-2018 sign update); April 1997 (k7567-11); 2026 (banner)",
+      "faces": [
+        "East Main Entrance Pavilion full width (V08-V09)",
+        "East Pavilion North Return (V07-V08)",
+        "Southeast Setback Wall northern portion (V10-V01)",
+        "M3 Square Brick Rainfall Simulator Drop Tower (East & North faces)",
+        "M1 West High-Bay Hydraulics Wing upper east silhouette"
+      ],
+      "features": "Decisive wide eye-level oblique from South Russell Street proving: (1) the Main Entrance & USDA-ARS lettering sit on the projecting 12.88 m East Pavilion (V08-V09), NOT on the South parking lot wall; (2) V08-V09, V07-V08, and V10-V01 are 100% windowless red-brown brick with dark-bronze parapet coping; (3) the M3 Rainfall Drop Tower (+12.02 m) is clad in matching windowless red-brown brick with dark-bronze coping and an east corner lightning rod/conduit; (4) historical 4-line centered sign ('NATIONAL SOIL EROSION LABORATORY' / 'AGRICULTURAL RESEARCH SERVICE' / 'OF THE' / 'U.S. DEPARTMENT OF AGRICULTURE') superseded by the 2018 'RESEARCH' + '275 SOUTH RUSSELL STREET' brushed-aluminum lettering in S01; and (5) indoor hydraulics flume (K7567-11) & simulated-rainfall soil-box testing (carousel-New-2s.jpg).",
+      "viewpoint": {
+        "position_local_m": [
+          54.0,
+          1.5,
+          1.6
+        ],
+        "heading_deg": 284,
+        "height_m": 1.6,
+        "distance_m": 22.5,
+        "perspective": "eye_level_ese_to_wnw_wide_oblique"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s03_usda_ars_official_east_pavilion_and_drop_tower.jpg",
+      "dimensions_px": [
+        1600,
+        1020
+      ],
+      "bytes": 296637,
+      "sha256": "688e904a339c7f36b362ef5b62afb651361234b78003609da3d17ac46fd74056"
+    },
+    {
+      "id": "S04",
+      "title": "Repository Hockmeyer Hall & Creighton Hall Street View Captures (North, West, SW & Russell/Ahlers Context)",
+      "url": "origin/master:audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_05_north_harrison_west.jpg",
+      "secondary_url": "origin/master:audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_07_se_discovery_park.jpg",
+      "provider": "Existing repository audit captures in origin/master (Hockmeyer sv_05, sv_07, sv_09; Creighton sv_04; read via git show per AGENT_BRIEF.md section 6)",
+      "author_license": "Repository cross-audit reference (archived Street View captures; zero external undocumented requests)",
+      "retrieval_date": "2026-12-09 (read via git show from origin/master)",
+      "capture_date": "2026-03 leaf-off (sv_05, sv_07); 2019-08 (sv_09); 2022-07 (Creighton sv_04)",
+      "faces": [
+        "North High-Bay Elevation (V03-V04)",
+        "West High-Bay Elevation (V02-V03) & SW Corner (V02)",
+        "M3 Rainfall Simulator Drop Tower (North & West faces)",
+        "West Chiller Yard, 7-tree arborvitae screen & SW sunken loading dock bollards"
+      ],
+      "features": "Three independent ground-level stations west, northwest, and southwest of NSERL plus one northeast street-corridor station: (1) sv_05 (March 2026 leaf-off on Harrison St) directly resolves the windowless red-brown brick North/West High-Bay parapet (+7.65 m dark-bronze coping), the +12.02 m square brick Drop Tower rising behind it, and the 7 upright columnar arborvitaes screening the West Chiller Yard; (2) sv_09 (2019 service drive between Hockmeyer & NSERL) shows the fenced West Chiller/Storage Yard, West High-Bay roofline, and Drop Tower; (3) sv_07 (March 2026 leaf-off from Discovery Park south of Hockmeyer) confirms the windowless red-brown brick SW High-Bay corner (V02) and yellow pipe bollards around the SW sunken loading dock.",
+      "viewpoint": {
+        "position_local_m": [
+          -72.0,
+          44.0,
+          2.5
+        ],
+        "heading_deg": 152,
+        "height_m": 2.5,
+        "distance_m": 46.0,
+        "perspective": "multi_station_eye_level_perimeter_sheet"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s04_repo_hockmeyer_street_views_north_west_sw.jpg",
+      "dimensions_px": [
+        1600,
+        1160
+      ],
+      "bytes": 310961,
+      "sha256": "32e128a47f964ffde518c5db647946b972ddf6783eac5daa555fbc6511c2b6fc"
+    },
+    {
+      "id": "S05",
+      "title": "Indiana GIO 2013 3-Inch Leaf-Off Orthophoto with Calibrated 5 m Local Grid & FID 242/557 Vertices",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2011_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (Tippecanoe County 2013 3-inch tile in2013_29971883_03) + Purdue GIS",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "faces": [
+        "All roof planes (M1, M2, M3), dark-bronze parapet copings & L-shaped step seam (V05-S1-S2-S3)",
+        "All rooftop mechanical equipment, structural vent grids & crossover ladder",
+        "Perimeter sidewalks, door aprons, West Chiller Yard & SW sunken loading dock"
+      ],
+      "features": "Ultra-sharp (~7.6 cm/px native 3-in) leaf-off orthophoto calibrated to the 5 m local (X, Y) coordinate grid, establishing within +-0.10 m: (1) exact alignment of all 10 Purdue GIS vertices V01..V10 (-1.99 deg clockwise rotation); (2) the L-shaped M1/M2 step parapet V05(-9.22,+15.78) -> S1(-10.30,-15.38) -> S2(-20.80,-15.02) -> S3(-21.11,-23.88); (3) M3 Drop Tower plan X=[-14.00,-9.70] m, Y=[-1.55,+2.85] m; (4) 19 small grey square roof vent caps in 3 N-S structural columns on M1 + 18 drain/vent caps on M2 + all rooftop exhaust blowers/HVAC skids + steel ladder at (-20.8,-16.2) m; and (5) exact door-apron intersections at East Main Entry (Y=+6.25m), North Re-Entrant Entry (V05), South Service Exit (X=-5.2m), and West High-Bay Overhead/Service/Dock doors.",
+      "viewpoint": {
+        "position_local_m": [
+          -25.0,
+          -40.0,
+          1400.0
+        ],
+        "heading_deg": 20,
+        "height_m": 1400.0,
+        "distance_m": 1401.0,
+        "perspective": "calibrated_nadir_3inch_orthophoto"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s05_igio_2013_3inch_ortho_calibrated_local_grid.jpg",
+      "dimensions_px": [
+        1600,
+        1264
+      ],
+      "bytes": 399502,
+      "sha256": "ad198e3a9cef92eef0dd276e34159f6cd70ec33022c04ddc84ea94e5fec17772"
+    },
+    {
+      "id": "S06",
+      "title": "Indiana GIO 2023 3-Inch Leaf-Off Orthophoto — South-Slant Facade Exposure & Campus Precinct Context",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "secondary_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (2023 3-inch / 6-inch Tippecanoe County leaf-off ortho)",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "faces": [
+        "Full South Elevation (V01-V02, 52.731 m) in sunlit off-nadir S->N slant",
+        "East Entrance Pavilion South Return (V09-V10, 10.892 m) in sunlit off-nadir slant",
+        "All current 2023 white TPO roof planes, diamond drainage crickets & rooftop equipment"
+      ],
+      "features": "Camera position south of NSERL exposes the entire sunlit 52.731 m South Elevation (V01-V02) and 10.892 m East Pavilion South Return (V09-V10), proving directly that BOTH walls are 100% solid windowless red-brown brick (zero windows on any level), resolving the vertical brick roofline step at S3 (X=-21.11 m) between M1 (+7.65 m) and M2 (+5.68 m), the white utility panel/pad at X=-14.8 m, and the South Service Exit doorway at the sidewalk T-junction (X=-5.2 m).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -260.0,
+          1400.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1400.0,
+        "distance_m": 1424.0,
+        "perspective": "off_nadir_south_slant_3inch_orthophoto"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s06_igio_2023_3inch_ortho_south_oblique_and_context.jpg",
+      "dimensions_px": [
+        1600,
+        1120
+      ],
+      "bytes": 269496,
+      "sha256": "f00edf809778690e4d4d0b7a92db21806d532c54b3c6eaa72dacfc4dd19fc8d9"
+    },
+    {
+      "id": "S07",
+      "title": "Multi-Epoch Indiana GIO Orthophoto Comparison & 4-Wall High-Magnification Slant Strips (2005, 2013, 2023)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Indiana Geographic Information Office (2005 6-in, 2013 3-in, and 2023 3-in ImageServers)",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2005, Spring 2013, Spring 2023",
+      "faces": [
+        "South, North, West, and East perimeter walls & site aprons",
+        "2005 dark EPDM vs 2013-2023 white TPO roof transition"
+      ],
+      "features": "Side-by-side 4-wall zoom comparison proving: (1) complete footprint and massing invariance from 2005 to 2023; (2) full re-roofing between 2005 and 2013 from dark grey/black EPDM to bright white TPO membrane with dark-bronze sheet-metal coping; (3) absence of window sills, window light-wells, or glazing reflections along North (V03-V07), East-South (V10-V01), South (V01-V02), and West (V02-V03); and (4) West Chiller Yard evolution (white trailer removed between 2019 and 2023 while the 8-fan chiller skid and 7-tree arborvitae hedge remain permanent).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1400.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1400.0,
+        "distance_m": 1400.0,
+        "perspective": "multi_epoch_4wall_magnification_sheet"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s07_multi_epoch_orthos_and_4wall_zooms_2005_2023.jpg",
+      "dimensions_px": [
+        1422,
+        1600
+      ],
+      "bytes": 388923,
+      "sha256": "bb998e3645d3580dc5119dc486ddd14a76ba39534e0bc08c32165aea6db34af3"
+    },
+    {
+      "id": "S08",
+      "title": "Esri World Imagery Zoom-20 Tile Mosaic & Decomposed Structural Plan Diagram (FID 242 / Live FID 557)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "secondary_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Esri World Imagery + Purdue University GIS + OpenStreetMap Overpass",
+      "author_license": "Esri academic research citation + Purdue GIS + ODbL",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023 mosaic / live 2026-12-09 GIS & OSM query",
+      "faces": [
+        "All 10 GIS edges (V01-V10), M1/M2/M3 decomposition, and out-of-footprint exclusions"
+      ],
+      "features": "Pairs the Zoom-20 Esri World Imagery precinct mosaic with an exact local-coordinate CAD decomposition of FID 242 / live FID 557 (2,453.31 m2), showing M1 West High-Bay (+7.30 m deck / +7.65 m coping), M2 1-Story Lab/Office & East Pavilion (+5.35 m deck / +5.68 m coping), M3 Drop Tower (+11.76 m deck / +12.02 m coping), all 6 exterior door/dock positions, and the 3 out-of-ring features excluded from the building mesh (West Chiller Yard, SW Sunken Dock retaining walls, East Plaza planter & USLE plaque).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "nadir_mosaic_and_architectural_plan_diagram"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s08_esri_z20_campus_precinct_and_gis_osm_map.jpg",
+      "dimensions_px": [
+        1600,
+        920
+      ],
+      "bytes": 212746,
+      "sha256": "8becc988e5dc3319220bf8f06d66603ec25d234e6087922524c4c8e570280aa8"
+    },
+    {
+      "id": "S09",
+      "title": "Indiana 2018 3DEP QL2 LiDAR Point-Cloud Segmentation & E-W / N-S Elevation Cross-Sections",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+      "secondary_url": "https://gisdata.in.gov/server/rest/services/Indiana_Statewide_3DEP_Lidar_Dates/MapServer/4",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP Statewide LiDAR 2018 (QL2 COPC)",
+      "author_license": "U.S. Geological Survey / State of Indiana public domain CC0 elevation data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-04-20 (EPSG:2968 NAD83 HARN Indiana West ftUS, NAVD88 Geoid12B ftUS)",
+      "faces": [
+        "All 3 roof decks (M1, M2, M3), parapet copings, rooftop HVAC/exhaust units, West Chiller skid, and perimeter bare-earth terrain"
+      ],
+      "features": "Direct segmentation of 68,158 QL2 LiDAR points (replacing the coarse 5-ft DSM raster from first pass): establishes G_REF = 188.30 m NAVD88 (+-0.05 m across East/West/North), M2 1-story flat deck = +5.35 m (n=3,064, p10=5.32, p90=5.39 m) with +5.68 m parapet coping, M1 West High-Bay flat deck = +7.30 m (n=2,047, p10=7.21, p90=7.38 m) with +7.65 m parapet coping, M3 Rainfall Drop Tower flat deck = +11.76 m (n=51) with +12.02 m parapet coping at X=[-14.00,-9.70] m, Y=[-1.55,+2.85] m, and 11 rooftop equipment clusters.",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1000.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1000.0,
+        "distance_m": 1000.0,
+        "perspective": "orthographic_point_cloud_dsm_and_cross_sections"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s09_lidar_3dep_2018_ql2_dsm_and_sections.jpg",
+      "dimensions_px": [
+        1500,
+        1120
+      ],
+      "bytes": 346004,
+      "sha256": "e3c2d4842695256f657ffc5dad79874393b4525a18c02420ac570973fda9ff83"
+    },
+    {
+      "id": "S10",
+      "title": "Purdue e-Archives 1980-01-17 Board of Trustees Redesign Record (bot:4315) & Discovery Park Aerials (pb:2710, pb:2830)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/4315",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2710",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections",
+      "author_license": "Copyright Purdue University Libraries (archival institutional research access)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1980-01-17 (bot:4315); 2004-07-24 (pb:2710); 2008-03-21 (pb:2830); 2009-2010 (ua8:18788)",
+      "faces": [
+        "Whole-building 1-story design record & West/Discovery Park precinct context"
+      ],
+      "features": "Smoking-gun archival proof in Purdue Board of Trustees Minutes (1980-01-17, Item XL, p. 40): Treasurer Ford reported that after initial bids on a 2-story 51,000 GSF design exceeded budget, the federal government revised the plans into a ONE-STORY BUILDING of ~35,000 sq ft (explaining why GIS NUM_LEVELS=3 reflects basement + 1st floor + high-bay mezzanine/tower rather than 3 above-grade office stories!). Paired with 2004/2008 Discovery Park aerials and Dr. Harold Barrows' 1983-1987 NSERL directorship record.",
+      "viewpoint": {
+        "position_local_m": [
+          40.0,
+          120.0,
+          260.0
+        ],
+        "heading_deg": 235,
+        "height_m": 260.0,
+        "distance_m": 300.0,
+        "perspective": "archival_document_and_aerial_context_sheet"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s10_earchives_bot_1980_and_discovery_park_aerials.jpg",
+      "dimensions_px": [
+        1600,
+        1080
+      ],
+      "bytes": 491105,
+      "sha256": "c5ea0112e482e7641c445e710de6d2c2b0f5fae38db98996ab7c5649932726a4"
+    },
+    {
+      "id": "S11",
+      "title": "First-Pass Baseline R3-R5 Renders (SHA a6d3b84af0c5) & Exterior Discrepancy Summary Sheet",
+      "url": "origin/master:audit/batchC_national_soil_erosion/nsel_revision_r5_street_distance.png",
+      "secondary_url": "origin/master:audit/batchC_national_soil_erosion/nsel_revision_r3_exterior.png",
+      "provider": "Existing repository first-pass audit in origin/master (audit/batchC_national_soil_erosion/)",
+      "author_license": "Internal repository baseline audit renders",
+      "retrieval_date": "2026-12-09 (read via git show from origin/master)",
+      "capture_date": "2026-10-24 (first-pass R3-R5)",
+      "faces": [
+        "Baseline model South, SW oblique, Roof plan, and High-Bay cutaway"
+      ],
+      "features": "Documents the exact visual state of current asset modular/buildings/national_soil_erosion_laboratory.blend (SHA a6d3b84af0c5c3efd0ddab6d20f223eca7723a7f3736c5330021d3b2956f6a02, 560 objects): shows the misplaced Main Entrance & Signage on the South wall instead of East V08-V09, 58 fictional 2S/3S windows & grey panels, missing +12.02 m Drop Tower, straight X=-6.49 m roof split instead of L-shaped V05-S1-S2-S3 seam, and existing schematic hydraulics flume & lab interior to be preserved inside the corrected shell.",
+      "viewpoint": {
+        "position_local_m": [
+          -45.0,
+          -65.0,
+          28.0
+        ],
+        "heading_deg": 35,
+        "height_m": 28.0,
+        "distance_m": 84.0,
+        "perspective": "baseline_asset_diagnostic_sheet"
+      },
+      "local_path": "audit/national_soil_erosion_laboratory/second_pass/sources/s11_baseline_r5_renders_and_discrepancy_diagram.jpg",
+      "dimensions_px": [
+        1600,
+        1040
+      ],
+      "bytes": 123183,
+      "sha256": "8b32c3d0aa84cca0162ec0833f219d9d644b3cec00e4bc9ee1502bc0e8628033"
+    }
+  ],
+  "text_and_vector_records": [
+    {
+      "id": "D01",
+      "title": "Purdue University GIS BuildingShapesZip4 (Snapshot FID 242 / Live FID 557) + HandicapVehicleSpaces (Lots 51, 51.1, 52) + BldgAccessibleEntry_view",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "local_path": "audit/batchC_national_soil_erosion_official_footprint.json",
+      "retrieval_date": "2026-10-24 / live re-queried 2026-12-09",
+      "notes": "10-vertex clockwise WGS84 polygon ring (2,453.312 m2 local area; BLDG_ABBR='SOIL', BUILDING_1='1196', Building_F='4000-WOTH-1196', BUILDING_N='Soil Erosion Lab', ADDRESS='Russell Street', Zip=47907-2077, BUILT=1981-01-01, Elevation=617.8 ft = 188.31 m NAVD88, NUM_LEVELS=3, F01=0, F02=8.8, R=16.7). HandicapVehicleSpaces records 3 SOIL ADA spaces along the south lot (Lots 51, 51.1, 52). BldgAccessibleEntry_view contains no Purdue-managed entry point on SOIL because NSERL is federally operated by USDA-ARS."
+    },
+    {
+      "id": "D02",
+      "title": "OpenStreetMap Overpass Building & Highway Extract Around NSERL",
+      "url": "https://www.openstreetmap.org/",
+      "retrieval_date": "2026-12-09",
+      "notes": "Records NSERL building polygon and surrounding street geometry: Harrison Street along the north, the N-S street corridor along the east (historically 275 South Russell Street, signed Ahlers Drive south of Harrison St after the 2017 Animal Sciences / Discovery Park street reconfiguration), the west service drive shared with Hockmeyer Hall, and concrete pedestrian walkways to the East Main Entrance (V08-V09), North Re-Entrant Entrance (V05), and South Service Exit."
+    },
+    {
+      "id": "D03",
+      "title": "Purdue Board of Trustees Minutes — Land Lease (1977-11-11) & One-Story Redesign Report (1980-01-17, Item XL, p. 40)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/4315",
+      "retrieval_date": "2026-12-09",
+      "source_date": "1980-01-17",
+      "notes": "Authoritative explanation of NSERL's 1-story exterior architecture: Purdue leased land south of the Life Sciences Building to the federal government on Nov. 11, 1977; after bids on an initial 2-story 51,000 GSF design exceeded estimate, federal plans were revised to a ONE-STORY building of ~35,000 sq ft, with construction starting Spring 1980, completion in 1981, and dedication on Jan. 15, 1982."
+    },
+    {
+      "id": "D04",
+      "title": "USDA-ARS National Soil Erosion Research Laboratory Official Facility Documentation",
+      "url": "https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/docs/main/",
+      "secondary_url": "https://www.ars.usda.gov/midwest-area/west-lafayette-in/national-soil-erosion-research/",
+      "retrieval_date": "2026-12-09",
+      "notes": "Documents NSERL's physical address (275 S. Russell St., West Lafayette, IN 47907, campus code SOIL), staffing (>20 scientists and support staff), indoor hydraulics laboratory (tilting flumes and simulated rainfall soil boxes), computing/analytical laboratories, and field-equipment bay access for portable rainfall simulators and tractor-pulled implements."
+    },
+    {
+      "id": "D05",
+      "title": "ASAE Historic Landmark Designation (April 2003) — The Universal Soil Loss Equation (A = RKLSCP)",
+      "url": "https://www.asabe.org/About-Us/History/Historic-Landmarks",
+      "retrieval_date": "2026-12-09",
+      "source_date": "2003-04",
+      "notes": "Identifies the slanted bronze plaque on a concrete pedestal in the pachysandra bed immediately south-left of NSERL's East Main Entrance walkway (visible in S01 at local X=+34.0 m, Y=+3.6 m) commemorating Wischmeier & Smith's Universal Soil Loss Equation developed at Purdue."
+    }
+  ]
+}
