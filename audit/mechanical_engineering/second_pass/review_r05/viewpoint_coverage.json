@@ -1,0 +1,26 @@
+{
+  "building_id": "mechanical_engineering",
+  "revision": "r05",
+  "reviewer_note": "Coverage judged from references inspected by this reviewer (reference_index.json sources + dossier). 'direct' = current ground or near-ground photo of that face; 'aerial' = oblique/ortho aerial only; 'plan' = measured plans only.",
+  "exterior_faces": [
+    {"face": "1932 bar NW mall face incl. 1932 portal pavilion", "coverage": "direct", "refs": ["M01", "M11", "M16", "M20", "M21", "M22", "M23", "M05-M07", "M25"], "renders": ["rv_m21_portal_frontal", "rv_m20_portal_up", "rv_m16_aerial_nnw", "rv_m25_far_wnw", "rv_bar_windows", "rv_glz_bar_portal"]},
+    {"face": "1932 bar NE end", "coverage": "direct (2015 leaf-off, small)", "refs": ["M05-M07", "M16"], "renders": ["rv_m05_ne_corner"]},
+    {"face": "1932 bar SW end strip", "coverage": "direct (oblique)", "refs": ["M02", "M12", "M25"], "renders": ["rv_m02_gatewood", "rv_m25_far_wnw"]},
+    {"face": "1932 bar SE court face", "coverage": "aerial + plan", "refs": ["M16", "M17", "I02-I05"], "renders": ["rv_aerial_se", "rv_south_rear"], "gap": "no ground photo; reduces supported points"},
+    {"face": "Gatewood mall face (g1) incl. Gatewood portal", "coverage": "direct", "refs": ["M02", "M03", "M12", "I17", "M24", "M25"], "renders": ["rv_m02_gatewood", "rv_gw_portal_frontal", "rv_gw_windows", "rv_m24_gw_sw_corner"]},
+    {"face": "Gatewood W/S faces (g2, g3 south, gw_east south)", "coverage": "aerial + plan (M24 partial)", "refs": ["M17", "M18", "M19", "M24", "I03-I05"], "renders": ["rv_m18_aerial_sw", "rv_gw_south", "rv_glz_gw_south"], "gap": "no current ground photo of the south/west faces; M18 is a distant aerial"},
+    {"face": "1948/1942 east wing NE alley face", "coverage": "direct (2015 small inset) + aerial + plan", "refs": ["M05-M07", "M16", "M17", "I02", "I03"], "renders": ["rv_east_1942", "rv_aerial_se"]},
+    {"face": "1942 SE end, light-court faces, 1929 NE/SE/SW faces", "coverage": "aerial + plan", "refs": ["M16", "M17", "I02-I04", "I36", "I41"], "renders": ["rv_south_rear", "rv_aerial_se", "rv_glz_1929_ne"], "gap": "no ground photo; reduces supported points"},
+    {"face": "Roofs (all wings)", "coverage": "aerial (2023 ortho, 2022 oblique)", "refs": ["M13", "M16", "M17", "M19", "LIDAR"], "renders": ["roof", "rv_m16_aerial_nnw", "rv_roof_1929_close", "rv_aerial_se"]}
+  ],
+  "interior_spaces": [
+    {"space": "Gatewood Hollander atrium (F1 floor level)", "refs": ["I18", "I14", "I44"], "renders": ["rv_int_atrium", "r05/interior int_atrium_clock"]},
+    {"space": "Atrium F2 balcony + Heavilon clock", "refs": ["I14", "I25", "I26"], "renders": ["r05/comparisons match_I14_atrium, match_I25_clock (modeler)", "rv_int_atrium_f2 (reviewer camera missed; not used for scoring)"]},
+    {"space": "Classroom 1130", "refs": ["I15"], "renders": ["rv_int_classroom", "match_I15_classroom"]},
+    {"space": "1932 portal stair", "refs": ["I27", "M26"], "renders": ["match_I27_portal_stair (modeler)", "rv_int_portal_stair (reviewer camera missed the stair; not used for scoring)"]},
+    {"space": "1932 bar corridors (2025 renovation)", "refs": ["I28", "I10-I13", "I32", "I38", "I40"], "renders": ["rv_int_bar_f1", "match_I28_1929_f1_corridor"]},
+    {"space": "1929 high-bay / labs", "refs": ["I36", "I41", "I31", "I35"], "renders": ["rv_int_1929_shop"]},
+    {"space": "1942 east wing labs", "refs": ["I02", "I03 (plans only)"], "renders": ["r05/interior int_1942_hall (modeler)", "rv_int_1942 (reviewer camera faced a wall)"], "gap": "plans only"},
+    {"space": "Basements", "refs": ["I01", "I23", "I24"], "renders": [], "scope_exclusion": "fully below grade, documented in interior_layout.md as 'not modelled: sp_render ground constraint'"}
+  ]
+}
