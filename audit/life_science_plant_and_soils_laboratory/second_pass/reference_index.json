@@ -13,8 +13,8 @@
   ],
   "rank": 106,
   "owner": "Rossen",
-  "mode": "exterior_only",
-  "compiled": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "compiled": "2026-12-09",
   "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) centered on the Purdue GIS FID 917/916 bounding-box midpoint at campus world XY = [-426.819, -466.398] m (lat 40.4231997, lon -86.9187326). Reference perimeter ground datum G_REF = 189.60 m NAVD88 (West Lot 47 = 189.37-189.48 m; North/East asphalt = 189.68-189.74 m; GIS Elevation = 621.4 ft = 189.40 m).",
   "sources": [
     {
@@ -517,6 +517,139 @@
       ],
       "bytes": 412550,
       "sha256": "65151c31b83cdb9da7fa2f52139f500e2e8d5f27c1dd91e40bdfa3c7f9c7e109"
+    },
+    {
+      "id": "S16",
+      "title": "1951 Library of Congress Sanborn Fire Insurance Map Sheet 65 ('PLANT & SOILS INDUSTRIES BLDG — BLDG. NO. 2') + GIS Affine Registration",
+      "url": "https://www.loc.gov/item/sanborn02386_006/",
+      "media_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:02386_1951-0065/full/pct:100/0/default.jpg",
+      "provider": "Library of Congress Geography and Map Division (Sanborn Fire Insurance Maps, Lafayette / West Lafayette, Tippecanoe County, Indiana, Feb. 1940 – Apr. 1951, Sheet 65)",
+      "author_license": "Public Domain / U.S. Library of Congress open digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1951-04 ('from Plans, BUILT 1951')",
+      "faces": [
+        "Interior structural plan — M1 Main Block, M2 North Ramp Corridor, M3 South Connector",
+        "Central East–West double-loaded corridor walls & 12-in. exterior curtain walls"
+      ],
+      "features": "Native-resolution 1951 Sanborn Sheet 65 crop (left) paired with affine registration onto Purdue GIS FID 917 (right, 4-corner RMSE = 0.071 m). Annotates LSPS as 'PLANT & SOILS INDUSTRIES BLDG — BLDG. NO. 2, (from Plans), BUILT 1951, Fire Proof Const'n, CONC. FR., FLS & R'F. - BR. CURTAIN WALLS', height '24'' (2 stories), outer wall thickness '12 / 12' in. (0.305 m), North 'CORRIDOR' link to Bldg. No. 1 (Lilly Hall), South 1-story link to 'GREEN HOUSES', and dashed interior longitudinal walls of the central East–West double-loaded corridor (measured width 2.64 m West to 2.95 m East; centerline Y = -3.85 m West to -4.58 m East, matching measured West/East exit portals W3 = -3.96 m & E3 = -4.75 m within 0.11-0.17 m).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          120.0
+        ],
+        "heading_deg": 0,
+        "height_m": 120.0,
+        "distance_m": 120.0,
+        "perspective": "orthographic_structural_plan_and_gis_registration"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s16_loc_sanborn_1951_sheet65_lsps_and_gis_plan.jpg",
+      "dimensions_px": [
+        1600,
+        880
+      ],
+      "bytes": 195305,
+      "sha256": "8cb83b8017190e355dcb96ffdb1c079b97037deba699d9f9c5114a97071def93"
+    },
+    {
+      "id": "S17",
+      "title": "Through-Glazing Interior Diagnostics — East Airlock Vestibule, Room 116 Blinds, and West Corridor/Lab Glazing",
+      "url": "https://ag.purdue.edu/department/btny/ppdl/contact-us/space.jpg",
+      "secondary_url": "origin/master:research/second_pass/buildings/lilly_hall_e7fc13e/sources/streetview_zF89UtypZAfSySoD4nYI_w_yaw90.jpg",
+      "provider": "Shadow-lifted crops derived from already-retrieved S01 (Purdue PPDL space.jpg) and S15 (Lot 47 Street View)",
+      "author_license": "Diagnostic interior-visibility enhancement of official Purdue & repository sources (zero new external requests)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2021-2024 (East panels A & B) & 2026-03 (West panel C)",
+      "faces": [
+        "East Hallway Entrance Portal E3 (vision-lite view into East Airlock Vestibule)",
+        "East Elevation Bay E4 F01 (Room 116 window blinds & white 1-over-1 sash)",
+        "West Elevation Columns W1-W4 & North Ramp West (through-glazing blind & louver states)"
+      ],
+      "features": "Three-panel shadow-lifted (gamma 2.7x) interior visibility proof: (A) Looking west through the East Entrance (E3) exterior door vision lites, proving an interior glazed airlock vestibule double-door partition ~2.0-2.2 m inside the threshold with brushed-aluminum push bars, warm cream/beige corridor ceiling illumination (#E8DFC8), and white vinyl glass lettering 'PLANT & PEST / DIAGNOSTIC / LABORATORY / -> ROOM 116' pointing north to Room 116; (B) East Bay E4 F01 showing warm cream 1-inch horizontal mini-blinds (#DFD7C5) directly behind the white 1-over-1 aluminum sash; (C) West Elevation W1-W4 showing upper/lower blind positions, dark vestibule interior behind W3 vision lites, and solid mechanical plenum louver at W1 F02.",
+      "viewpoint": {
+        "position_local_m": [
+          34.8,
+          -3.6,
+          1.65
+        ],
+        "heading_deg": 258,
+        "height_m": 1.65,
+        "distance_m": 6.2,
+        "perspective": "through_glazing_diagnostic_sheet"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s17_glazing_diagnostics_east_vestibule_room116_and_west.jpg",
+      "dimensions_px": [
+        1600,
+        1020
+      ],
+      "bytes": 314006,
+      "sha256": "0ed1e1f3f87a63585f7b7cf7d88bbf39b0dac804e20712af256c4b9d0b837ec7"
+    },
+    {
+      "id": "S18",
+      "title": "Purdue Extension News Contemporary Interior Photograph Inside PPDL Diagnostic Lab (LSPS Room 116, Bay N12)",
+      "url": "https://extension.purdue.edu/news/2023/06/purdues-plant-and-pest-diagnostic-lab-a-valuable-tool-in-monitoring-and-treatment.html",
+      "media_url": "https://extension.purdue.edu/news/2023/06/_media/ppdl.1.jpg",
+      "provider": "Purdue University Extension News (article published 2023-06-19; native 7952x4767 Sony ILCE-7RM2 photograph)",
+      "author_license": "Purdue University Agricultural Communication public news photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-06",
+      "faces": [
+        "Interior Floor 1 — NE Corner Diagnostic Lab (LSPS Room 116)",
+        "North Elevation — East Ribbon Bay N12 (interior side of 4-sash window looking onto Lilly Hall)"
+      ],
+      "features": "High-resolution contemporary interior photograph inside LSPS Room 116 (confirmed by wall telecom faceplate label '116-CD-3' and caption identifying PPDL diagnosticians examining samples inside LSPS 116). Documents: (1) Floor: 12x12 in. speckled cream/warm-ivory VCT tile (#DFD7C2) with 4-in. dark charcoal rubber cove base (#262524); (2) Walls: painted running-bond 8x16 in. CMU block partitions in warm sand-beige (#CEC5B4) with surface stainless raceways; (3) North Window Bay N12: 4-sash white-painted 1-over-1 window unit with cream 1-in. horizontal mini-blinds (left sashes raised showing Lilly Hall red-brick/limestone south wing outside, resolving Exterior Gap G-01 for Bay N12); (4) Casework & Equipment: island microscopy bench with black epoxy resin top (#1B1C1E) on honey-oak wood legs (#A9713B) holding Zeiss SteREO Discovery stereomicroscope, compound microscope, dual monitors, and ergonomic lab stools; perimeter stainless/grey counter at window sill height (+0.96 m) over honey-maple base cabinets & tall storage cubbies (#B48046), white 23.1 deg C digital incubator, and suspended white LED grow-light bar over test plants.",
+      "viewpoint": {
+        "position_local_m": [
+          22.8,
+          -0.8,
+          1.45
+        ],
+        "heading_deg": 28,
+        "height_m": 1.45,
+        "distance_m": 4.2,
+        "perspective": "interior_eye_level_lab_lsps116_looking_nne"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s18_purdue_ppdl_interior_diagnostic_lab_lsps116.jpg",
+      "dimensions_px": [
+        1600,
+        959
+      ],
+      "bytes": 326161,
+      "sha256": "6d6c5917849fb9f529213cbda3e3a9577b7edb67dd706cf59772a96a766ce6ed"
+    },
+    {
+      "id": "S19",
+      "title": "Purdue e-Archives Original Walter Scholer 1950s Life Sciences Corridor & Agronomy Soils Lab Reference Sheet",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/790",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/psd/id/3694",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Karnes Archives & Special Collections: pbuildings:790 & psd:3694)",
+      "author_license": "Purdue University Archives educational/historical digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 1958 (left corridor, pbuildings:790) & 1955-07-07 (right Agronomy lab, psd:3694)",
+      "faces": [
+        "Original Scholer Life Sciences Complex double-loaded corridor & stair handrail archetype",
+        "Original 1955 Agronomy / Plant & Soils laboratory bench, fume-hood, and lighting archetype"
+      ],
+      "features": "Two-panel archival reference sheet documenting Walter Scholer & Associates' 1950-1958 interior standard for the Life Sciences / Plant & Soils complex: (Left, pbuildings:790) Double-loaded hallway with 9x9/12x12 checker resilient tile floor, dark cove base, modular glazed/structural-tile wainscoting below plaster upper walls, acoustic-tile ceiling with recessed linear troffers, recessed glass-front display cases, and open stair riser with tubular metal wall handrail; (Right, psd:3694, 'Agronomy research lab, 1955-07-07', when LSPS was the completed Plant & Soils / Agronomy unit prior to Lilly Hall's 1959 completion) Agronomy soils chemistry workbench with black acid-resistant stone countertop, reagent shelf, island sink/burette titration rack, glass-sash fume hood, and suspended 2-lamp industrial fluorescent strip fixtures.",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -4.2,
+          1.6
+        ],
+        "heading_deg": 90,
+        "height_m": 1.6,
+        "distance_m": 8.0,
+        "perspective": "archival_interior_period_reference_sheet"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s19_earchives_scholer_life_sciences_corridor_and_agronomy_lab.jpg",
+      "dimensions_px": [
+        1520,
+        760
+      ],
+      "bytes": 183492,
+      "sha256": "37a4b4f4e91db86d2a9d8d0f1d2c5d2e6d2c01c8c249bd8370ca3e6853601cd9"
     }
   ],
   "text_and_vector_records": [
@@ -542,8 +675,8 @@
       "title": "Purdue Department of Agronomy \u2014 Background Information: Facilities & Equipment (p. 30) & Research Facilities Page",
       "url": "https://www.agry.purdue.edu/csrees/bg-facilities.pdf",
       "secondary_url": "https://ag.purdue.edu/department/agry/research/research-facilities.html",
-      "retrieval_date": "2026-10-24 / 2026-12-08",
-      "notes": "Documents LSPS interior research equipment: 15 large sample dryers, 4 soil grinding units with dust arresters, 1,163 sq ft (108.05 m2) basement walk-in climate-controlled seed-storage room completed 2004, and 790 sq ft long-term seed storage started fall 2008."
+      "retrieval_date": "2026-10-24 / 2026-12-09",
+      "notes": "Documents Agronomy space allocation in LSPS (pp. 30-34, Table 1.16): 15,737 NASF total Agronomy space (Research Labs & Service = 8,963 NASF; Storage = 5,180 NASF; Sample Dryers = 1,319 NASF; Offices = 275 NASF; Classrooms = 0 NASF), 15 large forced-air plant/soil sample dryers, 4 soil grinding units with dust arresters, 1,163 sq ft (108.05 m2) basement walk-in climate-controlled seed-storage room completed 2004, 790 sq ft (73.39 m2) long-term seed storage started fall 2008, 1,108 sq ft cold rooms, and a networked laser printer on the second floor of LSPS (p. 34)."
     },
     {
       "id": "D04",
@@ -567,6 +700,23 @@
       "local_path": "origin/master:research/second_pass/buildings/lilly_hall_e7fc13e/sources/purdue_historic_buildings_record_122_2026-10-30.md",
       "retrieval_date": "2026-10-30 / read via git show 2026-12-09",
       "notes": "Confirms Scholer Corporation (architect) and Kettelhut Construction (general contractor) across the unified 1950-1959 Life Sciences complex (Lilly Hall, Life Science Plant and Soils Laboratory, Life Science Ranges, and Life Science Animal Building) and confirms strict building-ID separation between FID 581 (LILY), FID 917/916 (LSPS), FID 915 (LSR/AAPF), and FID 231 (LSA)."
+    },
+    {
+      "id": "D07",
+      "title": "Purdue e-Archives Board of Trustees Minutes & Annual Reports — LSPS Interior Renovations & Facilities (1963–2016)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/3207",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/6651",
+      "retrieval_date": "2026-12-09",
+      "source_date": "1963-04-17 (bot:21895/21899), 1989-06-08 (bot:5796), 1992-10-10 (bot:3207), 1993 (ua35:8469), 1995-05-19 (bot:6651), 2016-02-26 (bot:52381)",
+      "notes": "Primary Board of Trustees records documenting LSPS interior rooms and infrastructure: (1) bot:21895 & 21899 (Apr. 1963): Controlled Climate Facility construction inside Room B-31 of the Plant and Soils Building (J. R.Shayne & Co. $59,517 general, Brandt Bros. $63,629 mechanical, Watson-Flagg $19,367 electrical); (2) bot:5796 (Jun. 1989): PPDL originally established in LSPS Room 101 prior to expansion into Rooms 108/116; (3) bot:3207 (Oct. 1992) & ua35:8469 (1992-93 Annual Report, p. 11): $750,000 federally funded USDA/ARS Plant & Soils Laboratory Renovation converting 1951 dry/shop rooms into modern wet molecular biology labs — specifically converting Room 114 (former shop) + Room 108 + Room 113 + contiguous Rooms 118, 119, 120, 121 + Room 122 on Floor 1, and converting Room 215 into offices 215, 216, 217, and 218 on Floor 2, plus building-wide electrical distribution upgrade; (4) bot:6651 (May 1995): LSPS Room 213 research laboratory renovation; (5) bot:52381 (Feb. 2016): LSPS HVAC renovation paired with AAPF site preparation."
+    },
+    {
+      "id": "D08",
+      "title": "Purdue Extension News Feature — 'Purdue's Plant and Pest Diagnostic Lab a valuable tool in monitoring and treatment'",
+      "url": "https://extension.purdue.edu/news/2023/06/purdues-plant-and-pest-diagnostic-lab-a-valuable-tool-in-monitoring-and-treatment.html",
+      "retrieval_date": "2026-12-09",
+      "source_date": "2023-06-19",
+      "notes": "Feature article and native photo source (S18, ppdl.1.jpg) profiling PPDL director Tom Creswell, plant pathologist John Bonkowski, and diagnosticians operating inside LSPS Room 116 (~1,700+ plant/insect/disease samples/year), documenting physical sample drop-off at the East LSPS entrance, microscopy triage benches, growth/incubation equipment, and molecular diagnostic workflows across Rooms 116 and 108."
     }
   ]
 }
