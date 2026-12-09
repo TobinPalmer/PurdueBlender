@@ -1,0 +1,156 @@
+{
+  "building_id": "grant_street_parking_garage_pgg_f46c894",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/grant_street_parking_garage_pgg_f46c894.blend",
+  "asset_sha256": "34b281f5303b171526cb398804d1aa57fa0e2e1190744d2d228d1653682125cc",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T19:56:00-08:00",
+  "score": 7.85,
+  "exterior_score": 8.35,
+  "interior_score": 7.85,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 8.4,
+    "exterior_facade_fenestration_and_details": 8.2,
+    "exterior_materials_and_neutral_daylight": 8.6,
+    "interior_spatial_completeness_and_enclosure": 8.2,
+    "interior_architectural_detail_and_furnishings": 7.7,
+    "interior_native_lighting_and_ceilings": 8.5,
+    "technical_gates_and_portability": 8.2
+  },
+  "evidence": {
+    "inspection_report": "audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r01/renders/",
+    "source_photos_checked": [
+      "esri_z19_aerial_pgg.jpg",
+      "sv_01_sw_corner_hero.jpg",
+      "sv_04_nw_corner_tower.jpg",
+      "sv_05_north_facade_w.jpg",
+      "sv_07_ne_corner.jpg",
+      "sv_08_south_entry_main.jpg",
+      "sv_09_se_corner_tower.jpg"
+    ],
+    "counts": {
+      "objects": 143,
+      "meshes": 43,
+      "lights": 99,
+      "cameras": 0,
+      "stray_objects": 0,
+      "verts": 102102,
+      "faces": 30356,
+      "materials": 35,
+      "packed_images": 11,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "sat_diff_material_overlaps": 8,
+      "sat_same_material_overlaps": 22,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 18
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders/ext_01_sw_hero_match.png",
+    "revision_r01/renders/ext_02_sw_aerial_arsee.png",
+    "revision_r01/renders/ext_04_nw_tower_match.png",
+    "revision_r01/renders/ext_05_north_exit_match.png",
+    "revision_r01/renders/ext_06_ne_east_match.png",
+    "revision_r01/renders/ext_07_south_enter_match.png",
+    "revision_r01/renders/ext_08_se_tower_match.png",
+    "revision_r01/renders/ext_09_roof_ortho.png",
+    "revision_r01/renders/plan_01_level1.png",
+    "revision_r01/renders/plan_02_level2_ramps.png",
+    "revision_r01/renders/int_01_south_enter_portal.png",
+    "revision_r01/renders/int_02_l2_parking_deck.png",
+    "revision_r01/renders/int_03_central_ramp.png",
+    "revision_r01/renders/int_04_sw_elevator_lobby.png",
+    "revision_r01/renders/int_05_sw_glazed_stairwell.png",
+    "revision_r01/renders/int_06_north_exit_portal.png",
+    "revision_r01/renders/int_07_l5_roof_deck_oblique.png",
+    "revision_r01/renders/int_08_se_glazed_stairwell.png",
+    "review_r01/renders/ext_01_sw_tower_closeup.png",
+    "review_r01/renders/ext_02_nw_tower_closeup.png",
+    "review_r01/renders/ext_03_east_se_enter.png",
+    "review_r01/renders/ext_04_ne_corner_detail.png",
+    "review_r01/renders/int_01_nw_elevator_lobby_l3.png",
+    "review_r01/renders/int_02_sw_stairwell_wide.png",
+    "review_r01/renders/int_03_se_stairwell_l2.png",
+    "review_r01/renders/int_04_l4_deck_and_ramp_top.png",
+    "review_r01/renders/int_05_l5_sw_tower_roof_entry.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "critical",
+      "scope": "exterior",
+      "title": "Protruding tower roof wedges, flanking tower arched windows, blank NE bastion & ENTER/EXIT masonry signage",
+      "evidence": [
+        "review_r01/renders/ext_01_sw_tower_closeup.png",
+        "review_r01/renders/ext_02_nw_tower_closeup.png",
+        "review_r01/renders/ext_03_east_se_enter.png",
+        "review_r01/renders/ext_04_ne_corner_detail.png",
+        "sources/sv_01_sw_corner_hero.jpg",
+        "sources/sv_04_nw_corner_tower.jpg",
+        "sources/sv_07_ne_corner.jpg",
+        "sources/sv_08_south_entry_main.jpg"
+      ],
+      "description": "1) Trim the protruding triangular white/beige roof wedges poking straight through the upper brick parapet faces on the SW, NW, and SE corner towers (review_r01/renders/ext_01 & ext_02 right above the square limestone tablet, and ext_03 upper-right brick face). 2) Widen the two flanking brick-tower glazing bays on both SW and NW towers into full-width semicircular arched dark-bronze curtain walls crowned by matching square limestone tablets per sv_01/sv_04 (currently narrow un-arched vertical slits). 3) Articulate the blank monolithic NE brick bastion (ext_04 vs sv_07) with its projecting corner/step brick pilasters, stepped limestone necking & pyramidal caps plus recessed brick panels. 4) Mount dark bronze-charcoal ENTER/EXIT lettering cleanly onto the red-brick spandrels (with cream limestone dentil trim along the spandrel top per sv_05/sv_08) rather than grey rectangular signboards."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "minor",
+      "scope": "exterior",
+      "title": "L5 rooftop deck angled herringbone stall layout & framed L5 tower roof exit doors",
+      "evidence": [
+        "revision_r01/renders/ext_09_roof_ortho.png",
+        "review_r01/renders/int_05_l5_sw_tower_roof_entry.png",
+        "sources/esri_z19_aerial_pgg.jpg"
+      ],
+      "description": "1) Match esri_z19_aerial_pgg.jpg on L5 open-air roof deck with angled herringbone parking stalls, hatched end islands, and perimeter stalls along the North and South parapets. 2) Add framed glazed/steel weatherproof doors and door frames inside the L5 SW, NW, and SE tower roof exit portals (review_r01/renders/int_05 currently shows a bare unframed brick cutout)."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Floating diagonal stairwell handrails, exposed sawtooth step undersides & stray beam stabbing into NW L3 elevator lobby",
+      "evidence": [
+        "review_r01/renders/int_01_nw_elevator_lobby_l3.png",
+        "review_r01/renders/int_02_sw_stairwell_wide.png",
+        "review_r01/renders/int_03_se_stairwell_l2.png",
+        "revision_r01/renders/int_08_se_glazed_stairwell.png"
+      ],
+      "description": "1) Remove/re-anchor the floating diagonal stainless handrails shooting across open stairwell air into the brick wall in the SE stairwell (int_03 center-right & revision_r01/int_08 top-left) and SW stairwell (int_02 upper-right). 2) Widen/align all upper-flight sloped concrete stair waist soffits across SW, NW, and SE stairwells so zero zig-zag sawtooth step undersides protrude (int_02, int_03), and tuck/support the SW stair landing slab cleanly within the tower masonry shaft. 3) Trim the stray gray concrete beam stabbing into the top of the NW L3 elevator lobby plaster wall right above the GRANT STREET GARAGE directory plaque (int_01 top-left)."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "critical",
+      "scope": "technical",
+      "title": "Eliminate 8 diff-material + 22 same-material SAT coplanar overlaps (visible Z-fighting on SW/NW tower lobby slabs)",
+      "evidence": [
+        "review_r01/inspection_report.json",
+        "review_r01/renders/ext_01_sw_tower_closeup.png",
+        "review_r01/renders/ext_02_nw_tower_closeup.png"
+      ],
+      "description": "Independent strict 2D-clipped SAT (<=5.2 mm, >=0.004 m2) detected 22 same-material 0.00 mm overlaps (0.66-1.22 m2) in PGG_Int_terrazzo & PGG_Int_plaster inside the SW & NW elevator lobbies (Z=3.33, 3.616, 6.48, 6.766, 9.63, 9.916, 12.78, 13.066), visibly causing black/white triangular Z-fighting bands on L2-L4 lobby slab edges through the exterior glass (ext_01, ext_02), plus 8 diff-material ~5.0 mm overlaps (PGG_Ext_led_warm vs PGG_Ext_steel_dark on SW & NW gabled pedestrian entry sconces at Z=4.03..4.15 m). Resolve all 30 overlaps so sat_diff_material_overlaps == 0 and sat_same_material_overlaps == 0."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": false,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

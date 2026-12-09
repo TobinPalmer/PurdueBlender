@@ -1,0 +1,230 @@
+{
+  "building_id": "france_a_c_rdova_recreational_sports_center_ae69df0",
+  "revision": "r03",
+  "asset_path": "modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+  "asset_sha256": "48b0aaa0646ea952fa87e976f32532a5efc45e9eba377c06f7e887c3413a7e1c",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T21:16:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All curtain walls, louvers, and entry vestibules verified across all 15 exterior renders against sv_01..sv_10, architect_east_entry_reference.jpg, and wikimedia_exterior_reference.jpg: 3-story East Atrium silver-mullion curtain wall with cylindrical columns and North horizontal louver grille (ext_01, ext_p01); 6 tall limestone-pilastered clear glass SE Fitness bays revealing 3 stacked cardio/strength decks (ext_02); cantilevered South Wellness 2-story curtain wall with horizontal brushed-aluminum sunshades, vertical sun-fins, and recessed basement clerestory ribbon (ext_04); sloped NW-peaking West Atrium Portal curtain wall and angled NW Feature Wing curtain wall (ext_06, ext_07); NW/NE brick tower maroon louver banks and SW projecting mechanical overhang twin square louvers (ext_05, ext_07, ext_09); 0/33 blocked glazing panes."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Every Moody Nolan + historic 1957 CoRec signature detail faithfully modeled and verified watertight: sloping East cantilevered limestone Atrium prow (15.2 m -> 16.4 m) with crisp unstretched 16:1 dark-contrast 'FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER' silver canopy and 55-ft Climbing Pinnacle visible inside (ext_01, ext_p01); authentic NW-peaking sloped West Atrium Portal matching sv_07 (ext_06); watertight SE glazed stair link with visible 3D switchback terrazzo staircase and unclipped Purdue 'PERSISTENTLY PURSUING GIANT LEAPS' mural on unobstructed SE brick (ext_03, ext_p03); aluminum vertical picket screen fence and NW pillared canopy (ext_07); projecting SW ribbed-metal mechanical overhang over loading drive (ext_05); twin North historic brick towers flanking the silver corrugated attic clerestory fascia and twin low brick utility bumpouts (ext_08, ext_p02)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact alignment to Purdue GIS OBJECTID 315 footprint (101.91 x 193.29 m, esri_z19_fid315_overlay.jpg) and Indiana 2018 3DEP LiDAR NDHM heights (ndhm_heights_2018.json): North Historic Gym 11.6 m, NW Angled Wing 13.7 m, West Portal 15.9 m, Central Diagonal Atrium 15.2-16.4 m, Central High-Bay Gyms 17.76 m, SE Fitness Wing 13.8 m, SE Brick Wing 10.1 m, SW Brick Wing 11.2 m, South Wellness Pavilion 10.1 m, West Aquatic Connector 10.2 m, verified across ext_10, ext_11, and ext_12."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "All review_r01 material/signage findings resolved: deepened variegated Purdue crimson-brown brick matching sv_04/sv_06/sv_10, warm cream Indiana limestone, brushed anodized silver mullions & ribbed metal, maroon mechanical louvers, crisp 16:1 high-contrast East & West canopy signs, clean Purdue GIANT LEAPS mural, sculpted low-profile organic evergreen juniper beds along concrete plaza benches, non-TIR thin-sheet glazing, and strict 0/0 polygon SAT overlaps."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight seams and consistent geometry/materials across all 15 exterior angles (ext_01..12, ext_p01..03): North brick tower corners locked tight with zero vertical slit (ext_p02), East Atrium prow sealed (ext_p01), SE glazed stair link sealed (ext_p03), West portal cheek closed (ext_06), zero clipping or z-fighting."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All 3 primary cutaway plans (plan_l1_cutaway, plan_l2_cutaway, plan_l3_cutaway) plus all 20 interior views verify clean alignment with every exterior curtain-wall deck, clerestory band, and high-bay roof zone; zero daylight corner cracks (int_05, int_08), zero ceiling/wall slits (int_14, int_p03, int_p04), zero floor gaps (int_p05, int_p06), zero raw exterior brick indoors (int_03, int_p01), and 0/33 blocked glazing."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "100% of the 394,171 sq ft CoRec interior program is partitioned, connected, guarded, and furnished across L1-L3: Central Diagonal Atrium concourse (welcome desk, turnstiles, Boiler Bistro, monumental terrazzo stair with fully guarded L2 South & West mezzanine railings in int_p06), 4-court North Gold & Black Gyms (int_05), L1 Feature Gym (int_08), L1 MAC indoor soccer court with braided goal netting and glazed concourse wall (int_p01), 3-court L3 Upper Gym (int_09), 360-degree Elevated Suspended Atrium Jogging Track (int_04), 3-story SE Strength & Cardio decks (int_06, int_07), stocked 4-tier SE Equipment Checkout (int_p05), SE Locker & Restroom Suite (int_10, int_13), 4 Maple Squash Courts + Marked Green Turf Zone (int_14, int_p02), enclosed 32-bike L2 Spin Cycling Studio (int_p03), enclosed L2 Group-X Studio (int_p04), L1 South Wellness & Demo Kitchen (int_11), and L2 South Admin Suite (int_12)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Signature CoRec spaces elevated to 10/10 standard: 55-ft sculpted smooth-shaded sandstone Climbing Pinnacle seated cleanly into the sloped Atrium ceiling with 4-color vertical climbing routes (red/gold/blue/green holds), top-ropes, crash mat, and adjacent Bouldering Wall (int_01, int_04, int_p06); soaring Central Atrium & Elevated Purdue Gold/Charcoal Jogging Track (int_02, int_03, int_04); North Gold & Black Gyms and Upper Gym with gleaming maple courts, Purdue 'P' logos, suspended hoops, and steel trusses (int_05, int_09); South Wellness Demo Kitchen with 'MOVE • NOURISH • THRIVE' graphic, stainless hood, and true 3D hollow recessed stainless sink (int_11)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "100% native invisible Cycles illumination (41 AREA lights, 0 bad visible lights) backed by physical linear LEDs and high-bay fixtures across every space; flush walnut restroom vanity seated against quartz apron with 3 recessed sinks & floor-pilastered stalls (int_13); 14-frond leafy indoor parlor palms & contoured pedestal cafe/kitchen/conference seating throughout; cased oak/glass double doors and grounded dark baseboards throughout; clean transparent continuity through all Atrium, SE Fitness, and South Wellness curtain walls."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg",
+      "research/second_pass/buildings/france_a_c_rdova_recreational_sports_center_ae69df0/README.md",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l1_cutaway.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l2_cutaway.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l3_cutaway.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_01_east_atrium_pinnacle.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_02_atrium_concourse_desk.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_03_bistro_west_atrium.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_04_elevated_track_view.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_05_gold_black_gyms.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_06_se_strength_l1.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_07_se_cardio_l2_view.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_08_feature_gym_l1.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_09_upper_gym_l3.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_10_locker_restroom_suite.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_11_south_wellness_l1.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_12_south_admin_l2.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_13_restroom_vanity_stalls.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_14_squash_turf_zone.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p01_l1_mac_soccer_court.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p02_l1_squash_courts.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p03_l2_spin_cycling_studio.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p04_l2_groupx_studio.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p05_l1_equipment_checkout.png",
+      "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p06_atrium_stair_and_l2.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/wikimedia_exterior_reference.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/esri_z19_fid315_overlay.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/esri_z19_stitched.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/ndhm_heights_2018.json",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_01_east_atrium_hero.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_02_east_se_fitness.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_03_ne_brick_gym.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_04_se_corner_3rd_jisch.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_05_south_3rd_center.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_06_sw_3rd_aquatic.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_07_west_roundabout_s.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_08_west_roundabout_n.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_09_nw_north_lot.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_10_north_jischke_ne.jpg",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/fresh_open_check.json",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/changelog.md",
+    "research/second_pass/buildings/france_a_c_rdova_recreational_sports_center_ae69df0/README.md"
+  ],
+  "reviewed_views": [
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_01_east_atrium_hero.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_02_se_oblique_jischke.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_03_se_3rd_mural_corner.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_04_south_3rd_elevation.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_05_sw_3rd_overhang.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_06_west_roundabout.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_07_nw_oblique_angled.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_08_north_gym_elevation.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_09_ne_oblique_jischke.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_10_aerial_se.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_11_aerial_nw.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_12_roof_ortho.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_p01_east_canopy_pinnacle_close.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_p02_north_tower_seam_close.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_p03_se_mural_and_stair_link.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l1_cutaway.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l2_cutaway.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l3_cutaway.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_01_east_atrium_pinnacle.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_02_atrium_concourse_desk.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_03_bistro_west_atrium.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_04_elevated_track_view.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_05_gold_black_gyms.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_06_se_strength_l1.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_07_se_cardio_l2_view.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_08_feature_gym_l1.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_09_upper_gym_l3.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_10_locker_restroom_suite.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_11_south_wellness_l1.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_12_south_admin_l2.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_13_restroom_vanity_stalls.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_14_squash_turf_zone.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p01_l1_mac_soccer_court.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p02_l1_squash_courts.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p03_l2_spin_cycling_studio.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p04_l2_groupx_studio.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p05_l1_equipment_checkout.png",
+    "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_p06_atrium_stair_and_l2.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking neighbor boundary: Morgan J. Burke Boilermaker Aquatic Center (massing_morgan_j_burke_boilermaker_aquatic_center_2e6697f.blend) is a separate modular asset joining cleanly along CoRec's West Aquatic Connector (Y = 110..129, X = -784..-775); interior rooms without published public photos (e.g., locker interiors, equipment checkout, studio layouts) are plausible, evidence-consistent architectural reconstructions matching Purdue RecWell program documentation."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend verified as 48b0aaa0646ea952fa87e976f32532a5efc45e9eba377c06f7e887c3413a7e1c (2,357,691 bytes, real .blend), matching r03/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 18 primary sources verified (Moody Nolan twilight hero photo, Wikimedia SE oblique photo, 10 encircling Street View captures sv_01..sv_10, Esri z19 aerial + Purdue GIS FID 315 overlay, Indiana orthophoto, and 2018 3DEP LiDAR NDHM height matrix)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 6 review_r01 findings (SAT-1, EXT-1, EXT-2, INT-1, INT-2, INT-3) and every exterior/interior seam, signage, glazing, circulation, fixture, and craftsmanship requirement are completely resolved and visually verified across all 38 r03 renders."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms clean fresh open on exact SHA 48b0aaa0646ea952fa87e976f32532a5efc45e9eba377c06f7e887c3413a7e1c (70 objects, 28 meshes, 45,284 faces, exact 0/0 strict 6.0 mm polygon SAT overlaps across 36,803 faces, 0/33 blocked glazing)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms scene Building_france_a_c_rdova_recreational_sports_center_ae69df0, collection Asset_france_a_c_rdova_recreational_sports_center_ae69df0, 0 leaked objects, 0 cameras, 0 fonts, 0/41 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms 10/10 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms world bounds [-793.3944, 16.3444, -0.012] to [-691.484, 209.6304, 17.76] (101.9104 x 193.286 x 17.772 m), matching Purdue GIS OBJECTID 315 and 2018 3DEP LiDAR with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_east_atrium_hero.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_01_east_atrium_hero.png",
+    "02_ext_se_oblique_jischke.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_02_se_oblique_jischke.png",
+    "03_ext_east_canopy_pinnacle_close.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_p01_east_canopy_pinnacle_close.png",
+    "04_ext_se_3rd_mural_corner.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_03_se_3rd_mural_corner.png",
+    "05_ext_west_roundabout.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_06_west_roundabout.png",
+    "06_ext_aerial_se.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders/ext_10_aerial_se.png",
+    "07_int_east_atrium_pinnacle.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_01_east_atrium_pinnacle.png",
+    "08_int_atrium_concourse_desk.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_02_atrium_concourse_desk.png",
+    "09_int_elevated_track_view.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_04_elevated_track_view.png",
+    "10_int_gold_black_gyms.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/int_05_gold_black_gyms.png",
+    "11_int_plan_l1_cutaway.png": "audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/r03/renders_interior/plan_l1_cutaway.png"
+  },
+  "valid": true
+}

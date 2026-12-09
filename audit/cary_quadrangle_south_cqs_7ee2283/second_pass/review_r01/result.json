@@ -1,0 +1,127 @@
+{
+  "building_id": "cary_quadrangle_south_cqs_7ee2283",
+  "revision": "r01",
+  "asset_path": "modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend",
+  "asset_sha256": "5d3a31f4e2d7160de59d924fd1324a9d0f2af50796ae4c52c5d5af650adc8f3e",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T23:16:00-08:00",
+  "score": 8.2,
+  "exterior_score": 9.1,
+  "interior_score": 7.35,
+  "max_score": 10,
+  "criteria": {
+    "footprint_and_massing": 9.8,
+    "exterior_materials_and_fenestration": 9.1,
+    "exterior_details_and_site": 8.5,
+    "interior_envelope_and_structure": 6.8,
+    "interior_program_and_craftsmanship": 7.5,
+    "lighting_and_portability": 9.8,
+    "technical_gates": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/inspect_and_render.py",
+    "independent_probes": [
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/ext_p01_south_gatehouse_close.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/ext_p02_south_connector_gable.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/ext_p03_east_tudor_vestibule.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p01_f1_billiards_commons.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p02_f1_lobby_desk_back.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p03_f4_tower_archive.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p04_f3_private_stair.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p05_f2_connector_bay_alcove.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p06_f2_double_suite_reverse.png",
+      "audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r01/renders/int_p07_stairwell_balusters.png"
+    ]
+  },
+  "reviewed_views": [
+    "revision_r01/renders/ext_01_south_center_towers.png",
+    "revision_r01/renders/ext_02_south_wide_forecourt.png",
+    "revision_r01/renders/ext_03_south_east_wing.png",
+    "revision_r01/renders/ext_04_south_west_wing.png",
+    "revision_r01/renders/ext_05_east_university_end.png",
+    "revision_r01/renders/ext_06_west_russell_end.png",
+    "revision_r01/renders/ext_07_north_courtyard_center.png",
+    "revision_r01/renders/ext_08_aerial_se_oblique.png",
+    "revision_r01/renders/ext_09_aerial_nw_oblique.png",
+    "revision_r01/renders/ext_10_roof_ortho.png",
+    "revision_r01/renders/int_01_f1_central_lobby.png",
+    "revision_r01/renders/int_02_f1_lobby_gothic_window.png",
+    "revision_r01/renders/int_03_f1_heritage_fireplace_lounge.png",
+    "revision_r01/renders/int_04_f1_knight_spot_cafe.png",
+    "revision_r01/renders/int_05_f1_knight_spot_banquettes.png",
+    "revision_r01/renders/int_06_f1_knight_spot_kitchen.png",
+    "revision_r01/renders/int_07_f2_oriel_study_lounge.png",
+    "revision_r01/renders/int_08_f2_residential_corridor.png",
+    "revision_r01/renders/int_09_f2_renovated_double_suite.png",
+    "revision_r01/renders/int_10_f2_community_restroom.png",
+    "revision_r01/renders/int_11_stairwell_reentrant.png",
+    "revision_r01/renders/plan_f1.png",
+    "revision_r01/renders/plan_f2.png",
+    "revision_r01/renders/plan_f3.png",
+    "review_r01/renders/ext_p01_south_gatehouse_close.png",
+    "review_r01/renders/ext_p02_south_connector_gable.png",
+    "review_r01/renders/ext_p03_east_tudor_vestibule.png",
+    "review_r01/renders/int_p01_f1_billiards_commons.png",
+    "review_r01/renders/int_p02_f1_lobby_desk_back.png",
+    "review_r01/renders/int_p03_f4_tower_archive.png",
+    "review_r01/renders/int_p04_f3_private_stair.png",
+    "review_r01/renders/int_p05_f2_connector_bay_alcove.png",
+    "review_r01/renders/int_p06_f2_double_suite_reverse.png",
+    "review_r01/renders/int_p07_stairwell_balusters.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "South Connector Gables, East/West Limestone Vestibule Doors & 4F Crest Plaque",
+      "description": "(1) In ext_p02_south_connector_gable.png, ext_03, and ext_04, the horizontal gray roof eave slices straight through BOTH re-entrant crenellated brick stair towers and protrudes halfway across BOTH South Connector brick gables between the 3F triple window and the 3 stepped attic windows (absent in sv_south_east_wing.jpg). (2) In ext_p03_east_tudor_vestibule.png, ext_05, and ext_06, the East & West 1-story limestone entrance doors are a single flat brown lower slab with no center double-door stile on the lower half, no recessed panels, no handles/pull bars, no kickplates, and plain rectangular limestone surround (sv_east_university_end.jpg shows framed dark double Tudor doors with carved surround & lantern). (3) In ext_p01_south_gatehouse_close.png, the 4F carved Crest Shield ('C Q 1939') is washed-out pale beige-on-beige and barely legible.",
+      "remediation": "Trim the main wing South roof eave cleanly where it meets the re-entrant stair tower on both East and West wings so zero horizontal eave bar crosses the brick stair towers or South Connector gables; articulate both East & West limestone entrance doors as full double doors with continuous center meeting stiles, recessed lower panels, brass push/pull bars, kickplates, and subtle Tudor door molding + wall lantern; boost relief/engraving contrast on CQS_Crest_Stone_Tex so 'C Q 1939' reads crisply."
+    },
+    {
+      "id": "INT-1",
+      "severity": "blocker",
+      "area": "F4 Tower Heritage Archive Room & 3F-to-4F Private Stair",
+      "description": "(1) In int_p03_f4_tower_archive.png, the F4 Tower Archive Room has a wide open sky/ceiling gap along the top of the East wall revealing bright exterior daylight sky and roof parapet brick, and the entire East interior wall is exposed raw exterior dark red brick. (2) In int_p04_f3_private_stair.png, the 3F-to-4F private stair inside the F3 Oriel Study Lounge has ZERO handrail/guardrail along the lower stair flight and ZERO safety guardrail around the elevated mid-landing (+1.8 m drop-off), and a dark vertical fin cuts visually across the window directly behind the stair.",
+      "remediation": "Seal the F4 Tower Archive Room ceiling continuously to all four walls (zero sky/parapet slits) and line the East interior wall in finished cream plaster with oak baseboard; add continuous walnut/iron balustrades along BOTH the lower 3F-to-4F stair flight and all open edges of the mid-landing, replace the stark white posts with warm oak/walnut newel columns, and clear any stray exterior/trim fin behind the F3 stair window."
+    },
+    {
+      "id": "INT-2",
+      "severity": "blocker",
+      "area": "2F Re-Entrant Stairwell / Wing Junction & F1 Knight Spot Corridor Archway",
+      "description": "(1) In int_p07_stairwell_balusters.png (looking North from the 2F SE re-entrant stairwell landing into the wing/connector junction), the West wall along the corridor landing is missing/open with a black floor-slab gap looking straight into the adjacent dark Connector suite, AND a dark brown rectangular art panel floats mid-air directly across the adjacent suite's exterior window glass (with a second dark floating panel in the left room). (2) In int_05_f1_knight_spot_banquettes.png, the corresponding wing-connector corridor archway on F1 is pitch-black and unlit.",
+      "remediation": "Close the missing corridor partition wall & floor edge cleanly at every re-entrant stair-to-connector junction (both East & West wings, all floors), remove or relocate any floating artwork/panels off window openings onto solid interior walls, and add native corridor ceiling lighting inside the F1 wing-connector transition archway."
+    },
+    {
+      "id": "INT-3",
+      "severity": "blocker",
+      "area": "Commercial Kitchen Sink/Doorway & Raw Exterior Brick Reveals (Lobby & Bay Alcoves)",
+      "description": "(1) In int_06_f1_knight_spot_kitchen.png, the foreground commercial 'double stainless sink' is a raised flat solid gray slab sitting ON TOP of the counter (zero recessed basins) with a thin rigid 90-degree bent rod faucet; the pass-through doorway into the Knight Spot cafe exposes raw exterior red brick jambs and a raised stone step sill; and the center prep island & range are bare solid metallic monolith boxes. (2) Raw exterior red brick is exposed indoors inside the lower-right reveal of the F1 Central Lobby Gothic tracery window (int_02, int_p02, where the two upper arch spandrels are also dark charcoal instead of warm cream plaster/limestone) AND along the vertical jambs/header of the F2 Connector bay window alcove (int_p05_f2_connector_bay_alcove.png).",
+      "remediation": "Punch true 3D hollow recessed double stainless sink basins with chrome drains & curved spring pre-rinse sprayer in the Knight Spot kitchen, case the kitchen-to-cafe doorway cleanly in stainless/white trim flush to floor (zero raw brick jamb or stone trip step), and add legged undershelves/cooktop burners to the prep island & range; line ALL interior window reveals (1F Gothic window + F1-F2 Connector bay windows) in clean plaster/wood/limestone interior casing with zero raw exterior red brick indoors, and match the 1F Gothic window upper spandrels to warm interior plaster/limestone."
+    },
+    {
+      "id": "INT-4",
+      "severity": "major",
+      "area": "F1 Billiards Room, Furniture Craftsmanship & Blank Monolith Casework",
+      "description": "(1) In int_p01_f1_billiards_commons.png, the F1 East North Bar Billiards & Commons is dim and cavernous with strong neon mint-green GI ceiling bounce from two flat un-detailed bright-green tabletop rectangles (no raised rails, corner pockets, billiard balls, or cues), a lone sofa, bare walls, and an unframed cutout doorway. (2) Faceted low-poly furniture & Lego-block props: Lobby sofas (int_01, int_02) have octagonal pancake seat cushions & sharp boxy arms; Heritage Lounge navy armchairs (int_03) have floating pillow lumps above backrests; F2/F3/F4 bookcases (int_07, int_p03, int_p04) hold 4-5 giant primary-colored Lego blocks per shelf instead of slender varied books; desk/cafe chair seats (int_09, int_p03) are visibly octagonal. (3) Blank flat casework & sparse rooms: Double Suite dressers (int_p06) are 100% blank smooth tan cubes and monitors (int_09) are blank white rectangles with zero baseboards; F2 Community Restroom oak vanity (int_10) is a blank flat tan plank (zero Shaker doors/pulls/toe-kick, plus empty wall missing towel/dryer/trash); F1 Lobby reception desk front (int_01) is a blank flat tan plank; F1 Knight Spot banquette area (int_05) has a large empty foreground expanse.",
+      "remediation": "Upgrade the F1 Billiards Room with deep tournament hunter-green felt (eliminating neon mint ceiling bounce), raised oak rails, 6 pockets, racked balls, wall cue rack, warm lighting, additional seating/rug/art & cased doorway; smooth sofa/armchair cushions & chair seats, replace Lego-block bookcase cubes with dense varied book spines, articulate suite dressers (drawers/pulls), F2 restroom vanity (Shaker doors/pulls/toe-kick + dryer/bin) and F1 Lobby reception desk (mahogany paneling), add baseboards in suites/lounges/billiards, and add 2-3 foreground cafe tables in the Knight Spot banquette zone."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "reopened_asset_verified": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "footprint_bounds_verified": true,
+    "zero_stray_or_camera_objects": true,
+    "zero_bad_visible_lights": true,
+    "portable_pbr_and_packed_textures": true,
+    "zero_sat_coplanar_overlaps_6mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

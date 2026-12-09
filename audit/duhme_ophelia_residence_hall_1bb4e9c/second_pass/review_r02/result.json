@@ -1,0 +1,297 @@
+{
+  "building_id": "duhme_ophelia_residence_hall_1bb4e9c",
+  "revision": "r02",
+  "asset_path": "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend",
+  "asset_sha256": "b9f71b393087be68621b9704e05af1b88f0082d39d751f8230e195e61ca409ef",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T20:52:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.3,
+  "exterior_score": 8.3,
+  "interior_score": 7.85,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.25,
+      "deductions": [
+        "-0.35: Over-transparent daylight exterior glazing causing bright interior ceiling/wall washout across ext_01..09 (especially ext_02 oriel ceiling troffer blowout and ext_07..09 glowing North courtyard windows vs sv_01/sv_09).",
+        "-0.25: Missing bold Indiana limestone mullions/transoms on SE 1F 4-light Living Room window (ext_05 vs sv_08), South flanking transition-bay 1F windows (sv_01), and SW 1F polygonal bay (sv_02); 2F/3F paired casements use thin wire mid-crossbars instead of chunky dark vertical paired casement stiles (sv_09).",
+        "-0.15: SE wing 3F projecting limestone bay has solid opaque blank white angled flank cheeks with zero windows/glass (ext_05, ext_06)."
+      ],
+      "notes": "Bay counts, water-table basement windows, and 3D diamond leaded cames on all 4 panes of the 2F/3F South Oriel Bay (ext_02) are accurate, and 0/509 panes are blocked. Glazing reflection/tint, limestone mullions/transoms on 1F feature windows, and SE bay flank windows require r03 fixes."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.05,
+      "deductions": [
+        "-0.25: SW and SE wing wall dormers and chimney-crowned cross-gables sit perched completely above an unbroken horizontal eave as tiny roof-only attic vents instead of rising flush in continuous brickwork through the eave around full 3F windows (sv_02, sv_05, sv_07, sv_08).",
+        "-0.10: SE wing projecting limestone bay lacks its steep limestone-coped gable roof intersecting the main slate roof (sv_08, esri_z20) and sits above an unexplained solid blank brick cube at grade (ext_05, ext_06).",
+        "-0.10: SW 1F polygonal bay plinth is flat solid white limestone all the way to grade instead of red brick with staggered limestone corner quoins below the water-table (sv_01, sv_02, purdue_archives_ppbuc01766); missing vertical dark-bronze re-entrant corner downspouts flanking the South gable (sv_01, sv_09)."
+      ],
+      "notes": "Major r02 wins: smooth curved four-centered Tudor pointed-arch South limestone portal & arched dark-oak door, carved quatrefoil oriel spandrels, owl apex finial & ball kneeler finials, brass DUHME HALL plaque, copper lantern, staggered window quoining, and 3 Tudor chimneys."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.8,
+      "deductions": [
+        "-0.10: Unbroken horizontal wing eaves below perched dormers flatten the authentic Tudor eave-breaking wing roof silhouette (sv_07, esri_z20).",
+        "-0.10: South front entry staircase rises overly tall/steep with oversized solid bright-white cheek blocks protruding far forward compared to sv_01 and purdue_duhme_sq.jpg."
+      ],
+      "notes": "Exact GIS FID 229 52-vertex V-plan footprint (68.08 x 39.50 m), LiDAR-calibrated main ridge (17.00 m), stepped wing ends (16.05 m), North courtyard peak (15.40 m), sealed SE step-in corner, and tight gable apex coping verified."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.3,
+      "deductions": [
+        "-0.10: South foundation beds use coarse flat-faceted geometric icosahedron/sphere shrub blobs packed into stark white rectangular concrete boxes (ext_01, ext_03, ext_05 vs sv_01, purdue_duhme_sq.jpg).",
+        "-0.10: Exterior window glass lacks Fresnel sky reflection/tint, reading almost invisible on sunlit elevations (ext_01, ext_03, ext_05)."
+      ],
+      "notes": "r01 brick UV smearing (EXT-1) is completely fixed: crisp running-bond English brick and mortar joints read cleanly on all orientations (0, +-45, +-90, +-135, 180 deg); weathered charcoal slate, cream limestone, and 0/0 strict SAT overlaps verified."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.10: Bright daylight interior glow through shaded North courtyard windows (ext_07..09) and unexplained solid brick ground cube beneath the SE corbeled bay (ext_05, ext_06)."
+      ],
+      "notes": "Consistent brick/limestone/slate material language and watertight corner/apex seams across all 10 exterior angles with zero clipping or z-fighting."
+    }
+  },
+  "interior": {
+    "score": 7.85,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.65,
+        "deductions": [
+          "-0.15: Bright horizontal door-header gaps remain visible above interior door leaves in int_01 (left), int_02 (right), int_03 (center), int_12 (center), and int_14 (right), plus a small black ceiling-corner slit above the left pilaster in int_09.",
+          "-0.10: Raw exterior red brick is still visible inside left exterior window jambs in int_04, int_09, and int_03.",
+          "-0.10: Floating baseboard ~25 cm above the floor along the left wall of B1 Rec Room (int_14) and missing baseboard on the left wall of B1 Fitness Lounge (int_16)."
+        ],
+        "notes": "All 5 levels (B1, F1, F2, F3, F4) align cleanly with exterior window tiers; B1 floor sky slits and F4 roof-corner ceiling intrusion from r01 are completely resolved."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.25,
+        "deductions": [
+          "-0.30: Far outer wing end pavilions (both NW & NE outer ~4.3 m tips) on F1, F2, and F3 remain large empty unfurnished bare wood-floored rooms despite full 3-sided exterior windows (cutaway_f1, cutaway_f2).",
+          "-0.25: F4 attic 'dormer studios' (int_17, cutaway_f4) have zero dormer windows or attic daylight, reading as windowless flat-ceiling boxes.",
+          "-0.20: Central Stairwell (int_11) has a razor-thin diagonal wall handrail stick poking into drywall with a single floating black bracket, bare lower flight with one isolated post, and dark double floor seams on the top landing; no interior view verifies the B1 Central Lobby / Windsor Tunnel Portal."
+        ],
+        "notes": "Major r02 leap: F4 wings partitioned into double-loaded corridor + private studios, B1 NE/NW wings partitioned & furnished (Rec, Fitness, Mechanical, Music, Laundry, Study), inward-swinging corridor doors, enclosed Community Bath stalls (int_07), and properly oriented Kitchenette (int_08)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.55,
+        "deductions": [
+          "-0.20: F1 Main Living Room (int_02 vs rgcollaborative_image1.jpg) has a flat dark-brown semicircle blocking the firebox (no deep recessed grate/logs/glowing embers), a thin brown board instead of the photo's black recessed ceiling around white acoustic clouds, and repeats the cartoon barn painting over the mantel.",
+          "-0.15: F1 Amelia Earhart Reading Room (int_03) feels sparse/empty (no visible bookcases, rudimentary oval-sunglasses clipart Earhart portrait, boxy green block lamp).",
+          "-0.10: F2/F3 South Oriel Bay Lounges (int_04, int_09) show bare tapered-cone vases, flat book slabs, and exposed red brick in window reveals."
+        ],
+        "notes": "F1 Grand Lobby Tudor wainscoting (int_01), F1 Living Room color/carpet/chandeliers (int_02), F2/F3 diamond-leaded Oriel Bay Lounges (int_04, int_09), and F4 Attic Elevator Lobby (int_10) establish strong architectural identity."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.4,
+        "deductions": [
+          "-0.25: Blocky furniture/fixture craftsmanship: faceted angular wedge-back sofas (int_04, int_09, int_10, int_18), 2-plank L-slab chairs (int_02, int_03, int_06, int_08, int_13, int_16, int_18), featureless oak cube wardrobes (int_17), brick-like white/pink laundry blocks (int_12), solid black coffin dumbbell box (int_16), blank upper kitchenette cabinets + 24-gon faceted table + missing ceiling luminaire (int_08).",
+          "-0.15: Corridor room plaques are blank unnumbered gold squares (int_05, int_15), kitchenette door lacks a lever (int_08), and every corridor door is propped identically wide open.",
+          "-0.20: Exterior/interior daylight glazing balance blowout visible from outside (ext_02, ext_07..09) and raw exterior brick visible in interior window jambs (int_03, int_04, int_09)."
+        ],
+        "notes": "100% native invisible Cycles illumination (153 lights, 0 bad lights), 13 packed textures, clean Community Bath subway tile/Shaker vanity/recessed basins (int_07), Kitchenette French-door fridge & recessed stainless sink (int_08), and circular porthole laundry drums (int_12)."
+      }
+    },
+    "findings": [
+      "INT-R2-1",
+      "INT-R2-2",
+      "INT-R2-3"
+    ],
+    "evidence": [
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/rgcollaborative_image1.jpg",
+      "research/second_pass/buildings/duhme_ophelia_residence_hall_1bb4e9c/README.md",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_b1.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f1.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f2.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f4.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_01_f1_grand_lobby.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_02_f1_main_living_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_03_f1_earhart_reading_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_04_f2_oriel_bay_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_05_f2_nw_corridor.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_06_f2_student_suite.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_07_f2_community_bath.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_08_f2_kitchenette.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_09_f3_oriel_bay_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_10_f4_attic_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_11_central_stairwell.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_12_b1_laundry_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_13_b1_music_piano_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_14_b1_rec_billiards_tunnel.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_15_f4_nw_attic_corridor.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_16_b1_ne_fitness_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_17_f4_nw_dormer_studio.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_18_b1_nw_study_lounge.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/purdue_duhme_sq.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/purdue_archives_ppbuc01766.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/rgcollaborative_image1.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/esri_z20_duhme_aerial.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/esri_z20_duhme_aerial_overlay.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/ndhm_heights_2018.json",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_01_south_hero_center.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_02_sw_wing_oblique.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_03_se_wing_oblique.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_04_west_end_gable.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_05_far_west_2026_leafoff.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_06_east_end_se.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_07_nw_wing_2026_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_08_se_wing_gable_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_09_south_bay_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/fresh_open_check.json",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/changelog.md",
+    "research/second_pass/buildings/duhme_ophelia_residence_hall_1bb4e9c/README.md"
+  ],
+  "reviewed_views": [
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_01_south_hero_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_02_south_oriel_closeup.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_03_sw_oblique_wing.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_04_nw_wing_full_leafoff.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_05_se_oblique_wing.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_06_ne_wing_end_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_07_north_courtyard_vista.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_08_nw_courtyard_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_09_ne_courtyard_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_exterior/ext_10_aerial_roof_top.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_b1.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f1.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f2.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/cutaway_f4.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_01_f1_grand_lobby.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_02_f1_main_living_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_03_f1_earhart_reading_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_04_f2_oriel_bay_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_05_f2_nw_corridor.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_06_f2_student_suite.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_07_f2_community_bath.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_08_f2_kitchenette.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_09_f3_oriel_bay_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_10_f4_attic_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_11_central_stairwell.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_12_b1_laundry_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_13_b1_music_piano_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_14_b1_rec_billiards_tunnel.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_15_f4_nw_attic_corridor.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_16_b1_ne_fitness_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_17_f4_nw_dormer_studio.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r02/renders_interior/int_18_b1_nw_study_lounge.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "SW/SE wing wall dormers & cross-gables (ext_03..06) and SE projecting 3F limestone bay + ground brick cube (ext_05, ext_06)",
+      "summary": "Outer-wing wall dormers and chimney-crowned cross-gables sit perched completely above an unbroken horizontal eave as tiny roof-only attic vents instead of rising flush in continuous brickwork through the eave around full 3F windows (sv_02, sv_05, sv_07, sv_08); SE 3F limestone bay has solid opaque blank white angled flanks with zero windows, lacks its steep limestone-coped gable roof tying into the main slate roof (sv_08, esri_z20), and sits over an unexplained blank brick cube on the ground.",
+      "action": "Break the SW/SE eaves cleanly so wall dormers and chimney-crowned cross-gables rise flush in continuous brickwork around the 3F windows; add real glazed/mullioned angled flank windows AND the steep limestone-coped gable roof to the SE 3F limestone bay; resolve the ground-level blank brick cube beneath the SE bay."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "All exterior glazing (ext_01..09), SE 1F 4-light Living Room window (ext_05), South flanking 1F windows (ext_01), SW 1F polygonal bay (ext_01, ext_03, ext_04), and 2F/3F paired casements (ext_02, ext_04)",
+      "summary": "Window glazing reads nearly invisible in daylight, causing bright interior ceiling/wall blowout (ext_02 oriel troffer, ext_07..09 glowing North courtyard windows); SE 1F Living Room window lacks its 4-light + 4-transom cream Indiana limestone mullions/transom bar (sv_08); South transition-bay 1F windows lack limestone transom bars (sv_01); SW 1F polygonal bay has a solid flat white limestone base to grade instead of red brick with staggered limestone corner quoins below the water-table (sv_01, sv_02, ppbuc01766); 2F/3F paired casements have thin wire mid-crossbars rather than bold dark paired vertical casement stiles (sv_09).",
+      "action": "Add Fresnel sky reflection and subtle cool-dark exterior reflectance (with Cycles light-path/backfacing balance so interior views stay bright while daylight exterior views stop glowing like aquariums); rebuild SE 1F 4-light + 4-transom limestone-mullioned Living Room window, South 1F limestone transom bars, red-brick + limestone-quoin base on the SW 1F polygonal bay, and chunky dark vertical paired casement stiles."
+    },
+    {
+      "id": "EXT-R2-3",
+      "severity": "moderate",
+      "scope": "exterior",
+      "location": "South entrance foundation beds, South entry stairs, and South gable re-entrant corners (ext_01, ext_03, ext_05)",
+      "summary": "South foundation beds contain coarse flat-faceted icosahedron/sphere shrub blobs in stark bright-white rectangular planter boxes; South entry stair rises overly tall with oversized white cheek blocks; vertical dark-bronze re-entrant corner downspouts flanking the South gable (sv_01, sv_09, purdue_duhme_sq.jpg) are missing.",
+      "action": "Replace geometric shrub blobs & stark white boxes with organic multi-layered evergreen juniper/perennial beds in warm-tan low stone curbing with dark mulch; refine South entry stair cheek curbs to lower stepped limestone profiles; add dark-bronze downspouts in the South gable re-entrant brick corners."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "critical",
+      "scope": "interior",
+      "location": "F1/F2/F3 outer wing end pavilions (cutaway_f1, cutaway_f2), F4 dormer studios (int_17, cutaway_f4), interior door headers (int_01..03, int_12, int_14), window jambs (int_03, int_04, int_09), B1 baseboards (int_14, int_16), and Central Stairwell (int_11)",
+      "summary": "1) Far NW and NE outer wing end pavilions on F1, F2, and F3 are large empty unfurnished bare wood-floored boxes despite 3-sided exterior windows. 2) F4 attic dormer studios (int_17, cutaway_f4) have zero dormer windows or natural daylight. 3) Bright door-header gaps remain above door leaves in int_01, int_02, int_03, int_12, int_14 (plus a small black ceiling-corner gap in int_09). 4) Raw exterior red brick is still visible inside left exterior window jambs in int_04, int_09, int_03. 5) B1 Rec Room left baseboard floats ~25 cm above the floor (int_14) and B1 Fitness Lounge left wall lacks a baseboard (int_16). 6) Central Stairwell (int_11) has a razor-thin diagonal wall handrail stick poking into drywall with 1 floating black bracket, a bare lower flight with an isolated post, and dark double floor seams on the top landing.",
+      "action": "Partition/furnish both outer NW & NE wing end pavilions on F1/F2/F3 (e.g., end-wing student suites or corner study lounges); give F4 dormer studios real gabled dormer/gable windows and sloped attic ceiling character; close all door-header gaps and the int_09 ceiling-corner slit; extend 4-sided white plaster interior reveals deeper to 100% cover raw red brick in all window jambs; seat B1 Rec Room baseboard flush to the floor & add baseboard to B1 Fitness Lounge left wall; rebuild Central Stairwell lower flight guardrail, proper wall-mounted handrail with brackets/returns, and clean monolithic terrazzo landing; include a B1 Central Lobby / Windsor Tunnel Portal interior render."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "major",
+      "scope": "interior",
+      "location": "F1 Main Living Room (int_02), F1 Amelia Earhart Reading Room (int_03), and F2/F3 South Oriel Bay Lounges (int_04, int_09)",
+      "summary": "F1 Main Living Room (int_02 vs rgcollaborative_image1.jpg) has a flat dark-brown panel blocking the arched brick firebox (no recessed grate/logs/embers), a thin brown wall strip instead of the photo's black recessed ceiling around white acoustic clouds, and repeats the cartoon barn painting over the mantel; F1 Amelia Earhart Reading Room (int_03) is sparse with no visible bookcases, a rudimentary oval-sunglasses clipart Earhart portrait, and a boxy green lamp; F2/F3 Oriel Lounges show bare tapered-cone vases and flat book slabs.",
+      "action": "Carve a deep recessed soot firebox in the F1 Main Living Room fireplace with 3D wrought-iron grate, charred oak logs, warm amber embers, black recessed ceiling plenum around dropped white acoustic clouds, and refined framed artwork; enrich F1 Earhart Reading Room with tall stocked dark-oak bookcases, shaded brass banker lamps, armchairs, and a refined sepia/typographic archival Earhart tribute plaque (replacing cartoon sunglasses silhouette); refine Oriel Lounge tabletop props (floral vase, detailed books, lamps)."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "major",
+      "scope": "interior",
+      "location": "Sofas/chairs across lounges & suites (int_02..04, int_06, int_08..10, int_13, int_16..18), Corridors (int_05, int_15), Kitchenette (int_08), B1 Laundry (int_12), B1 Music (int_13), and B1 Fitness (int_16)",
+      "summary": "Sofas still have hard angular wedge-faceted backs/arms and chairs are 2-plank L-slabs on sticks; corridor room plaques are blank unnumbered gold squares (int_05, int_15) with every door propped identically wide open; F2/F4 student wardrobes are blank oak monolith cubes without doors/handles (int_17) and beds have flat slab duvets; Kitchenette upper cabinets are blank flat blocks with zero door seams/handles, table has 24-gon faceting, ceiling fixture is missing, and door lacks a lever (int_08); B1 Laundry folding tables hold solid white/pink brick-like boxes (int_12); B1 Fitness dumbbell rack is a solid black coffin box with cylinders on top (int_16); B1 Music stands are thick rectangular blocks (int_13).",
+      "action": "Soften/bevel sofa cushions & armrests and give chairs contoured backs/seats; print legible room numbers on corridor brass plaques & vary door swing states (mostly closed/partially ajar w/ paneled faces & levers); add paneled doors/handles to wardrobes, layered folded duvets/pillows to beds, and wider suite framing showing exterior windows (int_06, int_17); add Shaker doors/pulls to Kitchenette upper cabinets, smooth 48-seg table, ceiling luminaire, and door lever; replace Laundry brick blocks with woven laundry baskets/folded towel stacks + utility sink/signage; build an angled 2-tier steel dumbbell rack w/ real dumbbells + treadmill arms/consoles in B1 Fitness; angle B1 Music stand desks w/ printed sheet music & ribbed acoustic panels."
+    }
+  ],
+  "uncertainties": [
+    "No public street-level photos exist of the interior Windsor courtyard North elevations of Duhme Hall; North courtyard window rhythm is inferred from Esri z20 aerials and historic Windsor Hall symmetry (acceptable once daylight interior glow blowout is corrected).",
+    "Independent Blender probe rendering was skipped during this pass because local Windows Blender interop was heavily saturated by concurrent swarm builders; all 32 builder r02 renders and r02/fresh_open_check.json (matching exact disk SHA-256) were directly verified."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend verified as b9f71b393087be68621b9704e05af1b88f0082d39d751f8230e195e61ca409ef (3,829,076 bytes, real .blend), matching r02/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "15 real-building sources documented in sources/source_index.json and research dossier (Esri z20 aerial + GIS FID 229 overlay, 2018 3DEP LiDAR NDHM, purdue_duhme_sq.jpg, purdue_archives_ppbuc01766.jpg, rgcollaborative_image1.jpg, and 9 Street View captures including 2026 leaf-off views)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "6 material discrepancies remain open across exterior (EXT-R2-1 perched wing dormers & blank SE bay flanks/roof, EXT-R2-2 daylight glazing blowout & missing 1F limestone mullions/SW bay brick base, EXT-R2-3 faceted shrubs & tall stair cheeks) and interior (INT-R2-1 empty F1-F3 wing end pavilions, windowless F4 dormer studios, door-header gaps, raw brick in jambs, floating B1 baseboard & stairwell handrail, INT-R2-2 Living Room firebox/ceiling & sparse Earhart room, INT-R2-3 furniture/fixture polish)."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms clean fresh open on exact SHA b9f71b393087be68621b9704e05af1b88f0082d39d751f8230e195e61ca409ef (158 objects, 67,936 faces, 0/0 strict 6.2 mm SAT overlaps, 0/509 blocked glazing)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms scene Building_duhme_ophelia_residence_hall_1bb4e9c, collection Asset_duhme_ophelia_residence_hall_1bb4e9c, 0 leaked objects, 0 cameras, 0 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms 13 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms world bounds [-629.1613, -223.2697, -1.49] to [-561.082, -183.7697, 18.72] (68.0793 x 39.5000 x 20.2100 m), matching Purdue GIS FID 229 and 2018 3DEP LiDAR with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}

@@ -1,0 +1,182 @@
+{
+  "building_id": "cary_quadrangle_east_cqe_230c813",
+  "revision": "r01",
+  "asset_path": "modular/buildings/cary_quadrangle_east_cqe_230c813.blend",
+  "asset_sha256": "a6d12c2bb1eb552e955c0f4214fbd0efb3512253d80bad16c811519c4c0d535e",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-08T01:02:00Z",
+  "score": 7.60,
+  "exterior_score": 8.55,
+  "interior_score": 7.60,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_footprint_massing_proportions": 9.8,
+    "exterior_facades_portals_windows": 7.9,
+    "exterior_roof_dormers_chimneys_wells": 9.4,
+    "exterior_materials_typography_calibration": 8.0,
+    "interior_spatial_completeness_circulation": 7.4,
+    "interior_stairwells_envelope_watertightness": 6.8,
+    "interior_materials_bathrooms_furnishings": 7.9,
+    "geometry_hygiene_portability_coplanar_sat": 10.0
+  },
+  "evidence": {
+    "reopened_saved_blend_independently": true,
+    "sha256_verified": true,
+    "scene_name": "Building_cary_quadrangle_east_cqe_230c813",
+    "collection_name": "Asset_cary_quadrangle_east_cqe_230c813",
+    "collection_objects": 99,
+    "scene_objects": 99,
+    "stray_objects": 0,
+    "mesh_objects": 9,
+    "light_objects": 89,
+    "empty_objects": ["AssetRoot_cary_quadrangle_east_cqe_230c813"],
+    "camera_objects": 0,
+    "bad_lights": 0,
+    "materials_count": 54,
+    "total_verts": 190532,
+    "total_faces": 134302,
+    "packed_images": [
+      "CQE_Frieze_Tex",
+      "CQE_Painting_Tex",
+      "CQE_Plaque_Tex",
+      "CQE_Rug_Tex"
+    ],
+    "external_images": 0,
+    "external_libraries": 0,
+    "world_bounds_m": {
+      "min": [-288.2127, 507.2491, -1.83],
+      "max": [-267.5401, 596.5585, 18.45],
+      "size": [20.6725, 89.3094, 20.28]
+    },
+    "visible_true_2d_sat_diff_overlaps": 0,
+    "visible_true_2d_sat_same_overlaps": 0,
+    "buried_underside_diff_overlaps": 104,
+    "geometry_audit_path": "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/geometry_audit.json",
+    "evaluator_script": "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/audit_and_render.py"
+  },
+  "reviewed_views": [
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_01_east_portal_closeup.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_02_ne_oblique.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_03_south_gable.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_04_sw_courtyard.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_05_west_portal_closeup.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/ext_06_aerial_west_roof.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_01_bsm_laundry.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_02_bsm_game_north.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_03_f1_commons_east.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_04_f1_north_stair.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_05_f2_suite_sw.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/review_r01/renders/probe_06_f2_bath_angle2.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_east_center_v1.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_east_south_v3.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_north_end_v4.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_se_corner_v5.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_east_full_elevation.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_west_courtyard.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_nw_corner_v7.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders/matched_roof_aerial_a1.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/cutaway_bsm.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/cutaway_f1.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/cutaway_f2.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/cutaway_f3.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_bsm_rec_lounge.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_bsm_game_room.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f1_heritage_commons.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f1_central_stairwell.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f1_corridor.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f2_study_lounge.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f2_double_suite.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f2_suite_bathroom.png",
+    "audit/cary_quadrangle_east_cqe_230c813/second_pass/revision_r01/renders_interior/int_f3_study_lounge.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Exterior — Central Tudor-Arch Portals, Carved Frieze Typography & Arched Gable Attic Windows",
+      "views": [
+        "review_r01/renders/ext_01_east_portal_closeup.png",
+        "review_r01/renders/ext_05_west_portal_closeup.png",
+        "review_r01/renders/ext_03_south_gable.png",
+        "revision_r01/renders/matched_east_center_v1.png",
+        "sources/sv_east_mid_center_gable.jpg",
+        "sources/sv_north_end_gable.jpg",
+        "sources/sv_se_corner_oblique.jpg"
+      ],
+      "issue": "Closeup inspection (ext_01_east_portal_closeup.png, ext_05_west_portal_closeup.png) reveals three fidelity gaps against sv_east_mid_center_gable.jpg, sv_north_end_gable.jpg, and sv_se_corner_oblique.jpg: (a) CQE_Frieze_Tex ('FRANKLIN LEVERING CARY MEMORIAL HALL') uses a blocky pixelated 5x7 bitmap font rather than crisp high-resolution carved Roman serif lettering; (b) the central East and West entrance portals are flat rectangular lintel blocks stopping short of the 2F center window sill with a tiny solid-rectangle lantern block, whereas the real portal features a tall stepped/quoined limestone surround rising to the 2F sill with a layered concentric Tudor-arched hood/architrave molding over the doorway and an ornate open-cage hanging wrought-iron lantern; (c) all gable attic windows (central triple attic window + North, South, and flanking cross-gable single attic windows) are flat square/rectangular boxes rather than having the signature taller round-arched center pane on the central triple window and slender round-arched single windows on the end/flanking gables.",
+      "action": "Re-render CQE_Frieze_Tex at high resolution with crisp anti-aliased carved Roman serif typography and subtle chiseled bevel relief; sculpt the central East & West limestone portals rising cleanly to the 2F center sill with layered curved Tudor-arch hood moldings and open-cage hanging wrought-iron lanterns; and add authentic round-arched heads to the central triple attic center pane and all slender end/flanking gable attic windows."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "moderate",
+      "area": "Exterior — Gable Roof-Rake Brick Poke-Through, South Gable Side-Entry Stair & Sunlit Brick/Step Calibration",
+      "views": [
+        "review_r01/renders/ext_02_ne_oblique.png",
+        "review_r01/renders/ext_03_south_gable.png",
+        "review_r01/renders/ext_04_sw_courtyard.png",
+        "revision_r01/renders/matched_east_center_v1.png",
+        "sources/sv_se_corner_oblique.jpg"
+      ],
+      "issue": "(a) Small red brick gable triangles poke out through the slate roof rake immediately beside the North and South gable chimneys (clearly visible at the upper-right gable rake in ext_02_ne_oblique.png and ext_04_sw_courtyard.png); (b) the South gable end (ext_03_south_gable.png) duplicates the straight-on North gable stair instead of matching the real South entrance's parallel/side-entry solid limestone platform wall (sv_se_corner_oblique.jpg); (c) direct sunlit facades (ext_03_south_gable.png, ext_01_east_portal_closeup.png) wash CQE_Brick_Red slightly toward pale salmon-pink and blow out exterior limestone stair treads to near-flat white.",
+      "action": "Recess/trim the gable brick triangles cleanly behind the slate roof rake beside the North & South chimneys; rebuild the South gable entrance stair with its authentic solid South-facing limestone platform wall and side-ascending steps; and deepen CQE_Brick_Red slightly (lower Specular IOR Level ~0.15, richer variegated Purdue red-brown) plus tone down sunlit stair tread limestone albedo slightly so individual steps remain crisp."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "Interior — North & South End Stairwells (Exposed Brick Band, Mid-Landing Blocking Exterior Door) & Floating Stair Landings/Handrails",
+      "views": [
+        "review_r01/renders/probe_04_f1_north_stair.png",
+        "revision_r01/renders_interior/int_f1_central_stairwell.png"
+      ],
+      "issue": "Independent probing of the North end stairwell (probe_04_f1_north_stair.png, mirrored at South) reveals severe architectural and safety defects missed by builder views: (a) a continuous horizontal band of raw red exterior brick runs exposed indoors right across the exterior gable wall above the entry door; (b) the upper stair mid-landing cuts straight across and blocks the upper half of the exterior North/South entry doorway; (c) stair mid-landings in both the end stairwells (probe_04_f1_north_stair.png) and Central stairwell (int_f1_central_stairwell.png) cantilever unsupported into mid-air with zero structural corner posts/walls beneath them, and horizontal landing guardrails terminate as floating stub ends disconnected from corner newel posts and sloped flight handrails.",
+      "action": "Wrap the North and South end stairwell exterior walls completely in finished interior plaster (zero exposed raw exterior brick indoors); re-layout/shift the North and South end stairwell flights so the entry door opens into a full-height unobstructed vestibule landing clear of any overhead mid-landing; anchor all Central, North, and South stair mid-landings onto structural posts/walls; and join every horizontal landing guardrail cleanly into corner newel posts and continuous sloped flight handrails with zero protruding stub ends."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "area": "Interior — Basement Perimeter Daylight Slits, Cue Rack Clipping Window, Dim Under-Furnished Basement Wings & Mirrored F1 Plaque",
+      "views": [
+        "review_r01/renders/probe_01_bsm_laundry.png",
+        "review_r01/renders/probe_02_bsm_game_north.png",
+        "review_r01/renders/probe_03_f1_commons_east.png",
+        "revision_r01/renders_interior/int_bsm_game_room.png",
+        "revision_r01/renders_interior/int_bsm_rec_lounge.png",
+        "revision_r01/renders_interior/cutaway_bsm.png",
+        "sources/purdue_archives_2685_renovated_lounge_2005.jpg"
+      ],
+      "issue": "(a) Exterior blue sky/daylight leaks visibly through a narrow horizontal slit along the basement floor-to-wall baseboard perimeter (probe_01_bsm_laundry.png far left, probe_02_bsm_game_north.png far right); (b) in int_bsm_game_room.png (far right), the 4 vertical pool cues in the wall cue rack stick straight up across the basement window pane; (c) the entire ~300 m2 South Basement Laundry hall (probe_01_bsm_laundry.png) is a cavernous, dimly lit empty tile room with only 1 tiny ceiling troffer and 6 bare white boxes huddled in the far corner, and the far-North half of the Basement Game Room (probe_02_bsm_game_north.png) is similarly dim and empty; (d) the Basement Rec Lounge vending machine front (int_bsm_rec_lounge.png far left) is a blown-out solid flat white rectangle rather than detailed stocked snack/drink vending machines (purdue_archives_2685_renovated_lounge_2005.jpg); (e) in F1 Heritage Commons (probe_03_f1_commons_east.png far left), the brass plaque CQE_Plaque_Tex ('CARY QUADRANGLE EAST — EST. 1928') is horizontally mirrored/backwards.",
+      "action": "Seal the basement perimeter wall-to-floor junction completely (zero exterior daylight slits); relocate the Game Room wall cue rack onto a solid wall section clear of basement windows; add full ceiling lighting grids plus authentic furnishings/partitions across both the South Basement Laundry/Utility suite (detailed commercial washers/dryers with glass doors/controls, folding tables, laundry carts, seating) and the North Basement Game Room (foosball/study/seating alcoves); texture the Rec Lounge vending machines with realistic stocked snack/beverage shelves and dark glass bezels; and flip the horizontal UV on CQE_Plaque_Tex so the brass plaque reads left-to-right."
+    },
+    {
+      "id": "INT-3",
+      "severity": "moderate",
+      "area": "Interior — Suite Bathroom Floating Shower Tile Panel, Opaque Shower Glass, Matte White Faucets & Suite/Commons Artwork & Bedding",
+      "views": [
+        "review_r01/renders/probe_06_f2_bath_angle2.png",
+        "review_r01/renders/probe_05_f2_suite_sw.png",
+        "review_r01/renders/probe_03_f1_commons_east.png",
+        "revision_r01/renders_interior/int_f2_suite_bathroom.png",
+        "revision_r01/renders_interior/int_f2_double_suite.png",
+        "revision_r01/renders_interior/int_f1_heritage_commons.png"
+      ],
+      "issue": "(a) In the suite bathrooms (probe_06_f2_bath_angle2.png right wall and visible in the vanity mirror of int_f2_suite_bathroom.png), the upper shower subway-tile panel floats forward as a mismatched larger-scale rectangular plaque casting a shadow over the lower wainscot instead of forming a flush floor-to-ceiling tiled shower surround; (b) the shower glass partition reads as nearly opaque dark silver-grey metal in int_f2_suite_bathroom.png, and the vanity faucets render matte white blending into the quartz counter instead of polished chrome; (c) CQE_Painting_Tex (F1 Heritage Commons fireplace & double suites) is a crude 5-rectangle flat block diagram, double-suite blankets/pillows are stiff hard-edged slabs/wedges, and CQE_Rug_Tex reads as flat hard-edged concentric bands.",
+      "action": "Unify the shower surround into continuous flush floor-to-ceiling subway tile matching the wainscot tile scale; tune shower partition glass to crisp transparent architectural glass and assign polished metallic chrome to sink faucets/shower hardware; upgrade CQE_Painting_Tex to a painterly Collegiate Gothic Purdue campus artwork; add soft draped blanket folds and plump beveled pillows on double-suite beds; and add woven texture/medallion detail to CQE_Rug_Tex."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "reopened_saved_asset": "PASS",
+    "sha256_verified": "PASS",
+    "collection_hygiene": "PASS",
+    "portability_self_contained": "PASS",
+    "native_lighting_only": "PASS",
+    "footprint_bounds_preserved": "PASS",
+    "no_clipping_or_zfighting": "PASS",
+    "no_material_exterior_discrepancies": "FAIL",
+    "no_material_interior_discrepancies": "FAIL",
+    "score_meets_threshold": "FAIL"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

@@ -1,0 +1,181 @@
+{
+  "building_id": "meredith_hall_4bb4188",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/meredith_hall_4bb4188.blend",
+  "asset_sha256": "0173f22eb35aa9df13bd2fb3ebd3676733a5c0cf11c0228e0e5593b09ff42b3d",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T04:28:00-05:00",
+  "score": 8.8,
+  "exterior_score": 9.1,
+  "interior_score": 8.2,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 9.2,
+    "exterior_facade_fenestration_and_details": 8.5,
+    "exterior_materials_and_neutral_daylight": 9.5,
+    "interior_spatial_completeness_and_enclosure": 8.0,
+    "interior_architectural_detail_and_furnishings": 7.2,
+    "interior_native_lighting_and_ceilings": 9.4,
+    "technical_gates_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/meredith_hall_4bb4188/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/meredith_hall_4bb4188/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/meredith_hall_4bb4188/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 455,
+      "meshes": 22,
+      "lights": 432,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "verts": 658892,
+      "faces": 164788,
+      "materials": 46,
+      "packed_images": 0,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 13602
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_sw_west_hero.png",
+    "revision_r01/renders_exterior/ext_02_nw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_03_se_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_04_ne_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_05_west_elevation.png",
+    "revision_r01/renders_exterior/ext_06_south_elevation.png",
+    "revision_r01/renders_exterior/ext_07_east_elevation.png",
+    "revision_r01/renders_exterior/ext_08_north_elevation.png",
+    "revision_r01/renders_exterior/ext_09_west_porch_closeup.png",
+    "revision_r01/renders_exterior/ext_10_wing_end_closeup.png",
+    "revision_r01/renders_exterior/ext_11_topdown_roof_ortho.png",
+    "revision_r01/renders_interior/int_01_cutaway_F1.png",
+    "revision_r01/renders_interior/int_02_cutaway_F2.png",
+    "revision_r01/renders_interior/int_03_cutaway_F3.png",
+    "revision_r01/renders_interior/int_04_cutaway_F4.png",
+    "revision_r01/renders_interior/int_05_f1_lobby_front_desk.png",
+    "revision_r01/renders_interior/int_06_f1_grand_main_lounge.png",
+    "revision_r01/renders_interior/int_07_f1_piano_and_media.png",
+    "revision_r01/renders_interior/int_08_f1_dining_cafe.png",
+    "revision_r01/renders_interior/int_09_f2_west_overlook_lounge.png",
+    "revision_r01/renders_interior/int_10_f2_dorm_room_double.png",
+    "revision_r01/renders_interior/int_11_f2_wing_corridor.png",
+    "revision_r01/renders_interior/int_12_f2_community_restroom.png",
+    "review_r01/renders/ext_01_west_porch_chairs_signage.png",
+    "review_r01/renders/ext_02_west_sunlit_courtyard.png",
+    "review_r01/renders/ext_03_nw_wing_brick_bays.png",
+    "review_r01/renders/ext_04_ne_wing_end_stairwell.png",
+    "review_r01/renders/ext_05_rooftop_penthouse_vents.png",
+    "review_r01/renders/int_01_f1_lobby_desk_oblique.png",
+    "review_r01/renders/int_02_f1_south_lounge_fireplace.png",
+    "review_r01/renders/int_03_f1_north_media_and_piano.png",
+    "review_r01/renders/int_04_f1_east_dining_kitchen.png",
+    "review_r01/renders/int_05_f3_ne_dorm_room_reverse.png",
+    "review_r01/renders/int_06_f3_se_stairwell_corridor.png",
+    "review_r01/renders/int_07_f2_restroom_stalls_vanity.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "category": "exterior_facade_fenestration_and_details",
+      "title": "West porch North-bay Adirondack chair clips directly through inner-left limestone pier",
+      "evidence": [
+        "review_r01/renders/ext_01_west_porch_chairs_signage.png",
+        "revision_r01/renders_exterior/ext_09_west_porch_closeup.png"
+      ],
+      "details": "On the North (left) bay of the West Main Entrance Porch, the innermost white Adirondack chair is placed directly inside the inner-left limestone pier, with its seat and armrests protruding through both faces of the column. The 3 South-bay chairs sit cleanly between the right piers.",
+      "action_for_r02": "Shift and center the 3 North-bay Adirondack chairs cleanly between the outer-left and inner-left limestone piers to mirror the clean clearance on the South bay."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "minor",
+      "category": "exterior_massing_footprint_and_roof",
+      "title": "Rooftop elevator penthouse louver and flanking mechanical bulkheads lack 3D mechanical detail",
+      "evidence": [
+        "review_r01/renders/ext_05_rooftop_penthouse_vents.png",
+        "revision_r01/renders_exterior/ext_11_topdown_roof_ortho.png"
+      ],
+      "details": "The central brick elevator penthouse louver is a single flat unslatted grey rectangle, and the two flanking N/S mechanical bulkheads are bare rectangular boxes without intake louvers, fan shrouds, grilles, or service access doors/hatches.",
+      "action_for_r02": "Add 3D recessed horizontal louver slats to the penthouse intake, plus louver grilles, rooftop exhaust fan shrouds, and a penthouse service door or roof hatch."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "category": "interior_spatial_completeness_and_enclosure",
+      "title": "Communal wing restroom entry doors are blocked and intersected by the vanity counter and mirror",
+      "evidence": [
+        "review_r01/renders/int_07_f2_restroom_stalls_vanity.png",
+        "revision_r01/renders_interior/int_12_f2_community_restroom.png"
+      ],
+      "details": "Inside the communal wing restrooms across all wings/floors, the full-length sink vanity counter, tiled backsplash, and continuous wall mirror run straight across the restroom corridor entry doorway, leaving only the top ~15 cm of the oak door frame poking above the mirror.",
+      "action_for_r02": "Shorten or offset the vanity counter, backsplash, and wall mirror to leave at least 1.2 m of unobstructed entry clearance around the restroom corridor doorway."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "category": "interior_architectural_detail_and_furnishings",
+      "title": "Communal restroom vanity has solid raised blocks instead of sink basins/faucets and stalls lack doors/fixtures",
+      "evidence": [
+        "review_r01/renders/int_07_f2_restroom_stalls_vanity.png",
+        "revision_r01/renders_interior/int_12_f2_community_restroom.png"
+      ],
+      "details": "The vanity counter has flat solid white rectangular slabs sitting on top of the counter with no recessed bowls, faucets, or drains; the stall partitions on the opposite wall have open fronts with no stall doors, hardware, or visible toilets/showerheads inside.",
+      "action_for_r02": "Replace the solid slabs with recessed oval/rectangular sink basins and chrome faucets/drains, and add partition stall doors with hardware plus visible toilets and shower fixtures inside the stalls."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "category": "interior_architectural_detail_and_furnishings",
+      "title": "Corridor doors have chunky dead-center cubes instead of side levers; wing-end stairwells lack fire-door frames",
+      "evidence": [
+        "review_r01/renders/int_06_f3_se_stairwell_corridor.png",
+        "review_r01/renders/int_05_f3_ne_dorm_room_reverse.png",
+        "revision_r01/renders_interior/int_11_f2_wing_corridor.png"
+      ],
+      "details": "Every dorm/corridor door displays a thick protruding gold/tan cube centered on the door panel with no side-mounted handle/lever (and blank interior door faces), and each wing corridor opens onto the wing-end stairwell through a raw drywall cutout without a framed glazed fire door or landing guard transition.",
+      "action_for_r02": "Replace the centered door cubes with proper side-mounted metallic lever handles on both corridor and room sides plus a slim flush room-number plate; add framed vision-glass fire doors at every wing-end stairwell entry."
+    },
+    {
+      "id": "INT-4",
+      "severity": "moderate",
+      "category": "interior_architectural_detail_and_furnishings",
+      "title": "Key interior spaces rely on overly primitive proxies and expose exterior brick inside dorm window reveals",
+      "evidence": [
+        "review_r01/renders/int_01_f1_lobby_desk_oblique.png",
+        "review_r01/renders/int_02_f1_south_lounge_fireplace.png",
+        "review_r01/renders/int_04_f1_east_dining_kitchen.png",
+        "review_r01/renders/int_05_f3_ne_dorm_room_reverse.png",
+        "revision_r01/renders_interior/int_10_f2_dorm_room_double.png"
+      ],
+      "details": "(1) Dorm rooms expose exterior red brick along the interior top/side window jambs (missing drywall/wood interior reveal casing) and feature monolithic seamless box wardrobes and standless grey slab monitors. (2) East Dining ('Sushi Boss / 1Bowl') has an empty void behind the serving counter and exhaust hood with no prep counters, refrigerated sushi display case, menu boards, or kitchen appliances. (3) F1 Lobby front desk has flat solid gold squares instead of recessed mailroom cubbies and standless slab monitors; lounges have solid flat striped blocks for bookshelves and Minecraft-style stacked-cube potted plants.",
+      "action_for_r02": "Line interior dorm window jambs/heads with drywall/trim casing; add wardrobe door seams/handles and proper monitor stands; outfit the East dining prep zone behind the counter with stainless prep tables, refrigerated sushi/bowl display case, menu boards, and appliances; upgrade front-desk mail cubbies (recessed grid), bookshelves (real recessed shelves + varied books), and potted plants (organic/beveled planters + layered foliage)."
+    }
+  ],
+  "uncertainties": [
+    "F1 NW wing laundry/computer lab and SE ground lounge were verified in the F1 cutaway (int_01_cutaway_F1.png) rather than dedicated eye-level closeups; include an eye-level probe of the NW laundry/computer lab in r02 verification."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

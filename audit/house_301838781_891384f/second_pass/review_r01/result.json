@@ -1,0 +1,196 @@
+{
+  "building_id": "house_301838781_891384f",
+  "revision": "r01",
+  "asset_path": "modular/buildings/house_301838781_891384f.blend",
+  "asset_sha256": "175361fc4a86f87a68ec4b940eba7f51b29325cfe6623b18e491015f984e6004",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-08T06:29:00Z",
+  "score": 7.2,
+  "exterior_score": 8.85,
+  "interior_score": 7.2,
+  "max_score": 10,
+  "criteria": {
+    "exterior_massing_and_silhouette": 9.8,
+    "exterior_facade_articulation_and_fenestration": 9.4,
+    "exterior_materials_and_signage": 7.8,
+    "interior_spatial_layout_and_navigation": 7.4,
+    "interior_enclosure_and_finishes": 6.8,
+    "interior_furnishing_and_craft": 7.3,
+    "interior_lighting_and_portability": 9.6,
+    "technical_hygiene_and_zfighting": 8.0
+  },
+  "evidence": {
+    "audit_script": "audit/house_301838781_891384f/second_pass/review_r01/audit_and_render.py",
+    "geometry_audit": "audit/house_301838781_891384f/second_pass/review_r01/geometry_audit.json",
+    "scene_name": "Building_house_301838781_891384f",
+    "collection_name": "Asset_house_301838781_891384f",
+    "root_empty": "AssetRoot_house_301838781_891384f",
+    "collection_objects": 59,
+    "scene_objects": 59,
+    "stray_objects": 0,
+    "mesh_objects": 7,
+    "light_objects": 51,
+    "camera_objects": 0,
+    "bad_lights": 0,
+    "materials_count": 58,
+    "total_verts": 83070,
+    "total_faces": 69788,
+    "packed_images": [
+      "PBP_CampusArt_Tex",
+      "PBP_Composite_Tex",
+      "PBP_Crest_Tex",
+      "PBP_MonumentSign_Tex"
+    ],
+    "external_images": 0,
+    "external_libraries": 0,
+    "bbox_min": [-12.7136, -24.845, -2.77],
+    "bbox_max": [16.0427, 16.776, 13.18],
+    "bbox_size": [28.7564, 41.6211, 15.95],
+    "visible_true_2d_sat_diff_overlaps": 76,
+    "visible_true_2d_sat_same_overlaps": 0,
+    "glazing_tris_checked": 946,
+    "blocked_glazing_count": 0
+  },
+  "reviewed_views": [
+    "audit/house_301838781_891384f/second_pass/sources/sv_01_south_front_state_st.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_02_south_portico_closeup.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_03b_sw_portico_leafoff_zoom.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_04_se_oblique_state_st.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_05_west_russell_south.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_07_west_nw_russell_clear.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/sv_10_ne_rear_first_st.jpg",
+    "audit/house_301838781_891384f/second_pass/sources/esri_z20_aerial_clean.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_01_south_front_state_st.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_02_sw_hero_portico_matched.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_03_south_portico_closeup.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_04_se_oblique_courtyard.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_05_west_russell_veranda.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_06_nw_oblique_sunroom.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_07_north_rear_sunroom.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_08_east_facade_parking.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_09_sw_monument_sign_close.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_exterior/ext_10_roof_aerial_ortho.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/cutaway_bsm.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/cutaway_f1.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/cutaway_f2.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/cutaway_f3.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_01_f1_grand_foyer_stair.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_02_f1_formal_parlor_piano.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_03_f1_library_alcove.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_04_f1_veranda_lounge.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_05_f1_dining_sunroom.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_06_f1_commercial_kitchen.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_07_f1_director_suite.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_08_f2_sister_suite.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_09_f2_community_bathroom.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_10_f3_cold_dorm.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_11_bsm_chapter_hall.png",
+    "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_12_bsm_laundry_study.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_01_sw_monument_shrubs.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_02_south_portico_close.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_03_west_veranda_close.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_04_se_courtyard_ne_close.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_01_f1_stair_library_hole.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_02_f1_veranda_light_leak.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_03_f2_portico_lounge.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_04_f2_bath_vanity_toilet.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_05_f3_ne_stair_wing.png",
+    "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_06_bsm_laundry_door_brick.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "domain": "exterior",
+      "location": "All foundation & SW monument sign shrubs; sunlit brick mortar contrast",
+      "summary": "All foundation shrubs and the two shrubs flanking the SW monument sign float ~30-50 cm above the ground/mulch beds as smooth pastel lime-green sphere clusters, and sunlit brick mortar reads overly bright/stark white compared to sv_02 and sv_05.",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_01_sw_monument_shrubs.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_02_south_portico_close.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/ext_03_west_veranda_close.png",
+        "audit/house_301838781_891384f/second_pass/sources/sv_05_west_russell_south.jpg"
+      ],
+      "action": "Ground every shrub cleanly into dark mulch beds (z_min=0.0) and replace smooth pastel balloon clusters with rich dark-forest-green ruffled/organic boxwood foliage; slightly narrow/tone down bright white brick mortar for cohesive Georgian red brick."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "Basement Laundry NE stairwell door & NE exterior projection corner; F3 NE corner suite; F1 Veranda Lounge North baseboard corner",
+      "summary": "Stacked commercial dryer #3 stands directly in front of the Basement NE stairwell doorway blocking egress; raw exterior red brick and bright exterior sky poke through an unsealed corner gap behind dryer #4 in the Basement Laundry; exterior white siding and red brick poke inside the F3 NE corner suite wall jog; and a bright triangular sunlight leak pokes through the F1 Veranda Lounge North baseboard corner.",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_06_bsm_laundry_door_brick.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_05_f3_ne_stair_wing.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_02_f1_veranda_light_leak.png"
+      ],
+      "action": "Relocate the Basement Laundry stacked dryers strictly clear of the NE stairwell doorway; seal the NE exterior projection corner watertight across Basement, F1, F2, and F3 (plastering all interior jog faces so zero raw brick/siding/sky appears indoors); seal the F1 Veranda Lounge North baseboard light leak."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "Central F1-F2 switchback stairwell & Library basement stairwell cutout",
+      "summary": "The South edge of the F1 basement stairwell floor cutout beside the Library has no guardrail (open drop-off), the white mid-landing cantilevers with zero structural support columns underneath, and the upper flight lacks an outer balustrade.",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_01_f1_stair_library_hole.png",
+        "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_03_f1_library_alcove.png",
+        "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_01_f1_grand_foyer_stair.png"
+      ],
+      "action": "Add a continuous code-compliant white-baluster walnut guardrail closing the South Library edge of the basement stairwell cutout, add grounded vertical support columns beneath the cantilevered mid-landing, and add the missing outer balustrade on the upper stair flight."
+    },
+    {
+      "id": "INT-3",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "2F & 3F Community Bathrooms (vanity sinks, cabinet front, toilet stall)",
+      "summary": "Oval vanity sinks sit inside square countertop cutouts leaving visible dark triangular corner holes around every sink; the vanity cabinet front is a plain flat white box without paneled doors/pulls/toe-kick; and the foreground toilet lacks a South stall partition/door while a stray vertical white post sits beside the toilet tank.",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_09_f2_community_bathroom.png"
+      ],
+      "action": "Match vanity countertop cutouts seamlessly to the sink rims (zero corner holes), articulate the vanity base with paneled Shaker doors, pulls, and toe-kick, enclose the foreground toilet with a complete privacy stall partition and door, and remove the stray post beside the toilet tank."
+    },
+    {
+      "id": "INT-4",
+      "severity": "moderate",
+      "domain": "interior",
+      "location": "1F Library East bookcase, 1F/2F/3F Sister Suites, Dining Hall centerpieces, 2F Portico Lounge",
+      "summary": "Library East bookcase has sparse widely-spaced vertical color bars on white backing; suite dressers and desk pedestals are flat featureless tan boxes; sofas have sharp rigid cube pillows; dining table centerpieces use smooth balloon spheres; and 2F Portico Lounge is sparse.",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_01_f1_stair_library_hole.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_02_f1_veranda_light_leak.png",
+        "audit/house_301838781_891384f/second_pass/review_r01/renders/probe_03_f2_portico_lounge.png",
+        "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_05_f1_dining_sunroom.png",
+        "audit/house_301838781_891384f/second_pass/revision_r01/renders_interior/int_08_f2_sister_suite.png"
+      ],
+      "action": "Stock the Library East bookcase densely with varied book heights; add recessed drawer fronts, pulls, and base trim to suite dressers and desk pedestals; bevel/soften sofa throw pillows; replace balloon-sphere dining centerpieces with organic floral stems; add wall art and side table/lamp to the 2F Portico Lounge."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "major",
+      "domain": "technical",
+      "location": "PBP_Interior_Slabs_Walls_Ceilings door jamb bottoms (Z=7.31, etc.)",
+      "summary": "Independent quad-level exact 2D-clipped SAT audit detected 76 diff-material coplanar overlaps (PBP_Trim_White vs PBP_Plaster_Cream, dist=2.00 mm, area=0.0056 m2, n=(0,0,-1)).",
+      "evidence": [
+        "audit/house_301838781_891384f/second_pass/review_r01/geometry_audit.json"
+      ],
+      "action": "Raise interior door jamb bottom z0 by >= 6 mm clear of floor/partition bottoms so quad-level SAT reports 0 diff-material and 0 same-material overlaps."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "saved_asset_reopened": true,
+    "asset_sha256_verified": true,
+    "collection_and_bounds_clean": true,
+    "portable_procedural_pbr": true,
+    "zero_external_textures": true,
+    "zero_visible_coplanar_zfighting": false,
+    "zero_blocked_exterior_glazing": true,
+    "native_interior_illumination": true,
+    "zero_raw_exterior_masonry_in_finished_rooms": false,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

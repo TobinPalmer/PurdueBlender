@@ -53,7 +53,6 @@ SUPERSEDED = {
     "massing_max_w_maileen_brown_family_hall_of_electrical_engineering_bhee_078fbfb",
     "massing_house_1033674920_dcd3b76",
     "massing_house_860822250_df21db0",
-    "massing_house_860826641_2c90f97",
     "massing_house_301841605_8eef95d",
     "massing_knoy_hall_knoy_f598616",
     "massing_american_railway_building_rail_fc0f9a2",
@@ -106,11 +105,9 @@ SUPERSEDED = {
     "massing_wood_street_garage_pgw_2fa056e",
     "massing_university_book_store_717bf2c",
     "massing_university_church_84b2a1b",
-    "massing_university_lutheran_church_20903f1",
-    "massing_university_street_parking_garage_pgu_be81bec",
     "massing_utility_plant_office_facility_e219ef5",
-    "massing_wang_hall_wang_0dac5ab",
     "massing_northwestern_parking_garage_979f1a2",
+    "massing_beering_hall_brng_b5c3fdf",
 }
 
 # 18 Verified Wave 1-3 Campus Environment, Roads, Vegetation & Realism Modules
@@ -267,7 +264,7 @@ for a in manifest["assets"]:
     kind = a.get("kind")
     if aid in excluded_ids or kind == "site":
         continue
-    if kind == "massing" and (aid in SUPERSEDED or (a.get("master_visibility") or "").startswith("superseded")):
+    if kind in ("massing", "detailed_world") and (aid in SUPERSEDED or (a.get("master_visibility") or "").startswith("superseded")):
         continue
     active_assets.append(a)
 

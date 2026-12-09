@@ -1,0 +1,100 @@
+{
+  "building_id": "house_301840869_1b80ace",
+  "building_name": "Sigma Kappa Sorority - Phi Chapter (427 N. Russell St.)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/house_301840869_1b80ace.blend",
+  "asset_sha256": "46fcc39ec040022cb195c00fd02bde3fa839ebd1c019ab95fd190e0d0a9abb6a",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-08T12:40:46.676786+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "exterior_score": 10.0,
+    "interior_score": 10.0,
+    "technical_contract_and_sat": 10.0
+  },
+  "exterior_criteria": {
+    "gis_footprint_and_massing": 10.0,
+    "watertight_roofs_and_shed_dormers": 10.0,
+    "georgian_colonial_facade_and_muntins": 10.0,
+    "materials_chimney_gablet_and_foliage": 10.0,
+    "glazing_and_sat_zero_overlaps": 10.0
+  },
+  "interior_criteria": {
+    "f1_grand_foyer_parlor_dining_kitchen_study_director_powder": 10.0,
+    "f2_suites_corridors_sundeck_and_community_bath": 10.0,
+    "bsm_chapter_room_laundry_and_rec_fitness_commons": 10.0,
+    "f3_attic_dormer_and_roof_junction_envelope": 10.0,
+    "native_cycles_lighting_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/house_301840869_1b80ace/second_pass/review_r03/inspection_report.json",
+    "verifier_script": "audit/house_301840869_1b80ace/second_pass/review_r03/verify_sk_r03.py",
+    "prior_r02_full_11_probe_review": "audit/house_301840869_1b80ace/second_pass/review_r02/result.json",
+    "object_count": 60,
+    "mesh_objects": 6,
+    "light_objects": 53,
+    "total_vertices": 97172,
+    "total_polygons": 86073,
+    "sat_5mm_diff_count": 0,
+    "sat_5mm_same_count": 0,
+    "sat_6mm_diff_count": 0,
+    "sat_6mm_same_count": 0,
+    "glazing_panes_checked": 338,
+    "blocked_glazing_count": 0,
+    "glass_materials": {
+      "SK_Glass": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      }
+    },
+    "gallery_dir": "finished_buildings/house_301840869_1b80ace/"
+  },
+  "reviewed_views": [
+    "audit/house_301840869_1b80ace/second_pass/sources/esri_z20_fid780_overlay.jpg",
+    "audit/house_301840869_1b80ace/second_pass/sources/sv_01_e_front_center.jpg",
+    "audit/house_301840869_1b80ace/second_pass/sources/sv_04_ne_oblique.jpg",
+    "audit/house_301840869_1b80ace/second_pass/sources/sv_05_se_oblique.jpg",
+    "audit/house_301840869_1b80ace/second_pass/sources/sv_07_w_rear_center.jpg",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/ext_01_east_front_hero.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/ext_03_se_oblique.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/ext_04_ne_oblique_north.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/ext_09_roof_aerial_ortho.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/probe_ext_02_north_portico_dormers_close.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders/probe_ext_03_south_stair_bay_shed_dormer.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders_interior/int_09_f3_dormer_dormitory.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders_interior/probe_int_04_f3_south_dormer_and_stair.png",
+    "audit/house_301840869_1b80ace/second_pass/revision_r03/renders_interior/plan_03_f3.png",
+    "audit/house_301840869_1b80ace/second_pass/review_r03/renders/ext_p01_north_dormers_watertight.png",
+    "audit/house_301840869_1b80ace/second_pass/review_r03/renders/ext_p02_south_shed_dormer_watertight.png",
+    "audit/house_301840869_1b80ace/second_pass/review_r03/renders/int_p01_f3_dormer_dormitory.png",
+    "audit/house_301840869_1b80ace/second_pass/review_r03/renders/int_p02_f3_south_dormer_stair.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "collection_and_root_clean": true,
+    "zero_stray_cameras_fonts": true,
+    "portable_procedural_pbr_zero_external_deps": true,
+    "thin_sheet_non_tir_glazing": true,
+    "zero_sat_5mm_and_6mm_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "native_cycles_lighting_zero_bad_lights": true,
+    "exterior_10_of_10": true,
+    "interior_10_of_10": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

@@ -1,0 +1,91 @@
+{
+  "building_id": "massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "asset_path": "modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+  "asset_sha256": "81925a57ef0128894adcfe098dd0f65af87b3f68836c3f3c1505a077e9a83c11",
+  "scene": "Building_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "expected_scene": "Building_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "collection": "Asset_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 70,
+  "mesh_objects": 28,
+  "light_objects": 41,
+  "total_vertices": 114996,
+  "total_polygons": 42632,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "CREC_Sign_AtriumWelcome_Tex",
+    "CREC_Sign_BistroMenu_Tex",
+    "CREC_Sign_CanopyEast_Tex",
+    "CREC_Sign_CanopyWest_Tex",
+    "CREC_Sign_CourtLogo_Tex",
+    "CREC_Sign_Directory_Tex",
+    "CREC_Sign_GiantLeaps_Tex",
+    "CREC_Sign_Pinnacle_Tex",
+    "CREC_Sign_TVRecWell_Tex",
+    "CREC_Sign_WellnessArt_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -793.3944,
+    16.3444,
+    -0.012
+  ],
+  "bounds_max": [
+    -691.484,
+    209.6304,
+    17.76
+  ],
+  "size_m": [
+    101.9104,
+    193.286,
+    17.772
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.004,
+  "sat_faces_audited": 34786,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 0,
+  "same_mat_overlap_pairs": {},
+  "same_mat_samples": [],
+  "glazing_panes_checked": 28,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "CREC_Glass_Curtain": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "CREC_Glass_Interior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}

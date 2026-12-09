@@ -99,7 +99,6 @@ superseded = {
     "massing_max_w_maileen_brown_family_hall_of_electrical_engineering_bhee_078fbfb": "electrical_engineering",
     "massing_house_1033674920_dcd3b76": "elliott_hall_of_music",
     "massing_house_860822250_df21db0": "dudley_hall and lambertus_hall",
-    "massing_house_860826641_2c90f97": "delta_sigma_phi",
     "massing_house_301841605_8eef95d": "alpha_epsilon_pi; probable duplicate at FID 754/current 1051 David Ross address, GIS label Chi Phi remains unresolved",
     "massing_knoy_hall_knoy_f598616": "knoy_hall",
     "massing_american_railway_building_rail_fc0f9a2": "american_railway_building",
@@ -152,11 +151,9 @@ superseded = {
     "massing_wood_street_garage_pgw_2fa056e": "wood_street_garage_pgw",
     "massing_university_book_store_717bf2c": "university_book_store",
     "massing_university_church_84b2a1b": "university_church",
-    "massing_university_lutheran_church_20903f1": "university_lutheran_church",
-    "massing_university_street_parking_garage_pgu_be81bec": "university_street_parking_garage_pgu",
     "massing_utility_plant_office_facility_e219ef5": "utility_plant_office_facility",
-    "massing_wang_hall_wang_0dac5ab": "wang_hall",
     "massing_northwestern_parking_garage_979f1a2": "master_override_with_pgsc_opening",
+    "massing_beering_hall_brng_b5c3fdf": "beering_hall",
 }
 for old_id, replacement in superseded.items():
     old = asset_by_id.get(old_id)
@@ -253,9 +250,9 @@ if pgsc_record is not None and pgsc_record.get("kind") == "detailed":
         raise RuntimeError(f"PGSC garage cutout is not watertight: nonmanifold={nonmanifold}, boundary={boundary_edges}")
     garage_record["master_visibility"] = "master-only cutout proxy exposes the detailed Purdue Graduate Student Center; source library unchanged"
 
-# Newly registered massing modules (including split Dudley/Lambertus) link directly.
+# Newly registered world-coordinate modules (detailed_world and remaining massing, including split Dudley/Lambertus) link directly.
 for record in manifest['assets']:
-    if record.get('kind') != 'massing' or record['id'] in superseded or record.get('master_visibility','').startswith('superseded'):
+    if record.get('kind') not in ('massing', 'detailed_world') or record['id'] in superseded or record.get('master_visibility','').startswith('superseded'):
         continue
     if record['id'] in excluded_ids:
         continue

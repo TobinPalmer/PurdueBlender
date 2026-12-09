@@ -1,0 +1,268 @@
+{
+  "building_id": "house_1089875810_8c9b95d",
+  "building_name": "Stewart Cooperative House (SOST, 800 Northwestern Ave., R139)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/house_1089875810_8c9b95d.blend",
+  "asset_sha256": "0e74257a0fd3f7cccef06e3ea90fb491f0747d652cc9b13392ddb8fb17bebd75",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T23:39:00Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_02_west_front_south.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_02_west_front.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_03_nw_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_04_north_facade.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_10_close_bay_nw.png"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_05_south_dodge_front.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_06_se_oblique_dodge.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/official_about_stewart_sign.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_01_sw_hero.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_03_nw_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_04_north_facade.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_05_south_dodge.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_06_se_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_09_close_sw_sign.png"
+      ],
+      "deductions": []
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/esri_z19_fid802_overlay.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/ndhm_heights_2018.json",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_04_north_facade.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_06_se_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_08_aerial_roof.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_01_sw_hero.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_02_west_front.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_07_east_rear.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_08_aerial_roof.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_09_close_sw_sign.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_10_close_bay_nw.png"
+      ],
+      "deductions": []
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_01_sw_hero.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_03_nw_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_06_se_oblique.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/ext_08_aerial_roof.png"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_03_f1_dining_hall.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_05_f2_sw_terracotta.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_06_f2_nw_sage_study.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_10_f3_east_dormer.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_15_f1_stair_foyer.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/plan_00_bsm.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/plan_01_f1.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/plan_02_f2.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/plan_03_f3.png"
+      ],
+      "deductions": []
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_11_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_02_f1_foyer_winseat.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_04_f1_kitchen.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_11_bsm_laundry.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_14_bsm_laundry_cubby.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_16_f1_kitchen_sink.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_17_f1_foyer_console.png"
+      ],
+      "deductions": []
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_10_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_01_f1_great_room.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_02_f1_foyer_winseat.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_04_f1_kitchen.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_05_f2_sw_terracotta.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_11_bsm_laundry.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_12_bsm_chapter.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_14_bsm_laundry_cubby.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_16_f1_kitchen_sink.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_17_f1_foyer_console.png"
+      ],
+      "deductions": []
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/sources/tour_09_room.jpg",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_02_f1_foyer_winseat.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_05_f2_sw_terracotta.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_06_f2_nw_sage_study.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_07_f2_loft_bedroom.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_08_f2_community_bath.png",
+        "audit/house_1089875810_8c9b95d/second_pass/r02/int_14_bsm_laundry_cubby.png"
+      ],
+      "deductions": []
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/house_1089875810_8c9b95d/second_pass/r02/fresh_open_check.json",
+    "research_dossier": "research/second_pass/buildings/house_1089875810_8c9b95d/README.md",
+    "sha256_verified_on_disk": "0e74257a0fd3f7cccef06e3ea90fb491f0747d652cc9b13392ddb8fb17bebd75",
+    "blend_size_bytes": 3435313,
+    "blend_mtime": "2026-12-08T14:56:28-08:00",
+    "renders_mtime_range": "2026-12-08T14:57:31-08:00 to 2026-12-08T15:32:18-08:00",
+    "stale_renders_predating_blend": 0,
+    "mesh_count": 134,
+    "verts": 69132,
+    "faces": 61071,
+    "light_count": 42,
+    "bad_visible_lights": 0,
+    "camera_count": 0,
+    "font_count": 0,
+    "material_count": 92,
+    "packed_images_count": 12,
+    "unpacked_images_count": 0,
+    "libraries_count": 0,
+    "bounds_world": {
+      "x": [
+        -109.6268,
+        -90.7265
+      ],
+      "y": [
+        672.2426,
+        702.2074
+      ],
+      "z": [
+        -2.38,
+        13.45
+      ]
+    },
+    "sat_diff_count": 0,
+    "sat_same_count": 0,
+    "glazing_total_panes": 114,
+    "glazing_blocked_count": 0
+  },
+  "reviewed_views": [
+    "audit/house_1089875810_8c9b95d/second_pass/sources/esri_z19_fid802_overlay.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/official_about_stewart_sign.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_01_sw_hero_corner.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_02_west_front_south.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_03_west_front_center.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_05_south_dodge_front.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_06_se_oblique_dodge.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_06_interior_f.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_09_room.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_10_room.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_11_room.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_01_sw_hero.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_02_west_front.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_03_nw_oblique.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_04_north_facade.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_05_south_dodge.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_06_se_oblique.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_07_east_rear.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_08_aerial_roof.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_09_close_sw_sign.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_10_close_bay_nw.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_01_f1_great_room.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_02_f1_foyer_winseat.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_03_f1_dining_hall.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_04_f1_kitchen.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_05_f2_sw_terracotta.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_06_f2_nw_sage_study.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_07_f2_loft_bedroom.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_08_f2_community_bath.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_09_f3_hall_psalm.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_10_f3_east_dormer.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_11_bsm_laundry.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_12_bsm_chapter.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_13_f1_piano_console.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_14_bsm_laundry_cubby.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_15_f1_stair_foyer.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_16_f1_kitchen_sink.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_17_f1_foyer_console.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/plan_00_bsm.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/plan_01_f1.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/plan_02_f2.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/plan_03_f3.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "No interior tour photos exist for the 3F East/West sleeping rooms or Basement Chapter Room; their layout and furnishings are sensibly extrapolated from Stewart Cooperative's documented Christian women's cooperative house program and verified 1F/2F/3F/Basement floor elevations."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": true,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "curated_gallery": [
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_01_sw_hero.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_03_nw_oblique.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_05_south_dodge.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_06_se_oblique.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/ext_08_aerial_roof.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_01_f1_great_room.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_02_f1_foyer_winseat.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_03_f1_dining_hall.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_04_f1_kitchen.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/int_05_f2_sw_terracotta.png",
+    "audit/house_1089875810_8c9b95d/second_pass/r02/plan_01_f1.png"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}
