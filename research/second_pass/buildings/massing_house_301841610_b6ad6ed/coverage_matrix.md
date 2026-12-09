@@ -1,0 +1,9 @@
+# Coverage Matrix — R216 Evans Scholars House (`massing_house_301841610_b6ad6ed`)
+
+| Elevation / Feature | Primary Visual Sources | Verification Status | Key Verified Facts |
+|---|---|---|---|
+| **East Formal Front (Hilltop Dr, `+U`)** | `bing_birdseye_z21_east_looking_west.jpg`, `closeup_east_portico_cupola.jpg`, `google_z20_aerial.png` | **100% Verified** | Wide East classical gable portico (`12.16 m`), white triangular pediment w/ round green/white Evans Scholars crest, red-brick corner piers, 4 white classical columns, white porch railings, East lawn flagpole, Hilltop Dr walk, East cupola directly above ridge intersection. |
+| **South Parking Facade (`-V`)** | `bing_birdseye_z21_south_looking_north.jpg`, `closeup_south_parking_facade.jpg` | **100% Verified** | **2 full stories** warm red brick, curved dark Evans-green barrel entry awning centered on central spine, 6 pairs of 2-story white-trimmed windows w/ dark green shutters, 3 concrete walkways to parking lot, hipped SW & SE wings. |
+| **North Golf-Course Rear (`+V`)** | `bing_birdseye_z21_north_looking_south.jpg`, `closeup_north_golf_rear.jpg` | **100% Verified** | Tall NE red-brick chimney w/ upper white stone plaque, row of 4 HVAC condensers along NE rear wall, long dark Evans-green terrace awning, raised NW concrete patio deck w/ white railings & stairs down to lawn. |
+| **West Wing (`-U`)** | `bing_birdseye_z21_west_looking_east.jpg`, `closeup_west_wing_hip.jpg` | **100% Verified** | 2-story red brick, fully hipped North & South wing ends, flush ridge connection to central spine. |
+| **Roof & Footprint** | `esri_z19_aerial.png`, `google_z20_aerial_osm_overlay.png`, `purdue_gis_evans_scholars.geojson` | **100% Verified** | Exact 18-vertex orthogonal H-plan (`50.11 m × 25.38 m` rotated `-21.80°`), charcoal shingle roof (`Z_RIDGE = 9.45 m` = GIS `31 ft`), cupola at East cross-ridge `(u=+18.30, v=+1.05)`, central spine metal vent stacks. |
