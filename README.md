@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **117 / 232 buildings verified 10/10 (115 remaining).** Tobin: **98 / 116** (18 remaining, incl. user-handled R1 WALC). Tobin Mac: **15 / 35** (20 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **118 / 232 buildings verified 10/10 (114 remaining).** Tobin: **99 / 116** (17 remaining, incl. user-handled R1 WALC). Tobin Mac: **15 / 35** (20 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **98** | **18** | 84.5% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **99** | **17** | 85.3% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **15** | **20** | 42.9% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **117** | **115** | **50.4%** |
+| **All campus buildings** | **232** | **118** | **114** | **50.9%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -242,7 +242,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | In progress |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | Remaining |
 | 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | In progress |
-| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | [8.1/10 ext · 7.1/10 int (r01)](audit/massing_house_301841608_d56a4c4/second_pass/review_r01/result.json) |
+| 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841608_d56a4c4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841608_d56a4c4/) |
 | 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | Remaining |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | Remaining |
 | 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | Remaining |
