@@ -1,0 +1,318 @@
+{
+  "building_id": "massing_west_lafayette_junior_senior_high_school_fa45bd1",
+  "building_name": "West Lafayette Junior-Senior High School (WLJSHS, R183)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend",
+  "asset_sha256": "3423f4c1049ca535fa47351151efbb31c5d85ba318ba9f98b3d519d4a5e29ce5",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T13:32:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 5.85,
+  "exterior_score": 7.25,
+  "interior_score": 5.85,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.3,
+      "deductions": [
+        "-0.40: East Grant Street Main Entrance Portico is misaligned right of the tall 2-story glazed center bay (ext_02, ext_08 vs sv_02, where the portico sits directly beneath the tall 2-story bay with 5 window bays left and 1 bay right) and has a solid brick pier splitting the entry vestibule doors.",
+        "-0.30: West elevation windows (ext_09) look straight into empty unpartitioned void/outdoor ground rather than finished interior rooms/walls."
+      ],
+      "notes": "0/230 blocked exterior glazing; James R. Guy curved 3-story Learning Stair curtain wall (ext_01), North Academic Wing glazing (ext_03), SW Aquatic Center clerestories (ext_05), and South Door 12 chamfered vestibule (ext_06) capture WLJSHS's signature fenestration."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.35: Exterior title signage (WEST LAFAYETTE JUNIOR / SENIOR HIGH SCHOOL in ext_02 and JAMES R. GUY ACADEMIC WING in ext_03) is mounted on oversized protruding flat matte rectangular slabs covering brick/limestone courses rather than clean raised letters directly on the wall (sv_02, sv_04); MAIN ENTRANCE plaque (ext_08) is overly large and low-contrast; a vertical red-brick sliver splits the monolithic L-shaped NE limestone corner tower (ext_01 vs 1ef8ff260e).",
+        "-0.25: Campus trees (ext_01, ext_02, ext_06, ext_07) use oversized flat horizontal green diamond slabs and flat brown pancake mulch discs sitting on concrete sidewalks."
+      ],
+      "notes": "Iconic 3-story Learning Stair glass prow, red-capped WL digital monument marquee (ext_08), US flagpole, SE curved colonnade, and SW Aquatic Center red-brick/limestone frieze form a strong recognizable silhouette."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 0.85,
+      "deductions": [
+        "-1.15: Critical watertight exterior shell & roof-transition holes across 4 views: (a) missing upper exterior wall behind NW limestone tower above the loading bay exposing hollow interior void, floating roof/floor slabs & floating limestone box (ext_04); (b) gaping open wall hole at South Dining-Commons/Varsity-Gym junction exposing raw white drywall & gym roof trusses to the outdoor sky + vertical wall slit left of Door 12 (ext_06, int_12); (c) missing upper West wall of the 3-story Central Academic Core above the 2-story NW wing exposing a hollow open-air skeleton under a floating roof (ext_09); (d) open black triangular roof/wall gap at SW Aux Gym/Dining Commons step + blue/black roof-step slit along East Wing (ext_10), plus truncated parapet coping on SE Varsity Gym (ext_07)."
+      ],
+      "notes": "Campus world footprint X=[83.05, 236.5], Y=[892.49, 1034.0], Z=[0.0, 11.44] tracks OSM way 283537867 and esri_z19_wljshs_overlay.jpg accurately, with multi-zone stepped white TPO / charcoal EPDM / light-grey roofs."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.35,
+      "deductions": [
+        "-0.15: Protruding flat matte sign-backing slabs contrast awkwardly against brick/limestone facades (ext_02, ext_03) and tree leaf clusters read as large flat rhombi."
+      ],
+      "notes": "Rich variegated red-brown brick, warm buff/tan brick with horizontal crimson athletic stripe, pale limestone precast panels, brushed aluminum curtain-wall mullions, and crisp digital marquee graphics read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        "-0.15: Exposed missing-wall / roof-step shell holes visible across ext_04, ext_06, ext_09, and ext_10."
+      ],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +130.2s to +268.2s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 5.85,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.7,
+        "deductions": [
+          "-0.65: Critical continuous blue-sky ceiling-wall gap along the entire West roof edge + gaping open corner hole in Varsity Gym (int_12); continuous dark ceiling-wall gaps in Locker Corridor (int_05, with outdoor sky sliver behind nearest right locker), PAC Slate Lobby (int_10), and Main Lobby (int_03 above left trophy case); stray white light slits at the Auditorium stage back/proscenium wall (int_09).",
+          "-0.40: Bare unframed rectangular wall doorway cutouts lacking jamb/header casings and wall baseboards across Main Lobby (int_03), Locker Corridor (int_05), PAC Lobby (int_10), and Dining Commons (int_11).",
+          "-0.25: Large unpartitioned empty floor voids in NW Classroom/Kitchen Wing and Central Academic Core visible in plan_01, plan_02, and through exterior West windows (ext_09)."
+        ],
+        "notes": "Ambitious multi-wing interior spanning Learning Stair Atrium, Media Center, Main Lobby, STEM Classroom, Locker Spine, ADA Restroom, Aquatic Center, Kelly Performing Arts Center, Dining Commons, Varsity Gym, and Aux Gym with 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 1.9,
+        "deductions": [
+          "-0.45: In PAC Slate Lobby (int_10), BOTH the KELLY FAMILY PERFORMING ARTS CENTER sign (which also clips P and R against/past the red border) AND the Playbill display case overhang directly across open auditorium doorways, floating over pitch-black voids; in Main Lobby (int_03), an unlit pitch-black rectangular cutout sits directly behind the reception desk.",
+          "-0.35: ADA Student Restroom (int_06) is overly cavernous (~14 m wide empty hall) with zero toilet/flushometer/grab bars visible inside the open stall from the camera, no towel dispenser or waste bin visible in frame, a monolithic flat brown vanity apron, and a non-reflective matte gray mirror.",
+          "-0.30: Varsity Gym (int_12) far basketball hoop support post bisects the RED DEVILS scoreboard text; 3rd vertical crimson acoustic stripe in Aquatic Center (int_07, int_08) clips the bottom of the 3rd clerestory window; cavernous sparse layout in STEM Classroom (int_04) & Main Lobby (int_03)."
+        ],
+        "notes": "Directly grounded in 16 official KJG Architecture post-renovation photographs (Learning Stair, Media Center, Natatorium, Auditorium, Dining Commons crimson slatted ceiling, Varsity Gym)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          "-0.45: Primitive blank boxes across showcase interiors: sharp L-block LEGO lounge chairs & plain brass cylinder trophies (int_03); monolithic sharp crimson block bench & 3 blank white Playbill rectangles (int_10); 5 blank solid red/black square banners & opaque solid white cylinder basketball nets (int_12); monolithic blank teacher desk/cabinets & facing-away blank monitors with no keyboards (int_04); solid blank red servery bar & plain un-articulated banquette walls (int_11).",
+          "-0.25: Learning Stair Atrium (int_01) uses faceted 12-sided hockey-puck cushions and two blank gray wall rectangles instead of KJG's bold black-and-white diagonal graphic mural (3434078b21); Kelly Auditorium (int_09) seats lack armrests and stage curtains lack folds/stage props.",
+          "-0.15: Aquatic Center (int_07, int_08) lacks backstroke pennant ropes, numbered starting blocks/grips, and pool deck ladders."
+        ],
+        "notes": "Richard Wachs Aquatic Center translucent 8-lane pool + diving well + steel trusses (int_07, int_08), Dining Commons crimson corrugated ceiling canopy + dual LED ribbons (int_11), Learning Stair geometry (int_01), and Kelly Auditorium tiered oak seating (int_09) are standout architectural foundations."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.1,
+        "deductions": [
+          "-0.40: Pitch-black doorway voids (int_03 behind desk, int_05 far-left opening, int_10 auditorium portals) and dim/under-lit spaces lacking visible fixtures in Library/Media Center (int_02 vs bright KJG d84814426e), ADA Restroom (int_06), PAC Slate Lobby (int_10, zero ceiling downlights), Auditorium ceiling clouds (int_09, zero downlights), and Varsity Gym (int_12, zero high-bay LED fixtures).",
+          "-0.30: Smooth featureless ceilings lacking acoustic ceiling tile grids in Main Lobby (int_03), STEM Classroom (int_04), Locker Corridor (int_05), and ADA Restroom (int_06).",
+          "-0.20: Non-reflective matte gray mirror in ADA Restroom (int_06) and uniform single-height chunky book blocks in Library (int_02)."
+        ],
+        "notes": "57/57 invisible native Cycles lights (0 bad visible lights), 22/22 packed RGBA images (0 unpacked), zero raw exterior brick indoors."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "critical",
+        "scope": "exterior",
+        "title": "Watertight exterior shell & roof-transition wall holes (ext_04, ext_06, ext_07, ext_09, ext_10, int_12)",
+        "details": "Seal ALL missing exterior step/parapet walls across roof height transitions: (a) close the open wall behind the NW limestone tower above the 1-story loading bay and ground the floating limestone screen onto the brick wall/roof (ext_04 vs sv_05); (b) close the gaping open wall hole at the South Dining-Commons/Varsity-Gym junction (which leaks blue outdoor sky directly into Varsity Gym int_12) and the vertical slit left of Door 12 (ext_06); (c) close the missing upper West wall of the 3-story Central Academic Core above the 2-story NW wing (ext_09); (d) seal the black triangular roof/wall gap at the SW Aux Gym/Dining Commons step and the blue/black slit along the East Wing/Central roof junction (ext_10), and extend the truncated SE Varsity Gym parapet coping cleanly to the East corner (ext_07)."
+      },
+      {
+        "id": "EXT-R1-2",
+        "severity": "major",
+        "scope": "exterior",
+        "title": "East Grant St Main Entrance Portico misalignment & brick pier (ext_02, ext_08) + empty West windows (ext_09)",
+        "details": "(a) Align the East Grant Street Main Entrance Portico directly beneath the tall 2-story glazed center bay (5 window bays left, 1 bay right, matching sv_02) and remove the solid red-brick pier splitting the entry vestibule doors so clean glazed double doors open beneath the portico; (b) add finished interior room walls/floors/ceilings behind the West wing exterior windows (ext_09) and partition/furnish the empty NW & Central Core spaces visible in plan_01 & plan_02."
+      },
+      {
+        "id": "EXT-R1-3",
+        "severity": "moderate",
+        "scope": "exterior",
+        "title": "Protruding matte sign slabs (ext_02, ext_03, ext_08), NE corner brick sliver (ext_01) & diamond-leaf trees (ext_02, ext_06, ext_07)",
+        "details": "(a) Replace the oversized protruding flat rectangular sign-backing slabs for WEST LAFAYETTE JUNIOR / SENIOR HIGH SCHOOL (ext_02) and JAMES R. GUY ACADEMIC WING (ext_03) with transparent-alpha or 3D raised lettering mounted cleanly onto the brick/limestone facades (matching sv_02, sv_04), and tighten/darken the MAIN ENTRANCE portico plaque (ext_08); (b) wrap the NE James R. Guy limestone corner tower monolithically around the corner with zero vertical red-brick gap (ext_01 vs 1ef8ff260e); (c) refine tree foliage from oversized flat green diamonds to finer multi-cluster leaf cards and seat trunks in recessed curb planters rather than flat brown discs on sidewalks."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Ceiling-wall sky/black gaps (int_03, int_05, int_09, int_10, int_12) & unframed doorway cutouts",
+        "details": "(a) Seal the continuous blue-sky roof-wall gap along the West edge & back-right corner hole in Varsity Gym (int_12), the continuous dark ceiling-wall gap + right-edge window sliver behind lockers in Locker Corridor (int_05), the ceiling-wall gaps in PAC Slate Lobby (int_10) and Main Lobby (int_03), and the stray white light slits at the Auditorium stage back/proscenium wall (int_09); (b) add framed door casings/headers and dark baseboards across all openings & walls (int_03, int_05, int_10, int_11)."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Signage & Playbill cabinet overhanging open doorways + clipped text (int_10), pitch-black voids (int_03, int_05, int_10) & hoop blocking scoreboard (int_12)",
+        "details": "(a) In PAC Slate Lobby (int_10), shift the KELLY FAMILY PERFORMING ARTS CENTER sign (and pad its texture so P and R never touch/clip the red border) AND the Playbill case onto solid wall spans completely clear of open auditorium doorways, populate the 3 Playbill frames with real theater/musical posters, and add warm lighting inside the auditorium vestibules; (b) seal or warmly illuminate the pitch-black rectangular cutout behind the Main Lobby reception desk (int_03) and the far-left corridor opening (int_05); (c) raise or offset the Varsity Gym (int_12) scoreboard / hoop hanger so the steel support pole does not bisect the RED DEVILS scoreboard text, and shift the 3rd crimson wall acoustic stripe clear of the 3rd clerestory window in Aquatic Center (int_07, int_08)."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Cavernous dim ADA Restroom with monolithic vanity, matte mirror & hidden toilet (int_06)",
+        "details": "In int_06_ada_student_restroom.png: tighten room proportions/framing so the vanity and stalls frame naturally without a 14 m empty floor void; add bright acoustic-grid ceiling lighting; articulate the vanity with paneled cabinet doors/pulls, recessed dark toe-kick, curved gooseneck faucets & soap dispensers; make the framed mirror truly reflective (metallic=0.95, roughness=0.03); bring the brushed stainless paper towel dispenser & chute waste bin clearly into frame; and open/angle the ADA stall door toward the camera so the porcelain toilet, flushometer, chrome grab bars & TP dispenser are clearly visible in the shot."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Primitive blank props, missing ceiling grids/fixtures & under-furnished showcase rooms (int_01..04, int_07..12)",
+        "details": "(a) Replace sharp L-block LEGO lobby chairs & plain brass cylinder trophies (int_03) with legged upholstered lounge armchairs, reception monitors/chair & sculpted trophy cups/plaques; replace the monolithic red prism bench (int_10) with a legged upholstered bench; (b) replace the 5 blank red/black square gym banners with crisp Red Devils championship banners, replace opaque solid white cylinder basketball nets with open tapered mesh nets, and add high-bay gym LED fixtures (int_12); (c) upgrade Dining Commons (int_11) servery with stainless sneeze guards, tray rails, warm menu boards/under-canopy lights & paneled oak banquette backs; (d) upgrade STEM Classroom (int_04) with articulated teacher desk/cabinets (doors/pulls/toe-kick), interactive projector/display, keyboards/active screens on student stations & acoustic ceiling tile grid (also add ceiling grids to int_03, int_05, int_06); (e) smooth the 12-sided hockey-puck cushions & add KJG's bold diagonal black/white mural in Learning Stair (int_01); brighten Library (int_02) with collaborative reading tables/computers & varied book heights; add recessed ceiling cloud downlights, pleated curtains & seat armrests in Auditorium (int_09) & PAC Lobby downlights (int_10); add backstroke pennant flags, lane numbers & pool ladders in Aquatic Center (int_07, int_08)."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/fresh_open_check.json",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_01_learning_stair_atrium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_02_library_media_center.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_03_main_lobby_trophy_cases.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_04_stem_physics_classroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_05_locker_corridor_spine.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_06_ada_student_restroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_07_aquatic_center_natatorium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_08_aquatic_deck_lanes.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_09_kelly_auditorium_stage.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_10_pac_slate_lobby.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_11_dining_commons_cafeteria.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_12_varsity_red_devils_gym.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/plan_01_campus_l1_cutaway.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/plan_02_east_academic_zoom.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/esri_z19_wljshs_overlay.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_images/1ef8ff260e0c444887bfb229d99c1537.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_02_east_main_grant.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_04_north_leslie_e.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_05_north_leslie_w.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_07_west_aquatic_sw.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_08_south_athletic.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_01_ne_james_guy_photo_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_02_east_grant_main_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_03_north_james_guy_tower.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_04_nw_leslie_loading_bay.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_05_sw_aquatic_center_hero.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_06_south_athletic_door12.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_07_se_varsity_gym_colonnade.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_08_east_canopy_marquee.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_09_west_elevation_full.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/ext_10_aerial_roof_hvac.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_01_learning_stair_atrium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_02_library_media_center.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_03_main_lobby_trophy_cases.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_04_stem_physics_classroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_05_locker_corridor_spine.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_06_ada_student_restroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_07_aquatic_center_natatorium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_08_aquatic_deck_lanes.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_09_kelly_auditorium_stage.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_10_pac_slate_lobby.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_11_dining_commons_cafeteria.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/int_12_varsity_red_devils_gym.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/plan_01_campus_l1_cutaway.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r01/plan_02_east_academic_zoom.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "scope": "exterior",
+      "title": "Watertight exterior shell & roof-transition wall holes (ext_04, ext_06, ext_07, ext_09, ext_10, int_12)",
+      "details": "Seal ALL missing exterior step/parapet walls across roof height transitions: (a) close the open wall behind the NW limestone tower above the 1-story loading bay and ground the floating limestone screen onto the brick wall/roof (ext_04 vs sv_05); (b) close the gaping open wall hole at the South Dining-Commons/Varsity-Gym junction (which leaks blue outdoor sky directly into Varsity Gym int_12) and the vertical slit left of Door 12 (ext_06); (c) close the missing upper West wall of the 3-story Central Academic Core above the 2-story NW wing (ext_09); (d) seal the black triangular roof/wall gap at the SW Aux Gym/Dining Commons step and the blue/black slit along the East Wing/Central roof junction (ext_10), and extend the truncated SE Varsity Gym parapet coping cleanly to the East corner (ext_07)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "East Grant St Main Entrance Portico misalignment & brick pier (ext_02, ext_08) + empty West windows (ext_09)",
+      "details": "(a) Align the East Grant Street Main Entrance Portico directly beneath the tall 2-story glazed center bay (5 window bays left, 1 bay right, matching sv_02) and remove the solid red-brick pier splitting the entry vestibule doors so clean glazed double doors open beneath the portico; (b) add finished interior room walls/floors/ceilings behind the West wing exterior windows (ext_09) and partition/furnish the empty NW & Central Core spaces visible in plan_01 & plan_02."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Protruding matte sign slabs (ext_02, ext_03, ext_08), NE corner brick sliver (ext_01) & diamond-leaf trees (ext_02, ext_06, ext_07)",
+      "details": "(a) Replace the oversized protruding flat rectangular sign-backing slabs for WEST LAFAYETTE JUNIOR / SENIOR HIGH SCHOOL (ext_02) and JAMES R. GUY ACADEMIC WING (ext_03) with transparent-alpha or 3D raised lettering mounted cleanly onto the brick/limestone facades (matching sv_02, sv_04), and tighten/darken the MAIN ENTRANCE portico plaque (ext_08); (b) wrap the NE James R. Guy limestone corner tower monolithically around the corner with zero vertical red-brick gap (ext_01 vs 1ef8ff260e); (c) refine tree foliage from oversized flat green diamonds to finer multi-cluster leaf cards and seat trunks in recessed curb planters rather than flat brown discs on sidewalks."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Ceiling-wall sky/black gaps (int_03, int_05, int_09, int_10, int_12) & unframed doorway cutouts",
+      "details": "(a) Seal the continuous blue-sky roof-wall gap along the West edge & back-right corner hole in Varsity Gym (int_12), the continuous dark ceiling-wall gap + right-edge window sliver behind lockers in Locker Corridor (int_05), the ceiling-wall gaps in PAC Slate Lobby (int_10) and Main Lobby (int_03), and the stray white light slits at the Auditorium stage back/proscenium wall (int_09); (b) add framed door casings/headers and dark baseboards across all openings & walls (int_03, int_05, int_10, int_11)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Signage & Playbill cabinet overhanging open doorways + clipped text (int_10), pitch-black voids (int_03, int_05, int_10) & hoop blocking scoreboard (int_12)",
+      "details": "(a) In PAC Slate Lobby (int_10), shift the KELLY FAMILY PERFORMING ARTS CENTER sign (and pad its texture so P and R never touch/clip the red border) AND the Playbill case onto solid wall spans completely clear of open auditorium doorways, populate the 3 Playbill frames with real theater/musical posters, and add warm lighting inside the auditorium vestibules; (b) seal or warmly illuminate the pitch-black rectangular cutout behind the Main Lobby reception desk (int_03) and the far-left corridor opening (int_05); (c) raise or offset the Varsity Gym (int_12) scoreboard / hoop hanger so the steel support pole does not bisect the RED DEVILS scoreboard text, and shift the 3rd crimson wall acoustic stripe clear of the 3rd clerestory window in Aquatic Center (int_07, int_08)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Cavernous dim ADA Restroom with monolithic vanity, matte mirror & hidden toilet (int_06)",
+      "details": "In int_06_ada_student_restroom.png: tighten room proportions/framing so the vanity and stalls frame naturally without a 14 m empty floor void; add bright acoustic-grid ceiling lighting; articulate the vanity with paneled cabinet doors/pulls, recessed dark toe-kick, curved gooseneck faucets & soap dispensers; make the framed mirror truly reflective (metallic=0.95, roughness=0.03); bring the brushed stainless paper towel dispenser & chute waste bin clearly into frame; and open/angle the ADA stall door toward the camera so the porcelain toilet, flushometer, chrome grab bars & TP dispenser are clearly visible in the shot."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Primitive blank props, missing ceiling grids/fixtures & under-furnished showcase rooms (int_01..04, int_07..12)",
+      "details": "(a) Replace sharp L-block LEGO lobby chairs & plain brass cylinder trophies (int_03) with legged upholstered lounge armchairs, reception monitors/chair & sculpted trophy cups/plaques; replace the monolithic red prism bench (int_10) with a legged upholstered bench; (b) replace the 5 blank red/black square gym banners with crisp Red Devils championship banners, replace opaque solid white cylinder basketball nets with open tapered mesh nets, and add high-bay gym LED fixtures (int_12); (c) upgrade Dining Commons (int_11) servery with stainless sneeze guards, tray rails, warm menu boards/under-canopy lights & paneled oak banquette backs; (d) upgrade STEM Classroom (int_04) with articulated teacher desk/cabinets (doors/pulls/toe-kick), interactive projector/display, keyboards/active screens on student stations & acoustic ceiling tile grid (also add ceiling grids to int_03, int_05, int_06); (e) smooth the 12-sided hockey-puck cushions & add KJG's bold diagonal black/white mural in Learning Stair (int_01); brighten Library (int_02) with collaborative reading tables/computers & varied book heights; add recessed ceiling cloud downlights, pleated curtains & seat armrests in Auditorium (int_09) & PAC Lobby downlights (int_10); add backstroke pennant flags, lane numbers & pool ladders in Aquatic Center (int_07, int_08)."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior corridor/classroom/restroom partition layouts beyond the 16 photographed KJG Architecture showcase spaces are evidence-consistent reconstructions anchored to OSM way 283537867, S-4749 site survey, and real exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend independently verified as 3423f4c1049ca535fa47351151efbb31c5d85ba318ba9f98b3d519d4a5e29ce5 (1,725,179 bytes, real .blend), exact match to r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against 16 official KJG Architecture post-renovation photographs (kjg_contact_sheet.jpg, 1ef8ff260e), 8 Google Street View captures (sv_01..08), esri_z19_wljshs_overlay.jpg, OSM way 283537867, and Tippecanoe County S-4749 survey."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "3 exterior findings (EXT-R1-1..3) and 4 interior findings (INT-R1-1..4) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 3423f4c1049ca535fa47351151efbb31c5d85ba318ba9f98b3d519d4a5e29ce5 confirms 66 objects (8 meshes / 36,729 faces, 1 empty AssetRoot, 57/57 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/230 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +130.2s to +1021.4s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_west_lafayette_junior_senior_high_school_fa45bd1, Collection Asset_massing_west_lafayette_junior_senior_high_school_fa45bd1, and AssetRoot_massing_west_lafayette_junior_senior_high_school_fa45bd1 with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 22/22 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World bounds X=[83.0465, 236.5], Y=[892.4859, 1034.0], Z=[0.0, 11.44] match OSM way 283537867 and esri_z19_wljshs_overlay.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
