@@ -1,0 +1,42 @@
+{
+  "sha256": "5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd",
+  "bytes": 1987807,
+  "scene": "Building_massing_house_301841330_f58ae87",
+  "collection": "Asset_massing_house_301841330_f58ae87",
+  "objects_in_collection": 30,
+  "meshes": 7,
+  "total_verts": 158269,
+  "total_faces": 37587,
+  "lights": 22,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 23,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "gis_fid758_max_err_m": 0.02842,
+  "bounds_world_min": [
+    -1011.5043,
+    602.2548,
+    -0.01
+  ],
+  "bounds_world_max": [
+    -973.9774,
+    638.2839,
+    14.96
+  ],
+  "size_m": [
+    37.5269,
+    36.0291,
+    14.97
+  ],
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 123,
+  "blocked_glass_count": 0,
+  "blocked_samples": [],
+  "PASS_ALL": true
+}
