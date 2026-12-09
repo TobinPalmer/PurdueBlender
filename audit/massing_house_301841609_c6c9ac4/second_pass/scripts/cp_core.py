@@ -192,13 +192,16 @@ def _make_glass_mat(name, frosted=False):
     transp = nt.nodes.new("ShaderNodeBsdfTransparent")
     transp.inputs["Color"].default_value = (0.94, 0.96, 0.98, 1.0)
     if frosted:
+        # True DOUBLE-SIDED milky acid-etched frosted privacy glass (opaque-translucent from BOTH outside & inside!)
         bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-        bsdf.inputs["Base Color"].default_value = (0.86, 0.90, 0.92, 1.0)
-        bsdf.inputs["Roughness"].default_value = 0.42
-        bsdf.inputs["Alpha"].default_value = 0.72
-        nt.links.new(geom.outputs["Backfacing"], mix.inputs["Fac"])
+        bsdf.inputs["Base Color"].default_value = (0.88, 0.91, 0.93, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.48
+        bsdf.inputs["Specular IOR Level"].default_value = 0.35
+        transl = nt.nodes.new("ShaderNodeBsdfTranslucent")
+        transl.inputs["Color"].default_value = (0.90, 0.93, 0.95, 1.0)
+        mix.inputs["Fac"].default_value = 0.42
         nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
-        nt.links.new(transp.outputs["BSDF"], mix.inputs[2])
+        nt.links.new(transl.outputs["BSDF"], mix.inputs[2])
     else:
         gloss = nt.nodes.new("ShaderNodeBsdfGlossy")
         gloss.inputs["Color"].default_value = (0.76, 0.85, 0.92, 1.0)
@@ -283,7 +286,7 @@ def build_materials():
         "felt_green": ((0.042, 0.24, 0.095), 0.92, 0.0),
         "carpet_corr": ((0.20, 0.22, 0.25), 0.90, 0.0),
         "carpet_room": ((0.52, 0.49, 0.44), 0.90, 0.0),
-        "steel": ((0.68, 0.70, 0.72), 0.26, 0.86),
+        "steel": ((0.54, 0.56, 0.59), 0.28, 0.88),
         "brass": ((0.72, 0.56, 0.22), 0.24, 0.88),
         "black_metal": ((0.07, 0.07, 0.075), 0.38, 0.72),
         "charcoal": ((0.14, 0.145, 0.15), 0.55, 0.25),
@@ -326,6 +329,8 @@ def build_materials():
         ("tex_rug", "cp_lounge_rug.png", 0.88, 0.0),
         ("tex_exit", "cp_exit_sign.png", 0.30, 1.8),
         ("tex_plaque", "cp_room_plaque.png", 0.32, 0.0),
+        ("tex_meetings", "cp_meetings_board.png", 0.32, 0.0),
+        ("tex_sheet_music", "cp_sheet_music.png", 0.55, 0.0),
     ]
     for k, fn, rgh, em in imgs:
         M[k] = _make_img_mat(f"CP_{k}", fn, rough=rgh, emit_s=em)
@@ -461,24 +466,21 @@ class MeshGroup:
                     self.box(px + inx * (thick * 0.5), py + iny * (thick * 0.5), zm, tb - ta, thick, zb - za, mat_key, rz=rz)
 
     def add_tree(self, x, y, z0, height=9.2, crown_r=3.4, seed=1):
-        """Multi-branch deciduous campus tree w/ EXACT trunk-attached limbs & dense organic foliage (ZERO floating limbs!)."""
+        """Lush multi-branch deciduous campus tree w/ trunk-attached primary+secondary limbs & dense organic multi-cluster canopy!"""
         rng = random.Random(seed)
-        th = height * 0.46
-        self.cyl(x, y, z0, z0 + th, 0.22, "bark", segs=8, r_top=0.13)
-        p_fork = Vector((x, y, z0 + th * 0.90))
-        tips = []
-        for b in range(5):
-            ang = b * (2 * math.pi / 5.0) + rng.uniform(-0.22, 0.22)
-            bl = crown_r * rng.uniform(0.45, 0.72)
-            bz1 = z0 + th + height * rng.uniform(0.24, 0.42)
-            p_tip = Vector((x + math.cos(ang) * bl, y + math.sin(ang) * bl, bz1))
-            # Exact vector-aligned cylinder connecting p_fork -> p_tip (100% attached to trunk!)
-            dvec = p_tip - p_fork
-            blen = dvec.length
-            q = Vector((0, 0, 1)).rotation_difference(dvec.normalized())
-            mat = Matrix.Translation(0.5 * (p_fork + p_tip)) @ q.to_matrix().to_4x4()
+        th = height * 0.42
+        self.cyl(x, y, z0, z0 + th, 0.23, "bark", segs=8, r_top=0.14)
+        p_fork = Vector((x, y, z0 + th * 0.88))
+
+        def _limb(pa, pb, r0, r1):
+            dv = pb - pa
+            blen = dv.length
+            if blen < 0.05:
+                return
+            q = Vector((0, 0, 1)).rotation_difference(dv.normalized())
+            mat = Matrix.Translation(0.5 * (pa + pb)) @ q.to_matrix().to_4x4()
             mi_b = self._mi("bark")
-            ret = bmesh.ops.create_cone(self.bm, cap_ends=True, cap_tris=False, segments=6, radius1=0.095, radius2=0.04, depth=blen)
+            ret = bmesh.ops.create_cone(self.bm, cap_ends=True, cap_tris=False, segments=6, radius1=r0, radius2=r1, depth=blen)
             vs = ret["verts"]
             for v in vs:
                 v.co = mat @ v.co
@@ -486,27 +488,47 @@ class MeshGroup:
             for f in self.bm.faces:
                 if all(v in vset for v in f.verts):
                     f.material_index = mi_b
-            tips.append((p_tip.x, p_tip.y, p_tip.z))
-        tips.append((x, y, z0 + height * 0.88))
-        mi = self._mi("foliage_leaf")
-        for (tx, ty, tz) in tips:
-            for _ in range(52):
-                rad = crown_r * rng.uniform(0.12, 0.68)
+
+        clusters = []
+        for b in range(6):
+            ang = b * (2 * math.pi / 6.0) + rng.uniform(-0.22, 0.22)
+            bl = crown_r * rng.uniform(0.42, 0.68)
+            bz1 = z0 + th + height * rng.uniform(0.20, 0.38)
+            p_tip = Vector((x + math.cos(ang) * bl, y + math.sin(ang) * bl, bz1))
+            _limb(p_fork, p_tip, 0.095, 0.045)
+            clusters.append((p_tip.x, p_tip.y, p_tip.z, crown_r * rng.uniform(0.36, 0.46)))
+            # Secondary fork limbs anchoring dense mid & upper crown clusters!
+            for sub in (-0.42, 0.42):
+                a2 = ang + sub
+                sl = crown_r * rng.uniform(0.26, 0.40)
+                p_sub = p_tip + Vector((math.cos(a2) * sl, math.sin(a2) * sl, height * rng.uniform(0.08, 0.18)))
+                _limb(p_tip, p_sub, 0.045, 0.022)
+                clusters.append((p_sub.x, p_sub.y, p_sub.z, crown_r * rng.uniform(0.28, 0.38)))
+        clusters.append((x, y, z0 + height * 0.82, crown_r * 0.46))
+        clusters.append((x, y, z0 + height * 0.66, crown_r * 0.42))
+
+        # Pure feathery multi-tone organic leaf-frond clusters hugging every limb tightly (ZERO spheres, ZERO confetti!)
+        for ci, (tx, ty, tz, cr) in enumerate(clusters):
+            mi1 = self._mi("foliage_leaf")
+            mi2 = self._mi("pine_mid")
+            for k in range(44):
+                rad = cr * rng.uniform(0.06, 0.78)
                 a1 = rng.uniform(0, 2 * math.pi)
-                a2 = rng.uniform(-0.55, 0.85)
+                a2 = rng.uniform(-0.60, 0.78)
                 lx = tx + rad * math.cos(a1) * math.cos(a2)
                 ly = ty + rad * math.sin(a1) * math.cos(a2)
-                lz = tz + rad * math.sin(a2) * 0.72
-                sz = rng.uniform(0.28, 0.46)
+                lz = tz + rad * math.sin(a2) * 0.75
+                sz = rng.uniform(0.24, 0.42)
                 ryaw = rng.uniform(0, 2 * math.pi)
                 ca, sa = math.cos(ryaw), math.sin(ryaw)
+                tilt = rng.uniform(-0.26, 0.28)
                 vs = [self.bm.verts.new(p) for p in (
-                    (lx - ca * sz, ly - sa * sz, lz),
-                    (lx + sa * sz * 0.7, ly - ca * sz * 0.7, lz + sz * 0.35),
-                    (lx + ca * sz, ly + sa * sz, lz + sz * 0.12),
-                    (lx - sa * sz * 0.7, ly + ca * sz * 0.7, lz - sz * 0.25),
+                    (lx - ca * sz, ly - sa * sz, lz - tilt * sz),
+                    (lx + sa * sz * 0.65, ly - ca * sz * 0.65, lz + sz * 0.28),
+                    (lx + ca * sz, ly + sa * sz, lz + tilt * sz),
+                    (lx - sa * sz * 0.65, ly + ca * sz * 0.65, lz - sz * 0.22),
                 )]
-                self.bm.faces.new(vs).material_index = mi
+                self.bm.faces.new(vs).material_index = mi1 if (k + ci) % 3 != 0 else mi2
 
     def add_pine_tree(self, x, y, z0, height=6.4, base_r=1.65, seed=1):
         """Signature Circle Pines lush dense pyramidal evergreen spruce/pine tree (inner cone core + 18 layered tiers!)."""

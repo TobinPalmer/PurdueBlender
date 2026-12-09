@@ -134,8 +134,11 @@ def add_leather_sofa(mg, x, y, z0, length=2.25, depth=0.90, rz=0.0, mat_key="lea
                z0 + 0.48, 0.22, depth, 0.42, mat_key, rz=rz)
         mg.cyl(x + ca * (side * (length * 0.5 - 0.11)), y + sa * (side * (length * 0.5 - 0.11)),
                z0 + 0.68 - depth * 0.46, z0 + 0.68 + depth * 0.46, 0.105, mat_key, segs=10, rx=math.pi * 0.5, rz=rz)
-        mg.sphere(x + ca * (side * (length * 0.32)) - nx * 0.06, y + sa * (side * (length * 0.32)) - ny * 0.06,
-                  z0 + 0.54, 0.16, 0.16, 0.16, pillow_mat, segs=10, rings=8)
+        # Tilted cushioned square throw pillows resting naturally in sofa corners (ZERO faceted turtle domes!)
+        px = x + ca * (side * (length * 0.31)) - nx * 0.08
+        py = y + sa * (side * (length * 0.31)) - ny * 0.08
+        mg.box(px, py, z0 + 0.62, 0.34, 0.11, 0.34, pillow_mat, rx=-0.24, rz=rz + side * 0.28)
+        mg.box(px, py, z0 + 0.62, 0.30, 0.14, 0.30, pillow_mat, rx=-0.24, rz=rz + side * 0.28)
     n_c = 3
     cw = (length - 0.48) / n_c
     for k in range(n_c):
@@ -144,16 +147,19 @@ def add_leather_sofa(mg, x, y, z0, length=2.25, depth=0.90, rz=0.0, mat_key="lea
 
 
 def add_club_chair(mg, x, y, z0, rz=0.0, mat_key="leather_tan"):
+    """Softly contoured rolled-arm club chair w/ plush seat, angled back cushion & rounded armrest bolsters."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca
     for dx in (-0.34, 0.34):
         for dy in (-0.32, 0.32):
             mg.cyl(x + ca * dx + nx * dy, y + sa * dx + ny * dy, z0, z0 + 0.15, 0.028, "walnut", segs=8)
-    mg.box(x, y, z0 + 0.28, 0.84, 0.80, 0.24, mat_key, rz=rz)
-    mg.box(x + nx * 0.04, y + ny * 0.04, z0 + 0.44, 0.62, 0.60, 0.14, mat_key, rz=rz)
-    mg.box(x - nx * 0.28, y - ny * 0.28, z0 + 0.64, 0.82, 0.22, 0.56, mat_key, rz=rz)
-    for side in (-0.36, 0.36):
-        mg.box(x + ca * side, y + sa * side, z0 + 0.48, 0.14, 0.78, 0.38, mat_key, rz=rz)
+    mg.box(x, y, z0 + 0.26, 0.84, 0.80, 0.20, mat_key, rz=rz)
+    mg.box(x + nx * 0.05, y + ny * 0.05, z0 + 0.43, 0.58, 0.62, 0.15, mat_key, rz=rz)
+    mg.box(x - nx * 0.26, y - ny * 0.26, z0 + 0.65, 0.78, 0.20, 0.54, mat_key, rx=-0.12, rz=rz)
+    mg.cyl(x - nx * 0.28, y - ny * 0.28, z0 + 0.90 - 0.38, z0 + 0.90 + 0.38, 0.085, mat_key, segs=10, ry=math.pi * 0.5, rz=rz)
+    for side in (-0.35, 0.35):
+        mg.box(x + ca * side, y + sa * side, z0 + 0.45, 0.14, 0.74, 0.34, mat_key, rz=rz)
+        mg.cyl(x + ca * side, y + sa * side, z0 + 0.62 - 0.37, z0 + 0.62 + 0.37, 0.085, mat_key, segs=10, rx=math.pi * 0.5, rz=rz)
 
 
 def add_pool_table(mg, x, y, z0, z_ceil, rz=0.0):
@@ -196,15 +202,20 @@ def add_pool_table(mg, x, y, z0, z_ceil, rz=0.0):
 
 
 def add_upright_piano(mg, x, y, z0, rz=0.0):
+    """Articulated walnut upright piano w/ ivory & raised ebony sharp keys, 'HAIL PURDUE!' sheet music & bench."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca
     mg.box(x, y, z0 + 0.64, 1.50, 0.58, 1.26, "walnut", rz=rz)
-    mg.box(x + nx * 0.24, y + ny * 0.24, z0 + 0.72, 1.46, 0.34, 0.10, "walnut", rz=rz)
-    mg.box(x + nx * 0.31, y + ny * 0.31, z0 + 0.775, 1.32, 0.18, 0.025, "porcelain", rz=rz)
-    for k in range(18):
-        dk = -0.58 + k * 0.068
+    mg.box(x + nx * 0.24, y + ny * 0.24, z0 + 0.72, 1.46, 0.36, 0.09, "walnut", rz=rz)
+    mg.box(x + nx * 0.32, y + ny * 0.32, z0 + 0.775, 1.32, 0.20, 0.024, "porcelain", rz=rz)
+    # Raised ebony black sharp keys clearly visible above ivory keybed!
+    for k in range(21):
+        dk = -0.60 + k * 0.060
         if k % 7 not in (2, 6):
-            mg.box(x + ca * dk + nx * 0.26, y + sa * dk + ny * 0.26, z0 + 0.79, 0.024, 0.10, 0.02, "black_metal", rz=rz)
+            mg.box(x + ca * dk + nx * 0.26, y + sa * dk + ny * 0.26, z0 + 0.798, 0.028, 0.115, 0.026, "black_metal", rz=rz)
+    # Walnut music desk ledge + crisp printed 'HAIL PURDUE!' two-page sheet music!
+    mg.box(x + nx * 0.30, y + ny * 0.30, z0 + 0.90, 0.72, 0.05, 0.025, "walnut", rz=rz)
+    add_wall_art(mg, x + nx * 0.295, y + ny * 0.295, z0 + 1.07, 0.48, 0.32, rz, "tex_sheet_music", framed=False)
     # Matching wooden piano bench
     bx, by = x + nx * 0.68, y + ny * 0.68
     mg.box(bx, by, z0 + 0.46, 0.86, 0.36, 0.06, "walnut", rz=rz)
@@ -237,12 +248,20 @@ def add_coop_dining_table(mg, x, y, z0, rz=0.0):
 
 
 def add_dorm_bed(mg, x, y, z0, rz=0.0, throw_mat="fabric_blue"):
+    """Authentic slatted-rail solid oak Purdue cooperative twin bed w/ posts, horizontal slats, mattress & plump pillow."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca
-    # Solid oak twin bed frame, headboard/footboard, white mattress, throw blanket & plump pillow
     mg.box(x, y, z0 + 0.30, 2.02, 1.02, 0.12, "oak", rz=rz)
-    mg.box(x - ca * 0.99, y - sa * 0.99, z0 + 0.56, 0.06, 1.04, 1.12, "oak", rz=rz)
-    mg.box(x + ca * 0.99, y + sa * 0.99, z0 + 0.40, 0.06, 1.04, 0.80, "oak", rz=rz)
+    # 4 corner oak posts + slatted horizontal rails on headboard & footboard (ZERO blank slabs!)
+    for (sx, ph) in ((-0.99, 1.10), (0.99, 0.78)):
+        for dy in (-0.48, 0.48):
+            mg.box(x + ca * sx + nx * dy, y + sa * sx + ny * dy, z0 + ph * 0.5, 0.07, 0.07, ph, "oak", rz=rz)
+        n_slats = 4 if sx < 0 else 2
+        for k in range(n_slats):
+            sz = z0 + 0.48 + k * 0.18
+            if sz < z0 + ph - 0.04:
+                mg.box(x + ca * sx, y + sa * sx, sz, 0.045, 0.94, 0.085, "oak", rz=rz)
+        mg.box(x + ca * sx, y + sa * sx, z0 + ph - 0.03, 0.07, 1.04, 0.06, "oak", rz=rz)
     mg.box(x, y, z0 + 0.46, 1.94, 0.96, 0.20, "fabric_cream", rz=rz)
     mg.box(x + ca * 0.24, y + sa * 0.24, z0 + 0.49, 1.42, 0.98, 0.18, throw_mat, rz=rz)
     mg.sphere(x - ca * 0.68, y - sa * 0.68, z0 + 0.61, 0.18, 0.32, 0.08, "porcelain", segs=10, rings=8)

@@ -37,15 +37,19 @@ def _furnish_suite(mg, u0, u1, v0, v1, z0, zc, orient="sw"):
     uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
     du, dv = u1 - u0, v1 - v0
     mg.fbox_mm(u0 + 0.12, v0 + 0.12, z0 + 0.002, u1 - 0.12, v1 - 0.12, z0 + 0.012, "carpet_room")
-    mg.fbox(uc, vc, z0 + 0.016, min(1.8, du - 1.2), min(2.0, dv - 1.4), 0.008, "fabric_cream")
-    add_flush_light(mg, *f_xy(uc, vc), zc, r=0.19)
+    add_floor_rug_uv(mg, *f_xy(uc, vc), z0, min(2.2, du - 1.0), min(2.4, dv - 1.2), F_TH, "tex_rug")
+    add_flush_light(mg, *f_xy(uc, vc), zc, r=0.22)
     if orient == "sw":
-        # Beds perpendicular to SW window wall (v0), desks near North corridor wall (v1)!
+        # Beds perpendicular to SW window wall (v0), articulated 2-drawer nightstand + desks near corridor wall (v1)!
         add_dorm_bed(mg, *f_xy(u0 + 0.85, v0 + 1.48), z0, rz=F_TH + math.pi * 0.5, throw_mat="fabric_blue")
         add_dorm_bed(mg, *f_xy(u1 - 0.85, v0 + 1.48), z0, rz=F_TH + math.pi * 0.5, throw_mat="fabric_pine")
-        mg.fbox(uc, v0 + 0.80, z0 + 0.28, 0.48, 0.42, 0.54, "oak")
-        mg.cyl(*f_xy(uc, v0 + 0.80), z0 + 0.55, z0 + 0.82, 0.022, "brass", segs=8)
-        mg.cyl(*f_xy(uc, v0 + 0.80), z0 + 0.82, z0 + 1.00, 0.12, "lamp_glow", segs=12)
+        # Articulated 2-drawer oak nightstand w/ brass knobs & warm bedside lamp!
+        mg.fbox(uc, v0 + 0.82, z0 + 0.30, 0.52, 0.44, 0.56, "oak")
+        for dz in (0.19, 0.41):
+            mg.fbox(uc, v0 + 1.045, z0 + dz, 0.44, 0.025, 0.17, "walnut")
+            mg.sphere(*f_xy(uc, v0 + 1.068), z0 + dz, 0.018, 0.018, 0.018, "brass", segs=8, rings=6)
+        mg.cyl(*f_xy(uc, v0 + 0.82), z0 + 0.58, z0 + 0.84, 0.024, "brass", segs=8)
+        mg.cyl(*f_xy(uc, v0 + 0.82), z0 + 0.84, z0 + 1.04, 0.13, "lamp_glow", segs=12)
         if dv > 4.2:
             add_study_desk(mg, *f_xy(u0 + 1.15, v1 - 0.58), z0, rz=F_TH + math.pi, chair_mat="fabric_blue")
             add_study_desk(mg, *f_xy(u1 - 1.15, v1 - 0.58), z0, rz=F_TH + math.pi, chair_mat="fabric_pine")
@@ -90,8 +94,17 @@ def build_interior(M, coll):
     add_partition(mg_arch, f_xy(-18.70, 2.00), f_xy(-8.20, 2.00), z1, zc1, doors=[(4.2, 6.6, 2.35)], add_doors=False)
     # Partition separating Foyer from SW Rec/Study Wings (v=-8.45 -> wide open archways!)
     add_partition(mg_arch, f_xy(-15.25, -8.45), f_xy(-3.95, -8.45), z1, zc1, doors=[(1.4, 3.2, 2.30), (7.6, 9.4, 2.30)], add_doors=False)
-    # Heritage Walnut & Brass Plaque mounted flush on SOLID North Foyer wall facing South (-V) right beside staircase!
-    add_wall_art(mg_l1, *f_xy(-10.25, 1.88), 1.68, 1.72, 1.08, F_TH + math.pi, "tex_heritage", frame_mat="brass")
+    # Heritage Walnut & Brass Plaque mounted flush on SOLID North Foyer wall w/ grounded Walnut Console, Plant & Brass Lamp!
+    add_wall_art(mg_l1, *f_xy(-10.25, 1.88), 1.76, 1.72, 1.08, F_TH + math.pi, "tex_heritage", frame_mat="brass")
+    mg_l1.fbox(-10.25, 1.62, 0.78, 1.56, 0.40, 0.05, "walnut")
+    mg_l1.fbox(-10.25, 1.62, 0.22, 1.46, 0.34, 0.035, "walnut")
+    for du in (-0.70, 0.70):
+        for dv in (-0.15, 0.15):
+            mg_l1.cyl(*f_xy(-10.25 + du, 1.62 + dv), 0.01, 0.76, 0.024, "walnut", segs=8)
+    mg_l1.cyl(*f_xy(-10.75, 1.62), 0.805, 1.04, 0.10, "porcelain", segs=12, r_top=0.13)
+    mg_l1.add_shrub(*f_xy(-10.75, 1.62), 1.02, rx=0.18, ry=0.18, rz=0.26, mat_key="pine_mid", seed=77)
+    mg_l1.cyl(*f_xy(-9.75, 1.62), 0.805, 1.08, 0.032, "brass", segs=10)
+    mg_l1.cyl(*f_xy(-9.75, 1.62), 1.08, 1.28, 0.12, "lamp_glow", segs=12)
     # Active Members House Composite Board on South Foyer wall facing North (+V)!
     add_wall_art(mg_l1, *f_xy(-10.2, -8.32), 1.62, 1.65, 1.24, F_TH, "tex_composite", frame_mat="walnut")
     # Foyer Oak Trophy Display Console directly beneath composite board
@@ -111,9 +124,11 @@ def build_interior(M, coll):
         mg_arch.fbox(su, -3.00, sz * 0.5, 0.31, 1.56, sz, "white_trim")
         mg_arch.fbox(su, -3.00, sz + 0.012, 0.30, 1.38, 0.024, "oak")
         mg_arch.cyl(*f_xy(su, -2.24), sz, sz + 0.92, 0.018, "black_metal", segs=8)
-    # Mid landing (u=-5.65..-4.25, v=-4.10..+0.50, z=1.625)
-    mg_arch.fbox_mm(-5.65, -4.10, Z_L2 * 0.5 - 0.22, -4.25, 0.50, Z_L2 * 0.5, "white_trim")
-    mg_arch.fbox_mm(-5.60, -4.05, Z_L2 * 0.5, -4.30, 0.45, Z_L2 * 0.5 + 0.024, "oak")
+    # Mid landing flush w/ right side of lower steps (v=-3.80..+0.45 -> ZERO floating slab overhang!) + right stair return wall!
+    mg_arch.fbox_mm(-5.65, -3.78, Z_L2 * 0.5 - 0.22, -4.25, 0.48, Z_L2 * 0.5, "white_trim")
+    mg_arch.fbox_mm(-5.60, -3.74, Z_L2 * 0.5, -4.30, 0.44, Z_L2 * 0.5 + 0.024, "oak")
+    mg_arch.fbox_mm(-5.65, -3.79, 0.00, -4.25, -3.71, Z_L2 * 0.5 + 0.94, "white_trim")
+    mg_arch.fbox_mm(-5.67, -3.81, Z_L2 * 0.5 + 0.94, -4.23, -3.69, Z_L2 * 0.5 + 1.00, "oak")
     # Upper flight (9 solid steps climbing -U from u=-5.8 to u=-8.5 on North half v=-1.6..+0.4, z=1.625..3.25)
     for s in range(9):
         sz = Z_L2 * 0.5 + (s + 1) * (Z_L2 * 0.5 / 9.0)
@@ -169,8 +184,10 @@ def build_interior(M, coll):
         add_flush_light(mg_arch, *f_xy(lu, lv), zcl1, r=0.24)
 
     # 3. COOPERATIVE FAMILY-STYLE DINING HALL (u=-18.6..-0.6, v=+14.1..+25.7 — 48 Seats + Banner!)
-    mg_arch.fbox_mm(-18.68, 14.10, z1 + 0.003, -0.50, 25.72, z1 + 0.014, "wood_floor")
-    mg_arch.fbox_mm(-18.68, 14.10, zcl1, -0.50, 25.72, zcl1 + 0.04, "ceiling_act")
+    mg_arch.fbox_mm(-18.68, 14.10, z1 + 0.003, -0.44, 25.72, z1 + 0.014, "wood_floor")
+    mg_arch.fbox_mm(-18.68, 14.10, zcl1, -0.44, 25.72, zcl1 + 0.04, "ceiling_act")
+    # Clean continuous East Dining interior drywall furring liner sealing off stepped brick pilaster pockets (0 raw brick / 0 green sliver!)
+    add_partition(mg_arch, f_xy(-0.54, 14.08), f_xy(-0.54, 25.74), z1, zc1, thick=0.14, doors=[], mat_key="wall_cream")
     # 6 Long 8-Seat Oak Cooperative Dining Tables (48 Slatted Chairs + Porcelain Settings!)
     for du in (-15.2, -10.0, -4.8):
         for dv in (17.8, 22.4):
@@ -246,16 +263,35 @@ def build_interior(M, coll):
     # 5. REC & BILLIARDS LOUNGE (u=-18.6..-8.9, v=-16.2..-8.5 — Behind Iconic 'CP' Solid Brick Bay!)
     mg_arch.fbox_mm(-18.68, -16.30, z1 + 0.003, -8.90, -8.50, z1 + 0.014, "wood_floor")
     mg_arch.fbox_mm(-18.68, -16.30, zcl1, -8.90, -8.50, zcl1 + 0.04, "ceiling_act")
+    # Seal North Rec wall & V40->V41 step cleanly in cream drywall (ZERO raw brick strips anywhere in int_06!)
+    add_partition(mg_arch, f_xy(-18.68, -8.78), f_xy(-14.95, -8.78), z1, zc1, thick=0.14, doors=[], mat_key="wall_cream")
+    mg_arch.fbox_mm(-18.68, -10.24, z1 + 0.02, -18.32, -8.76, zcl1, "wall_cream")
     # Partition dividing Rec Lounge from Study Commons cleanly aligned to SW brick pilaster u = -8.87!
     add_partition(mg_arch, f_xy(-8.87, -16.30), f_xy(-8.87, -8.45), z1, zc1, doors=[(3.2, 4.6, 2.25)], add_doors=False)
-    # Regulation 8-ft Green-Felt Pool Table + Hanging 3-Shade Billiards Pendant!
+    # Regulation 8-ft Green-Felt Pool Table + Hanging 3-Shade Billiards Pendant + Wall-Mounted 6-Cue Rack!
     add_pool_table(mg_l1, *f_xy(-12.2, -12.4), z1, zcl1, rz=F_TH)
-    # Leather TV Viewing Sofa + Coffee Table + Smart TV mounted on Solid West 'CP' Brick Wall (u=-18.55, v=-12.8)!
-    add_leather_sofa(mg_l1, *f_xy(-15.8, -12.8), z1, length=2.35, rz=F_TH + math.pi * 0.5, mat_key="leather_brown", pillow_mat="fabric_blue")
-    mg_l1.fbox(-17.0, -12.8, 0.42, 0.65, 1.25, 0.05, "oak")
-    for du in (-0.24, 0.24):
-        for dv in (-0.52, 0.52):
-            mg_l1.cyl(*f_xy(-17.0 + du, -12.8 + dv), 0.01, 0.40, 0.024, "walnut", segs=8)
+    # Wall-mounted walnut 6-cue billiards rack clearly visible on solid West wall right of TV (u=-18.58, v=-15.1)!
+    mg_l1.fbox(-18.58, -15.1, 1.55, 0.06, 0.92, 0.07, "walnut")
+    mg_l1.fbox(-18.58, -15.1, 0.52, 0.08, 0.92, 0.06, "walnut")
+    for ci in range(6):
+        cv = -15.46 + ci * 0.144
+        mg_l1.cyl(*f_xy(-18.55, cv), 0.55, 1.98, 0.015, "oak", segs=8, r_top=0.009)
+        mg_l1.cyl(*f_xy(-18.55, cv), 0.55, 0.96, 0.017, "walnut", segs=8)
+    # Leather TV Viewing Sofa + Visible Oak Side/Coffee Table w/ Lamp & Books + Smart TV on Solid West 'CP' Wall!
+    add_leather_sofa(mg_l1, *f_xy(-15.4, -12.6), z1, length=2.35, rz=F_TH + math.pi * 0.5, mat_key="leather_brown", pillow_mat="fabric_blue")
+    mg_l1.fbox(-16.8, -12.6, 0.44, 0.68, 1.28, 0.05, "oak")
+    for du in (-0.26, 0.26):
+        for dv in (-0.54, 0.54):
+            mg_l1.cyl(*f_xy(-16.8 + du, -12.6 + dv), 0.01, 0.42, 0.025, "walnut", segs=8)
+    mg_l1.fbox(-16.8, -12.35, 0.485, 0.24, 0.30, 0.04, "fabric_blue")
+    mg_l1.cyl(*f_xy(-16.8, -12.90), 0.465, 0.56, 0.045, "porcelain", segs=10)
+    # Visible oak end table w/ brass lamp & books clearly in view beside sofa!
+    mg_l1.fbox(-15.4, -14.25, 0.56, 0.56, 0.56, 0.045, "oak")
+    for du in (-0.22, 0.22):
+        for dv in (-0.22, 0.22):
+            mg_l1.cyl(*f_xy(-15.4 + du, -14.25 + dv), 0.01, 0.54, 0.022, "walnut", segs=8)
+    mg_l1.cyl(*f_xy(-15.4, -14.25), 0.58, 0.86, 0.028, "brass", segs=10)
+    mg_l1.cyl(*f_xy(-15.4, -14.25), 0.86, 1.08, 0.14, "lamp_glow", segs=12)
     add_wall_art(mg_l1, *f_xy(-18.60, -12.8), 1.62, 1.95, 1.10, F_TH - math.pi * 0.5, "tex_tv", frame_mat="black_metal")
     add_flush_light(mg_arch, *f_xy(-16.2, -12.4), zcl1, r=0.22)
 
@@ -282,24 +318,28 @@ def build_interior(M, coll):
         mg_arch.fbox(lu, -12.6, zcl1 - 0.015, 1.24, 0.64, 0.03, "white_trim")
         mg_arch.fbox(lu, -12.6, zcl1 - 0.032, 1.18, 0.58, 0.012, "lamp_glow")
 
-    # 7. 1F TILED COMMUNAL RESTROOM (u=+7.3..+13.5, v=-8.4..-4.0 — Frosted Privacy Windows!)
+    # 7. 1F TILED COMMUNAL RESTROOM (u=+7.3..+13.5, v=-8.4..-4.0 — 4-Wall Square Subway Tile + Frosted Privacy Windows!)
     mg_arch.fbox_mm(7.30, -8.50, z1 + 0.004, 13.55, -4.00, z1 + 0.015, "tile_floor")
     mg_arch.fbox_mm(7.30, -8.50, zcl1, 13.55, -4.00, zcl1 + 0.04, "ceiling_act")
     add_partition(mg_arch, f_xy(7.30, -8.50), f_xy(13.55, -8.50), z1, zc1, doors=[(0.8, 1.8, 2.18)], mat_key="tile_bath")
     add_partition(mg_arch, f_xy(13.55, -8.50), f_xy(13.55, -4.00), z1, zc1, doors=[], mat_key="tile_bath")
+    # Seamless square subway-tile wall liner across North exterior bath wall (punched strictly around frosted window!)
+    mg_arch.wall_seg_with_openings(f_xy(13.50, -4.02), f_xy(7.32, -4.02), z1 + 0.02, zcl1, 0.04,
+                                   [(0.95, 2.55, 0.82, 2.60), (4.65, 6.05, 0.82, 2.60)], "tile_bath")
     # 2-Sink Recessed Quartz Vanity on East Wall (u=13.15 facing West -> F_TH + pi/2)
     add_recessed_vanity(mg_l1, *f_xy(13.15, -6.25), z1, length=2.5, rz=F_TH + math.pi * 0.5, n_sinks=2)
-    # Visible Stainless Paper-Towel Dispenser & Grounded Waste Bin on North-East pier!
-    mg_l1.fbox(11.6, -4.18, 1.44, 0.36, 0.14, 0.46, "steel")
-    mg_l1.fbox(11.6, -4.26, 1.23, 0.24, 0.02, 0.03, "black_metal")
-    mg_l1.fbox(11.6, -4.30, 0.34, 0.38, 0.28, 0.66, "steel")
-    # Floor-pilastered WIDE-OPEN ADA Stall facing South toward camera (privacy wall on East u=10.1)!
-    mg_arch.fbox_mm(10.08, -6.4, 0.26, 10.12, -4.05, 2.02, "partition_taupe")
-    for pu in (7.52, 10.10):
-        mg_arch.fbox(pu, -6.42, 1.08, 0.12, 0.08, 2.16, "partition_taupe")
-        mg_arch.fbox(pu, -6.42, 0.06, 0.14, 0.10, 0.12, "steel")
-    mg_arch.fbox(8.81, -6.42, 2.16, 2.70, 0.05, 0.05, "steel")
-    add_sculpted_toilet(mg_l1, *f_xy(8.25, -4.72), z1, rz=F_TH + math.pi, ada=True, wall_side=+1)
+    # Brushed-Stainless Paper-Towel Dispenser w/ Dark Slot & Grounded Stainless Waste Bin w/ Open Chute on North tiled pier!
+    mg_l1.fbox(10.85, -4.16, 1.44, 0.36, 0.14, 0.46, "steel")
+    mg_l1.fbox(10.85, -4.24, 1.24, 0.26, 0.02, 0.04, "black_metal")
+    mg_l1.fbox(10.85, -4.28, 0.34, 0.38, 0.28, 0.66, "steel")
+    mg_l1.fbox(10.85, -4.28, 0.675, 0.32, 0.22, 0.02, "black_metal")
+    # Wide-Open Floor-Pilastered ADA Stall (u=7.45..9.55, v=-6.0..-4.05 -> unobscured toilet, grab bars & TP from doorway!)
+    mg_arch.fbox_mm(9.52, -5.95, 0.26, 9.56, -4.05, 2.02, "partition_taupe")
+    for pu in (7.48, 9.54):
+        mg_arch.fbox(pu, -5.97, 1.08, 0.12, 0.08, 2.16, "partition_taupe")
+        mg_arch.fbox(pu, -5.97, 0.06, 0.14, 0.10, 0.12, "steel")
+    mg_arch.fbox(8.51, -5.97, 2.16, 2.18, 0.05, 0.05, "steel")
+    add_sculpted_toilet(mg_l1, *f_xy(8.22, -4.72), z1, rz=F_TH + math.pi, ada=True, wall_side=+1)
     add_flush_light(mg_arch, *f_xy(10.6, -6.4), zcl1, r=0.24)
 
     # 8. 1F SE DORMITORY WING RESIDENTIAL SUITES (u=+5.32..+33.9, v=-16.3..-8.6 -> Pier-Aligned!)
@@ -345,8 +385,11 @@ def build_interior(M, coll):
             mg_l2.cyl(*f_xy(-12.2 + du, -3.15 + dv), z2 + 0.01, z2 + 0.42, 0.026, "walnut", segs=8)
     add_open_laptop(mg_l2, *f_xy(-12.2, -3.45), z2 + 0.465, F_TH - math.pi * 0.5)
     mg_l2.cyl(*f_xy(-12.2, -2.75), z2 + 0.465, z2 + 0.56, 0.045, "porcelain", segs=10)
-    # House Duties & Meal Schedule Board strictly on SOLID cream wall span right of door (u=-14.2 -> ZERO door overlap!)
-    add_wall_art(mg_l2, *f_xy(-14.15, -8.56), z2 + 1.62, 1.85, 1.12, F_TH, "tex_chore", frame_mat="walnut")
+    # Seal 2F Clerestory front pier pockets between windows in crisp cream drywall (ZERO raw brick sliver in int_09!)
+    mg_arch.fbox_mm(-15.26, -6.15, z2 + 0.02, -15.18, -5.05, zcl2, "wall_cream")
+    mg_arch.fbox_mm(-15.26, -1.25, z2 + 0.02, -15.18, -0.18, zcl2, "wall_cream")
+    # Unique 'HOUSE MEETINGS & EVENTS' Board strictly on SOLID cream wall span right of door (0 duplication, 0 overlap!)
+    add_wall_art(mg_l2, *f_xy(-14.15, -8.56), z2 + 1.62, 1.85, 1.12, F_TH, "tex_meetings", frame_mat="walnut")
     add_wall_art(mg_l2, *f_xy(-12.5, 1.84), z2 + 1.62, 1.05, 1.28, F_TH + math.pi, "tex_purdue_art", frame_mat="walnut")
     for lv in (-5.2, -1.2):
         add_flush_light(mg_arch, *f_xy(-12.5, lv), zcl2, r=0.24)
@@ -370,32 +413,36 @@ def build_interior(M, coll):
     # Suite 204 brass plaque beside showcase doorway!
     add_wall_art(mg_l2, *f_xy(-10.45, 5.8), z2 + 1.48, 0.24, 0.16, F_TH - math.pi * 0.5, "tex_plaque", frame_mat="brass")
 
-    # 11. 2F TILED COMMUNAL BATH & SHOWER ROOM (u=+7.3..+13.5, v=-8.5..-4.0 — Stacked over 1F Bath!)
+    # 11. 2F TILED COMMUNAL BATH & SHOWER ROOM (u=+7.3..+13.5, v=-8.5..-4.0 — 4-Wall Subway Tile + Open ADA + Shower + 3-Sink Vanity!)
     mg_arch.fbox_mm(7.30, -8.50, z2 + 0.004, 13.55, -4.00, z2 + 0.015, "tile_floor")
     mg_arch.fbox_mm(7.30, -8.50, zcl2, 13.55, -4.00, zcl2 + 0.04, "ceiling_act")
     add_partition(mg_arch, f_xy(7.30, -8.50), f_xy(13.55, -8.50), z2, zc2, doors=[(0.8, 1.8, 2.18)], mat_key="tile_bath")
     add_partition(mg_arch, f_xy(13.55, -8.50), f_xy(13.55, -4.00), z2, zc2, doors=[], mat_key="tile_bath")
+    # Seamless square subway-tile wall liner across North exterior bath wall (punched strictly around frosted window!)
+    mg_arch.wall_seg_with_openings(f_xy(13.50, -4.02), f_xy(7.32, -4.02), z2 + 0.02, zcl2, 0.04,
+                                   [(0.95, 2.55, 0.82, 2.60), (4.65, 6.05, 0.82, 2.60)], "tile_bath")
     add_recessed_vanity(mg_l2, *f_xy(13.15, -6.25), z2, length=2.9, rz=F_TH + math.pi * 0.5, n_sinks=3)
-    mg_l2.fbox(11.6, -4.18, z2 + 1.44, 0.36, 0.14, 0.46, "steel")
-    mg_l2.fbox(11.6, -4.26, z2 + 1.23, 0.24, 0.02, 0.03, "black_metal")
-    mg_l2.fbox(11.6, -4.30, z2 + 0.34, 0.38, 0.28, 0.66, "steel")
-    # Floor-pilastered 2F communal stalls: Stall 1 WIDE OPEN (ADA), Stall 2 ENCLOSED w/ door + Shower Stall 3 w/ pleated curtain!
-    mg_arch.fbox_mm(9.28, -6.4, z2 + 0.26, 9.32, -4.05, z2 + 2.02, "partition_taupe")
-    mg_arch.fbox_mm(10.88, -6.4, z2 + 0.26, 10.92, -4.05, z2 + 2.02, "partition_taupe")
-    for pu in (7.48, 9.30, 10.90):
-        mg_arch.fbox(pu, -6.42, z2 + 1.08, 0.12, 0.08, 2.16, "partition_taupe")
-        mg_arch.fbox(pu, -6.42, z2 + 0.06, 0.14, 0.10, 0.12, "steel")
-    mg_arch.fbox(9.19, -6.42, z2 + 2.16, 3.56, 0.05, 0.05, "steel")
-    # Enclosed Stall 2 privacy door w/ chrome latch
-    mg_arch.fbox(10.10, -6.38, z2 + 1.14, 1.44, 0.04, 1.74, "partition_taupe")
-    mg_arch.fbox(10.68, -6.42, z2 + 1.05, 0.08, 0.06, 0.04, "steel")
+    mg_l2.fbox(11.35, -4.16, z2 + 1.44, 0.36, 0.14, 0.46, "steel")
+    mg_l2.fbox(11.35, -4.24, z2 + 1.24, 0.26, 0.02, 0.04, "black_metal")
+    mg_l2.fbox(11.35, -4.28, z2 + 0.34, 0.38, 0.28, 0.66, "steel")
+    mg_l2.fbox(11.35, -4.28, z2 + 0.675, 0.32, 0.22, 0.02, "black_metal")
+    # Wide-Open Floor-Pilastered ADA Stall (u=7.45..9.35, v=-5.8..-4.05) + Walk-In Tiled Shower Bay (u=9.40..10.95) w/ Drawn Pleated Curtain & Chrome Showerhead!
+    mg_arch.fbox_mm(9.34, -5.85, z2 + 0.26, 9.38, -4.05, z2 + 2.02, "partition_taupe")
+    for pu in (7.48, 9.36):
+        mg_arch.fbox(pu, -5.87, z2 + 1.08, 0.12, 0.08, 2.16, "partition_taupe")
+        mg_arch.fbox(pu, -5.87, z2 + 0.06, 0.14, 0.10, 0.12, "steel")
+    mg_arch.fbox(8.42, -5.87, z2 + 2.16, 2.00, 0.05, 0.05, "steel")
     add_sculpted_toilet(mg_l2, *f_xy(8.22, -4.72), z2, rz=F_TH + math.pi, ada=True, wall_side=+1)
-    add_sculpted_toilet(mg_l2, *f_xy(10.10, -4.72), z2, rz=F_TH + math.pi, ada=False)
-    # Tiled Shower Bay (u=7.45..8.95, v=-8.42..-7.00) w/ chrome rod, pleated curtain & showerhead!
-    mg_arch.fbox_mm(8.92, -8.45, z2 + 0.02, 8.98, -7.05, z2 + 2.18, "tile_bath")
-    mg_l2.cyl(*f_xy(8.20, -7.06), z2 + 2.04 - 0.72, z2 + 2.04 + 0.72, 0.018, "steel", segs=8, ry=math.pi * 0.5, rz=F_TH)
-    for k in range(7):
-        mg_l2.cyl(*f_xy(7.58 + k * 0.16, -7.06), z2 + 0.14, z2 + 2.02, 0.065, "shower_curtain", segs=10)
+    # Tiled Walk-In Shower Alcove (u=9.45..10.90, v=-5.80..-4.05) w/ curb, chrome rod, half-drawn pleated curtain, mixing valve & showerhead!
+    mg_arch.fbox_mm(10.88, -5.80, z2 + 0.02, 10.94, -4.05, z2 + 2.18, "tile_bath")
+    mg_arch.fbox_mm(9.40, -5.82, z2 + 0.02, 10.90, -5.72, z2 + 0.14, "quartz")
+    mg_l2.cyl(*f_xy(10.15, -5.76), z2 + 2.04 - 0.72, z2 + 2.04 + 0.72, 0.018, "steel", segs=8, ry=math.pi * 0.5, rz=F_TH)
+    for k in range(5):
+        mg_l2.cyl(*f_xy(9.54 + k * 0.14, -5.76), z2 + 0.16, z2 + 2.02, 0.055, "shower_curtain", segs=10)
+    # Brushed-chrome shower riser, angled showerhead & mixing valve mounted cleanly on tiled East shower divider!
+    mg_l2.cyl(*f_xy(10.84, -4.85), z2 + 1.15, z2 + 1.98, 0.016, "steel", segs=8)
+    mg_l2.cyl(*f_xy(10.74, -4.85), z2 + 1.94, z2 + 2.02, 0.065, "steel", segs=12, ry=0.45, rz=F_TH)
+    mg_l2.cyl(*f_xy(10.84, -4.85), z2 + 1.12, z2 + 1.18, 0.06, "steel", segs=10, ry=math.pi * 0.5, rz=F_TH)
     add_flush_light(mg_arch, *f_xy(10.6, -6.4), zcl2, r=0.24)
 
     # 12. 2F SW & SE DORMITORY WING SUITES (10 Pier-Aligned Furnished 2-Bed Suites across ENTIRE South Wing!)

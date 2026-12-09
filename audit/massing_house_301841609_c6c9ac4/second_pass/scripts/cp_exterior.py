@@ -8,12 +8,13 @@ from cp_core import (
 
 # 6 exact non-overlapping interior/roof zones strictly inset >= 0.28 m inside 44-vertex FID 761!
 SLAB_ZONES = [
-    (-18.72, -0.42,  1.96, 25.78),   # North Main Wing
-    (-15.28, -3.92, -8.48,  1.96),   # Central Entry & Stair Core
-    (-18.35, -15.28, -16.34, -8.48), # SW Projecting Bay (strictly inside V39->V40 u=-18.69 -> ZERO slab edge pokes!)
-    (-15.28,  7.24, -16.34, -8.48),  # SE Dormitory Wing (West)
-    (  7.24, 22.40, -16.34, -3.96),  # SE Dormitory Wing (Mid Wide)
-    ( 22.40, 34.10, -16.34, -8.62),  # SE Dormitory Wing (Far East)
+    (-18.72, -0.42,   1.96,  25.78),  # North Main Wing
+    (-15.28, -3.92,  -8.48,   1.96),  # Central Entry & Stair Core
+    (-18.35, -15.28, -10.20, -8.48),  # SW Bay North strip (strictly inside V39->V40 u=-18.69 -> 0 slab pokes!)
+    (-18.72, -15.28, -16.34, -10.20), # SW Bay Main (seals 100% flush into V41->V42 u=-19.03 -> 0 sky leak in int_10!)
+    (-15.28,  7.24,  -16.34, -8.48),  # SE Dormitory Wing (West)
+    (  7.24, 22.40,  -16.34, -3.96),  # SE Dormitory Wing (Mid Wide)
+    ( 22.40, 34.10,  -16.34, -8.62),  # SE Dormitory Wing (Far East)
 ]
 
 
@@ -38,12 +39,14 @@ def _add_window_assembly(mg_trim, mg_glass, p0, ux, uy, inx, iny, t0, t1, z0, z1
     tm, zm = 0.5 * (t0 + t1), 0.5 * (z0 + z1)
     rz = math.atan2(uy, ux)
     cx, cy = p0[0] + ux * tm, p0[1] + uy * tm
-    # Limestone sill projecting slightly outward + silver perimeter aluminum frame
+    # Limestone sill projecting slightly outward + silver perimeter aluminum frame + white interior jamb casing (0 raw brick!)
     mg_trim.box(cx + inx * 0.09, cy + iny * 0.09, z0 - 0.04, w + 0.14, 0.30, 0.08, "limestone", rz=rz)
     for zf in (z0 + 0.03, z1 - 0.03):
         mg_trim.box(cx + inx * 0.14, cy + iny * 0.14, zf, w + 0.02, 0.12, 0.06, "mullion_silver", rz=rz)
+        mg_trim.box(cx + inx * 0.26, cy + iny * 0.26, zf, w + 0.06, 0.16, 0.055, "white_trim", rz=rz)
     for dt in (-w * 0.5 + 0.03, w * 0.5 - 0.03):
         mg_trim.box(cx + ux * dt + inx * 0.14, cy + uy * dt + iny * 0.14, zm, 0.06, 0.12, h, "mullion_silver", rz=rz)
+        mg_trim.box(cx + ux * dt + inx * 0.26, cy + uy * dt + iny * 0.26, zm, 0.055, 0.16, h + 0.02, "white_trim", rz=rz)
     # Horizontal transom rail + optional vertical mullions
     z_rail = z0 + h * 0.28
     mg_trim.box(cx + inx * 0.14, cy + iny * 0.14, z_rail, w - 0.06, 0.07, 0.045, "mullion_silver", rz=rz)
@@ -311,12 +314,24 @@ def build_exterior(M, coll):
                 hw = 0.54
                 if is_stair_east and -4.5 < bv < 0.8:
                     continue  # solid East stairwell landing wall (ZERO sliced window behind stair landing!)
+                if is_stair_east and bv <= -4.5:
+                    # Rear East Courtyard steel-and-glass exit door connecting Foyer to East Picnic Patio!
+                    ops.append((tc - 0.55, tc + 0.55, 0.04, 2.24))
+                    mg_trim.box(bx + inx * 0.15, by + iny * 0.15, 1.14, 1.16, 0.16, 2.24, "white_trim", rz=rz)
+                    mg_trim.box(bx + inx * 0.16, by + iny * 0.16, 1.12, 0.98, 0.08, 2.16, "coping_bronze", rz=rz)
+                    mg_trim.box(bx + inx * 0.16, by + iny * 0.16, 1.62, 0.42, 0.10, 0.72, "glass_ext", rz=rz)
+                    mg_trim.box(bx + ux * 0.34 - inx * 0.05, by + uy * 0.34 - iny * 0.05, 1.02, 0.04, 0.08, 0.16, "steel", rz=rz)
+                    ops.append((tc - hw, tc + hw, Z_L2 + 0.88, Z_L2 + 2.55))
+                    _add_window_assembly(mg_trim, mg_glass, p0, ux, uy, inx, iny, tc - hw, tc + hw, Z_L2 + 0.88, Z_L2 + 2.55, frosted=fros, panes=1)
+                    continue
                 if not (is_north_dining and b == n_w // 2):  # solid 1F brick center pier behind Dining Hall crest banner!
                     ops.append((tc - hw, tc + hw, 0.88, 2.55))
                     _add_window_assembly(mg_trim, mg_glass, p0, ux, uy, inx, iny, tc - hw, tc + hw, 0.88, 2.55, frosted=fros, panes=1)
                 ops.append((tc - hw, tc + hw, Z_L2 + 0.88, Z_L2 + 2.55))
                 _add_window_assembly(mg_trim, mg_glass, p0, ux, uy, inx, iny, tc - hw, tc + hw, Z_L2 + 0.88, Z_L2 + 2.55, frosted=fros, panes=1)
-        mg_shell.wall_seg_with_openings(p0, p1, 0.0, Z_PARAPET, EXT_WALL_T, ops, "brick", inner_mat_key=inner_mk)
+        # Short exterior pilaster step returns (L < 1.1 m) stay solid brick so zero white edges peek outside!
+        wall_inner_mk = "brick" if L < 1.10 else inner_mk
+        mg_shell.wall_seg_with_openings(p0, p1, 0.0, Z_PARAPET, EXT_WALL_T, ops, "brick", inner_mat_key=wall_inner_mk)
 
     # 3. Iconic Royal-Blue Overlapping Serif 'C P' Monogram Letters on SW Front Solid Brick Bay (gsv_02/10 1:1!)
     _add_3d_cp_letters(mg_trim, -19.03, -13.15, 5.15)
@@ -400,8 +415,10 @@ def build_exterior(M, coll):
     for (pu, pv, ph, pr, sd) in ((-21.4, 20.6, 6.2, 1.75, 41), (-21.4, 14.8, 6.5, 1.85, 42), (-21.4, 9.4, 5.9, 1.65, 43)):
         mg_site.add_pine_tree(*f_xy(pu, pv), -0.02, height=ph, base_r=pr, seed=sd)
 
-    # Wooded East Cooperative Courtyard Patio w/ 2 Oak Picnic Tables & Mature Campus Deciduous Trees!
-    mg_site.fbox(7.5, 5.5, -0.018, 7.8, 6.4, 0.05, "concrete")
+    # Wooded East Cooperative Courtyard Patio w/ 2 Oak Picnic Tables + Non-Overlapping Concrete Walkway to Rear Exit Door!
+    mg_site.fbox_mm(3.60,  2.30, -0.043, 11.40,  8.70, 0.007, "concrete")  # East courtyard picnic patio
+    mg_site.fbox_mm(-3.65, -7.12, -0.043,  3.60, -5.28, 0.007, "concrete") # stoop & walk from rear courtyard exit door!
+    mg_site.fbox_mm(3.60, -7.12, -0.043,  5.45,  2.30, 0.007, "concrete")  # strictly non-overlapping path to patio (0 Z-fighting!)
     for (tu, tv) in ((6.2, 4.2), (8.8, 6.8)):
         mg_site.fbox(tu, tv, 0.74, 1.80, 0.76, 0.05, "oak")
         for dv in (-0.64, 0.64):

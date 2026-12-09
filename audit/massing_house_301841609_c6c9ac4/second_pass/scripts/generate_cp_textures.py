@@ -238,4 +238,42 @@ dr.text((256, 112), "CIRCLE PINES", font=_font(38, bold=True), fill=(228, 198, 1
 dr.text((256, 212), "SUITE 204", font=_font(72, bold=True), fill=(248, 246, 240, 255), anchor="mm")
 _save2x(im, "cp_room_plaque.png")
 
-print("ALL 14 CIRCLE PINES TEXTURES GENERATED SUCCESSFULLY!")
+# 15. Unique 2F Clerestory Lounge 'House Meetings & Events' Board (distinct from Kitchen Chore Board!)
+im = Image.new("RGBA", (1600, 960), (245, 244, 240, 255))
+dr = ImageDraw.Draw(im)
+dr.rectangle([0, 0, 1600, 150], fill=(32, 86, 54, 255))
+dr.text((800, 76), "CIRCLE PINES  •  HOUSE MEETINGS & EVENTS", font=_font(52, bold=True), fill=(248, 246, 238, 255), anchor="mm")
+evts = [
+    ("SUN 8:00 PM", "Weekly Chapter House Meeting", "1F Living Room"),
+    ("TUE 6:30 PM", "Purdue Cooperative Council Delegates", "Stewart Center"),
+    ("THU 7:00 PM", "Grand Prix Kart Chassis Workshop", "Garage Bay"),
+    ("FRI 5:30 PM", "Sister House Cookout & Volleyball", "East Courtyard"),
+    ("SAT 1:00 PM", "Alumni Tailgate & Ross-Ade March", "1000 David Ross"),
+]
+for i, (tm, title, loc) in enumerate(evts):
+    y = 215 + i * 140
+    dr.line([(60, y + 102), (1540, y + 102)], fill=(208, 212, 218, 255), width=3)
+    dr.rectangle([60, y - 10, 340, y + 72], fill=(28, 62, 124, 255))
+    dr.text((200, y + 32), tm, font=_font(34, bold=True), fill=(250, 250, 250, 255), anchor="mm")
+    dr.text((375, y + 32), title, font=_font(36, bold=True), fill=(36, 42, 52, 255), anchor="lm")
+    dr.text((1170, y + 32), loc, font=_font(34, bold=True), fill=(36, 92, 58, 255), anchor="lm")
+_save2x(im, "cp_meetings_board.png")
+
+# 16. Two-Page Printed 'HAIL PURDUE!' Piano Sheet Music
+im = Image.new("RGBA", (1024, 720), (248, 244, 234, 255))
+dr = ImageDraw.Draw(im)
+dr.line([(512, 24), (512, 696)], fill=(180, 174, 162, 255), width=6)
+for page_x in (256, 768):
+    dr.text((page_x, 66), "HAIL PURDUE!", font=_font(36, bold=True, serif=True), fill=(32, 30, 28, 255), anchor="mm")
+    for st in range(4):
+        sy = 140 + st * 140
+        for ln in range(5):
+            dr.line([(page_x - 200, sy + ln * 14), (page_x + 200, sy + ln * 14)], fill=(64, 62, 58, 255), width=2)
+        for nk in range(7):
+            nx = page_x - 165 + nk * 54
+            ny = sy + ((nk * 3 + st * 2) % 5) * 14
+            dr.ellipse([nx - 8, ny - 6, nx + 8, ny + 6], fill=(28, 26, 24, 255))
+            dr.line([(nx + 7, ny), (nx + 7, ny - 36)], fill=(28, 26, 24, 255), width=3)
+_save2x(im, "cp_sheet_music.png")
+
+print("ALL 16 CIRCLE PINES TEXTURES GENERATED SUCCESSFULLY!")

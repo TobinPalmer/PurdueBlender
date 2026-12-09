@@ -186,7 +186,7 @@ def run_fresh_open_audit(out_dir):
         and res["leaked_fonts"] == 0
         and res["external_libraries"] == 0
         and res["unpacked_images"] == 0
-        and res["packed_images"] == 14
+        and res["packed_images"] == 16
         and res["stray_objects"] == 0
         and res["nan_verts"] == 0
         and res["blocked_glazing"] == 0
@@ -279,7 +279,7 @@ def build_view_list():
     """25 comprehensive views: 11 Exterior (matching GSV + details + aerial) + 11 Interior + 3 Cutaways!"""
     return [
         # --- 11 EXTERIOR VIEWS ---
-        ("ext_01_west_hero_gsv_match",    f_xyz(-58.0,  -4.0,  2.8), f_xyz(-16.0,   1.0,  3.2), 34, False, None, 0.0),
+        ("ext_01_west_hero_gsv_match",    f_xyz(-64.0,  -7.5,  2.8), f_xyz(-16.0,  -1.5,  3.0), 30, False, None, 0.0),
         ("ext_02_front_entry_cp_hero",    f_xyz(-42.0,  -8.0,  2.2), f_xyz(-17.0,  -5.5,  3.2), 34, False, None, 0.0),
         ("ext_03_nw_4bay_pines_flag",     f_xyz(-44.0,  24.0,  2.4), f_xyz(-18.5,  11.0,  3.4), 32, False, None, 0.0),
         ("ext_04_sw_cp_cannon_detail",    f_xyz(-33.0, -14.5,  1.8), f_xyz(-19.0, -12.6,  3.2), 36, False, None, 0.0),
@@ -289,22 +289,22 @@ def build_view_list():
         ("ext_08_north_rear_elev",        f_xyz( -6.0,  52.0,  3.8), f_xyz( -9.5,  20.0,  3.4), 34, False, None, 0.0),
         ("ext_09_aerial_sw_iso",          f_xyz(-62.0, -48.0, 32.0), f_xyz(  2.0,   2.0,  3.2), 36, False, None, 0.0),
         ("ext_10_aerial_ne_iso",          f_xyz( 56.0,  52.0, 32.0), f_xyz(  0.0,   0.0,  3.2), 36, False, None, 0.0),
-        ("ext_11_aerial_roof_ortho",      (CX - 2.0, CY + 2.0, 110.0), (CX - 2.0, CY + 2.0, 3.0), 114.0, True, None, 0.0),
+        ("ext_11_aerial_roof_ortho",      (CX - 1.0, CY + 2.0, 128.0), (CX - 1.0, CY + 2.0, 3.0), 132.0, True, None, 0.0),
         # --- 11 INTERIOR VIEWS ---
         ("int_01_l1_foyer_stair_crest",   f_xyz(-14.6,  -5.4,  1.55), f_xyz( -8.5,  -0.2,  1.65), 22, False, None, 0.40),
         ("int_02_l1_living_fireplace",    f_xyz(-13.6,   4.2,  1.50), f_xyz(-13.8,  13.6,  1.55), 24, False, None, 0.45),
         ("int_03_l1_living_piano_lounge", f_xyz(-17.4,  11.8,  1.50), f_xyz( -9.2,   5.6,  1.25), 24, False, None, 0.45),
         ("int_04_l1_coop_dining_hall",    f_xyz(-17.4,  15.2,  1.75), f_xyz( -6.5,  24.8,  1.45), 24, False, None, 0.45),
-        ("int_05_l1_commercial_kitchen",  f_xyz( -1.8,   3.4,  1.55), f_xyz( -7.2,   9.6,  1.30), 22, False, None, 0.45),
-        ("int_06_l1_rec_billiards_tv",    f_xyz( -9.6, -15.4,  1.65), f_xyz(-17.8, -12.2,  1.20), 22, False, None, 0.45),
+        ("int_05_l1_commercial_kitchen",  f_xyz( -2.2,   2.6,  1.55), f_xyz( -7.4,   8.2,  1.25), 21, False, None, 0.45),
+        ("int_06_l1_rec_billiards_tv",    f_xyz( -9.6, -15.4,  1.65), f_xyz(-17.8, -12.6,  1.20), 21, False, None, 0.45),
         ("int_07_l1_study_commons",       f_xyz( -7.8, -15.2,  1.60), f_xyz(  4.8, -12.6,  1.30), 24, False, None, 0.45),
-        ("int_08_l1_tiled_ada_restroom",  f_xyz( 11.4,  -8.25, 1.48), f_xyz(  9.8,  -4.6,  1.18), 18, False, None, 0.45),
+        ("int_08_l1_tiled_ada_restroom",  f_xyz(  8.3,  -8.15, 1.48), f_xyz( 11.4,  -5.0,  1.15), 17, False, None, 0.45),
         ("int_09_l2_clerestory_lounge",   f_xyz(-10.4,   0.8,  Z_L2 + 1.55), f_xyz(-13.8,  -6.8,  Z_L2 + 1.25), 22, False, None, 0.45),
-        ("int_10_l2_member_suite",        f_xyz(-16.1,  -9.0,  Z_L2 + 1.48), f_xyz(-16.1, -15.8,  Z_L2 + 1.10), 22, False, None, 0.45),
-        ("int_11_l2_communal_bath",       f_xyz( 11.4,  -8.25, Z_L2 + 1.48), f_xyz(  9.8,  -4.6,  Z_L2 + 1.18), 18, False, None, 0.45),
+        ("int_10_l2_member_suite",        f_xyz(-14.2, -10.2,  Z_L2 + 1.52), f_xyz(-17.4, -14.8,  Z_L2 + 1.05), 18, False, None, 0.45),
+        ("int_11_l2_communal_bath",       f_xyz(  8.3,  -8.15, Z_L2 + 1.48), f_xyz( 11.4,  -5.0,  1.15 + Z_L2), 17, False, None, 0.45),
         # --- 3 ARCHITECTURAL CUTAWAYS ---
-        ("cut_01_l1_plan",                (CX + 4.0, CY + 1.0, 88.0), (CX + 4.0, CY + 1.0, 0.5), 94.0, True, ("z_cap", 2.70), 0.15),
-        ("cut_02_l2_plan",                (CX + 4.0, CY + 1.0, 88.0), (CX + 4.0, CY + 1.0, 3.8), 94.0, True, ("z_cap", 5.95), 0.15),
+        ("cut_01_l1_plan",                (CX + 4.5, CY + 2.5, 108.0), (CX + 4.5, CY + 2.5, 0.5), 112.0, True, ("z_cap", 2.70), 0.15),
+        ("cut_02_l2_plan",                (CX + 4.5, CY + 2.5, 108.0), (CX + 4.5, CY + 2.5, 3.8), 112.0, True, ("z_cap", 5.95), 0.15),
         ("cut_03_section_cutaway",        f_xyz(-42.0,  -4.0, 14.0), f_xyz( -6.0,   4.0,  3.0), 34, False, ("u_bisect", -11.5), 0.10),
     ]
 
