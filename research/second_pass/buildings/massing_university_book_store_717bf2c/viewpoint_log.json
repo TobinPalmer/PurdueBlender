@@ -1,9 +1,9 @@
 {
   "building_id": "massing_university_book_store_717bf2c",
   "building_name": "University Book Store",
-  "updated_at": "2026-12-08T05:45:00Z",
+  "updated_at": "2026-12-09T10:25:00Z",
   "frame": "Campus metres (+X east, +Y north) and building-local metres (origin [306.429, -351.852] m, +Z up above 186.975 m NAVD88 SW sidewalk datum). Headings clockwise from +Y north (0=N, 90=E, 180=S, 270=W).",
-  "distinct_camera_positions_count": 15,
+  "distinct_camera_positions_count": 22,
   "viewpoints": [
     {
       "id": "S01",
@@ -374,6 +374,174 @@
       "perspective": "orthographic_plan_and_sections",
       "capture_date": "2018",
       "limitations": "QL2 point spacing (~0.6-0.8 m nominal) resolves roof decks to +-0.03 m and wall boundaries to +-0.35 m, but does not resolve vertical window openings directly."
+    },
+    {
+      "id": "S17",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s17_loc8_interior_retail_ceiling_context.jpg",
+      "faces": [
+        "interior_main_hall_A (looking NE toward Office Supplies sign & oak-paneled USPS/service alcove bulkhead)"
+      ],
+      "position_campus_m": [
+        300.0,
+        -355.0,
+        1.6
+      ],
+      "position_local_m": [
+        -6.4,
+        -3.1,
+        1.6
+      ],
+      "heading_deg": 45,
+      "pitch_deg": 2,
+      "distance_m": 12.0,
+      "elevation_type": "interior_eye_level",
+      "perspective": "interior_wide",
+      "capture_date": "c. 2019-2021",
+      "limitations": "Shows NE quadrant of main retail hall A; rear stockroom behind oak alcove unseen."
+    },
+    {
+      "id": "S20",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s20_sanborn_1951_sheet0064_ubs_crop.jpg",
+      "faces": [
+        "interior_structural_plan (1951 Sanborn Sheet 0064: Lot 1 45-deg chamfer, 13' 1F hall, IR. COLS., Lot 2 2-story D1 + 1-story D2)"
+      ],
+      "position_campus_m": [
+        306.4,
+        -351.9,
+        500.0
+      ],
+      "position_local_m": [
+        0.0,
+        0.0,
+        500.0
+      ],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 500.0,
+      "elevation_type": "historical_plan",
+      "perspective": "orthographic_map",
+      "capture_date": "1951",
+      "limitations": "Predates post-1951 northward Lot 1 extension (now covered by CAMA Layer 37 S29 & 2018 LiDAR S16) and EIFS/turret wrapper."
+    },
+    {
+      "id": "S22",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s22_loc8_wide_retail_hall_pillars_vct.jpg",
+      "faces": [
+        "interior_main_hall_A (panoramic view across central slatwall/drywall columns, VCT floor, 2x4 troffers & Grant St windows)"
+      ],
+      "position_campus_m": [
+        304.5,
+        -361.0,
+        1.6
+      ],
+      "position_local_m": [
+        -1.9,
+        -9.1,
+        1.6
+      ],
+      "heading_deg": 325,
+      "pitch_deg": 0,
+      "distance_m": 14.0,
+      "elevation_type": "interior_eye_level",
+      "perspective": "interior_panoramic",
+      "capture_date": "c. 2020-2022",
+      "limitations": "Wide retail floor view; does not enter D1 2nd floor."
+    },
+    {
+      "id": "S23",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s23_loc8_textbooks_portal_carpet_vct.jpg",
+      "faces": [
+        "interior_apparel_and_textbooks_portal (curved dark-carpet/light-VCT floor border & blue neon TEXTBOOKS portal)"
+      ],
+      "position_campus_m": [
+        298.5,
+        -354.5,
+        1.6
+      ],
+      "position_local_m": [
+        -7.9,
+        -2.6,
+        1.6
+      ],
+      "heading_deg": 40,
+      "pitch_deg": 2,
+      "distance_m": 11.0,
+      "elevation_type": "interior_eye_level",
+      "perspective": "interior_wide",
+      "capture_date": "c. 2019-2021",
+      "limitations": "Looks into textbook stacks portal from main apparel zone."
+    },
+    {
+      "id": "S24",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s24_loc8_textbooks_stacks_and_counter.jpg",
+      "faces": [
+        "interior_textbooks_zone (stepped soffit header, blue neon TEXTBOOKS sign, service counter & wood stacks)"
+      ],
+      "position_campus_m": [
+        299.5,
+        -352.0,
+        1.6
+      ],
+      "position_local_m": [
+        -6.9,
+        -0.1,
+        1.6
+      ],
+      "heading_deg": 55,
+      "pitch_deg": 4,
+      "distance_m": 8.5,
+      "elevation_type": "interior_eye_level",
+      "perspective": "interior_medium",
+      "capture_date": "c. 2018-2021",
+      "limitations": "Medium view of textbook counter and front stacks; deeper back-of-house shelves partly screened."
+    },
+    {
+      "id": "S25",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s25_loc8_checkout_queue_and_soffit.jpg",
+      "faces": [
+        "interior_checkout_zone (front POS register line looking NE toward TEXTBOOKS sign)"
+      ],
+      "position_campus_m": [
+        298.0,
+        -361.5,
+        1.75
+      ],
+      "position_local_m": [
+        -8.4,
+        -9.6,
+        1.75
+      ],
+      "heading_deg": 35,
+      "pitch_deg": -5,
+      "distance_m": 10.0,
+      "elevation_type": "interior_elevated_eye",
+      "perspective": "interior_oblique",
+      "capture_date": "c. 2018-2019",
+      "limitations": "Crowded rush-week queue partially obscures lower cabinet faces of POS counter."
+    },
+    {
+      "id": "S26",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s26_loc8_sw_turret_interior_totem_soffit.jpg",
+      "faces": [
+        "interior_sw_turret_C (inside V1-V2 corner turret looking SW past Boilermaker totem & angled ceiling soffit cutout)"
+      ],
+      "position_campus_m": [
+        295.8,
+        -364.2,
+        1.55
+      ],
+      "position_local_m": [
+        -10.6,
+        -12.3,
+        1.55
+      ],
+      "heading_deg": 235,
+      "pitch_deg": 6,
+      "distance_m": 2.4,
+      "elevation_type": "interior_eye_level",
+      "perspective": "interior_closeup",
+      "capture_date": "c. 2019-2021",
+      "limitations": "Frames lower turret showcase and ceiling cutout transition at Z~3.45 m."
     }
   ],
   "missing_viewpoints": [
@@ -404,6 +572,19 @@
         "Purdue e-Archives Grant St Garage construction/completion photos (pbuildings/1,2,3,930-932,944)",
         "Flickr The Varsity 5K S12",
         "Indiana GIO 2018 & 2023 leaf-off orthophotos S13-S14"
+      ]
+    },
+    {
+      "faces_affected": [
+        "interior_private_zones (Sub-volume B north stock/mechanical room, Sub-volume D1 2nd-floor administrative/storage rooms & internal stair, and below-grade partial basements)"
+      ],
+      "reason": "University Book Store (360 & 356 W State St) is a private off-campus commercial retail complex, not a Purdue Physical Facilities academic building, so Purdue OEP/CAMPUSDB CAD floor plans do not exist for it, and employee-only stock/2F/basement spaces have no public interior photographs.",
+      "sources_tried": [
+        "1951 LOC Sanborn Map Sheet 0064 (S20: resolves 1F structural columns, masonry walls & 2F D1 mass)",
+        "Tippecanoe County Assessor WFS Layer 37 CAMA Sketch polygons (S29: resolves exact 1F/2F/basement square footages & 4x8 ft East connector portal)",
+        "All 27 Loc8NearMe gallery photos (S17, S22-S27: resolves public 1F retail hall, SW turret interior, POS checkout, USPS alcove & Textbooks portal)",
+        "purdueu.com & petescustomprinting.com",
+        "Purdue e-Archives (ContentDM API across all collections)"
       ]
     }
   ]

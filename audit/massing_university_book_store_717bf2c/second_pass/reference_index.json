@@ -2,8 +2,8 @@
   "building_id": "massing_university_book_store_717bf2c",
   "building_name": "University Book Store",
   "address": "360 W State Street (main store) & 356 W State Street (east annex, formerly #348), West Lafayette, IN 47906",
-  "compiled_at": "2026-12-08T05:45:00Z",
-  "compiled_by": "Rossen second-pass research agent (addendum section C; exterior-only mode, brief 1.6 & 1.8)",
+  "compiled_at": "2026-12-09T10:25:00Z",
+  "compiled_by": "Rossen second-pass research agent (exterior S01-S19 + complete second-pass interior layout & glazing evidence S20-S30)",
   "coordinate_frame": "Building-local metres (local_coordinates=true in manifest.json; placement_origin_xy_m=[306.4291939108263, -351.85244799958355] at Nominatim point 40.4242313, -86.9100869): +X east, +Y north, +Z up above SW Grant/State entrance sidewalk datum (186.975 m NAVD88 = 613.43 US survey ft).",
   "sources": [
     {
@@ -620,6 +620,338 @@
         "parcel_identity (confirms Parcel 79-07-19-282-005.000-026 [360 W State St, 8,263.7 sq ft] and Parcel 79-07-19-282-004.000-026 [356 W State St, 7,329.9 sq ft] are both UNIVERSITY BOOKSTORE, ClassCode 429)"
       ],
       "local_path": "cache/massing_university_book_store_717bf2c/refs/tippecanoe_wfs_layer_58.json"
+    },
+    {
+      "id": "S20",
+      "title": "1951 Library of Congress Sanborn Fire Insurance Map (Lafayette/West Lafayette, Sheet 0064 SW corner: 100 Grant St & 358-356-348 W State St)",
+      "url": "https://www.loc.gov/item/sanborn02386_006/",
+      "image_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0064/135,5613,2033,2105/2000,/0/default.jpg",
+      "provider": "Library of Congress Geography and Map Division (Sanborn Map Company)",
+      "author": "Sanborn Map Company",
+      "license": "Public domain (US historical fire insurance map)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1940 base revised to 1951",
+      "faces_shown": [
+        "interior_structure (Lot 1 [100 Grant / 358-356 W State]: 1-story 13-ft brick-veneered hall with 45-deg SW chamfer, central iron/steel columns 'IR. COLS.', REST./Store division, north concrete-block utility room '(C.B.) A.'; Lot 2 [348 W State]: setback 2-story structure '2 D' = Sub-volume D1 + 1-story State St shop '1 S' = Sub-volume D2)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          306.4,
+          -351.9,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "historical fire-insurance structural plan"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s20_sanborn_1951_sheet0064_ubs_crop.jpg",
+      "size_px": [
+        1080,
+        941
+      ],
+      "original_size_px": [
+        1080,
+        941
+      ],
+      "bytes": 186487,
+      "sha256": "b0308bc96d844405581e6fe8f67d94af4b3cf2446916c86fa8f65dfeac6ae93d"
+    },
+    {
+      "id": "S21",
+      "title": "Calibrated metric interior structural, column-grid, portal & room-use zoning plan (OSM way/117396621 + Tippecanoe WFS Layer 37 CAMA Sketch + 1951 Sanborn)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/37",
+      "provider": "Derived registration plan from Tippecanoe County Assessor CAMA Sketch (Layer 37) + 1951 LOC Sanborn + 2018 3DEP LiDAR + OSM",
+      "author": "Derived architectural registration diagram by research agent",
+      "license": "Public government records + ODbL 1.0",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-2026 synthesis",
+      "faces_shown": [
+        "interior_layout_plan (Sub-volumes A, B, C, D1, D2; 5 central steel/iron columns at X=-4.60 m; CAMA 2.44 m [8 ft] East connector portal at X=+4.65..+5.80, Y=-4.95..-2.51 m; 4,000 sf North partial basement & 1,535 sf D1 2F/basement footprints; vertical slab & ceiling Z schedule)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          306.4,
+          -351.9,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "calibrated orthographic interior plan"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s21_cama_sanborn_interior_zoning_plan.jpg",
+      "size_px": [
+        1600,
+        1150
+      ],
+      "original_size_px": [
+        1600,
+        1150
+      ],
+      "bytes": 189021,
+      "sha256": "d92a8a10681dbf31abbe9478f41a9363f4ac431e80f860bfadd70c67a624ce2e"
+    },
+    {
+      "id": "S22",
+      "title": "Wide panoramic interior view across main 360 W State St retail hall showing central steel/slatwall columns, VCT flooring, 2x4 troffer grid & Grant St glazing",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=RjVAyOSFMh.jpg",
+      "image_url": "https://s9.localdatacdn.com/in/west-lafayette/2957801/original/RjVAyOSFMh.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2020-2022 (masked shoppers visible)",
+      "faces_shown": [
+        "interior_main_hall_A (central square structural columns wrapped in white drywall & white/maple slatwall, pale warm-grey 12x12 VCT tile floor, blonde-maple tumbler/hat gondolas, POS service counter, continuous 2x4 fluorescent troffer rows at Z~3.45 m, and West Grant St storefront glazing in background)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          304.5,
+          -361.0,
+          1.6
+        ],
+        "heading_deg": 325,
+        "type": "interior wide panoramic"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s22_loc8_wide_retail_hall_pillars_vct.jpg",
+      "size_px": [
+        1600,
+        900
+      ],
+      "original_size_px": [
+        1920,
+        1080
+      ],
+      "bytes": 339191,
+      "sha256": "43b0a7e9b5bdf2e55f3d5f1f8fd1935980841b9a2d3e2da7d626efb5e8b5ff8c"
+    },
+    {
+      "id": "S23",
+      "title": "Wide interior view looking toward blue neon TEXTBOOKS portal showing curved transition between dark charcoal apparel carpet and light VCT walkway",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=EVQX91mBv0.jpg",
+      "image_url": "https://s4.localdatacdn.com/in/west-lafayette/2957801/original/EVQX91mBv0.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2019-2021",
+      "faces_shown": [
+        "interior_apparel_and_textbooks_portal (curved flooring border between dark charcoal-brown low-pile apparel carpet and pale cream-grey VCT aisle, circular chrome apparel racks, backlit perimeter apparel wall with maroon 'UNLEASH PURDUE' banner, and wide cased portal under glowing electric-blue neon 'TEXTBOOKS' sign)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          298.5,
+          -354.5,
+          1.6
+        ],
+        "heading_deg": 40,
+        "type": "interior wide oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s23_loc8_textbooks_portal_carpet_vct.jpg",
+      "size_px": [
+        1600,
+        1200
+      ],
+      "original_size_px": [
+        1920,
+        1440
+      ],
+      "bytes": 424150,
+      "sha256": "26d1f508c47fccc0f26af7265ce69a1402aab8810917f1c5047c8ff9aa978f2f"
+    },
+    {
+      "id": "S24",
+      "title": "Interior view of Textbooks department portal, dropped drywall soffit header, blue neon TEXTBOOKS sign, service counter & wood stacks",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=UqVxTtMkMN.jpg",
+      "image_url": "https://s1.localdatacdn.com/in/west-lafayette/2957801/original/UqVxTtMkMN.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2018-2021",
+      "faces_shown": [
+        "interior_textbooks_zone (stepped cream drywall soffit bulkhead Z~2.70..3.45 m, glowing blue neon 'TEXTBOOKS' sign, textbook rental/buyback counter, tall natural-wood textbook stacks, backpack/binder displays, yellow cork/pegboard divider)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          299.5,
+          -352.0,
+          1.6
+        ],
+        "heading_deg": 55,
+        "type": "interior medium frontal"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s24_loc8_textbooks_stacks_and_counter.jpg",
+      "size_px": [
+        1000,
+        750
+      ],
+      "original_size_px": [
+        1000,
+        750
+      ],
+      "bytes": 95866,
+      "sha256": "17742d8cf7b055ce8f0ae80c0453900f87a633d870874a008d4a5232eb7c55b8"
+    },
+    {
+      "id": "S25",
+      "title": "Interior view of multi-station POS checkout counter queue looking northeast toward TEXTBOOKS neon sign",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=dDDT0DOagk.jpg",
+      "image_url": "https://s1.localdatacdn.com/in/west-lafayette/2957801/original/dDDT0DOagk.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2018-2019",
+      "faces_shown": [
+        "interior_checkout_zone (multi-register POS counter near SW/South front, impulse display racks, overhead black security dome, parallel 2x4 fluorescent troffer strips, sightline back to blue neon TEXTBOOKS header)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          298.0,
+          -361.5,
+          1.75
+        ],
+        "heading_deg": 35,
+        "type": "interior elevated-eye oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s25_loc8_checkout_queue_and_soffit.jpg",
+      "size_px": [
+        750,
+        1000
+      ],
+      "original_size_px": [
+        750,
+        1000
+      ],
+      "bytes": 149531,
+      "sha256": "81a8ef75d15cb799bf925b125647115d9b3302e8bf2fc44a008057460fa10c92"
+    },
+    {
+      "id": "S26",
+      "title": "Interior close-up inside the Southwest Glazed Corner Turret (V1-V2) showing Boilermaker wood totem, angled aluminum mullions & ceiling bulkhead cutout",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=g3N0KA0Mfz.jpg",
+      "image_url": "https://s1.localdatacdn.com/in/west-lafayette/2957801/original/g3N0KA0Mfz.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2019-2021",
+      "faces_shown": [
+        "interior_sw_turret_C (proves main Z~3.45 m 2x4 acoustic ceiling terminates at an angled white drywall bulkhead + HVAC supply grille just inside the SW Turret, keeping the V1-V2 double-height showcase well Z=0.78..6.48 m open above the Boilermaker wood totem plinth and knit-hat rack)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          295.8,
+          -364.2,
+          1.55
+        ],
+        "heading_deg": 235,
+        "type": "interior corner turret close-up"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s26_loc8_sw_turret_interior_totem_soffit.jpg",
+      "size_px": [
+        750,
+        1000
+      ],
+      "original_size_px": [
+        750,
+        1000
+      ],
+      "bytes": 143808,
+      "sha256": "973af03db2bbefc6704bc5d64d6b9f415408964de1e39b6e5943a4e30651dd61"
+    },
+    {
+      "id": "S27",
+      "title": "4-panel interior finishes & fixture detail composite (Big Ten wall map & brass sconce, window apparel racks, glass-cube shirt table on charcoal carpet, felt pennants on soffit)",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/",
+      "image_url": "https://s3.localdatacdn.com/in/west-lafayette/2957801/original/3eyEbJlsv6.jpg",
+      "provider": "Loc8NearMe business gallery (L04 FxuuMt5yUp, L05 KVGheXOIzD, L18 3eyEbJlsv6, L23 bUIkU1y1Nu)",
+      "author": "Uncredited contributors",
+      "license": "Public business directory gallery photos; downscaled composite retained for review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2018-2022",
+      "faces_shown": [
+        "interior_materials_and_fixtures (warm-cream painted drywall + oak trim & brass picture light, black/chrome tubular apparel racks, modular tempered-glass cube folded T-shirt table on dark charcoal carpet, Purdue black/old-gold felt pennants along ceiling soffit, BOOK RETURN POLICY wall sign)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          300.0,
+          -356.0,
+          1.5
+        ],
+        "heading_deg": 90,
+        "type": "interior fixture close-ups"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s27_loc8_display_fixtures_details_4panel.jpg",
+      "size_px": [
+        1400,
+        960
+      ],
+      "original_size_px": [
+        1400,
+        960
+      ],
+      "bytes": 301494,
+      "sha256": "7a0472acde7595a8c5ce80861a7cfa7766f82d2711c33c0a61d5aa56cde1b93d"
+    },
+    {
+      "id": "S28",
+      "title": "6-panel exterior-through-glazing visibility evidence sheet (SW Turret mannequins & cupola sky transparency, West W2a-W3b poster backing & clear doors, South S1/S2 ceiling troffers & #348 annex)",
+      "url": "https://www.flickr.com/photos/thoth188/1262058632/",
+      "provider": "Derived detail crops from verified exterior sources S02, S03, S06, S07, S08",
+      "author": "Shih-Pei Chang / Purdue Admissions / Blake Gumprecht / Loc8NearMe contributors",
+      "license": "Academic review composite of indexed sources S02, S03, S06, S07, S08",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2007-2022",
+      "faces_shown": [
+        "through_glazing_visibility (SW Turret lower mannequins + upper full-height cream backing + see-through sky cupola; West paired white windows with inset poster/display boards vs clear doors D_W1/D_W2; South S1 mannequins; South S2 splayed doorway/transom revealing N-S rows of 2x4 ceiling troffers; #348/356 custom apparel window)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          298.0,
+          -378.0,
+          1.6
+        ],
+        "heading_deg": 20,
+        "type": "exterior-through-glazing detail crops"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s28_glazing_visibility_evidence_sheet.jpg",
+      "size_px": [
+        1600,
+        1120
+      ],
+      "original_size_px": [
+        1600,
+        1120
+      ],
+      "bytes": 303085,
+      "sha256": "ece05a751a8c9846f84ee12da9a82753ddaec18e7612c395e691aebf99e6a54a"
+    },
+    {
+      "id": "S29",
+      "title": "Tippecanoe County Assessor CAMA Sketch Check Polygons (WFS Layer 37: Records 409810954 [360 W State] & 458198089 [356 W State])",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/37",
+      "provider": "Tippecanoe County Assessor / Schneider Beacon GIS",
+      "author": "Tippecanoe County Assessor",
+      "license": "Public government record",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-2026 CAMA roll",
+      "faces_shown": [
+        "cama_floor_plates_and_connector (FEATID 134204: 7,671 sf 360 1F; FEATID 134205: 4,000 sf 360 North partial basement; FEATID 134182: 2,718 sf 356 1F including 4x8 ft [1.22x2.44 m] West connector portal bridging 360 and 356; FEATID 134183 & 134184: stacked 1,535 sf 2F & Basement plates of 2-story wing D1; FEATID 134206-134211: West & South awnings)"
+      ],
+      "local_path": "cache/massing_university_book_store_717bf2c/refs/interior_hunt/wfs_layer_37.json"
+    },
+    {
+      "id": "S30",
+      "title": "University Book Store Official About Us & Departmental Directory (360 W State St: Textbooks, Apparel, Office Supplies, USPS Station & UPS Access Point)",
+      "url": "https://www.purdueu.com/about-us",
+      "provider": "University Book Store (purdueu.com)",
+      "author": "University Book Store",
+      "license": "Public official retailer webpage",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026",
+      "faces_shown": [
+        "interior_program_directory (confirms 1939 founding, year-round textbook buy/sell/rent department [ext 206], Purdue apparel/gifts/supplies, limited US Postal Service station & returns counter [ext 225], and UPS Access Point at 360 W State St)"
+      ],
+      "local_path": "cache/massing_university_book_store_717bf2c/scripts/interior_step1_hunt.py"
     }
   ]
 }
