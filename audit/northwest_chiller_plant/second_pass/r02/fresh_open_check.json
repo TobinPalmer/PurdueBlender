@@ -1,0 +1,42 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\northwest_chiller_plant.blend",
+  "blend_sha256": "8233742395e05a08963b2a1ab6c1d57b11b29e55aa0efb28e4f87d66569b13dd",
+  "blend_mtime": 1796852319.8931859,
+  "scene_name": "Scene",
+  "collection_present": true,
+  "root_empty_present": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mesh_objects": 4,
+  "light_objects": 26,
+  "bad_visible_lights": [],
+  "leaked_cameras": 0,
+  "leaked_fonts": 0,
+  "packed_images": 13,
+  "unpacked_images": [],
+  "total_verts": 58614,
+  "total_faces": 19582,
+  "local_bounds_m": {
+    "x": [
+      -23.1152,
+      25.0
+    ],
+    "y": [
+      -24.1791,
+      24.0
+    ],
+    "z": [
+      -0.06,
+      10.86
+    ]
+  },
+  "sat_overlap_count": 0,
+  "sat_overlaps_sample": [],
+  "glass_face_count": 180,
+  "blocked_glass_count": 0,
+  "blocked_glass_sample": [],
+  "PASS_ALL": true
+}

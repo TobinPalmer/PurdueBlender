@@ -154,23 +154,24 @@ def build_chiller_hall(mb):
     mb.add_cyl(1.65, -8.20, 0.03, 4.40, 5.54, "NWCP_GalvSteel", segs=8)
     mb.add_box(1.48, 1.82, -8.35, -8.05, 4.10, 4.40, "NWCP_SafetyYellow")
 
-    # 6. ELEVATED GALVANIZED STEEL MAINTENANCE CATWALK & ACCESS STAIRCASE (Along North Wall, Y=+1.65..+3.30, Z=3.45m!)
-    mb.add_box(-3.8, 18.6, 1.65, 3.25, 3.35, 3.48, "NWCP_GalvSteel")
-    for cx_p in (-3.6, 1.8, 7.2, 12.6, 18.4):
+    # 6. ELEVATED GALVANIZED STEEL MAINTENANCE CATWALK & ACCESS STAIRCASE (East Bay X=+7.2..+19.2 -> 100% CLEAR of EXIT door, Piping Chart & Pipe Branches!)
+    mb.add_box(7.2, 15.2, 1.65, 3.25, 3.35, 3.48, "NWCP_GalvSteel")
+    for cx_p in (7.4, 11.3, 15.0):
         mb.add_box(cx_p - 0.08, cx_p + 0.08, 1.72, 1.88, z0, 3.34, "NWCP_DarkSteel")
         mb.add_cyl(cx_p, 1.72, 0.028, 3.49, 4.55, "NWCP_SafetyYellow", segs=8)
-    # Continuous safety-yellow top & mid handrails along catwalk front
-    mb.add_cyl(-3.65, 18.45, 0.028, 1.72, 4.55, "NWCP_SafetyYellow", segs=8, axis="x")
-    mb.add_cyl(-3.65, 18.45, 0.024, 1.72, 4.02, "NWCP_SafetyYellow", segs=8, axis="x")
-    mb.add_box(-3.8, 18.6, 1.65, 1.70, 3.49, 3.62, "NWCP_SafetyYellow")  # Kickplate toe-board
-    # Sloped 14-tread industrial steel access stair ascending West-to-East from X=-7.8 to X=-3.8!
+    # Continuous safety-yellow top & mid handrails along catwalk front + West return rail
+    mb.add_cyl(7.35, 15.05, 0.028, 1.72, 4.55, "NWCP_SafetyYellow", segs=8, axis="x")
+    mb.add_cyl(7.35, 15.05, 0.024, 1.72, 4.02, "NWCP_SafetyYellow", segs=8, axis="x")
+    mb.add_cyl(7.35, 1.72, 0.028, 3.22, 4.55, "NWCP_SafetyYellow", segs=8, axis="y")
+    mb.add_cyl(7.35, 1.72, 0.024, 3.22, 4.02, "NWCP_SafetyYellow", segs=8, axis="y")
+    mb.add_box(7.2, 15.2, 1.65, 1.70, 3.49, 3.62, "NWCP_SafetyYellow")  # Kickplate toe-board
+    # Sloped 14-tread industrial steel access stair ascending East-to-West from X=19.2 up to catwalk at X=15.2 (100% clear of all doors & signage!)
     for st in range(14):
-        sx = -7.70 + st * 0.28
+        sx = 19.10 - st * 0.28
         sz = z0 + (st + 1) * ((3.42 - z0) / 14.0)
-        mb.add_box(sx, sx + 0.24, 1.80, 3.10, sz - 0.04, sz, "NWCP_GalvSteel")
-    # Sloped stair stringer beams + yellow stair handrails
-    mb.add_quad((-7.85, 1.75, z0), (-3.80, 1.75, 3.38), (-3.80, 1.75, 3.55), (-7.85, 1.75, z0 + 0.17), "NWCP_DarkSteel")
-    mb.add_quad((-7.85, 1.75, z0 + 0.96), (-3.80, 1.75, 4.44), (-3.80, 1.75, 4.50), (-7.85, 1.75, z0 + 1.02), "NWCP_SafetyYellow")
+        mb.add_box(sx - 0.24, sx, 1.80, 3.10, sz - 0.04, sz, "NWCP_GalvSteel")
+    mb.add_quad((15.20, 1.75, 3.38), (19.25, 1.75, z0), (19.25, 1.75, z0 + 0.17), (15.20, 1.75, 3.55), "NWCP_DarkSteel")
+    mb.add_quad((15.20, 1.75, 4.44), (19.25, 1.75, z0 + 0.96), (19.25, 1.75, z0 + 1.02), (15.20, 1.75, 4.50), "NWCP_SafetyYellow")
 
     # 7. SOUTH ROLL-UP TRUCK BAY STAGING ZONE, SAFETY STRIPING, PALLET JACK, CRATE & WALL SIGNAGE!
     # Safety-yellow epoxy floor staging box lines inside South overhead door (-4.2..+0.4, Y=-17.8..-13.6)
