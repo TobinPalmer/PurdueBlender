@@ -1,0 +1,229 @@
+{
+  "building_id": "first_street_towers_west_fstw_b6c3bbe",
+  "building_name": "First Street Towers, West (FSTW) \u2014 Rank 188",
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend",
+  "asset_sha256": "049654f550b8f64b1c7f6f2e02f10e89dfcae85603e8e2fedbbe0010ce0f3b60",
+  "reviewer": "verifier-1 (Gemini, Independent Visual Reviewer #1)",
+  "reviewed_at": "2026-12-09T17:56:32.082796+00:00",
+  "score": 9.7,
+  "exterior_score": 10.0,
+  "interior_score": 9.4,
+  "max_score": 10.0,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": false,
+  "accepted": false,
+  "criteria": [
+    {
+      "name": "Windows, openings & facade rhythm",
+      "max": 3.0,
+      "score": 3.0,
+      "notes": "R01-F04 fully resolved: Floors 2-6 faceted limestone bows feature tall narrow paired vertical ribbon windows separated by a slim continuous limestone center pier and slender spandrels matching purdue_fst_hero_exterior.jpg (r02_ext_01, r02_ext_02, r02_ext_03). East courtyard corner stairwell window column is consistent across upper stories, all 8 wing gable slits have recessed charcoal-slate glazing, and all 390 exterior glazing panes have 0 blocked panes."
+    },
+    {
+      "name": "Signature architectural elements",
+      "max": 2.5,
+      "score": 2.5,
+      "notes": "Segmental arched East & West entry portals with mathematically fitted curved bronze arch frames (0 protruding drywall ears), crisp 'FIRST STREET TOWERS / WEST TOWER - 1270 FIRST STREET' headers and Purdue bronze plaques (r02_ext_03), limestone belt courses, vertical stairwell window bands, and crisp 8-gable pinwheel slate roof."
+    },
+    {
+      "name": "Proportions, building-envelope, roof & silhouette",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R01-F03 fully resolved: Exact Purdue GIS FID 858 pinwheel footprint and roof building-envelope matching esri_z19_fstw_aerial.jpg (ext_12, r02_ext_04). East courtyard features a smooth cubic-Bezier teardrop walkway loop, unobstructed central lawn & entry portal, and flanking N/S organic leafy trees; ADA-flush 1:12.5 concrete entry ramps smoothly meet BOTH East & West portal thresholds with zero exterior step (r02_ext_02, ext_06)."
+    },
+    {
+      "name": "Materials, color, depth & micro-detail",
+      "max": 1.5,
+      "score": 1.5,
+      "notes": "R01-F01 & R01-F02 fully resolved on exterior: 0 flat 2-node untextured shaders across all 82 materials (63 with micro-bump; remaining 19 are glass/UI/signage/artwork/rug), calibrated warm variegated russet-red Purdue brick with fine warm-gray mortar matching purdue_fst_hero_exterior.jpg, 0 inverted closed shells across all 12 meshes (down from 3,127), and 0 architectural SAT Z-fighting (only 5 tiny 2-19 cm2 organic bush foliage cluster triangles in FSTW_Courtyards)."
+    },
+    {
+      "name": "Whole-building consistency across all views",
+      "max": 1.0,
+      "score": 1.0,
+      "notes": "Cohesive across all 12 builder exterior renders and 4 independent exterior probes (r02_ext_01..04). Exact manifest contract satisfied: Building_first_street_towers_west_fstw_b6c3bbe / Asset_... / AssetRoot_..., 0 FSTE leaks, 0 cameras/fonts/libs/unpacked images, 14/14 packed textures, and 285/285 invisible Cycles AREA lights."
+    }
+  ],
+  "interior_criteria": [
+    {
+      "name": "Architectural layout, circulation & floorplan fidelity",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R01-F05, R01-F06, R01-F08, and R01-F09 layout fixes fully verified: all 24 North & South terminal-wing suites are cleanly enclosed across Floors 1-6 (r02_int_05, int_14, cutaway_f1..f3), Resident Laundry has >2.0 m clear West doorway with washers relocated to South wall (r02_int_03, int_13), 2F-6F south-spine voids are furnished as cozy Quiet Reading Alcoves (r02_int_08, int_16), and 100% of bedrooms and stairwell floors are illuminated."
+    },
+    {
+      "name": "Furnishings, fixtures & equipment realism",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "Strong custom furnishings across all public lounges, Titan Club, kitchenettes, music practice suite, activity room, single suites, and wet rooms: sculpted HE detergent jugs and rounded baskets (r02_int_03), smooth superellipsoid sofa cushions (r02_int_02, r02_int_08), grounded 4-leg oak beds with paneled headboards (int_15), ADA restroom hardware with stall barrel hinges, grab-bar wall flanges, flush vanity base, and toilet flush lever (r02_int_04b, int_08), and bolted tubular stairwell handrails (r02_int_07b, int_12)."
+    },
+    {
+      "name": "Materials, lighting, trim, millwork & signage",
+      "max": 2.0,
+      "score": 1.9,
+      "notes": "Continuous baseboards added across public rooms, corridors, lounges, and suite interior walls (cleanly broken at en-suite bathroom doorways, r02_int_06, int_10), curved bronze portal arch frames eliminate drywall ears (r02_int_01), and stairwell shaft walls run seamlessly across slabs (r02_int_07b). Minor -0.1 deduction (R02-F02): terminal bedrooms (int_15) still omit baseboards along exterior window/foot walls."
+    },
+    {
+      "name": "Zero clipping, floating, or geometric defects",
+      "max": 2.0,
+      "score": 1.5,
+      "notes": "0 inverted closed shells across all 12 meshes (down from 3,127). Deducted -0.5 for two concrete remaining defects caught by independent raycast and floating-BVH audits: (1) R02-F01 (-0.4): a 39 cm wide bottomless open floor trench/hole across BOTH East (dx=+4.98..+5.37) and West (dx=-5.37..-4.98) main lobby entry portal thresholds where FSTW_F1_Structure lobby terrazzo stops short of FSTW_ExteriorShell vestibule terrazzo, exposing the exterior ground plane below (r02_int_01_east_portal_arch_check.png, r02_int_02_lobby_sofa_pillows.png); (2) R02-F02 (-0.1): East & West lobby EXIT signs (dx=+-4.96, z=3.00) float 530 mm below the ceiling and 560 mm in front of the portal wall with no mounting rods/brackets, plus minor throw-pillow interpenetration on terminal-wing beds (int_15)."
+    },
+    {
+      "name": "Cutaway clarity & room-by-room visual polish",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "Cutaways (cutaway_f1..f3) and all 16 interior views render cleanly with bright, balanced lighting, legible packed signage/UI/artwork, and zero dark dead rooms."
+    }
+  ],
+  "evidence": {
+    "sources_inspected": [
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/purdue_fst_hero_exterior.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/esri_z19_fstw_aerial.jpg",
+      "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/sources/README.md"
+    ],
+    "independent_inspection_report": "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/inspection_report.json",
+    "technical_metrics": {
+      "bounds_world_m": {
+        "x": [
+          -1005.0167,
+          -967.5346
+        ],
+        "y": [
+          -316.8046,
+          -242.2706
+        ],
+        "z": [
+          -0.1,
+          23.996
+        ],
+        "size": [
+          37.4821,
+          74.534,
+          24.096
+        ]
+      },
+      "mesh_count": 12,
+      "total_verts": 405894,
+      "total_polys": 310258,
+      "materials_total": 82,
+      "flat_2node_materials": 0,
+      "materials_with_bump": 63,
+      "packed_images": 14,
+      "lights_count": 285,
+      "inverted_closed_shells": 0,
+      "exterior_glazing_panes": 390,
+      "blocked_exterior_glazing": 0,
+      "sat_4mm_sameN": {
+        "diff_mat": 5,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 127
+      },
+      "sat_6mm_sameN": {
+        "diff_mat": 5,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 127
+      }
+    }
+  },
+  "reviewed_views": {
+    "builder_exterior_renders": [
+      "revision_r02/renders_exterior/ext_01_*.png",
+      "revision_r02/renders_exterior/ext_02_*.png",
+      "revision_r02/renders_exterior/ext_03_*.png",
+      "revision_r02/renders_exterior/ext_04_*.png",
+      "revision_r02/renders_exterior/ext_05_*.png",
+      "revision_r02/renders_exterior/ext_06_*.png",
+      "revision_r02/renders_exterior/ext_07_*.png",
+      "revision_r02/renders_exterior/ext_08_*.png",
+      "revision_r02/renders_exterior/ext_09_*.png",
+      "revision_r02/renders_exterior/ext_10_*.png",
+      "revision_r02/renders_exterior/ext_11_*.png",
+      "revision_r02/renders_exterior/ext_12_*.png"
+    ],
+    "builder_interior_renders": [
+      "revision_r02/renders_interior/int_01_*.png",
+      "revision_r02/renders_interior/int_02_*.png",
+      "revision_r02/renders_interior/int_03_*.png",
+      "revision_r02/renders_interior/int_04_*.png",
+      "revision_r02/renders_interior/int_05_*.png",
+      "revision_r02/renders_interior/int_06_*.png",
+      "revision_r02/renders_interior/int_07_*.png",
+      "revision_r02/renders_interior/int_08_*.png",
+      "revision_r02/renders_interior/int_09_*.png",
+      "revision_r02/renders_interior/int_10_*.png",
+      "revision_r02/renders_interior/int_11_*.png",
+      "revision_r02/renders_interior/int_12_*.png",
+      "revision_r02/renders_interior/int_13_*.png",
+      "revision_r02/renders_interior/int_14_*.png",
+      "revision_r02/renders_interior/int_15_*.png",
+      "revision_r02/renders_interior/int_16_*.png",
+      "revision_r02/renders_interior/cutaway_f1.png",
+      "revision_r02/renders_interior/cutaway_f2.png",
+      "revision_r02/renders_interior/cutaway_f3.png"
+    ],
+    "independent_verifier_probes": [
+      "review_r02/renders/r02_ext_01_east_courtyard_hero.png",
+      "review_r02/renders/r02_ext_02_west_courtyard_portal.png",
+      "review_r02/renders/r02_ext_03_east_entry_sign_macro.png",
+      "review_r02/renders/r02_ext_04_aerial_se_teardrop.png",
+      "review_r02/renders/r02_int_01_east_portal_arch_check.png",
+      "review_r02/renders/r02_int_02_lobby_sofa_pillows.png",
+      "review_r02/renders/r02_int_03_laundry_door_props.png",
+      "review_r02/renders/r02_int_04_ada_restroom_probe.png",
+      "review_r02/renders/r02_int_05_2f_north_enclosed_suites.png",
+      "review_r02/renders/r02_int_06_2f_suite_ensuite_door.png",
+      "review_r02/renders/r02_int_07_stairwell_rails_walls.png",
+      "review_r02/renders/r02_int_08_2f_south_reading_alcove.png",
+      "review_r02/renders/r02_int_04b_ada_restroom_inside.png",
+      "review_r02/renders/r02_int_07b_stairwell_inside.png"
+    ]
+  },
+  "findings": [
+    {
+      "id": "R02-F01",
+      "scope": "interior",
+      "severity": "moderate",
+      "location": "1F Grand Lobby East & West Entry Portal Thresholds (dx=+4.98..+5.37 and dx=-5.37..-4.98, dy=-3.5..+3.5, z=0.35)",
+      "evidence": [
+        "review_r02/renders/r02_int_01_east_portal_arch_check.png",
+        "review_r02/renders/r02_int_02_lobby_sofa_pillows.png",
+        "revision_r02/renders_interior/int_02_f1_lobby_to_east_portal.png"
+      ],
+      "issue": "Independent downward raycasts at dx=+-5.00, +-5.10, +-5.20, +-5.30 return NO floor hit: FSTW_F1_Structure lobby terrazzo (Z=0.350) terminates at dx=+-4.98 while FSTW_ExteriorShell vestibule terrazzo (Z=0.349) begins at dx=+-5.37, leaving a 39 cm wide open bottomless trench across BOTH main lobby entry thresholds exposing the exterior ground plane underneath (visible as a bright recessed band across the floor in r02_int_01 and r02_int_02).",
+      "required_fix": "Extend the lobby terrazzo slab (FSTW_F1_Structure) or vestibule terrazzo slab (FSTW_ExteriorShell) continuously across dx=+-4.98..+-5.38 at Z=0.350 (meeting cleanly with a flush 1-2 mm transition seam and zero coplanar overlap) so BOTH East and West entry walkways are 100% solid and flush."
+    },
+    {
+      "id": "R02-F02",
+      "scope": "interior",
+      "severity": "minor",
+      "location": "1F East & West Lobby EXIT signs (dx=+-4.96, dy=0.0, z=3.00) + 2F-6F terminal bedroom bed pillows & exterior-wall baseboards (int_15)",
+      "evidence": [
+        "review_r02/inspection_report.json",
+        "review_r02/renders/r02_int_01_east_portal_arch_check.png",
+        "review_r02/renders/r02_int_02_lobby_sofa_pillows.png",
+        "revision_r02/renders_interior/int_15_2f_north_terminal_bedroom.png"
+      ],
+      "issue": "(a) Independent raycast and floating-BVH audit confirm BOTH East (dx=+4.96, z=3.00) and West (dx=-4.96, z=3.00) illuminated EXIT signs float 530 mm below the lobby ceiling (Z=3.53) and 560 mm in front of the vestibule wall with zero mounting rods or wall brackets; (b) in terminal-wing bedrooms (int_15), the beige decorative pillow clips into the white sleeping pillow and baseboards are omitted along the exterior window/foot walls; (c) minor cleanup: 120 tiny (0.43-0.65 cm2) same-obj same-material FSTW_Metal_DarkBronze coplanar corner overlaps remain in FSTW_F*_Structure (dx=4.96, dy=-16.68).",
+      "required_fix": "(a) Anchor both East & West lobby EXIT signs solidly to the lobby ceiling grid via twin vertical dark-bronze suspension rods (Z=3.12..3.60) OR mount them flush onto the portal arch header drywall (dx=+-5.37); (b) offset the beige decorative bed pillow cleanly in front of the white pillow (~8-10 cm clear) and add continuous baseboards along the exterior window/foot walls of terminal bedrooms; (c) optionally separate the 0.03 mm same-obj dark-bronze railing/frame corner faces in FSTW_F*_Structure by 5 mm so even same_obj_same_mat SAT drops to 0."
+    }
+  ],
+  "uncertainties": [
+    "Public Purdue Housing photos verify the East courtyard facade, faceted limestone bows, brick palette, pinwheel roof, and suite furniture (Brill desk/dresser); interior layouts of corridors, lounges, and wet rooms are verified for architectural coherence, walkability, and code realism against Purdue floorplan documentation."
+  ],
+  "gates": {
+    "blend_opens_cleanly": true,
+    "exact_sha256_verified": true,
+    "single_scene_and_collection": true,
+    "root_empty_at_origin_and_all_parented": true,
+    "zero_cameras_fonts_external_libs_unpacked_images_fste_leaks": true,
+    "all_lights_invisible_to_camera_glossy_transmission": true,
+    "zero_flat_2node_materials": true,
+    "zero_inverted_closed_shells": true,
+    "zero_blocked_exterior_glazing": true,
+    "zero_architectural_diff_mat_sat_z_fighting": true,
+    "zero_open_floor_gaps_or_midair_floating_fixtures": false,
+    "acceptance_threshold_10_0_both_ext_and_int": false
+  }
+}

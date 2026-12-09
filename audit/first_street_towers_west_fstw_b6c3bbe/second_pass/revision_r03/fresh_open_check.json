@@ -1,0 +1,52 @@
+{
+  "asset_id": "first_street_towers_west_fstw_b6c3bbe",
+  "revision": "revision_r03",
+  "blend_path": "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend",
+  "sha256": "e2613054500111348a402d74bd3365739dbf0a6fb671f2d58dc73fc3a7f47eef",
+  "file_size_bytes": 8714592,
+  "checked_at": "2026-12-09T18:04:07.804455+00:00",
+  "scene_name": "Building_first_street_towers_west_fstw_b6c3bbe",
+  "collection_name": "Asset_first_street_towers_west_fstw_b6c3bbe",
+  "root_name": "AssetRoot_first_street_towers_west_fstw_b6c3bbe",
+  "object_count": 298,
+  "mesh_count": 12,
+  "total_verts": 406838,
+  "total_faces": 310936,
+  "area_lights_count": 285,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "stray_cameras": [],
+  "stray_fonts": [],
+  "external_libraries": [],
+  "packed_images_count": 14,
+  "unpacked_images": [],
+  "flat_2node_materials": [],
+  "sat_4mm_sameN": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0
+  },
+  "sat_6mm_sameN": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0
+  },
+  "inverted_closed_shells": 0,
+  "blocked_exterior_glazing": 0,
+  "portal_threshold_floor_misses": 0,
+  "bounds_world_min": [
+    -1005.0167,
+    -316.8046,
+    -0.1
+  ],
+  "bounds_world_max": [
+    -967.5346,
+    -242.2706,
+    23.996
+  ],
+  "dimensions_m": [
+    37.4821,
+    74.534,
+    24.096
+  ]
+}

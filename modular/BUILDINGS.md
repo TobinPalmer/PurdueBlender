@@ -59,7 +59,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | FarmHouse Fraternity, Purdue Chapter | [farmhouse_fraternity_purdue_chapter_0b8908b.blend](buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | 1 |
 | First Street Towers, Central (FSTC) | [first_street_towers_central_fstc_929924d.blend](buildings/first_street_towers_central_fstc_929924d.blend) | 1 |
 | First Street Towers, East (FSTE) | [massing_first_street_towers_east_fste_c9b22d3.blend](buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | 87 |
-| First Street Towers, West (FSTW) | [massing_first_street_towers_west_fstw_b6c3bbe.blend](buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | 32 |
+| First Street Towers, West (FSTW) | [first_street_towers_west_fstw_b6c3bbe.blend](buildings/first_street_towers_west_fstw_b6c3bbe.blend) | 298 |
 | Felix Haas Hall ([8.4/10](../audit/batch3_haas/independent_grade_round12/result.json); master fresh-open PASS 2026-10-27) | [felix_haas_hall.blend](buildings/felix_haas_hall.blend) | 919 |
 | Frieda Parker Hall (R2 independently graded 8.5/10; accepted) | [frieda_parker_hall.blend](buildings/frieda_parker_hall.blend) | 541 |
 | Hansen Life Sciences (R1 independently graded 8.0/10; accepted) | [hansen_life_sciences.blend](buildings/hansen_life_sciences.blend) | 816 |

@@ -9232,11 +9232,11 @@
     },
     {
       "name": "First Street Towers, West (FSTW)",
-      "asset": "modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend",
+      "asset": "modular/buildings/first_street_towers_west_fstw_b6c3bbe.blend",
       "grade": 8.7,
       "grade_cell": "[8.7/10](audit/first_street_towers_west_fstw_independent_grade/grade_result.json)",
       "status": "Finished",
-      "building_id": "massing_first_street_towers_west_fstw_b6c3bbe",
+      "building_id": "first_street_towers_west_fstw_b6c3bbe",
       "old_rank": 199,
       "old_grade": 8.7,
       "importance": 2,

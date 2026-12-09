@@ -1,0 +1,397 @@
+{
+  "asset_id": "first_street_towers_west_fstw_b6c3bbe",
+  "revision": "revision_r03",
+  "blend_sha256": "e2613054500111348a402d74bd3365739dbf0a6fb671f2d58dc73fc3a7f47eef",
+  "sha256_match": true,
+  "blender_version": "5.3.1",
+  "scene_ok": true,
+  "collection_ok": true,
+  "root_ok": true,
+  "stray_objects": [],
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "fste_leaks": [],
+  "light_count": 285,
+  "bad_visible_lights": [],
+  "packed_images_count": 14,
+  "unpacked_images_count": 0,
+  "bounds_world_m": [
+    [
+      -1005.0167,
+      -967.5346
+    ],
+    [
+      -316.8046,
+      -242.2706
+    ],
+    [
+      -0.1,
+      23.996
+    ]
+  ],
+  "mesh_count": 12,
+  "total_verts": 406838,
+  "total_faces": 310936,
+  "total_tris": 652376,
+  "total_closed_shells": 26871,
+  "inverted_closed_shells": 0,
+  "mesh_inventory": [
+    {
+      "name": "FSTW_Courtyards",
+      "verts": 54020,
+      "faces": 60834,
+      "closed_shells": 968,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_ExteriorShell",
+      "verts": 19912,
+      "faces": 8018,
+      "closed_shells": 50,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_ExteriorTrim",
+      "verts": 40612,
+      "faces": 27049,
+      "closed_shells": 4218,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F1_Furnishings",
+      "verts": 39308,
+      "faces": 29099,
+      "closed_shells": 2773,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F1_Structure",
+      "verts": 7424,
+      "faces": 4907,
+      "closed_shells": 590,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F2_Furnishings",
+      "verts": 40024,
+      "faces": 30265,
+      "closed_shells": 2927,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F2_Structure",
+      "verts": 9172,
+      "faces": 6124,
+      "closed_shells": 751,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F3_F6_Furnishings",
+      "verts": 159376,
+      "faces": 120612,
+      "closed_shells": 11660,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_F3_F6_Structure",
+      "verts": 35088,
+      "faces": 23549,
+      "closed_shells": 2926,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_Glazing",
+      "verts": 1560,
+      "faces": 390,
+      "closed_shells": 0,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_InteriorGlazing",
+      "verts": 204,
+      "faces": 27,
+      "closed_shells": 0,
+      "inverted_shells": 0
+    },
+    {
+      "name": "FSTW_MultiGableRoof",
+      "verts": 138,
+      "faces": 62,
+      "closed_shells": 8,
+      "inverted_shells": 0
+    }
+  ],
+  "sat_overlaps_sameN": {
+    "diff_4mm": 73,
+    "diff_6mm": 88,
+    "xobj_4mm": 0,
+    "xobj_6mm": 0,
+    "sobj_4mm": 4,
+    "sobj_6mm": 15
+  },
+  "sat_samples": [
+    {
+      "gap_mm": 4.93,
+      "area": 0.00448,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        6.565,
+        -7.326,
+        0.788
+      ]
+    },
+    {
+      "gap_mm": 3.29,
+      "area": 0.00193,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Olive",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        6.491,
+        -5.97,
+        0.676
+      ]
+    },
+    {
+      "gap_mm": 5.33,
+      "area": 0.00129,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Bright",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Bright",
+      "dxyz": [
+        6.381,
+        17.59,
+        0.568
+      ]
+    },
+    {
+      "gap_mm": 4.76,
+      "area": 0.0042,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        6.691,
+        18.398,
+        0.724
+      ]
+    },
+    {
+      "gap_mm": 5.55,
+      "area": 0.00573,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        9.102,
+        18.061,
+        0.471
+      ]
+    },
+    {
+      "gap_mm": 3.2,
+      "area": 0.00212,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Olive",
+      "dxyz": [
+        9.293,
+        18.445,
+        0.175
+      ]
+    },
+    {
+      "gap_mm": 3.8,
+      "area": 0.00181,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        10.487,
+        1.099,
+        0.55
+      ]
+    },
+    {
+      "gap_mm": 4.19,
+      "area": 0.00116,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Olive",
+      "dxyz": [
+        10.917,
+        0.39,
+        0.712
+      ]
+    },
+    {
+      "gap_mm": 4.68,
+      "area": 0.00122,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Olive",
+      "dxyz": [
+        10.934,
+        0.423,
+        0.688
+      ]
+    },
+    {
+      "gap_mm": 3.15,
+      "area": 0.00199,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Olive",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        13.158,
+        18.56,
+        0.713
+      ]
+    },
+    {
+      "gap_mm": 4.77,
+      "area": 0.0042,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        15.704,
+        -18.237,
+        0.764
+      ]
+    },
+    {
+      "gap_mm": 3.84,
+      "area": 0.00518,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        16.828,
+        -18.842,
+        0.47
+      ]
+    },
+    {
+      "gap_mm": 4.87,
+      "area": 0.00134,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Marigold",
+      "dxyz": [
+        10.694,
+        -1.323,
+        0.8
+      ]
+    },
+    {
+      "gap_mm": 5.86,
+      "area": 0.00428,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        6.515,
+        17.813,
+        0.834
+      ]
+    },
+    {
+      "gap_mm": 5.93,
+      "area": 0.00421,
+      "oa": "FSTW_Courtyards",
+      "ma": "FSTW_Foliage_Boxwood",
+      "ob": "FSTW_Courtyards",
+      "mb": "FSTW_Foliage_Boxwood",
+      "dxyz": [
+        15.532,
+        -18.804,
+        0.88
+      ]
+    }
+  ],
+  "sat_seconds": 63.78,
+  "portal_floor_raycasts_tested": 546,
+  "portal_floor_misses_count": 36,
+  "portal_floor_misses": [
+    {
+      "dx": 6.45,
+      "dy": -0.5,
+      "hit_z": 0.58
+    },
+    {
+      "dx": 6.45,
+      "dy": 0.5,
+      "hit_z": 0.58
+    },
+    {
+      "dx": 6.55,
+      "dy": -3.0,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.55,
+      "dy": -2.5,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.55,
+      "dy": 2.5,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.55,
+      "dy": 3.0,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.65,
+      "dy": -3.0,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.65,
+      "dy": -2.5,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.65,
+      "dy": 2.5,
+      "hit_z": 0.55
+    },
+    {
+      "dx": 6.65,
+      "dy": 3.0,
+      "hit_z": 0.55
+    }
+  ],
+  "exit_sign_ceiling_stems_verified": {
+    "east": false,
+    "west": false
+  },
+  "ext_glazing_panes_checked": 0,
+  "blocked_exterior_glazing_count": 0,
+  "total_materials": 81,
+  "flat_2node_materials_count": 0,
+  "flat_2node_materials": [],
+  "audit_seconds": 70.13
+}
