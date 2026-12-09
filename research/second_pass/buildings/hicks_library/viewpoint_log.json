@@ -1,6 +1,6 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-09T08:05:00Z",
+  "updated_at": "2026-12-09T09:00:00Z",
   "viewpoints": [
     {
       "id": "WILCOX15_NE",
@@ -326,6 +326,99 @@
       },
       "visibility_limits": "Nadir plan view only; February sun casts north shadow over unbroken N turf.",
       "matched_render": "audit/hicks_library/second_pass/r03/comparisons/cmp_plan_orthophoto.jpg"
+    },
+    {
+      "id": "EA233_EAST_STAIR_MURAL",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_233_east_stair_mural.jpg (1982, 1599x1120)",
+      "faces": [
+        "interior Level 1 foyer central bridge looking ENE across East stairwell",
+        "East stairwell Purdue Landmarks mural, East 3-bay N window, East vestibule interior door, oak/bronze guardrails, quarry-tile floor, beamed ceiling"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          -2.5,
+          1.5,
+          1.6
+        ],
+        "heading_deg": 72,
+        "perspective": "interior eye-level oblique",
+        "status": "estimated from stairwell guardrail & N 3-bay window geometry"
+      },
+      "visibility_limits": "1982 archival print with vertical film processing mark near right edge; post-2013 mural retention unverified.",
+      "matched_render": null
+    },
+    {
+      "id": "EA154_242_WEST_STAIR_MURAL",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_154_242_west_stair_mural.jpg (1982, 1600x593 pair)",
+      "faces": [
+        "interior Level 1 foyer looking WNW across West stairwell",
+        "West stairwell Space & Science mural, West 3-bay N window on brick soldier-cap knee wall, West vestibule interior door"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          0.5,
+          0.5,
+          1.6
+        ],
+        "heading_deg": 290,
+        "perspective": "interior eye-level oblique + frontal mural view",
+        "status": "estimated"
+      },
+      "visibility_limits": "1982 installation views.",
+      "matched_render": null
+    },
+    {
+      "id": "EA240_275_STAIR_FLIGHTS",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_240_275_stair_flights.jpg (1982 & 1993-08-13, 1600x628 pair)",
+      "faces": [
+        "interior main switchback staircases between Level 1 foyer (z = +0.03 m) and Ground floor (z = -5.304 m)",
+        "intermediate quarry-tile half-landings, steel stringers, oak/bronze rails, N interior brick pier with dedication plaque"
+      ],
+      "estimated_pose_local": {
+        "description": "240: Ground floor stair base looking UP East stairwell; 275: Level 1 bridge looking DOWN West stairwell",
+        "status": "estimated"
+      },
+      "visibility_limits": "Bottom 2-3 steps cropped at lower edge of 240; staff group covers treads in 275.",
+      "matched_render": null
+    },
+    {
+      "id": "GMB13_RENOVATION",
+      "reference": "audit/hicks_library/second_pass/sources/gmb13_schooldesigns_renovation_sheet.jpg (2013-08, 4-view sheet) & audit/batch2_hicks/purdue_2013_hicks_renovation.jpg (2013-09-03, 1500x1000)",
+      "faces": [
+        "interior Ground Floor G950 central collaborative study commons (5 distinct camera angles across 12,880 SF renovated zone)"
+      ],
+      "estimated_pose_local": {
+        "description": "eye-level interior views across G950 (z ~ -3.7 m eye height on z = -5.304 m slab)",
+        "status": "unregistered interior views"
+      },
+      "visibility_limits": "Shows central G950 renovated commons only, not perimeter offices/group rooms or Basement.",
+      "matched_render": null
+    },
+    {
+      "id": "LIB25_GROUND_COMMONS",
+      "reference": "audit/hicks_library/second_pass/sources/purdue_lib25_ground_commons.jpg (c. 2024-2025, 1600x1067)",
+      "faces": [
+        "interior Ground Floor G950 computer workstation commons, vertical wood power fins, concrete columns, coffered ceiling, rear book stacks"
+      ],
+      "estimated_pose_local": {
+        "description": "eye-level interior wide-angle view across G950 computer zone",
+        "status": "unregistered interior view"
+      },
+      "visibility_limits": "Covers central computer/study zone on Ground Floor.",
+      "matched_render": null
+    },
+    {
+      "id": "HIKS_EES_PLANS_2026",
+      "reference": "audit/hicks_library/second_pass/sources/purdue_hiks_g_ees_2026.jpg (Ground) & audit/hicks_library/second_pass/sources/purdue_hiks_b_ees_2026.jpg (Basement)",
+      "faces": [
+        "orthographic CAD floor plans of entire subterranean Ground Floor (G902-G999C) and Basement Floor (B841-B864)"
+      ],
+      "estimated_pose_local": {
+        "description": "orthographic plan (~18.55 px/m on 2560x1383 original; 144.2 px = 7.77 m / 25.5 ft column bay)",
+        "status": "calibrated to Pavilion stair core, Stewart Center south wall (y = +17.5 m), and State St semicircular stair drum (x ~ +6.9 m, y ~ -21..-28 m)"
+      },
+      "visibility_limits": "No above-grade Level 1 foyer sheet published on EES page (Level 1 layout reconstructed from HIKS-G-EES stair/elevator shafts + exterior storefront survey + EA147/149/233/154).",
+      "matched_render": null
     }
   ]
 }
