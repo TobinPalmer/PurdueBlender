@@ -1,0 +1,54 @@
+{
+  "asset_id": "massing_gemini_cooperative_fid825",
+  "sha256": "e98ca705f6fd49f3717575d08fbd341218cb4d6477392a09a233c1bd575486ee",
+  "scene": "Building_massing_gemini_cooperative_fid825",
+  "collections": [
+    "Asset_massing_gemini_cooperative_fid825"
+  ],
+  "root_empty": [
+    "AssetRoot_massing_gemini_cooperative_fid825"
+  ],
+  "mesh_count": 79,
+  "verts": 75803,
+  "faces": 30135,
+  "light_count": 28,
+  "bad_visible_lights": [],
+  "camera_count": 0,
+  "font_count": 0,
+  "material_count": 59,
+  "packed_images": [
+    "GEMINI_Chore_Roster",
+    "GEMINI_Composite_Wall",
+    "GEMINI_Crest_Banner",
+    "GEMINI_Lawn_Sign",
+    "GEMINI_Monitor_CAD",
+    "GEMINI_Monument_Sign",
+    "GEMINI_Rug_Craftsman",
+    "GEMINI_Study_Whiteboard",
+    "GEMINI_TV_Game",
+    "GEMINI_US_Flag"
+  ],
+  "unpacked_images": [],
+  "libraries": [],
+  "bounds_local": {
+    "x": [
+      -21.8542,
+      21.4794
+    ],
+    "y": [
+      -25.5952,
+      25.7348
+    ],
+    "z": [
+      -0.08,
+      13.61
+    ]
+  },
+  "sat_diff_count": 0,
+  "sat_same_count": 0,
+  "sat_diff_top": [],
+  "sat_same_top": [],
+  "glazing_total_panes": 266,
+  "glazing_blocked_count": 0,
+  "glazing_blocked": []
+}
