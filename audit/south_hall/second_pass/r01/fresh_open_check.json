@@ -1,0 +1,35 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\south_hall.blend",
+  "scene_name": "Building_south_hall",
+  "collection_ok": true,
+  "root_ok": true,
+  "mesh_objects": 12,
+  "total_verts": 237645,
+  "total_faces": 190960,
+  "light_count": 81,
+  "bad_visible_lights": 0,
+  "leaked_cameras": 0,
+  "leaked_fonts": 0,
+  "unpacked_images": 0,
+  "packed_images": 16,
+  "stray_objects": 0,
+  "nan_verts": 0,
+  "glazing_quads": 878,
+  "blocked_glazing": 0,
+  "sat_overlaps": 0,
+  "local_bounds_m": {
+    "x": [
+      -73.546,
+      55.262
+    ],
+    "y": [
+      -59.617,
+      23.63
+    ],
+    "z": [
+      -0.06,
+      27.703
+    ]
+  },
+  "PASS_ALL": true
+}
