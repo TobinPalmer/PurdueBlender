@@ -1,6 +1,6 @@
 # Math Sciences (`math_sciences`) — Exterior & Interior Coverage Matrix (Updated 2026-12-09)
 
-Source IDs: see `audit/math_sciences/second_pass/reference_index.json` (42 indexed sources, 19 exterior camera/ortho viewpoints in `viewpoint_log.json` + 7 new interior source JPEGs in `audit/math_sciences/second_pass/sources/`).
+Source IDs: see `audit/math_sciences/second_pass/reference_index.json` (44 indexed sources, 19 exterior camera/ortho viewpoints in `viewpoint_log.json` + 7 new interior source JPEGs in `audit/math_sciences/second_pass/sources/`).
 Legend: `●` = primary visual/measured evidence, `○` = corroborating / partial / pre-upgrade, `–` = not covered.
 
 | Face / exterior feature | GIS / BOT2022_EXB / RCAC2024_NEWS | LIDAR2018 | Multi-Epoch IGIO Orthos (2005 W / 2013 3" E / 2018 Nadir / 2023 S) | FLICKR_4062109632 (WNW 2384×3526) | PURDUE_EVENTS_EAST (E 1200×801) | HAAS_SV_APR2026_SW & HAAS_MAPS_2016 | PURDUE_OEP_FOUNDERS_2025 & BRNG_DJI_0529/27 | EARCH_2616 / 2617 / 2621 / EA_2770 / HIST823 / STATS | Status |
