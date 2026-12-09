@@ -1,0 +1,488 @@
+{
+  "building_id": "massing_wood_street_garage_pgw_2fa056e",
+  "building_name": "Wood Street Parking Garage (PGW)",
+  "address": "120 S Grant Street, West Lafayette, IN 47907-2076",
+  "rank": 144,
+  "mode": "exterior_only",
+  "compiled": "2026-12-09",
+  "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) anchored at Purdue GIS FID 254 bounding-box center at campus world XY = [313.53060833992083, -503.85230334816924] m (lat 40.422862, lon -86.910001). Reference surrounding bare-earth median datum Z0 = 185.343 m NAVD88 (608.08 ftUS).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue Official Campus Map Southwest Hero Oblique Photograph (PGW.jpg)",
+      "url": "https://www.purdue.edu/campus-map/campus-buildings/PGW.jpg",
+      "provider": "Purdue University Administrative Operations / Official Campus Map",
+      "author_license": "Purdue University official campus map building photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2015-2022 (summer leaf-on overcast daylight)",
+      "faces": [
+        "Southwest glazed stair tower (v10-v13)",
+        "West S. Grant Street elevation (full 13-bay sweep, close on Bays W08-W13)",
+        "South W. Wood Street elevation (western & central bays)",
+        "Mid-West projecting glazed elevator/stair tower (v15-v17) & NW elevator core silhouette"
+      ],
+      "features": "Primary eye-level corner oblique from the S. Grant St & W. Wood St intersection. Directly resolves the stepped warm-buff precast SW corner stair tower (+22.34 m) with smoked-bronze corner curtainwall wrap, narrow east vertical glass slot, and ground pedestrian door; 6 open parking slots + 6 precast spandrels (L1-L7/L8) sloping gently up toward the Mid-West glazed tower (+23.78 m); solid precast retaining wall on Bays W11-W13 opening to ground-level slot at Bays W08-W10; and 2-bay clear-span South elevation with single central spine column.",
+      "viewpoint": {
+        "position_local_m": [
+          -31.0,
+          -76.0,
+          1.6
+        ],
+        "heading_deg": 32,
+        "height_m": 1.6,
+        "distance_m": 25.0,
+        "perspective": "eye_level_southwest_two_point_hero_oblique"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s01_purdue_campus_map_sw_hero.jpg",
+      "dimensions_px": [
+        350,
+        233
+      ],
+      "bytes": 402211,
+      "sha256": "73b2ca587d9853d38923cde1b53e3ac0f51aade28f81a07d17ead8fdbbfcbc1f"
+    },
+    {
+      "id": "S02",
+      "title": "Purdue Events High-Resolution Northwest Daylight Context Photograph (Rawls Hall & Wood St Garage)",
+      "url": "https://events.purdue.edu/department/krannert_school_of_management",
+      "media_url": "https://localist-images.azureedge.net/photos/40101125907233/original/2d33c9ba021a239af0393a0511c92cdeeb925043.jpg",
+      "provider": "Purdue University Official Events Calendar (Localist Photo 40101125907233)",
+      "author_license": "Purdue University official promotional photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2016-2022 (neutral overcast daylight)",
+      "faces": [
+        "Northwest elevator/stair core (v01-v07, North & West faces)",
+        "North elevation western clear-span bay (v07-T3)",
+        "West S. Grant Street elevation northern half (Bays W01-W06)"
+      ],
+      "features": "Uncompressed neutral-daylight capture looking SSE past Rawls Hall under the S. Grant St skybridge. Directly resolves the stepped 3-part North elevation of the NW Elevator/Stair Core: twin-panel precast concrete elevator overrun penthouse reaching +27.83 m, two vertical 2-pane smoked-bronze curtainwall stairwell/lobby slots, chamfered precast eastern shoulder (+21.8 -> +23.6 m), narrow glazed West corner return slot, ground-level vehicular exit/entry portal in Bay W01 with yellow bollards & overhead clearance bar, and warm sand-buff precast concrete color alongside Rawls Hall Indiana limestone.",
+      "viewpoint": {
+        "position_local_m": [
+          -42.0,
+          138.0,
+          1.7
+        ],
+        "heading_deg": 158,
+        "height_m": 1.7,
+        "distance_m": 84.0,
+        "perspective": "eye_level_north_northwest_street_oblique"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s02_purdue_events_nw_daylight.jpg",
+      "dimensions_px": [
+        1200,
+        798
+      ],
+      "bytes": 230302,
+      "sha256": "fe4c59aa06df74e40519a366402c0223aa73650207a4bf940e025ffc5e55cf75"
+    },
+    {
+      "id": "S03",
+      "title": "Goody Clancy / FRP / Scholer Architect Portfolio Northwest Dusk Oblique Along S. Grant Street",
+      "url": "https://frpinc.com/projects/rawls-hall-krannert-school-of-management/",
+      "media_url": "https://www.goodyclancy.com/wp-content/uploads/2023/07/Purdue_Rawls-Hall_Goody-Clancy.jpg",
+      "provider": "Goody Clancy / Fink Roberts & Petrie / Scholer Corporation Project Portfolio",
+      "author_license": "Architect/engineer published project portfolio photograph (educational/research reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2003-2005 (blue-hour dusk)",
+      "faces": [
+        "Northwest elevator/stair core (v01-v07)",
+        "West S. Grant Street elevation (Bays W01-W08)",
+        "Mid-West projecting glazed elevator/stair tower (v15-v17, North return & West face)"
+      ],
+      "features": "Studio architectural blue-hour photograph resolving all 7 warm-amber illuminated stair landings inside the NW Core (PGW1 ADA entrance at ground), white curved steel pipe guardrails and yellow bollards at Bay W01 ground portal, proud exterior precast columns G01-G06 with 5 upper spandrels sloping down southward, the exact 1-story spandrel step-up + rooftop ramp bulkhead at Column G06 (Y = +11.0 m) across Bay W06, and the glowing Mid-West Glazed Tower (+23.78 m).",
+      "viewpoint": {
+        "position_local_m": [
+          -45.0,
+          132.0,
+          1.7
+        ],
+        "heading_deg": 154,
+        "height_m": 1.7,
+        "distance_m": 80.0,
+        "perspective": "eye_level_northwest_dusk_oblique"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s03_goodyclancy_frp_nw_dusk.jpg",
+      "dimensions_px": [
+        1400,
+        1050
+      ],
+      "bytes": 287267,
+      "sha256": "4a5a6f8a9a7ac06e4894545180fff14b5996cb224fee472204797de49c3c71b6"
+    },
+    {
+      "id": "S04",
+      "title": "Wood Street Parking Garage Presentation Slide 3 \u2014 Dual S. Grant Street Ground Views (Dusk Northward & Day Southward)",
+      "url": "https://www.slideshare.net/slideshow/wood-street-parking-garage/5394362",
+      "media_url": "https://image.slidesharecdn.com/woodstreetparkinggarage-101008105820-phpapp02/75/Wood-street-parking-garage-3-2048.jpg",
+      "provider": "SlideShare (author Jourdan Hopkins / jhopkins713; also preserved in first-pass audit)",
+      "author_license": "Public student presentation photograph (2010-10-08)",
+      "retrieval_date": "2026-10-26 / 2026-12-09",
+      "capture_date": "ca. 2010 (uploaded 2010-10-08)",
+      "faces": [
+        "West S. Grant Street elevation (South-to-North dusk view & North-to-South day sidewalk view)",
+        "Mid-West projecting glazed elevator/stair tower (v15-v17, South return, West face, & North return)"
+      ],
+      "features": "Contains two independent camera positions on S. Grant St: (Right) Dusk view from (-26, -28, 1.7) m looking NNE (10 deg) resolving all 7 warm-lit stair landings + ground glazed lobby of the Mid-West Glazed Tower (+23.78 m), the Bay W08 lower-level vehicular ramp portal & yellow bollards immediately south of the tower, and continuous proud vertical columns; (Left) Overcast daytime view from east sidewalk near (-20.5, +54, 1.6) m looking SSE (172 deg) resolving Bay W01 open portal, yellow fire hydrant, proud precast column tops extending slightly above the top parapet, and the Mid-West Glazed Tower.",
+      "viewpoint": {
+        "position_local_m": [
+          -26.0,
+          -28.0,
+          1.7
+        ],
+        "secondary_position_local_m": [
+          -20.5,
+          54.0,
+          1.6
+        ],
+        "heading_deg": 10,
+        "secondary_heading_deg": 172,
+        "height_m": 1.7,
+        "distance_m": 32.0,
+        "perspective": "dual_opposing_street_level_obliques_along_west_facade"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s04_slideshare_s03_west_grant_views.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "bytes": 210364,
+      "sha256": "c19dd0cf7a575dcf9934796a4432b16a6f133fce0c9b533a8d323f5fd08f3a5e"
+    },
+    {
+      "id": "S05",
+      "title": "Wood Street Parking Garage Presentation Slide 10 (Right) \u2014 Mid-West Tower & Spandrel Soffit Dusk Close-Up",
+      "url": "https://www.slideshare.net/slideshow/wood-street-parking-garage/5394362",
+      "media_url": "https://image.slidesharecdn.com/woodstreetparkinggarage-101008105820-phpapp02/75/Wood-street-parking-garage-10-2048.jpg",
+      "provider": "SlideShare (author Jourdan Hopkins / jhopkins713)",
+      "author_license": "Public student presentation photograph (2010-10-08)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2010 (uploaded 2010-10-08)",
+      "faces": [
+        "West S. Grant Street central & south bays (Bays W07-W11)",
+        "Mid-West projecting glazed elevator/stair tower (v15-v17)"
+      ],
+      "features": "Upward street-level oblique of West Bays W07-W11 showing interior double-tee soffit planes illuminated by amber deck fixtures, smooth bevel-edged precast spandrel panels recessed slightly behind proud exterior precast pilasters, and the Bay W08 ground-level ramp entry beside the Mid-West Glazed Tower. (Cropped to the verified PGW right-hand photo; the left-hand photo on Slide 10 shows a 4-bay proud-column end wall of another campus garage, likely PGNW, and is excluded from PGW geometry.)",
+      "viewpoint": {
+        "position_local_m": [
+          -25.0,
+          -34.0,
+          1.7
+        ],
+        "heading_deg": 14,
+        "height_m": 1.7,
+        "distance_m": 34.0,
+        "perspective": "near_upward_street_oblique_west_facade"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s05_slideshare_s10_west_mid_oblique.jpg",
+      "dimensions_px": [
+        935,
+        1455
+      ],
+      "bytes": 159889,
+      "sha256": "0068f753d6daeb52e7405548c725cf6af0b9c9abb3e7ff76f9adf3117c321cab"
+    },
+    {
+      "id": "S06",
+      "title": "Wood Street Parking Garage Presentation Slide 5 \u2014 Open-Air Roof Deck (Deck 8) Looking North",
+      "url": "https://www.slideshare.net/slideshow/wood-street-parking-garage/5394362",
+      "media_url": "https://image.slidesharecdn.com/woodstreetparkinggarage-101008105820-phpapp02/75/Wood-street-parking-garage-5-2048.jpg",
+      "provider": "SlideShare (author Jourdan Hopkins / jhopkins713)",
+      "author_license": "Public student presentation photograph (2010-10-08)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2010 (uploaded 2010-10-08)",
+      "faces": [
+        "Open-air Top Roof Deck (Deck 8 / F07)",
+        "Central longitudinal concrete ramp divider shear wall & North perimeter parapet"
+      ],
+      "features": "Eye-level view standing on the West half of the open-air top deck looking NNE toward Rawls Hall (left) and Krannert Building (center). Directly resolves the ~1.10 m-tall warm-buff concrete central ramp divider wall with sloped ramp curb cap, paired white painted steel pipe wheel-stop bollards in front of every central stall, black elastomeric longitudinal expansion joint strip, crisp white parking stall striping on grey concrete deck (NO black asphalt overlay!), and dark-bronze tapered central light pole.",
+      "viewpoint": {
+        "position_local_m": [
+          -9.0,
+          -18.0,
+          21.7
+        ],
+        "heading_deg": 15,
+        "height_m": 21.7,
+        "distance_m": 30.0,
+        "perspective": "rooftop_eye_level_looking_north_northeast"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s06_slideshare_s05_roof_deck_north.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "bytes": 128179,
+      "sha256": "381914c3a49e01669e26a24652c2e774704fb99390b9966cd8adf332f07b8d40"
+    },
+    {
+      "id": "S07",
+      "title": "Wood Street Parking Garage Presentation Slide 13 \u2014 Rooftop Ramp Parapet Coping & Bollards Detail",
+      "url": "https://www.slideshare.net/slideshow/wood-street-parking-garage/5394362",
+      "media_url": "https://image.slidesharecdn.com/woodstreetparkinggarage-101008105820-phpapp02/75/Wood-street-parking-garage-13-2048.jpg",
+      "provider": "SlideShare (author Jourdan Hopkins / jhopkins713)",
+      "author_license": "Public student presentation photograph (2010-10-08)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2010 (uploaded 2010-10-08)",
+      "faces": [
+        "Open-air Top Roof Deck ramp pit wall & North parapet"
+      ],
+      "features": "Close detail on the northern roof deck looking NNW toward Rawls Hall. Shows the stepped precast/cast-in-place concrete ramp pit guardwall (~1.08 m waist-high parapet with pale bevel-edged concrete cap blocks at step transitions), paired white vertical steel pipe bollards protecting the wall, regulatory sign post, and broom-finished light grey concrete deck.",
+      "viewpoint": {
+        "position_local_m": [
+          10.0,
+          25.0,
+          21.4
+        ],
+        "heading_deg": 345,
+        "height_m": 21.4,
+        "distance_m": 14.0,
+        "perspective": "rooftop_closeup_ramp_guardwall_and_parapet"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s07_slideshare_s13_roof_parapet_bollards.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "bytes": 185871,
+      "sha256": "613c4d03fc376e95b003859cd41fc749a7e41bfa632fa4f7627a7124d3eca30f"
+    },
+    {
+      "id": "S08",
+      "title": "Wood Street Parking Garage Presentation Slide 4 \u2014 Interior Precast Double-Tee Deck Structure (Through-Slot Backdrop Evidence)",
+      "url": "https://www.slideshare.net/slideshow/wood-street-parking-garage/5394362",
+      "media_url": "https://image.slidesharecdn.com/woodstreetparkinggarage-101008105820-phpapp02/75/Wood-street-parking-garage-4-2048.jpg",
+      "provider": "SlideShare (author Jourdan Hopkins / jhopkins713)",
+      "author_license": "Public student presentation photograph (2010-10-08)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2010 (uploaded 2010-10-08)",
+      "faces": [
+        "Interior parking deck ceilings, girders, columns, and open spandrel daylight slots (visible from exterior)"
+      ],
+      "features": "Documents the structural interior visible through every open exterior parking slot in exterior_only mode: long-span precast prestressed concrete double-tee floor beams spanning E-W (~17.4 m clear span per bay, NO forest of intermediate columns inside parking aisles!), deep inverted-T center spine girders on central columns along X ~ +1.26 m, warm amber/HPS ceiling luminaires, bare concrete decks (no black asphalt), and yellow/white stall lines.",
+      "viewpoint": {
+        "position_local_m": [
+          -6.0,
+          10.0,
+          11.6
+        ],
+        "heading_deg": 110,
+        "height_m": 11.6,
+        "distance_m": 12.0,
+        "perspective": "interior_deck_structural_soffit_backdrop"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s08_slideshare_s04_interior_decks_backdrop.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "bytes": 190888,
+      "sha256": "3519fb77c82137b43b9e82239ca055fa12a35d9859042c8f12a29acd7f8b4da7"
+    },
+    {
+      "id": "S09",
+      "title": "Purdue e-Archives 1995 Debris Yearbook Page 356 \u2014 Wood Street Garage Vehicular Portal Gate & Signage",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/57595",
+      "media_url": "https://earchives.lib.purdue.edu/digital/iiif/debris/57595/full/1400,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (1995 Debris, photo by Brad Dancer)",
+      "author_license": "Purdue University Libraries Archives and Special Collections (educational/research access)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1994-1995 academic year",
+      "faces": [
+        "Vehicular entry/exit portal pier, gate housing, and regulatory signage"
+      ],
+      "features": "Archival feature article (\"Quest for a space\") documenting Wood Street Garage permit operations and close-up photograph at a PGW vehicular portal showing vertically textured precast concrete portal jamb, white metal regulatory sign with rounded corners, automated gate control pedestal (\"CAUTION \u2014 AUTOS ONLY \u2014 NO MOTORCYCLES, BICYCLES OR PEDESTRIANS\"), and striped barrier gate arm.",
+      "viewpoint": {
+        "position_local_m": [
+          -8.0,
+          -61.0,
+          1.5
+        ],
+        "heading_deg": 5,
+        "height_m": 1.5,
+        "distance_m": 4.0,
+        "perspective": "ground_closeup_vehicular_portal_gate"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s09_earchives_debris1995_portal_gate.jpg",
+      "dimensions_px": [
+        1106,
+        1500
+      ],
+      "bytes": 344913,
+      "sha256": "9fdadbc5040b7ff47146cc6f1611a431fbe81861fecce9ff19ca25e0ba150072"
+    },
+    {
+      "id": "S10",
+      "title": "Esri World Imagery Zoom-20 Leaf-Off 3-Inch Orthophoto Mosaic (IGIO 2023-02-11, Unaltered)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (Indiana 2023 3-inch Orthoimagery) via Esri World Imagery",
+      "author_license": "State of Indiana public domain statewide orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-02-11 (SRC_RES = 0.0762 m / 3 in)",
+      "faces": [
+        "Full open-air Top Roof Deck (Deck 8), ramp walls, stall striping, and 8 central light poles",
+        "South W. Wood Street entrance/exit driveways & exit booth",
+        "West S. Grant Street Bay W01 & Bay W08 vehicular aprons and Mid-W/SW/NW towers",
+        "North service drive, 60-bike rack, & East Lot 15 surface parking"
+      ],
+      "features": "High-resolution leaf-off nadir/slight-SW-lean orthophoto resolving 4 rows of ~65-deg angled white parking stalls on Deck 8 (~114 stalls visible on roof), North & South flat U-turn crossovers, central crossover gap at Y = -4..+4 m, two L-shaped 1-story ramp bulkhead steps at Y = +11.0 m (West Bay) and Y = -11.0 m (East Bay), 8 central spine light poles, South inbound lane (X = -7.0 m) & 2-lane outbound exit (X = +10.5 m) with white exit kiosk at (+16.5, -60.0) m, and Bay W01 dual exit-turn arrows onto S. Grant St at Y = +52 m.",
+      "viewpoint": {
+        "position_local_m": [
+          -15.0,
+          -25.0,
+          1500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "nadir_orthophoto_slight_southwest_lean"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s10_esri_2023_z20_ortho_clean.jpg",
+      "dimensions_px": [
+        840,
+        1520
+      ],
+      "bytes": 222658,
+      "sha256": "5f586b5deadaf3c74efecbbc79c687384c80642a4beccac095609da23c00ae99"
+    },
+    {
+      "id": "S11",
+      "title": "Multi-Epoch Indiana GIO Orthophoto Comparison (2005, 2013, 2018, 2023) \u2014 Opposing East & West Facade Leans",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Indiana Geographic Information Office (Indiana_2005_Imagery, Indiana_2013_Imagery, Indiana_2018_Imagery, Indiana_2023_Imagery)",
+      "author_license": "State of Indiana public domain statewide orthoimagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005, 2013, 2018, 2023",
+      "faces": [
+        "Full 115.0 m East elevation (directly exposed in 2005 off-nadir East lean)",
+        "Full 115.1 m West elevation (directly exposed in 2013 off-nadir West lean)",
+        "All 3 perimeter stair/elevator towers & open-air roof deck across 18 years"
+      ],
+      "features": "Proves complete structural invariance of PGW from 2005 to 2023 and provides unobstructed full-length oblique aerial resolution of the otherwise unphotographed 13-bay East elevation (2005) and full 13-bay West elevation (2013), directly confirming the antisymmetric 5-spandrel vs 6-spandrel ramp step at Y = -11.0 m on the East facade and Y = +11.0 m on the West facade.",
+      "viewpoint": {
+        "position_local_m": [
+          240.0,
+          0.0,
+          1500.0
+        ],
+        "secondary_position_local_m": [
+          -240.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 270,
+        "secondary_heading_deg": 90,
+        "height_m": 1500.0,
+        "distance_m": 1520.0,
+        "perspective": "opposing_east_and_west_off_nadir_aerial_leans"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s11_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "dimensions_px": [
+        1580,
+        790
+      ],
+      "bytes": 332767,
+      "sha256": "85cfb5eb94f63b2711492be9a62cc135cb08548ed7b288bda8a62b513b5c7fba"
+    },
+    {
+      "id": "S12",
+      "title": "Algorithmic Pixel-Peak Verification of the 13-Bay (G01-G14) Precast Column Grid on East (2005) & West (2013) Elevations",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Derived calibration diagnostic from IGIO 2005 & 2013 public domain orthophotos",
+      "author_license": "State of Indiana public domain GIS imagery + project metric grid calibration",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005, 2013",
+      "faces": [
+        "Full East elevation (14 column lines G01-G14 = 13 bays)",
+        "Full West elevation (14 column lines G01-G14 = 13 bays)"
+      ],
+      "features": "1D intensity peak detection across the 2005 East oblique facade resolves all 14 proud vertical exterior columns (C2-C15) at exact imperial precast bay spacings: 24 ft (7.315 m) + 4 x 32 ft (9.754 m) + 3 x 24 ft (7.315 m) + 4 x 32 ft (9.754 m) + 24 ft (7.315 m) = 376 ft 0 in (114.605 m centerline-to-centerline, 115.05 m outer-to-outer = exact GIS 115.021 m!). Eliminates the first-pass builder's arbitrary 7.6 m uniform column guess.",
+      "viewpoint": {
+        "position_local_m": [
+          240.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 270,
+        "height_m": 1500.0,
+        "distance_m": 1520.0,
+        "perspective": "calibrated_orthophoto_column_schedule_strip"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s12_calibrated_13bay_column_verification.jpg",
+      "dimensions_px": [
+        1600,
+        620
+      ],
+      "bytes": 220283,
+      "sha256": "193b48bcc51ff3837cb1965d55ff400ceb94d66b915da6d1ef96005b30c8b7e6"
+    },
+    {
+      "id": "S13",
+      "title": "2018 USGS 3DEP QL2 LiDAR DSM Plan, Purdue GIS FID 254 Overlay, & Split-Ramp Cross-Sections (n = 37,770 pts)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_30001880_12.copc.laz",
+      "secondary_url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_30001885_12.copc.laz",
+      "provider": "Indiana DNR / USGS 3DEP 2018 QL2 LiDAR (Purdue iDiF COPC) + Purdue GIS BuildingShapes FID 254",
+      "author_license": "U.S. Geological Survey / State of Indiana public domain + Purdue GIS",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-04-20 LiDAR (EPSG:2968 NAD83 HARN Indiana West ftUS; NAVD88 Geoid12B ftUS); 2026-10-26 / 2026-12-09 GIS",
+      "faces": [
+        "All 18 GIS perimeter vertices (v00-v17), split-sloped roof decks, 7 interior/parapet spandrel tiers, 8 light poles, and 3 perimeter towers"
+      ],
+      "features": "Combines tiles in2018_30001880_12 (33,850 pts) and in2018_30001885_12 (3,920 pts) relative to Z0 = 185.343 m NAVD88 (608.08 ftUS). Quantifies: (1) exact 3.048 m (10.0 ft) vertical story spacing across 7 oblique laser spandrel returns (+2.06, +5.08, +8.10, +11.12, +14.19, +17.20, +20.28 m at turnarounds); (2) antisymmetric 3.3% double-helix split-sloped decks (+19.20 m at N/S turnarounds rising to +20.70 m at Y=0 crown, with 1-story steps to +18.0 m at Y=+11 m West & Y=-11 m East); (3) SW Glazed Stair Tower +22.34 m, Mid-West Glazed Tower +23.78 m (78.02 ft = GIS R=78), and NW Elevator Core +27.83 m (91.3 ft); (4) 8 central light poles (+24.1 to +26.5 m).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 500.0,
+        "distance_m": 500.0,
+        "perspective": "orthographic_lidar_dsm_and_elevation_sections"
+      },
+      "local_path": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s13_lidar_2018_3dep_dsm_and_sections.jpg",
+      "dimensions_px": [
+        1600,
+        1120
+      ],
+      "bytes": 504818,
+      "sha256": "15fa9bc534eb058aa33f8db1b94092fc1997664afcf49f88b487b4f46d7d69e0"
+    }
+  ],
+  "vector_and_document_records": [
+    {
+      "id": "D01",
+      "title": "Purdue University BuildingShapesZip4 FID 254 (Live BuildingShapes_view FID 583) & campus_buildings FID 89",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D254&outFields=*&returnGeometry=true&f=pjson",
+      "secondary_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/campus_buildings/FeatureServer/0",
+      "local_path": "audit/purdue_wood_street_garage_pgw/raw_arcgis_fid254.json",
+      "retrieval_date": "2026-10-26 (verified live 2026-12-09)",
+      "crs": "EPSG:3857 / EPSG:4326 / EPSG:2968 (18 unique perimeter vertices; local anchor [313.53060834, -503.85230335] m)",
+      "notes": "Records BLDG_ABBR=PGW, BUILDING_1=1140, GIS_BID=BID0000793, ADDRESS=120 S Grant Street, BUILT=1981-03-01 (352252800000), GIS_AREA=44,117.43 sq ft, ASF=302,486, NSF=306,549, GSF=321,195, NUM_LEVELS=8 (9 in campus_buildings), CountOfFLO=8, G=0, F01=10..F07=70, R=78 ft."
+    },
+    {
+      "id": "D02",
+      "title": "Purdue ArcGIS BldgAccessibleEntry_view (PGW1) & Metered_Parking_Spots (OBJECTID 29)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+      "retrieval_date": "2026-12-09",
+      "crs": "EPSG:4326 WGS84",
+      "notes": "Locates official ADA pedestrian entrance PGW1 at (-86.91018547, 40.42340632) = local (-15.461, +60.394) m directly on the North face of the NW Elevator/Stair Core (v03-v04), and Lot 15/PGW meter reference at local (+2.015, -20.483) m."
+    },
+    {
+      "id": "D03",
+      "title": "OpenStreetMap Building, Vehicular Portals, & Street Context Extract (Way 111471105 & Nodes 6660736080 / 6660736077)",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-86.9118,40.4215,-86.9082,40.4242",
+      "retrieval_date": "2026-12-09",
+      "crs": "EPSG:4326 WGS84 (cached in cache/massing_wood_street_garage_pgw_2fa056e/refs/osm_pgw.osm)",
+      "notes": "Locates one-way northbound South entrance driveway (way 708833891 -> node 6660736080 at local (-7.04, -57.80) m) and one-way southbound South exit driveway (node 6660736077 at local (+10.45, -57.58) m -> way 708833890) off W. Wood St, plus 60-space North bike rack (way 1093270461), East Lot 15 (way 314010936), and S. Grant St."
+    },
+    {
+      "id": "D04",
+      "title": "Purdue Board of Trustees Minutes (1999-04-02, bot:7407), Archives Corporate Entity 992, & Road School Parking Guide",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/7407",
+      "secondary_url": "https://roadschool.purdue.edu/Attendees/Parking%20.html",
+      "retrieval_date": "2026-10-26 / 2026-12-09",
+      "notes": "Confirms ~1,000-car capacity at Grant & Wood corner (Archives entity 992), direct connection to the campus underground pedestrian tunnel network linking PGW, Rawls Hall, Krannert, Young Hall, PMU, and Stewart Center (BOT 1999-04-02 p. 9), and published 7 ft 2 in (2.18 m) vehicular entry clearance (Road School parking guide)."
+    }
+  ]
+}
