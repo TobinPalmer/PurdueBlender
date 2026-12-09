@@ -1,10 +1,10 @@
 # Agricultural Administration Building (`agricultural_administration_building`) — Second-Pass Exterior Research Dossier
 
 - **Queue rank:** 38 · **Stable ID:** `agricultural_administration_building` · **Asset owner:** Rossen
-- **Mode:** Exterior-only (`AGENT_BRIEF.md` section 1.6) · **Split research mode** (`AGENT_BRIEF.md` section 1.7)
+- **Mode:** Exterior + Interior (`AGENT.md` 10/10 target; interior dossier added 2026-12-09) · **Split research mode** (`AGENT_BRIEF.md` section 1.7)
 - **Official Purdue GIS identity:** `BuildingShapesZip4` Feature `FID = 267` (`BuildingShapes_view` `FID = 609`), code **`AGAD`**, building number `1003` (`4000-WADM-1003`), **Agricultural Administration Building**, **615 Mitch Daniels Boulevard** (formerly **615 West State Street**), West Lafayette, IN 47907-2053.
-- **Dossier date:** 2026-12-09 · **Status:** Construction-ready second-pass exterior dossier (extended post-`review_r01` with 31-MP master scan details, `S14/S15` sources, reconciled basement/portal/crossette vertical chains, and 6-bay West homography).
-- **Companion files:** `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md` (covering both first-pass baseline and current `r01` asset / `review_r01` findings), `research_report.md`, and `audit/agricultural_administration_building/second_pass/reference_index.json` (`S01`–`S15`). Earlier 2026-10-30 (`source_register.json`) and 2026-12-07 research history are preserved and extended.
+- **Dossier date:** 2026-12-09 · **Status:** Construction-ready second-pass exterior **and interior** dossier (extended post-`review_r01` with 31-MP master scan details, `S14/S15` exterior sources, and `S16–S21` interior evidence in `interior_layout.md`).
+- **Companion files:** **`interior_layout.md`** (complete 4-level interior dossier), `coverage_matrix.md`, `viewpoint_log.json` (`V01`–`V20`), `discrepancy_checklist.md` (covering both first-pass baseline and current `r01` / staged `_r02.py` exterior + interior items), `research_report.md`, and `audit/agricultural_administration_building/second_pass/reference_index.json` (`S01`–`S21`). Earlier 2026-10-30 (`source_register.json`) and 2026-12-07 research history are preserved and extended.
 
 ---
 
@@ -264,8 +264,9 @@ Verified by combining historical low-altitude South oblique aerials `S12 (pbuild
 
 ---
 
-## 9. Interior Evidence Presence Note (Exterior-Only Scope, Brief 1.6)
+## 9. Interior Evidence Summary (Full Specification in `interior_layout.md`)
 
-Per `AGENT_BRIEF.md` section 1.6, interior research and modeling are **out of scope**. For campus inventory tracking, public interior evidence consists only of:
-- **Purdue BEP text (`S10`, `purdue.edu/operations/emergency-preparedness/agad/`):** Documents 4 levels (**Basement**, **1st Floor**, **2nd Floor**, and restricted storage **Attic** with Rooms `304, 308`), **3 staircases** (east, middle, west — matching `Bay E2`, `North/South center`, and `Bay W2`!), 1 elevator, Room `213` restroom, and Basement Room `14` corridor. Official BEP evacuation floor plans require Purdue career-account login (not accessed).
-- **Departmental directories & `pbuildings/128`:** Name Room `11` (Ground/Basement Employment Center), Room `105/109/114` (Dean's/Admin suites, 1st floor), Room `121` (Hageman Center / Office of Academic Programs, 1st floor), and historic `pbuildings/128` looking north through the 2nd-floor central `3×3` arched window. First-pass asset had **no interior** (`none`, hollow shell of 6 exterior objects).
+Per `AGENT.md` (10/10 target on **both exterior and interior**), complete second-pass interior evidence has been compiled in **`interior_layout.md`** (`S16`–`S21`):
+- **4 Structural Levels & `65,483 GSF` (`S11, S16, S17, S20`):** Raised "high-light" Basement (`B_real = -1.13 m`, clamped to **`Z = +0.02 m`** per `sp_render` `min_z >= 0.00 m` rule so all `0.35..1.91 m` basement windows open into lit rooms), **Floor 1 (`F01 = +2.50 m`**, clear ceiling `>= +6.74 m`), **Floor 2 (`F02 = +7.53 m`**, clear ceiling `>= +11.62 m` / `+12.02 m` at `N6`), and unoccupied **Storage Attic (`F03 = +12.48 m`**, Rooms `304, 308`). Zero classrooms (`S17`).
+- **Calibrated 1951 LOC Sanborn Structural Plan (`S16`, West `RMSE = 0.069 m`, East `RMSE = 0.261 m`):** Locks `16 in.` (`0.41 m`) load-bearing outer walls, `CONC. & TILE FL'S. WOOD RF.`, `6 in.` (`0.15 m`) double-loaded **Main E–W Corridor** (`Y = +4.20..+7.45 m` W to `+3.73..+6.81 m` E) with a `3.30 m` central N–S foyer portal (`X = -5.70..-2.40 m`), **West Wing N–S Corridor** (`X = -26.95..-23.80 m`), **Passenger Elevator shaft `[E]`** (`X = +14.17..+17.70 m, Y = -8.49..-4.00 m`, north door at `+15.98, -4.00 m`), **East Wing N–S Corridor** (`X = +17.61..+21.25 m`), and East Wing `Y = -14.28 m` division wall.
+- **3 Iron-and-Slate Staircases, Signature Suites & Glazing Sightlines (`S17–S21`):** East Stair + `AGAD3` (`Bay E2`), Middle Stair + see-through North–South Foyer (`S04, S14`), and West Stair (`Bay W2`) — requiring mandatory `F01`/`F02` slab cutouts so no slab crosses `AGAD3` or the `E2`/`W2` stair windows; **2nd-Floor `Bay N6` `3×4` Arch Conference Room** (`pbuildings:128` `S19` + `S03/S09` `S21` globe pendant, `0%` blinds); **1st-Floor `Hageman Center / OAP` (`AGAD 121`)** & **`Dean's Suite` (`AGAD 114/126`)**; and ~55% warm-cream roller blinds + `2×4` `~3500K` ceiling troffers across perimeter offices.
