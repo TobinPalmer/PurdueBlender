@@ -1,0 +1,213 @@
+{
+  "building_id": "david_and_bonnie_brunner_farm_animal_hospital",
+  "building_name": "David and Bonnie Brunner Farm Animal Hospital (BRFM, R175)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend",
+  "asset_sha256": "eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T08:38:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/27 blocked exterior glazing (including translucent frosted privacy panes on the NE ADA restroom windows); all 7 North clinical punch windows, recessed NW glass storefront entry (ENTRANCE D), open NW EXIT Drive-Through unloading bay, South/West louvered barn ventilation bays, and glazed east/south doors match pvm_int_drive_through_unloading_02.jpg and oep_brfm_exits_floorplan.jpg."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 match to pvm_int_drive_through_unloading_02.jpg and esri_aerial_brfm_z19_detail.jpg: brick + limestone clinical wing, recessed bronze storefront, completely unobstructed ENTRANCE D sign & Purdue bronze plaque with the fine-leaved multi-branch ornamental tree cleanly relocated along the black 4-rail pasture fence (EXT-R1-1 resolved), open drive-through unloading bay with EXIT sign, central white TPO high-bay roof with silver AHU & twin curved silver ducts, and blue-striped ADA drop-off bay."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Footprint (bbox_x [-32.734, 32.413], bbox_y [-27.759, 29.471], bbox_z [-0.24, 8.711]), stepped roof massing, and orientation match esri_aerial_brfm_z19_detail.jpg accurately; both North & East terracotta hip roofs now feature crisp physical standing Spanish barrel-tile ribs and prominent raised terracotta hip/ridge cap tiles (EXT-R1-2 resolved)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Purdue brick masonry, warm cream limestone base/lintels, dark bronze storefronts, ribbed terracotta Spanish clay-tile hip roofs, corrugated white barn siding, silver ductwork, fine deciduous foliage, and crisp exterior signage are accurate across all lighting angles."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 11 exterior renders strictly post-date .blend mtime (dt = +48.2s to +286.9s, 0 stale), mutually consistent with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete single-story clinical floorplan (plan_01_full_floor.png, plan_02_clinical_detail.png) matching oep_brfm_exits_floorplan.jpg with 0/0 SAT overlaps. INT-R1-2 completely resolved: Isolation 130B ceiling-wall perimeter is mitered airtight with 0 top-right light leak, 0 clipped corner LED, and red washdown hose reel shifted cleanly clear of the chute crossbeam; INT-R1-1 ceiling-wall hairline in ADA Restroom 113 completely sealed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Museum-grade clinical programming faithfully anchored to OEP exit floorplan and 7 PVM interior photographs: Reception Lobby (104), Conference (107), Clinician Office (109), ADA Restrooms (113/115 w/ frosted privacy window, 4-wall tile wainscot w/ slate bullnose cap, open ADA stall showing toilet/flushometer/grab bars, twin-basin vanity w/ P-traps/faucets/soap/backlit mirrors/paper-towel & waste station — INT-R1-1 resolved), North Corridor (1H03), Drive-Through Unloading (1H11), Crowding Tub & Chute, Isolation (130A/130B), Small Farm Pens (187), Cattle Squeeze Chute & Tilt Table, Surgery Suite (120) w/ Padded Recovery, and Cattle Stalls (1H07). Realistic propped-open oak & brushed-stainless biosecure door leaves with vision lites & hardware added across clinical/office doorways (INT-R1-3 resolved)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-3 and INT-R1-4 items fully resolved: 4-tier open-slotted barnwood mail/chart organizer w/ intake sheets, check-in kiosk, raised dual monitors & recessed stainless fire-extinguisher cabinet in Reception (int_01); 3-drawer oak desk pedestal w/ pulls, framed visitor panel, chrome dual-arm VESA monitor stand, desk pad/lamp & varied clinical binders/textbooks in Office 109 (int_03); gleaming brushed-stainless surgical cabinetry w/ sloped dust-caps, door reveals/pulls, scrub sink & sterile trays + 7-blade louvered stainless ceiling diffusers in Surgery Suite 120 (int_12); twin white ceiling cord-reel housings & detailed brushed-stainless bolted backrest on Cattle Tilt Table (int_11)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "61/61 invisible native Cycles lights (0 bad visible lights), 19/19 packed RGBA textures (0 unpacked), frosted privacy glazing on restroom windows, gleaming metallic stainless clinical millwork, crisp white painted CMU & corrugated metal barn ceilings throughout."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/david_and_bonnie_brunner_farm_animal_hospital/README.md",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/fresh_open_check.json",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/review_r01/result.json",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/oep_brfm_exits_floorplan.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_reception_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_drive_through_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_area_02.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_surgery_01.jpg",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_stalls_01.jpg"
+    ],
+    "reviewed_views": [
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_01_reception_lobby.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_02_conference_107.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_03_clinician_office_109.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_04_ada_restroom_113.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_05_corridor_north_1h03.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_06_drive_through_1h11.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_07_chute_crowding_tub.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_08_isolation_130b.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_09_small_farm_187_pens.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_10_cattle_squeeze_chute.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_11_cattle_tilt_table.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_12_surgery_suite_120.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_13_cattle_stalls_1h07.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/plan_01_full_floor.png",
+      "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/plan_02_clinical_detail.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/esri_aerial_brfm_z19_detail.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/oep_brfm_exits_floorplan.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_drive_through_unloading_02.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_reception_01.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_drive_through_01.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_01.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_treatment_area_02.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_surgery_01.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/sources/pvm_int_cattle_stalls_01.jpg",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/fresh_open_check.json",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/review_r01/result.json",
+    "research/second_pass/buildings/david_and_bonnie_brunner_farm_animal_hospital/README.md"
+  ],
+  "reviewed_views": [
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_01_nw_hero_photo_match.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_02_nw_oblique.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_03_ne_oblique.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_04_se_oblique.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_05_sw_oblique.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_06_north_elev.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_07_south_elev.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_08_west_elev.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_09_east_elev.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_10_entrance_d_close.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_11_roof_ortho.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_01_reception_lobby.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_02_conference_107.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_03_clinician_office_109.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_04_ada_restroom_113.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_05_corridor_north_1h03.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_06_drive_through_1h11.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_07_chute_crowding_tub.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_08_isolation_130b.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_09_small_farm_187_pens.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_10_cattle_squeeze_chute.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_11_cattle_tilt_table.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_12_surgery_suite_120.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_13_cattle_stalls_1h07.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/plan_01_full_floor.png",
+    "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/plan_02_clinical_detail.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking note: BRFM interior layout is exceptionally well anchored to oep_brfm_exits_floorplan.jpg and 7 PVM interior photographs; minor clinical admin rooms (Conference 107, Clinician Office 109, ADA Restrooms 113/115) are evidence-consistent reconstructions matching the hospital's documented palette."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend independently verified as eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92 (1,764,927 bytes, real .blend), matching r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against esri_aerial_brfm_z19_detail.jpg, oep_brfm_exits_floorplan.jpg, pvm_int_drive_through_unloading_02.jpg, and 6 PVM clinical interior photographs."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 7 r01 findings (TECH-R1-1, EXT-R1-1..2, INT-R1-1..4) completely resolved across all 26 fresh post-save r02 renders; 0 remaining exterior, interior, or technical discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA eb20b07e1c6df0129bafbcf7f1ae8c92c29c39f3e228fce026f31f75882efb92 confirms 86 objects (24 meshes, 61/61 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/27 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +48.2s to +393.63s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene 'Scene' (TECH-R1-1 resolved), Collection Asset_david_and_bonnie_brunner_farm_animal_hospital, and AssetRoot_david_and_bonnie_brunner_farm_animal_hospital at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 19/19 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local coordinate frame at (0,0,0) with bbox_x [-32.734, 32.413], bbox_y [-27.759, 29.471], bbox_z [-0.24, 8.711] matches esri_aerial_brfm_z19_detail.jpg and oep_brfm_exits_floorplan.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_nw_hero_photo_match.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_01_nw_hero_photo_match.png",
+    "02_ext_entrance_d_close.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_10_entrance_d_close.png",
+    "03_ext_nw_oblique.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_02_nw_oblique.png",
+    "04_ext_ne_oblique.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_03_ne_oblique.png",
+    "05_ext_se_oblique.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_04_se_oblique.png",
+    "06_ext_roof_ortho.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/ext_11_roof_ortho.png",
+    "07_int_reception_lobby.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_01_reception_lobby.png",
+    "08_int_drive_through_1h11.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_06_drive_through_1h11.png",
+    "09_int_cattle_squeeze_chute.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_10_cattle_squeeze_chute.png",
+    "10_int_cattle_tilt_table.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_11_cattle_tilt_table.png",
+    "11_int_surgery_suite_120.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/int_12_surgery_suite_120.png",
+    "12_plan_full_floor.png": "audit/david_and_bonnie_brunner_farm_animal_hospital/second_pass/r02/renders/plan_01_full_floor.png"
+  },
+  "valid": true
+}
