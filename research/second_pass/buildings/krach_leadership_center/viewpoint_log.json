@@ -1,0 +1,253 @@
+{
+  "building_id": "krach_leadership_center",
+  "building_name": "Krach Leadership Center (KRCH; 1198 Third Street)",
+  "mode": "exterior_only",
+  "target_reference_condition": "Contemporary (2023-2026) post-Third Street Promenade streetscape condition of the July/September 2014 Sasaki Associates + Scholer Corporation building: 4 above-grade stories (+19.01 m main TPO roof deck, +19.58 m limestone parapet coping) plus a 2-tier pale architectural metal rooftop mechanical penthouse (+23.67 m main roof / +23.90 m parapet) and SE elevator/stair overrun (+24.92 m deck / +25.10 m parapet), a 3-story South-East brick projection (+15.22 m coping) below a 0.98 m 4th-floor 7-bay limestone clerestory setback, a 5-bay projecting pale-limestone South atrium curtainwall with 0.584 m glazed vertical reveal slots exposing the 4-story switchback stair, a 4-bay projecting pale-limestone North pavilion curtainwall (F2-F4) over a 1F brick/storefront base, three 1-story cantilevered canopies (SW main entrance +4.76 m, SE entrance +4.75 m, NW entrance +4.70 m), and a +2.65 m North brick service yard enclosure. Exclude non-permanent event banners (e.g. April 2025 vinyl banner on North blank brick core).",
+  "distinct_viewpoint_count": 13,
+  "duplicate_or_derived_views_excluded_from_count": [
+    "Sasaki Third Street Suites thumbnail 01-Krach_CornerView_2014_8789-1000x667.jpg (downscaled crop of 1800x1200 S05 / VP-02)",
+    "Scholer homepage banner krach_leadership_01.jpg (1140x748 crop of 1800x1200 S06 / VP-03)",
+    "FRP hem_purdue_csel_02-min.jpg, 03-min.jpg, 04-min.jpg, 05-min.jpg (adjacent SW crosswalk camera positions duplicating S15 / VP-10 and S16 / VP-11; retained in cache/refs only)",
+    "FRP hem_purdue_csel_07-min.jpg (pre-construction dusk architectural rendering; excluded as non-photographic study rendering per research_standard.md)",
+    "Wikimedia Commons S17_wikimedia_krach_lawn_2025_vawter_bg.jpg in Windsor audit (shallow-DOF crowd closeup with Krach out-of-focus at left edge)",
+    "Sasaki Third Street Suites 08-IMG_1960 and 2016AK29_101 (depict 3rd St. Market and glass stair tower of neighboring Third Street Suites / Griffin North, not Krach)"
+  ],
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_ids": ["S01", "S02", "S03", "S04"],
+      "description": "Near-nadir 2023 3-inch leaf-off Indiana GIO orthophoto & 2018 USGS 3DEP QL2 LiDAR elevation point cloud over full building roof and 15 m perimeter",
+      "camera_position_local_m_est": [0.0, -35.0, 1500.0],
+      "camera_position_campus_m_est": [-639.9, -12.6, 1500.0],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 1500.0,
+      "camera_height_above_local_grade_m_est": 1500.0,
+      "perspective": "near-nadir aerial orthophoto (slight south-to-north off-nadir) + orthographic LiDAR",
+      "capture_date": "2023-02-11 (ortho) / 2018 (LiDAR)",
+      "faces_covered": [
+        "Full roof plan: 4F white TPO deck, roof drains/crickets, 2-tier NW mechanical penthouse & SE bulkhead, 3F SE coping ledge, SW/SE/NW 1F canopies, N service yard",
+        "Oblique slivers of South (E08, E07, E06, E04) and East (E03, E02, E01) facades"
+      ],
+      "local_files": [
+        "audit/krach_leadership_center/second_pass/sources/S01_indianamap_2023_ortho_tight.jpg",
+        "audit/krach_leadership_center/second_pass/sources/S01b_indianamap_2023_gis_edges_overlay.jpg",
+        "audit/krach_leadership_center/second_pass/sources/S02_indianamap_2023_ortho_context.jpg",
+        "audit/krach_leadership_center/second_pass/sources/S04_lidar_2018_heightmap_local.jpg"
+      ],
+      "visibility_limits": "North wall base lies in winter building shadow in ortho; resolved by S09, S10, S18, and S19."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_ids": ["S05"],
+      "description": "Medium-distance eye-level SW corner hero oblique from SW corner of Third Street & Martin Jischke Drive looking ENE",
+      "camera_position_local_m_est": [-56.0, -33.0, 1.7],
+      "camera_position_campus_m_est": [-695.9, -10.6, 1.7],
+      "heading_deg_est": 55.0,
+      "distance_m_est": 28.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "two-point corner oblique",
+      "capture_date": "Autumn 2014",
+      "faces_covered": [
+        "E11 (solid 4F red-brick west return)",
+        "E10 (angled WNW wall: 3 recessed F1 storefront bays + 3 pairs of F2-F4 punched windows)",
+        "E09 (SW west-facing facet: solid F1 brick + 3-story projecting limestone box window)",
+        "E08 (SW canopy, corner glass return, storefront, 6 punched windows/floor on F2-F4)",
+        "E07 (5-bay projecting limestone atrium curtainwall)",
+        "E04 (3F brick projection, double-height Room 260 window, 5-bay paired punched windows, 4F clerestory setback)"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S05_sasaki_sw_corner_oblique_2014.jpg"],
+      "visibility_limits": "Steep foreshortening on E04 eastern bays; resolved by VP-04 (S07)."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_ids": ["S06"],
+      "description": "Direct eye-level frontal dusk elevation from south sidewalk of Third Street looking due North into central 5-bay atrium curtainwall",
+      "camera_position_local_m_est": [-7.5, -42.0, 1.7],
+      "camera_position_campus_m_est": [-647.4, -19.6, 1.7],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 28.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "frontal architectural elevation",
+      "capture_date": "Autumn 2014 (dusk)",
+      "faces_covered": [
+        "E08 east half (canopy fascia & lettering, paired entrance doors 1H03, Bay 1 of limestone curtainwall on F2-F4)",
+        "E07 (Bays 2-5 angled 3.0 deg with 0.584m recessed vertical glazed slots, floor spandrels, and full 4-story switchback stair behind glass)",
+        "E06 (0.93m brick step-back return)",
+        "E04 west bays (2-bay F1 storefront under continuous stone lintel, 4x4 double-height Room 260 window on F2-F3, 4F limestone clerestory boxes)"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S06_sasaki_south_central_curtainwall_dusk_2014.jpg"],
+      "visibility_limits": "Crops west of E08 mid-span and east of Room 260."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_ids": ["S07"],
+      "description": "Medium-distance SE oblique from Windsor Halls courtyard walk looking NW across Third Street",
+      "camera_position_local_m_est": [48.0, -56.0, 1.7],
+      "camera_position_campus_m_est": [-591.9, -33.6, 1.7],
+      "heading_deg_est": 322.0,
+      "distance_m_est": 50.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "two-point SE oblique",
+      "capture_date": "Autumn 2014",
+      "faces_covered": [
+        "E07 (oblique fin depth)",
+        "E04 (3-story brick projection, 7-bay 4th-floor limestone clerestory setback)",
+        "E03 (1-story SE canopy fascia + F2-F4 limestone-framed window stack)",
+        "E01 south edge",
+        "South/East silhouette of 2-tier pale metal rooftop penthouse"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S07_sasaki_se_windsor_oblique_2014.jpg"],
+      "visibility_limits": "Two deciduous street trees partially screen middle F2-F3 punched bays of E04; counts confirmed via S05, S18, and S19."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_ids": ["S08"],
+      "description": "Distant ESE street-level view looking WNW along Third Street past Third Street Suites into the East pedestrian mall",
+      "camera_position_local_m_est": [125.0, -25.0, 1.7],
+      "camera_position_campus_m_est": [-514.9, -2.6, 1.7],
+      "heading_deg_est": 282.0,
+      "distance_m_est": 92.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "distant ESE street oblique",
+      "capture_date": "Autumn 2014",
+      "faces_covered": [
+        "E03 (unobstructed view of 3-story limestone-framed vertical corner window on F2-F4 + solid N brick)",
+        "E02 (solid brick upper step-out return)",
+        "E01 (East stair tower brick mass + vertical window stack)",
+        "E04 (south facade foreshortened)"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S08_sasaki_ese_third_st_band_2014.jpg"],
+      "visibility_limits": "Ground floor of E03/E01 screened by young street trees and marching band; resolved by S07, S09, and S18."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_ids": ["S09"],
+      "description": "Medium-distance unobstructed NE hero view from Krach Lawn looking SW at full North & East elevations and rooftop penthouse",
+      "camera_position_local_m_est": [46.0, 48.0, 1.7],
+      "camera_position_campus_m_est": [-593.9, 70.4, 1.7],
+      "heading_deg_est": 222.0,
+      "distance_m_est": 58.0,
+      "camera_height_above_local_grade_m_est": 1.7,
+      "perspective": "wide two-point NE lawn oblique",
+      "capture_date": "2014-2015",
+      "faces_covered": [
+        "E01 (East stair tower: solid F1 brick + 3 stacked F2-F4 vertical windows)",
+        "E00 (North long wing: 10 punched windows/floor on F2-F4, 15.4m recessed F1 storefront + patio steps, +2.65m red-brick service yard wall + gray double service gates)",
+        "E15 (re-entrant E return: 3 stacked F2-F4 punched windows + 1-bay limestone curtainwall return)",
+        "E14 (NW pavilion: 4-bay projecting limestone F2-F4 curtainwall over 3-bay F1 brick/storefront base)",
+        "E13/E12 upper west brick setback",
+        "Rooftop 2-tier pale metal penthouse + SE bulkhead"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S09_scholer_north_east_krach_lawn_2014.jpg"],
+      "visibility_limits": "Small sapling trees lightly overlap parts of F1 E00 storefront mullions; exact mullion count verified in S18/S19."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_ids": ["S10"],
+      "description": "Elevated (~3.2m platform) 2025 NNE view across Krach Lawn looking SSW at contemporary North & East elevations",
+      "camera_position_local_m_est": [36.0, 52.0, 3.2],
+      "camera_position_campus_m_est": [-603.9, 74.4, 3.2],
+      "heading_deg_est": 215.0,
+      "distance_m_est": 55.0,
+      "camera_height_above_local_grade_m_est": 3.2,
+      "perspective": "elevated lawn oblique (leaf-off spring)",
+      "capture_date": "2025-04-10",
+      "faces_covered": [
+        "E03 upper curtainwall peeking left of E01",
+        "E01, E00, E15, E14, E12 west edge, and rooftop penthouse in 2025 condition"
+      ],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S10_commons_krach_lawn_north_elevated_2025.jpg"],
+      "visibility_limits": "Crowd screens lowest 1.5m of F1 base; bare spring branches cross E14 without hiding bay divisions."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_ids": ["S11"],
+      "description": "Wide 2025 NE ground/stage view from Krach Lawn looking SW across full North massing and NW setback toward Martin Jischke Dr",
+      "camera_position_local_m_est": [42.0, 56.0, 2.2],
+      "camera_position_campus_m_est": [-597.9, 78.4, 2.2],
+      "heading_deg_est": 220.0,
+      "distance_m_est": 62.0,
+      "camera_height_above_local_grade_m_est": 2.2,
+      "perspective": "wide lawn oblique",
+      "capture_date": "2025-04-10",
+      "faces_covered": ["E01", "E00", "E15", "E14", "E12/E11 NW brick wing silhouette", "Penthouse"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S11_commons_krach_lawn_north_wide_2025.jpg"],
+      "visibility_limits": "Foreground tent crops left margin of E01; crowd covers F1 base."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_ids": ["S12"],
+      "description": "Close 2025 SW oblique from Third Street Promenade cycle track looking NE at SW canopy, plaza handrails, and South facade",
+      "camera_position_local_m_est": [-42.0, -28.0, 1.6],
+      "camera_position_campus_m_est": [-681.9, -5.6, 1.6],
+      "heading_deg_est": 52.0,
+      "distance_m_est": 18.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close upward corner oblique",
+      "capture_date": "2025",
+      "faces_covered": ["E09", "E08 (canopy, dimensional signage, 9-bay storefront, 3x6 upper windows)", "E07", "E04"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S12_purdue_pmu_sw_oblique_2025.jpg"],
+      "visibility_limits": "Mature trees on west lawn screen E10."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_ids": ["S13"],
+      "description": "Close frontal architectural detail view of South canopy signage, 9-bay storefront, paired 1H03 entrance doors, and F2-F3 punched windows",
+      "camera_position_local_m_est": [-25.0, -29.0, 1.6],
+      "camera_position_campus_m_est": [-664.9, -6.6, 1.6],
+      "heading_deg_est": 5.0,
+      "distance_m_est": 15.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close frontal detail",
+      "capture_date": "c. 2025-2026",
+      "faces_covered": ["E08 storefront, canopy fascia & soffit lights, KRACH LEADERSHIP CENTER pinned letters, F2-F3 masonry/lintels/sills"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S13_purdue_pmu_south_canopy_closeup_2026.jpg"],
+      "visibility_limits": "Tight framing crops top of F4."
+    },
+    {
+      "viewpoint_id": "VP-11",
+      "source_ids": ["S14"],
+      "description": "Wide upward plaza-level close-up at SW corner steps showing canopy soffit louver grille, corner glass return, and red sculpture",
+      "camera_position_local_m_est": [-41.0, -23.0, 1.5],
+      "camera_position_campus_m_est": [-680.9, -0.6, 1.5],
+      "heading_deg_est": 48.0,
+      "distance_m_est": 12.0,
+      "camera_height_above_local_grade_m_est": 1.5,
+      "perspective": "wide upward close-up",
+      "capture_date": "September 2014",
+      "faces_covered": ["SW canopy underside (solid white metal west bays vs silver aluminum louver grille east bays)", "SW plaza steps & rails", "E09", "E10", "E08"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S14_purdue_dedication_sw_canopy_soffit_2014.jpg"],
+      "visibility_limits": "Wide-angle upward convergence."
+    },
+    {
+      "viewpoint_id": "VP-12",
+      "source_ids": ["S15"],
+      "description": "WSW street-level view from west side of Martin Jischke Drive looking ENE squarely across E11, E10, E09, and west face of penthouse",
+      "camera_position_local_m_est": [-62.0, -26.0, 1.6],
+      "camera_position_campus_m_est": [-701.9, -3.6, 1.6],
+      "heading_deg_est": 62.0,
+      "distance_m_est": 32.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium WSW street oblique",
+      "capture_date": "c. 2021-2023",
+      "faces_covered": ["E11 (solid 4-story brick west return)", "E10 (3 recessed F1 storefront bays + 6 punched windows/floor on F2-F4)", "E09", "E08", "West pale-metal face of rooftop penthouse"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S15_frp_wsw_jischke_oblique.jpg"],
+      "visibility_limits": "Two small street trees lightly cross lower corners of E10 F1 bays."
+    },
+    {
+      "viewpoint_id": "VP-13",
+      "source_ids": ["S16"],
+      "description": "SSW street-level sunlit view from south side of Third Street showing full South facade color/value balance",
+      "camera_position_local_m_est": [-38.0, -34.0, 1.6],
+      "camera_position_campus_m_est": [-677.9, -11.6, 1.6],
+      "heading_deg_est": 50.0,
+      "distance_m_est": 24.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium SSW street oblique",
+      "capture_date": "c. 2021-2023",
+      "faces_covered": ["E09", "E08", "E07", "E06", "E04 (3F brick + 4F clerestory)"],
+      "local_files": ["audit/krach_leadership_center/second_pass/sources/S16_frp_south_promenade_oblique.jpg"],
+      "visibility_limits": "Street trees along Third St partially screen lower F1-F2 bays of E04."
+    }
+  ]
+}
