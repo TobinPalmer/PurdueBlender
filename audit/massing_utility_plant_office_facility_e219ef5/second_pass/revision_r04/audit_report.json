@@ -1,0 +1,83 @@
+{
+  "asset_id": "massing_utility_plant_office_facility_e219ef5",
+  "blend_sha256": "ff108cdf4ad527c38c758edd02a0fbf8d8de0cf0690f663e7e36776627cdb6f8",
+  "audit_seconds": 63.07,
+  "scene_ok": true,
+  "scenes": [
+    "Building_massing_utility_plant_office_facility_e219ef5"
+  ],
+  "collection_ok": true,
+  "collections": [
+    "Asset_massing_utility_plant_office_facility_e219ef5"
+  ],
+  "stray_root_objects": [],
+  "root_empty_ok": true,
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "curve_datablocks": [],
+  "external_libraries": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "UPOF_Blueprint_Sheet.png",
+    "UPOF_Directory_Floorplan.png",
+    "UPOF_Exit_Sign.png",
+    "UPOF_SCADA_Alarms.png",
+    "UPOF_SCADA_Electric.png",
+    "UPOF_SCADA_Map.png",
+    "UPOF_SCADA_Trend.png",
+    "UPOF_Tex_Plate_100_07.png",
+    "UPOF_Tex_Plate_102.png",
+    "UPOF_Tex_Plate_104.png",
+    "UPOF_Tex_Plate_106.png",
+    "UPOF_Tex_Plate_107.png",
+    "UPOF_Tex_Plate_110.png",
+    "UPOF_Tex_Plate_200.png",
+    "UPOF_Tex_Plate_202.png",
+    "UPOF_Tex_Plate_204.png",
+    "UPOF_Tex_Plate_206.png",
+    "UPOF_Tex_Plate_208.png",
+    "UPOF_Tex_Plate_210.png",
+    "UPOF_Tex_Plate_STAIR_A.png",
+    "UPOF_WallArt0.png",
+    "UPOF_WallArt3.png",
+    "UPOF_WallArt4.png",
+    "UPOF_WallArt5.png",
+    "UPOF_WallArt6.png"
+  ],
+  "light_count": 41,
+  "bad_visible_lights": [],
+  "mesh_count": 18,
+  "total_objects": 60,
+  "total_verts": 88772,
+  "total_faces": 62915,
+  "bounds_world_m": [
+    [
+      95.5729,
+      116.7578
+    ],
+    [
+      -1064.2106,
+      -1040.1313
+    ],
+    [
+      0.0,
+      10.6623
+    ]
+  ],
+  "interior_protrusions": 0,
+  "interior_protrusion_samples": [],
+  "diff_mat_sat_4mm": 0,
+  "diff_mat_sat_6mm": 0,
+  "cross_obj_same_mat_sat_4mm": 0,
+  "cross_obj_same_mat_sat_6mm": 0,
+  "same_obj_same_mat_sat_4mm": 0,
+  "same_obj_same_mat_sat_6mm": 0,
+  "sat_6mm_diff_groups": [],
+  "sat_6mm_cross_groups": [],
+  "sat_6mm_same_obj_groups": [],
+  "ext_glazing_panes_checked": 171,
+  "blocked_exterior_glazing": 0,
+  "blocked_glazing_samples": []
+}
