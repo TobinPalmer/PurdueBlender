@@ -2662,29 +2662,50 @@ def build_ground_floor(g_s: MeshBuilder, g_f: MeshBuilder, g_gl: MeshBuilder):
         add_framed_door(g_s, g_gl, "V", -1.74, dv_c, zf, w=0.92, h=2.12, room_plate=True, plate_dir=+1)
         g_f.box(-4.96, -1.76, va + 0.01, vb - 0.01, zf + 0.008, zf + 0.018, "bath_tile")
         # Grounded double quartz vanity along North wall (vb - 0.02) w/ recessed porcelain bowls, faucets, soap dispensers & mirror!
-        add_vanity_sink(g_f, "U", vb - 0.02, -4.55, -2.15, zf + 0.020, out_dir=-1, n_sinks=2, h=0.86, mirror=True)
-        for s_u in (-4.28, -3.08):
+        add_vanity_sink(g_f, "U", vb - 0.02, -4.48, -2.36, zf + 0.020, out_dir=-1, n_sinks=2, h=0.86, mirror=True)
+        for s_u in (-4.28, -3.22):
             g_f.cylinder(s_u, vb - 0.14, zf + 0.888, zf + 1.00, 0.032, "chrome", 10)
             g_f.box(s_u - 0.010, s_u + 0.010, vb - 0.21, vb - 0.14, zf + 0.985, zf + 1.005, "chrome")
-        # Recessed stainless paper-towel dispenser & grounded stainless waste bin on East wall north of vanity/door
-        g_f.box(-1.84, -1.76, vb - 0.78, vb - 0.42, zf + 1.18, zf + 1.66, "stainless")
-        g_f.box(-1.86, -1.842, vb - 0.72, vb - 0.48, zf + 1.24, zf + 1.28, "steel_dark")
-        g_f.box(-2.12, -1.78, vb - 0.78, vb - 0.42, zf + 0.022, zf + 0.62, "stainless")
-        g_f.box(-2.08, -1.82, vb - 0.74, vb - 0.46, zf + 0.624, zf + 0.642, "steel_dark")
-        # ADA Toilet Stall strictly against SOUTH interior wall (u = -3.95..-2.10, v = va+0.04..va+1.36 -> 1.03m clear of West window!)
+        # Recessed stainless paper-towel dispenser & grounded stainless waste bin on North wall right beside vanity (100% visible!)
+        g_f.box(-4.90, -4.56, vb - 0.11, vb - 0.02, zf + 1.18, zf + 1.66, "stainless")
+        g_f.box(-4.84, -4.62, vb - 0.128, vb - 0.114, zf + 1.24, zf + 1.28, "steel_dark")
+        g_f.box(-4.90, -4.56, vb - 0.36, vb - 0.04, zf + 0.022, zf + 0.62, "stainless")
+        g_f.box(-4.86, -4.60, vb - 0.32, vb - 0.08, zf + 0.624, zf + 0.642, "steel_dark")
+        # ADA Toilet Stall strictly against SOUTH interior wall (u = -3.98..-1.76, v = va+0.04..va+1.46 -> 1.00m clear of West window!)
         g_f.box(-3.98, -3.94, va + 0.04, va + 1.32, zf + 0.26, zf + 2.02, "stall_panel")   # West side stall divider
         g_f.box(-3.98, -3.94, va + 1.33, va + 1.46, zf + 0.022, zf + 2.10, "stall_panel")  # Floor-mounted West pilaster
         g_f.box(-2.22, -2.02, va + 1.33, va + 1.46, zf + 0.022, zf + 2.10, "stall_panel")  # Floor-mounted East pilaster
-        g_f.box(-2.06, -1.76, va + 1.36, va + 1.40, zf + 0.26, zf + 2.02, "stall_panel")   # East return panel to East wall
+        g_f.box(-2.012, -1.76, va + 1.36, va + 1.40, zf + 0.26, zf + 2.02, "stall_panel")  # East return panel to East wall
         g_f.box(-3.99, -1.76, va + 1.35, va + 1.43, zf + 2.106, zf + 2.15, "chrome")       # Continuous brushed-chrome headrail!
-        # Wide-open inward-swung ADA stall door + chrome hinges & slide latch
-        g_f.box(-3.92, -3.88, va + 0.56, va + 1.30, zf + 0.28, zf + 2.00, "stall_panel")
-        for hz in (zf + 0.52, zf + 1.72):
-            g_f.box(-3.96, -3.86, va + 1.28, va + 1.34, hz, hz + 0.07, "chrome")
-        g_f.box(-3.90, -3.85, va + 0.62, va + 0.72, zf + 1.08, zf + 1.14, "chrome")        # Slide latch
-        # ADA Porcelain Toilet centered on South interior wall + Stainless Grab Bars + TP Dispenser!
-        add_toilet(g_f, -3.05, va + 0.02, zf + 0.020, facing="N")
-        g_f.cyl_axis((-3.52, va + 0.09, zf + 0.86), (-2.58, va + 0.09, zf + 0.86), 0.018, "chrome", 8)  # rear ADA grab bar
+        # ADA-compliant OUTWARD-SWINGING stall door (60 deg outward into open corridor, 100% clear of divider, grab bar, TP dispenser & vanity!)
+        d_ang = math.radians(60.0)
+        du_d, dv_d = math.cos(d_ang), math.sin(d_ang)
+        nu_d, nv_d = -dv_d, du_d
+        uh_d, vh_d, dw_d, ht_d = -3.94, va + 1.484, 0.78, 0.018
+        door_poly = [
+            (uh_d - nu_d * ht_d, vh_d - nv_d * ht_d),
+            (uh_d + du_d * dw_d - nu_d * ht_d, vh_d + dv_d * dw_d - nv_d * ht_d),
+            (uh_d + du_d * dw_d + nu_d * ht_d, vh_d + dv_d * dw_d + nv_d * ht_d),
+            (uh_d + nu_d * ht_d, vh_d + nv_d * ht_d),
+        ]
+        g_f.poly_prism(door_poly, zf + 0.28, zf + 2.00, "stall_panel")
+        for hz in (zf + 0.50, zf + 1.70):
+            g_f.cylinder(-3.945, va + 1.469, hz, hz + 0.075, 0.0075, "chrome", 8)
+        # Inner brushed-chrome slide latch & outer vertical pull handle (strictly >= 6mm proud of door faces -> 0 SAT!)
+        for (sa, sb, o0, o1, zl, zh) in (
+            (0.64, 0.74, -(ht_d + 0.024), -(ht_d + 0.006), zf + 1.08, zf + 1.13),
+            (0.69, 0.72, +(ht_d + 0.006), +(ht_d + 0.028), zf + 1.00, zf + 1.18),
+        ):
+            hp = [
+                (uh_d + du_d * sa + nu_d * o0, vh_d + dv_d * sa + nv_d * o0),
+                (uh_d + du_d * sb + nu_d * o0, vh_d + dv_d * sb + nv_d * o0),
+                (uh_d + du_d * sb + nu_d * o1, vh_d + dv_d * sb + nv_d * o1),
+                (uh_d + du_d * sa + nu_d * o1, vh_d + dv_d * sa + nv_d * o1),
+            ]
+            g_f.poly_prism(hp, zl, zh, "chrome")
+        # ADA Porcelain Toilet at code 18" (0.48m) centerline from West divider + Stainless Grab Bars + TP Dispenser!
+        add_toilet(g_f, -3.46, va + 0.02, zf + 0.020, facing="N")
+        g_f.cyl_axis((-3.86, va + 0.09, zf + 0.86), (-2.94, va + 0.09, zf + 0.86), 0.018, "chrome", 8)  # rear ADA grab bar
         g_f.cyl_axis((-3.88, va + 0.14, zf + 0.86), (-3.88, va + 1.12, zf + 0.86), 0.018, "chrome", 8)  # side ADA grab bar
         g_f.box(-3.93, -3.82, va + 0.42, va + 0.68, zf + 0.62, zf + 0.78, "stainless")                  # TP dispenser
         add_ceiling_fixture(g_f, f"LT_F1_ADA_{ri}", -3.35, 0.5 * (va + vb), zc, power=160.0, kind="troffer", size=(0.60, 1.20))

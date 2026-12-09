@@ -1,0 +1,37 @@
+{
+  "sha256": "dd42a96a6c74b4eded0c73045617574f5f3059262b9366c98b3baddccb9cf45e",
+  "scene": "Building_massing_first_street_towers_east_fste_c9b22d3",
+  "collection": "Asset_massing_first_street_towers_east_fste_c9b22d3",
+  "objects_in_collection": 215,
+  "lights": 203,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 14,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -875.2369,
+    -317.0293,
+    -0.1
+  ],
+  "bounds_world_max": [
+    -837.7539,
+    -242.4952,
+    23.996
+  ],
+  "size_m": [
+    37.483,
+    74.5341,
+    24.096
+  ],
+  "total_faces": 237408,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 370,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
