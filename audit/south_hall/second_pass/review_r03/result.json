@@ -1,0 +1,210 @@
+{
+  "building_id": "south_hall",
+  "revision": "r03",
+  "asset_path": "modular/buildings/south_hall.blend",
+  "asset_sha256": "9232f01d62263ab5843bffa841080b3810fd3f663df2da63b8277adc8c6b4bf9",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T17:28:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All EXT-R1-2 and EXT-R2-1 window/opening items 100% resolved and verified: crisp 1.54:1 portrait residential windows with recessed limestone sills matching purdue_southhall_exterior_construction_2026.jpg, perimeter-framed corner and end-wall curtain-wall social lounges with slim dark mullions, unmistakable recessed commercial double glass entry doors with kickplates and stainless push/pull handles under both canopies and the North Dining Link, single-sheet Backfacing glazing, and independent Blender 5.3 bi-directional raycast confirming 0/773 blocked exterior glazing outward (masonry) AND 0/773 blocked inward across all 5 interior meshes including SH_Int_L1_Architecture and SH_Int_Upper_Architecture."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Museum-grade architectural match to MSKTD & Associates' 2026 South Hall (Home of The Data Mine): 8-story variegated Purdue russet-brown brick residential tower over a 1-story Indiana limestone and dark-bronze curtain-wall podium, continuous projecting limestone belt course, 1-story glazed North Dining Link connecting toward Hillenbrand Dining Court, cantilevered MacArthur Drive ('SOUTH HALL • 201 NORTH MACARTHUR DRIVE • PURDUE UNIVERSITY') and West ('THE DATA MINE') canopies suspended by 45-degree diagonal steel tension rods bolted into facade wall brackets, stacked 7-story perimeter-framed glazed corner social lounges, and crisp campus plazas with bike racks and LED bollards."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 1:1 alignment to Purdue GIS Layer 0 FID 528 (53-vertex L1 podium + 45-vertex 7-story upper tower, building-only local bounds X=[-73.546, 51.325], Y=[-53.997, 23.630], Z=[-0.060, 27.723]) and exact NAVD88 8-story vertical floor schedule; white TPO roof deck with architectural louvered dark-bronze rooftop AHU screens, fan cowlings, exhaust curbs, elevator penthouse, and roof access hatch cleanly framed uncropped in ext_09 and ext_10."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Deepened variegated russet-brown running-bond Purdue brick matching real 2026 photography across sunlit and shaded elevations, crisp Indiana limestone trim and coping, dark-bronze mullions, 260-tuft varied-scale 3-hue organic deciduous trees rooted cleanly in limestone-curbed square mulch planters, and dense multi-frond botanical foundation hedges."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight exterior shell across all 12 fresh post-save exterior renders (ext_01..12): zero exterior furniture pokes in ext_07 and ext_08 (0 exterior vertex pokes verified mathematically against exact GIS polygons), opaque upper corridor backing eliminating cross-wing grass sightlines, zero z-fighting, zero clipping."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All 8 occupied floor slabs match Purdue GIS elevations and exterior window tiers cleanly: 100% of L2 residential wings partitioned and furnished plus L3-L8 perimeter corridors/rooms partitioned; East Wing bedroom partitions align strictly with exterior brick piers (dead-center portrait window and sealed ceiling/wall seam in int_11); 0/773 partition-blocked windows; 100% uncropped ortho plans (cut_01, cut_02) and razor-clean bisect vertical section (cut_03)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete, evidence-faithful Purdue South Hall residential and Data Mine program across L1 and L2-L8: Grand Main Lobby & 24-Hr Front Desk (int_01), Smart Parcel Lockers cleanly against the solid West wall (int_02), Sushi Boss retail dining (int_03), The Data Mine Labs & glass-walled Corridor with unobstructed displays (int_04, int_05), Game & Esports Lounge (int_06), Community Kitchen (int_07), Central Laundry off sunlit windows behind quartz bulkhead (int_08), North Dining Link to Hillenbrand (int_09), L1 ADA Restroom (int_10), official Purdue Double and Triple rooms (int_11, int_14), Corner Social Lounge (int_12), and Music Practice Room (int_13)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Every signature space verified to 10/10 craft: Main Lobby matched 1:1 to purdue_southhall_mainfloor_2026.jpg with faceted sage-green & obsidian white-veined marble 24-Hr Front Desk, uniform dark-charcoal stone column plinths, coffered oak wall & slatted wood ceiling coffers (int_01); Sushi Boss with full-wall glossy forest-green subway tile, linear-LED dark-green fascia, dedicated SH_SushiBoss_POS checkout screen, sneeze guard & sushi/poke trays (int_03); Data Mine Lab 104 with clean whiteboard, dual JupyterLab displays & collaborative pods (int_04); Game & Esports Lounge with open mesh ping-pong net, racked pool table, RGB PCs & angled sofa cushions (int_06); Community Kitchen with visible recessed stainless sink/gooseneck faucet, subway backsplash, appliances, footrest stools & globe pendants (int_07); North Dining Link with crisp graphical gold arrow & North glass doors (int_09); textbook 4-wall subway-tiled ADA Restroom with crisp white recessed porcelain undermount sinks, soap pumps, visible stainless towel dispenser & waste bin, and floor-pilastered wide-open ADA stall exposing sculpted toilet, grab bars & TP dispenser (int_10); L2 Corner Social Lounge with unique Floor 2 Smart TV, dressed coffee table & leaning square cushions (int_12); and Music Practice Room with vertical acoustic oak wall slats, 88-key upright piano & forward-facing 'HAIL PURDUE!' sheet music stand (int_13)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "83/83 native invisible Cycles AREA lights (0 bad) paired with physical 2x2 ACT recessed LED troffers, linear LED strips, globe/drum pendants, and flush bedroom fixtures across every room and corridor; 20/20 packed RGBA textures; single-sheet Backfacing glazing yields clean outward views with zero indoor mirror artifacts and 0/773 blocked glazing."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_single.png",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_double.png",
+      "audit/south_hall/second_pass/sources/purdue_sh_room_triple.png",
+      "research/second_pass/buildings/south_hall/README.md",
+      "audit/south_hall/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/south_hall/second_pass/r03/cut_01_l1_podium_plan.png",
+      "audit/south_hall/second_pass/r03/cut_02_l2_residential_plan.png",
+      "audit/south_hall/second_pass/r03/cut_03_section_cutaway.png",
+      "audit/south_hall/second_pass/r03/int_01_l1_lobby_front_desk.png",
+      "audit/south_hall/second_pass/r03/int_02_l1_lobby_lounge_parcels.png",
+      "audit/south_hall/second_pass/r03/int_03_l1_sushi_boss.png",
+      "audit/south_hall/second_pass/r03/int_04_l1_datamine_lab104.png",
+      "audit/south_hall/second_pass/r03/int_05_l1_datamine_corridor.png",
+      "audit/south_hall/second_pass/r03/int_06_l1_game_esports_lounge.png",
+      "audit/south_hall/second_pass/r03/int_07_l1_community_kitchen.png",
+      "audit/south_hall/second_pass/r03/int_08_l1_laundry_room.png",
+      "audit/south_hall/second_pass/r03/int_09_l1_north_dining_link.png",
+      "audit/south_hall/second_pass/r03/int_10_l1_ada_restroom.png",
+      "audit/south_hall/second_pass/r03/int_11_l2_double_room.png",
+      "audit/south_hall/second_pass/r03/int_12_l2_corner_social_lounge.png",
+      "audit/south_hall/second_pass/r03/int_13_l2_music_practice.png",
+      "audit/south_hall/second_pass/r03/int_14_l2_triple_room.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/south_hall/second_pass/sources/purdue_southhall_exterior_construction_2026.jpg",
+    "audit/south_hall/second_pass/sources/purdue_southhall_mainfloor_2026.jpg",
+    "audit/south_hall/second_pass/sources/esri_aerial_gis_fid528_overlay.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_single.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_double.png",
+    "audit/south_hall/second_pass/sources/purdue_sh_room_triple.png",
+    "audit/south_hall/second_pass/sources/baseline_footprint_local_xy.json",
+    "audit/south_hall/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/south_hall/README.md"
+  ],
+  "reviewed_views": [
+    "audit/south_hall/second_pass/r03/ext_01_se_hero_macarthur.png",
+    "audit/south_hall/second_pass/r03/ext_02_east_macarthur_entry.png",
+    "audit/south_hall/second_pass/r03/ext_03_south_harrison_elev.png",
+    "audit/south_hall/second_pass/r03/ext_04_sw_diagonal_hero.png",
+    "audit/south_hall/second_pass/r03/ext_05_west_datamine_entry.png",
+    "audit/south_hall/second_pass/r03/ext_06_nw_north_link_hero.png",
+    "audit/south_hall/second_pass/r03/ext_07_ne_courtyard_hero.png",
+    "audit/south_hall/second_pass/r03/ext_08_north_elev.png",
+    "audit/south_hall/second_pass/r03/ext_09_aerial_se_iso.png",
+    "audit/south_hall/second_pass/r03/ext_10_aerial_nw_iso.png",
+    "audit/south_hall/second_pass/r03/ext_11_detail_corner_lounge.png",
+    "audit/south_hall/second_pass/r03/ext_12_detail_canopy_brick.png",
+    "audit/south_hall/second_pass/r03/cut_01_l1_podium_plan.png",
+    "audit/south_hall/second_pass/r03/cut_02_l2_residential_plan.png",
+    "audit/south_hall/second_pass/r03/cut_03_section_cutaway.png",
+    "audit/south_hall/second_pass/r03/int_01_l1_lobby_front_desk.png",
+    "audit/south_hall/second_pass/r03/int_02_l1_lobby_lounge_parcels.png",
+    "audit/south_hall/second_pass/r03/int_03_l1_sushi_boss.png",
+    "audit/south_hall/second_pass/r03/int_04_l1_datamine_lab104.png",
+    "audit/south_hall/second_pass/r03/int_05_l1_datamine_corridor.png",
+    "audit/south_hall/second_pass/r03/int_06_l1_game_esports_lounge.png",
+    "audit/south_hall/second_pass/r03/int_07_l1_community_kitchen.png",
+    "audit/south_hall/second_pass/r03/int_08_l1_laundry_room.png",
+    "audit/south_hall/second_pass/r03/int_09_l1_north_dining_link.png",
+    "audit/south_hall/second_pass/r03/int_10_l1_ada_restroom.png",
+    "audit/south_hall/second_pass/r03/int_11_l2_double_room.png",
+    "audit/south_hall/second_pass/r03/int_12_l2_corner_social_lounge.png",
+    "audit/south_hall/second_pass/r03/int_13_l2_music_practice.png",
+    "audit/south_hall/second_pass/r03/int_14_l2_triple_room.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking interior reconstruction note: Upper residential floors and secondary ground-floor amenity rooms without published public photos are plausible, evidence-consistent reconstructions calibrated directly to MSKTD's published Main Floor interior rendering and Purdue University Residences dimensioned room floor plans."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/south_hall.blend verified independently as 9232f01d62263ab5843bffa841080b3810fd3f663df2da63b8277adc8c6b4bf9 (6,108,226 bytes), exact match to r03/fresh_open_check.json and board #272."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 11 primary sources verified in audit/south_hall/second_pass/sources/ including purdue_southhall_exterior_construction_2026.jpg, purdue_southhall_mainfloor_2026.jpg, esri_aerial_gis_fid528_overlay.png, Purdue GIS FID 528, USGS 3DEP, and official Purdue Housing Single/Double/Triple room layouts."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All r01 and r02 findings (EXT-R1-1..3, INT-R1-1..4, TECH-R1-1, EXT-R2-1, INT-R2-1..3) are 100% resolved and visually verified across all 29 fresh post-save r03 renders with zero regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA 9232f01d62263ab5843bffa841080b3810fd3f663df2da63b8277adc8c6b4bf9 (12 meshes, 302,940 verts / 241,145 faces, 0 NaNs, 0/0 SAT overlaps, 0 exterior vertex pokes, 0/773 blocked exterior glazing outward AND 0/773 inward across all 5 interior meshes), AND 29/29 PNG renders strictly post-date saved .blend (+273.0s..+1552.3s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_south_hall, Collection Asset_south_hall, AssetRoot_south_hall at (0,0,0), 83/83 invisible native Cycles AREA lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 20/20 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Building-only local bounds X=[-73.546, 51.325], Y=[-53.997, 23.630], Z=[-0.060, 27.723] (overall X=[-73.546, 54.311], Y=[-58.537, 23.630], Z=[-0.060, 27.723] with perimeter plaza/planters) match modular/manifest.json and Purdue GIS FID 528 with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_se_hero_macarthur.png": "audit/south_hall/second_pass/r03/ext_01_se_hero_macarthur.png",
+    "02_ext_east_macarthur_entry.png": "audit/south_hall/second_pass/r03/ext_02_east_macarthur_entry.png",
+    "03_ext_sw_diagonal_hero.png": "audit/south_hall/second_pass/r03/ext_04_sw_diagonal_hero.png",
+    "04_ext_nw_north_link_hero.png": "audit/south_hall/second_pass/r03/ext_06_nw_north_link_hero.png",
+    "05_ext_ne_courtyard_hero.png": "audit/south_hall/second_pass/r03/ext_07_ne_courtyard_hero.png",
+    "06_ext_aerial_se_iso.png": "audit/south_hall/second_pass/r03/ext_09_aerial_se_iso.png",
+    "07_int_l1_lobby_front_desk.png": "audit/south_hall/second_pass/r03/int_01_l1_lobby_front_desk.png",
+    "08_int_l1_sushi_boss.png": "audit/south_hall/second_pass/r03/int_03_l1_sushi_boss.png",
+    "09_int_l1_datamine_lab104.png": "audit/south_hall/second_pass/r03/int_04_l1_datamine_lab104.png",
+    "10_int_l1_north_dining_link.png": "audit/south_hall/second_pass/r03/int_09_l1_north_dining_link.png",
+    "11_int_l2_corner_social_lounge.png": "audit/south_hall/second_pass/r03/int_12_l2_corner_social_lounge.png",
+    "12_cut_l2_residential_plan.png": "audit/south_hall/second_pass/r03/cut_02_l2_residential_plan.png"
+  },
+  "valid": true
+}
