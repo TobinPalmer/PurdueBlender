@@ -1,9 +1,9 @@
 {
   "building_id": "massing_smith_hall_4c2018f",
   "building_name": "Smith Hall (SMTH)",
-  "mode": "exterior_only",
-  "target_reference_condition": "Contemporary (2023-2026) 5-mass exterior state: 1913 R. P. Daggett 2-story hipped Main Block + 1913 1-story cross-hipped Creamery Wing + 1950 symmetrical NW & NE 1-story flat-roofed Wings + 1972 Scholer 2-story flat-roofed SW Food Sciences Wing, with modernized dark olive-bronze windows and terracotta/charcoal/white-TPO roofs.",
-  "distinct_viewpoint_count": 10,
+  "mode": "exterior_and_interior",
+  "target_reference_condition": "Contemporary (2023-2026) 5-mass exterior + Entomology interior state: 1913 R. P. Daggett 2-story hipped Main Block (1F+2F+Attic) + 1913 1-story cross-hipped Creamery Wing + 1950 Walter Scholer / Kuhne-Simmons NW & NE 1-story flat-roofed Wings (housing SMTH 108 205-seat lecture hall & Admin/Bug Barn) + 1972 Scholer SW high-bay 1F+West-Basement wing, with modernized dark olive-bronze windows and terracotta/charcoal/white-TPO roofs.",
+  "distinct_viewpoint_count": 15,
   "duplicate_or_derived_views_excluded_from_count": [
     "en.wikipedia File:Smith_Hall_3.jpg (cropped duplicate of VP-07 / S09 pbuildings/1301)",
     "audit/smith_hall/sources/purdue_events_entrance.jpg (960x639 downscaled copy of VP-01 / S04 1200x798 original)",
@@ -207,6 +207,100 @@
         "audit/massing_smith_hall_4c2018f/second_pass/sources/S03b_indiana_3dep_2018_lidar_sections.jpg"
       ],
       "visibility_limits": "Vertical North, East, and West facades are not resolved in near-nadir ortho."
+    },
+    {
+      "viewpoint_id": "VP-11",
+      "source_ids": ["S20", "S22"],
+      "description": "Ground-level leaf-off contemporary frontal view from Mitch Daniels Blvd sidewalk looking due South across North lawn at M4 (NW Wing), M1 (1913 Main Block), and M3 (NE Wing) with clear through-glazing interior visibility",
+      "camera_position_campus_m_est": [-267.5, -384.0, 2.2],
+      "heading_deg_est": 180.0,
+      "distance_m_est": 28.0,
+      "camera_height_above_local_grade_m_est": 1.65,
+      "perspective": "wide frontal ground view (leaf-off)",
+      "capture_date": "c. 2024-2026 early spring leaf-off (published 2026-03)",
+      "faces_covered": [
+        "1950 NW Wing North facade (E07: 4 of 5 bays visible, proving white upper spandrels & pale roller blinds match M3!)",
+        "1913 Main Block full 11-bay North facade (E09: SMTH2 glazed vestibule, 100% unblinded L2 central tripartite hall window showing 2F interior ceiling/wall, L1/L2 blind states)",
+        "1950 NE Wing North facade (E11: all 5 bays, white upper spandrels, pale roller shades) & West courtyard return (E10)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S20_oep_2026_north_front_leafoff_glazing.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S22_glazing_interior_diagnostics_composite.jpg"
+      ],
+      "visibility_limits": "Bare tree branches lightly cross M1 bays E2-E3 and W3; westernmost corner of M4 E07 cropped by evergreen."
+    },
+    {
+      "viewpoint_id": "VP-12",
+      "source_ids": ["S21"],
+      "description": "Close ground-level frontal South view from Smith Hall south parking lot looking due North at 1913 Creamery Wing South facade (E26, SMTH6) and 1950 NE Wing South wall (E18)",
+      "camera_position_campus_m_est": [-267.6, -464.5, 1.7],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 13.5,
+      "camera_height_above_local_grade_m_est": 1.55,
+      "perspective": "close frontal ground elevation",
+      "capture_date": "c. 2024-2026 (published 2026-03)",
+      "faces_covered": [
+        "1913 Creamery Wing South facade (E26: flush grade-level accessible door SMTH6 between yellow bollards, brick-infilled side bays, and olive-green steel exterior stair rising W-to-E to upper gable loft exit door)",
+        "1950 NE Wing South facade (E18 east end: dark-bronze 2x2 window, limestone sill, double limestone parapet fascia)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S21_oep_2026_south_creamery_entrance_smth6.jpg"
+      ],
+      "visibility_limits": "Parked cars screen base plinth of eastern E26 bays; M5 SW Wing lies just left of frame."
+    },
+    {
+      "viewpoint_id": "VP-13",
+      "source_ids": ["S23"],
+      "description": "Three interior eye-level views inside Entomology Student Success Studio (1950 Wing M3/M4 2-window North room)",
+      "camera_position_campus_m_est": [-237.0, -419.0, 2.5],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 4.5,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "interior multi-angle room views",
+      "capture_date": "c. 2024-2025",
+      "faces_covered": [
+        "Interior 1950 Wing structure & finishes: exposed white-painted concrete beam-and-slab ceiling, suspended linear louvered fixtures, off-white & butter-yellow painted CMU walls, flush oak door in black steel frame, 2-pane windows over cast-iron radiators, blue steel base cabinets, cream fume hood, and speckled cream VCT floor"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S23_entm_student_success_studio_composite.jpg"
+      ],
+      "visibility_limits": "Interior single-room scope."
+    },
+    {
+      "viewpoint_id": "VP-14",
+      "source_ids": ["S24"],
+      "description": "Interior eye-level view inside renovated Entomology teaching laboratory classroom (ENTM 22810 Forensics Lab)",
+      "camera_position_campus_m_est": [-258.0, -425.0, 6.4],
+      "heading_deg_est": 45.0,
+      "distance_m_est": 3.5,
+      "camera_height_above_local_grade_m_est": 1.55,
+      "perspective": "interior medium-close lab view",
+      "capture_date": "2025-10-29",
+      "faces_covered": [
+        "Interior renovated teaching laboratory: 2x4 white suspended acoustic tile ceiling with flat-panel LED troffers, safety-orange steel fume hood & cabinetry, cream storage lockers, and navy-partitioned lab benches"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S24_entm_teaching_lab_22810_forensics.jpg"
+      ],
+      "visibility_limits": "Students in foreground obscure lower bench bases."
+    },
+    {
+      "viewpoint_id": "VP-15",
+      "source_ids": ["S25"],
+      "description": "Interior views inside Purdue Entomological Research Collection (PERC, SMTH B22 West Basement)",
+      "camera_position_campus_m_est": [-295.0, -425.0, -1.2],
+      "heading_deg_est": 180.0,
+      "distance_m_est": 3.0,
+      "camera_height_above_local_grade_m_est": 1.55,
+      "perspective": "interior aisle & specimen-compactor views",
+      "capture_date": "c. 2023-2025 (published 2025-02)",
+      "faces_covered": [
+        "Interior PERC collection room (SMTH B22, documented below-grade scope exclusion): cream painted CMU walls, stained oak glazed door, open dark utility ceiling with 2x4 box luminaires, and grey steel high-density mobile compactor cabinets"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S25_perc_b22_insect_collection_composite.jpg"
+      ],
+      "visibility_limits": "Below-grade West Basement room (excluded from 3D mesh per sp_render min_z >= 0.00 m rule)."
     }
   ]
 }

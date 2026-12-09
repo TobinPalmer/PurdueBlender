@@ -5,8 +5,8 @@
     "William C. Smith Hall (Dairy Building / Purdue University Creamery, 1913-1969)"
   ],
   "address": "901 Mitch Daniels Blvd (formerly 901 W. State Street), West Lafayette, IN 47907-2089",
-  "compiled_at": "2026-12-08",
-  "mode": "exterior_only",
+  "compiled_at": "2026-12-09",
+  "mode": "exterior_and_interior",
   "coordinate_frame": "Campus world frame retained (kind=massing in modular/manifest.json; placement_transform=identity): metres, +X east, +Y north, +Z up. Origin (40.4274, -86.9137); X=(lon+86.9137)*111412.84*cos(radians(40.4274)), Y=(lat-40.4274)*111040.0. Global LiDAR ground median datum g_ref = 189.635 m NAVD88 (622.16 ft; GIS Elevation = 622.6 ft).",
   "sources": [
     {
@@ -373,12 +373,255 @@
         "type": "vector geospatial footprint & entrance coordinates"
       },
       "local_path": "audit/smith_hall/source_feature_249_raw.json"
+    },
+    {
+      "id": "S17",
+      "title": "Official Purdue University Smith Hall (SMTH) First Floor Architectural Plan (Sheet 2 of 3, Scale 1/16 in = 1 ft, Page 66, Code 36) & GIS FID 249 Registered Campus-Metre Overlay",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/smth/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/smth-1-scaled.png",
+      "provider": "Purdue University Office of Emergency Preparedness (OEP) / Physical Facilities Space Management",
+      "author": "Purdue University Physical Facilities",
+      "license": "Public official university life-safety & space documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-03-31 / rev. 2026-07-21",
+      "faces_shown": [
+        "interior_first_floor_complete (all 5 masses M1-M5: corridors 1H01-1H10, 6 stairs 1S01-1S06, Passenger Elevator 1E01, West Basement Elevator 1E02, AED #1 location, Restrooms 109 & 110 (H), SMTH 108 Lecture Hall, SMTH 118 Classroom, 127 Entomology Main Office, 124 Boiler Bug Barn, 131 Conf Room, 100-135 M1 offices/labs, 150-160 M2 Creamery labs, 170-183 M5 labs & 177G dock)"
+      ],
+      "viewpoint_approx": {
+        "type": "scaled architectural floor plan (1/16 in = 1 ft; registered to GIS FID 249 across 18 outer corners with RMSE = 0.68 m)"
+      },
+      "local_path": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S17_oep_smth_first_floor_plan_sheet2of3.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S17b_smth_floor1_gis_registered_north_up.jpg"
+      ],
+      "size_px": [[2000, 1562], [1496, 1547]],
+      "bytes": [306070, 322341],
+      "sha256": [
+        "5dd80e7bb129e1c4d4512e00bcea99933a460008c960dec8aafbc73078303e2f",
+        "db5cc6664a710e83d46f3bcae29a7814987c45b93ee7d6fd58afc0acacbf6e47"
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Purdue Office of the Registrar Official Seating Chart & AV Equipment Schedule for SMTH 108 Tiered Lecture Hall",
+      "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/smth-108/",
+      "image_url": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/SMTH-108-seating-chart.png",
+      "provider": "Purdue University Office of the Registrar",
+      "author": "Purdue Office of the Registrar",
+      "license": "Public official Purdue scheduling documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-07",
+      "faces_shown": [
+        "interior_1f_smth_108_auditorium (15 tiered rows A-O split by central aisle into 2 banks of 7 seats [1-7 & 8-14] in Rows A-N [196 seats] + Row O [O1-O4 & O5-O9 = 9 seats] = 205 total stations, 19 left-handed stations in red, 117 exam capacity, 20-ft chalkboard, dual AV screens & dual document cameras/projectors)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-296.8, -421.9, 3.0],
+        "type": "seating plan diagram"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S18_registrar_smth_108_seating_chart.jpg",
+      "size_px": [974, 817],
+      "bytes": 126028,
+      "sha256": "9e207db5d45eb137b2e8f81728ac945c1e8bf5c330de67e47fefef706d7684ca"
+    },
+    {
+      "id": "S19",
+      "title": "1951 Library of Congress Sanborn Fire Insurance Map of West Lafayette, IN (Sheet 65, 02386_1951-0065) — Full-Resolution Smith Hall Structural Plan",
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0065/3280,300,1300,1300/full/0/default.jpg",
+      "citation_url": "https://www.loc.gov/item/sanborn02386_006/",
+      "provider": "Library of Congress Geography and Map Division (Sanborn Map Company, 1951 revision)",
+      "author": "Sanborn Map Company",
+      "license": "Public domain (U.S. Library of Congress)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1951",
+      "faces_shown": [
+        "interior_structural_skeleton (M1 2-story 24 ft brick block w/ '12 / 16' in. walls & 'CONC. FLS'; M3 & M4 1949 1-story+basement 'CONC. FR., FL. & R'F.' w/ 'CIN. BL. BR. FACED CURTAIN WALLS', 1H04/1H10 corridors & undivided SMTH 108 auditorium; M2 1-story 12 ft 'CREAMERY CONC. FL'R.', '10 TON ICE MACH.' & SE freight elevator shaft [X])"
+      ],
+      "viewpoint_approx": {
+        "type": "scaled fire-insurance architectural plan (100 ft = 1 inch)"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S19_loc_sanborn_1951_sheet65_smith_hall.jpg",
+      "size_px": [1300, 1300],
+      "bytes": 187739,
+      "sha256": "87b3484ddbc751eaf8d42b6a144ad6b44151d66162a57f874232d5bd9656c35b"
+    },
+    {
+      "id": "S20",
+      "title": "Purdue OEP 2026 Contemporary Leaf-Off Frontal Photograph of Smith Hall North Elevation (M4 + M1 + M3) & Through-Glazing Interior Visibility",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/smth/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/Smith-Hall.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness (OEP)",
+      "author": "Purdue University OEP",
+      "license": "Purdue University copyright (official public BEP building reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2024-2026 early spring leaf-off (published 2026-03-31)",
+      "faces_shown": [
+        "North elevation across M4 (E07), M1 (E09), and M3 (E11): proves M4 carries matching white upper spandrels, SMTH2 portal opens into lit 1H02 vestibule, and 2F central Bay N-C6 tripartite window is 100% unblinded showing the 2F stair/elevator hall interior"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-267.5, -384.0, 2.2],
+        "heading_deg": 180,
+        "type": "ground wide frontal view looking due South"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S20_oep_2026_north_front_leafoff_glazing.jpg",
+      "size_px": [1920, 1440],
+      "bytes": 762379,
+      "sha256": "a0912ac52b98a4f3013404cd69857127d5fa06d0fa95710a569b3c23ba6f899d"
+    },
+    {
+      "id": "S21",
+      "title": "Purdue OEP 2026 Close Frontal Photograph of Smith Hall South Creamery Facade (E26, SMTH6), Exterior Loft Stair & M3 SE Wall (E18)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/smth/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/south_entrance.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness (OEP)",
+      "author": "Purdue University OEP",
+      "license": "Purdue University copyright (official public BEP building reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2024-2026 (published 2026-03-31)",
+      "faces_shown": [
+        "1913 Creamery Wing South facade (E26: flush grade-level dark-framed glazed accessible door SMTH6 between yellow bollards, brick-infilled side bays, and olive-green steel exterior stair rising W-to-E to upper gable loft exit door)",
+        "1950 NE Wing South wall (E18 east bay: dark-bronze 2x2 window, limestone sill, double limestone parapet fascia)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-267.6, -464.5, 1.7],
+        "heading_deg": 0,
+        "type": "ground close frontal view looking due North"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S21_oep_2026_south_creamery_entrance_smth6.jpg",
+      "size_px": [1920, 1440],
+      "bytes": 539047,
+      "sha256": "62d948038248772e14f77de2cb1af783efefac11832d18e87a910a8a5606e50b"
+    },
+    {
+      "id": "S22",
+      "title": "Exterior-Through-Glazing Interior Visibility Diagnostic Sheet (Derived from S04, S20 & S21)",
+      "url": [
+        "https://localist-images.azureedge.net/photos/40247442357223/original/3d420f77d630918299df3e69bf06c2e7e594bd28.jpg",
+        "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/Smith-Hall.jpg",
+        "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/south_entrance.jpg"
+      ],
+      "provider": "Purdue University (shadow-lifted research diagnostic sheet)",
+      "author": "Purdue University (compiled for glazing inspection)",
+      "license": "Diagnostic crops of official public Purdue photographs",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-2026",
+      "faces_shown": [
+        "interior_through_glazing (A: S04 North portal brick reveal & L2 tripartite sash; B: S20 unblinded L2 tripartite hall interior & SMTH2 vestibule; C: S20 M4 & M3 white spandrels + pale blinds/clear rooms)"
+      ],
+      "viewpoint_approx": {
+        "type": "multi-panel glazing diagnostic sheet"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S22_glazing_interior_diagnostics_composite.jpg",
+      "size_px": [1620, 740],
+      "bytes": 294445,
+      "sha256": "d88d65e46163d316c00f514c16f8848a354381b9b3cefd2e376a65be9b8879dc"
+    },
+    {
+      "id": "S23",
+      "title": "Purdue Department of Entomology Contemporary Interior Photographs of Student Success Studio / Lounge inside Smith Hall (1950 Wing)",
+      "url": "https://ag.purdue.edu/department/entm/student-life.html",
+      "image_url": [
+        "https://ag.purdue.edu/department/entm/_media/student-life/student-lounge1.jpg",
+        "https://ag.purdue.edu/department/entm/_media/student-life/student-lounge4.jpg",
+        "https://ag.purdue.edu/department/entm/_media/student-life/student-lounge2.jpg"
+      ],
+      "provider": "Purdue University College of Agriculture, Department of Entomology",
+      "author": "Purdue Agricultural Communications / Entomology",
+      "license": "Purdue University copyright (public departmental reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2024-2025",
+      "faces_shown": [
+        "interior_1f_1950_wing_student_studio (exposed white-painted reinforced-concrete beam-and-slab ceiling, suspended linear louvered fixtures, off-white & butter-yellow painted CMU walls, flush natural oak door in black steel frame, 2-pane windows over cast-iron radiators, robin's-egg blue steel base cabinets w/ stainless sink, cream fume hood, insect mural, and speckled cream VCT floor w/ black cove base)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-237.0, -419.0, 2.5],
+        "type": "3-panel interior room composite"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S23_entm_student_success_studio_composite.jpg",
+      "size_px": [1620, 445],
+      "bytes": 180448,
+      "sha256": "c3c5a4188dae33cc2ff9a2a3739d21ff3bee3323ad3c20eb674db9f1b7d026f2"
+    },
+    {
+      "id": "S24",
+      "title": "Purdue Department of Entomology Teaching Laboratory Classroom Interior Photograph (ENTM 22810 Forensics Lab)",
+      "url": "https://ag.purdue.edu/department/entm/student-life.html",
+      "image_url": "https://ag.purdue.edu/department/entm/_media/student-life/20251029_entm-22810_jc0060.jpg",
+      "provider": "Purdue University College of Agriculture, Department of Entomology",
+      "author": "Purdue Agricultural Communications",
+      "license": "Purdue University copyright (public departmental reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2025-10-29",
+      "faces_shown": [
+        "interior_teaching_lab (white 2x4 suspended acoustic tile ceiling w/ flat-panel LED troffers, safety-orange steel fume hood & base cabinetry, cream metal storage lockers, projection screen, and dark-navy partitioned lab benches)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-258.0, -425.0, 6.4],
+        "type": "interior medium-close lab photograph"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S24_entm_teaching_lab_22810_forensics.jpg",
+      "size_px": [1200, 800],
+      "bytes": 144981,
+      "sha256": "d27bf595e2453d44e0a3fefbcbd2165f19b584ba6531810a216c81a7c595fe6d"
+    },
+    {
+      "id": "S25",
+      "title": "Purdue Entomological Research Collection (PERC, SMTH B22 West Basement) Interior Specimen Compactor & Aisle Composite",
+      "url": "https://ag.purdue.edu/department/entm/perc/index.html",
+      "image_url": [
+        "https://ag.purdue.edu/news/department/entm/2025/02/_media/perc-banner.jpg",
+        "https://ag.purdue.edu/department/entm/perc/_media/img_0830.jpg",
+        "https://ag.purdue.edu/department/entm/perc/_media/img_0788.jpg"
+      ],
+      "provider": "Purdue University College of Agriculture, PERC",
+      "author": "Purdue Agricultural Communications",
+      "license": "Purdue University copyright (public departmental reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2023-2025 (banner published 2025-02)",
+      "faces_shown": [
+        "interior_west_basement_perc_b22 (cream painted CMU walls, stained oak glazed door, open dark utility ceiling w/ 2x4 box luminaires, grey steel high-density mobile compactor cabinets installed 1998, and oak Cornell insect drawers)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-295.0, -425.0, -1.2],
+        "type": "3-panel interior collection composite (documented below-grade scope exclusion)"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S25_perc_b22_insect_collection_composite.jpg",
+      "size_px": [1610, 475],
+      "bytes": 137541,
+      "sha256": "968460ed6193ca951e90e4e834748f593adda47d186fcde1702829f7f3c910ad"
+    },
+    {
+      "id": "S26",
+      "title": "Archival 1950s Purdue Creamery Interior Photographs inside Smith Hall (Purdue e-Archives psd:3560 Milk-Bottling Plant & Purdue Alumnus Retail Sales Counter)",
+      "url": [
+        "https://earchives.lib.purdue.edu/digital/collection/psd/id/3560",
+        "https://purduealumnus.org/150_fa19_gone_creamery/"
+      ],
+      "image_url": [
+        "https://earchives.lib.purdue.edu/digital/iiif/2/psd:3560/full/1200,/0/default.jpg",
+        "https://www.purduealumnus.org/wp-content/uploads/150_FA19_Gone_Creamery.jpg"
+      ],
+      "provider": "Purdue University Libraries e-Archives (Collection psd) & Purdue Alumni Association",
+      "author": "Purdue Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1950 (psd:3560) & c. 1948-1955 (retail counter)",
+      "faces_shown": [
+        "interior_historic_creamery_m2 (red-brown quarry-tile plant floor, multi-pane windows w/ horizontal venetian blinds, glazed double wood-and-glass interior doors w/ transom, marble retail pass-through counter w/ oak roll-up shutter)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-267.5, -444.0, 2.0],
+        "type": "2-panel archival interior composite"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S26_archival_creamery_interiors_1950s_composite.jpg",
+      "size_px": [1605, 640],
+      "bytes": 239744,
+      "sha256": "e91459ac7fa53e39f6890434033326a978dca867380b6035164d2f0b3c7743f3"
     }
   ],
   "exhausted_or_negative_searches": [
     "Wikimedia Commons API geosearch (450 m radius around 40.42345, -86.91685) & Category:Purdue_University: 0 files depicting post-1972 Smith Hall (en.wikipedia File:Smith_Hall_3.jpg confirmed to be a 1913 crop of pbuildings/1301).",
-    "Flickr public feeds (tags purdue+smith, purdue+entomology, courthouselover NSID 99491151@N00 westlafayette/tippecanoecounty): 0 exterior photos of Smith Hall (english106/4357601664 shows an interior yellow glazed-tile basement/ground corridor; bug_girl/15816363094 shows interior Bug Barn).",
-    "Purdue Stories & Purdue Alumnus WP-JSON media APIs: 4 historic interior Purdue Creamery counter/churn photos (150_FA19_Gone_Creamery.jpg, Creamery2.jpg), 0 post-1972 exterior facades.",
-    "Purdue Entomology (ag.purdue.edu/department/entm/) & SMTH Building Emergency Plan (purdue.edu/operations/emergency-preparedness/smth/): confirms address 901 Mitch Daniels Blvd, EAA in South parking lot, and rooms B22/G079/100/108/124/127/174/178; CAD floor-plan PDFs require Purdue login."
+    "Flickr public feeds (tags purdue+smith, purdue+entomology): bug_girl/15816363094 shows a close tabletop tarantula molt in SMTH 124 Bug Barn; english106/4357601664 ('tunnel vision') was verified via Flickr tags ('mccutcheon', 'tunnel') and sibling uploads by author 'smith' to be a McCutcheon residence-hall tunnel, NOT Smith Hall, and is explicitly excluded.",
+    "Purdue OEP SMTH BEP (purdue.edu/operations/emergency-preparedness/smth/): embeds Official First Floor Plan Sheet 2 of 3 (smth-1-scaled.png, S17), North front photo (S20), and South Creamery photo (S21); Sheet 1 of 3 (Basements) and Sheet 3 of 3 (M1 Second Floor) are not publicly linked on the BEP page (wp-json/wp/v2/media returns HTTP 401), and GIS Floorplans points to internal LAN path G:\\GIS\\web_pages\\html_pages\\SMTH.html.",
+    "Purdue Registrar Seating Charts (purdue.edu/registrar/faculty-staff/scheduling/seating-charts/): publishes full 205-seat diagram for SMTH 108 (S18); flat/medium classrooms SMTH 118, SMTH 201, SMTH 202, and SMTH 208 return HTTP 404 (seating charts published only for large fixed-seating lecture halls)."
   ]
 }

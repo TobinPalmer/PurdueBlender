@@ -1,10 +1,10 @@
 # Smith Hall (`massing_smith_hall_4c2018f`) — Second-Pass Exterior Research Dossier
 
 - **Queue rank:** 70 · **Stable ID:** `massing_smith_hall_4c2018f` · **Second-pass owner:** Rossen
-- **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6 & `SESSION_2026-12-08.md` §A/§C)
+- **Mode:** `exterior_and_interior` (`AGENT.md` 10/10 Exterior + Interior target; extended with full second-pass interior dossier [interior_layout.md](interior_layout.md) on 2026-12-09)
 - **Official Purdue GIS identity:** `BuildingShapesZip4` Feature `FID = 249` (`BuildingShapes_view` `FID = 572`), code **`SMTH`**, building number `1195` (`4000-WADM-1195`), **Smith Hall** (historically **William C. Smith Hall** / **Dairy Building** / **Purdue University Creamery**), **901 Mitch Daniels Boulevard** (formerly **901 West State Street**), West Lafayette, IN 47907-2089.
 - **Dossier date:** 2026-12-08 · **Status:** Construction-ready exterior dossier with explicit `Measured` vs. `Photo-calibrated` vs. `Estimated` classifications and a bounded gap register (§8).
-- **Companion files:** [coverage_matrix.md](coverage_matrix.md), [viewpoint_log.json](viewpoint_log.json), [discrepancy_checklist.md](discrepancy_checklist.md), [research_report.md](research_report.md), and [reference_index.json](../../../../audit/massing_smith_hall_4c2018f/second_pass/reference_index.json) (`S01`–`S16`).
+- **Companion files:** [interior_layout.md](interior_layout.md), [coverage_matrix.md](coverage_matrix.md), [viewpoint_log.json](viewpoint_log.json) (`VP-01`–`VP-12`), [discrepancy_checklist.md](discrepancy_checklist.md), [research_report.md](research_report.md), and [reference_index.json](../../../../audit/massing_smith_hall_4c2018f/second_pass/reference_index.json) (`S01`–`S26`).
 
 ---
 
@@ -208,13 +208,13 @@ Photographic color references below are **uncalibrated daylight visual estimates
 
 ---
 
-## 7. Exterior-Only Mode: Interior Evidence Note & Glazing Support (`AGENT_BRIEF.md` §1.6)
+## 7. Second-Pass Interior Layout Cross-Reference & Glazing Coordination (`interior_layout.md`)
 
-Per `AGENT_BRIEF.md` §1.6 (`mode: "exterior_only"`), interior layout research and `interior_layout.md` are **out of scope**. For the project's campus-wide interior inventory:
-- **Current Baseline Asset Interior Status:** `none` — `modular/buildings/massing_smith_hall_4c2018f.blend` contains a single hollow exterior shell object (`'Smith Hall'`) with zero interior floors, rooms, or backing planes.
-- **Public Interior Evidence Identified (Not Modeled in Exterior-Only Pass):**
-  - Purdue Entomology & BEP pages document **Basement** (`SMTH B22` PERC insect collection; yellow glazed structural-tile corridor in Flickr `english106/4357601664`), **Ground/First Floor** (`G079`, `100/127` Entomology Main Office, `108` Classroom, `124` Boiler Bug Barn outreach zoo in Flickr `bug_girl/15816363094`, `174/178` renovated 2004 labs per `bot/31131`, and J. J. Davis 2008 dedication plaque), plus historic 1950s Purdue Creamery sales counter photos (`purduealumnus.org` `150_FA19_Gone_Creamery.jpg`). Public CAD floor-plan PDFs on the Purdue BEP portal require university authentication.
-- **Required Exterior Glazing Support (`AGENT_BRIEF.md` §1.6):** Even in `exterior_only` mode, what appears behind glass in exterior renders is graded. The modeler must place **interior floor/ceiling slabs aligned strictly with the spandrel zones** (`L1 slab Z = +0.62 m`, `L1 ceiling plenum Z = +3.47..+4.20 m` behind `M1`/`M3`/`M4` opaque upper spandrel panels, `L2 slab Z = +4.89 m`, `L2 ceiling Z = +8.15 m`) plus matte neutral interior backing walls/blinds so **no slab ever cuts across clear vision glass** and **no black voids or light leaks** appear.
+Full second-pass interior evidence (`S17`–`S26`) is documented in **[interior_layout.md](interior_layout.md)**:
+- **Current Baseline Asset Interior Status:** `none` — `modular/buildings/massing_smith_hall_4c2018f.blend` contains a single hollow exterior shell object (`'Smith Hall'`) with zero interior floors, rooms, stairs, or backing planes.
+- **Authoritative Interior Evidence Added (`2026-12-09`):**
+  - **Official Purdue `FIRST FLOOR PLAN` (`Sheet 2 of 3`, `1/16" = 1'-0"`, `S17/S17b`, registered to GIS `FID 249` with `RMSE = 0.68 m`)**, **Purdue Registrar `SMTH 108` Seating Chart (`S18`: `205` stations across `15` tiered rows `A–O`)**, **1951 LOC Sanborn `Sheet 65` (`S19`)**, **2026 OEP BEP (`S16` + contemporary leaf-off North photo `S20` & South Creamery photo `S21`)**, and **contemporary Entomology interior photos (`S23` Student Success Studio, `S24` Teaching Lab, `S25` `PERC B22`, plus `S26` 1950s Creamery)**. *(Note: Flickr `english106/4357601664` was verified via its Flickr metadata tags `mccutcheon + tunnel` and photographer surname `smith` to be a residence-hall tunnel, not Smith Hall, and is excluded.)*
+  - **Key Exterior–Interior Reconciliations (`S16, S17, S21`):** (1) `S21` (`south_entrance.jpg`) directly photographs `M2` South wall `E26`, showing `SMTH6` flush at grade between yellow bollards, brick-infilled side bays, and an olive-green exterior steel stair ascending W-to-E to an upper gable loft door (`threshold Z ≈ +4.0 m`); (2) `S16` BEP + `S17` prove `M5` (`1972 SW Wing`, `+6.62 m` roof) consists of **West Basement (`B70–B83`) + a single high-bay First Floor (`170–183`)** (`elevator 1E02 goes only between 1F and West Basement`), while occupied **Second Floor (`200s`, incl. `SMTH 202 & 208`) exists solely inside `M1` (`FFL_2 = +4.85 m`, ceiling `+8.25 m`)**.
 
 ---
 
