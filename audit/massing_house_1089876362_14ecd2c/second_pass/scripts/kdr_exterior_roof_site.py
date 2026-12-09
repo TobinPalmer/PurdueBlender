@@ -35,7 +35,7 @@ def _gable_prism(mb, v_out, v_in, u0, u1, z_base, z_peak, mk_out="stucco", mk_in
         else:
             mb.quad((ua, v_in, za), (ua, v_out, za), (ub, v_out, zb), (ub, v_in, zb), "timber")
 
-def _sloped_roof_slab(mb, u0, z0, u1, z1, v0, v1, thick=0.22, mk_top="slate", mk_bot="timber"):
+def _sloped_roof_slab(mb, u0, z0, u1, z1, v0, v1, thick=0.22, mk_top="slate", mk_bot="timber", mk_edge="slate"):
     """Sloped roof deck slab running along V from v0..v1 between (u0,z0) and (u1,z1)."""
     du, dz = u1 - u0, z1 - z0
     L = math.hypot(du, dz)
@@ -43,7 +43,7 @@ def _sloped_roof_slab(mb, u0, z0, u1, z1, v0, v1, thick=0.22, mk_top="slate", mk
     nu, nz = -dz / L, du / L
     if nz < 0:
         nu, nz = -nu, -nz
-    # Top face
+    # Top face (mk_top), bottom interior ceiling face (mk_bot), 4 perimeter edges (mk_edge -> ZERO pale seam lines!)
     p00 = (u0, v0, z0); p10 = (u1, v0, z1); p11 = (u1, v1, z1); p01 = (u0, v1, z0)
     b00 = (u0 - nu * thick, v0, z0 - nz * thick)
     b10 = (u1 - nu * thick, v0, z1 - nz * thick)
@@ -52,17 +52,17 @@ def _sloped_roof_slab(mb, u0, z0, u1, z1, v0, v1, thick=0.22, mk_top="slate", mk
     if u1 > u0:
         mb.quad(p00, p10, p11, p01, mk_top)
         mb.quad(b01, b11, b10, b00, mk_bot)
-        mb.quad(b00, b10, p10, p00, mk_bot)
-        mb.quad(b11, b01, p01, p11, mk_bot)
-        mb.quad(b01, b00, p00, p01, mk_bot)
-        mb.quad(b10, b11, p11, p10, mk_bot)
+        mb.quad(b00, b10, p10, p00, mk_edge)
+        mb.quad(b11, b01, p01, p11, mk_edge)
+        mb.quad(b01, b00, p00, p01, mk_edge)
+        mb.quad(b10, b11, p11, p10, mk_edge)
     else:
         mb.quad(p10, p00, p01, p11, mk_top)
         mb.quad(b11, b01, b00, b10, mk_bot)
-        mb.quad(b10, b00, p00, p10, mk_bot)
-        mb.quad(b01, b11, p11, p01, mk_bot)
-        mb.quad(b00, b01, p01, p00, mk_bot)
-        mb.quad(b11, b10, p10, p11, mk_bot)
+        mb.quad(b10, b00, p00, p10, mk_edge)
+        mb.quad(b01, b11, p11, p01, mk_edge)
+        mb.quad(b00, b01, p01, p00, mk_edge)
+        mb.quad(b11, b10, p10, p11, mk_edge)
 
 def _add_dormer(mb, gl, u_face, v_ctr, width, depth, z_base, z_eave, z_peak, side="W"):
     """Build crisp hipped-roof charcoal-slate Tudor dormer with framed paired window & single-sheet glass."""
@@ -99,30 +99,30 @@ def _add_dormer(mb, gl, u_face, v_ctr, width, depth, z_base, z_eave, z_peak, sid
         mb.quad(p_fr, p_br, p_pk2, p_pk1, "slate")
         mb.quad(p_fl, p_bl, p_br, p_fr, "timber")
 
-def _add_organic_shrub(mb, cu, cv, z0, rad=0.58, h=0.72, seed=1):
-    """Lush organic multi-frond 3D boxwood/yew shrub cluster (34 varied angled leafy cards & boughs — ZERO blocky prisms!)."""
+def _add_organic_shrub(mb, cu, cv, z0, rad=0.72, h=0.88, seed=1):
+    """Lush dense multi-frond 3D evergreen foundation shrub mound (84 varied 3-hue fronds + mulch bed)."""
     rng = random.Random(seed)
-    # Dark woody core stem
-    mb.cyl_z(cu, cv, z0, z0 + h * 0.35, 0.055, 0.035, segs=6, mk="walnut")
-    for i in range(34):
+    # Grounded dark soil/mulch collar + inner woody branches
+    mb.cyl_z(cu, cv, z0 - 0.015, z0 + 0.035, rad * 0.85, rad * 0.72, segs=12, mk="walnut")
+    mb.cyl_z(cu, cv, z0 + 0.036, z0 + h * 0.42, 0.065, 0.035, segs=6, mk="walnut")
+    for i in range(84):
         ang = rng.uniform(0, 2 * math.pi)
-        el = rng.uniform(0.10, 0.88)
-        rr = rad * (0.25 + 0.72 * math.sin(el * math.pi)) * rng.uniform(0.55, 1.0)
-        zz = z0 + 0.08 + el * h * 0.85
-        lu = cu + rr * math.cos(ang); lv = cv + rr * math.sin(ang)
-        sz = rng.uniform(0.11, 0.20)
-        mk = "foliage_dk" if (i % 3 != 0) else "foliage_lt"
-        # Tilted organic 3D diamond frond leaf cluster (2 crossed angled leaf blades!)
+        el = rng.uniform(0.06, 0.94)
+        shell_r = rad * (0.28 + 0.72 * math.sin(el * math.pi)) * rng.uniform(0.45, 1.04)
+        zz = z0 + 0.06 + el * h * 0.90
+        lu = cu + shell_r * math.cos(ang); lv = cv + shell_r * math.sin(ang)
+        sz = rng.uniform(0.13, 0.23)
+        mk = ("foliage_dk", "foliage_mid", "foliage_lt")[i % 3]
         ca, sa = math.cos(ang), math.sin(ang)
-        p0 = (lu - sz * ca, lv - sz * sa, zz - sz * 0.35)
-        p1 = (lu - sz * 0.55 * sa, lv + sz * 0.55 * ca, zz + sz * 0.15)
-        p2 = (lu + sz * ca, lv + sz * sa, zz + sz * 0.55)
-        p3 = (lu + sz * 0.55 * sa, lv - sz * 0.55 * ca, zz + sz * 0.15)
+        p0 = (lu - sz * ca, lv - sz * sa, zz - sz * 0.30)
+        p1 = (lu - sz * 0.60 * sa, lv + sz * 0.60 * ca, zz + sz * 0.16)
+        p2 = (lu + sz * ca, lv + sz * sa, zz + sz * 0.56)
+        p3 = (lu + sz * 0.60 * sa, lv - sz * 0.60 * ca, zz + sz * 0.16)
         mb.quad(p0, p1, p2, p3, mk)
-        q0 = (lu - sz * 0.7 * sa, lv + sz * 0.7 * ca, zz - sz * 0.25)
-        q1 = (lu + sz * 0.7 * ca, lv + sz * 0.7 * sa, zz + sz * 0.20)
-        q2 = (lu + sz * 0.7 * sa, lv - sz * 0.7 * ca, zz + sz * 0.60)
-        q3 = (lu - sz * 0.7 * ca, lv - sz * 0.7 * sa, zz + sz * 0.20)
+        q0 = (lu - sz * 0.72 * sa, lv + sz * 0.72 * ca, zz - sz * 0.22)
+        q1 = (lu + sz * 0.72 * ca, lv + sz * 0.72 * sa, zz + sz * 0.22)
+        q2 = (lu + sz * 0.72 * sa, lv - sz * 0.72 * ca, zz + sz * 0.62)
+        q3 = (lu - sz * 0.72 * ca, lv - sz * 0.72 * sa, zz + sz * 0.22)
         mb.quad(q0, q1, q2, q3, mk)
 
 def build_exterior_roof_and_site(mats, col, root, gl_mesh_obj=None):
@@ -142,20 +142,20 @@ def build_exterior_roof_and_site(mats, col, root, gl_mesh_obj=None):
     w_gaps = [(-3.45, -1.75), (-0.20, 1.50), (3.05, 4.75)]
     cur_v = v0_r
     for ga, gb in w_gaps:
-        _sloped_roof_slab(mb, U_W_MAIN - ov_u, 6.72, U_CROWN0, Z_RIDGE, cur_v, ga - 0.002, thick=0.22, mk_bot="plaster")
+        _sloped_roof_slab(mb, U_W_MAIN - ov_u, 6.72, U_CROWN0, Z_RIDGE, cur_v, ga - 0.0005, thick=0.22, mk_bot="plaster")
         # Extend lower roof apron up to dormer sill (u=-4.42, z=7.68) -> ZERO attic floor peek & ZERO blocked glass!
         _sloped_roof_slab(mb, U_W_MAIN - ov_u, 6.72, -4.42, 7.68, ga, gb, thick=0.22, mk_bot="plaster")
         _sloped_roof_slab(mb, w_u_at(8.56), 8.56, U_CROWN0, Z_RIDGE, ga, gb, thick=0.22, mk_bot="plaster")
-        cur_v = gb + 0.002
+        cur_v = gb + 0.0005
     _sloped_roof_slab(mb, U_W_MAIN - ov_u, 6.72, U_CROWN0, Z_RIDGE, cur_v, v1_r, thick=0.22, mk_bot="plaster")
 
     e_gaps = [(-6.40, -4.00), (-0.55, 1.85), (5.30, 7.70)]
     cur_v = v0_r
     for ga, gb in e_gaps:
-        _sloped_roof_slab(mb, U_CROWN1, Z_RIDGE, U_E + ov_u, 6.72, cur_v, ga - 0.002, thick=0.22, mk_bot="plaster")
+        _sloped_roof_slab(mb, U_CROWN1, Z_RIDGE, U_E + ov_u, 6.72, cur_v, ga - 0.0005, thick=0.22, mk_bot="plaster")
         _sloped_roof_slab(mb, 5.12, 7.74, U_E + ov_u, 6.72, ga, gb, thick=0.22, mk_bot="plaster")
         _sloped_roof_slab(mb, U_CROWN1, Z_RIDGE, e_u_at(8.78), 8.78, ga, gb, thick=0.22, mk_bot="plaster")
-        cur_v = gb + 0.002
+        cur_v = gb + 0.0005
     _sloped_roof_slab(mb, U_CROWN1, Z_RIDGE, U_E + ov_u, 6.72, cur_v, v1_r, thick=0.22, mk_bot="plaster")
 
     # Flat dark EPDM crown deck spanning between slopes (Z=9.64..9.86)
@@ -168,30 +168,38 @@ def build_exterior_roof_and_site(mats, col, root, gl_mesh_obj=None):
     # Main North Gable End (v = V_N_MAIN = +11.50): cut walkable F2 Executive Office archway + attic window opening!
     mb.wall_with_holes("V", V_N_MAIN - T_WALL, T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F1 + 0.005, Z_F2 - 0.005,
                        [(-0.45, 0.95, Z_F1 + 0.01, Z_F1 + 2.28)], "stucco", "plaster", out_side="+", mk_jamb="oak_trim")
-    # Attic trapezoidal gable STRICTLY inside the 42-deg roof slopes (attic window shifted 0.40m East -> ZERO roof edge poke!)
-    _gable_prism(mb, V_N_MAIN, V_N_MAIN - T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F2 + 0.005, 7.646, "stucco", "plaster", u_c0=-4.30, u_c1=5.45)
-    mb.wall_with_holes("V", V_N_MAIN - T_WALL, T_WALL, -3.50, 4.55, 7.65, 8.60, [(-3.00, -1.90, 7.654, 8.596)], "stucco", "plaster", out_side="+", mk_jamb="timber")
-    for ua, ub, uc in [(-4.30, -3.506, -3.506), (4.556, 5.45, 4.556)]:
+    # Attic trapezoidal gable STRICTLY inside the 42-deg roof slopes (ZERO West/East corner pokethrough!)
+    _gable_prism(mb, V_N_MAIN, V_N_MAIN - T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F2 + 0.005, 7.646, "stucco", "plaster", u_c0=-4.42, u_c1=5.38)
+    mb.wall_with_holes("V", V_N_MAIN - T_WALL, T_WALL, -3.18, 4.25, 7.65, 8.60, [(-2.75, -1.65, 7.654, 8.596)], "stucco", "plaster", out_side="+", mk_jamb="timber")
+    for ua, ub, uc in [(-4.42, -3.186, -3.186), (4.256, 5.38, 4.256)]:
         pts_tri = [(ua, 7.65), (ub, 7.65), (uc, 8.60)]
         mb.poly([(u, V_N_MAIN, z) for u, z in reversed(pts_tri)], "stucco")
         mb.poly([(u, V_N_MAIN - T_WALL, z) for u, z in pts_tri], "plaster")
-    _gable_prism(mb, V_N_MAIN, V_N_MAIN - T_WALL, -3.48, 4.52, 8.606, Z_RIDGE - 0.06, "stucco", "plaster", u_c0=U_CROWN0, u_c1=U_CROWN1)
-    for tu in [-4.9, -3.68, -1.80, -0.5, 0.8, 2.2, 3.6, 4.9, 5.8]:
-        z_top = Z_RIDGE - 0.14
+    _gable_prism(mb, V_N_MAIN, V_N_MAIN - T_WALL, -3.18, 4.25, 8.606, Z_RIDGE - 0.08, "stucco", "plaster", u_c0=U_CROWN0 + 0.06, u_c1=U_CROWN1 - 0.06)
+    nw_ctr_ref = 0.5 * (U_NW0 + U_NW1)
+    for tu in [-4.9, -3.68, -1.55, -0.5, 0.8, 2.2, 3.6, 4.9, 5.8]:
+        z_top = Z_RIDGE - 0.16
         if tu < U_CROWN0:
-            z_top = 6.85 + (Z_RIDGE - 6.85) * max(0.0, (tu - U_W_END) / (U_CROWN0 - U_W_END)) - 0.15
+            z_top = 6.85 + (Z_RIDGE - 6.85) * max(0.0, (tu - U_W_END) / (U_CROWN0 - U_W_END)) - 0.18
         elif tu > U_CROWN1:
-            z_top = 6.85 + (Z_RIDGE - 6.85) * max(0.0, (U_E - tu) / (U_E - U_CROWN1)) - 0.15
-        if z_top > Z_F1 + 0.30:
-            mb.box(tu - 0.08, tu + 0.08, V_N_MAIN + 0.006, V_N_MAIN + 0.08, Z_F1 + 0.226, z_top, "timber")
+            z_top = 6.85 + (Z_RIDGE - 6.85) * max(0.0, (U_E - tu) / (U_E - U_CROWN1)) - 0.18
+        # Clip exterior vertical timbers strictly ABOVE North Wing roof so ZERO timbers protrude into F2 Executive Office!
+        z_bot = Z_F1 + 0.226
+        if U_NW0 - 0.15 <= tu <= U_NW1 + 0.15:
+            z_nw_s = 4.00 + (Z_NW_PEAK - 4.00) * max(0.0, 1.0 - abs(tu - nw_ctr_ref) / (0.5 * (U_NW1 - U_NW0)))
+            z_bot = max(z_bot, z_nw_s + 0.08)
+        if z_top > z_bot + 0.15:
+            mb.box(tu - 0.08, tu + 0.08, V_N_MAIN + 0.006, V_N_MAIN + 0.08, z_bot, z_top, "timber")
     mb.box(U_W_END - 0.05, U_NW0 - 0.006, V_N_MAIN + 0.006, V_N_MAIN + 0.10, Z_F1 - 0.06, Z_F1 + 0.22, "timber")
     mb.box(U_NW1 + 0.006, U_E + 0.05, V_N_MAIN + 0.006, V_N_MAIN + 0.10, Z_F1 - 0.06, Z_F1 + 0.22, "timber")
-    mb.box(U_W_END, U_E, V_N_MAIN + 0.006, V_N_MAIN + 0.08, Z_F2 - 0.14, Z_F2 + 0.08, "timber")
-    _add_window_axis(mb, gl, "V", V_N_MAIN, -3.00, -1.90, 7.654, 8.596, "+", cols=2, rows=2, sill_mk="timber")
+    # Split horizontal Z_F2 timber beam strictly outside North Wing roof envelope (ZERO beam inside Executive Office!)
+    mb.box(U_W_END, -1.25, V_N_MAIN + 0.006, V_N_MAIN + 0.08, Z_F2 - 0.14, Z_F2 + 0.08, "timber")
+    mb.box( 2.90, U_E, V_N_MAIN + 0.006, V_N_MAIN + 0.08, Z_F2 - 0.14, Z_F2 + 0.08, "timber")
+    _add_window_axis(mb, gl, "V", V_N_MAIN, -2.75, -1.65, 7.654, 8.596, "+", cols=2, rows=2, sill_mk="timber")
 
-    # Main South Gable End (v = V_S_MAIN = -9.67): SEALED vertical 2F wall (3.60..6.95) + sloped attic trapezoid (6.95..9.80)!
+    # Main South Gable End (v = V_S_MAIN = -9.67): SEALED vertical 2F wall (3.60..6.95) + sloped attic trapezoid (6.95..9.77)!
     mb.wall_with_holes("V", V_S_MAIN, T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F1 + 0.005, Z_F2 - 0.005, [], "stucco", "plaster", out_side="-")
-    _gable_prism(mb, V_S_MAIN, V_S_MAIN + T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F2 + 0.005, Z_RIDGE - 0.06, "stucco", "plaster", u_c0=U_CROWN0, u_c1=U_CROWN1)
+    _gable_prism(mb, V_S_MAIN, V_S_MAIN + T_WALL, U_W_END + T_WALL + 0.006, U_E - T_WALL - 0.006, Z_F2 + 0.005, Z_RIDGE - 0.08, "stucco", "plaster", u_c0=U_CROWN0 + 0.06, u_c1=U_CROWN1 - 0.06)
     for tu in [-4.9, -2.5, -1.2, 0.2, 1.6, 3.0, 4.4, 5.8]:
         z_top = Z_RIDGE - 0.14
         if tu < U_CROWN0:
@@ -304,16 +312,20 @@ def build_exterior_roof_and_site(mats, col, root, gl_mesh_obj=None):
             mb.quad((u1f + 0.006, v1f, fz0), (u0f + 0.006, v0f, fz0), (u0f + 0.006, v0f, fz1), (u1f + 0.006, v1f, fz1), fmk,
                     uvs=[(t1, 0), (t0, 0), (t0, 1), (t1, 1)])
 
-    # 9. ORGANIC MULTI-FROND FOUNDATION SHRUBS (SW wing, North wing, & East corners)
+    # 9. LUSH ORGANIC MULTI-FROND EVERGREEN FOUNDATION SHRUBS (West front flanks, SW/North wings & East corners!)
     shrub_locs = [
-        (-5.10, -11.40, 0.56, 0.72, 11),
-        (-4.90, -12.80, 0.52, 0.65, 12),
-        (-3.60, -14.25, 0.55, 0.70, 13),
-        ( 2.40, -14.25, 0.54, 0.68, 14),
-        (-4.50,  12.15, 0.56, 0.74, 15),
-        ( 5.30,  12.15, 0.52, 0.66, 16),
-        ( 7.05,  -9.10, 0.54, 0.68, 17),
-        ( 7.05,  10.80, 0.56, 0.72, 18),
+        (-7.95,  -3.60, 0.72, 0.86, 21),
+        (-7.95,   4.80, 0.74, 0.88, 22),
+        (-6.05,  -9.20, 0.78, 0.96, 23),
+        (-6.05,  10.85, 0.76, 0.94, 24),
+        (-5.05, -11.35, 0.78, 0.95, 11),
+        (-4.95, -12.95, 0.72, 0.86, 12),
+        (-3.45, -14.45, 0.76, 0.92, 13),
+        ( 2.30, -14.45, 0.74, 0.90, 14),
+        (-4.45,  12.30, 0.78, 0.96, 15),
+        ( 5.25,  12.30, 0.74, 0.88, 16),
+        ( 7.25,  -9.00, 0.76, 0.92, 17),
+        ( 7.25,  10.75, 0.78, 0.95, 18),
     ]
     for su, sv, sr, sh, sd in shrub_locs:
         _add_organic_shrub(mb, su, sv, 0.0, rad=sr, h=sh, seed=sd)

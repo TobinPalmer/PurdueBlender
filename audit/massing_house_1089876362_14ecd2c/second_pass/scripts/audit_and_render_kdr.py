@@ -349,10 +349,10 @@ SHOTS = [
     ("ext_06_south_wing_elev.png",     "ext", ( -2.0, -30.0,  5.0), ( 0.0, -5.0, 4.6), 34.0),
     ("ext_07_north_double_gable.png",  "ext", (  1.5,  30.0,  5.2), ( 0.5,  7.0, 4.8), 34.0),
     # Batch 1: Exterior East/SE/NE + Aerial Roof + Top Plan (4 shots) + F1 Interior (3 shots)
-    ("ext_08_east_rear_elev.png",      "ext", ( 32.0,   1.0,  5.5), ( 1.0,  1.0, 4.8), 36.0),
+    ("ext_08_east_rear_elev.png",      "ext", ( 38.0,   0.0,  5.5), ( 0.5,  0.0, 4.8), 34.0),
     ("ext_09_ne_aerial_iso.png",       "ext", ( 24.0,  26.0, 18.0), ( 0.0,  0.5, 4.5), 32.0),
     ("ext_10_sw_aerial_roof.png",      "ext", (-26.0, -24.0, 18.5), ( 0.0,  0.5, 4.5), 32.0),
-    ("ext_11_top_plan_aerial.png",     "ext", (  0.0,   0.0, 46.0), ( 0.0,  0.01, 4.0), 38.0),
+    ("ext_11_top_plan_aerial.png",     "ext", (  0.0,   0.0, 64.0), ( 0.0,  0.01, 4.0), 34.0),
     ("int_01_f1_grand_foyer.png",      "int", ( -4.2,  -8.4,  1.65), ( 1.2, -6.2, 1.50), 21.0),
     ("int_02_f1_great_room_fire.png",  "int", ( -4.6,  -3.6,  1.60), ( 0.1,  0.5, 1.45), 21.0),
     ("int_03_f1_great_room_piano.png", "int", ( -0.4,  -3.2,  1.60), (-3.2,  2.8, 1.35), 21.0),

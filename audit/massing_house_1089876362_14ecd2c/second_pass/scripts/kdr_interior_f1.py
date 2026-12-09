@@ -20,17 +20,17 @@ def add_curved_chair(mb, cu, cv, z0, yaw_deg=0.0, seat_mk="oak_trim", back_mk="o
         s_pts.append((cu + lx * ca - ly * sa, cv + lx * sa + ly * ca))
     mb.prism_uv(s_pts, z0 + 0.43, z0 + 0.49, seat_mk)
 
-    # Smooth 8-segment curved ergonomic backrest shell along rear arc (-Y local)
-    n_seg = 8
-    r_in, r_out = 0.20, 0.24
-    za, zb = z0 + 0.52, z0 + 0.90
+    # Smooth 10-segment wide ergonomic wrap-around backrest shell along rear arc (-Y local, 137-deg!)
+    n_seg = 10
+    r_in, r_out = 0.205, 0.242
+    za, zb = z0 + 0.50, z0 + 0.90
     for i in range(n_seg):
-        t0 = -0.68 * math.pi + (0.36 * math.pi) * (i / n_seg)  # around -pi/2 (-Y local)
-        t1 = -0.68 * math.pi + (0.36 * math.pi) * ((i + 1) / n_seg)
-        p0i = pt(r_in * math.cos(t0), r_in * math.sin(t0) - 0.02, 0.52)
-        p1i = pt(r_in * math.cos(t1), r_in * math.sin(t1) - 0.02, 0.52)
-        p0o = pt(r_out * math.cos(t0), r_out * math.sin(t0) - 0.02, 0.52)
-        p1o = pt(r_out * math.cos(t1), r_out * math.sin(t1) - 0.02, 0.52)
+        t0 = -0.88 * math.pi + (0.76 * math.pi) * (i / n_seg)  # wide ergonomic arc around -pi/2 (-Y local)
+        t1 = -0.88 * math.pi + (0.76 * math.pi) * ((i + 1) / n_seg)
+        p0i = pt(r_in * math.cos(t0), r_in * math.sin(t0) - 0.015, 0.50)
+        p1i = pt(r_in * math.cos(t1), r_in * math.sin(t1) - 0.015, 0.50)
+        p0o = pt(r_out * math.cos(t0), r_out * math.sin(t0) - 0.015, 0.50)
+        p1o = pt(r_out * math.cos(t1), r_out * math.sin(t1) - 0.015, 0.50)
         q0i = (p0i[0], p0i[1], zb); q1i = (p1i[0], p1i[1], zb)
         q0o = (p0o[0], p0o[1], zb); q1o = (p1o[0], p1o[1], zb)
         mb.quad(p0i, p1i, q1i, q0i, back_mk)
@@ -38,8 +38,8 @@ def add_curved_chair(mb, cu, cv, z0, yaw_deg=0.0, seat_mk="oak_trim", back_mk="o
         mb.quad(q0i, q1i, q1o, q0o, back_mk)
         mb.quad(p1i, p0i, p0o, p1o, back_mk)
     # Two vertical backrest support uprights
-    for lx in (-0.13, 0.13):
-        p = pt(lx, -0.20, 0.0)
+    for lx in (-0.16, 0.16):
+        p = pt(lx, -0.18, 0.0)
         mb.cyl_z(p[0], p[1], z0 + 0.46, z0 + 0.54, 0.018, 0.018, segs=8, mk=leg_mk)
 
     if swivel:
@@ -102,53 +102,70 @@ def add_chesterfield_sofa(mb, cu, cv, z0, length=2.15, yaw_deg=0.0, mk="leather"
         xb = xa + cw - 0.030
         rbox(xa, xb, -0.22, 0.40, 0.302, 0.45, mk)
     rbox(-hl, hl, -0.44, -0.225, 0.302, 0.84, mk)
-    # Plush backrest cushions & beveled rolled-top armrests
+    # Plush backrest cushions, cylindrical rolled armrests & contrasting KDR throw pillows!
+    def pt_l(x, y, z):
+        return (cu + x * ca - y * sa, cv + x * sa + y * ca, z0 + z)
     for i in range(n_c):
-        xa = -hl + 0.18 + i * cw + 0.02
+        xa = -hl + 0.19 + i * cw + 0.02
         xb = xa + cw - 0.04
-        rbox(xa, xb, -0.22, -0.10, 0.454, 0.82, mk)
-    rbox(-hl, -hl + 0.176, -0.22, 0.40, 0.302, 0.64, mk)
-    rbox(hl - 0.176, hl, -0.22, 0.40, 0.302, 0.64, mk)
-    rbox(-hl + 0.02, -hl + 0.16, -0.20, 0.38, 0.642, 0.70, mk)
-    rbox(hl - 0.16, hl - 0.02, -0.20, 0.38, 0.642, 0.70, mk)
+        rbox(xa, xb, -0.22, -0.10, 0.454, 0.80, mk)
+        rbox(xa + 0.02, xb - 0.02, -0.20, -0.11, 0.802, 0.84, mk)
+    rbox(-hl, -hl + 0.176, -0.200, 0.38, 0.302, 0.61, mk)
+    rbox(hl - 0.176, hl, -0.200, 0.38, 0.302, 0.61, mk)
+    mb.cyl_axis(pt_l(-hl + 0.088, -0.180, 0.635), pt_l(-hl + 0.088, 0.40, 0.635), 0.095, mk, segs=12)
+    mb.cyl_axis(pt_l( hl - 0.088, -0.180, 0.635), pt_l( hl - 0.088, 0.40, 0.635), 0.095, mk, segs=12)
+    if length > 1.5:
+        pil_mk = "fabric_org" if mk == "fabric_blue" else "fabric_blue"
+        rbox(-hl + 0.20, -hl + 0.46, -0.09, 0.12, 0.454, 0.72, pil_mk)
+        rbox( hl - 0.46,  hl - 0.20, -0.09, 0.12, 0.454, 0.72, "kdr_orange")
 
 def build_interior_f1(mats, col, root):
     mb = MeshBuilder("KDR_Int_F1_Arch", mats)
     pr = MeshBuilder("KDR_Int_F1_Props", mats)
 
-    # 1. CONTINUOUS SEALED FULL-FOOTPRINT SUBFLOOR (inset 0.16m inside outer masonry skin -> 0 SAT, 0 turret edge peek!)
-    sub_pts = [(pu + (0.16 if pu < 0 else -0.16), pv + (0.14 if pv < 0 else -0.14)) for pu, pv in RING_UV]
+    # 1. CONTINUOUS SEALED FULL-FOOTPRINT SUBFLOOR (turret vertices inset safely inside 0.34m stone -> 0 ext sliver, 0 int gap!)
+    sub_pts = []
+    for idx_v, (pu, pv) in enumerate(RING_UV):
+        if idx_v in (13, 14, 15, 16):
+            du_s = 0.22; dv_s = 0.20 if idx_v == 13 else (-0.20 if idx_v == 16 else 0.0)
+        elif idx_v in (17, 18, 19, 0):
+            du_s = 0.22; dv_s = 0.20 if idx_v == 17 else (-0.20 if idx_v == 0 else 0.0)
+        else:
+            du_s = 0.16 if pu < 0 else -0.16
+            dv_s = 0.14 if pv < 0 else -0.14
+        sub_pts.append((pu + du_s, pv + dv_s))
     mb.prism_uv(sub_pts, 0.005, 0.09, "oak_floor")
-    # Build F1 ceiling slab around stairwell (Z = 3.46..3.58m, zero coplanar overlaps!)
-    mb.box(U_W_MAIN + 0.08, U_E - 0.08, -4.90, V_N_MAIN - 0.08, 3.46, 3.58, "ceiling")
-    mb.box(U_W_MAIN + 0.08, 1.15, V_S_MAIN + 0.08, -4.906, 3.46, 3.58, "ceiling")
-    mb.box(4.25, U_E - 0.08, V_S_MAIN + 0.08, -4.906, 3.46, 3.58, "ceiling")
+    # Build F1 ceiling slab seamlessly meeting strictly-convex SW & NW turret ceiling slabs (0 dark ceiling gaps, 0 SAT!)
+    mb.box(-5.35, U_E - 0.08, -4.85, 6.55, 3.46, 3.58, "ceiling")
+    mb.box(-4.88, U_E - 0.08,  6.556, V_N_MAIN - 0.08, 3.46, 3.58, "ceiling")
+    mb.box(-4.88, 1.15, V_S_MAIN + 0.08, -4.856, 3.46, 3.58, "ceiling")
+    mb.box( 4.25, U_E - 0.08, V_S_MAIN + 0.08, -4.856, 3.46, 3.58, "ceiling")
     mb.box(1.156, 4.244, V_S_MAIN + 0.08, -8.65, 3.46, 3.58, "ceiling")
-    def _inset_turret(pts4, u_back):
-        cu = sum(p[0] for p in pts4) / 4.0; cv = sum(p[1] for p in pts4) / 4.0
-        out = []
-        for pu, pv in pts4:
-            dx, dy = pu - cu, pv - cv
-            ln = math.hypot(dx, dy) + 1e-6
-            out.append((pu - 0.18 * dx / ln, pv - 0.18 * dy / ln))
-        out.append((u_back, out[-1][1]))
-        out.append((u_back, out[0][1]))
-        return out
-    mb.prism_uv(_inset_turret([RING_UV[13], RING_UV[14], RING_UV[15], RING_UV[16]], U_W_MAIN + 0.072), 3.46, 3.58, "ceiling")
-    mb.prism_uv(_inset_turret([RING_UV[17], RING_UV[18], RING_UV[19], RING_UV[0]],  U_W_MAIN + 0.072), 3.46, 3.58, "ceiling")
+    SW_TURRET_MID = [(-5.10, -8.14), (-6.22, -7.42), (-6.15, -5.50), (-5.38, -4.86), (-4.884, -4.86), (-4.884, -8.14)]
+    NW_TURRET_MID = [(-5.48,  6.56), (-6.32,  7.44), (-6.28,  9.24), (-5.11,  9.98), (-4.884,  9.98), (-4.884,  6.56)]
+    mb.prism_uv(SW_TURRET_MID, 3.46, 3.58, "ceiling")
+    mb.prism_uv(NW_TURRET_MID, 3.46, 3.58, "ceiling")
     mb.box(U_NW0 + 0.08, U_NW1 - 0.08, V_N_MAIN - 0.074, V_NW1 - 0.08, 3.46, 3.58, "ceiling")
     mb.box(U_SW0 + 0.08, U_SW1 - 0.08, V_SW0 + 0.08, V_S_MAIN + 0.074, 3.46, 3.58, "ceiling")
 
-    # 2. ROOM FLOOR ACCENT ZONES (0.092..0.102m, zero overlap with subfloor!)
-    # SW Foyer Checkerboard Slate & Cream Marble Floor (v in [-9.3..-4.9])
-    for ix in range(11):
+    # 2. ROOM FLOOR ACCENT ZONES (0.092..0.104m) + OAK DOORWAY TRANSITION THRESHOLDS (ZERO white threshold strips!)
+    # SW Foyer Checkerboard Slate & Cream Marble Floor spanning full Foyer width (u in [-5.15..+5.95], v in [-9.30..-4.98])
+    for ix in range(15):
         for iy in range(6):
-            ua = -5.15 + ix * 0.72; va = -9.25 + iy * 0.72
+            ua = -5.15 + ix * 0.74; va = -9.30 + iy * 0.72
             mk = "marble_lt" if (ix + iy) % 2 == 0 else "marble_dk"
-            mb.box(ua, ua + 0.716, va, va + 0.716, 0.092, 0.104, mk)
-    # Commercial Kitchen Quarry Tile Floor (u in [0.9..6.05], v in [5.6..13.25])
-    mb.box(0.90, U_E - 0.36, 5.60, V_N_MAIN - 0.36, 0.092, 0.104, "quarry_tile")
-    mb.box(U_NW0 + 0.36, U_NW1 - 0.36, V_N_MAIN - 0.35, V_NW1 - 0.36, 0.092, 0.104, "quarry_tile")
+            mb.box(ua, ua + 0.736, va, va + 0.716, 0.092, 0.104, mk)
+    # Commercial Kitchen Terracotta Quarry Tile Floor (u in [0.90..6.04], v in [5.68..13.28])
+    mb.box(0.90, U_E - 0.36, 5.68, V_N_MAIN - 0.36, 0.092, 0.104, "quarry_tile")
+    mb.box(U_NW0 + 0.36, U_NW1 - 0.36, V_N_MAIN - 0.354, V_NW1 - 0.36, 0.092, 0.104, "quarry_tile")
+    # Flush dark-oak threshold transitions across all F1 archways & doorways!
+    for ua, ub, va, vb in [
+        (-3.45, -1.25, -4.98, -4.82), (2.40, 4.40, -4.98, -4.82),
+        ( 0.72,  0.96, -4.35, -2.55), (0.72, 0.96,  3.15,  4.95),
+        ( 2.40,  3.70,  5.52,  5.68), (0.72, 0.90,  6.00,  7.25),
+        (-2.40,  1.20, V_S_MAIN, V_S_MAIN + 0.34),
+    ]:
+        mb.box(ua, ub, va, vb, 0.092, 0.104, "oak_trim")
 
     # 3. SEAMLESS INTERIOR PARTITION WALLS WITH FRAMED OAK ARCHWAYS/DOORS & BASEBOARDS
     # Divider between Foyer (South) and Great Room/Dining (v = -4.90) with wide twin cased archways!
@@ -159,38 +176,63 @@ def build_interior_f1(mats, col, root):
                        [(-4.35, -2.55, 0.105, 2.65), (3.15, 4.95, 0.105, 2.65)], "plaster", "plaster", mk_jamb="oak_trim")
     # Divider between Great Room/Billiards (v = +5.50) and Commercial Kitchen (North)
     mb.wall_with_holes("V", 5.52, 0.16, 0.96, U_E - 0.34, 0.105, 3.455, [(2.40, 3.70, 0.105, 2.35)], "plaster", "subway_tile", out_side="-", mk_jamb="oak_trim")
-    # Divider between NW Turret Billiards Parlor (West) and North Kitchen/Pantry (u = +0.72, v = +5.68..+11.15)
-    mb.wall_with_holes("U", 0.72, 0.18, 5.68, V_N_MAIN - 0.34, 0.105, 3.455, [(7.30, 8.60, 0.105, 2.35)], "plaster", "subway_tile", out_side="-", mk_jamb="oak_trim")
+    # Divider between NW Turret Billiards Parlor (West) and North Kitchen/Pantry (u = +0.72, doorway shifted South v=6.00..7.25!)
+    mb.wall_with_holes("U", 0.72, 0.18, 5.68, V_N_MAIN - 0.34, 0.105, 3.455, [(6.00, 7.25, 0.105, 2.35)], "plaster", "subway_tile", out_side="-", mk_jamb="oak_trim")
     # Grand Cased Opening into South Wing Library (v = V_S_MAIN = -9.67, u in [-3.65..+2.44])
     mb.wall_with_holes("V", V_S_MAIN, 0.34, U_SW0 + 0.34, U_SW1 - 0.34, 0.105, 3.455, [(-2.40, 1.20, 0.105, 2.68)], "plaster", "plaster", mk_jamb="oak_trim")
+    # Walnut doorway casing surround on South face of Kitchen doorway in Dining Hall (v=5.49..5.518)
+    mb.box(2.30, 2.40, 5.49, 5.518, 0.105, 2.346, "walnut")
+    mb.box(3.70, 3.80, 5.49, 5.518, 0.105, 2.346, "walnut")
+    mb.box(2.30, 3.80, 5.49, 5.518, 2.35, 2.47, "walnut")
 
-    # Dark Oak Tudor Coffered Ceiling Beams & Wainscot Baseboards in Great Room, Foyer & Dining!
+    # Dark Oak Tudor Coffered Ceiling Beams & Continuous Baseboards across F1 Formal Rooms!
     for bv in (-3.20, -1.00, 1.20, 3.40, 5.30):
         mb.box(U_W_MAIN + 0.35, 0.71, bv - 0.09, bv + 0.09, 3.24, 3.455, "oak_trim")
         mb.box(0.97, U_E - 0.35, bv - 0.09, bv + 0.09, 3.24, 3.455, "oak_trim")
-    # Oak wainscot rail in Foyer & Great Room
     mb.box(0.68, 0.718, -2.54, 3.14, 0.105, 0.95, "oak_trim")
+    # Continuous 13cm dark-oak baseboards along Dining, Great Room, Library & Billiards walls
+    for ua, ub, va, vb in [
+        ( 0.962,  0.985, -2.54,  3.14), (U_E - 0.365, U_E - 0.342, -4.80,  5.50),
+        (U_W_MAIN + 0.342, U_W_MAIN + 0.365, -4.72,  6.50), (-1.24,  2.39, -5.005, -4.982),
+        ( 0.965,  2.30,  5.495,  5.518), ( 3.80, U_E - 0.36, 5.495, 5.518),
+        (U_SW0 + 0.342, U_SW0 + 0.365, V_SW0 + 0.35, V_S_MAIN - 0.02),
+        (U_SW1 - 0.365, U_SW1 - 0.342, V_SW0 + 0.35, V_S_MAIN - 0.02),
+        (U_SW0 + 0.37, U_SW1 - 0.37, V_SW0 + 0.342, V_SW0 + 0.365),
+    ]:
+        mb.box(ua, ub, va, vb, 0.105, 0.235, "walnut")
 
-    # 4. SW FOYER: GRAND L-SHAPED OAK STAIRCASE (u=1.35..4.10, v=-8.50..-5.30) + COMPOSITE WALL + CREST PLAQUE!
-    # 16 oak treads rising from Z=0.10 to Z=3.60m (Run 1: 10 steps going East along v=-8.4..-7.1; Landing; Run 2: 6 steps North!)
+    # 4. SW FOYER: GRAND L-SHAPED OAK STAIRCASE (u=1.35..4.95, v=-8.50..-5.05) + ENCLOSED LANDING + FULL 3D HANDRAILS!
     for i in range(10):
         ua = 1.35 + i * 0.25
         zz = 0.105 + (i + 1) * 0.218
         mb.box(ua, ua + 0.27, -8.45, -7.10, zz - 0.215, zz, "oak_trim")
-        # Baluster + handrail post on North edge
         mb.cyl_z(ua + 0.12, -7.14, zz, zz + 0.86, 0.022, 0.022, segs=8, mk="walnut")
-    mb.box(3.85, 4.95, -8.50, -7.05, 2.15, 2.30, "oak_trim")  # Mid-landing
-    # Run 2 balustrade + solid oak side stringer along West side of upper stair run (u=3.88)
+    # Enclosed plaster under-landing enclosure + baseboard + solid oak landing platform (ZERO ungrounded gap!)
+    mb.box(3.85, 4.95, -8.50, -7.05, 0.105, 2.148, "plaster")
+    mb.box(3.825, 3.848, -8.50, -7.05, 0.105, 0.24, "walnut")
+    mb.box(3.85, 4.95, -8.50, -7.05, 2.15, 2.30, "oak_trim")
+    # Upper flight Run 2 (6 steps North) + corner landing newel + solid 3D sloped walnut handrail meeting 2F guardrail!
+    mb.box(3.82, 3.96, -7.21, -7.07, 2.302, 3.24, "walnut")
+    mb.uv_sphere(3.89, -7.14, 3.28, 0.055, "brass", segs=12, rings=8)
     for j in range(6):
         va = -7.05 + j * 0.28
         zz = 2.30 + (j + 1) * 0.216
         mb.box(3.85, 4.95, va, va + 0.30, zz - 0.212, zz, "oak_trim")
-        mb.cyl_z(3.89, va + 0.14, zz, zz + 0.88, 0.020, 0.020, segs=8, mk="walnut")
-    mb.quad((3.85, -7.05, 3.16), (3.85, -5.37, 4.46), (3.93, -5.37, 4.46), (3.93, -7.05, 3.16), "walnut")
-    # Grounded oak newel post at foot of stair + sloped oak handrail
-    mb.box(1.22, 1.36, -7.22, -7.08, 0.105, 1.18, "walnut")
-    mb.quad((1.29, -7.18, 1.12), (3.85, -7.18, 3.16), (3.85, -7.10, 3.16), (1.29, -7.10, 1.12), "walnut")
-    mb.quad((1.29, -7.10, 1.12), (3.85, -7.10, 3.16), (3.85, -7.10, 3.22), (1.29, -7.10, 1.18), "walnut")
+        mb.cyl_z(3.89, va + 0.14, zz, zz + 0.88, 0.022, 0.022, segs=8, mk="walnut")
+    # Continuous 3D cylindrical sloped walnut handrails (upper flight + lower outer + lower wall-mounted rail!)
+    mb.cyl_axis((3.89, -7.14, 3.16), (3.89, -5.07, 4.54), 0.036, "walnut", segs=12)
+    mb.box(1.22, 1.36, -7.21, -7.07, 0.105, 1.18, "walnut")
+    mb.uv_sphere(1.29, -7.14, 1.22, 0.058, "brass", segs=12, rings=8)
+    mb.cyl_axis((1.29, -7.14, 1.14), (3.89, -7.14, 3.16), 0.036, "walnut", segs=12)
+    mb.cyl_axis((1.40, -8.40, 1.18), (3.92, -8.40, 3.16), 0.032, "walnut", segs=10)
+    # Hanging Tudor Brass & Opal-Glass Foyer Chandelier (u=-1.20, v=-6.85, Z=2.35..3.45)
+    pr.cyl_z(-1.20, -6.85, 2.55, 3.45, 0.014, 0.014, segs=8, mk="brass")
+    pr.cyl_z(-1.20, -6.85, 3.38, 3.455, 0.14, 0.14, segs=14, mk="brass")
+    for k in range(6):
+        a = k * math.pi / 3.0
+        bu, bv = -1.20 + 0.32 * math.cos(a), -6.85 + 0.32 * math.sin(a)
+        pr.cyl_axis((-1.20, -6.85, 2.58), (bu, bv, 2.52), 0.012, "brass", segs=8)
+        pr.cyl_z(bu, bv, 2.52, 2.66, 0.055, 0.042, segs=10, mk="lamp_glow")
     # Framed KDR Theta Chapter Composite Wall & Honor Super Omnia Crest on Foyer North Wall (v = -5.00 facing South!)
     pr.art_panel(-1.05, 1.25, -5.02, -4.985, 1.25, 2.75, "S", "tex_comp", "walnut")
     # Oak foyer welcome console table + brass table lamp
@@ -210,12 +252,25 @@ def build_interior_f1(mats, col, root):
     pr.box(0.24, 0.678, -0.95,  1.55, 2.054, 3.45, "limestone")       # Tapered upper chimney breast
     pr.box(0.04, 0.678, -1.22,  1.82, 1.554, 1.66, "walnut")          # Heavy carved walnut mantel shelf
     pr.box(0.56, 0.676, -0.50,  1.10, 0.242, 1.54, "black_mat")       # Dark firebox back
-    # Sculpted wrought-iron grate, crossed oak firewood logs + multi-tiered glowing embers!
-    pr.box(0.28, 0.56, -0.35, 0.95, 0.244, 0.31, "black_mat")
-    pr.box(0.32, 0.52, -0.28, 0.88, 0.312, 0.40, "oak_door")
-    pr.box(0.36, 0.50, -0.18, 0.78, 0.402, 0.48, "oak_door")
-    for fv, fr, fh in [(0.05, 0.11, 0.30), (0.30, 0.14, 0.44), (0.55, 0.10, 0.28)]:
-        pr.cyl_z(0.42, fv, 0.32, 0.32 + fh, fr, 0.03, segs=10, mk="fire_glow")
+    # Sculpted wrought-iron fireplace grate, realistic cylindrical oak logs, warm amber ember bed & 3-panel spark screen!
+    pr.box(0.28, 0.54, -0.36, 0.96, 0.244, 0.30, "black_mat")
+    for gv in (-0.30, -0.05, 0.20, 0.45, 0.70, 0.90):
+        pr.cyl_z(0.28, gv, 0.244, 0.44, 0.012, 0.012, segs=6, mk="black_mat")
+    pr.cyl_axis((0.40, -0.26, 0.36), (0.44, 0.86, 0.36), 0.068, "oak_door", segs=10)
+    pr.cyl_axis((0.44, -0.18, 0.44), (0.36, 0.72, 0.46), 0.058, "oak_door", segs=10)
+    pr.cyl_axis((0.36,  0.02, 0.46), (0.48, 0.56, 0.56), 0.050, "oak_door", segs=10)
+    # Warm deep-amber glowing coal bed tucked strictly between logs (ZERO blown-out white cones!)
+    for fv, fr in [(-0.08, 0.09), (0.14, 0.11), (0.36, 0.12), (0.58, 0.10), (0.76, 0.08)]:
+        pr.uv_sphere(0.42, fv, 0.33, fr * 0.75, "fire_glow", segs=10, rings=6)
+    # Wrought-iron fireplace spark screen frame + brass fire-tool stand on raised hearth
+    pr.box(0.11, 0.14, -0.48, 1.08, 0.244, 0.275, "black_mat")
+    pr.box(0.11, 0.14, -0.48, 1.08, 1.02, 1.05, "black_mat")
+    for sv in (-0.46, 0.02, 0.58, 1.06):
+        pr.box(0.11, 0.14, sv - 0.016, sv + 0.016, 0.276, 1.018, "black_mat")
+    for sv in (-0.30, -0.14, 0.18, 0.30, 0.42, 0.74, 0.90):
+        pr.cyl_z(0.125, sv, 0.276, 1.018, 0.004, 0.004, segs=6, mk="black_mat")
+    pr.cyl_z(0.20, -0.88, 0.244, 0.27, 0.11, 0.10, segs=12, mk="brass")
+    pr.cyl_z(0.20, -0.88, 0.272, 0.92, 0.012, 0.012, segs=8, mk="brass")
     # Heraldic KDR Crest Plaque cleanly ABOVE over-mantel stone breast (z=2.12..3.18 -> 100% unobstructed!)
     pr.art_panel(0.19, 0.238, -0.24, 0.84, 2.12, 3.18, "W", "tex_crest", "walnut")
     # Decorative Wooden Fraternity Paddles flanking the Crest (strictly proud of u=0.24 chimney breast -> 0 SAT!)
@@ -234,10 +289,25 @@ def build_interior_f1(mats, col, root):
             pr.cyl_z(lu, lv, 0.106, 0.42, 0.028, 0.028, segs=8, mk="walnut")
     pr.box(-2.22, -1.92, 0.05, 0.42, 0.482, 0.53, "book_red")
     pr.box(-2.18, -1.94, 0.08, 0.38, 0.532, 0.57, "book_gold")
-    # Upright Mahogany Piano against North Great Room wall (v = 4.65..5.35, u = -3.8..-2.2)
-    pr.box(-3.85, -2.25, 4.78, 5.42, 0.105, 1.32, "walnut")
-    pr.box(-3.82, -2.28, 4.50, 4.774, 0.72, 0.80, "linen") # Piano ivory keyboard!
-    pr.box(-3.45, -2.65, 3.88, 4.28, 0.44, 0.50, "walnut") # Piano bench
+    # Articulated Upright Mahogany Piano (3D ivory & black keys, sheet music, brass pedals, sculpted legs & leather bench!)
+    pr.box(-3.85, -2.25, 4.96, 5.42, 0.105, 1.32, "walnut")                    # Main soundboard body
+    pr.box(-3.87, -2.23, 4.90, 5.44, 1.322, 1.37, "walnut")                    # Molded top lid
+    pr.box(-3.85, -2.25, 4.54, 4.956, 0.70, 0.76, "walnut")                    # Extended keybed shelf
+    pr.box(-3.85, -3.77, 4.54, 4.956, 0.762, 0.86, "walnut")                   # Left cheek block
+    pr.box(-2.33, -2.25, 4.54, 4.956, 0.762, 0.86, "walnut")                   # Right cheek block
+    pr.box(-3.76, -2.34, 4.56, 4.86, 0.762, 0.798, "porcelain")                # Crisp white ivory keyboard!
+    for ki in range(24):
+        if ki % 7 in (0, 1, 3, 4, 5):
+            ku = -3.72 + ki * 0.056
+            pr.box(ku, ku + 0.026, 4.68, 4.86, 0.800, 0.822, "black_mat")      # 3D black ebony sharp keys!
+    pr.box(-3.45, -2.65, 4.88, 4.955, 0.88, 0.91, "brass")                     # Music desk ledge
+    pr.box(-3.36, -2.74, 4.91, 4.952, 0.912, 1.18, "linen")                    # Open musical score sheets!
+    for pu in (-3.22, -3.05, -2.88):
+        pr.box(pu - 0.022, pu + 0.022, 4.86, 4.956, 0.14, 0.19, "brass")       # 3 brass foot pedals!
+    for lu in (-3.78, -2.32):
+        pr.cyl_z(lu, 4.60, 0.105, 0.70, 0.032, 0.040, segs=10, mk="walnut")    # Front console legs
+    pr.box(-3.45, -2.65, 3.88, 4.28, 0.44, 0.49, "walnut")                     # Piano bench frame
+    pr.box(-3.43, -2.67, 3.90, 4.26, 0.492, 0.535, "leather")                  # Tufted leather bench cushion
     for lu in (-3.40, -2.70):
         for lv in (3.92, 4.24):
             pr.cyl_z(lu, lv, 0.105, 0.44, 0.022, 0.022, segs=8, mk="walnut")
@@ -254,12 +324,18 @@ def build_interior_f1(mats, col, root):
         add_curved_chair(pr, cu_c, -12.40, 0.106, yaw_deg=0.0, seat_mk="fabric_blue", back_mk="walnut", leg_mk="walnut")
     add_open_laptop(pr, -1.25, -11.35, 0.802, yaw_deg=180.0)
     add_open_laptop(pr,  0.10, -11.65, 0.802, yaw_deg=0.0)
-    # Brass library bankers lamp
-    pr.cyl_z(-0.60, -11.50, 0.802, 1.12, 0.07, 0.025, segs=12, mk="brass")
-    pr.box(-0.74, -0.46, -11.58, -11.42, 1.122, 1.24, "book_green")
-    # True open-shelf walnut bookcases on NW & NE library return walls (zero SAT overlap!)
+    # Sculpted curved emerald-glass bankers lamp + brass library pendant!
+    pr.cyl_z(-0.60, -11.50, 0.802, 0.83, 0.085, 0.072, segs=14, mk="brass")
+    pr.cyl_z(-0.60, -11.50, 0.832, 1.14, 0.016, 0.016, segs=10, mk="brass")
+    pr.cyl_axis((-0.73, -11.50, 1.17), (-0.47, -11.50, 1.17), 0.068, "banker_grn", segs=14)
+    pr.cyl_axis((-0.74, -11.50, 1.17), (-0.725, -11.50, 1.17), 0.072, "brass", segs=12)
+    pr.cyl_axis((-0.475, -11.50, 1.17), (-0.46, -11.50, 1.17), 0.072, "brass", segs=12)
+    pr.cyl_z(-0.60, -11.50, 2.55, 3.45, 0.014, 0.014, segs=8, mk="brass")
+    pr.cyl_z(-0.60, -11.50, 2.38, 2.55, 0.24, 0.08, segs=16, mk="brass")
+    pr.uv_sphere(-0.60, -11.50, 2.38, 0.10, "lamp_glow", segs=12, rings=8)
+    # True open-shelf walnut bookcases on NW & NE library return walls (NE shifted East u=1.52..2.40 clear of doorway jamb!)
     rng_bk = random.Random(1921)
-    for bc_u0, bc_u1 in [(-3.55, -2.55), (1.35, 2.35)]:
+    for bc_u0, bc_u1 in [(-3.55, -2.55), (1.52, 2.40)]:
         pr.box(bc_u0, bc_u1, -9.82, -9.70, 0.105, 2.85, "walnut")                    # Back board
         pr.box(bc_u0, bc_u0 + 0.04, -10.18, -9.824, 0.105, 2.85, "walnut")           # Left side
         pr.box(bc_u1 - 0.04, bc_u1, -10.18, -9.824, 0.105, 2.85, "walnut")           # Right side
@@ -287,6 +363,14 @@ def build_interior_f1(mats, col, root):
             # Porcelain dinner plates on table
             pr.cyl_z(tu - 0.32, cv_c, 0.802, 0.822, 0.13, 0.14, segs=14, mk="porcelain")
             pr.cyl_z(tu + 0.32, cv_c, 0.802, 0.822, 0.13, 0.14, segs=14, mk="porcelain")
+        # Hanging 4-lamp Tudor brass chandelier over each banquet table!
+        pr.cyl_z(tu, 0.10, 2.52, 3.45, 0.014, 0.014, segs=8, mk="brass")
+        pr.cyl_z(tu, 0.10, 3.38, 3.455, 0.12, 0.12, segs=12, mk="brass")
+        for k in range(4):
+            a = k * 0.5 * math.pi + 0.25 * math.pi
+            bu, bv = tu + 0.30 * math.cos(a), 0.10 + 0.30 * math.sin(a)
+            pr.cyl_axis((tu, 0.10, 2.56), (bu, bv, 2.50), 0.011, "brass", segs=8)
+            pr.cyl_z(bu, bv, 2.50, 2.64, 0.052, 0.040, segs=10, mk="lamp_glow")
     # KDR Honor Super Omnia Dining Banner on West Dining Wall (u=+0.97 facing East!)
     pr.art_panel(0.97, 1.01, -1.65, 1.85, 1.35, 2.95, "E", "tex_banner", "walnut")
     # Oak buffet sideboard w/ silver chafing dishes along South Dining wall (v=-4.78)
@@ -295,33 +379,52 @@ def build_interior_f1(mats, col, root):
         pr.box(cu_ch - 0.22, cu_ch + 0.22, -4.64, -4.32, 0.882, 1.06, "stainless")
 
     # 8. COMMERCIAL FRATERNITY KITCHEN (u=+0.95..+6.02, v=+5.70..+13.25)
-    # Stainless 6-burner commercial gas range + overhead exhaust hood on West kitchen wall (u=+0.95..+1.82, v=9.0..11.0)
-    pr.box(0.94, 1.82, 8.95, 11.00, 0.105, 0.90, "stainless")
-    for bv in (9.30, 9.95, 10.60):
+    # Stainless 6-burner commercial gas range + exhaust hood shifted South (v=7.55..9.65 -> clear sightline to North windows!)
+    pr.box(0.94, 1.82, 7.55, 9.65, 0.105, 0.90, "stainless")
+    for bv in (7.90, 8.60, 9.30):
         for bu in (1.18, 1.56):
             pr.cyl_z(bu, bv, 0.902, 0.94, 0.12, 0.12, segs=12, mk="black_mat")
-    pr.box(0.94, 1.92, 8.85, 11.10, 2.05, 2.55, "stainless")  # Commercial exhaust hood
-    pr.box(1.05, 1.65, 9.65, 10.30, 2.552, 3.45, "stainless") # Duct flue
+        # Burner control knobs on front panel
+        pr.cyl_axis((1.822, bv - 0.12, 0.83), (1.855, bv - 0.12, 0.83), 0.022, "black_mat", segs=8)
+        pr.cyl_axis((1.822, bv + 0.12, 0.83), (1.855, bv + 0.12, 0.83), 0.022, "black_mat", segs=8)
+    pr.box(0.94, 1.90, 7.45, 9.75, 2.08, 2.55, "stainless")  # Commercial exhaust hood
+    pr.box(1.05, 1.65, 8.25, 8.95, 2.552, 3.45, "stainless") # Duct flue
+    # Commercial range oven doors, dark tempered viewing windows & chrome handles!
+    for ov in (8.08, 9.12):
+        pr.box(1.822, 1.845, ov - 0.44, ov + 0.44, 0.16, 0.74, "stainless")
+        pr.box(1.846, 1.856, ov - 0.30, ov + 0.30, 0.34, 0.56, "black_mat")
+        pr.box(1.848, 1.878, ov - 0.36, ov + 0.36, 0.65, 0.69, "chrome")
     # Double-door commercial stainless refrigerator tucked against East wall (clear of North windows!)
     pr.box(4.85, 5.95, 10.10, 11.10, 0.105, 2.25, "stainless")
     pr.box(4.81, 4.848, 10.57, 10.63, 0.15, 2.20, "black_mat")
     for hv in (10.42, 10.78):
         pr.cyl_z(4.78, hv, 0.95, 1.75, 0.018, 0.018, segs=8, mk="chrome")
-    # Commercial range oven doors, chrome handles & burner knobs!
-    for ov in (9.45, 10.45):
-        pr.box(1.822, 1.845, ov - 0.42, ov + 0.42, 0.18, 0.76, "stainless")
-        pr.box(1.848, 1.875, ov - 0.34, ov + 0.34, 0.66, 0.70, "chrome")
-    # Central stainless prep island (u=2.75..4.35, v=8.4..10.6) w/ cutting board & stainless stockpot
+    # Central stainless prep island (u=2.75..4.35, v=8.4..10.6) + cutting board, stockpot, mixing bowl, knife & overhead pot rack!
     pr.box(2.75, 4.35, 8.40, 10.60, 0.86, 0.92, "stainless")
     pr.box(2.85, 4.25, 8.50, 10.50, 0.24, 0.28, "stainless")
     for lu in (2.82, 4.28):
         for lv in (8.48, 10.52):
             pr.cyl_z(lu, lv, 0.105, 0.86, 0.03, 0.03, segs=8, mk="chrome")
-    pr.box(3.15, 3.85, 9.10, 9.65, 0.922, 0.955, "oak_trim")
-    pr.cyl_z(3.55, 10.15, 0.922, 1.18, 0.16, 0.16, segs=14, mk="stainless")
+    pr.box(3.15, 3.85, 9.05, 9.60, 0.922, 0.955, "oak_trim")
+    pr.box(3.35, 3.68, 9.22, 9.26, 0.956, 0.968, "chrome")                     # Chef's knife blade
+    pr.box(3.22, 3.35, 9.21, 9.27, 0.956, 0.976, "black_mat")                  # Chef's knife handle
+    pr.cyl_z(3.55, 10.15, 0.922, 1.18, 0.16, 0.16, segs=14, mk="stainless")    # Stockpot
+    pr.cyl_z(3.80,  8.75, 0.922, 1.06, 0.09, 0.15, segs=14, mk="stainless")    # Brushed mixing bowl
+    # Overhead stainless hanging pot rack + pans + twin flush kitchen LED ceiling troffers!
+    pr.box(3.25, 3.85, 8.85, 10.15, 2.38, 2.43, "chrome")
+    for rv in (8.92, 10.08):
+        pr.cyl_z(3.30, rv, 2.43, 3.45, 0.010, 0.010, segs=6, mk="chrome")
+        pr.cyl_z(3.80, rv, 2.43, 3.45, 0.010, 0.010, segs=6, mk="chrome")
+    for pv, pmk in [(9.15, "brass"), (9.55, "stainless"), (9.88, "brass")]:
+        pr.cyl_z(3.55, pv, 2.15, 2.38, 0.008, 0.008, segs=6, mk="chrome")
+        pr.cyl_axis((3.52, pv, 2.04), (3.58, pv, 2.04), 0.12, pmk, segs=12)
+    for kv in (8.00, 10.50):
+        mb.box(2.55, 4.55, kv - 0.28, kv + 0.28, 3.41, 3.456, "stainless")
+        mb.box(2.62, 4.48, kv - 0.22, kv + 0.22, 3.402, 3.41, "lamp_glow")
     # 3-bay stainless dish sink along South kitchen wall (v=5.72..6.45, u=3.8..5.8)
     pr.box(3.85, 5.85, 5.72, 6.42, 0.105, 0.90, "stainless")
     pr.cyl_z(4.85, 5.86, 0.902, 1.25, 0.018, 0.018, segs=8, mk="chrome")
+    pr.cyl_axis((4.85, 5.86, 1.25), (4.85, 6.08, 1.25), 0.016, "chrome", segs=8)
 
     # 9. NW TURRET BILLIARDS & REC PARLOR (u=-6.1..+0.70, v=+5.70..+11.15)
     # Full-size Middlebury Blue felt billiard table (centered u=-2.65, v=8.35)
@@ -343,25 +446,37 @@ def build_interior_f1(mats, col, root):
         pr.cyl_z(-2.65, pv, 2.02, 2.08, 0.06, 0.06, segs=10, mk="lamp_glow")
     pr.cyl_z(-2.65, 7.80, 2.44, 3.45, 0.015, 0.015, segs=8, mk="brass")
     pr.cyl_z(-2.65, 8.90, 2.44, 3.45, 0.015, 0.015, segs=8, mk="brass")
-    # Leather pub stools tucked inside the NW Octagonal Turret bay!
+    # Articulated pub stools w/ flared chrome bases, circular chrome footrest rings & beveled leather seats!
     for sv in (7.55, 8.35, 9.15):
-        pr.cyl_z(-5.35, sv, 0.105, 0.68, 0.032, 0.032, segs=10, mk="black_mat")
-        pr.cyl_z(-5.35, sv, 0.682, 0.76, 0.18, 0.18, segs=14, mk="leather")
-    # Billiard balls & cue sticks on the Middlebury Blue felt!
-    pr.cyl_z(-2.65, 7.80, 0.862, 0.916, 0.028, 0.028, segs=10, mk="porcelain")
-    for bi, (bu, bv, bmk) in enumerate([
+        pr.cyl_z(-5.35, sv, 0.105, 0.14, 0.21, 0.06, segs=14, mk="chrome")
+        pr.cyl_z(-5.35, sv, 0.142, 0.68, 0.028, 0.028, segs=10, mk="chrome")
+        for k in range(10):
+            a0 = k * 2 * math.pi / 10.0; a1 = (k + 1) * 2 * math.pi / 10.0
+            pr.cyl_axis((-5.35 + 0.18 * math.cos(a0), sv + 0.18 * math.sin(a0), 0.30),
+                        (-5.35 + 0.18 * math.cos(a1), sv + 0.18 * math.sin(a1), 0.30), 0.011, "chrome", segs=6)
+        pr.cyl_z(-5.35, sv, 0.682, 0.745, 0.185, 0.190, segs=16, mk="leather")
+        pr.cyl_z(-5.35, sv, 0.746, 0.775, 0.190, 0.165, segs=16, mk="leather")
+    # True spherical 3D billiard balls + 2 resting oak cue sticks on the Middlebury Blue felt!
+    pr.uv_sphere(-2.65, 7.80, 0.892, 0.029, "porcelain", segs=16, rings=10)
+    for bu, bv, bmk in [
         (-2.65, 8.85, "book_gold"), (-2.70, 8.93, "kdr_orange"), (-2.60, 8.93, "book_red"),
         (-2.75, 9.01, "book_green"), (-2.65, 9.01, "black_mat"), (-2.55, 9.01, "fabric_blue"),
-    ]):
-        pr.cyl_z(bu, bv, 0.862, 0.916, 0.028, 0.028, segs=10, mk=bmk)
-    # Interior white plaster corner jamb casings inside NW Turret return corners (ZERO raw limestone indoors!)
-    mb.box(-5.58, -5.18, 6.45, 6.62, 0.095, 3.455, "plaster")
-    mb.box(-5.30, -4.88, 10.02, 10.18, 0.095, 3.455, "plaster")
-    mb.box(-2.60, -2.20, 11.14, 11.54, 0.095, 3.455, "plaster")
-    mb.box( 3.85,  4.25, 11.14, 11.54, 0.095, 3.455, "plaster")
-    pr.box(0.64, 0.71, 6.20, 7.10, 0.25, 0.34, "walnut")
-    pr.box(0.64, 0.71, 6.20, 7.10, 1.55, 1.64, "walnut")
-    for qc in (6.35, 6.55, 6.75, 6.95):
+    ]:
+        pr.uv_sphere(bu, bv, 0.892, 0.029, bmk, segs=16, rings=10)
+    pr.cyl_axis((-3.20, 7.22, 0.905), (-2.12, 8.15, 0.880), 0.011, "oak_trim", segs=8)
+    pr.cyl_axis((-2.02, 9.48, 0.905), (-2.95, 8.48, 0.880), 0.011, "walnut", segs=8)
+    # ALL 4 watertight plaster miter corner pilasters inside NW & SW Turrets (ZERO gaps or raw exterior stone indoors!)
+    for ua, ub, va, vb in [
+        (-5.50, -5.195,  6.524,  6.78), (-6.34, -6.12,  7.35,  7.63),
+        (-6.32, -6.08,  9.03,  9.34), (-5.14, -4.85,  9.80, 10.12),
+        (-5.12, -4.85, -8.30, -7.99), (-6.24, -6.01, -7.54, -7.22),
+        (-6.18, -5.94, -5.69, -5.41), (-5.42, -5.20, -5.01, -4.74),
+        (-2.60, -2.20, 11.14, 11.54), ( 3.85,  4.25, 11.14, 11.54),
+    ]:
+        mb.box(ua, ub, va, vb, 0.095, 3.455, "plaster")
+    pr.box(0.64, 0.71, 7.60, 8.50, 0.25, 0.34, "walnut")
+    pr.box(0.64, 0.71, 7.60, 8.50, 1.55, 1.64, "walnut")
+    for qc in (7.75, 7.95, 8.15, 8.35):
         pr.cyl_z(0.66, qc, 0.342, 1.82, 0.014, 0.008, segs=8, mk="oak_trim")
 
     # 10. WARM INVISIBLE NATIVE CYCLES INTERIOR AREA LIGHTS FOR F1 (0 visible!)

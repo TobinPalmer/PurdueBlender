@@ -112,20 +112,15 @@ def make_terrace_plinth():
     draw_centered(dr, 510, 250, "Κ Δ Ρ", fnt, (68, 62, 54, 255))
     im.save(f"{TEX_DIR}/kdr_terrace_kdr_plinth.png")
 
-# 5. NW Turret Princeton Orange "Κ Δ Ρ" Badge Plaque (1024x1024 limestone-matched)
+# 5. NW Turret Princeton Orange "Κ Ρ / Δ" Alpha-Mapped Direct-on-Limestone Letters (1024x1024 transparent BG!)
 def make_nw_turret_letters():
-    im = Image.new("RGBA", (1024, 1024), (154, 146, 130, 255))
+    im = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    rng = random.Random(77)
-    for _ in range(4000):
-        x, y = rng.randint(0, 1023), rng.randint(0, 1023)
-        d = rng.randint(-11, 10)
-        dr.rectangle([x, y, x + 8, y + 4], fill=(154 + d, 146 + d, 130 + d, 255))
-    fnt = load_font(360, bold=True, serif=True)
-    orange = (212, 76, 22, 255)
-    shad = (96, 38, 14, 255)
-    # Classic KDR triangular layout matching gsv_02: Κ left-high, Ρ right-high, Δ center-low
-    for ch, cx, cy in [("Κ", 320, 340), ("Ρ", 704, 340), ("Δ", 512, 650)]:
+    fnt = load_font(380, bold=True, serif=True)
+    orange = (218, 78, 22, 255)
+    shad = (68, 24, 8, 210)
+    # Classic KDR triangular layout matching gsv_01/gsv_08 directly over coursed limestone (NO flat sticker box!)
+    for ch, cx, cy in [("Κ", 300, 330), ("Ρ", 724, 330), ("Δ", 512, 675)]:
         draw_centered(dr, cx + 10, cy + 12, ch, fnt, shad)
         draw_centered(dr, cx, cy, ch, fnt, orange)
     im.save(f"{TEX_DIR}/kdr_nw_turret_letters.png")
@@ -281,6 +276,18 @@ def make_tiles():
             col = (74, 82, 92, 255) if dark else (228, 226, 220, 255)
             dr2.rectangle([x + 3, y + 3, x + sz - 3, y + sz - 3], fill=col)
     im2.save(f"{TEX_DIR}/kdr_floor_tile.png")
+
+    # Commercial Kitchen Terracotta Quarry Tile Floor Grid (1024x1024)
+    rng_q = random.Random(303)
+    im3 = Image.new("RGBA", (W, H), (72, 64, 60, 255))
+    dr3 = ImageDraw.Draw(im3)
+    qs = 128
+    for r in range(H // qs):
+        for c in range(W // qs):
+            x, y = c * qs, r * qs
+            d = rng_q.randint(-10, 10)
+            dr3.rectangle([x + 4, y + 4, x + qs - 4, y + qs - 4], fill=(138 + d, 72 + d // 2, 56 + d // 2, 255))
+    im3.save(f"{TEX_DIR}/kdr_quarry_tile.png")
 
 # 14. Flag Texture: US Flag & KDR Middlebury Blue/Orange Chapter Flag (1024x512)
 def make_flags():

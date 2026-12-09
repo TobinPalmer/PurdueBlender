@@ -31,7 +31,7 @@ def _load_tex(fname):
     img.pack()
     return img
 
-def _pbr(name, color, rough=0.55, metal=0.0, tex=None, bump=0.0, tile=(1.0, 1.0), emit=None, emit_str=0.0):
+def _pbr(name, color, rough=0.55, metal=0.0, tex=None, bump=0.0, tile=(1.0, 1.0), emit=None, emit_str=0.0, use_alpha=False):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -48,6 +48,8 @@ def _pbr(name, color, rough=0.55, metal=0.0, tex=None, bump=0.0, tile=(1.0, 1.0)
         nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
         nt.links.new(mp.outputs["Vector"], ti.inputs["Vector"])
         nt.links.new(ti.outputs["Color"], bsdf.inputs["Base Color"])
+        if use_alpha:
+            nt.links.new(ti.outputs["Alpha"], bsdf.inputs["Alpha"])
         if bump > 0.0:
             bp = nt.nodes.new("ShaderNodeBump")
             bp.inputs["Strength"].default_value = bump
@@ -112,15 +114,16 @@ def create_materials():
     M["glass_frost"] = _glass_arch("KDR_Glass_Frosted", frosted=True)
     # Exterior signage & flag textures (UV 0..1)
     M["tex_plinth"]  = _pbr("KDR_Tex_Terrace_Plinth", (1, 1, 1), 0.72, 0.0, "kdr_terrace_kdr_plinth.png", bump=0.12)
-    M["tex_nw_ltr"]  = _pbr("KDR_Tex_NW_Letters", (1, 1, 1), 0.68, 0.0, "kdr_nw_turret_letters.png")
+    M["tex_nw_ltr"]  = _pbr("KDR_Tex_NW_Letters", (1, 1, 1), 0.48, 0.0, "kdr_nw_turret_letters.png", use_alpha=True)
     M["tex_sw_crst"] = _pbr("KDR_Tex_SW_Crest", (1, 1, 1), 0.70, 0.0, "kdr_sw_crest_medallion.png", bump=0.15)
     M["tex_bench_l"] = _pbr("KDR_Tex_Bench_Left", (1, 1, 1), 0.56, 0.0, "kdr_bench_left_kdr.png")
     M["tex_bench_r"] = _pbr("KDR_Tex_Bench_Right", (1, 1, 1), 0.56, 0.0, "kdr_bench_right_crest.png")
     M["tex_us_flag"] = _pbr("KDR_Tex_US_Flag", (1, 1, 1), 0.75, 0.0, "kdr_us_flag.png")
     M["tex_kdr_flg"] = _pbr("KDR_Tex_KDR_Flag", (1, 1, 1), 0.75, 0.0, "kdr_chapter_flag.png")
     # Foliage
-    M["foliage_dk"]  = _pbr("KDR_Foliage_Dark", (0.055, 0.145, 0.045), 0.68, 0.0)
-    M["foliage_lt"]  = _pbr("KDR_Foliage_Light", (0.105, 0.225, 0.068), 0.64, 0.0)
+    M["foliage_dk"]  = _pbr("KDR_Foliage_Dark", (0.032, 0.095, 0.028), 0.70, 0.0)
+    M["foliage_lt"]  = _pbr("KDR_Foliage_Light", (0.068, 0.165, 0.044), 0.66, 0.0)
+    M["foliage_mid"] = _pbr("KDR_Foliage_Mid", (0.048, 0.128, 0.036), 0.68, 0.0)
     M["mulch"]       = _pbr("KDR_Bark_Mulch", (0.09, 0.065, 0.045), 0.90, 0.0)
     # Interior architectural finishes
     M["plaster"]     = _pbr("KDR_Int_Plaster", (0.76, 0.73, 0.66), 0.78, 0.0)
@@ -130,7 +133,7 @@ def create_materials():
     M["walnut"]      = _pbr("KDR_Walnut_Wood", (0.11, 0.058, 0.032), 0.38, 0.0)
     M["marble_lt"]   = _pbr("KDR_Marble_Cream", (0.78, 0.75, 0.68), 0.22, 0.0)
     M["marble_dk"]   = _pbr("KDR_Marble_Slate", (0.10, 0.11, 0.13), 0.24, 0.0)
-    M["quarry_tile"] = _pbr("KDR_Kitchen_Quarry", (0.28, 0.14, 0.11), 0.48, 0.0)
+    M["quarry_tile"] = _pbr("KDR_Kitchen_Quarry", (0.28, 0.14, 0.11), 0.48, 0.0, "kdr_quarry_tile.png", bump=0.14, tile=(0.80, 0.80))
     M["subway_tile"] = _pbr("KDR_Subway_Tile", (0.90, 0.90, 0.90), 0.24, 0.0, "kdr_subway_tile.png", bump=0.10, tile=(0.75, 0.75))
     M["bath_floor"]  = _pbr("KDR_Bath_Floor_Tile", (0.82, 0.82, 0.82), 0.30, 0.0, "kdr_floor_tile.png", bump=0.08, tile=(0.85, 0.85))
     M["leather"]     = _pbr("KDR_Cognac_Leather", (0.24, 0.10, 0.045), 0.42, 0.0)
@@ -146,8 +149,9 @@ def create_materials():
     M["porcelain"]   = _pbr("KDR_Porcelain", (0.90, 0.90, 0.89), 0.16, 0.0)
     M["granite"]     = _pbr("KDR_Granite_Top", (0.14, 0.14, 0.15), 0.22, 0.0)
     M["black_mat"]   = _pbr("KDR_Matte_Black", (0.04, 0.04, 0.045), 0.50, 0.1)
-    M["fire_glow"]   = _pbr("KDR_Fire_Glow", (1.0, 0.42, 0.08), 0.50, 0.0, emit=(1.0, 0.45, 0.10), emit_str=8.0)
+    M["fire_glow"]   = _pbr("KDR_Fire_Glow", (1.0, 0.28, 0.03), 0.50, 0.0, emit=(1.0, 0.30, 0.03), emit_str=4.5)
     M["lamp_glow"]   = _pbr("KDR_Lamp_Glow", (1.0, 0.92, 0.76), 0.25, 0.0, emit=(1.0, 0.90, 0.72), emit_str=3.2)
+    M["banker_grn"]  = _pbr("KDR_Banker_Green", (0.04, 0.38, 0.14), 0.14, 0.0, emit=(0.06, 0.42, 0.16), emit_str=0.8)
     M["screen_glow"] = _pbr("KDR_Screen_Glow", (0.68, 0.78, 0.92), 0.18, 0.0, emit=(0.55, 0.70, 0.92), emit_str=1.6)
     M["book_red"]    = _pbr("KDR_Book_Red", (0.42, 0.08, 0.07), 0.70, 0.0)
     M["book_gold"]   = _pbr("KDR_Book_Gold", (0.62, 0.46, 0.12), 0.65, 0.0)
@@ -259,6 +263,41 @@ class MeshBuilder:
             self.poly(list(reversed(bot)), mk)
         if cap_t and r1 > 1e-5:
             self.poly(top, mk)
+
+    def uv_sphere(self, cu, cv, cz, rad, mk, segs=16, rings=10):
+        """Smooth UV sphere for billiard balls, finial orbs, and rounded hardware."""
+        grid = []
+        for r in range(1, rings):
+            phi = math.pi * r / rings
+            sr = rad * math.sin(phi); z = cz + rad * math.cos(phi)
+            ring = [(cu + sr * math.cos(2 * math.pi * i / segs), cv + sr * math.sin(2 * math.pi * i / segs), z) for i in range(segs)]
+            grid.append(ring)
+        p_top = (cu, cv, cz + rad); p_bot = (cu, cv, cz - rad)
+        for i in range(segs):
+            j = (i + 1) % segs
+            self.poly([p_top, grid[0][j], grid[0][i]], mk)
+            self.poly([p_bot, grid[-1][i], grid[-1][j]], mk)
+        for r in range(len(grid) - 1):
+            for i in range(segs):
+                j = (i + 1) % segs
+                self.quad(grid[r][i], grid[r][j], grid[r + 1][j], grid[r + 1][i], mk)
+
+    def cyl_axis(self, p0, p1, rad, mk, segs=12, cap=True):
+        """Smooth cylinder along arbitrary 3D axis p0 -> p1 (for handrails, rolled sofa arms, grab bars!)."""
+        v0 = Vector(p0); v1 = Vector(p1); dv = v1 - v0
+        if dv.length < 1e-5:
+            return
+        ax = dv.normalized()
+        ref = Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))
+        b1 = ax.cross(ref).normalized(); b2 = ax.cross(b1).normalized()
+        r0 = [tuple(v0 + rad * (math.cos(2 * math.pi * i / segs) * b1 + math.sin(2 * math.pi * i / segs) * b2)) for i in range(segs)]
+        r1 = [tuple(v1 + rad * (math.cos(2 * math.pi * i / segs) * b1 + math.sin(2 * math.pi * i / segs) * b2)) for i in range(segs)]
+        for i in range(segs):
+            j = (i + 1) % segs
+            self.quad(r0[i], r0[j], r1[j], r1[i], mk)
+        if cap:
+            self.poly(list(reversed(r0)), mk)
+            self.poly(r1, mk)
 
     def art_panel(self, u0, u1, v0, v1, z0, z1, face_dir, tex_mk, frame_mk="walnut", f_w=0.045, dep=0.028):
         # Flush framed artwork/plaque facing E/W/N/S with ZERO SAT overlap (image face slightly proud of frame back)
