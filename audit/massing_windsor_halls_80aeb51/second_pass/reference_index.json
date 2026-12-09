@@ -6,8 +6,8 @@
     "205 N. Russell Street (Wood Hall & Windsor Halls Main Office), West Lafayette, IN 47906-4241",
     "211 N. Russell Street (Vawter Hall), West Lafayette, IN 47906-4238"
   ],
-  "compiled_at": "2026-12-08",
-  "mode": "exterior_only",
+  "compiled_at": "2026-12-08 (exterior S01-S18) / 2026-12-09 (interior S19-S29)",
+  "mode": "exterior_and_interior",
   "coordinate_frame": "Local building frame (kind=detailed in modular/manifest.json; Placement_massing_windsor_halls_80aeb51 translates local geometry to placement_origin_xy_m = [-617.8, -96.6]): metres, +X east, +Y north, +Z up. Geographic origin (40.4274, -86.9137); campus_X=(lon+86.9137)*111412.84*cos(radians(40.4274)), campus_Y=(lat-40.4274)*111040.0; local_X = campus_X - (-617.8), local_Y = campus_Y - (-96.6). Global 15m-perimeter bare-earth LiDAR median g_ref = 190.324 m NAVD88 (624.42 ft); all model geometry must stay at Z >= 0.000 m for sp_render.py ground compatibility.",
   "sources": [
     {
@@ -658,12 +658,327 @@
         "type": "geospatial vector & institutional text records"
       },
       "local_path": "audit/windsor_halls/sources/purdue_gis_windsor_fids_63_66_277_278_2026-10-26.geojson (existing repo snapshot; fresh queries cached in cache/massing_windsor_halls_80aeb51/refs/)"
+    },
+    {
+      "id": "S19",
+      "title": "RGCollaborative Wood Hall (FID 64) 1st-Floor Formal Living Room post-renovation photograph (Image3)",
+      "url": "https://www.rgcollaborative.com/projects/Education/purdue-university-wood-hall",
+      "image_url": "https://www.rgcollaborative.com/projects/purdue-university-wood-hall/95/Image3-optimized.jpg",
+      "provider": "RGCollaborative (Wood Hall Phase 1 Renovation Architect)",
+      "author": "RGCollaborative",
+      "license": "Public architect portfolio reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2008-2010 (post-$10.5M Phase 1 historic renovation)",
+      "faces_shown": [
+        "Wood Hall (FID 64) 1st-Floor Formal Living Room interior: original 1939 geometric strapwork/quatrefoil ornamental white plaster ceiling, carved Indiana limestone Tudor-arched fireplace mantel, refinished dark oak built-in bookcases and wainscot, tall Floor-1 2x2 transomed diamond-leaded casements (T1) with cream-gold fabric valances at transom bar, purple/cream patterned broadloom carpet, and sage-green upholstered club sofas"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level wide oblique inside Wood Hall 1st-floor formal living room"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S19_rgc_wood_1f_living_room.jpg",
+      "size_px": [
+        1138,
+        900
+      ],
+      "bytes": 248802,
+      "sha256": "f9c290b2602f5eb449bd9cbc893b8293c57bdd6f21462292ce2d922599d12dc0"
+    },
+    {
+      "id": "S20",
+      "title": "RGCollaborative Wood Hall (FID 64) Lower-Level Open Media & Recreation Lounge photograph (Image2)",
+      "url": "https://www.rgcollaborative.com/projects/Education/purdue-university-wood-hall",
+      "image_url": "https://www.rgcollaborative.com/projects/purdue-university-wood-hall/94/Image2-optimized.jpg",
+      "provider": "RGCollaborative (Wood Hall Phase 1 Renovation Architect)",
+      "author": "RGCollaborative",
+      "license": "Public architect portfolio reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2008-2010",
+      "faces_shown": [
+        "Wood Hall (FID 64) Lower-Level / 1-Story SW Wing (D14-D20) open recreation & TV lounge interior (companion to S07b study tables): medium-oak wood column wraps, deep plum/purple leather sectional sofas and ottomans, cream drywall ceiling bulkheads concealing HVAC ductwork below dark navy-painted open deck, suspended black dome pendant lights (warm 3000K bowls), and blue/grey linear carpet tile"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level view inside Wood Hall lower-level lounge"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S20_rgc_wood_lower_lounge_seating.jpg",
+      "size_px": [
+        1350,
+        900
+      ],
+      "bytes": 198020,
+      "sha256": "a1bb85baf25e0562f0ec31be0ba95a2608eba8ff3802ffbbf4ebe03857d0a3a8"
+    },
+    {
+      "id": "S21",
+      "title": "A2SO4 Architecture / SchoolDesigns Warren Hall (FID 63) 1st-Floor Renovated Living Room & Limestone Fireplace photographs (1208asu065a & 1208asu065b)",
+      "url": "https://schooldesigns.com/Projects/purdue-university-warren-hall-renovation/",
+      "image_url": [
+        "https://schooldesigns.com/wp-content/uploads/2019/09/1208asu065a.jpg",
+        "https://schooldesigns.com/wp-content/uploads/2019/09/1208asu065b.jpg"
+      ],
+      "provider": "American School & University / SchoolDesigns (A2SO4 Architecture, LLC \u2014 2012 Educational Interiors Showcase)",
+      "author": "A2SO4 Architecture, LLC",
+      "license": "Public architectural project showcase reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2011-2012 (completion 08/2011, $6.8M Phase 4 renovation)",
+      "faces_shown": [
+        "Warren Hall (FID 63) 1st-Floor Main Living Room & Lounge: recessed square drywall ceiling coffers with LED/CFL downlights and central cove fixtures (explicitly lacking the ornamental plaster ceiling of Wood/Shealy), carved Indiana limestone fireplace mantel flanked by restored quarter-sawn oak bookcases and wainscot, large-format grey-green slate/ceramic tile floor with patterned area rugs, wide 4-light transomed Floor-1 Tudor lounge window (T1-4) with rust-red valance curtains, and Kimball/Bernhardt club chairs"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level wide views inside Warren Hall 1st-floor living room"
+      },
+      "local_path": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S21_a2so4_warren_1f_living_room_wide.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S21b_a2so4_warren_1f_fireplace_lounge.jpg"
+      ],
+      "size_px": [
+        [
+          300,
+          221
+        ],
+        [
+          300,
+          225
+        ]
+      ],
+      "bytes": [
+        13617,
+        10417
+      ],
+      "sha256": [
+        "3dd86bc549e769240900cd651b4789fe11ebc16fbc57192a35b2185de10fcc67",
+        "66fa0bd7bf57ff79e8a60d60419b3687eec929cd5edf5327a69b12b81d6d501f"
+      ]
+    },
+    {
+      "id": "S22",
+      "title": "A2SO4 Architecture / SchoolDesigns Warren Hall (FID 63) Basement Lounge & Borrowed-Light Student Laundry photographs (1208asu065c & 1208asu065e)",
+      "url": "https://schooldesigns.com/Projects/purdue-university-warren-hall-renovation/",
+      "image_url": [
+        "https://schooldesigns.com/wp-content/uploads/2019/09/1208asu065c.jpg",
+        "https://schooldesigns.com/wp-content/uploads/2019/09/1208asu065e.jpg"
+      ],
+      "provider": "American School & University / SchoolDesigns (A2SO4 Architecture, LLC \u2014 2012 Educational Interiors Showcase)",
+      "author": "A2SO4 Architecture, LLC",
+      "license": "Public architectural project showcase reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2011-2012",
+      "faces_shown": [
+        "Warren Hall (FID 63) Basement Student Lounge (S22: burgundy/magenta damask digital supergraphic accent wall, white cylindrical drum pendant, vintage Thonet side chairs, lounge seating) and Basement Student Laundry (S22b: bright orange globe pendant, burgundy upper wall, custom folding counters & white clothes-hanging bars, large interior borrowed-light windows connecting laundry and lounge)"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level views inside Warren Hall basement lounge and laundry (documented below Z=0.00m sp_render datum)"
+      },
+      "local_path": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S22_a2so4_warren_basement_lounge.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S22b_a2so4_warren_basement_laundry.jpg"
+      ],
+      "size_px": [
+        [
+          169,
+          225
+        ],
+        [
+          300,
+          225
+        ]
+      ],
+      "bytes": [
+        8993,
+        12599
+      ],
+      "sha256": [
+        "a805c1a390ce743784e05b11a4417dfcea6c0a3b8f3b1256da471ae6e4f5eebc",
+        "8736aa1b2f2839688785e4465e4eea5109363cf78f0c45751db5d055324c7815"
+      ]
+    },
+    {
+      "id": "S23",
+      "title": "Purdue e-Archives pbuildings/2836 (PPBUC2850) high-resolution interior view of Windsor Dining Court open marketplace servery & salad bar (2005-07-27)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2836",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2836/full/full/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue News Service)",
+      "author": "David Umberger / Purdue News Service",
+      "license": "Public archival reference (Courtesy Purdue University Libraries)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005-07-27 (finishing touches prior to August 2005 opening)",
+      "faces_shown": [
+        "Windsor Dining Court (FID 66) open-concept central marketplace servery (Chelsea Garden salad bar & hot/cold islands): curved/faceted speckled tan solid-surface/granite counters, warm honey-oak vertical slat & panel millwork, curved stainless-steel & glass sneeze guards, brass soup warmers, recessed downlighting, and open sightlines between food prep and dining"
+      ],
+      "viewpoint_approx": {
+        "type": "interior close-medium oblique across Windsor Dining Court central servery"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S23_earchives_pb2836_wdc_salad_servery_2005.jpg",
+      "size_px": [
+        1600,
+        1301
+      ],
+      "bytes": 550468,
+      "sha256": "24a6ffbfd1fd12fec63c54ca805e40419a6820101738bccb5e8204b6d5853bd7"
+    },
+    {
+      "id": "S24",
+      "title": "Purdue e-Archives pbuildings/2995 (=3039) interior view of Windsor Dining Court banquette booths, oak half-walls, and servery frieze (2005-09-20)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2995",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2995/full/full/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue News Service)",
+      "author": "Purdue News Service",
+      "license": "Public archival reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005-09-20",
+      "faces_shown": [
+        "Windsor Dining Court (FID 66) main marketplace dining zone looking toward servery: sage-green/tan striped upholstered banquette booths along oak-capped divider walls, honey-oak 4-top and 2-top laminate/wood tables with arched slat-back wooden chairs, multi-pane exterior courtyard windows along left wall, stepped cove ceiling with warm indirect uplighting, and botanical/mosaic servery fascia in background"
+      ],
+      "viewpoint_approx": {
+        "type": "interior medium wide view inside Windsor Dining Court main dining hall"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S24_earchives_pb2995_wdc_marketplace_booths_2005.jpg",
+      "size_px": [
+        1024,
+        798
+      ],
+      "bytes": 198259,
+      "sha256": "2225242d742bfd976eaa15d07f8459a74aaa2f01850764890d8c821388ed3c95"
+    },
+    {
+      "id": "S25",
+      "title": "Purdue e-Archives pbuildings/2993 (=3037, PPBUC03059) Betty Arnsman Private Dining Room at Windsor Dining Court (2008-11-18)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2993",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2993/full/full/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue News Service)",
+      "author": "Purdue News Service",
+      "license": "Public archival reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2008-11-18 (dedicated Nov 21, 2008 as the 100-seat Betty Arnsman Dining Room)",
+      "faces_shown": [
+        "Windsor Dining Court (FID 66) Betty Arnsman Private Dining Room (up to 100 seats): carved honey-oak fireplace mantel and portrait focal wall, warm buff plaster walls, square recessed drywall ceiling coffers with restored frosted-glass bowl chandeliers and matching wall sconces, multi-pane courtyard windows with fabric valances on left wall, dark commercial carpet, and modular group banquet tables"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level wide view inside Betty Arnsman Private Dining Room"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S25_earchives_pb2993_wdc_betty_arnsman_room_2008.jpg",
+      "size_px": [
+        1022,
+        752
+      ],
+      "bytes": 157648,
+      "sha256": "a4e72f48dc9246f925d5f6b5970d0582bf49eb821c55cdac4578a7bdca93088e"
+    },
+    {
+      "id": "S26",
+      "title": "Scholer Corporation & Ricca Newmark / SchoolDesigns Windsor Dining Court East Cathedral Gable Dining Pavilion interior (808asu075b)",
+      "url": "https://schooldesigns.com/Projects/purdue-university-windsor-dining-court-2/",
+      "image_url": "https://schooldesigns.com/wp-content/uploads/2019/09/808asu075b.jpg",
+      "provider": "American School & University / SchoolDesigns (Scholer Corp. & Ricca Newmark Design \u2014 2008 Educational Interiors Showcase, photo \u00a9Jon Denker/CAPS)",
+      "author": "Jon Denker / CAPS (for Scholer Corporation)",
+      "license": "Public architectural project showcase reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2005-2007",
+      "faces_shown": [
+        "Windsor Dining Court (FID 66) vaulted East Dining Pavilion directly beneath the 2005 central E-W 48-deg slate gable (X=[-9.94,+20.08]m, Y=[19.72,35.58]m): high stepped/vaulted slate-blue ceiling coffer framed by honey-oak timber trim beams, wrought-iron ring chandeliers, exposed red-brick structural columns, tall multi-pane dark-bronze Tudor windows and doors along East sunken courtyard wall (C15-C29, WDC1/WDC3), curved slate-blue upholstered booths, oak tables/chairs, and earth-toned clay/slate tile flooring"
+      ],
+      "viewpoint_approx": {
+        "type": "interior wide oblique looking NE toward C15-C29 sunken courtyard glazing under central E-W gable"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S26_schooldesigns_wdc_cathedral_dining_808asu075b.jpg",
+      "size_px": [
+        300,
+        201
+      ],
+      "bytes": 23534,
+      "sha256": "befb979e7fc06ad2fbe7dea4a184636cbf21387ea2e713207f731647db307701"
+    },
+    {
+      "id": "S27",
+      "title": "Scholer Corporation & Ricca Newmark / SchoolDesigns Windsor Dining Court Oak-Paneled Fireside Dining Room (808asu075d)",
+      "url": "https://schooldesigns.com/Projects/purdue-university-windsor-dining-court-2/",
+      "image_url": "https://schooldesigns.com/wp-content/uploads/2019/09/808asu075d.jpg",
+      "provider": "American School & University / SchoolDesigns (Scholer Corp. & Ricca Newmark Design, photo \u00a9Jon Denker/CAPS)",
+      "author": "Jon Denker / CAPS (for Scholer Corporation)",
+      "license": "Public architectural project showcase reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. 2005-2007",
+      "faces_shown": [
+        "Windsor Dining Court (FID 66) intimate Fireside Dining Room: floor-to-ceiling raised honey-oak paneling, rusticated Indiana limestone gas-log fireplace & hearth, multi-pane Tudor windows with patterned fabric valances, coffered white ceiling with brass/frosted-glass chandelier, earth-toned quarry tile border, and round oak dining tables with wood chairs"
+      ],
+      "viewpoint_approx": {
+        "type": "interior eye-level view inside Windsor Dining Court fireside lounge"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S27_schooldesigns_wdc_fireside_room_808asu075d.jpg",
+      "size_px": [
+        300,
+        201
+      ],
+      "bytes": 18435,
+      "sha256": "d80c5e0c7e0191170d04b42e00590e51feef5472efc2ecafc63b46c5994c8592"
+    },
+    {
+      "id": "S28",
+      "title": "Purdue University Residences & Purdue e-Archives (pbuildings/1199) Windsor Halls Student Room Layouts (Single & Double SVGs) and Measured Oak Furniture Reference Sheet",
+      "url": [
+        "https://housing.purdue.edu/my-housing/options/residence-halls/windsor.html",
+        "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1199"
+      ],
+      "image_url": [
+        "https://housing.purdue.edu/images/measurements/layouts/svgs/windsor_rmlayout_1.svg",
+        "https://housing.purdue.edu/images/measurements/layouts/svgs/windsor_rmlayout_2.svg",
+        "https://housing.purdue.edu/images/measurements/windsor_desk_dimensions.jpg",
+        "https://housing.purdue.edu/images/measurements/windsor_short_loft_dimensions.jpg",
+        "https://housing.purdue.edu/images/measurements/windsor_tall_loft_dimensions.jpg",
+        "https://housing.purdue.edu/images/measurements/windsor_dresser_dimensions.jpg"
+      ],
+      "provider": "Purdue University Residences & Purdue University Libraries e-Archives",
+      "author": "Purdue University Residences / Purdue Photographic Service",
+      "license": "Public university housing & archival reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1950s (pbuildings/1199) & 2026 current housing specifications",
+      "faces_shown": [
+        "Windsor student dorm room window/curtain/bed arrangement (pbuildings/1199: 2-light transomed diamond-leaded casement window with fabric curtains, twin beds, study desks), official Purdue Housing Single (14'x16' typ. / 17'10\"x8'7\" SVG) & Double (14'x16' typ. / 16'3.5\"x11'4\" SVG) room plans with twin closets (4'x2' & 4'x1'-8\"), and measured honey-oak student room furniture (48\"x28\" desk w/ hutch, 40\"x30\" 3-drawer dresser, 80\" Twin XL short/tall lofts)"
+      ],
+      "viewpoint_approx": {
+        "type": "composite architectural diagram & interior reference sheet (raw SVGs & JPEGs preserved in cache)"
+      },
+      "local_path": "audit/massing_windsor_halls_80aeb51/second_pass/sources/S28_purdue_windsor_student_room_and_furniture_dims.jpg",
+      "size_px": [
+        1400,
+        1000
+      ],
+      "bytes": 279489,
+      "sha256": "0eebf2a005e5b213592817ec72b326e10d14576dd840ed58ab8cfa438a985e2b"
+    },
+    {
+      "id": "S29",
+      "title": "Purdue BEP Interior Room/Occupancy Records (WARN, VAWT, WOOD rev. 10/13/2026), Purdue GIS BuildingShapes_view (FIDs 209, 211, 213, 214), Purdue Newsroom WDC / Renovation Releases (2005-2008), and OSM Windsor On-The-Go! Node",
+      "url": [
+        "https://www.purdue.edu/operations/emergency-preparedness/warn/",
+        "https://www.purdue.edu/operations/emergency-preparedness/vawt/",
+        "https://www.purdue.edu/operations/emergency-preparedness/wood/",
+        "https://dining.purdue.edu/ResidentialDining/locations/windsor.html",
+        "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapes_view/FeatureServer/0/query?where=BLDG_ABBR+IN+('WARN','WOOD','VAWT','WDC','SHLY','DUHM')&outFields=*&returnGeometry=false&f=json",
+        "https://www.openstreetmap.org/node/10087689851"
+      ],
+      "provider": "Purdue Office of Emergency Preparedness / Purdue Dining & Culinary / Purdue GIS / Purdue News Service / OpenStreetMap",
+      "author": "Purdue University / OSM Contributors",
+      "license": "Public institutional documentation & ODbL",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005-2026 (BEPs rev. 2026-10-13)",
+      "faces_shown": [
+        "Verified room counts, capacities, and specific room numbers: Warren Hall (88 student rooms, 150 beds on 1F-3F, Main Lobby north-wall fire panel, RA Rooms 139, 224, 326); Wood Hall (78 student rooms, 146 beds on 1F-3F, Windsor Main Office & Mail Room 147/147A, AED Room 131 off main lobby, Staff Apartment 119, 1F south passenger elevator, Building Services B044/G44); Vawter Hall (144 beds on 1F-3F, Windsor On-The-Go! at local [2.31, 53.75] near VAWT7); Windsor Dining Court (38,000 GSF, 500 seats, 8 London-themed stations: Abby Road Deli, SoHo Market, Portobello Road, Piccadilly Square, Regent Grill, Chelsea Garden, Devonshire Way, plus 100-seat Betty Arnsman Private Dining Room)"
+      ],
+      "viewpoint_approx": {
+        "type": "institutional safety, space, and program records"
+      },
+      "local_path": "research/second_pass/buildings/massing_windsor_halls_80aeb51/interior_layout.md (raw HTML/JSON cached in cache/massing_windsor_halls_80aeb51/refs/)"
     }
   ],
   "exhausted_negative_searches": [
     "Close ground-level public photography of Wood Hall's West/SW outer N. Russell Street facade (D01-D24, including 1-story flat-roofed SW wing D14-D20): searched Wikimedia Commons API (geosearch + text), Purdue e-Archives CONTENTdm (all collections for 'Wood Hall', 'West Hall', 'Women\\'s Residence', 'Russell Street'), RGCollaborative, SchoolDesigns, and Purdue Housing; constrained via 2023 3-inch orthophotos (S01/S02), 2018 3DEP LiDAR (S03), OSM entrance/step nodes, and Walter Scholer Tudor module continuity (Gap G1).",
     "Close ground-level public photography of Windsor Dining Court's sunken East Courtyard glazed dining facade (C15-C29, WDC1/WDC3) and SW service loading apron (C47-C05): searched Purdue Dining & Culinary, Purdue e-Archives (found 4 interior views pbuildings/2836, 2993, 2995, 3037 + NW archway exterior S16), SchoolDesigns (found 2 portfolio pages with 7 interior photos + NW archway S16), and Wikimedia Commons; constrained via 2023 3-inch off-nadir orthophotos (S01/S02), 2018 LiDAR roof/courtyard sections (S03), BldgAccessibleEntry_view (WDC1/WDC3), and interior window views looking out (Gap G2).",
     "Close contemporary ground-level photography of Vawter Hall's NW outer wing (V37-V55): partially resolved by S16 (VAWT7 1F projection), S13 (North gable + V37 return), S01/S02 3-inch orthophotos, S03 LiDAR, and mirror-twin symmetry with Warren SE/SW wings in S10-S12 & S14 (Gap G3).",
-    "Purdue ArchivesSpace corporate entity pages (archives.lib.purdue.edu/agents/corporate_entities/671, 779, 989): returned HTTP 403 automated-request block on 2026-12-08 (not bypassed per hard rules; previously captured 2026-10-26 summary facts in audit/windsor_halls/evidence.md preserved and corroborated by Purdue e-Archives & Wikipedia)."
+    "Purdue ArchivesSpace corporate entity pages (archives.lib.purdue.edu/agents/corporate_entities/671, 779, 989): returned HTTP 403 automated-request block on 2026-12-08 (not bypassed per hard rules; previously captured 2026-10-26 summary facts in audit/windsor_halls/evidence.md preserved and corroborated by Purdue e-Archives & Wikipedia).",
+    "Direct contemporary interior photographs of Vawter Hall (FID 65) lounges/corridors and upper-floor community bathrooms: searched RGCollaborative (HTTP 500 on Vawter/Shealy/Warren slugs), SchoolDesigns ('Vawter Purdue' returned 0 results; note sidebar thumbnails 1208asu064a & 1208asu066a on Warren's page depict Chase Legacy Center and Shealy Hall, excluded from Warren evidence), Purdue e-Archives, Purdue Housing, and Wikimedia Commons; modeled as constrained architectural mirror-twin of 1951 sister Warren Hall (S21-S22) with BEP/OSM-verified Vawter specifics.",
+    "Purdue UniTime / api.purdue.io OData academic room schedule for WARN, WOOD, VAWT, WDC: queried https://api.purdue.io/odata/Buildings on 2026-12-09 -> returned [] (expected: non-academic residence halls and dining courts have no registrar classroom sections).",
+    "Authenticated Purdue internal CAD floor plans (G:\\GIS\\web_pages\\html_pages\\WARN.html, WOOD.html, VAWT.html, WDC.html referenced in BuildingShapes_view) and behind-the-door residence hall evacuation diagrams: restricted to authenticated Purdue staff/residents for student privacy and safety; not bypassed per hard rules. Corridor spines, lobby axes, stair/elevator cores, and room modules are constrained from GIS wing widths (11.28m / 13.31m), BEP room rosters, exterior door/stair/window bays, and renovation photographs.",
+    "Direct contemporary interior photographs of Vawter Hall (FID 65) lounges/corridors and upper-floor community bathrooms: searched RGCollaborative (HTTP 500 on Vawter/Shealy/Warren slugs), SchoolDesigns ('Vawter Purdue' returned 0 results; note sidebar thumbnails 1208asu064a & 1208asu066a on Warren's page depict Chase Legacy Center and Shealy Hall, excluded from Warren evidence), Purdue e-Archives, Purdue Housing, and Wikimedia Commons; modeled as constrained architectural mirror-twin of 1951 sister Warren Hall (S21-S22) with BEP/OSM-verified Vawter specifics.",
+    "Purdue UniTime / api.purdue.io OData academic room schedule for WARN, WOOD, VAWT, WDC: queried https://api.purdue.io/odata/Buildings on 2026-12-09 -> returned [] (expected: non-academic residence halls and dining courts have no registrar classroom sections)."
   ]
 }
