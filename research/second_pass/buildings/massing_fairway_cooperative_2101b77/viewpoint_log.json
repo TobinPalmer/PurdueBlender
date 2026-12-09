@@ -1,0 +1,26 @@
+{
+  "asset_id": "massing_fairway_cooperative_2101b77",
+  "building_name": "Fairway Cooperative / Beta Upsilon Chi (Fairway House)",
+  "address": "1320 David Ross Road, West Lafayette, IN 47906",
+  "osm_way_id": 220568267,
+  "purdue_gis_fid": 4,
+  "centroid_latlon": [40.431913, -86.927047],
+  "ground_elevation_m_navd88": 198.76,
+  "local_frame": {
+    "origin_world_m": [-1148.6409, 524.7750, 0.0],
+    "u_axis_nw_to_se": [0.514994, -0.857194, 0.0],
+    "v_axis_sw_to_ne": [0.857194, 0.514994, 0.0],
+    "rotation_deg": -59.003
+  },
+  "viewpoints": [
+    {"id": "V01", "source": "purduebyx_fairway1.jpeg", "side": "SW Front", "elevation_m": 18, "notes": "Complete SW facade, 4 dormers, oval oculus, BYX porch, octagonal gazebo, NW chimney"},
+    {"id": "V02", "source": "purduebyx_fairway2.jpeg", "side": "SW Front Low", "elevation_m": 8, "notes": "Walkout French doors, 3-pane basement windows, purple BYX bench, stepped walk, gazebo railings"},
+    {"id": "V03", "source": "purduebyx_birdseye.jpeg", "side": "SE End & Gazebo", "elevation_m": 16, "notes": "SE covered porch w/ gable pediment, octagonal gazebo cupola, rooftop BYX well & 6 RTUs"},
+    {"id": "V04", "source": "purduebyx_construct1.jpeg", "side": "NE Rear & NW End", "elevation_m": 22, "notes": "NE rear 6-bay windows & French doors, white clapboard mechanical well w/ giant BYX, NW chimney w/ shield"},
+    {"id": "V05", "source": "google_z20_aerial.png", "side": "Nadir", "elevation_m": 120, "notes": "Exact roof ridge, 4 dormers, mechanical well cutout, gazebo octagon, basketball court"},
+    {"id": "V06", "source": "esri_z20_aerial_gis_overlay.png", "side": "Nadir GIS", "elevation_m": 120, "notes": "OSM Way 220568267 & Purdue GIS FID 4 footprint alignment"},
+    {"id": "V07", "source": "purduebyx_floors.png", "side": "Architectural Plans L1 & L2", "elevation_m": 0, "notes": "Exact existing First & Second Floor room layouts"},
+    {"id": "V08", "source": "purduebyx_parking.png", "side": "Architectural Basement & Site Plan", "elevation_m": 0, "notes": "Exact existing Walkout Basement room layout & site drives"},
+    {"id": "V09", "source": "purduebyx_chapter1.jpeg", "side": "Interior Basement Finish", "elevation_m": 1.6, "notes": "Gray wood-plank tile, dark charcoal wainscot, warm gray drywall, ACT ceiling w/ LED troffers"}
+  ]
+}
