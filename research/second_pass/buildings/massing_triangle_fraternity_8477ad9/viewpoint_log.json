@@ -152,6 +152,72 @@
       "focal_mm_35mm_equiv": null,
       "faces_covered": ["south_wing_S_E16", "south_wing_E_E13", "reentrant_1968_original_entry", "north_wing_S_E10", "north_wing_E_E09"],
       "limitations": "Pre-1990s terrace/canopy state; confirms original 8-bay E13, 4-strip E10, windowless E16 and E09, and high Delta sign on E09."
+    },
+    {
+      "view_id": "V13_INT_LOUNGE_WIDE_SOUTH",
+      "source_id": "S17",
+      "type": "interior_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-284.0, -218.5, 2.2],
+      "compass_bearing_deg": 201.5,
+      "focal_mm_35mm_equiv": 14.0,
+      "faces_covered": ["int_lounge_E13_bays_8_to_1", "int_lounge_S_wall_exit_door_piano", "int_lounge_tray_ceiling_and_concrete_floor"],
+      "limitations": "Panoramic banner crop (1200x644) from ultra-wide lens; captures all 8 East bays and entire South interior wall in one frame."
+    },
+    {
+      "view_id": "V14_INT_LOUNGE_NORTH_FOYER",
+      "source_id": "S18",
+      "type": "interior_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-296.5, -230.5, 2.3],
+      "compass_bearing_deg": 30.0,
+      "focal_mm_35mm_equiv": 16.0,
+      "faces_covered": ["int_lounge_herringbone_hearth_zone", "int_lounge_N_partition_step", "int_reentrant_delta_foyer", "int_north_wing_1F_corridor_portal"],
+      "limitations": "Wide interior view; views deeper into North Wing corridor and NW Dining/Kitchen rooms beyond portals are oblique/partially framed."
+    },
+    {
+      "view_id": "V15_INT_LOUNGE_SW_FIREPLACE_2023_2026",
+      "source_id": "S15, S19, S20",
+      "type": "interior_photo",
+      "capture_date": "2023 / 2026",
+      "approx_campus_xyz_m": [-285.5, -222.0, 2.1],
+      "compass_bearing_deg": 235.0,
+      "focal_mm_35mm_equiv": 14.0,
+      "faces_covered": ["int_lounge_W_wall_E19_windows_bookcase_fireplace", "int_lounge_S_wall_piano_art", "int_lounge_SE_study_tables"],
+      "limitations": "Documents both 2023 leather/espresso sofas (S19, S20) and Summer 2026 white boucle sectionals (S15) within identical architectural shell."
+    },
+    {
+      "view_id": "V16_INT_CHAPTER_REC_ROOM",
+      "source_id": "S21",
+      "type": "interior_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-286.0, -226.0, -0.7],
+      "compass_bearing_deg": 180.0,
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": ["int_secondary_chapter_rec_room_2x2_black_drop_ceiling", "int_slate_gray_walls_and_recessed_windows"],
+      "limitations": "Group portrait obscures floor material; overexposed exterior daylight in the 2 deep-recessed high-sill windows prevents direct background landmark ID (consistent with lower/basement recreation room or secondary study lounge)."
+    },
+    {
+      "view_id": "V17_COURTYARD_HC2023_GLAZING_CLOSEUP",
+      "source_id": "S22",
+      "type": "ground_photo",
+      "capture_date": "2023-10",
+      "approx_campus_xyz_m": [-269.0, -225.5, 1.7],
+      "compass_bearing_deg": 315.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["south_wing_E_E13_bays_6_8_glazing", "reentrant_canopy_and_E12_2F_window", "north_wing_S_E10_strip_1_glazing"],
+      "limitations": "Group in foreground screens terrace guardrail; upper half gives direct close-up of interior shades/blinds and ceiling visibility through glazing."
+    },
+    {
+      "view_id": "V18_WEST_ALLEY_E03_WINDOWS_CLOSEUP",
+      "source_id": "S23",
+      "type": "ground_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-302.5, -225.5, 1.6],
+      "compass_bearing_deg": 18.0,
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": ["sw_wing_W_E03_3_window_bays", "nw_1story_garage_soffit_background"],
+      "limitations": "Oblique ground-level close-up looking NNE along Edge E03; verifies 3 consecutive unpainted buff-pilaster bays with white-framed 2x2 windows serving the NW ground-floor Dining/Kitchen zone."
     }
   ]
 }
