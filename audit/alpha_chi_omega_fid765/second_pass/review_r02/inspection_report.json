@@ -1,0 +1,118 @@
+{
+  "asset_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+  "asset_sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+  "sha256_match": true,
+  "asset_bytes": 2961746,
+  "blender_version": "5.3.1",
+  "scene_name": "Building_alpha_chi_omega_fid765",
+  "collections": [
+    "Asset_alpha_chi_omega_fid765"
+  ],
+  "root_objects": [
+    "AssetRoot_alpha_chi_omega_fid765"
+  ],
+  "object_count": 71,
+  "mesh_count": 11,
+  "light_count": 59,
+  "bad_visible_lights": [],
+  "total_verts": 86192,
+  "total_faces": 65742,
+  "pre_render_cameras": 0,
+  "pre_render_fonts": 0,
+  "pre_render_libraries": 0,
+  "packed_images": [
+    "AXO_Tex_carnation",
+    "AXO_Tex_centennial",
+    "AXO_Tex_chalkboard",
+    "AXO_Tex_chevron",
+    "AXO_Tex_composite",
+    "AXO_Tex_crest",
+    "AXO_Tex_exit_sign",
+    "AXO_Tex_lyre_wall",
+    "AXO_Tex_monitor_ui",
+    "AXO_Tex_persian_rug",
+    "AXO_Tex_purdue_art",
+    "AXO_Tex_triptych"
+  ],
+  "unpacked_images": [],
+  "massing_leaks": [],
+  "local_bounds_m": {
+    "x": [
+      -17.2355,
+      19.8835
+    ],
+    "y": [
+      -20.0414,
+      17.105
+    ],
+    "z": [
+      0.0,
+      12.14
+    ]
+  },
+  "sat_4mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 1
+  },
+  "sat_6mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 1
+  },
+  "sat_samples": [
+    {
+      "cat": "same",
+      "obj1": "AXO_MansardRoof",
+      "mat1": "AXO_Roof_MansardSlate",
+      "obj2": "AXO_MansardRoof",
+      "mat2": "AXO_Roof_MansardSlate",
+      "area_m2": 0.05672,
+      "center": [
+        18.794,
+        7.63,
+        8.2
+      ]
+    }
+  ],
+  "closed_shells_total": 6753,
+  "closed_shells_inverted": 0,
+  "inverted_samples": [],
+  "non_manifold_edges_total": 8028,
+  "furnishing_islands_total": 4213,
+  "floating_groups_gt18mm_count": 1,
+  "floating_groups_gt18mm": [
+    {
+      "obj": "AXO_F2_Furnishings",
+      "min_dist_m": 0.0495,
+      "center": [
+        -2.834,
+        2.625,
+        6.701
+      ],
+      "size": [
+        27.073,
+        26.504,
+        0.091
+      ],
+      "mats": [
+        "AXO_Int_MillworkWhite",
+        "AXO_Lum_Warm"
+      ]
+    }
+  ],
+  "glazing_and_3f_dormers": {
+    "total_panes": 85,
+    "short_range_ext_blocked": 0,
+    "dormer_3f_total": 23,
+    "dormer_3f_blocked_by_solid_f3_wall_2_2m": 0,
+    "dormer_3f_blocked_by_roof_4m": 0,
+    "dormer_3f_f3_samples": [],
+    "dormer_3f_roof_samples": []
+  },
+  "materials_total": 75,
+  "flat_2node_materials": [],
+  "image_uv_quads_total": 480,
+  "image_uv_quads_mirrored": 0,
+  "audit_seconds": 1.85
+}

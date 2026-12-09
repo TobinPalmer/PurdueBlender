@@ -95,3 +95,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56` (pre-rename certified SHA-256: `33b4ffed8c471f0f958c1a552bcb1bfd75172007c3c3e0a0f1774c9c53966a55`)
 - **Manifest Contract:** `id: "house_301841331_735e92f"`, `kind: "detailed_world"`, `scene: "Building_house_301841331_735e92f"`, `collection: "Asset_house_301841331_735e92f"`, `root: "AssetRoot_house_301841331_735e92f"`, `object_count: 96`, world bounds `X=[-1138.119873, -1094.398193]`, `Y=[750.414307, 781.849548]`, `Z=[-0.1, 14.84]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/house_301841331_735e92f.blend` (`Asset_house_301841331_735e92f`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_house_301841331_735e92f` reference, update Section 2 alignment table link for R200, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R202 — Alpha Chi Omega Sorority (`alpha_chi_omega_fid765`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json`](audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/alpha_chi_omega_fid765/`](finished_buildings/alpha_chi_omega_fid765/) (12 renders)
+- **Asset Path:** [`modular/buildings/alpha_chi_omega_fid765.blend`](modular/buildings/alpha_chi_omega_fid765.blend) (no `massing_` prefix; verified 0 `massing` datablocks)
+- **Verified Asset SHA-256:** `409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23`
+- **Manifest Contract:** `id: "alpha_chi_omega_fid765"`, `kind: "detailed"` (local coordinates), `scene: "Building_alpha_chi_omega_fid765"`, `collection: "Asset_alpha_chi_omega_fid765"`, `root: "AssetRoot_alpha_chi_omega_fid765"`, `object_count: 71`, local bounds `X=[-17.235458, 19.883476]`, `Y=[-20.04142, 17.105021]`, `Z=[0.0, 12.14]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/alpha_chi_omega_fid765.blend` (`Asset_alpha_chi_omega_fid765`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment table for R202 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

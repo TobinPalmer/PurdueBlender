@@ -104,3 +104,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Faith West Community Center (1920 Northwestern Ave.) | `faith_west_community_center_84aa829` | `revision_r03` | 12 |
 | McCutcheon Hall (400 McCutcheon Dr.) | `mccutcheon_hall` | `revision_r02` | 12 |
 | Alpha Phi Sorority — Delta Mu Chapter (801 David Ross Rd.) | `house_301841331_735e92f` | `revision_r02` | 12 |
+| Alpha Chi Omega — Alpha Beta Chapter (851 David Ross Rd.) | `alpha_chi_omega_fid765` | `revision_r02` | 12 |

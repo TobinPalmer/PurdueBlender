@@ -9909,9 +9909,9 @@
     {
       "name": "Alpha Chi Omega",
       "asset": "modular/buildings/alpha_chi_omega_fid765.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/alpha_chi_omega_fid765/independent_grade_r2/grade_report.md)",
-      "status": "Finished; integrated and fresh-open verified; roof still broad versus reference and interior remains schematic",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r02)](audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json)** \u00b7 [Gallery](finished_buildings/alpha_chi_omega_fid765/)",
+      "status": "Finished",
       "building_id": "alpha_chi_omega_fid765",
       "old_rank": 99,
       "old_grade": 8.1,
@@ -9951,8 +9951,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/alpha_chi_omega_fid765/README.md",
       "rank": 202
     },
     {
