@@ -1,0 +1,267 @@
+[
+  {
+    "file": "baseline_blend_info.json",
+    "bytes": 6363,
+    "sha256": "62f474094fc352b5f5446f358ef9efd305e67e7aee417908d0f09c9b66c58b82"
+  },
+  {
+    "file": "cw_footprint_calibrated.json",
+    "bytes": 2018,
+    "sha256": "f82f7db8a9d9ed86a799705e548afec9341db6eb6634655bdc829d3868f56f05"
+  },
+  {
+    "file": "cw_page_gallery.html",
+    "bytes": 77222,
+    "sha256": "3a441ea626d757ffd1219ce5f8f93200ea3e22939ce702aa66277c088a2188d1"
+  },
+  {
+    "file": "cw_page_www.crosswalkcommons.com.html",
+    "bytes": 74195,
+    "sha256": "a1dd9523e321820abfa9a856fc4abb52d38bee96fd9f9a51560bb95db4f7d8fe"
+  },
+  {
+    "file": "esri_z19_cw_context.jpg",
+    "bytes": 203350,
+    "sha256": "0b280691abb9486f79bdb6221bed3440d3fd1ec55d0fc8a6be5159716e0f702a"
+  },
+  {
+    "file": "esri_z20_cw_overlay.jpg",
+    "bytes": 212976,
+    "sha256": "a87224cd6cfeacf0b367d3c11242a4c8c883c1f2c630150f9ee85e456d711dfc"
+  },
+  {
+    "file": "esri_z20_cw_raw.jpg",
+    "bytes": 201148,
+    "sha256": "c4f101fc8fdf62750c0e006e551c2cbcfefdc817bc8f10b4f183cd86c71b3d75"
+  },
+  {
+    "file": "gsv_01_east_2023-07_wide.jpg",
+    "bytes": 159262,
+    "sha256": "d54c5f852dcc20f86d6d5006516df1b10209e57d0c79ed9fa83b64fed7ff2a48"
+  },
+  {
+    "file": "gsv_01_east_2023-07_zoom.jpg",
+    "bytes": 178234,
+    "sha256": "12413eafa5efabf01518a03cf9b8174941104384a62d2e3a801f25470a12c044"
+  },
+  {
+    "file": "gsv_02_se_2023-07_wide.jpg",
+    "bytes": 226758,
+    "sha256": "c464d829b29753c4f4e8b26d65afa325d40291e3acaae47b9a89d1ee4d954231"
+  },
+  {
+    "file": "gsv_02_se_2023-07_zoom.jpg",
+    "bytes": 189976,
+    "sha256": "c3ac8ed7734f03a9aebed77cecff232e793f84596430b8c2c6f40bf585513522"
+  },
+  {
+    "file": "gsv_03_south_2023-07_wide.jpg",
+    "bytes": 222265,
+    "sha256": "149c4f2ab382f819345f7256f16669759fd6ef2322fd533df648c45879d05a2c"
+  },
+  {
+    "file": "gsv_03_south_2023-07_zoom.jpg",
+    "bytes": 177243,
+    "sha256": "05f420d5acf3c0559bcc748f3471be2aa596f3e439a38b3a1ccc03db6b85deae"
+  },
+  {
+    "file": "gsv_04_ne_2023-07_wide.jpg",
+    "bytes": 106238,
+    "sha256": "0640a794d1f03c41c5d6eaffb52da21200e3c30d8f11f1c9185f28c1c1267b4b"
+  },
+  {
+    "file": "gsv_04_ne_2023-07_zoom.jpg",
+    "bytes": 97142,
+    "sha256": "15599cefac7ae8453fe6246b961a529744c27122df7e357abbd560c9f242d071"
+  },
+  {
+    "file": "gsv_05_sw_2023-07_wide.jpg",
+    "bytes": 194557,
+    "sha256": "4adacc18a89d24c609d581cf06d25b2b6d5e456a1b108c95d67dd9a24f0b803f"
+  },
+  {
+    "file": "gsv_05_sw_2023-07_zoom.jpg",
+    "bytes": 163844,
+    "sha256": "41749ea7baa69383691add4baaf037765bd8c4344a20b07fac0076d68e0bac59"
+  },
+  {
+    "file": "gsv_06_far_ne_2019-08_wide.jpg",
+    "bytes": 92363,
+    "sha256": "770a5c767680a8915f70ba06bba352189dadafa9d182e52e4035c098e2b86a42"
+  },
+  {
+    "file": "gsv_06_far_ne_2019-08_zoom.jpg",
+    "bytes": 76936,
+    "sha256": "e222addf025bbd8bebf3d639edc3b45d5b183b89352c5e94ac3bd860723a9223"
+  },
+  {
+    "file": "gsv_07_far_nw_2019-08_wide.jpg",
+    "bytes": 147745,
+    "sha256": "8bb232a00fcfc16de4841eb7902e6f479d2f1fe628d095d1f6ca07b841746205"
+  },
+  {
+    "file": "gsv_07_far_nw_2019-08_zoom.jpg",
+    "bytes": 130793,
+    "sha256": "f5f1e5c3d874f82569091c980d8050a00b2c660f9a7a256f1dec824349c38f18"
+  },
+  {
+    "file": "gsv_08_far_sw_2026-04_wide.jpg",
+    "bytes": 90756,
+    "sha256": "5c9f85861b437d91f58dcf622a93b0a9f4183d462fe64377737a404521430f08"
+  },
+  {
+    "file": "gsv_08_far_sw_2026-04_zoom.jpg",
+    "bytes": 78847,
+    "sha256": "26c093cff4a8bfc0e241aef891202d1f384899f18a6e56aeea901db7949f5a0e"
+  },
+  {
+    "file": "gsv_contact_sheet.jpg",
+    "bytes": 435487,
+    "sha256": "698d4766ff4653be0f082164575dc9ac5c3603d46f045f94f6116fedbc39f4c6"
+  },
+  {
+    "file": "gsv_panos_discovered.json",
+    "bytes": 1962,
+    "sha256": "0ff45ff4871ade297834ecd6cd78a8fe92e7ba33b59f602fdb7cd54666c8ec22"
+  },
+  {
+    "file": "indiana_ortho_6in_cw.jpg",
+    "bytes": 104073,
+    "sha256": "ed3ae331540b117b7c7c60a631356cd799d3cd4004be778a033df28ba0baeb57"
+  },
+  {
+    "file": "lidar_2018_ndhm_cw.json",
+    "bytes": 6784,
+    "sha256": "146d241ade1946aa1f8553867a68bbfe2b629cab80c4ce2662901d0115287530"
+  },
+  {
+    "file": "ndhm_cw_heatmap.png",
+    "bytes": 38607,
+    "sha256": "ab10a68ca21cb160873d4cc5cbc02439fa380b93e323f2ba770bcdfa84486d06"
+  },
+  {
+    "file": "official_gallery_index.json",
+    "bytes": 3739,
+    "sha256": "5ddc60d4e42f3beb8e19b097ef9687bce44b9554f164b53223e59bf1c18b37d2"
+  },
+  {
+    "file": "official_gallery_sheet.jpg",
+    "bytes": 545850,
+    "sha256": "6cebc9527def46bc05e29f506573ef22e87079649048acc22fac6077800aa076"
+  },
+  {
+    "file": "osm_way_231217849_raw.json",
+    "bytes": 1930,
+    "sha256": "077824afb7e0bc19aa95a4f21a3271fa2ddd5a980ab660ed514b97e85514495e"
+  },
+  {
+    "file": "official_gallery/cw_web_01.jpg",
+    "bytes": 262684,
+    "sha256": "ab468101527cb2dcb03252d4cac446c4f148d63a8d39a1a4d1d67f2e464a647d"
+  },
+  {
+    "file": "official_gallery/cw_web_02.jpg",
+    "bytes": 320400,
+    "sha256": "14d1381496e36ad23e5293ed4bdd9d8d3a02b265c64c93854f838d004d069533"
+  },
+  {
+    "file": "official_gallery/cw_web_03.jpg",
+    "bytes": 78917,
+    "sha256": "b50264b9656731a1a4ddf74a3a6a892cd5e04da3f27da2d45bd5b5a3797f7dae"
+  },
+  {
+    "file": "official_gallery/cw_web_04.jpg",
+    "bytes": 70539,
+    "sha256": "865252d234106703683a15a9ce4cbcf68911622d975dd658f78782cb388ccd80"
+  },
+  {
+    "file": "official_gallery/cw_web_05.jpg",
+    "bytes": 67400,
+    "sha256": "590881c804df3843d97c261022e8be8ec1dd6c836ef4f75327ed9399187faf43"
+  },
+  {
+    "file": "official_gallery/cw_web_06.jpg",
+    "bytes": 79224,
+    "sha256": "b3935f6cfc6f41357f315888c2b8528f5d81d821e8d2fc30d4448cb2cb167132"
+  },
+  {
+    "file": "official_gallery/cw_web_07.jpg",
+    "bytes": 71499,
+    "sha256": "f2a831fe421ee814d03ac7b0c802bda5a2e7aeefa4daaf5d4d3bcb2055ade453"
+  },
+  {
+    "file": "official_gallery/cw_web_08.jpg",
+    "bytes": 68014,
+    "sha256": "e875005e15a09ac8943e835f23e243505d8fd51c8d838b76435a65b33087571f"
+  },
+  {
+    "file": "official_gallery/cw_web_09.jpg",
+    "bytes": 76830,
+    "sha256": "31d78bc5cc0c593315564d9e0e41ed809ab5bb62c2f6bdcfeb19f5f45ae0a067"
+  },
+  {
+    "file": "official_gallery/cw_web_10.jpg",
+    "bytes": 77784,
+    "sha256": "e332db014302438a859f50e3b881a6b042b9ba88495d145f07edf4029a651aa9"
+  },
+  {
+    "file": "official_gallery/cw_web_11.jpg",
+    "bytes": 46327,
+    "sha256": "ee5707ce7409af1383f63bcf3c12022090c3693066b9facd7b07f824674b52b0"
+  },
+  {
+    "file": "official_gallery/cw_web_12.jpg",
+    "bytes": 25205,
+    "sha256": "425c14ee601586316a5f4d5b67098470595d718ebd394a3cc91f79a2196242b6"
+  },
+  {
+    "file": "official_gallery/cw_web_13.jpg",
+    "bytes": 53646,
+    "sha256": "ab4b81d70e4ca03a8b20f87ca5ebd14fa34e04aa662873b18bcc5796b5fb4c75"
+  },
+  {
+    "file": "official_gallery/cw_web_14.jpg",
+    "bytes": 92197,
+    "sha256": "7129ebaed445f13efa09a418fdc0ca10073b202fcd28d58ff58fb5dcca7b284d"
+  },
+  {
+    "file": "official_gallery/cw_web_15.jpg",
+    "bytes": 145573,
+    "sha256": "4c4cd156539a98ab5eed9686acfac56e82e8df849ef8e61c4b16c02e02826aa0"
+  },
+  {
+    "file": "official_gallery/cw_web_16.jpg",
+    "bytes": 164018,
+    "sha256": "19cb4677d430645f78b742c0838d745b62118d127fd8820625aa599118a62ec5"
+  },
+  {
+    "file": "official_gallery/cw_web_17.jpg",
+    "bytes": 166726,
+    "sha256": "14ee08c56e68d1a02e75251cb23d97c09870d3a9aee602e99565f19e03cb99ae"
+  },
+  {
+    "file": "official_gallery/cw_web_18.jpg",
+    "bytes": 65399,
+    "sha256": "9b6a109551adf408cdb2500ae99453ffafa7bbe0d2d6e47c369ade1efbf88272"
+  },
+  {
+    "file": "official_gallery/cw_web_19.jpg",
+    "bytes": 105063,
+    "sha256": "c4c3a1b6bb66524aa8712d64e78e10c60ed75eb8cf5de464fc1bb90d89979738"
+  },
+  {
+    "file": "official_gallery/cw_web_20.jpg",
+    "bytes": 141198,
+    "sha256": "b28d9d422214b29056d209cb2d834eefa1dd1195394760608ba5c91bc83b7053"
+  },
+  {
+    "file": "official_gallery/cw_web_21.jpg",
+    "bytes": 107281,
+    "sha256": "05933d328cb4e967e1f3bfb70ba5859413d2f3a86a4c6b613493a2ec745c8791"
+  },
+  {
+    "file": "official_gallery/cw_web_22.jpg",
+    "bytes": 431898,
+    "sha256": "f136075f6f3bd14e1cc6051754976917949da7a5857c2253a41a419e5710cacf"
+  }
+]
