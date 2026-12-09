@@ -1,0 +1,195 @@
+{
+  "building_id": "niswonger_aviation_tech",
+  "building_name": "Niswonger Aviation Technology Building (NISW, R197)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/niswonger_aviation_tech.blend",
+  "asset_sha256": "0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T18:50:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/188 blocked exterior glazing; 5-bay teal-blue West entrance storefront, SW sloping atrium corner mullion, sealed South clerestory parapet, 1934 Control Tower 3F panoramic bays, and Hangar No. 1 tarmac glazing match MSKTD-04/05 and Indiana ortho."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 recreation of cantilevered champagne-silver ACM entrance canopy, NISWONGER AVIATION TECHNOLOGY nameplate, soaring mono-slope standing-seam wing roof, 1934 octagonal Control Tower with Indiana limestone belt courses, 2019 twin 8-fan rooftop chiller cluster, and continuous NE parapet fascia coping."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "All EXT-R2-1 exterior ceiling-slab protrusions completely eliminated by exact angled inset polygons across ext_05, ext_06, ext_07, and ext_08; exact 17-vertex OSM way 256667242 footprint X=[-49.5975, 20.5], Y=[-30.7263, 45.8], Z=[-0.02, 10.18]."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich variegated Purdue red brick, champagne-silver ACM fascia and parapet coping, standing-seam silver atrium roof, pale limestone belt courses, and dark East rooftop AHUs read seamlessly with zero stray patches or protrusions."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views (ext_01..10) frame cleanly with generous margins, strictly post-date .blend mtime (0 stale), and agree 100% across all elevations and aerial ortho."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R2-1 items resolved: seamless single-polygon octagonal 3F Control Tower carpet floor (int_09), crisp white plaster upper spandrel sealing the North Hangar plenum void and flush walnut fire doors with zero sky leak (int_08), seamless continuous gypsum wall behind the SATT Advising plaque (int_10), and 100% sealed ceiling-wall junctions preserved across all 12 rooms despite inset exterior slab margins."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Museum-grade 1:1 MSKTD Atrium (int_01, int_02), Student Café (int_03), Tiered Lecture Hall 149 (int_04), Flight Simulator Bay (int_05), KLAF TRACON ATC Radar Lab (int_06), Avionics/UAS Lab (int_07), Propulsion Hangar w/ cutaway turbofan & turboprop (int_08), 3F Flight Ops Tower (int_09), SATT Advising Suite (int_10), ADA Restroom (int_11), East Heritage Gallery (int_12), and crisp L1 cutaways (plan_01, plan_02)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R2-2 resolved: Student Café (int_03) frames cleanly edge-to-edge with zero right-edge camera clipping; all 22 lab/tower monitors grounded on pedestals with keyboards; padded SATT plaques; articulated cabinetry; suspension-rodded Café LEDs."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "60/60 invisible native Cycles AREA lights (0 bad), 23/23 packed RGBA images (0 unpacked), 0/188 blocked exterior glazing, 0/0 SAT overlaps, clean troffers in every room including 3F Tower, and crisp sunlit terrazzo/brick/glazing transitions."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/niswonger_aviation_tech/README.md",
+      "audit/niswonger_aviation_tech/second_pass/r03/fresh_open_check.json",
+      "audit/niswonger_aviation_tech/second_pass/sources/msktd_contact_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/niswonger_aviation_tech/second_pass/r03/int_01_atrium_east_msktd06_match.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_02_atrium_west_msktd01_match.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_03_student_cafe_msktd02.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_04_lecture_hall_149_msktd03.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_05_flight_simulator_bay.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_06_atc_radar_tower_lab.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_07_avionics_uas_lab.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_08_propulsion_hangar_jet.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_09_tower_3f_flight_ops.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_10_satt_advising_suite.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_11_ada_student_restroom.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/int_12_east_connector_corridor.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/plan_01_campus_l1_cutaway.png",
+      "audit/niswonger_aviation_tech/second_pass/r03/plan_02_east_labs_atrium_zoom.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/niswonger_aviation_tech/second_pass/sources/msktd_contact_sheet.jpg",
+    "audit/niswonger_aviation_tech/second_pass/sources/esri_z20_nisw_overlay.jpg",
+    "audit/niswonger_aviation_tech/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/niswonger_aviation_tech/README.md"
+  ],
+  "reviewed_views": [
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_01_west_hero_msktd04_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_02_west_entrance_msktd05.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_03_nw_corner_aviation_dr.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_04_north_aviation_dr_elev.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_05_ne_hvac_spine_oblique.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_06_east_elevation_full.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_07_se_tarmac_control_tower.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_08_south_1934_tower_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_09_sw_tarmac_wing_hangar.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/ext_10_aerial_roof_hvac_ortho.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_01_atrium_east_msktd06_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_02_atrium_west_msktd01_match.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_03_student_cafe_msktd02.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_04_lecture_hall_149_msktd03.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_05_flight_simulator_bay.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_06_atc_radar_tower_lab.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_07_avionics_uas_lab.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_08_propulsion_hangar_jet.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_09_tower_3f_flight_ops.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_10_satt_advising_suite.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_11_ada_student_restroom.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/int_12_east_connector_corridor.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/plan_01_campus_l1_cutaway.png",
+    "audit/niswonger_aviation_tech/second_pass/r03/plan_02_east_labs_atrium_zoom.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Aviation lab/hangar/tower interiors beyond the 6 MSKTD Architecture photographs are evidence-consistent reconstructions grounded in Purdue SATT facility documentation, OSM way 256667242, and verified exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/niswonger_aviation_tech.blend independently verified as 0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b (1,611,166 bytes, real .blend), exact match to r03/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against 6 official MSKTD Architecture photos (msktd_contact_sheet.jpg), esri_z20_nisw_overlay.jpg, indiana_ortho_6in.jpg, OSM way 256667242, and Purdue BoT 2019 Airport HVAC PDF."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "0 unresolved findings across all 24 exterior, interior, and cutaway renders; every r01 and r02 finding verified 100% resolved."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 0a92afcb151c8c47a9d5cf95927f776a8246ace4b34f037740c6173688686a1b confirms 70 objects (9 meshes / 157,301 verts / 34,868 faces, 1 empty AssetRoot at (0,0,0), 60/60 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r03/fresh_open_check.json confirms PASS_ALL=true, 0/0 SAT overlaps, and 0/188 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +104.7s to +966.0s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_niswonger_aviation_tech, Collection Asset_niswonger_aviation_tech, and AssetRoot_niswonger_aviation_tech with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 23/23 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local bounds X=[-49.5975, 20.5], Y=[-30.7263, 45.8], Z=[-0.02, 10.18] placed at (-1325.0, -1229.5) match OSM way 256667242 and esri_z20_nisw_overlay.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "10.0/10.0 exterior and 10.0/10.0 interior with all 7 gates passing",
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_west_hero.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_01_west_hero_msktd04_match.png",
+    "02_ext_west_entrance_closeup.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_02_west_entrance_msktd05.png",
+    "03_ext_nw_corner_aviation_dr.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_03_nw_corner_aviation_dr.png",
+    "04_ext_ne_hvac_spine.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_05_ne_hvac_spine_oblique.png",
+    "05_ext_south_1934_tower.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_08_south_1934_tower_match.png",
+    "06_ext_aerial_roof_ortho.png": "audit/niswonger_aviation_tech/second_pass/r03/ext_10_aerial_roof_hvac_ortho.png",
+    "07_int_atrium_east.png": "audit/niswonger_aviation_tech/second_pass/r03/int_01_atrium_east_msktd06_match.png",
+    "08_int_atrium_west.png": "audit/niswonger_aviation_tech/second_pass/r03/int_02_atrium_west_msktd01_match.png",
+    "09_int_student_cafe.png": "audit/niswonger_aviation_tech/second_pass/r03/int_03_student_cafe_msktd02.png",
+    "10_int_atc_radar_lab.png": "audit/niswonger_aviation_tech/second_pass/r03/int_06_atc_radar_tower_lab.png",
+    "11_int_propulsion_hangar.png": "audit/niswonger_aviation_tech/second_pass/r03/int_08_propulsion_hangar_jet.png",
+    "12_int_plan_l1_cutaway.png": "audit/niswonger_aviation_tech/second_pass/r03/plan_01_campus_l1_cutaway.png"
+  },
+  "valid": true
+}

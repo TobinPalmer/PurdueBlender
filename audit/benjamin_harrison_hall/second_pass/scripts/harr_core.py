@@ -343,69 +343,138 @@ def add_porthole_washer(mb, cx, cy, z0, facing="+x", stacked=False):
             mb.add_box(cx - 0.30, cx + 0.30, yc0, yc1, zp + 0.30, zp + 0.42, "HARR_DarkSteel")
 
 
+def add_beveled_box(mb, x0, x1, y0, y1, z0, z1, b, mat):
+    """Chamfered 3D beveled cushion/armrest/pillow block (26 clean outward faces, zero harsh 90° LEGO edges!)."""
+    b = min(b, (x1 - x0) * 0.35, (y1 - y0) * 0.35, (z1 - z0) * 0.35)
+    if b < 1e-4:
+        mb.add_box(x0, x1, y0, y1, z0, z1, mat)
+        return
+    # Build 3-tier vertical profile: bottom inset [z0], middle full [z0+b..z1-b], top inset [z1]
+    xa, xb, ya, yb = x0 + b, x1 - b, y0 + b, y1 - b
+    za, zb = z0 + b, z1 - b
+    # Bottom & top flat caps
+    mb.add_quad((xa, ya, z0), (xa, yb, z0), (xb, yb, z0), (xb, ya, z0), mat)
+    mb.add_quad((xa, ya, z1), (xb, ya, z1), (xb, yb, z1), (xa, yb, z1), mat)
+    # 4 vertical side faces (inset by b along edges)
+    mb.add_quad((xa, y0, za), (xb, y0, za), (xb, y0, zb), (xa, y0, zb), mat)  # -Y
+    mb.add_quad((xb, y1, za), (xa, y1, za), (xa, y1, zb), (xb, y1, zb), mat)  # +Y
+    mb.add_quad((x0, yb, za), (x0, ya, za), (x0, ya, zb), (x0, yb, zb), mat)  # -X
+    mb.add_quad((x1, ya, za), (x1, yb, za), (x1, yb, zb), (x1, ya, zb), mat)  # +X
+    # 4 vertical corner bevel strips
+    mb.add_quad((x0, ya, za), (xa, y0, za), (xa, y0, zb), (x0, ya, zb), mat)
+    mb.add_quad((xb, y0, za), (x1, ya, za), (x1, ya, zb), (xb, y0, zb), mat)
+    mb.add_quad((x1, yb, za), (xb, y1, za), (xb, y1, zb), (x1, yb, zb), mat)
+    mb.add_quad((xa, y1, za), (x0, yb, za), (x0, yb, zb), (xa, y1, zb), mat)
+    # 4 top bevel edges + 4 bottom bevel edges
+    for (p0, p1, q0, q1) in [
+        ((xa, y0, zb), (xb, y0, zb), (xa, ya, z1), (xb, ya, z1)),
+        ((xb, y1, zb), (xa, y1, zb), (xb, yb, z1), (xa, yb, z1)),
+        ((x0, yb, zb), (x0, ya, zb), (xa, yb, z1), (xa, ya, z1)),
+        ((x1, ya, zb), (x1, yb, zb), (xb, ya, z1), (xb, yb, z1)),
+        ((xb, y0, za), (xa, y0, za), (xb, ya, z0), (xa, ya, z0)),
+        ((xa, y1, za), (xb, y1, za), (xa, yb, z0), (xb, yb, z0)),
+        ((x0, ya, za), (x0, yb, za), (xa, ya, z0), (xa, yb, z0)),
+        ((x1, yb, za), (x1, ya, za), (xb, yb, z0), (xb, ya, z0)),
+    ]:
+        mb.add_quad(p0, p1, q1, q0, mat)
+    # 8 corner triangles sealing top & bottom chamfer vertices
+    for tri in [
+        ((x0, ya, zb), (xa, y0, zb), (xa, ya, z1)),
+        ((xb, y0, zb), (x1, ya, zb), (xb, ya, z1)),
+        ((x1, yb, zb), (xb, y1, zb), (xb, yb, z1)),
+        ((xa, y1, zb), (x0, yb, zb), (xa, yb, z1)),
+        ((xa, y0, za), (x0, ya, za), (xa, ya, z0)),
+        ((x1, ya, za), (xb, y0, za), (xb, ya, z0)),
+        ((xb, y1, za), (x1, yb, za), (xb, yb, z0)),
+        ((x0, yb, za), (xa, y1, za), (xa, yb, z0)),
+    ]:
+        mb.add_poly(tri, mat)
+
+
 def add_organic_tree(mb, cx, cy, z0, height=7.5, crown_r=3.0, seed=1):
-    """Lush multi-branch deciduous campus tree with tapered trunk, connected angled limbs & 320-leaf dense canopy."""
-    z_split = z0 + height * 0.40
-    mb.add_lathe(cx, cy, [(z0, 0.28), (z0 + 1.2, 0.21), (z_split, 0.15), (z0 + height * 0.62, 0.08)], "HARR_Bark", segs=8)
-    # 5 angled boughs smoothly emerging from trunk top (strictly non-overlapping radial offsets -> 0 SAT!)
-    for k in range(5):
-        a = seed * 1.1 + k * (2.0 * math.pi / 5.0)
-        z_b = z_split + 0.14 * k
-        r0 = 0.16
-        bx0, by0 = cx + math.cos(a) * r0, cy + math.sin(a) * r0
-        bx1, by1 = cx + math.cos(a) * crown_r * 0.42, cy + math.sin(a) * crown_r * 0.42
-        bz1 = z_b + height * 0.24
-        # Slanted 4-sided bough strut
-        pa, pb = (-math.sin(a) * 0.055, math.cos(a) * 0.055), (math.cos(a) * 0.055, math.sin(a) * 0.055)
+    """Balanced lush deciduous campus tree with tapered trunk, 6 symmetric boughs, 18 twigs & 960 pure multi-scale leaf cards (zero faceted blobs!)."""
+    z_split = z0 + height * 0.42
+    mb.add_lathe(cx, cy, [(z0, 0.27), (z0 + 1.2, 0.21), (z_split, 0.15), (z0 + height * 0.68, 0.07)], "HARR_Bark", segs=10)
+    # 6 symmetrically balanced upward-spreading primary limbs + 18 fine secondary twigs
+    for k in range(6):
+        a = seed * 0.6 + k * (math.pi / 3.0)
+        z_b = z_split + 0.10 * (k % 3)
+        bx0, by0 = cx + math.cos(a) * 0.13, cy + math.sin(a) * 0.13
+        bx1, by1 = cx + math.cos(a) * crown_r * 0.52, cy + math.sin(a) * crown_r * 0.52
+        bz1 = z_b + height * 0.25
+        pa = (-math.sin(a) * 0.045, math.cos(a) * 0.045)
         for sgn_p in (-1, 1):
-            mb.add_quad((bx0 - pa[0], by0 - pa[1], z_b + sgn_p * 0.045), (bx0 + pa[0], by0 + pa[1], z_b + sgn_p * 0.045),
-                        (bx1 + pa[0] * 0.6, by1 + pa[1] * 0.6, bz1 + sgn_p * 0.03), (bx1 - pa[0] * 0.6, by1 - pa[1] * 0.6, bz1 + sgn_p * 0.03), "HARR_Bark")
-    # 320 lush multi-scale overlapping leaf clusters across 3 nested volumetric canopy shells!
-    for i in range(320):
-        shell = 0.42 if i < 90 else (0.74 if i < 200 else 1.00)
-        t = ((i * 0.6180339 + seed * 0.13) % 1.0)
-        phi = math.acos(1.0 - 1.88 * t)
-        theta = i * 2.399963 + seed * 1.7
-        rad = crown_r * shell * (0.84 + 0.28 * math.sin(i * 3.7 + seed))
-        lx = cx + rad * math.sin(phi) * math.cos(theta)
-        ly = cy + rad * math.sin(phi) * math.sin(theta)
-        lz = z0 + height * 0.67 + crown_r * shell * 0.68 * math.cos(phi) + 0.18 * math.sin(i * 2.3)
-        sz = (0.38 if shell < 0.8 else 0.30) + 0.14 * ((i * 7 + seed) % 4) / 3.0
-        ca, sa = math.cos(theta + i * 0.7), math.sin(theta + i * 0.7)
-        tilt = 0.40 * ((i % 3) - 1)
-        m = "HARR_FoliageDark" if (i % 3 == 0) else ("HARR_FoliageMid" if (i % 3 == 1) else "HARR_FoliageLight")
-        # Crossed pair of organic angled leaf cards per cluster (looks dense from BOTH eye-level AND aerial top-down!)
-        mb.add_quad((lx - sz * ca, ly - sz * sa, lz - sz * tilt * 0.5), (lx + sz * sa * 0.9, ly - sz * ca * 0.9, lz + sz * 0.22),
-                    (lx + sz * ca, ly + sz * sa, lz + sz * tilt * 0.5), (lx - sz * sa * 0.9, ly + sz * ca * 0.9, lz - sz * 0.22), m)
-        mb.add_quad((lx - sz * sa * 0.8, ly + sz * ca * 0.8, lz - sz * 0.32), (lx + sz * ca * 0.8, ly + sz * sa * 0.8, lz - sz * 0.12),
-                    (lx + sz * sa * 0.8, ly - sz * ca * 0.8, lz + sz * 0.32), (lx - sz * ca * 0.8, ly - sz * sa * 0.8, lz + sz * 0.12), m)
+            mb.add_quad((bx0 - pa[0], by0 - pa[1], z_b + sgn_p * 0.035), (bx0 + pa[0], by0 + pa[1], z_b + sgn_p * 0.035),
+                        (bx1 + pa[0] * 0.55, by1 + pa[1] * 0.55, bz1 + sgn_p * 0.025), (bx1 - pa[0] * 0.55, by1 - pa[1] * 0.55, bz1 + sgn_p * 0.025), "HARR_Bark")
+        for tw in (-1, 0, 1):
+            at = a + tw * 0.42
+            tx0, ty0, tz0 = 0.35 * bx0 + 0.65 * bx1, 0.35 * by0 + 0.65 * by1, 0.35 * z_b + 0.65 * bz1
+            tx1, ty1, tz1 = tx0 + math.cos(at) * crown_r * 0.34, ty0 + math.sin(at) * crown_r * 0.34, tz0 + crown_r * (0.28 - 0.08 * abs(tw))
+            pt = (-math.sin(at) * 0.022, math.cos(at) * 0.022)
+            mb.add_quad((tx0 - pt[0], ty0 - pt[1], tz0), (tx0 + pt[0], ty0 + pt[1], tz0),
+                        (tx1 + pt[0] * 0.5, ty1 + pt[1] * 0.5, tz1), (tx1 - pt[0] * 0.5, ty1 - pt[1] * 0.5, tz1), "HARR_Bark")
+    # 7 balanced organic canopy lobes populated EXCLUSIVELY by 960 layered multi-scale leaf cards (zero faceted lathe domes!)
+    cz_base = z0 + height * 0.70
+    lobes = [(0.0, 0.0, 0.34 * crown_r, 0.58 * crown_r)]
+    for k in range(6):
+        a = seed * 0.6 + k * (math.pi / 3.0)
+        r_off = crown_r * (0.44 + 0.05 * (k % 2))
+        z_off = crown_r * (0.08 if k % 2 == 0 else -0.14)
+        lobes.append((r_off * math.cos(a), r_off * math.sin(a), z_off, crown_r * 0.48))
+    # Inner shaded volume leaves (360) + dense sunlit outer canopy leaves (600)
+    for i in range(960):
+        dx, dy, dz, lr = lobes[i % len(lobes)]
+        is_inner = (i < 360)
+        u = ((i * 0.6180339 + seed * 0.19) % 1.0)
+        theta = i * 2.399963 + seed * 1.37
+        phi = math.acos(1.0 - (1.88 if is_inner else 1.78) * u)
+        if is_inner:
+            rr = lr * (0.22 + 0.60 * ((i * 0.381966 + seed * 0.11) % 1.0))
+            sz = 0.28 + 0.10 * (i % 3)
+            m = "HARR_FoliageDark" if (i % 4 != 0) else "HARR_FoliageMid"
+        else:
+            rr = lr * (0.72 + 0.36 * ((i * 0.754877 + seed * 0.29) % 1.0))
+            sz = 0.19 + 0.08 * (i % 3)
+            m = "HARR_FoliageMid" if (i % 3 == 0) else ("HARR_FoliageLight" if (i % 3 == 1) else "HARR_FoliageDark")
+        lx = cx + dx + rr * math.sin(phi) * math.cos(theta)
+        ly = cy + dy + rr * math.sin(phi) * math.sin(theta)
+        lz = cz_base + dz + rr * 0.74 * math.cos(phi)
+        ca, sa = math.cos(theta + i * 0.71), math.sin(theta + i * 0.71)
+        tilt = 0.11 + 0.05 * ((i % 5) - 2) / 2.0
+        mb.add_quad((lx - sz * ca, ly - sz * sa, lz - tilt), (lx + sz * sa, ly - sz * ca, lz + tilt * 0.85),
+                    (lx + sz * ca, ly + sz * sa, lz + tilt), (lx - sz * sa, ly + sz * ca, lz - tilt * 0.85), m)
 
 
 def add_hedge_row(mb, x0, x1, y0, y1, z0, h=0.95, seed=1):
-    """Lush organic evergreen boxwood hedge built from overlapping dense multi-shell botanical shrub mounds (zero boxy bricks!)."""
+    """Lush continuous evergreen boxwood border built purely from 150 layered multi-scale leaf sprigs per mound (zero faceted domes!)."""
     dx, dy = max(0.3, x1 - x0), max(0.3, y1 - y0)
     span = max(dx, dy)
-    n_shrubs = max(3, int(round(span / 1.15)))
-    rad = min(0.62, min(dx, dy) * 0.52)
+    n_shrubs = max(3, int(round(span / 0.88)))
+    rad = min(0.56, min(dx, dy) * 0.52)
     for si in range(n_shrubs):
         frac = (si + 0.5) / n_shrubs
         sx = (x0 + frac * dx) if dx >= dy else (0.5 * (x0 + x1))
         sy = (0.5 * (y0 + y1)) if dx >= dy else (y0 + frac * dy)
-        # 55 dense crossed foliage leaves per shrub mound
-        for i in range(55):
-            sh = 0.52 if i < 20 else 0.96
+        hr = h * (0.92 + 0.12 * ((si + seed) % 3) / 2.0)
+        for i in range(150):
+            is_inner = (i < 55)
             u = ((i * 0.6180339 + si * 0.23 + seed * 0.17) % 1.0)
-            theta = i * 2.399963 + si * 1.9 + seed
-            phi = math.acos(1.0 - 1.15 * u)  # upper dome hemisphere
-            rr = rad * sh * (0.85 + 0.25 * math.sin(i * 4.1 + si))
+            theta = i * 2.399963 + si * 1.93 + seed
+            phi = math.acos(1.0 - 1.02 * u)
+            if is_inner:
+                rr = rad * (0.18 + 0.58 * ((i * 0.381966 + si * 0.13) % 1.0))
+                sz = 0.13 + 0.04 * (i % 3)
+                m = "HARR_FoliageDark"
+            else:
+                rr = rad * (0.66 + 0.40 * ((i * 0.754877 + si * 0.31) % 1.0))
+                sz = 0.09 + 0.04 * (i % 3)
+                m = "HARR_FoliageMid" if (i % 3 == 0) else ("HARR_FoliageLight" if (i % 7 == 0) else "HARR_FoliageDark")
             lx = sx + rr * math.sin(phi) * math.cos(theta)
             ly = sy + rr * math.sin(phi) * math.sin(theta)
-            lz = z0 + 0.08 + (h - 0.08) * sh * math.cos(phi * 0.85)
-            sz = 0.17 + 0.06 * (i % 3)
-            ca, sa = math.cos(theta + i * 0.5), math.sin(theta + i * 0.5)
-            m = "HARR_FoliageDark" if (i % 3 != 2) else "HARR_FoliageMid"
-            mb.add_quad((lx - sz * ca, ly - sz * sa, lz - 0.08), (lx + sz * sa, ly - sz * ca, lz + 0.09),
-                        (lx + sz * ca, ly + sz * sa, lz + 0.08), (lx - sz * sa, ly + sz * ca, lz - 0.09), m)
+            lz = z0 + 0.08 + (hr - 0.06) * (0.20 + 0.80 * math.cos(phi * 0.88)) * (0.65 + 0.35 * (not is_inner))
+            ca, sa = math.cos(theta + i * 0.63), math.sin(theta + i * 0.63)
+            mb.add_quad((lx - sz * ca, ly - sz * sa, lz - 0.05), (lx + sz * sa, ly - sz * ca, lz + 0.055),
+                        (lx + sz * ca, ly + sz * sa, lz + 0.05), (lx - sz * sa, ly + sz * ca, lz - 0.055), m)
 
 
 def build_materials():
@@ -439,9 +508,9 @@ def build_materials():
     comb = nt.nodes.new("ShaderNodeCombineXYZ")
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
-    brk.inputs["Color1"].default_value = (0.31, 0.115, 0.082, 1.0)   # rich warm russet Purdue brick
-    brk.inputs["Color2"].default_value = (0.16, 0.078, 0.064, 1.0)   # clinker charcoal-russet variation (photo-matched!)
-    brk.inputs["Mortar"].default_value = (0.58, 0.55, 0.51, 1.0)
+    brk.inputs["Color1"].default_value = (0.235, 0.068, 0.044, 1.0)  # rich warm Purdue russet-red brick (photo-matched!)
+    brk.inputs["Color2"].default_value = (0.120, 0.044, 0.032, 1.0)  # clinker charcoal-russet variation
+    brk.inputs["Mortar"].default_value = (0.50, 0.47, 0.43, 1.0)
     brk.inputs["Scale"].default_value = 3.2
     brk.inputs["Mortar Size"].default_value = 0.018
     brk.inputs["Brick Width"].default_value = 0.66
@@ -569,9 +638,62 @@ def build_materials():
     pbr("HARR_FoliageMid",     (0.13, 0.29, 0.09), rough=0.74)
     pbr("HARR_FoliageLight",   (0.22, 0.39, 0.13), rough=0.72)
     pbr("HARR_FireRed",        (0.68, 0.08, 0.08), rough=0.35)
-    pbr("HARR_Terrazzo",       (0.78, 0.75, 0.69), rough=0.28)
-    pbr("HARR_OakFloor",       (0.56, 0.39, 0.22), rough=0.40)
-    pbr("HARR_CarpetCorridor", (0.28, 0.31, 0.36), rough=0.88)
+    # Procedural Speckled Warm Terrazzo, Warm Wood-Plank Oak Floor & Commercial Carpet-Tile Weave (zero flat matte floors!)
+    m_ter = bpy.data.materials.new("HARR_Terrazzo")
+    m_ter.use_nodes = True
+    nt = m_ter.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 34.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (0.56, 0.53, 0.48, 1.0)
+    ramp.color_ramp.elements[1].position = 0.35
+    ramp.color_ramp.elements[1].color = (0.79, 0.76, 0.70, 1.0)
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.24
+    mats["HARR_Terrazzo"] = m_ter
+
+    m_oakf = bpy.data.materials.new("HARR_OakFloor")
+    m_oakf.use_nodes = True
+    nt = m_oakf.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    brk_f = nt.nodes.new("ShaderNodeTexBrick")
+    brk_f.offset = 0.5
+    brk_f.inputs["Color1"].default_value = (0.52, 0.35, 0.19, 1.0)
+    brk_f.inputs["Color2"].default_value = (0.44, 0.29, 0.15, 1.0)
+    brk_f.inputs["Mortar"].default_value = (0.28, 0.18, 0.09, 1.0)
+    brk_f.inputs["Scale"].default_value = 2.4
+    brk_f.inputs["Mortar Size"].default_value = 0.008
+    brk_f.inputs["Brick Width"].default_value = 1.65
+    brk_f.inputs["Row Height"].default_value = 0.24
+    nt.links.new(tc.outputs["Object"], brk_f.inputs["Vector"])
+    nt.links.new(brk_f.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.36
+    mats["HARR_OakFloor"] = m_oakf
+
+    m_carp = bpy.data.materials.new("HARR_CarpetCorridor")
+    m_carp.use_nodes = True
+    nt = m_carp.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    brk_c = nt.nodes.new("ShaderNodeTexBrick")
+    brk_c.offset = 0.0
+    brk_c.inputs["Color1"].default_value = (0.26, 0.29, 0.35, 1.0)
+    brk_c.inputs["Color2"].default_value = (0.22, 0.25, 0.31, 1.0)
+    brk_c.inputs["Mortar"].default_value = (0.18, 0.20, 0.25, 1.0)
+    brk_c.inputs["Scale"].default_value = 1.8
+    brk_c.inputs["Mortar Size"].default_value = 0.010
+    brk_c.inputs["Brick Width"].default_value = 0.60
+    brk_c.inputs["Row Height"].default_value = 0.60
+    nt.links.new(tc.outputs["Object"], brk_c.inputs["Vector"])
+    nt.links.new(brk_c.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.88
+    mats["HARR_CarpetCorridor"] = m_carp
     pbr("HARR_Drywall",        (0.88, 0.85, 0.80), rough=0.76)
     pbr("HARR_AccentGoldWall", (0.76, 0.64, 0.42), rough=0.62)
     pbr("HARR_OakWood",        (0.46, 0.30, 0.16), rough=0.44)
@@ -611,6 +733,8 @@ def build_materials():
         "HARR_Tex_Exit": ("tex_harr_exit_sign.png", 1.8),
         "HARR_Tex_RoomPlaque": ("tex_harr_room_plaque.png", 0.0),
         "HARR_Tex_Directory": ("tex_harr_directory.png", 0.2),
+        "HARR_Tex_DormBoard": ("tex_harr_dorm_board.png", 0.0),
+        "HARR_Tex_BoilerExpress": ("tex_harr_boilerexpress.png", 0.75),
     }
     for mname, (fname, emit) in tex_map.items():
         m = bpy.data.materials.new(mname)
