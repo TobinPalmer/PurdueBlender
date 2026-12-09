@@ -1,5 +1,17 @@
 # Master blend integration handoffs
 
-No graded building handoffs are waiting for master integration. The 2026-10-27 fresh-open audit verified all 110 detailed placement markers, their linked libraries, paths, campus positions, and object counts in `purdue_campus_master.blend`; see [the audit](audit/master_sync_2026-10-27.json).
+This file is reserved for independently passing non-Tobin assets (`Tobin Mac` / `Rossen`) that need Tobin's master integration (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py` to link the renamed `detailed_world` asset and remove any superseded `massing_*` collection in `purdue_campus_master.blend`).
 
-Building-specific uncertainty and any remaining research or quality improvements stay documented in the corresponding audit records and the [README](README.md). This file is reserved for independently passing assets that still need Tobin’s master integration.
+Building-specific uncertainty and any remaining research or quality improvements stay documented in the corresponding audit records and the [README](README.md).
+
+## Pending Master Integration (Tobin only)
+
+### R182 — Phi Kappa Sigma Fraternity (`phi_kappa_sigma_fid829`, renamed from `massing_phi_kappa_sigma_fid829`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r04` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json`](audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json)
+- **Curated Gallery:** [`finished_buildings/phi_kappa_sigma_fid829/`](finished_buildings/phi_kappa_sigma_fid829/) (12 renders)
+- **Asset Path:** [`modular/buildings/phi_kappa_sigma_fid829.blend`](modular/buildings/phi_kappa_sigma_fid829.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa` (pre-rename certified SHA-256: `4c5a5f50602b14532924dd799e259a78e5ef001905c95f1d54a587b2545c327b`)
+- **Manifest Contract:** `id: "phi_kappa_sigma_fid829"`, `kind: "detailed_world"`, `scene: "Building_phi_kappa_sigma_fid829"`, `collection: "Asset_phi_kappa_sigma_fid829"`, `root: "AssetRoot_phi_kappa_sigma_fid829"`, `object_count: 69`, world bounds `X=[875.563965, 912.590698]`, `Y=[-218.82692, -178.519104]`, `Z=[0.0, 10.72]`, 5/5 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/phi_kappa_sigma_fid829.blend` (`Asset_phi_kappa_sigma_fid829`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_phi_kappa_sigma_fid829` reference, update Section 2 alignment table link for R182, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

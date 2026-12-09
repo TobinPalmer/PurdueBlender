@@ -1,0 +1,238 @@
+{
+  "review_round": "review_r04",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/phi_kappa_sigma_fid829.blend",
+  "sha256": "4c5a5f50602b14532924dd799e259a78e5ef001905c95f1d54a587b2545c327b",
+  "sha256_matches_expected": true,
+  "contract": {
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "unpacked_images": [],
+    "packed_images": [
+      {
+        "name": "PKS_ChapterComposite",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_InteriorCrest",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_Mural_SkullsCrest",
+        "size": [
+          1024,
+          1280
+        ]
+      },
+      {
+        "name": "PKS_WabashLandscape",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_WovenPersianRug",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "external_libraries": [],
+    "bad_visible_lights": [],
+    "light_count": 62,
+    "mesh_count": 6,
+    "total_verts": 160378,
+    "total_polys": 123680
+  },
+  "bounds_world_m": {
+    "x": [
+      875.564,
+      912.5907
+    ],
+    "y": [
+      -218.8269,
+      -178.5191
+    ],
+    "z": [
+      0.0,
+      10.72
+    ]
+  },
+  "baseline_comparison": {
+    "bounds_world_m": {
+      "x": [
+        875.2744,
+        912.5908
+      ],
+      "y": [
+        -218.9804,
+        -178.7123
+      ],
+      "z": [
+        0.0,
+        10.72
+      ]
+    },
+    "footprint_vertex_count": 13,
+    "footprint_area_m2": 643.1,
+    "footprint_polygon_xy": [
+      [
+        899.5807,
+        -178.7123
+      ],
+      [
+        907.3775,
+        -181.4606
+      ],
+      [
+        905.6522,
+        -185.7508
+      ],
+      [
+        912.5907,
+        -188.4973
+      ],
+      [
+        903.8088,
+        -209.7139
+      ],
+      [
+        901.0804,
+        -208.5373
+      ],
+      [
+        896.9247,
+        -218.5996
+      ],
+      [
+        875.564,
+        -209.9685
+      ],
+      [
+        879.0914,
+        -201.9347
+      ],
+      [
+        881.9757,
+        -203.1897
+      ],
+      [
+        884.0025,
+        -204.0526
+      ],
+      [
+        885.1774,
+        -201.791
+      ],
+      [
+        888.8415,
+        -203.2818
+      ]
+    ]
+  },
+  "materials_summary": {
+    "total_materials": 80,
+    "flat_2node_untextured_count": 0,
+    "materials_with_bump_count": 77
+  },
+  "sat_coplanar_audit": {
+    "triangles_tested": 263508,
+    "elapsed_s": 1.19,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 594,
+          "same_normal_samples": []
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 128,
+          "same_normal_samples": []
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 381,
+          "same_normal_samples": []
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 594,
+          "same_normal_samples": []
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 128,
+          "same_normal_samples": []
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 381,
+          "same_normal_samples": []
+        }
+      }
+    }
+  },
+  "normals_centroid_audit": {
+    "PKS_ArchitecturalTrim": {
+      "closed_outward": 4893,
+      "closed_inverted": 0
+    },
+    "PKS_ExteriorShell": {
+      "closed_outward": 905,
+      "closed_inverted": 0
+    },
+    "PKS_Glazing": {
+      "closed_outward": 92,
+      "closed_inverted": 0
+    },
+    "PKS_InteriorFurnishings": {
+      "closed_outward": 5842,
+      "closed_inverted": 0
+    },
+    "PKS_InteriorStructure": {
+      "closed_outward": 239,
+      "closed_inverted": 0
+    },
+    "PKS_Roofs": {
+      "closed_outward": 82,
+      "closed_inverted": 0
+    }
+  },
+  "interior_containment_audit": {
+    "min_interior_z": 0.3,
+    "max_interior_z": 9.54,
+    "outside_footprint_count": 0,
+    "above_roof_count": 0,
+    "below_f1_slab_count": 0
+  },
+  "exterior_glazing_audit": {
+    "exterior_panes_found": 92,
+    "blocked_panes_count": 0,
+    "partial_obstruction_count": 0
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_ext_01_wnw_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_01_2f_south_lounge_crown_sofa.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_02_dining_east_wall_passthrough.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_03_kitchen_passthrough_reverse.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_04_sunporch_east_wall_trim.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_05_2f_stair_alcove_baseboard.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/review_r04/renders/r04_int_06_great_room_sofa_back.png"
+  ]
+}

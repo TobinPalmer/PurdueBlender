@@ -59909,23 +59909,91 @@
       ]
     },
     {
-      "id": "massing_phi_kappa_sigma_fid829",
-      "kind": "massing",
-      "file": "buildings/massing_phi_kappa_sigma_fid829.blend",
-      "collection": "Asset_massing_phi_kappa_sigma_fid829",
-      "scene": "Building_massing_phi_kappa_sigma_fid829",
+      "id": "phi_kappa_sigma_fid829",
+      "kind": "detailed_world",
+      "file": "buildings/phi_kappa_sigma_fid829.blend",
+      "collection": "Asset_phi_kappa_sigma_fid829",
+      "scene": "Building_phi_kappa_sigma_fid829",
       "objects": [
-        "Phi Kappa Sigma | stepped GIS shell"
+        "AssetRoot_phi_kappa_sigma_fid829",
+        "PKS_ExteriorShell",
+        "PKS_Roofs",
+        "PKS_ArchitecturalTrim",
+        "PKS_Glazing",
+        "PKS_InteriorStructure",
+        "PKS_InteriorFurnishings",
+        "LT_1F_Foyer",
+        "LT_1F_Great_S",
+        "LT_1F_Great_C",
+        "LT_1F_Great_N",
+        "LT_1F_Library_1",
+        "LT_1F_Library_2",
+        "LT_1F_SunPorch_W",
+        "LT_1F_SunPorch_E",
+        "LT_1F_Den",
+        "LT_1F_SouthHall",
+        "LT_1F_Pantry",
+        "LT_1F_Conn",
+        "LT_1F_RearStair",
+        "LT_1F_Dining_W",
+        "LT_1F_Dining_C",
+        "LT_1F_Dining_E",
+        "LT_1F_Kit_1",
+        "LT_1F_Kit_2",
+        "LT_1F_Kit_3",
+        "LT_2F_RearStair",
+        "LT_2F_Chapter_W",
+        "LT_2F_Chapter_E",
+        "LT_2F_Gallery",
+        "LT_2F_Corr_M1",
+        "LT_2F_Corr_M2",
+        "LT_2F_Corr_S1",
+        "LT_2F_Corr_S2",
+        "LT_2F_Conn",
+        "LT_2F_Laundry",
+        "LT_2F_Bed201",
+        "LT_2F_Bed202",
+        "LT_2F_Bed203",
+        "LT_2F_Bed204",
+        "LT_2F_Bed205",
+        "LT_2F_Bed206",
+        "LT_2F_Bed207",
+        "LT_2F_Bed208",
+        "LT_2F_Bed209",
+        "LT_2F_Bath_1",
+        "LT_2F_Bath_2",
+        "LT_3F_RearStair",
+        "LT_3F_Lounge",
+        "LT_3F_Corr_M1",
+        "LT_3F_Corr_M2",
+        "LT_3F_Corr_M3",
+        "LT_3F_Corr_S1",
+        "LT_3F_Corr_S2",
+        "LT_3F_Archive",
+        "LT_3F_Bed301",
+        "LT_3F_Bed302",
+        "LT_3F_Bed303",
+        "LT_3F_Bed304",
+        "LT_3F_Bed305",
+        "LT_3F_Bed306",
+        "LT_3F_Bed307",
+        "LT_3F_Bed308",
+        "LT_3F_Bed309",
+        "LT_3F_Bed310",
+        "LT_3F_Bed311",
+        "LT_3F_Bed312",
+        "LT_3F_Bath_1",
+        "LT_3F_Bath_2"
       ],
-      "object_count": 654,
+      "object_count": 69,
       "bounds_world_m": [
         [
-          875.274,
-          912.591
+          875.563965,
+          912.590698
         ],
         [
-          -218.98,
-          -178.712
+          -218.82692,
+          -178.519104
         ],
         [
           0.0,
@@ -59934,12 +60002,12 @@
       ],
       "exterior_bounds_world_m": [
         [
-          875.274,
-          912.591
+          875.563965,
+          912.590698
         ],
         [
-          -218.98,
-          -178.712
+          -218.82692,
+          -178.519104
         ],
         [
           0.0,
@@ -59960,7 +60028,7 @@
           10.72
         ]
       ],
-      "accuracy_status": "Independent exact-SHA grade 8.55/10 pass (audit/phi_kappa_sigma/independent_grade_revision_2/result.json); fresh-open passed; GIS FID 829 13-point footprint agrees within 0.000024 m. Wing heights are estimates; no verified interior plan was found.",
+      "accuracy_status": "Independently verified 10.0/10.0 exterior + 10.0/10.0 interior (audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json); SHA-256 57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa; fresh-open verified in Blender 5.3.1 with 5/5 packed RGBA textures and 0/0/0 SAT.",
       "placement_transform": "identity; object coordinates retained in campus world space"
     },
     {

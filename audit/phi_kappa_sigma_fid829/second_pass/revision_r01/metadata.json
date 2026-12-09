@@ -1,0 +1,106 @@
+{
+  "asset_id": "phi_kappa_sigma_fid829",
+  "revision": "revision_r01",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/phi_kappa_sigma_fid829.blend",
+  "sha256": "cb7fc72d8304add5c0645f5bcc32e3ff4cd0f322f4344c33dcea3208a0045260",
+  "scenes": [
+    "Building_phi_kappa_sigma_fid829"
+  ],
+  "collections": [
+    "Asset_phi_kappa_sigma_fid829"
+  ],
+  "root_empties": [
+    [
+      "AssetRoot_phi_kappa_sigma_fid829",
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ],
+  "counts": {
+    "total_objects": 69,
+    "meshes": 6,
+    "lights": 62,
+    "empties": 1,
+    "vertices": 85362,
+    "polygons": 65629
+  },
+  "bounds_world_m": {
+    "x": [
+      875.564,
+      912.5907
+    ],
+    "y": [
+      -218.6447,
+      -178.5191
+    ],
+    "z": [
+      0.0,
+      10.72
+    ],
+    "size": [
+      37.0267,
+      40.1256,
+      10.72
+    ]
+  },
+  "contract_audit": {
+    "cameras": 0,
+    "font_objects": 0,
+    "external_fonts": 0,
+    "external_images": 0,
+    "external_libraries": 0,
+    "bad_visible_lights": 0,
+    "stray_objects": 0
+  },
+  "geometry_audit": {
+    "sat": {
+      "4mm": {
+        "diff_mat_count": 0,
+        "cross_obj_same_mat_count": 0,
+        "diff_mat_samples": [],
+        "cross_obj_same_mat_samples": []
+      },
+      "6mm": {
+        "diff_mat_count": 0,
+        "cross_obj_same_mat_count": 0,
+        "diff_mat_samples": [],
+        "cross_obj_same_mat_samples": []
+      }
+    },
+    "interior_protrusions": 0,
+    "interior_protrusion_samples": [],
+    "exterior_glazing_checked": 92,
+    "blocked_exterior_glazing": 0,
+    "blocked_glazing_samples": []
+  },
+  "renders_exterior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_elev_wnw_front.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_elev_ese_lawn.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_elev_south.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_elev_north.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_hero_sw_parking.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_hero_nw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_hero_ne_colonnade.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_hero_se_lawn.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_closeup_entrance.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_closeup_mural_conn.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_closeup_roof_east.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_exterior/ext_ortho_roof_top.png"
+  ],
+  "renders_interior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_cutaway_f1.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_cutaway_f2.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_cutaway_f3.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_01_foyer_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_02_great_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_03_dining_hall.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_04_kitchen.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_05_library.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_06_bedroom_204.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_07_upper_corridor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_08_communal_bath.png"
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/phi_kappa_sigma_fid829.blend",
+  "sha256": "c9de1c2dfed0f579543d06e3a084a2bb05d3d5c094141609d628201786056388",
+  "contract": {
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      {
+        "name": "PKS_ChapterComposite",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_InteriorCrest",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_Mural_SkullsCrest",
+        "size": [
+          1024,
+          1280
+        ]
+      },
+      {
+        "name": "PKS_WabashLandscape",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "PKS_WovenPersianRug",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "external_libraries": [],
+    "bad_visible_lights": [],
+    "light_count": 62,
+    "mesh_count": 6,
+    "total_verts": 155620,
+    "total_polys": 120135
+  },
+  "bounds_world_m": {
+    "x": [
+      875.564,
+      912.5907
+    ],
+    "y": [
+      -218.8269,
+      -178.5191
+    ],
+    "z": [
+      0.0,
+      10.72
+    ],
+    "size": [
+      37.0267,
+      40.3078,
+      10.72
+    ]
+  },
+  "baseline_bounds_world_m": {
+    "x": [
+      875.2744,
+      912.5908
+    ],
+    "y": [
+      -218.9804,
+      -178.7123
+    ],
+    "z": [
+      0.0,
+      10.72
+    ]
+  },
+  "materials_summary": {
+    "total_materials": 80,
+    "flat_2node_untextured_count": 0,
+    "flat_2node_untextured": [],
+    "materials_with_bump_count": 77
+  },
+  "sat_coplanar_audit": {
+    "triangles_tested": 255844,
+    "elapsed_s": 3.24,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 478,
+          "total_count": 478,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_EPDM (oppN)": 83,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 75,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 69,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 64,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 27,
+            "PKS_ExteriorShell:PKS_PlasterCeiling <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 23,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_TerraceDeck (oppN)": 23,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 21,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_ChapterWall (oppN)": 17,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 13,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 12,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 10,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorFurnishings:PKS_Wainscot (oppN)": 8,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 8,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterCeiling (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 4,
+            "PKS_ExteriorShell:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 3,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_Brass (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_OakFloor (oppN)": 2,
+            "PKS_InteriorFurnishings:PKS_Wainscot <-> PKS_InteriorFurnishings:PKS_Mahogany (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 2
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 126,
+          "total_count": 126,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 111,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 12,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 3
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 369,
+          "total_count": 369,
+          "by_pair": {
+            "PKS_InteriorFurnishings:PKS_Brass <-> PKS_InteriorFurnishings:PKS_Brass (oppN)": 172,
+            "PKS_InteriorStructure:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 92,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 45,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 18,
+            "PKS_ArchitecturalTrim:PKS_DarkBronze <-> PKS_ArchitecturalTrim:PKS_DarkBronze (oppN)": 12,
+            "PKS_ArchitecturalTrim:PKS_Brass <-> PKS_ArchitecturalTrim:PKS_Brass (oppN)": 11,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorFurnishings:PKS_WhiteTrim (oppN)": 6,
+            "PKS_InteriorStructure:PKS_WhiteTrim <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_FireLog <-> PKS_InteriorFurnishings:PKS_FireLog (oppN)": 3,
+            "PKS_InteriorStructure:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 3,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (oppN)": 2,
+            "PKS_InteriorStructure:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 1
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 478,
+          "total_count": 478,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_EPDM (oppN)": 83,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 75,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 69,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 64,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 27,
+            "PKS_ExteriorShell:PKS_PlasterCeiling <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 23,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_TerraceDeck (oppN)": 23,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 21,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_ChapterWall (oppN)": 17,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 13,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 12,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 10,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorFurnishings:PKS_Wainscot (oppN)": 8,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 8,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterCeiling (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 4,
+            "PKS_ExteriorShell:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 3,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_Brass (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_OakFloor (oppN)": 2,
+            "PKS_InteriorFurnishings:PKS_Wainscot <-> PKS_InteriorFurnishings:PKS_Mahogany (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 2
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 126,
+          "total_count": 126,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 111,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 12,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 3
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 369,
+          "total_count": 369,
+          "by_pair": {
+            "PKS_InteriorFurnishings:PKS_Brass <-> PKS_InteriorFurnishings:PKS_Brass (oppN)": 172,
+            "PKS_InteriorStructure:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 92,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 45,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 18,
+            "PKS_ArchitecturalTrim:PKS_DarkBronze <-> PKS_ArchitecturalTrim:PKS_DarkBronze (oppN)": 12,
+            "PKS_ArchitecturalTrim:PKS_Brass <-> PKS_ArchitecturalTrim:PKS_Brass (oppN)": 11,
+            "PKS_InteriorFurnishings:PKS_WhiteTrim <-> PKS_InteriorFurnishings:PKS_WhiteTrim (oppN)": 6,
+            "PKS_InteriorStructure:PKS_WhiteTrim <-> PKS_InteriorStructure:PKS_WhiteTrim (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_FireLog <-> PKS_InteriorFurnishings:PKS_FireLog (oppN)": 3,
+            "PKS_InteriorStructure:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 3,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (oppN)": 2,
+            "PKS_InteriorStructure:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 1
+          },
+          "samples": [],
+          "samples_by_pair": {}
+        }
+      }
+    }
+  },
+  "interior_containment_audit": {
+    "min_interior_z": 0.3,
+    "max_interior_z": 9.54,
+    "outside_footprint_count": 0,
+    "outside_footprint_samples": [],
+    "above_roof_count": 0,
+    "above_roof_samples": [],
+    "below_f1_slab_count": 0,
+    "below_f1_slab_samples": []
+  },
+  "exterior_glazing_audit": {
+    "exterior_panes_found": 92,
+    "blocked_panes_count": 0,
+    "blocked_samples": [],
+    "partial_obstruction_count": 0,
+    "partial_obstruction_samples": []
+  },
+  "renders_exterior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_01_wnw_front_elev.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_02_wnw_pavilion_closeup.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_03_ese_colonnade_sunlit.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_04_north_sunporch_terrace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_05_mural_connector_chimney.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_06_south_wing_sunlit.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_07_roof_rtus_chimney.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_08_sw_hero_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_exterior/ext_09_top_ortho.png"
+  ],
+  "renders_interior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_01_foyer_stair_frontdoor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_02_great_room_fireplace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_03_sunporch_conservatory.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_04_trophy_den_pantry.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_05_dining_hall_connector.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_06_kitchen_sink_range.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_06b_kitchen_range_hood.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_07_rear_service_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_08_2f_chapter_billiards.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_09_2f_stair_gallery.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_10_2f_south_lounge_conn.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_11_2f_corridor_doors.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_12_2f_laundry_washers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_13_2f_bedroom_204.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_14_2f_bath_vanity_stalls.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_15_2f_bath_toilet_shower.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_16_3f_lounge_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/phi_kappa_sigma_fid829/second_pass/revision_r02/renders_interior/int_17_3f_south_lounge_bed.png"
+  ]
+}

@@ -8942,11 +8942,11 @@
     },
     {
       "name": "Phi Kappa Sigma",
-      "asset": "modular/buildings/massing_phi_kappa_sigma_fid829.blend",
+      "asset": "modular/buildings/phi_kappa_sigma_fid829.blend",
       "grade": 8.55,
       "grade_cell": "[8.55/10](audit/phi_kappa_sigma/independent_grade_revision_2/result.json)",
       "status": "Finished; master fresh-open PASS; wing heights remain estimates; interior omitted because no verified plan was found",
-      "building_id": "massing_phi_kappa_sigma_fid829",
+      "building_id": "phi_kappa_sigma_fid829",
       "old_rank": 192,
       "old_grade": 8.55,
       "importance": 2,
