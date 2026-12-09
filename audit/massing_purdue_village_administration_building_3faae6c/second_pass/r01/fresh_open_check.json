@@ -1,0 +1,43 @@
+{
+  "PASS_ALL": true,
+  "asset_id": "massing_purdue_village_administration_building_3faae6c",
+  "sha256": "82c91ed4abfddbde759b14e9bc8b65eeb7cf3de5bd4865ec85dea40545744bee",
+  "bytes": 1817644,
+  "scene": "Building_massing_purdue_village_administration_building_3faae6c",
+  "collection": "Asset_massing_purdue_village_administration_building_3faae6c",
+  "objects": 36,
+  "meshes": 6,
+  "total_faces": 30926,
+  "lights_total": 30,
+  "lights_bad": 0,
+  "packed_images": 12,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "bounds_world_min": [
+    -904.8613,
+    -832.8483,
+    -0.048
+  ],
+  "bounds_world_max": [
+    -831.451,
+    -759.1399,
+    7.0142
+  ],
+  "size_m": [
+    73.4103,
+    73.7084,
+    7.0622
+  ],
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_top_groups": [],
+  "same_top_groups": [],
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 22,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
