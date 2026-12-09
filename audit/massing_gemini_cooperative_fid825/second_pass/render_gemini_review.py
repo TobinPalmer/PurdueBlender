@@ -398,7 +398,7 @@ def render_review_set(out_dir: str, only_names: set[str] | None = None, samples_
         ("int_07_f2_study_alcove",      h_to_local( 0.4, -3.6, 5.40), h_to_local(-1.8,  -9.8, 5.05), 20.0),
         ("int_08_f2_bedroom_sw",        h_to_local(-0.2,-11.8, 5.40), h_to_local(-4.2, -14.2, 4.95), 20.0),
         ("int_09_f2_brotherhood_bath",  h_to_local( 4.10, -4.95, 5.38), h_to_local( 6.35, -6.70, 4.82), 18.0),
-        ("int_10_f3_dormer_loft",       h_to_local( 0.85, -9.20, 8.42), h_to_local(-1.25, -4.40, 8.05), 20.0),
+        ("int_10_f3_dormer_loft",       h_to_local( 0.72, -6.95, 8.32), h_to_local(-1.20, -3.10, 8.00), 19.0),
         ("int_11_f3_north_suite",       h_to_local(-2.40, 15.60, 8.08), h_to_local( 1.20, 11.40, 7.65), 19.0),
     ]
     bpy.ops.wm.open_mainfile(filepath=abs_blend)

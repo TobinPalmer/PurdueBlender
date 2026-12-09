@@ -243,6 +243,34 @@ def build_materials():
     nt.links.new(tr_sh.outputs["BSDF"], mix_sh.inputs[2])
     nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
 
+    # Frosted privacy exterior glass (for 2F & 3F Communal Bathroom exterior windows!)
+    m, nt, bsdf, out = _new_mat("GEM_Glass_Frosted")
+    nt.nodes.remove(bsdf)
+    lp_f = nt.nodes.new("ShaderNodeLightPath")
+    tr_f = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr_f.inputs["Color"].default_value = (0.86, 0.90, 0.92, 1.0)
+    df_f = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    df_f.inputs["Color"].default_value = (0.84, 0.89, 0.92, 1.0)
+    df_f.inputs["Roughness"].default_value = 0.65
+    gl_f = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gl_f.inputs["Color"].default_value = (0.88, 0.93, 0.96, 1.0)
+    gl_f.inputs["Roughness"].default_value = 0.28
+    mx_f1 = nt.nodes.new("ShaderNodeMixShader")
+    mx_f1.inputs["Fac"].default_value = 0.62
+    nt.links.new(tr_f.outputs["BSDF"], mx_f1.inputs[1])
+    nt.links.new(df_f.outputs["BSDF"], mx_f1.inputs[2])
+    mx_f2 = nt.nodes.new("ShaderNodeMixShader")
+    mx_f2.inputs["Fac"].default_value = 0.18
+    nt.links.new(mx_f1.outputs["Shader"], mx_f2.inputs[1])
+    nt.links.new(gl_f.outputs["BSDF"], mx_f2.inputs[2])
+    tr_fsh = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr_fsh.inputs["Color"].default_value = (0.94, 0.96, 0.98, 1.0)
+    mx_fsh = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp_f.outputs["Is Shadow Ray"], mx_fsh.inputs["Fac"])
+    nt.links.new(mx_f2.outputs["Shader"], mx_fsh.inputs[1])
+    nt.links.new(tr_fsh.outputs["BSDF"], mx_fsh.inputs[2])
+    nt.links.new(mx_fsh.outputs["Shader"], out.inputs["Surface"])
+
     # Interior shower / cabinet glass
     m, nt, bsdf, out = _new_mat("GEM_Glass_Int")
     nt.nodes.remove(bsdf)
@@ -265,7 +293,26 @@ def build_materials():
     _simple_mat("GEM_Walnut",       (0.15, 0.082, 0.042), rough=0.38, spec=0.38)
     _simple_mat("GEM_CraftOak",     (0.36, 0.21, 0.10), rough=0.40, spec=0.36)
     _simple_mat("GEM_LightMaple",   (0.62, 0.46, 0.28), rough=0.42, spec=0.34)
-    _simple_mat("GEM_HearthBrick",  (0.28, 0.11, 0.07), rough=0.84, spec=0.18)
+    # Textured Running-Bond Craftsman Hearth Brick (replaces flat smooth salmon box!)
+    m, nt, bsdf, _ = _new_mat("GEM_HearthBrick")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    brk = nt.nodes.new("ShaderNodeTexBrick")
+    brk.offset = 0.5
+    brk.inputs["Color1"].default_value = (0.24, 0.085, 0.052, 1.0)
+    brk.inputs["Color2"].default_value = (0.18, 0.062, 0.040, 1.0)
+    brk.inputs["Mortar"].default_value = (0.42, 0.39, 0.34, 1.0)
+    brk.inputs["Scale"].default_value = 3.8
+    brk.inputs["Mortar Size"].default_value = 0.026
+    brk.inputs["Brick Width"].default_value = 0.52
+    brk.inputs["Row Height"].default_value = 0.19
+    nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
+    nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.86
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.36
+    bmp.inputs["Distance"].default_value = 0.010
+    nt.links.new(brk.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
 
     # Hardwood Strip Floor (Oak Planks)
     m, nt, bsdf, _ = _new_mat("GEM_OakFloor")
@@ -499,20 +546,42 @@ class MeshGroup:
             self.add_quad(p_base, p_mid_l, p_tip, p_mid_r, m, smooth=True)
 
     def add_trimmed_hedge_h(self, a0: float, a1: float, b0: float, b1: float, z0: float, z1: float, seed: int = 1):
-        """Dense multi-cluster organic trimmed boxwood hedge (replaces primitive green blocks!)."""
-        na = max(2, int((a1 - a0) / 0.62))
-        nb = max(2, int((b1 - b0) / 0.62))
+        """Dense fine-leaved rounded dark-evergreen trimmed boxwood hedge (matches official_home_exterior.jpg — zero spiky shark fins!)."""
+        h_tot = z1 - z0
+        # Softly rounded multi-tier evergreen boxwood core
+        self.add_rounded_cushion_h(a0 + 0.08, a1 - 0.08, b0 + 0.08, b1 - 0.08, z0 + 0.04, z1 - 0.08, "GEM_FoliageDark", bevel=0.38)
+        self.add_rounded_cushion_h(a0 + 0.14, a1 - 0.14, b0 + 0.14, b1 - 0.14, z0 + 0.25, z1 - 0.02, "GEM_Foliage", bevel=0.34)
+        # Fine-grained boxwood twig/leaf clusters hugging the rounded hedge surface (short horizontal/arching leaves!)
+        na = max(4, int((a1 - a0) / 0.34))
+        nb = max(5, int((b1 - b0) / 0.34))
+        nz = max(3, int(h_tot / 0.42))
         da = (a1 - a0) / na
         db = (b1 - b0) / nb
-        h_tot = z1 - z0
-        # Slight recessed interior foliage core (strictly inside leafy canopy so zero blocky edges show)
-        self.add_rounded_cushion_h(a0 + 0.16, a1 - 0.16, b0 + 0.16, b1 - 0.16, z0 + 0.12, z1 - 0.18, "GEM_FoliageDark", bevel=0.22)
+        dz = (h_tot - 0.24) / nz
         for ia in range(na):
             for ib in range(nb):
-                ac = a0 + (ia + 0.5) * da
-                bc = b0 + (ib + 0.5) * db
-                self.add_organic_shrub_h(ac, bc, z0, radius=0.48, height=h_tot, seed=seed + ia * 11 + ib * 7)
-                self.add_organic_shrub_h(ac, bc, z0 + h_tot * 0.42, radius=0.45, height=h_tot * 0.62, seed=seed + ia * 17 + ib * 13 + 3)
+                is_edge = (ia == 0 or ia == na - 1 or ib == 0 or ib == nb - 1)
+                for iz in range(nz):
+                    if not is_edge and iz < nz - 1:
+                        continue
+                    ac = a0 + (ia + 0.5) * da + 0.04 * (((ia * 7 + ib * 3 + iz) % 3) - 1)
+                    bc = b0 + (ib + 0.5) * db + 0.04 * (((ia * 5 + ib * 11 + iz) % 3) - 1)
+                    zc = z0 + 0.16 + (iz + 0.5) * dz
+                    c = h_to_local(ac, bc, zc)
+                    # 6 small overlapping oval boxwood leaf tufts per surface node (length ~0.16m, gentle pitch!)
+                    for k in range(6):
+                        ang = (k / 6.0) * 2.0 * math.pi + (ia * 1.1 + ib * 0.7 + iz * 1.9 + seed)
+                        dx, dy = math.cos(ang), math.sin(ang)
+                        px, py = -dy, dx
+                        flen = 0.15 + 0.05 * ((k + ia + ib) % 3) / 2.0
+                        fw = flen * 0.46
+                        fh = (0.04 if iz == nz - 1 else 0.08) * (1.0 + 0.3 * ((k * 3 + iz) % 2))
+                        p0 = Vector((c.x, c.y, zc))
+                        p1 = Vector((c.x + dx * flen * 0.48 + px * fw, c.y + dy * flen * 0.48 + py * fw, zc + fh * 0.65))
+                        p2 = Vector((c.x + dx * flen, c.y + dy * flen, zc + fh))
+                        p3 = Vector((c.x + dx * flen * 0.48 - px * fw, c.y + dy * flen * 0.48 - py * fw, zc + fh * 0.65))
+                        m = "GEM_Foliage" if ((k + ia + ib + iz) % 3 != 0) else "GEM_FoliageDark"
+                        self.add_quad(p0, p1, p2, p3, m, smooth=True)
 
     def finalize(self, coll: bpy.types.Collection, root_obj: bpy.types.Object):
         for mat_name, bm in self.bms.items():
@@ -583,7 +652,8 @@ def add_wall_openings_h(g: MeshGroup, axis: str, c0: float, c1: float,
 
 def add_craftsman_window_h(g_trim: MeshGroup, g_glass: MeshGroup, axis: str, c_mid: float,
                            s0: float, s1: float, z0: float, z1: float, ext_side: int,
-                           n_panes: int = 2, has_sill: bool = True, mat_frame: str = "GEM_DarkTrim"):
+                           n_panes: int = 2, has_sill: bool = True, mat_frame: str = "GEM_DarkTrim",
+                           mat_glass: str = "GEM_Glass_Ext"):
     """Craftsman double-hung / casement framed window with projecting sill, dark sash, mullions & single-sheet glass (0 SAT)."""
     t_f = 0.055
     # Outer jambs, header & sill strictly >= 10mm clear of wall opening jambs & each other!
@@ -625,18 +695,18 @@ def add_craftsman_window_h(g_trim: MeshGroup, g_glass: MeshGroup, axis: str, c_m
                 p00 = h_to_local(c_mid, pa, za); p10 = h_to_local(c_mid, pb, za)
                 p11 = h_to_local(c_mid, pb, zb); p01 = h_to_local(c_mid, pa, zb)
                 if ext_side < 0:
-                    g_glass.add_quad(p10, p00, p01, p11, "GEM_Glass_Ext")
+                    g_glass.add_quad(p10, p00, p01, p11, mat_glass)
                 else:
-                    g_glass.add_quad(p00, p10, p11, p01, "GEM_Glass_Ext")
+                    g_glass.add_quad(p00, p10, p11, p01, mat_glass)
         else:
             g_trim.add_box_h(pa, pb, c_mid - 0.026, c_mid + 0.026, zm - 0.020, zm + 0.020, mat_frame)
             for za, zb in [(zi0 + 0.006, zm - 0.028), (zm + 0.028, zi1 - 0.006)]:
                 p00 = h_to_local(pa, c_mid, za); p10 = h_to_local(pb, c_mid, za)
                 p11 = h_to_local(pb, c_mid, zb); p01 = h_to_local(pa, c_mid, zb)
                 if ext_side < 0:
-                    g_glass.add_quad(p00, p10, p11, p01, "GEM_Glass_Ext")
+                    g_glass.add_quad(p00, p10, p11, p01, mat_glass)
                 else:
-                    g_glass.add_quad(p10, p00, p01, p11, "GEM_Glass_Ext")
+                    g_glass.add_quad(p10, p00, p01, p11, mat_glass)
 
 
 # ==============================================================================
@@ -732,11 +802,11 @@ def add_clipped_gable_roof_h(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshG
 
     _emit_slope(-1)
     _emit_slope(+1)
-    # West & East jerkinhead (clipped hip) triangular facets + white interior underside!
+    # West & East jerkinhead (clipped hip) triangular facets (dark overhang soffit -> ZERO pale white sliver on clipped hips!)
     g_ext.add_tri(c_nw + t_r, c_sw + t_r, p_rw + t_r, "GEM_RoofShingle")
     g_ext.add_tri(c_se + t_r, c_ne + t_r, p_re + t_r, "GEM_RoofShingle")
-    g_ext.add_tri(c_sw, c_nw, p_rw, "GEM_CeilingWhite")
-    g_ext.add_tri(c_ne, c_se, p_re, "GEM_CeilingWhite")
+    g_trim.add_tri(c_sw, c_nw, p_rw, "GEM_DarkTrim")
+    g_trim.add_tri(c_ne, c_se, p_re, "GEM_DarkTrim")
 
     # Dark-brown fascia trim along clipped gable rakes & eaves
     g_trim.add_quad(c_nw, c_sw, c_sw + t_r, c_nw + t_r, "GEM_DarkTrim")
@@ -748,21 +818,22 @@ def add_clipped_gable_roof_h(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshG
     # Ridge cap
     g_trim.add_box_h(ar0 - 0.04, ar1 + 0.04, bm - 0.11, bm + 0.11, z_ridge + 0.12, z_ridge + 0.24, "GEM_DarkTrim")
 
-    # Clipped gable cream-siding end walls (with framed 3F attic paired windows strictly above z_eave -> 0 overlap!)
+    # Clipped gable cream-siding end walls (strictly inset inside sloped roof sheathing -> ZERO white triangle slivers!)
     for (ax, ext_s, do_win) in [(a0, -1, open_west), (a1, +1, open_east)]:
         ax0, ax1 = (ax, ax + 0.28) if ext_s < 0 else (ax - 0.28, ax)
-        w_z0, w_z1 = z_eave + 0.08, z_clip - 0.22
+        w_z0, w_z1 = z_eave + 0.08, z_clip - 0.24
         w_ops = [(bm - window_w * 0.5, bm + window_w * 0.5, w_z0, w_z1)] if do_win else []
-        bw_top = half_clip + 0.18
-        add_wall_openings_h(g_ext, "A", ax0, ax1, bm - bw_top, bm + bw_top, z_eave + 0.015, z_clip - 0.02,
+        bw_top = max(window_w * 0.5 + 0.08, half_clip - 0.14)
+        z_wall_top = z_clip - 0.08
+        add_wall_openings_h(g_ext, "A", ax0, ax1, bm - bw_top, bm + bw_top, z_eave + 0.015, z_wall_top,
                             openings=w_ops, mat_ext="GEM_CreamSiding", mat_int="GEM_WallCream",
                             mat_jamb="GEM_DarkTrim", ext_side=ext_s)
-        for side_s, b_out, b_in in [(-1, b0, bm - bw_top), (+1, b1, bm + bw_top)]:
+        for side_s, b_out, b_in in [(-1, b0 + 0.06, bm - bw_top), (+1, b1 - 0.06, bm + bw_top)]:
             for ax_f, m_f, rev in [(ax0 if ext_s < 0 else ax1, "GEM_CreamSiding", ext_s > 0),
                                    (ax1 if ext_s < 0 else ax0, "GEM_WallCream", ext_s < 0)]:
                 q0 = h_to_local(ax_f, b_out, z_eave + 0.015)
                 q1 = h_to_local(ax_f, b_in, z_eave + 0.015)
-                q2 = h_to_local(ax_f, b_in, z_clip - 0.02)
+                q2 = h_to_local(ax_f, b_in, z_wall_top)
                 if (side_s < 0) ^ rev:
                     g_ext.add_tri(q1, q0, q2, m_f)
                 else:
@@ -821,19 +892,19 @@ def add_shed_dormer_h(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
         p1 = h_to_local(a_rb, b0 - oh, z_back_top)
         p2 = h_to_local(a_rb, b1 + oh, z_back_top)
         p3 = h_to_local(a_rf, b1 + oh, z_front_top - 0.04)
-        qi0 = h_to_local(a_front + 0.24, b0 + 0.18, z_front_top - 0.02)
-        qi1 = h_to_local(a_rb, b0 + 0.18, z_back_top - 0.02)
-        qi2 = h_to_local(a_rb, b1 - 0.18, z_back_top - 0.02)
-        qi3 = h_to_local(a_front + 0.24, b1 - 0.18, z_front_top - 0.02)
+        qi0 = h_to_local(a_front + 0.24, b0 + 0.08, z_front_top - 0.02)
+        qi1 = h_to_local(a_rb + 0.10, b0 + 0.08, z_back_top - 0.02)
+        qi2 = h_to_local(a_rb + 0.10, b1 - 0.08, z_back_top - 0.02)
+        qi3 = h_to_local(a_front + 0.24, b1 - 0.08, z_front_top - 0.02)
     else:
         p0 = h_to_local(a_rb, b0 - oh, z_back_top)
         p1 = h_to_local(a_rf, b0 - oh, z_front_top - 0.04)
         p2 = h_to_local(a_rf, b1 + oh, z_front_top - 0.04)
         p3 = h_to_local(a_rb, b1 + oh, z_back_top)
-        qi0 = h_to_local(a_rb, b0 + 0.18, z_back_top - 0.02)
-        qi1 = h_to_local(a_front - 0.24, b0 + 0.18, z_front_top - 0.02)
-        qi2 = h_to_local(a_front - 0.24, b1 - 0.18, z_front_top - 0.02)
-        qi3 = h_to_local(a_rb, b1 - 0.18, z_back_top - 0.02)
+        qi0 = h_to_local(a_rb - 0.10, b0 + 0.08, z_back_top - 0.02)
+        qi1 = h_to_local(a_front - 0.24, b0 + 0.08, z_front_top - 0.02)
+        qi2 = h_to_local(a_front - 0.24, b1 - 0.08, z_front_top - 0.02)
+        qi3 = h_to_local(a_rb - 0.10, b1 - 0.08, z_back_top - 0.02)
     tr = Vector((0, 0, 0.14))
     g_ext.add_quad(p0 + tr, p1 + tr, p2 + tr, p3 + tr, "GEM_RoofShingle")
     g_ext.add_quad(qi0, qi3, qi2, qi1, "GEM_CeilingWhite")
@@ -865,11 +936,40 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
     g_site.add_box_h(-11.20, -6.96, -16.20, -15.00, -0.014, 0.032, "GEM_Concrete")
     # Rear North egress concrete walk (strictly north of steps!)
     g_site.add_box_h(-2.40, 0.60, 20.80, 21.60, -0.014, 0.032, "GEM_Concrete")
-    # SE Octagonal Concrete / Stone Firepit Patio (verified in esri_aerial_gemini_crop.jpg!)
+    # SE Concrete Patio w/ True Hollow Stacked-Stone Firepit Ring, Annular Limestone Coping, Ash Pit & Charred Logs (ext_07, ext_08!)
     g_site.add_box_h(8.92, 12.60, -18.50, -15.70, -0.014, 0.040, "GEM_Concrete")
-    g_site.add_cyl_h(11.15, -17.10, 0.050, 0.44, 0.72, "GEM_StoneBlock", segs=14)
-    g_site.add_cyl_h(11.15, -17.10, 0.448, 0.50, 0.78, "GEM_Limestone", segs=14)
-    g_site.add_cyl_h(11.15, -17.10, 0.062, 0.36, 0.50, "GEM_Charcoal", segs=12)
+    fp_a, fp_b = 11.15, -17.10
+    n_seg = 14
+    r_in, r_out = 0.50, 0.76
+    r_cin, r_cout = 0.48, 0.80
+    for i in range(n_seg):
+        th0 = 2.0 * math.pi * i / n_seg
+        th1 = 2.0 * math.pi * (i + 1) / n_seg
+        c0, s0 = math.cos(th0), math.sin(th0)
+        c1, s1 = math.cos(th1), math.sin(th1)
+        # Stacked stone firepit wall segment (hollow ring!)
+        p_i0 = h_to_local(fp_a + r_in * c0, fp_b + r_in * s0, 0.050)
+        p_i1 = h_to_local(fp_a + r_in * c1, fp_b + r_in * s1, 0.050)
+        p_o0 = h_to_local(fp_a + r_out * c0, fp_b + r_out * s0, 0.050)
+        p_o1 = h_to_local(fp_a + r_out * c1, fp_b + r_out * s1, 0.050)
+        dz_w = Vector((0, 0, 0.39))
+        g_site.add_quad(p_o0, p_o1, p_o1 + dz_w, p_o0 + dz_w, "GEM_StoneBlock")
+        g_site.add_quad(p_i1, p_i0, p_i0 + dz_w, p_i1 + dz_w, "GEM_StoneBlock")
+        # Annular limestone coping ring (strictly hollow center!)
+        q_i0 = h_to_local(fp_a + r_cin * c0, fp_b + r_cin * s0, 0.448)
+        q_i1 = h_to_local(fp_a + r_cin * c1, fp_b + r_cin * s1, 0.448)
+        q_o0 = h_to_local(fp_a + r_cout * c0, fp_b + r_cout * s0, 0.448)
+        q_o1 = h_to_local(fp_a + r_cout * c1, fp_b + r_cout * s1, 0.448)
+        dz_c = Vector((0, 0, 0.062))
+        g_site.add_quad(q_o0, q_o1, q_o1 + dz_c, q_o0 + dz_c, "GEM_Limestone")
+        g_site.add_quad(q_i1, q_i0, q_i0 + dz_c, q_i1 + dz_c, "GEM_Limestone")
+        g_site.add_quad(q_i0 + dz_c, q_o0 + dz_c, q_o1 + dz_c, q_i1 + dz_c, "GEM_Limestone")
+        g_site.add_quad(q_o0, q_i0, q_i1, q_o1, "GEM_Limestone")
+    # Recessed dark ash bed + warm embers + crossed charred walnut logs cleanly stacked inside the hollow stone ring!
+    g_site.add_cyl_h(fp_a, fp_b, 0.050, 0.14, 0.48, "GEM_Charcoal", segs=14)
+    g_site.add_cyl_h(fp_a, fp_b, 0.148, 0.190, 0.24, "GEM_FireGlow", segs=10)
+    g_site.add_box_h(fp_a - 0.32, fp_a + 0.32, fp_b - 0.055, fp_b + 0.055, 0.200, 0.285, "GEM_Walnut")
+    g_site.add_box_h(fp_a - 0.055, fp_a + 0.055, fp_b - 0.32, fp_b + 0.32, 0.295, 0.375, "GEM_Walnut")
 
     # ICONIC STACKED LIMESTONE-BLOCK MONUMENT WALL ("EST. GEMINI 1972 / 172 LITTLETON" per official_home_exterior.jpg!)
     g_site.add_box_h(-13.45, -11.55, -17.20, -12.10, -0.014, 0.048, "GEM_Mulch")
@@ -1070,7 +1170,8 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
                         openings=c_e2_ops, mat_ext="GEM_CreamSiding", mat_int="GEM_WallCream",
                         mat_jamb="GEM_DarkTrim", ext_side=+1)
     for wb0, wb1 in [(-9.95, -8.15), (-6.15, -4.35), (-2.25, -0.45)]:
-        add_craftsman_window_h(g_trim, g_glass, "A", 7.31, wb0, wb1, 4.58, 6.08, +1, n_panes=2)
+        m_glz = "GEM_Glass_Frosted" if (wb0 == -6.15) else "GEM_Glass_Ext"
+        add_craftsman_window_h(g_trim, g_glass, "A", 7.31, wb0, wb1, 4.58, 6.08, +1, n_panes=2, mat_glass=m_glz)
 
     # 4. NORTH CLIPPED-GABLE MAIN WING (b=+1.15..+6.35, a=-5.65..+10.45)
     # West Front Wall (a=-5.65..-5.37) — Twin Clipped Gable #1 (official_home_exterior.jpg center-left!)
@@ -1164,10 +1265,30 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
         add_craftsman_window_h(g_trim, g_glass, "B", 18.31, wa0, wa1, wz0, wz1, +1, n_panes=2)
     add_craftsman_window_h(g_trim, g_glass, "B", 18.31, -1.45, -0.15, 0.70, 2.88, +1, n_panes=2, has_sill=False)
     add_craftsman_window_h(g_trim, g_glass, "B", 18.31, -2.10,  2.10, 7.35, 8.22, +1, n_panes=3, has_sill=False)
-    # North egress concrete landing & 4 steps
+    # North egress concrete landing, 4 steps, dark tubular steel handrails & Craftsman bronze wall sconce (ext_04, ext_05!)
     g_site.add_box_h(-1.75, 0.15, 18.47, 19.65, 0.00, 0.66, "GEM_Concrete")
     for st in range(4):
         g_site.add_box_h(-1.60, 0.00, 19.66 + st * 0.28, 19.93 + st * 0.28, 0.00, 0.52 - st * 0.13, "GEM_Concrete")
+    # Dark-bronze tubular steel handrails & vertical stanchion posts on both sides of North landing & steps
+    for ha in (-1.54, -0.06):
+        g_trim.add_cyl_h(ha, 18.60, 0.668, 1.58, 0.022, "GEM_Charcoal", 10)
+        g_trim.add_cyl_h(ha, 19.56, 0.668, 1.58, 0.022, "GEM_Charcoal", 10)
+        g_trim.add_cyl_h(ha, 20.66, 0.138, 1.02, 0.022, "GEM_Charcoal", 10)
+        # Level landing top/mid rails
+        g_trim.add_box_h(ha - 0.022, ha + 0.022, 18.58, 19.58, 1.54, 1.59, "GEM_Charcoal")
+        g_trim.add_box_h(ha - 0.018, ha + 0.018, 18.58, 19.58, 1.12, 1.16, "GEM_Charcoal")
+        # Sloped stair handrail from landing (19.56, z=1.56) down to bottom post (20.66, z=1.00)
+        r0 = h_to_local(ha - 0.022, 19.56, 1.54); r1 = h_to_local(ha + 0.022, 19.56, 1.54)
+        r2 = h_to_local(ha + 0.022, 20.68, 0.99); r3 = h_to_local(ha - 0.022, 20.68, 0.99)
+        dz_r = Vector((0, 0, 0.048))
+        g_trim.add_quad(r0 + dz_r, r1 + dz_r, r2 + dz_r, r3 + dz_r, "GEM_Charcoal")
+        g_trim.add_quad(r3, r2, r1, r0, "GEM_Charcoal")
+        g_trim.add_quad(r3, r0, r0 + dz_r, r3 + dz_r, "GEM_Charcoal")
+        g_trim.add_quad(r1, r2, r2 + dz_r, r1 + dz_r, "GEM_Charcoal")
+    # Exterior Craftsman bronze wall sconce beside North exit door (a=-1.68, b=18.46..18.62, z=2.30..2.66)
+    g_trim.add_box_h(-1.76, -1.60, 18.46, 18.50, 2.34, 2.62, "GEM_Charcoal")
+    g_trim.add_box_h(-1.75, -1.61, 18.51, 18.64, 2.58, 2.64, "GEM_Charcoal")
+    g_trim.add_box_h(-1.73, -1.63, 18.52, 18.62, 2.36, 2.57, "GEM_LEDWarm")
 
     # ==========================================================================
     # D. COMPOUND CRAFTSMAN ROOFS, 3 FRONT DORMERS, 2 REAR DORMERS & 2 CHIMNEYS
@@ -1225,6 +1346,7 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
         else:
             _add_roof_strip(a_r_c, 7.45, ba, bb, +1, is_eave_only=False)
     # Clean triangular cross-gable valley transitions ABOVE z=8.42 into South (-13.38) and North (+3.75) clipped-gable ridges!
+    # Includes white interior attic underside triangles (so ZERO pitch-black attic void appears through 3F North doorway in int_10!)
     a_v_w = a_r_c - (z_cr - 8.42) / sl_c   # -1.40 m (exact height z=8.42!)
     a_v_e = a_r_c + (z_cr - 8.42) / sl_c   # +5.50 m (exact height z=8.42!)
     for b_wall, b_tip, is_south in [(-11.20, -13.375, True), (1.15, 3.75, False)]:
@@ -1235,9 +1357,25 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
         if is_south:
             g_ext.add_tri(vw + tc, vr_t + tc, vr_w + tc, "GEM_RoofShingle")
             g_ext.add_tri(ve + tc, vr_w + tc, vr_t + tc, "GEM_RoofShingle")
+            g_ext.add_tri(vw, vr_w, vr_t, "GEM_CeilingWhite")
+            g_ext.add_tri(ve, vr_t, vr_w, "GEM_CeilingWhite")
         else:
             g_ext.add_tri(vw + tc, vr_w + tc, vr_t + tc, "GEM_RoofShingle")
             g_ext.add_tri(ve + tc, vr_t + tc, vr_w + tc, "GEM_RoofShingle")
+            g_ext.add_tri(vw, vr_t, vr_w, "GEM_CeilingWhite")
+            g_ext.add_tri(ve, vr_w, vr_t, "GEM_CeilingWhite")
+    # Seal all 4 triangular exterior siding spandrels where the lower Center Roof meets the z=8.42 South & North cross-wings (EXT-R1-2!)
+    for (b_ext, b_int, face_s) in [(-11.20, -11.46, +1), (1.15, 1.41, -1)]:
+        for (a_out, a_in, is_west) in [(-3.35, a_v_w, True), (7.45, a_v_e, False)]:
+            z_out = z_ce
+            for bf, mat_f, rev in [(b_ext, "GEM_CreamSiding", face_s < 0), (b_int, "GEM_WallCream", face_s > 0)]:
+                q0 = h_to_local(a_out, bf, z_out)
+                q1 = h_to_local(a_out, bf, 8.42)
+                q2 = h_to_local(a_in,  bf, 8.42)
+                if is_west ^ rev:
+                    g_ext.add_tri(q0, q2, q1, mat_f)
+                else:
+                    g_ext.add_tri(q0, q1, q2, mat_f)
     # Eave fascia boards (strictly between b=-11.20..+1.15!) & continuous main ridge cap
     z_coh = z_cr - abs(a_r_c - (-3.35 - oh_c)) * sl_c
     cw0 = h_to_local(-3.35 - oh_c, b_c0, z_coh); cw1 = h_to_local(-3.35 - oh_c, b_c1, z_coh)
@@ -1394,44 +1532,51 @@ def build_exterior_shell(g_ext: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup
 # ==============================================================================
 def add_sofa_h(g: MeshGroup, ac: float, bc: float, z0: float, facing: str,
                length: float = 2.15, mat_fab: str = "GEM_LeatherCognac", mat_pil: str = "GEM_FabricGold"):
-    """Plush beveled Craftsman sofa (facing in {'+A','-A','+B','-B'})."""
+    """Plush beveled Craftsman sofa w/ full-height closed upholstered rear back panel (ZERO rear cushion poke-through & 0 SAT!)."""
     d = 0.88
     if facing in ("+B", "-B"):
         a0, a1 = ac - length / 2, ac + length / 2
         b0, b1 = bc - d / 2, bc + d / 2
         for la in (a0 + 0.08, a1 - 0.12):
             for lb in (b0 + 0.08, b1 - 0.12):
-                g.add_box_h(la, la + 0.05, lb, lb + 0.05, z0 + 0.006, z0 + 0.14, "GEM_Walnut")
-        g.add_rounded_cushion_h(a0, a1, b0, b1, z0 + 0.14, z0 + 0.28, mat_fab, bevel=0.03)
+                g.add_box_h(la, la + 0.05, lb, lb + 0.05, z0 + 0.006, z0 + 0.132, "GEM_Walnut")
+        # Full base deck + full-height upholstered rear back panel strictly between armrests & above base deck (0 SAT!)
+        g.add_rounded_cushion_h(a0, a1, b0, b1, z0 + 0.14, z0 + 0.278, mat_fab, bevel=0.03)
+        bp0, bp1 = (b0, b0 + 0.115) if facing == "+B" else (b1 - 0.115, b1)
+        g.add_rounded_cushion_h(a0 + 0.148, a1 - 0.148, bp0, bp1, z0 + 0.288, z0 + 0.86, mat_fab, bevel=0.032)
         cw = (length - 0.30) / 3.0
+        sb0, sb1 = (b0 + 0.128, b1 - 0.025) if facing == "+B" else (b0 + 0.025, b1 - 0.128)
         for i in range(3):
             ca = a0 + 0.15 + i * cw + 0.012
-            g.add_rounded_cushion_h(ca, ca + cw - 0.024, b0 + 0.04, b1 - 0.04, z0 + 0.285, z0 + 0.44, mat_fab, bevel=0.045)
-        g.add_rounded_cushion_h(a0, a0 + 0.14, b0, b1, z0 + 0.285, z0 + 0.64, mat_fab, bevel=0.04)
-        g.add_rounded_cushion_h(a1 - 0.14, a1, b0, b1, z0 + 0.285, z0 + 0.64, mat_fab, bevel=0.04)
-        bb0, bb1 = (b0, b0 + 0.19) if facing == "+B" else (b1 - 0.19, b1)
-        g.add_rounded_cushion_h(a0 + 0.145, a1 - 0.145, bb0, bb1, z0 + 0.445, z0 + 0.86, mat_fab, bevel=0.05)
-        pb = b0 + 0.28 if facing == "+B" else b1 - 0.28
+            g.add_rounded_cushion_h(ca, ca + cw - 0.024, sb0, sb1, z0 + 0.288, z0 + 0.44, mat_fab, bevel=0.042)
+        g.add_rounded_cushion_h(a0, a0 + 0.138, b0, b1, z0 + 0.288, z0 + 0.64, mat_fab, bevel=0.038)
+        g.add_rounded_cushion_h(a1 - 0.138, a1, b0, b1, z0 + 0.288, z0 + 0.64, mat_fab, bevel=0.038)
+        bb0, bb1 = (b0 + 0.128, b0 + 0.26) if facing == "+B" else (b1 - 0.26, b1 - 0.128)
+        g.add_rounded_cushion_h(a0 + 0.150, a1 - 0.150, bb0, bb1, z0 + 0.450, z0 + 0.85, mat_fab, bevel=0.045)
+        pb = b0 + 0.335 if facing == "+B" else b1 - 0.335
         for pa in (a0 + 0.36, a1 - 0.36):
-            g.add_rounded_cushion_h(pa - 0.18, pa + 0.18, pb - 0.075, pb + 0.075, z0 + 0.45, z0 + 0.75, mat_pil, bevel=0.05)
+            g.add_rounded_cushion_h(pa - 0.18, pa + 0.18, pb - 0.065, pb + 0.065, z0 + 0.452, z0 + 0.75, mat_pil, bevel=0.045)
     else:
         a0, a1 = ac - d / 2, ac + d / 2
         b0, b1 = bc - length / 2, bc + length / 2
         for la in (a0 + 0.08, a1 - 0.12):
             for lb in (b0 + 0.08, b1 - 0.12):
-                g.add_box_h(la, la + 0.05, lb, lb + 0.05, z0 + 0.006, z0 + 0.14, "GEM_Walnut")
-        g.add_rounded_cushion_h(a0, a1, b0, b1, z0 + 0.14, z0 + 0.28, mat_fab, bevel=0.03)
+                g.add_box_h(la, la + 0.05, lb, lb + 0.05, z0 + 0.006, z0 + 0.132, "GEM_Walnut")
+        g.add_rounded_cushion_h(a0, a1, b0, b1, z0 + 0.14, z0 + 0.278, mat_fab, bevel=0.03)
+        ap0, ap1 = (a0, a0 + 0.115) if facing == "+A" else (a1 - 0.115, a1)
+        g.add_rounded_cushion_h(ap0, ap1, b0 + 0.148, b1 - 0.148, z0 + 0.288, z0 + 0.86, mat_fab, bevel=0.032)
         cw = (length - 0.30) / 3.0
+        sa0, sa1 = (a0 + 0.128, a1 - 0.025) if facing == "+A" else (a0 + 0.025, a1 - 0.128)
         for i in range(3):
             cb = b0 + 0.15 + i * cw + 0.012
-            g.add_rounded_cushion_h(a0 + 0.04, a1 - 0.04, cb, cb + cw - 0.024, z0 + 0.285, z0 + 0.44, mat_fab, bevel=0.045)
-        g.add_rounded_cushion_h(a0, a1, b0, b0 + 0.14, z0 + 0.285, z0 + 0.64, mat_fab, bevel=0.04)
-        g.add_rounded_cushion_h(a0, a1, b1 - 0.14, b1, z0 + 0.285, z0 + 0.64, mat_fab, bevel=0.04)
-        ba0, ba1 = (a0, a0 + 0.19) if facing == "+A" else (a1 - 0.19, a1)
-        g.add_rounded_cushion_h(ba0, ba1, b0 + 0.145, b1 - 0.145, z0 + 0.445, z0 + 0.86, mat_fab, bevel=0.05)
-        pa = a0 + 0.28 if facing == "+A" else a1 - 0.28
+            g.add_rounded_cushion_h(sa0, sa1, cb, cb + cw - 0.024, z0 + 0.288, z0 + 0.44, mat_fab, bevel=0.042)
+        g.add_rounded_cushion_h(a0, a1, b0, b0 + 0.138, z0 + 0.288, z0 + 0.64, mat_fab, bevel=0.038)
+        g.add_rounded_cushion_h(a0, a1, b1 - 0.138, b1, z0 + 0.288, z0 + 0.64, mat_fab, bevel=0.038)
+        ba0, ba1 = (a0 + 0.128, a0 + 0.26) if facing == "+A" else (a1 - 0.26, a1 - 0.128)
+        g.add_rounded_cushion_h(ba0, ba1, b0 + 0.150, b1 - 0.150, z0 + 0.450, z0 + 0.85, mat_fab, bevel=0.045)
+        pa = a0 + 0.335 if facing == "+A" else a1 - 0.335
         for pb in (b0 + 0.36, b1 - 0.36):
-            g.add_rounded_cushion_h(pa - 0.075, pa + 0.075, pb - 0.18, pb + 0.18, z0 + 0.45, z0 + 0.75, mat_pil, bevel=0.05)
+            g.add_rounded_cushion_h(pa - 0.065, pa + 0.065, pb - 0.18, pb + 0.18, z0 + 0.452, z0 + 0.75, mat_pil, bevel=0.045)
 
 
 def add_curved_chair_h(g: MeshGroup, ac: float, bc: float, z0: float, yaw_h: float = 0.0,
@@ -1497,10 +1642,34 @@ def add_curved_chair_h(g: MeshGroup, ac: float, bc: float, z0: float, yaw_h: flo
 
 
 def add_potted_plant_h(g: MeshGroup, ac: float, bc: float, z0: float, height: float = 1.15, seed: int = 1):
-    """Multi-frond leafy indoor plant in ceramic planter (zero cactus/icosphere balls!)."""
+    """Graceful multi-stem branching indoor ficus/fern in glazed ceramic planter (zero stiff spiky aloe cones!)."""
     g.add_cyl_h(ac, bc, z0 + 0.008, z0 + 0.34, 0.18, "GEM_Porcelain", 16)
     g.add_cyl_h(ac, bc, z0 + 0.31, z0 + 0.35, 0.155, "GEM_Mulch", 14)
-    g.add_organic_shrub_h(ac, bc, z0 + 0.33, radius=0.34, height=height - 0.33, seed=seed, mat_name="GEM_Foliage")
+    c = h_to_local(ac, bc, z0 + 0.34)
+    h_can = max(0.55, height - 0.34)
+    # 5 slender woody branching stems rising naturally with gentle outward splay
+    for s in range(5):
+        ang_s = s * (2.0 * math.pi / 5.0) + seed * 0.55
+        dx_s, dy_s = math.cos(ang_s), math.sin(ang_s)
+        sh = h_can * (0.68 + 0.30 * ((s * 3 + seed) % 3) / 2.0)
+        g.add_cyl_h(ac + dx_s * 0.035, bc + dy_s * 0.035, z0 + 0.34, z0 + 0.34 + sh * 0.72, 0.011, "GEM_Walnut", 8)
+        # 6 delicate arching oval leaves sprouting along the upper stem
+        for k in range(6):
+            frac = 0.38 + 0.60 * (k / 5.0)
+            la = ang_s + (k - 2.5) * 0.95 + seed * 0.31
+            ldx, ldy = math.cos(la), math.sin(la)
+            lpx, lpy = -ldy, ldx
+            lz = z0 + 0.34 + sh * frac
+            llen = 0.14 + 0.06 * (1.0 - abs(frac - 0.65))
+            lw = llen * 0.36
+            sx = c.x + dx_s * (0.04 + 0.08 * frac)
+            sy = c.y + dy_s * (0.04 + 0.08 * frac)
+            p0 = Vector((sx, sy, lz))
+            p1 = Vector((sx + ldx * llen * 0.48 + lpx * lw, sy + ldy * llen * 0.48 + lpy * lw, lz + 0.045))
+            p2 = Vector((sx + ldx * llen, sy + ldy * llen, lz + 0.015))
+            p3 = Vector((sx + ldx * llen * 0.48 - lpx * lw, sy + ldy * llen * 0.48 - lpy * lw, lz + 0.045))
+            m = "GEM_Foliage" if ((s + k) % 3 != 0) else "GEM_FoliageDark"
+            g.add_quad(p0, p1, p2, p3, m, smooth=True)
 
 
 def add_bunk_bed_h(g: MeshGroup, a0: float, a1: float, b0: float, b1: float, z0: float,
@@ -1521,6 +1690,11 @@ def add_bunk_bed_h(g: MeshGroup, a0: float, a1: float, b0: float, b1: float, z0:
         else:
             g.add_rounded_cushion_h(a0 + 0.56, a1 - 0.09, b0 + 0.08, b1 - 0.08, z0 + zl + 0.18, z0 + zl + 0.25, mat_quilt, bevel=0.03)
             g.add_rounded_cushion_h(a0 + 0.14, a0 + 0.48, b0 + 0.16, b1 - 0.16, z0 + zl + 0.205, z0 + zl + 0.32, "GEM_LinenWhite", bevel=0.05)
+    if not is_bunk and long_b:
+        # Craftsman slatted oak headboard panel at pillow end (b1) + footboard rail (b0)!
+        g.add_box_h(a0 + 0.072, a1 - 0.072, b1 - 0.060, b1 - 0.014, z0 + 0.86, z0 + 0.94, "GEM_Walnut")
+        g.add_box_h(a0 + 0.072, a1 - 0.072, b1 - 0.056, b1 - 0.018, z0 + 0.40, z0 + 0.85, "GEM_CraftOak")
+        g.add_box_h(a0 + 0.072, a1 - 0.072, b0 + 0.014, b0 + 0.060, z0 + 0.40, z0 + 0.62, "GEM_CraftOak")
     if is_bunk and long_b:
         # Upper-bunk guard rails + foot-end oak climbing ladder (strictly >= 10mm clear of posts -> 0 SAT!)
         g.add_box_h(a1 - 0.06, a1 - 0.015, b0 + 0.52, b1 - 0.08, z0 + 1.56, z0 + 1.66, "GEM_CraftOak")
@@ -1563,18 +1737,29 @@ def add_dresser_h(g: MeshGroup, a0: float, a1: float, b0: float, b1: float, z0: 
 
 def add_student_desk_h(g: MeshGroup, ac: float, bc: float, z0: float, facing: str,
                        mat_chair: str = "GEM_FabricGreen", has_monitor: bool = True):
-    """Furnished student oak study desk w/ CAD monitor, keyboard, desk lamp & swivel chair."""
+    """Furnished student oak study desk w/ 3 pedestal drawers + brass pulls, CAD monitor, keyboard, mouse, lamp & swivel chair."""
     w, d = 1.24, 0.62
     if facing in ("+A", "-A"):
         a0, a1 = ac - d / 2, ac + d / 2
         b0, b1 = bc - w / 2, bc + w / 2
         g.add_box_h(a0, a1, b0, b1, z0 + 0.72, z0 + 0.765, "GEM_LightMaple")
-        g.add_box_h(a0 + 0.03, a1 - 0.03, b0 + 0.03, b0 + 0.36, z0 + 0.010, z0 + 0.710, "GEM_CraftOak")
+        g.add_box_h(a0 + 0.03, a1 - 0.03, b0 + 0.03, b0 + 0.36, z0 + 0.010, z0 + 0.710, "GEM_Walnut")
         g.add_box_h(a0 + 0.03, a1 - 0.03, b1 - 0.08, b1 - 0.03, z0 + 0.010, z0 + 0.710, "GEM_CraftOak")
+        # 3 framed oak drawer fronts & brass pulls on pedestal front face!
+        df_a0, df_a1 = (a1 - 0.024, a1 - 0.004) if facing == "+A" else (a0 + 0.004, a0 + 0.024)
+        pl_a0, pl_a1 = (a1 + 0.002, a1 + 0.018) if facing == "+A" else (a0 - 0.018, a0 - 0.002)
+        for dk in range(3):
+            zd0 = z0 + 0.08 + dk * 0.205
+            g.add_box_h(df_a0, df_a1, b0 + 0.055, b0 + 0.335, zd0, zd0 + 0.168, "GEM_CraftOak")
+            g.add_box_h(pl_a0, pl_a1, b0 + 0.155, b0 + 0.235, zd0 + 0.070, zd0 + 0.095, "GEM_Brass")
         if has_monitor:
             am = a0 + 0.14 if facing == "+A" else a1 - 0.14
             g.add_box_h(am - 0.02, am + 0.02, bc - 0.26, bc + 0.26, z0 + 0.88, z0 + 1.18, "GEM_Charcoal")
             g.add_box_h(am - 0.03, am + 0.03, bc - 0.04, bc + 0.04, z0 + 0.775, z0 + 0.870, "GEM_Steel")
+            # Slim charcoal keyboard & wireless mouse on desktop in front of monitor
+            akb = am + 0.22 if facing == "+A" else am - 0.22
+            g.add_box_h(akb - 0.065, akb + 0.065, bc - 0.19, bc + 0.13, z0 + 0.772, z0 + 0.790, "GEM_Charcoal")
+            g.add_box_h(akb - 0.045, akb + 0.045, bc + 0.18, bc + 0.25, z0 + 0.772, z0 + 0.792, "GEM_Charcoal")
             af = am + 0.030 if facing == "+A" else am - 0.030
             if facing == "+A":
                 g.add_quad(h_to_local(af, bc - 0.24, z0 + 0.90), h_to_local(af, bc + 0.24, z0 + 0.90),
@@ -1594,12 +1779,21 @@ def add_student_desk_h(g: MeshGroup, ac: float, bc: float, z0: float, facing: st
         a0, a1 = ac - w / 2, ac + w / 2
         b0, b1 = bc - d / 2, bc + d / 2
         g.add_box_h(a0, a1, b0, b1, z0 + 0.72, z0 + 0.765, "GEM_LightMaple")
-        g.add_box_h(a0 + 0.03, a0 + 0.36, b0 + 0.03, b1 - 0.03, z0 + 0.010, z0 + 0.710, "GEM_CraftOak")
+        g.add_box_h(a0 + 0.03, a0 + 0.36, b0 + 0.03, b1 - 0.03, z0 + 0.010, z0 + 0.710, "GEM_Walnut")
         g.add_box_h(a1 - 0.08, a1 - 0.03, b0 + 0.03, b1 - 0.03, z0 + 0.010, z0 + 0.710, "GEM_CraftOak")
+        df_b0, df_b1 = (b1 - 0.024, b1 - 0.004) if facing == "+B" else (b0 + 0.004, b0 + 0.024)
+        pl_b0, pl_b1 = (b1 + 0.002, b1 + 0.018) if facing == "+B" else (b0 - 0.018, b0 - 0.002)
+        for dk in range(3):
+            zd0 = z0 + 0.08 + dk * 0.205
+            g.add_box_h(a0 + 0.055, a0 + 0.335, df_b0, df_b1, zd0, zd0 + 0.168, "GEM_CraftOak")
+            g.add_box_h(a0 + 0.155, a0 + 0.235, pl_b0, pl_b1, zd0 + 0.070, zd0 + 0.095, "GEM_Brass")
         if has_monitor:
             bm_p = b0 + 0.14 if facing == "+B" else b1 - 0.14
             g.add_box_h(ac - 0.26, ac + 0.26, bm_p - 0.02, bm_p + 0.02, z0 + 0.88, z0 + 1.18, "GEM_Charcoal")
             g.add_box_h(ac - 0.04, ac + 0.04, bm_p - 0.03, bm_p + 0.03, z0 + 0.775, z0 + 0.870, "GEM_Steel")
+            bkb = bm_p + 0.22 if facing == "+B" else bm_p - 0.22
+            g.add_box_h(ac - 0.19, ac + 0.13, bkb - 0.065, bkb + 0.065, z0 + 0.772, z0 + 0.790, "GEM_Charcoal")
+            g.add_box_h(ac + 0.18, ac + 0.25, bkb - 0.045, bkb + 0.045, z0 + 0.772, z0 + 0.792, "GEM_Charcoal")
             bf = bm_p + 0.030 if facing == "+B" else bm_p - 0.030
             if facing == "+B":
                 g.add_quad(h_to_local(ac + 0.24, bf, z0 + 0.90), h_to_local(ac - 0.24, bf, z0 + 0.90),
@@ -1663,14 +1857,14 @@ def build_interior_structure(g_int: MeshGroup, g_glass_int: MeshGroup, g_trim: M
     g_int.add_box_h(-2.34, 2.75, 15.20, 18.15, Z_F1_CL, Z_F2, "GEM_CarpetWarm",
                     face_mats={1: "GEM_CarpetWarm", 0: "GEM_CeilingWhite", 2: None, 3: "GEM_WallCream", 4: "GEM_WallCream", 5: "GEM_WallCream"})
 
-    # --- C. 3RD FLOOR SLABS (Z=Z_F2_CL..Z_F3, warm OakFloor everywhere & hidden internal seams culled!) ---
+    # --- C. 3RD FLOOR SLABS (Z=Z_F2_CL..Z_F3, flush to 2F exterior walls a=-3.05..+7.15 -> ZERO ceiling corner gap in int_07!) ---
     g_int.add_box_h(-5.32, 8.58, -15.26, -11.48, Z_F2_CL, Z_F3, "GEM_OakFloor",
                     face_mats={1: "GEM_OakFloor", 0: "GEM_CeilingWhite", 2: "GEM_WallCream", 3: None, 4: "GEM_WallCream", 5: "GEM_WallCream"})
     for (sa0, sa1, sb0, sb1, fl_m, f2, f3) in [
-        (-2.80, 6.80, -11.48, -7.60, "GEM_OakFloor", None, "GEM_WallCream"),
-        (-2.80, 1.10,  -7.60, -3.20, "GEM_OakFloor", None, None),
-        ( 3.70, 6.80,  -7.60, -3.20, "GEM_BathTile", None, None),
-        (-2.80, 6.80,  -3.20,  1.44, "GEM_OakFloor", "GEM_WallCream", None),
+        (-3.05, 7.15, -11.48, -7.60, "GEM_OakFloor", None, "GEM_WallCream"),
+        (-3.05, 1.10,  -7.60, -3.20, "GEM_OakFloor", None, None),
+        ( 3.70, 7.15,  -7.60, -3.20, "GEM_BathTile", None, None),
+        (-3.05, 7.15,  -3.20,  1.44, "GEM_OakFloor", "GEM_WallCream", None),
     ]:
         g_int.add_box_h(sa0, sa1, sb0, sb1, Z_F2_CL, Z_F3, fl_m,
                         face_mats={1: fl_m, 0: "GEM_CeilingWhite", 2: f2, 3: f3, 4: "GEM_WallCream", 5: "GEM_WallCream"})
@@ -1911,10 +2105,14 @@ def build_interior_structure(g_int: MeshGroup, g_glass_int: MeshGroup, g_trim: M
             t2 = h_to_local(seg_a1, b1, max(Z_F3 + 0.30, z_at1)); t3 = h_to_local(seg_a0, b1, max(Z_F3 + 0.30, z_at0))
             g_int.add_quad(t0, t1, t2, t3, "GEM_WallCream")
 
-    # 3F South Clipped-Gable Suite wall & North Clipped-Gable Suite wall (doorways cleanly inside full-height center zone a=0.20..3.90!)
-    add_roof_clipped_bwall_h(-11.16, -11.02, -2.40, 6.40, openings=[(0.45, 1.55, Z_F3 + 0.002, Z_F3 + 2.18)])
-    add_framed_door_h("B", -11.09, 0.45, 1.55, Z_F3 + 0.002, Z_F3 + 2.18, ajar=True)
-    add_roof_clipped_bwall_h(  1.18,   1.32, -2.40, 6.40, openings=[(0.45, 1.75, Z_F3 + 0.002, Z_F3 + 2.24)])
+    # 3F South Clipped-Gable Suite wall & North Clipped-Gable Suite wall (standard framed doorways strictly under vaulted ceilings!)
+    add_roof_clipped_bwall_h(-11.16, -11.02, -2.40, 6.40, openings=[(0.45, 1.55, Z_F3 + 0.002, Z_F3 + 2.08)])
+    add_framed_door_h("B", -11.09, 0.45, 1.55, Z_F3 + 0.002, Z_F3 + 2.08, ajar=True)
+    add_roof_clipped_bwall_h(  1.18,   1.32, -2.40, 6.40, openings=[(0.45, 1.75, Z_F3 + 0.002, Z_F3 + 2.08)])
+    # Framed oak casing around 3F North Suite doorway (b=1.18..1.32)
+    g_trim.add_box_h(0.46, 0.51, 1.16, 1.34, Z_F3 + 0.008, Z_F3 + 2.07, "GEM_Walnut")
+    g_trim.add_box_h(1.69, 1.74, 1.16, 1.34, Z_F3 + 0.008, Z_F3 + 2.07, "GEM_Walnut")
+    g_trim.add_box_h(0.52, 1.68, 1.16, 1.34, Z_F3 + 2.02, Z_F3 + 2.07, "GEM_Walnut")
     # 3F Shared Bath enclosure (West wall a=3.66..3.80 strictly under full-height ceiling; South/North walls sloped under East roof!)
     add_wall_openings_h(g_int, "A", 3.66, 3.80, -7.60, -3.20, Z_F3 + 0.002, Z_F3_CL - 0.002,
                         openings=[(-5.80, -4.80, Z_F3 + 0.002, Z_F3 + 2.18)],
@@ -1922,6 +2120,14 @@ def build_interior_structure(g_int: MeshGroup, g_glass_int: MeshGroup, g_trim: M
     add_framed_door_h("A", 3.73, -5.80, -4.80, Z_F3 + 0.002, Z_F3 + 2.18, ajar=False)
     add_roof_clipped_bwall_h(-7.62, -7.48, 3.81, 6.40, openings=[])
     add_roof_clipped_bwall_h(-3.20, -3.06, 3.81, 6.40, openings=[])
+    # Trapezoidal attic bulkhead sealing North Brick Wing attic cavity above Z=8.56 ceiling (strictly beneath roof -> ZERO black void in int_10!)
+    for bf, rev in [(6.08, False), (6.34, True)]:
+        q0 = h_to_local(-4.56, bf, 8.56); q1 = h_to_local( 2.72, bf, 8.56)
+        q2 = h_to_local( 0.66, bf, 10.08); q3 = h_to_local(-2.51, bf, 10.08)
+        if rev:
+            g_int.add_quad(q1, q0, q3, q2, "GEM_WallCream")
+        else:
+            g_int.add_quad(q0, q1, q2, q3, "GEM_WallCream")
     # 3F North Wing Ribbon-Window Suites divider (b=11.40, flush to Z=8.58 ceiling!) & Exposed Attic Collar-Tie Beams (strictly a=0.20..3.90!)
     add_wall_openings_h(g_int, "B", 11.40, 11.54, -4.58, 2.74, Z_F3 + 0.002, 8.558,
                         openings=[(-1.40, -0.20, Z_F3 + 0.002, Z_F3 + 1.56)],
@@ -1973,18 +2179,37 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     g_furn.add_box_h(1.73, 2.97, -10.96, -10.22, Z_F1 + 1.06,  Z_F1 + 1.52, "GEM_HearthBrick") # brick arch header
     g_furn.add_box_h(1.73, 2.97, -10.42, -10.22, Z_F1 + 0.168, Z_F1 + 1.05, "GEM_Charcoal")    # recessed dark firebrick back wall
     g_furn.add_box_h(1.73, 2.97, -10.94, -10.43, Z_F1 + 0.168, Z_F1 + 0.21, "GEM_Charcoal")    # firebox floor
-    # Wrought-iron fire grate, stacked walnut firewood logs & glowing warm embers inside recessed firebox!
+    # Wrought-iron fire grate, stacked crossed charred firewood logs, glowing embers & 3-panel iron hearth screen!
     for ga in (1.92, 2.18, 2.44, 2.70):
         g_furn.add_box_h(ga, ga + 0.04, -10.86, -10.50, Z_F1 + 0.22, Z_F1 + 0.30, "GEM_Charcoal")
-    g_furn.add_box_h(1.90, 2.80, -10.82, -10.54, Z_F1 + 0.308, Z_F1 + 0.44, "GEM_FireGlow")    # glowing ember bed
-    g_furn.add_box_h(1.94, 2.76, -10.76, -10.62, Z_F1 + 0.448, Z_F1 + 0.56, "GEM_Walnut")      # charred firewood log
-    # Stepped dark-walnut Craftsman mantel shelf + supporting corbels + mantel clock & brass cups!
+    g_furn.add_box_h(1.94, 2.76, -10.80, -10.56, Z_F1 + 0.308, Z_F1 + 0.40, "GEM_FireGlow")    # glowing ember bed
+    g_furn.add_box_h(1.92, 2.78, -10.76, -10.64, Z_F1 + 0.408, Z_F1 + 0.52, "GEM_Walnut")      # horizontal charred log
+    g_furn.add_box_h(2.12, 2.58, -10.84, -10.54, Z_F1 + 0.528, Z_F1 + 0.62, "GEM_Walnut")      # crossed upper log
+    # Wrought-iron fireplace hearth screen frame & vertical iron bars in front of firebox opening (b=-11.02)
+    g_furn.add_box_h(1.66, 3.04, -11.04, -11.00, Z_F1 + 0.96, Z_F1 + 1.00, "GEM_Charcoal")
+    g_furn.add_box_h(1.66, 3.04, -11.04, -11.00, Z_F1 + 0.17, Z_F1 + 0.21, "GEM_Charcoal")
+    for s_i in range(11):
+        sa = 1.68 + s_i * 0.134
+        g_furn.add_box_h(sa - 0.012, sa + 0.012, -11.035, -11.005, Z_F1 + 0.215, Z_F1 + 0.955, "GEM_Charcoal")
+    # Stepped dark-walnut Craftsman mantel shelf + supporting corbels + detailed Craftsman mantel clock & chalice trophies!
     g_furn.add_box_h(1.00, 3.70, -11.10, -10.22, Z_F1 + 1.528, Z_F1 + 1.66, "GEM_Walnut")
     for ca in (1.28, 3.26):
         g_furn.add_box_h(ca, ca + 0.16, -11.08, -10.97, Z_F1 + 1.32, Z_F1 + 1.52, "GEM_Walnut")
-    g_furn.add_box_h(2.22, 2.48, -10.98, -10.76, Z_F1 + 1.670, Z_F1 + 1.88, "GEM_Walnut")      # Craftsman mantel clock
-    g_furn.add_cyl_h(1.38, -10.86, Z_F1 + 1.670, Z_F1 + 1.90, 0.065, "GEM_Brass", 12)          # brass trophy cup L
-    g_furn.add_cyl_h(3.32, -10.86, Z_F1 + 1.670, Z_F1 + 1.90, 0.065, "GEM_Brass", 12)          # brass trophy cup R
+    # Detailed Craftsman mantel clock (stepped base, walnut housing, brass bezel, cream dial & hands!)
+    g_furn.add_box_h(2.14, 2.56, -10.98, -10.74, Z_F1 + 1.670, Z_F1 + 1.71, "GEM_Walnut")
+    g_furn.add_box_h(2.18, 2.52, -10.96, -10.76, Z_F1 + 1.718, Z_F1 + 1.94, "GEM_Walnut")
+    g_furn.add_box_h(2.22, 2.48, -10.96, -10.76, Z_F1 + 1.948, Z_F1 + 1.99, "GEM_Walnut")
+    g_furn.add_box_h(2.26, 2.44, -10.985, -10.968, Z_F1 + 1.76, Z_F1 + 1.92, "GEM_Brass")
+    g_furn.add_box_h(2.28, 2.42, -10.996, -10.988, Z_F1 + 1.78, Z_F1 + 1.90, "GEM_LinenWhite")
+    g_furn.add_box_h(2.345, 2.358, -11.004, -10.999, Z_F1 + 1.84, Z_F1 + 1.89, "GEM_Charcoal")
+    g_furn.add_box_h(2.348, 2.405, -11.004, -10.999, Z_F1 + 1.835, Z_F1 + 1.848, "GEM_Charcoal")
+    # Twin tiered brass chalice trophy cups (walnut plinth + slender stem + flared brass bowl + handles!)
+    for ta in (1.36, 3.34):
+        g_furn.add_box_h(ta - 0.08, ta + 0.08, -10.94, -10.78, Z_F1 + 1.670, Z_F1 + 1.74, "GEM_Walnut")
+        g_furn.add_cyl_h(ta, -10.86, Z_F1 + 1.748, Z_F1 + 1.84, 0.022, "GEM_Brass", 12)
+        g_furn.add_cyl_h(ta, -10.86, Z_F1 + 1.848, Z_F1 + 1.98, 0.072, "GEM_Brass", 14)
+        g_furn.add_box_h(ta - 0.11, ta - 0.076, -10.875, -10.845, Z_F1 + 1.88, Z_F1 + 1.96, "GEM_Brass")
+        g_furn.add_box_h(ta + 0.076, ta + 0.11, -10.875, -10.845, Z_F1 + 1.88, Z_F1 + 1.96, "GEM_Brass")
     # Framed Gemini Crest over Fireplace Mantel (facing South -b into Living Room!)
     g_furn.add_box_h(1.72, 2.98, -10.30, -10.22, Z_F1 + 1.92, Z_F1 + 3.28, "GEM_Walnut")
     g_furn.add_quad(
@@ -2101,8 +2326,14 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
             g_furn.add_cyl_h(ca, tb0 + 0.24, Z_F1 + 0.782, Z_F1 + 0.802, 0.125, "GEM_Porcelain", 14)
             g_furn.add_cyl_h(ca, tb1 - 0.24, Z_F1 + 0.782, Z_F1 + 0.802, 0.125, "GEM_Porcelain", 14)
         g_furn.add_cyl_h(0.5 * (ta0 + ta1), 3.45, Z_F1 + 0.798, Z_F1 + 1.04, 0.075, "GEM_Steel", 14)
-    # Oak Buffet Serving Counter beneath kitchen pass-through window (a=-1.30..+1.90, b=+5.45..+6.04)
-    g_furn.add_box_h(-1.35, 1.95, 5.45, 6.04, Z_F1 + 0.01, Z_F1 + 0.90, "GEM_Walnut")
+    # Articulated Oak Buffet Serving Counter beneath kitchen pass-through window (recessed toe-kick, 6 oak cabinet doors & brass pulls!)
+    g_furn.add_box_h(-1.32, 1.92, 5.52, 6.04, Z_F1 + 0.01, Z_F1 + 0.10, "GEM_Charcoal")        # recessed dark toe-kick
+    g_furn.add_box_h(-1.35, 1.95, 5.45, 6.04, Z_F1 + 0.108, Z_F1 + 0.90, "GEM_Walnut")
+    for k in range(6):
+        da0 = -1.28 + k * 0.53
+        g_furn.add_box_h(da0, da0 + 0.47, 5.424, 5.444, Z_F1 + 0.16, Z_F1 + 0.84, "GEM_CraftOak")
+        px = da0 + (0.40 if k % 2 == 0 else 0.07)
+        g_furn.add_box_h(px - 0.012, px + 0.012, 5.398, 5.418, Z_F1 + 0.62, Z_F1 + 0.74, "GEM_Brass")
     g_furn.add_box_h(-1.38, 1.98, 5.42, 6.05, Z_F1 + 0.908, Z_F1 + 0.96, "GEM_QuartzWhite")
     # Framed Gemini Class Composite Boards lining Dining Hall South wall (b=+1.34 facing +b North!)
     for ca0, ca1 in [(2.10, 4.30), (5.20, 7.40)]:
@@ -2129,8 +2360,12 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     for rb in (8.95, 9.55, 10.15, 10.65):
         for ra in (1.98, 2.42):
             g_furn.add_cyl_h(ra, rb, Z_F1 + 0.975, Z_F1 + 1.00, 0.11, "GEM_Charcoal", 12)
-    # Stainless wall backsplash & commercial exhaust hood strictly between b=8.45..11.15 (0 window overlap!)
+    # Stainless wall backsplash, utensil rail w/ hanging ladles/spatulas & commercial exhaust hood (0 window overlap!)
     g_furn.add_box_h(2.70, 2.74, 8.55, 11.05, Z_F1 + 0.98, Z_F1 + 2.00, "GEM_Steel")
+    g_furn.add_box_h(2.64, 2.68, 8.85, 10.75, Z_F1 + 1.64, Z_F1 + 1.67, "GEM_Charcoal")        # backsplash utensil rail
+    for ub in (9.15, 9.55, 9.95, 10.35):
+        g_furn.add_box_h(2.65, 2.67, ub - 0.012, ub + 0.012, Z_F1 + 1.38, Z_F1 + 1.63, "GEM_Steel")
+        g_furn.add_box_h(2.645, 2.675, ub - 0.042, ub + 0.042, Z_F1 + 1.28, Z_F1 + 1.375, "GEM_Steel")
     g_furn.add_box_h(1.62, 2.72, 8.45, 11.15, Z_F1 + 2.02, Z_F1 + 2.55, "GEM_Steel")
     g_furn.add_box_h(1.90, 2.65, 9.45, 10.15, Z_F1 + 2.558, Z_F1_CL - 0.006, "GEM_Steel")
     # Double-Door Commercial Stainless Refrigerators along North Kitchen Wall (b=+12.55..+13.48, a=-4.45..-1.65)
@@ -2138,7 +2373,7 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
         g_furn.add_box_h(rx0, rx1, 12.55, 13.48, Z_F1 + 0.01, Z_F1 + 2.15, "GEM_Steel")
         g_furn.add_box_h(rx0 + 0.56, rx0 + 0.62, 12.48, 12.53, Z_F1 + 1.05, Z_F1 + 1.65, "GEM_Charcoal")
         g_furn.add_box_h(rx0 + 0.72, rx0 + 0.78, 12.48, 12.53, Z_F1 + 1.05, Z_F1 + 1.65, "GEM_Charcoal")
-    # Central Stainless Steel Prep Island w/ under-shelf, cutting boards, stockpot & bowls (a=-1.80..-0.20, b=+8.20..+11.60)
+    # Central Stainless Steel Prep Island w/ under-shelf, cutting board, stockpots (clear of legs!) & detailed utensil crock!
     g_furn.add_box_h(-1.80, -0.20, 8.20, 11.60, Z_F1 + 0.88, Z_F1 + 0.94, "GEM_Steel")
     g_furn.add_box_h(-1.74, -0.26, 8.26, 11.54, Z_F1 + 0.24, Z_F1 + 0.28, "GEM_Steel")
     for la in (-1.75, -0.30):
@@ -2146,8 +2381,12 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
             g_furn.add_cyl_h(la, lb, Z_F1 + 0.01, Z_F1 + 0.875, 0.028, "GEM_Steel", 10)
     g_furn.add_box_h(-1.45, -0.85, 9.20, 9.85, Z_F1 + 0.948, Z_F1 + 0.985, "GEM_LightMaple")  # butcher block
     g_furn.add_cyl_h(-0.75, 10.65, Z_F1 + 0.948, Z_F1 + 1.16, 0.16, "GEM_Steel", 16)          # commercial stockpot
-    g_furn.add_box_h(-1.45, -1.15, 10.45, 10.75, Z_F1 + 0.948, Z_F1 + 1.18, "GEM_CraftOak")   # oak knife block
-    g_furn.add_cyl_h(-1.05, 8.70, Z_F1 + 0.288, Z_F1 + 0.56, 0.18, "GEM_Steel", 14)           # lower-shelf pot stack
+    # Ceramic chef's utensil crock w/ wooden spoon & steel whisk handles (replaces plain beige cube!)
+    g_furn.add_cyl_h(-1.32, 10.55, Z_F1 + 0.948, Z_F1 + 1.12, 0.085, "GEM_Porcelain", 14)
+    for k, (ua, ub, um) in enumerate([(-1.35, 10.52, "GEM_Walnut"), (-1.29, 10.58, "GEM_CraftOak"), (-1.34, 10.58, "GEM_Steel"), (-1.29, 10.52, "GEM_Charcoal")]):
+        g_furn.add_cyl_h(ua, ub, Z_F1 + 1.125, Z_F1 + 1.26 + 0.02 * (k % 2), 0.012, um, 8)
+    # Lower-shelf stainless stockpot centered cleanly at (-1.00, 9.95) — >1.5 m clear of ALL 4 island legs!
+    g_furn.add_cyl_h(-1.00, 9.95, Z_F1 + 0.288, Z_F1 + 0.56, 0.18, "GEM_Steel", 16)
     # Triple-Basin Commercial Dish Sink & Wire Metro Storage Racks along West Kitchen Wall (a=-4.55..-3.75)
     g_furn.add_box_h(-4.55, -3.75, 7.60, 10.40, Z_F1 + 0.84, Z_F1 + 0.92, "GEM_Steel")
     for lb in (7.65, 10.30):
@@ -2198,11 +2437,17 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     g_furn.add_box_h(-2.10, -0.70, -7.20, -4.40, Z_F2 + 0.72, Z_F2 + 0.77, "GEM_CraftOak")
     for lb in (-6.90, -4.75):
         g_furn.add_box_h(-1.90, -0.90, lb, lb + 0.12, Z_F2 + 0.01, Z_F2 + 0.710, "GEM_Walnut")
-    # Open textbooks, brass library lamp & sleek laptop on 2F Study Table!
+    # Open textbooks, brass library lamp & glowing CAD laptop w/ keyboard on 2F Study Table!
     g_furn.add_box_h(-1.72, -1.30, -6.55, -6.22, Z_F2 + 0.778, Z_F2 + 0.810, "GEM_BookBlue")
     g_furn.add_box_h(-1.68, -1.34, -6.52, -6.25, Z_F2 + 0.818, Z_F2 + 0.845, "GEM_BookGold")
-    g_furn.add_box_h(-1.62, -1.24, -5.45, -5.05, Z_F2 + 0.778, Z_F2 + 0.796, "GEM_Charcoal")
-    g_furn.add_box_h(-1.62, -1.58, -5.45, -5.05, Z_F2 + 0.802, Z_F2 + 1.04, "GEM_Charcoal")
+    g_furn.add_box_h(-1.62, -1.24, -5.45, -5.05, Z_F2 + 0.778, Z_F2 + 0.796, "GEM_Steel")      # aluminum laptop chassis
+    g_furn.add_box_h(-1.54, -1.34, -5.41, -5.09, Z_F2 + 0.800, Z_F2 + 0.806, "GEM_Charcoal")   # dark keyboard keybed
+    g_furn.add_box_h(-1.62, -1.59, -5.45, -5.05, Z_F2 + 0.802, Z_F2 + 1.05, "GEM_Charcoal")    # screen lid
+    g_furn.add_quad(
+        h_to_local(-1.580, -5.42, Z_F2 + 0.82), h_to_local(-1.580, -5.08, Z_F2 + 0.82),
+        h_to_local(-1.580, -5.08, Z_F2 + 1.03), h_to_local(-1.580, -5.42, Z_F2 + 1.03),
+        "GEM_Monitor_CAD", [(0, 0), (1, 0), (1, 1), (0, 1)],
+    )
     g_furn.add_cyl_h(-1.40, -5.85, Z_F2 + 0.778, Z_F2 + 0.810, 0.075, "GEM_Brass", 12)
     g_furn.add_cyl_h(-1.40, -5.85, Z_F2 + 0.816, Z_F2 + 1.12, 0.014, "GEM_Brass", 10)
     g_furn.add_cyl_h(-1.40, -5.85, Z_F2 + 1.06, Z_F2 + 1.20, 0.11, "GEM_FabricGreen", 14)
@@ -2237,6 +2482,13 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     add_student_desk_h(g_furn, -0.40, -14.80, Z_F2, "+B", "GEM_FabricGreen", has_monitor=True)
     add_student_desk_h(g_furn,  0.72, -12.80, Z_F2, "-A", "GEM_FabricNavy",  has_monitor=True)
     add_dresser_h(g_furn, -4.98, -4.38, -12.40, -11.50, Z_F2, front="+A")
+    # Framed Gemini Heritage Wall Art in 2F SW Bedroom (South wall b=-15.22 facing +b North!)
+    g_furn.add_box_h(-2.05, -1.15, -15.24, -15.20, Z_F2 + 1.18, Z_F2 + 2.22, "GEM_Walnut")
+    g_furn.add_quad(
+        h_to_local(-1.20, -15.188, Z_F2 + 1.24), h_to_local(-2.00, -15.188, Z_F2 + 1.24),
+        h_to_local(-2.00, -15.188, Z_F2 + 2.16), h_to_local(-1.20, -15.188, Z_F2 + 2.16),
+        "GEM_Crest_Banner", [(0, 0), (1, 0), (1, 1), (0, 1)],
+    )
     g_furn.add_cyl_h(-4.68, -11.95, Z_F2 + 0.985, Z_F2 + 1.02, 0.07, "GEM_Brass", 12)
     g_furn.add_cyl_h(-4.68, -11.95, Z_F2 + 1.025, Z_F2 + 1.28, 0.014, "GEM_Brass", 10)
     g_furn.add_cyl_h(-4.68, -11.95, Z_F2 + 1.22, Z_F2 + 1.36, 0.11, "GEM_FabricGold", 14)
@@ -2271,20 +2523,28 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
         add_student_desk_h(g_furn, da, db, Z_F2, df, "GEM_FabricGreen", has_monitor=True)
 
     # E. 2F MULTI-FIXTURE COMMUNAL BROTHERHOOD BATHROOM (a=+3.82..+7.12, b=-7.46..-3.22)
-    # Recessed 3-Sink Quartz Vanity w/ Undermount Porcelain Basins, Gooseneck Faucets, Soap Dispensers & Full Mirror (South Wall b=-7.42..-6.78)!
+    # Seamless Monolithic 3-Sink Quartz Vanity (hidden vertical internal seam faces culled -> ZERO dark cracks & 0 SAT!)
     sinks_a = (4.65, 5.55, 6.45)
-    segs_a = [(4.05, 4.38), (4.92, 5.28), (5.82, 6.18), (6.72, 7.05)]
-    for sa0, sa1 in segs_a:
-        g_furn.add_box_h(sa0, sa1, -7.42, -6.78, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite")
+    segs_a = [(4.05, 4.39), (4.91, 5.29), (5.81, 6.19), (6.71, 7.05)]
+    for idx_s, (sa0, sa1) in enumerate(segs_a):
+        fm_seg = {4: "GEM_QuartzWhite" if idx_s == 0 else None, 5: "GEM_QuartzWhite" if idx_s == len(segs_a) - 1 else None}
+        g_furn.add_box_h(sa0, sa1, -7.42, -6.78, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite", face_mats=fm_seg)
     for sa in sinks_a:
-        g_furn.add_box_h(sa - 0.258, sa + 0.258, -7.42, -7.26, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite")
-        g_furn.add_box_h(sa - 0.258, sa + 0.258, -6.90, -6.78, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite")
-        g_furn.add_box_h(sa - 0.256, sa + 0.256, -7.252, -6.908, Z_F2 + 0.70, Z_F2 + 0.75, "GEM_Porcelain")
+        g_furn.add_box_h(sa - 0.260, sa + 0.260, -7.42, -7.26, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite", face_mats={4: None, 5: None})
+        g_furn.add_box_h(sa - 0.260, sa + 0.260, -6.90, -6.78, Z_F2 + 0.76, Z_F2 + 0.88, "GEM_QuartzWhite", face_mats={4: None, 5: None})
+        g_furn.add_box_h(sa - 0.254, sa + 0.254, -7.252, -6.908, Z_F2 + 0.70, Z_F2 + 0.75, "GEM_Porcelain")
         g_furn.add_cyl_h(sa, -7.08, Z_F2 + 0.758, Z_F2 + 0.765, 0.030, "GEM_Charcoal", 12)
         g_furn.add_cyl_h(sa, -7.31, Z_F2 + 0.890, Z_F2 + 1.05, 0.015, "GEM_Steel", 12)
         g_furn.add_box_h(sa - 0.014, sa + 0.014, -7.31, -7.15, Z_F2 + 1.058, Z_F2 + 1.084, "GEM_Steel")
         g_furn.add_cyl_h(sa, -7.16, Z_F2 + 1.01, Z_F2 + 1.052, 0.014, "GEM_Steel", 12)
         g_furn.add_cyl_h(sa + 0.22, -7.31, Z_F2 + 0.890, Z_F2 + 0.99, 0.025, "GEM_Steel", 12)
+    # Wall-mounted brushed-steel paper-towel dispenser, stainless trash bin & chrome towel bar on East bath wall!
+    g_furn.add_box_h(7.00, 7.12, -6.68, -6.34, Z_F2 + 1.24, Z_F2 + 1.66, "GEM_Steel")
+    g_furn.add_box_h(7.01, 7.09, -6.62, -6.40, Z_F2 + 1.21, Z_F2 + 1.236, "GEM_LinenWhite")   # protruding paper towel
+    g_furn.add_box_h(6.72, 7.10, -6.66, -6.36, Z_F2 + 0.01, Z_F2 + 0.56, "GEM_Steel")          # stainless trash bin
+    g_furn.add_box_h(6.75, 7.07, -6.63, -6.39, Z_F2 + 0.565, Z_F2 + 0.58, "GEM_Charcoal")      # bin recessed liner top
+    g_furn.add_box_h(3.82, 3.89, -6.68, -5.98, Z_F2 + 1.10, Z_F2 + 1.13, "GEM_Steel")          # towel bar on West wall
+    g_furn.add_box_h(3.84, 3.90, -6.54, -6.12, Z_F2 + 0.72, Z_F2 + 1.095, "GEM_FabricGreen")   # folded hand towel
     # Oak vanity base w/ recessed cabinet doors & chrome pulls (strictly >= 10mm proud of front face -> 0 SAT!)
     g_furn.add_box_h(4.10, 7.00, -7.38, -6.86, Z_F2 + 0.01, Z_F2 + 0.690, "GEM_Walnut")
     for k in range(6):
@@ -2334,8 +2594,8 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     for la in (-0.82, 0.02):
         for lb in (-5.68, -4.92):
             g_furn.add_box_h(la, la + 0.05, lb, lb + 0.05, Z_F3 + 0.016, Z_F3 + 0.370, "GEM_Walnut")
-    add_student_desk_h(g_furn, -1.85, -9.45, Z_F3, "+A", "GEM_FabricGold", has_monitor=True)
-    add_student_desk_h(g_furn, -1.85, -1.05, Z_F3, "+A", "GEM_FabricGreen", has_monitor=True)
+    add_student_desk_h(g_furn, -1.35, -9.35, Z_F3, "+A", "GEM_FabricGold", has_monitor=True)
+    add_student_desk_h(g_furn, -1.35, -0.55, Z_F3, "+A", "GEM_FabricGreen", has_monitor=True)
     add_craftsman_chandelier_h(g_trim, -0.55, -5.30, Z_F3_CL)
 
     # B. 3F South Clipped-Gable Suite (b=-15.1..-11.2), North Clipped-Gable Suite (b=+1.4..+6.0) & North Wing 3F Ribbon-Window Suites!
@@ -2381,6 +2641,13 @@ def build_interior_furnishings(g_furn: MeshGroup, g_trim: MeshGroup, g_glass_int
     g_furn.add_cyl_h(0.15, 11.90, Z_F3 + 1.025, Z_F3 + 1.24, 0.014, "GEM_Brass", 10)
     g_furn.add_cyl_h(0.15, 11.90, Z_F3 + 1.18, Z_F3 + 1.32, 0.11, "GEM_FabricGold", 14)
     add_potted_plant_h(g_furn, 2.10, 11.90, Z_F3, height=1.10, seed=82)
+    # Framed Gemini Composite Wall Art in 3F North Suite (divider wall b=11.55 facing +b North!)
+    g_furn.add_box_h(0.85, 1.95, 11.55, 11.59, Z_F3 + 0.62, Z_F3 + 1.38, "GEM_Walnut")
+    g_furn.add_quad(
+        h_to_local(1.90, 11.602, Z_F3 + 0.67), h_to_local(0.90, 11.602, Z_F3 + 0.67),
+        h_to_local(0.90, 11.602, Z_F3 + 1.33), h_to_local(1.90, 11.602, Z_F3 + 1.33),
+        "GEM_Composite_Wall", [(0, 0), (1, 0), (1, 1), (0, 1)],
+    )
     g_trim.add_box_h(-1.40, -0.20,  8.60,  9.20, 8.51, 8.548, "GEM_LEDWarm")
     g_trim.add_box_h(-1.40, -0.20, 13.80, 14.40, 8.51, 8.548, "GEM_LEDWarm")
 
@@ -2440,8 +2707,8 @@ def add_native_lights(coll: bpy.types.Collection, root_obj: bpy.types.Object):
 
     # 3F Lights (strictly inside sloped roof envelope -> ZERO exterior light spill on roof shingles!)
     add_area("L_3F_Loft",      1.15,  -5.6, 9.18, 320.0, 1.6, 3.6, (1.00, 0.93, 0.82))
-    add_area("L_3F_South",     1.20, -13.2, 9.25, 300.0, 4.2, 2.2, (1.00, 0.93, 0.82))
-    add_area("L_3F_NorthBay",  2.20,   3.6, 9.25, 300.0, 4.2, 2.2, (1.00, 0.93, 0.82))
+    add_area("L_3F_South",     1.20, -13.2, 9.85, 340.0, 4.2, 1.4, (1.00, 0.93, 0.82))
+    add_area("L_3F_NorthBay",  2.20,   3.6, 9.85, 380.0, 4.2, 1.4, (1.00, 0.93, 0.82))
     add_area("L_3F_Bath",      4.35,  -5.4, 8.15, 220.0, 1.1, 2.0, (0.98, 0.99, 1.00))
     add_area("L_3F_AddS",     -0.80,   8.8, 8.42, 260.0, 3.6, 2.8, (0.98, 0.97, 0.95))
     add_area("L_3F_AddN",     -0.80,  14.2, 8.42, 260.0, 3.6, 2.8, (0.98, 0.97, 0.95))
