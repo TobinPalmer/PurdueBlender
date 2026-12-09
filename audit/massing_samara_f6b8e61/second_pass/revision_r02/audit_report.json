@@ -1,0 +1,70 @@
+{
+  "asset_id": "massing_samara_f6b8e61",
+  "revision": "revision_r02",
+  "blend_sha256": "3c43d7a50b47ee1547dead84fe27776465682f249e357806887296aa55cd211f",
+  "blender_version": "5.3.1",
+  "scene_ok": true,
+  "collection_ok": true,
+  "stray_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "packed_images_count": 22,
+  "unpacked_images_count": 0,
+  "light_count": 13,
+  "bad_visible_lights": [],
+  "bounds_world_m": [
+    [
+      -261.9226,
+      -233.464
+    ],
+    [
+      1227.9502,
+      1254.8121
+    ],
+    [
+      0.0,
+      5.195
+    ]
+  ],
+  "total_verts": 29352,
+  "total_faces": 27408,
+  "total_closed_shells": 1884,
+  "inverted_closed_shells_count": 0,
+  "non_manifold_edges_total": 0,
+  "sat_strict_same_facing": {
+    "diff_mat_4mm": 0,
+    "diff_mat_6mm": 0,
+    "cross_obj_same_mat_4mm": 0,
+    "cross_obj_same_mat_6mm": 0,
+    "same_obj_same_mat_4mm": 0,
+    "same_obj_same_mat_6mm": 0
+  },
+  "sat_strict_samples": [],
+  "sat_abs_coplanar": {
+    "diff_mat_4mm": 2932,
+    "diff_mat_6mm": 4042,
+    "cross_obj_same_mat_4mm": 16,
+    "cross_obj_same_mat_6mm": 22,
+    "same_obj_same_mat_4mm": 1994,
+    "same_obj_same_mat_6mm": 2198
+  },
+  "floating_18mm_count": 0,
+  "floating_25mm_count": 0,
+  "floating_18mm_samples": [],
+  "glazing_panes_checked": 132,
+  "blocked_glazing_count": 0,
+  "direct_sky_leaks_count": 0,
+  "direct_sky_leaks": [],
+  "pbr_summary": {
+    "total": 41,
+    "pbr_or_textured": 36,
+    "glass_or_emissive": 5,
+    "flat": 0,
+    "flat_names": []
+  },
+  "neg_uv_all_faces": 0,
+  "neg_uv_art_panels": 0,
+  "audit_seconds": 5.88
+}

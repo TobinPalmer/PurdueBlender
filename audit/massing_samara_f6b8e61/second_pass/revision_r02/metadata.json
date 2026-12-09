@@ -1,0 +1,78 @@
+{
+  "asset_id": "massing_samara_f6b8e61",
+  "building_name": "R192 SAMARA (John E. and Catherine E. Christian House)",
+  "address": "1301 Woodland Ave, West Lafayette, IN 47906",
+  "architect": "Frank Lloyd Wright (1954-1956, National Historic Landmark, HABS IN-247)",
+  "revision": "revision_r02",
+  "blender_version": "5.3.1",
+  "blend_path": "modular/buildings/massing_samara_f6b8e61.blend",
+  "builder_script": "modular/buildings/build_massing_samara_f6b8e61_second_pass.py",
+  "blend_sha256": "3c43d7a50b47ee1547dead84fe27776465682f249e357806887296aa55cd211f",
+  "scene_name": "Building_massing_samara_f6b8e61",
+  "collection_name": "Asset_massing_samara_f6b8e61",
+  "coordinate_frame": "Campus world geometry; identity direct-link placement retained; Z_min=0.000m",
+  "bounds_world_m": {
+    "x": [-261.9226, -233.4640],
+    "y": [1227.9502, 1254.8121],
+    "z": [0.0000, 5.1950]
+  },
+  "geometry_stats": {
+    "objects": 24,
+    "meshes": 11,
+    "lights": 13,
+    "total_verts": 29352,
+    "total_faces": 27408,
+    "closed_shells": 1884,
+    "inverted_closed_shells": 0,
+    "non_manifold_edges": 0
+  },
+  "technical_gates": {
+    "sat_strict_same_facing_4mm": {"diff_mat": 0, "cross_obj_same_mat": 0, "same_obj_same_mat": 0},
+    "sat_strict_same_facing_6mm": {"diff_mat": 0, "cross_obj_same_mat": 0, "same_obj_same_mat": 0},
+    "floating_islands_18mm": 0,
+    "floating_islands_25mm": 0,
+    "blocked_glazing": 0,
+    "glazing_panes_checked": 132,
+    "direct_sky_leaks": 0,
+    "flat_2node_shaders": 0,
+    "total_materials": 41,
+    "packed_rgba_images": 22,
+    "unpacked_images": 0,
+    "neg_uv_all_faces": 0,
+    "neg_uv_art_panels": 0,
+    "invisible_native_lights": "13/13",
+    "stray_objects": 0,
+    "cameras": 0,
+    "font_objects": 0,
+    "external_libraries": 0
+  },
+  "review_r01_findings_resolved": [
+    "R01-F01", "R01-F02", "R01-F03", "R01-F04", "R01-F05",
+    "R01-F06", "R01-F07", "R01-F08", "R01-F09"
+  ],
+  "renders_exterior": [
+    "renders_exterior/ext_01_street_approach_hero.png",
+    "renders_exterior/ext_02_entry_canopy_detail.png",
+    "renders_exterior/ext_03_garden_pergola_hero.png",
+    "renders_exterior/ext_04_dining_mitered_nw.png",
+    "renders_exterior/ext_05_study_wsw_facade.png",
+    "renders_exterior/ext_06_se_living_terrace.png",
+    "renders_exterior/ext_07_aerial_overview.png"
+  ],
+  "renders_interior": [
+    "renders_interior/int_01_living_hero_fireplace.png",
+    "renders_interior/int_02_living_close_hearth.png",
+    "renders_interior/int_03_living_banquette_gallery.png",
+    "renders_interior/int_04_dining_mitered_chairs.png",
+    "renders_interior/int_05_dining_japanese_screen.png",
+    "renders_interior/int_06_kitchen_detail.png",
+    "renders_interior/int_07_utility_room.png",
+    "renders_interior/int_08_hall_bath.png",
+    "renders_interior/int_09_master_bath.png",
+    "renders_interior/int_10_master_bedroom.png",
+    "renders_interior/int_11_guest_bedroom_jamb.png",
+    "renders_interior/int_12_study_interior.png",
+    "renders_interior/int_13_plan_cutaway_all_rooms.png",
+    "renders_interior/int_14_iso_cutaway_interior.png"
+  ]
+}
