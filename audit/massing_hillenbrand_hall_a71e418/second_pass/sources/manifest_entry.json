@@ -1,0 +1,55 @@
+{
+  "id": "massing_hillenbrand_hall_a71e418",
+  "kind": "massing",
+  "file": "buildings/massing_hillenbrand_hall_a71e418.blend",
+  "collection": "Asset_massing_hillenbrand_hall_a71e418",
+  "scene": "Building_massing_hillenbrand_hall_a71e418",
+  "objects": [
+    "Hillenbrand Hall"
+  ],
+  "object_count": 1,
+  "bounds_world_m": [
+    [
+      -1161.2012939453125,
+      -1043.5181884765625
+    ],
+    [
+      -137.18992614746094,
+      -19.46531105041504
+    ],
+    [
+      0.0,
+      30.399999618530273
+    ]
+  ],
+  "exterior_bounds_world_m": [
+    [
+      -1161.2012939453125,
+      -1043.5181884765625
+    ],
+    [
+      -137.18992614746094,
+      -19.46531105041504
+    ],
+    [
+      0.0,
+      30.399999618530273
+    ]
+  ],
+  "accuracy_status": "unverified; see ../audit/master_building_audit.json",
+  "placement_transform": "identity; object coordinates retained in campus world space",
+  "source_bounds_world_m": [
+    [
+      -1161.2012939453125,
+      -1043.5181884765625
+    ],
+    [
+      -137.18992614746094,
+      -19.46531105041504
+    ],
+    [
+      0.0,
+      30.399999618530273
+    ]
+  ]
+}

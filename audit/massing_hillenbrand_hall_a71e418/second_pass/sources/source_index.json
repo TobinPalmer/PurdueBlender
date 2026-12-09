@@ -1,0 +1,125 @@
+{
+  "asset_id": "massing_hillenbrand_hall_a71e418",
+  "source_count": 17,
+  "sources": [
+    {
+      "file": "baseline_blend_info.json",
+      "bytes": 218,
+      "sha256": "99cfa017e7fcdac3311af3e2794171ce52699b86819d00f308c179c4c7ea07fc",
+      "url": "modular/buildings/massing_hillenbrand_hall_a71e418.blend",
+      "note": "Baseline .blend file size and SHA-256 prior to second-pass rebuild"
+    },
+    {
+      "file": "esri_z19_hill_aerial.jpg",
+      "bytes": 105594,
+      "sha256": "c846a6cbd36d9a286f3c4e389df913a70444485915897a513735f2922affdcb6",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "note": "Esri World Imagery z19 high-res aerial of Hillenbrand Hall roof & courtyard"
+    },
+    {
+      "file": "esri_z19_hill_gis_overlay.jpg",
+      "bytes": 124850,
+      "sha256": "f40a0bcb9fbb4c3d6764629844252d4b7f984f20f5d16d0d3ac8629defa6506a",
+      "url": "Esri World Imagery z19 + Purdue GIS",
+      "note": "Exact Purdue GIS footprint polygon registered over Esri z19 aerial of Hillenbrand Hall"
+    },
+    {
+      "file": "lidar_2018_3dep_grid.json",
+      "bytes": 5035,
+      "sha256": "5bfde37839121f859db0ee21daa0342582340e0791e1a8ab8a9e2fdaa5a77396",
+      "url": "https://gisdata.in.gov/server/rest/services/Hosted/DSM_2018_3DEP_1m/ImageServer/identify",
+      "note": "2018 Indiana 3DEP 1m LiDAR 7x7 DSM/DEM height grid across Hillenbrand Hall & surrounding grade"
+    },
+    {
+      "file": "manifest_entry.json",
+      "bytes": 1105,
+      "sha256": "3ef8e2fce9be8b5c0d96ea73d15a85840871cd8fc2c133ff740e72132d18c9d7",
+      "url": "modular/manifest.json",
+      "note": "Manifest entry for massing_hillenbrand_hall_a71e418"
+    },
+    {
+      "file": "ndhm_heights_hillenbrand_2018.json",
+      "bytes": 2743,
+      "sha256": "003f07b4554466dbaa3ae60bca88e447a19475c825f189eae2910c5855865053",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM verified per-zone roof elevations for Hillenbrand Hall"
+    },
+    {
+      "file": "official_dining_01.jpg",
+      "bytes": 244067,
+      "sha256": "a74360aff8d66426522a7080a4dcbb5bfcb66addc967e3a9bea1ca4cd7605731",
+      "url": "https://dining.purdue.edu/ResidentialDining/locations/images/banners/hillenbrand_.jpg",
+      "note": "Official dining photograph of Hillenbrand Hall"
+    },
+    {
+      "file": "page_dining.html",
+      "bytes": 37541,
+      "sha256": "ecb38bbc4d90e68426bf55bcff6335fb8ce8b313a9a26797a1846ebaadbede61",
+      "url": "https://dining.purdue.edu/ResidentialDining/locations/hillenbrand.html",
+      "note": "Official HTML page (dining) for Hillenbrand Hall"
+    },
+    {
+      "file": "purdue_gis_hill.geojson",
+      "bytes": 3860,
+      "sha256": "d1ad0220956dd910b59fd3cbdf564f74a3b4f387b4e6a1d09fea0abdb2559c85",
+      "url": "https://mapsweb.lib.purdue.edu/arcgis/rest/services/Purdue/campus/MapServer/0/query?where=UPPER%28Name%29+LIKE+%27%25HILLENBRAND%25%27+OR+UPPER%28ABBR%29+LIKE+%27%25HILL%25%27&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson",
+      "note": "Authoritative Purdue Campus GIS Layer 0 feature(s) for Hillenbrand Hall"
+    },
+    {
+      "file": "purdue_hill_01_hillenbrand_exterior.jpg",
+      "bytes": 416306,
+      "sha256": "3f65b20c042b8fedbd2b8f270988926ce80e7dded56a24f7fe8d692d5421efc2",
+      "url": "https://housing.purdue.edu/images/_hero/hillenbrand-exterior.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (hillenbrand_exterior)"
+    },
+    {
+      "file": "purdue_hill_02_hillenbrand_exterior_640x360.jpg",
+      "bytes": 48364,
+      "sha256": "16bebc2685ae6f767f388aa51c902e135a6eccc7f42e151e208887d3e6b43730",
+      "url": "https://housing.purdue.edu/images/_hero/hillenbrand-exterior-640x360.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (hillenbrand_exterior_640x360)"
+    },
+    {
+      "file": "purdue_hill_03_hillenbrand_desk_dimensions.jpg",
+      "bytes": 220128,
+      "sha256": "199ab06f83d3a2192175a12a63ba57cc3bd7820f645a359eaaf04c0a0aaca941",
+      "url": "https://housing.purdue.edu/images/measurements/layouts/hillenbrand_desk_dimensions.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (hillenbrand_desk_dimensions)"
+    },
+    {
+      "file": "purdue_hill_04_new_bed.jpg",
+      "bytes": 118444,
+      "sha256": "1e3782ddafe5a116973c3e414db8ae956665e1b08b79690efa4df8672ebdb48e",
+      "url": "https://housing.purdue.edu/images/measurements/New-Bed.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (new_bed)"
+    },
+    {
+      "file": "purdue_hill_05_new_loft.jpg",
+      "bytes": 130595,
+      "sha256": "ec8bb88b1b47f262d1d20e080a9d587c34ed35eca8890270f90ec38f2405916c",
+      "url": "https://housing.purdue.edu/images/measurements/NEW-Loft.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (new_loft)"
+    },
+    {
+      "file": "purdue_hill_06_hillenbrand_dresser_resized.jpg",
+      "bytes": 42762,
+      "sha256": "eded3da95b6668129af6b96a5ec10f56e41394a511d34547ec86ada8e8549acd",
+      "url": "https://housing.purdue.edu/images/measurements/Hillenbrand-dresser_resized.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (hillenbrand_dresser_resized)"
+    },
+    {
+      "file": "purdue_hill_07_hillenbrand_nightstand_computer_.jpg",
+      "bytes": 51152,
+      "sha256": "ba8ae406e0ad8e6345b0e82ce97eeea0d4c28c75e0582404f055ed6bff8afef7",
+      "url": "https://housing.purdue.edu/images/measurements/Hillenbrand-nightstand_computer-stand_resized.jpg",
+      "note": "Official Purdue Housing Hillenbrand Hall photo (hillenbrand_nightstand_computer_)"
+    },
+    {
+      "file": "purdue_hillenbrand_housing.html",
+      "bytes": 57232,
+      "sha256": "e4b4cb1d943c1b3d749a9097479b4bb9206c46f0c1976935a737f8ccddac1c5e",
+      "url": "https://housing.purdue.edu/my-housing/options/residence-halls/hillenbrand.html",
+      "note": "Official Purdue University Residences Hillenbrand Hall page"
+    }
+  ]
+}

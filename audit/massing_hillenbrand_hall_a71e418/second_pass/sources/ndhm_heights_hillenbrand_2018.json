@@ -1,0 +1,145 @@
+{
+  "crs": "EPSG:2966",
+  "zones": {
+    "NW_Tower_NorthWing": {
+      "n": 49,
+      "p10_m": 25.86,
+      "med_m": 25.9,
+      "p90_m": 25.98,
+      "max_m": 26.02
+    },
+    "NW_Tower_WestWing": {
+      "n": 49,
+      "p10_m": 25.73,
+      "med_m": 25.8,
+      "p90_m": 25.87,
+      "max_m": 25.89
+    },
+    "NW_Tower_CornerCore": {
+      "n": 49,
+      "p10_m": 25.73,
+      "med_m": 25.78,
+      "p90_m": 30.29,
+      "max_m": 30.33
+    },
+    "NW_Tower_NorthEndStair": {
+      "n": 49,
+      "p10_m": 27.3,
+      "med_m": 30.21,
+      "p90_m": 30.33,
+      "max_m": 31.52
+    },
+    "NW_Tower_WestEndStair": {
+      "n": 49,
+      "p10_m": 25.79,
+      "med_m": 30.09,
+      "p90_m": 30.39,
+      "max_m": 31.19
+    },
+    "SE_Tower_SouthWing": {
+      "n": 49,
+      "p10_m": 25.7,
+      "med_m": 25.81,
+      "p90_m": 25.9,
+      "max_m": 25.92
+    },
+    "SE_Tower_EastWing": {
+      "n": 49,
+      "p10_m": 25.77,
+      "med_m": 25.83,
+      "p90_m": 27.0,
+      "max_m": 27.08
+    },
+    "SE_Tower_CornerCore": {
+      "n": 49,
+      "p10_m": 25.7,
+      "med_m": 25.8,
+      "p90_m": 30.27,
+      "max_m": 30.36
+    },
+    "SE_Tower_SouthEndStair": {
+      "n": 49,
+      "p10_m": 28.48,
+      "med_m": 30.15,
+      "p90_m": 30.27,
+      "max_m": 30.28
+    },
+    "SE_Tower_EastEndStair": {
+      "n": 49,
+      "p10_m": 25.69,
+      "med_m": 30.11,
+      "p90_m": 30.17,
+      "max_m": 30.17
+    },
+    "NE_Octagon_NW": {
+      "n": 49,
+      "p10_m": 5.82,
+      "med_m": 6.74,
+      "p90_m": 9.36,
+      "max_m": 9.94
+    },
+    "NE_Octagon_NE": {
+      "n": 49,
+      "p10_m": 5.88,
+      "med_m": 6.74,
+      "p90_m": 9.14,
+      "max_m": 9.88
+    },
+    "NE_Octagon_SE": {
+      "n": 49,
+      "p10_m": 5.82,
+      "med_m": 7.1,
+      "p90_m": 9.08,
+      "max_m": 9.66
+    },
+    "NE_Dining_FlatDeck": {
+      "n": 49,
+      "p10_m": 4.65,
+      "med_m": 4.71,
+      "p90_m": 4.75,
+      "max_m": 5.49
+    },
+    "SW_Diagonal_FlatRoof": {
+      "n": 49,
+      "p10_m": 4.69,
+      "med_m": 4.76,
+      "p90_m": 4.83,
+      "max_m": 6.43
+    },
+    "SW_Diagonal_PitchedRidge": {
+      "n": 49,
+      "p10_m": 6.87,
+      "med_m": 8.67,
+      "p90_m": 8.94,
+      "max_m": 8.99
+    },
+    "SW_Octagon_SouthLobby": {
+      "n": 49,
+      "p10_m": 6.29,
+      "med_m": 7.6,
+      "p90_m": 9.97,
+      "max_m": 10.35
+    },
+    "SW_Service_EntryGable": {
+      "n": 49,
+      "p10_m": 6.96,
+      "med_m": 8.26,
+      "p90_m": 9.54,
+      "max_m": 9.65
+    },
+    "Grade_North_Plaza": {
+      "n": 49,
+      "p10_m": 0.01,
+      "med_m": 0.05,
+      "p90_m": 0.72,
+      "max_m": 0.79
+    },
+    "Grade_South_Drive": {
+      "n": 49,
+      "p10_m": 0.02,
+      "med_m": 0.04,
+      "p90_m": 5.08,
+      "max_m": 6.62
+    }
+  }
+}
