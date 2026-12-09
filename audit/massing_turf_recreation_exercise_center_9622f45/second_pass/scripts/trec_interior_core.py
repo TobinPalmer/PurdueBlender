@@ -5,6 +5,10 @@ from trec_core import (
     Z_L1, Z_L2, Z_CLER_BOT, Z_CLER_TOP, Z_EAVE,
     roof_z, MeshBuilder, add_light,
 )
+from trec_props_extra import (
+    add_tapered_cone, add_ergonomic_chair, add_barstool,
+    add_lounge_sofa, add_wire_ball_cage, add_detailed_ahu,
+)
 
 U_EI = U_MAX - 0.34   # +21.220
 U_WI = U_MIN + 0.34   # -21.158
@@ -135,7 +139,7 @@ def build_interior_core(col, mats):
     cw.add_box(U_WI - 0.10, U_WI, V_NC + 0.005, V_NI - 0.002, Z_CLER_TOP, Z_EAVE - 0.22, mats["int_liner"])
 
     # Turf-to-Core Dividing Wall along v in [V_NC, V_NC + 0.16] (L1: Z = 0.15..4.00)
-    # West storage + restrooms + locker solid wall (u in [U_WI + 0.005, 9.75]) with clean door openings
+    # West storage + restrooms + locker solid wall (u in [U_WI + 0.005, 9.75]) with clean FRAMED doors!
     cw.add_box(U_WI + 0.005, -17.6, V_NC, V_NC + 0.16, Z_L1, 4.00, mats["int_cmu"])
     cw.add_box(-17.6, -15.4, V_NC, V_NC + 0.16, 2.35, 4.00, mats["int_cmu"])
     cw.add_box(-15.4, -1.8, V_NC, V_NC + 0.16, Z_L1, 4.00, mats["int_cmu"])
@@ -143,6 +147,27 @@ def build_interior_core(col, mats):
     cw.add_box(-0.6, 7.2, V_NC, V_NC + 0.16, Z_L1, 4.00, mats["int_cmu"])
     cw.add_box(7.2, 8.4, V_NC, V_NC + 0.16, 2.25, 4.00, mats["int_cmu"])
     cw.add_box(8.4, 9.75, V_NC, V_NC + 0.16, Z_L1, 4.00, mats["int_cmu"])
+    # Crisp dark-bronze door frames (jambs + headers) & architectural door leaves on all 3 North turf-wall doors!
+    for du0, du1, dh, is_dbl, dmat in (
+        (-17.6, -15.4, 2.35, True, mats["door_maroon"]),
+        (-1.8, -0.6, 2.25, False, mats["oak"]),
+        (7.2, 8.4, 2.25, False, mats["oak"]),
+    ):
+        cw.add_box(du0 + 0.012, du0 + 0.075, V_NC - 0.02, V_NC + 0.18, Z_L1 + 0.004, dh - 0.078, mats["metal_dark"])
+        cw.add_box(du1 - 0.075, du1 - 0.012, V_NC - 0.02, V_NC + 0.18, Z_L1 + 0.004, dh - 0.078, mats["metal_dark"])
+        cw.add_box(du0 + 0.012, du1 - 0.012, V_NC - 0.02, V_NC + 0.18, dh - 0.075, dh - 0.012, mats["metal_dark"])
+        if is_dbl:
+            dm = 0.5 * (du0 + du1)
+            cw.add_box(du0 + 0.082, dm - 0.008, V_NC + 0.05, V_NC + 0.10, Z_L1 + 0.01, dh - 0.082, dmat)
+            cw.add_box(dm + 0.008, du1 - 0.082, V_NC + 0.05, V_NC + 0.10, Z_L1 + 0.01, dh - 0.082, dmat)
+            cw.add_box(du0 + 0.12, dm - 0.04, V_NC + 0.028, V_NC + 0.042, Z_L1 + 0.02, Z_L1 + 0.30, mats["stainless"])
+            cw.add_box(dm + 0.04, du1 - 0.12, V_NC + 0.028, V_NC + 0.042, Z_L1 + 0.02, Z_L1 + 0.30, mats["stainless"])
+            cw.add_box(du0 + 0.18, dm - 0.12, V_NC + 0.018, V_NC + 0.042, Z_L1 + 0.96, Z_L1 + 1.04, mats["stainless"])
+            cw.add_box(dm + 0.12, du1 - 0.18, V_NC + 0.018, V_NC + 0.042, Z_L1 + 0.96, Z_L1 + 1.04, mats["stainless"])
+        else:
+            cw.add_box(du0 + 0.082, du1 - 0.082, V_NC + 0.05, V_NC + 0.10, Z_L1 + 0.01, dh - 0.082, dmat)
+            cw.add_box(du0 + 0.12, du1 - 0.12, V_NC + 0.028, V_NC + 0.042, Z_L1 + 0.02, Z_L1 + 0.28, mats["stainless"])
+            cw.add_box(du1 - 0.24, du1 - 0.12, V_NC + 0.018, V_NC + 0.042, Z_L1 + 0.96, Z_L1 + 1.02, mats["stainless"])
     # NE Lobby Glass Viewing Wall & Double Turf Doors (u in [9.75, U_EI - 0.005], Z = 0.15..4.00)
     cw.add_box(9.75, U_EI - 0.005, V_NC, V_NC + 0.14, 3.85, 4.00, mats["alum_silver"])
     for mu in (9.80, 12.60, 15.40, 16.50, 18.70, 21.14):
@@ -162,15 +187,33 @@ def build_interior_core(col, mats):
     cw.add_box(9.655, 9.745, V_NC + 0.165, 25.00, Z_L1, 3.91, mats["drywall"])
     cw.add_box(9.655, 9.745, 25.00, 26.10, 2.25, 3.91, mats["drywall"])
     cw.add_box(9.655, 9.745, 26.10, V_NI - 0.005, Z_L1, 3.91, mats["drywall"])
-    # Control Office Glazed Partition (u in [9.75, 14.35], v = 31.55; u = 14.35, v in [31.55, V_NI])
-    cw.add_box(9.75, 14.35, 31.50, 31.62, Z_L1, 1.08, mats["drywall"])
-    cw.add_box(9.75, 14.35, 31.50, 31.62, 3.45, 3.91, mats["drywall"])
-    cw.add_box(14.30, 14.42, 31.622, 32.80, Z_L1, 3.91, mats["drywall"])
+    # Control Office Glazed Storefront Partition w/ Crisp Aluminum Window Frames & Framed Oak Doorway (int_07!)
+    cw.add_box(9.75, 14.29, 31.50, 31.62, Z_L1, 1.08, mats["drywall"])
+    cw.add_box(9.75, 14.29, 31.50, 31.62, 3.45, 3.91, mats["drywall"])
+    # South storefront window frame & intermediate mullions (u in [9.78, 14.27], Z = 1.09..3.44)
+    cw.add_box(9.78, 14.27, 31.48, 31.64, 1.092, 1.15, mats["alum_silver"])
+    cw.add_box(9.78, 14.27, 31.48, 31.64, 3.38, 3.438, mats["alum_silver"])
+    for mu in (9.81, 11.30, 12.78, 14.24):
+        cw.add_box(mu - 0.03, mu + 0.03, 31.49, 31.63, 1.152, 3.378, mats["alum_silver"])
+    # East Control Office wall: solid corner pier + framed doorway (32.80..33.85) + framed glazed window (33.85..V_NI)
+    cw.add_box(14.30, 14.42, 31.50, 32.80, Z_L1, 3.91, mats["drywall"])
     cw.add_box(14.30, 14.42, 32.80, 33.85, 2.25, 3.91, mats["drywall"])
     cw.add_box(14.30, 14.42, 33.85, V_NI - 0.005, Z_L1, 1.08, mats["drywall"])
     cw.add_box(14.30, 14.42, 33.85, V_NI - 0.005, 3.45, 3.91, mats["drywall"])
-    gl.add_quad((9.80, 31.56, 1.10), (14.28, 31.56, 1.10), (14.28, 31.56, 3.43), (9.80, 31.56, 3.43), mats["glass_interior"])
-    gl.add_quad((14.36, 33.88, 1.10), (14.36, V_NI - 0.04, 1.10), (14.36, V_NI - 0.04, 3.43), (14.36, 33.88, 3.43), mats["glass_interior"])
+    # Dark-bronze office door frame + oak door leaf swung cleanly open + stainless kickplate & lever
+    cw.add_box(14.28, 14.44, 32.812, 32.872, Z_L1 + 0.004, 2.175, mats["metal_dark"])
+    cw.add_box(14.28, 14.44, 33.778, 33.838, Z_L1 + 0.004, 2.175, mats["metal_dark"])
+    cw.add_box(14.28, 14.44, 32.812, 33.838, 2.178, 2.238, mats["metal_dark"])
+    cw.add_box(14.34, 14.39, 32.878, 33.772, Z_L1 + 0.01, 2.172, mats["oak"])
+    cw.add_box(14.402, 14.416, 32.92, 33.72, Z_L1 + 0.02, Z_L1 + 0.26, mats["stainless"])
+    cw.add_box(14.402, 14.428, 33.58, 33.70, Z_L1 + 0.96, Z_L1 + 1.02, mats["stainless"])
+    # East viewing window aluminum frame & center mullion (v in [33.86, V_NI - 0.02], Z = 1.09..3.44)
+    cw.add_box(14.28, 14.44, 33.865, V_NI - 0.02, 1.092, 1.15, mats["alum_silver"])
+    cw.add_box(14.28, 14.44, 33.865, V_NI - 0.02, 3.38, 3.438, mats["alum_silver"])
+    for mv in (33.895, 35.18, V_NI - 0.05):
+        cw.add_box(14.29, 14.43, mv - 0.03, mv + 0.03, 1.152, 3.378, mats["alum_silver"])
+    gl.add_quad((9.84, 31.56, 1.15), (14.22, 31.56, 1.15), (14.22, 31.56, 3.38), (9.84, 31.56, 3.38), mats["glass_interior"])
+    gl.add_quad((14.36, 33.92, 1.15), (14.36, V_NI - 0.06, 1.15), (14.36, V_NI - 0.06, 3.38), (14.36, 33.92, 3.38), mats["glass_interior"])
 
     # Ceramic Restroom Wall Wainscot Panels (proud 12 mm inward of drywall -> 0 SAT!)
     cw.add_box(-11.97, -11.95, 25.0, 34.8, Z_L1 + 0.005, 1.45, mats["tile_wall"])
@@ -199,10 +242,10 @@ def build_interior_core(col, mats):
     l2.add_box(15.00, U_EI - 0.01, V_NC + 0.02, 31.28, 4.002, Z_L2, mats["terrazzo"])
     l2.add_box(17.22, U_EI - 0.01, 31.30, V_NI - 0.01, 4.002, Z_L2, mats["terrazzo"])
     l2.add_box(15.00, 17.20, 35.82, V_NI - 0.01, 4.002, Z_L2, mats["terrazzo"])
-    # West Mechanical Platform Slab & Enclosed Bulkhead Wall (u in [U_WI + 0.01, -4.02])
+    # West Mechanical Platform Slab & Full-Height Enclosed Bulkhead Wall sealed cleanly to roof liner!
     l2.add_box(U_WI + 0.01, -4.02, V_NC + 0.02, V_NI - 0.01, 4.002, Z_L2, mats["conc_sealed"])
     l2.add_gable_prism_v(U_WI + 0.01, -4.02, V_NC, V_NC + 0.16, Z_L2 + 0.002, z_in_top, mats["int_liner"])
-    l2.add_box(-4.16, -4.00, V_NC + 0.165, V_NI - 0.01, Z_L2 + 0.002, 8.95, mats["drywall"])
+    l2.add_box(-4.16, -4.00, V_NC + 0.165, V_NI - 0.01, Z_L2 + 0.002, roof_z(-4.08) - 0.18, mats["drywall"])
     # Boiler Up Banner on L2 West Mezzanine Bulkhead Wall (facing East toward NE Lobby Overlook!)
     l2.add_box(-3.99, -3.94, 26.20, 32.00, 5.55, 7.35, mats["metal_dark"])
     l2.add_quad((-3.928, 26.26, 5.61), (-3.928, 31.94, 5.61), (-3.928, 31.94, 7.29), (-3.928, 26.26, 7.29),
@@ -219,7 +262,7 @@ def build_interior_core(col, mats):
     l2.add_quad((-3.80, 24.34, Z_L2 + 0.08), (21.08, 24.34, Z_L2 + 0.08),
                 (21.08, 24.34, Z_L2 + 1.04), (-3.80, 24.34, Z_L2 + 1.04), mats["glass_interior"])
 
-    # L2 Spectator High-Top Oak Counter & Bar Stools (leaving u in [6.0, 10.5] clear for int_02 camera!)
+    # L2 Spectator High-Top Oak Counter & Upgraded Bar Stools (chrome footrest rings + curved low backrests!)
     for cu0, cu1 in ((-2.6, 5.2), (10.8, 14.8)):
         l2.add_box(cu0, cu1, 24.48, 24.98, Z_L2 + 1.02, Z_L2 + 1.08, mats["oak"])
         for lu in (cu0 + 0.35, 0.5 * (cu0 + cu1), cu1 - 0.35):
@@ -227,9 +270,18 @@ def build_interior_core(col, mats):
         n_st = int((cu1 - cu0) / 1.15)
         for k in range(n_st):
             su = cu0 + 0.60 + k * 1.15
-            l2.add_cyl(su, 25.35, Z_L2 + 0.005, Z_L2 + 0.72, 0.025, mats["metal_dark"], segs=8)
-            l2.add_cyl(su, 25.35, Z_L2 + 0.005, Z_L2 + 0.03, 0.18, mats["metal_dark"], segs=10)
-            l2.add_cyl(su, 25.35, Z_L2 + 0.722, Z_L2 + 0.77, 0.19, mats["walnut"], segs=10)
+            add_barstool(l2, su, 25.38, Z_L2, -1.0, mats)
+    # L2 Spectator Lounge Seating Group (balancing wide tiled gallery in int_12!)
+    l2.add_box(2.00, 9.60, 29.00, 34.40, Z_L2 + 0.008, Z_L2 + 0.022, mats["stall_charcoal"])
+    add_lounge_sofa(l2, 5.80, 33.40, Z_L2 + 0.024, length=2.45, facing_v=-1.0, mats=mats)
+    add_lounge_sofa(l2, 5.80, 29.95, Z_L2 + 0.024, length=2.45, facing_v=1.0, mats=mats)
+    # Oak-and-steel Spectator Coffee Table between sofas + Purdue brochures
+    l2.add_box(4.85, 6.75, 31.25, 32.10, Z_L2 + 0.42, Z_L2 + 0.47, mats["oak"])
+    for tu in (4.95, 6.65):
+        for tv in (31.33, 32.02):
+            l2.add_box(tu - 0.025, tu + 0.025, tv - 0.025, tv + 0.025, Z_L2 + 0.024, Z_L2 + 0.418, mats["metal_dark"])
+    l2.add_box(5.35, 5.75, 31.48, 31.82, Z_L2 + 0.472, Z_L2 + 0.495, mats["locker_gold"])
+    l2.add_box(5.90, 6.26, 31.55, 31.88, Z_L2 + 0.472, Z_L2 + 0.490, mats["goal_white"])
 
     # Open Steel-and-Oak Architectural Staircase rising North->South? No, South->North (v = 31.35..35.75, u in [15.10, 17.10])
     n_steps = 18
@@ -291,11 +343,9 @@ def build_interior_core(col, mats):
                     mats["screen_ui"], uv_rect=(0.0, 0.0, 1.0, 1.0))
         fu.add_box(mu - 0.06, mu + 0.06, 27.35, 27.46, Z_L1 + 1.032, Z_L1 + 1.118, mats["metal_dark"])
         fu.add_box(mu - 0.22, mu + 0.22, 27.08, 27.24, Z_L1 + 1.032, Z_L1 + 1.052, mats["metal_dark"])
-    # Barcode ID scanner on visitor side & ergonomic chair behind desk
+    # Barcode ID scanner on visitor side & contoured ergonomic chair behind desk
     fu.add_box(13.55, 13.75, 27.64, 27.80, Z_L1 + 1.032, Z_L1 + 1.16, mats["metal_dark"])
-    fu.add_cyl(13.65, 26.40, Z_L1 + 0.02, Z_L1 + 0.48, 0.035, mats["metal_dark"], segs=8)
-    fu.add_box(13.38, 13.92, 26.15, 26.65, Z_L1 + 0.482, Z_L1 + 0.54, mats["pad_charcoal"])
-    fu.add_box(13.40, 13.90, 26.10, 26.18, Z_L1 + 0.542, Z_L1 + 1.06, mats["pad_charcoal"])
+    add_ergonomic_chair(fu, 13.65, 26.40, Z_L1, 1.0, mats)
     # Stainless ID Turnstile Gate beside desk (u in [15.6, 17.5], v = 27.5)
     for tu in (15.75, 17.25):
         fu.add_box(tu - 0.14, tu + 0.14, 27.05, 27.95, Z_L1 + 0.005, Z_L1 + 0.96, mats["stainless"])
@@ -338,27 +388,28 @@ def build_interior_core(col, mats):
                     mats["screen_ui"], uv_rect=(0.0, 0.0, 1.0, 1.0))
     fu.add_box(11.18, 11.72, 35.22, 35.38, Z_L1 + 0.772, Z_L1 + 0.792, mats["metal_dark"])
     fu.add_box(11.82, 11.90, 35.25, 35.36, Z_L1 + 0.772, Z_L1 + 0.798, mats["metal_dark"])
-    # Ergonomic office swivel chair with 5-star caster base & armrests
-    for k in range(5):
-        ang = 2.0 * math.pi * k / 5.0
-        fu.add_cyl_axis((11.45, 34.45, Z_L1 + 0.08),
-                        (11.45 + 0.30 * math.cos(ang), 34.45 + 0.30 * math.sin(ang), Z_L1 + 0.05),
-                        0.022, mats["metal_dark"], segs=6)
-        fu.add_cyl(11.45 + 0.29 * math.cos(ang), 34.45 + 0.29 * math.sin(ang), Z_L1 + 0.005, Z_L1 + 0.048, 0.024, mats["metal_dark"], segs=6)
-    fu.add_cyl(11.45, 34.45, Z_L1 + 0.08, Z_L1 + 0.44, 0.032, mats["metal_dark"], segs=8)
-    fu.add_box(11.18, 11.72, 34.20, 34.70, Z_L1 + 0.442, Z_L1 + 0.50, mats["pad_charcoal"])
-    fu.add_box(11.20, 11.70, 34.16, 34.24, Z_L1 + 0.502, Z_L1 + 1.00, mats["pad_charcoal"])
-    for au in (11.14, 11.74):
-        fu.add_box(au, au + 0.04, 34.34, 34.62, Z_L1 + 0.64, Z_L1 + 0.68, mats["metal_dark"])
-        fu.add_box(au + 0.005, au + 0.035, 34.44, 34.48, Z_L1 + 0.502, Z_L1 + 0.638, mats["metal_dark"])
-    # West office wall framed TREC Field Rules Sign & Oak Credenza w/ Binders
+    # Contoured Curved Ergonomic Swivel Task Chair (5-star base, chrome lift, lumbar curve & armrests!)
+    add_ergonomic_chair(fu, 11.45, 34.45, Z_L1, 1.0, mats)
+    # West office wall framed TREC Field Rules Sign & Articulated Oak/Walnut Credenza (doors, drawers, pulls, toe-kick!)
     fu.add_box(9.76, 9.81, 33.80, 34.90, 1.45, 2.75, mats["metal_dark"])
     fu.add_quad((9.822, 33.84, 1.49), (9.822, 34.86, 1.49), (9.822, 34.86, 2.71), (9.822, 33.84, 2.71),
                 mats["tex_rules"], uv_rect=(0.0, 0.0, 1.0, 1.0))
-    fu.add_box(9.76, 10.12, 32.00, 33.25, Z_L1 + 0.005, Z_L1 + 0.90, mats["walnut"])
-    fu.add_box(9.76, 10.14, 31.98, 33.27, Z_L1 + 0.902, Z_L1 + 0.95, mats["oak"])
-    for bi, (bv, bmat) in enumerate(((32.20, mats["locker_gold"]), (32.36, mats["door_maroon"]), (32.52, mats["locker_black"]), (32.72, mats["locker_gold"]))):
-        fu.add_box(9.82, 10.06, bv, bv + 0.08, Z_L1 + 0.954, Z_L1 + 1.24, bmat)
+    # Credenza recessed dark toe-kick, walnut carcass, oak top, 2 top drawers + 2 lower cabinet doors w/ chrome pulls
+    fu.add_box(9.76, 10.08, 32.04, 33.21, Z_L1 + 0.005, Z_L1 + 0.09, mats["metal_dark"])
+    fu.add_box(9.76, 10.14, 32.00, 33.25, Z_L1 + 0.092, Z_L1 + 0.90, mats["walnut"])
+    fu.add_box(9.76, 10.18, 31.98, 33.27, Z_L1 + 0.902, Z_L1 + 0.95, mats["oak"])
+    for dv0, dv1 in ((32.04, 32.60), (32.65, 33.21)):
+        # Top drawer front + pull
+        fu.add_box(10.142, 10.168, dv0, dv1, Z_L1 + 0.70, Z_L1 + 0.87, mats["oak"])
+        fu.add_box(10.170, 10.192, 0.5 * (dv0 + dv1) - 0.06, 0.5 * (dv0 + dv1) + 0.06, Z_L1 + 0.775, Z_L1 + 0.795, mats["stainless"])
+        # Lower hinged cabinet door + vertical pull
+        fu.add_box(10.142, 10.168, dv0, dv1, Z_L1 + 0.12, Z_L1 + 0.67, mats["oak"])
+        pv_h = dv1 - 0.07 if dv0 < 32.3 else dv0 + 0.07
+        fu.add_box(10.170, 10.192, pv_h - 0.012, pv_h + 0.012, Z_L1 + 0.50, Z_L1 + 0.62, mats["stainless"])
+    for bv, bh, bmat in ((32.16, 0.30, mats["locker_gold"]), (32.28, 0.27, mats["door_maroon"]),
+                         (32.40, 0.31, mats["locker_black"]), (32.54, 0.28, mats["locker_gold"]),
+                         (32.78, 0.25, mats["metal_dark"])):
+        fu.add_box(9.82, 10.08, bv, bv + 0.075, Z_L1 + 0.954, Z_L1 + 0.954 + bh, bmat)
 
     # --- C. LOCKER ROOM SUITE (u in [0.1, 9.6], v in [24.4, 36.0]) ---
     # West wall bank of 16 double-tier Purdue Black & Gold athletic lockers
@@ -449,29 +500,34 @@ def build_interior_core(col, mats):
                 fu.add_box(pu - 0.03, pu + 0.03, pv - 0.03, pv + 0.03, Z_L1 + 0.005, Z_L1 + 2.35, mats["metal_dark"])
         for sh_z in (0.35, 0.95, 1.55, 2.15):
             fu.add_box(ru0 + 0.075, ru1 - 0.075, rv0 + 0.075, rv1 - 0.075, Z_L1 + sh_z, Z_L1 + sh_z + 0.04, mats["bleacher_alum"])
-        # Grounded athletic storage bins, stacked orange cones & wire ball trays on shelves
+        # Rich grounded athletic gear: tapered traffic cones, lidded labeled totes & wire ball cages w/ 6 smooth balls!
         for k in range(4):
-            bv = rv0 + 0.65 + k * 1.75 if (rv1 - rv0) > (ru1 - ru0) else 0.5 * (rv0 + rv1)
-            bu = 0.5 * (ru0 + ru1) if (rv1 - rv0) > (ru1 - ru0) else ru0 + 0.55 + k * 0.95
-            fu.add_box(bu - 0.25, bu + 0.25, bv - 0.30, bv + 0.30, Z_L1 + 0.992, Z_L1 + 1.38, mats["locker_black"])
-            # Orange cones on bottom shelf
-            fu.add_box(bu - 0.14, bu + 0.14, bv - 0.14, bv + 0.14, Z_L1 + 0.392, Z_L1 + 0.425, mats["cone_orange"])
-            fu.add_cyl(bu, bv, Z_L1 + 0.427, Z_L1 + 0.72, 0.058, mats["cone_orange"], segs=8)
-            # Shallow dark tray + grounded soccer ball on shelf 3 (exact flush contact at Z_L1 + 1.592!)
-            fu.add_box(bu - 0.18, bu + 0.18, bv - 0.18, bv + 0.18, Z_L1 + 1.592, Z_L1 + 1.622, mats["metal_dark"])
-            fu.add_sphere(bu, bv, Z_L1 + 1.735, 0.115, mats["goal_white"], segs=10, rings=6)
-    # Detailed Commercial Galvanized HVAC Air-Handling Unit (AHU) w/ housekeeping pad, louvers, access panels & conduit
-    fu.add_box(-14.70, -12.25, 31.90, 35.70, Z_L1 + 0.005, Z_L1 + 0.14, mats["concrete"])
-    fu.add_box(-14.60, -12.35, 32.00, 35.60, Z_L1 + 0.142, Z_L1 + 2.45, mats["hvac_galv"])
-    fu.add_box(-14.20, -12.80, 32.60, 34.40, Z_L1 + 2.455, 3.91, mats["hvac_galv"])
-    # AHU dark intake louver, service access doors w/ chrome latches & yellow safety gas/condensate pipes
-    fu.add_box(-14.63, -14.612, 32.25, 33.45, Z_L1 + 0.45, Z_L1 + 2.15, mats["louver_gray"], uv_scale=1.5)
-    fu.add_box(-14.63, -14.612, 33.75, 35.30, Z_L1 + 0.45, Z_L1 + 2.15, mats["alum_silver"])
-    fu.add_box(-14.66, -14.632, 33.85, 33.94, Z_L1 + 1.15, Z_L1 + 1.38, mats["metal_dark"])
-    fu.add_box(-14.40, -12.55, 31.96, 31.988, Z_L1 + 0.55, Z_L1 + 2.05, mats["alum_silver"])
-    fu.add_box(-13.85, -13.10, 31.93, 31.958, Z_L1 + 1.35, Z_L1 + 1.78, mats["metal_dark"])
-    fu.add_cyl(-14.78, 32.25, Z_L1 + 0.14, 3.90, 0.032, mats["bollard_yellow"], segs=8)
-    fu.add_cyl(-14.78, 32.52, Z_L1 + 0.14, 3.90, 0.026, mats["red_fdc"], segs=8)
+            is_west = (rv1 - rv0) > (ru1 - ru0)
+            bv = rv0 + 0.85 + k * 1.95 if is_west else 0.5 * (rv0 + rv1)
+            bu = 0.5 * (ru0 + ru1) if is_west else ru0 + 0.60 + k * 1.00
+            # Shelf 1: True tapered orange traffic cones w/ white collars (pair per bay!)
+            if is_west:
+                add_tapered_cone(fu, bu, bv - 0.22, Z_L1 + 0.392, mats, height=0.38)
+                add_tapered_cone(fu, bu, bv + 0.22, Z_L1 + 0.392, mats, height=0.38)
+            else:
+                add_tapered_cone(fu, bu - 0.18, bv, Z_L1 + 0.392, mats, height=0.38)
+                add_tapered_cone(fu, bu + 0.18, bv, Z_L1 + 0.392, mats, height=0.38)
+            # Shelf 2: Lidded heavy-duty athletic equipment totes (charcoal body + gold snap lid + white label strip)
+            fu.add_box(bu - 0.26, bu + 0.26, bv - 0.32, bv + 0.32, Z_L1 + 0.992, Z_L1 + 1.33, mats["locker_black"])
+            fu.add_box(bu - 0.28, bu + 0.28, bv - 0.34, bv + 0.34, Z_L1 + 1.332, Z_L1 + 1.38, mats["locker_gold"])
+            if is_west:
+                fu.add_box(bu + 0.262, bu + 0.274, bv - 0.14, bv + 0.14, Z_L1 + 1.14, Z_L1 + 1.24, mats["goal_white"])
+            else:
+                fu.add_box(bu - 0.14, bu + 0.14, bv - 0.334, bv - 0.322, Z_L1 + 1.14, Z_L1 + 1.24, mats["goal_white"])
+            # Shelf 3: Open steel wire mesh ball cages filled w/ clusters of 6 smooth 16x10 soccer balls!
+            add_wire_ball_cage(fu, bu, bv, Z_L1 + 1.592, 0.56 if is_west else 0.72, 0.78 if is_west else 0.54, mats)
+            # Shelf 4: Rolled athletic net bundles & agility gear
+            if is_west:
+                fu.add_cyl_axis((bu, bv - 0.34, Z_L1 + 2.29), (bu, bv + 0.34, Z_L1 + 2.29), 0.095, mats["pad_charcoal"], segs=10)
+            else:
+                fu.add_cyl_axis((bu - 0.32, bv, Z_L1 + 2.29), (bu + 0.32, bv, Z_L1 + 2.29), 0.095, mats["pad_charcoal"], segs=10)
+    # Detailed Commercial Galvanized HVAC Air-Handling Unit (AHU) w/ grounded riser pipes, louvers, doors & dial gauge!
+    add_detailed_ahu(fu, mats)
     for ep_v in (28.2, 29.8):
         fu.add_box(-12.32, -12.14, ep_v - 0.45, ep_v + 0.45, Z_L1 + 0.90, Z_L1 + 2.35, mats["transformer_gray"])
         fu.add_box(-12.34, -12.322, ep_v - 0.36, ep_v + 0.36, Z_L1 + 1.00, Z_L1 + 2.25, mats["metal_dark"])

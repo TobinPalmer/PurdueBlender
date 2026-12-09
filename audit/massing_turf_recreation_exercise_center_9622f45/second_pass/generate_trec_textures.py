@@ -248,15 +248,15 @@ def build_ext_plaque():
 
 
 def build_rules_sign():
-    W, H = 640, 800
+    W, H = 760, 860
     img = Image.new("RGBA", (W, H), (242, 240, 235, 255))
     d = ImageDraw.Draw(img)
     GOLD = (196, 158, 72, 255)
     DARK = (24, 24, 26, 255)
     d.rectangle([16, 16, W - 16, H - 16], outline=DARK, width=6)
-    d.rectangle([22, 22, W - 22, 146], fill=DARK)
-    draw_centered(d, W // 2, 68, "PURDUE RECWELL", load_font(34), GOLD)
-    draw_centered(d, W // 2, 114, "TREC TURF FIELD POLICIES", load_font(28), (245, 245, 242, 255))
+    d.rectangle([22, 22, W - 22, 152], fill=DARK)
+    draw_centered(d, W // 2, 70, "PURDUE RECWELL", load_font(38), GOLD)
+    draw_centered(d, W // 2, 118, "TREC TURF FIELD POLICIES", load_font(30), (245, 245, 242, 255))
 
     rules = [
         "1. VALID PURDUE ID REQUIRED AT CHECK-IN",
@@ -268,14 +268,14 @@ def build_rules_sign():
         "7. DO NOT HANG ON GOALS OR NETTING",
         "8. RECWELL RESERVATIONS HAVE PRIORITY",
     ]
-    f = load_font(23, bold=True)
+    f = load_font(22, bold=True)
     for i, r in enumerate(rules):
-        y = 196 + i * 68
-        d.rectangle([46, y - 8, 56, y + 26], fill=GOLD)
-        d.text((74, y - 4), r, font=f, fill=DARK)
+        y = 204 + i * 72
+        d.rectangle([48, y - 6, 58, y + 26], fill=GOLD)
+        d.text((76, y - 2), r, font=f, fill=DARK)
 
-    d.rectangle([44, H - 72, W - 44, H - 34], fill=GOLD)
-    draw_centered(d, W // 2, H - 53, "EMERGENCY: CALL 911  •  RECWELL DESK", load_font(20), DARK)
+    d.rectangle([48, H - 76, W - 48, H - 36], fill=GOLD)
+    draw_centered(d, W // 2, H - 56, "EMERGENCY: CALL 911  •  RECWELL DESK", load_font(22), DARK)
     img.save(OUT_DIR / "trec_rules_sign.png")
 
 
