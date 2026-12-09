@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0",
+  "building_id": "massing_mann_hall_2b4ebda",
+  "official_name": "Gerald D. and Edna E. Mann Hall",
+  "coordinate_convention": "campus_world_meters (kind='massing', placement_origin_xy_m=null, identity placement; +X East, +Y North, +Z Up above Z0 = 191.52 m NAVD88)",
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_id": "P01",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P01_purdue_uns_2007_ne_east_north_full.jpg",
+      "approx_camera_world_xyz_m": [-724.0, -442.0, 1.7],
+      "view_azimuth_deg": 225.0,
+      "camera_type": "High-resolution DSLR architectural photograph (2400x1061 native)",
+      "capture_period": "2007-04 to 2007-05 (completion prior to May 15, 2007 dedication)",
+      "lighting": "Diffuse bright overcast spring daylight (shadowless brick/stone/glazing calibration)",
+      "faces_visible": [
+        "North (full: V38->V37 1-st brick, V36..V34 2-st brick tower, V34->V33 7-bay 2-st curtain wall)",
+        "East (full oblique: V38->V39, V02->V03, V06->V07 1-st brick bays, East-Central 2-st brick mass, V10->V11 SE 1-st glazed bay)",
+        "Roof (NE terrace guardrail, north-rising clerestory monitor, 4-ring cylindrical glass drum)"
+      ],
+      "occlusions_and_limits": "Captured immediately pre-landscaping and prior to installation of the post-2007 rectangular North entrance canopy over MANN-6 (verified in A01/A02/L1); inner recesses V03..V06 and V07..V10 are foreshortened."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_id": "P02",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P02_brenner_nw_west_elevated.jpg",
+      "approx_camera_world_xyz_m": [-812.0, -474.0, 9.5],
+      "view_azimuth_deg": 95.0,
+      "camera_type": "Elevated architectural photograph from Bindley Bioscience Center upper floor (1105x745 un-upscaled)",
+      "capture_period": "2007-2008",
+      "lighting": "Clear afternoon sunlight from WSW illuminating West metal panels and curtain wall",
+      "faces_visible": [
+        "West (north half: V33->V32 8-col curtain wall, V32..V29 recessed 2-col entry, V29->V28 5x4 silver metal panel bay + flush door)",
+        "Roof (West clerestory ribbon lites & 7.28-deg south-sloping cylindrical glass drum)"
+      ],
+      "occlusions_and_limits": "Right frame crops north of V28..V25; southern half of West facade is covered by VP-03."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_id": "P03",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P03_purdue_uns_2009_mcginley_west_full.jpg",
+      "approx_camera_world_xyz_m": [-782.0, -428.0, 11.0],
+      "view_azimuth_deg": 180.0,
+      "camera_type": "Wide-angle DSLR overhead view from Burton D. Morgan Center (2400x1600 native)",
+      "capture_period": "2009-07",
+      "lighting": "Bright summer midday daylight",
+      "faces_visible": [
+        "West (complete V33->V20 sawtooth sequence: both 8-col CW end bays, both 5x4 silver metal bays, and all 3 recessed entry/window slots)",
+        "North (western corner return at V33)",
+        "South-West (sunken loading dock guardrail)"
+      ],
+      "occlusions_and_limits": "Steep southward oblique foreshortens southern bays V25..V20; upper drum crops above top-left frame."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_id": "P04",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P04_purdue_uns_2009_mcginley_dedication_nw.jpg",
+      "approx_camera_world_xyz_m": [-795.0, -452.0, 1.7],
+      "view_azimuth_deg": 118.0,
+      "camera_type": "Eye-level DSLR press photograph (2400x1544 native)",
+      "capture_period": "2009-07-10",
+      "lighting": "Bright summer daylight",
+      "faces_visible": [
+        "West (NW 8-col curtain wall V33->V32, recessed entry V32..V29, & flush metal service door on V29)"
+      ],
+      "occlusions_and_limits": "Dedication audience overlaps base of limestone plinth; top frame crops at inter-story spandrel."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_id": "P05",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P05_purdue_uns_2007_interior_rotunda_drum.jpg",
+      "approx_camera_world_xyz_m": [-767.0, -474.0, 1.5],
+      "view_azimuth_deg": 45.0,
+      "camera_type": "Wide-angle upward interior DSLR photograph (1652x2400 native)",
+      "capture_period": "2007-05",
+      "lighting": "Natural skylight from cylindrical drum + interior lighting",
+      "faces_visible": [
+        "Cylindrical glass drum (4 horizontal glazing rings & faceted vertical mullions)",
+        "Glazing-visible F2 mezzanine balcony & F1 curved wood conference room"
+      ],
+      "occlusions_and_limits": "Interior glazing-verification viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_id": "P06",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P06_purdue_uns_2007_interior_stair_glazing.jpg",
+      "approx_camera_world_xyz_m": [-773.0, -465.0, 3.2],
+      "view_azimuth_deg": 130.0,
+      "camera_type": "Interior DSLR photograph on atrium stair (2400x1878 native)",
+      "capture_period": "2007-05",
+      "lighting": "Daylight through drum & curtain wall",
+      "faces_visible": [
+        "Open steel atrium stair & perforated-metal railings visible through North/West glazing",
+        "Cylindrical glass drum lower rings"
+      ],
+      "occlusions_and_limits": "Interior glazing-verification viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_id": "P07",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P07_brenner_interior_clerestory_mezzanine.jpg",
+      "approx_camera_world_xyz_m": [-765.0, -478.0, 6.2],
+      "view_azimuth_deg": 300.0,
+      "camera_type": "Interior architectural photograph on Floor 2 lounge bridge",
+      "capture_period": "2007-2008",
+      "lighting": "Clerestory & West curtain-wall daylight",
+      "faces_visible": [
+        "West clerestory monitor interior glazing & north-rising sloped ceiling",
+        "NW Floor 2 curtain wall looking out to Bindley Bioscience Center"
+      ],
+      "occlusions_and_limits": "Interior glazing-verification viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_id": "P08",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P08_brenner_interior_rotunda_conf_wall.jpg",
+      "approx_camera_world_xyz_m": [-763.0, -468.0, 1.6],
+      "view_azimuth_deg": 210.0,
+      "camera_type": "Interior architectural photograph at Floor 1 elevator/rotunda",
+      "capture_period": "2007-2008",
+      "lighting": "Atrium daylight",
+      "faces_visible": [
+        "Cylindrical drum glazing & steel pipe curtain-wall wind columns"
+      ],
+      "occlusions_and_limits": "Interior glazing-verification viewpoint."
+    },
+    {
+      "viewpoint_id": "VP-A01",
+      "source_id": "A01",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A01_igio_2023_3in_leafoff_ortho.jpg",
+      "approx_camera_world_xyz_m": [-763.0, -560.0, 1200.0],
+      "view_azimuth_deg": 2.0,
+      "camera_type": "IGIO 2023 3-inch leaf-off aerial orthophoto (slight northward relief lean)",
+      "capture_period": "2023 Spring leaf-off",
+      "lighting": "Clear morning sunlight from SE",
+      "faces_visible": [
+        "Roof (all 1-story, 2-story, clerestory, & drum surfaces + crickets)",
+        "South (entire 18-column 1-story curtain wall V20->V19->V11 & sunken loading dock)",
+        "North (post-2007 dark-grey rectangular entrance canopy over MANN-6)"
+      ],
+      "occlusions_and_limits": "Near-nadir aerial; South curtain wall mullions are resolved at 3-inch GSD, while vertical basement dock doors beneath Z=0 overhang sit in shadow."
+    },
+    {
+      "viewpoint_id": "VP-A02",
+      "source_id": "A02",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A02_igio_2018_leafoff_ortho.jpg",
+      "approx_camera_world_xyz_m": [-763.0, -550.0, 1200.0],
+      "view_azimuth_deg": 0.0,
+      "camera_type": "IGIO 2018 leaf-off aerial orthophoto (contemporaneous with 2018 QL2 LiDAR)",
+      "capture_period": "2018 Spring leaf-off",
+      "lighting": "Clear morning sunlight from SE",
+      "faces_visible": ["Roof (all tiers)", "South curtain wall & dock", "North canopy"],
+      "occlusions_and_limits": "Aerial resolution (~6-in)."
+    },
+    {
+      "viewpoint_id": "VP-A03",
+      "source_id": "A03",
+      "file": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A03_esri_world_imagery_z20_mosaic.jpg",
+      "approx_camera_world_xyz_m": [-763.0, -488.0, 1500.0],
+      "view_azimuth_deg": 0.0,
+      "camera_type": "Esri World Imagery zoom-20 nadir tile mosaic",
+      "capture_period": "2022-2024 leaf-off",
+      "lighting": "Clear daylight",
+      "faces_visible": ["Roof (true nadir)", "Site walkways & loading dock"],
+      "occlusions_and_limits": "Zoom-20 basemap resolution."
+    }
+  ]
+}
