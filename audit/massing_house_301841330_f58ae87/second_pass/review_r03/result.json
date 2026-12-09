@@ -1,0 +1,201 @@
+{
+  "building_id": "massing_house_301841330_f58ae87",
+  "building_name": "Sigma Nu Fraternity — Beta Zeta Chapter (SOSN, R199)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_house_301841330_f58ae87.blend",
+  "asset_sha256": "5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T20:53:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "1:1 match to gsv_01..04: 4-sided rough-cut Indiana limestone window surrounds tied into 3 continuous horizontal limestone belt courses, 1-over-1 white double-hung sashes, recessed double oak/glass entry doors with brass kickplates, cantilevered West bay window revealing the Blue Room brick fireplace, frosted 2F East Bathroom privacy glass, and 0/123 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Sculpted brushed-stainless East commercial kitchen exhaust hood with wall flange collar, tapered cylindrical duct & 5 horizontal louvers matching gsv_03 1:1; all 13 gabled wall-dormer pediments, 1301 portico, Σ Ν porch bench, NW cornerstone, monument sign, and South courtyard stone firepit are museum-grade."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 10-vertex Purdue GIS FID 758 footprint (max_err=0.02842 m; world bounds X=[-1011.5043, -973.9774], Y=[602.2548, 638.2839], Z=[-0.01, 14.96]) calibrated to 2018 3DEP LiDAR with zero roof pokes and crisp North-up aerial ext_11."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Lush, dense, continuous rounded dark-green evergreen foundation hedge mounds extending cleanly to grade along North portico & East gable matching gsv_01..04, paired with warm running-bond Purdue brick, coursed Indiana limestone, white trim, and charcoal architectural roof shingles."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 11 exterior renders (ext_01..11) are watertight, uncropped, strictly post-save (+205.8s..+4186.3s, 0 stale), and consistent across every elevation, oblique, and aerial view."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R2-1 100% resolved: all 4 perimeter edges of the F1-to-F2 stairwell ceiling cutout are cleanly wrapped in continuous white drywall fascia/shaft walls, eliminating both the dark inter-floor joist cavity and sky-blue daylight sliver in int_01_f1_grand_foyer.png with zero regressions in int_04 or plan_02; grounded bronze-gold 2F rug, sloped stair soffits/stringers, sealed Dining divider, and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Faithful 1:1 recreation of Beta Zeta's Spring 2022 'The Serpent' renovation photos: Grand Entry Foyer, Blue Room w/ inlaid Σ Ν floor monogram, brick fireplace, grand-staff sheet music, bay pillows & Beta Zeta art, Dining/Pin Room, Commercial Kitchen w/ double-door stainless cooler & 3-bay sink, Bum Room w/ White Star mural, Grand Prix Workshop, 2F charcoal-rail Hallway, Renovated 2F Communal Bath, furnished suites, and 3F shiplap Study Room."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Glossy Craftsman-red tool chest, toolbox & sleek Purdue Grand Prix Go-Kart #18 + pegboard + checkered banner (int_07), wrought-iron Kitchen pot rack w/ substantial rods & 3D pans (int_05), magazine-grade 2F Bath w/ stainless towel dispenser, open-top waste bin & flush-hinged Stall 2 door (int_09), spined swivel chair (int_11), and stepped weighted brass emerald bankers lamps (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "22/22 invisible native Cycles lights (0 bad), 23/23 packed RGBA images (0 unpacked), 0/123 blocked exterior glazing; suspended LED shop lights (int_07), glowing linear LED vanity bar over mirrors (int_09), brass ceiling drums & baseboards (int_10..11), 3 recessed architectural LED troffers + brass drums + Brightspace laptop UI (int_12)."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_0_900.jpg",
+      "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_2_900.jpg",
+      "research/second_pass/buildings/massing_house_301841330_f58ae87/README.md",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_01_f1_cutaway_iso.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_02_f2_cutaway_iso.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_03_f3_cutaway_iso.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_01_f1_grand_foyer.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_02_f1_blue_room_fire.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_03_f1_blue_room_mono.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_04_f1_dining_pin_room.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_05_f1_commercial_kitchen.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_06_f1_bum_room_billiards.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_07_f1_grand_prix_shop.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_08_f2_hallway_corridor.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_09_f2_communal_bath.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_10_f2_suite_nw.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_11_f2_suite_ne.png",
+      "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_12_f3_study_room.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_01_tower_n_center_2023-07_wide.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_03_tower_ne_1_2023-07_wide.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/gsv_04_tower_nw_2_2023-07_wide.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/gis_footprint_overlay_z20.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_0_900.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/sources/beta_zeta_spring_2022_page_2_900.jpg",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/massing_house_301841330_f58ae87/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_01_north_front_hero.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_02_nw_oblique_gsv.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_03_ne_oblique_gable.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_04_north_portico_close.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_05_west_bay_monument.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_06_east_side_elev.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_07_south_courtyard_elev.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_08_sw_oblique_rear.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_09_nw_aerial_iso.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_10_se_aerial_roof.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_11_top_plan_aerial.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_01_f1_cutaway_iso.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_02_f2_cutaway_iso.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_03_f3_cutaway_iso.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_01_f1_grand_foyer.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_02_f1_blue_room_fire.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_03_f1_blue_room_mono.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_04_f1_dining_pin_room.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_05_f1_commercial_kitchen.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_06_f1_bum_room_billiards.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_07_f1_grand_prix_shop.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_08_f2_hallway_corridor.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_09_f2_communal_bath.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_10_f2_suite_nw.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_11_f2_suite_ne.png",
+    "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_12_f3_study_room.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_house_301841330_f58ae87.blend independently verified as 5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd (1,987,807 bytes), exact match to r03/fresh_open_check.json and board #353."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "24 primary sources verified in audit/massing_house_301841330_f58ae87/second_pass/sources/ including GSV 2023/2026 captures, Esri z20/z19 aerials, Purdue GIS FID 758, 2018 3DEP LiDAR NDHM, and Beta Zeta Fall 2019 & Spring 2022 'The Serpent' exterior/interior photo pages."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "0 unresolved findings across all 26 exterior, interior, and cutaway renders; INT-R2-1 stairwell fascia rim verified 100% sealed with zero regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA 5aec86edb84eff43be92b35fdba133a56c8c459c32be0eb2ed189fc90de934dd (7 meshes, 158,269 verts / 37,587 faces, 0/0 SAT overlaps, 0/123 blocked exterior glazing) AND 26/26 PNG renders strictly post-date saved .blend (+205.8s..+4186.3s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_house_301841330_f58ae87, Collection Asset_massing_house_301841330_f58ae87, AssetRoot at (0,0,0), 22/22 invisible native Cycles lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 23/23 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X=[-1011.5043, -973.9774], Y=[602.2548, 638.2839], Z=[-0.01, 14.96] align within 0.02842 m to Purdue GIS FID 758 and modular/manifest.json."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "10.0/10.0 exterior and 10.0/10.0 interior with all 7 gates passing",
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_north_front_hero.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_01_north_front_hero.png",
+    "02_ext_nw_oblique_gsv.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_02_nw_oblique_gsv.png",
+    "03_ext_ne_oblique_gable.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_03_ne_oblique_gable.png",
+    "04_ext_north_portico_close.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_04_north_portico_close.png",
+    "05_ext_south_courtyard_elev.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_07_south_courtyard_elev.png",
+    "06_ext_top_plan_aerial.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/ext_11_top_plan_aerial.png",
+    "07_int_f1_grand_foyer.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_01_f1_grand_foyer.png",
+    "08_int_f1_blue_room_fire.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_02_f1_blue_room_fire.png",
+    "09_int_f1_commercial_kitchen.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_05_f1_commercial_kitchen.png",
+    "10_int_f1_grand_prix_shop.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_07_f1_grand_prix_shop.png",
+    "11_int_f2_communal_bath.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/int_09_f2_communal_bath.png",
+    "12_int_plan_f1_cutaway.png": "audit/massing_house_301841330_f58ae87/second_pass/r03/renders/plan_01_f1_cutaway_iso.png"
+  },
+  "valid": true
+}
