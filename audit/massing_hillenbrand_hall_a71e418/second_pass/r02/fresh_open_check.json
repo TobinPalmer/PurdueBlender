@@ -1,0 +1,61 @@
+{
+  "asset_id": "massing_hillenbrand_hall_a71e418",
+  "revision": "r02",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hillenbrand_hall_a71e418.blend",
+  "blend_bytes": 8234529,
+  "blend_sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+  "scene_ok": true,
+  "scenes": [
+    "Building_massing_hillenbrand_hall_a71e418"
+  ],
+  "collection_ok": true,
+  "root_ok": true,
+  "mesh_count": 4,
+  "vert_count": 250376,
+  "face_count": 178232,
+  "light_count": 28,
+  "bad_lights": [],
+  "image_count": 20,
+  "unpacked_images": [],
+  "cameras": [],
+  "fonts": [],
+  "libraries": [],
+  "stray_objects": [],
+  "shell_bounds_world_m": {
+    "x": [
+      -1161.446,
+      -1043.921
+    ],
+    "y": [
+      -137.063,
+      -19.546
+    ],
+    "z": [
+      0.0,
+      30.25
+    ]
+  },
+  "total_bounds_world_m": {
+    "x": [
+      -1162.78,
+      -1040.0
+    ],
+    "y": [
+      -143.4,
+      -16.5
+    ],
+    "z": [
+      -0.014,
+      30.25
+    ]
+  },
+  "sat_pairs_checked": 39045,
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "exterior_glass_checked": 2299,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": [],
+  "PASS_ALL": true
+}

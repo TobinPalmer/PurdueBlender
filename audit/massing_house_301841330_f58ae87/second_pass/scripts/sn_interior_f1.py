@@ -27,12 +27,12 @@ def add_curved_chair(mb, cu, cv, z0, yaw_deg=0.0, seat_mk="oak_trim", back_mk="o
         q0o, q1o = (p0o[0], p0o[1], zb), (p1o[0], p1o[1], zb)
         mb.quad(p0i, p1i, q1i, q0i, back_mk); mb.quad(p1o, p0o, q0o, q1o, back_mk)
         mb.quad(q0i, q1i, q1o, q0o, back_mk); mb.quad(p1i, p0i, p0o, p1o, back_mk)
-    for lx in (-0.16, 0.16):
-        p = pt(lx, -0.18, 0.0)
-        mb.cyl_z(p[0], p[1], z0 + 0.46, z0 + 0.54, 0.018, 0.018, segs=8, mk=leg_mk)
     if swivel:
         mb.cyl_z(cu, cv, z0 + 0.08, z0 + 0.43, 0.030, 0.030, segs=12, mk="chrome")
         mb.cyl_z(cu, cv, z0 + 0.055, z0 + 0.11, 0.055, 0.048, segs=12, mk="black_mat")
+        # Solid ergonomic black steel L-spine connecting seat base cleanly up into curved backrest (0 floating gap!)
+        mb.cyl_axis(pt(0.0, 0.0, 0.415), pt(0.0, -0.238, 0.415), 0.022, "black_mat", segs=8)
+        mb.cyl_axis(pt(0.0, -0.238, 0.415), pt(0.0, -0.238, 0.72), 0.022, "black_mat", segs=8)
         for k in range(5):
             a2 = ang + k * 2.0 * math.pi / 5.0
             ca2, sa2 = math.cos(a2), math.sin(a2); nx2, ny2 = -sa2 * 0.020, ca2 * 0.020
@@ -41,6 +41,9 @@ def add_curved_chair(mb, cu, cv, z0, yaw_deg=0.0, seat_mk="oak_trim", back_mk="o
             mb.prism_uv(arm, z0 + 0.055, z0 + 0.095, "black_mat")
             mb.cyl_z(cu + 0.255 * ca2, cv + 0.255 * sa2, z0, z0 + 0.054, 0.026, 0.026, segs=10, mk="black_mat")
     else:
+        for lx in (-0.16, 0.16):
+            p = pt(lx, -0.18, 0.0)
+            mb.cyl_z(p[0], p[1], z0 + 0.46, z0 + 0.54, 0.018, 0.018, segs=8, mk=leg_mk)
         for lx, ly in [(-0.17, -0.17), (0.17, -0.17), (-0.17, 0.17), (0.17, 0.17)]:
             p = pt(lx, ly, 0.0)
             mb.cyl_z(p[0], p[1], z0, z0 + 0.43, 0.022, 0.026, segs=8, mk=leg_mk)
@@ -53,7 +56,8 @@ def add_open_laptop(mb, cu, cv, z0, yaw_deg=0.0):
     mb.prism_uv(pts_b, z0, z0 + 0.015, "stainless")
     p0, p1, p2, p3 = pt(-0.17, -0.10, 0.015), pt(0.17, -0.10, 0.015), pt(0.17, -0.17, 0.23), pt(-0.17, -0.17, 0.23)
     mb.quad(p0, p1, p2, p3, "black_mat"); mb.quad(p1, p0, p3, p2, "stainless")
-    mb.quad(pt(-0.15, -0.095, 0.032), pt(0.15, -0.095, 0.032), pt(0.15, -0.158, 0.215), pt(-0.15, -0.158, 0.215), "screen_glow")
+    mb.quad(pt(-0.15, -0.095, 0.032), pt(0.15, -0.095, 0.032), pt(0.15, -0.158, 0.215), pt(-0.15, -0.158, 0.215),
+            "tex_laptop", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
 
 def add_chesterfield_sofa(mb, cu, cv, z0, length=2.25, yaw_deg=0.0, mk="sn_navy"):
     ang = math.radians(yaw_deg); ca, sa = math.cos(ang), math.sin(ang)
@@ -177,20 +181,30 @@ def build_interior_f1(mats, col, root):
             mb.cyl_z(ru, vb, zb, zr, 0.016, 0.016, segs=8, mk="walnut")
     _add_chandelier(pr, -1.70, 4.15, Z_F1, n_arms=6, rad=0.36)
 
-    # Grand Oak Switchback Staircase (F1 -> F2) w/ clean landing corner newel + full wall enclosure on Dining South side!
+    # Grand Oak Switchback Staircase (F1 -> F2) w/ solid sloped underside stringers/soffits & sealed West/South landing enclosure!
     for i in range(8):
         va = 4.65 - i * 0.28
         zz = ZF + (i + 1) * 0.215
         mb.box(2.05, 3.05, va - 0.30, va, zz - 0.212, zz, "oak_trim")
         mb.cyl_z(2.09, va - 0.14, zz, zz + 0.88, 0.020, 0.020, segs=8, mk="walnut")
+    # Sloped structural underside stair soffit & carriage stringer beneath lower flight (zero floating steps!)
+    for ua, ub, mk_s in [(2.05, 3.05, "plaster")]:
+        mb.quad((ua, 4.65, ZF + 0.02), (ub, 4.65, ZF + 0.02), (ub, 2.38, 1.54), (ua, 2.38, 1.54), mk_s)
+        mb.quad((ua, 2.38, 1.54), (ua, 4.65, ZF + 0.02), (ua, 4.65, ZF + 0.22), (ua, 2.38, 1.72), "oak_trim")
+        mb.quad((ub, 4.65, ZF + 0.02), (ub, 2.38, 1.54), (ub, 2.38, 1.72), (ub, 4.65, ZF + 0.22), "oak_trim")
     mb.box(2.05, 4.12, 1.30, 2.38, ZF + 0.004, 1.72, "plaster")       # Enclosed plaster landing base!
     mb.box(2.05, 4.12, 1.30, 2.38, 1.722, 1.86, "oak_trim")           # Mid-landing oak platform
-    mb.box(2.05, 4.26, 1.24, 1.295, ZF + 0.004, Z_F1 - 0.004, "plaster")  # Clean stairwell South privacy wall facing Dining!
+    mb.box(2.05, 4.26, 1.24, 1.295, ZF + 0.004, Z_F1 - 0.004, "plaster")  # Clean stairwell South wall facing Dining!
+    mb.box(1.91, 2.044, 1.24, 2.40, ZF + 0.004, Z_F1 - 0.004, "plaster")  # Sealed West landing enclosure flush to Dining divider (0 slit in int_04!)
     for j in range(8):
         va = 2.38 + j * 0.28
         zz = 1.86 + (j + 1) * 0.215
         mb.box(3.10, 4.12, va, va + 0.30, zz - 0.212, zz, "oak_trim")
         mb.cyl_z(3.14, va + 0.14, zz, zz + 0.88, 0.020, 0.020, segs=8, mk="walnut")
+    # Solid 3D sloped structural underside plaster soffit & oak carriage stringers beneath upper flight (outward downward normal in int_01!)
+    mb.quad((4.12, 2.38, 1.66), (3.10, 2.38, 1.66), (3.10, 4.62, 3.26), (4.12, 4.62, 3.26), "plaster")
+    mb.quad((3.10, 2.38, 1.66), (3.10, 4.62, 3.26), (3.10, 4.62, 3.45), (3.10, 2.38, 1.86), "oak_trim")
+    mb.quad((4.12, 4.62, 3.26), (4.12, 2.38, 1.66), (4.12, 2.38, 1.86), (4.12, 4.62, 3.45), "oak_trim")
     mb.box(2.02, 2.16, 4.58, 4.72, ZF + 0.004, 1.24, "walnut")
     mb.uv_sphere(2.09, 4.65, 1.28, 0.055, "brass", segs=12, rings=8)
     mb.box(3.07, 3.21, 2.31, 2.45, 1.862, 2.78, "walnut")             # Landing corner newel anchoring upper handrail!
@@ -245,7 +259,9 @@ def build_interior_f1(mats, col, root):
         if ki % 7 in (0, 1, 3, 4, 5):
             ku = -15.22 + ki * 0.056
             pr.box(ku, ku + 0.026, 5.44, 5.62, 0.820, 0.842, "black_mat")
-    pr.box(-14.88, -14.22, 5.67, 5.712, 0.92, 1.18, "linen")
+    # Printed two-page open grand-staff piano sheet music on rack ("The White Star / Hail Purdue!")
+    pr.box(-14.90, -14.20, 5.68, 5.712, 0.91, 1.20, "walnut")
+    pr.quad((-14.88, 5.672, 0.92), (-14.22, 5.672, 0.92), (-14.22, 5.672, 1.19), (-14.88, 5.672, 1.19), "tex_sheet", uvs=uv01)
     for pu in (-14.72, -14.55, -14.38):
         pr.box(pu - 0.02, pu + 0.02, 5.62, 5.716, 0.16, 0.21, "brass")
     pr.box(-14.95, -14.15, 4.65, 5.05, 0.45, 0.50, "walnut")
@@ -253,9 +269,18 @@ def build_interior_f1(mats, col, root):
     for lu in (-14.88, -14.22):
         for lv in (4.70, 5.00):
             pr.cyl_z(lu, lv, ZF + 0.004, 0.45, 0.022, 0.022, segs=8, mk="walnut")
-    # Cushioned Bay Window Banquette STRICTLY INSIDE West wall (u = U_W+0.37..+1.05 -> ZERO exterior protrusion under West bay!)
+    # Side accent table w/ glowing brass lamp beside piano + framed chapter art on blank North & West Blue Room piers!
+    pr.cyl_z(-15.55, 5.05, 0.62, 0.66, 0.30, 0.30, segs=14, mk="walnut")
+    pr.cyl_z(-15.55, 5.05, ZF + 0.004, 0.62, 0.045, 0.032, segs=10, mk="walnut")
+    pr.cyl_z(-15.55, 5.05, 0.662, 0.96, 0.055, 0.028, segs=10, mk="brass")
+    pr.cyl_z(-15.55, 5.05, 0.962, 1.18, 0.16, 0.10, segs=14, mk="lamp_glow")
+    pr.art_panel(-12.90, -11.40, 6.32, 6.365, 1.48, 2.52, "S", "tex_purdue", "walnut")
+    pr.art_panel(U_W + 0.35, U_W + 0.40, 0.72, 2.28, 1.48, 2.52, "E", "tex_comp", "walnut")
+    # Cushioned Bay Window Banquette STRICTLY INSIDE West wall + 3 plush navy & Purdue-gold throw pillows!
     pr.box(U_W + 0.38, U_W + 1.05, -2.12, 0.32, ZF + 0.004, 0.50, "white_trim")
     pr.box(U_W + 0.40, U_W + 1.03, -2.08, 0.28, 0.502, 0.60, "sn_navy")
+    for pv_p, pm_k in [(-1.68, "book_gold"), (-0.90, "linen"), (-0.12, "book_gold")]:
+        pr.box(U_W + 0.42, U_W + 0.58, pv_p - 0.18, pv_p + 0.18, 0.604, 0.90, pm_k)
     _add_chandelier(pr, -11.40,  2.20, Z_F1, n_arms=6, rad=0.38)
     _add_chandelier(pr, -11.40, -3.50, Z_F1, n_arms=6, rad=0.38)
 
@@ -290,8 +315,11 @@ def build_interior_f1(mats, col, root):
     pr.art_panel(3.50, 3.545, -2.95, -2.05, 1.72, 2.75, "W", "tex_crest", "brass")
 
     # 6. COMMERCIAL FRATERNITY KITCHEN (East Wing North: u=[+4.62..+13.95], v=[+3.12..+13.18])
-    # Full white subway-tile backsplash along West Kitchen cookline wall (u=4.622..4.636, v=6.75..13.18 -> 0 SAT!)
-    mb.box(4.622, 4.636, 6.75, 13.16, ZF + 0.004, Z_F1 - 0.004, "subway_tile")
+    # Seamless white subway-tile wall across West cookline + corner return (closes vertical white strip in int_05!) + North backsplash!
+    mb.box(4.622, 4.638, 6.38, 13.16, ZF + 0.004, Z_F1 - 0.004, "subway_tile")
+    mb.box(4.482, 4.620, 6.38, 6.76, ZF + 0.004, Z_F1 - 0.004, "subway_tile")
+    mb.box(4.64, 13.94, 13.162, 13.182, ZF + 0.004, 1.66, "subway_tile")
+    mb.box(7.45, 11.15, 13.162, 13.182, 1.662, Z_F1 - 0.004, "subway_tile")
     # Stainless 6-burner range + knobs + dark oven windows + exhaust hood on West wall (clear of North & East windows!)
     pr.box(4.64, 5.54, 7.20, 9.60, ZF + 0.004, 0.92, "stainless")
     for bv in (7.60, 8.40, 9.20):
@@ -305,7 +333,7 @@ def build_interior_f1(mats, col, root):
         pr.box(5.568, 5.598, ov - 0.38, ov + 0.38, 0.67, 0.71, "chrome")
     pr.box(4.64, 5.65, 7.10, 9.70, 2.10, 2.58, "stainless")
     pr.box(4.78, 5.42, 8.00, 8.80, 2.582, Z_F1 - 0.004, "stainless")
-    # Central stainless prep island + cutting board, chef's knife, mixing bowl, stockpot & overhead hanging pot rack!
+    # Central stainless prep island + cutting board, chef's knife, mixing bowl, stockpot & dark wrought-iron hanging pot rack w/ 3D pots!
     pr.box(7.80, 10.60, 7.40, 9.80, 0.88, 0.94, "stainless")
     pr.box(7.90, 10.50, 7.50, 9.70, 0.26, 0.30, "stainless")
     for lu in (7.88, 10.52):
@@ -316,21 +344,31 @@ def build_interior_f1(mats, col, root):
     pr.box(8.48, 8.62, 8.31, 8.37, 0.976, 0.996, "black_mat")
     pr.cyl_z(9.80, 9.10, 0.942, 1.22, 0.17, 0.17, segs=14, mk="stainless")
     pr.cyl_z(9.60, 7.95, 0.942, 1.09, 0.09, 0.16, segs=14, mk="stainless")
-    pr.box(8.45, 9.95, 8.05, 9.15, 2.38, 2.43, "chrome")
-    for lu in (8.52, 9.88):
-        for lv in (8.12, 9.08):
-            pr.cyl_z(lu, lv, 2.43, Z_F1 - 0.004, 0.010, 0.010, segs=6, mk="chrome")
-    for pu, pmk in [(8.80, "brass"), (9.20, "stainless"), (9.60, "brass")]:
-        pr.cyl_z(pu, 8.60, 2.15, 2.38, 0.008, 0.008, segs=6, mk="chrome")
-        pr.cyl_axis((pu, 8.57, 2.04), (pu, 8.63, 2.04), 0.125, pmk, segs=12)
-    # Double-door commercial stainless refrigerator & 3-bay sink (clear of all windows!)
-    pr.box(12.65, 13.90, 6.20, 8.20, ZF + 0.004, 2.28, "stainless")
-    pr.box(12.61, 12.648, 7.17, 7.23, 0.18, 2.22, "black_mat")
-    for hv in (7.00, 7.40):
-        pr.cyl_z(12.58, hv, 0.96, 1.76, 0.018, 0.018, segs=8, mk="chrome")
-    pr.box(9.80, 12.80, 3.14, 3.88, ZF + 0.004, 0.92, "stainless")
-    pr.cyl_z(11.30, 3.28, 0.922, 1.28, 0.018, 0.018, segs=8, mk="chrome")
-    pr.cyl_axis((11.30, 3.28, 1.28), (11.30, 3.52, 1.28), 0.016, "chrome", segs=8)
+    # Open dark wrought-iron hanging pot rack frame + substantial steel suspension rods + 3D copper/stainless saucepans w/ handles!
+    pr.box(8.42, 9.98, 8.04, 8.08, 2.38, 2.45, "iron"); pr.box(8.42, 9.98, 9.12, 9.16, 2.38, 2.45, "iron")
+    pr.box(8.42, 8.46, 8.082, 9.118, 2.38, 2.45, "iron"); pr.box(9.94, 9.98, 8.082, 9.118, 2.38, 2.45, "iron")
+    for cb_v in (8.42, 8.78):
+        pr.box(8.462, 9.938, cb_v - 0.015, cb_v + 0.015, 2.40, 2.43, "iron")
+    for lu in (8.54, 9.86):
+        for lv in (8.16, 9.04):
+            pr.cyl_z(lu, lv, 2.452, Z_F1 - 0.004, 0.018, 0.018, segs=8, mk="iron")
+    for pu, pv_p, pmk, r_p, d_p in [(8.78, 8.42, "brass", 0.14, 0.06), (9.22, 8.78, "stainless", 0.16, 0.11), (9.62, 8.42, "brass", 0.13, 0.06)]:
+        pr.cyl_z(pu, pv_p, 2.18, 2.395, 0.010, 0.010, segs=6, mk="iron")              # Pot hook
+        pr.cyl_z(pu, pv_p, 2.14, 2.28, 0.012, 0.012, segs=6, mk="iron")               # Long pan handle
+        pr.cyl_axis((pu, pv_p - d_p * 0.5, 2.02), (pu, pv_p + d_p * 0.5, 2.02), r_p, pmk, segs=14)
+        pr.cyl_axis((pu, pv_p - d_p * 0.52, 2.02), (pu, pv_p - d_p * 0.48, 2.02), r_p * 0.82, "black_mat", segs=14)
+    # VISIBLY FRAMED North-Wall Double-Door Commercial Cooler (in blank pier u=8.10..9.90) & 3-Bay Stainless Sink w/ Pre-Rinse Sprayer!
+    pr.box(8.10, 9.90, 12.28, 13.14, ZF + 0.004, 2.28, "stainless")
+    pr.box(8.14, 9.86, 12.26, 12.278, 1.98, 2.24, "black_mat")                        # Top compressor grille
+    pr.box(8.97, 9.03, 12.25, 12.278, 0.18, 1.96, "black_mat")                        # Center twin-door gasket seam
+    for hu in (8.80, 9.20):
+        pr.cyl_z(hu, 12.22, 0.92, 1.72, 0.018, 0.018, segs=8, mk="chrome")
+    pr.box(10.15, 13.65, 12.34, 13.14, ZF + 0.004, 0.92, "stainless")                 # 3-bay stainless sink & counter
+    pr.box(10.15, 13.65, 13.06, 13.14, 0.922, 1.12, "stainless")                      # Integrated backsplash lip
+    for su_b in (10.75, 11.75, 12.75):
+        pr.box(su_b - 0.36, su_b + 0.36, 12.44, 12.98, 0.922, 0.935, "black_mat")     # 3 recessed sink basins
+    pr.cyl_z(10.85, 13.00, 0.922, 1.48, 0.018, 0.018, segs=8, mk="chrome")            # Tall gooseneck pre-rinse sprayer (clear of window!)
+    pr.cyl_axis((10.85, 13.00, 1.48), (10.85, 12.68, 1.38), 0.016, "chrome", segs=8)
     for kv in (6.40, 10.60):
         mb.box(7.80, 10.60, kv - 0.30, kv + 0.30, Z_F1 - 0.045, Z_F1 - 0.002, "stainless")
         mb.box(7.86, 10.54, kv - 0.24, kv + 0.24, Z_F1 - 0.052, Z_F1 - 0.046, "lamp_glow")
@@ -383,22 +421,52 @@ def build_interior_f1(mats, col, root):
     for lu in (12.95, 13.65):
         for lv in (-4.05, -3.15):
             pr.cyl_z(lu, lv, ZF + 0.004, 0.218, 0.045, 0.045, segs=10, mk="black_mat")
-    # 3D Tubular Steel Purdue Grand Prix Racing Go-Kart #18 (centered u=10.8, v=-5.6)!
+    # Sleek Sculpted 3D Tubular-Steel Purdue Grand Prix Racing Go-Kart #18 (tapered nose, spoked wheel, bucket seat, engine+exhaust!)
     ku, kv = 10.80, -5.60
     for dx in (-0.42, 0.42):
-        pr.cyl_axis((ku + dx, kv - 0.82, 0.26), (ku + dx, kv + 0.82, 0.26), 0.022, "chrome", segs=8)
+        pr.cyl_axis((ku + dx, kv - 0.84, 0.26), (ku + dx, kv + 0.88, 0.26), 0.022, "chrome", segs=8)
     for dy in (-0.75, 0.72):
         pr.cyl_axis((ku - 0.56, kv + dy, 0.26), (ku + 0.56, kv + dy, 0.26), 0.024, "chrome", segs=8)
         for dx in (-0.56, 0.56):
-            pr.cyl_axis((ku + dx - 0.09, kv + dy, 0.26), (ku + dx + 0.09, kv + dy, 0.26), 0.138, "black_mat", segs=14)
-            pr.cyl_axis((ku + dx - 0.095, kv + dy, 0.26), (ku + dx + 0.095, kv + dy, 0.26), 0.068, "sn_gold", segs=12)
-    pr.box(ku - 0.34, ku + 0.34, kv + 0.25, kv + 0.90, 0.27, 0.44, "kart_red")  # Racing nose cone
-    pr.box(ku - 0.26, ku + 0.26, kv - 0.42, kv + 0.10, 0.27, 0.36, "black_mat") # Bucket seat
-    pr.box(ku - 0.26, ku + 0.26, kv - 0.46, kv - 0.34, 0.36, 0.68, "black_mat") # Seat back
-    pr.box(ku - 0.20, ku + 0.20, kv - 0.80, kv - 0.48, 0.27, 0.56, "stainless") # Rear racing engine block!
-    pr.cyl_axis((ku + 0.18, kv - 0.64, 0.44), (ku + 0.44, kv - 0.82, 0.44), 0.032, "chrome", segs=8)
-    pr.cyl_axis((ku, kv + 0.52, 0.34), (ku, kv + 0.18, 0.62), 0.016, "chrome", segs=8)
-    pr.cyl_axis((ku, kv + 0.16, 0.62), (ku, kv + 0.20, 0.62), 0.14, "black_mat", segs=14)
+            pr.cyl_axis((ku + dx - 0.095, kv + dy, 0.26), (ku + dx + 0.095, kv + dy, 0.26), 0.145, "black_mat", segs=16)
+            pr.cyl_axis((ku + dx - 0.100, kv + dy, 0.26), (ku + dx + 0.100, kv + dy, 0.26), 0.075, "sn_gold", segs=14)
+    # Tapered aerodynamic red racing nose fairing + front bumper + side nerf pods!
+    pr.prism_uv([(ku - 0.19, kv + 0.98), (ku + 0.19, kv + 0.98), (ku + 0.35, kv + 0.28), (ku - 0.35, kv + 0.28)], 0.27, 0.42, "kart_red")
+    pr.prism_uv([(ku - 0.14, kv + 0.84), (ku + 0.14, kv + 0.84), (ku + 0.26, kv + 0.30), (ku - 0.26, kv + 0.30)], 0.422, 0.52, "kart_red")
+    pr.cyl_axis((ku - 0.38, kv + 0.99, 0.28), (ku + 0.38, kv + 0.99, 0.28), 0.020, "chrome", segs=8)
+    for sx in (-1, 1):
+        pr.box(ku + sx * 0.44 - 0.07, ku + sx * 0.44 + 0.07, kv - 0.44, kv + 0.34, 0.26, 0.39, "kart_red")
+    # Contoured racing bucket seat w/ bolsters + angled backrest!
+    pr.box(ku - 0.24, ku + 0.24, kv - 0.38, kv + 0.12, 0.27, 0.35, "black_mat")
+    pr.box(ku - 0.26, ku + 0.26, kv - 0.46, kv - 0.34, 0.352, 0.72, "black_mat")
+    for sx in (-0.25, 0.25):
+        pr.box(ku + sx - 0.035, ku + sx + 0.035, kv - 0.36, kv - 0.02, 0.352, 0.56, "black_mat")
+    # Detailed rear racing engine (finned head, black air intake, brass fuel tank & curved chrome exhaust!)
+    pr.box(ku - 0.19, ku + 0.19, kv - 0.80, kv - 0.48, 0.27, 0.54, "stainless")
+    pr.cyl_z(ku, kv - 0.64, 0.542, 0.64, 0.11, 0.10, segs=12, mk="iron")
+    pr.cyl_z(ku - 0.20, kv - 0.58, 0.44, 0.58, 0.08, 0.08, segs=10, mk="brass")
+    pr.cyl_axis((ku + 0.16, kv - 0.62, 0.46), (ku + 0.45, kv - 0.82, 0.48), 0.032, "chrome", segs=10)
+    pr.cyl_axis((ku + 0.45, kv - 0.82, 0.48), (ku + 0.45, kv - 0.94, 0.46), 0.048, "iron", segs=10)
+    # Open 12-segment spoked rim steering wheel on angled chrome column (zero solid disc!)
+    pr.cyl_axis((ku, kv + 0.52, 0.38), (ku, kv + 0.16, 0.65), 0.016, "chrome", segs=8)
+    sw_c = (ku, kv + 0.16, 0.65); sw_r = 0.145
+    for k in range(12):
+        a0, a1 = 2 * math.pi * k / 12, 2 * math.pi * (k + 1) / 12
+        p0 = (sw_c[0] + sw_r * math.cos(a0), sw_c[1] + 0.04 * math.sin(a0), sw_c[2] + sw_r * math.sin(a0))
+        p1 = (sw_c[0] + sw_r * math.cos(a1), sw_c[1] + 0.04 * math.sin(a1), sw_c[2] + sw_r * math.sin(a1))
+        pr.cyl_axis(p0, p1, 0.014, "black_mat", segs=6)
+    for sa in (0.0, 2.094, 4.188):
+        pr.cyl_axis(sw_c, (sw_c[0] + sw_r * math.cos(sa), sw_c[1] + 0.04 * math.sin(sa), sw_c[2] + sw_r * math.sin(sa)), 0.011, "chrome", segs=6)
+    # Wall tool pegboard w/ hanging tools (clear of East window!) + "BETA ZETA GRAND PRIX #18" banner (clear of South windows!) + 2 LED shop lights!
+    pr.box(13.88, 13.94, -7.30, -5.65, 1.18, 2.08, "charcoal")
+    for ti, tv_t in enumerate([-7.08, -6.82, -6.56, -6.30, -6.04, -5.82]):
+        pr.box(13.84, 13.878, tv_t - 0.025, tv_t + 0.025, 1.38 + (ti % 2) * 0.08, 1.92, "chrome" if ti % 2 == 0 else "kart_red")
+    pr.art_panel(8.15, 10.65, -7.98, -7.92, 1.52, 2.74, "N", "tex_gp", "walnut")
+    for lu_s in (11.20, 12.85):
+        pr.box(lu_s - 0.16, lu_s + 0.16, -6.40, -4.80, Z_F1 - 0.24, Z_F1 - 0.18, "stainless")
+        pr.box(lu_s - 0.12, lu_s + 0.12, -6.34, -4.86, Z_F1 - 0.252, Z_F1 - 0.242, "lamp_glow")
+        for lv_s in (-6.20, -5.00):
+            pr.cyl_z(lu_s, lv_s, Z_F1 - 0.18, Z_F1 - 0.004, 0.012, 0.012, segs=6, mk="chrome")
     # Spare stacked rubber racing tires + bench vise + red toolbox on workbench!
     for tz in (ZF + 0.006, ZF + 0.19, ZF + 0.375):
         pr.cyl_z(13.25, -7.55, tz, tz + 0.175, 0.24, 0.24, segs=16, mk="black_mat")

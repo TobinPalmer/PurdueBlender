@@ -15,7 +15,7 @@ from mathutils.bvhtree import BVHTree
 BID = "massing_house_301841608_d56a4c4"
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 BLEND_PATH = os.path.join(ROOT_DIR, "modular", "buildings", f"{BID}.blend")
-OUT_DIR = os.path.join(ROOT_DIR, "audit", BID, "second_pass", "r01")
+OUT_DIR = os.path.join(ROOT_DIR, "audit", BID, "second_pass", "r02")
 FRAME_JSON = os.path.join(ROOT_DIR, "audit", BID, "second_pass", "sources", "agd_fid757_frame.json")
 
 F_O = (-896.7979, 891.5750)
@@ -32,7 +32,7 @@ def f_xyz(u, v, z):
 VIEWS = [
     # --- 11 EXTERIOR VIEWS (matching GSV 01..03, Esri z20 & close-up craftsmanship!) ---
     ("ext_01_nw_hero_gsv_match",       f_xyz(-16.0, -18.5, 4.2),  f_xyz(10.0, 2.0, 4.4),    30, "ext", None),
-    ("ext_02_sw_front_portico_hero",   f_xyz(11.0, -24.0, 4.6),   f_xyz(14.0, 0.0, 4.2),    28, "ext", None),
+    ("ext_02_sw_front_portico_hero",   f_xyz(11.0, -27.5, 4.8),   f_xyz(14.5, 0.0, 4.2),    26, "ext", None),
     ("ext_03_sw_sunroom_se_wing",      f_xyz(34.0, -24.0, 5.2),   f_xyz(20.0, 2.0, 4.2),    30, "ext", None),
     ("ext_04_nw_pediment_monument",    f_xyz(-16.0, -7.0, 3.6),   f_xyz(2.0, 3.5, 4.4),     30, "ext", None),
     ("ext_05_se_rear_wings",           f_xyz(52.0, 14.0, 8.5),    f_xyz(24.0, 16.0, 4.4),   28, "ext", None),
@@ -46,19 +46,19 @@ VIEWS = [
     # --- 11 SHOWCASE INTERIOR VIEWS (matching DSC_0154..0212 + Kitchen, Library, Baths & 2F Suites!) ---
     ("int_01_l1_grand_foyer_purpose",  f_xyz(12.2, 1.0, 2.2),     f_xyz(8.4, 4.6, 3.2),     20, "int", None),
     ("int_02_l1_fireplace_piano",      f_xyz(7.1, 0.85, 1.55),    f_xyz(2.8, 5.4, 1.38),    19, "int", None),
-    ("int_03_l1_red_chair_sunroom",    f_xyz(14.5, -0.6, 1.50),   f_xyz(21.8, -2.4, 1.25),  22, "int", None),
+    ("int_03_l1_red_chair_sunroom",    f_xyz(14.0, -0.2, 1.50),   f_xyz(21.2, -2.7, 1.28),  19, "int", None),
     ("int_04_l1_second_parlor",        f_xyz(14.5, 1.4, 1.55),    f_xyz(19.6, 7.6, 1.45),   22, "int", None),
     ("int_05_l1_chapter_dining",       f_xyz(28.5, -1.2, 1.75),   f_xyz(27.2, 12.0, 1.35),  22, "int", None),
-    ("int_06_l1_commercial_kitchen",   f_xyz(22.2, 14.4, 1.65),   f_xyz(16.5, 10.2, 1.25),  22, "int", None),
+    ("int_06_l1_commercial_kitchen",   f_xyz(22.4, 14.9, 1.68),   f_xyz(18.6, 10.1, 1.15),  19, "int", None),
     ("int_07_l1_study_library",        f_xyz(22.0, 24.5, 1.65),   f_xyz(12.2, 18.2, 1.35),  22, "int", None),
     ("int_08_l1_ada_guest_restroom",   f_xyz(7.8, 9.55, 1.50),    f_xyz(8.0, 13.5, 1.08),   18, "int", None),
     ("int_09_l2_sisterhood_lounge",    f_xyz(14.2, 3.8, 5.45),    f_xyz(22.4, 2.0, 5.15),   22, "int", None),
-    ("int_10_l2_sorority_suite",       f_xyz(25.6, 4.1, 5.45),    f_xyz(25.6, -1.2, 5.05),  22, "int", None),
+    ("int_10_l2_sorority_suite",       f_xyz(25.6, 4.35, 5.55),   f_xyz(25.6, -1.2, 5.25),  20, "int", None),
     ("int_11_l2_communal_bathroom",    f_xyz(7.8, 9.55, 5.35),    f_xyz(8.0, 13.5, 4.92),   18, "int", None),
 
     # --- 3 UNCROPPED CUTAWAY PLANS & ARCHITECTURAL SECTION ---
     ("cut_01_l1_plan",                 (-871.5, 884.0, 75.0),     (-871.5, 884.0, 1.5),     78.0, "cut_ortho", ("z_band", -0.2, 3.25)),
-    ("cut_02_l2_plan",                 (-871.5, 884.0, 75.0),     (-871.5, 884.0, 5.2),     78.0, "cut_ortho", ("z_band", 3.70, 6.40)),
+    ("cut_02_l2_plan",                 (-871.5, 884.0, 75.0),     (-871.5, 884.0, 5.2),     78.0, "cut_ortho", ("z_cap", 6.40)),
     ("cut_03_section_cutaway",         f_xyz(16.5, -36.0, 13.0),  f_xyz(16.5, 4.0, 4.2),    28,   "cut",       ("f_bisect", 1.8)),
 ]
 
@@ -260,7 +260,7 @@ def _apply_cutaway(cut_mode):
     for o in list(bpy.data.objects):
         if o.type != "MESH" or o.name.startswith("Audit_"):
             continue
-        if o.name == "AGD_Ext_Site_Landscape" and kind == "z_band":
+        if o.name == "AGD_Ext_Site_Landscape" and kind in ("z_band", "z_cap"):
             o.hide_render = True
             continue
         me = o.data
@@ -272,6 +272,10 @@ def _apply_cutaway(cut_mode):
                                    plane_co=(0.0, 0.0, zmax), plane_no=(0.0, 0.0, 1.0), clear_outer=True)
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
                                    plane_co=(0.0, 0.0, zmin), plane_no=(0.0, 0.0, -1.0), clear_outer=True)
+        elif kind == "z_cap":
+            zmax = cut_mode[1]
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+                                   plane_co=(0.0, 0.0, zmax), plane_no=(0.0, 0.0, 1.0), clear_outer=True)
         elif kind == "f_bisect":
             vcut = cut_mode[1]
             p_co = f_xyz(16.0, vcut, 0.0)

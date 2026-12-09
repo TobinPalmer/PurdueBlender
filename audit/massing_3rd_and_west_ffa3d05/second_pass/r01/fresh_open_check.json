@@ -1,0 +1,43 @@
+{
+  "PASS_ALL": true,
+  "asset_id": "massing_3rd_and_west_ffa3d05",
+  "sha256": "bca7c71135562f4395a31547fd5eb00cbdf10632f0049e0a9b9b719193ed1cfe",
+  "bytes": 3049895,
+  "scene": "Building_massing_3rd_and_west_ffa3d05",
+  "collection": "Asset_massing_3rd_and_west_ffa3d05",
+  "objects": 29,
+  "meshes": 7,
+  "total_faces": 114141,
+  "lights_total": 22,
+  "lights_bad": 0,
+  "packed_images": 14,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "bounds_world_min": [
+    -1427.5,
+    -113.5,
+    -0.18
+  ],
+  "bounds_world_max": [
+    -1297.5,
+    -3.5,
+    20.95
+  ],
+  "size_m": [
+    130.0,
+    110.0,
+    21.13
+  ],
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_top_groups": [],
+  "same_top_groups": [],
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 1976,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}

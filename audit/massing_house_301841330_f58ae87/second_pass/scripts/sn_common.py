@@ -153,17 +153,17 @@ def make_materials():
         "leather":     _pbr("SN_Cognac_Leather", (0.36, 0.16, 0.07), rough=0.36, coat=0.25),
         "linen":       _pbr("SN_Crisp_Linen", (0.88, 0.87, 0.84), rough=0.84),
         "rug_navy":    _pbr("SN_Area_Rug", (0.12, 0.16, 0.24), rough=0.92),
-        "rug_gold":    _pbr("SN_Area_Rug_Warm", (0.46, 0.16, 0.12), rough=0.92),
+        "rug_gold":    _pbr("SN_Area_Rug_Warm", (0.30, 0.23, 0.10), rough=0.92),
         "porcelain":   _pbr("SN_Porcelain", (0.92, 0.92, 0.90), rough=0.10, coat=0.4),
         "granite":     _pbr("SN_Granite_Top", (0.18, 0.19, 0.21), rough=0.22, coat=0.3),
-        "stainless":   _pbr("SN_Stainless", (0.72, 0.74, 0.76), rough=0.24, metal=0.92),
+        "stainless":   _pbr("SN_Stainless", (0.62, 0.65, 0.68), rough=0.22, metal=0.95),
         "chrome":      _pbr("SN_Chrome", (0.86, 0.88, 0.90), rough=0.08, metal=0.98),
         "brass":       _pbr("SN_Brass", (0.78, 0.58, 0.20), rough=0.22, metal=0.94),
         "mirror":      _pbr("SN_Mirror", (0.94, 0.96, 0.98), rough=0.015, metal=1.0),
         "black_mat":   _pbr("SN_Matte_Black", (0.04, 0.04, 0.05), rough=0.45),
-        "kart_red":    _pbr("SN_Kart_Red", (0.68, 0.07, 0.06), rough=0.24, coat=0.45),
+        "kart_red":    _pbr("SN_Kart_Red", (0.36, 0.018, 0.015), rough=0.16, metal=0.15, coat=0.85),
         "billiard":    _pbr("SN_Billiard_Felt", (0.06, 0.28, 0.16), rough=0.88),
-        "banker_grn":  _pbr("SN_Banker_Glass", (0.04, 0.36, 0.14), rough=0.14, coat=0.5, emit=(0.06, 0.42, 0.16), emit_str=0.85),
+        "banker_grn":  _pbr("SN_Banker_Glass", (0.015, 0.18, 0.06), rough=0.12, coat=0.60, emit=(0.04, 0.28, 0.09), emit_str=0.45),
         "book_red":    _pbr("SN_Book_Red", (0.46, 0.08, 0.07), rough=0.68),
         "book_gold":   _pbr("SN_Book_Gold", (0.72, 0.54, 0.14), rough=0.62),
         "book_green":  _pbr("SN_Book_Green", (0.08, 0.28, 0.14), rough=0.68),
@@ -185,7 +185,16 @@ def make_materials():
         "tex_donor":   _tex_mat("SN_Tex_Donor", "sn_donor_plaque.png", rough=0.30, bump=0.0, use_uv=True),
         "tex_purdue":  _tex_mat("SN_Tex_Purdue", "sn_purdue_art.png", rough=0.35, bump=0.0, use_uv=True),
         "tex_wb":      _tex_mat("SN_Tex_Whiteboard", "sn_whiteboard.png", rough=0.20, bump=0.0, use_uv=True),
+        "tex_gp":      _tex_mat("SN_Tex_GP_Banner", "sn_gp_banner.png", rough=0.38, bump=0.0, use_uv=True),
+        "tex_sheet":   _tex_mat("SN_Tex_Sheet_Music", "sn_sheet_music.png", rough=0.65, bump=0.0, use_uv=True),
+        "tex_laptop":  _tex_mat("SN_Tex_Laptop_UI", "sn_laptop_ui.png", rough=0.18, bump=0.0, use_uv=True),
     }
+    # Subtle self-illumination on laptop UI screens so Purdue Brightspace glows softly in 3F Study Room & suites!
+    lt_nt = mats["tex_laptop"].node_tree
+    lt_tex = next(n for n in lt_nt.nodes if n.type == "TEX_IMAGE")
+    lt_bsdf = next(n for n in lt_nt.nodes if n.type == "BSDF_PRINCIPLED")
+    lt_nt.links.new(lt_tex.outputs["Color"], lt_bsdf.inputs["Emission Color"])
+    lt_bsdf.inputs["Emission Strength"].default_value = 0.55
     return mats
 
 class MeshBuilder:

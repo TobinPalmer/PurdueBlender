@@ -213,25 +213,27 @@ def build_exterior(M, coll):
     p_fl3 = f_xy(13.25, 0.02)
     l2_slab_poly = ensure_ccw([raw_ring[0], p_fl0, p_fl1, p_fl2, p_fl3, p_sun_se_back] + raw_ring[6:])
     mg_shell.prism(offset_poly_inward(l2_slab_poly, 0.16), Z_L2 - SLAB_T, Z_L2, "concrete", top_mat_key="carpet_corr")
-    # L2 flat white-TPO roof deck over all rear wings + ceiling deck under pitched front roof
-    mg_roof.prism(l2_poly, Z_EAVE - 0.22, Z_EAVE, "tpo_roof")
-    # Rear wings raised white-TPO roof deck (v >= 8.8) -> 7.20 m with crisp 7.76 m parapets!
+    # L2 & Rear flat white-TPO roof decks inset 0.18 m strictly INSIDE exterior stucco walls (ZERO coplanar zebra stripes!)
+    mg_roof.prism(offset_poly_inward(l2_poly, 0.18), Z_EAVE - 0.22, Z_EAVE, "tpo_roof")
     rear_poly = ensure_ccw([f_xy(0.0, 8.8), f_xy(33.2, 8.8)] + raw_ring[10:29])
-    mg_roof.prism(rear_poly, Z_EAVE - 0.05, Z_REAR_ROOF, "tpo_roof")
+    mg_roof.prism(offset_poly_inward(rear_poly, 0.18), Z_EAVE - 0.05, Z_REAR_ROOF, "tpo_roof")
 
-    # 1-Story Flat-Roofed SW Sunroom Pavilion Roof & Parapet (u = 13.28..23.45, v = -4.30..0.05)
-    sun_poly = ensure_ccw([f_xy(13.28, 0.05), f_xy(13.28, -4.25), f_xy(23.45, -4.32), f_xy(23.40, 0.05)])
+    # 1-Story Flat-Roofed SW Sunroom Pavilion Roof & Parapet (inset roof deck 0.18 m + mitered corner caps!)
+    sun_poly = ensure_ccw([f_xy(13.46, 0.02), f_xy(13.46, -4.08), f_xy(23.27, -4.15), f_xy(23.22, 0.02)])
     mg_roof.prism(sun_poly, Z_SUN_ROOF - 0.24, Z_SUN_ROOF, "tpo_roof")
-    # Parapet wall around 3 exposed edges of Sunroom (NW, SW, SE)
     sun_edges = [(f_xy(13.28, 0.02), f_xy(13.28, -4.25)),
                  (f_xy(13.28, -4.25), f_xy(23.45, -4.32)),
                  (f_xy(23.45, -4.32), f_xy(23.40, -2.30))]
     for pa, pb in sun_edges:
-        mg_shell.wall_seg_with_openings(pa, pb, Z_SUN_ROOF - 0.08, Z_SUN_PARAPET - 0.08, 0.30, [], "stucco")
+        mg_shell.wall_seg_with_openings(pa, pb, Z_SUN_ROOF - 0.12, Z_SUN_PARAPET - 0.06, 0.32, [], "stucco")
         L, ux, uy, inx, iny = _edge_unit(pa, pb)
         rz = math.atan2(uy, ux)
         mx, my = 0.5 * (pa[0] + pb[0]), 0.5 * (pa[1] + pb[1])
-        mg_trim.box(mx + inx * 0.14, my + iny * 0.14, Z_SUN_PARAPET - 0.03, L + 0.14, 0.38, 0.10, "stucco_trim", rz=rz)
+        # Non-overlapping coping rail + slightly proud corner pier caps (ZERO coplanar black corners!)
+        mg_trim.box(mx + inx * 0.15, my + iny * 0.15, Z_SUN_PARAPET - 0.015, max(0.10, L - 0.16), 0.42, 0.10, "stucco_trim", rz=rz)
+        mg_trim.box(pa[0] + inx * 0.15, pa[1] + iny * 0.15, Z_SUN_PARAPET - 0.005, 0.46, 0.46, 0.125, "stucco_trim", rz=rz)
+        if pb == sun_edges[-1][1]:
+            mg_trim.box(pb[0] + inx * 0.15, pb[1] + iny * 0.15, Z_SUN_PARAPET - 0.005, 0.46, 0.46, 0.125, "stucco_trim", rz=rz)
 
     # 2. Level 1 Exterior Stucco Walls + True 3D Recessed Windows (100% Exact FID 757 Shell!)
     n1 = len(l1_poly)
@@ -296,6 +298,11 @@ def build_exterior(M, coll):
             mg_shell.wall_seg_with_openings(p0, p1, 0.0, Z_SUN_ROOF, EXT_WALL_T, ops, "stucco", inner_mat_key="wall_greige")
             continue
 
+        # Special Case C2: SE Return Wall of Sunroom (u ~ 23.4, v = -4.3..-2.3 -> solid greige wall up to Z_SUN_ROOF!)
+        if 22.8 < mu < 24.0 and -4.5 < mv < -2.0 and L < 3.0:
+            mg_shell.wall_seg_with_openings(p0, p1, 0.0, Z_SUN_ROOF, EXT_WALL_T, [], "stucco", inner_mat_key="wall_greige")
+            continue
+
         # Special Case D: NW End Pediment Wall (V29->V00) & SW Left Pediment Wall (V00->V01): solid monumental stucco under ΑΓΔ!
         if (mu < 0.5 and 0.0 < mv < 9.2) or (0.0 < mu < 8.2 and -0.5 < mv < 0.5):
             # Solid stucco on left pediment bay, twin low windows only on SW bay (matching gsv_01!)
@@ -324,6 +331,7 @@ def build_exterior(M, coll):
 
     # 3. Level 2 Exterior Stucco Walls + Windows + Rear Parapets (Exact L2 Outline!)
     n2 = len(l2_poly)
+    capped_rear_verts = set()
     for i in range(n2):
         p0, p1 = l2_poly[i], l2_poly[(i + 1) % n2]
         L, ux, uy, inx, iny = _edge_unit(p0, p1)
@@ -336,7 +344,23 @@ def build_exterior(M, coll):
         z_top = Z_REAR_PARAPET if is_rear else Z_EAVE
         mg_shell.box(p0[0] + inx * 0.17, p0[1] + iny * 0.17, 0.5 * (H_L1 + z_top), 0.38, 0.38, z_top - H_L1, "stucco", rz=rz)
         if is_rear:
-            mg_trim.box(mx + inx * 0.15, my + iny * 0.15, Z_REAR_PARAPET + 0.04, L + 0.14, 0.42, 0.10, "stucco_trim", rz=rz)
+            # Non-overlapping parapet coping rail + ONE proud limestone pier cap per corner vertex (ZERO coplanar black squares!)
+            mg_trim.box(mx + inx * 0.16, my + iny * 0.16, Z_REAR_PARAPET + 0.032, max(0.10, L - 0.22), 0.44, 0.10, "stucco_trim", rz=rz)
+            for vp in (p0, p1):
+                vk = (round(vp[0], 2), round(vp[1], 2))
+                if vk not in capped_rear_verts:
+                    capped_rear_verts.add(vk)
+                    mg_trim.box(vp[0] + inx * 0.16, vp[1] + iny * 0.16, Z_REAR_PARAPET + 0.048, 0.48, 0.48, 0.132, "stucco_trim", rz=rz)
+
+        # Special Case: SE Front 2F Wall V06->V07 (u=23.39..33.25, v=-2.30) -> 2 centered suite windows clear of u=28.0 partition!
+        if 23.0 < mu < 33.5 and -2.8 < mv < -1.8 and L > 8.0:
+            ops = []
+            for tc in (2.30, 7.05):
+                hw = 0.62
+                ops.append((tc - hw, tc + hw, Z_L2 + 0.95, Z_L2 + 2.45))
+                _add_window_assembly(mg_trim, mg_glass, p0, ux, uy, inx, iny, tc - hw, tc + hw, Z_L2 + 0.95, Z_L2 + 2.45, hopper=True)
+            mg_shell.wall_seg_with_openings(p0, p1, H_L1, z_top, EXT_WALL_T, ops, "stucco", inner_mat_key="wall_cream")
+            continue
 
         # Special Case: Long SW Front 2F Wall (V00 -> (23.39, 0.02), L = 23.39 m) — matches gsv_01/02/03 1:1!!
         if -0.5 < mv < 0.6 and L > 18.0:
@@ -411,12 +435,22 @@ def build_exterior(M, coll):
     mg_trim.cyl(lpx, lpy, 0.0, 2.45, 0.055, "charcoal", segs=10)
     mg_trim.sphere(lpx, lpy, 2.60, 0.18, 0.18, 0.20, "lamp_glow", segs=14, rings=10)
 
-    # 6. Rooftop Mechanical / Stair Penthouse (matches gsv_03 & 2018 3DEP LiDAR 11.9m!) + Clean HVAC Condensers
+    # 6. Rooftop Mechanical / Stair Penthouse (gsv_03 & LiDAR!) + Louvered Fan-Shrouded Rooftop HVAC Condensers
     mg_roof.fbox_mm(6.0, 17.0, Z_REAR_ROOF - 0.10, 11.4, 22.8, 10.65, "stucco")
     mg_roof.fbox_mm(5.88, 16.88, 10.62, 11.52, 22.92, 10.76, "stucco_trim")
     for (hu, hv, sx, sy, sh) in ((16.5, 22.0, 2.4, 1.8, 1.15), (24.0, 14.5, 2.2, 1.7, 1.05), (24.5, 32.5, 1.9, 1.5, 0.95)):
         mg_roof.fbox(hu, hv, Z_REAR_ROOF + sh * 0.5, sx, sy, sh, "steel")
-        mg_roof.fbox(hu, hv, Z_REAR_ROOF + sh + 0.04, sx - 0.3, sy - 0.3, 0.08, "black_metal")
+        mg_roof.fbox(hu, hv, Z_REAR_ROOF + sh + 0.03, sx + 0.06, sy + 0.06, 0.06, "charcoal")
+        # Dark louver grille slots on all 4 sides + circular brushed-steel fan shroud on top!
+        for k in range(3):
+            lz = Z_REAR_ROOF + 0.25 + k * 0.26
+            mg_roof.fbox(hu, hv - sy * 0.505, lz, sx - 0.34, 0.02, 0.12, "charcoal")
+            mg_roof.fbox(hu, hv + sy * 0.505, lz, sx - 0.34, 0.02, 0.12, "charcoal")
+            mg_roof.fbox(hu - sx * 0.505, hv, lz, 0.02, sy - 0.34, 0.12, "charcoal")
+            mg_roof.fbox(hu + sx * 0.505, hv, lz, 0.02, sy - 0.34, 0.12, "charcoal")
+        hx, hy = f_xy(hu, hv)
+        mg_roof.cyl(hx, hy, Z_REAR_ROOF + sh + 0.05, Z_REAR_ROOF + sh + 0.16, min(sx, sy) * 0.34, "charcoal", segs=16)
+        mg_roof.cyl(hx, hy, Z_REAR_ROOF + sh + 0.06, Z_REAR_ROOF + sh + 0.17, min(sx, sy) * 0.26, "black_metal", segs=16)
 
     # 7. Site Lawn, Curved Asphalt Entry Drive, Limestone AGD Monument Sign, Red Photo Chair & Organic Landscaping!
     mg_site.fbox(13.5, 13.0, -0.055, 58.0, 62.0, 0.03, "grass")
@@ -451,13 +485,23 @@ def build_exterior(M, coll):
             p3 = (fx - ca_m * w2, fy - sa_m * w2, 1.06 + h2)
         mg_site.quad_uv(p0, p1, p2, p3, "tex_monument")
 
-    # Iconic Oversized Crimson-Red Wooden Alpha Gamma Delta Photo Chair on front lawn (gsv_01 & gsv_02!)
+    # Iconic Oversized Slatted Crimson-Red Wooden Adirondack AGD Photo Chair on front lawn (gsv_01!)
     rcu, rcv = 4.5, -5.2
-    mg_site.fbox(rcu, rcv, 0.72, 2.10, 1.15, 0.12, "red_door")       # seat deck
-    mg_site.fbox(rcu, rcv + 0.50, 1.45, 2.10, 0.12, 1.45, "red_door") # tall slatted backrest
-    for side in (-0.98, 0.98):
-        mg_site.fbox(rcu + side, rcv, 0.36, 0.14, 1.15, 0.72, "red_door")
-        mg_site.fbox(rcu + side, rcv + 0.05, 1.05, 0.18, 1.25, 0.10, "red_door")
+    # 5 individual slatted wooden seat boards + front/back aprons + 4 grounded legs w/ side stretcher rails
+    for si in range(5):
+        mg_site.fbox(rcu, rcv - 0.44 + si * 0.22, 0.72 - si * 0.025, 1.96, 0.17, 0.055, "red_door")
+    # 7 individual vertical slatted backrest boards w/ arched Adirondack silhouette + 2 horizontal back cleats!
+    for bi in range(7):
+        du = -0.78 + bi * 0.26
+        bh = 1.48 - abs(bi - 3) * 0.08
+        mg_site.fbox(rcu + du, rcv + 0.54, 0.64 + bh * 0.5, 0.19, 0.055, bh, "red_door")
+    mg_site.fbox(rcu, rcv + 0.60, 1.05, 1.90, 0.06, 0.10, "red_door")
+    mg_site.fbox(rcu, rcv + 0.60, 1.72, 1.82, 0.06, 0.10, "red_door")
+    for side in (-0.96, 0.96):
+        mg_site.fbox(rcu + side, rcv - 0.42, 0.54, 0.12, 0.14, 1.08, "red_door")       # front vertical arm posts
+        mg_site.fbox(rcu + side, rcv + 0.48, 0.36, 0.12, 0.14, 0.72, "red_door")       # rear legs
+        mg_site.fbox(rcu + side, rcv + 0.03, 0.40, 0.09, 0.96, 0.12, "red_door")       # lower side stretcher rails
+        mg_site.fbox(rcu + side, rcv + 0.08, 1.08, 0.24, 1.24, 0.065, "red_door")      # wide paddle armrests
 
     # Mature Multi-Branch Deciduous Campus Trees (strictly clear of building & hero camera sightlines!)
     trees = [

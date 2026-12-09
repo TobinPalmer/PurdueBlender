@@ -157,18 +157,18 @@ def make_arch_glass():
 
 
 def make_frosted_glass():
-    """Acid-etched frosted privacy glass for restrooms & suite bathrooms."""
+    """Acid-etched milky frosted privacy glass for restrooms & suite bathrooms (zero clear-sky read)."""
     m, nt, bsdf, _ = _new_mat("Hill_Frosted_Glass")
-    bsdf.inputs["Base Color"].default_value = srgb(0.86, 0.90, 0.92)
-    bsdf.inputs["Roughness"].default_value = 0.38
+    bsdf.inputs["Base Color"].default_value = srgb(0.90, 0.92, 0.94)
+    bsdf.inputs["Roughness"].default_value = 0.62
     if "Transmission Weight" in bsdf.inputs:
-        bsdf.inputs["Transmission Weight"].default_value = 0.72
+        bsdf.inputs["Transmission Weight"].default_value = 0.42
     if "IOR" in bsdf.inputs:
-        bsdf.inputs["IOR"].default_value = 1.48
+        bsdf.inputs["IOR"].default_value = 1.50
     return m
 
 
-def make_image_mat(name, filename, emission=0.35, rough=0.32):
+def make_image_mat(name, filename, emission=0.35, rough=0.32, tile=False, use_alpha=False, metal=0.0):
     """Load & pack a 2x-supersampled RGBA texture onto a Principled material."""
     m, nt, bsdf, _ = _new_mat(name)
     path = os.path.join(TEX_DIR, filename)
@@ -179,9 +179,12 @@ def make_image_mat(name, filename, emission=0.35, rough=0.32):
         pass
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = img
-    tex.extension = "CLIP"
+    tex.extension = "REPEAT" if tile else "CLIP"
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if use_alpha:
+        nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
     bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
     if emission > 0 and "Emission Color" in bsdf.inputs:
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
         bsdf.inputs["Emission Strength"].default_value = emission
@@ -212,8 +215,9 @@ def build_all_materials():
         "brushed_silver": make_pbr("Hill_Brushed_Silver", (0.82, 0.84, 0.86), rough=0.22, metal=0.92),
         "purdue_gold": make_pbr("Hill_Purdue_Gold", (0.81, 0.72, 0.55), rough=0.26, metal=0.85),
         "epdm_roof": make_pbr("Hill_EPDM_Roof", (0.18, 0.18, 0.19), rough=0.86, noise_scale=3.0, noise_var=0.18),
+        "tpo_roof_white": make_pbr("Hill_TPO_Roof_White", (0.78, 0.79, 0.79), rough=0.72, noise_scale=2.2, noise_var=0.14),
         "hvac_white": make_pbr("Hill_HVAC_White", (0.78, 0.80, 0.82), rough=0.42, metal=0.25),
-        "paver_plaza": make_pbr("Hill_Paver_Plaza", (0.68, 0.66, 0.62), rough=0.82, noise_scale=6.0, noise_var=0.16, bump_strength=0.08),
+        "paver_plaza": make_pbr("Hill_Paver_Plaza", (0.72, 0.70, 0.66), rough=0.80, noise_scale=6.0, noise_var=0.14, bump_strength=0.06),
         "paver_brick": make_purdue_brick("Hill_Paver_Brick", (0.46, 0.22, 0.17), (0.36, 0.17, 0.13), (0.54, 0.50, 0.46), scale=3.5),
         "mulch_soil": make_pbr("Hill_Mulch", (0.18, 0.12, 0.08), rough=0.95, noise_scale=12.0, noise_var=0.25),
         "glass_arch": make_arch_glass(),
@@ -225,17 +229,20 @@ def build_all_materials():
         "int_wall_slate": make_pbr("Hill_Int_Wall_Slate", (0.20, 0.22, 0.25), rough=0.70),
         "ceiling_white": make_pbr("Hill_Ceiling_White", (0.90, 0.89, 0.87), rough=0.82),
         "oak_wood": make_pbr("Hill_Oak_Wood", (0.62, 0.44, 0.26), rough=0.40, noise_scale=8.0, noise_var=0.20),
+        "oak_floor": make_image_mat("Hill_Oak_Floor", "hill_oak_planks.png", emission=0.0, rough=0.38, tile=True),
         "walnut_wood": make_pbr("Hill_Walnut_Wood", (0.26, 0.16, 0.10), rough=0.34, noise_scale=6.0, noise_var=0.18),
+        "charred_log": make_pbr("Hill_Charred_Log", (0.12, 0.08, 0.06), rough=0.92, noise_scale=16.0, noise_var=0.30, bump_strength=0.26),
+        "limestone_hearth": make_purdue_brick("Hill_Limestone_Hearth", (0.76, 0.72, 0.64), (0.66, 0.62, 0.54), (0.52, 0.49, 0.44), scale=2.2),
         "ebony_piano": make_pbr("Hill_Ebony_Piano", (0.04, 0.04, 0.045), rough=0.08, coat=0.95),
         "ivory_keys": make_pbr("Hill_Ivory_Keys", (0.94, 0.93, 0.89), rough=0.18),
-        "terrazzo_floor": make_pbr("Hill_Terrazzo_Floor", (0.72, 0.69, 0.64), rough=0.26, noise_scale=16.0, noise_var=0.20),
-        "lobby_tile": make_pbr("Hill_Lobby_Tile", (0.58, 0.55, 0.50), rough=0.30, noise_scale=10.0, noise_var=0.16),
+        "terrazzo_floor": make_image_mat("Hill_Terrazzo_Floor", "hill_terrazzo_floor.png", emission=0.0, rough=0.24, tile=True),
+        "lobby_tile": make_image_mat("Hill_Lobby_Tile", "hill_terrazzo_floor.png", emission=0.0, rough=0.28, tile=True),
         "carpet_corridor": make_pbr("Hill_Carpet_Corridor", (0.28, 0.29, 0.32), rough=0.92, noise_scale=22.0, noise_var=0.16),
         "carpet_dorm": make_pbr("Hill_Carpet_Dorm", (0.44, 0.41, 0.37), rough=0.92, noise_scale=20.0, noise_var=0.14),
         "carpet_datamine": make_pbr("Hill_Carpet_DataMine", (0.22, 0.26, 0.30), rough=0.90, noise_scale=18.0, noise_var=0.16),
         "kitchen_tile": make_purdue_brick("Hill_Kitchen_Tile", (0.46, 0.25, 0.19), (0.40, 0.21, 0.16), (0.28, 0.26, 0.25), scale=6.0),
         "subway_tile": make_purdue_brick("Hill_Subway_Tile", (0.90, 0.91, 0.90), (0.85, 0.87, 0.86), (0.58, 0.60, 0.62), scale=7.5),
-        "bath_tile": make_purdue_brick("Hill_Bath_Tile", (0.72, 0.74, 0.76), (0.66, 0.68, 0.70), (0.48, 0.50, 0.52), scale=6.5),
+        "bath_tile": make_image_mat("Hill_Bath_Tile", "hill_ceramic_floor.png", emission=0.0, rough=0.30, tile=True),
         "counter_granite": make_pbr("Hill_Counter_Granite", (0.24, 0.23, 0.22), rough=0.18, noise_scale=24.0, noise_var=0.26),
         "stainless": make_pbr("Hill_Stainless", (0.76, 0.78, 0.80), rough=0.24, metal=0.92),
         "porcelain_white": make_pbr("Hill_Porcelain", (0.94, 0.94, 0.93), rough=0.12, coat=0.6),
@@ -248,18 +255,24 @@ def build_all_materials():
         "upholstery_crimson": make_pbr("Hill_Upholstery_Crimson", (0.48, 0.15, 0.14), rough=0.84, noise_scale=20.0, noise_var=0.14),
         "bed_linen": make_pbr("Hill_Bed_Linen", (0.90, 0.89, 0.86), rough=0.88),
         "billiards_felt": make_pbr("Hill_Billiards_Felt", (0.12, 0.42, 0.24), rough=0.88),
+        "pingpong_blue": make_pbr("Hill_PingPong_Blue", (0.12, 0.28, 0.54), rough=0.45),
+        "food_mac": make_pbr("Hill_Food_Mac", (0.86, 0.64, 0.16), rough=0.38, noise_scale=30.0, noise_var=0.22),
+        "food_greens": make_pbr("Hill_Food_Greens", (0.20, 0.48, 0.16), rough=0.52, noise_scale=32.0, noise_var=0.28),
+        "food_roast": make_pbr("Hill_Food_Roast", (0.52, 0.26, 0.12), rough=0.42, noise_scale=26.0, noise_var=0.25),
+        "food_tomato": make_pbr("Hill_Food_Tomato", (0.72, 0.18, 0.12), rough=0.30, noise_scale=24.0, noise_var=0.20),
         "stair_concrete": make_pbr("Hill_Stair_Concrete", (0.56, 0.56, 0.55), rough=0.82),
         "light_fixture": make_emissive_fixture("Hill_Light_Fixture", (1.0, 0.93, 0.80), strength=5.0),
-        "fireplace_glow": make_emissive_fixture("Hill_Fireplace_Glow", (1.0, 0.46, 0.12), strength=7.5),
+        "fireplace_glow": make_emissive_fixture("Hill_Fireplace_Glow", (1.0, 0.42, 0.08), strength=8.5),
 
         # Foliage
         "bark_wood": make_pbr("Hill_Bark_Wood", (0.28, 0.20, 0.14), rough=0.90, noise_scale=10.0, noise_var=0.25),
-        "birch_bark": make_pbr("Hill_Birch_Bark", (0.76, 0.72, 0.64), rough=0.78, noise_scale=14.0, noise_var=0.35),
+        "birch_bark": make_pbr("Hill_Birch_Bark", (0.48, 0.40, 0.32), rough=0.84, noise_scale=14.0, noise_var=0.35),
         "foliage_dark": make_pbr("Hill_Foliage_Dark", (0.12, 0.28, 0.11), rough=0.68, noise_scale=12.0, noise_var=0.22),
-        "foliage_mid": make_pbr("Hill_Foliage_Mid", (0.20, 0.38, 0.14), rough=0.65, noise_scale=12.0, noise_var=0.22),
-        "foliage_gold": make_pbr("Hill_Foliage_Gold", (0.52, 0.46, 0.16), rough=0.68, noise_scale=12.0, noise_var=0.22),
+        "foliage_mid": make_pbr("Hill_Foliage_Mid", (0.22, 0.42, 0.14), rough=0.65, noise_scale=12.0, noise_var=0.22),
+        "foliage_gold": make_pbr("Hill_Foliage_Gold", (0.42, 0.52, 0.16), rough=0.68, noise_scale=12.0, noise_var=0.22),
 
-        # Packed 2x-Supersampled RGBA Signage & Screen Textures (12/12 packed!)
+        # Packed 2x-Supersampled RGBA Signage, Screen & Architectural Textures
+        "tex_canopy_sign": make_image_mat("Hill_Tex_CanopySign", "hill_canopy_sign_alpha.png", emission=0.0, rough=0.24, use_alpha=True, metal=0.88),
         "tex_dining_sign": make_image_mat("Hill_Tex_DiningSign", "hill_dining_sign_main.png", emission=0.25),
         "tex_menu_safebytes": make_image_mat("Hill_Tex_MenuSafeBytes", "hill_menu_safebytes.png", emission=0.65),
         "tex_menu_comfort": make_image_mat("Hill_Tex_MenuComfort", "hill_menu_comfort.png", emission=0.65),
@@ -272,5 +285,9 @@ def build_all_materials():
         "tex_monitor_desk": make_image_mat("Hill_Tex_MonDesk", "hill_monitor_desk.png", emission=0.85),
         "tex_campus_art": make_image_mat("Hill_Tex_CampusArt", "hill_art_purdue_campus.png", emission=0.05),
         "tex_suite_plaque": make_image_mat("Hill_Tex_SuitePlaque", "hill_suite_door_plaques.png", emission=0.10),
+        "tex_sheet_music": make_image_mat("Hill_Tex_SheetMusic", "hill_sheet_music.png", emission=0.05, rough=0.60),
+        "tex_laundry_sign": make_image_mat("Hill_Tex_LaundrySign", "hill_laundry_sign.png", emission=0.20),
+        "tex_music_poster": make_image_mat("Hill_Tex_MusicPoster", "hill_music_poster.png", emission=0.08),
+        "tex_whiteboard_datamine": make_image_mat("Hill_Tex_WhiteboardDM", "hill_whiteboard_datamine.png", emission=0.08, rough=0.22),
     }
     return mats

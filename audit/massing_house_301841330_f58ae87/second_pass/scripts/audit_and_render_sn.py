@@ -256,7 +256,7 @@ SHOTS = [
     ("int_04_f1_dining_pin_room.png",   "int", ( -5.5,   1.9,  1.65),(  1.8,  -1.2,  1.35), 20.0,  35.0),
     ("int_05_f1_commercial_kitchen.png","int", ( 12.6,   4.8,  1.65),(  7.2,   9.4,  1.35), 21.0,  35.0),
     ("int_06_f1_bum_room_billiards.png","int", (  5.4,  -6.4,  1.65),(  9.4,   0.2,  1.35), 21.0,  35.0),
-    ("int_07_f1_grand_prix_shop.png",   "int", (  8.2,  -2.2,  1.60),( 11.8,  -6.0,  1.05), 21.0,  35.0),
+    ("int_07_f1_grand_prix_shop.png",   "int", (  8.1,  -2.1,  1.60),( 11.4,  -6.3,  1.15), 20.0,  35.0),
     ("int_08_f2_hallway_corridor.png",  "int", ( -9.6,   0.15, 5.15),(  3.5,   0.15, 4.95), 21.0,  35.0),
     ("int_09_f2_communal_bath.png",     "int", ( 10.6,   2.2,  5.15),( 11.4,  -1.4,  4.65), 19.0,  35.0),
     # Batch 3: F2 Suites, F3 Study Room + 3 Floorplan Cutaways (6 shots)

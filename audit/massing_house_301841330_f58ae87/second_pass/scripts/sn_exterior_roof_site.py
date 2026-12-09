@@ -42,28 +42,51 @@ def _add_wall_dormer_pediment(mb, axis, c_face, s_ctr, out_side="+", half_w=1.08
         mb.quad(pt(c_f, s1, z_base), pt(c_fo, s1 + 0.12, z_base - 0.02), pt(c_fo, s_ctr, z_peak + 0.09), pt(c_f, s_ctr, z_peak), "white_trim")
 
 def _add_organic_shrub(mb, cu, cv, z0, rad=0.82, h=0.95, seed=1):
-    """Lush dense multi-frond 3D evergreen foundation shrub mound (84 varied 3-hue fronds + mulch bed)."""
+    """Lush dense rounded dark-green evergreen foundation hedge mound (sculpted foliage core + 115 3-hue clusters!)."""
     rng = random.Random(seed)
-    dz_m = (seed % 5) * 0.0035
-    mb.cyl_z(cu, cv, z0 - 0.015 + dz_m, z0 + 0.030 + dz_m, rad * 0.56, rad * 0.46, segs=12, mk="walnut")
-    mb.cyl_z(cu, cv, z0 + 0.032 + dz_m, z0 + h * 0.42, 0.065, 0.035, segs=6, mk="walnut")
-    for i in range(84):
+    # Dense organic multi-lobe dark evergreen core grounding the hedge solidly to grade (zero bare brown mulch disc!)
+    for oi, (du, dv, dz, rx, rz, mk_c) in enumerate([
+        (0.0, 0.0, 0.44, 0.84, 0.56, "foliage_dk"),
+        ( 0.28 * rad,  0.16 * rad, 0.36, 0.58, 0.46, "foliage_mid"),
+        (-0.26 * rad, -0.14 * rad, 0.38, 0.60, 0.48, "foliage_dk"),
+        ( 0.10 * rad, -0.24 * rad, 0.42, 0.54, 0.46, "foliage_mid"),
+        (-0.14 * rad,  0.22 * rad, 0.52, 0.52, 0.44, "foliage_dk"),
+    ]):
+        # Squashed organic ellipsoid dome (rx horizontal, rz vertical)
+        ru, rv = rad * rx, h * rz
+        n_s, n_r = 10, 6
+        ring_vs = []
+        for r_i in range(1, n_r):
+            phi = math.pi * r_i / n_r
+            sp, cp = math.sin(phi), math.cos(phi)
+            ring_vs.append([(cu + du + ru * sp * math.cos(2 * math.pi * s / n_s),
+                             cv + dv + ru * sp * math.sin(2 * math.pi * s / n_s),
+                             max(z0 + 0.01, z0 + h * dz + rz * h * cp)) for s in range(n_s)])
+        top = (cu + du, cv + dv, z0 + h * dz + rz * h)
+        bot = (cu + du, cv + dv, max(z0 + 0.005, z0 + h * dz - rz * h))
+        for s in range(n_s):
+            s2 = (s + 1) % n_s
+            mb.poly([top, ring_vs[0][s], ring_vs[0][s2]], mk_c)
+            mb.poly([bot, ring_vs[-1][s2], ring_vs[-1][s]], mk_c)
+            for r_i in range(len(ring_vs) - 1):
+                mb.quad(ring_vs[r_i][s], ring_vs[r_i + 1][s], ring_vs[r_i + 1][s2], ring_vs[r_i][s2], mk_c)
+    for i in range(115):
         ang = rng.uniform(0, 2 * math.pi)
-        el = rng.uniform(0.06, 0.94)
-        rr = rad * (0.28 + 0.72 * math.sin(el * math.pi)) * rng.uniform(0.45, 1.04)
-        zz = z0 + 0.06 + el * h * 0.90
+        el = rng.uniform(0.04, 0.96)
+        rr = rad * (0.48 + 0.52 * math.sin(el * math.pi)) * rng.uniform(0.68, 1.08)
+        zz = z0 + 0.06 + el * h * 0.92
         lu = cu + rr * math.cos(ang); lv = cv + rr * math.sin(ang)
-        sz = rng.uniform(0.14, 0.25)
+        sz = rng.uniform(0.16, 0.27)
         mk = ("foliage_dk", "foliage_mid", "foliage_lt")[i % 3]
         ca, sa = math.cos(ang), math.sin(ang)
-        p0 = (lu - sz * ca, lv - sz * sa, zz - sz * 0.30)
-        p1 = (lu - sz * 0.60 * sa, lv + sz * 0.60 * ca, zz + sz * 0.16)
-        p2 = (lu + sz * ca, lv + sz * sa, zz + sz * 0.56)
-        p3 = (lu + sz * 0.60 * sa, lv - sz * 0.60 * ca, zz + sz * 0.16)
+        p0 = (lu - sz * ca, lv - sz * sa, zz - sz * 0.28)
+        p1 = (lu - sz * 0.62 * sa, lv + sz * 0.62 * ca, zz + sz * 0.18)
+        p2 = (lu + sz * ca, lv + sz * sa, zz + sz * 0.54)
+        p3 = (lu + sz * 0.62 * sa, lv - sz * 0.62 * ca, zz + sz * 0.18)
         mb.quad(p0, p1, p2, p3, mk)
-        q0 = (lu - sz * 0.72 * sa, lv + sz * 0.72 * ca, zz - sz * 0.22)
+        q0 = (lu - sz * 0.72 * sa, lv + sz * 0.72 * ca, zz - sz * 0.20)
         q1 = (lu + sz * 0.72 * ca, lv + sz * 0.72 * sa, zz + sz * 0.22)
-        q2 = (lu + sz * 0.72 * sa, lv - sz * 0.72 * ca, zz + sz * 0.62)
+        q2 = (lu + sz * 0.72 * sa, lv - sz * 0.72 * ca, zz + sz * 0.58)
         q3 = (lu - sz * 0.72 * ca, lv - sz * 0.72 * sa, zz + sz * 0.22)
         mb.quad(q0, q1, q2, q3, mk)
 
@@ -180,27 +203,34 @@ def build_exterior_roof_and_site(mats, col, root):
         mb.box(U_E + 0.45, U_E + 1.45, hv - 0.45, hv + 0.45, 0.102, 1.15, "bronze")
         mb.box(U_E + 0.52, U_E + 1.38, hv - 0.38, hv + 0.38, 1.152, 1.20, "black_mat")
 
-    # 7. LUSH MATURE DARK-GREEN EVERGREEN FOUNDATION HEDGE MOUNDS (gsv_01..04!)
+    # 7. LUSH CONTINUOUS MATURE DARK-GREEN EVERGREEN FOUNDATION HEDGE MOUNDS (gsv_01..04!)
     shrub_locs = [
-        # Front stairs East & West hedge clusters (thick mounds matching gsv_01..02!)
-        (-5.60, V_N_M + 2.85, 0.96, 1.22, 11),
-        (-4.30, V_N_M + 3.05, 0.92, 1.18, 12),
-        (-7.10, V_N_M + 2.65, 0.88, 1.08, 13),
-        ( 1.20, V_N_M + 2.95, 0.94, 1.18, 14),
-        ( 2.60, V_N_M + 2.80, 0.92, 1.15, 15),
-        ( 3.65, V_N_M + 3.55, 0.86, 1.05, 16),
-        # East Gable front foundation hedge mound (gsv_01 left!)
-        ( 6.20, V_N_E + 1.15, 0.95, 1.20, 17),
-        ( 8.20, V_N_E + 1.20, 0.98, 1.24, 18),
-        (10.20, V_N_E + 1.15, 0.95, 1.18, 19),
-        (12.20, V_N_E + 1.15, 0.92, 1.14, 20),
-        # West NW corner & South patio flanks
-        (-11.2, V_N_M + 1.25, 0.78, 0.92, 21),
-        (-13.8, V_N_M + 1.25, 0.76, 0.88, 22),
-        (-17.4, -7.20,        0.82, 0.98, 23),
-        ( 15.2, 12.20,        0.84, 1.02, 24),
-        ( -4.8, -9.35,        0.80, 0.94, 25),
-        (  2.6, -9.35,        0.80, 0.94, 26),
+        # Continuous lush North portico West flank hedge (gsv_01 right!)
+        (-4.20, V_N_M + 3.00, 0.96, 1.24, 11),
+        (-5.25, V_N_M + 2.88, 1.00, 1.28, 12),
+        (-6.35, V_N_M + 2.75, 0.96, 1.20, 13),
+        (-7.45, V_N_M + 2.40, 0.90, 1.12, 31),
+        # Continuous lush North portico East flank hedge (gsv_01 center-left!)
+        ( 0.95, V_N_M + 2.95, 0.96, 1.22, 14),
+        ( 2.05, V_N_M + 2.82, 0.98, 1.24, 15),
+        ( 3.15, V_N_M + 2.90, 0.94, 1.18, 16),
+        ( 3.65, V_N_M + 3.85, 0.88, 1.10, 32),
+        # Continuous dense East Gable front foundation hedge mound (gsv_01 & gsv_03!)
+        ( 5.35, V_N_E + 1.18, 0.98, 1.22, 33),
+        ( 6.65, V_N_E + 1.20, 1.04, 1.28, 17),
+        ( 8.05, V_N_E + 1.22, 1.04, 1.30, 18),
+        ( 9.45, V_N_E + 1.20, 1.02, 1.26, 34),
+        (10.85, V_N_E + 1.18, 1.00, 1.24, 19),
+        (12.25, V_N_E + 1.16, 0.98, 1.22, 20),
+        (13.45, V_N_E + 1.12, 0.92, 1.14, 35),
+        # West NW front hedge & South patio flanks
+        (-10.8, V_N_M + 1.22, 0.88, 1.06, 21),
+        (-12.2, V_N_M + 1.22, 0.90, 1.08, 36),
+        (-13.7, V_N_M + 1.22, 0.86, 1.02, 22),
+        (-17.4, -7.20,        0.86, 1.04, 23),
+        ( 15.2, 12.20,        0.88, 1.06, 24),
+        ( -4.8, -9.35,        0.84, 1.00, 25),
+        (  2.6, -9.35,        0.84, 1.00, 26),
     ]
     for su, sv, sr, sh, sd in shrub_locs:
         _add_organic_shrub(mb, su, sv, 0.0, rad=sr, h=sh, seed=sd)

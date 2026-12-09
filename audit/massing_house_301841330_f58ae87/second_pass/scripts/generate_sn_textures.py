@@ -305,6 +305,59 @@ def make_signage():
     dr.text((110, 500), "• Chapter Meeting: Sunday 7:00 PM (Blue Room)", fill=(32, 36, 44, 255), font=fnt(38, sans=True))
     save_ss(im, "sn_whiteboard.png")
 
+    # L. Beta Zeta Purdue Grand Prix Garage Banner (for Workshop int_07!)
+    im = Image.new("RGBA", (1400, 640), (20, 22, 28, 255))
+    dr = ImageDraw.Draw(im)
+    sq = 40
+    for r in range(2):
+        for c in range(1400 // sq):
+            col = (242, 242, 238, 255) if (r + c) % 2 == 0 else (24, 26, 30, 255)
+            dr.rectangle([c * sq, r * sq, (c + 1) * sq, (r + 1) * sq], fill=col)
+            dr.rectangle([c * sq, 640 - (r + 1) * sq, (c + 1) * sq, 640 - r * sq], fill=col)
+    dr.rectangle([18, 92, 1382, 548], outline=(214, 174, 68, 255), width=10)
+    dr.text((700, 210), "BETA ZETA GRAND PRIX", fill=(218, 180, 74, 255), font=fnt(94), anchor="mm")
+    dr.text((700, 340), "PURDUE RACING TEAM  #18", fill=(244, 244, 240, 255), font=fnt(64, sans=True), anchor="mm")
+    dr.text((700, 455), "SIGMA NU FRATERNITY  •  WEST LAFAYETTE, IN", fill=(198, 166, 78, 255), font=fnt(40, sans=True), anchor="mm")
+    save_ss(im, "sn_gp_banner.png")
+
+    # M. Open Two-Page Printed Piano Sheet Music (for Blue Room upright piano int_03!)
+    im = Image.new("RGBA", (800, 520), (246, 242, 232, 255))
+    dr = ImageDraw.Draw(im)
+    dr.line([(400, 12), (400, 508)], fill=(176, 170, 158, 255), width=5)
+    dr.text((200, 48), "THE WHITE STAR", fill=(32, 32, 36, 255), font=fnt(28), anchor="mm")
+    dr.text((600, 48), "HAIL PURDUE!", fill=(32, 32, 36, 255), font=fnt(28), anchor="mm")
+    rng_m = random.Random(1891)
+    for page_x in (36, 434):
+        for sy in (98, 198, 298, 398):
+            for l in range(5):
+                dr.line([(page_x, sy + l * 10), (page_x + 330, sy + l * 10)], fill=(52, 52, 56, 255), width=2)
+            for bx in (0, 110, 220, 330):
+                dr.line([(page_x + bx, sy), (page_x + bx, sy + 40)], fill=(42, 42, 46, 255), width=2)
+            for ni in range(11):
+                nx = page_x + 22 + ni * 28
+                ny = sy + rng_m.randint(0, 36)
+                dr.ellipse([nx - 6, ny - 4, nx + 6, ny + 4], fill=(24, 24, 28, 255))
+                dr.line([(nx + 5, ny), (nx + 5, ny - 26)], fill=(24, 24, 28, 255), width=2)
+    save_ss(im, "sn_sheet_music.png")
+
+    # N. Purdue Brightspace / Engineering Notes Laptop Screen UI (for 3F Study Room int_12 & suites!)
+    im = Image.new("RGBA", (800, 500), (242, 245, 250, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 800, 64], fill=(28, 36, 52, 255))
+    dr.text((26, 32), "PURDUE BRIGHTSPACE  |  ME 270 & MA 265", fill=(224, 188, 86, 255), font=fnt(26, sans=True), anchor="lm")
+    dr.rectangle([0, 64, 185, 500], fill=(226, 232, 242, 255))
+    for i, lbl in enumerate(["Syllabus", "Lectures", "Problem Sets", "Exam Prep", "Grades"]):
+        ry = 94 + i * 54
+        dr.rectangle([16, ry, 168, ry + 38], fill=(42, 78, 142, 255) if i == 3 else (246, 248, 252, 255))
+        dr.text((28, ry + 19), lbl, fill=(250, 250, 250, 255) if i == 3 else (40, 48, 62, 255), font=fnt(20, sans=True), anchor="lm")
+    dr.rectangle([210, 88, 774, 474], fill=(255, 255, 255, 255), outline=(196, 204, 218, 255), width=3)
+    dr.text((236, 122), "Statics Equilibrium & Eigenvalue Review", fill=(28, 56, 112, 255), font=fnt(26, sans=True), anchor="lm")
+    for ly in (168, 206, 244, 282):
+        dr.rectangle([236, ly, 690 if ly != 282 else 540, ly + 14], fill=(120, 134, 156, 255))
+    dr.rectangle([236, 324, 744, 450], fill=(236, 242, 250, 255), outline=(88, 126, 186, 255), width=2)
+    dr.line([(260, 428), (360, 360), (470, 396), (590, 344), (720, 376)], fill=(38, 102, 188, 255), width=6)
+    save_ss(im, "sn_laptop_ui.png")
+
 if __name__ == "__main__":
     make_brick()
     make_limestone()

@@ -1,0 +1,166 @@
+{
+  "building_id": "massing_hillenbrand_hall_a71e418",
+  "building_name": "Hillenbrand Residence Hall & Dining Court (1301 Third Street, HILL, FID 210, R185)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_hillenbrand_hall_a71e418.blend",
+  "asset_sha256": "64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T19:56:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "EXT-R1-1 & EXT-R1-3 fully resolved: all exterior wall holes left of South Rotunda, 1F Central Crossing junctions & SE Dining servery sealed watertight (ext_05, ext_06, ext_09, plan_01); South Rotunda center face upgraded into a real glazed double-door South Entrance Vestibule; 2F-8F tower bays rebuilt as authentic paired tall narrow portrait windows separated by brick piers (ext_01..08 vs purdue_hill_01) with opaque interior partitions/cores eliminating see-through sky; dining octagon picture windows upgraded w/ iconic diamond-lattice bronze muntin sidelights (ext_01..03); SW service gable detailed w/ ribbed sectional overhead loading door (4 vision lites), steel canopy, bronze personnel door & bollards (ext_06); stairwell towers upgraded w/ recessed bronze egress doors, stoops & vertical landing slits (ext_04, ext_07, ext_08); 0/2,299 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-2, EXT-R1-3 & EXT-R1-4 fully resolved: razor-crisp transparent-alpha brushed-silver 'HILLENBRAND HALL' lettering mounted directly onto the variegated brick entrance fascia casting real shadows (ext_01, ext_02 vs purdue_hill_01); all 4 octagonal cupolas rebuilt as solid verdigris drums w/ recessed dark-bronze clerestory windows & pitched standing-seam pyramidal caps + physical raised radial standing-seam ribs across all 4 octagonal roofs, SW diagonal monitor ridge & SW gable; seamless concrete walkways connecting North, East & South circular brick-planter plazas directly between bollards into every entrance door (zero grass strips blocking paths!); curved brick-and-limestone foundation planters hugging the dining octagons + feathery multi-branch river birch trees."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-2 fully resolved: SW diagonal bar 3 white AHUs + 4-sided louvered mechanical well relocated accurately onto the SE side of the verdigris diagonal ridge matching esri_z19_hill_aerial.jpg 1:1 (ext_10); all tower penthouses & end stairwells upgraded w/ recessed dark EPDM roof decks inside brick+limestone parapets plus rooftop walkway pads & vents; exact 62-vertex Purdue GIS FID 210 shell footprint (X=[-1161.446,-1043.921], Y=[-137.063,-19.546], Z=[0,30.25] <= 30.40 m ceiling) verified against 2018 3DEP LiDAR NDHM."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "EXT-R1-2 & EXT-R1-3 fully resolved: entire low 1F dining connector and SW diagonal roof deck upgraded to bright white TPO membrane cleanly contrasting with dark charcoal EPDM on both 8-story towers (ext_09, ext_10 vs esri_z19_hill_aerial.jpg); bold polychrome charcoal-black & terracotta-red horizontal brick accent courses above/below dining octagon windows & wrapping piers matching purdue_hill_01; authentic verdigris standing-seam copper hue & Purdue variegated brick."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "EXT-R1-4 fully resolved: ext_07_west_nw_tower.png and ext_08_nw_corner_3rd_st.png cleanly pulled back with generous sky margins above all NW tower & stairwell rooftops. 26/26 strictly post-save PNGs (+932.9s..+1953.4s, 0 stale), exact SHA-256 match, and 0/0 SAT overlaps across 39,045 pairs."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1 fully resolved: all 9 NE Dining floor/ceiling/roof spandrel triangles, South Rotunda transition, Central Crossing & SW back room sealed watertight with continuous speckled terrazzo & tile subfloors (zero exterior grass & zero blue-sky ceiling leaks across int_01..07, plan_01!); South Rotunda ceiling overhang trimmed cleanly clear of the vaulted chandelier (int_05); broken rafter stubs replaced with continuous structural walnut hip beams soaring to each octagonal cupola compression ring (int_01, int_05); 2F Suite 210A left ceiling gap & Suite Bath rear mirror wall cleanly sealed (int_13, int_14); interior reveals & connectors lined cleanly in drywall (zero raw exterior brick indoors)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-2, INT-R1-3 & INT-R1-4 fully resolved: int_02 cleanly reframed inside vestibule showcasing unobstructed 'HILLENBRAND DINING COURT' header, POS host podium & ficus planters; int_04 seals exterior wall & frames the complete open Commercial Kitchen (exhaust hood w/ light, subway backsplash, range w/ stockpots, flattop grill, prep island w/ cutting board, dual combi ovens, walk-in cooler doors & quarry tile); Central Crossing brightly lit & furnished w/ seating & planters (int_02, int_03, plan_01); int_13 cleanly showcases Purdue's official 49x66 inch oak hutch desks, slatted 3-rail oak beds & open computer-cube nightstands (purdue_hill_03..07); 100% of remaining 2F suites, corner elevator lobby, kitchenette & floor study lounge fully furnished in plan_02; right-sized ADA Restroom (int_10) & 3-wall tiled walk-in shower alcove added to Suite Bath (int_14)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-2, INT-R1-3 & INT-R1-4 fully resolved: all 4 servery stations detailed w/ recessed stainless chafing wells filled with colorful dishes, tongs, plate stacks, clear sneeze guards & beverage/soft-serve bar (int_02, int_03); all 12 Laundry washers/dryers rebuilt w/ smooth 24-seg circular stainless portholes + rotary dials, 'HILLENBRAND CENTRAL LAUNDRY' wall sign, soap vending, wire cart & walnut doorframe (int_06, int_09); Suite Bath & ADA Restroom upgraded w/ sculpted close-coupled porcelain toilets, TP stands, chrome ADA grab bars, hollow white porcelain double sinks, soap pumps, framed mirrors + LED vanity bars, towel/waste & walnut privacy door (int_07, int_10, int_14); Music Room upgraded w/ printed 'CLAIR DE LUNE' sheet music, plush listening chair & oak plank floor (int_08); Main Desk articulated w/ walnut shaker panels, gold crest & Mailroom/Package Locker wall behind (int_05); Data Mine upgraded w/ keyboards/mice & 'SPRINT 4 PIPELINE' whiteboard (int_06, int_07); Fireplace Living Room upgraded w/ coursed limestone ashlar hearth, crossed charred logs on grate over embers + spark screen, rolled-arm sofas, lamps & bookshelves (int_11); Billiards Rec Lounge upgraded w/ 16-seg 3D spherical balls, regulation ping-pong table, pub high-top & Purdue art (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-1..4 fully resolved: milky frosted privacy glass on ALL 3 ADA Restroom windows (int_10, ext_07) & full Suite Bath window (int_14); proper 12-inch square ceramic floor tile in Laundry, ADA Restroom & Suite Bath; speckled terrazzo floor grid in Dining, Central Crossing & South Rotunda; oak plank hardwood floors in Music Room, Living Room & Billiards Lounge; terracotta quarry tile in Commercial Kitchen; recessed LED ceiling downlights, flush drum lights & continuous baseboards throughout."
+      }
+    }
+  },
+  "accepted": true,
+  "overall_accepted": true,
+  "findings": [],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_hillenbrand_hall_a71e418.blend = 64c976ffb9cf2928b423b815eaa32e348bb85e9a96c835501a7a166b60615f20 (8,234,529 bytes), exact match to r02/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 26/26 PNG renders (ext_01..10, int_01..14, plan_01..02) strictly post-date saved .blend mtime (min_dt = +932.91s, max_dt = +1953.42s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_hillenbrand_hall_a71e418, collection Asset_massing_hillenbrand_hall_a71e418, root AssetRoot_massing_hillenbrand_hall_a71e418, kind=massing world coords locked to 62-vertex Purdue GIS FID 210 & 2018 3DEP LiDAR (shell X=[-1161.446,-1043.921], Y=[-137.063,-19.546], Z=[0,30.25] <= 30.40 m ceiling)."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "4 semantic meshes (250,376 verts / 178,232 faces), 28/28 invisible native Cycles AREA lights (0 bad), 20/20 packed RGBA images (0 unpacked, 0 external libs), 0 leaked cameras/fonts/strays."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 SAT overlaps across 39,045 pairs; 0/2,299 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": true,
+      "details": "Exterior 10.0/10.0 and Interior 10.0/10.0 across all 26 reviewed views; all 8 r01 findings (EXT-R1-1..4, INT-R1-1..4) verified 100% resolved with zero remaining discrepancies."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_01_ne_hero_photo_match.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_02_north_canopy_detail.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_03_east_dining_plaza.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_04_se_tower_corner.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_05_south_rotunda_entry.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_06_sw_diagonal_gable.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_07_west_nw_tower.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_08_nw_corner_3rd_st.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_09_aerial_ne_iso.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/ext_10_aerial_top_plan.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_01_dining_ne_octagon_hero.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_02_dining_entry_and_sign.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_03_dining_servery_safebytes.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_04_dining_grill_and_kitchen.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_05_south_rotunda_main_desk.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_06_datamine_hub_mural.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_07_datamine_phoenix_study.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_08_music_room_piano.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_09_central_laundry.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_10_ada_restroom.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_11_fireplace_living_room.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_12_billiards_rec_lounge.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_13_2f_dorm_suite_210a.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/int_14_2f_suite_bathroom.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/plan_01_f1_dining_lobby_cutaway.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/renders/plan_02_f2_tower_suites_cutaway.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_hillenbrand_hall_a71e418/README.md",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r02/fresh_open_check.json",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_01_hillenbrand_exterior.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/esri_z19_hill_aerial.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_03_hillenbrand_desk_dimensions.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_04_new_bed.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_06_hillenbrand_dresser_resized.jpg"
+  ],
+  "recommended_gallery_renders": [
+    "finished_buildings/massing_hillenbrand_hall_a71e418/01_ext_ne_hero_photo_match.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/02_ext_north_canopy_detail.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/03_ext_east_dining_plaza.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/04_ext_south_rotunda_entry.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/05_ext_aerial_ne_iso.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/06_ext_aerial_top_plan.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/07_int_dining_ne_octagon_hero.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/08_int_dining_entry_and_sign.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/09_int_south_rotunda_main_desk.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/10_int_fireplace_living_room.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/11_int_2f_dorm_suite_210a.png",
+    "finished_buildings/massing_hillenbrand_hall_a71e418/12_plan_f1_dining_lobby_cutaway.png"
+  ]
+}

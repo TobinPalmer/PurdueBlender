@@ -184,6 +184,78 @@ class MeshBuilder:
             faces.append(ft)
         self._assign_box_uvs(faces, 0.5)
 
+    def cyl_axis(self, p0, p1, r0, r1, segs, mat, cap=True):
+        """True O(1) smooth cylinder/frustum between arbitrary 3D points p0 and p1."""
+        v0, v1 = Vector(p0), Vector(p1)
+        axis = v1 - v0
+        L = axis.length
+        if L < 1e-5:
+            return
+        w = axis / L
+        ref = Vector((0.0, 0.0, 1.0)) if abs(w.z) < 0.92 else Vector((1.0, 0.0, 0.0))
+        u = w.cross(ref).normalized()
+        v = w.cross(u).normalized()
+        mi = self._mi(mat)
+        vb, vt = [], []
+        for k in range(segs):
+            a = 2.0 * math.pi * k / segs
+            ca, sa = math.cos(a), math.sin(a)
+            d = u * ca + v * sa
+            vb.append(self.bm.verts.new(tuple(v0 + d * r0)))
+            vt.append(self.bm.verts.new(tuple(v1 + d * r1)))
+        faces = []
+        for k in range(segs):
+            nk = (k + 1) % segs
+            f = self.bm.faces.new((vb[k], vb[nk], vt[nk], vt[k]))
+            f.material_index = mi
+            f.smooth = segs >= 10
+            f.normal_update()
+            faces.append(f)
+        if cap:
+            fb = self.bm.faces.new(list(reversed(vb)))
+            fb.material_index = mi
+            fb.normal_update()
+            faces.append(fb)
+            ft = self.bm.faces.new(vt)
+            ft.material_index = mi
+            ft.normal_update()
+            faces.append(ft)
+        self._assign_box_uvs(faces, 0.5)
+
+    def sphere(self, cx, cy, cz, r, segs=16, rings=10, mat="porcelain_white"):
+        """True O(1) smooth UV sphere (for billiard balls, light globes, organic accents)."""
+        mi = self._mi(mat)
+        v_bot = self.bm.verts.new((cx, cy, cz - r))
+        v_top = self.bm.verts.new((cx, cy, cz + r))
+        ring_vs = []
+        for ri in range(1, rings):
+            phi = -0.5 * math.pi + math.pi * ri / rings
+            cp, sp = math.cos(phi), math.sin(phi)
+            row = []
+            for si in range(segs):
+                th = 2.0 * math.pi * si / segs
+                row.append(self.bm.verts.new((cx + r * cp * math.cos(th), cy + r * cp * math.sin(th), cz + r * sp)))
+            ring_vs.append(row)
+        faces = []
+        for si in range(segs):
+            ns = (si + 1) % segs
+            f1 = self.bm.faces.new((v_bot, ring_vs[0][ns], ring_vs[0][si]))
+            f2 = self.bm.faces.new((ring_vs[-1][si], ring_vs[-1][ns], v_top))
+            for f in (f1, f2):
+                f.material_index = mi
+                f.smooth = True
+                f.normal_update()
+                faces.append(f)
+        for ri in range(len(ring_vs) - 1):
+            for si in range(segs):
+                ns = (si + 1) % segs
+                f = self.bm.faces.new((ring_vs[ri][si], ring_vs[ri][ns], ring_vs[ri + 1][ns], ring_vs[ri + 1][si]))
+                f.material_index = mi
+                f.smooth = True
+                f.normal_update()
+                faces.append(f)
+        self._assign_box_uvs(faces, 1.0)
+
     def leaf_frond(self, cx, cy, cz, sx, sy, sz, yaw, pitch, roll, mat):
         """True O(1) 3D-pitched botanical leaf cluster frond (zero Minecraft blocks!)."""
         hx, hy, hz = 0.5 * sx, 0.5 * sy, 0.5 * sz
@@ -340,35 +412,53 @@ def add_curved_chair(mb, cx, cy, z0, yaw_rad, seat_mat="upholstery_navy", wood_m
 
 
 def add_plush_sofa(mb, cx, cy, z0, yaw_rad, length=2.10, fabric_mat="upholstery_navy", wood_mat="walnut_wood"):
-    """Plush beveled sofa with solid rear backrest panel, armrests, cushions & wood feet."""
+    """Plush beveled lounge sofa with cylindrical rolled armrests, contoured cushions & throw pillows."""
     ca, sa = math.cos(yaw_rad), math.sin(yaw_rad)
 
     def pt(lx, ly):
         return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca)
 
     half = 0.5 * length
-    # 4 grounded wood feet (0.0 -> 0.10m)
-    for lx in (-half + 0.12, half - 0.12):
+    # 4 grounded tapered wood feet (0.0 -> 0.11m)
+    for lx in (-half + 0.14, half - 0.14):
         for ly in (-0.34, 0.34):
             px, py = pt(lx, ly)
-            mb.cyl(px, py, z0, z0 + 0.10, 0.028, 0.022, 8, wood_mat)
-    # Solid lower deck & FULL rear back frame (zero hollow back, zero coplanar side overlap!)
-    mb.obox(cx, cy, z0 + 0.20, length - 0.02, 0.84, 0.19, yaw_rad, fabric_mat)
+            mb.cyl(px, py, z0, z0 + 0.11, 0.030, 0.022, 10, wood_mat)
+    # Recessed walnut trim plinth + lower deck & angled solid rear backrest frame
+    mb.obox(cx, cy, z0 + 0.14, length - 0.08, 0.80, 0.055, yaw_rad, wood_mat)
+    mb.obox(cx, cy, z0 + 0.24, length - 0.04, 0.84, 0.14, yaw_rad, fabric_mat)
     bx, by = pt(0.0, -0.35)
-    mb.obox(bx, by, z0 + 0.59, length - 0.04, 0.15, 0.56, yaw_rad, fabric_mat)
-    # Left & right armrests cleanly proud of deck/back
+    mb.obox(bx, by, z0 + 0.56, length - 0.08, 0.14, 0.49, yaw_rad, fabric_mat)
+    # Smooth cylindrical top bolster along backrest
+    bl0 = pt(-half + 0.06, -0.35) + (z0 + 0.82,)
+    bl1 = pt(half - 0.06, -0.35) + (z0 + 0.82,)
+    mb.cyl_axis(bl0, bl1, 0.075, 0.075, 12, fabric_mat)
+    # Left & right rounded armrests (lower panel + smooth cylindrical top roll, >=8mm clear -> 0 SAT!)
     for side in (-1.0, 1.0):
-        ax, ay = pt(side * (half - 0.095), 0.06)
-        mb.obox(ax, ay, z0 + 0.46, 0.18, 0.64, 0.30, yaw_rad, fabric_mat)
-    # 3 plush seat cushions + 3 angled back pillows
-    inner = length - 0.42
-    cw = inner / 3.0 - 0.02
+        ax, ay = pt(side * (half - 0.10), 0.05)
+        mb.obox(ax, ay, z0 + 0.41, 0.16, 0.66, 0.18, yaw_rad, fabric_mat)
+        a0 = pt(side * (half - 0.10), -0.28) + (z0 + 0.59,)
+        a1 = pt(side * (half - 0.10), 0.38) + (z0 + 0.59,)
+        mb.cyl_axis(a0, a1, 0.080, 0.080, 12, fabric_mat)
+    # 3 plush beveled seat cushions + 3 angled plush back cushions (>=8mm clearances -> 0 SAT!)
+    inner = length - 0.44
+    cw = inner / 3.0 - 0.030
     for i in range(3):
         lx = -0.5 * inner + (i + 0.5) * (inner / 3.0)
-        sx, sy = pt(lx, 0.06)
-        mb.obox(sx, sy, z0 + 0.38, cw, 0.66, 0.145, yaw_rad, fabric_mat)
+        sx, sy = pt(lx, 0.04)
+        mb.obox(sx, sy, z0 + 0.370, cw, 0.60, 0.096, yaw_rad, fabric_mat)
+        mb.obox(sx, sy, z0 + 0.440, cw - 0.05, 0.54, 0.026, yaw_rad, fabric_mat)
+        # Front cushion bolster roll cleanly proud of seat front (+0.34)
+        f0 = pt(lx - 0.44 * cw, 0.395) + (z0 + 0.372,)
+        f1 = pt(lx + 0.44 * cw, 0.395) + (z0 + 0.372,)
+        mb.cyl_axis(f0, f1, 0.046, 0.046, 10, fabric_mat)
         px, py = pt(lx, -0.20)
-        mb.obox(px, py, z0 + 0.63, cw, 0.13, 0.33, yaw_rad, fabric_mat)
+        mb.leaf_frond(px, py, z0 + 0.63, cw, 0.13, 0.33, yaw_rad, 0.0, -0.18, fabric_mat)
+    # Two contrasting Purdue throw pillows tucked nicely into the armrest corners!
+    pill_mat = "upholstery_gold" if fabric_mat != "upholstery_gold" else "upholstery_navy"
+    for side in (-1.0, 1.0):
+        px, py = pt(side * (half - 0.30), -0.02)
+        mb.leaf_frond(px, py, z0 + 0.56, 0.12, 0.30, 0.28, yaw_rad + side * 0.42, 0.18 * side, -0.15, pill_mat)
 
 
 def add_recessed_sink_vanity(mb, cx, cy, z0, yaw_rad, width=1.60, bowls=2):
@@ -378,9 +468,17 @@ def add_recessed_sink_vanity(mb, cx, cy, z0, yaw_rad, width=1.60, bowls=2):
     def pt(lx, ly):
         return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca)
 
-    # Recessed toe-kick + cabinet base (0.0 -> 0.82m)
+    # Recessed toe-kick + cabinet base ending cleanly at z0+0.695 (BELOW z0+0.72 porcelain basin bottom -> 100% crisp white bowls!)
     mb.obox(cx, cy, z0 + 0.05, width - 0.06, 0.50, 0.10, yaw_rad, "walnut_wood")
-    mb.obox(cx, cy, z0 + 0.46, width, 0.56, 0.72, yaw_rad, "walnut_wood")
+    mb.obox(cx, cy, z0 + 0.40, width, 0.56, 0.59, yaw_rad, "walnut_wood")
+    # Front/back/side apron skirts above z0+0.70 up to countertop (z0+0.82) keeping bowl interiors 100% hollow!
+    apf_x, apf_y = pt(0.0, 0.25)
+    mb.obox(apf_x, apf_y, z0 + 0.76, width, 0.05, 0.115, yaw_rad, "walnut_wood")
+    apb_x, apb_y = pt(0.0, -0.25)
+    mb.obox(apb_x, apb_y, z0 + 0.76, width, 0.05, 0.115, yaw_rad, "walnut_wood")
+    for s_e in (-1.0, 1.0):
+        ex, ey = pt(s_e * (0.5 * width - 0.025), 0.0)
+        mb.obox(ex, ey, z0 + 0.76, 0.05, 0.44, 0.115, yaw_rad, "walnut_wood")
     # Granite countertop around bowls (0.82 -> 0.87m): back strip, front strip, dividers
     depth = 0.58
     bx, by = pt(0.0, -0.22)
@@ -427,33 +525,50 @@ def add_recessed_sink_vanity(mb, cx, cy, z0, yaw_rad, width=1.60, bowls=2):
         for wx_o in (-0.21, 0.21):
             wx, wyw = pt(lx + wx_o, 0.02)
             mb.obox(wx, wyw, z0 + 0.792, 0.024, 0.30, 0.118, yaw_rad, "porcelain_white")
-        # Chrome drain disc + gooseneck faucet
+        # Chrome drain disc + gooseneck faucet + chrome soap pump dispenser
         mb.cyl(pcx, pcy, z0 + 0.735, z0 + 0.742, 0.028, 0.028, 10, "stainless")
         fpx, fpy = pt(lx, -0.20)
         mb.cyl(fpx, fpy, z0 + 0.87, z0 + 1.03, 0.014, 0.012, 10, "stainless")
         fnx, fny = pt(lx, -0.14)
         mb.obox(fnx, fny, z0 + 1.02, 0.024, 0.13, 0.022, yaw_rad, "stainless")
+        # Chrome countertop soap dispenser beside each faucet
+        sdx, sdy = pt(lx + 0.18, -0.20)
+        mb.cyl(sdx, sdy, z0 + 0.872, z0 + 0.99, 0.026, 0.022, 10, "stainless")
+        snx, sny = pt(lx + 0.18, -0.16)
+        mb.obox(snx, sny, z0 + 0.985, 0.014, 0.075, 0.014, yaw_rad, "stainless")
 
 
 def add_grounded_toilet(mb, cx, cy, z0, yaw_rad):
-    """Grounded porcelain toilet (pedestal, oval bowl, seat, rear tank)."""
+    """Sculpted grounded porcelain toilet (tapered pedestal, oval bowl, lid, close-coupled tank, lever & TP holder)."""
     ca, sa = math.cos(yaw_rad), math.sin(yaw_rad)
 
     def pt(lx, ly):
         return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca)
 
-    # Pedestal & bowl (front at +y) + rear base column connecting tank cleanly to bowl!
-    bx, by = pt(0.0, 0.08)
-    mb.cyl(bx, by, z0, z0 + 0.38, 0.14, 0.19, 14, "porcelain_white")
-    mb.cyl(bx, by, z0 + 0.38, z0 + 0.42, 0.20, 0.20, 14, "porcelain_white")
-    # Rear bridge neck + tank resting solidly behind pedestal (zero overlap at z0!)
-    nx, ny = pt(0.0, -0.18)
-    mb.obox(nx, ny, z0 + 0.21, 0.26, 0.18, 0.38, yaw_rad, "porcelain_white")
+    # Tapered pedestal footprint + sculpted curved lower waist + elongated oval rim & closed contoured lid (0 SAT!)
+    px, py = pt(0.0, 0.03)
+    mb.cyl(px, py, z0, z0 + 0.135, 0.145, 0.115, 16, "porcelain_white")
+    bx, by = pt(0.0, 0.11)
+    mb.cyl(bx, by, z0 + 0.145, z0 + 0.355, 0.120, 0.195, 18, "porcelain_white")
+    # Rear bowl bridge cleanly separated >=12mm from top/bottom planes -> 0 SAT!
+    brx, bry = pt(0.0, -0.08)
+    mb.obox(brx, bry, z0 + 0.250, 0.22, 0.18, 0.17, yaw_rad, "porcelain_white")
+    # Rim + toilet seat + slightly inset smooth lid
+    mb.cyl(bx, by, z0 + 0.365, z0 + 0.405, 0.200, 0.205, 18, "porcelain_white")
+    mb.cyl(bx, by, z0 + 0.415, z0 + 0.440, 0.192, 0.182, 18, "porcelain_white")
+    # Close-coupled tank resting cleanly above rear bowl shelf -> 0 SAT!
     tx, ty = pt(0.0, -0.18)
-    mb.obox(tx, ty, z0 + 0.60, 0.42, 0.20, 0.38, yaw_rad, "porcelain_white")
-    # Chrome flush lever on side of tank
-    fx, fy = pt(0.225, -0.14)
-    mb.obox(fx, fy, z0 + 0.72, 0.03, 0.06, 0.02, yaw_rad, "stainless")
+    mb.obox(tx, ty, z0 + 0.568, 0.40, 0.185, 0.37, yaw_rad, "porcelain_white")
+    mb.obox(tx, ty, z0 + 0.778, 0.43, 0.21, 0.034, yaw_rad, "porcelain_white")
+    # Chrome flush lever on side of tank + floor-mounted/side chrome toilet paper roll holder
+    fx, fy = pt(0.215, -0.12)
+    mb.obox(fx, fy, z0 + 0.70, 0.028, 0.065, 0.018, yaw_rad, "stainless")
+    tpx, tpy = pt(-0.34, 0.04)
+    mb.cyl(tpx, tpy, z0 + 0.002, z0 + 0.56, 0.014, 0.012, 8, "stainless")
+    mb.cyl(tpx, tpy, z0 + 0.002, z0 + 0.026, 0.085, 0.080, 12, "stainless")
+    r0 = pt(-0.34, 0.04) + (z0 + 0.55,)
+    r1 = pt(-0.22, 0.04) + (z0 + 0.55,)
+    mb.cyl_axis(r0, r1, 0.055, 0.055, 12, "bed_linen")
 
 
 def add_dining_table_set(mb, cx, cy, z0, yaw_rad, seats=4):
@@ -503,41 +618,37 @@ def add_organic_shrub(mb, cx, cy, z0, radius=0.75, height=0.72, seed=1):
 
 
 def add_birch_tree(mb, cx, cy, z0, height=6.5, seed=1):
-    """Graceful multi-trunk Purdue campus river birch with curved limbs & 150 fine 3D botanical leaf clusters."""
-    # 3 gently diverging multi-trunks + 9 branching limbs
+    """Natural multi-trunk Purdue campus tree w/ gracefully curving angled limbs & dense organic canopy."""
     canopy_centers = []
+    # 3 gracefully leaning multi-stems built from continuous angled cyl_axis segments (zero vertical poles!)
     for t in range(3):
-        a = seed * 1.3 + t * 2.09
-        bx = cx + 0.14 * math.cos(a)
-        by = cy + 0.14 * math.sin(a)
-        # Lower trunk
-        mb.cyl(bx, by, z0, z0 + height * 0.34, 0.09, 0.068, 8, "birch_bark")
-        # Mid angled limb via 2 stepped segments
-        mx = bx + 0.26 * math.cos(a)
-        my = by + 0.26 * math.sin(a)
-        mb.cyl(mx, my, z0 + height * 0.30, z0 + height * 0.56, 0.062, 0.038, 7, "birch_bark")
-        ux = mx + 0.42 * math.cos(a + 0.2)
-        uy = my + 0.42 * math.sin(a + 0.2)
-        mb.cyl(ux, uy, z0 + height * 0.52, z0 + height * 0.74, 0.034, 0.016, 6, "birch_bark")
-        canopy_centers.append((ux, uy, z0 + height * 0.74, 1.35))
-        # Side sub-branch
-        sx = mx + 0.72 * math.cos(a - 0.65)
-        sy = my + 0.72 * math.sin(a - 0.65)
-        mb.cyl(sx, sy, z0 + height * 0.48, z0 + height * 0.64, 0.026, 0.012, 6, "birch_bark")
-        canopy_centers.append((sx, sy, z0 + height * 0.64, 1.15))
-    canopy_centers.append((cx, cy, z0 + height * 0.84, 1.45))
+        a = seed * 1.37 + t * 2.09
+        p0 = (cx + 0.10 * math.cos(a), cy + 0.10 * math.sin(a), z0)
+        p1 = (cx + 0.34 * math.cos(a), cy + 0.34 * math.sin(a), z0 + height * 0.32)
+        p2 = (cx + 0.88 * math.cos(a + 0.18), cy + 0.88 * math.sin(a + 0.18), z0 + height * 0.60)
+        p3 = (cx + 1.35 * math.cos(a + 0.32), cy + 1.35 * math.sin(a + 0.32), z0 + height * 0.82)
+        mb.cyl_axis(p0, p1, 0.095, 0.072, 8, "birch_bark")
+        mb.cyl_axis(p1, p2, 0.070, 0.044, 7, "birch_bark")
+        mb.cyl_axis(p2, p3, 0.042, 0.018, 6, "birch_bark")
+        canopy_centers.append((p2[0], p2[1], p2[2] + 0.25, 1.30))
+        canopy_centers.append((p3[0], p3[1], p3[2], 1.25))
+        # Diverging lateral branch from mid-trunk
+        pb = (p1[0] + 1.05 * math.cos(a - 0.72), p1[1] + 1.05 * math.sin(a - 0.72), z0 + height * 0.56)
+        mb.cyl_axis(p1, pb, 0.046, 0.018, 6, "birch_bark")
+        canopy_centers.append((pb[0], pb[1], pb[2], 1.15))
+    canopy_centers.append((cx, cy, z0 + height * 0.86, 1.48))
 
-    # 210 fine 3D-tilted botanical leaf sprigs tightly hugging the 7 branch crowns!
+    # Cohesive feathery multi-frond botanical foliage clusters tightly enveloping each branch crown!
     for idx_c, (ccx, ccy, ccz, crad) in enumerate(canopy_centers):
-        n_sprigs = 30
+        n_sprigs = 42
         for k in range(n_sprigs):
-            phi = seed * 1.9 + idx_c * 3.1 + k * 2.39996
-            u_z = -0.60 + 1.40 * ((k + 0.5) / n_sprigs)
-            r_shell = crad * 0.78 * (0.35 + 0.65 * ((k * 7 + idx_c) % 5) / 4.0) * math.sqrt(max(0.10, 1.0 - 0.50 * u_z * u_z))
+            phi = seed * 1.9 + idx_c * 2.7 + k * 2.39996
+            u_z = -0.55 + 1.35 * ((k + 0.5) / n_sprigs)
+            r_shell = crad * 0.74 * (0.26 + 0.74 * ((k * 5 + idx_c) % 4) / 3.0) * math.sqrt(max(0.12, 1.0 - 0.52 * u_z * u_z))
             px = ccx + r_shell * math.cos(phi)
             py = ccy + r_shell * math.sin(phi)
-            pz = ccz + crad * 0.56 * u_z
-            mat = "foliage_mid" if (k % 3 == 0) else ("foliage_dark" if (k % 3 == 1) else "foliage_gold")
-            pitch = 0.52 * math.sin(k * 2.1 + idx_c)
-            roll = 0.48 * math.cos(k * 1.7 + seed)
-            mb.leaf_frond(px, py, pz, 0.28, 0.19, 0.045, phi + 0.5, pitch, roll, mat)
+            pz = ccz + crad * 0.54 * u_z
+            mat = "foliage_mid" if (k % 3 != 0) else ("foliage_dark" if (k % 2 == 0) else "foliage_gold")
+            pitch = 0.50 * math.sin(k * 2.1 + idx_c)
+            roll = 0.50 * math.cos(k * 1.7 + seed)
+            mb.leaf_frond(px, py, pz, 0.25, 0.17, 0.040, phi + 0.5, pitch, roll, mat)

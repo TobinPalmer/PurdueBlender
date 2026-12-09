@@ -1,0 +1,69 @@
+{
+  "tile": "in2018_30001885_12_ndhm.tif",
+  "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_30001885_12_ndhm.tif",
+  "zones": [
+    {
+      "zone": "ALL_FOOTPRINT",
+      "n": 497,
+      "p25_m": 10.69,
+      "median_m": 11.51,
+      "p75_m": 12.49,
+      "p90_m": 13.62,
+      "max_m": 14.54
+    },
+    {
+      "zone": "NORTH_THIRD",
+      "n": 542,
+      "p25_m": 12.0,
+      "median_m": 13.1,
+      "p75_m": 13.67,
+      "p90_m": 14.09,
+      "max_m": 14.54
+    },
+    {
+      "zone": "CENTER_PORTICO_MAIN",
+      "n": 575,
+      "p25_m": 10.69,
+      "median_m": 11.53,
+      "p75_m": 12.11,
+      "p90_m": 12.46,
+      "max_m": 13.21
+    },
+    {
+      "zone": "SOUTH_THIRD_STEP",
+      "n": 432,
+      "p25_m": 10.38,
+      "median_m": 10.72,
+      "p75_m": 11.07,
+      "p90_m": 11.39,
+      "max_m": 12.08
+    },
+    {
+      "zone": "CENTER_RIDGE_LINE",
+      "n": 625,
+      "p25_m": 11.2,
+      "median_m": 11.62,
+      "p75_m": 12.77,
+      "p90_m": 13.22,
+      "max_m": 14.36
+    },
+    {
+      "zone": "WEST_EAVE_EDGE",
+      "n": 563,
+      "p25_m": 10.12,
+      "median_m": 11.0,
+      "p75_m": 11.9,
+      "p90_m": 12.08,
+      "max_m": 12.4
+    },
+    {
+      "zone": "EAST_EAVE_EDGE",
+      "n": 594,
+      "p25_m": 10.55,
+      "median_m": 12.11,
+      "p75_m": 13.35,
+      "p90_m": 13.69,
+      "max_m": 14.21
+    }
+  ]
+}

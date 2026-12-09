@@ -1,0 +1,152 @@
+[
+  {
+    "file": "asp_footprint_local.json",
+    "bytes": 2076,
+    "sha256": "4fbefe32bbee8dd8ce128fc03759d9aad83e52e657adc58ce27fb8869bed339d"
+  },
+  {
+    "file": "esri_z19_asp.jpg",
+    "bytes": 161097,
+    "sha256": "bc823b90c1824cca1bc7e1e4fa277f41e57badc4bea44e09f61492a169cbb612"
+  },
+  {
+    "file": "esri_z20_asp.jpg",
+    "bytes": 140287,
+    "sha256": "82583bebb732f56ec1e2d79f68af851fa7a5e966685a944e1bef23b08da14f53"
+  },
+  {
+    "file": "esri_z20_asp_gis_overlay.jpg",
+    "bytes": 148623,
+    "sha256": "c56faef9d0b5746960f448b2d98fec872e620fb3c3d3ffc04d3cfc9695bd93f8"
+  },
+  {
+    "file": "gsv_metadata.json",
+    "bytes": 4803,
+    "sha256": "901438570aa438a66cc0b3379d4363da1175bb290dbd82c21c1aa6462ea8cd2e"
+  },
+  {
+    "file": "indiana_ortho_6in_asp.jpg",
+    "bytes": 89077,
+    "sha256": "e2bf020b37003877b0e0dc3c2a42704e252b4cea108575549228fdcfd5735963"
+  },
+  {
+    "file": "indiana_ortho_6in_asp_overlay.jpg",
+    "bytes": 165350,
+    "sha256": "fa9d572cd1253d5b86db4efc4be4a9bb866e5b279ef70aba0f72b94c201120d6"
+  },
+  {
+    "file": "ndhm_asp_heatmap.png",
+    "bytes": 9940,
+    "sha256": "b4578f6523c93f582e23cf6aa1ea59e2566a0cb30270ad07e093bfc1064f7ed5"
+  },
+  {
+    "file": "ndhm_heights_asp_2018.json",
+    "bytes": 193,
+    "sha256": "6d8699bcffb821586c4ad9975338370adb7d0dd10117ae9cf3a364744f9533c1"
+  },
+  {
+    "file": "purdue_gis_soasf_wgs84.json",
+    "bytes": 9111,
+    "sha256": "4954ff22ff8346a7647f2d0ee1db443f89807996c64980d36da0626b593250f6"
+  },
+  {
+    "file": "sv_01_wide.jpg",
+    "bytes": 153922,
+    "sha256": "c92e6063f253bedf87eff9dd3f75e58862b41d643b9718ac9d485a1d88e07340"
+  },
+  {
+    "file": "sv_01_zoom.jpg",
+    "bytes": 149602,
+    "sha256": "71559f91f54523c25ad63927680ca26af2945f4828b6461863ada4b471ab55db"
+  },
+  {
+    "file": "sv_02_wide.jpg",
+    "bytes": 184464,
+    "sha256": "23dda958fb22935ae3143ede57d10d2c8c368b77811f08b1da7a664d207c827f"
+  },
+  {
+    "file": "sv_02_zoom.jpg",
+    "bytes": 181858,
+    "sha256": "0a55f162e8c29ec7739a319e8c84c7a1180ecb8e05b3ae04643f2e7c8bfd1528"
+  },
+  {
+    "file": "sv_03_wide.jpg",
+    "bytes": 206602,
+    "sha256": "b55188af4a7576ab20eaaaa95469e8824536a1ea7726a1006e8ad1170700b479"
+  },
+  {
+    "file": "sv_03_zoom.jpg",
+    "bytes": 206753,
+    "sha256": "c864dc3b3a0f1bfb10fcf09c0398331316904515b44e985fec5b7d5edd1d8ec1"
+  },
+  {
+    "file": "sv_04_wide.jpg",
+    "bytes": 212310,
+    "sha256": "e7d1a2ea1ae13420a85306b16b29f6bef3e3cb7db792f84a83529c738a77cac9"
+  },
+  {
+    "file": "sv_04_zoom.jpg",
+    "bytes": 211678,
+    "sha256": "f4b9e21c14cafa5213ad9527030538c166f8d661070d399d9da08fdad9341206"
+  },
+  {
+    "file": "sv_05_wide.jpg",
+    "bytes": 203046,
+    "sha256": "586d5e94f3aba4d5503d7102ddf17b146b28070670606501c41e6825d9942395"
+  },
+  {
+    "file": "sv_05_zoom.jpg",
+    "bytes": 201408,
+    "sha256": "4c4ccdd042569e24a54a4ed596b8e3e9de303d925d246f4b26924effc9d81d59"
+  },
+  {
+    "file": "sv_06_wide.jpg",
+    "bytes": 197782,
+    "sha256": "35d4e32c57a6cbb119e8d4e89febfc64f90201ec6782f7fc14dc6da18d648e55"
+  },
+  {
+    "file": "sv_06_zoom.jpg",
+    "bytes": 194537,
+    "sha256": "aa8ba09a2f35795a415881631644f7e1418023fa96afbc9874b2609463b654dc"
+  },
+  {
+    "file": "sv_07_wide.jpg",
+    "bytes": 185072,
+    "sha256": "a7771eb1d33ec15beefe4612618d9cba459332b7b590ec2e2c82337ae6d2f138"
+  },
+  {
+    "file": "sv_07_zoom.jpg",
+    "bytes": 183056,
+    "sha256": "3c0348ddc2521ad33abf0d67ae5f00a1448f59781ff0a85c52d3d98ce3e010c6"
+  },
+  {
+    "file": "sv_08_wide.jpg",
+    "bytes": 151337,
+    "sha256": "56ceea48dc42bcd1ffe7fbd6d9670d1b24945f5548f669a8c3c6d612a1ab8a7f"
+  },
+  {
+    "file": "sv_08_zoom.jpg",
+    "bytes": 148930,
+    "sha256": "2469630b642189f3899d677d2a912d13031c9a65edabe06050135a7cbb1fdaf6"
+  },
+  {
+    "file": "sv_09_wide.jpg",
+    "bytes": 130193,
+    "sha256": "b989dfc5c7cd5e3b7c9eae3aeb99040b508827a1388bb6b63877af597663ecde"
+  },
+  {
+    "file": "sv_09_zoom.jpg",
+    "bytes": 125773,
+    "sha256": "f537b0f7b1a8fdebc69abd2c6cf959f7644a883ebd651f8a16261a888ff714d9"
+  },
+  {
+    "file": "sv_10_wide.jpg",
+    "bytes": 165370,
+    "sha256": "c11a7d81209aabd5e80ac5a5a3a0888f36643cbfeaa1d0667c8e3a825bd621f1"
+  },
+  {
+    "file": "sv_10_zoom.jpg",
+    "bytes": 163880,
+    "sha256": "a6f76221f64c2618bc0990ff4dcd8a88d6715051b584bf8b73d2277c380da17d"
+  }
+]

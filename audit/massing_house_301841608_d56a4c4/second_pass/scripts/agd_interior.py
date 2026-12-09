@@ -2,6 +2,30 @@
 Alpha Gamma Delta — Beta Xi Chapter (1010 David Ross Rd), matched 1:1 to real FHC photos (`DSC_0154..0212`)."""
 import math
 from agd_core import F_TH, H_L1, SLAB_T, Z_EAVE, Z_L2, Z_SUN_ROOF, MeshGroup, f_xy
+from agd_exterior import _add_3d_greek_letters
+
+
+def _add_sloped_beam(mg, p0, p1, width, height, mat_key):
+    """Continuous sloped architectural beam/handrail/soffit connecting exact 3D points p0 -> p1."""
+    x0, y0, z0 = p0
+    x1, y1, z1 = p1
+    dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+    lh = math.hypot(dx, dy)
+    if lh < 1e-4:
+        return
+    # Horizontal perpendicular right vector
+    rx, ry = -dy / lh, dx / lh
+    hw, hh = width * 0.5, height * 0.5
+    mi = mg._mi(mat_key)
+    pts = [
+        (x0 - rx * hw, y0 - ry * hw, z0 - hh), (x0 + rx * hw, y0 + ry * hw, z0 - hh),
+        (x0 + rx * hw, y0 + ry * hw, z0 + hh), (x0 - rx * hw, y0 - ry * hw, z0 + hh),
+        (x1 - rx * hw, y1 - ry * hw, z1 - hh), (x1 + rx * hw, y1 + ry * hw, z1 - hh),
+        (x1 + rx * hw, y1 + ry * hw, z1 + hh), (x1 - rx * hw, y1 - ry * hw, z1 + hh),
+    ]
+    vs = [mg.bm.verts.new(p) for p in pts]
+    for idx in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        mg.bm.faces.new((vs[idx[0]], vs[idx[1]], vs[idx[2]], vs[idx[3]])).material_index = mi
 from agd_fixtures import (
     add_ceiling_fan, add_crystal_chandelier, add_dining_table_set, add_dorm_bed,
     add_dorm_desk, add_fireplace_mantel, add_floor_rug_uv, add_flush_light,
@@ -118,32 +142,32 @@ def build_interior(M, coll):
     # Mid landing (u=8.8..12.8, v=7.4..8.6, z=1.92)
     mg_arch.fbox_mm(8.85, 7.35, Z_L2 * 0.5 - 0.24, 12.85, 8.65, Z_L2 * 0.5, "white_trim")
     mg_arch.fbox_mm(8.95, 7.45, Z_L2 * 0.5, 12.75, 8.55, Z_L2 * 0.5 + 0.025, "tex_stair_carpet")
-    # Upper flight (10 solid enclosed steps w/ clean white stringer soffit climbing -V back to L2 balcony!)
+    # Upper flight (10 solid steps + smooth continuous white underside drywall soffit -> ZERO jagged stair blocks!)
     for s in range(10):
         sz = Z_L2 * 0.5 + (s + 1) * (Z_L2 * 0.5 / 10.0)
         sv = 7.20 - s * 0.24
-        mg_arch.fbox(9.80, sv, sz - 0.18, 1.68, 0.27, 0.36, "white_trim")
+        mg_arch.fbox(9.80, sv, sz - 0.10, 1.66, 0.26, 0.20, "white_trim")
         mg_arch.fbox(9.80, sv, sz + 0.012, 1.26, 0.26, 0.024, "tex_stair_carpet")
         mg_arch.cyl(*f_xy(10.58, sv), sz, sz + 0.92, 0.018, "white_trim", segs=8)
-    # Sloped espresso handrails connecting newel posts along both flights!
-    for s in range(9):
-        sz1 = (s + 1.5) * (Z_L2 * 0.5 / 10.0) + 0.92
-        mg_arch.fbox(11.12, 4.60 + s * 0.30, sz1, 0.075, 0.36, 0.06, "espresso")
-        sz2 = Z_L2 * 0.5 + (s + 1.5) * (Z_L2 * 0.5 / 10.0) + 0.92
-        mg_arch.fbox(10.58, 7.08 - s * 0.24, sz2, 0.075, 0.32, 0.06, "espresso")
-    # Espresso handrails & newel posts + L2 balcony guardrail overlooking 2-story foyer!
-    for (nu, nv, nz) in ((11.12, 4.35, 0.0), (11.12, 7.40, Z_L2 * 0.5), (10.58, 7.40, Z_L2 * 0.5), (10.58, 5.05, Z_L2)):
+    _add_sloped_beam(mg_arch, (*f_xy(9.80, 7.42), Z_L2 * 0.5 - 0.18),
+                     (*f_xy(9.80, 4.86), Z_L2 - 0.20), 1.70, 0.34, "white_trim")
+    # Continuous sloped espresso handrails connecting newel posts along BOTH flights (ZERO disconnected dashes!)
+    _add_sloped_beam(mg_arch, (*f_xy(11.12, 4.35), 0.96), (*f_xy(11.12, 7.40), Z_L2 * 0.5 + 0.96), 0.075, 0.065, "espresso")
+    _add_sloped_beam(mg_arch, (*f_xy(10.58, 7.40), Z_L2 * 0.5 + 0.96), (*f_xy(10.58, 5.08), Z_L2 + 0.96), 0.075, 0.065, "espresso")
+    # Espresso newel posts + OPEN-PASSAGE L2 balcony guardrail (u=10.58..13.30 ONLY -> u=8.95..10.58 OPEN for stair egress!)
+    for (nu, nv, nz) in ((11.12, 4.35, 0.0), (11.12, 7.40, Z_L2 * 0.5), (10.58, 7.40, Z_L2 * 0.5), (10.58, 5.08, Z_L2)):
         mg_arch.fbox(nu, nv, nz + 0.52, 0.11, 0.11, 1.04, "espresso")
-    for bu in [8.35 + k * 0.22 for k in range(23)]:
+    for bu in [10.80 + k * 0.21 for k in range(12)]:
         mg_arch.cyl(*f_xy(bu, 5.08), Z_L2, Z_L2 + 0.94, 0.018, "white_trim", segs=8)
-    mg_arch.fbox(10.75, 5.08, Z_L2 + 0.96, 5.10, 0.08, 0.06, "espresso")
-    # Foyer floral console table + framed mirror
+    mg_arch.fbox(11.94, 5.08, Z_L2 + 0.96, 2.74, 0.08, 0.06, "espresso")
+    # Foyer floral console table
     mg_furn.fbox(9.4, 1.25, 0.42, 1.20, 0.42, 0.82, "espresso")
     add_potted_floral(mg_furn, *f_xy(9.4, 1.25), 0.83, bloom_mat="fabric_red", scale=0.85, seed=101)
 
     # 2. FORMAL LIVING ROOM / FIREPLACE & GRAND PIANO PARLOR (u=0.4..8.1, v=0.4..8.8 — DSC_0154!)
     _add_beamed_ceiling(mg_arch, 0.3, 0.3, 8.1, 8.8, zcl1, along_u=True, pitch=1.75)
-    add_partition(mg_arch, f_xy(0.4, 8.80), f_xy(8.15, 8.80), z1, zc1, doors=[(5.2, 6.6, 2.35)], add_doors=False)
+    # Solid warm cream back wall behind Grand Piano (ZERO misplaced subway-tile alcove behind piano!)
+    add_partition(mg_arch, f_xy(0.4, 8.80), f_xy(8.15, 8.80), z1, zc1, doors=[], add_doors=False)
     # White architectural grid-paneled wainscoting wall along West wall u=0.42 (flush top & bottom cap rails!)
     for vv in [0.9 + k * 0.82 for k in range(10)]:
         mg_arch.fbox(0.42, vv, 1.52, 0.05, 0.08, 2.68, "white_trim")
@@ -166,25 +190,25 @@ def build_interior(M, coll):
     add_grand_piano(mg_furn, *f_xy(6.15, 6.85), z1, rz=F_TH + math.pi * 0.72)
 
     # 3. SUNLIT SW RED-CHAIR SITTING PARLOR (u=13.6..23.1, v=-3.9..0.4 — DSC_0160!)
-    zcl_sun = Z_SUN_ROOF - 0.25
+    zcl_sun = 3.80
     mg_arch.fbox_mm(13.5, -4.0, zcl_sun, 23.2, 0.3, zcl_sun + 0.06, "beadboard")
     add_crystal_chandelier(mg_furn, *f_xy(18.3, -1.8), zcl_sun, drop=0.68, r=0.38)
-    # 3 Signature Crimson-Red Nailhead Club Chairs along the 4 tall SW sunlit windows!
-    for cu in (15.4, 18.2, 21.0):
-        add_nailhead_club_chair(mg_furn, *f_xy(cu, -2.55), z1, rz=F_TH, mat_key="fabric_red")
-    # Glass-top chrome accent tables + white floral bowls + crystal drum floor lamp (DSC_0160!)
-    for tu in (16.8, 19.6):
-        tx, ty = f_xy(tu, -2.65)
+    # 3 Signature Crimson-Red Nailhead Club Chairs + accent tables + crystal drum floor lamp (ALL 3 visible in int_03!)
+    for cu in (16.1, 18.4, 20.7):
+        add_nailhead_club_chair(mg_furn, *f_xy(cu, -2.65), z1, rz=F_TH, mat_key="fabric_red")
+    for tu in (17.25, 19.55):
+        tx, ty = f_xy(tu, -2.75)
         mg_furn.cyl(tx, ty, 0.01, 0.58, 0.025, "steel", segs=10)
-        mg_furn.cyl(tx, ty, 0.58, 0.61, 0.28, "quartz", segs=18)
-        add_potted_floral(mg_furn, tx, ty, 0.61, bloom_mat="porcelain", scale=0.55, seed=int(tu))
-    flx, fly = f_xy(14.5, -2.95)
-    mg_furn.cyl(flx, fly, 0.01, 1.72, 0.02, "steel", segs=8)
+        mg_furn.cyl(tx, ty, 0.58, 0.61, 0.26, "quartz", segs=18)
+        add_potted_floral(mg_furn, tx, ty, 0.61, bloom_mat="porcelain", scale=0.52, seed=int(tu * 10))
+    flx, fly = f_xy(15.2, -3.15)
+    mg_furn.cyl(flx, fly, 0.01, 0.04, 0.16, "steel", segs=14)
+    mg_furn.cyl(flx, fly, 0.04, 1.72, 0.02, "steel", segs=8)
     mg_furn.cyl(flx, fly, 1.48, 1.76, 0.16, "lamp_glow", segs=14)
-    # Scrolled Black-Iron 'AGD' Monogram mounted strictly on solid SE sunroom wall + Framed Mirror on solid NW pier!
-    add_wall_art(mg_furn, *f_xy(23.12, -3.30), 1.72, 0.96, 0.96, F_TH + math.pi * 0.5, "tex_monogram", framed=False)
-    mg_furn.fbox(13.46, -0.58, 1.58, 0.05, 0.92, 1.65, "steel")
-    mg_furn.fbox(13.49, -0.58, 1.58, 0.03, 0.80, 1.52, "mirror")
+    # Scrolled Black-Iron 'AGD' Monogram & Silver-Beveled Wall Mirror side-by-side on SOLID East corner wall (v=-4.2..-2.35)!
+    add_wall_art(mg_furn, *f_xy(23.08, -3.55), 1.78, 0.84, 0.84, F_TH + math.pi * 0.5, "tex_monogram", framed=False)
+    mg_furn.fbox(23.06, -2.68, 1.55, 0.05, 0.66, 1.58, "steel")
+    mg_furn.fbox(23.03, -2.68, 1.55, 0.03, 0.56, 1.46, "mirror")
 
     # 4. SECOND FORMAL SITTING LOUNGE (u=13.4..23.2, v=0.4..8.8 — DSC_0198!)
     _add_beamed_ceiling(mg_arch, 13.4, 0.4, 23.3, 8.8, zcl1, along_u=True, pitch=1.75)
@@ -213,7 +237,15 @@ def build_interior(M, coll):
 
     # 5. CHAPTER DINING HALL (u=23.4..32.8, v=-1.8..15.2 — DSC_0200!) & COMMERCIAL KITCHEN (u=15.2..23.2, v=9.0..15.5)
     _add_beamed_ceiling(mg_arch, 23.3, -1.9, 32.9, 15.2, zcl1, along_u=False, pitch=2.1)
-    add_partition(mg_arch, f_xy(23.3, 8.8), f_xy(23.3, 15.4), z1, zc1, doors=[(1.8, 3.0, 2.30)], add_doors=False)
+    # Kitchen-to-Dining wall: clean cream drywall + white paneled kitchen door (ZERO white tile bleed behind buffet!)
+    add_partition(mg_arch, f_xy(23.3, 8.8), f_xy(23.3, 15.4), z1, zc1, doors=[(4.2, 5.4, 2.30)], mat_key="wall_cream", add_doors=True)
+    # Glossy white subway-tile liner strictly on the Kitchen interior faces (South & East walls -> full 4-wall tiled kitchen!)
+    mg_arch.fbox_mm(15.28, 8.88, z1 + 0.02, 23.22, 8.94, zcl1, "tile_bath")
+    mg_arch.fbox_mm(23.18, 8.94, z1 + 0.02, 23.23, 12.95, zcl1, "tile_bath")
+    # Clean warm cream drywall liner on Study Library side of Kitchen North wall (ZERO subway tile in Study Library!)
+    mg_arch.fbox_mm(15.20, 15.68, z1 + 0.02, 18.35, 15.73, zcl1, "wall_cream")
+    mg_arch.fbox_mm(19.65, 15.68, z1 + 0.02, 23.30, 15.73, zcl1, "wall_cream")
+    mg_arch.fbox_mm(18.35, 15.68, 2.26, 19.65, 15.73, zcl1, "wall_cream")
     for (fu, fv) in ((26.2, 2.5), (30.2, 2.5), (26.2, 9.5), (30.2, 9.5)):
         add_ceiling_fan(mg_furn, *f_xy(fu, fv), zcl1)
     for (cu, cv) in ((25.0, 6.0), (29.0, 6.0), (28.0, 12.8)):
@@ -244,12 +276,13 @@ def build_interior(M, coll):
     mg_furn.fbox(25.4, 14.25, 1.42, 0.65, 0.58, 0.86, "steel")
     mg_furn.fbox(25.4, 13.94, 1.25, 0.30, 0.04, 0.36, "black_metal")  # ice/water chute alcove
     mg_furn.fbox(26.6, 14.25, 1.28, 0.58, 0.45, 0.58, "black_metal")
-    add_potted_floral(mg_furn, *f_xy(29.8, 14.25), 0.99, bloom_mat="fabric_red", scale=0.75, seed=108)
-    # Red, Buff & Green striped drapery panels neatly flanking the SE exterior windows (strictly clear of glass!)
+    # Signature standing 3D 'Α Γ Δ' letters on the back dining credenza (exact DSC_0200 feature!)
+    _add_3d_greek_letters(mg_furn, *f_xy(28.4, 14.35), 1.00, F_TH + math.pi, scale=0.68)
+    add_potted_floral(mg_furn, *f_xy(30.2, 14.25), 0.99, bloom_mat="fabric_red", scale=0.75, seed=108)
+    # 3D Pleated Red, Buff & Green striped drapery curtains flanking SE dining windows!
     for dv in (0.9, 4.1, 7.3, 10.5):
-        mg_furn.fbox(32.78, dv, 1.80, 0.08, 0.20, 2.30, "fabric_red")
-        mg_furn.fbox(32.78, dv + 0.14, 1.80, 0.07, 0.12, 2.30, "fabric_buff")
-        mg_furn.fbox(32.78, dv - 0.14, 1.80, 0.07, 0.12, 2.30, "fabric_green")
+        for p_i, (off, mk) in enumerate(((-0.18, "fabric_green"), (-0.06, "fabric_buff"), (0.06, "fabric_red"), (0.18, "fabric_green"))):
+            mg_furn.cyl(*f_xy(32.78, dv + off), 0.20, 2.85, 0.055, mk, segs=10)
 
     # COMMERCIAL SORORITY KITCHEN (u=15.2..23.2, v=9.0..15.5 — Fully articulated commercial appliances!)
     mg_arch.fbox_mm(15.2, 8.9, z1 + 0.004, 23.2, 15.5, z1 + 0.014, "tile_floor")
@@ -292,8 +325,11 @@ def build_interior(M, coll):
         for lv in (11.95, 12.80):
             mg_furn.cyl(*f_xy(lu, lv), 0.01, 0.86, 0.032, "steel", segs=10)
     mg_furn.fbox(18.0, 12.38, 0.945, 0.68, 0.46, 0.04, "oak")              # wood cutting board
-    mg_furn.cyl(*f_xy(19.6, 12.35), 0.92, 1.06, 0.16, "steel", segs=14)    # stainless mixing bowl
-    mg_furn.cyl(*f_xy(20.4, 12.40), 0.92, 1.02, 0.13, "porcelain", segs=14)
+    # True hollow stainless mixing bowls (curved open-top rim + recessed inner bottom -> ZERO flat pucks!)
+    for (bu, bv, rad, bh, mk) in ((19.5, 12.35, 0.15, 0.12, "steel"), (20.2, 12.40, 0.12, 0.09, "steel")):
+        bx, by = f_xy(bu, bv)
+        mg_furn.curved_arc_shell(bx, by, 0.925, 0.925 + bh, rad - 0.015, rad, 0.0, 2.0 * math.pi, mk, segs=18)
+        mg_furn.cyl(bx, by, 0.922, 0.935, rad - 0.012, "charcoal", segs=16)
     for ku in (17.2, 21.0):
         add_flush_light(mg_arch, *f_xy(ku, 12.4), zcl1, r=0.26)
 
@@ -421,21 +457,51 @@ def build_interior(M, coll):
     mg_l2.fbox(8.8, 15.22, z2 + 1.46, 0.36, 0.14, 0.46, "steel")
     mg_l2.fbox(8.8, 15.14, z2 + 1.25, 0.24, 0.02, 0.03, "black_metal")
     mg_l2.fbox(8.8, 15.10, z2 + 0.35, 0.38, 0.28, 0.68, "steel")
-    # Floor-pilastered 2F communal stalls w/ stainless floor shoes, chrome headrail & wide-open Stall 1 facing camera!
+    # Floor-pilastered 2F communal stalls: Stall 1 WIDE OPEN (ADA toilet), Stall 2 ENCLOSED w/ matching stall door & dividers!
     mg_arch.fbox_mm(6.82, 13.0, z2 + 0.26, 6.86, 15.35, z2 + 2.02, "espresso")
-    for pu in (4.92, 6.84):
+    mg_arch.fbox_mm(8.52, 13.0, z2 + 0.26, 8.56, 15.35, z2 + 2.02, "espresso")
+    for pu in (4.92, 6.84, 8.54):
         mg_arch.fbox(pu, 12.98, z2 + 1.08, 0.12, 0.08, 2.16, "espresso")
         mg_arch.fbox(pu, 12.98, z2 + 0.06, 0.14, 0.10, 0.12, "steel")
-    mg_arch.fbox(5.88, 12.98, z2 + 2.16, 2.00, 0.05, 0.05, "steel")
+    mg_arch.fbox(6.73, 12.98, z2 + 2.16, 3.74, 0.05, 0.05, "steel")
+    # Closed/slightly ajar Stall 2 privacy door (encloses 2nd toilet cleanly -> ZERO exposed unstalled toilets!)
+    mg_arch.fbox(7.69, 13.02, z2 + 1.14, 1.54, 0.04, 1.74, "espresso")
+    mg_arch.fbox(8.30, 12.98, z2 + 1.05, 0.09, 0.06, 0.04, "steel")
     add_sculpted_toilet(mg_l2, *f_xy(5.65, 14.72), z2, rz=F_TH + math.pi, ada=True, wall_side=+1)
-    add_sculpted_toilet(mg_l2, *f_xy(7.55, 14.72), z2, rz=F_TH + math.pi, ada=False)
+    add_sculpted_toilet(mg_l2, *f_xy(7.68, 14.72), z2, rz=F_TH + math.pi, ada=False)
     add_flush_light(mg_arch, *f_xy(7.8, 12.3), zcl2, r=0.24)
-    # NE Wing 2F Quiet Reading & Study Room (u=22.2..28.2, v=30.0..35.6)
-    add_parlor_sofa(mg_l2, *f_xy(25.2, 31.6), z2, length=2.2, rz=F_TH, mat_key="fabric_oatmeal", pillow_mat="fabric_red")
+    # 2F NW-North Wing Furnished Suite + Study Alcove (strictly inside V23..V25 notch u >= 8.05!)
+    add_partition(mg_arch, f_xy(10.6, 15.6), f_xy(10.6, 24.6), z2, zc2, doors=[(1.5, 2.45, 2.12), (5.8, 6.75, 2.12)])
+    add_partition(mg_arch, f_xy(8.05, 19.6), f_xy(10.6, 19.6), z2, zc2, doors=[])
+    mg_l2.fbox_mm(8.15, 16.2, z2 + 0.004, 10.45, 19.45, z2 + 0.014, "carpet_room")
+    add_dorm_desk(mg_l2, *f_xy(9.30, 17.8), z2, rz=F_TH + math.pi * 0.5, chair_mat="fabric_oatmeal")
+    mg_l2.fbox_mm(7.0, 19.8, z2 + 0.004, 10.45, 24.4, z2 + 0.014, "carpet_room")
+    add_dorm_bed(mg_l2, *f_xy(8.15, 22.8), z2, rz=F_TH - math.pi * 0.5, throw_mat="fabric_red")
+    add_dorm_desk(mg_l2, *f_xy(9.65, 20.5), z2, rz=F_TH, chair_mat="fabric_buff")
+    add_flush_light(mg_arch, *f_xy(8.9, 22.0), zcl2, r=0.20)
+    # 2F East-Central Wing Furnished Suites (tapered cleanly inside V12->V13 slanted East wall -> 0 pokes, 0 blocked windows!)
+    add_partition(mg_arch, f_xy(25.0, 15.6), f_xy(25.0, 25.4), z2, zc2, doors=[(1.6, 2.55, 2.12), (6.4, 7.35, 2.12)])
+    add_partition(mg_arch, f_xy(25.0, 20.4), f_xy(28.5, 20.4), z2, zc2, doors=[])
+    mg_l2.fbox_mm(25.15, 15.8, z2 + 0.004, 28.4, 20.2, z2 + 0.014, "carpet_room")
+    add_dorm_bed(mg_l2, *f_xy(26.15, 17.2), z2, rz=F_TH + math.pi * 0.5, throw_mat="fabric_red")
+    add_dorm_bed(mg_l2, *f_xy(27.55, 17.2), z2, rz=F_TH + math.pi * 0.5, throw_mat="fabric_buff")
+    add_dorm_desk(mg_l2, *f_xy(26.85, 19.55), z2, rz=F_TH + math.pi, chair_mat="fabric_oatmeal")
+    add_flush_light(mg_arch, *f_xy(26.8, 18.0), zcl2, r=0.20)
+    mg_l2.fbox_mm(25.15, 20.6, z2 + 0.004, 26.9, 25.0, z2 + 0.014, "carpet_room")
+    add_dorm_bed(mg_l2, *f_xy(25.95, 23.6), z2, rz=F_TH - math.pi * 0.5, throw_mat="fabric_green")
+    add_dorm_desk(mg_l2, *f_xy(25.95, 21.3), z2, rz=F_TH, chair_mat="fabric_red")
+    add_flush_light(mg_arch, *f_xy(26.0, 22.8), zcl2, r=0.20)
+    # NE Wing 2F Chapter Study & Reading Suite (u=22.2..28.2, v=30.0..35.6)
+    add_partition(mg_arch, f_xy(22.0, 29.5), f_xy(28.5, 29.5), z2, zc2, doors=[(2.2, 3.6, 2.20)], add_doors=False)
+    mg_l2.fbox_mm(22.1, 29.6, z2 + 0.004, 28.4, 35.8, z2 + 0.014, "carpet_room")
+    add_floor_rug_uv(mg_l2, *f_xy(25.2, 32.8), z2, 4.2, 3.8, F_TH, "tex_fl_rug")
+    add_parlor_sofa(mg_l2, *f_xy(25.2, 31.4), z2, length=2.2, rz=F_TH, mat_key="fabric_oatmeal", pillow_mat="fabric_red")
     mg_l2.fbox(25.2, 33.4, z2 + 0.74, 2.0, 1.0, 0.045, "cherry")
     for lu in (-0.88, 0.88):
         for lv in (-0.38, 0.38):
             mg_l2.cyl(*f_xy(25.2 + lu, 33.4 + lv), z2 + 0.01, z2 + 0.72, 0.028, "espresso", segs=8)
+    add_open_laptop(mg_l2, *f_xy(24.8, 33.4), z2 + 0.765, F_TH + math.pi)
+    add_open_laptop(mg_l2, *f_xy(25.6, 33.4), z2 + 0.765, F_TH + math.pi)
     add_swivel_chair(mg_l2, *f_xy(24.8, 34.1), z2, F_TH - math.pi * 0.5, mat_seat="fabric_green")
     add_swivel_chair(mg_l2, *f_xy(25.6, 34.1), z2, F_TH - math.pi * 0.5, mat_seat="fabric_oatmeal")
     add_flush_light(mg_arch, *f_xy(25.2, 32.8), zcl2, r=0.24)

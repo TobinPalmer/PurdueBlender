@@ -1,0 +1,121 @@
+[
+  {
+    "panoid": "PZbKE-L_cvfsY5JptoXyXw",
+    "lat": 40.43498073750147,
+    "lon": -86.92508713542634,
+    "date": "2019-08",
+    "x": -965.75,
+    "y": 841.77,
+    "dist_m": 62.1,
+    "yaw": 97.8,
+    "probes": [
+      "west_road"
+    ]
+  },
+  {
+    "panoid": "GcIzc-_fRRnEW74jxmQsQA",
+    "lat": 40.43473375766789,
+    "lon": -86.9252444612988,
+    "date": "2019-08",
+    "x": -979.09,
+    "y": 814.34,
+    "dist_m": 77.3,
+    "yaw": 75.8,
+    "probes": [
+      "wsw_road",
+      "sw_road"
+    ]
+  },
+  {
+    "panoid": "FTxcIJOeA7GY7PqDD_pqiQ",
+    "lat": 40.435143711896934,
+    "lon": -86.9249833979206,
+    "date": "2019-08",
+    "x": -956.95,
+    "y": 859.86,
+    "dist_m": 59.0,
+    "yaw": 116.7,
+    "probes": [
+      "wnw_road"
+    ]
+  },
+  {
+    "panoid": "recFOBZiuq-DOlMzljHXsg",
+    "lat": 40.43541260494651,
+    "lon": -86.92485886675126,
+    "date": "2019-08",
+    "x": -946.39,
+    "y": 889.72,
+    "dist_m": 70.4,
+    "yaw": 143.2,
+    "probes": [
+      "nw_road",
+      "far_nw"
+    ]
+  },
+  {
+    "panoid": "w3drHIRrrK3eolYme7Xk_g",
+    "lat": 40.43402395210606,
+    "lon": -86.92304039984101,
+    "date": "2023-07",
+    "x": -792.16,
+    "y": 735.52,
+    "dist_m": 148.7,
+    "yaw": 311.1,
+    "probes": [
+      "se_road"
+    ]
+  },
+  {
+    "panoid": "Z1BjExEHVaxw7JmNPRWYBg",
+    "lat": 40.43550218930331,
+    "lon": -86.92480780046976,
+    "date": "2019-08",
+    "x": -942.06,
+    "y": 899.67,
+    "dist_m": 76.4,
+    "yaw": 150.3,
+    "probes": [
+      "north_road"
+    ]
+  },
+  {
+    "panoid": "nNDlyd_Qxl5dXhV8mVLlKQ",
+    "lat": 40.43465493371807,
+    "lon": -86.9253060001909,
+    "date": "2019-08",
+    "x": -984.31,
+    "y": 805.59,
+    "dist_m": 84.8,
+    "yaw": 70.9,
+    "probes": [
+      "far_sw"
+    ]
+  },
+  {
+    "panoid": "Zw9yuvTvSOLuqeb-TJq7_g",
+    "lat": 40.43344835763542,
+    "lon": -86.92440270839573,
+    "date": "2026-04",
+    "x": -907.7,
+    "y": 671.61,
+    "dist_m": 161.8,
+    "yaw": 1.2,
+    "probes": [
+      "far_s"
+    ]
+  },
+  {
+    "panoid": "Gf3xgzedBWpqHr1u2UTlsQ",
+    "lat": 40.43481079029218,
+    "lon": -86.92265937466998,
+    "date": "2023-07",
+    "x": -759.85,
+    "y": 822.89,
+    "dist_m": 144.7,
+    "yaw": 274.1,
+    "probes": [
+      "east_drive"
+    ]
+  }
+]
