@@ -1,0 +1,126 @@
+{
+  "dpd_drone_01_0034.jpg": {
+    "bytes": 496643,
+    "sha256": "058ef065820176432260add1fed40a30ce2756c0c0f7f633bde8adfb02d1152a"
+  },
+  "dpd_drone_02_0038.jpg": {
+    "bytes": 432294,
+    "sha256": "6d93ed126b8fb2fb56a1337d84699cad7dfdc32a17a617eff351e0ba17c02696"
+  },
+  "dpd_drone_03_0048.jpg": {
+    "bytes": 631902,
+    "sha256": "34aaee0d2b6f36a91093ad6304154de5bac7278c6fb09fcea13df047184b605d"
+  },
+  "dpd_drone_04_0055.jpg": {
+    "bytes": 610082,
+    "sha256": "1845d7fe54e7ea9c18a309b0b965dd6e08f88e9eda89ff75651f271238609ecc"
+  },
+  "dpd_drone_05_0061.jpg": {
+    "bytes": 579258,
+    "sha256": "b24106d14593558252d3c34c984c341a70fe36161080322651953d81b6f6c53b"
+  },
+  "dpd_ext_courtyard.jpg": {
+    "bytes": 636656,
+    "sha256": "277a340de44b6bedbe9e496ec1a779466144c306e1ac186d8b6827079ba814c0"
+  },
+  "dpd_ext_east_elev.jpg": {
+    "bytes": 463788,
+    "sha256": "29c4e427af6627f443f78bc4ba8bd5bfe3596a4e110a1c08d4229eceb08e74d0"
+  },
+  "dpd_ext_exterior.jpg": {
+    "bytes": 422008,
+    "sha256": "3b3126522a6b0df14a619c687df81e90fd9eca4c1632602b00b5986f02cc27d6"
+  },
+  "dpd_ext_hero2.jpg": {
+    "bytes": 278652,
+    "sha256": "64e48cc64708c2722ffc9506c364156ad288b25d3665a9f90f7ed05308c8b43d"
+  },
+  "dpd_ext_landscape.jpg": {
+    "bytes": 611475,
+    "sha256": "935a4e5e2442fc81d4c4438af5a4e5c25f3dcc60a28db18a47b5878e42015035"
+  },
+  "dpd_ext_north_elev.jpg": {
+    "bytes": 577057,
+    "sha256": "a3f64ecf3cd1abfeac082ee02638cad471392f917cfa94711e44e9e53c936e38"
+  },
+  "dpd_ext_signage_courtyard.jpg": {
+    "bytes": 494587,
+    "sha256": "2c998eb1870ecb612e525c66f8e1a00bfcf29f03a6cda3463a143f70460c4282"
+  },
+  "dpd_int_amenity_bar.jpg": {
+    "bytes": 323168,
+    "sha256": "47b688327d63b32f1f67966768221dc4c622be849830cdfc406ae42102eb375a"
+  },
+  "dpd_int_booths.jpg": {
+    "bytes": 434531,
+    "sha256": "7a58e3c168341f66d8a1010adf202126354f95c3370453e01b6b4ebe254ff493"
+  },
+  "dpd_int_common_area.jpg": {
+    "bytes": 450552,
+    "sha256": "75822f91406095e61ae535703bae454d668f0589acbbb0febb7155b2809c52fa"
+  },
+  "dpd_int_common_area2.jpg": {
+    "bytes": 184945,
+    "sha256": "599826f23ee27a31587ee36df160fa26c0859a931937491c33e0b5ad986447e5"
+  },
+  "dpd_int_lobby1.jpg": {
+    "bytes": 429154,
+    "sha256": "24518a4f7fd2fa23ea9125b5673ca787f057ac1f609dd52efdd3eb5ca73121d2"
+  },
+  "dpd_int_lobby2.jpg": {
+    "bytes": 438463,
+    "sha256": "acfc875531f77900cb084f6692dab3d52baae21ae36441a4daaafd182c74eec8"
+  },
+  "dpd_int_mail.jpg": {
+    "bytes": 345123,
+    "sha256": "ab4e4c128e5130f551557ec70c94fc3af496080ea5988df69602972597fa1752"
+  },
+  "dpd_int_meeting.jpg": {
+    "bytes": 484036,
+    "sha256": "0b9a0f8729009b5fc86676d13deca4b803b9435cde24216dcc8d70891d57e0fb"
+  },
+  "dpd_int_mosaic_floor.jpg": {
+    "bytes": 295298,
+    "sha256": "0edb560241f87660fc78f699cc93e40e259e75424eb23b09debfef5962296bc2"
+  },
+  "dpd_int_study.jpg": {
+    "bytes": 344569,
+    "sha256": "9c1d1033fb9b4863ee701d2c730eba368edaae443b1c3623c7a392696220f906"
+  },
+  "dpd_int_unit_beds.jpg": {
+    "bytes": 192209,
+    "sha256": "320aec67c781df0692b44e7f0c262465fe33a09dae02cabeb0afc8f07128c8b0"
+  },
+  "dpd_int_unit_kitchen.jpg": {
+    "bytes": 248465,
+    "sha256": "ad2df4f03bdf937248305c28737274238204fb2433a2dc0cbe4ebd8d4f92bfa1"
+  },
+  "esri_z19_3rd_and_west.jpg": {
+    "bytes": 133495,
+    "sha256": "52159e308327cb06ce346f10e9f9601f23eac24c9b22b79143d4b20624beb959"
+  },
+  "esri_z19_3rd_and_west_osm_overlay.jpg": {
+    "bytes": 145176,
+    "sha256": "438e074f040a3dabfc0c192b37a7b365cb887c863d9fd6af5bf1083bbba49ad4"
+  },
+  "gsv_panos_discovered.json": {
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "osm_way_1324500897_geometry.json": {
+    "bytes": 3084,
+    "sha256": "dd6b4bff15a504103e300f98a6281b0702e0b8e4230f13272a22fb517962fdb1"
+  },
+  "osm_way_1324500897_snapshot.json": {
+    "bytes": 2321,
+    "sha256": "03de9fb12a54e87af935227401296c8abeb2c2c7df3163f202a1c7748b2ed261"
+  },
+  "purdue_3rd_west_exterior.png": {
+    "bytes": 1308003,
+    "sha256": "368f694597b490222de8cfb91f6ed17867c167c01ce5c0fa789542c04c7d2cfe"
+  },
+  "purdue_gis_query.json": {
+    "bytes": 110,
+    "sha256": "639832bc6844a3b654432ea4a8e8b333b3593db57f76aab292b58653885ed332"
+  }
+}
