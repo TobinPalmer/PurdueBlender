@@ -1,0 +1,99 @@
+{
+  "asset_id": "massing_faith_west_community_center_84aa829",
+  "revision": "revision_r02",
+  "blend_sha256": "7579d93ad9d9981880dac6c867efb9a7c0b69f06d1379ee706723e6d3498a458",
+  "blend_bytes": 3732794,
+  "collections": [
+    "Asset_massing_faith_west_community_center_84aa829"
+  ],
+  "mesh_objects": 26,
+  "lights": 99,
+  "visible_lights": 0,
+  "world_bounds": {
+    "x": [
+      -701.7141,
+      -634.425
+    ],
+    "y": [
+      2139.6301,
+      2225.8584
+    ],
+    "z": [
+      0.0,
+      15.88
+    ]
+  },
+  "sat": {
+    "triangles_tested": 334248,
+    "elapsed_s": 2.44,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 311,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 653,
+          "samples": []
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 311,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 653,
+          "samples": []
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 19636,
+    "inverted_total": 0,
+    "samples": []
+  },
+  "floating": {
+    "furn_objs": [
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Patio_And_Playground",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main"
+    ],
+    "floating_gt_18mm": 0,
+    "samples": []
+  },
+  "glazing": {
+    "panes_tested": 1232,
+    "blocked": 0,
+    "samples": []
+  },
+  "shaders": {
+    "total_materials": 89,
+    "flat_2node_shaders": [],
+    "missing_unpacked_images": [],
+    "mirrored_tex_panels": []
+  }
+}
