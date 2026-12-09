@@ -1,0 +1,197 @@
+{
+  "building_id": "massing_animal_holding_facility_4733f46",
+  "building_name": "Animal Holding Facility (AHF, 410 S. University St., R161)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_animal_holding_facility_4733f46.blend",
+  "asset_sha256": "5f3da81dd4cc39565226ee52fa2a82e2a876458bbf6736923157e3719426bc1d",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T06:33:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Zero regressions from r01 across all 81 exterior openings (0/81 blocked glazing): dark-bronze West entry storefront showing interior corridor & AHF 1090 bookcases cleanly (ext_09), sectional steel overhead loading dock door w/ 4 glazed lites & yellow safety frame (ext_10), clerestory windows, recessed dark-bronze HEPA louver banks, and paddock access doors."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Carbon-copy match to Esri aerial imagery (esri_aerial_ahf_detail.jpg, esri_aerial_ahf_roof_zoom.jpg): North Phase III silver standing-seam metal roof w/ 36 physical ribs, central exhaust manifold/stacks & hatch; South Phase I/II dark charcoal EPDM roof w/ SW AHU penthouse & stacks; 3 fenced East canine exercise paddocks; recessed West service courtyard w/ loading dock & yellow guide stripes; West entry vestibule w/ cantilevered canopy, sconces, Purdue AHF plaque, ABSL-2 sign, dome bollards & multi-frond shrubs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 16-vertex Purdue GIS FID 266 stepped L-wing footprint anchored in identity campus world space (WorldX [-68.097, -21.876], WorldY [-1032.297, -953.838], WorldZ [-0.24, 7.495]) and exact roof plane proportions verified top-down in ext_11_roof_ortho.png."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Crisp running-bond russet brick, limestone plinth & belt course, standing-seam silver metal roof, weathered charcoal EPDM, organic multi-frond evergreen planter shrubs in dark mulch, and expansion-jointed concrete walks."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 4 elevations cleanly uncropped, 0/0 SAT overlaps across 72,369 faces, 100% consistent across all 11 fresh post-save exterior views."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R1-1 structural/seam findings 100% resolved: concave north plenum slot (u=3.37..3.80) sealed eliminating the upper-left black void in Cage-Wash (int_11); ceiling LED troffers shifted cleanly 1.54 m clear of the vertical steam exhaust stacks; both large LOWER South intake louvers (z=1.18..3.18) in HVAC/HEPA Plant (int_13) backed by galvanized ribbed plenum damper hoods eliminating both black rectangular holes behind the BIBO HEPA cabinets; closed 3-sided OSHA yellow clearance box around all 3 NEMA panels (int_13); SW corner return liner flush to ceiling eliminating the hairline in Office 1090A (int_02)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete single-floor AHF-EVPR + AHF-VCS veterinary program across plan_01 and plan_02 verified against OEP BEPs: West vestibule/reception, AHF 1090 offices/conference, CMU Shelter Locker Rooms 2 & 3, ADA Restroom + Staff Emergency Decon Shower (int_06), 72 research canine runs across Suites A & B, Vet Exam/Surgery Suite, richly furnished Vet Clinical Diagnostic/Pharmacy Prep Room (plan_01), large-animal swine & small-ruminant pens, high-bay Cage-Wash & STERIS Bulk Autoclave (clean foreground framing w/ chemical drums neatly in SW corner, int_11), Receiving Dock, and Central HVAC/HEPA Mechanical Plant."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-2 prop refinements verified at museum quality: Locker Room biohazard waste hamper w/ crisp packed AHF_Biohazard_Decal_Tex.png + stainless foot pedal & stepped lid (int_05); tiled Staff Emergency Decon Shower Stall (porcelain pan, drain, chrome rod, pleated curtain, showerhead) filling the back-left restroom alcove (int_06); Tunnel Cage Washer upgraded w/ 3 recessed 4-piece framed inspection windows showing internal chrome spray manifolds & brass wash nozzles + chrome latches & round dial gauges (int_11); vivid cobalt coiled washdown hose reels & brass nozzles readable down the kennel & large-animal aisles (int_08, int_10); plus Vet Exam Suite live ECG/X-ray/surgical lights (int_09) and Receiving Dock 245.5 KG scale & pallet jack (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "54/54 native invisible Cycles AREA lights (0 bad visible lights), 17/17 packed RGBA textures (0 unpacked), zero unbacked black louver/plenum voids, zero LED-vs-pipe clipping, balanced AgX clinical lighting, and crisp inward-clear glazing across every suite."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_animal_holding_facility_4733f46/README.md",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_01_vestibule_reception.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_02_office_1090a.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_03_office_1090b_wb.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_04_corridor_north.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_05_locker_shelter.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_06_ada_restroom.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_07_kennel_suite_a.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_08_kennel_suite_b.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_09_vet_exam_suite.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_10_large_animal_wing.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_11_cage_wash_autoclave.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_12_receiving_dock.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_13_hvac_hepa_plant.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/plan_01_full_floor.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/plan_02_south_detail.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_detail.jpg",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/massing_animal_holding_facility_4733f46/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_01_sw_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_02_nw_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_03_ne_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_04_se_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_05_west_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_06_east_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_07_north_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_08_south_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_09_west_entry_close.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_10_courtyard_dock_close.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_11_roof_ortho.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_01_vestibule_reception.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_02_office_1090a.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_03_office_1090b_wb.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_04_corridor_north.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_05_locker_shelter.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_06_ada_restroom.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_07_kennel_suite_a.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_08_kennel_suite_b.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_09_vet_exam_suite.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_10_large_animal_wing.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_11_cage_wash_autoclave.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_12_receiving_dock.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_13_hvac_hepa_plant.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/plan_01_full_floor.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/plan_02_south_detail.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: No public street-level photos exist inside the restricted veterinary precinct for AHF; exterior multi-phase roofs, SW AHU penthouse, East canine paddocks, and West service courtyard are verified from Esri aerial imagery and Purdue GIS FID 266, while single-floor room zoning is calibrated to Purdue OEP AHF-EVPR & AHF-VCS Building Emergency Plans."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_animal_holding_facility_4733f46.blend independently verified as 5f3da81dd4cc39565226ee52fa2a82e2a876458bbf6736923157e3719426bc1d (2,451,654 bytes, real .blend), matching r02/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against esri_aerial_ahf_detail.jpg, esri_aerial_ahf_roof_zoom.jpg, Purdue GIS FID 266, and Purdue OEP AHF-EVPR & AHF-VCS Building Emergency Plans."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All r01 findings (INT-R1-1 and INT-R1-2) are 100% resolved with zero exterior regressions across all 26 fresh post-save r02 renders."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA 5f3da81dd4cc39565226ee52fa2a82e2a876458bbf6736923157e3719426bc1d confirms 79 objects (24 meshes, 54/54 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps across 72,369 faces and 0/81 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +72.8s to +554.6s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_animal_holding_facility_4733f46, Collection Asset_massing_animal_holding_facility_4733f46, and AssetRoot with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 17/17 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_check.json confirms exact unchanged identity world bounds WorldX [-68.097, -21.876], WorldY [-1032.297, -953.838], WorldZ [-0.24, 7.495] matching Purdue GIS FID 266."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_sw_hero.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_01_sw_hero.png",
+    "02_ext_nw_hero.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_02_nw_hero.png",
+    "03_ext_ne_hero.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_03_ne_hero.png",
+    "04_ext_west_entry_close.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_09_west_entry_close.png",
+    "05_ext_courtyard_dock_close.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_10_courtyard_dock_close.png",
+    "06_ext_roof_ortho.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/ext_11_roof_ortho.png",
+    "07_int_vestibule_reception.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_01_vestibule_reception.png",
+    "08_int_kennel_suite_a.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_07_kennel_suite_a.png",
+    "09_int_vet_exam_suite.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_09_vet_exam_suite.png",
+    "10_int_cage_wash_autoclave.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_11_cage_wash_autoclave.png",
+    "11_int_hvac_hepa_plant.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/int_13_hvac_hepa_plant.png",
+    "12_plan_full_floor.png": "audit/massing_animal_holding_facility_4733f46/second_pass/r02/renders/plan_01_full_floor.png"
+  },
+  "valid": true
+}
