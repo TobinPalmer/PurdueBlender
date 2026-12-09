@@ -19,18 +19,12 @@
     ],
     "checked_revision": "r03"
   },
-  "phase": "in_review",
-  "next_review_folder": "audit/mechanical_engineering/second_pass/review_r05",
-  "session_2026_12_08_review_rounds_used": 1,
+  "phase": "building_r06",
+  "next_review_folder": null,
+  "session_2026_12_08_review_rounds_used": 2,
   "current_revision": "r05",
   "current_asset_sha256": "23c40401fa483cfd5065b3ee82f44c72f1d4231762b03a18ac74c3f25ffaeb13",
-  "unreviewed_revisions": [
-    {
-      "revision": "r03",
-      "asset_sha256": "fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab",
-      "note": "built and rendered 2026-12-07; its review (review_r03, reviewer 9989e49d) never finished; review_r03/ holds partial notes only and is not a review. Superseded by r04."
-    }
-  ],
+  "unreviewed_revisions": [],
   "reviews": [
     {
       "review": "review_r04",
@@ -47,6 +41,22 @@
       "type": "primary/independent",
       "commit": "bdd5bec9e",
       "result": "audit/mechanical_engineering/second_pass/review_r04/result.json"
+    },
+    {
+      "review": "review_r05",
+      "revision": "r05",
+      "asset_sha256": "23c40401fa483cfd5065b3ee82f44c72f1d4231762b03a18ac74c3f25ffaeb13",
+      "score": 8.45,
+      "interior_score": 8.85,
+      "accepted": false,
+      "gates_passed": false,
+      "failed_gates": [
+        "reference_coverage",
+        "no_unresolved_material_discrepancy"
+      ],
+      "type": "primary/independent",
+      "commit": "b00bbc1b6",
+      "result": "audit/mechanical_engineering/second_pass/review_r05/result.json"
     }
   ],
   "prior_reviews_not_this_batch": [
@@ -75,16 +85,16 @@
       "line": "Rossen local (uncommitted) r1"
     }
   ],
-  "best_score": 8.05,
-  "best_interior_score": 8.7,
+  "best_score": 8.45,
+  "best_interior_score": 8.85,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "2026-12-09: r05 built from review_r04 findings (see change_log r05) on the Tobin r02 base in the stage copy, promoted byte-for-byte to the official asset (sha 23c40401fa48), 13 official + 42 me_views + 79 sheets, new-process fresh-open on the official path. Ready for review_r05 (session round 2 of 3). review_r03/ holds partial notes from a reviewer that never finished (not a review, uncommitted).",
-  "updated_at": "2026-12-09T01:50:00-05:00",
-  "latest_review_score": 8.05,
-  "latest_interior_score": 8.7
+  "notes": "2026-12-09: review_r05 (independent, round 2 of 3) = 8.45 / interior 8.85, not accepted (reference_coverage, no_unresolved_material_discrepancy). Building r06 from its findings.",
+  "updated_at": "2026-12-09T05:45:00-05:00",
+  "latest_review_score": 8.45,
+  "latest_interior_score": 8.85
 }
