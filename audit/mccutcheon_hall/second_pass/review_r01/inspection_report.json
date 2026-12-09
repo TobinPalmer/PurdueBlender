@@ -1,0 +1,1053 @@
+{
+  "asset_id": "mccutcheon_hall",
+  "revision": "revision_r01",
+  "blend_sha256": "6f8f7fc2fe089f2c003a2170469cfd7683fb738a7bb864d2a6bb3839e9db2f47",
+  "sha256_match": true,
+  "blender_version": "5.3.1",
+  "scene_ok": true,
+  "collection_ok": true,
+  "root_ok": true,
+  "stray_objects": [],
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "massing_leaks": [],
+  "light_count": 80,
+  "bad_visible_lights": [
+    "L_Computer_Lab",
+    "L_East_Spine_N",
+    "L_East_Spine_S",
+    "L_Group_Study",
+    "L_Kitchenette",
+    "L_Laundry_E",
+    "L_Laundry_W",
+    "L_Lounge_Center_E",
+    "L_Lounge_Center_W",
+    "L_Lounge_Piano",
+    "L_NE_Bridge",
+    "L_NT_F1_Bath",
+    "L_NT_F1_CorC",
+    "L_NT_F1_CorE",
+    "L_NT_F1_CorW",
+    "L_NT_F1_Dorm1",
+    "L_NT_F1_Dorm2",
+    "L_NT_F1_Elev",
+    "L_NT_F1_Stair",
+    "L_NT_F3_Bath",
+    "L_NT_F3_CorC",
+    "L_NT_F3_CorE",
+    "L_NT_F3_CorW",
+    "L_NT_F3_Dorm1",
+    "L_NT_F3_Dorm2",
+    "L_NT_F3_Elev",
+    "L_NT_F3_Stair",
+    "L_NT_F5_Bath",
+    "L_NT_F5_CorC",
+    "L_NT_F5_CorE",
+    "L_NT_F5_CorW",
+    "L_NT_F5_Dorm1",
+    "L_NT_F5_Dorm2",
+    "L_NT_F5_Elev",
+    "L_NT_F5_Stair",
+    "L_NT_F7_Bath",
+    "L_NT_F7_CorC",
+    "L_NT_F7_CorE",
+    "L_NT_F7_CorW",
+    "L_NT_F7_Dorm1",
+    "L_NT_F7_Dorm2",
+    "L_NT_F7_Elev",
+    "L_NT_F7_Stair",
+    "L_NW_Lobby",
+    "L_Rec_PingPong",
+    "L_Rec_Pool",
+    "L_SE_Bridge",
+    "L_ST_F1_Bath",
+    "L_ST_F1_CorC",
+    "L_ST_F1_CorE",
+    "L_ST_F1_CorW",
+    "L_ST_F1_Dorm1",
+    "L_ST_F1_Dorm2",
+    "L_ST_F1_Elev",
+    "L_ST_F1_Stair",
+    "L_ST_F3_Bath",
+    "L_ST_F3_CorC",
+    "L_ST_F3_CorE",
+    "L_ST_F3_CorW",
+    "L_ST_F3_Dorm1",
+    "L_ST_F3_Dorm2",
+    "L_ST_F3_Elev",
+    "L_ST_F3_Stair",
+    "L_ST_F5_Bath",
+    "L_ST_F5_CorC",
+    "L_ST_F5_CorE",
+    "L_ST_F5_CorW",
+    "L_ST_F5_Dorm1",
+    "L_ST_F5_Dorm2",
+    "L_ST_F5_Elev",
+    "L_ST_F5_Stair",
+    "L_ST_F7_Bath",
+    "L_ST_F7_CorC",
+    "L_ST_F7_CorE",
+    "L_ST_F7_CorW",
+    "L_ST_F7_Dorm1",
+    "L_ST_F7_Dorm2",
+    "L_ST_F7_Elev",
+    "L_ST_F7_Stair",
+    "L_SW_Lobby"
+  ],
+  "packed_images_count": 19,
+  "unpacked_images_count": 0,
+  "bounds_local_m": [
+    [
+      -37.7439,
+      33.6925
+    ],
+    [
+      -43.9101,
+      42.6081
+    ],
+    [
+      -0.03,
+      25.95
+    ]
+  ],
+  "mesh_count": 16,
+  "total_verts": 396264,
+  "total_faces": 310214,
+  "total_closed_shells": 41877,
+  "inverted_closed_shells": 0,
+  "inverted_samples": [],
+  "smooth_sharp_boxes": [
+    {
+      "obj": "MCUT_Exterior_Signage_And_Courtyards",
+      "smooth_90deg_edges": 16
+    },
+    {
+      "obj": "MCUT_Sign_FrontDesk_Sub",
+      "smooth_90deg_edges": 493
+    },
+    {
+      "obj": "MCUT_Sign_FrontDesk_Title",
+      "smooth_90deg_edges": 336
+    },
+    {
+      "obj": "MCUT_Sign_NorthTower_West",
+      "smooth_90deg_edges": 336
+    },
+    {
+      "obj": "MCUT_Sign_SouthTower_West",
+      "smooth_90deg_edges": 336
+    }
+  ],
+  "mesh_inventory": [
+    {
+      "name": "MCUT_Commons_Interior_Architecture",
+      "verts": 1832,
+      "faces": 1374,
+      "closed_shells": 229,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Commons_Interior_Furnishings",
+      "verts": 9560,
+      "faces": 7838,
+      "closed_shells": 845,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Commons_Glazing",
+      "verts": 2056,
+      "faces": 1542,
+      "closed_shells": 257,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Commons_Shell",
+      "verts": 18672,
+      "faces": 13972,
+      "closed_shells": 2318,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Signage_And_Courtyards",
+      "verts": 8136,
+      "faces": 15208,
+      "closed_shells": 212,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 16
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Fenestration",
+      "verts": 31008,
+      "faces": 23256,
+      "closed_shells": 3876,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Penthouses",
+      "verts": 1008,
+      "faces": 720,
+      "closed_shells": 108,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Exterior_Towers_Shell",
+      "verts": 2304,
+      "faces": 1728,
+      "closed_shells": 288,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "verts": 112912,
+      "faces": 83068,
+      "closed_shells": 13306,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_NorthTower_Interior_Structure",
+      "verts": 28752,
+      "faces": 21508,
+      "closed_shells": 3566,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_Sign_FrontDesk_Sub",
+      "verts": 14840,
+      "faces": 13728,
+      "closed_shells": 0,
+      "inverted_shells": 0,
+      "non_manifold_edges": 4240,
+      "smooth_90deg_edges": 493
+    },
+    {
+      "name": "MCUT_Sign_FrontDesk_Title",
+      "verts": 7840,
+      "faces": 7232,
+      "closed_shells": 0,
+      "inverted_shells": 0,
+      "non_manifold_edges": 2240,
+      "smooth_90deg_edges": 336
+    },
+    {
+      "name": "MCUT_Sign_NorthTower_West",
+      "verts": 7840,
+      "faces": 7232,
+      "closed_shells": 0,
+      "inverted_shells": 0,
+      "non_manifold_edges": 2240,
+      "smooth_90deg_edges": 336
+    },
+    {
+      "name": "MCUT_Sign_SouthTower_West",
+      "verts": 7840,
+      "faces": 7232,
+      "closed_shells": 0,
+      "inverted_shells": 0,
+      "non_manifold_edges": 2240,
+      "smooth_90deg_edges": 336
+    },
+    {
+      "name": "MCUT_SouthTower_Interior_Rooms_Furnishings",
+      "verts": 112912,
+      "faces": 83068,
+      "closed_shells": 13306,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    },
+    {
+      "name": "MCUT_SouthTower_Interior_Structure",
+      "verts": 28752,
+      "faces": 21508,
+      "closed_shells": 3566,
+      "inverted_shells": 0,
+      "non_manifold_edges": 0,
+      "smooth_90deg_edges": 0
+    }
+  ],
+  "sat_overlaps_sameN_ge20cm2": {
+    "diff_4mm": 10561,
+    "diff_6mm": 10561,
+    "xobj_4mm": 0,
+    "xobj_6mm": 0,
+    "sobj_4mm": 1000,
+    "sobj_6mm": 1000
+  },
+  "sat_top_pairs": {
+    "(('MCUT_NorthTower_Interior_Rooms_Furnishings', 'MCUT_Honey_Oak_Wood'), ('MCUT_NorthTower_Interior_Rooms_Furnishings', 'MCUT_Walnut_Wood'))": 3912,
+    "(('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Honey_Oak_Wood'), ('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Walnut_Wood'))": 3864,
+    "(('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Honey_Oak_Wood'), ('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Vanity_Mirror'))": 1083,
+    "(('MCUT_NorthTower_Interior_Rooms_Furnishings', 'MCUT_Honey_Oak_Wood'), ('MCUT_NorthTower_Interior_Rooms_Furnishings', 'MCUT_Vanity_Mirror'))": 1080,
+    "(('MCUT_Exterior_Towers_Fenestration', 'MCUT_Indiana_Limestone'), ('MCUT_Exterior_Towers_Fenestration', 'MCUT_Interior_Gypsum'))": 462,
+    "(('MCUT_NorthTower_Interior_Structure', 'MCUT_Dark_Bronze_Storefront'), ('MCUT_NorthTower_Interior_Structure', 'MCUT_Dark_Bronze_Storefront'))": 347,
+    "(('MCUT_SouthTower_Interior_Structure', 'MCUT_Dark_Bronze_Storefront'), ('MCUT_SouthTower_Interior_Structure', 'MCUT_Dark_Bronze_Storefront'))": 323,
+    "(('MCUT_Exterior_Commons_Glazing', 'MCUT_Dark_Bronze_Storefront'), ('MCUT_Exterior_Commons_Glazing', 'MCUT_Dark_Bronze_Storefront'))": 68,
+    "(('MCUT_Exterior_Towers_Penthouses', 'MCUT_Rooftop_Steel_Frame'), ('MCUT_Exterior_Towers_Penthouses', 'MCUT_Rooftop_Steel_Frame'))": 53,
+    "(('MCUT_NorthTower_Interior_Structure', 'MCUT_Interior_Gypsum'), ('MCUT_NorthTower_Interior_Structure', 'MCUT_Interior_Gypsum'))": 47,
+    "(('MCUT_SouthTower_Interior_Structure', 'MCUT_Interior_Gypsum'), ('MCUT_SouthTower_Interior_Structure', 'MCUT_Interior_Gypsum'))": 41,
+    "(('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Brushed_Stainless'), ('MCUT_SouthTower_Interior_Rooms_Furnishings', 'MCUT_Brushed_Stainless'))": 28
+  },
+  "sat_samples": [
+    {
+      "gap_mm": 0.02,
+      "area_m2": 0.1445,
+      "oa": "MCUT_Exterior_Commons_Shell",
+      "ma": "MCUT_Indiana_Limestone",
+      "ob": "MCUT_Exterior_Commons_Shell",
+      "mb": "MCUT_Indiana_Limestone",
+      "uvz": [
+        37.38,
+        -18.077,
+        0.567
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00343,
+      "oa": "MCUT_Exterior_Commons_Glazing",
+      "ma": "MCUT_Anodized_Aluminum",
+      "ob": "MCUT_Exterior_Commons_Glazing",
+      "mb": "MCUT_Anodized_Aluminum",
+      "uvz": [
+        37.3,
+        -17.19,
+        2.973
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00343,
+      "oa": "MCUT_Exterior_Commons_Glazing",
+      "ma": "MCUT_Anodized_Aluminum",
+      "ob": "MCUT_Exterior_Commons_Glazing",
+      "mb": "MCUT_Anodized_Aluminum",
+      "uvz": [
+        37.2,
+        -16.41,
+        2.973
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00362,
+      "oa": "MCUT_Exterior_Towers_Penthouses",
+      "ma": "MCUT_Roof_EPDM",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        3.235,
+        -42.7,
+        20.788
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        7.506
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        2.202
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00344,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -36.24,
+        12.801
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00344,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -36.24,
+        2.193
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        12.81
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        20.766
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        4.854
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        18.114
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        15.462
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00337,
+      "oa": "MCUT_SouthTower_Interior_Structure",
+      "ma": "MCUT_Acoustic_Ceiling",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        31.18,
+        -37.573,
+        10.158
+      ]
+    },
+    {
+      "gap_mm": 0.0,
+      "area_m2": 0.00362,
+      "oa": "MCUT_Exterior_Towers_Penthouses",
+      "ma": "MCUT_Roof_EPDM",
+      "ob": "MCUT_SouthTower_Interior_Structure",
+      "mb": "MCUT_Interior_Gypsum",
+      "uvz": [
+        -1.285,
+        -31.09,
+        20.788
+      ]
+    }
+  ],
+  "sat_seconds": 2.59,
+  "truly_floating_18mm_count": 1141,
+  "truly_floating_18mm_samples": [
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Black_Matte_Trim"
+      ],
+      "zmin": 1.6,
+      "uvz": [
+        4.275,
+        9.8,
+        1.685
+      ]
+    },
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Brushed_Stainless"
+      ],
+      "zmin": 1.45,
+      "uvz": [
+        2.3,
+        5.73,
+        1.52
+      ]
+    },
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Brushed_Stainless"
+      ],
+      "zmin": 2.31,
+      "uvz": [
+        2.3,
+        6.08,
+        2.38
+      ]
+    },
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Quartz_Counter"
+      ],
+      "zmin": 1.53,
+      "uvz": [
+        16.5,
+        8.7,
+        1.57
+      ]
+    },
+    {
+      "obj": "MCUT_Commons_Interior_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.8,
+      "uvz": [
+        16.5,
+        9.015,
+        2.3
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -30.63,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -27.87,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -26.73,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -23.97,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -22.83,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -20.07,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -18.93,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -16.17,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -15.03,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -12.27,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -11.13,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -8.37,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -7.23,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -4.47,
+        39.13,
+        1.63
+      ]
+    },
+    {
+      "obj": "MCUT_NorthTower_Interior_Rooms_Furnishings",
+      "mats": [
+        "MCUT_Vanity_Mirror"
+      ],
+      "zmin": 1.25,
+      "uvz": [
+        -3.33,
+        39.13,
+        1.63
+      ]
+    }
+  ],
+  "ext_glazing_panes_checked": 1132,
+  "blocked_exterior_glazing_count": 122,
+  "blocked_glazing_samples": [
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -7.5,
+        19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -7.5,
+        19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -2.95,
+        19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -2.95,
+        19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        1.6,
+        19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        1.6,
+        19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        6.15,
+        19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        6.15,
+        19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -7.5,
+        -19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -7.5,
+        -19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -2.95,
+        -19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        -2.95,
+        -19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        1.6,
+        -19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        1.6,
+        -19.26,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    },
+    {
+      "obj": "MCUT_Exterior_Commons_Glazing",
+      "mat": "MCUT_Clear_Storefront_Glass",
+      "uvz": [
+        6.15,
+        -19.28,
+        2.825
+      ],
+      "pos": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ],
+      "neg": [
+        "MCUT_Exterior_Commons_Glazing",
+        "MCUT_Dark_Bronze_Storefront"
+      ]
+    }
+  ],
+  "direct_sky_leaks_count": 0,
+  "direct_sky_leaks": [],
+  "total_materials": 51,
+  "flat_2node_materials_count": 2,
+  "flat_2node_materials": [
+    "MCUT_Clear_Storefront_Glass",
+    "MCUT_Exterior_Glass"
+  ],
+  "glass_shaders": {
+    "MCUT_Clear_Storefront_Glass": {
+      "nodes": [
+        "OUTPUT_MATERIAL",
+        "BSDF_PRINCIPLED"
+      ],
+      "base_color": [
+        0.82,
+        0.89,
+        0.92,
+        1.0
+      ],
+      "roughness": 0.03,
+      "alpha": 0.2,
+      "transmission": 0.0
+    },
+    "MCUT_Exterior_Glass": {
+      "nodes": [
+        "OUTPUT_MATERIAL",
+        "BSDF_PRINCIPLED"
+      ],
+      "base_color": [
+        0.64,
+        0.75,
+        0.82,
+        1.0
+      ],
+      "roughness": 0.05,
+      "alpha": 0.3,
+      "transmission": 0.0
+    }
+  },
+  "audit_seconds": 13.23
+}
