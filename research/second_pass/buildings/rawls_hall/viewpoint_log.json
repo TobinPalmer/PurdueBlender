@@ -342,6 +342,97 @@
         "roof"
       ],
       "confidence": "estimate"
+    },
+    {
+      "ref": "int_uns_rawls_atrium_full_2003",
+      "type": "interior (F1->F2 stair landing looking West, local XY approx [+11.0, +3.2], Z=+2.6 m, heading 270 deg)",
+      "capture_date": "2003-07-25 (published 2003-10-02)",
+      "faces_visible": [
+        "atrium curved vault soffit (interior)",
+        "north clerestory (interior)",
+        "4-story cascading central atrium looking due West (-X)",
+        "F1->F2 carpeted feature stair & F2->F3 cherry-wood-walled stair"
+      ],
+      "confidence": "verified 3D geometry match to LiDAR vault arc"
+    },
+    {
+      "ref": "int_business_gallery_atrium_3views",
+      "type": "3-panel interior gallery (4th floor, 2nd floor, and F1->F2 stair)",
+      "capture_date": "ca. 2003-2004",
+      "faces_visible": [
+        "northwest curtain wall (interior)",
+        "atrium clerestory & vault (interior)",
+        "int1.jpg: 4th floor looking down West across cherry-wood stair & curved N walkway into 3rd-floor Commons (RAWL 3011)",
+        "int2.jpg: 2nd floor looking up West at F2->F3 cherry-wood stair enclosure & curved F3-F4 balconies"
+      ],
+      "confidence": "official labeled Purdue gallery captions"
+    },
+    {
+      "ref": "int_kmag_fall2003_p06_commons_classroom",
+      "type": "composite magazine page (4F overlook looking West + 3F Commons + Tiered Classroom)",
+      "capture_date": "2003-08 to 2003-10 (published Fall 2003)",
+      "faces_visible": [
+        "west Grant St curtain wall & arched gable (interior looking West toward Krannert)",
+        "3rd-Floor Commons (RAWL 3011) south/west cherry-wood wall, stairwell double doors, and X-braced West arched gable",
+        "4th-floor mezzanine overlook glass/cherry guardrail"
+      ],
+      "confidence": "published archival photography"
+    },
+    {
+      "ref": "int_kmag_fall2003_p07_nw_commons_curtainwall",
+      "type": "interior elevated oblique from 4F mezzanine looking WNW across 3011 Commons",
+      "capture_date": "2003-08 to 2003-10 (published Fall 2003)",
+      "faces_visible": [
+        "northwest corner curtain wall V28-V00-V01 (interior looking WNW toward State/Grant & PMU)",
+        "RAWL 3011 3rd-Floor Commons (FFL3 = +10.58 m) round study tables, chairs, and dark charcoal linear carpet",
+        "2.5-story vaulted void behind F3-F5 NW curtain wall up to white segmented curved acoustic ceiling"
+      ],
+      "confidence": "published archival photography"
+    },
+    {
+      "ref": "int_uns_dedication_3f_commons_pitch_2003",
+      "type": "interior overhead oblique from 4F mezzanine onto 3F Commons",
+      "capture_date": "2003-10-02",
+      "faces_visible": [
+        "3rd-Floor Commons (RAWL 3011) floor plate, dark charcoal carpet border, cherry-wood base/wall trim, and 4F overlook geometry"
+      ],
+      "confidence": "known interior event"
+    },
+    {
+      "ref": "int_frp_scholer_03_atrium_design_render",
+      "type": "synthetic interior design rendering",
+      "capture_date": "ca. 2001-2002 (pre-construction)",
+      "faces_visible": [
+        "atrium interior design study",
+        "pre-construction atrium concept study"
+      ],
+      "confidence": "not a real camera"
+    },
+    {
+      "ref": "int_glazing_visibility_and_classroom_evidence",
+      "type": "composite close-up analysis sheet",
+      "capture_date": "2026-12-09",
+      "faces_visible": [
+        "north F1 storefronts (N1-N7)",
+        "north 3-story oriel (N9)",
+        "northwest return (V02-V05)",
+        "northwest curtain wall (V28-V00-V01)",
+        "F1 streetfront study gallery & curved cherry-wood shells of 1057/1071",
+        "F2 NW lounge + corner column vs. F3-F5 2.5-story vaulted 3F Commons"
+      ],
+      "confidence": "observed photographic & technical-guide evidence"
+    },
+    {
+      "ref": "int_calibrated_floor_plans_f1_to_f4",
+      "type": "orthographic asset-local (X, Y) floor plans (Floors 1-4)",
+      "capture_date": "2026-12-09",
+      "faces_visible": [
+        "all perimeter walls V00-V28 & F4 skybridge",
+        "Floor 1 (+0.02 m): 1011, 1054, 1057, 1062, 1071, 1086 Auditorium, 1098, 1008, N study gallery, 2 elevators, restrooms, 4 stairs",
+        "Floor 2 (+5.49 m): 2F NW lounge, 2013, Suite 2020/21, 2058, 2070, 2077, 2079, 2082, curved N balcony, F2->F3 wood stair"
+      ],
+      "confidence": "F1 plan-registered (+/- 1.2 m); atrium/vault measured; F2-F4 room-schedule & fenestration constrained"
     }
-  ]
+  ],
+  "updated": "2026-12-09"
 }

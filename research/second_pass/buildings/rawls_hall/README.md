@@ -1,11 +1,11 @@
 # Jerry S. Rawls Hall (`rawls_hall`) — Second-Pass Exterior Research Dossier
 
-- **Queue rank:** 88 · **Stable ID:** `rawls_hall` · **Second-pass owner:** Rossen · **Mode:** `exterior_only`
+- **Queue rank:** 88 · **Stable ID:** `rawls_hall` · **Second-pass owner:** Rossen · **Scope:** Exterior + Interior (`AGENT.md` 10/10 target)
 - **Official name & code:** Jerry S. Rawls Hall (`RAWL`), Purdue Facility `4000-WADM-1388`, Campus GIS `BuildingShapesZip4` `FID 219` (formerly `FID 69`), GlobalID `{CA74C1A9-DD27-4F72-AFDE-F21CC2F67A16}`
 - **Address:** 100 S. Grant Street, West Lafayette, IN 47907 (southeast corner of S. Grant Street and Mitch Daniels Boulevard / formerly E. State Street; bounded on the east by Andrew Place)
 - **Architects / Engineer / Builder:** Goody, Clancy & Associates (Boston, design co-architect) and Scholer Corporation Architects-Engineers (Lafayette, IN, architect/engineer of record); Fink Roberts & Petrie, Inc. (structural engineer); F.A. Wilhelm Construction Co. (general contractor)
 - **Chronology & reference state:** Groundbreaking Spring 2002; completed August 2003; dedicated October 2, 2003 ($35M, ~128,000–132,000 GSF). Target exterior condition is **current completed state (2003–2026)**, which is structurally unchanged on the building shell since 2003 (only adjacent streetscape along Mitch Daniels Blvd was redeveloped in 2017–2018).
-- **Supporting files:** [coverage_matrix.md](coverage_matrix.md) · [viewpoint_log.json](viewpoint_log.json) · [discrepancy_checklist.md](discrepancy_checklist.md) · [research_report.md](research_report.md) · [reference_index.json](../../../../audit/rawls_hall/second_pass/reference_index.json)
+- **Supporting files:** [interior_layout.md](interior_layout.md) · [coverage_matrix.md](coverage_matrix.md) · [viewpoint_log.json](viewpoint_log.json) · [discrepancy_checklist.md](discrepancy_checklist.md) · [research_report.md](research_report.md) · [reference_index.json](../../../../audit/rawls_hall/second_pass/reference_index.json) (`30` sources)
 
 ---
 
@@ -213,9 +213,8 @@ All sRGB values below are **uncalibrated photographic median samples** from `mat
 5. **Relocate & detail the Level-4 Skybridge:** Move to **`local Y = [-4.98, -0.60] m`**, **`Z = +15.50..+20.78 m`**, 6 glazed bays, interior steel X-trusses, and the chamfered concrete column at `local X = -47.5 m`.
 6. **Apply exact per-face opening schedules (Section 4):** North `N1–N9` (including the 3-story projecting sage-green Oriel Bay `N9`), NE 2-bay colonnade + 3-lite windows, NW `"RAWLS HALL"` canopy + 3 picture windows, West F1 16-slat louver, windowless `V27–V28` & `V23–V24`, SW `V26–V27` 4-bay grid, South stair `V25–V26` 3-floor stack, SE diagonal `V19–V20` **4 paired-window groups** (`F2–F4` at ends, `F4`-only in middle 2 bays), and East `V16–V18` 3-slot open roof trellis.
 
-### 7.2 Interior Presence Status (`exterior_only` mode, Brief 1.6)
-- **Existing baseline interior (`rawls_hall.blend` SHA `19d2ec5828da`):** Level **`partial`** — contains ground-floor partition walls traced from the 2024 Road School plan (`1086, 1071, 1062, 1057, 1054, 1011, 1008`), schematic tiered furniture in `RAWL 1086` (62 chairs, 42 tables, 5 tiers, 2 screens, lectern), concrete floor slabs (`L1–L5` + `Basement`), and a rectangular upper-floor atrium cutout with 6 columns and glass balustrades.
-- **Required handling by modeler:** Per Brief 1.6, **keep existing above-grade interior objects** (removing/fixing only the below-grade `Z < 0` basement slab/walls and any `L5` or partition geometry that clips through the corrected `+20.94 m` roof or new window openings), and ensure clean backing/ceilings behind NW, North, and SE glazing so no voids or black boxes appear.
+### 7.2 Full Second-Pass Interior Dossier (`AGENT.md` Exterior + Interior 10/10 Scope)
+- **Complete interior dossier:** See **[interior_layout.md](interior_layout.md)** (`2026-12-09`) for the full 4-story + clerestory vertical slab/ceiling schedule, below-grade `B = -5.49 m` exclusion (`sp_render` ground constraint), 4-story East-to-West cascading Central Atrium (`FFL1 -> FFL2 -> FFL3` with sweeping curved North balconies `F2–F4`, cylindrical buff/slate columns, cherry-wood `F2->F3` stair, and 2 `F4` bridges), **2.5-story vaulted 3rd-Floor Commons (`RAWL 3011`)** behind the `F3–F5` NW curtain wall (`FFL4` stepped back as a mezzanine!), verified 17-room classroom/conference schedule (`RAWL 1011..4082` + `Suites 2020/21 & 3029` + `25` breakout rooms), procedural finishes/lighting, through-glazing visibility rules, and the 6 baseline interior discrepancies in `rawls_hall.blend` (`19d2ec5828da`).
 
 ---
 

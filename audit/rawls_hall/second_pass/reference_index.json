@@ -2,9 +2,9 @@
   "building_id": "rawls_hall",
   "official_name": "Jerry S. Rawls Hall (RAWL)",
   "generated": "2026-12-08",
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior",
   "frame": "asset-local metres, +X east, +Y north, +Z up; origin = manifest placement_origin_xy_m (323.6582336425781, -409.62242126464844) in campus frame",
-  "source_count": 22,
+  "source_count": 30,
   "sources": [
     {
       "id": "goodyclancy_nw_dusk",
@@ -876,6 +876,297 @@
       ],
       "size_bytes": 281492,
       "sha256": "96134ccfca52fbbd2fa51ad826ef6e946f137c7427d5e68770f599a329bb0150"
+    },
+    {
+      "id": "int_uns_rawls_atrium_full_2003",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University News Service (Dedication Release Photo Archive)",
+      "url": "https://www.purdue.edu/uns/images/rawls.int.jpeg",
+      "author": "David Umberger (Purdue University News Service)",
+      "license": "Purdue University News Service reference photograph",
+      "capture_date": "2003-07-25 (published 2003-10-02)",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "atrium curved vault soffit (interior)",
+        "north clerestory (interior)"
+      ],
+      "interior": [
+        "4-story cascading central atrium looking due West (-X)",
+        "F1->F2 carpeted feature stair & F2->F3 cherry-wood-walled stair",
+        "sweeping curved North atrium balconies (F2-F4) w/ warm ochre cove soffits",
+        "cylindrical buff (F1-F3) & slate-grey (F4-F5) columns",
+        "two F4 transverse bridges & South borrowed-light window wall"
+      ],
+      "shows": [
+        "Unwatermarked full-resolution vertical view looking West down the 4-story central atrium: proves vault rises from low North eave (+23.62 m, right) to high South crest (+28.18 m, left) on inclined blue-grey steel struts, locking East-to-West stair ascent and North curved balconies"
+      ],
+      "viewpoint": {
+        "type": "interior (F1->F2 stair landing looking West, local XY approx [+11.0, +3.2], Z=+2.6 m, heading 270 deg)",
+        "confidence": "verified 3D geometry match to LiDAR vault arc"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_uns_rawls_atrium_full_2003.jpg",
+      "dimensions_px": [
+        1181,
+        1800
+      ],
+      "original_dimensions_px": [
+        1312,
+        2000
+      ],
+      "size_bytes": 272857,
+      "sha256": "d1e651b21a45869e4ef058989fa9c1b39b475427876728d3d6aa62c80bfbb4c8"
+    },
+    {
+      "id": "int_business_gallery_atrium_3views",
+      "kind": "composite photograph sheet (3 official interior views)",
+      "provider": "Purdue University Daniels School of Business (Official Rawls Hall Interior Gallery)",
+      "url": "https://business.purdue.edu/news/info/Building/Rawls-interior-image.php",
+      "author": "Purdue University Krannert / Daniels School of Business",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2003-2004",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "northwest curtain wall (interior)",
+        "atrium clerestory & vault (interior)"
+      ],
+      "interior": [
+        "int1.jpg: 4th floor looking down West across cherry-wood stair & curved N walkway into 3rd-floor Commons (RAWL 3011)",
+        "int2.jpg: 2nd floor looking up West at F2->F3 cherry-wood stair enclosure & curved F3-F4 balconies",
+        "int3.jpg: looking up West from F1->F2 stair across F2 terrace to F2->F3 stair & F4 bridges"
+      ],
+      "shows": [
+        "Three labeled interior camera angles proving the East-to-West stepped cascade (FFL1 -> FFL2 -> FFL3) linking the East ground atrium foyer directly into the 3rd-Floor Commons (RAWL 3011) at the NW curtain wall"
+      ],
+      "viewpoint": {
+        "type": "3-panel interior gallery (4th floor, 2nd floor, and F1->F2 stair)",
+        "confidence": "official labeled Purdue gallery captions"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_business_gallery_atrium_3views.jpg",
+      "dimensions_px": [
+        1260,
+        520
+      ],
+      "original_dimensions_px": [
+        1260,
+        520
+      ],
+      "size_bytes": 118492,
+      "sha256": "d45484b203cb7e050e7040e1e869bbe387a24408869ab3b04ff3a12dff80c2af"
+    },
+    {
+      "id": "int_kmag_fall2003_p06_commons_classroom",
+      "kind": "archival publication page (interior photographs)",
+      "provider": "Purdue University Libraries e-Archives (Krannert Magazine, Fall 2003, p. 6 / kmag:2913)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/kmag/id/2913/",
+      "author": "Krannert School of Management / Purdue News Service",
+      "license": "Courtesy of Krannert School of Management, Purdue University (reference use)",
+      "capture_date": "2003-08 to 2003-10 (published Fall 2003)",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "west Grant St curtain wall & arched gable (interior looking West toward Krannert)"
+      ],
+      "interior": [
+        "3rd-Floor Commons (RAWL 3011) south/west cherry-wood wall, stairwell double doors, and X-braced West arched gable",
+        "4th-floor mezzanine overlook glass/cherry guardrail",
+        "as-built tiered case-study classroom (Finance Prof. Michael Cooper): curved cherry/maple power-raceway desks, dual projection screens over whiteboards, stepped ceiling"
+      ],
+      "shows": [
+        "Right half of 2-page 3rd-Floor Commons panoramic photo (looking West through X-braced gable toward Krannert rooftop) + overhead 3F Commons dedication photo + standard Rawls Hall tiered case-study classroom interior photograph"
+      ],
+      "viewpoint": {
+        "type": "composite magazine page (4F overlook looking West + 3F Commons + Tiered Classroom)",
+        "confidence": "published archival photography"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_kmag_fall2003_p06_commons_classroom.jpg",
+      "dimensions_px": [
+        1355,
+        1800
+      ],
+      "original_dimensions_px": [
+        1800,
+        2391
+      ],
+      "size_bytes": 391576,
+      "sha256": "a2a46659b6bc174fbab205fb038f046d12b359a5c8510eb647aff696e012ad4b"
+    },
+    {
+      "id": "int_kmag_fall2003_p07_nw_commons_curtainwall",
+      "kind": "archival publication page (interior photograph)",
+      "provider": "Purdue University Libraries e-Archives (Krannert Magazine, Fall 2003, p. 7 / kmag:2914)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/kmag/id/2914/",
+      "author": "Krannert School of Management",
+      "license": "Courtesy of Krannert School of Management, Purdue University (reference use)",
+      "capture_date": "2003-08 to 2003-10 (published Fall 2003)",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "northwest corner curtain wall V28-V00-V01 (interior looking WNW toward State/Grant & PMU)"
+      ],
+      "interior": [
+        "RAWL 3011 3rd-Floor Commons (FFL3 = +10.58 m) round study tables, chairs, and dark charcoal linear carpet",
+        "2.5-story vaulted void behind F3-F5 NW curtain wall up to white segmented curved acoustic ceiling",
+        "set-back 4th-floor mezzanine balcony on cylindrical slate-grey steel columns"
+      ],
+      "shows": [
+        "Proves FFL3 (+10.58 m) extends to the NW glass corner while FFL4 (+15.67 m) steps back as a mezzanine overlook, creating a soaring 2.5-story sunlit Commons beneath the R=22.16 m curved vault"
+      ],
+      "viewpoint": {
+        "type": "interior elevated oblique from 4F mezzanine looking WNW across 3011 Commons",
+        "confidence": "published archival photography"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_kmag_fall2003_p07_nw_commons_curtainwall.jpg",
+      "dimensions_px": [
+        1375,
+        1800
+      ],
+      "original_dimensions_px": [
+        1800,
+        2357
+      ],
+      "size_bytes": 375222,
+      "sha256": "5fa86c2d8c05ec80ff4a65d7ac1659531a63d237112176be2db9e54d0a3a78a8"
+    },
+    {
+      "id": "int_uns_dedication_3f_commons_pitch_2003",
+      "kind": "photograph (interior)",
+      "provider": "Purdue University News Service (Dedication Release Photo)",
+      "url": "https://www.purdue.edu/uns/images/rawls.pitch.jpeg",
+      "author": "David Umberger (Purdue University News Service)",
+      "license": "Purdue University News Service reference photograph",
+      "capture_date": "2003-10-02",
+      "retrieved": "2026-12-09",
+      "faces": [],
+      "interior": [
+        "3rd-Floor Commons (RAWL 3011) floor plate, dark charcoal carpet border, cherry-wood base/wall trim, and 4F overlook geometry"
+      ],
+      "shows": [
+        "High-angle view from the 4th-floor mezzanine down onto the 3rd-Floor Commons floor during the Oct. 2, 2003 dedication (\"third-floor atrium area\"), confirming the broad open floor dimensions and perimeter wood/carpet finishes"
+      ],
+      "viewpoint": {
+        "type": "interior overhead oblique from 4F mezzanine onto 3F Commons",
+        "confidence": "known interior event"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_uns_dedication_3f_commons_pitch_2003.jpg",
+      "dimensions_px": [
+        1161,
+        1800
+      ],
+      "original_dimensions_px": [
+        1277,
+        1980
+      ],
+      "size_bytes": 341960,
+      "sha256": "c689222123a467bae40ac6c6f67e34e9af6ea9f4914810bed9033b5666f5d562"
+    },
+    {
+      "id": "int_frp_scholer_03_atrium_design_render",
+      "kind": "architectural rendering (historical interior design study - NOT as-built)",
+      "provider": "Fink Roberts & Petrie, Inc. / Goody Clancy & Scholer Corp.",
+      "url": "https://frpinc.com/projects/rawls-hall-krannert-school-of-management/",
+      "author": "Goody, Clancy & Associates / Scholer Corporation",
+      "license": "Architect/Engineer portfolio design rendering (retained for design-vs-built reconciliation only)",
+      "capture_date": "ca. 2001-2002 (pre-construction)",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "atrium interior design study"
+      ],
+      "interior": [
+        "pre-construction atrium concept study"
+      ],
+      "shows": [
+        "Pre-construction interior CAD rendering retained ONLY to reconcile design-study clerestory orientation against as-built photographs (int_uns_rawls_atrium_full_2003, frp_scholer_02_atrium_interior, int_business_gallery_atrium_3views)"
+      ],
+      "viewpoint": {
+        "type": "synthetic interior design rendering",
+        "confidence": "not a real camera"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_frp_scholer_03_atrium_design_render.jpg",
+      "dimensions_px": [
+        800,
+        533
+      ],
+      "original_dimensions_px": [
+        800,
+        533
+      ],
+      "size_bytes": 70282,
+      "sha256": "a384ea2bd4d2acd0399db14db36705465a0cf82c66413f8288df3063223e42cc"
+    },
+    {
+      "id": "int_glazing_visibility_and_classroom_evidence",
+      "kind": "multi-source through-glazing & classroom verification sheet",
+      "provider": "Derived from Goody Clancy dusk photo, Purdue e-Archives (pbuildings:1128, kmag:2913), and 2023 ITaP/DSB RAWL 1086 Guide",
+      "url": "https://kcc.krannert.purdue.edu/Faq/31",
+      "author": "Second-pass interior research analysis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-09",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "north F1 storefronts (N1-N7)",
+        "north 3-story oriel (N9)",
+        "northwest return (V02-V05)",
+        "northwest curtain wall (V28-V00-V01)"
+      ],
+      "interior": [
+        "F1 streetfront study gallery & curved cherry-wood shells of 1057/1071",
+        "F2 NW lounge + corner column vs. F3-F5 2.5-story vaulted 3F Commons",
+        "tiered classroom desks, dual screens, whiteboards, stepped ceiling, and wood AV lectern"
+      ],
+      "shows": [
+        "Four-panel close-up verification sheet documenting exactly what exterior renders must show through main glazing (cherry-wood curved classroom walls behind N1-N7, F2 ceiling grid + F3-F5 2.5-story Commons glow behind NW curtain wall, and standard classroom/AV finishes across all 17 decoded KCC room guides)"
+      ],
+      "viewpoint": {
+        "type": "composite close-up analysis sheet",
+        "confidence": "observed photographic & technical-guide evidence"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_glazing_visibility_and_classroom_evidence.jpg",
+      "dimensions_px": [
+        1600,
+        1080
+      ],
+      "original_dimensions_px": [
+        1600,
+        1080
+      ],
+      "size_bytes": 317937,
+      "sha256": "c034389b345e38f6ed873977084f636e4cc1d486fa6b7113fe125f27a81e4337"
+    },
+    {
+      "id": "int_calibrated_floor_plans_f1_to_f4",
+      "kind": "calibrated architectural floor-plate & zoning diagram (Floors 1-4)",
+      "provider": "Derived from 29-vertex GIS FID 219, 2024 Road School F1 Plan, 2026 OEP BEP, 17 KCC/ITaP Room Guides, DSB Directories, and 2018 3DEP LiDAR",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/bep/rawl-bep/",
+      "author": "Second-pass interior research synthesis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-09",
+      "retrieved": "2026-12-09",
+      "faces": [
+        "all perimeter walls V00-V28 & F4 skybridge"
+      ],
+      "interior": [
+        "Floor 1 (+0.02 m): 1011, 1054, 1057, 1062, 1071, 1086 Auditorium, 1098, 1008, N study gallery, 2 elevators, restrooms, 4 stairs",
+        "Floor 2 (+5.49 m): 2F NW lounge, 2013, Suite 2020/21, 2058, 2070, 2077, 2079, 2082, curved N balcony, F2->F3 wood stair",
+        "Floor 3 (+10.58 m): 2.5-story vaulted RAWL 3011 Commons, 3013, Suite 3029 BCS, 3058, 3082, central atrium void",
+        "Floor 4 (+15.67 m): Grant St Skybridge, 4013, 4015, 4054, 4072 faculty offices, 4082 computer lab, 2 bridges, F4 Commons setback"
+      ],
+      "shows": [
+        "Four-panel calibrated asset-local (X, Y) floor-plate, slab-cutout, stair, core, and room-zoning diagram across Floors 1-4 with explicit [M]/[S]/[P]/[E] provenance tags"
+      ],
+      "viewpoint": {
+        "type": "orthographic asset-local (X, Y) floor plans (Floors 1-4)",
+        "confidence": "F1 plan-registered (+/- 1.2 m); atrium/vault measured; F2-F4 room-schedule & fenestration constrained"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/int_calibrated_floor_plans_f1_to_f4.jpg",
+      "dimensions_px": [
+        1600,
+        1160
+      ],
+      "original_dimensions_px": [
+        1600,
+        1160
+      ],
+      "size_bytes": 211167,
+      "sha256": "0c39c198b758503eeef195a1eaabedf7d2d0ec48e1612f717e68170cfd63a6cf"
     }
-  ]
+  ],
+  "updated": "2026-12-09"
 }
