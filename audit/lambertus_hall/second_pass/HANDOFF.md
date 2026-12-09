@@ -1,8 +1,16 @@
 ﻿# Lambertus Hall second pass: HANDOFF
 
-Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
+Agent: Rossen second-pass builder, conversation `e8ce8429-73fd-4ca9-bdb2-3044eeab4c14` since 2026-12-09 (earlier `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`). Coordinator: `dc7cc925-3045-4d2e-a61f-0d24e0d73644` (earlier `caedf53d-cd98-484b-9f9e-864ecb70a98c`).
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
+## Current 2026-12-09 ~08:00Z (r03 built and rendered; awaiting review_r03)
+
+- **r03:** asset sha `2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2` (702,301 bytes, Blender 5.2.3, not a 5.3 save; the prior r02 file was also a 5.2.3 save by this builder, so nothing from 5.3 was overwritten). Cache copy `cache/lambertus_hall/assets/r03_2010f0304f4c.blend`. Bounds x -4.371..24.65, y -34.197..35.736, z 0.0..22.8.
+- **review_r02** (rev-w1-c, in Tobin commit bdd5bec9e) gave exterior 8.3 and interior 7.9, not accepted. Its findings are fixed in r03 (see change_log r03). The reviewer's extra files in `review_r02/` are committed with r03.
+- **Pipeline:** `tools/run_rev.ps1 -Rev r03 -ExtraSamples 16` (second run; the first run built sha 7e0b4b8c…, which had z_min -0.003 from the splayed lobby-bench legs and a duct that swallowed the catwalk cameras; it was fixed, rebuilt and never committed). Outputs: `r03/fresh_open_r03.json`, `r03/brush_scan_r03.txt`, `r03/renders` (13 + contact), `r03/extra` (61 views), `r03/comparisons`, `r03/before_after`.
+- **Next reviewer folder:** `audit/lambertus_hall/second_pass/review_r03`. Review cap (addendum B): r03 is the first review round of this session.
+- **Open, outside modeler scope:** reference_coverage gate. There are still no ground-level north or east exterior photos (research GAP-01). It belongs to the research lead.
+- `modular/buildings/build_lambertus_hall_second_pass_r03c.py` (old test copy) deleted. Drafts in `cache/lambertus_hall/drafts/` are now in `tools/`.
 ## PAUSED 2026-12-08 03:18Z (user pause via coordinator)
 
 - **Exact resume point:** r02 primary review not finished (reviewer `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`, told to pause; resume it by send_message; no `review_r02/result.json` yet; its partial files are in `review_r02/` and `cache/lambertus_hall/review_r02/`). Asset is still r02 (sha 74f6708a050b…).

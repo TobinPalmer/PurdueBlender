@@ -33,7 +33,7 @@ DEFAULT_PAIRS = [
     ("cut_z_L3_plan", SRC_A + "plan_D_level3.jpg", "BSA plan D (level 3)|model L3 plan cut", 90),
     ("cut_z_L4_plan", SRC_A + "plan_E_level4.jpg", "BSA plan E (level 4)|model L4 plan cut", 90),
     ("cut_z_L5_plan", SRC_A + "plan_F_level5.jpg", "BSA plan F (level 5)|model L5 plan cut", 90),
-    ("roof", SRC_A + "aerial20_ring.jpg", "aerial 2020+ (ring crop)|model roof", 0),
+    ("cut_roof_top", SRC_A + "aerial20_ring.jpg", "aerial 2020+ registered to PLAN_EXT, north up (roof relief ~2.5 m E)|model roof top ortho, north up", 90),
     ("cu_west_S_letters", SRC_A + "crop_e0007_brick.jpg", "Ennead 0007 crop|model S pier + letters", 0),
     ("eye_west", SRC_R + "purdue_dedication_2023.jpg", "Purdue dedication 2023|model eye-level west", 0),
 ]
@@ -45,6 +45,21 @@ PLAN_CAL = {"plan_A_basement.jpg": (1766, 224, 0), "plan_B_level1.jpg": (1857, 2
             "plan_E_level4.jpg": (2127, 528, -33), "plan_F_level5.jpg": (1657, 172, -24)}
 # metric extent of the render_extra cut_z_L*_plan cameras once rotated north-up (centre 8.6/0.6, ortho 74, aspect 0.62)
 PLAN_EXT = (-14.34, 31.54, -36.4, 37.6)
+# aerial ring crop: full-size width, column of local x 0, row of local y 0, px per metre (r03: the grey 10 m grid
+# of aerial20_ring.jpg repeats every 88 px; ground-level registration, so the roof shows ~2.5 m relief to the east)
+AERIAL_CAL = {"aerial20_ring.jpg": (660, 216.0, 455.5, 8.8)}
+
+
+def aerial_crop(im, fname):
+    """crop the registered aerial to PLAN_EXT (grey padding), so it matches the rotated cut_roof_top render 1:1"""
+    W, cx, cy, ppm = AERIAL_CAL[fname]
+    s = im.width / W
+    x0, x1, y0, y1 = PLAN_EXT
+    box = (int(round((cx + x0 * ppm) * s)), int(round((cy - y1 * ppm) * s)),
+           int(round((cx + x1 * ppm) * s)), int(round((cy - y0 * ppm) * s)))
+    out = Image.new("RGB", (box[2] - box[0], box[3] - box[1]), (128, 128, 128))
+    out.paste(im, (-box[0], -box[1]))
+    return out
 
 
 def plan_crop(im, fname):
@@ -102,6 +117,8 @@ def pair(left, right, out, titles, h, rot=0):
     L = Image.open(left).convert("RGB")
     if os.path.basename(left) in PLAN_CAL and rot:
         L = plan_crop(L, os.path.basename(left))
+    elif os.path.basename(left) in AERIAL_CAL and rot:
+        L = aerial_crop(L, os.path.basename(left))
     R = Image.open(right).convert("RGB")
     if rot:
         R = R.rotate(rot, expand=True)

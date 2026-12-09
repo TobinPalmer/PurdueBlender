@@ -459,8 +459,9 @@ def mat_brick(name):
     ramp = N.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
     cr.interpolation = "CONSTANT"
-    stops = [(0.0, (0.115, 0.080, 0.070)), (0.08, (0.300, 0.100, 0.060)), (0.30, (0.400, 0.140, 0.080)),
-             (0.55, (0.465, 0.180, 0.100)), (0.76, (0.355, 0.128, 0.078)), (0.92, (0.255, 0.090, 0.056))]
+    # r03: warmer, brighter terracotta; the dark header stop is rarer and lighter (review r02)
+    stops = [(0.0, (0.200, 0.085, 0.055)), (0.03, (0.360, 0.120, 0.065)), (0.28, (0.450, 0.155, 0.085)),
+             (0.55, (0.520, 0.200, 0.110)), (0.78, (0.400, 0.140, 0.080)), (0.93, (0.300, 0.100, 0.060))]
     cr.elements[0].position = stops[0][0]
     cr.elements[0].color = (*stops[0][1], 1.0)
     cr.elements[1].position = stops[1][0]
@@ -504,6 +505,53 @@ def mat_glass(name, tint, refl, fmin, fscale, rough=0.03):
     return name
 
 
+def mat_grating(name, color):
+    """open bar grating: brick-texture mortar lines are the bars, the cells are transparent"""
+    m, nt, out = _new_mat(name, color)
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    br = N.new("ShaderNodeTexBrick")
+    br.offset = 0.0
+    br.squash = 1.0
+    set_in(br, "Scale", 1.0)
+    set_in(br, "Mortar Size", 0.006)
+    set_in(br, "Mortar Smooth", 0.0)
+    set_in(br, "Brick Width", 0.03)
+    set_in(br, "Row Height", 0.10)
+    L.new(tc.outputs["Object"], br.inputs["Vector"])
+    tr = N.new("ShaderNodeBsdfTransparent")
+    b = principled(nt, color, rough=0.5, metal=0.2)
+    mix = N.new("ShaderNodeMixShader")
+    L.new(br.outputs["Fac"], mix.inputs[0])
+    L.new(tr.outputs[0], mix.inputs[1])
+    L.new(b.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], out.inputs["Surface"])
+    return name
+
+
+def mat_tile_ceiling(name):
+    """0.6 m acoustic lay-in tiles with a thin white T-bar grid (procedural)"""
+    m, nt, out = _new_mat(name, (0.80, 0.80, 0.78))
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    br = N.new("ShaderNodeTexBrick")
+    br.offset = 0.0
+    br.squash = 1.0
+    set_in(br, "Scale", 1.0)
+    set_in(br, "Mortar Size", 0.012)
+    set_in(br, "Mortar Smooth", 0.0)
+    set_in(br, "Brick Width", 0.6)
+    set_in(br, "Row Height", 0.6)
+    set_in(br, "Color1", (0.74, 0.74, 0.72, 1.0))
+    set_in(br, "Color2", (0.76, 0.76, 0.74, 1.0))
+    set_in(br, "Mortar", (0.90, 0.90, 0.89, 1.0))
+    L.new(tc.outputs["Object"], br.inputs["Vector"])
+    b = principled(nt, (0.76, 0.76, 0.74), rough=0.9)
+    L.new(br.outputs["Color"], b.inputs["Base Color"])
+    L.new(b.outputs[0], out.inputs["Surface"])
+    return name
+
+
 def mat_emit(name, color, strength):
     m, nt, out = _new_mat(name, color)
     e = nt.nodes.new("ShaderNodeEmission")
@@ -519,12 +567,16 @@ def make_materials():
     M["coping"] = mat_basic("LMBS coping, dark metal", (0.030, 0.030, 0.032), 0.45, 0.5)
     M["glass"] = mat_glass("LMBS exterior glass", (0.40, 0.44, 0.45), (0.55, 0.58, 0.60), 0.30, 0.70)
     M["glass_int"] = mat_glass("LMBS interior glass", (0.86, 0.89, 0.89), (0.60, 0.62, 0.62), 0.10, 0.60)
-    M["spandrel"] = mat_basic("LMBS spandrel panel, dark glass", (0.030, 0.034, 0.038), 0.18, 0.35, 0.6)
+    M["spandrel"] = mat_basic("LMBS spandrel panel, reflective blue-grey glass", (0.090, 0.105, 0.120), 0.08, 0.35,
+                              0.8)
+    M["shelf"] = mat_basic("LMBS steel shelf angle, painted brick-dark", (0.16, 0.07, 0.05), 0.7, 0.2)
+    M["frame_int"] = mat_basic("LMBS int partition mullions, clear anodised", (0.62, 0.62, 0.61), 0.35, 0.8)
     M["frame"] = mat_basic("LMBS frames and fins, dark bronze", (0.035, 0.032, 0.030), 0.40, 0.6)
     M["sill"] = mat_basic("LMBS metal sill, aluminium", (0.42, 0.42, 0.41), 0.35, 0.8)
     M["letters"] = mat_basic("LMBS letters, brushed aluminium", (0.72, 0.72, 0.70), 0.30, 1.0)
     M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.105, 0.105, 0.11), 0.90, 0.0, 0.3, 0.25, 2.0)
-    M["cricket"] = mat_basic("LMBS roof cricket strip, pale", (0.40, 0.40, 0.39), 0.85)
+    M["cricket"] = mat_basic("LMBS roof cricket strip, membrane seam", (0.16, 0.16, 0.16), 0.85)
+    M["curb"] = mat_basic("LMBS rooftop equipment enclosure, white", (0.78, 0.78, 0.76), 0.6, 0.1)
     M["screen"] = mat_basic("LMBS mechanical screen louvres", (0.50, 0.51, 0.51), 0.50, 0.3)
     M["ahu"] = mat_basic("LMBS rooftop unit casing", (0.60, 0.61, 0.60), 0.45, 0.2)
     M["duct"] = mat_basic("LMBS exhaust duct, galvanised", (0.52, 0.53, 0.54), 0.35, 0.9)
@@ -539,7 +591,10 @@ def make_materials():
     M["carpet_alc"] = mat_basic("LMBS int alcove inset carpet, blue", (0.025, 0.085, 0.25), 1.0, 0.0, 0.2, 0.3, 6.0)
     M["wood"] = mat_basic("LMBS int light wood (slats, panels)", (0.46, 0.31, 0.17), 0.6, 0.0, 0.5, 0.25, 9.0)
     M["yellow"] = mat_basic("LMBS int crane and safety yellow", (0.85, 0.55, 0.03), 0.45, 0.1)
-    M["green"] = mat_basic("LMBS int catwalk green steel", (0.09, 0.27, 0.16), 0.5, 0.2)
+    M["green"] = mat_basic("LMBS int catwalk green steel", (0.06, 0.20, 0.11), 0.5, 0.2)
+    M["grating"] = mat_grating("LMBS int catwalk bar grating, green (open)", (0.06, 0.20, 0.11))
+    M["tile_ceil"] = mat_tile_ceiling("LMBS int acoustic lay-in ceiling, white grid")
+    M["duct_int"] = mat_basic("LMBS int spiral duct, galvanised", (0.60, 0.61, 0.62), 0.3, 0.9)
     M["rail_white"] = mat_basic("LMBS int white guard rail", (0.80, 0.80, 0.78), 0.5)
     M["steel"] = mat_basic("LMBS int structural steel, grey", (0.30, 0.31, 0.32), 0.5, 0.4)
     M["dark"] = mat_basic("LMBS int dark metal (legs, frames)", (0.035, 0.035, 0.038), 0.5, 0.4)
@@ -561,7 +616,9 @@ def make_materials():
     M["accent"] = mat_basic("LMBS int classroom accent wall, blue", (0.07, 0.15, 0.34), 0.8)
     M["stair"] = mat_basic("LMBS int stair concrete", (0.44, 0.43, 0.41), 0.7)
     M["screen_av"] = mat_basic("LMBS int display screen, black", (0.01, 0.01, 0.012), 0.2)
-    M["led"] = mat_emit("LMBS int linear LED fixture", (1.0, 0.93, 0.84), 2.5)
+    M["led"] = mat_emit("LMBS int linear LED fixture", (1.0, 0.93, 0.84), 3.5)
+    M["cord_white"] = mat_basic("LMBS int cord-drop reel, white", (0.80, 0.80, 0.78), 0.5)
+    M["led_hb"] = mat_emit("LMBS int round high-bay LED lens", (1.0, 0.95, 0.88), 14.0)
     return M
 
 
@@ -861,7 +918,8 @@ def build_exterior():
         ops[ei] += [(y0, y1, 0.67, 15.01), (y0, y1, 16.56, 19.13)]
         # L1 storefront (sill 0.67, transoms 2.19/2.79), fascia 4.10-4.57, L2-L4 finned bay with
         # transoms 6.70/8.52/10.76/13.03 and spandrels over the floor lines (research 2042dca8)
-        glazing(pg, pf, e, y0, y1, [(0.67, 4.10, 5, False), (4.57, 15.01, n, True)],
+        # r03: the L1 storefront mullions line up 1:1 with the L2-L4 fins (ennead_exterior_0007, review r02)
+        glazing(pg, pf, e, y0, y1, [(0.67, 4.10, n, False), (4.57, 15.01, n, True)],
                 hbars=[(2.19, 0.06), (2.79, 0.06), (4.335, 0.47), (6.70, 0.06), (8.52, 0.06),
                        (10.76, 0.06), (13.03, 0.06)],
                 spandrels=[(6.70, 8.52), (10.76, 13.03)])
@@ -889,7 +947,8 @@ def build_exterior():
         for z in (8.02, 12.17):
             for s0, s1 in segs:
                 if s1 - s0 > 0.05:
-                    fbox(psa, e, s0, s1, z - 0.04, z + 0.04, -0.012, 0.02, MAT["frame"])
+                    # r03: thin, nearly flush, painted to the brick (review r02: too bold)
+                    fbox(psa, e, s0, s1, z - 0.0125, z + 0.0125, -0.004, 0.02, MAT["shelf"])
     # east punched windows, 2 x 2 lites, metal sills
     def punched(e, w0, w1, zs, zh):
         ops[E.index(e)].append((w0, w1, zs, zh))
@@ -987,11 +1046,18 @@ def build_exterior():
     # roof equipment (aerial z20 trace by the research lead, 2042dca8; heights estimated)
     pd = part("Roof | lab exhaust duct trunk, branch and north manifold")
     r_t, zc_t = 0.45, ROOF + 1.30          # N-S trunk x -0.40..0.50, top 1.75 above the deck
-    cyl(pd, MAT["duct"], (0.05, 21.40, zc_t), (0.05, -30.90, zc_t), r_t, seg=16)
+    # r03: the trunk jogs east near its south end and runs on to the south parapet (ortho, review r02)
+    cyl(pd, MAT["duct"], (0.05, 21.40, zc_t), (0.05, -29.20, zc_t), r_t, seg=16)
+    cyl(pd, MAT["duct"], (0.05, -29.20, zc_t), (0.85, -30.40, zc_t), r_t, seg=16)
+    cyl(pd, MAT["duct"], (0.85, -30.40, zc_t), (0.85, -33.30, zc_t), r_t, seg=16)
+    for yj, xj in ((-29.20, 0.05), (-30.40, 0.85)):
+        cyl(pd, MAT["duct"], (xj, yj - 0.01, zc_t), (xj, yj + 0.01, zc_t), r_t + 0.03, seg=16)
     y = 21.0
-    while y > -30.6:
+    while y > -29.0:
         box(pd, MAT["steel"], -0.40, y - 0.06, ROOF, 0.50, y + 0.06, zc_t - r_t)
         y -= 3.0
+    for y in (-31.0, -32.9):
+        box(pd, MAT["steel"], 0.40, y - 0.06, ROOF, 1.30, y + 0.06, zc_t - r_t)
     cyl(pd, MAT["duct"], (0.40, -2.35, zc_t - 0.10), (2.20, -3.45, zc_t - 0.10), 0.32, seg=16)
     cyl(pd, MAT["duct"], (2.20, -3.45, ROOF + 0.25), (2.20, -3.45, zc_t + r_t + 0.15), 0.34, seg=16)
     box(pd, MAT["steel"], 1.80, -3.85, ROOF, 2.60, -3.05, ROOF + 0.25)
@@ -1009,14 +1075,22 @@ def build_exterior():
     for xa, xb in ((-3.30, -2.10), (-1.80, -0.60)):
         box(ph, MAT["duct"], xa, -27.65, ROOF + 0.45, xb, -25.85, ROOF + 1.30)
         box(ph, MAT["steel"], xa - 0.08, -27.73, ROOF + 1.30, xb + 0.08, -25.77, ROOF + 1.38)
-    pm = part("Roof | south rooftop air handler, pale casing")
-    box(pm, MAT["steel"], 1.35, -33.25, ROOF, 10.45, -27.65, ROOF + 0.30)
-    box(pm, MAT["ahu"], 1.45, -33.15, ROOF + 0.30, 10.35, -27.75, ROOF + 3.20)
-    for k in range(6):
-        z = ROOF + 0.70 + 0.22 * k
-        box(pm, MAT["screen"], 1.42, -33.18, z, 10.38, -27.72, z + 0.05)
-    for xx in (3.9, 7.9):
-        cyl(pm, MAT["steel"], (xx, -30.45, ROOF + 3.20), (xx, -30.45, ROOF + 3.50), 0.80, seg=20)
+    # r03: a white perimeter curb/screen enclosure (open top) with the units inside it (ortho shows a
+    # pale-rimmed rectangle with darker equipment within; heights estimated)
+    pm = part("Roof | south mechanical enclosure, white screen with units")
+    ex0, ey0, ex1, ey1, eh, et = 1.35, -33.25, 10.45, -27.65, 1.90, 0.12
+    box(pm, MAT["curb"], ex0, ey0, ROOF, ex1, ey0 + et, ROOF + eh)
+    box(pm, MAT["curb"], ex0, ey1 - et, ROOF, ex1, ey1, ROOF + eh)
+    box(pm, MAT["curb"], ex0, ey0 + et, ROOF, ex0 + et, ey1 - et, ROOF + eh)
+    box(pm, MAT["curb"], ex1 - et, ey0 + et, ROOF, ex1, ey1 - et, ROOF + eh)
+    box(pm, MAT["concrete"], ex0 + et, ey0 + et, ROOF, ex1 - et, ey1 - et, ROOF + 0.15)
+    for ua, ub in ((1.85, 5.55), (6.25, 9.95)):
+        box(pm, MAT["ahu"], ua, -32.55, ROOF + 0.15, ub, -28.35, ROOF + 1.55)
+        for k in range(4):
+            z = ROOF + 0.45 + 0.24 * k
+            box(pm, MAT["screen"], ua - 0.02, -32.57, z, ub + 0.02, -28.33, z + 0.04)
+        cyl(pm, MAT["steel"], ((ua + ub) / 2, -30.45, ROOF + 1.55), ((ua + ub) / 2, -30.45, ROOF + 1.75), 0.70,
+            seg=20)
     ps = part("Roof | south-east corner box on the parapet line (estimate)")
     box(ps, MAT["ahu"], 17.30, -34.03, ROOF, 21.48, -32.00, ROOF + 1.80)
     box(ps, MAT["coping"], 17.27, -34.06, ROOF + 1.80, 21.51, -31.97, ROOF + 1.86)
@@ -1103,9 +1177,10 @@ def pwall(p, axis, c, a0, a1, z0, z1, t=0.14, mat=None, doors=(), dh=2.2):
     abox(p, mat, axis, c, s, a1, z0, z1, t)
 
 
-def gpart(pg, pf, axis, c, a0, a1, z0, z1, step=1.5, base=0.0, doors=(), dh=2.2, bmat=None):
-    """glass partition: one glass plane, frame rails, mullions every ~step, optional solid base"""
-    F = MAT["frame"]
+def gpart(pg, pf, axis, c, a0, a1, z0, z1, step=1.5, base=0.0, doors=(), dh=2.2, bmat=None, frame=None):
+    """glass partition: one glass plane, frame rails, mullions every ~step, optional solid base
+    r03: clear-anodised mullions by default (review r02); the north lobby keeps black frames"""
+    F = frame or MAT["frame_int"]
     zg = z0 + base
     if axis == "x":
         pg.face([(a0, c, zg), (a1, c, zg), (a1, c, z1), (a0, c, z1)], MAT["glass_int"])
@@ -1193,14 +1268,15 @@ def build_projection_interior(IN):
     pfr = part("Interior | partition frames and bases")
     pm = part("Interior | NW projection meeting room and airlock")
     # meeting room behind the west storefront (plan: ceiling ~3.75 m, open void above)
-    gpart(pg, pfr, "x", 32.80, -2.03, 2.10, 0.0, 3.75, step=1.4, doors=[(0.85, 1.85)])
+    gpart(pg, pfr, "x", 32.80, -2.03, 2.10, 0.0, 3.75, step=1.4, doors=[(0.85, 1.85)], frame=MAT["frame"])
     box(pm, MAT["wood"], 2.10, 32.80, 0.0, 2.26, 35.08, 3.75)
     box(pm, MAT["ceiling"], -2.04, 32.76, 3.75, 2.26, 35.08, 3.87)
     box(pm, MAT["wood"], -2.04, 32.76, 3.87, 2.26, 32.84, 4.05)
     place("round table, 4 seats", "Interior | projection meeting table", -0.85, 33.94, 0.0)
     carpet(part("Interior | carpet tile areas"), -2.02, 2.09, 32.86, 35.06, 0.0)
     # entry airlock: inner glass doors and a wood-slat soffit
-    gpart(pg, pfr, "x", 33.50, 2.26, 7.04, 0.0, 3.0, step=1.2, doors=[(3.10, 4.98), (5.02, 6.90)])
+    gpart(pg, pfr, "x", 33.50, 2.26, 7.04, 0.0, 3.0, step=1.2, doors=[(3.10, 4.98), (5.02, 6.90)],
+          frame=MAT["frame"])
     x = 2.30
     while x < 7.0:
         box(pm, MAT["wood"], x, 33.50, 2.98, x + 0.07, 34.77, 3.08)
@@ -1297,6 +1373,7 @@ GRID = {"class": ("class table group", 1.30, 1.00, 3.3, 3.0), "office": ("desk s
         "nuclab": ("lab bench", 1.80, 0.75, 4.6, 3.3), "shop": ("workbench", 1.20, 0.45, 3.4, 2.6),
         "store": ("storage rack", 1.20, 0.30, 3.0, 2.4), "bench": ("bench desks, 4 seats", 1.10, 1.17, 2.5, 2.6),
         "tlab": ("teaching lab bench", 1.80, 0.95, 4.4, 3.2)}
+TILE_CEILING = ("tlab",)    # r03: rooms with an acoustic lay-in ceiling (evidence: teaching lab photo dsc6339)
 CARPETED = ("class", "office", "open", "conf", "lounge", "study", "meet", "bench", "team", "huddle", "collab")
 # (the L1 notch alcoves keep the corridor's grey concrete floor: bsa_n292, research 3777ce19)
 ROOM_LABEL = {"tlab": "teaching lab", "alcove": "double-height notch alcove (L1-L2)"}   # names in the record
@@ -1335,6 +1412,13 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
     if zc is not False:
         fixtures(part("Interior | L%d light fixtures" % (lv + 1)), x0 + 0.4, x1 - 0.4, y0 + 0.4, y1 - 0.4,
                  ceil_of(lv) if zc is None else zc)
+    if kind in TILE_CEILING:       # r03: acoustic lay-in ceiling (teaching labs, ennead_dsc6339; review r02)
+        zt_ = (ceil_of(lv) if zc in (None, False) else zc) - 0.008
+        q = clip_box(IN, x0=None if ext == "w" else x0, x1=None if ext == "e" else x1, y0=y0, y1=y1) \
+            if ext else [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        if q:
+            part("Interior | acoustic lay-in ceilings").face([(x, y, zt_) for x, y in reversed(q)],
+                                                            MAT["tile_ceil"], normal=(0, 0, -1))
     gx0, gx1, gy0, gy1 = x0, x1, y0, y1
     if kind == "class" and side in ("y0", "y1"):     # teaching wall on a south / north partition
         sg = 1.0 if side == "y0" else -1.0
@@ -1398,8 +1482,9 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
                         pc, zt = part("Interior | teaching lab cord drops"), ceil_of(lv)
                         for d in (-0.9, 0.9):
                             qx, qy = (s[0] - 0.31, s[1] + d) if rot else (s[0] + d, s[1] + 0.31)
-                            cyl(pc, MAT["dark"], (qx, qy, z + 1.62), (qx, qy, zt - 0.10), 0.018, seg=6)
-                            box(pc, MAT["dark"], qx - 0.07, qy - 0.07, zt - 0.10, qx + 0.07, qy + 0.07, zt - 0.02)
+                            cyl(pc, MAT["cord_white"], (qx, qy, z + 1.62), (qx, qy, zt - 0.06), 0.010, seg=6)
+                            box(pc, MAT["cord_white"], qx - 0.04, qy - 0.04, zt - 0.06, qx + 0.04, qy + 0.04,
+                                zt - 0.012)
         if n == 0 and kind == "office":          # small office: one desk on the exterior or a cross wall
             yw, sg, r = (y0, 1.0, math.pi) if side == "y0" else (y1, -1.0, 0.0)
             if ext == "e" and clear(lv, x1 - 0.76, (y0 + y1) / 2, 0.73, 0.8, 0.05):
@@ -1710,10 +1795,10 @@ def build_high_bay():
         box(pr, MAT["steel"], x - 0.17, -27.3, 6.85, x + 0.17, 25.9, 7.3)
     pb = part("High-bay | yellow overhead bridge crane")
     yb = 2.0
-    box(pb, MAT["yellow"], -1.85, yb - 0.30, 7.35, 10.45, yb + 0.30, 7.93)
+    box(pb, MAT["yellow"], -1.85, yb - 0.30, 7.35, 10.45, yb + 0.30, 7.70)   # r03: girder top below the beams
     box(pb, MAT["yellow"], -2.30, yb - 1.10, 7.30, -1.70, yb + 1.10, 7.72)
     box(pb, MAT["yellow"], 10.30, yb - 1.10, 7.30, 10.80, yb + 1.10, 7.72)
-    box(pb, MAT["dark"], 1.0, yb + 0.30, 7.45, 1.6, yb + 0.55, 7.85)
+    box(pb, MAT["dark"], 1.0, yb + 0.30, 7.40, 1.6, yb + 0.55, 7.68)
     pt = part("High-bay | hanging crane trolley")
     box(pt, MAT["yellow"], 3.4, yb - 0.45, 6.75, 4.4, yb + 0.45, 7.35)
     box(pt, MAT["dark"], 3.55, yb - 0.25, 6.55, 4.25, yb + 0.25, 6.75)
@@ -1722,8 +1807,15 @@ def build_high_bay():
     box(pt, MAT["yellow"], 3.72, yb - 0.12, 4.25, 4.08, yb + 0.12, 4.62)
     box(pt, MAT["dark"], 3.86, yb - 0.03, 3.98, 3.94, yb + 0.03, 4.25)
     pk = part("High-bay | catwalk platform")
-    box(pk, MAT["green"], 9.0, -27.6, 4.25, 10.6, 26.4, 4.40)
-    box(pk, MAT["green"], 9.0, -27.6, 4.02, 9.16, 26.4, 4.25)
+    # r03: open green bar-grating deck on two side stringers and cross bearers (review r02: was a solid slab)
+    pk.face([(9.16, -27.6, 4.40), (10.44, -27.6, 4.40), (10.44, 26.4, 4.40), (9.16, 26.4, 4.40)], MAT["grating"],
+            normal=(0, 0, 1))
+    for xa, xb in ((9.0, 9.16), (10.44, 10.6)):
+        box(pk, MAT["green"], xa, -27.6, 4.02, xb, 26.4, 4.40)
+    y = -27.0
+    while y < 26.3:
+        box(pk, MAT["green"], 9.16, y - 0.03, 4.30, 10.44, y + 0.03, 4.39)
+        y += 1.2
     pg = part("High-bay | catwalk guard rail")
     y = -27.6
     while y <= 26.41:
@@ -1731,9 +1823,12 @@ def build_high_bay():
         y += 1.5
     for z, h in ((5.42, 0.05), (4.90, 0.04), (4.40, 0.12)):
         box(pg, MAT["green"], 9.02, -27.6, z, 9.09, 26.4, z + h)
-    for k, y in enumerate((-20.0, -8.0, 6.0, 16.0)):
-        place("safety base", "Build@Scale | safety base %02d" % (k + 1), 4.0, y, 0.0)
-        place("machine cell", "Build@Scale | machine cell %02d" % (k + 1), 4.0, y, 0.06)
+    for k, (x, y, pr_, rot) in enumerate(((1.0, -24.4, "engine lathe", math.pi / 2),
+                                          (1.0, -20.6, "engine lathe", math.pi / 2),
+                                          (4.2, -24.2, "knee mill", 0.0), (4.2, -21.2, "knee mill", 0.0))):
+        place(pr_, "Build@Scale | machine shop %s %02d" % (pr_, k + 1), x, y, 0.0, rot)
+    for k, y in enumerate((-9.0, 7.0)):
+        place("timber wall frame stack", "Build@Scale | timber wall frames %02d" % (k + 1), 3.6, y, 0.0)
     for k, y in enumerate((-24.0, -14.0, -2.0, 10.0, 20.0)):
         place("workbench", "Build@Scale | workbench %02d" % (k + 1), 7.0, y, 0.0, math.pi / 2)
     for k, x in enumerate((2.3, 4.9)):
@@ -1751,7 +1846,33 @@ def build_high_bay():
     CORES[0] = [(10.94, 13.95, 5.45, 8.95), (10.85, 13.95, -10.55, -6.45)]
     ROOMS.append((1, "service core", 10.94, 13.95, 5.45, 8.95))
     ROOMS.append((1, "service core", 10.85, 13.95, -10.55, -6.45))
-    fixtures(part("High-bay | LED light rows"), -1.6, 9.4, -27.0, 25.6, LV[2] - SLAB, dx=2.75, dy=2.6, L=1.6, w=0.22)
+    # r03 (review r02): exposed roof beams on the column lines, a silver spiral duct and pipes along the east
+    # side above the catwalk, round high-bay pendants instead of linear rows (beam depth / duct size estimated;
+    # beams stay above the crane end trucks, z 7.72)
+    zc_ = LV[2] - SLAB
+    pbm = part("High-bay | exposed roof beams")
+    for y in HB_COLS_Y:
+        box(pbm, MAT["steel"], -3.10, y - 0.09, zc_ - 0.30, 10.42, y + 0.09, zc_ - 0.28)
+        box(pbm, MAT["steel"], -3.10, y - 0.006, zc_ - 0.28, 10.42, y + 0.006, zc_ - 0.02)
+        box(pbm, MAT["steel"], -3.10, y - 0.09, zc_ - 0.02, 10.42, y + 0.09, zc_)
+    pdu = part("High-bay | spiral duct and pipes")
+    # duct above catwalk headroom (deck 4.40 + 2.1) and below the crane bridge (7.30), carried on brackets off
+    # the east columns so nothing hangs into the crane's travel path
+    cyl(pdu, MAT["duct_int"], (9.70, -27.3, 6.85), (9.70, 25.9, 6.85), 0.30, seg=20)
+    for y in HB_COLS_Y:
+        box(pdu, MAT["steel"], 9.40, y - 0.04, 6.47, 10.425, y + 0.04, 6.55)
+        cyl(pdu, MAT["duct_int"], (9.70, y - 0.03, 6.85), (9.70, y + 0.03, 6.85), 0.32, seg=20)
+    for zz, rr, mat in ((6.66, 0.05, MAT["steel"]), (6.80, 0.04, MAT["rail_white"])):
+        cyl(pdu, mat, (10.20, -27.3, zz), (10.20, 25.9, zz), rr, seg=8)
+    plt = part("High-bay | round high-bay pendants")
+    for i in range(len(HB_COLS_Y) - 1):
+        yc = (HB_COLS_Y[i] + HB_COLS_Y[i + 1]) / 2
+        if 0.4 < yc < 3.6:          # clear of the parked bridge crane
+            continue
+        for xc in (0.6, 4.3, 7.9):
+            cyl(plt, MAT["dark"], (xc, yc, zc_ - 0.06), (xc, yc, zc_), 0.012, seg=6)
+            cyl(plt, MAT["machine"], (xc, yc, zc_ - 0.24), (xc, yc, zc_ - 0.06), 0.24, seg=20)
+            cyl(plt, MAT["led_hb"], (xc, yc, zc_ - 0.255), (xc, yc, zc_ - 0.24), 0.22, seg=20)
     fixtures(part("Interior | L1 light fixtures"), 10.9, 13.6, -27.2, 26.0, LV[1] - SLAB, dx=2.6, dy=3.0)
     ROOMS.append((1, "high bay (Build@Scale)", -3.7, 10.6, -27.6, round(YG - 0.08, 2)))
     # partitions
@@ -1939,7 +2060,7 @@ def build_l2():
     # face closes the high-bay side over the L1 slat wall; door on the east wall to the cross corridor
     yn = YS_N - 0.04
     box(pw, MAT["wall"], XJ0, 26.39, LV[1] - SLAB, 10.85, 26.51, z1)
-    gpart(pg, pfr, "y", (XJ0 + XJ1) / 2, 26.51, yn, 4.85, z1, step=1.2)
+    gpart(pg, pfr, "y", (XJ0 + XJ1) / 2, 26.51, yn, 4.85, z1, step=1.2, frame=MAT["frame"])
     pwall(pw, "y", 11.30, 26.51, yn, z0, z1, mat=MAT["maple"], doors=[(26.62, 27.52)])
     pwall(pw, "x", 32.40, 7.79, 8.47, z0, 7.4, t=0.12, mat=MAT["wood"])   # closure under the transfer beam
     for k, yy in enumerate((28.65, 30.95)):      # plan C: two tables in the box
@@ -2188,13 +2309,42 @@ def make_protos():
             box(p, S, sx - 0.025, sy - 0.025, 0.0, sx + 0.025, sy + 0.025, 0.86, skip=("+z",))
     box(p, S, -1.15, -0.40, 0.15, 1.15, 0.40, 0.18)
     box(p, MAT["cabinet"], -1.2, 0.41, 0.92, 1.2, 0.45, 1.70)
-    p = proto("machine cell")
-    box(p, MAT["machine"], -1.2, -0.9, 0.0, 1.2, 0.9, 2.1, skip=("-z",))
-    box(p, MAT["screen_av"], -0.6, -0.92, 0.9, 0.6, -0.90, 1.6)
-    box(p, D, 0.75, -1.0, 1.0, 1.1, -0.9, 1.6)
-    box(p, MAT["yellow"], -1.21, -0.92, 2.0, 1.21, 0.91, 2.11)
-    p = proto("safety base")
-    box(p, MAT["yellow"], -1.8, -1.5, 0.0, 1.8, 1.5, 0.06, skip=("-z",))
+    # r03 (review r02): the machine-cell placeholders are replaced by a south-end machine shop (engine lathes
+    # and knee mills, ennead_int0028) and timber wall frames lying on the floor mid-bay (bsa_n248); sizes typical
+    p = proto("engine lathe")                  # bed along x, 2.4 m long
+    box(p, MAT["machine"], -1.15, -0.32, 0.0, -0.55, 0.32, 0.85, skip=("-z",))     # headstock cabinet
+    box(p, MAT["machine"], 0.65, -0.32, 0.0, 1.15, 0.32, 0.85, skip=("-z",))       # tailstock cabinet
+    box(p, MAT["cabinet"], -0.55, -0.30, 0.18, 0.65, 0.30, 0.24)                   # chip pan
+    box(p, D, -1.15, -0.18, 0.85, 1.15, 0.18, 1.00)                                # bed ways
+    box(p, MAT["machine"], -1.20, -0.30, 1.00, -0.62, 0.30, 1.48)                  # headstock
+    cyl(p, D, (-0.62, 0.0, 1.22), (-0.50, 0.0, 1.22), 0.13, seg=16)               # chuck
+    box(p, MAT["machine"], -0.15, -0.26, 1.00, 0.15, 0.26, 1.15)                   # carriage / apron
+    box(p, D, -0.06, -0.08, 1.15, 0.06, 0.08, 1.24)                                # tool post
+    box(p, MAT["machine"], 0.78, -0.13, 1.00, 1.05, 0.13, 1.30)                    # tailstock
+    box(p, MAT["yellow"], -0.55, 0.30, 1.30, -0.05, 0.33, 1.60)                    # chuck guard
+    p = proto("knee mill")                     # column at +y, table along x
+    box(p, MAT["machine"], -0.32, -0.05, 0.0, 0.32, 0.55, 0.12, skip=("-z",))      # base
+    box(p, MAT["machine"], -0.22, 0.10, 0.12, 0.22, 0.50, 1.75)                    # column
+    box(p, MAT["machine"], -0.25, -0.30, 0.55, 0.25, 0.12, 0.92)                   # knee
+    box(p, MAT["machine"], -0.20, -0.30, 0.92, 0.20, 0.05, 1.00)                   # saddle
+    box(p, D, -0.65, -0.32, 1.00, 0.65, -0.05, 1.06)                               # table
+    box(p, MAT["machine"], -0.13, -0.45, 1.75, 0.13, 0.48, 1.95)                   # ram
+    box(p, MAT["machine"], -0.14, -0.52, 1.30, 0.14, -0.24, 1.75)                  # head
+    cyl(p, D, (0.0, -0.38, 1.12), (0.0, -0.38, 1.30), 0.04, seg=10)              # quill
+    p = proto("timber wall frame stack")       # three 2x4 stud frames 2.4 x 3.6 m lying flat on dunnage
+    W_ = MAT["wood"]
+    for yy in (-1.3, 0.0, 1.3):
+        box(p, W_, -1.25, yy - 0.05, 0.0, 1.25, yy + 0.05, 0.10)
+    for k in range(3):
+        z0_ = 0.10 + k * 0.09
+        for sx in (-1.2, 1.2):
+            box(p, W_, sx - 0.04, -1.8, z0_, sx + 0.04, 1.8, z0_ + 0.088)
+        for sy in (-1.78, 1.78):
+            box(p, W_, -1.16, sy - 0.02, z0_, 1.16, sy + 0.02, z0_ + 0.088)
+        y = -1.37
+        while y < 1.6:
+            box(p, W_, -1.16, y - 0.02, z0_, 1.16, y + 0.02, z0_ + 0.088)
+            y += 0.406
     p = proto("lobby bench")      # Nelson-style slatted maple platform bench 1.93 x 0.47 x 0.39 (research 5aaf6ba9)
     for k in range(9):
         y0 = -0.235 + k * 0.05375
@@ -2203,7 +2353,9 @@ def make_protos():
         box(p, MAT["maple"], sx - 0.03, -0.215, 0.32, sx + 0.03, 0.215, 0.355, skip=("+z",))
     for sx in (-0.80, 0.80):
         for sy in (-1.0, 1.0):
-            bar(p, D, (sx, sy * 0.15, 0.325), (sx * 1.04, sy * 0.20, 0.0), 0.022)
+            # r03 final: the splayed leg ends 0.02 above the floor on a flat foot, so no corner dips below z 0
+            bar(p, D, (sx, sy * 0.15, 0.325), (sx * 1.04, sy * 0.197, 0.02), 0.022)
+            box(p, D, sx * 1.04 - 0.016, sy * 0.197 - 0.016, 0.0, sx * 1.04 + 0.016, sy * 0.197 + 0.016, 0.02)
     p = proto("commons table")
     box(p, MAT["table"], -0.6, -0.6, 0.72, 0.6, 0.6, 0.75)
     box(p, D, -0.04, -0.04, 0.05, 0.04, 0.04, 0.72)

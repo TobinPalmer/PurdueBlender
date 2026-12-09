@@ -1,4 +1,4 @@
-"""Lambertus Hall second pass: extra review renders (Cycles CPU only; never saves any .blend).
+﻿"""Lambertus Hall second pass: extra review renders (Cycles CPU only; never saves any .blend).
 
 Groups: closeups, glazing, interior, matched, cutaways (x, y, z), plus 'probe' (no render: ray-casts every
 camera and the CANDIDATES to find cameras that sit inside solids or face a nearby blocker).
@@ -75,6 +75,7 @@ VIEWS = {
         "cu_north": ((10.0, 60.0, 2.5), (8.0, 34.0, 9.5), 26, -0.4),
         "cu_east_canopy": ((37.0, -9.0, 2.0), (22.0, 0.0, 3.5), 30, -0.4),
         "cu_east_notch_S": ((33.0, -12.5, 3.0), (20.5, -12.5, 9.0), 28, -0.4),
+        "cu_east_notch_N": ((33.0, 11.4, 3.0), (20.5, 11.4, 9.0), 28, -0.4),
         "cu_east_N_stair": ((35.0, 36.0, 3.0), (20.5, 29.0, 9.5), 28, -0.4),
         "cu_south_hinge": ((6.0, -62.0, 3.0), (9.0, -34.0, 9.0), 30, -0.4),
         "cu_roof_sw": ((-38.0, -72.0, 58.0), (9.0, 0.0, 17.0), 35, -0.4),
@@ -88,33 +89,41 @@ VIEWS = {
         "gl_north_slot": ((14.5, 45.0, 3.0), (14.0, 35.0, 9.0), 28, -0.4),
     },
     "interior": {
-        "int_highbay_south_end": ((-3.0, -26.6, 2.2), (9.0, 2.0, 5.5), 16, 1.2),
-        "int_highbay_catwalk": ((9.7, 25.5, 6.0), (5.5, -10.0, 3.0), 16, 1.2),
-        "int_l1_corridor_glass": ((15.0, -1.5, 1.6), (5.0, -3.5, 2.2), 16, 1.2),
-        "int_l1_nw_lounge": ((2.0, 27.0, 1.6), (-3.0, 32.0, 2.5), 16, 1.2),
-        "int_l1_east_shop": ((16.9, -6.5, 1.6), (21.4, -1.5, 1.6), 16, 1.2),
-        "int_l2_corridor": ((15.2, -24.0, 6.0), (15.2, 20.0, 5.7), 18, 1.2),
-        "int_l2_office": ((13.4, 1.6, 6.0), (10.5, 4.5, 5.2), 16, 1.2),
-        "int_l2_meeting": ((12.1, 28.0, 6.0), (8.0, 32.2, 5.1), 16, 1.2),
-        "int_l3_classroom": ((9.3, -16.0, 10.0), (-3.0, -31.0, 9.0), 16, 1.2),
-        "int_l3_lounge_strip": ((15.6, 15.2, 10.0), (11.0, 30.0, 9.0), 16, 1.2),
-        "int_l4_conference": ((14.3, 20.8, 14.0), (6.5, 27.0, 13.1), 16, 1.2),
-        "int_l4_corridor": ((14.2, 28.5, 14.0), (-4.0, 28.5, 13.7), 18, 1.2),
-        "int_l4_open_office": ((10.5, 2.8, 14.0), (0.0, 19.0, 13.2), 16, 1.2),
-        "int_l5_nuclear_lab": ((9.0, 23.25, 18.6), (-3.0, 23.25, 16.6), 16, 1.2),
-        "int_l5_corridor": ((15.0, -32.5, 17.8), (14.0, 20.0, 17.2), 18, 1.2),
-        "int_ne_stair": ((17.4, 26.6, 10.0), (19.3, 30.4, 6.5), 16, 1.2),
-        "int_l2_alcove_overlook": ((15.2, 9.4, 6.0), (18.0, 14.0, 2.0), 16, 1.2),
+        "int_highbay_south_end": ((-3.0, -26.6, 2.2), (9.0, 2.0, 5.5), 16, 1.8),
+        "int_highbay_ceiling": ((1.0, -12.0, 1.7), (6.0, 0.0, 7.6), 16, 1.8),
+    "cu_catwalk_grating": ((8.4, -3.0, 6.2), (9.8, 1.5, 4.4), 24, 1.8),
+    "int_highbay_catwalk": ((9.7, 25.5, 6.0), (5.5, -10.0, 3.0), 16, 1.8),
+        "int_l1_corridor_glass": ((15.0, -1.5, 1.6), (5.0, -3.5, 2.2), 16, 1.8),
+        "int_l1_nw_lounge": ((2.0, 27.0, 1.6), (-3.0, 32.0, 2.5), 16, 1.8),
+        # r03: north lobby from its NW corner: benches, passage rail, maple slat wall and slatted soffit under the box
+        "int_l1_north_lobby": ((0.5, 31.6, 1.6), (10.0, 26.8, 2.1), 16, 1.8),
+        "int_l1_east_shop": ((17.05, 1.9, 1.7), (21.0, -6.0, 1.2), 16, 1.8),
+        "int_l2_corridor": ((15.2, -24.0, 6.0), (15.2, 20.0, 5.7), 18, 1.8),
+        "int_l2_office": ((13.4, 1.6, 6.0), (10.5, 4.5, 5.2), 16, 1.8),
+        # r03: inside the L2 maple box (x 8.22-11.30) looking NW at the storefront over the lobby void
+        "int_l2_meeting": ((11.05, 26.95, 6.0), (8.0, 31.6, 5.2), 16, 1.8),
+        "int_l3_classroom": ((9.3, -16.0, 10.0), (-3.0, -31.0, 9.0), 16, 1.8),
+        "int_l3_lounge_strip": ((15.6, 15.2, 10.0), (11.0, 30.0, 9.0), 16, 1.8),
+        "int_l4_conference": ((14.3, 20.8, 14.0), (6.5, 27.0, 13.1), 16, 1.8),
+        "int_l4_corridor": ((14.2, 28.5, 14.0), (-4.0, 28.5, 13.7), 18, 1.8),
+        "int_l4_open_office": ((10.5, 2.8, 14.0), (0.0, 19.0, 13.2), 16, 1.8),
+        "int_l5_nuclear_lab": ((9.0, 23.25, 18.6), (-3.0, 23.25, 16.6), 16, 1.8),
+        "int_l5_corridor": ((15.0, -32.5, 17.8), (14.0, 20.0, 17.2), 18, 1.8),
+        "int_ne_stair": ((17.4, 26.6, 10.0), (19.3, 30.4, 6.5), 16, 1.8),
+        # r03: the L1 notch alcoves open to the corridor (the L2 corridor wall is solid, so the old L2 overlook is gone)
+        "int_l1_alcove_N_open": ((15.0, 11.4, 1.6), (18.7, 12.6, 2.9), 16, 1.8),
+        "int_l1_alcove_S": ((17.5, -10.0, 1.45), hd(17.5, -10.0, 1.45, 192, 30, 0.0), 16, 1.8, {"aspect": 1.4989, "shift_y": 0.14}),
     },
     "matched": {
         "m_purdue_dedication_2023": ((-27.0, -61.0, 1.5), hp(-27.0, -61.0, 1.5, 60, 24), 15, -0.4, {"aspect": 0.5625}),
         "m_ennead_ext_0007": ((-48.0, -46.5, 1.6), hd(-48.0, -46.5, 1.6, 90, 30, 0.0), 29, -0.4, {"aspect": 0.7495, "shift_y": 0.23}),
-        "m_bsa_n266": ((4.0, -26.0, 1.6), hd(4.0, -26.0, 1.6, 0, 30, 2.5), 16, 1.2),
-        "m_ennead_6866": ((9.7, 24.0, 6.0), hd(9.7, 24.0, 6.0, 186, 30, -2.5), 16, 1.2),
-        "m_bsa_n248": ((10.2, -10.0, 6.2), hd(10.2, -10.0, 6.2, 350, 30, -2.0), 16, 1.2),
-        "m_ennead_int0028": ((15.0, 1.2, 1.5), hd(15.0, 1.2, 1.5, 268, 30, 0.8), 20, 1.2, {"aspect": 0.6664}),
-        "m_bsa_n292": ((17.3, 11.2, 1.45), hd(17.3, 11.2, 1.45, 15, 30, 0.0), 16, 1.2, {"aspect": 1.4989, "shift_y": 0.14}),
-        "m_ennead_dsc6339": ((7.0, -6.0, 13.9), hd(7.0, -6.0, 13.9, 248, 30, -1.0), 22, 1.2, {"aspect": 0.6414}),
+        "m_bsa_n266": ((4.0, -26.0, 1.6), hd(4.0, -26.0, 1.6, 0, 30, 2.5), 16, 1.8),
+        "m_ennead_6866": ((9.7, 24.0, 6.0), hd(9.7, 24.0, 6.0, 186, 30, -2.5), 16, 1.8),
+        "m_bsa_n248": ((10.2, -10.0, 6.2), hd(10.2, -10.0, 6.2, 350, 30, -2.0), 16, 1.8),
+        # r03: research ANSWER 10/11 viewpoint: north lobby at (6.25, 31.8), eye 1.48, looking south through the glass
+        "m_ennead_int0028": ((6.25, 31.8, 1.48), hd(6.25, 31.8, 1.48, 180, 30, 0.0), 22.5, 1.8, {"aspect": 0.6664, "shift_y": 0.086}),
+        "m_bsa_n292": ((17.3, 11.2, 1.45), hd(17.3, 11.2, 1.45, 15, 30, 0.0), 16, 2.4, {"aspect": 1.4989, "shift_y": 0.14}),
+        "m_ennead_dsc6339": ((7.0, -6.0, 13.9), hd(7.0, -6.0, 13.9, 248, 30, -1.0), 22, 1.8, {"aspect": 0.6414}),
     },
 }
 
@@ -138,10 +147,19 @@ CUTS = {
     "cut_y29_section": ((0, 29.0, 0), (0, -1, 0), (8.5, -40.0, 10.5), (8.5, 29.0, 10.5), None, 34.0, None),
     "cut_x14_section": ((14.4, 0, 0), (1, 0, 0), (70.0, 0.0, 10.5), (0.0, 0.0, 10.5), None, 74.0, None),
     "cut_x14_oblique": ((14.4, 0, 0), (1, 0, 0), (52.0, -38.0, 26.0), (6.0, 0.0, 6.0), 30, None, None),
+    # r03: east elevations of the two notch alcoves seen from the west with everything west of x 17.05 removed
+    "cut_x17_alcove_N": ((17.05, 0, 0), (-1, 0, 0), (-40.0, 11.4, 4.3), (17.05, 11.4, 4.3), None, 14.5, None),
+    "cut_x17_alcove_S": ((17.05, 0, 0), (-1, 0, 0), (-40.0, -12.45, 4.3), (17.05, -12.45, 4.3), None, 14.5, None),
+    # r03: north lobby plans (north up), x -4.7..14.7, y 23.3..35.3: L1 open lobby under the box, L2 maple box
+    "cut_z_L1_north_lobby": ((0, 0, 1.75), (0, 0, 1), (5.0, 29.3, 60.0), None, None, 19.5, 0.0),
+    "cut_z_L2_north_box": ((0, 0, 6.15), (0, 0, 1), (5.0, 29.3, 60.0), None, None, 19.5, 0.0),
 }
 for i, z in enumerate(LV):
     CUTS["cut_z_L%d_plan" % (i + 1)] = ((0, 0, z + 1.75), (0, 0, 1), (8.6, 0.6, 120.0), None, None, 74.0, math.pi / 2)
 CUTS["cut_z_L3_oblique"] = ((0, 0, 10.15), (0, 0, 1), (-32.0, -52.0, 46.0), (8.0, 0.0, 6.0), 30, None, None)
+# r03: whole-roof top view framed exactly like the plan cuts (the plane at z 60 is above everything, so nothing is
+# removed); make_comparisons pairs it with the registered aerial crop
+CUTS["cut_roof_top"] = ((0, 0, 60.0), (0, 0, 1), (8.6, 0.6, 120.0), None, None, 74.0, math.pi / 2)
 
 
 def sha256(p):

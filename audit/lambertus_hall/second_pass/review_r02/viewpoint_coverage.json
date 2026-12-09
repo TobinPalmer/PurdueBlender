@@ -1,0 +1,89 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r02",
+  "reviewer": "independent second-pass visual review agent (primary)",
+  "frame": "asset metres, +X east, +Y north; LON0/LAT0 = (-86.91176, 40.42761), 84,826 m/deg lon, 111,040 m/deg lat, no rotation",
+  "sources_checked": {
+    "reference_index": "audit/lambertus_hall/second_pass/reference_index.json (66 entries, all local files opened or sampled)",
+    "dossier": "research/second_pass/buildings/lambertus_hall/README.md (+ interior_layout.md)",
+    "reviewer_web_searches": [
+      {"query": "Lambertus Hall Purdue exterior photo east side brick windows", "result": "no east-face photo found"},
+      {"query": "\"Lambertus Hall\" Purdue Ennead brick facade north entrance photo", "result": "no north-face photo beyond the dossier's C01 pano"},
+      {"query": "Lambertus Hall Purdue exterior photo north east facade brick", "result": "no new north/east exterior photo found"},
+      {"query": "\"Lambertus Hall\" Purdue high bay lab photo Gateway Complex 2023", "result": "no interior reference added beyond reference_index.json"},
+      {"query": "Purdue \"Lambertus Hall\" high bay lab crane catwalk Build@Scale", "result": "search summary (purdue.edu, bsadesign.com): the Build@Scale Lab is on L1 of Lambertus, >10,000 sq ft, with a 5-ton overhead bridge crane; no source describes a catwalk (the summary's catwalk remark is generic, not evidence)"},
+      {"query": "Purdue Dudley Hall Au Bon Pain construction lab high bay crane", "result": "search summary (purdue.edu): the Lennar Foundation Construction Lab is in Dudley Hall (DUDL 1369) with a 2-ton crane; the 5-ton bridge crane is in Lambertus's Build@Scale Lab. (Its claim that Au Bon Pain is only in WALC is not relied on; ennead_6866 itself shows an 'abp' kiosk in the complex.)"}
+    ],
+    "reviewer_added": [
+      {"id": "C01_maps_northeast_context_2025", "local_path": "research/second_pass/buildings/lambertus_hall/sources/maps_northeast_context_2025.png",
+       "note": "In the dossier (line 22) but not in reference_index.json. Google pano G5bZLxps9feaLCr20KxHRA, camera local (71.4, 85.3), heading 210, pitch +12, 90 deg VERTICAL FOV. I registered it against the model: north slot x 12.7-15.65 predicted at px 747-757, observed 744-756; north band x -2.3..8.35 predicted at px 771-803, observed 768-801. The building at px 736-808 is Lambertus's NORTH face, about 98 m away and partly behind trees (low resolution, ~5 px/m)."}
+    ],
+    "not_lambertus": ["bsa_n307", "bsa_n313 (Dudley south/west fins)", "bsa_n277", "bsa_n283", "bsa_n284", "bsa_n298", "bsa_n299", "ennead_int0007", "ennead_4994", "ennead_4872 (Dudley interiors per index)", "ennead_5729 (sloped louvred glazing; Dudley-type atrium, not used)", "bsa_n286", "safti_2", "safti_5", "ennead_int0004 (hinge yellow stairs, FID 432, per interior_layout.md; consistent with what the photos show)", "ennead_6866, bsa_n248, bsa_n266, purdue_dedication_highbay_0067 (green catwalk along a white wall with punched exterior windows: Dudley Hall's Lennar Foundation Construction Lab. Evidence: '2 TON' crane label and the 'abp' kiosk seen through the lab's double-height glazing in ennead_6866 (the modeler's own index places the abp corridor in Dudley, see ennead_6919); lumber, wood framing and a TYPAR/VonTobel house-wrap mock-up in ennead_6866/bsa_n266; the dedication was staged in the same catwalk space in 0067. Lambertus's Build@Scale has a 5-ton crane, and Lambertus plan C draws no catwalk.)", "ennead_6919 (Dudley L1 corridor at the abp kiosk, per the modeler's own reference_index entry)"]
+  },
+  "faces": {
+    "west": {
+      "refs": ["ennead_ext_0007", "ennead_ext_0007_crop", "ennead_0007_vertical_scale", "purdue_dedication_2023", "zoom_ded_west", "zoom_bays_count", "purdue_leed_2023_ext", "bsa_plan_B..F", "cs_westMS_D", "cs_westN_BCDEF", "brickworks_render_b", "safti_render (design intent)"],
+      "quality": "good: three real ground photos from the SW (oblique), one rectified crop with a ruler; plans give lite ticks per floor",
+      "establishes": "3 tall glazed bays + notches, alternating vision/spandrel glass, heavy L1 head transom, brick band, L5 ribbon, brick parapet, piers, LAMBERTUS HALL letters, west lite counts (plans)",
+      "gaps": "N bay only at grazing angles; L1 storefront lite count not resolvable (not scored)",
+      "points_effect": "none"
+    },
+    "north": {
+      "refs": ["C01_maps_northeast_context_2025 (reviewer-registered)", "bsa_plan_B..F", "zoom_north_walls", "plan_B_cores_canopy_grid"],
+      "quality": "partial: plans for positions/counts; one low-resolution registered pano for the vertical treatment",
+      "establishes": "band x -2.3..8.35 (7 lites/floor), slot x 12.7..15.65, NW projection and vestibule positions (plans); C01: slot = punched windows with brick between floors, band = one continuous glazed field above the projection, about 2 m of brick above the band, light-grey projection",
+      "gaps": "no close photo; projection lite count and mullion detail unverifiable; C01 readings are medium/low confidence",
+      "points_effect": "C01-contradicted items deducted at reduced weight (medium confidence); unverifiable north detail caps the supported points (see result.json criteria)"
+    },
+    "east": {
+      "refs": ["bsa_plan_B..F", "cs_east_C", "cs_eastM_BDEF", "plan_B_cores_canopy_grid", "plan_BC_east_alcoves_grid", "brickworks_render_a", "zoom_bwa_lmbs (design intent, blurry)", "aerial20_ring", "indiana_ortho_2023_lmbs (canopy footprint)"],
+      "quality": "plan-only: no photo of the east face exists in the references or in my searches",
+      "establishes": "opening positions and widths (1.52 m lites, paired rhythm), service canopy footprint, doors at L1, notch back-wall line; design rendering shows paired narrow punched windows in brick",
+      "gaps": "window heights, sills, frame colour, brick coursing and the canopy's elevation are unverifiable",
+      "points_effect": "plan-measured width/rhythm/count defects are deducted; unverifiable east heights/finish reduce the supported points"
+    },
+    "south": {
+      "refs": ["purdue_gis_fid433", "purdue_gis_fid432", "dossier line 98 (party wall with Dudley hinge)"],
+      "quality": "adequate for the claim that there is no exposed south facade",
+      "establishes": "party wall against Dudley's hinge; no openings",
+      "gaps": "none relevant",
+      "points_effect": "none (not scored as a facade)"
+    },
+    "roof": {
+      "refs": ["aerial20_ring", "aerial20_raw", "indiana_ortho_2023_lmbs", "brickworks_render_a"],
+      "quality": "good for plan layout (ortho ~0.15 m/px); no heights",
+      "establishes": "flat membrane roof, parapet line, RTU/duct layout, NW projection roof",
+      "gaps": "RTU and screen heights unverifiable",
+      "points_effect": "none beyond normal uncertainty"
+    },
+    "nw_projection_and_vestibule": {
+      "refs": ["bsa_plan_B", "bsa_plan_C", "C01_maps_northeast_context_2025"],
+      "quality": "plans + low-res pano",
+      "gaps": "no close photo; material reading from C01 only",
+      "points_effect": "material discrepancy recorded at low-medium confidence"
+    },
+    "notches": {
+      "refs": ["zoom_bays_count (west S notch)", "bsa_plan_B..F", "plan_BC_east_alcoves_grid", "bsa_n292 (east notch from inside)"],
+      "quality": "west: photo + plans; east: plans + one interior photo",
+      "points_effect": "east notch depth deducted (plan-measured, modeler-acknowledged)"
+    }
+  },
+  "interior_spaces": {
+    "high_bay_L1_L2": {"refs": ["ennead_int0001", "purdue_ie_lightsout (looking NNW)", "ennead_dsc5014", "purdue_ie_l1_cad_plan", "bsa_plan_B", "bsa_plan_C", "ennead_int0028 / bsa_n290 (north glass partition)"], "quality": "partial: plans plus three Build@Scale photos (yellow crane, machines, west glazing with shades; no catwalk visible). The four catwalk photos the modeler used are Dudley's construction lab (see not_lambertus)."},
+    "catwalk_L2_void": {"refs": ["bsa_plan_C (open void from the west wall to the L2 offices at x ~10.3-10.85; no catwalk drawn)", "purdue_ie_l1_cad_plan (no catwalk; bench clusters at x ~9-11 under the L2 slab edge)"], "quality": "contradicts the model: no Lambertus evidence for a catwalk"},
+    "east_alcoves_L1_L2": {"refs": ["bsa_n292", "plan_BC_east_alcoves_grid", "bsa_plan_B", "bsa_plan_C"], "quality": "good for one alcove; plan for both"},
+    "L1_corridor": {"refs": ["bsa_n290", "ennead_int0028", "bsa_plan_B"], "quality": "good"},
+    "commons_vestibule_NW": {"refs": ["bsa_plan_B", "bsa_plan_C"], "quality": "plan only (ennead_int0004 shows the hinge stair, which interior_layout.md attributes to Dudley, FID 432)"},
+    "L2_offices_corridor": {"refs": ["bsa_plan_C"], "quality": "plan only (ennead_6919 is Dudley's abp corridor per the modeler's own index, so it is not used)"},
+    "L3": {"refs": ["bsa_plan_D"], "quality": "plan only"},
+    "L4_L5_labs": {"refs": ["ennead_dsc6339 (west lab looking WSW, butcher-block benches)", "bsa_plan_E", "bsa_plan_F"], "quality": "one photo + plans"},
+    "ne_stair": {"refs": ["bsa_plan_B..F"], "quality": "plan only (bsa_n286, safti_2, safti_5 and ennead_int0004 show the yellow hinge stairs, attributed to Dudley/hinge FID 432 and outside this asset)"},
+    "basement": {"refs": ["bsa_plan_A"], "quality": "plan", "note": "documented in interior_layout.md as not modelled (sp_render ground constraint): scope exclusion, no deduction"}
+  },
+  "gaps_reducing_points": [
+    "East face: plan-only. Heights, finish and canopy elevation unverifiable, so the supported points are reduced.",
+    "North face: one low-resolution pano. Vertical treatment readings are medium confidence and deducted at reduced weight; projection lite detail unverifiable.",
+    "L3 and L5 interiors: plan-only (L5 partly via dsc6339). Plausibility judged against the plans.",
+    "High bay: only three Lambertus-attributable photos; the catwalk photos belong to Dudley's construction lab, so the catwalk, its wall treatment and the dark-green end walls have no Lambertus support."
+  ]
+}

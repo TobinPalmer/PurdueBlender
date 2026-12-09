@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\lambertus_hall.blend",
+ "asset_sha256": "2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 515,
+ "mesh_count": 514,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -4.371,
+   24.65
+  ],
+  [
+   -34.197,
+   35.736
+  ],
+  [
+   0.0,
+   22.8
+  ]
+ ],
+ "footprint_object": "Lambertus Hall | GIS perimeter shell",
+ "footprint_vertex_digest": "5df00a7ab8ece1b1a35a1b907a17d42542d54aae9c05944a1e081af579e96cfb",
+ "footprint_vertex_count": 1928,
+ "evidence_tag_counts": {}
+}

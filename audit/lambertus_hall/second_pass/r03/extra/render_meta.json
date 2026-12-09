@@ -1,0 +1,1531 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\lambertus_hall.blend",
+ "asset_sha256": "2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2",
+ "engine": "CYCLES CPU",
+ "samples": 16,
+ "res_x": 1000,
+ "world": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 @ rot (50,0,35) deg, Standard view",
+ "frame": "asset local frame, metres, +X east, +Y north",
+ "script": "audit/lambertus_hall/second_pass/tools/render_extra.py",
+ "note": "top-level samples/res_x are the last run's; each view records its own res, samples and rendered_at",
+ "runs": [
+  {
+   "started": "2026-12-09T05:43:19Z",
+   "samples": 16,
+   "res_x": 1000,
+   "groups": [
+    "closeups",
+    "glazing",
+    "interior",
+    "matched",
+    "cutaways"
+   ],
+   "only": [],
+   "skip_existing_after": null,
+   "prior_res": null,
+   "prior_samples": null
+  },
+  {
+   "started": "2026-12-09T07:57:46Z",
+   "samples": 16,
+   "res_x": 1000,
+   "groups": [
+    "closeups",
+    "glazing",
+    "interior",
+    "matched",
+    "cutaways"
+   ],
+   "only": [],
+   "skip_existing_after": null,
+   "prior_res": null,
+   "prior_samples": null
+  }
+ ],
+ "views": {
+  "cu_west_S_letters": {
+   "group": "closeups",
+   "loc": [
+    -20.0,
+    -31.0,
+    2.0
+   ],
+   "target": [
+    -4.3,
+    -27.0,
+    6.5
+   ],
+   "lens_mm": 30,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T07:58:24Z"
+  },
+  "cu_west_M": {
+   "group": "closeups",
+   "loc": [
+    -27.0,
+    -1.0,
+    2.0
+   ],
+   "target": [
+    -4.3,
+    -1.0,
+    9.0
+   ],
+   "lens_mm": 26,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T07:59:09Z"
+  },
+  "cu_west_N": {
+   "group": "closeups",
+   "loc": [
+    -24.0,
+    22.0,
+    2.0
+   ],
+   "target": [
+    -4.3,
+    23.0,
+    9.0
+   ],
+   "lens_mm": 26,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T07:59:49Z"
+  },
+  "cu_nw_projection": {
+   "group": "closeups",
+   "loc": [
+    -16.0,
+    47.0,
+    2.0
+   ],
+   "target": [
+    1.5,
+    33.0,
+    5.5
+   ],
+   "lens_mm": 28,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:00:25Z"
+  },
+  "cu_north": {
+   "group": "closeups",
+   "loc": [
+    10.0,
+    60.0,
+    2.5
+   ],
+   "target": [
+    8.0,
+    34.0,
+    9.5
+   ],
+   "lens_mm": 26,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:01:00Z"
+  },
+  "cu_east_canopy": {
+   "group": "closeups",
+   "loc": [
+    37.0,
+    -9.0,
+    2.0
+   ],
+   "target": [
+    22.0,
+    0.0,
+    3.5
+   ],
+   "lens_mm": 30,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:01:42Z"
+  },
+  "cu_east_notch_S": {
+   "group": "closeups",
+   "loc": [
+    33.0,
+    -12.5,
+    3.0
+   ],
+   "target": [
+    20.5,
+    -12.5,
+    9.0
+   ],
+   "lens_mm": 28,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:02:28Z"
+  },
+  "cu_east_notch_N": {
+   "group": "closeups",
+   "loc": [
+    33.0,
+    11.4,
+    3.0
+   ],
+   "target": [
+    20.5,
+    11.4,
+    9.0
+   ],
+   "lens_mm": 28,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:03:15Z"
+  },
+  "cu_east_N_stair": {
+   "group": "closeups",
+   "loc": [
+    35.0,
+    36.0,
+    3.0
+   ],
+   "target": [
+    20.5,
+    29.0,
+    9.5
+   ],
+   "lens_mm": 28,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:03:51Z"
+  },
+  "cu_south_hinge": {
+   "group": "closeups",
+   "loc": [
+    6.0,
+    -62.0,
+    3.0
+   ],
+   "target": [
+    9.0,
+    -34.0,
+    9.0
+   ],
+   "lens_mm": 30,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:04:19Z"
+  },
+  "cu_roof_sw": {
+   "group": "closeups",
+   "loc": [
+    -38.0,
+    -72.0,
+    58.0
+   ],
+   "target": [
+    9.0,
+    0.0,
+    17.0
+   ],
+   "lens_mm": 35,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:04:47Z"
+  },
+  "cu_roof_ne": {
+   "group": "closeups",
+   "loc": [
+    52.0,
+    62.0,
+    52.0
+   ],
+   "target": [
+    9.0,
+    0.0,
+    17.0
+   ],
+   "lens_mm": 35,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:05:19Z"
+  },
+  "gl_west_M_bay": {
+   "group": "glazing",
+   "loc": [
+    -11.0,
+    -2.5,
+    5.0
+   ],
+   "target": [
+    -3.5,
+    0.5,
+    6.0
+   ],
+   "lens_mm": 26,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:06:00Z"
+  },
+  "gl_west_S_bay": {
+   "group": "glazing",
+   "loc": [
+    -11.0,
+    -24.0,
+    4.0
+   ],
+   "target": [
+    -3.5,
+    -21.5,
+    6.5
+   ],
+   "lens_mm": 26,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:06:45Z"
+  },
+  "gl_west_L5_ribbon": {
+   "group": "glazing",
+   "loc": [
+    -13.0,
+    1.0,
+    15.0
+   ],
+   "target": [
+    -4.0,
+    0.0,
+    17.8
+   ],
+   "lens_mm": 30,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:07:22Z"
+  },
+  "gl_east_windows": {
+   "group": "glazing",
+   "loc": [
+    29.0,
+    13.0,
+    7.0
+   ],
+   "target": [
+    21.0,
+    11.0,
+    7.5
+   ],
+   "lens_mm": 30,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:08:15Z"
+  },
+  "gl_north_slot": {
+   "group": "glazing",
+   "loc": [
+    14.5,
+    45.0,
+    3.0
+   ],
+   "target": [
+    14.0,
+    35.0,
+    9.0
+   ],
+   "lens_mm": 28,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:08:59Z"
+  },
+  "int_highbay_south_end": {
+   "group": "interior",
+   "loc": [
+    -3.0,
+    -26.6,
+    2.2
+   ],
+   "target": [
+    9.0,
+    2.0,
+    5.5
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:10:16Z"
+  },
+  "int_highbay_ceiling": {
+   "group": "interior",
+   "loc": [
+    1.0,
+    -12.0,
+    1.7
+   ],
+   "target": [
+    6.0,
+    0.0,
+    7.6
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:11:38Z"
+  },
+  "cu_catwalk_grating": {
+   "group": "interior",
+   "loc": [
+    8.4,
+    -3.0,
+    6.2
+   ],
+   "target": [
+    9.8,
+    1.5,
+    4.4
+   ],
+   "lens_mm": 24,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:12:59Z"
+  },
+  "int_highbay_catwalk": {
+   "group": "interior",
+   "loc": [
+    9.7,
+    25.5,
+    6.0
+   ],
+   "target": [
+    5.5,
+    -10.0,
+    3.0
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:14:16Z"
+  },
+  "int_l1_corridor_glass": {
+   "group": "interior",
+   "loc": [
+    15.0,
+    -1.5,
+    1.6
+   ],
+   "target": [
+    5.0,
+    -3.5,
+    2.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:15:44Z"
+  },
+  "int_l1_nw_lounge": {
+   "group": "interior",
+   "loc": [
+    2.0,
+    27.0,
+    1.6
+   ],
+   "target": [
+    -3.0,
+    32.0,
+    2.5
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:16:44Z"
+  },
+  "int_l1_north_lobby": {
+   "group": "interior",
+   "loc": [
+    0.5,
+    31.6,
+    1.6
+   ],
+   "target": [
+    10.0,
+    26.8,
+    2.1
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:18:12Z"
+  },
+  "int_l1_east_shop": {
+   "group": "interior",
+   "loc": [
+    17.05,
+    1.9,
+    1.7
+   ],
+   "target": [
+    21.0,
+    -6.0,
+    1.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:19:31Z"
+  },
+  "int_l2_corridor": {
+   "group": "interior",
+   "loc": [
+    15.2,
+    -24.0,
+    6.0
+   ],
+   "target": [
+    15.2,
+    20.0,
+    5.7
+   ],
+   "lens_mm": 18,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:20:55Z"
+  },
+  "int_l2_office": {
+   "group": "interior",
+   "loc": [
+    13.4,
+    1.6,
+    6.0
+   ],
+   "target": [
+    10.5,
+    4.5,
+    5.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:22:15Z"
+  },
+  "int_l2_meeting": {
+   "group": "interior",
+   "loc": [
+    11.05,
+    26.95,
+    6.0
+   ],
+   "target": [
+    8.0,
+    31.6,
+    5.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:23:33Z"
+  },
+  "int_l3_classroom": {
+   "group": "interior",
+   "loc": [
+    9.3,
+    -16.0,
+    10.0
+   ],
+   "target": [
+    -3.0,
+    -31.0,
+    9.0
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:24:38Z"
+  },
+  "int_l3_lounge_strip": {
+   "group": "interior",
+   "loc": [
+    15.6,
+    15.2,
+    10.0
+   ],
+   "target": [
+    11.0,
+    30.0,
+    9.0
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:25:56Z"
+  },
+  "int_l4_conference": {
+   "group": "interior",
+   "loc": [
+    14.3,
+    20.8,
+    14.0
+   ],
+   "target": [
+    6.5,
+    27.0,
+    13.1
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:27:01Z"
+  },
+  "int_l4_corridor": {
+   "group": "interior",
+   "loc": [
+    14.2,
+    28.5,
+    14.0
+   ],
+   "target": [
+    -4.0,
+    28.5,
+    13.7
+   ],
+   "lens_mm": 18,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:28:12Z"
+  },
+  "int_l4_open_office": {
+   "group": "interior",
+   "loc": [
+    10.5,
+    2.8,
+    14.0
+   ],
+   "target": [
+    0.0,
+    19.0,
+    13.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:29:22Z"
+  },
+  "int_l5_nuclear_lab": {
+   "group": "interior",
+   "loc": [
+    9.0,
+    23.25,
+    18.6
+   ],
+   "target": [
+    -3.0,
+    23.25,
+    16.6
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:30:33Z"
+  },
+  "int_l5_corridor": {
+   "group": "interior",
+   "loc": [
+    15.0,
+    -32.5,
+    17.8
+   ],
+   "target": [
+    14.0,
+    20.0,
+    17.2
+   ],
+   "lens_mm": 18,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:31:49Z"
+  },
+  "int_ne_stair": {
+   "group": "interior",
+   "loc": [
+    17.4,
+    26.6,
+    10.0
+   ],
+   "target": [
+    19.3,
+    30.4,
+    6.5
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:33:09Z"
+  },
+  "int_l1_alcove_N_open": {
+   "group": "interior",
+   "loc": [
+    15.0,
+    11.4,
+    1.6
+   ],
+   "target": [
+    18.7,
+    12.6,
+    2.9
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:34:19Z"
+  },
+  "int_l1_alcove_S": {
+   "group": "interior",
+   "loc": [
+    17.5,
+    -10.0,
+    1.45
+   ],
+   "target": [
+    11.263,
+    -39.344,
+    1.45
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    1498
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:37:26Z",
+   "aspect": 1.4989,
+   "shift_y": 0.14
+  },
+  "m_purdue_dedication_2023": {
+   "group": "matched",
+   "loc": [
+    -27.0,
+    -61.0,
+    1.5
+   ],
+   "target": [
+    -3.265,
+    -47.297,
+    13.702
+   ],
+   "lens_mm": 15,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    562
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:37:43Z",
+   "aspect": 0.5625
+  },
+  "m_ennead_ext_0007": {
+   "group": "matched",
+   "loc": [
+    -48.0,
+    -46.5,
+    1.6
+   ],
+   "target": [
+    -18.0,
+    -46.5,
+    1.6
+   ],
+   "lens_mm": 29,
+   "exposure": -0.4,
+   "res": [
+    1000,
+    749
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:38:07Z",
+   "aspect": 0.7495,
+   "shift_y": 0.23
+  },
+  "m_bsa_n266": {
+   "group": "matched",
+   "loc": [
+    4.0,
+    -26.0,
+    1.6
+   ],
+   "target": [
+    4.0,
+    4.0,
+    4.1
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:39:23Z"
+  },
+  "m_ennead_6866": {
+   "group": "matched",
+   "loc": [
+    9.7,
+    24.0,
+    6.0
+   ],
+   "target": [
+    6.564,
+    -5.836,
+    3.5
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:40:48Z"
+  },
+  "m_bsa_n248": {
+   "group": "matched",
+   "loc": [
+    10.2,
+    -10.0,
+    6.2
+   ],
+   "target": [
+    4.991,
+    19.544,
+    4.2
+   ],
+   "lens_mm": 16,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:42:07Z"
+  },
+  "m_ennead_int0028": {
+   "group": "matched",
+   "loc": [
+    6.25,
+    31.8,
+    1.48
+   ],
+   "target": [
+    6.25,
+    1.8,
+    1.48
+   ],
+   "lens_mm": 22.5,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    666
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:43:44Z",
+   "aspect": 0.6664,
+   "shift_y": 0.086
+  },
+  "m_bsa_n292": {
+   "group": "matched",
+   "loc": [
+    17.3,
+    11.2,
+    1.45
+   ],
+   "target": [
+    25.065,
+    40.178,
+    1.45
+   ],
+   "lens_mm": 16,
+   "exposure": 2.4,
+   "res": [
+    1000,
+    1498
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:46:29Z",
+   "aspect": 1.4989,
+   "shift_y": 0.14
+  },
+  "m_ennead_dsc6339": {
+   "group": "matched",
+   "loc": [
+    7.0,
+    -6.0,
+    13.9
+   ],
+   "target": [
+    -20.816,
+    -17.238,
+    12.9
+   ],
+   "lens_mm": 22,
+   "exposure": 1.8,
+   "res": [
+    1000,
+    641
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:47:52Z",
+   "aspect": 0.6414
+  },
+  "cut_y0_section": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0.0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    0,
+    -1,
+    0
+   ],
+   "loc": [
+    8.5,
+    -60.0,
+    10.5
+   ],
+   "target": [
+    8.5,
+    0.0,
+    10.5
+   ],
+   "lens_mm": null,
+   "ortho_scale": 34.0,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:48:38Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 289,
+   "meshes_bisected": 61
+  },
+  "cut_y29_section": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    29.0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    0,
+    -1,
+    0
+   ],
+   "loc": [
+    8.5,
+    -40.0,
+    10.5
+   ],
+   "target": [
+    8.5,
+    29.0,
+    10.5
+   ],
+   "lens_mm": null,
+   "ortho_scale": 34.0,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:49:12Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 490,
+   "meshes_bisected": 39
+  },
+  "cut_x14_section": {
+   "group": "cutaways",
+   "plane_co": [
+    14.4,
+    0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    1,
+    0,
+    0
+   ],
+   "loc": [
+    70.0,
+    0.0,
+    10.5
+   ],
+   "target": [
+    0.0,
+    0.0,
+    10.5
+   ],
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:49:41Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 163,
+   "meshes_bisected": 29
+  },
+  "cut_x14_oblique": {
+   "group": "cutaways",
+   "plane_co": [
+    14.4,
+    0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    1,
+    0,
+    0
+   ],
+   "loc": [
+    52.0,
+    -38.0,
+    26.0
+   ],
+   "target": [
+    6.0,
+    0.0,
+    6.0
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:50:18Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 163,
+   "meshes_bisected": 29
+  },
+  "cut_x17_alcove_N": {
+   "group": "cutaways",
+   "plane_co": [
+    17.05,
+    0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    -1,
+    0,
+    0
+   ],
+   "loc": [
+    -40.0,
+    11.4,
+    4.3
+   ],
+   "target": [
+    17.05,
+    11.4,
+    4.3
+   ],
+   "lens_mm": null,
+   "ortho_scale": 14.5,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:51:02Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 404,
+   "meshes_bisected": 46
+  },
+  "cut_x17_alcove_S": {
+   "group": "cutaways",
+   "plane_co": [
+    17.05,
+    0,
+    0
+   ],
+   "plane_normal_removed_side": [
+    -1,
+    0,
+    0
+   ],
+   "loc": [
+    -40.0,
+    -12.45,
+    4.3
+   ],
+   "target": [
+    17.05,
+    -12.45,
+    4.3
+   ],
+   "lens_mm": null,
+   "ortho_scale": 14.5,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:51:49Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 404,
+   "meshes_bisected": 46
+  },
+  "cut_z_L1_north_lobby": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    1.75
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    5.0,
+    29.3,
+    60.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 19.5,
+   "rot_z": 0.0,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:52:21Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 453,
+   "meshes_bisected": 38
+  },
+  "cut_z_L2_north_box": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    6.15
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    5.0,
+    29.3,
+    60.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 19.5,
+   "rot_z": 0.0,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:53:00Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 381,
+   "meshes_bisected": 27
+  },
+  "cut_z_L1_plan": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    1.75
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:53:27Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 453,
+   "meshes_bisected": 38
+  },
+  "cut_z_L2_plan": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    6.15
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:54:01Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 381,
+   "meshes_bisected": 27
+  },
+  "cut_z_L3_plan": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    10.15
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:54:34Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 248,
+   "meshes_bisected": 25
+  },
+  "cut_z_L4_plan": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    14.15
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:55:09Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 136,
+   "meshes_bisected": 24
+  },
+  "cut_z_L5_plan": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    17.95
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:55:43Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 31,
+   "meshes_bisected": 24
+  },
+  "cut_z_L3_oblique": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    10.15
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    -32.0,
+    -52.0,
+    46.0
+   ],
+   "target": [
+    8.0,
+    0.0,
+    6.0
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "rot_z": null,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:56:14Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 248,
+   "meshes_bisected": 25
+  },
+  "cut_roof_top": {
+   "group": "cutaways",
+   "plane_co": [
+    0,
+    0,
+    60.0
+   ],
+   "plane_normal_removed_side": [
+    0,
+    0,
+    1
+   ],
+   "loc": [
+    8.6,
+    0.6,
+    120.0
+   ],
+   "target": null,
+   "lens_mm": null,
+   "ortho_scale": 74.0,
+   "rot_z": 1.5707963267948966,
+   "exposure": -0.1,
+   "res": [
+    1000,
+    620
+   ],
+   "samples": 16,
+   "rendered_at": "2026-12-09T08:56:46Z",
+   "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved",
+   "objects_hidden": 0,
+   "meshes_bisected": 0
+  }
+ }
+}
