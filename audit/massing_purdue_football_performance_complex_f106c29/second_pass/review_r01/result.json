@@ -1,0 +1,371 @@
+{
+  "building_id": "massing_purdue_football_performance_complex_f106c29",
+  "building_name": "J. Andrew and Susan Kozuch Football Performance Complex / KFPC (1228 John R. Wooden Dr., R179)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend",
+  "asset_sha256": "e4a2aa623237b6e6dd46e94792696c28bda8501f050a05bcc306e96d5e080600",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T10:42:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.45,
+  "exterior_score": 8.65,
+  "interior_score": 7.45,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Clean, crisp silver-anodized aluminum curtain-wall mullion rhythm across all 3 levels matching populous_02_radecic_0248.jpg and populous_04_training_1.jpg, continuous dark-charcoal metal horizontal spandrel between L1 and L2, crystal-clear single-sheet Backfacing glazing revealing Blake Lobby stairs/signage and the green Weight Room FieldTurf lane, frosted privacy glazing on L1 SE locker/restroom wing, West double glass entry doors, and 0/460 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "amount": 0.65,
+          "reason": "EXT-R1-1: Against populous_01_ext_hero_radecic.jpg, populous_06_mobile_hero.jpg, and purdue_athletics_kfpc_exterior.jpg, the hero recessed black Purdue Motion P on the canted champagne-gold NW prow fin (ext_01, ext_02, ext_04, ext_08) is completely missing its slanted champagne-gold inner counter cutout hole inside the upper loop (rendered as a solid dark filled blob) and has an angular/faceted top-right bowl instead of the smooth curved Motion P silhouette."
+        }
+      ],
+      "notes": "Outstanding West entrance plaza match to frp_kfpc_entrance_photo.jpg: cantilevered champagne-gold aerospace canopy w/ panel seams and recessed downlights, 5 parallel southward-splayed brushed-stainless SAF M1000 columns, 1228 + KOZUCH FOOTBALL PERFORMANCE COMPLEX fascia beam, 2F recessed stainless cable-railed recruiting balcony, dark-charcoal North stair bump-out, terraced concrete planters w/ golden grasses, glowing bollards, and South sunken green artificial-turf sprint lane."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.45,
+      "deductions": [
+        {
+          "amount": 0.55,
+          "reason": "EXT-R1-2: Against esri_aerial_kfpc_z19_detail.jpg, the real KFPC has a clean flat white TPO membrane roof with only low-profile small white/silver exhaust curbs and a tidy row of ~11 small square roof vents along the center-south edge. The two oversized dark-charcoal rooftop screen enclosures housing huge flat grey AHU boxes in ext_04..07 and ext_12 are invented and read as giant recessed roof wells/skylights."
+        }
+      ],
+      "notes": "Exact 22-vertex Purdue GIS FID 1202 footprint in local master-aligned coordinates (LocalX=[-88.816, 89.41], LocalY=[-30.85, 28.187], LocalZ=[-0.25, 14.55]) and faithful V-inflected champagne-gold aerospace roofline dipping toward the valley and soaring to 14.55 m at the NW prow."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Accurate warm champagne-gold ACM paneling with crisp panel joints, specular brushed-stainless splayed columns, dark charcoal metal spandrels/tower cladding, clean white TPO membrane, silver mullions, and lush West ornamental grasses & multi-frond trees."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        {
+          "amount": 0.15,
+          "reason": "EXT-R1-3: ext_03_north_field_panorama.png clips both the East (left) and West/NW Prow (right) ends off the frame edges, and ext_09_south_elev.png clips the far-left West canopy tip."
+        }
+      ],
+      "notes": "Zero stale renders (29/29 post-save +101.1s..+828.4s), clean horizon fade across all obliques/elevations, and 0/0 strict 2D-clipped SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.45,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.35,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-2: In int_12_l2_position_meeting.png, a bright pale diagonal floor-seam/slab artifact cuts across the left grey carpet floor, and vertical drywall seam lines run from both sides of the doorway header to the ceiling (also visible around the doorway in int_13)."
+          },
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-2: In int_11_l2_player_lounge.png (far back-left corner) and int_14_l3_recruiting_war_room.png (far left corner), unglazed open daylight gaps appear at the North curtain-wall step-out junction to the North stair tower bump-out, exposing outdoor grass and sky with no mullions or wall closure."
+          },
+          {
+            "amount": 0.1,
+            "reason": "INT-R1-2: In int_03_blake_atrium_stair.png, the near/right-side stainless handrail of the monumental atrium staircase stops abruptly mid-stair around tread 4-5 without continuing down to a grounded bottom newel post at tread 1."
+          }
+        ],
+        "notes": "Impressive 3-level zoning aligning 3-story Blake Lobby atrium, 2-story soaring Weight Room w/ L2 East Mezzanine, L2 Auditorium/Lounge/Position Rooms, and L3 Head Coach/War Room/Coordinators directly to exterior curtain walls and spandrels."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.25,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-1: In int_06_player_locker_room.png, the locker row clips directly in front of the lower-left portion of the PURDUE FOOTBALL / BOILERMAKER LOCKER ROOM wall banner (obscuring the Motion P and BOILERMAKER lettering), and the view shows only 6 lockers against a vast bare dark left wall and empty floor with a lone low mattress-like slab instead of showcasing the 48-locker double-sided aisle."
+          },
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-1: Both int_06_player_locker_room.png (locker cubbies) and int_13_l3_head_coach_suite.png (prominently on the Head Coach's desk) represent Purdue football helmets as upside-down truncated brass/gold cones ('lampshades') rather than rounded spherical football helmets with facemasks and decals."
+          }
+        ],
+        "notes": "Blake Lobby (int_01..02) and Hydrotherapy Recovery Suite (int_04) are near-uncanny matches to populous_03_welcome_lobby.jpg and populous_05_training_2.jpg; Dauch Weight Room (int_08..09) and L1 ADA Restroom (int_07) are super clean and program-accurate."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-3: Primitive blank boxes and casework across key rooms — int_05_athletic_training_bay.png has 4 featureless blank silver cubes as 'hydrocollators', a blank walnut lower counter slab with zero cabinet doors/pulls/toe-kick, bare dark walls, and lone white cylinders on taping tables; int_13_l3_head_coach_suite.png has blank solid-box L-desk pedestals & back credenza plus a trophy pedestal overlapping the HISTORY & TRADITION wall plaque; int_12 and int_14 have closed flat rectangular tiles instead of open laptops/binders on conference tables; int_11 has a solid thick white plank ping-pong net and large bare lounge walls."
+          },
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-4: Stiff 90-degree flat-slab swivel chairs across int_11..14, and in int_10_l2_team_auditorium.png the 4 seating tiers read nearly flat (hardly visible vertical risers) with wide-spaced clunky thick-slab chair pedestals."
+          }
+        ],
+        "notes": "Blake Lobby (int_01..02), Hydrotherapy (int_04), ADA Restroom (int_07), and Weight Room (int_08..09) are already museum-grade 10/10 highlights — preserve them intact while bringing int_05, int_06, and int_10..14 up to the same bar!"
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-1: int_06_player_locker_room.png is dim/gloomy with minimal overhead illumination across the huge bare floor."
+          },
+          {
+            "amount": 0.1,
+            "reason": "INT-R1-4: In int_09_weight_room_turf_banner.png, the open doorway beneath the BOILER UP banner reads near-black inside; add subtle corridor fill lighting behind the threshold."
+          }
+        ],
+        "notes": "60/60 invisible native Cycles AREA lights (0 bad_visible_lights), 19/19 packed TrueType RGBA textures, clean acoustic ceiling grids, and zero raw exterior brick indoors."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "views": [
+          "int_06_player_locker_room.png",
+          "int_13_l3_head_coach_suite.png"
+        ],
+        "issue": "In int_06, the locker bank clips directly over the lower-left portion of the PURDUE FOOTBALL / BOILERMAKER LOCKER ROOM banner, lighting is dim, and the camera shows only 6 lockers against a huge bare left wall & floor with a low mattress-like rectangle. In both int_06 and int_13, football helmets are modeled as upside-down truncated brass cones ('lampshades').",
+        "fix": "Raise/re-center the locker room banner cleanly above the lockers with zero overlap; re-frame int_06 down the central double-sided 48-locker aisle with warm overhead gold/white locker halo lighting, tufted leather benches on legs, floor logo rug, and wall graphics/jersey displays; replace all truncated-cone helmets in int_06 and int_13 with true rounded spherical gold football helmets featuring black facemasks and Motion P side decals."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "views": [
+          "int_03_blake_atrium_stair.png",
+          "int_11_l2_player_lounge.png",
+          "int_12_l2_position_meeting.png",
+          "int_14_l3_recruiting_war_room.png"
+        ],
+        "issue": "Structural/architectural finishing defects: (a) bright pale diagonal floor-seam artifact across the left carpet floor in int_12 + vertical drywall seams above doorway jambs in int_12 and int_13; (b) unglazed open corner daylight gaps exposing raw grass/sky at the North stair-tower step-out junction in int_11 (back-left) and int_14 (far-left); (c) right/near-side stainless atrium stair handrail stops abruptly mid-stair around tread 4-5 in int_03.",
+        "fix": "Eliminate the diagonal floor seam/overlapping slab in int_12 and make walls continuous seamless surfaces above doorways in int_12 and int_13; cleanly seal the North curtain-wall step-out corner junctions in int_11 and int_14 with mullions/glazing or return walls so zero open daylight gaps remain; extend the right-side stainless atrium stair handrail in int_03 all the way down to a grounded newel post at tread 1."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "views": [
+          "int_05_athletic_training_bay.png",
+          "int_11_l2_player_lounge.png",
+          "int_12_l2_position_meeting.png",
+          "int_13_l3_head_coach_suite.png",
+          "int_14_l3_recruiting_war_room.png"
+        ],
+        "issue": "Featureless primitive boxes and sparse surfaces: (a) int_05 has blank silver cubes for hydrocollators, a blank unarticulated walnut lower counter slab, bare dark walls, and single white cylinders on taping tables; (b) int_13 has blank solid-box walnut L-desk pedestals & back credenza and a trophy pedestal overlapping the HISTORY & TRADITION wall frame; (c) int_12 and int_14 have closed flat square tiles on conference tables; (d) int_11 has a thick solid white plank ping-pong net and large bare lounge walls.",
+        "fix": "Detail int_05 hydrocollators (hinged lids, handles, temp gauges, feet), articulate the lower counter w/ recessed toe-kick/doors/drawers/pulls, add sports-medicine wall signage/clock/towel dispenser & taping caddies; articulate int_13 L-desk drawers/pulls/toe-kick & back credenza and shift the trophy stand clear of the wall plaque; replace closed flat tiles in int_12 & int_14 with open angled laptops (glowing screens/keyboards), binders & water bottles + add a whiteboard tray & wall monitor in int_12; replace int_11 ping-pong plank with thin mesh net + paddles/balls and add a cue rack & framed Purdue football wall graphics."
+      },
+      {
+        "id": "INT-R1-4",
+        "severity": "moderate",
+        "views": [
+          "int_09_weight_room_turf_banner.png",
+          "int_10_l2_team_auditorium.png",
+          "int_11_l2_player_lounge.png",
+          "int_12_l2_position_meeting.png",
+          "int_13_l3_head_coach_suite.png",
+          "int_14_l3_recruiting_war_room.png"
+        ],
+        "issue": "Stiff 90-degree flat-slab swivel chairs in int_11..14; in int_10 the 4 auditorium seating tiers read nearly flat with clunky wide-spaced slab pedestals; in int_09 the open doorway beneath the BOILER UP banner reads near-black.",
+        "fix": "Upgrade swivel chairs in int_11..14 to smooth curved contoured ergonomic shells; sharpen int_10's 4 floor tiers (~0.20 m vertical risers w/ gold step nosings) and refine the auditorium seats into sleeker theater pedestals w/ contoured backs & oak tablet arms; add subtle corridor fill light inside the threshold behind the int_09 doorway."
+      }
+    ],
+    "reviewed_views": [
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_01_blake_lobby_photo_match.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_02_blake_lobby_exhibits.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_03_blake_atrium_stair.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_04_hydrotherapy_photo_match.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_05_athletic_training_bay.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_06_player_locker_room.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_07_l1_ada_restroom.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_08_weight_room_racks.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_09_weight_room_turf_banner.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_10_l2_team_auditorium.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_11_l2_player_lounge.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_12_l2_position_meeting.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_13_l3_head_coach_suite.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_14_l3_recruiting_war_room.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_01_l1_training.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_02_l2_strategy.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_03_l3_exec.png"
+    ],
+    "accepted": false
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": [
+        "ext_01_west_hero_photo_match.png",
+        "ext_02_nw_prow_motion_p_close.png",
+        "ext_04_nw_oblique.png",
+        "ext_08_north_elev.png"
+      ],
+      "issue": "The hero recessed black Purdue Motion P on the canted champagne-gold NW prow fin is completely missing its slanted champagne-gold inner counter hole inside the upper loop (rendered as a solid dark filled silhouette) and has an angular/faceted upper-right bowl instead of the smooth curved Motion P shown in populous_01_ext_hero_radecic.jpg, populous_06_mobile_hero.jpg, and purdue_athletics_kfpc_exterior.jpg.",
+      "fix": "Add the authentic slanted champagne-gold inner counter cutout inside the P loop and smooth the curved outer bowl of the NW prow Motion P to match populous_01 and populous_06 (matching the clean Motion P already achieved indoors on the Weight Room turf and Blake Lobby History plaque)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "views": [
+        "ext_04_nw_oblique.png",
+        "ext_05_ne_oblique.png",
+        "ext_06_se_oblique.png",
+        "ext_07_sw_oblique.png",
+        "ext_12_roof_ortho.png"
+      ],
+      "issue": "Two oversized dark-charcoal rooftop mechanical screen enclosures containing huge flat grey rectangular AHU boxes contradict esri_aerial_kfpc_z19_detail.jpg, which shows an unobstructed flat white TPO membrane roof with only small low-profile white/silver exhaust curbs and a linear row of ~11 small vents along the center-south edge.",
+      "fix": "Remove the two oversized dark rooftop screen enclosures and replace them with authentic low-profile white/silver exhaust curbs, roof hatches, and the center-south row of ~11 small vents matching esri_aerial_kfpc_z19_detail.jpg."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "minor",
+      "views": [
+        "ext_03_north_field_panorama.png",
+        "ext_09_south_elev.png"
+      ],
+      "issue": "ext_03_north_field_panorama.png clips both East and West/NW Prow ends off the frame edges; ext_09_south_elev.png clips the far-left West canopy tip.",
+      "fix": "Pull back ext_03 (~18%) and ext_09 (~6%) so the full 178 m facade and NW Motion P prow fit cleanly with margins."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_06_player_locker_room.png",
+        "int_13_l3_head_coach_suite.png"
+      ],
+      "issue": "Locker bank clips directly over the lower-left of the BOILERMAKER LOCKER ROOM banner in int_06, lighting is dim, framing only shows 6 lockers vs a huge bare left wall & floor, and football helmets in both int_06 and int_13 are upside-down truncated brass cones ('lampshades').",
+      "fix": "Raise/re-center the banner clear of lockers, re-aim int_06 down the brightly lit double-sided 48-locker aisle w/ tufted leather benches on legs & Purdue floor rug, and replace truncated-cone helmets in int_06 and int_13 with true rounded spherical gold football helmets w/ facemasks & decals."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_03_blake_atrium_stair.png",
+        "int_11_l2_player_lounge.png",
+        "int_12_l2_position_meeting.png",
+        "int_14_l3_recruiting_war_room.png"
+      ],
+      "issue": "Diagonal floor-seam artifact on left carpet in int_12 + vertical drywall seams above doorways in int_12/int_13; unglazed open corner daylight gaps at North stair step-out in int_11 (back-left) and int_14 (far-left); right/near stainless atrium stair handrail stops abruptly mid-stair around tread 4-5 in int_03.",
+      "fix": "Remove floor-seam artifact in int_12 and make walls seamless above doorways in int_12/int_13; seal the North curtain-wall step-out corner gaps in int_11 and int_14 cleanly; extend the right atrium stair handrail in int_03 down to a grounded newel post at tread 1."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": [
+        "int_05_athletic_training_bay.png",
+        "int_11_l2_player_lounge.png",
+        "int_12_l2_position_meeting.png",
+        "int_13_l3_head_coach_suite.png",
+        "int_14_l3_recruiting_war_room.png"
+      ],
+      "issue": "Blank silver hydrocollator cubes, unarticulated walnut counter slab, bare walls & lone white tape cylinders in int_05; blank L-desk pedestals/credenza & plaque-blocking trophy stand in int_13; closed flat square tiles on conference tables in int_12/int_14; thick solid white plank ping-pong net & bare walls in int_11.",
+      "fix": "Detail hydrocollators, counter cabinetry, wall signage & taping caddies in int_05; articulate L-desk/credenza & clear wall plaque in int_13; add open angled laptops, binders & water bottles in int_12/int_14 + whiteboard tray/monitor in int_12; upgrade int_11 ping-pong net to thin mesh + paddles/balls, cue rack & wall graphics."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "moderate",
+      "views": [
+        "int_09_weight_room_turf_banner.png",
+        "int_10_l2_team_auditorium.png",
+        "int_11_l2_player_lounge.png",
+        "int_12_l2_position_meeting.png",
+        "int_13_l3_head_coach_suite.png",
+        "int_14_l3_recruiting_war_room.png"
+      ],
+      "issue": "Flat-slab 90-degree swivel chairs in int_11..14; nearly flat floor tiers & chunky slab seat pedestals in int_10; dark doorway alcove under BOILER UP banner in int_09.",
+      "fix": "Upgrade swivel chairs to smooth contoured ergonomic shells; sharpen int_10 vertical tier risers (~0.20 m w/ gold step nosings) & sleeker auditorium chair pedestals; add subtle corridor fill behind the int_09 doorway."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_purdue_football_performance_complex_f106c29.blend = e4a2aa623237b6e6dd46e94792696c28bda8501f050a05bcc306e96d5e080600 (2,320,163 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 29/29 PNG renders (ext_01..12, int_01..14, plan_01..03) strictly post-date saved .blend mtime (min_dt = +101.1s, max_dt = +828.4s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_purdue_football_performance_complex_f106c29, collection Asset_massing_purdue_football_performance_complex_f106c29, root AssetRoot_massing_purdue_football_performance_complex_f106c29, kind=detailed (local coords aligned to placement_origin_xy_m=[-266.617178, 982.336821], LocalX=[-88.816, 89.41], LocalY=[-30.85, 28.187], LocalZ=[-0.25, 14.55])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "20 meshes (92,140 verts / 55,327 faces, 68 materials), 60/60 invisible native Cycles AREA lights (0 bad_visible_lights), 19/19 packed TrueType RGBA images (0 unpacked, 0 external_libs), 0 leaked cameras/fonts/strays."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 strict 2D-clipped SAT overlaps (inter/intra); 0/460 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 8.65/10.0 (3 findings: EXT-R1-1..3) and Interior 7.45/10.0 (4 findings: INT-R1-1..4); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_01_west_hero_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_02_nw_prow_motion_p_close.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_03_north_field_panorama.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_04_nw_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_05_ne_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_06_se_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_07_sw_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_08_north_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_09_south_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_10_west_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_11_east_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/ext_12_roof_ortho.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_01_blake_lobby_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_02_blake_lobby_exhibits.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_03_blake_atrium_stair.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_04_hydrotherapy_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_05_athletic_training_bay.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_06_player_locker_room.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_07_l1_ada_restroom.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_08_weight_room_racks.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_09_weight_room_turf_banner.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_10_l2_team_auditorium.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_11_l2_player_lounge.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_12_l2_position_meeting.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_13_l3_head_coach_suite.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/int_14_l3_recruiting_war_room.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_01_l1_training.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_02_l2_strategy.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/renders/plan_03_l3_exec.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_purdue_football_performance_complex_f106c29/README.md",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r01/fresh_open_check.json",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/frp_kfpc_entrance_photo.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_01_ext_hero_radecic.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_02_radecic_0248.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_03_welcome_lobby.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_04_training_1.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_05_training_2.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_06_mobile_hero.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/purdue_athletics_kfpc_exterior.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/esri_aerial_kfpc_z19_detail.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
