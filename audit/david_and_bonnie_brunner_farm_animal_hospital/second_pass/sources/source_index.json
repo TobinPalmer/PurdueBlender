@@ -1,0 +1,112 @@
+[
+  {
+    "file": "esri_aerial_brfm_z18_context.jpg",
+    "bytes": 211620,
+    "sha256": "aa14dd266587152fa4d9eed6e1ba5757bd26f498638004d2fcad4f7ad2c5ebf4"
+  },
+  {
+    "file": "esri_aerial_brfm_z19_detail.jpg",
+    "bytes": 170133,
+    "sha256": "b7edc334c7582ef07a7c6f21aeb5239615e8b4e25e6161c139e4b21e1565b813"
+  },
+  {
+    "file": "oep_brfm_eaa_map.jpg",
+    "bytes": 190827,
+    "sha256": "7dc244815e284a47a7ed9ea49efd34836a4e856c6739ee2ddbbff6d728bb0990"
+  },
+  {
+    "file": "oep_brfm_exits_floorplan.jpg",
+    "bytes": 302627,
+    "sha256": "f667b119794d63d6c5e799d7f249ef9152d9efa1325a3a3af00e1eeea13c4c0e"
+  },
+  {
+    "file": "oep_brfm_exterior_hero.png",
+    "bytes": 487242,
+    "sha256": "c75bd545ddbfcc969455fdf0a9936fe567cfa9e9e26943dd8482bcd2e9d57b60"
+  },
+  {
+    "file": "oep_brfm_pdf_plan.jpg",
+    "bytes": 87391,
+    "sha256": "d7c864628d8fd0c9c23abb58dff163f294233716d3e2297739688382ffd23f8d"
+  },
+  {
+    "file": "oep_brfm_secondary_map.jpg",
+    "bytes": 187000,
+    "sha256": "6ff729688f9dc833d1913c21f3fbd53561bb93e2ff706dcc0ee443b5557dab3c"
+  },
+  {
+    "file": "pepper_complex_aerial.png",
+    "bytes": 1117104,
+    "sha256": "cc8652c7848fb3819dfc88e53713d2dfcb313efed81259b3b5c01b13eba9f2eb"
+  },
+  {
+    "file": "pepper_farm_1.jpg",
+    "bytes": 474082,
+    "sha256": "6b17bb579bc709da83ff9422bb3cb17b744aa45fa50ccbc89f3e66c3d5f2b5f5"
+  },
+  {
+    "file": "pepper_farm_2.jpg",
+    "bytes": 474033,
+    "sha256": "e3b1188cd60b6150e2cde199ebe3c90f9d7f20e7f7f211680337ade6123f5cda"
+  },
+  {
+    "file": "pepper_farm_animal_ext.jpg",
+    "bytes": 348883,
+    "sha256": "0e6794fbbf255e1b664e495bcb51afe52184ec3f27408f53121803ceb6b8f593"
+  },
+  {
+    "file": "purdue_gis_feature_408.json",
+    "bytes": 3388,
+    "sha256": "df7290ce802265bb9120dd4bc4f9acb20ffacc7221240f4c772b38f78857162c"
+  },
+  {
+    "file": "pvm_fah_hero_ext.jpg",
+    "bytes": 229282,
+    "sha256": "698c216d63714eed51c5b3d9b3edcbc4b9ce478fc9dcec5144f3903de1d45fa2"
+  },
+  {
+    "file": "pvm_int_cattle_stalls_01.jpg",
+    "bytes": 380969,
+    "sha256": "3601aa57779fa462641f1c1af511abca72c3328d61f034c478ed0f679f25cbde"
+  },
+  {
+    "file": "pvm_int_cattle_treatment_01.jpg",
+    "bytes": 388041,
+    "sha256": "e69150f10a6d1e246bba37df829d2e1a313a73f20d111e13eea78d483787f83d"
+  },
+  {
+    "file": "pvm_int_cattle_treatment_area_02.jpg",
+    "bytes": 393702,
+    "sha256": "ec4f375196652f1373a0791d229b9c7a7cf85e964c88c2aeda3e01a47d3aa66b"
+  },
+  {
+    "file": "pvm_int_drive_through_01.jpg",
+    "bytes": 347449,
+    "sha256": "0fab89c7fe86987b123d193e84c6b89ef8462fb0739a362fc89dc6f497e61db5"
+  },
+  {
+    "file": "pvm_int_drive_through_unloading_02.jpg",
+    "bytes": 385482,
+    "sha256": "d6039e3ffcb66e26d1fe7900c73b223a61ab0fa329d160c4c9e5020fd6d043e2"
+  },
+  {
+    "file": "pvm_int_reception_01.jpg",
+    "bytes": 462100,
+    "sha256": "8343c7d4d1f52e0a0213f1749b9bafece26b899e87300c3b07e9bb5307eea67c"
+  },
+  {
+    "file": "pvm_int_separation_stalls_01.jpg",
+    "bytes": 329779,
+    "sha256": "98e3c148f5654cfe79ed894812cac6dd3be6de0915c6c8d6acc390bba2ed54d7"
+  },
+  {
+    "file": "pvm_int_small_farm_treatment_01.jpg",
+    "bytes": 344012,
+    "sha256": "ae59db8348168309e3033eaba01e6c851c7c8d77fe7fe1d35c5c457803cc32cb"
+  },
+  {
+    "file": "pvm_int_surgery_01.jpg",
+    "bytes": 341013,
+    "sha256": "749181460ba0ae9ff547745e26bfc9611470a95b50fb7e0c39d2cab812d7a034"
+  }
+]
