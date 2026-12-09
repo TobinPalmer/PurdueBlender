@@ -1,0 +1,29 @@
+{
+  "building_id": "convergence_center",
+  "building_name": "Convergence Center for Innovation and Collaboration (CONV)",
+  "address": "101 Foundry Drive, West Lafayette, IN 47906",
+  "gis_feature_id": 946,
+  "wgs84_center": [40.423748, -86.927044],
+  "placement_origin_xy_m": [-1131.698568664057, -405.52500592356535],
+  "sources": [
+    {"file": "audit/convergence_center/second_pass/sources/esri_aerial_z19_convergence.png", "type": "aerial_ortho", "view": "Top-down z19 roof & plaza"},
+    {"file": "audit/convergence_center/second_pass/sources/esri_aerial_footprint_overlay.png", "type": "gis_overlay", "view": "FID 946 12-vertex footprint verification"},
+    {"file": "audit/convergence_center/second_pass/sources/official_cso_convergence_02.jpg", "type": "official_interior", "view": "2-story Atrium Lobby, mezzanine, fluted CONVERGENCE desks & black lattice screen"},
+    {"file": "audit/convergence_center/second_pass/sources/official_cso_convergence_03_1.jpg", "type": "official_interior", "view": "1F SW glass-walled Innovation Conference Room"},
+    {"file": "audit/convergence_center/second_pass/sources/official_cso_convergence_03.jpg", "type": "official_exterior", "view": "NW corner Discovery Park District perforated tower & State St/Foundry Dr twilight"},
+    {"file": "audit/convergence_center/second_pass/sources/official_purdue_2020_photo.jpg", "type": "official_exterior", "view": "SW cantilevered 2-story white portal, South Wing ribbed facade & South Plaza"},
+    {"file": "audit/convergence_center/second_pass/sources/official_purdue_2021_exterior.jpg", "type": "official_exterior", "view": "South Plaza freestanding convergence / 101 Foundry Drive monument & entry canopy"},
+    {"file": "audit/convergence_center/second_pass/sources/official_purdue_2018_rendering.jpg", "type": "official_rendering", "view": "SW architectural design overview"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_01_NW_state_foundry.jpg", "type": "gsv_2026_05", "view": "NW corner tower, brick L1 base & NW monument sign"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_02_N_state_center.jpg", "type": "gsv_2026_05", "view": "North State St facade detail (4-pane windows, ACM grid, brick piers)"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_03_NE_state_east.jpg", "type": "gsv_2026_05", "view": "NE oblique confirming North 6-bay & East 12-bay rhythms + Kohler generator"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_04_W_north_foundry.jpg", "type": "gsv_2026_03", "view": "West Foundry Dr North Wing L1 brick piers & patio railing"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_05_W_mid_foundry.jpg", "type": "gsv_2026_03", "view": "West transition from North Wing into recessed connector"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_06_W_south_portal.jpg", "type": "gsv_2026_03", "view": "West connector CONVERGENCE entry, 4-story perforated screen & SW cantilevered white portal"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_07_SW_plaza_corner.jpg", "type": "gsv_2026_03", "view": "SW oblique showing 2-story white L-portal, L5 CONVERGENCE roof sign & plaza"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_08_S_plaza_center.jpg", "type": "gsv_2026_03", "view": "Direct South Plaza frontal (8-bay L3-L5, 5-bay portal, 3 east bays, plaza layout)"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_09_SE_plaza_east.jpg", "type": "gsv_2026_03", "view": "SE oblique showing South & East facades, East connector & North Wing"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_10_E_facade_from_SE.jpg", "type": "gsv_2026_03", "view": "East elevation telephoto confirming East CONVERGENCE entry & perforated screen"},
+    {"file": "audit/convergence_center/second_pass/sources/sv_11_E_facade_from_NE.jpg", "type": "gsv_2026_05", "view": "East North Wing telephoto confirming 12 bays & NE Kohler generator + arborvitaes"}
+  ]
+}
