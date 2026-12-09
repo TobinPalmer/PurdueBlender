@@ -1,0 +1,23 @@
+{
+  "in_dsm_2018": {
+    "center_roof": null,
+    "north_wing": null,
+    "south_wing": null,
+    "west_lawn": null,
+    "east_lot": null
+  },
+  "in_dem_2018": {
+    "center_roof": null,
+    "north_wing": null,
+    "south_wing": null,
+    "west_lawn": null,
+    "east_lot": null
+  },
+  "usgs_3dep": {
+    "center_roof": "NoData",
+    "north_wing": "NoData",
+    "south_wing": "NoData",
+    "west_lawn": "NoData",
+    "east_lot": "NoData"
+  }
+}
