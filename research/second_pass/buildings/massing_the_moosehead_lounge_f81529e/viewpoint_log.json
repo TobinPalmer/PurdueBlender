@@ -177,6 +177,70 @@
       "distance_class": "far_oblique_281m_occluded",
       "faces_covered": [],
       "limitations": "Pinhole camera calibration proves 434 N Grant St (u=1092, v=619, depth=280.8 m) is 100% occluded behind Knoy Hall's 4-story West brick wing; cam68 is similarly occluded behind Electrical Engineering (EE)."
+    },
+    {
+      "view_id": "V11_SANBORN_1951_SHEET64_PLAN",
+      "source_id": "S12",
+      "type": "historical_fire_insurance_plan",
+      "capture_date": "1951",
+      "approx_campus_xyz_m": [305.0, 152.0, 0.0],
+      "compass_bearing_deg": null,
+      "perspective": "scaled 100 ft = 1 in architectural/fire-insurance plan (Sheet 64 paste-over slip)",
+      "distance_class": "direct_planimetric_historical",
+      "faces_covered": [
+        "interior_wood_frame_structure_zero_masonry_firewall",
+        "duplex_unit_front_doors_434_and_436_n_grant",
+        "west_1story_open_front_porch",
+        "pre_1980_rear_detached_auto_garage"
+      ],
+      "limitations": "Shows pre-1980 state prior to East 1-story Unit 3 addition; confirms c.1946-1951 duplex split ('434' & '436') and absence of internal masonry party walls, but does not draw room-by-room stud partitions."
+    },
+    {
+      "view_id": "V12_ASSESSOR_UNIT_MIX_AND_SECTION_CALIBRATION",
+      "source_id": "S13",
+      "type": "cama_program_and_lidar_section_synthesis",
+      "capture_date": "2018-2026",
+      "approx_campus_xyz_m": [307.2, 152.1, 3.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "analytical W-E longitudinal section and Campus-XY Level 1 / Upper 1.5F schematic zoning plans",
+      "distance_class": "measured_envelope_plus_constrained_interior",
+      "faces_covered": [
+        "interior_floor_slabs_and_collar_ceilings",
+        "unit_1_4br_2ba_unit_2_2br_1ba_unit_3_2br_1ba_zoning",
+        "central_utility_chimney_flue_C1",
+        "below_grade_basement_exclusion_boundary"
+      ],
+      "limitations": "Locks unit counts (1x4BR + 2x2BR = 8 BR, 4 full baths, 18 plumbing fixtures), floor elevations, and roof/window clearances from official CAMA + LiDAR; internal room partition lines are explicitly labeled architectural estimates."
+    },
+    {
+      "view_id": "V13_WEIDA_ADJACENT_FLOORPLANS_AND_INTERIOR_PALETTE",
+      "source_id": "S14, S15",
+      "type": "adjacent_portfolio_interior_comparable",
+      "capture_date": "1978-2026 (retrieved 2026-12-09)",
+      "approx_campus_xyz_m": [340.0, 170.0, 1.5],
+      "compass_bearing_deg": null,
+      "perspective": "published Weida unit floor plans (454 N Grant 2BR, 329/330 W Lutz) & interior listing photos (318 W Lutz #2/#9, 111 Wiggins #2, 444 N Grant #1)",
+      "distance_class": "adjacent_same_owner_comparable_20_to_100m",
+      "faces_covered": [
+        "comparable_weida_1980_20x40ft_2br_1ba_module",
+        "comparable_interior_finishes_carpet_tile_oak_trim_fans_and_white_blinds"
+      ],
+      "limitations": "Depicts neighboring Weida-owned apartments (<20-100 m away), NOT the interior of 434 N Grant St itself; used strictly as explicitly labeled typological and material comparables."
+    },
+    {
+      "view_id": "V14_SOUTH_GABLE_GLAZING_AND_RAKE_CLEARANCE",
+      "source_id": "S16",
+      "type": "off_nadir_glazing_and_section_check",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [302.0, 120.0, 5.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "off-nadir South 2F window pixel inspection + analytical South gable section",
+      "distance_class": "direct_glazing_and_geometric_proof",
+      "faces_covered": [
+        "south_main_gable_2f_glazing_interior_backing",
+        "upper_1_5f_slab_knee_wall_and_collar_ceiling_clearances"
+      ],
+      "limitations": "Directly verifies dark reflective exterior read and >=0.26 m roof-rake clearance of the 2 South 2F gable windows; 1F windows remain shaded/estimated."
     }
   ]
 }
