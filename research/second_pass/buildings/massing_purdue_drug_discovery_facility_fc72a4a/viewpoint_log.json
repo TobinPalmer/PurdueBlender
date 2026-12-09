@@ -1,0 +1,325 @@
+{
+  "schema_version": "2.0",
+  "building_id": "massing_purdue_drug_discovery_facility_fc72a4a",
+  "official_name": "Purdue Drug Discovery Facility",
+  "coordinate_convention": "local_centered_meters (origin at placement_origin_xy_m = [-325.611282, -622.813446], +X East, +Y North, +Z Up above 188.925 m NAVD88)",
+  "distinct_real_camera_positions": 15,
+  "coverage_summary": {
+    "west_facade": "Direct multi-angle shift-lens & DSLR coverage (VP-01..VP-07, VP-10, VP-11)",
+    "south_facade": "Direct oblique & upward detail coverage of SW Atrium, South Stair & South Core F1-F3 ribbon slots + SE F3 window (VP-02, VP-03); SE F1 solid wall verified via PLAN1 + A01",
+    "east_facade": "Direct elevated rooftop photo of all 5 East 3-story bays & SE 1-story wing (VP-08), drone NE penthouse view (VP-09), interior East window view (VP-12), plus PLAN1/PLAN2/FID893/A01",
+    "north_facade": "NW 3-story return slot directly photographed (VP-01); North Commons slot photographed (VP-11); North Stair door, NW Conference window & North Corridor 4-lite glazing measured from PLAN1/PLAN2 + FID 893 mullion notches + A01/L01 (no street-level frontal North alley photo publicly posted \u2014 logged as GAP-1)",
+    "roof_and_butterfly_canopy": "Full 3-inch leaf-off nadir orthos (VP-A01..A03), 98,770-pt QL2 LiDAR (L01), elevated drone/rooftop obliques (VP-08, VP-09), and upward soffit close-ups (VP-02, VP-03, VP-07)"
+  },
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_id": "P01",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P01_bsa_n33_wnw_daylight_hero.jpg",
+      "approx_camera_local_xyz_m": [
+        -54.0,
+        16.0,
+        1.7
+      ],
+      "view_azimuth_deg": 116.0,
+      "distance_band": "near-medium (38 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "2-point rectified shift-lens architectural photo (2259x1478)",
+      "capture_period": "c. 2014-2015 autumn daylight (uploaded 2024-01)",
+      "faces_visible": [
+        "West (full: NW 4-bay brick wing, 2-bay Commons curtainwall, West entry bay, Pier 1-4)",
+        "North-West stair/conf return e47 (full 3-story precast slot)",
+        "South-West Pier 5 & Butterfly south wing",
+        "Central mechanical penthouse & 2 exhaust stacks"
+      ],
+      "occlusions_and_limits": "Tree saplings lightly cross lower piers; East & North-East faces self-occluded."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_id": "P02",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P02_bsa_n35_sw_dusk_atrium_south_core.jpg",
+      "approx_camera_local_xyz_m": [
+        -36.0,
+        -39.0,
+        1.7
+      ],
+      "view_azimuth_deg": 46.0,
+      "distance_band": "near-medium (26 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "2-point rectified shift-lens dusk photo (2259x1478)",
+      "capture_period": "c. 2014-2015 autumn blue-hour dusk (uploaded 2022-12)",
+      "faces_visible": [
+        "West (oblique full length)",
+        "South-West Atrium & Main Entry (full)",
+        "South Stair Tower e11-e13 (full)",
+        "South Core brick wall e10 (west/mid bays)"
+      ],
+      "occlusions_and_limits": "Harrison St Garage crops easternmost SE corner at right edge; East & North occluded."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_id": "P03",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P03_bsa_n37_sw_golden_butterfly_closeup.jpg",
+      "approx_camera_local_xyz_m": [
+        -25.0,
+        -34.0,
+        1.7
+      ],
+      "view_azimuth_deg": 58.0,
+      "distance_band": "near detail (16 m)",
+      "elevation_category": "low_upward",
+      "camera_type": "Telephoto architectural detail photo (2259x1478)",
+      "capture_period": "c. 2014-2015 sunset golden hour (uploaded 2022-12)",
+      "faces_visible": [
+        "Butterfly Canopy underside & stepped double fascia",
+        "Piers 1-4 upper twin-blade capitals",
+        "South Stair precast tower",
+        "South Core e10 F3 ribbon slot & SE Conference e08 F3 window"
+      ],
+      "occlusions_and_limits": "Framed above F1/F2 sills to isolate Butterfly soffit, column capitals, South Stair & South F3 openings."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_id": "P04",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P04_d27_dsc5126_wsw_sunny_mall_hero.jpg",
+      "approx_camera_local_xyz_m": [
+        -68.0,
+        -28.0,
+        1.7
+      ],
+      "view_azimuth_deg": 68.0,
+      "distance_band": "medium-far (52 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "Wide-angle DSLR daylight photo (1560x1342)",
+      "capture_period": "2014-2016 sunny late-afternoon daylight",
+      "faces_visible": [
+        "West (full)",
+        "South-West Atrium",
+        "Site relationship to Harrison Street Parking Garage across Clinic Drive"
+      ],
+      "occlusions_and_limits": "Shows full West & SW context with Harrison St Garage; East & North occluded."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_id": "P05",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P05_d27_jul30_west_entry_closeup.jpg",
+      "approx_camera_local_xyz_m": [
+        -33.0,
+        -18.0,
+        1.65
+      ],
+      "view_azimuth_deg": 88.0,
+      "distance_band": "near detail (15 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "Medium-wide daylight photo (1560x1342)",
+      "capture_period": "2014-07-30 12:07 PM",
+      "faces_visible": [
+        "West Commons Bays 1-2 & West Main Entrance (Piers 2, 3, 4)"
+      ],
+      "occlusions_and_limits": "Emergency phone stanchion overlaps Pier 3 lower shaft; crops north of Commons Bay 1."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_id": "P06",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P06_purdue_official_wnw_night_hero.jpg",
+      "approx_camera_local_xyz_m": [
+        -58.0,
+        -10.0,
+        1.7
+      ],
+      "view_azimuth_deg": 98.0,
+      "distance_band": "medium (40 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "Night DSLR photo (585x330)",
+      "capture_period": "2014-2020 night photograph (served 2026-04)",
+      "faces_visible": [
+        "West (4-bay brick wing + 2-bay Commons + West Entry + Butterfly roof)",
+        "Lyles-Porter Hall SE background"
+      ],
+      "occlusions_and_limits": "Winter bare trees cross Bay W2; night exposure emphasizes interior light transmission."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_id": "P07",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P07_purdue_pidd_resources_butterfly_upward.jpg",
+      "approx_camera_local_xyz_m": [
+        -44.0,
+        -16.0,
+        1.6
+      ],
+      "view_azimuth_deg": 78.0,
+      "distance_band": "medium (26 m)",
+      "elevation_category": "low_upward",
+      "camera_type": "Panoramic web banner crop (850x235)",
+      "capture_period": "2014-2018 midday sunny sky",
+      "faces_visible": [
+        "West upper F2-F3 bays",
+        "Butterfly canopy soffit & valley"
+      ],
+      "occlusions_and_limits": "Cropped to upper F2-F3 and butterfly canopy."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_id": "P08",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P08_purdue_2018_elevated_se_east_facade.jpg",
+      "approx_camera_local_xyz_m": [
+        67.0,
+        -98.0,
+        19.5
+      ],
+      "view_azimuth_deg": 332.0,
+      "distance_band": "distant elevated (102 m)",
+      "elevation_category": "elevated_rooftop",
+      "camera_type": "Fixed HD time-lapse camera on Lyles-Porter NE roof (1280x720)",
+      "capture_period": "2018-11-07 09:00:07",
+      "faces_visible": [
+        "East 3-story main facade e03 (full length!)",
+        "SE 1-story Receiving/B.D. wing roof & East service court"
+      ],
+      "occlusions_and_limits": "Foreground Lyles-Porter eave clips southern half of Bay E1 F1; bays E2-E5 on all 3 floors and SE 1-story wing are unobstructed."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_id": "P09",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P09_purdue_2020_abe_drone_ne_penthouse.jpg",
+      "approx_camera_local_xyz_m": [
+        90.0,
+        46.0,
+        28.0
+      ],
+      "view_azimuth_deg": 248.0,
+      "distance_band": "distant drone oblique (95 m)",
+      "elevation_category": "elevated_drone",
+      "camera_type": "Aerial drone HD frame (1600x900)",
+      "capture_period": "c. 2020 sunny daylight",
+      "faces_visible": [
+        "Central mechanical penthouse East/North screen wall",
+        "Exhaust stacks & ductwork",
+        "East service drive"
+      ],
+      "occlusions_and_limits": "ABE 1928 & 2021 roofs occlude lower East wall; upper NE brick parapet and white central mechanical penthouse are clear."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_id": "P10",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P10_purdue_creighton_ws_mall_distant.jpg",
+      "approx_camera_local_xyz_m": [
+        -155.0,
+        -55.0,
+        1.7
+      ],
+      "view_azimuth_deg": 75.0,
+      "distance_band": "distant axial (140 m)",
+      "elevation_category": "eye_level",
+      "camera_type": "Wide campus architectural photo",
+      "capture_period": "c. 2018-2020 sunny daylight",
+      "faces_visible": [
+        "West distant silhouette & Butterfly roof axial termination"
+      ],
+      "occlusions_and_limits": "Distant silhouette verification along Discovery Park mall."
+    },
+    {
+      "viewpoint_id": "VP-11",
+      "source_id": "P11",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P11_bsa_n25_int_commons_north_glazing.jpg",
+      "approx_camera_local_xyz_m": [
+        -17.5,
+        -15.5,
+        1.5
+      ],
+      "view_azimuth_deg": 2.0,
+      "distance_band": "interior close (11 m)",
+      "elevation_category": "interior_f1",
+      "camera_type": "2-point rectified interior atrium photo (2259x1478)",
+      "capture_period": "c. 2014-2015",
+      "faces_visible": [
+        "West Commons curtainwall interior mullions",
+        "North Commons return wall e37 full-height 8-lite vertical window"
+      ],
+      "occlusions_and_limits": "Interior viewpoint verifying West curtainwall & North e37 8-row vertical window."
+    },
+    {
+      "viewpoint_id": "VP-12",
+      "source_id": "P12",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/P12_bsa_n30_int_lab_east_window_abe.jpg",
+      "approx_camera_local_xyz_m": [
+        11.0,
+        4.0,
+        6.6
+      ],
+      "view_azimuth_deg": 90.0,
+      "distance_band": "interior close (6 m)",
+      "elevation_category": "interior_f2",
+      "camera_type": "Interior lab photo looking East (2259x1478)",
+      "capture_period": "c. 2014-2015",
+      "faces_visible": [
+        "East facade 4-lite window mullion & frosted lower sash detail"
+      ],
+      "occlusions_and_limits": "Verifies East 4-lite window mullion profile & frosted lower sash facing 1928 ABE."
+    },
+    {
+      "viewpoint_id": "VP-A01",
+      "source_id": "A01",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/A01_igio_2023_3in_leafoff_ortho.jpg",
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1200.0
+      ],
+      "view_azimuth_deg": 0.0,
+      "distance_band": "nadir ortho (7.6 cm/px)",
+      "elevation_category": "aerial_nadir",
+      "camera_type": "IGIO 2023 3-inch leaf-off aerial orthophoto (1400x1400)",
+      "capture_period": "2023-02-11 (3-inch / 7.62 cm leaf-off)",
+      "faces_visible": [
+        "Roof (all levels)",
+        "L-shaped Butterfly Canopy",
+        "Central Mechanical Well",
+        "1-story SE Receiving roof & East loading apron",
+        "West Areaway grating",
+        "North & South walks"
+      ],
+      "occlusions_and_limits": "Vertical walls foreshortened; North & East walls cast crisp winter shadows."
+    },
+    {
+      "viewpoint_id": "VP-A02",
+      "source_id": "A02",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/A02_igio_2018_leafoff_ortho.jpg",
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1200.0
+      ],
+      "view_azimuth_deg": 0.0,
+      "distance_band": "nadir ortho (15 cm/px)",
+      "elevation_category": "aerial_nadir",
+      "camera_type": "IGIO 2018 leaf-off aerial orthophoto (1400x1400)",
+      "capture_period": "2018 Spring leaf-off (contemporaneous w/ 2018 3DEP LiDAR)",
+      "faces_visible": [
+        "Roof (all levels)",
+        "Site perimeter"
+      ],
+      "occlusions_and_limits": "Contemporaneous baseline for 2018 3DEP LiDAR."
+    },
+    {
+      "viewpoint_id": "VP-A03",
+      "source_id": "A03",
+      "file": "audit/massing_purdue_drug_discovery_facility_fc72a4a/second_pass/sources/A03_esri_world_imagery_z20_context.jpg",
+      "approx_camera_local_xyz_m": [
+        0.0,
+        0.0,
+        1500.0
+      ],
+      "view_azimuth_deg": 0.0,
+      "distance_band": "nadir context mosaic",
+      "elevation_category": "aerial_nadir",
+      "camera_type": "Esri World Imagery Z20 mosaic (1024x1024)",
+      "capture_period": "2023-02-11",
+      "faces_visible": [
+        "Roof",
+        "Neighboring Hansen (NE), ABE (E), Lyles-Porter (SE), and Harrison St Garage (S)"
+      ],
+      "occlusions_and_limits": "True-nadir quad context."
+    }
+  ]
+}
