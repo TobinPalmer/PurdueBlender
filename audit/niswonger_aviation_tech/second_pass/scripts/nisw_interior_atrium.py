@@ -109,11 +109,17 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     for idx, cx in enumerate([-35.5, -30.5, -25.2, -19.8, -14.4, -9.0, -3.6, 1.8]):
         u = (cx - (-40.95)) / (4.10 - (-40.95))
         yn = 22.0 + (12.6 - 22.0) * u
-        zs_top = 8.85 + (8.08 - 8.85) * u
-        zn_top = 5.14
+        ys_roof = 7.20 + (6.20 - 7.20) * u
+        yn_roof = 22.40 + (12.60 - 22.40) * u
+        z_south_soff = (9.25 - 0.34) + ((8.45 - 0.34) - (9.25 - 0.34)) * u
+        z_north_soff = 5.50 - 0.34
         col_y = 8.15 if cx < -26.0 else 6.98  # Keep West bay columns clear of angled e01 & clerestory glass!
-        b_int.box(cx - 0.14, cx + 0.14, col_y - 0.16, col_y + 0.16, z0 + 0.02, zs_top - 0.22, "steel_gunmetal")
-        b_int.pipe((cx, col_y, zs_top - 0.24), (cx, yn - 0.20, zn_top - 0.06), 0.13, "steel_gunmetal", segs=8)
+        # Compute EXACT sloped soffit Z at col_y & yn-0.20, then offset -0.22 m strictly below roof deck (ZERO roof pokes!)
+        v_s = max(0.0, min(1.0, (col_y - ys_roof) / max(0.5, yn_roof - ys_roof)))
+        zs_rafter = z_south_soff + (z_north_soff - z_south_soff) * v_s - 0.24
+        zn_rafter = z_north_soff - 0.24
+        b_int.box(cx - 0.14, cx + 0.14, col_y - 0.16, col_y + 0.16, z0 + 0.02, zs_rafter - 0.08, "steel_gunmetal")
+        b_int.pipe((cx, col_y, zs_rafter), (cx, yn - 0.20, zn_rafter), 0.11, "steel_gunmetal", segs=8)
 
     # Signature Champagne-Silver ACM Feature Column w/ Framed Aviation Jet Photo & Picture Light (msktd_06 right!)
     b_furn.box(-29.2, -27.4, 7.60, 9.20, z0 + 0.02, 7.65, "acm_champagne")
@@ -160,11 +166,12 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     # ROOM 3: ATRIUM STUDENT COLLABORATION CAFE / LOUNGE (NW Corner, X=-36..-23, Y=22..33, msktd_02!)
     # -----------------------------------------------------------------------
     b_int.box(-35.2, -23.2, 22.0, 32.8, 0.09, z0, "tile_cafe")
-    b_ceil.box(-35.2, -23.2, 22.0, 32.8, 3.85, 3.95, "act_ceil")
-    # Seal X=-23.0 up to Z=4.22 between Y=21.0..36.8 so ZERO clerestory light leaks into Lecture Hall 149 (int_04)!
-    build_seamless_partition(b_int, "X", -23.0, 21.0, 36.8, doors=[(25.5, 28.0, "door"), (35.5, 36.6, "door")], z0=z0 + 0.018, z1=4.22)
-    build_seamless_partition(b_int, "X", -23.0, 36.84, 40.92, z0=z0 + 0.018, z1=3.83)
-    build_seamless_partition(b_int, "Y", 33.0, -34.2, -23.2, doors=[(-29.5, -27.5, "door")], z0=z0 + 0.018, z1=3.83)
+    # Angled ceiling slab tracking West exterior wall e00 tightly -> ZERO left ceiling-wall black gap (INT-R1-1!)
+    b_ceil.prism_quad((-36.9, 21.8), (-22.8, 21.8), (-22.8, 33.2), (-34.6, 33.2), 3.85, 3.95, "act_ceil")
+    # Seal X=-23.0 up to Z=4.22 between Y=21.0..36.8 (NO door behind SATT plaque!), move corridor door North to 38.2..39.8!
+    build_seamless_partition(b_int, "X", -23.0, 21.0, 36.8, doors=[(25.5, 28.0, "door")], z0=z0 + 0.018, z1=4.22)
+    build_seamless_partition(b_int, "X", -23.0, 36.84, 41.15, doors=[(38.2, 39.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    build_seamless_partition(b_int, "Y", 33.0, -34.7, -23.1, doors=[(-29.5, -27.5, "door")], z0=z0 + 0.018, z1=3.90)
     # Closed walnut-trimmed interior double doors at Cafe->Lecture Hall (X=-23.0) & Cafe->SATT (Y=33.0)!
     b_furn.box(-23.08, -22.92, 25.58, 27.92, z0 + 0.02, z0 + 2.08, "walnut")
     b_furn.box(-23.12, -23.10, 26.62, 26.74, z0 + 0.92, z0 + 1.24, "chrome")
@@ -174,11 +181,15 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     # Red-brick interior structural piers matching msktd_02!
     b_int.box(-34.2, -33.2, 22.2, 23.4, z0 + 0.02, 3.83, "brick_red")
     b_int.box(-24.2, -23.2, 22.2, 23.4, z0 + 0.02, 3.83, "brick_red")
-    # Blonde-oak serving counter + upper oak cabinets + espresso machine, coffee urns, pastry case & beverage cooler!
+    # Blonde-oak serving counter + articulated 6-door upper oak cabinets w/ pulls + espresso, urns, pastry case & cooler!
     b_furn.box(-31.8, -25.8, 30.2, 31.1, z0 + 0.018, z0 + 0.12, "steel_dark")
     b_furn.box(-31.8, -25.8, 30.1, 31.1, z0 + 0.138, z0 + 1.00, "oak_light")
     b_furn.box(-31.9, -25.7, 30.05, 31.15, z0 + 1.018, z0 + 1.07, "granite")
-    b_furn.box(-31.5, -26.2, 32.35, 32.80, z0 + 1.55, z0 + 2.35, "oak_light")
+    b_furn.box(-31.5, -26.2, 32.42, 32.80, z0 + 1.55, z0 + 2.35, "walnut")
+    for kc in range(6):
+        cx0 = -31.42 + kc * 0.86
+        b_furn.box(cx0, cx0 + 0.80, 32.35, 32.39, z0 + 1.58, z0 + 2.32, "oak_light")
+        b_furn.box(cx0 + 0.68, cx0 + 0.72, 32.30, 32.33, z0 + 1.66, z0 + 1.84, "chrome")
     # Espresso machine, twin stainless coffee urns & pastry display case on granite counter!
     b_furn.box(-31.2, -30.2, 30.35, 30.92, z0 + 1.09, z0 + 1.58, "steel_dark")
     b_furn.box(-31.15, -30.25, 30.28, 30.33, z0 + 1.22, z0 + 1.52, "chrome")
@@ -207,37 +218,43 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
             ang = k * (math.pi * 0.5) + 0.4
             add_curved_chair(b_furn, tx + 0.96 * math.cos(ang), ty + 0.96 * math.sin(ang),
                              z0 + 0.010, yaw=ang + math.pi * 0.5, mat_seat="fabric_charcoal", style="cafe")
-    # Exposed white linear suspended LED light bars (msktd_02!)
+    # Exposed white linear suspended LED light bars w/ brushed-chrome ceiling suspension rods (msktd_02 & INT-R1-3!)
     for lx in (-31.0, -26.5):
         b_ceil.box(lx - 0.12, lx + 0.12, 23.5, 31.5, 3.40, 3.48, "emit_cool")
+        for ry_rod in (24.5, 27.5, 30.5):
+            b_ceil.cylinder_z(lx, ry_rod, 3.50, 3.84, 0.014, "chrome", segs=8)
         add_area_light(col, root, f"L_Cafe_{int(abs(lx))}", lx, 27.5, 3.25, 1.5, 6.5, 340.0)
 
     # -----------------------------------------------------------------------
     # ROOM 4: DUAL 85-SEAT TIERED AVIATION LECTURE HALLS (Rooms 149 & 187, X=-22.8..+3.8, Y=21.2..36.8, msktd_03!)
+    # Solid South teaching wall behind chalkboards (ZERO chalkboard-over-doorway collision in int_04 / int_01!)
     # -----------------------------------------------------------------------
-    build_seamless_partition(b_int, "Y", 21.0, -22.8, 3.8, doors=[(-17.5, -15.5, "door"), (-4.5, -2.5, "door")], z0=z0 + 0.018, z1=4.22)
-    build_seamless_partition(b_int, "Y", 36.8, -22.8, 3.8, doors=[(-17.5, -15.5, "door"), (-4.5, -2.5, "door")], z0=z0 + 0.018, z1=4.22)
-    build_seamless_partition(b_int, "X", -9.5, 21.2, 36.6, z0=z0 + 0.018, z1=4.22)
+    build_seamless_partition(b_int, "Y", 21.0, -22.9, 3.9, doors=[], z0=z0 + 0.018, z1=4.22)
+    build_seamless_partition(b_int, "Y", 36.8, -22.9, 3.9, doors=[(-17.5, -15.5, "door"), (-4.5, -2.5, "door")], z0=z0 + 0.018, z1=4.22)
+    build_seamless_partition(b_int, "X", -9.5, 21.1, 36.7, z0=z0 + 0.018, z1=4.22)
     _build_lecture_hall(col, root, b_int, b_ceil, b_furn, -22.8, -9.6, 21.2, 36.6, z0, tag="149")
     _build_lecture_hall(col, root, b_int, b_ceil, b_furn, -9.4, 3.8, 21.2, 36.6, z0, tag="187")
 
     # -----------------------------------------------------------------------
-    # ROOM 5: SATT MAIN ADVISING SUITE & NORTH CORRIDOR (Y=37.0..41.1, X=-33..+3.8)
+    # ROOM 5: SATT MAIN ADVISING SUITE & NORTH CORRIDOR (Y=37.0..41.1, X=-33..+4.1)
+    # Strictly non-overlapping floor & ceiling splits hidden inside partitions (0/0 SAT & ZERO ceiling gaps!)
     # -----------------------------------------------------------------------
-    b_int.box(-33.0, 3.8, 37.0, 41.0, 0.09, z0, "terrazzo")
-    b_ceil.box(-33.0, 3.8, 37.0, 41.0, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    # SATT Reception Desk & Purdue Polytechnic Branding Wall in NW Suite (-33..-23.2, 33.2..41.0)
-    b_int.box(-33.0, -23.2, 33.2, 36.8, 0.09, z0, "carpet")
-    b_ceil.box(-33.0, -23.2, 33.2, 36.8, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    b_furn.sign_on_wall("-X", -23.16, 36.2, 2.05, 2.85, 1.10, "NISW_Sign_SATT", frame_mat="purdue_gold")
+    b_int.box(-33.4, 4.1, 36.85, 41.2, 0.09, z0, "terrazzo")
+    b_ceil.box(-22.98, 4.08, 36.65, 41.35, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    # SATT Reception Desk & Purdue Polytechnic Branding Wall in NW Suite (-34..-23.0, 33.05..36.75)
+    b_int.box(-33.8, -23.05, 33.05, 36.75, 0.09, z0, "carpet")
+    b_ceil.prism_quad((-34.8, 32.85), (-23.02, 32.85), (-23.02, 41.35), (-33.1, 41.35), Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    # Solid wall behind SATT plaque raised to Z=2.24; advising monitors lowered strictly below plaque bottom (INT-R1-2!)
+    b_furn.sign_on_wall("-X", -23.16, 35.6, 2.26, 2.75, 1.06, "NISW_Sign_SATT", frame_mat="purdue_gold")
     b_furn.box(-27.8, -26.8, 34.4, 38.0, z0 + 0.018, z0 + 1.05, "cherry_wood")
     b_furn.box(-27.9, -26.7, 34.3, 38.1, z0 + 1.068, z0 + 1.12, "granite")
-    # Dual glowing Advising Reception Monitors + Purdue brochure display on desk!
-    for my_m, ms_m in [(35.4, "NISW_Sign_Board"), (36.8, "NISW_Sign_PFD")]:
-        b_furn.box(-27.32, -27.24, my_m - 0.32, my_m + 0.32, z0 + 1.22, z0 + 1.62, "steel_dark")
-        b_furn.cylinder_z(-27.28, my_m, z0 + 1.138, z0 + 1.202, 0.03, "steel_dark", segs=8)
-        b_furn.quad_uv((-27.345, my_m + 0.28, z0 + 1.26), (-27.345, my_m - 0.28, z0 + 1.26),
-                       (-27.345, my_m - 0.28, z0 + 1.58), (-27.345, my_m + 0.28, z0 + 1.58), ms_m)
+    # Dual glowing Advising Reception Monitors cleanly below SATT plaque + keyboards!
+    for my_m, ms_m in [(35.2, "NISW_Sign_Board"), (36.8, "NISW_Sign_PFD")]:
+        b_furn.box(-27.32, -27.24, my_m - 0.30, my_m + 0.30, z0 + 1.20, z0 + 1.54, "steel_dark")
+        b_furn.cylinder_z(-27.28, my_m, z0 + 1.138, z0 + 1.182, 0.03, "steel_dark", segs=8)
+        b_furn.box(-27.62, -27.46, my_m - 0.22, my_m + 0.22, z0 + 1.138, z0 + 1.158, "steel_dark")
+        b_furn.quad_uv((-27.345, my_m + 0.26, z0 + 1.24), (-27.345, my_m - 0.26, z0 + 1.24),
+                       (-27.345, my_m - 0.26, z0 + 1.50), (-27.345, my_m + 0.26, z0 + 1.50), ms_m)
     add_curved_chair(b_furn, -25.8, 36.2, z0 + 0.010, yaw=-math.pi * 0.5, mat_seat="fabric_charcoal", style="office")
     # Student Advising Waiting Lounge (2 plush navy armchairs + oak coffee table + potted plant!)
     for wy_c in (34.4, 36.2):
@@ -257,14 +274,15 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     add_troffer(b_ceil, col, root, "L_SATT_Suite", -28.0, 35.2, Z_L1_CEIL, 0.65, 1.30, 220.0)
 
     # -----------------------------------------------------------------------
-    # ROOM 6: TIGHTENED HUMAN-SCALE ADA STUDENT RESTROOM (NE Wing, X=4.4..14.8, Y=33.8..41.8!)
-    # Pure metallic reflective mirror, closed walnut privacy door w/ stainless kickplate, wide-open ADA Stall 1!
+    # ROOM 6: TIGHTENED HUMAN-SCALE ADA STUDENT RESTROOM (NE Wing, X=4.3..14.9, Y=33.7..42.4!)
+    # Unified East Spine ceiling slab covers Restroom/Avionics/Gallery/Vestibule w/ ZERO seams & 0/0 SAT!
     # -----------------------------------------------------------------------
-    b_int.box(4.4, 14.8, 33.8, 41.8, 0.09, z0, "tile_restroom")
-    b_ceil.box(4.4, 14.8, 33.8, 41.8, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    build_seamless_partition(b_int, "Y", 33.6, 4.4, 19.2, doors=[(15.8, 17.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
-    build_seamless_partition(b_int, "X", 15.0, 33.8, 42.4, doors=[(36.8, 38.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
-    build_seamless_partition(b_int, "X", 4.2, 13.0, 42.4, doors=[(14.8, 17.4, "door"), (38.0, 40.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL - 0.015)
+    b_int.box(4.3, 14.9, 33.7, 42.4, 0.09, z0, "tile_restroom")
+    # Extend Y=33.6 cleanly from X=4.30 to X=19.65 (clear of X=4.2 T-junction & sealing back-right slit in int_07!)
+    build_seamless_partition(b_int, "Y", 33.6, 4.30, 19.65, doors=[(15.8, 17.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # Stop X=15.0 partition cleanly at Y=42.45 (clear of North exterior window -> 0/188 blocked glazing!)
+    build_seamless_partition(b_int, "X", 15.0, 33.72, 42.45, doors=[(36.8, 38.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    build_seamless_partition(b_int, "X", 4.2, 12.8, 42.55, doors=[(14.8, 17.4, "door"), (38.0, 40.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
     # 4-wall ceramic tile wainscot + granite cap (strictly >= 20 mm SAT clear!)
     b_furn.box(4.55, 14.65, 41.60, 41.80, z0 + 0.018, z0 + 1.38, "tile_restroom")
     b_furn.box(4.55, 14.65, 41.56, 41.82, z0 + 1.40, z0 + 1.46, "granite")

@@ -25,6 +25,7 @@ if SCRIPTS_DIR not in sys.path:
 
 from nisw_core import COLL_NAME, ROOT_NAME, SCENE_NAME, build_materials, load_local_footprint
 from nisw_exterior import build_exterior_shell
+from nisw_ext_closures import build_r02_exterior_closures
 from nisw_interior_atrium import build_atrium_and_north_interiors
 from nisw_interior_labs import build_labs_hangar_and_tower
 from nisw_mesh import MeshBucket
@@ -62,6 +63,7 @@ def main():
     b_site = MeshBucket("NISW_Site_Landscaping", mats)
 
     build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site)
+    build_r02_exterior_closures(pts, b_ext, b_roof)
     build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2)
 
