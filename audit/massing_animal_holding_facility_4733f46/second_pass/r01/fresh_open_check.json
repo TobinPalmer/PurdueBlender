@@ -1,0 +1,43 @@
+{
+  "asset_id": "massing_animal_holding_facility_4733f46",
+  "sha256": "ea15ec1b9807f98355ae8ed9b82f43abcab884901e7c12b3ae29f553694f1820",
+  "scene_name": "Building_massing_animal_holding_facility_4733f46",
+  "collection_ok": true,
+  "root_ok": true,
+  "origin_xy_m": [
+    -44.6711,
+    -993.0343
+  ],
+  "mesh_count": 24,
+  "verts": 98048,
+  "faces": 68626,
+  "materials": 82,
+  "packed_images": 16,
+  "unpacked_images": [],
+  "lights_count": 54,
+  "bad_visible_lights": [],
+  "cameras": [],
+  "fonts": [],
+  "strays": [],
+  "external_libs": [],
+  "bbox_x": [
+    -68.097,
+    -21.876
+  ],
+  "bbox_y": [
+    -1032.297,
+    -953.838
+  ],
+  "bbox_z": [
+    -0.24,
+    7.495
+  ],
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_ext_total": 81,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": [],
+  "PASS_ALL": true
+}
