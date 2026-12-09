@@ -1,0 +1,197 @@
+{
+  "building_id": "beta_theta_pi_fid826",
+  "building_name": "Beta Theta Pi Fraternity (Beta Mu Chapter) \u2014 Rank 178",
+  "revision": "revision_r04",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/beta_theta_pi_fid826.blend",
+  "asset_sha256": "d69c4a27a62e6e1a95b2817221bdbeeba80f64eb2ed2c9c4c0f25bbed7223551",
+  "reviewer": "verifier-1 (Gemini, Independent Visual Reviewer #1)",
+  "reviewed_at": "2026-12-09T18:26:40.632185+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": true,
+  "accepted": true,
+  "criteria": [
+    {
+      "name": "Windows, openings & facade rhythm",
+      "max": 3.0,
+      "score": 3.0,
+      "notes": "Authentic 7-spoke Georgian radial sunburst fanlight with inner semicircular arc ring, twin identical 4-panel molded mahogany double doors, brass pulls, 13 voussoirs, lanterns, and crisp 'BETA THETA PI' / '150' / Beta Mu shields. All 86 window panes show 0 strict inward blockage and crisp multi-pane visibility into the furnished interior."
+    },
+    {
+      "name": "Signature architectural elements",
+      "max": 2.5,
+      "score": 2.5,
+      "notes": "Steep central Tudor gable with continuous mitered limestone raking coping meeting cleanly at Z=15.00 m, projecting 3-story rusticated limestone arched bay, 2-tier chamfered limestone corner quoins, boxed Tudor eave cornices with dark-bronze gutters, gable dormers with exposed charcoal-slate cheeks and lead flashing, and twin 3-pot stone-capped brick chimneys."
+    },
+    {
+      "name": "Proportions, building-envelope, roof & silhouette",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R03-F01 100% resolved: unified central E-W ridge at 14.80 m produces one unbroken steep charcoal-slate roof plane sweeping cleanly from the central Tudor gable into the South Wing valley with zero black triangular attic hole and zero brick saddle seam (r04_ext_01_gable_bay_macro.png, r04_ext_02_west_hero.png); flat limestone bay roof deck is sealed flush under parapets with lead flashing, south gable gutter trimmed cleanly clear of bay parapet; exact 19-vertex Purdue GIS FID 826 wall footprint fidelity (0.07 mm max deviation) matching Esri z19/z20 aerials."
+    },
+    {
+      "name": "Materials, color, depth & micro-detail",
+      "max": 1.5,
+      "score": 1.5,
+      "notes": "71/71 rich procedural/packed PBR materials (0 flat 2-node materials), realistic brick coursing and warm Indiana limestone, unified matte charcoal-slate roof shingles, 0/0/0 SAT Z-fighting at 4 mm and 6 mm across 195,104 triangles, and 0 inverted normals across 10,090 closed shells."
+    },
+    {
+      "name": "Whole-building consistency across all views",
+      "max": 1.0,
+      "score": 1.0,
+      "notes": "Cohesive detailing across all 10 builder exterior views, 2 independent exterior probes, and Esri z19/z20 aerial comparisons; unavailable street-level photos (HTTP 403 on purduebeta.com, 0 KartaView captures) are documented transparently in sources/README.md and uncertainties per Coordinator #77 policy."
+    }
+  ],
+  "interior_criteria": [
+    {
+      "name": "Architectural layout, circulation & floorplan fidelity",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R03-F02 & R03-F03 100% resolved: BOTH 2F and 3F East-Center Parlor/Study Lounges and Above-Foyer Collegiate Study Lounges are warmly lit and richly furnished with zero dark dead voids (r04_int_05_2f_east_lounge.png, r04_int_06_2f_study_alcove.png, r04_int_08_full_cutaway_2f.png); North Stairwell narrowed cleanly to west side with a continuous walkable East hallway bypass connecting 1F Chapter Room to Laundry & Powder Rooms via lit cross-vestibule and extending 2F/3F North Corridor directly to Bedroom B7's framed oak door (r04_int_02, r04_int_07, r04_int_08)."
+    },
+    {
+      "name": "Furnishings, fixtures & equipment realism",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R03-F06 lamp upgrade verified: curved 10-segment emerald-green cased-glass banker's lamps with brass yoke arms adorn 1F Library and 2F/3F Study Lounges (r04_int_03, r04_int_06); full bespoke chapter furnishings across Foyer, Great Room, Dining Hall, Commercial Kitchen, Chapter Room, Laundry, Powder Room, Communal Baths, Lounges, and all Bedrooms, plus 8 crisp packed artworks."
+    },
+    {
+      "name": "Materials, lighting, trim, millwork & signage",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R03-F04 100% resolved: crown molding and picture rails run continuously corner-to-corner above every 2F/3F bedroom and corridor door header (r04_int_01_2f_bedroom_crown.png, r04_int_02_2f_corridor_north.png), and exact angled-perimeter dark-oak/cream baseboards and continuous crown molding wrap ALL exterior window walls across 1F Library, 1F Chapter Room, 1F Great Room/Dining, 2F/3F Bedrooms, Lounges, and Corridors (r04_int_03, r04_int_04). 67 invisible Cycles AREA lights deliver warm balanced illumination across all 3 floors."
+    },
+    {
+      "name": "Zero clipping, floating, or geometric defects",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "R03-F05 & R03-F06 100% resolved: 1F Chapter Room table & 7 chairs cleanly shifted east with >30 cm clearance from the west oriel corner (r04_int_04_1f_chapter_chairs.png, r04_int_07_full_cutaway_1f.png); 0 grouped floating furniture/wall-prop groups >18 mm (down from 9 in r03); 0/0/0 SAT Z-fighting at 4 mm & 6 mm; 0 inverted normals across 10,090 closed shells."
+    },
+    {
+      "name": "Cutaway clarity & room-by-room visual polish",
+      "max": 2.0,
+      "score": 2.0,
+      "notes": "All 3 uncropped full-building portrait floorplan cutaways (1F/2F/3F) and all room-level views render cleanly with balanced AgX tonemapping, readable packed chapter artworks, and complete architectural polish across every space."
+    }
+  ],
+  "evidence": {
+    "sources_inspected": [
+      "audit/beta_theta_pi_fid826/second_pass/sources/README.md",
+      "audit/beta_theta_pi_fid826/second_pass/sources/esri_world_imagery_z19_aerial.png",
+      "audit/beta_theta_pi_fid826/second_pass/sources/esri_world_imagery_z20_aerial.png",
+      "audit/beta_theta_pi_fid826/second_pass/sources/gis_footprint_aerial_overlay.png",
+      "audit/beta_theta_pi_fid826/second_pass/sources/aerial_vs_r03_comparison.png",
+      "research/second_pass/buildings/beta_theta_pi_fid826/README.md"
+    ],
+    "independent_inspection_report": "audit/beta_theta_pi_fid826/second_pass/review_r04/inspection_report.json",
+    "technical_metrics": {
+      "bounds": {
+        "x": [
+          805.9536,
+          827.3402
+        ],
+        "y": [
+          -417.7447,
+          -375.297
+        ],
+        "z": [
+          -0.12,
+          15.0
+        ]
+      },
+      "gis_max_vertex_deviation_m": 7e-05,
+      "mesh_count": 6,
+      "total_verts": 119976,
+      "materials_total": 71,
+      "flat_2node_materials": 0,
+      "packed_images": 8,
+      "lights_count": 67,
+      "sat_4mm": {
+        "diff_mat": 0,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 0
+      },
+      "sat_6mm": {
+        "diff_mat": 0,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 0
+      },
+      "closed_shells_checked": 10090,
+      "inverted_closed_shells": 0,
+      "floating_furniture_groups_gt_18mm": 0,
+      "glazing_panes_checked": 86,
+      "glazing_inward_strict_blocked": 0
+    }
+  },
+  "reviewed_views": {
+    "builder_exterior_renders": [
+      "revision_r04/renders_exterior/ext_01_*.png",
+      "revision_r04/renders_exterior/ext_02_*.png",
+      "revision_r04/renders_exterior/ext_03_*.png",
+      "revision_r04/renders_exterior/ext_04_*.png",
+      "revision_r04/renders_exterior/ext_05_*.png",
+      "revision_r04/renders_exterior/ext_06_*.png",
+      "revision_r04/renders_exterior/ext_07_*.png",
+      "revision_r04/renders_exterior/ext_08_*.png",
+      "revision_r04/renders_exterior/ext_09_*.png",
+      "revision_r04/renders_exterior/ext_10_*.png"
+    ],
+    "builder_interior_renders": [
+      "revision_r04/renders_interior/int_01_*.png",
+      "revision_r04/renders_interior/int_02_*.png",
+      "revision_r04/renders_interior/int_03_*.png",
+      "revision_r04/renders_interior/int_04_*.png",
+      "revision_r04/renders_interior/int_05_*.png",
+      "revision_r04/renders_interior/int_06_*.png",
+      "revision_r04/renders_interior/int_07_*.png",
+      "revision_r04/renders_interior/int_08_*.png",
+      "revision_r04/renders_interior/int_09_*.png",
+      "revision_r04/renders_interior/int_10_*.png",
+      "revision_r04/renders_interior/int_11_*.png",
+      "revision_r04/renders_interior/int_12_*.png",
+      "revision_r04/renders_interior/int_13_*.png",
+      "revision_r04/renders_interior/int_14_*.png",
+      "revision_r04/renders_interior/int_15_*.png",
+      "revision_r04/renders_interior/int_16_*.png",
+      "revision_r04/renders_interior/int_17_*.png"
+    ],
+    "independent_verifier_probes": [
+      "review_r04/renders/r04_ext_01_gable_bay_macro.png",
+      "review_r04/renders/r04_ext_02_west_hero.png",
+      "review_r04/renders/r04_int_01_2f_bedroom_crown.png",
+      "review_r04/renders/r04_int_02_2f_corridor_north.png",
+      "review_r04/renders/r04_int_03_1f_library_lamps.png",
+      "review_r04/renders/r04_int_04_1f_chapter_chairs.png",
+      "review_r04/renders/r04_int_05_2f_east_lounge.png",
+      "review_r04/renders/r04_int_06_2f_study_alcove.png",
+      "review_r04/renders/r04_int_07_full_cutaway_1f.png",
+      "review_r04/renders/r04_int_08_full_cutaway_2f.png"
+    ]
+  },
+  "findings": [],
+  "uncertainties": [
+    "Public street-level photographs of 150 Littleton St remain unavailable in sources/ (purduebeta.com returned HTTP 403 and KartaView has 0 captures on Littleton St). Exterior acceptance rests on verified Esri World Imagery z19/z20 aerial alignment, exact 19-vertex Purdue GIS FID 826 footprint registration (0.07 mm), documented 1927 Collegiate Georgian/Tudor Revival architectural history, and zero visual or geometric defects per Coordinator #77 policy.",
+    "Interior room assignments on 2F/3F follow historic fraternity chapter house typologies aligned to exterior window bays; all spaces are now fully furnished, lit, trimmed, and walkably connected."
+  ],
+  "gates": {
+    "blend_opens_cleanly": true,
+    "exact_sha256_verified": true,
+    "single_scene_and_collection": true,
+    "root_empty_at_origin_and_all_parented": true,
+    "zero_cameras_fonts_external_libs_unpacked_images": true,
+    "all_lights_invisible_to_camera_glossy_transmission": true,
+    "gis_footprint_match_lt_1cm": true,
+    "zero_flat_2node_materials": true,
+    "zero_sat_coplanar_z_fighting_4mm_and_6mm": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_furniture_gt_18mm": true,
+    "zero_strict_blocked_glazing": true,
+    "zero_exterior_roof_shell_gaps": true,
+    "zero_interior_clipping_or_dead_unlit_rooms": true,
+    "acceptance_threshold_10_0_both_ext_and_int": true
+  },
+  "pre_rename_asset_sha256": "f318e9bea6bae558311d805895136183b7fff4d18a2ae11d2007710b73deb339"
+}

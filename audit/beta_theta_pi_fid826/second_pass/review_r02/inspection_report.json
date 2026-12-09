@@ -1,0 +1,323 @@
+{
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/beta_theta_pi_fid826.blend",
+  "expected_sha256": "305dc8436c92fd7e0672dee710d62b4ce94ff62f5e5d4660b9eccd7c7eca9b78",
+  "actual_sha256": "305dc8436c92fd7e0672dee710d62b4ce94ff62f5e5d4660b9eccd7c7eca9b78",
+  "sha256_match": true,
+  "contract": {
+    "scenes": [
+      "Building_beta_theta_pi_fid826"
+    ],
+    "scene_exact_match": true,
+    "collections": [
+      "Asset_beta_theta_pi_fid826"
+    ],
+    "collection_exact_match": true,
+    "root_identity_ok": true,
+    "unparented_objects": [],
+    "stray_objects": [],
+    "cameras": 0,
+    "font_objects": 0,
+    "font_datablocks": [],
+    "unpacked_images": [],
+    "external_libraries": [],
+    "light_count": 58,
+    "bad_lights": [],
+    "total_objects": 65,
+    "mesh_count": 6,
+    "total_verts": 86962,
+    "total_faces": 65723
+  },
+  "bounds_world_m": {
+    "min": [
+      805.9082,
+      -417.7447,
+      -0.12
+    ],
+    "max": [
+      827.3402,
+      -375.297,
+      15.0
+    ],
+    "size": [
+      21.432,
+      42.4477,
+      15.12
+    ],
+    "baseline_min": [
+      805.9833,
+      -417.2683,
+      -0.12
+    ],
+    "baseline_max": [
+      827.1098,
+      -375.6523,
+      15.0
+    ]
+  },
+  "gis_footprint_check": {
+    "gis_vertex_count": 19,
+    "max_vertex_deviation_m": 7e-05,
+    "all_deviations_m": [
+      2e-05,
+      4e-05,
+      4e-05,
+      5e-05,
+      6e-05,
+      4e-05,
+      3e-05,
+      5e-05,
+      4e-05,
+      7e-05,
+      2e-05,
+      7e-05,
+      4e-05,
+      3e-05,
+      2e-05,
+      5e-05,
+      2e-05,
+      3e-05,
+      2e-05
+    ]
+  },
+  "objects": {
+    "Ext_Glass": {
+      "verts": 802,
+      "faces": 573,
+      "min": [
+        806.7039,
+        -416.6042,
+        1.108
+      ],
+      "max": [
+        826.3775,
+        -376.0534,
+        11.882
+      ],
+      "materials": [
+        "BT_Glass",
+        "BT_FrostedGlass"
+      ]
+    },
+    "Ext_Roof": {
+      "verts": 542,
+      "faces": 431,
+      "min": [
+        805.9082,
+        -417.7447,
+        9.22
+      ],
+      "max": [
+        827.3402,
+        -375.297,
+        14.92
+      ],
+      "materials": [
+        "BT_LeadDeck",
+        "BT_DarkOak",
+        "BT_PlasterCeiling",
+        "BT_SlateRoof",
+        "BT_CreamTrim",
+        "BT_PlasterWall"
+      ]
+    },
+    "Ext_Shell": {
+      "verts": 3686,
+      "faces": 2795,
+      "min": [
+        806.1368,
+        -417.2683,
+        -0.12
+      ],
+      "max": [
+        827.1098,
+        -375.6523,
+        14.84
+      ],
+      "materials": [
+        "BT_Concrete",
+        "BT_Limestone",
+        "BT_Brick",
+        "BT_PlasterWall"
+      ]
+    },
+    "Ext_Trim": {
+      "verts": 27062,
+      "faces": 21105,
+      "min": [
+        805.9305,
+        -417.6722,
+        0.0
+      ],
+      "max": [
+        827.3262,
+        -375.3318,
+        15.0
+      ],
+      "materials": [
+        "BT_Limestone",
+        "BT_CreamTrim",
+        "BT_DarkOak",
+        "BT_PlasterWall",
+        "BT_Brick",
+        "BT_Mahogany",
+        "BT_Brass",
+        "BT_DarkBronze",
+        "BT_LampWarm",
+        "BT_FireboxDark",
+        "BT_Terracotta",
+        "BT_Concrete"
+      ]
+    },
+    "Int_Furnishings": {
+      "verts": 53252,
+      "faces": 39528,
+      "min": [
+        807.8923,
+        -416.9447,
+        0.444
+      ],
+      "max": [
+        825.8328,
+        -376.831,
+        12.18
+      ],
+      "materials": [
+        "BT_Brass",
+        "BT_LampWarm",
+        "BT_WarmOak",
+        "BT_DarkOak",
+        "BT_CreamTrim",
+        "BT_Mahogany",
+        "BT_LeafGreen",
+        "BT_LeafDark",
+        "BT_BetaPink",
+        "BT_BetaBlue",
+        "BT_BedWhite",
+        "BT_Terracotta",
+        "BT_FireboxDark",
+        "BT_ArtCrest",
+        "BT_ArtComposite",
+        "BT_PlasterCeiling",
+        "BT_RugPersian",
+        "BT_Limestone",
+        "BT_CastIron",
+        "BT_Ember",
+        "BT_CharredLog",
+        "BT_BookRed",
+        "BT_BookBlue",
+        "BT_BookGreen",
+        "BT_BookGold",
+        "BT_Burgundy",
+        "BT_Leather",
+        "BT_NavyFabric",
+        "BT_ArtCampus",
+        "BT_BankerGreen",
+        "BT_Porcelain",
+        "BT_Chrome",
+        "BT_Glass",
+        "BT_MarbleWhite",
+        "BT_ArtLandscape",
+        "BT_ArtBotanical",
+        "BT_Stainless",
+        "BT_DarkBronze",
+        "BT_LampCrisp",
+        "BT_ScreenDark",
+        "BT_Mirror",
+        "BT_StallPanel",
+        "BT_ShowerCurtain"
+      ]
+    },
+    "Int_Structure": {
+      "verts": 1618,
+      "faces": 1291,
+      "min": [
+        806.5849,
+        -416.8471,
+        0.428
+      ],
+      "max": [
+        826.6493,
+        -376.0733,
+        12.27
+      ],
+      "materials": [
+        "BT_OakFloor",
+        "BT_PlasterWall",
+        "BT_PlasterCeiling",
+        "BT_CheckeredMarble",
+        "BT_KitchenTile",
+        "BT_BathTileFloor",
+        "BT_SubwayTile",
+        "BT_MarbleWhite"
+      ]
+    }
+  },
+  "sat_coplanar_audit": {
+    "elapsed_s": 15.08,
+    "total_triangles": 141246,
+    "same_facing_tri_pairs_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_tri_pairs_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "opp_facing_poly_pairs_6mm_reference": {
+      "diff_mat": 2449,
+      "cross_obj_same_mat": 197,
+      "same_obj_same_mat": 4615
+    },
+    "top_pairs_same_facing_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    },
+    "samples_same_facing_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    }
+  },
+  "interior_containment": {
+    "xy_protrusion_count": 0,
+    "below_floor1_slab_count": 0,
+    "below_floor1_min_z": 0.42,
+    "above_roof_count": 0,
+    "outside_lights_count": 0,
+    "xy_protrusion_samples": [],
+    "below_floor1_samples": [],
+    "above_roof_samples": [],
+    "outside_lights": []
+  },
+  "attic_interior_verts_above_9p30m": 624,
+  "glazing_audit": {
+    "panes_checked": 86,
+    "blocked_outward_count": 0,
+    "blocked_inward_strict_lt18cm_count": 0,
+    "blocked_inward_near_lt45cm_count": 0,
+    "blocked_outward": [],
+    "blocked_inward_strict": [],
+    "blocked_inward_near": [],
+    "inward_hit_materials": []
+  },
+  "materials_audit": {
+    "total": 54,
+    "textured_count": 54,
+    "flat_untextured_count": 0,
+    "flat_untextured_names": [],
+    "textured_without_bump": []
+  }
+}

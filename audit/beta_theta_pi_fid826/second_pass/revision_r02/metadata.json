@@ -1,0 +1,123 @@
+{
+  "sha256": "837523e4944dc48d714200f7e7954b9c653be56da899cce199de59085703c792",
+  "bounds": {
+    "x": [
+      805.9082,
+      827.3402
+    ],
+    "y": [
+      -417.7447,
+      -375.297
+    ],
+    "z": [
+      -0.12,
+      15.0
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_beta_theta_pi_fid826"
+    ],
+    "collections": [
+      "Asset_beta_theta_pi_fid826"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "bad_lights": [],
+    "lights_count": 58,
+    "mesh_count": 6,
+    "total_verts": 86308
+  },
+  "gis": {
+    "gis_vertices": 19,
+    "max_vertex_deviation_m": 7e-05
+  },
+  "materials": {
+    "total": 54,
+    "flat_untextured_count": 0,
+    "flat_names": [],
+    "textured_without_bump_count": 0,
+    "no_bump_names": []
+  },
+  "containment": {
+    "xy_protrusion_count": 0,
+    "below_floor1_slab_count": 0,
+    "above_roof_count": 0,
+    "attic_interior_verts_gt_930": 624,
+    "outside_lights_count": 0,
+    "xy_samples": [],
+    "below_samples": [],
+    "above_samples": [],
+    "outside_lights": []
+  },
+  "glazing": {
+    "panes_checked": 86,
+    "blocked_outward_count": 0,
+    "blocked_inward_strict_lt18cm_count": 0,
+    "blocked_inward_near_lt45cm_count": 0,
+    "blocked_outward": [],
+    "blocked_inward_strict": [],
+    "blocked_inward_near": [],
+    "inward_hit_materials": []
+  },
+  "sat": {
+    "elapsed_s": 25.61,
+    "total_triangles": 140162,
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "top_pairs_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    },
+    "samples_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    }
+  },
+  "renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_01_west_front_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_02_sw_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_03_nw_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_04_east_rear_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_05_se_rear_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_06_portal_signage_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_07_limestone_bay_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_08_gable_roof_eaves_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_09_oriel_north_eave_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_10_rear_chimney_dormer_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_11_north_rear_elev_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_exterior/ext_12_roof_overview_sw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_01_foyer_entry_door_back.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_02_foyer_staircase.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_03_great_room_fireplace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_04_library_limestone_bay.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_05_dining_hall.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_06_kitchen_range_hood.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_07_kitchen_sink_coolers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_08_chapter_room_fireplace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_09_laundry_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_10_powder_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_11_2f_communal_bathroom.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_12_2f_bedroom_suite.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_13_2f_north_corridor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_14_3f_stair_landing.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_15_cutaway_1f.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_16_cutaway_2f.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/revision_r02/renders_interior/int_17_cutaway_3f.png"
+  ]
+}

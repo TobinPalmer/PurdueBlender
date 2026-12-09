@@ -8737,11 +8737,11 @@
     },
     {
       "name": "Beta Theta Pi",
-      "asset": "modular/buildings/massing_beta_theta_pi_fid826.blend",
+      "asset": "modular/buildings/beta_theta_pi_fid826.blend",
       "grade": 8.4,
       "grade_cell": "[8.40/10](audit/beta_theta_pi/independent_grade_revision_4/result.json)",
       "status": "Finished; master link verified once and fresh-open PASS; interior and several dimensions remain estimated or unavailable",
-      "building_id": "massing_beta_theta_pi_fid826",
+      "building_id": "beta_theta_pi_fid826",
       "old_rank": 153,
       "old_grade": 8.4,
       "importance": 2,

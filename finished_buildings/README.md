@@ -98,3 +98,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Phi Kappa Sigma Fraternity — Alpha Xi Chapter (234 Littleton St.) | `phi_kappa_sigma_fid829` | `revision_r04` | 12 |
 | Utility Plant Office Facility (UPOF, 419 S. Grant St.) | `utility_plant_office_facility_e219ef5` | `revision_r04` | 12 |
 | Sigma Alpha Epsilon Fraternity — Indiana Beta Chapter (406 Littleton St.) | `sigma_alpha_epsilon_fid849` | `revision_r03` | 12 |
+| Beta Theta Pi Fraternity — Beta Mu Chapter (150 Littleton St.) | `beta_theta_pi_fid826` | `revision_r04` | 12 |

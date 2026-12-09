@@ -1,0 +1,201 @@
+{
+  "building_id": "beta_theta_pi_fid826",
+  "revision": "revision_r04",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/beta_theta_pi_fid826.blend",
+  "asset_sha256": "f318e9bea6bae558311d805895136183b7fff4d18a2ae11d2007710b73deb339",
+  "sha256_matches_expected": true,
+  "bounds": {
+    "x": [
+      805.9536,
+      827.3402
+    ],
+    "y": [
+      -417.7447,
+      -375.297
+    ],
+    "z": [
+      -0.12,
+      15.0
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_beta_theta_pi_fid826"
+    ],
+    "collections": [
+      "Asset_beta_theta_pi_fid826"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "BT_Art_BetaMuCrest",
+      "BT_Art_BotanicalPlate",
+      "BT_Art_Composite1927",
+      "BT_Art_Composite2026",
+      "BT_Art_GreekLetters",
+      "BT_Art_PurdueBellTower",
+      "BT_Art_TudorEtching",
+      "BT_Art_WabashOil"
+    ],
+    "bad_lights": [],
+    "lights_count": 67,
+    "mesh_count": 6,
+    "total_verts": 119976
+  },
+  "gis_max_vertex_deviation_m": 7e-05,
+  "materials_total": 71,
+  "flat_2node_materials": [],
+  "sat": {
+    "elapsed_s": 23.49,
+    "total_triangles": 195104,
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "samples_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    }
+  },
+  "shell_integrity": {
+    "closed_shells_checked": 10090,
+    "inverted_closed_shells_count": 0,
+    "inverted_samples": [],
+    "by_object": {
+      "Ext_Glass": {
+        "closed": 86,
+        "inverted": 0
+      },
+      "Ext_Roof": {
+        "closed": 65,
+        "inverted": 0
+      },
+      "Ext_Shell": {
+        "closed": 458,
+        "inverted": 0
+      },
+      "Ext_Trim": {
+        "closed": 2595,
+        "inverted": 0
+      },
+      "Int_Furnishings": {
+        "closed": 6675,
+        "inverted": 0
+      },
+      "Int_Structure": {
+        "closed": 211,
+        "inverted": 0
+      }
+    },
+    "floating_furniture_groups_gt_18mm": 0,
+    "floating_furniture_samples": [],
+    "chapter_chair_wall_proximity_lt_20mm_count": 7,
+    "chapter_chair_samples": [
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -1.237,
+          24.065,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -1.155,
+          28.177,
+          0.566
+        ],
+        "wall_dist_mm": 13.4
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -5.532,
+          31.071,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -5.971,
+          30.08,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -6.736,
+          28.671,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -5.283,
+          27.701,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      },
+      {
+        "mat": "BT_DarkOak",
+        "uvz": [
+          -4.575,
+          26.318,
+          0.566
+        ],
+        "wall_dist_mm": 13.3
+      }
+    ]
+  },
+  "glazing": {
+    "panes_checked": 86,
+    "blocked_inward_strict_lt18cm_count": 0,
+    "blocked_inward_near_lt45cm_count": 1,
+    "samples_in_strict": [],
+    "samples_in_near": [
+      {
+        "pane": 20,
+        "hit": "Int_Furnishings:BT_Mahogany",
+        "d": 0.215,
+        "uvz": [
+          -5.73,
+          32.93,
+          8.18
+        ]
+      }
+    ]
+  },
+  "probes_rendered": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_ext_01_gable_bay_macro.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_ext_02_west_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_01_2f_bedroom_crown.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_02_2f_corridor_north.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_03_1f_library_lamps.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_04_1f_chapter_chairs.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_05_2f_east_lounge.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_06_2f_study_alcove.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_07_full_cutaway_1f.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r04/renders/r04_int_08_full_cutaway_2f.png"
+  ]
+}

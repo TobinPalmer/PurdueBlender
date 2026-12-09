@@ -1,0 +1,246 @@
+{
+  "asset_id": "beta_theta_pi_fid826",
+  "rank": 178,
+  "building_name": "Beta Theta Pi Fraternity (Beta Mu Chapter)",
+  "address": "150 Littleton St, West Lafayette, IN 47906",
+  "review_id": "review_r01",
+  "reviewed_revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/beta_theta_pi_fid826.blend",
+  "asset_sha256": "7883bf79848446ca1da84f19b82367020f6ada2624dc5383a0333f1cb46cfc3d",
+  "accepted": false,
+  "verdict": "REJECTED — Fails 3 mandatory technical gates (SAT coplanar overlaps, interior stair geometry piercing 22.4 cm below Floor 1 slab, and blocked glazing on all 6 roof dormers + entry transom) alongside major exterior envelope leaks and severe interior trim, spatial collision, fixture, and material quality defects.",
+  "overall_score": 6.1,
+  "exterior_score": 6.8,
+  "interior_score": 5.4,
+  "criterion_scores": {
+    "exterior_and_gis_fidelity": 8.5,
+    "exterior_roof_eaves_dormers_and_envelope": 4.8,
+    "exterior_portal_bay_trim_and_signage": 6.5,
+    "exterior_materials_and_weathering": 7.2,
+    "interior_architectural_enclosure_and_trim": 4.5,
+    "interior_circulation_stairs_and_spatial_planning": 5.5,
+    "interior_kitchen_and_bathroom_fixtures": 4.8,
+    "interior_furniture_props_and_artwork": 5.2,
+    "interior_materials_and_lighting": 6.2,
+    "technical_hygiene_and_contract": 5.0
+  },
+  "technical_gates": {
+    "sha256_verified": {
+      "passed": true,
+      "expected": "7883bf79848446ca1da84f19b82367020f6ada2624dc5383a0333f1cb46cfc3d",
+      "actual": "7883bf79848446ca1da84f19b82367020f6ada2624dc5383a0333f1cb46cfc3d"
+    },
+    "scene_collection_root_contract": {
+      "passed": true,
+      "scene": "Building_beta_theta_pi_fid826",
+      "collection": "Asset_beta_theta_pi_fid826",
+      "root_empty_identity": true,
+      "unparented_objects": 0,
+      "stray_objects": 0,
+      "cameras": 0,
+      "font_objects": 0,
+      "font_datablocks": 0,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "native_invisible_lights": 49,
+      "bad_lights": 0
+    },
+    "gis_footprint_and_world_bounds": {
+      "passed": true,
+      "gis_vertices_matched": 19,
+      "max_vertex_deviation_m": 0.00007,
+      "world_bounds_min": [805.9382, -417.7854, -0.12],
+      "world_bounds_max": [827.3329, -375.2563, 15.0]
+    },
+    "sat_coplanar_overlaps_same_facing": {
+      "passed": false,
+      "diff_mat_4mm_tris": 112,
+      "diff_mat_4mm_polys": 57,
+      "diff_mat_6mm_tris": 181,
+      "diff_mat_6mm_polys": 85,
+      "cross_obj_same_mat_4mm_tris": 0,
+      "cross_obj_same_mat_6mm_tris": 0,
+      "same_obj_same_mat_4mm_tris": 4633,
+      "same_obj_same_mat_4mm_polys": 1832,
+      "same_obj_same_mat_6mm_tris": 4970,
+      "same_obj_same_mat_6mm_polys": 1926,
+      "notes": "Builder audit erroneously reported 0 diff-material overlaps and completely omitted same-object same-material overlaps. Genuine same-facing coplanar overlaps (ni·nj >= 0.998, overlap > 0.1 cm²) exist at entry portal jambs (0.015 mm, 325 cm²), roof eave/coping (1.01 mm, 195 cm²), downspouts vs quoins (4.26 mm), window mullions/sashes (1,398 tri pairs), and interior furnishings."
+    },
+    "interior_containment_and_floor1_slab": {
+      "passed": false,
+      "xy_protrusions_outside_gis": 0,
+      "above_roof_protrusions": 0,
+      "below_floor1_slab_verts": 8,
+      "below_floor1_slab_polys": 16,
+      "below_floor1_min_z_m": 0.196,
+      "expected_min_z_m": 0.42,
+      "outside_lights": 0,
+      "notes": "Int_Furnishings stair soffits (BT_PlasterCeiling) and stair stringers (BT_DarkOak) at BOTH the Grand Staircase and North Service Staircase pierce 22.4 cm below the Floor 1 slab (down to Z = 0.196 m)."
+    },
+    "exterior_glazing_3x3_raycast": {
+      "passed": false,
+      "panes_checked": 89,
+      "blocked_outward_panes": 1,
+      "blocked_inward_strict_lt18cm_panes": 2,
+      "blocked_inward_near_lt45cm_panes": 6,
+      "subway_tile_near_hits_lt60cm": 12,
+      "attic_interior_verts_above_9p30m": 0,
+      "notes": "ALL 6 roof dormers are blocked 16–28 cm behind their glass by the uncut main slate roof slope (Ext_Roof:BT_SlateRoof). The entry fanlight transom is blocked outward at 18.2 cm by Ext_Trim:BT_Limestone. Communal bathroom shower partition walls (BT_SubwayTile) intrude into the bathroom exterior windows. Zero finished attic alcove geometry exists above Z=9.30 m."
+    },
+    "pbr_material_coverage": {
+      "passed": false,
+      "total_materials": 55,
+      "textured_materials": 15,
+      "flat_untextured_materials": 40,
+      "textured_without_bump": 10
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "critical",
+      "category": "technical_gate",
+      "location": "Int_Furnishings — Grand Staircase (South Wing) & North Service Staircase",
+      "summary": "Interior stair soffits and stringers pierce 22.4 cm below Floor 1 slab (Z = 0.196 m vs 0.42 m).",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/inspection_report.json"
+      ],
+      "fix": "Clip both staircase soffits and stringers cleanly at Z = 0.428 m (top of Floor 1 structural slab) so zero interior vertices fall below Z = 0.42 m."
+    },
+    {
+      "id": "F02",
+      "severity": "critical",
+      "category": "technical_gate",
+      "location": "All 6 roof dormers (West & East roof slopes) + Central Tudor Gable attic window",
+      "summary": "All 6 roof dormer windows are blocked 16–28 cm behind glass by the uncut main slate roof plane (Ext_Roof:BT_SlateRoof); no finished attic alcoves exist above Z = 9.30 m.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_03_ext_gable_roof_eaves_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_04_ext_oriel_north_eave_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_05_ext_rear_chimney_dormer_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/inspection_report.json"
+      ],
+      "fix": "Cut real framed openings through Ext_Roof behind all 6 dormers, build enclosed plastered attic/dormer alcoves with warm interior lighting behind all 6 dormers and the central arched attic window, and verify 0 inward hits within 0.60 m."
+    },
+    {
+      "id": "F03",
+      "severity": "critical",
+      "category": "technical_gate",
+      "location": "Global mesh (Ext_Shell, Ext_Trim, Ext_Roof, Int_Furnishings)",
+      "summary": "Massive same-facing SAT coplanar overlaps: 112/181 diff-material tri pairs (4mm/6mm) and 4,633/4,970 same-object same-material tri pairs (4mm/6mm).",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/inspection_report.json",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_03_ext_gable_roof_eaves_close.png"
+      ],
+      "fix": "Eliminate all coplanar overlaps across all 3 categories (diff-mat, cross-obj same-mat, and same-obj same-mat) at 6 mm: offset entry portal limestone jambs off plaster reveal (currently 0.015 mm / 325 cm²), separate roof coping from slate roof, clear downspouts from quoins, miter/trim window mullions & muntins instead of overlapping boxes (1,398 tri pairs), and deduplicate/separate overlapping furniture/railing faces in Int_Furnishings."
+    },
+    {
+      "id": "F04",
+      "severity": "critical",
+      "category": "exterior_envelope",
+      "location": "Central Tudor Front Gable, West Oriel Bay Gable, East Rear Gable, and 3F Limestone Arched Bay roof junction",
+      "summary": "Open exterior envelope holes & black eave-level slots: (1) open sky leaks visible through 3F Limestone Bay ceiling/roof junction; (2) continuous horizontal black slot/gap slicing across brick facade at Z=9.40 m on Central Gable, Oriel Bay, and East Rear Gable; (3) open black triangular roof hole at Central Gable south valley; (4) detached double-layer gable coping gap on West Oriel Bay peak; (5) skewed/misaligned gable coping on East & West gables.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_02_ext_limestone_bay_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_03_ext_gable_roof_eaves_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_04_ext_oriel_north_eave_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_05_ext_rear_chimney_dormer_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_exterior/ext_11_roof_top_ortho.png"
+      ],
+      "fix": "Close the 3F ceiling/flat-roof junction above the limestone bay tightly; seal the brick masonry continuously across Z=9.40 m on all gable faces (remove misplaced gutter/gap across gable fronts); close the Central Gable south valley slate roof and West Oriel Bay gable roof cleanly with closed soffits/fascia boards (not vertical slate texture); align all limestone gable copings exactly to the skewed GIS gable planes with stepped Tudor detail."
+    },
+    {
+      "id": "F05",
+      "severity": "critical",
+      "category": "exterior_and_interior_portal",
+      "location": "Main West Entry Portal & Grand Foyer Entry Wall (u ≈ 0.09, v = 10.6)",
+      "summary": "Open sky holes at both top spandrel corners above the curved entry arch (visible from outside and inside Foyer); wide vertical daylight gap down the middle of closed mahogany double doors; flat unpaneled interior door backs with zero interior handles/hardware; square stone piers awkwardly rising above arch springline without radial voussoirs or Beta Mu shield plaque.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_01_ext_portal_signage_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_08_int_foyer_entry_door_back.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_exterior/ext_09_portal_closeup.png"
+      ],
+      "fix": "Match wall cutout strictly to the semicircular arch profile (eliminate exposed rectangular spandrel gaps), add an astragal meeting stile to seal the center door slit, model raised paneling + brass handles/panic hardware + oak architrave casing on the interior face of the entry doors, refine limestone arch with 13 distinct beveled radial voussoirs + springline impost blocks + carved Beta Mu shield plaque, and upgrade coach lanterns from glowing cubes to detailed bronze-framed multi-pane lanterns."
+    },
+    {
+      "id": "F06",
+      "severity": "critical",
+      "category": "interior_spatial_collision",
+      "location": "1F Laundry Room, 1F Powder Room, 2F & 3F Communal Bathrooms, 3F Stair Landing",
+      "summary": "Severe partition/furniture collisions & blocked openings: (1) 1F Laundry folding table crashes straight across and blocks the Laundry Room entry door; (2) 1F Laundry/Powder Room divider wall slices the North exterior window in half; (3) 2F & 3F Communal Bathroom shower partition walls intrude into and block the right edge of the exterior bathroom window; (4) 3F bedroom partition butts into the stair-landing window frame.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_15_int_laundry_room.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_20_int_powder_room.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_17_int_2f_bathroom_stalls_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_19_int_3f_stair_landing.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_08_communal_bathroom.png"
+      ],
+      "fix": "Shorten/reposition the 1F Laundry folding table well clear of door swing; shift the 1F Laundry/Powder partition off the North window centerline (place on solid pier between windows); shorten/reconfigure the 2F/3F bathroom shower bays & toilet stalls clear of exterior windows (and provide the full 3 toilet stalls); adjust 3F landing partition cleanly clear of the window jamb."
+    },
+    {
+      "id": "F07",
+      "severity": "major",
+      "category": "exterior_trim",
+      "location": "3-Story Limestone Bay, North-East Rear Concave Wall, All Corners & Gable Vents",
+      "summary": "Exterior architectural trim defects: (1) rectangular wall-cutout seam lines visible around the arched limestone bay windows on both exterior and interior; (2) dark vertical crack between brick facade and limestone bay; (3) corner quoins pasted flat on one face only (not wrapping corners) AND erroneously placed mid-wall on the obtuse ~178° GIS bend along the NE rear wall; (4) downspouts clipping through quoins; (5) gable attic vents are plain flat dark squares without louver slats.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_02_ext_limestone_bay_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_05_ext_rear_chimney_dormer_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_06_ext_north_rear_elev_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_10_int_library_limestone_bay.png"
+      ],
+      "fix": "Cut true arched wall openings in the 3-story limestone bay, seal the vertical masonry seam with a proper stone pilaster return, wrap quoins around genuine ~90° outer corners only (remove mid-wall quoins on obtuse/concave GIS bends), offset downspouts neatly onto brick clear of quoins with bracket straps, and add angled louver slats to all brick gable vents."
+    },
+    {
+      "id": "F08",
+      "severity": "major",
+      "category": "interior_trim_and_architecture",
+      "location": "All Interior Floors (1F Public Rooms, 2F & 3F Corridors & Bedrooms, 1F Powder Room)",
+      "summary": "Missing architectural millwork & visible interior shell seams: ZERO baseboards across almost all rooms/corridors; ZERO crown molding; ZERO side/head window casings (only thin floating sill boards); raw uncased drywall openings between Library/Chapter Room/Dining/Kitchen; missing oak paneled wainscoting in Foyer (only 1 bare plywood sheet on one wall) and Chapter Room; missing Chapter Room fireplace; visible floor-to-ceiling seam crack in Library wall and ceiling-wall crack in 2F North corridor; 1F Powder Room tile floor stops short of walls exposing oak floor strips; black artifact on 3F stair newel post cap.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_08_int_foyer_entry_door_back.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_10_int_library_limestone_bay.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_13_int_chapter_room_oriel.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_18_int_2f_north_corridor_bedroom.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_19_int_3f_stair_landing.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_20_int_powder_room.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_05_chapter_library.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_07_upper_corridor.png"
+      ],
+      "fix": "Install continuous molded wood baseboards and crown molding throughout all floors; add full 4-sided interior window casings/aprons and cased oak architraves on EVERY interior room opening; build real rail-and-stile oak wainscoting with chair rail in Grand Foyer, Great Room, Dining Hall, and Chapter Room; add the North-chimney fireplace in the Chapter Room; close wall/ceiling seams; extend Powder Room tile fully to walls; fix inverted/degenerate normal on 3F newel post cap."
+    },
+    {
+      "id": "F09",
+      "severity": "major",
+      "category": "interior_fixtures",
+      "location": "1F Commercial Kitchen, 1F Powder Room, 2F & 3F Communal Bathrooms, 1F Laundry Room",
+      "summary": "Crude placeholder kitchen, bath, and laundry fixtures: (1) Kitchen subway tile floats as partial sticker sheets stopping short of wall corners; (2) range hood is a plain untextured white box; (3) range burners are flat tiles with pink cube knobs; (4) mixing bowl & stockpot are solid flat-topped cones/cylinders (not hollow); (5) 3-comp sink is a solid white slab blocking window sills with a single 90° wire faucet; (6) 1F Powder Room sink is a solid flat white disc on a solid countertop; (7) 2F/3F bathroom sinks are sharp rectangular cutouts with boxy L-bar faucets and rigid slab shower curtains; (8) 1F Laundry washers/dryers are 3 blank white cubes.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_04_commercial_kitchen.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_12_int_kitchen_sink_coolers.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_15_int_laundry_room.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_17_int_2f_bathroom_stalls_close.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_20_int_powder_room.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_08_communal_bathroom.png"
+      ],
+      "fix": "Tile kitchen walls continuously to corners with bullnose cap trim and use speckled red/grey commercial quarry tile flooring; model brushed-stainless range hood with angled baffle filters, commercial range grates/oven handles/dials, hollow cookware, open-leg stainless 3-comp sink with backsplash & curved chrome gooseneck pre-rinse faucet, recessed oval porcelain vanity basins with curved gooseneck faucets & handles, pleated fabric shower curtains, and detailed front-load washers/dryers with glass porthole doors and control consoles."
+    },
+    {
+      "id": "F10",
+      "severity": "major",
+      "category": "interior_furniture_props_and_materials",
+      "location": "All Interior Rooms (Foyer, Great Room, Dining, Library, Chapter Room, Bedrooms)",
+      "summary": "Placeholder geometry, repetitive clipart art, and 73% flat untextured shaders: (1) potted plants have floating green balls detached from trunks; (2) foyer urn florals are 8 smooth pastel ping-pong spheres; (3) Great Room fire is 3 glowing eggs over a white brick; (4) sofas are sharp 90° boxes with egg pillows; (5) dining plates are 10-sided white discs with zero silverware/glasses/napkins; (6) Library has only 1 study table and zero brass study lamps; (7) identical crude MS-Paint 3-circle 'landscape' and flat shield clipart repeat in every room; (8) 40 of 55 materials (73%) are flat untextured single-color shaders, and 10 of 15 textured materials lack bump/normal maps.",
+      "evidence": [
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_08_int_foyer_entry_door_back.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_09_int_great_room_closeup.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_10_int_library_limestone_bay.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/renders/probe_11_int_dining_sideboard_art.png",
+        "audit/beta_theta_pi_fid826/second_pass/revision_r01/renders_interior/int_06_brother_bedroom.png",
+        "audit/beta_theta_pi_fid826/second_pass/review_r01/inspection_report.json"
+      ],
+      "fix": "Replace sphere-ball plants/florals with stemmed foliage/petals; build carved limestone hearth with firebrick firebox, charred logs, wrought-iron grate, and realistic ember glow; bevel/sculpt plush tufted sofas, cushioned chairs, layered bed linens, varied trophy silhouettes, hollow curved porcelain plates with flatware/glasses/centerpieces, and brass library study lamps; generate rich painterly/historic composite wall artwork variations; upgrade all 40 flat shaders to textured PBR materials with procedural micro-roughness and normal/bump maps (plaster grain, woven Persian rug motifs, fabric weave, brushed metals, wood grain bump)."
+    }
+  ],
+  "inspection_report": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r01/inspection_report.json",
+  "independent_probe_renders_dir": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/beta_theta_pi_fid826/second_pass/review_r01/renders"
+}

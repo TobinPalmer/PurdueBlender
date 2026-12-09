@@ -1,0 +1,92 @@
+{
+  "sha256": "305dc8436c92fd7e0672dee710d62b4ce94ff62f5e5d4660b9eccd7c7eca9b78",
+  "bounds": {
+    "x": [
+      805.9082,
+      827.3402
+    ],
+    "y": [
+      -417.7447,
+      -375.297
+    ],
+    "z": [
+      -0.12,
+      15.0
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_beta_theta_pi_fid826"
+    ],
+    "collections": [
+      "Asset_beta_theta_pi_fid826"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "bad_lights": [],
+    "lights_count": 58,
+    "mesh_count": 6,
+    "total_verts": 86962
+  },
+  "gis": {
+    "gis_vertices": 19,
+    "max_vertex_deviation_m": 7e-05
+  },
+  "materials": {
+    "total": 54,
+    "flat_untextured_count": 0,
+    "flat_names": [],
+    "textured_without_bump_count": 0,
+    "no_bump_names": []
+  },
+  "containment": {
+    "xy_protrusion_count": 0,
+    "below_floor1_slab_count": 0,
+    "above_roof_count": 0,
+    "attic_interior_verts_gt_930": 624,
+    "outside_lights_count": 0,
+    "xy_samples": [],
+    "below_samples": [],
+    "above_samples": [],
+    "outside_lights": []
+  },
+  "glazing": {
+    "panes_checked": 86,
+    "blocked_outward_count": 0,
+    "blocked_inward_strict_lt18cm_count": 0,
+    "blocked_inward_near_lt45cm_count": 0,
+    "blocked_outward": [],
+    "blocked_inward_strict": [],
+    "blocked_inward_near": [],
+    "inward_hit_materials": []
+  },
+  "sat": {
+    "elapsed_s": 26.43,
+    "total_triangles": 141246,
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "top_pairs_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    },
+    "samples_6mm": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    }
+  }
+}

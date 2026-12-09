@@ -1,4 +1,4 @@
-"""Build the campus-coordinate Beta Theta Pi massing asset from Purdue GIS FID 826.
+"""Build the campus-coordinate Beta Theta Pi building-envelope asset from Purdue GIS FID 826.
 
 Run with Blender 5.x background Python. No external asset dependencies are used.
 The GIS ring is the precise base footprint; facade placement and height are
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GIS = ROOT / "audit" / "beta_theta_pi" / "sources" / "purdue_buildings_fid826_4326.json"
-OUT = ROOT / "modular" / "buildings" / "massing_beta_theta_pi_fid826.blend"
+OUT = ROOT / "modular" / "buildings" / "beta_theta_pi_fid826.blend"
 ORIGIN_LAT = 40.4274
 ORIGIN_LON = -86.9137
 
@@ -39,8 +39,8 @@ for datablocks in (bpy.data.collections, bpy.data.materials, bpy.data.meshes):
         if datablock.users == 0:
             datablocks.remove(datablock)
 scene = bpy.context.scene
-scene.name = "Building_massing_beta_theta_pi_fid826"
-collection = bpy.data.collections.new("Asset_massing_beta_theta_pi_fid826")
+scene.name = "Building_beta_theta_pi_fid826"
+collection = bpy.data.collections.new("Asset_beta_theta_pi_fid826")
 scene.collection.children.link(collection)
 
 def link_object(obj):

@@ -1,0 +1,1445 @@
+{
+  "revision": "revision_r03",
+  "sha256": "e424e921d347c2ee68efc9321d3c8ff0634a850cdf0fad0eaa5b14c5e073b03e",
+  "bounds": {
+    "x": [
+      805.9536,
+      827.3402
+    ],
+    "y": [
+      -417.7447,
+      -375.297
+    ],
+    "z": [
+      -0.12,
+      15.0
+    ],
+    "structural_wall_bounds_x": [
+      806.1368,
+      827.1098
+    ],
+    "structural_wall_bounds_y": [
+      -417.2683,
+      -375.6523
+    ],
+    "note": "Structural masonry walls match Purdue GIS FID 826 to 0.07 mm; outer aggregate bounds include realistic roof eave overhangs, gutters, downspouts, and limestone sills/stoop."
+  },
+  "contract": {
+    "scenes": [
+      "Building_beta_theta_pi_fid826"
+    ],
+    "collections": [
+      "Asset_beta_theta_pi_fid826"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs_count": 8,
+    "bad_lights": [],
+    "lights_count": 67,
+    "mesh_count": 6,
+    "total_verts": 119960
+  },
+  "gis": {
+    "gis_vertices": 19,
+    "max_vertex_deviation_m": 7e-05
+  },
+  "materials": {
+    "total": 71,
+    "flat_untextured_count": 0,
+    "flat_names": [],
+    "textured_without_bump_count": 0,
+    "no_bump_names": []
+  },
+  "containment": {
+    "xy_protrusion_count": 0,
+    "below_floor1_slab_count": 0,
+    "above_roof_count": 0,
+    "attic_interior_verts_gt_930": 624,
+    "outside_lights_count": 0,
+    "xy_samples": [],
+    "below_samples": [],
+    "above_samples": [],
+    "outside_lights": []
+  },
+  "shell_integrity": {
+    "closed_shells_checked": 10088,
+    "inverted_closed_shells_count": 0,
+    "floating_components_gt_18mm_count": 0,
+    "floating_samples": []
+  },
+  "glazing": {
+    "panes_checked": 86,
+    "blocked_outward_count": 0,
+    "blocked_inward_strict_lt18cm_count": 0,
+    "blocked_inward_near_lt45cm_count": 0,
+    "blocked_outward": [],
+    "blocked_inward_strict": [],
+    "blocked_inward_near": [],
+    "inward_hit_materials": []
+  },
+  "sat": {
+    "elapsed_s": 37.91,
+    "total_triangles": 195080,
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 11,
+      "cross_obj_same_mat": 5,
+      "same_obj_same_mat": 17
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 16,
+      "cross_obj_same_mat": 11,
+      "same_obj_same_mat": 17
+    },
+    "top_pairs_6mm": {
+      "diff_mat": [
+        [
+          "Ext_Roof:BT_CreamTrim <-> Ext_Roof:BT_SlateRoof",
+          10
+        ],
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Structure:BT_MarbleWhite",
+          8
+        ],
+        [
+          "Ext_Trim:BT_CreamTrim <-> Int_Furnishings:BT_DarkOak",
+          6
+        ],
+        [
+          "Int_Furnishings:BT_CreamTrim <-> Int_Furnishings:BT_Mahogany",
+          4
+        ],
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Structure:BT_SubwayTile",
+          4
+        ],
+        [
+          "Int_Furnishings:BT_CreamTrim <-> Int_Furnishings:BT_DarkOak",
+          4
+        ],
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Furnishings:BT_Limestone",
+          3
+        ],
+        [
+          "Int_Furnishings:BT_MarbleWhite <-> Int_Structure:BT_Mirror",
+          2
+        ]
+      ],
+      "cross_obj_same_mat": [
+        [
+          "Ext_Trim:BT_CreamTrim <-> Int_Furnishings:BT_CreamTrim",
+          24
+        ],
+        [
+          "Ext_Trim:BT_DarkOak <-> Int_Furnishings:BT_DarkOak",
+          1
+        ]
+      ],
+      "same_obj_same_mat": [
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Furnishings:BT_DarkOak",
+          10
+        ],
+        [
+          "Int_Furnishings:BT_CreamTrim <-> Int_Furnishings:BT_CreamTrim",
+          6
+        ],
+        [
+          "Int_Furnishings:BT_Brass <-> Int_Furnishings:BT_Brass",
+          5
+        ]
+      ]
+    },
+    "samples_6mm": {
+      "diff_mat": [
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.03,
+          "area_cm2": 97.19,
+          "uvz": [
+            0.487,
+            10.938,
+            3.318
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 1.97,
+          "area_cm2": 97.19,
+          "uvz": [
+            0.518,
+            9.997,
+            3.318
+          ],
+          "n": [
+            0.94,
+            -0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.03,
+          "area_cm2": 576.01,
+          "uvz": [
+            0.482,
+            10.564,
+            3.338
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.98,
+          "area_cm2": 43.6,
+          "uvz": [
+            0.475,
+            9.998,
+            3.352
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 1.97,
+          "area_cm2": 523.59,
+          "uvz": [
+            0.523,
+            10.371,
+            3.338
+          ],
+          "n": [
+            0.94,
+            -0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 2.02,
+          "area_cm2": 96.02,
+          "uvz": [
+            0.53,
+            10.937,
+            3.352
+          ],
+          "n": [
+            0.94,
+            -0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.05,
+          "area_cm2": 48.84,
+          "uvz": [
+            -3.348,
+            23.445,
+            12.798
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_SlateRoof",
+          "dist_mm": 0.05,
+          "area_cm2": 9.86,
+          "uvz": [
+            -3.348,
+            23.938,
+            11.868
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.04,
+          "area_cm2": 11.37,
+          "uvz": [
+            -3.332,
+            25.457,
+            11.892
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_SlateRoof",
+          "dist_mm": 0.01,
+          "area_cm2": 0.3,
+          "uvz": [
+            -3.332,
+            27.824,
+            12.798
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.02,
+          "area_cm2": 57.79,
+          "uvz": [
+            -3.332,
+            24.864,
+            12.822
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.02,
+          "area_cm2": 68.55,
+          "uvz": [
+            4.048,
+            18.243,
+            13.198
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_SlateRoof",
+          "dist_mm": 0.03,
+          "area_cm2": 5.28,
+          "uvz": [
+            4.048,
+            17.625,
+            12.268
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.08,
+          "area_cm2": 4.49,
+          "uvz": [
+            4.032,
+            17.87,
+            12.292
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_SlateRoof",
+          "dist_mm": 0.02,
+          "area_cm2": 0.48,
+          "uvz": [
+            4.032,
+            16.922,
+            13.198
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "obj_b": "Ext_Roof",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.04,
+          "area_cm2": 55.05,
+          "uvz": [
+            4.032,
+            18.361,
+            13.222
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Limestone",
+          "dist_mm": 4.0,
+          "area_cm2": 4.22,
+          "uvz": [
+            -4.336,
+            24.778,
+            0.448
+          ],
+          "n": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Limestone",
+          "dist_mm": 4.0,
+          "area_cm2": 75.65,
+          "uvz": [
+            -4.376,
+            24.089,
+            0.448
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Limestone",
+          "dist_mm": 4.0,
+          "area_cm2": 1.29,
+          "uvz": [
+            -4.042,
+            24.181,
+            0.448
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Mahogany",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 2.0,
+          "area_cm2": 85.04,
+          "uvz": [
+            1.415,
+            14.245,
+            3.411
+          ],
+          "n": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Mahogany",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 2.0,
+          "area_cm2": 25.05,
+          "uvz": [
+            1.417,
+            13.835,
+            3.411
+          ],
+          "n": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Mahogany",
+          "dist_mm": 2.0,
+          "area_cm2": 4.98,
+          "uvz": [
+            2.446,
+            14.289,
+            3.411
+          ],
+          "n": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Mahogany",
+          "dist_mm": 2.0,
+          "area_cm2": 1.12,
+          "uvz": [
+            2.448,
+            13.879,
+            3.411
+          ],
+          "n": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Structure",
+          "mat_b": "BT_MarbleWhite",
+          "dist_mm": 4.93,
+          "area_cm2": 89.77,
+          "uvz": [
+            -3.212,
+            37.523,
+            1.829
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Structure",
+          "mat_b": "BT_SubwayTile",
+          "dist_mm": 5.02,
+          "area_cm2": 1280.02,
+          "uvz": [
+            -3.212,
+            36.937,
+            1.603
+          ],
+          "n": [
+            -0.94,
+            0.33,
+            0.0
+          ]
+        }
+      ],
+      "cross_obj_same_mat": [
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.06,
+          "area_cm2": 7.96,
+          "uvz": [
+            -5.078,
+            16.583,
+            6.392
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.07,
+          "area_cm2": 48.47,
+          "uvz": [
+            -5.079,
+            16.483,
+            6.408
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.05,
+          "area_cm2": 11.98,
+          "uvz": [
+            -5.086,
+            15.991,
+            6.422
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.02,
+          "area_cm2": 5.28,
+          "uvz": [
+            -5.077,
+            16.65,
+            6.386
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.02,
+          "area_cm2": 52.65,
+          "uvz": [
+            -5.079,
+            16.552,
+            6.408
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.99,
+          "area_cm2": 7.81,
+          "uvz": [
+            -5.085,
+            16.06,
+            6.422
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.1,
+          "area_cm2": 7.96,
+          "uvz": [
+            -5.08,
+            16.452,
+            6.392
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.05,
+          "area_cm2": 5.28,
+          "uvz": [
+            -5.081,
+            16.386,
+            6.386
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.01,
+          "area_cm2": 58.14,
+          "uvz": [
+            -5.087,
+            15.894,
+            9.21
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.79,
+          "area_cm2": 7.29,
+          "uvz": [
+            -5.082,
+            16.306,
+            9.141
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.97,
+          "area_cm2": 2.42,
+          "uvz": [
+            -5.088,
+            15.814,
+            9.155
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.99,
+          "area_cm2": 24.14,
+          "uvz": [
+            -5.081,
+            16.36,
+            9.172
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.96,
+          "area_cm2": 36.78,
+          "uvz": [
+            -5.087,
+            15.868,
+            9.186
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.33,
+          "area_cm2": 4.05,
+          "uvz": [
+            -5.082,
+            16.272,
+            9.131
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.07,
+          "area_cm2": 1.44,
+          "uvz": [
+            -5.088,
+            15.78,
+            9.144
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.05,
+          "area_cm2": 2.16,
+          "uvz": [
+            -5.086,
+            15.991,
+            9.232
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.03,
+          "area_cm2": 41.12,
+          "uvz": [
+            -5.086,
+            15.96,
+            9.215
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.02,
+          "area_cm2": 52.51,
+          "uvz": [
+            -5.077,
+            16.676,
+            9.172
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.04,
+          "area_cm2": 8.42,
+          "uvz": [
+            -5.083,
+            16.183,
+            9.186
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.01,
+          "area_cm2": 41.12,
+          "uvz": [
+            -5.084,
+            16.091,
+            9.215
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.97,
+          "area_cm2": 15.21,
+          "uvz": [
+            -5.076,
+            16.738,
+            9.15
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.03,
+          "area_cm2": 0.3,
+          "uvz": [
+            -5.077,
+            16.65,
+            9.196
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 4.05,
+          "area_cm2": 57.85,
+          "uvz": [
+            -5.084,
+            16.157,
+            9.21
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 3.99,
+          "area_cm2": 2.16,
+          "uvz": [
+            -5.085,
+            16.06,
+            9.232
+          ],
+          "n": [
+            -0.94,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 4.07,
+          "area_cm2": 0.18,
+          "uvz": [
+            1.578,
+            0.398,
+            1.159
+          ],
+          "n": [
+            -0.3,
+            -0.95,
+            0.0
+          ]
+        }
+      ],
+      "same_obj_same_mat": [
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 4.83,
+          "uvz": [
+            0.952,
+            11.515,
+            9.23
+          ],
+          "n": [
+            -0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 4.83,
+          "uvz": [
+            0.952,
+            11.515,
+            9.148
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 4.83,
+          "uvz": [
+            0.952,
+            11.515,
+            6.47
+          ],
+          "n": [
+            -0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 4.83,
+          "uvz": [
+            0.952,
+            11.515,
+            6.388
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 3.55,
+          "uvz": [
+            1.677,
+            9.256,
+            3.328
+          ],
+          "n": [
+            0.0,
+            -0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_CreamTrim",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_CreamTrim",
+          "dist_mm": 0.0,
+          "area_cm2": 3.55,
+          "uvz": [
+            1.677,
+            9.256,
+            3.41
+          ],
+          "n": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 18.15,
+          "uvz": [
+            4.419,
+            0.583,
+            3.733
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 18.15,
+          "uvz": [
+            4.419,
+            0.583,
+            6.793
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 104.09,
+          "uvz": [
+            4.897,
+            0.583,
+            3.733
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 10.62,
+          "uvz": [
+            5.044,
+            0.663,
+            3.733
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 74.82,
+          "uvz": [
+            3.696,
+            0.541,
+            3.733
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 4.28,
+          "uvz": [
+            3.842,
+            0.622,
+            3.733
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 104.09,
+          "uvz": [
+            4.897,
+            0.583,
+            6.793
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 10.62,
+          "uvz": [
+            5.044,
+            0.663,
+            6.793
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 74.82,
+          "uvz": [
+            3.696,
+            0.541,
+            6.793
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_DarkOak",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_DarkOak",
+          "dist_mm": 2.0,
+          "area_cm2": 4.28,
+          "uvz": [
+            3.842,
+            0.622,
+            6.793
+          ],
+          "n": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Brass",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Brass",
+          "dist_mm": 2.91,
+          "area_cm2": 0.7,
+          "uvz": [
+            -3.468,
+            20.492,
+            1.517
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Brass",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Brass",
+          "dist_mm": 2.9,
+          "area_cm2": 0.7,
+          "uvz": [
+            -4.568,
+            20.492,
+            1.517
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Brass",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Brass",
+          "dist_mm": 2.85,
+          "area_cm2": 0.7,
+          "uvz": [
+            -3.018,
+            16.542,
+            1.485
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Brass",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Brass",
+          "dist_mm": 2.87,
+          "area_cm2": 0.7,
+          "uvz": [
+            1.732,
+            13.272,
+            4.791
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_Brass",
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_Brass",
+          "dist_mm": 2.87,
+          "area_cm2": 0.7,
+          "uvz": [
+            1.732,
+            13.272,
+            7.851
+          ],
+          "n": [
+            0.94,
+            -0.33,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

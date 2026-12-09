@@ -35,3 +35,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559` (pre-rename certified SHA-256: `9401facfc6217de5da0173c6bf8fba98c60858c008011fd8a6086ceca1a29b0b`)
 - **Manifest Contract:** `id: "sigma_alpha_epsilon_fid849"`, `kind: "detailed_world"`, `scene: "Building_sigma_alpha_epsilon_fid849"`, `collection: "Asset_sigma_alpha_epsilon_fid849"`, `root: "AssetRoot_sigma_alpha_epsilon_fid849"`, `object_count: 79`, world bounds `X=[983.325012, 1017.061157]`, `Y=[48.392395, 100.43795]`, `Z=[0.0, 12.6]`, 4/4 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/sigma_alpha_epsilon_fid849.blend` (`Asset_sigma_alpha_epsilon_fid849`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_sigma_alpha_epsilon_fid849` reference, update Section 2 alignment table link for R186, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R178 — Beta Theta Pi Fraternity (`beta_theta_pi_fid826`, renamed from `massing_beta_theta_pi_fid826`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r04` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/beta_theta_pi_fid826/second_pass/review_r04/result.json`](audit/beta_theta_pi_fid826/second_pass/review_r04/result.json)
+- **Curated Gallery:** [`finished_buildings/beta_theta_pi_fid826/`](finished_buildings/beta_theta_pi_fid826/) (12 renders)
+- **Asset Path:** [`modular/buildings/beta_theta_pi_fid826.blend`](modular/buildings/beta_theta_pi_fid826.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `d69c4a27a62e6e1a95b2817221bdbeeba80f64eb2ed2c9c4c0f25bbed7223551` (pre-rename certified SHA-256: `f318e9bea6bae558311d805895136183b7fff4d18a2ae11d2007710b73deb339`)
+- **Manifest Contract:** `id: "beta_theta_pi_fid826"`, `kind: "detailed_world"`, `scene: "Building_beta_theta_pi_fid826"`, `collection: "Asset_beta_theta_pi_fid826"`, `root: "AssetRoot_beta_theta_pi_fid826"`, `object_count: 74`, world bounds `X=[805.953613, 827.34021]`, `Y=[-417.74472, -375.297028]`, `Z=[-0.12, 15.0]`, 8/8 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/beta_theta_pi_fid826.blend` (`Asset_beta_theta_pi_fid826`) in `purdue_campus_master.blend`, remove superseded `Asset_massing_beta_theta_pi_fid826` reference, update Section 2 alignment table link for R178, and verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
