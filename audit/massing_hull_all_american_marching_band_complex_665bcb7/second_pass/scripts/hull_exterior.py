@@ -150,9 +150,9 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_roof: MeshBuilde
     g_trim.box(U_E - T_EXT + 0.04, U_E - 0.04, -7.076, -6.224, 2.15, 2.216, "charcoal_flat")
     g_trim.box(U_E - 0.14, U_E - 0.08, -7.072, -6.228, Z_SLAB + 0.008, 2.144, "charcoal_door")
     g_trim.box(U_E - 0.072, U_E - 0.042, -6.36, -6.28, 1.00, 1.04, "chrome")
-    # 4 Clerestory Windows on East facade
+    # 4 Clerestory Windows on East facade (frosted privacy glazing in Locker Room & BOTH ADA Restrooms!)
     _add_clerestory_window(g_trim, g_gl, U_E, -5.20, -3.60, 2.22, 2.90, out_dir=+1, glass_mat="glass_ext", n_panes=2)
-    _add_clerestory_window(g_trim, g_gl, U_E, -1.00, +0.80, 2.22, 2.90, out_dir=+1, glass_mat="glass_ext", n_panes=2)
+    _add_clerestory_window(g_trim, g_gl, U_E, -1.00, +0.80, 2.22, 2.90, out_dir=+1, glass_mat="glass_frosted", n_panes=2)
     _add_clerestory_window(g_trim, g_gl, U_E, +2.45, +3.95, 2.22, 2.90, out_dir=+1, glass_mat="glass_frosted", n_panes=2)
     _add_clerestory_window(g_trim, g_gl, U_E, +5.10, +6.60, 2.22, 2.90, out_dir=+1, glass_mat="glass_frosted", n_panes=2)
     # Continuous Silver Horizontal Accent Band on East facade (verified in gsv_auto_east_dr2.jpg!)

@@ -247,12 +247,13 @@ def gen_history_art():
         r = math.radians(deg)
         d.line([(W // 2, H - 90), (W // 2 + int(680 * math.sin(r)), H - 90 - int(680 * math.cos(r)))],
                fill=(46, 42, 32, 255), width=8)
-    d.ellipse([W // 2 - 220, 150, W // 2 + 220, 590], fill=(32, 34, 38, 255), outline=(214, 182, 98, 255), width=14)
-    ctext(d, (W // 2, 260), "PURDUE", font(88, bold=True), (248, 246, 238, 255))
-    ctext(d, (W // 2, 365), "ALL-AMERICAN", font(52, bold=True, italic=True), (222, 190, 106, 255))
-    ctext(d, (W // 2, 442), "MARCHING BAND", font(46, bold=True), (248, 246, 238, 255))
-    ctext(d, (W // 2, 520), "EST. 1886", font(38, bold=True), (206, 174, 92, 255))
-    ctext(d, (W // 2, 668), "HEARTBEAT OF PURDUE • HULL FIELD COMPLEX", font(34, bold=True), (226, 200, 128, 255))
+    d.ellipse([W // 2 - 255, 118, W // 2 + 255, 628], fill=(32, 34, 38, 255), outline=(214, 182, 98, 255), width=14)
+    ctext(d, (W // 2, 240), "PURDUE", font(78, bold=True), (248, 246, 238, 255))
+    ctext(d, (W // 2, 342), "ALL-AMERICAN", font(40, bold=True, italic=True), (222, 190, 106, 255))
+    ctext(d, (W // 2, 412), "MARCHING BAND", font(36, bold=True), (248, 246, 238, 255))
+    d.rectangle([W // 2 - 120, 460, W // 2 + 120, 468], fill=(206, 174, 92, 255))
+    ctext(d, (W // 2, 514), "EST. 1886", font(34, bold=True), (206, 174, 92, 255))
+    ctext(d, (W // 2, 684), "HEARTBEAT OF PURDUE • HULL FIELD COMPLEX", font(28, bold=True), (226, 200, 128, 255))
     im.save(OUT / "hull_aamb_history_art.png")
 
 
