@@ -290,7 +290,7 @@ def render_cam(scene, out_path, loc_uvz, tgt_uvz, lens=28.0, ortho_scale=None):
     print(f"  [RENDERED] {out_path}")
 
 
-def render_exterior_set(rev_dir: str, samples=28):
+def render_exterior_set(rev_dir: str, samples=28, only_prefix=None):
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(BLEND_PATH))
     scene = bpy.context.scene
     setup_render(scene, samples=samples, rx=1280, ry=800)
@@ -320,6 +320,8 @@ def render_exterior_set(rev_dir: str, samples=28):
         ("ext_12_aerial_roof_top.png",            (  0.0,   0.0, 130.0), ( 0.0,   0.0,  0.0), 35.0, 132.0, 44, 155),
     ]
     for fn, loc, tgt, lens, ortho, elev, az in views:
+        if only_prefix and not any(fn.startswith(p) for p in only_prefix):
+            continue
         set_sun(scene, elev_deg=elev, az_deg=az, strength=0.18)
         render_cam(scene, os.path.join(out_dir, fn), loc, tgt, lens=lens, ortho_scale=ortho)
 
@@ -359,14 +361,14 @@ def render_cutaway_set(rev_dir: str, samples=22):
     os.makedirs(out_dir, exist_ok=True)
     cutaways = [
         ("cutaway_f1_commons_dining.png", 2.75, (0.0, -4.0, 72.0), (0.0, -2.0, 0.0), 96.0),
-        ("cutaway_f2_overlook_lounge.png", 5.65, (0.0, -18.0, 52.0), (0.0, -18.0, 3.3), 52.0),
+        ("cutaway_f2_overlook_lounge.png", 5.65, (0.0, -21.5, 62.0), (0.0, -21.5, 3.3), 88.0),
         ("cutaway_f5_residential_towers.png", 12.40, (0.0, 0.0, 84.0), (0.0, 0.0, 10.3), 102.0),
     ]
     for fn, z_cut, loc, tgt, osc in cutaways:
         bpy.ops.wm.open_mainfile(filepath=os.path.abspath(BLEND_PATH))
         sc = bpy.context.scene
         setup_render(sc, samples=samples, rx=1280, ry=920)
-        set_sun(sc, elev_deg=58.0, az_deg=155.0, strength=0.35)
+        set_sun(sc, elev_deg=58.0, az_deg=155.0, strength=0.22 if "f2" in fn else 0.30)
         import bmesh
         for ob in list(sc.objects):
             if ob.type != "MESH" or ob.name == "ERHT_Courtyard_Landscape":
@@ -393,7 +395,7 @@ def main():
     if args.mode in ("all", "audit"):
         run_strict_audit(rev_dir)
     if args.mode in ("all", "ext"):
-        render_exterior_set(rev_dir, samples=args.samples)
+        render_exterior_set(rev_dir, samples=args.samples, only_prefix=args.only)
     if args.mode in ("all", "int"):
         render_interior_set(rev_dir, samples=args.samples, only_prefix=args.only)
     if args.mode in ("all", "cut"):
