@@ -338,7 +338,7 @@ def render_views(rev_dir, only_list, samples, width, height):
         ("int_08_central_laundry",          (-11.2,  18.8,  0.72), (-11.2,   8.0,  0.08), 18.0, None, None, 0.0),
         ("int_09_west_1f_corridor",         (-39.25,-48.0,  3.35), (-39.25, -12.0, 3.15), 22.0, None, None, 0.0),
         ("int_10_dorm_room_2f_west",        (-40.6, -34.2,  6.08), (-44.8, -32.6,  5.45), 18.0, None, None, 0.0),
-        ("int_11_community_restroom_2f",    (-37.8,  -2.2,  6.15), (-33.6,  -2.2,  5.65), 16.0, None, None, 0.0),
+        ("int_11_community_restroom_2f",    (-37.4,  -2.95, 6.12), (-33.8,  -1.15, 5.45), 16.0, None, None, 0.0),
         ("int_12_glazed_stairwell_s2w",     (-41.2,   0.85, 6.05), (-46.5,   1.90, 5.60), 20.0, None, None, 0.0),
 
         # 4 Orthographic Floor-Plan Cutaways (Lower, 1F, 2F, 3F — verifying 100% furnished rooms & circulation!)
