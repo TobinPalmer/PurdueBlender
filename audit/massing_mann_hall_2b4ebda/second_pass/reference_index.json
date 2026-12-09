@@ -1,0 +1,617 @@
+{
+  "schema_version": "2.0",
+  "building_id": "massing_mann_hall_2b4ebda",
+  "official_name": "Gerald D. and Edna E. Mann Hall",
+  "abbreviation": "MANN",
+  "queue_rank": 156,
+  "research_mode": "exterior_only",
+  "updated_utc": "2026-12-09T07:55:00Z",
+  "coordinate_frame": "campus_world_meters (kind='massing', placement_origin_xy_m=null, identity placement; X in [-779.712, -746.266], Y in [-517.957, -457.557] relative to 40.4274N, -86.9137E)",
+  "vertical_datum_z0_navd88_m": 191.52,
+  "quarantined_misidentified_or_ai_sources": [
+    {
+      "file_or_url": "audit/massing_mann_hall_2b4ebda/sources/purdue_official_mann_hall_photo.jpg (https://research.purdue.edu/app/uploads/2026/04/About-InstitutesCenters-GeraldEdnaMannHall.jpg) AND https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-Night.webp",
+      "reason": "MISIDENTIFIED BUILDING + AI UPSCALE: Depicts another Brenner Design building (wall sign reads '... LECTURE CENTER', lacks Mann Hall's 0.86m buff limestone plinth, has 7x7 glass bays + outward-stepping 3-row vertical metal panels and a 4-column white barrel canopy absent from Mann Hall). Quarantined from second-pass modeling."
+    },
+    {
+      "file_or_url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-Purdue-University.webp",
+      "reason": "MISIDENTIFIED BUILDING + AI UPSCALE: Wall sign explicitly reads 'Community Health Network'; has 4 one-story brick bays instead of Mann Hall's 3 and adjacent medical buildings not present in Discovery Park."
+    },
+    {
+      "file_or_url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-PU.webp",
+      "reason": "AI SUPER-RESOLUTION DERIVATIVE: Depicts the real Mann Hall West facade, but Fortune Architecture's July 2026 web upload applied AI super-resolution smoothing. Excluded from committed evidence per Brief section 6 ('Never use AI-generated or AI-edited images used as evidence'); superseded by un-edited P02, P03, P04, A01, and L1."
+    }
+  ],
+  "summary_counts": {
+    "committed_image_snapshots": 17,
+    "exterior_photos": 4,
+    "interior_glazing_support_photos": 4,
+    "architectural_plans_and_maps": 2,
+    "aerial_orthophotos": 3,
+    "derived_calibration_sheets": 4,
+    "gis_lidar_and_text_datasets": 8
+  },
+  "sources": [
+    {
+      "id": "P01",
+      "filename": "P01_purdue_uns_2007_ne_east_north_full.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University News Service \u2014 May 2007 Mann Hall Exterior Photograph (mann-hall-ext.jpg)",
+      "author_or_photographer": "David Umberger / Purdue University News Service",
+      "url": "https://www.purdue.edu/uns/images/+2007/mann-hall-ext.jpg",
+      "page_url": "https://www.purdue.edu/uns/x/2007a/070515JischkeMann.html",
+      "license_or_terms": "Purdue University News Service press release media (permitted research snapshot, downscaled from 2400x1061)",
+      "capture_date": "2007-04 to 2007-05 (completion prior to May 15, 2007 dedication)",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-01",
+      "camera_viewpoint": "Northeast lawn looking SW (~225 deg) at ~1.7 m eye height, ~32 m from NE corner V38",
+      "faces_covered": [
+        "North (full East-to-West)",
+        "East (all 3 stepped 1-story brick bays, 2-story brick masses, & SE glazed bay)",
+        "Roof (sloped clerestory monitor & cylindrical glass drum)"
+      ],
+      "features_verified": [
+        "Exact 0.06773 m/course red-brick ruler calibration across 1-story (+4.57m brick / +5.89m parapet) and 2-story (+9.66m brick / +10.08m parapet) volumes",
+        "Continuous 2-course (0.86m) buff Indiana limestone base plinth on all facades",
+        "NE 1-story brick wing: 6x3 horizontal window on North face (V37->V38), 4x3 window on East face (V38->V39), white 2-rail pipe terrace guardrail (+6.25m)",
+        "East Mid-North (V02->V03) and Mid-South (V06->V07) 1-story brick projections: each 4x3 ribbon window + 2-story brick/clerestory mass behind; SE corner (V10->V11) 1-story glazed curtain wall + South loading-dock guardrail",
+        "North 2-story solid brick tower (V36..V34) + 7-bay 2-story green-tinted aluminum curtain wall (V34->V33: MANN-6 double doors + narrow sidelite + 5 double-lite bays) + sloped clerestory monitor + 4-ring cylindrical glass drum"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P01_purdue_uns_2007_ne_east_north_full.jpg",
+      "bytes": 439173,
+      "width_px": 2048,
+      "height_px": 905,
+      "original_width_px": 2400,
+      "original_height_px": 1061,
+      "sha256": "28a8b4ad9d9f9201a320eff852632121aacb1b4d209631c00471814a04befe9a"
+    },
+    {
+      "id": "P02",
+      "filename": "P02_brenner_nw_west_elevated.jpg",
+      "category": "exterior_photo_architect",
+      "source_name": "Brenner Design / Fortune Architecture Portfolio \u2014 Un-upscaled Elevated West/NW Photograph (Mann-Building-10.png)",
+      "author_or_photographer": "Brenner Design Inc. (Diana M.H. Brenner, Project Architect)",
+      "url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-10.png",
+      "page_url": "https://fortunearchitecture.com/the-mann-building-it-research-facility-purdue-university/",
+      "license_or_terms": "Architect portfolio documentation image (raw un-upscaled PNG transfer)",
+      "capture_date": "2007-2008",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-02",
+      "camera_viewpoint": "Upper level of Bindley Bioscience Center (~X=-812, Y=-474, Z=+9.5m) looking due East (~95 deg) across Discovery Park mall",
+      "faces_covered": [
+        "West (NW 8-column curtain wall V33->V32, recessed entry V32..V29, North 5x4 silver metal panel bay V29->V28)",
+        "Roof (West clerestory ribbon & 7.28-deg south-tilted cylindrical glass drum)"
+      ],
+      "features_verified": [
+        "8-column x 2-story green-tinted curtain wall on V33->V32 (1.524m = 5ft module) with blue-green upper spandrel band and silver inter-story spandrel",
+        "Recessed 3.048m (2-column) West entry slot V32..V29 with aluminum door at grade and east-west concrete walkway from Bindley",
+        "5-column x 4-course flat silver-grey composite metal panel bay V29->V28 (2.438m x 2.15m panel module) over 0.86m limestone plinth, with flush silver hollow-metal door in Column 1",
+        "Continuous recessed West clerestory ribbon monitor and 7.28-deg south-rising cylindrical glass drum fascia (+13.62m N -> +15.43m S)"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P02_brenner_nw_west_elevated.jpg",
+      "bytes": 152237,
+      "width_px": 1105,
+      "height_px": 745,
+      "original_width_px": 1105,
+      "original_height_px": 745,
+      "sha256": "63b81f4f287c9f6b7c4ce2946a2706309b5e612e9781c9e55a37b12585a91e99"
+    },
+    {
+      "id": "P03",
+      "filename": "P03_purdue_uns_2009_mcginley_west_full.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University News Service \u2014 July 2009 McGinley Plaza Overhead View (mcginley-plaza.jpg)",
+      "author_or_photographer": "Andrew Hancock / Purdue University",
+      "url": "https://www.purdue.edu/uns/images/+2009/mcginley-plaza.jpg",
+      "page_url": "https://www.purdue.edu/uns/x/2009b/090710McGinleyPlaza.html",
+      "license_or_terms": "Purdue University News Service publication photo (downscaled from 2400x1600)",
+      "capture_date": "2009-07",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-03",
+      "camera_viewpoint": "South balcony/roof of Burton D. Morgan Center (~X=-782, Y=-428, Z=+11m) looking South (~180 deg) down Discovery Park mall",
+      "faces_covered": [
+        "West (complete length V33 -> V20 in oblique perspective)",
+        "North (NW corner V33 return)",
+        "South-West loading dock guardrail"
+      ],
+      "features_verified": [
+        "Proves full 7-part West facade sequence from V33 to V20: 8-col CW -> recessed door -> 5x4 silver metal #1 -> recessed window slot -> 5x4 silver metal #2 -> recessed stair/door -> SW 8-col CW",
+        "Verifies concrete exterior steps + pipe handrails at south-west recessed entry V24..V21 and stainless guardrail at South sunken loading dock"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P03_purdue_uns_2009_mcginley_west_full.jpg",
+      "bytes": 854781,
+      "width_px": 2048,
+      "height_px": 1365,
+      "original_width_px": 2400,
+      "original_height_px": 1600,
+      "sha256": "784db00e045aed520fef3f689c2fb1c32de88acd1e0376cebca1c3468f22a96b"
+    },
+    {
+      "id": "P04",
+      "filename": "P04_purdue_uns_2009_mcginley_dedication_nw.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University News Service \u2014 July 10, 2009 McGinley Plaza Dedication Ceremony (mcginley-plazadedicate.jpg)",
+      "author_or_photographer": "Andrew Hancock / Purdue University",
+      "url": "https://www.purdue.edu/uns/images/+2009/mcginley-plazadedicate.jpg",
+      "page_url": "https://www.purdue.edu/uns/x/2009b/090710McGinleyPlaza.html",
+      "license_or_terms": "Purdue University News Service publication photo (downscaled from 2400x1544)",
+      "capture_date": "2009-07-10",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-04",
+      "camera_viewpoint": "West side of McGinley Fountain (~X=-795, Y=-452, Z=+1.7m) looking ESE (~118 deg) toward NW West curtain wall",
+      "faces_covered": [
+        "West (NW 8-column curtain wall V33->V32, recessed entry V32..V29, & North corner of silver metal bay V29)"
+      ],
+      "features_verified": [
+        "Eye-level daylight color calibration of green-tinted vision glass, clear-anodized silver mullions, buff limestone plinth, silver metal panel, flush service door, and visible interior diagonal stair"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P04_purdue_uns_2009_mcginley_dedication_nw.jpg",
+      "bytes": 829231,
+      "width_px": 2048,
+      "height_px": 1318,
+      "original_width_px": 2400,
+      "original_height_px": 1544,
+      "sha256": "a19d032e933abb617c43d5f0f997da1e57537adb9f769430442f175099f6c30c"
+    },
+    {
+      "id": "P05",
+      "filename": "P05_purdue_uns_2007_interior_rotunda_drum.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue University News Service \u2014 May 2007 Mann Hall Rotunda Atrium Interior (mann-hall-int.jpg)",
+      "author_or_photographer": "David Umberger / Purdue University News Service",
+      "url": "https://www.purdue.edu/uns/images/+2007/mann-hall-int.jpg",
+      "page_url": "https://www.purdue.edu/uns/x/2007a/070515JischkeMann.html",
+      "license_or_terms": "Purdue University News Service publication photo (downscaled from 1652x2400)",
+      "capture_date": "2007-05",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-05",
+      "camera_viewpoint": "Floor 1 central rotunda looking upward into 3-story cylindrical glass skylight drum",
+      "faces_covered": [
+        "Cylindrical glass drum interior mullions & glazing",
+        "Glazing-visible F2 mezzanine bridge & F1 curved wood conference enclosure"
+      ],
+      "features_verified": [
+        "Verifies multi-ring faceted aluminum curtain wall of the 14.33m cylindrical drum, F2 open mezzanine slab/railing, curved cherry-wood conference room, and dark slate wall with colored light tubes"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P05_purdue_uns_2007_interior_rotunda_drum.jpg",
+      "bytes": 450078,
+      "width_px": 1239,
+      "height_px": 1800,
+      "original_width_px": 1652,
+      "original_height_px": 2400,
+      "sha256": "00825dfe00b21da42ea2a2f3fa3b542c51e4566aae9aa1823e41681190799f11"
+    },
+    {
+      "id": "P06",
+      "filename": "P06_purdue_uns_2007_interior_stair_glazing.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue News / Discovery Park \u2014 Gerald & Edna Mann on Atrium Stairwell (manns-centergift.jpg)",
+      "author_or_photographer": "Barbara Doremire / Discovery Park",
+      "url": "https://www.purdue.edu/uns/images/+2007/manns-centergift.jpg",
+      "page_url": "https://www.purdue.edu/uns/x/2007a/070515JischkeMann.html",
+      "license_or_terms": "Purdue University News Service publication photo (downscaled from 2400x1878)",
+      "capture_date": "2007-05",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-06",
+      "camera_viewpoint": "NW atrium stair landing looking NE toward cylindrical glass drum & North curtain wall",
+      "faces_covered": [
+        "NW atrium open steel stair & perforated-metal guardrail visible directly through North & West curtain walls"
+      ],
+      "features_verified": [
+        "Confirms brushed stainless handrail + perforated silver metal infill panels on the open atrium stair seen through exterior glazing in P01 and P04"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P06_purdue_uns_2007_interior_stair_glazing.jpg",
+      "bytes": 569763,
+      "width_px": 1800,
+      "height_px": 1408,
+      "original_width_px": 2400,
+      "original_height_px": 1878,
+      "sha256": "0e306a7108eb7c4a5d455583293860628b38a54d70103646d854ecb33646a7fd"
+    },
+    {
+      "id": "P07",
+      "filename": "P07_brenner_interior_clerestory_mezzanine.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Brenner Design Portfolio \u2014 Floor 2 Atrium Lounge, Sloped Clerestory & NW Curtain Wall (Mann-Building-12.png)",
+      "author_or_photographer": "Brenner Design Inc.",
+      "url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-12.png",
+      "page_url": "https://fortunearchitecture.com/the-mann-building-it-research-facility-purdue-university/",
+      "license_or_terms": "Architect portfolio documentation image (un-upscaled)",
+      "capture_date": "2007-2008",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-07",
+      "camera_viewpoint": "Floor 2 collaborative bridge looking NW through West curtain wall toward Bindley Bioscience Center",
+      "faces_covered": [
+        "West clerestory monitor interior glazing",
+        "Cylindrical drum junction",
+        "NW Floor 2 curtain wall"
+      ],
+      "features_verified": [
+        "Proves Bindley Bioscience Center sits directly outside the 8-column West curtain wall (confirming West vs East orientation) and verifies interior round steel columns and sloped clerestory ceiling"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P07_brenner_interior_clerestory_mezzanine.jpg",
+      "bytes": 64753,
+      "width_px": 563,
+      "height_px": 348,
+      "original_width_px": 563,
+      "original_height_px": 348,
+      "sha256": "5d93a2e3b340a29ab8d20e92aba988abe61ec0d06dc96a3278ff3cd8a65a7c3e"
+    },
+    {
+      "id": "P08",
+      "filename": "P08_brenner_interior_rotunda_conf_wall.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Brenner Design Portfolio \u2014 Floor 1 Rotunda Elevator & Curved Conference Room (Mann-Building-11.png)",
+      "author_or_photographer": "Brenner Design Inc.",
+      "url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-11.png",
+      "page_url": "https://fortunearchitecture.com/the-mann-building-it-research-facility-purdue-university/",
+      "license_or_terms": "Architect portfolio documentation image (un-upscaled)",
+      "capture_date": "2007-2008",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-08",
+      "camera_viewpoint": "Floor 1 elevator lobby looking into rotunda & curved wood conference room",
+      "faces_covered": [
+        "Cylindrical drum glazing",
+        "Exterior-visible curved wood conference enclosure"
+      ],
+      "features_verified": [
+        "Confirms interior steel pipe column bracing along curtain wall and curved wood conference room visible through North/West F1 glass"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/P08_brenner_interior_rotunda_conf_wall.jpg",
+      "bytes": 27770,
+      "width_px": 234,
+      "height_px": 351,
+      "original_width_px": 234,
+      "original_height_px": 351,
+      "sha256": "ac6ec9add34e94c2793aed9c3dbf433c22a066d8e6e28d4233d441660a12f79f"
+    },
+    {
+      "id": "PLAN1",
+      "filename": "PLAN1_brenner_master_roof_and_site_plan.jpg",
+      "category": "architect_roof_and_site_plan",
+      "source_name": "Brenner Design Master Site & Roof Plan \u2014 'e-Enterprise Building' (Mann-Building-1.png)",
+      "author_or_photographer": "Brenner Design Inc.",
+      "url": "https://fortunearchitecture.com/wp-content/uploads/2026/07/Mann-Building-1.png",
+      "page_url": "https://fortunearchitecture.com/the-mann-building-it-research-facility-purdue-university/",
+      "license_or_terms": "Architect portfolio diagram",
+      "capture_date": "2005-2007",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "PLAN-ROOF",
+      "camera_viewpoint": "Orthographic North-Up architectural site & roof plan",
+      "faces_covered": [
+        "Roof",
+        "North",
+        "East",
+        "South",
+        "West",
+        "Site & Bindley tunnel alignment"
+      ],
+      "features_verified": [
+        "Confirms circular drum roof, tapered west-central clerestory monitor spine, 3 stepped East terraces + 2 courtyard recesses, 3 West recesses, South sunken service court, North walkway to Burton Morgan, and underground Bindley tunnel dashed lines"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/PLAN1_brenner_master_roof_and_site_plan.jpg",
+      "bytes": 76947,
+      "width_px": 510,
+      "height_px": 423,
+      "original_width_px": 510,
+      "original_height_px": 423,
+      "sha256": "9f405f06d2b84175054fd6ee1d373e819c892ae396a8f40cc6d19119f8cb835c"
+    },
+    {
+      "id": "MAP1",
+      "filename": "MAP1_purdue_bep_2026_site_exits.jpg",
+      "category": "site_context_diagram",
+      "source_name": "Purdue Office of Emergency Preparedness \u2014 Mann Hall BEP Evacuation Map (Primary-EAA.jpg, rev. 2026-04-10)",
+      "author_or_photographer": "Purdue University Office of Emergency Preparedness",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/Primary-EAA.jpg",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/mann/",
+      "license_or_terms": "Purdue University official safety diagram",
+      "capture_date": "2026-04-10",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "MAP-BEP",
+      "camera_viewpoint": "North-Up Discovery Park precinct map (MRGN, MANN, BIND, BRK, ADPC, TERY)",
+      "faces_covered": [
+        "Site perimeter & emergency exits"
+      ],
+      "features_verified": [
+        "Verifies North primary exit toward McGinley Fountain and neighbor layout (MRGN North, BIND West, TERY Purdue Police South)"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/MAP1_purdue_bep_2026_site_exits.jpg",
+      "bytes": 36585,
+      "width_px": 324,
+      "height_px": 408,
+      "original_width_px": 324,
+      "original_height_px": 408,
+      "sha256": "f50d4ed890bec391eea2f21ca1f5e0bfc2626bab9ac997513766db48789e8558"
+    },
+    {
+      "id": "A01",
+      "filename": "A01_igio_2023_3in_leafoff_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Indiana Geographic Information Office (IGIO) 2023 3-Inch Leaf-Off Orthophoto (Indiana_2023_Imagery)",
+      "author_or_photographer": "State of Indiana IGIO",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "page_url": "https://www.indianamap.org/",
+      "license_or_terms": "State of Indiana IGIO Public Domain Open GIS Data",
+      "capture_date": "2023 (Spring leaf-off)",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A01",
+      "camera_viewpoint": "Near-nadir 3-inch aerial orthophoto (slight northward relief lean exposing entire South curtain wall!)",
+      "faces_covered": [
+        "Roof (all tiers)",
+        "South (18-column 1-story curtain wall & sunken loading dock)",
+        "North (post-2007 rectangular entrance canopy)",
+        "West & East margins"
+      ],
+      "features_verified": [
+        "Crisp 3-inch proof of white TPO roofs across all 1-story and 2-story decks, light-grey 14.33m cylindrical drum roof, East-Central tapered drainage crickets, dark-grey rectangular North entrance canopy over MANN-6, and 18-bay green-tinted South curtain wall above sunken truck dock"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A01_igio_2023_3in_leafoff_ortho.jpg",
+      "bytes": 198684,
+      "width_px": 1400,
+      "height_px": 1600,
+      "original_width_px": 1400,
+      "original_height_px": 1600,
+      "sha256": "3b3f420bbf4bda86b2812123aea25cddeebcdbbedc497e13f46774159729051b"
+    },
+    {
+      "id": "A02",
+      "filename": "A02_igio_2018_leafoff_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Indiana Geographic Information Office (IGIO) 2018 Leaf-Off Orthophoto (Indiana_2018_Imagery)",
+      "author_or_photographer": "State of Indiana IGIO",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "page_url": "https://www.indianamap.org/",
+      "license_or_terms": "State of Indiana IGIO Public Domain Open GIS Data",
+      "capture_date": "2018 (Spring leaf-off, contemporaneous with 2018 3DEP QL2 LiDAR)",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A02",
+      "camera_viewpoint": "Near-nadir aerial orthophoto",
+      "faces_covered": [
+        "Roof (all tiers)",
+        "South curtain wall & dock",
+        "North canopy"
+      ],
+      "features_verified": [
+        "Proves 100% roof, drum, North canopy, and South dock permanence between 2018 LiDAR collect and 2023"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A02_igio_2018_leafoff_ortho.jpg",
+      "bytes": 203627,
+      "width_px": 1400,
+      "height_px": 1600,
+      "original_width_px": 1400,
+      "original_height_px": 1600,
+      "sha256": "8912e1c6306f5304c3e92a5258f8cd4911ad23fcc52d8db3f174a42141b4c532"
+    },
+    {
+      "id": "A03",
+      "filename": "A03_esri_world_imagery_z20_mosaic.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Esri World Imagery Zoom-20 Tile Mosaic (ArcGIS Online)",
+      "author_or_photographer": "Esri / Maxar / Earthstar Geographics",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "page_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "license_or_terms": "Esri World Imagery basemap (permitted local research reference crop)",
+      "capture_date": "2022-2024 leaf-off",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A03",
+      "camera_viewpoint": "Nadir aerial mosaic",
+      "faces_covered": [
+        "Roof",
+        "Discovery Park walkways & dock context"
+      ],
+      "features_verified": [
+        "Independent nadir registration check of FID 635, drum circle, North canopy, and walkway network"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/A03_esri_world_imagery_z20_mosaic.jpg",
+      "bytes": 92450,
+      "width_px": 580,
+      "height_px": 767,
+      "original_width_px": 580,
+      "original_height_px": 767,
+      "sha256": "acb9f105feb5ba3d1a2e62ba6b503b77422715e9c31806e21614298173ccc0ad"
+    },
+    {
+      "id": "D1",
+      "filename": "D1_lidar_2018_and_orthos_calibration.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Calibration Sheet D1: 2018 3DEP QL2 LiDAR Elevation Map + 2018/2023 Orthophotos & PLAN1",
+      "author_or_photographer": "PurdueBlender Second-Pass Research",
+      "url": "local://derived/D1_lidar_2018_and_orthos_calibration.jpg",
+      "page_url": "local://audit/massing_mann_hall_2b4ebda/second_pass/sources/",
+      "license_or_terms": "Derived from public-domain USGS/Indiana 3DEP LiDAR, IGIO orthos, and PLAN1",
+      "capture_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D1",
+      "camera_viewpoint": "Planimetric campus-world meter grid (Z0 = 191.52 m NAVD88)",
+      "faces_covered": [
+        "Roof",
+        "North canopy",
+        "South curtain wall"
+      ],
+      "features_verified": [
+        "All 6 LiDAR roof/canopy height tiers and 2018-2023 orthophoto alignment"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/D1_lidar_2018_and_orthos_calibration.jpg",
+      "bytes": 469599,
+      "width_px": 1600,
+      "height_px": 1180,
+      "original_width_px": 1600,
+      "original_height_px": 1180,
+      "sha256": "231ffa09bd1b0630d4018100cc1e548882e8f18726d32c7dbba0bb07905404f8"
+    },
+    {
+      "id": "D2",
+      "filename": "D2_footprint_40v_and_roof_tiers_map.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Calibration Sheet D2: 40-Vertex FID 635 Campus-World Plan, Roof Sub-Zones, Drum & ADA Doors",
+      "author_or_photographer": "PurdueBlender Second-Pass Research",
+      "url": "local://derived/D2_footprint_40v_and_roof_tiers_map.jpg",
+      "page_url": "local://audit/massing_mann_hall_2b4ebda/second_pass/sources/",
+      "license_or_terms": "Derived from Purdue GIS FID 635, BldgAccessibleEntry_view, and 2018 3DEP LiDAR",
+      "capture_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D2",
+      "camera_viewpoint": "Orthographic North-Up 5m campus-world coordinate grid",
+      "faces_covered": [
+        "Footprint V00..V39",
+        "Roof tiers",
+        "ADA doors MANN-6 & MANN-8"
+      ],
+      "features_verified": [
+        "Exact vertex numbering V00..V39, 1-story vs 2-story boundaries, drum circle (-764.48, -473.48, R=7.163m), and door positions"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/D2_footprint_40v_and_roof_tiers_map.jpg",
+      "bytes": 143483,
+      "width_px": 1400,
+      "height_px": 1500,
+      "original_width_px": 1400,
+      "original_height_px": 1500,
+      "sha256": "2037eae0504c8d74b3543c35fc84a1f7f251964b152c4670288e2a5694273408"
+    },
+    {
+      "id": "D3",
+      "filename": "D3_north_and_east_brick_curtainwall_calibration.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Calibration Sheet D3: North & East Brick Course Ruler + Curtain Wall Schedule + Source Quarantine",
+      "author_or_photographer": "PurdueBlender Second-Pass Research",
+      "url": "local://derived/D3_north_and_east_brick_curtainwall_calibration.jpg",
+      "page_url": "local://audit/massing_mann_hall_2b4ebda/second_pass/sources/",
+      "license_or_terms": "Derived from P01 Purdue UNS 2007 photo",
+      "capture_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D3",
+      "camera_viewpoint": "Multi-crop North & East elevation calibration",
+      "faces_covered": [
+        "North",
+        "East"
+      ],
+      "features_verified": [
+        "0.06773 m/course brick scale, 0.86m limestone plinth, 6x3 & 4x3 ribbon windows, and 7-bay North curtain wall"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/D3_north_and_east_brick_curtainwall_calibration.jpg",
+      "bytes": 396600,
+      "width_px": 1600,
+      "height_px": 1120,
+      "original_width_px": 1600,
+      "original_height_px": 1120,
+      "sha256": "ebf650d2fe0101f3c82fb4a8b44a21273ba1fde06c15632e51feec58baee4da7"
+    },
+    {
+      "id": "D4",
+      "filename": "D4_west_and_south_curtainwall_drum_calibration.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Calibration Sheet D4: West Sawtooth Metal/Glass Rhythm, Drum Slope & Interior Glazing Cues",
+      "author_or_photographer": "PurdueBlender Second-Pass Research",
+      "url": "local://derived/D4_west_and_south_curtainwall_drum_calibration.jpg",
+      "page_url": "local://audit/massing_mann_hall_2b4ebda/second_pass/sources/",
+      "license_or_terms": "Derived from P02..P07",
+      "capture_date": "2026-12-09",
+      "retrieval_date": "2026-12-09",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D4",
+      "camera_viewpoint": "Multi-view West & interior glazing synthesis",
+      "faces_covered": [
+        "West",
+        "Drum",
+        "Clerestory",
+        "Glazing-visible atrium"
+      ],
+      "features_verified": [
+        "7-part West facade sequence, 5x4 silver metal panel grid, flush service door, and interior stair/rotunda visibility"
+      ],
+      "local_path": "audit/massing_mann_hall_2b4ebda/second_pass/sources/D4_west_and_south_curtainwall_drum_calibration.jpg",
+      "bytes": 494363,
+      "width_px": 1600,
+      "height_px": 1120,
+      "original_width_px": 1600,
+      "original_height_px": 1120,
+      "sha256": "836b3377f7b5f9136d07125935502745bbab4928a884c7e7f323b581fe569ded"
+    }
+  ],
+  "datasets_and_documents": [
+    {
+      "id": "G1",
+      "type": "gis_footprint",
+      "local_path": "audit/massing_mann_hall_2b4ebda/sources/purdue_building_gis_fid_635.json",
+      "source_name": "Purdue BuildingShapesZip4 ArcGIS FeatureServer \u2014 FID 635 (MANN / Building 1414)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D635&f=json",
+      "retrieval_date": "2026-10-26 (verified 2026-12-09)",
+      "notes": "40-vertex structural footprint (1,696.03 m2 cleaned; F02=15 ft = 4.572m, F03=28.8 ft = 8.778m, R=37 ft = 11.278m matching sloped clerestory median +11.28m, B=-14 ft)."
+    },
+    {
+      "id": "G2",
+      "type": "smas_gis_metadata",
+      "source_name": "Purdue SMAS University Buildings ArcGIS Layer (universitybuildings_purdue FID 687, GIS_BID=BID0000958)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/universitybuildings_purdue/FeatureServer/0/query?where=FID%3D687&outFields=*&f=json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Reconciles exact areas: GIS_AREA=18,278.03 sq ft (IoU 0.9994 with FID 635), ASF=24,890 sq ft, NSF=45,337 sq ft, GSF=49,942 sq ft, PERIMETER=685.49 ft."
+    },
+    {
+      "id": "G3",
+      "type": "ada_entry_gis",
+      "source_name": "Purdue BldgAccessibleEntry_view ArcGIS Layer \u2014 FID 188 (MANN6) & FID 189 (MANN8)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0/query?where=FID+IN+(188,189)&f=json",
+      "retrieval_date": "2026-12-09",
+      "notes": "Locks exact campus XY of ADA entrances: MANN6 at (-766.80, -458.91)m (North main double doors) and MANN8 at (-769.98, -517.50)m (South-West angled curtain-wall entry)."
+    },
+    {
+      "id": "L1",
+      "type": "airborne_lidar_copc",
+      "source_name": "2018 Indiana Statewide 3DEP QL2 LiDAR \u2014 Combined Tiles in2018_29951880_12.copc.laz + in2018_29951885_12.copc.laz (EPSG:2968 / NAVD88 ftUS)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/in2018_29951880_12.copc.laz",
+      "retrieval_date": "2026-12-09",
+      "notes": "55,097 combined returns across Mann Hall + McGinley Plaza (tile seam at Y=1,885,000 ftUS). Establishes Z0=191.52m NAVD88 and measures all 1-story (+5.02..+5.17m), 2-story (+9.46m), clerestory (+10.52->+11.88m), drum (+13.62->+15.43m, 7.28 deg tilt), North canopy (+4.83m), and South sunken dock (-2.27m) elevations."
+    },
+    {
+      "id": "OSM1",
+      "type": "openstreetmap_vector",
+      "local_path": "audit/massing_mann_hall_2b4ebda/sources/osm_mann_hall_way_159752223.json",
+      "source_name": "OpenStreetMap Way 159752223 (name=Mann Hall, building=university)",
+      "url": "https://www.openstreetmap.org/way/159752223",
+      "retrieval_date": "2026-10-22",
+      "notes": "96.51% IoU with FID 635 (0.10m centroid offset, 0.47 deg axis difference); includes North canopy bumpout nodes."
+    },
+    {
+      "id": "H1",
+      "type": "university_press_release",
+      "source_name": "Purdue News Service \u2014 'Purdue dedicates $12.4 million Mann Hall in Discovery Park' (May 15, 2007)",
+      "url": "https://www.purdue.edu/uns/x/2007a/070515JischkeMann.html",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms May 15, 2007 dedication, Brenner Design (Indianapolis) as architect, $12.4M project cost ($3M Mann lead gift + $2M Lilly Endowment), and original Discovery Park research centers."
+    },
+    {
+      "id": "H2",
+      "type": "building_emergency_plan",
+      "source_name": "Purdue Office of Emergency Preparedness \u2014 MANN Building Emergency Plan (revised 2026-04-10)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/mann/",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms 'office building with two floors and a full basement', 24/7 locked PARI security status (explaining absence of public interior floor plans), room numbers (B066, 120, 153, 154, 160, 166, 225/225H), and North exit primary EAA at McGinley Fountain."
+    },
+    {
+      "id": "H3",
+      "type": "architect_project_page",
+      "local_path": "audit/massing_mann_hall_2b4ebda/sources/architect_fortune_mann_building.html",
+      "source_name": "Fortune Architecture & Design \u2014 'The Mann Building, IT Research Facility, Purdue University'",
+      "url": "https://fortunearchitecture.com/the-mann-building-it-research-facility-purdue-university/",
+      "retrieval_date": "2026-10-26",
+      "notes": "Identifies Diana M.H. Brenner as architect, 2-story + lower-level configuration, metal-panel West core skin minimizing solar heat gain, central server room, Envision Center lab, Bindley tunnel connector, and American School & University Outstanding Design Award. (Note: 3 .webp images on this page are quarantined; only un-upscaled .png diagrams/photos PLAN1, P02, P07, P08 are retained.)"
+    }
+  ]
+}
