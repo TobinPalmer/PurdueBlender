@@ -61,6 +61,7 @@ def add_interior_lighting(coll):
     put(28.2, 9.8, z1, 4.8, 4.8, 360, WARM)      # Chapter Dining Hall North
     put(19.2, 12.2, z1, 4.2, 3.6, 320, COOL)     # Commercial Sorority Kitchen
     put(17.0, 21.2, z1, 5.2, 4.8, 360, NEUT)     # Academic Study Library
+    put(8.8, 19.5, z1, 2.2, 4.0, 220, WARM)      # North Hallway outside Study Library (eliminates dark open doorway!)
     put(25.2, 32.8, z1, 3.6, 3.4, 240, WARM)     # House Director Suite (NE Wing)
     put(7.7, 12.2, z1, 3.2, 3.2, 240, COOL)      # 1F Tiled ADA Guest Restroom
 

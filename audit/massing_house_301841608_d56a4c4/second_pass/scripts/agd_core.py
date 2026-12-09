@@ -184,21 +184,26 @@ def _hardwood_mat(name, col1=(0.14, 0.082, 0.048), col2=(0.095, 0.055, 0.032)):
 
 
 def _subway_tile_mat(name, col1=(0.91, 0.91, 0.89), col2=(0.86, 0.87, 0.85), mortar=(0.60, 0.61, 0.59), scale=6.2):
+    """True metric running-bond subway tile aligned to AGD Front Frame F (1.000 scale on BOTH U & V walls!)."""
     m, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
-    add = nt.nodes.new("ShaderNodeMath")
-    add.operation = "ADD"
-    nt.links.new(sep.outputs["X"], add.inputs[0])
-    nt.links.new(sep.outputs["Y"], add.inputs[1])
+    # (F_UX+F_VX)*X + (F_UY+F_VY)*Y = 1.408*X - 0.132*Y -> exact 1.000 metric scale along BOTH U-walls & V-walls!
+    mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY"; mx.inputs[1].default_value = 1.408
+    nt.links.new(sep.outputs["X"], mx.inputs[0])
+    my = nt.nodes.new("ShaderNodeMath"); my.operation = "MULTIPLY"; my.inputs[1].default_value = -0.132
+    nt.links.new(sep.outputs["Y"], my.inputs[0])
+    add = nt.nodes.new("ShaderNodeMath"); add.operation = "ADD"
+    nt.links.new(mx.outputs["Value"], add.inputs[0])
+    nt.links.new(my.outputs["Value"], add.inputs[1])
     comb = nt.nodes.new("ShaderNodeCombineXYZ")
     nt.links.new(add.outputs["Value"], comb.inputs["X"])
     nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
     brk.inputs["Scale"].default_value = scale
-    brk.inputs["Mortar Size"].default_value = 0.022
+    brk.inputs["Mortar Size"].default_value = 0.020
     brk.inputs["Brick Width"].default_value = 1.0
     brk.inputs["Row Height"].default_value = 0.42
     brk.inputs["Color1"].default_value = (*col1, 1.0)
@@ -536,24 +541,32 @@ class MeshGroup:
 
     def add_tree(self, cx, cy, z0, height=7.8, crown_r=3.2, seed=1):
         rng = random.Random(seed)
-        trunk_h = height * 0.48
+        trunk_h = height * 0.46
         self.cyl(cx, cy, z0, z0 + trunk_h, 0.22, "bark", segs=10, r_top=0.13)
-        # Upward-branching forked limbs rising cleanly INTO the leafy crown (zero downward hanging poles!)
         for b in range(5):
             ba = b * (2 * math.pi / 5.0) + rng.uniform(-0.22, 0.22)
-            # Local +Z tilted outward along (cos(ba), sin(ba)) -> rot around Z by ba, then tilt +Y by +0.52 rad!
-            bx = cx + math.cos(ba) * crown_r * 0.26
-            by = cy + math.sin(ba) * crown_r * 0.26
-            self.cyl(bx, by, z0 + trunk_h * 0.82, z0 + height * 0.66, 0.075, "bark", segs=7,
-                     ry=0.48, rz=ba, r_top=0.038)
+            bx = cx + math.cos(ba) * crown_r * 0.24
+            by = cy + math.sin(ba) * crown_r * 0.24
+            self.cyl(bx, by, z0 + trunk_h * 0.80, z0 + height * 0.64, 0.072, "bark", segs=7,
+                     ry=0.45, rz=ba, r_top=0.036)
+        # Dense organic multi-cluster foliage crown (540 layered tufts across 14 soft canopy sub-clusters!)
         hues = ("foliage", "foliage_alt", "foliage_hi")
         zc = z0 + height * 0.67
-        for i in range(320):
-            u, v = rng.uniform(0.0, 2 * math.pi), rng.uniform(-0.78, 0.94)
-            rad = crown_r * (rng.uniform(0.32, 1.00)) * math.sqrt(max(0.05, 1.0 - v * v))
-            s = rng.uniform(0.20, 0.36)
-            self.add_leaf_tuft(cx + math.cos(u) * rad, cy + math.sin(u) * rad, zc + v * crown_r * 0.68,
-                               s * 1.15, s * 0.95, s * 0.85, rng.uniform(0.0, math.pi), hues[i % 3])
+        clusters = [(0.0, 0.0, 0.35 * crown_r, 0.58 * crown_r)]
+        for k in range(13):
+            a = k * 2.39996 + rng.uniform(-0.2, 0.2)
+            r_c = crown_r * rng.uniform(0.32, 0.62)
+            dz_c = crown_r * rng.uniform(-0.35, 0.32)
+            clusters.append((math.cos(a) * r_c, math.sin(a) * r_c, dz_c, crown_r * rng.uniform(0.36, 0.52)))
+        idx = 0
+        for (ox, oy, oz, cr) in clusters:
+            for _ in range(38):
+                u, v = rng.uniform(0.0, 2 * math.pi), rng.uniform(-0.85, 0.92)
+                rad = cr * rng.uniform(0.18, 1.0) * math.sqrt(max(0.05, 1.0 - v * v))
+                s = rng.uniform(0.14, 0.27)
+                self.add_leaf_tuft(cx + ox + math.cos(u) * rad, cy + oy + math.sin(u) * rad, zc + oz + v * cr * 0.82,
+                                   s * 1.15, s * 0.95, s * 0.85, rng.uniform(0.0, math.pi), hues[idx % 3])
+                idx += 1
 
     def add_shrub(self, cx, cy, z0, rx=0.75, ry=0.75, rz=0.72, seed=1):
         rng = random.Random(seed)

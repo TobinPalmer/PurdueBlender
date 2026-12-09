@@ -91,29 +91,30 @@ def add_parlor_sofa(mg, cx, cy, z0, length=2.25, depth=0.90, rz=0.0, mat_key="fa
         mg.box(cx + ca * off - nx * (depth * 0.5 - 0.12), cy + sa * off - ny * (depth * 0.5 - 0.12), z0 + 0.68, cw - 0.02, 0.18, 0.44, mat_key, rz=rz)
     for side in (-1, 1):
         ax, ay = cx + ca * (side * (length * 0.5 - 0.08)), cy + sa * (side * (length * 0.5 - 0.08))
-        mg.box(ax, ay, z0 + 0.50, 0.15, depth, 0.44, mat_key, rz=rz)
-        mg.cyl(ax, ay, z0 + 0.72 - depth * 0.48, z0 + 0.72 + depth * 0.48, 0.08, mat_key, segs=12, rx=math.pi * 0.5, rz=rz)
-        # Angled square throw cushion tucked casually in sofa corners
-        tx = cx + ca * (side * (length * 0.5 - 0.32)) - nx * (depth * 0.5 - 0.30)
-        ty = cy + sa * (side * (length * 0.5 - 0.32)) - ny * (depth * 0.5 - 0.30)
-        mg.box(tx, ty, z0 + 0.62, 0.34, 0.12, 0.30, pillow_mat, rz=rz - side * 0.48)
+        mg.box(ax, ay, z0 + 0.46, 0.14, depth - 0.06, 0.36, mat_key, rz=rz)
+        mg.cyl(ax, ay, z0 + 0.65 - depth * 0.46, z0 + 0.65 + depth * 0.46, 0.085, mat_key, segs=14, rx=math.pi * 0.5, rz=rz)
+        # Soft plump rounded accent pillow tucked casually in sofa corners (ZERO sharp rectangular bricks!)
+        tx = cx + ca * (side * (length * 0.5 - 0.34)) - nx * (depth * 0.5 - 0.32)
+        ty = cy + sa * (side * (length * 0.5 - 0.34)) - ny * (depth * 0.5 - 0.32)
+        mg.sphere(tx, ty, z0 + 0.58, 0.18, 0.14, 0.16, pillow_mat, segs=12, rings=8)
 
 
 def add_nailhead_club_chair(mg, cx, cy, z0, rz=0.0, mat_key="fabric_red"):
-    """Signature crimson-red nailhead-trimmed upholstered armchair matching DSC_0160 & DSC_0198!"""
+    """Signature crimson-red nailhead-trimmed upholstered armchair w/ softly rolled top rails (DSC_0160 & DSC_0198!)."""
     ca, sa = math.cos(rz), math.sin(rz)
     nx, ny = -sa, ca  # faces +local_Y
-    for sx in (-0.32, 0.32):
-        for sy in (-0.30, 0.30):
+    for sx in (-0.31, 0.31):
+        for sy in (-0.29, 0.29):
             mg.cyl(cx + ca * sx - sa * sy, cy + sa * sx + ca * sy, z0 + 0.01, z0 + 0.15, 0.026, "espresso", segs=8)
-    mg.box(cx, cy, z0 + 0.28, 0.76, 0.74, 0.24, mat_key, rz=rz)
-    mg.box(cx + nx * 0.04, cy + ny * 0.04, z0 + 0.44, 0.56, 0.56, 0.14, mat_key, rz=rz)
-    mg.box(cx - nx * 0.29, cy - ny * 0.29, z0 + 0.68, 0.76, 0.16, 0.56, mat_key, rz=rz)
+    mg.box(cx, cy, z0 + 0.28, 0.74, 0.72, 0.22, mat_key, rz=rz)
+    mg.box(cx + nx * 0.04, cy + ny * 0.04, z0 + 0.43, 0.54, 0.56, 0.14, mat_key, rz=rz)
+    mg.box(cx - nx * 0.28, cy - ny * 0.28, z0 + 0.66, 0.72, 0.15, 0.50, mat_key, rz=rz)
+    mg.cyl(cx - nx * 0.28, cy - ny * 0.28, z0 + 0.91 - 0.35, z0 + 0.91 + 0.35, 0.075, mat_key, segs=12, ry=math.pi * 0.5, rz=rz)
     for side in (-1, 1):
-        ax, ay = cx + ca * (side * 0.33), cy + sa * (side * 0.33)
-        mg.box(ax, ay, z0 + 0.52, 0.12, 0.74, 0.38, mat_key, rz=rz)
-        # Signature silver nailhead trim bead strip along front arm edge!
-        mg.box(ax + nx * 0.375, ay + ny * 0.375, z0 + 0.44, 0.022, 0.018, 0.52, "steel", rz=rz)
+        ax, ay = cx + ca * (side * 0.32), cy + sa * (side * 0.32)
+        mg.box(ax, ay, z0 + 0.48, 0.11, 0.70, 0.30, mat_key, rz=rz)
+        mg.cyl(ax, ay, z0 + 0.64 - 0.34, z0 + 0.64 + 0.34, 0.062, mat_key, segs=12, rx=math.pi * 0.5, rz=rz)
+        mg.box(ax + nx * 0.355, ay + ny * 0.355, z0 + 0.42, 0.022, 0.018, 0.46, "steel", rz=rz)
 
 
 def add_fireplace_mantel(mg, cx, cy, z0, rz=0.0):
@@ -158,9 +159,29 @@ def add_grand_piano(mg, cx, cy, z0, rz=0.0):
     for k in range(-11, 12):
         if k % 7 not in (0, 3):
             mg.box(cx + ca * (k * 0.048) + nx * 0.64, cy + sa * (k * 0.048) + ny * 0.64, z0 + 0.80, 0.018, 0.08, 0.02, "black_metal", rz=rz)
-    # Propped angled piano lid & brass prop stick!
-    mg.box(cx - ca * 0.08 - nx * 0.12, cy - sa * 0.08 - ny * 0.12, z0 + 1.22, 1.38, 1.28, 0.035, "espresso", rz=rz)
-    mg.cyl(cx + ca * 0.48 - nx * 0.10, cy + sa * 0.48 - ny * 0.10, z0 + 0.94, z0 + 1.22, 0.012, "brass", segs=8)
+    # TRUE 28-deg Hinged Propped Open Grand Piano Lid resting cleanly on sloped brass prop stick!
+    tilt = math.radians(28.0)
+    ct, st = math.cos(tilt), math.sin(tilt)
+    mi_e = mg._mi("espresso")
+    # Hinge runs along left rim x_loc = -0.68, z_hinge = z0 + 0.945; lid extends +1.36 across +x_loc!
+    w_lid, l_lid, t_lid = 1.36, 1.32, 0.036
+    z_h = z0 + 0.945
+    lpts = []
+    for dz0 in (0.0, t_lid):
+        for (lx0, ly0) in ((0.0, -0.82), (w_lid, -0.82), (w_lid, 0.50), (0.0, 0.50)):
+            rx = -0.68 + lx0 * ct - dz0 * st
+            rz_p = z_h + lx0 * st + dz0 * ct
+            lpts.append((cx + ca * rx - sa * ly0, cy + sa * rx + ca * ly0, rz_p))
+    vs = [mg.bm.verts.new(p) for p in lpts]
+    for idx in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        mg.bm.faces.new((vs[idx[0]], vs[idx[1]], vs[idx[2]], vs[idx[3]])).material_index = mi_e
+    # Brass prop stick connecting right rim up to underside of tilted lid (lx0 = 1.15 -> z = z_h + 1.15*sin(28))
+    px_loc = -0.68 + 1.15 * ct
+    pz_top = z_h + 1.15 * st
+    mg.cyl(cx + ca * px_loc - sa * (-0.15), cy + sa * px_loc + ca * (-0.15), z0 + 0.93, pz_top, 0.014, "brass", segs=8)
+    # Upright music desk w/ crisp cream sheet music pages
+    mg.box(cx + nx * 0.42, cy + ny * 0.42, z0 + 1.00, 0.66, 0.025, 0.24, "espresso", rz=rz)
+    mg.box(cx + nx * 0.44, cy + ny * 0.44, z0 + 1.02, 0.50, 0.015, 0.22, "porcelain", rz=rz)
     # Brass pedal lyre & piano bench
     mg.box(cx + nx * 0.25, cy + ny * 0.25, z0 + 0.34, 0.22, 0.06, 0.56, "espresso", rz=rz)
     for px in (-0.06, 0.0, 0.06):
@@ -210,7 +231,13 @@ def add_dining_table_set(mg, cx, cy, z0, rz=0.0):
             chy = cy + sa * ox + ny * (side * 0.66)
             crz = rz + (math.pi if side > 0 else 0.0)
             mg.box(chx, chy, z0 + 0.46, 0.44, 0.42, 0.04, "cherry", rz=crz)
-            mg.box(chx + nx * (side * 0.19), chy + ny * (side * 0.19), z0 + 0.70, 0.44, 0.035, 0.48, "cherry", rz=crz)
+            # Slatted traditional dining chair back (2 stiles + top rail + 3 vertical slats -> matches DSC_0200!)
+            bx, by = chx + nx * (side * 0.19), chy + ny * (side * 0.19)
+            mg.box(bx, by, z0 + 0.91, 0.44, 0.036, 0.075, "cherry", rz=crz)
+            for sx in (-0.19, 0.19):
+                mg.box(bx + ca * sx, by + sa * sx, z0 + 0.68, 0.038, 0.036, 0.46, "cherry", rz=crz)
+            for sx in (-0.09, 0.0, 0.09):
+                mg.box(bx + ca * sx, by + sa * sx, z0 + 0.68, 0.026, 0.022, 0.42, "cherry", rz=crz)
             for lx in (-0.18, 0.18):
                 for ly in (-0.17, 0.17):
                     mg.box(chx + ca * lx - sa * ly, chy + sa * lx + ca * ly, z0 + 0.22, 0.035, 0.035, 0.44, "cherry", rz=crz)
@@ -239,6 +266,10 @@ def add_swivel_chair(mg, cx, cy, z0, facing_ang, mat_seat="fabric_oatmeal"):
     mg.cyl(cx, cy, z0 + 0.44, z0 + 0.50, 0.22, mat_seat, segs=14)
     ba = facing_ang + math.pi
     mg.curved_arc_shell(cx, cy, z0 + 0.52, z0 + 0.92, 0.19, 0.24, ba - 0.95, ba + 0.95, mat_seat, segs=10)
+    # Solid L-shaped black steel backrest support spine connecting seat pedestal directly to backrest (ZERO floating shells!)
+    cb, sb = math.cos(ba), math.sin(ba)
+    mg.box(cx + cb * 0.12, cy + sb * 0.12, z0 + 0.42, 0.24, 0.045, 0.032, "black_metal", rz=ba)
+    mg.box(cx + cb * 0.23, cy + sb * 0.23, z0 + 0.56, 0.035, 0.045, 0.30, "black_metal", rz=ba)
 
 
 def add_dorm_bed(mg, cx, cy, z0, rz=0.0, throw_mat="fabric_red"):
