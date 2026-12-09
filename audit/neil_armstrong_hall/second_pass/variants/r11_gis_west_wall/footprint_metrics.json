@@ -1,0 +1,52 @@
+{
+ "gis": "Purdue GIS FID 399 ARMS (live layer, cache _placement_audit/sources/purdue_gis_live_4326.json), local = project lon/lat approximation minus the placement marker",
+ "anchor_xy": [
+  -109.0,
+  400.1893310546875
+ ],
+ "method": "ray-cast raster (footprint_raycast.py): down-hit above grade within 1.6 m of z 1.5 AND an up-hit within 30 m; GIS rasterised on the same grid",
+ "masks": {
+  "main_r11": {
+   "mask": "footprint_r11_main.pgm",
+   "area_m2": 5797.6,
+   "gis_area_m2": 5086.9,
+   "iou": 0.774,
+   "area_outside_gis_m2": 1048.8,
+   "area_gis_not_covered_m2": 338.1,
+   "centroid_local": [
+    -9.95,
+    -3.92
+   ],
+   "gis_centroid_local": [
+    -0.79,
+    -3.3
+   ],
+   "centroid_offset_m": 9.19,
+   "x_min_local": -92.75,
+   "x_min_world": -201.75,
+   "x_min_overshoot_m": 11.78
+  },
+  "r11_gis": {
+   "mask": "footprint_r11_gis.pgm",
+   "area_m2": 5261.0,
+   "gis_area_m2": 5086.9,
+   "iou": 0.8504,
+   "area_outside_gis_m2": 505.2,
+   "area_gis_not_covered_m2": 331.1,
+   "centroid_local": [
+    -3.15,
+    -2.71
+   ],
+   "gis_centroid_local": [
+    -0.79,
+    -3.3
+   ],
+   "centroid_offset_m": 2.44,
+   "x_min_local": -81.75,
+   "x_min_world": -190.75,
+   "x_min_overshoot_m": 0.78
+  }
+ },
+ "gis_x_min_local": -80.97,
+ "gis_x_min_world": -189.97
+}

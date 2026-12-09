@@ -1,0 +1,59 @@
+--- modular/buildings/build_neil_armstrong_hall_second_pass_r11.py
++++ variants/r11_gis_west_wall/build_neil_armstrong_hall_second_pass_r11_gis.py
+@@ -323,6 +323,32 @@
+ # top floor alike - bows out in one convex curve
+ W_W = W_W0 - U_DIAG * 10.9
+ SW_SAG = 4.0                           # how far the top floor's west curve bows out past its chord (user: half of 8 m)
++# ---------------- r11_gis VARIANT (not the user's design; audit/neil_armstrong_hall/second_pass/variants/r11_gis_west_wall)
++# West wall on the Purdue GIS FID 399 outline instead of the user's widened 45-deg wall + 4 m curved top floor:
++#  - W corner = GIS W corner (-80.97, -8.04); the NW face keeps its U_DIAG direction through it (GIS NW face points
++#    lie within 0.5 m of that line)
++#  - S corner where the GIS west wall meets the existing SE face line through W_E (= GIS S corner within 0.3 m)
++#  - straight west wall, no bow (GIS is straight): W_W = W_W0, SW_SAG = 0
++#  - N corner where the existing NE side (W_E -> BAR[0]) meets the moved NW face, so the bar's SW corner is unchanged
++#  - entrance corner (and with it the glazed doors bay, the NW red roof point, the bar's NW corner and the statue)
++#    28 m along the NW face from the W corner (GIS inner corner is ~33-35 m; 28 m is the most the unchanged NE side
++#    allows without opening a gap between the wing and the bar)
++_EC_ORIG = ENTRY_CORNER
++W_W0 = Vector((-80.97, -8.04))
++W_S = Vector((-57.14, -37.06))
++_bar0 = Vector((-45.85, BAR_S_Y))
++_d = (_bar0 - W_E).normalized()
++_den = _d.x * U_DIAG.y - _d.y * U_DIAG.x
++_k = ((W_W0.x - W_E.x) * U_DIAG.y - (W_W0.y - W_E.y) * U_DIAG.x) / _den
++W_N = W_E + _d * _k
++ENTRY_CORNER = W_W0 + U_DIAG * 28.0
++EC_SHIFT = ENTRY_CORNER - _EC_ORIG
++# the north glass section keeps its east end (the atrium behind it is fixed in x), so it shortens by the bar's NW
++# corner shift (BAR_NW.x = EC.x - 0.62 / 0.78 * (BAR_NW_Y - EC.y))
++NORTH_GLASS = 22.0 - (EC_SHIFT.x + 0.62 / 0.78 * EC_SHIFT.y)
++W_W = W_W0
++SW_SAG = 0.0
++# ---------------- end r11_gis VARIANT
+ 
+ 
+ def _sw_curve(n=40):
+@@ -332,6 +358,7 @@
+ 
+ 
+ SW_CURVE = _sw_curve()                 # glass top floor's west side: W corner -> S corner
++SW_CURVE = [W_W, W_S]                  # r11_gis: straight west side (collinear samples break inset())
+ ARM_DIR = Vector((0.62, -0.78))        # red roof west arm / main-bar west end direction (NW -> SE)
+ BAR_NW = ENTRY_CORNER - ARM_DIR * ((BAR_NW_Y - ENTRY_CORNER.y) / 0.78)
+ BAR_NE = Vector((53.0, BAR_NW_Y))      # north end of the diagonal east face
+@@ -1280,6 +1307,7 @@
+ # r11: 8 m further out along the NW doors bay's outward normal (-0.652, 0.758), onto the open plaza clear of the red
+ # roof's shadow (review_r09 "undersized recessed statue tucked under the NW bay"; 2016_01 photo shows it out front)
+ STATUE_OFFSET = Vector((-75.95 - 5.2, -2.3 + 6.1, 0.0))
++STATUE_OFFSET = STATUE_OFFSET + Vector((EC_SHIFT.x, EC_SHIFT.y, 0.0))   # r11_gis: follows the entrance corner
+ INTERIOR_OFFSET = Vector((-4.0, 18.0, 0.0))    # interior program moved inside the corrected main bar
+ 
+ 
+@@ -1302,6 +1330,7 @@
+     """Interior builder (r09+) next to this file; a per-revision copy imports its own _rNN copy."""
+     f = globals().get("__file__") or (sys.argv[sys.argv.index("--python") + 1] if "--python" in sys.argv else "")
+     here = os.path.dirname(os.path.abspath(f))
++    here = os.path.normpath(os.path.join(here, '..', '..', '..', '..', '..', 'modular', 'buildings'))   # r11_gis
+     if here not in sys.path:
+         sys.path.insert(0, here)
+     return importlib.reload(importlib.import_module(INTERIOR_MODULE))

@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\neil_armstrong_hall\\second_pass\\variants\\r11_gis_west_wall\\neil_armstrong_hall_r11_gis.blend",
+ "asset_sha256": "d36430c6a06be260d621203095a6eb7ff50936f327d1ce1b15a0e2a8660317b1",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1724,
+ "mesh_count": 1688,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -87.254,
+   89.695
+  ],
+  [
+   -37.164,
+   21.708
+  ],
+  [
+   -0.1,
+   22.78
+  ]
+ ],
+ "evidence_tag_counts": {}
+}
