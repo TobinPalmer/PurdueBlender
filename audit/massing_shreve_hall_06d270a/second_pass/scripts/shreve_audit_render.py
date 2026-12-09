@@ -279,8 +279,8 @@ def _setup_world_and_render(scene, samples=32, rx=1280, ry=800, sun_el=38.0, sun
     scene.world = world
     scene.view_settings.exposure = exposure
 
-    # Vast 4000 m neutral ground catch plane strictly outside building site (eliminates distant horizon band!)
-    bpy.ops.mesh.primitive_plane_add(size=4000.0, location=(CX, CY, -0.08))
+    # Vast 12000 m neutral ground catch plane strictly outside building site (eliminates horizon strip even in high aerials!)
+    bpy.ops.mesh.primitive_plane_add(size=12000.0, location=(CX, CY, -0.08))
     gp = bpy.context.active_object
     gm = bpy.data.materials.new("AuditGround")
     gm.use_nodes = True
@@ -300,7 +300,7 @@ def _render_cam(scene, cam_ob, eye_uvz, tgt_uvz, lens, out_path, ortho_scale=Non
         cam_ob.data.type = "PERSP"
         cam_ob.data.lens = lens
     cam_ob.data.clip_start = 0.1
-    cam_ob.data.clip_end = 5000.0
+    cam_ob.data.clip_end = 15000.0
     scene.render.filepath = str(out_path)
     bpy.ops.render.render(write_still=True)
 
@@ -323,12 +323,12 @@ def render_exterior(rev_dir: Path, samples=28, shard=None):
         ("04_ext_north_ursc_colonnade_closeup.png", (6.0, 50.0, 3.8), (0.0, 24.0, 3.2), 34.0),
         ("05_ext_ne_portico_and_signage_closeup.png", (28.0, 52.0, 4.2), (27.5, 28.0, 3.2), 34.0),
         ("06_ext_nw_portico_and_tower_closeup.png", (-24.0, 52.0, 4.2), (-29.0, 28.0, 3.6), 34.0),
-        ("07_ext_west_macarthur_facade.png", (-112.0, 4.0, 11.5), (-40.0, 0.0, 10.5), 36.0),
-        ("08_ext_east_earhartdr_facade.png", (112.0, -4.0, 11.5), (40.0, 0.0, 10.5), 36.0),
+        ("07_ext_west_macarthur_facade.png", (-134.0, 0.0, 12.0), (-40.0, 0.0, 10.5), 35.0),
+        ("08_ext_east_earhartdr_facade.png", (134.0, 0.0, 12.0), (40.0, 0.0, 10.5), 35.0),
         ("09_ext_south_service_court_elevation.png", (0.0, -124.0, 13.5), (0.0, -10.0, 9.5), 34.0),
-        ("10_ext_sw_oblique_aerial.png", (-74.0, -84.0, 36.0), (-4.0, -4.0, 8.5), 32.0),
+        ("10_ext_sw_oblique_aerial.png", (-78.0, -88.0, 36.0), (-4.0, -4.0, 8.5), 32.0),
         ("11_ext_aerial_north_iso.png", (-64.0, 86.0, 58.0), (0.0, 0.0, 8.0), 34.0),
-        ("12_ext_aerial_top_plan.png", (0.0, 0.5, 146.0), (0.0, 0.0, 8.0), 42.0),
+        ("12_ext_aerial_top_plan.png", (0.0, -0.5, 178.0), (0.0, 0.0, 8.0), 40.0),
     ]
     for idx, (fn, eye, tgt, lens) in enumerate(shots):
         if shard and (idx % shard[1]) != shard[0]:
@@ -379,7 +379,7 @@ def render_interior(rev_dir: Path, samples=28, shard=None):
         ("08_int_f2_ursc_overlook_study_rooms.png", (-13.8, 21.6, 4.75), (4.5, 17.8, 4.30), 22.0),
         ("09_int_f2_conference_room_a.png", (-24.5, 11.2, 4.95), (-18.0, 0.5, 4.35), 22.0),
         ("10_int_f5_standard_double_dorm_room.png", (-38.2, -8.5, 11.65), (-42.2, -8.4, 11.10), 21.0),
-        ("11_int_f5_tiled_community_restroom.png", (-35.4, 7.6, 11.75), (-32.4, 4.4, 11.20), 19.0),
+        ("11_int_f5_tiled_community_restroom.png", (-35.3, 4.1, 11.72), (-32.6, 8.4, 11.10), 17.5),
     ]
     for idx, (fn, eye, tgt, lens) in enumerate(int_shots):
         if shard and (idx % shard[1]) != shard[0]:

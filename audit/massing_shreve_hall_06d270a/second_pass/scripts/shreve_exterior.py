@@ -241,10 +241,21 @@ def _build_tower_shell(b_ext, b_gls, u0, u1, is_west: bool):
     ph_v0, ph_v1 = 2.80, 22.80
     b_ext.box(ph_u0, ph_u1, ph_v0, ph_v1, Z_TOWER_DECK, Z_TOWER_PH - 0.12, "Penthouse")
     b_ext.box(ph_u0 - 0.08, ph_u1 + 0.08, ph_v0 - 0.08, ph_v1 + 0.08, Z_TOWER_PH - 0.12, Z_TOWER_PH, "AlumSilver")
-    # Louvered intake vents & dark roof walkway pad extending south (esri_z19)
+    # 3D Slatted Aluminum-Framed HVAC Louver Banks on penthouse sides (replaces flat dark stickers!)
     for lv_v in (6.5, 12.5, 18.5):
-        b_ext.box(ph_u0 - 0.05, ph_u0, lv_v - 1.2, lv_v + 1.2, 22.2, 24.4, "SteelDark")
-        b_ext.box(ph_u1, ph_u1 + 0.05, lv_v - 1.2, lv_v + 1.2, 22.2, 24.4, "SteelDark")
+        for sgn, ux in ((-1, ph_u0), (1, ph_u1)):
+            xa, xb = (ux - 0.08, ux) if sgn < 0 else (ux, ux + 0.08)
+            b_ext.box(xa, xb, lv_v - 1.25, lv_v + 1.25, 22.15, 22.25, "AlumSilver")
+            b_ext.box(xa, xb, lv_v - 1.25, lv_v + 1.25, 24.35, 24.45, "AlumSilver")
+            b_ext.box(xa, xb, lv_v - 1.25, lv_v - 1.15, 22.25, 24.35, "AlumSilver")
+            b_ext.box(xa, xb, lv_v + 1.15, lv_v + 1.25, 22.25, 24.35, "AlumSilver")
+            # Dark plenum backing + 7 horizontal slatted louver blades
+            pa, pb = (ux - 0.02, ux) if sgn < 0 else (ux, ux + 0.02)
+            b_ext.box(pa, pb, lv_v - 1.15, lv_v + 1.15, 22.25, 24.35, "SteelDark")
+            la, lb = (ux - 0.075, ux - 0.025) if sgn < 0 else (ux + 0.025, ux + 0.075)
+            for k in range(7):
+                lz = 22.42 + k * 0.28
+                b_ext.box(la, lb, lv_v - 1.14, lv_v + 1.14, lz, lz + 0.09, "AlumSilver")
     b_ext.box(u_mid - 1.4, u_mid + 1.4, -12.0, ph_v0 - 0.5, Z_TOWER_DECK + 0.015, Z_TOWER_DECK + 0.07, "RoofWalkPad")
     # Caged steel ladder on penthouse south wall
     for lx in (u_mid - 0.25, u_mid + 0.25):
@@ -420,9 +431,20 @@ def _build_central_commons_and_south(b_ext, b_gls):
     # Central Rooftop Mechanical Penthouse (Z = 8.40..11.55, fluted pale-silver metal)
     b_ext.box(-5.20, 3.80, -20.20, 7.80, Z_SPINE_ROOF, Z_CENT_PH - 0.10, "Penthouse")
     b_ext.box(-5.28, 3.88, -20.28, 7.88, Z_CENT_PH - 0.10, Z_CENT_PH, "AlumSilver")
+    # Central Penthouse 3D Slatted HVAC Louver Banks
     for lv_v in (-14.0, -5.0, 3.0):
-        b_ext.box(-5.25, -5.20, lv_v - 1.4, lv_v + 1.4, 9.2, 10.7, "SteelDark")
-        b_ext.box(3.80, 3.85, lv_v - 1.4, lv_v + 1.4, 9.2, 10.7, "SteelDark")
+        for sgn, ux in ((-1, -5.20), (1, 3.80)):
+            xa, xb = (ux - 0.08, ux) if sgn < 0 else (ux, ux + 0.08)
+            b_ext.box(xa, xb, lv_v - 1.45, lv_v + 1.45, 9.15, 9.25, "AlumSilver")
+            b_ext.box(xa, xb, lv_v - 1.45, lv_v + 1.45, 10.65, 10.75, "AlumSilver")
+            b_ext.box(xa, xb, lv_v - 1.45, lv_v - 1.35, 9.25, 10.65, "AlumSilver")
+            b_ext.box(xa, xb, lv_v + 1.35, lv_v + 1.45, 9.25, 10.65, "AlumSilver")
+            pa, pb = (ux - 0.02, ux) if sgn < 0 else (ux, ux + 0.02)
+            b_ext.box(pa, pb, lv_v - 1.35, lv_v + 1.35, 9.25, 10.65, "SteelDark")
+            la, lb = (ux - 0.075, ux - 0.025) if sgn < 0 else (ux + 0.025, ux + 0.075)
+            for k in range(5):
+                lz = 9.40 + k * 0.26
+                b_ext.box(la, lb, lv_v - 1.34, lv_v + 1.34, lz, lz + 0.08, "AlumSilver")
 
     # SW & SE Low 1-Story Brick Wings (Z = 0.0..4.20) with clerestory windows on South wall
     for u0, u1, v_s in ((U_W1, U_SPINE_W, V_LOW_S_W), (U_SPINE_E, U_E0, V_LOW_S_E)):
