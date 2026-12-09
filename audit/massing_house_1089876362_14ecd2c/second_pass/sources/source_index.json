@@ -1,0 +1,107 @@
+[
+  {
+    "file": "esri_world_imagery_fid801_z19_context.jpg",
+    "bytes": 222340,
+    "sha256": "56892e5d79cc0fb733811b19b8d05dfb627ea0c562911000ec5224fed2dca593"
+  },
+  {
+    "file": "esri_world_imagery_fid801_z20_mosaic.jpg",
+    "bytes": 155607,
+    "sha256": "475b95a54dda630f221b64eb65025a6bf553fb4a2fb3b1b39066f59faf8bcbe9"
+  },
+  {
+    "file": "gis_footprint_overlay_z20.jpg",
+    "bytes": 159979,
+    "sha256": "2efc3ce10e1327d6f6096ba113672e67b455ee0e89b82e2dd65f55c57ba52b06"
+  },
+  {
+    "file": "gsv_01_west_front_full_2023-07.jpg",
+    "bytes": 110917,
+    "sha256": "6937cab248f58afc5f290af64dea9e0c61c9be9d59c183200dab9b4c3f7b66ff"
+  },
+  {
+    "file": "gsv_02_west_front_closeup_2023-07.jpg",
+    "bytes": 97772,
+    "sha256": "eb2e777dbe237a42a5cd7608d584903495c4954be4ec9af5fc7c3fec66fb0b7e"
+  },
+  {
+    "file": "gsv_03_sw_oblique_full_2023-07.jpg",
+    "bytes": 133722,
+    "sha256": "414ac758cae31bc3dbb6d19686098fa18abbede72519ca1b4f4143c9f27b9c6b"
+  },
+  {
+    "file": "gsv_04_sw_entry_turret_2023-07.jpg",
+    "bytes": 113050,
+    "sha256": "032dadde05a651d0b43d3e376a51b02b828b8085a21f548f72a344beda684fc6"
+  },
+  {
+    "file": "gsv_05_ssw_south_wing_2023-07.jpg",
+    "bytes": 148296,
+    "sha256": "71a4a8bbef4b1e79e06f11c91f8fb5954214ca5e09e6e7769eaea917a05fc2b1"
+  },
+  {
+    "file": "gsv_06_ssw_far_south_gable_2023-07.jpg",
+    "bytes": 146095,
+    "sha256": "cdb4c2bc3ecabf77d9d14a9b58183fbd1971555a0138044a5350f04f6fc5f2fb"
+  },
+  {
+    "file": "gsv_07_nw_oblique_full_2023-07.jpg",
+    "bytes": 126139,
+    "sha256": "92893220b757b0974a8d5d7432252e717d442fc7091c828236edcc1adb1f4c24"
+  },
+  {
+    "file": "gsv_08_nw_gable_turret_2023-07.jpg",
+    "bytes": 96387,
+    "sha256": "9cb49b93822d9fe461203b85a2c986f570956cafc735338efba9c27fb239eae5"
+  },
+  {
+    "file": "gsv_09_wnw_monument_front_2023-07.jpg",
+    "bytes": 129105,
+    "sha256": "3adcab5239d557dbb0c27e13423279f8f0d320f675e1366bf7a52e41a9e46aa4"
+  },
+  {
+    "file": "gsv_10_north_gable_2017_2017-08.jpg",
+    "bytes": 172947,
+    "sha256": "8cbc1c6d6bb7733e9afe22b8ccd519d472b822d812ea5de69a83fb01b2f7149b"
+  },
+  {
+    "file": "gsv_panos_discovered.json",
+    "bytes": 3037,
+    "sha256": "955433284e7475096d6b8a06f139dbe5a97a0ae7d934209c0b2657990192650e"
+  },
+  {
+    "file": "indiana_2023_orthophoto_kdr_crop.png",
+    "bytes": 228443,
+    "sha256": "c31eaa6951dd697096773a21697932026b5640be2b441a6a443003441f961b6a"
+  },
+  {
+    "file": "kdr_fid801_frame.json",
+    "bytes": 2145,
+    "sha256": "ace6748bf55a13a6fde186e335645b0dca2f9b6e063001aa4ea2991173af7a53"
+  },
+  {
+    "file": "lidar_2018_ndhm_kdr_fid801.json",
+    "bytes": 5152,
+    "sha256": "bd42dce5860196e80c90d06898fff41647068d33eda7152f7e09957b1eb4022f"
+  },
+  {
+    "file": "nps_photo37_caption.png",
+    "bytes": 69560,
+    "sha256": "49aa6bacfda8ceddeb98624e280307df348cb81752f0313574092f0c6129354b"
+  },
+  {
+    "file": "nps_photo37_june2001.png",
+    "bytes": 486319,
+    "sha256": "b970c4cd5215397df142086435ccbc1c7e696192a70b0d3c4046e55c4a2f8736"
+  },
+  {
+    "file": "nrhp_hills_dales_kdr_excerpt.txt",
+    "bytes": 1675,
+    "sha256": "180ce474784b56d2ea6e3a0f6a6db40e5708de5fe6da92315dfabc18643d3abb"
+  },
+  {
+    "file": "purdue_gis_fid801.geojson",
+    "bytes": 1849,
+    "sha256": "2a979a2ebe83dc5f8457eb2ec66657504daf6d73de88ab838b4a0da86ca1458a"
+  }
+]

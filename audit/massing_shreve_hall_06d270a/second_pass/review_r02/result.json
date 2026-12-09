@@ -1,0 +1,199 @@
+{
+  "building_id": "massing_shreve_hall_06d270a",
+  "building_name": "Eleanor B. Shreve Residence Hall (SHRV, R169)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_shreve_hall_06d270a.blend",
+  "asset_sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T11:22:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/577 blocked exterior glazing; exact 22-bay outer tower rhythm (2 + 2-bay stairwell + 14 + 2-bay stairwell + 2), 1 centered vertical column on all 4 end walls, 10-bay 2-story North URSC limestone colonnade glazing (Bay 1 double doors) revealing lit interior study rooms & IT lab, NW/NE glazed lobby porticos, and South clerestories match sv_01..14 and esri_z19_shreve_clean.png accurately."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-1 resolved: twin 25.85 m tower rooftop penthouses and central 11.55 m mechanical penthouse now feature pale silver-gray metal siding with crisp 3D slatted HVAC louver banks (frames + angled blades) and rooftop access ladders (01_ext..03_ext, 05_ext, 07_ext..11_ext). Twin 8-story towers with Indiana limestone base, crisp brushed-aluminum 3D SHREVE HALL signage on both North end walls, 10-bay North URSC limestone colonnade, NW/NE 2-tier covered entry porticos, raised North courtyard terrace, bronze dedication monument plaque, and South loading dock match primary photos."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-2 resolved: 07_ext (West MacArthur) and 08_ext (East Earhart Dr) pulled back cleanly so all 22 bays / 74 m facades and penthouses frame with generous margin; 12_ext_aerial_top_plan.png fixed to true North-up and completely uncropped; 10_ext_sw_oblique_aerial.png horizon line cleanly eliminated. Exact Purdue GIS FID 258 world footprint (91.45 x 82.50 x 26.26 m) and 2018 3DEP LiDAR step heights."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "EXT-R1-1 resolved: deepened variegated Purdue russet-red brick albedo with realistic mortar courses visible in closeups (05_ext, 06_ext) and elevations (07_ext..10_ext), Indiana Bedford limestone base/ashlar joints/colonnade fins, warm taupe spandrel ribbons, pale-silver fluted rooftop penthouses with 3D slatted HVAC louvers, brushed-aluminum lettering, bronze monument plaque, and multi-frond shrubs."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 12 exterior renders strictly post-date .blend mtime (dt = +145.2s to +953.2s, 0 stale), cleanly framed with consistent lighting/horizon across all elevations, closeups, and aerials, and 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1 & INT-R1-5 resolved: F5 Community Restroom (11_int) ceiling-wall perimeter is 100% sealed with zero gaps; framed walnut doorway casings added on Rec Room (05_int) and Laundry (07_int) openings plus dark baseboards on structural columns and walls. Complete multi-floor H-plan interior across F1, F2, and all 8 tower stories (12_cutaway..14_cutaway) with 0/0 SAT overlaps and 0 raw exterior brick indoors."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1, INT-R1-2 & INT-R1-4 resolved: all signage & whiteboards feature crisp 1:1 unstretched typography with zero clipping (01_int SHREVE HALL heritage plaque with desk monitor shifted clear, 02_int/03_int/08_int SHREVE URSC STUDY BOARD whiteboards, 04_int ELEANOR B. SHREVE HALL heritage illustration, 07_int SHREVE HALL CENTRAL LAUNDRY sign with BoilerExpress swipe kiosk). F5 Restroom (11_int) displays ceramic floor tile grid, 4-wall subway tile wainscot w/ dark slate bullnose cap, articulated 3-sink maple vanity, brushed stainless towel dispenser/waste chute, and outward-swung stall door revealing porcelain toilet & chrome ADA grab bars. SW Rec Room (05_int) shows live Mackey Arena Purdue basketball TV; 2F URSC glass study rooms (08_int) show crisp whiteboards inside."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-4 & INT-R1-5 resolved: Laundry (07_int) upgraded with circular-porthole front-load washers/dryers, chrome drum rims, top control consoles, BoilerExpress kiosk, hollow 4-wall laundry baskets with folded clothes, and detailed HE detergent jugs; Community Kitchenette (06_int) upgraded with split French-door stainless fridge + water dispenser + freezer drawer, microwave, 4-burner electric range w/ oven window & stainless hood, subway-tile backsplash, and articulated maple cabinet doors/pulls; SW Rec Room (05_int) upgraded with 3-shade billiards pendant, wall cue rack w/ cues, thin ping-pong net + paddle/ball, live basketball TV, and cohesive lounge seating; ALL swivel chairs across 02_int, 03_int, 06_int, 08_int..10_int rebuilt with smooth continuous curved ergonomic backrests; Conference Room A (09_int) outfitted with open laptops, notebooks, coffee mug & tiled rug; F5 Double Dorm Room (10_int) upgraded with Purdue cork bulletin board & schedule alongside Bell Tower poster, maple storage beds & desks."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-1, INT-R1-3 & INT-R1-5 resolved: all pitch-black doorway/corridor voids eliminated (01_int rear corridor, 04_int south corridor & kitchenette vista, 05_int rear hall); SW Rec Room (05_int), Community Kitchenette (06_int), and Conference Room A (09_int) brightly illuminated with acoustic ceiling tile grids & floor tile grids; F5 Restroom (11_int) ceiling sealed with crisp ceramic floor & subway wall tile; 148/148 invisible native Cycles lights (0 bad visible lights), 14/14 packed RGBA images (0 unpacked), 0/577 blocked exterior glazing."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_shreve_hall_06d270a/README.md",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/fresh_open_check.json",
+      "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_ursc_interior_2021.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/01_int_f1_main_lobby_front_desk.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/02_int_f1_ursc_study_hall_colonnade.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/03_int_f1_ursc_it_computer_lab.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/04_int_f1_grand_piano_lounge.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/05_int_f1_sw_rec_room_billiards.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/06_int_f1_sw_community_kitchenette.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/07_int_f1_se_central_laundry.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/08_int_f2_ursc_overlook_study_rooms.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/09_int_f2_conference_room_a.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/10_int_f5_standard_double_dorm_room.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/11_int_f5_tiled_community_restroom.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/12_cutaway_f1_commons_and_towers.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/13_cutaway_f2_ursc_and_conference.png",
+      "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/14_cutaway_f5_residential_towers.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_01_north_center_colonnade.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/sv_02_nw_entry_tower.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/esri_z19_shreve_clean.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/sources/purdue_shreve_ursc_interior_2021.jpg",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/fresh_open_check.json",
+    "research/second_pass/buildings/massing_shreve_hall_06d270a/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/01_ext_north_hero_elevation.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/02_ext_nw_oblique_3rd_macarthur.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/03_ext_ne_oblique_3rd_earhartdr.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/04_ext_north_ursc_colonnade_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/05_ext_ne_portico_and_signage_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/06_ext_nw_portico_and_tower_closeup.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/07_ext_west_macarthur_facade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/08_ext_east_earhartdr_facade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/09_ext_south_service_court_elevation.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/10_ext_sw_oblique_aerial.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/11_ext_aerial_north_iso.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/12_ext_aerial_top_plan.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/01_int_f1_main_lobby_front_desk.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/02_int_f1_ursc_study_hall_colonnade.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/03_int_f1_ursc_it_computer_lab.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/04_int_f1_grand_piano_lounge.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/05_int_f1_sw_rec_room_billiards.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/06_int_f1_sw_community_kitchenette.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/07_int_f1_se_central_laundry.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/08_int_f2_ursc_overlook_study_rooms.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/09_int_f2_conference_room_a.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/10_int_f5_standard_double_dorm_room.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/11_int_f5_tiled_community_restroom.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/12_cutaway_f1_commons_and_towers.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/13_cutaway_f2_ursc_and_conference.png",
+    "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/14_cutaway_f5_residential_towers.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Private residential floor plans and back-of-house commons rooms are evidence-consistent reconstructions anchored to Purdue's 11.5' x 16' dorm room standard, closet/furniture diagrams, URSC interior photography (purdue_shreve_ursc_interior_2021.jpg), and verified exterior window/stairwell/blank-core architecture."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_shreve_hall_06d270a.blend independently verified as 2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8 (12,377,184 bytes, real .blend), exact match to r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against sv_01..14, esri_z19_shreve_clean.png, 2018 3DEP LiDAR NDHM, Purdue GIS FID 258, and purdue_shreve_ursc_interior_2021.jpg."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 7 r01 findings (EXT-R1-1..2, INT-R1-1..5) independently verified resolved across all 26 post-save renders with 0 remaining discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8 confirms 159 objects (11 meshes / 231,421 polygons, 148/148 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/577 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +145.2s to +1509.6s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_shreve_hall_06d270a and Collection Asset_massing_shreve_hall_06d270a with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 14/14 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World XY bounds X=[-1000.9612, -909.5074], Y=[-107.5649, -25.0611], Z=[-0.06, 26.20] (91.45 x 82.50 x 26.26 m) match Purdue GIS FID 258 and esri_z19_shreve_clean.png."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_north_hero_elevation.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/01_ext_north_hero_elevation.png",
+    "02_ext_nw_oblique_3rd_macarthur.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/02_ext_nw_oblique_3rd_macarthur.png",
+    "03_ext_ne_oblique_3rd_earhartdr.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/03_ext_ne_oblique_3rd_earhartdr.png",
+    "04_ext_north_ursc_colonnade_closeup.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/04_ext_north_ursc_colonnade_closeup.png",
+    "05_ext_ne_portico_and_signage_closeup.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/05_ext_ne_portico_and_signage_closeup.png",
+    "06_ext_aerial_north_iso.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_exterior/11_ext_aerial_north_iso.png",
+    "07_int_f1_main_lobby_front_desk.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/01_int_f1_main_lobby_front_desk.png",
+    "08_int_f1_ursc_it_computer_lab.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/03_int_f1_ursc_it_computer_lab.png",
+    "09_int_f1_grand_piano_lounge.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/04_int_f1_grand_piano_lounge.png",
+    "10_int_f1_sw_rec_room_billiards.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/05_int_f1_sw_rec_room_billiards.png",
+    "11_int_f5_tiled_community_restroom.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/11_int_f5_tiled_community_restroom.png",
+    "12_cutaway_f1_commons_and_towers.png": "audit/massing_shreve_hall_06d270a/second_pass/r02/renders_interior/12_cutaway_f1_commons_and_towers.png"
+  },
+  "valid": true
+}
