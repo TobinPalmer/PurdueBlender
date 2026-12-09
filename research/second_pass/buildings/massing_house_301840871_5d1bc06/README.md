@@ -5,7 +5,7 @@
 **Purdue GIS:** `SOKKG` (`Kappa Kappa Gamma`, cached `FID 782` / live `FID 685`, `325 Waldron St, West Lafayette, IN 47906`) · **OSM:** `way/301840871`  
 **Updated:** 2026-12-08 · **Status:** Construction-ready exterior dossier with explicit north-wall ground-level gap (`[G1]`) and side/alley muntin notes (`[G2]–[G3]`).
 
-Companion files: [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_house_301840871_5d1bc06/second_pass/reference_index.json`](../../../../audit/massing_house_301840871_5d1bc06/second_pass/reference_index.json).
+Companion files: [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`audit/massing_house_301840871_5d1bc06/second_pass/reference_index.json`](../../../../audit/massing_house_301840871_5d1bc06/second_pass/reference_index.json).
 
 ---
 
@@ -134,14 +134,11 @@ Uncalibrated photographic/nadir sRGB observations (`evidence_material_swatches_c
 
 ---
 
-## 7. Interior Evidence Note (`exterior_only` Mode) & Construction Brief
+## 7. Interior Evidence Link & Construction Brief
 
-### 7.1 Interior Status & Public Evidence Inventory (Not Modelled — Brief 1.6)
-- **Current first-pass asset interior (`audit/kappa_kappa_gamma_fid782/interior_cutaway.png`):** **`partial` / schematic with severe exterior clipping defects** (`1` joined mesh containing schematic partitions, 4 dining tables/16 chairs, 6 upstairs beds/wardrobes, AND an out-of-bounds `z = -2.80 m` basement slab + 16 courtyard benches + a protruding partition wall `D1, D2`).
-- **Public interior evidence available for future passes:**
-  1. *The Key* Vol. 54 No. 1 (Feb 1937, p. 8, `KEY-1937-P08`): Describes basement chapter & game rooms, 1st-floor paneled central hall, rear stair, living room, music room, dining room, kitchen, housemother suite, 2nd-floor studies, and 3rd-floor mansard dormitories.
-  2. *The Key* Vol. 76 No. 2 (Spring 1959, pp. 6–7, `KEY-1959-P07`): Includes **3 black-and-white interior photographs** (*The new lounge, formerly the dining room*, *A typical bedroom in the new addition*, and *The new dining room*) plus descriptions of the green-slate front hall (`with KKG marble floor motif` per `KEY-2014-P11`), 100-seat dining room with east bay window, and basement blue-tile chapter room.
-  3. KappaPedia `Gamma_Delta` (`Gamma_Delta_2020_1..20`): Informal 2020 snapshots inside study/bedroom corners; no measured floor-plan drawing is publicly posted (`Purdue GIS` `G:\GIS\web_pages\html_pages\SOKKG.html` is a non-public internal path).
+### 7.1 Full Second-Pass Interior Dossier (`interior_layout.md`, Added `2026-12-09`)
+- **Complete interior dossier (`AGENT.md` 10/10 exterior + interior target):** See [`interior_layout.md`](interior_layout.md) and [`evidence_interior_zoning_and_section_calibrated.jpg`](../../../../audit/massing_house_301840871_5d1bc06/second_pass/sources/evidence_interior_zoning_and_section_calibrated.jpg) (`INT-ZONING-DIAG`) for the full 4-level program (`F1 = +0.45 m`, `F2 = +3.60 m`, `F3 Mansard = +6.65 m`, plus unmodelled below-grade `Basement` at `z ≈ -2.45 m` excluded per `sp_render.py` `min(Z) >= 0.00 m`), room-by-room `(u, v)` zoning (`101` `Κ Κ Γ` Marble Foyer & Main Stair, `102` Mailroom/Intercom, `103` Formal Living Room Mantel & `103B` Grand Piano, `104` Central Lounge, `105` 100-Seat Honey-Oak/Espresso Dining Room, `106` Kitchen, `107–108` 1991 North Wing Study/Computer/Zen Rooms, `F2` Two/Three-Girl Suites & `2014` Mini-Split A/C units, `F3` Mansard Suites/Dorms), calibrated PBR materials, and through-glazing rules.
+- *(Correction to initial archival note: on *The Key* Spring 1959 pp. 6–7, the **2** interior photos at the top of p. 7 — `INT-KEY-1959-PHOTOS` — depict Gamma Delta at Purdue, whereas the 2 photos on the upper half of p. 6 belong to the preceding Gamma Nu–Arkansas article.)*
 
 ### 7.2 Evidence-Led Construction Brief for the Modeler
 1. **Fix `D1` & `D2` immediately (`brief 1.5/1.6`):** Remove the `z = -2.80 m` basement slab, exterior courtyard benches, concave fan triangles, protruding `x = -1.8` partition, and floating SE pipe so **`min(Z) >= 0.00 m`**, while keeping valid above-grade interior partitions/furniture strictly inside the closed wing footprints and parenting everything under `AssetRoot` at `(0,0,0)` (`D10`).
