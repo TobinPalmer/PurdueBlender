@@ -252,5 +252,79 @@
       "bytes": 589141,
       "sha256": "16ad5e2783412cc12b0902d4e6b8119ab579c9e06c8365efb796840f04a58538"
     }
+  ],
+  "second_pass_research_2026_12_09": [
+    {
+      "id": "IGIO_ORTHO_2013_3IN",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "retained_path": "audit/math_sciences/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
+      "bytes": 205239,
+      "sha256": "5b12d7106f4a7b67bd1764233628d9f208a134d1a73a0ebef30b16f18073ffcb"
+    },
+    {
+      "id": "IGIO_ORTHO_2005_6IN",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+      "retained_path": "audit/math_sciences/second_pass/sources/indiana_gio_2005_ortho_6in_west_lean.jpg",
+      "bytes": 196409,
+      "sha256": "e4fdf8bf21c1b57fd3d64979936a196afa403ebb3b34ad7efb3f8a0f5082cee4"
+    },
+    {
+      "id": "IGIO_ORTHO_2018_6IN",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "retained_path": "audit/math_sciences/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "bytes": 149213,
+      "sha256": "a75365fdcbe5a3d544f74668f7d58d807dc6eae849f52c19442f823eca12e809"
+    },
+    {
+      "id": "EARCH_2616_SE",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2616",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2616/full/max/0/default.jpg",
+      "retained_path": "audit/math_sciences/second_pass/sources/earchives_2616_2007_se_aerial_crop.jpg",
+      "bytes": 198039,
+      "sha256": "7cb97ef09cc19eb5d214d95e8359231b162e4a8b3fee16d545ce06bed48d4b00"
+    },
+    {
+      "id": "PURDUE_OEP_FOUNDERS_2025",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/have-a-plan/building-emergency-plans/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2025/12/Founders-Park-RJM-0474-3.jpg",
+      "retained_path": "audit/math_sciences/second_pass/sources/purdue_oep_2025_founders_park_math_south_crop.jpg",
+      "bytes": 138065,
+      "sha256": "3f37b3f59d5b9b89a1f7c96ddc437d3993e6c49736ab5642666fb196afd17d93"
+    },
+    {
+      "id": "WIKIMEDIA_HAWKINS_2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
+      "retained_path": "audit/math_sciences/second_pass/sources/wikimedia_hawkins_hall_2019_nw_crop.jpg",
+      "bytes": 110293,
+      "sha256": "6434e0df5a2638077916210b65184af99c76177cd2a64e1eec3b22d95c90b336"
+    },
+    {
+      "id": "HAAS_SV_APR2026_SW",
+      "url": "origin/master:audit/felix_haas_hall/second_pass/sources/color_southwest_apr2026.png",
+      "retained_path": "origin/master:audit/felix_haas_hall/second_pass/sources/color_southwest_apr2026.png",
+      "bytes": 152038,
+      "sha256": "0e86631df184123f0aa50dad1cbf2e5a2c2aeffa2e7c8da1e51152c8ecd641bb"
+    },
+    {
+      "id": "HAAS_MAPS_2016_NW",
+      "url": "origin/master:audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+      "retained_path": "origin/master:audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+      "bytes": 164256,
+      "sha256": "ad7fa074a5af5b22f89efaa6a16b9fc3128b1d26fada7fee173c066803442cc8"
+    },
+    {
+      "id": "MATH_BEP_2013",
+      "url": "https://www.math.purdue.edu/archive/files/about/building/MATH_BEP.pdf",
+      "retained_path": null,
+      "bytes": 546031,
+      "sha256": "344d2314bb511300d26db56024c7d493be90e3a1f7b044bc6bf0d1c8e0bbd16f"
+    },
+    {
+      "id": "MATH_SAFETY_QUICKVIEW",
+      "url": "https://www.math.purdue.edu/archive/files/about/building/MATHSafetyQuickView.pdf",
+      "retained_path": null,
+      "bytes": 359866,
+      "sha256": "aec38151ef76be92dcb3c83bd4c27c9a585e6b20db9457faa9f1212cc501b41c"
+    }
   ]
 }
