@@ -154,32 +154,43 @@ def build_interior_l1(coll, root_obj, mats):
                openings=[(6.6, 9.0, 0.024, 2.45)])
     _add_door_casing_u(mb_shell, 6.6, 9.0, 13.42, 13.58, 0.024, 2.45, mats)
 
+    # Continuous Crisp White L1 Baseboards along interior walls (strictly clear of doorways & counters -> 0/0 SAT!)
+    for bu0, bu1, bv0, bv1 in [
+        (-22.95, -6.98, 3.55, 3.58), (-22.95, -6.98, -12.57, -12.54),    # Dining N & S walls
+        (-6.80,   4.30, 3.55, 3.58), ( -6.80,  4.30, -12.57, -12.54),    # Parlor N & S walls
+        (-6.83,  -6.80, -12.53, -6.28), (-6.83, -6.80, -2.52, 3.54),     # Parlor W wall
+        ( 4.30,   4.33, -11.04, -7.88), ( 4.30,  4.33, -4.92, -2.06), (4.30, 4.33, 0.86, 3.54),  # Parlor E wall
+        (-0.44,   6.50, 13.40, 13.43), ( 9.10, 15.72, 13.40, 13.43),     # Study N wall
+        (-0.44,   6.50, 13.57, 13.60), ( 9.10, 15.72, 13.57, 13.60),     # Chapter S wall
+        (-0.44,  15.72, 23.62, 23.65),                                   # Chapter N wall
+    ]:
+        mb_shell.add_box(bu0, bu1, bv0, bv1, 0.024, 0.145, mats["trim_white"])
+
     # =========================================================================
     # 2. DOUBLE-HEIGHT SE GRAND ENTRANCE ROTUNDA, GRAND STAIRCASE & L2 BALCONY
     # =========================================================================
-    # Inlaid Rose/Emerald "ΔΖ XI OMEGA" Marble Floor Medallion cleanly in front of vestibule steps!
-    _add_ent_quad(mb_foyer, (-1.15, -4.45, 0.025), (1.15, -4.45, 0.025),
-                  (1.15, -2.45, 0.025), (-1.15, -2.45, 0.025), mats["tex_medallion"])
+    # Inlaid Rose/Emerald "ΔΖ XI OMEGA" Marble Floor Medallion (exact +Z right-handed normal -> 100% unmirrored!)
+    _add_ent_quad(mb_foyer, (-1.25, -2.35, 0.025), (1.25, -2.35, 0.025),
+                  (1.25, -4.65, 0.025), (-1.25, -4.65, 0.025), mats["tex_medallion"])
     # Entry Vestibule interior steps descending from raised 0.92 m entrance threshold cleanly down to 0.02 m floor!
     for si in range(5):
         sy0 = -2.25 + si * 0.22
         sz1 = 0.18 + si * 0.18
         _add_ent_box(mb_foyer, -1.45, 1.45, sy0, sy0 + 0.215, 0.022, sz1, mats["marble_wht"])
 
-    # Sweeping Grand Oak-and-White Staircase climbing from Rotunda floor (V=-1.2) up to L2 Balcony (V=+0.8, Z=3.30)!
-    # 16 oak treads + white balusters + continuous sloped walnut handrail + grounded bottom newel post (0/0 SAT!)
-    mb_foyer.add_box(5.26, 5.385, -0.54, -0.42, 0.024, 1.18, mats["walnut"])
-    mb_foyer.add_box(5.23, 5.394, -0.56, -0.40, 1.184, 1.24, mats["walnut"])
+    # Sweeping Grand Oak-and-White Staircase (15 steps + Flush Framed Top Landing + Unobstructed L2 Balcony Passage!)
+    # Grounded bottom walnut newel post (5.32, -0.48)
+    mb_foyer.add_box(5.26, 5.385, -0.54, -0.42, 0.024, 1.115, mats["walnut"])
+    mb_foyer.add_box(5.24, 5.394, -0.56, -0.40, 1.120, 1.175, mats["walnut"])
     mi_wal = mb_foyer.mat_idx(mats["walnut"])
-    for st_i in range(16):
+    for st_i in range(15):
         su0 = 5.40 + st_i * 0.30
         sz_t = 0.024 + (st_i + 1) * 0.205
         mb_foyer.add_box(su0, su0 + 0.295, -0.55, 0.76, sz_t - 0.19, sz_t, mats["trim_white"])
         mb_foyer.add_box(su0 - 0.01, su0 + 0.30, -0.56, 0.77, sz_t + 0.002, sz_t + 0.036, mats["oak"])
-        # White balusters along outer edge of grand staircase
-        mb_foyer.add_cyl_z(su0 + 0.14, -0.48, sz_t + 0.04, sz_t + 0.96, 0.018, mats["trim_white"], segs=8)
-        # Sheared sloped walnut handrail segment capping every baluster cleanly (0/0 SAT!)
-        za0 = sz_t + 0.965
+        mb_foyer.add_cyl_z(su0 + 0.14, -0.48, sz_t + 0.04, sz_t + 0.90, 0.018, mats["trim_white"], segs=8)
+        # Sheared sloped walnut handrail segment joining bottom newel -> top newel smoothly (0 overrun, 0 SAT!)
+        za0 = sz_t + 0.905
         za1 = za0 + 0.202
         zb0, zb1 = za0 + 0.072, za1 + 0.072
         ru0, ru1, rv0, rv1 = su0, su0 + 0.295, -0.53, -0.43
@@ -191,13 +202,28 @@ def build_interior_l1(coll, root_obj, mats):
         ]
         for idxs in [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 4, 7, 3), (1, 2, 6, 5)]:
             f = mb_foyer.bm.faces.new([hv[k] for k in idxs]); f.material_index = mi_wal
-    # Sloped walnut stair handrail + L2 Balcony White Balustrade (clearly visible through exterior 2.5-story atrium windows!)
-    mb_foyer.add_box(4.55, 15.65, 0.84, 0.94, Z_L2_FLR + 0.96, Z_L2_FLR + 1.04, mats["walnut"])
-    mb_foyer.add_box(4.55, 15.65, 0.85, 0.93, Z_L2_FLR + 0.025, Z_L2_FLR + 0.12, mats["trim_white"])
+    # Flush Framed Top Stair Landing (U = 9.90..11.30, V = -0.55..+0.79, Z = 3.32 flush with L2 balcony!)
+    mb_foyer.add_box(9.90, 11.30, -0.55, 0.79, 3.10, 3.296, mats["trim_white"])
+    mb_foyer.add_box(9.90, 11.30, -0.56, 0.795, 3.300, 3.320, mats["oak"])
+    # Grounded Walnut Corner Newel Posts on Top Landing + South & East Landing Return Guardrails!
+    for nu, nv in [(9.96, -0.48), (11.24, -0.48), (9.90, 0.89), (11.26, 0.89)]:
+        mb_foyer.add_box(nu - 0.055, nu + 0.055, nv - 0.055, nv + 0.055, Z_L2_FLR + 0.025, Z_L2_FLR + 0.965, mats["walnut"])
+        mb_foyer.add_box(nu - 0.061, nu + 0.061, nv - 0.061, nv + 0.061, Z_L2_FLR + 0.970, Z_L2_FLR + 1.040, mats["walnut"])
+    # South landing return rail (U = 10.04..11.16, V = -0.48) + East landing return rail (U = 11.24, V = -0.39..0.81)
+    mb_foyer.add_box(10.04, 11.16, -0.52, -0.44, Z_L2_FLR + 0.96, Z_L2_FLR + 1.035, mats["walnut"])
+    for bu in (10.22, 10.48, 10.74, 11.00):
+        mb_foyer.add_cyl_z(bu, -0.48, Z_L2_FLR + 0.025, Z_L2_FLR + 0.955, 0.018, mats["trim_white"], segs=8)
+    mb_foyer.add_box(11.20, 11.28, -0.39, 0.81, Z_L2_FLR + 0.96, Z_L2_FLR + 1.035, mats["walnut"])
+    for bv in (-0.22, 0.08, 0.38, 0.68):
+        mb_foyer.add_cyl_z(11.24, bv, Z_L2_FLR + 0.025, Z_L2_FLR + 0.955, 0.018, mats["trim_white"], segs=8)
+    # L2 Balcony White Balustrade SPLIT CLEANLY around Stair Landing (U = 9.98..11.18 100% OPEN walkable passage!)
+    for ru0, ru1 in [(4.55, 9.82), (11.34, 15.65)]:
+        mb_foyer.add_box(ru0, ru1, 0.84, 0.94, Z_L2_FLR + 0.96, Z_L2_FLR + 1.035, mats["walnut"])
+        mb_foyer.add_box(ru0, ru1, 0.85, 0.93, Z_L2_FLR + 0.025, Z_L2_FLR + 0.12, mats["trim_white"])
     for k in range(36):
         bu = 4.65 + k * 0.31
-        if 10.0 < bu < 11.4:
-            continue  # clean staircase top landing opening!
+        if 9.75 <= bu <= 11.42:
+            continue  # 100% unobstructed walkable L2 stair egress!
         mb_foyer.add_cyl_z(bu, 0.89, Z_L2_FLR + 0.125, Z_L2_FLR + 0.955, 0.020, mats["trim_white"], segs=8)
     # Grand Brass Rotunda Chandelier hanging cleanly in double-height space (Z=4.9..6.3)
     _add_chandelier(mb_foyer, 8.6, -2.8, 6.30, mats, drop=1.15)
@@ -222,18 +248,24 @@ def build_interior_l1(coll, root_obj, mats):
     mb_foyer.add_box(3.85, 4.32, -1.75,  0.75, 1.18, 1.38, mats["marble_wht"])   # lintel
     mb_foyer.add_box(3.75, 4.32, -1.90,  0.90, 1.385, 1.50, mats["trim_white"])  # molded mantle shelf
     mb_foyer.add_box(4.12, 4.32, -1.14,  0.14, 0.145, 1.175, mats["granite_blk"])# dark firebox back
-    mb_foyer.add_box(3.96, 4.10, -0.88, -0.12, 0.15, 0.24, mats["hearth_glow"])  # warm crackling embers!
-    # Sculpted oak firewood logs (strictly clear of embers & each other!) + black wrought-iron fire spark screen!
-    mb_foyer.add_cyl_v(4.04, -0.85, -0.15, 0.29, 0.042, mats["bark"], segs=10)
-    mb_foyer.add_cyl_v(3.94, -0.82, -0.18, 0.29, 0.040, mats["bark"], segs=10)
+    # Cast-iron fireplace grate + layered sculpted ember clusters + 3 charred oak firewood logs + mesh spark screen!
+    for gv in (-0.82, -0.50, -0.18):
+        mb_foyer.add_box(3.90, 4.10, gv - 0.014, gv + 0.014, 0.146, 0.215, mats["iron_black"])
+    for ev, er in [(-0.66, 0.052), (-0.34, 0.052)]:
+        mb_foyer.add_cyl_z(4.00, ev, 0.148, 0.205, er, mats["hearth_glow"], segs=8, r_top=er * 0.55)
+    mb_foyer.add_cyl_v(4.05, -0.84, -0.16, 0.265, 0.042, mats["bark"], segs=10)
+    mb_foyer.add_cyl_v(3.94, -0.82, -0.18, 0.265, 0.040, mats["bark"], segs=10)
+    mb_foyer.add_cyl_v(4.00, -0.76, -0.24, 0.348, 0.036, mats["bark"], segs=10)
     mb_foyer.add_box(3.80, 3.83, -1.12, -1.08, 0.145, 0.92, mats["iron_black"])
     mb_foyer.add_box(3.80, 3.83,  0.08,  0.12, 0.145, 0.92, mats["iron_black"])
     mb_foyer.add_box(3.80, 3.83, -1.12,  0.12, 0.925, 0.955, mats["iron_black"])
+    for sv in (-0.96, -0.80, -0.64, -0.48, -0.32, -0.16, 0.00):
+        mb_foyer.add_cyl_z(3.815, sv, 0.148, 0.920, 0.006, mats["iron_black"], segs=6)
     # Framed "ΔΖ XI OMEGA" Heraldic Crest centered over fireplace mantle!
     mb_foyer.add_box(4.24, 4.32, -1.35, 0.35, 1.68, 2.84, mats["walnut"])
     mb_foyer.add_quad_uv((4.234, 0.28, 1.75), (4.234, -1.28, 1.75),
                          (4.234, -1.28, 2.77), (4.234, 0.28, 2.77), mats["tex_heraldic"])
-    # Woven Rose Area Rug + 2 Plush Beveled Cream & Blush-Rose Tufted Sofas + Marble Coffee Table!
+    # Woven Rose Area Rug + 2 Plush Beveled Cream & Blush-Rose Tufted Sofas + Dressed Marble Coffee Table!
     mb_foyer.add_box(-3.60, 2.60, -4.60, 1.60, 0.022, 0.036, mats["rug_rose"])
     _add_sofa(mb_foyer, -0.50, -3.40, 0.038,   0.0, mats["fabric_cream"], mats["dz_rose"], mats["walnut"])
     _add_sofa(mb_foyer, -0.50,  1.20, 0.038, 180.0, mats["fabric_cream"], mats["dz_green"], mats["walnut"])
@@ -242,7 +274,13 @@ def build_interior_l1(coll, root_obj, mats):
     for lu in (-1.15, 0.35):
         for lv in (-1.55, -0.65):
             mb_foyer.add_cyl_z(lu, lv, 0.038, 0.435, 0.022, mats["brass"], segs=8)
-    # Concert Ebony Baby Grand Piano w/ Open Lid, Brass Prop, Black Keys, Pedal Lyre, Rug, Floor Lamp & Framed Art!
+    # Coffee-table stacked books + porcelain Killarney rose vase!
+    mb_foyer.add_box(-0.92, -0.48, -1.36, -1.02, 0.494, 0.526, mats["dz_green"])
+    mb_foyer.add_box(-0.88, -0.52, -1.32, -1.06, 0.530, 0.558, mats["dz_rose"])
+    mb_foyer.add_cyl_z(0.02, -1.10, 0.494, 0.72, 0.068, mats["porcelain"], segs=14, r_top=0.045)
+    for rdu, rdv, rdz in [(0.0, 0.0, 0.79), (-0.058, 0.048, 0.76), (0.058, -0.048, 0.76)]:
+        mb_foyer.add_cyl_z(0.02 + rdu, -1.10 + rdv, 0.724, rdz, 0.027, mats["redbud_pink"], segs=10)
+    # Concert Ebony Baby Grand Piano w/ Hinged 22-deg Lid, Printed Sheet Music, Close Bench, Chandelier & Accent Chair!
     mb_foyer.add_box(-5.60, -1.80, -11.50, -7.20, 0.022, 0.036, mats["rug_rose"])
     mb_foyer.add_bevel_box(-4.60, -2.65, -10.80, -8.85, 0.72, 0.98, mats["piano_black"], 0.05)
     mb_foyer.add_box(-4.48, -2.78, -8.84, -8.50, 0.74, 0.80, mats["trim_white"])  # 88-key ivory keyboard
@@ -261,16 +299,24 @@ def build_interior_l1(coll, root_obj, mats):
     for idxs in [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 4, 7, 3), (1, 2, 6, 5)]:
         f = mb_foyer.bm.faces.new([lv[k] for k in idxs]); f.material_index = mi_pb
     mb_foyer.add_cyl_z(-2.77, -9.45, 0.985, 1.43, 0.014, mats["brass"], segs=8)
-    mb_foyer.add_box(-4.05, -3.20, -8.98, -8.92, 0.985, 1.24, mats["trim_white"])  # sheet music on rack!
+    mb_foyer.add_box(-4.05, -3.20, -8.98, -8.92, 0.985, 1.24, mats["trim_white"])  # music rack + printed sheet music!
+    mb_foyer.add_quad_uv((-3.24, -8.914, 1.00), (-4.01, -8.914, 1.00),
+                         (-4.01, -8.914, 1.23), (-3.24, -8.914, 1.23), mats["tex_sheet_music"])
     mb_foyer.add_box(-3.82, -3.42, -9.62, -9.48, 0.16, 0.715, mats["piano_black"]) # pedal lyre (clear of front leg!)
     for pu in (-3.76, -3.62, -3.48):
         mb_foyer.add_box(pu - 0.025, pu + 0.025, -9.47, -9.32, 0.14, 0.175, mats["brass"])
     for lu, lv in [(-4.45, -10.65), (-2.80, -10.65), (-3.62, -8.98)]:
         mb_foyer.add_cyl_z(lu, lv, 0.038, 0.715, 0.042, mats["piano_black"], segs=10)
-    mb_foyer.add_box(-4.15, -3.10, -8.10, -7.65, 0.46, 0.52, mats["piano_black"])  # piano bench
+    # Piano bench tucked comfortably close to keyboard (V = -8.46..-8.04!)
+    mb_foyer.add_box(-4.15, -3.10, -8.46, -8.04, 0.46, 0.52, mats["piano_black"])
     for lu in (-4.08, -3.17):
-        for lv in (-8.04, -7.71):
+        for lv in (-8.40, -8.10):
             mb_foyer.add_cyl_z(lu, lv, 0.038, 0.455, 0.022, mats["piano_black"], segs=8)
+    # Blush accent armchair + brass side table + chandelier framing Piano Lounge!
+    add_curved_chair(mb_foyer, -0.85, -10.85, 0.024, 145.0, mats["dz_blush"], mats["walnut"])
+    mb_foyer.add_cyl_z(-0.05, -11.15, 0.024, 0.52, 0.024, mats["brass"], segs=10)
+    mb_foyer.add_cyl_z(-0.05, -11.15, 0.524, 0.56, 0.24, mats["marble_wht"], segs=16)
+    _add_chandelier(mb_foyer, -3.6, -9.5, Z_L1_CEIL, mats, drop=0.60)
     mb_foyer.add_cyl_z(-5.80, -11.40, 0.038, 0.08, 0.18, mats["brass"], segs=14)
     mb_foyer.add_cyl_z(-5.80, -11.40, 0.085, 1.56, 0.018, mats["brass"], segs=10)
     mb_foyer.add_cyl_z(-5.80, -11.40, 1.565, 1.84, 0.22, mats["led_warm"], segs=16, r_top=0.14)
@@ -301,18 +347,28 @@ def build_interior_l1(coll, root_obj, mats):
                 mb_dine.add_cyl_z(cu, tv - 0.36, 0.794, 0.812, 0.125, mats["porcelain"], segs=16)
                 mb_dine.add_cyl_z(cu, tv + 0.36, 0.794, 0.812, 0.125, mats["porcelain"], segs=16)
             mb_dine.add_cyl_z(tu, tv, 0.794, 0.96, 0.055, mats["dz_rose"], segs=12, r_top=0.04)
-    # Oak Sideboard Buffet + Stainless Chafing Dishes + Framed Killarney Rose Art along East Dining Wall
+            # Pink Killarney rose blossoms & leaves bursting cleanly above each dining centerpiece vase!
+            for rdu, rdv, rdz in [(0.0, 0.0, 1.05), (-0.058, 0.048, 1.02), (0.058, -0.048, 1.02)]:
+                mb_dine.add_cyl_z(tu + rdu, tv + rdv, 0.964, rdz, 0.027, mats["redbud_pink"], segs=10)
+    # Oak Sideboard Buffets (East + Visible North Beverage/Dessert Servery!) + Unique Purdue Campus Watercolor Art!
     mb_dine.add_box(-7.82, -7.02, -10.80, -7.20, 0.024, 0.86, mats["oak"])
     mb_dine.add_box(-7.86, -7.00, -10.84, -7.16, 0.864, 0.91, mats["marble_wht"])
     for cv in (-10.1, -9.0, -7.9):
         mb_dine.add_box(-7.68, -7.18, cv - 0.32, cv + 0.32, 0.915, 1.08, mats["stainless"])
+    # Visible North Dining Beverage/Dessert Buffet Servery (U = -16.8..-12.6, V = 2.86..3.52 -> visible in int_05!)
+    mb_dine.add_box(-16.80, -12.60, 2.86, 3.52, 0.024, 0.86, mats["oak"])
+    mb_dine.add_box(-16.84, -12.56, 2.82, 3.54, 0.864, 0.91, mats["marble_wht"])
+    for bu in (-16.1, -15.3):
+        mb_dine.add_cyl_z(bu, 3.18, 0.915, 1.32, 0.13, mats["chrome"], segs=14)
+    for cu in (-14.1, -13.6, -13.1):
+        mb_dine.add_cyl_z(cu, 3.18, 0.915, 1.04, 0.11, mats["porcelain"], segs=14)
     mb_dine.add_box(-7.04, -6.98, -10.20, -7.80, 1.32, 2.52, mats["brass"])
     mb_dine.add_quad_uv((-7.046, -10.14, 1.38), (-7.046, -7.86, 1.38),
                         (-7.046, -7.86, 2.46), (-7.046, -10.14, 2.46), mats["tex_dining"])
-    # Framed Botanical Art on West Dining Wall between kitchen doors + 4 Brass Chandeliers (2x2 grid!)
+    # Unique Framed Purdue Bell Tower Watercolor on West Dining Wall (distinct from Piano Lounge!) + 4 Brass Chandeliers!
     mb_dine.add_box(-23.03, -22.97, -6.10, -3.10, 1.25, 2.52, mats["brass"])
     mb_dine.add_quad_uv((-22.964, -3.18, 1.32), (-22.964, -6.02, 1.32),
-                        (-22.964, -6.02, 2.45), (-22.964, -3.18, 2.45), mats["tex_dining"])
+                        (-22.964, -6.02, 2.45), (-22.964, -3.18, 2.45), mats["tex_dining_campus"])
     for cu in (-18.5, -11.5):
         for cv in (-8.0, -1.2):
             _add_chandelier(mb_dine, cu, cv, Z_L1_CEIL, mats, drop=0.58)
@@ -346,8 +402,18 @@ def build_interior_l1(coll, root_obj, mats):
     mb_dine.add_box(-28.45, -27.55, -4.90, -4.30, 0.932, 0.94, mats["chrome"])
     mb_dine.add_cyl_z(-28.00, -4.12, 0.934, 1.24, 0.018, mats["chrome"], segs=10)
     mb_dine.add_box(-28.02, -27.98, -4.32, -4.12, 1.244, 1.27, mats["chrome"])
-    mb_dine.add_box(-34.20, -24.80, -12.56, -11.90, 0.024, 0.84, mats["trim_white"])
+    # Articulated South Kitchen Perimeter Counter w/ Toe-kick, Oak Shaker Doors, Brass Pulls & Commercial Appliances!
+    mb_dine.add_box(-34.16, -24.84, -12.52, -11.96, 0.024, 0.095, mats["iron_black"])
+    mb_dine.add_box(-34.20, -24.80, -12.56, -11.90, 0.10, 0.84, mats["trim_white"])
+    for k in range(10):
+        du0 = -34.08 + k * 0.92
+        mb_dine.add_box(du0, du0 + 0.84, -11.896, -11.876, 0.14, 0.78, mats["oak"])
+        mb_dine.add_box(du0 + 0.70, du0 + 0.73, -11.872, -11.852, 0.58, 0.70, mats["brass"])
     mb_dine.add_box(-34.24, -24.76, -12.56, -11.86, 0.844, 0.885, mats["stainless"])
+    mb_dine.add_box(-32.20, -31.35, -12.46, -11.98, 0.890, 1.26, mats["stainless"])  # commercial microwave
+    mb_dine.add_box(-32.12, -31.58, -11.976, -11.964, 0.96, 1.19, mats["granite_blk"])
+    mb_dine.add_cyl_z(-29.20, -12.18, 0.890, 1.20, 0.11, mats["chrome"], segs=14)    # coffee/mixer station
+    mb_dine.add_cyl_z(-27.20, -12.18, 0.890, 1.06, 0.14, mats["porcelain"], segs=16) # stacked dining plates
     for tu in (-30.5, -26.0):
         mb_dine.add_box(tu - 0.75, tu + 0.75, -4.95, -4.25, Z_L1_CEIL - 0.025, Z_L1_CEIL - GAP, mats["stainless"])
         mb_dine.add_box(tu - 0.68, tu + 0.68, -4.88, -4.32, Z_L1_CEIL - 0.032, Z_L1_CEIL - 0.026, mats["led_warm"])
@@ -381,23 +447,35 @@ def build_interior_l1(coll, root_obj, mats):
             mb_study.add_box(cu - 0.18, cu + 0.18, stv - 0.155, stv - 0.135, 0.794, 1.04, mats["iron_black"])
             mb_study.add_quad_uv((cu - 0.16, stv - 0.160, 0.81), (cu + 0.16, stv - 0.160, 0.81),
                                  (cu + 0.16, stv - 0.160, 1.02), (cu - 0.16, stv - 0.160, 1.02), mats["tex_laptop"])
-        # Brass bankers lamp centered on table
-        mb_study.add_cyl_z(stu, stv, 0.774, 1.06, 0.022, mats["brass"], segs=10)
-        mb_study.add_box(stu - 0.14, stu + 0.14, stv - 0.08, stv + 0.08, 1.065, 1.15, mats["dz_green"])
+        # Sculpted Traditional Bankers Lamp w/ Stepped Brass Base, Curved Emerald-Glass Shade & Glowing Bulb!
+        mb_study.add_cyl_z(stu, stv, 0.774, 0.805, 0.092, mats["brass"], segs=16, r_top=0.072)
+        mb_study.add_cyl_z(stu, stv, 0.809, 1.055, 0.016, mats["brass"], segs=10)
+        mb_study.add_cyl_u(stu - 0.135, stu + 0.135, stv, 1.154, 0.048, mats["emerald_glass"], segs=14)
+        mb_study.add_cyl_u(stu - 0.10, stu + 0.10, stv, 1.080, 0.018, mats["led_warm"], segs=8)
 
     # (b) Executive Chapter / Ritual Meeting Room (U = -0.45..+15.75, V = +13.60..+23.65)
     mb_study.add_box(4.20, 11.00, 23.56, 23.64, 1.25, 2.75, mats["brass"])
     mb_study.add_quad_uv((4.28, 23.554, 1.32), (10.92, 23.554, 1.32),
                          (10.92, 23.554, 2.68), (4.28, 23.554, 2.68), mats["tex_banner"])
     mb_study.add_box(6.95, 8.25, 14.50, 21.40, 0.022, 0.032, mats["rug_rose"])
+    # Angled Draped Ceremonial Flags on Brass Finial Poles w/ Horizontal Crossbars (zero flat paddles!)
     for fpu, fmat in [(3.65, mats["dz_rose"]), (11.55, mats["dz_green"])]:
-        mb_study.add_cyl_z(fpu, 23.15, 0.024, 0.09, 0.16, mats["brass"], segs=12)
-        mb_study.add_cyl_z(fpu, 23.15, 0.095, 2.65, 0.018, mats["brass"], segs=10)
-        mb_study.add_box(fpu - 0.16, fpu + 0.16, 23.09, 23.12, 1.45, 2.52, fmat)
+        mb_study.add_cyl_z(fpu, 23.15, 0.024, 0.095, 0.16, mats["brass"], segs=14, r_top=0.11)
+        mb_study.add_cyl_z(fpu, 23.15, 0.100, 2.58, 0.018, mats["brass"], segs=10)
+        mb_study.add_cyl_z(fpu, 23.15, 2.585, 2.78, 0.032, mats["brass"], segs=10, r_top=0.004)  # spear finial!
+        mb_study.add_cyl_u(fpu - 0.28, fpu + 0.28, 23.10, 2.48, 0.014, mats["brass"], segs=8)   # crossbar!
+        for k_f, (du_f, dv_f, ang_f) in enumerate([(-0.16, 23.06, 12.0), (0.0, 23.02, -8.0), (0.16, 23.06, 12.0)]):
+            mb_study.add_rot_box(fpu + du_f, dv_f, 1.88, 0.12, 0.020, 1.14, ang_f, fmat)
+    # Articulated Walnut Chapter Lectern w/ Recessed Oak Panel, Brass Emblem & Chrome Gooseneck Mic!
     mb_study.add_box(7.15, 8.05, 21.80, 22.40, 0.024, 1.18, mats["walnut"])
+    mb_study.add_box(7.24, 7.96, 21.775, 21.795, 0.16, 1.06, mats["oak"])
+    mb_study.add_box(7.44, 7.76, 21.755, 21.770, 0.62, 0.92, mats["brass"])
     mb_study.add_box(7.05, 8.15, 21.72, 22.48, 1.184, 1.25, mats["oak"])
-    for row_v in (19.4, 17.6, 15.8):
-        for cu in (3.2, 4.9, 6.6, 8.6, 10.3, 12.0):
+    mb_study.add_cyl_z(7.82, 21.96, 1.255, 1.48, 0.009, mats["chrome"], segs=8)
+    mb_study.add_cyl_z(7.82, 21.96, 1.484, 1.54, 0.022, mats["iron_black"], segs=10)
+    # Neat Symmetrical Ceremonial Seating Rows flanking the rose aisle runner!
+    for row_v in (19.6, 17.8, 16.0):
+        for cu in (3.4, 4.9, 6.2, 9.0, 10.3, 11.8):
             add_curved_chair(mb_study, cu, row_v, 0.024, 0.0, mats["dz_green"], mats["oak"])
     _add_chandelier(mb_study, 7.6, 18.6, Z_L1_CEIL, mats, drop=0.60)
     for cu in (4.5, 11.2):

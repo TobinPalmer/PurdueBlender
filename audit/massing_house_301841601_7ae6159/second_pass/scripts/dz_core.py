@@ -567,9 +567,9 @@ def build_materials():
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (2.4, 2.4, 2.4)
     nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
     brk = nt.nodes.new("ShaderNodeTexBrick"); brk.offset = 0.5
-    brk.inputs["Color1"].default_value = (0.31, 0.22, 0.13, 1.0)
-    brk.inputs["Color2"].default_value = (0.21, 0.14, 0.082, 1.0)
-    brk.inputs["Mortar"].default_value = (0.44, 0.39, 0.32, 1.0)
+    brk.inputs["Color1"].default_value = (0.24, 0.16, 0.088, 1.0)
+    brk.inputs["Color2"].default_value = (0.155, 0.10, 0.055, 1.0)
+    brk.inputs["Mortar"].default_value = (0.36, 0.31, 0.25, 1.0)
     brk.inputs["Scale"].default_value = 3.2; brk.inputs["Mortar Size"].default_value = 0.022
     brk.inputs["Brick Width"].default_value = 0.52; brk.inputs["Row Height"].default_value = 0.18
     nt.links.new(mp.outputs["Vector"], brk.inputs["Vector"])
@@ -585,9 +585,9 @@ def build_materials():
     nt = m_rf.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     tc = nt.nodes.new("ShaderNodeTexCoord"); brk = nt.nodes.new("ShaderNodeTexBrick"); brk.offset = 0.5
-    brk.inputs["Color1"].default_value = (0.145, 0.135, 0.125, 1.0)
-    brk.inputs["Color2"].default_value = (0.105, 0.098, 0.092, 1.0)
-    brk.inputs["Mortar"].default_value = (0.06, 0.056, 0.052, 1.0)
+    brk.inputs["Color1"].default_value = (0.068, 0.058, 0.050, 1.0)
+    brk.inputs["Color2"].default_value = (0.042, 0.036, 0.031, 1.0)
+    brk.inputs["Mortar"].default_value = (0.025, 0.022, 0.020, 1.0)
     brk.inputs["Scale"].default_value = 5.5; brk.inputs["Mortar Size"].default_value = 0.028
     brk.inputs["Brick Width"].default_value = 0.65; brk.inputs["Row Height"].default_value = 0.24
     nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
@@ -639,10 +639,22 @@ def build_materials():
         nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"]); mats[key] = m
 
-    # 5. Core Exterior & Interior Materials
+    # 5. Core Exterior & Interior Materials (incl. coursed landscape retaining block & emerald bankers glass!)
     mats["trim_white"]   = make_pbr("DZ_Trim_White", (0.90, 0.89, 0.86), rough=0.34)
     mats["limestone"]    = make_pbr("DZ_Limestone", (0.76, 0.72, 0.64), rough=0.68, noise=18.0, bump=0.06)
-    mats["stone_wall"]   = make_pbr("DZ_Retaining_Stone", (0.30, 0.23, 0.16), rough=0.82, noise=26.0, bump=0.18)
+    m_st = bpy.data.materials.new("DZ_Retaining_Stone"); m_st.use_nodes = True
+    nt = m_st.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); brk = nt.nodes.new("ShaderNodeTexBrick"); brk.offset = 0.5
+    brk.inputs["Color1"].default_value = (0.34, 0.27, 0.20, 1.0); brk.inputs["Color2"].default_value = (0.22, 0.17, 0.12, 1.0)
+    brk.inputs["Mortar"].default_value = (0.12, 0.10, 0.08, 1.0); brk.inputs["Scale"].default_value = 3.8
+    brk.inputs["Mortar Size"].default_value = 0.030; brk.inputs["Brick Width"].default_value = 0.65; brk.inputs["Row Height"].default_value = 0.26
+    nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.40; bp.inputs["Distance"].default_value = 0.015
+    nt.links.new(brk.outputs["Fac"], bp.inputs["Height"]); bsdf.inputs["Roughness"].default_value = 0.86
+    nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"]); mats["stone_wall"] = m_st
+    mats["emerald_glass"] = make_pbr("DZ_Bankers_EmeraldGlass", (0.04, 0.34, 0.14), rough=0.14, coat=0.85, emit=0.55)
     mats["iron_black"]   = make_pbr("DZ_WroughtIron_Black", (0.055, 0.058, 0.062), rough=0.34, metal=0.82)
     mats["granite_blk"]  = make_pbr("DZ_Granite_Black", (0.04, 0.042, 0.046), rough=0.16, coat=0.55)
     mats["concrete"]     = make_pbr("DZ_Concrete_Walk", (0.64, 0.62, 0.58), rough=0.76, noise=16.0, bump=0.06)
@@ -674,20 +686,22 @@ def build_materials():
     mats["led_warm"]     = make_pbr("DZ_Lamp_WarmGlow", (0.99, 0.94, 0.82), rough=0.20, emit=2.6)
     mats["hearth_glow"]  = make_pbr("DZ_Hearth_Embers", (0.96, 0.42, 0.08), rough=0.40, emit=3.4)
 
-    # 6. Pack all 12 crisp 2x-supersampled RGBA textures
+    # 6. Pack all 14 crisp 2x-supersampled RGBA textures
     for key, fname, rough, emit in [
-        ("tex_monument",  "DZ_Monument_Sign_Tex.png",     0.22, 0.0),
-        ("tex_welcome",   "DZ_Welcome_Sign_Tex.png",      0.42, 0.0),
-        ("tex_crest",     "DZ_Limestone_Crest_Tex.png",   0.65, 0.0),
-        ("tex_medallion", "DZ_Floor_Medallion_Tex.png",   0.22, 0.0),
-        ("tex_composite", "DZ_Chapter_Composite_Tex.png", 0.32, 0.0),
-        ("tex_heraldic",  "DZ_Heraldic_Crest_Tex.png",    0.34, 0.0),
-        ("tex_banner",    "DZ_Ritual_Banner_Tex.png",     0.72, 0.0),
-        ("tex_study",     "DZ_Study_Board_Tex.png",       0.30, 0.0),
-        ("tex_dining",    "DZ_Dining_Art_Tex.png",        0.38, 0.0),
-        ("tex_bedart",    "DZ_Bedroom_Art_Tex.png",       0.38, 0.0),
-        ("tex_laptop",    "DZ_Laptop_Screen_Tex.png",     0.18, 0.95),
-        ("tex_tv",        "DZ_TV_Screen_Tex.png",         0.18, 0.90),
+        ("tex_monument",      "DZ_Monument_Sign_Tex.png",      0.22, 0.0),
+        ("tex_welcome",       "DZ_Welcome_Sign_Tex.png",       0.42, 0.0),
+        ("tex_crest",         "DZ_Limestone_Crest_Tex.png",    0.65, 0.0),
+        ("tex_medallion",     "DZ_Floor_Medallion_Tex.png",    0.22, 0.0),
+        ("tex_composite",     "DZ_Chapter_Composite_Tex.png",  0.32, 0.0),
+        ("tex_heraldic",      "DZ_Heraldic_Crest_Tex.png",     0.34, 0.0),
+        ("tex_banner",        "DZ_Ritual_Banner_Tex.png",      0.72, 0.0),
+        ("tex_study",         "DZ_Study_Board_Tex.png",        0.30, 0.0),
+        ("tex_dining",        "DZ_Dining_Art_Tex.png",         0.38, 0.0),
+        ("tex_dining_campus", "DZ_Dining_Campus_Art_Tex.png",  0.38, 0.0),
+        ("tex_sheet_music",   "DZ_Sheet_Music_Tex.png",        0.45, 0.0),
+        ("tex_bedart",        "DZ_Bedroom_Art_Tex.png",        0.38, 0.0),
+        ("tex_laptop",        "DZ_Laptop_Screen_Tex.png",      0.18, 0.95),
+        ("tex_tv",            "DZ_TV_Screen_Tex.png",          0.18, 0.90),
     ]:
         img = bpy.data.images.load(str(TEX_DIR / fname), check_existing=True)
         img.pack()

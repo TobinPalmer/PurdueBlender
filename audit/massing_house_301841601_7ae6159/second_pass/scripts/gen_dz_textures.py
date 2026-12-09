@@ -117,37 +117,37 @@ def main():
     draw_centered(dr, 815, "ESTABLISHED 1988  •  825 HILLTOP DRIVE", fnt(FONT_REG, 36), (118, 96, 78, 255), W)
     save_2x(im, "DZ_Heraldic_Crest_Tex.png", 700, 500)
 
-    # 7. Chapter / Ritual Room Banner
+    # 7. Chapter / Ritual Room Banner (generous inset inside double gold/rose border!)
     W, H = 1800, 720
     im = Image.new("RGBA", (W, H), (30, 96, 58, 255))
     dr = ImageDraw.Draw(im)
     dr.rectangle([40, 40, W - 40, H - 40], outline=(218, 186, 114, 255), width=12)
     dr.rectangle([66, 66, W - 66, H - 66], outline=(228, 120, 162, 255), width=6)
-    draw_centered(dr, 135, "Δ Ζ   •   DELTA ZETA   •   Δ Ζ", fnt(FONT_SERIF, 114), (248, 244, 238, 255), W)
-    draw_centered(dr, 330, "XI OMEGA CHAPTER  —  PURDUE UNIVERSITY", fnt(FONT_BOLD, 60), (244, 188, 210, 255), W)
-    draw_centered(dr, 460, "LOVE THAT IS EVER STEADFAST  •  FOUNDED 1902", fnt(FONT_SERIF, 48), (226, 198, 132, 255), W)
+    draw_centered(dr, 150, "ΔΖ  •  DELTA ZETA  •  ΔΖ", fnt(FONT_SERIF, 86), (248, 244, 238, 255), W)
+    draw_centered(dr, 330, "XI OMEGA CHAPTER  —  PURDUE UNIVERSITY", fnt(FONT_BOLD, 54), (244, 188, 210, 255), W)
+    draw_centered(dr, 455, "LOVE THAT IS EVER STEADFAST  •  FOUNDED 1902", fnt(FONT_SERIF, 44), (226, 198, 132, 255), W)
     save_2x(im, "DZ_Ritual_Banner_Tex.png", 900, 360)
 
-    # 8. Academic Study Library Board
+    # 8. Academic Study Library Board (clean column spacing & generous right margin inside border!)
     W, H = 1600, 900
     im = Image.new("RGBA", (W, H), (248, 248, 246, 255))
     dr = ImageDraw.Draw(im)
     dr.rectangle([38, 38, W - 38, 170], fill=(198, 74, 122, 255))
-    draw_centered(dr, 66, "XI OMEGA ACADEMIC STUDY CENTER", fnt(FONT_BOLD, 66), (255, 255, 255, 255), W)
+    draw_centered(dr, 68, "XI OMEGA ACADEMIC STUDY CENTER", fnt(FONT_BOLD, 60), (255, 255, 255, 255), W)
     dr.rectangle([38, 188, W - 38, H - 38], outline=(38, 108, 64, 255), width=8)
     lines = [
         ("QUIET STUDY HOURS:", "SUN–THU  6:00 PM – 11:00 PM"),
-        ("CHAPTER GPA GOAL:", "3.55+  •  DEAN'S LIST HONORS"),
-        ("TUTORING GROUPS:", "CHEM 115  •  MA 161  •  CS 180  •  BIOL 203"),
-        ("PHILANTHROPY:", "STARKEY HEARING FOUNDATION  •  SERIOUSFUN"),
-        ("UPCOMING EVENTS:", "CHAPTER MEETING SUN 6PM  •  ROSE FORMAL"),
+        ("CHAPTER GPA GOAL:",  "3.55+  •  DEAN'S LIST HONORS"),
+        ("TUTORING GROUPS:",   "CHEM 115 • MA 161 • CS 180 • BIOL 203"),
+        ("PHILANTHROPY:",      "STARKEY HEARING • SERIOUSFUN"),
+        ("UPCOMING EVENTS:",   "CHAPTER SUN 6PM • ROSE FORMAL"),
     ]
     for i, (k, v) in enumerate(lines):
-        yy = 240 + i * 116
-        dr.text((95, yy), k, font=fnt(FONT_BOLD, 44), fill=(32, 98, 58, 255))
-        dr.text((620, yy), v, font=fnt(FONT_REG, 42), fill=(52, 54, 58, 255))
+        yy = 248 + i * 116
+        dr.text((84, yy), k, font=fnt(FONT_BOLD, 34), fill=(32, 98, 58, 255))
+        dr.text((575, yy), v, font=fnt(FONT_REG, 32), fill=(52, 54, 58, 255))
         if i < len(lines) - 1:
-            dr.line([90, yy + 76, W - 90, yy + 76], fill=(214, 218, 214, 255), width=3)
+            dr.line([82, yy + 72, W - 82, yy + 72], fill=(214, 218, 214, 255), width=3)
     save_2x(im, "DZ_Study_Board_Tex.png", 800, 450)
 
     # 9. Dining Hall Botanical Rose Art
@@ -202,6 +202,49 @@ def main():
     draw_centered(dr, 405, "SUNDAY CHAPTER 6:00 PM  •  STUDY TABLES 7:00 PM", fnt(FONT_BOLD, 38), (244, 240, 232, 255), W)
     draw_centered(dr, 475, "BOILERMAKER PHILANTHROPY WEEK  •  825 HILLTOP DR", fnt(FONT_REG, 36), (222, 206, 164, 255), W)
     save_2x(im, "DZ_TV_Screen_Tex.png", 640, 360)
+
+    # 13. Unique Grand Dining Hall Heritage Watercolor ("PURDUE BELL TOWER & HILLTOP")
+    W, H = 1400, 900
+    im = Image.new("RGBA", (W, H), (242, 238, 228, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([42, 42, W - 42, H - 42], outline=(182, 152, 86, 255), width=12)
+    # Soft pastel sky & Purdue Bell Tower silhouette framed by golden autumn trees
+    dr.rectangle([86, 86, W - 86, 610], fill=(186, 212, 230, 255))
+    dr.rectangle([86, 560, W - 86, 700], fill=(116, 152, 98, 255))
+    # Iconic Purdue Bell Tower center silhouette
+    cx = W // 2
+    dr.rectangle([cx - 58, 160, cx + 58, 620], fill=(164, 96, 68, 255), outline=(112, 62, 42, 255), width=4)
+    dr.rectangle([cx - 68, 145, cx + 68, 175], fill=(216, 204, 182, 255))
+    dr.rectangle([cx - 32, 205, cx + 32, 315], fill=(238, 232, 218, 255))
+    dr.ellipse([cx - 28, 345, cx + 28, 401], fill=(246, 242, 232, 255), outline=(44, 42, 40, 255), width=5)
+    for tx, ty, tr, col in [(280, 480, 110, (78, 128, 72, 255)), (440, 505, 90, (214, 158, 68, 255)),
+                            (960, 505, 95, (210, 118, 148, 255)), (1120, 480, 115, (68, 118, 66, 255))]:
+        dr.rectangle([tx - 12, ty + 60, tx + 12, 640], fill=(106, 78, 56, 255))
+        dr.ellipse([tx - tr, ty - tr, tx + tr, ty + tr], fill=col)
+    draw_centered(dr, 735, "PURDUE UNIVERSITY  •  WEST LAFAYETTE", fnt(FONT_SERIF, 48), (62, 54, 48, 255), W)
+    save_2x(im, "DZ_Dining_Campus_Art_Tex.png", 700, 450)
+
+    # 14. Printed Musical Sheet Music for Baby Grand Piano ("HAIL PURDUE!")
+    W, H = 1024, 640
+    im = Image.new("RGBA", (W, H), (250, 247, 238, 255))
+    dr = ImageDraw.Draw(im)
+    dr.line([W // 2, 24, W // 2, H - 24], fill=(190, 184, 170, 255), width=4)
+    draw_centered(dr, 32, "HAIL PURDUE!  •  XI OMEGA CHAPTER", fnt(FONT_SERIF, 32), (34, 32, 30, 255), W // 2)
+    draw_centered(dr, 32, "ALLEGRO MAESTOSO", fnt(FONT_SERIF, 28), (34, 32, 30, 255), W + W // 2)
+    for page_x in (48, W // 2 + 40):
+        pw = W // 2 - 88
+        for st in range(4):
+            y0 = 105 + st * 124
+            for ln in range(5):
+                dr.line([page_x, y0 + ln * 14, page_x + pw, y0 + ln * 14], fill=(42, 42, 44, 255), width=2)
+            for bx in (0, pw // 3, (2 * pw) // 3, pw):
+                dr.line([page_x + bx, y0, page_x + bx, y0 + 56], fill=(42, 42, 44, 255), width=3)
+            for ni in range(9):
+                nx = page_x + 32 + ni * ((pw - 56) // 9)
+                ny = y0 + ((st * 3 + ni * 2) % 5) * 14
+                dr.ellipse([nx - 8, ny - 6, nx + 8, ny + 6], fill=(28, 28, 30, 255))
+                dr.line([nx + 7, ny, nx + 7, ny - 38], fill=(28, 28, 30, 255), width=3)
+    save_2x(im, "DZ_Sheet_Music_Tex.png", 512, 320)
 
 
 if __name__ == "__main__":

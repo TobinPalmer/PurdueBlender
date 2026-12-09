@@ -272,8 +272,8 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
 
     # 12 Interior Review Shots (every single L1 + L2 + L3 signature room!)
     int_shots = [
-        ("int_01_rotunda_grand_stair",    uvz(  9.8,  -3.9,  1.85), uvz(  7.6,   0.8, 2.35), 19.0),
-        ("int_02_rotunda_balcony_view",   uvz( 13.5,   1.9,  5.05), uvz(  8.4,  -5.4, 2.75), 20.0),
+        ("int_01_rotunda_grand_stair",    uvz( 11.6,  -3.4,  2.35), uvz(  7.5,  -2.2, 1.55), 16.0),
+        ("int_02_rotunda_balcony_view",   uvz( 13.0,   2.2,  5.20), uvz(  8.0,  -4.4, 1.85), 18.0),
         ("int_03_parlor_fireplace_crest", uvz( -4.2,  -4.5,  1.65), uvz(  3.8,  -0.6, 1.55), 21.0),
         ("int_04_parlor_piano_lounge",    uvz(  2.8,  -7.5,  1.60), uvz( -3.6,  -9.6, 1.15), 22.0),
         ("int_05_grand_dining_hall",      uvz( -7.8,   2.4,  1.80), uvz(-16.5,  -6.2, 1.25), 20.0),
@@ -283,7 +283,7 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
         ("int_09_l2_sorority_suite_se",   uvz(  9.6,   4.3,  4.95), uvz( 13.6,   7.6, 4.35), 20.0),
         ("int_10_l2_corridor_gallery",    uvz(  7.6,   4.5,  4.95), uvz(  7.6,  19.0, 4.75), 22.0),
         ("int_11_l2_communal_bathroom",   uvz(  9.1,  11.4,  4.90), uvz( 12.6,  13.4, 4.35), 17.5),
-        ("int_12_l3_attic_gable_loft",    uvz(  6.0,   8.2,  8.10), uvz(  8.0,  14.2, 7.45), 20.0),
+        ("int_12_l3_attic_gable_loft",    uvz(  6.4,   9.7,  7.95), uvz(  7.9,  14.5, 7.35), 20.0),
     ]
 
     if mode in ("ext", "all"):
@@ -330,7 +330,7 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
                         bmesh.ops.delete(bm, geom=dels, context='FACES')
                         bm.to_mesh(o.data)
                     bm.free()
-            look_at_camera(sc, co, uvz(-9.5, 4.5, 58.0), uvz(-9.5, 4.5, 0.0), ortho_scale=68.0)
+            look_at_camera(sc, co, uvz(-10.5, 1.5, 68.0), uvz(-10.5, 1.5, 0.0), ortho_scale=84.0)
             sc.render.filepath = str(renders_dir / f"{name}.png")
             t0 = time.time(); bpy.ops.render.render(write_still=True)
             print(f"  rendered {name}.png ({time.time()-t0:.1f}s)")

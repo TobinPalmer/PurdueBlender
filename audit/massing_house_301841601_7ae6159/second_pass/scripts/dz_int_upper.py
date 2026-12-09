@@ -109,8 +109,8 @@ def build_interior_upper(coll, root_obj, mats):
     for xu in (-25.0, -15.0, -5.0):
         mb_shell.add_box(xu - 0.06, xu + 0.06, -12.56, -5.54, zf + GAP, Z_L2_CEIL - GAP, mats["drywall"])
         mb_shell.add_box(xu - 0.06, xu + 0.06, -3.26, 3.62, zf + GAP, Z_L2_CEIL - GAP, mats["drywall"])
-    # Wall separating West Wing from Rotunda Balcony (U = 4.40) w/ wide framed balcony portal!
-    add_wall_v(mb_shell, 4.34, 4.46, -10.20, 3.62, zf + GAP, Z_L2_CEIL - GAP, mats["drywall"],
+    # Wall separating West Wing from Rotunda Balcony (U = 4.40, sealed to V=-11.08!) w/ wide framed balcony portal!
+    add_wall_v(mb_shell, 4.34, 4.46, -11.08, 3.62, zf + GAP, Z_L2_CEIL - GAP, mats["drywall"],
                openings=[(1.3, 2.9, zf + GAP, zf + 2.35)])
     _add_door_casing_v(mb_shell, 4.32, 4.48, 1.3, 2.9, zf + GAP, zf + 2.35, mats)
 
@@ -241,13 +241,24 @@ def build_interior_upper(coll, root_obj, mats):
     mb_bath.add_cyl_v(12.44, 13.90, 14.85, zf + 0.88, 0.020, mats["chrome"], segs=10)  # ADA side grab bar
     mb_bath.add_box(12.38, 12.48, 14.12, 14.30, zf + 0.62, zf + 0.74, mats["stainless"])# TP dispenser!
 
-    # Tiled Sorority Walk-in Shower Stall in NE Corner (U = 13.50..15.68, V = 13.68..15.10)
+    # Prominently visible Brushed Stainless Paper Towel Dispenser & Grounded Waste Bin on East Pier (between windows!)
+    mb_bath.add_box(15.56, 15.70, 11.98, 12.42, zf + 1.15, zf + 1.58, mats["stainless"])
+    mb_bath.add_box(15.54, 15.558, 12.06, 12.34, zf + 1.16, zf + 1.22, mats["iron_black"])  # towel slot!
+    mb_bath.add_box(15.38, 15.68, 11.98, 12.42, zf + 0.004, zf + 0.64, mats["stainless"])
+    mb_bath.add_box(15.42, 15.64, 12.02, 12.38, zf + 0.644, zf + 0.66, mats["iron_black"])  # bin rim!
+
+    # Tiled Sorority Walk-in Shower Stall in NE Corner (U = 13.50..15.68, V = 13.68..15.10) w/ Curtain, Valve & Showerhead!
     mb_bath.add_box(13.50, 15.68, 13.68, 15.10, zf + 0.004, zf + 0.12, mats["porcelain"])
     mb_bath.add_cyl_z(14.59, 14.39, zf + 0.122, zf + 0.128, 0.055, mats["chrome"], segs=14)
     mb_bath.add_box(13.44, 13.50, 13.68, 15.10, zf + 0.125, zf + 2.15, mats["subway_tile"])
-    mb_bath.add_cyl_u(13.52, 15.66, 13.72, zf + 2.08, 0.016, mats["chrome"], segs=10)
-    mb_bath.add_cyl_v(14.59, 14.86, 15.10, zf + 2.05, 0.020, mats["chrome"], segs=10)
-    mb_bath.add_cyl_z(14.59, 14.84, zf + 1.98, zf + 2.025, 0.055, mats["chrome"], segs=16, r_top=0.02)
+    mb_bath.add_cyl_u(13.52, 15.66, 13.72, zf + 2.08, 0.020, mats["chrome"], segs=10)
+    # Softly pleated white-blush shower curtain neatly drawn to right side of rod (clearly visible in int_11!)
+    for k_c, cu_c in enumerate([15.16, 15.34, 15.52]):
+        mb_bath.add_rot_box(cu_c, 13.72, zf + 1.12, 0.16, 0.024, 1.88, 14.0 if k_c % 2 == 0 else -14.0, mats["fabric_cream"])
+    # Chrome shower mixing valve + angled shower arm + rainfall showerhead clearly visible on North tiled wall!
+    mb_bath.add_cyl_v(14.35, 15.05, 15.11, zf + 1.18, 0.075, mats["chrome"], segs=14)
+    mb_bath.add_cyl_v(14.35, 14.84, 15.11, zf + 2.04, 0.022, mats["chrome"], segs=10)
+    mb_bath.add_cyl_z(14.35, 14.82, zf + 1.94, zf + 2.015, 0.075, mats["chrome"], segs=16, r_top=0.025)
 
     # =========================================================================
     # 4. FINISHED L3 ATTIC GABLE STUDY LOFTS (Z = Z_L3_FLR=6.50, Cathedral Ceiling & Beams!)
@@ -269,7 +280,7 @@ def build_interior_upper(coll, root_obj, mats):
     mb_attic.add_quad_uv((3.68, 20.37, 7.95), (11.62, 20.37, 7.95), (9.65, 20.37, 9.35), (5.65, 20.37, 9.35), mats["drywall"])
     mb_attic.add_quad_uv((11.62, 4.13, 7.95), (3.68, 4.13, 7.95), (5.65, 4.13, 9.35), (9.65, 4.13, 9.35), mats["drywall"])
     for bv in (7.5, 11.0, 14.5, 18.0):
-        mb_attic.add_box(5.60, 9.70, bv - 0.08, bv + 0.08, 9.04, 9.18, mats["oak"])
+        mb_attic.add_box(5.20, 10.10, bv - 0.08, bv + 0.08, 9.00, 9.14, mats["oak"])
     for pv in (9.2, 12.8, 16.4):
         mb_attic.add_cyl_z(7.65, pv, 8.68, 9.345, 0.014, mats["brass"], segs=8)
         mb_attic.add_cyl_z(7.65, pv, 8.42, 8.675, 0.145, mats["led_warm"], segs=16, r_top=0.115)

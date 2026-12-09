@@ -157,9 +157,10 @@ def build_exterior(coll, root_obj, mats):
     _add_dual_v(mb_brk, mb_int_w, U_SE_SW, -1, V_S_MIN + T_BRK + GAP, -11.35, 0.0, Z_EAVE, mats)
     # Exact watertight brick + interior drywall connector closures sealing BOTH SE shoulders (0 gap, 0 SAT, 0 raw brick indoors!)
     mb_brk.add_box(13.558, 13.695, -3.24, V_E_S - GAP, 0.0, Z_EAVE - 0.15, mats["brick"], 0.52)
-    mb_int_w.add_box(13.34, 13.435, -2.47, V_E_S + T_TOT, 0.025, Z_L2_CEIL - GAP, mats["drywall"], 0.5)
+    mb_int_w.add_box(13.34, 13.435, -3.116, V_E_S + T_TOT, 0.025, Z_L2_CEIL - GAP, mats["drywall"], 0.5)
+    mb_int_w.add_box(13.24, 13.31, -3.160, -3.100, 0.025, Z_L2_CEIL - GAP, mats["trim_white"], 0.5)  # clean corner casing!
     mb_brk.add_box(U_SE_SW + GAP, 5.55, -11.39, -11.258, 0.0, Z_EAVE - 0.15, mats["brick"], 0.52)
-    mb_int_w.add_box(U_SE_SW + GAP, 4.775, -11.185, -11.09, 0.025, Z_L2_CEIL - GAP, mats["drywall"], 0.5)
+    mb_int_w.add_box(U_SE_SW + GAP, 5.36, -11.185, -11.09, 0.025, Z_L2_CEIL - GAP, mats["drywall"], 0.5)
     mb_trim.add_box(13.44, U_E_MAX + 0.03, V_E_S - 0.30, V_E_S - 0.04, Z_EAVE - 0.14, Z_EAVE + 0.02, mats["trim_white"])
     mb_trim.add_box(U_SE_SW + 0.04, U_SE_SW + 0.30, V_S_MIN - 0.30, -11.395, Z_EAVE - 0.14, Z_EAVE + 0.02, mats["trim_white"])
 
@@ -177,7 +178,9 @@ def build_exterior(coll, root_obj, mats):
     for ex0, ex1, z_spans in ent_cols:
         for za, zb in z_spans:
             _add_ent_box(mb_brk, ex0, ex1, -0.18, 0.0, za, zb, mats["brick"], 0.52)
-            _add_ent_box(mb_int_w, ex0 + 0.04, ex1 - 0.04, -0.285, -0.185, max(0.025, za), min(Z_ENT_EAVE - 0.05, zb), mats["drywall"], 0.5)
+            _add_ent_box(mb_int_w, ex0 + 0.006, ex1 - 0.006, -0.285, -0.185, max(0.025, za), min(Z_ENT_EAVE - 0.05, zb), mats["drywall"], 0.5)
+    # White interior transom/jamb reveal trim inside recessed vestibule doorway (seals header brick in int_02!)
+    _add_ent_box(mb_trim, -1.04, 1.04, -1.35, -1.255, 4.02, 4.115, mats["trim_white"])
 
     # Recessed Arch Vestibule Box (ey = -1.15..-0.19) + SMOOTH 24-SEG CURVED SEMICIRCULAR BRICK ARCH + INTERIOR DRYWALL LINER!
     _add_ent_box(mb_brk, -1.75, -1.58, -1.15, -0.19, 0.92, 5.595, mats["brick"], 0.52)
@@ -268,9 +271,9 @@ def build_exterior(coll, root_obj, mats):
                 _add_ent_quad(mb_glass, (px0, -0.11, za), (px1, -0.11, za), (px1, -0.11, zb), (px0, -0.11, zb), mats["glass"])
         _add_ent_box(mb_trim, wx0 - 0.04, wx1 + 0.04, 0.004, 0.065, 1.98, 2.04, mats["limestone"])
 
-    # Side return walls of SE Entrance Pavilion closing cleanly outside main corners (zero intrusion into interior!)
-    _add_ent_box(mb_brk, -5.66, -5.504, -1.08, 0.0, 0.0, Z_ENT_EAVE, mats["brick"], 0.52)
-    _add_ent_box(mb_brk,  5.504,  5.66, -1.08, 0.0, 0.0, Z_ENT_EAVE, mats["brick"], 0.52)
+    # Side corner trim returns flush with outer SE brick wall (ey = -0.18..0.0 -> ZERO brick protruding inside Rotunda!)
+    _add_ent_box(mb_brk, -5.66, -5.504, -0.18, 0.0, 0.0, Z_ENT_EAVE, mats["brick"], 0.52)
+    _add_ent_box(mb_brk,  5.504,  5.66, -0.18, 0.0, 0.0, Z_ENT_EAVE, mats["brick"], 0.52)
 
     # =========================================================================
     # 3. WATERTIGHT SHARED-VERTEX MULTI-GABLE SHINGLE ROOFS, 5 CROSS-GABLES & CHIMNEY
@@ -436,13 +439,21 @@ def build_exterior(coll, root_obj, mats):
             mb_site.add_cyl_z(bu, bv, 0.724, 0.82, 0.082, mats["led_warm"], segs=12)
             mb_site.add_cyl_z(bu, bv, 0.824, 0.88, 0.088, mats["iron_black"], segs=12)
 
-    # Iconic Black-Granite & Limestone "XI OMEGA CHAPTER / Delta Zeta / 825" Monument Sign on Right Retaining Wall (sv_01, sv_08, sv_09!)
-    _add_ent_box(mb_site, 2.40, 7.60, 4.80, 8.20, -0.02, 0.56, mats["stone_wall"], 0.6)
-    _add_ent_box(mb_site, 2.46, 7.54, 4.86, 8.14, 0.564, 0.62, mats["gravel"])
-    _add_ent_box(mb_site, 3.65, 5.35, 6.25, 6.75, 0.624, 2.52, mats["limestone"])
+    # Iconic Black-Granite & Limestone "XI OMEGA CHAPTER / Delta Zeta / 825" Monument Sign on 4-Course Stacked Retaining Wall (sv_01, sv_08, sv_09!)
+    for ti in range(4):
+        ins = ti * 0.018
+        zt0 = -0.02 + ti * 0.144
+        zt1 = zt0 + 0.138
+        _add_ent_box(mb_site, 2.38 + ins, 7.62 - ins, 4.78 + ins, 8.22 - ins, zt0, zt1, mats["stone_wall"], 0.85)
+    _add_ent_box(mb_site, 2.40, 7.60, 4.80, 8.20, 0.556, 0.606, mats["limestone"])  # retaining wall cap coping!
+    _add_ent_box(mb_site, 2.52, 7.48, 4.92, 8.08, 0.610, 0.635, mats["gravel"])     # river-gravel planter bed!
+    _add_ent_box(mb_site, 3.65, 5.35, 6.25, 6.75, 0.640, 2.52, mats["limestone"])
     _add_ent_box(mb_site, 3.55, 5.45, 6.20, 6.80, 2.524, 2.66, mats["limestone"])
     _add_ent_box(mb_site, 3.85, 5.15, 6.754, 6.81, 0.72, 2.44, mats["granite_blk"])
     _add_ent_quad(mb_site, (3.88, 6.816, 0.76), (5.12, 6.816, 0.76), (5.12, 6.816, 2.40), (3.88, 6.816, 2.40), mats["tex_monument"])
+    for idx_m, (mx, my) in enumerate([(2.98, 6.50), (6.10, 6.50), (6.95, 6.45)]):
+        su, sv = ent_uv(mx, my)
+        add_shrub(mb_fol, su, sv, 0.638, 0.44, 0.56, mats["bark"], mats["leaf_green"], seed=idx_m + 61)
 
     # Iconic White Wood-Framed Rose-Pink "Delta Zeta" Welcome Sign on Left Side of Upper Terrace (sv_01, sv_08!)
     _add_ent_box(mb_site, -4.60, -2.50, 3.55, 3.65, 0.0, 1.98, mats["trim_white"])
