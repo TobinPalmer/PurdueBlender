@@ -1,0 +1,48 @@
+{
+  "asset_id": "massing_purdue_fire_department_520430b",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_purdue_fire_department_520430b.blend",
+  "blend_bytes": 2196229,
+  "blend_sha256": "416254a14beeb48c7318d2c1a356b30df35ec8cdb2591f577f6b777a219e3d80",
+  "blend_mtime": 1796814021.5736887,
+  "PASS_ALL": true,
+  "scenes": [
+    "Building_massing_purdue_fire_department_520430b"
+  ],
+  "expected_scene": "Building_massing_purdue_fire_department_520430b",
+  "collections": [
+    "Asset_massing_purdue_fire_department_520430b"
+  ],
+  "root_found": true,
+  "mesh_count": 15,
+  "vert_count": 88518,
+  "poly_count": 31644,
+  "light_count": 22,
+  "bad_lights": [],
+  "image_count": 12,
+  "unpacked_images": [],
+  "cameras": [],
+  "fonts": [],
+  "external_libs": [],
+  "strays": [],
+  "bounds_local_m": {
+    "x": [
+      -19.8963,
+      19.5963
+    ],
+    "y": [
+      -19.5963,
+      19.6026
+    ],
+    "z": [
+      -0.025,
+      9.02
+    ]
+  },
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_total_panes": 63,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": []
+}
