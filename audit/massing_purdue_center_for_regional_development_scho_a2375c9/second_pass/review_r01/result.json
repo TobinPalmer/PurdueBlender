@@ -1,0 +1,297 @@
+{
+  "building_id": "massing_purdue_center_for_regional_development_scho_a2375c9",
+  "building_name": "Purdue Center for Regional Development — Schowe House (SCHO, 1341 Northwestern Ave, GIS FID 295, R219)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend",
+  "asset_sha256": "2bfdb8d64cdecc67e0ca8b9766ec239d1dace1031369229cb16cef2871e0b6df",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T23:14:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 5.8,
+  "exterior_score": 7.8,
+  "interior_score": 5.8,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.75,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-3: 1990 West carriage garage doors have featureless flat brown lower panels and overly bright green-tinted glass lites (05_ext); NE Norway spruce presses directly into the 1F/2F NE windows (01_ext, 04_ext, 11_int, 19_int) and overlaps 'S' on the SCHOWE HOUSE monument sign (04_ext)."
+        }
+      ],
+      "notes": "Dark-bronze multi-pane Tudor casement/picture windows, twin North slate dormers, limestone arched/portaled NE entry (09_ext), SE recessed corner loggia, and 0/39 blocked exterior glazing look super faithful to pcrd_official_photo_2025.png & gsv_01..07."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.7,
+      "deductions": [
+        {
+          "amount": 0.8,
+          "reason": "EXT-R1-1: All deciduous campus trees, foundation shrubs, and the NE Norway spruce are built from coarse flat-shaded faceted polygonal icosphere/dodecahedron lumps & 16 stacked octagonal discs with visible air gaps (01_ext..10_ext, 11_int); bottom-left shrub in 03_ext sits in empty grass without a mulch bed."
+        }
+      ],
+      "notes": "Outstanding 1929 English Cotswold / Tudor Revival masonry & details: variegated Tudor brick, rough-coursed Indiana limestone corner quoins & entry portal (09_ext), crisp black & Old Gold SCHOWE HOUSE monument sign (10_ext), cedar-brown South & chocolate-brown West horizontal lap siding, and twin tall brick chimneys w/ terracotta flue pots."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.35,
+      "deductions": [
+        {
+          "amount": 0.65,
+          "reason": "EXT-R1-2: Unsealed cross-gable roof intersections leave an open hollow South gable end on the NE wing exposing a bright white flat interior ceiling slab to the sky (07_ext_aerial_se.png center-right), a gaping black/white open triangular wedge in the SE roof valley between South & East cross-gables (02_ext center, 07_ext center-bottom), a vertical sky gap beside the East brick chimney (04_ext), and a hollow triangular peak slit where the West 1990 wing meets the South cross-gable (07_ext top-center)."
+        }
+      ],
+      "notes": "Exact 40-vertex Purdue GIS FID 295 local footprint rotated +20.04 deg CCW and true 2018 3DEP LiDAR steep cross-gable ridge & chimney heights (9.30-9.85 m ridges, 10.50 m chimneys)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.15,
+      "deductions": [
+        {
+          "amount": 0.35,
+          "reason": "EXT-R1-3: Over-bright direct South/SE sun washes out the dark reddish-brown English Tudor brick into pale salmon-pink and blows out the warm-buff Indiana limestone chimney base/quoins into nearly pure white (02_ext, 03_ext, 04_ext, 06_ext), losing the rich deep Tudor contrast seen in gsv_02 & 01_ext."
+        }
+      ],
+      "notes": "Weathered multi-tone grey slate roof shingles, shaded Tudor brick (01_ext, 05_ext, 09_ext), cedar & chocolate wood siding, and Old Gold monument lettering look super crisp."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        {
+          "amount": 0.15,
+          "reason": "EXT-R1-1: 01_ext_hero_ne_drive.png crops the top of the NE Norway spruce right off the top-left edge; also expand audit_scho.py to explicitly report leaked_cameras, leaked_fonts, external_libraries, stray_objects, light visible_glossy, and nan_verts in r02/fresh_open_check.json."
+        }
+      ],
+      "notes": "24/24 strictly post-save PNGs (+43.86s..+717.63s, 0 stale), exact disk SHA-256 match, 0/0 exact 2D-polygon SAT overlaps, 0/39 blocked glazing."
+    }
+  },
+  "interior": {
+    "score": 5.8,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.5,
+        "deductions": [
+          {
+            "amount": 0.85,
+            "reason": "INT-R1-1: Exterior dark grey-slate roof slope & white eave overhang slice straight through the 2F Heritage Gallery ceiling/corridor (19_int upper-right); open vertical wall gap in Kitchenette upper-right exposes raw red exterior brick & dark wall cavity straight up to the ceiling (16_int, 23_cutaway); 1F Foyer oak staircase cuts diagonally across an open framed doorway right behind the mid-steps (12_int, 23_cutaway), plus untrimmed white partition edge & bright white floor-seam sliver in the left Foyer doorway (12_int)."
+          },
+          {
+            "amount": 0.65,
+            "reason": "INT-R1-1: Continuous dark wall-to-ceiling gap slits run along the window walls in 2F South Fellow Suite (20_int, plus raw exterior Indiana limestone quoin poking inside bottom-left corner), 2F East Fellow Suite (21_int), 2F West Collab Room (22_int right edge + floating dark roof-eave corner block), Director's Suite back wall (15_int), and Boardroom ceiling/bay-window recess (14_int)."
+          }
+        ],
+        "notes": "Warm oak plank floors, walnut baseboards/trim, limestone hearth aligned under the South chimney, and brass ceiling drums provide a great architectural foundation once every roof penetration & wall/ceiling seam is sealed watertight."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 1.6,
+        "deductions": [
+          {
+            "amount": 0.75,
+            "reason": "INT-R1-2: Disconnected 2F floor plan (24_cutaway_f2_plan.png) seals a solid wall with ZERO doorway between the 2F central stair hallway and BOTH the 2F South Fellow Suite and 2F East Fellow Suite, cutting both suites completely off from the stairs; northern half of 2F South Suite is a giant unfurnished empty expanse, and 2F NE Gallery has only a single lone chair on a blue rug."
+          },
+          {
+            "amount": 0.65,
+            "reason": "INT-R1-2: In 1F ADA Restroom (18_int, 23_cutaway), the white toilet tank floats high on the left wall completely detached (~25 cm gap) from the toilet bowl sitting separately on the floor; brown wood cabinet top pokes straight through the bottom of the vanity sink basin; towel dispenser & waste bin are near-white blending into white subway tile; no visible ceiling/vanity light fixture."
+          }
+        ],
+        "notes": "Authentic PCRD adaptive-reuse program (Foyer, Boardroom, Director's Suite, Kitchenette, West Research Analysts Lab, 2F Heritage Gallery, Senior Fellow Suites & Collab Room)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.3,
+        "deductions": [
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-3: Boardroom TV header text collides at '(PCRD)INDIANA' (14_int); 2F Heritage Timeline text 'J. C. Allen' clips past the right walnut frame & body ink is very faint (19_int); 'PCRD RESEARCH AGENDA' whiteboard ink is faint (17_int) and duplicated in 22_int; Foyer 'SCHOWE HOUSE' plaque grazes both flanking walnut window casings (11_int); Bell Tower painting is triplicated across 13_int, 15_int & 21_int (while 20_int left wall is blank)."
+          },
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-3: Blank solid brown boxes on Boardroom credenza (14_int) & office desk pedestals (11_int, 15_int, 17_int, 20_int..21_int); coarse 12-sided faceted bistro table top in Kitchenette (16_int); sharp 90-degree flat-slab chairs & bare conference/collab tabletops (13_int..14_int, 22_int)."
+          }
+        ],
+        "notes": "Kitchenette oak Shaker cabinets & brushed-stainless fridge, Boardroom limestone hearth, stocked bookcases, and 2F 2-drawer console look super sharp."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "amount": 0.6,
+            "reason": "EXT-R1-1 & INT-R1-1..2: Giant flat-shaded octagonal spruce blocks press right against the 1F Foyer left window (11_int) and darken the 2F Gallery left windows (19_int); missing visible ceiling light fixtures in Kitchenette (16_int) & 1F ADA Restroom (18_int); missing baseboards in Kitchenette (16_int) & left/far walls of 2F East Suite (21_int); blank flat-blue desktop monitors (15_int, 17_int)."
+          }
+        ],
+        "notes": "Crisp oak planks, clean 4-wall white subway tile in 1F/2F restrooms w/ milky frosted privacy glazing, and warm flush brass ceiling drums."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "views": [
+        "01_ext_hero_ne_drive.png",
+        "02_ext_hero_se_cherry.png",
+        "03_ext_south_cherry.png",
+        "04_ext_east_northwestern.png",
+        "05_ext_north_west_wing.png",
+        "06_ext_sw_oblique.png",
+        "07_ext_aerial_se.png",
+        "08_ext_aerial_nw.png",
+        "09_ext_closeup_entry_portal.png",
+        "10_ext_closeup_monument_sign.png",
+        "11_int_f1_foyer_reception.png",
+        "19_int_f2_heritage_gallery.png"
+      ],
+      "issue": "All deciduous campus trees, foundation shrubs, and the NE Norway spruce are coarse flat-shaded faceted polygonal icosphere/dodecahedron blocks & 16 stacked octagonal discs with air gaps; NE spruce presses directly into the 1F/2F NE windows (blocking 11_int left window & darkening 19_int windows), clips the top edge of 01_ext, and overlaps 'S' on the SCHOWE HOUSE monument sign in 04_ext; 03_ext bottom-left shrub sits in bare grass without a mulch bed.",
+      "fix": "Replace faceted icosphere-blob deciduous trees & shrubs with branching multi-limb trees bearing fine layered organic leaf-sprig clusters (and place the 03_ext left shrub in a mulch bed); rebuild the NE Norway spruce with organic drooping feathered evergreen boughs (zero stacked octagonal discs), shift it ~0.8 m NE clear of BOTH the NE windows and the SCHOWE HOUSE monument sign, and pull 01_ext back slightly so its top is uncropped."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "critical",
+      "views": [
+        "02_ext_hero_se_cherry.png",
+        "04_ext_east_northwestern.png",
+        "07_ext_aerial_se.png"
+      ],
+      "issue": "Cross-gable roof intersections are unsealed: the NE gable's South end is open hollow exposing a bright white flat interior ceiling slab to the sky (07_ext center-right), a gaping black/white triangular valley gap opens between the South & East cross-gables (02_ext center, 07_ext center-bottom), a vertical roof slit opens right beside the East chimney (04_ext), and a small hollow peak slit shows where the West 1990 wing meets the South cross-gable (07_ext top-center).",
+      "fix": "Extend and join all 4 cross-gable slate roof planes watertightly along exact valley intersections (and cap/close any recessed central valley cricket in dark weathered slate/metal matching esri_z20_scho_aerial.jpg) so ZERO white interior ceiling, ZERO hollow open gable ends, and ZERO sky slits show from any exterior or aerial angle."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "moderate",
+      "views": [
+        "02_ext_hero_se_cherry.png",
+        "03_ext_south_cherry.png",
+        "04_ext_east_northwestern.png",
+        "05_ext_north_west_wing.png",
+        "06_ext_sw_oblique.png"
+      ],
+      "issue": "Over-bright direct South/SE sunlight washes out the dark reddish-brown English Tudor brick into pale salmon-pink and blows out the warm-buff Indiana limestone chimney base/quoins into bright white (02_ext..04_ext, 06_ext); 1990 West carriage garage doors have flat featureless brown lower panels and bright green-tinted glass lites (05_ext). Also audit_scho.py does not yet report leaked_cameras, leaked_fonts, external_libraries, stray_objects, light visible_glossy, or nan_verts.",
+      "fix": "Deepen/balance sun exposure & Tudor brick/limestone albedo so sunlit South & East elevations retain rich dark Tudor brick & warm buff-grey limestone matching gsv_02 & 01_ext; articulate the twin carriage garage doors w/ recessed panel rails/stiles & dark bronze-tinted glass lites (matching pcrd_official_photo_2025.png); add full hygiene checks (0 leaked cameras/fonts/libs/strays, visible_glossy=False, 0 NaNs) into audit_scho.py."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "12_int_f1_stair_entry.png",
+        "14_int_f1_boardroom_screen.png",
+        "15_int_f1_directors_suite.png",
+        "16_int_f1_kitchenette_lounge.png",
+        "19_int_f2_heritage_gallery.png",
+        "20_int_f2_south_fellow_suite.png",
+        "21_int_f2_east_fellow_suite.png",
+        "22_int_f2_west_collab_room.png",
+        "23_cutaway_f1_plan.png"
+      ],
+      "issue": "Exterior dark slate roof slope & white eave overhang slice straight through the 2F Heritage Gallery ceiling/corridor (19_int upper-right); open vertical corner gap in Kitchenette exposes raw red exterior brick & dark wall cavity to ceiling (16_int, 23_cutaway); 1F Foyer oak staircase slices diagonally across an open framed doorway right behind the mid-steps (12_int, 23_cutaway) plus untrimmed partition edge & white floor-seam sliver in left doorway (12_int); continuous dark wall-to-ceiling gap slits appear in 20_int (plus raw exterior limestone quoin poking inside bottom-left corner), 21_int, 22_int (plus floating dark roof-eave corner block), 15_int back wall & 14_int ceiling/bay-window jamb.",
+      "fix": "Trim/clip exterior roof eaves cleanly at the exterior wall plane so ZERO slate roof or soffit penetrates 2F interiors (19_int, 22_int); seal the Kitchenette right corner wall watertight in cream drywall (16_int); close the doorway behind the 1F Foyer stair steps (moving access cleanly clear of the stair run) & trim the left doorway/threshold seam cleanly (12_int); seal every wall-to-ceiling joint, inset exterior limestone quoins clear of 20_int, and add continuous walnut baseboards across 16_int & 21_int."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": [
+        "18_int_f1_restroom_ada.png",
+        "23_cutaway_f1_plan.png",
+        "24_cutaway_f2_plan.png"
+      ],
+      "issue": "In 24_cutaway_f2_plan.png, a solid sealed wall with ZERO doorway completely cuts off BOTH the 2F South Fellow Suite and 2F East Fellow Suite from the 2F central stair hallway, leaving the north half of the South Suite a giant empty room and the NE Gallery with only a lone chair on a rug; in 1F ADA Restroom (18_int, 23_cutaway), the white toilet tank floats high on the left wall completely detached (~25 cm gap) from the toilet bowl on the floor, brown wood cabinet top pokes straight through the bottom of the vanity sink bowl, towel dispenser & waste bin blend near-white into white tile, and no ceiling/vanity light fixture is visible.",
+      "fix": "Punch clean framed hallway doorways connecting the 2F stair hallway into BOTH the 2F South Fellow Suite & East Fellow Suite (24_cutaway) and furnish the north South Suite/NE Gallery cleanly (e.g. reading/waiting seating + bookshelves); assemble the 1F (and 2F) toilet as a single connected sculpted porcelain pedestal + tank + chrome flush lever/valve seated cleanly together against the wall, recess a true white porcelain hollow sink basin w/ chrome drain & faucet (zero wood showing through!), give towel dispenser & waste bin brushed-stainless finish, and add a visible ceiling drum + vanity LED bar in 18_int (plus visible ceiling drum in Kitchenette 16_int)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "views": [
+        "11_int_f1_foyer_reception.png",
+        "13_int_f1_boardroom_hearth.png",
+        "14_int_f1_boardroom_screen.png",
+        "15_int_f1_directors_suite.png",
+        "16_int_f1_kitchenette_lounge.png",
+        "17_int_f1_west_research_lab.png",
+        "19_int_f2_heritage_gallery.png",
+        "20_int_f2_south_fellow_suite.png",
+        "21_int_f2_east_fellow_suite.png",
+        "22_int_f2_west_collab_room.png"
+      ],
+      "issue": "Boardroom TV banner text collides at '(PCRD)INDIANA' (14_int); 2F Heritage Timeline text 'J. C. Allen' clips past the right walnut frame & body ink is very faint (19_int); 'PCRD RESEARCH AGENDA' whiteboard ink is faint (17_int) and duplicated in 22_int; Foyer 'SCHOWE HOUSE' plaque grazes both flanking window trims (11_int); Bell Tower painting is triplicated across 13_int, 15_int & 21_int (while 20_int left wall is empty); Boardroom credenza (14_int) & office desk pedestals are blank flat brown boxes, Kitchenette bistro table top is a coarse 12-sided polygon (16_int), chairs are sharp flat slabs, monitors are flat blank blue (15_int, 17_int), and conference/collab tabletops are bare (13_int..14_int, 22_int).",
+      "fix": "Fix Boardroom TV banner spacing & 2F Heritage Timeline margin/contrast + darken whiteboard ink & give 22_int a unique 'INDIANA REGIONAL COLLABORATION' board; narrow Foyer plaque ~10% clear of window trim (11_int); add unique framed Indiana/Purdue artwork in 15_int, 20_int & 21_int instead of triplicating the Bell Tower; articulate credenza & desk pedestals w/ drawers/pulls, smooth Kitchenette bistro table top to 32 segments, softly bevel chair cushions, show PCRD data/maps on active monitors, and dress conference/collab tables w/ laptops/binders/speakerphone."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend = 2bfdb8d64cdecc67e0ca8b9766ec239d1dace1031369229cb16cef2871e0b6df (3,067,847 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 24/24 PNG renders (01_ext..10_ext, 11_int..22_int, 23_cutaway..24_cutaway) strictly post-date saved .blend mtime (min_dt = +43.86s, max_dt = +717.63s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_purdue_center_for_regional_development_scho_a2375c9, collection Asset_massing_purdue_center_for_regional_development_scho_a2375c9, root AssetRoot at (0,0,0), kind=detailed local coords matching 40-vertex GIS FID 295 (+20.04 deg CCW) & 2018 3DEP LiDAR heights (X=[-12.316, 13.609], Y=[-10.770, 10.914], Z=[-0.060, 10.780])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "26 objects (7 meshes + root + 18 camera-invisible AREA lights), 15/15 packed RGBA images (0 unpacked). Note for r02: extend audit_scho.py to explicitly report leaked_cameras, leaked_fonts, external_libraries, stray_objects, visible_glossy, and nan_verts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 exact 2D-polygon SAT overlaps (inter & intra), 0/39 blocked exterior glazing (bi-directional 4-quadrant outward & inward raycast)."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 7.80/10.0 (3 findings: EXT-R1-1..3) and Interior 5.80/10.0 (3 findings: INT-R1-1..3); both must reach 10.0/10.0 with all gates passing."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/01_ext_hero_ne_drive.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/02_ext_hero_se_cherry.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/03_ext_south_cherry.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/04_ext_east_northwestern.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/05_ext_north_west_wing.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/06_ext_sw_oblique.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/07_ext_aerial_se.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/08_ext_aerial_nw.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/09_ext_closeup_entry_portal.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/10_ext_closeup_monument_sign.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/11_int_f1_foyer_reception.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/12_int_f1_stair_entry.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/13_int_f1_boardroom_hearth.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/14_int_f1_boardroom_screen.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/15_int_f1_directors_suite.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/16_int_f1_kitchenette_lounge.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/17_int_f1_west_research_lab.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/18_int_f1_restroom_ada.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/19_int_f2_heritage_gallery.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/20_int_f2_south_fellow_suite.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/21_int_f2_east_fellow_suite.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/22_int_f2_west_collab_room.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/23_cutaway_f1_plan.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/24_cutaway_f2_plan.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_purdue_center_for_regional_development_scho_a2375c9/README.md",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/r01/fresh_open_check.json",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/pcrd_official_photo_2025.png",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/gsv_02_south_cherry_mid_2023-09.jpg",
+    "audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/sources/esri_z20_scho_aerial.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
