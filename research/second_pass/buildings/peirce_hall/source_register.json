@@ -14,7 +14,64 @@
       "source_date": "Revision 2026-04-03",
       "format": "JPEG from 1059x814 PNG (101,538 B; registered @ 22.034 px/m = 4.5 cm/px)",
       "sha256": "ff12dd1aa2b095d8d27a87df009c5073ab48bdc04eedc971a6c5bb3a3fa125ea",
-      "annotated_sha256": "f00bae062d8d03a7c85fd3bd0a16a4c5b17e6f19acd0144cd18052e53e34e496"
+      "annotated_sha256": "f00bae062d8d03a7c85fd3bd0a16a4c5b17e6f19acd0144cd18052e53e34e496",
+      "interior_grid_file": "audit/peirce_hall/second_pass/sources/int_f1_cad_plan_1m_grid_2026.jpg",
+      "interior_grid_sha256": "75060727c1d76fbf31e47fb3df811c706c6f7595d104b4a65e133f7ce30a632e"
+    },
+    {
+      "id": "OEP-PRCE-171",
+      "provider": "Purdue University Office of Emergency Preparedness (Public BEP)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/PRCE-171.jpg",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/prce/",
+      "local_file": "audit/peirce_hall/second_pass/sources/int_oep_prce_171_shelter_corridor_2026.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "Revision 2026-04-03",
+      "format": "JPEG downscaled 1440x1440 from 1920x1920 native (303,163 B)",
+      "sha256": "f415a8f07b18b2300d21fcf2c183595f5ab8eb294f0becdc44ff872a4189e789"
+    },
+    {
+      "id": "OEP-CONN-2026",
+      "provider": "Purdue University Office of Emergency Preparedness (CL50 & PSYC Public BEPs)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/CL50-Emergency-Exits.png",
+      "url_aed": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/AED-Location.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/int_oep_cl50_psyc_connector_context_2026.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "Revision 2026-04",
+      "format": "JPEG composite, 1543x804 (160,831 B)",
+      "sha256": "996a7ba682121c654400f660212c35674567efe32eee4ba7d7caa7a108488439"
+    },
+    {
+      "id": "MURAL-LOUNGE-NORTH-2022",
+      "provider": "Based in Lafayette (Dave Bangert)",
+      "url": "https://bucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com/public/images/46f67814-e70d-4093-837b-c8f84238a4b7_4032x3024.jpeg",
+      "article_url": "https://www.basedinlafayette.com/p/a-new-purdue-mural-from-all-angles",
+      "local_file": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_north_mural_door_2022.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "2022-03-18 (published 2022-03-21)",
+      "format": "JPEG downscaled 1456x1092 (416,587 B)",
+      "sha256": "a3e2c39b45665a9086215fc13c769ed1589c56cb1ed21b21fd9d38d186a1fbbd"
+    },
+    {
+      "id": "MURAL-LOUNGE-SOUTH-2022",
+      "provider": "Based in Lafayette (Dave Bangert)",
+      "url": "https://bucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com/public/images/23753ede-d1fb-4fdf-8b8a-85b635511352_4032x3024.jpeg",
+      "article_url": "https://www.basedinlafayette.com/p/a-new-purdue-mural-from-all-angles",
+      "local_file": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_frontal_2022.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "2022-03-18 (published 2022-03-21)",
+      "format": "JPEG downscaled 1456x1092 (415,679 B)",
+      "sha256": "1ea0e608a5f771d46eec77d7502c053a03ee88ce3f9e41ececf0fac6f124a915"
+    },
+    {
+      "id": "MURAL-LOUNGE-ALCOVE-2022",
+      "provider": "Based in Lafayette (Dave Bangert)",
+      "url": "https://bucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com/public/images/286c24f5-e34a-4e37-85d0-d770dd8e1b40_3858x2435.jpeg",
+      "article_url": "https://www.basedinlafayette.com/p/a-new-purdue-mural-from-all-angles",
+      "local_file": "audit/peirce_hall/second_pass/sources/int_f3_break_lounge_south_mural_alcove_2022.jpg",
+      "retrieved": "2026-12-09",
+      "source_date": "2022-03-18 (published 2022-03-21)",
+      "format": "JPEG downscaled 1456x919 (320,212 B)",
+      "sha256": "094e18d019dcd32b4676b28cdf16f51a5bfce52df04c892506672039e0d3977e"
     },
     {
       "id": "P1-ORIG",
