@@ -325,7 +325,7 @@ def render_exteriors(rev_dir: str, samples: int, only=None):
         ("ext_07_ne_harrison_nmr_wing.png",     w_pt(44.0, 48.0, 6.5),    w_pt(12.0, 16.0, 7.5),   28.0),
         ("ext_08_north_courtyard_closeup.png",  w_pt(-3.5, 24.5, 2.8),    w_pt(6.2, 16.5, 5.2),    22.0),
         ("ext_09_aerial_nw_oblique.png",        w_pt(-58.0, 48.0, 46.0),  w_pt(-2.0, 0.0, 7.0),    30.0),
-        ("ext_10_aerial_roof_top.png",          w_pt(0.0, -8.0, 92.0),    w_pt(0.0, -2.0, 10.0),   32.0),
+        ("ext_10_aerial_roof_top.png",          w_pt(0.0, -2.0, 112.0),   w_pt(0.0, -2.0, 10.0),   30.0),
     ]
     for fn, loc, tgt, lens in views:
         if only and fn not in only:
@@ -354,7 +354,7 @@ def render_interiors(rev_dir: str, samples: int, only=None, part: str = "all"):
         ("int_07_l2_atrium_overlook.png",          w_pt(-0.8, -0.3, 6.7),   w_pt(2.4, 8.6, 5.4),     19.0),
         ("int_08_l2_nw_prow_conference.png",       w_pt(-11.2, 17.5, 6.7),  w_pt(-15.2, 10.6, 6.2),  19.0),
         ("int_09_l2_curved_west_wet_lab.png",      w_pt(-11.4, -17.0, 6.8), w_pt(-4.8, -6.5, 6.2),   20.0),
-        ("int_10_l2_se_faculty_office.png",        w_pt(11.8, -21.0, 6.7),  w_pt(17.6, -18.2, 6.2),  19.0),
+        ("int_10_l2_se_faculty_office.png",        w_pt(12.2, -20.8, 6.7),  w_pt(18.8, -18.8, 6.1),  19.0),
         ("int_11_l3_nw_prow_boardroom.png",        w_pt(-11.2, 17.6, 11.7), w_pt(-15.2, 10.6, 11.2), 19.0),
         ("int_12_sw_glazed_stairwell.png",         w_pt(-8.6, -26.8, 7.6),  w_pt(-3.0, -21.2, 4.6),  18.0),
     ]

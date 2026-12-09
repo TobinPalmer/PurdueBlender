@@ -93,3 +93,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Frances M. Shealy Residence Hall (SHLY, Windsor Halls) | `massing_shealy_frances_m_residence_hall_a210e50` | `r03` | 11 |
 | Slayter Center of Performing Arts (SCPA, 1209 W. Stadium Ave.) | `massing_slayter_center_for_performing_arts_f45259b` | `r03` | 11 |
 | Richard Owen Residence Hall (OWEN, 400 N. Martin Jischke Dr.) | `owen_hall` | `r03` | 11 |
+| Wayne T. and Mary T. Hockmeyer Hall of Structural Biology (HOCK) | `massing_hockmeyer_hall_of_structural_biology_hock_4d524ab` | `r02` | 11 |

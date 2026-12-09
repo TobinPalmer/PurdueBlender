@@ -1,0 +1,37 @@
+{
+  "sha256": "6fc093e26a2b5391d2859207ad68e4ad3ba3f560693bc377af9ce5e90a37b90b",
+  "scene": "Building_massing_hockmeyer_hall_of_structural_biology_hock_4d524ab",
+  "collection": "Asset_massing_hockmeyer_hall_of_structural_biology_hock_4d524ab",
+  "objects_in_collection": 82,
+  "lights": 70,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 6,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -662.6139,
+    -721.4144,
+    -0.18
+  ],
+  "bounds_world_max": [
+    -607.8578,
+    -651.8736,
+    20.75
+  ],
+  "size_m": [
+    54.7561,
+    69.5408,
+    20.93
+  ],
+  "total_faces": 42029,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 198,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
