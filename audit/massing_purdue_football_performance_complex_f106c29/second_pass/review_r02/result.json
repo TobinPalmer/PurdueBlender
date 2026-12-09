@@ -1,0 +1,194 @@
+{
+  "building_id": "massing_purdue_football_performance_complex_f106c29",
+  "building_name": "J. Andrew and Susan Kozuch Football Performance Complex / KFPC (1228 John R. Wooden Dr., R179)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_purdue_football_performance_complex_f106c29.blend",
+  "asset_sha256": "edfcbe3bf60fe8709b4d8f1c4dcc1633a3daac32d8e1357f1f00ddf20df69f84",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T11:36:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Crisp silver-anodized aluminum curtain-wall mullion rhythm across all 3 levels matching populous_02_radecic_0248.jpg and populous_04_training_1.jpg, continuous dark-charcoal metal horizontal spandrel between L1 and L2, crystal-clear single-sheet Backfacing glazing revealing Blake Lobby stairs/signage and the green Weight Room FieldTurf lane, frosted privacy glazing on L1 SE locker/restroom wing, West double glass entry doors, and 0/460 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-1 100% resolved: rebuilt NW prow Motion P (ext_01, ext_02, ext_04, ext_08) with smooth 20-segment curved outer bowl, bronze bevel recess, and transparent slanted inner counter cutout revealing real champagne-gold panel joints inside the P loop — 1:1 photorealistic match to populous_01_ext_hero_radecic.jpg, populous_06_mobile_hero.jpg, and purdue_athletics_kfpc_exterior.jpg! Cantilevered champagne-gold aerospace West canopy, 5 parallel southward-splayed brushed-stainless SAF M1000 columns, 1228 + KOZUCH FOOTBALL PERFORMANCE COMPLEX fascia beam, 2F recessed stainless cable-railed recruiting balcony, dark-charcoal North stair tower bump-out, terraced concrete planters w/ golden grasses, glowing bollards, and South sunken green artificial-turf sprint lane are all flawless."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-2 100% resolved: removed both invented dark rooftop mechanical enclosures and restored the authentic clean flat white TPO membrane roof with the exact center-south linear row of 11 small white/silver exhaust curbs above Mollenkopf plus low-profile white/silver roof vents & hatch — carbon-copy 1:1 match to esri_aerial_kfpc_z19_detail.jpg across ext_04..07 and ext_12! Exact 22-vertex Purdue GIS FID 1202 local master-aligned footprint (LocalX=[-88.816, 89.41], LocalY=[-30.85, 28.187], LocalZ=[-0.25, 14.55]) and faithful V-inflected aerospace roofline."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Authentic warm champagne-gold ACM paneling with crisp panel joints, specular brushed-stainless splayed columns, dark charcoal metal spandrels/tower cladding, clean white TPO membrane, silver mullions, concrete planters, and lush West ornamental grasses & multi-frond trees."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "EXT-R1-3 100% resolved: ext_03_north_field_panorama.png and ext_09_south_elev.png now frame the entire 178 m facades, NW Motion P prow, and West entrance canopy with generous clean margins; 29/29 fresh post-save PNGs (+48.3s..+337.1s, 0 stale), 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-2 100% resolved: sealed all step-corner exterior daylight slits cleanly with full-height charcoal corner seal columns (eliminating the diagonal floor streak in int_12 and sealing step-out junctions in int_11 & int_14); single-mesh seamless walls around doorways eliminate ALL vertical/horizontal drywall seams in int_12 & int_13; near-side stainless atrium stair handrail in int_03 now extends cleanly down to a grounded vertical newel post at tread 1."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1 100% resolved: BOILERMAKER LOCKER ROOM banner raised cleanly above the lockers with zero overlap, locker room reframed straight down the brightly lit symmetrical 48-locker double-sided aisle with tufted leather benches on walnut/gold frames & stainless legs over black-and-gold grid rugs and CRADLE OF QUARTERBACKS centerpiece mural (int_06, plan_01); all truncated-cone helmets in int_06 and int_13 replaced with gleaming spherical metallic gold Purdue football helmets featuring black center crown stripes & curved tubular black steel facemasks. Blake Lobby (int_01..02) and Hydrotherapy Recovery Suite (int_04) remain uncannily faithful to populous_03_welcome_lobby.jpg and populous_05_training_2.jpg."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-3 & INT-R1-4 100% resolved across every room: Blake Lobby (int_01..03), Hydrotherapy (int_04), detailed Athletic Training Bay w/ articulated drawer/door lower credenza, foot/lid/gauge/switch hydrocollators, multi-roll taping caddies, wall graphic & clock (int_05), showcase Player Locker Room (int_06), L1 ADA Restroom (int_07), soaring 2-story Dauch Weight Room w/ warmly lit corridor threshold (int_08..09), L2 Team Auditorium w/ sharp 0.32 m gold-nosed tiers & sleek single-pedestal contoured theater seats (int_10), L2 Player Lounge w/ thin mesh ping-pong net/paddles/ball, wall billiard cue rack & Purdue murals (int_11), L2 Position Meeting Room w/ open glowing laptops, water bottles, curved ergonomic chairs, whiteboard tray & right wall game-film monitor (int_12), L3 Head Coach Suite w/ articulated 3-drawer L-desk, back credenza, gleaming gold football helmet on walnut stand & unobstructed wall plaque (int_13), and L3 Recruiting War Room w/ 14 curved ergonomic chairs, open laptops, binders, water bottles & unobstructed Depth Chart Board (int_14)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "61/61 invisible native Cycles AREA lights (0 bad_visible_lights), 19/19 packed TrueType RGBA textures, warm balanced illumination across every room including brightly lit locker room aisle (int_06) and Weight Room doorway threshold (int_09), clean acoustic ceiling grids, and zero raw exterior materials indoors."
+      }
+    },
+    "findings": [],
+    "reviewed_views": [
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_01_blake_lobby_photo_match.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_02_blake_lobby_exhibits.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_03_blake_atrium_stair.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_04_hydrotherapy_photo_match.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_05_athletic_training_bay.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_06_player_locker_room.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_07_l1_ada_restroom.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_08_weight_room_racks.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_09_weight_room_turf_banner.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_10_l2_team_auditorium.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_11_l2_player_lounge.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_12_l2_position_meeting.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_13_l3_head_coach_suite.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_14_l3_recruiting_war_room.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_01_l1_training.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_02_l2_strategy.png",
+      "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_03_l3_exec.png"
+    ],
+    "accepted": true
+  },
+  "accepted": true,
+  "overall_accepted": true,
+  "findings": [],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_purdue_football_performance_complex_f106c29.blend = edfcbe3bf60fe8709b4d8f1c4dcc1633a3daac32d8e1357f1f00ddf20df69f84 (2,841,118 bytes), exact match to r02/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 29/29 PNG renders (ext_01..12, int_01..14, plan_01..03) strictly post-date saved .blend mtime (min_dt = +48.3s, max_dt = +337.1s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_purdue_football_performance_complex_f106c29, collection Asset_massing_purdue_football_performance_complex_f106c29, root AssetRoot_massing_purdue_football_performance_complex_f106c29, kind=detailed (local coords aligned to placement_origin_xy_m=[-266.617178, 982.336821], LocalX=[-88.816, 89.41], LocalY=[-30.85, 28.187], LocalZ=[-0.25, 14.55])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "20 meshes (115,366 verts / 77,679 faces, 68 materials), 61/61 invisible native Cycles AREA lights (0 bad_visible_lights), 19/19 packed TrueType RGBA images (0 unpacked, 0 external_libs), 0 leaked cameras/fonts/strays."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 strict 2D-clipped SAT overlaps (inter/intra); 0/460 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": true,
+      "details": "Exterior 10.0/10.0 and Interior 10.0/10.0 across all 29/29 visually verified post-save renders; all 7 r01 findings (EXT-R1-1..3, INT-R1-1..4) 100% resolved with zero unresolved findings."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_01_west_hero_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_02_nw_prow_motion_p_close.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_03_north_field_panorama.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_04_nw_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_05_ne_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_06_se_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_07_sw_oblique.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_08_north_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_09_south_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_10_west_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_11_east_elev.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/ext_12_roof_ortho.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_01_blake_lobby_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_02_blake_lobby_exhibits.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_03_blake_atrium_stair.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_04_hydrotherapy_photo_match.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_05_athletic_training_bay.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_06_player_locker_room.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_07_l1_ada_restroom.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_08_weight_room_racks.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_09_weight_room_turf_banner.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_10_l2_team_auditorium.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_11_l2_player_lounge.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_12_l2_position_meeting.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_13_l3_head_coach_suite.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/int_14_l3_recruiting_war_room.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_01_l1_training.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_02_l2_strategy.png",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/renders/plan_03_l3_exec.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_purdue_football_performance_complex_f106c29/README.md",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/r02/fresh_open_check.json",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/frp_kfpc_entrance_photo.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_01_ext_hero_radecic.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_02_radecic_0248.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_03_welcome_lobby.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_04_training_1.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_05_training_2.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/populous_06_mobile_hero.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/purdue_athletics_kfpc_exterior.jpg",
+    "audit/massing_purdue_football_performance_complex_f106c29/second_pass/sources/esri_aerial_kfpc_z19_detail.jpg"
+  ],
+  "recommended_gallery_renders": [
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/01_ext_west_hero_photo_match.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/02_ext_nw_prow_motion_p_close.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/03_ext_north_field_panorama.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/04_ext_nw_oblique.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/05_ext_ne_oblique.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/06_ext_roof_ortho.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/07_int_blake_lobby_photo_match.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/08_int_hydrotherapy_photo_match.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/09_int_player_locker_room.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/10_int_weight_room_turf_banner.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/11_int_l3_head_coach_suite.png",
+    "finished_buildings/massing_purdue_football_performance_complex_f106c29/12_plan_l1_training.png"
+  ]
+}
