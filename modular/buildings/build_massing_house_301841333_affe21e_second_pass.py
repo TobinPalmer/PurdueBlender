@@ -86,9 +86,9 @@ Z_BELT_1 = 3.94
 Z_2_FLR  = 4.00
 Z_2_CLG  = 7.12
 Z_EAVE   = 7.40
-Z_RIDGE  = 10.62
+Z_RIDGE  = 11.05
 
-# Roof geometry constants (analytical double-cruciform cross-gable!)
+# Roof geometry constants (analytical double-cruciform cross-gable, ~29-30 deg pitch!)
 ROOF_OV  = 0.36
 U_RIDGE_W = 0.5 * (U_W_OUT + U_W_IN)    # -16.23
 U_RIDGE_E = 0.5 * (U_E_IN + U_E_OUT)    # +16.135
@@ -99,11 +99,11 @@ HW_E = 0.5 * (U_E_OUT - U_E_IN) + ROOF_OV   # 6.745 m
 HV_M = 0.5 * (V_N_MAIN - V_S_MAIN) + ROOF_OV # 7.695 m
 HV_END = 0.5 * (V_END_N - V_END_S) + ROOF_OV # 5.22 m
 
-SLOPE_W   = (Z_RIDGE - Z_EAVE) / HW_W   # 0.4828 (~25.8 deg)
-SLOPE_E   = (Z_RIDGE - Z_EAVE) / HW_E   # 0.4774 (~25.5 deg)
-SLOPE_M   = (Z_RIDGE - Z_EAVE) / HV_M   # 0.4185 (~22.7 deg)
-SLOPE_END = 0.4800                       # matches N-S cross-gable pitch!
-Z_END_RIDGE = Z_EAVE + HV_END * SLOPE_END  # 9.906 m
+SLOPE_W   = (Z_RIDGE - Z_EAVE) / HW_W   # 0.5472 (~28.7 deg)
+SLOPE_E   = (Z_RIDGE - Z_EAVE) / HW_E   # 0.5411 (~28.4 deg)
+SLOPE_M   = (Z_RIDGE - Z_EAVE) / HV_M   # 0.4743 (~25.4 deg)
+SLOPE_END = 0.5440                       # matches N-S cross-gable pitch!
+Z_END_RIDGE = Z_EAVE + HV_END * SLOPE_END  # 10.240 m
 
 # Exact 2D footprint polygon in (u, v) for foundation & containment
 def build_footprint_uv() -> list[tuple[float, float]]:
@@ -393,15 +393,17 @@ def build_materials() -> dict[str, bpy.types.Material]:
     tex = generate_packed_textures()
 
     # Exterior two-tone masonry (calibrated to Bing Bird's Eye z21 & Panhellenic courtyard closeup!)
-    _add_brick_pbr("DDD_BuffBrickLower", (0.42, 0.30, 0.18), (0.52, 0.38, 0.25), (0.56, 0.50, 0.42),
+    _add_brick_pbr("DDD_BuffBrickLower", (0.35, 0.25, 0.15), (0.44, 0.33, 0.21), (0.50, 0.44, 0.36),
                    brick_w=0.22, row_h=0.068, mortar_sz=0.008, rough=0.80, bump_str=0.24)
     _add_brick_pbr("DDD_CreamBrickUpper", (0.64, 0.56, 0.44), (0.73, 0.65, 0.52), (0.72, 0.68, 0.61),
                    brick_w=0.22, row_h=0.068, mortar_sz=0.008, rough=0.76, bump_str=0.20)
+    _add_brick_pbr("DDD_TerracottaBrick", (0.34, 0.12, 0.07), (0.45, 0.17, 0.10), (0.48, 0.44, 0.40),
+                   brick_w=0.22, row_h=0.068, mortar_sz=0.008, rough=0.82, bump_str=0.26)
     _add_brick_pbr("DDD_Firebrick", (0.36, 0.14, 0.09), (0.46, 0.19, 0.12), (0.26, 0.24, 0.22),
                    brick_w=0.20, row_h=0.064, mortar_sz=0.009, rough=0.84, bump_str=0.28)
-    # Medium charcoal architectural asphalt shingle roof (calibrated to Esri z19 & Bird's Eye!)
-    _add_brick_pbr("DDD_ShingleRoof", (0.10, 0.105, 0.118), (0.155, 0.162, 0.178), (0.065, 0.070, 0.080),
-                   brick_w=0.36, row_h=0.145, mortar_sz=0.010, rough=0.84, bump_str=0.28, bump_dist=0.008)
+    # Medium-dark charcoal slate architectural asphalt shingle roof (calibrated to Esri z19 & Bing z21!)
+    _add_brick_pbr("DDD_ShingleRoof", (0.052, 0.056, 0.064), (0.088, 0.094, 0.105), (0.036, 0.039, 0.045),
+                   brick_w=0.36, row_h=0.145, mortar_sz=0.010, rough=0.84, bump_str=0.30, bump_dist=0.008)
 
     # Architectural stone, concrete, membrane roof & trim
     _add_noise_pbr("DDD_Limestone",      (0.64, 0.61, 0.55), (0.72, 0.69, 0.63), 0.70, 0.82, scale=14.0, bump_str=0.11, bump_dist=0.004, spec=0.34)
@@ -984,27 +986,29 @@ def add_arched_window(g_shell: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
             (sc + ro * math.cos(a1), z_sp + ro * math.sin(a1)),
             (sc + ri * math.cos(a1), z_sp + ri * math.sin(a1)),
         ]
-        vmat = "DDD_Limestone" if k == n_v // 2 else brick_mat  # limestone keystone at crown!
+        vmat = brick_mat  # clean radiating soldier-course brick arch w/ NO white keystone (matches Panhellenic closeup!)
         if axis == "U":
             g_trim.add_extrude_v(quad, ex0, ex1, vmat)
         else:
             g_trim.add_extrude_u(quad, ex0, ex1, vmat)
 
-    # 3. Projecting limestone exterior sill + crisp lower frame jambs & springline transom bar
-    sill_d0 = wall_ext + (-0.04 if out_dir > 0 else -0.085)
-    sill_d1 = wall_ext + (0.085 if out_dir > 0 else 0.04)
+    # 3. Projecting limestone exterior sill (strictly proud of wall_ext -> 0 SAT w/ brick/reveal!) + lower frame jambs & springline transom bar
+    sill_d0 = wall_ext + (0.008 if out_dir > 0 else -0.085)
+    sill_d1 = wall_ext + (0.085 if out_dir > 0 else -0.008)
     f0, f1 = c_mid - 0.045, c_mid + 0.045
     if axis == "U":
-        g_trim.add_box(sc - hw - 0.07, sc + hw + 0.07, sill_d0, sill_d1, za - 0.085, za + 0.006, "DDD_Limestone")
+        g_trim.add_box(sc - hw - 0.07, sc + hw + 0.07, sill_d0, sill_d1, za - 0.085, za - 0.008, "DDD_Limestone")
         # Jamb frames
         g_trim.add_box(sc - hw + 0.006, sc - hw + 0.056, f0, f1, za + 0.010, z_sp, "DDD_WhiteTrim")
         g_trim.add_box(sc + hw - 0.056, sc + hw - 0.006, f0, f1, za + 0.010, z_sp, "DDD_WhiteTrim")
         g_trim.add_box(sc - hw + 0.058, sc + hw - 0.058, f0, f1, za + 0.010, za + 0.058, "DDD_WhiteTrim")
         g_trim.add_box(sc - hw + 0.058, sc + hw - 0.058, f0, f1, z_sp - 0.026, z_sp + 0.026, "DDD_WhiteTrim")
-        # Lower muntins (horizontal offset from vertical by 10mm -> 0 SAT!)
-        for zm in (za + (z_sp - za) * 0.34, za + (z_sp - za) * 0.67):
-            g_trim.add_box(sc - hw + 0.058, sc + hw - 0.058, c_mid - 0.022, c_mid - 0.008, zm - 0.012, zm + 0.012, "DDD_WhiteTrim")
-        g_trim.add_box(sc - 0.012, sc + 0.012, c_mid + 0.008, c_mid + 0.022, za + 0.058, z_sp - 0.028, "DDD_WhiteTrim")
+        # Authentic 3x4 lower muntin grid (3 horizontal + 2 vertical, offset 16mm -> 0 SAT!)
+        for frac in (0.25, 0.50, 0.75):
+            zm = za + 0.058 + (z_sp - 0.028 - (za + 0.058)) * frac
+            g_trim.add_box(sc - hw + 0.058, sc + hw - 0.058, c_mid - 0.022, c_mid - 0.008, zm - 0.011, zm + 0.011, "DDD_WhiteTrim")
+        for sv in (sc - (hw - 0.058) / 3.0, sc + (hw - 0.058) / 3.0):
+            g_trim.add_box(sv - 0.011, sv + 0.011, c_mid + 0.008, c_mid + 0.022, za + 0.058, z_sp - 0.028, "DDD_WhiteTrim")
         # Interior white casing & sill (on interior face c_in)
         ic0 = c_in + (-0.026 if out_dir > 0 else 0.008)
         ic1 = c_in + (-0.008 if out_dir > 0 else 0.026)
@@ -1033,14 +1037,16 @@ def add_arched_window(g_shell: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
                             (sc + 0.14 * math.cos(a1), c_mid - 0.015, z_sp + 0.025 + 0.14 * math.sin(a1)),
                             0.012, "DDD_WhiteTrim", 8)
     else:
-        g_trim.add_box(sill_d0, sill_d1, sc - hw - 0.07, sc + hw + 0.07, za - 0.085, za + 0.006, "DDD_Limestone")
+        g_trim.add_box(sill_d0, sill_d1, sc - hw - 0.07, sc + hw + 0.07, za - 0.085, za - 0.008, "DDD_Limestone")
         g_trim.add_box(f0, f1, sc - hw + 0.006, sc - hw + 0.056, za + 0.010, z_sp, "DDD_WhiteTrim")
         g_trim.add_box(f0, f1, sc + hw - 0.056, sc + hw - 0.006, za + 0.010, z_sp, "DDD_WhiteTrim")
         g_trim.add_box(f0, f1, sc - hw + 0.058, sc + hw - 0.058, za + 0.010, za + 0.058, "DDD_WhiteTrim")
         g_trim.add_box(f0, f1, sc - hw + 0.058, sc + hw - 0.058, z_sp - 0.026, z_sp + 0.026, "DDD_WhiteTrim")
-        for zm in (za + (z_sp - za) * 0.34, za + (z_sp - za) * 0.67):
-            g_trim.add_box(c_mid - 0.022, c_mid - 0.008, sc - hw + 0.058, sc + hw - 0.058, zm - 0.012, zm + 0.012, "DDD_WhiteTrim")
-        g_trim.add_box(c_mid + 0.008, c_mid + 0.022, sc - 0.012, sc + 0.012, za + 0.058, z_sp - 0.028, "DDD_WhiteTrim")
+        for frac in (0.25, 0.50, 0.75):
+            zm = za + 0.058 + (z_sp - 0.028 - (za + 0.058)) * frac
+            g_trim.add_box(c_mid - 0.022, c_mid - 0.008, sc - hw + 0.058, sc + hw - 0.058, zm - 0.011, zm + 0.011, "DDD_WhiteTrim")
+        for sv in (sc - (hw - 0.058) / 3.0, sc + (hw - 0.058) / 3.0):
+            g_trim.add_box(c_mid + 0.008, c_mid + 0.022, sv - 0.011, sv + 0.011, za + 0.058, z_sp - 0.028, "DDD_WhiteTrim")
         ic0 = c_in + (-0.026 if out_dir > 0 else 0.008)
         ic1 = c_in + (-0.008 if out_dir > 0 else 0.026)
         g_trim.add_box(ic0, ic1, sc - hw - 0.075, sc - hw - 0.006, za - 0.01, z_sp + 0.01, "DDD_WhiteTrim")
@@ -1074,17 +1080,17 @@ def add_rect_window(g_trim: MeshGroup, g_glass: MeshGroup, axis: str, wall_ext: 
     c_in = wall_ext - out_dir * wall_t
     c_mid = 0.5 * (wall_ext + c_in)
     f0, f1 = c_mid - 0.045, c_mid + 0.045
-    sill_d0 = wall_ext + (-0.04 if out_dir > 0 else -0.075)
-    sill_d1 = wall_ext + (0.075 if out_dir > 0 else 0.04)
-    lin_d0 = wall_ext + (0.006 if out_dir > 0 else -0.032)
-    lin_d1 = wall_ext + (0.032 if out_dir > 0 else -0.006)
+    sill_d0 = wall_ext + (0.008 if out_dir > 0 else -0.078)
+    sill_d1 = wall_ext + (0.078 if out_dir > 0 else -0.008)
+    lin_d0 = wall_ext + (0.008 if out_dir > 0 else -0.032)
+    lin_d1 = wall_ext + (0.032 if out_dir > 0 else -0.008)
     ic0 = c_in + (-0.026 if out_dir > 0 else 0.008)
     ic1 = c_in + (-0.008 if out_dir > 0 else 0.026)
     zm = 0.5 * (za + zb)
 
     if axis == "U":
-        g_trim.add_box(sc - hw - 0.06, sc + hw + 0.06, sill_d0, sill_d1, za - 0.075, za + 0.006, "DDD_Limestone")
-        g_trim.add_box(sc - hw - 0.08, sc + hw + 0.08, lin_d0, lin_d1, zb + 0.004, zb + 0.135, "DDD_Limestone")
+        g_trim.add_box(sc - hw - 0.06, sc + hw + 0.06, sill_d0, sill_d1, za - 0.075, za - 0.008, "DDD_Limestone")
+        g_trim.add_box(sc - hw - 0.08, sc + hw + 0.08, lin_d0, lin_d1, zb + 0.008, zb + 0.135, "DDD_Limestone")
         # Outer white sash frame
         g_trim.add_box(sc - hw + 0.006, sc - hw + 0.056, f0, f1, za + 0.010, zb - 0.008, "DDD_WhiteTrim")
         g_trim.add_box(sc + hw - 0.056, sc + hw - 0.006, f0, f1, za + 0.010, zb - 0.008, "DDD_WhiteTrim")
@@ -1106,8 +1112,8 @@ def add_rect_window(g_trim: MeshGroup, g_glass: MeshGroup, axis: str, wall_ext: 
         g_trim.add_box(sc - hw - 0.085, sc + hw + 0.085, ic0, ic1, zb + 0.012, zb + 0.088, "DDD_WhiteTrim")
         g_trim.add_box(sc - hw - 0.085, sc + hw + 0.085, ic0 - (0.015 if out_dir > 0 else 0), ic1 + (0 if out_dir > 0 else 0.015), za - 0.065, za - 0.012, "DDD_WhiteTrim")
     else:
-        g_trim.add_box(sill_d0, sill_d1, sc - hw - 0.06, sc + hw + 0.06, za - 0.075, za + 0.006, "DDD_Limestone")
-        g_trim.add_box(lin_d0, lin_d1, sc - hw - 0.08, sc + hw + 0.08, zb + 0.004, zb + 0.135, "DDD_Limestone")
+        g_trim.add_box(sill_d0, sill_d1, sc - hw - 0.06, sc + hw + 0.06, za - 0.075, za - 0.008, "DDD_Limestone")
+        g_trim.add_box(lin_d0, lin_d1, sc - hw - 0.08, sc + hw + 0.08, zb + 0.008, zb + 0.135, "DDD_Limestone")
         g_trim.add_box(f0, f1, sc - hw + 0.006, sc - hw + 0.056, za + 0.010, zb - 0.008, "DDD_WhiteTrim")
         g_trim.add_box(f0, f1, sc + hw - 0.056, sc + hw - 0.006, za + 0.010, zb - 0.008, "DDD_WhiteTrim")
         g_trim.add_box(f0, f1, sc - hw + 0.058, sc + hw - 0.058, za + 0.010, za + 0.058, "DDD_WhiteTrim")
@@ -1251,44 +1257,71 @@ def build_double_cross_gabled_roof(g_roof: MeshGroup, g_trim: MeshGroup, g_shell
         (u_int_e, V_RIDGE_M, Z_END_RIDGE), (u_e_ext, V_RIDGE_M, Z_END_RIDGE), (u_e_ext, vn_e, ze), (ue_r, vn_e, ze)
     ], t_slab, "DDD_ShingleRoof", "DDD_WhiteTrim", "DDD_WhiteTrim")
 
-    # 6. SIX TRIANGULAR CREAM-BRICK GABLE END TYMPANUMS + CIRCULAR LOUVERED ATTIC VENTS!
+    # 6. SIX TRIANGULAR CREAM-BRICK GABLE END TYMPANUMS + COMPACT WHITE TRIANGULAR APEX LOUVERS!
     # Inset top by 0.16m below outer roof surface so gable walls tuck cleanly under roof deck (0 SAT!)
     dz_in = 0.16
+    def _add_apex_louver(axis: str, wall_face: float, out_s: int, sc: float, z_bot: float, hw_l: float, h_l: float):
+        """Compact white-framed triangular louvered attic vent tucked high into gable peak (matching Bing z21!)."""
+        d0 = wall_face + (0.008 if out_s > 0 else -0.036)
+        d1 = wall_face + (0.036 if out_s > 0 else -0.008)
+        db0 = wall_face + (0.038 if out_s > 0 else -0.044)
+        db1 = wall_face + (0.044 if out_s > 0 else -0.038)
+        ds0 = wall_face + (0.046 if out_s > 0 else -0.058)
+        ds1 = wall_face + (0.058 if out_s > 0 else -0.046)
+        tri_out = [(sc - hw_l, z_bot), (sc + hw_l, z_bot), (sc, z_bot + h_l)]
+        tri_in  = [(sc - hw_l + 0.10, z_bot + 0.06), (sc + hw_l - 0.10, z_bot + 0.06), (sc, z_bot + h_l - 0.09)]
+        if axis == "U":
+            g_trim.add_extrude_v(tri_out, d0, d1, "DDD_WhiteTrim")
+            g_trim.add_extrude_v(tri_in, db0, db1, "DDD_DarkIron")
+            for lk in range(4):
+                frac = (lk + 0.5) / 4.2
+                zl = z_bot + 0.08 + frac * (h_l - 0.22)
+                w_at = (hw_l - 0.12) * (1.0 - (zl - z_bot) / max(0.05, h_l))
+                if w_at > 0.08:
+                    g_trim.add_box(sc - w_at, sc + w_at, ds0, ds1, zl - 0.014, zl + 0.014, "DDD_WhiteTrim")
+        else:
+            g_trim.add_extrude_u(tri_out, d0, d1, "DDD_WhiteTrim")
+            g_trim.add_extrude_u(tri_in, db0, db1, "DDD_DarkIron")
+            for lk in range(4):
+                frac = (lk + 0.5) / 4.2
+                zl = z_bot + 0.08 + frac * (h_l - 0.22)
+                w_at = (hw_l - 0.12) * (1.0 - (zl - z_bot) / max(0.05, h_l))
+                if w_at > 0.08:
+                    g_trim.add_box(ds0, ds1, sc - w_at, sc + w_at, zl - 0.014, zl + 0.014, "DDD_WhiteTrim")
+
     # SW & NW gables (U_W_OUT..U_W_IN)
     for v_g0, v_g1, out_s in ((V_S_WING, V_S_WING + WALL_T, -1), (V_N_WING - WALL_T, V_N_WING, +1)):
         tri = [(U_W_OUT, ze + 0.002), (U_W_IN, ze + 0.002), (U_RIDGE_W, zr - dz_in)]
         g_shell.add_extrude_v(tri, v_g0, v_g1, "DDD_CreamBrickUpper")
-        # Circular louvered white gable attic vent
-        vc = (v_g0 - 0.025) if out_s < 0 else (v_g1 + 0.025)
-        g_trim.add_tube((U_RIDGE_W, vc - out_s * 0.02, 8.78), (U_RIDGE_W, vc + out_s * 0.02, 8.78), 0.42, "DDD_WhiteTrim", 18)
-        g_trim.add_tube((U_RIDGE_W, vc + out_s * 0.015, 8.78), (U_RIDGE_W, vc + out_s * 0.030, 8.78), 0.30, "DDD_DarkIron", 16)
+        _add_apex_louver("U", v_g0 if out_s < 0 else v_g1, out_s, U_RIDGE_W, zr - 1.15, 0.96, 0.68)
     # SE & NE gables (U_E_IN..U_E_OUT)
     for v_g0, v_g1, out_s in ((V_S_WING, V_S_WING + WALL_T, -1), (V_N_WING - WALL_T, V_N_WING, +1)):
         tri = [(U_E_IN, ze + 0.002), (U_E_OUT, ze + 0.002), (U_RIDGE_E, zr - dz_in)]
         g_shell.add_extrude_v(tri, v_g0, v_g1, "DDD_CreamBrickUpper")
-        vc = (v_g0 - 0.025) if out_s < 0 else (v_g1 + 0.025)
-        g_trim.add_tube((U_RIDGE_E, vc - out_s * 0.02, 8.78), (U_RIDGE_E, vc + out_s * 0.02, 8.78), 0.42, "DDD_WhiteTrim", 18)
-        g_trim.add_tube((U_RIDGE_E, vc + out_s * 0.015, 8.78), (U_RIDGE_E, vc + out_s * 0.030, 8.78), 0.30, "DDD_DarkIron", 16)
+        _add_apex_louver("U", v_g0 if out_s < 0 else v_g1, out_s, U_RIDGE_E, zr - 1.15, 0.96, 0.68)
     # West End & East End gables (V_END_S..V_END_N)
     for u_g0, u_g1, out_s in ((U_W_EXT, U_W_EXT + WALL_T, -1), (U_E_EXT - WALL_T, U_E_EXT, +1)):
         tri = [(V_END_S, ze + 0.002), (V_END_N, ze + 0.002), (V_RIDGE_M, Z_END_RIDGE - dz_in)]
         g_shell.add_extrude_u(tri, u_g0, u_g1, "DDD_CreamBrickUpper")
-        uc = (u_g0 - 0.025) if out_s < 0 else (u_g1 + 0.025)
-        g_trim.add_tube((uc - out_s * 0.02, V_RIDGE_M, 8.50), (uc + out_s * 0.02, V_RIDGE_M, 8.50), 0.36, "DDD_WhiteTrim", 18)
-        g_trim.add_tube((uc + out_s * 0.015, V_RIDGE_M, 8.50), (uc + out_s * 0.030, V_RIDGE_M, 8.50), 0.25, "DDD_DarkIron", 16)
+        _add_apex_louver("V", u_g0 if out_s < 0 else u_g1, out_s, V_RIDGE_M, Z_END_RIDGE - 1.05, 0.84, 0.60)
 
-    # 7. ROOF EXHAUST VENTS & NW KITCHEN EXHAUST STACK (directly matching Bing Bird's Eye z21!)
+    # 7. ROOF EXHAUST VENTS, DARK NORTH-SLOPE VENT CAPS & TERRACOTTA NW KITCHEN CHIMNEY (matching Bing z21!)
     # Central ridge mushroom vent
-    g_roof.add_cyl(-1.20, V_RIDGE_M, zr - 0.05, zr + 0.38, 0.24, "DDD_VentMetal", 14)
-    g_roof.add_cyl(-1.20, V_RIDGE_M, zr + 0.384, zr + 0.50, 0.34, "DDD_WhiteTrim", 14, r_top=0.14)
+    g_roof.add_cyl(-1.20, V_RIDGE_M, zr - 0.05, zr + 0.36, 0.24, "DDD_VentMetal", 14)
+    g_roof.add_cyl(-1.20, V_RIDGE_M, zr + 0.364, zr + 0.48, 0.34, "DDD_WhiteTrim", 14, r_top=0.14)
     # East end ridge vent
-    g_roof.add_cyl(26.40, V_RIDGE_M, Z_END_RIDGE - 0.05, Z_END_RIDGE + 0.34, 0.20, "DDD_VentMetal", 14)
-    g_roof.add_cyl(26.40, V_RIDGE_M, Z_END_RIDGE + 0.344, Z_END_RIDGE + 0.44, 0.29, "DDD_WhiteTrim", 14, r_top=0.12)
-    # NW kitchen exhaust stack + companion white vent (seen clearly in west_closeup & south_closeup!)
+    g_roof.add_cyl(26.40, V_RIDGE_M, Z_END_RIDGE - 0.05, Z_END_RIDGE + 0.32, 0.20, "DDD_VentMetal", 14)
+    g_roof.add_cyl(26.40, V_RIDGE_M, Z_END_RIDGE + 0.324, Z_END_RIDGE + 0.42, 0.29, "DDD_WhiteTrim", 14, r_top=0.12)
+    # Subtle dark north-slope attic/plumbing vent stacks (seen along central spine north slope in east_closeup.jpg!)
+    for vu, vv in ((-6.20, 3.80), (4.60, 4.10), (11.20, 4.40)):
+        z_ns = zr - SLOPE_M * abs(vv - V_RIDGE_M)
+        g_roof.add_cyl(vu, vv, z_ns - 0.08, z_ns + 0.28, 0.09, "DDD_DarkIron", 10)
+        g_roof.add_cyl(vu, vv, z_ns + 0.284, z_ns + 0.35, 0.14, "DDD_DarkIron", 10, r_top=0.06)
+    # NW kitchen terracotta red-brown brick exhaust stack + companion white vent (matching east/west_closeup.jpg!)
     z_nw_slope = zr - SLOPE_W * abs(-19.20 - U_RIDGE_W)
-    g_roof.add_box(-19.55, -18.85, 8.40, 9.10, z_nw_slope - 0.15, z_nw_slope + 0.52, "DDD_BuffBrickLower")
-    g_roof.add_box(-19.62, -18.78, 8.33, 9.17, z_nw_slope + 0.526, z_nw_slope + 0.62, "DDD_Limestone")
-    g_roof.add_cyl(-19.20, 8.75, z_nw_slope + 0.626, z_nw_slope + 0.90, 0.16, "DDD_VentMetal", 12)
+    g_roof.add_box(-19.55, -18.85, 8.40, 9.10, z_nw_slope - 0.15, z_nw_slope + 0.56, "DDD_TerracottaBrick")
+    g_roof.add_box(-19.62, -18.78, 8.33, 9.17, z_nw_slope + 0.566, z_nw_slope + 0.66, "DDD_Limestone")
+    g_roof.add_cyl(-19.20, 8.75, z_nw_slope + 0.666, z_nw_slope + 0.94, 0.16, "DDD_VentMetal", 12)
     z_nw_v2 = zr - SLOPE_W * abs(-20.40 - U_RIDGE_W)
     g_roof.add_cyl(-20.40, 7.60, z_nw_v2 - 0.10, z_nw_v2 + 0.42, 0.18, "DDD_VentMetal", 12)
     g_roof.add_cyl(-20.40, 7.60, z_nw_v2 + 0.424, z_nw_v2 + 0.52, 0.27, "DDD_WhiteTrim", 12, r_top=0.11)
@@ -1301,10 +1334,12 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     # ------------------------------------------------------------------
     g_shell.add_prism(FOOTPRINT_UV, Z_GRADE, Z_PLINTH, "DDD_Limestone", top_mat="DDD_Concrete", bot_mat="DDD_Concrete")
 
-    # 1F & 2F standard window vertical bounds
-    W1_ARCH = (1.12, 3.30)   # Tall arched 1F sunburst windows (width 1.48m, springline 2.56m!)
+    # 1F & 2F standard window vertical bounds (calibrated to Bing z21 & Panhellenic courtyard closeup!)
+    W1_ARCH = (0.72, 3.24)   # Tall arched 1F sunburst windows (width 1.44m, low patio sill, 3x4 lower muntins!)
     W1_RECT = (1.18, 2.86)   # Rectangular 1F windows on North / West / East service & study wings
-    W2_RECT = (4.86, 6.46)   # Rectangular 2F windows (width 1.18m)
+    W2_RECT = (5.42, 6.66)   # Compact nearly-square 2F windows tucked close below eave cornice (width 1.06m!)
+    HW1A = 0.72
+    HW2  = 0.53
 
     # ------------------------------------------------------------------
     # 2. COMPLETE TWO-TONE EXTERIOR MASONRY SHELL (with punched openings!)
@@ -1344,15 +1379,15 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     # Openings: 2 arched 1F + 2 rect 2F West of Portico; Entry Portal (u=-1.10..+1.67) + 2F arched overlook inside Portico;
     # 2 arched 1F + 2 rect 2F East of Portico!
     s_main_ops = [
-        (-8.35 - 0.74, -8.35 + 0.74, *W1_ARCH), (-5.55 - 0.74, -5.55 + 0.74, *W1_ARCH),
-        (5.75 - 0.74,  5.75 + 0.74,  *W1_ARCH), (8.25 - 0.74,  8.25 + 0.74,  *W1_ARCH),
-        (-8.35 - 0.59, -8.35 + 0.59, *W2_RECT), (-5.55 - 0.59, -5.55 + 0.59, *W2_RECT),
-        (5.75 - 0.59,  5.75 + 0.59,  *W2_RECT), (8.25 - 0.59,  8.25 + 0.59,  *W2_RECT),
+        (-8.35 - HW1A, -8.35 + HW1A, *W1_ARCH), (-5.55 - HW1A, -5.55 + HW1A, *W1_ARCH),
+        (5.75 - HW1A,  5.75 + HW1A,  *W1_ARCH), (8.25 - HW1A,  8.25 + HW1A,  *W1_ARCH),
+        (-8.35 - HW2, -8.35 + HW2, *W2_RECT), (-5.55 - HW2, -5.55 + HW2, *W2_RECT),
+        (5.75 - HW2,  5.75 + HW2,  *W2_RECT), (8.25 - HW2,  8.25 + HW2,  *W2_RECT),
         # Portico 1F grand entry portal + 2F portico overlook windows
         (PORTICO_UC - 1.35, PORTICO_UC + 1.35, Z_1_FLR, 3.25),
-        (PORTICO_UC - 1.55 - 0.55, PORTICO_UC - 1.55 + 0.55, *W2_RECT),
-        (PORTICO_UC - 0.65, PORTICO_UC + 0.65, 4.86, 6.56),
-        (PORTICO_UC + 1.55 - 0.55, PORTICO_UC + 1.55 + 0.55, *W2_RECT),
+        (PORTICO_UC - 1.55 - 0.50, PORTICO_UC - 1.55 + 0.50, *W2_RECT),
+        (PORTICO_UC - 0.60, PORTICO_UC + 0.60, 5.36, 6.72),
+        (PORTICO_UC + 1.55 - 0.50, PORTICO_UC + 1.55 + 0.50, *W2_RECT),
     ]
     _ext_wall("U", V_S_MAIN, U_W_IN, U_E_IN, s_main_ops, inner_face="N", out_dir=-1, add_belt=False, add_cornice=False)
     # Belt & cornice split cleanly OUTSIDE the semicircular portico & re-entrant wing corners!
@@ -1361,107 +1396,144 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     g_trim.add_box(U_W_IN + 0.15, PORTICO_UC - PORTICO_R - 0.16, V_S_MAIN - 0.14, V_S_MAIN - 0.008, Z_EAVE - 0.22, Z_EAVE - 0.01, "DDD_WhiteTrim")
     g_trim.add_box(PORTICO_UC + PORTICO_R + 0.16, U_E_IN - 0.15, V_S_MAIN - 0.14, V_S_MAIN - 0.008, Z_EAVE - 0.22, Z_EAVE - 0.01, "DDD_WhiteTrim")
     for uc in (-8.35, -5.55, 5.75, 8.25):
-        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, 1.48, *W1_ARCH, out_dir=-1)
-        add_rect_window(g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, 1.18, *W2_RECT, out_dir=-1)
-    for uc, ww, z1 in ((PORTICO_UC - 1.55, 1.10, W2_RECT[1]), (PORTICO_UC, 1.30, 6.56), (PORTICO_UC + 1.55, 1.10, W2_RECT[1])):
-        add_rect_window(g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, ww, 4.86, z1, out_dir=-1)
+        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, 2 * HW1A, *W1_ARCH, out_dir=-1)
+        add_rect_window(g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=-1)
+    for uc, ww, z0w, z1w in ((PORTICO_UC - 1.55, 1.00, W2_RECT[0], W2_RECT[1]), (PORTICO_UC, 1.20, 5.36, 6.72), (PORTICO_UC + 1.55, 1.00, W2_RECT[0], W2_RECT[1])):
+        add_rect_window(g_trim, g_glass, "U", V_S_MAIN, WALL_T, uc, ww, z0w, z1w, out_dir=-1)
 
     # (B) SW & SE PROJECTING FRONT WINGS (South Gable Faces at v = V_S_WING = -13.39)
-    sw_s_ops = [(-19.20 - 0.74, -19.20 + 0.74, *W1_ARCH), (-13.30 - 0.74, -13.30 + 0.74, *W1_ARCH),
-                (-19.20 - 0.59, -19.20 + 0.59, *W2_RECT), (-13.30 - 0.59, -13.30 + 0.59, *W2_RECT)]
+    sw_s_ops = [(-19.20 - HW1A, -19.20 + HW1A, *W1_ARCH), (-13.30 - HW1A, -13.30 + HW1A, *W1_ARCH),
+                (-19.20 - HW2, -19.20 + HW2, *W2_RECT), (-13.30 - HW2, -13.30 + HW2, *W2_RECT)]
     _ext_wall("U", V_S_WING, U_W_OUT, U_W_IN, sw_s_ops, inner_face="N", out_dir=-1, ext_a=+1, ext_b=+1)
     for uc in (-19.20, -13.30):
-        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 1.48, *W1_ARCH, out_dir=-1)
-        add_rect_window(g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 1.18, *W2_RECT, out_dir=-1)
+        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 2 * HW1A, *W1_ARCH, out_dir=-1)
+        add_rect_window(g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=-1)
 
-    se_s_ops = [(13.10 - 0.74, 13.10 + 0.74, *W1_ARCH), (19.10 - 0.74, 19.10 + 0.74, *W1_ARCH),
-                (13.10 - 0.59, 13.10 + 0.59, *W2_RECT), (19.10 - 0.59, 19.10 + 0.59, *W2_RECT)]
+    se_s_ops = [(13.10 - HW1A, 13.10 + HW1A, *W1_ARCH), (19.10 - HW1A, 19.10 + HW1A, *W1_ARCH),
+                (13.10 - HW2, 13.10 + HW2, *W2_RECT), (19.10 - HW2, 19.10 + HW2, *W2_RECT)]
     _ext_wall("U", V_S_WING, U_E_IN, U_E_OUT, se_s_ops, inner_face="N", out_dir=-1, ext_a=+1, ext_b=+1)
     for uc in (13.10, 19.10):
-        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 1.48, *W1_ARCH, out_dir=-1)
-        add_rect_window(g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 1.18, *W2_RECT, out_dir=-1)
+        add_arched_window(g_shell, g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 2 * HW1A, *W1_ARCH, out_dir=-1)
+        add_rect_window(g_trim, g_glass, "U", V_S_WING, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=-1)
+    # Low SE South-Gable corner brick patio garden wall w/ limestone coping (matching bing_birdseye_z21_east_closeup.jpg!)
+    g_site.add_box(U_E_OUT - 0.36, U_E_OUT + 0.02, V_S_WING - 2.60, V_S_WING - 0.06, Z_GRADE, 1.05, "DDD_BuffBrickLower")
+    g_site.add_box(U_E_OUT - 0.40, U_E_OUT + 0.06, V_S_WING - 2.64, V_S_WING - 0.04, 1.056, 1.14, "DDD_Limestone")
+    g_site.add_box(U_E_OUT - 2.80, U_E_OUT - 0.38, V_S_WING - 2.60, V_S_WING - 2.24, Z_GRADE, 1.05, "DDD_BuffBrickLower")
+    g_site.add_box(U_E_OUT - 2.84, U_E_OUT - 0.41, V_S_WING - 2.64, V_S_WING - 2.20, 1.056, 1.14, "DDD_Limestone")
 
     # (C) SW & SE COURTYARD-FACING INNER SIDE WALLS (u = U_W_IN - WALL_T facing +U; u = U_E_IN facing -U, v = V_S_WING..V_S_MAIN)
-    sw_e_ops = [(-10.20 - 0.74, -10.20 + 0.74, *W1_ARCH), (-10.20 - 0.59, -10.20 + 0.59, *W2_RECT)]
+    sw_e_ops = [(-10.20 - HW1A, -10.20 + HW1A, *W1_ARCH), (-10.20 - HW2, -10.20 + HW2, *W2_RECT)]
     _ext_wall("V", U_W_IN - WALL_T, V_S_WING + WALL_T, V_S_MAIN, sw_e_ops, inner_face="W", out_dir=+1)
-    add_arched_window(g_shell, g_trim, g_glass, "V", U_W_IN, WALL_T, -10.20, 1.48, *W1_ARCH, out_dir=+1)
-    add_rect_window(g_trim, g_glass, "V", U_W_IN, WALL_T, -10.20, 1.18, *W2_RECT, out_dir=+1)
+    add_arched_window(g_shell, g_trim, g_glass, "V", U_W_IN, WALL_T, -10.20, 2 * HW1A, *W1_ARCH, out_dir=+1)
+    add_rect_window(g_trim, g_glass, "V", U_W_IN, WALL_T, -10.20, 2 * HW2, *W2_RECT, out_dir=+1)
 
-    se_w_ops = [(-10.20 - 0.74, -10.20 + 0.74, *W1_ARCH), (-10.20 - 0.59, -10.20 + 0.59, *W2_RECT)]
+    se_w_ops = [(-10.20 - HW1A, -10.20 + HW1A, *W1_ARCH), (-10.20 - HW2, -10.20 + HW2, *W2_RECT)]
     _ext_wall("V", U_E_IN, V_S_WING + WALL_T, V_S_MAIN, se_w_ops, inner_face="E", out_dir=-1)
-    add_arched_window(g_shell, g_trim, g_glass, "V", U_E_IN, WALL_T, -10.20, 1.48, *W1_ARCH, out_dir=-1)
-    add_rect_window(g_trim, g_glass, "V", U_E_IN, WALL_T, -10.20, 1.18, *W2_RECT, out_dir=-1)
+    add_arched_window(g_shell, g_trim, g_glass, "V", U_E_IN, WALL_T, -10.20, 2 * HW1A, *W1_ARCH, out_dir=-1)
+    add_rect_window(g_trim, g_glass, "V", U_E_IN, WALL_T, -10.20, 2 * HW2, *W2_RECT, out_dir=-1)
 
-    # (D) SW & NW OUTER WEST WALLS (u = U_W_OUT, facing -U)
-    sw_w_ops = [(-10.40 - 0.74, -10.40 + 0.74, *W1_ARCH), (-6.80 - 0.74, -6.80 + 0.74, *W1_ARCH),
-                (-10.40 - 0.59, -10.40 + 0.59, *W2_RECT), (-6.80 - 0.59, -6.80 + 0.59, *W2_RECT)]
+    # (D) SW & NW OUTER WEST WALLS (u = U_W_OUT, facing -U) — 3-bay 2F rhythm matching Bing z21 west_closeup!
+    sw_w_ops = [(-11.40 - HW1A, -11.40 + HW1A, *W1_ARCH), (-9.00 - HW1A, -9.00 + HW1A, *W1_ARCH), (-6.45 - HW1A, -6.45 + HW1A, *W1_ARCH),
+                (-11.40 - HW2, -11.40 + HW2, *W2_RECT), (-9.00 - HW2, -9.00 + HW2, *W2_RECT), (-6.45 - HW2, -6.45 + HW2, *W2_RECT)]
     _ext_wall("V", U_W_OUT, V_S_WING + WALL_T, V_END_S, sw_w_ops, inner_face="E", out_dir=-1, ext_b=-1)
-    for vc in (-10.40, -6.80):
-        add_arched_window(g_shell, g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 1.48, *W1_ARCH, out_dir=-1)
-        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 1.18, *W2_RECT, out_dir=-1)
+    for vc in (-11.40, -9.00, -6.45):
+        add_arched_window(g_shell, g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 2 * HW1A, *W1_ARCH, out_dir=-1)
+        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=-1)
 
-    nw_w_ops = [(7.80 - 0.59, 7.80 + 0.59, *W1_RECT), (11.20 - 0.59, 11.20 + 0.59, *W1_RECT),
-                (7.80 - 0.59, 7.80 + 0.59, *W2_RECT), (11.20 - 0.59, 11.20 + 0.59, *W2_RECT)]
+    nw_w_ops = [(7.05 - 0.55, 7.05 + 0.55, *W1_RECT), (9.65 - 0.55, 9.65 + 0.55, *W1_RECT), (12.25 - 0.55, 12.25 + 0.55, *W1_RECT),
+                (7.05 - HW2, 7.05 + HW2, *W2_RECT), (9.65 - HW2, 9.65 + HW2, *W2_RECT), (12.25 - HW2, 12.25 + HW2, *W2_RECT)]
     _ext_wall("V", U_W_OUT, V_END_N, V_N_WING - WALL_T, nw_w_ops, inner_face="E", out_dir=-1, ext_a=-1)
-    for vc in (7.80, 11.20):
-        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 1.18, *W1_RECT, out_dir=-1)
-        # 2F NW West windows light the 2F Communal Bath -> Frosted privacy glass on v=11.20!
-        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 1.18, *W2_RECT, out_dir=-1,
-                        glass_mat=("DDD_FrostedGlass" if vc > 9.5 else "DDD_Glass"))
+    for vc in (7.05, 9.65, 12.25):
+        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 1.10, *W1_RECT, out_dir=-1)
+        # 2F NW West windows light the 2F Communal Bath -> Frosted privacy glass!
+        add_rect_window(g_trim, g_glass, "V", U_W_OUT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=-1,
+                        glass_mat=("DDD_FrostedGlass" if vc > 8.5 else "DDD_Glass"))
 
-    # (E) WEST END BAY (u = U_W_EXT..U_W_OUT, v = V_END_S..V_END_N)
-    we_w_ops = [(-1.80 - 0.59, -1.80 + 0.59, *W1_RECT), (2.40 - 0.59, 2.40 + 0.59, *W1_RECT),
-                (-1.80 - 0.59, -1.80 + 0.59, *W2_RECT), (2.40 - 0.59, 2.40 + 0.59, *W2_RECT)]
+    # (E) WEST END BAY (u = U_W_EXT..U_W_OUT, v = V_END_S..V_END_N) — 1F service door + compact window + 2 compact 2F windows!
+    we_w_ops = [(2.40 - 0.55, 2.40 + 0.55, *W1_RECT),
+                (-1.80 - HW2, -1.80 + HW2, *W2_RECT), (2.40 - HW2, 2.40 + HW2, *W2_RECT)]
     _ext_wall("V", U_W_EXT, V_END_S, V_END_N, we_w_ops, inner_face="E", out_dir=-1, ext_a=+1, ext_b=+1)
+    add_rect_window(g_trim, g_glass, "V", U_W_EXT, WALL_T, 2.40, 1.10, *W1_RECT, out_dir=-1)
     for vc in (-1.80, 2.40):
-        add_rect_window(g_trim, g_glass, "V", U_W_EXT, WALL_T, vc, 1.18, *W1_RECT, out_dir=-1)
-        add_rect_window(g_trim, g_glass, "V", U_W_EXT, WALL_T, vc, 1.18, *W2_RECT, out_dir=-1)
-    we_s_ops = [(-25.50 - 0.59, -25.50 + 0.59, *W1_RECT), (-25.50 - 0.59, -25.50 + 0.59, *W2_RECT)]
+        add_rect_window(g_trim, g_glass, "V", U_W_EXT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=-1)
+    # West End 1F recessed service door + stoop (matching bing_birdseye_z21_west_closeup.jpg!)
+    g_trim.add_box(U_W_EXT - 0.042, U_W_EXT - 0.008, -2.36, -1.24, Z_1_FLR, 2.52, "DDD_WhiteTrim")
+    g_trim.add_box(U_W_EXT - 0.056, U_W_EXT - 0.044, -2.28, -1.32, Z_1_FLR + 0.02, 2.44, "DDD_NavyDoor")
+    g_trim.add_box(U_W_EXT - 0.068, U_W_EXT - 0.058, -2.20, -2.14, 1.24, 1.38, "DDD_Brass")
+    g_site.add_box(U_W_EXT - 1.15, U_W_EXT - 0.02, -2.65, -0.95, Z_GRADE, 0.22, "DDD_Concrete")
+    we_s_ops = [(-25.50 - 0.55, -25.50 + 0.55, *W1_RECT), (-25.50 - HW2, -25.50 + HW2, *W2_RECT)]
     _ext_wall("U", V_END_S, U_W_EXT + WALL_T, U_W_OUT, we_s_ops, inner_face="N", out_dir=-1)
-    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, -25.50, 1.18, *W1_RECT, out_dir=-1)
-    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, -25.50, 1.18, *W2_RECT, out_dir=-1)
-    we_n_ops = [(-25.50 - 0.59, -25.50 + 0.59, *W1_RECT), (-25.50 - 0.59, -25.50 + 0.59, *W2_RECT)]
+    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, -25.50, 1.10, *W1_RECT, out_dir=-1)
+    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, -25.50, 2 * HW2, *W2_RECT, out_dir=-1)
+    we_n_ops = [(-25.50 - 0.55, -25.50 + 0.55, *W1_RECT), (-25.50 - HW2, -25.50 + HW2, *W2_RECT)]
     _ext_wall("U", V_END_N - WALL_T, U_W_EXT + WALL_T, U_W_OUT, we_n_ops, inner_face="S", out_dir=+1)
-    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, -25.50, 1.18, *W1_RECT, out_dir=+1)
-    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, -25.50, 1.18, *W2_RECT, out_dir=+1)
+    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, -25.50, 1.10, *W1_RECT, out_dir=+1)
+    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, -25.50, 2 * HW2, *W2_RECT, out_dir=+1)
 
-    # (F) SE & NE OUTER EAST WALLS (u = U_E_OUT - WALL_T, facing +U) — SE has iconic arched 1F windows per east_closeup!
-    se_e_ops = [(-10.40 - 0.74, -10.40 + 0.74, *W1_ARCH), (-6.80 - 0.74, -6.80 + 0.74, *W1_ARCH),
-                (-10.40 - 0.59, -10.40 + 0.59, *W2_RECT), (-6.80 - 0.59, -6.80 + 0.59, *W2_RECT)]
+    # (F) SE & NE OUTER EAST WALLS (u = U_E_OUT - WALL_T, facing +U) — EXACT 3-bay rhythm per bing_birdseye_z21_east_closeup.jpg!
+    # SE East: 3 compact 2F windows + 2 arched 1F sunburst windows + South recessed arched brick blind/service niche!
+    se_e_ops = [(-9.00 - HW1A, -9.00 + HW1A, *W1_ARCH), (-6.45 - HW1A, -6.45 + HW1A, *W1_ARCH),
+                (-11.40 - HW2, -11.40 + HW2, *W2_RECT), (-9.00 - HW2, -9.00 + HW2, *W2_RECT), (-6.45 - HW2, -6.45 + HW2, *W2_RECT)]
     _ext_wall("V", U_E_OUT - WALL_T, V_S_WING + WALL_T, V_END_S, se_e_ops, inner_face="W", out_dir=+1, ext_b=-1)
-    for vc in (-10.40, -6.80):
-        add_arched_window(g_shell, g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 1.48, *W1_ARCH, out_dir=+1)
-        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 1.18, *W2_RECT, out_dir=+1)
+    for vc in (-9.00, -6.45):
+        add_arched_window(g_shell, g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 2 * HW1A, *W1_ARCH, out_dir=+1)
+    for vc in (-11.40, -9.00, -6.45):
+        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=+1)
+    # Recessed South arched brick niche at v=-11.40 (matching bing_birdseye_z21_east_closeup.jpg!)
+    g_trim.add_box(U_E_OUT + 0.008, U_E_OUT + 0.036, -12.02, -10.78, Z_PLINTH + 0.02, 2.52, "DDD_BuffBrickLower")
+    for k in range(9):
+        a0, a1 = math.pi * (k / 9.0), math.pi * ((k + 1) / 9.0)
+        ri, ro = 0.56, 0.72
+        q = [(-11.40 + ri * math.cos(a0), 2.52 + ri * math.sin(a0)), (-11.40 + ro * math.cos(a0), 2.52 + ro * math.sin(a0)),
+             (-11.40 + ro * math.cos(a1), 2.52 + ro * math.sin(a1)), (-11.40 + ri * math.cos(a1), 2.52 + ri * math.sin(a1))]
+        g_trim.add_extrude_u(q, U_E_OUT + 0.008, U_E_OUT + 0.042, "DDD_BuffBrickLower")
 
-    ne_e_ops = [(7.80 - 0.59, 7.80 + 0.59, *W1_RECT), (11.20 - 0.59, 11.20 + 0.59, *W1_RECT),
-                (7.80 - 0.59, 7.80 + 0.59, *W2_RECT), (11.20 - 0.59, 11.20 + 0.59, *W2_RECT)]
+    # NE East: 3 compact 2F windows + 3 rectangular 1F windows!
+    ne_e_ops = [(7.05 - 0.55, 7.05 + 0.55, *W1_RECT), (9.65 - 0.55, 9.65 + 0.55, *W1_RECT), (12.25 - 0.55, 12.25 + 0.55, *W1_RECT),
+                (7.05 - HW2, 7.05 + HW2, *W2_RECT), (9.65 - HW2, 9.65 + HW2, *W2_RECT), (12.25 - HW2, 12.25 + HW2, *W2_RECT)]
     _ext_wall("V", U_E_OUT - WALL_T, V_END_N, V_N_WING - WALL_T, ne_e_ops, inner_face="W", out_dir=+1, ext_a=-1)
-    for vc in (7.80, 11.20):
-        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 1.18, *W1_RECT, out_dir=+1)
-        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 1.18, *W2_RECT, out_dir=+1,
-                        glass_mat=("DDD_FrostedGlass" if vc > 9.5 else "DDD_Glass"))
+    for vc in (7.05, 9.65, 12.25):
+        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 1.10, *W1_RECT, out_dir=+1)
+        add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=+1,
+                        glass_mat=("DDD_FrostedGlass" if vc > 8.5 else "DDD_Glass"))
 
-    # (G) EAST END BAY (u = U_E_OUT..U_E_EXT, v = V_END_S..V_END_N) — includes real ground-floor East egress stair enclosure!
-    ee_e_ops = [(-1.80 - 0.59, -1.80 + 0.59, *W2_RECT), (2.40 - 0.59, 2.40 + 0.59, *W2_RECT),
-                (-1.80 - 0.59, -1.80 + 0.59, *W1_RECT)]
+    # (G) EAST END BAY (u = U_E_OUT..U_E_EXT, v = V_END_S..V_END_N) — full-width diagonal sloping brick egress stair parapet!
+    ee_e_ops = [(-1.80 - HW2, -1.80 + HW2, *W2_RECT), (2.40 - HW2, 2.40 + HW2, *W2_RECT)]
     _ext_wall("V", U_E_EXT - WALL_T, V_END_S, V_END_N, ee_e_ops, inner_face="W", out_dir=+1, ext_a=+1, ext_b=+1)
-    add_rect_window(g_trim, g_glass, "V", U_E_EXT, WALL_T, -1.80, 1.18, *W1_RECT, out_dir=+1)
     for vc in (-1.80, 2.40):
-        add_rect_window(g_trim, g_glass, "V", U_E_EXT, WALL_T, vc, 1.18, *W2_RECT, out_dir=+1)
-    ee_s_ops = [(25.50 - 0.59, 25.50 + 0.59, *W1_RECT), (25.50 - 0.59, 25.50 + 0.59, *W2_RECT)]
+        add_rect_window(g_trim, g_glass, "V", U_E_EXT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=+1)
+    ee_s_ops = [(25.50 - 0.55, 25.50 + 0.55, *W1_RECT), (25.50 - HW2, 25.50 + HW2, *W2_RECT)]
     _ext_wall("U", V_END_S, U_E_OUT, U_E_EXT - WALL_T, ee_s_ops, inner_face="N", out_dir=-1)
-    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, 25.50, 1.18, *W1_RECT, out_dir=-1)
-    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, 25.50, 1.18, *W2_RECT, out_dir=-1)
-    ee_n_ops = [(25.50 - 0.59, 25.50 + 0.59, *W1_RECT), (25.50 - 0.59, 25.50 + 0.59, *W2_RECT)]
+    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, 25.50, 1.10, *W1_RECT, out_dir=-1)
+    add_rect_window(g_trim, g_glass, "U", V_END_S, WALL_T, 25.50, 2 * HW2, *W2_RECT, out_dir=-1)
+    ee_n_ops = [(25.50 - 0.55, 25.50 + 0.55, *W1_RECT), (25.50 - HW2, 25.50 + HW2, *W2_RECT)]
     _ext_wall("U", V_END_N - WALL_T, U_E_OUT, U_E_EXT - WALL_T, ee_n_ops, inner_face="S", out_dir=+1)
-    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, 25.50, 1.18, *W1_RECT, out_dir=+1)
-    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, 25.50, 1.18, *W2_RECT, out_dir=+1)
-    # East End Ground-Level Brick Egress Stair Enclosure w/ limestone coping & recessed navy steel egress door!
-    g_shell.add_box(U_E_EXT + 0.008, U_E_EXT + 0.42, 0.80, 4.40, Z_GRADE, 2.35, "DDD_BuffBrickLower")
-    g_trim.add_box(U_E_EXT + 0.008, U_E_EXT + 0.44, 0.76, 4.44, 2.356, 2.46, "DDD_Limestone")
-    g_trim.add_box(U_E_EXT + 0.424, U_E_EXT + 0.448, 2.95, 4.05, 0.06, 2.18, "DDD_WhiteTrim")
-    g_trim.add_box(U_E_EXT + 0.448, U_E_EXT + 0.462, 3.03, 3.97, 0.08, 2.10, "DDD_NavyDoor")
-    g_trim.add_tube((U_E_EXT + 0.464, 3.14, 1.06), (U_E_EXT + 0.495, 3.14, 1.06), 0.011, "DDD_Brass", 8)
+    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, 25.50, 1.10, *W1_RECT, out_dir=+1)
+    add_rect_window(g_trim, g_glass, "U", V_END_N, WALL_T, 25.50, 2 * HW2, *W2_RECT, out_dir=+1)
+    # Full-width Diagonal Sloping Open-Top East Brick Egress Stair Parapet (matching bing_birdseye_z21_east_closeup.jpg!)
+    # Raised South landing platform (v=-4.48..-1.20, z=0..1.15) + exterior steps descending North to grade!
+    g_site.add_box(U_E_EXT + 0.01, U_E_EXT + 0.90, -4.48, -1.20, Z_GRADE, 1.15, "DDD_Concrete")
+    for k in range(8):
+        sv0 = -1.20 + k * 0.56
+        sv1 = sv0 + 0.56
+        sz = 1.15 - (k + 1) * 0.135
+        if sz > 0.04:
+            g_site.add_box(U_E_EXT + 0.01, U_E_EXT + 0.90, sv0, sv1, Z_GRADE, sz, "DDD_Concrete")
+    # Raised South egress landing door on East End wall (v=-2.70..-1.70, z=1.16..3.26)
+    g_trim.add_box(U_E_EXT + 0.008, U_E_EXT + 0.042, -2.76, -1.64, 1.16, 3.28, "DDD_WhiteTrim")
+    g_trim.add_box(U_E_EXT + 0.044, U_E_EXT + 0.058, -2.68, -1.72, 1.18, 3.20, "DDD_NavyDoor")
+    g_trim.add_box(U_E_EXT + 0.060, U_E_EXT + 0.072, -1.84, -1.78, 2.08, 2.22, "DDD_Brass")
+    # South return end wall + full-width diagonal sloping outer brick parapet wall + sloping limestone coping!
+    g_shell.add_box(U_E_EXT + 0.01, U_E_EXT + 0.90, -4.52, -4.22, 1.156, 2.25, "DDD_BuffBrickLower")
+    g_trim.add_box(U_E_EXT + 0.01, U_E_EXT + 0.880, -4.56, -4.18, 2.256, 2.34, "DDD_Limestone")
+    par_poly = [(-4.52, Z_GRADE), (4.60, Z_GRADE), (4.60, 0.85), (-1.20, 2.25), (-4.52, 2.25)]
+    g_shell.add_extrude_u(par_poly, U_E_EXT + 0.92, U_E_EXT + 1.24, "DDD_BuffBrickLower")
+    cop_poly = [(-4.56, 2.256), (-1.20, 2.256), (4.64, 0.856), (4.64, 0.940), (-1.20, 2.340), (-4.56, 2.340)]
+    g_trim.add_extrude_u(cop_poly, U_E_EXT + 0.89, U_E_EXT + 1.27, "DDD_Limestone")
+    # Sloping dark iron egress stair handrail mounted inside brick parapet
+    g_site.add_tube((U_E_EXT + 0.86, -1.20, 2.00), (U_E_EXT + 0.86, 4.40, 0.72), 0.018, "DDD_DarkIron", 8)
+    for pv, pz in ((-1.20, 2.00), (1.60, 1.36), (4.40, 0.72)):
+        g_site.add_tube((U_E_EXT + 0.86, pv, pz), (U_E_EXT + 0.92, pv, pz), 0.014, "DDD_DarkIron", 8)
 
     # (H-2) ALL 8 RE-ENTRANT STRUCTURAL CORNER PIERS (34cm x 34cm, sealing EVERY interior corner watertight w/ 0 exposed brick!)
     corner_piers = [
@@ -1481,38 +1553,38 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
 
     # (H) NORTH REAR FACADE (NW gable, NE gable, NW/NE courtyard sides, Central North wall + 1-story flat-roofed Vestibule!)
     nw_n_ops = [(-19.20 - 0.59, -19.20 + 0.59, *W1_RECT), (-13.30 - 0.59, -13.30 + 0.59, *W1_RECT),
-                (-19.20 - 0.59, -19.20 + 0.59, *W2_RECT), (-13.30 - 0.59, -13.30 + 0.59, *W2_RECT)]
+                (-19.20 - HW2, -19.20 + HW2, *W2_RECT), (-13.30 - HW2, -13.30 + HW2, *W2_RECT)]
     _ext_wall("U", V_N_WING - WALL_T, U_W_OUT, U_W_IN, nw_n_ops, inner_face="S", out_dir=+1, ext_a=+1, ext_b=+1)
     for uc in (-19.20, -13.30):
         add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 1.18, *W1_RECT, out_dir=+1)
-        add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 1.18, *W2_RECT, out_dir=+1,
+        add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=+1,
                         glass_mat=("DDD_FrostedGlass" if uc < -16.0 else "DDD_Glass"))
 
     ne_n_ops = [(13.10 - 0.59, 13.10 + 0.59, *W1_RECT), (19.10 - 0.59, 19.10 + 0.59, *W1_RECT),
-                (13.10 - 0.59, 13.10 + 0.59, *W2_RECT), (19.10 - 0.59, 19.10 + 0.59, *W2_RECT)]
+                (13.10 - HW2, 13.10 + HW2, *W2_RECT), (19.10 - HW2, 19.10 + HW2, *W2_RECT)]
     _ext_wall("U", V_N_WING - WALL_T, U_E_IN, U_E_OUT, ne_n_ops, inner_face="S", out_dir=+1, ext_a=+1, ext_b=+1)
     for uc in (13.10, 19.10):
         add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 1.18, *W1_RECT, out_dir=+1)
-        add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 1.18, *W2_RECT, out_dir=+1,
+        add_rect_window(g_trim, g_glass, "U", V_N_WING, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=+1,
                         glass_mat=("DDD_FrostedGlass" if uc > 16.0 else "DDD_Glass"))
 
     # NW & NE North Courtyard-Facing Side Walls (v = V_N_MAIN..V_N_WING)
-    nw_e_ops = [(10.90 - 0.59, 10.90 + 0.59, *W1_RECT), (10.90 - 0.59, 10.90 + 0.59, *W2_RECT)]
+    nw_e_ops = [(10.90 - 0.59, 10.90 + 0.59, *W1_RECT), (10.90 - HW2, 10.90 + HW2, *W2_RECT)]
     _ext_wall("V", U_W_IN - WALL_T, V_N_MAIN, V_N_WING - WALL_T, nw_e_ops, inner_face="W", out_dir=+1)
     add_rect_window(g_trim, g_glass, "V", U_W_IN, WALL_T, 10.90, 1.18, *W1_RECT, out_dir=+1)
-    add_rect_window(g_trim, g_glass, "V", U_W_IN, WALL_T, 10.90, 1.18, *W2_RECT, out_dir=+1)
+    add_rect_window(g_trim, g_glass, "V", U_W_IN, WALL_T, 10.90, 2 * HW2, *W2_RECT, out_dir=+1)
 
-    ne_w_ops = [(10.90 - 0.59, 10.90 + 0.59, *W1_RECT), (10.90 - 0.59, 10.90 + 0.59, *W2_RECT)]
+    ne_w_ops = [(10.90 - 0.59, 10.90 + 0.59, *W1_RECT), (10.90 - HW2, 10.90 + HW2, *W2_RECT)]
     _ext_wall("V", U_E_IN, V_N_MAIN, V_N_WING - WALL_T, ne_w_ops, inner_face="E", out_dir=-1)
     add_rect_window(g_trim, g_glass, "V", U_E_IN, WALL_T, 10.90, 1.18, *W1_RECT, out_dir=-1)
-    add_rect_window(g_trim, g_glass, "V", U_E_IN, WALL_T, 10.90, 1.18, *W2_RECT, out_dir=-1)
+    add_rect_window(g_trim, g_glass, "V", U_E_IN, WALL_T, 10.90, 2 * HW2, *W2_RECT, out_dir=-1)
 
     # Central North Wall (v = V_N_MAIN - WALL_T, u in [U_W_IN..U_E_IN]) — pass-through into North Vestibule on 1F!
     n_main_ops = [
         (-7.10 - 0.59, -7.10 + 0.59, *W1_RECT), (4.40 - 0.59, 4.40 + 0.59, *W1_RECT), (7.50 - 0.59, 7.50 + 0.59, *W1_RECT),
         (-2.60, -0.25, Z_1_FLR, Z_1_CLG - 0.35),  # Wide archway into North Rear Vestibule!
-        (-7.10 - 0.59, -7.10 + 0.59, *W2_RECT), (-1.40 - 0.59, -1.40 + 0.59, *W2_RECT),
-        (4.40 - 0.59, 4.40 + 0.59, *W2_RECT), (7.50 - 0.59, 7.50 + 0.59, *W2_RECT),
+        (-7.10 - HW2, -7.10 + HW2, *W2_RECT), (-1.40 - HW2, -1.40 + HW2, *W2_RECT),
+        (4.40 - HW2, 4.40 + HW2, *W2_RECT), (7.50 - HW2, 7.50 + HW2, *W2_RECT),
     ]
     # Split Central North wall cleanly so North face inside 1F vestibule (u=V_NV_W..V_NV_E, z<=Z_1_CLG) is PlasterWall (0 brick indoors!)
     g_shell.add_wall_openings("U", V_N_MAIN - WALL_T, WALL_T, U_W_IN, V_NV_W, Z_PLINTH, Z_EAVE,
@@ -1530,7 +1602,7 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
                               [(-2.60, -0.25, Z_PLINTH, Z_1_CLG - 0.35)],
                               "DDD_PlasterWall", inner_face="S", inner_mat="DDD_PlasterWall", reveal_mat="DDD_WhiteTrim")
     g_shell.add_wall_openings("U", V_N_MAIN - WALL_T, WALL_T, V_NV_W, V_NV_E, Z_1_CLG, Z_EAVE,
-                              [(-1.40 - 0.59, -1.40 + 0.59, *W2_RECT)],
+                              [(-1.40 - HW2, -1.40 + HW2, *W2_RECT)],
                               "DDD_CreamBrickUpper", inner_face="S", inner_mat="DDD_PlasterWall",
                               reveal_mat="DDD_WhiteTrim", inner_max_z=Z_2_CLG)
     # Floor infill under vestibule archway
@@ -1542,7 +1614,7 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
     for uc in (-7.10, 4.40, 7.50):
         add_rect_window(g_trim, g_glass, "U", V_N_MAIN, WALL_T, uc, 1.18, *W1_RECT, out_dir=+1)
     for uc in (-7.10, -1.40, 4.40, 7.50):
-        add_rect_window(g_trim, g_glass, "U", V_N_MAIN, WALL_T, uc, 1.18, *W2_RECT, out_dir=+1)
+        add_rect_window(g_trim, g_glass, "U", V_N_MAIN, WALL_T, uc, 2 * HW2, *W2_RECT, out_dir=+1)
 
     # (I) NORTH REAR 1-STORY FLAT-ROOFED VESTIBULE (u in [V_NV_W..V_NV_E], v in [V_N_MAIN..V_NV_N], Z = 0.34..4.02)
     g_shell.add_wall_openings("V", V_NV_W, WALL_T, V_N_MAIN, V_NV_N, Z_PLINTH, 4.02, [],
@@ -1568,6 +1640,8 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
         g_trim.add_box(db - 0.09, db, V_NV_N - 0.21, V_NV_N - 0.14, Z_1_FLR + 1.054, Z_1_FLR + 2.15, "DDD_NavyDoor")
         g_trim.add_box(da + 0.095, db - 0.095, V_NV_N - 0.21, V_NV_N - 0.14, Z_1_FLR + 2.04, Z_1_FLR + 2.15, "DDD_NavyDoor")
         g_glass.add_box(da + 0.095, db - 0.095, V_NV_N - 0.178, V_NV_N - 0.172, Z_1_FLR + 1.054, Z_1_FLR + 2.036, "DDD_Glass")
+    # Astragal center meeting stile sealing seam between North rear double doors (0 slit leak!)
+    g_trim.add_box(-1.408, -1.392, V_NV_N - 0.21, V_NV_N - 0.14, Z_1_FLR + 0.014, Z_1_FLR + 2.15, "DDD_NavyDoor")
     add_carriage_lantern(g_trim, -2.55, V_NV_N, 2.20, "U", +1)
     add_carriage_lantern(g_trim, -0.25, V_NV_N, 2.20, "U", +1)
     # Rear concrete stoop & landing
@@ -1738,7 +1812,7 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup,
         (U_W_OUT - 0.06, V_S_WING + 0.12, -1, 0), (U_W_IN + 0.06, V_S_WING + 0.12, +1, 0),
         (U_E_IN - 0.06, V_S_WING + 0.12, -1, 0),  (U_E_OUT + 0.06, V_S_WING + 0.12, +1, 0),
         (U_W_OUT - 0.06, V_N_WING - 0.12, -1, 0), (U_E_OUT + 0.06, V_N_WING - 0.12, +1, 0),
-        (U_W_EXT - 0.06, V_END_S + 0.12, -1, 0),  (U_E_EXT + 0.06, V_END_S + 0.12, +1, 0),
+        (U_W_EXT - 0.06, V_END_S + 0.12, -1, 0),  (U_E_EXT - 0.12, V_END_S - 0.06, 0, -1),
     ):
         add_downspout(g_trim, du, dv, Z_GRADE, Z_EAVE - 0.23, out_u=ou, out_v=ov)
 
@@ -1846,7 +1920,7 @@ def add_balustrade(g: MeshGroup, axis: str, c: float, s0: float, s1: float, z0: 
         for k in p_indices:
             sp = s0 + L * (k / (n_p - 1))
             g.add_box(sp - 0.048, sp + 0.048, c - 0.048, c + 0.048, z0 + 0.054, z1 - 0.064, "DDD_WhiteTrim")
-            g.add_box(sp - 0.060, sp + 0.060, c - 0.060, c + 0.060, z1 + 0.004, z1 + 0.045, "DDD_Walnut")
+            g.add_box(sp - 0.056, sp + 0.056, c - 0.056, c + 0.056, z1 + 0.002, z1 + 0.045, "DDD_Walnut")
         n_b = max(2, int(L / 0.14))
         for k in range(1, n_b):
             sb = s0 + L * (k / n_b)
@@ -1859,7 +1933,7 @@ def add_balustrade(g: MeshGroup, axis: str, c: float, s0: float, s1: float, z0: 
         for k in p_indices:
             sp = s0 + L * (k / (n_p - 1))
             g.add_box(c - 0.048, c + 0.048, sp - 0.048, sp + 0.048, z0 + 0.054, z1 - 0.064, "DDD_WhiteTrim")
-            g.add_box(c - 0.060, c + 0.060, sp - 0.060, sp + 0.060, z1 + 0.004, z1 + 0.045, "DDD_Walnut")
+            g.add_box(c - 0.056, c + 0.056, sp - 0.056, sp + 0.056, z1 + 0.002, z1 + 0.045, "DDD_Walnut")
         n_b = max(2, int(L / 0.14))
         for k in range(1, n_b):
             sb = s0 + L * (k / n_b)
@@ -1869,7 +1943,8 @@ def add_balustrade(g: MeshGroup, axis: str, c: float, s0: float, s1: float, z0: 
 
 
 def add_stair_flight(g: MeshGroup, u0: float, u1: float, v0: float, v1: float, z0: float, z1: float,
-                     axis: str = "U", run_dir: int = +1, n_steps: int = 18, rail_a: bool = True, rail_b: bool = True):
+                     axis: str = "U", run_dir: int = +1, n_steps: int = 18, rail_a: bool = True, rail_b: bool = True,
+                     top_newels: bool = True):
     """Clean collegiate stair flight w/ oak treads, white risers, smooth enclosed soffit, exact-slope handrails & balusters."""
     dz = (z1 - z0) / n_steps
     if axis == "U":
@@ -1894,13 +1969,14 @@ def add_stair_flight(g: MeshGroup, u0: float, u1: float, v0: float, v1: float, z
             g.add_extrude_v(st_poly, rc - 0.024, rc + 0.024, "DDD_WhiteTrim")
             hr_poly = [(ua, z0 + 0.88), (ub, z1 + 0.88), (ub, z1 + 0.94), (ua, z0 + 0.94)]
             g.add_extrude_v(hr_poly, rc - 0.032, rc + 0.032, "DDD_Walnut")
-            # Grounded bottom & top newel posts (offset clear of step 0 & top landing!)
+            # Grounded bottom (& optional top) newel posts (offset clear of step 0 & top landing!)
             na_u = ua - run_dir * 0.056
             nb_u = ub + run_dir * 0.056
             g.add_box(na_u - 0.048, na_u + 0.048, rc - 0.048, rc + 0.048, z0 + 0.008, z0 + 0.96, "DDD_WhiteTrim")
             g.add_box(na_u - 0.060, na_u + 0.060, rc - 0.060, rc + 0.060, z0 + 0.964, z0 + 1.005, "DDD_Walnut")
-            g.add_box(nb_u - 0.048, nb_u + 0.048, rc - 0.048, rc + 0.048, z1 + 0.006, z1 + 0.96, "DDD_WhiteTrim")
-            g.add_box(nb_u - 0.060, nb_u + 0.060, rc - 0.060, rc + 0.060, z1 + 0.964, z1 + 1.005, "DDD_Walnut")
+            if top_newels:
+                g.add_box(nb_u - 0.048, nb_u + 0.048, rc - 0.048, rc + 0.048, z1 + 0.006, z1 + 0.96, "DDD_WhiteTrim")
+                g.add_box(nb_u - 0.060, nb_u + 0.060, rc - 0.060, rc + 0.060, z1 + 0.964, z1 + 1.005, "DDD_Walnut")
             for k in range(1, n_steps):
                 frac = k / n_steps
                 su = ua + (ub - ua) * frac
@@ -1931,8 +2007,9 @@ def add_stair_flight(g: MeshGroup, u0: float, u1: float, v0: float, v1: float, z
             nb_v = vb + run_dir * 0.056
             g.add_box(rc - 0.048, rc + 0.048, na_v - 0.048, na_v + 0.048, z0 + 0.008, z0 + 0.96, "DDD_WhiteTrim")
             g.add_box(rc - 0.060, rc + 0.060, na_v - 0.060, na_v + 0.060, z0 + 0.964, z0 + 1.005, "DDD_Walnut")
-            g.add_box(rc - 0.048, rc + 0.048, nb_v - 0.048, nb_v + 0.048, z1 + 0.006, z1 + 0.96, "DDD_WhiteTrim")
-            g.add_box(rc - 0.060, rc + 0.060, nb_v - 0.060, nb_v + 0.060, z1 + 0.964, z1 + 1.005, "DDD_Walnut")
+            if top_newels:
+                g.add_box(rc - 0.048, rc + 0.048, nb_v - 0.048, nb_v + 0.048, z1 + 0.006, z1 + 0.96, "DDD_WhiteTrim")
+                g.add_box(rc - 0.060, rc + 0.060, nb_v - 0.060, nb_v + 0.060, z1 + 0.964, z1 + 1.005, "DDD_Walnut")
             for k in range(1, n_steps):
                 frac = k / n_steps
                 sv = va + (vb - va) * frac
@@ -2093,16 +2170,22 @@ def add_bookcase(g: MeshGroup, u: float, v: float, z0: float, width: float = 1.4
 
 
 def add_potted_plant(g: MeshGroup, u: float, v: float, z0: float, h: float = 1.15):
+    """Grounded terracotta planter w/ soil, full-height woody trunk, attached branches & lush foliage (0 floating islands!)."""
     g.add_cyl(u, v, z0, z0 + 0.34, 0.15, "DDD_Terracotta", 14, r_top=0.20)
     g.add_cyl(u, v, z0 + 0.342, z0 + 0.38, 0.215, "DDD_Terracotta", 14)
-    g.add_cyl(u, v, z0 + 0.36, z0 + h * 0.72, 0.022, "DDD_Walnut", 8, r_top=0.014)
-    for k in range(6):
-        ang = k * (2 * math.pi / 6.0) + 0.3
-        zk = z0 + h * (0.48 + 0.075 * k)
+    g.add_cyl(u, v, z0 + 0.33, z0 + 0.365, 0.18, "DDD_DarkIron", 12)
+    z_top = z0 + h * 0.88
+    g.add_cyl(u, v, z0 + 0.35, z_top, 0.022, "DDD_Walnut", 8, r_top=0.013)
+    for k in range(8):
+        ang = k * (2 * math.pi / 8.0) + 0.25
+        zk = z0 + h * (0.43 + 0.056 * k)
         r = 0.16 + 0.05 * (k % 2)
         lu, lv = u + r * math.cos(ang), v + r * math.sin(ang)
-        g.add_tube((u, v, zk - 0.05), (lu, lv, zk + 0.04), 0.008, "DDD_PlantLeaf", 6)
-        g.add_sphere(lu, lv, zk + 0.05, 0.11, 0.08, 0.028, "DDD_PlantLeaf", 10, 6)
+        g.add_tube((u, v, zk - 0.04), (lu, lv, zk + 0.04), 0.009, "DDD_Walnut", 6)
+        # Multi-leaf foliage cluster anchored directly onto branch tip (0 detached leaves!)
+        g.add_sphere(lu, lv, zk + 0.05, 0.105, 0.075, 0.026, "DDD_PlantLeaf", 10, 6)
+        g.add_sphere(lu + 0.045 * math.cos(ang + 0.6), lv + 0.045 * math.sin(ang + 0.6), zk + 0.068, 0.075, 0.055, 0.022, "DDD_PlantLeaf", 8, 6)
+    g.add_sphere(u, v, z_top + 0.035, 0.11, 0.11, 0.042, "DDD_PlantLeaf", 10, 6)
 
 
 def add_ceiling_fixture(g: MeshGroup, name: str, u: float, v: float, z_clg: float,
@@ -2139,45 +2222,77 @@ def add_wall_sconce(g: MeshGroup, u: float, v: float, z: float, axis: str, out_d
 
 
 def add_bed(g: MeshGroup, u: float, v: float, z0: float, facing: str = "N",
-            duvet_mat: str = "DDD_BedBlue", w: float = 1.12, length: float = 2.02):
+            duvet_mat: str = "DDD_BedBlue", w: float = 1.12, length: float = 2.02, throw_mat: str = "DDD_GoldAccent"):
+    """Collegiate walnut bed w/ molded headboard cap, footboard rail, 2 pillows, accent bolster & folded foot throw."""
     hw, hl = w * 0.5, length * 0.5
     if facing in ("N", "S"):
         u0, u1, v0, v1 = u - hw, u + hw, v - hl, v + hl
         hv0, hv1 = (v0, v0 + 0.07) if facing == "N" else (v1 - 0.07, v1)
-        g.add_box(u0, u1, hv0, hv1, z0, z0 + 1.08, "DDD_Walnut")  # Grounded solid paneled headboard
-        g.add_box(u0 + 0.03, u1 - 0.03, v0 + 0.08, v1 - 0.08, z0 + 0.22, z0 + 0.34, "DDD_Walnut")
+        fv0, fv1 = (v1 - 0.055, v1) if facing == "N" else (v0, v0 + 0.055)
+        g.add_box(u0, u1, hv0, hv1, z0, z0 + 1.08, "DDD_Walnut")
+        g.add_box(u0 - 0.02, u1 + 0.02, hv0 - 0.015, hv1 + 0.015, z0 + 1.084, z0 + 1.125, "DDD_Mahogany")
+        g.add_box(u0, u1, fv0, fv1, z0, z0 + 0.44, "DDD_Walnut")
+        g.add_box(u0 + 0.03, u1 - 0.03, v0 + 0.074, v1 - 0.074, z0 + 0.22, z0 + 0.34, "DDD_Walnut")
         for lu in (u0 + 0.06, u1 - 0.06):
             for lv in (v0 + 0.10, v1 - 0.10):
                 g.add_cyl(lu, lv, z0, z0 + 0.22, 0.026, "DDD_Walnut", 8)
-        g.add_box(u0 + 0.04, u1 - 0.04, v0 + 0.08, v1 - 0.04, z0 + 0.344, z0 + 0.54, "DDD_BedSheet")
-        dv0, dv1 = (v0 + 0.58, v1 - 0.03) if facing == "N" else (v0 + 0.03, v1 - 0.58)
+        g.add_box(u0 + 0.04, u1 - 0.04, v0 + 0.074, v1 - 0.060, z0 + 0.344, z0 + 0.54, "DDD_BedSheet")
+        dv0, dv1 = (v0 + 0.58, v1 - 0.074) if facing == "N" else (v0 + 0.088, v1 - 0.58)
         g.add_box(u0 + 0.02, u1 - 0.02, dv0, dv1, z0 + 0.362, z0 + 0.57, duvet_mat)
-        pv = (v0 + 0.28) if facing == "N" else (v1 - 0.28)
-        g.add_sphere(u, pv, z0 + 0.60, hw * 0.68, 0.18, 0.075, "DDD_BedSheet", 12, 8)
+        # Folded decorative throw blanket across lower foot of bed (proud 6mm -> 0 SAT!)
+        tv0, tv1 = (v1 - 0.62, v1 - 0.14) if facing == "N" else (v0 + 0.14, v0 + 0.62)
+        g.add_box(u0 + 0.008, u1 - 0.008, tv0, tv1, z0 + 0.574, z0 + 0.596, throw_mat)
+        pv = (v0 + 0.27) if facing == "N" else (v1 - 0.27)
+        for dp in (-hw * 0.42, +hw * 0.42):
+            g.add_sphere(u + dp, pv, z0 + 0.595, hw * 0.36, 0.17, 0.072, "DDD_BedSheet", 10, 8)
+        av = (v0 + 0.46) if facing == "N" else (v1 - 0.46)
+        g.add_sphere(u, av, z0 + 0.605, hw * 0.30, 0.10, 0.068, throw_mat, 10, 8)
     else:
         u0, u1, v0, v1 = u - hl, u + hl, v - hw, v + hw
         hu0, hu1 = (u0, u0 + 0.07) if facing == "E" else (u1 - 0.07, u1)
+        fu0, fu1 = (u1 - 0.055, u1) if facing == "E" else (u0, u0 + 0.055)
         g.add_box(hu0, hu1, v0, v1, z0, z0 + 1.08, "DDD_Walnut")
-        g.add_box(u0 + 0.08, u1 - 0.08, v0 + 0.03, v1 - 0.03, z0 + 0.22, z0 + 0.34, "DDD_Walnut")
+        g.add_box(hu0 - 0.015, hu1 + 0.015, v0 - 0.02, v1 + 0.02, z0 + 1.084, z0 + 1.125, "DDD_Mahogany")
+        g.add_box(fu0, fu1, v0, v1, z0, z0 + 0.44, "DDD_Walnut")
+        g.add_box(u0 + 0.074, u1 - 0.074, v0 + 0.03, v1 - 0.03, z0 + 0.22, z0 + 0.34, "DDD_Walnut")
         for lu in (u0 + 0.10, u1 - 0.10):
             for lv in (v0 + 0.06, v1 - 0.06):
                 g.add_cyl(lu, lv, z0, z0 + 0.22, 0.026, "DDD_Walnut", 8)
-        g.add_box(u0 + 0.08, u1 - 0.04, v0 + 0.04, v1 - 0.04, z0 + 0.344, z0 + 0.54, "DDD_BedSheet")
-        du0, du1 = (u0 + 0.58, u1 - 0.03) if facing == "E" else (u0 + 0.03, u1 - 0.58)
+        g.add_box(u0 + 0.074, u1 - 0.060, v0 + 0.04, v1 - 0.04, z0 + 0.344, z0 + 0.54, "DDD_BedSheet")
+        du0, du1 = (u0 + 0.58, u1 - 0.074) if facing == "E" else (u0 + 0.088, u1 - 0.58)
         g.add_box(du0, du1, v0 + 0.02, v1 - 0.02, z0 + 0.362, z0 + 0.57, duvet_mat)
-        pu = (u0 + 0.28) if facing == "E" else (u1 - 0.28)
-        g.add_sphere(pu, v, z0 + 0.60, 0.18, hw * 0.68, 0.075, "DDD_BedSheet", 12, 8)
+        tu0, tu1 = (u1 - 0.62, u1 - 0.14) if facing == "E" else (u0 + 0.14, u0 + 0.62)
+        g.add_box(tu0, tu1, v0 + 0.008, v1 - 0.008, z0 + 0.574, z0 + 0.596, throw_mat)
+        pu = (u0 + 0.27) if facing == "E" else (u1 - 0.27)
+        for dp in (-hw * 0.42, +hw * 0.42):
+            g.add_sphere(pu, v + dp, z0 + 0.595, 0.17, hw * 0.36, 0.072, "DDD_BedSheet", 10, 8)
+        au = (u0 + 0.46) if facing == "E" else (u1 - 0.46)
+        g.add_sphere(au, v, z0 + 0.605, 0.10, hw * 0.30, 0.068, throw_mat, 10, 8)
 
 
 def add_dresser_with_mirror(g: MeshGroup, u: float, v: float, z0: float, facing: str = "S"):
-    """Walnut 4-drawer dresser w/ grounded twin-stanchion vanity mirror (ZERO floating mirrors!)."""
+    """Detailed walnut 4-drawer dresser w/ recessed toe-kick, overhanging cap, 4 drawer fronts, 8 brass pulls & twin-stanchion mirror."""
     w, d, h = 1.10, 0.48, 0.84
     hw = w * 0.5
     if facing in ("N", "S"):
         v0, v1 = (v, v + d) if facing == "N" else (v - d, v)
-        g.add_box(u - hw, u + hw, v0, v1, z0, z0 + h, "DDD_Walnut")
+        sgn = +1 if facing == "N" else -1
+        # Recessed toe-kick + main carcase + overhanging top cap
+        g.add_box(u - hw + 0.04, u + hw - 0.04, v0 + 0.04, v1 - 0.04, z0, z0 + 0.068, "DDD_Mahogany")
+        g.add_box(u - hw, u + hw, v0, v1, z0 + 0.072, z0 + h - 0.036, "DDD_Walnut")
+        g.add_box(u - hw - 0.02, u + hw + 0.02, v0 - 0.015, v1 + 0.015, z0 + h - 0.032, z0 + h, "DDD_Mahogany")
+        # 4 framed mahogany drawer fronts + 8 grounded brass pulls on front face
+        vf = v1 if facing == "N" else v0
+        df0, df1 = (vf + 0.004, vf + 0.018) if facing == "N" else (vf - 0.018, vf - 0.004)
+        for dk in range(4):
+            dza = z0 + 0.10 + dk * 0.172
+            dzb = dza + 0.148
+            dzm = 0.5 * (dza + dzb)
+            g.add_box(u - hw + 0.05, u + hw - 0.05, df0, df1, dza, dzb, "DDD_Mahogany")
+            for pu in (u - 0.24, u + 0.24):
+                g.add_tube((pu, vf + sgn * 0.016, dzm), (pu, vf + sgn * 0.036, dzm), 0.011, "DDD_Brass", 8)
+                g.add_sphere(pu, vf + sgn * 0.038, dzm, 0.018, 0.014, 0.018, "DDD_Brass", 8, 6)
         mv = (v0 + 0.06) if facing == "N" else (v1 - 0.06)
-        # Twin grounded stanchion posts from dresser top into framed mirror bottom (0 SAT!)
         for du in (-0.36, +0.36):
             g.add_box(u + du - 0.022, u + du + 0.022, mv - 0.022, mv + 0.022, z0 + h + 0.004, z0 + h + 0.078, "DDD_Walnut")
         g.add_box(u - 0.42, u + 0.42, mv - 0.026, mv + 0.026, z0 + h + 0.080, z0 + h + 0.76, "DDD_Walnut")
@@ -2185,13 +2300,89 @@ def add_dresser_with_mirror(g: MeshGroup, u: float, v: float, z0: float, facing:
         g.add_box(u - 0.36, u + 0.36, mf, mf + 0.008, z0 + h + 0.14, z0 + h + 0.70, "DDD_Mirror")
     else:
         u0, u1 = (u, u + d) if facing == "E" else (u - d, u)
-        g.add_box(u0, u1, v - hw, v + hw, z0, z0 + h, "DDD_Walnut")
+        sgn = +1 if facing == "E" else -1
+        g.add_box(u0 + 0.04, u1 - 0.04, v - hw + 0.04, v + hw - 0.04, z0, z0 + 0.068, "DDD_Mahogany")
+        g.add_box(u0, u1, v - hw, v + hw, z0 + 0.072, z0 + h - 0.036, "DDD_Walnut")
+        g.add_box(u0 - 0.015, u1 + 0.015, v - hw - 0.02, v + hw + 0.02, z0 + h - 0.032, z0 + h, "DDD_Mahogany")
+        uf = u1 if facing == "E" else u0
+        df0, df1 = (uf + 0.004, uf + 0.018) if facing == "E" else (uf - 0.018, uf - 0.004)
+        for dk in range(4):
+            dza = z0 + 0.10 + dk * 0.172
+            dzb = dza + 0.148
+            dzm = 0.5 * (dza + dzb)
+            g.add_box(df0, df1, v - hw + 0.05, v + hw - 0.05, dza, dzb, "DDD_Mahogany")
+            for pv in (v - 0.24, v + 0.24):
+                g.add_tube((uf + sgn * 0.016, pv, dzm), (uf + sgn * 0.036, pv, dzm), 0.011, "DDD_Brass", 8)
+                g.add_sphere(uf + sgn * 0.038, pv, dzm, 0.014, 0.018, 0.018, "DDD_Brass", 8, 6)
         mu = (u0 + 0.06) if facing == "E" else (u1 - 0.06)
         for dv in (-0.36, +0.36):
             g.add_box(mu - 0.022, mu + 0.022, v + dv - 0.022, v + dv + 0.022, z0 + h + 0.004, z0 + h + 0.078, "DDD_Walnut")
         g.add_box(mu - 0.026, mu + 0.026, v - 0.42, v + 0.42, z0 + h + 0.080, z0 + h + 0.76, "DDD_Walnut")
         mf = mu + (0.028 if facing == "E" else -0.036)
         g.add_box(mf, mf + 0.008, v - 0.36, v + 0.36, z0 + h + 0.14, z0 + h + 0.70, "DDD_Mirror")
+
+
+def add_nightstand(g: MeshGroup, u: float, v: float, z0: float, facing: str = "N", with_lamp: bool = True):
+    """2-drawer walnut bedside nightstand w/ tapered legs, brass knobs & warm bedside lamp (0 SAT / 0 float!)."""
+    w, d, h = 0.48, 0.42, 0.60
+    hw, hd = w * 0.5, d * 0.5
+    u0, u1 = (u - hw, u + hw) if facing in ("N", "S") else (u - hd, u + hd)
+    v0, v1 = (v - hd, v + hd) if facing in ("N", "S") else (v - hw, v + hw)
+    for lu in (u0 + 0.04, u1 - 0.04):
+        for lv in (v0 + 0.04, v1 - 0.04):
+            g.add_cyl(lu, lv, z0, z0 + 0.16, 0.018, "DDD_Walnut", 8, r_top=0.024)
+    g.add_box(u0, u1, v0, v1, z0 + 0.164, z0 + h - 0.030, "DDD_Walnut")
+    g.add_box(u0 - 0.015, u1 + 0.015, v0 - 0.015, v1 + 0.015, z0 + h - 0.026, z0 + h, "DDD_Mahogany")
+    for dk in range(2):
+        dza, dzb = z0 + 0.19 + dk * 0.185, z0 + 0.355 + dk * 0.185
+        dzm = 0.5 * (dza + dzb)
+        if facing in ("N", "S"):
+            sgn = +1 if facing == "N" else -1
+            vf = v1 if facing == "N" else v0
+            df0, df1 = (vf + 0.004, vf + 0.016) if facing == "N" else (vf - 0.016, vf - 0.004)
+            g.add_box(u0 + 0.04, u1 - 0.04, df0, df1, dza, dzb, "DDD_Mahogany")
+            g.add_tube((u, vf + sgn * 0.014, dzm), (u, vf + sgn * 0.034, dzm), 0.010, "DDD_Brass", 8)
+        else:
+            sgn = +1 if facing == "E" else -1
+            uf = u1 if facing == "E" else u0
+            df0, df1 = (uf + 0.004, uf + 0.016) if facing == "E" else (uf - 0.016, uf - 0.004)
+            g.add_box(df0, df1, v0 + 0.04, v1 - 0.04, dza, dzb, "DDD_Mahogany")
+            g.add_tube((uf + sgn * 0.014, v, dzm), (uf + sgn * 0.034, v, dzm), 0.010, "DDD_Brass", 8)
+    if with_lamp:
+        g.add_cyl(u, v, z0 + h + 0.004, z0 + h + 0.045, 0.072, "DDD_Brass", 12)
+        g.add_cyl(u, v, z0 + h + 0.047, z0 + h + 0.28, 0.016, "DDD_Brass", 10, r_top=0.012)
+        g.add_cyl(u, v, z0 + h + 0.25, z0 + h + 0.43, 0.125, "DDD_LampWarm", 14, r_top=0.088)
+
+
+def add_wardrobe(g: MeshGroup, u: float, v: float, z0: float, facing: str = "S", w: float = 1.04, d: float = 0.54, h: float = 2.02):
+    """2-door paneled walnut collegiate wardrobe closet w/ recessed toe-kick, crown cap & vertical brass handles."""
+    hw = w * 0.5
+    if facing in ("N", "S"):
+        v0, v1 = (v, v + d) if facing == "N" else (v - d, v)
+        sgn = +1 if facing == "N" else -1
+        g.add_box(u - hw + 0.03, u + hw - 0.03, v0 + 0.03, v1 - 0.03, z0, z0 + 0.075, "DDD_Mahogany")
+        g.add_box(u - hw, u + hw, v0, v1, z0 + 0.079, z0 + h - 0.055, "DDD_Walnut")
+        g.add_box(u - hw - 0.025, u + hw + 0.025, v0 - 0.02, v1 + 0.02, z0 + h - 0.050, z0 + h, "DDD_Mahogany")
+        vf = v1 if facing == "N" else v0
+        df0, df1 = (vf + 0.004, vf + 0.018) if facing == "N" else (vf - 0.018, vf - 0.004)
+        for da, db, hu in ((u - hw + 0.04, u - 0.015, u - 0.06), (u + 0.015, u + hw - 0.04, u + 0.06)):
+            g.add_box(da, db, df0, df1, z0 + 0.12, z0 + h - 0.10, "DDD_Mahogany")
+            g.add_tube((hu, vf + sgn * 0.016, z0 + 1.05), (hu, vf + sgn * 0.042, z0 + 1.05), 0.009, "DDD_Brass", 8)
+            g.add_tube((hu, vf + sgn * 0.016, z0 + 1.25), (hu, vf + sgn * 0.042, z0 + 1.25), 0.009, "DDD_Brass", 8)
+            g.add_tube((hu, vf + sgn * 0.042, z0 + 1.04), (hu, vf + sgn * 0.042, z0 + 1.26), 0.010, "DDD_Brass", 8)
+    else:
+        u0, u1 = (u, u + d) if facing == "E" else (u - d, u)
+        sgn = +1 if facing == "E" else -1
+        g.add_box(u0 + 0.03, u1 - 0.03, v - hw + 0.03, v + hw - 0.03, z0, z0 + 0.075, "DDD_Mahogany")
+        g.add_box(u0, u1, v - hw, v + hw, z0 + 0.079, z0 + h - 0.055, "DDD_Walnut")
+        g.add_box(u0 - 0.02, u1 + 0.02, v - hw - 0.025, v + hw + 0.025, z0 + h - 0.050, z0 + h, "DDD_Mahogany")
+        uf = u1 if facing == "E" else u0
+        df0, df1 = (uf + 0.004, uf + 0.018) if facing == "E" else (uf - 0.018, uf - 0.004)
+        for da, db, hv in ((v - hw + 0.04, v - 0.015, v - 0.06), (v + 0.015, v + hw - 0.04, v + 0.06)):
+            g.add_box(df0, df1, da, db, z0 + 0.12, z0 + h - 0.10, "DDD_Mahogany")
+            g.add_tube((uf + sgn * 0.016, hv, z0 + 1.05), (uf + sgn * 0.042, hv, z0 + 1.05), 0.009, "DDD_Brass", 8)
+            g.add_tube((uf + sgn * 0.016, hv, z0 + 1.25), (uf + sgn * 0.042, hv, z0 + 1.25), 0.009, "DDD_Brass", 8)
+            g.add_tube((uf + sgn * 0.042, hv, z0 + 1.04), (uf + sgn * 0.042, hv, z0 + 1.26), 0.010, "DDD_Brass", 8)
 
 
 def add_desk_set(g: MeshGroup, u: float, v: float, z0: float, facing: str = "S"):
@@ -2215,14 +2406,40 @@ def add_desk_set(g: MeshGroup, u: float, v: float, z0: float, facing: str = "S")
 
 
 def add_washer_dryer(g: MeshGroup, u_back: float, v_c: float, z0: float, out_dir: int = -1):
-    """Front-load commercial stainless/white washer w/ glass porthole door."""
+    """Detailed front-load commercial washer w/ leveling feet, recessed chrome bezel ring, dark porthole, rotary dial & dispenser drawer."""
     u0, u1 = (u_back - 0.72, u_back - 0.02) if out_dir < 0 else (u_back + 0.02, u_back + 0.72)
-    g.add_box(u0, u1, v_c - 0.34, v_c + 0.34, z0, z0 + 0.94, "DDD_WhiteTrim")
-    cp0, cp1 = (u0 - 0.014, u0 - 0.002) if out_dir < 0 else (u1 + 0.002, u1 + 0.014)
-    g.add_box(cp0, cp1, v_c - 0.32, v_c + 0.32, z0 + 0.78, z0 + 0.92, "DDD_Stainless")
+    # 4 rubber leveling feet + enameled steel body + worktop cap
+    for lu in (u0 + 0.06, u1 - 0.06):
+        for lv in (v_c - 0.28, v_c + 0.28):
+            g.add_cyl(lu, lv, z0, z0 + 0.024, 0.024, "DDD_DarkIron", 8)
+    g.add_box(u0, u1, v_c - 0.34, v_c + 0.34, z0 + 0.026, z0 + 0.918, "DDD_WhiteTrim")
+    g.add_box(u0 - 0.004, u1 + 0.004, v_c - 0.344, v_c + 0.344, z0 + 0.922, z0 + 0.946, "DDD_MarbleWhite")
+    # Stainless control fascia + detergent dispenser drawer seam + LED display + chrome rotary cycle dial
+    cp0, cp1 = (u0 - 0.016, u0 - 0.004) if out_dir < 0 else (u1 + 0.004, u1 + 0.016)
+    g.add_box(cp0, cp1, v_c - 0.32, v_c + 0.32, z0 + 0.78, z0 + 0.916, "DDD_Stainless")
     uf = u0 if out_dir < 0 else u1
-    g.add_tube((uf, v_c, z0 + 0.44), (uf + out_dir * 0.045, v_c, z0 + 0.44), 0.22, "DDD_Chrome", 18)
-    g.add_tube((uf + out_dir * 0.045, v_c, z0 + 0.44), (uf + out_dir * 0.055, v_c, z0 + 0.44), 0.16, "DDD_ScreenDark", 16)
+    # Dispenser drawer pull on left + dark LED panel on right + central chrome rotary dial
+    dd0, dd1 = (uf - 0.024, uf - 0.018) if out_dir < 0 else (uf + 0.018, uf + 0.024)
+    g.add_box(dd0, dd1, v_c - 0.28, v_c - 0.11, z0 + 0.80, z0 + 0.896, "DDD_WhiteTrim")
+    g.add_box(dd0, dd1, v_c + 0.11, v_c + 0.28, z0 + 0.815, z0 + 0.885, "DDD_ScreenDark")
+    g.add_tube((uf + out_dir * 0.014, v_c, z0 + 0.848), (uf + out_dir * 0.040, v_c, z0 + 0.848), 0.032, "DDD_Chrome", 14)
+    # Recessed dark porthole inside 12-segment beveled chrome bezel ring + side chrome door latch!
+    zc = z0 + 0.44
+    g.add_tube((uf + out_dir * 0.014, v_c, zc), (uf + out_dir * 0.026, v_c, zc), 0.160, "DDD_ScreenDark", 18)
+    r_in, r_out = 0.162, 0.228
+    b0, b1 = (uf - 0.044, uf - 0.004) if out_dir < 0 else (uf + 0.004, uf + 0.044)
+    for k in range(12):
+        a0, a1 = 2.0 * math.pi * k / 12.0, 2.0 * math.pi * (k + 1) / 12.0
+        q = [
+            (v_c + r_in * math.cos(a0), zc + r_in * math.sin(a0)),
+            (v_c + r_out * math.cos(a0), zc + r_out * math.sin(a0)),
+            (v_c + r_out * math.cos(a1), zc + r_out * math.sin(a1)),
+            (v_c + r_in * math.cos(a1), zc + r_in * math.sin(a1)),
+        ]
+        g.add_extrude_u(q, b0, b1, "DDD_Chrome")
+    # Door latch handle on right side of bezel
+    h0, h1 = (uf - 0.056, uf - 0.046) if out_dir < 0 else (uf + 0.046, uf + 0.056)
+    g.add_box(h0, h1, v_c + 0.175, v_c + 0.220, zc - 0.055, zc + 0.055, "DDD_Stainless")
 
 
 def add_detergent_jug(g: MeshGroup, u: float, v: float, z0: float, mat: str):
@@ -2327,6 +2544,11 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_int.add_wall_openings("V", -4.10, INT_T, vs_m_i, vn_m_i, Z_1_FLR, Z_1_CLG,
                             [(-2.40, 0.20, Z_1_FLR, Z_1_CLG - 0.38)], "DDD_PlasterWall", reveal_mat="DDD_WhiteTrim")
     add_cased_opening_trim(g_furn, "V", -4.10, INT_T, -2.40, 0.20, Z_1_FLR, Z_1_CLG - 0.38)
+    # Formal 1F Guest Powder Room enclosed in NE corner of Central-West Gallery (u=-6.10..-4.10, v=3.80..vn_m_i, 100% clear of North window at u=-7.10!)
+    g_int.add_box(-6.24, -6.10, 3.80, vn_m_i, Z_1_FLR, Z_1_CLG, "DDD_PlasterWall")
+    g_int.add_wall_openings("U", 3.66, INT_T, -6.24, -4.10, Z_1_FLR, Z_1_CLG,
+                            [(-5.55, -4.65, Z_1_FLR, Z_1_FLR + 2.12)], "DDD_PlasterWall", reveal_mat="DDD_WhiteTrim")
+    add_interior_door(g_furn, "U", 3.66, -5.10, Z_1_FLR, w=0.90, plaque=True)
 
     g_int.add_wall_openings("V", 3.40, INT_T, vs_m_i, vn_m_i, Z_1_FLR, Z_1_CLG,
                             [(-2.40, 0.20, Z_1_FLR, Z_1_CLG - 0.38)], "DDD_PlasterWall", reveal_mat="DDD_WhiteTrim")
@@ -2369,26 +2591,41 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     # 1F ROOM-BY-ROOM MUSEUM-GRADE FURNISHINGS & LIGHTING
     # ------------------------------------------------------------------
     # (1) GRAND ENTRY ROTUNDA FOYER (u = -3.96..+3.40, v = -6.68..+7.31)
-    add_stair_flight(g_furn, -2.30, 2.10, 2.48, 4.22, Z_1_FLR + 0.005, Z_2_FLR, axis="U", run_dir=+1, n_steps=18)
-    # Circular marble-topped foyer centerpiece console table w/ brass urn & sculpted Tri Delta pansy floral bouquet!
+    add_stair_flight(g_furn, -2.30, 2.10, 2.48, 4.22, Z_1_FLR + 0.005, Z_2_FLR, axis="U", run_dir=+1, n_steps=18, top_newels=False)
+    # Circular marble-topped foyer centerpiece console table w/ brass urn & fuller sculpted Tri Delta pansy floral dome!
     g_furn.add_cyl(-0.30, -1.60, Z_1_FLR + 0.006, Z_1_FLR + 0.080, 0.42, "DDD_Walnut", 18)
     g_furn.add_cyl(-0.30, -1.60, Z_1_FLR + 0.082, Z_1_FLR + 0.780, 0.16, "DDD_Walnut", 16, r_top=0.10)
     g_furn.add_cyl(-0.30, -1.60, Z_1_FLR + 0.784, Z_1_FLR + 0.84, 0.68, "DDD_MarbleWhite", 24)
     g_furn.add_cyl(-0.30, -1.60, Z_1_FLR + 0.844, Z_1_FLR + 1.16, 0.10, "DDD_Brass", 16, r_top=0.145)
-    # Multi-stem greenery + golden/cerulean/ivory Tri Delta pansy blossoms
-    for k in range(8):
-        ang = k * (2.0 * math.pi / 8.0) + 0.2
-        r_tip = 0.17 if k % 2 == 0 else 0.11
-        z_tip = Z_1_FLR + (1.34 if k % 2 == 0 else 1.42)
+    # Lush arching greenery dome + multi-petal cupped Tri Delta pansy blossoms (0 flat discs / 0 detached parts!)
+    for k in range(12):
+        ang = k * (2.0 * math.pi / 12.0) + 0.15
+        ring = k % 2
+        r_tip = 0.21 if ring == 0 else 0.13
+        z_tip = Z_1_FLR + (1.30 if ring == 0 else 1.41)
         tu, tv = -0.30 + r_tip * math.cos(ang), -1.60 + r_tip * math.sin(ang)
-        g_furn.add_tube((-0.30, -1.60, Z_1_FLR + 1.12), (tu, tv, z_tip), 0.007, "DDD_PlantLeaf", 6)
-        g_furn.add_sphere(tu, tv, z_tip + 0.015, 0.075, 0.055, 0.025, "DDD_PlantLeaf", 10, 6)
+        g_furn.add_tube((-0.30, -1.60, Z_1_FLR + 1.13), (tu, tv, z_tip), 0.008, "DDD_PlantLeaf", 6)
+        g_furn.add_sphere(tu, tv, z_tip + 0.010, 0.068, 0.048, 0.036, "DDD_PlantLeaf", 10, 6)
         bmat = ("DDD_GoldAccent", "DDD_BedSheet", "DDD_SofaCerulean")[k % 3]
-        g_furn.add_sphere(tu + 0.02 * math.cos(ang), tv + 0.02 * math.sin(ang), z_tip + 0.045, 0.048, 0.048, 0.032, bmat, 10, 6)
-    g_furn.add_sphere(-0.30, -1.60, Z_1_FLR + 1.46, 0.055, 0.055, 0.038, "DDD_GoldAccent", 10, 6)
-    # Foyer Tri Delta Crest & Chapter Composite + wall sconces + flanking potted plants
+        # Cupped 3-petal blossom cluster anchored directly onto stem tip (staggered Z -> 0 SAT!)
+        for pidx, pa in enumerate((-0.45, 0.0, 0.45)):
+            pu = tu + 0.028 * math.cos(ang + pa)
+            pv = tv + 0.028 * math.sin(ang + pa)
+            pr = 0.036 + 0.004 * (pidx - 1)
+            pz = z_tip + 0.042 + 0.014 * (pidx - 1)
+            g_furn.add_sphere(pu, pv, pz, pr, pr, 0.024, bmat, 8, 6)
+    g_furn.add_tube((-0.30, -1.60, Z_1_FLR + 1.13), (-0.30, -1.60, Z_1_FLR + 1.46), 0.010, "DDD_PlantLeaf", 6)
+    g_furn.add_sphere(-0.30, -1.60, Z_1_FLR + 1.47, 0.058, 0.058, 0.044, "DDD_GoldAccent", 10, 8)
+    # Foyer Tri Delta Crest, Chapter Composite, East Console Vignette + wall sconces + flanking potted plants
     g_furn.add_art_frame("V", -3.96, +1, -4.40, Z_1_FLR + 1.85, 1.35, 1.00, "DDD_ArtCrest")
     g_furn.add_art_frame("V", 3.40, -1, -4.40, Z_1_FLR + 1.85, 1.35, 1.00, "DDD_ArtComposite")
+    # Enriched East Foyer wall north of archway (u=3.40, v=1.50..3.50): mahogany console + framed art + sconces!
+    add_table(g_furn, 2.86, 3.35, 1.65, 3.35, Z_1_FLR + 0.006, h=0.82, top_mat="DDD_Mahogany")
+    g_furn.add_box(2.84, 3.37, 1.63, 3.37, Z_1_FLR + 0.828, Z_1_FLR + 0.858, "DDD_MarbleWhite")
+    g_furn.add_cyl(3.10, 2.50, Z_1_FLR + 0.862, Z_1_FLR + 1.12, 0.085, "DDD_Porcelain", 14, r_top=0.055)
+    g_furn.add_art_frame("V", 3.40, -1, 2.50, Z_1_FLR + 1.90, 1.30, 0.92, "DDD_ArtLandscape")
+    add_wall_sconce(g_furn, 3.40, 1.50, Z_1_FLR + 1.90, "V", -1)
+    add_wall_sconce(g_furn, 3.40, 3.50, Z_1_FLR + 1.90, "V", -1)
     add_wall_sconce(g_furn, -3.96, -5.45, Z_1_FLR + 1.88, "V", +1)
     add_wall_sconce(g_furn, -3.96, -3.35, Z_1_FLR + 1.88, "V", +1)
     add_wall_sconce(g_furn, 3.40, -5.45, Z_1_FLR + 1.88, "V", -1)
@@ -2397,9 +2634,30 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     add_potted_plant(g_furn, 2.75, -6.10, Z_1_FLR + 0.006, 1.25)
     add_ceiling_fixture(g_furn, "LT_1F_Foyer_S", -0.30, -2.00, Z_1_CLG, power=280.0, kind="chandelier", size=(1.2, 1.2))
     add_ceiling_fixture(g_furn, "LT_1F_Foyer_N", -0.30, 5.40, Z_1_CLG, power=200.0, kind="drum", size=(0.9, 0.9))
-    # North Rear Vestibule bench & light
-    g_furn.add_box(-3.40, -2.65, 8.10, 9.50, Z_1_FLR + 0.006, Z_1_FLR + 0.46, "DDD_Walnut")
-    g_furn.add_box(-3.36, -2.69, 8.14, 9.46, Z_1_FLR + 0.466, Z_1_FLR + 0.54, "DDD_SofaCerulean")
+    # North Rear Vestibule: West coat bench + walnut coat-hook rail & overhead cubby shelf + East sister mail-cubby cabinet!
+    nv_w_in = V_NV_W + WALL_T
+    g_furn.add_box(nv_w_in + 0.06, nv_w_in + 0.80, 8.10, 9.50, Z_1_FLR + 0.006, Z_1_FLR + 0.46, "DDD_Walnut")
+    g_furn.add_box(nv_w_in + 0.10, nv_w_in + 0.76, 8.14, 9.46, Z_1_FLR + 0.466, Z_1_FLR + 0.54, "DDD_SofaCerulean")
+    g_furn.add_box(nv_w_in + 0.004, nv_w_in + 0.044, 8.08, 9.52, Z_1_FLR + 1.48, Z_1_FLR + 1.66, "DDD_Walnut")
+    for hv in (8.25, 8.53, 8.80, 9.07, 9.35):
+        g_furn.add_tube((nv_w_in + 0.040, hv, Z_1_FLR + 1.56), (nv_w_in + 0.11, hv, Z_1_FLR + 1.58), 0.009, "DDD_Brass", 8)
+    g_furn.add_box(nv_w_in + 0.004, nv_w_in + 0.40, 8.08, 9.52, Z_1_FLR + 1.88, Z_1_FLR + 1.92, "DDD_Walnut")
+    for bv in (8.18, 8.80, 9.42):
+        g_furn.add_box(nv_w_in + 0.004, nv_w_in + 0.34, bv - 0.02, bv + 0.02, Z_1_FLR + 1.72, Z_1_FLR + 1.878, "DDD_Mahogany")
+    # East vestibule sister mail-cubby & package cabinet (u = 0.24..0.64, v = 8.05..9.65)
+    g_furn.add_box(0.24, 0.64, 8.05, 9.65, Z_1_FLR + 0.006, Z_1_FLR + 0.86, "DDD_Walnut")
+    g_furn.add_box(0.22, 0.65, 8.03, 9.67, Z_1_FLR + 0.864, Z_1_FLR + 0.905, "DDD_Mahogany")
+    g_furn.add_box(0.30, 0.64, 8.05, 8.09, Z_1_FLR + 0.908, Z_1_FLR + 1.96, "DDD_Walnut")
+    g_furn.add_box(0.30, 0.64, 9.61, 9.65, Z_1_FLR + 0.908, Z_1_FLR + 1.96, "DDD_Walnut")
+    g_furn.add_box(0.59, 0.64, 8.094, 9.606, Z_1_FLR + 0.908, Z_1_FLR + 1.96, "DDD_Walnut")
+    g_furn.add_box(0.28, 0.65, 8.03, 9.67, Z_1_FLR + 1.964, Z_1_FLR + 2.01, "DDD_Mahogany")
+    for shz in (1.16, 1.42, 1.68):
+        g_furn.add_box(0.30, 0.588, 8.094, 9.606, Z_1_FLR + shz, Z_1_FLR + shz + 0.024, "DDD_Walnut")
+    for dv in (8.46, 8.85, 9.24):
+        g_furn.add_box(0.30, 0.588, dv - 0.012, dv + 0.012, Z_1_FLR + 0.910, Z_1_FLR + 1.158, "DDD_Walnut")
+        g_furn.add_box(0.30, 0.588, dv - 0.012, dv + 0.012, Z_1_FLR + 1.186, Z_1_FLR + 1.418, "DDD_Walnut")
+        g_furn.add_box(0.30, 0.588, dv - 0.012, dv + 0.012, Z_1_FLR + 1.446, Z_1_FLR + 1.678, "DDD_Walnut")
+        g_furn.add_box(0.30, 0.588, dv - 0.012, dv + 0.012, Z_1_FLR + 1.706, Z_1_FLR + 1.958, "DDD_Walnut")
     add_ceiling_fixture(g_furn, "LT_1F_NorthVest", -1.40, 8.90, Z_1_CLG, power=140.0, kind="drum", size=(0.7, 0.7))
 
     # (2) SW WING — FORMAL LIVING PARLOR / DRAWING ROOM (u = -22.20..-10.26, v = -13.05..+3.20)
@@ -2409,12 +2667,19 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(-16.05, -15.55, 2.66, 3.19, Z_1_FLR + 0.146, Z_1_FLR + 1.32, "DDD_Limestone")
     g_furn.add_box(-17.15, -16.05, 2.66, 3.19, Z_1_FLR + 1.04, Z_1_FLR + 1.32, "DDD_Limestone")
     g_furn.add_box(-17.15, -16.05, 3.04, 3.19, Z_1_FLR + 0.146, Z_1_FLR + 1.036, "DDD_Firebrick")
-    # Split logs & brass andirons inside firebox
-    for lz in (Z_1_FLR + 0.22, Z_1_FLR + 0.30):
-        g_furn.add_tube((-16.95, 2.90, lz), (-16.25, 2.90, lz), 0.048, "DDD_FireLog", 10)
+    # Grounded black cast-iron cradle grate + 3 staggered-length hardwood logs (0 floating & 0 sameN SAT!)
+    for gu in (-16.90, -16.30):
+        for gv in (2.81, 2.98):
+            g_furn.add_box(gu - 0.016, gu + 0.016, gv - 0.016, gv + 0.016, Z_1_FLR + 0.144, Z_1_FLR + 0.212, "DDD_CastIron")
+        g_furn.add_box(gu - 0.016, gu + 0.016, 2.79, 3.00, Z_1_FLR + 0.214, Z_1_FLR + 0.232, "DDD_CastIron")
+    for bv in (2.82, 2.88, 2.94, 2.99):
+        g_furn.add_box(-16.90, -16.30, bv - 0.009, bv + 0.009, Z_1_FLR + 0.236, Z_1_FLR + 0.252, "DDD_CastIron")
+    g_furn.add_tube((-16.96, 2.85, Z_1_FLR + 0.296), (-16.24, 2.85, Z_1_FLR + 0.296), 0.043, "DDD_FireLog", 10)
+    g_furn.add_tube((-16.92, 2.95, Z_1_FLR + 0.296), (-16.28, 2.95, Z_1_FLR + 0.296), 0.042, "DDD_FireLog", 10)
+    g_furn.add_tube((-16.86, 2.90, Z_1_FLR + 0.366), (-16.34, 2.90, Z_1_FLR + 0.366), 0.040, "DDD_FireLog", 10)
     for au in (-16.90, -16.30):
-        g_furn.add_cyl(au, 2.78, Z_1_FLR + 0.148, Z_1_FLR + 0.44, 0.022, "DDD_Brass", 10)
-        g_furn.add_sphere(au, 2.78, Z_1_FLR + 0.46, 0.042, 0.042, 0.042, "DDD_Brass", 10, 8)
+        g_furn.add_cyl(au, 2.74, Z_1_FLR + 0.148, Z_1_FLR + 0.44, 0.022, "DDD_Brass", 10)
+        g_furn.add_sphere(au, 2.74, Z_1_FLR + 0.46, 0.042, 0.042, 0.042, "DDD_Brass", 10, 8)
     g_furn.add_box(-17.85, -15.35, 2.54, 3.19, Z_1_FLR + 1.326, Z_1_FLR + 1.44, "DDD_Walnut")  # Mantel shelf
     g_furn.add_art_frame("U", 3.20, -1, -16.60, Z_1_FLR + 2.15, 1.45, 1.02, "DDD_ArtCrest")
     # Two grand conversation seating groupings w/ Tri Delta woven rugs & single-silhouette club sofas!
@@ -2445,18 +2710,66 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_art_frame("V", -28.12, +1, 0.30, Z_1_FLR + 1.80, 1.40, 0.95, "DDD_ArtLandscape")
     add_ceiling_fixture(g_furn, "LT_1F_Library", -25.10, 0.30, Z_1_CLG, power=240.0, kind="chandelier", size=(1.0, 1.0))
 
-    # (4) CENTRAL-WEST GALLERY & CENTRAL-EAST RECEPTION LOUNGE
-    g_furn.add_rug(-9.60, -4.80, -5.60, 0.20, Z_1_FLR + 0.006, "DDD_RugWoven")
+    # (4) CENTRAL-WEST COMPOSITE GALLERY + FORMAL 1F GUEST POWDER ROOM & CENTRAL-EAST TV LOUNGE
+    g_furn.add_rug(-9.60, -4.80, -5.60, 0.40, Z_1_FLR + 0.006, "DDD_RugWoven")
     add_sofa(g_furn, -7.20, -4.40, Z_1_FLR + 0.018, 2.20, 0.86, facing="N", fabric="DDD_SofaCream", pillow_mat="DDD_SofaCerulean")
-    add_table(g_furn, -8.00, -6.40, -3.30, -2.50, Z_1_FLR + 0.018, h=0.45, top_mat="DDD_Walnut")
-    add_bookcase(g_furn, -7.20, 7.26, Z_1_FLR + 0.006, width=1.80, facing="S")
-    add_ceiling_fixture(g_furn, "LT_1F_WestGal", -7.20, -1.50, Z_1_CLG, power=200.0, kind="drum", size=(0.9, 0.9))
-    add_ceiling_fixture(g_furn, "LT_1F_WestGalN", -7.20, 4.40, Z_1_CLG, power=160.0, kind="drum", size=(0.8, 0.8))
+    add_sofa(g_furn, -7.20, -0.50, Z_1_FLR + 0.018, 0.96, 0.84, facing="S", fabric="DDD_SofaCerulean", pillow_mat="DDD_GoldAccent")
+    add_table(g_furn, -8.00, -6.40, -3.20, -2.30, Z_1_FLR + 0.018, h=0.45, top_mat="DDD_Walnut")
+    # Side table w/ warm brass lamp + stocked bookcase on solid East wall (100% clear of North window!)
+    g_furn.add_cyl(-5.65, -1.60, Z_1_FLR + 0.018, Z_1_FLR + 0.56, 0.032, "DDD_Walnut", 10)
+    g_furn.add_cyl(-5.65, -1.60, Z_1_FLR + 0.562, Z_1_FLR + 0.60, 0.28, "DDD_Walnut", 16)
+    g_furn.add_cyl(-5.65, -1.60, Z_1_FLR + 0.604, Z_1_FLR + 0.88, 0.016, "DDD_Brass", 10)
+    g_furn.add_cyl(-5.65, -1.60, Z_1_FLR + 0.84, Z_1_FLR + 1.04, 0.135, "DDD_LampWarm", 14, r_top=0.095)
+    add_bookcase(g_furn, -4.136, 1.90, Z_1_FLR + 0.006, width=1.95, facing="W")
+    # Low console table beneath completely unobstructed North window (u=-7.10, below sill z=0.86!)
+    add_table(g_furn, -7.90, -6.45, 6.72, 7.26, Z_1_FLR + 0.006, h=0.72, top_mat="DDD_Walnut")
+    g_furn.add_art_frame("V", -4.10, -1, -4.50, Z_1_FLR + 1.88, 1.35, 0.96, "DDD_ArtComposite")
+    g_furn.add_art_frame("V", -6.24, -1, 5.55, Z_1_FLR + 1.85, 1.25, 0.90, "DDD_ArtCrest")
+    add_wall_sconce(g_furn, -4.10, -5.50, Z_1_FLR + 1.88, "V", -1)
+    add_wall_sconce(g_furn, -4.10, -3.50, Z_1_FLR + 1.88, "V", -1)
+    add_ceiling_fixture(g_furn, "LT_1F_WestGal", -7.20, -1.80, Z_1_CLG, power=200.0, kind="drum", size=(0.9, 0.9))
+    add_ceiling_fixture(g_furn, "LT_1F_WestGalN", -8.20, 4.40, Z_1_CLG, power=160.0, kind="drum", size=(0.8, 0.8))
 
-    # Central-East Reception TV Lounge (u = +3.54..+10.09, v = -6.68..+7.31)
-    g_furn.add_rug(4.20, 9.40, -5.60, 0.40, Z_1_FLR + 0.006, "DDD_RugWoven")
-    add_sofa(g_furn, 6.80, -4.40, Z_1_FLR + 0.018, 2.30, 0.86, facing="N", fabric="DDD_SofaNavy", pillow_mat="DDD_GoldAccent")
-    add_table(g_furn, 5.95, 7.65, -3.25, -2.45, Z_1_FLR + 0.018, h=0.45, top_mat="DDD_Walnut")
+    # Formal 1F Guest Powder Room (u = -6.10..-4.10, v = 3.80..vn_m_i = 7.31)
+    g_int.add_box(-6.09, -4.11, 3.81, vn_m_i - 0.01, Z_1_FLR + 0.004, Z_1_FLR + 0.014, "DDD_BathTile")
+    # Shaker marble vanity on East wall (u=-4.72..-4.12, v=4.75..6.15) w/ TRUE RECESSED HOLLOW PORCELAIN SINK!
+    g_furn.add_box(-4.68, -4.12, 4.78, 6.12, Z_1_FLR + 0.016, Z_1_FLR + 0.09, "DDD_WhiteTrim")  # Toe-kick
+    g_furn.add_box(-4.72, -4.12, 4.75, 6.15, Z_1_FLR + 0.094, Z_1_FLR + 0.84, "DDD_WhiteTrim")
+    for pva, pvb in ((4.81, 5.42), (5.48, 6.09)):
+        g_furn.add_box(-4.738, -4.724, pva, pvb, Z_1_FLR + 0.14, Z_1_FLR + 0.78, "DDD_Wainscot")
+        g_furn.add_tube((-4.736, 0.5 * (pva + pvb), Z_1_FLR + 0.62), (-4.762, 0.5 * (pva + pvb), Z_1_FLR + 0.62), 0.010, "DDD_Brass", 8)
+    # 4 marble counter slabs framing an authentic open recessed porcelain sink cavity (u=-4.62..-4.24, v=5.20..5.70)!
+    g_furn.add_box(-4.74, -4.12, 4.73, 5.20, Z_1_FLR + 0.844, Z_1_FLR + 0.895, "DDD_MarbleWhite")
+    g_furn.add_box(-4.74, -4.12, 5.70, 6.17, Z_1_FLR + 0.844, Z_1_FLR + 0.895, "DDD_MarbleWhite")
+    g_furn.add_box(-4.74, -4.62, 5.202, 5.698, Z_1_FLR + 0.844, Z_1_FLR + 0.895, "DDD_MarbleWhite")
+    g_furn.add_box(-4.24, -4.12, 5.202, 5.698, Z_1_FLR + 0.844, Z_1_FLR + 0.895, "DDD_MarbleWhite")
+    # Recessed porcelain sink cavity bottom + drain + gooseneck chrome faucet & dual handles!
+    g_furn.add_box(-4.618, -4.242, 5.202, 5.698, Z_1_FLR + 0.72, Z_1_FLR + 0.75, "DDD_Porcelain")
+    g_furn.add_box(-4.618, -4.59, 5.202, 5.698, Z_1_FLR + 0.752, Z_1_FLR + 0.885, "DDD_Porcelain")
+    g_furn.add_box(-4.27, -4.242, 5.202, 5.698, Z_1_FLR + 0.752, Z_1_FLR + 0.885, "DDD_Porcelain")
+    g_furn.add_box(-4.588, -4.272, 5.202, 5.23, Z_1_FLR + 0.752, Z_1_FLR + 0.885, "DDD_Porcelain")
+    g_furn.add_box(-4.588, -4.272, 5.67, 5.698, Z_1_FLR + 0.752, Z_1_FLR + 0.885, "DDD_Porcelain")
+    g_furn.add_cyl(-4.43, 5.45, Z_1_FLR + 0.752, Z_1_FLR + 0.758, 0.032, "DDD_DarkIron", 12)
+    g_furn.add_cyl(-4.18, 5.45, Z_1_FLR + 0.898, Z_1_FLR + 1.07, 0.015, "DDD_Chrome", 10)
+    g_furn.add_tube((-4.18, 5.45, Z_1_FLR + 1.06), (-4.34, 5.45, Z_1_FLR + 1.03), 0.012, "DDD_Chrome", 8)
+    for fv in (5.33, 5.57):
+        g_furn.add_cyl(-4.18, fv, Z_1_FLR + 0.898, Z_1_FLR + 0.945, 0.014, "DDD_Chrome", 8)
+    # Brass-framed mirror + pair of sconces + grounded porcelain toilet on North wall
+    g_furn.add_box(-4.128, -4.104, 4.95, 5.95, Z_1_FLR + 1.08, Z_1_FLR + 2.04, "DDD_Brass")
+    g_furn.add_box(-4.136, -4.128, 4.99, 5.91, Z_1_FLR + 1.12, Z_1_FLR + 2.00, "DDD_Mirror")
+    add_wall_sconce(g_furn, -4.10, 4.80, Z_1_FLR + 1.65, "V", -1)
+    add_wall_sconce(g_furn, -4.10, 6.10, Z_1_FLR + 1.65, "V", -1)
+    g_furn.add_cyl(-5.48, 6.84, Z_1_FLR + 0.016, Z_1_FLR + 0.39, 0.15, "DDD_Porcelain", 14, r_top=0.20)
+    g_furn.add_cyl(-5.48, 6.84, Z_1_FLR + 0.392, Z_1_FLR + 0.43, 0.22, "DDD_Porcelain", 16)
+    g_furn.add_box(-5.69, -5.27, 7.055, 7.305, Z_1_FLR + 0.40, Z_1_FLR + 0.84, "DDD_Porcelain")
+    g_furn.add_tube((-5.74, 7.12, Z_1_FLR + 0.78), (-5.685, 7.12, Z_1_FLR + 0.78), 0.008, "DDD_Chrome", 8)
+    add_ceiling_fixture(g_furn, "LT_1F_Powder", -5.10, 5.55, Z_1_CLG, power=140.0, kind="drum", size=(0.6, 0.6), color=(0.98, 0.98, 0.96))
+
+    # Central-East Reception TV Lounge (u = +3.54..+10.09, v = -6.68..+7.31) — Cohesive TV Grouping + South Window Nook!
+    g_furn.add_rug(4.40, 9.20, -0.60, 5.00, Z_1_FLR + 0.006, "DDD_RugWoven")
+    add_sofa(g_furn, 7.60, 2.40, Z_1_FLR + 0.018, 2.35, 0.86, facing="W", fabric="DDD_SofaCream", pillow_mat="DDD_SofaCerulean")
+    add_sofa(g_furn, 5.95, 0.15, Z_1_FLR + 0.018, 1.75, 0.84, facing="N", fabric="DDD_SofaNavy", pillow_mat="DDD_GoldAccent")
+    add_table(g_furn, 5.55, 6.45, 1.50, 3.30, Z_1_FLR + 0.018, h=0.45, top_mat="DDD_Walnut")
     # Detailed walnut media console w/ paneled cabinet doors, brass pulls, framed flat-screen TV & potted plant!
     g_furn.add_box(3.58, 4.12, 1.20, 3.60, Z_1_FLR + 0.006, Z_1_FLR + 0.64, "DDD_Walnut")
     g_furn.add_box(3.56, 4.16, 1.16, 3.64, Z_1_FLR + 0.646, Z_1_FLR + 0.69, "DDD_MarbleWhite")
@@ -2466,22 +2779,47 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(3.546, 3.575, 1.50, 3.30, Z_1_FLR + 1.12, Z_1_FLR + 2.12, "DDD_DarkIron")
     g_furn.add_box(3.578, 3.595, 1.55, 3.25, Z_1_FLR + 1.16, Z_1_FLR + 2.08, "DDD_ScreenDark")
     add_potted_plant(g_furn, 4.05, 4.20, Z_1_FLR + 0.006, 1.35)
-    add_sofa(g_furn, 7.20, 2.40, Z_1_FLR + 0.018, 2.30, 0.86, facing="W", fabric="DDD_SofaCream", pillow_mat="DDD_SofaCerulean")
-    add_ceiling_fixture(g_furn, "LT_1F_EastGalS", 6.80, -2.20, Z_1_CLG, power=200.0, kind="drum", size=(0.9, 0.9))
-    add_ceiling_fixture(g_furn, "LT_1F_EastGalN", 6.80, 3.80, Z_1_CLG, power=180.0, kind="drum", size=(0.8, 0.8))
+    # Sunlit South Window Reading Nook (beneath arched South window at u=6.80)
+    g_furn.add_cyl(6.80, -4.35, Z_1_FLR + 0.006, Z_1_FLR + 0.68, 0.045, "DDD_Walnut", 12)
+    g_furn.add_cyl(6.80, -4.35, Z_1_FLR + 0.684, Z_1_FLR + 0.725, 0.52, "DDD_MarbleWhite", 20)
+    add_sofa(g_furn, 5.45, -4.35, Z_1_FLR + 0.006, 0.92, 0.84, facing="E", fabric="DDD_SofaCerulean", pillow_mat="DDD_GoldAccent")
+    add_sofa(g_furn, 8.15, -4.35, Z_1_FLR + 0.006, 0.92, 0.84, facing="W", fabric="DDD_SofaCerulean", pillow_mat="DDD_GoldAccent")
+    add_potted_plant(g_furn, 9.35, -5.95, Z_1_FLR + 0.006, 1.25)
+    add_ceiling_fixture(g_furn, "LT_1F_EastGalS", 6.80, -3.40, Z_1_CLG, power=200.0, kind="drum", size=(0.9, 0.9))
+    add_ceiling_fixture(g_furn, "LT_1F_EastGalN", 6.80, 2.80, Z_1_CLG, power=190.0, kind="drum", size=(0.9, 0.9))
 
     # (5) NW WING — COMMERCIAL CHAPTER KITCHEN (u = -22.20..-10.26, v = +3.34..+13.77)
-    # 6-Burner Commercial Range + Exhaust Hood + Stockpot on South wall (v = 3.36)
+    # 6-Burner Commercial Range + Exhaust Hood + Stockpot + Anchored Front Rail & Oven Doors on South wall (v = 3.36)
     g_furn.add_box(-20.40, -17.20, 3.36, 4.36, Z_1_FLR + 0.010, Z_1_FLR + 0.88, "DDD_Stainless")
     g_furn.add_box(-20.40, -17.20, 3.36, 3.42, Z_1_FLR + 0.886, Z_1_FLR + 1.52, "DDD_Stainless")
     g_furn.add_tube((-20.36, 4.42, Z_1_FLR + 0.86), (-17.24, 4.42, Z_1_FLR + 0.86), 0.016, "DDD_Chrome", 10)
+    for bru in (-20.24, -18.80, -17.36):
+        g_furn.add_tube((bru, 4.35, Z_1_FLR + 0.86), (bru, 4.42, Z_1_FLR + 0.86), 0.013, "DDD_Chrome", 8)
     for k in range(6):
         bu = -20.08 + k * 0.51
         g_furn.add_cyl(bu, 3.88, Z_1_FLR + 0.886, Z_1_FLR + 0.91, 0.11, "DDD_CastIron", 12)
         g_furn.add_box(bu - 0.18, bu + 0.18, 3.68, 4.08, Z_1_FLR + 0.912, Z_1_FLR + 0.935, "DDD_CastIron")
+        g_furn.add_tube((bu, 4.356, Z_1_FLR + 0.78), (bu, 4.402, Z_1_FLR + 0.78), 0.022, "DDD_DarkIron", 10)
+    # 2 Commercial oven door panels & horizontal chrome handles
+    for oa, ob in ((-20.22, -18.88), (-18.72, -17.38)):
+        g_furn.add_box(oa, ob, 4.364, 4.386, Z_1_FLR + 0.12, Z_1_FLR + 0.68, "DDD_Stainless")
+        g_furn.add_tube((oa + 0.12, 4.384, Z_1_FLR + 0.62), (oa + 0.12, 4.432, Z_1_FLR + 0.62), 0.010, "DDD_Chrome", 8)
+        g_furn.add_tube((ob - 0.12, 4.384, Z_1_FLR + 0.62), (ob - 0.12, 4.432, Z_1_FLR + 0.62), 0.010, "DDD_Chrome", 8)
+        g_furn.add_tube((oa + 0.11, 4.432, Z_1_FLR + 0.62), (ob - 0.11, 4.432, Z_1_FLR + 0.62), 0.012, "DDD_Chrome", 8)
     g_furn.add_cyl(-19.57, 3.88, Z_1_FLR + 0.940, Z_1_FLR + 1.24, 0.15, "DDD_Stainless", 16)
     g_furn.add_box(-20.55, -17.05, 3.36, 4.58, Z_1_FLR + 2.12, Z_1_FLR + 2.62, "DDD_Stainless")
     g_furn.add_box(-19.45, -18.15, 3.46, 4.20, Z_1_FLR + 2.626, Z_1_CLG - 0.008, "DDD_Stainless")
+    # SE Kitchen Wall Stainless Prep Counter + Overhead Wall-Mounted Pot/Plate Rack w/ Stacked Porcelain Plates!
+    g_furn.add_box(-16.00, -13.90, 3.36, 4.10, Z_1_FLR + 0.84, Z_1_FLR + 0.90, "DDD_Stainless")
+    g_furn.add_box(-15.90, -14.00, 3.44, 4.02, Z_1_FLR + 0.24, Z_1_FLR + 0.28, "DDD_Stainless")
+    for lu in (-15.86, -14.04):
+        for lv in (3.48, 3.98):
+            g_furn.add_cyl(lu, lv, Z_1_FLR + 0.010, Z_1_FLR + 0.838, 0.022, "DDD_Stainless", 8)
+    g_furn.add_box(-15.95, -13.95, 3.344, 3.78, Z_1_FLR + 1.58, Z_1_FLR + 1.62, "DDD_Stainless")
+    for rbu in (-15.82, -14.95, -14.08):
+        g_furn.add_box(rbu - 0.02, rbu + 0.02, 3.344, 3.72, Z_1_FLR + 1.40, Z_1_FLR + 1.578, "DDD_Stainless")
+    for pu in (-15.55, -14.95, -14.35):
+        g_furn.add_cyl(pu, 3.58, Z_1_FLR + 1.624, Z_1_FLR + 1.76, 0.13, "DDD_Porcelain", 14)
     # Central Stainless Prep Island w/ Butcher Block & Mixing Bowls
     g_furn.add_box(-19.40, -15.40, 7.20, 8.80, Z_1_FLR + 0.84, Z_1_FLR + 0.90, "DDD_Stainless")
     g_furn.add_box(-19.30, -15.50, 7.30, 8.70, Z_1_FLR + 0.24, Z_1_FLR + 0.29, "DDD_Stainless")
@@ -2490,20 +2828,40 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
             g_furn.add_cyl(lu, lv, Z_1_FLR + 0.010, Z_1_FLR + 0.838, 0.026, "DDD_Stainless", 10)
     g_furn.add_box(-18.60, -17.20, 7.50, 8.50, Z_1_FLR + 0.906, Z_1_FLR + 0.96, "DDD_WarmOak")
     g_furn.add_cyl(-16.20, 8.00, Z_1_FLR + 0.906, Z_1_FLR + 1.06, 0.15, "DDD_Stainless", 16, r_top=0.19)
-    # 3-Compartment Commercial Sink on East Kitchen wall (u = -10.42, v = 6.8..9.8) w/ 8 GROUNDED FLANGED LEGS & STRINGERS!
-    g_furn.add_box(-11.24, -10.42, 6.80, 9.80, Z_1_FLR + 0.86, Z_1_FLR + 0.91, "DDD_Stainless")
-    g_furn.add_box(-11.24, -10.42, 7.42, 9.18, Z_1_FLR + 0.54, Z_1_FLR + 0.856, "DDD_Stainless")
-    g_furn.add_box(-10.50, -10.42, 6.80, 9.80, Z_1_FLR + 0.914, Z_1_FLR + 1.18, "DDD_Stainless")
+    # TRUE RECESSED HOLLOW 3-COMPARTMENT COMMERCIAL SINK on East Kitchen wall (u = -11.24..-10.42, v = 6.80..9.80)!
+    g_furn.add_box(-11.24, -10.42, 6.80, 7.42, Z_1_FLR + 0.86, Z_1_FLR + 0.91, "DDD_Stainless")  # South drainboard
+    g_furn.add_box(-11.24, -10.42, 9.18, 9.80, Z_1_FLR + 0.86, Z_1_FLR + 0.91, "DDD_Stainless")  # North drainboard
+    g_furn.add_box(-11.24, -11.16, 7.422, 9.178, Z_1_FLR + 0.54, Z_1_FLR + 0.91, "DDD_Stainless")  # Front apron wall
+    g_furn.add_box(-10.52, -10.42, 7.422, 9.178, Z_1_FLR + 0.54, Z_1_FLR + 0.91, "DDD_Stainless")  # Back rim wall
+    g_furn.add_box(-11.158, -10.522, 7.422, 7.46, Z_1_FLR + 0.54, Z_1_FLR + 0.906, "DDD_Stainless")
+    g_furn.add_box(-11.158, -10.522, 9.14, 9.178, Z_1_FLR + 0.54, Z_1_FLR + 0.906, "DDD_Stainless")
+    g_furn.add_box(-11.158, -10.522, 7.99, 8.03, Z_1_FLR + 0.584, Z_1_FLR + 0.906, "DDD_Stainless")  # Basin divider 1
+    g_furn.add_box(-11.158, -10.522, 8.57, 8.61, Z_1_FLR + 0.584, Z_1_FLR + 0.906, "DDD_Stainless")  # Basin divider 2
+    g_furn.add_box(-11.158, -10.522, 7.462, 9.138, Z_1_FLR + 0.54, Z_1_FLR + 0.582, "DDD_Stainless")  # Hollow basin floor
+    for dv in (7.72, 8.30, 8.88):
+        g_furn.add_cyl(-10.84, dv, Z_1_FLR + 0.584, Z_1_FLR + 0.590, 0.036, "DDD_DarkIron", 12)
+    g_furn.add_box(-10.50, -10.42, 6.80, 9.80, Z_1_FLR + 0.914, Z_1_FLR + 1.18, "DDD_Stainless")  # Backsplash
+    # Commercial gooseneck pre-rinse sprayer faucet + dual hot/cold levers anchored into backsplash!
+    g_furn.add_tube((-10.49, 8.30, Z_1_FLR + 1.06), (-10.56, 8.30, Z_1_FLR + 1.06), 0.022, "DDD_Chrome", 10)
+    g_furn.add_cyl(-10.56, 8.30, Z_1_FLR + 1.05, Z_1_FLR + 1.56, 0.015, "DDD_Chrome", 10)
+    g_furn.add_tube((-10.56, 8.30, Z_1_FLR + 1.55), (-10.84, 8.30, Z_1_FLR + 1.52), 0.013, "DDD_Chrome", 8)
+    g_furn.add_tube((-10.84, 8.30, Z_1_FLR + 1.52), (-10.84, 8.30, Z_1_FLR + 1.26), 0.013, "DDD_Chrome", 8)
+    g_furn.add_cyl(-10.84, 8.30, Z_1_FLR + 1.20, Z_1_FLR + 1.26, 0.032, "DDD_DarkIron", 12, r_top=0.018)
+    for fv in (8.18, 8.42):
+        g_furn.add_tube((-10.49, fv, Z_1_FLR + 1.06), (-10.57, fv, Z_1_FLR + 1.06), 0.012, "DDD_Chrome", 8)
     for lu in (-11.16, -10.50):
         for lv, ztop in ((6.90, Z_1_FLR + 0.858), (7.50, Z_1_FLR + 0.538), (9.10, Z_1_FLR + 0.538), (9.70, Z_1_FLR + 0.858)):
             g_furn.add_cyl(lu, lv, Z_1_FLR + 0.010, ztop - 0.032, 0.022, "DDD_Stainless", 10)
             g_furn.add_cyl(lu, lv, ztop - 0.030, ztop, 0.036, "DDD_Stainless", 10)
         g_furn.add_tube((lu, 6.90, Z_1_FLR + 0.24), (lu, 9.70, Z_1_FLR + 0.24), 0.014, "DDD_Stainless", 8)
-    # Twin Commercial Stainless Refrigerators on North-East Kitchen corner (u = -12.6..-10.6, v = 12.7..13.7)
-    for ru in (-12.50, -11.40):
+    # Twin Commercial Stainless Refrigerators centered on solid North pier BETWEEN windows (u=-17.35..-15.20, 0 glazing block!)
+    for ru in (-16.85, -15.70):
         g_furn.add_box(ru - 0.50, ru + 0.50, 12.75, 13.74, Z_1_FLR + 0.010, Z_1_FLR + 2.14, "DDD_Stainless")
-        g_furn.add_tube((ru - 0.06, 12.70, Z_1_FLR + 0.95), (ru - 0.06, 12.70, Z_1_FLR + 1.65), 0.014, "DDD_Chrome", 8)
-        g_furn.add_tube((ru + 0.06, 12.70, Z_1_FLR + 0.95), (ru + 0.06, 12.70, Z_1_FLR + 1.65), 0.014, "DDD_Chrome", 8)
+        g_furn.add_box(ru - 0.46, ru + 0.46, 12.736, 12.748, Z_1_FLR + 1.88, Z_1_FLR + 2.10, "DDD_DarkIron")  # Top louver
+        for hu in (ru - 0.06, ru + 0.06):
+            g_furn.add_tube((hu, 12.70, Z_1_FLR + 0.95), (hu, 12.70, Z_1_FLR + 1.65), 0.014, "DDD_Chrome", 8)
+            g_furn.add_tube((hu, 12.70, Z_1_FLR + 0.97), (hu, 12.755, Z_1_FLR + 0.97), 0.011, "DDD_Chrome", 8)
+            g_furn.add_tube((hu, 12.70, Z_1_FLR + 1.63), (hu, 12.755, Z_1_FLR + 1.63), 0.011, "DDD_Chrome", 8)
     add_ceiling_fixture(g_furn, "LT_1F_Kit_1", -17.50, 6.20, Z_1_CLG, power=240.0, kind="drum", size=(1.0, 1.0), color=(0.98, 0.98, 0.96))
     add_ceiling_fixture(g_furn, "LT_1F_Kit_2", -15.50, 10.60, Z_1_CLG, power=240.0, kind="drum", size=(1.0, 1.0), color=(0.98, 0.98, 0.96))
 
@@ -2543,78 +2901,162 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     add_ceiling_fixture(g_furn, "LT_1F_Chap_E", 18.80, 8.60, Z_1_CLG, power=230.0, kind="chandelier", size=(1.0, 1.0))
 
     # (8) EAST END BAY — HOUSE DIRECTOR'S SUITE (v=-4.20..0.40) & EAST EGRESS STAIRWELL (v=0.54..4.84)
-    add_bed(g_furn, 26.20, -2.10, Z_1_FLR + 0.008, facing="W", duvet_mat="DDD_BedBlue", w=1.48, length=2.05)
-    add_dresser_with_mirror(g_furn, 24.40, 0.34, Z_1_FLR + 0.008, facing="S")
-    add_desk_set(g_furn, 24.00, -3.40, Z_1_FLR + 0.008, facing="N")
+    g_furn.add_rug(23.10, 25.00, -2.50, -0.85, Z_1_FLR + 0.006, "DDD_CarpetCream")
+    add_bed(g_furn, 26.20, -2.10, Z_1_FLR + 0.006, facing="W", duvet_mat="DDD_BedBlue", w=1.48, length=2.05)
+    add_nightstand(g_furn, 26.95, -0.95, Z_1_FLR + 0.006, facing="W", with_lamp=True)
+    add_dresser_with_mirror(g_furn, 24.40, 0.36, Z_1_FLR + 0.006, facing="S")
+    add_wardrobe(g_furn, 26.35, 0.36, Z_1_FLR + 0.006, facing="S", w=1.08)
+    add_desk_set(g_furn, 24.00, -3.40, Z_1_FLR + 0.006, facing="N")
+    g_furn.add_art_frame("V", ue_ext_i, -1, -2.10, Z_1_FLR + 1.92, 1.25, 0.85, "DDD_ArtLandscape")
     add_ceiling_fixture(g_furn, "LT_1F_DirSuite", 25.20, -1.90, Z_1_CLG, power=180.0, kind="drum", size=(0.8, 0.8))
-    add_stair_flight(g_furn, 23.40, 27.10, 1.66, 3.14, Z_1_FLR + 0.005, Z_2_FLR, axis="U", run_dir=+1, n_steps=18)
-    add_ceiling_fixture(g_furn, "LT_1F_EastStair", 25.20, 2.50, Z_1_CLG, power=140.0, kind="drum", size=(0.7, 0.7))
+    add_stair_flight(g_furn, 23.40, 27.10, 1.66, 3.14, Z_1_FLR + 0.005, Z_2_FLR, axis="U", run_dir=+1, n_steps=18, top_newels=False)
+    # Mount East Stairwell 1F drum light cleanly on SOLID 1F ceiling south of STAIR_EAST_CUT (v=1.05 < 1.60 -> 0 floating!)
+    add_ceiling_fixture(g_furn, "LT_1F_EastStair", 25.20, 1.05, Z_1_CLG, power=140.0, kind="drum", size=(0.7, 0.7))
 
 
 def add_communal_spa_bath(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: float, v0: float, v1: float,
                           z_flr: float, z_clg: float, side: str = "W"):
     """
-    Bright 2F Sorority Communal Spa Bathroom (0 blocked exterior windows!):
-    - Toilet stalls & tiled showers placed along INTERIOR corridor wall (u1 for West bath, u0 for East bath)
-    - Exterior window walls (u0 for West bath, u1 for East bath; plus North wall v1) stay 100% OPEN & sunlit!
-    - 4-basin marble vanity w/ flush wall-mounted mirrors along South interior wall (v0)!
+    Boutique 2F Sorority Communal Spa Bathroom (0 blocked exterior windows!):
+    - Shaker marble vanity w/ recessed toe-kick, paneled doors, brass pulls, 3 TRUE RECESSED HOLLOW PORCELAIN SINKS,
+      3 individual brass-framed mirrors & 4 warm brass vanity sconces along South interior wall (v0)!
+    - 3 Toilet stalls w/ stainless headrail, chrome latches/TP holders & 1st stall door swung ajar so toilet is visible!
+    - 2 Tiled walk-in showers w/ recessed floor pan/drain, chrome curtain rod, gathered pleated curtain & recessed soap niche!
     """
     # Tiled floor overlay (slightly proud 6mm of oak slab -> 0 SAT!)
     g_int.add_box(u0 + 0.01, u1 - 0.01, v0 + 0.01, v1 - 0.01, z_flr + 0.004, z_flr + 0.014, "DDD_BathTile")
-    # 4-Basin Marble Vanity Counter along South wall (v = v0 + 0.02 .. v0 + 0.62)
+
+    # 3-Basin Shaker Marble Vanity along South wall (v = v0 + 0.02 .. v0 + 0.63)
     vu0, vu1 = u0 + 0.55, u1 - 0.55
-    g_furn.add_box(vu0, vu1, v0 + 0.02, v0 + 0.60, z_flr + 0.016, z_flr + 0.84, "DDD_WhiteTrim")
-    g_furn.add_box(vu0 - 0.02, vu1 + 0.02, v0 + 0.02, v0 + 0.63, z_flr + 0.846, z_flr + 0.895, "DDD_MarbleWhite")
-    # Flush wall-mounted framed vanity mirror on South wall (v0 + 0.004..0.026 -> ZERO floating gap!)
-    g_furn.add_box(vu0 + 0.05, vu1 - 0.05, v0 + 0.004, v0 + 0.028, z_flr + 1.06, z_flr + 2.04, "DDD_Brass")
-    g_furn.add_box(vu0 + 0.09, vu1 - 0.09, v0 + 0.028, v0 + 0.036, z_flr + 1.10, z_flr + 2.00, "DDD_Mirror")
-    # 3 oval porcelain basins + gooseneck chrome faucets
-    for k in range(3):
-        su = vu0 + (vu1 - vu0) * ((k + 0.5) / 3.0)
-        g_furn.add_cyl(su, v0 + 0.34, z_flr + 0.898, z_flr + 0.922, 0.20, "DDD_Porcelain", 16)
-        g_furn.add_cyl(su, v0 + 0.12, z_flr + 0.898, z_flr + 1.06, 0.016, "DDD_Chrome", 10)
-        g_furn.add_tube((su, v0 + 0.12, z_flr + 1.05), (su, v0 + 0.25, z_flr + 1.02), 0.012, "DDD_Chrome", 8)
+    vw = vu1 - vu0
+    # Recessed 8cm toe-kick + shaker cabinet carcase + 6 paneled cabinet doors w/ brass pulls!
+    g_furn.add_box(vu0 + 0.04, vu1 - 0.04, v0 + 0.02, v0 + 0.54, z_flr + 0.016, z_flr + 0.092, "DDD_WhiteTrim")
+    g_furn.add_box(vu0, vu1, v0 + 0.02, v0 + 0.60, z_flr + 0.096, z_flr + 0.84, "DDD_WhiteTrim")
+    n_doors = 6
+    dw = (vw - 0.08) / n_doors
+    for dk in range(n_doors):
+        da = vu0 + 0.04 + dk * dw + 0.014
+        db = vu0 + 0.04 + (dk + 1) * dw - 0.014
+        g_furn.add_box(da, db, v0 + 0.604, v0 + 0.618, z_flr + 0.14, z_flr + 0.78, "DDD_Wainscot")
+        hu = (db - 0.05) if (dk % 2 == 0) else (da + 0.05)
+        g_furn.add_tube((hu, v0 + 0.616, z_flr + 0.64), (hu, v0 + 0.644, z_flr + 0.64), 0.009, "DDD_Brass", 8)
+
+    # CARVED TRUE RECESSED HOLLOW MARBLE COUNTERTOP (3 open porcelain sink cavities!)
+    # Rear continuous strip (v0+0.02..v0+0.21) & front continuous strip (v0+0.51..v0+0.63)
+    g_furn.add_box(vu0 - 0.02, vu1 + 0.02, v0 + 0.02, v0 + 0.21, z_flr + 0.844, z_flr + 0.895, "DDD_MarbleWhite")
+    g_furn.add_box(vu0 - 0.02, vu1 + 0.02, v0 + 0.51, v0 + 0.63, z_flr + 0.844, z_flr + 0.895, "DDD_MarbleWhite")
+    # 3 sink centers & carved basin cutout spans (su - 0.21 .. su + 0.21)
+    s_centers = [vu0 + vw * ((k + 0.5) / 3.0) for k in range(3)]
+    # Transverse marble deck strips between & outside the 3 sink cavities
+    deck_edges = [vu0 - 0.02]
+    for su in s_centers:
+        deck_edges.extend([su - 0.21, su + 0.21])
+    deck_edges.append(vu1 + 0.02)
+    for k in range(0, len(deck_edges), 2):
+        xa, xb = deck_edges[k], deck_edges[k + 1]
+        if xb - xa > 0.02:
+            g_furn.add_box(xa, xb, v0 + 0.212, v0 + 0.508, z_flr + 0.844, z_flr + 0.895, "DDD_MarbleWhite")
+
+    # 3 Recessed Hollow Porcelain Sink Bowls + Drains + Gooseneck Chrome Faucets + Individual Mirrors!
+    for su in s_centers:
+        # Hollow basin floor & 4 inner porcelain walls
+        g_furn.add_box(su - 0.208, su + 0.208, v0 + 0.212, v0 + 0.508, z_flr + 0.72, z_flr + 0.75, "DDD_Porcelain")
+        g_furn.add_box(su - 0.208, su - 0.180, v0 + 0.212, v0 + 0.508, z_flr + 0.752, z_flr + 0.888, "DDD_Porcelain")
+        g_furn.add_box(su + 0.180, su + 0.208, v0 + 0.212, v0 + 0.508, z_flr + 0.752, z_flr + 0.888, "DDD_Porcelain")
+        g_furn.add_box(su - 0.178, su + 0.178, v0 + 0.212, v0 + 0.238, z_flr + 0.752, z_flr + 0.888, "DDD_Porcelain")
+        g_furn.add_box(su - 0.178, su + 0.178, v0 + 0.482, v0 + 0.508, z_flr + 0.752, z_flr + 0.888, "DDD_Porcelain")
+        g_furn.add_cyl(su, v0 + 0.36, z_flr + 0.752, z_flr + 0.758, 0.032, "DDD_DarkIron", 12)
+        # Gooseneck chrome faucet + hot/cold lever handles + soap bottle
+        g_furn.add_cyl(su, v0 + 0.12, z_flr + 0.898, z_flr + 1.07, 0.015, "DDD_Chrome", 10)
+        g_furn.add_tube((su, v0 + 0.12, z_flr + 1.06), (su, v0 + 0.28, z_flr + 1.02), 0.012, "DDD_Chrome", 8)
+        for du in (-0.11, +0.11):
+            g_furn.add_cyl(su + du, v0 + 0.12, z_flr + 0.898, z_flr + 0.945, 0.014, "DDD_Chrome", 8)
+        g_furn.add_cyl(su + 0.28, v0 + 0.14, z_flr + 0.898, z_flr + 1.01, 0.032, "DDD_DetBlue", 10)
+        # Individual brass-framed vanity mirror centered above each sink (flush on South wall v0!)
+        g_furn.add_box(su - 0.42, su + 0.42, v0 + 0.004, v0 + 0.028, z_flr + 1.08, z_flr + 2.04, "DDD_Brass")
+        g_furn.add_box(su - 0.38, su + 0.38, v0 + 0.028, v0 + 0.036, z_flr + 1.12, z_flr + 2.00, "DDD_Mirror")
+
+    # 4 Warm Brass Vanity Wall Sconces flanking the 3 mirrors!
+    sconce_us = [vu0 + 0.04, 0.5 * (s_centers[0] + s_centers[1]), 0.5 * (s_centers[1] + s_centers[2]), vu1 - 0.04]
+    for scu in sconce_us:
+        add_wall_sconce(g_furn, scu, v0, z_flr + 1.62, "U", +1)
 
     # 3 Toilet Stalls & 2 Tiled Walk-in Showers along INTERIOR corridor wall (far from exterior windows!)
     if side == "W":
-        # Corridor wall is at u1; stalls extend into room from u1 - 1.48 .. u1 - 0.02
         su0, su1, front_u, out_d = u1 - 1.48, u1 - 0.02, u1 - 1.48, -1
         bench_u0, bench_u1 = u0 + 0.12, u0 + 0.58
     else:
         su0, su1, front_u, out_d = u0 + 0.02, u0 + 1.48, u0 + 1.48, +1
         bench_u0, bench_u1 = u1 - 0.58, u1 - 0.12
 
-    # 3 Privacy Toilet Stalls (v = v0 + 1.40 .. v0 + 4.70)
+    # 3 Privacy Toilet Stalls (v = v0 + 1.90 .. v0 + 5.20 = 7.50..10.80, 100% clear of entry door at v=6.30..7.20!)
     for k in range(4):
-        dv = v0 + 1.40 + k * 1.10
+        dv = v0 + 1.90 + k * 1.10
         g_furn.add_box(su0, su1, dv - 0.018, dv + 0.018, z_flr + 0.22, z_flr + 2.02, "DDD_StallDivider")
-        # Grounded stainless partition pilaster legs
         g_furn.add_box(front_u - 0.025, front_u + 0.025, dv - 0.025, dv + 0.025, z_flr + 0.016, z_flr + 2.04, "DDD_Stainless")
+    g_furn.add_box(front_u - 0.028, front_u + 0.028, v0 + 1.875, v0 + 5.225, z_flr + 2.044, z_flr + 2.088, "DDD_Stainless")
+
     for k in range(3):
-        vc = v0 + 1.95 + k * 1.10
-        # Closed hinged stall door w/ chrome hinges & slide latch
-        g_furn.add_box(front_u - 0.016, front_u + 0.016, vc - 0.48, vc + 0.48, z_flr + 0.24, z_flr + 1.98, "DDD_StallDivider")
+        vc = v0 + 2.45 + k * 1.10
+        if k == 0:
+            # First stall door hinged on South pilaster & swung cleanly outward-South (~70 deg) exposing full toilet interior!
+            hv = vc - 0.48
+            ang = math.radians(70.0)
+            du_d = out_d * 0.90 * math.sin(ang)
+            dv_d = -0.90 * math.cos(ang)
+            nx, ny = -dv_d / 0.90 * 0.016, du_d / 0.90 * 0.016
+            p0 = (front_u + out_d * 0.026, hv)
+            p1 = (p0[0] + du_d, p0[1] + dv_d)
+            poly_door = [(p0[0] - nx, p0[1] - ny), (p1[0] - nx, p1[1] - ny), (p1[0] + nx, p1[1] + ny), (p0[0] + nx, p0[1] + ny)]
+            g_furn.add_prism(poly_door, z_flr + 0.24, z_flr + 1.98, "DDD_StallDivider")
+            for hz in (z_flr + 0.52, z_flr + 1.68):
+                g_furn.add_tube((front_u, hv, hz), (p0[0] + out_d * 0.02, hv, hz), 0.011, "DDD_Chrome", 8)
+        else:
+            # Closed hinged stall doors w/ chrome hinges, exterior pull & interior latch (separated in Z -> 0 SAT!)
+            g_furn.add_box(front_u - 0.016, front_u + 0.016, vc - 0.48, vc + 0.48, z_flr + 0.24, z_flr + 1.98, "DDD_StallDivider")
+            g_furn.add_tube((front_u + out_d * 0.016, vc + 0.36, z_flr + 1.15), (front_u + out_d * 0.048, vc + 0.36, z_flr + 1.15), 0.011, "DDD_Chrome", 8)
+            g_furn.add_box(front_u - 0.036 if out_d < 0 else front_u + 0.018, front_u - 0.018 if out_d < 0 else front_u + 0.036,
+                           vc + 0.32, vc + 0.42, z_flr + 0.98, z_flr + 1.08, "DDD_Chrome")
         for hz in (z_flr + 0.52, z_flr + 1.68):
             g_furn.add_cyl(front_u, vc - 0.50, hz - 0.04, hz + 0.04, 0.012, "DDD_Chrome", 8)
-        # Grounded porcelain toilet (base + pedestal + bowl + tank + flush lever!)
+        # Grounded porcelain toilet (base + pedestal + bowl + tank + flush lever) + wall-mounted chrome TP dispenser!
         tu = (su1 - 0.34) if side == "W" else (su0 + 0.34)
         g_furn.add_cyl(tu, vc, z_flr + 0.016, z_flr + 0.39, 0.15, "DDD_Porcelain", 14, r_top=0.20)
         g_furn.add_cyl(tu, vc, z_flr + 0.392, z_flr + 0.43, 0.22, "DDD_Porcelain", 16)
         tk_u0, tk_u1 = (su1 - 0.22, su1 - 0.03) if side == "W" else (su0 + 0.03, su0 + 0.22)
         g_furn.add_box(tk_u0, tk_u1, vc - 0.21, vc + 0.21, z_flr + 0.40, z_flr + 0.84, "DDD_Porcelain")
         g_furn.add_tube((tu - out_d * 0.14, vc + 0.18, z_flr + 0.78), (tu - out_d * 0.14, vc + 0.26, z_flr + 0.78), 0.008, "DDD_Chrome", 8)
+        # Chrome toilet paper dispenser on South stall divider wall
+        tp_v = v0 + 1.90 + k * 1.10 + 0.024
+        g_furn.add_box(tu - 0.07, tu + 0.07, tp_v, tp_v + 0.08, z_flr + 0.66, z_flr + 0.78, "DDD_Stainless")
 
-    # 2 Tiled Walk-in Showers (v = v0 + 4.90 .. v0 + 7.20)
+    # 2 Tiled Walk-in Showers (v = v0 + 5.40 .. v0 + 7.70 = 11.00..13.30) w/ Recessed Pan, Drain, Curtain Rod, Pleated Curtain & Soap Niche!
     for k in range(2):
-        va, vb = v0 + 4.90 + k * 1.15, v0 + 6.00 + k * 1.15
-        g_furn.add_box(su0, su1, va, vb, z_flr + 0.016, z_flr + 0.085, "DDD_MarbleWhite")  # Shower curb pan
-        g_furn.add_box(su0, su1, vb, vb + 0.05, z_flr + 0.016, z_flr + 2.25, "DDD_SubwayTile")
-        # Chrome showerhead & mixer valve anchored flush into interior corridor wall (0 floating islands!)
-        sw_u = u1 if side == "W" else u0
+        va, vb = v0 + 5.40 + k * 1.15, v0 + 6.50 + k * 1.15
         vm = 0.5 * (va + vb)
+        # Recessed marble shower floor + raised front entry curb + dark chrome drain!
+        g_furn.add_box(su0, su1, va, vb, z_flr + 0.016, z_flr + 0.048, "DDD_MarbleWhite")
+        g_furn.add_box(front_u - 0.04, front_u + 0.04, va, vb, z_flr + 0.050, z_flr + 0.115, "DDD_MarbleWhite")
+        g_furn.add_cyl(0.5 * (su0 + su1), vm, z_flr + 0.050, z_flr + 0.056, 0.045, "DDD_DarkIron", 12)
+        g_furn.add_box(su0, su1, vb, vb + 0.05, z_flr + 0.016, z_flr + 2.25, "DDD_SubwayTile")
+        if k == 0:
+            g_furn.add_box(su0, su1, va - 0.05, va, z_flr + 0.016, z_flr + 2.25, "DDD_SubwayTile")
+        # Chrome curtain rod + pleated ivory curtain gathered cleanly to South side (leaving shower interior open!)
+        g_furn.add_tube((front_u, va + 0.01, z_flr + 2.12), (front_u, vb - 0.01, z_flr + 2.12), 0.014, "DDD_Chrome", 10)
+        for pk in range(5):
+            pv = va + 0.05 + pk * 0.052
+            pu_off = front_u + (0.018 if pk % 2 == 0 else -0.018)
+            g_furn.add_box(pu_off - 0.012, pu_off + 0.012, pv - 0.022, pv + 0.022, z_flr + 0.14, z_flr + 2.10, "DDD_BedSheet")
+        # Chrome showerhead, mixer dial & wall-mounted tiled soap/shampoo shelf w/ bottles anchored flush to corridor wall!
+        sw_u = u1 if side == "W" else u0
         g_furn.add_tube((sw_u, vm, z_flr + 2.02), (sw_u + out_d * 0.24, vm, z_flr + 1.95), 0.012, "DDD_Chrome", 8)
         g_furn.add_cyl(sw_u + out_d * 0.24, vm, z_flr + 1.90, z_flr + 1.955, 0.055, "DDD_Chrome", 12, r_top=0.025)
         g_furn.add_tube((sw_u, vm, z_flr + 1.12), (sw_u + out_d * 0.045, vm, z_flr + 1.12), 0.055, "DDD_Chrome", 12)
+        # Soap niche frame & 2 shampoo bottles on corridor shower wall
+        nu0, nu1 = (sw_u - 0.11, sw_u - 0.004) if side == "W" else (sw_u + 0.004, sw_u + 0.11)
+        g_furn.add_box(nu0, nu1, vm + 0.16, vm + 0.46, z_flr + 1.18, z_flr + 1.21, "DDD_MarbleWhite")
+        g_furn.add_cyl(0.5 * (nu0 + nu1), vm + 0.24, z_flr + 1.214, z_flr + 1.38, 0.028, "DDD_DetBlue", 10)
+        g_furn.add_cyl(0.5 * (nu0 + nu1), vm + 0.36, z_flr + 1.214, z_flr + 1.36, 0.026, "DDD_DetOrg", 10)
 
     # Low sunlit oak dressing bench beneath frosted exterior window (100% below window sill Z=4.86!)
     g_furn.add_box(bench_u0, bench_u1, v0 + 3.20, v0 + 5.20, z_flr + 0.42, z_flr + 0.465, "DDD_WarmOak")
@@ -2637,13 +3079,17 @@ def build_interior_2f(g_int: MeshGroup, g_furn: MeshGroup):
     vn_m_i, vn_w_i = V_N_MAIN - WALL_T, V_N_WING - WALL_T
 
     # 3-Sided Overlook Guardrails around Main Stairwell (-2.40..+2.20, 2.40..4.30) & East Stairwell (23.30..27.20, 1.60..3.20)
-    # Inset V-rails & U-rail ends cleanly clear of corner & stair top newels -> 0 SAT!
-    add_balustrade(g_furn, "U", 2.42, -2.38, 2.00, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
-    add_balustrade(g_furn, "U", 4.28, -2.38, 2.00, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
-    add_balustrade(g_furn, "V", -2.38, 2.48, 4.22, Z_2_FLR + 0.006, Z_2_FLR + 0.96, end_posts=False)
-    add_balustrade(g_furn, "U", 1.62, 23.32, 27.00, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
-    add_balustrade(g_furn, "U", 3.18, 23.32, 27.00, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
-    add_balustrade(g_furn, "V", 23.32, 1.68, 3.12, Z_2_FLR + 0.006, Z_2_FLR + 0.96, end_posts=False)
+    # Single clean corner newel posts grounded 100% on 2F floor slab + continuous walnut return elbows to sloped stair rails (0 doubled posts!)
+    add_balustrade(g_furn, "U", 2.35, -2.36, 2.18, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
+    add_balustrade(g_furn, "U", 4.35, -2.36, 2.18, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
+    add_balustrade(g_furn, "V", -2.36, 2.41, 4.29, Z_2_FLR + 0.006, Z_2_FLR + 0.96, end_posts=False)
+    g_furn.add_tube((2.10, 2.51, Z_2_FLR + 0.91), (2.18, 2.35, Z_2_FLR + 0.91), 0.028, "DDD_Walnut", 10)
+    g_furn.add_tube((2.10, 4.19, Z_2_FLR + 0.91), (2.18, 4.35, Z_2_FLR + 0.91), 0.028, "DDD_Walnut", 10)
+    add_balustrade(g_furn, "U", 1.55, 23.32, 27.18, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
+    add_balustrade(g_furn, "U", 3.25, 23.32, 27.18, Z_2_FLR + 0.006, Z_2_FLR + 0.96)
+    add_balustrade(g_furn, "V", 23.32, 1.61, 3.19, Z_2_FLR + 0.006, Z_2_FLR + 0.96, end_posts=False)
+    g_furn.add_tube((27.10, 1.69, Z_2_FLR + 0.91), (27.18, 1.55, Z_2_FLR + 0.91), 0.028, "DDD_Walnut", 10)
+    g_furn.add_tube((27.10, 3.11, Z_2_FLR + 0.91), (27.18, 3.25, Z_2_FLR + 0.91), 0.028, "DDD_Walnut", 10)
 
     # ------------------------------------------------------------------
     # 2F CORRIDORS & BEDROOM PARTITIONS (100% clear of all 2F windows & 0 T-junction overlaps!)
@@ -2759,57 +3205,134 @@ def build_interior_2f(g_int: MeshGroup, g_furn: MeshGroup):
     g_int.add_box(uw_ext_i + 0.01, uw_out_i - 0.01, 0.24, ve_n_i - 0.01, Z_2_FLR + 0.004, Z_2_FLR + 0.014, "DDD_BathTile")
     for wv in (1.90, 2.82, 3.74):
         add_washer_dryer(g_furn, uw_out_i - 0.02, wv, Z_2_FLR + 0.016, out_dir=-1)
-    # Wall detergent shelf flush on East Laundry wall (clear of door casing!) w/ sculpted detergent jugs
+    # Wall detergent shelf flush on East Laundry wall w/ 3 triangular support gusset brackets & sculpted detergent jugs!
     g_furn.add_box(uw_out_i - 0.36, uw_out_i - 0.006, 1.55, 4.15, Z_2_FLR + 1.48, Z_2_FLR + 1.52, "DDD_WhiteTrim")
+    for bv in (1.68, 2.85, 4.02):
+        tri_br = [(uw_out_i - 0.006, Z_2_FLR + 1.24), (uw_out_i - 0.006, Z_2_FLR + 1.476), (uw_out_i - 0.33, Z_2_FLR + 1.476)]
+        g_furn.add_extrude_v(tri_br, bv - 0.018, bv + 0.018, "DDD_WhiteTrim")
     for dv, dm in ((1.80, "DDD_DetBlue"), (2.35, "DDD_DetOrg"), (3.00, "DDD_DetBlue"), (3.70, "DDD_DetOrg")):
         add_detergent_jug(g_furn, uw_out_i - 0.18, dv, Z_2_FLR + 1.524, dm)
-    # Folding counter table on South Laundry wall + neatly stacked folded Tri Delta bath towels!
+    # Folding counter table on South Laundry wall + soft rounded-fold bath towel stacks + woven laundry hamper basket!
     add_table(g_furn, -26.40, -24.20, 0.36, 1.15, Z_2_FLR + 0.016, h=0.86, top_mat="DDD_MarbleWhite")
     for tk, tmat in enumerate(("DDD_BedBlue", "DDD_BedSheet", "DDD_GoldAccent")):
-        tz0 = Z_2_FLR + 0.882 + tk * 0.056
-        g_furn.add_box(-25.90, -25.35, 0.52, 0.96, tz0, tz0 + 0.050, tmat)
+        tz0 = Z_2_FLR + 0.880 + tk * 0.056
+        g_furn.add_box(-25.88, -25.36, 0.56, 0.94, tz0, tz0 + 0.048, tmat)
+        g_furn.add_tube((-25.870, 0.944, tz0 + 0.024), (-25.370, 0.944, tz0 + 0.024), 0.017, tmat, 10)
     for tk, tmat in enumerate(("DDD_BedBlush", "DDD_BedSheet")):
-        tz0 = Z_2_FLR + 0.882 + tk * 0.056
-        g_furn.add_box(-25.10, -24.55, 0.56, 0.96, tz0, tz0 + 0.050, tmat)
+        tz0 = Z_2_FLR + 0.880 + tk * 0.056
+        g_furn.add_box(-25.08, -24.56, 0.58, 0.94, tz0, tz0 + 0.048, tmat)
+        g_furn.add_tube((-25.070, 0.944, tz0 + 0.024), (-24.570, 0.944, tz0 + 0.024), 0.017, tmat, 10)
+    # Woven round laundry hamper basket next to folding table
+    g_furn.add_cyl(-26.95, 0.82, Z_2_FLR + 0.016, Z_2_FLR + 0.56, 0.21, "DDD_WarmOak", 16, r_top=0.25)
+    g_furn.add_sphere(-26.95, 0.82, Z_2_FLR + 0.57, 0.20, 0.20, 0.075, "DDD_BedSheet", 12, 8)
     add_ceiling_fixture(g_furn, "LT_2F_Laundry", -25.10, 2.50, Z_2_CLG, power=200.0, kind="drum", size=(0.8, 0.8), color=(0.98, 0.98, 0.96))
 
-    # (4) 10 FURNISHED SISTERS' BEDROOMS (Rooms 201–210) + CORRIDOR LIGHTS
-    def _furnish_bedroom(name, u0, u1, v0, v1, duvet_a, duvet_b, double=True):
+    # (4) 10 FURNISHED SISTERS' BEDROOMS (Rooms 201–210) — ZERO blocked windows, ZERO floating legs > 6mm!
+    z_f = Z_2_FLR + 0.006  # ALL bedroom furniture sits 6mm off floor (0 float > 18mm!); center rugs sit clear of legs!
+
+    def _furnish_ns_wing_room(name, u0, u1, v0, v1, duvet_a, duvet_b, door_side: str):
+        """Rooms 201, 202, 206, 207 (4.8..4.9m U x 7.42m V): Solid interior South (v0) & North (v1) walls!"""
         um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-        g_furn.add_rug(um - 1.40, um + 1.40, vm - 1.20, vm + 1.20, Z_2_FLR + 0.006, "DDD_CarpetCream")
-        z_f = Z_2_FLR + 0.018  # sits cleanly on top of carpet rug (Z_2_FLR+0.016) -> 0 SAT!
-        if (u1 - u0) >= (v1 - v0):
-            # Wide room: beds facing South/North along side walls
-            if double:
-                add_bed(g_furn, u0 + 1.15, vm + 0.65, z_f, facing="E", duvet_mat=duvet_a)
-                add_bed(g_furn, u1 - 1.15, vm + 0.65, z_f, facing="W", duvet_mat=duvet_b)
-            else:
-                add_bed(g_furn, um, v1 - 1.10, z_f, facing="S", duvet_mat=duvet_a, w=1.40)
-            add_desk_set(g_furn, u0 + 1.35, v0 + 0.55, z_f, facing="N")
-            add_dresser_with_mirror(g_furn, u1 - 1.25, v0 + 0.04, z_f, facing="N")
+        # Keep beds strictly against solid windowless South & North walls on interior-door half, leaving exterior window 100% open!
+        bu = (u1 - 1.45) if door_side == "E" else (u0 + 1.45)
+        add_bed(g_furn, bu, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_a)
+        add_bed(g_furn, bu, v1 - 1.08, z_f, facing="S", duvet_mat=duvet_b)
+        nu = (bu - 0.92) if door_side == "E" else (bu + 0.92)
+        add_nightstand(g_furn, nu, v0 + 0.28, z_f, facing="N", with_lamp=True)
+        add_nightstand(g_furn, nu, v1 - 0.28, z_f, facing="S", with_lamp=True)
+        # Detailed dresser-mirror & tall walnut wardrobe on solid interior door wall (north & south of door at v=-4.95!)
+        if door_side == "E":
+            add_dresser_with_mirror(g_furn, u1 - 0.04, -7.20, z_f, facing="W")
+            add_wardrobe(g_furn, u1 - 0.04, -3.15, z_f, facing="W", w=1.02)
+            # Study desk on exterior West wall clear of window sill (v=-3.60, facing E)
+            add_desk_set(g_furn, u0 + 0.52, -3.50, z_f, facing="E")
+            g_furn.add_rug(u0 + 1.45, u1 - 1.15, -5.80, -3.60, Z_2_FLR + 0.006, "DDD_CarpetCream")
         else:
-            if double:
-                add_bed(g_furn, um - 0.70, v0 + 1.15, z_f, facing="N", duvet_mat=duvet_a)
-                add_bed(g_furn, um - 0.70, v1 - 1.15, z_f, facing="S", duvet_mat=duvet_b)
-            else:
-                add_bed(g_furn, u0 + 1.15, vm, z_f, facing="E", duvet_mat=duvet_a, w=1.40)
-            add_desk_set(g_furn, u1 - 0.55, vm - 0.75, z_f, facing="W")
-            add_dresser_with_mirror(g_furn, u1 - 0.04, vm + 0.90, z_f, facing="W")
-            # Framed artwork on North interior wall (centered above bed!)
-            if v1 < 12.0:
-                g_furn.add_art_frame("U", v1, -1, um - 0.70, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtLandscape")
+            add_dresser_with_mirror(g_furn, u0 + 0.04, -7.20, z_f, facing="E")
+            add_wardrobe(g_furn, u0 + 0.04, -3.15, z_f, facing="E", w=1.02)
+            add_desk_set(g_furn, u1 - 0.52, -3.50, z_f, facing="W")
+            g_furn.add_rug(u0 + 1.15, u1 - 1.45, -5.80, -3.60, Z_2_FLR + 0.006, "DDD_CarpetCream")
+        g_furn.add_art_frame("U", v1, -1, bu, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtLandscape")
+        g_furn.add_art_frame("U", v0, +1, bu, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtCrest")
         add_ceiling_fixture(g_furn, f"LT_2F_{name}", um, vm, Z_2_CLG, power=180.0, kind="drum", size=(0.8, 0.8))
 
-    _furnish_bedroom("Rm201_SWW", uw_out_i, -17.29, -8.46, -1.04, "DDD_BedBlue", "DDD_BedBlush")
-    _furnish_bedroom("Rm202_SWE", -15.21, uw_in_i - INT_T, -8.46, -1.04, "DDD_BedSage", "DDD_BedBlue")
-    _furnish_bedroom("Rm203_SWS", uw_out_i, uw_in_i - INT_T, vs_w_i, -8.60, "DDD_BedBlue", "DDD_BedBlush")
-    _furnish_bedroom("Rm204_NWE", -15.21, uw_in_i - INT_T, 1.24, vn_w_i, "DDD_BedBlush", "DDD_BedSage")
-    _furnish_bedroom("Rm205_WEnd", uw_ext_i, uw_out_i, ve_s_i, 0.08, "DDD_BedBlue", "DDD_BedSage")
-    _furnish_bedroom("Rm206_SEW", ue_in_i + INT_T, 15.06, -8.46, -1.04, "DDD_BedSage", "DDD_BedBlue")
-    _furnish_bedroom("Rm207_SEE", 17.14, ue_out_i - INT_T, -8.46, -1.04, "DDD_BedBlue", "DDD_BedBlush")
-    _furnish_bedroom("Rm208_SES", ue_in_i + INT_T, ue_out_i, vs_w_i, -8.60, "DDD_BedBlush", "DDD_BedBlue")
-    _furnish_bedroom("Rm209_NEW", ue_in_i + INT_T, 15.06, 1.24, vn_w_i, "DDD_BedBlue", "DDD_BedSage")
-    _furnish_bedroom("Rm210_EEnd", ue_out_i, ue_ext_i, ve_s_i, 0.08, "DDD_BedBlush", "DDD_BedBlue")
+    def _furnish_south_gable_suite(name, u0, u1, v0, v1, door_u, duvet_a, duvet_b):
+        """Rooms 203 & 208 (11.8m U x 4.45m V): BOTH beds strictly against solid windowless North interior wall (v1)!"""
+        um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+        # Beds flanking center North door (door_u +/- 0.45), 100% clear of South, West & East exterior windows!
+        add_bed(g_furn, u0 + 3.00, v1 - 1.08, z_f, facing="S", duvet_mat=duvet_a)
+        add_bed(g_furn, u1 - 3.00, v1 - 1.08, z_f, facing="S", duvet_mat=duvet_b)
+        add_nightstand(g_furn, u0 + 4.15, v1 - 0.28, z_f, facing="S", with_lamp=True)
+        add_nightstand(g_furn, u1 - 4.15, v1 - 0.28, z_f, facing="S", with_lamp=True)
+        add_wardrobe(g_furn, u0 + 1.35, v1 - 0.04, z_f, facing="S", w=1.04)
+        add_wardrobe(g_furn, u1 - 1.35, v1 - 0.04, z_f, facing="S", w=1.04)
+        # Dresser-mirror centered on solid South pier BETWEEN the two South windows (door_u +/- 0.55 -> 1.8m clear of both windows!)
+        add_dresser_with_mirror(g_furn, door_u, v0 + 0.04, z_f, facing="N")
+        # Study desks along open South window bays (height 0.75m << sill!)
+        add_desk_set(g_furn, u0 + 2.90, v0 + 0.52, z_f, facing="N")
+        add_desk_set(g_furn, u1 - 2.90, v0 + 0.52, z_f, facing="N")
+        g_furn.add_rug(door_u - 1.50, door_u + 1.50, v0 + 1.35, v1 - 1.15, Z_2_FLR + 0.006, "DDD_CarpetCream")
+        g_furn.add_art_frame("U", v1, -1, u0 + 3.00, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtLandscape")
+        g_furn.add_art_frame("U", v1, -1, u1 - 3.00, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtComposite")
+        add_ceiling_fixture(g_furn, f"LT_2F_{name}_W", u0 + 3.00, vm, Z_2_CLG, power=160.0, kind="drum", size=(0.8, 0.8))
+        add_ceiling_fixture(g_furn, f"LT_2F_{name}_E", u1 - 3.00, vm, Z_2_CLG, power=160.0, kind="drum", size=(0.8, 0.8))
+
+    def _furnish_north_wing_room(name, u0, u1, v0, v1, duvet_a, duvet_b, corr_side: str):
+        """Rooms 204 & 209 (4.8m U x 12.5m V): Beds strictly against solid South (v0) & interior side wall (south of v=7.65)!"""
+        um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+        # Bed 1 against solid South cross-hall wall (v0 = 1.24)
+        add_bed(g_furn, um, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_a)
+        add_nightstand(g_furn, um + 0.92, v0 + 0.28, z_f, facing="N", with_lamp=True)
+        # Bed 2 against solid interior side wall (south of V_N_MAIN=7.65, opposite corridor door at v=5.85!)
+        if corr_side == "W":
+            add_bed(g_furn, u1 - 1.08, 4.95, z_f, facing="W", duvet_mat=duvet_b)
+            add_nightstand(g_furn, u1 - 0.28, 3.90, z_f, facing="W", with_lamp=True)
+            add_wardrobe(g_furn, u1 - 0.04, 6.65, z_f, facing="W", w=1.04)
+            add_dresser_with_mirror(g_furn, u0 + 0.04, 3.60, z_f, facing="E")
+            add_desk_set(g_furn, u0 + 0.58, 9.60, z_f, facing="E")
+            g_furn.add_art_frame("V", u1, -1, 4.95, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtLandscape")
+        else:
+            add_bed(g_furn, u0 + 1.08, 4.95, z_f, facing="E", duvet_mat=duvet_b)
+            add_nightstand(g_furn, u0 + 0.28, 3.90, z_f, facing="E", with_lamp=True)
+            add_wardrobe(g_furn, u0 + 0.04, 6.65, z_f, facing="E", w=1.04)
+            add_dresser_with_mirror(g_furn, u1 - 0.04, 3.60, z_f, facing="W")
+            add_desk_set(g_furn, u1 - 0.58, 9.60, z_f, facing="W")
+            g_furn.add_art_frame("V", u0, +1, 4.95, Z_2_FLR + 1.82, 1.05, 0.72, "DDD_ArtLandscape")
+        g_furn.add_rug(um - 1.10, um + 1.10, 10.60, 12.80, Z_2_FLR + 0.006, "DDD_CarpetCream")
+        add_ceiling_fixture(g_furn, f"LT_2F_{name}_S", um, 4.60, Z_2_CLG, power=170.0, kind="drum", size=(0.8, 0.8))
+        add_ceiling_fixture(g_furn, f"LT_2F_{name}_N", um, 10.40, Z_2_CLG, power=160.0, kind="drum", size=(0.8, 0.8))
+
+    def _furnish_end_bay_room(name, u0, u1, v0, v1, duvet_a, duvet_b, ext_side: str):
+        """Rooms 205 & 210 (5.92m U x 4.28m V): BOTH beds against windowless South wall (v0); exterior West/East window 100% open!"""
+        um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+        if ext_side == "W":
+            add_bed(g_furn, u0 + 1.85, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_a)
+            add_bed(g_furn, u1 - 1.85, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_b)
+            add_nightstand(g_furn, um, v0 + 0.28, z_f, facing="N", with_lamp=True)
+            add_dresser_with_mirror(g_furn, u1 - 1.95, v1 - 0.04, z_f, facing="S")
+            add_wardrobe(g_furn, u0 + 1.85, v1 - 0.04, z_f, facing="S", w=1.04)
+            add_desk_set(g_furn, u1 - 0.52, v0 + 1.55, z_f, facing="W")
+        else:
+            add_bed(g_furn, u0 + 1.85, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_a)
+            add_bed(g_furn, u1 - 1.85, v0 + 1.08, z_f, facing="N", duvet_mat=duvet_b)
+            add_nightstand(g_furn, um, v0 + 0.28, z_f, facing="N", with_lamp=True)
+            add_dresser_with_mirror(g_furn, u0 + 1.95, v1 - 0.04, z_f, facing="S")
+            add_wardrobe(g_furn, u1 - 1.85, v1 - 0.04, z_f, facing="S", w=1.04)
+            add_desk_set(g_furn, u0 + 0.52, v0 + 1.55, z_f, facing="E")
+        g_furn.add_rug(um - 1.15, um + 1.15, v0 + 2.25, v1 - 0.85, Z_2_FLR + 0.006, "DDD_CarpetCream")
+        g_furn.add_art_frame("U", v1, -1, um, Z_2_FLR + 1.82, 1.15, 0.78, "DDD_ArtLandscape")
+        add_ceiling_fixture(g_furn, f"LT_2F_{name}", um, vm, Z_2_CLG, power=180.0, kind="drum", size=(0.8, 0.8))
+
+    _furnish_ns_wing_room("Rm201_SWW", uw_out_i, -17.29, -8.46, -1.04, "DDD_BedBlue", "DDD_BedBlush", door_side="E")
+    _furnish_ns_wing_room("Rm202_SWE", -15.21, uw_in_i - INT_T, -8.46, -1.04, "DDD_BedSage", "DDD_BedBlue", door_side="W")
+    _furnish_south_gable_suite("Rm203_SWS", uw_out_i, uw_in_i - INT_T, vs_w_i, -8.60, -16.25, "DDD_BedBlue", "DDD_BedBlush")
+    _furnish_north_wing_room("Rm204_NWE", -15.21, uw_in_i - INT_T, 1.24, vn_w_i, "DDD_BedBlush", "DDD_BedSage", corr_side="W")
+    _furnish_end_bay_room("Rm205_WEnd", uw_ext_i, uw_out_i, ve_s_i, 0.08, "DDD_BedBlue", "DDD_BedSage", ext_side="W")
+    _furnish_ns_wing_room("Rm206_SEW", ue_in_i + INT_T, 15.06, -8.46, -1.04, "DDD_BedSage", "DDD_BedBlue", door_side="E")
+    _furnish_ns_wing_room("Rm207_SEE", 17.14, ue_out_i - INT_T, -8.46, -1.04, "DDD_BedBlue", "DDD_BedBlush", door_side="W")
+    _furnish_south_gable_suite("Rm208_SES", ue_in_i + INT_T, ue_out_i, vs_w_i, -8.60, 16.10, "DDD_BedBlush", "DDD_BedBlue")
+    _furnish_north_wing_room("Rm209_NEW", ue_in_i + INT_T, 15.06, 1.24, vn_w_i, "DDD_BedBlue", "DDD_BedSage", corr_side="E")
+    _furnish_end_bay_room("Rm210_EEnd", ue_out_i, ue_ext_i, ve_s_i, 0.08, "DDD_BedBlush", "DDD_BedBlue", ext_side="E")
 
     # 2F Wing Corridor lights & framed chapter composites
     add_ceiling_fixture(g_furn, "LT_2F_CorrW_S", -16.25, -4.50, Z_2_CLG, power=150.0, kind="drum", size=(0.7, 0.7))
@@ -2830,9 +3353,10 @@ MILLWORK_EXCLUDE_UV = [
     (-17.90, -15.30, 2.40, 3.25, "base", Z_1_FLR),          # 1F SW Parlor fireplace hearth on v=3.20
     (PORTICO_UC - 1.55, PORTICO_UC + 1.55, V_S_MAIN - 0.1, V_S_MAIN + 0.5, "base", Z_1_FLR),  # 1F front entry portal casing
     (-2.30, -0.50, V_NV_N - 0.5, V_NV_N + 0.1, "base", Z_1_FLR),  # 1F North rear double door
+    (-4.25, -4.05, 4.70, 6.20, "base", Z_1_FLR),                   # 1F Powder Room built-in East vanity
 ]
 FLOOR_ZONES = [(Z_1_FLR, Z_1_CLG), (Z_2_FLR, Z_2_CLG)]
-CORNER_INSET_V = 0.036
+CORNER_INSET_V = 0.002
 
 
 def _merge_iv(ivs, gap=0.03):
@@ -2899,7 +3423,7 @@ def add_missing_millwork(g_src_list, g_out: MeshGroup):
                 axis, plane, s0, s1, od = "U", sum(vs) / len(vs), min(us), max(us), (1 if nv > 0 else -1)
             else:
                 continue
-            if s1 - s0 < 0.18:
+            if s1 - s0 < 0.02:
                 continue
             groups.setdefault((axis, round(plane, 2), od), []).append((s0, s1, min(zs), max(zs), plane))
 
@@ -2913,11 +3437,10 @@ def add_missing_millwork(g_src_list, g_out: MeshGroup):
     # Collect all solid structural wall boxes so baseboards/crowns NEVER poke into perpendicular walls!
     all_wboxes = [wb for g in g_src_list for wb in g.wall_boxes]
 
-    def _wall_cuts(axis, plane, od, d0, d1, za, zb):
+    def _wall_cuts(axis, plane, od, d0, d1, za, zb, pad_s: float = 0.028):
         c0, c1 = (plane + d0, plane + d1) if od > 0 else (plane - d1, plane - d0)
         cuts = []
         pad_c = 0.004  # strictly < d0=0.008 so a wall NEVER clips its own baseboard/crown!
-        pad_s = 0.028  # clears perpendicular door casings (18mm proud) & corner trim cleanly!
         for u0, u1, v0, v1, z0, z1 in all_wboxes:
             if z1 <= za + 0.002 or z0 >= zb - 0.002:
                 continue
@@ -2938,8 +3461,8 @@ def add_missing_millwork(g_src_list, g_out: MeshGroup):
             blk = [(b[3], b[4]) for b in OPENING_BLOCKERS
                    if b[0] == axis and b[1] - 0.05 <= plane <= b[2] + 0.05 and abs(b[5] - flr) < 0.05]
             base_iv = [(f[0], f[1]) for f in faces if f[2] <= flr + 0.02 and f[3] >= flr + 0.20 and f[2] >= flr - 3.8]
-            merged_b = [m for m in _merge_iv(base_iv) if m[1] - m[0] >= 0.45]
-            wcuts_b = _wall_cuts(axis, plane, od, 0.008, 0.024, flr + 0.014, flr + 0.125)
+            merged_b = [m for m in _merge_iv(base_iv) if m[1] - m[0] >= 0.10]
+            wcuts_b = _wall_cuts(axis, plane, od, 0.008, 0.024, flr + 0.014, flr + 0.125, pad_s=0.028)
             for a, b in _subtract_iv(_subtract_iv(_subtract_iv(merged_b, cov), blk), wcuts_b):
                 if b - a < 0.04:
                     continue
@@ -2949,8 +3472,8 @@ def add_missing_millwork(g_src_list, g_out: MeshGroup):
                     _emit_millwork(g_out, axis, plane, od, a2, b2, flr, None, base=True, crown=False)
                     n_base += 1
             civ = [(f[0], f[1]) for f in faces if f[2] <= clg - 0.12 and f[3] >= clg - 0.005 and f[2] >= flr - 3.8]
-            merged_c = [m for m in _merge_iv(civ) if m[1] - m[0] >= 0.45]
-            wcuts_c = _wall_cuts(axis, plane, od, 0.008, 0.032, clg - 0.090, clg - 0.010)
+            merged_c = [m for m in _merge_iv(civ) if m[1] - m[0] >= 0.10]
+            wcuts_c = _wall_cuts(axis, plane, od, 0.008, 0.032, clg - 0.090, clg - 0.010, pad_s=0.036)
             for a, b in _subtract_iv(_subtract_iv(merged_c, cov), wcuts_c):
                 if b - a < 0.04:
                     continue

@@ -1,0 +1,165 @@
+{
+  "revision": "revision_r02",
+  "building_id": "massing_house_301841333_affe21e",
+  "building_name": "Delta Delta Delta Sorority \u2014 Gamma Iota Chapter House",
+  "address": "1200 Tower Dr, West Lafayette, IN 47906",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_house_301841333_affe21e.blend",
+  "sha256": "e79634be43bf7265be8dc7d6cf73069de8ce0e14357e8bf6478d6f961b92588f",
+  "contract": {
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "unpacked_images": [],
+    "packed_images": [
+      {
+        "name": "DDD_Composite",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "DDD_Crest",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "DDD_Landscape",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "name": "DDD_WovenRug",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "external_libraries": [],
+    "bad_visible_lights": [],
+    "light_count": 49,
+    "mesh_count": 7,
+    "total_verts": 109502,
+    "total_polys": 82906
+  },
+  "bounds_local_m": {
+    "x": [
+      -29.7283,
+      30.0006
+    ],
+    "y": [
+      -18.2296,
+      16.4033
+    ],
+    "z": [
+      0.0,
+      11.53
+    ],
+    "size": [
+      59.7289,
+      34.6329,
+      11.53
+    ]
+  },
+  "materials_summary": {
+    "total_materials": 62,
+    "flat_2node_untextured_count": 0,
+    "flat_2node_untextured": [],
+    "materials_with_bump_count": 60
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 183232,
+    "results": {
+      "4mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_normal": 0,
+        "same_obj_same_normal": 0,
+        "opp_normal_total": 34918,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_normal": 0,
+        "same_obj_same_normal": 0,
+        "opp_normal_total": 41895,
+        "samples": []
+      }
+    }
+  },
+  "outward_normals_audit": {
+    "total_closed_shells": 8877,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_islands_18mm": {
+    "tol_mm": 18.0,
+    "total_islands": 5210,
+    "grounded_count": 5210,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "floating_islands_25mm": {
+    "tol_mm": 25.0,
+    "total_islands": 5210,
+    "grounded_count": 5210,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "exterior_glazing_audit": {
+    "total_glazing_polys": 326,
+    "blocked_count": 0,
+    "blocked_samples": []
+  },
+  "interior_containment_audit": {
+    "verts_checked": 78096,
+    "outside_count": 0,
+    "above_roof_count": 0,
+    "below_slab_count": 0,
+    "outside_samples": [],
+    "above_samples": [],
+    "below_samples": []
+  },
+  "renders_exterior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_01_south_front_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_02_south_portico_closeup.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_03_se_oblique_birdseye.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_04_sw_oblique_birdseye.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_05_east_elevation_egress.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_06_west_elevation.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_07_north_rear_oblique.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_08_east_egress_closeup.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_exterior/ext_09_top_ortho_roof.png"
+  ],
+  "renders_interior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_01_1f_grand_foyer_east_console.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_02_1f_sw_parlor_fireplace_grate.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_03_1f_west_gallery_powder.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_04_1f_powder_room_vanity.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_05_1f_north_vestibule.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_06_1f_nw_kitchen_sink_fridge.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_06b_1f_nw_kitchen_fridges.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_07_1f_nw_kitchen_range_rack.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_08_1f_east_tv_lounge.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_09_1f_director_suite.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_10_1f_se_formal_dining.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_11_2f_main_stair_arrival.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_12_2f_east_stair_arrival.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_13_2f_corridor_outside_corners.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_14_2f_bedroom_201_window_crown.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_15_2f_spa_bath_vanity_stall.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_16_2f_spa_bath_showers_open.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_17_2f_laundry_washers_brackets.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_house_301841333_affe21e/second_pass/revision_r02/renders_interior/int_cut_02_floor2.png"
+  ]
+}
