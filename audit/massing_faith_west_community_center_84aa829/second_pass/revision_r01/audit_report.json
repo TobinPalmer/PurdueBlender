@@ -1,0 +1,98 @@
+{
+  "asset": "massing_faith_west_community_center_84aa829",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_faith_west_community_center_84aa829.blend",
+  "blend_sha256": "53178ee83f2395e4eb433111b2a88ff79623319037a3611892c07f826beabb00",
+  "blend_bytes": 2451685,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_massing_faith_west_community_center_84aa829",
+    "scene_ok": true,
+    "collection_ok": true,
+    "root_ok": true,
+    "unparented_count": 0,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "libraries": 0,
+    "objects": 105,
+    "meshes": 26,
+    "lights": 78,
+    "visible_lights": 0,
+    "packed_images": 12,
+    "unpacked_images": 0,
+    "total_verts": 150740,
+    "total_faces": 105582,
+    "total_tris": 239408
+  },
+  "bounds_world_m": {
+    "x": [
+      -701.7141,
+      -634.425
+    ],
+    "y": [
+      2139.6301,
+      2225.8584
+    ],
+    "z": [
+      0.0,
+      15.88
+    ],
+    "manifest_ref": {
+      "x": [
+        -701.8318,
+        -634.4
+      ],
+      "y": [
+        2138.9487,
+        2225.9788
+      ],
+      "z": [
+        0.0,
+        15.93
+      ]
+    }
+  },
+  "sat_coplanar": {
+    "4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0,
+      "total": 0,
+      "top_pairs": [],
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0,
+      "total": 0,
+      "top_pairs": [],
+      "samples": []
+    }
+  },
+  "inverted_closed_shells": {
+    "total_closed_components": 14277,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_islands_18mm": {
+    "checked_assemblies": 1154,
+    "floating_count": 0,
+    "samples": []
+  },
+  "blocked_exterior_glazing": {
+    "checked_panes": 617,
+    "blocked_count": 0,
+    "samples": []
+  },
+  "shaders_and_uv": {
+    "total_materials": 82,
+    "flat_shader_count": 0,
+    "flat_shaders": [],
+    "checked_tex_panels": 66,
+    "mirrored_panel_count": 0,
+    "mirrored_panels": []
+  },
+  "audit_seconds": 12.2
+}
