@@ -1,0 +1,28 @@
+STATUS: DONE_WITH_CONCERNS
+
+Changed:
+- research/second_pass/buildings/massing_von_s_d207e41/README.md: authored construction-ready second-pass exterior dossier resolving OSM way 116427236 into its three historic constituent buildings (Mass A 319-329 W. State St. 2.5-story gabled corner block incl. leased Harry's Chocolate Shop bay; Mass B 317 W. State St. 3-story commercial block + 2-story/1-story rear steps + central lightwell; Mass C 315 W. State St. 1-story 1926 Post Office / Von's Books + 2x4-pane skylight), with LiDAR plane equations, per-face/per-floor opening schedules, mural/canopy/pilaster profiles, multi-view material table, interior glazing-backing notes, and explicit gaps G1-G3
+- research/second_pass/buildings/massing_von_s_d207e41/coverage_matrix.md: cross-tabulated all exterior elevations, internal party walls, roofs, skylight, lightwell, and interior glazing context against sources S01-S16
+- research/second_pass/buildings/massing_von_s_d207e41/viewpoint_log.json: logged 14 distinct aerial, LiDAR, street-level, and pedestrian viewpoints (V01-V14) in campus world coordinates (+X east, +Y north, +Z up above Z0 = 185.566 m NAVD88)
+- research/second_pass/buildings/massing_von_s_d207e41/discrepancy_checklist.md: documented 6 ranked discrepancies (D01-D06) between baseline asset modular/buildings/massing_von_s_d207e41.blend (sha256: 4c2715c05d93ec977e878a231355fe465268d7ab32be798ff12262cfb92a0f76) and verified exterior evidence
+- research/second_pass/buildings/massing_von_s_d207e41/research_report.md: recorded final Changed / Verified / Unverified / Skipped / Concerns research report
+- audit/massing_von_s_d207e41/second_pass/sources/*.jpg: staged 16 downscaled JPEG reference snapshots (S01-S16, 82-464 KB each, long edge <= 1750 px)
+- audit/massing_von_s_d207e41/second_pass/reference_index.json: indexed sources S01-S16 with URLs, providers, licenses, capture/retrieval dates, viewpoints, SHA-256 hashes, and architectural features
+
+Verified:
+- `python 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_von_s_d207e41\step1_geo_lidar_ortho.py'` -> verified 8-vertex CCW perimeter (OSM way 116427236, 975.21 m^2, campus XY [390.010, 433.611] x [-416.933, -389.306] m) and cropped 39,320 returns from Indiana 2018 3DEP QL2 LiDAR tile in2018_30001885_12.copc.laz (Class-2 perimeter ground median Z0 = 185.566 m NAVD88 = 608.81 ftUS)
+- `python 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_von_s_d207e41\step5_identity_storymap_commons.py'` -> verified live OSM v0.6 address/POI nodes inside way 116427236 (315 Von's Books, 317 Von's Beads, 323 Von's Gifts, 319 Von's Comics, 329 Harry's Chocolate Shop), confirmed zero separate Harry's asset in modular/manifest.json, and extracted Purdue Urban Matters Lab StoryMap heritage documentation
+- `python 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_von_s_d207e41\step9_lidar_planes_and_campus_edge.py'` -> fitted least-squares roof planes: Mass A North Gable 18.41 deg (RMSE = 0.038 m) & South Gable 18.05 deg (RMSE = 0.048 m, ridge H = 13.38-13.44 m, TV mast 16.51 m); Mass B 3-story roof 4.80 deg S (RMSE = 0.047 m, H = 13.00->11.48 m), 2-story rear step H = 7.19 m, 1-story rear wing H = 3.99 m (RMSE = 0.062 m); Mass C 1-story roof 1.96 deg S (RMSE = 0.021 m, H = 4.71->3.81 m, 2x4 skylight ridge H = 5.23 m)
+- `python 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_von_s_d207e41\step10_stage_sources_and_index.py'` -> staged S01-S16 JPEGs (all <= 464 KB) and verified SHA-256 checksums
+
+Unverified:
+- Direct unobstructed ground-level photo of central upper F2 openings along Mass A's South rear wall (Edge E1, X = 390.0..410.5 m) - private rear yard tree foliage screens central E1 in S12 while roof eave (10.28-10.53 m), SW painted masonry corner, western cooler/stair enclosures, and eastern condensers are verified in S01-S03 and S12 (Gap G1)
+- Direct ground-level view of Mass B's 5.48 m rear 1-story west return (Edge E2) and western half of Edge E3 - recessed inside private rear parking pocket; roof height (3.99 m) and eastern loading door/canopy on E3 are verified in S03 and S11 (Gap G2)
+- Inner side walls of the 1.3 m wide central lightwell slot (X = 409.7..411.3 m, Y = -408.1..-395.3 m) - invisible from all public street viewpoints; plan geometry, L-coping, and H = 4.30 m bottom roof are verified in S01-S03 (Gap G3)
+
+Skipped (out of scope):
+- Full interior floor plans and below-grade used-book basement modeling (`interior_layout.md`) - out of scope per `SESSION_2026-12-08.md` section C (`mode: exterior_only`) and `AGENT_BRIEF.md` section 1.5/1.6 (`sp_render.py` `SP_Ground` constraint)
+- Blender inspection or modification of `modular/buildings/massing_von_s_d207e41.blend` (currently a 131-byte Git LFS pointer on disk) or `modular/buildings/build_massing_von_s_d207e41.py` - forbidden for research agents
+
+Concerns:
+- Baseline asset `modular/buildings/massing_von_s_d207e41.blend` (`sha256: 4c2715c05d93ec977e878a231355fe465268d7ab32be798ff12262cfb92a0f76`) models a uniform `8.45 m` flat-topped red-brick box across the entire complex, places the East mural on the West wall, omits the continuous mansard storefront canopy, omits all Classical pilasters/cornices, and omits Harry's Chocolate Shop's corner bay (`329 W. State St.`, which has no separate asset in `modular/manifest.json` and sits inside `OSM way 116427236`). The second-pass builder must remodel all three connected sub-buildings while keeping the base perimeter strictly registered to `V0..V7` and `min_z >= 0.00 m`.
