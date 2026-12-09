@@ -1,0 +1,266 @@
+{
+  "building_id": "massing_gemini_cooperative_fid825",
+  "building_name": "Gemini Cooperative (172 Littleton St., R171)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_gemini_cooperative_fid825.blend",
+  "asset_sha256": "e98ca705f6fd49f3717575d08fbd341218cb4d6477392a09a233c1bd575486ee",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T07:03:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.85,
+  "exterior_score": 9.1,
+  "interior_score": 7.85,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.95,
+      "deductions": [
+        "-0.05: North brick-wing concrete exit steps (ext_04, ext_05) lack tubular steel handrails and an exterior wall sconce."
+      ],
+      "notes": "All 266 exterior glazing panes pass with 0 blocked glazing, showing warm furnished interior rooms through every floor including the signature 3F North brick-addition clerestory ribbon band and Craftsman dormers."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.35,
+      "deductions": [
+        "-0.15: SE firepit (ext_07, ext_08, ext_11) reads as a solid smooth gray drum capped with a flat white lid instead of a hollow stacked-stone firepit ring with recessed ash pit and logs."
+      ],
+      "notes": "Extraordinary 1:1 match to official_home_exterior.jpg: dark chocolate-brown 1F brick + warm cream 2F/3F horizontal lap siding, twin clipped-gable (jerkinhead) wings w/ dark eave brackets, 3 front + 2 rear Craftsman shed dormers, 2 corbeled chimneys, covered 4-pier dark-brick porch, dark-wood ADA ramp, stacked-limestone EST. GEMINI 1972 / 172 LITTLETON monument wall, GEMINI / 172 LITTLETON lawn sign, and white U.S. flagpole."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.8,
+      "deductions": [
+        "-0.20: Pale-white triangular interior ceiling/wall slivers poke visibly through the South clipped-gable shingle roof slopes and the rear dormer-to-north-wing roof valley in ext_07_se_oblique.png and ext_06_east_rear_elev.png."
+      ],
+      "notes": "Compound Craftsman roof massing, dormers, North hipped addition, and house-aligned GIS FID 825 orientation match esri_aerial_gemini_crop.jpg closely."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.15,
+      "deductions": [
+        "-0.35: Large boxwood hedge immediately north (left) of the front porch (ext_01, ext_02, ext_10 vs official_home_exterior.jpg) has giant jagged vertical shark-fin diamond spikes instead of a dense, softly rounded trimmed dark-evergreen boxwood hedge."
+      ],
+      "notes": "Dark chocolate brick, cream lap siding, reddish-brown roof shingles, weathered limestone monument blocks, and crisp exterior glazing read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        "-0.15: Interior wall/ceiling slivers poking through the South shingle roof slopes and rear dormer valley in ext_06 and ext_07."
+      ],
+      "notes": "All 11 exterior renders strictly post-date .blend mtime with clean framing and 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.85,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.1,
+        "deductions": [
+          "-0.50: In int_10_f3_dormer_loft.png, the main sloped roof plane slices diagonally straight across the left triangle of the 3-window center dormer window and drops into the study desk/monitor, AND an unlit pitch-black triangular attic void fills the upper half of the open back doorway into the 3F bedroom.",
+          "-0.25: In int_05_f1_commercial_kitchen.png (bottom right), a stainless stockpot on the lower prep-island shelf clips straight through the front-right stainless table leg.",
+          "-0.15: Small black triangular ceiling-corner gap at top center-right of int_07_f2_study_alcove.png."
+        ],
+        "notes": "Complete 3-story floorplan across plan_01..03 with closed-riser grand oak staircase, warm oak floors, and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.85,
+        "deductions": [
+          "-0.15: Large exterior window in 2F Communal Brotherhood Bathroom (int_09) uses clear un-frosted glass, and the white quartz vanity shows visible dark vertical joint cracks between the 3 sink-basin blocks."
+        ],
+        "notes": "Authentic Purdue cooperative program across all 3 levels (Grand Foyer, Living/Hearth Room, Sunroom/Billiards, 3-table Co-op Dining Hall w/ Gemini composites, Commercial Kitchen w/ Chore Roster, Academic Study Room, 2F Study Alcove, Brotherhood Bunk Bedrooms, Communal Bathroom, 3F Dormer Loft & North Ribbon Suites)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.25: All 3 seat cushions poke visibly out the open lower BACK of the green sofa in both int_02_f1_living_hearth.png and int_10_f3_dormer_loft.png.",
+          "-0.15: Fireplace surround in int_02 reads as smooth matte salmon-pink clay with bare cylinder/cube mantel props instead of textured Craftsman brick + detailed hearth screen/clock/trophies; left dining buffet counter in int_04 is a monolithic flat brown box.",
+          "-0.15: Plain solid beige cube represents a knife block on the kitchen island (int_05); desk pedestals lack drawer faces/pulls & keyboards/mice (int_06); folded laptop on 2F study table is a blank gray slab (int_07); bare bedroom walls in int_08 and bare 4-post bed frame without headboard in int_11."
+        ],
+        "notes": "Strong Craftsman woodwork, grand oak stair, woven Craftsman rugs, billiards table w/ 10-ball rack & triple green lamp (int_03), CAD truss screens & Scholastics whiteboard (int_06), and crisp Gemini branding throughout."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.25: Pitch-black unlit attic void through the 3F doorway (int_10) and un-frosted clear glass on the communal bathroom window (int_09).",
+          "-0.20: Smooth un-textured salmon-pink fireplace surround (int_02) and spiky indoor aloe-cone plants (int_07, int_11).",
+          "-0.10: Dark vertical joint seams splitting the 3 sink blocks on the white quartz bathroom vanity (int_09)."
+        ],
+        "notes": "28/28 invisible native Cycles AREA lights (0 bad visible lights), 10/10 packed RGBA textures (0 unpacked), warm balanced residential illumination."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Sloped roof cutting through 3F dormer window/desk & pitch-black attic void (int_10), stockpot-leg clip (int_05) & ceiling corner gap (int_07)",
+        "details": "(a) In int_10_f3_dormer_loft.png, carve/trim the main sloped roof interior ceiling cleanly outside the 3-window center dormer cheek walls so the sloped ceiling stops slicing diagonally across the dormer window and desk, and finish/close or illuminate the upper gable wall above the 3F north bedroom doorway so zero pitch-black attic void shows through the doorway; (b) in int_05_f1_commercial_kitchen.png, shift the lower-shelf stainless stockpot clear of the front-right prep-island leg; (c) in int_07_f2_study_alcove.png, seal the small black triangular ceiling-corner gap at top center-right."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Sofa back-cushion poke-through (int_02, int_10), smooth un-textured salmon fireplace (int_02) & clear bath window / vanity cracks (int_09)",
+        "details": "(a) Close the lower rear frame of the sofas (int_02, int_10) with a full-height upholstered back panel down to the base rail so the 3 seat cushions do not poke out the back; (b) apply a running-bond brick mortar texture to the fireplace surround in int_02, add a dark iron hearth screen/logs over the embers, and replace the bare cylinder/cube mantel props with a detailed Craftsman mantel clock & trophies; (c) apply frosted privacy glass to the 2F Communal Bathroom exterior window (int_09), merge/seal the dark vertical joint cracks between the 3 quartz vanity sink blocks, and add soap/paper-towel dispensers & trash bin."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Minor interior furniture & prop polish (int_04, int_05, int_06, int_07, int_08, int_11)",
+        "details": "(a) In int_04, articulate the flat left pass-through buffet counter with framed cabinet doors, pulls & recessed toe-kick; (b) in int_05, replace the blank beige cube on the island with an angled wood knife block w/ visible knife handles (or utensil crock) + backsplash utensil rail over the range; (c) in int_06 & int_07, add drawer fronts/pulls & keyboards/mice on study desks, add a screen/keyboard texture on the blank gray 2F laptop, and upgrade the spiky indoor cone plants (int_07, int_11) to finer multi-stem leafy plants; (d) add framed wall art/pennants in 2F/3F bedrooms (int_08, int_11) and a headboard panel on the 3F north suite bed (int_11)."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_gemini_cooperative_fid825/README.md",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_01_f1_foyer_stair.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_02_f1_living_hearth.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_03_f1_sunroom_game.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_04_f1_dining_hall.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_05_f1_commercial_kitchen.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_06_f1_study_library.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_07_f2_study_alcove.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_08_f2_bedroom_sw.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_09_f2_brotherhood_bath.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_10_f3_dormer_loft.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_11_f3_north_suite.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_01_f1.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_02_f2.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_03_f3.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_gemini_cooperative_fid825/second_pass/sources/official_home_exterior.jpg",
+    "audit/massing_gemini_cooperative_fid825/second_pass/sources/esri_aerial_gemini_crop.jpg",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_gemini_cooperative_fid825/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_01_wnw_hero_official.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_02_west_front_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_03_nw_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_04_north_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_05_ne_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_06_east_rear_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_07_se_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_08_south_sunroom_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_09_aerial_sw.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_10_close_porch_sign.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/ext_11_aerial_topdown.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_01_f1_foyer_stair.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_02_f1_living_hearth.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_03_f1_sunroom_game.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_04_f1_dining_hall.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_05_f1_commercial_kitchen.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_06_f1_study_library.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_07_f2_study_alcove.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_08_f2_bedroom_sw.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_09_f2_brotherhood_bath.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_10_f3_dormer_loft.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/int_11_f3_north_suite.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_01_f1.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_02_f2.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r01/plan_03_f3.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Spiky shark-fin boxwood hedge (ext_01, ext_02, ext_10), solid white-lid firepit drum (ext_07, ext_08) & missing North step handrails (ext_04)",
+      "details": "(a) Replace the large front-porch boxwood hedge's giant jagged vertical diamond spikes (ext_01, ext_02, ext_10 vs official_home_exterior.jpg) with dense fine-leaved dark-evergreen foliage clusters forming a softly rounded trimmed hedge; (b) hollow out the SE firepit ring (ext_07, ext_08) with stacked stone rim blocks, dark recessed ash pit & charred logs instead of a solid white-lidded drum; (c) add dark steel handrails and a small exterior wall sconce on the North concrete exit steps (ext_04)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "White interior wall/ceiling slivers poking through South shingle roof slopes & rear dormer valley (ext_06, ext_07)",
+      "details": "Trim/inset the 3F interior sloped ceiling and attic partition walls cleanly beneath the reddish-brown shingle roof sheathing so zero pale-white triangular slivers penetrate the South clipped-gable roof slopes or the rear dormer-to-north-wing roof valley (ext_07, ext_06)."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Sloped roof cutting through 3F dormer window/desk & pitch-black attic void (int_10), stockpot-leg clip (int_05) & ceiling corner gap (int_07)",
+      "details": "(a) In int_10_f3_dormer_loft.png, carve/trim the main sloped roof interior ceiling cleanly outside the 3-window center dormer cheek walls so the sloped ceiling stops slicing diagonally across the dormer window and desk, and finish/close or illuminate the upper gable wall above the 3F north bedroom doorway so zero pitch-black attic void shows through the doorway; (b) in int_05_f1_commercial_kitchen.png, shift the lower-shelf stainless stockpot clear of the front-right prep-island leg; (c) in int_07_f2_study_alcove.png, seal the small black triangular ceiling-corner gap at top center-right."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Sofa back-cushion poke-through (int_02, int_10), smooth un-textured salmon fireplace (int_02) & clear bath window / vanity cracks (int_09)",
+      "details": "(a) Close the lower rear frame of the sofas (int_02, int_10) with a full-height upholstered back panel down to the base rail so the 3 seat cushions do not poke out the back; (b) apply a running-bond brick mortar texture to the fireplace surround in int_02, add a dark iron hearth screen/logs over the embers, and replace the bare cylinder/cube mantel props with a detailed Craftsman mantel clock & trophies; (c) apply frosted privacy glass to the 2F Communal Bathroom exterior window (int_09), merge/seal the dark vertical joint cracks between the 3 quartz vanity sink blocks, and add soap/paper-towel dispensers & trash bin."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Minor interior furniture & prop polish (int_04, int_05, int_06, int_07, int_08, int_11)",
+      "details": "(a) In int_04, articulate the flat left pass-through buffet counter with framed cabinet doors, pulls & recessed toe-kick; (b) in int_05, replace the blank beige cube on the island with an angled wood knife block w/ visible knife handles (or utensil crock) + backsplash utensil rail over the range; (c) in int_06 & int_07, add drawer fronts/pulls & keyboards/mice on study desks, add a screen/keyboard texture on the blank gray 2F laptop, and upgrade the spiky indoor cone plants (int_07, int_11) to finer multi-stem leafy plants; (d) add framed wall art/pennants in 2F/3F bedrooms (int_08, int_11) and a headboard panel on the 3F north suite bed (int_11)."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts of Gemini Cooperative are plausible evidence-consistent Craftsman cooperative house reconstructions anchored to official_home_exterior.jpg, gallery_1..5 crest/composite/wainscoting references, and verified 3-story FID 825 window/dormer geometry."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_gemini_cooperative_fid825.blend independently verified as e98ca705f6fd49f3717575d08fbd341218cb4d6477392a09a233c1bd575486ee (1,416,060 bytes, real .blend), matching r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against official_home_exterior.jpg, esri_aerial_gemini_crop.jpg, Purdue GIS FID 825, and gallery_1..5."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior findings (EXT-R1-1..2) and 3 interior findings (INT-R1-1..3) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA e98ca705f6fd49f3717575d08fbd341218cb4d6477392a09a233c1bd575486ee confirms 108 objects (79 meshes, 28/28 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/266 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +6.9s to +298.0s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_gemini_cooperative_fid825, Collection Asset_massing_gemini_cooperative_fid825, and AssetRoot at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 10/10 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "House-aligned local coordinate frame at (0,0,0) rotated to GIS FID 825 axis THETA_B=69.5672 deg matches fid825.geojson and esri_aerial_gemini_crop.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
