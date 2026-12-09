@@ -1,0 +1,339 @@
+{
+  "building_id": "massing_samara_f6b8e61",
+  "revision": "revision_r01",
+  "review_round": "review_r01",
+  "asset_path": "modular/buildings/massing_samara_f6b8e61.blend",
+  "asset_sha256": "0005efc1d75a2ae2951039c7de540613c355466c46019f40854ca48c43b84f72",
+  "reviewer": "verifier-2 (Independent Visual Reviewer #2, Gemini)",
+  "reviewed_at": "2026-12-09T18:18:52.479583+00:00",
+  "score": 7.1,
+  "exterior_score": 8.0,
+  "interior_score": 6.2,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "score": 2.2,
+      "max": 3.0,
+      "notes": "Authentic 3 narrow vertical slot windows on WSW living wall, 0 blocked non-TIR glazing panes, and pierced 3D Samara clerestory panels. Deducted -0.8 for open exterior/interior daylight holes at Guest Bedroom window jamb (r01_v_int_04) and Master Bedroom/Dining corner junction (r01_v_ext_02, r01_v_int_05), Dining Room built as a closed 2-wall brick bunker missing its iconic mitered 90-deg glass corner (Daguerre 10.24-65, HABS Sheet 3/5), and Study WSW street wall built as continuous floor-to-ceiling storefront glass instead of HABS Sheet 4 Top low brick sill + high casements & 13'-4\" solid brick pier."
+    },
+    "signature_architecture": {
+      "score": 2.0,
+      "max": 2.5,
+      "notes": "Strong macro Wright Usonian identity: 2'-0\" folded verdigris copper fascia, cantilevered carport + Tool Crib, wrap-around open pergola w/ 8 rafters & 4 turquoise-banded posts, Samara terrace bench, and hanging lanterns. Deducted -0.5 for brick pier block poking straight UP through the entry canopy copper fascia (r01_v_ext_01), clunky flat copper end-box & dangling fin, pale horizontal-striped front door (vs rich dark vertical-grain mahogany), Soleri Wind Bell #3 crammed against brick return w/ square teal block instead of bronze diamond vane, and awkward projecting concrete walkway strip past entry steps."
+    },
+    "proportions_roof_silhouette": {
+      "score": 1.6,
+      "max": 2.0,
+      "notes": "Exact campus-world registration preserved (X=[-261.23,-232.60], Y=[1227.17,1254.91], Z=[0.0, 5.195], 0 underground geometry) with authentic split two-level flat roof and chimney massing. Deducted -0.4 for 60 inverted closed manifold shells in Samara_Clerestory_Samara_Motif, open roof/wall gap at Master Bedroom/Dining junction (r01_v_ext_02), and unresolved SAT coplanar overlaps."
+    },
+    "materials_color_depth": {
+      "score": 1.3,
+      "max": 1.5,
+      "notes": "19/19 packed RGBA textures (0 unpacked/missing external links) including Attica raked brick, verdigris copper patina, mahogany, Cherokee red scored concrete, and white marble roof gravel. Deducted -0.2 for 20/38 flat 2-node untextured Principled BSDF materials (plaster, aged bronze, limestone plinth, turquoise post bands, foliage, mulch, etc.) and washed-out front door color."
+    },
+    "whole_building_consistency": {
+      "score": 0.9,
+      "max": 1.0,
+      "notes": "Clean Building_/Asset_ scene & collection contract with 0 stray cameras/fonts/libs and coherent 360-deg Usonian massing; -0.1 for entry canopy corner, Master/Dining roof junction hole, and crude 3-ball planter shrubs."
+    }
+  },
+  "interior_criteria": {
+    "layout_circulation_floorplan": {
+      "score": 1.9,
+      "max": 2.5,
+      "notes": "All 11 HABS Sheet 3 rooms present and correctly zoned with exact +1'-10\" sunken living room floor differential. Deducted -0.6 for open daylight holes in Guest Bedroom jamb (r01_v_int_04) and Master Bedroom corner/ceiling seam (r01_v_int_05), direct sky leak above Samara_Light_Entry_Soffit, and missing Dining Room mitered glass corner."
+    },
+    "furnishings_fixtures_realism": {
+      "score": 1.2,
+      "max": 2.5,
+      "notes": "Right macro room inventory (22-ft banquette, 4 bookshelves, 6 hassocks, 3 tables, Aris Georges rug, 6 dining chairs, 11 rooms furnished), but severe ultra-low-poly blockiness (only 10,094 verts total for the entire building + 11 rooms!): wrong ladder-slat dining chair backs instead of 5-triangle Samara cutouts (r01_v_int_07), 12-polka-dot MS-Paint Japanese screen, neon-bar fireplace log + rigid white plank draperies + cube lounge chairs + vertical domino pillows (r01_v_int_06), solid un-hollowed white block bathtub & brick sink in Hall/Master Baths (r01_v_int_01..02), featureless box kitchen counters/flat grey sink/stick faucet/white monolith fridge (int_06), blank white cube washer/dryer (r01_v_int_03), and cube mattresses + glowing white cube headboard/desk lamps."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 1.3,
+      "max": 2.0,
+      "notes": "Warm Usonian ambience from 16 invisible native Cycles lights, crisp hallway board-and-batten paneling (int_05), and vivid packed rug/runner/floor textures. Deducted -0.7 for 20/38 flat 2-node untextured shaders (plaster, bath tile, porcelain, drapery, pillows, bronze, wrought iron, etc.), crude Japanese screen artwork, and 78 inverted-UV faces on Samara_Chartreuse_Tweed."
+    },
+    "geometry_cleanliness_zero_defects": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "0 truly disconnected floating islands, 0 blocked glazing panes, 0 non-manifold edges. Deducted -1.0 for 60 inverted closed shells (Samara_Clerestory_Samara_Motif), 5 diff-mat + 6 same-obj same-facing SAT overlaps at 4/6mm (plus builder's 18 diff_4mm / 29 diff_6mm / 14 sobj SAT overlaps visibly causing the black living step riser seam in int_04), Guest Bedroom desk clipping straight through brick pier (r01_v_int_04), open Guest/Master wall holes, and 1 direct sky leak."
+    },
+    "cutaway_room_visual_polish": {
+      "score": 0.8,
+      "max": 1.0,
+      "notes": "Clean full-house plan & iso cutaways (int_10, int_11), but builder omitted Master Bath, Hall Bath, and Utility Room from revision_r01 renders where unfinished placeholder block fixtures were immediately exposed by independent probes."
+    }
+  },
+  "evidence": {
+    "blender_version": "5.3.1",
+    "bounds_world_m": [
+      [
+        -261.2292,
+        -232.5993
+      ],
+      [
+        1227.1656,
+        1254.9076
+      ],
+      [
+        0.0,
+        5.195
+      ]
+    ],
+    "mesh_count": 11,
+    "total_verts": 10094,
+    "total_faces": 7467,
+    "total_closed_shells": 1210,
+    "inverted_closed_shells_count": 60,
+    "inverted_closed_shells_object": "Samara_Clerestory_Samara_Motif",
+    "strict_same_facing_sat_overlaps": {
+      "diff_4mm": 5,
+      "diff_6mm": 5,
+      "xobj_4mm": 0,
+      "xobj_6mm": 0,
+      "sobj_4mm": 6,
+      "sobj_6mm": 6
+    },
+    "builder_reported_sat_overlaps": {
+      "diff_4mm": 18,
+      "diff_6mm": 29,
+      "xobj_4mm": 0,
+      "xobj_6mm": 0,
+      "sobj_4mm": 14,
+      "sobj_6mm": 14
+    },
+    "truly_floating_islands_count": 0,
+    "blocked_glazing_count": 0,
+    "glazing_panes_checked": 234,
+    "packed_images_count": 19,
+    "unpacked_images_count": 0,
+    "direct_sky_leaks_count": 1,
+    "direct_sky_leaks": [
+      {
+        "light": "Samara_Light_Entry_Soffit",
+        "local": [
+          -1.067,
+          -3.822,
+          2.585
+        ],
+        "upward_leak_rays": 3
+      }
+    ],
+    "pbr_summary": {
+      "total": 38,
+      "pbr_or_textured": 13,
+      "glass_or_emissive": 5,
+      "flat": 20,
+      "flat_names": [
+        "Samara_Aged_Bronze",
+        "Samara_Bath_Ceramic_Tile",
+        "Samara_Book_Crimson",
+        "Samara_Book_Forest",
+        "Samara_Book_Linen",
+        "Samara_Book_Navy",
+        "Samara_BurntOrange_Fabric",
+        "Samara_Firebox_Soot",
+        "Samara_Limestone_Plinth",
+        "Samara_Magenta_Pillow",
+        "Samara_Mirror",
+        "Samara_Oatmeal_Drapery",
+        "Samara_Planter_Mulch",
+        "Samara_Porcelain_White",
+        "Samara_Red_Candle",
+        "Samara_Stainless_Chrome",
+        "Samara_Turquoise_Post_Band",
+        "Samara_Warm_Plaster",
+        "Samara_Woodland_Foliage",
+        "Samara_Wrought_Iron"
+      ]
+    },
+    "inverted_uv_tweed_faces": 78,
+    "sources_reviewed_count": 38
+  },
+  "reviewed_views": {
+    "builder_revision_r01_exterior": [
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_01_wsw_entry_carport_hero.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_02_ene_garden_pergola_hero.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_03_sse_terrace_bench_oblique.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_04_nnw_driveway_bedrooms_oblique.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_05_elev_wsw_entry.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_06_elev_ene_pergola.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_07_top_roof_plan.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_08_closeup_entry_soleri_fascia.png"
+    ],
+    "builder_revision_r01_interior": [
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_01_living_banquette_rug_hero.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_02_living_fireplace_clerestory_dining.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_03_dining_table_chairs_screen.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_04_foyer_entry_view.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_05_hallway_board_batten.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_06_kitchen_workspace.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_07_master_bedroom_vanity.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_08_study_professor_desk.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_09_guest_bedroom.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_10_plan_cutaway_all_rooms.png",
+      "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_11_iso_cutaway_interior.png"
+    ],
+    "independent_verifier_r01_probes": [
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_ext_01_entry_canopy_bug.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_ext_02_dining_ene_nnw.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_01_master_bath.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_02_hall_bath.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_03_utility_room.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_04_guest_bed_gap.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_05_master_bed_gap.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_06_living_close.png",
+      "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_07_dining_close.png"
+    ]
+  },
+  "findings": [
+    {
+      "id": "R01-F01",
+      "scope": "both",
+      "severity": "critical",
+      "title": "60 inverted closed shells, unresolved SAT coplanar overlaps, and 20 flat 2-node shaders",
+      "location": "Samara_Clerestory_Samara_Motif (60 inverted shells); Living room step risers local [4.5..7.4, -0.77..-1.24, 0.39..0.68] & glazing/wood interfaces; 20/38 materials",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/inspection_report.json",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/metadata.json",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_04_foyer_entry_view.png"
+      ],
+      "fix": "Recalculate/enforce outward normals on all closed manifold shells (0 inverted shells across all 11 meshes); eliminate ALL same-facing SAT overlaps to strict 0/0/0 at BOTH 4mm and 6mm (fixing the 5 diff-mat + 6 same-obj carpet/concrete living-step overlaps causing the black seam in int_04, plus all builder-reported 18 diff_4mm / 29 diff_6mm / 14 sobj overlaps); upgrade all 20 flat 2-node shaders to procedural PBR/textured shaders (0 flat); fix inverted UV winding on Samara_Chartreuse_Tweed."
+    },
+    {
+      "id": "R01-F02",
+      "scope": "both",
+      "severity": "critical",
+      "title": "Open daylight holes in Guest Bedroom window jamb, Master Bedroom corner/ceiling seam, and entry soffit sky leak",
+      "location": "Guest Bedroom NW window jamb local [-10.6, 3.6, 1.75]; Master Bedroom ENE/NNW corner & top wall-ceiling junction; Entry soffit above Samara_Light_Entry_Soffit local [-1.07, -3.82, 2.59]",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_04_guest_bed_gap.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_05_master_bed_gap.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_ext_02_dining_ene_nnw.png"
+      ],
+      "fix": "Extend Guest Bedroom window jamb flush into the brick corner pier to close the full-height daylight slit; seal the Master Bedroom corner wall/window junction and extend the board-and-batten wall cleanly to the ceiling slab (eliminating the exterior void visible in r01_v_ext_02 and interior gap in r01_v_int_05); close the roof/soffit seam above Samara_Light_Entry_Soffit (0 direct sky leaks)."
+    },
+    {
+      "id": "R01-F03",
+      "scope": "exterior",
+      "severity": "major",
+      "title": "Entry canopy brick pier poke-through, clunky copper end-box, pale horizontal-striped front door, Soleri bell & walkway tail",
+      "location": "Main Entrance WSW canopy right return local [1.3..2.5, -3.5..-4.0, 1.6..3.1] & outer entry walk",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_ext_01_entry_canopy_bug.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_08_closeup_entry_soleri_fascia.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_01_wsw_entry_carport_hero.png",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_SAMARA-exterior-from-garden-Alexander-Vertikoff-2300px.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_03_Daguerre.Lafayette.10.24-17-ZF-7296-04169-1-001-020-scaled.jpg"
+      ],
+      "fix": "Remove the brick pier block poking upward above the entry canopy copper fascia; terminate the folded copper Samara fascia cleanly into the living room brick return without a flat end-box or dangling diagonal fin; give the flush entrance door rich dark vertical-grain Philippine mahogany matching Vertikoff/Daguerre; reposition/sculpt Paolo Soleri Wind Bell #3 clear of the brick wall with an authentic bronze diamond clapper; trim the awkward projecting walkway tail extending past the right edge of the entry steps."
+    },
+    {
+      "id": "R01-F04",
+      "scope": "exterior",
+      "severity": "major",
+      "title": "Dining Room missing iconic mitered 90-deg glass corner & Study WSW facade mismatch vs HABS Sheet 4 Top",
+      "location": "Dining Room ENE/NNW walls (r01_v_ext_02, r01_v_int_07, int_10) & Study WSW facade (ext_01)",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_ext_02_dining_ene_nnw.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_07_dining_close.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_exterior/ext_01_wsw_entry_carport_hero.png",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_04_Daguerre.Lafayette.10.24-65-ZF-7296-04169-1-042-scaled.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_03.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_04.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/habs_in247_r0_sheet_05.jpg"
+      ],
+      "fix": "Reconfigure the Dining Room fenestration to include its signature floor-to-ceiling French doors and 90-deg mitered glass corner adjacent to the red Taliesin corner lamp (matching Daguerre 10.24-65 and HABS Sheets 3 & 5 Bottom) instead of two blank brick walls; align the Study WSW street-approach wall with HABS Sheet 4 Top (low brick sill + high mahogany ribbon casements + 13'-4\" solid brick pier between Study casements and Hall Bath window)."
+    },
+    {
+      "id": "R01-F05",
+      "scope": "interior",
+      "severity": "major",
+      "title": "Living Room low-poly cube furniture, neon-bar fireplace log, rigid white drapery planks & upright domino pillows",
+      "location": "Sunken Living Room & Upper Sofa Gallery",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_06_living_close.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_01_living_banquette_rug_hero.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_02_living_fireplace_clerestory_dining.png",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_05_Daguerre.Lafayette.10.24-67-ZF-7296-04169-1-044-scaled.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_Sharing-Your-Love-for-Samara.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_06_IMG_5982-scaled-e1743189391633.jpg"
+      ],
+      "fix": "Replace the glowing white rectangular bar + flat plank in the fireplace with a real wrought-iron log grate, stacked cylindrical split firewood logs & warm ember bed; replace the rigid flat white drapery planks with sculpted multi-pleat oatmeal-linen draperies; bevel and cushion all Wright lounge chairs, hassocks, and banquette cushions with soft tilted rounded throw pillows; rebuild Wright's open slatted-leg writing desk and triangular-cutout mahogany side tables; enrich bookshelves with varied books, ceramics, foliage & decorative Japanese fan."
+    },
+    {
+      "id": "R01-F06",
+      "scope": "interior",
+      "severity": "major",
+      "title": "Wrong Samara Dining Chair backrest motif (ladder slats vs 5-triangle cutouts) & crude polka-dot Japanese screen",
+      "location": "Elevated Dining Room",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_07_dining_close.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_03_dining_table_chairs_screen.png",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_04_Daguerre.Lafayette.10.24-65-ZF-7296-04169-1-042-scaled.jpg",
+        "audit/massing_samara_f6b8e61/second_pass/sources/samara_org_home_00_kitchen-370.jpeg"
+      ],
+      "fix": "Rebuild all 6 iconic high-back Samara dining chairs with solid tapered T-fin Philippine mahogany planks pierced with 5 graduated downward-pointing triangular cutouts and beveled lime-green/oatmeal tweed cushions (not horizontal ladder slats between side posts); replace the 12-polka-dot Japanese screen image with a richly detailed 4-panel gold-leaf chrysanthemum folding screen inside a dark molded frame; upgrade dining table setting with sculpted bowls, crystal goblets & floral centerpiece."
+    },
+    {
+      "id": "R01-F07",
+      "scope": "interior",
+      "severity": "major",
+      "title": "Unfinished solid-block placeholder fixtures in Master Bath, Hall Bath & Utility Room (unrendered in r01)",
+      "location": "Master En-Suite Bath, Main/Hall Bath, and Utility/Laundry Room",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_01_master_bath.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_02_hall_bath.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_03_utility_room.png"
+      ],
+      "fix": "Replace solid flat-topped white box bathtub in Hall Bath with a recessed hollow porcelain alcove tub, tiled surround, chrome tub spout, showerhead, valve & drain; replace solid white brick sinks with recessed oval/rectangular porcelain basins, chrome gooseneck faucets, paneled mahogany vanity doors/pulls & framed mirrors; add Master Bath walk-in tiled shower w/ glass door, chrome showerhead & floor drain; sculpt detailed porcelain toilets (bowl/tank/seat/flush handle); add front-load washer/dryer portholes & controls, hydronic boiler w/ copper pipes & utility sink in Utility Room; render ALL 3 rooms in revision_r02."
+    },
+    {
+      "id": "R01-F08",
+      "scope": "interior",
+      "severity": "major",
+      "title": "Bare Minecraft-block Kitchen counters, flat 2D sink, vertical stick faucet & white monolith refrigerator",
+      "location": "Usonian Kitchen ('Workspace')",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_06_kitchen_workspace.png"
+      ],
+      "fix": "Add paneled mahogany cabinet door/drawer reveals, pulls, and toe-kicks; replace the flat 2D grey sink rectangle with a recessed double-bowl stainless basin & curved spout/handles; detail the 4-burner electric range with coils, control knobs & exhaust hood; detail the wall oven and vintage 1950s refrigerator with door/freezer seams and chrome pulls; show the folding mahogany accordion pass-through screen cleanly."
+    },
+    {
+      "id": "R01-F09",
+      "scope": "interior",
+      "severity": "moderate",
+      "title": "Guest Bedroom desk clipping through brick pier, glowing-cube bedroom/study lamps, blocky beds & planter spheres",
+      "location": "Guest Bedroom (local [-10.5, 3.0, 0.75]), Master Bedroom, Study & ENE pergola planter",
+      "evidence": [
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_04_guest_bed_gap.png",
+        "audit/massing_samara_f6b8e61/second_pass/review_r01/renders/r01_v_int_05_master_bed_gap.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_07_master_bedroom_vanity.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_08_study_professor_desk.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_09_guest_bedroom.png",
+        "audit/massing_samara_f6b8e61/second_pass/revision_r01/renders_interior/int_10_plan_cutaway_all_rooms.png"
+      ],
+      "fix": "Trim/notch Guest Bedroom desk cleanly around the brick corner pier with proper end support (0 clipping); upgrade Master & Guest beds with beveled mattresses, duvet folds & soft sculpted pillows; replace the glowing white cube blocks stuck into Master headboard and Study desk with sculpted Wright wood/linen lamps; add desk drawers/pulls & a proper Wright chair in Study; replace the 3 crude spheres in the pergola planter with organic leafy shrubs."
+    }
+  ],
+  "uncertainties": [
+    "Site topography drops ~14 ft west-to-east into a ravine; flat Z=0.000m campus datum with 3 exterior Cherokee red entry steps rising to Z_MAIN=0.659m is an appropriate PurdueMap flat-datum adaptation.",
+    "Direct post-2024 color interior photos of the two bathrooms and Guest Bedroom are not publicly hosted on samara-house.org, so their cabinetry/tile/fixture detailing follows HABS IN-247 Sheets 3 & 6 and matching Usonian materials."
+  ],
+  "gates": {
+    "blend_fresh_open_ok": true,
+    "sha256_verified": true,
+    "scene_collection_contract": true,
+    "portable_packed_textures": true,
+    "zero_inverted_closed_shells": false,
+    "zero_sat_overlaps_4mm_6mm": false,
+    "zero_blocked_glazing": true,
+    "zero_floating_components": true,
+    "zero_direct_sky_leaks": false,
+    "zero_flat_untextured_materials": false,
+    "exterior_10_0": false,
+    "interior_10_0": false
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

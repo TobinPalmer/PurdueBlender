@@ -231,10 +231,10 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | **[10.0/10 (r01)](audit/massing_purdue_village_administration_building_3faae6c/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_purdue_village_administration_building_3faae6c/) |
 | 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | In progress |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | **[10.0/10 (r03)](audit/south_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/south_hall/) |
-| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Tobin Mac | In progress |
+| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Tobin Mac | [8.0/10 ext · 6.2/10 int (r01)](audit/massing_samara_f6b8e61/second_pass/review_r01/result.json) |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | [9.2/10 ext · 6.8/10 int (r01)](audit/benjamin_harrison_hall/second_pass/review_r01/result.json) |
 | 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |
-| 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | Remaining |
+| 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | [9.35/10 ext · 7.35/10 int (r01)](audit/massing_house_301841601_7ae6159/second_pass/review_r01/result.json) |
 | 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | In progress |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | [8.2/10 ext · 6.2/10 int (r01)](audit/niswonger_aviation_tech/second_pass/review_r01/result.json) |
 | 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | In progress |
