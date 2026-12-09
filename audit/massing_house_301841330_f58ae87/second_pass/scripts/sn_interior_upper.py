@@ -113,11 +113,12 @@ def build_interior_upper(mats, col, root):
     mb.box(9.20, U_E - 0.35, -2.30, 2.70, Z2 + 0.006, Z2 + 0.018, "bath_floor")
     mb.box(9.20, U_E - 0.35, -2.30, 2.70, Z3 + 0.006, Z3 + 0.018, "bath_floor")
 
-    # Staircase Run F2 -> F3 inside stairwell w/ solid sloped soffits + sealed 4-sided F2 stairwell bulkhead (0 sky sliver in int_01!)
-    mb.box(1.94, 2.04, 1.24, 4.55, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 West stairwell enclosure wall
-    mb.box(2.048, 4.17, 1.24, 1.32, Z2 + 0.006, Z2C - 0.004, "plaster")       # F2 South stairwell enclosure wall
-    mb.box(1.94, 4.17, 5.84, 5.92, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 North stairwell enclosure wall
-    mb.box(4.18, 4.28, 1.24, 5.92, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 East stairwell shaft wall (100% seals East sky sliver!)
+    # Staircase Run F2 -> F3 w/ solid sloped soffits + continuous 4-sided stairwell fascia/bulkhead from F1 ceiling Z_F1 -> Z2C (0 joist cavity/sky sliver in int_01!)
+    mb.box(1.952, 2.025, 1.256, 5.844, Z_F1 + 0.002, Z2 + 0.004, "plaster")   # West F1-F2 slab edge fascia rim (walkable F2 exit above!)
+    mb.box(1.952, 2.035, 1.256, 4.55,  Z2 + 0.006,   Z2C - 0.004, "plaster")  # F2 West stairwell enclosure wall
+    mb.box(2.046, 4.165, 1.256, 1.320, Z_F1 + 0.002, Z2C - 0.004, "plaster")  # Continuous South fascia + F2 stairwell wall
+    mb.box(2.046, 4.165, 5.790, 5.844, Z_F1 + 0.002, Z2C - 0.004, "plaster")  # Continuous North fascia + F2 stairwell wall (100% seals int_01!)
+    mb.box(4.175, 4.240, 1.256, 5.844, Z_F1 + 0.002, Z2C - 0.004, "plaster")  # Continuous East fascia + F2 stairwell wall (100% seals East light!)
     for i in range(8):
         va = 4.65 - i * 0.28; zz = Z2 + (i + 1) * 0.205
         mb.box(2.05, 3.05, va - 0.30, va, zz - 0.20, zz, "oak_trim")
