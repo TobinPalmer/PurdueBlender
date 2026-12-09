@@ -1,0 +1,391 @@
+{
+  "building_id": "massing_cary_quadrangle_west_cqw_3d47a7d",
+  "building_name": "Franklin Levering Cary Quadrangle (West) (CQW)",
+  "rank": 122,
+  "mode": "exterior_only",
+  "updated_utc": "2026-12-09",
+  "identity_reconciliation_note": "CRITICAL CORRECTION: First-pass sources purdue_earchives_image_180 (pbuildings:159), image_181 (pbuildings:1102), and image_182 (pbuildings:1103) attached to Purdue Historic Buildings Database record 10 actually depict Cary Quadrangle South (CQS, built 1939-1940, FID 653) looking north from W. Stadium Avenue across Spitzer Court (twin crenellated gatehouse towers + central oriel). Actual Cary Quadrangle West (CQW, built 1937-1938, FID 60) is the freestanding 84.43 m x 12.80 m steep slate-roofed Collegiate Gothic N-S bar along N. Russell Street, symmetrical in plan massing to Cary Quadrangle East (CQE, built 1927-1928, FID 639).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue University Residences Official Drone Aerial of Cary Quadrangle",
+      "provider": "Purdue University Residences (housing.purdue.edu)",
+      "url": "https://www.housing.purdue.edu/my-housing/options/residence-halls/cary-quad.html",
+      "secondary_repo_origin": "audit/massing_cary_quadrangle_northeast_cqne_0a76fca/sources/purdue_housing_cary_aerial.jpg",
+      "author": "Purdue University Marketing and Media / University Residences",
+      "license": "Purdue University official web media (retained as downscaled research reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 2018-2022 (autumn foliage, post-2007 Cary renovation & post-2004 Ford Dining Court)",
+      "faces_and_features": [
+        "East (Courtyard) full elevation (South end bay, South cross-gable, South-outer bay, South mid-wing coupled bay, South-inner bay, Central cross-gable w/ 2|2|2 windows & limestone frieze, North courtyard entrance portal at v=+8.18m, North mid-wing coupled bay, North cross-gable)",
+        "South Gable End full elevation (walk-out limestone ashlar basement w/ central service door, 1F-3F 1|2|1 quoined windows, arched attic window, South apex 3-pot chimney, SE loading-dock canopy)",
+        "East & South roof slopes (variegated brown-charcoal slate, hipped dormers, 2 recessed East rooftop mechanical wells, all 4 triple-pot brick/limestone chimneys)"
+      ],
+      "viewpoint": {
+        "view_id": "V01",
+        "position_campus_xy_m_approx": [
+          -335.0,
+          445.0
+        ],
+        "camera_height_m_approx": 55.0,
+        "heading_deg_approx": 312.0,
+        "perspective": "elevated_oblique_southeast",
+        "distance_m_approx": 155.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_01_purdue_housing_aerial_cary_quad.jpg",
+      "saved_resolution": [
+        1200,
+        675
+      ],
+      "saved_bytes": 260013,
+      "saved_sha256": "1925319a9770e5c4a6ad08f75e0f4fa71559b0ff7a4ce9f29a490ab017db553c",
+      "raw_resolution": [
+        1200,
+        675
+      ],
+      "raw_sha256": "71bf1e2c30ae74264ce63d8a6075a23af271b31a7a27b7f187fbea06885faae8",
+      "derived_detail_crop": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_01b_purdue_housing_aerial_cqw_crop.jpg"
+    },
+    {
+      "id": "S02",
+      "title": "Ross-Ade Stadium Southward Drone Aerial Showing Cary Quadrangle North & West",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ross-Ade_Stadium.jpg",
+      "direct_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ross-Ade_Stadium.jpg",
+      "author": "Wikimedia Commons contributor (Rohrman Field / Ross-Ade Stadium aerial)",
+      "license": "CC BY-SA 4.0",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 2023-2024 (post-2023 Ross-Ade south endzone tunnel/videoboard renovation, summer leaf-on)",
+      "faces_and_features": [
+        "North Gable End upper elevation (3F 1|2|1 quoined windows, arched attic gable window, North apex chimney, limestone raking verge & corner quoins; 1F-2F obscured by Tower Dr trees)",
+        "East & West steep slate roof slopes, 3 hipped dormers per wing slope, Central & South cross-gables, twin central flanking chimneys",
+        "Freestanding 7.58 m open gap between CQW NE corner and CQNW west gable end"
+      ],
+      "viewpoint": {
+        "view_id": "V02",
+        "position_campus_xy_m_approx": [
+          -395.0,
+          960.0
+        ],
+        "camera_height_m_approx": 95.0,
+        "heading_deg_approx": 186.0,
+        "perspective": "distant_elevated_north",
+        "distance_m_approx": 405.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_02_wikimedia_ross_ade_aerial_south.jpg",
+      "saved_resolution": [
+        1920,
+        1080
+      ],
+      "saved_bytes": 524030,
+      "saved_sha256": "b05a2c07e5a9924d950d81fa313f09c34882f4f5accc66c57d8d86f16e531984",
+      "raw_resolution": [
+        4000,
+        2250
+      ],
+      "raw_sha256": "45375f06f35db950b5a7da0377320eaf6ed271c563b945fe9028921f9e52a3b9",
+      "derived_detail_crop": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_02b_wikimedia_ross_ade_cqw_north_crop.jpg"
+    },
+    {
+      "id": "S03",
+      "title": "IndianaMap 2023 Leaf-Off High-Resolution Orthophoto of Cary Quadrangle West",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-86.91945,40.43190,-86.91855,40.43295&bboxSR=4326&size=1200,1400&imageSR=4326&format=jpg&f=image",
+      "author": "State of Indiana Geographic Information Office",
+      "license": "Public domain / IndianaMap open state geospatial data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "crs": "EPSG:4326 export from EPSG:3857 Web Mercator service",
+      "faces_and_features": [
+        "Complete roof geometry: main N-S ridge, North/Center/South E-W cross-gables, 12 hipped dormers (6 West, 6 East), 2 East-slope recessed mechanical wells, 4 triple-pot chimneys",
+        "North Gable End slight-oblique view confirming 3 window columns (single | coupled | single) across 1F-3F",
+        "Site & approaches: West Russell St central entrance walk & steps (v=0), East courtyard North & South entrance walks (v=+8.2m, v=-8.2m), North Tower Dr parking/walk, South loading dock court, basement window areaway wells"
+      ],
+      "viewpoint": {
+        "view_id": "V03",
+        "position_campus_xy_m_approx": [
+          -447.3,
+          660.0
+        ],
+        "camera_height_m_approx": 1200.0,
+        "heading_deg_approx": 180.0,
+        "perspective": "near_nadir_north_ortho",
+        "distance_m_approx": 1205.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_03_indiana_2023_orthophoto_cqw.jpg",
+      "saved_resolution": [
+        1200,
+        1400
+      ],
+      "saved_bytes": 161039,
+      "saved_sha256": "c49eb21850e263e4ac509da36fff04f742ec0b659b92aa50a8ee4f79fcbe937a",
+      "raw_resolution": [
+        1200,
+        1400
+      ],
+      "raw_sha256": "08ccd5750b05b791b2639fd6ae893e0e32c6d162a73e7ad5466672e17f7f8206"
+    },
+    {
+      "id": "S04",
+      "title": "IndianaMap 2018 Leaf-Off Statewide Orthophoto of Cary Quadrangle West",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-86.91945,40.43190,-86.91855,40.43295&bboxSR=4326&size=1200,1400&imageSR=4326&format=jpg&f=image",
+      "author": "State of Indiana Geographic Information Office",
+      "license": "Public domain / IndianaMap open state geospatial data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2018 (leaf-off, contemporaneous with 2018 3DEP LiDAR)",
+      "crs": "EPSG:4326 export",
+      "faces_and_features": [
+        "True nadir roof plan corroborating 12 dormers, 3 cross-gables, 4 chimneys, 2 East roof mechanical wells, West Russell St central stair, and warm brown-charcoal variegated roof slate tone under direct sun"
+      ],
+      "viewpoint": {
+        "view_id": "V04",
+        "position_campus_xy_m_approx": [
+          -447.3,
+          556.8
+        ],
+        "camera_height_m_approx": 1500.0,
+        "heading_deg_approx": 0.0,
+        "perspective": "nadir_ortho",
+        "distance_m_approx": 1500.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_04_indiana_2018_orthophoto_cqw.jpg",
+      "saved_resolution": [
+        1200,
+        1600
+      ],
+      "saved_bytes": 192340,
+      "saved_sha256": "a58b253e1532d99dda1d9df0ced77aadb72e3b362333a118b748626c94cbd6b0",
+      "raw_resolution": [
+        1200,
+        1600
+      ],
+      "raw_sha256": "771176f957b77aeea9bb83d1bbd1cf255f951942bccfe6c25f3dac7d8880a761"
+    },
+    {
+      "id": "S05",
+      "title": "Esri World Imagery Zoom-19 Mosaic Covering CQW, N Russell St, and Ford Dining Court",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197659/135558",
+      "author": "Maxar / Earthstar Geographics / GIS User Community",
+      "license": "Esri World Imagery terms of use (campus research tile mosaic via tools/tiles.py)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "leaf-off recent aerial capture",
+      "crs": "Web Mercator z19 tiles mapped to project campus XY",
+      "faces_and_features": [
+        "Roof plan, chimney shadows, N Russell St curb/crosswalk geometry, Ford Dining Court across street, CQNW & CQS courtyard context"
+      ],
+      "viewpoint": {
+        "view_id": "V05",
+        "position_campus_xy_m_approx": [
+          -447.3,
+          556.8
+        ],
+        "camera_height_m_approx": 1500.0,
+        "heading_deg_approx": 0.0,
+        "perspective": "nadir_ortho",
+        "distance_m_approx": 1500.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_05_esri_world_imagery_z19_cqw.jpg",
+      "saved_resolution": [
+        512,
+        768
+      ],
+      "saved_bytes": 86838,
+      "saved_sha256": "5f0620a8607f0adaff47ae33a520f97ca4c5d8ca6fef4c291c3794833f70802f",
+      "raw_resolution": [
+        512,
+        768
+      ],
+      "raw_sha256": "e4cbd9368f3379474dda09ef5551321578f6d4d6a5257c89af90da8e6a7102b2"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue News Service 2004 Exterior Photograph of Ford Dining Court with CQW West Facade Background",
+      "provider": "Purdue University News Service / Purdue Libraries e-Archives (pbuildings:2726)",
+      "url": "https://www.purdue.edu/uns/images/+2004/foodcourt-ext.jpg",
+      "archive_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2726/",
+      "author": "Purdue University News Service (Dave Umberger)",
+      "license": "Purdue University News Service press release media",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2004 (opening of Fred and Mary Ford Dining Court)",
+      "faces_and_features": [
+        "West (N Russell St) elevation partial eye-level view on far right edge: Indiana limestone ashlar basement plinth w/ basement window, 1F-3F red brick wall w/ plain dark-framed sash window column, limestone corner quoins of projecting South Cross-Gable / mid-wing bay, hipped slate dormer, and variegated slate roof"
+      ],
+      "viewpoint": {
+        "view_id": "V06",
+        "position_campus_xy_m_approx": [
+          -535.0,
+          482.0
+        ],
+        "camera_height_m_approx": 1.7,
+        "heading_deg_approx": 58.0,
+        "perspective": "ground_eye_level_wsw",
+        "distance_m_approx": 102.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_06_purdue_news_2004_ford_ext_cqw_west.jpg",
+      "saved_resolution": [
+        1800,
+        1170
+      ],
+      "saved_bytes": 441176,
+      "saved_sha256": "4d1d7df298165e41438a458a83eef78d1838ef07c4ffce5d828992a93a20b581",
+      "raw_resolution": [
+        1800,
+        1170
+      ],
+      "raw_sha256": "3ab08e59a451d46f3a924153cabbf3b32f86b646f693b4a4318d1594351bdf34"
+    },
+    {
+      "id": "S07",
+      "title": "Cary Quadrangle Collegiate Gothic Masonry, Quoins, Slate & Chimney Palette Reference (Julian Herzog 2016)",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cary_Quad_Purdue_University_2016_02.jpg",
+      "direct_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cary_Quad_Purdue_University_2016_02.jpg",
+      "author": "Julian Herzog",
+      "license": "CC BY 4.0",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2016-08-14",
+      "faces_and_features": [
+        "Close daylight material calibration of Walter Scholer's 1937-1940 Cary Quadrangle masonry specification (depicting adjacent CQS): variegated red-brown Collegiate Gothic running-bond brick, warm buff Indiana limestone ashlar & alternating corner/window quoins, dark bronze/olive window frames, variegated brown-green-charcoal roof slate, and cylindrical red-terracotta chimney pots"
+      ],
+      "viewpoint": {
+        "view_id": "V07",
+        "position_campus_xy_m_approx": [
+          -362.0,
+          432.0
+        ],
+        "camera_height_m_approx": 1.7,
+        "heading_deg_approx": 350.0,
+        "perspective": "ground_eye_level_south_context",
+        "distance_m_approx": 150.0
+      },
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_07_wikimedia_2016_cary_masonry_palette.jpg",
+      "saved_resolution": [
+        1920,
+        1220
+      ],
+      "saved_bytes": 583092,
+      "saved_sha256": "38eea262b0ac475f952f2e0b190850658e5c3247a98534becb3ffa082d20a299",
+      "raw_resolution": [
+        5544,
+        3524
+      ],
+      "raw_sha256": "a0732a739579bbb762b9258168b13c0f6dadffc7fc2d1d8522e5cd718cbf0d39"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue Campus GIS Official Building Polygon FID 60 (CQW) & 2023 Orthophoto Structural Overlay",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer Layer 0, FID 60)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/60?f=pjson",
+      "geojson_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/sources/purdue_cqw_fid60_wgs84.geojson",
+      "geojson_sha256": "237bf26da79f30080094b67e3dba116c73948c2a9f11cb60ed9aa4174ac48a87",
+      "author": "Purdue University Facilities / Campus GIS",
+      "license": "Public ArcGIS REST FeatureServer",
+      "retrieval_date": "2026-10-26 (verified 2026-12-09)",
+      "capture_date": "undated CAD/photogrammetric campus survey",
+      "crs": "EPSG:3857 -> EPSG:4326 -> repository campus meters",
+      "faces_and_features": [
+        "129-vertex footprint defining exact 84.430 m x 12.796 m (277 ft x 42 ft) structural masonry core, 0.419 m (16.5 in) cross-gable projections, 0.317 m (12.5 in) mid-wing projections, recessed North Gable portal (v=+42.215->+41.898m), recessed splayed West Russell St portal (v=-1.295..+1.295m, u_c=-6.817->-6.461m), and exact window-column centerlines via 0.965-1.219 m basement window areaway curbs"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_08_cqw_gis_fid60_2023_ortho_overlay.jpg",
+      "saved_resolution": [
+        1200,
+        1400
+      ],
+      "saved_bytes": 187126,
+      "saved_sha256": "6579adf072afe3561f66d4a9168c059e4ee3d20a1e2808ed879e51795edce8e9",
+      "raw_resolution": [
+        1200,
+        1400
+      ],
+      "raw_sha256": "0217544a55351465831efede3870668ebacac75738467002e4d31ad78d0eb10d"
+    },
+    {
+      "id": "S09",
+      "title": "Indiana 2018 3DEP Statewide LiDAR 5-ft NDHM Tile (in2018_29951885_12_ndhm.tif) & CQW Profile",
+      "provider": "Indiana Geographic Information Office / Purdue Geospatial Data Science Lab / USGS 3DEP",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "raw_tif_sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain government LiDAR derivative",
+      "retrieval_date": "2026-12-09 (from repo audit/cary_quadrangle_east_cqe_230c813/sources/in2018_29951885_12_ndhm.tif)",
+      "capture_date": "2018",
+      "crs": "EPSG:2968 NAD83(HARN) / Indiana West (ftUS), 5.0 ftUS grid converted by 1200/3937 m/ftUS",
+      "faces_and_features": [
+        "495 interior roof elevation samples: main N-S ridge median 16.02 m, Central cross-gable ridge median 15.97 m, North/South cross-gable ridges ~14.0-15.0 m, eave margin min 11.45 m, 4 chimney peaks at v=+41.8m (17.72m), v=+6.0m (17.86m), v=-6.2m (18.96m), v=-42.0m (19.80m above sunken south loading court)"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_09_cqw_lidar_2018_ndhm_profile.jpg",
+      "saved_resolution": [
+        1000,
+        1100
+      ],
+      "saved_bytes": 127052,
+      "saved_sha256": "dd02b375456a620d1923f333ad1d877efea639ff5b140b733f1ff76e921bf4fd",
+      "raw_resolution": [
+        1000,
+        1100
+      ],
+      "raw_sha256": "90fbd0afc86be7fed23783d7513ef2681fa487e941a82bac2d254aa040a5ebcd"
+    },
+    {
+      "id": "S10",
+      "title": "SchoolDesigns / American School & University Portfolio: Cary Quadrangle West Renovation (2003/2005)",
+      "provider": "SchoolDesigns.com (American School & University Educational Interiors Showcase 2005)",
+      "url": "https://schooldesigns.com/Projects/purdue-university-cary-quadrangle-west/",
+      "author": "Rowland Design / Scholer Corporation",
+      "license": "Published architectural portfolio (contact sheet retained for interior-evidence record)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Completed August 2003; published August 2005",
+      "faces_and_features": [
+        "Documents 56,322 sq.ft., $8,903,026 common-area & interior renovation by Rowland Design with Scholer Corp.; 4 interior photos (508asu112a..d) showing basement lounge translucent glass partition, cylindrical columns, tile/carpet flooring, laundry machines, and interior view of 3-bay rectangular basement plinth windows"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/second_pass/sources/src_10_schooldesigns_2003_cqw_interiors.jpg",
+      "saved_resolution": [
+        860,
+        720
+      ],
+      "saved_bytes": 99655,
+      "saved_sha256": "c3e5c7584c2edeef807c02acc147b422cd850338f078e403f253aa392a1119b8",
+      "raw_resolution": [
+        860,
+        720
+      ],
+      "raw_sha256": "cb697672d6b8452684b34be5b5a53bb823fd0357c2c4b5ca6ba590510a3a0a19"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue Campus Facilities & Buildings Historic Database Record 10 (CQW Textual History & Mistagged Photo Warning)",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/10",
+      "local_path": "audit/massing_cary_quadrangle_west_cqw_3d47a7d/sources/purdue_historic_building_10_record.json",
+      "saved_sha256": "7fa07b923a459064d2721a706a4d5b243724a7726ce85ff3e638e773995cbc34",
+      "author": "Purdue University Archives and Special Collections",
+      "license": "Purdue University Archives public database record",
+      "retrieval_date": "2026-10-26",
+      "capture_date": "1937-1938 construction record; 2002 renovation record",
+      "faces_and_features": [
+        "Authoritative historical metadata: built 1937-1938 as 3rd Cary building (originally for 155 students), 59,036 gross sq.ft., architect Scholer Corporation, contractor Kemmer Construction Co., remodeled 2002-2003 ($9,945,000, Scholer Corp. / Kettelhut Construction). WARNING: attached images 180-182 depict CQS, NOT CQW."
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "S12",
+      "title": "Sibling Verified Dossier: Cary Quadrangle East (CQE, Rank 73, Verified 10.0/10)",
+      "provider": "PurdueBlender Repository (research/second_pass/buildings/cary_quadrangle_east_cqe_230c813/README.md)",
+      "url": "research/second_pass/buildings/cary_quadrangle_east_cqe_230c813/README.md",
+      "local_path": "research/second_pass/buildings/cary_quadrangle_east_cqe_230c813/README.md",
+      "author": "PurdueBlender Second-Pass Research/Modeling",
+      "license": "Repository internal verified reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-08",
+      "faces_and_features": [
+        "Architectural sibling calibration for Scholer's N-S Cary flank typology (identical 12.80 m / 42 ft core width, identical 14.28 m central cross-gable, identical 6.05 m mid-wing coupled bays, identical 8.79 m end cross-gables, identical eave Z=10.72m / ridge Z=15.85m / chimney Z=18.45m, while highlighting CQW-specific differences: 84.43m vs 81.99m length with 2-window end bays, West central portal + twin East flanking courtyard portals, and South walk-out loading dock)"
+      ],
+      "viewpoint": null
+    }
+  ]
+}
