@@ -1,0 +1,254 @@
+{
+  "building_id": "massing_veterinary_animal_isolation_building_2_ebb4142",
+  "building_name": "Veterinary Animal Isolation Building 2 (VA2, 400 S. University St., R155)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
+  "asset_sha256": "497684f9f31e4a300f2f5430fadd7f1f689b5d2f5a34b0fe05d97cd1cf54ab3c",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-09T00:34:00Z",
+  "score": 9.05,
+  "exterior_score": 9.05,
+  "interior_score": 6.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 2.85,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_05_east_elev.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_06_west_elev.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_09_east_entry_plaque_close.png"
+      ],
+      "deductions": [
+        "-0.15: East and West elevation shots (ext_05, ext_06) are framed too tightly, cropping off both North/South corner bays, downspouts, and the East entry; East staff entry door (ext_09) lacks a crisp metal threshold strip and exterior door closer/hardware relief."
+      ]
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.4,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_07_south_entry_close.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_08_north_receiving_close.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_09_east_entry_plaque_close.png"
+      ],
+      "deductions": [
+        "-0.10: East entry wall sconce (ext_09) is a flat blank glowing white square tile without a dark-bronze fixture housing/hood, and safety bollards have flat sharp cylinder tops rather than rounded dome caps."
+      ]
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_01_se_hero.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_03_nw_hero.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_10_roof_ortho.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.05,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_01_se_hero.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_07_south_entry_close.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_08_north_receiving_close.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_09_east_entry_plaque_close.png"
+      ],
+      "deductions": [
+        "-0.30: Foundation shrubs inside the 4 white concrete planter boxes (ext_07, ext_08) read as clustered smooth matte-green balls/grapes lacking fine organic leafy foliage texture.",
+        "-0.15: Bare glowing white square tile sconce (ext_09) and flat un-jointed concrete walkway apron."
+      ]
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 0.75,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_01_se_hero.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_05_east_elev.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_06_west_elev.png"
+      ],
+      "deductions": [
+        "-0.25: Tightly cropped East/West elevation renders (ext_05, ext_06), small context ground plane leaving a dark-blue dropoff edge in ext_01..04, and rubber-ball planter shrubs."
+      ]
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 2.25,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_02_south_vestibule_gowning.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_03_shelter_restroom.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_04_iso101_poultry.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_10_north_receiving_storage.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_12_l2_hvac_interstitial.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/plan_01_l1_occupied.png"
+      ],
+      "deductions": [
+        "-0.30: Raw vertical dark brick gap/slit rises above the left locker to the ceiling in int_02; giant missing wall-tile patch exposes bare drywall behind the toilet in int_03; dark ceiling-wall slit and raw exterior brick door-jamb bleed appear in int_10.",
+        "-0.25: Floor trench drains in int_04, int_06, and int_08 are flat blank solid gray strips without grate slots, and the L2 catwalk in int_12 is a smooth glossy gray plank instead of galvanized bar/diamond-plate grating.",
+        "-0.20: NE stairwell room is very dark in plan_01_l1_occupied.png, and low horizontal red/green process pipes cut straight across the AHU pressure-gauge plaque and yellow handrail in int_12."
+      ]
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 2.2,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_01_corridor_biosecurity.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_04_iso101_poultry.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_09_iso106_autoclave_wash.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_10_north_receiving_storage.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_11_clinician_bas_office.png"
+      ],
+      "deductions": [
+        "-0.35: CAUTION • BIOHAZARD wall sign in ISO 101 (int_04, also visible through corridor door glass in int_01) is horizontally mirrored backwards ('DRAZAHIOB • NOITUAC').",
+        "-0.25: North Receiving Airlock (int_10) is nearly barren (flat square floor scale without display column, bare walls, feed storage barely visible) and BAS Office (int_11) desk lacks keyboard, mouse, phone, drawers, and file cabinet.",
+        "-0.20: Autoclave/Cage-Wash view (int_09) has its entire left third obstructed by a huge blank gray equipment corner and two thick vertical pipes."
+      ]
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 1.15,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_02_south_vestibule_gowning.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_03_shelter_restroom.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_04_iso101_poultry.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_05_iso102_rodent_ivc_bsc.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_06_iso103_swine_pens.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_07_iso104_vet_lab.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_08_iso105_ruminant_pens.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_09_iso106_autoclave_wash.png"
+      ],
+      "deductions": [
+        "-0.30: Vet Prep/Diagnostic Lab (int_07) has a monolithic flat blue counter slab with zero cabinet doors, drawers, pulls, or toe-kick, bare walls, empty exam table, and overly primitive centrifuge/microscope shapes.",
+        "-0.25: Swine (int_06) and Small Ruminant (int_08) pens are sparse with floating plain matte-tan bricks for feed/forage troughs, plain gray wall boxes, and floating vertical wire lines.",
+        "-0.15: Solid blank red cubes represent the biohazard bin (int_02) and first-aid kit (int_03); poultry isolator glove ports (int_04) look like flat white disks on cones.",
+        "-0.15: Class II BSC work surface (int_05) is completely empty, and lab/office chairs across int_05, int_07, and int_11 have razor-sharp flat rectangular slab backrests."
+      ]
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 1.15,
+      "citations": [
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_02_south_vestibule_gowning.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_03_shelter_restroom.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_07_iso104_vet_lab.png",
+        "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_12_l2_hvac_interstitial.png"
+      ],
+      "deductions": [
+        "-0.30: Level 2 HVAC Interstitial ceiling (int_12) is a pitch-black featureless void lacking visible corrugated steel roof decking, open-web steel bar-joist chords, and subtle upper fill bounce.",
+        "-0.30: Unarticulated flat box primitives across int_02, int_03, int_07, int_08, and int_09 (monolithic blue lab base, blank red cubes, bare autoclave box, miter-cracked stainless sink corners).",
+        "-0.25: Bare drywall walls across multiple suites lack upper lab cabinetry, washdown hose reels, whiteboards, safety signage, and PPE dispensers."
+      ]
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/fresh_open_check.json",
+    "research_dossier": "research/second_pass/buildings/massing_veterinary_animal_isolation_building_2_ebb4142/README.md",
+    "sha256_verified_on_disk": "497684f9f31e4a300f2f5430fadd7f1f689b5d2f5a34b0fe05d97cd1cf54ab3c",
+    "blend_size_bytes": 1015324,
+    "blend_mtime": "2026-12-08T16:18:18-08:00",
+    "renders_dt_seconds_range": [
+      25.8,
+      242.2
+    ],
+    "stale_renders_predating_blend": 0,
+    "mesh_count": 17,
+    "verts": 32624,
+    "faces": 31408,
+    "materials": 60,
+    "packed_images": 9,
+    "unpacked_images": 0,
+    "lights_count": 34,
+    "bad_visible_lights": 0,
+    "cameras": 0,
+    "fonts": 0,
+    "strays": 0,
+    "external_libs": 0,
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "glazing_ext_total": 27,
+    "glazing_blocked_count": 0,
+    "pass_all": true
+  },
+  "reviewed_views": [
+    "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_01_se_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_02_sw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_03_nw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_04_ne_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_05_east_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_06_west_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_07_south_entry_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_08_north_receiving_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_09_east_entry_plaque_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/ext_10_roof_ortho.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_01_corridor_biosecurity.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_02_south_vestibule_gowning.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_03_shelter_restroom.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_04_iso101_poultry.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_05_iso102_rodent_ivc_bsc.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_06_iso103_swine_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_07_iso104_vet_lab.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_08_iso105_ruminant_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_09_iso106_autoclave_wash.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_10_north_receiving_storage.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_11_clinician_bas_office.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/int_12_l2_hvac_interstitial.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/plan_01_l1_occupied.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r01/renders/plan_02_l2_interstitial.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Rubber-ball planter shrubs, flat wall sconce tile, flat bollard caps & cropped East/West elevation shots",
+      "details": "(a) Upgrade the 4 concrete planter shrubs (ext_07, ext_08) from smooth rubber-ball clusters to fine multi-frond/organic dark-evergreen foliage; (b) replace the flat blank glowing white square wall sconce next to the East door (ext_09) with a dark-bronze architectural wall-pack housing + diffuser lens, round the yellow bollard tops with dome caps, and add a metal door threshold + concrete expansion joints on the site apron; (c) widen ext_05_east_elev and ext_06_west_elev camera framing so the full 38 m facades (both ends, downspouts, East entry) are uncropped, and enlarge the temporary Audit_Ground plane so ext_01..04 don't show a dark-blue dropoff horizon."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Mirrored backwards biohazard sign (int_04), raw brick/tile wall gaps (int_02, int_03, int_10) & dark NE stairwell (plan_01)",
+      "details": "(a) Flip the UVs on the CAUTION • BIOHAZARD wall sign in ISO 101 (int_04 — currently reads backwards 'DRAZAHIOB • NOITUAC', also visible through corridor door glazing in int_01) and verify left-to-right text on all interior signs; (b) seal the vertical dark raw-brick gap rising above the left blue locker to the ceiling in int_02; (c) complete the missing upper wall tile/CMU finish on the back-left corner behind the toilet in int_03; (d) seal the upper-left ceiling-wall slit and raw exterior brick door-jamb edge in int_10; (e) illuminate the dark NE stairwell room visible in plan_01_l1_occupied.png."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Primitive blank box props across Gowning (int_02), Restroom (int_03), Poultry (int_04), Rodent (int_05) & Pens (int_06, int_08)",
+      "details": "(a) In int_02, replace the solid blank red cube with a stepped biohazard waste hamper (hinged flip lid, foot pedal, decal), add locker louvers/number plates, remove/reposition the stray yellow strip under the bench, and frame/detail the decon shower (rod, curtain, showerhead); (b) in int_03, add a crisp white cross & latch to the blank red first-aid kit, eliminate the stainless sink miter cracks + add drain/P-trap plumbing below, thicken chrome ADA grab bars, and show the Sloan flushometer + toilet seat contrast; (c) replace blank flat gray ribbon floor drains in int_04/int_06/int_08 with slotted stainless trench grates; (d) detail the poultry isolator glove ports/sleeves/feeders in int_04, stock the Class II BSC work area in int_05 (pipette rack, tube rack, sash handle, control display), and replace floating tan bricks & bare boxes in int_06/int_08 with slatted pen decks, real stainless feed hoppers/waterers, wall-mounted hay racks w/ textured forage, and coiled washdown hose reels."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Monolithic Vet Lab counter (int_07), obstructed Autoclave view (int_09), barren Receiving (int_10) & sparse BAS Office (int_11)",
+      "details": "(a) In int_07, articulate the monolithic blue counter with inset cabinet doors, drawers, stainless pulls & recessed toe-kick, add upper wall cabinets/supply shelves + framed whiteboard, detail the centrifuge/microscope & dress the surgical exam table w/ stainless instrument tray; (b) in int_09, shift the camera clear of the foreground blocking equipment corner/pipes and enrich the autoclave w/ chamber seal gasket, radial locking wheel/bars, steam gauges & rolling stainless cage rack cart; (c) in int_10, add a digital readout column on the floor weigh-scale, wall washdown hose reel, receiving clipboard desk, and visible stacked feed/bedding pallets; (d) in int_11, add keyboard, mouse, phone, binders, desk pedestal drawers & wall file cabinet; (e) replace razor-sharp flat rectangular chair backrests across int_05, int_07, and int_11 with contoured curved ergonomic studio/lab chairs."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Level 2 HVAC Interstitial catwalk grating, pitch-black ceiling void & pipe-vs-plaque overlap (int_12)",
+      "details": "(a) Give the L2 catwalk deck a galvanized diamond-plate / perforated bar-grating material instead of a smooth glossy gray plank; (b) illuminate/texture the pitch-black overhead ceiling with visible galvanized corrugated roof decking and open-web steel bar-joist chords; (c) raise the left red/green process water pipes onto overhead trapeze hangers clear of the yellow handrail and AHU Magnehelic gauge plaque."
+    }
+  ],
+  "uncertainties": [
+    "No public street-level photos exist for VA2 (interior campus veterinary precinct); exterior proportions, recessed N/S alcoves, two-tone EPDM roof, NW chiller, and exhaust stacks are verified from high-resolution Esri aerial imagery (2026-10-26) and Purdue GIS FID 942, while the 2-floor occupied + HVAC interstitial program is verified from the official Purdue OEP Building Emergency Plan."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": false,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
