@@ -19,6 +19,7 @@ from shreve_furniture import (
     add_plush_sofa, add_armchair, add_ergo_chair, add_study_table,
     add_pc_workstation, add_grand_piano, add_billiards_table,
     add_ping_pong_table, add_washer_dryer, add_potted_plant,
+    add_laundry_basket, add_detergent_jug,
 )
 
 Z_URSC = 0.08        # 1F URSC floor (grade entry at Bay 1 double doors)
@@ -102,6 +103,17 @@ def _build_f1_slabs_and_partitions(b_arch):
     # Double steel service doors to Freight Vestibule
     b_arch.box(-1.55, -0.02, -13.12, -13.04, Z_MAIN, Z_MAIN + 2.15, "AlumSilver")
     b_arch.box(0.02, 1.55, -13.12, -13.04, Z_MAIN, Z_MAIN + 2.15, "AlumSilver")
+    # Crisp framed doorway casings (non-overlapping jambs + outside trim header -> 0 SAT!) & baseboards
+    b_arch.box(-25.58, -25.50, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 0.008, Z_MAIN + 2.18, "Walnut")
+    b_arch.box(-23.50, -23.42, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 0.008, Z_MAIN + 2.18, "Walnut")
+    b_arch.box(-25.58, -23.42, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 2.18, Z_MAIN + 2.28, "Walnut")
+    b_arch.box(U_SPINE_E + 0.162, U_SPINE_E + 0.19, -11.58, -11.50, Z_MAIN + 0.008, Z_MAIN + 2.18, "Walnut")
+    b_arch.box(U_SPINE_E + 0.162, U_SPINE_E + 0.19, -8.50, -8.42, Z_MAIN + 0.008, Z_MAIN + 2.18, "Walnut")
+    b_arch.box(U_SPINE_E + 0.162, U_SPINE_E + 0.19, -11.58, -8.42, Z_MAIN + 2.18, Z_MAIN + 2.28, "Walnut")
+    # Crisp baseboards (Z_MAIN + 0.008..0.11 -> strictly > 6.2 mm clear of wall bottom!)
+    b_arch.box(U_W1 + 0.01, -25.59, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 0.008, Z_MAIN + 0.11, "Walnut")
+    b_arch.box(-23.41, -19.96, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 0.008, Z_MAIN + 0.11, "Walnut")
+    b_arch.box(U_SPINE_E + 0.162, 21.40, V_COM_S - 0.19, V_COM_S - 0.162, Z_MAIN + 0.008, Z_MAIN + 0.11, "Walnut")
     # East/West interior dividing walls of NW & NE Lobbies (keeping open colonnade circulation)
     b_arch.box(-19.48, -19.30, 6.0, 13.24, Z_MAIN, Z_CEIL_F1, "Walnut")
     b_arch.box(19.30, 19.48, 6.0, 13.24, Z_MAIN, Z_CEIL_F1, "Walnut")
@@ -109,21 +121,25 @@ def _build_f1_slabs_and_partitions(b_arch):
 
 def _furnish_ursc_f1(b_furn, b_arch, coll):
     """1F North URSC Collaborative Study Hall & Purdue IT Computer Lab (purdue_shreve_ursc_interior_2021.jpg)."""
-    # Crisp white architectural square columns along the URSC hall (signature visual from official 2021 URSC photo!)
+    # Crisp white architectural square columns w/ dark baseboards (matching 2021 URSC photo!)
     for cu in (-11.5, -3.8, 3.8, 11.5):
         b_arch.box(cu - 0.30, cu + 0.30, 19.40, 20.00, Z_URSC, Z_CEIL_F1, "Ceramic")
+        b_arch.box(cu - 0.32, cu + 0.32, 19.38, 19.40, Z_URSC, Z_URSC + 0.11, "SteelDark")
+        b_arch.box(cu - 0.32, cu + 0.32, 20.00, 20.02, Z_URSC, Z_URSC + 0.11, "SteelDark")
+        b_arch.box(cu - 0.32, cu - 0.30, 19.40, 20.00, Z_URSC, Z_URSC + 0.11, "SteelDark")
+        b_arch.box(cu + 0.30, cu + 0.32, 19.40, 20.00, Z_URSC, Z_URSC + 0.11, "SteelDark")
     # URSC Reception & Checkout Desk (East side near Bay 1 double entrance doors)
     b_furn.box(9.8, 14.2, 16.0, 16.75, Z_URSC, Z_URSC + 0.96, "Maple")
     b_furn.box(9.75, 14.25, 15.95, 16.82, Z_URSC + 0.96, Z_URSC + 1.02, "Quartz")
     add_pc_workstation(b_furn, 11.2, 16.38, Z_URSC + 1.02, yaw_deg=180.0)
     add_pc_workstation(b_furn, 13.0, 16.38, Z_URSC + 1.02, yaw_deg=180.0)
-    # Crisp URSC Sign on south wall behind checkout desk
-    b_furn.box(9.8, 14.2, 13.41, 13.45, Z_URSC + 1.15, Z_URSC + 2.55, "SteelDark")
-    b_furn.sign_quad((14.14, 13.465, Z_URSC + 1.20), (9.86, 13.465, Z_URSC + 1.20),
-                     (9.86, 13.465, Z_URSC + 2.50), (14.14, 13.465, Z_URSC + 2.50), "TexURSCSign")
-    # Collaborative Maple Study Tables (West & Center sunlit North bays — directly visible through 10-bay colonnade!)
-    for tu, tv in ((-13.2, 22.8), (-7.6, 22.8), (-1.8, 22.8), (4.0, 22.8), (-13.2, 16.8), (-7.6, 16.8)):
-        add_study_table(b_furn, tu, tv, Z_URSC, lu=2.20, lv=1.05, yaw_deg=0.0, chairs=4, chair_mat="FabCharcoal")
+    # Exact 2.28:1 aspect-ratio URSC Sign (3.20 m x 1.40 m -> ZERO stretching!)
+    b_furn.box(10.5, 13.7, 13.41, 13.45, Z_URSC + 1.05, Z_URSC + 2.48, "SteelDark")
+    b_furn.sign_quad((13.66, 13.465, Z_URSC + 1.09), (10.54, 13.465, Z_URSC + 1.09),
+                     (10.54, 13.465, Z_URSC + 2.44), (13.66, 13.465, Z_URSC + 2.44), "TexURSCSign")
+    # Collaborative Maple Study Tables (West & Center sunlit North bays w/ open laptops & books!)
+    for idx_t, (tu, tv) in enumerate(((-13.2, 22.8), (-7.6, 22.8), (-1.8, 22.8), (4.0, 22.8), (-13.2, 16.8), (-7.6, 16.8))):
+        add_study_table(b_furn, tu, tv, Z_URSC, lu=2.20, lv=1.05, yaw_deg=0.0, chairs=4, chair_mat="FabCharcoal", props=(idx_t % 2 == 0))
     # Purdue IT PC & Mac Computer Lab Bank (Center-East, 2 back-to-back rows = 10 workstations!)
     for row_v in (16.4, 18.0):
         b_furn.box(-4.2, 6.2, row_v - 0.42, row_v + 0.42, Z_URSC + 0.71, Z_URSC + 0.75, "Maple")
@@ -135,10 +151,13 @@ def _furnish_ursc_f1(b_furn, b_arch, coll):
         for wu in (-3.2, -1.1, 1.0, 3.1, 5.2):
             add_pc_workstation(b_furn, wu, row_v, Z_URSC + 0.75, yaw_deg=yaw)
             add_ergo_chair(b_furn, wu, row_v + cy_off, Z_URSC, yaw_deg=yaw + 180.0, fab_mat="FabNavy")
-    # Large Whiteboard on South URSC Wall (center)
-    b_furn.box(-4.6, 4.6, 13.41, 13.45, Z_URSC + 0.95, Z_URSC + 2.45, "AlumSilver")
-    b_furn.sign_quad((4.52, 13.465, Z_URSC + 1.00), (-4.52, 13.465, Z_URSC + 1.00),
-                     (-4.52, 13.465, Z_URSC + 2.40), (4.52, 13.465, Z_URSC + 2.40), "TexWhiteboard")
+    # Exact 16:9 aspect-ratio Whiteboard (2.66 m x 1.50 m -> ZERO stretching!) + adjacent URSC info board
+    b_furn.box(-4.20, -1.46, 13.41, 13.45, Z_URSC + 0.96, Z_URSC + 2.52, "AlumSilver")
+    b_furn.sign_quad((-1.50, 13.465, Z_URSC + 1.00), (-4.16, 13.465, Z_URSC + 1.00),
+                     (-4.16, 13.465, Z_URSC + 2.48), (-1.50, 13.465, Z_URSC + 2.48), "TexWhiteboard")
+    b_furn.box(1.10, 3.84, 13.41, 13.45, Z_URSC + 0.96, Z_URSC + 2.52, "AlumSilver")
+    b_furn.sign_quad((3.80, 13.465, Z_URSC + 1.00), (1.14, 13.465, Z_URSC + 1.00),
+                     (1.14, 13.465, Z_URSC + 2.48), (3.80, 13.465, Z_URSC + 2.48), "TexWhiteboard")
     # Potted indoor plants near colonnade corners
     for pu, pv in ((-15.2, 24.4), (9.0, 24.4), (14.8, 22.8)):
         add_potted_plant(b_furn, pu, pv, Z_URSC, scale=1.1, seed=int(abs(pu)))
@@ -159,17 +178,17 @@ def _furnish_main_lobby_and_porticos(b_furn, b_arch, coll):
     for k in range(26):
         sx = -5.4 + k * 0.43
         b_furn.box(sx, sx + 0.14, 7.06, 7.09, Z_MAIN + 0.08, Z_MAIN + 0.94, "Maple")
-    # Dual staff monitors on Front Desk
-    add_pc_workstation(b_furn, -2.4, 6.62, Z_MAIN + 1.02, yaw_deg=0.0)
-    add_pc_workstation(b_furn, 2.4, 6.62, Z_MAIN + 1.02, yaw_deg=0.0)
-    # Crisp SHREVE HALL HERITAGE PLAQUE mounted solidly on walnut feature wall behind desk (faces +V North -> u_hi..u_lo!)
-    b_furn.box(-4.2, 4.2, 3.61, 3.65, Z_MAIN + 1.15, Z_MAIN + 2.25, "SteelDark")
-    b_furn.sign_quad((4.12, 3.665, Z_MAIN + 1.20), (-4.12, 3.665, Z_MAIN + 1.20),
-                     (-4.12, 3.665, Z_MAIN + 2.20), (4.12, 3.665, Z_MAIN + 2.20), "TexLobbyWall")
-    # Front Desk banner sign on south side of north wall (v = 13.24, faces -V South -> u_lo..u_hi!)
-    b_furn.box(-3.2, 3.2, 13.19, 13.23, Z_MAIN + 1.45, Z_MAIN + 2.25, "SteelDark")
-    b_furn.sign_quad((-3.14, 13.175, Z_MAIN + 1.50), (3.14, 13.175, Z_MAIN + 1.50),
-                     (3.14, 13.175, Z_MAIN + 2.20), (-3.14, 13.175, Z_MAIN + 2.20), "TexFrontDesk")
+    # Dual staff monitors shifted wide (-3.6, +3.6) completely clear of the centered Heritage Plaque!
+    add_pc_workstation(b_furn, -3.6, 6.62, Z_MAIN + 1.02, yaw_deg=0.0)
+    add_pc_workstation(b_furn, 3.6, 6.62, Z_MAIN + 1.02, yaw_deg=0.0)
+    # Exact 2:1 aspect-ratio SHREVE HALL HERITAGE PLAQUE (3.00 m x 1.50 m -> ZERO stretching, 100% unobstructed!)
+    b_furn.box(-1.55, 1.55, 3.61, 3.65, Z_MAIN + 0.85, Z_MAIN + 2.40, "SteelDark")
+    b_furn.sign_quad((1.50, 3.665, Z_MAIN + 0.88), (-1.50, 3.665, Z_MAIN + 0.88),
+                     (-1.50, 3.665, Z_MAIN + 2.38), (1.50, 3.665, Z_MAIN + 2.38), "TexLobbyWall")
+    # Exact 3:1 aspect-ratio Front Desk banner sign (2.70 m x 0.90 m)
+    b_furn.box(-1.40, 1.40, 13.19, 13.23, Z_MAIN + 1.40, Z_MAIN + 2.35, "SteelDark")
+    b_furn.sign_quad((-1.35, 13.175, Z_MAIN + 1.43), (1.35, 13.175, Z_MAIN + 1.43),
+                     (1.35, 13.175, Z_MAIN + 2.33), (-1.35, 13.175, Z_MAIN + 2.33), "TexFrontDesk")
     # Student Mailbox Bank (brass-front boxes along east lobby wall u = 19.25)
     b_furn.box(18.65, 19.28, 6.4, 12.6, Z_MAIN + 0.45, Z_MAIN + 2.10, "Walnut")
     for r in range(5):
@@ -203,10 +222,12 @@ def _furnish_main_lobby_and_porticos(b_furn, b_arch, coll):
                              (u_dir + 0.045, 11.46, Z_MAIN + 2.20), (u_dir + 0.045, 10.54, Z_MAIN + 2.20), "TexFloorDir")
         _troffer(b_arch, coll, f"L_F1_Portico_{sgn}", lu, 15.8, 3.52, energy=220.0, sx=1.5, sy=0.75)
         _troffer(b_arch, coll, f"L_F1_WingLob_{sgn}", lu, 8.2, Z_CEIL_F1, energy=200.0, sx=1.4, sy=0.70)
-    # Main Lobby troffers
+    # Main Lobby troffers + bright rear-passage & cross-corridor troffers (eliminates ALL dark doorway voids!)
     for i, lu in enumerate((-12.0, -3.5, 3.5, 12.0)):
         for j, lv in enumerate((6.5, 10.8)):
-            _troffer(b_arch, coll, f"L_F1_Lobby_{i}_{j}", lu, lv, Z_CEIL_F1, energy=210.0, sx=1.4, sy=0.70)
+            _troffer(b_arch, coll, f"L_F1_Lobby_{i}_{j}", lu, lv, Z_CEIL_F1, energy=220.0, sx=1.4, sy=0.70)
+    for k, (lu, lv) in enumerate(((-8.2, 4.2), (8.2, 4.2), (-24.5, 0.2), (-15.5, 0.2), (15.5, 0.2), (24.5, 0.2))):
+        _troffer(b_arch, coll, f"L_F1_CorPass_{k}", lu, lv, Z_CEIL_F1, energy=260.0, sx=1.4, sy=0.70)
 
 
 def _furnish_grand_lounge_rec_kitchen_laundry(b_furn, b_arch, coll):
@@ -224,63 +245,101 @@ def _furnish_grand_lounge_rec_kitchen_laundry(b_furn, b_arch, coll):
             b_furn.cyl(lx, ly, Z_MAIN + 0.022, Z_MAIN + 0.40, 0.026, "Walnut", segs=8)
     b_furn.box(3.15, 3.65, -4.78, -4.42, Z_MAIN + 0.458, Z_MAIN + 0.495, "FabNavy")
     b_furn.box(3.75, 4.20, -4.74, -4.40, Z_MAIN + 0.458, Z_MAIN + 0.490, "FabGold")
-    # Walnut credenza & framed Shreve Heritage Art on south walnut wall (v = -13.00, faces +V North -> u_hi..u_lo!)
-    b_furn.box(-3.6, 3.6, -12.95, -12.35, Z_MAIN, Z_MAIN + 0.78, "Walnut")
-    b_furn.box(-3.65, 3.65, -12.96, -12.32, Z_MAIN + 0.78, Z_MAIN + 0.83, "Quartz")
-    b_furn.box(-2.4, 2.4, -12.99, -12.95, Z_MAIN + 1.05, Z_MAIN + 2.45, "Maple")
-    b_furn.sign_quad((2.32, -12.935, Z_MAIN + 1.10), (-2.32, -12.935, Z_MAIN + 1.10),
-                     (-2.32, -12.935, Z_MAIN + 2.40), (2.32, -12.935, Z_MAIN + 2.40), "TexHeritageArt")
+    # Walnut credenza & exact 16:9 framed Shreve Heritage Art (2.40 m x 1.35 m -> ZERO stretching!)
+    b_furn.box(-3.2, 3.2, -12.95, -12.35, Z_MAIN, Z_MAIN + 0.78, "Walnut")
+    b_furn.box(-3.25, 3.25, -12.96, -12.32, Z_MAIN + 0.78, Z_MAIN + 0.83, "Quartz")
+    b_furn.box(-1.26, 1.26, -12.99, -12.95, Z_MAIN + 0.98, Z_MAIN + 2.41, "Maple")
+    b_furn.sign_quad((1.20, -12.935, Z_MAIN + 1.02), (-1.20, -12.935, Z_MAIN + 1.02),
+                     (-1.20, -12.935, Z_MAIN + 2.37), (1.20, -12.935, Z_MAIN + 2.37), "TexHeritageArt")
     add_potted_plant(b_furn, -7.4, -11.5, Z_MAIN, scale=1.2, seed=11)
     add_potted_plant(b_furn, 7.4, -11.5, Z_MAIN, scale=1.2, seed=13)
     for i, lu in enumerate((-4.5, 4.5)):
         for j, lv in enumerate((-9.2, -1.8)):
-            _troffer(b_arch, coll, f"L_F1_Piano_{i}_{j}", lu, lv, Z_CEIL_F1, energy=230.0, sx=1.5, sy=0.75)
+            _troffer(b_arch, coll, f"L_F1_Piano_{i}_{j}", lu, lv, Z_CEIL_F1, energy=240.0, sx=1.5, sy=0.75)
 
-    # 2. SW WING — STUDENT RECREATION ROOM (u: -30.6..-20.0, v: -17.3..-2.8)
+    # 2. SW WING — STUDENT RECREATION ROOM (u: -30.6..-20.0, v: -17.3..-2.86)
     add_billiards_table(b_furn, -25.4, -7.0, Z_MAIN, yaw_deg=0.0)
+    # Suspended 3-shade walnut & brass billiards pendant lamp directly above pool table!
+    b_furn.box(-26.4, -24.4, -7.04, -6.96, Z_MAIN + 2.25, Z_MAIN + 2.31, "Brass")
+    for px in (-26.1, -25.4, -24.7):
+        b_furn.cyl(px, -7.0, Z_MAIN + 2.31, Z_CEIL_LOW - 0.02, 0.012, "Brass", segs=6)
+        b_furn.cyl(px, -7.0, Z_MAIN + 2.02, Z_MAIN + 2.24, 0.19, "FabBurgundy", segs=12, r_top=0.07)
+        b_furn.cyl(px, -7.0, Z_MAIN + 2.00, Z_MAIN + 2.02, 0.14, "LightDiff", segs=10)
+    # Wall-mounted walnut billiard cue rack w/ 4 cues on North wall (-27.8..-26.6)
+    b_furn.box(-28.2, -27.2, -2.92, -2.87, Z_MAIN + 0.90, Z_MAIN + 2.15, "Walnut")
+    for k in range(4):
+        b_furn.cyl(-28.05 + k * 0.22, -2.96, Z_MAIN + 0.92, Z_MAIN + 2.12, 0.012, "Maple", segs=6, r_top=0.008)
     add_ping_pong_table(b_furn, -25.4, -13.2, Z_MAIN, yaw_deg=0.0)
+    # Cohesive lounge seating corner (2 sofas + walnut coffee table)
     add_plush_sofa(b_furn, -21.2, -5.8, Z_MAIN, yaw_deg=90.0, length=2.20, fab_mat="FabCharcoal", pillow_mat="FabGold")
-    # Wall TV in Rec Room (facing +U East -> left-to-right is v_lo..v_hi!)
-    b_furn.box(-30.50, -30.44, -8.5, -5.5, Z_MAIN + 1.15, Z_MAIN + 2.45, "SteelDark")
-    b_furn.sign_quad((-30.42, -8.44, Z_MAIN + 1.20), (-30.42, -5.56, Z_MAIN + 1.20),
-                     (-30.42, -5.56, Z_MAIN + 2.40), (-30.42, -8.44, Z_MAIN + 2.40), "TexTVStudy")
-    for j, lv in enumerate((-13.4, -6.6)):
-        _troffer(b_arch, coll, f"L_F1_Rec_{j}", -25.4, lv, Z_CEIL_LOW, energy=240.0, sx=1.6, sy=0.80)
+    add_armchair(b_furn, -21.4, -8.2, Z_MAIN, yaw_deg=45.0, fab_mat="FabNavy", pillow_mat="FabGold")
+    b_furn.box(-22.55, -21.95, -6.5, -5.1, Z_MAIN + 0.40, Z_MAIN + 0.45, "Walnut")
+    for lx in (-22.45, -22.05):
+        for ly in (-6.4, -5.2):
+            b_furn.cyl(lx, ly, Z_MAIN, Z_MAIN + 0.40, 0.022, "Walnut", segs=8)
+    # Wall TV in Rec Room: Exact 16:9 Purdue Athletics Live Broadcast (2.40 m x 1.35 m -> ZERO stretching!)
+    b_furn.box(-30.50, -30.44, -8.26, -5.74, Z_MAIN + 1.10, Z_MAIN + 2.53, "SteelDark")
+    b_furn.sign_quad((-30.42, -8.20, Z_MAIN + 1.14), (-30.42, -5.80, Z_MAIN + 1.14),
+                     (-30.42, -5.80, Z_MAIN + 2.49), (-30.42, -8.20, Z_MAIN + 2.49), "TexRecTV")
+    for j, lv in enumerate((-13.4, -9.8, -5.8)):
+        _troffer(b_arch, coll, f"L_F1_Rec_{j}", -25.4, lv, Z_CEIL_LOW, energy=360.0, sx=1.6, sy=0.80)
 
     # 3. SW WING — STUDENT COMMUNITY KITCHENETTE (u: -19.7..-9.7, v: -17.3..-2.86)
-    # Recessed dark toe-kick + shaker wood cabinetry + brushed chrome pulls + tiled backsplash!
     b_furn.box(-18.58, -12.84, -3.48, -2.90, Z_MAIN, Z_MAIN + 0.10, "SteelDark")
     b_furn.box(-11.86, -10.42, -3.48, -2.90, Z_MAIN, Z_MAIN + 0.10, "SteelDark")
     b_furn.box(-18.6, -12.82, -3.55, -2.88, Z_MAIN + 0.10, Z_MAIN + 0.84, "OakLight")
     b_furn.box(-11.88, -10.4, -3.55, -2.88, Z_MAIN + 0.10, Z_MAIN + 0.84, "OakLight")
     for ci in range(7):
         cu = -18.2 + ci * 0.78
-        b_furn.box(cu - 0.015, cu + 0.015, -3.59, -3.56, Z_MAIN + 0.56, Z_MAIN + 0.74, "Chrome")
-    b_furn.box(-18.6, -10.4, -2.92, -2.87, Z_MAIN + 0.90, Z_MAIN + 1.48, "TileWall")      # Ceramic tile backsplash
+        b_furn.box(cu - 0.34, cu + 0.34, -3.565, -3.552, Z_MAIN + 0.13, Z_MAIN + 0.81, "Maple")
+        b_furn.box(cu - 0.015, cu + 0.015, -3.595, -3.568, Z_MAIN + 0.56, Z_MAIN + 0.74, "Chrome")
+    b_furn.box(-18.6, -10.4, -2.92, -2.87, Z_MAIN + 0.90, Z_MAIN + 1.48, "TileWall")      # Subway tile backsplash!
     b_furn.box(-18.6, -15.4, -3.60, -2.88, Z_MAIN + 0.84, Z_MAIN + 0.90, "Quartz")
     b_furn.box(-14.2, -12.82, -3.60, -2.88, Z_MAIN + 0.84, Z_MAIN + 0.90, "Quartz")
     b_furn.box(-11.88, -10.4, -3.60, -2.88, Z_MAIN + 0.84, Z_MAIN + 0.90, "Quartz")
     b_furn.box(-15.4, -14.2, -3.60, -3.44, Z_MAIN + 0.84, Z_MAIN + 0.90, "Quartz")
     b_furn.box(-15.4, -14.2, -2.98, -2.88, Z_MAIN + 0.84, Z_MAIN + 0.90, "Quartz")
-    # 3D recessed stainless sink
+    # 3D recessed stainless sink + curved chrome gooseneck faucet
     b_furn.box(-15.4, -14.2, -3.44, -2.98, Z_MAIN + 0.68, Z_MAIN + 0.71, "Stainless")
-    b_furn.cyl(-14.8, -2.93, Z_MAIN + 0.90, Z_MAIN + 1.20, 0.018, "Chrome", segs=8)
-    # Upper cabinets segmented cleanly around stainless range hood (-12.82..-11.88 -> 0 SAT!)
+    b_furn.cyl(-14.8, -2.93, Z_MAIN + 0.90, Z_MAIN + 1.22, 0.016, "Chrome", segs=8)
+    b_furn.box(-14.82, -14.78, -3.12, -2.93, Z_MAIN + 1.21, Z_MAIN + 1.24, "Chrome")
+    # Articulated upper cabinets w/ framed doors & chrome pulls + stainless range hood
     b_furn.box(-18.6, -15.6, -3.26, -2.88, Z_MAIN + 1.48, Z_MAIN + 2.25, "OakLight")
+    for ui_c in range(4):
+        uc = -18.22 + ui_c * 0.74
+        b_furn.box(uc - 0.33, uc + 0.33, -3.278, -3.262, Z_MAIN + 1.51, Z_MAIN + 2.22, "Maple")
+        b_furn.box(uc + 0.24, uc + 0.27, -3.305, -3.280, Z_MAIN + 1.56, Z_MAIN + 1.72, "Chrome")
     b_furn.box(-13.8, -12.85, -3.26, -2.88, Z_MAIN + 1.48, Z_MAIN + 2.25, "OakLight")
     b_furn.box(-11.85, -10.4, -3.26, -2.88, Z_MAIN + 1.48, Z_MAIN + 2.25, "OakLight")
-    b_furn.box(-12.82, -11.88, -3.45, -2.88, Z_MAIN + 1.62, Z_MAIN + 1.88, "Stainless")   # Range hood
-    b_furn.box(-19.5, -18.65, -3.65, -2.88, Z_MAIN, Z_MAIN + 1.98, "Stainless")            # Fridge
-    b_furn.box(-18.74, -18.70, -3.70, -3.66, Z_MAIN + 1.05, Z_MAIN + 1.68, "Chrome")       # Fridge handle
-    b_furn.box(-12.8, -11.9, -3.62, -2.88, Z_MAIN, Z_MAIN + 0.92, "SteelDark")             # Range/Oven
-    b_furn.box(-17.8, -17.1, -3.35, -2.94, Z_MAIN + 0.91, Z_MAIN + 1.24, "Stainless")      # Microwave
+    b_furn.box(-12.82, -11.88, -3.45, -2.88, Z_MAIN + 1.62, Z_MAIN + 1.88, "Stainless")
+    # Detailed French-door stainless fridge (split doors, freezer drawer, handles, ice/water dispenser!)
+    b_furn.box(-19.52, -18.64, -3.64, -2.88, Z_MAIN, Z_MAIN + 1.98, "Stainless")
+    b_furn.box(-19.52, -18.64, -3.66, -3.642, Z_MAIN + 0.66, Z_MAIN + 0.68, "SteelDark")   # Freezer seam
+    b_furn.box(-19.09, -19.07, -3.66, -3.642, Z_MAIN + 0.68, Z_MAIN + 1.96, "SteelDark")   # French door split
+    b_furn.box(-19.40, -19.22, -3.665, -3.642, Z_MAIN + 1.18, Z_MAIN + 1.52, "GlassDark")  # Water/ice dispenser
+    for hx in (-19.14, -19.02):
+        b_furn.box(hx - 0.012, hx + 0.012, -3.70, -3.665, Z_MAIN + 1.05, Z_MAIN + 1.66, "Chrome")
+    b_furn.box(-19.34, -18.82, -3.70, -3.665, Z_MAIN + 0.56, Z_MAIN + 0.59, "Chrome")      # Freezer pull
+    # Commercial Range/Oven w/ 4 dark burners, backguard knobs, smoked oven window & chrome bar handle!
+    b_furn.box(-12.80, -11.90, -3.62, -2.88, Z_MAIN, Z_MAIN + 0.90, "Stainless")
+    b_furn.box(-12.80, -11.90, -2.99, -2.93, Z_MAIN + 0.90, Z_MAIN + 1.14, "SteelDark")    # Backguard clear of backsplash!
+    for bx in (-12.60, -12.10):
+        for by in (-3.44, -3.12):
+            b_furn.cyl(bx, by, Z_MAIN + 0.902, Z_MAIN + 0.922, 0.11, "SteelDark", segs=10) # 4 burners
+    b_furn.box(-12.68, -12.02, -3.64, -3.622, Z_MAIN + 0.28, Z_MAIN + 0.68, "GlassDark")   # Oven window
+    b_furn.box(-12.70, -12.00, -3.68, -3.645, Z_MAIN + 0.75, Z_MAIN + 0.78, "Chrome")      # Oven handle
+    # Detailed Countertop Microwave (smoked glass door, keypad panel & chrome handle!)
+    b_furn.box(-17.85, -17.10, -3.35, -2.94, Z_MAIN + 0.91, Z_MAIN + 1.25, "Stainless")
+    b_furn.box(-17.80, -17.32, -3.37, -3.352, Z_MAIN + 0.96, Z_MAIN + 1.20, "GlassDark")
+    b_furn.box(-17.28, -17.14, -3.37, -3.352, Z_MAIN + 0.96, Z_MAIN + 1.20, "SteelDark")
+    b_furn.box(-17.34, -17.31, -3.39, -3.372, Z_MAIN + 0.98, Z_MAIN + 1.18, "Chrome")
     # Community kitchen dining tables (2 tables w/ chairs)
     add_study_table(b_furn, -14.6, -9.2, Z_MAIN, lu=2.00, lv=1.00, yaw_deg=0.0, chairs=4, chair_mat="FabGold")
     add_study_table(b_furn, -14.6, -13.8, Z_MAIN, lu=2.00, lv=1.00, yaw_deg=0.0, chairs=4, chair_mat="FabNavy")
-    for j, lv in enumerate((-13.4, -6.6)):
-        _troffer(b_arch, coll, f"L_F1_Kitch_{j}", -14.8, lv, Z_CEIL_LOW, energy=230.0, sx=1.5, sy=0.75)
+    for j, lv in enumerate((-13.4, -9.6, -5.6)):
+        _troffer(b_arch, coll, f"L_F1_Kitch_{j}", -14.8, lv, Z_CEIL_LOW, energy=360.0, sx=1.6, sy=0.80)
 
-    # 4. SE WING — CENTRAL LAUNDRY ROOM (16 stainless washers/dryers + folding tables + sign!)
+    # 4. SE WING — CENTRAL LAUNDRY ROOM (16 circular-porthole washers/dryers + BoilerExpress kiosk + hollow baskets!)
     for i in range(8):
         vu = 10.6 + i * 1.28
         add_washer_dryer(b_furn, vu, -3.45, Z_MAIN, yaw_deg=0.0)
@@ -291,14 +350,19 @@ def _furnish_grand_lounge_rec_kitchen_laundry(b_furn, b_arch, coll):
         for lx in (fu - 1.25, fu + 1.25):
             for ly in (-10.05, -9.25):
                 b_furn.cyl(lx, ly, Z_MAIN, Z_MAIN + 0.80, 0.025, "SteelDark", segs=8)
-    # Laundry instructions sign mounted solidly on West drywall segment (v=-7.8..-4.6, faces +U East -> v_lo..v_hi!)
-    b_furn.box(9.62, 9.66, -7.8, -4.6, Z_MAIN + 1.20, Z_MAIN + 2.35, "SteelDark")
-    b_furn.sign_quad((9.675, -7.74, Z_MAIN + 1.25), (9.675, -4.66, Z_MAIN + 1.25),
-                     (9.675, -4.66, Z_MAIN + 2.30), (9.675, -7.74, Z_MAIN + 2.30), "TexLaundrySign")
-    # Colorful HE detergent jugs & laundry baskets on folding tables
-    b_furn.box(12.2, 12.6, -9.85, -9.45, Z_MAIN + 0.858, Z_MAIN + 1.10, "FabNavy")
-    b_furn.cyl(13.6, -9.65, Z_MAIN + 0.858, Z_MAIN + 1.12, 0.08, "FabGold", segs=8)
-    b_furn.box(17.4, 17.9, -9.85, -9.40, Z_MAIN + 0.858, Z_MAIN + 1.10, "FabBurgundy")
+    # Exact 2:1 aspect-ratio Laundry Sign (2.40 m x 1.20 m -> ZERO clipping/stretching!) + BoilerExpress Kiosk!
+    b_furn.box(9.62, 9.66, -7.64, -5.16, Z_MAIN + 1.15, Z_MAIN + 2.43, "SteelDark")
+    b_furn.sign_quad((9.675, -7.60, Z_MAIN + 1.19), (9.675, -5.20, Z_MAIN + 1.19),
+                     (9.675, -5.20, Z_MAIN + 2.39), (9.675, -7.60, Z_MAIN + 2.39), "TexLaundrySign")
+    # Wall-mounted Purdue BoilerExpress Card Reader Kiosk beside sign
+    b_furn.box(9.62, 9.84, -4.60, -4.05, Z_MAIN + 1.18, Z_MAIN + 1.82, "SteelDark")
+    b_furn.box(9.842, 9.865, -4.52, -4.13, Z_MAIN + 1.44, Z_MAIN + 1.72, "TexITScreen")
+    b_furn.box(9.842, 9.875, -4.44, -4.22, Z_MAIN + 1.26, Z_MAIN + 1.38, "AlumSilver")
+    # Hollow 4-wall vented laundry baskets w/ folded clothes + realistic HE detergent jugs on folding counters!
+    add_laundry_basket(b_furn, 12.3, -9.65, Z_MAIN + 0.858, mat="FabNavy", clothes_mat="FabCream")
+    add_detergent_jug(b_furn, 13.5, -9.65, Z_MAIN + 0.858, mat="FabGold")
+    add_laundry_basket(b_furn, 17.6, -9.65, Z_MAIN + 0.858, mat="FabBurgundy", clothes_mat="FabBlueLight")
+    add_detergent_jug(b_furn, 18.6, -9.65, Z_MAIN + 0.858, mat="FabNavy")
     # SE Study / Vending Alcove (u: 21.7..30.6, v: -16.4..-2.8)
     add_plush_sofa(b_furn, 26.2, -6.2, Z_MAIN, yaw_deg=0.0, length=2.20, fab_mat="FabNavy")
     add_study_table(b_furn, 26.2, -12.0, Z_MAIN, lu=2.0, lv=1.0, yaw_deg=0.0, chairs=4, chair_mat="FabCharcoal")

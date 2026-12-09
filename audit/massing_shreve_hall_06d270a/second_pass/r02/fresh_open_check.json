@@ -1,0 +1,40 @@
+{
+  "PASS_ALL": true,
+  "sha256": "2132cf2179f99348a4671bfb4ef22b72f0cabf2b37fb3889d0dbd9c800d88db8",
+  "scene": "Building_massing_shreve_hall_06d270a",
+  "collection": "Asset_massing_shreve_hall_06d270a",
+  "objects_in_collection": 159,
+  "lights": 148,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 14,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -1000.9612,
+    -107.5649,
+    -0.06
+  ],
+  "bounds_world_max": [
+    -909.5074,
+    -25.0611,
+    26.2
+  ],
+  "size_m": [
+    91.4538,
+    82.5038,
+    26.26
+  ],
+  "total_faces": 145801,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_top_groups": [],
+  "same_top_groups": [],
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 577,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}
