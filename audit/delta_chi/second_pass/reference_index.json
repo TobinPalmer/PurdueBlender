@@ -1,0 +1,506 @@
+{
+  "building_id": "delta_chi",
+  "building_name": "Delta Chi Fraternity House (formerly Alpha Delta Pi Sorority House, 1952\u20131993; Purdue GIS SODC FID 813), 501 N. Russell Street, West Lafayette, IN 47906",
+  "rank": 118,
+  "mode": "exterior_only",
+  "updated": "2026-12-09",
+  "frame": "Local asset metres (Collection Asset_delta_chi, AssetRoot at [0,0,0]; manifest placement_origin_xy_m = [-496.696637, 238.535261] in Purdue campus metres from geographic origin [-86.9137, 40.4274]): +X east, +Y north, +Z up; z = 0.000 m at surrounding East/South sidewalk & lawn grade (190.247 m NAVD88 = 624.17 ftUS).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "501 N. Russell St \u2014 Sunlit South Elevation Oblique with Unobstructed Central Pediment & Dormer S-E1 (12 MP EXIF Original)",
+      "url": "https://501russell.com/wp-content/uploads/2025/06/IMG_1917.jpeg",
+      "provider": "501 Russell Property Gallery (WordPress Media ID 963)",
+      "author": "501 Russell Property Management",
+      "license": "Public property listing photograph (fair-use research reference; downscaled snapshot, not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2020-07-23T15:01:16-04:00 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "South Elevation (1952 Cross-Wing): Bays S-2..S-9 under direct afternoon sunlight",
+        "Unobstructed white triangular front-gable pediment (P-S) and boxed dentil/molded eave cornice",
+        "0.30 m wall-plane step between West 3 bays (S-1..S-3) and Center+East 6 bays (S-4..S-9)",
+        "South Gable Dormer D-S4 (1-over-1 sash, white lap-sided cheeks, charcoal shingle gable)",
+        "2F window distinction: 1-over-1 sashes in Bays S-2..S-6 vs 6-over-6 sashes in East Bays S-7..S-9",
+        "SE Lawn twin white aluminum flagpoles and N. Russell St context"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -12.5,
+          -24.5
+        ],
+        "heading_deg_cw_from_north": 58.0,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s01_501russell_2020_07_south_sunny.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "file_bytes": 920122,
+      "sha256": "1fd57bb27572bd176fb827cfa9928b671b5e8ac7e258986ddd49d3157dc7a39e",
+      "notes": "EXIF GPS (40.429417, -86.919456) has +/-19.0 m horizontal uncertainty; true camera position reconstructed to ~[-12.5, -24.5] m on SW walkway from perspective vanishing points (26mm eq focal length)."
+    },
+    {
+      "id": "S02",
+      "title": "501 N. Russell St \u2014 Medium-Close Sunlit South Facade Oblique Showing Gas Meter, Sashes, Portal & SE Box Bay (12 MP EXIF Original)",
+      "url": "https://501russell.com/wp-content/uploads/2025/06/IMG_2358.jpeg",
+      "provider": "501 Russell Property Gallery (WordPress Media ID 962)",
+      "author": "501 Russell Property Management",
+      "license": "Public property listing photograph (fair-use research reference; downscaled snapshot, not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2020-09-15T14:18:31-04:00 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "South Elevation Bays S-2..S-9 at 30mm-eq focal length",
+        "Utility gas meter and electrical junction box at SW re-entrant wall step",
+        "1F 6-over-6 sashes (S-2, S-3), 4-12-4 tripartite Colonial windows (S-4, S-6), recessed Georgian portal (S-5), 2x4 recessed brick grille, and 5-section Colonial box bay window (S-7..S-9)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -10.99,
+          -23.86
+        ],
+        "heading_deg_cw_from_north": 60.9,
+        "height_above_grade_m": 1.6
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s02_501russell_2020_09_south_close_sunny.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "file_bytes": 923545,
+      "sha256": "44355674c40b851d50fcdc690d78ae1e6cc0b233271e20afcd5cc1dbe31a08b0",
+      "notes": "EXIF GPS (40.429333, -86.919686, +/-5.1 m), compass bearing 60.9 deg M, 30mm-eq lens."
+    },
+    {
+      "id": "S03",
+      "title": "501 N. Russell St \u2014 Diffuse Overcast South Elevation, Walkway & Split-Face Retaining Wall (12 MP EXIF Original / Chapter Hero)",
+      "url": "https://501russell.com/wp-content/uploads/2025/06/IMG_4032.jpeg",
+      "provider": "501 Russell Property Gallery (Media ID 961) & Delta Chi Purdue (https://deltachipurdue.org/assets/images/501-russell-exterior.webp)",
+      "author": "501 Russell / Delta Chi Purdue Chapter",
+      "license": "Public chapter/property exterior photograph (downscaled snapshot, not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2021-08-06T14:56:43-04:00 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "South Elevation Bays S-2..S-9 under neutral diffuse overcast illumination (primary albedo reference)",
+        "Dormer D-S4, boxed white cornice, limestone window sills, matte charcoal-black entrance door, and black scroll-bracket coach lanterns",
+        "Concrete terrace stoop (+0.80 m), 3 wide concrete/stone steps, foreground concrete sidewalk, and grey split-face CMU retaining wall"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -17.35,
+          -25.09
+        ],
+        "heading_deg_cw_from_north": 55.0,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s03_501russell_2021_08_south_overcast_wide.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "file_bytes": 980870,
+      "sha256": "4feb6ffc8d90c3ab073fae044fd6880936c20c94873e91a8886c176c7cb75256",
+      "notes": "iPhone 12 Pro 26mm-eq lens; EXIF GPS (40.429322, -86.919761, +/-6.2 m), heading 55.0 deg M. Also used identically as '/assets/images/501-russell-exterior.webp' on deltachipurdue.org in 2024\u20132026."
+    },
+    {
+      "id": "S04",
+      "title": "501 N. Russell St \u2014 South Elevation from Lower-South Walkway Viewpoint Clearing Tree Canopy (12 MP EXIF Original)",
+      "url": "https://501russell.com/wp-content/uploads/2025/06/IMG_4033.jpeg",
+      "provider": "501 Russell Property Gallery (WordPress Media ID 959)",
+      "author": "501 Russell Property Management",
+      "license": "Public property listing photograph (downscaled snapshot, not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2021-08-06T14:56:45-04:00 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "South Elevation Bays S-2..S-9 from 2.2 m further south along approach walk, exposing full triangular white pediment below tree foliage",
+        "Clear geometry of concrete stoop landing, 3 steps, foundation planting bed, and gas meter assembly"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -17.35,
+          -27.25
+        ],
+        "heading_deg_cw_from_north": 65.3,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s04_501russell_2021_08_south_pediment_stoop.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "file_bytes": 998863,
+      "sha256": "ac0a2e107372a9119c8a75f2c0195cfa04f4b1e588cea39b1db18ca93ffc36b8",
+      "notes": "iPhone 12 Pro 26mm-eq lens; EXIF GPS (40.429303, -86.919761, +/-4.9 m), heading 65.3 deg M. Distinct camera position 2.2 m south of S03 (plus S04b IMG_4034 2.3 m further SE at [-15.47, -28.48] m in cache)."
+    },
+    {
+      "id": "S05",
+      "title": "501 N. Russell St \u2014 1:1 Architectural Detail Crops from 4032x3024 Originals (Pediment, Portal, 4-12-4 Tripartite, 2x4 Grille & Box Bay)",
+      "url": "https://501russell.com/wp-content/uploads/2025/06/IMG_1917.jpeg",
+      "provider": "Derived 1:1 diagnostic sheet from S01 (IMG_1917), S03 (IMG_4032), and S04 (IMG_4033)",
+      "author": "PurdueBlender Second-Pass Research",
+      "license": "Diagnostic research composite from public references",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2020-07-23 / 2021-08-06",
+      "faces_and_features": [
+        "1:1 pixel verification of brick course counts (25 courses = 1.69 m for 1F windows), running bond, and rock-faced limestone sills",
+        "Exact 2/2 | 6/6 | 2/2 (20-lite) glazing grid of flanking tripartite windows S-4 & S-6",
+        "Exact 6/6 | 20-lite (5x4) | 6/6 glazing grid and paneled apron of SE Colonial box bay window",
+        "2x4 recessed brick pier lattice grille between Bay S-6 and SE box bay window"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -17.35,
+          -27.25
+        ],
+        "heading_deg_cw_from_north": 60.0,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s05_south_facade_1to1_detail_crops.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "file_bytes": 847257,
+      "sha256": "fa48c48cec4adda472d1fca8318d32cb3b978a4e9dc2757db6b25c1866a6d0be",
+      "notes": "Grouped as detail crop sheet of S01/S03/S04; not counted as an independent camera location."
+    },
+    {
+      "id": "S06",
+      "title": "1953 Purdue Debris (p. 388) \u2014 Newly Completed 1952 House at 501 Russell St: Full 9-Bay South & 3-Level East Gable End Oblique",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/62723",
+      "provider": "Purdue University Libraries, Archives and Special Collections (The Debris, 1953, Vol. 66, p. 388)",
+      "author": "The Debris Yearbook Staff",
+      "license": "Public archival digital collection (Purdue e-Archives IIIF)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1952-10 / 1952-11 (published Spring 1953)",
+      "faces_and_features": [
+        "Complete East Gable End of 1952 South Cross-Wing (facing N. Russell St): central projecting brick chimney CH-E with sloped shoulders, 2 first-floor windows, 3 second-floor windows (2 full + 1 narrow north of stack), 2 third-floor attic windows + triangular louver vent, and boxed cornice returns",
+        "Complete 9-bay (3+3+3) South Elevation showing all 6 South gable dormers (D-S1..D-S6), central pediment, 2x4 brick grille, SE box bay, and original 1952 wrought-iron 1-story porch & shutters (later removed)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          24.0,
+          -30.0
+        ],
+        "heading_deg_cw_from_north": 318.0,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s06_debris_1953_p388_se_oblique.jpg",
+      "dimensions_px": [
+        1239,
+        938
+      ],
+      "file_bytes": 455521,
+      "sha256": "973338cea514aa461d37eea230b466a89bfb35561fba1e05fc8fcb739dc1cfec",
+      "notes": "Establishes 1952 construction date for Alpha Delta Pi ('moved into a brand new house at 501 Russell') and provides direct unobstructed elevation proof for the East Gable End of the South Wing."
+    },
+    {
+      "id": "S07",
+      "title": "1960 Purdue Debris (p. 455) \u2014 Leaf-Off Winter South-Southeast Oblique Confirming West Bays S-1..S-3, All 6 South Dormers & West Chimney",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/37007",
+      "provider": "Purdue University Libraries, Archives and Special Collections (The Debris, 1960, p. 455)",
+      "author": "The Debris Yearbook Staff",
+      "license": "Public archival digital collection (Purdue e-Archives IIIF)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1959-12 / 1960-02 (published Spring 1960)",
+      "faces_and_features": [
+        "Full 9-bay South Elevation in leaf-off winter conditions, exposing West Bays S-1, S-2, S-3 on both 1F and 2F",
+        "All 6 South roof dormers (D-S1..D-S6) plus West Chimney Cap (CH-W) and East Gable End (CH-E)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          16.0,
+          -38.0
+        ],
+        "heading_deg_cw_from_north": 335.0,
+        "height_above_grade_m": 1.65
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s07_debris_1960_p455_full_south_9bay.jpg",
+      "dimensions_px": [
+        1182,
+        1600
+      ],
+      "file_bytes": 300941,
+      "sha256": "6411ec085173a1369e2f00bd0f89d511c44c0212b0e753d62f5bb51706be9174",
+      "notes": "Distinct more-frontal SSE viewpoint confirming 3-bay symmetry of the West section (S-1..S-3) obscured by mature trees in 2020\u20132021 summer photos."
+    },
+    {
+      "id": "S08",
+      "title": "1988 Purdue Debris (p. 135) \u2014 Frontal Elevation of Newly Built Oct 1986 East (N. Russell St) '501' Entrance Portico, Cheek Walls & Steps",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/57896",
+      "provider": "Purdue University Libraries, Archives and Special Collections (The Debris, 1988, p. 135)",
+      "author": "Geoff Hollinden / Andrew Vlietstra (The Debris)",
+      "license": "Public archival digital collection (Purdue e-Archives IIIF)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1987-09 / 1987-10 (published Spring 1988)",
+      "faces_and_features": [
+        "Frontal East Elevation of the 1986 North Wing's central entrance bay facing N. Russell Street",
+        "White shallow-pedimented entablature canopy bearing '501' numerals, flanked by running-bond red-brick pavilion piers (21 courses above coping)",
+        "4-riser concrete steps with 3 white pipe handrails flanked by 1.9 m wide concrete-capped brick seating cheek walls (+0.77 m) and recessed double-door entry"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          19.5,
+          8.8
+        ],
+        "heading_deg_cw_from_north": 270.0,
+        "height_above_grade_m": 1.55
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s08_debris_1988_p135_east_501_entrance.jpg",
+      "dimensions_px": [
+        1778,
+        1051
+      ],
+      "file_bytes": 635174,
+      "sha256": "036e5d4bac00679ef8aa96c4037b47c84fc935c761ef62a4711fc06fb246c543",
+      "notes": "Accompanying article 'New Additions Start From the Ground Up' documents that the new wing doubled house capacity from 40 to 80 residents."
+    },
+    {
+      "id": "S09",
+      "title": "1987 Debris (p. 131) & 2001 Debris (p. 184) \u2014 Documentary Proof of Oct 4, 1986 $800k North Wing Dedication & Delta Chi Occupancy at 501 Russell St",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/56233",
+      "provider": "Purdue University Libraries, Archives and Special Collections (1987 Debris id/56233 & 2001 Debris id/55482)",
+      "author": "The Debris Yearbook Staff",
+      "license": "Public archival digital collection (Purdue e-Archives IIIF)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1986-10 / 2000-10",
+      "faces_and_features": [
+        "Historical & identity documentation: October 4, 1986 dedication of the $800,000 North Wing addition (left) and 2001 'Delta Chi House Facts: Located at 501 Russell Street' (right)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 0.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s09_debris_1987_addition_and_2001_deltachi.jpg",
+      "dimensions_px": [
+        1800,
+        1196
+      ],
+      "file_bytes": 424773,
+      "sha256": "3739ef7646891ef25230b71714e9ef0cf21be8d13d634220b9314fa0611065b9",
+      "notes": "Archival text/context composite (Note: background building behind snow fence in 1987 group photo is Wiley Hall across the West street, not 501 Russell)."
+    },
+    {
+      "id": "S10",
+      "title": "IndianaMap 2023 Leaf-Off 3-Inch Orthophoto \u2014 Current Charcoal Asphalt Roof, Sunlit South Facade & Site Hardscape",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author": "State of Indiana IGIO",
+      "license": "Public Domain / IndianaMap Open Data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-03 (Spring 2023 leaf-off county/statewide orthophoto)",
+      "faces_and_features": [
+        "Complete cross-gable roof plan with post-2005 dark charcoal-grey architectural shingles",
+        "Sunlit South wall bays, 6 South dormers + central pediment, 2 North-slope dormers, 6 East monitor dormers, 3 chimneys, East '501' portico, North 1-story rear vestibule, West basketball court & parking lot"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -5.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 500.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s10_indianamap_2023_ortho_3in_clean.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 222697,
+      "sha256": "cc8bcc60c9213dbfb2d5e0d2e3b576d21dd9148bd8e090c354fe14cc226a4ce2",
+      "notes": "Exported at 0.10 m/px (1200x1200 over 120 m Web Mercator box)."
+    },
+    {
+      "id": "S11",
+      "title": "IndianaMap 2013 Leaf-Off 3-Inch Orthophoto \u2014 Ultra-Sharp Overhead Proof of Stepped Monitor, Smooth West Roof, 2-Flue Chimneys & 5 West HVAC Units",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author": "State of Indiana IGIO",
+      "license": "Public Domain / IndianaMap Open Data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-03 (Spring 2013 leaf-off 3-inch Tippecanoe County orthophoto)",
+      "faces_and_features": [
+        "High-contrast proof that the North Stem West roof slope has 0 dormers (smooth shingles + 1 plumbing vent), whereas the East monitor wall has 6 evenly spaced gable dormers",
+        "2 square flue tiles visible in each of the 3 brick chimneys (CH-W, CH-E, CH-N); 2 square exhaust curbs in NW valley; 5 ground HVAC condensers in SW/West service court; NE diagonal monument sign; SE circular flagpole pad"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 500.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s11_indianamap_2013_ortho_3in_clean.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 324098,
+      "sha256": "e08309d599fcd54f4cc0a5280fa0b470c29d1f7790af922017a317b95db10e7f",
+      "notes": "0.075 m/px (1200x1200 over 90 m Web Mercator box)."
+    },
+    {
+      "id": "S12",
+      "title": "Esri World Imagery Zoom-20 Nadir Stitch \u2014 Independent Aerial Cross-Check of 501 N. Russell St & Neighboring Block",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Esri World Imagery",
+      "author": "Esri / Maxar / Vexcel",
+      "license": "Esri Terms of Use (academic/modeling reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2022\u20132024 leaf-off capture",
+      "faces_and_features": [
+        "Independent nadir verification of building massing, cross-gable ridge intersection, N. Russell St sidewalk/driveway apron, and neighboring 427 N. Russell (Sigma Kappa) & 523 N. Russell"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 600.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s12_esri_world_imagery_z20_context.jpg",
+      "dimensions_px": [
+        1280,
+        1280
+      ],
+      "file_bytes": 250760,
+      "sha256": "3f1cf054d4e842c77244da157c861a186fefdd5af875fc4166cbf39c52d0f5b5",
+      "notes": "5x5 tile stitch at zoom 20 (1280x1280 px)."
+    },
+    {
+      "id": "S13",
+      "title": "Calibrated 1-Metre Local Coordinate Grid Overlaid on 2013 3-Inch Orthophoto",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Derived from S11 (IGIO IndianaMap) + project local frame [-496.6966, 238.5353]",
+      "author": "PurdueBlender Second-Pass Research",
+      "license": "Public Domain derived metric overlay",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-03 (grid computed 2026-12-09)",
+      "faces_and_features": [
+        "Direct metric readout (+/-0.10 m) of dormer spacing (2.90 m o.c. on East monitor, ~3.85 m o.c. on South slope), chimney locations, portico geometry, and courtyard service pads"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 500.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s13_ortho_2013_calibrated_local_metre_grid.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 409054,
+      "sha256": "23c03cb917f06c9604eb8dc436d9d9518b9248c52d8fb839f2f312c1b9b33759",
+      "notes": "Grouped diagnostic overlay of S11; note mild (~0.7 m eastward) camera relief displacement at roof height vs zero-parallax 2018 LiDAR."
+    },
+    {
+      "id": "S14",
+      "title": "2018 USGS 3DEP QL2 LiDAR Plan Height Map & RANSAC E-W / N-S Structural Cross-Sections",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951885_12.copc.laz",
+      "provider": "USGS 3DEP / Indiana Geographic Information Office / Purdue Digital Forestry",
+      "author": "USGS / IGIO",
+      "license": "Public Domain (US Government / State of Indiana)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018 Spring leaf-off QL2 LiDAR acquisition",
+      "faces_and_features": [
+        "Zero-parallax 3D roof plane fits (RMSE 0.022\u20130.054 m): 1952 South Wing 8.5:12 (35.0 deg) gable with z = +11.26 m ridge, +7.25 m South eave, +6.33 m North eave, +9.45 m dormers; 1986 North Stem stepped monitor (+6.58 m lower eaves, +7.55->+9.20 m vertical monitor walls at X = +/-5.0 m, 4.75:12 [21.6 deg] upper gable to z = +11.16 m ridge); East '501' portico (+3.85 m canopy, +0.77 m landing); North vestibule (+2.31 m); 3 chimneys (+12.59 m E, +12.14 m W, +12.07 m N)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 0.0
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s14_lidar_2018_plan_and_sections.jpg",
+      "dimensions_px": [
+        1600,
+        1100
+      ],
+      "file_bytes": 382512,
+      "sha256": "5c770d8bdea56657656309a32e8c82d82ed278a8cf5707f3c65e4cea885a400a",
+      "notes": "Source CRS: NAD83(HARN) / Indiana West (ftUS) + NAVD88 height - Geoid12B (ftUS); 31,802-point local clip saved in cache/delta_chi/refs/in2018_29951885_12_delta_chi_clip.las."
+    },
+    {
+      "id": "S15",
+      "title": "501 N. Russell St \u2014 SE Living Room Interior Cross-Check Confirming East Gable 1F South Window & South 5-Section Box Bay Glazing",
+      "url": "https://501russell.com/wp-content/uploads/2025/05/IMG_1878-scaled-1.jpeg",
+      "provider": "501 Russell Property Gallery (WordPress Media ID 85)",
+      "author": "501 Russell Property Management",
+      "license": "Public property listing photograph (downscaled snapshot, not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2020-07-20T14:07:13-04:00 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "Interior-to-exterior window verification for SE corner of 1952 South Wing: confirms East Gable 1F double-hung window south of fireplace/chimney CH-E and wide South 5-section box bay window with horizontal blinds"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          7.5,
+          -11.0
+        ],
+        "heading_deg_cw_from_north": 175.0,
+        "height_above_grade_m": 1.5
+      },
+      "local_path": "audit/delta_chi/second_pass/sources/s15_501russell_se_living_room_window_crosscheck.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "file_bytes": 303397,
+      "sha256": "199b292097231ca3981fe5f1461cc98db37e2e48b48d60ad45bdd4cac15f7907",
+      "notes": "Included solely for exterior window-placement and glazing-backing verification under exterior_only mode."
+    }
+  ],
+  "geospatial_and_baseline_records": [
+    {
+      "id": "GIS-IND-409891",
+      "provider": "Indiana GIS Data Hub (Hosted/Building_Footprints)",
+      "url": "https://gisdata.in.gov/server/rest/services/Hosted/Building_Footprints/FeatureServer/0",
+      "local_path": "audit/delta_chi/indiana_building_footprint_objectid_409891.json",
+      "source_date": "2018",
+      "notes": "8-vertex simplified roof-drip shell (646.10 m2) used to define manifest placement_origin_xy_m = [-496.696637, 238.535261]."
+    },
+    {
+      "id": "GIS-PURDUE-813",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer/0, FID 813 'SODC')",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D813&outFields=*&outSR=4326&f=json",
+      "local_path": "cache/delta_chi/refs/purdue_gis_bbox.json",
+      "source_date": "2024\u20132026",
+      "notes": "21-vertex architectural wall+porch footprint (651.65 m2, IoU 0.906 with OSM way/301840867) resolving the East pavilion step (+0.88 m), East '501' portico & cheek walls, and South stoop terrace."
+    },
+    {
+      "id": "OSM-301840867",
+      "provider": "OpenStreetMap (way/301840867)",
+      "url": "https://www.openstreetmap.org/way/301840867",
+      "local_path": "audit/delta_chi/osm_buildings_around_501_russell.json",
+      "source_date": "retrieved 2026-10-27",
+      "notes": "20-vertex footprint (642.79 m2) resolving West chimney projection (+0.87 x 1.94 m), North 1-story rear vestibule (4.67 x 1.98 m), and East pavilion step."
+    },
+    {
+      "id": "ASSESSOR-PIN-164018000124",
+      "provider": "Tippecanoe County GIS / Schneider Corp (MapServer/58 & 79)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/79",
+      "local_path": "audit/delta_chi/finished_sqft_501_russell.json",
+      "source_date": "retrieved 2026-10-27",
+      "notes": "Confirms street address 501 N RUSSELL ST, Year_Built = 1952, Grade = B+1, FinishLivingArea = 25,352 sq ft (~2,355 m2 across basement + 1F + 2F + 3F)."
+    },
+    {
+      "id": "BASELINE-R0",
+      "provider": "PurdueBlender First-Pass Asset & Previews",
+      "url": "modular/buildings/delta_chi.blend",
+      "local_path": "audit/delta_chi/preview_overview.png",
+      "source_date": "2026-10-27",
+      "notes": "First-pass asset SHA 9b3df6a36a3de940b08f1319e6bbffd475b7c5083615e90e240160025f20e696 (graded 8.0/10 on first-pass rubric; builder modular/buildings/build_delta_chi.py)."
+    }
+  ]
+}
