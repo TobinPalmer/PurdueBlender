@@ -98,3 +98,40 @@ The first-pass exterior was a generic massing (a concourse running N–S, the Lo
   - fresh_open_check: SHA matches, root identity, no linked libraries, no external images, no objects without material; world bounds X -74.3..64.25, Y -58.025..42.16, Z 0..24.0 (fly-tower vent at 24.0 exceeds local_bounds Z 22.5; LiDAR-backed, documented).
   - Renders: official 13-view sp set (1100 px, 24 samples) in `r03/`; 29 interior / section / plan / glazing views in `r03/interiors/`; 21 photo-matched cameras in `r03/matched/`; 34 reference|render pairs in `r03/comparisons/`; before/after sheets against r01; `render_meta.json`. The official exterior set shows no black coplanar seam stripes at the review_r01 probe locations.
 - **Not in r03 (live builder WIP for r04, uncommitted at build time):** Admissions "P" plate read from the north, `wkst_pod` helper.
+
+## r04 (2026-12-09)
+
+Fixes for review_r03 (exterior 8.9, interior 8.15; session review 1 of 3). The builder is r03 plus the changes below; the per-revision copy `build_stewart_center_second_pass_r04.py` (SHA-256 `90e22615...7c59`) is the snapshot chain.py ran.
+
+### Exterior
+- **Brick** (review_r03 -0.30; PHOTO `pmu_stewart_1_se_drone`, `pced_stew_clean`): base colour darkened and desaturated to a deep red-brown (0.235, 0.080, 0.050). `mat_brick` gained a `dark=` clinker/header colour (0.085, 0.034, 0.026) with per-brick variation 0.15, plus a darker, greyer mortar. In the sp set the brick now reads red-brown, not salmon.
+- **Roof tile** (-0.10): moved to a saturated terracotta red (0.46, 0.085, 0.040) / (0.30, 0.055, 0.028), with coarser per-tile noise (scale 4, detail 2).
+- **Loeb west entrance** (-0.15; PHOTO `ea_1336`): one flush plane of seven white-framed lights (two pairs of clear glazed doors at grade with push bars, and three single window lights over the limestone base). No dark spandrel panels and no recessed door bays. **DEVIATION (bounds):** the real six-riser exterior flights would project past the manifest X min. The 1.1 m rise is therefore taken by six risers inside a limestone-lined vestibule behind each door pair (X −73.7..−71.85, with handrails), and the exterior steps are removed.
+- **West Foyer bays** (-0.15; PHOTO `ea_1324`): each frame now has clear glazed leaves in light FrameSilver frames (two doors between two sidelights, with bottom rails and push bars) and a 4 x 3 upper grid (transoms at 5.1 and 6.2).
+- **West-wing relief** (-0.10; PHOTO `ea_1327`): a tall portrait panel 2.6 x 4.2 m set high (z 4.0-8.2, centred at Y −37.5), with a raised frame and a stylised figurative group carved in relief from limestone blocks.
+
+### Interior
+- **Outer-wall linings** (-0.40; all rooms): `wall()` now adds a PlasterWhite lining (group `Linings`) 4-16 mm inside every brick outer wall (t >= 0.3, z1 <= 13.01), with the same openings, so the window reveals are kept. Rooms no longer show the exterior brick as their inside finish.
+- **Loeb house** (-0.25; PHOTO `conv_loeb_house`): the seats are maroon (`SeatBurgundy` (0.15, 0.022, 0.032); the first-pass cushions and backs are reassigned to it). Framed vertical acoustic batten panels are added at the stage end, under the balcony and above the balcony slips. An emissive `CoveLine` runs on a cove shelf along both side walls and under each ceiling step. The balcony fascia gets a cove strip and 37 gold ribs.
+- **West Foyer** (-0.30; PHOTO `ea_1350`): the `Mural` is rewritten as a dense, darker figure field across the full band (Voronoi cells, dark outlines, noise shading). The foyer area lights drop from 650 to 360 W, and the `int_foyer` review-camera exposure from 1.2 to 0.4. The mural length stays 17.7 m (Y −26..−8.3, z 4.2-8.0) per the research dossier.
+- **Welcome Center** (-0.20 layout and part of the -0.15 signature deduction; PLAN `pmu_plan_first`, PHOTO `pt_welcome_5114`):
+  - offices 102A-E are partitioned (X 46.2..53.9, Y −45.85..−41.0) with desks, and the conference room (X 53.9..59.95) has a table, chairs and a screen;
+  - a maple wall face with a gold band and a 4 x 2 video wall sits on the office block;
+  - new `CarpetWelcome`: grey carpet with yellow and black plank chevrons;
+  - the Boilermaker Station desk is curved maple with a white top and a black name plate; the Gateway arch and sofas are re-sited.
+- **Pre-event lobby** (-0.10; PHOTO `wa_theater_preevent`): `StoneChevron` floor, wood-panel linings with vertical battens on the theatre wall and the west partition, and an upholstered bench.
+- **Admissions** (PHOTO `wa_admissions_lounge`): clad columns, orange swivel chairs, maple and the huddle rooms are already in the builder. No new work.
+- **HSSE study rooms** (-0.15; PLAN `pmu_plan_first` rooms 108.19 / 108.20 / 108.22): the canted carrel rooms are added:
+  - two polygonal rooms sit on the Ringel diamond's upper edges, with flat north walls and 45-degree outer cants;
+  - a five-sided room hangs off the north wall above the rotunda;
+  - partitions are glazed (plaster dado, clear band, plaster head), with doors;
+  - double-sided teal-screen carrels are set parallel to the canted walls.
+  Room lines are ±0.5 m (E).
+- **Vertical circulation** (-0.20 int; PLAN `pmu_plan_third`): both Loeb stair rooms continue from +5.2 to +9.0 with a second dog-leg (`dogleg(za=Z2, zb=Z3)`). The Z3 slab is cut over the flights, the stair-room walls rise to 12.3 with doors at +9.0, and the plaster lining goes up to 12.3. **Not modelled:** the Loeb lobby well below 0.0 (brief 1.5 below-grade rule; nothing below z = 0), and the curved Loeb rear wall (documented deviation, unchanged).
+
+### Asset, build and verification
+- Built 2026-12-09 in one chain job (`run_revision.ps1 -Rev r04 -Prev r03 -Steps build,fresh,sp,int,matched`, 29 interior views), non-staged. Saved with Blender 5.2.3.
+- Asset SHA-256 `0db1d493b2854cc1f95926df5857c4764e420df77cea4580180cdd37fd30f492`, 1,994,381 bytes.
+- build_report: BUILD_OK, 1,216 objects / 1,202 meshes, 136,842 verts, 100,920 faces, oob 0, notes []. Seats: theatre 180, Loeb 1,011 (743 + 268), Fowler 388. twin_passes 17,902 -> 73.
+- fresh_open_check: SHA matches, root identity, no linked libraries, no external images, no objects without material. World bounds X −74.3..64.25, Y −58.025..42.16, Z 0..24.0.
+- Renders: the official 13-view sp set in `r04/`, 29 interior / section / plan / glazing views in `r04/interiors/`, photo-matched cameras in `r04/matched/`, and comparison pairs in `r04/comparisons/`.

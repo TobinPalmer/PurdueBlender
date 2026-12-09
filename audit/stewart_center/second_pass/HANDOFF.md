@@ -1,5 +1,24 @@
 # stewart_center second pass: HANDOFF (Rossen modeler 19ed0924, continued by builder 74e8b4c3)
 
+## 2026-12-09 12:05Z update (r04 built; review 2 of 3 next)
+- review_r03 (ext 8.9 / int 8.15, gates pass, not accepted) committed 16309b16e. All its findings were addressed in r04
+  (see change_log r04). Only partial fixes, or not modelled:
+  - Loeb lobby well below 0.0 (below-grade rule);
+  - curved Loeb rear wall (deviation kept);
+  - Admissions south-wall visit rooms (no new work);
+  - mural stays 17.7 m long; its figure field is procedural (dark Voronoi), not a literal figurative copy.
+- **r04 is the official asset**:
+  - sha `0db1d493b2854cc1f95926df5857c4764e420df77cea4580180cdd37fd30f492`, 1216 objects, oob 0, notes [];
+  - fresh_open_check clean; Blender 5.2.3 (r03 was also 5.2.3, so nothing from 5.3 was overwritten);
+  - cache copy `assets/r04_0db1d493b285.blend`; builder snapshot `build_stewart_center_second_pass_r04.py`
+    (sha 90e22615...).
+- Renders in `r04/`: 13 sp views, 29 interiors, 21 matched, 34 comparison pairs, before/after vs r03.
+- Next reviewer folder: `audit/stewart_center/second_pass/review_r04` (session review 2 of 3).
+- Possible next steps:
+  - foyer still reads bright (white plaster and marble);
+  - Loeb cove lines are subtle;
+  - the HSSE north wall sits about 8 m further north than the plan, so the 108.19 room is registered to the wall.
+
 ## 2026-12-09 07:20Z update (session 2026-12-08 addendum: 3-review cap, coordinator workflow spawns reviewers)
 - The 2026-12-08 r03 jobs A/B never got a slot (killed by a restart). r03 was rebuilt from the frozen builder in ONE
   chain job (`run_revision.ps1 -Rev r03 -Prev r01 -Steps build,fresh,sp,int,matched -IntViews <29 views>`), non-staged.

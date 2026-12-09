@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\stewart_center.blend",
+ "asset_sha256": "0db1d493b2854cc1f95926df5857c4764e420df77cea4580180cdd37fd30f492",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1216,
+ "mesh_count": 1202,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -74.3,
+   64.25
+  ],
+  [
+   -58.025,
+   42.16
+  ],
+  [
+   -0.0,
+   24.0
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

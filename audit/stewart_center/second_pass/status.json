@@ -5,16 +5,17 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre (180, faces west), upper-floor meeting rooms, Trustees Room, Attic Room 462. Below-grade Ground/Basement documented only (brief 1.5). review_r01 scored the r01 interior 7.30; r03 (built 2026-12-09, 29 interior views) awaits review_r03.",
+    "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre (180, faces west), upper-floor meeting rooms, Trustees Room, Attic Room 462. Below-grade Ground/Basement documented only (brief 1.5). review_r01 scored the r01 interior 7.30; review_r03 scored r03 interior 8.15; r04 (outer-wall linings, Loeb battens/coves/maroon seats, Welcome offices/carpet/video wall, pre-event finishes, canted HSSE carrel rooms, stairs to +9.0) awaits review_r04.",
     "evidence": [
       "research/second_pass/buildings/stewart_center/interior_layout.md",
-      "audit/stewart_center/second_pass/review_r01/result.json"
+      "audit/stewart_center/second_pass/review_r01/result.json",
+      "audit/stewart_center/second_pass/review_r03/result.json"
     ],
-    "checked_revision": "r03"
+    "checked_revision": "r04"
   },
-  "phase": "fixing",
-  "current_revision": "r03",
-  "current_asset_sha256": "f89b20617d0f1aecd725604dd4a010a41db9e923f42096043e20f63e35babe0c",
+  "phase": "in_review",
+  "current_revision": "r04",
+  "current_asset_sha256": "0db1d493b2854cc1f95926df5857c4764e420df77cea4580180cdd37fd30f492",
   "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
   "reviews": [
     {
@@ -57,10 +58,10 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r02 = staged unreviewed intermediate. r03 (frozen builder f9c5299b = r02 + coplanar twin-face resolver, West Foyer frames, foyer coffers/mural/terrazzo, Fowler diffusers, Ringel open room, ballast decks) built and rendered 2026-12-09 00:27-02:12 EST in one chain job: BUILD_OK 1181 objects, oob 0, notes [], fresh_open_check clean, sp + 29 interiors + 21 matched. Installed as the official asset; awaiting review 1 of 3 (session cap) in review_r03.",
-  "updated_at": "2026-12-09T08:25:00Z",
+  "notes": "r04 (builder sha 90e22615 = review_r03 fixes: brick/tile colour, outer-wall linings, Loeb west flush 7-light screen with interior vestibule risers, West Foyer clear leaves + 4x3 grid, tall relief, Loeb battens/coves/maroon seats, darker mural + foyer exposure, Welcome offices/conference/chevron carpet/video wall/desk, pre-event finishes, canted HSSE carrel rooms, Loeb stair rooms to +9.0) built 2026-12-09 in one chain job: BUILD_OK 1216 objects, oob 0, notes [], fresh_open_check clean, sp + 29 interiors + 21 matched. Official asset; awaiting review 2 of 3 in review_r04. Blender 5.2.3 (previous asset also 5.2.3).",
+  "updated_at": "2026-12-09T12:05:00Z",
   "session_2026_12_08_review_rounds_used": 1,
-  "next_review_folder": null,
+  "next_review_folder": "audit/stewart_center/second_pass/review_r04",
   "latest_review_score": 8.9,
   "latest_interior_score": 8.15
 }
