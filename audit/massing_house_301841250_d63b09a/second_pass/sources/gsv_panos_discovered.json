@@ -1,0 +1,56 @@
+[
+  {
+    "panoid": "yeJnz-g82lISK7-YVPc1RA",
+    "lat": 40.43142249450896,
+    "lon": -86.91773903269672,
+    "date": "2023-07",
+    "label": "nw_waldron_stadium",
+    "yaw": 153.2,
+    "dist_m": 43.3
+  },
+  {
+    "panoid": "VQXEitj9GbgTh3hGYNwKTg",
+    "lat": 40.43112225258997,
+    "lon": -86.91795846600563,
+    "date": "2009-06",
+    "label": "west_waldron_n",
+    "yaw": 103.0,
+    "dist_m": 37.1
+  },
+  {
+    "panoid": "Lb9Hci8fL7uLyWRPlEuByw",
+    "lat": 40.43093356386452,
+    "lon": -86.91796274762125,
+    "date": "2019-08",
+    "label": "west_waldron_entry",
+    "yaw": 81.5,
+    "dist_m": 37.9
+  },
+  {
+    "panoid": "yMKXZX4__a3hPytcjx2pJg",
+    "lat": 40.430841293209745,
+    "lon": -86.91796840546988,
+    "date": "2019-08",
+    "label": "sw_waldron_s",
+    "yaw": 78.6,
+    "dist_m": 39.8
+  },
+  {
+    "panoid": "cmvyPgL6pTUpXlptfQ0GpA",
+    "lat": 40.43142490060285,
+    "lon": -86.91751401694675,
+    "date": "2023-07",
+    "label": "north_stadium_w",
+    "yaw": 178.4,
+    "dist_m": 34.9
+  },
+  {
+    "panoid": "ik3TN2qVG0IL-aQVkpKUVg",
+    "lat": 40.43127783592008,
+    "lon": -86.91734282689151,
+    "date": "2017-08",
+    "label": "north_stadium_e",
+    "yaw": 210.3,
+    "dist_m": 23.9
+  }
+]

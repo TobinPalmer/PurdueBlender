@@ -1,0 +1,96 @@
+{
+  "building_id": "massing_house_301841250_d63b09a",
+  "count": 18,
+  "sources": [
+    {
+      "file": "esri_z19_sigep_context.jpg",
+      "bytes": 231022,
+      "sha256": "61d5c2825b4b0c6c93dc397ae0dc966b04ec3a89d7347813df62db981f6e2a85"
+    },
+    {
+      "file": "esri_z20_sigep_overlay.jpg",
+      "bytes": 234535,
+      "sha256": "87cac7e9e07715ee33a6d4c3ee36035d46864a8ee65b8623e3bf4b623c4fcb09"
+    },
+    {
+      "file": "esri_z20_sigep_raw.jpg",
+      "bytes": 228277,
+      "sha256": "933a871ca052f94473f464a84d426171bbe2894874b023016b2c060d0f2398a1"
+    },
+    {
+      "file": "gsv_01_nw_waldron_stadium_2023-07_wide.jpg",
+      "bytes": 118101,
+      "sha256": "02855c9f2eab9f4236e2f63555d53e973eaf260217d81d87ede78a249b819f88"
+    },
+    {
+      "file": "gsv_01_nw_waldron_stadium_2023-07_zoom.jpg",
+      "bytes": 102501,
+      "sha256": "9c42f0958174d5f4d92f7842d4c0130ee3664ecf5f9f6783220c11551c86fd59"
+    },
+    {
+      "file": "gsv_02_west_waldron_n_2009-06_wide.jpg",
+      "bytes": 150609,
+      "sha256": "329158fe2de432ac730015bd7e77da9a6cd90a027ff01d8239ba082dcd9c5458"
+    },
+    {
+      "file": "gsv_02_west_waldron_n_2009-06_zoom.jpg",
+      "bytes": 120489,
+      "sha256": "8a4dc612441ade9f0585425a16d8b98336f982a3f39498e56d68569dbd6623b4"
+    },
+    {
+      "file": "gsv_03_west_waldron_entry_2019-08_wide.jpg",
+      "bytes": 137511,
+      "sha256": "5dd5eb1742fe7b1b4211fb8140d3fabc6ca5e1dab941f96490ec4d41b4aca960"
+    },
+    {
+      "file": "gsv_03_west_waldron_entry_2019-08_zoom.jpg",
+      "bytes": 112073,
+      "sha256": "e46724be4baffc53e917e0b8c1d6fd89f4ff5e09067ad25ae60a7b9ac5b12216"
+    },
+    {
+      "file": "gsv_04_sw_waldron_s_2019-08_wide.jpg",
+      "bytes": 175247,
+      "sha256": "869d03396e04e81ac4729597baa71dec5af1145a095bfdbe03cdcc1e85761ac9"
+    },
+    {
+      "file": "gsv_04_sw_waldron_s_2019-08_zoom.jpg",
+      "bytes": 148581,
+      "sha256": "8a6dbf283d71241de295913bf405a577644781d519d42532b4480cba6615985f"
+    },
+    {
+      "file": "gsv_05_north_stadium_w_2023-07_wide.jpg",
+      "bytes": 117552,
+      "sha256": "90de8440cac28f9fdaf72858ea5c786d025ce913f41934b64a03ba5bdd50bf87"
+    },
+    {
+      "file": "gsv_05_north_stadium_w_2023-07_zoom.jpg",
+      "bytes": 122754,
+      "sha256": "4e551c0b18077e9086ebf610e063b7ed06e8c5b1028271135fd26cfdaac864b5"
+    },
+    {
+      "file": "gsv_06_north_stadium_e_2017-08_wide.jpg",
+      "bytes": 111244,
+      "sha256": "cf92ec538ebdb73484c664850d74baf8307aead4d521aa4e1b20308e5bbf0443"
+    },
+    {
+      "file": "gsv_06_north_stadium_e_2017-08_zoom.jpg",
+      "bytes": 99703,
+      "sha256": "1ef52cdc087ffb97bde2bafd54784175dcdc711a9406dd3360cebf3ecc683bca"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1215,
+      "sha256": "ca41e51cde1e252aafd0d3299b608d0b860bf62bdc9e9a5f0469bc4a45cc4343"
+    },
+    {
+      "file": "lidar_2018_ndhm_sigep.json",
+      "bytes": 1365,
+      "sha256": "2afe3bd76277369eb899ec92420e94b1d374c03ad61c168cf7540be41bade63c"
+    },
+    {
+      "file": "ndhm_sigep_heatmap.png",
+      "bytes": 10046,
+      "sha256": "15b77ca0119961c2ad5312fd988207f2e99410a1dd41720990cf654b60ee5e48"
+    }
+  ]
+}
