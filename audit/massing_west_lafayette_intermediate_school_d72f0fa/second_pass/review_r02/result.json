@@ -1,0 +1,207 @@
+{
+  "building_id": "massing_west_lafayette_intermediate_school_d72f0fa",
+  "building_name": "West Lafayette Intermediate School (1838 N. Salisbury St., West Lafayette, R229)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend",
+  "asset_sha256": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T02:32:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/122 blocked exterior glazing independently verified outward & inward; 0 ALL-mesh BVH overlaps including WLIS_Exterior_Glazing; crisp Admin/Academic 4x3 aluminum windows topped by smooth light-gray metal spandrel panels & twin pale-limestone pier bands, right-of-entry double aluminum storefront door + Kalwall translucent clerestory, continuous Media Center upper clerestory band w/ vertical crimson accents, and fully enclosed clerestory spine bays."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 likeness to schmidt_exterior_main_entry.jpg & esri_z20_footprint_overlay.png: full 4-post crimson steel open-web entry canopy under silver corrugated metal roof fascia, crisp open transparent-alpha red WEST LAFAYETTE INTERMEDIATE SCHOOL letters bracketed on the front crimson portal frame, 3-band brick/limestone entry piers w/ dark-charcoal bollards, correctly hoist-oriented US flag centered on a concrete pedestrian island leading straight to the crosswalk, and clean sloped silver commons shed roof."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 45-node OSM way/772742586 X-wing world footprint (all_bounds X=[26.177, 196.250], Y=[1867.509, 2020.823], Z=[-0.035, 12.190]) with 0 manifest neighbor building collisions (wide lawn/parking/flagpole staging kept strictly render-only); Media Center 3x3 skylight roof step sealed cleanly; SE Cafeteria & East Orchestra exit doors fitted with concrete landing stoops."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Deepened warm reddish-brown brick, pale Indiana limestone accent bands & base, corrugated silver fascia & commons shed roof, milky translucent Kalwall polycarbonate panels, bright white TPO roofs, and clean render-only lawn/tree staging (crude boxy yellow buses removed)."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 24/24 renders strictly post-date the saved .blend (+12.49s to +235.19s, 0 stale) with verified disk SHA-256, 21/21 packed RGBA textures, 11/11 invisible lights (cam/glossy/trans), 0 ALL-mesh BVH overlaps, and 0 manifest neighbor collisions."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 10.0,
+    "max_score": 10.0,
+    "accepted": true,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete walkable 114,186 SF school interior across all 36 diagonal wing classrooms, Red-Steel Clerestory Spine, Main Office, finished Commons Entry Hall (w/ brick piers, café clusters, wave benches & trophy vitrine), fully programmed central core (Art & Makerspace Studio, Athletic Concourse, Boys/Girls PE Locker Rooms, Commercial Kitchen), Media Center, Gymnasium, Cafeteria/Stage, Orchestra Room & ADA Restroom — 100% sealed with 0 raw exterior brick seams or daylight wall slits."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & civic spaces",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "1:1 visual fidelity to Schmidt Associates & KJG IDEA Award photography: Clerestory Spine paired brick/limestone piers, upper charcoal acoustic panels, framed interior storefront glazing & patterned terrazzo bands (11_int); Media Center brick/limestone piers, upper clerestory w/ crimson mullions, linear LED + skylight ceiling, wall-to-wall bookcases beneath J.K. Rowling mural & S-curved wave benches (14_int..15_int); Gymnasium 'ROBERT \"LEFTY\" TROYER COURT' centered above bright crimson bleachers w/ silver step aisles, black-framed glass backboards w/ crimson padding, diagonal dark steel V-mounts, orange rims & open mesh nets (16_int..17_int)."
+      },
+      "furnishings_and_props": {
+        "label": "Furnishings, seating, millwork & instruments",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Sculpted mahogany figure-8 cellos & double basses on oak racks w/ angled music stands & sheet music (19_int); open 3D recessed birch cubbies stocked w/ student bins & contoured cantilever chairs (20_int); compound microscopes, conical Erlenmeyer flasks on lab trays & see-through borrowed-light corridor observation window (21_int); full enclosed ADA restroom stall w/ pilasters, headrail & inward-open door revealing sculpted commercial porcelain toilet, bright chrome Sloan flushometer, bilateral grab bars, recessed hollow sinks w/ soap dispensers & floor drain (22_int); framed oak door w/ glass sidelight & visitor seating in Main Office (13_int)."
+      },
+      "materials_lighting_and_craft": {
+        "label": "Materials, lighting, textures & craft",
+        "max": 1.5,
+        "awarded": 1.5,
+        "deductions": [],
+        "notes": "Gleaming varnished maple hardwood basketball court w/ full court markings & center WL Red Devils logo (16_int..17_int); clean white/gray Cafeteria VCT main floor w/ crimson/white/gray checkered serving-line border, acoustic panels, oak exit door & clock below US flag (18_int, 24_cutaway); labeled continent world map (20_int); full element-symbol Periodic Table H..Rn (21_int); balanced 2x4 LED ceiling troffers across classrooms/STEM/Orchestra; 11/11 invisible native Cycles AREA lights & 21/21 packed RGBA images."
+      }
+    },
+    "reviewed_views": [
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/11_int_clerestory_spine.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/12_int_commons_entry_hall.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/13_int_main_office_reception.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/14_int_media_center_hero.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/15_int_media_center_reading.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/16_int_gymnasium_hero.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/17_int_gymnasium_scoreboard.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/18_int_cafeteria_stage.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/19_int_orchestra_room.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/20_int_grade5_classroom.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/21_int_stem_science_lab.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/22_int_student_restroom.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/23_cutaway_full_campus_plan.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/24_cutaway_commons_core_oblique.png"
+    ]
+  },
+  "accepted": true,
+  "overall_accepted": true,
+  "findings": [],
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": true,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "reviewed_views": [
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/01_ext_hero_main_entry.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/02_ext_canopy_detail.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/03_ext_admin_and_entry.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/04_ext_se_commons_cafe.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/05_ext_east_gym_orchestra.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/06_ext_playground_courtyard.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/07_ext_north_bus_loop.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/08_ext_nw_sw_academic_wings.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/09_ext_aerial_overview_sw.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/10_ext_aerial_overview_ne.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/11_int_clerestory_spine.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/12_int_commons_entry_hall.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/13_int_main_office_reception.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/14_int_media_center_hero.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/15_int_media_center_reading.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/16_int_gymnasium_hero.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/17_int_gymnasium_scoreboard.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/18_int_cafeteria_stage.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/19_int_orchestra_room.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/20_int_grade5_classroom.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/21_int_stem_science_lab.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/22_int_student_restroom.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/23_cutaway_full_campus_plan.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r02/24_cutaway_commons_core_oblique.png"
+  ],
+  "evidence": {
+    "disk_sha256_verified": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+    "disk_bytes": 3050018,
+    "renders_count": 24,
+    "stale_renders": 0,
+    "fresh_open_independent_blender_5_3": {
+      "scene": "Building_massing_west_lafayette_intermediate_school_d72f0fa",
+      "collection": "Asset_massing_west_lafayette_intermediate_school_d72f0fa",
+      "root_object": "AssetRoot_massing_west_lafayette_intermediate_school_d72f0fa",
+      "total_objects": 18,
+      "mesh_count": 6,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "libraries": 0,
+      "images_packed": 21,
+      "images_unpacked": 0,
+      "lights_total": 11,
+      "bad_lights": 0,
+      "nan_verts": 0,
+      "all_bounds_world_m": [
+        [26.177, 196.25],
+        [1867.509, 2020.823],
+        [-0.035, 12.19]
+      ],
+      "manifest_neighbor_collisions": 0,
+      "inter_mesh_bvh_overlaps": 0,
+      "blocked_exterior_glazing_opaque_walls": 0
+    },
+    "r01_findings_resolved": [
+      "GATE-FOOTPRINT-1",
+      "EXT-R1-1",
+      "EXT-R1-2",
+      "INT-R1-1",
+      "INT-R1-2",
+      "INT-R1-3",
+      "INT-R1-4",
+      "INT-R1-5"
+    ],
+    "sources_reviewed": [
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/esri_z20_footprint_overlay.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_exterior_main_entry.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/idea_award_p61.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_media_center.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_gymnasium.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_cafeteria.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_classroom.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_science_classroom.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_orchestra_room.jpg"
+    ]
+  },
+  "recommended_gallery_renders": [
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/01_ext_hero_main_entry.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/02_ext_canopy_detail.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/03_ext_admin_and_entry.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/04_ext_playground_courtyard.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/05_ext_aerial_overview_sw.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/06_ext_aerial_overview_ne.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/07_int_clerestory_spine.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/08_int_media_center_hero.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/09_int_gymnasium_hero.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/10_int_cafeteria_stage.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/11_int_stem_science_lab.png",
+    "finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/12_cutaway_commons_core_oblique.png"
+  ]
+}
