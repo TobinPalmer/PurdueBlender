@@ -1,0 +1,101 @@
+{
+  "building_id": "brees_student_athletic_academic_center",
+  "rank": "R154",
+  "building_name": "Drew and Brittany Brees Student-Athlete Academic Center + Holloway Gymnasium (BRES)",
+  "address": "1000 N. John R. Wooden Drive, West Lafayette, IN 47907",
+  "source_feature_id": 255,
+  "revision": "revision_r01",
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES (METAL GPU, AgX, OpenImageDenoise)",
+  "blend_file": "modular/buildings/brees_student_athletic_academic_center.blend",
+  "builder_script": "modular/buildings/build_brees_student_athletic_academic_center_second_pass.py",
+  "sha256": "f4b029f248995250933a528c9cbec3237489c5492211eb3f2cee1c5a8fc61411",
+  "size_bytes": 18822084,
+  "contract": {
+    "scene_name": "Scene",
+    "sole_collection": "Asset_brees_student_athletic_academic_center",
+    "root_empty": "AssetRoot_brees_student_athletic_academic_center",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -243.35271339058767,
+      745.9921385884661
+    ],
+    "orientation_theta_deg_ccw": 2.735,
+    "bounds_xyz_m": {
+      "x": [-38.2859, 40.1407],
+      "y": [-38.7456, 41.0004],
+      "z": [0.0, 16.8]
+    }
+  },
+  "scene_inventory": {
+    "total_objects": 50,
+    "mesh_objects": 11,
+    "area_lights": 38,
+    "camera_visible_lights": 0,
+    "verts": 88986,
+    "polys": 80639,
+    "closed_shells": 6061,
+    "materials": 57,
+    "packed_rgba_textures": 19,
+    "unpacked_images": 0,
+    "non_portable_image_paths": 0
+  },
+  "verifier_exact_audit": {
+    "sole_coll_ok": true,
+    "massing_hits": 0,
+    "stray_objects": 0,
+    "unparented_objects": 0,
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "external_libraries": 0,
+    "flat_2node_materials": 0,
+    "object_coord_tex_brick": 0,
+    "tex_wave_wood": 0,
+    "sat_4mm": { "diff_mat": 0, "cross_obj": 0, "same_obj": 0, "total": 0 },
+    "sat_6mm": { "diff_mat": 0, "cross_obj": 0, "same_obj": 0, "total": 0 },
+    "inverted_closed_shells": 0,
+    "non_manifold_edges": 0,
+    "floating_18mm": 0,
+    "floating_25mm": 0,
+    "mirrored_uv_faces": 0,
+    "blocked_exterior_glazing": 0,
+    "direct_sky_leaks": 0,
+    "stale_renders": 0
+  },
+  "discrepancies_resolved": [
+    "D01", "D02", "D03", "D04", "D05", "D06",
+    "D07", "D08", "D09", "D10", "D11", "D12"
+  ],
+  "renders": {
+    "exterior_count": 8,
+    "interior_and_cutaway_count": 14,
+    "total_renders": 22,
+    "exterior": [
+      "renders_exterior/ext_01_west_brees_sign_banner_ivy.png",
+      "renders_exterior/ext_02_west_fascia_windows_close.png",
+      "renders_exterior/ext_03_nw_oblique_aerial.png",
+      "renders_exterior/ext_04_sw_oblique_aerial.png",
+      "renders_exterior/ext_05_north_barrel_canopy.png",
+      "renders_exterior/ext_06_se_weist_fan_entrance.png",
+      "renders_exterior/ext_07_south_concourse_apron.png",
+      "renders_exterior/ext_08_top_ortho_roof.png"
+    ],
+    "interior": [
+      "renders_interior/int_01_holloway_belin_court_hero.png",
+      "renders_interior/int_02_holloway_north_scoreboard_trusses.png",
+      "renders_interior/int_03_1f_vanguard_curved_sofa_hero.png",
+      "renders_interior/int_04_1f_open_study_gold_wall.png",
+      "renders_interior/int_05_1f_group_study_corridor.png",
+      "renders_interior/int_06_1f_group_study_room.png",
+      "renders_interior/int_07_1f_dividable_classroom.png",
+      "renders_interior/int_08_1f_restroom_tiled.png",
+      "renders_interior/int_09_1f_newell_training_room.png",
+      "renders_interior/int_10_2f_drew_brees_lounge_hero.png",
+      "renders_interior/int_11_2f_ribnek_computer_lab.png",
+      "renders_interior/int_12_nw_fire_stairwell.png",
+      "renders_interior/int_cut_01_floor1_full_complex.png",
+      "renders_interior/int_cut_02_floor2_brees_center.png"
+    ]
+  }
+}

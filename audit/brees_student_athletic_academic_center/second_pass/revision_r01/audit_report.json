@@ -1,0 +1,55 @@
+{
+  "sha256": "f4b029f248995250933a528c9cbec3237489c5492211eb3f2cee1c5a8fc61411",
+  "size_bytes": 18822084,
+  "sole_coll_ok": true,
+  "massing_hits": 0,
+  "stray": 0,
+  "unparented": 0,
+  "cameras": 0,
+  "fonts": 0,
+  "curves": 0,
+  "ext_libs": 0,
+  "visible_lights": 0,
+  "bounds_xyz": [
+    [
+      -38.2859,
+      40.1407
+    ],
+    [
+      -38.7456,
+      41.0004
+    ],
+    [
+      0.0,
+      16.8
+    ]
+  ],
+  "packed_imgs": 19,
+  "unpacked_imgs": 0,
+  "bad_img_paths": 0,
+  "flat_2node": 0,
+  "brick_obj_coord": 0,
+  "wave_wood": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0
+  },
+  "sat_6mm_top": [],
+  "closed_shells": 6061,
+  "inverted": 0,
+  "non_manifold": 0,
+  "floating_18mm": 0,
+  "floating_18_samples": [],
+  "floating_25mm": 0,
+  "mirrored_uvs": 0,
+  "blocked_glazing": 0,
+  "sky_leaks": 0
+}
