@@ -1,0 +1,98 @@
+{
+  "building_id": "R204",
+  "slug": "chi_psi",
+  "display_name": "Chi Psi Fraternity Lodge (Alpha Epsilon Tau)",
+  "address": "950 David Ross Rd, West Lafayette, IN 47906",
+  "revision": "revision_r02",
+  "blender_version": "5.3.1",
+  "blend_path": "modular/buildings/chi_psi.blend",
+  "builder_script": "modular/buildings/build_chi_psi_second_pass.py",
+  "blend_size_bytes": 5527708,
+  "blend_sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+  "scene_name": "Building_chi_psi",
+  "collection_name": "Asset_chi_psi",
+  "geometry": {
+    "mesh_objects": 10,
+    "verts": 46400,
+    "polys": 42437,
+    "closed_islands": 3450,
+    "materials": 50,
+    "packed_images": 16,
+    "invisible_area_lights": 27,
+    "z_min_m": 0.0,
+    "z_max_m": 10.874,
+    "bounds_xy_m": [
+      -14.431,
+      -16.486,
+      17.855,
+      15.765
+    ]
+  },
+  "technical_gates": {
+    "sat_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "floating_gt_18mm": 0,
+    "inverted_closed_shells": 0,
+    "neg_uv_visible": 0,
+    "blocked_glazing": 0,
+    "sky_leaks": 0,
+    "flat_2node_materials": 0,
+    "visible_lights": 0,
+    "unpacked_images": 0,
+    "broken_images": 0,
+    "massing_leaks": 0,
+    "stale_renders": 0
+  },
+  "resolved_findings": [
+    "R01-F01",
+    "R01-F02",
+    "R01-F03",
+    "R01-F04",
+    "R01-F05",
+    "R01-F06"
+  ],
+  "renders": {
+    "exterior_count": 8,
+    "interior_count": 19,
+    "total_count": 27,
+    "exterior": [
+      "renders_exterior/ext_01_nw_front_hero.png",
+      "renders_exterior/ext_02_nw_portico_signage_close.png",
+      "renders_exterior/ext_03_nw_ne_oblique.png",
+      "renders_exterior/ext_04_nw_sw_oblique.png",
+      "renders_exterior/ext_05_se_rear_patio.png",
+      "renders_exterior/ext_06_top_ortho_roof.png",
+      "renders_exterior/ext_07_aerial_elevated.png",
+      "renders_exterior/ext_08_sw_frosted_bath_close.png"
+    ],
+    "interior": [
+      "renders_interior/int_01_1f_grand_foyer_stair.png",
+      "renders_interior/int_02_1f_great_hall_fireplace.png",
+      "renders_interior/int_03_1f_billiards_bay.png",
+      "renders_interior/int_04_1f_library_study.png",
+      "renders_interior/int_05_1f_dining_hall.png",
+      "renders_interior/int_06_1f_commercial_kitchen.png",
+      "renders_interior/int_07_1f_laundry_shelf_boiler.png",
+      "renders_interior/int_08_1f_powder_room.png",
+      "renders_interior/int_09_2f_stair_gallery.png",
+      "renders_interior/int_10_2f_gable_bedroom.png",
+      "renders_interior/int_11_2f_communal_bath.png",
+      "renders_interior/int_12_1f_pantry_open_doorway.png",
+      "renders_interior/int_13_1f_se_stair_alcove.png",
+      "renders_interior/int_14_2f_east_corridor_rm210.png",
+      "renders_interior/int_15_2f_rm210_crown_interior.png",
+      "renders_interior/int_16_1f_laundry_shelf_flush.png",
+      "renders_interior/int_17_1f_se_mudroom_alcove.png",
+      "renders_interior/int_cut_01_floor1.png",
+      "renders_interior/int_cut_02_floor2.png"
+    ]
+  }
+}

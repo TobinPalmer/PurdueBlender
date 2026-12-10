@@ -436,10 +436,50 @@ def make_non_tir_glass(name, tint=(0.88, 0.93, 0.95, 1.0), rough=0.04, refl=0.18
     return m
 
 
+def make_frosted_privacy_glass(name, tint=(0.90, 0.93, 0.92, 1.0)):
+    """Genuine acid-etched frosted privacy glass (milky diffused translucency + matte reflection, shadow-ray transparent!)."""
+    m = bpy.data.materials.new(name)
+    m.diffuse_color = (tint[0], tint[1], tint[2], 0.85)
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    transl = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    transl.inputs["Color"].default_value = tint
+    gloss = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gloss.inputs["Color"].default_value = (0.96, 0.98, 1.0, 1.0)
+    gloss.inputs["Roughness"].default_value = 0.28
+    # Micro-etched glass bump noise so frosted pane has subtle tactile texture
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ns = nt.nodes.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value = 180.0
+    ns.inputs["Detail"].default_value = 4.0
+    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.04
+    bmp.inputs["Distance"].default_value = 0.002
+    nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], gloss.inputs["Normal"])
+    nt.links.new(bmp.outputs["Normal"], transl.inputs["Normal"])
+    mix_vis = nt.nodes.new("ShaderNodeMixShader")
+    mix_vis.inputs["Fac"].default_value = 0.30
+    nt.links.new(transl.outputs["BSDF"], mix_vis.inputs[1])
+    nt.links.new(gloss.outputs["BSDF"], mix_vis.inputs[2])
+    trans_sh = nt.nodes.new("ShaderNodeBsdfTransparent")
+    trans_sh.inputs["Color"].default_value = (0.86, 0.89, 0.88, 1.0)
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mix_sh = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mix_sh.inputs["Fac"])
+    nt.links.new(mix_vis.outputs["Shader"], mix_sh.inputs[1])
+    nt.links.new(trans_sh.outputs["BSDF"], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
 MAT = {
     "brick": make_pbr_mat("ChiPsi_Red_Brick", (0.44, 0.14, 0.08, 1), 0.80, 0.0, TEX["brick_col"], TEX["brick_bmp"], 0.36),
     "shingle": make_pbr_mat("ChiPsi_Espresso_Shingle", (0.14, 0.10, 0.08, 1), 0.86, 0.0, TEX["shingle_col"], TEX["shingle_bmp"], 0.34),
     "oak": make_pbr_mat("ChiPsi_Honey_Oak", (0.48, 0.28, 0.13, 1), 0.34, 0.0, TEX["oak_col"], TEX["oak_bmp"], 0.16),
+    "oak_cab": make_pbr_mat("ChiPsi_Oak_Cabinetry", (0.42, 0.24, 0.10, 1), 0.34, 0.0, proc_scale=18.0, proc_var=0.11, proc_bmp=0.05),
     "walnut": make_pbr_mat("ChiPsi_Dark_Walnut", (0.20, 0.10, 0.05, 1), 0.32, 0.0, TEX["walnut_col"], TEX["oak_bmp"], 0.12),
     "foyer_tile": make_pbr_mat("ChiPsi_Foyer_CheckTile", (0.65, 0.62, 0.56, 1), 0.22, 0.0, TEX["foyer_col"], TEX["foyer_bmp"], 0.14),
     "bath_tile": make_pbr_mat("ChiPsi_Bath_Tile", (0.86, 0.84, 0.80, 1), 0.20, 0.0, TEX["tile_col"], TEX["tile_bmp"], 0.18),
@@ -461,7 +501,7 @@ MAT = {
     "drywall_purple": make_pbr_mat("ChiPsi_Chapter_PlumAccent", (0.20, 0.11, 0.30, 1), 0.82, 0.0, proc_scale=20.0, proc_var=0.06, proc_bmp=0.04),
     "ceiling": make_pbr_mat("ChiPsi_Ceiling_Plaster", (0.91, 0.90, 0.87, 1), 0.88, 0.0, proc_scale=18.0, proc_var=0.03, proc_bmp=0.03),
     "glass": make_non_tir_glass("ChiPsi_Clear_Glass", (0.88, 0.93, 0.95, 1.0), 0.03, 0.18),
-    "glass_frosted": make_non_tir_glass("ChiPsi_Frosted_Glass", (0.91, 0.92, 0.90, 1.0), 0.35, 0.28),
+    "glass_frosted": make_frosted_privacy_glass("ChiPsi_Frosted_Glass", (0.90, 0.93, 0.92, 1.0)),
     "leather": make_pbr_mat("ChiPsi_Club_Leather", (0.24, 0.12, 0.07, 1), 0.42, 0.0, proc_scale=48.0, proc_var=0.12, proc_bmp=0.10),
     "charcoal_fab": make_pbr_mat("ChiPsi_Charcoal_Fabric", (0.18, 0.19, 0.22, 1), 0.88, 0.0, proc_scale=60.0, proc_var=0.09, proc_bmp=0.10),
     "purple_fab": make_pbr_mat("ChiPsi_Royal_Purple_Fabric", (0.22, 0.09, 0.36, 1), 0.84, 0.0, proc_scale=60.0, proc_var=0.10, proc_bmp=0.09),
@@ -472,7 +512,8 @@ MAT = {
     "porcelain": make_pbr_mat("ChiPsi_Porcelain_White", (0.93, 0.92, 0.90, 1), 0.14, 0.0, proc_scale=22.0, proc_var=0.03, proc_bmp=0.02),
     "mirror": make_pbr_mat("ChiPsi_Mirror", (0.92, 0.94, 0.96, 1), 0.03, 1.0, proc_scale=10.0, proc_var=0.02, proc_bmp=0.008),
     "dark_iron": make_pbr_mat("ChiPsi_Wrought_Iron", (0.07, 0.07, 0.075, 1), 0.44, 0.86, proc_scale=42.0, proc_var=0.14, proc_bmp=0.09),
-    "foliage": make_pbr_mat("ChiPsi_Boxwood_Foliage", (0.030, 0.078, 0.022, 1), 0.78, 0.0, proc_scale=48.0, proc_var=0.36, proc_bmp=0.28),
+    "foliage": make_pbr_mat("ChiPsi_Boxwood_Foliage", (0.032, 0.084, 0.024, 1), 0.78, 0.0, proc_scale=58.0, proc_var=0.42, proc_bmp=0.34),
+    "foliage_dark": make_pbr_mat("ChiPsi_Boxwood_Deep", (0.018, 0.056, 0.015, 1), 0.82, 0.0, proc_scale=64.0, proc_var=0.40, proc_bmp=0.34),
     "mulch": make_pbr_mat("ChiPsi_Bed_Mulch", (0.28, 0.17, 0.09, 1), 0.94, 0.0, proc_scale=38.0, proc_var=0.22, proc_bmp=0.26),
     "bark": make_pbr_mat("ChiPsi_Firewood_Bark", (0.18, 0.11, 0.07, 1), 0.88, 0.0, proc_scale=32.0, proc_var=0.24, proc_bmp=0.24),
     "firebox": make_pbr_mat("ChiPsi_Firebox_Soot", (0.04, 0.03, 0.025, 1), 0.95, 0.0, proc_scale=14.0, proc_var=0.24, proc_bmp=0.18),
@@ -689,7 +730,7 @@ class MeshGroup:
             f.material_index = self._midx(mat_key if fd == face_dir else "walnut")
             self._assign_uv(f, [c[k] for k in idxs], uv_fit=(fd == face_dir))
 
-    def add_icosphere(self, cx, cy, cz, rx, ry, rz, mat_key, subdiv=2, lobe_amp=0.0, seed=0.0, z_floor=None):
+    def add_icosphere(self, cx, cy, cz, rx, ry, rz, mat_key, subdiv=2, lobe_amp=0.0, seed=0.0, z_floor=None, smooth=True):
         tmp = bmesh.new()
         bmesh.ops.create_icosphere(tmp, subdivisions=subdiv, radius=1.0)
         vmap, lpos = {}, {}
@@ -697,10 +738,18 @@ class MeshGroup:
             ux, uy, uz = v.co.x, v.co.y, v.co.z
             sc = 1.0
             if lobe_amp > 0.0:
-                sc += lobe_amp * (
-                    0.55 * math.sin(3.2 * ux + seed) * math.cos(3.0 * uy - seed * 0.7)
-                    + 0.45 * math.cos(4.1 * uz + 2.3 * ux + seed * 1.3)
-                )
+                if not smooth:
+                    # Multi-octave crisp botanical leaf-cluster profile (zero smooth clay potatoes!)
+                    sc += lobe_amp * (
+                        0.46 * math.sin(4.4 * ux + seed) * math.cos(4.2 * uy - seed * 0.7)
+                        + 0.34 * math.sin(7.8 * ux + 6.5 * uz + seed * 1.3) * math.cos(7.2 * uy - seed)
+                        + 0.20 * math.cos(12.5 * uy + 11.0 * ux - 10.5 * uz + seed * 2.1)
+                    )
+                else:
+                    sc += lobe_amp * (
+                        0.55 * math.sin(3.2 * ux + seed) * math.cos(3.0 * uy - seed * 0.7)
+                        + 0.45 * math.cos(4.1 * uz + 2.3 * ux + seed * 1.3)
+                    )
             pz = cz + uz * rz * sc
             if z_floor is not None and pz < z_floor:
                 pz = z_floor
@@ -711,7 +760,7 @@ class MeshGroup:
         for f in tmp.faces:
             nf = self.bm.faces.new([vmap[v.index] for v in f.verts])
             nf.material_index = midx
-            nf.smooth = True
+            nf.smooth = smooth
             self._assign_uv(nf, [lpos[v.index] for v in f.verts])
         tmp.free()
 
@@ -1343,8 +1392,11 @@ shrub_spots = [
     (+9.2, Y_MAIN_FRONT + 0.58, 0.38), (+12.00, Y_MAIN_FRONT + 0.58, 0.40),
     (+9.95, Y_REAR - 0.65, 0.44), (+11.55, Y_REAR - 0.65, 0.46),
 ]
+# Multi-octave flat-shaded broadleaf evergreen boxwood shrubs on grounded dark mulch beds (0 clay blobs, 0 SAT!)
 for idx_s, (sx, sy, rs) in enumerate(shrub_spots):
-    G_SITE.add_icosphere(sx, sy, rs * 0.72, rs * 1.15, rs * 1.05, rs * 0.85, "foliage", subdiv=4, lobe_amp=0.22, seed=idx_s * 1.4 + 0.3, z_floor=0.004)
+    G_SITE.add_cyl(sx, sy, Z_GROUND + 0.004, Z_GROUND + 0.046, rs * 1.25, "mulch", segs=16)
+    mk_sh = "foliage" if idx_s % 2 == 0 else "foliage_dark"
+    G_SITE.add_icosphere(sx, sy, 0.048 + rs * 0.68, rs * 1.18, rs * 1.08, rs * 0.88, mk_sh, subdiv=3, lobe_amp=0.34, seed=idx_s * 1.7 + 0.4, z_floor=0.050, smooth=False)
 
 # SE Rear Concrete Patio Furniture (Picnic Table + Stone Firepit + 4 Outdoor Chairs — matching aerial hangout patio!)
 # Heavy timber patio table (X: +5.4 .. +7.8, Y: Y_REAR - 4.4 .. Y_REAR - 3.2)
@@ -1373,15 +1425,17 @@ Z_D1_H = Z_F1 + 2.18
 Z_ARCH_H = Z_F1 + 2.52
 
 
-def add_int_wall(grp, axis, fixed_c, t0, t1, z_bot, z_top, openings=None, mat_w="drywall", add_trim=True, cuts=None):
+def add_int_wall(grp, axis, fixed_c, t0, t1, z_bot, z_top, openings=None, mat_w="drywall", add_trim=True, cuts=None, cuts_neg=None, cuts_pos=None):
     """
-    Build clean interior drywall partition with framed doors/archways + continuous white baseboards & crown molding!
+    Build clean watertight interior drywall partition with framed doors/archways + continuous white baseboards & crown!
     openings: list of (u0, u1, z_head, style) where style in ("door", "arch", "pass")
-    cuts: optional list of perpendicular T-wall coordinates where baseboards/crown stop 96mm clear -> 0 T-junction SAT!
+    cuts_neg / cuts_pos: per-side T-wall coordinates so opposite solid faces keep 100% unbroken crown & baseboard!
+    Crown molding runs CONTINUOUSLY right across doorways & archways (zero mid-wall crown gaps!).
     """
     hw = W_INT * 0.5
     ops = sorted(openings or [], key=lambda o: o[0])
-    cut_list = sorted(cuts or [])
+    c_neg = sorted((cuts or []) + (cuts_neg or []))
+    c_pos = sorted((cuts or []) + (cuts_pos or []))
 
     def put_w(u0, u1, zz0, zz1, mk, extra=0.0):
         if u1 <= u0 + 1e-4 or zz1 <= zz0 + 1e-4:
@@ -1391,53 +1445,61 @@ def add_int_wall(grp, axis, fixed_c, t0, t1, z_bot, z_top, openings=None, mat_w=
         else:
             grp.add_box(fixed_c - hw - extra, u0, zz0, fixed_c + hw + extra, u1, zz1, mk)
 
-    def put_trim_seg(u0, u1):
-        if not add_trim or u1 <= u0 + 0.08:
-            return
-        # Inset 30mm from both segment ends & split 98mm clear around perpendicular T-walls -> ZERO T-junction SAT!
-        spans = [(u0 + 0.030, u1 - 0.030)]
-        for cc in cut_list:
+    def split_spans(u0, u1, c_list):
+        spans = [(u0 + 0.024, u1 - 0.024)]
+        for cc in c_list:
             new_sp = []
             for a, b in spans:
-                if cc + 0.098 <= a or cc - 0.098 >= b:
+                if cc + 0.096 <= a or cc - 0.096 >= b:
                     new_sp.append((a, b))
                 else:
-                    if cc - 0.098 > a + 0.04:
-                        new_sp.append((a, cc - 0.098))
-                    if b > cc + 0.098 + 0.04:
-                        new_sp.append((cc + 0.098, b))
+                    if cc - 0.096 > a + 0.03:
+                        new_sp.append((a, cc - 0.096))
+                    if b > cc + 0.096 + 0.03:
+                        new_sp.append((cc + 0.096, b))
             spans = new_sp
-        for sa, sb in spans:
-            if sb <= sa + 0.04:
-                continue
-            for sd in (-1.0, 1.0):
-                v0 = fixed_c + sd * (hw + 0.004)
-                v1 = fixed_c + sd * (hw + 0.020)
-                va, vb = (v0, v1) if v0 < v1 else (v1, v0)
+        return [(a, b) for (a, b) in spans if b > a + 0.03]
+
+    def put_base_seg(u0, u1):
+        if not add_trim or u1 <= u0 + 0.06:
+            return
+        for sd, cl in ((-1.0, c_neg), (1.0, c_pos)):
+            v0 = fixed_c + sd * (hw + 0.004)
+            v1 = fixed_c + sd * (hw + 0.020)
+            va, vb = (v0, v1) if v0 < v1 else (v1, v0)
+            for sa, sb in split_spans(u0, u1, cl):
                 if axis == "X":
                     grp.add_box(sa, va, z_bot + 0.004, sb, vb, z_bot + 0.145, "white_trim")
-                    grp.add_box(sa, va, z_top - 0.105, sb, vb, z_top - 0.004, "white_trim")
                 else:
                     grp.add_box(va, sa, z_bot + 0.004, vb, sb, z_bot + 0.145, "white_trim")
+
+    # Continuous crown molding along the FULL wall length (right above doors & archways -> zero mid-wall crown gaps!)
+    if add_trim and t1 > t0 + 0.06:
+        for sd, cl in ((-1.0, c_neg), (1.0, c_pos)):
+            v0 = fixed_c + sd * (hw + 0.004)
+            v1 = fixed_c + sd * (hw + 0.020)
+            va, vb = (v0, v1) if v0 < v1 else (v1, v0)
+            for sa, sb in split_spans(t0, t1, cl):
+                if axis == "X":
+                    grp.add_box(sa, va, z_top - 0.105, sb, vb, z_top - 0.004, "white_trim")
+                else:
                     grp.add_box(va, sa, z_top - 0.105, vb, sb, z_top - 0.004, "white_trim")
 
     cur = t0
     for (u0, u1, zh, st) in ops:
         put_w(cur, u0, z_bot + 0.004, z_top - 0.004, mat_w)
-        put_trim_seg(cur, u0)
+        put_base_seg(cur, u0)
         if st == "pass":
-            # Kitchen serving pass-through counter opening (Z_F1 + 0.94 .. Z_F1 + 2.05)
             put_w(u0, u1, z_bot + 0.004, z_bot + 0.94, mat_w)
+            put_base_seg(u0, u1)
             put_w(u0, u1, z_bot + 2.05, z_top - 0.004, mat_w)
-            put_w(u0, u1, z_bot + 0.944, z_bot + 0.985, "oak", extra=0.05)
+            put_w(u0, u1, z_bot + 0.944, z_bot + 0.985, "oak_cab", extra=0.05)
         else:
             put_w(u0, u1, zh, z_top - 0.004, mat_w)
-            # Crisp white door/archway jambs & header casing
             put_w(u0 + 0.004, u0 + 0.048, z_bot + 0.004, zh - 0.004, "white_trim", extra=0.012)
             put_w(u1 - 0.048, u1 - 0.004, z_bot + 0.004, zh - 0.004, "white_trim", extra=0.012)
             put_w(u0 + 0.052, u1 - 0.052, zh - 0.048, zh - 0.004, "white_trim", extra=0.012)
             if st == "door":
-                # Paneled walnut/oak interior door leaf swung cleanly ajar 70 deg (or closed on bath/mech) with brass lever!
                 dw = (u1 - u0) - 0.11
                 if axis == "X":
                     grp.add_beveled_box(u0 + 0.054, fixed_c + hw + 0.02, z_bot + 0.012, u0 + 0.098, fixed_c + hw + 0.02 + dw * 0.65, zh - 0.054, "walnut", bev=0.004, segs=1)
@@ -1445,45 +1507,57 @@ def add_int_wall(grp, axis, fixed_c, t0, t1, z_bot, z_top, openings=None, mat_w=
                     grp.add_beveled_box(fixed_c + hw + 0.02, u0 + 0.054, z_bot + 0.012, fixed_c + hw + 0.02 + dw * 0.65, u0 + 0.098, zh - 0.054, "walnut", bev=0.004, segs=1)
         cur = u1
     put_w(cur, t1, z_bot + 0.004, z_top - 0.004, mat_w)
-    put_trim_seg(cur, t1)
+    put_base_seg(cur, t1)
 
 
-# 8A. 1F Interior Partitions (cleanly defining all 8 ground-floor spaces w/ exact T-wall clearances -> 0 SAT!)
-# Foyer / Great Hall cased double archway along X = +3.00 (Y = +1.78 .. Y_MAIN_FRONT - W_EXT - 0.024)
-add_int_wall(G_INT_F1_ARCH, "Y", +3.00, +1.78, Y_MAIN_FRONT - W_EXT - 0.024, Z_F1, Z_F1_CEIL, [(+3.45, +6.35, Z_ARCH_H, "arch")])
-# Foyer / Brotherhood Library partition along X = +8.65 (Y = +1.78 .. Y_MAIN_FRONT - W_EXT - 0.024)
-add_int_wall(G_INT_F1_ARCH, "Y", +8.65, +1.78, Y_MAIN_FRONT - W_EXT - 0.024, Z_F1, Z_F1_CEIL, [(+3.80, +5.40, Z_ARCH_H, "arch")])
-# Great Hall / Laundry partition along X = -8.65 (Y = -1.62 .. Y_MAIN_FRONT - W_EXT - 0.024)
-add_int_wall(G_INT_F1_ARCH, "Y", -8.65, -1.62, Y_MAIN_FRONT - W_EXT - 0.024, Z_F1, Z_F1_CEIL, [(-0.85, +0.15, Z_D1_H, "door")], cuts=[+1.70])
-# North-South spine wall along Y = +1.70 dividing Great Hall/Foyer/Library from Kitchen/Dining/Powder/SE Stair!
-add_int_wall(G_INT_F1_ARCH, "X", +1.70, -8.57, +2.92, Z_F1, Z_F1_CEIL, [(-2.60, +0.20, Z_ARCH_H, "arch")], mat_w="drywall_sage", cuts=[-3.30])
-add_int_wall(G_INT_F1_ARCH, "X", +1.70, +3.08, +8.57, Z_F1, Z_F1_CEIL, [(+4.20, +6.20, Z_ARCH_H, "arch")], mat_w="drywall_sage", cuts=[+6.80])
-add_int_wall(G_INT_F1_ARCH, "X", +1.70, +8.73, X_E - W_EXT - 0.024, Z_F1, Z_F1_CEIL, [(+9.65, +10.65, Z_D1_H, "door")], cuts=[+9.50])
-# Kitchen / Dining divider along X = -3.30 (Y = Y_REAR + W_EXT + 0.024 .. +1.62) w/ serving pass-through & swinging kitchen doorway!
-add_int_wall(G_INT_F1_ARCH, "Y", -3.30, Y_REAR + W_EXT + 0.024, +1.62, Z_F1, Z_F1_CEIL, [(-7.40, -5.20, Z_D1_H, "pass"), (-1.40, -0.35, Z_D1_H, "door")], cuts=[-1.70])
-# Kitchen / Laundry divider along Y = -1.70 (X = X_W + W_EXT + 0.024 .. -3.38)
-add_int_wall(G_INT_F1_ARCH, "X", -1.70, X_W + W_EXT + 0.024, -3.38, Z_F1, Z_F1_CEIL, [(-7.20, -6.20, Z_D1_H, "door")], cuts=[-8.65])
-# Dining / Powder Room & SE Egress Stairwell enclosure
-add_int_wall(G_INT_F1_ARCH, "Y", +6.80, -3.12, +1.62, Z_F1, Z_F1_CEIL, [(-1.40, -0.50, Z_D1_H, "door")])
-add_int_wall(G_INT_F1_ARCH, "X", -3.20, +6.88, +9.42, Z_F1, Z_F1_CEIL, None)
-add_int_wall(G_INT_F1_ARCH, "Y", +9.50, Y_REAR + W_EXT + 0.024, +1.62, Z_F1, Z_F1_CEIL, [(-7.80, -6.80, Z_D1_H, "door")], cuts=[-3.20])
+# 8A. 1F Interior Partitions (100% light-tight 2mm flush butt corners & per-side trim cuts -> 0 corner slits, 0 crown gaps, 0 SAT!)
+# Continuous North-South spine wall along Y = +1.70 (runs straight from X=-8.578 to X_E-W_EXT-0.002 -> ZERO corner slits at +3.00 or +8.65!)
+add_int_wall(
+    G_INT_F1_ARCH, "X", +1.70, -8.578, X_E - W_EXT - 0.002, Z_F1, Z_F1_CEIL,
+    [(-2.60, +0.20, Z_ARCH_H, "arch"), (+4.20, +6.20, Z_ARCH_H, "arch"), (+9.65, +10.65, Z_D1_H, "door")],
+    mat_w="drywall_sage",
+    cuts_pos=[+3.00, +8.65],
+    cuts_neg=[-3.30, +6.80, +9.50],
+)
+# North wing cross walls butting cleanly 2mm flush into Y = +1.70 (+1.772) and exterior wall (Y_MAIN_FRONT - W_EXT - 0.002)!
+add_int_wall(G_INT_F1_ARCH, "Y", +3.00, +1.772, Y_MAIN_FRONT - W_EXT - 0.002, Z_F1, Z_F1_CEIL, [(+3.45, +6.35, Z_ARCH_H, "arch")])
+add_int_wall(G_INT_F1_ARCH, "Y", +8.65, +1.772, Y_MAIN_FRONT - W_EXT - 0.002, Z_F1, Z_F1_CEIL, [(+3.80, +5.40, Z_ARCH_H, "arch")])
+# Great Hall / Laundry partition along X = -8.65 (runs cleanly from Y = -1.628 to Y_MAIN_FRONT - W_EXT - 0.002!)
+add_int_wall(G_INT_F1_ARCH, "Y", -8.65, -1.628, Y_MAIN_FRONT - W_EXT - 0.002, Z_F1, Z_F1_CEIL, [(-0.85, +0.15, Z_D1_H, "door")], cuts_pos=[+1.70])
+# Kitchen / Dining divider along X = -3.30 (butts cleanly 2mm flush into Y_REAR & Y = +1.70!)
+add_int_wall(G_INT_F1_ARCH, "Y", -3.30, Y_REAR + W_EXT + 0.002, +1.628, Z_F1, Z_F1_CEIL, [(-7.40, -5.20, Z_D1_H, "pass"), (-1.40, -0.35, Z_D1_H, "door")], cuts_neg=[-1.70])
+# Kitchen / Pantry & Laundry divider along Y = -1.70 (butts cleanly 2mm flush into SW wall & X = -3.30!)
+add_int_wall(G_INT_F1_ARCH, "X", -1.70, X_W + W_EXT + 0.002, -3.372, Z_F1, Z_F1_CEIL, [(-7.20, -6.20, Z_D1_H, "door")], cuts_pos=[-8.65])
+# Dining / Powder Room & SE Egress Stairwell enclosure (2mm flush corners -> 0 slits!)
+add_int_wall(G_INT_F1_ARCH, "Y", +6.80, -3.270, +1.628, Z_F1, Z_F1_CEIL, [(-1.40, -0.50, Z_D1_H, "door")], cuts_pos=[-3.20])
+add_int_wall(G_INT_F1_ARCH, "X", -3.20, +6.872, +9.428, Z_F1, Z_F1_CEIL, None)
+add_int_wall(G_INT_F1_ARCH, "Y", +9.50, Y_REAR + W_EXT + 0.002, +1.628, Z_F1, Z_F1_CEIL, [(-7.80, -6.80, Z_D1_H, "door")], cuts_neg=[-3.20])
 
-# Exterior-Wall Interior White Baseboards on 1F (clean 4mm proud of interior drywall faces, segmented cleanly 100mm clear of partitions!)
+# Exterior-Wall Interior White Baseboards & Matching Continuous Crown Molding on 1F (clean 4mm proud -> 0 SAT!)
 for seg_x0, seg_x1 in [
-    (X_W + W_EXT + 0.03, -3.40), (-3.20, 2.00), (4.00, 9.40), (9.60, X_E - W_EXT - 0.03)
+    (X_W + W_EXT + 0.024, -3.395), (-3.205, 2.00), (4.00, 9.405), (9.595, X_E - W_EXT - 0.024)
 ]:
     G_INT_F1_ARCH.add_box(seg_x0, Y_REAR + W_EXT + 0.004, Z_F1_TOP + 0.004, seg_x1, Y_REAR + W_EXT + 0.020, Z_F1 + 0.145, "white_trim")
 for seg_x0, seg_x1 in [
-    (X_W + W_EXT + 0.03, -8.76), (RG_X1 + 0.03, +2.88), (LG_X1 + 0.12, X_E - W_EXT - 0.03)
+    (X_W + W_EXT + 0.024, -3.395), (-3.205, 9.405), (9.595, X_E - W_EXT - 0.024)
+]:
+    G_INT_F1_ARCH.add_box(seg_x0, Y_REAR + W_EXT + 0.004, Z_F1_CEIL - 0.105, seg_x1, Y_REAR + W_EXT + 0.020, Z_F1_CEIL - 0.004, "white_trim")
+for seg_x0, seg_x1 in [
+    (X_W + W_EXT + 0.024, -8.745), (RG_X1 + 0.024, +2.905), (LG_X1 + 0.095, X_E - W_EXT - 0.024)
 ]:
     G_INT_F1_ARCH.add_box(seg_x0, Y_MAIN_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, seg_x1, Y_MAIN_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
-for seg_y0, seg_y1 in [(Y_REAR + W_EXT + 0.03, -1.80), (-1.60, Y_MAIN_FRONT - W_EXT - 0.03)]:
+    G_INT_F1_ARCH.add_box(seg_x0, Y_MAIN_FRONT - W_EXT - 0.020, Z_F1_CEIL - 0.105, seg_x1, Y_MAIN_FRONT - W_EXT - 0.004, Z_F1_CEIL - 0.004, "white_trim")
+for seg_y0, seg_y1 in [(Y_REAR + W_EXT + 0.024, -1.795), (-1.605, Y_MAIN_FRONT - W_EXT - 0.024)]:
     G_INT_F1_ARCH.add_box(X_W + W_EXT + 0.004, seg_y0, Z_F1_TOP + 0.004, X_W + W_EXT + 0.020, seg_y1, Z_F1 + 0.145, "white_trim")
-for seg_y0, seg_y1 in [(Y_REAR + W_EXT + 0.03, 1.60), (1.80, Y_MAIN_FRONT - W_EXT - 0.03)]:
+    G_INT_F1_ARCH.add_box(X_W + W_EXT + 0.004, seg_y0, Z_F1_CEIL - 0.105, X_W + W_EXT + 0.020, seg_y1, Z_F1_CEIL - 0.004, "white_trim")
+for seg_y0, seg_y1 in [(Y_REAR + W_EXT + 0.024, 1.605), (1.795, Y_MAIN_FRONT - W_EXT - 0.024)]:
     G_INT_F1_ARCH.add_box(X_E - W_EXT - 0.020, seg_y0, Z_F1_TOP + 0.004, X_E - W_EXT - 0.004, seg_y1, Z_F1 + 0.145, "white_trim")
-G_INT_F1_ARCH.add_box(RG_X0 + W_EXT + 0.03, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, RG_X1 - W_EXT - 0.03, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
-G_INT_F1_ARCH.add_box(LG_X0 + W_EXT + 0.03, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, LG_CX - 0.65, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
-G_INT_F1_ARCH.add_box(LG_CX + 0.65, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, LG_X1 - W_EXT - 0.03, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
+    G_INT_F1_ARCH.add_box(X_E - W_EXT - 0.020, seg_y0, Z_F1_CEIL - 0.105, X_E - W_EXT - 0.004, seg_y1, Z_F1_CEIL - 0.004, "white_trim")
+G_INT_F1_ARCH.add_box(RG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, RG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
+G_INT_F1_ARCH.add_box(RG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_CEIL - 0.105, RG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1_CEIL - 0.004, "white_trim")
+G_INT_F1_ARCH.add_box(LG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, LG_CX - 0.65, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
+G_INT_F1_ARCH.add_box(LG_CX + 0.65, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_TOP + 0.004, LG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1 + 0.145, "white_trim")
+G_INT_F1_ARCH.add_box(LG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F1_CEIL - 0.105, LG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F1_CEIL - 0.004, "white_trim")
 
 # Interior drywall corner pilasters sealing all 4 projecting-gable inside corners on 1F & 2F (0 raw brick indoors, 0 SAT!)
 for cx_p in (RG_X0, RG_X1 - W_EXT, LG_X0, LG_X1 - W_EXT):
@@ -1534,14 +1608,16 @@ for si in range(n_st2):
     sz_r_bot = Z_MID + si * ((Z_F2 - Z_MID) / n_st2) - 0.198
     G_INT_F1_ARCH.add_box(sx0 + 0.004, 3.85, sz_r_bot, sx1 - 0.004, 5.00, sz_t - 0.04, "white_trim")
     G_INT_F1_ARCH.add_beveled_box(sx0 + 0.004, 3.74, sz_t - 0.036, sx1 + 0.015, 5.11, sz_t, "oak", bev=0.006, segs=1)
-# Newel posts, parallelogram-cut balusters & sloped walnut handrails on BOTH inside AND North-outer edges of Flight 2!
-for by_r, x_lo, x_hi, z_lo, z_hi in [
-    (3.42, 3.55, 5.55, Z_F1_TOP + 0.004, Z_MID),
-    (3.68, 5.55, 3.45, Z_MID + 0.004, Z_F2),
-    (5.16, 5.55, 3.45, Z_MID + 0.004, Z_F2),
+# Newel posts, parallelogram-cut balusters & sloped walnut handrails on Flight 1 & BOTH sides of Flight 2!
+# Note: Flight 2 top rails terminate cleanly INTO the shared 2F Gallery landing newel posts at X = MS_X0 - 0.06 (3.34)!
+for by_r, x_lo, x_hi, z_lo, z_hi, skip_hi_newel in [
+    (3.42, 3.55, 5.55, Z_F1_TOP + 0.004, Z_MID, False),
+    (3.68, 5.55, 3.34, Z_MID + 0.004, Z_F2, True),
+    (5.16, 5.55, 3.34, Z_MID + 0.004, Z_F2, True),
 ]:
     G_INT_F1_ARCH.add_box(x_lo - 0.048, by_r - 0.048, z_lo, x_lo + 0.048, by_r + 0.048, z_lo + 1.04, "walnut")
-    G_INT_F1_ARCH.add_box(x_hi - 0.048, by_r - 0.048, z_hi + 0.004, x_hi + 0.048, by_r + 0.048, z_hi + 1.04, "walnut")
+    if not skip_hi_newel:
+        G_INT_F1_ARCH.add_box(x_hi - 0.048, by_r - 0.048, z_hi + 0.004, x_hi + 0.048, by_r + 0.048, z_hi + 1.04, "walnut")
     dx_s = x_hi - x_lo
     s_sgn = 1.0 if dx_s > 0 else -1.0
     slope_r = (z_hi - z_lo) / dx_s
@@ -1560,19 +1636,47 @@ for by_r, x_lo, x_hi, z_lo, z_hi in [
         bal_poly = [(bx0, bz0 + 0.084), (bx1, bz1 + 0.084), (bx1, bz1 + 0.936), (bx0, bz0 + 0.936)]
         G_INT_F1_ARCH.add_extruded_poly_on_plane("X", by_r, -0.014, 0.014, bal_poly, "white_trim")
 
-# 8C. Enclosed SE Secondary Egress Staircase (X: +9.70..+12.05, Y: -5.75..-1.65) w/ Sloped Structural Stringer!
-G_INT_F1_ARCH.add_box(9.70, -5.75, Z_F1_TOP + 0.004, 12.05, -4.60, Z_MID, "concrete")
-# Solid sloped structural soffit slab cleanly 4mm BELOW SE Egress Flight 2 tread bottoms (0 SAT, 0 floating!)
-se_str = [(-4.60, Z_MID - 0.24), (-4.60, Z_MID - 0.020), (-1.72, Z_F2 - 0.236), (-1.72, Z_F2 - 0.44)]
-G_INT_F1_ARCH.add_extruded_poly_on_plane("Y", 11.47, -0.54, 0.54, se_str, "concrete")
+# 8C. Enclosed SE Secondary Egress Staircase (X: +9.70..+12.06, Y: -5.75..-1.65) — 100% CLEAR OF NE WINDOW (-2.8) + CONTINUOUS HANDRAILS!
+# Flight 1 (EAST side X=10.96..12.06) rises SOUTH from Y=-2.30 (Z_F1) to South Mid-Landing (Y=-5.75..-4.70, Z_MID) — stays STRICTLY BELOW 1.32m NE window sill!
+# Flight 2 (WEST side X=9.72..10.82 along solid interior partition) rises NORTH from Y=-4.70 (Z_MID) to 2F Egress Slab (Y=-1.60, Z_F2) -> ZERO window clash!
+G_INT_F1_ARCH.add_box(9.70, -5.75, Z_F1 + 0.004, 12.06, -4.70, Z_MID, "drywall", mat_top="oak")
+# Solid sloped structural soffit slab cleanly 4mm BELOW SE Egress Flight 2 (WEST side X=10.27) -> 0 SAT, 0 floating!
+se_str = [(-4.70, Z_MID - 0.24), (-4.70, Z_MID - 0.020), (-1.62, Z_F2 - 0.236), (-1.62, Z_F2 - 0.44)]
+G_INT_F1_ARCH.add_extruded_poly_on_plane("Y", 10.27, -0.54, 0.54, se_str, "concrete")
 for si in range(8):
-    sy0 = -4.60 + si * 0.36
-    sy1 = sy0 + 0.356
-    sz_t = Z_F1_TOP + (si + 1) * ((Z_MID - Z_F1_TOP) / 8.0)
-    G_INT_F1_ARCH.add_box(9.72, sy0, Z_F1_TOP + 0.004, 10.82, sy1, sz_t, "oak")
+    # Flight 1 (EAST, rising -Y from -2.30 to -4.70, 0.30m tread run -> at Y=-3.39 window edge, Z=1.26m < 1.32m sill!)
+    sy1_e = -2.30 - si * 0.30
+    sy0_e = sy1_e - 0.296
+    sz_t1 = Z_F1 + 0.012 + (si + 1) * ((Z_MID - (Z_F1 + 0.012)) / 8.0)
+    G_INT_F1_ARCH.add_box(10.96, sy0_e, Z_F1 + 0.004, 12.06, sy1_e, sz_t1 - 0.04, "white_trim")
+    G_INT_F1_ARCH.add_beveled_box(10.96, sy0_e, sz_t1 - 0.036, 12.06, sy1_e, sz_t1, "oak", bev=0.005, segs=1)
+    # Flight 2 (WEST, rising +Y from -4.70 to -1.62, 0.385m tread run)
+    sy0_w = -4.70 + si * 0.385
+    sy1_w = sy0_w + 0.381
     sz_t2 = Z_MID + (si + 1) * ((Z_F2 - Z_MID) / 8.0)
     z_bot_s = Z_MID - 0.012 + (si + 1) * ((Z_F2 - Z_MID - 0.214) / 8.0)
-    G_INT_F1_ARCH.add_box(10.92, sy0, z_bot_s, 12.02, sy1, sz_t2, "oak")
+    G_INT_F1_ARCH.add_box(9.72, sy0_w, z_bot_s, 10.82, sy1_w, sz_t2 - 0.04, "white_trim")
+    G_INT_F1_ARCH.add_beveled_box(9.72, sy0_w, sz_t2 - 0.036, 10.82, sy1_w, sz_t2, "oak", bev=0.005, segs=1)
+# Continuous Walnut Handrails, Newels & White Balusters on BOTH SE Egress Stair Flights (R01-F05!)
+for bx_se, y_lo, y_hi, z_lo, z_hi in [
+    (10.92, -2.30, -4.70, Z_F1 + 0.004, Z_MID),
+    (10.86, -4.70, -1.62, Z_MID + 0.004, Z_F2),
+]:
+    G_INT_F1_ARCH.add_box(bx_se - 0.036, y_lo - 0.036, z_lo, bx_se + 0.036, y_lo + 0.036, z_lo + 1.00, "walnut")
+    G_INT_F1_ARCH.add_box(bx_se - 0.036, y_hi - 0.036, z_hi + 0.004, bx_se + 0.036, y_hi + 0.036, z_hi + 1.00, "walnut")
+    dy_s = y_hi - y_lo
+    s_sgn = 1.0 if dy_s > 0 else -1.0
+    sl_se = (z_hi - z_lo) / dy_s
+    ya, yb = y_lo + s_sgn * 0.040, y_hi - s_sgn * 0.040
+    za, zb = z_lo + sl_se * (ya - y_lo), z_lo + sl_se * (yb - y_lo)
+    G_INT_F1_ARCH.add_extruded_poly_on_plane("Y", bx_se, -0.024, 0.024, [(ya, za + 0.90), (yb, zb + 0.90), (yb, zb + 0.96), (ya, za + 0.96)], "walnut")
+    G_INT_F1_ARCH.add_extruded_poly_on_plane("Y", bx_se, -0.020, 0.020, [(ya, za + 0.02), (yb, zb + 0.02), (yb, zb + 0.07), (ya, za + 0.07)], "walnut")
+    for b_k in range(1, 7):
+        fr = b_k / 7.0
+        by_p = ya + fr * (yb - ya)
+        by0, by1 = by_p - 0.012, by_p + 0.012
+        bz0, bz1 = z_lo + sl_se * (by0 - y_lo), z_lo + sl_se * (by1 - y_lo)
+        G_INT_F1_ARCH.add_extruded_poly_on_plane("Y", bx_se, -0.012, 0.012, [(by0, bz0 + 0.074), (by1, bz1 + 0.074), (by1, bz1 + 0.896), (by0, bz0 + 0.896)], "white_trim")
 
 # =============================================================================
 # 9. MUSEUM-GRADE 1F FURNISHINGS (ALL 8 GROUND-FLOOR LODGE SPACES!)
@@ -1790,20 +1894,22 @@ for cy_lc in (3.55, 4.40, 5.25):
         add_chair_4leg(G_INT_F1_FURN, cx_lc, cy_lc, Z_F1, back_dir=bdir, wood_mat="walnut", seat_mat="leather", w=0.40, d=0.40, h_back=0.92)
 
 # 9D. Formal Dining Hall (X: -3.20..+6.70, Y: Y_REAR + W_EXT..+1.60 — opens directly onto SE Concrete Patio!)
-# 4 Oak Banquet Tables w/ Chi Psi Purple/Gold Runners + 24 Cushioned Chapter Chairs + Buffet Credenza + 2 Brass Chandeliers!
+# 4 Smooth-Joinery Oak Banquet Tables w/ Trestle Feet, Chi Psi Runners + 24 Framed 4-Legged Chairs + Buffet + Twin Open-Ring Chandeliers!
 for tx_c in (-1.20, +3.60):
     for ty_c in (-6.60, -2.60):
-        # Oak pedestal legs + beveled tabletop + purple runner
-        G_INT_F1_FURN.add_box(tx_c - 1.15, ty_c - 0.44, Z_F1 + 0.004, tx_c - 1.07, ty_c + 0.44, Z_F1 + 0.72, "oak")
-        G_INT_F1_FURN.add_box(tx_c + 1.07, ty_c - 0.44, Z_F1 + 0.004, tx_c + 1.15, ty_c + 0.44, Z_F1 + 0.72, "oak")
-        G_INT_F1_FURN.add_box(tx_c - 1.066, ty_c - 0.04, Z_F1 + 0.18, tx_c + 1.066, ty_c + 0.04, Z_F1 + 0.28, "oak")
-        G_INT_F1_FURN.add_beveled_box(tx_c - 1.45, ty_c - 0.54, Z_F1 + 0.724, tx_c + 1.45, ty_c + 0.54, Z_F1 + 0.77, "oak", bev=0.010, segs=2)
+        # Tapered oak trestle feet, columns, stretcher & beveled smooth oak_cab tabletop + purple runner
+        G_INT_F1_FURN.add_beveled_box(tx_c - 1.18, ty_c - 0.44, Z_F1 + 0.004, tx_c - 1.04, ty_c + 0.44, Z_F1 + 0.08, "oak_cab", bev=0.006, segs=1)
+        G_INT_F1_FURN.add_beveled_box(tx_c + 1.04, ty_c - 0.44, Z_F1 + 0.004, tx_c + 1.18, ty_c + 0.44, Z_F1 + 0.08, "oak_cab", bev=0.006, segs=1)
+        G_INT_F1_FURN.add_box(tx_c - 1.15, ty_c - 0.14, Z_F1 + 0.084, tx_c - 1.07, ty_c + 0.14, Z_F1 + 0.72, "oak_cab")
+        G_INT_F1_FURN.add_box(tx_c + 1.07, ty_c - 0.14, Z_F1 + 0.084, tx_c + 1.15, ty_c + 0.14, Z_F1 + 0.72, "oak_cab")
+        G_INT_F1_FURN.add_box(tx_c - 1.066, ty_c - 0.035, Z_F1 + 0.22, tx_c + 1.066, ty_c + 0.035, Z_F1 + 0.30, "oak_cab")
+        G_INT_F1_FURN.add_beveled_box(tx_c - 1.45, ty_c - 0.54, Z_F1 + 0.724, tx_c + 1.45, ty_c + 0.54, Z_F1 + 0.77, "oak_cab", bev=0.010, segs=2)
         G_INT_F1_FURN.add_box(tx_c - 1.32, ty_c - 0.16, Z_F1 + 0.774, tx_c + 1.32, ty_c + 0.16, Z_F1 + 0.782, "purple_fab")
         # 6 genuine 4-legged framed oak chairs per table (3 North, 3 South)
         for ci_d in (-0.85, 0.0, +0.85):
             for sd_y, bdir in ((-1.0, "-Y"), (+1.0, "+Y")):
                 cy_ch = ty_c + sd_y * 0.74
-                add_chair_4leg(G_INT_F1_FURN, tx_c + ci_d, cy_ch, Z_F1, back_dir=bdir, wood_mat="oak", seat_mat="purple_fab", w=0.40, d=0.40, h_back=0.92)
+                add_chair_4leg(G_INT_F1_FURN, tx_c + ci_d, cy_ch, Z_F1, back_dir=bdir, wood_mat="oak_cab", seat_mat="purple_fab", w=0.40, d=0.40, h_back=0.92)
     add_chandelier(G_INT_F1_FURN, tx_c, -4.60, Z_F1_CEIL, rad=0.48, n_globes=6)
 # Walnut Dining Buffet Credenza along East Dining Wall (X = +6.15..+6.70, Y = -5.80..-3.40) + Twin Coffee Urns!
 G_INT_F1_FURN.add_beveled_box(6.18, -5.80, Z_F1 + 0.004, 6.70, -3.40, Z_F1 + 0.88, "walnut", bev=0.010, segs=1)
@@ -1812,53 +1918,81 @@ for uy_b in (-5.10, -4.10):
     G_INT_F1_FURN.add_cyl(6.42, uy_b, Z_F1 + 0.929, Z_F1 + 1.32, 0.12, "stainless", segs=14)
 
 # 9E. Commercial Chapter Kitchen (X: X_W + W_EXT..-3.38, Y: Y_REAR + W_EXT..-1.78, SW Rear Wing)
-KX0, KX1 = X_W + W_EXT + 0.04, -3.42
-KY0, KY1 = Y_REAR + W_EXT + 0.04, -1.82
+# Cleanly split around Butler's Pantry south doorway (X = -7.20..-6.20) -> 100% unobstructed walk-through circulation (R01-F01)!
+KX0, KX1 = X_W + W_EXT + 0.024, -3.42
+KY0, KY0_WALL = Y_REAR + W_EXT + 0.024, Y_REAR + W_EXT + 0.004
+KY1, KY1_WALL = -1.794, -1.774
 Z_KC = Z_F1_TOP + 0.90
-# North Kitchen Counter Run (Y: KY1 - 0.66 .. KY1) w/ Paneled Oak Cabinets, Tile Backsplash & Hollowed Double Sink!
-# Lower cabinet base stops cleanly below recessed sink basin (Z_KC - 0.19) + split side/front aprons -> 0 SAT, truly hollow sink!
-G_INT_F1_FURN.add_box(KX0 + 0.10, KY1 - 0.62, Z_F1_TOP + 0.004, KX1 - 0.80, KY1, Z_KC - 0.19, "oak")
-G_INT_F1_FURN.add_box(KX0 + 0.10, KY1 - 0.62, Z_KC - 0.186, -8.61, KY1, Z_KC, "oak")
-G_INT_F1_FURN.add_box(-7.29, KY1 - 0.62, Z_KC - 0.186, KX1 - 0.80, KY1, Z_KC, "oak")
-G_INT_F1_FURN.add_box(-8.606, KY1 - 0.62, Z_KC - 0.186, -7.294, KY1 - 0.564, Z_KC, "oak")
-# Raised oak cabinet door panels & chrome pulls along front of North counter
-for ci_k in range(9):
-    ck0 = KX0 + 0.18 + ci_k * 0.78
-    if ck0 + 0.70 < KX1 - 0.84:
-        G_INT_F1_FURN.add_beveled_box(ck0, KY1 - 0.636, Z_F1_TOP + 0.12, ck0 + 0.70, KY1 - 0.624, Z_KC - 0.08, "oak", bev=0.005, segs=1)
-        G_INT_F1_FURN.add_box(ck0 + 0.60, KY1 - 0.654, Z_KC - 0.24, ck0 + 0.63, KY1 - 0.640, Z_KC - 0.12, "stainless")
-# Ceramic tile kitchen backsplash between counter and upper cabinets
-G_INT_F1_FURN.add_box(KX0 + 0.10, KY1 - 0.016, Z_KC + 0.048, KX1 - 0.80, KY1 - 0.004, Z_F1_TOP + 1.496, "bath_tile")
-# Countertop split cleanly around Recessed Hollow Double-Bowl Sink (X: -8.60..-7.30)
-G_INT_F1_FURN.add_box(KX0 + 0.10, KY1 - 0.66, Z_KC + 0.004, -8.60, KY1, Z_KC + 0.044, "stainless")
-G_INT_F1_FURN.add_box(-7.30, KY1 - 0.66, Z_KC + 0.004, KX1 - 0.80, KY1, Z_KC + 0.044, "stainless")
-G_INT_F1_FURN.add_box(-8.60, KY1 - 0.14, Z_KC + 0.004, -7.30, KY1, Z_KC + 0.044, "stainless")
-G_INT_F1_FURN.add_box(-8.60, KY1 - 0.66, Z_KC + 0.004, -7.30, KY1 - 0.56, Z_KC + 0.044, "stainless")
-# Genuine Recessed Hollow Double-Bowl Stainless Sink + Gooseneck Chrome Faucet!
-G_INT_F1_FURN.add_box(-8.60, KY1 - 0.56, Z_KC - 0.18, -7.30, KY1 - 0.14, Z_KC - 0.15, "stainless")
-G_INT_F1_FURN.add_box(-8.60, KY1 - 0.56, Z_KC - 0.146, -8.56, KY1 - 0.14, Z_KC + 0.052, "stainless")
-G_INT_F1_FURN.add_box(-7.34, KY1 - 0.56, Z_KC - 0.146, -7.30, KY1 - 0.14, Z_KC + 0.052, "stainless")
-G_INT_F1_FURN.add_box(-7.97, KY1 - 0.56, Z_KC - 0.146, -7.93, KY1 - 0.14, Z_KC + 0.044, "stainless")
-G_INT_F1_FURN.add_cyl(-7.95, KY1 - 0.08, Z_KC + 0.048, Z_KC + 0.34, 0.015, "stainless", segs=10)
-G_INT_F1_FURN.add_box(-7.964, KY1 - 0.28, Z_KC + 0.32, -7.936, KY1 - 0.099, Z_KC + 0.345, "stainless")
-G_INT_F1_FURN.add_cyl(-7.95, KY1 - 0.27, Z_KC + 0.26, Z_KC + 0.316, 0.012, "stainless", segs=10)
-# Upper Paneled Oak Wall Cabinets above North Counter
-G_INT_F1_FURN.add_box(KX0 + 0.10, KY1 - 0.36, Z_F1_TOP + 1.50, KX1 - 1.20, KY1, Z_F1_CEIL - 0.004, "oak")
-# 6-Burner Commercial Stainless Range (w/ control knobs, oven handles & grates) + Baffle Exhaust Hood on South Wall!
-G_INT_F1_FURN.add_beveled_box(-8.60, KY0, Z_F1_TOP + 0.004, -6.90, KY0 + 0.80, Z_KC + 0.02, "stainless", bev=0.014, segs=1)
-G_INT_F1_FURN.add_box(-8.50, KY0 + 0.804, Z_F1_TOP + 0.16, -7.80, KY0 + 0.824, Z_KC - 0.24, "dark_iron")
-G_INT_F1_FURN.add_box(-7.70, KY0 + 0.804, Z_F1_TOP + 0.16, -7.00, KY0 + 0.824, Z_KC - 0.24, "dark_iron")
-G_INT_F1_FURN.add_box(-8.44, KY0 + 0.828, Z_KC - 0.28, -7.86, KY0 + 0.858, Z_KC - 0.25, "stainless")
-G_INT_F1_FURN.add_box(-7.64, KY0 + 0.828, Z_KC - 0.28, -7.06, KY0 + 0.858, Z_KC - 0.25, "stainless")
+
+# 9E-1. WEST North Kitchen Counter Run (X: -12.02 .. -7.36, strictly WEST of Pantry doorway -7.20!) w/ Recessed Hollow Double Sink!
+KW_X0, KW_X1 = KX0 + 0.08, -7.36
+SK_X0, SK_X1 = -10.50, -9.20
+G_INT_F1_FURN.add_box(KW_X0, KY1 - 0.62, Z_F1_TOP + 0.004, KW_X1, KY1, Z_KC - 0.19, "oak_cab")
+G_INT_F1_FURN.add_box(KW_X0, KY1 - 0.62, Z_KC - 0.186, SK_X0 - 0.01, KY1, Z_KC, "oak_cab")
+G_INT_F1_FURN.add_box(SK_X1 + 0.01, KY1 - 0.62, Z_KC - 0.186, KW_X1, KY1, Z_KC, "oak_cab")
+G_INT_F1_FURN.add_box(SK_X0 - 0.006, KY1 - 0.62, Z_KC - 0.186, SK_X1 + 0.006, KY1 - 0.564, Z_KC, "oak_cab")
+# Discrete shaker oak base cabinet doors & chrome pulls (West run)
+for ci_k in range(6):
+    dw_k = (KW_X1 - KW_X0 - 0.12) / 6.0
+    ck0 = KW_X0 + 0.06 + ci_k * dw_k + 0.016
+    ck1 = KW_X0 + 0.06 + (ci_k + 1) * dw_k - 0.016
+    G_INT_F1_FURN.add_beveled_box(ck0, KY1 - 0.636, Z_F1_TOP + 0.12, ck1, KY1 - 0.624, Z_KC - 0.08, "oak_cab", bev=0.005, segs=1)
+    G_INT_F1_FURN.add_box(ck1 - 0.08, KY1 - 0.654, Z_KC - 0.24, ck1 - 0.05, KY1 - 0.640, Z_KC - 0.12, "stainless")
+# Ceramic tile backsplash (West run, seated 4mm flush to -1.770 wall -> 0 floating, doorway 100% clear!)
+G_INT_F1_FURN.add_box(KW_X0, KY1_WALL - 0.016, Z_KC + 0.048, KW_X1, KY1_WALL, Z_F1_TOP + 1.496, "bath_tile")
+# Stainless countertop split cleanly around Recessed Hollow Double-Bowl Sink (SK_X0..SK_X1)
+G_INT_F1_FURN.add_box(KW_X0, KY1 - 0.66, Z_KC + 0.004, SK_X0, KY1_WALL, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_box(SK_X1, KY1 - 0.66, Z_KC + 0.004, KW_X1, KY1_WALL, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_box(SK_X0, KY1 - 0.14, Z_KC + 0.004, SK_X1, KY1_WALL, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_box(SK_X0, KY1 - 0.66, Z_KC + 0.004, SK_X1, KY1 - 0.56, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_box(SK_X0, KY1 - 0.56, Z_KC - 0.18, SK_X1, KY1 - 0.14, Z_KC - 0.15, "stainless")
+G_INT_F1_FURN.add_box(SK_X0, KY1 - 0.56, Z_KC - 0.146, SK_X0 + 0.04, KY1 - 0.14, Z_KC + 0.052, "stainless")
+G_INT_F1_FURN.add_box(SK_X1 - 0.04, KY1 - 0.56, Z_KC - 0.146, SK_X1, KY1 - 0.14, Z_KC + 0.052, "stainless")
+sk_mid = 0.5 * (SK_X0 + SK_X1)
+G_INT_F1_FURN.add_box(sk_mid - 0.02, KY1 - 0.56, Z_KC - 0.146, sk_mid + 0.02, KY1 - 0.14, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_cyl(sk_mid, KY1 - 0.08, Z_KC + 0.048, Z_KC + 0.34, 0.015, "stainless", segs=10)
+G_INT_F1_FURN.add_box(sk_mid - 0.014, KY1 - 0.28, Z_KC + 0.32, sk_mid + 0.014, KY1 - 0.099, Z_KC + 0.345, "stainless")
+G_INT_F1_FURN.add_cyl(sk_mid, KY1 - 0.27, Z_KC + 0.26, Z_KC + 0.316, 0.012, "stainless", segs=10)
+# Discrete Shaker Paneled Upper Wall Cabinets w/ Chrome Pulls (West run KW_X0..KW_X1, seated 4mm flush to -1.770 wall -> 0 floating! R01-F03!)
+G_INT_F1_FURN.add_box(KW_X0, KY1_WALL - 0.36, Z_F1_TOP + 1.50, KW_X1, KY1_WALL, Z_F1_CEIL - 0.11, "oak_cab")
+for ci_k in range(6):
+    dw_k = (KW_X1 - KW_X0 - 0.12) / 6.0
+    ck0 = KW_X0 + 0.06 + ci_k * dw_k + 0.016
+    ck1 = KW_X0 + 0.06 + (ci_k + 1) * dw_k - 0.016
+    G_INT_F1_FURN.add_beveled_box(ck0, KY1_WALL - 0.376, Z_F1_TOP + 1.53, ck1, KY1_WALL - 0.364, Z_F1_CEIL - 0.14, "oak_cab", bev=0.005, segs=1)
+    hx_u = ck1 - 0.06 if ci_k % 2 == 0 else ck0 + 0.06
+    G_INT_F1_FURN.add_box(hx_u - 0.012, KY1_WALL - 0.394, Z_F1_TOP + 1.62, hx_u + 0.012, KY1_WALL - 0.380, Z_F1_TOP + 1.78, "stainless")
+
+# 9E-2. EAST North Kitchen Prep Counter & 3-Door Upper Shaker Cabinets (X: -6.02 .. -3.50, strictly EAST of Pantry doorway -6.20!)
+KE_X0, KE_X1 = -6.02, -3.50
+G_INT_F1_FURN.add_box(KE_X0, KY1 - 0.62, Z_F1_TOP + 0.004, KE_X1, KY1, Z_KC, "oak_cab")
+G_INT_F1_FURN.add_box(KE_X0, KY1 - 0.66, Z_KC + 0.004, KE_X1, KY1_WALL, Z_KC + 0.044, "stainless")
+G_INT_F1_FURN.add_box(KE_X0, KY1_WALL - 0.016, Z_KC + 0.048, KE_X1, KY1_WALL, Z_F1_TOP + 1.496, "bath_tile")
+G_INT_F1_FURN.add_box(KE_X0, KY1_WALL - 0.36, Z_F1_TOP + 1.50, KE_X1, KY1_WALL, Z_F1_CEIL - 0.11, "oak_cab")
+for ci_e in range(3):
+    dw_e = (KE_X1 - KE_X0 - 0.08) / 3.0
+    ck0 = KE_X0 + 0.04 + ci_e * dw_e + 0.016
+    ck1 = KE_X0 + 0.04 + (ci_e + 1) * dw_e - 0.016
+    G_INT_F1_FURN.add_beveled_box(ck0, KY1 - 0.636, Z_F1_TOP + 0.12, ck1, KY1 - 0.624, Z_KC - 0.08, "oak_cab", bev=0.005, segs=1)
+    G_INT_F1_FURN.add_box(ck1 - 0.08, KY1 - 0.654, Z_KC - 0.24, ck1 - 0.05, KY1 - 0.640, Z_KC - 0.12, "stainless")
+    G_INT_F1_FURN.add_beveled_box(ck0, KY1_WALL - 0.376, Z_F1_TOP + 1.53, ck1, KY1_WALL - 0.364, Z_F1_CEIL - 0.14, "oak_cab", bev=0.005, segs=1)
+    G_INT_F1_FURN.add_box(ck1 - 0.07, KY1_WALL - 0.394, Z_F1_TOP + 1.62, ck1 - 0.046, KY1_WALL - 0.380, Z_F1_TOP + 1.78, "stainless")
+
+# 9E-3. 6-Burner Commercial Stainless Range + Baffle Exhaust Hood CENTERED ON SOLID SE PIER (-8.90..-7.30 -> 35cm CLEAR of both SE windows! R01-F03!)
+G_INT_F1_FURN.add_beveled_box(-8.90, KY0, Z_F1_TOP + 0.004, -7.30, KY0 + 0.80, Z_KC + 0.02, "stainless", bev=0.014, segs=1)
+G_INT_F1_FURN.add_box(-8.80, KY0 + 0.804, Z_F1_TOP + 0.16, -8.14, KY0 + 0.824, Z_KC - 0.24, "dark_iron")
+G_INT_F1_FURN.add_box(-8.06, KY0 + 0.804, Z_F1_TOP + 0.16, -7.40, KY0 + 0.824, Z_KC - 0.24, "dark_iron")
+G_INT_F1_FURN.add_box(-8.74, KY0 + 0.828, Z_KC - 0.28, -8.20, KY0 + 0.858, Z_KC - 0.25, "stainless")
+G_INT_F1_FURN.add_box(-8.00, KY0 + 0.828, Z_KC - 0.28, -7.46, KY0 + 0.858, Z_KC - 0.25, "stainless")
 for kb_i in range(6):
-    G_INT_F1_FURN.add_cyl(-8.45 + kb_i * 0.28, Z_KC - 0.08, KY0 + 0.804, KY0 + 0.838, 0.024, "dark_iron", segs=10, axis="Y")
-for bx_r in (-8.30, -7.75, -7.20):
+    G_INT_F1_FURN.add_cyl(-8.75 + kb_i * 0.26, Z_KC - 0.08, KY0 + 0.804, KY0 + 0.838, 0.024, "dark_iron", segs=10, axis="Y")
+for bx_r in (-8.62, -8.10, -7.58):
     for by_r in (KY0 + 0.22, KY0 + 0.56):
         G_INT_F1_FURN.add_cyl(bx_r, by_r, Z_KC + 0.024, Z_KC + 0.048, 0.11, "dark_iron", segs=14)
-# Sloped Commercial Stainless Exhaust Hood w/ Baffle Filters & Duct to Ceiling
-G_INT_F1_FURN.add_box(-8.72, KY0, Z_F1_TOP + 1.88, -6.78, KY0 + 0.90, Z_F1_TOP + 2.28, "stainless")
-G_INT_F1_FURN.add_box(-8.58, KY0 + 0.08, Z_F1_TOP + 1.864, -6.92, KY0 + 0.78, Z_F1_TOP + 1.876, "dark_iron")
-G_INT_F1_FURN.add_box(-8.15, KY0 + 0.10, Z_F1_TOP + 2.284, -7.35, KY0 + 0.65, Z_F1_CEIL - 0.004, "stainless")
+# Sloped Commercial Stainless Exhaust Hood w/ Baffle Filters & Duct (X: -9.00..-7.20 -> cleanly clear of -9.41 & -6.79 SE windows & seated 4mm flush to South pier!)
+G_INT_F1_FURN.add_box(-9.00, KY0_WALL, Z_F1_TOP + 1.88, -7.20, KY0 + 0.88, Z_F1_TOP + 2.28, "stainless")
+G_INT_F1_FURN.add_box(-8.86, KY0 + 0.08, Z_F1_TOP + 1.864, -7.34, KY0 + 0.78, Z_F1_TOP + 1.876, "dark_iron")
+G_INT_F1_FURN.add_box(-8.48, KY0 + 0.10, Z_F1_TOP + 2.284, -7.72, KY0 + 0.65, Z_F1_CEIL - 0.004, "stainless")
 # Twin Commercial Stainless Double-Door Refrigerators w/ Top Compressor Grilles strictly BETWEEN SW Kitchen Windows (-6.8 & -2.8 -> 0 blocked windows!)
 for fy0 in (-5.95, -4.90):
     G_INT_F1_FURN.add_beveled_box(KX0, fy0, Z_F1_TOP + 0.004, KX0 + 0.80, fy0 + 0.96, Z_F1_TOP + 2.04, "stainless", bev=0.018, segs=2)
@@ -1867,61 +2001,102 @@ for fy0 in (-5.95, -4.90):
     G_INT_F1_FURN.add_beveled_box(KX0 + 0.804, fy0 + 0.50, Z_F1_TOP + 0.10, KX0 + 0.826, fy0 + 0.92, Z_F1_TOP + 1.74, "stainless", bev=0.006, segs=1)
     G_INT_F1_FURN.add_box(KX0 + 0.830, fy0 + 0.40, Z_F1_TOP + 0.96, KX0 + 0.858, fy0 + 0.43, Z_F1_TOP + 1.48, "dark_iron")
     G_INT_F1_FURN.add_box(KX0 + 0.830, fy0 + 0.53, Z_F1_TOP + 0.96, KX0 + 0.858, fy0 + 0.56, Z_F1_TOP + 1.48, "dark_iron")
-# Center Stainless Prep Island w/ Butcher Block Top & Stockpot (lower shelf + 4 support crossbars 4mm clear of legs -> 0 SAT, 0 floating!)
+# Center Stainless Prep Island w/ Smooth Oak Butcher Block, Lidded Handled Stockpot & Cutting Board (R01-F03!)
 for ilx in (-8.52, -5.88):
     for ily in (-5.87, -4.83):
         G_INT_F1_FURN.add_cyl(ilx, ily, Z_F1_TOP + 0.004, Z_KC - 0.04, 0.028, "stainless", segs=10)
 G_INT_F1_FURN.add_box(-8.488, -5.87, Z_F1_TOP + 0.24, -5.912, -5.83, Z_F1_TOP + 0.28, "stainless")
 G_INT_F1_FURN.add_box(-8.488, -4.87, Z_F1_TOP + 0.24, -5.912, -4.83, Z_F1_TOP + 0.28, "stainless")
 G_INT_F1_FURN.add_box(-8.488, -5.826, Z_F1_TOP + 0.24, -5.912, -4.874, Z_F1_TOP + 0.28, "stainless")
-G_INT_F1_FURN.add_beveled_box(-8.62, -5.96, Z_KC - 0.036, -5.78, -4.74, Z_KC + 0.04, "oak", bev=0.010, segs=2)
-G_INT_F1_FURN.add_cyl(-6.60, -5.35, Z_KC + 0.044, Z_KC + 0.30, 0.15, "stainless", segs=16)
+G_INT_F1_FURN.add_beveled_box(-8.62, -5.96, Z_KC - 0.036, -5.78, -4.74, Z_KC + 0.04, "oak_cab", bev=0.010, segs=2)
+# Detailed commercial stockpot w/ rolled rim, stepped lid, curved chrome top handle & twin side loop handles!
+G_INT_F1_FURN.add_cyl(-6.60, -5.35, Z_KC + 0.044, Z_KC + 0.28, 0.145, "stainless", segs=18)
+G_INT_F1_FURN.add_cyl(-6.60, -5.35, Z_KC + 0.284, Z_KC + 0.304, 0.155, "stainless", segs=18)
+G_INT_F1_FURN.add_cyl(-6.60, -5.35, Z_KC + 0.308, Z_KC + 0.328, 0.142, "stainless", segs=18, r_top=0.095)
+G_INT_F1_FURN.add_box(-6.64, -5.362, Z_KC + 0.332, -6.56, -5.338, Z_KC + 0.354, "dark_iron")
+for sh_s in (-1.0, 1.0):
+    G_INT_F1_FURN.add_box(-6.60 + sh_s * 0.149, -5.39, Z_KC + 0.22, -6.60 + sh_s * 0.175, -5.31, Z_KC + 0.25, "dark_iron")
+# Walnut prep cutting board & chef's knife on island
+G_INT_F1_FURN.add_beveled_box(-7.85, -5.58, Z_KC + 0.044, -7.25, -5.12, Z_KC + 0.068, "walnut", bev=0.005, segs=1)
+G_INT_F1_FURN.add_box(-7.62, -5.36, Z_KC + 0.072, -7.42, -5.32, Z_KC + 0.078, "stainless")
+G_INT_F1_FURN.add_box(-7.73, -5.364, Z_KC + 0.072, -7.624, -5.336, Z_KC + 0.088, "dark_iron")
 
 # 9F. 1F Chapter Laundry & Mechanical Room (X: X_W + W_EXT..-8.74, Y: -1.60..Y_MAIN_FRONT - W_EXT)
 LX0 = X_W + W_EXT + 0.04
-# 4 Commercial Front-Load Washers & Dryers w/ Control Fascia, Rotary Dials, LED Strips & Overhead Detergent Shelf!
+# 4 Commercial Front-Load Washers & Dryers w/ Control Fascia, Rotary Dials, LED Strips & FLUSH Wall-Mounted Detergent Shelf (R01-F02 + R01-F03!)
 for wi in range(4):
     wy0 = 1.60 + wi * 0.84
-    G_INT_F1_FURN.add_beveled_box(-9.45, wy0, Z_F1_TOP + 0.004, -8.76, wy0 + 0.74, Z_F1_TOP + 0.94, "porcelain", bev=0.016, segs=2)
+    G_INT_F1_FURN.add_beveled_box(-9.45, wy0, Z_F1_TOP + 0.004, -8.744, wy0 + 0.74, Z_F1_TOP + 0.94, "porcelain", bev=0.016, segs=2)
     G_INT_F1_FURN.add_box(-9.464, wy0 + 0.04, Z_F1_TOP + 0.76, -9.454, wy0 + 0.70, Z_F1_TOP + 0.90, "stainless")
     G_INT_F1_FURN.add_cyl(wy0 + 0.37, Z_F1_TOP + 0.83, -9.486, -9.468, 0.032, "dark_iron", segs=12, axis="X")
     G_INT_F1_FURN.add_box(-9.476, wy0 + 0.12, Z_F1_TOP + 0.81, -9.468, wy0 + 0.24, Z_F1_TOP + 0.85, "green_lamp")
     G_INT_F1_FURN.add_cyl(wy0 + 0.37, Z_F1_TOP + 0.44, -9.485, -9.454, 0.21, "stainless", segs=16, axis="X")
     G_INT_F1_FURN.add_cyl(wy0 + 0.37, Z_F1_TOP + 0.44, -9.500, -9.489, 0.16, "dark_iron", segs=14, axis="X")
-# Overhead Oak Laundry Supply Shelf w/ Brackets & Detergent Jugs above Machines!
-G_INT_F1_FURN.add_beveled_box(-9.12, 1.56, Z_F1_TOP + 1.56, -8.75, 4.92, Z_F1_TOP + 1.60, "oak", bev=0.006, segs=1)
+# Overhead Oak_Cab Laundry Supply Shelf & 3 Brackets SEATED 4mm FLUSH TO EAST WALL (-8.720 -> -8.724 -> 0 FLOATING! R01-F02!)
+G_INT_F1_FURN.add_beveled_box(-9.12, 1.56, Z_F1_TOP + 1.56, -8.724, 4.92, Z_F1_TOP + 1.60, "oak_cab", bev=0.006, segs=1)
 for sb_y in (1.76, 3.24, 4.72):
-    G_INT_F1_FURN.add_box(-9.08, sb_y - 0.02, Z_F1_TOP + 1.38, -8.75, sb_y + 0.02, Z_F1_TOP + 1.556, "dark_iron")
+    G_INT_F1_FURN.add_box(-9.08, sb_y - 0.02, Z_F1_TOP + 1.38, -8.724, sb_y + 0.02, Z_F1_TOP + 1.556, "dark_iron")
+# Detailed Detergent Jugs w/ Contoured Shoulders, Threaded Spout Caps & Molded Handles (R01-F03!)
 for dj_i, dj_mat in enumerate(("book_blue", "gold_fab", "book_red", "purple_fab")):
-    G_INT_F1_FURN.add_cyl(-8.94, 2.00 + dj_i * 0.78, Z_F1_TOP + 1.604, Z_F1_TOP + 1.88, 0.085, dj_mat, segs=12)
+    dj_y = 2.00 + dj_i * 0.78
+    G_INT_F1_FURN.add_beveled_box(-9.02, dj_y - 0.075, Z_F1_TOP + 1.604, -8.86, dj_y + 0.075, Z_F1_TOP + 1.82, dj_mat, bev=0.016, segs=2)
+    G_INT_F1_FURN.add_cyl(-8.94, dj_y - 0.02, Z_F1_TOP + 1.824, Z_F1_TOP + 1.865, 0.028, "porcelain", segs=10)
+    G_INT_F1_FURN.add_box(-8.96, dj_y + 0.079, Z_F1_TOP + 1.66, -8.92, dj_y + 0.115, Z_F1_TOP + 1.79, dj_mat)
+# Detailed Hydronic Boiler w/ Steel Access Panel, Twin Brass Dial Gauges, Red Shutoff Valves & Copper Header Manifold (R01-F03!)
+G_INT_F1_FURN.add_beveled_box(LX0, -1.45, Z_F1_TOP + 0.004, LX0 + 0.66, -0.55, Z_F1_TOP + 1.38, "dark_iron", bev=0.016, segs=1)
+G_INT_F1_FURN.add_box(LX0 + 0.664, -1.35, Z_F1_TOP + 0.16, LX0 + 0.684, -0.65, Z_F1_TOP + 1.18, "stainless")
+for gy_b in (-1.18, -0.82):
+    G_INT_F1_FURN.add_cyl(gy_b, Z_F1_TOP + 0.98, LX0 + 0.688, LX0 + 0.714, 0.052, "gold_metal", segs=14, axis="X")
+    G_INT_F1_FURN.add_cyl(gy_b, Z_F1_TOP + 0.98, LX0 + 0.718, LX0 + 0.726, 0.042, "porcelain", segs=14, axis="X")
+G_INT_F1_FURN.add_cyl(LX0 + 0.32, -1.00, Z_F1_TOP + 1.384, Z_F1_CEIL - 0.004, 0.095, "stainless", segs=12)
+# Horizontal copper header bar + 4 vertical risers + red shutoff valve handwheels!
+G_INT_F1_FURN.add_cyl(LX0 + 0.12, Z_F1_TOP + 1.56, -1.40, -0.66, 0.022, "copper", segs=10, axis="Y")
+for rk in range(4):
+    ry_p = -1.36 + rk * 0.22
+    G_INT_F1_FURN.add_cyl(LX0 + 0.12, ry_p, Z_F1_TOP + 1.384, Z_F1_TOP + 1.536, 0.015, "copper", segs=10)
+    G_INT_F1_FURN.add_cyl(LX0 + 0.12, ry_p, Z_F1_TOP + 1.584, Z_F1_CEIL - 0.004, 0.015, "copper", segs=10)
+    G_INT_F1_FURN.add_cyl(ry_p, Z_F1_TOP + 1.72, LX0 + 0.140, LX0 + 0.168, 0.032, "book_red", segs=10, axis="X")
+# Proper 4-Legged Oak_Cab Folding Table w/ Lower Slatted Storage Shelf & Layered Folded Towels (R01-F03!)
+for lx_f in (LX0 + 0.06, LX0 + 0.62):
+    for ly_f in (2.68, 4.56):
+        G_INT_F1_FURN.add_box(lx_f - 0.03, ly_f - 0.03, Z_F1_TOP + 0.004, lx_f + 0.03, ly_f + 0.03, Z_F1_TOP + 0.84, "oak_cab")
+G_INT_F1_FURN.add_box(LX0 + 0.094, 2.714, Z_F1_TOP + 0.24, LX0 + 0.586, 4.526, Z_F1_TOP + 0.275, "oak_cab")
+G_INT_F1_FURN.add_box(LX0 + 0.094, 2.714, Z_F1_TOP + 0.74, LX0 + 0.586, 4.526, Z_F1_TOP + 0.84, "oak_cab")
+G_INT_F1_FURN.add_beveled_box(LX0, 2.60, Z_F1_TOP + 0.844, LX0 + 0.68, 4.64, Z_F1_TOP + 0.89, "oak_cab", bev=0.010, segs=1)
+G_INT_F1_FURN.add_beveled_box(LX0 + 0.12, 3.25, Z_F1_TOP + 0.894, LX0 + 0.54, 3.75, Z_F1_TOP + 0.96, "cream_fab", bev=0.010, segs=2, smooth=True)
+G_INT_F1_FURN.add_beveled_box(LX0 + 0.14, 3.28, Z_F1_TOP + 0.964, LX0 + 0.52, 3.72, Z_F1_TOP + 1.02, "purple_fab", bev=0.010, segs=2, smooth=True)
 
-# 9F-b. 1F Chapter Butler's Pantry & Coat Mudroom (X: -8.55..-3.42, Y: -1.60..+1.60 — fills 100% of 1F floorplate!)
-# Walnut Mudroom Coat Bench & Cubbies along North Pantry Wall (X: -7.50..-4.30, Y: +1.12..+1.58)
-G_INT_F1_FURN.add_beveled_box(-7.50, 1.12, Z_F1 + 0.004, -4.30, 1.58, Z_F1 + 0.48, "walnut", bev=0.010, segs=1)
-G_INT_F1_FURN.add_beveled_box(-7.44, 1.14, Z_F1 + 0.484, -4.36, 1.54, Z_F1 + 0.54, "purple_fab", bev=0.016, segs=2, smooth=True)
-G_INT_F1_FURN.add_box(-7.50, 1.54, Z_F1 + 0.544, -4.30, 1.58, Z_F1 + 2.05, "walnut")
-G_INT_F1_FURN.add_beveled_box(-7.50, 1.24, Z_F1 + 1.72, -4.30, 1.536, Z_F1 + 1.76, "walnut", bev=0.006, segs=1)
+# 9F-b. 1F Chapter Butler's Pantry & Coat Mudroom (X: -8.55..-3.42, Y: -1.60..+1.60 — Bench 76cm CLEAR of Dry-Goods Shelving! R01-F01!)
+G_INT_F1_FURN.add_beveled_box(-7.85, 1.12, Z_F1 + 0.004, -4.65, 1.58, Z_F1 + 0.48, "walnut", bev=0.010, segs=1)
+G_INT_F1_FURN.add_beveled_box(-7.79, 1.14, Z_F1 + 0.484, -4.71, 1.54, Z_F1 + 0.54, "purple_fab", bev=0.014, segs=2, smooth=True)
+G_INT_F1_FURN.add_box(-7.85, 1.54, Z_F1 + 0.544, -4.65, 1.58, Z_F1 + 2.05, "walnut")
+G_INT_F1_FURN.add_beveled_box(-7.85, 1.24, Z_F1 + 1.72, -4.65, 1.536, Z_F1 + 1.76, "walnut", bev=0.006, segs=1)
 for hk_i in range(6):
-    G_INT_F1_FURN.add_cyl(-7.20 + hk_i * 0.52, Z_F1 + 1.46, 1.47, 1.536, 0.014, "gold_metal", segs=8, axis="Y")
-# Stocked Oak Dry-Goods Pantry Shelving along East Pantry Wall (X: -3.86..-3.42, Y: +0.05..+1.50)
-G_INT_F1_FURN.add_box(-3.84, 0.08, Z_F1 + 0.004, -3.44, 0.12, Z_F1 + 2.08, "oak")
-G_INT_F1_FURN.add_box(-3.84, 1.46, Z_F1 + 0.004, -3.44, 1.50, Z_F1 + 2.08, "oak")
+    G_INT_F1_FURN.add_cyl(-7.55 + hk_i * 0.52, Z_F1 + 1.46, 1.47, 1.536, 0.014, "gold_metal", segs=8, axis="Y")
+# Stocked Smooth Oak_Cab Dry-Goods Pantry Shelving w/ Lidded Canisters along East Pantry Wall (X: -3.84..-3.44, Y: +0.08..+1.50)
+G_INT_F1_FURN.add_box(-3.84, 0.08, Z_F1 + 0.004, -3.44, 0.12, Z_F1 + 2.08, "oak_cab")
+G_INT_F1_FURN.add_box(-3.84, 1.46, Z_F1 + 0.004, -3.44, 1.50, Z_F1 + 2.08, "oak_cab")
 for ps_k in range(4):
     psz = Z_F1 + 0.36 + ps_k * 0.44
-    G_INT_F1_FURN.add_box(-3.84, 0.124, psz, -3.44, 1.456, psz + 0.030, "oak")
+    G_INT_F1_FURN.add_box(-3.84, 0.124, psz, -3.44, 1.456, psz + 0.030, "oak_cab")
     for jc_i in range(4):
-        G_INT_F1_FURN.add_cyl(-3.64, 0.28 + jc_i * 0.30, psz + 0.034, psz + 0.24, 0.068, "porcelain" if (jc_i + ps_k) % 2 == 0 else "stainless", segs=12)
-# Hydronic Boiler & 4 Copper Heating Risers in SW Laundry Corner (X: LX0..LX0+0.68, Y: -1.45..-0.45)
-G_INT_F1_FURN.add_beveled_box(LX0, -1.45, Z_F1_TOP + 0.004, LX0 + 0.66, -0.55, Z_F1_TOP + 1.38, "dark_iron", bev=0.016, segs=1)
-G_INT_F1_FURN.add_cyl(LX0 + 0.32, -1.00, Z_F1_TOP + 1.384, Z_F1_CEIL - 0.004, 0.095, "stainless", segs=12)
-for rk in range(4):
-    G_INT_F1_FURN.add_cyl(LX0 + 0.12, -1.36 + rk * 0.22, Z_F1_TOP + 1.384, Z_F1_CEIL - 0.004, 0.016, "copper", segs=10)
-# Oak Folding Table along West Laundry Wall (X: LX0..LX0+0.68, Y: +2.60..+4.60)
-G_INT_F1_FURN.add_box(LX0 + 0.04, 2.66, Z_F1_TOP + 0.004, LX0 + 0.64, 2.74, Z_F1_TOP + 0.84, "oak")
-G_INT_F1_FURN.add_box(LX0 + 0.04, 4.50, Z_F1_TOP + 0.004, LX0 + 0.64, 4.58, Z_F1_TOP + 0.84, "oak")
-G_INT_F1_FURN.add_box(LX0 + 0.06, 2.744, Z_F1_TOP + 0.72, LX0 + 0.62, 4.496, Z_F1_TOP + 0.84, "oak")
-G_INT_F1_FURN.add_beveled_box(LX0, 2.60, Z_F1_TOP + 0.844, LX0 + 0.68, 4.64, Z_F1_TOP + 0.89, "oak", bev=0.010, segs=1)
-G_INT_F1_FURN.add_beveled_box(LX0 + 0.12, 3.25, Z_F1_TOP + 0.894, LX0 + 0.54, 3.75, Z_F1_TOP + 1.04, "cream_fab", bev=0.010, segs=2, smooth=True)
+        jy_c = 0.28 + jc_i * 0.30
+        G_INT_F1_FURN.add_cyl(-3.64, jy_c, psz + 0.034, psz + 0.21, 0.064, "porcelain" if (jc_i + ps_k) % 2 == 0 else "stainless", segs=12)
+        G_INT_F1_FURN.add_cyl(-3.64, jy_c, psz + 0.214, psz + 0.236, 0.068, "walnut", segs=12)
+        G_INT_F1_FURN.add_cyl(-3.64, jy_c, psz + 0.240, psz + 0.258, 0.018, "gold_metal", segs=10)
+
+# 9F-c. 1F SE Rear Porch Entry & Study Mudroom Alcove (X: +9.64..+12.10, Y: -9.20..-5.754 — R01-F05!)
+# Walnut boot bench w/ cushion & coat hooks seated 4mm FLUSH against SE Stair mid-landing solid drywall back (Y = -5.750)!
+G_INT_F1_FURN.add_beveled_box(9.85, -6.24, Z_F1 + 0.004, 11.75, -5.754, Z_F1 + 0.46, "walnut", bev=0.010, segs=1)
+G_INT_F1_FURN.add_beveled_box(9.90, -6.20, Z_F1 + 0.464, 11.70, -5.798, Z_F1 + 0.52, "gold_fab", bev=0.014, segs=2, smooth=True)
+G_INT_F1_FURN.add_box(9.85, -5.794, Z_F1 + 0.524, 11.75, -5.754, Z_F1 + 1.85, "walnut")
+for hk_se in range(4):
+    G_INT_F1_FURN.add_cyl(10.15 + hk_se * 0.42, Z_F1 + 1.48, -5.864, -5.798, 0.014, "gold_metal", segs=8, axis="Y")
+# Walnut storage console w/ brass lamp along West Alcove Wall (X: +9.62..+10.08, Y: -9.00..-8.05 — strictly clear of -7.80..-6.80 doorway!)
+G_INT_F1_FURN.add_beveled_box(9.62, -9.00, Z_F1 + 0.004, 10.08, -8.05, Z_F1 + 0.80, "walnut", bev=0.010, segs=1)
+G_INT_F1_FURN.add_beveled_box(9.60, -9.04, Z_F1 + 0.804, 10.12, -8.01, Z_F1 + 0.845, "limestone", bev=0.008, segs=1)
+add_lamp_framed(G_INT_F1_FURN, 9.86, -8.52, Z_F1 + 0.845, h=0.40, shade_mat="lamp_glow")
+G_INT_F1_FURN.add_artwork_panel(9.574, -8.90, Z_F1 + 1.48, 9.610, -8.14, Z_F1 + 2.24, "crest_art", "+X")
 
 # 9G. 1F Guest Powder Room (X: +6.88..+9.40, Y: -3.12..+1.58)
 def add_toilet_sculpted(grp, cx, cy, z0, face_dir="+Y"):
@@ -2005,96 +2180,107 @@ add_toilet_sculpted(G_INT_F1_FURN, 7.60, -2.65, Z_F1_TOP, face_dir="+Y")
 Z_D2_H = Z_F2 + 2.16
 Z_F2_BATH = Z_F2 + 0.014
 
-# 10A. Central Corridor Spine Walls (Y = +1.15 North spine, Y = -1.20 South spine -> generous 2.35 m hall w/ T-wall cuts!)
-add_int_wall(G_INT_F2_ARCH, "X", +1.15, X_W + W_EXT + 0.024, +3.00, Z_F2, Z_F2_CEIL, [
+# 10A. Central Corridor Spine Walls (100% light-tight 2mm flush butt corners & per-side T-wall cuts -> ZERO corner slits! R01-F04!)
+add_int_wall(G_INT_F2_ARCH, "X", +1.15, X_W + W_EXT + 0.002, +3.070, Z_F2, Z_F2_CEIL, [
     (-10.10, -9.15, Z_D2_H, "door"),   # Rm201
     (-6.40, -5.45, Z_D2_H, "door"),    # Rm202 (Right Gable Double Suite)
     (-2.10, -1.15, Z_D2_H, "door"),    # Rm203
     (+1.05, +2.00, Z_D2_H, "door"),    # Rm204
-], cuts=[-8.65, -3.25, 0.00, +3.00])
-add_int_wall(G_INT_F2_ARCH, "X", +1.15, +8.65, X_E - W_EXT - 0.024, Z_F2, Z_F2_CEIL, [
+], cuts_pos=[-8.65, -3.25, 0.00, +3.00])
+add_int_wall(G_INT_F2_ARCH, "X", +1.15, +8.580, X_E - W_EXT - 0.002, Z_F2, Z_F2_CEIL, [
     (+9.15, +10.10, Z_D2_H, "door"),   # Rm205
-], cuts=[+8.65])
-add_int_wall(G_INT_F2_ARCH, "X", -1.20, X_W + W_EXT + 0.024, +8.45, Z_F2, Z_F2_CEIL, [
+], cuts_pos=[+8.65])
+add_int_wall(G_INT_F2_ARCH, "X", -1.20, X_W + W_EXT + 0.002, +8.520, Z_F2, Z_F2_CEIL, [
     (-9.15, -8.20, Z_D2_H, "door"),    # 2F Communal Spa Bathroom
     (-6.10, -5.15, Z_D2_H, "door"),    # Rm206
     (-1.90, -0.95, Z_D2_H, "door"),    # Rm207
     (+2.30, +3.25, Z_D2_H, "door"),    # Rm208
     (+6.15, +7.10, Z_D2_H, "door"),    # Rm209
-], cuts=[-7.55, -3.85, +0.85, +4.75, +8.45])
+], cuts_neg=[-7.55, -3.85, +0.85, +4.75, +8.45])
 
-# North Wing Cross-Partitions (Y = +1.23 .. Y_MAIN_FRONT - W_EXT - 0.024)
+# North Wing Cross-Partitions (2mm flush into Y=+1.15 & NW exterior wall -> ZERO vertical slits!)
 for px_n in (-8.65, -3.25, 0.00, +3.00, +8.65):
-    add_int_wall(G_INT_F2_ARCH, "Y", px_n, +1.23, Y_MAIN_FRONT - W_EXT - 0.024, Z_F2, Z_F2_CEIL, None)
+    add_int_wall(G_INT_F2_ARCH, "Y", px_n, +1.222, Y_MAIN_FRONT - W_EXT - 0.002, Z_F2, Z_F2_CEIL, None)
 
-# South Wing Cross-Partitions (Y = Y_REAR + W_EXT + 0.024 .. -1.28)
+# South Wing Cross-Partitions (2mm flush into Y=-1.20 & SE exterior wall -> ZERO vertical slits!)
 for px_s in (-7.55, -3.85, +0.85, +4.75, +8.45):
-    add_int_wall(G_INT_F2_ARCH, "Y", px_s, Y_REAR + W_EXT + 0.024, -1.28, Z_F2, Z_F2_CEIL, None, cuts=[-5.85] if px_s == +8.45 else None)
+    add_int_wall(G_INT_F2_ARCH, "Y", px_s, Y_REAR + W_EXT + 0.002, -1.272, Z_F2, Z_F2_CEIL, None, cuts_pos=[-5.85] if px_s == +8.45 else None)
 
-# SE Corner Suite (Rm210) North Wall (Y = -5.85, X = +8.53..X_E-W_EXT-0.024) w/ door from East corridor stub!
-add_int_wall(G_INT_F2_ARCH, "X", -5.85, +8.53, X_E - W_EXT - 0.024, Z_F2, Z_F2_CEIL, [
+# SE Corner Suite (Rm210) North Wall (Y = -5.85, 2mm flush into X=+8.45 & NE wall!)
+add_int_wall(G_INT_F2_ARCH, "X", -5.85, +8.522, X_E - W_EXT - 0.002, Z_F2, Z_F2_CEIL, [
     (+8.62, +9.45, Z_D2_H, "door"),
-], cuts=[+9.56])
-# Enclosed 2F SE Egress Stairwell Partition (X = +9.56, Y = -5.77..-1.28) w/ Fire Door into East Corridor!
-add_int_wall(G_INT_F2_ARCH, "Y", +9.56, -5.77, -1.28, Z_F2, Z_F2_CEIL, [
+], cuts_pos=[+9.56])
+# Enclosed 2F SE Egress Stairwell Partition (X = +9.56, Y = -5.778..-1.130 -> runs cleanly to north face of Y=-1.20 wall, 0 corner slit!)
+add_int_wall(G_INT_F2_ARCH, "Y", +9.56, -5.778, -1.130, Z_F2, Z_F2_CEIL, [
     (-2.65, -1.75, Z_D2_H, "door"),
-])
-add_int_wall(G_INT_F2_ARCH, "X", -1.20, +9.64, X_E - W_EXT - 0.024, Z_F2, Z_F2_CEIL, None)
+], cuts_pos=[-1.20])
+add_int_wall(G_INT_F2_ARCH, "X", -1.20, +9.632, X_E - W_EXT - 0.002, Z_F2, Z_F2_CEIL, None)
 
-# 10B. 2F Exterior-Wall Interior White Baseboards (cleanly segmented 100mm clear of all partitions -> 0 SAT!)
+# 10B. 2F Exterior-Wall Interior White Baseboards & Matching Continuous Crown Molding (clean 4mm proud -> ZERO missing crown in Rm210 or any bedroom!)
 for bx0, bx1 in [
-    (X_W + W_EXT + 0.03, -7.65), (-7.45, -3.95), (-3.75, +0.75), (+0.95, +4.65), (+4.85, +8.35), (+8.55, X_E - W_EXT - 0.03)
+    (X_W + W_EXT + 0.024, -7.645), (-7.455, -3.945), (-3.755, +0.755), (+0.945, +4.655), (+4.845, +8.355), (+8.545, X_E - W_EXT - 0.024)
 ]:
     zb_base = Z_F2_BATH + 0.004 if bx1 < -7.5 else Z_F2 + 0.004
     G_INT_F2_ARCH.add_box(bx0, Y_REAR + W_EXT + 0.004, zb_base, bx1, Y_REAR + W_EXT + 0.020, Z_F2 + 0.145, "white_trim")
+    G_INT_F2_ARCH.add_box(bx0, Y_REAR + W_EXT + 0.004, Z_F2_CEIL - 0.105, bx1, Y_REAR + W_EXT + 0.020, Z_F2_CEIL - 0.004, "white_trim")
 for bx0, bx1 in [
-    (X_W + W_EXT + 0.03, -8.75), (-3.15, -0.10), (+0.10, +2.90), (LG_X1 + 0.12, X_E - W_EXT - 0.03)
+    (X_W + W_EXT + 0.024, -8.745), (-3.155, -0.095), (+0.095, +2.905), (LG_X1 + 0.095, X_E - W_EXT - 0.024)
 ]:
     G_INT_F2_ARCH.add_box(bx0, Y_MAIN_FRONT - W_EXT - 0.020, Z_F2 + 0.004, bx1, Y_MAIN_FRONT - W_EXT - 0.004, Z_F2 + 0.145, "white_trim")
-G_INT_F2_ARCH.add_box(RG_X0 + W_EXT + 0.03, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2 + 0.004, RG_X1 - W_EXT - 0.03, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2 + 0.145, "white_trim")
-G_INT_F2_ARCH.add_box(LG_X0 + W_EXT + 0.03, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2 + 0.004, LG_X1 - W_EXT - 0.03, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2 + 0.145, "white_trim")
-for by0, by1 in [(Y_REAR + W_EXT + 0.03, -1.30), (-1.10, +1.05), (+1.25, Y_MAIN_FRONT - W_EXT - 0.03)]:
+    G_INT_F2_ARCH.add_box(bx0, Y_MAIN_FRONT - W_EXT - 0.020, Z_F2_CEIL - 0.105, bx1, Y_MAIN_FRONT - W_EXT - 0.004, Z_F2_CEIL - 0.004, "white_trim")
+G_INT_F2_ARCH.add_box(RG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2 + 0.004, RG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2 + 0.145, "white_trim")
+G_INT_F2_ARCH.add_box(RG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2_CEIL - 0.105, RG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2_CEIL - 0.004, "white_trim")
+G_INT_F2_ARCH.add_box(LG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2 + 0.004, LG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2 + 0.145, "white_trim")
+G_INT_F2_ARCH.add_box(LG_X0 + W_EXT + 0.024, Y_GABLE_FRONT - W_EXT - 0.020, Z_F2_CEIL - 0.105, LG_X1 - W_EXT - 0.024, Y_GABLE_FRONT - W_EXT - 0.004, Z_F2_CEIL - 0.004, "white_trim")
+for by0, by1 in [(Y_REAR + W_EXT + 0.024, -1.295), (-1.105, +1.055), (+1.245, Y_MAIN_FRONT - W_EXT - 0.024)]:
     zb_base = Z_F2_BATH + 0.004 if by1 < -1.2 else Z_F2 + 0.004
     G_INT_F2_ARCH.add_box(X_W + W_EXT + 0.004, by0, zb_base, X_W + W_EXT + 0.020, by1, Z_F2 + 0.145, "white_trim")
-for by0, by1 in [(Y_REAR + W_EXT + 0.03, -5.95), (-5.75, -1.30), (-1.10, +1.05), (+1.25, Y_MAIN_FRONT - W_EXT - 0.03)]:
+    G_INT_F2_ARCH.add_box(X_W + W_EXT + 0.004, by0, Z_F2_CEIL - 0.105, X_W + W_EXT + 0.020, by1, Z_F2_CEIL - 0.004, "white_trim")
+for by0, by1 in [(Y_REAR + W_EXT + 0.024, -5.945), (-5.755, -1.295), (-1.105, +1.055), (+1.245, Y_MAIN_FRONT - W_EXT - 0.024)]:
     G_INT_F2_ARCH.add_box(X_E - W_EXT - 0.020, by0, Z_F2 + 0.004, X_E - W_EXT - 0.004, by1, Z_F2 + 0.145, "white_trim")
+    G_INT_F2_ARCH.add_box(X_E - W_EXT - 0.020, by0, Z_F2_CEIL - 0.105, X_E - W_EXT - 0.004, by1, Z_F2_CEIL - 0.004, "white_trim")
 
-# 10C. Continuous Perimeter Walnut & White-Baluster Safety Guardrail enclosing 2F Main Stairwell (ZERO unguarded drop-offs!)
-# Main Stair Opening: MS_X0..MS_X1 = 3.40..6.75, MS_Y0..MS_Y1 = 1.85..5.65
-# Open ONLY on West arrival mouth of Flight 2 (X = 3.40, Y = 3.74..5.12) so brothers walk seamlessly onto 2F Gallery!
-def add_guardrail_seg(axis, fixed_c, u0, u1, z0=Z_F2):
-    """Continuous walnut shoe rail + white vertical balusters + walnut top rail & end newels (Z_F2..Z_F2+1.02)."""
-    if u1 <= u0 + 0.08:
+# 10C. Continuous Single-Shared-Newel Walnut & White-Baluster Safety Guardrail enclosing 2F Main Stairwell (R01-F04!)
+# Place 6 crisp shared newel posts (4 outer corners + 2 Flight 2 arrival posts at Y=3.68 & Y=5.16), with shoe/top rails cleanly butting 4mm into each shared newel -> ZERO duplicate corner posts, ZERO corner slits!
+def add_newel_post(nx, ny, z0=Z_F2):
+    G_INT_F2_ARCH.add_box(nx - 0.048, ny - 0.048, z0 + 0.004, nx + 0.048, ny + 0.048, z0 + 1.035, "walnut")
+    G_INT_F2_ARCH.add_beveled_box(nx - 0.056, ny - 0.056, z0 + 1.039, nx + 0.056, ny + 0.056, z0 + 1.068, "walnut", bev=0.006, segs=1)
+
+
+def add_rail_span(axis, fixed_c, u0, u1, z0=Z_F2):
+    """Shoe rail, white balusters & beveled walnut top rail spanning cleanly between two shared newel posts (4mm clear -> 0 SAT!)."""
+    a, b = u0 + 0.052, u1 - 0.052
+    if b <= a + 0.04:
         return
-    # Bottom walnut shoe curb & top walnut handrail
     if axis == "X":
-        G_INT_F2_ARCH.add_box(u0, fixed_c - 0.032, z0 + 0.004, u1, fixed_c + 0.032, z0 + 0.064, "walnut")
-        G_INT_F2_ARCH.add_beveled_box(u0, fixed_c - 0.038, z0 + 0.94, u1, fixed_c + 0.038, z0 + 1.02, "walnut", bev=0.008, segs=1)
-        # End newel posts
-        for nx in (u0 + 0.045, u1 - 0.045):
-            G_INT_F2_ARCH.add_box(nx - 0.045, fixed_c - 0.045, z0 + 0.068, nx + 0.045, fixed_c + 0.045, z0 + 0.936, "walnut")
-        n_b = max(2, int((u1 - u0 - 0.18) / 0.16))
+        G_INT_F2_ARCH.add_box(a, fixed_c - 0.030, z0 + 0.004, b, fixed_c + 0.030, z0 + 0.064, "walnut")
+        G_INT_F2_ARCH.add_beveled_box(a, fixed_c - 0.036, z0 + 0.94, b, fixed_c + 0.036, z0 + 1.015, "walnut", bev=0.007, segs=1)
+        n_b = max(2, int((b - a) / 0.155))
         for k in range(1, n_b):
-            bx = u0 + 0.09 + k * ((u1 - u0 - 0.18) / n_b)
+            bx = a + k * ((b - a) / n_b)
             G_INT_F2_ARCH.add_box(bx - 0.014, fixed_c - 0.014, z0 + 0.068, bx + 0.014, fixed_c + 0.014, z0 + 0.936, "white_trim")
     else:
-        G_INT_F2_ARCH.add_box(fixed_c - 0.032, u0, z0 + 0.004, fixed_c + 0.032, u1, z0 + 0.064, "walnut")
-        G_INT_F2_ARCH.add_beveled_box(fixed_c - 0.038, u0, z0 + 0.94, fixed_c + 0.038, u1, z0 + 1.02, "walnut", bev=0.008, segs=1)
-        for ny in (u0 + 0.045, u1 - 0.045):
-            G_INT_F2_ARCH.add_box(fixed_c - 0.045, ny - 0.045, z0 + 0.068, fixed_c + 0.045, ny + 0.045, z0 + 0.936, "walnut")
-        n_b = max(2, int((u1 - u0 - 0.18) / 0.16))
+        G_INT_F2_ARCH.add_box(fixed_c - 0.030, a, z0 + 0.004, fixed_c + 0.030, b, z0 + 0.064, "walnut")
+        G_INT_F2_ARCH.add_beveled_box(fixed_c - 0.036, a, z0 + 0.94, fixed_c + 0.036, b, z0 + 1.015, "walnut", bev=0.007, segs=1)
+        n_b = max(2, int((b - a) / 0.155))
         for k in range(1, n_b):
-            by = u0 + 0.09 + k * ((u1 - u0 - 0.18) / n_b)
+            by = a + k * ((b - a) / n_b)
             G_INT_F2_ARCH.add_box(fixed_c - 0.014, by - 0.014, z0 + 0.068, fixed_c + 0.014, by + 0.014, z0 + 0.936, "white_trim")
 
-# Guard South (Y=1.78), East (X=6.82), North (Y=5.72) & West-South/West-North edges of Main Stairwell (clean single corner newels!)
-add_guardrail_seg("X", MS_Y0 - 0.06, MS_X0 - 0.06, MS_X1 + 0.06)
-add_guardrail_seg("Y", MS_X1 + 0.06, MS_Y0 + 0.04, MS_Y1 - 0.04)
-add_guardrail_seg("X", MS_Y1 + 0.06, MS_X0 - 0.06, MS_X1 + 0.06)
-add_guardrail_seg("Y", MS_X0 - 0.06, MS_Y0 + 0.04, 3.70)
-add_guardrail_seg("Y", MS_X0 - 0.06, 5.15, MS_Y1 - 0.04)
-# Also guard North side of 2F SE Egress Stairwell opening inside its landing
-add_guardrail_seg("X", ES_Y1 + 0.06, ES_X0 + 0.10, 10.90)
+
+GX0, GX1 = MS_X0 - 0.06, MS_X1 + 0.06   # 3.34, 6.81
+GY0, GY1 = MS_Y0 - 0.06, MS_Y1 + 0.06   # 1.79, 5.71
+for (nx, ny) in [(GX0, GY0), (GX1, GY0), (GX1, GY1), (GX0, GY1), (GX0, 3.68), (GX0, 5.16)]:
+    add_newel_post(nx, ny)
+add_rail_span("X", GY0, GX0, GX1)
+add_rail_span("Y", GX1, GY0, GY1)
+add_rail_span("X", GY1, GX0, GX1)
+add_rail_span("Y", GX0, GY0, 3.68)
+add_rail_span("Y", GX0, 5.16, GY1)
+# Guard EAST open drop-off edge of 2F SE Egress Stairwell (Flight 2 now arrives cleanly on WEST side 9.72..10.82!)
+add_newel_post(10.88, ES_Y1 + 0.06)
+add_newel_post(12.06, ES_Y1 + 0.06)
+add_rail_span("X", ES_Y1 + 0.06, 10.88, 12.06)
 
 
 # =============================================================================
@@ -2106,19 +2292,21 @@ BY0 = Y_REAR + W_EXT  # -9.227 (exact interior wall face -> 0 floating shower va
 # 3-Basin Paneled Walnut Vanity w/ 3 Genuinely Hollowed Porcelain Sinks, Chrome Faucets, Wide Mirror & Sconce on East Wall!
 add_vanity_hollow_sinks(G_INT_F2_FURN, -8.18, -6.70, -7.64, -2.20, Z_F2_BATH, n_sinks=3, face_dir="-X")
 
-# 3 Enclosed Private Toilet Stalls along West Wall strictly between SW frosted windows (Y: -6.06 .. -3.54 -> 0 blocked windows, 0 sill SAT!)
+# 3 Enclosed Private Toilet Stalls along West Wall strictly between SW frosted windows (Y: -6.06 .. -3.54 -> 0 blocked windows, 0 floating doors! R01-F02!)
 stall_ys = [-6.06, -5.22, -4.38, -3.54]
 for sy_d in stall_ys:
-    # Floor-anchored walnut stall divider panel cleanly stopping 4mm before stainless pilaster -> 0 SAT!
     G_INT_F2_FURN.add_box(BX0 + 0.004, sy_d - 0.022, Z_F2_BATH + 0.26, BX0 + 1.336, sy_d + 0.022, Z_F2_BATH + 1.98, "walnut")
     G_INT_F2_FURN.add_box(BX0 + 1.340, sy_d - 0.032, Z_F2_BATH + 0.004, BX0 + 1.44, sy_d + 0.032, Z_F2_BATH + 2.08, "stainless")
-# Continuous top chrome headrail linking all 3 stall pilasters
 G_INT_F2_FURN.add_box(BX0 + 1.35, stall_ys[0] - 0.032, Z_F2_BATH + 2.084, BX0 + 1.43, stall_ys[-1] + 0.032, Z_F2_BATH + 2.13, "stainless")
 for st_i in range(3):
     sy_mid = 0.5 * (stall_ys[st_i] + stall_ys[st_i + 1])
     add_toilet_sculpted(G_INT_F2_FURN, BX0 + 0.36, sy_mid, Z_F2_BATH, face_dir="+X")
-    G_INT_F2_FURN.add_beveled_box(BX0 + 1.37, stall_ys[st_i] + 0.06, Z_F2_BATH + 0.26, BX0 + 1.41, stall_ys[st_i + 1] - 0.06, Z_F2_BATH + 1.96, "walnut", bev=0.004, segs=1)
-    G_INT_F2_FURN.add_box(BX0 + 1.414, stall_ys[st_i + 1] - 0.14, Z_F2_BATH + 1.04, BX0 + 1.434, stall_ys[st_i + 1] - 0.08, Z_F2_BATH + 1.12, "stainless")
+    # Stall door w/ upper & lower brushed-steel barrel hinges solidly bridging pilaster (sy+0.032) to door (sy+0.046) -> <=2mm contact, 0 FLOATING!
+    d_y0, d_y1 = stall_ys[st_i] + 0.046, stall_ys[st_i + 1] - 0.046
+    G_INT_F2_FURN.add_beveled_box(BX0 + 1.37, d_y0, Z_F2_BATH + 0.26, BX0 + 1.41, d_y1, Z_F2_BATH + 1.96, "walnut", bev=0.004, segs=1)
+    for hz_b in (Z_F2_BATH + 0.54, Z_F2_BATH + 1.66):
+        G_INT_F2_FURN.add_box(BX0 + 1.375, stall_ys[st_i] + 0.034, hz_b, BX0 + 1.415, d_y0 - 0.002, hz_b + 0.085, "stainless")
+    G_INT_F2_FURN.add_box(BX0 + 1.414, d_y1 - 0.08, Z_F2_BATH + 1.04, BX0 + 1.434, d_y1 - 0.02, Z_F2_BATH + 1.12, "stainless")
 
 # 3 Tiled Walk-In Shower Stalls flanking the SE Frosted Window (Y = BY0 .. -7.85 -> 0 blocked windows, 0 SAT!)
 shower_spans = [(-12.10, -10.80), (-9.30, -8.48), (-8.48, -7.64)]
@@ -2186,24 +2374,23 @@ def add_bed_framed(grp, cx, cy, z0, w=1.18, length=2.04, head_dir="-Y", blanket_
 
 
 def add_study_desk_set(grp, cx, cy, z0, face_dir="+Y", w=1.22, d=0.60):
-    """Oak study desk + brass desk lamp + laptop + ergonomic study chair (0 SAT, 0 floating!)."""
+    """Smooth oak_cab study desk + brass desk lamp + laptop + framed 4-legged study chair (0 SAT, 0 floating!)."""
     if face_dir in ("+Y", "-Y"):
         sd = 1.0 if face_dir == "+Y" else -1.0
         x0, x1, y0, y1 = cx - w * 0.5, cx + w * 0.5, cy - d * 0.5, cy + d * 0.5
-        grp.add_box(x0 + 0.04, y0 + 0.04, z0 + 0.004, x0 + 0.40, y1 - 0.04, z0 + 0.72, "oak")
-        grp.add_box(x1 - 0.10, y0 + 0.04, z0 + 0.004, x1 - 0.04, y1 - 0.04, z0 + 0.72, "oak")
-        grp.add_beveled_box(x0, y0, z0 + 0.724, x1, y1, z0 + 0.765, "oak", bev=0.008, segs=1)
+        grp.add_box(x0 + 0.04, y0 + 0.04, z0 + 0.004, x0 + 0.40, y1 - 0.04, z0 + 0.72, "oak_cab")
+        grp.add_box(x1 - 0.10, y0 + 0.04, z0 + 0.004, x1 - 0.04, y1 - 0.04, z0 + 0.72, "oak_cab")
+        grp.add_beveled_box(x0, y0, z0 + 0.724, x1, y1, z0 + 0.765, "oak_cab", bev=0.008, segs=1)
         add_lamp_framed(grp, x0 + 0.22, cy - sd * 0.12, z0 + 0.765, h=0.38, shade_mat="lamp_glow")
         grp.add_box(cx + 0.02, cy - 0.12, z0 + 0.769, cx + 0.38, cy + 0.12, z0 + 0.785, "dark_iron")
-        # Genuine 4-legged framed study chair tucked cleanly in front of desk
         chy = cy + sd * (d * 0.5 + 0.34)
         add_chair_4leg(grp, cx, chy, z0, back_dir="+Y" if sd > 0 else "-Y", wood_mat="walnut", seat_mat="charcoal_fab", w=0.38, d=0.38, h_back=0.88)
     else:
         sd = 1.0 if face_dir == "+X" else -1.0
         x0, x1, y0, y1 = cx - d * 0.5, cx + d * 0.5, cy - w * 0.5, cy + w * 0.5
-        grp.add_box(x0 + 0.04, y0 + 0.04, z0 + 0.004, x1 - 0.04, y0 + 0.40, z0 + 0.72, "oak")
-        grp.add_box(x0 + 0.04, y1 - 0.10, z0 + 0.004, x1 - 0.04, y1 - 0.04, z0 + 0.72, "oak")
-        grp.add_beveled_box(x0, y0, z0 + 0.724, x1, y1, z0 + 0.765, "oak", bev=0.008, segs=1)
+        grp.add_box(x0 + 0.04, y0 + 0.04, z0 + 0.004, x1 - 0.04, y0 + 0.40, z0 + 0.72, "oak_cab")
+        grp.add_box(x0 + 0.04, y1 - 0.10, z0 + 0.004, x1 - 0.04, y1 - 0.04, z0 + 0.72, "oak_cab")
+        grp.add_beveled_box(x0, y0, z0 + 0.724, x1, y1, z0 + 0.765, "oak_cab", bev=0.008, segs=1)
         add_lamp_framed(grp, cx - sd * 0.12, y0 + 0.22, z0 + 0.765, h=0.38, shade_mat="lamp_glow")
         grp.add_box(cx - 0.12, cy + 0.02, z0 + 0.769, cx + 0.12, cy + 0.38, z0 + 0.785, "dark_iron")
         chx = cx + sd * (d * 0.5 + 0.34)
@@ -2298,10 +2485,10 @@ add_study_desk_set(G_INT_F2_FURN, +10.60, -8.80, Z_F2, face_dir="+Y", w=1.12, d=
 
 # 11D. 2F Left-Gable Arched-Window Study & Lounge Alcove (X: +3.55..+8.35, Y: +5.90..+9.20) + West Corridor Nook!
 # Long Built-In Oak Study Counter beneath Left-Gable Paired Arched Windows (X: +4.10..+7.80, Y: +8.55..+9.18)
-G_INT_F2_FURN.add_box(4.15, 8.60, Z_F2 + 0.004, 4.25, 9.15, Z_F2 + 0.72, "oak")
-G_INT_F2_FURN.add_box(5.90, 8.60, Z_F2 + 0.004, 6.00, 9.15, Z_F2 + 0.72, "oak")
-G_INT_F2_FURN.add_box(7.65, 8.60, Z_F2 + 0.004, 7.75, 9.15, Z_F2 + 0.72, "oak")
-G_INT_F2_FURN.add_beveled_box(4.10, 8.54, Z_F2 + 0.724, 7.80, 9.18, Z_F2 + 0.768, "oak", bev=0.008, segs=1)
+G_INT_F2_FURN.add_box(4.15, 8.60, Z_F2 + 0.004, 4.25, 9.15, Z_F2 + 0.72, "oak_cab")
+G_INT_F2_FURN.add_box(5.90, 8.60, Z_F2 + 0.004, 6.00, 9.15, Z_F2 + 0.72, "oak_cab")
+G_INT_F2_FURN.add_box(7.65, 8.60, Z_F2 + 0.004, 7.75, 9.15, Z_F2 + 0.72, "oak_cab")
+G_INT_F2_FURN.add_beveled_box(4.10, 8.54, Z_F2 + 0.724, 7.80, 9.18, Z_F2 + 0.768, "oak_cab", bev=0.008, segs=1)
 for sx_n in (4.95, 6.95):
     add_lamp_framed(G_INT_F2_FURN, sx_n + 0.35, 8.85, Z_F2 + 0.768, h=0.38, shade_mat="green_lamp")
     add_chair_4leg(G_INT_F2_FURN, sx_n, 8.23, Z_F2, back_dir="-Y", wood_mat="walnut", seat_mat="leather", w=0.38, d=0.38, h_back=0.88)
@@ -2351,7 +2538,8 @@ add_area_light("L1_Kitchen", -7.80, -5.40, Z_L1, 320.0, 4.0, 3.2, color=(1.0, 0.
 add_area_light("L1_Pantry_Mudroom", -5.95, 0.00, Z_L1, 180.0, 2.8, 2.0)
 add_area_light("L1_Laundry", -10.40, 2.80, Z_L1, 200.0, 2.0, 3.2, color=(1.0, 0.97, 0.92))
 add_area_light("L1_Powder", 8.15, -1.20, Z_L1, 130.0, 1.4, 2.0)
-add_area_light("L1_SE_Stair", 10.85, -3.80, Z_L1, 120.0, 1.6, 2.2)
+add_area_light("L1_SE_Stair", 10.85, -3.80, Z_L1, 140.0, 1.6, 2.2)
+add_area_light("L1_SE_Alcove", 10.85, -7.50, Z_L1, 180.0, 1.8, 2.2)
 
 # 2F Room Lights (Z = Z_F2_CEIL - 0.16 = 6.89 m)
 Z_L2 = Z_F2_CEIL - 0.16
