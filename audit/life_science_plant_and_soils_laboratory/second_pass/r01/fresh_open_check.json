@@ -1,0 +1,46 @@
+{
+  "building_id": "life_science_plant_and_soils_laboratory",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\life_science_plant_and_soils_laboratory.blend",
+  "blend_size_bytes": 2016900,
+  "blend_sha256": "2b04094034e69452abe1e5e6fa16dbc4e958ac6b8baf5548acdf5d49a01566f2",
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_life_science_plant_and_soils_laboratory"
+  ],
+  "exact_scene": true,
+  "exact_collection": true,
+  "exact_root_at_origin": true,
+  "stray_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "libraries_count": 0,
+  "images_total": 21,
+  "images_unpacked": [],
+  "lights_total": 16,
+  "bad_lights": [],
+  "mesh_count": 4,
+  "verts": 102376,
+  "faces": 34909,
+  "nan_verts": 0,
+  "bounds_min": [
+    -34.785,
+    -17.919,
+    -3.63
+  ],
+  "bounds_max": [
+    33.445,
+    17.947,
+    10.44
+  ],
+  "manifest_neighbor_collisions": [],
+  "furniture_components": 3594,
+  "structure_components": 184,
+  "sat_intra_overlaps": 0,
+  "sat_inter_overlaps": 0,
+  "exterior_glazing_total": 430,
+  "exterior_glazing_blocked": 0,
+  "exterior_glazing_blocked_samples": [],
+  "PASS_ALL": true
+}
