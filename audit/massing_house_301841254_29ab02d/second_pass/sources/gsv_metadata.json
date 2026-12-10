@@ -1,0 +1,50 @@
+[
+  {
+    "panoid": "ay6EMXdvGrUEzLqOClodlQ",
+    "lat": 40.430021523173295,
+    "lon": -86.91670882966888,
+    "date": "2023-07",
+    "tag": "sv_01_east_front",
+    "yaw_to_house": 267.7
+  },
+  {
+    "panoid": "3-WO0G8nTRrBDVY2aPQUng",
+    "lat": 40.4303001338189,
+    "lon": -86.91666884138343,
+    "date": "2023-07",
+    "tag": "sv_02_ne_corner",
+    "yaw_to_house": 227.6
+  },
+  {
+    "panoid": "zks1NEZVWVwHY6pIlAEihw",
+    "lat": 40.42973248115925,
+    "lon": -86.91670707110254,
+    "date": "2023-07",
+    "tag": "sv_03_se_corner",
+    "yaw_to_house": 313.8
+  },
+  {
+    "panoid": "fa5sBnYZeFUY7Q2FiS8F5g",
+    "lat": 40.43035971405181,
+    "lon": -86.91732355937071,
+    "date": "2017-08",
+    "tag": "sv_04_north_6th",
+    "yaw_to_house": 152.7
+  },
+  {
+    "panoid": "4P5CVDD7l_zb-l-OTXFusg",
+    "lat": 40.43024025353357,
+    "lon": -86.91745460894369,
+    "date": "2019-08",
+    "tag": "sv_05_nw_alley",
+    "yaw_to_house": 129.4
+  },
+  {
+    "panoid": "4Di-384KjxdTvozJdh_icw",
+    "lat": 40.42963919786894,
+    "lon": -86.9167068417243,
+    "date": "2023-07",
+    "tag": "sv_06_south_side",
+    "yaw_to_house": 322.0
+  }
+]
