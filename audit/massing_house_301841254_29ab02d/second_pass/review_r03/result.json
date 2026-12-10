@@ -1,0 +1,106 @@
+{
+  "building_id": "massing_house_301841254_29ab02d",
+  "building_name": "Beta Sigma Psi Fraternity — Beta Chapter",
+  "rank": 90,
+  "revision": "r03",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T20:36:00Z",
+  "asset_path": "modular/buildings/massing_house_301841254_29ab02d.blend",
+  "asset_sha256": "355448b0e481d7e0ca3fb4788027194930f6f3b1ee1d864539f696316c6d74bb",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "accepted": true,
+  "overall_accepted": true,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 10.0,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 10.0,
+    "interior_spatial_program_and_layout": 10.0,
+    "interior_materials_lighting_and_furnishings": 10.0,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 10.0,
+    "accepted": true,
+    "spaces_verified": [
+      "L1 Grand Foyer & Oak Staircase (int_01, int_02)",
+      "L1 Formal Great Room, Fireplace & Upright Piano (int_03, int_04)",
+      "L1 Formal Chapter Dining Hall & Composite Wall (int_05)",
+      "L1 Commercial Fraternity Kitchen (int_06)",
+      "L1 Frosted-Window ADA Guest Restroom (int_07)",
+      "L2 Study Library (int_08)",
+      "L2 SW 2-Man Brother Bedroom (int_09)",
+      "L2 Central Hallway & L1/L2/L3 Stairwells (int_10)",
+      "L2 3-Sink Brothers' Bathroom (int_11)",
+      "L3 Formal Chapter Meeting Room & Billiard Rec Lounge (int_12)",
+      "L1, L2 & L3 Dollhouse Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "PASS",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "findings": [],
+  "resolved_from_r02": [
+    "INT-R2-1: Replaced tilted floating knife block on Kitchen prep island with watertight flat-bottomed slanted oak parallelogram knife block seated 0.000 mm flush on stainless countertop (int_06_commercial_kitchen.png)."
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841254_29ab02d/second_pass/r03/ext_01_east_front_hero.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r03/int_06_commercial_kitchen.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r03/plan_01_cutaway_l1.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 1504831,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_house_301841254_29ab02d",
+      "collection": "Asset_massing_house_301841254_29ab02d",
+      "root": "AssetRoot_massing_house_301841254_29ab02d",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 27,
+      "meshes": 10,
+      "verts": 33273,
+      "faces": 19049,
+      "nans": 0,
+      "lights": 16,
+      "bad_visible_lights": 0,
+      "packed_images": 19,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "sat_overlaps": 0,
+      "sat_components_checked": 2052,
+      "blocked_exterior_glazing": 0,
+      "glazing_panes_checked": 130
+    }
+  },
+  "recommended_gallery_renders": [
+    "01_ext_east_front_hero.png",
+    "02_ext_ne_corner_hero.png",
+    "03_ext_se_corner_oak.png",
+    "04_ext_nw_alley_dormers.png",
+    "05_ext_aerial_ne_oblique.png",
+    "06_ext_portico_bench_detail.png",
+    "07_int_foyer_heritage.png",
+    "08_int_great_room_piano.png",
+    "09_int_dining_hall.png",
+    "10_int_commercial_kitchen.png",
+    "11_int_l2_study_library.png",
+    "12_plan_cutaway_l1.png"
+  ]
+}
