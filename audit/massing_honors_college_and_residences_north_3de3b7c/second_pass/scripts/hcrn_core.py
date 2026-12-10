@@ -54,6 +54,19 @@ FOOTPRINT_UV = [
     ( 10.27, -35.70), ( 10.27,  41.31),
 ]
 
+# Exact >=0.45 m inset polygons for NW & SW 45-degree wing elbows + arms (0 protruding slabs & 0 elbow voids!)
+NW_ELBOW_UV = [
+    (-31.30, 24.55), (-35.94, 24.55), (-35.94, 37.35), (-36.30, 37.35),
+    (-49.80, 23.85), (-47.20, 21.25), (-49.30, 18.95), (-44.65, 14.30),
+    (-42.35, 16.60), (-41.15, 15.40),
+]
+SW_ELBOW_UV = [
+    (-31.30, -18.95), (-41.15,  -9.20), (-42.35, -10.40), (-44.65,  -8.10),
+    (-49.30, -12.80), (-47.20, -15.10), (-49.80, -17.70), (-52.50, -21.96),
+    (-47.11, -27.35), (-43.60, -23.84), (-36.30, -31.70), (-35.94, -31.70),
+    (-35.94, -18.95),
+]
+
 
 def uvz_to_world(u, v, z):
     """Transform HCRN building-aligned (u, v, z) directly into Purdue campus WORLD coordinates."""
@@ -214,7 +227,7 @@ def build_materials(tex_dir):
         # Exact HCRN Exterior Palette (purdue_news_2016.jpg & sv_01..04!)
         "brick_purdue": _new_tex_pbr("HCRN_Brick_Purdue", im_br, 0.80, 0.0, im_brb, 0.30, (1.50, 1.50)),
         "limestone": _new_tex_pbr("HCRN_Limestone", im_ls, 0.76, 0.0, im_lsb, 0.22, (0.75, 0.75)),
-        "slate_roof": _new_tex_pbr("HCRN_Slate_Roof", im_sr, 0.90, 0.0, im_srb, 0.30, (1.10, 1.10)),
+        "slate_roof": _new_tex_pbr("HCRN_Slate_Roof", im_sr, 0.92, 0.0, im_srb, 0.55, (2.40, 2.40)),
         "bronze_dark": _new_pbr("HCRN_Bronze_Dark", (0.055, 0.052, 0.050), 0.32, 0.76),
         "metal_silver": _new_pbr("HCRN_Metal_Silver", (0.58, 0.60, 0.64), 0.32, 0.84),
         "roof_flat": _new_pbr("HCRN_Roof_Membrane", (0.28, 0.30, 0.32), 0.88),

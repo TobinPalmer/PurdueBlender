@@ -63,7 +63,7 @@ def _pbr(name, rgb, rough=0.5, metal=0.0, coat=0.0, spec=0.4, emit=None, emit_st
         bsdf.inputs["Emission Strength"].default_value = emit_str
     return m
 
-def _tex_mat(name, fname, scale=0.45, rough=0.55, bump=0.10, spec=0.25, use_uv=False, emit_str=0.0):
+def _tex_mat(name, fname, scale=0.45, rough=0.55, bump=0.10, spec=0.25, use_uv=False, emit_str=0.0, use_alpha=False):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; nodes = nt.nodes; links = nt.links
     bsdf = nodes["Principled BSDF"]; bsdf.inputs["Roughness"].default_value = rough
@@ -79,6 +79,8 @@ def _tex_mat(name, fname, scale=0.45, rough=0.55, bump=0.10, spec=0.25, use_uv=F
         mp.inputs["Scale"].default_value = (scale, scale, scale)
         links.new(tc.outputs["Object"], mp.inputs["Vector"]); links.new(mp.outputs["Vector"], tex.inputs["Vector"])
     links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if use_alpha:
+        links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
     if emit_str > 0:
         links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
         bsdf.inputs["Emission Strength"].default_value = emit_str
@@ -151,20 +153,25 @@ def build_materials():
         "brass":       _pbr("Acacia_Brass", (0.78, 0.58, 0.18), rough=0.22, metal=0.94),
         "mirror":      _pbr("Acacia_Mirror", (0.94, 0.96, 0.98), rough=0.015, metal=1.0),
         "soot":        _pbr("Acacia_Hearth_Soot", (0.035, 0.032, 0.030), rough=0.96),
-        "ember":       _pbr("Acacia_Fire_Ember", (0.95, 0.36, 0.04), rough=0.6, emit=(1.0, 0.42, 0.06), emit_str=3.5),
+        "ember":       _pbr("Acacia_Fire_Ember", (0.98, 0.34, 0.03), rough=0.55, emit=(1.0, 0.38, 0.04), emit_str=8.5),
+        "flame":       _pbr("Acacia_Candle_Flame", (1.0, 0.82, 0.32), rough=0.3, emit=(1.0, 0.72, 0.22), emit_str=6.5),
         "lamp_glow":   _pbr("Acacia_Lamp_Glow", (0.98, 0.92, 0.78), rough=0.38, emit=(1.0, 0.90, 0.72), emit_str=2.6),
         "led_cool":    _pbr("Acacia_LED_Cool", (0.96, 0.98, 1.0), rough=0.35, emit=(0.96, 0.98, 1.0), emit_str=2.5),
         "banker_grn":  _pbr("Acacia_Banker_Glass", (0.015, 0.18, 0.06), rough=0.12, coat=0.6, emit=(0.04, 0.28, 0.09), emit_str=0.45),
-        "book_red":    _pbr("Acacia_Book_Red", (0.46, 0.08, 0.07), rough=0.68),
-        "book_green":  _pbr("Acacia_Book_Green", (0.08, 0.26, 0.14), rough=0.68),
+        "book_red":    _pbr("Acacia_Book_Burgundy", (0.28, 0.045, 0.045), rough=0.64),
+        "book_green":  _pbr("Acacia_Book_Forest", (0.045, 0.16, 0.085), rough=0.64),
+        "book_saddle": _pbr("Acacia_Book_Saddle", (0.26, 0.13, 0.055), rough=0.62),
+        "book_navy":   _pbr("Acacia_Book_Navy", (0.04, 0.075, 0.16), rough=0.64),
+        "glass_dark":  _pbr("Acacia_Washer_Glass", (0.03, 0.035, 0.045), rough=0.06, coat=0.90),
+        "basin_shadow": _pbr("Acacia_Basin_Shadow", (0.76, 0.77, 0.78), rough=0.12, coat=0.40),
         "foliage_dk":  _pbr("Acacia_Foliage_Dark", (0.024, 0.074, 0.020), rough=0.80, spec=0.10),
         "foliage_mid": _pbr("Acacia_Foliage_Mid", (0.044, 0.114, 0.028), rough=0.76, spec=0.10),
         "foliage_lt":  _pbr("Acacia_Foliage_Light", (0.070, 0.156, 0.036), rough=0.74, spec=0.10),
         # UV-mapped signage & art
-        "tex_porch":    _tex_mat("Acacia_Tex_Porch", "acacia_porch_arch.png", rough=0.35, bump=0.0, use_uv=True, emit_str=0.95),
+        "tex_porch":    _tex_mat("Acacia_Tex_Porch", "acacia_porch_arch.png", rough=0.42, bump=0.02, use_uv=True, emit_str=0.22, use_alpha=True),
         "tex_patio":    _tex_mat("Acacia_Tex_Patio", "acacia_patio_sign.png", rough=0.38, bump=0.0, use_uv=True),
         "tex_monument": _tex_mat("Acacia_Tex_Monument", "acacia_monument_sign.png", rough=0.45, bump=0.04, use_uv=True),
-        "tex_crest":    _tex_mat("Acacia_Tex_Crest", "acacia_lobby_crest.png", rough=0.22, bump=0.0, use_uv=True),
+        "tex_crest":    _tex_mat("Acacia_Tex_Crest", "acacia_lobby_crest.png", rough=0.22, bump=0.0, use_uv=True, use_alpha=True),
         "tex_founders": _tex_mat("Acacia_Tex_Founders", "acacia_founders_wall.png", rough=0.30, bump=0.0, use_uv=True),
         "tex_comp":     _tex_mat("Acacia_Tex_Composite", "acacia_composite.png", rough=0.30, bump=0.0, use_uv=True),
         "tex_charter":  _tex_mat("Acacia_Tex_Charter", "acacia_charter.png", rough=0.35, bump=0.0, use_uv=True),
@@ -172,7 +179,7 @@ def build_materials():
         "tex_purdue":   _tex_mat("Acacia_Tex_Purdue", "acacia_purdue_art.png", rough=0.35, bump=0.0, use_uv=True),
         "tex_laptop":   _tex_mat("Acacia_Tex_Laptop", "acacia_laptop_ui.png", rough=0.18, bump=0.0, use_uv=True, emit_str=0.65),
         "tex_terry":    _tex_mat("Acacia_Tex_Terry", "acacia_terry_painting.png", rough=0.35, bump=0.0, use_uv=True),
-        "tex_vert":     _tex_mat("Acacia_Tex_Vert", "acacia_vert_letters.png", rough=0.78, bump=0.06, use_uv=True),
+        "tex_vert":     _tex_mat("Acacia_Tex_Vert", "acacia_vert_letters.png", rough=0.45, bump=0.0, use_uv=True, use_alpha=True),
     }
 
 class MeshBuilder:

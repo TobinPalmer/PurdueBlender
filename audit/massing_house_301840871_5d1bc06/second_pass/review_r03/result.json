@@ -1,0 +1,106 @@
+{
+  "building_id": "massing_house_301840871_5d1bc06",
+  "building_name": "Kappa Kappa Gamma Sorority — Gamma Delta Chapter (SOKKG)",
+  "rank": 92,
+  "revision": "r03",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T21:09:00Z",
+  "asset_path": "modular/buildings/massing_house_301840871_5d1bc06.blend",
+  "asset_sha256": "ca9c713ad2a8eb857635302b95ed5877eacb7722a481f2ccf2eb803ae6da3d14",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "accepted": true,
+  "overall_accepted": true,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 10.0,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 10.0,
+    "interior_spatial_program_and_layout": 10.0,
+    "interior_materials_lighting_and_furnishings": 10.0,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 10.0,
+    "accepted": true,
+    "spaces_verified": [
+      "L1 Vermont Green-Slate Foyer, Enclosed-Spandrel Grand Stair & Bench (int_01)",
+      "L1 Formal Living Parlor, Fireplace & Baby Grand Piano (int_02, int_03)",
+      "L1 Formal Chapter Dining Hall & Sideboard (int_04)",
+      "L1 Commercial Sorority Kitchen (int_05)",
+      "L1 Walnut Study & Library Lounge (int_06)",
+      "L1 4-Wall Subway-Tiled ADA Restroom (int_07)",
+      "L1 House Director Suite (int_08)",
+      "L2 Chapter Corridor & EXIT Sign (int_09)",
+      "L2 Furnished Sorority Suites, Study Alcove & Laundry Room (int_10, plan_02)",
+      "L2 Recruitment & Study Lounge (int_11)",
+      "L3 Sealed Mansard Dormer Study Alcove & Cold-Dorm Wings (int_12, plan_03)",
+      "L1, L2 & L3 Dollhouse Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "PASS",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "findings": [],
+  "resolved_from_r02": [
+    "INT-R2-1: Enclosed under-stair triangle in finished cream-plaster spandrel wall w/ continuous white baseboard and added upholstered mahogany & Kappa-blue foyer bench beside 1919 Charter Plaque (eliminating stray white sliver in int_01); sealed all 3F mansard dormer alcoves airtight with 3-tier stepped cream-plaster interior bulkheads (0 pinholes in int_12 and 0 exterior poke-through in ext_01..09)."
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301840871_5d1bc06/second_pass/r03/ext_01_east_courtyard_hero.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r03/int_01_f1_green_slate_foyer.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r03/int_12_f3_mansard_dormer_dorm.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 2125095,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_house_301840871_5d1bc06",
+      "collection": "Asset_massing_house_301840871_5d1bc06",
+      "root": "AssetRoot_massing_house_301840871_5d1bc06",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 32,
+      "meshes": 9,
+      "verts": 74558,
+      "faces": 48310,
+      "nans": 0,
+      "lights": 22,
+      "bad_visible_lights": 0,
+      "packed_images": 16,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "glass_overlaps": 0,
+      "blocked_exterior_glazing": 0,
+      "total_glazing_panes": 194
+    }
+  },
+  "recommended_gallery_renders": [
+    "01_ext_east_courtyard_hero.png",
+    "02_ext_se_waldron_oblique.png",
+    "03_ext_ne_waldron_4th.png",
+    "04_ext_west_rear_elevation.png",
+    "05_ext_high_se_aerial.png",
+    "06_ext_portal_sign_closeup.png",
+    "07_int_f1_green_slate_foyer.png",
+    "08_int_f1_living_parlor.png",
+    "09_int_f1_parlor_grand_piano.png",
+    "10_int_f1_chapter_dining_hall.png",
+    "11_int_f1_ada_restroom.png",
+    "12_plan_f1_cutaway.png"
+  ]
+}

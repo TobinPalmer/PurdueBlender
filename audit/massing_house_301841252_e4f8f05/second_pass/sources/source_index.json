@@ -1,0 +1,46 @@
+{
+  "asset_id": "massing_house_301841252_e4f8f05",
+  "count": 8,
+  "sources": [
+    {
+      "file": "esri_z19_aerial.jpg",
+      "bytes": 217354,
+      "sha256": "f536efacab9c1eb608631d3c11145bef43c5e30e2291fdd83a59c1364763f30d"
+    },
+    {
+      "file": "esri_z19_gis_overlay.jpg",
+      "bytes": 220430,
+      "sha256": "914699fc87eed99851ca5cd7c0d268e0d09620082581f1f6f95d6216adf69b07"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "osm_way_301841252.json",
+      "bytes": 2604,
+      "sha256": "1865e378508a9ec4ca8e126b9f58bb2660febd407912925e38822b966716061e"
+    },
+    {
+      "file": "pike_chapter_house_2023.jpg",
+      "bytes": 910980,
+      "sha256": "2112dd8453ed486ed4892c8923f5d2a49906e7ce6860c858861f07ca4f236961"
+    },
+    {
+      "file": "pike_footprint_geometry.json",
+      "bytes": 1851,
+      "sha256": "7204b4180d1b823df7b9caebb54c3e2bb8c041bdb3bd2e3c306ea57ca3c4ff8c"
+    },
+    {
+      "file": "pike_lidar_heights.json",
+      "bytes": 233,
+      "sha256": "622086e71932d0238e5b129ff72c5db57cd916350bb7616ffde05f3b4087032b"
+    },
+    {
+      "file": "purdue_gis_fid790.json",
+      "bytes": 15275,
+      "sha256": "aa7d99a1fe45934a5a8fffab3a4c93b78bf1ae1f21a69763cf5dd4e5e4bf312d"
+    }
+  ]
+}

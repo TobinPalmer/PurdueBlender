@@ -4,10 +4,10 @@ Purdue Honors College and Residences North (`massing_honors_college_and_residenc
 and purdue_tour_2025.jpg (Active Learning Seminar Studio) — 0.000 mm flush seating & 0/0 SAT!
 """
 import math
-from hcrn_core import Z_L1_CEIL, Z_L1_TOP, Z_L2_CEIL
+from hcrn_core import NW_ELBOW_UV, SW_ELBOW_UV, Z_L1_CEIL, Z_L1_TOP, Z_L2_CEIL
 from hcrn_mesh import (
     add_area_light, add_baseboard, add_chair, add_chandelier, add_indoor_plant,
-    add_linear_led, add_sculpted_toilet, add_sofa, build_partition,
+    add_linear_led, add_sculpted_toilet, add_sofa, add_stocked_bookcase, build_partition,
 )
 
 
@@ -46,9 +46,9 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_int.box(-35.90,  -9.82,  24.60,  37.45, 0.08, z0, "honors_carpet")  # NW Wing Active Learning Seminar Studio!
     b_int.box(-24.60,  -9.82, -31.85, -19.00, 0.08, z0, "tile_grey")      # SW Wing Community Teaching Kitchen!
     b_int.box(-35.90, -24.70, -31.85, -19.00, 0.08, z0, "tile_grey")      # SW Wing 1F ADA Restrooms!
-    # 45-degree NW & SW Wing Ground Floor Slabs (strictly clear of horizontal wing at u=-35.90 -> 0/0 SAT!)
-    b_int.rbox(-43.6,  22.0, 12.2, 10.6, 0.08, z0, -math.pi * 0.25, "forum_tile")
-    b_int.rbox(-43.6, -16.4, 12.2, 10.6, 0.08, z0,  math.pi * 0.25, "oak_floor")
+    # Exact inset 45-degree NW & SW Wing Elbow+Arm Floor & Ceiling Slabs (ZERO protruding ledges & ZERO elbow voids!)
+    b_int.poly_slab(NW_ELBOW_UV, 0.08, z0, "forum_tile")
+    b_int.poly_slab(SW_ELBOW_UV, 0.08, z0, "oak_floor")
 
     # LEVEL 1 CEILINGS (Honors Hall v=-16.1..+10.1 OPEN 2 stories + clean stairwell opening at u=-9.75..-5.6, v=15.5..23.5!)
     b_ceil.box( -5.58,   9.75,  10.20,  40.80, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
@@ -58,8 +58,8 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_ceil.box( -5.25,   5.25, -40.85, -35.25, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
     b_ceil.box(-35.90,  -9.82,  24.60,  37.45, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
     b_ceil.box(-35.90,  -9.82, -31.85, -19.00, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
-    b_ceil.rbox(-43.6,  22.0, 12.2, 10.6, Z_L1_CEIL, Z_L1_CEIL + 0.12, -math.pi * 0.25, "wall_white")
-    b_ceil.rbox(-43.6, -16.4, 12.2, 10.6, Z_L1_CEIL, Z_L1_CEIL + 0.12,  math.pi * 0.25, "wall_white")
+    b_ceil.poly_slab(NW_ELBOW_UV, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
+    b_ceil.poly_slab(SW_ELBOW_UV, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
 
     # 2. STRUCTURAL PARTITIONS (every room connected cleanly via wide walnut-cased doorways!)
     # North & South 2-Story Walnut-Paneled Partitions enclosing Honors Hall (Z = z0..Z_L2_CEIL!)
@@ -73,8 +73,8 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     # -----------------------------------------------------------------------
     # 3. HONORS HALL — 2-STORY WALNUT COFFERED GREAT HALL (purdue_tour_jmhc12.jpg 1:1!)
     # -----------------------------------------------------------------------
-    # Rich Dark-Walnut Wainscot & Full-Height Arched Collegiate Wall Pilasters on West & East walls!
-    b_furn.box(-9.68, -9.56, -15.9, 9.9, z0, z0 + 2.65, "walnut", skip_faces={"-Z", "-U"})
+    # Rich Dark-Walnut Wainscot stopping CLEANLY at Z = 1.10 m (50 mm BELOW 1.15 m courtyard window sills -> ZERO blocked glazing!)
+    b_furn.box(-9.68, -9.56, -15.9, 9.9, z0, 1.10, "walnut", skip_faces={"-Z", "-U"})
     for pv in (-14.5, -10.5, -6.5, -2.5, 1.5, 5.5, 9.2):
         # West & East walnut columns + curved top bracket corbels stopping 20 mm clear of coffered ceiling beams (0/0 SAT!)
         b_furn.box(-9.56, -9.16, pv - 0.24, pv + 0.24, z0, Z_L2_CEIL - 0.44, "walnut", skip_faces={"-Z", "-U"})
@@ -91,14 +91,9 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_furn.box(-0.55, 0.55, -13.1, -12.4, z0 + 0.54, z0 + 1.62, "walnut", skip_faces={"-Z"})
     b_furn.box(-0.64, 0.64, -13.2, -12.3, z0 + 1.62, z0 + 1.70, "walnut", skip_faces={"-Z"})
     b_furn.sign_on_wall("+V", 0.0, -15.95, z0 + 2.65, 2.40, 1.56, "HCRN_Art_Crest", frame_mat="gold_brass")
-    # Built-in Walnut Bookcases flanking the South Stage!
-    for bu in (-7.2, 7.2):
-        b_furn.box(bu - 1.2, bu + 1.2, -15.95, -15.45, z0 + 0.54, z0 + 3.20, "walnut", skip_faces={"-Z"})
-        for sh_z in (1.10, 1.62, 2.14, 2.66):
-            for bk in range(7):
-                bm = ("chair_navy", "chair_gold", "chair_crimson", "chair_teal")[bk % 4]
-                bx = bu - 1.05 + bk * 0.30
-                b_furn.box(bx, bx + 0.22, -15.52, -15.42, z0 + sh_z, z0 + sh_z + 0.32, bm, skip_faces={"-Z"})
+    # Stocked Walnut Bookcases w/ varied vertical books & horizontal stacks flanking the South Stage!
+    for ki, bu in enumerate((-7.2, 7.2)):
+        add_stocked_bookcase(b_furn, bu, -15.72, z0 + 0.54, width=2.40, height=2.65, depth=0.44, seed=101 + ki)
     # TWO LONG ROWS OF GRAND DARK-WALNUT COLLEGIATE BANQUET/STUDY TABLES + SPINDLE-BACK CHAIRS (purdue_tour_jmhc12!)
     for tu in (-4.4, 4.4):
         for tv in (-8.2, -3.4, 1.4, 6.2):
@@ -125,8 +120,8 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     # -----------------------------------------------------------------------
     # 4. INNOVATION FORUM & NORTH ENTRY COMMONS (purdue_tour_entrance.jpg 1:1!)
     # -----------------------------------------------------------------------
-    # Crisp White Gridded Acoustic Feature Wall + Glowing Circular Opal LED Wall & Ceiling Disks!
-    b_furn.box(-9.68, -9.56, 10.6, 39.8, z0, Z_L1_CEIL - 0.02, "acoustic_grid", skip_faces={"-Z", "-U"})
+    # Crisp White Gridded Acoustic Feature Wall ONLY on solid North wall (v=24.3..36.8, 100% clear of ALL West windows!)
+    b_furn.box(-9.68, -9.56, 24.30, 36.80, z0, Z_L1_CEIL - 0.02, "acoustic_grid", skip_faces={"-Z", "-U"})
     for dv in (14.5, 20.5, 26.5, 32.5, 37.5):
         b_furn.cylinder_z(0.0, dv, Z_L1_CEIL - 0.10, Z_L1_CEIL, 0.72, "emit_cool", segs=24, cap_top=False)
         add_area_light(col, root, f"L_Forum_{int(dv)}", 0.0, dv, Z_L1_CEIL - 0.24, 2.2, 2.2, 340.0)
@@ -157,14 +152,25 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
         b_furn.cylinder_z(bu_f, bv_f, z0, z0 + 0.72, 0.042, "bronze_dark", segs=10, cap_bot=False, cap_top=False)
         add_chair(b_furn, bu_f - 0.92, bv_f, z0, yaw=-math.pi * 0.5, mat_seat="chair_gold", style="dining")
         add_chair(b_furn, bu_f + 0.92, bv_f, z0, yaw= math.pi * 0.5, mat_seat="chair_navy", style="dining")
-    add_baseboard(b_furn, "U", -9.55, 10.6, 39.8, z0, "walnut", side=1)
-    # Monumental Open-Tread Oak & Glass Grand Staircase rising cleanly through L1->L2 stairwell opening!
+    add_baseboard(b_furn, "U", -9.55, 24.3, 36.8, z0, "walnut", side=1)
+    # Monumental Oak & Steel Grand Staircase w/ TWIN SOLID DIAGONAL STRINGERS + VERTICAL BALUSTERS + NEWELS (ZERO floating parts!)
+    for su_s in (-8.52, -6.08):
+        # Diagonal structural stringer beam supporting every tread solidly from L1 floor to L2 landing!
+        b_furn.pipe((su_s, 15.65, z0 + 0.08), (su_s, 22.05, 3.84), 0.11, "bronze_dark", segs=8)
+        # Bottom & top grounded chrome newel posts anchoring the sloped handrails!
+        b_furn.cylinder_z(su_s, 15.65, z0, z0 + 1.12, 0.032, "chrome", segs=10, cap_bot=False)
+        b_furn.cylinder_z(su_s, 22.05, 3.84, 3.84 + 1.06, 0.032, "chrome", segs=10, cap_bot=False)
+        b_furn.pipe((su_s, 15.65, z0 + 1.08), (su_s, 22.05, 3.84 + 1.02), 0.028, "chrome", segs=8)
     for ks in range(17):
         sv0 = 15.8 + ks * 0.36
         sz = z0 + 0.214 * (ks + 1)
-        b_furn.box(-8.6, -6.0, sv0, sv0 + 0.32, sz - 0.06, sz, "oak_floor")
-    b_furn.pipe((-6.02, 15.8, z0 + 1.05), (-6.02, 22.0, 3.86 + 1.05), 0.026, "chrome", segs=8)
-    b_furn.pipe((-8.58, 15.8, z0 + 1.05), (-8.58, 22.0, 3.86 + 1.05), 0.026, "chrome", segs=8)
+        b_furn.box(-8.60, -6.00, sv0, sv0 + 0.32, sz - 0.06, sz, "oak_floor")
+        # Vertical stainless stair balusters connecting EVERY tread cleanly up to BOTH diagonal chrome handrails!
+        sv_m = sv0 + 0.16
+        t_h = (sv_m - 15.65) / (22.05 - 15.65)
+        z_hr = (z0 + 1.08) + t_h * ((3.84 + 1.02) - (z0 + 1.08))
+        for su_s in (-8.52, -6.08):
+            b_furn.cylinder_z(su_s, sv_m, sz, z_hr - 0.025, 0.014, "stainless", segs=8, cap_bot=False, cap_top=False)
 
     # -----------------------------------------------------------------------
     # 5. SOUTH DEAN'S SUITE & ADVISING GALLERY (v = -35.0..-16.3, richly furnished!)
@@ -181,11 +187,12 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
         b_furn.cylinder_z(cu_d, -29.8, z0, z0 + 0.72, 0.045, "gold_brass", segs=10, cap_bot=False, cap_top=False)
         add_chair(b_furn, cu_d, -30.85, z0, yaw=0.0, mat_seat="chair_gold", style="dining")
         add_chair(b_furn, cu_d, -28.75, z0, yaw=math.pi, mat_seat="chair_navy", style="dining")
-    b_furn.sign_on_wall("+U", -9.60, -26.0, z0 + 1.85, 2.20, 1.46, "HCRN_Art_Houses", frame_mat="gold_brass")
-    b_furn.sign_on_wall("-V",  0.0, -16.30, z0 + 1.95, 2.20, 1.46, "HCRN_Art_Tower", frame_mat="gold_brass")
+    # Mount BOTH Dean's Suite plaques strictly flush on SOLID North walnut partition (ZERO floating over open corridor!)
+    b_furn.sign_on_wall("-V", -3.4, -16.30, z0 + 1.95, 2.20, 1.46, "HCRN_Art_Houses", frame_mat="gold_brass")
+    b_furn.sign_on_wall("-V",  3.4, -16.30, z0 + 1.95, 2.20, 1.46, "HCRN_Art_Tower", frame_mat="gold_brass")
     add_indoor_plant(b_furn, -8.2, -33.5, z0, height=1.55, seed=965)
     add_indoor_plant(b_furn,  8.2, -33.5, z0, height=1.55, seed=966)
-    add_baseboard(b_furn, "U", -9.65, -35.0, -16.4, z0, "walnut", side=1)
+    add_baseboard(b_furn, "V", -16.27, -5.7, 5.7, z0, "walnut", side=-1)
     add_linear_led(b_ceil, col, root, "L_Dean_1", -3.0, -25.5, Z_L1_CEIL, 4.4, "V", 360.0)
     add_linear_led(b_ceil, col, root, "L_Dean_2",  3.0, -25.5, Z_L1_CEIL, 4.4, "V", 360.0)
 
@@ -228,12 +235,12 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     # 7. SW WING: COMMUNITY TEACHING KITCHEN ("Cooking with the Dean") + 1F ADA RESTROOM!
     # -----------------------------------------------------------------------
     # Articulated Back Kitchen Cabinetry (20 mm white doors/drawers, pulls, TRUE 5-wall hollow stainless sink!)
-    b_furn.box(-24.45, -23.80, -29.46, -21.54, z0, z0 + 0.098, "door_charcoal", skip_faces={"-Z"})
+    b_furn.box(-24.45, -23.80, -29.46, -22.54, z0, z0 + 0.098, "door_charcoal", skip_faces={"-Z"})
     b_furn.box(-24.45, -23.76, -29.50, -25.96, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
-    b_furn.box(-24.45, -23.76, -25.04, -21.50, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
+    b_furn.box(-24.45, -23.76, -25.04, -22.50, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
     b_furn.box(-24.45, -23.76, -25.96, -25.04, z0 + 0.098, z0 + 0.678, "door_charcoal", skip_faces={"-Z", "+Z", "-V", "+V"})
     b_furn.box(-23.84, -23.76, -25.96, -25.04, z0 + 0.678, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z", "-V", "+V", "-U"})
-    for kb in range(8):
+    for kb in range(7):
         bv0 = -29.50 + kb * 1.0 + 0.008; bv1 = -29.50 + (kb + 1) * 1.0 - 0.008; bm = 0.5 * (bv0 + bv1)
         b_furn.box(-23.76, -23.74, bv0, bv1, z0 + 0.116, z0 + 0.676, "wall_white", skip_faces={"-U"})
         b_furn.box(-23.76, -23.74, bv0, bv1, z0 + 0.694, z0 + 0.882, "wall_white", skip_faces={"-U"})
@@ -242,7 +249,7 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
             b_furn.box(-23.74, -23.722, bm - 0.095, bm + 0.095, z0 + 0.782, z0 + 0.800, "stainless", skip_faces={"-U"})
     # Split White Quartz Counter framing TRUE 5-wall hollow stainless sink (u=-24.32..-23.84, v=-25.92..-25.08)!
     b_furn.box(-24.47, -23.70, -29.55, -25.92, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z"})
-    b_furn.box(-24.47, -23.70, -25.08, -21.45, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z"})
+    b_furn.box(-24.47, -23.70, -25.08, -22.45, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z"})
     b_furn.box(-24.47, -24.32, -25.92, -25.08, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z", "-V", "+V"})
     b_furn.box(-23.84, -23.70, -25.92, -25.08, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z", "-V", "+V"})
     z_sb, z_st = z0 + 0.682, z0 + 0.900
@@ -254,15 +261,15 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_furn.cylinder_z(-24.08, -25.50, z_sb, z_sb + 0.018, 0.044, "basin_dark", segs=16, cap_bot=False)
     b_furn.pipe((-24.39, -25.50, z0 + 0.960), (-24.39, -25.50, z0 + 1.34), 0.015, "chrome", segs=10)
     b_furn.pipe((-24.39, -25.50, z0 + 1.34), (-24.14, -25.50, z0 + 1.26), 0.013, "chrome", segs=10)
-    # Upper walnut wall cabinets + Stainless Microwave + Coffee Brewer + Twin Fridges + Waterfall Quartz Island!
-    b_furn.box(-24.45, -24.05, -29.50, -21.50, z0 + 1.56, z0 + 2.34, "walnut")
+    # Upper walnut wall cabinets & Twin Fridges pulled strictly South clear of North window/corridor opening!
+    b_furn.box(-24.45, -24.05, -29.30, -22.40, z0 + 1.56, z0 + 2.34, "walnut")
     b_furn.box(-24.38, -23.84, -28.14, -27.46, z0 + 0.960, z0 + 1.300, "stainless", skip_faces={"-Z"})
     b_furn.box(-23.84, -23.82, -28.08, -27.64, z0 + 0.996, z0 + 1.266, "basin_dark", skip_faces={"-U"})
     b_furn.box(-23.82, -23.802, -27.68, -27.66, z0 + 1.030, z0 + 1.232, "chrome", skip_faces={"-U"})
     b_furn.box(-24.36, -23.96, -23.42, -22.98, z0 + 0.960, z0 + 1.012, "door_charcoal", skip_faces={"-Z"})
     b_furn.box(-24.36, -24.18, -23.40, -23.00, z0 + 1.012, z0 + 1.360, "door_charcoal", skip_faces={"-Z"})
     b_furn.cylinder_z(-24.08, -23.20, z0 + 1.012, z0 + 1.190, 0.088, "basin_dark", segs=16, cap_bot=False)
-    for fv in (-20.6, -19.5):
+    for fv in (-21.85, -20.80):
         b_furn.box(-24.45, -23.66, fv - 0.44, fv + 0.44, z0, z0 + 2.15, "stainless", skip_faces={"-Z"})
         b_furn.box(-23.66, -23.63, fv - 0.06, fv - 0.02, z0 + 0.80, z0 + 1.65, "bronze_dark", skip_faces={"-U"})
     b_furn.box(-21.10, -20.15, -28.80, -22.20, z0, z0 + 0.90, "walnut", skip_faces={"-Z"})
@@ -307,16 +314,26 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
                        (-35.61, sv + 0.48, z0 + 2.18), (-35.61, sv - 0.48, z0 + 2.18), "mirror_glass")
     b_furn.box(-35.68, -35.42, -30.5, -29.9, z0 + 1.28, z0 + 1.74, "stainless", skip_faces={"-U"})
     b_furn.box(-35.68, -35.14, -30.55, -29.85, z0, z0 + 0.78, "stainless", skip_faces={"-Z"})
-    # Enclosed Floor-Anchored ADA Stall (wide-open NW view exposing toilet, flushometer, grab bars & TP holder cleanly!)
-    add_sculpted_toilet(b_furn, -25.60, -28.60, z0, back_dir="+U")
-    b_furn.pipe((-25.02, -29.10, z0 + 1.00), (-25.02, -28.10, z0 + 1.00), 0.018, "chrome", segs=8)
+    # Complete Floor-Anchored ADA Stall w/ Front Pilasters, Chrome Headrail, Swung-Ajar Door + Sculpted Toilet & Sloan Flushometer!
+    add_sculpted_toilet(b_furn, -25.60, -28.45, z0, back_dir="+U")
+    # Vertical chrome commercial Sloan flushometer valve directly above toilet bowl!
+    b_furn.cylinder_z(-25.32, -28.45, z0 + 0.92, z0 + 1.24, 0.026, "chrome", segs=12, cap_bot=False)
+    b_furn.pipe((-25.32, -28.45, z0 + 1.12), (-24.92, -28.45, z0 + 1.12), 0.018, "chrome", segs=8)
+    b_furn.pipe((-25.02, -29.00, z0 + 1.00), (-25.02, -27.90, z0 + 1.00), 0.018, "chrome", segs=8)
     b_furn.pipe((-26.75, -29.90, z0 + 0.94), (-25.35, -29.90, z0 + 0.94), 0.018, "chrome", segs=8)
     b_furn.cylinder_z(-26.00, -29.84, z0 + 0.62, z0 + 0.78, 0.085, "stainless", segs=12)
+    # Side dividers + Twin front pilasters w/ stainless floor shoes + continuous chrome top headrail + 38-deg ajar door!
     b_furn.box(-26.90, -24.92, -30.03, -29.97, z0 + 0.24, z0 + 2.06, "door_charcoal")
-    b_furn.box(-27.06, -26.92, -30.06, -29.94, z0, z0 + 2.08, "door_charcoal", skip_faces={"-Z"})
-    b_furn.box(-26.90, -24.92, -26.97, -26.91, z0 + 0.24, z0 + 2.06, "door_charcoal")
-    b_furn.box(-27.06, -26.92, -27.00, -26.88, z0, z0 + 2.08, "door_charcoal", skip_faces={"-Z"})
-    # Visible glowing brass-rim ceiling drum fixture in ADA Restroom!
-    b_ceil.cylinder_z(-30.5, -26.0, Z_L1_CEIL - 0.10, Z_L1_CEIL, 0.34, "gold_brass", segs=22, cap_top=False)
-    b_ceil.cylinder_z(-30.5, -26.0, Z_L1_CEIL - 0.14, Z_L1_CEIL - 0.10, 0.29, "emit_cool", segs=20, cap_top=False)
-    add_linear_led(b_ceil, col, root, "L_ADA_1F", -30.5, -24.0, Z_L1_CEIL, 4.2, "V", 360.0)
+    b_furn.box(-27.08, -26.92, -30.08, -29.92, z0 + 0.14, z0 + 2.10, "door_charcoal")
+    b_furn.box(-27.09, -26.91, -30.09, -29.91, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
+    b_furn.box(-26.90, -24.92, -26.83, -26.77, z0 + 0.24, z0 + 2.06, "door_charcoal")
+    b_furn.box(-27.08, -26.92, -26.88, -26.72, z0 + 0.14, z0 + 2.10, "door_charcoal")
+    b_furn.box(-27.09, -26.91, -26.89, -26.71, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
+    b_furn.box(-27.08, -26.92, -30.08, -26.72, z0 + 2.10, z0 + 2.18, "chrome", skip_faces={"-Z"})
+    # Swung-open ADA stall door hinged at South pilaster (-27.00, -29.92) opening SW clear of camera so toilet & Sloan valve shine!
+    b_furn.rbox(-27.62, -30.22, 0.04, 1.32, z0 + 0.24, z0 + 2.04, 1.12, "door_charcoal")
+    # TWO cleanly separated glowing brass-rim ceiling drum lights (ZERO collision!) + invisible AREA fill!
+    for dv_dr in (-23.2, -28.0):
+        b_ceil.cylinder_z(-30.5, dv_dr, Z_L1_CEIL - 0.10, Z_L1_CEIL, 0.36, "gold_brass", segs=22, cap_top=False)
+        b_ceil.cylinder_z(-30.5, dv_dr, Z_L1_CEIL - 0.14, Z_L1_CEIL - 0.10, 0.30, "emit_cool", segs=20, cap_top=False)
+        add_area_light(col, root, f"L_ADA_{int(abs(dv_dr))}", -30.5, dv_dr, Z_L1_CEIL - 0.26, 2.4, 2.4, 280.0)

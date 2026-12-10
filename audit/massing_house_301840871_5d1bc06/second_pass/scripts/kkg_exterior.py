@@ -120,17 +120,21 @@ def _add_arched_dormer(bm_roof, bm_trim, bm_glass, axis, eave_c, out_dir, s_mid,
     b_ori(bm_roof, s0 - 0.04, s1 + 0.04, dlo_o, dhi_o, z_arch_c, z_arch_c + 0.14, mi_slate)
     b_ori(bm_roof, s0 + 0.10, s1 - 0.10, dlo_o, dhi_o, z_arch_c + 0.14, z_top - 0.06, mi_slate)
     b_ori(bm_roof, s0 + 0.28, s1 - 0.28, dlo_o, dhi_o, z_top - 0.06, z_top + 0.04, mi_slate)
-    # Watertight Interior Cream Plaster Dormer Alcove Surround (strictly recessed behind outer mansard slope -> ZERO exterior poke-through & ZERO 3F cracks!)
-    d_in_deep = eave_c - out_dir * 1.85
-    d_upper_in = eave_c - out_dir * 1.55  # Strictly inside mansard slope at Z=10.56 m (mansard is at 1.49 m)!
+    # Watertight Stepped Interior Cream Plaster Dormer Surround (follows mansard slope strictly >=3.2 cm inside outer slate -> 0 exterior poke-through & 0 3F pinholes!)
+    d_in_deep = eave_c - out_dir * 1.88
     dlo_a, dhi_a = min(d_front - out_dir * 0.14, d_in_deep), max(d_front - out_dir * 0.14, d_in_deep)
-    dlo_u, dhi_u = min(d_upper_in, d_in_deep), max(d_upper_in, d_in_deep)
-    b_ori(bm_roof, s0 - 0.14, s0 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_arch_c + 0.04, mi_plaster)
-    b_ori(bm_roof, s1 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_arch_c + 0.04, mi_plaster)
-    b_ori(bm_roof, s0 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_arch_c - 0.02, z_arch_c + 0.06, mi_plaster)
-    b_ori(bm_roof, s0 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_bot + 0.05, mi_plaster)
-    # Upper recessed plaster bulkhead sealing cleanly up to 3F ceiling (strictly interior of slate roof!)
-    b_ori(bm_roof, s0 - 0.16, s1 + 0.16, dlo_u, dhi_u, z_arch_c - 0.02, Z_ROOF - 0.34, mi_plaster)
+    b_ori(bm_roof, s0 - 0.22, s0 + 0.14, dlo_a, dhi_a, z_bot - 0.14, z_arch_c + 0.04, mi_plaster)
+    b_ori(bm_roof, s1 - 0.14, s1 + 0.22, dlo_a, dhi_a, z_bot - 0.14, z_arch_c + 0.04, mi_plaster)
+    b_ori(bm_roof, s0 - 0.22, s1 + 0.22, dlo_a, dhi_a, z_arch_c - 0.02, z_arch_c + 0.06, mi_plaster)
+    b_ori(bm_roof, s0 - 0.22, s1 + 0.22, dlo_a, dhi_a, z_bot - 0.14, z_bot + 0.05, mi_plaster)
+    # 3-tier stepped plaster ceiling closure sealing 100% of upper dormer shoulders up to 3F flat ceiling!
+    for z_lo, z_hi, d_start in [
+        (z_arch_c - 0.02, 9.68, 1.12),
+        (9.65, 10.12, 1.33),
+        (10.09, Z_ROOF - 0.34, 1.53),
+    ]:
+        d_s = eave_c - out_dir * d_start
+        b_ori(bm_roof, s0 - 0.24, s1 + 0.24, min(d_s, d_in_deep), max(d_s, d_in_deep), z_lo, z_hi, mi_plaster)
 
     # Cream carved limestone front surround & segmental arch pediment (matching purdue_student_life_2017.jpg!)
     f_o = d_front + out_dir * 0.07

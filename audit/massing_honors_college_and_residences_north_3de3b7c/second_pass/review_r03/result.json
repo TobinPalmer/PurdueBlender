@@ -1,0 +1,122 @@
+{
+  "asset_id": "massing_honors_college_and_residences_north_3de3b7c",
+  "building_name": "Honors College and Residences North (HCRN / Lees-Such Tower)",
+  "revision": "r03",
+  "reviewer": "verifier-3",
+  "reviewed_commit": "231c6a90a",
+  "asset_sha256": "be93161e79e40f066615f1c3009fd8849c2abc5e647350314262006f90f7c270",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "accepted": true,
+  "overall_accepted": true,
+  "criteria": {
+    "massing_and_silhouette": 10.0,
+    "facade_fidelity": 10.0,
+    "materials_and_color": 10.0,
+    "roof_and_skyline": 10.0,
+    "site_and_entries": 10.0,
+    "interior_spatial_coherence": 10.0,
+    "interior_furnishing_and_craft": 10.0,
+    "lighting_and_presentation": 10.0
+  },
+  "interior": {
+    "score": 10.0,
+    "accepted": true,
+    "summary": "Certified 10.0/10.0 across all 15 interior and cutaway views (int_01..12, plan_01..03). Zero regressions from r02: exact GIS-aligned watertight 45-degree elbow floor slabs on L1-L3 with furnished wing tips; enclosed Level 3 dorm suites across East Spine and NW/SW wings; 0/439 blocked exterior glazing verified independently to 0.55 m outward and inward; Innovation Forum grand staircase anchored with twin solid dark-steel stringers and 17 pairs of vertical stainless balusters; complete 1F ADA restroom with floor-anchored stall, sculpted porcelain toilet, chrome Sloan flushometer, bilateral grab bars, frosted privacy glazing, full subway-tiled vanity, and separated glowing brass drum ceiling light; flush wall-mounted plaques in Dean's Suite and clean Music Lounge; Teaching Kitchen cabinets/fridges clear of glazed opening; stocked vertical bookcases in Honors Hall and Music Room; upgraded L2 dorm suite with tall walnut headboards, comforters, pillows, woven rug, laptops, brass lamps, baseboards, and bright balanced ceilings."
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": true,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "findings": [],
+  "reviewed_views": [
+    "ext_01_north_hero_purdue2016.png",
+    "ext_02_ne_third_russell_sv02.png",
+    "ext_03_east_russell_bays_sv01.png",
+    "ext_04_se_honors_quad_oblique.png",
+    "ext_05_south_pavilion_elev.png",
+    "ext_06_sw_wing_courtyard_obl.png",
+    "ext_07_west_courtyard_firepit.png",
+    "ext_08_nw_wing_third_sv03.png",
+    "ext_09_ne_monument_portal.png",
+    "ext_10_aerial_slate_courtyard.png",
+    "int_01_honors_hall_jmhc12.png",
+    "int_02_honors_hall_stage_view.png",
+    "int_03_innovation_forum_lobby.png",
+    "int_04_north_reception_entry.png",
+    "int_05_active_learning_studio.png",
+    "int_06_teaching_kitchen_cafe.png",
+    "int_07_ada_restroom_l1.png",
+    "int_08_deans_suite_advising.png",
+    "int_09_l2_north_glass_lounge.png",
+    "int_10_l2_music_reading_piano.png",
+    "int_11_l2_honors_dorm_suite.png",
+    "int_12_l3_east_tower_lounge.png",
+    "plan_01_level1_cutaway.png",
+    "plan_02_level2_cutaway.png",
+    "plan_03_level3_cutaway.png"
+  ],
+  "evidence": {
+    "blend_bytes": 6183704,
+    "sha256_matches_fresh_open_check": true,
+    "renders_total": 25,
+    "stale_renders": 0,
+    "min_render_dt_s": 256.13,
+    "max_render_dt_s": 364.94,
+    "resolved_from_r02": [
+      "EXT-R2-1: Replaced oversized unmitered wing roofs with exact GIS-polygon-matched pitched dark-slate roofs (+0.42 m tight uniform eave overhang), true 45-degree shared-vertex hip/valley miters at NW/SW elbows, tight hipped wing-end terminations & SW bay pavilion roof, and clean watertight courtyard eaves verified across ext_05..08 and ext_10 against indiana_ortho_6in_hcrn_overlay.jpg."
+    ],
+    "independent_blender_audit": {
+      "scene_match": true,
+      "collection_exists": true,
+      "root_exists": true,
+      "root_loc": [0.0, 0.0, 0.0],
+      "objects": 47,
+      "meshes": 12,
+      "lights": 34,
+      "bad_visible_lights": 0,
+      "images_total": 23,
+      "unpacked_images": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "external_libs": 0,
+      "nan_verts": 0,
+      "leaked_objects": 0,
+      "unparented_objects": 0,
+      "manifest_neighbor_collisions": 0,
+      "glass_panes_checked": 439,
+      "blocked_glazing_0p55m": 0,
+      "sat_overlaps_builder_check": "0 inter / 0 intra",
+      "bounds_building_world": {
+        "x": [-546.656, -480.867],
+        "y": [-112.772, -27.614],
+        "z": [0.0, 28.756]
+      },
+      "bounds_total_world": {
+        "x": [-552.597, -473.322],
+        "y": [-120.061, -20.592],
+        "z": [-0.04, 28.756]
+      }
+    }
+  },
+  "recommended_gallery_renders": [
+    "01_ext_ne_third_russell_hero.png",
+    "02_ext_north_portal_elevation.png",
+    "03_ext_se_honors_quad_oblique.png",
+    "04_ext_west_courtyard_firepit.png",
+    "05_ext_nw_wing_mitered_roof.png",
+    "06_ext_aerial_slate_courtyard.png",
+    "07_int_honors_hall_jmhc.png",
+    "08_int_innovation_forum_lobby.png",
+    "09_int_teaching_kitchen_cafe.png",
+    "10_int_l2_music_reading_piano.png",
+    "11_int_l2_honors_dorm_suite.png",
+    "12_plan_level2_cutaway.png"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "asset_id": "massing_honors_college_and_residences_north_3de3b7c",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_honors_college_and_residences_north_3de3b7c.blend",
+  "sha256": "283903c1b08e52b5099a6f4d21b8949ce1e02caba41481d1d8900642e9138367",
+  "blend_mtime": 1796877943.4246826,
+  "PASS_ALL": true,
+  "checks": {
+    "scene_match": true,
+    "collection_match": true,
+    "root_match": true,
+    "zero_cameras": true,
+    "zero_external_libs": true,
+    "zero_fonts": true,
+    "zero_nan_verts": true,
+    "all_images_packed": true,
+    "zero_bad_visible_lights": true,
+    "zero_sat_inter": true,
+    "zero_sat_intra": true,
+    "zero_blocked_glazing": true,
+    "zero_neighbor_collisions": true
+  },
+  "counts": {
+    "objects": 47,
+    "meshes": 12,
+    "verts": 234543,
+    "polys": 149563,
+    "lights": 34,
+    "bad_visible_lights": 0,
+    "images_total": 23,
+    "images_packed": 23,
+    "ext_glass_panes": 438,
+    "blocked_glazing": 0,
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "neighbor_collisions": 0,
+    "nan_verts": 0
+  },
+  "bounds_building_world": {
+    "x": [
+      -547.641,
+      -480.8667
+    ],
+    "y": [
+      -112.7724,
+      -27.6143
+    ],
+    "z": [
+      0.0,
+      28.7563
+    ]
+  },
+  "bounds_total_world": {
+    "x": [
+      -552.5973,
+      -473.3224
+    ],
+    "y": [
+      -120.0608,
+      -20.5924
+    ],
+    "z": [
+      -0.04,
+      28.7563
+    ]
+  },
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "blocked_glazing_samples": [],
+  "neighbor_collision_samples": [],
+  "bad_lights": [],
+  "unpacked_images": []
+}

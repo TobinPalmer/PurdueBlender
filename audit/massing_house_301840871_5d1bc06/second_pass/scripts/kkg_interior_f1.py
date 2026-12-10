@@ -95,13 +95,13 @@ def build_interior_f1(M, coll, root):
     # 2. Continuous 1F Ceiling / 2F Subfloor Slab (Z = 3.85..4.10 m) sealed cleanly across wing joints & punched for Grand Stairwell!
     bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1, zc, Z_F2, MA_CEIL)
     bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0, NW_Y1 - EXT_T, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 69.90, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 69.90, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 69.90, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
 
     # 3. 1F Interior Partitions with Cased Privacy Doorways & Formal Archways!
-    # (a) Central Spine N–S Divider at X = -396.60 (Kitchen door + private cased ADA Restroom door from Foyer!)
-    bm_wall_with_openings(bm_arch, "y", -396.60, -0.07, 0.07, SW_Y1 - EXT_T, NW_Y0, z0, zc,
+    # (a) Central Spine N–S Divider at X = -396.60 (sealed cleanly into North wall Y=71.95 -> ZERO corner light-slit!)
+    bm_wall_with_openings(bm_arch, "y", -396.60, -0.07, 0.07, SW_Y1 - EXT_T, NW_Y0 + 0.12, z0, zc,
                           [(63.10, 64.10, z0, z0 + 2.22), (65.40, 66.35, z0, z0 + 2.20)], MA_CREAM)
     # Cased mahogany doorway frames & privacy door for 1F ADA Restroom & Kitchen!
     for dy0, dy1 in [(63.10, 64.10), (65.40, 66.35)]:
@@ -148,29 +148,39 @@ def build_interior_f1(M, coll, root):
     bm_box(bm_arch, -396.52, -396.49, 66.42, 71.88, z0, z0 + 0.13, MA_WAINS)
     bm_box(bm_arch, -396.52, CS_X1 - EXT_T - 0.01, 62.38, 62.43, z0, z0 + 0.13, MA_WAINS)
 
-    # 4. Grand Hardwood & White-Spindle Staircase w/ SMOOTH Sloped Mahogany Stringer & Continuous Handrail!
+    # 4. Grand Hardwood & White-Spindle Staircase flush to North wall (Y=70.05..71.88) w/ Finished Closed Under-Stair Spandrel!
     n_st = 16
     st_dx = 2.75 / n_st
     st_dz = (Z_F2 - Z_F1) / n_st
+    st_y0, st_y1 = 70.05, 71.88
     for k in range(n_st):
         sx1 = -393.60 - k * st_dx
         sx0 = sx1 - st_dx
         sz1 = z0 + (k + 1) * st_dz
-        bm_box(bm_arch, sx0, sx1, 69.10, 70.60, max(z0, sz1 - st_dz), sz1 - 0.04, MA_WAINS)
-        bm_box(bm_arch, sx0 - 0.02, sx1 + 0.02, 69.08, 70.60, sz1 - 0.04, sz1, MA_MAHOG)
-        bm_cyl(bm_arch, 0.5 * (sx0 + sx1), 69.14, sz1, sz1 + 0.90, 0.017, 0.017, 8, MA_WAINS)
-    # Continuous smooth sloped mahogany handrail (from X=-393.57, Z=z0+1.06 up to X=-396.35, Z=Z_F2+0.90)
+        bm_box(bm_arch, sx0, sx1, st_y0, st_y1, max(z0, sz1 - st_dz), sz1 - 0.04, MA_WAINS)
+        bm_box(bm_arch, sx0 - 0.02, sx1 + 0.02, st_y0 - 0.02, st_y1, sz1 - 0.04, sz1, MA_MAHOG)
+        bm_cyl(bm_arch, 0.5 * (sx0 + sx1), st_y0 + 0.04, sz1, sz1 + 0.90, 0.017, 0.017, 8, MA_WAINS)
+    # Finished historic cream-plaster closed under-stair spandrel & closet enclosure (eliminates open void & stray 2F sun-sliver!)
+    sp_pts = [
+        (-393.60, st_y0 + 0.02, z0), (-396.53, st_y0 + 0.02, z0), (-396.53, st_y0 + 0.02, Z_F2 - 0.10), (-393.60, st_y0 + 0.02, z0 + 0.06),
+        (-393.60, st_y1,        z0), (-396.53, st_y1,        z0), (-396.53, st_y1,        Z_F2 - 0.10), (-393.60, st_y1,        z0 + 0.06),
+    ]
+    sp_vs = [bm_arch.verts.new(p) for p in sp_pts]
+    for ids in [(0,1,2,3), (7,6,5,4), (0,4,5,1), (1,5,6,2), (2,6,7,3), (3,7,4,0)]:
+        bm_arch.faces.new([sp_vs[i] for i in ids]).material_index = MA_CREAM
+    bm_box(bm_arch, -396.52, -393.58, st_y0 - 0.01, st_y0 + 0.03, z0, z0 + 0.13, MA_WAINS)
+    # Continuous smooth sloped mahogany handrail & outer stringer
     def sloped_beam(xa, za, xb, zb, y0, y1, th, mi):
         pts = [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za),
                (xa, y0, za + th), (xb, y0, zb + th), (xb, y1, zb + th), (xa, y1, za + th)]
         vs = [bm_arch.verts.new(p) for p in pts]
         for ids in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
             bm_arch.faces.new([vs[i] for i in ids]).material_index = mi
-    sloped_beam(-393.56, z0 + 1.00, -396.40, Z_F2 + 0.90, 69.09, 69.19, 0.065, MA_MAHOG)
-    sloped_beam(-393.56, z0 + 0.04, -396.40, Z_F2 - 0.10, 69.06, 69.12, 0.24, MA_MAHOG)
+    sloped_beam(-393.56, z0 + 1.00, -396.40, Z_F2 + 0.90, st_y0 - 0.01, st_y0 + 0.09, 0.065, MA_MAHOG)
+    sloped_beam(-393.56, z0 + 0.04, -396.40, Z_F2 - 0.10, st_y0 - 0.04, st_y0 + 0.02, 0.24, MA_MAHOG)
     # Newel post at foot of grand stair
-    bm_box(bm_arch, -393.64, -393.48, 69.06, 69.22, z0, z0 + 1.14, MA_MAHOG)
-    bm_cyl(bm_arch, -393.56, 69.14, z0 + 1.14, z0 + 1.24, 0.055, 0.055, 10, MA_BRASS)
+    bm_box(bm_arch, -393.64, -393.48, st_y0 - 0.04, st_y0 + 0.12, z0, z0 + 1.14, MA_MAHOG)
+    bm_cyl(bm_arch, -393.56, st_y0 + 0.04, z0 + 1.14, z0 + 1.24, 0.055, 0.055, 10, MA_BRASS)
     # Clean plaster inner corner pilasters hiding any exterior Rostone edge inside Parlor/Dining!
     bm_box(bm_arch, CS_X1 - EXT_T - 0.06, CS_X1 + 0.02, NW_Y0 - 0.02, NW_Y0 + EXT_T + 0.06, z0, zc, MA_CREAM)
     bm_box(bm_arch, CS_X1 - EXT_T - 0.06, CS_X1 + 0.02, SW_Y1 - EXT_T - 0.06, SW_Y1 + 0.02, z0, zc, MA_CREAM)
@@ -188,6 +198,12 @@ def build_interior_f1(M, coll, root):
     # Framed Gamma Delta 1919 Charter Plaque mounted on West Foyer wall (X = -396.50, facing East!)
     _framed_art(bm_furn, (-396.52, 66.85, z0 + 1.25), (-396.52, 67.85, z0 + 1.25),
                 (-396.52, 67.85, z0 + 2.45), (-396.52, 66.85, z0 + 2.45), (+1, 0), MF_BRASS, MF_CHARTER, uv_f)
+    # Welcoming upholstered mahogany Foyer Bench tucked neatly along the West Foyer wall beneath the Grand Stair!
+    bm_box(bm_furn, -396.46, -395.98, 68.15, 69.55, z0 + 0.38, z0 + 0.44, MF_MAHOG)
+    bm_box(bm_furn, -396.44, -396.00, 68.18, 69.52, z0 + 0.44, z0 + 0.50, MF_SBLUE)
+    for bx in (-396.42, -396.02):
+        for by in (68.22, 69.48):
+            bm_box(bm_furn, bx - 0.025, bx + 0.025, by - 0.025, by + 0.025, z0, z0 + 0.38, MF_MAHOG)
     add_chandelier(bm_furn, -393.80, 66.20, zc, MF_BRASS, MF_GLOW, arms=6)
     # Illuminated green EXIT sign above front entry door inside foyer
     bm_box(bm_arch, CS_X1 - EXT_T - 0.08, CS_X1 - EXT_T - 0.02, ENTRY_Y - 0.24, ENTRY_Y + 0.24, z0 + 2.74, z0 + 2.98, MA_EXIT)

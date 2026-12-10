@@ -6,6 +6,7 @@ import random
 import bpy
 import bmesh
 from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
 from hcrn_core import THETA_RAD, uvz_to_world
 
 
@@ -89,6 +90,18 @@ class MeshBuilder:
             f.material_index = mi
             f.normal_update()
             self._assign_planar_uv(f)
+
+    def poly_slab(self, pts_uv, z0, z1, mat_key, skip_bot=False):
+        """Extrude an arbitrary 2D polygon cleanly in (u, v) from z0 to z1 (watertight elbow slabs & wing decks!)."""
+        tris = tessellate_polygon([[Vector((u, v, 0.0)) for u, v in pts_uv]])
+        for t in tris:
+            self.face_uv([(pts_uv[i][0], pts_uv[i][1], z1) for i in t], mat_key)
+            if not skip_bot:
+                self.face_uv([(pts_uv[i][0], pts_uv[i][1], z0) for i in reversed(t)], mat_key)
+        n = len(pts_uv)
+        for i in range(n):
+            p0, p1 = pts_uv[i], pts_uv[(i + 1) % n]
+            self.face_uv([(p0[0], p0[1], z0), (p1[0], p1[1], z0), (p1[0], p1[1], z1), (p0[0], p0[1], z1)], mat_key)
 
     def rbox(self, cu, cv, su, sv, z0, z1, yaw, mat_key, skip_faces=None):
         """Rotated box in (u, v) centered at (cu, cv) — ideal for 45-deg NW/SW residential wings!"""
@@ -404,6 +417,40 @@ def add_indoor_plant(b, cu, cv, z0, height=1.55, seed=41):
             leaf(ax, ay, az, ba + (0.85 if j % 2 == 0 else -0.85) + rng.uniform(-0.3, 0.3),
                  rng.uniform(-0.2, 0.42), rng.uniform(0.085, 0.135), mats[li % 3])
             li += 1
+
+
+def add_stocked_bookcase(b, cu, cv, z0, width=2.8, height=2.55, depth=0.42, facing="+V", seed=1):
+    """Rich walnut collegiate bookcase stocked w/ varied vertical books & horizontal stacks (0/0 SAT!)."""
+    rng = random.Random(seed)
+    hw, hd = 0.5 * width, 0.5 * depth
+    # Outer walnut carcass (back, left, right, top & bottom plinth)
+    b.box(cu - hw, cu + hw, cv - hd, cv - hd + 0.04, z0, z0 + height, "walnut", skip_faces={"-Z"})
+    b.box(cu - hw, cu - hw + 0.05, cv - hd + 0.04, cv + hd, z0, z0 + height, "walnut", skip_faces={"-Z", "-V"})
+    b.box(cu + hw - 0.05, cu + hw, cv - hd + 0.04, cv + hd, z0, z0 + height, "walnut", skip_faces={"-Z", "-V"})
+    b.box(cu - hw - 0.03, cu + hw + 0.03, cv - hd - 0.02, cv + hd + 0.04, z0 + height, z0 + height + 0.06, "walnut", skip_faces={"-Z"})
+    n_sh = 5
+    sh_h = (height - 0.24) / float(n_sh)
+    bmats = ("chair_navy", "chair_crimson", "chair_gold", "chair_teal", "walnut", "sofa_charcoal", "bed_cream")
+    for s in range(n_sh):
+        zs = z0 + 0.14 + s * sh_h
+        b.box(cu - hw + 0.05, cu + hw - 0.05, cv - hd + 0.04, cv + hd - 0.02, zs, zs + 0.03, "walnut", skip_faces={"-U", "+U", "-V"})
+        # Populate shelf w/ varied-height, varied-width vertical books & occasional horizontal stack!
+        cur = cu - hw + 0.08
+        end = cu + hw - 0.10
+        while cur < end - 0.12:
+            if rng.random() < 0.18 and cur < end - 0.34:
+                # 3-book horizontal stack!
+                st_w = rng.uniform(0.22, 0.28)
+                for ks in range(3):
+                    zb = zs + 0.03 + ks * 0.048
+                    b.box(cur, cur + st_w, cv - hd + 0.08, cv + hd - 0.06, zb, zb + 0.042, rng.choice(bmats), skip_faces={"-Z"})
+                cur += st_w + 0.05
+            else:
+                bw = rng.uniform(0.032, 0.068)
+                bh = rng.uniform(sh_h * 0.52, sh_h * 0.80)
+                bd = rng.uniform(depth * 0.56, depth * 0.78)
+                b.box(cur, cur + bw, cv - hd + 0.06, cv - hd + 0.06 + bd, zs + 0.03, zs + 0.03 + bh, rng.choice(bmats), skip_faces={"-Z"})
+                cur += bw + rng.uniform(0.018, 0.028)
 
 
 def add_sculpted_toilet(b, cu, cv, z0, back_dir="+U"):

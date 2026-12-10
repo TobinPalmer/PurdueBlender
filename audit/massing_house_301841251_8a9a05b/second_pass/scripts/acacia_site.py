@@ -129,11 +129,10 @@ def build_site(mb):
     _add_hedge(mb, -7.8, -6.6, -20.2, -9.2, h=0.68, seed=71)
     _add_hedge(mb, -9.9, -8.8, 1.8, 7.2, h=0.72, seed=72)
     _add_hedge(mb, -4.2, 3.5, -25.0, -24.0, h=0.68, seed=73)
-    # 4 Branching Campus Trees (positioned strictly inside parcel Y_local <= +9.8m & clear of ALL windows & entry!)
+    # 3 Branching Campus Oaks (strictly on grass lawn Y_local <= +9.8m, ZERO tree in East asphalt alley & clear of Sun Room!)
     for tx, ty, th, tr, sd in [
         (-13.2, 4.8, 9.2, 2.8, 301),
-        (-12.8, -19.5, 9.6, 2.9, 302),
-        (-7.5, -25.2, 8.8, 2.6, 303),
-        (11.8, -24.5, 8.6, 2.5, 304),
+        (-12.8, -18.8, 9.6, 2.8, 302),
+        (-9.4, -25.0, 8.8, 2.5, 303),
     ]:
         _add_leaf_tree(mb, tx, ty, h=th, r_canopy=tr, seed=sd)

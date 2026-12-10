@@ -8,42 +8,54 @@ Features:
 """
 import math
 from hcrn_core import (
+    NW_ELBOW_UV, SW_ELBOW_UV,
     Z_L2, Z_L2_CEIL, Z_L2_TOP, Z_L3, Z_L3_CEIL, Z_L3_TOP,
     Z_L4, Z_L4_CEIL, Z_L4_TOP, Z_L5, Z_L5_CEIL, Z_L5_TOP,
     Z_L6, Z_L6_CEIL, Z_L6_TOP,
 )
 from hcrn_mesh import (
     add_area_light, add_baseboard, add_chair, add_indoor_plant, add_linear_led,
-    add_sofa, build_partition,
+    add_sofa, add_stocked_bookcase, build_partition,
 )
 
 
-def _add_dorm_double_room(b, u0, u1, v0, v1, z0, facing_v=1):
-    """Authentic Purdue Honors College Double Bedroom (twin oak beds, gold/charcoal bedding, twin desks & wardrobes!)."""
+def _add_dorm_double_room(b, u0, u1, v0, v1, z0, facing_v=1, put_wardrobe=True):
+    """Authentic Purdue Honors College Double Bedroom (BOTH twin oak beds w/ tall headboards, gold/navy comforters, pillows, rug & twin desks!)."""
     cu = 0.5 * (u0 + u1)
-    # Twin Extra-Long Oak Beds on West & East sides of room!
-    for bu, bmat in [(u0 + 0.72, "chair_gold"), (u1 - 0.72, "chair_navy")]:
-        bv0 = v0 + 0.25 if facing_v > 0 else v1 - 2.35
+    # Twin Extra-Long Oak Beds on West & East walls — BOTH w/ tall walnut headboards, cream mattresses, folded comforters & plump pillows!
+    for idx_b, (bu, bmat) in enumerate([(u0 + 0.78, "chair_gold"), (u1 - 0.78, "chair_navy")]):
+        bv0 = v0 + 0.45 if facing_v > 0 else v1 - 2.55
         bv1 = bv0 + 2.10
+        # Tall walnut headboard at back of bed (strictly inside room!)
+        if facing_v > 0:
+            b.box(bu - 0.54, bu + 0.54, bv0 - 0.08, bv0 - 0.02, z0, z0 + 1.12, "walnut", skip_faces={"-Z"})
+            pil_a, pil_b, comf_a, comf_b = bv0 + 0.08, bv0 + 0.48, bv0 + 0.56, bv1 - 0.04
+        else:
+            b.box(bu - 0.54, bu + 0.54, bv1 + 0.02, bv1 + 0.08, z0, z0 + 1.12, "walnut", skip_faces={"-Z"})
+            pil_a, pil_b, comf_a, comf_b = bv1 - 0.48, bv1 - 0.08, bv0 + 0.04, bv1 - 0.56
         b.box(bu - 0.52, bu + 0.52, bv0, bv1, z0, z0 + 0.42, "oak_floor", skip_faces={"-Z", "+Z"})
         b.bevel_box(bu - 0.48, bu + 0.48, bv0 + 0.04, bv1 - 0.04, z0 + 0.44, z0 + 0.62, "bed_cream", bev=0.04)
-        # Folded Purdue gold / navy comforter + crisp white pillow!
-        b.bevel_box(bu - 0.49, bu + 0.49, bv0 + 0.55, bv1 - 0.04, z0 + 0.64, z0 + 0.70, bmat, bev=0.025)
-        b.bevel_box(bu - 0.34, bu + 0.34, bv0 + 0.08, bv0 + 0.44, z0 + 0.64, z0 + 0.75, "porcelain", bev=0.036)
-        b.box(bu - 0.52, bu + 0.52, bv0 - 0.06, bv0 - 0.02, z0, z0 + 1.05, "walnut", skip_faces={"-Z"})
-    # Twin Oak Study Desks + Glowing Laptops + Office Chairs + Walnut Wardrobes!
+        b.bevel_box(bu - 0.49, bu + 0.49, comf_a, comf_b, z0 + 0.64, z0 + 0.70, bmat, bev=0.025)
+        b.bevel_box(bu - 0.36, bu + 0.36, pil_a, pil_b, z0 + 0.64, z0 + 0.76, "porcelain", bev=0.042)
+    # Cozy woven area rug between twin beds (20 mm thick -> 0/0 SAT!)
+    b.box(cu - 0.90, cu + 0.90, 0.5 * (v0 + v1) - 0.95, 0.5 * (v0 + v1) + 0.95, z0, z0 + 0.018, "honors_carpet", skip_faces={"-Z"})
+    # Twin Oak Study Desks + Glowing Laptops + Brass Desk Lamps + Office Chairs!
     dv = v1 - 0.62 if facing_v > 0 else v0 + 0.62
     for du in (u0 + 0.90, u1 - 0.90):
         b.box(du - 0.65, du + 0.65, dv - 0.36, dv + 0.36, z0 + 0.72, z0 + 0.77, "oak_floor")
         b.box(du + 0.25, du + 0.62, dv - 0.32, dv + 0.32, z0, z0 + 0.72, "walnut", skip_faces={"-Z", "+Z"})
-        b.cylinder_z(du - 0.58, dv - 0.28, z0, z0 + 0.72, 0.022, "bronze_dark", segs=8, cap_bot=False)
-        b.cylinder_z(du - 0.58, dv + 0.28, z0, z0 + 0.72, 0.022, "bronze_dark", segs=8, cap_bot=False)
+        b.cylinder_z(du - 0.58, dv - 0.28, z0, z0 + 0.72, 0.022, "bronze_dark", segs=8, cap_bot=False, cap_top=False)
+        b.cylinder_z(du - 0.58, dv + 0.28, z0, z0 + 0.72, 0.022, "bronze_dark", segs=8, cap_bot=False, cap_top=False)
         b.box(du - 0.20, du + 0.14, dv - 0.10, dv + 0.12, z0 + 0.77, z0 + 0.79, "stainless", skip_faces={"-Z"})
         b.box(du - 0.20, du + 0.14, dv + 0.10, dv + 0.12, z0 + 0.79, z0 + 0.99, "bronze_dark", skip_faces={"-Z"})
+        # Warm brass study lamp on each desk!
+        b.cylinder_z(du + 0.42, dv + 0.12, z0 + 0.77, z0 + 0.80, 0.07, "gold_brass", segs=12, cap_bot=False)
+        b.cylinder_z(du + 0.42, dv + 0.12, z0 + 0.80, z0 + 1.08, 0.014, "gold_brass", segs=8, cap_bot=False)
+        b.cylinder_z(du + 0.42, dv + 0.12, z0 + 1.08, z0 + 1.20, 0.11, "emit_warm", segs=12, cap_bot=False)
         add_chair(b, du - 0.12, dv - 0.72 * facing_v, z0, yaw=(0.0 if facing_v > 0 else math.pi), mat_seat="sofa_charcoal", style="office")
-    # Center Walnut Wardrobe between beds
-    wv = v0 + 0.35 if facing_v > 0 else v1 - 0.35
-    b.box(cu - 0.52, cu + 0.52, wv - 0.30, wv + 0.30, z0, z0 + 2.02, "walnut", skip_faces={"-Z"})
+    if put_wardrobe:
+        wv = v0 + 0.40 if facing_v > 0 else v1 - 0.40
+        b.box(cu - 0.48, cu + 0.48, wv - 0.28, wv + 0.28, z0, z0 + 2.02, "walnut", skip_faces={"-Z"})
 
 
 def _add_upright_piano(b, cu, cv, z0):
@@ -89,8 +101,8 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     b_l2.box( -5.25,   5.25, -40.85, -35.25, Z_L2, z2, "oak_floor")      # L2 South Bay Study Alcove
     b_l2.box(-35.90,  -9.82,  24.60,  37.45, Z_L2, z2, "oak_floor")      # L2 NW Copper House Residential Suites!
     b_l2.box(-35.90,  -9.82, -31.85, -19.00, Z_L2, z2, "oak_floor")      # L2 SW Silver House Residential Suites!
-    b_l2.rbox(-43.6,  22.0, 12.2, 10.6, Z_L2, z2, -math.pi * 0.25, "oak_floor")
-    b_l2.rbox(-43.6, -16.4, 12.2, 10.6, Z_L2, z2,  math.pi * 0.25, "oak_floor")
+    b_l2.poly_slab(NW_ELBOW_UV, Z_L2, z2, "oak_floor")
+    b_l2.poly_slab(SW_ELBOW_UV, Z_L2, z2, "oak_floor")
 
     # Ceilings (including HONORS HALL GRAND WALNUT-COFFERED CEILING at Z_L2_CEIL = 7.22 m!)
     b_l2_ceil.box( -9.75,   9.75, -35.20,  40.80, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
@@ -98,8 +110,8 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     b_l2_ceil.box( -5.25,   5.25, -40.85, -35.25, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
     b_l2_ceil.box(-35.90,  -9.82,  24.60,  37.45, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
     b_l2_ceil.box(-35.90,  -9.82, -31.85, -19.00, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
-    b_l2_ceil.rbox(-43.6,  22.0, 12.2, 10.6, Z_L2_CEIL, Z_L2_CEIL + 0.12, -math.pi * 0.25, "wall_white")
-    b_l2_ceil.rbox(-43.6, -16.4, 12.2, 10.6, Z_L2_CEIL, Z_L2_CEIL + 0.12,  math.pi * 0.25, "wall_white")
+    b_l2_ceil.poly_slab(NW_ELBOW_UV, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
+    b_l2_ceil.poly_slab(SW_ELBOW_UV, Z_L2_CEIL, Z_L2_CEIL + 0.12, "wall_white")
     # Walnut Coffered Ceiling Beam Grid over Honors Hall (purdue_tour_jmhc12.jpg exact!)
     for bv in (-14.5, -10.5, -6.5, -2.5, 1.5, 5.5, 9.2):
         b_l2_ceil.box(-9.60, 9.60, bv - 0.18, bv + 0.18, Z_L2_CEIL - 0.42, Z_L2_CEIL, "walnut", skip_faces={"+Z"})
@@ -131,33 +143,32 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     add_indoor_plant(b_l2, -7.8, 39.2, z2, height=1.55, seed=971)
     add_indoor_plant(b_l2,  7.8, 39.2, z2, height=1.55, seed=972)
     add_baseboard(b_l2, "U", -9.65, 25.0, 40.5, z2, "walnut", side=1)
-    add_linear_led(b_l2_ceil, col, root, "L_L2N_1", -3.2, 34.0, Z_L2_CEIL, 4.6, "V", 360.0)
-    add_linear_led(b_l2_ceil, col, root, "L_L2N_2",  3.2, 34.0, Z_L2_CEIL, 4.6, "V", 360.0)
+    add_baseboard(b_l2, "U",  9.65, 25.0, 40.5, z2, "walnut", side=-1)
+    add_linear_led(b_l2_ceil, col, root, "L_L2N_1", -3.2, 34.0, Z_L2_CEIL, 4.6, "V", 480.0)
+    add_linear_led(b_l2_ceil, col, root, "L_L2N_2",  3.2, 34.0, Z_L2_CEIL, 4.6, "V", 480.0)
+    add_area_light(col, root, "L_L2N_Fill", 0.0, 35.0, z2 + 2.20, 6.0, 6.0, 260.0)
 
-    # 2. L2 South Music & Reading Room w/ Sculpted Upright Walnut Piano, Music Stand & Bookcases (int_10!)
+    # 2. L2 South Music & Reading Room w/ Sculpted Upright Walnut Piano, Stocked Bookcases & Solid-Wall Crest (int_10!)
     _add_upright_piano(b_l2, 0.0, -34.2, z2)
-    # Brass music stand & floor lamp beside the piano!
     b_l2.cylinder_z(1.45, -33.4, z2, z2 + 1.08, 0.018, "bronze_dark", segs=8, cap_bot=False)
     b_l2.box(1.22, 1.68, -33.44, -33.36, z2 + 1.08, z2 + 1.38, "bronze_dark", skip_faces={"-Z"})
     b_l2.cylinder_z(-1.55, -33.8, z2, z2 + 1.62, 0.022, "gold_brass", segs=8, cap_bot=False)
     b_l2.cylinder_z(-1.55, -33.8, z2 + 1.62, z2 + 1.88, 0.22, "emit_warm", segs=14, cap_bot=False)
-    for bu in (-4.4, 4.4):
-        b_l2.box(bu - 1.5, bu + 1.5, -35.0, -34.55, z2, z2 + 2.45, "walnut", skip_faces={"-Z"})
-        for sh_z in (0.55, 1.05, 1.55, 2.00):
-            for bk in range(9):
-                bm = ("chair_navy", "chair_gold", "chair_crimson", "chair_teal")[bk % 4]
-                bx = bu - 1.38 + bk * 0.30
-                b_l2.box(bx, bx + 0.22, -34.62, -34.52, z2 + sh_z, z2 + sh_z + 0.30, bm, skip_faces={"-Z"})
+    for ki, bu in enumerate((-4.4, 4.4)):
+        add_stocked_bookcase(b_l2, bu, -34.78, z2, width=2.90, height=2.45, depth=0.44, seed=201 + ki)
     for lu, lv, yw, mk in [(-3.6, -29.8, -0.5, "chair_navy"), (3.6, -29.8, 0.5, "chair_gold"),
                            (-3.6, -26.2, -2.5, "chair_gold"), (3.6, -26.2, 2.5, "chair_navy")]:
         add_chair(b_l2, lu, lv, z2, yaw=yw, mat_seat=mk, style="lounge")
     b_l2.cylinder_z(0.0, -28.0, z2 + 0.42, z2 + 0.47, 0.72, "walnut", segs=22)
     b_l2.cylinder_z(0.0, -28.0, z2, z2 + 0.42, 0.045, "gold_brass", segs=10, cap_bot=False, cap_top=False)
-    b_l2.sign_on_wall("+U", -9.60, -29.5, z2 + 1.75, 2.10, 1.38, "HCRN_Art_Crest", frame_mat="gold_brass")
+    # Mount JMHC HONORS HALL Crest strictly on SOLID South brick pier / North partition (ZERO window overhang!)
+    b_l2.sign_on_wall("-V", 0.0, -16.30, z2 + 1.75, 2.10, 1.38, "HCRN_Art_Crest", frame_mat="gold_brass")
+    add_baseboard(b_l2, "V", -35.05, -9.5, -5.5, z2, "walnut", side=1)
+    add_baseboard(b_l2, "V", -35.05,  5.5,  9.5, z2, "walnut", side=1)
     add_indoor_plant(b_l2, -7.8, -33.2, z2, height=1.55, seed=973)
     add_indoor_plant(b_l2,  7.8, -33.2, z2, height=1.55, seed=974)
-    add_linear_led(b_l2_ceil, col, root, "L_Music_1", -3.0, -29.5, Z_L2_CEIL, 4.8, "V", 360.0)
-    add_linear_led(b_l2_ceil, col, root, "L_Music_2",  3.0, -29.5, Z_L2_CEIL, 4.8, "V", 360.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Music_1", -3.0, -29.5, Z_L2_CEIL, 4.8, "V", 380.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Music_2",  3.0, -29.5, Z_L2_CEIL, 4.8, "V", 380.0)
 
     # 3. L2 NW & SW Residential Wing Living-Learning Double Suites (int_11 & plan_02!)
     for (v_cor, v_s0, v_s1, v_n0, v_n1, is_nw) in [
@@ -173,30 +184,46 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
             build_partition(b_l2, "U", pu, v_cor + 1.15, v_n1, z2 + 0.02, Z_L2_CEIL - 0.02)
         for ra, rb in [(-35.6, -30.55), (-30.25, -25.15), (-24.85, -19.75), (-19.45, -14.25)]:
             _add_dorm_double_room(b_l2, ra, rb, v_s0, v_s1, z2, facing_v=-1)
-            _add_dorm_double_room(b_l2, ra, rb, v_n0, v_n1, z2, facing_v=1)
-        add_linear_led(b_l2_ceil, col, root, f"L_Dorm_{'NW' if is_nw else 'SW'}1", -27.8, v_n0 + 2.4, Z_L2_CEIL, 2.8, "U", 320.0)
+            # Showcase int_11 room (-30.25..-25.15 NW) places wardrobe cleanly clear of camera right foreground!
+            _add_dorm_double_room(b_l2, ra, rb, v_n0, v_n1, z2, facing_v=1, put_wardrobe=not (is_nw and ra == -30.25))
+        add_linear_led(b_l2_ceil, col, root, f"L_Dorm_{'NW' if is_nw else 'SW'}1", -27.8, v_n0 + 2.4, Z_L2_CEIL, 2.8, "U", 360.0)
         add_linear_led(b_l2_ceil, col, root, f"L_Dorm_{'NW' if is_nw else 'SW'}2", -25.0, v_cor, Z_L2_CEIL, 6.0, "U", 280.0)
     b_l2.sign_on_wall("-U", -25.25, 34.6, z2 + 1.75, 1.80, 1.18, "HCRN_Art_Houses", frame_mat="gold_brass")
+    add_baseboard(b_l2, "U", -25.10, 32.1, 37.2, z2, "walnut", side=-1)
+    add_baseboard(b_l2, "U", -30.30, 32.1, 37.2, z2, "walnut", side=1)
+    # Furnish BOTH 45-degree NW & SW Wing Tips on Level 2 (100% populated plan_02!)
+    for (cu_t, cv_t, yw_t) in [(-42.5, 22.8, -math.pi * 0.25), (-42.5, -17.2, math.pi * 0.25)]:
+        add_sofa(b_l2, cu_t - 1.5, cv_t + 1.5, z2, length=2.20, yaw=yw_t, mat="sofa_charcoal", pillow_a="chair_gold", pillow_b="chair_navy")
+        b_l2.cylinder_z(cu_t + 1.4, cv_t - 1.2, z2 + 0.72, z2 + 0.77, 0.68, "oak_floor", segs=20)
+        b_l2.cylinder_z(cu_t + 1.4, cv_t - 1.2, z2, z2 + 0.72, 0.042, "bronze_dark", segs=10, cap_bot=False, cap_top=False)
+        add_chair(b_l2, cu_t + 0.4, cv_t - 1.2, z2, yaw=-math.pi * 0.5, mat_seat="chair_gold", style="dining")
+        add_chair(b_l2, cu_t + 2.4, cv_t - 1.2, z2, yaw= math.pi * 0.5, mat_seat="chair_navy", style="dining")
 
     # =======================================================================
-    # LEVEL 3 (Z = 7.50..10.52 m): FULL EAST SPINE ABOVE HONORS HALL + EAST TOWER LOUNGE (int_12, plan_03!)
+    # LEVEL 3 (Z = 7.50..10.52 m): FULLY PARTITIONED DORM SUITES + EAST TOWER LOUNGE (int_12, plan_03!)
     # =======================================================================
     z3 = Z_L3_TOP
     b_l3.box( -9.75,   9.75, -35.20,  40.80, Z_L3, z3, "res_carpet")
-    b_l3.box(  9.78,  10.22,  15.70,  25.80, Z_L3, z3, "oak_floor")   # Walk-in East Glass-Bay Alcove (clear of spandrel!)
-    b_l3.box(  9.78,  10.22, -20.20, -10.10, Z_L3, z3, "oak_floor")
+    b_l3.box(  9.78,  10.22,  20.85,  30.95, Z_L3, z3, "oak_floor")   # Walk-in East North Glass-Bay Alcove!
+    b_l3.box(  9.78,  10.22,  -4.80,   5.30, Z_L3, z3, "oak_floor")   # Walk-in East Center Glass-Bay Alcove!
+    b_l3.box(  9.78,  10.22, -25.35, -15.25, Z_L3, z3, "oak_floor")   # Walk-in East South Glass-Bay Alcove!
     b_l3.box(-35.90,  -9.82,  24.60,  37.45, Z_L3, z3, "oak_floor")
     b_l3.box(-35.90,  -9.82, -31.85, -19.00, Z_L3, z3, "oak_floor")
-    b_l3.rbox(-43.6,  22.0, 12.2, 10.6, Z_L3, z3, -math.pi * 0.25, "oak_floor")
-    b_l3.rbox(-43.6, -16.4, 12.2, 10.6, Z_L3, z3,  math.pi * 0.25, "oak_floor")
+    b_l3.poly_slab(NW_ELBOW_UV, Z_L3, z3, "oak_floor")
+    b_l3.poly_slab(SW_ELBOW_UV, Z_L3, z3, "oak_floor")
     b_l3_ceil.box( -9.75,   9.75, -35.20,  40.80, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
-    b_l3_ceil.box(  9.78,  10.22,  15.70,  25.80, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
+    b_l3_ceil.box(  9.78,  10.22,  20.85,  30.95, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
     b_l3_ceil.box(-35.90,  -9.82,  24.60,  37.45, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
     b_l3_ceil.box(-35.90,  -9.82, -31.85, -19.00, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
+    b_l3_ceil.poly_slab(NW_ELBOW_UV, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
+    b_l3_ceil.poly_slab(SW_ELBOW_UV, Z_L3_CEIL, Z_L3_CEIL + 0.12, "wall_white")
 
-    # L3 East Projecting Glass-Bay Tower Social Lounge (u=-4..+10.2, v=+15.0..+26.5, int_12!)
+    # L3 East Spine Partition Wall + Individual Dorm Suite Dividers & Doorways (ZERO open-barrack beds in plan_03!)
     build_partition(b_l3, "U", -3.20, -34.8, 40.2, z3 + 0.02, Z_L3_CEIL - 0.02,
-                    doors=[(-24.0, -22.2), (-6.0, -4.2), (18.5, 22.5), (32.0, 33.8)])
+                    doors=[(-30.0, -28.8), (-20.0, -18.8), (-10.0, -8.8), (0.0, 1.2), (8.0, 9.2), (18.5, 22.5), (30.0, 31.2)])
+    for dv_p in (-25.8, -15.8, -5.8, 4.2, 12.2, 27.0, 34.4):
+        build_partition(b_l3, "V", dv_p, -9.65, -3.35, z3 + 0.02, Z_L3_CEIL - 0.02)
+    # L3 East Projecting Glass-Bay Tower Social Lounge (int_12, richly brightened!)
     add_sofa(b_l3, 5.2, 18.2, z3, length=2.60, yaw=0.25, mat="sofa_charcoal", pillow_a="chair_gold", pillow_b="chair_navy")
     add_sofa(b_l3, 5.2, 23.4, z3, length=2.60, yaw=math.pi - 0.25, mat="sofa_slate", pillow_a="chair_gold", pillow_b="chair_teal")
     b_l3.cylinder_z(5.2, 20.8, z3 + 0.42, z3 + 0.47, 0.74, "walnut", segs=22)
@@ -206,7 +233,6 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
         b_l3.cylinder_z(9.3, lv, z3, z3 + 0.72, 0.042, "bronze_dark", segs=10, cap_bot=False, cap_top=False)
         add_chair(b_l3, 8.35, lv, z3, yaw=-math.pi * 0.5, mat_seat="chair_gold", style="lounge")
     b_l3.sign_on_wall("+U", -3.10, 20.8, z3 + 1.80, 2.20, 1.46, "HCRN_Art_Houses", frame_mat="gold_brass")
-    # Flanking Study Pod Tables & Floor Lamps in L3 East Tower Social Lounge (int_12!)
     for lv_s in (14.8, 26.6):
         b_l3.box(3.8, 6.6, lv_s - 0.6, lv_s + 0.6, z3 + 0.72, z3 + 0.77, "oak_floor")
         for lu in (4.0, 6.4):
@@ -214,18 +240,31 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
                 b_l3.cylinder_z(lu, lv, z3, z3 + 0.72, 0.022, "bronze_dark", segs=8, cap_bot=False, cap_top=False)
         add_chair(b_l3, 4.6, lv_s - 1.0, z3, yaw=0.0, mat_seat="chair_navy", style="dining")
         add_chair(b_l3, 5.8, lv_s + 1.0, z3, yaw=math.pi, mat_seat="chair_gold", style="dining")
-    add_indoor_plant(b_l3, 9.8, 16.4, z3, height=1.55, seed=981)
-    add_indoor_plant(b_l3, 9.8, 25.1, z3, height=1.55, seed=982)
+    add_indoor_plant(b_l3, 9.5, 16.4, z3, height=1.55, seed=981)
+    add_indoor_plant(b_l3, 9.5, 25.1, z3, height=1.55, seed=982)
     add_baseboard(b_l3, "U", -3.12, 15.0, 18.4, z3, "walnut", side=1)
     add_baseboard(b_l3, "U", -3.12, 22.6, 26.5, z3, "walnut", side=1)
-    add_linear_led(b_l3_ceil, col, root, "L_L3E_1", 3.5, 20.8, Z_L3_CEIL, 5.2, "V", 360.0)
-    add_linear_led(b_l3_ceil, col, root, "L_L3E_2", 8.0, 20.8, Z_L3_CEIL, 5.2, "V", 360.0)
-    # Populate L3 Residential Suites along East Spine & NW/SW Wings (100% populated plan_03!)
-    for va, vb in [(-32.0, -26.5), (-22.0, -16.5), (-12.0, -6.5), (-2.0, 3.5), (6.0, 11.5), (28.0, 33.5)]:
+    add_linear_led(b_l3_ceil, col, root, "L_L3E_1", 3.5, 20.8, Z_L3_CEIL, 5.2, "V", 480.0)
+    add_linear_led(b_l3_ceil, col, root, "L_L3E_2", 8.0, 20.8, Z_L3_CEIL, 5.2, "V", 480.0)
+    add_area_light(col, root, "L_L3E_Fill", 5.5, 20.8, z3 + 2.20, 6.0, 6.0, 260.0)
+    # Populate enclosed L3 Residential Suites along East Spine & partitioned NW/SW Wings + 45-deg wing tips (plan_03!)
+    for va, vb in [(-32.0, -26.2), (-22.0, -16.2), (-12.0, -6.2), (-2.0, 3.8), (6.0, 11.8), (27.6, 33.8)]:
         _add_dorm_double_room(b_l3, -9.5, -3.45, va, vb, z3, facing_v=1)
-    for ra, rb in [(-35.6, -30.55), (-30.25, -25.15), (-24.85, -19.75)]:
-        _add_dorm_double_room(b_l3, ra, rb, 32.0, 37.3, z3, facing_v=1)
-        _add_dorm_double_room(b_l3, ra, rb, -31.7, -26.4, z3, facing_v=-1)
+    for (v_cor, v_s0, v_s1, v_n0, v_n1) in [(31.0, 24.7, 30.0, 32.0, 37.3), (-25.4, -31.7, -26.4, -24.4, -19.1)]:
+        build_partition(b_l3, "V", v_cor - 1.0, -35.7, -14.1, z3 + 0.02, Z_L3_CEIL - 0.02, doors=[(-32.2, -31.0), (-26.8, -25.6), (-21.4, -20.2)])
+        build_partition(b_l3, "V", v_cor + 1.0, -35.7, -14.1, z3 + 0.02, Z_L3_CEIL - 0.02, doors=[(-32.2, -31.0), (-26.8, -25.6), (-21.4, -20.2)])
+        for pu in (-30.4, -25.0, -19.6):
+            build_partition(b_l3, "U", pu, v_s0, v_cor - 1.15, z3 + 0.02, Z_L3_CEIL - 0.02)
+            build_partition(b_l3, "U", pu, v_cor + 1.15, v_n1, z3 + 0.02, Z_L3_CEIL - 0.02)
+        for ra, rb in [(-35.6, -30.55), (-30.25, -25.15), (-24.85, -19.75)]:
+            _add_dorm_double_room(b_l3, ra, rb, v_s0, v_s1, z3, facing_v=-1)
+            _add_dorm_double_room(b_l3, ra, rb, v_n0, v_n1, z3, facing_v=1)
+    for (cu_t, cv_t, yw_t) in [(-42.5, 22.8, -math.pi * 0.25), (-42.5, -17.2, math.pi * 0.25)]:
+        add_sofa(b_l3, cu_t - 1.5, cv_t + 1.5, z3, length=2.20, yaw=yw_t, mat="sofa_slate", pillow_a="chair_gold", pillow_b="chair_teal")
+        b_l3.cylinder_z(cu_t + 1.4, cv_t - 1.2, z3 + 0.72, z3 + 0.77, 0.68, "oak_floor", segs=20)
+        b_l3.cylinder_z(cu_t + 1.4, cv_t - 1.2, z3, z3 + 0.72, 0.042, "bronze_dark", segs=10, cap_bot=False, cap_top=False)
+        add_chair(b_l3, cu_t + 0.4, cv_t - 1.2, z3, yaw=-math.pi * 0.5, mat_seat="chair_gold", style="dining")
+        add_chair(b_l3, cu_t + 2.4, cv_t - 1.2, z3, yaw= math.pi * 0.5, mat_seat="chair_navy", style="dining")
 
     # =======================================================================
     # LEVELS 4, 5 & 6 (5 stories in NW/SW wings, 6 stories in East Spine!)
@@ -234,10 +273,10 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
         b_upper.box(-9.75, 9.75, -35.20, 40.80, z_fl, z_t, "res_carpet")
         b_upper.box(-9.75, 9.75, -35.20, 40.80, z_cl, z_cl + 0.12, "wall_white")
         build_partition(b_upper, "U", -3.20, -34.8, 40.2, z_t + 0.02, z_cl - 0.02, doors=[(-10.0, -8.2), (18.0, 19.8)])
-        if fl_idx < 2:  # Levels 4 & 5 also span NW & SW 5-story residential wings!
+        if fl_idx < 2:  # Levels 4 & 5 also span NW & SW 5-story residential wings (strictly inset polygons!)
             b_upper.box(-35.90, -9.82,  24.60,  37.45, z_fl, z_t, "oak_floor")
             b_upper.box(-35.90, -9.82, -31.85, -19.00, z_fl, z_t, "oak_floor")
             b_upper.box(-35.90, -9.82,  24.60,  37.45, z_cl, z_cl + 0.12, "wall_white")
             b_upper.box(-35.90, -9.82, -31.85, -19.00, z_cl, z_cl + 0.12, "wall_white")
-            b_upper.rbox(-43.6,  22.0, 12.2, 10.6, z_fl, z_t, -math.pi * 0.25, "oak_floor")
-            b_upper.rbox(-43.6, -16.4, 12.2, 10.6, z_fl, z_t,  math.pi * 0.25, "oak_floor")
+            b_upper.poly_slab(NW_ELBOW_UV, z_fl, z_t, "oak_floor")
+            b_upper.poly_slab(SW_ELBOW_UV, z_fl, z_t, "oak_floor")

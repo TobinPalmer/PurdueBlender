@@ -144,7 +144,7 @@ def _check_blocked_glazing(mesh_objs):
     blocked = []
     for fi, c, n in glass_panes:
         for sgn, tag in ((1.0, "out"), (-1.0, "in")):
-            hit, _, _, dist = bvh.ray_cast(c + n * (sgn * 0.04), n * sgn, 0.35)
+            hit, _, _, dist = bvh.ray_cast(c + n * (sgn * 0.04), n * sgn, 0.60)
             if hit is not None:
                 blocked.append({"pane": fi, "dir": tag, "dist": round(dist, 3), "pos": [round(c.x, 2), round(c.y, 2), round(c.z, 2)]})
     bm_solid.free()
@@ -325,11 +325,11 @@ def get_camera_specs():
         ("int_04_north_reception_entry",   ( -7.8,  38.2,  2.0), (  4.5,  29.5,  1.6), 18, "INT", 1280, 720),
         ("int_05_active_learning_studio",  (-16.5,  26.2,  2.0), (-34.5,  31.2,  1.8), 18, "INT", 1280, 720),
         ("int_06_teaching_kitchen_cafe",   (-15.2, -29.8,  1.9), (-23.8, -24.5,  1.4), 18, "INT", 1280, 720),
-        ("int_07_ada_restroom_l1",         (-31.8, -20.8,  1.6), (-29.8, -28.8,  1.2), 14, "INT", 1280, 720),
+        ("int_07_ada_restroom_l1",         (-31.2, -23.4,  1.56),(-31.0, -28.6,  1.05), 13, "INT", 1280, 720),
         ("int_08_deans_suite_advising",    (  7.5, -33.2,  1.9), ( -4.5, -24.5,  1.5), 18, "INT", 1280, 720),
-        ("int_09_l2_north_glass_lounge",   ( -7.8,  28.2,  5.8), (  2.2,  39.5,  5.5), 18, "INT", 1280, 720),
+        ("int_09_l2_north_glass_lounge",   ( -7.8,  28.2,  5.8), (  1.5,  40.2,  5.5), 18, "INT", 1280, 720),
         ("int_10_l2_music_reading_piano",  (  5.8, -24.2,  5.6), ( -1.2, -34.2,  5.1), 18, "INT", 1280, 720),
-        ("int_11_l2_honors_dorm_suite",    (-29.8,  32.3,  5.6), (-26.2,  36.4,  5.0), 15, "INT", 1280, 720),
+        ("int_11_l2_honors_dorm_suite",    (-29.9,  32.3,  5.6), (-26.8,  36.2,  4.9), 15, "INT", 1280, 720),
         ("int_12_l3_east_tower_lounge",    ( -1.8,  15.5,  9.2), (  8.5,  22.5,  8.8), 18, "INT", 1280, 720),
         # --- UNCROPPED FLOORPLAN CUTAWAYS (3 views: L1, L2, L3!) ---
         ("plan_01_level1_cutaway",         (-22.0,   2.0, 140.0),(-22.0,   2.0,  0.5),122, "PLAN_L1", 1280, 900),

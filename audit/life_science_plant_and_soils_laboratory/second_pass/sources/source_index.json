@@ -1,0 +1,90 @@
+{
+  "building_id": "life_science_plant_and_soils_laboratory",
+  "count": 21,
+  "files": {
+    "esri_z19_lsps.jpg": {
+      "bytes": 250177,
+      "sha256": "aa7bf99b5cc1a11d190f67528d4af2eb766e0aac1514d2217a9a5a65990e0eeb"
+    },
+    "gis_footprint_overlay.jpg": {
+      "bytes": 237078,
+      "sha256": "3a7b477373bb3abd3cd0f32642e8854b69fb31726d4842c08ba91f398e22400c"
+    },
+    "gsv_panos_discovered.json": {
+      "bytes": 1580,
+      "sha256": "a543d1b76fd350c6be1a46aa101b6f5784d8f898ece0112ebf8b9a7ce69c32c1"
+    },
+    "in2018_29951880_12_ndhm.tif": {
+      "bytes": 3325507,
+      "sha256": "f60f43b8f97515fe34b50d1c4b1417d3c5be1bbbc2ad41206ea5bbc092855f7d"
+    },
+    "indiana_2023_ortho_lsps.jpg": {
+      "bytes": 130174,
+      "sha256": "0344684a70131ec377e0f8c5b5d63da1c23cf0b2d46e4d4b0e3303460c3353b3"
+    },
+    "lidar_ndhm_heights.json": {
+      "bytes": 1286,
+      "sha256": "08c3dadde9f5d06eec4f6792ef866c35032a2c60a74b26b28abc341a8f4e44b4"
+    },
+    "lsps_frame.json": {
+      "bytes": 2407,
+      "sha256": "5bc1130092f313827c02eafa8aaf035ac8ec2d0f2f55afab83a2bce35f1ef7fc"
+    },
+    "ndhm_lsps_heatmap.png": {
+      "bytes": 9557,
+      "sha256": "3830ddfc9f23840302517f98bcfb7e7b5a02d5193009a0ae02feb37be894f0d7"
+    },
+    "purdue_gis_lsps.json": {
+      "bytes": 9317,
+      "sha256": "211666b29dd4997d4d4e9bd6d62bdf22027d02654504ade142470a2e4de53485"
+    },
+    "sv_01_west_russell_north_wide.jpg": {
+      "bytes": 120622,
+      "sha256": "f0084b7eaaee6713b2e72b72ac4465a4a77a84c71c70a24c8582726db56d0521"
+    },
+    "sv_01_west_russell_north_zoom.jpg": {
+      "bytes": 71281,
+      "sha256": "de32d71563993836c16a43726efddfcfa20cd75ce808142084021215c0a6c2f1"
+    },
+    "sv_02_west_russell_mid_wide.jpg": {
+      "bytes": 124612,
+      "sha256": "d30c9257184261e672cf293b98e6725e2cb5836693ddee703aec7a12f18c87d0"
+    },
+    "sv_02_west_russell_mid_zoom.jpg": {
+      "bytes": 109276,
+      "sha256": "802afe6c53745dbec4821975e3d04a566b509408569c9286a24b26fcbccff25e"
+    },
+    "sv_03_west_russell_south_wide.jpg": {
+      "bytes": 133130,
+      "sha256": "f7413b0ada69ca0404a13f766f63c97a4cf8d26ded5113a5707fd077b73bdbf7"
+    },
+    "sv_03_west_russell_south_zoom.jpg": {
+      "bytes": 163253,
+      "sha256": "55c367e40bd450f82ecd0c969a99d3b56c896e1b79ca5c473d3f0765666aca3b"
+    },
+    "sv_04_nw_russell_bridge_wide.jpg": {
+      "bytes": 175003,
+      "sha256": "046a7ad26650b180c0ec4f5bb03e5a5b53531ea1958c5e52afa6514b60715035"
+    },
+    "sv_04_nw_russell_bridge_zoom.jpg": {
+      "bytes": 139422,
+      "sha256": "57190e500d695af2fed728ed554b9d2ee944c179a85bc04f395cea0574d21c02"
+    },
+    "sv_05_east_service_n_wide.jpg": {
+      "bytes": 218673,
+      "sha256": "00853c296c791f71e52882b30908e20f64ee74521e1187c7cff5619c556e0824"
+    },
+    "sv_05_east_service_n_zoom.jpg": {
+      "bytes": 201513,
+      "sha256": "333d036bffd759f601df66d8975d8a0a9f610183ddab273d36b8fc6580665f9c"
+    },
+    "sv_06_east_service_s_wide.jpg": {
+      "bytes": 178452,
+      "sha256": "4ed115d5d97b5899983480bcae482b952ec0552e6da019aa2e27d04a83958aa7"
+    },
+    "sv_06_east_service_s_zoom.jpg": {
+      "bytes": 183844,
+      "sha256": "8131e06dfbf627e6989046353f99e197b98b65c3a32bc5f35d0a38a325cc7692"
+    }
+  }
+}
