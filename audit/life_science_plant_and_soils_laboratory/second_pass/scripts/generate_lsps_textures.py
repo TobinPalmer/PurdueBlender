@@ -159,18 +159,18 @@ def make_signage_and_displays():
     dr.line([(90, 172), (1110, 172)], fill=(206, 170, 58, 255), width=5)
     rows_d = [
         ("LEVEL 1  |  RM 101", "Plant & Pest Diagnostic Laboratory (PPDL)"),
-        ("LEVEL 1  |  RM 110", "Agronomy Forced-Air Sample Drying Suite (15 Units)"),
+        ("LEVEL 1  |  RM 110", "Agronomy Sample Drying Suite (15 Dryers)"),
         ("LEVEL 1  |  RM 120", "Soil Grinding, Sieving & Dust-Arrester Lab"),
         ("LEVEL 1  |  RM 130", "Soil Chemistry & ICP-OES Spectroscopy Lab"),
-        ("LEVEL 1  |  SOUTH",  "Life Science Ranges Greenhouse Headhouse Link"),
-        ("LEVEL 2  |  RM 201", "Plant Genetics & Controlled Growth Chambers"),
-        ("LEVEL 2  |  RM 220", "Agronomy Seminar Room & Lilly Hall Skybridge"),
-        ("BASEMENT |  RM B10", "Walk-In Climate-Controlled Seed Storage Vault"),
+        ("LEVEL 1  |  SOUTH",  "Life Science Ranges Greenhouse Link"),
+        ("LEVEL 2  |  RM 201", "Plant Genetics & Conviron Growth Chambers"),
+        ("LEVEL 2  |  RM 220", "Agronomy Seminar Room & Lilly Skybridge"),
+        ("BASEMENT |  RM B10", "Walk-In Climate-Controlled Seed Vault"),
     ]
     for i, (k, v) in enumerate(rows_d):
         y = 240 + i * 76
-        dr.text((90, y), k, fill=(232, 194, 72, 255), font=fnt(28, "sans"))
-        dr.text((430, y), v, fill=(240, 240, 236, 255), font=fnt(28, "sans"))
+        dr.text((86, y), k, fill=(232, 194, 72, 255), font=fnt(24, "sans"))
+        dr.text((370, y), v, fill=(240, 240, 236, 255), font=fnt(24, "sans"))
     save_ss(im, "lsps_directory.png")
 
     # 13. Room 101 PPDL Diagnostic Reference Wall Chart (Plant Pathology & Entomology)
@@ -201,7 +201,7 @@ def make_signage_and_displays():
     # Bar chart & spectral plot graphic
     dr.rectangle([90, 210, 760, 790], fill=(26, 38, 56, 255), outline=(92, 118, 152, 255), width=4)
     dr.text((425, 255), "ROOT BIOMASS vs. SOIL NITROGEN", fill=(226, 234, 242, 255), font=fnt(28, "sans"), anchor="mm")
-    bars = [260, 340, 410, 390, 450, 480]
+    bars = [210, 275, 330, 315, 365, 395]
     for i, bh in enumerate(bars):
         bx = 160 + i * 95
         dr.rectangle([bx, 740 - bh, bx + 56, 740], fill=(74, 184, 108, 255) if i % 2 == 0 else (218, 178, 56, 255))
@@ -298,7 +298,25 @@ def make_signage_and_displays():
         dr.text((80, 205 + i * 112), ln, fill=(38, 42, 48, 255), font=fnt(32, "sans"))
     save_ss(im, "lsps_whiteboard.png")
 
+    # 21. Forced-Air Sample Drying Protocol Poster (Room 110 Sample Drying Suite)
+    im = Image.new("RGBA", (1200, 760), (246, 247, 243, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([16, 16, 1184, 744], outline=(34, 78, 48, 255), width=12)
+    dr.rectangle([16, 16, 1184, 140], fill=(32, 72, 44, 255))
+    dr.text((600, 78), "FORCED-AIR SAMPLE DRYING PROTOCOL  •  RM 110", fill=(238, 202, 78, 255), font=fnt(36, "sans"), anchor="mm")
+    for idx, (tag, desc) in enumerate([
+        ("1. FORAGE & TISSUE",   "Dry at 60 °C for 48–72 hrs until constant mass"),
+        ("2. GRAIN & SOIL",      "Dry at 70 °C in barcoded stainless mesh trays"),
+        ("3. AIRFLOW CLEARANCE", "Keep upper & lower intake louvers unobstructed"),
+        ("4. LOGGING & SAFETY",  "Record oven ID (#1–#15), lot code & tare weight"),
+    ]):
+        yy = 210 + idx * 124
+        dr.rectangle([62, yy - 24, 1138, yy + 74], fill=(235, 240, 234, 255), outline=(146, 166, 150, 255), width=3)
+        dr.text((88, yy + 25), tag, fill=(32, 76, 44, 255), font=fnt(26, "sans"), anchor="lm")
+        dr.text((430, yy + 25), desc, fill=(36, 40, 38, 255), font=fnt(25, "sans"), anchor="lm")
+    save_ss(im, "lsps_drying_protocol.png")
+
 if __name__ == "__main__":
     make_materials_textures()
     make_signage_and_displays()
-    print(f"Generated 20 LSPS RGBA textures in {TEX_DIR}")
+    print(f"Generated 21 LSPS RGBA textures in {TEX_DIR}")

@@ -74,29 +74,33 @@ def add_lsps_bath(ms, mf, s0, s1, d0, d1, z0, z1, n_sinks=3, lights_col=None, ro
         mf.cyl_z(sx_p, sy_p, ztop, ztop + 0.11, 0.024, 0.020, segs=10, mk="stainless")
         cur = dc + 0.24
     mf.box(vx0 - 0.02, vx1, cur, vy1 + 0.02, zt, ztop, "limestone")
-    # Mirror + Linear LED Bar + Stainless Towel Dispenser & Open-Chute Bin on East wall
+    # Mirror + Linear LED Bar + Stainless Towel Dispenser & Prominently Visible Open-Chute Stainless Waste Bin on East wall
     mf.box(s1 - 0.11, s1 - 0.08, vy0 + 0.04, vy1 - 0.04, z0 + 1.05, z0 + 1.98, "walnut")
     mf.box(s1 - 0.12, s1 - 0.11, vy0 + 0.12, vy1 - 0.12, z0 + 1.12, z0 + 1.91, "mirror")
     mf.box(s1 - 0.16, s1 - 0.08, vy0 + 0.18, vy1 - 0.18, z0 + 2.04, z0 + 2.12, "led_cool")
-    mf.box(s1 - 0.20, s1 - 0.08, vy1 + 0.16, vy1 + 0.56, z0 + 1.18, z0 + 1.60, "stainless")
-    mf.box(s1 - 0.34, s1 - 0.09, vy1 + 0.18, vy1 + 0.54, z0 + 0.012, z0 + 0.62, "stainless")
-    mf.box(s1 - 0.30, s1 - 0.13, vy1 + 0.22, vy1 + 0.50, z0 + 0.62, z0 + 0.635, "charcoal")
-    # Open-View ADA Toilet on mid-West tile wall (d0+1.95) w/ 3D porcelain toilet, Sloan chrome flushometer, bilateral grab bars,
-    # TP dispenser & cleanly butt-jointed floor-anchored charcoal privacy partition w/ chrome floor shoe & headrail (0 SAT overlaps!)
+    mf.box(s1 - 0.20, s1 - 0.08, vy1 + 0.16, vy1 + 0.56, z0 + 1.08, z0 + 1.50, "stainless")
+    mf.box(s1 - 0.36, s1 - 0.08, vy1 + 0.16, vy1 + 0.56, z0 + 0.012, z0 + 0.66, "stainless")
+    mf.box(s1 - 0.32, s1 - 0.12, vy1 + 0.20, vy1 + 0.52, z0 + 0.66, z0 + 0.675, "charcoal")
+    # Grounded Commercial ADA Flush-Valve Porcelain Toilet on West tile wall (zero floating tank!) + Chrome Sloan Flushometer,
+    # bilateral grab bars, TP dispenser & cleanly butt-jointed floor-anchored charcoal privacy partition w/ chrome shoe & headrail!
     mf.box(s0 + 0.08, s0 + 1.20, d0 + 2.72, d0 + 2.78, z0 + 0.24, z0 + 2.02, "charcoal")
     mf.box(s0 + 1.20, s0 + 1.34, d0 + 2.70, d0 + 2.80, z0 + 0.12, z0 + 2.06, "charcoal")
     mf.box(s0 + 1.19, s0 + 1.35, d0 + 2.69, d0 + 2.81, z0 + 0.012, z0 + 0.12, "chrome")
     mf.box(s0 + 0.08, s0 + 1.20, d0 + 2.72, d0 + 2.78, z0 + 2.02, z0 + 2.08, "chrome")
     td = d0 + 1.98
-    tx, ty = A_FRM.xy(s0 + 0.62, td)
-    mf.box(s0 + 0.10, s0 + 0.34, td - 0.24, td + 0.24, z0 + 0.44, z0 + 0.92, "porcelain")
-    mf.cyl_z(*A_FRM.xy(s0 + 0.38, td), z0 + 0.72, z0 + 0.96, 0.022, 0.022, segs=10, mk="chrome")
-    mf.cyl_z(tx, ty, z0 + 0.012, z0 + 0.42, 0.15, 0.20, segs=18, mk="porcelain")
-    mf.cyl_z(tx, ty, z0 + 0.42, z0 + 0.46, 0.20, 0.20, segs=18, mk="porcelain")
+    tx, ty = A_FRM.xy(s0 + 0.50, td)
+    mf.box(s0 + 0.06, s0 + 0.34, td - 0.13, td + 0.13, z0 + 0.24, z0 + 0.44, "porcelain")
+    mf.cyl_z(tx, ty, z0 + 0.012, z0 + 0.42, 0.14, 0.19, segs=18, mk="porcelain")
+    mf.cyl_z(tx, ty, z0 + 0.42, z0 + 0.46, 0.195, 0.195, segs=18, mk="porcelain")
+    mf.cyl_z(*A_FRM.xy(s0 + 0.20, td), z0 + 0.44, z0 + 0.80, 0.022, 0.022, segs=12, mk="chrome")
+    mf.cyl_z(*A_FRM.xy(s0 + 0.20, td), z0 + 0.80, z0 + 0.86, 0.036, 0.032, segs=12, mk="chrome")
+    mf.cyl_axis(A_FRM.pt(s0 + 0.06, td, z0 + 0.72), A_FRM.pt(s0 + 0.175, td, z0 + 0.72), 0.016, "chrome", segs=10)
+    mf.cyl_axis(A_FRM.pt(s0 + 0.20, td + 0.025, z0 + 0.72), A_FRM.pt(s0 + 0.20, td + 0.14, z0 + 0.72), 0.011, "chrome", segs=8)
     mf.cyl_axis(A_FRM.pt(s0 + 0.14, d0 + 2.62, z0 + 0.88), A_FRM.pt(s0 + 1.18, d0 + 2.62, z0 + 0.88), 0.019, "chrome", segs=10)
     mf.cyl_axis(A_FRM.pt(s0 + 0.14, d0 + 1.48, z0 + 0.88), A_FRM.pt(s0 + 0.14, d0 + 2.46, z0 + 0.88), 0.019, "chrome", segs=10)
     mf.box(s0 + 0.44, s0 + 0.64, d0 + 2.64, d0 + 2.72, z0 + 0.66, z0 + 0.80, "stainless")
     add_ceiling_troffer(mf, 0.5 * (s0 + s1), 0.5 * (d0 + d1), z1, length=1.10, width=0.45)
+    add_ceiling_troffer(mf, 0.5 * (s0 + s1), d1 - 1.35, z1, length=1.10, width=0.45)
     if lights_col:
         lx, ly = A_FRM.xy(0.5 * (s0 + s1), 0.5 * (d0 + d1))
         add_area_light(f"Light_Bath_{tag}", lights_col, root, lx, ly, z1 - 0.16, 2.2, 2.2, 240.0)
@@ -153,8 +157,14 @@ def build_interior_l1(ms, mf, lights_col, root):
     mf.art_panel(fr_dir, 0.25, 2.55, -0.05, 0.0, z0 + 1.20, z0 + 2.45, "-D", "tex_dir", "charcoal")
     add_potted_plant(mf, -29.2, 2.55, z0, seed=1950)
     add_potted_plant(mf, -23.6, 2.55, z0, seed=1951)
-    # Soil Core & Crop Specimen Glass Display Case along North Lobby wall (s=[-28.6..-24.4], d=[2.55..3.25])
-    mf.box(-28.6, -24.4, 2.55, 3.25, z0, z0 + 0.85, "walnut")
+    # Articulated Soil Core & Crop Specimen Museum Display Case along North Lobby wall (s=[-28.6..-24.4], d=[2.55..3.25])
+    mf.box(-28.54, -24.46, 2.62, 3.25, z0, z0 + 0.10, "charcoal")
+    mf.box(-28.6, -24.4, 2.55, 3.25, z0 + 0.10, z0 + 0.85, "walnut")
+    for k_p in range(4):
+        pa = -28.50 + k_p * 1.02; pb = pa + 0.92
+        mf.box(pa, pb, 2.532, 2.55, z0 + 0.18, z0 + 0.77, "oak_trim")
+        mf.box(pa + 0.07, pb - 0.07, 2.522, 2.532, z0 + 0.25, z0 + 0.70, "walnut")
+        mf.box(0.5*(pa+pb) - 0.10, 0.5*(pa+pb) + 0.10, 2.514, 2.522, z0 + 0.60, z0 + 0.64, "brass")
     mf.box(-28.6, -24.4, 2.55, 3.25, z0 + 0.85, z0 + 0.90, "limestone")
     for k, sx_c in enumerate((-27.8, -26.8, -25.8, -24.9)):
         wx, wy = A_FRM.xy(sx_c, 2.90)
@@ -201,13 +211,20 @@ def build_interior_l1(ms, mf, lights_col, root):
         add_sample_dryer(mf, -11.80 + i * 1.08, -5.92, z0, face="-D")
     for i in range(8):
         add_sample_dryer(mf, -13.30 + i * 1.08, -10.95, z0, face="+D")
-    # Rolling stainless grain-sample cart in center aisle between the two banks of forced-air dryers!
+    # Rolling stainless grain-sample cart w/ 4 caster wheels, lower utility shelf, push-handle & protocol sign on back wall!
     mf.box(-10.4, -8.6, -8.90, -8.10, z0 + 0.80, z0 + 0.85, "stainless")
+    mf.box(-10.26, -8.74, -8.78, -8.22, z0 + 0.26, z0 + 0.30, "stainless")
     for ox in (-10.3, -8.7):
         for oy in (-8.82, -8.18):
-            mf.box(ox - 0.025, ox + 0.025, oy - 0.025, oy + 0.025, z0, z0 + 0.80, "galv")
+            mf.cyl_z(*A_FRM.xy(ox, oy), z0, z0 + 0.09, 0.042, 0.042, segs=12, mk="charcoal")
+            mf.box(ox - 0.025, ox + 0.025, oy - 0.025, oy + 0.025, z0 + 0.09, z0 + 0.80, "galv")
+    mf.cyl_z(*A_FRM.xy(-10.36, -8.82), z0 + 0.85, z0 + 1.02, 0.014, 0.014, segs=8, mk="chrome")
+    mf.cyl_z(*A_FRM.xy(-10.36, -8.18), z0 + 0.85, z0 + 1.02, 0.014, 0.014, segs=8, mk="chrome")
+    mf.cyl_axis(A_FRM.pt(-10.36, -8.82, z0 + 1.02), A_FRM.pt(-10.36, -8.18, z0 + 1.02), 0.014, "chrome", segs=8)
     mf.box(-10.2, -9.5, -8.76, -8.24, z0 + 0.85, z0 + 1.18, "bin_gold")
     mf.box(-9.3, -8.8, -8.76, -8.24, z0 + 0.85, z0 + 1.18, "bin_green")
+    fr_dp = Frame2D(A_FRM.xy(-4.72, -7.2), A_FRM.xy(-4.72, -9.8))
+    mf.art_panel(fr_dp, 0.20, 2.40, -0.04, 0.0, z0 + 1.18, z0 + 2.42, "-D", "tex_dry_proto", "charcoal")
     for sx_t in (-11.5, -7.2): add_ceiling_troffer(mf, sx_t, -8.4, z1)
     lx, ly = A_FRM.xy(-9.4, -8.4)
     add_area_light("Light_Dryers_1F", lights_col, root, lx, ly, z1 - 0.18, 6.0, 3.5, 380.0)
@@ -243,10 +260,25 @@ def build_interior_l1(ms, mf, lights_col, root):
     add_lab_island(mf, 21.8, 28.8, 0.2, 1.6, z0, with_shelf=True, with_microscopes=True, with_monitors=False)
     add_fume_hood(mf, 23.3, 25.5, -6.30, -5.52, z0, z1)
     add_fume_hood(mf, 26.0, 28.2, -6.30, -5.52, z0, z1)
-    # Benchtop ICP-OES Soil Spectrometer + dual monitors facing South (-D) toward camera + reagent flasks + lab stools!
-    mf.box(24.4, 26.0, -9.55, -8.60, z0 + 0.91, z0 + 1.44, "enamel_wht")
-    mf.box(24.5, 25.9, -9.57, -9.55, z0 + 1.15, z0 + 1.38, "charcoal")
-    add_monitor(mf, 23.0, -9.15, z0 + 0.91, face="-D")
+    # Articulated Benchtop ICP-OES Soil Spectrometer (stepped chassis, dark LED panel, glowing plasma bay, autosampler vial rack & intake arm!)
+    mf.box(24.45, 26.05, -9.55, -8.60, z0 + 0.91, z0 + 1.14, "enamel_wht")
+    mf.box(25.10, 26.05, -9.55, -8.60, z0 + 1.14, z0 + 1.48, "enamel_wht")
+    mf.box(25.20, 25.95, -9.57, -9.55, z0 + 1.20, z0 + 1.42, "charcoal")
+    mf.box(25.26, 25.44, -9.58, -9.57, z0 + 1.34, z0 + 1.38, "foliage_lt")
+    mf.box(24.45, 25.10, -9.42, -8.60, z0 + 1.14, z0 + 1.42, "charcoal")
+    mf.box(24.64, 24.90, -9.44, -9.42, z0 + 1.22, z0 + 1.34, "led_cool")
+    mf.cyl_z(*A_FRM.xy(24.78, -8.95), z0 + 1.42, z0 + 1.58, 0.075, 0.075, segs=12, mk="stainless")
+    # Adjacent Autosampler Vial Rack (12 sample vials + stainless peristaltic intake arm!)
+    mf.box(23.62, 24.36, -9.48, -8.70, z0 + 0.91, z0 + 0.99, "stainless")
+    v_mats = ("bin_blue", "bin_gold", "bin_green")
+    for ix in range(4):
+        for iy in range(3):
+            vx_v = 23.74 + ix * 0.16; vy_v = -9.34 + iy * 0.22
+            mf.cyl_z(*A_FRM.xy(vx_v, vy_v), z0 + 0.99, z0 + 1.12, 0.028, 0.024, segs=10, mk=v_mats[(ix + iy) % 3])
+    mf.cyl_z(*A_FRM.xy(24.22, -8.78), z0 + 0.99, z0 + 1.32, 0.016, 0.016, segs=8, mk="chrome")
+    mf.cyl_axis(A_FRM.pt(24.22, -8.78, z0 + 1.32), A_FRM.pt(23.95, -9.12, z0 + 1.24), 0.012, "chrome", segs=8)
+    mf.cyl_axis(A_FRM.pt(24.22, -8.78, z0 + 1.32), A_FRM.pt(24.44, -9.00, z0 + 1.28), 0.012, "chrome", segs=8)
+    add_monitor(mf, 22.85, -9.15, z0 + 0.91, face="-D")
     add_monitor(mf, 27.4, -9.15, z0 + 0.91, face="-D")
     for k_f, (fx_f, mk_f) in enumerate([(22.1, "bin_blue"), (22.35, "bin_gold"), (28.1, "bin_green"), (28.35, "bin_blue")]):
         mf.cyl_z(*A_FRM.xy(fx_f, -9.35), z0 + 0.91, z0 + 1.14, 0.055, 0.025, segs=12, mk=mk_f)

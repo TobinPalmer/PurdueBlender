@@ -27,9 +27,25 @@ def build_site(mb):
     mb.box(-34.60, ms0, -4.10, -0.95, -0.02, 0.04, "concrete")          # entry sidewalk straight out from Bay #2 door
     mb.box(-34.60, -33.20, -12.90, 3.80, -0.02, 0.04, "concrete")       # West perimeter walk & curb
     mb.box(-33.20, ms0, -12.80, -4.10, -0.02, 0.03, "concrete")         # utility transformer gravel/concrete pad
-    # 2 Dark-Green Pad-Mounted Electrical Transformers + 6 Safety-Yellow Steel Bollards (exact sv_02!)
-    mb.box(-32.25, -31.15, -7.85, -6.75, 0.03, 1.38, "xfmr_green")
-    mb.box(-32.35, -31.15, -11.05, -9.45, 0.03, 1.18, "xfmr_green")
+    # 2 Articulated Dark-Green Pad-Mounted Utility Transformers (beveled lids, recessed door seams, latches, voltage plates & cooling fins!) + 6 Bollards
+    for s0_x, s1_x, d0_x, d1_x, hx_x in [(-32.25, -31.15, -7.85, -6.75, 1.38), (-32.35, -31.15, -11.05, -9.45, 1.18)]:
+        dc_x = 0.5 * (d0_x + d1_x)
+        mb.box(s0_x + 0.03, s1_x - 0.03, d0_x + 0.03, d1_x - 0.03, 0.03, 0.09, "charcoal")
+        mb.box(s0_x, s1_x, d0_x, d1_x, 0.09, hx_x - 0.072, "xfmr_green")
+        mb.box(s0_x + 0.015, s1_x - 0.015, d0_x + 0.015, d1_x - 0.015, hx_x - 0.072, hx_x - 0.056, "charcoal")
+        mb.box(s0_x - 0.025, s1_x + 0.025, d0_x - 0.025, d1_x + 0.025, hx_x - 0.056, hx_x, "xfmr_green")
+        # Twin recessed front access doors on West face + center seam + chrome latches + warning plate
+        mb.box(s0_x - 0.014, s0_x, d0_x + 0.06, dc_x - 0.012, 0.16, hx_x - 0.12, "xfmr_green")
+        mb.box(s0_x - 0.014, s0_x, dc_x + 0.012, d1_x - 0.06, 0.16, hx_x - 0.12, "xfmr_green")
+        mb.box(s0_x - 0.010, s0_x, dc_x - 0.012, dc_x + 0.012, 0.16, hx_x - 0.12, "charcoal")
+        mb.box(s0_x - 0.032, s0_x - 0.014, dc_x - 0.08, dc_x - 0.04, 0.62, 0.78, "chrome")
+        mb.box(s0_x - 0.032, s0_x - 0.014, dc_x + 0.04, dc_x + 0.08, 0.62, 0.78, "chrome")
+        mb.box(s0_x - 0.020, s0_x - 0.014, dc_x + 0.14, dc_x + 0.36, hx_x - 0.34, hx_x - 0.22, "bin_gold")
+        # Side vertical radiator cooling fins (North & South faces, strictly non-overlapping!)
+        for k_f in range(5):
+            fx_c = s0_x + 0.18 + k_f * ((s1_x - s0_x - 0.36) / 4.0)
+            mb.box(fx_c - 0.015, fx_c + 0.015, d0_x - 0.045, d0_x, 0.22, hx_x - 0.14, "xfmr_green")
+            mb.box(fx_c - 0.015, fx_c + 0.015, d1_x, d1_x + 0.045, 0.22, hx_x - 0.14, "xfmr_green")
     for bx, by in [(-32.70, -6.30), (-32.70, -8.35), (-32.70, -9.20), (-32.70, -11.55), (-31.50, -11.55), (-32.70, -12.40)]:
         wx, wy = A_FRM.xy(bx, by)
         mb.cyl_z(wx, wy, 0.03, 1.08, 0.068, 0.068, segs=12, mk="bollard_yel")

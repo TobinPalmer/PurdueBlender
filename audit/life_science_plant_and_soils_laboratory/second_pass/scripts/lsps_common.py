@@ -176,6 +176,7 @@ def build_materials():
         "tex_exit":     _tex_mat("LSPS_Tex_Exit", "lsps_exit_sign.png", rough=0.25, bump=0.0, use_uv=True, emit_str=1.20),
         "tex_art":      _tex_mat("LSPS_Tex_Art", "lsps_ag_art.png", rough=0.35, bump=0.0, use_uv=True),
         "tex_wb":       _tex_mat("LSPS_Tex_Whiteboard", "lsps_whiteboard.png", rough=0.22, bump=0.0, use_uv=True),
+        "tex_dry_proto":_tex_mat("LSPS_Tex_DryingProto", "lsps_drying_protocol.png", rough=0.30, bump=0.0, use_uv=True),
     }
 
 class MeshBuilder:
