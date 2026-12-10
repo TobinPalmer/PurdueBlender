@@ -31,7 +31,7 @@ def _lerp2(a, b, t):
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
 
 
-def _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, z_top, bands, wins, inner_mat="wall_white"):
+def _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, z_top, bands, wins, inner_mat="wall_white", inner_mat_l1=None):
     """Build watertight outer masonry/glass-bay facade + clean inner drywall w/ punched openings (0/0 SAT!)."""
     L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
     if L < 0.05:
@@ -78,7 +78,8 @@ def _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, z_top, bands, win
             mk = band_mat(zm)
             b_ext.face_uv([(oa[0], oa[1], za), (ob[0], ob[1], za), (ob[0], ob[1], zb), (oa[0], oa[1], zb)], mk)
             if zb <= Z_ROOF + 0.05:
-                b_int.face_uv([(ib[0], ib[1], za), (ia[0], ia[1], za), (ia[0], ia[1], zb), (ib[0], ib[1], zb)], inner_mat)
+                imat = inner_mat_l1 if (inner_mat_l1 and zb <= 4.65) else inner_mat
+                b_int.face_uv([(ib[0], ib[1], za), (ia[0], ia[1], za), (ia[0], ia[1], zb), (ib[0], ib[1], zb)], imat)
 
     for (ta, tb, za, zb, fmat, gmat, style) in wins:
         oa, ob = _lerp2(p0, p1, ta), _lerp2(p0, p1, tb)
@@ -236,7 +237,8 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
             for za, zb in fl_res:
                 wins.append((0.20, 0.80, za, zb, "alum_silver", "glass_ext", "res"))
 
-        _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, Z_PARAPET, bands, wins, inner_mat="wall_white")
+        _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, Z_PARAPET, bands, wins,
+                            inner_mat="wall_white", inner_mat_l1=("subway_tile" if is_ada_west else None))
 
     # -----------------------------------------------------------------------
     # ARCHITECTURAL ENTRANCE CANOPIES & STOREFRONT FASCIA SIGNAGE (sv_01..03!)

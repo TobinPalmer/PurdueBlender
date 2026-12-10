@@ -351,7 +351,7 @@ def setup_render_world(scene):
 def get_camera_specs():
     return [
         # --- EXTERIOR (10 views matching sv_01..07, purdue_vpsl_2021_hero & indiana_ortho_6in!) ---
-        ("ext_01_south_third_hero_sv01",    (-22.0, -68.0,  6.5), (-18.0, -24.0,  8.5), 26, "EXT", 1280, 720),
+        ("ext_01_south_third_hero_sv01",    (-19.0, -76.0,  6.8), (-16.0, -24.0,  8.2), 26, "EXT", 1280, 720),
         ("ext_02_se_glass_tower_sv03",      ( 28.0, -66.0,  7.5), ( -8.0, -14.0,  9.0), 28, "EXT", 1280, 720),
         ("ext_03_sw_starbucks_slot_sv02",   (-68.0, -62.0,  6.5), (-28.0, -20.0,  8.5), 28, "EXT", 1280, 720),
         ("ext_04_east_promenade_vpsl2021",  ( 36.0, -26.0,  5.5), (  2.0,  16.0,  9.5), 26, "EXT", 1280, 720),
@@ -369,7 +369,7 @@ def get_camera_specs():
         ("int_05_third_street_market",      (  3.6, -24.2,  1.9), ( -9.5, -20.5,  1.5), 18, "INT", 1280, 720),
         ("int_06_east_learning_studio",     (  1.8,   5.2,  1.9), (  0.4, -10.5,  1.4), 18, "INT", 1280, 720),
         ("int_07_community_kitchen",        (-18.8,   4.8,  1.8), (-11.8,  11.8,  1.3), 18, "INT", 1280, 720),
-        ("int_08_ada_restroom_l1",          (  1.2,  22.6,  1.55),(  1.8,  17.4,  1.05),14, "INT", 1280, 720),
+        ("int_08_ada_restroom_l1",          (  1.2,  23.2,  1.62),(  1.2,  17.4,  1.45),13, "INT", 1280, 720),
         ("int_09_l2_se_glass_tower_lounge", (-11.2, -16.8,  6.2), (  1.5, -26.5,  5.8), 18, "INT", 1280, 720),
         ("int_10_l2_suite_living_room",     (-26.4, -28.4,  6.1), (-21.4, -25.5,  5.6), 16, "INT", 1280, 720),
         ("int_11_l2_double_dorm_suite",     (-33.4, -24.2,  6.1), (-29.0, -28.2,  5.4), 15, "INT", 1280, 720),
@@ -381,7 +381,7 @@ def get_camera_specs():
     ]
 
 
-def render_views(rev_dir, shard_idx, shard_total, only_filter=None):
+def render_views(rev_dir, shard_idx, shard_total, only_filter=None, skip_existing=False):
     bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
     scene = bpy.context.scene
     setup_render_world(scene)
@@ -433,6 +433,9 @@ def render_views(rev_dir, shard_idx, shard_total, only_filter=None):
         direction = tgt - loc
         cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler() if abs(direction.normalized().z) < 0.99 else (0.0, 0.0, 0.0)
         out_path = os.path.join(rev_dir, f"{name}.png")
+        if skip_existing and os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
+            print(f"[SKIP] {out_path}")
+            continue
         scene.render.filepath = out_path
         bpy.ops.render.render(write_still=True)
         print(f"[RENDER] Saved {out_path}")
@@ -445,6 +448,7 @@ def main():
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--only", default=None)
+    ap.add_argument("--skip-existing", action="store_true")
     args = ap.parse_args(argv)
     rev_dir = os.path.join(AUDIT_ROOT, args.rev)
     os.makedirs(rev_dir, exist_ok=True)
@@ -452,7 +456,7 @@ def main():
         run_fresh_open_audit(rev_dir)
         return
     si, st = [int(x) for x in args.shard.split("/")]
-    render_views(rev_dir, si, st, only_filter=args.only)
+    render_views(rev_dir, si, st, only_filter=args.only, skip_existing=args.skip_existing)
 
 
 if __name__ == "__main__":

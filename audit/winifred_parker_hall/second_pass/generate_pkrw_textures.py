@@ -254,17 +254,17 @@ def gen_menu_starbucks():
     dr.rectangle([28, 28, W - 28, H - 28], outline=(0, 130, 86), width=10)
     draw_centered(dr, "STARBUCKS  •  HANDCRAFTED BEVERAGES", 72, W, load_font(74, True), (235, 242, 236))
     dr.line([(120, 184), (W - 120, 184)], fill=(0, 130, 86), width=5)
-    f_h = load_font(56, True); f_i = load_font(44, False)
+    f_h = load_font(42, True); f_i = load_font(31, False)
     cols = [
-        ("ESPRESSO & COFFEE", ["Caffe Latte ............... 4.95", "Caramel Macchiato ......... 5.45", "Caffe Americano ........... 3.95", "Cold Brew Coffee .......... 4.45", "Flat White ................ 5.25", "Pike Place Roast .......... 3.25"]),
-        ("TEAS & REFRESHERS", ["Matcha Green Tea Latte .... 5.25", "Chai Tea Latte ............ 4.95", "Strawberry Acai ........... 4.95", "Mango Dragonfruit ......... 4.95", "Iced Black Tea Lemonade ... 4.25", "Hot Chocolate ............. 4.25"]),
-        ("WARM BAKERY", ["Butter Croissant .......... 3.95", "Blueberry Muffin .......... 3.75", "Bacon Gouda Sandwich ...... 5.45", "Spinach Feta Wrap ......... 5.25", "Lemon Loaf Slice .......... 3.95", "Cake Pop .................. 3.45"]),
+        ("ESPRESSO & COFFEE", ["Caffe Latte ......... 4.95", "Caramel Macchiato ... 5.45", "Caffe Americano ..... 3.95", "Cold Brew Coffee .... 4.45", "Flat White .......... 5.25", "Pike Place Roast .... 3.25"]),
+        ("TEAS & REFRESHERS", ["Matcha Green Latte .. 5.25", "Chai Tea Latte ...... 4.95", "Strawberry Acai ..... 4.95", "Mango Dragonfruit ... 4.95", "Iced Black Tea ...... 4.25", "Hot Chocolate ....... 4.25"]),
+        ("WARM BAKERY", ["Butter Croissant .... 3.95", "Blueberry Muffin .... 3.75", "Bacon Gouda ......... 5.45", "Spinach Feta Wrap ... 5.25", "Lemon Loaf Slice .... 3.95", "Birthday Cake Pop ... 3.45"]),
     ]
     for idx, (hdr, items) in enumerate(cols):
-        x0 = 100 + idx * 635
-        dr.text((x0, 230), hdr, font=f_h, fill=(207, 185, 145))
+        x0 = 96 + idx * 635
+        dr.text((x0, 232), hdr, font=f_h, fill=(207, 185, 145))
         for k, it in enumerate(items):
-            dr.text((x0, 325 + k * 96), it, font=f_i, fill=(232, 234, 230))
+            dr.text((x0, 326 + k * 96), it, font=f_i, fill=(232, 234, 230))
     save_rgba(im.resize((1024, 512), Image.Resampling.LANCZOS), "pkrw_menu_starbucks.png")
 
 
@@ -285,8 +285,8 @@ def gen_sign_lobby():
     im = Image.new("RGB", (W, H), (30, 26, 23))
     dr = ImageDraw.Draw(im)
     dr.rectangle([32, 32, W - 32, H - 32], outline=(207, 185, 145), width=10)
-    draw_centered(dr, "WINIFRED PARKER RESIDENCE HALL", 86, W, load_serif(90, True), (207, 185, 145))
-    draw_centered(dr, "HONORING WINIFRED PARKER  •  PURDUE UNIVERSITY RESIDENCES", 216, W, load_font(46, False), (235, 230, 218))
+    draw_centered(dr, "WINIFRED PARKER RESIDENCE HALL", 88, W, load_serif(72, True), (207, 185, 145))
+    draw_centered(dr, "HONORING WINIFRED PARKER  •  PURDUE UNIVERSITY RESIDENCES", 206, W, load_font(38, False), (235, 230, 218))
     dr.line([(160, 300), (W - 160, 300)], fill=(207, 185, 145), width=4)
     rows = [
         ("LEVEL 1", "Reception Desk  •  Starbucks  •  Third St. Market  •  Learning Studio"),
@@ -339,8 +339,8 @@ def gen_art_parker():
     for bx in range(1070, 1360, 58):
         for by in (430, 500, 570):
             dr.rectangle([bx, by, bx + 28, by + 44], fill=(210, 224, 236))
-    draw_centered(dr, "PURDUE UNIVERSITY  •  THIRD STREET RESIDENCES", 790, W, load_serif(58, True), (36, 32, 28))
-    draw_centered(dr, "WINIFRED PARKER HALL  •  WEST LAFAYETTE, INDIANA", 890, W, load_font(42, False), (118, 96, 58))
+    draw_centered(dr, "PURDUE UNIVERSITY  •  THIRD STREET RESIDENCES", 796, W, load_serif(42, True), (36, 32, 28))
+    draw_centered(dr, "WINIFRED PARKER HALL  •  WEST LAFAYETTE, INDIANA", 888, W, load_font(32, False), (118, 96, 58))
     save_rgba(im.resize((800, 530), Image.Resampling.LANCZOS), "pkrw_art_parker.png")
 
 
@@ -351,7 +351,7 @@ def gen_display_screen():
     dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, W, 136], fill=(24, 24, 26))
     dr.rectangle([0, 136, W, 152], fill=(207, 185, 145))
-    dr.text((64, 38), "PURDUE UNIVERSITY  |  WINIFRED PARKER LEARNING COMMONS", font=load_font(44, True), fill=(248, 245, 236))
+    draw_centered(dr, "PURDUE UNIVERSITY  |  WINIFRED PARKER LEARNING COMMONS", 42, W, load_font(35, True), (248, 245, 236))
     # Dashboard cards
     cards = [("ENGINEERING DESIGN", (36, 86, 138)), ("RESIDENTIAL EVENTS", (142, 64, 46)), ("STUDY ROOMS OPEN", (36, 112, 78))]
     for i, (ttl, col) in enumerate(cards):
