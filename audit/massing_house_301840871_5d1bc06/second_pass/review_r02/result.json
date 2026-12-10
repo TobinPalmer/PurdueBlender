@@ -1,0 +1,123 @@
+{
+  "building_id": "massing_house_301840871_5d1bc06",
+  "building_name": "Kappa Kappa Gamma Sorority — Gamma Delta Chapter (SOKKG)",
+  "rank": 92,
+  "revision": "r02",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T20:47:00Z",
+  "asset_path": "modular/buildings/massing_house_301840871_5d1bc06.blend",
+  "asset_sha256": "f0d5b7e60093e817f068279f636f243653491e7492985594e96c5b87652f435d",
+  "score": 9.65,
+  "exterior_score": 10.0,
+  "interior_score": 9.65,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 10.0,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 10.0,
+    "interior_spatial_program_and_layout": 9.6,
+    "interior_materials_lighting_and_furnishings": 9.7,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 9.65,
+    "accepted": false,
+    "spaces_verified": [
+      "L1 Vermont Green-Slate Foyer & Grand Stair (int_01)",
+      "L1 Formal Living Parlor & Baby Grand Piano (int_02, int_03)",
+      "L1 Formal Chapter Dining Hall (int_04)",
+      "L1 Commercial Sorority Kitchen (int_05)",
+      "L1 Walnut Study & Library Lounge (int_06)",
+      "L1 4-Wall Subway-Tiled ADA Restroom (int_07)",
+      "L1 House Director Suite (int_08)",
+      "L2 Chapter Corridor (int_09)",
+      "L2 Sorority Suite (int_10)",
+      "L2 Recruitment & Study Lounge (int_11)",
+      "L3 Mansard Dormer Study Alcove & Cold-Dorm Wings (int_12)",
+      "L1, L2 & L3 Plan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "FAIL",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "resolved_from_r01": [
+    "EXT-R1-1: Replaced protruding SW and NE vertical slate blocks with crisp 45-degree sloped mansard valleys flush with the 10.90 m deck; glazed NE turret dormer with recessed multi-pane cream sash; grounded West blue service door with limestone surround, 4-panel relief, brass lever, 3-step stoop & iron railings; upgraded all courtyard trees/spruces/maple/boxwoods/flowers to dense multi-frond botanical foliage; uncropped ext_04, ext_06, and ext_10.",
+    "INT-R1-1: Opened 2F/3F floor slabs cleanly around Grand Stairwell (int_01); connected 2F South wing & furnished West corner Study Alcove + Laundry Room (plan_02); sealed Library ceiling leak & closed Restroom/HD Suite archways into cased privacy doorways (int_01, int_04, int_06).",
+    "INT-R1-2: Upgraded 1F ADA Restroom (int_07) with 4-wall white subway tile, frosted privacy windows, twin mirrors/sconces, ceiling drum, towel/waste fixtures & framed open ADA toilet stall w/ flushometer & grab bars; articulated Kitchen sink cabinet & Dining Hall sideboard; cased Kitchen West door & relocated wall clock; padded Gamma Delta Composite margins (int_04).",
+    "INT-R1-3: Beveled all sofas & armchairs w/ accent pillows; dressed 2F Lounge coffee table; upgraded fireplace hearth to crossed logs & brass andirons over glowing coals; enriched 2F Sorority Suite & HD Suite w/ desks, nightstands & glowing lamps; added continuous baseboards, chair rails, cased doorways & 2F illuminated green EXIT sign."
+  ],
+  "findings": [
+    {
+      "id": "INT-R2-1",
+      "severity": "minor",
+      "scope": "interior",
+      "views": ["int_01_f1_green_slate_foyer.png", "int_12_f3_mansard_dormer_dorm.png"],
+      "summary": "Two tiny remaining interior wall-poke / dormer-cheek pinholes.",
+      "details": [
+        "Pull the 1F ADA Restroom grab bar / TP holder slightly inward (west) inside the restroom stall so its white bracket no longer pokes through the partition wall into the Foyer directly beneath the midpoint of the mahogany stair stringer (int_01_f1_green_slate_foyer.png).",
+        "Extend the sloped side-cheek wings on the 3F dormer plaster bulkheads ~15 cm upward/outward to seal the 3 tiny dark/blue triangular pinholes remaining at the upper-left cheek shoulders of the 3 left-hand dormers (and tiny far-right foreground dormer corner) in int_12_f3_mansard_dormer_dorm.png."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/ext_01_east_courtyard_hero.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/ext_04_north_4th_st.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/ext_06_west_rear_elevation.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/ext_09_high_se_aerial.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/ext_10_portal_sign_closeup.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_01_f1_green_slate_foyer.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_02_f1_living_parlor.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_04_f1_chapter_dining_hall.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_05_f1_commercial_kitchen.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_06_f1_walnut_library.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_07_f1_ada_restroom.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_08_f1_house_director_suite.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_09_f2_chapter_corridor.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_10_f2_sorority_suite.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_11_f2_recruitment_lounge.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/int_12_f3_mansard_dormer_dorm.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/plan_02_f2_cutaway.png",
+    "audit/massing_house_301840871_5d1bc06/second_pass/r02/plan_03_f3_mansard_cutaway.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 2120381,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_house_301840871_5d1bc06",
+      "collection": "Asset_massing_house_301840871_5d1bc06",
+      "root": "AssetRoot_massing_house_301840871_5d1bc06",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 32,
+      "meshes": 9,
+      "verts": 74094,
+      "faces": 47962,
+      "nans": 0,
+      "lights": 22,
+      "bad_visible_lights": 0,
+      "packed_images": 16,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "glass_overlaps": 0,
+      "blocked_exterior_glazing": 0,
+      "total_glazing_panes": 194
+    }
+  },
+  "recommended_gallery_renders": []
+}
