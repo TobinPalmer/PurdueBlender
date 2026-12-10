@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **163 / 232 buildings verified 10/10 (69 remaining).** Tobin: **127 / 143** (16 remaining, incl. user-handled R1 WALC). Tobin Mac: **32 / 48** (16 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **164 / 232 buildings verified 10/10 (68 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **32 / 48** (16 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **127** | **16** | 88.8% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **128** | **15** | 89.5% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **32** | **16** | 66.7% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **163** | **69** | **70.3%** |
+| **All campus buildings** | **232** | **164** | **68** | **70.7%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -139,7 +139,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | **[10.0/10 (r02)](audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/cary_quadrangle_south_cqs_7ee2283/) |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841251_8a9a05b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841251_8a9a05b/) |
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/) |
-| 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | [9.65/10 ext · 8.9/10 int (r01)](audit/massing_our_saviour_lutheran_church_118afa2/second_pass/review_r01/result.json) |
+| 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | **[10.0/10 (r02)](audit/massing_our_saviour_lutheran_church_118afa2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_our_saviour_lutheran_church_118afa2/) |
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | **[10.0/10 (r02)](audit/mcdonald_s_ab77b70/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mcdonald_s_ab77b70/) |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | Remaining |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | **[10.0/10 (r02)](audit/frieda_parker_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/frieda_parker_hall/) |

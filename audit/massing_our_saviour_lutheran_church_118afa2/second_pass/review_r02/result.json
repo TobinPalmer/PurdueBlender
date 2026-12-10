@@ -1,0 +1,109 @@
+{
+  "building_id": "massing_our_saviour_lutheran_church_118afa2",
+  "building_name": "Our Saviour Lutheran Church (OSLC)",
+  "rank": 100,
+  "revision": "r02",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T22:10:00Z",
+  "asset_path": "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend",
+  "asset_sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "accepted": true,
+  "overall_accepted": true,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 10.0,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 10.0,
+    "interior_spatial_program_and_layout": 10.0,
+    "interior_materials_lighting_and_furnishings": 10.0,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 10.0,
+    "accepted": true,
+    "spaces_verified": [
+      "Cathedral Nave, Honey-Oak Vaulted Ceiling, Glulam Arches & Tree of Life Reredos (int_01, int_02)",
+      "South Choir Balcony, Glowing Stained-Glass Cross, 2-Manual Pipe Organ & Baptismal Font (int_03, int_04, int_05)",
+      "SW Vaulted Narthex, Hanging Banners & Articulated Welcome Credenza (int_06)",
+      "West Wing Fellowship Hall & Hospitality Kitchenette (int_07, int_08)",
+      "Pastor's Study & Theological Library (int_09)",
+      "4-Wall Horizontal Subway-Tiled 1F ADA Restroom (int_10)",
+      "Full Floor Plan & Section Cutaways (plan_01, plan_02)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "PASS",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "findings": [],
+  "resolved_from_r01": [
+    "EXT-R1-1: Moved NW campus tree cleanly off gray asphalt apron onto West green lawn strip (ext_03, ext_07, ext_08, ext_10) and planted 6 low ornamental shrubs in the South limestone retaining wall mulch bed (ext_01, ext_05).",
+    "INT-R1-1: Sealed both concave SW gable/honey-oak vault seams and removed stray white ceiling wedge in Narthex (int_06); wrapped both exposed exterior buff-brick vertical corner strips in white plaster + added continuous walnut baseboards; articulated welcome credenza with 4 Shaker doors, 2 drawers, brass pulls, toe-kick, bulletins, guestbook & bud vase.",
+    "INT-R1-2: Oriented 1F ADA Restroom (int_10) and Kitchenette backsplash (int_08) subway-tile UVs to crisp horizontal running bond across all 4 walls; extended interior dark-bronze window jamb trim removing all buff-brick edge slivers (int_08..10); articulated Kitchenette Shaker cabinets/drawers, detailed microwave & stainless coffee urn, unified Fellowship Hall wall seam (int_07); articulated Pastor's desk pedestals w/ 3-drawer fronts & brass pulls + keyboard/mouse/sermon notebook + continuous walnut baseboards (int_09)."
+  ],
+  "reviewed_views": [
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/ext_01_sw_fowler_hero.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/ext_03_nw_west_gable.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/ext_08_west_wing_elev.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/int_06_narthex_banners.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/int_07_fellowship_hall.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/int_08_kitchenette.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/int_09_pastors_study.png",
+    "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/r02/int_10_ada_restroom.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 1552774,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 22,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_our_saviour_lutheran_church_118afa2",
+      "collection": "Asset_massing_our_saviour_lutheran_church_118afa2",
+      "root": "AssetRoot_massing_our_saviour_lutheran_church_118afa2",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 23,
+      "meshes": 6,
+      "verts": 84072,
+      "faces": 22833,
+      "nans": 0,
+      "lights": 16,
+      "bad_visible_lights": 0,
+      "packed_images": 18,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "sat_overlaps": 0,
+      "sat_boxes_audited": 1043,
+      "blocked_exterior_glazing": 0,
+      "glazing_checked": 40
+    }
+  },
+  "recommended_gallery_renders": [
+    "01_ext_sw_fowler_hero.png",
+    "02_ext_se_fowler_corner.png",
+    "03_ext_south_fowler_elev.png",
+    "04_ext_nw_west_gable.png",
+    "05_ext_narthex_entry_close.png",
+    "06_ext_aerial_roof_esri.png",
+    "07_int_sanctuary_nave.png",
+    "08_int_chancel_tree_close.png",
+    "09_int_nave_to_balcony.png",
+    "10_int_narthex_banners.png",
+    "11_int_fellowship_hall.png",
+    "12_plan_section_oblique.png"
+  ]
+}
