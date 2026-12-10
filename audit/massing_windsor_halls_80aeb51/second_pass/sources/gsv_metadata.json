@@ -1,0 +1,66 @@
+[
+  {
+    "panoid": "6SRnlVu2qlHo0__7jfhPgA",
+    "lat": 40.42628844341918,
+    "lon": -86.92071207804764,
+    "date": "2007-09",
+    "tag": "sv_01_warren_south_3rd",
+    "yaw": 358.2
+  },
+  {
+    "panoid": "eUD2tlUVUTlrtvctGVDe5g",
+    "lat": 40.42627485670772,
+    "lon": -86.9202297332718,
+    "date": "2007-09",
+    "tag": "sv_02_warren_east_russ",
+    "yaw": 307.7
+  },
+  {
+    "panoid": "n3A18lnLrYu8WMEUKYBz1g",
+    "lat": 40.427331945610085,
+    "lon": -86.92011849282694,
+    "date": "2018-08",
+    "tag": "sv_03_vawter_east_russ",
+    "yaw": 235.4
+  },
+  {
+    "panoid": "R64ueAhOKguucussZUyaPw",
+    "lat": 40.42730868149242,
+    "lon": -86.9207340200713,
+    "date": "2018-08",
+    "tag": "sv_04_vawter_north_4th",
+    "yaw": 178.7
+  },
+  {
+    "panoid": "cK4dToN1eX2pbZ1pXy7p3w",
+    "lat": 40.427322316777264,
+    "lon": -86.9212182711115,
+    "date": "2018-08",
+    "tag": "sv_05_vawter_nw",
+    "yaw": 129.5
+  },
+  {
+    "panoid": "O7IuVYf3Sn31S0wDOToB1A",
+    "lat": 40.42569795613902,
+    "lon": -86.92222934164292,
+    "date": "2023-07",
+    "tag": "sv_06_wood_sw_entry",
+    "yaw": 67.2
+  },
+  {
+    "panoid": "gpgvM5J4JtFtmq7vw5o7QQ",
+    "lat": 40.42631042251682,
+    "lon": -86.92236205980039,
+    "date": "2023-07",
+    "tag": "sv_07_wood_west_3rd",
+    "yaw": 92.7
+  },
+  {
+    "panoid": "ZPsthe6RlMFFRMiSmoV4Jg",
+    "lat": 40.42663862726023,
+    "lon": -86.9221999081311,
+    "date": "2026-03",
+    "tag": "sv_08_wood_nw_wing",
+    "yaw": 100.5
+  }
+]

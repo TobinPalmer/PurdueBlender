@@ -1,0 +1,113 @@
+{
+  "count": 27,
+  "files": {
+    "esri_z19_windsor.jpg": {
+      "bytes": 443813,
+      "sha256": "960628ffd2410c9bbe8756846c5bee782ca2510f3a015e9216c29873837226f9"
+    },
+    "esri_z19_windsor_overlay.jpg": {
+      "bytes": 461856,
+      "sha256": "30e03ae95519e2bda1ade06f5da253edd457e737e89534b8045ba745c22321db"
+    },
+    "esri_z20_windsor.jpg": {
+      "bytes": 328378,
+      "sha256": "51854e0d8e54d663cf0d44aed8d320ae8176749dec6c8a08185faae5c88dc5d4"
+    },
+    "gsv_metadata.json": {
+      "bytes": 1477,
+      "sha256": "8d70312858a4cafefa7785a7d37bf3a0a13c0d9069caa24fe9cffa39c7d7e7ba"
+    },
+    "indiana_2023_6in_windsor.jpg": {
+      "bytes": 196842,
+      "sha256": "4fa15c92270320d27c5a39e626d2c7a2a25a6beac68835f65a391f8bec9b53e6"
+    },
+    "indiana_2023_6in_windsor_overlay.jpg": {
+      "bytes": 338919,
+      "sha256": "aa18444a53eb8f706e205b59ae15483b7beb4bdcccef5ecdf101a240efd3a7de"
+    },
+    "ndhm_heights_windsor_2018.json": {
+      "bytes": 1251,
+      "sha256": "0fc59da862a5f5962f02d6b7c374399a102be70c2106f4f5b7aaef9317c39afe"
+    },
+    "ndhm_windsor_heatmap.png": {
+      "bytes": 40349,
+      "sha256": "da3acf0f2535a37046e3d5ad729e4e5e64a63c4d5247fcf845915de219d16a3a"
+    },
+    "purdue_gis_windsor_fids_63_66_277_278.geojson": {
+      "bytes": 19014,
+      "sha256": "61328eaa9706e7c865bb55c99aa1435c229e0cb4a515335e0be950015f646b64"
+    },
+    "purdue_housing_windsor_hero.jpg": {
+      "bytes": 545260,
+      "sha256": "fa2a39ce9d694662ffc0b3e24b9121a01becbd89cbdd27da8d864fb1e4ce4eb3"
+    },
+    "sv_01_warren_south_3rd_wide.jpg": {
+      "bytes": 129689,
+      "sha256": "a86d15d48802ee0f1160151b14c3e8166538749d955db03d6a199beda4c67325"
+    },
+    "sv_01_warren_south_3rd_zoom.jpg": {
+      "bytes": 104986,
+      "sha256": "946c73786b4928bbce3a52f31376cd5dd99b8f9b0d3b70ee8a84efb656ac14c0"
+    },
+    "sv_02_warren_east_russ_wide.jpg": {
+      "bytes": 171343,
+      "sha256": "0e8e5bdb824a180a2647715cf187d3c8e6ea58ccb0d72e44691e9e58232ae149"
+    },
+    "sv_02_warren_east_russ_zoom.jpg": {
+      "bytes": 140373,
+      "sha256": "ec62b486406af720ac558e69056745a6fee444c8f1a95855290154aacf7434e4"
+    },
+    "sv_03_vawter_east_russ_wide.jpg": {
+      "bytes": 209668,
+      "sha256": "eca18bf2f6f1981608b199a453a560ae922e6031cc7b2571c979257b21554aed"
+    },
+    "sv_03_vawter_east_russ_zoom.jpg": {
+      "bytes": 204895,
+      "sha256": "51e87f3119b3651b403a09a184cfa887773e221bc4a7bb7801323009f0e0b762"
+    },
+    "sv_04_vawter_north_4th_wide.jpg": {
+      "bytes": 195889,
+      "sha256": "1cbd0e6c9bb3d3d2674d8c5d4a90c45a865f27ed2cbbed2a31e94179aeb1f7bb"
+    },
+    "sv_04_vawter_north_4th_zoom.jpg": {
+      "bytes": 155934,
+      "sha256": "f19c009b0718f8852931cce65221d30f4d56336048cee1cf8b16c531220a50db"
+    },
+    "sv_05_vawter_nw_wide.jpg": {
+      "bytes": 97339,
+      "sha256": "f03d08c339b4ac34c9f9fbb3b72ebdb3f79404369d31b262f57c4a4be8d4815c"
+    },
+    "sv_05_vawter_nw_zoom.jpg": {
+      "bytes": 36986,
+      "sha256": "7151316474215f4e219ef792318508fe0d27d4685161770272289e04d1f24587"
+    },
+    "sv_06_wood_sw_entry_wide.jpg": {
+      "bytes": 133177,
+      "sha256": "28ae3cb7878f7227c3305d0a8f0544d81bb046f4df2fd39aef3962587d93ecf7"
+    },
+    "sv_06_wood_sw_entry_zoom.jpg": {
+      "bytes": 120158,
+      "sha256": "164fea8fa93937fa6c634376dbb2dcdb425617286b8665c06177fda5aabb83c8"
+    },
+    "sv_07_wood_west_3rd_wide.jpg": {
+      "bytes": 164733,
+      "sha256": "5f2ccf301fe3ca43c013c807a67f89c7c3fdf2af41340a487906b4a0c63a3eb2"
+    },
+    "sv_07_wood_west_3rd_zoom.jpg": {
+      "bytes": 178953,
+      "sha256": "1f84c8091eed54a6e574b801adec1240f4c08bf3bad9b7c3527acccb27da17f3"
+    },
+    "sv_08_wood_nw_wing_wide.jpg": {
+      "bytes": 155670,
+      "sha256": "82842c942305102f341bc0a9a84bcadd845ad70d5f054c126a52b942d2c29a5b"
+    },
+    "sv_08_wood_nw_wing_zoom.jpg": {
+      "bytes": 156910,
+      "sha256": "20e7706157c3ba1e32440ce8b5e21f88e73b01ce9eb53666f3b7afe29fb370b9"
+    },
+    "windsor_gis_rings.json": {
+      "bytes": 42156,
+      "sha256": "5aca15cc98f92efec8105e6038fe6c53c72d828992761df2765ef6c6c337a7e3"
+    }
+  }
+}
