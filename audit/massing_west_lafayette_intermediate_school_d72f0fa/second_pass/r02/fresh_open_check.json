@@ -1,0 +1,43 @@
+{
+  "asset_id": "massing_west_lafayette_intermediate_school_d72f0fa",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_west_lafayette_intermediate_school_d72f0fa.blend",
+  "blend_bytes": 3050018,
+  "blend_sha256": "bbc5175973bda864bbb294971cccd7a6408cfd2b84677732e5a42285e6604cb7",
+  "scene": "Building_massing_west_lafayette_intermediate_school_d72f0fa",
+  "collection": "Asset_massing_west_lafayette_intermediate_school_d72f0fa",
+  "mesh_count": 6,
+  "light_count": 11,
+  "packed_images": 21,
+  "unpacked_images": [],
+  "bad_lights": [],
+  "blocked_glazing": 0,
+  "total_glazing": 122,
+  "glazing_details": [],
+  "inter_mesh_overlaps": [],
+  "manifest_neighbor_collisions": [],
+  "all_bounds_world_m": {
+    "x": [
+      26.177,
+      196.25
+    ],
+    "y": [
+      1867.509,
+      2020.823
+    ],
+    "z": [
+      -0.035,
+      12.19
+    ]
+  },
+  "checks": {
+    "manifest_scene_coll_root": true,
+    "zero_leaks_and_strays": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_blocked_glazing": true,
+    "zero_inter_mesh_overlaps": true,
+    "no_footprint_regression": true,
+    "height_within_envelope": true
+  },
+  "PASS_ALL": true
+}

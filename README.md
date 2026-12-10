@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **144 / 232 buildings verified 10/10 (88 remaining).** Tobin: **114 / 143** (29 remaining, incl. user-handled R1 WALC). Tobin Mac: **26 / 48** (22 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **146 / 232 buildings verified 10/10 (86 remaining).** Tobin: **116 / 143** (27 remaining, incl. user-handled R1 WALC). Tobin Mac: **26 / 48** (22 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **114** | **29** | 79.7% |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **116** | **27** | 81.1% |
 | **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **26** | **22** | 54.2% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **144** | **88** | **62.1%** |
+| **All campus buildings** | **232** | **146** | **86** | **62.9%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -117,11 +117,11 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 75 | [Chi Omega](modular/buildings/chi_omega_a9eb08d.blend) | Tobin | **[10.0/10 (r04)](audit/chi_omega_a9eb08d/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/chi_omega_a9eb08d/) |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | Remaining |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | **[10.0/10 (r03)](audit/mackey_arena/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/mackey_arena/) |
-| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [9.05/10 ext · 7.9/10 int (r01)](audit/massing_whistler_hall_6f6bf8d/second_pass/review_r01/result.json) |
+| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | **[10.0/10 (r02)](audit/massing_whistler_hall_6f6bf8d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_whistler_hall_6f6bf8d/) |
 | 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | **[10.0/10 (r02)](audit/university_street_parking_garage_pgu_be81bec/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/university_street_parking_garage_pgu_be81bec/) |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | [10.0/10 ext · 8.75/10 int (r01)](audit/agricultural_and_biological_engineering_abe/second_pass/review_r01/result.json) |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | **[10.0/10 (r02)](audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/marc_and_sharon_hagle_hall_hagl_071ffd6/) |
-| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | In progress |
+| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.5/10 ext · 7.8/10 int (r01)](audit/biochemistry_building/second_pass/review_r01/result.json) |
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | **[10.0/10 (r02)](audit/house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841253_f0b3be3/) |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.65/10 ext · 8.75/10 int (r01)](audit/bechtel_innovation_design_center_bidc/second_pass/review_r01/result.json) |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/) |
@@ -264,7 +264,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | Remaining |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | **[10.0/10 (r03)](audit/massing_joyful_journeys_abaf5c3/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_joyful_journeys_abaf5c3/) |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | Remaining |
-| 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | [9.2/10 ext · 7.5/10 int (r01)](audit/massing_riverside_covenannt_church_3a60684/second_pass/review_r01/result.json) |
+| 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | **[10.0/10 (r02)](audit/massing_riverside_covenannt_church_3a60684/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_riverside_covenannt_church_3a60684/) |
 | 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | Remaining |
 | 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | **[10.0/10 (r02)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_provenance_apartments_005_960f6b0/) |
 | 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | Remaining |

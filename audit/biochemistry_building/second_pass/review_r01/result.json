@@ -1,0 +1,197 @@
+{
+  "building_id": "biochemistry_building",
+  "building_name": "Biochemistry Building (BCHM, 175 S. University St.)",
+  "rank": 82,
+  "round": "r01",
+  "reviewer": "verifier-2",
+  "reviewed_at_utc": "2026-12-10T02:32:00Z",
+  "score": 7.8,
+  "exterior_score": 9.5,
+  "interior_score": 7.8,
+  "accepted": false,
+  "overall_accepted": false,
+  "asset_path": "modular/buildings/biochemistry_building.blend",
+  "asset_sha256": "a832d990a64c9c2e10b6aab8ab35818a45718e672f3dd15153554e0b732af9e7",
+  "asset_bytes": 2562243,
+  "criteria": {
+    "massing_and_proportions": 10.0,
+    "facade_and_fenestration": 9.8,
+    "roof_and_skyline": 9.6,
+    "materials_and_textures": 9.0,
+    "signage_and_branding": 9.4,
+    "site_and_entries": 9.5,
+    "lighting_and_presentation": 9.2
+  },
+  "interior": {
+    "score": 7.8,
+    "layout_and_circulation": 8.0,
+    "architectural_enclosure": 7.6,
+    "furniture_and_props": 7.5,
+    "materials_and_lighting": 7.5,
+    "exterior_interior_coherence": 8.2
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 16.11,
+    "max_render_dt_sec": 328.06,
+    "manifest_collection_and_root_exact": true,
+    "leaked_objects_zero": true,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "packed_images_count": 22,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 24,
+    "sat_intra_overlaps": 0,
+    "sat_inter_overlaps": 0,
+    "blocked_exterior_glazing": 0,
+    "total_glazing_panes": 186,
+    "nan_verts": 0,
+    "footprint_orientation_scale_verified": true,
+    "all_gates_pass": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "scope": "exterior",
+      "severity": "minor",
+      "views": [
+        "ext_01_se_hero.png",
+        "ext_02_east_portico.png",
+        "ext_03_south_portico.png",
+        "ext_08_aerial_se.png",
+        "ext_10_cupola_close.png",
+        "ext_11_patio_detail.png",
+        "plan_01_l1_cutaway.png",
+        "plan_02_l2_cutaway.png",
+        "plan_03_l3_cutaway.png"
+      ],
+      "summary": "Deepen sunlit brick & terracotta clay roof albedos to match GSV photos, refine carved frieze lettering aspect ratio, pull back cropped ext_08 & plan_01..03 cameras, and clear courtyard tree from 2F Library window.",
+      "details": [
+        "Deepen historic brick and clay-tile mansard roof albedos so sunlit SE/East/South views match the rich warm Purdue red-brown brick and deeper rust-terracotta roof in sv_01/sv_05/esri_z20 instead of reading pale salmon/coral-pink.",
+        "Tighten horizontal aspect/tracking on carved limestone friezes (BIOCHEMISTRY BUILDING in ext_02, AGRICULTURAL CHEMISTRY in ext_03) so lettering is not horizontally stretched.",
+        "Pull back ext_08_aerial_se (~10%) and plan_01..03 (~15%) so the SE patio terrace, South wing rooms, and West 1981 stair nose frame 100% uncropped.",
+        "Nudge the courtyard deciduous tree ~1.5 m outward so zero branches or leaves poke through the 2F Library window (int_10_library_2f.png)."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "scope": "interior",
+      "severity": "critical",
+      "views": [
+        "int_03_stairwell.png",
+        "int_10_library_2f.png",
+        "int_12_boardroom_3f.png",
+        "plan_01_l1_cutaway.png",
+        "plan_02_l2_cutaway.png"
+      ],
+      "summary": "Unguarded mid-landing drop-off in stairwell, tree poking into 2F Library, bookcase blocking a Library doorway, raw exterior limestone exposed indoors, and empty raw-brick Cold-Room Annex.",
+      "details": [
+        "Add a continuous oak-and-iron safety guardrail along the entire open front edge of the L1->L2 mid-landing in int_03_stairwell.png, fix oversized terrazzo tile UVs on landing fascia & columns, and brighten the stairwell with visible sconces/pendants.",
+        "Clear courtyard tree branches from the 2F Library back window, shift the 3rd walnut bookcase cleanly clear of the North corridor doorway in int_10_library_2f.png, and cover raw exterior limestone ashlar strips inside int_10 (right corner pillar) and int_12 (left baseboard/reveal) with clean white drywall + baseboard.",
+        "Line the empty raw-brick Inner-Court Cold-Room Annex (plan_01) with insulated cold-room wall panels, connect it via a doorway, and furnish with stainless racks/freezers; ensure L2 Mass Spec connects cleanly to the South corridor via a framed doorway."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "scope": "interior",
+      "severity": "major",
+      "views": [
+        "int_03_stairwell.png",
+        "int_04_rm120_office.png",
+        "int_05_rm120_conf.png",
+        "int_06_auditorium.png",
+        "int_07_core_coldroom.png",
+        "int_08_restroom_1f.png",
+        "int_09_wet_lab_2f.png",
+        "int_10_library_2f.png",
+        "int_11_mass_spec_2f.png"
+      ],
+      "summary": "Clipped Faculty Composite title text, black gap above Cold Room door, and missing visible ceiling light fixtures across 9 interior views.",
+      "details": [
+        "Regenerate and re-pack the Room 120 Faculty Composite texture with generous margins so PURDUE BIOCHEMISTRY • FACULTY & GRADUATE SCHOLARS is 100% unclipped on both ends (currently clipped to DUE BIOCHEMISTRY ... SCHO in int_04).",
+        "Seal the black gap between the top of the 4°C COLD ROOM silver door and oak header in int_07 and add a brushed-stainless cooler latch handle.",
+        "Add visible architectural ceiling light fixtures (LED troffers, linear lab strips, recessed auditorium downlights, flush restroom drum + floor tile grout, heritage library pendants) across int_03..11 so no room shows an empty blank ceiling."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "scope": "interior",
+      "severity": "major",
+      "views": [
+        "int_01_east_lobby.png",
+        "int_06_auditorium.png",
+        "int_07_core_coldroom.png",
+        "int_11_mass_spec_2f.png"
+      ],
+      "summary": "Upgrade primitive props & lab equipment (upside-down safety shower, featureless HPLC/Orbitrap boxes, blank lobby cabinetry & flasks, plain auditorium lectern).",
+      "details": [
+        "Rebuild the green safety shower in int_07 properly (vertical pipe + overhead arm + downward-facing drench bell + triangular pull rod + eyewash bowl), articulate the blank tan lab island benches with Shaker doors/pulls/toe-kicks, and upgrade the plain silver/blue-rectangle HPLC cubes with solvent bottles, dark display bezels, sample bays & controls.",
+        "Articulate the blank gray bench islands in int_11_mass_spec_2f.png with cabinet doors/drawers & pulls and detail the plain silver/blue Orbitrap boxes with multi-module LC-MS/MS fronts, solvent racks, tubing & workstation keyboards/mice.",
+        "Add Shaker wood paneling, toe-kicks & molding caps to the East Lobby display case base and plaque wainscot in int_01, and replace the pale featureless cones inside the case with detailed antique flasks (narrow necks + colored reagents), brass microscope & placard cards.",
+        "Upgrade the plain box lectern in int_06_auditorium.png with an angled reading desk, gooseneck mic & front trim, and add carpet texture + contrasting stair nosings to the raked tiers."
+      ]
+    },
+    {
+      "id": "INT-R1-4",
+      "scope": "interior",
+      "severity": "moderate",
+      "views": [
+        "int_04_rm120_office.png",
+        "int_05_rm120_conf.png",
+        "int_09_wet_lab_2f.png",
+        "int_12_boardroom_3f.png",
+        "plan_02_l2_cutaway.png",
+        "plan_03_l3_cutaway.png"
+      ],
+      "summary": "Dress bare conference/boardroom tables, populate Room 120 visitor area & reception desk, add pulls to L2 wet lab cabinets, and dress L2/L3 central hallway landings.",
+      "details": [
+        "Dress the bare conference tables in int_05 and int_12 with open laptops, leather folios, conference speakerphone puck, coffee carafe & water glasses.",
+        "Add visitor lounge chairs, side table & framed art to the empty right half of int_04_rm120_office.png and add monitor/phone/sign-in pad on the reception desk.",
+        "Add brushed-stainless pulls to the paneled island bench cabinets in int_09_wet_lab_2f.png and place study benches/side tables in the wide L2/L3 central hallway landings (plan_02..03)."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/biochemistry_building/second_pass/r01/ext_01_se_hero.png",
+    "audit/biochemistry_building/second_pass/r01/ext_02_east_portico.png",
+    "audit/biochemistry_building/second_pass/r01/ext_03_south_portico.png",
+    "audit/biochemistry_building/second_pass/r01/ext_04_sw_1981_hero.png",
+    "audit/biochemistry_building/second_pass/r01/ext_05_ne_state_st.png",
+    "audit/biochemistry_building/second_pass/r01/ext_06_nw_annex.png",
+    "audit/biochemistry_building/second_pass/r01/ext_07_west_1981.png",
+    "audit/biochemistry_building/second_pass/r01/ext_08_aerial_se.png",
+    "audit/biochemistry_building/second_pass/r01/ext_09_aerial_nw.png",
+    "audit/biochemistry_building/second_pass/r01/ext_10_cupola_close.png",
+    "audit/biochemistry_building/second_pass/r01/ext_11_patio_detail.png",
+    "audit/biochemistry_building/second_pass/r01/int_01_east_lobby.png",
+    "audit/biochemistry_building/second_pass/r01/int_02_lobby_plaque.png",
+    "audit/biochemistry_building/second_pass/r01/int_03_stairwell.png",
+    "audit/biochemistry_building/second_pass/r01/int_04_rm120_office.png",
+    "audit/biochemistry_building/second_pass/r01/int_05_rm120_conf.png",
+    "audit/biochemistry_building/second_pass/r01/int_06_auditorium.png",
+    "audit/biochemistry_building/second_pass/r01/int_07_core_coldroom.png",
+    "audit/biochemistry_building/second_pass/r01/int_08_restroom_1f.png",
+    "audit/biochemistry_building/second_pass/r01/int_09_wet_lab_2f.png",
+    "audit/biochemistry_building/second_pass/r01/int_10_library_2f.png",
+    "audit/biochemistry_building/second_pass/r01/int_11_mass_spec_2f.png",
+    "audit/biochemistry_building/second_pass/r01/int_12_boardroom_3f.png",
+    "audit/biochemistry_building/second_pass/r01/plan_01_l1_cutaway.png",
+    "audit/biochemistry_building/second_pass/r01/plan_02_l2_cutaway.png",
+    "audit/biochemistry_building/second_pass/r01/plan_03_l3_cutaway.png"
+  ],
+  "evidence": {
+    "fresh_open_check": "audit/biochemistry_building/second_pass/r01/fresh_open_check.json",
+    "bounds_min": [-40.964, -32.656, -0.05],
+    "bounds_max": [31.339, 42.439, 24.1],
+    "reference_sources": [
+      "audit/biochemistry_building/second_pass/sources/sv_01_east_marst_n_2019-08_wide.jpg",
+      "audit/biochemistry_building/second_pass/sources/sv_05_south_portico_2023-07_wide.jpg",
+      "audit/biochemistry_building/second_pass/sources/esri_z20_bchm_aerial.jpg"
+    ]
+  },
+  "recommended_gallery_renders": []
+}
