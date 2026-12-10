@@ -128,19 +128,21 @@ def _build_georgian_facade(mb, fr, s0, s1, bay_specs, mk_brick="brick_red", z_to
             mb.fbox(fr, sc - hw - 0.34, sc - hw - 0.14, -0.035, 0.0, 9.95, 12.60, "limestone")
             mb.fbox(fr, sc + hw + 0.14, sc + hw + 0.34, -0.035, 0.0, 9.95, 12.60, "limestone")
 
-    # 1. Raised Indiana limestone daylight basement (0 .. Z_BASE=1.65)
-    mb.wall_holes(fr, s0, s1, -0.03, T_WALL, 0.0, Z_BASE - 0.12, holes_base, "limestone", "plaster", "limestone")
-    mb.fbox(fr, s0 - 0.02, s1 + 0.02, -0.07, T_WALL, Z_BASE - 0.12, Z_BASE, "limestone")
-    # 2. L1 & L2 Red-brick facade bands separated cleanly at Z_L2=5.65 (zero unequal-width doorway/window widening!)
-    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, Z_BASE, Z_L2, holes_l1, mk_brick, "plaster", "limestone")
-    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, Z_L2, 9.65, holes_l2, mk_brick, "plaster", "limestone")
-    # 3. Continuous Indiana limestone belt course (9.65 .. 9.95)
+    # 1. Raised Indiana limestone daylight basement (0 .. Z_BASE=1.65) — limestone exterior, plaster inner liner!
+    mb.wall_holes(fr, s0, s1, -0.03, T_WALL, 0.0, Z_BASE - 0.12, holes_base, "limestone", "plaster", "plaster")
+    mb.fbox(fr, s0 - 0.02, s1 + 0.02, -0.07, 0.18, Z_BASE - 0.12, Z_BASE, "limestone")
+    mb.fbox(fr, s0, s1, 0.18, T_WALL, Z_BASE - 0.12, Z_BASE, "plaster")
+    # 2. L1 & L2 Red-brick facade bands separated cleanly at Z_L2=5.65 (clean white plaster window reveals indoors!)
+    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, Z_BASE, Z_L2, holes_l1, mk_brick, "plaster", "plaster")
+    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, Z_L2, 9.65, holes_l2, mk_brick, "plaster", "plaster")
+    # 3. Continuous Indiana limestone belt course (9.65 .. 9.95) backed by white plaster indoors (zero raw stone in L3!)
     if has_belt:
-        mb.fbox(fr, s0 - 0.02, s1 + 0.02, -0.10, T_WALL, 9.65, 9.95, "limestone")
+        mb.fbox(fr, s0 - 0.02, s1 + 0.02, -0.10, 0.18, 9.65, 9.95, "limestone")
+        mb.fbox(fr, s0, s1, 0.18, T_WALL, 9.65, 9.95, "plaster")
     else:
         mb.fbox(fr, s0, s1, 0.0, T_WALL, 9.65, 9.95, mk_brick)
-    # 4. L3 Attic-frieze brick wall (9.95 .. 12.60)
-    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, 9.95, 12.60, holes_l3, mk_brick, "plaster", "limestone")
+    # 4. L3 Attic-frieze brick wall (9.95 .. 12.60, clean white plaster window reveals indoors!)
+    mb.wall_holes(fr, s0, s1, 0.0, T_WALL, 9.95, 12.60, holes_l3, mk_brick, "plaster", "plaster")
     # 5. Projecting Indiana limestone cornice (12.60 .. z_top=12.95)
     if has_cornice:
         mb.fbox(fr, s0 - 0.03, s1 + 0.03, -0.12, T_WALL, 12.60, 12.76, "limestone")
@@ -285,14 +287,14 @@ def build_exterior_historic(mb):
     _add_glass_block_stair_bay(mb, fr_sw, 2.70, w=1.80)
 
     # 4. INNER-COURT & WEST FACADES OF 1938/1952 L-WING (strictly ZERO blocked glazing above 1-story annexes!)
-    # 4a. West face of East-North Wing (s=3.62, d=[-6.00..37.05], vector +N->-N so inward = +E!)
+    # 4a. West face of East-North Wing (s=3.62, d=[-6.00..37.05]) + interior doorway into Inner-Court Cold Room!
     fr_enw = _wall_fr(en_s0, en_d1, en_s0, sh_d1)
-    # d_local=0 is d=37.05 (North); NW1 occupies d=[28.47..36.12] -> s_loc=[0.93..8.58] (no L1 windows there!)
-    # IC1 occupies d=[-6.00..4.13] -> s_loc=[32.92..43.05] (no L1 windows there!)
+    # d_local=0 is d=37.05 (North); IC1 interior doorway at d=[-2.8..-1.0] -> s_loc=[38.05..39.85]
     _build_georgian_facade(mb, fr_enw, 0.0, fr_enw.L,
         [(4.2, 1.45, (2,3)), (11.5, 1.45, (0,1,2,3)), (16.2, 1.45, (0,1,2,3)),
          (21.0, 1.45, (0,1,2,3)), (26.2, 1.45, (0,1,2,3)), (30.5, 1.45, ("frost1","frost2","frost3")),
-         (36.0, 1.45, (2,3)), (40.2, 1.45, (2,3))], basement_wins=False)
+         (36.0, 1.45, (2,3)), (40.2, 1.45, (2,3))],
+        extra_holes=[(38.05, 39.85, Z_BASE, Z_BASE + 2.35)], basement_wins=False)
 
     # 4b. North face of South Historic Wing (d=-6.00, s=[-12.06..3.62], vector +E->-E so inward = -N!)
     fr_shn = _wall_fr(sh_s1, sh_d1, sh_s0, sh_d1)

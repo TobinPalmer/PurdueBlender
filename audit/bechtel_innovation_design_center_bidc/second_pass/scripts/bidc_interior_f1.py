@@ -106,9 +106,10 @@ def build_interior_f1(mb, mb_f2):
     _add_liner_x(mb, X_W + 0.015, X_W + 0.055, 5.96, 10.12, Z_CEIL1 + 0.004, 7.54, [
         ( 8.15,  8.70, 4.55, 7.35),
     ], "BIDC_GreyCMU")
-    # NW High-Bay 137 full 2-story grey CMU West & North liners (Z = 0.10..9.50m!)
-    mb.add_box(X_NW + 0.015, X_NW + 0.055, 10.44, Y_IN_N - 0.06, Z_F1 + 0.002, Z_ROOF - 0.24, "BIDC_GreyCMU")
-    _add_liner_y(mb, Y_IN_N - 0.055, Y_IN_N - 0.015, X_NW + 0.06, 4.30, Z_F1 + 0.002, Z_ROOF - 0.24, [
+    # NW High-Bay 137 full 2-story grey CMU West, South-return (covering NW brick step-in!) & North liners!
+    mb.add_box(X_NW + 0.015, X_NW + 0.055, 10.44, Y_IN_N - 0.06, Z_F1 + 0.002, Z_ROOF - 0.204, "BIDC_GreyCMU")
+    mb.add_box(X_W_NW + 0.01, X_NW + 0.012, 10.38, 10.425, Z_F1 + 0.002, Z_ROOF - 0.204, "BIDC_GreyCMU")  # Covers NW raw brick strip in int_08!
+    _add_liner_y(mb, Y_IN_N - 0.055, Y_IN_N - 0.015, X_NW + 0.06, 4.30, Z_F1 + 0.002, Z_ROOF - 0.204, [
         (-13.80, -8.40, 5.45, 8.55), (-5.20, -1.20, 5.45, 8.55),
     ], "BIDC_GreyCMU")
     mb.add_box(4.305, X_IN_E - 0.06, Y_IN_N - 0.055, Y_IN_N - 0.015, Z_F1 + 0.002, Z_CEIL1, "BIDC_GreyCMU")
@@ -146,8 +147,13 @@ def build_interior_f1(mb, mb_f2):
             mb.add_cyl(sx, sy, 0.025, Z_F1 + 0.02, Z_F1 + 0.66, "BIDC_Chrome", segs=8)
             mb.add_cyl(sx, sy, 0.18, Z_F1 + 0.002, Z_F1 + 0.02, "BIDC_Charcoal", segs=12)
             mb.add_cyl(sx, sy, 0.20, Z_F1 + 0.662, Z_F1 + 0.72, smat, segs=14)
-    # Gallery display poster & East portal wall (merged flush w/ 122 Conference wall at X=11.30..11.46 -> 0 step behind TV!)
-    mb.add_box(11.30, 11.46, -15.56, -3.52, Z_F1 + 0.002, Z_CEIL1, "BIDC_WhiteDrywall")
+    # Gallery display poster & East portal wall punched cleanly w/ framed doorway into 122 Conference Room (Y=-5.50..-4.25)!
+    mb.add_box(11.30, 11.46, -15.56, -5.50, Z_F1 + 0.002, Z_CEIL1, "BIDC_WhiteDrywall")
+    mb.add_box(11.30, 11.46, -4.25, -3.52, Z_F1 + 0.002, Z_CEIL1, "BIDC_WhiteDrywall")
+    mb.add_box(11.30, 11.46, -5.495, -4.255, Z_F1 + 2.32, Z_CEIL1, "BIDC_WhiteDrywall")
+    mb.add_box(11.29, 11.47, -5.50, -5.44, Z_F1 + 0.002, Z_F1 + 2.318, "BIDC_Charcoal")  # Framed 122 door jamb S
+    mb.add_box(11.29, 11.47, -4.31, -4.25, Z_F1 + 0.002, Z_F1 + 2.318, "BIDC_Charcoal")  # Framed 122 door jamb N
+    mb.add_box(11.29, 11.47, -5.435, -4.315, Z_F1 + 2.26, Z_F1 + 2.318, "BIDC_Charcoal") # Framed 122 door header!
     mb.add_box(11.28, 11.298, -15.54, -9.86, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
     add_framed_art(mb, "-x", 11.29, -12.70, 2.05, 1.40, 1.85, "BIDC_Tex_Poster2")
 
@@ -169,14 +175,15 @@ def build_interior_f1(mb, mb_f2):
         for side in (-0.06, 0.06):
             mb.add_quad((x_s0, sy_b + side, Z_F1), (x_s1, sy_b + side, Z_F2 - 0.28), (x_s1, sy_b + side, Z_F2 - 0.08), (x_s0, sy_b + side, Z_F1 + 0.18), "BIDC_Charcoal")
         mb.add_quad((x_s0, sy_b - 0.06, Z_F1), (x_s1, sy_b - 0.06, Z_F2 - 0.28), (x_s1, sy_b + 0.06, Z_F2 - 0.28), (x_s0, sy_b + 0.06, Z_F1), "BIDC_Charcoal")
-    # Sleek glass-and-chrome stair guardrails on South & North flanks
-    for sy_r in (ys0 - 0.04, ys1 + 0.04):
-        for i in range(0, n_steps + 1, 6):
-            px = x_s0 + i * dx_s
-            pz = Z_F1 + i * dz_s
-            mb.add_cyl(px, sy_r, 0.024, pz, pz + 1.05, "BIDC_Chrome", segs=8)
-        mb.add_quad((x_s0, sy_r, Z_F1 + 0.08), (x_s1, sy_r, Z_F2 + 0.08), (x_s1, sy_r, Z_F2 + 0.98), (x_s0, sy_r, Z_F1 + 0.98), "BIDC_Glass")
-        mb.add_quad((x_s0, sy_r - 0.025, Z_F1 + 1.04), (x_s1, sy_r - 0.025, Z_F2 + 1.04), (x_s1, sy_r + 0.025, Z_F2 + 1.04), (x_s0, sy_r + 0.025, Z_F1 + 1.04), "BIDC_Chrome")
+    # Sleek glass-and-chrome stair guardrails seated cleanly ON TOP of oak treads (ZERO underside protrusion!)
+    for sy_r in (ys0 + 0.06, ys1 - 0.06):
+        for i in range(0, n_steps, 6):
+            px = x_s0 + (i + 0.5) * dx_s
+            pz = Z_F1 + (i + 1) * dz_s
+            mb.add_cyl(px, sy_r, 0.022, pz + 0.002, pz + 1.02, "BIDC_Chrome", segs=8)
+        mb.add_cyl(x_s1 - 0.05, sy_r, 0.022, Z_F2 + 0.002, Z_F2 + 1.02, "BIDC_Chrome", segs=8)
+        mb.add_quad((x_s0 + 0.10, sy_r, Z_F1 + 0.22), (x_s1 - 0.05, sy_r, Z_F2 + 0.12), (x_s1 - 0.05, sy_r, Z_F2 + 0.98), (x_s0 + 0.10, sy_r, Z_F1 + 1.08), "BIDC_Glass")
+        mb.add_quad((x_s0 + 0.10, sy_r - 0.024, Z_F1 + 1.12), (x_s1 - 0.05, sy_r - 0.024, Z_F2 + 1.02), (x_s1 - 0.05, sy_r + 0.024, Z_F2 + 1.02), (x_s0 + 0.10, sy_r + 0.024, Z_F1 + 1.12), "BIDC_Chrome")
 
     # =========================================================================
     # 5. 103 GENE HAAS FOUNDATION MANUFACTURING SHOP & 103A OPERATIONS DESK (shive_n33!)
@@ -234,12 +241,20 @@ def build_interior_f1(mb, mb_f2):
         mb.add_box(wx - 0.65, wx + 0.65, 6.45, 7.15, 2.26, 2.38, "BIDC_HaasRed")   # Lower capture canopy
         mb.add_box(wx - 0.42, wx + 0.42, 6.58, 7.02, 2.385, 2.58, "BIDC_HaasRed")  # Upper tapered plenum
         mb.add_cyl(wx, 6.80, 0.14, 2.585, Z_CEIL1 - 0.02, "BIDC_GalvDuct", segs=12)
-        mb.add_cyl(wx - 0.35, 6.75, 0.11, Z_F1 + 0.902, Z_F1 + 1.14, "BIDC_Charcoal", segs=12)  # Welding helmet on table!
+        # Articulated angled welding helmet w/ recessed tinted green-gold auto-darkening visor!
+        hx, hy = wx - 0.35, 6.72
+        mb.add_box(hx - 0.11, hx + 0.11, hy - 0.13, hy + 0.13, Z_F1 + 0.902, Z_F1 + 1.09, "BIDC_Charcoal")
+        mb.add_box(hx - 0.10, hx + 0.10, hy - 0.10, hy + 0.11, Z_F1 + 1.092, Z_F1 + 1.18, "BIDC_Charcoal")
+        mb.add_box(hx - 0.075, hx + 0.075, hy - 0.142, hy - 0.131, Z_F1 + 0.99, Z_F1 + 1.07, "BIDC_TurquoiseWall")  # Tinted visor!
+        mb.add_cyl(hx + 0.115, hy, 0.022, Z_F1 + 0.97, Z_F1 + 1.03, "BIDC_SafetyYellow", segs=8)                     # Headband dial
     mb.add_box(7.72, 7.82, 5.40, 8.20, Z_F1 + 0.002, 2.25, "BIDC_Charcoal")  # Welding bay screen
-    # Tall Argon/CO2 shielding-gas cylinders chained in steel rack against North wall of 103B
+    # Tall Argon/CO2 shielding-gas cylinders w/ smooth domed shoulders, brass collars & valve caps + safety rack!
     for gx, gmat in [(4.95, "BIDC_ToolBlue"), (5.32, "BIDC_HaasRed")]:
-        mb.add_cyl(gx, 9.25, 0.12, Z_F1 + 0.002, Z_F1 + 1.48, gmat, segs=14, smooth=True)
-        mb.add_cyl(gx, 9.25, 0.04, Z_F1 + 1.485, Z_F1 + 1.62, "BIDC_Chrome", segs=10)
+        mb.add_lathe(gx, 9.25, [(Z_F1 + 0.002, 0.12), (Z_F1 + 1.24, 0.12), (Z_F1 + 1.38, 0.095), (Z_F1 + 1.46, 0.045), (Z_F1 + 1.50, 0.04)], gmat, segs=16, smooth=True)
+        mb.add_cyl(gx, 9.25, 0.048, Z_F1 + 1.502, Z_F1 + 1.56, "BIDC_GoldOttoman", segs=12)  # Brass neck collar
+        mb.add_cyl(gx, 9.25, 0.026, Z_F1 + 1.562, Z_F1 + 1.66, "BIDC_GoldOttoman", segs=10)  # Brass valve stem
+        mb.add_cyl(gx, 9.25, 0.046, Z_F1 + 1.662, Z_F1 + 1.69, "BIDC_Charcoal", segs=12)     # Valve handwheel!
+    mb.add_box(4.78, 5.50, 9.08, 9.12, Z_F1 + 0.88, Z_F1 + 0.94, "BIDC_SafetyYellow")        # Cylinder restraint bar!
     # 141 Tooling Crib & Material Prep (X=11.5..17.2, Y=3.6..10.0 — zero empty rooms on F1!)
     add_tool_chest_bench(mb, 14.40, 5.40, Z_F1 + 0.002)
     add_tool_chest_bench(mb, 14.40, 8.20, Z_F1 + 0.002)
@@ -282,13 +297,14 @@ def build_interior_f1(mb, mb_f2):
     # =========================================================================
     # 8. 122 SE GLASS CONFERENCE ROOM (X=11.46..17.26, Y=-16.10..-3.60)
     # =========================================================================
-    mb.add_box(11.462, 11.478, -15.52, -3.65, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
+    mb.add_box(11.462, 11.478, -15.52, -5.52, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
+    mb.add_box(11.462, 11.478, -4.24, -3.65, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
     mb.add_box(11.465, X_IN_E - 0.06, -3.62, -3.48, Z_F1 + 0.002, Z_CEIL1, "BIDC_WhiteDrywall")
     mb.add_box(11.482, X_IN_E - 0.07, -3.635, -3.622, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
     mb.add_box(X_IN_E - 0.072, X_IN_E - 0.056, -14.76, -3.64, Z_F1 + 0.002, Z_F1 + 0.11, "BIDC_Charcoal")
     add_framed_art(mb, "+x", 11.46, -8.80, 2.05, 2.40, 1.38, "BIDC_Tex_ConfScreen")
     add_framed_art(mb, "-y", -3.62, 14.35, 2.05, 1.35, 1.75, "BIDC_Tex_Poster1")
-    # 8-seat oak & chrome conference table dressed w/ laptops, carafe + glowing suspended linear LEDs!
+    # 8-seat oak & chrome conference table dressed w/ laptops, carafe + paired glowing linear LED bars!
     mb.add_box(13.55, 15.05, -11.40, -6.40, Z_F1 + 0.72, Z_F1 + 0.77, "BIDC_ReclaimedOak")
     for ty in (-10.6, -8.9, -7.2):
         mb.add_cyl(14.30, ty, 0.09, Z_F1 + 0.002, Z_F1 + 0.718, "BIDC_Chrome", segs=12)
@@ -296,23 +312,36 @@ def build_interior_f1(mb, mb_f2):
         mb.add_box(13.85, 14.15, ly - 0.16, ly + 0.16, Z_F1 + 0.772, Z_F1 + 0.79, "BIDC_SilverACM")
         mb.add_box(14.13, 14.16, ly - 0.16, ly + 0.16, Z_F1 + 0.792, Z_F1 + 1.00, "BIDC_Charcoal")
     mb.add_cyl(14.55, -8.90, 0.065, Z_F1 + 0.772, Z_F1 + 1.02, "BIDC_Chrome", segs=12)
-    mb.add_box(13.85, 14.75, -10.80, -10.64, Z_CEIL1 - 0.45, Z_CEIL1 - 0.37, "BIDC_LightEmit")
-    mb.add_box(13.85, 14.75, -7.20, -7.04, Z_CEIL1 - 0.45, Z_CEIL1 - 0.37, "BIDC_LightEmit")
+    for lx_l in (13.45, 15.15):
+        mb.add_box(lx_l - 0.09, lx_l + 0.09, -11.20, -6.60, Z_CEIL1 - 0.34, Z_CEIL1 - 0.26, "BIDC_LightEmit")
     for cy in (-10.6, -9.45, -8.35, -7.2):
         add_mesh_office_chair(mb, 13.05, cy, Z_F1 + 0.002, facing="+x", seat_mat="BIDC_SofaTurquoise")
         add_mesh_office_chair(mb, 15.55, cy, Z_F1 + 0.002, facing="-x", seat_mat="BIDC_SofaTurquoise")
-    mb.add_box(13.10, 15.60, -4.35, -3.72, Z_F1 + 0.002, Z_F1 + 0.78, "BIDC_WhiteLaminate")
+    # Articulated 4-door conference credenza w/ recessed toe-kick, door panels & brushed-chrome pulls!
+    mb.add_box(13.14, 15.56, -4.31, -3.72, Z_F1 + 0.002, Z_F1 + 0.09, "BIDC_Charcoal")
+    mb.add_box(13.10, 15.60, -4.35, -3.72, Z_F1 + 0.092, Z_F1 + 0.78, "BIDC_WhiteLaminate")
     mb.add_box(13.08, 15.62, -4.37, -3.70, Z_F1 + 0.782, Z_F1 + 0.82, "BIDC_ReclaimedOak")
+    for di in range(4):
+        dx0 = 13.14 + di * 0.61
+        mb.add_box(dx0 + 0.015, dx0 + 0.59, -4.365, -4.352, Z_F1 + 0.12, Z_F1 + 0.75, "BIDC_SilverACM")
+        px = dx0 + 0.52 if di % 2 == 0 else dx0 + 0.08
+        mb.add_box(px - 0.012, px + 0.012, -4.385, -4.367, Z_F1 + 0.42, Z_F1 + 0.64, "BIDC_Chrome")
 
     # =========================================================================
     # 9. 130/132 1F 4-WALL SUBWAY-TILED ADA RESTROOM (X=11.40..17.26, Y=-3.48..+3.20)
     # =========================================================================
-    mb.add_box(11.30, 11.46, -3.47, 3.22, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
+    # West wall punched cleanly w/ framed corridor doorway (Y=1.85..2.98 -> connected to main F1 concourse!)
+    mb.add_box(11.30, 11.46, -3.47, 1.85, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
+    mb.add_box(11.30, 11.46, 2.98, 3.22, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
+    mb.add_box(11.30, 11.46, 1.855, 2.975, Z_F1 + 2.32, Z_CEIL1, "BIDC_SubwayTile")
+    mb.add_box(11.29, 11.47, 1.85, 1.91, Z_F1 + 0.002, Z_F1 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.29, 11.47, 2.92, 2.98, Z_F1 + 0.002, Z_F1 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.29, 11.47, 1.915, 2.915, Z_F1 + 2.26, Z_F1 + 2.318, "BIDC_Charcoal")
     mb.add_box(11.46, X_IN_E - 0.06, -3.475, -3.435, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
     mb.add_box(11.46, 13.80, 3.16, 3.30, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
     mb.add_box(14.95, X_IN_E - 0.06, 3.16, 3.30, Z_F1 + 0.002, Z_CEIL1, "BIDC_SubwayTile")
-    mb.add_box(13.80, 14.95, 3.16, 3.30, 2.35, Z_CEIL1, "BIDC_SubwayTile")  # Restroom open entry doorway
-    # West-wall Floating Granite Vanity cleanly split around TWO genuine hollow porcelain sinks (Y=-1.75 & Y=-0.45)!
+    mb.add_box(13.80, 14.95, 3.16, 3.30, 2.35, Z_CEIL1, "BIDC_SubwayTile")  # Restroom open North doorway
+    # West-wall Floating Granite Vanity cleanly split around TWO genuine hollow porcelain sinks + chrome soap dispensers!
     vz0, vz1 = Z_F1 + 0.72, Z_F1 + 0.86
     vx0, vx1 = 11.48, 12.16
     s1y, s2y, shx, shy = -1.75, -0.45, 0.165, 0.25
@@ -324,21 +353,32 @@ def build_interior_f1(mb, mb_f2):
         mb.add_box(vx0, sx_c - shx, sy - shy, sy + shy, vz0, vz1, "BIDC_Granite")
         mb.add_box(sx_c + shx, vx1, sy - shy, sy + shy, vz0, vz1, "BIDC_Granite")
         add_recessed_sink(mb, sx_c, sy, vz1, facing="+x", mat="BIDC_Porcelain", hx=shx, hy=shy, depth=0.14)
-    # Full-width framed chrome mirror + glowing LED vanity bar + stainless towel dispenser & waste bin!
+        mb.add_cyl(11.62, sy + 0.34, 0.032, vz1 + 0.002, vz1 + 0.14, "BIDC_Chrome", segs=12)  # Counter soap dispenser!
+    # Full-width framed chrome mirror + glowing LED vanity bar + brushed-stainless towel dispenser & waste bin clearly in view!
     mb.add_box(11.465, 11.495, -2.50, 0.40, Z_F1 + 1.08, Z_F1 + 2.08, "BIDC_Chrome")
     mb.add_quad((11.498, -2.46, Z_F1 + 1.12), (11.498, 0.36, Z_F1 + 1.12), (11.498, 0.36, Z_F1 + 2.04), (11.498, -2.46, Z_F1 + 2.04), "BIDC_Mirror")
     mb.add_box(11.47, 11.55, -2.35, 0.25, Z_F1 + 2.14, Z_F1 + 2.22, "BIDC_LightEmit")
-    mb.add_box(11.47, 11.63, 1.15, 1.50, Z_F1 + 1.18, Z_F1 + 1.62, "BIDC_Stainless")  # Paper towel dispenser
-    mb.add_box(11.48, 11.78, 1.12, 1.54, Z_F1 + 0.002, Z_F1 + 0.62, "BIDC_Stainless")  # Waste bin
-    # Wide-open ADA Stall (half-depth privacy wing X=16.05..17.24 -> 100% clear sightline to sculpted toilet & grab bars!)
-    mb.add_box(16.05, 17.24, -1.04, -0.98, Z_F1 + 0.30, Z_F1 + 1.98, "BIDC_StallCharcoal")
-    add_commercial_toilet(mb, 17.22, -2.25, Z_F1 + 0.002, facing="-x")
-    mb.add_cyl(17.16, -2.75, 0.018, -1.75, Z_F1 + 0.88, "BIDC_Chrome", segs=10, axis="y")     # Rear grab bar (cleanly above flushometer!)
-    mb.add_cyl(15.65, 17.05, 0.018, -3.35, Z_F1 + 0.88, "BIDC_Chrome", segs=10, axis="x")    # Side grab bar!
-    mb.add_box(16.15, 16.35, -3.41, -3.32, Z_F1 + 0.62, Z_F1 + 0.74, "BIDC_Chrome")          # Chrome TP dispenser!
-    # 2 Glowing Ceiling LED Drum Fixtures cleanly visible in restroom view
-    mb.add_cyl(14.20, -1.60, 0.24, Z_CEIL1 - 0.08, Z_CEIL1 - 0.01, "BIDC_LightEmit", segs=18)
-    mb.add_cyl(14.20,  1.20, 0.24, Z_CEIL1 - 0.08, Z_CEIL1 - 0.01, "BIDC_LightEmit", segs=18)
+    mb.add_box(11.47, 11.65, -3.18, -2.76, Z_F1 + 1.16, Z_F1 + 1.66, "BIDC_Stainless")       # Paper towel dispenser (in frame!)
+    mb.add_box(11.652, 11.662, -3.12, -2.82, Z_F1 + 1.18, Z_F1 + 1.24, "BIDC_Charcoal")       # Dispenser slot
+    mb.add_box(11.48, 11.82, -3.20, -2.74, Z_F1 + 0.002, Z_F1 + 0.68, "BIDC_Stainless")       # Brushed-stainless waste bin!
+    mb.add_box(11.52, 11.78, -3.16, -2.78, Z_F1 + 0.682, Z_F1 + 0.70, "BIDC_Charcoal")        # Waste bin open liner top
+    # Complete Enclosed-Ajar SE ADA Stall facing North (+y) toward camera -> 100% unobstructed view of sculpted toilet, flushometer & grab bars!
+    mb.add_box(14.94, 15.00, -3.40, -1.58, Z_F1 + 0.30, Z_F1 + 2.00, "BIDC_StallCharcoal")   # West stall divider
+    mb.add_box(14.92, 15.04, -1.57, -1.47, Z_F1 + 0.142, Z_F1 + 2.06, "BIDC_StallCharcoal")  # Floor-anchored front pilaster!
+    mb.add_box(14.90, 15.06, -1.59, -1.45, Z_F1 + 0.002, Z_F1 + 0.14, "BIDC_Stainless")      # Stainless pilaster floor shoe!
+    mb.add_box(17.12, 17.24, -1.57, -1.47, Z_F1 + 0.142, Z_F1 + 2.06, "BIDC_StallCharcoal")  # East strike pilaster!
+    mb.add_box(17.10, 17.24, -1.59, -1.45, Z_F1 + 0.002, Z_F1 + 0.14, "BIDC_Stainless")      # East pilaster floor shoe!
+    # Ajar stall door hinged at West pilaster (14.98, -1.47) swung 70 deg outward toward NW (14.68, -0.68 -> clear of toilet!)
+    d_p0, d_p1 = (14.98, -1.46), (14.68, -0.66)
+    mb.add_quad((d_p0[0], d_p0[1], Z_F1 + 0.30), (d_p1[0], d_p1[1], Z_F1 + 0.30), (d_p1[0], d_p1[1], Z_F1 + 1.98), (d_p0[0], d_p0[1], Z_F1 + 1.98), "BIDC_StallCharcoal")
+    mb.add_quad((d_p1[0] + 0.03, d_p1[1], Z_F1 + 0.30), (d_p0[0] + 0.03, d_p0[1], Z_F1 + 0.30), (d_p0[0] + 0.03, d_p0[1], Z_F1 + 1.98), (d_p1[0] + 0.03, d_p1[1], Z_F1 + 1.98), "BIDC_StallCharcoal")
+    add_commercial_toilet(mb, 16.25, -3.41, Z_F1 + 0.002, facing="+y")
+    mb.add_cyl(15.70, 16.80, 0.018, -3.35, Z_F1 + 0.88, "BIDC_Chrome", segs=10, axis="x")    # Rear grab bar cleanly above flushometer!
+    mb.add_cyl(17.16, -3.28, 0.018, -1.95, Z_F1 + 0.88, "BIDC_Chrome", segs=10, axis="y")    # Side grab bar along East wall!
+    mb.add_box(17.13, 17.22, -2.75, -2.55, Z_F1 + 0.62, Z_F1 + 0.74, "BIDC_Chrome")          # Chrome TP dispenser!
+    # 2 Glowing Ceiling LED Drum Fixtures cleanly visible in int_07 frame!
+    mb.add_cyl(13.65, -1.15, 0.28, Z_CEIL1 - 0.09, Z_CEIL1 - 0.01, "BIDC_LightEmit", segs=18)
+    mb.add_cyl(15.10, -2.25, 0.28, Z_CEIL1 - 0.09, Z_CEIL1 - 0.01, "BIDC_LightEmit", segs=18)
 
     # =========================================================================
     # 10. F1 DROPPED ACOUSTIC CEILINGS ON mb_f2 (Hidden in F1 cutaway! Leaves BOTH Atriums OPEN!)

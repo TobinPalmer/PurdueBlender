@@ -222,7 +222,7 @@ def get_views():
         ("ext_06_north_highbay",     ( -0.5,  66.0,  6.5), ( -0.5,  2.0, 5.4), 34, False, []),
         ("ext_07_nw_russell_brick",  (-38.0,  34.0,  6.2), ( -2.0,  2.0, 5.2), 32, False, []),
         ("ext_08_west_russell_elev", (-66.0,  -0.5,  6.0), ( -4.0, -0.5, 5.2), 34, False, []),
-        ("ext_09_sw_canopy_closeup", (-21.0, -25.5,  2.6), ( -6.5,-16.8, 3.2), 28, False, []),
+        ("ext_09_sw_canopy_closeup", (-23.6, -27.2,  2.7), ( -8.0,-16.8, 3.1), 26, False, []),
         ("ext_10_aerial_roof_esri",  ( -2.0, -24.0, 58.0), ( -0.5, -0.5, 6.0), 34, False, []),
         # 12 Interior Views (every signature room on F1 & F2 — 100% unobstructed sightlines!)
         ("int_01_f1_oak_gallery",    (-11.4, -12.6,  1.8), (  8.0,-12.6, 2.0), 22, True,  []),
@@ -231,7 +231,7 @@ def get_views():
         ("int_04_f1_hot_work_bay",   (  5.6,   1.8,  1.9), (  7.8,  7.6, 2.0), 22, True,  []),
         ("int_05_f1_highbay_137",    (  2.6,   7.4,  2.4), (-11.0, 11.4, 2.6), 22, True,  []),
         ("int_06_f1_conf_122",       ( 16.4, -14.8,  1.8), ( 13.0, -7.8, 1.6), 22, True,  []),
-        ("int_07_f1_ada_restroom",   ( 13.1,   2.2,  1.65),( 14.3, -2.0, 1.15),19, True,  []),
+        ("int_07_f1_ada_restroom",   ( 13.0,   2.4,  1.58),( 14.3, -2.1, 1.52),17, True,  []),
         ("int_08_f2_design_studio",  ( -6.6,  -7.8,  6.8), (-13.0,  0.8, 6.6), 21, True,  []),
         ("int_09_f2_south_lounge",   (-15.4, -12.2,  6.7), (  4.0,-12.0, 6.6), 21, True,  []),
         ("int_10_f2_3d_print_lab",   (  5.8,   4.1,  6.7), (  8.4, 10.6, 6.2), 21, True,  []),

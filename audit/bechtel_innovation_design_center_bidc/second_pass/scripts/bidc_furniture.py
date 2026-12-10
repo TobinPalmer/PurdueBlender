@@ -50,7 +50,7 @@ def add_tool_chest_bench(mb, cx, cy, z0):
 
 
 def add_3d_printer_bay(mb, cx, cy, z0, count=3):
-    """Articulated steel lab bench topped with enclosed Bambu X1E / Stratasys 3D printers w/ filament spools."""
+    """Articulated steel lab bench w/ recessed-chamber glazed Bambu X1E / Stratasys 3D printers & hollow flanged filament spools!"""
     w = count * 0.78 + 0.24
     hw = w * 0.5
     mb.add_box(cx - hw, cx + hw, cy - 0.42, cy + 0.42, z0 + 0.76, z0 + 0.81, "BIDC_WhiteLaminate")
@@ -58,10 +58,31 @@ def add_3d_printer_bay(mb, cx, cy, z0, count=3):
         for ly in (-0.36, 0.36): mb.add_box(cx + lx - 0.025, cx + lx + 0.025, cy + ly - 0.025, cy + ly + 0.025, z0, z0 + 0.758, "BIDC_Charcoal")
     for k in range(count):
         px = cx - hw + 0.50 + k * 0.78
-        mb.add_box(px - 0.24, px + 0.24, cy - 0.24, cy + 0.24, z0 + 0.812, z0 + 1.36, "BIDC_SilverACM")
-        mb.add_box(px - 0.19, px + 0.19, cy - 0.255, cy - 0.242, z0 + 0.92, z0 + 1.28, "BIDC_Charcoal")   # Print chamber
-        mb.add_box(px - 0.14, px + 0.14, cy - 0.262, cy - 0.256, z0 + 1.29, z0 + 1.34, "BIDC_LightEmit")  # LED status bar
-        mb.add_cyl(px, cy + 0.04, 0.09, z0 + 1.365, z0 + 1.44, "BIDC_TurquoiseWall" if k % 2 == 0 else "BIDC_MagentaAccent", segs=14)
+        # Open-front enclosure housing (base, top, back, left & right walls) revealing real interior print chamber!
+        mb.add_box(px - 0.24, px + 0.24, cy - 0.24, cy + 0.24, z0 + 0.812, z0 + 0.90, "BIDC_SilverACM")   # Base
+        mb.add_box(px - 0.24, px + 0.24, cy - 0.24, cy + 0.24, z0 + 1.29, z0 + 1.36, "BIDC_SilverACM")    # Top header
+        mb.add_box(px - 0.24, px + 0.24, cy + 0.14, cy + 0.24, z0 + 0.902, z0 + 1.288, "BIDC_Charcoal")   # Back chamber wall
+        mb.add_box(px - 0.24, px - 0.19, cy - 0.24, cy + 0.138, z0 + 0.902, z0 + 1.288, "BIDC_SilverACM") # Left frame
+        mb.add_box(px + 0.19, px + 0.24, cy - 0.24, cy + 0.138, z0 + 0.902, z0 + 1.288, "BIDC_SilverACM") # Right frame
+        # Interior print bed build plate, twin chrome Z-rods, X-gantry & bright extruder head!
+        mb.add_box(px - 0.14, px + 0.14, cy - 0.14, cy + 0.08, z0 + 0.94, z0 + 0.965, "BIDC_AnodizedMullion")
+        mb.add_box(px - 0.06, px + 0.06, cy - 0.08, cy + 0.02, z0 + 0.968, z0 + 1.04, "BIDC_TurquoiseWall" if k % 2 == 0 else "BIDC_GoldOttoman")
+        mb.add_cyl(px - 0.16, cy + 0.06, 0.009, z0 + 0.905, z0 + 1.285, "BIDC_Chrome", segs=8)
+        mb.add_cyl(px + 0.16, cy + 0.06, 0.009, z0 + 0.905, z0 + 1.285, "BIDC_Chrome", segs=8)
+        mb.add_box(px - 0.18, px + 0.18, cy - 0.05, cy - 0.01, z0 + 1.18, z0 + 1.21, "BIDC_Chrome")       # X-gantry
+        mb.add_box(px - 0.045, px + 0.045, cy - 0.07, cy + 0.01, z0 + 1.12, z0 + 1.178, "BIDC_HaasRed")   # Extruder toolhead!
+        # Single-sheet glass front chamber door + vertical chrome handle + LED status strip!
+        mb.add_quad((px - 0.185, cy - 0.242, z0 + 0.908), (px + 0.185, cy - 0.242, z0 + 0.908),
+                    (px + 0.185, cy - 0.242, z0 + 1.282), (px - 0.185, cy - 0.242, z0 + 1.282), "BIDC_Glass")
+        mb.add_box(px + 0.145, px + 0.168, cy - 0.262, cy - 0.246, z0 + 1.04, z0 + 1.16, "BIDC_Chrome")
+        mb.add_box(px - 0.15, px + 0.15, cy - 0.248, cy - 0.241, z0 + 1.305, z0 + 1.345, "BIDC_LightEmit")
+        # Upright hollow flanged filament spool on rear chrome holder!
+        fmat = "BIDC_TurquoiseWall" if k % 2 == 0 else "BIDC_MagentaAccent"
+        mb.add_box(px - 0.02, px + 0.02, cy + 0.10, cy + 0.14, z0 + 1.362, z0 + 1.50, "BIDC_Chrome")      # Spool mast
+        mb.add_cyl(px, cy + 0.00, 0.105, cy + 0.012, z0 + 1.48, "BIDC_Charcoal", segs=16, axis="y")       # Front flange
+        mb.add_cyl(px, cy + 0.075, 0.105, cy + 0.087, z0 + 1.48, "BIDC_Charcoal", segs=16, axis="y")      # Rear flange
+        mb.add_cyl(px, cy + 0.015, 0.088, cy + 0.072, z0 + 1.48, fmat, segs=16, axis="y")                 # Wound filament coil!
+        mb.add_cyl(px, cy - 0.004, 0.036, cy + 0.092, z0 + 1.48, "BIDC_SilverACM", segs=12, axis="y")     # Center axle hub!
 
 
 def add_mesh_office_chair(mb, cx, cy, z0, facing="-y", seat_mat="BIDC_LimeAccent"):
@@ -140,14 +161,15 @@ def add_recessed_sink(mb, cx, cy, z_top, facing="+y", mat="BIDC_Porcelain", hx=0
     mb.add_cyl(cx, cy, 0.036, zb + t + 0.001, zb + t + 0.006, "BIDC_Chrome", segs=16)
     mb.add_cyl(cx, cy, 0.022, zb + t + 0.006, zb + t + 0.009, "BIDC_Charcoal", segs=14)
     fx, fy = cx - dx * (hy + 0.065), cy - dy * (hy + 0.065)
-    mb.add_cyl(fx, fy, 0.014, z_top + 0.001, z_top + 0.16, "BIDC_Chrome", segs=10)
+    mb.add_cyl(fx, fy, 0.024, z_top + 0.001, z_top + 0.022, "BIDC_Chrome", segs=12)  # Faucet escutcheon base
+    mb.add_cyl(fx, fy, 0.017, z_top + 0.023, z_top + 0.19, "BIDC_Chrome", segs=12)   # Bold chrome riser
     if abs(dx) > 0.5:
-        u0, u1 = (fx - 0.012, fx + dx * 0.16) if dx > 0 else (fx + dx * 0.16, fx + 0.012)
-        mb.add_box(u0, u1, fy - 0.012, fy + 0.012, z_top + 0.161, z_top + 0.185, "BIDC_Chrome")
+        u0, u1 = (fx - 0.016, fx + dx * 0.175) if dx > 0 else (fx + dx * 0.175, fx + 0.016)
+        mb.add_box(u0, u1, fy - 0.016, fy + 0.016, z_top + 0.192, z_top + 0.222, "BIDC_Chrome")
     else:
-        v0, v1 = (fy - 0.012, fy + dy * 0.16) if dy > 0 else (fy + dy * 0.16, fy + 0.012)
-        mb.add_box(fx - 0.012, fx + 0.012, v0, v1, z_top + 0.161, z_top + 0.185, "BIDC_Chrome")
-    mb.add_cyl(fx + dx * 0.145, fy + dy * 0.145, 0.011, z_top + 0.11, z_top + 0.16, "BIDC_Chrome", segs=10)
+        v0, v1 = (fy - 0.016, fy + dy * 0.175) if dy > 0 else (fy + dy * 0.175, fy + 0.016)
+        mb.add_box(fx - 0.016, fx + 0.016, v0, v1, z_top + 0.192, z_top + 0.222, "BIDC_Chrome")
+    mb.add_cyl(fx + dx * 0.155, fy + dy * 0.155, 0.014, z_top + 0.13, z_top + 0.19, "BIDC_Chrome", segs=10)
 
 
 def add_commercial_toilet(mb, cx, cy, z0, facing="-x"):

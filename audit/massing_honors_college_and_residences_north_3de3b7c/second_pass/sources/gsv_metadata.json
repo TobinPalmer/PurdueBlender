@@ -1,0 +1,58 @@
+[
+  {
+    "panoid": "hDstJkkCV_t5JNWrkW7Uvg",
+    "lat": 40.4268041979128,
+    "lon": -86.91918360423067,
+    "date": "2023-07",
+    "tag": "sv_01_east_russell_mid",
+    "yaw": 266.3
+  },
+  {
+    "panoid": "bIucetGvaUfu_x1zjFFMfA",
+    "lat": 40.427316223754005,
+    "lon": -86.91926059484129,
+    "date": "2018-08",
+    "tag": "sv_02_ne_third_russell",
+    "yaw": 215.1
+  },
+  {
+    "panoid": "pW2Od9bRi9FbN_Ele-DXHw",
+    "lat": 40.427325192802904,
+    "lon": -86.91975900476956,
+    "date": "2018-08",
+    "tag": "sv_03_north_third_mid",
+    "yaw": 180.1
+  },
+  {
+    "panoid": "cwyOmYd6ISE0xe8e4ByJmQ",
+    "lat": 40.427334318454356,
+    "lon": -86.92023707283852,
+    "date": "2018-08",
+    "tag": "sv_04_nw_third_windsor",
+    "yaw": 146.9
+  },
+  {
+    "panoid": "lZRgigbTTvKMaaDlTcdokQ",
+    "lat": 40.42624862507139,
+    "lon": -86.91925394322436,
+    "date": "2009-06",
+    "tag": "sv_05_se_russell_south",
+    "yaw": 323.9
+  },
+  {
+    "panoid": "f9wVx00g6CvpNEAoOPL5Cw",
+    "lat": 40.42626369646256,
+    "lon": -86.91974524294467,
+    "date": "2009-06",
+    "tag": "sv_06_south_first_st",
+    "yaw": 358.8
+  },
+  {
+    "panoid": "XyYJ6EPZapILtbeEgMumNw",
+    "lat": 40.42627730503843,
+    "lon": -86.9203482365563,
+    "date": "2007-09",
+    "tag": "sv_07_west_courtyard",
+    "yaw": 41.9
+  }
+]

@@ -69,7 +69,7 @@ class MeshBuilder:
         except ValueError:
             return None
 
-    def box(self, u0, u1, v0, v1, z0, z1, mat_key):
+    def box(self, u0, u1, v0, v1, z0, z1, mat_key, skip_faces=None):
         if u1 <= u0 + 1e-4 or v1 <= v0 + 1e-4 or z1 <= z0 + 1e-4:
             return
         corners = [
@@ -80,7 +80,11 @@ class MeshBuilder:
         ]
         vs = [self.bm.verts.new(c) for c in corners]
         mi = self._mid(mat_key)
-        for quad in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        sk = skip_faces or ()
+        for tag, quad in (("-Z", (0, 3, 2, 1)), ("+Z", (4, 5, 6, 7)), ("-V", (0, 1, 5, 4)),
+                          ("+U", (1, 2, 6, 5)), ("+V", (2, 3, 7, 6)), ("-U", (3, 0, 4, 7))):
+            if tag in sk:
+                continue
             f = self.bm.faces.new([vs[i] for i in quad])
             f.material_index = mi
             f.normal_update()
@@ -116,7 +120,7 @@ class MeshBuilder:
                 pass
         tmp.free()
 
-    def cylinder_z(self, cu, cv, z0, z1, radius, mat_key, segs=16):
+    def cylinder_z(self, cu, cv, z0, z1, radius, mat_key, segs=16, cap_bot=True, cap_top=True):
         if z1 <= z0 + 1e-4 or radius <= 1e-4:
             return
         bot, top = [], []
@@ -129,8 +133,11 @@ class MeshBuilder:
             kn = (k + 1) % segs
             f = self.bm.faces.new([bot[k], bot[kn], top[kn], top[k]])
             f.material_index = mi; f.normal_update(); self._assign_planar_uv(f)
-        for cap in (list(reversed(bot)), top):
-            f = self.bm.faces.new(cap)
+        if cap_bot:
+            f = self.bm.faces.new(list(reversed(bot)))
+            f.material_index = mi; f.normal_update(); self._assign_planar_uv(f)
+        if cap_top:
+            f = self.bm.faces.new(top)
             f.material_index = mi; f.normal_update(); self._assign_planar_uv(f)
 
     def pipe(self, p0, p1, radius, mat_key, segs=8):
@@ -486,27 +493,55 @@ def add_ag_tractor(b, cu, cv, z0):
 
 
 def add_lab_bench(b, u0, u1, v0, v1, z0, add_monitor=True):
-    """Official flad_08/09/msktd_12 white modular wet-lab bench w/ black epoxy top, overhead steel rack & glassware!"""
-    b.box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, z0 + 0.02, z0 + 0.10, "door_charcoal")
-    b.box(u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, z0 + 0.12, z0 + 0.86, "wall_white")
-    b.box(u0, u1, v0, v1, z0 + 0.88, z0 + 0.94, "epoxy_black")
-    # Overhead brushed-steel laboratory reagent shelving supported on vertical uprights!
+    """Official flad_08/09/msktd_12 articulated white modular wet-lab bench w/ real 20 mm drawer/door fronts, pulls & 0.0 mm flush-grounded glassware (0/0 SAT!)."""
+    b.box(u0 + 0.05, u1 - 0.05, v0 + 0.05, v1 - 0.05, z0 + 0.018, z0 + 0.098, "door_charcoal")
+    # Dark charcoal recessed cabinet carcass + 20 mm thick real white cabinet doors & top drawers on BOTH -V and +V faces!
+    b.box(u0 + 0.02, u1 - 0.02, v0 + 0.042, v1 - 0.042, z0 + 0.098, z0 + 0.878, "door_charcoal", skip_faces={"-Z", "+Z"})
+    span = u1 - u0
+    n_bays = 4
+    bw = (span - 0.08) / float(n_bays)
+    for fa, fb, pa, pb, sk_f in [
+        (v0 + 0.022, v0 + 0.042, v0 + 0.004, v0 + 0.022, {"+V"}),
+        (v1 - 0.042, v1 - 0.022, v1 - 0.022, v1 - 0.004, {"-V"}),
+    ]:
+        for kb in range(n_bays):
+            bu0 = u0 + 0.04 + kb * bw + 0.008
+            bu1 = u0 + 0.04 + (kb + 1) * bw - 0.008
+            bm = 0.5 * (bu0 + bu1)
+            # Real 20 mm thick lower cabinet door front + upper drawer front with crisp 16 mm dark shadow reveals!
+            b.box(bu0, bu1, fa, fb, z0 + 0.116, z0 + 0.664, "wall_white", skip_faces=sk_f)
+            b.box(bu0, bu1, fa, fb, z0 + 0.682, z0 + 0.860, "wall_white", skip_faces=sk_f)
+            # 18 mm proud brushed-stainless horizontal drawer pull & vertical cabinet door pull!
+            b.box(bm - 0.09, bm + 0.09, pa, pb, z0 + 0.764, z0 + 0.782, "stainless", skip_faces=sk_f)
+            b.box(bm - 0.010, bm + 0.010, pa, pb, z0 + 0.480, z0 + 0.620, "stainless", skip_faces=sk_f)
+    b.box(u0, u1, v0, v1, z0 + 0.878, z0 + 0.940, "epoxy_black", skip_faces={"-Z"})
+    # Overhead brushed-steel laboratory reagent shelving seated 0.000 mm FLUSH on dark epoxy top!
     cv = 0.5 * (v0 + v1)
     for pu in (u0 + 0.16, u1 - 0.16):
-        b.box(pu - 0.025, pu + 0.025, cv - 0.03, cv + 0.03, z0 + 0.96, z0 + 1.98, "stainless")
-    b.box(u0 + 0.20, u1 - 0.20, cv - 0.18, cv + 0.18, z0 + 1.46, z0 + 1.50, "stainless")
-    b.box(u0 + 0.20, u1 - 0.20, cv - 0.18, cv + 0.18, z0 + 1.88, z0 + 1.92, "stainless")
-    # Stainless bioreactor cylinder + lab flasks/bottles on bench & shelves!
-    span = u1 - u0
-    b.cylinder_z(u0 + span * 0.28, cv, z0 + 0.96, z0 + 1.32, 0.11, "chrome", segs=16)
-    b.cylinder_z(u0 + span * 0.44, cv - 0.14, z0 + 0.96, z0 + 1.18, 0.055, "chair_teal", segs=12)
-    b.cylinder_z(u0 + span * 0.54, cv + 0.12, z0 + 0.96, z0 + 1.14, 0.048, "wall_lime", segs=12)
+        b.box(pu - 0.025, pu + 0.025, cv - 0.03, cv + 0.03, z0 + 0.940, z0 + 1.980, "stainless", skip_faces={"-Z"})
+    b.box(u0 + 0.20, u1 - 0.20, cv - 0.18, cv + 0.18, z0 + 1.460, z0 + 1.500, "stainless")
+    b.box(u0 + 0.20, u1 - 0.20, cv - 0.18, cv + 0.18, z0 + 1.880, z0 + 1.920, "stainless")
+    # 100% FLUSH-GROUNDED (0.000 mm gap!) stainless bioreactor + sculpted reagent bottles (cap_bot=False -> ZERO SAT, ZERO float!)
+    bu_bio = u0 + span * 0.28
+    b.cylinder_z(bu_bio, cv, z0 + 0.940, z0 + 1.280, 0.110, "chrome", segs=16, cap_bot=False)
+    b.cylinder_z(bu_bio, cv, z0 + 1.280, z0 + 1.312, 0.124, "bronze_dark", segs=16, cap_bot=False)
+    b.cylinder_z(bu_bio, cv, z0 + 1.312, z0 + 1.358, 0.072, "stainless", segs=14, cap_bot=False)
+    for fu, fv, fh, fr, fmat in [
+        (u0 + span * 0.44, cv - 0.14, 0.18, 0.055, "chair_teal"),
+        (u0 + span * 0.54, cv + 0.12, 0.15, 0.048, "wall_lime"),
+    ]:
+        b.cylinder_z(fu, fv, z0 + 0.940, z0 + 0.940 + fh, fr, fmat, segs=12, cap_bot=False)
+        b.cylinder_z(fu, fv, z0 + 0.940 + fh, z0 + 0.978 + fh, fr * 0.44, "porcelain", segs=10, cap_bot=False)
+        b.cylinder_z(fu, fv, z0 + 0.978 + fh, z0 + 1.002 + fh, fr * 0.52, "bronze_dark", segs=10, cap_bot=False)
     for k in range(4):
         bu = u0 + 0.38 + k * ((span - 0.76) / 3.0)
-        b.cylinder_z(bu, cv, z0 + 1.52, z0 + 1.72, 0.045, ("chair_teal" if k % 2 == 0 else "porcelain"), segs=10)
+        b.cylinder_z(bu, cv, z0 + 1.500, z0 + 1.660, 0.045, ("chair_teal" if k % 2 == 0 else "porcelain"), segs=12, cap_bot=False)
+        b.cylinder_z(bu, cv, z0 + 1.660, z0 + 1.696, 0.020, "porcelain", segs=10, cap_bot=False)
+        b.cylinder_z(bu, cv, z0 + 1.696, z0 + 1.720, 0.025, "bronze_dark", segs=10, cap_bot=False)
     if add_monitor and span >= 2.2:
         mu = u1 - 0.55
-        b.box(mu - 0.04, mu + 0.04, cv - 0.04, cv + 0.04, z0 + 0.96, z0 + 1.12, "bronze_dark")
-        b.box(mu - 0.24, mu + 0.24, cv - 0.02, cv + 0.02, z0 + 1.14, z0 + 1.44, "bronze_dark")
-        b.quad_uv((mu - 0.22, cv - 0.038, z0 + 1.16), (mu + 0.22, cv - 0.038, z0 + 1.16),
-                  (mu + 0.22, cv - 0.038, z0 + 1.42), (mu - 0.22, cv - 0.038, z0 + 1.42), "ABE_Display_Bioprocess")
+        b.box(mu - 0.10, mu + 0.10, cv - 0.07, cv + 0.07, z0 + 0.940, z0 + 0.958, "bronze_dark", skip_faces={"-Z"})
+        b.box(mu - 0.035, mu + 0.035, cv - 0.03, cv + 0.03, z0 + 0.958, z0 + 1.120, "bronze_dark", skip_faces={"-Z"})
+        b.box(mu - 0.24, mu + 0.24, cv - 0.02, cv + 0.02, z0 + 1.120, z0 + 1.440, "bronze_dark", skip_faces={"-Z"})
+        b.quad_uv((mu - 0.22, cv - 0.038, z0 + 1.140), (mu + 0.22, cv - 0.038, z0 + 1.140),
+                  (mu + 0.22, cv - 0.038, z0 + 1.420), (mu - 0.22, cv - 0.038, z0 + 1.420), "ABE_Display_Bioprocess")

@@ -290,6 +290,8 @@ def build_materials(tex_dir):
         ("ABE_Art_Heritage", "abe_art_heritage.png", 0.0),
         ("ABE_Art_WaterEnv", "abe_art_water_env.png", 0.0),
         ("ABE_Sign_Exit", "abe_sign_exit.png", 2.4),
+        ("ABE_Sign_Advisory", "abe_sign_advisory.png", 0.0),
+        ("ABE_Chart_Safety", "abe_chart_bioprocess_safety.png", 0.0),
     ]:
         mats[k] = _new_sign_mat(k, _load_packed(tex_dir, fn), emit_strength=em)
     return mats

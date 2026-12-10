@@ -13,7 +13,7 @@ TW = 0.28
 X_W = X_W_MAIN + TW   # -17.76
 X_IN_E = X_E - TW     # +17.32
 Y_IN_N = Y_N - TW     # +15.50
-Z_C2 = Z_ROOF - 0.24  # 9.51m (cleanly below 9.55m roof slab!)
+Z_C2 = Z_ROOF - 0.204 # 9.546m (4mm clear of 9.55m roof slab -> 0 SAT overlap AND 0 ceiling-corner gap!)
 
 
 def _add_liner_x(mb, x0, x1, ya, yb, z0, z1, wins, mat):
@@ -169,8 +169,10 @@ def build_interior_f2(mb, mb_roof):
     mb.add_box(7.35, 8.45, -2.52, -2.04, cz1 + 0.055, cz1 + 0.14, "BIDC_Charcoal")
     for px in (7.58, 7.90, 8.22):
         mb.add_cyl(px, -2.28, 0.07, cz1 + 0.145, cz1 + 0.23, "BIDC_GoldOttoman", segs=12)  # Fresh bakery pastries!
-    # Clean white drywall Cafe liner over Restroom East wall (Y=-3.50..-1.88 so zero subway tile peeks into Cafe!)
-    mb.add_box(11.25, 11.29, -3.50, -1.88, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    # Seamless continuous white drywall East wall of 221 Cafe (flush from Y=-8.70..-1.88, punched around 222 doorway Y=-5.45..-4.25 -> ZERO vertical seam!)
+    mb.add_box(11.25, 11.295, -8.70, -5.46, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.25, 11.295, -4.24, -1.88, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.25, 11.295, -5.455, -4.245, Z_F2 + 2.32, Z_C2, "BIDC_WhiteDrywall")
     # 2F East Collaboration Zone between Cafe & 3D Lab (X=4.8..11.0, Y=-1.6..+3.1 — zero empty rooms on F2!)
     for ty in (-0.35, 1.85):
         mb.add_box(6.20, 9.40, ty - 0.55, ty + 0.55, Z_F2 + 0.72, Z_F2 + 0.77, "BIDC_WhiteLaminate")
@@ -190,7 +192,13 @@ def build_interior_f2(mb, mb_roof):
     # 7. 229 3D PRINTING & RAPID PROTOTYPING LAB (X=4.60..11.20, Y=3.40..15.40)
     # =========================================================================
     mb.add_box(4.60, 11.21, 3.24, 3.40, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
-    mb.add_box(11.22, 11.38, 3.24, Y_IN_N - 0.06, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    # Partition between 229 3D Lab & 241 PESC punched cleanly w/ framed doorway (Y=4.10..5.35 -> connected!)
+    mb.add_box(11.22, 11.38, 3.24, 4.10, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.22, 11.38, 5.35, Y_IN_N - 0.06, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.22, 11.38, 4.105, 5.345, Z_F2 + 2.32, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.21, 11.39, 4.10, 4.16, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.21, 11.39, 5.29, 5.35, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.21, 11.39, 4.165, 5.285, Z_F2 + 2.26, Z_F2 + 2.318, "BIDC_Charcoal")
     add_framed_art(mb, "-x", 11.21, 8.40, Z_F2 + 2.15, 2.30, 1.25, "BIDC_Tex_3DPrintBoard")
     add_3d_printer_bay(mb, 7.90, 6.20, Z_F2 + 0.002, count=4)
     add_3d_printer_bay(mb, 7.90, 10.20, Z_F2 + 0.002, count=4)
@@ -202,36 +210,59 @@ def build_interior_f2(mb, mb_roof):
     # =========================================================================
     # 8. 222 SE OPERATIONS OFFICE & 230/232 2F 4-WALL SUBWAY-TILED ADA RESTROOM
     # =========================================================================
-    mb.add_box(11.30, 11.46, -15.40, -3.52, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
-    mb.add_box(11.462, 11.478, -15.38, -3.65, Z_F2 + 0.002, Z_F2 + 0.11, "BIDC_Charcoal")
+    # 222 Operations Office West wall punched cleanly w/ framed doorway (Y=-5.45..-4.25 -> connected to 221/F2 Gallery!)
+    mb.add_box(11.30, 11.46, -15.40, -5.45, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.30, 11.46, -4.25, -3.52, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.30, 11.46, -5.445, -4.255, Z_F2 + 2.32, Z_C2, "BIDC_WhiteDrywall")
+    mb.add_box(11.296, 11.47, -5.45, -5.39, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.296, 11.47, -4.31, -4.25, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.296, 11.47, -5.385, -4.315, Z_F2 + 2.26, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.462, 11.478, -15.38, -5.48, Z_F2 + 0.002, Z_F2 + 0.11, "BIDC_Charcoal")
+    mb.add_box(11.462, 11.478, -4.23, -3.65, Z_F2 + 0.002, Z_F2 + 0.11, "BIDC_Charcoal")
     mb.add_box(11.465, X_IN_E - 0.06, -3.62, -3.48, Z_F2 + 0.002, Z_C2, "BIDC_WhiteDrywall")
     add_framed_art(mb, "+x", 11.46, -9.60, Z_F2 + 2.05, 1.95, 1.05, "BIDC_Tex_OpsSign", frame_mat="BIDC_ReclaimedOak")
     add_framed_art(mb, "-y", -3.62, 15.95, Z_F2 + 2.15, 1.35, 1.75, "BIDC_Tex_Poster1")
-    # Executive Shaker Oak L-Desk w/ Dual CAD Monitors, Chairs & Articulated Multi-Book Bookcase (clear of poster!)
+    # Executive Shaker Oak L-Desk w/ Articulated 3-Drawer Pedestals + Brushed-Chrome Pulls & Dual CAD Monitors!
     mb.add_box(13.20, 15.60, -9.80, -8.85, Z_F2 + 0.72, Z_F2 + 0.77, "BIDC_ReclaimedOak")
-    mb.add_box(13.22, 13.68, -9.78, -8.87, Z_F2 + 0.002, Z_F2 + 0.718, "BIDC_WhiteLaminate")
-    mb.add_box(15.12, 15.58, -9.78, -8.87, Z_F2 + 0.002, Z_F2 + 0.718, "BIDC_WhiteLaminate")
+    for px0, px1 in [(13.22, 13.72), (15.08, 15.58)]:
+        mb.add_box(px0 + 0.02, px1 - 0.02, -9.76, -8.87, Z_F2 + 0.002, Z_F2 + 0.07, "BIDC_Charcoal")  # Recessed toe-kick
+        mb.add_box(px0, px1, -9.78, -8.87, Z_F2 + 0.072, Z_F2 + 0.718, "BIDC_WhiteLaminate")
+        for di in range(3):
+            dz0 = Z_F2 + 0.10 + di * 0.205
+            mb.add_box(px0 + 0.025, px1 - 0.025, -9.796, -9.782, dz0, dz0 + 0.18, "BIDC_SilverACM")
+            mb.add_box(0.5*(px0+px1) - 0.09, 0.5*(px0+px1) + 0.09, -9.814, -9.798, dz0 + 0.08, dz0 + 0.102, "BIDC_Chrome")
     for mx in (13.95, 14.85):
         mb.add_box(mx - 0.30, mx + 0.30, -9.35, -9.29, Z_F2 + 0.90, Z_F2 + 1.28, "BIDC_Charcoal")
         mb.add_quad((mx - 0.28, -9.355, Z_F2 + 0.92), (mx + 0.28, -9.355, Z_F2 + 0.92), (mx + 0.28, -9.355, Z_F2 + 1.26), (mx - 0.28, -9.355, Z_F2 + 1.26), "BIDC_Tex_CADScreen")
     add_mesh_office_chair(mb, 14.40, -8.25, Z_F2 + 0.002, facing="-y", seat_mat="BIDC_SofaCharcoal")
     add_mesh_office_chair(mb, 13.75, -10.55, Z_F2 + 0.002, facing="+y", seat_mat="BIDC_SofaTurquoise")
     add_mesh_office_chair(mb, 15.05, -10.55, Z_F2 + 0.002, facing="+y", seat_mat="BIDC_SofaTurquoise")
-    # Open-frame Articulated Stocked Bookcase cleanly left of Poster1 (X=11.95..14.65, individual colorful book clusters!)
+    # Open-frame Articulated Stocked Bookcase cleanly left of Poster1 w/ varied individual book widths/heights + horizontal stacks!
     mb.add_box(11.95, 12.03, -4.18, -3.66, Z_F2 + 0.002, Z_F2 + 2.05, "BIDC_ReclaimedOak")
     mb.add_box(14.57, 14.65, -4.18, -3.66, Z_F2 + 0.002, Z_F2 + 2.05, "BIDC_ReclaimedOak")
     mb.add_box(12.035, 14.565, -3.70, -3.66, Z_F2 + 0.002, Z_F2 + 2.05, "BIDC_ReclaimedOak")
     mb.add_box(12.035, 14.565, -4.18, -3.705, Z_F2 + 2.01, Z_F2 + 2.05, "BIDC_ReclaimedOak")
-    book_mats = ["BIDC_ToolBlue", "BIDC_HaasRed", "BIDC_GoldOttoman", "BIDC_TurquoiseWall", "BIDC_Charcoal", "BIDC_MagentaAccent"]
+    book_mats = ["BIDC_ToolBlue", "BIDC_HaasRed", "BIDC_GoldOttoman", "BIDC_TurquoiseWall", "BIDC_Charcoal", "BIDC_MagentaAccent", "BIDC_WhiteLaminate"]
     for si, sz in enumerate((0.45, 0.92, 1.38, 1.82)):
         mb.add_box(12.035, 14.565, -4.16, -3.705, Z_F2 + sz, Z_F2 + sz + 0.03, "BIDC_WhiteLaminate")
         if sz < 1.70:
-            for bi in range(6):
-                bx0 = 12.16 + bi * 0.38
-                bh = 0.24 + 0.035 * ((bi + si) % 3)
-                mb.add_box(bx0, bx0 + 0.31, -4.08, -3.76, Z_F2 + sz + 0.035, Z_F2 + sz + 0.035 + bh, book_mats[(bi + si * 2) % len(book_mats)])
-    # 230/232 2F 4-Wall Subway-Tiled ADA Restroom w/ Twin Hollow Porcelain Sinks & Commercial Toilet
-    mb.add_box(11.30, 11.46, -3.47, 3.22, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
+            cur_x = 12.12
+            for bi in range(14):
+                bw = 0.065 + 0.035 * ((bi * 3 + si) % 4)
+                bh = 0.20 + 0.045 * ((bi * 5 + si * 2) % 4)
+                if cur_x + bw > 14.05: break
+                mb.add_box(cur_x, cur_x + bw - 0.008, -4.08 + 0.02 * (bi % 2), -3.75, Z_F2 + sz + 0.035, Z_F2 + sz + 0.035 + bh, book_mats[(bi + si * 3) % len(book_mats)])
+                cur_x += bw + (0.04 if bi % 5 == 4 else 0.006)
+            # Horizontal stacked reference binders on right side of shelf!
+            mb.add_box(14.12, 14.48, -4.08, -3.76, Z_F2 + sz + 0.035, Z_F2 + sz + 0.095, book_mats[si % len(book_mats)])
+            mb.add_box(14.14, 14.46, -4.06, -3.78, Z_F2 + sz + 0.098, Z_F2 + sz + 0.148, book_mats[(si + 2) % len(book_mats)])
+    # 230/232 2F 4-Wall Subway-Tiled ADA Restroom punched cleanly w/ framed West corridor doorway (Y=1.85..2.98)!
+    mb.add_box(11.30, 11.46, -3.47, 1.85, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
+    mb.add_box(11.30, 11.46, 2.98, 3.22, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
+    mb.add_box(11.30, 11.46, 1.855, 2.975, Z_F2 + 2.32, Z_C2, "BIDC_SubwayTile")
+    mb.add_box(11.29, 11.47, 1.85, 1.91, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.29, 11.47, 2.92, 2.98, Z_F2 + 0.002, Z_F2 + 2.318, "BIDC_Charcoal")
+    mb.add_box(11.29, 11.47, 1.915, 2.915, Z_F2 + 2.26, Z_F2 + 2.318, "BIDC_Charcoal")
     mb.add_box(11.46, X_IN_E - 0.06, -3.475, -3.435, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
     mb.add_box(11.46, 13.80, 3.16, 3.30, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
     mb.add_box(14.95, X_IN_E - 0.06, 3.16, 3.30, Z_F2 + 0.002, Z_C2, "BIDC_SubwayTile")
@@ -285,6 +316,6 @@ def build_interior_f2(mb, mb_roof):
     mb_roof.add_cyl(-16.5, 16.5, 0.30, 3.60, 9.10, "BIDC_GalvDuct", segs=18, axis="x", smooth=True)
     mb_roof.add_cyl(-13.8, -14.8, 0.26, 5.20, 9.12, "BIDC_GalvDuct", segs=16, axis="y", smooth=True)
     mb_roof.add_cyl(7.6, -14.8, 0.26, 14.20, 9.12, "BIDC_GalvDuct", segs=16, axis="y", smooth=True)
-    # Suspended crisp white linear LED light bars throughout 203, 2H01, 229 & 222
-    for (lx, ly) in [(-11.8, -4.6), (-11.8, 1.6), (-4.2, -12.4), (2.8, -12.4), (7.9, 6.2), (7.9, 10.2), (14.4, -9.2)]:
+    # Suspended crisp white linear LED light bars throughout 203, 2H01, 229 & paired parallel fixtures in 222 Ops!
+    for (lx, ly) in [(-11.8, -4.6), (-11.8, 1.6), (-4.2, -12.4), (2.8, -12.4), (7.9, 6.2), (7.9, 10.2), (14.4, -7.2), (14.4, -10.8)]:
         mb_roof.add_box(lx - 1.40, lx + 1.40, ly - 0.08, ly + 0.08, 7.92, 7.98, "BIDC_LightEmit")

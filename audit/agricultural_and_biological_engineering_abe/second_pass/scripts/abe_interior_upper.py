@@ -105,9 +105,9 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     build_partition(b_l2, "V", -9.05, -16.10, 27.50, z2 + 0.02, Z_L2_CEIL - 0.02,
                     doors=[(-8.5, -5.8), (11.0, 13.5)], close_doors=False)
     build_partition(b_l2, "U", 4.15, -26.25, -9.20, z2 + 0.02, Z_L2_CEIL - 0.02)
-    # Warm horizontal oak-slat feature wall + glowing ABE Directory Display (msktd_06 exact!)
+    # Warm horizontal oak-slat feature wall + UNIQUE Voorhees Family Advisory Lounge Sign (msktd_06 exact!)
     b_l2.box(3.96, 4.06, -24.5, -11.0, z2 + 0.02, Z_L2_CEIL - 0.04, "oak_slats")
-    b_l2.sign_on_wall("-U", 3.94, -17.8, z2 + 1.85, 2.50, 1.12, "ABE_Sign_Directory", frame_mat="bronze_dark")
+    b_l2.sign_on_wall("-U", 3.94, -17.8, z2 + 1.85, 2.50, 1.12, "ABE_Sign_Advisory", frame_mat="bronze_dark")
     # Charcoal Modular Sofas + Signature Lime-Green & Sunshine-Yellow Square Ottomans (msktd_06 exact!)
     add_sofa(b_l2, -6.5, -13.5, z2, length=2.45, yaw=math.pi, mat="sofa_charcoal", pillow_a="wall_lime", pillow_b="ottoman_yellow")
     add_sofa(b_l2, -6.5, -22.0, z2, length=2.45, yaw=0.0, mat="sofa_charcoal", pillow_a="ottoman_yellow", pillow_b="wall_lime")
@@ -125,8 +125,9 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     b_l2.cylinder_z(-1.5, -17.8, z2 + 0.02, z2 + 0.42, 0.04, "chrome", segs=10)
     add_baseboard(b_l2, "V", -9.12, -16.0, -8.6, z2, "door_charcoal", side=-1)
     add_baseboard(b_l2, "V", -9.12, -5.7, 4.0, z2, "door_charcoal", side=-1)
-    add_linear_led(b_l2_ceil, col, root, "L_Adv_1", -9.5, -17.8, Z_L2_CEIL, 4.2, "V", 360.0)
-    add_linear_led(b_l2_ceil, col, root, "L_Adv_2", -2.5, -17.8, Z_L2_CEIL, 4.2, "V", 360.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Adv_1",  -9.5, -17.8, Z_L2_CEIL, 4.2, "V", 360.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Adv_2",  -2.5, -17.8, Z_L2_CEIL, 4.2, "V", 360.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Adv_3", -13.0, -21.2, Z_L2_CEIL, 3.6, "V", 360.0)
 
     # 3. 2F Autonomous Drone & Precision-Ag Sensors Lab (u=4.2..27.5, v=-24.1..-9.1, msktd_11 exact!)
     for tu in (10.5, 19.5):
@@ -139,9 +140,11 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
     _add_quadcopter_drone(b_l2, 16.0, -16.2, z2, on_tripod=True)
     _add_quadcopter_drone(b_l2, 23.4, -17.6, z2, on_tripod=True)
     b_l2.sign_on_wall("+U", 4.28, -17.6, z2 + 1.82, 2.10, 1.38, "ABE_Art_PrecisionAg", frame_mat="bronze_dark")
-    add_baseboard(b_l2, "U", 4.22, -24.0, -9.2, z2, "door_charcoal", side=1)
-    add_linear_led(b_l2_ceil, col, root, "L_Drone_1", 11.5, -17.6, Z_L2_CEIL, 4.4, "V", 320.0)
-    add_linear_led(b_l2_ceil, col, root, "L_Drone_2", 20.5, -17.6, Z_L2_CEIL, 4.4, "V", 320.0)
+    add_baseboard(b_l2, "U",  4.22, -24.0, -9.2, z2, "door_charcoal", side=1)
+    add_baseboard(b_l2, "V", -9.12,   4.3, 10.9, z2, "door_charcoal", side=-1)
+    add_baseboard(b_l2, "V", -9.12,  13.6, 27.4, z2, "door_charcoal", side=-1)
+    add_linear_led(b_l2_ceil, col, root, "L_Drone_1", 11.5, -17.6, Z_L2_CEIL, 4.4, "V", 340.0)
+    add_linear_led(b_l2_ceil, col, root, "L_Drone_2", 20.5, -17.6, Z_L2_CEIL, 4.4, "V", 340.0)
 
     # 1928 North Wing L2 Faculty Offices (100% populated plan_02!) + Glass Atrium Balcony Railing!
     for pu in (-18.5, -8.5, 1.5, 11.5, 21.5):
@@ -180,14 +183,18 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
             add_lab_bench(b_l3, tu - 2.1, tu + 2.1, tv - 0.68, tv + 0.68, z3, add_monitor=(tv == -14.8))
             add_chair(b_l3, tu - 0.8, tv - 1.15, z3, yaw=0.0, mat_seat="door_charcoal", style="stool")
             add_chair(b_l3, tu + 0.8, tv - 1.15, z3, yaw=0.0, mat_seat="door_charcoal", style="stool")
-    # Chemical Fume Hood Bank along North Wall of Wet Lab (v = -4.35..-3.42, flad_08!)
+    # Chemical Fume Hood Bank along North Wall of Wet Lab (v = -4.35..-3.42, flad_08!) + Framed Bioprocess Safety / Periodic Table Chart!
     for fu in (-7.2, 4.8):
         _add_fume_hood(b_l3, fu - 1.4, fu + 1.4, -4.35, -3.42, z3)
+    b_l3.sign_on_wall("-U", 11.90, -13.2, z3 + 1.82, 2.50, 1.56, "ABE_Chart_Safety", frame_mat="bronze_dark")
     b_l3.sign_on_wall("+U", -9.90, -14.8, z3 + 1.80, 2.00, 1.32, "ABE_Art_WaterEnv", frame_mat="bronze_dark")
     add_baseboard(b_l3, "U", -9.93, -26.0, -3.4, z3, "door_charcoal", side=1)
     add_baseboard(b_l3, "U", 11.93, -26.0, -3.4, z3, "door_charcoal", side=-1)
+    add_baseboard(b_l3, "V", -3.28,  -9.8, -2.1, z3, "door_charcoal", side=-1)
+    add_baseboard(b_l3, "V", -3.28,  -0.1, 11.8, z3, "door_charcoal", side=-1)
     for lu in (-4.8, 1.2, 7.2):
-        add_linear_led(b_l3_ceil, col, root, f"L_WetLab_{int(lu)}", lu, -14.8, Z_L3_CEIL, 5.2, "V", 300.0)
+        add_linear_led(b_l3_ceil, col, root, f"L_WetLab_{int(lu)}", lu, -14.8, Z_L3_CEIL, 5.2, "V", 460.0)
+    add_linear_led(b_l3_ceil, col, root, "L_WetLab_N", 1.2, -6.8, Z_L3_CEIL, 6.2, "U", 400.0)
     # Populate flanking West & East L3 Labs + 1928 L3 Offices (100% populated plan_03!)
     for tu in (-26.5, -16.5, 19.5):
         for tv in (-15.0, -8.5):

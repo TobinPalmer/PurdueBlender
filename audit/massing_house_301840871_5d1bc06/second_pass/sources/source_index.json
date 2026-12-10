@@ -1,0 +1,41 @@
+{
+  "asset_id": "massing_house_301840871_5d1bc06",
+  "count": 7,
+  "sources": [
+    {
+      "file": "esri_z19_kkg_aerial.png",
+      "bytes": 883464,
+      "sha256": "900b308facf31d5c04aaedec8aec889597d88012164a51cccc7d45bf7602523f"
+    },
+    {
+      "file": "esri_z19_kkg_overlay.png",
+      "bytes": 969379,
+      "sha256": "b83b4f23c4ea0c4d5d35606701e7c07e6a3fe4b86ecb07b368a8ee29427994db"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "kkg_footprint_geometry.json",
+      "bytes": 1508,
+      "sha256": "2c4a3d81d9867a7af69ca9baa2b07b3c43befc529aad2a7789878941b458debf"
+    },
+    {
+      "file": "kkg_lidar_heights.json",
+      "bytes": 5342,
+      "sha256": "d2bff2d44a5331ae782e985da716379d4caf957dd5f371faeb59b289b2866cb1"
+    },
+    {
+      "file": "purdue_gis_fid782.json",
+      "bytes": 15269,
+      "sha256": "17eee9ec04c54d8618f0cd8ff734d9b59db9264d628bcedc6c533f1ef922da84"
+    },
+    {
+      "file": "purdue_student_life_2017.jpg",
+      "bytes": 301333,
+      "sha256": "6629d962b0bbcfb564f8de3db4f4938c2ffba0d83e566981925c418e480c6c49"
+    }
+  ]
+}

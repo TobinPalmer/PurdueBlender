@@ -54,17 +54,17 @@ def make_limestone():
 def make_clay_tile():
     rng = random.Random(1938)
     W, H = 1024, 1024
-    im = Image.new("RGBA", (W, H), (92, 40, 32, 255))
+    im = Image.new("RGBA", (W, H), (68, 26, 20, 255))
     dr = ImageDraw.Draw(im)
     rows, cols = 16, 12
     rh, cw = H / rows, W / cols
     for r in range(rows):
         for c in range(cols):
-            j = rng.randint(-10, 10)
+            j = rng.randint(-9, 9)
             x0, y0 = int(c * cw + 2), int(r * rh + 2)
             x1, y1 = int((c + 1) * cw - 2), int((r + 1) * rh - 2)
-            dr.rectangle([x0, y0, x1, y1], fill=(138 + j, 58 + j // 2, 46 + j // 2, 255))
-            dr.line([(x0, y1 - 3), (x1, y1 - 3)], fill=(68, 28, 22, 255), width=3)
+            dr.rectangle([x0, y0, x1, y1], fill=(106 + j, 40 + j // 2, 30 + j // 2, 255))
+            dr.line([(x0, y1 - 3), (x1, y1 - 3)], fill=(52, 20, 14, 255), width=4)
     save_ss(im, "bchm_clay_tile.png")
 
 def make_verdigris():
@@ -106,13 +106,13 @@ def make_floors_and_tile():
         dr.line([(0, k), (W, k)], fill=(176, 148, 86, 255), width=4)
     save_ss(im, "bchm_terrazzo.png")
 
-    # Seamless lab vinyl tile (cool speckled light gray)
-    im = Image.new("RGBA", (W, H), (212, 216, 218, 255))
+    # Seamless lab & restroom ceramic floor tile with crisp grout lines
+    im = Image.new("RGBA", (W, H), (168, 172, 176, 255))
     dr = ImageDraw.Draw(im)
     for r in range(8):
         for c in range(8):
             j = ((r * 5 + c * 11) % 7) - 3
-            dr.rectangle([c * 128 + 2, r * 128 + 2, (c + 1) * 128 - 2, (r + 1) * 128 - 2], fill=(214 + j, 218 + j, 220 + j, 255))
+            dr.rectangle([c * 128 + 4, r * 128 + 4, (c + 1) * 128 - 4, (r + 1) * 128 - 4], fill=(214 + j, 218 + j, 220 + j, 255))
     save_ss(im, "bchm_lab_floor.png")
 
     # Warm oak plank
@@ -137,18 +137,18 @@ def make_floors_and_tile():
     save_ss(im, "bchm_subway_tile.png")
 
 def make_signage_and_art():
-    # 1. Historic South Portico Engraved Limestone Frieze ("AGRICULTURAL CHEMISTRY")
-    im = Image.new("RGBA", (1800, 280), (206, 198, 178, 255))
+    # 1. Historic South Portico Engraved Limestone Frieze (exact 14:1 aspect matching 8.2m x 0.56m panel!)
+    im = Image.new("RGBA", (2800, 200), (206, 198, 178, 255))
     dr = ImageDraw.Draw(im)
-    dr.rectangle([10, 10, 1790, 270], outline=(154, 146, 128, 255), width=8)
-    dr.text((900, 140), "AGRICULTURAL  CHEMISTRY", fill=(68, 64, 56, 255), font=fnt(106), anchor="mm")
+    dr.rectangle([10, 10, 2790, 190], outline=(154, 146, 128, 255), width=8)
+    dr.text((1400, 100), "AGRICULTURAL  CHEMISTRY", fill=(64, 60, 52, 255), font=fnt(98), anchor="mm")
     save_ss(im, "bchm_sign_south.png")
 
-    # 2. East S. University Limestone Entablature ("BIOCHEMISTRY")
-    im = Image.new("RGBA", (1800, 280), (206, 198, 178, 255))
+    # 2. East S. University Limestone Entablature (exact 14:1 aspect!)
+    im = Image.new("RGBA", (2800, 200), (206, 198, 178, 255))
     dr = ImageDraw.Draw(im)
-    dr.rectangle([10, 10, 1790, 270], outline=(154, 146, 128, 255), width=8)
-    dr.text((900, 140), "BIOCHEMISTRY  BUILDING", fill=(68, 64, 56, 255), font=fnt(106), anchor="mm")
+    dr.rectangle([10, 10, 2790, 190], outline=(154, 146, 128, 255), width=8)
+    dr.text((1400, 100), "BIOCHEMISTRY  BUILDING", fill=(64, 60, 52, 255), font=fnt(98), anchor="mm")
     save_ss(im, "bchm_sign_east.png")
 
     # 3. Carved Art Deco / Classical Limestone Spandrel Relief Panel (sv_02_zoom & sv_05_zoom!)
@@ -262,7 +262,7 @@ def make_signage_and_art():
     im = Image.new("RGBA", (1400, 900), (22, 30, 44, 255))
     dr = ImageDraw.Draw(im)
     dr.rectangle([20, 20, 1380, 880], outline=(216, 178, 62, 255), width=12)
-    dr.text((700, 88), "PURDUE BIOCHEMISTRY • FACULTY & GRADUATE SCHOLARS", fill=(228, 190, 72, 255), font=fnt(44), anchor="mm")
+    dr.text((700, 88), "PURDUE BIOCHEMISTRY • FACULTY & GRADUATE SCHOLARS", fill=(228, 190, 72, 255), font=fnt(30, "sans"), anchor="mm")
     for r in range(3):
         for c in range(8):
             x0, y0 = 110 + c * 150, 170 + r * 220
@@ -288,8 +288,8 @@ def make_signage_and_art():
     save_ss(im, "bchm_coldroom_sign.png")
 
 if __name__ == "__main__":
-    make_brick("bchm_brick_red.png", [(144, 64, 48), (132, 56, 42), (156, 74, 54), (118, 50, 38)], (178, 172, 160, 255), 1938)
-    make_brick("bchm_brick_1981.png", [(152, 74, 54), (144, 68, 48), (160, 80, 58)], (152, 146, 136, 255), 1981)
+    make_brick("bchm_brick_red.png", [(108, 44, 32), (96, 38, 28), (118, 50, 36), (86, 34, 24)], (142, 136, 126, 255), 1938)
+    make_brick("bchm_brick_1981.png", [(118, 52, 36), (110, 46, 32), (126, 58, 40)], (128, 122, 114, 255), 1981)
     make_limestone()
     make_clay_tile()
     make_verdigris()

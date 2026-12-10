@@ -1,0 +1,101 @@
+{
+  "count": 24,
+  "files": {
+    "esri_z19_hcrn.jpg": {
+      "bytes": 170395,
+      "sha256": "6443a10a540b97251353cfa54d4dc5c57539728a2750c7f3d7084c029dbf60f0"
+    },
+    "esri_z20_hcrn.jpg": {
+      "bytes": 322496,
+      "sha256": "bff243e465c90e8d0d73dfc5181c1ba13b33f7847dd015ea4dc1b297f7b4c4de"
+    },
+    "esri_z20_hcrn_overlay.jpg": {
+      "bytes": 337967,
+      "sha256": "038161ae40b7ccf9f93ab372f1ec0c0f43f60fe99082208064086942325c6b95"
+    },
+    "gsv_metadata.json": {
+      "bytes": 1306,
+      "sha256": "9b0a0e7b4e6ca424d87c916268b5fae8b5fb9921ecbfdeb39942788f11347219"
+    },
+    "hcrn_footprint_world.json": {
+      "bytes": 11706,
+      "sha256": "cfff276ca32b12282330c290e9607d961de20f613a8610c0a3f683d53f139b48"
+    },
+    "indiana_ortho_6in_hcrn.jpg": {
+      "bytes": 127704,
+      "sha256": "ea2d430f5d32ced4edb22135ef3e2a60df21a00cd7d6d9813fe3cb13a0943a2e"
+    },
+    "indiana_ortho_6in_hcrn_overlay.jpg": {
+      "bytes": 210381,
+      "sha256": "b150d552121780362246094f7fa30db3faf9fbe4ecc6e6d2a9c52dad8cced839"
+    },
+    "ndhm_hcrn_heatmap.png": {
+      "bytes": 16778,
+      "sha256": "bdfff3bd750745c0b7623070bf306a44af8cf728e2982c091c3c94601a9e5610"
+    },
+    "ndhm_heights_hcrn_2018.json": {
+      "bytes": 841,
+      "sha256": "fd1445bfa9eb74b18893a75823cb36d9126ddb510a0c8595362b1d7e16ddcfc5"
+    },
+    "official_gallery/purdue_html_01.jpg": {
+      "bytes": 99996,
+      "sha256": "15d12288bc1936d5dc85e98cf375fd7ec0f2cd8537c7baee096c17eb60a5d091"
+    },
+    "official_gallery/purdue_html_02.jpg": {
+      "bytes": 306077,
+      "sha256": "0686547ee1a7e0022e6671fcaf5c46e211ebaff457058691f3ac47ec13fd4d38"
+    },
+    "official_gallery/purdue_news_2016.jpg": {
+      "bytes": 410617,
+      "sha256": "a1c9d2a9bc65058144638595619c7ff9078bde4239e9d87c2c88c30b3c350fcc"
+    },
+    "official_gallery/purdue_tour_2025.jpg": {
+      "bytes": 344502,
+      "sha256": "e10483b6c995d3291deb40848d09fe3a83e9a6b286543b4c7d59f2b1082490dc"
+    },
+    "official_gallery/purdue_tour_entrance.jpg": {
+      "bytes": 439732,
+      "sha256": "e45f2ed36f5ad7265449aef5ce6d72c04cb532a3baf48b1b87c17f28ccd246b0"
+    },
+    "official_gallery/purdue_tour_jmhc12.jpg": {
+      "bytes": 390462,
+      "sha256": "48d1714f0584d2c452eee47a7a9eeef26785dc9f2b7f1f50e8c58738d150e9cf"
+    },
+    "purdue_gis_fid544_wgs84.json": {
+      "bytes": 12574,
+      "sha256": "cf8411bda1c4871c4f0d4bad640635532c8f4e38b8cd62fa2fbb85199977c239"
+    },
+    "sv_01_east_russell_mid_wide.jpg": {
+      "bytes": 185721,
+      "sha256": "73bca9800bfefa8409e8381bfa952ac29ceb32ba2687e32ca3e21d549d4d086f"
+    },
+    "sv_01_east_russell_mid_zoom.jpg": {
+      "bytes": 187162,
+      "sha256": "df40072b46de80a4be8d174a0f57dfd1e060d61a639d01ca01753b47aabb13ae"
+    },
+    "sv_02_ne_third_russell_wide.jpg": {
+      "bytes": 182397,
+      "sha256": "e60dad7d4bcc229ef106f7b0361104c02c450b61c625f946c6827f0275d5483e"
+    },
+    "sv_02_ne_third_russell_zoom.jpg": {
+      "bytes": 178914,
+      "sha256": "8daae3e8fe62e2f26f314cb93b2150bcfa89649cd67ce83de5603bf29f74010d"
+    },
+    "sv_03_north_third_mid_wide.jpg": {
+      "bytes": 192890,
+      "sha256": "f6ba96528bf173c5513ef48b134f8db6f8c290863787dd3ec65463a585e9f0d4"
+    },
+    "sv_03_north_third_mid_zoom.jpg": {
+      "bytes": 194394,
+      "sha256": "2963e4fc7a82f2d926b66ae806c02aba6a3a935ffcdedb6077ac53887c548582"
+    },
+    "sv_04_nw_third_windsor_wide.jpg": {
+      "bytes": 221913,
+      "sha256": "f83e42d5ce6e102d1e89c6b99bd12ef460e753018da8cff8853e0b8f6743b1eb"
+    },
+    "sv_04_nw_third_windsor_zoom.jpg": {
+      "bytes": 186722,
+      "sha256": "ba37f7342cbdf51fc19765b81028e3066b971ddb5aa4498354aea70643c27fee"
+    }
+  }
+}
