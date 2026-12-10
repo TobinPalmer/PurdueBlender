@@ -283,10 +283,12 @@ def add_swivel_chair(mb: MeshBuilder, cx, cy, z0, yaw_deg, mat_seat, mat_chrome)
         ang = a + k * (2 * math.pi / 5.0)
         mb.add_cyl_z(cx + 0.24 * math.cos(ang), cy + 0.24 * math.sin(ang), z0 + GAP, z0 + 0.048, 0.022, mat_chrome, segs=8)
         mb.add_rot_box(cx + 0.142 * math.cos(ang), cy + 0.142 * math.sin(ang), z0 + 0.066, 0.19, 0.024, 0.022, math.degrees(ang), mat_chrome)
-    mb.add_cyl_z(cx, cy, z0 + 0.085, z0 + 0.435, 0.026, mat_chrome, segs=10)
+    mb.add_cyl_z(cx, cy, z0 + 0.085, z0 + 0.412, 0.026, mat_chrome, segs=10)
+    # Sturdy horizontal steel under-seat bracket + rear vertical steel spine post cleanly joining seat pan & backrest!
+    mb.add_rot_box(cx + 0.130 * sa, cy - 0.130 * ca, z0 + 0.425, 0.068, 0.250, 0.022, yaw_deg, mat_chrome)
+    mb.add_rot_box(cx + 0.246 * sa, cy - 0.246 * ca, z0 + 0.610, 0.068, 0.024, 0.340, yaw_deg, mat_chrome)
     mb.add_rot_box(cx, cy, z0 + 0.462, 0.46, 0.44, 0.046, yaw_deg, mat_seat)
-    mb.add_cyl_z(cx + 0.215 * sa, cy - 0.215 * ca, z0 + 0.490, z0 + 0.590, 0.016, mat_chrome, segs=8)
-    mb.add_rot_box(cx + 0.215 * sa, cy - 0.215 * ca, z0 + 0.745, 0.44, 0.042, 0.29, yaw_deg, mat_seat)
+    mb.add_rot_box(cx + 0.206 * sa, cy - 0.206 * ca, z0 + 0.745, 0.44, 0.042, 0.29, yaw_deg, mat_seat)
 
 
 def add_lab_stool(mb: MeshBuilder, cx, cy, z0, mat_seat, mat_chrome):
@@ -406,22 +408,24 @@ def build_materials():
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         return m
 
-    # 1. Authentic 1983 Whistler Hall Dark Russet-Mahogany Brick & Interior Tiles (sv_01..06!)
-    mats["brick_wslr"]  = make_brick("WSLR_Brick_Russet", (0.20, 0.068, 0.044), (0.125, 0.042, 0.028), (0.24, 0.21, 0.19), 3.4, 0.52, 0.18, 0.85, 0.40, 0.5, 0.0, 2.5, 0.015)
+    # 1. Authentic 1983 Whistler Hall Dark Chocolate-Russet Brick & Interior Tiles (sv_01..06!)
+    mats["brick_wslr"]  = make_brick("WSLR_Brick_Russet", (0.115, 0.032, 0.020), (0.058, 0.016, 0.010), (0.14, 0.12, 0.11), 3.4, 0.52, 0.18, 0.88, 0.46, 0.5, 0.0, 2.2, 0.016)
     mats["tile_floor"]  = make_brick("WSLR_Floor_CeramicTile", (0.86, 0.85, 0.83), (0.81, 0.80, 0.78), (0.48, 0.48, 0.50), 2.8, 0.5, 0.5, 0.22, 0.20, 0.0, 0.30)
     mats["subway_tile"] = make_brick("WSLR_Wall_SubwayTile", (0.93, 0.93, 0.91), (0.88, 0.88, 0.86), (0.44, 0.45, 0.47), 5.5, 1.0, 0.48, 0.20, 0.20, 0.5, 0.32)
 
-    # 2. Single-Sheet Backfacing Clear Glazing (Bronze-Tinted Modernist + Crystal-Clear Greenhouse) & Frosted Glass
+    # 2. Single-Sheet Backfacing Clear Glazing (Bronze-Tinted Modernist + Low-Glare Crystal Greenhouse) & Frosted Glass
     for key, nm, col, rough, alpha in [
         ("glass",         "WSLR_Glass_Bronze",   (0.14, 0.15, 0.16), 0.04, 0.30),
-        ("glass_gh",      "WSLR_Glass_Greenhouse",(0.76, 0.86, 0.88), 0.04, 0.22),
+        ("glass_gh",      "WSLR_Glass_Greenhouse",(0.72, 0.84, 0.86), 0.06, 0.15),
         ("glass_frosted", "WSLR_Glass_Frosted",  (0.86, 0.89, 0.91), 0.55, 0.90),
     ]:
         m = bpy.data.materials.new(nm); m.use_nodes = True
         nt = m.node_tree; nt.nodes.clear()
         out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
         bsdf.inputs["Base Color"].default_value = (*col, 1.0); bsdf.inputs["Roughness"].default_value = rough
-        bsdf.inputs["Alpha"].default_value = alpha; bsdf.inputs["IOR"].default_value = 1.52
+        bsdf.inputs["Alpha"].default_value = alpha; bsdf.inputs["IOR"].default_value = 1.45 if key == "glass_gh" else 1.52
+        if key == "glass_gh" and "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.22
         if key in ("glass", "glass_gh"):
             geom = nt.nodes.new("ShaderNodeNewGeometry"); mix = nt.nodes.new("ShaderNodeMixShader")
             trans = nt.nodes.new("ShaderNodeBsdfTransparent")

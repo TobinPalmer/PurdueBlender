@@ -6,10 +6,40 @@ from wslr_core import (
 from wslr_int_l1 import _add_drum, _add_troffer, add_ada_restroom
 
 
+def _add_lab_base(mb: MeshBuilder, x0, x1, y0, y1, zf, mats, n_bays=6, face_south=True, face_north=True):
+    """Articulated steel lab casework base w/ recessed dark toe-kick, paneled doors/drawers & brushed-stainless bar pulls!"""
+    mb.add_box(x0 + 0.04, x1 - 0.04, y0 + 0.05, y1 - 0.05, zf + 0.018, zf + 0.09, mats["iron_black"])
+    mb.add_box(x0, x1, y0, y1, zf + 0.094, zf + 0.88, mats["lab_slate"])
+    span = (x1 - x0) - 0.12
+    bw = span / max(1, n_bays)
+    for k in range(n_bays):
+        bx0 = x0 + 0.06 + k * bw + 0.02
+        bx1 = x0 + 0.06 + (k + 1) * bw - 0.02
+        bxm = 0.5 * (bx0 + bx1)
+        if face_south:
+            # Top drawer + lower cabinet door + brushed-stainless horizontal bar pulls!
+            mb.add_box(bx0, bx1, y0 - 0.022, y0 - GAP, zf + 0.68, zf + 0.85, mats["lab_slate"])
+            mb.add_box(bxm - 0.08, bxm + 0.08, y0 - 0.044, y0 - 0.026, zf + 0.755, zf + 0.780, mats["stainless"])
+            mb.add_box(bx0, bx1, y0 - 0.022, y0 - GAP, zf + 0.12, zf + 0.65, mats["lab_slate"])
+            mb.add_box(bxm - 0.08, bxm + 0.08, y0 - 0.044, y0 - 0.026, zf + 0.56, zf + 0.585, mats["stainless"])
+        if face_north:
+            mb.add_box(bx0, bx1, y1 + GAP, y1 + 0.022, zf + 0.68, zf + 0.85, mats["lab_slate"])
+            mb.add_box(bxm - 0.08, bxm + 0.08, y1 + 0.026, y1 + 0.044, zf + 0.755, zf + 0.780, mats["stainless"])
+            mb.add_box(bx0, bx1, y1 + GAP, y1 + 0.022, zf + 0.12, zf + 0.65, mats["lab_slate"])
+            mb.add_box(bxm - 0.08, bxm + 0.08, y1 + 0.026, y1 + 0.044, zf + 0.56, zf + 0.585, mats["stainless"])
+
+
 def _add_fume_hood(mb: MeshBuilder, x0, x1, y0, y1, zf, facing_west: bool, mats):
-    """Articulated walk-in stainless/slate Chemical Fume Hood w/ raised glass sash, baffle, OSHA stripe & valves!"""
-    # Base flammable-storage cabinet + black-epoxy spill-lip worktop
-    mb.add_box(x0, x1, y0, y1, zf + GAP, zf + 0.88, mats["lab_slate"])
+    """Articulated walk-in stainless/slate Chemical Fume Hood w/ recessed toe-kick, cabinet doors/pulls, glass sash & OSHA stripe!"""
+    # Base flammable-storage cabinet w/ dark recessed toe-kick + articulated double doors & stainless pulls!
+    mb.add_box(x0 + 0.04, x1 - 0.04, y0 + 0.03, y1 - 0.03, zf + GAP, zf + 0.09, mats["iron_black"])
+    mb.add_box(x0, x1, y0, y1, zf + 0.094, zf + 0.88, mats["lab_slate"])
+    ym = 0.5 * (y0 + y1)
+    fx0, fx1 = (x0 - 0.022, x0 - GAP) if facing_west else (x1 + GAP, x1 + 0.022)
+    px0, px1 = (x0 - 0.044, x0 - 0.026) if facing_west else (x1 + 0.026, x1 + 0.044)
+    for dy0, dy1 in ((y0 + 0.06, ym - 0.03), (ym + 0.03, y1 - 0.06)):
+        mb.add_box(fx0, fx1, dy0, dy1, zf + 0.12, zf + 0.84, mats["lab_slate"])
+        mb.add_box(px0, px1, 0.5 * (dy0 + dy1) - 0.014, 0.5 * (dy0 + dy1) + 0.014, zf + 0.58, zf + 0.76, mats["stainless"])
     mb.add_box(x0 - 0.02, x1 + 0.02, y0 - 0.02, y1 + 0.02, zf + 0.884, zf + 0.94, mats["epoxy_black"])
     # Side cheeks, rear exhaust baffle & top exhaust canopy (leaving true hollow recessed work chamber!)
     mb.add_box(x0, x1, y0, y0 + 0.09, zf + 0.944, zf + 2.48, mats["stainless"])
@@ -159,14 +189,30 @@ def build_int_l2(coll, root_obj, mats):
     mb_w.add_box(-9.54, +0.30, +8.52, +33.64, zf + GAP, zf + 0.014, mats["lab_vct"])
     mb_w.add_box(-15.00, -9.56, +9.18, +24.14, zf + GAP, zf + 0.014, mats["lab_vct"])
     mb_w.add_box(-15.00, -9.56, +27.86, +33.64, zf + GAP, zf + 0.014, mats["lab_vct"])
-    # Grounded 1.05 m Oak & Black-Iron Safety Guardrail enclosing L2 NW Stairwell Opening!
+    # Grounded 1.05 m Oak & Black-Iron Safety Guardrail completely enclosing ALL 3 non-entry sides of L2 NW Stairwell Opening!
+    for gx, gy in ((-10.14, +24.08), (-10.14, +27.92), (-14.94, +24.08), (-14.94, +27.92)):
+        mb_f.add_box(gx - 0.045, gx + 0.045, gy - 0.045, gy + 0.045, zf + 0.018, zf + 1.08, mats["oak"])
     for gy in (+24.08, +27.92):
-        mb_f.add_box(-14.94, -10.14, gy - 0.035, gy + 0.035, zf + 1.00, zf + 1.06, mats["oak"])
-        for px in [-14.88 + k * 0.48 for k in range(11)]:
+        mb_f.add_box(-14.89, -10.19, gy - 0.035, gy + 0.035, zf + 1.00, zf + 1.06, mats["oak"])
+        for px in [-14.40 + k * 0.46 for k in range(9)]:
             mb_f.add_cyl_z(px, gy, zf + 0.018, zf + 0.996, 0.016, mats["iron_black"], segs=8)
-    # 3 Long Black-Epoxy Wet-Lab Island Benches w/ Reagent Racks, Bottles, Microscopes & Lab Stools!
+    # West closing guardrail segment (X=-14.94) + East return tabs joining diagonal stair handrails cleanly (zero corner gap!)
+    mb_f.add_box(-14.975, -14.905, +24.13, +27.87, zf + 1.00, zf + 1.06, mats["oak"])
+    for py in [+24.60 + k * 0.54 for k in range(6)]:
+        mb_f.add_cyl_z(-14.94, py, zf + 0.018, zf + 0.996, 0.016, mats["iron_black"], segs=8)
+    mb_f.add_box(-10.175, -10.105, +24.13, +24.585, zf + 1.00, zf + 1.06, mats["oak"])
+    mb_f.add_box(-10.175, -10.105, +27.415, +27.87, zf + 1.00, zf + 1.06, mats["oak"])
+    # Continuous White Baseboards & Lab-side Walnut Door Casings in Wet Biochemistry Lab (int_10!)
+    mb_w.add_box(-9.52, +0.30, +8.504, +8.528, zf + 0.018, zf + 0.13, mats["trim_white"])
+    for ya, yb in ((+8.54, +11.90), (+14.10, +25.90), (+28.10, +33.62)):
+        mb_w.add_box(+0.292, +0.316, ya, yb, zf + 0.018, zf + 0.13, mats["trim_white"])
+    for dy0, dy1 in ((+12.0, +14.0), (+26.0, +28.0)):
+        mb_w.add_box(+0.285, +0.316, dy0 - 0.07, dy0, zf + 0.018, zf + 2.38 - GAP, mats["walnut"])
+        mb_w.add_box(+0.285, +0.316, dy1, dy1 + 0.07, zf + 0.018, zf + 2.38 - GAP, mats["walnut"])
+        mb_w.add_box(+0.285, +0.316, dy0 - 0.07, dy1 + 0.07, zf + 2.38, zf + 2.45, mats["walnut"])
+    # 3 Long Articulated Black-Epoxy Wet-Lab Island Benches w/ Doors, Stainless Pulls, Reagent Racks, Bottles & Lab Stools!
     for by in (+12.4, +17.6, +22.8):
-        mb_l.add_box(-8.60, -2.40, by - 0.68, by + 0.68, zf + 0.018, zf + 0.88, mats["lab_slate"])
+        _add_lab_base(mb_l, -8.60, -2.40, by - 0.68, by + 0.68, zf, mats, n_bays=6)
         mb_l.add_box(-8.66, -2.34, by - 0.74, by + 0.74, zf + 0.884, zf + 0.94, mats["epoxy_black"])
         # Central overhead double-tier steel & epoxy reagent shelf rack (clean segmented posts!)
         for rx in (-8.20, -5.50, -2.80):
@@ -214,9 +260,18 @@ def build_int_l2(coll, root_obj, mats):
     # =========================================================================
     add_wall_x(mb_w, +13.86, +14.04, +3.70, +15.50, zf + GAP, zc - 0.026, mats["drywall"])
     mb_w.add_box(+3.70, +15.48, -31.48, +13.84, zf + GAP, zf + 0.014, mats["lab_vct"])
-    # 3 Analytical Instrument Benches w/ Stacked Stainless HPLC/MS Chromatograph Towers & Glowing HPLC Monitors!
+    # Continuous White Baseboards & Lab-side Walnut Door Casings in Analytical HPLC Lab (int_11!)
+    mb_w.add_box(+3.70, +15.48, +13.83, +13.855, zf + 0.018, zf + 0.13, mats["trim_white"])
+    mb_w.add_box(+15.49, +15.514, -31.44, +13.82, zf + 0.018, zf + 0.13, mats["trim_white"])
+    for ya, yb in ((-31.40, -22.10), (-19.90, -4.10), (-1.90, +4.50), (+10.0, +13.82)):
+        mb_w.add_box(+3.684, +3.708, ya, yb, zf + 0.018, zf + 0.13, mats["trim_white"])
+    for dy0, dy1 in ((-22.0, -20.0), (-4.0, -2.0)):
+        mb_w.add_box(+3.684, +3.715, dy0 - 0.07, dy0, zf + 0.018, zf + 2.38 - GAP, mats["walnut"])
+        mb_w.add_box(+3.684, +3.715, dy1, dy1 + 0.07, zf + 0.018, zf + 2.38 - GAP, mats["walnut"])
+        mb_w.add_box(+3.684, +3.715, dy0 - 0.07, dy1 + 0.07, zf + 2.38, zf + 2.45, mats["walnut"])
+    # 3 Articulated Analytical Instrument Benches w/ Doors, Pulls, Stacked Stainless HPLC/MS Towers & Glowing Monitors!
     for by in (-15.5, -7.2, +1.2):
-        mb_l.add_box(+5.80, +13.40, by - 0.65, by + 0.65, zf + 0.018, zf + 0.88, mats["lab_slate"])
+        _add_lab_base(mb_l, +5.80, +13.40, by - 0.65, by + 0.65, zf, mats, n_bays=7)
         mb_l.add_box(+5.74, +13.46, by - 0.71, by + 0.71, zf + 0.884, zf + 0.94, mats["epoxy_black"])
         for hx in (+7.20, +11.60):
             # 3-Tier Modular Stainless HPLC / LC-MS Instrument Stack + Solvent Bottles on Top!
@@ -262,23 +317,27 @@ def build_int_l2(coll, root_obj, mats):
                openings=[(-3.2, -1.4, zf, zf + 2.38)])
     mb_w.add_box(-9.54, +0.30, -31.48, -4.38, zf + GAP, zf + 0.014, mats["carpet_slate"])
     mb_w.add_box(-9.54, +0.30, -4.16, +8.30, zf + GAP, zf + 0.014, mats["carpet_slate"])
-    # Graduate Colloquium 10-Seat Walnut Conference Table (X=-6.8..-2.2, Y=+0.4..+5.0)
-    mb_f.add_box(-6.80, -2.20, +0.40, +5.00, zf + 0.72, zf + 0.78, mats["walnut"])
-    for lx in (-6.10, -2.90):
+    # Sleek Rectangular Graduate Colloquium 10-Seat Walnut Conference Table (2.0 m x 4.6 m: X=-5.50..-3.50, Y=+0.40..+5.00)
+    mb_f.add_box(-5.50, -3.50, +0.40, +5.00, zf + 0.72, zf + 0.78, mats["walnut"])
+    for lx in (-5.10, -3.90):
         for ly in (+1.20, +4.20):
-            mb_f.add_cyl_z(lx, ly, zf + 0.018, zf + 0.716, 0.065, mats["iron_black"], segs=10)
+            mb_f.add_cyl_z(lx, ly, zf + 0.018, zf + 0.716, 0.060, mats["iron_black"], segs=10)
     for cy in (+1.20, +2.70, +4.20):
-        add_swivel_chair(mb_f, -7.35, cy, zf + 0.018, -90.0, mats["seat_crimson"], mats["chrome"])
-        add_swivel_chair(mb_f, -1.65, cy, zf + 0.018, +90.0, mats["seat_crimson"], mats["chrome"])
-    add_swivel_chair(mb_f, -4.50, -0.18, zf + 0.018, 0.0, mats["seat_crimson"], mats["chrome"])
-    add_swivel_chair(mb_f, -4.50, +5.58, zf + 0.018, 180.0, mats["seat_crimson"], mats["chrome"])
-    # Dress Colloquium Conference Table w/ 3 Sleek Open Laptops, Notebooks & Brushed-Stainless Coffee Carafe!
-    for lx, ly in ((-5.80, +1.50), (-3.20, +2.70), (-5.80, +3.90)):
-        mb_f.add_box(lx - 0.18, lx + 0.18, ly - 0.13, ly + 0.13, zf + 0.784, zf + 0.802, mats["iron_black"])
-        mb_f.add_box(lx - 0.18, lx + 0.18, ly + 0.11, ly + 0.13, zf + 0.806, zf + 1.02, mats["iron_black"])
-        mb_f.add_box(lx + 0.28, lx + 0.50, ly - 0.14, ly + 0.14, zf + 0.784, zf + 0.804, mats["brass"])
+        add_swivel_chair(mb_f, -6.02, cy, zf + 0.018, -90.0, mats["seat_crimson"], mats["chrome"])
+        add_swivel_chair(mb_f, -2.98, cy, zf + 0.018, +90.0, mats["seat_crimson"], mats["chrome"])
+    add_swivel_chair(mb_f, -4.50, -0.14, zf + 0.018, 0.0, mats["seat_crimson"], mats["chrome"])
+    add_swivel_chair(mb_f, -4.50, +5.54, zf + 0.018, 180.0, mats["seat_crimson"], mats["chrome"])
+    # Dress Sleek Colloquium Conference Table w/ 3 Open Laptops, Notebooks & Brushed-Stainless Coffee Carafe!
+    for lx, ly in ((-5.02, +1.50), (-3.98, +2.70), (-5.02, +3.90)):
+        mb_f.add_box(lx - 0.16, lx + 0.16, ly - 0.12, ly + 0.12, zf + 0.784, zf + 0.802, mats["iron_black"])
+        mb_f.add_box(lx - 0.16, lx + 0.16, ly + 0.10, ly + 0.12, zf + 0.806, zf + 1.00, mats["iron_black"])
+        mb_f.add_box(lx + 0.24, lx + 0.44, ly - 0.13, ly + 0.13, zf + 0.784, zf + 0.804, mats["brass"])
     mb_f.add_cyl_z(-4.50, +2.70, zf + 0.784, zf + 1.06, 0.085, mats["stainless"], segs=12, r_top=0.068)
     mb_f.add_cyl_z(-4.50, +2.70, zf + 1.064, zf + 1.10, 0.072, mats["iron_black"], segs=12)
+    # 4 Visible Recessed LED Troffers cleanly illuminating the Graduate Colloquium Suite ceiling (int_12!)
+    for tx in (-6.2, -2.8):
+        for ty in (+1.6, +4.8):
+            _add_troffer(mb_f, tx, ty, zc, mats, sx=1.30, sy=0.60)
     # Continuous White Baseboards around Colloquium Room
     mb_w.add_box(-9.53, +0.30, +8.28, +8.305, zf + 0.018, zf + 0.13, mats["trim_white"])
     mb_w.add_box(-9.56, -9.535, -4.14, +8.26, zf + 0.018, zf + 0.13, mats["trim_white"])
