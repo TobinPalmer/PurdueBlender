@@ -1,0 +1,274 @@
+{
+  "building_id": "massing_riverside_covenannt_church_3a60684",
+  "building_name": "Riverside Covenant Church (1850 Woodland Ave, R225)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_riverside_covenannt_church_3a60684.blend",
+  "asset_sha256": "66efd08ba3d96fdcb9ea5cccca8166d7552b1517173877aab84f0ba9ccb1268f",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:22:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.5,
+  "exterior_score": 9.2,
+  "interior_score": 7.5,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Uncanny 1:1 Street View match (gsv_01..08): exact 5 recessed 2-tier bi-level window bays on North & South facades w/ white 1-over-1 upper windows, sage-olive grooved spandrels & lower daylight windows, milky double-sided frosted privacy glass on Bay 5 South restrooms, glazed sage-olive West double entry doors revealing the split-foyer inside, East accessible door, and 0/33 blocked glazing outward & inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.45,
+      "deductions": [
+        {
+          "amount": 0.05,
+          "reason": "EXT-R1-1: West stair brick-side handrail in ext_03 lacks wall-return brackets anchoring it to the brick."
+        }
+      ],
+      "notes": "Showstopping 1:1 West gabled portico matching gsv_02 (raised brick plinth, limestone cap, sage-olive columns & horizontal-lap tympanum, 9 concrete stairs, wrought-iron balustrade, twin frosted vertical sconces, porch bench), crisp Riverside COVENANT CHURCH wall sign (ext_06), RAMP ACCESS & ADA signs, South brick chimney w/ limestone cap & terracotta flue, 4 South roof vents, and lush organic branching trees & shrubs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 32.42 m x 13.33 m Purdue GIS footprint (theta = -0.687 deg) & 2018 3DEP LiDAR roof elevations (4.82 m eave, 7.40 m ridge)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deductions": [
+        {
+          "amount": 0.1,
+          "reason": "EXT-R1-1: Slight low-roughness specular sheen makes the brown asphalt shingle roof slope read slightly smooth/silvery at glancing sun angles (ext_01, ext_04, ext_05)."
+        }
+      ],
+      "notes": "Authentic variegated Mid-Century clinker red-brown brick, muted sage-olive trim/spandrels, warm weathered brown shingles, dark-brown gutters/downspouts & lush multi-tone foliage."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.35,
+      "deductions": [
+        {
+          "amount": 0.65,
+          "reason": "EXT-R1-1: Dark blue-black outer-space void surrounds the site parcel across ext_01, ext_03..11 (and shows out interior windows int_01..03, int_08) due to missing temporary exterior surround turf plane in audit_and_render_rcc.py; ext_07_east_gable.png clips the 'RAMP ACCESS' sign in half on the right margin; ext_10_aerial_nw.png clips the West portico stairs off the bottom-right corner."
+        }
+      ],
+      "notes": "25/25 strictly post-save PNGs (+53.39s..+2476.00s, 0 stale), exact disk SHA-256 match, 0 SAT overlaps, 0 exterior pokes."
+    }
+  },
+  "interior": {
+    "score": 7.5,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.1,
+        "deductions": [
+          {
+            "amount": 0.55,
+            "reason": "INT-R1-1: In int_04_narthex_split_foyer.png, the right-hand Sanctuary floor & back pew overhang a 2.5 m unguarded open drop-off straight down into the Fellowship Hall with zero guardrail behind the right back pew/aisle, and the brown left/right side knee-walls float in mid-air with open air underneath."
+          },
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-1: In int_07_upper_ada_restroom.png upper-right, a brown structural block/truss pokes straight out of the wall right above the mirror; thin strips of raw dark exterior brick show inside the inner window reveals in int_01, int_03 & int_08 (left)."
+          }
+        ],
+        "notes": "Super clever, architecturally authentic split-foyer bi-level church plan (cut_01, cut_02) and soaring timber-truss cathedral Sanctuary once the stair drop-off guardrail, floating knee-walls, restroom truss poke & window reveals are sealed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.25,
+        "deductions": [
+          {
+            "amount": 0.5,
+            "reason": "INT-R1-2: In int_05_narthex_welcome_board.png, the welcome desk, white box & mirror-chrome coffee cylinders block the lower 40% of the 'RIVERSIDE MINISTRIES & COMMUNITY LIFE' board; in int_08, 'RIVERSIDE FELLOWSHIP HALL' clips both 'R' and 'L' into its wood frame; in int_10, the 'UPCOMING DATES' box overlaps the Sunday School whiteboard lines; in int_06, 'NORTH PARK THEOLOGICAL SEMINARY' grazes the diploma border."
+          },
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-2: Lower SE corner room in cut_02_lower_plan.png is completely empty (needs storage shelving/mechanical or utility furnishing), and Nursery crib/rocker are out of frame in int_11."
+          }
+        ],
+        "notes": "Coherent, heartwarming 2-story church program (Sanctuary, Narthex, Pastor's Study, Choir Room, Fellowship Hall, Warming Kitchen, Sunday School, Nursery & stacked ADA Restrooms)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.6,
+        "deductions": [
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-3: In int_02_sanctuary_chancel_detail.png, the East-end black horizontal steel collar-tie rod cuts straight across the top of the backlit oak cross (and int_01 screen), the ebony upright piano lacks raised black sharp keys & slightly overlaps the left edge of the projection screen."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-3: In int_09_warming_kitchen.png, the back-left stainless box lacks a hollow sink basin & faucet, range lacks burner knobs/oven handle & island is bare; int_05 welcome desk & int_06 desk front are blank flat boxes; int_10 & int_11 tables are bare."
+          }
+        ],
+        "notes": "Main Worship Sanctuary (int_01..03) with warm backlit cross, glulam trusses, custom oak pews w/ hymnal racks, communion table & pulpit is an absolute showstopper."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.55,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-4: Missing visible ceiling light fixtures across Pastor's Study (int_06), Upper & Lower ADA Restrooms (int_07, int_12 — also missing LED vanity bars, waste bins, TP holders & vanity door pulls + untiled patch above int_12 window), Fellowship Hall (int_08), Warming Kitchen (int_09 — also untiled drywall patch above window), Sunday School (int_10), Nursery (int_11), and dim lighting in int_05; missing continuous baseboards & framed doorway trim casings across int_06, int_08, int_10 & int_11."
+          }
+        ],
+        "notes": "Rich sanctuary opal pendants, clean 4-wall white subway tile & milky frosted glass in restrooms, deep hollow porcelain restroom sinks, and colorful Noah's Ark nursery mural."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "views": [
+        "ext_01_nw_hero.png",
+        "ext_03_west_stairs_closeup.png",
+        "ext_04_north_elev.png",
+        "ext_05_ne_hero.png",
+        "ext_07_east_gable.png",
+        "ext_08_sw_chimney.png",
+        "ext_09_south_elev.png",
+        "ext_10_aerial_nw.png",
+        "ext_11_top_ortho.png",
+        "int_01_sanctuary_east_hero.png",
+        "int_02_sanctuary_chancel_detail.png",
+        "int_03_sanctuary_west_vault.png"
+      ],
+      "issue": "Dark blue-black outer-space void surrounds the site parcel across ext_01, ext_03..11 (and shows outside Sanctuary/Fellowship windows int_01..03, int_08) due to missing temporary surround turf plane in audit_and_render_rcc.py; ext_07 clips the 'RAMP ACCESS' sign in half on the right margin & ext_10 clips the West portico stairs off bottom-right; brown asphalt shingle roof shows slight silvery specular sheen at glancing angles (ext_01, ext_04, ext_05); West stair brick-side handrail lacks wall brackets (ext_03).",
+      "fix": "Add a wide temporary green surround turf plane (not saved in .blend) in audit_and_render_rcc.py; pull ext_07 & ext_10 back ~10% for clean uncropped framing; raise roof shingle roughness to 0.88-0.92 (low specular); add wall-return brackets on the West stair brick-side handrail."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_01_sanctuary_east_hero.png",
+        "int_03_sanctuary_west_vault.png",
+        "int_04_narthex_split_foyer.png",
+        "int_07_upper_ada_restroom.png",
+        "int_08_fellowship_hall.png"
+      ],
+      "issue": "In int_04_narthex_split_foyer.png, the right-hand Sanctuary floor & back pew overhang a 2.5 m unguarded open drop-off down into the Fellowship Hall with zero guardrail behind the right pew/aisle, and both left/right brown side knee-walls float with open air underneath; in int_07 upper-right, a brown block/truss pokes straight out of the wall right above the mirror; thin strips of raw dark exterior brick show inside inner window reveals (int_01, int_03, int_08 left).",
+      "fix": "Add a grounded oak-and-iron guardrail closing the open Sanctuary drop-off behind the right back pew & center stair edge, and extend/ground the side knee-walls cleanly into the lower wall/ceiling soffit (int_04); trim/remove the brown block poking above the mirror in int_07 (and seal the thin upper-left ceiling line); extend white interior window jamb casings cleanly over the brick masonry reveals (int_01, int_03, int_08)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_05_narthex_welcome_board.png",
+        "int_06_pastor_study.png",
+        "int_08_fellowship_hall.png",
+        "int_10_sunday_school.png",
+        "int_11_nursery_playroom.png",
+        "cut_02_lower_plan.png"
+      ],
+      "issue": "In int_05, the welcome desk, white box & mirror-chrome coffee cylinders block the lower 40% of the 'RIVERSIDE MINISTRIES & COMMUNITY LIFE' board (and scene is dim); 'RIVERSIDE FELLOWSHIP HALL' clips both 'R' and 'L' into its wood frame (int_08); 'UPCOMING DATES' box overlaps the Sunday School whiteboard lines (int_10); 'NORTH PARK THEOLOGICAL SEMINARY' grazes the diploma border (int_06); lower SE corner room is completely empty (cut_02) and Nursery crib is out of frame (int_11).",
+      "fix": "Raise the Narthex bulletin board +0.45 m cleanly above the welcome desk/urns + brighten Narthex lighting & detail coffee urns w/ spigots/lids/handles (int_05); add clean horizontal margins to int_08 banner, int_10 whiteboard & int_06 diploma; furnish the lower SE storage/utility room (cut_02) and position/frame the wooden crib in int_11."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "views": [
+        "int_01_sanctuary_east_hero.png",
+        "int_02_sanctuary_chancel_detail.png",
+        "int_05_narthex_welcome_board.png",
+        "int_06_pastor_study.png",
+        "int_09_warming_kitchen.png",
+        "int_10_sunday_school.png",
+        "int_11_nursery_playroom.png"
+      ],
+      "issue": "East-end black horizontal steel collar-tie rod cuts straight across the top of the backlit oak cross in int_02 (and projection screen in int_01); upright piano lacks raised black sharp keys & slightly overlaps the left edge of the projection screen (int_02); Warming Kitchen back-left stainless box lacks a hollow sink basin & faucet, range lacks red/black knobs & oven handle & island is bare (int_09); welcome desk (int_05) & Pastor's desk (int_06) are blank flat boxes; tables in int_10 & int_11 are bare.",
+      "fix": "Remove/raise the East-end collar-tie rod clear of the backlit oak cross, add raised black sharp keys to the piano & shift piano/screen slightly clear of each other (int_01..02); build a hollow recessed stainless sink basin w/ gooseneck faucet on the back-left Kitchen counter + range knobs/handle & island cutting board/pots (int_09); panel the welcome & Pastor's desks and dress Sunday School/Nursery tables w/ open study Bibles, notebooks & colorful blocks (int_05, int_06, int_10, int_11)."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "moderate",
+      "views": [
+        "int_06_pastor_study.png",
+        "int_07_upper_ada_restroom.png",
+        "int_08_fellowship_hall.png",
+        "int_09_warming_kitchen.png",
+        "int_10_sunday_school.png",
+        "int_11_nursery_playroom.png",
+        "int_12_lower_ada_restroom.png"
+      ],
+      "issue": "Missing visible ceiling light fixtures across Pastor's Study (int_06), Upper & Lower ADA Restrooms (int_07, int_12 — also missing LED vanity bars, waste bins, TP holders & vanity door pulls + untiled patch above int_12 window), Fellowship Hall (int_08), Warming Kitchen (int_09 — also untiled drywall patch above left window), Sunday School (int_10) & Nursery (int_11); missing continuous baseboards & framed doorway trim casings across int_06, int_08, int_10 & int_11.",
+      "fix": "Add visible flush ceiling drum lights / LED troffers across int_06..12; add LED vanity bars, stainless waste bins, TP holders & vanity door pulls in BOTH int_07 & int_12; extend white subway tile cleanly above the daylight windows in int_09 & int_12; add continuous baseboards & framed doorway trim casings across int_06, int_08, int_10 & int_11 (plus framed art on int_06 left wall)."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_riverside_covenannt_church_3a60684.blend = 66efd08ba3d96fdcb9ea5cccca8166d7552b1517173877aab84f0ba9ccb1268f (3,163,755 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 25/25 PNG renders (ext_01..11, int_01..12, cut_01..02) strictly post-date saved .blend mtime (min_dt = +53.39s, max_dt = +2476.00s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact canonical double-nn manifest scene Building_massing_riverside_covenannt_church_3a60684, collection Asset_massing_riverside_covenannt_church_3a60684, kind=massing WORLD footprint 32.42 m x 13.33 m (roof overhang 33.257 x 14.246 m, max Z 7.475 m matching 2018 3DEP LiDAR)."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "2,086 meshes, 16/16 invisible native Cycles AREA lights (0 bad), 17/17 packed RGBA images (0 unpacked), 0 leaked objects/cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0 SAT overlaps, 0 exterior pokes, 0/33 blocked exterior glazing outward & inward."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 9.20/10.0 (1 finding: EXT-R1-1) and Interior 7.50/10.0 (4 findings: INT-R1-1..4); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_01_nw_hero.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_02_west_portico.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_03_west_stairs_closeup.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_04_north_elev.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_05_ne_hero.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_06_ne_sign_closeup.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_07_east_gable.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_08_sw_chimney.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_09_south_elev.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_10_aerial_nw.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/ext_11_top_ortho.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_01_sanctuary_east_hero.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_02_sanctuary_chancel_detail.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_03_sanctuary_west_vault.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_04_narthex_split_foyer.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_05_narthex_welcome_board.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_06_pastor_study.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_07_upper_ada_restroom.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_08_fellowship_hall.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_09_warming_kitchen.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_10_sunday_school.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_11_nursery_playroom.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/int_12_lower_ada_restroom.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/cut_01_upper_plan.png",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/cut_02_lower_plan.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_riverside_covenannt_church_3a60684/README.md",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/r01/fresh_open_check.json",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_05_nw_road_2023-09_wide.jpg",
+    "audit/massing_riverside_covenannt_church_3a60684/second_pass/sources/gsv_02_west_road_2009-06_zoom.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
