@@ -1,9 +1,9 @@
 # R224 Zundo Family Dentistry (`zundo_family_dentistry`) — `revision_r02` Changelog
 
-- **Manifest ID:** `massing_zundo_family_dentistry_f840e2b`
+- **Manifest ID:** `zundo_family_dentistry`
 - **Asset:** `modular/buildings/zundo_family_dentistry.blend` (`2,470,244` bytes, verified SHA-256 `c277c8a0c1f44c45b7a55ea70c388bbcb2f6baa39c9e1a8e6146caa2b63d6423`, Blender 5.3.1 fresh-open)
 - **Builder:** `modular/buildings/build_zundo_family_dentistry_second_pass.py`
-- **Contract Preserved Verbatim:** `Scene = Building_zundo_family_dentistry`, sole `Collection = Asset_massing_zundo_family_dentistry_f840e2b`, identity `AssetRoot_massing_zundo_family_dentistry_f840e2b` at `(0, 0, 0)`, centroid-local frame `[-702.407752, 2039.751270]`, `min_z = 0.0000 m`, `34` objects (`6` watertight meshes: `53,910` verts / `47,787` faces / `2,876` closed shells + `27/27` camera-invisible AREA lights + root), `13/13` portable packed RGBA images (`//textures/tex_zundo_*.png`, `0` host paths, `0` unpacked).
+- **Contract Preserved Verbatim:** `Scene = Building_zundo_family_dentistry`, sole `Collection = Asset_zundo_family_dentistry`, identity `AssetRoot_zundo_family_dentistry` at `(0, 0, 0)`, centroid-local frame `[-702.407752, 2039.751270]`, `min_z = 0.0000 m`, `34` objects (`6` watertight meshes: `53,910` verts / `47,787` faces / `2,876` closed shells + `27/27` camera-invisible AREA lights + root), `13/13` portable packed RGBA images (`//textures/tex_zundo_*.png`, `0` host paths, `0` unpacked).
 
 ---
 

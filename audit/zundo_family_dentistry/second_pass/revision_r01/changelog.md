@@ -1,4 +1,4 @@
-# R224 Zundo Family Dentistry (`zundo_family_dentistry`, `massing_zundo_family_dentistry_f840e2b`) — Second-Pass `revision_r01` Changelog
+# R224 Zundo Family Dentistry (`zundo_family_dentistry`, `zundo_family_dentistry`) — Second-Pass `revision_r01` Changelog
 
 **Address:** 1827 Northwestern Avenue, West Lafayette, IN 47906 (Tippecanoe County Parcel `79-07-18-102-015.000-026`, Class `499`)
 **Canonical Asset:** `modular/buildings/zundo_family_dentistry.blend`
@@ -6,7 +6,7 @@
 **Verified Blend SHA-256:** `17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f`
 
 ## Contract Preservation
-- Preserved exact scene `Building_zundo_family_dentistry`, sole collection `Asset_massing_zundo_family_dentistry_f840e2b`, identity root empty `AssetRoot_massing_zundo_family_dentistry_f840e2b` at `(0, 0, 0)`, centroid-local coordinate frame (`placement_origin_xy_m = [-702.407752, 2039.751270]`), and exact T-shaped OSM/LiDAR footprint (`299.29 m²` vs OSM way `887558318` `299.30 m²` & 2018 Indiana LiDAR `objectid 431121`).
+- Preserved exact scene `Building_zundo_family_dentistry`, sole collection `Asset_zundo_family_dentistry`, identity root empty `AssetRoot_zundo_family_dentistry` at `(0, 0, 0)`, centroid-local coordinate frame (`placement_origin_xy_m = [-702.407752, 2039.751270]`), and exact T-shaped OSM/LiDAR footprint (`299.29 m²` vs OSM way `887558318` `299.30 m²` & 2018 Indiana LiDAR `objectid 431121`).
 - Strict `min_z = 0.0000 m` (fixed first-pass `-0.050 m` subterranean sink).
 - `34` scene objects: `6` semantic watertight meshes (`36,548` verts / `30,049` faces / `2,364` closed shells) + `27` ray-invisible AREA lights + root empty; `0` cameras, `0` fonts, `0` curves, `0` external libraries.
 

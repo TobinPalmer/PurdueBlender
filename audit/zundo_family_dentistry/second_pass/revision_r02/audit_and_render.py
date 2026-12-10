@@ -365,7 +365,7 @@ def main():
             stale += 1
         render_meta.append({"file": rel, "size_bytes": p.stat().st_size, "mtime_utc": datetime.fromtimestamp(mt, tz=timezone.utc).isoformat()})
     metadata = {
-        "building_id": "massing_zundo_family_dentistry_f840e2b",
+        "building_id": "zundo_family_dentistry",
         "building_name": "Zundo Family Dentistry",
         "revision": "revision_r02",
         "blend_path": "modular/buildings/zundo_family_dentistry.blend",

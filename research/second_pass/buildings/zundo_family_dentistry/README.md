@@ -1,9 +1,9 @@
 # R224 Zundo Family Dentistry (`zundo_family_dentistry`) — Second-Pass Research Dossier
 
-- **Asset ID / Manifest Key:** `massing_zundo_family_dentistry_f840e2b` -> canonical file `modular/buildings/zundo_family_dentistry.blend`
+- **Asset ID / Manifest Key:** `zundo_family_dentistry` -> canonical file `modular/buildings/zundo_family_dentistry.blend`
 - **Scene:** `Building_zundo_family_dentistry`
-- **Collection:** `Asset_massing_zundo_family_dentistry_f840e2b` (preserved verbatim; `massing_` strip handled solely at finalization)
-- **Root Empty:** `AssetRoot_massing_zundo_family_dentistry_f840e2b` at `(0, 0, 0)` (identity; 100% parenting)
+- **Collection:** `Asset_zundo_family_dentistry` (preserved verbatim; `massing_` strip handled solely at finalization)
+- **Root Empty:** `AssetRoot_zundo_family_dentistry` at `(0, 0, 0)` (identity; 100% parenting)
 - **Placement Origin (Centroid-Local):** `placement_origin_xy_m = [-702.407752, 2039.751270]`, `Z = 0.000 m` (exact OSM way `887558318` shoelace centroid)
 - **Address:** 1827 Northwestern Avenue, West Lafayette, IN 47906 (SW corner of Northwestern Ave & Lindberg Rd; Tippecanoe County Parcel `79-07-18-102-015.000-026`, Class `499` commercial dental clinic)
 - **Practitioners:** Dr. Erik Zundo, DDS & Dr. Sarah Sautter, DDS (`https://www.zundodental.com/`)

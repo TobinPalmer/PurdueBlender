@@ -1,11 +1,11 @@
 """
 Second-Pass Museum-Grade Builder for:
 R224 Zundo Family Dentistry (1827 Northwestern Avenue, West Lafayette, IN 47906)
-Manifest ID: massing_zundo_family_dentistry_f840e2b
+Manifest ID: zundo_family_dentistry
 Canonical Asset: modular/buildings/zundo_family_dentistry.blend
 Scene: Building_zundo_family_dentistry
-Collection: Asset_massing_zundo_family_dentistry_f840e2b
-Root Empty: AssetRoot_massing_zundo_family_dentistry_f840e2b (identity at 0,0,0)
+Collection: Asset_zundo_family_dentistry
+Root Empty: AssetRoot_zundo_family_dentistry (identity at 0,0,0)
 
 Primary-Source Grounded Upgrades (S01-S07 + 2018 Indiana LiDAR Footprint objectid 431121 + OSM way 887558318):
 - Exact T-shaped 299.3 m2 footprint centered at centroid placement_origin_xy_m = [-702.407752, 2039.751270], strict min_z = 0.0000 m.
@@ -37,7 +37,7 @@ if "--gen-textures-only" not in sys.argv:
     import bpy
     from mathutils import Matrix, Vector
 
-ASSET_ID = "massing_zundo_family_dentistry_f840e2b"
+ASSET_ID = "zundo_family_dentistry"
 SCENE_NAME = "Building_zundo_family_dentistry"
 COLL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"

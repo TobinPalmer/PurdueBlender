@@ -16,7 +16,7 @@
 | Gate / Metric | Verified Result | Status |
 |---|---|---|
 | Asset SHA-256 | `17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f` | PASS |
-| Scene / Collection / Root Contract | `Building_zundo_family_dentistry`, sole `Asset_massing_zundo_family_dentistry_f840e2b`, identity `AssetRoot` at `(0,0,0)`, `min_z = 0.0000 m` | PASS |
+| Scene / Collection / Root Contract | `Building_zundo_family_dentistry`, sole `Asset_zundo_family_dentistry`, identity `AssetRoot` at `(0,0,0)`, `min_z = 0.0000 m` | PASS |
 | Objects / Geometry | `34` objects (`6` meshes, `27` ray-invisible `AREA` lights, `1` root), `36,548` verts, `30,049` polys (`63,684` tris) | PASS |
 | Strays / Cameras / Fonts / Curves / Ext Libs / Visible Lights | `0` across every category | PASS |
 | Packed Portable Textures | `11/11` packed RGBA (`//textures/tex_zundo_*.png`), `0` unpacked, `0` bad `packed_files` paths | PASS |

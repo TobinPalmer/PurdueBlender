@@ -6,7 +6,7 @@
   "blender_version": "5.3.1",
   "scene_name": "Building_zundo_family_dentistry",
   "collections": [
-    "Asset_massing_zundo_family_dentistry_f840e2b"
+    "Asset_zundo_family_dentistry"
   ],
   "objects_total": 34,
   "meshes_count": 6,
@@ -29,7 +29,7 @@
     "size_bytes": 1494540,
     "scene_name": "Building_zundo_family_dentistry",
     "collections": [
-      "Asset_massing_zundo_family_dentistry_f840e2b"
+      "Asset_zundo_family_dentistry"
     ],
     "root_found": true,
     "unparented_objects": [],

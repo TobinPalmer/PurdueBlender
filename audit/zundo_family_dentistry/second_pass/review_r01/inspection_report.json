@@ -1,6 +1,6 @@
 {
   "building_id": "zundo_family_dentistry",
-  "manifest_id": "massing_zundo_family_dentistry_f840e2b",
+  "manifest_id": "zundo_family_dentistry",
   "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/zundo_family_dentistry.blend",
   "asset_sha256": "17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f",
   "file_size_bytes": 1494540,
@@ -10,9 +10,9 @@
     "scene_name": "Building_zundo_family_dentistry",
     "sole_collection_ok": true,
     "collections": [
-      "Asset_massing_zundo_family_dentistry_f840e2b"
+      "Asset_zundo_family_dentistry"
     ],
-    "root_name": "AssetRoot_massing_zundo_family_dentistry_f840e2b",
+    "root_name": "AssetRoot_zundo_family_dentistry",
     "root_ok": true,
     "object_count": 34,
     "mesh_count": 6,

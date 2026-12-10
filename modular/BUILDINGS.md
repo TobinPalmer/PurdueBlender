@@ -111,7 +111,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Yue-Kong Pao Hall | [massing_yue_kong_pao_hall_a3cb766.blend](buildings/massing_yue_kong_pao_hall_a3cb766.blend) | 363 |
 | Zeta Beta Tau | [massing_house_301841332_9b3bd1f.blend](buildings/massing_house_301841332_9b3bd1f.blend) | 12 |
 | Zeta Tau Alpha | [zeta_tau_alpha.blend](buildings/zeta_tau_alpha.blend) | 563 |
-| Zundo Family Dentistry | [zundo_family_dentistry.blend](buildings/zundo_family_dentistry.blend) | 275 |
+| Zundo Family Dentistry | [zundo_family_dentistry.blend](buildings/zundo_family_dentistry.blend) | 34 |
 
 ## Newly added buildings — October 24–25, 2026
 

@@ -11011,10 +11011,10 @@
     {
       "name": "Zundo Family Dentistry",
       "asset": "modular/buildings/zundo_family_dentistry.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/zundo_family_dentistry/independent_grade_r2.md)",
-      "status": "Finished",
-      "building_id": "massing_zundo_family_dentistry_f840e2b",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10](audit/zundo_family_dentistry/second_pass/review_r02/result.json) (ext 10.0 / int 10.0; r02)",
+      "status": "Verified 10.0/10.0 (ext 10.0 / int 10.0) in review_r02; internal massing_ datablocks stripped -> zundo_family_dentistry; ready for Tobin master integration",
+      "building_id": "zundo_family_dentistry",
       "old_rank": 205,
       "old_grade": 8.0,
       "importance": 1,
@@ -11051,8 +11051,8 @@
       "prominence_points": 0.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Completed",
+      "dossier": "research/second_pass/buildings/zundo_family_dentistry/dossier.md",
       "rank": 224
     },
     {

@@ -14,7 +14,7 @@ from mathutils.bvhtree import BVHTree
 
 BASE = "/Users/tobin/Documents/Code/Blender/PurdueMap"
 BID = "zundo_family_dentistry"
-MANIFEST_ID = "massing_zundo_family_dentistry_f840e2b"
+MANIFEST_ID = "zundo_family_dentistry"
 BLEND_PATH = os.path.join(BASE, "modular", "buildings", f"{BID}.blend")
 OUT_DIR = os.path.join(BASE, "audit", BID, "second_pass", "review_r01")
 RENDER_DIR = os.path.join(OUT_DIR, "renders")

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 BASE = "/Users/tobin/Documents/Code/Blender/PurdueMap"
 BID = "zundo_family_dentistry"
-MANIFEST_ID = "massing_zundo_family_dentistry_f840e2b"
+MANIFEST_ID = "zundo_family_dentistry"
 OUT_DIR = os.path.join(BASE, "audit", BID, "second_pass", "review_r01")
 INSP_PATH = os.path.join(OUT_DIR, "inspection_report.json")
 RESULT_PATH = os.path.join(OUT_DIR, "result.json")
