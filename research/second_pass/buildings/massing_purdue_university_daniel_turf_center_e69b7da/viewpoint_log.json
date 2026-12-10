@@ -1,0 +1,32 @@
+{
+  "asset_id": "massing_purdue_university_daniel_turf_center_e69b7da",
+  "building_name": "William H. Daniel Turfgrass Research and Diagnostic Center (DANL)",
+  "address": "1340 Cherry Lane, West Lafayette, IN 47907-2019",
+  "source_fid": 208,
+  "viewpoints": [
+    {
+      "id": "S01",
+      "file": "audit/massing_purdue_university_daniel_turf_center_e69b7da/sources/daniel_center_exterior_2011_janddturf.jpg",
+      "direction": "Looking North at South parking-lot front facade",
+      "notes": "Primary exterior photo establishing putty-beige vertical ribbed steel siding, cream 4:12 ribbed metal roof, deep eave overhang shadow, centered gabled entrance porch, flanking dark-bronze vertical windows, East tall classroom window, wall-pack lights, and foundation plantings."
+    },
+    {
+      "id": "S02",
+      "file": "audit/massing_purdue_university_daniel_turf_center_e69b7da/sources/gis_fid208_aerial_overlay.png",
+      "direction": "Top-down north-up orthophoto with Purdue GIS FID 208 overlay",
+      "notes": "Establishes exact 12-vertex footprint (44.60 m E-W x 17.64 m N-S), South parking apron + porch bump, West equipment driveway apron, East 1.05m x 3.92m utility alcove + HVAC pad, and North turfgrass test plots."
+    },
+    {
+      "id": "S03",
+      "file": "audit/massing_purdue_university_daniel_turf_center_e69b7da/sources/esri_world_imagery_daniel_center.jpg",
+      "direction": "Top-down north-up Esri World Imagery",
+      "notes": "Confirms uniform off-white/cream E-W gable roof, site parking/driveway aprons, East outdoor condensers, and surrounding 22-acre turf research plots."
+    },
+    {
+      "id": "S04",
+      "file": "audit/massing_purdue_university_daniel_turf_center_e69b7da/sources/synthesis_feasibility_image_2.png",
+      "direction": "Elevated oblique showing existing Daniel Turf Center West gable end in right background",
+      "notes": "Proposal rendering for adjacent expansion; confirms existing West gable wide centered sectional overhead equipment garage door + flanking South personnel shop door."
+    }
+  ]
+}
