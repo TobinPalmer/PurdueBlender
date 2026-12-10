@@ -1,0 +1,79 @@
+{
+  "asset_id": "massing_purdue_university_daniel_turf_center_e69b7da",
+  "revision": "revision_r01",
+  "audit": {
+    "asset_id": "massing_purdue_university_daniel_turf_center_e69b7da",
+    "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend",
+    "sha256": "aa5172f1c56797f8393d194f9777a6b8edf26c5edb18a2b90882d6991ec8bb60",
+    "scene_name": "Building_massing_purdue_university_daniel_turf_center_e69b7da",
+    "scene_ok": true,
+    "collections": [
+      "Asset_massing_purdue_university_daniel_turf_center_e69b7da"
+    ],
+    "collection_ok": true,
+    "root_ok": true,
+    "mesh_count": 5,
+    "light_count": 33,
+    "empty_count": 1,
+    "strays": [],
+    "image_count": 22,
+    "image_issues": [],
+    "material_count": 72,
+    "flat_2node": [],
+    "wave_wood": [],
+    "obj_brick": [],
+    "visible_area_lights": [],
+    "bounds": {
+      "x": [
+        -1409.2,
+        -1363.776
+      ],
+      "y": [
+        1609.349,
+        1627.98
+      ],
+      "z": [
+        0.0,
+        6.49
+      ]
+    },
+    "total_polys": 27126,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_shells": 0,
+    "mirrored_uvs": [],
+    "sat_4mm_count": 0,
+    "sat_6mm_count": 0,
+    "sat_6mm_samples": [],
+    "component_count": 2719,
+    "floating_18mm_count": 0,
+    "floating_25mm_count": 0,
+    "floating_18mm_samples": [],
+    "sky_leak_count": 0,
+    "sky_leak_samples": [],
+    "audit_seconds": 2.22
+  },
+  "renders": [
+    "ext_01_south_s01_hero.png",
+    "ext_02_south_porch_sign_closeup.png",
+    "ext_03_southwest_shop_overhead.png",
+    "ext_04_west_elevation.png",
+    "ext_05_northwest_turf_overlook.png",
+    "ext_06_northeast_east_alcove.png",
+    "ext_07_southeast_classroom_wing.png",
+    "ext_08_aerial_iso_ne.png",
+    "int_01_lobby_reception_vitrine.png",
+    "int_02_corridor_east_vista.png",
+    "int_03_classroom_wide_south.png",
+    "int_04_classroom_wide_north.png",
+    "int_05_conference_room.png",
+    "int_06_office_manager.png",
+    "int_07_office_extension.png",
+    "int_08_ada_restroom_men.png",
+    "int_09_diagnostic_lab_wide.png",
+    "int_10_diagnostic_lab_sink_microscope.png",
+    "int_11_mower_shop_wide.png",
+    "int_12_mower_shop_bench_racks.png",
+    "cut_01_floor1_plan.png"
+  ]
+}
