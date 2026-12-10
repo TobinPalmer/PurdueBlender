@@ -1,0 +1,1979 @@
+{
+  "asset_path": "modular/buildings/brees_student_athletic_academic_center.blend",
+  "asset_sha256": "f4b029f248995250933a528c9cbec3237489c5492211eb3f2cee1c5a8fc61411",
+  "file_size_bytes": 18822084,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Scene"
+  ],
+  "top_level_collections": [
+    "Asset_brees_student_athletic_academic_center"
+  ],
+  "all_collections": [
+    "Asset_brees_student_athletic_academic_center"
+  ],
+  "root_objects": [
+    "AssetRoot_brees_student_athletic_academic_center"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {
+    "collection:Asset_brees_student_athletic_academic_center": {
+      "source_feature_id": 255,
+      "building_id": "brees_student_athletic_academic_center",
+      "placement_origin_xy_m": [
+        -243.35271339058767,
+        745.9921385884661
+      ],
+      "local_coordinates": true
+    }
+  },
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": [],
+    "massing_hits": []
+  },
+  "counts": {
+    "objects_total": 50,
+    "mesh_objects": 11,
+    "light_objects": 38,
+    "total_verts": 88986,
+    "total_faces": 80639,
+    "total_tris": 153816,
+    "total_shells": 6061,
+    "materials": 57,
+    "images": 19
+  },
+  "bounds_local_m": {
+    "min": [
+      -38.2859,
+      -38.7456,
+      0.0
+    ],
+    "max": [
+      40.1407,
+      41.0004,
+      16.8
+    ],
+    "size": [
+      78.4266,
+      79.746,
+      16.8
+    ]
+  },
+  "images": [
+    {
+      "name": "BRES_ACT_Ceil_2x2",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_ACT_Ceil_2x2.png",
+      "pf_paths": [
+        "//textures/BRES_ACT_Ceil_2x2.png"
+      ]
+    },
+    {
+      "name": "BRES_Belin_Court",
+      "size": [
+        1024,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Belin_Court.png",
+      "pf_paths": [
+        "//textures/BRES_Belin_Court.png"
+      ]
+    },
+    {
+      "name": "BRES_Boilercast_TV",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Boilercast_TV.png",
+      "pf_paths": [
+        "//textures/BRES_Boilercast_TV.png"
+      ]
+    },
+    {
+      "name": "BRES_Boston_Ivy_Bump",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Boston_Ivy_Bump.png",
+      "pf_paths": [
+        "//textures/BRES_Boston_Ivy_Bump.png"
+      ]
+    },
+    {
+      "name": "BRES_Boston_Ivy_Leaves",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Boston_Ivy_Leaves.png",
+      "pf_paths": [
+        "//textures/BRES_Boston_Ivy_Leaves.png"
+      ]
+    },
+    {
+      "name": "BRES_Brick_Albedo",
+      "size": [
+        2048,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Brick_Albedo.png",
+      "pf_paths": [
+        "//textures/BRES_Brick_Albedo.png"
+      ]
+    },
+    {
+      "name": "BRES_Brick_Bump",
+      "size": [
+        2048,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Brick_Bump.png",
+      "pf_paths": [
+        "//textures/BRES_Brick_Bump.png"
+      ]
+    },
+    {
+      "name": "BRES_Bronze_Fascia_Albedo",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Bronze_Fascia_Albedo.png",
+      "pf_paths": [
+        "//textures/BRES_Bronze_Fascia_Albedo.png"
+      ]
+    },
+    {
+      "name": "BRES_Bronze_Fascia_Bump",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Bronze_Fascia_Bump.png",
+      "pf_paths": [
+        "//textures/BRES_Bronze_Fascia_Bump.png"
+      ]
+    },
+    {
+      "name": "BRES_Champions_Banner",
+      "size": [
+        1400,
+        700
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Champions_Banner.png",
+      "pf_paths": [
+        "//textures/BRES_Champions_Banner.png"
+      ]
+    },
+    {
+      "name": "BRES_Drew_Brees_Mural",
+      "size": [
+        1400,
+        640
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Drew_Brees_Mural.png",
+      "pf_paths": [
+        "//textures/BRES_Drew_Brees_Mural.png"
+      ]
+    },
+    {
+      "name": "BRES_EPDM_Roof",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_EPDM_Roof.png",
+      "pf_paths": [
+        "//textures/BRES_EPDM_Roof.png"
+      ]
+    },
+    {
+      "name": "BRES_Holloway_Scoreboard",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Holloway_Scoreboard.png",
+      "pf_paths": [
+        "//textures/BRES_Holloway_Scoreboard.png"
+      ]
+    },
+    {
+      "name": "BRES_ITaP_Monitor",
+      "size": [
+        512,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_ITaP_Monitor.png",
+      "pf_paths": [
+        "//textures/BRES_ITaP_Monitor.png"
+      ]
+    },
+    {
+      "name": "BRES_MotionP_Table",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_MotionP_Table.png",
+      "pf_paths": [
+        "//textures/BRES_MotionP_Table.png"
+      ]
+    },
+    {
+      "name": "BRES_NCAA_Banners",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_NCAA_Banners.png",
+      "pf_paths": [
+        "//textures/BRES_NCAA_Banners.png"
+      ]
+    },
+    {
+      "name": "BRES_Plank_Carpet",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Plank_Carpet.png",
+      "pf_paths": [
+        "//textures/BRES_Plank_Carpet.png"
+      ]
+    },
+    {
+      "name": "BRES_Restroom_Tile",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_Restroom_Tile.png",
+      "pf_paths": [
+        "//textures/BRES_Restroom_Tile.png"
+      ]
+    },
+    {
+      "name": "BRES_US_Flag",
+      "size": [
+        1024,
+        540
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/BRES_US_Flag.png",
+      "pf_paths": [
+        "//textures/BRES_US_Flag.png"
+      ]
+    }
+  ],
+  "external_image_issues": [],
+  "lights": {
+    "count": 38,
+    "visible_lights_count": 38,
+    "details": [
+      {
+        "name": "BRES_L_1F_Advisors_N",
+        "type": "AREA",
+        "energy": 140.0,
+        "location": [
+          -7.8,
+          29.06,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Classroom_E",
+        "type": "AREA",
+        "energy": 280.0,
+        "location": [
+          -7.54,
+          -1.36,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Classroom_W",
+        "type": "AREA",
+        "energy": 280.0,
+        "location": [
+          -16.93,
+          -1.81,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_GroupCorridor",
+        "type": "AREA",
+        "energy": 160.0,
+        "location": [
+          -22.98,
+          9.41,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_GroupRooms_S",
+        "type": "AREA",
+        "energy": 200.0,
+        "location": [
+          -18.11,
+          6.14,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_GroupRooms_W",
+        "type": "AREA",
+        "energy": 200.0,
+        "location": [
+          -26.87,
+          9.23,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Lockers_E",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          2.36,
+          -28.42,
+          2.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Lockers_M",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          -11.13,
+          -29.06,
+          2.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Lockers_W",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          -22.61,
+          -29.61,
+          2.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Newell",
+        "type": "AREA",
+        "energy": 240.0,
+        "location": [
+          -25.16,
+          -5.71,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_NorthVestibule",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          -8.9,
+          33.41,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_NW_Stair",
+        "type": "AREA",
+        "energy": 140.0,
+        "location": [
+          -29.37,
+          27.93,
+          4.2
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_OpenStudy_N",
+        "type": "AREA",
+        "energy": 240.0,
+        "location": [
+          -18.13,
+          23.16,
+          2.5
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_OpenStudy_S",
+        "type": "AREA",
+        "energy": 240.0,
+        "location": [
+          -17.86,
+          17.67,
+          2.5
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Restroom_M",
+        "type": "AREA",
+        "energy": 140.0,
+        "location": [
+          -16.57,
+          11.52,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Restroom_W",
+        "type": "AREA",
+        "energy": 140.0,
+        "location": [
+          -20.26,
+          11.35,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_SouthConcourse_E",
+        "type": "AREA",
+        "energy": 220.0,
+        "location": [
+          -2.93,
+          -22.57,
+          2.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_SouthConcourse_W",
+        "type": "AREA",
+        "energy": 200.0,
+        "location": [
+          -23.9,
+          -23.57,
+          2.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_SW_Stair",
+        "type": "AREA",
+        "energy": 140.0,
+        "location": [
+          -27.6,
+          -17.34,
+          4.2
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Tutoring",
+        "type": "AREA",
+        "energy": 220.0,
+        "location": [
+          -26.48,
+          19.96,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Vanguard_M",
+        "type": "AREA",
+        "energy": 280.0,
+        "location": [
+          -8.21,
+          14.63,
+          2.5
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Vanguard_N",
+        "type": "AREA",
+        "energy": 260.0,
+        "location": [
+          -8.57,
+          22.12,
+          2.5
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_Vanguard_S",
+        "type": "AREA",
+        "energy": 260.0,
+        "location": [
+          -7.85,
+          7.13,
+          2.5
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_1F_WestCorridor",
+        "type": "AREA",
+        "energy": 160.0,
+        "location": [
+          -30.56,
+          2.54,
+          2.7
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_Advising_N",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          -28.53,
+          6.15,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_Advising_S",
+        "type": "AREA",
+        "energy": 180.0,
+        "location": [
+          -27.81,
+          -8.84,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_BreesLounge_E",
+        "type": "AREA",
+        "energy": 220.0,
+        "location": [
+          -17.02,
+          21.01,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_BreesLounge_W",
+        "type": "AREA",
+        "energy": 220.0,
+        "location": [
+          -21.82,
+          20.78,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_Corridor",
+        "type": "AREA",
+        "energy": 150.0,
+        "location": [
+          -23.67,
+          0.87,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_RibnekLab_N",
+        "type": "AREA",
+        "energy": 320.0,
+        "location": [
+          -12.99,
+          9.89,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_2F_RibnekLab_S",
+        "type": "AREA",
+        "energy": 320.0,
+        "location": [
+          -12.56,
+          0.9,
+          7.12
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_Bleach_E",
+        "type": "AREA",
+        "energy": 1400.0,
+        "location": [
+          29.19,
+          7.1,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_Bleach_W",
+        "type": "AREA",
+        "energy": 1400.0,
+        "location": [
+          3.22,
+          5.86,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_Court_C",
+        "type": "AREA",
+        "energy": 2400.0,
+        "location": [
+          16.21,
+          6.48,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_Court_N",
+        "type": "AREA",
+        "energy": 2200.0,
+        "location": [
+          15.81,
+          14.77,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_Court_S",
+        "type": "AREA",
+        "energy": 2200.0,
+        "location": [
+          16.6,
+          -1.71,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_End_N",
+        "type": "AREA",
+        "energy": 1200.0,
+        "location": [
+          15.26,
+          26.26,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      },
+      {
+        "name": "BRES_L_Holloway_End_S",
+        "type": "AREA",
+        "energy": 1200.0,
+        "location": [
+          17.17,
+          -13.7,
+          10.95
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": true
+      }
+    ]
+  },
+  "shaders": {
+    "flat_2node_count": 0,
+    "flat_2node": [],
+    "brick_object_coord_count": 0,
+    "brick_object_coord": [],
+    "wave_wood_count": 0,
+    "wave_wood": [],
+    "glass_mats": [
+      "BRES_Door_ClearGlass",
+      "BRES_Exterior_BronzeGlass",
+      "BRES_Interior_Glass"
+    ],
+    "image_mats": [
+      "BRES_1F_Plank_Carpet",
+      "BRES_ACT_Ceil_2x2",
+      "BRES_Boilercast_Screen",
+      "BRES_Boston_Ivy_Bright",
+      "BRES_Boston_Ivy_Deep",
+      "BRES_Brick_Flashed",
+      "BRES_Bronze_Fascia_Ribbed",
+      "BRES_Champions_Banner",
+      "BRES_DrewBrees_Mural",
+      "BRES_EPDM_Roof",
+      "BRES_Holloway_BelinCourt",
+      "BRES_Holloway_Scoreboard",
+      "BRES_ITaP_Monitor",
+      "BRES_MotionP_TableTop",
+      "BRES_NCAA_Banners",
+      "BRES_Restroom_Tile",
+      "BRES_US_Flag"
+    ]
+  },
+  "geometry_gates": {
+    "non_manifold_edges": 0,
+    "sharp_poly_smooth_edges_gt65": 0,
+    "inverted_closed_shells_count": 0,
+    "inverted_closed_shells_sample": [],
+    "signage_uv_issues_count": 10816,
+    "total_uv_image_faces": 21695,
+    "signage_uv_issues_sample": [
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          35.05,
+          7.42,
+          12.27
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          33.79,
+          33.78,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          34.82,
+          7.41,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          14.98,
+          32.73,
+          12.27
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          14.97,
+          32.95,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -3.6,
+          31.84,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          17.49,
+          -19.69,
+          12.27
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          17.48,
+          -19.46,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -1.09,
+          -20.58,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -2.58,
+          5.62,
+          12.27
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -3.84,
+          31.98,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -2.8,
+          5.61,
+          13.38
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_EPDM_Roof",
+        "ctr": [
+          14.99,
+          32.49,
+          14.01
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_EPDM_Roof",
+        "ctr": [
+          -2.34,
+          5.63,
+          14.01
+        ],
+        "handed_ok": false,
+        "v_up": true
+      },
+      {
+        "obj": "BRES_Exterior_Bronze_Fascia_Roofs",
+        "mat": "BRES_Bronze_Fascia_Ribbed",
+        "ctr": [
+          -31.89,
+          1.74,
+          7.09
+        ],
+        "handed_ok": false,
+        "v_up": true
+      }
+    ],
+    "sat_4mm_counts": {
+      "same_obj_same_shell": 105,
+      "same_obj_diff_shell": 7,
+      "diff_obj": 0
+    },
+    "sat_4mm_total": 112,
+    "sat_4mm_samples": {
+      "same_obj_same_shell": [
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00422,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.92,
+            -3.13,
+            8.71
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00281,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00241,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.85,
+            -4.27,
+            8.55
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.0023,
+          "dist_mm": 0.0,
+          "pos": [
+            -32.01,
+            -2.03,
+            8.6
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00216,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00179,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.95,
+            -2.12,
+            8.53
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00164,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00146,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.99,
+            -0.89,
+            8.41
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00136,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.85,
+            -4.52,
+            8.68
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.0013,
+          "dist_mm": 0.0,
+          "pos": [
+            -32.0,
+            -1.29,
+            7.99
+          ]
+        }
+      ],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat1": "BRES_Int_Pearl_Drywall",
+          "obj2": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat2": "BRES_Int_Pearl_Drywall",
+          "area_m2": 10.14934,
+          "dist_mm": 0.0,
+          "pos": [
+            -22.52,
+            -13.15,
+            4.4
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat1": "BRES_Int_Pearl_Drywall",
+          "obj2": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat2": "BRES_Int_Pearl_Drywall",
+          "area_m2": 0.26888,
+          "dist_mm": 0.0,
+          "pos": [
+            -22.52,
+            -13.15,
+            4.4
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00119,
+          "dist_mm": 3.59,
+          "pos": [
+            -32.21,
+            4.9,
+            3.61
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00113,
+          "dist_mm": 3.49,
+          "pos": [
+            -32.27,
+            6.18,
+            2.94
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.00081,
+          "dist_mm": 2.24,
+          "pos": [
+            -32.28,
+            6.61,
+            3.41
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.0002,
+          "dist_mm": 3.44,
+          "pos": [
+            -32.46,
+            10.23,
+            3.97
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Deep",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00012,
+          "dist_mm": 2.42,
+          "pos": [
+            -32.32,
+            7.27,
+            2.32
+          ]
+        }
+      ],
+      "diff_obj": []
+    },
+    "sat_6mm_counts": {
+      "same_obj_same_shell": 105,
+      "same_obj_diff_shell": 17,
+      "diff_obj": 0
+    },
+    "sat_6mm_total": 122,
+    "sat_6mm_samples": {
+      "same_obj_same_shell": [
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00422,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.92,
+            -3.13,
+            8.71
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00281,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00241,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.85,
+            -4.27,
+            8.55
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.0023,
+          "dist_mm": 0.0,
+          "pos": [
+            -32.01,
+            -2.03,
+            8.6
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00216,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00179,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.95,
+            -2.12,
+            8.53
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00164,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.91,
+            -4.25,
+            8.65
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00146,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.99,
+            -0.89,
+            8.41
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.00136,
+          "dist_mm": 0.0,
+          "pos": [
+            -31.85,
+            -4.52,
+            8.68
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Purdue_Gold_Metal",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Purdue_Gold_Metal",
+          "area_m2": 0.0013,
+          "dist_mm": 0.0,
+          "pos": [
+            -32.0,
+            -1.29,
+            7.99
+          ]
+        }
+      ],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat1": "BRES_Int_Pearl_Drywall",
+          "obj2": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat2": "BRES_Int_Pearl_Drywall",
+          "area_m2": 10.14934,
+          "dist_mm": 0.0,
+          "pos": [
+            -22.52,
+            -13.15,
+            4.4
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat1": "BRES_Int_Pearl_Drywall",
+          "obj2": "BRES_Exterior_Bronze_Fascia_Roofs",
+          "mat2": "BRES_Int_Pearl_Drywall",
+          "area_m2": 0.26888,
+          "dist_mm": 0.0,
+          "pos": [
+            -22.52,
+            -13.15,
+            4.4
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Deep",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00482,
+          "dist_mm": 4.68,
+          "pos": [
+            -32.29,
+            6.68,
+            1.58
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.00479,
+          "dist_mm": 5.47,
+          "pos": [
+            -32.08,
+            2.25,
+            0.32
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.00274,
+          "dist_mm": 5.55,
+          "pos": [
+            -32.26,
+            6.08,
+            4.95
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.00139,
+          "dist_mm": 4.33,
+          "pos": [
+            -32.63,
+            13.76,
+            2.26
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00119,
+          "dist_mm": 3.59,
+          "pos": [
+            -32.21,
+            4.9,
+            3.61
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00113,
+          "dist_mm": 3.49,
+          "pos": [
+            -32.27,
+            6.18,
+            2.94
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Bright",
+          "area_m2": 0.00095,
+          "dist_mm": 5.44,
+          "pos": [
+            -32.68,
+            14.96,
+            5.83
+          ]
+        },
+        {
+          "obj1": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat1": "BRES_Boston_Ivy_Bright",
+          "obj2": "BRES_Exterior_Signage_Ivy_Banner",
+          "mat2": "BRES_Boston_Ivy_Deep",
+          "area_m2": 0.00081,
+          "dist_mm": 2.24,
+          "pos": [
+            -32.28,
+            6.61,
+            3.41
+          ]
+        }
+      ],
+      "diff_obj": []
+    },
+    "floating_18mm_count": 0,
+    "floating_18mm_sample": [],
+    "floating_25mm_count": 0,
+    "blocked_glazing_count": 0,
+    "blocked_glazing_horiz_rim_edges": 0,
+    "blocked_glazing_total_tris": 1128,
+    "blocked_glazing_sample": [],
+    "sky_leaks": {
+      "Holloway_Center_Court": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.42
+      },
+      "1F_Vanguard_Study": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.08
+      },
+      "1F_Open_Study": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.08
+      },
+      "1F_Group_Study_Corridor": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.32
+      },
+      "1F_Tutoring_Center": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.32
+      },
+      "1F_Dividable_Classroom": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.28
+      },
+      "1F_Restrooms": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.13
+      },
+      "1F_Newell_Training": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.2
+      },
+      "2F_Drew_Brees_Lounge": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.43
+      },
+      "2F_Ribnek_Lab_230": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.43
+      },
+      "2F_Advising_240": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.43
+      }
+    }
+  },
+  "mesh_inventory": [
+    {
+      "name": "BRES_Circulation_Stairs",
+      "verts": 928,
+      "faces": 696,
+      "tris": 1392,
+      "nm": 0,
+      "bmin": [
+        -32.77,
+        -18.69,
+        0.03
+      ],
+      "bmax": [
+        -24.79,
+        29.88,
+        5.55
+      ],
+      "mats": [
+        "BRES_Concrete_Walk",
+        "BRES_Athletic_Rubber",
+        "BRES_Brushed_Stainless"
+      ]
+    },
+    {
+      "name": "BRES_Exterior_Bronze_Fascia_Roofs",
+      "verts": 1942,
+      "faces": 1429,
+      "tris": 2968,
+      "nm": 0,
+      "bmin": [
+        -37.77,
+        -36.36,
+        0.01
+      ],
+      "bmax": [
+        36.55,
+        39.93,
+        16.8
+      ],
+      "mats": [
+        "BRES_Bronze_Fascia_Ribbed",
+        "BRES_Bronze_Coping",
+        "BRES_Arena_Buff_CMU",
+        "BRES_EPDM_Roof",
+        "BRES_Penthouse_Charcoal",
+        "BRES_HVAC_WhiteMetal",
+        "BRES_Bronze_Aluminum",
+        "BRES_2F_Warm_Drywall",
+        "BRES_Int_Pearl_Drywall"
+      ]
+    },
+    {
+      "name": "BRES_Exterior_Glazing_Doors",
+      "verts": 3480,
+      "faces": 2526,
+      "tris": 5388,
+      "nm": 0,
+      "bmin": [
+        -36.24,
+        -34.68,
+        0.03
+      ],
+      "bmax": [
+        36.06,
+        35.93,
+        7.08
+      ],
+      "mats": [
+        "BRES_Bronze_Aluminum",
+        "BRES_Door_ClearGlass",
+        "BRES_Brushed_Stainless",
+        "BRES_Exterior_BronzeGlass",
+        "BRES_White_Laminate",
+        "BRES_Int_Pearl_Drywall",
+        "BRES_2F_Warm_Drywall"
+      ]
+    },
+    {
+      "name": "BRES_Exterior_Masonry_Plinth",
+      "verts": 1328,
+      "faces": 996,
+      "tris": 1992,
+      "nm": 0,
+      "bmin": [
+        -37.98,
+        -36.29,
+        0.0
+      ],
+      "bmax": [
+        36.46,
+        36.29,
+        12.26
+      ],
+      "mats": [
+        "BRES_Limestone_Plinth",
+        "BRES_Arena_Buff_CMU",
+        "BRES_Brick_Flashed",
+        "BRES_Int_Pearl_Drywall",
+        "BRES_2F_Warm_Drywall",
+        "BRES_Precast_Sill",
+        "BRES_Concrete_Walk"
+      ]
+    },
+    {
+      "name": "BRES_Exterior_Signage_Ivy_Banner",
+      "verts": 7636,
+      "faces": 11468,
+      "tris": 13008,
+      "nm": 0,
+      "bmin": [
+        -32.92,
+        -5.43,
+        0.21
+      ],
+      "bmax": [
+        -31.77,
+        17.94,
+        9.67
+      ],
+      "mats": [
+        "BRES_Purdue_Gold_Metal",
+        "BRES_Bronze_Aluminum",
+        "BRES_Champions_Banner",
+        "BRES_Boston_Ivy_Deep",
+        "BRES_Boston_Ivy_Bright"
+      ]
+    },
+    {
+      "name": "BRES_Holloway_Arena_Court_Bleachers",
+      "verts": 2232,
+      "faces": 1646,
+      "tris": 3404,
+      "nm": 0,
+      "bmin": [
+        -3.57,
+        -20.33,
+        0.03
+      ],
+      "bmax": [
+        36.03,
+        33.36,
+        11.29
+      ],
+      "mats": [
+        "BRES_Holloway_BelinCourt",
+        "BRES_Holloway_MapleApron",
+        "BRES_Black_Storefront",
+        "BRES_Charcoal_Fabric",
+        "BRES_Volleyball_Net",
+        "BRES_Accent_Crimson",
+        "BRES_Brushed_Stainless",
+        "BRES_Purdue_Gold_Metal",
+        "BRES_Bleacher_Black",
+        "BRES_NCAA_Banners",
+        "BRES_Holloway_Scoreboard",
+        "BRES_Accent_Navy",
+        "BRES_OldGold_AccentWall",
+        "BRES_US_Flag",
+        "BRES_LED_Luminaire"
+      ]
+    },
+    {
+      "name": "BRES_Interior_1F_Furnishings",
+      "verts": 42348,
+      "faces": 33184,
+      "tris": 75268,
+      "nm": 0,
+      "bmin": [
+        -29.91,
+        -33.49,
+        0.03
+      ],
+      "bmax": [
+        3.23,
+        32.37,
+        2.81
+      ],
+      "mats": [
+        "BRES_Taupe_Fabric",
+        "BRES_Black_Storefront",
+        "BRES_White_Laminate",
+        "BRES_Brushed_Stainless",
+        "BRES_Purdue_Gold_Metal",
+        "BRES_OldGold_AccentWall",
+        "BRES_Charcoal_Fabric",
+        "BRES_LED_Luminaire",
+        "BRES_Boilercast_Screen",
+        "BRES_ITaP_Monitor",
+        "BRES_Whiteboard_Gloss",
+        "BRES_Restroom_Tile",
+        "BRES_Walnut_Wood",
+        "BRES_White_Porcelain",
+        "BRES_Restroom_Mirror",
+        "BRES_Athletic_Rubber",
+        "BRES_Black_Leather",
+        "BRES_Light_Maple_Wood"
+      ]
+    },
+    {
+      "name": "BRES_Interior_1F_Partitions_Glass",
+      "verts": 3968,
+      "faces": 3136,
+      "tris": 6112,
+      "nm": 0,
+      "bmin": [
+        -32.77,
+        -33.82,
+        0.03
+      ],
+      "bmax": [
+        14.16,
+        31.56,
+        3.03
+      ],
+      "mats": [
+        "BRES_Int_Pearl_Drywall",
+        "BRES_Black_Storefront",
+        "BRES_Walnut_Wood",
+        "BRES_Brushed_Stainless",
+        "BRES_Interior_Glass",
+        "BRES_OldGold_AccentWall",
+        "BRES_Accordion_Partition"
+      ]
+    },
+    {
+      "name": "BRES_Interior_2F_Partitions_Furnishings",
+      "verts": 18048,
+      "faces": 14168,
+      "tris": 31472,
+      "nm": 0,
+      "bmin": [
+        -33.11,
+        -18.97,
+        4.56
+      ],
+      "bmax": [
+        -4.66,
+        30.1,
+        7.22
+      ],
+      "mats": [
+        "BRES_2F_Warm_Drywall",
+        "BRES_Black_Storefront",
+        "BRES_Walnut_Wood",
+        "BRES_Brushed_Stainless",
+        "BRES_Interior_Glass",
+        "BRES_DrewBrees_Mural",
+        "BRES_Boilercast_Screen",
+        "BRES_Light_Maple_Wood",
+        "BRES_Charcoal_Fabric",
+        "BRES_Black_Leather",
+        "BRES_Mahogany_Wood",
+        "BRES_MotionP_TableTop",
+        "BRES_LED_Luminaire",
+        "BRES_White_Laminate",
+        "BRES_ITaP_Monitor"
+      ]
+    },
+    {
+      "name": "BRES_Site_Walks_Landscaping",
+      "verts": 5492,
+      "faces": 10212,
+      "tris": 10416,
+      "nm": 0,
+      "bmin": [
+        -38.29,
+        -38.75,
+        0.0
+      ],
+      "bmax": [
+        40.14,
+        41.0,
+        0.79
+      ],
+      "mats": [
+        "BRES_Concrete_Walk",
+        "BRES_Bark_Mulch",
+        "BRES_Boston_Ivy_Bright",
+        "BRES_Boston_Ivy_Deep"
+      ]
+    },
+    {
+      "name": "BRES_Structural_Slabs_Ceilings_Trusses",
+      "verts": 1584,
+      "faces": 1178,
+      "tris": 2396,
+      "nm": 0,
+      "bmin": [
+        -36.03,
+        -34.17,
+        0.0
+      ],
+      "bmax": [
+        36.03,
+        35.86,
+        13.7
+      ],
+      "mats": [
+        "BRES_Concrete_Walk",
+        "BRES_1F_Plank_Carpet",
+        "BRES_Holloway_MapleApron",
+        "BRES_ACT_Ceil_2x2",
+        "BRES_Int_Pearl_Drywall",
+        "BRES_Black_Soffit",
+        "BRES_2F_Taupe_Carpet",
+        "BRES_2F_Warm_Drywall",
+        "BRES_Black_Storefront",
+        "BRES_Arena_WarrenTruss_Tan",
+        "BRES_Galvanized_SpiralDuct"
+      ]
+    }
+  ],
+  "followup_checks": {
+    "signage_art_tv_banner_court_uv_audit": {
+      "materials_checked": [
+        "BRES_Boilercast_Screen",
+        "BRES_Champions_Banner",
+        "BRES_DrewBrees_Mural",
+        "BRES_Holloway_BelinCourt",
+        "BRES_Holloway_Scoreboard",
+        "BRES_ITaP_Monitor",
+        "BRES_MotionP_TableTop",
+        "BRES_NCAA_Banners",
+        "BRES_US_Flag"
+      ],
+      "total_faces": 80,
+      "mirrored_faces": 0,
+      "upside_down_faces": 0
+    },
+    "stairwell_headroom_and_2f_openings": {
+      "nw_stair_treads": 49,
+      "sw_stair_treads": 49,
+      "min_headroom_m": 2.68,
+      "low_headroom_treads_lt_2_2m": 0,
+      "nw_2f_slab_open_pct": 78.0,
+      "sw_2f_slab_open_pct": 56.0
+    },
+    "extended_sky_leaks_20_zones": {
+      "zones_probed": 20,
+      "total_leaks": 0
+    },
+    "bronze_fascia_albedo_linear_mean_rgb": [
+      0.159,
+      0.133,
+      0.117
+    ],
+    "unlit_enclosed_1f_rooms": [
+      {
+        "name": "1F_South_Existing_Conf_West",
+        "pos": [
+          -18.0,
+          -11.5,
+          2.5
+        ],
+        "nearest_light_m": 9.21
+      },
+      {
+        "name": "1F_South_Existing_East",
+        "pos": [
+          -10.0,
+          -14.0,
+          2.5
+        ],
+        "nearest_light_m": 11.12
+      },
+      {
+        "name": "1F_Newell_Exam_Office_S",
+        "pos": [
+          -26.0,
+          -14.0,
+          2.5
+        ],
+        "nearest_light_m": 4.07
+      }
+    ],
+    "z440_coplanar_overlaps_m2": [
+      {
+        "faces": [
+          949,
+          1412
+        ],
+        "area_m2": 10.15,
+        "mat": "BRES_Int_Pearl_Drywall",
+        "z": 4.4
+      },
+      {
+        "faces": [
+          937,
+          943
+        ],
+        "area_m2": 0.27,
+        "mat": "BRES_Int_Pearl_Drywall",
+        "z": 4.4
+      }
+    ]
+  }
+}

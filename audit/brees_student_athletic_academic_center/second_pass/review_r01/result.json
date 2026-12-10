@@ -1,0 +1,174 @@
+{
+  "building_id": "brees_student_athletic_academic_center",
+  "building_name": "Drew and Brittany Brees Student-Athlete Academic Center + Holloway Gymnasium (BRES)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/brees_student_athletic_academic_center.blend",
+  "asset_sha256": "f4b029f248995250933a528c9cbec3237489c5492211eb3f2cee1c5a8fc61411",
+  "reviewer": "verifier-4 (Independent Reviewer)",
+  "reviewed_at": "2026-12-10T10:08:00+00:00",
+  "score": 7.3,
+  "exterior_score": 7.4,
+  "interior_score": 7.2,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 1.8,
+      "max": 2.0,
+      "notes": "Exact Purdue GIS FID 255 26-vertex footprint & +2.735 deg CCW rotation, preserved local-coordinate manifest contract (placement_origin_xy_m = [-243.35271339058767, 745.9921385884661]), Z >= 0.000 m datum, authentic 3-tier LiDAR roof elevations (+4.65/+5.05 m 1-story South Concourse & North Vestibule, +9.05/+9.49 m 2-story Brees wing, +14.16/+14.67 m Holloway Gymnasium + +16.80 m twin barrel exhaust penthouses), accurate roof RTUs, and North barrel-vault entrance canopy (S03-S06). -0.2 for exact 0.00 mm coplanar slab overlaps at Z=4.40 m (10.15 m^2 + 0.27 m^2 in BRES_Exterior_Bronze_Fascia_Roofs) and recessed dark roof-junction slot where the 1-story South Concourse parapet meets the Holloway South wall (probe_03)."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 1.6,
+      "max": 2.0,
+      "notes": "Cleanly recessed narrow vertical West/North slot windows with lintel notches into the fascia, 0/1,128 blocked vertical glazing panes, clean 5-door SE Weist Plaza storefront, North canopy entrance doors, and South concourse entrance doors. -0.4 for unguarded 4.55 m-high 11-step exterior NW brick staircase climbing to the 2F NW vestibule door (V24->V25) with ZERO outer handrail or guardrail along the entire 4.5 m drop (probe_02), and largely unarticulated massive brick faces on Holloway Gymnasium missing subtle masonry control joints / coping flashing / discreet entrance identification (probe_03, ext_05, ext_06)."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "0 flat 2-node shaders, 0 Object-coord TexBrick, 0 TEX_WAVE wood shaders, 19/19 portable packed RGBA //textures/BRES_*.png images, multi-tone flashed brick texture cleanly tiled across facade walls. -0.6 because BRES_Bronze_Fascia_Albedo has linear mean RGB (0.159, 0.133, 0.117) (sRGB #6D665E, ~4x brighter than real dark architectural bronze #3B322E in S01/S02) with Metallic=0.34, turning the sun-lit West and South ribbed fascia pale silver-beige/tan (probe_01, probe_02, ext_02, ext_07)."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "Accurate overall placement of West signage, Champions banner, Boston Ivy zone, North barrel canopy, and perimeter sidewalks/foundation plantings. -0.8 for three glaring hero-facade defects visible up close in probe_01, probe_02, and ext_02: (1) 3D gold letters 'DREW and BRITTANY BREES / Student-Athlete Academic Center' are cobbled from overlapping stick boxes producing misshapen triangular/jagged glyphs ('D' looks like '>', 'C' like '<', subtitle barely legible) and 105 exact 0.00 mm SAT self-overlaps; (2) Boston Ivy is a flat tiled mosaic of pale mint-green speckled pentagons/hexagons including 6 isolated floating pentagons marching horizontally across bare red brick below the F2 window; and (3) 'CHAMPIONS / SCHOLARS / CITIZENS' banner renders flat pastel beige/gray placeholder circles ('O O P O O') rather than a high-contrast Purdue student-athlete collage matching S01/S02."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "Preserved Scene / Asset_brees_student_athletic_academic_center / identity AssetRoot contract, 0 massing datablocks, 0 strays/cameras/fonts/curves/ext-libs/unparented, 0 non-manifold edges, 0 smooth >65 deg edges, 0/6,061 inverted closed shells, 0/6,061 exact BVH BFS floating shells at BOTH 18 mm and 25 mm, 0/1,128 blocked glazing, 0 mirrored graphic/signage UVs. -0.6 for failing true AABB-sweep exact 2D-clipped coplanar SAT: 112 (4 mm) / 122 (6 mm) same-facing coplanar overlaps (105 same_obj_same_shell overlaps on 3D gold signage strokes, 2 large 0.00 mm overlaps at Z=4.40 m totaling 10.42 m^2 in BRES_Exterior_Bronze_Fascia_Roofs, and 5/15 Boston Ivy leaf overlaps)."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 1.5,
+      "max": 2.0,
+      "notes": "Faithful Populous 2018 1F floor plan (S07) + Holloway Gymnasium Belin Court + 2F Drew Brees Lounge & Ribnek Computer Lab, 0 direct sky leaks across 20 probed interior zones, both NW (49 treads) and SW (49 treads) fire stairwells cut cleanly through the 2F floor slab with >= 2.68 m unobstructed headroom. -0.5 for unfinished NW fire stairwell enclosure (upper-left wall drops to a low half-wall exposing red exterior brick & floor slab underside, upper flight lacks vertical balusters/posts in int_12), doorless raw rectangular cutouts along the 1F South Concourse locker rooms + exposed brick soffit return (probe_11), and visible vertical corner gap in Newell Training Room (int_09)."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "Strong Vanguard Study Hall curved modular white/gray sofa, gold/white study carrels, tiled 1F restrooms (int_08), Ribnek Lab rows (int_11), and Holloway Belin Court volleyball net, referee stand, bleachers, trusses & scoreboards (int_01, int_02). -0.6 for Holloway Gymnasium team benches & scorer's table built as 3 plain solid dark rectangular blocks with zero chairs/table overhang/consoles (probe_04), Dividable Classroom operable folding partition built as 12 separated vertical picket-fence slats with wide see-through air gaps (int_07 vs S10 Panel A), Newell Training Room hydrotherapy plunge tanks built as 2 solid closed silver cubes rather than recessed open stainless pools with water/rims/steps (int_09), and bare empty west-side Group Study room visible through corridor glazing (int_05 left)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "0/38 camera-visible or glossy-visible AREA lights, 0 mirrored graphic UVs across all 9 signage/art/TV/court/flag/banner materials, crisp Vanguard plank carpet and charcoal ceiling linear LED strips matching S08. -0.8 for pitch-black unlit enclosed 1F South rooms with ZERO AREA lights and ZERO ceiling fixtures (1F South Conference Room at [-18.0,-11.5] in probe_07, adjacent East Existing room at [-10.0,-14.0], and Newell Exam/Office suite at [-26.0,-14.0] in probe_08), bare unlit 35 m 1F South Concourse ceiling with zero physical troffers/LED strips (probe_11), 2F Drew Brees Lounge mural clipped by the TV bezel ('ACADEMIC ALL-AMER[ICAN]'), TV screen reading 'BOILERCAST • BRES 1F' on the 2nd floor, primitive circle-on-trapezoid '#15' silhouette, completely flat untextured 2F taupe floor slab across both Brees Lounge and Ribnek Lab (probe_09, int_10, int_11), 6 blank solid-colored end-wall rectangles in Holloway Gymnasium, and pale pinkish-cream Belin Court tone."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 1.6,
+      "max": 2.0,
+      "notes": "0/6,061 floating shells (18 mm & 25 mm), 0 inverted closed shells, 0 non-manifold edges, 0 sky leaks across 20 zones, 0 low-headroom stair treads (>= 2.68 m), 0 mirrored signage UVs. -0.4 for the 10.15 m^2 + 0.27 m^2 exact 0.00 mm coplanar ceiling/roof slab overlaps at Z=4.40 m (BRES_Int_Pearl_Drywall), TV bezel clipping mural text in 2F Drew Brees Lounge (probe_09), Newell Training Room back-west corner slit gap (int_09), and BRES_L_1F_Classroom_E/W AREA lights seated tight against overhead classroom fixtures."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 1.5,
+      "max": 2.0,
+      "notes": "Clean 11-mesh semantic batching and strong 1F Vanguard/Open Study & Holloway arena craft. -0.5 because independent probes outside the builder's hero angles exposed multiple unfinished/unlit zones (pitch-black South Conference Room & Newell Exam room, bare fixtureless South Concourse, empty west Group Study room, untextured 2F floor, and placeholder benches/tanks/partition) well short of museum-grade 10.0/10.0 craft."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 11,
+    "revision_r01_renders_reviewed": 22,
+    "independent_verification_renders": 9,
+    "inspection_report": "audit/brees_student_athletic_academic_center/second_pass/review_r01/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r01/renders/probe_01_ext_west_signage_ivy.png",
+    "review_r01/renders/probe_02_ext_nw_vestibule_stairs.png",
+    "review_r01/renders/probe_03_ext_se_holloway_facade.png",
+    "review_r01/renders/probe_04_int_holloway_court_benches.png",
+    "review_r01/renders/probe_05_int_1f_vanguard_and_open_study.png",
+    "review_r01/renders/probe_07_int_1f_dividable_classroom_partition.png",
+    "review_r01/renders/probe_08_int_1f_newell_training_tanks_gap.png",
+    "review_r01/renders/probe_09_int_2f_drew_brees_lounge_mural.png",
+    "review_r01/renders/probe_11_int_1f_south_existing_wing.png"
+  ],
+  "findings": [
+    {
+      "id": "R01-F01",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Mangled stick-assembled 3D gold signage lettering with 105 exact 0.00 mm SAT self-overlaps",
+      "location": "BRES_Exterior_Signage_Ivy_Banner (BRES_Purdue_Gold_Metal, West fascia X=-31.92, Y=-4.27..-3.13, Z=8.53..8.71; probe_01, ext_02 vs S01/S02)",
+      "required_fix": "Replace overlapping vector-stick letter boxes with clean extruded 3D typography (Blender FONT curves converted to clean welded manifold meshes matching S02's bold crisp sans-serif gold pin-mounted lettering with real standoff pins) so every glyph ('DREW and BRITTANY BREES / Student-Athlete Academic Center') reads cleanly up close and same_obj_same_shell SAT drops from 105 to literal 0."
+    },
+    {
+      "id": "R01-F02",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Hexagonal cookie-stamp Boston Ivy (5/15 SAT overlaps + floating row) & placeholder circle Champions Banner",
+      "location": "BRES_Exterior_Signage_Ivy_Banner (BRES_Boston_Ivy_Bright/Deep & BRES_Champions_Banner on West facade; probe_01, probe_02, ext_01, ext_02 vs S01/S02)",
+      "required_fix": "Rebuild Boston Ivy as organic deep-forest-green (#25421D-#3B5E28) multi-lobed foliage clusters and continuous trailing vines hugging the brick naturally (removing the flat speckled mint-green hexagonal stamps and the 6 disconnected floating pentagons marching under the F2 window, keeping >=7 mm coplanar separation so SAT 4/6 mm = 0). Upgrade BRES_Champions_Banner from pastel placeholder circles ('O O P O O') to a high-contrast black-and-white/charcoal Purdue student-athlete photo-collage motif with crisp 'CHAMPIONS', 'SCHOLARS', vertical 'CITIZENS', and Motion P matching S01/S02."
+    },
+    {
+      "id": "R01-F03",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Unguarded 4.55 m-high exterior NW brick staircase & pale silver-beige 'dark bronze' fascia",
+      "location": "NW 2F Vestibule exterior approach stairs (X=[-37.97,-32.84], Y=[22.15,30.17], Z=[0.0,4.55], probe_02) and BRES_Bronze_Fascia_Ribbed across all parapets (probe_01, probe_02, ext_02, ext_07 vs S01/S02)",
+      "required_fix": "Add a full continuous stanchioned bronze/steel safety guardrail and handrail running down the entire open outer edge of the 11-step NW exterior stair flight from the 2F landing down to grade. Darken BRES_Bronze_Fascia_Albedo from linear mean RGB (0.159, 0.133, 0.117) (sRGB #6D665E) down to authentic deep architectural bronze (#3B322E-#2E2622, linear ~0.043, 0.032, 0.027; Metallic ~0.18-0.22, Roughness ~0.50) so sun-lit West and South ribbed fascia reads rich dark bronze matching S01/S02."
+    },
+    {
+      "id": "R01-F04",
+      "severity": "moderate",
+      "scope": "exterior+interior",
+      "title": "10.15 m^2 + 0.27 m^2 exact 0.00 mm coplanar slab overlaps at Z=4.40 m & Holloway South roof-junction slot",
+      "location": "BRES_Exterior_Bronze_Fascia_Roofs (faces #949 vs #1412 at [-11.44..-1.50, -20.81..-19.23, 4.40] and #937 vs #943 at [-13.46..-4.38, 31.53..31.97, 4.40]); Holloway South wall / 1-story Concourse parapet junction (probe_03, ext_06)",
+      "required_fix": "Trim the adjacent 1-story roof slab undersides at Z=4.40 m so zero faces overlap coplanarly (bringing true AABB-sweep exact 2D-clipped SAT at 4 mm and 6 mm from 112/122 down to literal 0/0). Tighten the 1-story South Concourse roof parapet flashing cleanly against Holloway Gymnasium's South brick wall (closing the dark shadow slot visible above the SE entrance in probe_03), and add subtle vertical masonry control joints / discreet 'HOLLOWAY GYMNASIUM' entrance identification above the SE Weist Plaza doors."
+    },
+    {
+      "id": "R01-F05",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Pitch-black unlit enclosed 1F South rooms, fixtureless South Concourse w/ doorless cutouts & empty West Group Study room",
+      "location": "1F South Conference Room ([-18.0,-11.5], probe_07), 1F South Existing East room ([-10.0,-14.0]), 1F Newell Exam/Office suite ([-26.0,-14.0], probe_08), 1F South Concourse (probe_11), and 1F West Group Study room (int_05 left)",
+      "required_fix": "Add physical ceiling troffers/LED strips plus dedicated ray-invisible AREA lights (visible_camera=False, visible_glossy=False) inside EVERY enclosed 1F room (South Conference Room, South Existing East room, Newell Exam/Office suite, and 1F South Concourse). Install framed hinged wood doors with hardware on all South Concourse locker/support doorways, cap the exposed exterior brick sliver at the Z=2.82->3.05 m soffit transition cleanly with drywall, and furnish all west-side Group Study rooms (desks, monitors, chairs, whiteboards) so none appear empty through corridor glass."
+    },
+    {
+      "id": "R01-F06",
+      "severity": "high",
+      "scope": "interior",
+      "title": "2F Drew Brees Lounge mural clipped by TV bezel, wrong 'BRES 1F' label on 2F, snowman #15 & flat untextured 2F floor",
+      "location": "2F Drew Brees #15 Lounge (BRES_DrewBrees_Mural, BRES_Boilercast_Screen, BRES_2F_Taupe_Carpet; probe_09, int_10) and 2F Ribnek Computer Lab (int_11)",
+      "required_fix": "Redesign BRES_Drew_Brees_Mural so the wall-mounted TV sits inside a dedicated center reserve frame with clean margin (eliminating the TV bezel slicing 'ACADEMIC ALL-AMER[ICAN]' and ensuring zero mural text sits behind the high-top bar tables), and replace the primitive circle-on-trapezoid '#15' graphic with a crisp athletic Purdue #15 jersey/action motif matching S10 Panel B. Create distinct floor-accurate display graphics ('BOILERCAST • BRES 2F LOUNGE' on 2F, distinct slide/agenda content in 1F Classroom vs 1F Open Study). Give BRES_2F_Taupe_Carpet a real woven commercial carpet-tile texture (plus warm lounge rug/accents under the circular Motion P coffee table) across both 2F Drew Brees Lounge and Ribnek Computer Lab."
+    },
+    {
+      "id": "R01-F07",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Open picket-fence Dividable Classroom partition, unfinished NW stairwell half-wall/railing & Newell Training corner gap / solid cube tanks",
+      "location": "1F Dividable Classroom operable partition (int_07 vs S10 Panel A); NW Fire Stairwell upper wall & upper flight rail (int_12); 1F Newell Training Room back-west corner & hydrotherapy plunge tanks (int_09)",
+      "required_fix": "(1) Replace the 12 separated vertical slats in the 1F Dividable Classroom with a solid contiguous acoustic folding partition wall (hairline panel joints, ceiling/floor tracks, zero see-through air gaps) per S10 Panel A. (2) Extend the NW fire stairwell enclosure drywall cleanly full-height to the 2F ceiling (concealing the exposed red brick & slab edge) and add vertical balusters/newel posts to the upper stair flight guardrail. (3) Seal the visible back-west vertical corner crack in Newell Training Room, rebuild both hydrotherapy plunge tanks as recessed open stainless-steel hot/cold plunge pools with tiled decks, water surfaces, and entry handrails/steps, and add subtle athletic-rubber fleck texture + taping supply cabinets."
+    },
+    {
+      "id": "R01-F08",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Holloway Gymnasium solid-block team benches/scorer's table, 6 blank colored wall slabs & pale Belin Court tone",
+      "location": "BRES_Holloway_Arena_Court_Bleachers West sideline & North/South end walls (probe_04, int_01, int_02 vs S11)",
+      "required_fix": "Replace the 3 solid dark rectangular blocks along Belin Court's west sideline with real articulated cushioned folding team bench chairs (10-12 per team) and a skirted scorer's/press table topped with score consoles, laptops, microphones, and chairs behind it. Add authentic conference/retired-jersey graphics or clean acoustic panel detailing to the 6 blank flat colored rectangles flanking the end-wall scoreboards, and warm BRES_Belin_Court maple wood tone slightly toward honey maple hardwood matching S11."
+    }
+  ],
+  "uncertainties": [
+    "G1: Standalone flat-datum Z=0.00 m ground contract omits the sloped Wooden Dr grass berm (+4.6 m NW sloping to +0.8 m SW); builder's exterior NW brick approach staircase to the 2F NW vestibule door is a sensible standalone adaptation once equipped with a full continuous outer safety guardrail (R01-F03)."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs_massing": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures": true,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "zero_wave_wood_shaders": true,
+    "strict_sat_4mm_zero": false,
+    "strict_sat_6mm_zero": false,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_blocked_glazing": true,
+    "zero_mirrored_uvs": true,
+    "stair_headroom_clear": true,
+    "zero_sky_leaks": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}
