@@ -4,10 +4,66 @@ Dean's Walnut Boardroom Table, Boiler Café Counter & Booths, Grand Atrium Stair
 Mezzanine Glass Balustrades, 4-Wall Tiled ADA Restrooms & Executive Offices."""
 
 import math
+import random
+import bpy
+import bmesh
 from rawls_core import (
-    MATS, make_box, make_cyl, make_glazing_pane, make_quad_extrude_v,
-    make_textured_panel, make_tube,
+    MATS, link_obj, make_box, make_cyl, make_glazing_pane, make_quad_extrude_v,
+    make_textured_panel, make_tube, uvz_to_local,
 )
+
+
+def build_potted_plant(coll, name, u0, v0, z0, height=1.25, seed=42):
+    """Architectural indoor ceramic planter w/ branching woody stems & feathery leaves (0 SAT, ZERO spheres!)."""
+    make_cyl(coll, f"{name}_Pot", u0, v0, z0, z0 + 0.36, 0.17, 0.22, 18, MATS["granite_cnt"])
+    make_cyl(coll, f"{name}_Soil", u0, v0, z0 + 0.365, z0 + 0.395, 0.20, 0.20, 16, MATS["mulch"])
+    rng = random.Random(seed)
+    tips = []
+    for i in range(4):
+        a = i * math.pi * 0.5 + rng.uniform(-0.20, 0.20)
+        ps = (u0 + math.cos(a) * 0.045, v0 + math.sin(a) * 0.045, z0 + 0.402)
+        pe = (u0 + math.cos(a) * 0.18, v0 + math.sin(a) * 0.18, z0 + 0.42 + (height - 0.42) * rng.uniform(0.65, 0.95))
+        make_tube(coll, f"{name}_Stem{i}", ps, pe, 0.011, mat=MATS["bark"])
+        tips.append(pe)
+    me = bpy.data.meshes.new(f"{name}_Leaves")
+    bm = bmesh.new()
+    for (tu, tv, tz) in tips:
+        for _ in range(14):
+            a = rng.uniform(0, 2.0 * math.pi)
+            r = rng.uniform(0.03, 0.22)
+            cu, cv, cz = tu + math.cos(a) * r, tv + math.sin(a) * r, tz + rng.uniform(-0.18, 0.16)
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [
+                (cu - ca * 0.08, cv - sa * 0.08, cz - 0.03),
+                (cu - sa * 0.05, cv + ca * 0.05, cz + 0.02),
+                (cu + ca * 0.11, cv + sa * 0.11, cz + 0.04),
+                (cu + sa * 0.05, cv - ca * 0.05, cz - 0.01),
+            ]
+            bm.faces.new([bm.verts.new(uvz_to_local(*p)) for p in pts])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
+    ol = bpy.data.objects.new(f"{name}_Leaves", me)
+    ol.data.materials.append(MATS["leaf_2"])
+    link_obj(ol, coll)
+
+
+def build_lectern(coll, name, u_c, v_c, z0, face_u=-1):
+    """Articulated Daniels School mahogany lectern w/ stepped plinth, Old Gold accent, sloped reading top, book lip & gooseneck mic."""
+    make_box(coll, f"{name}_Plinth", u_c - 0.36, u_c + 0.36, v_c - 0.56, v_c + 0.56, z0, z0 + 0.08, MATS["walnut"])
+    make_box(coll, f"{name}_Body", u_c - 0.28, u_c + 0.28, v_c - 0.46, v_c + 0.46, z0 + 0.085, z0 + 1.04, MATS["mahogany"])
+    fu = u_c - 0.295 if face_u < 0 else u_c + 0.282
+    make_box(coll, f"{name}_Inlay", fu, fu + 0.012, v_c - 0.34, v_c + 0.34, z0 + 0.82, z0 + 0.90, MATS["old_gold"])
+    # Sloped reading deck (higher toward audience, tilted toward speaker!)
+    z_aud, z_spk = z0 + 1.18, z0 + 1.06
+    pts = [(u_c - 0.34, z_aud), (u_c + 0.34, z_spk), (u_c + 0.34, z_spk + 0.04), (u_c - 0.34, z_aud + 0.04)] if face_u < 0 else [
+        (u_c - 0.34, z_spk), (u_c + 0.34, z_aud), (u_c + 0.34, z_aud + 0.04), (u_c - 0.34, z_spk + 0.04)]
+    make_quad_extrude_v(coll, f"{name}_Top", v_c - 0.52, v_c + 0.52, pts, MATS["walnut"])
+    lip_u = u_c + 0.30 if face_u < 0 else u_c - 0.34
+    make_box(coll, f"{name}_Lip", lip_u, lip_u + 0.04, v_c - 0.48, v_c + 0.48, z_spk + 0.056, z_spk + 0.092, MATS["old_gold"])
+    mic_u = u_c - 0.14 if face_u < 0 else u_c + 0.14
+    mic_tip_u = mic_u + (0.14 if face_u < 0 else -0.14)
+    make_tube(coll, f"{name}_MicStem", (mic_u, v_c - 0.26, z_aud + 0.048), (mic_tip_u, v_c - 0.14, z_aud + 0.22), 0.008, mat=MATS["black_metal"])
+    make_cyl(coll, f"{name}_MicHead", mic_tip_u + (0.025 if face_u < 0 else -0.025), v_c - 0.11, z_aud + 0.21, z_aud + 0.255, 0.018, mat=MATS["steel"])
 
 GAP = 0.006
 
@@ -104,17 +160,20 @@ def build_room1086_auditorium(coll, u0, u1, v0, v1, z0, z1):
         du0, du1 = tu1 - 0.62, tu1 - 0.06
         make_box(coll, f"Int_1086_DeskTop{t_i}", du0, du1, v0 + 1.05, v1 - 1.05, tz + 0.72, tz + 0.77, MATS["mahogany"])
         make_box(coll, f"Int_1086_DeskFront{t_i}", du1 - 0.04, du1, v0 + 1.05, v1 - 1.05, tz + 0.02, tz + 0.715, MATS["walnut"])
-        # 5 ergonomic executive swivel chairs + white student nameplates per tier
+        # 5 ergonomic executive swivel chairs + angled folded V-tent nameplates + open notebooks per tier!
         span_v = (v1 - v0) - 2.60
         for s_i in range(5):
             sv = v0 + 1.55 + s_i * (span_v / 4.0)
             build_exec_chair(coll, f"Int_1086_Ch{t_i}_{s_i}", du0 - 0.42, sv, tz, face_u=+1, face_v=0, mat=MATS["fabric_navy"])
-            make_box(coll, f"Int_1086_Nameplate{t_i}_{s_i}", du1 - 0.14, du1 - 0.08, sv - 0.14, sv + 0.14, tz + 0.774, tz + 0.86, MATS["wall_cream"])
+            # Sleek angled folded V-tent student nameplate (replaces blocky rectangle!)
+            tent_pts = [(du1 - 0.16, tz + 0.774), (du1 - 0.08, tz + 0.774), (du1 - 0.12, tz + 0.855)]
+            make_quad_extrude_v(coll, f"Int_1086_Tent{t_i}_{s_i}", sv - 0.12, sv + 0.12, tent_pts, MATS["wall_cream"])
+            if (t_i + s_i) % 2 == 0:
+                make_box(coll, f"Int_1086_Pad{t_i}_{s_i}", du0 + 0.06, du0 + 0.28, sv - 0.14, sv + 0.14, tz + 0.774, tz + 0.788, MATS["fabric_navy"])
 
-    # Instructor Presentation Pit on East side (u = u1 - 2.6..u1) + Dual Wide Projection Screens!
+    # Instructor Presentation Pit on East side (u = u1 - 2.6..u1) w/ articulated sloped lectern + Dual Wide Projection Screens!
     vm = 0.5 * (v0 + v1)
-    make_box(coll, "Int_1086_PodiumBody", u1 - 2.55, u1 - 1.85, vm - 0.55, vm + 0.55, zf, zf + 1.06, MATS["mahogany"])
-    make_box(coll, "Int_1086_PodiumTop", u1 - 2.62, u1 - 1.78, vm - 0.62, vm + 0.62, zf + 1.065, zf + 1.12, MATS["walnut"])
+    build_lectern(coll, "Int_1086_Lectern", u1 - 2.20, vm, zf, face_u=-1)
     # Dual Glowing Projection Screens mounted on East Auditorium Wall (facing West -> LEFT is +v, RIGHT is -v!)
     for lbl, sv0, sv1, tmat in (("Left", vm + 0.25, v1 - 0.75, MATS["tex_1086_l"]), ("Right", v0 + 0.75, vm - 0.25, MATS["tex_1086_r"])):
         make_box(coll, f"Int_1086_ScrFrm_{lbl}", u1 - 0.09, u1 - 0.02, sv0, sv1, zf + 1.55, zf + 4.15, MATS["black_metal"])
@@ -164,15 +223,19 @@ def build_trading_lab(coll, u0, u1, v0, v1, z0, z1):
             make_box(coll, f"Int_Trading_Leg{r_i}_{lv:.1f}", du - 0.35, du + 0.35, lv - 0.04, lv + 0.04, zf, zf + 0.715, MATS["black_metal"])
         for c_i, cv in enumerate((v0 + 1.85, vm, v1 - 1.85)):
             build_exec_chair(coll, f"Int_Trading_Ch{r_i}_{c_i}", du - 0.75, cv, zf, face_u=+1, face_v=0)
-            # Paired Bloomberg monitors facing West toward seated analyst (-u)
-            for m_off in (-0.34, 0.34):
+            # Slim Bloomberg keyboard & mouse in front of every analyst station!
+            make_box(coll, f"Int_Trading_KB{r_i}_{c_i}", du - 0.30, du - 0.12, cv - 0.24, cv + 0.24, zf + 0.764, zf + 0.782, MATS["black_metal"])
+            make_box(coll, f"Int_Trading_Ms{r_i}_{c_i}", du - 0.26, du - 0.16, cv + 0.30, cv + 0.38, zf + 0.764, zf + 0.784, MATS["black_metal"])
+            # Paired Bloomberg monitors facing West (-u) with varied Candlestick vs Yield-Curve/Heatmap displays!
+            for m_idx, m_off in enumerate((-0.34, 0.34)):
                 make_box(coll, f"Int_Trading_MonB{r_i}_{c_i}_{m_off:+.1f}", du + 0.12, du + 0.16, cv + m_off - 0.26, cv + m_off + 0.26, zf + 0.88, zf + 1.24, MATS["black_metal"])
                 make_cyl(coll, f"Int_Trading_MonS{r_i}_{c_i}_{m_off:+.1f}", du + 0.16, cv + m_off, zf + 0.765, zf + 0.875, 0.022, mat=MATS["steel"])
+                bmat = MATS["tex_bloomberg"] if (r_i + c_i + m_idx) % 2 == 0 else MATS["tex_bloomberg2"]
                 make_textured_panel(
                     coll, f"Int_Trading_MonF{r_i}_{c_i}_{m_off:+.1f}",
                     (du + 0.115, cv + m_off + 0.24, zf + 0.90), (du + 0.115, cv + m_off - 0.24, zf + 0.90),
                     (du + 0.115, cv + m_off - 0.24, zf + 1.22), (du + 0.115, cv + m_off + 0.24, zf + 1.22),
-                    MATS["tex_bloomberg"],
+                    bmat,
                 )
     for lu in (u0 + 3.2, u0 + 6.8):
         for lv in (v0 + 2.0, v1 - 2.0):
@@ -180,58 +243,68 @@ def build_trading_lab(coll, u0, u1, v0, v1, z0, z1):
             make_box(coll, f"Int_Trading_LedL_{lu:.1f}_{lv:.1f}", lu - 0.48, lu + 0.48, lv - 0.20, lv + 0.20, z1 - 0.048, z1 - 0.038, MATS["lamp_opal"])
 
 
-def build_tiled_ada_restroom(coll, name, u0, u1, v0, v1, z0, z1):
-    """Full-height 4-wall subway-tiled ADA restroom with 2 hollow recessed porcelain basins,
-    LED vanity bar, chrome pulls, brushed-stainless towel dispenser & clearly visible open-rim
-    waste bin, open ADA toilet + bilateral grab bars + TP dispenser & flush ceiling drum light."""
+def build_tiled_ada_restroom(coll, name, u0, u1, v0, v1, z0, z1, variant=1):
+    """Tightly proportioned 4-wall subway-tiled ADA restroom w/ twin hollow recessed porcelain basins,
+    LED vanity bar, soap dispensers, towel dispenser & waste bin, framed artwork on back wall, and
+    fully visible open ADA toilet + chrome flushometer + bilateral grab bars + TP dispenser."""
     make_box(coll, f"{name}_Floor", u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, z0, z0 + 0.016, MATS["floor_tile"], 1.2)
     zf = z0 + 0.020
     t = 0.018
     th = z1 - 0.005
-    # 4-wall floor-to-ceiling subway tile (leaves South doorway u in [u0+0.4, u0+1.4] clear!)
+    # 4-wall floor-to-ceiling subway tile (leaves South doorway clear!)
     make_box(coll, f"{name}_TileW", u0 + GAP, u0 + GAP + t, v0 + 0.03, v1 - 0.03, zf, th, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileE", u1 - GAP - t, u1 - GAP, v0 + 0.03, v1 - 0.03, zf, th, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileN", u0 + 0.03, u1 - 0.03, v1 - GAP - t, v1 - GAP, zf, th, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileS_R", u0 + 1.45, u1 - 0.03, v0 + GAP, v0 + GAP + t, zf, th, MATS["subway_tile"], 1.0)
 
-    # Oak Shaker Vanity w/ Hollow Recessed Porcelain Sink on West Wall (u0+0.03..u0+0.60, v in [v0+1.1, v1-1.1])
-    vy0, vy1 = v0 + 1.20, v1 - 1.20
-    vm = 0.5 * (vy0 + vy1)
-    make_box(coll, f"{name}_VanS", u0 + 0.03, u0 + 0.56, vy0, vm - 0.25, zf, zf + 0.78, MATS["oak"])
-    make_box(coll, f"{name}_VanN", u0 + 0.03, u0 + 0.56, vm + 0.25, vy1, zf, zf + 0.78, MATS["oak"])
-    make_box(coll, f"{name}_VanLow", u0 + 0.03, u0 + 0.56, vm - 0.245, vm + 0.245, zf, zf + 0.674, MATS["oak"])
-    make_box(coll, f"{name}_VanF", u0 + 0.50, u0 + 0.56, vm - 0.245, vm + 0.245, zf + 0.678, zf + 0.78, MATS["oak"])
-    for pv in (vy0 + 0.40, vm - 0.35, vm + 0.35, vy1 - 0.40):
-        make_box(coll, f"{name}_Pull_{pv:.2f}", u0 + 0.565, u0 + 0.588, pv - 0.008, pv + 0.008, zf + 0.50, zf + 0.64, MATS["chrome"])
-    make_box(coll, f"{name}_CntS", u0 + 0.03, u0 + 0.60, vy0 - 0.02, vm - 0.25, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
-    make_box(coll, f"{name}_CntN", u0 + 0.03, u0 + 0.60, vm + 0.25, vy1 + 0.02, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
-    make_box(coll, f"{name}_CntB", u0 + 0.03, u0 + 0.14, vm - 0.245, vm + 0.245, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
-    make_box(coll, f"{name}_CntF", u0 + 0.48, u0 + 0.60, vm - 0.245, vm + 0.245, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
-    make_box(coll, f"{name}_BasinBot", u0 + 0.145, u0 + 0.475, vm - 0.245, vm + 0.245, zf + 0.68, zf + 0.71, MATS["porcelain"])
-    make_box(coll, f"{name}_BasinWS", u0 + 0.145, u0 + 0.475, vm - 0.245, vm - 0.225, zf + 0.714, zf + 0.830, MATS["porcelain"])
-    make_box(coll, f"{name}_BasinWN", u0 + 0.145, u0 + 0.475, vm + 0.225, vm + 0.245, zf + 0.714, zf + 0.830, MATS["porcelain"])
-    make_box(coll, f"{name}_BasinWB", u0 + 0.145, u0 + 0.165, vm - 0.220, vm + 0.220, zf + 0.714, zf + 0.830, MATS["porcelain"])
-    make_box(coll, f"{name}_BasinWF", u0 + 0.455, u0 + 0.475, vm - 0.220, vm + 0.220, zf + 0.714, zf + 0.830, MATS["porcelain"])
-    make_box(coll, f"{name}_FaucetB", u0 + 0.08, u0 + 0.13, vm - 0.03, vm + 0.03, zf + 0.84, zf + 0.96, MATS["chrome"])
-    make_box(coll, f"{name}_FaucetS", u0 + 0.135, u0 + 0.26, vm - 0.015, vm + 0.015, zf + 0.93, zf + 0.955, MATS["chrome"])
-    make_cyl(coll, f"{name}_SoapB", u0 + 0.14, vm + 0.36, zf + 0.84, zf + 0.95, 0.038, mat=MATS["steel"])
-    make_cyl(coll, f"{name}_SoapTop", u0 + 0.14, vm + 0.36, zf + 0.955, zf + 0.99, 0.012, mat=MATS["chrome"])
-    make_box(coll, f"{name}_MirFrm", u0 + 0.025, u0 + 0.055, vy0 + 0.08, vy1 - 0.08, zf + 1.05, zf + 1.90, MATS["walnut"])
-    make_box(coll, f"{name}_MirGls", u0 + 0.058, u0 + 0.068, vy0 + 0.12, vy1 - 0.12, zf + 1.09, zf + 1.86, MATS["mirror"])
-    make_box(coll, f"{name}_LedBarB", u0 + 0.025, u0 + 0.085, vy0 + 0.30, vy1 - 0.30, zf + 1.96, zf + 2.04, MATS["chrome"])
-    make_box(coll, f"{name}_LedBarL", u0 + 0.088, u0 + 0.112, vy0 + 0.34, vy1 - 0.34, zf + 1.975, zf + 2.025, MATS["lamp_opal"])
-    # Brushed-stainless paper towel dispenser & grounded open-rim waste bin cleanly visible on North wall!
-    make_box(coll, f"{name}_TowelD", u0 + 0.72, u0 + 1.08, v1 - 0.17, v1 - 0.03, zf + 1.18, zf + 1.60, MATS["steel"])
-    make_box(coll, f"{name}_TowelS", u0 + 0.78, u0 + 1.02, v1 - 0.15, v1 - 0.06, zf + 1.16, zf + 1.176, MATS["black_metal"])
-    make_box(coll, f"{name}_Bin", u0 + 0.70, u0 + 1.10, v1 - 0.42, v1 - 0.08, zf, zf + 0.60, MATS["steel"])
-    make_box(coll, f"{name}_BinRim", u0 + 0.75, u0 + 1.05, v1 - 0.37, v1 - 0.13, zf + 0.604, zf + 0.618, MATS["black_metal"])
+    # Twin-basin Oak Shaker Vanity on West Wall (u0+0.03..u0+0.60)
+    vy0, vy1 = v0 + 0.65, v1 - 0.55
+    vc1, vc2 = vy0 + 0.72, vy1 - 0.72
+    # Lower cabinet sections around both recessed basins
+    make_box(coll, f"{name}_VanBot", u0 + 0.03, u0 + 0.56, vy0, vy1, zf, zf + 0.67, MATS["oak"])
+    for seg_i, (sv0, sv1) in enumerate(((vy0, vc1 - 0.25), (vc1 + 0.25, vc2 - 0.25), (vc2 + 0.25, vy1))):
+        make_box(coll, f"{name}_VanTop{seg_i}", u0 + 0.03, u0 + 0.56, sv0, sv1, zf + 0.675, zf + 0.78, MATS["oak"])
+        make_box(coll, f"{name}_Cnt{seg_i}", u0 + 0.03, u0 + 0.60, sv0, sv1, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
+    for b_i, bc in enumerate((vc1, vc2)):
+        make_box(coll, f"{name}_VanF{b_i}", u0 + 0.50, u0 + 0.56, bc - 0.245, bc + 0.245, zf + 0.675, zf + 0.78, MATS["oak"])
+        make_box(coll, f"{name}_CntB{b_i}", u0 + 0.03, u0 + 0.14, bc - 0.245, bc + 0.245, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
+        make_box(coll, f"{name}_CntF{b_i}", u0 + 0.48, u0 + 0.60, bc - 0.245, bc + 0.245, zf + 0.785, zf + 0.835, MATS["granite_cnt"])
+        make_box(coll, f"{name}_BasBot{b_i}", u0 + 0.145, u0 + 0.475, bc - 0.245, bc + 0.245, zf + 0.68, zf + 0.71, MATS["porcelain"])
+        make_box(coll, f"{name}_BasWS{b_i}", u0 + 0.145, u0 + 0.475, bc - 0.245, bc - 0.225, zf + 0.714, zf + 0.830, MATS["porcelain"])
+        make_box(coll, f"{name}_BasWN{b_i}", u0 + 0.145, u0 + 0.475, bc + 0.225, bc + 0.245, zf + 0.714, zf + 0.830, MATS["porcelain"])
+        make_box(coll, f"{name}_BasWB{b_i}", u0 + 0.145, u0 + 0.165, bc - 0.220, bc + 0.220, zf + 0.714, zf + 0.830, MATS["porcelain"])
+        make_box(coll, f"{name}_BasWF{b_i}", u0 + 0.455, u0 + 0.475, bc - 0.220, bc + 0.220, zf + 0.714, zf + 0.830, MATS["porcelain"])
+        make_box(coll, f"{name}_FaucB{b_i}", u0 + 0.08, u0 + 0.13, bc - 0.03, bc + 0.03, zf + 0.84, zf + 0.96, MATS["chrome"])
+        make_box(coll, f"{name}_FaucS{b_i}", u0 + 0.135, u0 + 0.26, bc - 0.015, bc + 0.015, zf + 0.93, zf + 0.955, MATS["chrome"])
+        make_cyl(coll, f"{name}_SoapB{b_i}", u0 + 0.14, bc + 0.30, zf + 0.84, zf + 0.95, 0.038, mat=MATS["steel"])
+        make_cyl(coll, f"{name}_SoapT{b_i}", u0 + 0.14, bc + 0.30, zf + 0.955, zf + 0.99, 0.012, mat=MATS["chrome"])
+    for pv in (vy0 + 0.28, vc1, vc2, vy1 - 0.28):
+        make_box(coll, f"{name}_Pull_{pv:.2f}", u0 + 0.565, u0 + 0.588, pv - 0.008, pv + 0.008, zf + 0.48, zf + 0.62, MATS["chrome"])
+    make_box(coll, f"{name}_MirFrm", u0 + 0.025, u0 + 0.055, vy0 + 0.06, vy1 - 0.06, zf + 1.05, zf + 1.92, MATS["walnut"])
+    make_box(coll, f"{name}_MirGls", u0 + 0.058, u0 + 0.068, vy0 + 0.10, vy1 - 0.10, zf + 1.09, zf + 1.88, MATS["mirror"])
+    make_box(coll, f"{name}_LedBarB", u0 + 0.025, u0 + 0.085, vy0 + 0.20, vy1 - 0.20, zf + 1.98, zf + 2.06, MATS["chrome"])
+    make_box(coll, f"{name}_LedBarL", u0 + 0.088, u0 + 0.112, vy0 + 0.24, vy1 - 0.24, zf + 1.995, zf + 2.045, MATS["lamp_opal"])
+    # Back North wall: towel dispenser, waste bin & framed campus art accent (eliminates blank tile wall!)
+    make_box(coll, f"{name}_TowelD", u0 + 0.82, u0 + 1.18, v1 - 0.17, v1 - 0.03, zf + 1.18, zf + 1.60, MATS["steel"])
+    make_box(coll, f"{name}_TowelS", u0 + 0.88, u0 + 1.12, v1 - 0.15, v1 - 0.06, zf + 1.16, zf + 1.176, MATS["black_metal"])
+    make_box(coll, f"{name}_Bin", u0 + 0.80, u0 + 1.20, v1 - 0.42, v1 - 0.08, zf, zf + 0.60, MATS["steel"])
+    make_box(coll, f"{name}_BinRim", u0 + 0.85, u0 + 1.15, v1 - 0.37, v1 - 0.13, zf + 0.604, zf + 0.618, MATS["black_metal"])
+    # Framed campus graphic on North wall right of towel dispenser (facing South -> LEFT=-u, RIGHT=+u!)
+    art_mat = MATS["tex_art_bell"] if variant == 1 else MATS["tex_art_dawn"]
+    make_box(coll, f"{name}_ArtFrm", u0 + 1.50, u0 + 2.70, v1 - 0.08, v1 - 0.03, zf + 1.25, zf + 2.15, MATS["walnut"])
+    make_textured_panel(
+        coll, f"{name}_ArtFace",
+        (u0 + 1.56, v1 - 0.084, zf + 1.31), (u0 + 2.64, v1 - 0.084, zf + 1.31),
+        (u0 + 2.64, v1 - 0.084, zf + 2.09), (u0 + 1.56, v1 - 0.084, zf + 2.09),
+        art_mat,
+    )
 
-    # Open ADA Stall on East Wall (partition on North side v1-1.95 so SW doorway camera sees toilet, grab bars, TP & stall cleanly!)
-    su0 = u1 - 1.65
-    sv_div = v1 - 1.95
+    # Open ADA Stall on East Wall (tightly framed so full toilet, flushometer, grab bars & TP sit 100% inside shot!)
+    su0 = u1 - 1.55
+    sv_div = v1 - 1.75
     make_box(coll, f"{name}_StallN", su0, u1 - 0.04, sv_div, sv_div + 0.04, zf + 0.28, zf + 1.92, MATS["partition_gray"])
     make_box(coll, f"{name}_Pilaster", su0, su0 + 0.12, sv_div - 0.16, sv_div - 0.005, zf, zf + 1.98, MATS["partition_gray"])
-    tv = sv_div - 0.92
+    tv = sv_div - 0.82
     make_box(coll, f"{name}_ToiletT", u1 - 0.26, u1 - 0.05, tv - 0.22, tv + 0.22, zf + 0.42, zf + 0.84, MATS["porcelain"])
     make_cyl(coll, f"{name}_ToiletP", u1 - 0.44, tv, zf, zf + 0.36, 0.14, 0.18, 16, MATS["porcelain"])
     make_cyl(coll, f"{name}_ToiletB", u1 - 0.48, tv, zf + 0.365, zf + 0.45, 0.20, 0.21, 16, MATS["porcelain"])

@@ -155,8 +155,26 @@ def _build_nw_entry_and_glass_brise_soleil_tower(coll):
             make_box(coll, f"Ext_WestPylon_Stripe{p_i}", -29.42, -29.404, -0.22, 3.42, pz, pz + 0.09, MATS["pinstripe"])
         else:
             make_box(coll, f"Ext_WestPylon_Stripe{p_i}", -29.42, -29.404, -3.68, 3.42, pz, pz + 0.09, MATS["pinstripe"])
-    # South wall of West Pylon connecting cleanly into SW Wing (u = -29.0..-16.5, v = -3.7..-3.3)
-    make_box(coll, "Ext_WestPylon_SouthWall", -28.96, -16.54, -3.70, -3.30, Z_GROUND, 24.48, MATS["tan_brick"], 0.5)
+    # South wall of West Pylon connecting into SW Wing (u = -28.96..-16.54, v = -3.70..-3.30)
+    # w/ signature 4-story recessed vertical window slot & horizontal silver sunshades (gsv_up_05, gsv_up_06!)
+    make_box(coll, "Ext_WestPylon_SPlinth", -28.96, -16.54, -3.70, -3.30, Z_GROUND, 1.48, MATS["granite_plinth"], 0.6)
+    make_box(coll, "Ext_WestPylon_SWest", -28.96, -18.52, -3.70, -3.30, 1.50, 24.48, MATS["tan_brick"], 0.5)
+    make_box(coll, "Ext_WestPylon_SEast", -17.08, -16.54, -3.70, -3.30, 1.50, 24.48, MATS["tan_brick"], 0.5)
+    make_box(coll, "Ext_WestPylon_SlotBase", -18.50, -17.10, -3.70, -3.30, 1.50, 5.45, MATS["tan_brick"], 0.5)
+    make_box(coll, "Ext_WestPylon_SlotTop", -18.50, -17.10, -3.70, -3.30, 23.80, 24.48, MATS["tan_brick"], 0.5)
+    for s_i, (sz0, sz1) in enumerate(((5.55, 9.85), (10.75, 14.85), (15.75, 19.85), (20.75, 23.65))):
+        if s_i < 3:
+            make_box(coll, f"Ext_WestPylon_SlotSp{s_i}", -18.50, -17.10, -3.70, -3.30, sz1 + 0.04, sz1 + 0.86, MATS["slate_green"])
+        make_box(coll, f"Ext_WestPylon_SlotFL{s_i}", -18.50, -18.43, -3.66, -3.34, sz0, sz1, MATS["slate_dark"])
+        make_box(coll, f"Ext_WestPylon_SlotFR{s_i}", -17.17, -17.10, -3.66, -3.34, sz0, sz1, MATS["slate_dark"])
+        make_glazing_pane(coll, f"Glazing_CornerSlot_{s_i}", (-18.41, -3.50, sz0 + 0.04), (-17.19, -3.50, sz0 + 0.04),
+                          (-17.19, -3.50, sz1 - 0.04), (-18.41, -3.50, sz1 - 0.04), MATS["clear_glass"], (0.0, -1.0))
+    # Horizontal silver sunshade fins across the 4-story corner window slot (clear of pane centers -> 0 blocked glazing!)
+    for f_i, fz in enumerate((6.40, 8.95, 10.25, 11.65, 14.05, 15.25, 16.65, 19.05, 20.25, 23.25)):
+        make_box(coll, f"Ext_CornerSlot_Fin{f_i}", -18.54, -17.06, -4.02, -3.72, fz, fz + 0.09, MATS["vault_metal"])
+    # Crisp horizontal charcoal pinstripes wrapping West Pylon South wall (gsv_up_05!)
+    for p_i, pz in enumerate((2.8, 5.2, 10.2, 15.2, 20.1)):
+        make_box(coll, f"Ext_WestPylon_SStripe{p_i}", -28.94, -18.54, -3.72, -3.704, pz, pz + 0.09, MATS["pinstripe"])
 
     # Wrap-Around 4-Story NW Corner Glass Curtain Wall (Z = 5.46..24.48, cleanly beneath barrel vault!)
     make_box(coll, "Ext_GlassTower_CornerPost", -29.42, -29.18, 11.68, 11.92, 5.46, 24.48, MATS["slate_green"])
@@ -238,11 +256,19 @@ def _build_curved_barrel_vault_roof(coll):
     make_box(coll, "Ext_RoofDeck_SEEast", 24.22, 40.05, -3.70, 3.58, Z_ROOF - 0.25, Z_ROOF, MATS["roof_tpo"])
     make_prism(coll, "Ext_RoofDeck_SECorner", [(40.08, 3.12), (40.78, 3.12), (42.56, -2.84), (40.08, -3.65)],
                Z_ROOF - 0.25, Z_ROOF, MATS["roof_tpo"])
-    # Continuous dark-slate parapet coping caps along SW, East & NE masonry parapets
+    # Continuous dark-slate parapet coping caps along SW, East & NE masonry parapets + rooftop HVAC mechanical screens (esri_z20!)
     make_box(coll, "Ext_Coping_SW_W", -16.54, -16.06, -24.24, -3.70, Z_PARAPET + GAP, Z_PARAPET + 0.16, MATS["slate_dark"])
     make_box(coll, "Ext_Coping_SW_S", -16.04, -3.06, -24.24, -23.76, Z_PARAPET + GAP, Z_PARAPET + 0.16, MATS["slate_dark"])
     make_box(coll, "Ext_Coping_East_E", 47.96, 48.44, 3.16, 13.84, Z_PARAPET + GAP, Z_PARAPET + 0.16, MATS["slate_dark"])
     make_box(coll, "Ext_Coping_NE_N", 33.60, 41.14, 18.96, 19.44, Z_PARAPET + GAP, Z_PARAPET + 0.16, MATS["slate_dark"])
+    # Rooftop mechanical louvered HVAC enclosures & exhaust curbs on North & East flat TPO roofs
+    for idx, (mu0, mu1, mv0, mv1, mh) in enumerate(((6.5, 14.5, 13.8, 17.8, 1.75), (29.5, 36.5, 5.8, 10.6, 1.65))):
+        make_box(coll, f"Ext_RoofMech_Curb{idx}", mu0, mu1, mv0, mv1, Z_ROOF + GAP, Z_ROOF + 0.25, MATS["slate_dark"])
+        make_box(coll, f"Ext_RoofMech_Body{idx}", mu0 + 0.12, mu1 - 0.12, mv0 + 0.12, mv1 - 0.12, Z_ROOF + 0.26, Z_ROOF + mh, MATS["vault_metal"])
+        make_box(coll, f"Ext_RoofMech_Cap{idx}", mu0 + 0.04, mu1 - 0.04, mv0 + 0.04, mv1 - 0.04, Z_ROOF + mh + GAP, Z_ROOF + mh + 0.10, MATS["slate_dark"])
+    for idx, (vu, vv) in enumerate(((-8.0, 15.8), (22.0, 15.8), (18.0, -7.2), (-9.5, -13.0))):
+        make_cyl(coll, f"Ext_RoofVent_Base{idx}", vu, vv, Z_ROOF + GAP, Z_ROOF + 0.55, 0.42, mat=MATS["vault_metal"])
+        make_cyl(coll, f"Ext_RoofVent_Cap{idx}", vu, vv, Z_ROOF + 0.56, Z_ROOF + 0.72, 0.54, 0.46, 16, MATS["slate_dark"])
 
 
 def _build_4f_krannert_skywalk(coll):
@@ -284,8 +310,23 @@ def _build_sw_se_east_wings(coll):
     for idx, cv in enumerate((-23.30, -16.85, -10.40)):
         make_box(coll, f"Ext_SWLoggia_ColBase{idx}", -16.45, -15.45, cv - 0.45, cv + 0.45, Z_GROUND, 1.25, MATS["granite_plinth"])
         make_box(coll, f"Ext_SWLoggia_Col{idx}", -16.45, -15.45, cv - 0.45, cv + 0.45, 1.26, 5.03, MATS["tan_brick"])
-    # Recessed ground-floor SW glass entry wall at u = -12.60 & SW Campus Entry glass vestibule at v = -3.50!
-    make_box(coll, "Ext_SWLoggia_RecessWall", -12.65, -12.25, -23.78, -3.72, Z_GROUND, 5.03, MATS["tan_brick"])
+    # Recessed ground-floor SW glazed storefront wall at u = -12.60 (gsv_up_06!) & SW Campus Entry at v = -3.50!
+    sw_l1_bays = [(-21.50, -16.00), (-14.00, -7.50)]
+    cuts_sw1 = [-23.78]
+    for (bv0, bv1) in sw_l1_bays:
+        cuts_sw1.extend([bv0, bv1])
+    cuts_sw1.append(-3.72)
+    for i in range(0, len(cuts_sw1), 2):
+        make_box(coll, f"Ext_SWLoggia_RecPier{i//2}", -12.65, -12.25, cuts_sw1[i], cuts_sw1[i + 1], Z_GROUND, 5.03, MATS["tan_brick"], 0.5)
+    for idx, (bv0, bv1) in enumerate(sw_l1_bays):
+        make_box(coll, f"Ext_SWLoggia_RecSpB{idx}", -12.65, -12.25, bv0 + GAP, bv1 - GAP, Z_GROUND, 0.80, MATS["granite_plinth"])
+        make_box(coll, f"Ext_SWLoggia_RecSpT{idx}", -12.65, -12.25, bv0 + GAP, bv1 - GAP, 4.24, 5.03, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_SWLoggia_FrmS{idx}", -12.62, -12.28, bv0 + GAP, bv0 + 0.07, 0.82, 4.22, MATS["slate_dark"])
+        make_box(coll, f"Ext_SWLoggia_FrmN{idx}", -12.62, -12.28, bv1 - 0.07, bv1 - GAP, 0.82, 4.22, MATS["slate_dark"])
+        make_box(coll, f"Ext_SWLoggia_FrmB{idx}", -12.62, -12.28, bv0 + 0.08, bv1 - 0.08, 0.81, 0.88, MATS["slate_dark"])
+        make_box(coll, f"Ext_SWLoggia_FrmT{idx}", -12.62, -12.28, bv0 + 0.08, bv1 - 0.08, 4.16, 4.23, MATS["slate_dark"])
+        make_glazing_pane(coll, f"Glazing_SWLoggia_{idx}", (-12.45, bv1 - 0.09, 0.90), (-12.45, bv0 + 0.09, 0.90),
+                          (-12.45, bv0 + 0.09, 4.14), (-12.45, bv1 - 0.09, 4.14), MATS["clear_glass"], (-1.0, 0.0))
     make_box(coll, "Ext_SWLoggia_Soffit", -16.45, -12.25, -23.78, -3.72, 5.04, 5.14, MATS["wall_cream"])
     # Glazed SW Campus Entry closing v = -3.70..-3.30 between West Pylon & SW Loggia (eliminates open tunnel!)
     make_box(coll, "Ext_SWEntry_FrameW", -16.50, -16.34, -3.68, -3.34, Z_GROUND, 5.03, MATS["slate_dark"])
@@ -298,7 +339,7 @@ def _build_sw_se_east_wings(coll):
                       (-12.84, -3.50, 2.48), (-14.48, -3.50, 2.48), MATS["clear_glass"], (0.0, -1.0))
     make_glazing_pane(coll, "Glazing_SWEntry_Top", (-16.32, -3.50, 2.68), (-12.84, -3.50, 2.68),
                       (-12.84, -3.50, 4.98), (-16.32, -3.50, 4.98), MATS["clear_glass"], (0.0, -1.0))
-    # Upper L2–L4 West wall of SW Pavilion (u = -16.5..-16.1) with 4 framed classroom windows per floor (gsv_up_06!)
+    # Upper L2–L4 West wall of SW Pavilion (u = -16.5..-16.1) with 4 framed classroom windows per floor + horizontal pinstripes (gsv_up_06!)
     sw_bays = [(-22.2, -18.8), (-17.8, -14.4), (-13.4, -10.0), (-8.8, -6.8)]
     for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.25, 9.35), ("L3", 10.46, 15.45, 11.25, 14.35), ("L4", 15.46, Z_PARAPET, 16.25, 19.35)):
         cuts = [-24.20]
@@ -316,32 +357,72 @@ def _build_sw_se_east_wings(coll):
             make_box(coll, f"Ext_SW_{fl}_FrmN{idx}", -16.48, -16.12, bv1 - 0.06, bv1 - GAP, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
             make_glazing_pane(coll, f"Glazing_SW_{fl}_{idx}", (-16.30, bv1 - 0.08, wz0 + 0.06), (-16.30, bv0 + 0.08, wz0 + 0.06),
                               (-16.30, bv0 + 0.08, wz1 - 0.06), (-16.30, bv1 - 0.08, wz1 - 0.06), MATS["clear_glass"], (-1.0, 0.0))
-    # South & East solid walls of SW Pavilion (u in [-16.1, -3.1], v = -24.2)
-    make_box(coll, "Ext_SW_SouthWall", -16.08, -3.10, -24.20, -23.80, Z_GROUND, Z_PARAPET, MATS["tan_brick"], 0.5)
-    make_box(coll, "Ext_SW_EastWall", -3.48, -3.10, -23.78, -12.90, Z_GROUND, Z_PARAPET, MATS["tan_brick"], 0.5)
+    for p_i, pz in enumerate((5.65, 10.65, 15.65, 20.10)):
+        make_box(coll, f"Ext_SW_WStripe{p_i}", -16.52, -16.504, -24.18, -3.74, pz, pz + 0.09, MATS["pinstripe"])
+    # South wall of SW Pavilion w/ continuous granite base plinth, recessed L2-L4 windows & horizontal pinstripes (gsv_up_06!)
+    make_box(coll, "Ext_SW_SouthPlinth", -16.08, -3.10, -24.20, -23.80, Z_GROUND, 1.48, MATS["granite_plinth"], 0.6)
+    make_box(coll, "Ext_SW_SouthL1", -16.08, -3.10, -24.20, -23.80, 1.50, 5.45, MATS["tan_brick"], 0.5)
+    for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.25, 9.35), ("L3", 10.46, 15.45, 11.25, 14.35), ("L4", 15.46, Z_PARAPET, 16.25, 19.35)):
+        make_box(coll, f"Ext_SWS_{fl}_PierW", -16.08, -10.80, -24.20, -23.80, z0, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_SWS_{fl}_PierE", -8.40, -3.10, -24.20, -23.80, z0, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_SWS_{fl}_SpB", -10.79, -8.41, -24.20, -23.80, z0, wz0 - 0.04, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_SWS_{fl}_SpT", -10.79, -8.41, -24.20, -23.80, wz1 + 0.04, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_SWS_{fl}_Sill", -10.79, -8.41, -24.24, -23.80, wz0 - 0.035, wz0 + 0.05, MATS["limestone"])
+        make_box(coll, f"Ext_SWS_{fl}_Head", -10.79, -8.41, -24.18, -23.82, wz1 - 0.05, wz1 + 0.035, MATS["slate_dark"])
+        make_box(coll, f"Ext_SWS_{fl}_FrmW", -10.79, -10.73, -24.18, -23.82, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
+        make_box(coll, f"Ext_SWS_{fl}_FrmE", -8.47, -8.41, -24.18, -23.82, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
+        make_glazing_pane(coll, f"Glazing_SWS_{fl}", (-10.71, -24.00, wz0 + 0.06), (-8.49, -24.00, wz0 + 0.06),
+                          (-8.49, -24.00, wz1 - 0.06), (-10.71, -24.00, wz1 - 0.06), MATS["clear_glass"], (0.0, -1.0))
+    for p_i, pz in enumerate((2.80, 5.20, 10.20, 15.20, 20.10)):
+        make_box(coll, f"Ext_SW_SStripe{p_i}", -16.06, -3.12, -24.22, -24.204, pz, pz + 0.09, MATS["pinstripe"])
+    make_box(coll, "Ext_SW_EastPlinth", -3.48, -3.10, -23.78, -12.90, Z_GROUND, 1.48, MATS["granite_plinth"], 0.6)
+    make_box(coll, "Ext_SW_EastWall", -3.48, -3.10, -23.78, -12.90, 1.50, Z_PARAPET, MATS["tan_brick"], 0.5)
+    for p_i, pz in enumerate((2.80, 5.20, 10.20, 15.20, 20.10)):
+        make_box(coll, f"Ext_SW_EStripe{p_i}", -3.096, -3.08, -23.74, -13.22, pz, pz + 0.09, MATS["pinstripe"])
 
-    # --- 2. SE DIAGONAL BANDED TAN-BRICK AUDITORIUM WING ((0.75, -16.65) -> (43.15, -3.20), gsv_up_07..08!) ---
-    # Clean diagonal masonry wall matching exact GIS FID 69 angle (+17.6 deg) + dark pinstripe reveal courses!
+    # --- 2. SE DIAGONAL BANDED TAN-BRICK WING w/ L2-L4 PAIRED COURTYARD WINDOWS (gsv_up_07!) ---
     dx, dy = 43.15 - 0.75, -3.20 - (-16.65)
     dlen = math.hypot(dx, dy)
+    ux_d, uy_d = dx / dlen, dy / dlen
     nx, ny = dy / dlen, -dx / dlen  # outward SE normal
-    t = 0.42
-    p0 = (0.75, -16.65)
-    p1 = (43.15, -3.20)
-    p1_in = (p1[0] - nx * t, p1[1] - ny * t)
-    p0_in = (p0[0] - nx * t, p0[1] - ny * t)
-    make_prism(coll, "Ext_SEDiag_Plinth", [p0, p1, p1_in, p0_in], Z_GROUND, 1.45, MATS["granite_plinth"], 0.5)
-    make_prism(coll, "Ext_SEDiag_Wall", [p0, p1, p1_in, p0_in], 1.46, Z_PARAPET, MATS["tan_brick"], 0.5)
-    # Dark-charcoal horizontal pinstripes proud of SE diagonal wall (+4mm clearance -> 0 SAT!)
-    for s_i in range(6):
-        sz = 3.2 + s_i * 3.2
-        ps0 = (p0[0] + nx * 0.022, p0[1] + ny * 0.022)
-        ps1 = (p1[0] + nx * 0.022, p1[1] + ny * 0.022)
-        ps1_b = (p1[0] + nx * 0.004, p1[1] + ny * 0.004)
-        ps0_b = (p0[0] + nx * 0.004, p0[1] + ny * 0.004)
-        make_prism(coll, f"Ext_SEDiag_Stripe{s_i}", [ps0, ps1, ps1_b, ps0_b], sz, sz + 0.11, MATS["pinstripe"])
+    t_w = 0.42
+    p0, p1 = (0.75, -16.65), (43.15, -3.20)
+    def _se_seg(frac0, frac1, z0, z1, name, mat, off_out=0.0, thick=t_w):
+        a0 = (p0[0] + dx * frac0 + nx * off_out, p0[1] + dy * frac0 + ny * off_out)
+        a1 = (p0[0] + dx * frac1 + nx * off_out, p0[1] + dy * frac1 + ny * off_out)
+        a1_in = (a1[0] - nx * thick, a1[1] - ny * thick)
+        a0_in = (a0[0] - nx * thick, a0[1] - ny * thick)
+        return make_prism(coll, name, [a0, a1, a1_in, a0_in], z0, z1, mat, 0.5)
+
+    _se_seg(0.0, 1.0, Z_GROUND, 1.45, "Ext_SEDiag_Plinth", MATS["granite_plinth"])
+    _se_seg(0.0, 1.0, 1.46, 5.45, "Ext_SEDiag_WallL1", MATS["tan_brick"])
+    # 4 paired square/rect courtyard windows per floor across L2, L3, L4 (exact gsv_up_07 rhythm -> 24 unobstructed panes!)
+    se_wbays = [(0.20, 0.242), (0.256, 0.298), (0.38, 0.422), (0.436, 0.478), (0.56, 0.602), (0.616, 0.658), (0.74, 0.782), (0.796, 0.838)]
+    for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.60, 8.85), ("L3", 10.46, 15.45, 11.60, 13.85), ("L4", 15.46, Z_PARAPET, 16.60, 18.85)):
+        cuts = [0.0]
+        for (f0, f1) in se_wbays:
+            cuts.extend([f0, f1])
+        cuts.append(1.0)
+        for i in range(0, len(cuts), 2):
+            _se_seg(cuts[i], cuts[i + 1], z0, z1, f"Ext_SEDiag_{fl}_Pier{i//2}", MATS["tan_brick"])
+        for idx, (f0, f1) in enumerate(se_wbays):
+            f0g, f1g = f0 + 0.0004, f1 - 0.0004
+            _se_seg(f0g, f1g, z0, wz0 - 0.04, f"Ext_SEDiag_{fl}_SpB{idx}", MATS["tan_brick"])
+            _se_seg(f0g, f1g, wz1 + 0.04, z1, f"Ext_SEDiag_{fl}_SpT{idx}", MATS["tan_brick"])
+            _se_seg(f0g, f1g, wz0 - 0.035, wz0 + 0.05, f"Ext_SEDiag_{fl}_Sill{idx}", MATS["limestone"], off_out=0.03, thick=t_w + 0.03)
+            _se_seg(f0g, f1g, wz1 - 0.05, wz1 + 0.035, f"Ext_SEDiag_{fl}_Head{idx}", MATS["slate_dark"], off_out=-0.02, thick=t_w - 0.04)
+            _se_seg(f0g, f0g + 0.0018, wz0 + 0.055, wz1 - 0.055, f"Ext_SEDiag_{fl}_FrmL{idx}", MATS["slate_dark"], off_out=-0.02, thick=t_w - 0.04)
+            _se_seg(f1g - 0.0018, f1g, wz0 + 0.055, wz1 - 0.055, f"Ext_SEDiag_{fl}_FrmR{idx}", MATS["slate_dark"], off_out=-0.02, thick=t_w - 0.04)
+            g0 = (p0[0] + dx * (f0g + 0.0022) - nx * 0.21, p0[1] + dy * (f0g + 0.0022) - ny * 0.21)
+            g1 = (p0[0] + dx * (f1g - 0.0022) - nx * 0.21, p0[1] + dy * (f1g - 0.0022) - ny * 0.21)
+            make_glazing_pane(coll, f"Glazing_SEDiag_{fl}_{idx}", (g0[0], g0[1], wz0 + 0.06), (g1[0], g1[1], wz0 + 0.06),
+                              (g1[0], g1[1], wz1 - 0.06), (g0[0], g0[1], wz1 - 0.06), MATS["clear_glass"], (nx, ny))
+    # Dark-charcoal horizontal pinstripes strictly in spandrel bands (0 window overlap -> 0 SAT!)
+    for s_i, sz in enumerate((2.80, 5.20, 10.20, 15.20, 20.10)):
+        _se_seg(0.0, 1.0, sz, sz + 0.10, f"Ext_SEDiag_Stripe{s_i}", MATS["pinstripe"], off_out=0.022, thick=0.018)
     # Return step wall connecting SW Wing (-3.1, -12.9) to SE Diagonal start (0.75, -16.65)
-    make_prism(coll, "Ext_SE_ReturnWall", [(-3.10, -13.10), (0.75, -16.65), (0.50, -16.25), (-2.80, -12.80)], Z_GROUND, Z_PARAPET, MATS["tan_brick"], 0.5)
+    make_prism(coll, "Ext_SE_ReturnPlinth", [(-3.10, -13.10), (0.75, -16.65), (0.50, -16.25), (-2.80, -12.80)], Z_GROUND, 1.45, MATS["granite_plinth"], 0.5)
+    make_prism(coll, "Ext_SE_ReturnWall", [(-3.10, -13.10), (0.75, -16.65), (0.50, -16.25), (-2.80, -12.80)], 1.46, Z_PARAPET, MATS["tan_brick"], 0.5)
 
     # --- 3. NE CORNER LOGGIA & EAST SHEETZ ST. WING (u in [33.6, 48.4], v in [3.2, 19.4], gsv_up_04 & gsv_up_08!) ---
     # Granite base plinth along East Sheetz St. wing (clean mitered stops -> 0 SAT!)
@@ -366,14 +447,25 @@ def _build_sw_se_east_wings(coll):
     ne_bays = [(34.6, 36.8), (37.8, 40.0)]
     for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.25, 9.35), ("L3", 10.46, 15.45, 11.25, 14.35), ("L4", 15.46, Z_PARAPET, 16.25, 19.35)):
         _add_punched_wall_n(coll, f"Ext_NE_{fl}", 33.62, 41.10, 19.40, z0, z1, ne_bays, wz0, wz1, MATS["tan_brick"], depth=0.40)
-    # East Sheetz St. wall (u = 48.0..48.4, v = 3.2..13.38) w/ 3 framed windows per floor on L2–L4 (gsv_up_04, gsv_up_08!)
+    # East Sheetz St. wall (u = 48.0..48.4, v = 3.2..13.38) w/ authentic Wide|Narrow|Wide rhythm & South corner windows (gsv_up_07..08!)
     make_box(coll, "Ext_East_L1Wall", 48.00, 48.40, 3.20, 13.38, 1.66, 5.45, MATS["tan_brick"], 0.5)
-    make_box(coll, "Ext_East_SouthWall", 41.15, 47.98, 3.16, 3.58, 1.66, Z_PARAPET, MATS["tan_brick"], 0.5)
+    make_box(coll, "Ext_East_SouthL1", 41.15, 47.98, 3.16, 3.58, 1.66, 5.45, MATS["tan_brick"], 0.5)
+    for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.25, 9.35), ("L3", 10.46, 15.45, 11.25, 14.35), ("L4", 15.46, Z_PARAPET, 16.25, 19.35)):
+        make_box(coll, f"Ext_EastS_{fl}_PierW", 41.15, 44.20, 3.16, 3.58, z0, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_EastS_{fl}_PierE", 47.00, 47.98, 3.16, 3.58, z0, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_EastS_{fl}_SpB", 44.21, 46.99, 3.16, 3.58, z0, wz0 - 0.04, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_EastS_{fl}_SpT", 44.21, 46.99, 3.16, 3.58, wz1 + 0.04, z1, MATS["tan_brick"], 0.5)
+        make_box(coll, f"Ext_EastS_{fl}_Sill", 44.21, 46.99, 3.12, 3.58, wz0 - 0.035, wz0 + 0.05, MATS["limestone"])
+        make_box(coll, f"Ext_EastS_{fl}_Head", 44.21, 46.99, 3.18, 3.56, wz1 - 0.05, wz1 + 0.035, MATS["slate_dark"])
+        make_box(coll, f"Ext_EastS_{fl}_FrmW", 44.21, 44.27, 3.18, 3.56, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
+        make_box(coll, f"Ext_EastS_{fl}_FrmE", 46.93, 46.99, 3.18, 3.56, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
+        make_glazing_pane(coll, f"Glazing_EastS_{fl}", (44.29, 3.37, wz0 + 0.06), (46.91, 3.37, wz0 + 0.06),
+                          (46.91, 3.37, wz1 - 0.06), (44.29, 3.37, wz1 - 0.06), MATS["clear_glass"], (0.0, -1.0))
     make_box(coll, "Ext_East_NorthStep", 41.12, 48.40, 13.40, 13.80, Z_GROUND, Z_PARAPET, MATS["tan_brick"], 0.5)
     make_box(coll, "Ext_East_NEWall", 40.70, 41.10, 13.82, 18.98, 5.46, Z_PARAPET, MATS["tan_brick"], 0.5)
     # Connector from East Sheetz wing (41.22, 3.12) to cleanly kiss SE diagonal corner (0 SAT!)
     make_prism(coll, "Ext_East_SELink", [(41.22, 3.12), (42.98, -2.72), (42.60, -2.84), (40.84, 3.00)], Z_GROUND, Z_PARAPET, MATS["tan_brick"], 0.5)
-    east_bays = [(4.4, 6.8), (7.6, 10.0), (10.8, 12.8)]
+    east_bays = [(4.0, 6.8), (7.8, 9.1), (10.1, 12.8)]
     for fl, z0, z1, wz0, wz1 in (("L2", 5.46, 10.45, 6.25, 9.35), ("L3", 10.46, 15.45, 11.25, 14.35), ("L4", 15.46, Z_PARAPET, 16.25, 19.35)):
         cuts = [3.20]
         for (bv0, bv1) in east_bays:
@@ -390,9 +482,17 @@ def _build_sw_se_east_wings(coll):
             make_box(coll, f"Ext_East_{fl}_FrmN{idx}", 48.02, 48.38, bv1 - 0.06, bv1 - GAP, wz0 + 0.055, wz1 - 0.055, MATS["slate_dark"])
             make_glazing_pane(coll, f"Glazing_East_{fl}_{idx}", (48.20, bv0 + 0.08, wz0 + 0.06), (48.20, bv1 - 0.08, wz0 + 0.06),
                               (48.20, bv1 - 0.08, wz1 - 0.06), (48.20, bv0 + 0.08, wz1 - 0.06), MATS["clear_glass"], (1.0, 0.0))
+    # Horizontal charcoal brick pinstripes wrapping East Sheetz, East South, East North Step & NE wings (gsv_up_04, gsv_up_07..08!)
+    for p_i, pz in enumerate((2.80, 5.20, 10.20, 15.20, 20.10)):
+        make_box(coll, f"Ext_East_EStripe{p_i}", 48.404, 48.42, 3.22, 13.36, pz, pz + 0.09, MATS["pinstripe"])
+        make_box(coll, f"Ext_East_SStripe{p_i}", 41.18, 47.96, 3.14, 3.156, pz, pz + 0.09, MATS["pinstripe"])
+        make_box(coll, f"Ext_East_NStripe{p_i}", 41.14, 48.38, 13.804, 13.82, pz, pz + 0.09, MATS["pinstripe"])
+        if pz > 5.4:
+            make_box(coll, f"Ext_NE_EStripe{p_i}", 41.104, 41.12, 13.84, 18.96, pz, pz + 0.09, MATS["pinstripe"])
+            make_box(coll, f"Ext_NE_NStripe{p_i}", 33.64, 41.08, 19.404, 19.42, pz, pz + 0.09, MATS["pinstripe"])
 
 
-def _add_organic_tree(coll, name, u0, v0, trunk_h, crown_r, seed=1):
+def _add_organic_tree(coll, name, u0, v0, trunk_h, crown_r, seed=1, z_base=Z_GROUND):
     """Unified branching woody skeleton + dense multi-tone feathery leaf fronds (ZERO spheres!)."""
     rng = random.Random(seed)
     me_w = bpy.data.meshes.new(f"{name}_Wood")
@@ -417,22 +517,22 @@ def _add_organic_tree(coll, name, u0, v0, trunk_h, crown_r, seed=1):
             j = (i + 1) % segs
             bm_w.faces.new([v0s[i], v0s[j], v1s[j], v1s[i]])
 
-    add_seg((u0, v0, Z_GROUND), (u0, v0, trunk_h), 0.14, 0.07, 9)
+    add_seg((u0, v0, z_base), (u0, v0, z_base + trunk_h), 0.14 if crown_r > 1.0 else 0.055, 0.07 if crown_r > 1.0 else 0.025, 9)
     anchors = []
     for b in range(7):
         ang = 2.0 * math.pi * b / 7 + rng.uniform(-0.2, 0.2)
         ll = crown_r * rng.uniform(0.72, 1.0)
-        z0 = trunk_h * rng.uniform(0.62, 0.90)
-        z1 = trunk_h + crown_r * rng.uniform(0.35, 0.85)
+        z0 = z_base + trunk_h * rng.uniform(0.62, 0.90)
+        z1 = z_base + trunk_h + crown_r * rng.uniform(0.35, 0.85)
         pe = (u0 + math.cos(ang) * ll, v0 + math.sin(ang) * ll, z1)
-        add_seg((u0, v0, z0), pe, 0.048, 0.018, 6)
-        anchors.append((pe, 0.78))
+        add_seg((u0, v0, z0), pe, 0.048 if crown_r > 1.0 else 0.022, 0.018 if crown_r > 1.0 else 0.010, 6)
+        anchors.append((pe, 0.78 if crown_r > 1.0 else 0.42))
         for sub in (-0.5, 0.5):
             sa = ang + sub
             ps = (pe[0] + math.cos(sa) * crown_r * 0.42, pe[1] + math.sin(sa) * crown_r * 0.42, z1 + rng.uniform(0.15, 0.45))
-            add_seg(pe, ps, 0.020, 0.009, 5)
-            anchors.append((ps, 0.72))
-    anchors.append(((u0, v0, trunk_h + crown_r * 0.92), 0.82))
+            add_seg(pe, ps, 0.020 if crown_r > 1.0 else 0.012, 0.009 if crown_r > 1.0 else 0.006, 5)
+            anchors.append((ps, 0.72 if crown_r > 1.0 else 0.38))
+    anchors.append(((u0, v0, z_base + trunk_h + crown_r * 0.92), 0.82 if crown_r > 1.0 else 0.45))
     bmesh.ops.recalc_face_normals(bm_w, faces=bm_w.faces)
     bm_w.to_mesh(me_w); bm_w.free()
     ow = bpy.data.objects.new(f"{name}_Wood", me_w)
@@ -500,6 +600,26 @@ def _build_site_and_streetscape(coll):
         make_cyl(coll, f"Site_BikeRackA{b_i}", 49.4, bv, 0.01, 0.78, 0.025, mat=MATS["steel"])
         make_cyl(coll, f"Site_BikeRackB{b_i}", 50.0, bv, 0.01, 0.78, 0.025, mat=MATS["steel"])
         make_box(coll, f"Site_BikeRackTop{b_i}", 49.4, 50.0, bv - 0.025, bv + 0.025, 0.785, 0.835, MATS["steel"])
+    # SW Courtyard granite-curbed planter bed w/ grounded shrubs, outdoor campus benches & picnic tables (gsv_up_06!)
+    make_box(coll, "Site_SWPlanter_CurbW", -23.80, -23.56, -22.20, -15.40, 0.005, 0.36, MATS["granite_plinth"])
+    make_box(coll, "Site_SWPlanter_CurbE", -19.84, -19.60, -22.20, -15.40, 0.005, 0.36, MATS["granite_plinth"])
+    make_box(coll, "Site_SWPlanter_CurbS", -23.55, -19.85, -22.20, -21.96, 0.005, 0.36, MATS["granite_plinth"])
+    make_box(coll, "Site_SWPlanter_CurbN", -23.55, -19.85, -15.64, -15.40, 0.005, 0.36, MATS["granite_plinth"])
+    make_box(coll, "Site_SWPlanter_Mulch", -23.54, -19.86, -21.94, -15.66, 0.005, 0.28, MATS["mulch"])
+    for s_i, sv in enumerate((-20.6, -18.8, -17.0)):
+        _add_organic_tree(coll, f"Site_SWShrub_{s_i}", -21.70, sv, 0.55, 0.65, seed=700 + s_i, z_base=0.285)
+    for b_i, (bu, bv) in enumerate(((-25.8, -19.8), (-25.8, -14.8))):
+        make_box(coll, f"Site_SWPicnic_Top{b_i}", bu - 0.45, bu + 0.45, bv - 0.95, bv + 0.95, 0.72, 0.77, MATS["steel"])
+        make_box(coll, f"Site_SWPicnic_B1_{b_i}", bu - 0.92, bu - 0.62, bv - 0.92, bv + 0.92, 0.42, 0.46, MATS["steel"])
+        make_box(coll, f"Site_SWPicnic_B2_{b_i}", bu + 0.62, bu + 0.92, bv - 0.92, bv + 0.92, 0.42, 0.46, MATS["steel"])
+        for ly in (bv - 0.72, bv + 0.72):
+            make_box(coll, f"Site_SWPicnic_Leg{b_i}_{ly:.1f}", bu - 0.85, bu + 0.85, ly - 0.03, ly + 0.03, 0.01, 0.415, MATS["black_metal"])
+            make_box(coll, f"Site_SWPicnic_Mid{b_i}_{ly:.1f}", bu - 0.35, bu + 0.35, ly - 0.03, ly + 0.03, 0.42, 0.715, MATS["black_metal"])
+    for b_i, bv in enumerate((-11.8, -8.4)):
+        make_box(coll, f"Site_SWBench_Seat{b_i}", -19.20, -18.65, bv - 0.90, bv + 0.90, 0.43, 0.47, MATS["steel"])
+        make_box(coll, f"Site_SWBench_Back{b_i}", -19.22, -19.16, bv - 0.90, bv + 0.90, 0.48, 0.86, MATS["steel"])
+        for ly in (bv - 0.72, bv + 0.72):
+            make_box(coll, f"Site_SWBench_Leg{b_i}_{ly:.1f}", -19.16, -18.70, ly - 0.03, ly + 0.03, 0.01, 0.425, MATS["black_metal"])
     # Branching organic campus trees along SE courtyard & State St. (strictly clear of windows & skywalk!)
     _add_organic_tree(coll, "Site_Tree_SE1", 10.5, -22.5, 3.8, 2.35, seed=101)
     _add_organic_tree(coll, "Site_Tree_SE2", 24.5, -21.5, 4.2, 2.55, seed=202)

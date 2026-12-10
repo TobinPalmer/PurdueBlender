@@ -133,14 +133,15 @@ def make_trading_ticker():
         ("S&P 500 5,842 +0.84%", (84, 232, 134)),
         ("AAPL 228.4 +1.4%", (84, 232, 134)),
         ("NVDA 138.6 +2.7%", (84, 232, 134)),
-        ("10Y UST 4.18%", (244, 118, 108)),
     ]
-    x = 48
-    f = get_font(44, bold=True)
-    for txt, col in items:
-        d.text((x, 100), txt, font=f, fill=(*col, 255))
-        bb = d.textbbox((0, 0), txt, font=f)
-        x += (bb[2] - bb[0]) + 46
+    f = get_font(38, bold=True)
+    gap = 46
+    widths = [d.textbbox((0, 0), txt, font=f)[2] - d.textbbox((0, 0), txt, font=f)[0] for txt, _ in items]
+    total_w = sum(widths) + gap * (len(items) - 1)
+    x = max(120, (W - total_w) // 2)
+    for (txt, col), tw in zip(items, widths):
+        d.text((x, 104), txt, font=f, fill=(*col, 255))
+        x += tw + gap
     save_2x(img, "int_trading_ticker.png", 1024, 128)
 
 
@@ -353,6 +354,51 @@ def make_exit_sign():
     save_2x(img, "int_exit_sign.png", 512, 256)
 
 
+def make_bloomberg_monitor2():
+    """Varied Bloomberg Portfolio & Yield Curve Analytics screen for alternating trading monitors."""
+    W, H = 1024, 640
+    img = Image.new("RGBA", (W, H), (14, 18, 26, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 62], fill=(207, 185, 145, 255))
+    d.text((28, 14), "DANIELS QUANT TERMINAL  •  TREASURY YIELD & RISK", font=get_font(28, bold=True), fill=(18, 20, 24, 255))
+    # Yield curve chart left
+    d.rounded_rectangle([32, 92, 560, 565], radius=12, fill=(20, 26, 36, 255), outline=(66, 78, 96, 255), width=3)
+    d.text((54, 112), "US TREASURY CURVE (%)", font=get_font(24, bold=True), fill=(207, 185, 145, 255))
+    pts = [(70, 440), (150, 390), (240, 355), (340, 330), (440, 295), (525, 265)]
+    d.line(pts, fill=(84, 224, 148, 255), width=9)
+    for x, y in pts:
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(246, 224, 168, 255))
+    # Sector heat blocks right
+    d.rounded_rectangle([590, 92, 992, 565], radius=12, fill=(20, 26, 36, 255), outline=(66, 78, 96, 255), width=3)
+    d.text((614, 112), "SECTOR ALPHA HEATMAP", font=get_font(24, bold=True), fill=(207, 185, 145, 255))
+    blocks = [("TECH +1.8%", (36, 126, 78)), ("FIN +0.9%", (44, 112, 86)), ("HLTH +0.6%", (52, 102, 82)), ("ENRG -0.4%", (142, 52, 48))]
+    for i, (lbl, col) in enumerate(blocks):
+        bx = 614 + (i % 2) * 182
+        by = 172 + (i // 2) * 176
+        d.rounded_rectangle([bx, by, bx + 164, by + 150], radius=10, fill=(*col, 255))
+        centered(d, bx + 82, by + 62, lbl, get_font(24, bold=True), (244, 246, 248, 255))
+    save_2x(img, "int_bloomberg_mon2.png", 512, 320)
+
+
+def make_skywalk_plaque():
+    """Level 4 Skywalk Corridor Wayfinding Plaque."""
+    W, H = 1024, 640
+    img = Image.new("RGBA", (W, H), (26, 28, 32, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([24, 24, W - 24, H - 24], outline=(207, 185, 145, 255), width=10)
+    centered(d, W // 2, 74, "LEVEL 4  •  RAWLS HALL", get_font(46, bold=True), (207, 185, 145, 255))
+    d.line([96, 154, W - 96, 154], fill=(140, 124, 88, 255), width=4)
+    rows = [
+        ("<--  KRANNERT BUILDING SKYWALK", (244, 242, 236)),
+        ("4000  DEAN'S EXECUTIVE BOARDROOM", (220, 214, 200)),
+        ("4010  DEAN'S SUITE & ADMINISTRATION", (220, 214, 200)),
+        ("4020  FACULTY CONFERENCE GALLERY", (220, 214, 200)),
+    ]
+    for i, (txt, col) in enumerate(rows):
+        d.text((88, 200 + i * 94), txt, font=get_font(36, bold=(i == 0)), fill=(*col, 255))
+    save_2x(img, "int_skywalk_plaque.png", 512, 320)
+
+
 def main():
     make_carved_rawls_lintel()
     make_atrium_banner()
@@ -361,10 +407,12 @@ def main():
     make_trading_ticker()
     make_trading_wall_dashboard()
     make_bloomberg_monitor()
+    make_bloomberg_monitor2()
     make_cafe_menu()
     make_deans_boardroom_screen()
     make_building_directory()
     make_skywalk_sign()
+    make_skywalk_plaque()
     make_seminar_whiteboard()
     make_career_center_wall()
     make_purdue_campus_art("int_art_bell_tower.png", "PURDUE BELL TOWER  •  GOLDEN HOUR", (222, 168, 104))
