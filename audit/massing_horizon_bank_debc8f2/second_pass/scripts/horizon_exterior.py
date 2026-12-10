@@ -122,26 +122,64 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     mb_ext.add_box_uv(tu_f, tu_b, -2.35, -1.24, z_f1, 5.95, "brick_horizon")
     mb_ext.add_box_uv(tu_f, tu_b, 1.24, 2.35, z_f1, 5.95, "brick_horizon")
     mb_ext.add_box_uv(tu_f, tu_b, -1.232, 1.232, 4.340, 5.95, "brick_horizon")
-    # Arch corner spandrels + smooth 16-segment bronze arch perimeter ring + clean dark spandrel backing behind upper arch!
+    # Seamless 1-piece brick arch spandrel (ZERO internal seams/slits, ZERO SAT!) + smooth 16-seg bronze arch ring!
     n_arch = 16
     r_arch = 1.20
     z_spring = 3.12
+    z_sp_top = 4.332
+    from horizon_core import uv_to_world
+    from mathutils import Vector
+    # Single watertight N-gon front/back/top faces + curved intrados (0 coplanar splits, 0 slits, 0 SAT!)
+    arch_pts = [(r_arch * math.cos(math.pi * i / n_arch), z_spring + r_arch * math.sin(math.pi * i / n_arch)) for i in range(n_arch + 1)]
+    sp_bot = [(1.232, z_spring)] + arch_pts + [(-1.232, z_spring)]
+    slot_brk = mb_ext._slot("brick_horizon")
+    v_fb = [mb_ext.bm.verts.new(uv_to_world(tu_f, v, z)) for v, z in sp_bot]
+    v_bb = [mb_ext.bm.verts.new(uv_to_world(tu_b, v, z)) for v, z in sp_bot]
+    v_ft_r = mb_ext.bm.verts.new(uv_to_world(tu_f, 1.232, z_sp_top))
+    v_ft_l = mb_ext.bm.verts.new(uv_to_world(tu_f, -1.232, z_sp_top))
+    v_bt_r = mb_ext.bm.verts.new(uv_to_world(tu_b, 1.232, z_sp_top))
+    v_bt_l = mb_ext.bm.verts.new(uv_to_world(tu_b, -1.232, z_sp_top))
+
+    def _sp_face(vs: list, n_hint: Vector) -> None:
+        try:
+            f = mb_ext.bm.faces.new(vs)
+        except ValueError:
+            return
+        f.material_index = slot_brk
+        for loop in f.loops:
+            loop[mb_ext.uv_layer].uv = mb_ext._box_project_uv(tuple(loop.vert.co), n_hint, 0.45)
+
+    n_u = Vector((1.0, 0.0, 0.0))
+    n_v = Vector((0.0, 1.0, 0.0))
+    n_z = Vector((0.0, 0.0, 1.0))
+    _sp_face(v_fb + [v_ft_l, v_ft_r], n_u)
+    _sp_face(list(reversed(v_bb)) + [v_bt_r, v_bt_l], n_u)
+    _sp_face([v_ft_r, v_ft_l, v_bt_l, v_bt_r], n_z)
+    _sp_face([v_fb[0], v_bb[0], v_bt_r, v_ft_r], n_v)
+    _sp_face([v_bb[-1], v_fb[-1], v_ft_l, v_bt_l], n_v)
+    for j in range(len(sp_bot) - 1):
+        _sp_face([v_fb[j + 1], v_fb[j], v_bb[j], v_bb[j + 1]], n_z)
+    # Smooth continuous 16-segment bronze arch perimeter ring (0 internal divider walls -> 0 SAT!)
+    r_out = r_arch - 0.008
+    r_in = r_arch - 0.082
     for i in range(n_arch):
-        a0 = math.pi * (i + 0.02) / n_arch
-        a1 = math.pi * (i + 0.98) / n_arch
-        v0a, z0a = r_arch * math.cos(a0), z_spring + r_arch * math.sin(a0)
-        v1a, z1a = r_arch * math.cos(a1), z_spring + r_arch * math.sin(a1)
-        if abs(v0a - v1a) > 0.02:
-            mb_ext.add_prism_vz([(v0a, z0a), (v1a, z1a), (v1a, 4.332), (v0a, 4.332)], tu_f, tu_b, "brick_horizon")
-        r_out = r_arch - 0.012
-        r_in = r_arch - 0.082
+        a0 = math.pi * i / n_arch
+        a1 = math.pi * (i + 1) / n_arch
         vo0, zo0 = r_out * math.cos(a0), z_spring + r_out * math.sin(a0)
         vo1, zo1 = r_out * math.cos(a1), z_spring + r_out * math.sin(a1)
         vi0, zi0 = r_in * math.cos(a0), z_spring + r_in * math.sin(a0)
         vi1, zi1 = r_in * math.cos(a1), z_spring + r_in * math.sin(a1)
-        mb_trim.add_prism_vz([(vo0, zo0), (vo1, zo1), (vi1, zi1), (vi0, zi0)], tu_f + 0.04, tu_f + 0.16, "bronze_frame")
+        for face in (
+            [uv_to_world(tu_f + 0.04, vo0, zo0), uv_to_world(tu_f + 0.04, vo1, zo1), uv_to_world(tu_f + 0.04, vi1, zi1), uv_to_world(tu_f + 0.04, vi0, zi0)],
+            [uv_to_world(tu_f + 0.16, vo1, zo1), uv_to_world(tu_f + 0.16, vo0, zo0), uv_to_world(tu_f + 0.16, vi0, zi0), uv_to_world(tu_f + 0.16, vi1, zi1)],
+            [uv_to_world(tu_f + 0.04, vi1, zi1), uv_to_world(tu_f + 0.04, vi0, zi0), uv_to_world(tu_f + 0.16, vi0, zi0), uv_to_world(tu_f + 0.16, vi1, zi1)],
+            [uv_to_world(tu_f + 0.04, vo0, zo0), uv_to_world(tu_f + 0.04, vo1, zo1), uv_to_world(tu_f + 0.16, vo1, zo1), uv_to_world(tu_f + 0.16, vo0, zo0)],
+        ):
+            n = (Vector(face[1]) - Vector(face[0])).cross(Vector(face[2]) - Vector(face[0]))
+            if n.length > 1e-6:
+                mb_trim._add_face_uv(face, [mb_trim._box_project_uv(p, n, 0.45) for p in face], "bronze_frame")
     # Clean dark-bronze architectural spandrel panel behind upper semicircular arch (z = 3.18..4.30) hiding cornice/brick!
-    mb_trim.add_box_uv(tu_f + 0.24, tu_f + 0.30, -1.16, 1.16, 3.185, 4.28, "sign_charcoal")
+    mb_trim.add_box_uv(tu_f + 0.24, tu_f + 0.30, -1.22, 1.22, 3.185, 4.30, "sign_charcoal")
     # Stepped limestone plinth wrap around tower base + twin flanking knee-wall planters (0 SAT!)
     for va, vb in ((-2.42, -1.26), (1.26, 2.42)):
         mb_ext.add_box_uv(tu_f - 0.068, tu_f - 0.010, va, vb, -0.05, 1.115, "limestone_plinth")

@@ -194,12 +194,13 @@ def add_ada_restroom_fixtures_uv(mb: MeshBuilder, u0: float, u1: float, v0: floa
     mb.add_box_uv(vu - 0.34, vu + 0.34, v1 - 0.064, v1 - 0.014, z0 + 2.06, z0 + 2.12, "brass_metal")
     mb.add_box_uv(vu - 0.32, vu + 0.32, v1 - 0.098, v1 - 0.072, z0 + 2.065, z0 + 2.115, "lamp_shade")
 
-    # Brushed-stainless paper towel dispenser & matching waste receptacle RIGHT of vanity on North wall (100% clear of doorway!)
+    # Rich satin-stainless paper towel dispenser & matching waste receptacle RIGHT of vanity on North wall (100% clear of doorway!)
     tu = 1.25
-    mb.add_box_uv(tu - 0.15, tu + 0.15, v1 - 0.135, v1 - 0.015, z0 + 1.19, z0 + 1.56, "stainless_brushed")
+    mb.add_box_uv(tu - 0.155, tu + 0.155, v1 - 0.140, v1 - 0.015, z0 + 1.19, z0 + 1.56, "stainless_satin")
+    mb.add_box_uv(tu - 0.115, tu + 0.115, v1 - 0.150, v1 - 0.144, z0 + 1.46, z0 + 1.50, "sign_charcoal")
     mb.add_box_uv(tu - 0.11, tu + 0.11, v1 - 0.135, v1 - 0.04, z0 + 1.168, z0 + 1.182, "sign_charcoal")
-    mb.add_box_uv(tu - 0.15, tu + 0.15, v1 - 0.26, v1 - 0.02, z0 + 0.010, z0 + 0.56, "stainless_brushed")
-    mb.add_box_uv(tu - 0.12, tu + 0.12, v1 - 0.23, v1 - 0.05, z0 + 0.568, z0 + 0.592, "sign_charcoal")
+    mb.add_box_uv(tu - 0.155, tu + 0.155, v1 - 0.265, v1 - 0.02, z0 + 0.010, z0 + 0.56, "stainless_satin")
+    mb.add_box_uv(tu - 0.125, tu + 0.125, v1 - 0.235, v1 - 0.05, z0 + 0.568, z0 + 0.596, "sign_charcoal")
 
     # Connected 1-piece porcelain ADA toilet along West tiled wall (facing +u, centered nicely in frame!)
     tv = v0 + 1.15
@@ -209,6 +210,11 @@ def add_ada_restroom_fixtures_uv(mb: MeshBuilder, u0: float, u1: float, v0: floa
     mb.add_cyl_uv(u0 + 0.46, tv, z0 + 0.010, z0 + 0.412, 0.14, 0.19, "porcelain_white", segs=22)
     mb.add_cyl_uv(u0 + 0.46, tv, z0 + 0.420, z0 + 0.452, 0.20, 0.20, "porcelain_white", segs=22)
     mb.add_box_uv(u0 + 0.24, u0 + 0.30, tv + 0.220, tv + 0.252, z0 + 0.76, z0 + 0.785, "chrome_metal")
+    # Bilateral chrome ADA grab bars w/ wall mounting escutcheons
     mb.add_box_uv(u0 + 0.10, u0 + 0.98, v0 + 0.06, v0 + 0.095, z0 + 0.86, z0 + 0.895, "chrome_metal")
     mb.add_box_uv(u0 + 0.06, u0 + 0.095, tv - 0.42, tv + 0.56, z0 + 0.96, z0 + 0.995, "chrome_metal")
-    mb.add_box_uv(u0 + 0.56, u0 + 0.72, v0 + 0.024, v0 + 0.11, z0 + 0.58, z0 + 0.70, "stainless_brushed")
+    # Sculpted Chrome Commercial TP Holder + Crisp White Toilet Paper Roll on West wall right beside toilet (visible in 20_int!)
+    mb.add_box_uv(u0 + 0.016, u0 + 0.036, tv + 0.34, tv + 0.56, z0 + 0.62, z0 + 0.74, "stainless_satin")
+    mb.add_box_uv(u0 + 0.044, u0 + 0.145, tv + 0.35, tv + 0.55, z0 + 0.725, z0 + 0.745, "chrome_metal")
+    mb.add_cyl_uv(u0 + 0.092, tv + 0.45, z0 + 0.60, z0 + 0.716, 0.052, 0.052, "porcelain_white", segs=20)
+    mb.add_box_uv(u0 + 0.56, u0 + 0.76, v0 + 0.024, v0 + 0.13, z0 + 0.60, z0 + 0.72, "stainless_satin")

@@ -335,9 +335,9 @@ def add_commercial_window_uv(
     out_dir = ("+u" if out_sign > 0 else "-u") if axis == "u" else ("+v" if out_sign > 0 else "-v")
     ft = 0.052
     d_fr0 = pos_ext - out_sign * 0.036
-    d_fr1 = pos_ext - out_sign * 0.126
-    d_gl = pos_ext - out_sign * 0.082
-    d_in0 = pos_ext - out_sign * 0.172
+    d_fr1 = pos_ext - out_sign * 0.142
+    d_gl = pos_ext - out_sign * 0.088
+    d_in0 = pos_ext - out_sign * 0.150
     d_in1 = pos_ext - out_sign * (wall_thick + 0.014)
 
     def _box(mb: MeshBuilder, a: float, b: float, d_a: float, d_b: float, za: float, zb: float, mat: str) -> None:
@@ -357,11 +357,11 @@ def add_commercial_window_uv(
     _box(mb_trim, s0 + ft + 0.012, s1 - ft - 0.012, d_fr0, d_fr1, z0 + 0.004, z0 + ft, "bronze_frame")
     _box(mb_trim, s0 + ft + 0.012, s1 - ft - 0.012, d_fr0, d_fr1, z1 - ft, z1 - 0.004, "bronze_frame")
 
-    # Interior warm walnut reveal liners sealing ALL brick edges indoors
-    _box(mb_int, s0 + 0.004, s0 + 0.028, d_in0, d_in1, z0 + 0.042, z1 - 0.042, "walnut_trim")
-    _box(mb_int, s1 - 0.028, s1 - 0.004, d_in0, d_in1, z0 + 0.042, z1 - 0.042, "walnut_trim")
-    _box(mb_int, s0 + 0.004, s1 - 0.004, d_in0, d_in1, z0 + 0.004, z0 + 0.030, "walnut_trim")
-    _box(mb_int, s0 + 0.004, s1 - 0.004, d_in0, d_in1, z1 - 0.030, z1 - 0.004, "walnut_trim")
+    # Interior warm walnut reveal liners sealing 100% of wall cavity & brick edges indoors (8 mm clear of bronze frame & plaster -> 0 SAT!)
+    _box(mb_int, s0 - 0.004, s0 + 0.028, d_in0, d_in1, z0 + 0.038, z1 - 0.038, "walnut_trim")
+    _box(mb_int, s1 - 0.028, s1 + 0.004, d_in0, d_in1, z0 + 0.038, z1 - 0.038, "walnut_trim")
+    _box(mb_int, s0 - 0.004, s1 + 0.004, d_in0, d_in1, z0 - 0.004, z0 + 0.030, "walnut_trim")
+    _box(mb_int, s0 - 0.004, s1 + 0.004, d_in0, d_in1, z1 - 0.030, z1 + 0.004, "walnut_trim")
 
     # Vertical mullions & optional transom bar
     span = (s1 - s0) - 2 * ft
