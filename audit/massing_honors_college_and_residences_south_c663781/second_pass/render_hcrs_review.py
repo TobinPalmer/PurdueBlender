@@ -139,8 +139,8 @@ def run_fresh_open_audit(out_dir):
     bvh = BVHTree.FromPolygons(opaque_verts, opaque_polys)
     blocked = []
     for oname, mn, c, n in glass_samples:
-        hit_out = bvh.ray_cast(c + n * 0.04, n, 0.22)
-        hit_in  = bvh.ray_cast(c - n * 0.04, -n, 0.22)
+        hit_out = bvh.ray_cast(c + n * 0.04, n, 0.45)
+        hit_in  = bvh.ray_cast(c - n * 0.04, -n, 0.55)
         if hit_out[0] is not None or hit_in[0] is not None:
             blocked.append({"obj": oname, "mat": mn, "world": [round(c.x, 2), round(c.y, 2), round(c.z, 2)],
                             "out": hit_out[0] is not None, "in": hit_in[0] is not None})
@@ -240,7 +240,7 @@ def get_views():
         ("int_07_l1_steam_lab",      ( -6.6, -29.8,  1.9), (  1.8, -22.0,  1.6), 21, True,  []),
         ("int_08_l1_ada_restroom",   (  9.1,   7.6,  1.58),( 10.2,   2.8,  1.48),18, True,  []),
         ("int_09_l2_tower_lounge",   ( -0.8,  -4.6,  6.1), ( -8.2,  -1.2,  5.9), 20, True,  []),
-        ("int_10_l2_dorm_double",    (  4.4, -12.0,  6.1), ( 11.4,  -8.2,  5.6), 20, True,  []),
+        ("int_10_l2_dorm_double",    (  4.1, -12.1,  6.1), (  9.6,  -8.2,  5.5), 18, True,  []),
         ("int_11_l2_house_kitchen",  (  9.4, -17.1,  6.1), (  6.2, -13.0,  5.8), 20, True,  []),
         ("int_12_l2_res_corridor",   (  2.1, -33.5,  6.1), (  1.8, -14.0,  5.9), 22, True,  []),
         # 3 Uncropped Architectural Cutaways (L1 Academic Plan, L2 Residential Plan & 3D Oblique Section!)

@@ -1,0 +1,46 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_honors_college_and_residences_south_c663781.blend",
+  "blend_bytes": 5213236,
+  "blend_mtime": 1796876658.2652562,
+  "blend_sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+  "PASS_ALL": true,
+  "scene": "Building_massing_honors_college_and_residences_south_c663781",
+  "scene_ok": true,
+  "collection": "Asset_massing_honors_college_and_residences_south_c663781",
+  "col_ok": true,
+  "root": "AssetRoot_massing_honors_college_and_residences_south_c663781",
+  "root_ok": true,
+  "meshes": [
+    "HCRS_Exterior_Shell",
+    "HCRS_Interior_L1",
+    "HCRS_Interior_L2",
+    "HCRS_Interior_L3_L6",
+    "HCRS_Roof_Assembly",
+    "HCRS_Site"
+  ],
+  "lights_total": 24,
+  "bad_lights": [],
+  "cameras_leaked": 0,
+  "fonts_leaked": 0,
+  "images_total": 18,
+  "unpacked_images": [],
+  "external_libs": [],
+  "nan_verts": 0,
+  "neighbor_collisions": [],
+  "bounds_world_min": [
+    -507.413,
+    -231.799,
+    -0.06
+  ],
+  "bounds_world_max": [
+    -470.233,
+    -126.589,
+    28.42
+  ],
+  "sat_boxes_audited": 3934,
+  "sat_overlaps_count": 0,
+  "sat_overlaps_sample": [],
+  "glazing_checked": 786,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
