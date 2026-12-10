@@ -1,0 +1,59 @@
+{
+  "sha256": "373e290f542a2e0772938f5c6ebed2fbf38b0c49e7b3d48f5825075ac6dec60a",
+  "file_bytes": 2054731,
+  "scenes": [
+    "Building_phi_kappa_psi_fid856"
+  ],
+  "collections": [
+    "Asset_phi_kappa_psi_fid856"
+  ],
+  "counts": {
+    "meshes": 7,
+    "lights": 26,
+    "empties": 1,
+    "materials": 51,
+    "images": 3,
+    "polys": 41425,
+    "tris": 79408
+  },
+  "stray_objects": [],
+  "font_datablocks": 0,
+  "curve_datablocks": 0,
+  "massing_datablocks": [],
+  "camera_visible_lights": [],
+  "non_portable_image_paths": [],
+  "flat_2node_materials": [],
+  "obj_coord_tex_brick": [],
+  "wave_wood_shaders": [],
+  "bounds_min": [
+    -19.3718,
+    -15.3803,
+    0.0
+  ],
+  "bounds_max": [
+    18.5444,
+    15.9019,
+    17.69
+  ],
+  "non_manifold_edges": 0,
+  "total_shells": 5351,
+  "inverted_shells": 0,
+  "mirrored_img_uvs_count": 0,
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "sky_leaks_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0,
+    "total": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0,
+    "total": 0,
+    "samples": []
+  }
+}
