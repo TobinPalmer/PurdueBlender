@@ -152,7 +152,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Northwest Chiller Plant | [northwest_chiller_plant.blend](buildings/northwest_chiller_plant.blend) | 572 |
 | Physics Building | [physics_building_phys_3bf42f3.blend](buildings/physics_building_phys_3bf42f3.blend) | 319 |
 | Ray W. Herrick Laboratories | [ray_w_herrick_laboratories.blend](buildings/ray_w_herrick_laboratories.blend) | 80 |
-| Redeemer Lutheran Church | [massing_redeemer_lutheran_church_2e5ce2f.blend](buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | 1 |
+| Redeemer Lutheran Church | [redeemer_lutheran_church_2e5ce2f.blend](buildings/redeemer_lutheran_church_2e5ce2f.blend) | 26 |
 
 SAMARA has been upgraded to 10.0/10.0 exterior + interior and renamed from `massing_samara_f6b8e61.blend` to `samara_f6b8e61.blend` (campus-world coordinates preserved). Its second-pass verification record is in [`audit/samara_f6b8e61/second_pass/review_r02/result.json`](../audit/samara_f6b8e61/second_pass/review_r02/result.json) (legacy first-pass archive in [SAMARA evidence record](../audit/samara/EVIDENCE.md)).
 

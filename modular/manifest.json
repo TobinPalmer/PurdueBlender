@@ -137625,44 +137625,69 @@
       "master_visibility": "superseded by detailed ray_w_herrick_laboratories"
     },
     {
-      "id": "massing_redeemer_lutheran_church_2e5ce2f",
-      "kind": "massing",
-      "file": "buildings/massing_redeemer_lutheran_church_2e5ce2f.blend",
-      "collection": "Asset_massing_redeemer_lutheran_church_2e5ce2f",
-      "scene": "Building_massing_redeemer_lutheran_church_2e5ce2f",
+      "id": "redeemer_lutheran_church_2e5ce2f",
+      "kind": "detailed_world",
+      "file": "buildings/redeemer_lutheran_church_2e5ce2f.blend",
+      "collection": "Asset_redeemer_lutheran_church_2e5ce2f",
+      "scene": "Building_redeemer_lutheran_church_2e5ce2f",
       "objects": [
-        "Redeemer Lutheran Church"
+        "AssetRoot_redeemer_lutheran_church_2e5ce2f",
+        "RLC_Ext_Shell",
+        "RLC_Ext_Roof_Trim",
+        "RLC_Ext_Glazing_Doors",
+        "RLC_Int_Structure",
+        "RLC_Int_Sanctuary_Furnishings",
+        "RLC_Int_Wings_Furnishings",
+        "RLC_Light_Sanc_00",
+        "RLC_Light_Sanc_01",
+        "RLC_Light_Sanc_02",
+        "RLC_Light_Sanc_03",
+        "RLC_Light_Sanc_04",
+        "RLC_Light_Sanc_05",
+        "RLC_Light_Sanc_06",
+        "RLC_Light_Sanc_07",
+        "RLC_Light_Fellowship1_08",
+        "RLC_Light_Fellowship2_09",
+        "RLC_Light_Kitchen_10",
+        "RLC_Light_EFL_11",
+        "RLC_Light_Preschool_12",
+        "RLC_Light_Office_13",
+        "RLC_Light_Restroom_1_14",
+        "RLC_Light_Restroom_2_15",
+        "RLC_Light_Corridor_16",
+        "RLC_Light_Sacristy_17",
+        "RLC_Light_Mech_18"
       ],
-      "object_count": 1,
+      "object_count": 26,
       "bounds_world_m": [
         [
-          -25.918121337890625,
-          7.251306533813477
+          -25.970612,
+          7.294704
         ],
         [
-          2067.786865234375,
-          2112.080810546875
+          2065.107666,
+          2112.908447
         ],
         [
-          0.0,
-          16.0
+          -0.024665,
+          8.175928
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -25.918121337890625,
-          7.251306533813477
+          -25.970612,
+          7.294704
         ],
         [
-          2067.786865234375,
-          2112.080810546875
+          2065.107666,
+          2112.908447
         ],
         [
-          0.0,
-          16.0
+          -0.024665,
+          8.175928
         ]
       ],
-      "accuracy_status": "unverified; see ../audit/master_building_audit.json",
+      "accuracy_status": "second_pass_verified_10_of_10",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -137677,7 +137702,8 @@
           0.0,
           16.0
         ]
-      ]
+      ],
+      "independent_grade_file": "../audit/redeemer_lutheran_church_2e5ce2f/second_pass/review_r03/result.json"
     },
     {
       "id": "massing_riverside_covenannt_church_3a60684",

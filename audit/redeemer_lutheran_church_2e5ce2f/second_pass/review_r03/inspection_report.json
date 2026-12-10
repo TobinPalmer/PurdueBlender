@@ -1,0 +1,114 @@
+{
+  "building_id": "redeemer_lutheran_church_2e5ce2f",
+  "revision": "revision_r03",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/redeemer_lutheran_church_2e5ce2f.blend",
+  "asset_sha256": "57776b7cbc6099c808405f7eac9fa80213cec77aca1b7307d77e223b1480c199",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -25.9706,
+      7.2947
+    ],
+    "y": [
+      2065.1077,
+      2112.9084
+    ],
+    "z": [
+      -0.0247,
+      8.1759
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_redeemer_lutheran_church_2e5ce2f"
+    ],
+    "collections": [
+      "Asset_redeemer_lutheran_church_2e5ce2f"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "redeemer_antependium_purple.png",
+      "redeemer_liturgical_banners.png",
+      "redeemer_luther_rose.png",
+      "redeemer_stained_glass_gable.png",
+      "redeemer_stained_glass_side.png"
+    ],
+    "bad_lights": [],
+    "lights_count": 19,
+    "mesh_count": 6,
+    "mesh_names": [
+      "RLC_Ext_Glazing_Doors",
+      "RLC_Ext_Roof_Trim",
+      "RLC_Ext_Shell",
+      "RLC_Int_Sanctuary_Furnishings",
+      "RLC_Int_Structure",
+      "RLC_Int_Wings_Furnishings"
+    ],
+    "total_verts": 32762
+  },
+  "materials_total": 66,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 53205,
+    "elapsed_s": 0.21,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 124,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 102,
+          "samples": []
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 124,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 102,
+          "samples": []
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 2895,
+    "inverted_total": 0,
+    "non_manifold_edges": 639,
+    "samples": []
+  },
+  "floating": {
+    "floating_gt_18mm": 0,
+    "floating_gt_25mm": 0,
+    "samples_18mm": []
+  },
+  "sky_and_seam": {
+    "direct_sky_leaks_count": 0,
+    "direct_sky_leaks": [],
+    "nw_v17_exterior_brick_hits": 0
+  }
+}

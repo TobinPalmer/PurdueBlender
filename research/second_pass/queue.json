@@ -9716,11 +9716,11 @@
     },
     {
       "name": "Redeemer Lutheran Church",
-      "asset": "modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/redeemer_lutheran_church/independent_grade_kyle.json); master sync and fresh-open placement PASS 2026-10-27",
-      "status": "Finished; linked-library sync and fresh-open placement verification PASS 2026-10-27; model-specific uncertainty remains documented in its evidence record",
-      "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+      "asset": "modular/buildings/redeemer_lutheran_church_2e5ce2f.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r03)](audit/redeemer_lutheran_church_2e5ce2f/second_pass/review_r03/result.json) \u00b7 [Gallery](finished_buildings/redeemer_lutheran_church_2e5ce2f/)",
+      "status": "Finished",
+      "building_id": "redeemer_lutheran_church_2e5ce2f",
       "old_rank": 87,
       "old_grade": 8.0,
       "importance": 2,
@@ -9757,8 +9757,8 @@
       "prominence_points": 5.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/redeemer_lutheran_church_2e5ce2f/README.md",
       "rank": 198
     },
     {

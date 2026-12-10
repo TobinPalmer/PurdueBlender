@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **132 / 232 buildings verified 10/10 (100 remaining).** Tobin: **107 / 143** (36 remaining, incl. user-handled R1 WALC). Tobin Mac: **21 / 48** (27 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **133 / 232 buildings verified 10/10 (99 remaining).** Tobin: **107 / 143** (36 remaining, incl. user-handled R1 WALC). Tobin Mac: **22 / 48** (26 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **107** | **36** | 74.8% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **21** | **27** | 43.8% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **22** | **26** | 45.8% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **132** | **100** | **56.9%** |
+| **All campus buildings** | **232** | **133** | **99** | **57.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -237,7 +237,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841601_7ae6159/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841601_7ae6159/) |
 | 196 | [Faith West Community Center](modular/buildings/faith_west_community_center_84aa829.blend) | Tobin Mac | **[10.0/10 (r03)](audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/faith_west_community_center_84aa829/) |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | **[10.0/10 (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/) |
-| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | [10.0/10 ext · 9.7/10 int (r02)](audit/massing_redeemer_lutheran_church_2e5ce2f/second_pass/review_r02/result.json) |
+| 198 | [Redeemer Lutheran Church](modular/buildings/redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | **[10.0/10 (r03)](audit/redeemer_lutheran_church_2e5ce2f/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/redeemer_lutheran_church_2e5ce2f/) |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301841330_f58ae87/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841330_f58ae87/) |
 | 200 | [Alpha Phi](modular/buildings/house_301841331_735e92f.blend) | Tobin Mac | **[10.0/10 (r02)](audit/house_301841331_735e92f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841331_735e92f/) |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | **[10.0/10 (r02)](audit/massing_3rd_and_west_ffa3d05/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_3rd_and_west_ffa3d05/) |
@@ -491,7 +491,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | world | Pending | — |
 | 196 | [Faith West Community Center](modular/buildings/faith_west_community_center_84aa829.blend) | Tobin | world | Pending | location proxy |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | local (`-1325.0, -1229.5`) | Pending | — |
-| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin | world | Pending | location proxy |
+| 198 | [Redeemer Lutheran Church](modular/buildings/redeemer_lutheran_church_2e5ce2f.blend) | Tobin | world | Pending | location proxy |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | world | Pending | — |
 | 200 | [Alpha Phi](modular/buildings/house_301841331_735e92f.blend) | Tobin | world | Pending | — |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | world | Pending | location proxy |
