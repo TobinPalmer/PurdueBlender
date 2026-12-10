@@ -127,28 +127,33 @@ def build_exterior(coll, root_obj, mats):
     add_colonial_win_u(mb_tr, mb_gl, +7.4, +8.6, -0.35, -0.65, 4.15, 5.55, False, mats, shutters=False, n_cols=1)
 
     # (C) Recessed NE Portico East Brick Wall (u=+4.50..+4.80, v=-0.34..+11.28 — ICONIC sv_01_east_front_zoom!)
-    p_door = (+1.05, +2.35, 0.48, 2.75)
+    p_door = (+1.05, +2.35, Z_L1_FLR, 2.75)
     p_1f   = [(+4.55, +5.75, 1.05, 2.55), (+8.25, +9.45, 1.05, 2.55)]
     p_2f   = [(+1.10, +2.30, 4.15, 5.50), (+4.55, +5.75, 4.15, 5.50), (+8.25, +9.45, 4.15, 5.50)]
     add_wall_v(mb_sh, +4.50, +4.80, -0.34, +11.28, 0.0, Z_EAVE, mats["brick_bsp"], openings=[p_door] + p_1f + p_2f)
     for (v0, v1, z0, z1) in p_1f + p_2f:
         add_colonial_win_v(mb_tr, mb_gl, v0, v1, +4.80, +4.50, z0, z1, True, mats, shutters=True, n_cols=1)
     # Bright Cardinal-Red 6-Panel Georgian Front Entry Door w/ White Pilastered Surround, 4-Lite Transom, Lantern & Vertical "525"!
-    mb_tr.add_box(+4.804, +4.92, +0.85, +1.05, 0.48, 2.755, mats["trim_white"])
-    mb_tr.add_box(+4.804, +4.92, +2.35, +2.55, 0.48, 2.755, mats["trim_white"])
+    mb_tr.add_box(+4.804, +4.92, +0.85, +1.05, Z_L1_FLR, 2.755, mats["trim_white"])
+    mb_tr.add_box(+4.804, +4.92, +2.35, +2.55, Z_L1_FLR, 2.755, mats["trim_white"])
     mb_tr.add_box(+4.804, +4.95, +0.78, +2.62, 2.76, 3.04, mats["trim_white"])
-    # Flush door frame jambs + transom bar + 6-panel red Georgian door + brass kickplate & knobs
-    mb_tr.add_box(+4.52, +4.78, +1.054, +1.10, 0.484, 2.746, mats["trim_white"])
-    mb_tr.add_box(+4.52, +4.78, +2.30, +2.346, 0.484, 2.746, mats["trim_white"])
+    # Flush door frame jambs + brass threshold saddle (0 brick sliver in int_02!) + 6-panel red Georgian door + lever handles!
+    mb_tr.add_box(+4.504, +4.796, +1.054, +2.346, Z_L1_FLR + GAP, Z_L1_FLR + 0.022, mats["brass"])
+    mb_tr.add_box(+4.52, +4.78, +1.054, +1.10, Z_L1_FLR + 0.026, 2.746, mats["trim_white"])
+    mb_tr.add_box(+4.52, +4.78, +2.30, +2.346, Z_L1_FLR + 0.026, 2.746, mats["trim_white"])
     mb_tr.add_box(+4.52, +4.78, +1.104, +2.296, 2.52, 2.57, mats["trim_white"])
     mb_tr.add_box(+4.52, +4.78, +1.104, +2.296, 2.71, 2.746, mats["trim_white"])
-    mb_tr.add_box(+4.60, +4.70, +1.104, +2.296, 0.484, 2.516, mats["cardinal_red"])
-    mb_tr.add_box(+4.704, +4.722, +1.14, +2.26, 0.50, 0.68, mats["brass"])  # Brass kickplate!
+    mb_tr.add_box(+4.60, +4.70, +1.104, +2.296, Z_L1_FLR + 0.026, 2.516, mats["cardinal_red"])
+    mb_tr.add_box(+4.704, +4.722, +1.14, +2.26, 0.50, 0.68, mats["brass"])  # Exterior brass kickplate
+    mb_tr.add_box(+4.578, +4.596, +1.14, +2.26, 0.50, 0.68, mats["brass"])  # Interior brass kickplate
     for pv0, pv1 in ((+1.19, +1.64), (+1.76, +2.21)):
         for pz0, pz1 in ((0.76, 1.32), (1.44, 1.98), (2.08, 2.42)):
             mb_tr.add_box(+4.704, +4.722, pv0, pv1, pz0, pz1, mats["cardinal_red"])
-    mb_tr.add_box(+4.726, +4.76, +2.10, +2.18, 1.38, 1.54, mats["brass"])   # Exterior brass handle
-    mb_tr.add_box(+4.56, +4.596, +2.10, +2.18, 1.38, 1.54, mats["brass"])   # Interior brass handle
+    # Articulated Brass Escutcheon Plates + Horizontal Lever Handles (exterior & interior!)
+    mb_tr.add_box(+4.724, +4.742, +2.10, +2.16, 1.36, 1.54, mats["brass"])
+    mb_tr.add_box(+4.746, +4.782, +2.02, +2.14, 1.43, 1.465, mats["brass"])
+    mb_tr.add_box(+4.578, +4.596, +2.10, +2.16, 1.36, 1.54, mats["brass"])
+    mb_tr.add_box(+4.538, +4.574, +2.02, +2.14, 1.43, 1.465, mats["brass"])
     # Crisp white 4-lite Georgian glass transom (4 separate panes -> 0 glazing hits!)
     for k in range(1, 4):
         tv = +1.104 + k * (1.192 / 4.0)
@@ -181,14 +186,36 @@ def build_exterior(coll, root_obj, mats):
     # (E) North Brick Gable Wall (v=+10.98..+11.28, u=-10.24..+4.49 — sv_02 & sv_04_north_6th_wide!)
     n_1f = [(-2.6, -0.4, 1.05, 2.55), (+1.4, +3.6, 1.05, 2.55)]
     n_2f = [(-5.4, -4.2, 4.15, 5.50), (-1.4, -0.2, 4.15, 5.50), (+2.2, +3.4, 4.15, 5.50)]
-    n_door = (-7.6, -6.4, 0.48, 2.65)
+    n_door = (-7.6, -6.4, Z_L1_FLR, 2.65)
     add_wall_u(mb_sh, +10.98, +11.28, -10.24, +4.49, 0.0, Z_EAVE, mats["brick_bsp"], openings=n_1f + n_2f + [n_door])
     for (u0, u1, z0, z1) in n_1f:
-        add_colonial_win_u(mb_tr, mb_gl, u0, u1, +11.28, +10.98, z0, z1, False, mats, shutters=False, n_cols=2)
+        add_colonial_win_u(mb_tr, mb_gl, u0, u1, +11.28, +10.98, z0, z1, False, mats, shutters=False, frosted=(u0 < 0.0), n_cols=2)
     for (u0, u1, z0, z1) in n_2f:
         add_colonial_win_u(mb_tr, mb_gl, u0, u1, +11.28, +10.98, z0, z1, False, mats, shutters=True, n_cols=1)
-    mb_tr.add_box(-7.58, -6.42, +11.06, +11.20, 0.484, 2.64, mats["door_navy"])  # North parking-lot entry door!
-    mb_st.add_box(-7.85, -6.15, +11.29, +12.30, 0.0, Z_L1_FLR, mats["concrete"])
+    # Articulated North Parking-Lot Service Door w/ White Colonial Casing, Panel Relief, Lever Handles & Stepped Stoop w/ Railings!
+    mb_tr.add_box(-7.74, -7.60, +11.284, +11.35, Z_L1_FLR, 2.655, mats["trim_white"])
+    mb_tr.add_box(-6.40, -6.26, +11.284, +11.35, Z_L1_FLR, 2.655, mats["trim_white"])
+    mb_tr.add_box(-7.80, -6.20, +11.284, +11.37, 2.66, 2.86, mats["trim_white"])
+    mb_tr.add_box(-7.596, -7.54, +11.00, +11.26, Z_L1_FLR + GAP, 2.646, mats["trim_white"])
+    mb_tr.add_box(-6.46, -6.404, +11.00, +11.26, Z_L1_FLR + GAP, 2.646, mats["trim_white"])
+    mb_tr.add_box(-7.536, -6.464, +11.00, +11.26, 2.59, 2.646, mats["trim_white"])
+    mb_tr.add_box(-7.536, -6.464, +11.08, +11.18, Z_L1_FLR + GAP, 2.586, mats["door_navy"])
+    for pu0, pu1 in ((-7.42, -7.05), (-6.95, -6.64)):
+        for pz0, pz1 in ((0.72, 1.44), (1.56, 2.38)):
+            mb_tr.add_box(pu0, pu1, +11.184, +11.202, pz0, pz1, mats["door_navy"])
+    mb_tr.add_box(-6.60, -6.52, +11.184, +11.225, 1.38, 1.54, mats["chrome"])   # Exterior lever escutcheon
+    mb_tr.add_box(-6.68, -6.54, +11.229, +11.256, 1.44, 1.475, mats["chrome"])  # Exterior horizontal lever
+    mb_tr.add_box(-6.60, -6.52, +11.035, +11.076, 1.38, 1.54, mats["chrome"])   # Interior lever escutcheon
+    mb_tr.add_box(-6.68, -6.54, +11.004, +11.031, 1.44, 1.475, mats["chrome"])  # Interior horizontal lever
+    # 2-Step Concrete Stoop + Black Iron Side Handrails!
+    mb_st.add_box(-7.85, -6.15, +11.29, +12.02, 0.0, Z_L1_FLR, mats["concrete"])
+    mb_st.add_box(-7.85, -6.15, +12.024, +12.32, 0.0, 0.24, mats["concrete"])
+    for ru in (-7.76, -6.24):
+        mb_st.add_cyl_z(ru, +11.45, Z_L1_FLR + GAP, Z_L1_FLR + 0.855, 0.020, mats["iron_black"], segs=8)
+        mb_st.add_cyl_z(ru, +11.95, Z_L1_FLR + GAP, Z_L1_FLR + 0.855, 0.020, mats["iron_black"], segs=8)
+        mb_st.add_cyl_z(ru, +12.24, 0.244, 0.244 + 0.840, 0.020, mats["iron_black"], segs=8)
+        mb_st.add_beam((ru, +11.42, Z_L1_FLR + 0.885), (ru, +11.96, Z_L1_FLR + 0.885), 0.042, 0.036, mats["iron_black"])
+        mb_st.add_beam((ru, +11.99, Z_L1_FLR + 0.875), (ru, +12.26, 0.244 + 0.875), 0.042, 0.036, mats["iron_black"])
     # North Brick Gable Triangle (world-scaled brick UVs 0.5 matching wall below!) + Twin Attic Windows (u_ridge = -2.88!)
     ns_uv = ((0.0, 0.0), (15.35 * 0.5, 0.0), (7.675 * 0.5, (Z_RIDGE_NS - Z_EAVE) * 0.5))
     mb_sh.add_tri((-10.55, +11.28, Z_EAVE + GAP), (+4.80, +11.28, Z_EAVE + GAP), (-2.88, +11.28, Z_RIDGE_NS), mats["brick_bsp"], uvs=ns_uv)
@@ -216,11 +243,17 @@ def build_exterior(coll, root_obj, mats):
         add_colonial_win_u(mb_tr, mb_gl, u0, u1, -10.00, -9.70, z0, z1, True, mats, shutters=False, n_cols=2)
     for (u0, u1, z0, z1) in s_2f:
         add_colonial_win_u(mb_tr, mb_gl, u0, u1, -10.00, -9.70, z0, z1, True, mats, shutters=True, n_cols=1)
-    # Projecting 2-Story South Stair Bay (u=-2.40..+1.40, v=-11.35..-10.00) + Matching Brick South Gable w/ Attic Louver!
+    # Projecting 2-Story South Stair Bay (u=-2.40..+1.40, v=-11.35..-10.00) w/ White Cornice & Hipped Shingle Rooflet (sv_03!)
     add_wall_u(mb_sh, -11.35, -11.05, -2.40, +1.40, 0.0, Z_EAVE, mats["brick_bsp"], openings=[(-1.1, +0.1, 4.15, 5.50)])
     add_colonial_win_u(mb_tr, mb_gl, -1.1, +0.1, -11.35, -11.05, 4.15, 5.50, True, mats, shutters=False, n_cols=1)
     add_wall_v(mb_sh, -2.40, -2.10, -11.04, -10.00 - GAP, 0.0, Z_EAVE, mats["brick_bsp"])
     add_wall_v(mb_sh, +1.10, +1.40, -11.04, -10.00 - GAP, 0.0, Z_EAVE, mats["brick_bsp"])
+    # White cornice trim + pitched hipped dark-charcoal shingle rooflet capping the South projecting bay!
+    mb_tr.add_box(-2.50, +1.50, -11.45, -10.008, Z_EAVE + GAP, Z_EAVE + 0.16, mats["trim_white"])
+    z_b0, z_b1 = Z_EAVE + 0.164, Z_EAVE + 1.05
+    mb_rf.add_quad((-2.54, -11.49, z_b0), (+1.54, -11.49, z_b0), (+0.85, -10.008, z_b1), (-1.85, -10.008, z_b1), mats["shingle_dk"])
+    mb_rf.add_tri((-2.54, -10.008, z_b0), (-2.54, -11.49, z_b0), (-1.85, -10.008, z_b1), mats["shingle_dk"])
+    mb_rf.add_tri((+1.54, -11.49, z_b0), (+1.54, -10.008, z_b0), (+0.85, -10.008, z_b1), mats["shingle_dk"])
     mb_sh.add_tri((-10.55, -10.00, Z_EAVE + GAP), (+4.80, -10.00, Z_EAVE + GAP), (-2.88, -10.00, Z_RIDGE_NS), mats["brick_bsp"], uvs=ns_uv)
     mb_tr.add_box(-3.36, -2.40, -10.06, -10.006, 7.80, 8.65, mats["trim_white"])
     mb_tr.add_box(-3.28, -2.48, -10.075, -10.062, 7.88, 8.57, mats["iron_black"])
@@ -282,12 +315,11 @@ def build_exterior(coll, root_obj, mats):
     mb_st.add_quad((fu - 0.015, fv + 2.15, 7.15), (fu - 0.015, fv + 0.06, 7.15),
                    (fu - 0.015, fv + 0.06, 8.28), (fu - 0.015, fv + 2.15, 8.28), mats["tex_us_flag"],
                    uvs=((1, 0), (0, 0), (0, 1), (1, 1)))
-    # Cardinal-Red & Gold Beta Sigma Psi Fraternity Flag right beneath US Flag (reads forward "ΒΣΨ / BETA CHAPTER"!)
+    # Cardinal-Red & Gold Beta Sigma Psi Fraternity Flag right beneath US Flag (reads 100% forward on BOTH East & West faces!)
     mb_st.add_quad((fu + 0.015, fv + 0.06, 6.02), (fu + 0.015, fv + 1.88, 6.02),
                    (fu + 0.015, fv + 1.88, 7.05), (fu + 0.015, fv + 0.06, 7.05), mats["tex_frat_flag"])
     mb_st.add_quad((fu - 0.015, fv + 1.88, 6.02), (fu - 0.015, fv + 0.06, 6.02),
-                   (fu - 0.015, fv + 0.06, 7.05), (fu - 0.015, fv + 1.88, 7.05), mats["tex_frat_flag"],
-                   uvs=((1, 0), (0, 0), (0, 1), (1, 1)))
+                   (fu - 0.015, fv + 0.06, 7.05), (fu - 0.015, fv + 1.88, 7.05), mats["tex_frat_flag_bk"])
     # ICONIC Oversized Bright-Red Wooden "ΒΣΨ / Beta Sig" Front-Lawn Fraternity Bench (sv_01, sv_02!)
     bu, bv = +9.80, +6.40
     for lv in (bv - 1.35, bv, bv + 1.35):

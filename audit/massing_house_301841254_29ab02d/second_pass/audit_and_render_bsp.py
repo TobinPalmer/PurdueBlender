@@ -166,7 +166,7 @@ def run_fresh_audit(out_dir: Path):
         "bounds_match_gis_fid793_world": bounds_ok,
         "zero_neighbor_collisions": (len(nbr_hits) == 0),
         "lights_all_invisible_area": (len(lights) >= 14 and len(bad_lights) == 0),
-        "images_all_packed": (len(bpy.data.images) == 18 and len(unpacked_imgs) == 0),
+        "images_all_packed": (len(bpy.data.images) == 19 and len(unpacked_imgs) == 0),
         "zero_leaks": (len(cameras) == 0 and len(fonts) == 0 and len(strays) == 0 and len(unparented) == 0 and len(bpy.data.libraries) == 0),
         "zero_sat_overlaps": (len(sat_hits) == 0),
         "zero_blocked_glazing": (len(blocked_glazing) == 0),
@@ -287,7 +287,7 @@ def render_suite(out_dir: Path):
     int_shots = [
         ("int_01_foyer_heritage.png",      (+3.8,  +1.4,   1.95), (-2.0, +4.0,  1.85), 20.0, None),
         ("int_02_foyer_staircase.png",     (-1.2,  +1.4,   2.05), (+2.8, +5.8,  2.10), 20.0, None),
-        ("int_03_great_room_fireplace.png",(+8.6,  -5.2,   1.90), (+1.8, -5.2,  1.75), 20.0, None),
+        ("int_03_great_room_fireplace.png",(+6.1,  -5.2,   1.85), (+1.8, -5.2,  1.68), 20.0, None),
         ("int_04_great_room_piano.png",    (+3.2,  -8.4,   1.90), (+9.5, -4.8,  1.35), 20.0, None),
         ("int_05_dining_hall.png",         (-8.8,  -5.2,   1.95), (+1.0, -5.2,  1.70), 20.0, None),
         ("int_06_commercial_kitchen.png",  (-9.1,  +2.4,   2.05), (-3.0, +6.6,  1.45), 20.0, None),
@@ -314,8 +314,8 @@ def render_suite(out_dir: Path):
     scene.cycles.samples = 36
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.14
     for fname, z_cut, loc, tgt, ortho in [
-        ("plan_01_cutaway_l1.png", 2.85, (+22.0, +16.0, 34.0), (+1.0, +0.5, 1.5), 42.0),
-        ("plan_02_cutaway_l2.png", 5.85, (+22.0, +16.0, 36.0), (+1.0, +0.5, 4.5), 42.0),
+        ("plan_01_cutaway_l1.png", 2.45, (+22.0, +16.0, 34.0), (+1.0, +0.5, 1.5), 42.0),
+        ("plan_02_cutaway_l2.png", 5.20, (+22.0, +16.0, 36.0), (+1.0, +0.5, 4.5), 42.0),
         ("plan_03_cutaway_l3.png", 8.35, (+20.0, +16.0, 36.0), (-2.5, +0.5, 7.0), 34.0),
     ]:
         _apply_cutaway(coll, z_cut=z_cut); _point_cam_uv(cam_obj, loc, tgt, 35.0, ortho)

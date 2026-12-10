@@ -451,7 +451,7 @@ def build_materials():
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         return m
 
-    def make_brick(name, col1, col2, mort, scale, bw, rh, rough=0.86, bump=0.42, offset=0.5, coat=0.0, map_scale=1.0, mort_sz=0.016):
+    def make_brick(name, col1, col2, mort, scale, bw, rh, rough=0.86, bump=0.42, offset=0.5, coat=0.0, map_scale=1.0, mort_sz=0.016, spec=None):
         m = bpy.data.materials.new(name); m.use_nodes = True
         nt = m.node_tree; nt.nodes.clear()
         out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
@@ -466,15 +466,17 @@ def build_materials():
             nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
         bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = 0.010
         nt.links.new(brk.outputs["Fac"], bp.inputs["Height"]); bsdf.inputs["Roughness"].default_value = rough
+        if spec is not None and "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = spec
         if coat > 0: bsdf.inputs["Coat Weight"].default_value = coat
         nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         return m
 
-    # 1. Calibrated Deep Colonial Red-Brown Brick, Retaining Wall Brick, Matte Charcoal Shingles & Interior Tiles!
-    mats["brick_bsp"]   = make_brick("BSP_Brick_Colonial", (0.115, 0.030, 0.018), (0.062, 0.017, 0.010), (0.24, 0.21, 0.18), 3.4, 0.52, 0.18, 0.89, 0.48, 0.5, 0.0, 2.2, 0.016)
-    mats["brick_wall"]  = make_brick("BSP_Retaining_Brick",(0.110, 0.032, 0.020), (0.060, 0.018, 0.011), (0.21, 0.19, 0.17), 3.6, 0.50, 0.20, 0.90, 0.48, 0.5, 0.0, 2.0, 0.018)
-    mats["shingle_dk"]  = make_brick("BSP_Roof_Shingle",   (0.028, 0.030, 0.036), (0.018, 0.020, 0.025), (0.011, 0.012, 0.015), 6.0, 0.65, 0.28, 0.95, 0.36, 0.5, 0.0, 2.4, 0.014)
+    # 1. Calibrated Deep Warm Colonial Red-Brown Brick (low matte specular -> zero sunlit dusty-pink washout!), Charcoal Shingles & Tiles!
+    mats["brick_bsp"]   = make_brick("BSP_Brick_Colonial", (0.145, 0.024, 0.012), (0.078, 0.013, 0.007), (0.20, 0.175, 0.15), 3.4, 0.52, 0.18, 0.92, 0.50, 0.5, 0.0, 2.2, 0.015, spec=0.12)
+    mats["brick_wall"]  = make_brick("BSP_Retaining_Brick",(0.125, 0.025, 0.014), (0.068, 0.014, 0.008), (0.19, 0.17, 0.15), 3.6, 0.50, 0.20, 0.92, 0.50, 0.5, 0.0, 2.0, 0.016, spec=0.12)
+    mats["shingle_dk"]  = make_brick("BSP_Roof_Shingle",   (0.026, 0.028, 0.034), (0.017, 0.019, 0.024), (0.011, 0.012, 0.015), 6.0, 0.65, 0.28, 0.96, 0.36, 0.5, 0.0, 2.4, 0.014, spec=0.10)
     mats["oak_floor"]   = make_brick("BSP_Oak_FloorPlank", (0.34, 0.195, 0.092), (0.26, 0.145, 0.066), (0.11, 0.064, 0.032), 1.8, 2.20, 0.18, 0.34, 0.10, 0.42, 0.24, 1.0, 0.009)
     mats["tile_floor"]  = make_brick("BSP_Floor_Tile",     (0.84, 0.83, 0.81), (0.79, 0.78, 0.76), (0.34, 0.35, 0.37), 2.8, 0.5, 0.5, 0.24, 0.22, 0.0, 0.28)
     mats["subway_tile"] = make_brick("BSP_Subway_Tile",    (0.90, 0.90, 0.88), (0.85, 0.85, 0.83), (0.32, 0.33, 0.36), 5.5, 1.0, 0.48, 0.22, 0.22, 0.5, 0.30)
@@ -535,7 +537,7 @@ def build_materials():
     mats["brass"]        = make_pbr("BSP_Gold_Brass",      (0.76, 0.59, 0.22), rough=0.22, metal=0.92)
     mats["iron_black"]   = make_pbr("BSP_Iron_Black",      (0.05, 0.052, 0.056), rough=0.34, metal=0.84)
     mats["soot_dark"]    = make_pbr("BSP_Firebox_Soot",    (0.025, 0.024, 0.024), rough=0.96)
-    mats["fire_glow"]    = make_pbr("BSP_Ember_Glow",      (1.00, 0.42, 0.06), rough=0.40, emit=4.5)
+    mats["fire_glow"]    = make_pbr("BSP_Ember_Glow",      (1.00, 0.22, 0.02), rough=0.55, emit=3.2)
     mats["bed_white"]    = make_pbr("BSP_Bedding_White",   (0.90, 0.89, 0.86), rough=0.84)
     mats["led_warm"]     = make_pbr("BSP_LED_Warm",        (0.99, 0.95, 0.86), rough=0.20, emit=2.8)
     mats["led_cool"]     = make_pbr("BSP_LED_Cool",        (0.96, 0.98, 1.00), rough=0.20, emit=2.8)
@@ -548,6 +550,7 @@ def build_materials():
         ("tex_red_bench",    "BSP_Red_Bench_Tex.png",        0.34, 0.0),
         ("tex_us_flag",      "BSP_US_Flag_Tex.png",          0.74, 0.0),
         ("tex_frat_flag",    "BSP_Frat_Flag_Tex.png",        0.74, 0.0),
+        ("tex_frat_flag_bk", "BSP_Frat_Flag_Back_Tex.png",   0.74, 0.0),
         ("tex_foyer_plaque", "BSP_Foyer_Plaque_Tex.png",     0.30, 0.0),
         ("tex_composite",    "BSP_Composite_Wall_Tex.png",   0.32, 0.0),
         ("tex_bell_tower",   "BSP_Purdue_BellTower_Tex.png", 0.38, 0.0),
