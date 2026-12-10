@@ -179,7 +179,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | In progress |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | Remaining |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | In progress |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | Remaining |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |
@@ -251,7 +251,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841603_654031c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841603_654031c/) |
 | 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Rossen | Remaining |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/) |
-| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | In progress |
+| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | [8.4/10 ext · 6.6/10 int (r01)](audit/gamma_phi_beta/second_pass/review_r01/result.json) |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
 | 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | [9.1/10 ext · 5.6/10 int (r01)](audit/massing_house_970455277_a3fb72a/second_pass/review_r01/result.json) |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/) |

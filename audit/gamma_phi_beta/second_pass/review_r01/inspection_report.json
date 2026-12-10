@@ -1,0 +1,215 @@
+{
+  "building_id": "gamma_phi_beta",
+  "revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/gamma_phi_beta.blend",
+  "asset_bytes": 4315969,
+  "asset_sha256": "6962cb65f590b64a71bd6d720c8c2ba59f9f8429f64dc718fb7716dddcf86bf7",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -17.2514,
+      17.2552
+    ],
+    "y": [
+      -21.053,
+      21.7854
+    ],
+    "z": [
+      -0.32,
+      12.58
+    ]
+  },
+  "contract": {
+    "scene": "Building_gamma_phi_beta",
+    "sole_collection": "Asset_gamma_phi_beta",
+    "root_ok": true,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "libs": 0,
+    "massing_datablocks": 0,
+    "packed_imgs": 12,
+    "unpacked_imgs": [],
+    "lights_count": 53,
+    "bad_lights": [],
+    "mesh_count": 15,
+    "total_verts": 134568
+  },
+  "materials_total": 68,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 228828,
+    "results": {
+      "4mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      }
+    }
+  },
+  "integrity_and_floating": {
+    "closed_total": 10077,
+    "inverted_total": 0,
+    "non_manifold_edges": 0,
+    "inverted_samples": [],
+    "total_components": 10077,
+    "grounded_components": 9835,
+    "floating_gt_18mm": 242,
+    "floating_samples": [
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.145,
+          13.992,
+          2.7
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          0.026,
+          14.069,
+          2.752
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_LampGlow",
+        "xyz": [
+          0.026,
+          14.069,
+          2.845
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.35,
+          14.139,
+          2.7
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.332,
+          14.325,
+          2.752
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_LampGlow",
+        "xyz": [
+          -0.332,
+          14.325,
+          2.845
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.58,
+          14.034,
+          2.7
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.732,
+          14.143,
+          2.752
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_LampGlow",
+        "xyz": [
+          -0.732,
+          14.143,
+          2.845
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.605,
+          13.783,
+          2.7
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.775,
+          13.705,
+          2.752
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_LampGlow",
+        "xyz": [
+          -0.775,
+          13.705,
+          2.845
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.399,
+          13.636,
+          2.7
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_Brass",
+        "xyz": [
+          -0.417,
+          13.449,
+          2.752
+        ]
+      },
+      {
+        "obj": "GPB_Int_L1_Public",
+        "mat": "Mat_Int_LampGlow",
+        "xyz": [
+          -0.417,
+          13.449,
+          2.845
+        ]
+      }
+    ]
+  },
+  "forensic": {
+    "direct_sky_leaks_count": 0,
+    "direct_sky_leaks": [],
+    "stairwell_slab_blocks": [],
+    "object_coord_texbrick_count": 0,
+    "object_coord_texbrick": [],
+    "tmp_image_paths": [],
+    "frosted_glass_materials": []
+  },
+  "elapsed_s": 10.4
+}
