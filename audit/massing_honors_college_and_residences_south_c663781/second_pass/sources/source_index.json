@@ -1,0 +1,73 @@
+{
+  "building": "massing_honors_college_and_residences_south_c663781",
+  "centroid_wgs84": [
+    40.42573718679955,
+    -86.91947752503606
+  ],
+  "sources": {
+    "esri_z19_context.jpg": {
+      "bytes": 427286,
+      "sha256": "7c1e6dd8991cc37513e9a3fe18c27779acd91162aa2831a4ba0f79ad33ae9db1"
+    },
+    "esri_z20_gis_overlay.jpg": {
+      "bytes": 546628,
+      "sha256": "11266c12f21c158f9659498619f132a3e757e7ebae587ca93d7ca9437faf4c39"
+    },
+    "esri_z20_hcrs.jpg": {
+      "bytes": 533775,
+      "sha256": "4a36a72ff80e457d0fdb320c5a941fb81d555a46bc4f81016c180e9a9be33165"
+    },
+    "hcrs_footprint_36v.json": {
+      "bytes": 4055,
+      "sha256": "773f81f4567733fa2f1c3cfa282dfc19cc0706d7b45cafb1c3cddebf8d41a1d9"
+    },
+    "hcrs_lidar_stats.json": {
+      "bytes": 880,
+      "sha256": "e597f0cbdaa8111a8e46019db18dcdc04ace5663be86f0a87bfbe9d71a2d0d5a"
+    },
+    "hcrs_ndhm_heatmap.png": {
+      "bytes": 8180,
+      "sha256": "5f6819d4c5060e578887779ea58325033b84931494e1b95d1a7a1fee3749f50b"
+    },
+    "purdue_honors_2016_hero.jpg": {
+      "bytes": 391724,
+      "sha256": "5d02c2d1d67b54800798ead211b5f2c3467ff0e969e930823f6c0c31a1b5ce45"
+    },
+    "sv_01_south_state_sw.jpg": {
+      "bytes": 163525,
+      "sha256": "a9a34cf446541d58109557fc672aa5ff117fe1237602b7c067d479f1b8cc306d"
+    },
+    "sv_02_south_gable_up.jpg": {
+      "bytes": 201706,
+      "sha256": "1780b429c7097b6780e1dc1f31aacd85df3179adb8d0d73b0b29961b6346f36b"
+    },
+    "sv_03_se_state_russell.jpg": {
+      "bytes": 156759,
+      "sha256": "45e6012f68776306b12891f91080355f35976d1812172db988bf0b81e63d12ec"
+    },
+    "sv_04_east_russell_s.jpg": {
+      "bytes": 182358,
+      "sha256": "d8ae6131147f9e503531be90214aa2d297bd5ddae0d932ae8bd2d763176cf122"
+    },
+    "sv_05_east_russell_mid.jpg": {
+      "bytes": 161446,
+      "sha256": "004646838d0cd75498604629e751bde494343508af78f3ee1e7892ca0cfbfb03"
+    },
+    "sv_06_ne_russell_n.jpg": {
+      "bytes": 136940,
+      "sha256": "9b85f90f01ae4fad552da8dc58aad03ccba898b594c39476dd5637cc73a0a93a"
+    },
+    "sv_07_se_gable_roof_up.jpg": {
+      "bytes": 138913,
+      "sha256": "51b6d859283b60dad302154f31322e66b1850afbb726ed985306f26a59c4c92c"
+    },
+    "sv_08_east_dormers_up.jpg": {
+      "bytes": 205266,
+      "sha256": "8f2818e8e5dd038c804b4ffc8480c5abd6876bf41882b3f84793c6cbcff163df"
+    },
+    "sv_09_ne_portal_roof_up.jpg": {
+      "bytes": 114002,
+      "sha256": "2e15e3737cbd28f44f91a55c496384f2c3889919472350ab6cd68a27409689cd"
+    }
+  }
+}
