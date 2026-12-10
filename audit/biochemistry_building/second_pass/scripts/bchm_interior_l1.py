@@ -3,6 +3,10 @@ from bchm_common import (
     B_FRM, Frame2D, Z_BASE, Z_L1C, Z_L2, Z_L2C, Z_L3, Z_L3C, Z_NW1, Z_IC1,
     W_EN, W_EP, W_SH, W_SP, W_CONN, W_W81, W_NW1, W_IC1, add_area_light,
 )
+from bchm_props import (
+    add_led_troffer, add_ceiling_drum, add_ceiling_can, add_safety_shower,
+    add_conf_table_props, add_potted_plant, add_lobby_vitrine_artifacts,
+)
 
 def add_floor_ceiling_slabs(ms, z_flr, z_ceil, mk_en="terrazzo", mk_sh="oak_flr", mk_w81="lab_flr",
                             floor_stair_hole=False, ceil_stair_hole=False, include_annexes=False):
@@ -152,8 +156,10 @@ def add_ada_restroom(ms, mf, z_flr, z_ceil, lights_col, root, tag="L1"):
     mf.cyl_axis(B_FRM.pt(4.50, d0 + 0.16, z_flr + 0.88), B_FRM.pt(5.65, d0 + 0.16, z_flr + 0.88), 0.020, "chrome", segs=10)
     mf.cyl_axis(B_FRM.pt(s0 + 0.10, 4.65, z_flr + 0.88), B_FRM.pt(s0 + 0.10, 5.75, z_flr + 0.88), 0.020, "chrome", segs=10)
 
+    # Visible brass-rimmed flush ceiling drum light centered over vanity & stall!
+    add_ceiling_drum(mf, 6.90, 6.95, z_ceil, r=0.22)
     lx, ly = B_FRM.xy(7.10, 6.55)
-    add_area_light(f"Light_RR_{tag}", lights_col, root, lx, ly, z_ceil - 0.12, 2.2, 1.4, 240.0, (0.98, 0.99, 1.0))
+    add_area_light(f"Light_RR_{tag}", lights_col, root, lx, ly, z_ceil - 0.14, 2.2, 1.4, 240.0, (0.98, 0.99, 1.0))
 
 def add_switchback_stair(ms, mf, z0, z1):
     """Grounded oak & terrazzo switchback main staircase (s=[4.05..9.55], d=[12.85..17.55]) w/ closed risers & handrails."""
@@ -181,6 +187,16 @@ def add_switchback_stair(ms, mf, z0, z1):
                           (8.10, 15.29, zm), (6.35, 15.29, 0.5*(zm+z1)), (4.60, 15.29, z1)]:
         px, py = B_FRM.xy(s_p, d_p)
         mf.cyl_z(px, py, z_p, z_p + 0.96, 0.022, 0.022, segs=10, mk="bronze")
+    # Continuous oak-and-bronze safety guardrail across ENTIRE open East front edge of mid-landing!
+    mf.box(9.42, 9.52, 13.08, 17.36, zm + 0.92, zm + 0.98, "oak_trim")
+    mf.box(9.44, 9.50, 13.10, 17.34, zm + 0.12, zm + 0.16, "bronze")
+    for k in range(10):
+        dy_b = 13.16 + k * (4.12 / 9.0)
+        bx, by = B_FRM.xy(9.47, dy_b)
+        mf.cyl_z(bx, by, zm, zm + 0.92, 0.018, 0.018, segs=10, mk="bronze")
+    # Warm brass stairwell wall sconce on North stairwell wall
+    mf.box(7.30, 7.50, 17.45, 17.55, zm + 0.60, zm + 1.02, "bronze")
+    mf.box(7.34, 7.46, 17.38, 17.45, zm + 0.68, zm + 0.96, "lamp_glow")
 
 def add_office_chair(mf, cx, cy, z0, yaw_deg=0.0, mk_seat="navy"):
     """Grounded ergonomic / executive chair with 5-star chrome base & softly layered cushions."""
@@ -233,22 +249,15 @@ def build_interior_l1(ms, mf, lights_col, root):
     add_partition(ms, -14.65, -21.20, -14.65, -7.40, z0, z1, doors=[(2.5, 4.8), (8.5, 10.8)], mk="plaster")
 
     # 2. EAST HERITAGE TERRAZZO LOBBY (s=[10.40..22.40], d=[2.0..12.4])
-    # Oak wall wainscoting + Illuminated DEPARTMENT OF BIOCHEMISTRY EST. 1937 Heritage Plaque on West Lobby Wall!
-    mf.box(10.28, 10.35, 9.00, 12.30, z0, z0 + 1.15, "oak_trim")
+    # Articulated Shaker oak wainscot (recessed panels + cap rail) + Illuminated Heritage Plaque on West Lobby Wall!
+    mf.box(10.28, 10.35, 8.95, 12.35, z0, z0 + 1.12, "walnut")
+    mf.box(10.28, 10.38, 8.92, 12.38, z0 + 1.12, z0 + 1.18, "oak_trim")
+    for py in (9.08, 10.16, 11.24):
+        mf.box(10.35, 10.375, py, py + 0.94, z0 + 0.14, z0 + 1.04, "oak_trim")
     fr_pl = Frame2D(B_FRM.xy(10.36, 12.10), B_FRM.xy(10.36, 9.20))
     mf.art_panel(fr_pl, 0.35, 2.55, 0.0, 0.05, z0 + 1.38, z0 + 2.48, "+D", "tex_plaque", "walnut")
-    # Historic Biochemistry Glassware & Antique Balance Display Case (hollow 4-pane glass enclosure!)
-    mf.box(14.00, 18.20, 11.75, 12.40, z0, z0 + 0.85, "walnut")
-    mf.box(14.05, 18.15, 11.78, 11.81, z0 + 0.85, z0 + 2.28, "glass")
-    mf.box(14.05, 18.15, 12.35, 12.38, z0 + 0.85, z0 + 2.28, "glass")
-    mf.box(14.05, 14.08, 11.81, 12.35, z0 + 0.85, z0 + 2.28, "glass")
-    mf.box(18.12, 18.15, 11.81, 12.35, z0 + 0.85, z0 + 2.28, "glass")
-    mf.box(14.00, 18.20, 11.74, 12.42, z0 + 2.28, z0 + 2.40, "walnut")
-    mf.box(14.12, 18.08, 11.86, 12.30, z0 + 1.48, z0 + 1.52, "oak_trim")
-    for k, sx in enumerate((14.6, 15.4, 16.2, 17.0, 17.6)):
-        wx, wy = B_FRM.xy(sx, 12.08)
-        mf.cyl_z(wx, wy, z0 + 0.86, z0 + 1.24, 0.12, 0.035, segs=24, mk="glass" if k % 2 == 0 else "brass")
-        mf.cyl_z(wx, wy, z0 + 1.52, z0 + 1.88, 0.09, 0.05, segs=24, mk="gold" if k == 2 else "glass")
+    # Museum-grade Historic Biochemistry Display Vitrine w/ articulated flasks, brass microscope & analytical balance!
+    add_lobby_vitrine_artifacts(mf, z0)
     # Carved Oak Heritage Reception Bench (centered in Lobby South side, clear of East doorway!)
     mf.box(14.80, 18.40, 3.20, 4.00, z0 + 0.44, z0 + 0.52, "oak_trim")
     mf.box(14.88, 18.32, 3.26, 3.94, z0 + 0.52, z0 + 0.58, "leather")
@@ -261,27 +270,36 @@ def build_interior_l1(ms, mf, lights_col, root):
         mf.uv_sphere(wx, wy, z1 - 1.05, 0.24, "lamp_glow", segs=20, rings=12)
         add_area_light(f"Light_Lobby_{int(sx)}", lights_col, root, wx, wy, z1 - 0.16, 2.8, 2.4, 340.0, (1.0, 0.95, 0.86))
 
-    # 3. GROUNDED SWITCHBACK MAIN STAIRCASE (L1 -> L2) & 1F ADA RESTROOM
+    # 3. GROUNDED SWITCHBACK MAIN STAIRCASE (L1 -> L2) w/ bright lighting & 1F ADA RESTROOM
     add_switchback_stair(ms, mf, Z_BASE, Z_L2)
+    sx_st, sy_st = B_FRM.xy(7.2, 15.2)
+    add_area_light("Light_Stairwell_L1", lights_col, root, sx_st, sy_st, Z_L2 - 0.18, 3.2, 2.8, 340.0, (1.0, 0.96, 0.88))
     add_ada_restroom(ms, mf, z0, z1, lights_col, root, tag="L1")
 
-    # 4. SOUTH VESTIBULE & ROOM 120 DEPARTMENT OFFICE SUITE (s=[0.6..12.6], d=[-25.4..-12.7])
-    # Articulated 3-Panel Shaker Oak Reception Desk (s=[5.6..8.8], d=[-16.6..-15.8])
+    # 4. SOUTH VESTIBULE & ROOM 120 DEPARTMENT OFFICE SUITE (s=[0.6..14.2], d=[-25.4..-12.7])
+    # Articulated 3-Panel Shaker Oak Reception Desk w/ monitor, desk phone, visitor lounge & ceiling troffers!
     mf.box(5.60, 8.80, -16.60, -15.80, z0, z0 + 0.78, "walnut")
     mf.box(5.55, 8.85, -16.66, -15.74, z0 + 0.78, z0 + 0.83, "oak_trim")
     mf.box(5.60, 8.80, -16.62, -16.42, z0 + 0.83, z0 + 1.12, "oak_trim")
     for px in (5.72, 6.76, 7.80):
         mf.box(px, px + 0.88, -16.65, -16.60, z0 + 0.10, z0 + 0.72, "oak_trim")
     add_laptop(mf, Frame2D(B_FRM.xy(7.2, -16.15), B_FRM.xy(8.2, -16.15)), 0.0, 0.0, z0 + 0.83)
+    mf.box(6.05, 6.32, -16.25, -16.02, z0 + 0.83, z0 + 0.92, "charcoal")  # office desk phone
     add_office_chair(mf, 7.20, -15.10, z0, yaw_deg=-90.0, mk_seat="navy")
-    # Room 120 Visitor Lounge Grouping (2 leather visitor chairs + oak coffee table + walnut credenza!)
-    mf.box(1.40, 2.80, -18.00, -17.10, z0 + 0.42, z0 + 0.47, "oak_trim")
-    for ox in (1.50, 2.70):
-        for oy in (-17.92, -17.18):
+    # Welcoming Right-Side Visitor Waiting Area (visible cleanly on right side of int_04!) + Potted Ficus + East Wall Art
+    mf.box(10.30, 11.70, -18.50, -17.60, z0 + 0.42, z0 + 0.47, "oak_trim")
+    for ox in (10.40, 11.60):
+        for oy in (-18.42, -17.68):
             mf.box(ox - 0.03, ox + 0.03, oy - 0.03, oy + 0.03, z0, z0 + 0.42, "oak_trim")
-    add_office_chair(mf, 2.10, -18.75, z0, yaw_deg=90.0, mk_seat="leather")
-    add_office_chair(mf, 2.10, -16.35, z0, yaw_deg=-90.0, mk_seat="leather")
-    mf.box(10.80, 13.60, -13.20, -12.68, z0, z0 + 0.78, "walnut")
+    add_office_chair(mf, 11.00, -19.25, z0, yaw_deg=90.0, mk_seat="leather")
+    add_office_chair(mf, 11.00, -16.85, z0, yaw_deg=-90.0, mk_seat="leather")
+    add_potted_plant(mf, 12.60, -19.40, z0)
+    mf.box(10.40, 13.40, -13.20, -12.68, z0, z0 + 0.78, "walnut")
+    fr_rm120e = Frame2D(B_FRM.xy(14.20, -19.0), B_FRM.xy(14.20, -21.8))
+    mf.art_panel(fr_rm120e, 0.2, 2.6, 0.0, 0.05, z0 + 1.35, z0 + 2.45, "-D", "tex_purdue", "walnut")
+    # Visible recessed ceiling LED troffers in Room 120A & 120B
+    for sx, sy in [(5.2, -18.5), (9.8, -18.5), (7.5, -14.8), (17.3, -18.8), (17.3, -15.6)]:
+        add_led_troffer(mf, sx, sy, z1)
     # Furnished L1 South-West Graduate Advising Suite (s=[-11.0..-0.4], d=[-21.8..-13.0]) & NW L1 Offices
     for tx, ty in [(-8.2, -17.5), (-3.4, -17.5)]:
         mf.box(tx - 1.20, tx + 1.20, ty - 0.58, ty + 0.58, z0 + 0.72, z0 + 0.77, "oak_trim")
@@ -301,6 +319,7 @@ def build_interior_l1(ms, mf, lights_col, root):
     for sx in (15.9, 17.3, 18.7):
         add_office_chair(mf, sx, -18.85, z0, yaw_deg=90.0, mk_seat="leather")
         add_office_chair(mf, sx, -15.75, z0, yaw_deg=-90.0, mk_seat="leather")
+    add_conf_table_props(mf, 15.20, 19.40, -17.30, z0 + 0.78, add_laptop)
     # BCHM Faculty Composite & Purdue Heritage Art on North Room 120 Wall (cleanly clear of doorways!)
     fr_rm120 = Frame2D(B_FRM.xy(11.8, -12.60), B_FRM.xy(1.2, -12.60))
     mf.art_panel(fr_rm120, 1.5, 4.3, 0.0, 0.05, z0 + 1.35, z0 + 2.45, "+D", "tex_comp", "walnut")
@@ -312,49 +331,88 @@ def build_interior_l1(ms, mf, lights_col, root):
 
     # 5. CORE INSTRUMENT & 4C COLD-ROOM PREP SUITE (North-East L1 Wing, s=[13.0..21.6], d=[18.2..36.2])
     for dy in (22.0, 27.5, 32.5):
-        mf.box(14.50, 20.20, dy - 0.72, dy + 0.72, z0, z0 + 0.86, "oak_trim")
+        # Articulated bench w/ recessed dark toe-kick, Shaker walnut cabinet doors & brushed-stainless bar pulls!
+        mf.box(14.54, 20.16, dy - 0.66, dy + 0.66, z0, z0 + 0.10, "charcoal")
+        mf.box(14.50, 20.20, dy - 0.72, dy + 0.72, z0 + 0.10, z0 + 0.86, "oak_trim")
+        for px in (14.62, 15.72, 16.82, 17.92, 19.02):
+            for side, p_s in [(-0.74, -0.76), (0.72, 0.74)]:
+                mf.box(px, px + 0.98, dy + side, dy + side + 0.02, z0 + 0.15, z0 + 0.78, "walnut")
+                mf.box(px + 0.36, px + 0.62, dy + p_s, dy + p_s + 0.02, z0 + 0.66, z0 + 0.69, "stainless")
         mf.box(14.44, 20.26, dy - 0.76, dy + 0.76, z0 + 0.86, z0 + 0.92, "epoxy_blk")
-        # HPLC Chromatography Stacks & Erlenmeyer Flasks (28-seg smooth cylinders!)
+        # Detailed Dual-Tier HPLC Chromatography Towers w/ dark display bezel, sample-vial bay & solvent bottles!
         for sx in (15.4, 17.5, 19.3):
-            mf.box(sx - 0.32, sx + 0.32, dy - 0.28, dy + 0.28, z0 + 0.92, z0 + 1.48, "stainless")
-            mf.box(sx - 0.28, sx + 0.28, dy - 0.30, dy - 0.27, z0 + 1.18, z0 + 1.42, "lab_blue")
-            wx, wy = B_FRM.xy(sx + 0.52, dy + 0.20)
-            mf.cyl_z(wx, wy, z0 + 0.92, z0 + 1.16, 0.075, 0.025, segs=24, mk="glass")
-    # Upright -80C Ultra-Low Freezers & Insulated 4C COLD ROOM Door on West Corridor Wall (s=12.90)
+            mf.box(sx - 0.34, sx + 0.34, dy - 0.30, dy + 0.30, z0 + 0.92, z0 + 1.24, "stainless")
+            mf.box(sx - 0.32, sx + 0.32, dy - 0.28, dy + 0.28, z0 + 1.24, z0 + 1.50, "stainless")
+            mf.box(sx - 0.28, sx + 0.28, dy - 0.32, dy - 0.30, z0 + 1.28, z0 + 1.46, "lab_blue")
+            mf.box(sx - 0.24, sx + 0.02, dy - 0.32, dy - 0.30, z0 + 0.98, z0 + 1.18, "charcoal")  # sample bay
+            mf.box(sx + 0.08, sx + 0.26, dy - 0.32, dy - 0.30, z0 + 1.04, z0 + 1.16, "led_cool")  # telemetry LCD
+            # Solvent reservoir bottles on top of HPLC tower + flask on bench
+            for ox, mk_b in [(-0.14, "amber_liq"), (0.04, "cobalt_liq"), (0.18, "glass")]:
+                bx, by = B_FRM.xy(sx + ox, dy)
+                mf.cyl_z(bx, by, z0 + 1.50, z0 + 1.66, 0.042, 0.024, segs=18, mk=mk_b)
+            wx, wy = B_FRM.xy(sx + 0.54, dy + 0.20)
+            mf.cyl_z(wx, wy, z0 + 0.92, z0 + 1.08, 0.075, 0.04, segs=22, mk="cobalt_liq")
+            mf.cyl_z(wx, wy, z0 + 1.08, z0 + 1.20, 0.038, 0.022, segs=22, mk="glass")
+    # Upright -80C Ultra-Low Freezers & Sealed Full-Height 4C COLD ROOM Insulated Door (ZERO top gap!)
     for dy in (20.2, 21.6):
         mf.box(12.92, 13.78, dy - 0.52, dy + 0.52, z0, z0 + 2.02, "stainless")
         mf.box(13.78, 13.84, dy - 0.08, dy + 0.38, z0 + 0.95, z0 + 1.45, "chrome")
-    # Stainless 4C Cold Room Insulated Door + UV Sign (s=[12.88..13.04], d=[29.0..30.6])
-    mf.box(12.88, 13.02, 29.00, 30.60, z0, z0 + 2.25, "stainless")
+    mf.box(12.88, 13.02, 29.00, 30.80, z0, z0 + 2.35, "stainless")
+    mf.box(13.02, 13.10, 29.18, 29.32, z0 + 0.98, z0 + 1.22, "chrome")  # walk-in cooler heavy cam latch
+    for zh in (0.45, 1.85):
+        mf.box(13.02, 13.08, 30.62, 30.78, z0 + zh, z0 + zh + 0.14, "chrome")
     fr_cr = Frame2D(B_FRM.xy(13.04, 30.50), B_FRM.xy(13.04, 29.10))
-    mf.art_panel(fr_cr, 0.20, 1.20, 0.0, 0.03, z0 + 1.45, z0 + 1.98, "+D", "tex_coldroom", "stainless")
-    # Green Emergency Safety Shower & Eyewash
-    sx_g, sy_g = B_FRM.xy(13.35, 25.0)
-    mf.cyl_z(sx_g, sy_g, z0, z0 + 2.35, 0.032, 0.032, segs=12, mk="safety_grn")
-    mf.cyl_z(sx_g, sy_g, z0 + 2.18, z0 + 2.30, 0.16, 0.04, segs=18, mk="safety_grn")
+    mf.art_panel(fr_cr, 0.20, 1.20, 0.0, 0.03, z0 + 1.48, z0 + 2.02, "+D", "tex_coldroom", "stainless")
+    # Proper OSHA Green Emergency Safety Shower & Eyewash + Visible Linear Ceiling LED Troffers
+    add_safety_shower(mf, 13.25, 25.0, z0, arm_dir="+E")
+    for dy in (21.5, 25.5, 29.5, 33.5):
+        add_led_troffer(mf, 17.4, dy, z1, w=2.20, h=0.45)
     for dy in (23.0, 31.0):
         wx, wy = B_FRM.xy(17.4, dy)
         add_area_light(f"Light_CoreLab_{int(dy)}", lights_col, root, wx, wy, z1 - 0.14, 4.2, 2.8, 380.0, (0.96, 0.98, 1.0))
 
+    # 5B. LINED & FURNISHED INNER-COURT 4C COLD-ROOM STORAGE ANNEX (W_IC1: s=[-4.25..3.58], d=[-5.58..3.72])
+    ms.box(-4.26, -4.20, -5.58, 3.72, z0, Z_IC1 - 0.36, "stainless")
+    ms.box(-4.20, 3.58, 3.66, 3.72, z0, Z_IC1 - 0.36, "stainless")
+    ms.box(-4.20, 3.58, -5.58, -5.52, z0, Z_IC1 - 0.36, "stainless")
+    for sx in (-3.2, -1.0, 1.2):
+        # Open 4-post stainless cold-room shelving rack (0 SAT overlaps w/ sample boxes!)
+        for ox in (-0.52, 0.52):
+            for oy in (-0.36, 2.56):
+                mf.box(sx + ox - 0.025, sx + ox + 0.025, oy - 0.025, oy + 0.025, z0, z0 + 1.95, "stainless")
+        for zs in (0.40, 1.00, 1.60):
+            mf.box(sx - 0.49, sx + 0.49, -0.33, 2.53, z0 + zs, z0 + zs + 0.035, "stainless")
+            mf.box(sx - 0.44, sx + 0.44, -0.24, 2.44, z0 + zs + 0.035, z0 + zs + 0.28, "lab_blue")
+    for sx in (-2.6, -0.4):
+        mf.box(sx - 0.75, sx + 0.75, -5.1, -4.1, z0, z0 + 1.02, "stainless")  # -80C chest freezers!
+
     # 6. 1981 WEST WING TIERED BIOCHEMISTRY LECTURE AUDITORIUM (s=[-35.1..-14.8], d=[-22.8..-0.4])
-    # Raised walnut presenter stage along West wall (s=[-35.1..-30.5], d=[-20.0..-3.0])
     ms.box(-35.10, -30.50, -21.50, -1.80, z0, z0 + 0.42, "walnut")
-    # Giant Glowing BCHM 561 ENZYME KINETICS Projection Screen on West Stage Wall (s=-35.15)
     fr_scr = Frame2D(B_FRM.xy(-35.15, -5.50), B_FRM.xy(-35.15, -17.50))
     mf.art_panel(fr_scr, 1.80, 10.20, 0.0, 0.08, z0 + 0.95, z0 + 3.45, "+D", "tex_lecture", "charcoal")
-    # Walnut Presenter Lectern + Laptop on Stage
-    mf.box(-31.80, -31.05, -12.30, -10.90, z0 + 0.42, z0 + 1.56, "walnut")
-    add_laptop(mf, Frame2D(B_FRM.xy(-31.35, -11.60), B_FRM.xy(-31.35, -10.60)), 0.0, 0.0, z0 + 1.56)
+    # Articulated Walnut Presenter Lectern w/ sloped top, Shaker front panel, gold accent, gooseneck mic & laptop!
+    mf.box(-31.82, -31.04, -12.32, -10.88, z0 + 0.42, z0 + 1.50, "walnut")
+    mf.box(-31.04, -31.01, -12.16, -11.04, z0 + 0.54, z0 + 1.38, "oak_trim")
+    mf.box(-31.01, -30.99, -12.10, -11.10, z0 + 1.24, z0 + 1.32, "gold")
+    mf.box(-31.88, -30.98, -12.38, -10.82, z0 + 1.50, z0 + 1.56, "oak_trim")
+    mf.cyl_axis(B_FRM.pt(-31.18, -11.30, z0 + 1.56), B_FRM.pt(-31.34, -11.35, z0 + 1.88), 0.010, "chrome", segs=10)
+    add_laptop(mf, Frame2D(B_FRM.xy(-31.42, -11.70), B_FRM.xy(-31.42, -10.70)), 0.0, 0.0, z0 + 1.56)
+    # Visible Recessed Circular Auditorium Ceiling Downlight Cans (4x3 grid!)
+    for sx in (-31.5, -26.5, -21.5, -17.0):
+        for dy in (-18.0, -11.6, -5.2):
+            add_ceiling_can(mf, sx, dy, z1, r=0.14)
     # Acoustic Vertical Walnut Wall Slats on North & South Auditorium Walls (clear of North entry doorway!)
     for sx in range(-33, -16, 2):
         mf.box(sx - 0.14, sx + 0.14, -22.88, -22.76, z0 + 0.65, z1 - 0.25, "walnut")
         if sx < -21.2 or sx > -17.0:
             mf.box(sx - 0.14, sx + 0.14, -0.44, -0.32, z0 + 0.65, z1 - 0.25, "walnut")
-    # 5 Raked Auditorium Seating Tiers rising smoothly West->East (s=-28.5..-17.5) w/ grounded tablet-arm supports!
+    # 5 Raked Carpeted Auditorium Seating Tiers w/ oak stair-nosing contrast & grounded tablet-arm supports!
     for r in range(5):
         sa = -28.50 + r * 2.10; sb = sa + 2.05; zr = z0 + r * 0.26
         if r > 0:
-            ms.box(sa, sb, -21.20, -2.00, z0, zr, "charcoal")
+            ms.box(sa, sb, -21.20, -2.00, z0, zr - 0.02, "carpet_aud")
+            ms.box(sa, sa + 0.08, -21.20, -2.00, zr - 0.02, zr, "oak_trim")  # crisp stair-nosing strip!
+            ms.box(sa + 0.08, sb, -21.20, -2.00, zr - 0.02, zr, "carpet_aud")
         for c in range(10):
             yc = -19.80 + c * 1.82
             if abs(yc + 11.6) < 1.25: continue  # wide center aisle!

@@ -6,6 +6,7 @@ from bchm_interior_l1 import (
     add_floor_ceiling_slabs, add_partition, add_ada_restroom,
     add_switchback_stair, add_office_chair, add_laptop,
 )
+from bchm_props import add_led_troffer, add_safety_shower, add_conf_table_props
 
 def _add_wet_lab_bench(mf, sx0, sx1, dy, z0, with_sink=True):
     """Black-epoxy molecular biochemistry island bench w/ reagent shelf, pipettor rack, 28-seg flasks & hollow stainless sink."""
@@ -19,13 +20,14 @@ def _add_wet_lab_bench(mf, sx0, sx1, dy, z0, with_sink=True):
         mf.box(sk0, sk1, dy + 0.30, dy + 0.72, z0 + 0.64, z0 + 0.86, "oak_trim")
     else:
         mf.box(sx0, sx1, dy - 0.72, dy + 0.72, z0, z0 + 0.86, "oak_trim")
-    # Shaker under-bench drawer fronts
+    # Shaker under-bench drawer fronts + brushed-stainless bar pulls!
     n_dr = max(3, int((sx1 - sx0) / 0.95))
     dw = (sx1 - sx0 - 0.16) / n_dr
     for i in range(n_dr):
         xa = sx0 + 0.08 + i * dw
-        for side in (-0.74, 0.72):
+        for side, p_s in [(-0.74, -0.76), (0.72, 0.74)]:
             mf.box(xa + 0.03, xa + dw - 0.03, dy + side, dy + side + 0.02, z0 + 0.10, z0 + 0.78, "walnut")
+            mf.box(xa + 0.34 * dw, xa + 0.66 * dw, dy + p_s, dy + p_s + 0.02, z0 + 0.64, z0 + 0.67, "stainless")
     # Black chemical-resistant epoxy benchtop (split cleanly around hollow stainless sink if has_sk!)
     if has_sk:
         mf.box(sx0 - 0.05, sk0, dy - 0.76, dy + 0.76, z0 + 0.86, z0 + 0.92, "epoxy_blk")
@@ -172,10 +174,10 @@ def build_interior_upper(ms, mf, lights_col, root):
     fr_wb = Frame2D(B_FRM.xy(13.6, 17.86), B_FRM.xy(21.4, 17.86))
     mf.art_panel(fr_wb, 0.8, 4.4, 0.0, 0.05, z0 + 1.15, z0 + 2.48, "+D", "tex_wb", "stainless")
     mf.art_panel(fr_wb, 5.2, 6.9, 0.0, 0.05, z0 + 1.25, z0 + 2.45, "+D", "tex_safety", "charcoal")
-    # Green Emergency Safety Shower & Eyewash
-    gx, gy = B_FRM.xy(13.45, 34.4)
-    mf.cyl_z(gx, gy, z0, z0 + 2.38, 0.032, 0.032, segs=12, mk="safety_grn")
-    mf.cyl_z(gx, gy, z0 + 2.20, z0 + 2.32, 0.16, 0.04, segs=18, mk="safety_grn")
+    # Proper OSHA Green Emergency Safety Shower & Visible Linear Ceiling LED Troffers
+    add_safety_shower(mf, 13.25, 34.4, z0, arm_dir="+E")
+    for dy in (21.5, 26.8, 32.2):
+        add_led_troffer(mf, 17.6, dy, z1, w=2.40, h=0.46)
     for dy in (22.0, 29.5):
         wx, wy = B_FRM.xy(17.4, dy)
         add_area_light(f"Light_WetLab2_{int(dy)}", lights_col, root, wx, wy, z1 - 0.14, 4.4, 3.0, 420.0, (0.96, 0.98, 1.0))
@@ -189,12 +191,26 @@ def build_interior_upper(ms, mf, lights_col, root):
         add_area_light(f"Light_WetLab2B_{int(abs(dy))}", lights_col, root, wx, wy, z1 - 0.14, 4.0, 2.8, 360.0, (0.96, 0.98, 1.0))
 
     # 2C. SOUTH PORTICO DEPARTMENTAL BIOCHEMISTRY LIBRARY & GRAD STUDY COMMONS (s=[-11.4..12.4], d=[-25.4..-12.7])
-    # Open-front stocked walnut journal bookcases along North interior wall (d=-12.64) — ZERO window blockage!
+    # Open-front stocked walnut journal bookcases cleanly CLEAR of North corridor doorway (s_loc=[5.05..7.75])!
     fr_bk = Frame2D(B_FRM.xy(11.6, -12.66), B_FRM.xy(-10.8, -12.66))
-    for sa, sb in [(0.4, 3.8), (4.4, 7.8), (11.2, 14.8), (15.4, 19.0)]:
+    for sa, sb in [(0.4, 4.4), (8.3, 11.7), (15.2, 18.6), (19.0, 22.0)]:
         _add_bookcase_stocked(mf, fr_bk, sa, sb, 0.0, 0.44, z0, h=2.25, face_dir="+D")
-    # Framed Purdue Ag Mall Painting between bookcases
-    mf.art_panel(fr_bk, 8.2, 10.8, 0.0, 0.05, z0 + 1.25, z0 + 2.48, "+D", "tex_purdue", "walnut")
+    # Framed Purdue Ag Mall Painting cleanly centered between bookcases
+    mf.art_panel(fr_bk, 12.1, 14.8, 0.0, 0.05, z0 + 1.25, z0 + 2.48, "+D", "tex_purdue", "walnut")
+    # Warm Heritage Brass & Opal-Glass Pendant Chandeliers down the 2F Library + Interior Oak Baseboards!
+    for sx, sy in [(-6.2, -17.6), (0.0, -17.6), (6.0, -17.6)]:
+        wx, wy = B_FRM.xy(sx, sy)
+        mf.cyl_z(wx, wy, z1 - 0.85, z1 - 0.01, 0.020, 0.020, segs=12, mk="brass")
+        mf.uv_sphere(wx, wy, z1 - 0.95, 0.22, "lamp_glow", segs=18, rings=10)
+    ms.box(-11.65, 0.16, -22.26, -22.22, z0 + 0.01, z0 + 0.13, "oak_trim")
+    ms.box(10.14, 21.74, -22.26, -22.22, z0 + 0.01, z0 + 0.13, "oak_trim")
+    # L2 Central Landing Study Bench & Side Table (plan_02 richness!)
+    mf.box(5.60, 8.60, -2.80, -2.05, z0 + 0.44, z0 + 0.50, "oak_trim")
+    for ox in (5.80, 8.40):
+        mf.box(ox - 0.06, ox + 0.06, -2.74, -2.11, z0, z0 + 0.44, "oak_trim")
+    mf.box(5.60, 8.60, -8.80, -8.05, z0 + 0.44, z0 + 0.50, "oak_trim")
+    for ox in (5.80, 8.40):
+        mf.box(ox - 0.06, ox + 0.06, -8.74, -8.11, z0, z0 + 0.44, "oak_trim")
     # 3 Solid Oak Library Reading Tables w/ Emerald Bankers Lamps, PyMOL Laptops & Leather Chairs!
     for tx, ty in [(-6.2, -17.6), (5.1, -18.5), (5.1, -22.6)]:
         mf.box(tx - 1.55, tx + 1.55, ty - 0.72, ty + 0.72, z0 + 0.72, z0 + 0.78, "oak_trim")
@@ -211,19 +227,31 @@ def build_interior_upper(ms, mf, lights_col, root):
         add_area_light(f"Light_Lib_{int(abs(sx))}", lights_col, root, wx, wy, z1 - 0.14, 4.0, 3.0, 340.0, (1.0, 0.94, 0.82))
 
     # 2D. 1981 WEST WING MASS-SPECTROMETRY & PROTEOMICS CORE (s=[-35.0..-14.9], d=[-22.6..-0.5])
-    # 4 Orbitrap LC-MS/MS Mass-Spec Instrument Islands w/ Live Glowing Spectrum Displays (tex_ms)!
+    # 6 Articulated Orbitrap LC-MS/MS Islands w/ cabinet doors/pulls, sample inlet manifold, solvent rack, keyboard & LED troffers!
     for sx in (-31.0, -25.2, -19.4):
         for dy in (-17.0, -7.2):
-            mf.box(sx - 1.80, sx + 1.80, dy - 0.90, dy + 0.90, z0, z0 + 0.86, "charcoal")
+            mf.box(sx - 1.76, sx + 1.76, dy - 0.84, dy + 0.84, z0, z0 + 0.10, "charcoal")
+            mf.box(sx - 1.80, sx + 1.80, dy - 0.90, dy + 0.90, z0 + 0.10, z0 + 0.86, "charcoal")
+            for px in (sx - 1.66, sx - 0.78, sx + 0.10, sx + 0.98):
+                mf.box(px, px + 0.76, dy - 0.92, dy - 0.90, z0 + 0.16, z0 + 0.78, "bronze")
+                mf.box(px + 0.24, px + 0.52, dy - 0.94, dy - 0.92, z0 + 0.66, z0 + 0.69, "stainless")
             mf.box(sx - 1.85, sx + 1.85, dy - 0.94, dy + 0.94, z0 + 0.86, z0 + 0.92, "epoxy_blk")
-            # Heavy Orbitrap Mass Spectrometer chassis (stainless + lab_blue accent)
+            # Detailed Orbitrap Mass Spectrometer chassis + inlet manifold + solvent bottles + status LEDs!
             mf.box(sx - 1.40, sx + 0.35, dy - 0.56, dy + 0.56, z0 + 0.92, z0 + 1.72, "stainless")
             mf.box(sx - 1.40, sx + 0.35, dy - 0.61, dy - 0.56, z0 + 1.38, z0 + 1.66, "lab_blue")
-            # Live LC-MS/MS Spectrum Workstation Monitor
+            mf.box(sx - 1.24, sx - 0.66, dy - 0.61, dy - 0.56, z0 + 1.00, z0 + 1.30, "charcoal")  # ion inlet bay
+            mf.box(sx - 0.48, sx + 0.18, dy - 0.60, dy - 0.56, z0 + 1.18, z0 + 1.24, "led_cool")  # status strip
+            for ox, mk_b in [(-1.0, "amber_liq"), (-0.7, "cobalt_liq"), (-0.4, "glass")]:
+                bx, by = B_FRM.xy(sx + ox, dy)
+                mf.cyl_z(bx, by, z0 + 1.72, z0 + 1.92, 0.048, 0.026, segs=18, mk=mk_b)
+            # Live LC-MS/MS Spectrum Workstation Monitor + Keyboard + Mouse
             fr_m = Frame2D(B_FRM.xy(sx + 0.60, dy + 0.20), B_FRM.xy(sx + 1.55, dy + 0.20))
             mf.art_panel(fr_m, 0.05, 0.88, 0.0, 0.05, z0 + 1.08, z0 + 1.56, "-D", "tex_ms", "charcoal")
             mf.box(sx + 0.98, sx + 1.16, dy + 0.18, dy + 0.30, z0 + 0.92, z0 + 1.08, "charcoal")
+            mf.box(sx + 0.72, sx + 1.28, dy - 0.52, dy - 0.30, z0 + 0.92, z0 + 0.945, "charcoal")  # keyboard
+            mf.box(sx + 1.38, sx + 1.48, dy - 0.46, dy - 0.34, z0 + 0.92, z0 + 0.945, "stainless") # mouse
             add_office_chair(mf, sx + 1.05, dy - 1.38, z0, yaw_deg=90.0, mk_seat="navy")
+            add_led_troffer(mf, sx, dy, z1, w=1.80, h=0.52)
     # Glass-Front Proteomics Compute Server Rack along West Wall (s=-34.9)
     for dy in (-14.5, -12.0, -9.5):
         mf.box(-35.05, -34.10, dy - 0.45, dy + 0.45, z0, z0 + 2.15, "charcoal")
@@ -274,9 +302,15 @@ def build_interior_upper(ms, mf, lights_col, root):
     wx, wy = B_FRM.xy(17.4, 27.5)
     add_area_light("Light_TeachLab3", lights_col, root, wx, wy, z1 - 0.12, 4.8, 4.0, 420.0, (0.96, 0.98, 1.0))
 
+    # L3 Central Landing Study Benches (plan_03 richness!) & Oak Baseboard on South Boardroom Wall
+    mf.box(5.60, 8.60, -2.80, -2.05, z0 + 0.44, z0 + 0.50, "oak_trim")
+    for ox in (5.80, 8.40):
+        mf.box(ox - 0.06, ox + 0.06, -2.74, -2.11, z0, z0 + 0.44, "oak_trim")
+    ms.box(10.14, 21.74, -22.26, -22.22, z0 + 0.01, z0 + 0.13, "oak_trim")
     # 3B. SE THESIS DEFENSE COLLOQUIUM BOARDROOM (s=[4.0..21.5], d=[-22.1..-12.7])
-    # 14-Seat Walnut Executive Boardroom Table + Beveled Leather Chairs + 4K Projection Display!
+    # 14-Seat Dressed Walnut Executive Boardroom Table + Beveled Leather Chairs + 4K Projection Display!
     mf.box(8.80, 17.20, -18.50, -16.10, z0 + 0.72, z0 + 0.79, "walnut")
+    add_conf_table_props(mf, 8.80, 17.20, -17.30, z0 + 0.79, add_laptop)
     for sx in (10.0, 13.0, 16.0):
         mf.box(sx - 0.16, sx + 0.16, -17.75, -16.85, z0, z0 + 0.72, "walnut")
     for sx in (9.6, 11.2, 12.8, 14.4, 16.0):

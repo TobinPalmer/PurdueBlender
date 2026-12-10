@@ -1,0 +1,45 @@
+{
+  "building_id": "biochemistry_building",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\biochemistry_building.blend",
+  "blend_size_bytes": 2803130,
+  "blend_sha256": "aba0dbf8dccab56f8bceceeaaaa6e0b3a4aff4d6ac1aa18b3568f5b1f2d5dc9d",
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_biochemistry_building"
+  ],
+  "exact_scene": true,
+  "exact_collection": true,
+  "exact_root_at_origin": true,
+  "stray_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "libraries_count": 0,
+  "images_total": 22,
+  "images_unpacked": [],
+  "lights_total": 25,
+  "bad_lights": [],
+  "mesh_count": 4,
+  "verts": 177889,
+  "faces": 61290,
+  "nan_verts": 0,
+  "bounds_min": [
+    -40.964,
+    -32.656,
+    -0.05
+  ],
+  "bounds_max": [
+    31.339,
+    43.136,
+    24.1
+  ],
+  "furniture_components": 4488,
+  "structure_components": 314,
+  "sat_intra_overlaps": 0,
+  "sat_inter_overlaps": 0,
+  "exterior_glazing_total": 186,
+  "exterior_glazing_blocked": 0,
+  "exterior_glazing_blocked_samples": [],
+  "PASS_ALL": true
+}
