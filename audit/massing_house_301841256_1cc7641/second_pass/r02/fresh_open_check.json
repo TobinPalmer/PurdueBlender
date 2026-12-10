@@ -1,0 +1,51 @@
+{
+  "building_id": "massing_house_301841256_1cc7641",
+  "blend_path": "modular/buildings/massing_house_301841256_1cc7641.blend",
+  "blend_bytes": 1570292,
+  "blend_sha256": "843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c",
+  "scene": "Building_massing_house_301841256_1cc7641",
+  "collection": "Asset_massing_house_301841256_1cc7641",
+  "root": "AssetRoot_massing_house_301841256_1cc7641",
+  "object_count": 45,
+  "mesh_count": 8,
+  "total_verts": 133251,
+  "total_faces": 31361,
+  "light_count": 36,
+  "bad_lights": [],
+  "packed_images": 23,
+  "unpacked_images": [],
+  "external_libs": [],
+  "strays": [],
+  "cameras": [],
+  "fonts": [],
+  "gis_fid751_bounds_xy": [
+    [
+      -24.2932,
+      24.0558
+    ],
+    [
+      -11.3049,
+      10.6197
+    ]
+  ],
+  "shell_bounds_xyz": [
+    [
+      -24.312101364135742,
+      24.073482513427734
+    ],
+    [
+      -11.341658592224121,
+      10.650077819824219
+    ],
+    [
+      0.0,
+      14.729999542236328
+    ]
+  ],
+  "sat_diff": 0,
+  "sat_same": 0,
+  "sat_samples": [],
+  "blocked_glazing": 0,
+  "blocked_samples": [],
+  "PASS_ALL": true
+}

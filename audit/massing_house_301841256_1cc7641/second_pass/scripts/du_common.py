@@ -87,18 +87,25 @@ UPPER_VERTS = [FID751_VERTS[0], FID751_VERTS[1], FID751_VERTS[2], FID751_VERTS[5
 UPPER_INNER = offset_poly_inward(UPPER_VERTS, T_WALL)
 FC_S = Frame2D(FID751_VERTS[2], FID751_VERTS[5])  # Upper 2F/3F central connector across back of entry porch (L=4.007m)
 
+def make_full_slab_poly():
+    """Exact 9-vertex CCW slab flush (0.005m) along EVERY exterior wall (FW_S & FE_S 100% parallel -> ZERO floor/ceiling gaps!) while stepping cleanly behind FP_W/FP_E at V2/V5."""
+    ui = list(offset_poly_inward(UPPER_INNER, 0.005))  # [U0(V0), U1(V1), U2(V2), U3(V5), U4(V6), U5(V7), U6(V8)]
+    p_w2 = FW_S.xy(FW_S.L - 0.36, 0.346)
+    p_c2 = (ui[2][0] + FC_S.vx * 0.34, ui[2][1] + FC_S.vy * 0.34)
+    p_c3 = (ui[3][0] + FC_S.vx * 0.34, ui[3][1] + FC_S.vy * 0.34)
+    p_e5 = FE_S.xy(0.45, 0.346)
+    return [ui[0], ui[1], p_w2, p_c2, p_c3, p_e5, ui[4], ui[5], ui[6]]
+
 def make_stair_notched_slab():
-    """Exact 11-vertex CCW slab strictly inside UPPER_INNER (pulled clear of porch walls FP_W/FP_E at V2/V5) with stairwell notch."""
-    ui = list(offset_poly_inward(UPPER_INNER, 0.06))  # [U0(V0), U1(V1), U2(V2), U3(V5), U4(V6), U5(V7), U6(V8)]
-    # Pull U2 & U3 cleanly inward behind FC_S so slabs never touch projecting porch walls FP_W/FP_E for Z < 4.68!
-    ui[2] = (ui[2][0] + FC_S.vx * 0.28, ui[2][1] + FC_S.vy * 0.28)
-    ui[3] = (ui[3][0] + FC_S.vx * 0.28, ui[3][1] + FC_S.vy * 0.28)
+    """Exact 13-vertex CCW slab flush along EVERY wall with North-Central stairwell cleanly notched out (0 SAT!)."""
+    base = make_full_slab_poly()
     p_ne = FW_S.xy(28.85, 10.22)
     p_se = FW_S.xy(28.85, 6.80)
     p_sw = FW_S.xy(24.56, 6.80)
     p_nw = FW_S.xy(24.56, 10.32)
-    return [ui[0], ui[1], ui[2], ui[3], ui[4], ui[5], ui[6], p_ne, p_se, p_sw, p_nw]
+    return base + [p_ne, p_se, p_sw, p_nw]
 
+FULL_SLAB_POLY = make_full_slab_poly()
 STAIR_SLAB_POLY = make_stair_notched_slab()
 
 def _pbr(name, rgb, rough=0.5, metal=0.0, coat=0.0, spec=0.4, emit=None, emit_str=0.0):
