@@ -1,0 +1,14 @@
+{
+  "asset_id": "massing_village_bottle_shoppe_6a17e23",
+  "building_name": "Village Bottle Shoppe #4 (R230)",
+  "address": "1832 Northwestern Avenue, West Lafayette, IN 47906",
+  "views": [
+    {"id": "S01", "file": "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S01_esri_aerial_z19.png", "type": "aerial_ortho", "bearing": "top_down", "notes": "Esri World Imagery z=19 site & intersection context"},
+    {"id": "S02", "file": "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S02_esri_aerial_z20_closeup.png", "type": "aerial_ortho", "bearing": "top_down", "notes": "Esri z=20 hip roof, cross-gable, ADA stall, HVAC pad & hedges"},
+    {"id": "S03", "file": "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S03_bing_aerial_z19.png", "type": "aerial_ortho", "bearing": "top_down", "notes": "Bing leaf-on z=19 site context"},
+    {"id": "S04", "file": "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S04_bing_aerial_z20_closeup.png", "type": "aerial_ortho", "bearing": "top_down", "notes": "Bing leaf-on z=20 summer SW hedge & SE arborvitae row"},
+    {"id": "S08", "file": "audit/massing_village_bottle_shoppe_6a17e23/second_pass/sources/S08_esri_7cm_building_zoom.png", "type": "aerial_ortho", "bearing": "top_down", "notes": "7.6 cm Indiana GIO aerial zoom for exact photogrammetric roof & bay measurements"},
+    {"id": "P01", "file": "audit/village_bottle_shoppe/sources/google_business_photo_1.jpg", "type": "street_level", "bearing": "NW_to_SW", "notes": "Direct NW facade: red brick + Title Case 3D red Village Bottle Shoppe sign, tan split-face CMU wainscot, brick soldier sill, ADA sign, bronze transom display windows & neon beer signs"},
+    {"id": "P02", "file": "audit/village_bottle_shoppe/sources/google_business_photo_4.jpg", "type": "street_level", "bearing": "NW_to_SE", "notes": "Direct NW entry: white triangular cross-gable pediment w/ wall-pack light, bronze double glass commercial doors, brick pier right of entry"}
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": "0.6",
+  "generator": "openstreetmap-cgimap 2.1.1 (1969974 spike-08.openstreetmap.org)",
+  "copyright": "OpenStreetMap and contributors",
+  "attribution": "http://www.openstreetmap.org/copyright",
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "elements": [
+    {
+      "type": "node",
+      "id": 4475376636,
+      "lat": 40.4457592,
+      "lon": -86.9208484,
+      "timestamp": "2016-11-01T16:32:10Z",
+      "version": 1,
+      "changeset": 43329861,
+      "user": "lrhill",
+      "uid": 1813535
+    },
+    {
+      "type": "node",
+      "id": 4475376637,
+      "lat": 40.4456436,
+      "lon": -86.9210989,
+      "timestamp": "2016-11-01T16:32:10Z",
+      "version": 1,
+      "changeset": 43329861,
+      "user": "lrhill",
+      "uid": 1813535
+    },
+    {
+      "type": "node",
+      "id": 4475376638,
+      "lat": 40.4455179,
+      "lon": -86.9209988,
+      "timestamp": "2016-11-01T16:32:11Z",
+      "version": 1,
+      "changeset": 43329861,
+      "user": "lrhill",
+      "uid": 1813535
+    },
+    {
+      "type": "node",
+      "id": 4475376639,
+      "lat": 40.4456335,
+      "lon": -86.9207482,
+      "timestamp": "2016-11-01T16:32:11Z",
+      "version": 1,
+      "changeset": 43329861,
+      "user": "lrhill",
+      "uid": 1813535
+    },
+    {
+      "type": "way",
+      "id": 450618588,
+      "timestamp": "2021-07-11T03:05:03Z",
+      "version": 3,
+      "changeset": 107766598,
+      "user": "seanconn256",
+      "uid": 10120795,
+      "nodes": [
+        4475376636,
+        4475376637,
+        4475376638,
+        4475376639,
+        4475376636
+      ],
+      "tags": {
+        "addr:city": "West Lafayette",
+        "addr:housenumber": "1832",
+        "addr:postcode": "47906",
+        "addr:state": "IN",
+        "addr:street": "Northwestern Avenue",
+        "building": "retail",
+        "name": "Village Bottle Shoppe",
+        "shop": "alcohol"
+      }
+    }
+  ]
+}
