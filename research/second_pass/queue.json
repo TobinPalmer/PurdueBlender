@@ -6521,11 +6521,11 @@
     },
     {
       "name": "Purdue Drug Discovery Facility",
-      "asset": "modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend",
-      "grade": 9.1,
-      "grade_cell": "[9.1/10](audit/purdue_drug_discovery_facility/independent_grade_localized/result.json)",
+      "asset": "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/purdue_drug_discovery_facility_fc72a4a/)",
       "status": "Finished",
-      "building_id": "massing_purdue_drug_discovery_facility_fc72a4a",
+      "building_id": "purdue_drug_discovery_facility_fc72a4a",
       "old_rank": 224,
       "old_grade": 9.1,
       "importance": 2,
@@ -6562,8 +6562,8 @@
       "prominence_points": 5.0,
       "grade_points": 4.210526315789478,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/purdue_drug_discovery_facility_fc72a4a/README.md",
       "rank": 132
     },
     {

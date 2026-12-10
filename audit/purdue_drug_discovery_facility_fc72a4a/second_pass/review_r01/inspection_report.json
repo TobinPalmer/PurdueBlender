@@ -1,0 +1,153 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend",
+  "size_bytes": 1600257,
+  "sha256": "f5184c725f3082f29e57dfff2be32141672204a7d89c0fd9acf578698005b4a9",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_purdue_drug_discovery_facility_fc72a4a",
+  "all_scenes": [
+    "Building_purdue_drug_discovery_facility_fc72a4a"
+  ],
+  "collections": [
+    "Asset_purdue_drug_discovery_facility_fc72a4a"
+  ],
+  "root_exists": true,
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "packed_images_count": 4,
+  "packed_images": [
+    {
+      "name": "drug_conference_screen.png",
+      "size": [
+        1024,
+        576
+      ],
+      "channels": 4
+    },
+    {
+      "name": "drug_frosted_stripes.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "drug_lobby_sign.png",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "drug_posters_atlas.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": 4
+    }
+  ],
+  "unpacked_images": [],
+  "broken_images": [],
+  "non_empty_image_paths": [],
+  "materials_total": 59,
+  "flat_2node_materials": [],
+  "obj_coord_tex_brick": [],
+  "glass_materials": [
+    "DRUG_Frosted_Stripes",
+    "DRUG_Glass_Clear",
+    "DRUG_Glass_Frosted",
+    "DRUG_Glass_Rail"
+  ],
+  "lights_total": 74,
+  "visible_lights": [],
+  "mesh_objects_count": 9,
+  "mesh_names": [
+    "DRUG_Ext_Glazing_Mullions",
+    "DRUG_Ext_Masonry_Precast",
+    "DRUG_Ext_Roof_Butterfly",
+    "DRUG_Int_F1_Commons_Conf",
+    "DRUG_Int_F1_Labs_Offices",
+    "DRUG_Int_F2_Interior",
+    "DRUG_Int_F3_Interior",
+    "DRUG_Int_Stairs_Elevators",
+    "DRUG_Int_Structure_Slabs"
+  ],
+  "total_verts": 76732,
+  "total_polys": 53417,
+  "total_tris": 122916,
+  "bounds_local_m": {
+    "x": [
+      -22.5703,
+      19.8946
+    ],
+    "y": [
+      -26.2303,
+      25.3157
+    ],
+    "z": [
+      0.0,
+      20.28
+    ]
+  },
+  "islands_total": 7546,
+  "closed_islands": 7505,
+  "non_manifold_edges": 446,
+  "inverted_closed_shells": 0,
+  "inverted_shell_samples": [],
+  "mirrored_img_uvs_count": 0,
+  "mirrored_img_uvs_samples": [],
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_4mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "sat_6mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "exterior_panes_checked": 1216,
+  "blocked_glazing_structural_count": 0,
+  "blocked_glazing_structural_samples": [],
+  "window_blocked_by_furniture_count": 0,
+  "window_blocked_by_furniture_samples": [],
+  "sky_leaks_count": 0,
+  "sky_leaks": [],
+  "interior_window_reveal_probe": [
+    {
+      "label": "F1_West_PI_NorthJamb",
+      "dist": 2.7,
+      "obj": "DRUG_Ext_Glazing_Mullions",
+      "mat": "DRUG_Glass_Clear"
+    },
+    {
+      "label": "F3_SE_Conf_CornerJamb",
+      "dist": 2.59,
+      "obj": "DRUG_Ext_Masonry_Precast",
+      "mat": "DRUG_Drywall_Warm"
+    },
+    {
+      "label": "F3_SE_Conf_EastJamb",
+      "dist": 2.11,
+      "obj": "DRUG_Ext_Glazing_Mullions",
+      "mat": "DRUG_Glass_Clear"
+    }
+  ]
+}

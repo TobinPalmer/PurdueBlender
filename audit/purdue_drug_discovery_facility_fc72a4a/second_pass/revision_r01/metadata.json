@@ -1,0 +1,83 @@
+{
+  "building_id": "purdue_drug_discovery_facility_fc72a4a",
+  "rank": "R132",
+  "building_name": "Purdue Drug Discovery Facility",
+  "purdue_abbr": "DRUG",
+  "address": "720 Clinic Drive, West Lafayette, IN 47907",
+  "architect": "BSA LifeStructures (2014)",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend",
+  "builder_script": "modular/buildings/build_purdue_drug_discovery_facility_fc72a4a_second_pass.py",
+  "asset_bytes": 1600257,
+  "asset_sha256": "f5184c725f3082f29e57dfff2be32141672204a7d89c0fd9acf578698005b4a9",
+  "blender_version": "5.3.1",
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-325.6112823486328, -622.8134460449219],
+  "orthogonal_rotation_deg": 1.3916923482822878,
+  "local_bbox_m": {
+    "x": [-22.5703, 19.8946],
+    "y": [-26.2303, 25.3157],
+    "z": [0.0, 20.28]
+  },
+  "scene_contract": {
+    "scene": "Building_purdue_drug_discovery_facility_fc72a4a",
+    "collection": "Asset_purdue_drug_discovery_facility_fc72a4a",
+    "root_empty": "AssetRoot_purdue_drug_discovery_facility_fc72a4a",
+    "mesh_objects": 9,
+    "total_verts": 76732,
+    "total_polys": 53417,
+    "lights": 74,
+    "invisible_area_lights": 74,
+    "materials": 59,
+    "flat_2node_materials": 0,
+    "packed_rgba_textures": [
+      "drug_conference_screen.png",
+      "drug_frosted_stripes.png",
+      "drug_lobby_sign.png",
+      "drug_posters_atlas.png"
+    ],
+    "unpacked_images": 0,
+    "bad_image_paths": 0,
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0,
+    "unparented_objects": 0
+  },
+  "technical_gates": {
+    "sat_4mm": {"diff_mat": 0, "cross_obj_same_mat": 0, "same_obj_same_mat": 0},
+    "sat_6mm": {"diff_mat": 0, "cross_obj_same_mat": 0, "same_obj_same_mat": 0},
+    "closed_shells": 7505,
+    "inverted_closed_shells": 0,
+    "total_components": 7546,
+    "floating_gt_18mm": 0,
+    "direct_sky_leaks": 0,
+    "stale_renders": 0
+  },
+  "discrepancies_resolved": [
+    "DISC-01", "DISC-02", "DISC-03", "DISC-04", "DISC-05",
+    "DISC-06", "DISC-07", "DISC-08", "DISC-09", "DISC-10"
+  ],
+  "renders": [
+    "renders/r01_ext_01_wnw_hero.png",
+    "renders/r01_ext_02_sw_butterfly_hero.png",
+    "renders/r01_ext_03_west_entry_closeup.png",
+    "renders/r01_ext_04_south_clinic_dr.png",
+    "renders/r01_ext_05_se_east_facade.png",
+    "renders/r01_ext_06_ne_north_penthouse.png",
+    "renders/r01_ext_07_aerial_nadir.png",
+    "renders/r01_int_01_f1_commons_atrium.png",
+    "renders/r01_int_02_f1_entry_reception.png",
+    "renders/r01_int_03_f1_main_conference.png",
+    "renders/r01_int_04_f1_wet_lab_benches.png",
+    "renders/r01_int_05_f1_fume_hoods.png",
+    "renders/r01_int_06_f1_pi_office.png",
+    "renders/r01_int_07_f1_ada_restroom.png",
+    "renders/r01_int_08_f1_elevator_corridor.png",
+    "renders/r01_int_09_south_stairwell.png",
+    "renders/r01_int_10_f2_mezzanine_gallery.png",
+    "renders/r01_int_11_f3_se_conference.png",
+    "renders/r01_cut_01_floor1.png",
+    "renders/r01_cut_02_floor2.png",
+    "renders/r01_cut_03_floor3.png"
+  ]
+}

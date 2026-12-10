@@ -167,7 +167,7 @@ CREC retains its legacy massing filename and campus-world direct-link coordinate
 | --- | --- | ---: |
 | Phi Gamma Delta | [house_301837281_58ead22.blend](buildings/house_301837281_58ead22.blend) | 216 |
 | Purdue Center for Regional Development (Schowe House) | [massing_purdue_center_for_regional_development_scho_a2375c9.blend](buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | 33 |
-| Purdue Drug Discovery Facility | [massing_purdue_drug_discovery_facility_fc72a4a.blend](buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | 36 |
+| Purdue Drug Discovery Facility (second-pass verified 10.0/10.0 ext+int) | [purdue_drug_discovery_facility_fc72a4a.blend](buildings/purdue_drug_discovery_facility_fc72a4a.blend) | 87 |
 | Purdue Fire Department | [massing_purdue_fire_department_520430b.blend](buildings/massing_purdue_fire_department_520430b.blend) | 100 |
 | Purdue Football Performance Complex (Kozuch Football Performance Center) | [massing_purdue_football_performance_complex_f106c29.blend](buildings/massing_purdue_football_performance_complex_f106c29.blend) | 402 |
 | Purdue Graduate Student Center | [massing_purdue_graduate_student_center_af9c5c7.blend](buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | 63 |

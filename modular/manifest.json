@@ -133715,79 +133715,130 @@
       ]
     },
     {
-      "id": "massing_purdue_drug_discovery_facility_fc72a4a",
+      "id": "purdue_drug_discovery_facility_fc72a4a",
       "kind": "detailed",
-      "file": "buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend",
-      "collection": "Asset_massing_purdue_drug_discovery_facility_fc72a4a",
-      "scene": "Building_massing_purdue_drug_discovery_facility_fc72a4a",
+      "file": "buildings/purdue_drug_discovery_facility_fc72a4a.blend",
+      "collection": "Asset_purdue_drug_discovery_facility_fc72a4a",
+      "scene": "Building_purdue_drug_discovery_facility_fc72a4a",
       "objects": [
-        "DRUG | GIS footprint walls, three-storey brick and glazing",
-        "DRUG | dark brick plinth",
-        "DRUG | story slabs and roof plane",
-        "DRUG | roof parapet",
-        "DRUG | facade glazing and aluminum window frames",
-        "DRUG | thin cantilever entrance canopy",
-        "DRUG | bronze canopy fascia",
-        "DRUG | canopy column 01",
-        "DRUG | canopy column 02",
-        "DRUG | canopy column 03",
-        "DRUG | canopy column 04",
-        "DRUG | canopy soffit linear light",
-        "DRUG | canopy soffit linear light.001",
-        "DRUG | canopy soffit linear light.002",
-        "DRUG | screened rooftop equipment 01",
-        "DRUG | rooftop equipment louver band",
-        "DRUG | rooftop equipment louver band.001",
-        "DRUG | screened rooftop equipment 02",
-        "DRUG | rooftop equipment louver band.002",
-        "DRUG | rooftop equipment louver band.003",
-        "DRUG | screened rooftop equipment 03",
-        "DRUG | rooftop equipment louver band.004",
-        "DRUG | rooftop equipment louver band.005",
-        "DRUG | lobby gallery slab",
-        "DRUG | lobby gallery slab.001",
-        "DRUG | interior reception desk",
-        "DRUG | reception desk dark toe kick",
-        "DRUG | lobby feature wall",
-        "DRUG | lobby feature accent",
-        "DRUG | lobby collaboration table 1",
-        "DRUG | lobby table support",
-        "DRUG | lobby table support.001",
-        "DRUG | lobby collaboration table 2",
-        "DRUG | lobby table support.002",
-        "DRUG | lobby table support.003",
-        "AssetRoot_massing_purdue_drug_discovery_facility_fc72a4a"
+        "AssetRoot_purdue_drug_discovery_facility_fc72a4a",
+        "DRUG_Ext_Masonry_Precast",
+        "DRUG_Ext_Roof_Butterfly",
+        "DRUG_Ext_Glazing_Mullions",
+        "DRUG_Int_Structure_Slabs",
+        "DRUG_Int_Stairs_Elevators",
+        "DRUG_Int_F1_Commons_Conf",
+        "DRUG_Int_F1_Labs_Offices",
+        "DRUG_Int_F2_Interior",
+        "DRUG_Int_F3_Interior",
+        "DRUG_LT_NStair_F1",
+        "DRUG_LT_SStair_F1",
+        "DRUG_LT_NStair_F2",
+        "DRUG_LT_SStair_F2",
+        "DRUG_LT_NStair_F3",
+        "DRUG_LT_SStair_F3",
+        "DRUG_LT_F1_ElevLobby",
+        "DRUG_LT_F2_ElevLobby",
+        "DRUG_LT_F3_ElevLobby",
+        "DRUG_LT_F1_Mens",
+        "DRUG_LT_F1_Womens",
+        "DRUG_LT_F2_Mens",
+        "DRUG_LT_F2_Womens",
+        "DRUG_LT_F3_Mens",
+        "DRUG_LT_F3_Womens",
+        "DRUG_LT_F1_Lab_-6_-6",
+        "DRUG_LT_F1_Lab_-6_4",
+        "DRUG_LT_F1_Lab_-6_13",
+        "DRUG_LT_F1_Lab_0_-6",
+        "DRUG_LT_F1_Lab_0_4",
+        "DRUG_LT_F1_Lab_0_13",
+        "DRUG_LT_F1_Lab_6_-6",
+        "DRUG_LT_F1_Lab_6_4",
+        "DRUG_LT_F1_Lab_6_13",
+        "DRUG_LT_F1_WOff_-1",
+        "DRUG_LT_F1_EOff_-1",
+        "DRUG_LT_F1_WOff_7",
+        "DRUG_LT_F1_EOff_7",
+        "DRUG_LT_F1_WOff_16",
+        "DRUG_LT_F1_EOff_16",
+        "DRUG_LT_F1_NWConf",
+        "DRUG_LT_F1_SWComm",
+        "DRUG_LT_F2_Lab_-6_-6",
+        "DRUG_LT_F2_Lab_-6_4",
+        "DRUG_LT_F2_Lab_-6_13",
+        "DRUG_LT_F2_Lab_0_-6",
+        "DRUG_LT_F2_Lab_0_4",
+        "DRUG_LT_F2_Lab_0_13",
+        "DRUG_LT_F2_Lab_6_-6",
+        "DRUG_LT_F2_Lab_6_4",
+        "DRUG_LT_F2_Lab_6_13",
+        "DRUG_LT_F2_LabS_-6",
+        "DRUG_LT_F2_LabS_6",
+        "DRUG_LT_F2_WOff_-1",
+        "DRUG_LT_F2_EOff_-1",
+        "DRUG_LT_F2_WOff_7",
+        "DRUG_LT_F2_EOff_7",
+        "DRUG_LT_F2_WOff_16",
+        "DRUG_LT_F2_EOff_16",
+        "DRUG_LT_F2_NWConf",
+        "DRUG_LT_F2_SEConf",
+        "DRUG_LT_F2_SWComm",
+        "DRUG_LT_F3_Lab_-6_-6",
+        "DRUG_LT_F3_Lab_-6_4",
+        "DRUG_LT_F3_Lab_-6_13",
+        "DRUG_LT_F3_Lab_0_-6",
+        "DRUG_LT_F3_Lab_0_4",
+        "DRUG_LT_F3_Lab_0_13",
+        "DRUG_LT_F3_Lab_6_-6",
+        "DRUG_LT_F3_Lab_6_4",
+        "DRUG_LT_F3_Lab_6_13",
+        "DRUG_LT_F3_LabS_-6",
+        "DRUG_LT_F3_LabS_6",
+        "DRUG_LT_F3_WOff_-1",
+        "DRUG_LT_F3_EOff_-1",
+        "DRUG_LT_F3_WOff_7",
+        "DRUG_LT_F3_EOff_7",
+        "DRUG_LT_F3_WOff_16",
+        "DRUG_LT_F3_EOff_16",
+        "DRUG_LT_F3_NWConf",
+        "DRUG_LT_F3_SEConf",
+        "DRUG_LT_F3_SWComm",
+        "DRUG_LT_F1_Commons_N",
+        "DRUG_LT_F1_Commons_S",
+        "DRUG_LT_F1_MainConf",
+        "DRUG_LT_F1_SELab",
+        "DRUG_LT_F1_Receiving"
       ],
-      "object_count": 36,
+      "object_count": 87,
       "bounds_world_m": [
         [
-          -345.4104766845703,
-          -305.81211853027344
+          -348.181621,
+          -304.999351
         ],
         [
-          -647.9865417480469,
-          -597.6402893066406
+          -649.043762,
+          -597.497751
         ],
         [
           0.0,
-          17.030000686645508
+          20.280001
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -345.41046142578125,
-          -305.8121032714844
+          -348.181621,
+          -304.999351
         ],
         [
-          -647.986572265625,
-          -597.6403198242188
+          -649.043762,
+          -597.497751
         ],
         [
           0.0,
-          17.030000686645508
+          20.280001
         ]
       ],
-      "accuracy_status": "independent grade 9.1/10; exact floor elevations and some rear facade details remain estimated",
+      "accuracy_status": "second_pass_verified_10_of_10",
       "placement_transform": "master collection-instance marker translates local geometry to placement_origin_xy_m",
       "source_bounds_world_m": [
         [
@@ -133808,21 +133859,22 @@
         -325.6112823486328,
         -622.8134460449219
       ],
-      "master_visibility": "superseded by detailed purdue_drug_discovery_facility",
       "local_bounds_m": [
         [
-          -19.7991943359375,
-          19.799163818359375
+          -22.570339,
+          20.611931
         ],
         [
-          -25.173095703125,
-          25.17315673828125
+          -26.230316,
+          25.315695
         ],
         [
           0.0,
-          17.030000686645508
+          20.280001
         ]
-      ]
+      ],
+      "independent_grade": 10.0,
+      "independent_grade_file": "../audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_purdue_fire_department_520430b",
