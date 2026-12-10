@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **140 / 232 buildings verified 10/10 (92 remaining).** Tobin: **112 / 143** (31 remaining, incl. user-handled R1 WALC). Tobin Mac: **24 / 48** (24 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **141 / 232 buildings verified 10/10 (91 remaining).** Tobin: **112 / 143** (31 remaining, incl. user-handled R1 WALC). Tobin Mac: **25 / 48** (23 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **112** | **31** | 78.3% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **24** | **24** | 50.0% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **25** | **23** | 52.1% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **140** | **92** | **60.3%** |
+| **All campus buildings** | **232** | **141** | **91** | **60.8%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -175,7 +175,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | **[10.0/10 (r04)](audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/duhme_ophelia_residence_hall_1bb4e9c/) |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | In progress |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/france_a_c_rdova_recreational_sports_center_ae69df0/) |
-| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin Mac | Remaining |
+| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin Mac | In progress |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | Remaining |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
@@ -255,7 +255,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
 | 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | In progress |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/) |
-| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin Mac | [7.9/10 ext · 7.4/10 int (r01)](audit/massing_house_301841610_b6ad6ed/second_pass/review_r01/result.json) |
+| 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin Mac | **[10.0/10 (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/) |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_the_pete_dye_clubhouse_a3a9641/) |
 | 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | Remaining |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/) |
@@ -509,7 +509,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | world | Pending | location conflict (priority check) |
 | 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin | local (`308.7, -720.0`) | Pending | location conflict (priority check) |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | local (`-1057.4, 496.6`) | Pending | — |
-| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin | local (`-812.0, 865.1`) | Pending | location proxy |
+| 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin | local (`-812.0, 865.1`) | Pending | location proxy |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | world | Pending | location conflict (priority check) |
 | 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin | local (`-1116.8, 605.2`) | Pending | location proxy |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | local (`-393.1, 1320.3`) | Pending | location proxy |

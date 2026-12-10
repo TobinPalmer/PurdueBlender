@@ -145,3 +145,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256:** `5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25`
 - **Manifest Contract:** `id: "convergence_center"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-1131.698568664057, -405.52500592356535]`), `scene: "Scene"`, `collection: "Asset_convergence_center"`, `root: "AssetRoot_convergence_center"`, `object_count: 89`, local bounds `X=[-20.4, 23.65]`, `Y=[-51.5, 44.400002]`, `Z=[0.0, 23.450001]`, 30/30 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/convergence_center.blend` (`Asset_convergence_center`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment status for R208 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R216 — Purdue University Evans Scholars House (`house_301841610_b6ad6ed`, renamed from `massing_house_301841610_b6ad6ed`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json`](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/house_301841610_b6ad6ed/`](finished_buildings/house_301841610_b6ad6ed/) (12 renders)
+- **Asset Path:** [`modular/buildings/house_301841610_b6ad6ed.blend`](modular/buildings/house_301841610_b6ad6ed.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `5bfb0872f2428d38ed3e0ea617f779f143a5508cd70d7b6e029c5d189694e07d` (pre-rename certified SHA-256: `b9f6f88681d1f1d09b951bc67fa5bf9c4a86c39a297345b0c99a344ecb69a49d`)
+- **Manifest Contract:** `id: "house_301841610_b6ad6ed"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-811.9594174329835, 865.1373550740957]`), `scene: "Building_house_301841610_b6ad6ed"`, `collection: "Asset_house_301841610_b6ad6ed"`, `root: "AssetRoot_house_301841610_b6ad6ed"`, `object_count: 53`, local bounds `X=[-27.783716, 28.296305]`, `Y=[-20.056845, 21.187723]`, `Z=[0.0, 11.78]`, 6/6 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Relink `modular/buildings/house_301841610_b6ad6ed.blend` (`Asset_house_301841610_b6ad6ed`) onto the `Placement_house_301841610_b6ad6ed` marker in `purdue_campus_master.blend` (replacing superseded `Asset_massing_house_301841610_b6ad6ed`), verify placement & fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R216.

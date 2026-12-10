@@ -50,7 +50,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Duhme (Ophelia) Residence Hall | [duhme_ophelia_residence_hall_1bb4e9c.blend](buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | 1491 |
 | Earhart Hall | [massing_earhart_hall_0f14209.blend](buildings/massing_earhart_hall_0f14209.blend) | 25 |
 | Electrical Engineering (R2 independently graded 8.3/10; accepted) | [electrical_engineering.blend](buildings/electrical_engineering.blend) | 4774 |
-| Evans Scholars House (R1 independently graded 8.4/10; integrated) | [massing_house_301841610_b6ad6ed.blend](buildings/massing_house_301841610_b6ad6ed.blend) | 202 |
+| Evans Scholars House (second-pass verified 10.0/10.0 ext+int) | [house_301841610_b6ad6ed.blend](buildings/house_301841610_b6ad6ed.blend) | 53 |
 | Elliott Hall Of Music | [elliott_hall_of_music.blend](buildings/elliott_hall_of_music.blend) | 137 |
 | Fairway Cooperative | [massing_fairway_cooperative_2101b77.blend](buildings/massing_fairway_cooperative_2101b77.blend) | 571 |
 | Family Express | [massing_family_express_a07e1fb.blend](buildings/massing_family_express_a07e1fb.blend) | 503 |
@@ -372,7 +372,7 @@ Zeta Beta Tau at FID 762 / 900 David Ross retains campus-world coordinates in th
 | Windsor Halls (R4 independently graded 8.1/10; accepted) | [massing_windsor_halls_80aeb51.blend](buildings/massing_windsor_halls_80aeb51.blend) | 196 |
 | Pi Beta Phi (R1 independently graded 8.5/10; accepted) | [house_301838781_891384f.blend](buildings/house_301838781_891384f.blend) | 698 |
 | Delta Delta Delta — Gamma Iota Chapter (second-pass 10.0/10.0 ext+int) | [house_301841333_affe21e.blend](buildings/house_301841333_affe21e.blend) | 57 |
-| Evans Scholars House (R1 independently graded 8.4/10; accepted) | [massing_house_301841610_b6ad6ed.blend](buildings/massing_house_301841610_b6ad6ed.blend) | 202 |
+| Evans Scholars House (second-pass verified 10.0/10.0 ext+int) | [house_301841610_b6ad6ed.blend](buildings/house_301841610_b6ad6ed.blend) | 53 |
 | Gamma Phi Beta (independently graded 8.3/10; integrated and fresh-open PASS) | [gamma_phi_beta.blend](buildings/gamma_phi_beta.blend) | 255 |
 | West Lafayette Junior-Senior High School | [massing_west_lafayette_junior_senior_high_school_fa45bd1.blend](buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | 11 |
 | West Lafayette Intermediate School (R3 independently graded 8.4/10; accepted) | [massing_west_lafayette_intermediate_school_d72f0fa.blend](buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | 1862 |

@@ -1,0 +1,156 @@
+{
+  "building_id": "house_301841610_b6ad6ed",
+  "building_name": "Purdue University Evans Scholars House",
+  "revision": "r02",
+  "asset_path": "modular/buildings/house_301841610_b6ad6ed.blend",
+  "asset_sha256": "5bfb0872f2428d38ed3e0ea617f779f143a5508cd70d7b6e029c5d189694e07d",
+  "reviewer": "verifier-3 (Independent Gemini Reviewer)",
+  "reviewed_at": "2026-12-10T01:36:47.415898+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Exact Purdue GIS FID 631 (SOES) / OSM Way 301841610 U-shaped two-story Colonial Revival footprint (56.08 x 41.24 x 11.78 m local bounds), crisp cross-hipped charcoal-slate roof with dark ridge caps, East monumental tetrastyle Doric portico + central gabled pediment, central white louvered roof cupola, and NE multi-flue brick chimney."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "All 1F/2F multi-pane 6/6 sash windows with dark Evans forest-green shutters, sills, lintels, recessed glazing, East double glazed front doors, South curved barrel awning entry, North terrace double doors + sloped awning, and milky translucent frosted privacy glazing on the 2F East Spa Bath window (verified both exterior and interior; 0/312 blocked glazing faces)."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "R01-F01 completely resolved: 0 ShaderNodeTexBrick materials use Object coordinates; all brick walls, portico piers, monument sign piers, and chimney display crisp horizontal running-bond multi-tone brick; roof shingles darkened to medium charcoal-slate with dark ridge caps; awnings and shutters deepened to authentic Evans forest green; 6/6 packed RGBA images have portable filepath=''; 0 flat 2-node shaders across 62 materials."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "R01-F02 completely resolved: true circular turned gold-rimmed East pediment crest medallion with cleanly inset 'EVANS SCHOLARS / ES / PURDUE 1967', crisp dark monument sign ('EVANS SCHOLARS / 1001 HILLTOP DRIVE'), all 4 NE HVAC condensers upgraded with 7 side intake louvers, recessed dark coil cores, circular shrouds, and 8-spoke top wire fan grilles, plus fuller layered evergreen foundation hedges and perimeter terrace railings."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Exact scene/collection/root contract (Building_house_301841610_b6ad6ed / Asset_... / AssetRoot_...), 0 stray/unparented/cameras/fonts/libs, 0/45 ray-visible AREA lights, 0/0/0 strict BVH SAT at 4 mm and 6 mm across 214,372 triangles, 0/8,824 inverted closed shells, 0/5,067 floating islands at 18 mm and 25 mm, and 0/41 mirrored image UVs."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "R01-F03 & R01-F06 completely resolved: full two-story 60-scholar chapter floorplan verified across 19 interior/cutaway renders and 3 independent interior probes. 1F Director's Suite South accent wall is 100% solid behind the queen headboard with relocated West-wall En-Suite Bath door into a fully detailed private bathroom; 2F West Spa Bath Stalls #1 & #2 closed leaving South entry door 100% unobstructed; both 2F East and West stairwell overlook landings are furnished; logical circulation across East Foyer, Great Room, Dining, Commercial Kitchen, Study, Game Lounge, Laundry/Caddie Lockers, 12 scholar suites, and 2F communal baths."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "R01-F04 & R01-F05 completely resolved: 1F Guest Powder Room upgraded with 3-door paneled shaker vanity, brass pulls, toe-kick, and towel ring; 1F Commercial Kitchen includes a full Stainless Coffee & Beverage Station (3-door cabinet, marble counter, dual-carafe brewer, mugs, bracketed upper shelf); East Foyer & Dining urns feature turned brass pedestal floral arrangements; Game Lounge billiards table has recessed corner pockets + 4-door mahogany media console & soundbar; Caddie Lockers feature detailed forest-green golf bags with 5 sculpted club heads and crisp shelf brackets."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "R01-F01, R01-F04 & R01-F06 completely resolved: crisp straight oak plank floorboards across all wood-floor rooms, horizontal running-bond firebox brick and kitchen backsplash, horizontal white subway tile on all 1F/2F walk-in shower partitions, milky translucent frosted privacy glazing on the 2F East Spa Bath window, unbroken continuous crown molding above the Great Room fireplace crest, crisp 90-degree outside-corner baseboard/crown miters, and warm balanced Cycles lighting with 0 camera/ray-visible emitters."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Literal zeroes on every fresh-open Blender 5.3.1 audit gate: 0/0/0 strict BVH SAT at 4 mm and 6 mm, 0/8,824 inverted closed shells, 0/5,067 floating components at 18 mm and 25 mm, 0/312 blocked glazing faces, 0/41 mirrored art/signage/rug UVs, and 0 sky leaks or obstructed doorways."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Every room across Floor 1 and Floor 2 cutaways (int_cut_01, int_cut_02) and all 17 room renders + 3 independent verifier probes presents museum-grade architectural cohesion, readable Purdue Evans Scholars chapter identity, and consistent visual finish from foyer checkerboard tile through commercial kitchen, lounge, landings, bedrooms, and communal spa baths."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 16,
+    "revision_r02_renders_reviewed": 29,
+    "independent_verification_probes_rendered": 6,
+    "inspection_report": "audit/house_301841610_b6ad6ed/second_pass/review_r02/inspection_report.json",
+    "prior_findings_resolved": [
+      "R01-F01",
+      "R01-F02",
+      "R01-F03",
+      "R01-F04",
+      "R01-F05",
+      "R01-F06"
+    ]
+  },
+  "reviewed_views": [
+    "review_r02/renders/r02_probe_ext_01_east_portico_medallion.png",
+    "review_r02/renders/r02_probe_ext_02_south_awning_hedges.png",
+    "review_r02/renders/r02_probe_ext_03_north_hvac_roof.png",
+    "review_r02/renders/r02_probe_int_01_director_suite_clear.png",
+    "review_r02/renders/r02_probe_int_02_2f_west_spa_bath_clear.png",
+    "review_r02/renders/r02_probe_int_03_2f_east_spa_bath_frosted.png",
+    "revision_r02/renders_exterior/ext_01_east_portico_hero.png",
+    "revision_r02/renders_exterior/ext_02_east_portico_closeup.png",
+    "revision_r02/renders_exterior/ext_03_se_oblique_birdseye.png",
+    "revision_r02/renders_exterior/ext_04_south_parking_awning.png",
+    "revision_r02/renders_exterior/ext_05_sw_oblique_birdseye.png",
+    "revision_r02/renders_exterior/ext_06_west_elevation.png",
+    "revision_r02/renders_exterior/ext_07_north_golf_rear_oblique.png",
+    "revision_r02/renders_exterior/ext_08_ne_chimney_cupola_hvac.png",
+    "revision_r02/renders_exterior/ext_09_top_ortho_roof.png",
+    "revision_r02/renders_exterior/ext_10_hvac_north_closeup.png",
+    "revision_r02/renders_interior/int_01_1f_east_trophy_foyer.png",
+    "revision_r02/renders_interior/int_02_1f_ne_fireside_great_room.png",
+    "revision_r02/renders_interior/int_03_1f_se_study_library.png",
+    "revision_r02/renders_interior/int_04_1f_formal_dining_hall.png",
+    "revision_r02/renders_interior/int_05_1f_commercial_kitchen.png",
+    "revision_r02/renders_interior/int_05b_1f_kitchen_coffee_station.png",
+    "revision_r02/renders_interior/int_06_1f_game_billiards_lounge.png",
+    "revision_r02/renders_interior/int_07_1f_powder_room_vanity.png",
+    "revision_r02/renders_interior/int_08_1f_director_suite.png",
+    "revision_r02/renders_interior/int_08b_1f_director_ensuite_bath.png",
+    "revision_r02/renders_interior/int_09_1f_laundry_caddie_lockers.png",
+    "revision_r02/renders_interior/int_10_2f_east_stair_overlook.png",
+    "revision_r02/renders_interior/int_10b_2f_west_stair_overlook.png",
+    "revision_r02/renders_interior/int_11_2f_central_corridor_lounge.png",
+    "revision_r02/renders_interior/int_12_2f_scholar_bedroom_203.png",
+    "revision_r02/renders_interior/int_13_2f_west_spa_bath_vanity.png",
+    "revision_r02/renders_interior/int_14_2f_east_spa_bath_showers.png",
+    "revision_r02/renders_interior/int_cut_01_floor1.png",
+    "revision_r02/renders_interior/int_cut_02_floor2.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Private chapter room-by-room interior photography is limited to publicly available Evans Scholars / Purdue chapter sources; residential suite layouts and back-of-house rooms follow verified footprint/fenestration alignment and chapter-house architectural standards."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs": true,
+    "zero_visible_lights_any_ray": true,
+    "portable_packed_textures": true,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "strict_sat_4mm_zero": true,
+    "strict_sat_6mm_zero": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "zero_mirrored_uvs": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "recommended_gallery_renders": [
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_01_east_portico_hero.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_02_east_portico_closeup.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_03_se_oblique_birdseye.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_04_south_parking_awning.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_07_north_golf_rear_oblique.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_exterior/ext_08_ne_chimney_cupola_hvac.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_01_1f_east_trophy_foyer.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_02_1f_ne_fireside_great_room.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_04_1f_formal_dining_hall.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_08_1f_director_suite.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png",
+    "audit/house_301841610_b6ad6ed/second_pass/revision_r02/renders_interior/int_cut_02_floor2.png"
+  ],
+  "pre_rename_asset_sha256": "b9f6f88681d1f1d09b951bc67fa5bf9c4a86c39a297345b0c99a344ecb69a49d",
+  "massing_prefix_removed": true
+}

@@ -1,0 +1,174 @@
+{
+  "building_id": "house_301841610_b6ad6ed",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_301841610_b6ad6ed.blend",
+  "asset_sha256": "0bc7e3c374e1c7644d98de643f76c95bc768cc4277919afc595861105eb2d1a2",
+  "file_size_bytes": 2717501,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_house_301841610_b6ad6ed",
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "object_count": 53,
+    "mesh_count": 7,
+    "mesh_names": [
+      "ES_ExteriorShell",
+      "ES_ExteriorTrim",
+      "ES_Glazing",
+      "ES_InteriorFurniture",
+      "ES_InteriorShell",
+      "ES_RoofSystem",
+      "ES_SiteContext"
+    ],
+    "light_count": 45,
+    "total_verts": 96024,
+    "total_polys": 73937,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_any_ray_lights": [],
+    "packed_images": [
+      {
+        "name": "Tex_ES_ArtComposite",
+        "size": [
+          512,
+          384
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_ArtComposite.png"
+      },
+      {
+        "name": "Tex_ES_ArtCrest",
+        "size": [
+          512,
+          384
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_ArtCrest.png"
+      },
+      {
+        "name": "Tex_ES_ArtGolf",
+        "size": [
+          512,
+          384
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_ArtGolf.png"
+      },
+      {
+        "name": "Tex_ES_MonumentSign",
+        "size": [
+          512,
+          256
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_MonumentSign.png"
+      },
+      {
+        "name": "Tex_ES_PedimentCrest",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_PedimentCrest.png"
+      },
+      {
+        "name": "Tex_ES_RugWoven",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//../../../../../../../../tmp/Tex_ES_RugWoven.png"
+      }
+    ],
+    "unpacked_images": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -27.7837,
+      28.2963
+    ],
+    "y": [
+      -20.0568,
+      21.1877
+    ],
+    "z": [
+      0.0,
+      11.78
+    ],
+    "size": [
+      56.08,
+      41.2446,
+      11.78
+    ]
+  },
+  "materials": {
+    "total_materials": 61,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 59,
+    "brick_tex_object_coord_materials": [
+      "ES_BathTile",
+      "ES_Firebrick",
+      "ES_KitchenTile",
+      "ES_RedBrick",
+      "ES_ShingleRoof",
+      "ES_SubwayTile"
+    ]
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 160878,
+    "results": {
+      "4mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 0,
+        "opp_normal_total": 33205,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat_same_normal": 0,
+        "cross_obj_same_mat_same_normal": 0,
+        "same_obj_same_mat_same_normal": 0,
+        "opp_normal_total": 41141,
+        "samples": []
+      }
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 7761,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_18mm_audit": {
+    "tol_mm": 18.0,
+    "total_islands": 4355,
+    "grounded_count": 4355,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "floating_25mm_audit": {
+    "tol_mm": 25.0,
+    "total_islands": 4355,
+    "grounded_count": 4355,
+    "floating_count": 0,
+    "floating_samples": []
+  },
+  "glazing_blockage_audit": {
+    "total_glazing_polys": 312,
+    "blocked_count": 0,
+    "blocked_samples": []
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "ES_ArtComposite",
+      "ES_ArtCrest",
+      "ES_ArtGolf",
+      "ES_MonumentSign",
+      "ES_PedimentCrest",
+      "ES_RugWoven"
+    ],
+    "total_image_textured_faces": 36,
+    "mirrored_uv_face_count": 0,
+    "samples": []
+  }
+}

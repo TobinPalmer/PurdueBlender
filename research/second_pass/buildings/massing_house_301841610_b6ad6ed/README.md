@@ -1,7 +1,0 @@
-# R216 — Purdue University Evans Scholars Chapter House (`massing_house_301841610_b6ad6ed`)
-
-- **Official Name:** Evans Scholars House (Purdue University Chapter, WGA Evans Scholars Foundation)
-- **Address:** 1001 Hilltop Drive, West Lafayette, IN 47906
-- **GIS / OSM Identifiers:** Purdue ArcGIS `BuildingShapesZip4` `FID 631` (`BLDG_ABBR = SOES`, `BUILDING_N = Evans Scholars`, `ADDRESS = 1001 Hilltop Dr`, `Extrution = 31 ft = 9.45 m`); OSM Way `301841610` (`40.435186° N, -86.923229° W`).
-- **Location Verification:** Confirmed exact match (`local_coordinates: true`, master placement `[-811.9594, +865.1374]`, `-21.80°` azimuth) on the north side of Hilltop Drive parking lot directly bordering Purdue's Ackerman-Allen Golf Course. Zero location conflict.
-- **Architectural Character:** Traditional 2-story Georgian/Colonial Revival collegiate chapter house in deep warm red-russet running-bond brick with crisp white boxed eaves, dark charcoal-slate architectural shingle hipped-and-gabled roof (`Z_EAVE = 6.45 m`, `Z_RIDGE = 9.45 m`), an iconic East-facing formal classical pedimented portico facing Hilltop Drive with round green-and-white Evans Scholars crest, an octagonal/square white louvered cupola with spun-gold dome & brass finial crowning the East cross-ridge, a tall NE exterior red-brick fireplace chimney with stone medallion, a curved dark Evans-green barrel awning on the South parking-lot entry, and a long green rear terrace awning overlooking a raised NW concrete golf-course patio deck.

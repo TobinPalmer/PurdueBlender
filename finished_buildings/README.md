@@ -109,3 +109,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Redeemer Lutheran Church (510 E. Lindberg Ave.) | `redeemer_lutheran_church_2e5ce2f` | `revision_r03` | 12 |
 | Chi Psi Fraternity Lodge (950 David Ross Rd.) | `chi_psi` | `revision_r02` | 12 |
 | Convergence Center for Innovation and Collaboration (101 Foundry Dr.) | `convergence_center` | `revision_r02` | 12 |
+| Purdue University Evans Scholars House (1001 Hilltop Dr.) | `house_301841610_b6ad6ed` | `revision_r02` | 12 |

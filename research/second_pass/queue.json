@@ -10619,11 +10619,11 @@
     },
     {
       "name": "Evans Scholars House",
-      "asset": "modular/buildings/massing_house_301841610_b6ad6ed.blend",
-      "grade": 8.4,
-      "grade_cell": "[8.4/10](audit/evans_scholars_house/independent_grade_r1/result.json)",
-      "status": "Finished; FID 755 / 1001 Hilltop Dr identity and footprint supported; master fresh-open PASS; roof dimensions and interior layout remain estimated",
-      "building_id": "massing_house_301841610_b6ad6ed",
+      "asset": "modular/buildings/house_301841610_b6ad6ed.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/house_301841610_b6ad6ed/)",
+      "status": "Finished",
+      "building_id": "house_301841610_b6ad6ed",
       "old_rank": 158,
       "old_grade": 8.4,
       "importance": 2,
@@ -10660,8 +10660,8 @@
       "prominence_points": 5.0,
       "grade_points": 7.894736842105264,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/house_301841610_b6ad6ed/README.md",
       "rank": 216
     },
     {
