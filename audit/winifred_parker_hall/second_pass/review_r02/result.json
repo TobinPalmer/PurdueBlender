@@ -1,0 +1,217 @@
+{
+  "building_id": "winifred_parker_hall",
+  "asset_id": "winifred_parker_hall",
+  "building_name": "Winifred Parker Residence Hall (PKRW)",
+  "rank": 110,
+  "round": 2,
+  "revision": "r02",
+  "reviewer": "verifier-pkrw-r02",
+  "reviewed_at_utc": "2026-12-10T12:25:00Z",
+  "asset_path": "modular/buildings/winifred_parker_hall.blend",
+  "asset_sha256": "13e64f3a099b699941b8369e914089c037dae2377659ae57b282101e991cd9c4",
+  "asset_bytes": 5115126,
+  "max_score": 10,
+  "score": 7.95,
+  "score_method": "mean(exterior_score, interior_score); exterior = sum of 5 weighted rubric criteria (modular/AGENTS.md)",
+  "exterior_score": 7.3,
+  "interior_score": 8.6,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "windows_fenestration": {
+      "max": 3.0,
+      "awarded": 1.7,
+      "citations": ["sources/sv_01_south_third_mid_wide.jpg", "sources/sv_01_south_third_mid_zoom.jpg", "sources/sv_03_se_third_quad_zoom.jpg", "sources/official_gallery/purdue_vpsl_2021_hero.jpg", "r02/ext_01_south_third_hero_sv01.png", "r02/ext_04_east_promenade_vpsl2021.png", "r02/ext_05_east_spine_full_elev.png"],
+      "deductions": "-0.6 residential windows are near-square/landscape (~1:1) instead of tall narrow (~1:2) on every elevation; -0.3 pale limestone window heads/sills missing; -0.25 east-facade paired-window couplets missing (all singles); -0.15 south bar has 8 bays vs 9 in sv_01. Floor count, 1F storefront/2F band position and overall solid-to-void distribution are correct (credited)."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 1.9,
+      "citations": ["sources/sv_03_se_third_quad_wide.jpg", "sources/sv_02_sw_third_starbucks_wide.jpg", "sources/sv_01_south_third_mid_zoom.jpg", "r02/ext_02_se_glass_tower_sv03.png", "r02/ext_03_sw_starbucks_slot_sv02.png", "r02/ext_09_se_monument_starbucks.png"],
+      "deductions": "SE chamfered glass tower, west glass slot, Starbucks/market storefronts and monument sign are all present and correctly located (credited). -0.3 tower curtain wall reads as wide horizontal white slabs with clear glass instead of pale panel frame with narrow vertical blue-tinted lites; -0.15 west slot too wide; -0.15 continuous storefront sunshade/clerestory band along Third St. missing."
+    },
+    "proportions_roof": {
+      "max": 2.0,
+      "awarded": 1.8,
+      "citations": ["sources/indiana_ortho_6in_pkrw_overlay.jpg", "sources/esri_z20_pkrw.jpg", "sources/ndhm_heights_pkrw_2018.json", "r02/ext_10_aerial_tpo_penthouses.png", "r02/ext_07_west_courtyards_oblique.png"],
+      "deductions": "E/comb footprint, two courtyards, 5 storeys, 17.9 m deck/18.4 m coping and two penthouses match ortho + LiDAR (credited). -0.1 missing 4F/5F limestone belt course changes the facade's horizontal proportioning; -0.1 parapet coping reads as a thick pale band vs the thin cap in sv_01/sv_02."
+    },
+    "materials": {
+      "max": 1.5,
+      "awarded": 1.05,
+      "citations": ["sources/sv_01_south_third_mid_wide.jpg", "sources/sv_02_sw_third_starbucks_wide.jpg", "sources/official_gallery/purdue_vpsl_2021_hero.jpg", "r02/ext_01_south_third_hero_sv01.png", "r02/ext_04_east_promenade_vpsl2021.png"],
+      "deductions": "-0.25 exterior glazing is effectively fully transparent (punched windows read as open holes; interiors fully exposed) vs reflective blue-gray glass in every photo; -0.2 brick reads light salmon-pink in sunlit views vs deep multi-toned red-brown."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.85,
+      "citations": ["r02/ext_01..ext_10"],
+      "deductions": "-0.15 the same window/glass errors repeat consistently on every elevation; L4-L5 corner rooms behind north-block windows in ext_08 still read as blank white boxes."
+    },
+    "interior_spatial_coherence": {"max": 10, "awarded": 8.4},
+    "interior_furnishing_and_craft": {"max": 10, "awarded": 8.6},
+    "interior_lighting_and_presentation": {"max": 10, "awarded": 9.0},
+    "interior_exterior_coherence": {"max": 10, "awarded": 8.4}
+  },
+  "interior": {
+    "score": 8.6,
+    "accepted": false,
+    "summary": "All four r01 graphic-text defects are genuinely fixed (Starbucks 3-column menu, Learning Commons header, heritage print caption, lobby directory) and the int_12 doorway is now unobstructed; the ADA door now hinges on its pilaster with a drum light and tiled 4th wall. However int_08 regressed (stall left partition removed so the toilet is open to the room), int_09 is a vast near-empty ~18x15 m hall with an untextured ceiling, plan_01..03 still contain large empty unpartitioned zones (east spine at L2/L3, NE rooms at L1), int_11/int_12 have near-camera intrusions, and the Third Street Market lacks the grab-and-go coolers the dossier calls for."
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": false,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Residential window proportions, heads and rhythm wrong on all elevations",
+      "views": ["ext_01_south_third_hero_sv01.png", "ext_02_se_glass_tower_sv03.png", "ext_03_sw_starbucks_slot_sv02.png", "ext_04_east_promenade_vpsl2021.png", "ext_05_east_spine_full_elev.png", "ext_06_ne_north_wings_oblique.png"],
+      "details": "References (sv_01 wide/zoom, sv_02, sv_03 zoom, purdue_vpsl_2021_hero) show tall narrow punched windows (~1.0-1.1 m wide x ~2.0-2.2 m tall, aspect ~1:2) with a pale limestone head block and pale sill on every L2-L5 opening; on the east (and long) facades they alternate between paired couplets (two narrow lites ~0.25 m apart under one shared stone head) and singles; the south bar shows 9 window columns between the SW corner and the glass tower. The model (ext_01: ~45x45 px openings vs ~22x45 px in sv_01) uses near-square/landscape openings with no heads, singles only, and 8 south bays. Fix: rebuild the punched-window schedule per facade: openings ~1.05 x 2.1 m, sill at floor+0.75 m, 0.15-0.2 m limestone head + sill projecting ~3 cm, east/long facades with couplet+single rhythm matching purdue_vpsl_2021_hero and sv_03_zoom, 9 bays on the south bar; keep interior window reveals consistent."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Glazing reads fully transparent; SE glass tower mullion pattern wrong",
+      "views": ["ext_01_south_third_hero_sv01.png", "ext_02_se_glass_tower_sv03.png", "ext_09_se_monument_starbucks.png", "ext_04_east_promenade_vpsl2021.png"],
+      "details": "Every source photo shows reflective blue-gray tinted glass; the SE tower (sv_01 right edge, sv_03 wide/zoom, sv_06) is a pale-silver/limestone panel frame with narrow vertical lites (2-3 per facet per floor plus a transom) and slender silver mullions, rising slightly above the brick parapet. In the model the punched windows read as open holes and the tower is wide horizontal white slabs with clear glass exposing furniture on every floor. Fix: give exterior glass a blue-gray tint, Fresnel reflection (IOR ~1.5, roughness ~0.05) and reduced transmission so it reads like the photos at street distance; rebuild the tower curtain wall with narrow vertical lites and thin vertical pale panels between them, thinner floor-edge spandrels, and a parapet ~0.3-0.5 m above the brick coping."
+    },
+    {
+      "id": "EXT-R2-3",
+      "severity": "moderate",
+      "area": "exterior",
+      "title": "Missing Third St. storefront sunshade/clerestory band; west glass slot too wide",
+      "views": ["ext_01_south_third_hero_sv01.png", "ext_03_sw_starbucks_slot_sv02.png"],
+      "details": "sv_01_zoom shows a continuous thin aluminum sunshade/canopy at ~3.3 m running between the brick piers along the retail frontage, with a clerestory glass band above it up to the limestone 2F band; the model has only one short canopy at the lobby. sv_02 and sv_04 show the west slot as a narrow vertical ribbon of two slim lites per floor; ext_03 shows a near-bay-width slot with wide panes. Fix: add the continuous sunshade + clerestory band across the south retail bays; narrow the west slot glazing to match sv_02 (two narrow lites per floor, brick returns either side)."
+    },
+    {
+      "id": "EXT-R2-4",
+      "severity": "moderate",
+      "area": "exterior",
+      "title": "Brick too light/pink; missing 4F/5F limestone belt course; coping too heavy",
+      "views": ["ext_01_south_third_hero_sv01.png", "ext_02_se_glass_tower_sv03.png", "ext_04_east_promenade_vpsl2021.png"],
+      "details": "sv_01, sv_02 and purdue_vpsl_2021_hero show deep multi-toned red-brown brick and a continuous thin limestone belt course between the 4th and 5th floor windows (sv_01 at y~120, sv_02 near the SW corner), topped by a thin coping. The model's sunlit brick reads light salmon-pink, there is no 4F/5F belt, and the coping is a thick pale band. Fix: darken/desaturate brick albedo toward the photo values (~#7a3b2e average with darker headers), add the 4F/5F belt course (~0.15 m tall, flush/slightly proud) on all brick elevations, and slim the coping to a thin light-gray cap."
+    },
+    {
+      "id": "EXT-R2-5",
+      "severity": "minor",
+      "area": "exterior",
+      "title": "L4-L5 corner rooms behind north-block windows still blank white boxes",
+      "views": ["ext_08_nw_courtyard_elev.png"],
+      "details": "r01 sky-through is fixed, but the right-hand column of 4F/5F windows on the front block in ext_08 shows bare white rooms with a dark beam and no contents. Fix: add simple suite furnishings/curtains or blinds to L4-L5 window rooms (or rely on the tinted glazing from EXT-R2-2 plus blinds) so upper floors read occupied."
+    },
+    {
+      "id": "EVID-R2-1",
+      "severity": "minor",
+      "area": "evidence",
+      "title": "North elevation has no valid reference",
+      "views": ["ext_06_ne_north_wings_oblique.png"],
+      "details": "sources/sv_05_north_wiley_alley_wide.jpg / _zoom.jpg (2019 watermark) show a parking lot and do not show PKRW's north face, so the north wing ends and north elevation fenestration in ext_06 are unverified. Fix: add a dated source that actually shows the north elevation (e.g., Street View from the Wiley Dr/north service drive 2021+, or Purdue Housing photos) to sources/ and the coverage matrix, and adjust the north elevation to it."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "ADA restroom stall regression: left partition removed, toilet open to room",
+      "views": ["int_08_ada_restroom_l1.png"],
+      "details": "In r01 the stall had left and right side panels; in r02 only the right panel remains, so the left pilaster/header stand alone and the toilet is open to the room. The single stall also sits in a very large room, and the right-hand window is a blank opaque white slab. Fix: restore the left side panel (pilaster to back wall, 0.3 m above floor to ~1.8 m), keep the door hinged to the right pilaster, make the room a believable size or add 2-3 more stalls/urinal, and give the window frosted glass with a visible frame and mullions."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "L2 SE glass tower lounge is a vast, nearly empty hall",
+      "views": ["int_09_l2_se_glass_tower_lounge.png", "plan_02_level2_cutaway.png"],
+      "details": "int_09/plan_02 show the SE oak-floored area as roughly 18 x 15 m with one rug, two sofas and a few chairs, a plain untextured beige ceiling (other rooms use acoustic tile), and punched windows on both side walls, so the glass tower doesn't read. Fix: limit the lounge to the tower footprint (~8 x 8 m) against the curtain wall, enclose the rest as corridor plus suites like the other wings, add study tables, lounge seating clusters, a TV wall and carpet tile, and match the ceiling to the rest of L2."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Large empty unpartitioned zones in the cutaways",
+      "views": ["plan_01_level1_cutaway.png", "plan_02_level2_cutaway.png", "plan_03_level3_cutaway.png"],
+      "details": "plan_02 and plan_03: the east spine between the middle wing and the SE lounge (approx. px x 810-895, y 360-540) is bare striped carpet with no corridor walls or rooms. plan_01: empty rooms NE of the north courtyard (px ~810-895, 210-290) and a mostly empty zone east of the community kitchen (px ~720-890, 370-460). Fix: continue the double-loaded corridor and suites (or RA office/laundry/kitchenette) down the east spine on L2/L3, and fit out the empty L1 rooms (mail/parcel, fitness, mechanical/back-of-house with doors)."
+    },
+    {
+      "id": "INT-R2-4",
+      "severity": "minor",
+      "area": "interior",
+      "title": "Near-camera intrusions in int_11/int_12; 'double' room shows one bed",
+      "views": ["int_11_l2_double_dorm_suite.png", "int_12_l3_se_tower_tv_lounge.png"],
+      "details": "int_11: a large cream slab (second bed or desk top) fills ~25% of the lower-right frame, and the only visible bed is a single twin. int_12: a blank wall plane fills the left ~10% of the frame and a chair back is clipped at bottom center. Fix: move the int_11 camera so both beds of the double are fully in frame, and move the int_12 camera off the wall edge and away from the foreground chair."
+    },
+    {
+      "id": "INT-R2-5",
+      "severity": "minor",
+      "area": "interior",
+      "title": "Third Street Market missing grab-and-go coolers and checkout",
+      "views": ["int_05_third_street_market.png"],
+      "details": "The dossier (README section 2) specifies refrigerated grab-and-go coolers and a checkout counter; int_05 shows only gondola shelves stocked with uniform colored blocks and a plain walnut counter. Fix: add a glass-door refrigerated cooler bank (lit interiors, beverage/food rows) along the back wall, a POS checkout with register/card reader at the walnut counter, and varied product packaging."
+    }
+  ],
+  "resolved_from_r01": [
+    "EXT-R1-1 (1) RESOLVED: ext_01 camera pulled back; WINIFRED PARKER HALL monument sign is fully in frame.",
+    "EXT-R1-1 (2) PARTIAL: L4-L5 sky-through in ext_08 is gone, but the rooms read as blank white boxes (see EXT-R2-5).",
+    "INT-R1-1 (1) PARTIAL/REGRESSED: ADA door is now hinged to the right pilaster, the window wall is tiled and a brass-rim drum light was added, but the left stall partition was removed (see INT-R2-1).",
+    "INT-R1-1 (2) RESOLVED: int_12 doorway is now unobstructed (relocated left of the display board).",
+    "INT-R1-2 RESOLVED: Starbucks menu columns separated (int_01); 'LEARNING COMMONS' fully inside the header (int_10/int_12); 'PURDUE UNIVERSITY • THIRD STREET RESIDENCES' unclipped (int_11); lobby directory title has a margin (int_03/int_04)."
+  ],
+  "uncertainties": [
+    "North elevation unverified (sv_05 doesn't show the building).",
+    "Exact per-facade window counts on the long east/west wing faces estimated from oblique photos; couplet/single pattern taken from purdue_vpsl_2021_hero and sv_03_zoom.",
+    "Interior layouts are representative (no published floor plans in sources); judged for plausibility and coherence."
+  ],
+  "reviewed_views": [
+    "ext_01_south_third_hero_sv01.png", "ext_02_se_glass_tower_sv03.png", "ext_03_sw_starbucks_slot_sv02.png", "ext_04_east_promenade_vpsl2021.png", "ext_05_east_spine_full_elev.png", "ext_06_ne_north_wings_oblique.png", "ext_07_west_courtyards_oblique.png", "ext_08_nw_courtyard_elev.png", "ext_09_se_monument_starbucks.png", "ext_10_aerial_tpo_penthouses.png",
+    "int_01_starbucks_espresso_bar.png", "int_02_starbucks_seating_view.png", "int_03_main_lobby_reception.png", "int_04_lobby_grand_staircase.png", "int_05_third_street_market.png", "int_06_east_learning_studio.png", "int_07_community_kitchen.png", "int_08_ada_restroom_l1.png", "int_09_l2_se_glass_tower_lounge.png", "int_10_l2_suite_living_room.png", "int_11_l2_double_dorm_suite.png", "int_12_l3_se_tower_tv_lounge.png",
+    "plan_01_level1_cutaway.png", "plan_02_level2_cutaway.png", "plan_03_level3_cutaway.png"
+  ],
+  "evidence": {
+    "sha256_matches_fresh_open_check": true,
+    "blend_mtime_vs_renders": "blend saved 22:45; all 25 r02 renders written 22:47-22:49 (post-save)",
+    "change_log_present": false,
+    "change_inference": "r01 vs r02 render diffs: ext_01 reframed; int_01/03/04/10/11/12 texture text fixed; int_08 door/tile/light changed and left partition removed; int_12 doorway moved; ext_08 L4-L5 window rooms partitioned.",
+    "independent_blender_reopen": {
+      "script": "review_r02/gate_check.py",
+      "result": "review_r02/gate_check.json",
+      "scene": "Building_winifred_parker_hall",
+      "collection": "Asset_winifred_parker_hall",
+      "root": "AssetRoot_winifred_parker_hall at (0,0,0)",
+      "objects": 37,
+      "objects_outside_asset_collection": 0,
+      "cameras": 0,
+      "external_libraries": 0,
+      "file_images": 21,
+      "unpacked_images": 0,
+      "fonts": 0,
+      "mesh_bounds_local": {"min": [-53.2, -39.932, -0.04], "max": [8.25, 52.752, 21.26]}
+    },
+    "reference_sources_inspected": [
+      "sv_01_south_third_mid_wide/zoom", "sv_02_sw_third_starbucks_wide", "sv_03_se_third_quad_wide/zoom", "sv_04_west_krach_plaza_wide", "sv_05_north_wiley_alley_wide", "sv_06_east_russell_far_wide", "official_gallery/purdue_vpsl_2021_hero", "indiana_ortho_6in_pkrw_overlay", "esri_z20_pkrw"
+    ]
+  },
+  "recommended_gallery_renders": [
+    "ext_01_south_third_hero_sv01.png",
+    "ext_02_se_glass_tower_sv03.png",
+    "ext_03_sw_starbucks_slot_sv02.png",
+    "ext_09_se_monument_starbucks.png",
+    "ext_06_ne_north_wings_oblique.png",
+    "ext_10_aerial_tpo_penthouses.png",
+    "int_01_starbucks_espresso_bar.png",
+    "int_03_main_lobby_reception.png",
+    "int_04_lobby_grand_staircase.png",
+    "int_10_l2_suite_living_room.png",
+    "int_07_community_kitchen.png",
+    "plan_02_level2_cutaway.png"
+  ]
+}
