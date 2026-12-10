@@ -7580,9 +7580,9 @@
     {
       "name": "Drew and Brittany Brees Student Athletic Academic Center",
       "asset": "modular/buildings/brees_student_athletic_academic_center.blend",
-      "grade": 8.5,
-      "grade_cell": "[8.5/10](audit/batch_b_buildings/brees_student_athletic_academic_center_independent_grade_r2/result.json)",
-      "status": "Finished; master sync and fresh-open placement PASS 2026-10-27; interior is schematic and height/orientation remain estimated",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json)",
+      "status": "Finished",
       "building_id": "brees_student_athletic_academic_center",
       "old_rank": 174,
       "old_grade": 8.5,
@@ -7620,8 +7620,8 @@
       "prominence_points": 5.0,
       "grade_points": 7.3684210526315805,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/brees_student_athletic_academic_center/README.md",
       "rank": 154
     },
     {

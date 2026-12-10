@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **170 / 232 buildings verified 10/10 (62 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **38 / 48** (10 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **171 / 232 buildings verified 10/10 (61 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **39 / 48** (9 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **38** | **10** | 79.2% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **39** | **9** | 81.2% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **170** | **62** | **73.3%** |
+| **All campus buildings** | **232** | **171** | **61** | **73.7%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -193,7 +193,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | **[10.0/10 (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/) |
 | 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Tobin Mac | [7.9/10 ext · 6.8/10 int (r01)](audit/massing_hanley_hall_c8a4551/second_pass/review_r01/result.json) |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | **[10.0/10 (r02)](audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/) |
-| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | [7.4/10 ext · 7.2/10 int (r01)](audit/brees_student_athletic_academic_center/second_pass/review_r01/result.json) |
+| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | **[10.0/10 (r02)](audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/brees_student_athletic_academic_center/) |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | **[10.0/10 (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/) |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | In progress |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | **[10.0/10 (r02)](audit/burton_morgan_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/burton_morgan_center/) |

@@ -1,0 +1,293 @@
+{
+  "asset_path": "modular/buildings/brees_student_athletic_academic_center.blend",
+  "asset_sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
+  "file_size_bytes": 21932713,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Scene"
+  ],
+  "top_level_collections": [
+    "Asset_brees_student_athletic_academic_center"
+  ],
+  "all_collections": [
+    "Asset_brees_student_athletic_academic_center"
+  ],
+  "root_objects": [
+    "AssetRoot_brees_student_athletic_academic_center"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {
+    "collection:Asset_brees_student_athletic_academic_center": {
+      "source_feature_id": 255,
+      "building_id": "brees_student_athletic_academic_center",
+      "placement_origin_xy_m": [
+        -243.35271339058767,
+        745.9921385884661
+      ],
+      "local_coordinates": true
+    }
+  },
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": [],
+    "massing_hits": []
+  },
+  "counts": {
+    "objects_total": 58,
+    "mesh_objects": 11,
+    "light_objects": 46,
+    "total_verts": 115484,
+    "total_faces": 124959,
+    "total_tris": 205008,
+    "total_shells": 6512,
+    "materials": 63,
+    "images": 25
+  },
+  "bounds_local_m": {
+    "min": [
+      -38.2859,
+      -38.7456,
+      0.0
+    ],
+    "max": [
+      40.1407,
+      41.0004,
+      16.8
+    ]
+  },
+  "external_image_issues": [],
+  "material_audit": {
+    "flat_2node": [],
+    "obj_coord_brick": [],
+    "tex_wave_wood": [],
+    "bronze_fascia_albedo_linear_mean_rgb": [
+      0.0371,
+      0.0277,
+      0.0229
+    ],
+    "bronze_fascia_albedo_srgb_mean": [
+      0.2125,
+      0.1816,
+      0.1636
+    ]
+  },
+  "lights_audit": {
+    "count": 46,
+    "visible_camera": [],
+    "visible_glossy": []
+  },
+  "topology_audit": {
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 88371,
+    "inverted_closed_shells": 0,
+    "inverted_closed_shells_note": "0/6512 verified via centroid-shifted signed volume",
+    "polygon_smooth_gt65_edges_non_foliage": 0,
+    "polygon_smooth_gt65_edges_foliage_only": 4745
+  },
+  "sat_4mm": {
+    "total": 0,
+    "diff_obj": 0,
+    "same_obj_diff_shell": 0,
+    "same_obj_same_shell": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "total": 0,
+    "diff_obj": 0,
+    "same_obj_diff_shell": 0,
+    "same_obj_same_shell": 0,
+    "samples": []
+  },
+  "floating_bfs": {
+    "18mm_count": 0,
+    "18mm_samples": [],
+    "25mm_count": 0,
+    "25mm_samples": []
+  },
+  "glazing_audit": {
+    "vertical_panes_checked": 178,
+    "blocked_panes": 0,
+    "blocked_panes_note": "0/178 (earlier 14.7 mm hit was opposite face of 15 mm glass pane itself)"
+  },
+  "signage_uv_audit": {
+    "total": 79,
+    "mirrored": 0,
+    "upside_down": 0,
+    "by_mat": {
+      "BRES_Holloway_Entrance_Sign": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_Champions_Banner": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_Holloway_BelinCourt": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_NCAA_Banners": {
+        "total": 4,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_Holloway_Scoreboard": {
+        "total": 5,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_BigTen_Banners": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_US_Flag": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_Boilercast_Screen": {
+        "total": 2,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_ITaP_Monitor": {
+        "total": 61,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_DrewBrees_Mural": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "BRES_MotionP_TableTop": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      }
+    }
+  },
+  "sky_leaks": {
+    "total": 0,
+    "zones_probed": 20,
+    "by_zone": {
+      "Holloway_Center": 0,
+      "Holloway_North": 0,
+      "1F_Vanguard": 0,
+      "1F_OpenStudy": 0,
+      "1F_GroupCorridor": 0,
+      "1F_Classroom_W": 0,
+      "1F_Classroom_E": 0,
+      "1F_Newell": 0,
+      "1F_SouthConf": 0,
+      "1F_SouthExisting_E": 0,
+      "1F_Newell_Exam": 0,
+      "1F_SouthConcourse_W": 0,
+      "1F_SouthConcourse_M": 0,
+      "1F_SouthConcourse_E": 0,
+      "1F_Restroom_W": 0,
+      "1F_NW_Stair": 0,
+      "1F_SW_Stair": 0,
+      "2F_BreesLounge": 0,
+      "2F_RibnekLab": 0,
+      "2F_Advising_W": 0
+    }
+  },
+  "stair_headroom": {
+    "nw_treads": 52,
+    "sw_treads": 52,
+    "min_headroom_m": 2.68,
+    "low_headroom_lt_2_2m": 0
+  },
+  "room_light_los": [
+    {
+      "room": "1F_South_Conf_West",
+      "los_light": [
+        2.69,
+        "BRES_L_1F_South_Conf_W"
+      ],
+      "nearest_any": [
+        2.69,
+        "BRES_L_1F_South_Conf_W"
+      ]
+    },
+    {
+      "room": "1F_South_Existing_East",
+      "los_light": [
+        1.77,
+        "BRES_L_1F_South_Offices_E"
+      ],
+      "nearest_any": [
+        1.77,
+        "BRES_L_1F_South_Offices_E"
+      ]
+    },
+    {
+      "room": "1F_Newell_Exam_S",
+      "los_light": [
+        1.91,
+        "BRES_L_1F_Newell_Exam_W"
+      ],
+      "nearest_any": [
+        1.91,
+        "BRES_L_1F_Newell_Exam_W"
+      ]
+    },
+    {
+      "room": "1F_SouthConcourse_W",
+      "los_light": [
+        4.3,
+        "BRES_L_1F_SouthConcourse_W2"
+      ],
+      "nearest_any": [
+        4.3,
+        "BRES_L_1F_SouthConcourse_W2"
+      ]
+    },
+    {
+      "room": "1F_SouthConcourse_E",
+      "los_light": [
+        3.32,
+        "BRES_L_1F_SouthConcourse_E1"
+      ],
+      "nearest_any": [
+        3.32,
+        "BRES_L_1F_SouthConcourse_E1"
+      ]
+    },
+    {
+      "room": "1F_GroupStudy_W1",
+      "los_light": null,
+      "nearest_any": [
+        3.74,
+        "BRES_L_1F_WestCorridor"
+      ]
+    },
+    {
+      "room": "1F_GroupStudy_W2",
+      "los_light": [
+        1.12,
+        "BRES_L_1F_GroupRooms_W"
+      ],
+      "nearest_any": [
+        1.12,
+        "BRES_L_1F_GroupRooms_W"
+      ]
+    },
+    {
+      "room": "1F_GroupStudy_W3",
+      "los_light": null,
+      "nearest_any": [
+        3.93,
+        "BRES_L_1F_GroupRooms_W"
+      ]
+    }
+  ]
+}

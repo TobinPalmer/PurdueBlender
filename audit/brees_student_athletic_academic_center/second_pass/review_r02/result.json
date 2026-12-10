@@ -1,0 +1,130 @@
+{
+  "building_id": "brees_student_athletic_academic_center",
+  "building_name": "Drew and Brittany Brees Student-Athlete Academic Center + Holloway Gymnasium (BRES)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/brees_student_athletic_academic_center.blend",
+  "asset_sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
+  "reviewer": "verifier-4 (Independent Reviewer)",
+  "reviewed_at": "2026-12-10T10:56:00+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Exact Purdue GIS FID 255 26-vertex footprint & +2.735 deg CCW rotation, preserved local-coordinate manifest contract (placement_origin_xy_m = [-243.35271339058767, 745.9921385884661]), Z >= 0.000 m datum, authentic 3-tier LiDAR roof elevations (+4.65/+5.05 m 1-story South Concourse & North Vestibule, +9.05/+9.49 m 2-story Brees wing, +14.16/+14.67 m Holloway Gymnasium + +16.80 m twin barrel exhaust penthouses), roof RTUs, North barrel-vault canopy, 0.00 m^2 Z=4.40 slab overlap (R01-F04 resolved), and clean dark-bronze counter-flashing reglet sealing the M3C roof parapet flush against Holloway's South brick wall (r02_probe_03)."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Cleanly recessed narrow vertical West/North slot windows with lintel notches into fascia, 0 blocked glazing panes, full continuous inner & outer dark-bronze sloped top/mid guardrails with grounded stanchions down all 14 steps of the 4.55 m NW exterior approach staircase to grade Z=0.0 (R01-F03 resolved, r02_probe_02), clean 5-door SE Weist Plaza storefront with crisp 'HOLLOWAY GYMNASIUM / SALLY & BOB WEIST PLAZA ENTRANCE' plaque, and vertical masonry control joints across Holloway's brick planes (r02_probe_03, ext_06)."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "0 flat 2-node shaders, 0 Object-coord TexBrick, 0 TEX_WAVE wood shaders, 25/25 portable packed RGBA //textures/BRES_*.png images, multi-tone flashed brick texture cleanly tiled across all facade walls, and BRES_Bronze_Fascia_Albedo accurately darkened to linear mean RGB [0.0371, 0.0277, 0.0229] (#362E2A) matching authentic dark architectural bronze under direct sun (R01-F03 resolved, r02_probe_01..03, ext_01..04)."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "All three hero-facade defects resolved to museum craft: crisp Arial Bold manifold 3D brushed-gold 'DREW and BRITTANY BREES / Student-Athlete Academic Center' letters with grounded standoff pins and 0 SAT self-overlaps (R01-F01 resolved, r02_probe_01, ext_02); organic shaded deep-forest-green multi-lobed 3D Boston Ivy clusters + continuous woody creeping vine under the F2 window with 0 SAT overlaps (R01-F02 resolved, r02_probe_01, ext_01); and crisp monochrome/gold 'CHAMPIONS / SCHOLARS / CITIZENS' Motion-P banner replacing placeholder circles (r02_probe_01, r02_probe_02)."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Preserved Scene / Asset_brees_student_athletic_academic_center / identity AssetRoot contract, 0 massing datablocks, 0 strays/cameras/fonts/curves/ext-libs/unparented, 0 non-manifold edges, 0/6,512 inverted closed shells (centroid-shifted signed volume), true AABB-sweep exact 2D-clipped SAT 4 mm = 0/0/0 & 6 mm = 0/0/0 (down from 112/122), 0/6,512 exact BVH BFS floating shells at BOTH 18 mm and 25 mm, 0 blocked glazing, and 0/79 mirrored or upside-down signage/graphic UVs."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Faithful Populous 2018 1F floor plan (S07) + Holloway Gymnasium Belin Court + 2F Drew Brees Lounge & Ribnek Computer Lab, 0 direct sky leaks across 20 probed interior zones (1,600 rays), full-height enclosed drywall NW & SW fire stairwell shafts with tubular stainless balusters on both flights and >= 2.68 m unobstructed headroom into clean 2F slab openings (R01-F07 resolved, int_12), framed ajar walnut locker-room doors + capped white drywall soffit bulkhead along the 35 m 1F South Concourse (R01-F05 resolved, r02_probe_08), and completely sealed Newell Training Room back-west corner (R01-F07 resolved, int_09)."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Complete room-by-room museum-grade furnishing across both floors: Vanguard Study Hall curved modular sofa & gold/white carrels (S08), all 3 West Group Study rooms furnished (int_cut_01), solid contiguous 5-panel Classroom acoustic folding partition with hairline seams and 0 air gaps (R01-F07 resolved, r02_probe_05, int_07), Newell Training Room open recessed stainless-steel hydrotherapy plunge pools with sparkling teal water, white tiled entry steps, tubular handrails & upper/lower taping supply cabinetry (R01-F07 resolved, int_09, p06), Newell Exam Offices furnished (r02_probe_06, int_cut_01), Holloway Gymnasium 20 articulated folding team chairs + skirted black-and-gold scorer's/press table w/ laptops, consoles, mics & 6 swivel chairs (R01-F08 resolved, r02_probe_04), and 2F Drew Brees Lounge & Ribnek Computer Lab."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "46/46 ray-invisible AREA lights (0 camera-visible, 0 glossy-visible) plus physical ceiling troffers/LED strips illuminating EVERY enclosed room across 1F & 2F (0 unlit rooms — 1F South Conference Room r02_probe_05, Newell Exam Offices r02_probe_06, and 35 m 1F South Concourse r02_probe_08 all brightly and evenly lit; R01-F05 resolved). Re-composed 2F Drew Brees #15 Legacy Wall with dedicated framed TV reserve ('BRES 2F • DREW BREES #15 LOUNGE — BOILERMAKER ALL-ACCESS'), gold helmet + #15 shield crest, 0 clipped/blocked text, distinct 1F Classroom ('LEADERSHIP SEMINAR') display, textured 2F commercial carpet tiles + charcoal/Old Gold bordered area rug under circular Motion-P coffee table (R01-F06 resolved, r02_probe_07, int_10, int_11), speckled athletic rubber flooring in Newell Training, 6 textured Big Ten/NCAA Holloway championship banners, and warm honey maple Belin Court & apron (R01-F08 resolved, r02_probe_04)."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Literal zeroes across every geometric & visual gate: SAT 4 mm = 0/0/0, SAT 6 mm = 0/0/0, 0/6,512 floating shells (18 mm & 25 mm), 0/6,512 inverted closed shells, 0 non-manifold edges, 0 blocked glazing panes, 0/79 mirrored or upside-down graphic UVs, 0 sky leaks across 20 zones, 0 low-headroom stair treads, 0 unlit rooms, and 0 clipped text or open wall/roof cracks."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Both full-complex cutaway plans (int_cut_01, int_cut_02) and all 8 independent 1:1 Cycles verification probes (r02_probe_01..08) confirm cohesive, museum-grade exterior & interior polish across every room, corridor, stairwell, and arena zone."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 11,
+    "revision_r02_renders_reviewed": 29,
+    "independent_verification_renders": 8,
+    "inspection_report": "audit/brees_student_athletic_academic_center/second_pass/review_r02/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r02/renders/r02_probe_01_west_signage_ivy_bronze.png",
+    "review_r02/renders/r02_probe_02_nw_stair_guardrails.png",
+    "review_r02/renders/r02_probe_03_se_holloway_flashing_sign.png",
+    "review_r02/renders/r02_probe_04_holloway_benches_banners.png",
+    "review_r02/renders/r02_probe_05_1f_south_conf_and_partition.png",
+    "review_r02/renders/r02_probe_06_1f_newell_exam_and_plunge.png",
+    "review_r02/renders/r02_probe_07_2f_drew_brees_lounge_mural.png",
+    "review_r02/renders/r02_probe_08_1f_south_concourse_lit_doors.png"
+  ],
+  "recommended_gallery_renders": [
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_01_west_brees_sign_banner_ivy.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_02_west_fascia_windows_close.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_03_nw_oblique_aerial.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_04_sw_oblique_aerial.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_05_north_barrel_canopy.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_exterior/ext_06_se_weist_fan_entrance.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_01_holloway_belin_court_hero.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_03_1f_vanguard_curved_sofa_hero.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_07_1f_dividable_classroom.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_09_1f_newell_training_room.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_10_2f_drew_brees_lounge_hero.png",
+    "audit/brees_student_athletic_academic_center/second_pass/revision_r02/renders_interior/int_cut_01_floor1_full_complex.png"
+  ],
+  "findings": [],
+  "resolved_from_r01": [
+    "R01-F01: Replaced stick-box lettering with crisp Arial Bold manifold 3D brushed-gold lettering + grounded standoff pins (105 -> 0 SAT self-overlaps; r02_probe_01, ext_02).",
+    "R01-F02: Rebuilt Boston Ivy as organic shaded deep-forest-green multi-lobed 3D clusters + continuous woody creeping vine (0 SAT) & crisp monochrome/gold CHAMPIONS/SCHOLARS/CITIZENS banner (r02_probe_01, r02_probe_02).",
+    "R01-F03: Added full continuous inner & outer dark-bronze sloped top/mid guardrails + stanchions down all 14 steps of the 4.55 m NW exterior stair to grade (r02_probe_02); darkened BRES_Bronze_Fascia_Albedo to linear mean RGB [0.0371, 0.0277, 0.0229] (r02_probe_01..03).",
+    "R01-F04: Eliminated Z=4.40 m coplanar slab overlaps (10.42 m^2 -> 0.00 m^2; SAT 4/6 mm = 0/0/0), added dark-bronze parapet counter-flashing reglet sealing M3C roof to Holloway South brick wall, brick control joints & HOLLOWAY GYMNASIUM SE entrance plaque (r02_probe_03).",
+    "R01-F05: Installed ceiling troffers + 8 new ray-invisible AREA lights (46 total, 0 unlit rooms) across 1F South Conference Room, South Existing Offices, Newell Exam Offices & 35 m South Concourse; added ajar walnut locker doors, drywall ceiling soffit bulkhead & furnished West Group Study rooms (r02_probe_05, r02_probe_06, r02_probe_08, int_cut_01).",
+    "R01-F06: Re-composed 2F Drew Brees #15 Legacy Wall with framed TV reserve (BOILERMAKER ALL-ACCESS, BRES 2F), gold helmet + #15 shield crest & unobstructed text; distinct 1F Classroom display; textured 2F commercial carpet tiles + bordered area rug under circular Motion-P table (r02_probe_07, int_10, int_11).",
+    "R01-F07: Replaced Classroom slats with solid contiguous 5-panel folding partition (0 gaps; r02_probe_05, int_07); enclosed full-height drywall NW & SW stairwell shafts + stainless balusters (int_12); sealed Newell corner gap, added speckled rubber floor & rebuilt recessed open stainless hydrotherapy plunge pools w/ teal water, tiled steps, handrails & taping cabinets (int_09, p06).",
+    "R01-F08: Replaced Holloway sideline blocks with 20 articulated folding team chairs + skirted scorer's/press table w/ laptops, consoles, mics & 6 swivel chairs; added 6 textured Big Ten/NCAA championship banners & warmed Belin Court honey maple (r02_probe_04, int_01, int_02)."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs_massing": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures": true,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "zero_wave_wood_shaders": true,
+    "strict_sat_4mm_zero": true,
+    "strict_sat_6mm_zero": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_blocked_glazing": true,
+    "zero_mirrored_uvs": true,
+    "stair_headroom_clear": true,
+    "zero_sky_leaks": true,
+    "zero_unlit_rooms": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true
+}

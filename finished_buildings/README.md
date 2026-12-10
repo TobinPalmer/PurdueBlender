@@ -123,3 +123,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Chauncey Cooperative (215 S. Chauncey Ave) | `chauncey_cooperative_fid805` | `revision_r02` | 12 |
 | Herrick Laboratories / Herrick Acoustics (HERL, 140 S. Martin Jischke Dr) | `herrick_laboratories_2138103` | `revision_r03` | 12 |
 | Veterinary Pathology Building (VPTH, 725 Harrison St) | `veterinary_pathology_building_48b5a5b` | `revision_r02` | 12 |
+| Drew and Brittany Brees Student-Athlete Academic Center + Holloway Gymnasium (BRES, 1000 N. John R. Wooden Dr) | `brees_student_athletic_academic_center` | `revision_r02` | 12 |
