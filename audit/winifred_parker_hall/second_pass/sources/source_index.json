@@ -1,0 +1,131 @@
+{
+  "asset_id": "winifred_parker_hall",
+  "count": 25,
+  "files": [
+    {
+      "file": "esri_z19_pkrw.jpg",
+      "bytes": 150854,
+      "sha256": "b96438094a82848425e278354da5206f5c35a17c896535bfcb2bf6ff463f311a"
+    },
+    {
+      "file": "esri_z20_pkrw.jpg",
+      "bytes": 283898,
+      "sha256": "2c82d3cb8f6aeecdeb6c8b9a9c631a148cec2e566da79c1bd7dc6ba822de920e"
+    },
+    {
+      "file": "esri_z20_pkrw_overlay.jpg",
+      "bytes": 292759,
+      "sha256": "9f23042a1c75426a766174ac8ce54848b86d785cfe26be178cdaf8c490da0c8a"
+    },
+    {
+      "file": "gsv_manifest.json",
+      "bytes": 2954,
+      "sha256": "f59c60284ee9df5fd2d5eaa02ec96d9f2656971ef0a0b8e224f6501dc78e263c"
+    },
+    {
+      "file": "indiana_ortho_6in_pkrw.jpg",
+      "bytes": 111478,
+      "sha256": "93cf2fcac7e4cf9fe8a6500f9b59874dbfeb1d12b97a64fa4a36c3dd5c704705"
+    },
+    {
+      "file": "indiana_ortho_6in_pkrw_overlay.jpg",
+      "bytes": 176540,
+      "sha256": "ba63e245ea2745c22784c288d69faccf3c2e71f733bd754317278adef9e65a51"
+    },
+    {
+      "file": "ndhm_heights_pkrw_2018.json",
+      "bytes": 984,
+      "sha256": "e84dd836b1701ae2f1261dd8550322ad597e22e4b46569281efc0548b478957b"
+    },
+    {
+      "file": "ndhm_pkrw_heatmap.png",
+      "bytes": 12551,
+      "sha256": "5b18969330b626c5281664a0c6eaf0d0be17f3dc4c55047a0df430ef997a306f"
+    },
+    {
+      "file": "official_gallery/purdue_vpsl_2021_hero.jpg",
+      "bytes": 153833,
+      "sha256": "9e0dbbc2fa99f9f27c3ca2bc0a41f549d13ee80ae836952bb8bcf00617ba888d"
+    },
+    {
+      "file": "pkrw_footprint_local.json",
+      "bytes": 9592,
+      "sha256": "78defcfb183e0ceb704969f6b28162b828e283b24a8d16d8baf1513d6147af8b"
+    },
+    {
+      "file": "purdue_gis_fid879_wgs84.json",
+      "bytes": 18188,
+      "sha256": "ab28a3dc3609d223a170e6ec08ddb817face587f09fe35d5b059ceb514251f29"
+    },
+    {
+      "file": "sv_01_south_third_mid_wide.jpg",
+      "bytes": 194161,
+      "sha256": "6a97fbdb4de035ba39ff524ed5b63ee58b316d02fee9f08d2f08a232d69899d8"
+    },
+    {
+      "file": "sv_01_south_third_mid_zoom.jpg",
+      "bytes": 203880,
+      "sha256": "0445626b4d778e723d3e901bb711fb6d175d13ab0f3d851d6fb1bc515e125bed"
+    },
+    {
+      "file": "sv_02_sw_third_starbucks_wide.jpg",
+      "bytes": 158470,
+      "sha256": "8634fe230caca4be317470bb05214c790f24f30ce2aa881b3483b3b6a93b0ea8"
+    },
+    {
+      "file": "sv_02_sw_third_starbucks_zoom.jpg",
+      "bytes": 160029,
+      "sha256": "4406aeb65d53cb3d659c0630fe2b0cfd40db2522e2c751bcfcb1f92cf37dfd4a"
+    },
+    {
+      "file": "sv_03_se_third_quad_wide.jpg",
+      "bytes": 165272,
+      "sha256": "b7d65a5d551f86a461b820b64ea3d024c481adfb7c6ca64c8d05ebcfe38944eb"
+    },
+    {
+      "file": "sv_03_se_third_quad_zoom.jpg",
+      "bytes": 218396,
+      "sha256": "b3ac44e1b7fc625b4a47f2e6e803b38dc962c3f6da511eff6eb2f936ba09aa5e"
+    },
+    {
+      "file": "sv_04_west_krach_plaza_wide.jpg",
+      "bytes": 165555,
+      "sha256": "4592f9344bc692baefd26adfda1360646120c13cf5837f1b984b388867a20037"
+    },
+    {
+      "file": "sv_04_west_krach_plaza_zoom.jpg",
+      "bytes": 217683,
+      "sha256": "98ae9b5824060acb3d66f1cfc9c47a57948b7e6730fcfcfe1671eaba8d45af85"
+    },
+    {
+      "file": "sv_05_north_wiley_alley_wide.jpg",
+      "bytes": 61436,
+      "sha256": "ebf40cfea02c3c18faefbe02318a63f298b4a92fb5801dc7e49d6ca0f20a165a"
+    },
+    {
+      "file": "sv_05_north_wiley_alley_zoom.jpg",
+      "bytes": 51273,
+      "sha256": "c136e052e21c7ac58a293fdfb0f17bc664d0ecd9dde4eaaacd79729f43970d2e"
+    },
+    {
+      "file": "sv_06_east_russell_far_wide.jpg",
+      "bytes": 147550,
+      "sha256": "097b5a07930d99c8ddd006cefc5db3988b84951c47c1fc30c667ecb22834e5ff"
+    },
+    {
+      "file": "sv_06_east_russell_far_zoom.jpg",
+      "bytes": 152260,
+      "sha256": "3bdd5a967047a39ff921734682c2115be53c0660f14de0f387fd961ffbe79915"
+    },
+    {
+      "file": "sv_07_south_third_west_wide.jpg",
+      "bytes": 150882,
+      "sha256": "387e0c067cfb4409084ef9f420674f1392acc7a8b680aeaa44bfd3fbaf05aa6c"
+    },
+    {
+      "file": "sv_07_south_third_west_zoom.jpg",
+      "bytes": 183595,
+      "sha256": "0cd692449000f67f7effa2856430e8b02814dec7c8ec21638e1c81ef542790ff"
+    }
+  ]
+}
