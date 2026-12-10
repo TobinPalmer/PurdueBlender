@@ -1,0 +1,1077 @@
+{
+  "building_id": "ray_w_herrick_laboratories",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/ray_w_herrick_laboratories.blend",
+  "asset_sha256": "d82819876b36be80016bff7c1890cbc7113bcff6965f162f20d46b43ef751fb3",
+  "file_size_bytes": 2121831,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Scene",
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "object_count": 51,
+    "mesh_count": 26,
+    "light_count": 24,
+    "total_verts": 76730,
+    "total_polys": 61469,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "massing_datablocks": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "HLAB_DAQ_Screen",
+        "size": [
+          512,
+          320
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "HLAB_Exterior_Plaque",
+        "size": [
+          640,
+          256
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "HLAB_Sign_Main",
+        "size": [
+          1024,
+          240
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "HLAB_Whiteboard",
+        "size": [
+          560,
+          320
+        ],
+        "filepath": ""
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": [],
+    "subcollections": [
+      "HLAB_Exterior_Shell",
+      "HLAB_Exterior_Glazing",
+      "HLAB_Exterior_Roof",
+      "HLAB_Interior_Structure",
+      "HLAB_Interior_Furniture",
+      "HLAB_Interior_Lighting"
+    ]
+  },
+  "bounds_local_m": {
+    "x": [
+      -23.16,
+      23.16
+    ],
+    "y": [
+      -39.03,
+      39.03
+    ],
+    "z": [
+      0.0,
+      16.67
+    ],
+    "size": [
+      46.32,
+      78.06,
+      16.67
+    ]
+  },
+  "materials": {
+    "total_materials": 46,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 37,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 132212,
+    "4mm": {
+      "diff_mat_same_normal": 468,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 218,
+      "opp_normal_total": 41022,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 205.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 151.84
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 403.44
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 2478.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 37149.34
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 78995.73
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 14425.89
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 46609.23
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 29603.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 0.13
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 0.23
+        }
+      ]
+    },
+    "6mm": {
+      "diff_mat_same_normal": 468,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 218,
+      "opp_normal_total": 41385,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 205.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 151.84
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 403.44
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Office_Carpet_Tile",
+          "dist_mm": 0.0,
+          "area_cm2": 2478.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 37149.34
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 78995.73
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 14425.89
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 46609.23
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Sealed_Lab_Concrete",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 29603.85
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "HLAB_Ext_Foundation_Plinth",
+          "mat_a": "HLAB_Exterior_Concrete",
+          "obj_b": "HLAB_Ext_Foundation_Plinth",
+          "mat_b": "HLAB_Exterior_Concrete",
+          "dist_mm": 0.0,
+          "area_cm2": 0.13
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "HLAB_Int_Floor_Slabs",
+          "mat_a": "HLAB_Office_Carpet_Tile",
+          "obj_b": "HLAB_Int_Floor_Slabs",
+          "mat_b": "HLAB_Polished_Terrazzo",
+          "dist_mm": 0.0,
+          "area_cm2": 0.23
+        }
+      ]
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 5312,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 5312,
+      "grounded_count": 5308,
+      "floating_count": 4,
+      "samples": [
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 2.1,
+          "center": [
+            16.47,
+            -11.375,
+            2.125
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 4.3,
+          "center": [
+            14.23,
+            -13.175,
+            4.325
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 6.806,
+          "center": [
+            16.47,
+            -11.375,
+            6.831
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 9.346,
+          "center": [
+            14.23,
+            -13.175,
+            9.371
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        }
+      ]
+    },
+    "18mm_ground_25mm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.025,
+      "total_islands": 5312,
+      "grounded_count": 5308,
+      "floating_count": 4,
+      "samples": [
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 2.1,
+          "center": [
+            16.47,
+            -11.375,
+            2.125
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 4.3,
+          "center": [
+            14.23,
+            -13.175,
+            4.325
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 6.806,
+          "center": [
+            16.47,
+            -11.375,
+            6.831
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 9.346,
+          "center": [
+            14.23,
+            -13.175,
+            9.371
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        }
+      ]
+    },
+    "25mm_ground_12cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.12,
+      "total_islands": 5312,
+      "grounded_count": 5308,
+      "floating_count": 4,
+      "samples": [
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 2.1,
+          "center": [
+            16.47,
+            -11.375,
+            2.125
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 4.3,
+          "center": [
+            14.23,
+            -13.175,
+            4.325
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 6.806,
+          "center": [
+            16.47,
+            -11.375,
+            6.831
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        },
+        {
+          "obj": "HLAB_Int_Stairs_Elevators",
+          "z_min": 9.346,
+          "center": [
+            14.23,
+            -13.175,
+            9.371
+          ],
+          "size": [
+            0.32,
+            1.45,
+            0.05
+          ]
+        }
+      ]
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "HLAB_DAQ_Screen_Mat",
+      "HLAB_Plaque_Mat",
+      "HLAB_Sign_Main_Mat",
+      "HLAB_Whiteboard_Mat"
+    ],
+    "total_image_textured_faces": 1044,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_stair_headroom": {
+    "HLAB_Int_Stairs_Elevators": {
+      "total_treads_checked": 123,
+      "blocked_lt_205cm": 0,
+      "samples": []
+    }
+  },
+  "forensic_exhaust_led_collisions": [
+    {
+      "pipe_obj": "HLAB_Int_Thermal_Engine_Labs",
+      "pipe_xy": [
+        -11.55,
+        35.0
+      ],
+      "pipe_z": [
+        1.41,
+        4.3
+      ],
+      "led_obj": "HLAB_Int_Floor_Slabs",
+      "led_xy": [
+        1.25,
+        31.52
+      ],
+      "led_z": [
+        4.3,
+        4.57
+      ]
+    },
+    {
+      "pipe_obj": "HLAB_Int_Thermal_Engine_Labs",
+      "pipe_xy": [
+        -3.55,
+        35.0
+      ],
+      "pipe_z": [
+        1.41,
+        4.3
+      ],
+      "led_obj": "HLAB_Int_Floor_Slabs",
+      "led_xy": [
+        1.25,
+        31.52
+      ],
+      "led_z": [
+        4.3,
+        4.57
+      ]
+    },
+    {
+      "pipe_obj": "HLAB_Int_Thermal_Engine_Labs",
+      "pipe_xy": [
+        4.35,
+        35.0
+      ],
+      "pipe_z": [
+        1.41,
+        4.3
+      ],
+      "led_obj": "HLAB_Int_Floor_Slabs",
+      "led_xy": [
+        1.25,
+        31.52
+      ],
+      "led_z": [
+        4.3,
+        4.57
+      ]
+    },
+    {
+      "pipe_obj": "HLAB_Int_Thermal_Engine_Labs",
+      "pipe_xy": [
+        12.8,
+        35.0
+      ],
+      "pipe_z": [
+        1.41,
+        4.3
+      ],
+      "led_obj": "HLAB_Int_Floor_Slabs",
+      "led_xy": [
+        1.25,
+        31.52
+      ],
+      "led_z": [
+        4.3,
+        4.57
+      ]
+    }
+  ],
+  "mesh_inventory": [
+    {
+      "name": "HLAB_Ext_Brick_Envelope",
+      "verts": 336,
+      "polys": 252,
+      "x": [
+        -21.76,
+        23.14
+      ],
+      "y": [
+        -39.01,
+        39.0
+      ],
+      "z": [
+        0.0,
+        12.2
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Coping_Canopy_Trim",
+      "verts": 728,
+      "polys": 516,
+      "x": [
+        -23.16,
+        23.16
+      ],
+      "y": [
+        -39.03,
+        39.03
+      ],
+      "z": [
+        0.15,
+        16.67
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Curtainwall_Frames",
+      "verts": 9392,
+      "polys": 7044,
+      "x": [
+        -23.02,
+        22.14
+      ],
+      "y": [
+        -38.25,
+        38.9
+      ],
+      "z": [
+        0.15,
+        15.85
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Curtainwall_Glazing",
+      "verts": 3518,
+      "polys": 2639,
+      "x": [
+        -22.95,
+        22.07
+      ],
+      "y": [
+        -38.18,
+        29.48
+      ],
+      "z": [
+        0.21,
+        15.81
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Foundation_Plinth",
+      "verts": 112,
+      "polys": 84,
+      "x": [
+        -23.14,
+        23.14
+      ],
+      "y": [
+        -38.35,
+        39.0
+      ],
+      "z": [
+        0.0,
+        0.15
+      ]
+    },
+    {
+      "name": "HLAB_Ext_North_Kalwall",
+      "verts": 1792,
+      "polys": 1344,
+      "x": [
+        -14.7,
+        16.55
+      ],
+      "y": [
+        38.79,
+        38.81
+      ],
+      "z": [
+        0.21,
+        5.39
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Penthouse_Corrugated",
+      "verts": 136,
+      "polys": 102,
+      "x": [
+        -11.8,
+        8.2
+      ],
+      "y": [
+        -10.05,
+        10.5
+      ],
+      "z": [
+        9.5,
+        15.65
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Roof_Decks",
+      "verts": 152,
+      "polys": 114,
+      "x": [
+        -22.78,
+        22.18
+      ],
+      "y": [
+        -37.99,
+        38.64
+      ],
+      "z": [
+        9.25,
+        15.05
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Rooftop_Equipment",
+      "verts": 1192,
+      "polys": 738,
+      "x": [
+        -14.0,
+        15.8
+      ],
+      "y": [
+        -28.6,
+        37.95
+      ],
+      "z": [
+        9.5,
+        15.95
+      ]
+    },
+    {
+      "name": "HLAB_Ext_SE_Zinc_Cube",
+      "verts": 736,
+      "polys": 552,
+      "x": [
+        14.65,
+        22.58
+      ],
+      "y": [
+        -38.69,
+        -25.22
+      ],
+      "z": [
+        4.2,
+        10.89
+      ]
+    },
+    {
+      "name": "HLAB_Ext_Silver_Alucobond",
+      "verts": 544,
+      "polys": 408,
+      "x": [
+        -23.14,
+        22.24
+      ],
+      "y": [
+        -38.35,
+        29.8
+      ],
+      "z": [
+        0.15,
+        15.65
+      ]
+    },
+    {
+      "name": "HLAB_Int_Ceilings_Baffles",
+      "verts": 2224,
+      "polys": 1532,
+      "x": [
+        -21.0,
+        15.34
+      ],
+      "y": [
+        -33.1,
+        35.92
+      ],
+      "z": [
+        3.92,
+        14.7
+      ]
+    },
+    {
+      "name": "HLAB_Int_Doors_Trim",
+      "verts": 1448,
+      "polys": 1086,
+      "x": [
+        -15.89,
+        22.2
+      ],
+      "y": [
+        -32.38,
+        38.9
+      ],
+      "z": [
+        0.15,
+        12.05
+      ]
+    },
+    {
+      "name": "HLAB_Int_Floor_Slabs",
+      "verts": 360,
+      "polys": 270,
+      "x": [
+        -22.78,
+        22.18
+      ],
+      "y": [
+        -37.99,
+        38.64
+      ],
+      "z": [
+        0.15,
+        9.65
+      ]
+    },
+    {
+      "name": "HLAB_Int_Glazed_Partitions",
+      "verts": 496,
+      "polys": 372,
+      "x": [
+        -15.81,
+        19.75
+      ],
+      "y": [
+        -33.61,
+        24.43
+      ],
+      "z": [
+        0.22,
+        13.15
+      ]
+    },
+    {
+      "name": "HLAB_Int_HighBay_Equipment",
+      "verts": 1188,
+      "polys": 942,
+      "x": [
+        -14.2,
+        11.6
+      ],
+      "y": [
+        -10.03,
+        1.58
+      ],
+      "z": [
+        0.17,
+        8.8
+      ]
+    },
+    {
+      "name": "HLAB_Int_L1_Furnishings",
+      "verts": 8032,
+      "polys": 6888,
+      "x": [
+        -20.02,
+        12.25
+      ],
+      "y": [
+        -33.35,
+        -21.97
+      ],
+      "z": [
+        0.17,
+        1.97
+      ]
+    },
+    {
+      "name": "HLAB_Int_L2_Furnishings",
+      "verts": 10520,
+      "polys": 9042,
+      "x": [
+        -18.9,
+        12.0
+      ],
+      "y": [
+        -31.0,
+        -22.67
+      ],
+      "z": [
+        4.57,
+        5.45
+      ]
+    },
+    {
+      "name": "HLAB_Int_L3_LivingLabs",
+      "verts": 20196,
+      "polys": 17220,
+      "x": [
+        -19.27,
+        18.4
+      ],
+      "y": [
+        -28.14,
+        -12.48
+      ],
+      "z": [
+        9.65,
+        11.55
+      ]
+    },
+    {
+      "name": "HLAB_Int_PBE_Acoustic_Labs",
+      "verts": 3192,
+      "polys": 2626,
+      "x": [
+        13.78,
+        22.18
+      ],
+      "y": [
+        -37.99,
+        -24.48
+      ],
+      "z": [
+        0.17,
+        8.9
+      ]
+    },
+    {
+      "name": "HLAB_Int_Penthouse_MEP",
+      "verts": 616,
+      "polys": 438,
+      "x": [
+        -9.95,
+        5.99
+      ],
+      "y": [
+        -9.55,
+        8.92
+      ],
+      "z": [
+        9.65,
+        12.43
+      ]
+    },
+    {
+      "name": "HLAB_Int_Restrooms",
+      "verts": 1472,
+      "polys": 1040,
+      "x": [
+        -5.38,
+        3.1
+      ],
+      "y": [
+        -13.45,
+        -10.5
+      ],
+      "z": [
+        0.17,
+        6.62
+      ]
+    },
+    {
+      "name": "HLAB_Int_Stairs_Elevators",
+      "verts": 1896,
+      "polys": 1356,
+      "x": [
+        -18.64,
+        18.37
+      ],
+      "y": [
+        -31.03,
+        24.48
+      ],
+      "z": [
+        0.17,
+        9.65
+      ]
+    },
+    {
+      "name": "HLAB_Int_Thermal_Engine_Labs",
+      "verts": 3908,
+      "polys": 2956,
+      "x": [
+        -13.8,
+        17.65
+      ],
+      "y": [
+        3.7,
+        38.72
+      ],
+      "z": [
+        0.17,
+        6.72
+      ]
+    },
+    {
+      "name": "HLAB_Int_Walls_Partitions",
+      "verts": 1152,
+      "polys": 864,
+      "x": [
+        -21.4,
+        21.88
+      ],
+      "y": [
+        -33.68,
+        38.64
+      ],
+      "z": [
+        0.15,
+        14.7
+      ]
+    },
+    {
+      "name": "HLAB_Signage_And_Displays",
+      "verts": 1392,
+      "polys": 1044,
+      "x": [
+        -20.2,
+        19.14
+      ],
+      "y": [
+        -34.96,
+        33.9
+      ],
+      "z": [
+        0.92,
+        11.95
+      ]
+    }
+  ]
+}
