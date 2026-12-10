@@ -177,7 +177,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/france_a_c_rdova_recreational_sports_center_ae69df0/) |
 | 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin Mac | In progress |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
-| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | Remaining |
+| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | In progress |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | Remaining |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
@@ -253,7 +253,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/) |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | In progress |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
-| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | In progress |
+| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | [9.1/10 ext · 5.6/10 int (r01)](audit/massing_house_970455277_a3fb72a/second_pass/review_r01/result.json) |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/) |
 | 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin Mac | **[10.0/10 (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/) |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_the_pete_dye_clubhouse_a3a9641/) |
