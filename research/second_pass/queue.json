@@ -7387,11 +7387,11 @@
     },
     {
       "name": "Chauncey Cooperative",
-      "asset": "modular/buildings/massing_chauncey_cooperative_fid805.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/chauncey/independent_grade_r1/result.json)",
-      "status": "Finished; exact FID 805 foundation ring; integrated and fresh-open verified; roof, height, facade spacing and schematic interior remain estimated",
-      "building_id": "massing_chauncey_cooperative_fid805",
+      "asset": "modular/buildings/chauncey_cooperative_fid805.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/chauncey_cooperative_fid805/second_pass/review_r02/result.json)",
+      "status": "Finished",
+      "building_id": "chauncey_cooperative_fid805",
       "old_rank": 78,
       "old_grade": 8.0,
       "importance": 2,
@@ -7428,8 +7428,8 @@
       "prominence_points": 5.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/chauncey_cooperative_fid805/README.md",
       "rank": 150
     },
     {

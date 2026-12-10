@@ -15,8 +15,8 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT = ROOT / "audit" / "chauncey"
 GIS_PATH = AUDIT / "sources" / "purdue_fid805.geojson"
-OUT = ROOT / "modular" / "buildings" / "massing_chauncey_cooperative_fid805.blend"
-ASSET_ID = "massing_chauncey_cooperative_fid805"
+OUT = ROOT / "modular" / "buildings" / "chauncey_cooperative_fid805.blend"
+ASSET_ID = "chauncey_cooperative_fid805"
 ASSET_COLLECTION = "Asset_" + ASSET_ID
 SCENE_NAME = "Building_" + ASSET_ID
 LAT0, LON0 = 40.4274, -86.9137

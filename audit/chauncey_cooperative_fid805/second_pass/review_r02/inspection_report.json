@@ -1,0 +1,257 @@
+{
+  "building_id": "chauncey_cooperative_fid805",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/chauncey_cooperative_fid805.blend",
+  "asset_sha256": "935d63145c3fcf328c3d8e2070a457fcaea28dfc34b8e0c58272ea5496089090",
+  "file_size_bytes": 1550783,
+  "blender_version": "5.3.1",
+  "elapsed_audit_s": 3.1,
+  "contract": {
+    "scene_name": "Building_chauncey_cooperative_fid805",
+    "sole_collection_ok": true,
+    "root_name": "AssetRoot_chauncey_cooperative_fid805",
+    "root_ok": true,
+    "collection_custom_props": {
+      "asset_id": "chauncey_cooperative_fid805",
+      "source_feature_id": 805,
+      "source_name": "Chauncey Cooperative House",
+      "source_address": "215 S Chauncey Ave, West Lafayette, IN 47906",
+      "origin_latitude": 40.4274,
+      "origin_longitude": -86.9137,
+      "origin_campus_x_m": 476.038305398739,
+      "origin_campus_y_m": -651.3407465529881,
+      "geometry_frame": "local meters centered on official Purdue GIS FID 805 footprint centroid",
+      "height_status": "measured from 2018 USGS 3DEP QL2 LiDAR (NAVD88 181.183 m datum, ridge 12.38-12.50 m)",
+      "interior_status": "full 3-level walkable Victorian cooperative interior grounded in S05A/B house photos"
+    },
+    "object_count": 36,
+    "mesh_count": 15,
+    "light_count": 20,
+    "total_verts": 34479,
+    "total_polys": 30660,
+    "non_manifold_edges": 0,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "CC_Chapter_Mural",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "//textures/CC_Chapter_Mural.png",
+        "packed_filepaths": [
+          "//textures/CC_Chapter_Mural.png"
+        ]
+      },
+      {
+        "name": "CC_Column_215",
+        "size": [
+          256,
+          640
+        ],
+        "filepath": "//textures/CC_Column_215.png",
+        "packed_filepaths": [
+          "//textures/CC_Column_215.png"
+        ]
+      },
+      {
+        "name": "CC_FRUP_Poster_Purdue",
+        "size": [
+          512,
+          640
+        ],
+        "filepath": "//textures/CC_FRUP_Poster_Purdue.png",
+        "packed_filepaths": [
+          "//textures/CC_FRUP_Poster_Purdue.png"
+        ]
+      },
+      {
+        "name": "CC_House_Composite",
+        "size": [
+          640,
+          512
+        ],
+        "filepath": "//textures/CC_House_Composite.png",
+        "packed_filepaths": [
+          "//textures/CC_House_Composite.png"
+        ]
+      },
+      {
+        "name": "CC_House_Jobs_Board",
+        "size": [
+          640,
+          480
+        ],
+        "filepath": "//textures/CC_House_Jobs_Board.png",
+        "packed_filepaths": [
+          "//textures/CC_House_Jobs_Board.png"
+        ]
+      },
+      {
+        "name": "CC_Lawn_Sign",
+        "size": [
+          1024,
+          640
+        ],
+        "filepath": "//textures/CC_Lawn_Sign.png",
+        "packed_filepaths": [
+          "//textures/CC_Lawn_Sign.png"
+        ]
+      },
+      {
+        "name": "CC_Porch_Pediment",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "//textures/CC_Porch_Pediment.png",
+        "packed_filepaths": [
+          "//textures/CC_Porch_Pediment.png"
+        ]
+      },
+      {
+        "name": "CC_TV_Screen",
+        "size": [
+          640,
+          384
+        ],
+        "filepath": "//textures/CC_TV_Screen.png",
+        "packed_filepaths": [
+          "//textures/CC_TV_Screen.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -12.15,
+      12.4
+    ],
+    "y": [
+      -7.92,
+      4.25
+    ],
+    "z": [
+      0.0,
+      12.46
+    ],
+    "size": [
+      24.55,
+      12.17,
+      12.46
+    ]
+  },
+  "materials": {
+    "total_materials": 55,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 43,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": [],
+    "clapboard_has_tex_brick": false,
+    "clapboard_node_types": [
+      "OUTPUT_MATERIAL",
+      "BSDF_PRINCIPLED",
+      "TEX_COORD",
+      "SEPXYZ",
+      "MATH",
+      "MATH",
+      "VALTORGB",
+      "TEX_NOISE",
+      "MAP_RANGE",
+      "BUMP"
+    ]
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 57530,
+    "4mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 18480,
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 19067,
+      "samples": []
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 2863,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 2863,
+      "grounded_count": 2863,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_2_5cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.025,
+      "total_islands": 2863,
+      "grounded_count": 2863,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "CC_Mat_Chapter_Mural",
+      "CC_Mat_Column_215",
+      "CC_Mat_FRUP_Poster",
+      "CC_Mat_House_Composite",
+      "CC_Mat_House_Jobs",
+      "CC_Mat_Lawn_Sign",
+      "CC_Mat_Porch_Pediment",
+      "CC_Mat_TV_Screen"
+    ],
+    "total_image_textured_faces": 67,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_r150_r02_checks": {
+    "living_archway_z1_1": {
+      "open_count": 8,
+      "open_coords": [
+        -0.45,
+        -0.3,
+        -0.15,
+        -0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6
+      ]
+    },
+    "living_archway_z1_6": {
+      "open_count": 8,
+      "open_coords": [
+        -0.45,
+        -0.3,
+        -0.15,
+        -0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6
+      ]
+    },
+    "south_fire_escape_min_z_m": 0.0664,
+    "west_attic_eave_leaks": 0
+  }
+}

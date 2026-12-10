@@ -1,0 +1,482 @@
+{
+  "building_id": "chauncey_cooperative_fid805",
+  "building_name": "Chauncey Cooperative House (built c. 1894-1895; Purdue Cooperative Council men's cooperative founded 1937; Purdue GIS SOC FID 805 / 732), 215 S. Chauncey Avenue, West Lafayette, IN 47906",
+  "rank": 150,
+  "mode": "exterior_only",
+  "updated": "2026-12-09",
+  "frame": "Local asset metres (Collection Asset_chauncey_cooperative_fid805, AssetRoot at [0,0,0]; manifest placement_origin_xy_m = [476.038305, -651.340747] in Purdue campus metres from geographic origin [-86.9137, 40.4274]): +X east (toward S. Chauncey Ave), +Y north (toward Tommy R. Johnston Neighborhood Park), +Z up; z = 0.000 m at surrounding lawn/driveway grade (181.183 m NAVD88 = 594.43 ftUS).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "215 S. Chauncey Ave \u2014 Full 5-MP Kodak Z730 Exterior Oblique of East Front Gable, Wraparound Porch & North Park Elevation",
+      "url": "https://web.archive.org/web/20090328015740id_/http://www.purduecooperatives.org/Content/global/Image/House%20Pictures/Chauncey.jpg",
+      "provider": "Purdue Cooperative Council (archived via Internet Archive Wayback Machine)",
+      "author": "Purdue Cooperative Council / Chauncey Cooperative",
+      "license": "Public student organization website photograph (downscaled research snapshot; not embedded in model)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2008-09-22T17:23:21 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "East Principal Elevation (+X, facing S. Chauncey Ave): 15.5:12 steep front gable, paired attic louver (with right black shutter), two 2F 1-over-1 windows with black louvered shutters, glazed entry door, '215' column",
+        "L-shaped East & SE Wraparound Porch: triangular 'CHAUNCEY' gable pediment, Victorian vertical-spindle frieze, 4 East + SE square tapered white columns, rusticated grey rock-faced concrete-block piers & pierced checkerboard balustrade, concrete front steps with white wood handrails",
+        "East front lawn reddish-brown wood monument sign ('CHAUNCEY COOPERATIVE EST. 1937')",
+        "North Elevation (+Y, facing Tommy Johnston Park): forward narrow wing 1F & 2F shuttered 1/1 windows, 1.22 m East-facing re-entrant jog with narrow transom-top window, North Cross-Wing 3 shuttered 2F windows, oval stairwell window, 1F shuttered window, white North egress door, and North gravel parking drive"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          21.5,
+          4.2
+        ],
+        "heading_deg_cw_from_north": 242.0,
+        "height_above_grade_m": 1.55
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s01_pcc_2008_09_east_north_5mp_full.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "file_bytes": 710458,
+      "sha256": "d93d84732635384b297a71b5e66137bcb1cd216d84f526a2cd5a0d27ec86bb5c",
+      "notes": "Downscaled to 1600x1200 from unaltered 2576x1932 Kodak Z730 original cached in refs/wb_2009_pcc_Chauncey.jpg (33mm-eq lens, f/3.4, ISO 80). Pre-dates Summer 2014 roof replacement (shows pre-2014 interior brick chimney)."
+    },
+    {
+      "id": "S02",
+      "title": "215 S. Chauncey Ave \u2014 4-Panel 1:1 Native-Pixel Detail Sheet from 2576x1932 Original (Clapboard Courses, Porch Joinery, '215' Entry & Oval Window)",
+      "url": "https://web.archive.org/web/20090328015740id_/http://www.purduecooperatives.org/Content/global/Image/House%20Pictures/Chauncey.jpg",
+      "provider": "Derived 1:1 native-pixel detail crops from S01 (2576x1932 original)",
+      "author": "Purdue Cooperative Council / Research Diagnostic",
+      "license": "Fair-use 1:1 analytical detail crops from S01",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2008-09-22T17:23:21 (EXIF DateTimeOriginal)",
+      "faces_and_features": [
+        "Panel A: Exact 0.110 m (4.33 in) horizontal clapboard exposure (16 courses between 2F head and attic louver sill), boxed raking fascia, and paired white attic louver",
+        "Panel B: 'CHAUNCEY' porch pediment, vertical-spindle frieze, rusticated rock-faced concrete-block piers & 2-course pierced checkerboard block balustrade, SE recessed ell 1/1 sash",
+        "Panel C: Vertical '215' house numbers on Column 3, glazed front door + black wall mailbox, 'CHAUNCEY COOPERATIVE EST. 1937' monument sign, and 1.22 m East-facing jog wall window",
+        "Panel D: North Cross-Wing boxed horizontal eave, 3 shuttered 2F 1/1 windows, oval stairwell window with molded white casing, 1F shuttered 1/1 window, white rear-north door & metal exhaust hood"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          21.5,
+          4.2
+        ],
+        "heading_deg_cw_from_north": 242.0,
+        "height_above_grade_m": 1.55
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s02_east_north_5mp_1to1_detail_crops.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "file_bytes": 524258,
+      "sha256": "5a47ee2c65f57556798485a58b5dd7ec4f378f54790581a4aaf3a2b785d646d7",
+      "notes": "Derived from S01 camera position (grouped under S01 in viewpoint_log.json, not counted as an independent camera)."
+    },
+    {
+      "id": "S03",
+      "title": "Multi-Epoch East Front & Frontal Porch Comparison (2004-01 Sunny, 2005-03 Overcast Official ICS & 2007-03 Frontal Steps)",
+      "url": "https://web.ics.purdue.edu/~chauncey/images/House.jpg",
+      "provider": "Purdue ICS Official Chauncey Site & Wayback Archives (2004-01-16, 2005-03-07, 2007-03-06)",
+      "author": "Chauncey Cooperative House",
+      "license": "Public Purdue student organization web images",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2003..2007 (Panel A archived 2004-01-16; Panel B EXIF 2005-03-07; Panel C archived 2007-03-06)",
+      "faces_and_features": [
+        "Panel A & B: Symmetric left + right black shutters on East attic louver in 2004-2005 under both direct afternoon sun and diffuse overcast sky",
+        "Panel C (distinct frontal camera on East approach walk): Straight-on East view of 5 concrete porch steps, white wood handrails, 'CHAUNCEY' pediment, '215' column, glazed front entry door, solid clapboard South of door, and wide 1F cottage/picture window North of door"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          18.5,
+          -2.8
+        ],
+        "heading_deg_cw_from_north": 270.0,
+        "height_above_grade_m": 1.6
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s03_ics_2004_2007_multi_epoch_front_porch.jpg",
+      "dimensions_px": [
+        1500,
+        620
+      ],
+      "file_bytes": 201234,
+      "sha256": "779367bfc69e1d312ddb9b6c4416776a9d5fbd9a3f1a4ffc2e8a3b3d86860f60",
+      "notes": "Panel C provides an independent straight-on East frontal camera position on the S. Chauncey Ave sidewalk looking due West (+270 deg) up the front steps."
+    },
+    {
+      "id": "S04",
+      "title": "2014-04-10 Elevated View Looking North from Chauncey 2F Window Over North Driveway, Bollards & Tommy Johnston Park",
+      "url": "https://web.ics.purdue.edu/~chauncey/images/Park2.jpg",
+      "provider": "Purdue ICS Official Chauncey Cooperative Site",
+      "author": "Chauncey Cooperative House",
+      "license": "Public Purdue student organization photograph",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2014-04-10T08:03:52 (EXIF DateTimeOriginal, Sony DSC-HX7V)",
+      "faces_and_features": [
+        "North boundary context (+Y): paved/gravel North parking apron, row of 9 black steel pipe bollards along Y ~ +9.8 m, and Tommy R. Johnston Neighborhood Park basketball court & shelter (221 W. Wood St)",
+        "Confirms elevated camera height (~+5.2 m) of North Cross-Wing 2nd-floor bedroom windows and completely open sightlines toward the North facade from Tommy Johnston Park"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -1.0,
+          3.4
+        ],
+        "heading_deg_cw_from_north": 2.0,
+        "height_above_grade_m": 5.2
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s04_ics_2014_04_north_2f_outward_park_view.jpg",
+      "dimensions_px": [
+        1600,
+        1200
+      ],
+      "file_bytes": 396011,
+      "sha256": "8684a1c530a59993f1ed21ad87dc0beec0c1909a5ec91a7d81bfa410b9c759ef",
+      "notes": "Downscaled to 1600x1200 from 2592x1944 Sony DSC-HX7V original cached in refs/ics_images_Park2.jpg."
+    },
+    {
+      "id": "S05",
+      "title": "2014 Interior-to-Exterior Window Cross-Check (1F Chapter Room South Windows & 2F 'Front Room Upper' East Gable Window)",
+      "url": "https://web.ics.purdue.edu/~chauncey/images/HouseJobs3.jpg",
+      "provider": "Purdue ICS Official Chauncey Cooperative Site (HouseJobs3.jpg & FRUP.jpg)",
+      "author": "Chauncey Cooperative House",
+      "license": "Public Purdue student organization photographs",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2014-03-25T08:23:16 & 2014-01-26T00:41:19 (EXIF DateTimeOriginal, Sony DSC-HX7V)",
+      "faces_and_features": [
+        "Panel A (HouseJobs3.jpg): Confirms two spaced 1-over-1 double-hung windows on the 1st-floor South elevation looking across the narrow side yard directly at 223 S. Chauncey Ave",
+        "Panel B (FRUP.jpg): Confirms 2nd-floor East Front Gable 1-over-1 sash proportions, sill height (~0.75 m above 2F floor), and head clearance (~0.30 m below 2F ceiling)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -3.0
+        ],
+        "heading_deg_cw_from_north": 180.0,
+        "height_above_grade_m": 2.1
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s05_ics_2014_south_1f_and_east_2f_window_crosscheck.jpg",
+      "dimensions_px": [
+        1600,
+        640
+      ],
+      "file_bytes": 197741,
+      "sha256": "e5190b311d38be03f37c665385437b5eece7607a2b91a323b08689a7406dbfd2",
+      "notes": "Used strictly per research_standard.md / AGENT_BRIEF.md \u00a71.6 to cross-check exterior window positions and prevent interior slab-across-window defects."
+    },
+    {
+      "id": "S06",
+      "title": "1956 Purdue Debris (p. 466) \u2014 South Cross-Gable Elevation Close-Up (2F Fire Escape, 2x2 Windows, Block Base) & East Porch",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/32891/full/1600,/0/default.jpg",
+      "provider": "Purdue University Libraries e-Archives (1956 Debris, ptr 32891)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1955-10..1956-03 (1956 Debris p. 466)",
+      "faces_and_features": [
+        "Panel A: Direct SW-to-NE close-up of the South Cross-Gable End (X = -2.03..+2.84 m, Y = -6.41 m): steep 15.5:12 gable, two symmetric 2F windows, two symmetric 1F windows, 2F steel fire-escape balcony & diagonal steel stair, coursed rock-faced concrete-block foundation, downspout, and narrow clapboard exposure",
+        "Panel B: Frontal view of East Wraparound Porch block balustrade and vertical-spindle frieze"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -3.5,
+          -13.5
+        ],
+        "heading_deg_cw_from_north": 22.0,
+        "height_above_grade_m": 1.55
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s06_debris_1956_p466_south_cross_gable_and_porch.jpg",
+      "dimensions_px": [
+        1600,
+        1150
+      ],
+      "file_bytes": 261137,
+      "sha256": "520b01a2a898f0d520df30256a6bcace821ad313e0482fab17522baad35cfafd",
+      "notes": "Critically resolves the South Cross-Gable elevation hidden from S. Chauncey Ave; the steel fire-escape balcony at V12-V15 is independently confirmed still extant in 2013 & 2023 3-inch orthophotos (S09, S10)."
+    },
+    {
+      "id": "S07",
+      "title": "1950 Purdue Debris (p. 522) & 1968 Purdue Debris (p. 396) \u2014 East & SE Wraparound Porch Obliques",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/45941/full/1600,/0/default.jpg",
+      "provider": "Purdue University Libraries e-Archives (1950 Debris ptr 27487 & 1968 Debris ptr 45941)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1950 & 1968",
+      "faces_and_features": [
+        "Panel A (1950): Frontal-oblique of East porch piers, concrete steps, and pierced checkerboard block balustrade",
+        "Panel B (1968, SE looking NW): Exposes the SE wraparound porch hip return, 1F window on the South face of the East Front Wing (Y = -5.25 m), and both 2F East gable windows"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          17.0,
+          -9.5
+        ],
+        "heading_deg_cw_from_north": 305.0,
+        "height_above_grade_m": 1.6
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s07_debris_1950_1968_east_se_porch_obliques.jpg",
+      "dimensions_px": [
+        1600,
+        1120
+      ],
+      "file_bytes": 239753,
+      "sha256": "22fb8f7e7c3a8c3be52ddd914240318bbb3b597445f8f4671608521ffda35fc6",
+      "notes": "Distinct SE-to-NW camera angle looking into the recessed SE wraparound porch ell."
+    },
+    {
+      "id": "S08",
+      "title": "1993, 1994 & 1997 Purdue Debris \u2014 Close-Ups of East Steps, '215' Column, 1F Cottage Window & SE Block Balustrade Coping",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/63665/full/1600,/0/default.jpg",
+      "provider": "Purdue University Libraries e-Archives (1993 ptr 63082, 1994 ptr 63665-63666, 1997 ptr 64400)",
+      "author": "Purdue Debris Yearbook Staff / Courtesy of Chauncey Cooperative",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1993..1997",
+      "faces_and_features": [
+        "Panel A1 & A2: 5 concrete front risers, white painted wood handrails, rusticated rock-faced pier caps, vertical '215' numerals, and glazed wood/storm entry door",
+        "Panel B (1994 p. 286): Direct close-up under East porch showing wide 1F cottage/picture window North of '215' column, porch swing chains, spindle frieze, and 'CHAUNCEY' pediment edge",
+        "Panel C (1997 p. 104): Close-up on SE wraparound porch showing solid precast concrete coping slab atop 2-course pierced rock-faced block balustrade, square tapered wood column, and horizontal clapboard on the South wall of the front wing"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          14.0,
+          -1.5
+        ],
+        "heading_deg_cw_from_north": 265.0,
+        "height_above_grade_m": 1.55
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s08_debris_1993_1994_1997_porch_and_entry_details.jpg",
+      "dimensions_px": [
+        1600,
+        1060
+      ],
+      "file_bytes": 262023,
+      "sha256": "ab5046d8a20472daebaad560d8e27e15e939e20d3f4b11ccdbaffd4793d684cf",
+      "notes": "Confirms 1990s continuity of all porch masonry, coping, spindlework, and 1F under-porch fenestration."
+    },
+    {
+      "id": "S09",
+      "title": "2023 IndianaMap 3-Inch True-Nadir Leaf-Off Orthophoto (Post-2014 Grey Shingle Roof, Chimney Removal & Sub-Volumes)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap \u2014 Indiana_Current_Imagery (2023 Tippecanoe Leaf-Off)",
+      "author": "State of Indiana / IGIO",
+      "license": "Public domain state government geospatial imagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-03 (Spring 2023 leaf-off)",
+      "faces_and_features": [
+        "Complete overhead roof geometry: East Front Gable, North Cross-Hip, South Cross-Gable, 15.6:12 West Hip, L-shaped East/SE Wraparound Porch + triangular 'CHAUNCEY' pediment, and West + SW 1-story rear additions",
+        "Proves post-Summer-2014 medium-grey architectural asphalt shingle roof and confirms the pre-2014 red-brick chimney was removed above the roofline (replaced by a small plumbing/exhaust vent pipe near X = +0.5, Y = +0.8 m)",
+        "Shows extant 2F steel fire-escape balcony grating on the South Cross-Gable wall (X = -2.2..+0.2, Y = -6.4..-7.0 m) and white rooftop skylight/curb on West 1F addition"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 1500.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s09_indianamap_2023_ortho_3in_clean.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 151068,
+      "sha256": "3e18ee32f72dafa8346aaa07d92b45450770ccd6035b7ada48b8424c5db2227d",
+      "notes": "Exported at EPSG:3857 +/-32 m bbox, 1200x1200 px (~0.041 m ground ground-sample distance at 40.42 deg N)."
+    },
+    {
+      "id": "S10",
+      "title": "2013 IndianaMap 3-Inch Leaf-Off Slightly East-Oblique Orthophoto (Exposing East Front Gable & Pre-2014 Chimney)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap \u2014 Indiana_2013_Imagery",
+      "author": "State of Indiana / IGIO",
+      "license": "Public domain state government geospatial imagery",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2013-03 (Spring 2013 leaf-off, pre-Summer-2014 re-roofing)",
+      "faces_and_features": [
+        "Slight ENE off-nadir perspective directly exposes the white East Front Gable triangle, paired attic louver, and two black-shuttered 2F windows facing S. Chauncey Ave (+X)",
+        "Shows pre-2014 dark charcoal roof and square red-brick chimney (X ~ -0.9, Y ~ +0.3 m) casting a north shadow prior to Summer 2014 roof replacement",
+        "Clearly resolves South fire-escape grating, East concrete walk/steps, monument sign in front lawn, North driveway + 9 bollards, and West parking pad"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          8.0,
+          -2.0
+        ],
+        "heading_deg_cw_from_north": 270.0,
+        "height_above_grade_m": 1500.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s10_indianamap_2013_ortho_3in_clean.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 306482,
+      "sha256": "7a1d766cdd3feee46b98ff6f3aeb46e0ceaaa99f5c75a91d1ff7df9f50cf0cd4",
+      "notes": "Exported at identical EPSG:3857 +/-32 m bbox, 1200x1200 px; provides an independent elevated aerial oblique of the East facade."
+    },
+    {
+      "id": "S11",
+      "title": "2023 IndianaMap +/-85m Block Context & Esri World Imagery +/-90m Leaf-On Context",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "IGIO IndianaMap & Esri World Imagery",
+      "author": "State of Indiana / Esri / Maxar",
+      "license": "Public government orthophoto & Esri reference imagery (diagnostic context)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023 (Panel A) & ~2022-2024 leaf-on (Panel B)",
+      "faces_and_features": [
+        "Establishes unambiguous street & neighbor orientation: S. Chauncey Ave along East (+X), Tommy Johnston Park (221 W. Wood St) immediately North (+Y), 223 S. Chauncey Ave immediately South (-Y), and rear parking lot to West (-X)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 1500.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s11_block_context_2023_and_esri_imagery.jpg",
+      "dimensions_px": [
+        1600,
+        840
+      ],
+      "file_bytes": 288420,
+      "sha256": "2ec04c707d71eda40c3f7209e01705c0c4de137cbd081217185b7a8eea490ac6",
+      "notes": "Context view confirming parcel boundaries and absence of bridges, party walls, or shared structures."
+    },
+    {
+      "id": "S12",
+      "title": "Calibrated 1-Metre Local Asset Grid & Purdue GIS FID 805 vs. Tippecanoe L37 Structural Wall Reconciliation Over 2023 Orthophoto",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Derived Geospatial Crosswalk (Purdue GIS FID 805/732 + Tippecanoe County WFS Layer 37 Record 984182104 + IGIO 2023 Ortho)",
+      "author": "Research Geospatial Overlay",
+      "license": "Derived diagnostic overlay on public-domain 2023 IGIO orthophoto",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-03 / 2026-12-09",
+      "faces_and_features": [
+        "Proves why Purdue GIS FID 805/732 (cyan V00..V15) extends to Y = +5.30..+7.77 m on the North (digitized across the jet-black north house shadow & parked pickup truck on the gravel driveway) while matching the East porch (+10.46 m), South fire-escape steps (-7.12..-5.48 m), and West 1F addition (-12.19 m)",
+        "Verifies sub-decimetre fit of reconciled Tippecanoe L37 sub-polygons: 2.5F main shell (green, FID 158446) + 1F L-shaped East/SE wraparound porch (amber, FID 158449) + 1F West & SW rear additions (amber, FID 158448 & 158447)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 1500.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s12_ortho_2023_calibrated_footprint_reconciliation.jpg",
+      "dimensions_px": [
+        1200,
+        1200
+      ],
+      "file_bytes": 239802,
+      "sha256": "c6ade3cf21b86365284924b581dbc54cec02b60a39898f73367316b06526c628",
+      "notes": "Grouped with S09 in viewpoint_log.json."
+    },
+    {
+      "id": "S13",
+      "title": "2018 USGS 3DEP QL2 LiDAR Plan Height Map & RANSAC-Fitted E-W / N-S Structural Cross-Sections",
+      "url": "https://www.indianamap.org/",
+      "provider": "USGS 3DEP / Indiana Statewide QL2 LiDAR (2018 Tippecanoe Tile in2018_30001880_12.copc.laz)",
+      "author": "USGS / State of Indiana (RANSAC plane analysis by Research Agent)",
+      "license": "Public domain federal/state LiDAR dataset",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018 (leaf-off QL2 LiDAR)",
+      "faces_and_features": [
+        "Plan height scatter + E-W & N-S structural cross-sections of 504 clean single/last roof returns relative to z = 0.000 m surrounding lawn/driveway datum (181.183 m NAVD88 = 594.43 ftUS)",
+        "Measures exact roof pitches & elevations: 15.5:12 (52.3 deg) East Front Gable (eave +7.38 m, ridge +12.22 m), +12.50 m central cross-ridge peak, 12.6:12 (46.4 deg) North Cross-Hip (eave +7.42 m), 15.5:12 South Cross-Gable (ridge +11.85 m), 15.6:12 West Hip (eave +6.57 m), 3.96:12 East/SE Wraparound Porch (+3.20..+4.27 m), 4.27:12 West 1F Shed (+2.60..+3.96 m), and 2.31:12 SW 1F Porch (+3.78..+4.20 m)"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "height_above_grade_m": 1200.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s13_lidar_2018_plan_and_sections.jpg",
+      "dimensions_px": [
+        1600,
+        1050
+      ],
+      "file_bytes": 283928,
+      "sha256": "d922c8f5cc9ae36482e247b749c3f211a96424551b2dc9d8057de4fbc1888ba8",
+      "notes": "CRS: NAD83(HARN) / Indiana West (ftUS, EPSG:2966) + NAVD88 height Geoid12B (ftUS, 1 ftUS = 1200/3937 m). Full LAS clip preserved in cache refs/in2018_30001880_12_chauncey_clip.las."
+    },
+    {
+      "id": "S14",
+      "title": "First-Pass Baseline Audit Sheet \u2014 Visual Proof of 180-Degree East-West Reversal & Massing/Porch Simplification",
+      "url": "audit/chauncey/chauncey_preview.png",
+      "provider": "Repository First-Pass Audit (SHA ce6fa6770e4fc76546f50f7a3889a84bdc0ed676e6ea10e1cb9c06d6757242ef) vs. S01 & S12",
+      "author": "Repository Audit Comparison",
+      "license": "Internal project audit comparison",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-10-27 (first-pass) vs. 2008 / 2023 references",
+      "faces_and_features": [
+        "Side-by-side proof that first-pass build_chauncey_cooperative_fid805.py placed the front gable, wraparound porch, stairs, and lawn sign on the West (-X) rear parking lot side instead of the East (+X) S. Chauncey Ave frontage, extruded a single oversized barn gable across the North driveway shadow, and omitted the cross-hip/cross-gable wings, rusticated block porch, spindle frieze, oval window, and 1F West/SW additions"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -40.0,
+          -25.0
+        ],
+        "heading_deg_cw_from_north": 32.0,
+        "height_above_grade_m": 24.0
+      },
+      "local_path": "audit/chauncey_cooperative_fid805/second_pass/sources/s14_first_pass_180deg_reversal_comparison.jpg",
+      "dimensions_px": [
+        1600,
+        620
+      ],
+      "file_bytes": 188971,
+      "sha256": "d452e81eaddf6ed57b4c24e32ca25a788eb9f18e5ef8a6e147d58e20f1081bc0",
+      "notes": "Baseline audit diagnostic only; never treat first-pass geometry as real-building truth."
+    }
+  ],
+  "geospatial_and_archival_records": [
+    {
+      "id": "GIS-PURDUE-805",
+      "provider": "Purdue University Campus GIS (BuildingShapesZip4 FeatureServer/0)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "identifiers": {
+        "oct_2026_fid": 805,
+        "dec_2026_fid": 732,
+        "BLDG_ABBR": "SOC",
+        "BUILDING_1": "6918",
+        "ADDRESS": "215 S Chauncey",
+        "OWNER": "COOP",
+        "GlobalID": "{F14FB6BD-6DEE-4320-9611-09DEFB040B1C}"
+      },
+      "crs": "EPSG:4326",
+      "retrieval_date": "2026-10-27 & 2026-12-09",
+      "notes": "16-vertex outer ring (253.352 m2, X=[-12.191,+10.501], Y=[-7.116,+7.773]); identical to 0.000000 m between FID 805 and current FID 732. Defines manifest placement_origin_xy_m = [476.038305, -651.340747]. Includes East/SE porch and North shadowed driveway apron."
+    },
+    {
+      "id": "GIS-TIPP-984182104",
+      "provider": "Tippecanoe County GIS WFS (MapServer Layer 37 Building Footprints & Layer 68 Parcels)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
+      "identifiers": {
+        "PIN": "164028000070",
+        "ParcelNo": "79-07-19-428-003.000-026",
+        "Address": "215 S CHAUNCEY AVE",
+        "FinishLivingArea_sqft": 3076,
+        "Record": "984182104",
+        "Footprint_FIDs": [
+          158446,
+          158447,
+          158448,
+          158449
+        ]
+      },
+      "crs": "EPSG:4326",
+      "retrieval_date": "2026-12-09",
+      "notes": "Decomposes 215 S. Chauncey into 4 exact structural sub-polygons: FID 158446 (12-vertex 2.5F main shell, 134.25 m2), FID 158449 (6-vertex L-shaped East/SE wraparound porch, 34.17 m2), FID 158448 (5-vertex West 1F shed addition, 9.66 m2), and FID 158447 (5-vertex SW 1F addition, 7.43 m2). Exhibits a uniform (-1.70 m X, +0.98 m Y) county planimetric shift relative to 2018 3DEP LiDAR & 2023 IGIO ortho."
+    },
+    {
+      "id": "HIST-CHAUNCEY-ICS",
+      "provider": "Chauncey Cooperative Official Purdue ICS Pages (2004 Wayback & 2014 Live HTML)",
+      "url": "https://web.ics.purdue.edu/~chauncey/",
+      "retrieval_date": "2026-10-27 & 2026-12-09",
+      "notes": "Documents Lot #16 Ellsworth's Subdivision purchase by Elizabeth Cason in 1894 & house construction c. 1894-1895, Rynerson ownership (1900-1905), Kappa Delta Rho / Themis / Commons Club occupancy (1921-1937), Chauncey Cooperative founding (Fall 1937), whole-house window replacement (2004), and roof replacement ('Expected Over Summer 14', posted 2014-04-07)."
+    }
+  ]
+}

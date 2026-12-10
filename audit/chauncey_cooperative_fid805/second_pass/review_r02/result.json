@@ -1,0 +1,187 @@
+{
+  "building_id": "chauncey_cooperative_fid805",
+  "building_name": "Chauncey Cooperative (215 S. Chauncey Ave.)",
+  "revision": "revision_r02",
+  "review": "review_r02",
+  "asset_path": "modular/buildings/chauncey_cooperative_fid805.blend",
+  "asset_sha256": "53212086b4e5468ee9d069cbfb9381026fc45402eeb6a65d474f1c0f46274de3",
+  "asset_size_bytes": 1550783,
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-10T09:30:18.571305+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_silhouette_and_proportions": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Exact 1894-95 Folk Victorian / Queen Anne 4-volume massing matching FID 805 & 2018 QL2 LiDAR (24.55 x 12.17 x 12.46 m), 4-way cross-gable/cross-hip charcoal shingle roof with clean dark-metal NE valley flashing and trimmed ridge caps (R01-F03 resolved), post-2014 chimney removal, L-shaped wraparound porch with closed SE eave gable cheek, and 1F West Shed Pantry & SW Mudroom."
+    },
+    "facade_composition_and_fenestration": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Accurate post-2004 1-over-1 windows, paired East gable louver + matte-black shutters, smooth elliptical N-OVAL stairwell window, galvanized range hood, and grounded 3-story black steel South fire escape seated on precast concrete pad (min_z=0.0664 m) with full-length stanchioned handrails and sealed SW foundation plinth corner (R01-F02 resolved)."
+    },
+    "materials_and_surface_craft": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "55 multi-node PBR materials (43 bump/normal, 0 flat 2-node, 0 Object-coord TexBrick, 0 TEX_WAVE wood), 8/8 portable packed RGBA (//textures/CC_*.png across both img.filepath & packed_files[*].filepath), 0 mirrored UVs, and horizontal-only UV lap-siding CC_White_Clapboard shader eliminating all vertical mortar split lines across East, West, and North walls (R01-F01 resolved)."
+    },
+    "architectural_detail_signage_and_site": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Authentic rusticated rock-faced block piers, 2-course pierced checkerboard balustrade, open Victorian spindle frieze, tapered white columns w/ '2 1 5' plaque, hanging black porch swing, enlarged bold 'CHAUNCEY' porch pediment, barn-red 'CHAUNCEY COOPERATIVE EST. 1937' monument sign in brick flowerbed, multi-lobed organic broadleaf foundation hedges, and 2.15 m 7-tier fluted conical evergreen juniper/spruce behind the sign matching S01 & S02B-C (R01-F01 resolved)."
+    },
+    "technical_mesh_integrity_and_contract": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Literal-zero pass across every fresh-open Blender 5.3.1 gate: Building_... / sole Asset_... (preserving exact origin_campus_x/y & FID 805) / identity AssetRoot_..., 0 strays/unparented/cameras/fonts/curves/ext-libs, 0/20 camera-visible AREA lights, 0/0/0 SAT 4mm & 6mm (57,530 tris), 0 non-manifold edges, 0/2,863 inverted closed shells, 0/2,863 exact surface-to-surface BVH BFS floating at 18mm & 25mm, and 0/67 mirrored UV faces."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_circulation_and_floorplan_fidelity": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Full walkable 3-level cooperative layout matching S05A/S05B: unobstructed 1.20 m Entry Hall -> 1F Red Living Room archway (8/8 open rays at Z=1.1 m, R01-F04 resolved), furnished 1F Central Hall, Blue Chapter/Dining Room, Commercial Kitchen & stocked West Shed Pantry, SW Study, Mudroom, 1F Half Bath, 5 furnished 2F Member Rooms + 2F Communal Bath, and watertight 3F Attic Dormitories (Rooms 6 & 7) with zero West eave daylight slit (west_eave_leaks=0), seamless full-width sloped partition shoulders, and warmly lit 3F West stairwell hall (R01-F05 resolved)."
+    },
+    "furnishings_fixtures_and_equipment_realism": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Museum-grade residential & cooperative detailing: repositioned beveled leather sofas & club armchair, articulated shaker 1F Kitchen island w/ recessed toe-kick, doors, drawers, pulls, cutting board & bowl, 4-tier stocked Pantry shelves, Victorian Central Hall console/lamp/runner & coat bench, S05B FRUP loft beds/desks/sofa/mini-fridge/5-blade fan, 2F Bath 3-basin hollow porcelain vanity & refined clear dispensers, and 2-panel Victorian shaker interior doors w/ brass escutcheons & levers (R01-F04/F06 resolved)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Balanced warm architectural illumination across all 3 levels including 3F West hall; flush 3 mm matte 'Chauncey Cooperative est. 1937' painted wall mural with matched slate-blue edges & zero bleed (R01-F06 resolved); crisp House Jobs board, vintage house composite & Purdue posters; sealed SW Chapter ceiling corner; and airtight elliptical spandrel plaster sealing all 4 interior corners around the N-OVAL honey-oak trim ring (R01-F05 resolved)."
+    },
+    "zero_clipping_floating_and_collision_errors": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "0 SAT 4mm/6mm overlaps, 0/2,863 exact surface-to-surface BVH BFS floating islands (18mm & 25mm), closed solid dark-oak outer stair stringers seating all 1F->2F balusters flush with landing corner newel aligned flush (R01-F05 resolved), FRUP loft bed clear of North window casing, and 2F Bath dispensers clear of mirror frame (R01-F06 resolved)."
+    },
+    "cutaway_and_room_by_room_visual_polish": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "All 27 revision_r02 renders (10 exterior, 7 interior rooms, 3 floor cutaways, 7 exact 1:1 probes) and all 7 independent Cycles verification probes exhibit museum-grade architectural cohesion, authentic Purdue cooperative character, and zero unresolved defects."
+    }
+  },
+  "evidence": {
+    "primary_sources_count": 14,
+    "research_docs_count": 6,
+    "revision_renders_inspected": 27,
+    "independent_probes_rendered": 7,
+    "sources": [
+      "research/README.md",
+      "research/coverage_matrix.md",
+      "research/discrepancy_checklist.md",
+      "research/interior_layout.md",
+      "research/research_report.md",
+      "research/viewpoint_log.json",
+      "sources/s01_pcc_2008_09_east_north_5mp_full.jpg",
+      "sources/s02_east_north_5mp_1to1_detail_crops.jpg",
+      "sources/s03_ics_2004_2007_multi_epoch_front_porch.jpg",
+      "sources/s04_ics_2014_04_north_2f_outward_park_view.jpg",
+      "sources/s05_ics_2014_south_1f_and_east_2f_window_crosscheck.jpg",
+      "sources/s06_debris_1956_p466_south_cross_gable_and_porch.jpg",
+      "sources/s07_debris_1950_1968_east_se_porch_obliques.jpg",
+      "sources/s08_debris_1993_1994_1997_porch_and_entry_details.jpg",
+      "sources/s09_indianamap_2023_ortho_3in_clean.jpg",
+      "sources/s10_indianamap_2013_ortho_3in_clean.jpg",
+      "sources/s11_block_context_2023_and_esri_imagery.jpg",
+      "sources/s12_ortho_2023_calibrated_footprint_reconciliation.jpg",
+      "sources/s13_lidar_2018_plan_and_sections.jpg",
+      "sources/s14_first_pass_180deg_reversal_comparison.jpg"
+    ],
+    "inspection_report": "audit/chauncey_cooperative_fid805/second_pass/review_r02/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r02/renders/r02_probe_ext_01_ne_roof_valley_pass.png",
+    "review_r02/renders/r02_probe_ext_02_south_fire_escape_pass.png",
+    "review_r02/renders/r02_probe_ext_03_front_porch_conifer_pass.png",
+    "review_r02/renders/r02_probe_int_01_living_arch_open_pass.png",
+    "review_r02/renders/r02_probe_int_02_oval_stair_sealed_pass.png",
+    "review_r02/renders/r02_probe_int_03_chapter_mural_flush_pass.png",
+    "review_r02/renders/r02_probe_int_04_attic_eave_part_pass.png",
+    "revision_r02/01_ext_ne_hero_s01.png",
+    "revision_r02/02_ext_se_hero_s07.png",
+    "revision_r02/03_ext_east_front_elevation.png",
+    "revision_r02/04_ext_north_park_elevation.png",
+    "revision_r02/05_ext_south_fire_escape_s06.png",
+    "revision_r02/06_ext_west_rear_additions.png",
+    "revision_r02/07_ext_porch_sign_detail_s02.png",
+    "revision_r02/08_ext_north_oval_jog_s02d.png",
+    "revision_r02/09_ext_drone_se_oblique.png",
+    "revision_r02/10_ext_roof_ortho_s09.png",
+    "revision_r02/11_int_l1_red_living_room.png",
+    "revision_r02/12_int_l1_chapter_room_s05a.png",
+    "revision_r02/13_int_l1_kitchen_pantry.png",
+    "revision_r02/14_int_l1_stair_oval_window.png",
+    "revision_r02/15_int_l2_frup_bedroom_s05b.png",
+    "revision_r02/16_int_l2_communal_bath.png",
+    "revision_r02/17_int_l3_attic_dormitory.png",
+    "revision_r02/18_cutaway_level1.png",
+    "revision_r02/19_cutaway_level2.png",
+    "revision_r02/20_cutaway_level3_attic.png",
+    "revision_r02/p01_ne_roof_valley_fixed.png",
+    "revision_r02/p02_south_fire_escape_fixed.png",
+    "revision_r02/p03_front_porch_shrubs_fixed.png",
+    "revision_r02/p04_living_arch_open_fixed.png",
+    "revision_r02/p05_oval_stair_fixed.png",
+    "revision_r02/p06_chapter_mural_fixed.png",
+    "revision_r02/p07_attic_eave_part_fixed.png"
+  ],
+  "findings": [],
+  "prior_findings_resolution": {
+    "R01-F01": "RESOLVED \u2014 Multi-lobed organic broadleaf evergreen hedges + 2.15 m 7-tier fluted conical evergreen juniper/spruce behind barn-red EST. 1937 monument sign; bold enlarged 'CHAUNCEY' pediment; horizontal-only UV lap-siding CC_White_Clapboard (clapboard_has_tex_brick=false, zero vertical seams) verified in r02_probe_ext_03_front_porch_conifer_pass.png & 01-08.",
+    "R01-F02": "RESOLVED \u2014 Lower South fire-escape flight solidly grounded on precast concrete landing pad (south_fire_escape_min_z_m=0.0664 m) with full-length stanchioned handrails + mid-rails; SW concrete-block foundation notch & SE porch roof triangular eave void sealed airtight (r02_probe_ext_02_south_fire_escape_pass.png & 05).",
+    "R01-F03": "RESOLVED \u2014 Protruding white diagonal wedge eliminated via dark-metal NE valley flashing & shingle side faces; ridge caps cleanly trimmed at hip junctions (r02_probe_ext_01_ne_roof_valley_pass.png, 09, 10).",
+    "R01-F04": "RESOLVED \u2014 1F Red Living Room sofas repositioned cleanly clear of Entry Hall archway (living_archway_z1_1=8/8 open rays, r02_probe_int_01_living_arch_open_pass.png, 11, 18); 1F Kitchen prep island articulated w/ toe-kick, 6 shaker doors/drawers, pulls, cutting board & bowl; 1F Central Hall furnished w/ Persian runner, console/lamp/mirror & coat bench; stocked 4-tier Pantry shelves visible through archway (13, 18).",
+    "R01-F05": "RESOLVED \u2014 All 4 dark rectangular corner cutout voids around interior N-OVAL oval trim ring sealed flush via 36-seg elliptical spandrel plates; closed solid dark-oak outer stair stringers seat all balusters flush & landing corner newel aligned flush (r02_probe_int_02_oval_stair_sealed_pass.png, 14); 3F West attic horizontal eave daylight slit sealed watertight (west_eave_leaks=0), 3F partition extended w/ sloped shoulders into cathedral ceiling & knee walls, and 3F West stairwell hall warmly lit & trimmed (r02_probe_int_04_attic_eave_part_pass.png, 17, 20).",
+    "R01-F06": "RESOLVED \u2014 Blue Chapter Room mural replaced w/ flush 3 mm matte painted graphic (matched slate-blue edges, zero shadow/edge bleed) & SW ceiling corner step sealed (r02_probe_int_03_chapter_mural_flush_pass.png, 12); 2F Bath dispensers refined & clear of mirror (16); North FRUP loft bed clear of window trim (15); all closed interior doors upgraded to 2-panel Victorian shaker doors w/ brass escutcheons & levers (12, 15)."
+  },
+  "uncertainties": [],
+  "gates": {
+    "asset_opens_in_blender_5_3": true,
+    "sha256_verified": true,
+    "sole_collection_contract": true,
+    "root_contract": true,
+    "zero_stray_or_unparented": true,
+    "zero_cameras_fonts_curves_extlibs": true,
+    "zero_camera_visible_lights": true,
+    "all_textures_packed_and_portable": true,
+    "zero_flat_2node_shaders": true,
+    "zero_object_coord_texbrick": true,
+    "zero_tex_wave_wood": true,
+    "clapboard_horizontal_only_no_texbrick": true,
+    "zero_sat_4mm_coplanar": true,
+    "zero_sat_6mm_coplanar": true,
+    "zero_non_manifold_edges": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_mirrored_uv_faces": true,
+    "living_room_archway_unobstructed": true,
+    "south_fire_escape_grounded": true,
+    "zero_west_attic_eave_leaks": true,
+    "all_7_independent_probes_rendered": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "recommended_gallery_renders": [
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/01_ext_ne_hero_s01.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/02_ext_se_hero_s07.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/05_ext_south_fire_escape_s06.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/07_ext_porch_sign_detail_s02.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/08_ext_north_oval_jog_s02d.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/09_ext_drone_se_oblique.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/11_int_l1_red_living_room.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/12_int_l1_chapter_room_s05a.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/13_int_l1_kitchen_pantry.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/15_int_l2_frup_bedroom_s05b.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/17_int_l3_attic_dormitory.png",
+    "audit/chauncey_cooperative_fid805/second_pass/revision_r02/18_cutaway_level1.png"
+  ],
+  "pre_rename_asset_sha256": "935d63145c3fcf328c3d8e2070a457fcaea28dfc34b8e0c58272ea5496089090",
+  "massing_prefix_removed": true
+}

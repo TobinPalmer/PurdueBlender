@@ -1,0 +1,63 @@
+{
+  "asset_id": "chauncey_cooperative_fid805",
+  "sha256": "935d63145c3fcf328c3d8e2070a457fcaea28dfc34b8e0c58272ea5496089090",
+  "mesh_objects": 15,
+  "light_objects": 20,
+  "total_islands": 2863,
+  "bounds_m": {
+    "x": [
+      -12.15,
+      12.4
+    ],
+    "y": [
+      -7.92,
+      4.25
+    ],
+    "z": [
+      0.0,
+      12.46
+    ]
+  },
+  "south_fire_escape_min_z_m": 0.0664,
+  "living_archway_open_rays_z1_1": "8/8",
+  "stray_objects": [],
+  "unparented_objects": [],
+  "font_datablocks": [],
+  "unpacked_images": [],
+  "bad_image_paths": [],
+  "flat_2node_materials": [],
+  "bad_object_coord_brick_mats": [],
+  "bad_wave_wood_mats": [],
+  "visible_lights": [],
+  "non_manifold_edges": 0,
+  "inverted_closed_shells": [],
+  "mirrored_uv_faces": 0,
+  "total_uv_faces": 30660,
+  "blocked_glazing": {
+    "count": 0,
+    "samples": []
+  },
+  "sky_leaks": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "samples": []
+  },
+  "bfs_floating_18mm_z12": {
+    "count": 0,
+    "samples": []
+  },
+  "bfs_floating_25mm_z025": {
+    "count": 0,
+    "samples": []
+  }
+}
