@@ -102,6 +102,10 @@ def generate_textures() -> dict[str, Path]:
         "bench_sign": TEX_DIR / "tex_aoii_bench_sign.png",
         "persian_rug": TEX_DIR / "tex_aoii_persian_rug.png",
         "plaque_242": TEX_DIR / "tex_aoii_plaque_242.png",
+        "walnut_plank": TEX_DIR / "tex_aoii_walnut_plank.png",
+        "plaid": TEX_DIR / "tex_aoii_plaid.png",
+        "subway_tile": TEX_DIR / "tex_aoii_subway_tile.png",
+        "wicker": TEX_DIR / "tex_aoii_wicker.png",
     }
     if Image is None:
         subprocess.run(["python3", str(Path(__file__).resolve()), "--gen-textures-only"], check=True)
@@ -302,6 +306,103 @@ def generate_textures() -> dict[str, Path]:
     dr.text((256, 82), "242", fill=(242, 232, 204, 255), font=_load_font(96), anchor="mm")
     im.save(p); paths["plaque_242"] = p
 
+    # 12. Rich dark-espresso American walnut hardwood plank flooring (krittenbrink_aoii_05/06/07/08!)
+    p = TEX_DIR / "tex_aoii_walnut_plank.png"
+    im = Image.new("RGBA", (512, 512), (24, 15, 10, 255))
+    dr = ImageDraw.Draw(im)
+    n_cols = 8
+    cw = 512 // n_cols
+    for c in range(n_cols):
+        x0 = c * cw + 2
+        x1 = (c + 1) * cw - 2
+        y_off = (c * 147) % 256
+        for seg in range(-1, 3):
+            ya = y_off + seg * 256
+            yb = ya + 252
+            base = rng.choice([(68, 43, 28), (58, 36, 22), (76, 48, 31), (50, 31, 19), (64, 40, 26)])
+            dr.rectangle([x0, ya, x1, yb], fill=(*base, 255))
+            # Subtle longitudinal walnut grain fibers
+            for gx in range(x0 + 3, x1 - 2, 3):
+                gv = rng.randint(-12, 10)
+                gc = (max(18, base[0] + gv), max(12, base[1] + gv // 2), max(8, base[2] + gv // 2), 255)
+                dr.line([(gx, max(0, ya)), (gx, min(511, yb))], fill=gc, width=1)
+            # Crisp dark bevel plank butt-joint
+            dr.line([(x0, yb), (x1, yb)], fill=(22, 13, 8, 255), width=3)
+        dr.line([(x0 - 1, 0), (x0 - 1, 512)], fill=(20, 12, 7, 255), width=2)
+    im.save(p); paths["walnut_plank"] = p
+
+    # 13. Traditional blue, peacock-teal & cream woven tartan plaid upholstery (krittenbrink_aoii_06/07!)
+    p = TEX_DIR / "tex_aoii_plaid.png"
+    im = Image.new("RGBA", (512, 512), (228, 222, 208, 255))  # warm cream linen ground
+    dr = ImageDraw.Draw(im)
+    # Draw intersecting horizontal & vertical woven tartan bands (slate-blue, peacock-teal, soft navy, cream)
+    bands = [
+        (0, 56, (108, 136, 152, 145)),
+        (68, 86, (38, 92, 108, 165)),
+        (128, 184, (132, 156, 166, 135)),
+        (216, 232, (48, 72, 102, 165)),
+        (256, 312, (108, 136, 152, 145)),
+        (324, 342, (38, 92, 108, 165)),
+        (384, 440, (132, 156, 166, 135)),
+        (472, 488, (48, 72, 102, 165)),
+    ]
+    overlay_h = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    overlay_v = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    dh, dv = ImageDraw.Draw(overlay_h), ImageDraw.Draw(overlay_v)
+    for a, b, col in bands:
+        dh.rectangle([0, a, 512, b], fill=col)
+        dv.rectangle([a, 0, b, 512], fill=col)
+    # Fine accent hairline overcheck stripes
+    for pos in (28, 156, 284, 412):
+        dh.line([(0, pos), (512, pos)], fill=(148, 42, 56, 145), width=3)
+        dv.line([(pos, 0), (pos, 512)], fill=(148, 42, 56, 145), width=3)
+    im = Image.alpha_composite(im, overlay_h)
+    im = Image.alpha_composite(im, overlay_v)
+    dr = ImageDraw.Draw(im)
+    # Subtle textile twill cross-weave micro-grain
+    for k in range(0, 512, 4):
+        dr.line([(0, k), (512, k)], fill=(255, 255, 255, 18), width=1)
+        dr.line([(k, 0), (k, 512)], fill=(30, 35, 42, 16), width=1)
+    im.save(p); paths["plaid"] = p
+
+    # 14. Crisp glossy 3x6 running-bond white ceramic subway tile w/ distinct grey grout lines (Bath Showers & Kitchen!)
+    p = TEX_DIR / "tex_aoii_subway_tile.png"
+    im = Image.new("RGBA", (512, 512), (164, 168, 170, 255))  # crisp medium-grey mortar grout
+    dr = ImageDraw.Draw(im)
+    rows, cols = 16, 4
+    rh, cw = 512 // rows, 512 // cols
+    for r in range(rows):
+        off = (cw // 2) if (r % 2 == 1) else 0
+        for c in range(-1, cols + 1):
+            x0, y0 = c * cw + off + 3, r * rh + 3
+            x1, y1 = x0 + cw - 6, y0 + rh - 6
+            sh = rng.randint(-5, 5)
+            col = (242 + sh, 243 + sh, 240 + sh, 255)
+            dr.rectangle([x0, y0, x1, y1], fill=col)
+            dr.line([(x0, y0), (x1, y0)], fill=(252, 252, 250, 255), width=2)
+            dr.line([(x0, y1), (x1, y1)], fill=(214, 218, 220, 255), width=2)
+    im.save(p); paths["subway_tile"] = p
+
+    # 15. Rich dark espresso-chocolate woven outdoor rattan wicker (krittenbrink_aoii_03 North Terrace!)
+    p = TEX_DIR / "tex_aoii_wicker.png"
+    im = Image.new("RGBA", (512, 512), (24, 15, 10, 255))
+    dr = ImageDraw.Draw(im)
+    step = 16
+    for r in range(512 // step):
+        for c in range(512 // step):
+            x0, y0 = c * step, r * step
+            horiz = ((r + c) % 2 == 0)
+            v = rng.randint(-8, 8)
+            col = (max(18, 56 + v), max(12, 36 + v // 2), max(8, 23 + v // 2), 255)
+            hi = (min(255, col[0] + 18), min(255, col[1] + 12), min(255, col[2] + 8), 255)
+            if horiz:
+                dr.rectangle([x0 + 1, y0 + 2, x0 + step - 1, y0 + step - 2], fill=col)
+                dr.line([(x0 + 2, y0 + step // 2), (x0 + step - 2, y0 + step // 2)], fill=hi, width=2)
+            else:
+                dr.rectangle([x0 + 2, y0 + 1, x0 + step - 2, y0 + step - 1], fill=col)
+                dr.line([(x0 + step // 2, y0 + 2), (x0 + step // 2, y0 + step - 2)], fill=hi, width=2)
+    im.save(p); paths["wicker"] = p
+
     return paths
 
 
@@ -373,6 +474,8 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
         ti = nt.nodes.new("ShaderNodeTexImage")
         img = bpy.data.images.load(str(path), check_existing=True)
         img.pack()
+        img.filepath = ""
+        img.filepath_raw = ""
         ti.image = img
         nt.links.new(mp.outputs["Vector"], ti.inputs["Vector"])
         nt.links.new(ti.outputs["Color"], bsdf.inputs["Base Color"])
@@ -407,6 +510,33 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
         mats[name] = m
         return m
 
+    # True Milky Acid-Etched Frosted Privacy Bathroom Glass (transmits daylight while obscuring outdoor horizon!)
+    def make_frosted_glass(name, tint=(0.84, 0.90, 0.89)):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree; nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        lp  = nt.nodes.new("ShaderNodeLightPath")
+        lw  = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.22
+        tl  = nt.nodes.new("ShaderNodeBsdfTranslucent"); tl.inputs["Color"].default_value = (*tint, 1.0)
+        df  = nt.nodes.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (0.86, 0.91, 0.90, 1.0); df.inputs["Roughness"].default_value = 0.35
+        gl  = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Color"].default_value = (0.94, 0.97, 0.98, 1.0); gl.inputs["Roughness"].default_value = 0.28
+        tr  = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.82, 0.88, 0.87, 1.0)
+        m_body = nt.nodes.new("ShaderNodeMixShader"); m_body.inputs["Fac"].default_value = 0.42
+        nt.links.new(tl.outputs["BSDF"], m_body.inputs[1])
+        nt.links.new(df.outputs["BSDF"], m_body.inputs[2])
+        m_fres = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lw.outputs["Fresnel"], m_fres.inputs["Fac"])
+        nt.links.new(m_body.outputs["Shader"], m_fres.inputs[1])
+        nt.links.new(gl.outputs["BSDF"], m_fres.inputs[2])
+        m_sh = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Shadow Ray"], m_sh.inputs["Fac"])
+        nt.links.new(m_fres.outputs["Shader"], m_sh.inputs[1])
+        nt.links.new(tr.outputs["BSDF"], m_sh.inputs[2])
+        nt.links.new(m_sh.outputs["Shader"], out.inputs["Surface"])
+        mats[name] = m
+        return m
+
     # Exterior Materials
     make_tex_pbr("brick",          tex_paths["brick"],          rough=0.76, bump_str=0.18, uv_scale=(0.55, 0.55))
     make_tex_pbr("limestone_rust", tex_paths["limestone_rust"], rough=0.72, bump_str=0.14, uv_scale=(0.45, 0.45))
@@ -425,7 +555,7 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     make_pbr("concrete_dark",  (0.42, 0.41, 0.39), rough=0.86, bump_scale=40.0, bump_str=0.12, var_col=(0.35, 0.34, 0.32))
     make_pbr("epdm_roof",      (0.24, 0.25, 0.26), rough=0.82, bump_scale=30.0, bump_str=0.08)
     make_pbr("hvac_grey",      (0.52, 0.55, 0.57), rough=0.45, metal=0.55, bump_scale=40.0, bump_str=0.04)
-    make_pbr("wicker_brown",   (0.18, 0.12, 0.08), rough=0.72, bump_scale=85.0, bump_str=0.14, var_col=(0.12, 0.08, 0.05))
+    make_tex_pbr("wicker_brown",   tex_paths["wicker"],         rough=0.68, bump_str=0.16, uv_scale=(1.6, 1.6))
     make_pbr("cushion_cream",  (0.86, 0.82, 0.74), rough=0.84, bump_scale=55.0, bump_str=0.05)
     make_pbr("shrub_dark",     (0.06, 0.17, 0.05), rough=0.86, bump_scale=38.0, bump_str=0.14, var_col=(0.04, 0.12, 0.03))
     make_pbr("shrub_olive",    (0.10, 0.23, 0.07), rough=0.84, bump_scale=42.0, bump_str=0.14, var_col=(0.06, 0.16, 0.04))
@@ -433,7 +563,7 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     make_pbr("paint_yellow",   (0.86, 0.72, 0.10), rough=0.48, bump_scale=30.0, bump_str=0.03)
     make_pbr("bench_red",      (0.68, 0.05, 0.07), rough=0.38, bump_scale=40.0, bump_str=0.04)
     make_glass("glass_ext",    tint=(0.86, 0.92, 0.95), refl=0.14, rough=0.03)
-    make_glass("glass_frost",  tint=(0.76, 0.88, 0.86), refl=0.18, rough=0.22)
+    make_frosted_glass("glass_frost", tint=(0.84, 0.90, 0.89))
 
     # Interior Signature Materials (Directly Matching krittenbrink_aoii_04..11!)
     make_pbr("wall_cream",     (0.87, 0.84, 0.77), rough=0.72, bump_scale=45.0, bump_str=0.03, var_col=(0.83, 0.80, 0.73))
@@ -441,32 +571,32 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     make_pbr("wall_teal",      (0.038, 0.24, 0.31), rough=0.64, bump_scale=45.0, bump_str=0.03, var_col=(0.028, 0.20, 0.27))
     make_pbr("ceil_plaster",   (0.93, 0.92, 0.89), rough=0.78, bump_scale=45.0, bump_str=0.02)
     make_pbr("ceil_skyblue",   (0.58, 0.68, 0.71), rough=0.72, bump_scale=40.0, bump_str=0.02, var_col=(0.52, 0.62, 0.66))
-    make_pbr("walnut_floor",   (0.24, 0.17, 0.12), rough=0.38, bump_scale=36.0, bump_str=0.05, var_col=(0.18, 0.12, 0.08))
-    make_pbr("walnut_dark",    (0.14, 0.09, 0.06), rough=0.32, bump_scale=40.0, bump_str=0.04, var_col=(0.10, 0.06, 0.04))
-    make_pbr("oak_warm",       (0.56, 0.40, 0.25), rough=0.42, bump_scale=38.0, bump_str=0.05, var_col=(0.48, 0.33, 0.20))
+    make_tex_pbr("walnut_floor",   tex_paths["walnut_plank"], rough=0.32, bump_str=0.08, uv_scale=(0.45, 0.45), coat=0.22)
+    make_pbr("walnut_dark",    (0.11, 0.07, 0.045), rough=0.30, bump_scale=40.0, bump_str=0.04, var_col=(0.075, 0.045, 0.028))
+    make_pbr("oak_warm",       (0.52, 0.36, 0.22), rough=0.40, bump_scale=38.0, bump_str=0.05, var_col=(0.44, 0.29, 0.17))
     make_pbr("wood_black",     (0.045, 0.045, 0.05), rough=0.30, bump_scale=45.0, bump_str=0.03, coat=0.20)
     make_pbr("tile_charcoal",  (0.12, 0.12, 0.13), rough=0.32, bump_scale=40.0, bump_str=0.03)
     make_pbr("tile_slate",     (0.26, 0.26, 0.27), rough=0.48, bump_scale=36.0, bump_str=0.05)
     make_pbr("vct_ivory",      (0.84, 0.82, 0.75), rough=0.42, bump_scale=35.0, bump_str=0.03)
     make_pbr("vct_ochre",      (0.76, 0.56, 0.22), rough=0.42, bump_scale=35.0, bump_str=0.03)
     make_pbr("quarry_tile",    (0.58, 0.44, 0.36), rough=0.58, bump_scale=42.0, bump_str=0.06)
-    make_pbr("subway_tile",    (0.92, 0.92, 0.90), rough=0.22, bump_scale=45.0, bump_str=0.04, coat=0.30)
+    make_tex_pbr("subway_tile",    tex_paths["subway_tile"],  rough=0.18, bump_str=0.12, uv_scale=(0.85, 0.85), coat=0.40)
     make_pbr("quartz_speck",   (0.86, 0.86, 0.85), rough=0.24, bump_scale=110.0, bump_str=0.03, var_col=(0.56, 0.56, 0.58))
     make_pbr("porcelain",      (0.95, 0.95, 0.94), rough=0.14, bump_scale=50.0, bump_str=0.01, coat=0.45)
     make_pbr("antique_mirror", (0.70, 0.71, 0.69), rough=0.10, metal=0.90, bump_scale=18.0, bump_str=0.03, var_col=(0.52, 0.53, 0.50))
     make_pbr("mirror",         (0.92, 0.94, 0.95), rough=0.02, metal=0.98, bump_scale=60.0, bump_str=0.005)
     make_pbr("teal_leather",   (0.04, 0.28, 0.34), rough=0.36, bump_scale=55.0, bump_str=0.04, coat=0.18)
-    make_pbr("sofa_grey",      (0.54, 0.54, 0.53), rough=0.84, bump_scale=65.0, bump_str=0.06)
-    make_pbr("rug_grey",       (0.46, 0.47, 0.48), rough=0.92, bump_scale=75.0, bump_str=0.10)
-    make_pbr("plaid_chair",    (0.68, 0.74, 0.76), rough=0.86, bump_scale=55.0, bump_str=0.06, var_col=(0.86, 0.84, 0.78))
+    make_pbr("sofa_grey",      (0.30, 0.31, 0.33), rough=0.86, bump_scale=75.0, bump_str=0.08, var_col=(0.24, 0.25, 0.27))
+    make_pbr("rug_grey",       (0.42, 0.43, 0.45), rough=0.92, bump_scale=75.0, bump_str=0.10, var_col=(0.35, 0.36, 0.38))
+    make_tex_pbr("plaid_chair",    tex_paths["plaid"],        rough=0.86, bump_str=0.08, uv_scale=(1.45, 1.45))
     make_pbr("drape_cream",    (0.88, 0.85, 0.78), rough=0.86, bump_scale=55.0, bump_str=0.06)
     make_pbr("drape_teal",     (0.56, 0.70, 0.69), rough=0.86, bump_scale=50.0, bump_str=0.06, var_col=(0.82, 0.84, 0.80))
     make_pbr("chair_navy",     (0.08, 0.14, 0.26), rough=0.48, bump_scale=45.0, bump_str=0.03)
     make_pbr("bed_white",      (0.92, 0.91, 0.89), rough=0.86, bump_scale=60.0, bump_str=0.05)
-    make_pbr("bed_rose",       (0.76, 0.36, 0.44), rough=0.86, bump_scale=60.0, bump_str=0.05)
-    make_pbr("bed_teal",       (0.24, 0.56, 0.58), rough=0.86, bump_scale=60.0, bump_str=0.05)
+    make_pbr("bed_rose",       (0.68, 0.24, 0.32), rough=0.86, bump_scale=60.0, bump_str=0.05, var_col=(0.58, 0.18, 0.26))
+    make_pbr("bed_teal",       (0.18, 0.48, 0.52), rough=0.86, bump_scale=60.0, bump_str=0.05, var_col=(0.13, 0.38, 0.43))
     make_pbr("carpet_corr",    (0.32, 0.35, 0.38), rough=0.92, bump_scale=85.0, bump_str=0.10)
-    make_pbr("crimson_accent", (0.58, 0.08, 0.12), rough=0.78, bump_scale=55.0, bump_str=0.05)
+    make_pbr("crimson_accent", (0.42, 0.045, 0.075), rough=0.82, bump_scale=65.0, bump_str=0.07, var_col=(0.32, 0.03, 0.055))
     make_pbr("book_navy",      (0.10, 0.18, 0.36), rough=0.68, bump_scale=40.0, bump_str=0.03)
     make_pbr("book_crimson",   (0.56, 0.12, 0.16), rough=0.68, bump_scale=40.0, bump_str=0.03)
     make_pbr("book_gold",      (0.74, 0.58, 0.22), rough=0.68, bump_scale=40.0, bump_str=0.03)
@@ -575,6 +705,72 @@ class MeshBuilder:
             f.normal_update()
             self._assign_uv(f, uv01=(uv01_top and tag == "U"))
 
+    def bevel_box(self, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float,
+                  mat_key: str, bev: float = 0.032, segs: int = 3):
+        """Softly beveled manifold upholstered cushion/pillow strictly inside [x0..x1]x[y0..y1]x[z0..z1] (0 SAT, 0 inverted, 0 terminator artifacts!)."""
+        dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+        if dx < 1e-4 or dy < 1e-4 or dz < 1e-4:
+            return
+        b = min(bev, dx * 0.34, dy * 0.34, dz * 0.34)
+        tb = bmesh.new()
+        tv = [tb.verts.new(Vector(c)) for c in (
+            (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+            (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1),
+        )]
+        for fv in ((tv[0], tv[3], tv[2], tv[1]), (tv[4], tv[5], tv[6], tv[7]),
+                   (tv[0], tv[1], tv[5], tv[4]), (tv[2], tv[3], tv[7], tv[6]),
+                   (tv[3], tv[0], tv[4], tv[7]), (tv[1], tv[2], tv[6], tv[5])):
+            tb.faces.new(fv)
+        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        tb.verts.ensure_lookup_table(); tb.faces.ensure_lookup_table()
+        mi = self._mi(mat_key)
+        vmap = {v.index: self.bm.verts.new(v.co) for v in tb.verts}
+        for tf in tb.faces:
+            try:
+                nf = self.bm.faces.new([vmap[v.index] for v in tf.verts])
+            except ValueError:
+                continue
+            nf.material_index = mi
+            nf.smooth = False
+            nf.normal_update()
+            self._assign_uv(nf)
+        tb.free()
+
+    def bevel_rbox(self, cx: float, cy: float, ang: float, lx0: float, lx1: float, ly0: float, ly1: float,
+                   z0: float, z1: float, mat_key: str, bev: float = 0.032, segs: int = 3):
+        """Rotated softly beveled upholstered cushion/armrest strictly inside rotated local bounds (0 SAT, 0 terminator artifacts!)."""
+        dx, dy, dz = lx1 - lx0, ly1 - ly0, z1 - z0
+        if dx < 1e-4 or dy < 1e-4 or dz < 1e-4:
+            return
+        b = min(bev, dx * 0.34, dy * 0.34, dz * 0.34)
+        tb = bmesh.new()
+        tv = [tb.verts.new(Vector(c)) for c in (
+            (lx0, ly0, z0), (lx1, ly0, z0), (lx1, ly1, z0), (lx0, ly1, z0),
+            (lx0, ly0, z1), (lx1, ly0, z1), (lx1, ly1, z1), (lx0, ly1, z1),
+        )]
+        for fv in ((tv[0], tv[3], tv[2], tv[1]), (tv[4], tv[5], tv[6], tv[7]),
+                   (tv[0], tv[1], tv[5], tv[4]), (tv[2], tv[3], tv[7], tv[6]),
+                   (tv[3], tv[0], tv[4], tv[7]), (tv[1], tv[2], tv[6], tv[5])):
+            tb.faces.new(fv)
+        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        ca, sa = math.cos(ang), math.sin(ang)
+        mi = self._mi(mat_key)
+        vmap = {}
+        for v in tb.verts:
+            wx = cx + v.co.x * ca - v.co.y * sa
+            wy = cy + v.co.x * sa + v.co.y * ca
+            vmap[v.index] = self.bm.verts.new(Vector((wx, wy, v.co.z)))
+        for tf in tb.faces:
+            try:
+                nf = self.bm.faces.new([vmap[v.index] for v in tf.verts])
+            except ValueError:
+                continue
+            nf.material_index = mi
+            nf.smooth = False
+            nf.normal_update()
+            self._assign_uv(nf)
+        tb.free()
+
     def poly_prism(self, pts_xy: list[tuple[float, float]], z0: float, z1: float, mat_key: str,
                    top_mat: str | None = None, bot_mat: str | None = None):
         if z1 - z0 < 1e-5 or len(pts_xy) < 3:
@@ -629,7 +825,7 @@ class MeshBuilder:
             f.material_index = mi; f.normal_update(); self._assign_uv(f)
 
     def cylinder(self, cx: float, cy: float, z0: float, z1: float, r_bot: float, mat_key: str,
-                 segs: int = 16, r_top: float | None = None):
+                 segs: int = 16, r_top: float | None = None, smooth_sides: bool = False):
         rt = r_bot if r_top is None else r_top
         vb = [self.bm.verts.new(Vector((cx + r_bot*math.cos(2*math.pi*k/segs), cy + r_bot*math.sin(2*math.pi*k/segs), z0))) for k in range(segs)]
         vt = [self.bm.verts.new(Vector((cx + rt*math.cos(2*math.pi*k/segs), cy + rt*math.sin(2*math.pi*k/segs), z1))) for k in range(segs)]
@@ -639,7 +835,7 @@ class MeshBuilder:
         for k in range(segs):
             nk = (k + 1) % segs
             f = self.bm.faces.new((vb[k], vb[nk], vt[nk], vt[k]))
-            f.material_index = mi; f.normal_update(); self._assign_uv(f)
+            f.material_index = mi; f.smooth = smooth_sides; f.normal_update(); self._assign_uv(f)
 
     def cyl_axis(self, p0, p1, r: float, mat_key: str, segs: int = 10):
         a, b = Vector(p0), Vector(p1)
@@ -1054,6 +1250,52 @@ def add_greek_AOII_3d(g: MeshBuilder, x_face: float, y_ctr: float, z_ctr: float,
     g.box(xa + 0.007, xb - 0.007, yp - 0.36 * h, yp + 0.36 * h, z_ctr + 0.386 * h, z_ctr + 0.48 * h, mat_key)
 
 
+def add_greek_AOII_3d_south(g: MeshBuilder, x_ctr: float, y_ctr: float, z_bot: float, h: float = 0.24,
+                            depth: float = 0.048, mat_key: str = "bronze_dark"):
+    """Sculptural freestanding 3D bronze Greek letters Α Ο Π perched on a horizontal console facing South (-Y),
+       reading left-to-right Α Ο Π when viewed from South looking North (+Y)! (0 SAT, 0 floating!)."""
+    ya, yb = y_ctr - depth * 0.5, y_ctr + depth * 0.5
+    zc = z_bot + h * 0.5
+    t = 0.135 * h
+
+    def bar_xz(p0, p1, dy_off=0.0):
+        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+        L = math.hypot(dx, dz)
+        if L < 1e-4: return
+        nx, nz = -dz / L * (t * 0.5), dx / L * (t * 0.5)
+        poly = [(p0[0] - nx, p0[1] - nz), (p1[0] - nx, p1[1] - nz),
+                (p1[0] + nx, p1[1] + nz), (p0[0] + nx, p0[1] + nz)]
+        g.extrude_y(poly, ya + dy_off, yb - dy_off, mat_key)
+
+    # Solid slim bronze pedestal plinth base strip grounding all 3 letters cleanly to console top!
+    g.box(x_ctr - 1.48 * h, x_ctr + 1.48 * h, ya - 0.010, yb + 0.010, z_bot, z_bot + 0.018, mat_key)
+    zb = z_bot + 0.016
+    # Letter Α (left: -X)
+    xa_l = x_ctr - 1.02 * h
+    bar_xz((xa_l - 0.34 * h, zb), (xa_l, z_bot + h), dy_off=0.0)
+    bar_xz((xa_l + 0.34 * h, zb), (xa_l, z_bot + h), dy_off=0.005)
+    g.box(xa_l - 0.19 * h, xa_l + 0.19 * h, ya + 0.010, yb - 0.010, zb + 0.30 * h, zb + 0.41 * h, mat_key)
+    # Letter Ο (center — 16 convex voussoirs touching base strip!)
+    xo_l = x_ctr
+    r_o, r_i = 0.44 * h, 0.44 * h - t * 0.96
+    zo_c = zb + r_o - 0.006
+    for k in range(16):
+        a0 = 2.0 * math.pi * k / 16.0 + 0.014
+        a1 = 2.0 * math.pi * (k + 1) / 16.0 - 0.014
+        q = [
+            (xo_l + r_i * math.cos(a0), zo_c + r_i * math.sin(a0)),
+            (xo_l + r_o * math.cos(a0), zo_c + r_o * math.sin(a0)),
+            (xo_l + r_o * math.cos(a1), zo_c + r_o * math.sin(a1)),
+            (xo_l + r_i * math.cos(a1), zo_c + r_i * math.sin(a1)),
+        ]
+        g.extrude_y(q, ya, yb, mat_key)
+    # Letter Π (right: +X — twin verticals + staggered top bar!)
+    xp_l = x_ctr + 1.02 * h
+    g.box(xp_l - 0.32 * h, xp_l - 0.32 * h + t, ya, yb, zb, z_bot + 0.88 * h, mat_key)
+    g.box(xp_l + 0.32 * h - t, xp_l + 0.32 * h, ya, yb, zb, z_bot + 0.88 * h, mat_key)
+    g.box(xp_l - 0.38 * h, xp_l + 0.38 * h, ya + 0.005, yb - 0.005, z_bot + 0.886 * h, z_bot + h, mat_key)
+
+
 def add_picket_railing(g: MeshBuilder, axis: str, fixed: float, s0: float, s1: float,
                        z0: float, h: float = 1.05, mat_key: str = "trim_white", post_step: float = 2.4):
     """Crisp white vinyl/aluminum vertical-picket terrace & porch railing (krittenbrink_aoii_00/01/03)."""
@@ -1212,10 +1454,12 @@ def build_exterior(g_pod: MeshBuilder, g_shell: MeshBuilder, g_trim: MeshBuilder
         add_picket_railing(g_trim, "X", Y_POD_S + 0.18, oa + 0.04, ob - 0.04, oz0, h=1.08, post_step=1.2)
     for sx_l in (-8.0, -3.8, +0.4, +4.6, +8.4):
         add_carriage_lantern(g_trim, "S", Y_POD_S, sx_l, 2.22)
-    # North podium wall (Y = Y_POD_N-0.36..Y_POD_N)
+    # North podium wall (Y = Y_POD_N-0.36..Y_POD_N) + matching white vertical guardrails inside all 7 openings!
     north_pod_ops = [(x0, x0 + 1.30, 0.35, 2.05) for x0 in (-9.2, -6.4, -3.6, -0.8, +2.0, +4.8, +7.6)]
     g_pod.add_wall_openings("X", Y_POD_N - 0.36, 0.36, X_POD_W, X_POD_E, 0.06, Z_L1 - 0.22,
                             north_pod_ops, "limestone_rust", inner_face="S", inner_mat="concrete_dark", reveal_mat="limestone")
+    for oa, ob, oz0, oz1 in north_pod_ops:
+        add_picket_railing(g_trim, "X", Y_POD_N - 0.18, oa + 0.04, ob - 0.04, oz0, h=1.08, post_step=1.2)
     # East podium wall (X = X_POD_E-0.36..X_POD_E): 2 WIDE VEHICULAR GARAGE DRIVE-IN BAYS + 7 ventilated openings (krittenbrink_aoii_02!)
     east_pod_ops = [
         (-15.8, -11.4, 0.06, 2.48),  # South vehicular garage bay
@@ -1381,10 +1625,10 @@ def build_exterior(g_pod: MeshBuilder, g_shell: MeshBuilder, g_trim: MeshBuilder
     build_ext_wall("Y", X_W_END, +11.80, Y_N_MAIN - T_EXT, -1, [], cap_s0="wall_cream")
     build_ext_wall("X", -11.80, X_W_MAIN + T_EXT, X_W_END + T_EXT, -1, [], cap_s1="wall_cream")
     build_ext_wall("X", +11.80 - T_EXT, X_W_MAIN + T_EXT, X_W_END + T_EXT, +1, [], cap_s1="wall_cream")
-    # Crisp white vertical downspouts tucked into the two West step corners & East corners (krittenbrink_aoii_00/01/02!)
+    # Crisp white vertical downspouts tucked into the two West step corners & East corners (grounded cleanly to terrace & eave -> 0 floating!)
     for dx, dy in ((X_W_MAIN - 0.06, -11.86), (X_W_MAIN - 0.06, +11.86), (X_W_END - 0.06, Y_S_MAIN - 0.06),
                    (X_W_END - 0.06, Y_N_MAIN + 0.06), (X_E_MAIN + 0.06, Y_S_MAIN + 0.15), (X_E_MAIN + 0.06, Y_N_MAIN - 0.15)):
-        g_trim.box(dx - 0.045, dx + 0.045, dy - 0.045, dy + 0.045, Z_L1 + 0.02, Z_EAVE - 0.04, "trim_white")
+        g_trim.box(dx - 0.045, dx + 0.045, dy - 0.045, dy + 0.045, Z_L1 + 0.008, Z_EAVE + 0.004, "trim_white")
 
     # 2. MONUMENTAL 6-COLUMN CREAM-LIMESTONE CLASSICAL PORTICO ON WEST FACADE (krittenbrink_aoii_00/01!)
     #    Exact spacing: [col1 @ -7.15] — [col2 @ -3.95, col3 @ -2.85] — ENTRY — [col4 @ +2.85, col5 @ +3.95] — [col6 @ +7.15]
@@ -1529,25 +1773,40 @@ def build_exterior(g_pod: MeshBuilder, g_shell: MeshBuilder, g_trim: MeshBuilder
         g_site.box(bx0 + 0.04, bx1 - 0.09, ly - 0.04, ly + 0.04, Z_L1 + 0.506, Z_L1 + 0.72, "bench_red")
 
     # 2. North/NW Elevated Outdoor Wicker Lounge Terrace (krittenbrink_aoii_03!)
-    #    Brown woven wicker sectional sofa, 2 club chairs w/ cream cushions, coffee tables & 2 curved sun loungers!
+    #    Rich dark-espresso woven wicker sofa, 2 club chairs w/ plump beveled cream cushions & throw pillows,
+    #    wicker coffee table & 2 curved padded sun loungers!
     # Wicker 3-seat sofa along North railing (Y = +16.0..+16.9, X = -6.8..-4.2)
-    g_site.box(-6.80, -4.20, +16.05, +16.90, Z_L1 + 0.008, Z_L1 + 0.38, "wicker_brown")
-    g_site.box(-6.80, -4.20, +16.70, +16.90, Z_L1 + 0.386, Z_L1 + 0.78, "wicker_brown")
-    g_site.box(-6.80, -6.60, +16.05, +16.69, Z_L1 + 0.386, Z_L1 + 0.66, "wicker_brown")
-    g_site.box(-4.40, -4.20, +16.05, +16.69, Z_L1 + 0.386, Z_L1 + 0.66, "wicker_brown")
-    g_site.box(-6.58, -4.42, +16.08, +16.68, Z_L1 + 0.386, Z_L1 + 0.52, "cushion_cream")
-    g_site.box(-6.58, -4.42, +16.54, +16.69, Z_L1 + 0.526, Z_L1 + 0.86, "cushion_cream")
-    # 2 Wicker club chairs flanking twin square wicker coffee tables
-    for cx_w in (-7.60, -3.40):
-        g_site.box(cx_w - 0.44, cx_w + 0.44, +14.95, +15.80, Z_L1 + 0.008, Z_L1 + 0.38, "wicker_brown")
-        g_site.box(cx_w - 0.44, cx_w + 0.44, +14.95, +15.14, Z_L1 + 0.386, Z_L1 + 0.76, "wicker_brown")
-        g_site.box(cx_w - 0.38, cx_w + 0.38, +15.16, +15.76, Z_L1 + 0.386, Z_L1 + 0.52, "cushion_cream")
+    g_site.box(-6.80, -4.20, +16.05, +16.90, Z_L1 + 0.008, Z_L1 + 0.36, "wicker_brown")
+    g_site.bevel_box(-6.80, -4.20, +16.70, +16.90, Z_L1 + 0.366, Z_L1 + 0.78, "wicker_brown", bev=0.025)
+    g_site.bevel_box(-6.80, -6.60, +16.05, +16.69, Z_L1 + 0.366, Z_L1 + 0.66, "wicker_brown", bev=0.025)
+    g_site.bevel_box(-4.40, -4.20, +16.05, +16.69, Z_L1 + 0.366, Z_L1 + 0.66, "wicker_brown", bev=0.025)
+    for k in range(3):
+        sa = -6.58 + k * 0.72 + 0.01
+        sb = sa + 0.70
+        g_site.bevel_box(sa, sb, +16.06, +16.68, Z_L1 + 0.366, Z_L1 + 0.51, "cushion_cream", bev=0.036)
+        g_site.bevel_box(sa + 0.01, sb - 0.01, +16.52, +16.69, Z_L1 + 0.516, Z_L1 + 0.86, "cushion_cream", bev=0.042)
+    # 2 Outdoor accent throw pillows (teal & rose) nestled on wicker sofa!
+    g_site.bevel_box(-6.54, -6.22, +16.36, +16.50, Z_L1 + 0.516, Z_L1 + 0.80, "bed_teal", bev=0.038)
+    g_site.bevel_box(-4.78, -4.46, +16.36, +16.50, Z_L1 + 0.516, Z_L1 + 0.80, "bed_rose", bev=0.038)
+    # 2 Wicker club chairs flanking square wicker coffee table
+    for ci_w, cx_w in enumerate((-7.60, -3.40)):
+        g_site.box(cx_w - 0.44, cx_w + 0.44, +14.95, +15.80, Z_L1 + 0.008, Z_L1 + 0.36, "wicker_brown")
+        g_site.bevel_box(cx_w - 0.44, cx_w + 0.44, +14.95, +15.14, Z_L1 + 0.366, Z_L1 + 0.76, "wicker_brown", bev=0.024)
+        g_site.bevel_box(cx_w - 0.44, cx_w - 0.30, +15.15, +15.78, Z_L1 + 0.366, Z_L1 + 0.64, "wicker_brown", bev=0.024)
+        g_site.bevel_box(cx_w + 0.30, cx_w + 0.44, +15.15, +15.78, Z_L1 + 0.366, Z_L1 + 0.64, "wicker_brown", bev=0.024)
+        g_site.bevel_box(cx_w - 0.29, cx_w + 0.29, +15.16, +15.79, Z_L1 + 0.366, Z_L1 + 0.51, "cushion_cream", bev=0.036)
+        g_site.bevel_box(cx_w - 0.27, cx_w + 0.27, +15.15, +15.32, Z_L1 + 0.516, Z_L1 + 0.82, "cushion_cream", bev=0.040)
+        g_site.bevel_box(cx_w - 0.14, cx_w + 0.14, +15.33, +15.46, Z_L1 + 0.516, Z_L1 + 0.76, "bed_teal" if ci_w == 0 else "bed_rose", bev=0.035)
     g_site.box(-6.10, -4.90, +15.05, +15.70, Z_L1 + 0.008, Z_L1 + 0.36, "wicker_brown")  # coffee table
-    # 2 Curved Brown Wicker Sun Loungers (X = -1.6 & +0.1, Y = +14.9..+16.8 — exact krittenbrink_aoii_03!)
+    g_site.box(-6.06, -4.94, +15.09, +15.66, Z_L1 + 0.365, Z_L1 + 0.39, "quartz_speck")   # inset stone tray top
+    # 2 Curved Brown Wicker Sun Loungers w/ Beveled Cream Lounger Cushions (X = -1.65 & +0.05 — krittenbrink_aoii_03!)
     for lx in (-1.65, +0.05):
         g_site.box(lx - 0.36, lx + 0.36, +14.90, +16.15, Z_L1 + 0.28, Z_L1 + 0.35, "wicker_brown")
+        g_site.bevel_box(lx - 0.33, lx + 0.33, +14.93, +16.12, Z_L1 + 0.356, Z_L1 + 0.44, "cushion_cream", bev=0.028)
         g_site.extrude_x([(+16.16, Z_L1 + 0.28), (+16.75, Z_L1 + 0.92), (+16.82, Z_L1 + 0.86), (+16.22, Z_L1 + 0.24)],
                          lx - 0.36, lx + 0.36, "wicker_brown")
+        g_site.extrude_x([(+16.14, Z_L1 + 0.36), (+16.68, Z_L1 + 0.94), (+16.74, Z_L1 + 0.89), (+16.19, Z_L1 + 0.31)],
+                         lx - 0.32, lx + 0.32, "cushion_cream")
         for fl_y in (+15.02, +16.10):
             g_site.box(lx - 0.34, lx - 0.28, fl_y - 0.03, fl_y + 0.03, Z_L1 + 0.008, Z_L1 + 0.275, "iron_black")
             g_site.box(lx + 0.28, lx + 0.34, fl_y - 0.03, fl_y + 0.03, Z_L1 + 0.008, Z_L1 + 0.275, "iron_black")
@@ -1750,45 +2009,53 @@ def add_teal_chair(g: MeshBuilder, cx: float, cy: float, z0: float, facing: str 
         g.box(cx - w + 0.03, cx + w - 0.03, cy + w - 0.068, cy + w - 0.050, z0 + 0.54, z0 + 0.90, seat_mat)
 
 
-def add_club_armchair(g: MeshBuilder, cx: float, cy: float, z0: float, facing: str = "N", fabric: str = "plaid_chair"):
-    """Plush skirted blue-and-cream plaid club armchair (0 SAT!)."""
+def add_club_armchair(g: MeshBuilder, cx: float, cy: float, z0: float, facing: str = "N",
+                      fabric: str = "plaid_chair", pillow_mat: str = "cushion_cream"):
+    """Plush beveled club armchair w/ tapered turned dark-walnut legs, rolled arms, plump seat/back cushions & throw pillow (0 SAT!)."""
     w = 0.44
     ang = {"N": 0.0, "S": math.pi, "E": -0.5*math.pi, "W": 0.5*math.pi}[facing]
     ca, sa = math.cos(ang), math.sin(ang)
-    def rbox(lx0, lx1, ly0, ly1, za, zb, mk):
-        pts = [(cx + x*ca - y*sa, cy + x*sa + y*ca) for x, y in ((lx0, ly0), (lx1, ly0), (lx1, ly1), (lx0, ly1))]
-        g.poly_prism(pts, za, zb, mk)
-    rbox(-w, +w, -w, +w, z0 + 0.008, z0 + 0.34, fabric)
-    rbox(-w + 0.14, +w - 0.14, -w + 0.19, +w - 0.02, z0 + 0.346, z0 + 0.49, fabric)
-    rbox(-w, -w + 0.13, -w + 0.19, +w - 0.04, z0 + 0.346, z0 + 0.68, fabric)
-    rbox(+w - 0.13, +w, -w + 0.19, +w - 0.04, z0 + 0.346, z0 + 0.68, fabric)
-    rbox(-w, +w, -w, -w + 0.18, z0 + 0.346, z0 + 0.92, fabric)
+    def rp(lx, ly): return (cx + lx*ca - ly*sa, cy + lx*sa + ly*ca)
+    # 4 tapered turned walnut feet grounding chair cleanly
+    for fx in (-w + 0.09, +w - 0.09):
+        for fy in (-w + 0.09, +w - 0.09):
+            px, py = rp(fx, fy)
+            g.cylinder(px, py, z0 + 0.006, z0 + 0.125, 0.022, "walnut_dark", 10, r_top=0.034, smooth_sides=True)
+    # Softly beveled upholstered frame deck, rolled armrests, plump seat & plush tall backrest!
+    g.bevel_rbox(cx, cy, ang, -w, +w, -w, +w, z0 + 0.130, z0 + 0.33, fabric, bev=0.032)
+    g.bevel_rbox(cx, cy, ang, -w + 0.145, +w - 0.145, -w + 0.195, +w - 0.01, z0 + 0.336, z0 + 0.495, fabric, bev=0.044)
+    g.bevel_rbox(cx, cy, ang, -w, -w + 0.140, -w + 0.195, +w - 0.03, z0 + 0.336, z0 + 0.67, fabric, bev=0.046)
+    g.bevel_rbox(cx, cy, ang, +w - 0.140, +w, -w + 0.195, +w - 0.03, z0 + 0.336, z0 + 0.67, fabric, bev=0.046)
+    g.bevel_rbox(cx, cy, ang, -w, +w, -w, -w + 0.190, z0 + 0.336, z0 + 0.92, fabric, bev=0.052)
+    # Soft accent lumbar throw pillow nestled against backrest!
+    g.bevel_rbox(cx, cy, ang, -0.18, +0.18, -w + 0.20, -w + 0.31, z0 + 0.502, z0 + 0.74, pillow_mat, bev=0.036)
 
 
 def add_sofa(g: MeshBuilder, cx: float, cy: float, z0: float, length: float = 2.30, depth: float = 0.92,
              facing: str = "E", fabric: str = "sofa_grey", pillow_mat: str = "plaid_chair"):
-    """Plush contemporary sectional/lounge sofa w/ tapered dark feet & back cushions (krittenbrink_aoii_08!)."""
+    """Plush beveled contemporary sectional/lounge sofa w/ tapered dark feet, rounded cushions & throw pillows (krittenbrink_aoii_08!)."""
     hl, hd = length * 0.5, depth * 0.5
     ang = {"N": 0.0, "S": math.pi, "E": -0.5*math.pi, "W": 0.5*math.pi}[facing]
     ca, sa = math.cos(ang), math.sin(ang)
     def rp(lx, ly): return (cx + lx*ca - ly*sa, cy + lx*sa + ly*ca)
-    def rbox(lx0, lx1, ly0, ly1, za, zb, mk):
-        g.poly_prism([rp(lx0, ly0), rp(lx1, ly0), rp(lx1, ly1), rp(lx0, ly1)], za, zb, mk)
     for fx in (-hl + 0.12, +hl - 0.12):
         for fy in (-hd + 0.12, +hd - 0.12):
             px, py = rp(fx, fy)
-            g.cylinder(px, py, z0 + 0.006, z0 + 0.095, 0.028, "walnut_dark", 8)
-    rbox(-hl, +hl, -hd, +hd, z0 + 0.10, z0 + 0.28, fabric)
-    rbox(-hl, +hl, -hd, -hd + 0.20, z0 + 0.285, z0 + 0.80, fabric)
-    rbox(-hl, -hl + 0.18, -hd + 0.21, +hd, z0 + 0.285, z0 + 0.64, fabric)
-    rbox(+hl - 0.18, +hl, -hd + 0.21, +hd, z0 + 0.285, z0 + 0.64, fabric)
-    # 3 seat cushions & 3 plush back cushions
-    cw = (length - 0.40) / 3.0
+            g.cylinder(px, py, z0 + 0.006, z0 + 0.105, 0.024, "walnut_dark", 10, r_top=0.034, smooth_sides=True)
+    g.bevel_rbox(cx, cy, ang, -hl, +hl, -hd, +hd, z0 + 0.110, z0 + 0.275, fabric, bev=0.028)
+    g.bevel_rbox(cx, cy, ang, -hl, +hl, -hd, -hd + 0.195, z0 + 0.281, z0 + 0.80, fabric, bev=0.044)
+    g.bevel_rbox(cx, cy, ang, -hl, -hl + 0.175, -hd + 0.205, +hd, z0 + 0.281, z0 + 0.64, fabric, bev=0.046)
+    g.bevel_rbox(cx, cy, ang, +hl - 0.175, +hl, -hd + 0.205, +hd, z0 + 0.281, z0 + 0.64, fabric, bev=0.046)
+    # 3 plump beveled seat cushions & 3 plush beveled back cushions + 2 contrasting throw pillows!
+    cw = (length - 0.39) / 3.0
     for k in range(3):
-        xa = -hl + 0.20 + k * cw + 0.01
-        xb = xa + cw - 0.02
-        rbox(xa, xb, -hd + 0.22, +hd + 0.01, z0 + 0.286, z0 + 0.44, fabric)
-        rbox(xa + 0.02, xb - 0.02, -hd + 0.21, -hd + 0.36, z0 + 0.446, z0 + 0.84, pillow_mat if k == 0 else fabric)
+        xa = -hl + 0.195 + k * cw + 0.008
+        xb = xa + cw - 0.016
+        g.bevel_rbox(cx, cy, ang, xa, xb, -hd + 0.215, +hd + 0.01, z0 + 0.282, z0 + 0.445, fabric, bev=0.042)
+        g.bevel_rbox(cx, cy, ang, xa + 0.01, xb - 0.01, -hd + 0.205, -hd + 0.365, z0 + 0.451, z0 + 0.85, fabric, bev=0.048)
+    # 2 contrasting throw pillows at sofa corners
+    g.bevel_rbox(cx, cy, ang, -hl + 0.22, -hl + 0.56, -hd + 0.375, -hd + 0.50, z0 + 0.452, z0 + 0.76, pillow_mat, bev=0.040)
+    g.bevel_rbox(cx, cy, ang, +hl - 0.56, +hl - 0.22, -hd + 0.375, -hd + 0.50, z0 + 0.452, z0 + 0.76, "bed_teal", bev=0.040)
 
 
 def add_pleated_drape(g: MeshBuilder, axis: str, wall_pos: float, out_dir: int, s_ctr: float,
@@ -1855,15 +2122,23 @@ def add_builtin_bookcase(g: MeshBuilder, axis: str, wall_pos: float, out_dir: in
 def add_builtin_bunk_suite(g_f: MeshBuilder, x0: float, x1: float, y0: float, y1: float, z0: float, zc: float,
                            bunk_side: str = "S", room_id: str = "R", door_wall: str = "E", door_s: float = 0.0):
     """EXACT recreation of Krittenbrink Purdue AOII 4-person Built-In White Bunk & Study Suite (krittenbrink_aoii_09!):
-       Ivory VCT floor w/ golden-ochre diamond inlay strip, 2 built-in white paneled double-stack bunks w/ under-bed drawers & white ladders,
-       opposite continuous 4-station built-in study desk counter w/ overhead bookshelf, 4 navy desk chairs & tall white wardrobes!"""
+       Ivory VCT floor w/ golden-ochre diamond inlay strip, 2 built-in white paneled double-stack bunks w/ under-bed drawers,
+       beveled pillows/throws & white ladders, continuous built-in study desk counter w/ desk lamps, books, overhead bookshelf,
+       navy desk chairs & tall white wardrobes! Supports bunk_side in ('S', 'N', 'E') so every window stays 100% unobstructed."""
     # Ivory floor + signature golden-ochre rotated diamond tile accents down room centerline (9mm proud -> 0 SAT!)
     g_f.box(x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, z0 + 0.004, z0 + 0.010, "vct_ivory")
+    xm = 0.5 * (x0 + x1)
     ym = 0.5 * (y0 + y1)
-    for k in range(5):
-        dx = x0 + 0.85 + k * ((x1 - x0 - 1.70) / 4.0)
-        d = 0.26
-        g_f.poly_prism([(dx, ym - d), (dx + d, ym), (dx, ym + d), (dx - d, ym)], z0 + 0.011, z0 + 0.019, "vct_ochre")
+    if bunk_side == "E":
+        for k in range(5):
+            dy = y0 + 0.85 + k * ((y1 - y0 - 1.70) / 4.0)
+            d = 0.24
+            g_f.poly_prism([(xm, dy - d), (xm + d, dy), (xm, dy + d), (xm - d, dy)], z0 + 0.011, z0 + 0.019, "vct_ochre")
+    else:
+        for k in range(5):
+            dx = x0 + 0.85 + k * ((x1 - x0 - 1.70) / 4.0)
+            d = 0.26
+            g_f.poly_prism([(dx, ym - d), (dx + d, ym), (dx, ym + d), (dx - d, ym)], z0 + 0.011, z0 + 0.019, "vct_ochre")
     # Continuous perimeter baseboards & crown (miter-cleared at corners -> 0 SAT!)
     add_crown(g_f, "X", y0, +1, x0 + 0.01, x1 - 0.01, zc)
     add_crown(g_f, "X", y1, -1, x0 + 0.01, x1 - 0.01, zc)
@@ -1878,6 +2153,75 @@ def add_builtin_bunk_suite(g_f: MeshBuilder, x0: float, x1: float, y0: float, y1
             add_baseboard(g_f, ax, wp, od, door_s + 0.56, sb, z0 + 0.012)
         else:
             add_baseboard(g_f, ax, wp, od, sa, sb, z0 + 0.012)
+
+    bcols = ("book_navy", "book_crimson", "book_teal", "book_gold")
+    if bunk_side == "E":
+        # 2 Built-In White Double-Stack Bunks along solid East wall (X = x1-1.08..x1-0.025 -> 100% clear of North & West windows!)
+        bx0, bx1 = x1 - 1.08, x1 - 0.025
+        lad_x0, lad_x1 = bx0 - 0.068, bx0 - 0.008
+        span_y = (y1 - y0) - 0.64
+        by_start = y0 + 0.32
+        bw = min(2.05, span_y * 0.47)
+        for bi in range(2):
+            ya = by_start + bi * (bw + 0.14)
+            yb = ya + bw
+            g_f.box(bx0, bx1, ya, yb, z0 + 0.012, z0 + 0.40, "trim_white")
+            dr_w = (bw - 0.56) / 2.0
+            for di in range(2):
+                da = ya + 0.05 + di * dr_w
+                db = da + dr_w - 0.04
+                g_f.box(bx0 - 0.026, bx0 - 0.008, da, db, z0 + 0.06, z0 + 0.34, "ceil_plaster")
+            # Lower mattress + plump beveled pillow + folded throw blanket
+            g_f.bevel_box(bx0 + 0.06, bx1 - 0.06, ya + 0.04, yb - 0.04, z0 + 0.406, z0 + 0.62, "bed_white", bev=0.032)
+            g_f.bevel_box(bx0 + 0.16, bx1 - 0.16, ya + 0.10, ya + 0.52, z0 + 0.625, z0 + 0.74, "bed_rose" if bi == 0 else "bed_teal", bev=0.036)
+            g_f.bevel_box(bx0 + 0.07, bx1 - 0.07, yb - 0.72, yb - 0.07, z0 + 0.624, z0 + 0.675, "bed_teal" if bi == 0 else "bed_rose", bev=0.018)
+            g_f.box(bx0, bx1, ya - 0.06, ya - 0.008, z0 + 0.012, zc - 0.118, "trim_white")
+            if bi == 1:
+                g_f.box(bx0, bx1, yb + 0.008, yb + 0.06, z0 + 0.012, zc - 0.118, "trim_white")
+            # Upper bunk platform + mattress + beveled pillow + throw + safety rail + ladder
+            g_f.box(bx0, bx1, ya, yb, z0 + 1.52, z0 + 1.72, "trim_white")
+            g_f.bevel_box(bx0 + 0.07, bx1 - 0.07, ya + 0.04, yb - 0.04, z0 + 1.728, z0 + 1.94, "bed_white", bev=0.032)
+            g_f.bevel_box(bx0 + 0.16, bx1 - 0.16, ya + 0.10, ya + 0.52, z0 + 1.945, z0 + 2.06, "bed_teal" if bi == 0 else "bed_rose", bev=0.036)
+            g_f.bevel_box(bx0 + 0.08, bx1 - 0.08, yb - 0.72, yb - 0.07, z0 + 1.944, z0 + 1.995, "bed_rose" if bi == 0 else "bed_teal", bev=0.018)
+            g_f.box(bx0, bx0 + 0.052, ya + 0.04, yb - 0.52, z0 + 2.18, z0 + 2.24, "trim_white")
+            for pk in range(5):
+                py = ya + 0.14 + pk * ((bw - 0.72) / 4.0)
+                g_f.box(bx0 + 0.008, bx0 + 0.044, py - 0.02, py + 0.02, z0 + 1.726, z0 + 2.176, "trim_white")
+            ly0, ly1 = yb - 0.44, yb - 0.08
+            g_f.box(lad_x0, lad_x1, ly0, ly0 + 0.036, z0 + 0.014, z0 + 1.76, "trim_white")
+            g_f.box(lad_x0, lad_x1, ly1 - 0.036, ly1, z0 + 0.014, z0 + 1.76, "trim_white")
+            for rz in (0.36, 0.72, 1.08, 1.44):
+                g_f.box(lad_x0 + 0.008, lad_x1 - 0.008, ly0 + 0.04, ly1 - 0.04, z0 + rz, z0 + rz + 0.032, "trim_white")
+        # Built-in Study Desk Counter along West wall (Y = y0+1.84..y1-0.38 -> clear of West window Y=+9.60 AND North window X=-4.80!)
+        dx0, dx1 = x0 + 0.025, x0 + 0.66
+        desk_ya, desk_yb = y0 + 1.84, y1 - 0.38
+        g_f.box(dx0, dx1, desk_ya, desk_yb, z0 + 0.72, z0 + 0.77, "quartz_speck")
+        g_f.box(dx0, dx1, desk_ya, desk_ya + 0.05, z0 + 0.012, z0 + 0.714, "trim_white")
+        g_f.box(dx0, dx1, desk_yb - 0.05, desk_yb, z0 + 0.012, z0 + 0.714, "trim_white")
+        g_f.box(dx0, dx1, 0.5*(desk_ya+desk_yb) - 0.025, 0.5*(desk_ya+desk_yb) + 0.025, z0 + 0.012, z0 + 0.714, "trim_white")
+        # Overhead study bookshelf grounded via side hutch uprights down onto desk counter + colorful textbooks + desk task lamps!
+        g_f.box(dx0, dx0 + 0.32, desk_ya, desk_yb, z0 + 1.48, z0 + 1.53, "trim_white")
+        g_f.box(dx0, dx0 + 0.30, desk_ya, desk_ya + 0.04, z0 + 0.774, z0 + 1.476, "trim_white")
+        g_f.box(dx0, dx0 + 0.30, desk_yb - 0.04, desk_yb, z0 + 0.774, z0 + 1.476, "trim_white")
+        g_f.box(dx0, dx0 + 0.30, 0.5*(desk_ya+desk_yb) - 0.02, 0.5*(desk_ya+desk_yb) + 0.02, z0 + 0.774, z0 + 1.476, "trim_white")
+        for bi_s in range(6):
+            by_b = desk_ya + 0.25 + bi_s * 0.36
+            g_f.box(dx0 + 0.04, dx0 + 0.25, by_b, by_b + 0.055, z0 + 1.534, z0 + 1.76 + 0.04*(bi_s % 2), bcols[bi_s % 4])
+        for ci, cy_c in enumerate((desk_ya + 0.65, desk_yb - 0.65)):
+            add_teal_chair(g_f, dx1 + 0.28, cy_c, z0 + 0.012, facing="W", seat_mat="chair_navy")
+            # Brass-and-cream desk task lamp + stacked notebook on desk counter
+            g_f.cylinder(dx0 + 0.16, cy_c - 0.34, z0 + 0.774, z0 + 0.794, 0.065, "brass_gold", 12)
+            g_f.cylinder(dx0 + 0.16, cy_c - 0.34, z0 + 0.798, z0 + 1.06, 0.012, "brass_gold", 8)
+            g_f.cylinder(dx0 + 0.16, cy_c - 0.34, z0 + 1.064, z0 + 1.22, 0.11, "cushion_cream", 14, r_top=0.075, smooth_sides=True)
+            g_f.box(dx0 + 0.18, dx0 + 0.44, cy_c + 0.10, cy_c + 0.32, z0 + 0.774, z0 + 0.802, bcols[(ci*2) % 4])
+            g_f.box(dx0 + 0.20, dx0 + 0.42, cy_c + 0.12, cy_c + 0.30, z0 + 0.806, z0 + 0.830, bcols[(ci*2+1) % 4])
+        # Tall Built-In White Wardrobe along South-West wall (X = x0+0.16..x0+1.45, Y = y0+0.025..y0+0.64 -> clear of -4.15 door!)
+        g_f.box(x0 + 0.16, x0 + 1.45, y0 + 0.025, y0 + 0.64, z0 + 0.012, zc - 0.06, "trim_white")
+        wm = x0 + 0.805
+        for wa, wb in ((x0 + 0.20, wm - 0.02), (wm + 0.02, x0 + 1.41)):
+            g_f.box(wa, wb, y0 + 0.648, y0 + 0.666, z0 + 0.56, zc - 0.12, "ceil_plaster")
+        add_ceiling_light(g_f, f"LT_{room_id}", xm, ym, zc, power=180.0, kind="can", size=(0.55, 0.55))
+        return
 
     # 2 Custom Built-In White Paneled Double-Stack Bunk Bays (along South or North wall — krittenbrink_aoii_09!)
     by0 = (y0 + 0.025) if bunk_side == "S" else (y1 - 1.10)
@@ -1899,16 +2243,19 @@ def add_builtin_bunk_suite(g_f: MeshBuilder, x0: float, x1: float, y0: float, y1
             df_y0 = (by1 + 0.008) if bunk_side == "S" else (by0 - 0.026)
             df_y1 = (by1 + 0.026) if bunk_side == "S" else (by0 - 0.008)
             g_f.box(da, db, df_y0, df_y1, z0 + 0.06, z0 + 0.34, "ceil_plaster")
-        # Lower white mattress + rose/teal pillow
-        g_f.box(xa + 0.04, xb - 0.04, by0 + 0.06, by1 - 0.06, z0 + 0.406, z0 + 0.62, "bed_white")
-        g_f.box(xa + 0.10, xa + 0.56, by0 + 0.16, by1 - 0.16, z0 + 0.626, z0 + 0.72, "bed_rose" if bi == 0 else "bed_teal")
+        # Lower white beveled mattress + plump beveled rose/teal pillow + folded throw blanket
+        g_f.bevel_box(xa + 0.04, xb - 0.04, by0 + 0.06, by1 - 0.06, z0 + 0.406, z0 + 0.62, "bed_white", bev=0.032)
+        g_f.bevel_box(xa + 0.10, xa + 0.54, by0 + 0.16, by1 - 0.16, z0 + 0.625, z0 + 0.74, "bed_rose" if bi == 0 else "bed_teal", bev=0.038)
+        g_f.bevel_box(xb - 0.72, xb - 0.07, by0 + 0.07, by1 - 0.07, z0 + 0.624, z0 + 0.675, "bed_teal" if bi == 0 else "bed_rose", bev=0.018)
         # Paneled white end dividers rising cleanly underneath room crown molding (0 crown SAT!)
         g_f.box(xa - 0.06, xa - 0.008, by0, by1, z0 + 0.012, zc - 0.118, "trim_white")
         if bi == 1:
             g_f.box(xb + 0.008, xb + 0.06, by0, by1, z0 + 0.012, zc - 0.118, "trim_white")
-        # Upper bunk paneled platform + upper mattress (inset clear of safety rail -> 0 SAT!)
+        # Upper bunk paneled platform + upper beveled mattress + plump pillow + throw (inset clear of safety rail -> 0 SAT!)
         g_f.box(xa, xb, by0, by1, z0 + 1.52, z0 + 1.72, "trim_white")
-        g_f.box(xa + 0.04, xb - 0.04, by0 + 0.07, by1 - 0.07, z0 + 1.728, z0 + 1.94, "bed_white")
+        g_f.bevel_box(xa + 0.04, xb - 0.04, by0 + 0.07, by1 - 0.07, z0 + 1.728, z0 + 1.94, "bed_white", bev=0.032)
+        g_f.bevel_box(xa + 0.10, xa + 0.54, by0 + 0.16, by1 - 0.16, z0 + 1.945, z0 + 2.06, "bed_teal" if bi == 0 else "bed_rose", bev=0.038)
+        g_f.bevel_box(xb - 0.72, xb - 0.07, by0 + 0.08, by1 - 0.08, z0 + 1.944, z0 + 1.995, "bed_rose" if bi == 0 else "bed_teal", bev=0.018)
         ry0 = (by1 - 0.052) if bunk_side == "S" else by0
         ry1 = by1 if bunk_side == "S" else (by0 + 0.052)
         g_f.box(xa + 0.04, xb - 0.52, ry0, ry1, z0 + 2.18, z0 + 2.24, "trim_white")
@@ -1922,12 +2269,10 @@ def add_builtin_bunk_suite(g_f: MeshBuilder, x0: float, x1: float, y0: float, y1
         for rz in (0.36, 0.72, 1.08, 1.44):
             g_f.box(lx0 + 0.04, lx1 - 0.04, lad_y0 + 0.008, lad_y1 - 0.008, z0 + rz, z0 + rz + 0.032, "trim_white")
 
-    # Opposite Wall: Continuous Study Desk Counter + Grounded Overhead Bookshelf + Navy Chairs + Tall Wardrobe!
-    # Keep tall wardrobe strictly on the interior corridor side & strictly clear of any South/North doorway!
+    # Opposite Wall: Continuous Study Desk Counter + Grounded Overhead Bookshelf + Navy Chairs + Task Lamps/Books + Tall Wardrobe!
     dy0 = (y1 - 0.66) if bunk_side == "S" else (y0 + 0.025)
     dy1 = (y1 - 0.025) if bunk_side == "S" else (y0 + 0.66)
     if door_wall in ("S", "N"):
-        # Door is on the desk wall at door_s: place desk strictly left of door & tall wardrobe strictly right of door!
         desk_xa, desk_xb = x0 + 0.20, door_s - 0.64
         ward_xa, ward_xb = door_s + 0.64, x1 - 0.14
         n_desks = 2
@@ -1944,18 +2289,31 @@ def add_builtin_bunk_suite(g_f: MeshBuilder, x0: float, x1: float, y0: float, y1
     g_f.box(desk_xb - 0.05, desk_xb, dy0, dy1, z0 + 0.012, z0 + 0.714, "trim_white")
     if desk_xb - desk_xa > 2.4:
         g_f.box(0.5*(desk_xa+desk_xb)-0.03, 0.5*(desk_xa+desk_xb)+0.03, dy0, dy1, z0 + 0.012, z0 + 0.714, "trim_white")
-    # Overhead study bookshelf flush to real room partition wall (<=12mm -> 100% grounded!) + support brackets
+    # Overhead study bookshelf flush to real room partition wall (<=12mm -> 100% grounded!) + brackets + stocked textbooks!
     sy0 = (y1 - 0.34) if bunk_side == "S" else (y0 - 0.012)
     sy1 = (y1 + 0.012) if bunk_side == "S" else (y0 + 0.34)
     g_f.box(desk_xa, desk_xb, sy0, sy1, z0 + 1.48, z0 + 1.53, "trim_white")
     for br_x in (desk_xa + 0.08, 0.5*(desk_xa+desk_xb), desk_xb - 0.08):
         g_f.box(br_x - 0.02, br_x + 0.02, sy0 + 0.02, sy1 - 0.02, z0 + 1.34, z0 + 1.474, "trim_white")
-    # Ergonomic navy study chairs tucked along the desk counter!
+    n_bk = max(4, int((desk_xb - desk_xa) / 0.42))
+    bk_ya, bk_yb = (sy0 + 0.06, sy1 - 0.06)
+    for bi_s in range(n_bk):
+        bx_b = desk_xa + 0.16 + bi_s * ((desk_xb - desk_xa - 0.38) / max(1, n_bk - 1))
+        g_f.box(bx_b, bx_b + 0.055, bk_ya, bk_yb, z0 + 1.534, z0 + 1.75 + 0.05*(bi_s % 2), bcols[bi_s % 4])
+    # Ergonomic navy study chairs + desk task lamps + stacked textbooks along desk counter!
     ch_y = (dy0 - 0.28) if bunk_side == "S" else (dy1 + 0.28)
     ch_f = "N" if bunk_side == "S" else "S"
+    lamp_y = (dy1 - 0.16) if bunk_side == "S" else (dy0 + 0.16)
+    book_y0 = (dy1 - 0.42) if bunk_side == "S" else (dy0 + 0.20)
     for ci in range(n_desks):
         cx = desk_xa + 0.42 + ci * ((desk_xb - desk_xa - 0.84) / max(1, n_desks - 1))
         add_teal_chair(g_f, cx, ch_y, z0 + 0.012, facing=ch_f, seat_mat="chair_navy")
+        if ci % 2 == 0:
+            g_f.cylinder(cx - 0.24, lamp_y, z0 + 0.774, z0 + 0.794, 0.062, "brass_gold", 12)
+            g_f.cylinder(cx - 0.24, lamp_y, z0 + 0.798, z0 + 1.05, 0.011, "brass_gold", 8)
+            g_f.cylinder(cx - 0.24, lamp_y, z0 + 1.054, z0 + 1.21, 0.105, "cushion_cream", 14, r_top=0.072, smooth_sides=True)
+        g_f.box(cx + 0.06, cx + 0.28, book_y0, book_y0 + 0.22, z0 + 0.774, z0 + 0.800, bcols[ci % 4])
+        g_f.box(cx + 0.08, cx + 0.26, book_y0 + 0.02, book_y0 + 0.20, z0 + 0.804, z0 + 0.828, bcols[(ci + 1) % 4])
     # Tall Built-In White Sorority Wardrobe Cabinet on corridor side!
     g_f.box(ward_xa, ward_xb, dy0, dy1, z0 + 0.012, zc - 0.06, "trim_white")
     wf_y0 = (dy0 - 0.026) if bunk_side == "S" else (dy1 + 0.008)
@@ -1980,10 +2338,10 @@ def add_teal_hex_bathroom(g_s: MeshBuilder, g_f: MeshBuilder, x0: float, x1: flo
                           [(+2.28 - 0.64, +2.28 + 0.64, z0 + 0.72, z0 + 2.54),
                            (+6.84 - 0.64, +6.84 + 0.64, z0 + 0.72, z0 + 2.54)], "hex_teal")
 
-    # 1. Wrap-Around Speckled White Quartz Multi-Sink Vanity along West wall (X = x0+0.02..x0+0.68, Y = y0+0.35..y0+4.55)
+    # 1. Wrap-Around Speckled White Quartz Multi-Sink Vanity along West wall (cleanly North of entry doorway Y=+1.85..+2.75!)
     #    WITH 4 TRUE HOLLOWED/RECESSED RECTANGULAR PORCELAIN UNDERMOUNT SINKS (0 flat slabs, 0 floating!)
     vx0, vx1 = x0 + 0.02, x0 + 0.68
-    vy0, vy1 = y0 + 0.35, y0 + 4.55
+    vy0, vy1 = y0 + 1.48, y1 - 0.45
     vh = 0.86
     # Recessed black toe-kick + white cabinet base rising cleanly up to touch quartz counter & porcelain basins!
     g_f.box(vx0, vx1 - 0.14, vy0, vy1, z0 + 0.014, z0 + 0.10, "iron_black")
@@ -2048,25 +2406,25 @@ def add_teal_hex_bathroom(g_s: MeshBuilder, g_f: MeshBuilder, x0: float, x1: flo
         for pk in range(4):
             g_f.cylinder(sx0 + 0.09 + pk * 0.065, y1 - 1.49 + 0.012 * (pk % 2), z0 + 0.14, z0 + 2.055, 0.030, "drape_cream", 8)
 
-    # 3. 3 Frosted-Glass & White-Pilaster Privacy Toilet Stalls along South wall (Y = y0+0.03..y0+1.65, X = x0+1.55..x0+4.85)!
+    # 3. 3 Frosted-Glass & White-Pilaster Privacy Toilet Stalls along South wall (Y = y0+0.014..y0+1.54 -> clear of camera & East window!)
     for ti in range(3):
         tx0 = x0 + 1.55 + ti * 1.10
-        g_f.box(tx0, tx0 + 0.038, y0 + 0.014, y0 + 1.64, z0 + 0.24, z0 + 2.08, "trim_white")
-        g_f.box(tx0 + 0.044, tx0 + 0.22, y0 + 1.60, y0 + 1.64, z0 + 0.014, z0 + 2.12, "trim_white")
-        g_f.box(tx0 + 0.92, tx0 + 1.094, y0 + 1.60, y0 + 1.64, z0 + 0.014, z0 + 2.12, "trim_white")
-        g_f.box(tx0 + 0.232, tx0 + 0.908, y0 + 1.605, y0 + 1.635, z0 + 0.26, z0 + 2.06, "ceil_plaster")
+        g_f.box(tx0, tx0 + 0.038, y0 + 0.014, y0 + 1.54, z0 + 0.24, z0 + 2.08, "trim_white")
+        g_f.box(tx0 + 0.044, tx0 + 0.22, y0 + 1.50, y0 + 1.54, z0 + 0.014, z0 + 2.12, "trim_white")
+        g_f.box(tx0 + 0.92, tx0 + 1.094, y0 + 1.50, y0 + 1.54, z0 + 0.014, z0 + 2.12, "trim_white")
+        g_f.box(tx0 + 0.232, tx0 + 0.908, y0 + 1.505, y0 + 1.535, z0 + 0.26, z0 + 2.06, "ceil_plaster")
         # Door hinge barrels grounding door to left pilaster!
         for hz in (0.55, 1.72):
-            g_f.cylinder(tx0 + 0.226, y0 + 1.62, z0 + hz, z0 + hz + 0.08, 0.012, "chrome", 8)
-        g_f.box(tx0 + 0.80, tx0 + 0.87, y0 + 1.640, y0 + 1.658, z0 + 1.02, z0 + 1.06, "chrome")
+            g_f.cylinder(tx0 + 0.226, y0 + 1.52, z0 + hz, z0 + hz + 0.08, 0.012, "chrome", 8)
+        g_f.box(tx0 + 0.80, tx0 + 0.87, y0 + 1.540, y0 + 1.558, z0 + 1.02, z0 + 1.06, "chrome")
         # Porcelain toilet fixture cleanly grounded inside stall (tank joined to bowl pedestal -> 0 floating!)
         tcx = tx0 + 0.56
         g_f.box(tcx - 0.21, tcx + 0.21, y0 + 0.05, y0 + 0.25, z0 + 0.36, z0 + 0.80, "porcelain")
         g_f.box(tcx - 0.11, tcx + 0.11, y0 + 0.252, y0 + 0.36, z0 + 0.30, z0 + 0.382, "porcelain")
         g_f.cylinder(tcx, y0 + 0.46, z0 + 0.014, z0 + 0.39, 0.145, "porcelain", 12, r_top=0.185)
         g_f.cylinder(tcx, y0 + 0.46, z0 + 0.395, z0 + 0.425, 0.19, "porcelain", 12)
-    g_f.box(x0 + 4.85, x0 + 4.888, y0 + 0.014, y0 + 1.64, z0 + 0.24, z0 + 2.08, "trim_white")
-    g_f.box(x0 + 1.53, x0 + 4.90, y0 + 1.595, y0 + 1.645, z0 + 2.125, z0 + 2.165, "chrome")  # continuous anti-grip headrail!
+    g_f.box(x0 + 4.85, x0 + 4.888, y0 + 0.014, y0 + 1.54, z0 + 0.24, z0 + 2.08, "trim_white")
+    g_f.box(x0 + 1.53, x0 + 4.90, y0 + 1.495, y0 + 1.545, z0 + 2.125, z0 + 2.165, "chrome")  # continuous anti-grip headrail!
 
     add_ceiling_light(g_f, f"LT_{lvl_tag}_Bath_W", x0 + 1.50, 0.5*(y0+y1), zc, power=200.0, kind="can", size=(0.60, 0.60))
     add_ceiling_light(g_f, f"LT_{lvl_tag}_Bath_E", x1 - 1.60, 0.5*(y0+y1), zc, power=200.0, kind="can", size=(0.60, 0.60))
@@ -2134,12 +2492,12 @@ def build_level_0(g_l0: MeshBuilder):
                            [(+0.95, +2.05, zf + 0.004, zf + 2.15)], "wall_cream")
     g_l0.box(-4.46, -4.42, +0.96, +1.49, zf + 0.012, zf + 2.14, "stainless")
     g_l0.box(-4.46, -4.42, +1.51, +2.04, zf + 0.012, zf + 2.14, "stainless")
-    # Grand 4-Level Staircase starting from L0 -> L1 (X = -4.35..-1.65, Y = -3.95..-0.45, cleanly seated on L0 marble!)
+    # Grand 4-Level Staircase starting from L0 -> L1 (X = -4.35..-1.65, Y = -3.992..-0.412, cleanly connected at BOTH ends -> 0 floating!)
     mid_z0 = 0.5 * (zf + Z_L1)
-    add_stair_run(g_l0, -4.35, -3.05, -3.90, -0.95, zf + 0.018, mid_z0, run_dir=+1, rail_w=False, rail_e=True)
-    g_l0.box(-4.36, -1.64, -0.94, -0.44, mid_z0 - 0.16, mid_z0, "walnut_floor")
-    g_l0.box(-4.34, -1.66, -0.90, -0.48, zf + 0.020, mid_z0 - 0.166, "trim_white")
-    add_stair_run(g_l0, -2.95, -1.65, -3.90, -0.95, mid_z0, Z_L1, run_dir=-1, rail_w=True, rail_e=False)
+    add_stair_run(g_l0, -4.35, -3.05, -3.992, -0.95, zf + 0.018, mid_z0, run_dir=+1, rail_w=False, rail_e=True)
+    g_l0.box(-4.388, -1.612, -0.94, -0.412, mid_z0 - 0.16, mid_z0, "walnut_floor")
+    g_l0.box(-4.388, -1.612, -0.90, -0.412, zf + 0.020, mid_z0 - 0.166, "trim_white")
+    add_stair_run(g_l0, -2.95, -1.65, -3.992, -0.95, mid_z0, Z_L1, run_dir=-1, rail_w=True, rail_e=False)
     add_ceiling_light(g_l0, "LT_L0_Vest", -7.40, -0.50, zc, power=160.0, kind="drum", size=(0.55, 0.55))
 
     # Submerged Concrete Parking Garage Structural Columns, Painted Stalls & Linear LED Lights!
@@ -2188,12 +2546,11 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     g_f.box(-5.32, -4.75, +0.74, +2.66, zf + 1.008, zf + 2.012, "antique_mirror")
     g_f.box(-5.32, -4.75, +0.74, +2.66, zf + 2.148, zc - 0.148, "antique_mirror")
 
-    # Black 4-Drawer Foyer Console Cabinet + Standing Brass "Α Ο Π" Letters + Framed Botanical Art + Teal Peace-Lily Planter!
+    # Black 4-Drawer Foyer Console Cabinet + Sculptural 3D Standing Bronze "Α Ο Π" Letters + Framed Botanical Art + Teal Peace-Lily Planter!
     g_f.box(-7.55, -6.15, +3.60, +4.16, zf + 0.020, zf + 0.90, "wood_black")
     for dz in (0.14, 0.34, 0.54, 0.72):
         g_f.box(-7.48, -6.22, +3.58, +3.596, zf + dz, zf + dz + 0.14, "iron_black")
-    for li, lx in enumerate((-7.12, -6.85, -6.58)):
-        g_f.box(lx - 0.08, lx + 0.08, +3.84, +3.90, zf + 0.904, zf + 1.14, "bronze_dark")
+    add_greek_AOII_3d_south(g_f, -6.85, +3.88, zf + 0.904, h=0.25, depth=0.052, mat_key="bronze_dark")
     g_f.add_sign_panel("S", +4.20, -6.85, zf + 1.72, 0.95, 1.05, "mat_rose_art", frame_mat="oak_warm", bezel=0.032)
     add_potted_plant(g_f, -5.82, +0.25, zf + 0.018, pot_mat="teal_leather", scale=0.95)
     add_ceiling_light(g_f, "LT_L1_Foyer_W", -6.85, 0.0, zc, power=230.0, kind="drum", size=(0.65, 0.65))
@@ -2206,8 +2563,8 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     g_s.add_wall_openings("X", -4.20, T_INT, -8.64, -1.00, zf + 0.004, zc - 0.004,
                           [(-6.60, -4.80, zf + 0.004, zf + 2.45)], "wall_cream")
     add_int_door(g_s, "X", -4.20, -5.70, zf + 0.008, w=1.80, h=2.45, open_arch=True)
-    # East wall separating Foyer/Circulation from Dining Hall (N) & Deep-Teal Chapter Room (S, w/ 15-lite sliding pocket doors!)
-    g_s.add_wall_openings("Y", -1.00, T_INT, -11.50, +13.84, zf + 0.004, zc - 0.004,
+    # East wall separating Foyer/Lounge from Dining Hall (N) & Deep-Teal Chapter Room (S, sealed continuously to -13.84 behind bookcase!)
+    g_s.add_wall_openings("Y", -1.00, T_INT, -13.84, +13.84, zf + 0.004, zc - 0.004,
                           [(-7.20, -4.20, zf + 0.004, zf + 2.48),   # Wide 3.0m 15-lite sliding French pocket doors to Deep-Teal Room!
                            (+2.60, +4.40, zf + 0.004, zf + 2.48),   # Wide cased archway into Formal Dining Hall!
                            (+8.20, +9.40, zf + 0.004, zf + 2.45)], "wall_cream")
@@ -2234,11 +2591,12 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
             g_f.box(-0.956, -0.904, pa + 0.096, pb - 0.096, mz - 0.011, mz + 0.011, "trim_white")
 
     # 4-Level Grand Staircase continuing L1 -> L2 + Elevator Enclosure + Protective Guardrails!
+    # Flights start at y0=-3.992 (8mm from Y=-4.000 floor slab fascia) & landing reaches -0.412 (12mm from N slab rim) -> 0 SAT & 100% BFS-grounded!
     mid_z1 = 0.5 * (zf + Z_L2)
-    add_stair_run(g_s, -4.35, -3.05, -3.90, -0.95, zf, mid_z1, run_dir=+1, rail_w=False, rail_e=True)
-    g_s.box(-4.36, -1.64, -0.94, -0.44, mid_z1 - 0.16, mid_z1, "walnut_floor")
-    g_s.box(-4.34, -1.66, -0.90, -0.48, zf + 0.014, mid_z1 - 0.166, "trim_white")
-    add_stair_run(g_s, -2.95, -1.65, -3.90, -0.95, mid_z1, Z_L2, run_dir=-1, rail_w=True, rail_e=True)
+    add_stair_run(g_s, -4.35, -3.05, -3.992, -0.95, zf, mid_z1, run_dir=+1, rail_w=False, rail_e=True)
+    g_s.box(-4.388, -1.612, -0.94, -0.412, mid_z1 - 0.16, mid_z1, "walnut_floor")
+    g_s.box(-4.388, -1.612, -0.90, -0.412, zf + 0.014, mid_z1 - 0.166, "trim_white")
+    add_stair_run(g_s, -2.95, -1.65, -3.992, -0.95, mid_z1, Z_L2, run_dir=-1, rail_w=True, rail_e=True)
     # Guardrails enclosing L1 stairwell opening from L0 ascent
     add_guardrail(g_s, "Y", -4.44, -3.98, -0.42, zf)
     add_guardrail(g_s, "Y", -1.56, -3.98, -0.42, zf)
@@ -2251,8 +2609,8 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
                           [(+0.95, +2.05, zf + 0.004, zf + 2.15)], "wall_cream")
     g_f.box(-4.46, -4.42, +0.96, +1.49, zf + 0.014, zf + 2.14, "stainless")
     g_f.box(-4.46, -4.42, +1.51, +2.04, zf + 0.014, zf + 2.14, "stainless")
-    # North Fire Stairwell L1 -> L2 (X = -2.55..-1.05, Y = +9.65..+13.15; West enclosure sealed to Y=+8.75!)
-    add_stair_run(g_s, -2.55, -1.05, +9.65, +13.15, zf, Z_L2, run_dir=+1, rail_w=True, rail_e=True)
+    # North Fire Stairwell L1 -> L2 (X = -2.588..-1.012, Y = +9.608..+13.192 -> 8mm to slabs -> 0 SAT & 100% BFS-grounded!)
+    add_stair_run(g_s, -2.588, -1.012, +9.608, +13.192, zf, Z_L2, run_dir=+1, rail_w=True, rail_e=True)
     g_s.box(-2.74, -2.60, +8.75, +13.84, zf + 0.004, zc - 0.004, "wall_cream")
 
     # ------------------------------------------------------------------
@@ -2286,21 +2644,32 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     # ------------------------------------------------------------------
     # 3. SIGNATURE DEEP-TEAL CHAPTER STUDY & READING LOUNGE (X = -0.86..+6.84, Y = -13.84..+0.50 — EXACT krittenbrink_aoii_06/07!)
     # ------------------------------------------------------------------
-    # Peacock-teal wall liners + crisp white horizontal chair-rail wainscoting (8mm clear -> 0 SAT!)
+    # Peacock-teal wall liners + full-depth white cased Kitchen doorway archway + continuous chair-rail wainscoting on ALL 4 walls (0 SAT!)
     g_f.box(-0.852, -0.834, -13.80, -7.30, zf + 0.008, zc - 0.008, "wall_teal")
     g_f.box(-0.852, -0.834, -4.10, +0.48, zf + 0.008, zc - 0.008, "wall_teal")
-    g_f.box(-0.82, +6.82, -13.832, -13.814, zf + 0.008, zc - 0.008, "wall_teal")
-    # Chair rail & baseboards around Teal Chapter Room (cleanly clear of archway casings!)
+    g_f.add_wall_openings("X", -13.832, 0.018, -0.82, +6.82, zf + 0.008, zc - 0.008,
+                          [(+1.20, +3.60, zf + 0.004, zf + 2.55)], "wall_teal")
+    # Full-depth crisp white wooden cased archway through South Kitchen doorway (Y=-14.228..-13.806 -> 0 exposed brick!)
+    g_f.box(+1.204, +1.258, -14.224, -13.808, zf + 0.008, zf + 2.542, "trim_white")
+    g_f.box(+3.542, +3.596, -14.224, -13.808, zf + 0.008, zf + 2.542, "trim_white")
+    g_f.box(+1.262, +3.538, -14.224, -13.808, zf + 2.492, zf + 2.542, "trim_white")
+    for cy0, cy1 in ((-14.248, -14.230), (-13.806, -13.784)):
+        g_f.box(+1.13, +1.26, cy0, cy1, zf + 0.008, zf + 2.62, "trim_white")
+        g_f.box(+3.54, +3.67, cy0, cy1, zf + 0.008, zf + 2.62, "trim_white")
+        g_f.box(+1.264, +3.536, cy0, cy1, zf + 2.526, zf + 2.62, "trim_white")
+    # Continuous chair rail & baseboards around ALL 4 walls of Deep-Teal Chapter Room (cleanly meeting archway casings!)
     add_baseboard(g_f, "X", +0.50, -1, -0.82, +2.02, zf + 0.008)
     add_baseboard(g_f, "X", +0.50, -1, +3.98, +6.80, zf + 0.008)
-    add_baseboard(g_f, "X", -13.81, +1, -0.82, +1.14, zf + 0.008)
-    add_baseboard(g_f, "X", -13.81, +1, +3.66, +6.80, zf + 0.008)
+    add_baseboard(g_f, "X", -13.81, +1, -0.82, +1.12, zf + 0.008)
+    add_baseboard(g_f, "X", -13.81, +1, +3.68, +6.80, zf + 0.008)
     add_baseboard(g_f, "Y", -0.83, +1, -13.78, -7.30, zf + 0.008)
     add_baseboard(g_f, "Y", -0.83, +1, -4.10, +0.46, zf + 0.008)
     g_f.box(-0.826, -0.802, -13.78, -7.30, zf + 0.88, zf + 0.96, "trim_white")
     g_f.box(-0.826, -0.802, -4.10, +0.46, zf + 0.88, zf + 0.96, "trim_white")
-    g_f.box(-0.80, +1.14, -13.806, -13.782, zf + 0.88, zf + 0.96, "trim_white")
-    g_f.box(+3.66, +6.80, -13.806, -13.782, zf + 0.88, zf + 0.96, "trim_white")
+    g_f.box(-0.80, +1.12, -13.806, -13.782, zf + 0.88, zf + 0.96, "trim_white")
+    g_f.box(+3.68, +6.80, -13.806, -13.782, zf + 0.88, zf + 0.96, "trim_white")
+    g_f.box(-0.80, +2.02, +0.474, +0.496, zf + 0.88, zf + 0.96, "trim_white")
+    g_f.box(+3.98, +6.80, +0.474, +0.496, zf + 0.88, zf + 0.96, "trim_white")
     # Coffered White Ceiling Beams (cleanly inside room bounds & split at crossings -> 0 SAT!)
     for cx_b in (-0.70, +2.98, +6.68):
         g_f.box(cx_b - 0.12, cx_b + 0.12, -13.78, +0.46, zc - 0.24, zc - 0.008, "trim_white")
@@ -2322,11 +2691,12 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     add_club_armchair(g_f, +5.95, -6.90, zf + 0.014, facing="N", fabric="plaid_chair")
     add_club_armchair(g_f, +4.85, -4.90, zf + 0.014, facing="S", fabric="plaid_chair")
     add_club_armchair(g_f, +5.95, -4.90, zf + 0.014, facing="S", fabric="plaid_chair")
-    # Tufted cream ottoman in center of plaid chairs
-    g_f.box(+5.00, +5.80, -6.22, -5.58, zf + 0.14, zf + 0.44, "cushion_cream")
-    for ox in (+5.06, +5.74):
-        for oy in (-6.16, -5.64):
-            g_f.cylinder(ox, oy, zf + 0.014, zf + 0.136, 0.022, "walnut_dark", 8)
+    # Softly beveled tufted cream ottoman w/ walnut apron & 4 tapered turned legs in center of plaid chairs
+    g_f.box(+5.02, +5.78, -6.20, -5.60, zf + 0.14, zf + 0.195, "walnut_dark")
+    g_f.bevel_box(+5.00, +5.80, -6.22, -5.58, zf + 0.200, zf + 0.45, "cushion_cream", bev=0.052)
+    for ox in (+5.07, +5.73):
+        for oy in (-6.15, -5.65):
+            g_f.cylinder(ox, oy, zf + 0.014, zf + 0.136, 0.022, "walnut_dark", 10, r_top=0.032, smooth_sides=True)
     # Deep-Teal East wall liner cleanly cut around BOTH East French patio doors (Y=-9.40..-7.60 & -3.80..-2.00 -> 0 blocked glazing!)
     g_f.add_wall_openings("Y", X_E_MAIN - T_EXT - 0.026, 0.018, -13.80, +0.46, zf + 0.008, zc - 0.008,
                           [(-9.44, -7.56, zf + 0.004, zf + 2.42), (-3.84, -1.96, zf + 0.004, zf + 2.42)], "wall_teal")
@@ -2393,25 +2763,58 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
         for hk in range(8):
             g_f.cylinder(-8.590, +5.25 + hk * 0.42, zf + hz + 0.015, zf + hz + 0.055, 0.014, "chrome", 8)
     add_ceiling_light(g_f, "LT_L1_Mail", -5.20, +6.80, zc, power=180.0, kind="drum", size=(0.55, 0.55))
-    # House Director's Suite (Y = +9.44..+13.84): Queen bed, nightstand, desk, framed rose art!
-    g_f.box(-7.10, -4.40, +10.20, +13.30, zf + 0.004, zf + 0.012, "rug_grey")
-    g_f.box(-6.45, -4.90, +11.60, +13.68, zf + 0.014, zf + 0.36, "walnut_dark")
-    g_f.box(-6.40, -4.95, +11.65, +13.62, zf + 0.366, zf + 0.58, "bed_white")
-    g_f.box(-6.40, -4.95, +11.65, +12.35, zf + 0.586, zf + 0.63, "bed_rose")
-    g_f.box(-6.50, -4.85, +13.68, +13.80, zf + 0.014, zf + 1.24, "walnut_dark")
-    add_table(g_f, -7.45, -6.55, +9.65, +10.35, zf + 0.014, h=0.75, top_mat="oak_warm", leg_mat="oak_warm")
-    add_teal_chair(g_f, -7.00, +10.60, zf + 0.014, facing="S")
-    add_ceiling_light(g_f, "LT_L1_HD", -5.40, +11.60, zc, power=175.0, kind="drum", size=(0.55, 0.55))
+    # House Director's Suite (Y = +8.89..+13.84): Fully furnished & 100% clear of BOTH North (X=-4.80) & West (Y=+9.60) windows!
+    # Queen bed rotated cleanly against solid East wall (X=-2.74) w/ beveled pillows, rose throw, twin nightstands + lamps,
+    # framed Jacqueminot Rose art above headboard, tall NW paneled wardrobe, study desk w/ lamp & books, draperies & plant!
+    g_f.box(-6.20, -3.10, +10.65, +13.55, zf + 0.004, zf + 0.012, "rug_grey")
+    g_f.box(-2.90, -2.78, +11.35, +12.95, zf + 0.014, zf + 1.28, "walnut_dark")   # paneled walnut headboard on East wall
+    g_f.box(-4.92, -2.90, +11.40, +12.90, zf + 0.014, zf + 0.36, "walnut_dark")   # bed frame
+    g_f.bevel_box(-4.88, -2.93, +11.45, +12.85, zf + 0.366, zf + 0.59, "bed_white", bev=0.038)
+    g_f.bevel_box(-4.88, -3.95, +11.44, +12.86, zf + 0.594, zf + 0.655, "bed_rose", bev=0.022)   # folded rose duvet
+    g_f.bevel_box(-3.40, -2.98, +11.54, +12.12, zf + 0.594, zf + 0.72, "bed_white", bev=0.038)   # pillow 1
+    g_f.bevel_box(-3.40, -2.98, +12.18, +12.76, zf + 0.594, zf + 0.72, "bed_white", bev=0.038)   # pillow 2
+    g_f.bevel_box(-3.62, -3.42, +11.92, +12.38, zf + 0.594, zf + 0.76, "crimson_accent", bev=0.036)  # center bolster pillow
+    # Twin walnut nightstands flanking queen bed w/ brass-and-cream linen table lamps
+    for ny0, ny1 in ((+10.74, +11.28), (+13.02, +13.56)):
+        g_f.box(-3.32, -2.78, ny0, ny1, zf + 0.014, zf + 0.62, "walnut_dark")
+        g_f.box(-3.342, -3.324, ny0 + 0.04, ny1 - 0.04, zf + 0.34, zf + 0.56, "oak_warm")
+        g_f.box(-3.342, -3.324, ny0 + 0.04, ny1 - 0.04, zf + 0.08, zf + 0.30, "oak_warm")
+        nym = 0.5 * (ny0 + ny1)
+        g_f.cylinder(-3.05, nym, zf + 0.624, zf + 0.84, 0.055, "brass_gold", 12, r_top=0.028, smooth_sides=True)
+        g_f.cylinder(-3.05, nym, zf + 0.844, zf + 1.06, 0.135, "cushion_cream", 14, r_top=0.095, smooth_sides=True)
+    # Framed Jacqueminot Rose art centered above headboard on East wall
+    g_f.add_sign_panel("W", -2.74, +12.15, zf + 1.84, 0.78, 0.96, "mat_rose_art", frame_mat="brass_gold", bezel=0.026)
+    # Tall White Paneled Wardrobe on NW solid pier (X=-7.46..-6.10, Y=+13.18..+13.80 -> 72cm clear of North window!)
+    g_f.box(-7.46, -6.10, +13.18, +13.80, zf + 0.014, zc - 0.14, "trim_white")
+    for wx0, wx1 in ((-7.40, -6.80), (-6.76, -6.16)):
+        g_f.box(wx0, wx1, +13.154, +13.174, zf + 0.18, zc - 0.22, "ceil_plaster")
+    g_f.cylinder(-6.84, +13.140, zf + 1.06, zf + 1.24, 0.010, "chrome", 8)
+    g_f.cylinder(-6.72, +13.140, zf + 1.06, zf + 1.24, 0.010, "chrome", 8)
+    # Study Desk + Teal Chair + Brass Desk Lamp & Textbooks cleanly in sunny West bay (seated flush on L1 floor zf+0.004 -> 0 floating!)
+    add_table(g_f, -7.42, -6.58, +11.10, +12.25, zf + 0.004, h=0.76, top_mat="oak_warm", leg_mat="walnut_dark")
+    add_teal_chair(g_f, -6.32, +11.68, zf + 0.004, facing="W")
+    g_f.cylinder(-7.18, +11.34, zf + 0.768, zf + 0.788, 0.062, "brass_gold", 12)
+    g_f.cylinder(-7.18, +11.34, zf + 0.792, zf + 1.05, 0.012, "brass_gold", 8)
+    g_f.cylinder(-7.18, +11.34, zf + 1.054, zf + 1.21, 0.11, "cushion_cream", 14, r_top=0.075, smooth_sides=True)
+    g_f.box(-7.22, -6.92, +11.88, +12.12, zf + 0.768, zf + 0.798, "book_navy")
+    g_f.box(-7.20, -6.94, +11.90, +12.10, zf + 0.802, zf + 0.828, "book_crimson")
+    # Pleated cream draperies flanking the North X=-4.80 window + Potted Plant in SW corner!
+    add_pleated_drape(g_f, "X", Y_N_MAIN - T_EXT, -1, -5.68, zf, zc - 0.18, width=0.40, mat="drape_cream")
+    add_pleated_drape(g_f, "X", Y_N_MAIN - T_EXT, -1, -3.92, zf, zc - 0.18, width=0.40, mat="drape_cream")
+    add_potted_plant(g_f, -7.08, +9.45, zf + 0.004, pot_mat="teal_leather", scale=0.90)
+    add_baseboard(g_f, "X", Y_N_MAIN - T_EXT, -1, -7.50, -2.76, zf + 0.008)
+    add_crown(g_f, "X", Y_N_MAIN - T_EXT, -1, -7.50, -2.76, zc)
+    add_ceiling_light(g_f, "LT_L1_HD", -5.20, +11.60, zc, power=190.0, kind="drum", size=(0.55, 0.55))
 
     # ------------------------------------------------------------------
     # 6. SE 1-STORY COMMERCIAL CHAPTER KITCHEN (X = -0.44..+6.84, Y = -16.64..-14.20)
-    #    Complete stainless kitchen: 6-burner range + baffle hood, HOLLOWED double-basin commercial sink + pre-rinse faucet,
-    #    shaker/stainless cabinets, open-leg prep island w/ stocked undershelf, twin stainless fridges & white subway backsplash!
+    #    Complete stainless kitchen: 6-burner range + baffle hood, HOLLOWED double-basin commercial sink w/ paneled doors + pre-rinse faucet,
+    #    open-leg prep island w/ stocked undershelf & smooth lidded stockpot, twin stainless fridges & grouted white subway backsplash!
     # ------------------------------------------------------------------
-    # Finished cream-plaster interior liner over North SE Kitchen wall (covers exterior brick face completely -> 0 exposed brick indoors!)
+    # Finished cream-plaster interior liner over North SE Kitchen wall (opening shrunk inside white casing -> 0 exposed brick indoors!)
     g_f.add_wall_openings("X", Y_S_MAIN - 0.026, 0.018, X_SE_W + T_EXT + 0.01, X_E_MAIN - T_EXT - 0.01, zf + 0.008, zc - 0.008,
-                          [(+1.18, +3.62, zf + 0.004, zf + 2.57)], "wall_cream")
-    # White subway-tile backsplash along South kitchen wall (Y = -16.63)
+                          [(+1.22, +3.58, zf + 0.004, zf + 2.53)], "wall_cream")
+    # Grouted white subway-tile backsplash along South kitchen wall (Y = -16.63)
     g_f.box(-0.40, +6.80, -16.635, -16.615, zf + 0.92, zf + 1.95, "subway_tile")
     # Commercial Stainless Counter & Base Cabinets along South wall (Y = -16.60..-15.86):
     # Twin Stainless Commercial Refrigerators at far West (X = -0.40..+1.10)
@@ -2434,8 +2837,13 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     # Sloped stainless canopy hood + duct flush to South wall (-16.64) & ceiling -> 0 floating!
     g_f.extrude_y([(+1.20, zf + 2.02), (+3.20, zf + 2.02), (+3.20, zf + 2.52), (+1.20, zf + 2.52)], -16.632, -15.72, "stainless")
     g_f.box(+1.75, +2.65, -16.632, -16.05, zf + 2.526, zc - 0.008, "stainless")
-    # TRUE HOLLOWED DOUBLE-BASIN COMMERCIAL STAINLESS SINK (X = +3.25..+5.35, Y = -16.60..-15.86) + Pre-Rinse Gooseneck Faucet!
-    g_f.box(+3.25, +5.35, -16.60, -15.86, zf + 0.008, zf + 0.64, "stainless")
+    # TRUE HOLLOWED DOUBLE-BASIN COMMERCIAL STAINLESS SINK (X = +3.25..+5.35) w/ Recessed Toe-Kick, 3 Framed Doors & Chrome Pulls!
+    g_f.box(+3.28, +5.32, -16.60, -15.96, zf + 0.008, zf + 0.095, "iron_black")
+    g_f.box(+3.25, +5.35, -16.60, -15.86, zf + 0.100, zf + 0.64, "stainless")
+    for sdx0, sdx1 in ((+3.31, +3.94), (+4.00, +4.60), (+4.66, +5.29)):
+        g_f.box(sdx0, sdx1, -15.854, -15.834, zf + 0.135, zf + 0.605, "stainless")
+        g_f.box(sdx0 + 0.04, sdx1 - 0.04, -15.830, -15.822, zf + 0.175, zf + 0.565, "hvac_grey")
+        g_f.cylinder(sdx0 + 0.07, -15.806, zf + 0.36, zf + 0.54, 0.011, "chrome", 8)
     # Countertop deck surrounding 2 deep recessed 0.26m basins (+3.45..+4.22 & +4.32..+5.10)
     g_f.box(+3.25, +3.45, -16.60, -15.86, zf + 0.646, zf + 0.92, "stainless")
     g_f.box(+4.22, +4.32, -16.60, -15.86, zf + 0.646, zf + 0.92, "stainless")
@@ -2449,16 +2857,33 @@ def build_level_1(g_s: MeshBuilder, g_f: MeshBuilder):
     # Tall commercial pre-rinse gooseneck chrome faucet centered between basins
     g_f.cylinder(+4.27, -16.53, zf + 0.924, zf + 1.48, 0.016, "chrome", 10)
     g_f.cyl_axis((+4.27, -16.53, zf + 1.46), (+4.27, -16.20, zf + 1.32), 0.013, "chrome", 8)
-    # Open-Leg Stainless Prep Island w/ Stocked Lower Undershelf (split legs grounding shelf directly -> 0 floating!)
-    g_f.box(+1.40, +4.80, -14.88, -14.32, zf + 0.86, zf + 0.91, "stainless")
-    g_f.box(+1.44, +4.76, -14.84, -14.36, zf + 0.24, zf + 0.27, "stainless")
+    # Wall-mounted stainless prep shelf above sink backsplash (grounded to South wall -16.635 -> 0 floating!)
+    g_f.box(+3.35, +5.25, -16.628, -16.30, zf + 1.62, zf + 1.655, "stainless")
+    for bsx in (+3.50, +5.10):
+        g_f.box(bsx - 0.02, bsx + 0.02, -16.628, -16.34, zf + 1.48, zf + 1.615, "stainless")
+    # Open-Leg Stainless Prep Island shifted cleanly South of open Kitchen doorway (Y = -15.05..-14.48!)
+    g_f.box(+1.40, +4.80, -15.05, -14.48, zf + 0.86, zf + 0.91, "stainless")
+    g_f.box(+1.44, +4.76, -15.01, -14.52, zf + 0.24, zf + 0.27, "stainless")
     for lx in (+1.48, +3.10, +4.72):
-        for ly in (-14.82, -14.38):
-            g_f.cylinder(lx, ly, zf + 0.008, zf + 0.236, 0.022, "stainless", 8)
-            g_f.cylinder(lx, ly, zf + 0.274, zf + 0.856, 0.022, "stainless", 8)
-    g_f.box(+1.85, +2.75, -14.78, -14.42, zf + 0.915, zf + 0.955, "oak_warm")  # butcher block
-    g_f.cylinder(+3.75, -14.60, zf + 0.915, zf + 1.18, 0.16, "stainless", 14)   # stockpot
-    g_f.cylinder(+2.60, -14.60, zf + 0.276, zf + 0.44, 0.15, "porcelain", 12)   # stacked plates on undershelf
+        for ly in (-14.99, -14.54):
+            g_f.cylinder(lx, ly, zf + 0.008, zf + 0.236, 0.022, "stainless", 12, smooth_sides=True)
+            g_f.cylinder(lx, ly, zf + 0.274, zf + 0.856, 0.022, "stainless", 12, smooth_sides=True)
+    g_f.box(+1.85, +2.75, -14.95, -14.58, zf + 0.915, zf + 0.955, "oak_warm")  # butcher block
+    # Smooth 24-seg commercial stainless stockpot w/ rolled rim, domed lid, lid handle & twin side loop handles!
+    px_p, py_p = +3.75, -14.76
+    g_f.cylinder(px_p, py_p, zf + 0.914, zf + 1.155, 0.152, "stainless", 24, smooth_sides=True)
+    g_f.cylinder(px_p, py_p, zf + 1.156, zf + 1.174, 0.162, "chrome", 24, smooth_sides=True)
+    g_f.cylinder(px_p, py_p, zf + 1.176, zf + 1.210, 0.156, "stainless", 24, r_top=0.115, smooth_sides=True)
+    g_f.cyl_axis((px_p - 0.048, py_p, zf + 1.236), (px_p + 0.048, py_p, zf + 1.236), 0.010, "chrome", 8)
+    g_f.cylinder(px_p - 0.045, py_p, zf + 1.204, zf + 1.238, 0.009, "chrome", 8)
+    g_f.cylinder(px_p + 0.045, py_p, zf + 1.204, zf + 1.238, 0.009, "chrome", 8)
+    for sgn_h in (-1.0, +1.0):
+        g_f.cyl_axis((px_p + sgn_h*0.148, py_p, zf + 1.10), (px_p + sgn_h*0.195, py_p, zf + 1.12), 0.009, "chrome", 8)
+        g_f.cyl_axis((px_p + sgn_h*0.148, py_p, zf + 1.04), (px_p + sgn_h*0.195, py_p, zf + 1.06), 0.009, "chrome", 8)
+        g_f.cylinder(px_p + sgn_h*0.195, py_p, zf + 1.055, zf + 1.125, 0.009, "chrome", 8)
+    # Tapered stainless mixing bowl + stacked porcelain plates on undershelf
+    g_f.cylinder(+4.32, -14.76, zf + 0.914, zf + 1.04, 0.085, "chrome", 20, r_top=0.145, smooth_sides=True)
+    g_f.cylinder(+2.60, -14.76, zf + 0.276, zf + 0.44, 0.15, "porcelain", 18, smooth_sides=True)
     add_ceiling_light(g_f, "LT_L1_Kit_W", +1.40, -15.40, zc, power=200.0, kind="linear", size=(0.80, 0.30))
     add_ceiling_light(g_f, "LT_L1_Kit_E", +4.80, -15.40, zc, power=200.0, kind="linear", size=(0.80, 0.30))
 
@@ -2485,11 +2910,11 @@ def build_residential_floor(g_s: MeshBuilder, g_f: MeshBuilder, level_idx: int):
     # Vertical Circulation Core: Grand 4-Level Staircase (L2->L3), Guardrails, Elevator & North Fire Stairwell!
     if level_idx == 2:
         mid_z2 = 0.5 * (zf + Z_L3)
-        add_stair_run(g_s, -4.35, -3.05, -3.90, -0.95, zf, mid_z2, run_dir=+1, rail_w=False, rail_e=True)
-        g_s.box(-4.36, -1.64, -0.94, -0.44, mid_z2 - 0.16, mid_z2, "walnut_floor")
-        g_s.box(-4.34, -1.66, -0.90, -0.48, zf + 0.012, mid_z2 - 0.166, "trim_white")
-        add_stair_run(g_s, -2.95, -1.65, -3.90, -0.95, mid_z2, Z_L3, run_dir=-1, rail_w=True, rail_e=True)
-        add_stair_run(g_s, -2.55, -1.05, +9.65, +13.15, zf, Z_L3, run_dir=+1, rail_w=True, rail_e=True)
+        add_stair_run(g_s, -4.35, -3.05, -3.992, -0.95, zf, mid_z2, run_dir=+1, rail_w=False, rail_e=True)
+        g_s.box(-4.388, -1.612, -0.94, -0.412, mid_z2 - 0.16, mid_z2, "walnut_floor")
+        g_s.box(-4.388, -1.612, -0.90, -0.412, zf + 0.012, mid_z2 - 0.166, "trim_white")
+        add_stair_run(g_s, -2.95, -1.65, -3.992, -0.95, mid_z2, Z_L3, run_dir=-1, rail_w=True, rail_e=True)
+        add_stair_run(g_s, -2.588, -1.012, +9.608, +13.192, zf, Z_L3, run_dir=+1, rail_w=True, rail_e=True)
     # Protective Walnut-and-Black-Iron Stairwell Guardrails on BOTH L2 & L3 (0 unguarded holes!)
     add_guardrail(g_s, "Y", -4.44, -3.98, -0.42, zf)
     add_guardrail(g_s, "Y", -1.56, -3.98, -0.42, zf)
@@ -2555,9 +2980,9 @@ def build_residential_floor(g_s: MeshBuilder, g_f: MeshBuilder, level_idx: int):
     add_builtin_bunk_suite(g_f, -8.60, -1.76, -8.81, -4.16, zf, zc, bunk_side="S", room_id=f"{tag}_SW2", door_wall="E", door_s=-6.35)
     # NW Suite 1 (Y = +4.16..+7.39) — Built-in White Bunk Suite!
     add_builtin_bunk_suite(g_f, -8.60, -1.76, +4.16, +7.39, zf, zc, bunk_side="N", room_id=f"{tag}_NW1", door_wall="E", door_s=+5.65)
-    # Far NW Room (Y = +8.91..+13.82, sunlit by BOTH Y=+9.60 West & X=-4.80 North windows!): Bunk Suite on L2; CHAPTER LAUNDRY on L3!
+    # Far NW Room (Y = +8.91..+13.82, sunlit by BOTH Y=+9.60 West & X=-4.80 North windows!): Bunk Suite (bunk_side="E"!) on L2; CHAPTER LAUNDRY on L3!
     if level_idx == 2:
-        add_builtin_bunk_suite(g_f, -7.50, -2.76, +8.91, +13.82, zf, zc, bunk_side="N", room_id="L2_NW2", door_wall="S", door_s=-4.15)
+        add_builtin_bunk_suite(g_f, -7.50, -2.76, +8.91, +13.82, zf, zc, bunk_side="E", room_id="L2_NW2", door_wall="S", door_s=-4.15)
     else:
         # L3 CHAPTER LAUNDRY ROOM (X = -7.50..-2.76, Y = +8.91..+13.82 — sunlit by West Y=+9.60 & North X=-4.80 windows!)
         # All 4 washers/dryers & oak detergent shelf mounted flush along solid continuous EAST wall (X=-2.74 -> 0 step-back overhang!)
@@ -2607,28 +3032,25 @@ def build_residential_floor(g_s: MeshBuilder, g_f: MeshBuilder, level_idx: int):
                           [(-11.80, -10.90, zf + 0.004, zf + 2.14),   # SE1 Suite
                            (-6.50, -5.60, zf + 0.004, zf + 2.14),     # SE2 Suite
                            (-1.15, -0.25, zf + 0.004, zf + 2.14),     # EC1 Suite
-                           (+2.20, +3.10, zf + 0.004, zf + 2.14),     # Signature Teal Hex-Tile Bath!
+                           (+1.85, +2.75, zf + 0.004, zf + 2.14),     # Signature Teal Hex-Tile Bath (clear of West vanity!)
                            (+10.40, +11.30, zf + 0.004, zf + 2.14)],  # NE1 Suite
                           "wall_cream", inner_face="E", inner_mat="wall_butter")
-    for dy_d in (-11.35, -6.05, -0.70, +2.65, +10.85):
+    for dy_d in (-11.35, -6.05, -0.70, +2.30, +10.85):
         add_int_door(g_s, "Y", +0.40, dy_d, zf + 0.008)
-    # Cross dividers between East suites & Teal Bath (Y = -8.60, -3.40, +2.00, +8.00)
+    # Cross dividers between East suites & Teal Bath (Y = -8.60, -3.40, +1.55 [clear of Y=+2.28 East window!], +8.00)
     g_s.box(+0.54, +6.84, -8.67, -8.53, zf + 0.004, zc - 0.004, "wall_butter")
     g_s.box(+0.54, +6.84, -3.47, -3.33, zf + 0.004, zc - 0.004, "wall_butter")
-    g_s.box(+0.54, +6.84, +1.93, +2.07, zf + 0.004, zc - 0.004, "wall_butter")
+    g_s.box(+0.54, +6.84, +1.48, +1.62, zf + 0.004, zc - 0.004, "wall_butter")
     g_s.box(+0.54, +6.84, +7.93, +8.07, zf + 0.004, zc - 0.004, "wall_butter")
 
-    # 3 East Built-In Bunk Suites (SE1, SE2, SE3-Center, NE1) + Signature Seafoam-Teal Hex-Tile Bathroom (Y = +2.07..+7.93)!
+    # 3 East Built-In Bunk Suites (SE1, SE2, EC1, NE1) + Signature Seafoam-Teal Hex-Tile Bathroom (Y = +1.64..+7.93)!
     add_builtin_bunk_suite(g_f, +0.56, +6.82, -13.82, -8.69, zf, zc, bunk_side="S", room_id=f"{tag}_SE1", door_wall="W", door_s=-11.35)
     add_builtin_bunk_suite(g_f, +0.56, +6.82, -8.51, -3.49, zf, zc, bunk_side="S", room_id=f"{tag}_SE2", door_wall="W", door_s=-6.05)
-    # Center-East Suite (Y = -3.31..+1.91) — add door at Y=-0.70! (Let's make it an open study suite OR add its own door — wait: wall at X=+0.40 is solid there; let's connect it via a doorway in the Y=-3.40 wall or put the door directly in X=+0.40!)
     add_builtin_bunk_suite(g_f, +0.56, +6.82, +8.09, +13.82, zf, zc, bunk_side="N", room_id=f"{tag}_NE1", door_wall="W", door_s=+10.85)
-    # Signature Seafoam-Teal Hex-Tile Communal Bathroom (X = +0.56..+6.82, Y = +2.07..+7.93 — EXACT krittenbrink_aoii_10!)
-    add_teal_hex_bathroom(g_s, g_f, +0.56, +6.82, +2.07, +7.93, zf, zc, tag)
-
-    # Center-East Study/Executive Suite (Y = -3.31..+1.91, accessed through cased opening from corridor at Y = -0.70!)
-    # Wait: let's add a door opening at Y = -1.15..-0.25 in X = +0.40 above! Let's ensure it's cleanly furnished!
-    add_builtin_bunk_suite(g_f, +0.56, +6.82, -3.31, +1.91, zf, zc, bunk_side="N", room_id=f"{tag}_EC1", door_wall="W", door_s=-0.70)
+    # Signature Seafoam-Teal Hex-Tile Communal Bathroom (X = +0.56..+6.82, Y = +1.64..+7.93 — 100% clear of East Y=+2.28 frosted window!)
+    add_teal_hex_bathroom(g_s, g_f, +0.56, +6.82, +1.64, +7.93, zf, zc, tag)
+    # Center-East Built-In Bunk Suite (Y = -3.31..+1.46 — 100% clear of East Y=-2.28 window!)
+    add_builtin_bunk_suite(g_f, +0.56, +6.82, -3.31, +1.46, zf, zc, bunk_side="N", room_id=f"{tag}_EC1", door_wall="W", door_s=-0.70)
 
     # Corridor lighting & baseboards
     for cy_c in (-11.0, -5.5, 0.0, +5.5, +10.5):
@@ -2697,6 +3119,10 @@ def main():
         lo.parent = root
 
     bpy.ops.file.pack_all()
+    for img in bpy.data.images:
+        if img.packed_file is not None:
+            img.filepath = ""
+            img.filepath_raw = ""
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
     tot_v = sum(len(o.data.vertices) for o in mesh_objs)
     tot_f = sum(len(o.data.polygons) for o in mesh_objs)
