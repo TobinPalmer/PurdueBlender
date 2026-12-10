@@ -31,9 +31,9 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **114** | **29** | 79.7% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **26** | **22** | 54.2% |
-| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **114** | **29** | 79.7% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **26** | **22** | 54.2% |
+| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
 | **All campus buildings** | **232** | **144** | **88** | **62.1%** |
 <!-- 10-of-10-progress:end -->
 
@@ -119,11 +119,11 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | **[10.0/10 (r03)](audit/mackey_arena/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/mackey_arena/) |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | [9.05/10 ext · 7.9/10 int (r01)](audit/massing_whistler_hall_6f6bf8d/second_pass/review_r01/result.json) |
 | 79 | [University Street Parking Garage](modular/buildings/university_street_parking_garage_pgu_be81bec.blend) | Tobin | **[10.0/10 (r02)](audit/university_street_parking_garage_pgu_be81bec/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/university_street_parking_garage_pgu_be81bec/) |
-| 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | Remaining |
+| 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | [10.0/10 ext · 8.75/10 int (r01)](audit/agricultural_and_biological_engineering_abe/second_pass/review_r01/result.json) |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | **[10.0/10 (r02)](audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/marc_and_sharon_hagle_hall_hagl_071ffd6/) |
-| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | Remaining |
+| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | In progress |
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | **[10.0/10 (r02)](audit/house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841253_f0b3be3/) |
-| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | Remaining |
+| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.65/10 ext · 8.75/10 int (r01)](audit/bechtel_innovation_design_center_bidc/second_pass/review_r01/result.json) |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/) |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | Remaining |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | **[10.0/10 (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/) |
@@ -253,7 +253,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/) |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | [8.4/10 ext · 6.6/10 int (r01)](audit/gamma_phi_beta/second_pass/review_r01/result.json) |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
-| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | [9.1/10 ext · 5.6/10 int (r01)](audit/massing_house_970455277_a3fb72a/second_pass/review_r01/result.json) |
+| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | [10.0/10 ext · 9.2/10 int (r02)](audit/massing_house_970455277_a3fb72a/second_pass/review_r02/result.json) |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/) |
 | 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin Mac | **[10.0/10 (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/) |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_the_pete_dye_clubhouse_a3a9641/) |
