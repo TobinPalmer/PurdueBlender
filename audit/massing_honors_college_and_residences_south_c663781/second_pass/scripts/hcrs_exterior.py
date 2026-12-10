@@ -8,11 +8,12 @@ from hcrs_core import (
 TW = 0.32  # Exterior wall thickness (interior drywall liners sit strictly inside!)
 
 
-def _add_win_u(mb, u_out, u_in, va, vb, za, zb, out_dir, nx=1, nz=2, frosted=False, limestone_trim=True):
-    """Punched window on u-facing wall (East/West) w/ dark-bronze frame, single-sheet Backfacing glass & limestone lintel/sill."""
+def _add_win_u(mb, u_out, u_in, va, vb, za, zb, out_dir, nx=1, nz=2, frosted=False, limestone_trim=True, wrap_in=True):
+    """Punched window on u-facing wall w/ inward-wrapped dark-bronze trim (0 brick slivers!), glass & limestone lintel/sill."""
     f = 0.055
-    u0, u1 = min(u_out, u_in), max(u_out, u_in)
-    uc = 0.5 * (u0 + u1)
+    u_in_f = (u_in - 0.058) if (wrap_in and out_dir > 0) else ((u_in + 0.058) if (wrap_in and out_dir < 0) else u_in)
+    u0, u1 = min(u_out, u_in_f), max(u_out, u_in_f)
+    uc = 0.5 * (u_out + u_in)
     mb.add_box(u0, u1, va + 0.002, va + f, za, zb, "HCRS_DarkBronze")
     mb.add_box(u0, u1, vb - f, vb - 0.002, za, zb, "HCRS_DarkBronze")
     mb.add_box(u0, u1, va + f + 0.002, vb - f - 0.002, za, za + f, "HCRS_DarkBronze")
@@ -43,11 +44,12 @@ def _add_win_u(mb, u_out, u_in, va, vb, za, zb, out_dir, nx=1, nz=2, frosted=Fal
             mb.add_box(lo0, lo1, va - 0.04, vb + 0.04, za - 0.10, za - 0.004, "HCRS_Limestone")
 
 
-def _add_win_v(mb, v_out, v_in, ua, ub, za, zb, out_dir, nx=1, nz=2, frosted=False, limestone_trim=True):
-    """Punched window on v-facing wall (North/South) w/ dark-bronze frame, clear glass & limestone lintel/sill."""
+def _add_win_v(mb, v_out, v_in, ua, ub, za, zb, out_dir, nx=1, nz=2, frosted=False, limestone_trim=True, wrap_in=True):
+    """Punched window on v-facing wall w/ inward-wrapped dark-bronze trim (0 brick slivers!), glass & limestone lintel/sill."""
     f = 0.055
-    v0, v1 = min(v_out, v_in), max(v_out, v_in)
-    vc = 0.5 * (v0 + v1)
+    v_in_f = (v_in - 0.058) if (wrap_in and out_dir > 0) else ((v_in + 0.058) if (wrap_in and out_dir < 0) else v_in)
+    v0, v1 = min(v_out, v_in_f), max(v_out, v_in_f)
+    vc = 0.5 * (v_out + v_in)
     mb.add_box(ua + 0.002, ua + f, v0, v1, za, zb, "HCRS_DarkBronze")
     mb.add_box(ub - f, ub - 0.002, v0, v1, za, zb, "HCRS_DarkBronze")
     mb.add_box(ua + f + 0.002, ub - f - 0.002, v0, v1, za, za + f, "HCRS_DarkBronze")
@@ -164,9 +166,9 @@ def _add_stacked_glass_tower(mb, u_base, u_proj, va, vb, z_start=0.0, z_top=17.9
         _spandrel_ring(0.0, 0.14)
         mb.add_box(cu0, cu1, va, va + 0.18, 0.145, 3.72, "HCRS_Limestone")
         mb.add_box(cu0, cu1, vb - 0.18, vb, 0.145, 3.72, "HCRS_Limestone")
-        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, 0.145, 3.72, out_dir, nx=3, nz=2, limestone_trim=False)
-        _add_win_v(mb, va, va + 0.16, su0, su1, 0.145, 3.72, -1, nx=1, nz=2, limestone_trim=False)
-        _add_win_v(mb, vb, vb - 0.16, su0, su1, 0.145, 3.72, +1, nx=1, nz=2, limestone_trim=False)
+        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, 0.145, 3.72, out_dir, nx=3, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_v(mb, va, va + 0.16, su0, su1, 0.145, 3.72, -1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_v(mb, vb, vb - 0.16, su0, su1, 0.145, 3.72, +1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _spandrel_ring(3.725, 4.395)
     else:
         # Cantilevered solid soffit below L2 lounge floor (strictly below L2 floor slab bottom 4.26m!)
@@ -178,9 +180,9 @@ def _add_stacked_glass_tower(mb, u_base, u_proj, va, vb, z_start=0.0, z_top=17.9
         zb = zf + 2.74
         mb.add_box(cu0, cu1, va, va + 0.18, zf, zb, "HCRS_Limestone")
         mb.add_box(cu0, cu1, vb - 0.18, vb, zf, zb, "HCRS_Limestone")
-        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, zf, zb, out_dir, nx=3, nz=2, limestone_trim=False)
-        _add_win_v(mb, va, va + 0.16, su0, su1, zf, zb, -1, nx=1, nz=2, limestone_trim=False)
-        _add_win_v(mb, vb, vb - 0.16, su0, su1, zf, zb, +1, nx=1, nz=2, limestone_trim=False)
+        _add_win_u(mb, u_proj, u_proj - out_dir * 0.16, va + 0.185, vb - 0.185, zf, zb, out_dir, nx=3, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_v(mb, va, va + 0.16, su0, su1, zf, zb, -1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
+        _add_win_v(mb, vb, vb - 0.16, su0, su1, zf, zb, +1, nx=1, nz=2, limestone_trim=False, wrap_in=False)
         _spandrel_ring(zb + 0.004, zf + 3.315)
     mb.add_box(u0 + 0.02, u1, va, vb, 17.68, z_top, "HCRS_DormerMetal")
 
@@ -247,8 +249,8 @@ def build_exterior_shell(mb):
     mb.add_box(-12.28, -7.95, 17.82, 18.14, 0.0, 1.05, "HCRS_Limestone")
     mb.add_box(-12.28, -7.95, 17.82, 18.14, 1.055, 17.68, "HCRS_Brick")
     mb.add_box(-12.275, -8.135, 17.64, 18.14, 17.685, 17.98, "HCRS_DormerMetal")
-    # North-West Wing Face (u = -12.60, v = +17.82 .. +40.40)
-    nw_l1 = [(19.6, 21.0, 1, False), (23.4, 24.8, 1, False), (27.2, 30.6, 3, True), (32.8, 34.2, 1, False), (36.8, 38.2, 1, False)]
+    # North-West Wing Face (u = -12.60, v = +17.82 .. +40.40; solid chimney breast behind Reading Room fireplace -> 0 blocked!)
+    nw_l1 = [(19.6, 21.0, 1, False), (27.2, 30.6, 3, True), (32.8, 34.2, 1, False), (36.8, 38.2, 1, False)]
     nw_res = [(19.6, 21.0, 1), (23.4, 24.8, 1), (27.4, 28.8, 1), (31.4, 32.8, 1), (35.4, 36.8, 1)]
     _add_5story_wall_u(mb, -12.60, -1, 17.82, 40.40, nw_l1, nw_res)
 
@@ -381,7 +383,7 @@ def build_roof_assembly(mb_roof):
     _add_shed_dormer(mb_roof, 8.18, +1, -43.25, width=3.2)   # South projecting nose dormer (sv_07!)
     for dv in (-36.4, -29.2, -22.0, -9.2, -1.6, 5.8):
         _add_shed_dormer(mb_roof, 12.60, +1, dv, width=3.5)  # 6 main East dormers along Russell St!
-    _add_shed_dormer(mb_roof, 10.42, +1, -15.46, width=2.8)  # East mid-recess dormer (sv_08!)
+    _add_shed_dormer(mb_roof, 12.60, +1, -15.46, width=2.8)  # East mid-recess dormer flush on main slope (0 blocked!)
     for dv in (22.4, 30.0, 36.8):
         _add_shed_dormer(mb_roof, 7.95, +1, dv, width=3.5)   # 3 NE dormers (sv_09!)
     _add_shed_dormer(mb_roof, 3.40, +1, 43.25, width=3.2)    # North projecting nose dormer (sv_09!)
@@ -403,6 +405,7 @@ def build_site_grounds(mb_site):
     mb_site.add_box(13.6, 17.4, -51.4, 53.4, 0.002, 0.04, "HCRS_Sidewalk")   # East Russell St sidewalk
     mb_site.add_box(-17.4, 13.59, -51.4, -47.2, 0.002, 0.04, "HCRS_Sidewalk")# South State St sidewalk
     mb_site.add_box(-17.4, 13.59, 47.0, 53.4, 0.002, 0.04, "HCRS_Sidewalk")  # North Honors Pedestrian Plaza!
+    mb_site.add_box(-6.45, 1.65, 46.12, 46.995, 0.002, 0.038, "HCRS_Sidewalk") # Continuous concrete threshold right to North portal door sills!
     mb_site.add_box(-17.4, -13.6, -47.19, 46.99, 0.002, 0.04, "HCRS_Sidewalk")# West Honors Park curved walkway
     # North Grand Portal Stepped Indiana Limestone Seat-Wall Planters w/ Evergreens & Shrubs (sv_09 right!)
     for (u0, u1) in [(-11.4, -6.5), (1.7, 6.6)]:

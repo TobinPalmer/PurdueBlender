@@ -1,0 +1,174 @@
+{
+  "building_id": "massing_house_301841251_8a9a05b",
+  "building_name": "Acacia Fraternity (SOA, 608 Waldron St., historic 1929 Oliver Perkins Terry House)",
+  "rank": 98,
+  "revision": "r01",
+  "reviewer": "verifier-4",
+  "reviewed_at_utc": "2026-12-10T04:25:00Z",
+  "review_mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/massing_house_301841251_8a9a05b.blend",
+  "asset_sha256": "2dc254b0430641438777edfbf7d9d1f98c265fa896c3320719ac665fb8167c57",
+  "asset_bytes": 1722311,
+  "score": 7.4,
+  "exterior_score": 8.75,
+  "interior_score": 7.4,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "massing_silhouette_and_footprint": 9.5,
+    "materials_and_color_fidelity": 8.75,
+    "fenestration_and_architectural_detail": 8.5,
+    "roof_and_mechanical_accuracy": 8.5,
+    "site_context_and_signage": 8.5,
+    "interior_spatial_program_and_layout": 7.25,
+    "interior_materials_lighting_and_furnishings": 7.5,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 7.4,
+    "accepted": false,
+    "spaces_verified": [
+      "L1 2-Story Entry Lobby Atrium & Terrazzo Crest (int_01, int_02)",
+      "L1 Founders' Room (int_03)",
+      "L1 Tudor Library & Brick Hearth + Baby Grand Piano (int_04, int_05)",
+      "L1 Heritage Banquet Room & Trophy Cabinet (int_06)",
+      "L1 Study Hall (int_07)",
+      "L1 SW Arched Sun Room (int_08)",
+      "L1 ADA Community Restroom (int_09)",
+      "L2 Atrium Gallery & Front Entry Overlook (int_10)",
+      "L2 Showcase Student Suite 208 (int_11)",
+      "L2 Enclosed Laundry Room (int_12)",
+      "L1, L2 & L3 Floorplan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 19.26,
+    "max_render_dt_sec": 333.45,
+    "manifest_scene_collection_root_exact": true,
+    "stray_objects_zero": true,
+    "unparented_objects_zero": true,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "non_rgba_images_zero": true,
+    "packed_images_count": 20,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 17,
+    "manifest_neighbor_collisions_zero": true,
+    "nearest_neighbor_dist_m": 4.467,
+    "sat_intra_overlaps": 0,
+    "sat_inter_overlaps": 0,
+    "blocked_exterior_glazing_35cm": 0,
+    "blocked_exterior_glazing_45cm": 0,
+    "total_glazing_panes": 139,
+    "nan_verts": 0,
+    "technical_gates_pass": true,
+    "visual_fidelity_10_of_10": false
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "views": [
+        "ext_03_south_turret.png",
+        "ext_04_se_alley.png",
+        "ext_05_ne_alley.png",
+        "ext_07_aerial_sw.png",
+        "ext_08_aerial_ne.png",
+        "ext_09_monument_sign.png"
+      ],
+      "summary": "SE oak tree planted inside East asphalt alley, East dormer white side cheeks instead of red-slate shingles, and bare NW flat TPO roof.",
+      "details": [
+        "In ext_03, ext_04, ext_07, and ext_08, the SE tree trunk sits directly inside the gray East alley asphalt driveway (real esri_z20 shows open paved alley/parking along the entire East side). Relocate onto lawn or remove, and nudge the SW tree slightly west off the Sun Room corner in ext_09.",
+        "In ext_04, ext_05, and ext_08, all 11 East alley dormers (6 upper + 5 lower) show bright white triangular side cheeks protruding beneath their pitched roofs; per sv_01_se_alley_zoom.jpg, dormer side cheeks should use the variegated red-slate roof material, leaving only the front triangular gable pediment cream stucco.",
+        "Add subtle roof hatch, vent pipes, and slight parapet/coping detail to the completely bare bright-white NW wing flat TPO roof (ext_07, ext_08)."
+      ]
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_01_sw_hero.png",
+        "ext_02_west_porch.png",
+        "ext_07_aerial_sw.png",
+        "ext_09_monument_sign.png",
+        "ext_10_porch_close.png"
+      ],
+      "summary": "Flat rectangular porch opening with horizontally stretched ACACIA banner, opaque red slab under vertical NW ACACIA letters, and missing SW Sun Room West entry door/steps.",
+      "details": [
+        "In ext_02 and ext_10, replace the flat rectangular cream ACACIA signboard (whose letters are horizontally stretched) with the signature segmental limestone porch arch and properly proportioned warm-backlit gold ACACIA letters following the arch curve (acacia_front_porch.jpg, sv_05_waldron_west_zoom.jpg).",
+        "In ext_01, ext_02, ext_07, and ext_09, replace the opaque terracotta-red rectangular backing slab behind the vertical ACACIA letters on the NW wing South brick face with individual crisp white letters mounted directly onto the dark brick (acacia_front_porch.jpg, sv_04_waldron_sw_wide.jpg).",
+        "In ext_01 and ext_09, upgrade the SW Sun Room West limestone-quoined opening into the framed glass entry doorway with concrete entry steps down to the lawn (sv_04_waldron_sw_zoom.jpg, acacia_plan_gallery_3.jpeg)."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_01_lobby_crest.png",
+        "int_02_lobby_atrium.png",
+        "int_03_founders_room.png",
+        "int_06_heritage_room.png",
+        "int_09_ada_bath_1f.png",
+        "int_10_gallery_2f.png",
+        "int_11_suite_2f.png",
+        "plan_01_l1_cutaway.png",
+        "plan_02_l2_cutaway.png",
+        "plan_03_l3_cutaway.png"
+      ],
+      "summary": "Exposed raw exterior brick/rafters inside 2F stairwell/corridor, unguarded 2F atrium drop-off doorway, wall-to-ceiling light leak, doorframe slit gap, hollow SE stair tower, and unpartitioned 3F West attic strip.",
+      "details": [
+        "Raw dark-red exterior brick and roof framing are visibly exposed inside the 2F stairwell/corridor behind the top of the grand staircase in int_01, int_02, and through the doorway in int_11; enclose and drywall-line all upper stairwell/corridor walls and ceilings continuously.",
+        "In int_02 and int_10 (and plan_02), the 2F doorway on the North/West atrium wall opens straight out into the 2-story stairwell drop-off without a landing or guard railing; extend the 2F mezzanine landing and balustrade cleanly across that opening, and add interior trim/panels + handle to the flat slab front door (int_10).",
+        "Seal the horizontal wall-to-ceiling light leak along the top of the back wall in int_11, close the vertical bright gap on the right side of the far doorframe in int_06, and install paneled doors (closed or slightly ajar) on the 1F & 2F bathroom doorways instead of bare open cutouts (int_01, int_02, int_09).",
+        "Populate the completely hollow SE Stair Tower (plan_01..03) with multi-flight stairs linking L1–L2–L3 per acacia_plan_gallery_3..5.jpeg, furnish/enclose the barren empty L1 room visible straight through the Founders' Room doorway (int_03, plan_01), and add room partition walls + doorways between the L3 West attic beds (plan_03)."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_01_lobby_crest.png",
+        "int_04_library_hearth.png",
+        "int_05_library_piano.png",
+        "int_08_sun_room.png"
+      ],
+      "summary": "Faceted green sphere balloon plant on Sun Room table, polygonal stealth-block Baby Grand Piano with solid gold lyre slab, caution tape in over-mantel photo, dark empty hearth firebox, and matte square patch around Lobby crest.",
+      "details": [
+        "Replace the literal faceted green UV-sphere 'potted plant' on the Sun Room table (int_05, int_08) with a branching multi-leaf potted indoor plant.",
+        "Rebuild the Baby Grand Piano (int_05, int_08) with a smooth curved ebony S-rim body, realistic angled lid + music desk, clearly visible black-and-white keyboard keys, and an open sculpted brass 3-pedal lyre (replacing the solid rectangular yellow-gold block).",
+        "In int_04_library_hearth.png, replace or crop the over-mantel photograph so it does NOT show yellow construction caution tape strung across the front porch, and position/illuminate the crossed firewood logs, iron grate, and glowing orange-amber embers so they are clearly visible inside the firebox rather than a dark empty void.",
+        "Make the circular ACACIA • 1907 Lobby terrazzo crest (int_01) flush circular with the surrounding terrazzo tile grid (eliminating the plain matte off-white square tile patch around the circle)."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_03_founders_room.png",
+        "int_04_library_hearth.png",
+        "int_06_heritage_room.png",
+        "int_07_study_hall.png",
+        "int_09_ada_bath_1f.png",
+        "int_11_suite_2f.png",
+        "int_12_laundry_2f.png"
+      ],
+      "summary": "Blank brown wardrobe monolith in Suite 208, plain gold traffic-cone candelabras/trophies, blocky slab sofas/chairs/linens, bare cylinder-disc washers, and stall-blocked ADA bath framing.",
+      "details": [
+        "In int_11_suite_2f.png, articulate the completely blank featureless brown slab wardrobe on the right with double paneled doors, chrome pulls, toe-kick, and crown; add drawer pedestals & task lamp to the 3-slab desk; and adjust framing so the dressed bed (headboard, pillows, throw) and window show cleanly alongside the Bell Tower print.",
+        "In int_06_heritage_room.png, replace the 3 plain upside-down gold cones on the banquet table with multi-arm brass candelabras w/ taper candles and dressed dinnerware/napkins (not plain blue squares), and upgrade the Trophy Cabinet cones into stemmed/handled championship cups and plaques.",
+        "In int_12_laundry_2f.png, detail the washer/dryer fronts with recessed dark-glass drum doors, chrome rims/handles, detergent drawers, and control dials; add brackets under the floating shelf; and replace the sharp brick-like blue/white rectangular blocks with realistic layered folded towels, laundry basket, and detergent bottles.",
+        "Upgrade the sharp box sofas (int_04, int_05) with articulated seat/back cushions and throw pillows, refine the flat plank-back chairs (int_03, int_05..08, int_11) and overly chunky uniform pastel book rows (int_03, int_07), and adjust int_09_ada_bath_1f.png camera framing so the ADA toilet/grab bars and deeper porcelain basins/soap dispensers are clearly visible rather than occluded by the foreground gray stall slab."
+      ]
+    }
+  ]
+}

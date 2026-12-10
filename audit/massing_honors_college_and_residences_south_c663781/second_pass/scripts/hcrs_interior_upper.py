@@ -88,12 +88,16 @@ def _furnish_double_room(mb, u0, u1, v0, v1, zf, zc, side="east", with_poster=Tr
     mb.add_box(um - 1.40, um + 1.40, vm - 1.10, vm + 1.10, zf + 0.002, zf + 0.010, "HCRS_FabricGold")
     mb.add_cyl(um, vm, 0.24, zc - 0.09, zc - 0.01, "HCRS_LightEmit", segs=16)
     if side == "east":
-        # Beds along North & South walls near exterior window, desks opposite
+        # Beds along North & South walls near exterior window, desks staged cleanly in view w/ glowing laptop & brass lamp!
         add_dorm_bed(mb, u1 - 1.25, v0 + 0.72, zf + 0.002, along="x", head="+x")
         add_dorm_bed(mb, u1 - 1.25, v1 - 0.72, zf + 0.002, along="x", head="+x")
-        add_student_desk(mb, u0 + 2.15, v0 + 0.44, zf + 0.002, facing="+y", with_laptop=True)
-        add_student_desk(mb, u0 + 2.15, v1 - 0.44, zf + 0.002, facing="-y", with_laptop=True)
+        add_student_desk(mb, u0 + 2.85, v0 + 0.44, zf + 0.002, facing="+y", with_laptop=True)
+        add_student_desk(mb, u0 + 2.85, v1 - 0.44, zf + 0.002, facing="-y", with_laptop=True)
         add_wardrobe(mb, u0 + 0.65, v1 - 0.40, zf + 0.002, facing="-y")
+        # Walnut baseboards along exterior window wall & North/South side walls (cleanly clear of desks/beds!)
+        mb.add_box(u1 + 0.04, u1 + 0.056, v0 + 0.08, v1 - 0.08, zf + 0.002, zf + 0.11, "HCRS_Walnut")
+        mb.add_box(u0 + 3.50, u1 - 2.30, v0 + 0.072, v0 + 0.088, zf + 0.002, zf + 0.11, "HCRS_Walnut")
+        mb.add_box(u0 + 3.50, u1 - 2.30, v1 - 0.088, v1 - 0.072, zf + 0.002, zf + 0.11, "HCRS_Walnut")
         if with_poster:
             add_framed_art(mb, "+y", v0 + 0.04, u1 - 1.40, zf + 1.65, 0.90, 1.12, "HCRS_Tex_ArtDorm", frame_mat="HCRS_Walnut")
             add_framed_art(mb, "-y", v1 - 0.04, u1 - 1.40, zf + 1.65, 0.90, 1.12, "HCRS_Tex_ArtBellTower", frame_mat="HCRS_Walnut")
@@ -125,6 +129,9 @@ def build_interior_l2(mb_l2, mb_up):
                  (-18.0, -11.6, -15.5, -14.3), (-11.6, -5.2, -9.0, -7.8), (-5.2, 1.2, -3.0, -0.8), (1.2, 10.2, 5.2, 6.4)]
     for (va, vb, da, db) in w_rooms_v:
         _add_door_u(mb_l2, 0.50, 0.66, va, vb, da, db, zf + 0.002, zc)
+        # Continuous corridor walnut baseboard on West hall face (u=0.662..0.676), stopping cleanly at each doorway!
+        if da > va + 0.05: mb_l2.add_box(0.662, 0.676, va + 0.02, da - 0.01, zf + 0.002, zf + 0.11, "HCRS_Walnut")
+        if vb > db + 0.05: mb_l2.add_box(0.662, 0.676, db + 0.01, vb - 0.02, zf + 0.002, zf + 0.11, "HCRS_Walnut")
         if va > -39.9:
             mb_l2.add_box(-7.55, 0.495, va - 0.07, va + 0.07, zf + 0.002, zc, "HCRS_Drywall")
     # Corridor East Wall (u = +3.54..+3.70, v = -40.0..+10.2) w/ framed doorways into EVERY East bedroom, Kitchen & Restroom!
@@ -132,6 +139,9 @@ def build_interior_l2(mb_l2, mb_up):
                  (-17.8, -12.6, -16.2, -14.2), (-12.6, -6.2, -10.0, -8.8), (-6.2, 1.4, -3.2, -2.0), (1.4, 9.8, 5.8, 7.0)]
     for (va, vb, da, db) in e_rooms_v:
         _add_door_u(mb_l2, 3.54, 3.70, va, vb, da, db, zf + 0.002, zc)
+        # Continuous corridor walnut baseboard on East hall face (u=3.524..3.538), stopping cleanly at each doorway!
+        if da > va + 0.05: mb_l2.add_box(3.524, 3.538, va + 0.02, da - 0.01, zf + 0.002, zf + 0.11, "HCRS_Walnut")
+        if vb > db + 0.05: mb_l2.add_box(3.524, 3.538, db + 0.01, vb - 0.02, zf + 0.002, zf + 0.11, "HCRS_Walnut")
         if va > -39.9:
             mb_l2.add_box(3.705, 10.02 if -17.9 < va < -12.5 else 12.20, va - 0.07, va + 0.07, zf + 0.002, zc, "HCRS_Drywall")
     # North Wing Corridor (u = -3.8..-1.0, v = +17.8..+40.4) w/ framed doorways into North pods!
@@ -176,25 +186,45 @@ def build_interior_l2(mb_l2, mb_up):
     # 3. FLOOR 2 HOUSE COMMUNITY KITCHENETTE (u = +3.72..+10.02, v = -17.70..-12.68)
     # =========================================================================
     mb_l2.add_box(3.72, 10.02, -17.70, -12.68, zf - 0.002, zf + 0.006, "HCRS_TileFloor")
-    # Walnut Shaker Kitchen Counter along North wall (v=-13.35..-12.70) cleanly split around hollow stainless sink (u=6.80)!
+    # Articulated Walnut Shaker Kitchen Lower Cabinets w/ Recessed Charcoal Toe-Kick, Door/Drawer Seams & Chrome Pulls!
     cz0, cz1 = zf + 0.008, zf + 0.90
-    mb_l2.add_box(4.40, 6.55, -13.34, -12.70, cz0, cz1, "HCRS_Walnut")
-    mb_l2.add_box(7.05, 9.60, -13.34, -12.70, cz0, cz1, "HCRS_Walnut")
-    mb_l2.add_box(6.55, 7.05, -13.34, -13.185, cz0, cz1, "HCRS_Walnut")
-    mb_l2.add_box(6.55, 7.05, -12.855, -12.70, cz0, cz1, "HCRS_Walnut")
+    ck = cz0 + 0.10
+    mb_l2.add_box(4.42, 9.58, -13.26, -12.70, cz0, ck - 0.002, "HCRS_Charcoal")  # Recessed toe-kick!
+    mb_l2.add_box(4.40, 6.55, -13.34, -12.70, ck, cz1, "HCRS_Walnut")
+    mb_l2.add_box(7.05, 9.60, -13.34, -12.70, ck, cz1, "HCRS_Walnut")
+    mb_l2.add_box(6.55, 7.05, -13.34, -13.185, ck, cz1, "HCRS_Walnut")
+    mb_l2.add_box(6.55, 7.05, -12.855, -12.70, ck, cz1, "HCRS_Walnut")
+    # Vertical door seam reveals, top drawer reveal & crisp chrome lower cabinet/drawer pulls!
+    for su in (5.12, 5.84, 6.55, 7.05, 7.72, 8.38, 9.02):
+        mb_l2.add_box(su - 0.006, su + 0.006, -13.352, -13.342, ck + 0.01, cz1 - 0.195, "HCRS_Charcoal")
+    for (da, db) in [(4.40, 6.54), (7.06, 9.60)]:
+        mb_l2.add_box(da + 0.02, db - 0.02, -13.352, -13.342, cz1 - 0.19, cz1 - 0.18, "HCRS_Charcoal")
+    for pu in (4.76, 5.48, 6.20, 7.38, 8.05, 8.70, 9.31):
+        mb_l2.add_box(pu - 0.06, pu + 0.06, -13.368, -13.344, cz1 - 0.105, cz1 - 0.085, "HCRS_Chrome")  # Top drawer pull
+        mb_l2.add_box(pu - 0.012, pu + 0.012, -13.368, -13.344, cz1 - 0.42, cz1 - 0.26, "HCRS_Chrome") # Lower door pull
     mb_l2.add_box(4.38, 6.55, -13.36, -12.68, cz1 + 0.002, cz1 + 0.05, "HCRS_Granite")
     mb_l2.add_box(7.05, 9.62, -13.36, -12.68, cz1 + 0.002, cz1 + 0.05, "HCRS_Granite")
     mb_l2.add_box(6.55, 7.05, -13.36, -13.185, cz1 + 0.002, cz1 + 0.05, "HCRS_Granite")
     mb_l2.add_box(6.55, 7.05, -12.855, -12.68, cz1 + 0.002, cz1 + 0.05, "HCRS_Granite")
     add_recessed_sink(mb_l2, 6.80, -13.02, cz1 + 0.05, facing="-y", mat="HCRS_Stainless", hx=0.25, hy=0.165, depth=0.16)
-    # Articulated Brushed-Stainless French-Door Fridge (u=4.40..5.25, v=-17.55..-16.80) & Microwave on counter!
+    # Articulated Brushed-Stainless French-Door Fridge, Microwave (w/ chrome handle & keypad) & Drip Coffee Brewer!
     mb_l2.add_box(4.40, 5.25, -17.55, -16.85, zf + 0.008, zf + 1.88, "HCRS_Stainless")
     mb_l2.add_box(4.44, 4.80, -16.845, -16.83, zf + 0.68, zf + 1.84, "HCRS_Chrome")
     mb_l2.add_box(4.85, 5.21, -16.845, -16.83, zf + 0.68, zf + 1.84, "HCRS_Chrome")
     mb_l2.add_box(4.78, 4.80, -16.825, -16.80, zf + 1.15, zf + 1.55, "HCRS_Charcoal")
     mb_l2.add_box(4.85, 4.87, -16.825, -16.80, zf + 1.15, zf + 1.55, "HCRS_Charcoal")
     mb_l2.add_box(8.10, 8.75, -13.22, -12.78, cz1 + 0.055, cz1 + 0.42, "HCRS_Stainless")  # Microwave housing
-    mb_l2.add_box(8.16, 8.56, -13.235, -13.222, cz1 + 0.11, cz1 + 0.36, "HCRS_Charcoal")    # Microwave glass window
+    mb_l2.add_box(8.15, 8.54, -13.235, -13.222, cz1 + 0.11, cz1 + 0.36, "HCRS_Charcoal")    # Microwave glass door
+    mb_l2.add_box(8.56, 8.58, -13.255, -13.225, cz1 + 0.14, cz1 + 0.33, "HCRS_Chrome")      # Microwave chrome handle!
+    mb_l2.add_box(8.61, 8.72, -13.235, -13.222, cz1 + 0.12, cz1 + 0.35, "HCRS_DarkBronze")  # Microwave keypad panel!
+    mb_l2.add_box(8.63, 8.70, -13.238, -13.236, cz1 + 0.29, cz1 + 0.33, "HCRS_AccentTeal")  # Microwave LED clock!
+    # Sleek Black/Stainless Drip Coffee Brewer + Carafe + 2 Mugs on counter (u=5.00..5.75)!
+    mb_l2.add_box(5.02, 5.26, -13.14, -12.82, cz1 + 0.055, cz1 + 0.09, "HCRS_Charcoal")
+    mb_l2.add_box(5.04, 5.24, -12.94, -12.82, cz1 + 0.092, cz1 + 0.338, "HCRS_Charcoal")
+    mb_l2.add_box(5.02, 5.26, -13.14, -12.82, cz1 + 0.34, cz1 + 0.42, "HCRS_Stainless")
+    mb_l2.add_cyl(5.14, -13.04, 0.075, cz1 + 0.092, cz1 + 0.27, "HCRS_DarkBronze", segs=12) # Coffee carafe!
+    mb_l2.add_cyl(5.48, -13.06, 0.042, cz1 + 0.055, cz1 + 0.155, "HCRS_AccentGold", segs=12)# Purdue gold mug!
+    mb_l2.add_cyl(5.62, -13.02, 0.042, cz1 + 0.055, cz1 + 0.155, "HCRS_Porcelain", segs=12) # White ceramic mug!
     # Warm Subway-Tile Kitchen Backsplash & Walnut Upper Shaker Wall Cabinets w/ Chrome Pulls!
     mb_l2.add_box(4.40, 9.60, -12.71, -12.68, cz1 + 0.055, zf + 1.54, "HCRS_SubwayTile")
     for cu0, cu1 in [(4.40, 6.20), (7.40, 9.60)]:
@@ -203,8 +233,11 @@ def build_interior_l2(mb_l2, mb_up):
             dx = cu0 + (di + 0.5) * ((cu1 - cu0) / 3.0)
             mb_l2.add_box(dx - 0.012, dx + 0.012, -13.10, -13.082, zf + 1.62, zf + 1.78, "HCRS_Chrome")
     add_framed_art(mb_l2, "-y", -12.68, 6.80, zf + 1.98, 0.88, 0.58, "HCRS_Tex_HousesBanner", frame_mat="HCRS_Walnut")
-    # Dining island w/ 4 chairs cleanly outside apron + ceiling LED bar!
+    # Dining island w/ 4 chairs + Centerpiece Walnut Snack Bowl & Coffee Mugs + Ceiling LED bar!
     mb_l2.add_box(5.60, 8.40, -15.90, -14.70, zf + 0.72, zf + 0.77, "HCRS_OakWood")
+    mb_l2.add_lathe(7.00, -15.30, [(zf+0.772, 0.09), (zf+0.81, 0.16), (zf+0.86, 0.19)], "HCRS_Walnut", segs=16, smooth=True)
+    mb_l2.add_cyl(6.48, -15.18, 0.042, zf + 0.772, zf + 0.87, "HCRS_AccentGold", segs=12)
+    mb_l2.add_cyl(7.52, -15.42, 0.042, zf + 0.772, zf + 0.87, "HCRS_Porcelain", segs=12)
     for lx in (5.8, 8.2):
         for ly in (-15.7, -14.9): mb_l2.add_cyl(lx, ly, 0.028, zf + 0.008, zf + 0.718, "HCRS_Charcoal", segs=8)
     for cu in (6.4, 7.6):

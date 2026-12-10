@@ -90,6 +90,18 @@ def add_student_desk(mb, cu, cv, z0, facing="-y", with_laptop=True):
         mb.add_box(cu - 0.34, cu + 0.02, cv - 0.12, cv + 0.12, z0 + 0.762, z0 + 0.78, "HCRS_Stainless")
         ys = cv + 0.10 if facing == "-y" else cv - 0.12
         mb.add_box(cu - 0.34, cu + 0.02, ys, ys + 0.02, z0 + 0.782, z0 + 1.00, "HCRS_Charcoal")
+        # Glowing laptop screen facing the student!
+        if facing == "-y":
+            mb.add_quad((cu - 0.32, ys - 0.003, z0 + 0.80), (cu + 0.00, ys - 0.003, z0 + 0.80),
+                        (cu + 0.00, ys - 0.003, z0 + 0.98), (cu - 0.32, ys - 0.003, z0 + 0.98), "HCRS_Tex_CollabScreen")
+        else:
+            mb.add_quad((cu + 0.00, ys + 0.023, z0 + 0.80), (cu - 0.32, ys + 0.023, z0 + 0.80),
+                        (cu - 0.32, ys + 0.023, z0 + 0.98), (cu + 0.00, ys + 0.023, z0 + 0.98), "HCRS_Tex_CollabScreen")
+        # Compact brass/warm-glow student study lamp on right side of desk!
+        lx, ly = cu + 0.38, cv + (0.08 if facing == "-y" else -0.08)
+        mb.add_cyl(lx, ly, 0.075, z0 + 0.762, z0 + 0.785, "HCRS_AccentGold", segs=12)
+        mb.add_cyl(lx, ly, 0.012, z0 + 0.786, z0 + 1.12, "HCRS_AccentGold", segs=8)
+        mb.add_cyl(lx, ly, 0.09, z0 + 1.06, z0 + 1.19, "HCRS_LightEmit", segs=12)
     cy = cv - 0.56 if facing == "-y" else cv + 0.56
     add_office_chair(mb, cu - 0.16, cy, z0, facing="+y" if facing == "-y" else "-y", seat_mat="HCRS_FabricGold")
 
@@ -144,3 +156,70 @@ def add_commercial_toilet(mb, cu, cv, z0, facing="+y"):
     fx, fy = cu + dx * 0.12, cv + dy * 0.12
     mb.add_cyl(fx, fy, 0.018, z0 + 0.42, z0 + 0.72, "HCRS_Chrome", segs=10)
     mb.add_cyl(fx, fy, 0.036, z0 + 0.68, z0 + 0.76, "HCRS_Chrome", segs=10)
+
+
+def add_lectern(mb, cu, cv, z0, facing="+y"):
+    """Articulated collegiate walnut lectern w/ stepped plinth, recessed Shaker front, angled reading top, book lip & gooseneck mic!"""
+    ang = {"+y": 0.0, "-y": math.pi, "+x": -math.pi * 0.5, "-x": math.pi * 0.5}[facing]
+    ca, sa = math.cos(ang), math.sin(ang)
+    def pt(lx, ly, lz): return (cu + lx * ca - ly * sa, cv + lx * sa + ly * ca, z0 + lz)
+    def rbox(x0, x1, y0, y1, zb, zt, mat):
+        p = [pt(x0,y0,zb), pt(x1,y0,zb), pt(x1,y1,zb), pt(x0,y1,zb), pt(x0,y0,zt), pt(x1,y0,zt), pt(x1,y1,zt), pt(x0,y1,zt)]
+        for idx in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(2,3,7,6),(1,2,6,5),(3,0,4,7)]:
+            mb._add_face([p[i] for i in idx], mat)
+    # Stepped walnut base plinth & main pedestal column
+    rbox(-0.36, 0.36, -0.26, 0.26, 0.0, 0.08, "HCRS_Walnut")
+    rbox(-0.28, 0.28, -0.20, 0.20, 0.082, 1.02, "HCRS_Walnut")
+    # Audience-facing (+y) recessed Shaker frame stiles & Purdue Gold Honors emblem plaque!
+    rbox(-0.26, -0.21, 0.202, 0.225, 0.16, 0.96, "HCRS_OakWood")
+    rbox( 0.21,  0.26, 0.202, 0.225, 0.16, 0.96, "HCRS_OakWood")
+    rbox(-0.21,  0.21, 0.202, 0.225, 0.16, 0.21, "HCRS_OakWood")
+    rbox(-0.21,  0.21, 0.202, 0.225, 0.91, 0.96, "HCRS_OakWood")
+    rbox(-0.14,  0.14, 0.202, 0.216, 0.64, 0.80, "HCRS_AccentGold")
+    # Sloped 18-deg walnut reading surface (higher at audience front +y, lower at presenter -y) + book lip + notes!
+    z_bk, z_fr = 1.04, 1.18
+    t = 0.036
+    p = [pt(-0.38,-0.26,z_bk), pt(0.38,-0.26,z_bk), pt(0.38,0.26,z_fr), pt(-0.38,0.26,z_fr),
+         pt(-0.38,-0.26,z_bk+t), pt(0.38,-0.26,z_bk+t), pt(0.38,0.26,z_fr+t), pt(-0.38,0.26,z_fr+t)]
+    for idx in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(2,3,7,6),(1,2,6,5),(3,0,4,7)]:
+        mb._add_face([p[i] for i in idx], "HCRS_Walnut")
+    rbox(-0.36, 0.36, -0.292, -0.262, z_bk, z_bk + t + 0.036, "HCRS_OakWood")  # Raised book lip flush along rear edge (0 AABB overlap!)
+    mb.add_quad(pt(-0.16, -0.14, z_bk+t+0.042), pt(0.16, -0.14, z_bk+t+0.042),
+                pt(0.16,  0.12, z_fr+t-0.025), pt(-0.16,  0.12, z_fr+t-0.025), "HCRS_WhiteLam")  # Speaker notes
+    # Sleek black/chrome gooseneck microphone curving toward presenter
+    m0 = pt(0.22, 0.16, z_fr + t + 0.002)
+    mb.add_cyl(m0[0], m0[1], 0.018, m0[2], m0[2] + 0.025, "HCRS_Charcoal", segs=8)
+    mb.add_cyl(m0[0], m0[1], 0.007, m0[2] + 0.025, m0[2] + 0.18, "HCRS_Chrome", segs=8)
+    m1 = pt(0.16, 0.02, z_fr + t + 0.19)
+    mb.add_quad((m0[0], m0[1], m0[2]+0.175), (m1[0], m1[1], m1[2]), (m1[0], m1[1], m1[2]+0.014), (m0[0], m0[1], m0[2]+0.19), "HCRS_Charcoal")
+    mb.add_cyl(m1[0], m1[1], 0.016, m1[2] - 0.01, m1[2] + 0.032, "HCRS_Charcoal", segs=8)
+
+
+def add_potted_indoor_plant(mb, cu, cv, z0, seed=1):
+    """Articulated limestone planter w/ 3 branching woody stems & 96 Fibonacci pure-leaf cards (ZERO sphere blobs!)."""
+    mb.add_cyl(cu, cv, 0.26, z0, z0 + 0.54, "HCRS_Limestone", segs=16)
+    mb.add_cyl(cu, cv, 0.22, z0 + 0.54, z0 + 0.56, "HCRS_Mulch", segs=12)
+    # 3 graceful woody indoor ficus stems branching outward from soil
+    stems = [(0.0, 0.0, 0.03, 1.38), (0.07, 0.05, -0.14, 1.24), (-0.06, -0.04, 0.14, 1.28)]
+    for k, (sx, sy, ang_off, sh) in enumerate(stems):
+        a = seed * 0.9 + k * 2.1
+        mb.add_cyl(cu + sx, cv + sy, 0.018, z0 + 0.55, z0 + sh, "HCRS_Bark", segs=6)
+        bx, by = cu + sx + 0.22 * math.cos(a), cv + sy + 0.22 * math.sin(a)
+        mb.add_quad((cu+sx-0.01, cv+sy, z0+sh-0.25), (cu+sx+0.01, cv+sy, z0+sh-0.25),
+                    (bx+0.008, by, z0+sh+0.08), (bx-0.008, by, z0+sh+0.08), "HCRS_Bark")
+    # 96 Fibonacci layered glossy foliage leaves arranged across 3 organic sub-crowns
+    crowns = [(0.0, 0.0, 1.34, 0.34), (0.16, 0.12, 1.18, 0.28), (-0.15, -0.10, 1.22, 0.28)]
+    for i in range(96):
+        dx, dy, cz, rad = crowns[i % 3]
+        u = (i + 0.5) / 96.0
+        th = i * 2.399963 + seed * 1.4
+        phi = math.acos(max(-1.0, min(1.0, 1.0 - 1.65 * u)))
+        rr = rad * (0.35 + 0.65 * ((i * 0.618034) % 1.0))
+        lx = cu + dx + rr * math.sin(phi) * math.cos(th)
+        ly = cv + dy + rr * math.sin(phi) * math.sin(th)
+        lz = z0 + cz + rr * 0.72 * math.cos(phi)
+        sz = 0.085 + 0.025 * (i % 3)
+        ca, sa = math.cos(th + i * 0.6), math.sin(th + i * 0.6)
+        m = "HCRS_FoliageDark" if i % 3 == 0 else ("HCRS_FoliageMid" if i % 3 == 1 else "HCRS_FoliageLight")
+        mb.add_quad((lx - sz*ca, ly - sz*sa, lz - 0.04), (lx + sz*0.6*sa, ly - sz*0.6*ca, lz + 0.03),
+                    (lx + sz*ca, ly + sz*sa, lz + 0.05), (lx - sz*0.6*sa, ly + sz*0.6*ca, lz - 0.03), m)

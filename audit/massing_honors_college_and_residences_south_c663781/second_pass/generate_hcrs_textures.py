@@ -195,7 +195,7 @@ def make_art_architecture():
     im = Image.new("RGBA", (W, H), (28, 34, 42, 255))
     d = ImageDraw.Draw(im)
     d.rectangle((24, 24, W-24, H-24), outline=(206, 184, 136, 255), width=12)
-    d.text((W//2, 110), "COLLEGIATE ARCHITECTURE  •  HONORS RESIDENCES", fill=(206, 184, 136, 255), font=fnt(F_SER, 38), anchor="mm")
+    d.text((W//2, 110), "COLLEGIATE ARCHITECTURE  •  HONORS RESIDENCES", fill=(206, 184, 136, 255), font=fnt(F_SER, 30), anchor="mm")
     # Stylized steep gable elevation line drawing
     for ox in (260, 600, 940):
         d.polygon([(ox-120, 400), (ox, 220), (ox+120, 400)], outline=(206, 184, 136, 255), width=8)
@@ -203,7 +203,7 @@ def make_art_architecture():
         for wy in (440, 540):
             for wx in (ox-75, ox-15, ox+45):
                 d.rectangle((wx, wy, wx+30, wy+62), outline=(0, 178, 212, 255), width=4)
-    d.text((W//2, 748), "SUSTAINABLE LIVING-LEARNING COMMUNITY  •  LEED GOLD", fill=(214, 220, 226, 255), font=fnt(F_BOLD, 28), anchor="mm")
+    d.text((W//2, 748), "SUSTAINABLE LIVING-LEARNING COMMUNITY  •  LEED GOLD", fill=(214, 220, 226, 255), font=fnt(F_BOLD, 24), anchor="mm")
     save_2x(im, "tex_hcrs_art_arch.png")
 
 def make_art_dorm_poster():

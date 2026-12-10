@@ -5,7 +5,7 @@ from hcrs_core import (
 )
 from hcrs_furniture import (
     add_office_chair, add_lounge_sofa, add_seminar_pod,
-    add_recessed_sink, add_commercial_toilet,
+    add_recessed_sink, add_commercial_toilet, add_lectern, add_potted_indoor_plant,
 )
 
 TW = 0.32
@@ -62,18 +62,19 @@ def build_interior_l1(mb, mb_l2):
     # Reading Room & Fireside Living Room Warm Academic Carpet (clear of v=17.82..18.14 step-out wall!)
     mb.add_box(-12.26, -7.94, 18.16, 30.995, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
     mb.add_box(-7.935, 7.61, 17.85, 30.995, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
-    # Innovation Forum (v = +1.50..+17.845, u = -7.62..+7.61) + 1F ADA Restroom Tile (u = +7.62..+12.26, v = +1.50..+9.86)
+    # Innovation Forum (v = +1.50..+17.845, u = -7.62..+7.61) + 1F ADA Restroom Tile (u = +7.62..+12.26, v = +2.02..+9.86)
     mb.add_box(-7.62, 7.61, 1.50, 17.845, 0.02, Z_L1, "HCRS_Terrazzo")
-    mb.add_box(7.615, 12.26, 1.50, 9.86, 0.02, Z_L1, "HCRS_TileFloor")
-    # Seminar Studio, Collaboratory, STEAM Lab & Faculty Suites (v = -31.00..+1.495)
-    mb.add_box(-7.62, 10.08, -17.80, 1.495, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
-    mb.add_box(10.085, 12.26, -13.10, 1.495, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
-    mb.add_box(-7.62, 12.26, -31.00, -17.805, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
+    mb.add_box(7.615, 12.26, 2.02, 9.86, 0.02, Z_L1, "HCRS_TileFloor")
+    # Seminar Studio, Collaboratory, STEAM Lab & Faculty Suites (v = -32.25..+2.015)
+    mb.add_box(-7.62, 7.61, -17.80, 1.495, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
+    mb.add_box(7.615, 10.08, -17.80, 2.015, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
+    mb.add_box(10.085, 12.26, -13.10, 2.015, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
+    mb.add_box(-7.62, 12.26, -32.25, -17.805, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
     # West Stacked Glass Tower Alcoves (MW & SW L1 floor extensions)
     mb.add_box(-8.96, -7.625, -4.86, 0.90, 0.02, Z_L1, "HCRS_Terrazzo")
     mb.add_box(-8.96, -7.625, -32.06, -26.28, 0.02, Z_L1, "HCRS_Terrazzo")
-    # South Honors Great Hall Warm Academic Carpet (v = -45.78..-31.005)
-    mb.add_box(-7.62, 12.26, -40.06, -31.005, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
+    # South Honors Great Hall Warm Academic Carpet (v = -45.78..-32.255)
+    mb.add_box(-7.62, 12.26, -40.06, -32.255, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
     mb.add_box(-3.06, 7.84, -45.78, -40.065, 0.02, Z_L1, "HCRS_Tex_CarpetAcad", uv_scale=0.45)
 
     # =========================================================================
@@ -107,7 +108,7 @@ def build_interior_l1(mb, mb_l2):
         (2.8, 4.2, 1.05, 3.48), (6.4, 7.8, 1.05, 3.48), (10.0, 13.4, 0.12, 3.58), (15.0, 16.4, 1.05, 3.48),
     ], "HCRS_Drywall")
     _add_liner_u(mb, -12.26, -12.22, 18.16, 40.06, Z_L1 + 0.002, ZC, [
-        (19.6, 21.0, 1.05, 3.48), (23.4, 24.8, 1.05, 3.48), (27.2, 30.6, 0.12, 3.58), (32.8, 34.2, 1.05, 3.48), (36.8, 38.2, 1.05, 3.48),
+        (19.6, 21.0, 1.05, 3.48), (27.2, 30.6, 0.12, 3.58), (32.8, 34.2, 1.05, 3.48), (36.8, 38.2, 1.05, 3.48),
     ], "HCRS_Drywall")
     # North & South end nose, nose side walls, shoulders & step-out/mid-recess return liners (ZERO raw brick indoors!)
     _add_liner_v(mb, 45.74, 45.78, -7.84, 3.06, Z_L1 + 0.002, ZC, [(-7.2, -6.1, 1.05, 3.48), (-4.65, -2.90, 0.12, 3.58), (-1.90, -0.15, 0.12, 3.58), (1.3, 2.4, 1.05, 3.48)], "HCRS_Drywall")
@@ -140,13 +141,14 @@ def build_interior_l1(mb, mb_l2):
         mb.add_box(mu - 0.30, mu + 0.30, 33.74, 33.80, Z_L1 + 1.12, Z_L1 + 1.48, "HCRS_Charcoal")
         mb.add_quad((mu + 0.28, 33.805, Z_L1 + 1.14), (mu - 0.28, 33.805, Z_L1 + 1.14), (mu - 0.28, 33.805, Z_L1 + 1.46), (mu + 0.28, 33.805, Z_L1 + 1.46), "HCRS_Tex_CollabScreen")
         add_office_chair(mb, mu, 32.85, Z_L1 + 0.002, facing="+y", seat_mat="HCRS_FabricSlate")
-    # Center Lobby Honors Welcome Cluster (circular walnut table + 4 chairs + 2 grounded indoor planters!)
+    # Center Lobby Honors Welcome Cluster (circular walnut table + 4 chairs + 2 branching multi-leaf indoor plants!)
     add_seminar_pod(mb, -0.60, 37.60, Z_L1 + 0.002, radius=0.92, seat_mat="HCRS_FabricGold")
-    for pu in (1.70, 7.15):
-        mb.add_cyl(pu, 32.10, 0.26, Z_L1 + 0.002, Z_L1 + 0.54, "HCRS_Limestone", segs=14)
-        mb.add_cyl(pu, 32.10, 0.22, Z_L1 + 0.54, Z_L1 + 0.56, "HCRS_Mulch", segs=12)
-        mb.add_cyl(pu, 32.10, 0.03, Z_L1 + 0.56, Z_L1 + 1.18, "HCRS_Bark", segs=8)
-        mb.add_lathe(pu, 32.10, [(Z_L1+0.88, 0.06), (Z_L1+1.06, 0.34), (Z_L1+1.26, 0.30), (Z_L1+1.44, 0.04)], "HCRS_FoliageMid", segs=12, smooth=True)
+    for idx, pu in enumerate((1.70, 7.15), 1):
+        add_potted_indoor_plant(mb, pu, 32.10, Z_L1 + 0.002, seed=idx * 13)
+    # Continuous walnut Lobby baseboards cleanly flanking doors & feature wall!
+    mb.add_box(-1.58, 2.58, 31.182, 31.198, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-12.20, -4.22, 31.182, 31.198, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(7.55, 7.568, 31.20, 40.00, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
     # West Lobby Seating Alcove w/ Leather/Gold Sofas, Directory & Purdue Bell Tower Print!
     add_lounge_sofa(mb, -9.20, 35.80, Z_L1 + 0.002, length=2.80, facing="+x", cushion_mat="HCRS_FabricSlate")
     add_lounge_sofa(mb, -5.80, 38.60, Z_L1 + 0.002, length=2.40, facing="-y", cushion_mat="HCRS_FabricGold")
@@ -168,8 +170,25 @@ def build_interior_l1(mb, mb_l2):
     mb.add_box(-12.20, -11.65, 25.25, 26.00, Z_L1 + 0.442, ZC, "HCRS_Limestone")
     mb.add_box(-12.20, -11.65, 23.755, 25.245, Z_L1 + 1.38, ZC, "HCRS_Limestone")
     mb.add_box(-12.20, -11.98, 23.76, 25.24, Z_L1 + 0.442, Z_L1 + 1.375, "HCRS_Charcoal")
-    mb.add_box(-11.96, -11.74, 23.95, 25.05, Z_L1 + 0.46, Z_L1 + 0.68, "HCRS_FireGlow")  # Glowing hearth fire!
+    # Black cast-iron fireplace grate + 3 crossed dark firewood logs over sculpted glowing amber embers (0 white block!)
+    for gy in (23.92, 24.20, 24.50, 24.80, 25.08):
+        mb.add_box(-11.94, -11.68, gy - 0.015, gy + 0.015, Z_L1 + 0.48, Z_L1 + 0.51, "HCRS_CastIron")
+    for gx in (-11.90, -11.72):
+        for gy in (23.96, 25.04):
+            mb.add_box(gx - 0.016, gx + 0.016, gy - 0.016, gy + 0.016, Z_L1 + 0.442, Z_L1 + 0.478, "HCRS_CastIron")
+    for (eu, ev, er, eh) in [(-11.84, 24.25, 0.14, 0.06), (-11.82, 24.52, 0.17, 0.08), (-11.85, 24.78, 0.13, 0.06), (-11.78, 24.42, 0.10, 0.05)]:
+        mb.add_cyl(eu, ev, er, Z_L1 + 0.442, Z_L1 + 0.442 + eh, "HCRS_FireGlow", segs=10)
+    mb.add_cyl(-11.84, 23.96, 0.068, 25.04, Z_L1 + 0.58, "HCRS_Bark", segs=10, axis="y")   # Lower back log
+    mb.add_cyl(-11.74, 24.04, 0.062, 24.96, Z_L1 + 0.57, "HCRS_Bark", segs=10, axis="y")   # Lower front log
+    mb.add_cyl(-11.80, 24.14, 0.058, 24.88, Z_L1 + 0.69, "HCRS_Bark", segs=10, axis="y")   # Upper charred log
+    for fv in (24.30, 24.52, 24.72):
+        mb.add_lathe(-11.80, fv, [(Z_L1+0.55, 0.05), (Z_L1+0.68, 0.04), (Z_L1+0.82, 0.005)], "HCRS_FireGlow", segs=8, smooth=True)
     mb.add_box(-11.64, -11.42, 22.90, 26.10, Z_L1 + 1.46, Z_L1 + 1.58, "HCRS_Walnut")    # Walnut fireplace mantel!
+    # Reading Room walnut baseboards along South/North/West walls
+    mb.add_box(-12.20, -7.62, 18.192, 18.208, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-12.218, -12.202, 18.20, 22.78, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-12.218, -12.202, 26.22, 27.18, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-12.20, -4.22, 30.982, 30.998, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
     add_framed_art(mb, "+x", -11.64, 24.50, 2.65, 1.85, 1.25, "HCRS_Tex_ArtArch", frame_mat="HCRS_Walnut")
     # Fireside Lounge Cluster w/ Warm Woven Rug, Floor Lamp + Walnut Reading Table w/ 6 Chairs + Stocked Bookcase!
     mb.add_box(-10.40, -6.20, 21.40, 27.60, Z_L1 + 0.002, Z_L1 + 0.012, "HCRS_FabricGold")
@@ -220,12 +239,27 @@ def build_interior_l1(mb, mb_l2):
         mb.add_box(-5.5, 5.5, lv - 0.10, lv + 0.10, ZC - 0.14, ZC - 0.04, "HCRS_LightEmit")
 
     # =========================================================================
-    # 6. ZONE 4: 4-WALL SUBWAY-TILED 1F ADA RESTROOM (u = +7.62..+12.22, v = +2.02..+9.84 — 0 bisected window!)
+    # 6. ZONE 4: 4-WALL SUBWAY-TILED 1F ADA RESTROOM w/ DUAL-LEAF DRYWALL EXTERIOR FACES (0 tile bleed into Forum/Collab!)
     # =========================================================================
     mb.add_box(7.56, 7.72, 1.585, 2.015, Z_L1 + 0.002, ZC, "HCRS_Drywall")
-    _add_framed_door_u(mb, 7.56, 7.72, 2.02, 9.86, 7.60, 8.75, Z_L1 + 0.002, ZC, mat="HCRS_SubwayTile")
-    mb.add_box(7.725, 12.21, 2.02, 2.16, Z_L1 + 0.002, ZC, "HCRS_SubwayTile")
+    # West wall: outside leaf (7.56..7.638) = HCRS_Drywall facing Innovation Forum; inside leaf (7.642..7.72) = HCRS_SubwayTile!
+    mb.add_box(7.56, 7.638, 2.02, 7.595, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    mb.add_box(7.56, 7.638, 8.755, 9.86, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    mb.add_box(7.56, 7.638, 7.60, 8.75, Z_L1 + 2.38, ZC, "HCRS_Drywall")
+    mb.add_box(7.642, 7.72, 2.02, 7.595, Z_L1 + 0.002, ZC, "HCRS_SubwayTile")
+    mb.add_box(7.642, 7.72, 8.755, 9.86, Z_L1 + 0.002, ZC, "HCRS_SubwayTile")
+    mb.add_box(7.642, 7.72, 7.60, 8.75, Z_L1 + 2.38, ZC, "HCRS_SubwayTile")
+    mb.add_box(7.548, 7.732, 7.60, 7.66, Z_L1 + 0.002, Z_L1 + 2.378, "HCRS_Walnut")
+    mb.add_box(7.548, 7.732, 8.69, 8.75, Z_L1 + 0.002, Z_L1 + 2.378, "HCRS_Walnut")
+    mb.add_box(7.548, 7.732, 7.662, 8.688, Z_L1 + 2.31, Z_L1 + 2.378, "HCRS_Walnut")
+    # South wall: outside leaf (2.02..2.088) = HCRS_Drywall facing Collaboratory; inside leaf (2.092..2.16) = HCRS_SubwayTile!
+    mb.add_box(7.725, 12.21, 2.02, 2.088, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    mb.add_box(7.725, 12.21, 2.092, 2.16, Z_L1 + 0.002, ZC, "HCRS_SubwayTile")
     mb.add_box(7.725, 12.21, 9.74, 9.88, Z_L1 + 0.002, ZC, "HCRS_SubwayTile")
+    # Innovation Forum walnut baseboards along North, South & West drywall walls (0 overlap w/ doors!)
+    mb.add_box(-7.55, -2.02, 17.802, 17.818, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(0.62, 7.55, 17.802, 17.818, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(7.542, 7.558, 1.60, 7.58, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
     # West-wall floating granite vanity split cleanly around TWO genuine recessed hollow porcelain sinks + soap dispensers!
     vz0, vz1 = Z_L1 + 0.72, Z_L1 + 0.86
     vx0, vx1, sx_c, s1v, s2v, shx, shy = 7.74, 8.42, 8.10, 3.70, 5.05, 0.165, 0.25
@@ -267,9 +301,16 @@ def build_interior_l1(mb, mb_l2):
     # =========================================================================
     _add_framed_door_u(mb, 2.00, 2.18, -17.61, 1.38, -9.20, -7.80, Z_L1 + 0.002, ZC)
     _add_framed_door_v(mb, -17.80, -17.62, -7.55, 10.02, -3.40, -1.60, Z_L1 + 0.002, ZC)
-    # West: Active Learning Seminar Studio w/ Seminar Board CLEAR of doorway, Lectern & 4 Round Pods!
+    # West: Active Learning Seminar Studio w/ Seminar Board CLEAR of doorway, Articulated Lectern & 4 Round Pods!
     add_framed_art(mb, "-x", 1.99, -3.60, 2.15, 2.80, 1.55, "HCRS_Tex_SeminarBoard", frame_mat="HCRS_Walnut")
-    mb.add_box(0.45, 1.15, -5.20, -4.50, Z_L1 + 0.002, Z_L1 + 1.12, "HCRS_Walnut")  # Instructor lectern
+    add_lectern(mb, 0.85, -4.85, Z_L1 + 0.002, facing="-x")  # Articulated sloped walnut lectern w/ mic!
+    # Seminar Studio & Collaboratory walnut baseboards!
+    mb.add_box(1.982, 1.998, -17.60, -9.22, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(1.982, 1.998, -7.78, 1.38, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(2.182, 2.198, -17.60, -9.22, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(2.182, 2.198, -7.78, 1.38, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(2.20, 7.54, 1.382, 1.398, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(7.74, 12.20, 2.002, 2.018, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
     for (pu, pv) in [(-4.8, -13.2), (-1.2, -13.2), (-4.8, -4.2), (-1.2, -4.2)]:
         add_seminar_pod(mb, pu, pv, Z_L1 + 0.002, radius=0.88, seat_mat="HCRS_FabricTeal")
     # East: Computer Collaboratory w/ Dual Computing Islands & 8 Grounded Monitor Workstations (0 floating!)
@@ -292,10 +333,21 @@ def build_interior_l1(mb, mb_l2):
         mb.add_box(3.8, 10.4, lv - 0.10, lv + 0.10, ZC - 0.14, ZC - 0.04, "HCRS_LightEmit")
 
     # =========================================================================
-    # 8. ZONE 6: STEAM RESEARCH LAB (West) & FACULTY ADVISOR SUITES (East) (v = -31.0..-17.8)
+    # 8. ZONE 6: STEAM RESEARCH LAB (West) & FACULTY ADVISOR SUITES (East) (v = -32.25..-17.8)
     # =========================================================================
-    _add_framed_door_u(mb, 2.20, 2.38, -30.80, -17.82, -25.00, -23.60, Z_L1 + 0.002, ZC)
-    _add_framed_door_v(mb, -31.00, -30.82, -7.55, 12.20, 0.80, 3.20, Z_L1 + 0.002, ZC)
+    _add_framed_door_u(mb, 2.20, 2.38, -32.06, -17.82, -25.00, -23.60, Z_L1 + 0.002, ZC)
+    # Partition into Great Hall shifted to v=-32.25..-32.07 (on solid East brick pier -> 0 blocked glazing!) w/ TWO walnut doorways!
+    mb.add_box(-7.55, -1.60, -32.25, -32.07, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    mb.add_box( 0.80,  4.20, -32.25, -32.07, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    mb.add_box( 5.60, 12.20, -32.25, -32.07, Z_L1 + 0.002, ZC, "HCRS_Drywall")
+    for (da, db) in [(-1.60, 0.80), (4.20, 5.60)]:
+        mb.add_box(da + 0.004, db - 0.004, -32.25, -32.07, Z_L1 + 2.38, ZC, "HCRS_Drywall")
+        mb.add_box(da, da + 0.06, -32.262, -32.058, Z_L1 + 0.002, Z_L1 + 2.378, "HCRS_Walnut")
+        mb.add_box(db - 0.06, db, -32.262, -32.058, Z_L1 + 0.002, Z_L1 + 2.378, "HCRS_Walnut")
+        mb.add_box(da + 0.062, db - 0.062, -32.262, -32.058, Z_L1 + 2.31, Z_L1 + 2.378, "HCRS_Walnut")
+    mb.add_box(2.182, 2.198, -32.05, -25.02, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(2.182, 2.198, -23.58, -17.82, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-7.55, -1.62, -32.068, -32.052, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
     add_framed_art(mb, "-x", 2.19, -21.20, 2.15, 2.80, 1.55, "HCRS_Tex_SteamBoard", frame_mat="HCRS_AccentGold")
     # 2 Heavy Black-Epoxy STEAM Lab Island Benches w/ Articulated Microscopes & Open-Frame 3D Printers (0 cubes!)
     for bi, bv in enumerate((-27.2, -21.8)):
@@ -335,16 +387,21 @@ def build_interior_l1(mb, mb_l2):
         add_office_chair(mb, 7.80, fv - 0.92, Z_L1 + 0.002, facing="+y", seat_mat="HCRS_FabricTeal")
 
     # =========================================================================
-    # 9. ZONE 7: HONORS HALL / GREAT HALL COLLOQUIUM AUDITORIUM (v = -45.7..-31.0)
+    # 9. ZONE 7: HONORS HALL / GREAT HALL COLLOQUIUM AUDITORIUM (v = -45.7..-32.25)
     # =========================================================================
-    # Raised Oak Speaker Stage on South Wall (v = -45.4..-41.6) w/ Walnut Lectern & Giant Glowing Great Hall Screen!
+    # Raised Oak Speaker Stage on South Wall (v = -45.2..-41.6) w/ Articulated Walnut Lectern & Centered Great Hall Screen!
     mb.add_box(-2.60, 7.40, -45.20, -41.60, Z_L1 + 0.002, Z_L1 + 0.34, "HCRS_OakWood")
-    mb.add_box(1.90, 2.80, -42.60, -42.00, Z_L1 + 0.342, Z_L1 + 1.48, "HCRS_Walnut")  # Great Hall lectern!
-    # Glowing Great Hall Presentation Screen mounted on oak stage backdrop piers cleanly clear of South windows!
-    mb.add_box(-0.60, 5.40, -44.60, -44.45, Z_L1 + 0.342, ZC - 0.10, "HCRS_Walnut")
-    add_framed_art(mb, "+y", -44.44, 2.40, 2.45, 4.40, 2.35, "HCRS_Tex_GreatHallScreen", frame_mat="HCRS_AccentGold")
-    # 4 Rows x 8 Collegiate Colloquium Chairs (32 seats w/ wide center aisle!) + Paired Linear LED Chandeliers!
-    for rv in (-39.4, -37.2, -35.0, -32.8):
+    add_lectern(mb, 2.40, -42.30, Z_L1 + 0.342, facing="+y")  # Articulated sloped walnut lectern w/ gooseneck mic!
+    # Narrowed centered walnut stage backdrop (u=0.10..4.70) cleanly 0.60m clear of BOTH side South windows!
+    mb.add_box(0.10, 4.70, -44.60, -44.45, Z_L1 + 0.342, ZC - 0.10, "HCRS_Walnut")
+    add_framed_art(mb, "+y", -44.44, 2.40, 2.45, 4.10, 2.25, "HCRS_Tex_GreatHallScreen", frame_mat="HCRS_AccentGold")
+    # Great Hall walnut baseboards on South nose & side walls
+    mb.add_box(-3.018, -3.002, -45.70, -40.08, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(7.782, 7.798, -45.70, -42.22, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(-7.55, -3.06, -40.018, -40.002, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    mb.add_box(7.84, 12.20, -40.018, -40.002, Z_L1 + 0.002, Z_L1 + 0.11, "HCRS_Walnut")
+    # 4 Rows x 8 Collegiate Colloquium Chairs (32 seats w/ wide center aisle, shifted cleanly clear of v=-32.25 wall!)
+    for rv in (-39.8, -37.8, -35.8, -33.8):
         for cu in (-4.4, -3.2, -2.0, -0.8, 5.4, 6.6, 7.8, 9.0):
             add_office_chair(mb, cu, rv, Z_L1 + 0.002, facing="-y", seat_mat="HCRS_FabricGold" if int(abs(rv)) % 2 == 0 else "HCRS_FabricSlate")
     for lv in (-39.2, -34.6):
