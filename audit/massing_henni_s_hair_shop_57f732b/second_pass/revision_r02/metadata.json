@@ -1,0 +1,111 @@
+{
+  "building_id": "massing_henni_s_hair_shop_57f732b",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_henni_s_hair_shop_57f732b.blend",
+  "asset_bytes": 4326860,
+  "asset_sha256": "3fee19b4ee1f54e11769711baa72a2d167bddc8df62244bb4be391dfd8815f2f",
+  "blender_version": "5.3.1",
+  "all_17_gates_pass": true,
+  "renders": [
+    {
+      "file": "ext_01_se_storefront_hero.png",
+      "sec": 13.42
+    },
+    {
+      "file": "ext_02_ne_gable_blade_hero.png",
+      "sec": 15.53
+    },
+    {
+      "file": "ext_03_east_frontal.png",
+      "sec": 11.12
+    },
+    {
+      "file": "ext_04_north_alley_elevation.png",
+      "sec": 19.73
+    },
+    {
+      "file": "ext_05_south_party_oblique.png",
+      "sec": 14.07
+    },
+    {
+      "file": "ext_06_west_rear_oblique.png",
+      "sec": 23.7
+    },
+    {
+      "file": "ext_07_awning_truss_closeup.png",
+      "sec": 17.82
+    },
+    {
+      "file": "ext_08_blade_arch_ac_closeup.png",
+      "sec": 37.64
+    },
+    {
+      "file": "ext_09_aerial_topdown_roof.png",
+      "sec": 20.32
+    },
+    {
+      "file": "ext_10_aerial_ne_iso.png",
+      "sec": 24.32
+    },
+    {
+      "file": "int_01_f1_ne_waiting_lounge.png",
+      "sec": 34.03
+    },
+    {
+      "file": "int_02_f1_se_reception_retail.png",
+      "sec": 38.81
+    },
+    {
+      "file": "int_03_f1_salon_floor_west.png",
+      "sec": 28.68
+    },
+    {
+      "file": "int_04_f1_styling_stations.png",
+      "sec": 30.69
+    },
+    {
+      "file": "int_05_f1_backwash_color_bar.png",
+      "sec": 46.94
+    },
+    {
+      "file": "int_06_f1_ada_restroom_door.png",
+      "sec": 51.6
+    },
+    {
+      "file": "int_07_f1_ada_restroom_inside.png",
+      "sec": 49.62
+    },
+    {
+      "file": "int_08_f1_staircase_climbing.png",
+      "sec": 37.9
+    },
+    {
+      "file": "int_09_f2_stair_landing_rail.png",
+      "sec": 51.19
+    },
+    {
+      "file": "int_10_f2_east_living_office.png",
+      "sec": 54.71
+    },
+    {
+      "file": "int_11_f2_kitchen_dining_sky.png",
+      "sec": 58.0
+    },
+    {
+      "file": "int_12_f2_bedroom_and_bath.png",
+      "sec": 43.86
+    },
+    {
+      "file": "int_13_f2_nw_bath_shower.png",
+      "sec": 29.18
+    },
+    {
+      "file": "cut_01_floor1_salon.png",
+      "sec": 10.16
+    },
+    {
+      "file": "cut_02_floor2_loft.png",
+      "sec": 15.69
+    }
+  ]
+}

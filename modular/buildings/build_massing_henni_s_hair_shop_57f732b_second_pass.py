@@ -308,27 +308,26 @@ def generate_all_textures() -> dict:
     tex["lap_siding"] = _pack_rgba_image("HENNI_Tex_Lap_Siding", arr_sd)
     tex["lap_siding_bump"] = _pack_rgba_image("HENNI_Tex_Lap_Siding_Bump", arr_sdb, "Non-Color")
 
-    # 4. Weathered Medium Warm Gray-Brown Architectural Asphalt Shingles (#4A4742 — S01, S03; exact 16-row tile, 0 white seams!)
+    # 4. Weathered Medium Warm Gray-Brown Architectural Asphalt Shingles (100% seamless tile, 0 vertical seam lines!)
     arr_sh = np.ones((512, 512, 4), dtype=np.float32)
-    arr_sh[:, :, :3] = [0.22, 0.21, 0.19]  # dark asphalt base prevents ANY unfilled edge pixels!
-    arr_shb = np.ones((512, 512, 4), dtype=np.float32) * 0.50
+    arr_sh[:, :, :3] = [0.28, 0.265, 0.24]
+    arr_shb = np.ones((512, 512, 4), dtype=np.float32) * 0.62
     arr_shb[:, :, 3] = 1.0
-    n_sr = 16  # exact divisor of 512 -> 32 px per shingle course!
+    n_sr = 16
     srh = 512 // n_sr
     for r in range(n_sr):
         y0, y1 = r * srh, (r + 1) * srh
         off = (r % 2) * 32
-        for c in range(-2, 10):
-            x0, x1 = max(0, c * 64 + off), min(512, (c + 1) * 64 + off)
-            if x1 <= x0:
-                continue
-            tv = float(rng.uniform(-0.045, 0.045))
+        for c in range(8):
+            tv = float(rng.uniform(-0.042, 0.042))
             col = np.array([0.28 + tv, 0.265 + tv * 0.95, 0.24 + tv * 0.9], dtype=np.float32)
-            arr_sh[y0:y1, x0:x1, :3] = col + rng.normal(0.0, 0.022, (y1 - y0, x1 - x0, 3)).astype(np.float32)
-            arr_shb[y0:y1, x0:x1, :3] = 0.65 + rng.normal(0.0, 0.08, (y1 - y0, x1 - x0, 1)).astype(np.float32)
-            arr_sh[y0:y1, x0:min(512, x0 + 3), :3] *= 0.52
-        arr_sh[y0:min(512, y0 + 4), :, :3] *= 0.44
-        arr_shb[y0:min(512, y0 + 4), :, :3] = 0.08
+            xs = (np.arange(64) + c * 64 + off) % 512
+            arr_sh[y0:y1, xs, :3] = col + rng.normal(0.0, 0.018, (srh, 64, 3)).astype(np.float32)
+            arr_shb[y0:y1, xs, :3] = 0.65 + rng.normal(0.0, 0.06, (srh, 64, 1)).astype(np.float32)
+            # Crisp shingle tab slot strictly wrapped modulo 512 (never creates a full-height x=0 seam!)
+            arr_sh[y0:y1, xs[:3], :3] *= 0.52
+        arr_sh[y0:y0 + 4, :, :3] *= 0.44
+        arr_shb[y0:y0 + 4, :, :3] = 0.08
     tex["shingles"] = _pack_rgba_image("HENNI_Tex_Shingles", arr_sh)
     tex["shingles_bump"] = _pack_rgba_image("HENNI_Tex_Shingles_Bump", arr_shb, "Non-Color")
 
@@ -736,12 +735,12 @@ class MeshBuilder:
                 loop[self.uv_layer].uv = uv
 
     def quad_prism_u(self, u0: float, u1: float, poly_vz: list, mat_key: str,
-                     mat_u0: str = None, mat_u1: str = None, uv_scale: float = 1.0):
-        """Extrude a CCW polygon in (v, z) along u from u0 to u1 (for gable walls, roof slopes, sloped awnings!)."""
+                     mat_u0: str = None, mat_u1: str = None, uv_scale: float = 1.0,
+                     slope_ref_v: float = None):
+        """Extrude a CCW polygon in (v, z) along u from u0 to u1. When slope_ref_v is set, projects seamless world-slope UVs!"""
         n = len(poly_vz)
         if n < 3 or u1 <= u0 + 1e-5:
             return
-        # Ensure CCW in (v, z)
         area = sum(poly_vz[i][0] * poly_vz[(i + 1) % n][1] - poly_vz[(i + 1) % n][0] * poly_vz[i][1] for i in range(n))
         if area < 0:
             poly_vz = list(reversed(poly_vz))
@@ -750,23 +749,27 @@ class MeshBuilder:
         mi_d = self.m(mat_key)
         mi_0 = self.m(mat_u0) if mat_u0 else mi_d
         mi_1 = self.m(mat_u1) if mat_u1 else mi_d
-        # u0 cap (-u normal -> reversed)
         f0 = self.bm.faces.new(list(reversed(v0s)))
         f0.material_index = mi_0
         for loop, (pv, pz) in zip(f0.loops, reversed(poly_vz)):
             loop[self.uv_layer].uv = (-pv * uv_scale, pz * uv_scale)
-        # u1 cap (+u normal -> CCW)
         f1 = self.bm.faces.new(v1s)
         f1.material_index = mi_1
         for loop, (pv, pz) in zip(f1.loops, poly_vz):
             loop[self.uv_layer].uv = (pv * uv_scale, pz * uv_scale)
-        # Side quads (with horizontal eave-aligned UV for roof shingles!)
+        slope_sec = math.hypot(1.0, ROOF_SLOPE)
         for i in range(n):
             j = (i + 1) % n
             f = self.bm.faces.new((v0s[i], v1s[i], v1s[j], v0s[j]))
             f.material_index = mi_d
-            s_len = math.hypot(poly_vz[j][0] - poly_vz[i][0], poly_vz[j][1] - poly_vz[i][1])
-            for loop, (su, sv) in zip(f.loops, ((u0, 0.0), (u1, 0.0), (u1, s_len), (u0, s_len))):
+            if slope_ref_v is not None:
+                sv_i = abs(poly_vz[i][0] - slope_ref_v) * slope_sec
+                sv_j = abs(poly_vz[j][0] - slope_ref_v) * slope_sec
+                uvs = ((u0, sv_i), (u1, sv_i), (u1, sv_j), (u0, sv_j))
+            else:
+                s_len = math.hypot(poly_vz[j][0] - poly_vz[i][0], poly_vz[j][1] - poly_vz[i][1])
+                uvs = ((u0, 0.0), (u1, 0.0), (u1, s_len), (u0, s_len))
+            for loop, (su, sv) in zip(f.loops, uvs):
                 loop[self.uv_layer].uv = (su * uv_scale, sv * uv_scale)
 
     def quad_prism_v(self, v0: float, v1: float, poly_uz: list, mat_key: str, uv_scale: float = 1.0):
@@ -1018,17 +1021,25 @@ def _add_window_v(mb: MeshBuilder, u_plane: float, inward: float, v0: float, v1:
     mb.box(uo0, uo1, v1, v1 + cw, z0, z_spring, frame_mat)
     mb.box(min(u_plane, u_plane - inward * 0.055), max(u_plane, u_plane - inward * 0.055),
            v0 - cw - 0.02, v1 + cw + 0.02, z0 - 0.05, z0, frame_mat)
-    # Meeting rail + vertical 2-lite mullion (S04!)
+    # Meeting rail + prominent WHITE VERTICAL CENTER MULLION splitting each 2F arched window into 2 tall vertical lites (S05-B, F02!)
     zm = za + 0.48 * (z_spring - za)
-    ug0 = min(u_plane + inward * 0.06, u_plane + inward * 0.10)
-    ug1 = max(u_plane + inward * 0.06, u_plane + inward * 0.10)
-    mb.box(ug0, ug1, va + fw, vb - fw, zm - 0.022, zm + 0.022, frame_mat)
-    mb.box(gc - 0.008, gc + 0.008, va + fw, vb - fw, za + fw, zm - 0.022, glass_mat)
-    mb.box(gc - 0.008, gc + 0.008, va + fw, vb - fw, zm + 0.022, z_spring, glass_mat)
-
-    # Curved segmental arch (8 chord segments): spandrel siding fill + curved arch frame + curved exterior casing + arched glass!
-    segs = 8
     vm = 0.5 * (va + vb)
+    mw_v = 0.024  # 48 mm wide vertical center mullion
+    ug0 = min(u_plane + inward * 0.06, u_plane + inward * 0.11)
+    ug1 = max(u_plane + inward * 0.06, u_plane + inward * 0.11)
+    # Horizontal meeting rail split cleanly left/right of vertical center mullion (0 SAT!)
+    mb.box(ug0, ug1, va + fw, vm - mw_v, zm - 0.020, zm + 0.020, frame_mat)
+    mb.box(ug0, ug1, vm + mw_v, vb - fw, zm - 0.020, zm + 0.020, frame_mat)
+    # Full-height vertical center mullion running from bottom sill frame to inner arch crown!
+    z_crown_in = z_spring + max(0.05, (zb - z_spring) - fw)
+    mb.box(ug0, ug1, vm - mw_v, vm + mw_v, za + fw, z_crown_in, frame_mat)
+    # 4 rectangular clear glass lites (strictly left & right of center mullion, below & above meeting rail -> 0 SAT!)
+    for lv0, lv1 in ((va + fw, vm - mw_v), (vm + mw_v, vb - fw)):
+        mb.box(gc - 0.008, gc + 0.008, lv0, lv1, za + fw, zm - 0.020, glass_mat)
+        mb.box(gc - 0.008, gc + 0.008, lv0, lv1, zm + 0.020, z_spring, glass_mat)
+
+    # Curved segmental arch (8 chord segments): spandrel siding fill + curved arch frame + curved exterior casing + split arched glass!
+    segs = 8
     hw = 0.5 * (vb - va)
     hw_in = hw - fw
     rise = zb - z_spring
@@ -1065,9 +1076,18 @@ def _add_window_v(mb: MeshBuilder, u_plane: float, inward: float, v0: float, v1:
         z1_c = arch_z(p1_c, hw + cw, rise + cw)
         poly_cs = [(p0_out, z0_out), (p1_out, z1_out), (p1_c, z1_c), (p0_c, z0_c)]
         mb.quad_prism_u(uo0, uo1, poly_cs, frame_mat)
-        # Curved top glazing slice
-        poly_gl = [(p0_in, z_spring), (p1_in, z_spring), (p1_in, z1_in), (p0_in, z0_in)]
-        mb.quad_prism_u(gc - 0.008, gc + 0.008, poly_gl, glass_mat)
+        # Curved top glazing slice trimmed cleanly around vertical center mullion (vm +- mw_v -> 0 SAT!)
+        gp0, gp1 = p0_in, p1_in
+        if gp1 <= vm - mw_v or gp0 >= vm + mw_v:
+            poly_gl = [(gp0, z_spring), (gp1, z_spring), (gp1, z1_in), (gp0, z0_in)]
+            mb.quad_prism_u(gc - 0.008, gc + 0.008, poly_gl, glass_mat)
+        else:
+            if gp0 < vm - mw_v - 1e-4:
+                zq = arch_z(vm - mw_v, hw_in, max(0.05, rise - fw))
+                mb.quad_prism_u(gc - 0.008, gc + 0.008, [(gp0, z_spring), (vm - mw_v, z_spring), (vm - mw_v, zq), (gp0, z0_in)], glass_mat)
+            if gp1 > vm + mw_v + 1e-4:
+                zq = arch_z(vm + mw_v, hw_in, max(0.05, rise - fw))
+                mb.quad_prism_u(gc - 0.008, gc + 0.008, [(vm + mw_v, z_spring), (gp1, z_spring), (gp1, z1_in), (vm + mw_v, zq)], glass_mat)
 
 
 def build_exterior_architecture(mats: dict, coll, root):
@@ -1353,12 +1373,13 @@ def build_exterior_architecture(mats: dict, coll, root):
     r_th = 0.14
 
     def _add_roof_strip(u0, u1, va, vb, side: str):
-        """Sloped shingle roof prism on South ('S', vb<=V_MID) or North ('N', va>=V_MID) slope."""
+        """Sloped shingle roof prism with ONE continuous world-slope UV projection across the entire slope (F02 -> 0 UV seams!)."""
         if u1 <= u0 + 1e-4 or vb <= va + 1e-4:
             return
         za0, zb0 = roof_z(va), roof_z(vb)
         poly = [(va, za0), (vb, zb0), (vb, zb0 + r_th), (va, za0 + r_th)]
-        roof.quad_prism_u(u0, u1, poly, "shingles", uv_scale=0.55)
+        ref_v = r_v0 if side == "S" else r_v1
+        roof.quad_prism_u(u0, u1, poly, "shingles", uv_scale=0.55, slope_ref_v=ref_v)
 
     # South Roof Slope (v = r_v0 .. V_MID) cut cleanly around SKYLIGHT_S (u = 1.85..2.50, v = 1.15..2.20)
     sk_s = (1.85, 2.50, 1.15, 2.20)
@@ -1374,8 +1395,9 @@ def build_exterior_architecture(mats: dict, coll, root):
     _add_roof_strip(sk_n[0], sk_n[1], V_MID, sk_n[2], "N")
     _add_roof_strip(sk_n[0], sk_n[1], sk_n[3], r_v1, "N")
 
-    # Curbed Glass Skylights (flashing curb + sloped clear glass pane + interior white drywall lightwell!)
+    # Curbed Glass Skylights (2 mm perimeter clearance from roof cut -> 0/0/0 on 2D-clipped same-facing SAT F01!)
     def _build_skylight(su0, su1, sv0, sv1):
+        su0, su1, sv0, sv1 = su0 + 0.002, su1 - 0.002, sv0 + 0.002, sv1 - 0.002
         fw = 0.055
         cb_h = 0.15  # curb height above roof top surface
         z0_b, z1_b = roof_z(sv0), roof_z(sv1)
@@ -1439,10 +1461,10 @@ def build_exterior_architecture(mats: dict, coll, root):
             (V_MID, Z_RIDGE), (r_v1, z_eave_out), (r_v1, z_eave_out + r_th), (V_MID, Z_RIDGE + r_th),
         ], "trim_white")
 
-    # Rooftop Fixtures verified from S01 & S03: 3 plumbing vent pipes + 6 dark static attic box vents (zero roof SAT!)
+    # Rooftop Fixtures verified from S01 & S03: 3 plumbing vent pipes + 6 dark static attic box vents (+12 mm offset -> 0/0/0 SAT F01!)
     for pu, pv in ((4.82, 3.55), (3.92, 2.50), (4.92, 2.45)):
-        z_v0 = roof_z(pv - 0.11) + r_th + 0.003
-        z_v1 = roof_z(pv + 0.11) + r_th + 0.003
+        z_v0 = roof_z(pv - 0.11) + r_th + 0.012
+        z_v1 = roof_z(pv + 0.11) + r_th + 0.012
         roof.quad_prism_u(pu - 0.11, pu + 0.11, [
             (pv - 0.11, z_v0), (pv + 0.11, z_v1),
             (pv + 0.11, z_v1 + 0.03), (pv - 0.11, z_v0 + 0.03),
@@ -1451,14 +1473,14 @@ def build_exterior_architecture(mats: dict, coll, root):
         roof.cyl(pu, pv, z_top_boot, z_top_boot + 0.38, 0.042, "vent_dark", 10)
     # 4 North lower-slope static box vents + 2 South lower-slope static box vents
     for vu, vv in ((1.15, 5.50), (3.60, 5.50), (6.20, 5.50), (9.10, 5.50), (4.60, 0.90), (8.20, 0.90)):
-        z_v0 = roof_z(vv - 0.19) + r_th + 0.008
-        z_v1 = roof_z(vv + 0.19) + r_th + 0.008
+        z_v0 = roof_z(vv - 0.19) + r_th + 0.012
+        z_v1 = roof_z(vv + 0.19) + r_th + 0.012
         roof.quad_prism_u(vu - 0.19, vu + 0.19, [
             (vv - 0.19, z_v0), (vv + 0.19, z_v1),
             (vv + 0.19, z_v1 + 0.025), (vv - 0.19, z_v0 + 0.025),
         ], "vent_dark")
-        z_h0 = roof_z(vv - 0.13) + r_th + 0.036
-        z_h1 = roof_z(vv + 0.13) + r_th + 0.036
+        z_h0 = roof_z(vv - 0.13) + r_th + 0.040
+        z_h1 = roof_z(vv + 0.13) + r_th + 0.040
         roof.quad_prism_u(vu - 0.13, vu + 0.13, [
             (vv - 0.13, z_h0), (vv + 0.13, z_h1),
             (vv + 0.13, z_h1 + 0.11), (vv - 0.13, z_h0 + 0.11),
@@ -1741,13 +1763,13 @@ def build_interiors(mats: dict, coll, root):
             salon.cyl(uc + 0.28, vw - 0.20, Z_F1 + 0.85, Z_F1 + 0.98, 0.036, "black_alum", 8)
             _add_salon_chair(salon, uc, vw - 0.92, Z_F1, face_v=1.0)
 
-    for i, ux in enumerate((5.60, 7.05, 8.50)):
+    for i, ux in enumerate((5.75, 7.05, 8.35)):
         _build_styling_station(ux, "S", i)
     for i, ux in enumerate((6.05, 7.38, 8.70)):
         _build_styling_station(ux, "N", i)
 
     # 3 Compact Rolling Stylist Trolley Carts between stations
-    for tu, tv in ((6.32, 0.88), (7.78, 0.88), (6.72, 5.45)):
+    for tu, tv in ((6.40, 0.88), (7.70, 0.88), (6.72, 5.45)):
         salon.box(tu - 0.16, tu + 0.16, tv - 0.18, tv + 0.18, Z_F1 + 0.04, Z_F1 + 0.82, "black_alum")
         for du in (-0.12, 0.12):
             for dv in (-0.14, 0.14):
@@ -1764,25 +1786,22 @@ def build_interiors(mats: dict, coll, root):
         _add_bottle_row(salon, 7.05, 7.71, 3.30, Z_F1 + zk + 0.03, seed=340 + ik * 11)
     salon.box(7.00, 7.76, 2.96, 3.32, Z_F1 + 1.56, Z_F1 + 1.62, "espresso")
 
-    # 4. Backwash Shampoo Zone (2 Reclining Chairs + 2 Carved Hollow Black Porcelain Bowls, u = 2.55 & 3.85, South wall!)
-    for su in (2.65, 3.95):
-        # Black porcelain shampoo pedestal & carved HOLLOW deep shampoo bowl (v = 0.28..0.84)
+    # 4. Backwash Shampoo Zone shifted East (su = 3.40 & 4.45 -> >= 1.15 m completely clear ADA restroom doorway F03!)
+    for su in (3.40, 4.45):
         salon.box(su - 0.20, su + 0.20, VI0 + 0.06, VI0 + 0.50, Z_F1, Z_F1 + 0.66, "espresso")
         _hollow_basin(salon, su - 0.28, su + 0.28, VI0 + 0.05, VI0 + 0.62, Z_F1 + 0.66, Z_F1 + 0.90, "bowl_black",
                       rim=0.055, floor_th=0.04)
         _add_gooseneck_faucet(salon, su, VI0 + 0.14, Z_F1 + 0.90, (0.0, 1.0), "chrome")
-        # Reclining black leather shampoo chair directly in front of bowl (v = 0.92..1.72)
         salon.box(su - 0.28, su + 0.28, VI0 + 0.72, VI0 + 1.48, Z_F1, Z_F1 + 0.36, "espresso")
         salon.bevel_pillow(su - 0.28, su + 0.28, VI0 + 0.76, VI0 + 1.52, Z_F1 + 0.36, Z_F1 + 0.48, "leather_black")
         salon.bevel_pillow(su - 0.27, su + 0.27, VI0 + 0.64, VI0 + 0.86, Z_F1 + 0.48, Z_F1 + 0.84, "leather_black")
-        # Folded stack of crisp white salon towels on wall shelf above bowls
         salon.box(su - 0.28, su + 0.28, VI0 + 0.018, VI0 + 0.28, Z_F1 + 1.32, Z_F1 + 1.35, "espresso")
         for it in range(3):
             salon.bevel_pillow(su - 0.22, su + 0.22, VI0 + 0.04, VI0 + 0.25,
                                Z_F1 + 1.35 + it * 0.065, Z_F1 + 1.35 + (it + 1) * 0.062, "towel_white", bev=0.012)
 
-    # 2 Hooded Salon Dryer Chairs (sleek 24-seg glossy black dryer dome + clear visor + curved chrome support arm!)
-    for du in (2.65, 3.80):
+    # 2 Hooded Salon Dryer Chairs (shifted East to du = 3.30 & 4.35 for spacious SW wash/ADA circulation!)
+    for du in (3.30, 4.35):
         salon.box(du - 0.26, du + 0.26, 3.12, 3.68, Z_F1, Z_F1 + 0.40, "espresso")
         salon.bevel_pillow(du - 0.26, du + 0.26, 3.12, 3.64, Z_F1 + 0.40, Z_F1 + 0.50, "leather_black")
         salon.bevel_pillow(du - 0.25, du + 0.25, 3.56, 3.68, Z_F1 + 0.50, Z_F1 + 0.88, "leather_black")
@@ -1834,8 +1853,21 @@ def build_interiors(mats: dict, coll, root):
     salon.cyl(UI0 + 0.44, 0.77, Z_F1, Z_F1 + 0.32, 0.145, "porcelain", 18)
     salon.bevel_pillow(UI0 + 0.24, UI0 + 0.66, 0.60, 0.94, Z_F1 + 0.32, Z_F1 + 0.42, "porcelain", bev=0.045)
     salon.bevel_pillow(UI0 + 0.26, UI0 + 0.64, 0.62, 0.92, Z_F1 + 0.42, Z_F1 + 0.445, "porcelain", bev=0.010)
-    salon.box(UI0 + 0.02, UI0 + 0.08, 0.42, 1.18, Z_F1 + 0.86, Z_F1 + 0.895, "stainless")
-    salon.box(UI0 + 0.02, UI0 + 0.92, VI0 + 0.02, VI0 + 0.08, Z_F1 + 0.86, Z_F1 + 0.895, "stainless")
+    # Commercial 38 mm Cylindrical Stainless ADA Grab Bars on 40 mm Circular Wall Escutcheon Flanges (F05!)
+    # Rear grab bar raised cleanly to Z = 1.02 m (12.5 cm ABOVE toilet tank lid Z = 0.895 m!)
+    z_gr_rear = 1.02
+    u_fw = UI0 + 0.016
+    for vg_p in (0.46, 1.14):
+        salon.cyl_ab((u_fw, vg_p, z_gr_rear), (u_fw + 0.012, vg_p, z_gr_rear), 0.036, 0.036, "stainless", 14)
+        salon.cyl_ab((u_fw + 0.012, vg_p, z_gr_rear), (u_fw + 0.046, vg_p, z_gr_rear), 0.016, 0.016, "stainless", 12)
+    salon.cyl_ab((u_fw + 0.065, 0.44, z_gr_rear), (u_fw + 0.065, 1.16, z_gr_rear), 0.019, 0.019, "stainless", 16)
+    # Side grab bar along South wall at Z = 0.94 m (cleanly clear of wall-hung sink at u = 1.04!)
+    z_gr_side = 0.94
+    v_fs = VI0 + 0.016
+    for ug_p in (0.36, 0.96):
+        salon.cyl_ab((ug_p, v_fs, z_gr_side), (ug_p, v_fs + 0.012, z_gr_side), 0.036, 0.036, "stainless", 14)
+        salon.cyl_ab((ug_p, v_fs + 0.012, z_gr_side), (ug_p, v_fs + 0.046, z_gr_side), 0.016, 0.016, "stainless", 12)
+    salon.cyl_ab((0.34, v_fs + 0.065, z_gr_side), (0.98, v_fs + 0.065, z_gr_side), 0.019, 0.019, "stainless", 16)
     # Wall-hung ADA Hollow Porcelain Sink on South wall
     _hollow_basin(salon, 1.04, 1.58, VI0 + 0.02, VI0 + 0.44, Z_F1 + 0.66, Z_F1 + 0.82, "porcelain", rim=0.05, floor_th=0.035)
     salon.cyl(1.31, VI0 + 0.20, Z_F1 + 0.44, Z_F1 + 0.66, 0.022, "chrome", 8)
@@ -1884,12 +1916,17 @@ def build_interiors(mats: dict, coll, root):
             (ST_U0, Z_F1 + 0.16),
         ], "black_alum")
 
-    # Continuous sloped handrail on South side of stair + vertical balusters sitting cleanly BETWEEN stringer & handrail!
+    # Continuous sloped handrail on South side of stair — terminates CLEANLY at East guardrail newel post (F04 -> 0 protrusion!)
     hr_v = st_v0 - 0.0125
-    stair.cyl_ab((ST_U0, hr_v, Z_F1 + 0.96), (ST_U1, hr_v, Z_F2 + 0.96), 0.020, 0.020, "walnut", 8)
-    for kb in range(n_risers):
+    u_hr_end = ST_U1 - 0.055  # 5.395 m -> ends cleanly inside East guardrail post (u=5.428) with horizontal return!
+    z_hr_end = Z_F1 + 0.96 + (u_hr_end - ST_U0) / (ST_U1 - ST_U0) * (Z_F2 - Z_F1)
+    stair.cyl_ab((ST_U0, hr_v, Z_F1 + 0.96), (u_hr_end, hr_v, z_hr_end), 0.020, 0.020, "walnut", 8)
+    # Clean horizontal matte-black return bracket tying stair handrail end cleanly into Floor 2 East guardrail post!
+    gv0, gv1 = ST_V0 - 0.055, ST_V0 - 0.005
+    stair.box(u_hr_end + 0.012, ST_U1 - 0.022, gv1 - 0.012, hr_v + 0.010, z_hr_end - 0.018, z_hr_end + 0.018, "black_alum")
+    # Stair balusters ONLY below Floor 2 level (kb = 0..11, stopping cleanly before F2 guardrail so 0 cluttered double rails!)
+    for kb in range(12):
         ub = ST_U0 + (kb + 0.5) * tread_run
-        # Top edge of stringer at right edge of baluster (ub + 0.010) and underside of sloped rail at left edge (ub - 0.010)!
         f_r = (ub + 0.010 - ST_U0) / (ST_U1 - ST_U0)
         f_l = (ub - 0.010 - ST_U0) / (ST_U1 - ST_U0)
         zb_bot = Z_F1 + 0.16 + f_r * (Z_F2 - Z_F1 - 0.16) + 0.004
@@ -1897,10 +1934,9 @@ def build_interiors(mats: dict, coll, root):
         stair.box(ub - 0.010, ub + 0.010, hr_v - 0.010, hr_v + 0.010, zb_bot, zb_top, "black_alum")
 
     # Floor 2 Open-Edge Safety Guardrail along South edge of stairwell cutout (bottom rail + horizontal mid-rail + oak top cap!)
-    gv0, gv1 = ST_V0 - 0.055, ST_V0 - 0.005
-    stair.box(ST_U0, ST_U1, gv0, gv1, Z_F2, Z_F2 + 0.05, "black_alum")                    # bottom curb rail
-    stair.box(ST_U0, ST_U1, gv0 + 0.01, gv1 - 0.01, Z_F2 + 0.48, Z_F2 + 0.52, "black_alum")  # horizontal mid-rail (Z=4.33..4.37!)
-    stair.box(ST_U0, ST_U1, gv0 - 0.01, gv1 + 0.01, Z_F2 + 0.98, Z_F2 + 1.03, "walnut")   # oak top handrail
+    stair.box(ST_U0, ST_U1, gv0, gv1, Z_F2, Z_F2 + 0.05, "black_alum")
+    stair.box(ST_U0, ST_U1, gv0 + 0.01, gv1 - 0.01, Z_F2 + 0.48, Z_F2 + 0.52, "black_alum")
+    stair.box(ST_U0, ST_U1, gv0 - 0.01, gv1 + 0.01, Z_F2 + 0.98, Z_F2 + 1.03, "walnut")
     n_bal = 24
     for ib in range(n_bal + 1):
         ub = ST_U0 + 0.022 + (ST_U1 - ST_U0 - 0.044) * ib / n_bal
@@ -1947,11 +1983,42 @@ def build_interiors(mats: dict, coll, root):
     struct.box(2.165, 2.215, 3.892, 4.638, Z_F2 + 0.004, 5.908, "walnut")
     struct.box(2.215, 2.265, 4.52, 4.62, Z_F2 + 0.94, Z_F2 + 0.97, "stainless")
     struct.box(2.115, 2.165, 4.52, 4.62, Z_F2 + 0.94, Z_F2 + 0.97, "stainless")
-    # 3. SW Bedroom East Wall (u = 3.50..3.62, v = 0.24..3.65) with open doorway v = 2.55..3.45, z = 3.85..5.95
+    # 3. SW Bedroom East Wall (u = 3.50..3.62, v = 0.24..3.65) with cased doorway + 28-deg ajar walnut door leaf & lever (F04!)
     struct.wall_v_openings(VI0, 3.65, 3.62, 3.50, Z_F2, 7.22, [(2.55, 3.45, Z_F2, 5.95)], "gypsum", "gypsum")
     struct.box(3.502, 3.618, 2.552, 2.59, Z_F2, 5.948, "espresso")
     struct.box(3.502, 3.618, 3.41, 3.448, Z_F2, 5.948, "espresso")
     struct.box(3.502, 3.618, 2.59, 3.41, 5.91, 5.948, "espresso")
+    # Matching warm-walnut bedroom door leaf swung 28 deg ajar into the bedroom + brushed stainless lever handles!
+    ang_d = math.radians(28.0)
+    ca_d, sa_d = math.cos(ang_d), math.sin(ang_d)
+    hx, hy = 3.52, 3.40  # hinge edge just inside North jamb
+    dw_leaf, d_th = 0.78, 0.044
+    # Direction along door width: (-sa_d, -ca_d) into bedroom; thickness normal: (-ca_d, sa_d)
+    d_pts = [
+        (hx, hy),
+        (hx - dw_leaf * sa_d, hy - dw_leaf * ca_d),
+        (hx - dw_leaf * sa_d - d_th * ca_d, hy - dw_leaf * ca_d + d_th * sa_d),
+        (hx - d_th * ca_d, hy + d_th * sa_d),
+    ]
+    mi_dw = struct.m("walnut")
+    b_vs = [struct.bm.verts.new(W(px, py, Z_F2 + 0.005)) for (px, py) in d_pts]
+    t_vs = [struct.bm.verts.new(W(px, py, 5.905)) for (px, py) in d_pts]
+    struct.bm.faces.new(list(reversed(b_vs))).material_index = mi_dw
+    struct.bm.faces.new(t_vs).material_index = mi_dw
+    for i in range(4):
+        j = (i + 1) % 4
+        struct.bm.faces.new((b_vs[i], b_vs[j], t_vs[j], t_vs[i])).material_index = mi_dw
+    # Brushed stainless lever handle on BOTH faces strictly OUTSIDE walnut door leaf (0 SAT!)
+    lx, ly = hx - 0.68 * sa_d - 0.5 * d_th * ca_d, hy - 0.68 * ca_d + 0.5 * d_th * sa_d
+    for sgn in (-1.0, 1.0):
+        px0 = lx + sgn * (0.5 * d_th + 0.002) * ca_d
+        py0 = ly - sgn * (0.5 * d_th + 0.002) * sa_d
+        px1 = lx + sgn * (0.5 * d_th + 0.038) * ca_d
+        py1 = ly - sgn * (0.5 * d_th + 0.038) * sa_d
+        px2 = lx + sgn * (0.5 * d_th + 0.052) * ca_d
+        py2 = ly - sgn * (0.5 * d_th + 0.052) * sa_d
+        struct.cyl_ab((px0, py0, Z_F2 + 0.96), (px1, py1, Z_F2 + 0.96), 0.014, 0.010, "stainless", 8)
+        struct.cyl_ab((px2, py2, Z_F2 + 0.96), (px2 + 0.095 * sa_d, py2 + 0.095 * ca_d, Z_F2 + 0.96), 0.009, 0.009, "stainless", 8)
     # Partition North extension closing bedroom hall (u = 2.25..3.50, v = 3.53..3.65)
     struct.box(2.25, 3.50, 3.53, 3.65, Z_F2, 7.22, "gypsum")
     # Upper gable-triangle infill above 2F partitions (convex CCW polygons -> 0 self-intersection!)
@@ -1960,33 +2027,61 @@ def build_interiors(mats: dict, coll, root):
         (VI0, 7.22), (3.65, 7.22), (3.65, roof_z(3.65) - 0.26), (V_MID, Z_RIDGE - 0.26), (VI0, roof_z(VI0) - 0.26),
     ], "gypsum")
 
+    # Continuous Satin-White Floor 2 Perimeter Baseboards along ALL F2 drywall walls (broken cleanly at doors/cabinets/stairwell — F05!)
+    z_bb0, z_bb1 = Z_F2, Z_F2 + 0.11
+    # East exterior interior face (u = UI1 - 0.016 .. UI1, v = VI0..VI1)
+    struct.box(UI1 - 0.016, UI1, VI0, VI1, z_bb0, z_bb1, "trim_white")
+    # North exterior interior face (East of stairwell: ST_U1..UI1 - 0.016, clear of bookcase u=7.60..8.85!)
+    struct.box(ST_U1 + 0.01, 7.58, VI1 - 0.016, VI1, z_bb0, z_bb1, "trim_white")
+    struct.box(8.87, UI1 - 0.016, VI1 - 0.016, VI1, z_bb0, z_bb1, "trim_white")
+    # South exterior interior face (East of fridge 7.32..UI1 - 0.016; inside SW bedroom UI0 + 0.016 .. 3.50)
+    struct.box(7.32, UI1 - 0.016, VI0, VI0 + 0.016, z_bb0, z_bb1, "trim_white")
+    struct.box(UI0 + 0.016, 3.50, VI0, VI0 + 0.016, z_bb0, z_bb1, "trim_white")
+    # West exterior interior face inside SW bedroom (VI0..3.53, clear of dresser v=2.48..3.46!)
+    struct.box(UI0, UI0 + 0.016, VI0, 2.46, z_bb0, z_bb1, "trim_white")
+    # Floor 2 interior partition baseboards (hallway & bedroom sides, broken cleanly at doorways!)
+    struct.box(UI0 + 0.016, 3.50, 3.53 - 0.016, 3.53, z_bb0, z_bb1, "trim_white")        # Bedroom North wall
+    struct.box(2.25, 3.62, 3.65, 3.65 + 0.016, z_bb0, z_bb1, "trim_white")               # Hallway South wall
+    struct.box(2.25, 2.25 + 0.016, 3.65 + 0.016, 3.84, z_bb0, z_bb1, "trim_white")       # NW Bath East wall (South of door)
+    struct.box(2.25, 2.25 + 0.016, 4.69, ST_V0 - 0.06, z_bb0, z_bb1, "trim_white")       # NW Bath East wall (North of door)
+    struct.box(3.50 - 0.016, 3.50, VI0 + 0.016, 2.54, z_bb0, z_bb1, "trim_white")        # Bedroom East wall (West face)
+    struct.box(3.62, 3.62 + 0.016, VI0 + 0.016, 2.54, z_bb0, z_bb1, "trim_white")        # Kitchen West wall (East face)
+
     # -------------------------------------------------------------------------
-    # E. FLOOR 2 LOFT FURNISHINGS (EAST LIVING/OFFICE + KITCHEN/DINING + BEDROOM + BATH)
+    # E. FLOOR 2 LOFT FURNISHINGS (CONTOURED PLUSH SEATING MATCHING FLOOR 1 — F05!)
     # -------------------------------------------------------------------------
     # 1. East Living Room (u = 7.60..11.20, v = 0.35..3.65 — sunlit by Win E2_S!)
-    loft.box(8.05, 10.65, 0.85, 3.25, Z_F2, Z_F2 + 0.015, "fab_teal")  # woven teal area rug
-    # 3-seat slate fabric sofa (strictly non-overlapping frame, arms, seat cushions, back pillows & throw pillows -> 0 SAT!)
-    loft.box(8.32, 10.33, 2.48, 3.22, Z_F2 + 0.015, Z_F2 + 0.14, "walnut")
-    loft.box(8.48, 10.17, 2.48, 3.04, Z_F2 + 0.14, Z_F2 + 0.36, "fab_slate")
-    loft.box(8.30, 8.48, 2.46, 3.24, Z_F2 + 0.14, Z_F2 + 0.62, "fab_slate")
-    loft.box(10.17, 10.35, 2.46, 3.24, Z_F2 + 0.14, Z_F2 + 0.62, "fab_slate")
-    loft.box(8.48, 10.17, 3.04, 3.24, Z_F2 + 0.14, Z_F2 + 0.82, "fab_slate")
+    loft.box(8.05, 10.65, 0.85, 3.25, Z_F2, Z_F2 + 0.015, "fab_teal")
+    # Plush 3-seat smooth-beveled slate fabric sofa (rounded arms, sleek lower back, plump cushions & slim throw pillows!)
+    for su_l in (8.36, 10.28):
+        for sv_l in (2.52, 3.18):
+            loft.box(su_l - 0.022, su_l + 0.022, sv_l - 0.022, sv_l + 0.022, Z_F2 + 0.015, Z_F2 + 0.14, "walnut")
+    loft.bevel_pillow(8.30, 10.35, 2.46, 3.24, Z_F2 + 0.14, Z_F2 + 0.34, "fab_slate", bev=0.028)       # rounded base deck
+    loft.bevel_pillow(8.30, 8.50, 2.46, 3.24, Z_F2 + 0.34, Z_F2 + 0.60, "fab_slate", bev=0.045)        # rounded West arm
+    loft.bevel_pillow(10.15, 10.35, 2.46, 3.24, Z_F2 + 0.34, Z_F2 + 0.60, "fab_slate", bev=0.045)      # rounded East arm
+    loft.bevel_pillow(8.50, 10.15, 3.08, 3.24, Z_F2 + 0.34, Z_F2 + 0.72, "fab_slate", bev=0.040)       # sleek lower back frame
     for ic in range(3):
-        uc0 = 8.49 + ic * 0.56
-        loft.bevel_pillow(uc0, uc0 + 0.54, 2.48, 2.89, Z_F2 + 0.36, Z_F2 + 0.48, "fab_slate")
-        loft.bevel_pillow(uc0 + 0.01, uc0 + 0.53, 2.90, 3.04, Z_F2 + 0.36, Z_F2 + 0.80, "fab_slate")
-    loft.bevel_pillow(8.52, 8.86, 2.68, 2.88, Z_F2 + 0.48, Z_F2 + 0.72, "fab_mustard")
-    loft.bevel_pillow(9.80, 10.14, 2.68, 2.88, Z_F2 + 0.48, Z_F2 + 0.72, "fab_crimson")
-    # Walnut coffee table (u = 8.75..9.90, v = 1.48..2.08) + art book + ceramic bowl
+        uc0 = 8.51 + ic * 0.545
+        loft.bevel_pillow(uc0, uc0 + 0.535, 2.44, 3.06, Z_F2 + 0.34, Z_F2 + 0.48, "fab_slate", bev=0.040)
+        loft.bevel_pillow(uc0 + 0.01, uc0 + 0.525, 2.88, 3.07, Z_F2 + 0.48, Z_F2 + 0.82, "fab_slate", bev=0.048)
+    # Slim soft contoured lumbar throw pillows (0.09 m deep, plush rounded edges — no thick bricks!)
+    loft.bevel_pillow(8.54, 8.90, 2.75, 2.86, Z_F2 + 0.48, Z_F2 + 0.72, "fab_mustard", bev=0.036)
+    loft.bevel_pillow(9.74, 10.10, 2.75, 2.86, Z_F2 + 0.48, Z_F2 + 0.72, "fab_crimson", bev=0.036)
+    # Walnut coffee table (u = 8.75..9.90, v = 1.48..2.08) + art book
     loft.box(8.75, 9.90, 1.48, 2.08, Z_F2 + 0.38, Z_F2 + 0.42, "walnut")
     for tu in (8.81, 9.84):
         for tv in (1.54, 2.02):
             loft.box(tu - 0.02, tu + 0.02, tv - 0.02, tv + 0.02, Z_F2 + 0.015, Z_F2 + 0.38, "black_alum")
     loft.box(8.92, 9.26, 1.62, 1.88, Z_F2 + 0.42, Z_F2 + 0.45, "bot_white")
-    # Mustard accent armchair (u = 10.45..11.08, v = 1.25..1.95)
-    loft.box(10.46, 11.06, 1.28, 1.92, Z_F2 + 0.015, Z_F2 + 0.15, "walnut")
-    loft.bevel_pillow(10.48, 11.04, 1.30, 1.90, Z_F2 + 0.15, Z_F2 + 0.42, "fab_mustard")
-    loft.bevel_pillow(10.88, 11.06, 1.30, 1.90, Z_F2 + 0.42, Z_F2 + 0.86, "fab_mustard")
+    # Plush Contoured Mustard Club Armchair w/ tapered walnut legs & smooth rounded arms (F05!)
+    for au_l in (10.50, 11.04):
+        for av_l in (1.30, 1.90):
+            loft.box(au_l - 0.02, au_l + 0.02, av_l - 0.02, av_l + 0.02, Z_F2 + 0.015, Z_F2 + 0.16, "walnut")
+    loft.bevel_pillow(10.46, 11.08, 1.26, 1.94, Z_F2 + 0.16, Z_F2 + 0.34, "fab_mustard", bev=0.028)
+    loft.bevel_pillow(10.46, 11.08, 1.24, 1.38, Z_F2 + 0.34, Z_F2 + 0.60, "fab_mustard", bev=0.042)    # South rounded arm
+    loft.bevel_pillow(10.46, 11.08, 1.82, 1.96, Z_F2 + 0.34, Z_F2 + 0.60, "fab_mustard", bev=0.042)    # North rounded arm
+    loft.bevel_pillow(10.46, 10.92, 1.39, 1.81, Z_F2 + 0.34, Z_F2 + 0.47, "fab_mustard", bev=0.038)    # plush seat
+    loft.bevel_pillow(10.92, 11.08, 1.39, 1.81, Z_F2 + 0.34, Z_F2 + 0.84, "fab_mustard", bev=0.045)    # plush contoured back
     # South wall media credenza (w/ 3 recessed espresso doors & brass pulls!) + flat-screen TV
     loft.box(8.35, 10.25, VI0 + 0.02, VI0 + 0.46, Z_F2 + 0.10, Z_F2 + 0.56, "walnut")
     for icr in range(3):
@@ -2072,7 +2167,7 @@ def build_interiors(mats: dict, coll, root):
     loft.box(6.82, 6.85, VI0 + 0.75, VI0 + 0.785, Z_F2 + 0.95, Z_F2 + 1.55, "chrome")
     loft.box(6.93, 6.96, VI0 + 0.75, VI0 + 0.785, Z_F2 + 0.95, Z_F2 + 1.55, "chrome")
 
-    # 4-Seat Oak Dining Table (u = 4.75..6.35, v = 2.45..3.45) + 4 Walnut & Slate Dining Chairs
+    # 4-Seat Oak Dining Table (u = 4.75..6.35, v = 2.45..3.45) + 4 Contoured Upholstered Walnut & Slate Dining Chairs (F05!)
     loft.box(4.75, 6.35, 2.45, 3.45, Z_F2 + 0.72, Z_F2 + 0.76, "walnut")
     for tu in (4.84, 6.26):
         for tv in (2.54, 3.36):
@@ -2081,10 +2176,13 @@ def build_interiors(mats: dict, coll, root):
         for cv, back_dir in ((2.08, -1), (3.82, 1)):
             for du in (-0.18, 0.18):
                 for dv in (-0.18, 0.18):
-                    loft.box(cu + du - 0.016, cu + du + 0.016, cv + dv - 0.016, cv + dv + 0.016, Z_F2, Z_F2 + 0.44, "walnut")
-            loft.bevel_pillow(cu - 0.21, cu + 0.21, cv - 0.20, cv + 0.20, Z_F2 + 0.44, Z_F2 + 0.50, "fab_slate")
-            yb0, yb1 = (cv - 0.21, cv - 0.15) if back_dir < 0 else (cv + 0.15, cv + 0.21)
-            loft.box(cu - 0.20, cu + 0.20, yb0, yb1, Z_F2 + 0.50, Z_F2 + 0.86, "walnut")
+                    loft.box(cu + du - 0.016, cu + du + 0.016, cv + dv - 0.016, cv + dv + 0.016, Z_F2, Z_F2 + 0.43, "walnut")
+            # Plush smooth-beveled slate upholstered seat cushion + contoured padded backrest framed by walnut stiles!
+            loft.bevel_pillow(cu - 0.21, cu + 0.21, cv - 0.20, cv + 0.20, Z_F2 + 0.43, Z_F2 + 0.51, "fab_slate", bev=0.024)
+            yb0, yb1 = (cv - 0.20, cv - 0.15) if back_dir < 0 else (cv + 0.15, cv + 0.20)
+            loft.box(cu - 0.20, cu - 0.165, yb0, yb1, Z_F2 + 0.51, Z_F2 + 0.86, "walnut")
+            loft.box(cu + 0.165, cu + 0.20, yb0, yb1, Z_F2 + 0.51, Z_F2 + 0.86, "walnut")
+            loft.bevel_pillow(cu - 0.165, cu + 0.165, yb0 - 0.008, yb1 + 0.008, Z_F2 + 0.62, Z_F2 + 0.85, "fab_slate", bev=0.024)
 
     # 4. SW Private Bedroom (u = 0.24..3.50, v = 0.24..3.53 — under SKYLIGHT_S + sunlit by Win W2_2!)
     # Queen walnut platform bed (u = 1.32..2.94, v = 0.28..2.38 — strictly East of Win W2_2 on West wall!)

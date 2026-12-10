@@ -1,0 +1,73 @@
+{
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_henni_s_hair_shop_57f732b.blend",
+  "asset_bytes": 4326860,
+  "asset_sha256": "3fee19b4ee1f54e11769711baa72a2d167bddc8df62244bb4be391dfd8815f2f",
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_ok": true,
+    "collection_ok": true,
+    "root_ok": true,
+    "stray_cameras": 0,
+    "stray_fonts": 0,
+    "stray_curves": 0,
+    "stray_libraries": 0,
+    "unparented_objects": [],
+    "visible_area_lights": [],
+    "object_count": 23,
+    "mesh_count": 9,
+    "light_count": 13,
+    "total_verts": 24216,
+    "total_polys": 18979,
+    "bounds_world": {
+      "x": [
+        462.0975,
+        475.7145
+      ],
+      "y": [
+        -309.9017,
+        -302.4826
+      ],
+      "z": [
+        0.0,
+        9.6384
+      ]
+    },
+    "z_min_zero_ok": true,
+    "packed_images": "23/23",
+    "unpacked_images": [],
+    "tmp_image_paths": [],
+    "flat_2node_shaders": [],
+    "object_coord_texbrick": []
+  },
+  "gates": {
+    "sat_4mm": {
+      "cross_object": 0,
+      "intra_cross_island": 0,
+      "intra_same_island": 0,
+      "samples": []
+    },
+    "sat_6mm": {
+      "cross_object": 0,
+      "intra_cross_island": 0,
+      "intra_same_island": 0
+    },
+    "inverted_closed_shells": 0,
+    "inverted_samples": [],
+    "non_manifold_edges": 0,
+    "smooth_90_edges": 0,
+    "floating_islands_18mm": 0,
+    "floating_samples": [],
+    "blocked_exterior_glazing": 0,
+    "blocked_glazing_samples": [],
+    "mirrored_signage_uvs": 0,
+    "mirrored_uv_samples": [],
+    "sky_leaks": 0,
+    "sky_leak_samples": [],
+    "stair_ceiling_blocks": 0,
+    "stair_block_samples": [],
+    "stair_starter_grounded": true,
+    "stair_guardrail_misses": 0
+  },
+  "all_17_gates_pass": true,
+  "audit_seconds": 0.75
+}
