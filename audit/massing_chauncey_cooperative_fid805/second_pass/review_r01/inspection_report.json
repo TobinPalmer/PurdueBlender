@@ -1,0 +1,620 @@
+{
+  "building_id": "massing_chauncey_cooperative_fid805",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_chauncey_cooperative_fid805.blend",
+  "asset_sha256": "b59ce854228c689e8dc438d4c53145f3817a2d51c832dff79d3ed14e09e03c01",
+  "file_size_bytes": 1424021,
+  "blender_version": "5.3.1",
+  "elapsed_audit_s": 2.57,
+  "contract": {
+    "scene_name": "Building_massing_chauncey_cooperative_fid805",
+    "sole_collection_ok": true,
+    "root_name": "AssetRoot_massing_chauncey_cooperative_fid805",
+    "root_ok": true,
+    "root_custom_props": {},
+    "object_count": 35,
+    "mesh_count": 15,
+    "light_count": 19,
+    "total_verts": 30752,
+    "total_polys": 26842,
+    "non_manifold_edges": 0,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "CC_Chapter_Mural",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "//textures/CC_Chapter_Mural.png",
+        "packed_filepaths": [
+          "//textures/CC_Chapter_Mural.png"
+        ]
+      },
+      {
+        "name": "CC_Column_215",
+        "size": [
+          256,
+          640
+        ],
+        "filepath": "//textures/CC_Column_215.png",
+        "packed_filepaths": [
+          "//textures/CC_Column_215.png"
+        ]
+      },
+      {
+        "name": "CC_FRUP_Poster_Purdue",
+        "size": [
+          512,
+          640
+        ],
+        "filepath": "//textures/CC_FRUP_Poster_Purdue.png",
+        "packed_filepaths": [
+          "//textures/CC_FRUP_Poster_Purdue.png"
+        ]
+      },
+      {
+        "name": "CC_House_Composite",
+        "size": [
+          640,
+          512
+        ],
+        "filepath": "//textures/CC_House_Composite.png",
+        "packed_filepaths": [
+          "//textures/CC_House_Composite.png"
+        ]
+      },
+      {
+        "name": "CC_House_Jobs_Board",
+        "size": [
+          640,
+          480
+        ],
+        "filepath": "//textures/CC_House_Jobs_Board.png",
+        "packed_filepaths": [
+          "//textures/CC_House_Jobs_Board.png"
+        ]
+      },
+      {
+        "name": "CC_Lawn_Sign",
+        "size": [
+          1024,
+          640
+        ],
+        "filepath": "//textures/CC_Lawn_Sign.png",
+        "packed_filepaths": [
+          "//textures/CC_Lawn_Sign.png"
+        ]
+      },
+      {
+        "name": "CC_Porch_Pediment",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "//textures/CC_Porch_Pediment.png",
+        "packed_filepaths": [
+          "//textures/CC_Porch_Pediment.png"
+        ]
+      },
+      {
+        "name": "CC_TV_Screen",
+        "size": [
+          640,
+          384
+        ],
+        "filepath": "//textures/CC_TV_Screen.png",
+        "packed_filepaths": [
+          "//textures/CC_TV_Screen.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": [],
+    "mesh_summary": [
+      {
+        "name": "CC_Ext_Clapboard_Shell",
+        "verts": 3006,
+        "polys": 2261,
+        "bounds_min": [
+          -11.95,
+          -6.41,
+          0.72
+        ],
+        "bounds_max": [
+          7.77,
+          3.42,
+          12.1
+        ]
+      },
+      {
+        "name": "CC_Ext_Foundation_Site",
+        "verts": 184,
+        "polys": 138,
+        "bounds_min": [
+          -11.95,
+          -6.41,
+          0.0
+        ],
+        "bounds_max": [
+          12.4,
+          4.25,
+          0.719
+        ]
+      },
+      {
+        "name": "CC_Ext_Glazing",
+        "verts": 464,
+        "polys": 334,
+        "bounds_min": [
+          -11.848,
+          -6.308,
+          1.234
+        ],
+        "bounds_max": [
+          7.668,
+          3.318,
+          8.966
+        ]
+      },
+      {
+        "name": "CC_Ext_Roof_Shingles",
+        "verts": 150,
+        "polys": 130,
+        "bounds_min": [
+          -12.15,
+          -7.92,
+          2.4
+        ],
+        "bounds_max": [
+          10.44,
+          3.74,
+          12.46
+        ]
+      },
+      {
+        "name": "CC_Ext_Signage_Art",
+        "verts": 96,
+        "polys": 72,
+        "bounds_min": [
+          -1.908,
+          -6.132,
+          0.25
+        ],
+        "bounds_max": [
+          11.716,
+          1.826,
+          6.2
+        ]
+      },
+      {
+        "name": "CC_Ext_South_Fire_Escape",
+        "verts": 690,
+        "polys": 744,
+        "bounds_min": [
+          -1.9,
+          -6.98,
+          1.0864
+        ],
+        "bounds_max": [
+          1.9,
+          -6.3938,
+          8.46
+        ]
+      },
+      {
+        "name": "CC_Ext_Windows_Shutters_Trim",
+        "verts": 4832,
+        "polys": 3746,
+        "bounds_min": [
+          -12.006,
+          -6.82,
+          0.0
+        ],
+        "bounds_max": [
+          8.18,
+          3.88,
+          9.2
+        ]
+      },
+      {
+        "name": "CC_Ext_Wraparound_Porch",
+        "verts": 3152,
+        "polys": 2530,
+        "bounds_min": [
+          2.59,
+          -7.92,
+          0.0
+        ],
+        "bounds_max": [
+          12.1,
+          2.97,
+          4.08
+        ]
+      },
+      {
+        "name": "CC_Int_Floors_Ceilings",
+        "verts": 248,
+        "polys": 186,
+        "bounds_min": [
+          -11.71,
+          -6.17,
+          0.6
+        ],
+        "bounds_max": [
+          7.53,
+          3.18,
+          7.3
+        ]
+      },
+      {
+        "name": "CC_Int_L1_Communal_Furnishings",
+        "verts": 5544,
+        "polys": 5368,
+        "bounds_min": [
+          -8.74,
+          -6.169,
+          0.72
+        ],
+        "bounds_max": [
+          7.5,
+          3.165,
+          3.72
+        ]
+      },
+      {
+        "name": "CC_Int_L1_Kitchen_Pantry",
+        "verts": 884,
+        "polys": 876,
+        "bounds_min": [
+          -11.6,
+          -2.5,
+          0.72
+        ],
+        "bounds_max": [
+          -3.55,
+          3.16,
+          3.72
+        ]
+      },
+      {
+        "name": "CC_Int_L2_Bedrooms_Bath",
+        "verts": 6326,
+        "polys": 6030,
+        "bounds_min": [
+          -7.74,
+          -5.35,
+          3.98
+        ],
+        "bounds_max": [
+          7.529,
+          3.18,
+          7.05
+        ]
+      },
+      {
+        "name": "CC_Int_L3_Attic_Dormitories",
+        "verts": 2136,
+        "polys": 1974,
+        "bounds_min": [
+          -1.6,
+          -5.95,
+          7.3
+        ],
+        "bounds_max": [
+          6.8,
+          0.7,
+          11.95
+        ]
+      },
+      {
+        "name": "CC_Int_Partitions_Millwork",
+        "verts": 1822,
+        "polys": 1367,
+        "bounds_min": [
+          -7.819,
+          -6.169,
+          0.72
+        ],
+        "bounds_max": [
+          7.53,
+          3.179,
+          12.139
+        ]
+      },
+      {
+        "name": "CC_Int_Staircases",
+        "verts": 1218,
+        "polys": 1086,
+        "bounds_min": [
+          -4.96,
+          -1.88,
+          0.62
+        ],
+        "bounds_max": [
+          -0.3365,
+          3.16,
+          8.3
+        ]
+      }
+    ]
+  },
+  "bounds_local_m": {
+    "x": [
+      -12.15,
+      12.4
+    ],
+    "y": [
+      -7.92,
+      4.25
+    ],
+    "z": [
+      0.0,
+      12.46
+    ],
+    "size": [
+      24.55,
+      12.17,
+      12.46
+    ]
+  },
+  "materials": {
+    "total_materials": 50,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 38,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": [],
+    "clapboard_shaders": {
+      "CC_White_Clapboard": [
+        {
+          "type": "OUTPUT_MATERIAL",
+          "name": "Material Output"
+        },
+        {
+          "type": "BSDF_PRINCIPLED",
+          "name": "Principled BSDF"
+        },
+        {
+          "type": "TEX_COORD",
+          "name": "Texture Coordinate"
+        },
+        {
+          "type": "MAPPING",
+          "name": "Mapping"
+        },
+        {
+          "type": "TEX_BRICK",
+          "name": "Brick Texture"
+        },
+        {
+          "type": "TEX_NOISE",
+          "name": "Noise Texture"
+        },
+        {
+          "type": "MAP_RANGE",
+          "name": "Map Range"
+        },
+        {
+          "type": "BUMP",
+          "name": "Bump"
+        }
+      ]
+    }
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 51032,
+    "4mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 17498,
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 18067,
+      "samples": []
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 2621,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 2621,
+      "grounded_count": 2621,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_2_5cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.025,
+      "total_islands": 2621,
+      "grounded_count": 2621,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "CC_Mat_Chapter_Mural",
+      "CC_Mat_Column_215",
+      "CC_Mat_FRUP_Poster",
+      "CC_Mat_House_Composite",
+      "CC_Mat_House_Jobs",
+      "CC_Mat_Lawn_Sign",
+      "CC_Mat_Porch_Pediment",
+      "CC_Mat_TV_Screen"
+    ],
+    "total_image_textured_faces": 72,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_r150_checks": {
+    "doorway_connectivity": {
+      "1F_hall_to_kitchen_X_neg2": {
+        "open_count": 8,
+        "open_coords": [
+          -1.3,
+          -1.15,
+          -1.0,
+          -0.85,
+          -0.7,
+          -0.55,
+          -0.4,
+          -0.25
+        ]
+      },
+      "1F_hall_to_halfbath_Y_pos1_3": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "1F_hall_to_halfbath_X_pos0_6": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "1F_hall_to_living_X_pos2_85_z1_6": {
+        "open_count": 8,
+        "open_coords": [
+          -0.45,
+          -0.3,
+          -0.15,
+          -0.0,
+          0.15,
+          0.3,
+          0.45,
+          0.6
+        ]
+      },
+      "1F_hall_to_living_X_pos2_85_z1_1_sofa": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "1F_mudroom_to_study_X_neg6_4": {
+        "open_count": 19,
+        "open_coords": [
+          -5.4,
+          -5.25,
+          -5.1,
+          -4.95,
+          -4.8,
+          -4.65,
+          -4.5,
+          -4.35,
+          -4.2,
+          -4.05,
+          -3.9,
+          -3.75,
+          -3.6,
+          -3.45,
+          -3.3,
+          -3.15,
+          -3.0,
+          -2.85,
+          -2.7
+        ]
+      },
+      "1F_mudroom_to_pantry_Y_neg2_55": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "1F_kitchen_to_study_Y_neg2_6": {
+        "open_count": 6,
+        "open_coords": [
+          -3.8,
+          -3.65,
+          -3.5,
+          -3.35,
+          -3.2,
+          -3.05
+        ]
+      },
+      "1F_kitchen_to_pantry_X_neg7_9": {
+        "open_count": 9,
+        "open_coords": [
+          -1.5,
+          -1.35,
+          -1.2,
+          -1.05,
+          -0.9,
+          -0.75,
+          -0.6,
+          -0.45,
+          -0.3
+        ]
+      },
+      "1F_foyer_to_chapter_Y_neg3_4": {
+        "open_count": 14,
+        "open_coords": [
+          1.1,
+          1.25,
+          1.4,
+          1.55,
+          1.7,
+          1.85,
+          2.0,
+          2.15,
+          2.9,
+          4.7,
+          4.85,
+          5.3,
+          5.45,
+          6.05
+        ]
+      },
+      "2F_hall_to_bath_Y_pos0_1": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "2F_hall_to_frup_X_pos2_85": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "2F_hall_to_room2_Y_neg2_0": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "2F_hall_to_room3_Y_neg2_0": {
+        "open_count": 0,
+        "open_coords": []
+      },
+      "2F_hall_to_room4_X_neg5_6": {
+        "open_count": 5,
+        "open_coords": [
+          -1.0,
+          -0.85,
+          -0.7,
+          -0.55,
+          -0.4
+        ]
+      },
+      "2F_hall_to_room5_Y_pos0_1": {
+        "open_count": 1,
+        "open_coords": [
+          -2.8
+        ]
+      }
+    },
+    "oval_window_inward_blockage": {
+      "total_rays": 21,
+      "blocked_rays": 0,
+      "samples": []
+    },
+    "south_fire_escape_min_z_m": 1.086,
+    "south_fire_escape_obj": "CC_Ext_South_Fire_Escape",
+    "attic_sky_leaks_count": 0,
+    "attic_sky_leaks_samples": []
+  }
+}
