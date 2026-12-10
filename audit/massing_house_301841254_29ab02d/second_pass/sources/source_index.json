@@ -1,0 +1,93 @@
+{
+  "count": 22,
+  "files": {
+    "bsp_footprint_world.json": {
+      "bytes": 1659,
+      "sha256": "0f43b9f748adb4dd0befa7017ee368289eeeda7f74e74a73d930ffd90bc65dce"
+    },
+    "esri_z19_bsp.jpg": {
+      "bytes": 183336,
+      "sha256": "306925a8ac93eb6a9e3c00321721b20bfc09fce91f5f5b2b4d36e27aac8ecc30"
+    },
+    "esri_z20_bsp.jpg": {
+      "bytes": 124139,
+      "sha256": "002c00e684a19906cc4a9ae4209e21bc742d0d2ce17f7a0b31d8a7aabfb53250"
+    },
+    "esri_z20_bsp_overlay.jpg": {
+      "bytes": 128361,
+      "sha256": "23e9d4e24d7185fa3a8b10fa93ced3bc484b2ca8f2587b8c90411cf72be46f4b"
+    },
+    "gsv_metadata.json": {
+      "bytes": 1136,
+      "sha256": "93c683afdc6ca1c4621d1a501e8ed64c2812484b14cb7bd550e7aa1f95621aad"
+    },
+    "indiana_ortho_6in_bsp.jpg": {
+      "bytes": 86630,
+      "sha256": "f4deaa985349f8738f9c1807310b220c01f9ab104f1a0484b2ff62758d7bdafb"
+    },
+    "indiana_ortho_6in_bsp_overlay.jpg": {
+      "bytes": 133310,
+      "sha256": "ab7a75e8afb808dda414002d0f3142ccf04d1831538cbc97ad14a780ba63c2da"
+    },
+    "ndhm_bsp_heatmap.png": {
+      "bytes": 7420,
+      "sha256": "5419c06613ea6f4fe24d42a4ba10089fc6d311df181890849367a99cd6d940f9"
+    },
+    "ndhm_heights_bsp_2018.json": {
+      "bytes": 629,
+      "sha256": "30e4fdb26433752dec3078e0225554de029033db1c7d1d40fcd624281713f073"
+    },
+    "purdue_gis_fid793_wgs84.json": {
+      "bytes": 15377,
+      "sha256": "1cca1ad3a4c6d28de97794aaeed495b77be963ed3ac211f1340614ede32956eb"
+    },
+    "sv_01_east_front_wide.jpg": {
+      "bytes": 135866,
+      "sha256": "7869aa765bdc0e276d0cb17e2f01107dcd4cec4d80802241b52493bd8e5a3311"
+    },
+    "sv_01_east_front_zoom.jpg": {
+      "bytes": 127939,
+      "sha256": "6068dcb4c63002cd028eb4d3b998f8b11155fc93a3512ee753edcf5bb19120ee"
+    },
+    "sv_02_ne_corner_wide.jpg": {
+      "bytes": 140517,
+      "sha256": "9490af2ae3ffd4e26e9675609edbff0b844d1c434bcf0d4d10ad1f13c34a6805"
+    },
+    "sv_02_ne_corner_zoom.jpg": {
+      "bytes": 122352,
+      "sha256": "58ae6f3da658d26feb4fb423a7468302669541eef0d8cecd53788436a802f6eb"
+    },
+    "sv_03_se_corner_wide.jpg": {
+      "bytes": 155534,
+      "sha256": "2df2a19dc0370d73cd3cd1e16ace7eefd9bf62f4bc562ce76b136d796f1e2d30"
+    },
+    "sv_03_se_corner_zoom.jpg": {
+      "bytes": 166829,
+      "sha256": "0f5dd0b1a205655568bf95b5ffd81d54e8c701f05ffc599bafb09af39761c852"
+    },
+    "sv_04_north_6th_wide.jpg": {
+      "bytes": 158688,
+      "sha256": "c584746711711ebfee349070da4bc9feaa866f394d25d7e763500f05bb488137"
+    },
+    "sv_04_north_6th_zoom.jpg": {
+      "bytes": 124689,
+      "sha256": "54c47316df0ea69bf5df49d2f7c410dac020102f241a4d41647894a037962aa7"
+    },
+    "sv_05_nw_alley_wide.jpg": {
+      "bytes": 185067,
+      "sha256": "74e290d56f58592e42e99d8c8c31f7467422c4c29c9532868ffb470bb3f3bd9a"
+    },
+    "sv_05_nw_alley_zoom.jpg": {
+      "bytes": 166039,
+      "sha256": "1552af9dc89e0ed61ae867072d2aee381f74e71ae77e1b1bfd5d8732d3b41d59"
+    },
+    "sv_06_south_side_wide.jpg": {
+      "bytes": 144111,
+      "sha256": "9dd7bf6981e4e57124b2bd56c8e0a6d4a30adfd59ffc86a9af9cc2a9da141063"
+    },
+    "sv_06_south_side_zoom.jpg": {
+      "bytes": 138474,
+      "sha256": "b8d709c4cff512186e2ad4316339c92fa33d0ee1d5191359549fa3ee82cb6a92"
+    }
+  }
+}
