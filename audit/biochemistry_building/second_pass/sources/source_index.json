@@ -1,0 +1,95 @@
+{
+  "building_id": "biochemistry_building",
+  "files": [
+    {
+      "file": "bchm_fid238_frame.json",
+      "bytes": 1785,
+      "sha256": "0e0ff157e9c3b51afc39c33c6bbe74210d4358cb449b642fd115289117ec473f"
+    },
+    {
+      "file": "esri_z19_bchm_aerial.jpg",
+      "bytes": 170394,
+      "sha256": "f81f11e548a986f4144bc2824d076667b232dac0db44b2757f396b2a18e81dc7"
+    },
+    {
+      "file": "esri_z20_bchm_aerial.jpg",
+      "bytes": 321143,
+      "sha256": "19fa23474075a00fd601fc6fa0f2244592ce2b9603e4579d6b36822e51141b86"
+    },
+    {
+      "file": "gis_footprint_overlay_z20.jpg",
+      "bytes": 333523,
+      "sha256": "4eca08deb417a46f3b53bc492462ff7e7acc581399ce400891ff6952ad2025ed"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1153,
+      "sha256": "0dbf77b038f4af101b6364b8af6ee665d17c8f5acddb2aa4c09c4e75efbe2c37"
+    },
+    {
+      "file": "in2018_29951880_12_ndhm.tif",
+      "bytes": 3325507,
+      "sha256": "f60f43b8f97515fe34b50d1c4b1417d3c5be1bbbc2ad41206ea5bbc092855f7d"
+    },
+    {
+      "file": "lidar_ndhm_heights.json",
+      "bytes": 1373,
+      "sha256": "6d6313a7ae1c98e0a6b57278afd8ce3948e05c4d0a87e117f69a6d3a567f6e9e"
+    },
+    {
+      "file": "ndhm_bchm_heatmap.png",
+      "bytes": 10354,
+      "sha256": "0235ff0937bacbff342f6b108845f83f5551abd8230e9f5e78cf0dd6d75168f6"
+    },
+    {
+      "file": "sv_01_east_marst_n_2019-08_wide.jpg",
+      "bytes": 203478,
+      "sha256": "a9db1efc9d6866f7d7ad46e3d280fdc84f71ad746942e264179de48c182ae2ff"
+    },
+    {
+      "file": "sv_01_east_marst_n_2019-08_zoom.jpg",
+      "bytes": 204156,
+      "sha256": "ca0594900ae0bda2ef65261aa6b8556ec6d3e654928522158173adf6d4d0dff8"
+    },
+    {
+      "file": "sv_02_east_marst_s_2019-08_wide.jpg",
+      "bytes": 280631,
+      "sha256": "2dc405bcaab6749bac48f4d732d826c93bb81d18a318c4a0b762b0c8b72be985"
+    },
+    {
+      "file": "sv_02_east_marst_s_2019-08_zoom.jpg",
+      "bytes": 227080,
+      "sha256": "c997d6fd4c549be38b39941ac1bd744722c5c1c771bcdf128d4e08b6cf35c8cb"
+    },
+    {
+      "file": "sv_03_ne_state_2019-08_wide.jpg",
+      "bytes": 113805,
+      "sha256": "89da0f49bd192d3cf1ce6b7e74f46adb233faa949d946909396d962cc3c90d7b"
+    },
+    {
+      "file": "sv_03_ne_state_2019-08_zoom.jpg",
+      "bytes": 109313,
+      "sha256": "a4f0312e4b6b941787dac4df722e48968c33d266e8e9fcbd213863179abf6a19"
+    },
+    {
+      "file": "sv_04_se_corner_2019-08_wide.jpg",
+      "bytes": 179660,
+      "sha256": "0618edf02cd41957c7b3e5d11d1aed3396e5970b313f3daa37a910199ab2d1d1"
+    },
+    {
+      "file": "sv_04_se_corner_2019-08_zoom.jpg",
+      "bytes": 203571,
+      "sha256": "ace33242aba8b26fbf0f2e7b1ce1137bc3dcc4a022a8a2ebafa953faadb1194e"
+    },
+    {
+      "file": "sv_05_south_portico_2023-07_wide.jpg",
+      "bytes": 179239,
+      "sha256": "f72655199479c736d24c2339cf6ef0a17515fc28e4adf7d3213ae22279f24725"
+    },
+    {
+      "file": "sv_05_south_portico_2023-07_zoom.jpg",
+      "bytes": 163688,
+      "sha256": "485630116171db2ee31cffb4ac1d3fd201a6cbf676729cb5cc4f51e53ff15107"
+    }
+  ]
+}

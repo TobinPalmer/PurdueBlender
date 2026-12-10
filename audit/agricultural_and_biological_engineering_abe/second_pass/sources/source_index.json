@@ -1,0 +1,146 @@
+{
+  "baseline_blend_info.json": {
+    "bytes": 424863,
+    "sha256": "7ad6753ae7533a5d877c7ec2f1f82812626b9aaf96277be89fcc05669ff5013c"
+  },
+  "baseline_footprint_local.json": {
+    "bytes": 1092,
+    "sha256": "2d04544ac743a2aa9a658217880c3c2f0b20e8029600d0f28db249af05f29334"
+  },
+  "esri_z19_abe_context.jpg": {
+    "bytes": 298163,
+    "sha256": "a7d55c41ec9f30d82556e2a38dded1b5d360fed7df720caac0e328da132b2cb5"
+  },
+  "esri_z20_abe_overlay.jpg": {
+    "bytes": 251160,
+    "sha256": "0812f95a72670fef11eb3a74077649d8f5b6f6404c873ba06b7a6dab4c0fb20e"
+  },
+  "esri_z20_abe_raw.jpg": {
+    "bytes": 240064,
+    "sha256": "b3515c7a3d8a870dc4248c13b4f81c410e5115d4c2c7918661e396b3cad6ccf9"
+  },
+  "official_gallery_sheet.jpg": {
+    "bytes": 1146805,
+    "sha256": "644d4dfbbfa143aaf39ca52e5d9bbfd25cc18f8c34ba08d453d432a5d2f55209"
+  },
+  "official_gallery/abe_1928_north_portal.jpg": {
+    "bytes": 196156,
+    "sha256": "3ce55bf149cd676ec4a0b789bc6c0c1433b89a4844bdf074232c80ef2103f93c"
+  },
+  "official_gallery/edusnap_01.jpg": {
+    "bytes": 507885,
+    "sha256": "bc32014fa01e982dcd7589bff14907a302a9597e852d338219501caa01696c5b"
+  },
+  "official_gallery/edusnap_07.jpg": {
+    "bytes": 495511,
+    "sha256": "9ed79d677289c6ff62e0acb83dd56273e38f732e3ee67064aba6940c2696b631"
+  },
+  "official_gallery/edusnap_12.jpg": {
+    "bytes": 906051,
+    "sha256": "fc4f7fa65a2636c3f9995d3da180d564cb55e4f53931c6f2411e639af6dd7b3b"
+  },
+  "official_gallery/flad_01.jpg": {
+    "bytes": 544448,
+    "sha256": "fd172760db2fc5ee19bf0772be09657c683bc836a51bb3d84c7bb1b5566a50c4"
+  },
+  "official_gallery/flad_02.jpg": {
+    "bytes": 460332,
+    "sha256": "b2e43faef8c60d4dab89e992e86e7f8fd6e4651c5679d18a6a01887de9642ae4"
+  },
+  "official_gallery/flad_03.jpg": {
+    "bytes": 559591,
+    "sha256": "5a480d778f6e3838203c6717101f1078af4ce36e374868b9024e74d5e2051780"
+  },
+  "official_gallery/flad_04.jpg": {
+    "bytes": 650993,
+    "sha256": "c7dfb4c2a3c0e28a6aaddba1c83e71916025d00576c63f8fa7212fa2cd50bf88"
+  },
+  "official_gallery/flad_05.jpg": {
+    "bytes": 600334,
+    "sha256": "338aa11cc1b0b5fd02ba2e9a4a5096d10dbc574937387816f3cbf0a72fb36bfd"
+  },
+  "official_gallery/flad_06.jpg": {
+    "bytes": 567094,
+    "sha256": "e54126a6fee173a6f9c9f8349d0cc66635dcc49a9d57efea37672ab59f27280e"
+  },
+  "official_gallery/flad_07.jpg": {
+    "bytes": 531835,
+    "sha256": "5e60cfbab8ead108bd605bc9b6546ee21c1fc33e853d9c86f5d4cd65a57fd9c3"
+  },
+  "official_gallery/flad_08.jpg": {
+    "bytes": 483456,
+    "sha256": "870a22e39756959ba0b263d82c1b2fe31ad4bb271bd32b6da8e43a4b5bad7dfd"
+  },
+  "official_gallery/flad_09.jpg": {
+    "bytes": 428236,
+    "sha256": "d8b696b5c042e448f442c5f99e4d38dc37d219375f57a56d655377a2b235d430"
+  },
+  "official_gallery/flad_10.jpg": {
+    "bytes": 825201,
+    "sha256": "a6f7c40cd059215981d9b243e4ecd6800db99e4c5b24e502138fdf5c8f1fc66e"
+  },
+  "official_gallery/flad_12.jpg": {
+    "bytes": 384976,
+    "sha256": "991b9c0d330066fcf539aab9b851459c9b5613741bacc15e074c59ad24244b13"
+  },
+  "official_gallery/msktd_03.jpg": {
+    "bytes": 399492,
+    "sha256": "bf220c4f3d4f67f58375f8a20230638da41998f2be357a9862b1916adf188297"
+  },
+  "official_gallery/msktd_04.jpg": {
+    "bytes": 312255,
+    "sha256": "2957905f2b733495fa2211b159d3c0940625faf9ddb137c12e3015a9ffdd01a7"
+  },
+  "official_gallery/msktd_05.jpg": {
+    "bytes": 332235,
+    "sha256": "da77fac8bc7e7bfb0e5b4f68039cc55e57f233552fc8ddd10073b72fd45d21b5"
+  },
+  "official_gallery/msktd_06.jpg": {
+    "bytes": 650622,
+    "sha256": "c128a4b4b6ae8864d8e8c3125f7be90668fae2ace268b6e76d32c72644634b1e"
+  },
+  "official_gallery/msktd_07.jpg": {
+    "bytes": 436197,
+    "sha256": "f097456a2177524281341886cf8668860d2c49b435352d63445ce502f500794c"
+  },
+  "official_gallery/msktd_08.jpg": {
+    "bytes": 839960,
+    "sha256": "4f4d16469894e019df86151d27673551ec53283cb93530c7bee6afd72d901dea"
+  },
+  "official_gallery/msktd_09.jpg": {
+    "bytes": 396272,
+    "sha256": "4e8e8c9202a0a0464f088bfed6b49dd7244453134e99c1241f803581a277f66d"
+  },
+  "official_gallery/msktd_10.jpg": {
+    "bytes": 349158,
+    "sha256": "2c1ca5331a7bcf8baec1e961ea5443b07b4c9877949ff76e9b24b9867943a1dd"
+  },
+  "official_gallery/msktd_11.jpg": {
+    "bytes": 315633,
+    "sha256": "874ae46967d5a61740122e05f9a5a98e1125f2b7c297c2a705f4df46fcfed9eb"
+  },
+  "official_gallery/msktd_12.jpg": {
+    "bytes": 337873,
+    "sha256": "afd925f406f4f45c87c48502083ffe870eb3781d3fe280a2cbc4cc91e9a723f3"
+  },
+  "official_gallery/pepper_02.jpg": {
+    "bytes": 109247,
+    "sha256": "8ff2440c3a37ce9f2e7a8f57086c581b61552d0f4a41a13deb8fafedf4633808"
+  },
+  "official_gallery/pepper_04.jpg": {
+    "bytes": 93856,
+    "sha256": "cf9981fae42960493744e340841df366963de16c6cc1c41ade1d62a855bcf330"
+  },
+  "official_gallery/pepper_05.jpg": {
+    "bytes": 179408,
+    "sha256": "c5e802a1bbb256bd0acfe503ad83294c83418e6e757135a80fad243f02081a0c"
+  },
+  "official_gallery/purdue_abe_01.jpg": {
+    "bytes": 588817,
+    "sha256": "85965f7e196a162ccb583b6311eaf1c9a0fe90763ca1f2485890ca320c1e7d02"
+  },
+  "street_view/sv_meta.json": {
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

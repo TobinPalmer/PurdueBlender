@@ -1,0 +1,49 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_joyful_journeys_abaf5c3.blend",
+  "blend_sha256": "f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9",
+  "blend_mtime": 1796865542.1830657,
+  "scene": "Building_massing_joyful_journeys_abaf5c3",
+  "meshes": [
+    "JJ_Exterior_Shell",
+    "JJ_Interior_F1",
+    "JJ_Interior_F2_And_Ceils",
+    "JJ_Roof"
+  ],
+  "total_verts": 66997,
+  "total_faces": 21936,
+  "lights": 17,
+  "packed_images": 15,
+  "bounds_world": {
+    "x": [
+      -105.551,
+      -59.28
+    ],
+    "y": [
+      2045.627,
+      2080.575
+    ],
+    "z": [
+      -0.06,
+      7.95
+    ]
+  },
+  "box_count": 745,
+  "sat_overlap_count": 0,
+  "sat_samples": [],
+  "glass_face_count": 86,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "checks": {
+    "scene_exact": true,
+    "collection_exact": true,
+    "root_exact": true,
+    "zero_cameras": true,
+    "zero_fonts": true,
+    "zero_unpacked_images": true,
+    "zero_bad_lights": true,
+    "neighbor_clear": true,
+    "zero_sat_overlaps": true,
+    "zero_blocked_glazing": true
+  },
+  "PASS_ALL": true
+}

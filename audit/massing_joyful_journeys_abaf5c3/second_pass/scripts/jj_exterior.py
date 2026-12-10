@@ -206,7 +206,7 @@ def build_exterior_shell(mb):
     _add_punched_wall_v(mb, V_CS, V_CS + TW, U_CW, -1.20, 0.0, Z_EAVE1,
                         [(-6.60, -5.35, 0.85, 2.35, True, False, 2, 2), (-3.85, -2.60, 0.85, 2.35, True, False, 2, 2)],
                         "JJ_Fieldstone", -1)
-    _add_gable_tri_v(mb, U_CW, -1.20, V_CS, V_CS + TW, Z_EAVE1 + 0.005, 4.95, "JJ_Fieldstone")
+    _add_gable_tri_v(mb, U_CW, -1.20, V_CS, V_CS + TW, Z_EAVE1 + 0.005, 4.65, "JJ_Fieldstone")
     # Recessed Covered Front Entrance Porch (U = -1.20 .. +4.10, recessed back to V = -6.70, sv_01 & sv_05!)
     v_porch = -6.70
     # Porch slab, white square porch columns & white horizontal railing balustrade!
@@ -263,8 +263,8 @@ def build_exterior_shell(mb):
     _add_punched_wall_v(mb, V_WS, V_WS + TW, U_W, U_CW, 0.0, Z_EAVE1,
                         [(-16.60, -14.20, 0.85, 2.35, False, False, 2, 2),
                          (-11.80, -10.50, 0.85, 2.35, True, False, 2, 2)], "JJ_LapSiding", -1)
-    # Taupe Lap-Siding Gable Tympanum immediately West of Stone Gable (visible in sv_01 & sv_05!)
-    _add_gable_tri_v(mb, -13.60, U_CW, V_WS, V_WS + TW, Z_EAVE1 + 0.005, 4.75, "JJ_LapSiding")
+    # Taupe Lap-Siding Gable Tympanum immediately West of Stone Gable (seated flush below 4.65m roof!)
+    _add_gable_tri_v(mb, -13.60, U_CW, V_WS, V_WS + TW, Z_EAVE1 + 0.005, 4.52, "JJ_LapSiding")
     # West Wall (U_W = -18.42, V = V_WS..V_WN = -4.82..4.90) w/ twin daylight Art Studio windows
     _add_punched_wall_u(mb, U_W, U_W + TW, V_WS + TW, V_WN - TW, 0.0, Z_EAVE1,
                         [(-2.40, -0.40, 0.85, 2.35, False, False, 2, 2), (1.20, 3.20, 0.85, 2.35, False, False, 2, 2)],

@@ -1,0 +1,57 @@
+[
+  {
+    "panoid": "z893czAJ_ZVbGmTTAY6Glg",
+    "lat": 40.42235895116738,
+    "lon": -86.91600967980345,
+    "date": "2023-07",
+    "lx": 37.14,
+    "ly": -50.3,
+    "dist_m": 42.2,
+    "yaw": 310.3,
+    "tag": "south_portico"
+  },
+  {
+    "panoid": "yvoSUVZIXb3GFZoK9obzXQ",
+    "lat": 40.42245463603098,
+    "lon": -86.91600631554077,
+    "date": "2019-08",
+    "lx": 37.42,
+    "ly": -39.67,
+    "dist_m": 35.6,
+    "yaw": 321.0,
+    "tag": "se_corner"
+  },
+  {
+    "panoid": "hl192Q8nH27FIcr32e-6qw",
+    "lat": 40.42273662451308,
+    "lon": -86.91599561106702,
+    "date": "2019-08",
+    "lx": 38.33,
+    "ly": -8.36,
+    "dist_m": 19.4,
+    "yaw": 289.1,
+    "tag": "east_marst_s"
+  },
+  {
+    "panoid": "P1DhfLcaYSBbGCLl2mFH-w",
+    "lat": 40.42308182282758,
+    "lon": -86.91598429490648,
+    "date": "2019-08",
+    "lx": 39.29,
+    "ly": 29.97,
+    "dist_m": 24.6,
+    "yaw": 251.1,
+    "tag": "east_marst_n"
+  },
+  {
+    "panoid": "m5defQN2iDw9LMb4c7jpFA",
+    "lat": 40.423349781722884,
+    "lon": -86.91597481379698,
+    "date": "2019-08",
+    "lx": 40.09,
+    "ly": 59.72,
+    "dist_m": 39.5,
+    "yaw": 225.4,
+    "tag": "ne_state"
+  }
+]

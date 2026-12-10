@@ -1,0 +1,192 @@
+{
+  "building_id": "massing_joyful_journeys_abaf5c3",
+  "building_name": "Joyful Journey Adult Day Service (600 Lindberg Rd, West Lafayette, R223)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_joyful_journeys_abaf5c3.blend",
+  "asset_sha256": "f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:36:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/86 blocked exterior glazing verified outward & inward; NE flagpole cleanly shifted to (U=16.6, V=6.55) clear of both North 1F/2F windows; authentic barn-red shuttered windows, large Dining picture window, frosted North ADA restroom window, and glazed craftsman front door."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 faithful likeness to sv_01..09 & esri_z20: signature white louvered square rooftop cupola w/ concave dark-bronze bell roof & finial, 50-star 13-stripe American Flag, crisp white raking fascia & centered white square louvered attic vents on South & East 2F wall-dormers, recessed covered porch w/ white balustrade & attic-vent dormer, North vinyl privacy fence, and uncropped 600 / Joyful Journey corner signage."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R2-1 verified 100% resolved: projecting fieldstone front gable wall apex (4.65 m) and West taupe gable apex (4.52 m) seated flush cleanly beneath their white gable rake fascias with zero wall poking through shingle roofs across ext_01, ext_05, ext_06, ext_08, ext_09, and ext_10; exact 12-vertex world footprint & 2018 3DEP LiDAR heights (NeighborClear=true)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Warm rustic Indiana brown/tan fieldstone, taupe-olive horizontal lap siding, barn-red shutters, weathered grey architectural shingles, seamless rounded concrete drop-off & turnaround bulb, and lush Fibonacci pure-leaf deciduous trees & SW arborvitaes."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views (ext_01..10) strictly post-date saved .blend (+90.8s..+809.8s, 0 stale), uncropped across every angle including both SE signs in ext_10."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 10.0,
+    "max_score": 10.0,
+    "accepted": true,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete walkable 2-level Adult Day Service interior preserved 100% intact: all 4 stairwell ceiling rim edges sealed in white drywall fascia + solid closed stair risers (int_08), sealed Hearth & OMA corner walls (int_02, int_04), and int_11 clearly showcasing the East-wall Shaker Nursing Supply Cabinets, vitals kit, first-aid organizer, stairwell balustrade & consultation seating."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & restroom/hearth craft",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "Articulated 3-panel Shaker reception desk w/ offset monitor clear of WELCOME TO JOYFUL JOURNEY mural (int_01); 4-panel Shaker kitchen island w/ vertical brass pulls & genuine recessed hollow stainless undermount sink + gooseneck faucet (int_06..07); recessed dark-soot Hearth fireplace w/ wrought-iron grate, 3 charred oak logs, glowing embers & open-bar spark screen (int_02..03); articulated 3-panel F2 executive desk w/ blotter & banker's lamp (int_10..11); and 1F ADA Restroom w/ 2 recessed hollow porcelain undermount sinks, glowing LED vanity bars, ceiling drum light, unobstructed frosted North window, sculpted toilet, bilateral chrome grab bars & uncropped stainless towel dispenser + waste bin (int_09)."
+      },
+      "furniture_materials_and_craft": {
+        "label": "Furniture detailing, signage, trim & decor",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "Padded unclipped OPENING MINDS THROUGH ART banner (int_01, int_05), continuous white baseboards across F1 & F2, smooth 24-segment ceramic floral vases w/ tulips, flush chair backrest posts, 100% unique artwork across every room (tulip-garden & Wabash sunset paintings), OMA paint caddies/palettes & oak gallery viewing bench."
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_01_south_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_02_se_intersection_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_03_east_salisbury.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_04_ne_garden_flagpole.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_05_sw_arborvitae_wing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_06_elev_south.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_07_elev_east.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_08_elev_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_09_elev_west.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_10_aerial_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_01_foyer_reception.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_02_hearth_fireplace.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_03_piano_singalong.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_04_oma_art_studio.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_05_oma_gallery_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_06_dining_room.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_07_warming_kitchen.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_08_games_bingo_parlor.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_09_ada_restroom.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_10_f2_executive_office.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_11_f2_consult_nursing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/plan_01_f1_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/plan_02_f2_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/plan_03_section_oblique.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 1732865,
+    "disk_blend_sha256": "f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 24,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 90.8,
+    "renders_max_post_save_dt_s": 809.8,
+    "independent_blender_check": {
+      "scene": "Building_massing_joyful_journeys_abaf5c3",
+      "collection": "Asset_massing_joyful_journeys_abaf5c3",
+      "root": "AssetRoot_massing_joyful_journeys_abaf5c3",
+      "objects": 22,
+      "meshes": 4,
+      "verts": 66997,
+      "faces": 21936,
+      "nan_verts": 0,
+      "lights_total": 17,
+      "lights_bad": 0,
+      "images_packed": 15,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_overlap_count": 0,
+      "glass_face_count": 86,
+      "blocked_glazing_count": 0,
+      "neighbor_clear": true,
+      "bounds_all_min": [-105.551, 2045.627, -0.06],
+      "bounds_all_max": [-59.28, 2080.575, 7.95]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_joyful_journeys_abaf5c3.blend verified independently as f8bc33d3890cdcf638dc256cdd08c826934edcd38064d7f5524cb2993c5c6af9 (1,732,865 bytes), exact match to r03/fresh_open_check.json and board #487."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "14 primary sources verified in audit/massing_joyful_journeys_abaf5c3/second_pass/sources/ including sv_01..09, esri_z19/z20, calibrated 12-vertex footprint, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "Sole review_r02 finding (EXT-R2-1) verified 100% resolved with zero exterior or interior regressions."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (4 meshes, 66,997 verts / 21,936 faces, 0 NaNs, 0 rotated-UV OBB SAT overlaps across 745 boxes, 0/86 blocked exterior glazing outward & inward) AND 24/24 PNGs strictly post-date saved .blend (+90.8s..+809.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_joyful_journeys_abaf5c3, Collection Asset_massing_joyful_journeys_abaf5c3, AssetRoot at (0,0,0), 17/17 completely invisible native Cycles lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 15/15 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Calibrated 12-vertex world bounds X=[-105.551, -59.28], Y=[2045.627, 2080.575], Z=[-0.06, 7.95] with NeighborClear=true and zero footprint regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_south_hero.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_01_south_hero.png",
+    "02_ext_se_intersection_hero.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_02_se_intersection_hero.png",
+    "03_ext_ne_garden_flagpole.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_04_ne_garden_flagpole.png",
+    "04_ext_sw_arborvitae_wing.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_05_sw_arborvitae_wing.png",
+    "05_ext_elev_south.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_06_elev_south.png",
+    "06_ext_aerial_north.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/ext_10_aerial_north.png",
+    "07_int_foyer_reception.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_01_foyer_reception.png",
+    "08_int_hearth_fireplace.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_02_hearth_fireplace.png",
+    "09_int_oma_art_studio.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_04_oma_art_studio.png",
+    "10_int_dining_kitchen.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_06_dining_room.png",
+    "11_int_f2_consult_nursing.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/int_11_f2_consult_nursing.png",
+    "12_plan_section_oblique.png": "audit/massing_joyful_journeys_abaf5c3/second_pass/r03/plan_03_section_oblique.png"
+  },
+  "valid": true
+}
