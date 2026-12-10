@@ -1,0 +1,457 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/fairway_cooperative_2101b77.blend",
+  "size_bytes": 1827449,
+  "sha256": "fcda1194f84329b21352c17adf5c65e332aad5a713274c0400fa0f0e361951f2",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_fairway_cooperative_2101b77",
+  "all_scenes": [
+    "Building_fairway_cooperative_2101b77"
+  ],
+  "collections": [
+    "Asset_fairway_cooperative_2101b77"
+  ],
+  "root_exists": true,
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "packed_images_count": 11,
+  "packed_images": [
+    {
+      "name": "FW_Art_BYX_Crest.png",
+      "size": [
+        320,
+        240
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Art_Campus.png",
+      "size": [
+        320,
+        240
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Chimney_Crest.png",
+      "size": [
+        256,
+        320
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Flag_USA.png",
+      "size": [
+        1024,
+        540
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Sign_BYX_Bench.png",
+      "size": [
+        512,
+        128
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Sign_BYX_Pediment.png",
+      "size": [
+        512,
+        160
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Sign_BYX_RoofWell.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Sign_Exit.png",
+      "size": [
+        256,
+        128
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Sign_Heritage.png",
+      "size": [
+        512,
+        320
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_TV_Display.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4
+    },
+    {
+      "name": "FW_Whiteboard.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4
+    }
+  ],
+  "unpacked_images": [],
+  "broken_images": [],
+  "non_empty_image_filepaths": [],
+  "materials_total": 69,
+  "flat_2node_materials": [],
+  "tex_image_materials": [
+    "Tex_Art_BYX",
+    "Tex_Art_Campus",
+    "Tex_BYX_Bench",
+    "Tex_BYX_Pediment",
+    "Tex_BYX_RoofWell",
+    "Tex_Chimney_Crest",
+    "Tex_Exit",
+    "Tex_Flag_USA",
+    "Tex_Heritage",
+    "Tex_TV",
+    "Tex_Whiteboard"
+  ],
+  "lights_total": 65,
+  "visible_lights": [],
+  "mesh_objects_count": 15,
+  "mesh_names": [
+    "FCH_Ceilings",
+    "FCH_Exterior_Glazing",
+    "FCH_Exterior_Inner_Drywall",
+    "FCH_Exterior_Masonry",
+    "FCH_Exterior_Trim_Porches",
+    "FCH_Floor_Slabs",
+    "FCH_Furniture_L0_Basement",
+    "FCH_Furniture_L1_Main",
+    "FCH_Furniture_L2_Upper",
+    "FCH_Interior_Glazing",
+    "FCH_Interior_Partitions",
+    "FCH_Interior_Trim_Doors",
+    "FCH_Roof_Dormers_RTUs",
+    "FCH_Site_Patios_Gazebo_Furn",
+    "FCH_Stairwells_Elevator"
+  ],
+  "total_verts": 74160,
+  "total_polys": 57912,
+  "total_tris": 122400,
+  "world_bounds_m": {
+    "x": [
+      -1151.5553,
+      -1116.7104
+    ],
+    "y": [
+      488.0323,
+      533.5378
+    ],
+    "z": [
+      0.0,
+      13.79
+    ]
+  },
+  "islands_total": 6480,
+  "closed_islands": 6480,
+  "non_manifold_edges": 0,
+  "inverted_closed_shells": 0,
+  "inverted_shell_samples": [],
+  "mirrored_tex_panels_count": 0,
+  "mirrored_tex_panels_samples": [],
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_4mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "sat_6mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "exterior_panes_checked": 114,
+  "blocked_glazing_structural_count": 0,
+  "blocked_glazing_structural_samples": [],
+  "window_blocked_by_furniture_count": 0,
+  "window_blocked_by_furniture_samples": [],
+  "sky_leaks_count": 0,
+  "sky_leaks": [],
+  "arch_checks": {
+    "east_stair_north_rooms": {
+      "L0": {
+        "lights": [
+          {
+            "name": "L0_AVRoom0",
+            "uvz": [
+              24.7,
+              13.5,
+              2.85
+            ]
+          }
+        ],
+        "east_wall_u2685_scan": [
+          {
+            "v": 12.6,
+            "dist": 1.77,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Wainscot_Dark"
+          },
+          {
+            "v": 13.0,
+            "dist": 1.83,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 13.4,
+            "dist": 1.83,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 13.8,
+            "dist": 1.76,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 14.2,
+            "dist": 1.77,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Wainscot_Dark"
+          },
+          {
+            "v": 14.6,
+            "dist": 1.77,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Wainscot_Dark"
+          }
+        ]
+      },
+      "L1": {
+        "lights": [
+          {
+            "name": "L1_EastNorthRm",
+            "uvz": [
+              24.7,
+              13.5,
+              6.0
+            ]
+          }
+        ],
+        "east_wall_u2685_scan": [
+          {
+            "v": 12.6,
+            "dist": 1.78,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Drywall_Warm"
+          },
+          {
+            "v": 13.0,
+            "dist": 1.83,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 13.4,
+            "dist": 1.83,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 13.8,
+            "dist": 1.76,
+            "obj": "FCH_Interior_Trim_Doors",
+            "mat": "Int_Wood_Oak"
+          },
+          {
+            "v": 14.2,
+            "dist": 1.78,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Drywall_Warm"
+          },
+          {
+            "v": 14.6,
+            "dist": 1.78,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Drywall_Warm"
+          }
+        ]
+      },
+      "L2": {
+        "lights": [
+          {
+            "name": "L2_EastNorthRm",
+            "uvz": [
+              24.7,
+              13.5,
+              9.15
+            ]
+          }
+        ],
+        "east_wall_u2685_scan": [
+          {
+            "v": 12.6,
+            "dist": null,
+            "obj": null,
+            "mat": null
+          },
+          {
+            "v": 13.0,
+            "dist": null,
+            "obj": null,
+            "mat": null
+          },
+          {
+            "v": 13.4,
+            "dist": null,
+            "obj": null,
+            "mat": null
+          },
+          {
+            "v": 13.8,
+            "dist": null,
+            "obj": null,
+            "mat": null
+          },
+          {
+            "v": 14.2,
+            "dist": null,
+            "obj": null,
+            "mat": null
+          },
+          {
+            "v": 14.6,
+            "dist": 1.78,
+            "obj": "FCH_Interior_Partitions",
+            "mat": "Int_Drywall_Warm"
+          }
+        ]
+      }
+    },
+    "stair_door_headroom": {
+      "L0": {
+        "west_stair_clear_m": 0.03,
+        "west_hit_mat": "Int_Stair_Concrete",
+        "east_stair_clear_m": 0.03,
+        "east_hit_mat": "Int_Stair_Concrete"
+      },
+      "L1": {
+        "west_stair_clear_m": 0.0,
+        "west_hit_mat": "Int_Stair_Concrete",
+        "east_stair_clear_m": 0.0,
+        "east_hit_mat": "Int_Stair_Concrete"
+      },
+      "L2": {
+        "west_stair_clear_m": 2.75,
+        "west_hit_mat": "Int_Ceiling_White",
+        "east_stair_clear_m": 2.75,
+        "east_hit_mat": "Int_Ceiling_White"
+      }
+    },
+    "bath_door_entry_clear": {
+      "L1": [
+        {
+          "u": 10.85,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L1_Main",
+          "mat": "Int_Stall_Partition"
+        },
+        {
+          "u": 11.15,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L1_Main",
+          "mat": "Int_Stall_Partition"
+        },
+        {
+          "u": 11.45,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L1_Main",
+          "mat": "Int_Stall_Partition"
+        }
+      ],
+      "L2": [
+        {
+          "u": 10.85,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L2_Upper",
+          "mat": "Int_Stall_Partition"
+        },
+        {
+          "u": 11.15,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L2_Upper",
+          "mat": "Int_Stall_Partition"
+        },
+        {
+          "u": 11.45,
+          "clear_m": 2.23,
+          "obj": "FCH_Furniture_L2_Upper",
+          "mat": "Int_Stall_Partition"
+        }
+      ]
+    },
+    "l0_laundry_door_clear": [
+      {
+        "u": 31.9,
+        "clear_m": 0.84,
+        "obj": "FCH_Furniture_L0_Basement",
+        "mat": "Int_Stainless"
+      },
+      {
+        "u": 32.2,
+        "clear_m": 5.61,
+        "obj": "FCH_Furniture_L0_Basement",
+        "mat": "Int_Wood_Walnut"
+      },
+      {
+        "u": 32.5,
+        "clear_m": 5.61,
+        "obj": "FCH_Furniture_L0_Basement",
+        "mat": "Int_Wood_Walnut"
+      }
+    ],
+    "stair_door_headroom_exact": {
+      "L0": {
+        "west_clear_headroom_m": 2.94,
+        "west_overhead_mat": "Int_Stair_Concrete",
+        "east_clear_headroom_m": 2.94,
+        "east_overhead_mat": "Int_Stair_Concrete"
+      },
+      "L1": {
+        "west_clear_headroom_m": 2.91,
+        "west_overhead_mat": "Int_Stair_Concrete",
+        "east_clear_headroom_m": 2.91,
+        "east_overhead_mat": "Int_Stair_Concrete"
+      },
+      "L2": {
+        "west_clear_headroom_m": 2.75,
+        "west_overhead_mat": "Int_Ceiling_White",
+        "east_clear_headroom_m": 2.75,
+        "east_overhead_mat": "Int_Ceiling_White"
+      }
+    }
+  }
+}

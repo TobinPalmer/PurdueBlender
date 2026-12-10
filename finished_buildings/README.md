@@ -110,3 +110,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Chi Psi Fraternity Lodge (950 David Ross Rd.) | `chi_psi` | `revision_r02` | 12 |
 | Convergence Center for Innovation and Collaboration (101 Foundry Dr.) | `convergence_center` | `revision_r02` | 12 |
 | Purdue University Evans Scholars House (1001 Hilltop Dr.) | `house_301841610_b6ad6ed` | `revision_r02` | 12 |
+| Fairway Cooperative / Beta Upsilon Chi (1320 David Ross Rd.) | `fairway_cooperative_2101b77` | `revision_r02` | 12 |

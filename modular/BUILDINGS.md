@@ -52,7 +52,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Electrical Engineering (R2 independently graded 8.3/10; accepted) | [electrical_engineering.blend](buildings/electrical_engineering.blend) | 4774 |
 | Evans Scholars House (second-pass verified 10.0/10.0 ext+int) | [house_301841610_b6ad6ed.blend](buildings/house_301841610_b6ad6ed.blend) | 53 |
 | Elliott Hall Of Music | [elliott_hall_of_music.blend](buildings/elliott_hall_of_music.blend) | 137 |
-| Fairway Cooperative | [massing_fairway_cooperative_2101b77.blend](buildings/massing_fairway_cooperative_2101b77.blend) | 571 |
+| Fairway Cooperative / Beta Upsilon Chi | [fairway_cooperative_2101b77.blend](buildings/fairway_cooperative_2101b77.blend) | 81 |
 | Family Express | [massing_family_express_a07e1fb.blend](buildings/massing_family_express_a07e1fb.blend) | 503 |
 | Faith West Community Center | [faith_west_community_center_84aa829.blend](buildings/faith_west_community_center_84aa829.blend) | 135 |
 | Forney Hall of Chemical Engineering | [forney_hall_of_chemical_engineering_frny_d94ba3a.blend](buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | 21 |

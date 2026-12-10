@@ -1,0 +1,49 @@
+{
+  "asset_id": "fairway_cooperative_2101b77",
+  "revision": "revision_r01",
+  "blend_sha256": "3bb90fc875a36ef6d982f39157cf5032302b1a2484d869b5fa803cc2b017a825",
+  "render_count": 21,
+  "stale_renders": 0,
+  "renders": [
+    "ext_01_sw_front_drone.png",
+    "ext_02_sw_front_low_hero.png",
+    "ext_03_se_gazebo_birdseye.png",
+    "ext_04_ne_rear_mech_well.png",
+    "ext_05_nw_chimney_rear.png",
+    "ext_06_porch_oculus_closeup.png",
+    "ext_07_nadir_aerial.png",
+    "int_01_l0_banquet_hall.png",
+    "int_02_l0_commercial_kitchen.png",
+    "int_03_l0_brotherhood_lounge.png",
+    "int_04_l0_meeting_and_laundry.png",
+    "int_05_l1_main_living_room.png",
+    "int_06_l1_sleeping_dorm.png",
+    "int_07_l1_communal_bath.png",
+    "int_08_l1_study_room.png",
+    "int_09_l1_corridor_elevator.png",
+    "int_10_stairwell_west.png",
+    "int_11_l2_upper_lounge.png",
+    "cut_01_l0_basement.png",
+    "cut_02_l1_main.png",
+    "cut_03_l2_upper.png"
+  ],
+  "audit_summary": {
+    "sat_4mm_sameN": [
+      0,
+      0,
+      0
+    ],
+    "sat_6mm_sameN": [
+      0,
+      0,
+      0
+    ],
+    "inverted_closed_shells": 0,
+    "floating_gt_18mm": 0,
+    "blocked_glazing": 0,
+    "flat_2node_shaders": 0,
+    "missing_images": 0,
+    "mirrored_tex_panels": 0,
+    "visible_lights": 0
+  }
+}

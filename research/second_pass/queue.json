@@ -10100,11 +10100,11 @@
     },
     {
       "name": "Fairway Cooperative",
-      "asset": "modular/buildings/massing_fairway_cooperative_2101b77.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/fairway_cooperative_independent_grade/result.json)",
+      "asset": "modular/buildings/fairway_cooperative_2101b77.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/fairway_cooperative_2101b77/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/fairway_cooperative_2101b77/)",
       "status": "Finished",
-      "building_id": "massing_fairway_cooperative_2101b77",
+      "building_id": "fairway_cooperative_2101b77",
       "old_rank": 104,
       "old_grade": 8.1,
       "importance": 2,
@@ -10141,8 +10141,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/fairway_cooperative_2101b77/README.md",
       "rank": 206
     },
     {
