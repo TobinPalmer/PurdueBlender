@@ -1,0 +1,161 @@
+{
+  "asset_id": "veterinary_pathology_building_48b5a5b",
+  "blend_path": "modular/buildings/veterinary_pathology_building_48b5a5b.blend",
+  "sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19",
+  "size_bytes": 2966114,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Building_veterinary_pathology_building_48b5a5b"
+  ],
+  "collections": [
+    "Asset_veterinary_pathology_building_48b5a5b"
+  ],
+  "root_present": true,
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "packed_images_count": 10,
+  "packed_images": [
+    {
+      "name": "tex_vpth_brick.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_brick.png"
+    },
+    {
+      "name": "tex_vpth_chalkboard.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_chalkboard.png"
+    },
+    {
+      "name": "tex_vpth_exit_sign.png",
+      "size": [
+        512,
+        192
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_exit_sign.png"
+    },
+    {
+      "name": "tex_vpth_histology.png",
+      "size": [
+        640,
+        420
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_histology.png"
+    },
+    {
+      "name": "tex_vpth_limestone.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_limestone.png"
+    },
+    {
+      "name": "tex_vpth_oak_plank.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_oak_plank.png"
+    },
+    {
+      "name": "tex_vpth_plaque_vpth.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_plaque_vpth.png"
+    },
+    {
+      "name": "tex_vpth_roof_metal.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_roof_metal.png"
+    },
+    {
+      "name": "tex_vpth_subway_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_subway_tile.png"
+    },
+    {
+      "name": "tex_vpth_terrazzo.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "filepath": "//textures/tex_vpth_terrazzo.png"
+    }
+  ],
+  "unpacked_images": [],
+  "non_empty_image_paths": [],
+  "materials_total": 49,
+  "flat_2node_materials": [],
+  "obj_coord_tex_brick": [],
+  "wave_wood_shaders": [],
+  "lights_total": 62,
+  "visible_lights": [],
+  "mesh_objects": [
+    "VPTH_Exterior_Glazing",
+    "VPTH_Exterior_Limestone_And_Trim",
+    "VPTH_Exterior_Masonry",
+    "VPTH_L1_Furnishings_And_Labs",
+    "VPTH_L1_Structure_And_Stairs",
+    "VPTH_L2_Furnishings_And_Labs",
+    "VPTH_L2_Structure",
+    "VPTH_Roofs_And_Corridor_Slabs"
+  ],
+  "bounds_min": [
+    -19.9198,
+    -24.3924,
+    0.0
+  ],
+  "bounds_max": [
+    35.241,
+    20.613,
+    15.37
+  ],
+  "total_verts": 78722,
+  "total_polys": 64724,
+  "islands_total": 5091,
+  "closed_islands": 4910,
+  "inverted_closed_shells": 0,
+  "mirrored_img_uvs_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "floating_gt_18mm_count": 0,
+  "frosted_glass_faces": 2,
+  "blocked_glazing_structural_count": 0,
+  "window_blocked_by_furniture_count": 0,
+  "sky_leaks_count": 0
+}

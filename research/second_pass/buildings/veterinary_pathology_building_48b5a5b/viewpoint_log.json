@@ -1,0 +1,279 @@
+{
+  "schema": "purdue_second_pass_viewpoint_log_v1",
+  "building_id": "veterinary_pathology_building_48b5a5b",
+  "building_name": "Veterinary Pathology Building",
+  "campus_code": "VPTH",
+  "mode": "exterior_only",
+  "last_updated": "2026-12-09",
+  "distinct_viewpoint_count": 10,
+  "excluded_non_viewpoint_or_duplicate_items": [
+    "S02 (derived GIS decomposition plan)",
+    "S03 (derived 2018 3DEP LiDAR DSM & cross-sections; counted as geospatial dataset, not a camera photo)",
+    "S05, S06 (2026 Purdue BEP CAD Floor 1 exit plan & campus map)",
+    "S14 (interior photo of Classroom 112)",
+    "earchives pbuildings:1851 (mounted duplicate print of VP-05 / S10 pbuildings:801)",
+    "earchives pbuildings:797 & 798 (adjacent frames from same flight pass as VP-07 / S12-left pbuildings:799)"
+  ],
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_id": "S07",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S07_events_purdue_ne_facade_closeup.jpg",
+      "provider": "Purdue University Events Calendar (events.purdue.edu)",
+      "source_url": "https://localist-images.azureedge.net/photos/40100327793629/original/3019c9dc77de4af1c842c720fee2c9d032486a32.jpg",
+      "capture_date": "c. 2019-2022",
+      "camera_type": "ground_perspective_color",
+      "approx_camera_lat_lon": [40.42026, -86.91532],
+      "approx_camera_world_xy_m": [-137.5, -792.8],
+      "view_direction": "SW toward NE corner of M1 across brick ADA ramp",
+      "azimuth_deg": 232,
+      "elevation_angle_deg": 12,
+      "facades_visible": [
+        "M1 East Facade (all 5 bays upper, northern 2 bays full height)",
+        "M1 North Facade (eastern 4 bays N1-N4, partial due to mature tree)",
+        "M4 East 1S Stair Vestibule (upper brick parapet corner)"
+      ],
+      "architectural_elements_resolved": [
+        "Semicircular Indiana limestone-coped curved eyebrow wall-dormer on M1 East",
+        "Tall round-arched 2-mullion stair window + intermediate landing paired window + limestone lozenge medallion",
+        "Triple-keyed splayed Indiana limestone jack-arch lintels and lug sills",
+        "Dark-bronze 3-horizontal-pane replacement aluminum windows",
+        "Twin red-brick chimneys rising through East hip slope",
+        "Deep overhanging white-painted boxed eave with paired decorative brackets and maroon-red standing-seam/gutter edge",
+        "Foreground Y-shaped red-brick & limestone-coped ADA ramp (outside GIS building footprint)"
+      ],
+      "era_caveats": "Modern current state; mature trees along Harrison St and NE courtyard partially screen M1 North portal and M4 curved corridor."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_id": "S08",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S08_cpb_west_facade_and_south_wing.jpg",
+      "provider": "Purdue Department of Comparative Pathobiology (vet.purdue.edu/cpb)",
+      "source_url": "https://vet.purdue.edu/cpb/images/contact.jpg",
+      "capture_date": "c. 2021-2023",
+      "camera_type": "ground_perspective_color",
+      "approx_camera_lat_lon": [40.42006, -86.91605],
+      "approx_camera_world_xy_m": [-199.5, -815.0],
+      "view_direction": "Due East across West service drive toward M1 West & M2 West",
+      "azimuth_deg": 91,
+      "elevation_angle_deg": 3,
+      "facades_visible": [
+        "M1 West Facade (ground, basement, F01, and lower F02 across all 5 bays)",
+        "M1 North Facade (sharp oblique of arched limestone portal & NW Bicentennial Bison statue)",
+        "M2 South Wing West Facade (complete N-to-S length and full West gable roof slope)"
+      ],
+      "architectural_elements_resolved": [
+        "Tripartite base plinth + brick basement wall + continuous upper Indiana limestone water-table band stepping up and around recessed West entrance 1S01",
+        "Recessed dark-bronze glazed West entrance door + sidelight + 3-lite transom + brass/warm sconce",
+        "3 basement 2-pane windows + 1 anodized aluminum intake louver in southernmost basement bay W5",
+        "M2 standing-seam terracotta-red metal gable roof with continuous snow rail and maroon gutter/downspout",
+        "Tall square red-brick chimney + round flue pipe piercing M2 West roof slope",
+        "M2 West wall fenestration: 1 single + 1 paired dark-bronze window at north end, masonry vent, and 4 brick-infilled recessed segmental-arch bays along southern two-thirds above fenced basement areaway"
+      ],
+      "era_caveats": "Modern current state; panoramic banner crop clips upper half of M1 F02 windows and West eyebrow dormer (resolved in VP-06)."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_id": "S09",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S09_wayback_2007_ne_corner_and_se_tower.jpg",
+      "provider": "Purdue Department of Comparative Pathobiology (Wayback Machine 2007-03-05)",
+      "source_url": "https://web.archive.org/web/20070305015139im_/http://www.vet.purdue.edu:80/cpb/images/cpbbuildingcorner.jpg",
+      "capture_date": "c. 2005-2007",
+      "camera_type": "ground_perspective_color",
+      "approx_camera_lat_lon": [40.42038, -86.91528],
+      "approx_camera_world_xy_m": [-134.0, -779.5],
+      "view_direction": "SW from Harrison St sidewalk before courtyard trees matured",
+      "azimuth_deg": 222,
+      "elevation_angle_deg": 8,
+      "facades_visible": [
+        "M1 North Facade (upper bays & all 3 North dormers)",
+        "M1 East Facade (all 5 bays, eyebrow dormer, twin chimneys)",
+        "M4 East 1S Stair Vestibule & Curved Corridor parapet",
+        "M3 SE 4-Story Elevator Penthouse Tower (North & East upper faces + hipped roof)"
+      ],
+      "architectural_elements_resolved": [
+        "Modern terracotta-red standing-seam roof across M1, M1 dormers, and M3 SE 4-story elevator tower",
+        "Upper machine-room louver/window opening under boxed white eave of M3 SE elevator tower",
+        "Unobstructed junction of M4 1-story flat-roofed brick vestibule & limestone coping against M1 East center bay"
+      ],
+      "era_caveats": "Low resolution (300x221 px) web thumbnail, but captures modern post-roof-replacement colors prior to tree occlusion."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_id": "S01",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S01_ortho_2023_z20_leafoff.jpg",
+      "provider": "Indiana GIO / Esri World Imagery Z20",
+      "source_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "capture_date": "2023-02-11",
+      "camera_type": "aerial_nadir_color",
+      "approx_camera_lat_lon": [40.42005, -86.91562],
+      "approx_camera_world_xy_m": [-162.8, -816.3],
+      "view_direction": "Nadir",
+      "azimuth_deg": 0,
+      "elevation_angle_deg": 90,
+      "facades_visible": [
+        "All roof surfaces (M1, M2, M3, M4, M4b) and perimeter hardscape"
+      ],
+      "architectural_elements_resolved": [
+        "Exact plan positions of 3 North gabled dormers, South central cross-gable + 2 small flanking dormers/vents, East & West curved eyebrow dormers",
+        "East twin chimneys on M1 and West chimney on M2",
+        "Pyramidal hip roof on M3 SE elevator shaft and light-gray flat membrane on M3 1S SE canopy",
+        "Dark/tan flat membrane + bright Indiana limestone parapet coping on M4 curved corridor, plus red hipped/gabled roof on M4b north shed (v02..v05)"
+      ],
+      "era_caveats": "Current 2023 leaf-off state."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_id": "S04",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S04_ortho_2013_igio_3in_offnadir.jpg",
+      "provider": "IndianaMap / IGIO 2011-2013 3-inch Statewide Imagery",
+      "source_url": "https://imagery.indianamap.org/arcgis/rest/services/Imagery/Indiana_2011_2013_Imagery/ImageServer",
+      "capture_date": "2013-03",
+      "camera_type": "aerial_slight_offnadir_color",
+      "approx_camera_lat_lon": [40.41960, -86.91510],
+      "approx_camera_world_xy_m": [-118.0, -866.0],
+      "view_direction": "NW steep off-nadir aerial",
+      "azimuth_deg": 318,
+      "elevation_angle_deg": 74,
+      "facades_visible": [
+        "All roofs",
+        "M2 East Facade (foreshortened)",
+        "M2 South Gable Wall (foreshortened)",
+        "M3 SE Concrete Steps & 4S Tower East/South faces"
+      ],
+      "architectural_elements_resolved": [
+        "Confirms modern red standing-seam roof across M1, M2, M3, and M4b shed",
+        "Resolves SE concrete stair flights outside M3 1S porch and window spacing along M2 East facade"
+      ],
+      "era_caveats": "2013 leaf-off state (architecturally identical to 2023)."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_id": "S10",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S10_earchives_pbuildings_801_1916_ne.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings:801)",
+      "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/801",
+      "capture_date": "c. 1916-1920",
+      "camera_type": "historical_ground_bw",
+      "approx_camera_lat_lon": [40.42042, -86.91522],
+      "approx_camera_world_xy_m": [-129.0, -775.0],
+      "view_direction": "SW toward M1 North & East facades",
+      "azimuth_deg": 230,
+      "elevation_angle_deg": 5,
+      "facades_visible": [
+        "M1 North Facade (complete 9-bay elevation + portal)",
+        "M1 East Facade (complete 5-bay elevation)",
+        "M2 East Slope (northern end)"
+      ],
+      "architectural_elements_resolved": [
+        "Complete 4 + 1 + 4 bay symmetry of M1 North facade",
+        "Projecting round-arched Indiana limestone central North portal with grand masonry steps, recessed double entrance + fanlight, paired F02 center window, and wrought-iron balconette",
+        "Original 6-over-6 / multi-light wood sash (later replaced by modern dark-bronze 3-horizontal-pane sash) and original clay tile roof (later replaced by red standing-seam metal)"
+      ],
+      "era_caveats": "Pre-1959 historical photo: predates M3 SE elevator tower, M4 curved East link to Lynn Hall, NE ADA ramp, and modern 3-pane bronze window sash / standing-seam roof."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_id": "S11",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S11_earchives_pbuildings_2111_north_aerial.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings:2111)",
+      "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2111",
+      "capture_date": "c. 1960-1965",
+      "camera_type": "historical_oblique_aerial_bw",
+      "approx_camera_lat_lon": [40.42160, -86.91555],
+      "approx_camera_world_xy_m": [-157.0, -644.0],
+      "view_direction": "Due South high oblique aerial across Harrison St",
+      "azimuth_deg": 182,
+      "elevation_angle_deg": 42,
+      "facades_visible": [
+        "M1 North Facade (all 9 bays + all 8 basement windows + central arched portal)",
+        "M1 Full Hip Roof (North, East, West, and upper South features)",
+        "M3 SE 4-Story Elevator Tower",
+        "M2 South Wing Gable Roof",
+        "M4 East Vestibule & Curved Corridor"
+      ],
+      "architectural_elements_resolved": [
+        "Proves symmetrical East AND West curved eyebrow wall-dormers over stairs 1S02 and 1S01",
+        "Resolves all 3 steep gabled North dormers (each with paired/mullioned dormer sash)",
+        "Resolves South-slope central cross-gable and M3 SE 4-story elevator penthouse pyramidal hip roof",
+        "Confirms 4 basement windows East of North portal and 4 basement windows West of North portal"
+      ],
+      "era_caveats": "Post-1959 B&W aerial (includes M3 tower & M4 curved link; predates NE brick ADA ramp, M4b small north shed, and dark-bronze window replacement)."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_id": "S12 (left panel)",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S12_earchives_799_800_east_corridor_and_tower.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings:799)",
+      "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/799",
+      "capture_date": "c. 1960",
+      "camera_type": "historical_oblique_aerial_bw",
+      "approx_camera_lat_lon": [40.42055, -86.91465],
+      "approx_camera_world_xy_m": [-80.5, -760.5],
+      "view_direction": "SW elevated oblique aerial toward M4 corridor, M3 SE tower, and M2 East wall",
+      "azimuth_deg": 236,
+      "elevation_angle_deg": 30,
+      "facades_visible": [
+        "M4 Curved Brick Corridor (North concave & South convex walls + East vestibule double doors)",
+        "M3 SE 4-Story Elevator Tower (North & East walls) + 1S SE Flat Porch",
+        "M2 South Wing East Facade (all 6 exterior window bays south of M3)"
+      ],
+      "architectural_elements_resolved": [
+        "Confirms M4 curved corridor is solid windowless red brick with continuous light Indiana limestone parapet coping",
+        "Resolves double exterior doors on North face of M4 East vestibule (1S02)",
+        "Resolves upper square machine-room window/louver under hipped eave of M3 SE 4-story elevator tower",
+        "Resolves rectangular window bays along M2 East facade facing internal courtyard"
+      ],
+      "era_caveats": "c. 1960 B&W aerial immediately following Lynn Hall completion; predates NE brick ADA ramp and M4b small north shed."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_id": "S12 (right panel)",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S12_earchives_799_800_east_corridor_and_tower.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings:800)",
+      "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/800",
+      "capture_date": "c. 1960",
+      "camera_type": "historical_ground_bw",
+      "approx_camera_lat_lon": [40.42000, -86.91502],
+      "approx_camera_world_xy_m": [-112.0, -821.5],
+      "view_direction": "Due West past Lynn Hall West portal along M4 curved brick corridor",
+      "azimuth_deg": 274,
+      "elevation_angle_deg": 4,
+      "facades_visible": [
+        "M4 Curved Brick Corridor (North concave brick wall & limestone parapet coping)",
+        "M3 SE 4-Story Elevator Penthouse Tower (North upper wall & boxed hipped eave)"
+      ],
+      "architectural_elements_resolved": [
+        "Ground-level close-up confirming solid running-bond red brick (zero windows) on North face of M4 curved corridor",
+        "Continuous overhanging light Indiana limestone parapet coping (~0.18-0.22 m thick) capping M4",
+        "Upper square window/louver on North face of M3 SE 4-story elevator tower above M1 South hip eave"
+      ],
+      "era_caveats": "c. 1960 winter ground photograph."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_id": "S13",
+      "file": "audit/veterinary_pathology_building_48b5a5b/second_pass/sources/S13_earchives_2088_1978_south_gable_aerial.jpg",
+      "provider": "Purdue University Libraries e-Archives (pbuildings:2088)",
+      "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2088",
+      "capture_date": "1978-11-04",
+      "camera_type": "historical_oblique_aerial_bw",
+      "approx_camera_lat_lon": [40.41780, -86.91570],
+      "approx_camera_world_xy_m": [-169.5, -1066.0],
+      "view_direction": "Due North oblique aerial over Veterinary complex",
+      "azimuth_deg": 2,
+      "elevation_angle_deg": 32,
+      "facades_visible": [
+        "M2 South Gable End Wall",
+        "M1 South Hip Slope (central cross-gable & flanking small dormers)",
+        "M3 SE 4-Story Elevator Tower (South & West upper faces)"
+      ],
+      "architectural_elements_resolved": [
+        "Confirms M2 South end terminates in a full triangular masonry gable (no hip) with overhanging rake",
+        "Resolves 2 upper-gable rectangular windows symmetrically flanking the ridge centerline on M2 South wall",
+        "Resolves M1 South hip slope central cross-gable and two small flanking dormers"
+      ],
+      "era_caveats": "Distant 1978 B&W aerial; lower ground-floor details of M2 South wall are tree/shadow-softened and must be paired with 2026 CAD plan S05."
+    }
+  ]
+}

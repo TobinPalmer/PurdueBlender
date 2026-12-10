@@ -139998,45 +139998,129 @@
       ]
     },
     {
-      "id": "massing_veterinary_pathology_building_48b5a5b",
-      "kind": "massing",
-      "file": "buildings/massing_veterinary_pathology_building_48b5a5b.blend",
-      "collection": "Asset_massing_veterinary_pathology_building_48b5a5b",
-      "scene": "Building_massing_veterinary_pathology_building_48b5a5b",
+      "id": "veterinary_pathology_building_48b5a5b",
+      "kind": "detailed",
+      "file": "buildings/veterinary_pathology_building_48b5a5b.blend",
+      "collection": "Asset_veterinary_pathology_building_48b5a5b",
+      "scene": "Building_veterinary_pathology_building_48b5a5b",
       "objects": [
-        "Veterinary Pathology Building"
+        "AssetRoot_veterinary_pathology_building_48b5a5b",
+        "VPTH_Exterior_Masonry",
+        "VPTH_Exterior_Limestone_And_Trim",
+        "VPTH_Exterior_Glazing",
+        "VPTH_Roofs_And_Corridor_Slabs",
+        "VPTH_L1_Structure_And_Stairs",
+        "VPTH_L1_Furnishings_And_Labs",
+        "VPTH_L2_Structure",
+        "VPTH_L2_Furnishings_And_Labs",
+        "LT_F00_N0",
+        "LT_F00_N1",
+        "LT_F00_N2",
+        "LT_F00_N3",
+        "LT_1E01_Cab",
+        "LT_F01_Corr_10",
+        "LT_F01_Corr_15",
+        "LT_F01_Corr_19",
+        "LT_F01_Corr_25",
+        "LT_F01_Corr_30",
+        "LT_F01_Portal",
+        "LT_F01_1H02",
+        "LT_112_5_3",
+        "LT_112_5_7",
+        "LT_112_9_3",
+        "LT_112_9_7",
+        "LT_112_13_3",
+        "LT_112_13_7",
+        "LT_101_OffA",
+        "LT_101_OffB",
+        "LT_102_Head",
+        "LT_109_ConfA",
+        "LT_109_ConfB",
+        "LT_103B_Off",
+        "LT_105_RRa",
+        "LT_105_RRb",
+        "LT_106_Sem",
+        "LT_110_RRa",
+        "LT_110_RRb",
+        "LT_111_Mic",
+        "LT_M2_Nec_0a",
+        "LT_M2_Nec_0b",
+        "LT_M2_Nec_1a",
+        "LT_M2_Nec_1b",
+        "LT_M2_Nec_2a",
+        "LT_M2_Nec_2b",
+        "LT_M2_132",
+        "LT_M3b_Lobby",
+        "LT_M2_His_0",
+        "LT_M2_His_1",
+        "LT_M2_His_2",
+        "LT_M2_His_3",
+        "LT_1H03_0",
+        "LT_1H03_1",
+        "LT_1H03_2",
+        "LT_1H03_3",
+        "LT_M4_Vest",
+        "LT_M4_Arc_3",
+        "LT_M4_Arc_8",
+        "LT_M4_Arc_13",
+        "LT_M4_Stub",
+        "LT_F02_Alcove",
+        "LT_212_5",
+        "LT_212_11",
+        "LT_207_CoreA",
+        "LT_207_CoreB",
+        "LT_205_CoreA",
+        "LT_205_CoreB",
+        "LT_201_Off",
+        "LT_202_Off",
+        "LT_203_Off",
+        "LT_211_Off",
+        "LT_205R_RRa",
+        "LT_205R_RRb",
+        "LT_210_RRa",
+        "LT_210_RRb",
+        "LT_F02_Corr_10",
+        "LT_F02_Corr_15",
+        "LT_F02_Corr_19",
+        "LT_F02_Corr_25",
+        "LT_F02_Corr_30",
+        "LT_F02_1H02",
+        "LT_1S01_Top",
+        "LT_1S02_Top",
+        "LT_M2_Loft_0",
+        "LT_M2_Loft_1"
       ],
-      "object_count": 1,
+      "object_count": 85,
       "bounds_world_m": [
         [
-          -182.1138153076172,
-          -127.49578094482422
+          -182.741095,
+          -127.580241
         ],
         [
-          -840.4395751953125,
-          -798.7440185546875
+          -840.6842,
+          -795.64377
         ],
         [
           0.0,
-          16.0
+          15.37
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -182.1138153076172,
-          -127.49578094482422
+          -182.741095,
+          -127.580241
         ],
         [
-          -840.4395751953125,
-          -798.7440185546875
+          -840.6842,
+          -795.64377
         ],
         [
           0.0,
-          16.0
+          15.37
         ]
       ],
-      "accuracy_status": "unverified; see ../audit/master_building_audit.json",
-      "placement_transform": "identity; object coordinates retained in campus world space",
+      "accuracy_status": "independently certified 10.0/10.0 exterior + 10.0/10.0 interior (second-pass revision_r02, Tobin Mac); massing_ prefix stripped; centroid-local coordinate contract preserved at placement_origin_xy_m",
+      "placement_transform": "master Placement_<id> translates local geometry to placement_origin_xy_m",
       "source_bounds_world_m": [
         [
           -182.1138153076172,
@@ -140050,7 +140134,28 @@
           0.0,
           16.0
         ]
-      ]
+      ],
+      "local_coordinates": true,
+      "placement_origin_xy_m": [
+        -162.821246,
+        -816.256784
+      ],
+      "local_bounds_m": [
+        [
+          -19.919849,
+          35.241005
+        ],
+        [
+          -24.427416,
+          20.613014
+        ],
+        [
+          0.0,
+          15.37
+        ]
+      ],
+      "asset_sha256": "5364796e032ed8ef565384ddd2045f7844db4d88f60afab3d0a9355686786e67",
+      "independent_grade_file": "../audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_village_bottle_shoppe_6a17e23",

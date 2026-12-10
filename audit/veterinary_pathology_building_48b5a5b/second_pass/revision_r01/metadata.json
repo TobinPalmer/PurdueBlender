@@ -1,0 +1,164 @@
+{
+  "asset_id": "veterinary_pathology_building_48b5a5b",
+  "revision": "revision_r01",
+  "timestamp_utc": "2026-12-10T04:32:32.667895+00:00",
+  "blend_path": "modular/buildings/veterinary_pathology_building_48b5a5b.blend",
+  "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19",
+  "blend_size_bytes": 2966114,
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES_METAL_GPU",
+  "render_samples": 22,
+  "render_resolution": [
+    1280,
+    854
+  ],
+  "renders_count": 22,
+  "stale_renders": 0,
+  "elapsed_seconds": 477.7,
+  "technical_gates": {
+    "sat_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "floating_gt_18mm_count": 0,
+    "inverted_closed_shells": 0,
+    "mirrored_img_uvs_count": 0,
+    "blocked_glazing_structural_count": 0,
+    "window_blocked_by_furniture_count": 0,
+    "frosted_glass_faces": 2,
+    "sky_leaks_count": 0,
+    "flat_2node_materials": 0,
+    "obj_coord_tex_brick": 0,
+    "wave_wood_shaders": 0,
+    "non_empty_image_paths": 0,
+    "visible_lights": 0,
+    "bounds_min": [
+      -19.9198,
+      -24.3924,
+      0.0
+    ],
+    "bounds_max": [
+      35.241,
+      20.613,
+      15.37
+    ]
+  },
+  "renders": [
+    {
+      "file": "renders_exterior/ext_01_ne_hero_s07.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_02_west_panorama_s08.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_03_north_harrison_portal_s10.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_04_se_curved_corridor_s12.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_05_south_m2_gable_s13.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_06_nw_oblique_s11.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_07_aerial_nadir_s01.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_exterior/ext_08_east_m4_vestibule_shed.png",
+      "category": "exterior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_01_f01_classroom_112_s14.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_02_f01_north_lobby_corridor.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_03_f01_cpb_office_101.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_04_f01_conference_109.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_05_f01_restroom_105_frosted.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_06_m2_necropsy_lab_122.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_07_m2_histopathology_lab_121.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_08_m4_curved_corridor.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_09_f02_microscopy_lab_212.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_10_f02_molecular_core_205.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_11_f02_east_stair_1s02.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/int_12_f02_balconette_alcove.png",
+      "category": "interior",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/cut_01_f01_plan.png",
+      "category": "cutaway",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    },
+    {
+      "file": "renders_interior/cut_02_f02_plan.png",
+      "category": "cutaway",
+      "blend_sha256": "4663c47993e45961df2f452ee185795cbbe88d15a16ce60a46cb36380edcda19"
+    }
+  ]
+}

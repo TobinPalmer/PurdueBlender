@@ -181,7 +181,7 @@ CREC retains its legacy massing filename and campus-world direct-link coordinate
 | Von’s Shops | [massing_von_s_d207e41.blend](buildings/massing_von_s_d207e41.blend) | 1 |
 | Veterinary Animal Isolation Building 2 (VA2) | [massing_veterinary_animal_isolation_building_2_ebb4142.blend](buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | 1113 |
 | Veterinary Medicine Isolation Facility | [veterinary_medicine_isolation_facility_66d1305.blend](buildings/veterinary_medicine_isolation_facility_66d1305.blend) | 145 |
-| Veterinary Pathology Building | [massing_veterinary_pathology_building_48b5a5b.blend](buildings/massing_veterinary_pathology_building_48b5a5b.blend) | 1 |
+| Veterinary Pathology Building (VPTH) | [veterinary_pathology_building_48b5a5b.blend](buildings/veterinary_pathology_building_48b5a5b.blend) | 85 |
 | Wang Hall | [wang_hall_wang_0dac5ab.blend](buildings/wang_hall_wang_0dac5ab.blend) | 12 |
 | Wood Street Parking Garage (second-pass verified 10.0/10.0 ext+int) | [wood_street_garage_pgw_2fa056e.blend](buildings/wood_street_garage_pgw_2fa056e.blend) | 131 |
 

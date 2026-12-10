@@ -6999,11 +6999,11 @@
     },
     {
       "name": "Veterinary Pathology Building",
-      "asset": "modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend",
-      "grade": 8.2,
-      "grade_cell": "[8.2/10](audit/veterinary_pathology_building/independent_grade_r2/grade_result.json)",
+      "asset": "modular/buildings/veterinary_pathology_building_48b5a5b.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json)",
       "status": "Finished",
-      "building_id": "massing_veterinary_pathology_building_48b5a5b",
+      "building_id": "veterinary_pathology_building_48b5a5b",
       "old_rank": 123,
       "old_grade": 8.2,
       "importance": 2,
@@ -7042,8 +7042,8 @@
       "prominence_points": 5.0,
       "grade_points": 8.947368421052637,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/veterinary_pathology_building_48b5a5b/README.md",
       "rank": 142
     },
     {

@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **169 / 232 buildings verified 10/10 (63 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **37 / 48** (11 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **170 / 232 buildings verified 10/10 (62 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **38 / 48** (10 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **37** | **11** | 77.1% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **38** | **10** | 79.2% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **169** | **63** | **72.8%** |
+| **All campus buildings** | **232** | **170** | **62** | **73.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -181,7 +181,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | **[10.0/10 (r03)](audit/ross_ade/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/ross_ade/) |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
-| 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.5/10 ext · 5.8/10 int (r01)](audit/massing_veterinary_pathology_building_48b5a5b/second_pass/review_r01/result.json) |
+| 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | **[10.0/10 (r02)](audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/veterinary_pathology_building_48b5a5b/) |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |
 | 144 | [Wood Street Parking Garage](modular/buildings/wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | **[10.0/10 (r02)](audit/wood_street_garage_pgw_2fa056e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wood_street_garage_pgw_2fa056e/) |
 | 145 | [Campus Edge](modular/buildings/campus_edge_343e3d8.blend) | Tobin | **[10.0/10 (r03)](audit/campus_edge_343e3d8/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/campus_edge_343e3d8/) |
@@ -261,7 +261,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/) |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | In progress |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841332_9b3bd1f/) |
-| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | Remaining |
+| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | In progress |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | **[10.0/10 (r03)](audit/massing_joyful_journeys_abaf5c3/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_joyful_journeys_abaf5c3/) |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | Remaining |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | **[10.0/10 (r02)](audit/massing_riverside_covenannt_church_3a60684/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_riverside_covenannt_church_3a60684/) |
@@ -435,7 +435,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | world | Pending | location proxy |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin | local (`-403.2, 805.2`) | Pending | — |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | world | Verified | Location proxy resolved (Jimmy John's, 311 W State St — private retail absent from Purdue GIS): verified against Indiana 2018 LiDAR OID 443017, live OSM Way 116427223, & Esri aerial (wall err 0.325m, rot 0.00 deg at -10.32 deg), clean Z_min=0.000m flush, W State St >3m & W alley >=0.83m clear, neighbors >=7.37m. Linked in master; no fix needed. |
-| 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin | world | Pending | — |
+| 142 | [Veterinary Pathology Building](modular/buildings/veterinary_pathology_building_48b5a5b.blend) | Tobin | world | Pending | — |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | world | Verified | Location proxy resolved (CRTN, 270 S Russell St): verified against Purdue GIS FID 914 & Esri aerial (97.3% Z=2m walls <=0.30m, exterior shell err 0.193m, rot -0.04 deg at -0.97 deg), clean Z_min=0.000m flush, S Russell St >=7.66m clear, joins Land O'Lakes Center cleanly on south. Linked in master; no fix needed. |
 | 144 | [Wood Street Parking Garage](modular/buildings/wood_street_garage_pgw_2fa056e.blend) | Tobin | local (`313.5, -503.9`) | Pending | — |
 | 145 | [Campus Edge](modular/buildings/campus_edge_343e3d8.blend) | Tobin | excluded (world) | Pending | location proxy; excluded from master (residential scope) |
