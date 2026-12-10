@@ -161,10 +161,10 @@ def add_provenance_bedroom(b, u0, u1, v0, v1, z0, art_mat="P05_Sign_ArtGeo", duv
     b.sign_on_wall("+U", u0 + 0.02, cv, z0 + 1.76, 1.45, 0.96, art_mat, frame_mat="metal_black")
 
 
-def add_provenance_bath(b, u0, u1, v0, v1, z0):
+def add_provenance_bath(b, u0, u1, v0, v1, z0, win_u_range=None):
     """Exact prov_web_16..18 Provenance Suite Bathroom: natural oak vanity on 100% solid drywall,
     true hollow porcelain sink, black-framed mirror + LED bar, sculpted white porcelain toilet,
-    subway-tiled walk-in shower w/ frosted privacy window, bathmat & iconic striped curtain!"""
+    full-height subway-tiled walk-in shower w/ frosted privacy window, bathmat & iconic striped curtain!"""
     # Natural white-oak vanity strictly on solid drywall (v0 + 1.48 .. v0 + 3.22 -> clear of v=1.55..2.45 doorway!)
     b.box(u0 + 0.14, u0 + 0.64, v0 + 1.52, v0 + 3.18, z0 + 0.02, z0 + 0.10, "door_charcoal")
     b.box(u0 + 0.12, u0 + 0.68, v0 + 1.48, v0 + 3.22, z0 + 0.12, z0 + 0.80, "oak_natural")
@@ -192,12 +192,18 @@ def add_provenance_bath(b, u0, u1, v0, v1, z0):
     b.pipe((u1 - 0.14, v0 + 3.20, z0 + 1.22), (u1 - 0.14, v0 + 4.00, z0 + 1.22), 0.012, "metal_black", segs=8)
     b.bevel_box(u1 - 0.21, u1 - 0.16, v0 + 3.32, v0 + 3.88, z0 + 0.84, z0 + 1.20, "sofa_charcoal", bev=0.012)
     b.box(u0 + 0.90, u1 - 0.55, v1 - 2.15, v1 - 1.50, z0 + 0.014, z0 + 0.030, "rug_cream")
-    # Walk-in white shower enclosure at North end (v1 - 1.35 .. v1 - 0.14) w/ subway tile surround & striped curtain!
+    # Walk-in white shower enclosure at North end (v1 - 1.35 .. v1 - 0.14) w/ full-height Z=2.20 m subway tile surround!
     b.box(u0 + 0.14, u1 - 0.14, v1 - 1.35, v1 - 0.14, z0 + 0.02, z0 + 0.14, "porcelain")
     b.box(u0 + 0.14, u0 + 0.24, v1 - 1.35, v1 - 0.14, z0 + 0.16, z0 + 2.20, "subway_tile")
     b.box(u1 - 0.24, u1 - 0.14, v1 - 1.35, v1 - 0.14, z0 + 0.16, z0 + 2.20, "subway_tile")
-    # Back shower wall subway tile strictly below frosted window sill (z0 + 0.16 .. z0 + 0.66 -> 0 blocked glazing!)
-    b.box(u0 + 0.26, u1 - 0.26, v1 - 0.24, v1 - 0.14, z0 + 0.16, z0 + 0.66, "subway_tile")
+    # Back shower wall subway tile cleanly up to Z=2.20 m around frosted window (0 blocked glass, >=20 mm SAT clear!)
+    b.box(u0 + 0.26, u1 - 0.26, v1 - 0.24, v1 - 0.14, z0 + 0.16, z0 + 0.56, "subway_tile")
+    if win_u_range is not None:
+        wu0, wu1 = win_u_range
+        if wu0 - 0.08 > u0 + 0.30:
+            b.box(u0 + 0.26, wu0 - 0.08, v1 - 0.24, v1 - 0.14, z0 + 0.58, z0 + 2.20, "subway_tile")
+        if u1 - 0.26 > wu1 + 0.12:
+            b.box(wu1 + 0.08, u1 - 0.26, v1 - 0.24, v1 - 0.14, z0 + 0.58, z0 + 2.20, "subway_tile")
     b.pipe((u1 - 0.26, v1 - 0.74, z0 + 2.02), (u1 - 0.46, v1 - 0.74, z0 + 1.94), 0.014, "metal_black", segs=8)
     b.cylinder_z(u1 - 0.48, v1 - 0.74, z0 + 1.88, z0 + 1.93, 0.065, "metal_black", segs=12)
     b.cylinder_z(u1 - 0.28, v1 - 0.74, z0 + 1.18, z0 + 1.28, 0.055, "metal_black", segs=12)
@@ -254,7 +260,7 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
 
     # 4. SHOWCASE UNIT 101 NORTH (u=-15.20..-6.35): PRIMARY BEDROOM + STRIPED-CURTAIN BATHROOM!
     add_provenance_bedroom(b_furn, -15.10, -10.20, 1.40, 9.05, z0, art_mat="P05_Sign_ArtGeo", duvet_mat="duvet_sage")
-    add_provenance_bath(b_furn, -10.02, -6.45, 1.40, 9.05, z0)
+    add_provenance_bath(b_furn, -10.02, -6.45, 1.40, 9.05, z0, win_u_range=(-9.925, -8.125))
     add_baseboard(b_furn, "U", -15.13, 1.44, 8.85, z0, "door_charcoal", side=1)
     add_baseboard(b_furn, "U", -10.17, 2.50, 8.85, z0, "door_charcoal", side=-1)
     add_baseboard(b_furn, "V", 9.05, -15.05, -10.24, z0, "door_charcoal", side=-1)
@@ -308,11 +314,12 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
         add_hollow_sink(b_furn, -20.76, sv, z0 + 0.88, su=0.20, sv=0.28, mat_rim="porcelain", mat_in="porcelain")
         b_furn.pipe((-21.02, sv, z0 + 0.90), (-21.02, sv, z0 + 1.14), 0.014, "metal_black", segs=8)
         b_furn.pipe((-21.02, sv, z0 + 1.14), (-20.82, sv, z0 + 1.07), 0.012, "metal_black", segs=8)
-    # Brushed-Stainless Paper Towel Dispenser w/ dark bottom slot + Open-Top Brushed-Stainless Waste Bin!
-    b_furn.box(-21.10, -20.84, 6.55, 7.05, z0 + 1.28, z0 + 1.74, "stainless")
-    b_furn.box(-21.06, -20.86, 6.62, 6.98, z0 + 1.24, z0 + 1.262, "basin_dark")
-    b_furn.box(-21.10, -20.54, 6.50, 7.10, z0 + 0.02, z0 + 0.78, "stainless")
-    b_furn.box(-21.06, -20.58, 6.55, 7.05, z0 + 0.798, z0 + 0.818, "basin_dark")
+    # Brushed-Stainless Paper Towel Dispenser (w/ dark slot) + Clearly Visible Grounded Open-Top Waste Bin on NW North Wall!
+    # Positioned left of the North frosted window (-19.40..-17.20) so BOTH fixtures are 100% unobstructed & uncropped in int_06!
+    b_furn.box(-20.42, -19.90, 8.60, 8.84, z0 + 1.28, z0 + 1.74, "stainless")
+    b_furn.box(-20.36, -19.96, 8.64, 8.82, z0 + 1.24, z0 + 1.262, "basin_dark")
+    b_furn.box(-20.46, -19.86, 8.32, 8.82, z0 + 0.02, z0 + 0.78, "stainless")
+    b_furn.box(-20.41, -19.91, 8.37, 8.77, z0 + 0.798, z0 + 0.818, "basin_dark")
     # Properly Enclosed ADA Stall 1 (v=2.95..5.40, wide-open ADA entrance!) + Closed Stall 2 (v=5.40..7.60) on East Wall!
     b_furn.box(-17.40, -17.30, 2.88, 7.65, z0 + 2.08, z0 + 2.15, "chrome")
     for sv in (4.20, 6.50):
