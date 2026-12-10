@@ -1,0 +1,128 @@
+[
+  {
+    "file": "sv_01_south_third_mid_wide.jpg",
+    "panoid": "aA7N61J7CCbgrHQ3iCiDAg",
+    "date": "2018-08",
+    "lat": 40.4273012692743,
+    "lon": -86.92035840488909,
+    "yaw": 1.2,
+    "fov": 85
+  },
+  {
+    "file": "sv_01_south_third_mid_zoom.jpg",
+    "panoid": "aA7N61J7CCbgrHQ3iCiDAg",
+    "date": "2018-08",
+    "lat": 40.4273012692743,
+    "lon": -86.92035840488909,
+    "yaw": 1.2,
+    "fov": 48
+  },
+  {
+    "file": "sv_02_sw_third_starbucks_wide.jpg",
+    "panoid": "R64ueAhOKguucussZUyaPw",
+    "date": "2018-08",
+    "lat": 40.42730868149242,
+    "lon": -86.9207340200713,
+    "yaw": 28.4,
+    "fov": 85
+  },
+  {
+    "file": "sv_02_sw_third_starbucks_zoom.jpg",
+    "panoid": "R64ueAhOKguucussZUyaPw",
+    "date": "2018-08",
+    "lat": 40.42730868149242,
+    "lon": -86.9207340200713,
+    "yaw": 28.4,
+    "fov": 48
+  },
+  {
+    "file": "sv_03_se_third_quad_wide.jpg",
+    "panoid": "JcJ-cLM0JBzxfphdmyHjzw",
+    "date": "2018-08",
+    "lat": 40.427327422885035,
+    "lon": -86.91987804439104,
+    "yaw": 329.1,
+    "fov": 85
+  },
+  {
+    "file": "sv_03_se_third_quad_zoom.jpg",
+    "panoid": "JcJ-cLM0JBzxfphdmyHjzw",
+    "date": "2018-08",
+    "lat": 40.427327422885035,
+    "lon": -86.91987804439104,
+    "yaw": 329.1,
+    "fov": 48
+  },
+  {
+    "file": "sv_04_west_krach_plaza_wide.jpg",
+    "panoid": "gQoM80Z9AzQBT7bU-NI9Bw",
+    "date": "2018-08",
+    "lat": 40.4273110450212,
+    "lon": -86.92085519796632,
+    "yaw": 26.4,
+    "fov": 85
+  },
+  {
+    "file": "sv_04_west_krach_plaza_zoom.jpg",
+    "panoid": "gQoM80Z9AzQBT7bU-NI9Bw",
+    "date": "2018-08",
+    "lat": 40.4273110450212,
+    "lon": -86.92085519796632,
+    "yaw": 26.4,
+    "fov": 48
+  },
+  {
+    "file": "sv_05_north_wiley_alley_wide.jpg",
+    "panoid": "3ggCuhbhT0g2Vze9A3BRqA",
+    "date": "2007-09",
+    "lat": 40.42859742136161,
+    "lon": -86.9198853075569,
+    "yaw": 212.8,
+    "fov": 85
+  },
+  {
+    "file": "sv_05_north_wiley_alley_zoom.jpg",
+    "panoid": "3ggCuhbhT0g2Vze9A3BRqA",
+    "date": "2007-09",
+    "lat": 40.42859742136161,
+    "lon": -86.9198853075569,
+    "yaw": 212.8,
+    "fov": 48
+  },
+  {
+    "file": "sv_06_east_russell_far_wide.jpg",
+    "panoid": "j8W55CAbbOpiRDIxjrnzAQ",
+    "date": "2023-07",
+    "lat": 40.42781298100207,
+    "lon": -86.91918987357991,
+    "yaw": 271.5,
+    "fov": 85
+  },
+  {
+    "file": "sv_06_east_russell_far_zoom.jpg",
+    "panoid": "j8W55CAbbOpiRDIxjrnzAQ",
+    "date": "2023-07",
+    "lat": 40.42781298100207,
+    "lon": -86.91918987357991,
+    "yaw": 271.5,
+    "fov": 48
+  },
+  {
+    "file": "sv_07_south_third_west_wide.jpg",
+    "panoid": "jBULiXOf3g5Jk-KOvUwQww",
+    "date": "2018-08",
+    "lat": 40.427313446986716,
+    "lon": -86.92097782815715,
+    "yaw": 46.1,
+    "fov": 85
+  },
+  {
+    "file": "sv_07_south_third_west_zoom.jpg",
+    "panoid": "jBULiXOf3g5Jk-KOvUwQww",
+    "date": "2018-08",
+    "lat": 40.427313446986716,
+    "lon": -86.92097782815715,
+    "yaw": 46.1,
+    "fov": 48
+  }
+]
