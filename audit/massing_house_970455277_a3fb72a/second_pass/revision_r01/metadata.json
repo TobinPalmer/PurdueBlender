@@ -1,0 +1,64 @@
+{
+  "asset_id": "massing_house_970455277_a3fb72a",
+  "revision": "revision_r01",
+  "true_address": "242 S. Grant Street, West Lafayette, IN 47906 (Purdue GIS FID 929 / OSM Way 970455222)",
+  "relocation_target_campus_xy": [
+    307.5,
+    -753.6
+  ],
+  "blend_sha256": "24380275a455dc421bed93df2778203d5e9281d46f81202b6bab3f143112f74e",
+  "blend_bytes": 2323844,
+  "total_renders": 26,
+  "exterior_renders": [
+    "ext_01_west_front_hero.png",
+    "ext_02_sw_oblique_hero.png",
+    "ext_03_se_east_parking_deck.png",
+    "ext_04_nw_oblique_wicker_terrace.png",
+    "ext_05_closeup_portico_aoii_arches.png",
+    "ext_06_closeup_north_wicker_terrace.png",
+    "ext_07_closeup_west_red_bench.png",
+    "ext_08_aerial_sw.png",
+    "ext_09_aerial_ne.png",
+    "ext_10_aerial_nadir_top.png"
+  ],
+  "interior_renders": [
+    "cutaway_l0.png",
+    "cutaway_l1.png",
+    "cutaway_l2.png",
+    "cutaway_l3.png",
+    "int_01_l0_grade_vestibule_garage.png",
+    "int_02_l1_grand_marble_foyer.png",
+    "int_03_l1_coffered_dining_hall.png",
+    "int_04_l1_pocket_doors_teal_room.png",
+    "int_05_l1_deep_teal_chapter_lounge.png",
+    "int_06_l1_residential_lounge_stair.png",
+    "int_07_l1_mailroom_mudroom.png",
+    "int_08_l1_se_commercial_kitchen.png",
+    "int_09_l2_builtin_bunk_suite.png",
+    "int_10_l2_teal_hex_bathroom.png",
+    "int_11_l2_study_lounge_stairwell.png",
+    "int_12_l3_laundry_room.png"
+  ],
+  "stale_renders": 0,
+  "gates": {
+    "sat_4mm": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "sat_6mm": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "closed_shells": 7454,
+    "inverted_closed_shells": 0,
+    "components": 7748,
+    "floating_gt_18mm": 0,
+    "exterior_glazing_panes": 50,
+    "blocked_exterior_glazing": 0,
+    "sky_leaks": 0,
+    "mirrored_art_uvs": 0
+  },
+  "elapsed_sec": 430.6
+}
