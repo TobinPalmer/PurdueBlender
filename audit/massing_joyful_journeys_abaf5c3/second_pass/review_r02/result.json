@@ -1,0 +1,201 @@
+{
+  "building_id": "massing_joyful_journeys_abaf5c3",
+  "building_name": "Joyful Journey Adult Day Service (600 Lindberg Rd, West Lafayette, R223)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_joyful_journeys_abaf5c3.blend",
+  "asset_sha256": "8af11a9be07a5207bbc23475c5de68277c4e64958e9792703f51a014ad74e8cc",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:20:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 9.85,
+  "exterior_score": 9.85,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/86 blocked exterior glazing verified outward & inward; NE flagpole cleanly shifted to (U=16.6, V=6.55) clear of both North 1F/2F windows."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Crisp 50-star 13-stripe American Flag, white sloped raking fascia trim + centered white square louvered attic vents on BOTH South & East 2F wall-dormers (sv_02), white louvered rooftop cupola w/ bell roof & finial, recessed front porch w/ balustrade & craftsman door, and uncropped 600 / Joyful Journey corner signs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "id": "EXT-R2-1",
+          "points": -0.15,
+          "reason": "When the projecting stone front gable ridge was lowered to 4.78 m in r02 (removing the ext_08 poke), the triangular fieldstone front gable wall apex remained slightly taller than the roof plane, causing a sharp tan stone triangular peak to poke straight up above the grey shingle roof ridge & white rake fascia in ext_01_south_hero.png, ext_05_sw_arborvitae_wing.png, ext_06_elev_south.png, ext_09_elev_west.png, and ext_10_aerial_north.png."
+        }
+      ],
+      "notes": "Exact 12-vertex footprint & 2018 LiDAR heights (NeighborClear=true); ext_08 North roof ridge is now 100% clean."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Warm rustic Indiana brown/tan fieldstone, taupe-olive horizontal lap siding, barn-red shutters, weathered grey shingles, seamless rounded concrete drop-off, and lush Fibonacci pure-leaf trees & arborvitaes."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "24/24 fresh post-save PNGs (+165.4s..+1055.0s, 0 stale) with ext_10 cleanly uncropped around both SE signs."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 10.0,
+    "max_score": 10.0,
+    "accepted": true,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "100% locked 10.0/10.0 interior: all 4 stairwell ceiling rim edges sealed in white drywall fascia + solid closed stair risers (int_08), sealed Hearth & OMA corner walls (int_02, int_04), and int_11 showcases the East-wall Shaker Nursing Supply Cabinets, vitals kit, first-aid organizer, stairwell balustrade & consultation seating!"
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & restroom/hearth craft",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "Articulated 3-panel Shaker reception desk w/ offset monitor clear of Welcome mural (int_01); 4-panel Shaker kitchen island w/ brass pulls & genuine recessed hollow stainless undermount sink + gooseneck faucet (int_06..07); recessed dark-soot Hearth fireplace w/ wrought-iron grate, 3 charred oak logs, glowing embers & open-bar iron spark screen (int_02..03); articulated 3-panel F2 executive desk w/ blotter & banker's lamp (int_10..11); and 1F ADA Restroom w/ 2 genuine recessed hollow porcelain undermount sinks, glowing LED vanity bars, ceiling drum light, unobstructed frosted North window, sculpted toilet, bilateral grab bars & uncropped stainless towel dispenser + waste bin (int_09)!"
+      },
+      "furniture_materials_and_craft": {
+        "label": "Furniture detailing, signage, trim & decor",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "Padded unclipped OPENING MINDS THROUGH ART banner (int_01, int_05), continuous white baseboards across F1 & F2, smooth 24-segment ceramic floral vases w/ tulips, flush chair backrest posts, 100% unique artwork across every room (new tulip-garden & Wabash sunset paintings), OMA paint caddies/palettes & oak gallery viewing bench!"
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_01_south_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_02_se_intersection_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_03_east_salisbury.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_04_ne_garden_flagpole.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_05_sw_arborvitae_wing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_06_elev_south.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_07_elev_east.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_08_elev_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_09_elev_west.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/ext_10_aerial_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_01_foyer_reception.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_02_hearth_fireplace.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_03_piano_singalong.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_04_oma_art_studio.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_05_oma_gallery_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_06_dining_room.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_07_warming_kitchen.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_08_games_bingo_parlor.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_09_ada_restroom.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_10_f2_executive_office.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/int_11_f2_consult_nursing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/plan_01_f1_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/plan_02_f2_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r02/plan_03_section_oblique.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "moderate",
+      "views": [
+        "ext_01_south_hero.png",
+        "ext_05_sw_arborvitae_wing.png",
+        "ext_06_elev_south.png",
+        "ext_09_elev_west.png",
+        "ext_10_aerial_north.png"
+      ],
+      "summary": "Lowering the projecting stone front gable roof ridge to 4.78 m in r02 left the triangular fieldstone front gable wall apex slightly taller than the sloped roof plane, creating a visible tan stone triangle poking straight up above the grey shingle roof ridge & white gable rake fascia in ext_01, ext_05, ext_06, ext_09, and ext_10.",
+      "required_fix": "Lower the triangular fieldstone front gable wall apex (and matching white rake trim if needed) cleanly below the 4.78 m roof ridge plane (e.g., apex at ~4.74 m) so zero stone wall pokes through the shingle roof or white gable fascia, while preserving all 14 interior/plan views (locked 10.0/10.0) and all other exterior fixes 100% intact."
+    }
+  ],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 1732861,
+    "disk_blend_sha256": "8af11a9be07a5207bbc23475c5de68277c4e64958e9792703f51a014ad74e8cc",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 24,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 165.4,
+    "renders_max_post_save_dt_s": 1055.0,
+    "independent_blender_check": {
+      "scene": "Building_massing_joyful_journeys_abaf5c3",
+      "collection": "Asset_massing_joyful_journeys_abaf5c3",
+      "root": "AssetRoot_massing_joyful_journeys_abaf5c3",
+      "objects": 22,
+      "meshes": 4,
+      "verts": 66997,
+      "faces": 21936,
+      "nan_verts": 0,
+      "lights_total": 17,
+      "lights_bad": 0,
+      "images_packed": 15,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_overlap_count": 0,
+      "glass_face_count": 86,
+      "blocked_glazing_count": 0,
+      "neighbor_clear": true,
+      "bounds_all_min": [-105.551, 2045.627, -0.06],
+      "bounds_all_max": [-59.28, 2080.575, 7.95]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_joyful_journeys_abaf5c3.blend verified independently as 8af11a9be07a5207bbc23475c5de68277c4e64958e9792703f51a014ad74e8cc (1,732,861 bytes), exact match to r02/fresh_open_check.json and board #465."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "14 primary sources verified in audit/massing_joyful_journeys_abaf5c3/second_pass/sources/ including sv_01..09, esri_z19/z20, calibrated 12-vertex footprint, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 tiny exterior regression (EXT-R2-1: projecting stone front gable wall apex poking above the lowered 4.78 m roof ridge in ext_01, ext_05, ext_06, ext_09, ext_10); Interior is a locked 10.0/10.0 with all prior findings 100% resolved."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (4 meshes, 66,997 verts / 21,936 faces, 0 NaNs, 0 rotated-UV OBB SAT overlaps across 745 boxes, 0/86 blocked exterior glazing outward & inward) AND 24/24 PNGs strictly post-date saved .blend (+165.4s..+1055.0s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_joyful_journeys_abaf5c3, Collection Asset_massing_joyful_journeys_abaf5c3, AssetRoot at (0,0,0), 17/17 completely invisible native Cycles lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 15/15 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Calibrated 12-vertex world bounds X=[-105.551, -59.28], Y=[2045.627, 2080.575], Z=[-0.06, 7.95] with NeighborClear=true and zero footprint regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
