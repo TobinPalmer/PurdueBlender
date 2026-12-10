@@ -110,6 +110,8 @@ def generate_textures() -> dict[str, Path]:
         "pano_xray":    TMP_TEX_DIR / "tex_zundo_pano_xray.png",
         "dental_chart": TMP_TEX_DIR / "tex_zundo_dental_chart.png",
         "exit_sign":    TMP_TEX_DIR / "tex_zundo_exit_sign.png",
+        "room_plaques": TMP_TEX_DIR / "tex_zundo_room_plaques.png",
+        "wellness_art": TMP_TEX_DIR / "tex_zundo_wellness_art.png",
     }
     try:
         from PIL import Image, ImageDraw, ImageFilter
@@ -242,31 +244,36 @@ def generate_textures() -> dict[str, Path]:
             dr.rectangle([x0, y0, x1, y1], fill=(247+v, 248+v, 250+v, 255))
     im.save(expected["subway_tile"])
 
-    # 8. Official Zundo Family Dentistry Brand Sign (2x-supersampled embedding real S07 official logo w/ bold navy-slate contrast!)
-    im = Image.new("RGBA", (1024, 384), (242, 238, 230, 255))
+    # 8. Official Zundo Family Dentistry Brand Sign (R01-F03: bold crescent-smile 'u', generous subtitle padding, warm anti-glare stone!)
+    im = Image.new("RGBA", (1024, 384), (224, 218, 206, 255))
     dr = ImageDraw.Draw(im)
-    dr.rectangle([10, 10, 1013, 373], outline=(28, 46, 78, 255), width=10)
-    dr.rectangle([26, 26, 997, 357], outline=(98, 116, 144, 255), width=3)
+    dr.rectangle([10, 10, 1013, 373], outline=(20, 36, 66, 255), width=10)
+    dr.rectangle([28, 28, 995, 355], outline=(68, 86, 114, 255), width=3)
     if LOGO_SRC.exists():
         logo = Image.open(LOGO_SRC).convert("RGBA")
-        # Lightly reinforce crescent-smile "u" alpha & tint to crisp deep Zundo navy-slate for outdoor legibility!
+        # Boldly reinforce the thin crescent-smile "u" stroke (20%..44% X, upper 66% Y) so "Zundo" NEVER fades to "Z ndo"!
         lw, lh = logo.size
-        target_h = 206
+        target_h = 204
         target_w = int(lw * (target_h / float(lh)))
         logo_rs = logo.resize((target_w, target_h), Image.Resampling.LANCZOS)
-        a_ch = logo_rs.split()[3].filter(ImageFilter.MaxFilter(3))
-        navy_logo = Image.new("RGBA", (target_w, target_h), (26, 46, 82, 255))
-        navy_logo.putalpha(a_ch)
+        a_base = logo_rs.split()[3].filter(ImageFilter.MaxFilter(3))
+        a_thick = a_base.filter(ImageFilter.MaxFilter(5))
+        # Paste thickened alpha over the crescent "u" region so it reads bold outdoors AND indoors!
+        cx0, cx1, cy1 = int(target_w * 0.19), int(target_w * 0.46), int(target_h * 0.66)
+        a_base.paste(a_thick.crop((cx0, 0, cx1, cy1)), (cx0, 0))
+        navy_logo = Image.new("RGBA", (target_w, target_h), (18, 36, 68, 255))
+        navy_logo.putalpha(a_base)
         im.alpha_composite(navy_logo, ((1024 - target_w) // 2, 42))
     else:
         f1 = _load_font(84)
-        dr.text((512, 125), "Zundo", fill=(26, 46, 82, 255), font=f1, anchor="mm")
+        dr.text((512, 125), "Zundo", fill=(18, 36, 68, 255), font=f1, anchor="mm")
         f2 = _load_font(44)
-        dr.text((512, 205), "Family Dentistry", fill=(42, 64, 102, 255), font=f2, anchor="mm")
-    dr.line([(140, 274), (884, 274)], fill=(58, 78, 112, 255), width=4)
-    f_sub = _load_font(30)
+        dr.text((512, 205), "Family Dentistry", fill=(32, 54, 92, 255), font=f2, anchor="mm")
+    dr.line([(120, 276), (904, 276)], fill=(44, 64, 98, 255), width=4)
+    # 21px bold subtitle -> ~740px wide inside 966px inner border (~110px clean margin on BOTH sides -> ZERO clipping!)
+    f_sub = _load_font(21)
     dr.text((512, 314), "1827 NORTHWESTERN AVE  •  DR. ERIK ZUNDO  •  DR. SARAH SAUTTER",
-            fill=(28, 44, 74, 255), font=f_sub, anchor="mm")
+            fill=(18, 34, 62, 255), font=f_sub, anchor="mm")
     im.save(expected["brand_sign"])
 
     # 9. Crisp 2x-Supersampled Digital Panoramic Dental Radiograph (CBCT / OPG X-Ray Display!)
@@ -339,6 +346,47 @@ def generate_textures() -> dict[str, Path]:
     dr.rectangle([10, 10, 501, 181], outline=(40, 44, 48, 255), width=8)
     dr.text((256, 98), "EXIT", fill=(214, 34, 34, 255), font=_load_font(112), anchor="mm")
     im.save(expected["exit_sign"])
+
+    # 12. Crisp 2x-Supersampled ADA Corridor Room Number & Label Plaque Atlas (4x3 grid -> R01-F07!)
+    im = Image.new("RGBA", (1024, 768), (28, 46, 76, 255))
+    dr = ImageDraw.Draw(im)
+    plaques = [
+        ("101", "RECEPTION"),     ("102", "STERILIZATION"), ("103", "CBCT X-RAY"),  ("104", "RESTROOM"),
+        ("105", "UTILITY"),       ("106", "OPERATORY 1"),   ("107", "OPERATORY 2"), ("108", "OPERATORY 3"),
+        ("109", "OPERATORY 4"),   ("110", "CONSULTATION"),  ("111", "DOCTORS"),     ("112", "BREAKROOM"),
+    ]
+    cw_p, ch_p = 256, 256
+    for idx_p, (rnum, rlbl) in enumerate(plaques):
+        col_i, row_i = idx_p % 4, idx_p // 4
+        x0, y0 = col_i * cw_p, row_i * ch_p
+        dr.rectangle([x0 + 8, y0 + 8, x0 + cw_p - 9, y0 + ch_p - 9], fill=(24, 42, 72, 255), outline=(196, 204, 214, 255), width=6)
+        dr.line([(x0 + 28, y0 + 148), (x0 + cw_p - 29, y0 + 148)], fill=(150, 168, 194, 255), width=3)
+        dr.text((x0 + cw_p // 2, y0 + 86), rnum, fill=(246, 248, 252, 255), font=_load_font(76), anchor="mm")
+        dr.text((x0 + cw_p // 2, y0 + 194), rlbl, fill=(224, 232, 242, 255), font=_load_font(24), anchor="mm")
+    im.save(expected["room_plaques"])
+
+    # 13. Framed Botanical & Calm Wellness Landscape Artwork for Clinical Spine Vista Facing Reception Archway (R01-F07!)
+    im = Image.new("RGBA", (1024, 768), (236, 232, 224, 255))
+    dr = ImageDraw.Draw(im)
+    # Soft linen mat + serene muted sage-and-navy botanical composition
+    dr.rectangle([28, 28, 995, 739], fill=(244, 241, 234, 255), outline=(170, 164, 152, 255), width=4)
+    dr.rectangle([92, 86, 931, 681], fill=(214, 224, 228, 255), outline=(92, 108, 126, 255), width=3)
+    # Rolling Wabash River valley / calming botanical horizon layers
+    dr.polygon([(95, 520), (310, 420), (540, 465), (760, 395), (928, 460), (928, 678), (95, 678)], fill=(116, 146, 134, 255))
+    dr.polygon([(95, 585), (275, 515), (495, 545), (710, 490), (928, 535), (928, 678), (95, 678)], fill=(72, 104, 96, 255))
+    dr.polygon([(95, 628), (380, 585), (680, 610), (928, 578), (928, 678), (95, 678)], fill=(44, 68, 84, 255))
+    # Delicate botanical eucalyptus stems & leaves in foreground
+    for sx_b, ang_b in ((280, -0.22), (512, 0.04), (745, 0.24)):
+        x_top = int(sx_b + 160 * ang_b)
+        dr.line([(sx_b, 675), (x_top, 175)], fill=(46, 72, 66, 255), width=6)
+        for k_l in range(7):
+            t_l = (k_l + 1) / 8.0
+            lx = int(sx_b + (x_top - sx_b) * t_l)
+            ly = int(675 - 500 * t_l)
+            for side_l in (-1, +1):
+                dr.ellipse([lx + side_l*12 - 26, ly - 16, lx + side_l*12 + 26, ly + 16],
+                           fill=(84 + k_l*7, 122 + k_l*5, 104 + k_l*4, 255), outline=(46, 72, 66, 255), width=2)
+    im.save(expected["wellness_art"])
 
     return expected
 
@@ -478,17 +526,21 @@ def build_materials(tex: dict[str, Path]) -> dict[str, bpy.types.Material]:
     mats["mat_pano_xray"]  = make_tex_pbr("Zundo_Pano_XRay_Screen", tex["pano_xray"], rough=0.16, bump_str=0.0, emit=1.15, uv01=True)
     mats["mat_dental_art"] = make_tex_pbr("Zundo_Dental_Anatomy_Chart", tex["dental_chart"], rough=0.38, bump_str=0.0, uv01=True)
     mats["mat_exit"]       = make_tex_pbr("Zundo_Exit_Sign", tex["exit_sign"], rough=0.22, bump_str=0.0, emit=2.4, uv01=True)
+    mats["mat_plaques"]    = make_tex_pbr("Zundo_Room_Plaques", tex["room_plaques"], rough=0.34, bump_str=0.0, uv01=True)
+    mats["mat_wellness"]   = make_tex_pbr("Zundo_Wellness_Art", tex["wellness_art"], rough=0.42, bump_str=0.02, uv01=True)
 
-    # Architectural exterior & trim materials (calibrated linear albedos!)
-    mats["trim_white"]     = make_proc_pbr("Zundo_Trim_White", (0.76, 0.75, 0.72), (0.84, 0.83, 0.80), rough=0.45, bump_str=0.03)
-    mats["eave_white"]     = make_proc_pbr("Zundo_Eave_Soffit", (0.74, 0.73, 0.70), (0.82, 0.81, 0.78), rough=0.52, bump_str=0.03)
+    # Architectural exterior & trim materials (calibrated linear albedos — anti-glare monument & rich botanical foliage!)
+    mats["trim_white"]     = make_proc_pbr("Zundo_Trim_White", (0.70, 0.69, 0.65), (0.78, 0.77, 0.73), rough=0.48, bump_str=0.03)
+    mats["monument_stone"] = make_proc_pbr("Zundo_Monument_Stucco", (0.52, 0.50, 0.46), (0.60, 0.58, 0.54), rough=0.72, noise_scale=24.0, bump_str=0.14)
+    mats["eave_white"]     = make_proc_pbr("Zundo_Eave_Soffit", (0.72, 0.71, 0.68), (0.80, 0.79, 0.76), rough=0.52, bump_str=0.03)
     mats["bronze_frame"]   = make_proc_pbr("Zundo_Bronze_Window_Frame", (0.09, 0.08, 0.07), (0.14, 0.13, 0.11), rough=0.32, metal=0.68, bump_str=0.02)
-    mats["gutter_white"]   = make_proc_pbr("Zundo_Alum_Gutter", (0.74, 0.74, 0.72), (0.82, 0.82, 0.80), rough=0.34, metal=0.35, bump_str=0.02)
+    mats["gutter_white"]   = make_proc_pbr("Zundo_Alum_Gutter", (0.72, 0.72, 0.70), (0.80, 0.80, 0.78), rough=0.34, metal=0.35, bump_str=0.02)
     mats["roof_flash"]     = make_proc_pbr("Zundo_Roof_Flashing", (0.11, 0.10, 0.10), (0.16, 0.15, 0.15), rough=0.40, metal=0.55, bump_str=0.03)
     mats["concrete"]       = make_proc_pbr("Zundo_Concrete_Walk", (0.42, 0.41, 0.38), (0.50, 0.49, 0.46), rough=0.86, noise_scale=30.0, bump_str=0.16)
-    mats["mulch"]          = make_proc_pbr("Zundo_Landscape_Mulch", (0.07, 0.05, 0.03), (0.12, 0.08, 0.05), rough=0.95, noise_scale=44.0, bump_str=0.28)
-    mats["shrub_dark"]     = make_proc_pbr("Zundo_Boxwood_Dark", (0.030, 0.095, 0.032), (0.060, 0.155, 0.050), rough=0.84, noise_scale=30.0, bump_str=0.28)
-    mats["shrub_mid"]      = make_proc_pbr("Zundo_Boxwood_Mid", (0.050, 0.130, 0.042), (0.095, 0.205, 0.068), rough=0.82, noise_scale=28.0, bump_str=0.28)
+    mats["mulch"]          = make_proc_pbr("Zundo_Landscape_Mulch", (0.05, 0.035, 0.022), (0.10, 0.068, 0.042), rough=0.96, noise_scale=48.0, bump_str=0.32)
+    mats["shrub_dark"]     = make_proc_pbr("Zundo_Boxwood_Dark", (0.008, 0.036, 0.010), (0.022, 0.070, 0.018), rough=0.88, noise_scale=52.0, bump_str=0.62)
+    mats["shrub_mid"]      = make_proc_pbr("Zundo_Boxwood_Mid", (0.015, 0.058, 0.015), (0.036, 0.100, 0.025), rough=0.86, noise_scale=48.0, bump_str=0.62)
+    mats["shrub_olive"]    = make_proc_pbr("Zundo_Boxwood_Olive", (0.024, 0.078, 0.018), (0.052, 0.125, 0.030), rough=0.84, noise_scale=44.0, bump_str=0.62)
     mats["hvac_grey"]      = make_proc_pbr("Zundo_HVAC_Cabinet", (0.28, 0.30, 0.32), (0.36, 0.38, 0.40), rough=0.44, metal=0.38, bump_str=0.04)
     mats["iron_black"]     = make_proc_pbr("Zundo_Black_Metal", (0.04, 0.04, 0.05), (0.08, 0.08, 0.09), rough=0.36, metal=0.72, bump_str=0.03)
 
@@ -621,14 +673,24 @@ class MeshBuilder:
             self._assign_uv(f)
 
     def bevel_rbox(self, cx: float, cy: float, ang: float, lx0: float, lx1: float, ly0: float, ly1: float,
-                   z0: float, z1: float, mat_key: str, bev: float = 0.025, segs: int = 3):
-        """Smooth convex beveled closed box (profile=0.5, smooth shaded -> plush upholstery!)."""
+                   z0: float, z1: float, mat_key: str, bev: float = 0.025, segs: int = 3,
+                   tilt_y_deg: float = 0.0, pivot_z: float | None = None):
+        """Smooth convex beveled closed box (profile=0.5, optional Y-axis pitch tilt for ergonomic dental backrests!)."""
         sub = bmesh.new()
         bmesh.ops.create_cube(sub, size=1.0)
         sx, sy, sz = lx1 - lx0, ly1 - ly0, z1 - z0
         mx, my, mz = 0.5*(lx0 + lx1), 0.5*(ly0 + ly1), 0.5*(z0 + z1)
+        pz_piv = mz if pivot_z is None else pivot_z
+        ct, st = math.cos(math.radians(tilt_y_deg)), math.sin(math.radians(tilt_y_deg))
         for v in sub.verts:
-            v.co = Vector((v.co.x * sx + mx, v.co.y * sy + my, v.co.z * sz + mz))
+            vx = v.co.x * sx + mx
+            vy = v.co.y * sy + my
+            vz = v.co.z * sz + mz
+            if abs(tilt_y_deg) > 1e-4:
+                dx_t, dz_t = vx, vz - pz_piv
+                vx = dx_t * ct - dz_t * st
+                vz = pz_piv + dx_t * st + dz_t * ct
+            v.co = Vector((vx, vy, vz))
         bmesh.ops.bevel(sub, geom=sub.edges[:], offset=min(bev, 0.35*min(sx, sy, sz)),
                         segments=segs, profile=0.5, affect="EDGES", clamp_overlap=True)
         ca, sa = math.cos(ang), math.sin(ang)
@@ -764,27 +826,108 @@ class MeshBuilder:
 
     def sculpted_shrub(self, cx: float, cy: float, z0: float, rx: float, ry: float, hz: float,
                        mat_key: str = "shrub_mid", seed: int = 1):
-        """Smooth C-inf multi-lobed sculpted evergreen boxwood shrub rooted cleanly at z0 (0 smooth>65, 0 floating!)."""
-        rng = random.Random(seed)
-        sub = bmesh.new()
-        bmesh.ops.create_uvsphere(sub, u_segments=20, v_segments=12, radius=1.0)
-        ph1, ph2, ph3 = rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28)
-        mi = self._mi(mat_key)
-        vmap = {}
-        for v in sub.verts:
-            ux, uy, uz = v.co.x, v.co.y, v.co.z
-            ang = math.atan2(uy, ux)
-            lobe = 1.0 + 0.11 * math.sin(3*ang + ph1) * (1.0 - 0.5*abs(uz)) + 0.08 * math.cos(5*ang + ph2) + 0.06 * math.sin(2.5*uz + ph3)
-            # Flatten underside gently into mulch bed at z0
-            z_norm = max(-0.18, uz)
-            pz = z0 + (z_norm + 0.18) / 1.18 * hz * (0.94 + 0.06 * lobe)
-            px = cx + ux * rx * lobe
-            py = cy + uy * ry * lobe
-            vmap[v.index] = self._v(px, py, pz)
-        for f in sub.faces:
-            nf = self.bm.faces.new([vmap[v.index] for v in f.verts])
-            nf.material_index = mi; nf.smooth = True; nf.normal_update(); self._assign_uv(nf)
-        sub.free()
+        """R01-F04: Organic multi-clustered leafy evergreen boxwood (18 varied overlapping foliage lobes across 3 botanical greens -> 0 gumdrop blobs, 0 floating, 0 SAT!)."""
+        rng = random.Random(seed * 97 + 13)
+        shades = ("shrub_dark", "shrub_mid", "shrub_olive")
+        # 1 central woody root stem + 18 varied organic foliage clusters (lower skirt, mid ring, irregular crown)
+        self.cylinder(cx, cy, z0 - 0.004, z0 + hz * 0.45, 0.045, "mulch", 8)
+        lobes = [
+            # Core body anchor
+            (0.0, 0.0, hz * 0.44, rx * 0.48, ry * 0.46, hz * 0.42, "shrub_dark"),
+        ]
+        # Lower skirt ring (7 irregular puffs hugging the mulch bed)
+        for k in range(7):
+            a = 2.0 * math.pi * k / 7.0 + rng.uniform(-0.22, 0.22)
+            rad = rng.uniform(0.46, 0.64)
+            lr = rng.uniform(0.16, 0.23)
+            lobes.append((math.cos(a) * rx * rad, math.sin(a) * ry * rad,
+                          hz * rng.uniform(0.24, 0.36), lr * 1.08, lr * 1.02, lr * rng.uniform(0.85, 1.05),
+                          shades[(k + seed) % 3]))
+        # Mid-upper leafy clusters (6 staggered puffs)
+        for k in range(6):
+            a = 2.0 * math.pi * (k + 0.45) / 6.0 + rng.uniform(-0.25, 0.25)
+            rad = rng.uniform(0.26, 0.46)
+            lr = rng.uniform(0.15, 0.21)
+            lobes.append((math.cos(a) * rx * rad, math.sin(a) * ry * rad,
+                          hz * rng.uniform(0.52, 0.68), lr * 1.05, lr * 1.0, lr * rng.uniform(0.85, 1.02),
+                          shades[(k + seed + 1) % 3]))
+        # Crown tips (4 irregular sunlit olive/mid tips) + 6 fine outer leafy branch tufts!
+        for k in range(4):
+            a = 2.0 * math.pi * (k + 0.2) / 4.0 + rng.uniform(-0.3, 0.3)
+            rad = rng.uniform(0.08, 0.24)
+            lr = rng.uniform(0.11, 0.15)
+            lobes.append((math.cos(a) * rx * rad, math.sin(a) * ry * rad,
+                          hz * rng.uniform(0.76, 0.88), lr, lr * 0.96, lr * 0.88,
+                          shades[1 + ((k + seed) % 2)]))
+        for k in range(6):
+            a = 2.0 * math.pi * (k + 0.25) / 6.0 + rng.uniform(-0.28, 0.28)
+            rad = rng.uniform(0.56, 0.76)
+            lr = rng.uniform(0.085, 0.125)
+            lobes.append((math.cos(a) * rx * rad, math.sin(a) * ry * rad,
+                          hz * rng.uniform(0.36, 0.62), lr * 1.05, lr * 0.98, lr * 0.90,
+                          shades[(k + seed + 2) % 3]))
+        for idx_l, (dx, dy, dz, lrx, lry, lrz, mk) in enumerate(lobes):
+            sub = bmesh.new()
+            bmesh.ops.create_uvsphere(sub, u_segments=9, v_segments=7, radius=1.0)
+            ph1, ph2 = rng.uniform(0, 6.28), rng.uniform(0, 6.28)
+            # Unique irrational-angle 3D rotation per lobe breaks parallel facet normals across lobes -> 0 Boxwood SAT!
+            rot = Matrix.Rotation(idx_l * 1.113 + seed * 0.471, 3, 'Z') @ Matrix.Rotation(idx_l * 0.789 + 0.531, 3, 'X') @ Matrix.Rotation(idx_l * 1.437 + 0.193, 3, 'Y')
+            mi = self._mi(mk)
+            vmap = {}
+            for v in sub.verts:
+                rv = rot @ v.co
+                ux, uy, uz = rv.x, rv.y, rv.z
+                ang = math.atan2(uy, ux)
+                wob = 1.0 + 0.14 * math.sin(3*ang + ph1) * (1.0 - 0.4*abs(uz)) + 0.10 * math.cos(5*ang + ph2)
+                px = cx + dx + ux * lrx * wob
+                py = cy + dy + uy * lry * wob
+                pz = z0 + dz + uz * lrz * wob
+                vmap[v.index] = self._v(px, py, pz)
+            for f in sub.faces:
+                nf = self.bm.faces.new([vmap[v.index] for v in f.verts])
+                nf.material_index = mi; nf.smooth = True; nf.normal_update(); self._assign_uv(nf)
+            sub.free()
+
+    def add_plaque_tile(self, facing: str, wall_pos: float, s_ctr: float, z_ctr: float, tile_idx: int,
+                        w: float = 0.19, h: float = 0.14):
+        """R01-F07: Crisp ADA corridor room number & label plaque mapped cleanly to 4x3 atlas tile (0 SAT, positive UV!)."""
+        col_i, row_i = tile_idx % 4, tile_idx // 4
+        # PIL row 0 is top -> Blender V in [1 - (row+1)/3, 1 - row/3]
+        u0, u1 = col_i / 4.0 + 0.004, (col_i + 1) / 4.0 - 0.004
+        v0, v1 = 1.0 - (row_i + 1) / 3.0 + 0.004, 1.0 - row_i / 3.0 - 0.004
+        hw, hh = w * 0.5, h * 0.5
+        d_out = 0.014  # 14mm proud -> >6mm SAT!
+        if facing == "E":
+            xf = wall_pos + d_out
+            pts = ((xf, s_ctr - hw, z_ctr - hh), (xf, s_ctr + hw, z_ctr - hh),
+                   (xf, s_ctr + hw, z_ctr + hh), (xf, s_ctr - hw, z_ctr + hh))
+        elif facing == "W":
+            xf = wall_pos - d_out
+            pts = ((xf, s_ctr + hw, z_ctr - hh), (xf, s_ctr - hw, z_ctr - hh),
+                   (xf, s_ctr - hw, z_ctr + hh), (xf, s_ctr + hw, z_ctr + hh))
+        elif facing == "N":
+            yf = wall_pos + d_out
+            pts = ((s_ctr + hw, yf, z_ctr - hh), (s_ctr - hw, yf, z_ctr - hh),
+                   (s_ctr - hw, yf, z_ctr + hh), (s_ctr + hw, yf, z_ctr + hh))
+        else:
+            yf = wall_pos - d_out
+            pts = ((s_ctr - hw, yf, z_ctr - hh), (s_ctr + hw, yf, z_ctr - hh),
+                   (s_ctr + hw, yf, z_ctr + hh), (s_ctr - hw, yf, z_ctr + hh))
+        v0p, v1p, v2p, v3p = [Vector(p) for p in pts]
+        n = (v1p - v0p).cross(v2p - v0p).normalized()
+        off = -n * 0.010
+        vf = [self._v(*v) for v in (v0p, v1p, v2p, v3p)]
+        vb = [self._v(*(v + off)) for v in (v0p, v1p, v2p, v3p)]
+        mi_f, mi_s = self._mi("mat_plaques"), self._mi("chrome")
+        ff = self.bm.faces.new(vf); ff.material_index = mi_f; ff.normal_update()
+        uv_coords = ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
+        for lp, uvc in zip(ff.loops, uv_coords):
+            lp[self.uv].uv = uvc
+        fb = self.bm.faces.new(list(reversed(vb))); fb.material_index = mi_s; fb.normal_update(); self._assign_uv(fb)
+        for i in range(4):
+            j = (i + 1) % 4
+            fs = self.bm.faces.new((vf[j], vf[i], vb[i], vb[j]))
+            fs.material_index = mi_s; fs.normal_update(); self._assign_uv(fs)
 
     def add_wall_openings(self, axis: str, fixed: float, thick: float, s0: float, s1: float, z0: float, z1: float,
                           openings: list[tuple[float, float, float, float]], ext_mat: str,
@@ -911,10 +1054,10 @@ def add_clinic_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall
         g_trim.box(s0 + ft + 0.004, s1 - ft - 0.004, ya, yb, z1 - ft, z1 - 0.008, "bronze_frame")
         for c in range(1, n_cols):
             sc = s0 + (s1 - s0) * c / n_cols
-            g_trim.box(sc - 0.020, sc + 0.020, yg - 0.016, yg + 0.016, z0 + ft + 0.008, z1 - ft - 0.008, "bronze_frame")
+            g_trim.box(sc - 0.020, sc + 0.020, yg - 0.018, yg + 0.018, z0 + ft + 0.008, z1 - ft - 0.008, "bronze_frame")
         for r in range(1, n_rows):
             zr = z0 + (z1 - z0) * r / n_rows
-            g_trim.box(s0 + ft + 0.008, s1 - ft - 0.008, yg - 0.022, yg + 0.022, zr - 0.018, zr + 0.018, "bronze_frame")
+            g_trim.box(s0 + ft + 0.008, s1 - ft - 0.008, yg - 0.028, yg + 0.028, zr - 0.018, zr + 0.018, "bronze_frame")
         if out_dir > 0:
             g_glass.prism_quad((s1 - ft, yg, z0 + ft), (s0 + ft, yg, z0 + ft),
                                (s0 + ft, yg, z1 - ft), (s1 - ft, yg, z1 - ft), glass_mat, thick=0.008)
@@ -929,17 +1072,17 @@ def add_clinic_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall
         g_trim.box(s0 - 0.11, s1 + 0.11, ey0, ey1, z1 + 0.094, z1 + 0.16, "trim_white")  # crown header
         g_trim.box(s0 - 0.07, s1 + 0.07, sy0, sy1, z0 - 0.088, z0 - 0.008, "limestone")
         # 4-sided interior drywall reveal liners + crisp white interior wood casing & stool!
-        li_a, li_b = (y_in + 0.004, ya - 0.004) if out_dir > 0 else (yb + 0.004, y_in - 0.004)
+        li_a, li_b = (y_in + 0.008, ya - 0.008) if out_dir > 0 else (yb + 0.008, y_in - 0.008)
         ci_a, ci_b = (y_in - 0.026, y_in - 0.008) if out_dir > 0 else (y_in + 0.008, y_in + 0.026)
         st_a, st_b = (y_in - 0.046, y_in - 0.008) if out_dir > 0 else (y_in + 0.008, y_in + 0.046)
         if li_b - li_a > 0.006:
-            g_trim.box(s0 + 0.004, s0 + 0.020, li_a, li_b, z0 + 0.004, z1 - 0.004, in_wall_mat)
-            g_trim.box(s1 - 0.020, s1 - 0.004, li_a, li_b, z0 + 0.004, z1 - 0.004, in_wall_mat)
-            g_trim.box(s0 + 0.024, s1 - 0.024, li_a, li_b, z1 - 0.020, z1 - 0.004, in_wall_mat)
-            g_trim.box(s0 + 0.024, s1 - 0.024, li_a, li_b, z0 + 0.004, z0 + 0.020, "trim_white")
-        g_trim.box(s0 - 0.065, s0 + 0.004, ci_a, ci_b, z0 - 0.004, z1 + 0.065, "trim_white")
-        g_trim.box(s1 - 0.004, s1 + 0.065, ci_a, ci_b, z0 - 0.004, z1 + 0.065, "trim_white")
-        g_trim.box(s0 + 0.008, s1 - 0.008, ci_a, ci_b, z1 - 0.004, z1 + 0.065, "trim_white")
+            g_trim.box(s0 + 0.008, s0 + 0.020, li_a, li_b, z0 + 0.008, z1 - 0.008, in_wall_mat)
+            g_trim.box(s1 - 0.020, s1 - 0.008, li_a, li_b, z0 + 0.008, z1 - 0.008, in_wall_mat)
+            g_trim.box(s0 + 0.024, s1 - 0.024, li_a, li_b, z1 - 0.020, z1 - 0.008, in_wall_mat)
+            g_trim.box(s0 + 0.024, s1 - 0.024, li_a, li_b, z0 + 0.008, z0 + 0.020, "trim_white")
+        g_trim.box(s0 - 0.065, s0 + 0.014, ci_a, ci_b, z0 - 0.004, z1 + 0.065, "trim_white")
+        g_trim.box(s1 - 0.014, s1 + 0.065, ci_a, ci_b, z0 - 0.004, z1 + 0.065, "trim_white")
+        g_trim.box(s0 + 0.018, s1 - 0.018, ci_a, ci_b, z1 - 0.014, z1 + 0.065, "trim_white")
         g_trim.box(s0 - 0.075, s1 + 0.075, st_a, st_b, z0 - 0.042, z0 - 0.008, "trim_white")
     else:  # "Y": Wall along Y (West/East wall, X in [wall_ext, wall_ext+T_EXT])
         x_out = wall_ext if out_dir < 0 else (wall_ext + T_EXT)
@@ -952,10 +1095,10 @@ def add_clinic_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall
         g_trim.box(xa, xb, s0 + ft + 0.004, s1 - ft - 0.004, z1 - ft, z1 - 0.008, "bronze_frame")
         for c in range(1, n_cols):
             sc = s0 + (s1 - s0) * c / n_cols
-            g_trim.box(xg - 0.016, xg + 0.016, sc - 0.020, sc + 0.020, z0 + ft + 0.008, z1 - ft - 0.008, "bronze_frame")
+            g_trim.box(xg - 0.018, xg + 0.018, sc - 0.020, sc + 0.020, z0 + ft + 0.008, z1 - ft - 0.008, "bronze_frame")
         for r in range(1, n_rows):
             zr = z0 + (z1 - z0) * r / n_rows
-            g_trim.box(xg - 0.022, xg + 0.022, s0 + ft + 0.008, s1 - ft - 0.008, zr - 0.018, zr + 0.018, "bronze_frame")
+            g_trim.box(xg - 0.028, xg + 0.028, s0 + ft + 0.008, s1 - ft - 0.008, zr - 0.018, zr + 0.018, "bronze_frame")
         if out_dir < 0:
             g_glass.prism_quad((xg, s1 - ft, z0 + ft), (xg, s0 + ft, z0 + ft),
                                (xg, s0 + ft, z1 - ft), (xg, s1 - ft, z1 - ft), glass_mat, thick=0.008)
@@ -968,17 +1111,17 @@ def add_clinic_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall
         g_trim.box(ex0, ex1, s1 - 0.004, s1 + 0.09, z0 - 0.004, z1 + 0.09, "trim_white")
         g_trim.box(ex0, ex1, s0 - 0.11, s1 + 0.11, z1 + 0.094, z1 + 0.16, "trim_white")
         g_trim.box(sx0, sx1, s0 - 0.07, s1 + 0.07, z0 - 0.088, z0 - 0.008, "limestone")
-        li_a, li_b = (x_in + 0.004, xa - 0.004) if out_dir > 0 else (xb + 0.004, x_in - 0.004)
+        li_a, li_b = (x_in + 0.008, xa - 0.008) if out_dir > 0 else (xb + 0.008, x_in - 0.008)
         ci_a, ci_b = (x_in - 0.026, x_in - 0.008) if out_dir > 0 else (x_in + 0.008, x_in + 0.026)
         st_a, st_b = (x_in - 0.046, x_in - 0.008) if out_dir > 0 else (x_in + 0.008, x_in + 0.046)
         if li_b - li_a > 0.006:
-            g_trim.box(li_a, li_b, s0 + 0.004, s0 + 0.020, z0 + 0.004, z1 - 0.004, in_wall_mat)
-            g_trim.box(li_a, li_b, s1 - 0.020, s1 - 0.004, z0 + 0.004, z1 - 0.004, in_wall_mat)
-            g_trim.box(li_a, li_b, s0 + 0.024, s1 - 0.024, z1 - 0.020, z1 - 0.004, in_wall_mat)
-            g_trim.box(li_a, li_b, s0 + 0.024, s1 - 0.024, z0 + 0.004, z0 + 0.020, "trim_white")
-        g_trim.box(ci_a, ci_b, s0 - 0.065, s0 + 0.004, z0 - 0.004, z1 + 0.065, "trim_white")
-        g_trim.box(ci_a, ci_b, s1 - 0.004, s1 + 0.065, z0 - 0.004, z1 + 0.065, "trim_white")
-        g_trim.box(ci_a, ci_b, s0 + 0.008, s1 - 0.008, z1 - 0.004, z1 + 0.065, "trim_white")
+            g_trim.box(li_a, li_b, s0 + 0.008, s0 + 0.020, z0 + 0.008, z1 - 0.008, in_wall_mat)
+            g_trim.box(li_a, li_b, s1 - 0.020, s1 - 0.008, z0 + 0.008, z1 - 0.008, in_wall_mat)
+            g_trim.box(li_a, li_b, s0 + 0.024, s1 - 0.024, z1 - 0.020, z1 - 0.008, in_wall_mat)
+            g_trim.box(li_a, li_b, s0 + 0.024, s1 - 0.024, z0 + 0.008, z0 + 0.020, "trim_white")
+        g_trim.box(ci_a, ci_b, s0 - 0.065, s0 + 0.014, z0 - 0.004, z1 + 0.065, "trim_white")
+        g_trim.box(ci_a, ci_b, s1 - 0.014, s1 + 0.065, z0 - 0.004, z1 + 0.065, "trim_white")
+        g_trim.box(ci_a, ci_b, s0 + 0.018, s1 - 0.018, z1 - 0.014, z1 + 0.065, "trim_white")
         g_trim.box(st_a, st_b, s0 - 0.075, s1 + 0.075, z0 - 0.042, z0 - 0.008, "trim_white")
 
 
@@ -1019,7 +1162,12 @@ def add_storefront_entry(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, w
             g_trim.box(la, la + 0.09, yg - 0.026, yg + 0.026, z0 + 0.346, z1 - 0.064, "bronze_frame")
             g_trim.box(lb - 0.09, lb, yg - 0.026, yg + 0.026, z0 + 0.346, z1 - 0.064, "bronze_frame")
             g_trim.box(la + 0.094, lb - 0.094, yg - 0.026, yg + 0.026, z1 - 0.15, z1 - 0.064, "bronze_frame")
-            g_trim.box(la + 0.094, lb - 0.094, yg - 0.048, yg + 0.048, z0 + 0.96, z0 + 1.01, "chrome")
+            # Exterior & interior chrome pushbars mounted cleanly off glass plane on bronze stile standoffs (0 Glass/Chrome SAT!)
+            for dy_p in (-0.056, +0.056):
+                g_trim.box(la + 0.035, lb - 0.035, yg + dy_p - 0.012, yg + dy_p + 0.012, z0 + 0.96, z0 + 1.00, "chrome")
+                for sx_st in (la + 0.055, lb - 0.055):
+                    g_trim.cyl_axis((sx_st, yg + (0.026 if dy_p > 0 else -0.026), z0 + 0.98),
+                                    (sx_st, yg + dy_p, z0 + 0.98), 0.011, "chrome", 8)
             if out_dir > 0:
                 g_glass.prism_quad((lb - 0.094, yg, z0 + 0.346), (la + 0.094, yg, z0 + 0.346),
                                    (la + 0.094, yg, z1 - 0.154), (lb - 0.094, yg, z1 - 0.154), "glass_ext", thick=0.008)
@@ -1045,16 +1193,18 @@ def add_coach_lantern(g_trim: MeshBuilder, facing: str, wall_pos: float, s_ctr: 
 
 
 def add_hvac_condenser(g_trim: MeshBuilder, cx: float, cy: float):
-    """Commercial split-system outdoor HVAC condenser unit on concrete pad (grounded Z=0.000..0.95 m!)."""
+    """Commercial split-system outdoor HVAC condenser unit on concrete pad (grounded Z=0.000..0.96 m, 0 SAT!)."""
     g_trim.box(cx - 0.52, cx + 0.52, cy - 0.52, cy + 0.52, 0.000, 0.08, "concrete")
-    g_trim.box(cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, 0.086, 0.88, "hvac_grey")
-    g_trim.box(cx - 0.44, cx + 0.44, cy - 0.44, cy + 0.44, 0.884, 0.93, "iron_black")
-    g_trim.torus_ring(cx, cy, 0.942, 0.28, 0.012, "iron_black", n_maj=16, n_min=6)
-    for ang in (0.0, 0.5*math.pi):
-        dx, dy = 0.28*math.cos(ang), 0.28*math.sin(ang)
-        g_trim.cyl_axis((cx - dx, cy - dy, 0.938), (cx + dx, cy + dy, 0.938), 0.010, "iron_black", 6)
+    g_trim.box(cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, 0.088, 0.88, "hvac_grey")
+    g_trim.box(cx - 0.44, cx + 0.44, cy - 0.44, cy + 0.44, 0.888, 0.930, "iron_black")
+    g_trim.cylinder(cx, cy, 0.932, 0.962, 0.045, "iron_black", 12)  # center fan motor hub
+    g_trim.torus_ring(cx, cy, 0.950, 0.28, 0.010, "iron_black", n_maj=16, n_min=8)
+    for k_sp in range(4):
+        ang = 0.5 * math.pi * k_sp
+        ca_s, sa_s = math.cos(ang), math.sin(ang)
+        g_trim.cyl_axis((cx + 0.044*ca_s, cy + 0.044*sa_s, 0.950), (cx + 0.276*ca_s, cy + 0.276*sa_s, 0.950), 0.007, "iron_black", 8)
     # Refrigerant line conduit entering West wall
-    g_trim.cyl_axis((cx + 0.42, cy, 0.45), (X_W - 0.006, cy, 0.45), 0.025, "iron_black", 8)
+    g_trim.cyl_axis((cx + 0.42, cy, 0.45), (X_W - 0.008, cy, 0.45), 0.024, "iron_black", 10)
 
 
 # ==============================================================================
@@ -1062,7 +1212,8 @@ def add_hvac_condenser(g_trim: MeshBuilder, cx: float, cy: float):
 # ==============================================================================
 def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuilder, g_roof: MeshBuilder):
     z_bk_top = 1.040    # Top of lower buff-tan brick wainscot
-    z_wt0, z_wt1 = 1.040, 1.124  # Continuous Indiana limestone water-table sill band (flush Z join -> 0 interior hairline!)
+    z_wt0, z_wt1 = 1.040, 1.124  # Inner drywall backing span (flush -> 0 interior seam!)
+    z_lm0, z_lm1 = 1.048, 1.116  # Outer Indiana limestone water-table course (8mm vertical inset -> 0 Limestone/Wall SAT!)
     z_sd0 = 1.124       # Start of upper cream-putty horizontal clapboard siding
     zw0, zw1 = 1.240, 2.480      # Punched exterior clinical windows (12 cm above water-table -> 0 SAT w/ lug sills!)
 
@@ -1076,7 +1227,7 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("Y", X_W, T_EXT, Y_S, Y_N, 0.000, z_bk_top, w_ops, "brick", inner_face="E", inner_mat="wall_clinic", reveal_mat="brick")
     g_shell.add_wall_openings("Y", X_W + 0.145, T_EXT - 0.145, Y_S, Y_N, z_wt0, z_wt1, w_ops, "wall_clinic")
     g_shell.add_wall_openings("Y", X_W, T_EXT, Y_S, Y_N, z_sd0, Z_EAVE, w_ops, "siding", inner_face="E", inner_mat="wall_clinic", reveal_mat="siding")
-    g_trim.box(X_W - 0.036, X_W + 0.140, Y_S - 0.01, Y_N + 0.01, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_W - 0.036, X_W + 0.132, Y_S - 0.036, Y_N + 0.036, z_lm0, z_lm1, "limestone")
     for ya, yb in w_wins:
         add_clinic_window(g_trim, g_glass, "Y", X_W, ya, yb, zw0, zw1, out_dir=-1, n_cols=2, n_rows=2, in_wall_mat="wall_clinic")
 
@@ -1086,19 +1237,19 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("X", Y_N - T_EXT, T_EXT, X_W + T_EXT, X_ME, 0.000, z_bk_top, n_ops, "brick", inner_face="S", inner_mat="wall_warm", reveal_mat="brick")
     g_shell.add_wall_openings("X", Y_N - T_EXT, T_EXT - 0.145, X_W + T_EXT, X_ME, z_wt0, z_wt1, n_ops, "wall_warm")
     g_shell.add_wall_openings("X", Y_N - T_EXT, T_EXT, X_W + T_EXT, X_ME, z_sd0, Z_EAVE, n_ops, "siding", inner_face="S", inner_mat="wall_warm", reveal_mat="siding")
-    g_trim.box(X_W + T_EXT, X_ME + 0.01, Y_N - 0.140, Y_N + 0.036, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_W + 0.160, X_ME + 0.036, Y_N - 0.132, Y_N + 0.036, z_lm0, z_lm1, "limestone")
     for xa, xb in n_wins:
         add_clinic_window(g_trim, g_glass, "X", Y_N - T_EXT, xa, xb, zw0, zw1, out_dir=+1, n_cols=2, n_rows=2, in_wall_mat="wall_warm")
 
-    # 3. SOUTH GABLE WALL (Y = Y_S .. Y_S+T_EXT, X = X_W+T_EXT .. X_ME): South Covered Porch Entry (aligned to Spine Corridor!) + flanking windows!
-    s_door = (-1.10, +0.70, Z_FLR, 2.48)
+    # 3. SOUTH GABLE WALL (Y = Y_S .. Y_S+T_EXT, X = X_W+T_EXT .. X_ME): South Covered Porch Entry (strictly inside Spine Corridor!) + flanking windows!
+    s_door = (-1.05, +0.65, Z_FLR, 2.48)
     s_wins = [(-4.85, -3.35), (+1.75, +2.95)]
     s_ops = [s_door] + [(xa, xb, zw0, zw1) for xa, xb in s_wins]
     g_shell.add_wall_openings("X", Y_S, T_EXT, X_W + T_EXT, X_ME, 0.000, z_bk_top, s_ops, "brick", inner_face="N", inner_mat="wall_clinic", reveal_mat="brick")
     g_shell.add_wall_openings("X", Y_S + 0.145, T_EXT - 0.145, X_W + T_EXT, X_ME, z_wt0, z_wt1, s_ops, "wall_clinic")
     g_shell.add_wall_openings("X", Y_S, T_EXT, X_W + T_EXT, X_ME, z_sd0, Z_EAVE, s_ops, "siding", inner_face="N", inner_mat="wall_clinic", reveal_mat="siding")
-    for wa, wb in ((X_W + T_EXT, s_door[0] - 0.09), (s_door[1] + 0.09, X_ME + 0.01)):
-        g_trim.box(wa, wb, Y_S - 0.036, Y_S + 0.140, z_wt0, z_wt1, "limestone")
+    for wa, wb in ((X_W + 0.160, s_door[0] - 0.09), (s_door[1] + 0.09, X_ME + 0.036)):
+        g_trim.box(wa, wb, Y_S - 0.036, Y_S + 0.132, z_lm0, z_lm1, "limestone")
     add_storefront_entry(g_trim, g_glass, "X", Y_S, s_door[0], s_door[1], s_door[2], s_door[3], out_dir=-1, double_leaf=False, sidelights=True)
     for xa, xb in s_wins:
         add_clinic_window(g_trim, g_glass, "X", Y_S, xa, xb, zw0, zw1, out_dir=-1, n_cols=2, n_rows=2, in_wall_mat="wall_clinic")
@@ -1109,14 +1260,14 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT, Y_EN, Y_N - T_EXT, 0.000, z_bk_top, me_n_ops, "brick", inner_face="W", inner_mat="wall_warm", reveal_mat="brick")
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT - 0.145, Y_EN, Y_N - T_EXT, z_wt0, z_wt1, me_n_ops, "wall_warm")
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT, Y_EN, Y_N - T_EXT, z_sd0, Z_EAVE, me_n_ops, "siding", inner_face="W", inner_mat="wall_warm", reveal_mat="siding")
-    g_trim.box(X_ME - 0.140, X_ME + 0.036, Y_EN, Y_N - T_EXT, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_ME - 0.132, X_ME + 0.036, Y_EN + 0.044, Y_N - 0.160, z_lm0, z_lm1, "limestone")
     add_clinic_window(g_trim, g_glass, "Y", X_ME - T_EXT, +7.40, +9.00, zw0, zw1, out_dir=+1, n_cols=2, n_rows=2, in_wall_mat="wall_warm")
     #    South segment: ADA Patient Restroom FROSTED window (-6.65..-5.55) + Mechanical vent louver (-10.60..-9.80)!
     me_s_ops = [(-6.65, -5.55, zw0 + 0.22, zw1)]
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT, Y_S + T_EXT, Y_ES, 0.000, z_bk_top, me_s_ops, "brick", inner_face="W", inner_mat="wall_clinic", reveal_mat="brick")
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT - 0.145, Y_S + T_EXT, Y_ES, z_wt0, z_wt1, me_s_ops, "wall_clinic")
     g_shell.add_wall_openings("Y", X_ME - T_EXT, T_EXT, Y_S + T_EXT, Y_ES, z_sd0, Z_EAVE, me_s_ops, "siding", inner_face="W", inner_mat="wall_clinic", reveal_mat="siding")
-    g_trim.box(X_ME - 0.140, X_ME + 0.036, Y_S + T_EXT, Y_ES, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_ME - 0.132, X_ME + 0.036, Y_S + 0.160, Y_ES - 0.044, z_lm0, z_lm1, "limestone")
     add_clinic_window(g_trim, g_glass, "Y", X_ME - T_EXT, -6.65, -5.55, zw0 + 0.22, zw1, out_dir=+1, n_cols=1, n_rows=2, glass_mat="glass_frost", in_wall_mat="wall_clinic")
 
     # 5. EAST RECEPTION PAVILION WALLS (North Y=Y_EN-T_EXT..Y_EN, South Y=Y_ES..Y_ES+T_EXT, East Front X=X_EW-T_EXT..X_EW!)
@@ -1126,7 +1277,7 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("X", Y_EN - T_EXT, T_EXT, X_ME, X_EW, 0.000, z_bk_top, ew_n_ops, "brick", inner_face="S", inner_mat="wall_warm", reveal_mat="brick")
     g_shell.add_wall_openings("X", Y_EN - T_EXT, T_EXT - 0.145, X_ME, X_EW, z_wt0, z_wt1, ew_n_ops, "wall_warm")
     g_shell.add_wall_openings("X", Y_EN - T_EXT, T_EXT, X_ME, X_EW, z_sd0, Z_EAVE, ew_n_ops, "siding", inner_face="S", inner_mat="wall_warm", reveal_mat="siding")
-    g_trim.box(X_ME, X_EW + 0.01, Y_EN - 0.140, Y_EN + 0.036, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_ME + 0.044, X_EW + 0.036, Y_EN - 0.132, Y_EN + 0.036, z_lm0, z_lm1, "limestone")
     for xa, xb in ew_n_wins:
         add_clinic_window(g_trim, g_glass, "X", Y_EN - T_EXT, xa, xb, zw0, zw1, out_dir=+1, n_cols=2, n_rows=2, in_wall_mat="wall_warm")
 
@@ -1135,8 +1286,8 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("X", Y_ES, T_EXT, X_ME, X_EW, 0.000, z_bk_top, [se_door], "brick", inner_face="N", inner_mat="wall_warm", reveal_mat="brick")
     g_shell.add_wall_openings("X", Y_ES + 0.145, T_EXT - 0.145, X_ME, X_EW, z_wt0, z_wt1, [se_door], "wall_warm")
     g_shell.add_wall_openings("X", Y_ES, T_EXT, X_ME, X_EW, z_sd0, Z_EAVE, [se_door], "siding", inner_face="N", inner_mat="wall_warm", reveal_mat="siding")
-    for wa, wb in ((X_ME, se_door[0] - 0.09), (se_door[1] + 0.09, X_EW + 0.01)):
-        g_trim.box(wa, wb, Y_ES - 0.036, Y_ES + 0.140, z_wt0, z_wt1, "limestone")
+    for wa, wb in ((X_ME + 0.044, se_door[0] - 0.09), (se_door[1] + 0.09, X_EW + 0.036)):
+        g_trim.box(wa, wb, Y_ES - 0.036, Y_ES + 0.132, z_lm0, z_lm1, "limestone")
     add_storefront_entry(g_trim, g_glass, "X", Y_ES, se_door[0], se_door[1], se_door[2], se_door[3], out_dir=-1, double_leaf=True, sidelights=True)
 
     #    East Front Gable Wall (Facing Northwestern Ave!): 3 tall signature clinical reception windows!
@@ -1145,12 +1296,12 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("Y", X_EW - T_EXT, T_EXT, Y_ES + T_EXT, Y_EN - T_EXT, 0.000, z_bk_top, ew_e_ops, "brick", inner_face="W", inner_mat="wall_warm", reveal_mat="brick")
     g_shell.add_wall_openings("Y", X_EW - T_EXT, T_EXT - 0.145, Y_ES + T_EXT, Y_EN - T_EXT, z_wt0, z_wt1, ew_e_ops, "wall_warm")
     g_shell.add_wall_openings("Y", X_EW - T_EXT, T_EXT, Y_ES + T_EXT, Y_EN - T_EXT, z_sd0, Z_EAVE, ew_e_ops, "siding", inner_face="W", inner_mat="wall_warm", reveal_mat="siding")
-    g_trim.box(X_EW - 0.140, X_EW + 0.036, Y_ES + T_EXT, Y_EN - T_EXT, z_wt0, z_wt1, "limestone")
+    g_trim.box(X_EW - 0.132, X_EW + 0.036, Y_ES + 0.160, Y_EN - 0.160, z_lm0, z_lm1, "limestone")
     for ya, yb in ew_e_wins:
         nc = 3 if (yb - ya) > 2.0 else 2
         add_clinic_window(g_trim, g_glass, "Y", X_EW - T_EXT, ya, yb, zw0, zw1, out_dir=+1, n_cols=nc, n_rows=2, in_wall_mat="wall_warm")
 
-    # Crisp White Vertical Corner Pilasters at all 6 outer corners (Z = z_wt1+0.006 .. Z_EAVE-0.004 -> 0 SAT!)
+    # Crisp White Vertical Corner Pilasters at all 6 outer corners (terminate cleanly 10mm below eave soffit underside -> 0 Eave/Trim SAT!)
     for px, py, dx, dy in (
         (X_W, Y_S, -1, -1), (X_W, Y_N, -1, +1), (X_ME, Y_N, +1, +1),
         (X_ME, Y_S, +1, -1), (X_EW, Y_EN, +1, +1), (X_EW, Y_ES, +1, -1),
@@ -1159,7 +1310,7 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
         xb = px + 0.14 if dx < 0 else px + 0.038
         ya = py - 0.038 if dy < 0 else py - 0.14
         yb = py + 0.14 if dy < 0 else py + 0.038
-        g_trim.box(xa, xb, ya, yb, z_wt1 + 0.008, Z_EAVE - 0.006, "trim_white")
+        g_trim.box(xa, xb, ya, yb, z_wt1 + 0.008, Z_EAVE - 0.190, "trim_white")
 
     # ------------------------------------------------------------------
     # B. 3 TRIANGULAR CLAPBOARD GABLE END WALLS + LOUVERED ATTIC VENTS + EXACT 5:12 CROSS-GABLE SHINGLE ROOF!
@@ -1210,22 +1361,33 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     yes_e = Y_C - HALF_SPAN_EAVE    # -4.74 (0.47 m overhang on East wing South)
     yen_e = Y_C + HALF_SPAN_EAVE    # +6.20 (0.47 m overhang on East wing North)
 
-    # White Boxed Overhanging Eave Soffits & Fascia Boards (Z = Z_EAVE-0.18 .. Z_EAVE-0.008 -> 0 SAT!)
-    g_trim.box(xw_e, X_W - 0.006, ys_e, yn_e, Z_EAVE - 0.18, Z_EAVE - 0.008, "eave_white")
-    g_trim.box(X_ME + 0.006, xe_e, yen_e, yn_e, Z_EAVE - 0.18, Z_EAVE - 0.008, "eave_white")
-    g_trim.box(X_ME + 0.006, xe_e, ys_e, yes_e, Z_EAVE - 0.18, Z_EAVE - 0.008, "eave_white")
-    g_trim.box(X_ME + 0.006, xew_e, Y_EN + 0.006, yen_e, Z_EAVE - 0.18, Z_EAVE - 0.008, "eave_white")
-    g_trim.box(X_ME + 0.006, xew_e, yes_e, Y_ES - 0.006, Z_EAVE - 0.18, Z_EAVE - 0.008, "eave_white")
+    # White Boxed Overhanging Eave Soffits (strictly along wall spans -> 0 overlap with gable rake soffits!)
+    g_trim.box(xw_e, X_W - 0.010, Y_S, Y_N, Z_EAVE - 0.18, Z_EAVE - 0.010, "eave_white")
+    g_trim.box(X_ME + 0.010, xe_e, yen_e, Y_N, Z_EAVE - 0.18, Z_EAVE - 0.010, "eave_white")
+    g_trim.box(X_ME + 0.010, xe_e, Y_S, yes_e, Z_EAVE - 0.18, Z_EAVE - 0.010, "eave_white")
+    g_trim.box(X_ME + 0.010, X_EW, Y_EN + 0.010, yen_e, Z_EAVE - 0.18, Z_EAVE - 0.010, "eave_white")
+    g_trim.box(X_ME + 0.010, X_EW, yes_e, Y_ES - 0.010, Z_EAVE - 0.18, Z_EAVE - 0.010, "eave_white")
+
+    # R01-F01: 6 Solid Watertight White Boxed Gable Eave-Return Corner Enclosures (eliminates ALL 6 black triangular void gaps!)
+    for rx0, rx1, ry0, ry1 in (
+        (xw_e, X_W - 0.010, ys_e, Y_S - 0.010),     # SW gable corner
+        (X_ME + 0.010, xe_e, ys_e, Y_S - 0.010),    # SE main-gable corner
+        (xw_e, X_W - 0.010, Y_N + 0.010, yn_e),     # NW gable corner
+        (X_ME + 0.010, xe_e, Y_N + 0.010, yn_e),    # NE main-gable corner
+        (X_EW + 0.010, xew_e, yes_e, Y_ES - 0.010), # East gable South corner
+        (X_EW + 0.010, xew_e, Y_EN + 0.010, yen_e), # East gable North corner
+    ):
+        g_trim.box(rx0, rx1, ry0, ry1, Z_EAVE - 0.180, Z_EAVE - 0.010, "eave_white")
 
     # White Aluminum Perimeter Gutters & Corner Downspouts (grounded down to Z = 0.008 m!)
-    g_trim.box(xw_e - 0.11, xw_e - 0.008, ys_e, yn_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
-    g_trim.box(xe_e + 0.008, xe_e + 0.11, yen_e, yn_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
-    g_trim.box(xe_e + 0.008, xe_e + 0.11, ys_e, yes_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
-    g_trim.box(xe_e + 0.114, xew_e, yen_e + 0.008, yen_e + 0.11, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
-    g_trim.box(xe_e + 0.114, xew_e, yes_e - 0.11, yes_e - 0.008, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
+    g_trim.box(xw_e - 0.11, xw_e - 0.010, ys_e, yn_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
+    g_trim.box(xe_e + 0.010, xe_e + 0.11, yen_e, yn_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
+    g_trim.box(xe_e + 0.010, xe_e + 0.11, ys_e, yes_e, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
+    g_trim.box(xe_e + 0.120, xew_e, yen_e + 0.010, yen_e + 0.11, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
+    g_trim.box(xe_e + 0.120, xew_e, yes_e - 0.11, yes_e - 0.010, Z_EAVE - 0.12, Z_EAVE + 0.02, "gutter_white")
     for dx_ds, dy_ds in ((X_W - 0.09, Y_S + 0.25), (X_W - 0.09, Y_N - 0.25),
                          (X_ME + 0.09, Y_N - 0.25), (X_EW - 0.25, Y_EN + 0.09), (X_EW - 0.25, Y_ES - 0.09)):
-        g_trim.box(dx_ds - 0.036, dx_ds + 0.036, dy_ds - 0.036, dy_ds + 0.036, 0.008, Z_EAVE - 0.186, "gutter_white")
+        g_trim.box(dx_ds - 0.036, dx_ds + 0.036, dy_ds - 0.036, dy_ds + 0.036, 0.008, Z_EAVE - 0.190, "gutter_white")
 
     # 5 Strictly Planar Watertight Solid Cross-Gable Shingle Roof Panels (dz = 0.070 m, 12mm ridge/valley inset -> 0 SAT, 0 non-manifold!)
     ep = 0.012
@@ -1245,27 +1407,25 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_roof.roof_slab([(xew_e, yes_e, Z_EAVE), (xe_e + ep, yes_e, Z_EAVE),
                       (X_C + 2*ep, Y_C - ep, z_ew_slope(Y_C - ep)), (xew_e, Y_C - ep, z_ew_slope(Y_C - ep))], 0.070, "shingle")
 
-    # Crisp Architectural Shingle Ridge Caps & Valley Flashing + Gable Rake Fascia Boards!
-    g_roof.cyl_axis((X_C, ys_e, Z_RIDGE + 0.095), (X_C, yn_e, Z_RIDGE + 0.095), 0.042, "roof_flash", 10)
-    g_roof.cyl_axis((X_C + 0.04, Y_C, Z_RIDGE + 0.095), (xew_e, Y_C, Z_RIDGE + 0.095), 0.042, "roof_flash", 10)
-    g_roof.cyl_axis((X_C + 0.04, Y_C + 0.04, Z_RIDGE + 0.088), (xe_e, yen_e, Z_EAVE + 0.088), 0.032, "roof_flash", 10)
-    g_roof.cyl_axis((X_C + 0.04, Y_C - 0.04, Z_RIDGE + 0.088), (xe_e, yes_e, Z_EAVE + 0.088), 0.032, "roof_flash", 10)
-    # Solid Sloped White Boxed Gable Rake Overhang Soffits & Bargeboards along N, S & E gables (seals overhang underside -> 0 dark slit, 0 SAT!)
-    # North & South main gable rake soffits (extending from gable wall face out to overhang eave!)
-    for ya_g, yb_g in ((Y_N + 0.008, yn_e), (ys_e, Y_S - 0.008)):
-        g_trim.roof_slab([(xw_e, ya_g, Z_EAVE - 0.148), (xw_e, yb_g, Z_EAVE - 0.148),
-                          (X_C - ep, yb_g, z_main_slope(X_C - ep) - 0.148), (X_C - ep, ya_g, z_main_slope(X_C - ep) - 0.148)],
-                         0.140, "eave_white", "trim_white")
-        g_trim.roof_slab([(X_C + ep, ya_g, z_main_slope(X_C + ep) - 0.148), (X_C + ep, yb_g, z_main_slope(X_C + ep) - 0.148),
-                          (xe_e, yb_g, Z_EAVE - 0.148), (xe_e, ya_g, Z_EAVE - 0.148)],
-                         0.140, "eave_white", "trim_white")
-    # East front gable rake soffits (X = X_EW+0.008 .. xew_e!)
-    g_trim.roof_slab([(X_EW + 0.008, yes_e, Z_EAVE - 0.148), (xew_e, yes_e, Z_EAVE - 0.148),
-                      (xew_e, Y_C - ep, z_ew_slope(Y_C - ep) - 0.148), (X_EW + 0.008, Y_C - ep, z_ew_slope(Y_C - ep) - 0.148)],
-                     0.140, "eave_white", "trim_white")
-    g_trim.roof_slab([(X_EW + 0.008, Y_C + ep, z_ew_slope(Y_C + ep) - 0.148), (xew_e, Y_C + ep, z_ew_slope(Y_C + ep) - 0.148),
-                      (xew_e, yen_e, Z_EAVE - 0.148), (X_EW + 0.008, yen_e, Z_EAVE - 0.148)],
-                     0.140, "eave_white", "trim_white")
+    # Crisp Architectural Shingle Ridge Caps & Valley Flashing (inset 14mm from roof slab end-caps -> 0 Roof_Flashing SAT!)
+    g_roof.cyl_axis((X_C, ys_e + 0.014, Z_RIDGE + 0.095), (X_C, yn_e - 0.014, Z_RIDGE + 0.095), 0.042, "roof_flash", 10)
+    g_roof.cyl_axis((X_C + 0.08, Y_C, Z_RIDGE + 0.095), (xew_e - 0.014, Y_C, Z_RIDGE + 0.095), 0.042, "roof_flash", 10)
+    g_roof.cyl_axis((X_C + 0.10, Y_C + 0.10, Z_RIDGE + 0.045), (xe_e - 0.06, yen_e - 0.06, Z_EAVE + 0.090), 0.028, "roof_flash", 10)
+    g_roof.cyl_axis((X_C + 0.10, Y_C - 0.10, Z_RIDGE + 0.045), (xe_e - 0.06, yes_e + 0.06, Z_EAVE + 0.090), 0.028, "roof_flash", 10)
+    # Solid Sloped White Boxed Gable Rake Overhang Soffits (trimmed cleanly at wall edges X_W/X_ME/Y_ES/Y_EN -> 0 overlap w/ eave returns!)
+    for ya_g, yb_g in ((Y_N + 0.010, yn_e), (ys_e, Y_S - 0.010)):
+        g_trim.roof_slab([(X_W, ya_g, z_main_slope(X_W) - 0.155), (X_W, yb_g, z_main_slope(X_W) - 0.155),
+                          (X_C - ep, yb_g, z_main_slope(X_C - ep) - 0.155), (X_C - ep, ya_g, z_main_slope(X_C - ep) - 0.155)],
+                         0.145, "eave_white", "trim_white")
+        g_trim.roof_slab([(X_C + ep, ya_g, z_main_slope(X_C + ep) - 0.155), (X_C + ep, yb_g, z_main_slope(X_C + ep) - 0.155),
+                          (X_ME, yb_g, z_main_slope(X_ME) - 0.155), (X_ME, ya_g, z_main_slope(X_ME) - 0.155)],
+                         0.145, "eave_white", "trim_white")
+    g_trim.roof_slab([(X_EW + 0.010, Y_ES, z_ew_slope(Y_ES) - 0.155), (xew_e, Y_ES, z_ew_slope(Y_ES) - 0.155),
+                      (xew_e, Y_C - ep, z_ew_slope(Y_C - ep) - 0.155), (X_EW + 0.010, Y_C - ep, z_ew_slope(Y_C - ep) - 0.155)],
+                     0.145, "eave_white", "trim_white")
+    g_trim.roof_slab([(X_EW + 0.010, Y_C + ep, z_ew_slope(Y_C + ep) - 0.155), (xew_e, Y_C + ep, z_ew_slope(Y_C + ep) - 0.155),
+                      (xew_e, Y_EN, z_ew_slope(Y_EN) - 0.155), (X_EW + 0.010, Y_EN, z_ew_slope(Y_EN) - 0.155)],
+                     0.145, "eave_white", "trim_white")
 
     # Twin Dark Rooftop Dental-Vacuum / Plumbing Vent Stacks just West of Main Ridge (EXACT S02 Aerial Match!)
     for y_vp in (-1.65, -0.75):
@@ -1277,67 +1437,72 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     # C. PRIMARY SE COVERED PATIENT ENTRY PORCH & RAMP (S02) + SOUTH GABLE COVERED PORCH (S02/S05)
     #    + EAST NORTHWESTERN AVE BRICK-AND-LIMESTONE MONUMENT SIGN + HVAC + ROOTED EVERGREENS!
     # ------------------------------------------------------------------
-    # 1. SE Primary Patient Entry Concrete Pad, Accessible Ramp, Paired White Columns, Shingle Canopy & Official Zundo Sign!
-    g_trim.box(+4.45, +8.25, -6.15, Y_ES - 0.008, 0.000, Z_FLR - 0.006, "concrete")
+    # 1. SE Primary Patient Entry Concrete Pad, Accessible Ramp, Paired White Columns, Shingle Canopy & Unobstructed Zundo Fascia Sign (R01-F01!)
+    g_trim.box(+4.45, +8.25, -6.15, Y_ES - 0.010, 0.000, Z_FLR - 0.008, "concrete")
     # Sloped accessible ramp apron extending SE toward angled parking stalls (S02!)
-    g_trim.extrude_x([(-7.35, 0.000), (-6.154, 0.000), (-6.154, Z_FLR - 0.006), (-7.35, 0.022)], +5.10, +7.60, "concrete")
+    g_trim.extrude_x([(-7.35, 0.000), (-6.160, 0.000), (-6.160, Z_FLR - 0.008), (-7.35, 0.022)], +5.10, +7.60, "concrete")
     for cx_p in (+4.68, +8.02):
-        g_trim.box(cx_p - 0.14, cx_p + 0.14, -6.08, -5.80, Z_FLR - 0.002, Z_FLR + 0.24, "limestone")
-        g_trim.box(cx_p - 0.10, cx_p + 0.10, -6.04, -5.84, Z_FLR + 0.244, 2.74, "trim_white")
-        g_trim.box(cx_p - 0.13, cx_p + 0.13, -6.07, -5.81, 2.744, 2.82, "trim_white")
-    # Canopy beam, white soffit & pitched architectural shingle porch canopy roof (Z = 2.82..3.16 m -> below main eave!)
-    g_trim.box(+4.50, +8.20, -6.12, Y_ES - 0.008, 2.824, 2.94, "eave_white")
-    g_roof.roof_slab([(+4.42, -6.22, 2.946), (+8.28, -6.22, 2.946),
-                      (+8.28, Y_ES - 0.012, 3.16), (+4.42, Y_ES - 0.012, 3.16)], 0.055, "shingle")
-    # Official Zundo Family Dentistry Framed Entry Sign Panel mounted proudly on SE Porch Header (S07!)
-    g_trim.add_sign_panel("S", -6.12, +6.35, 2.98, 2.45, 0.68, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.028)
-    add_coach_lantern(g_trim, "S", Y_ES, +4.82, 2.02)
-    add_coach_lantern(g_trim, "S", Y_ES, +7.88, 2.02)
+        g_trim.box(cx_p - 0.14, cx_p + 0.14, -6.08, -5.80, Z_FLR, Z_FLR + 0.24, "limestone")
+        g_trim.box(cx_p - 0.10, cx_p + 0.10, -6.04, -5.84, Z_FLR + 0.250, 2.49, "trim_white")
+        g_trim.box(cx_p - 0.13, cx_p + 0.13, -6.07, -5.81, 2.500, 2.58, "trim_white")
+    # Deep white architectural porch frieze/fascia beam (Z = 2.59..2.76, strictly above 2.58 door header -> 0 Eave/Trim SAT!) & shingle canopy roof (Z=2.77..2.94)
+    g_trim.box(+4.50, +8.20, -6.12, Y_ES - 0.010, 2.590, 2.760, "eave_white")
+    g_roof.roof_slab([(+4.42, -6.14, 2.768), (+8.28, -6.14, 2.768),
+                      (+8.28, Y_ES - 0.012, 2.940), (+4.42, Y_ES - 0.012, 2.940)], 0.055, "shingle")
+    # R01-F01 FIX: Official Zundo Framed Header Sign mounted cleanly IN FRONT of the vertical front fascia (Y = -6.12, Z = 2.34..2.78 -> ZERO roof slicing, >= 42 cm below main eave!)
+    g_trim.add_sign_panel("S", -6.12, +6.35, 2.56, 2.30, 0.44, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.026)
+    add_coach_lantern(g_trim, "S", Y_ES, +4.82, 1.98)
+    add_coach_lantern(g_trim, "S", Y_ES, +7.88, 1.98)
 
     # 2. South Gable Covered Parking-Lot Entry Porch (S02 & S05 — centered on Clinical Spine Corridor X = -0.20!)
-    g_trim.box(-1.72, +1.32, -13.95, Y_S - 0.008, 0.000, Z_FLR - 0.006, "concrete")
-    g_trim.extrude_x([(-14.75, 0.000), (-13.954, 0.000), (-13.954, Z_FLR - 0.006), (-14.75, 0.022)], -1.05, +0.65, "concrete")
+    g_trim.box(-1.72, +1.32, -13.95, Y_S - 0.010, 0.000, Z_FLR - 0.008, "concrete")
+    g_trim.extrude_x([(-14.75, 0.000), (-13.960, 0.000), (-13.960, Z_FLR - 0.008), (-14.75, 0.022)], -1.05, +0.65, "concrete")
     for cx_p in (-1.50, +1.10):
-        g_trim.box(cx_p - 0.14, cx_p + 0.14, -13.88, -13.60, Z_FLR - 0.002, Z_FLR + 0.24, "limestone")
-        g_trim.box(cx_p - 0.10, cx_p + 0.10, -13.84, -13.64, Z_FLR + 0.244, 2.74, "trim_white")
-        g_trim.box(cx_p - 0.13, cx_p + 0.13, -13.87, -13.61, 2.744, 2.82, "trim_white")
-    g_trim.box(-1.70, +1.30, -13.92, Y_S - 0.008, 2.824, 2.94, "eave_white")
-    g_roof.roof_slab([(-1.78, -14.02, 2.946), (+1.38, -14.02, 2.946),
-                      (+1.38, Y_S - 0.012, 3.16), (-1.78, Y_S - 0.012, 3.16)], 0.055, "shingle")
-    add_coach_lantern(g_trim, "S", Y_S, -1.36, 2.02)
-    add_coach_lantern(g_trim, "S", Y_S, +0.96, 2.02)
+        g_trim.box(cx_p - 0.14, cx_p + 0.14, -13.88, -13.60, Z_FLR, Z_FLR + 0.24, "limestone")
+        g_trim.box(cx_p - 0.10, cx_p + 0.10, -13.84, -13.64, Z_FLR + 0.250, 2.66, "trim_white")
+        g_trim.box(cx_p - 0.13, cx_p + 0.13, -13.87, -13.61, 2.670, 2.75, "trim_white")
+    g_trim.box(-1.70, +1.30, -13.92, Y_S - 0.010, 2.760, 2.90, "eave_white")
+    g_roof.roof_slab([(-1.78, -14.00, 2.908), (+1.38, -14.00, 2.908),
+                      (+1.38, Y_S - 0.012, 3.08), (-1.78, Y_S - 0.012, 3.08)], 0.055, "shingle")
+    add_coach_lantern(g_trim, "S", Y_S, -1.36, 1.98)
+    add_coach_lantern(g_trim, "S", Y_S, +0.96, 1.98)
 
-    # 3. East Northwestern Avenue Brick-and-Limestone Monument Sign (double-sided official Zundo wordmark S07!)
+    # 3. East Northwestern Avenue Brick-and-Limestone Monument Sign (R01-F03: warm toned stucco body + bold S07 crescent logo!)
     mx_s, my_s = +10.45, +0.73
     g_trim.box(mx_s - 0.34, mx_s + 0.34, my_s - 1.38, my_s + 1.38, 0.000, 0.42, "brick")
-    g_trim.box(mx_s - 0.38, mx_s + 0.38, my_s - 1.44, my_s + 1.44, 0.424, 0.50, "limestone")
-    g_trim.box(mx_s - 0.24, mx_s + 0.24, my_s - 1.24, my_s + 1.24, 0.504, 1.42, "trim_white")
-    g_trim.box(mx_s - 0.32, mx_s + 0.32, my_s - 1.36, my_s + 1.36, 1.424, 1.52, "limestone")
-    g_trim.add_sign_panel("E", mx_s + 0.24, my_s, 0.96, 2.10, 0.72, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.025)
-    g_trim.add_sign_panel("W", mx_s - 0.24, my_s, 0.96, 2.10, 0.72, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.025)
+    g_trim.box(mx_s - 0.38, mx_s + 0.38, my_s - 1.44, my_s + 1.44, 0.428, 0.50, "limestone")
+    g_trim.box(mx_s - 0.24, mx_s + 0.24, my_s - 1.24, my_s + 1.24, 0.508, 1.42, "monument_stone")
+    g_trim.box(mx_s - 0.32, mx_s + 0.32, my_s - 1.36, my_s + 1.36, 1.428, 1.52, "limestone")
+    g_trim.add_sign_panel("E", mx_s + 0.24, my_s, 0.96, 2.10, 0.72, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.026)
+    g_trim.add_sign_panel("W", mx_s - 0.24, my_s, 0.96, 2.10, 0.72, "mat_brand_sign", frame_mat="bronze_frame", bezel=0.026)
 
     # 4. Twin Commercial Split-System HVAC Condenser Units on West Mechanical Pad (grounded Z = 0.000 m!)
     add_hvac_condenser(g_trim, X_W - 0.78, +7.60)
     add_hvac_condenser(g_trim, X_W - 0.78, +8.85)
 
-    # 5. Rooted Sculpted Multi-Lobed Evergreen Boxwood Shrubs in Dark Mulch Beds (wider, natural trimmed mounds — 0 floating!)
+    # 5. R01-F04: Organic 18-Lobe Multi-Shade Evergreen Boxwood Shrubs in Curbed Dark Mulch Beds (0 gumdrops, 0 floating!)
     beds = [
-        (X_EW + 0.04, X_EW + 1.18, -4.15, -0.55, [(X_EW + 0.58, -3.50, 0.48, 0.46, 0.46, "shrub_dark", 11),
-                                                   (X_EW + 0.58, -2.30, 0.52, 0.50, 0.52, "shrub_mid", 12),
-                                                   (X_EW + 0.58, -1.15, 0.46, 0.46, 0.45, "shrub_dark", 13)]),
-        (X_EW + 0.04, X_EW + 1.18, +2.05, +5.60, [(X_EW + 0.58, +2.65, 0.48, 0.46, 0.47, "shrub_mid", 14),
-                                                   (X_EW + 0.58, +3.85, 0.52, 0.50, 0.52, "shrub_dark", 15),
-                                                   (X_EW + 0.58, +5.00, 0.46, 0.46, 0.46, "shrub_mid", 16)]),
-        (-6.20, -1.90, Y_S - 1.08, Y_S - 0.04, [(-5.45, Y_S - 0.54, 0.50, 0.44, 0.48, "shrub_dark", 17),
-                                                 (-4.05, Y_S - 0.54, 0.52, 0.46, 0.52, "shrub_mid", 18),
-                                                 (-2.65, Y_S - 0.54, 0.48, 0.44, 0.46, "shrub_dark", 21)]),
-        (+1.48, +3.55, Y_S - 1.08, Y_S - 0.04, [(+2.05, Y_S - 0.54, 0.48, 0.44, 0.47, "shrub_mid", 19),
-                                                 (+3.00, Y_S - 0.54, 0.50, 0.46, 0.50, "shrub_dark", 20)]),
+        (X_EW + 0.04, X_EW + 1.22, -4.15, -0.55, [(X_EW + 0.62, -3.50, 0.46, 0.48, 0.52, "shrub_dark", 11),
+                                                   (X_EW + 0.62, -2.30, 0.50, 0.54, 0.58, "shrub_mid", 12),
+                                                   (X_EW + 0.62, -1.15, 0.44, 0.46, 0.50, "shrub_olive", 13)]),
+        (X_EW + 0.04, X_EW + 1.22, +2.05, +5.60, [(X_EW + 0.62, +2.65, 0.46, 0.48, 0.52, "shrub_mid", 14),
+                                                   (X_EW + 0.62, +3.85, 0.50, 0.54, 0.58, "shrub_dark", 15),
+                                                   (X_EW + 0.62, +5.00, 0.44, 0.46, 0.50, "shrub_olive", 16)]),
+        (-6.20, -1.90, Y_S - 1.12, Y_S - 0.04, [(-5.45, Y_S - 0.58, 0.52, 0.44, 0.54, "shrub_dark", 17),
+                                                 (-4.05, Y_S - 0.58, 0.56, 0.46, 0.58, "shrub_mid", 18),
+                                                 (-2.65, Y_S - 0.58, 0.48, 0.44, 0.50, "shrub_olive", 21)]),
+        (+1.48, +3.55, Y_S - 1.12, Y_S - 0.04, [(+2.05, Y_S - 0.58, 0.48, 0.44, 0.52, "shrub_mid", 19),
+                                                 (+3.00, Y_S - 0.58, 0.52, 0.46, 0.56, "shrub_dark", 20)]),
     ]
     for bx0, bx1, by0, by1, shrubs in beds:
-        g_trim.box(bx0, bx1, by0, by1, 0.000, 0.08, "mulch")
+        g_trim.box(bx0 + 0.06, bx1 - 0.06, by0 + 0.06, by1 - 0.06, 0.000, 0.075, "mulch")
+        # Crisp dressed limestone landscape bed edging curbs (non-overlapping corners -> 0 SAT!)
+        g_trim.box(bx0, bx1, by0, by0 + 0.052, 0.000, 0.115, "limestone")
+        g_trim.box(bx0, bx1, by1 - 0.052, by1, 0.000, 0.115, "limestone")
+        g_trim.box(bx0, bx0 + 0.052, by0 + 0.060, by1 - 0.060, 0.000, 0.115, "limestone")
+        g_trim.box(bx1 - 0.052, bx1, by0 + 0.060, by1 - 0.060, 0.000, 0.115, "limestone")
         for sx, sy, rx, ry, hz, smat, sd in shrubs:
-            g_trim.sculpted_shrub(sx, sy, 0.068, rx, ry, hz, mat_key=smat, seed=sd)
+            g_trim.sculpted_shrub(sx, sy, 0.070, rx, ry, hz, mat_key=smat, seed=sd)
 
 
 # ==============================================================================
@@ -1345,68 +1510,84 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
 # ==============================================================================
 def add_int_door(g: MeshBuilder, axis: str, fixed: float, s_ctr: float, z0: float,
                  w: float = 0.92, h: float = 2.12, open_arch: bool = False,
-                 ajar_deg: float = 0.0, ajar_dir: int = +1, plaque_side: int = 0):
-    """2-panel shaker oak interior door w/ stainless kickplate, chrome lever, optional room plaque & hinged ajar leaf!"""
+                 ajar_deg: float = 0.0, ajar_dir: int = +1, plaque_side: int = 0, plaque_idx: int = -1):
+    """2-panel shaker oak interior door w/ stainless kickplate (>=9mm proud -> 0 SAT), curved chrome lever+rose & crisp ADA room plaque!"""
     hw, jt = w * 0.5, 0.040
     lw, lh = w - 2*jt - 0.012, h - jt - 0.014
+    def add_lever_pair(lx_pos, ly_pos, nx_d, ny_d, tx_d, ty_d, lz):
+        """Curved brushed-chrome tubular lever handle + circular stainless rose escutcheon on BOTH door faces (0 Chrome SAT!)."""
+        for sgn in (-1.0, +1.0):
+            r0 = (lx_pos + sgn*0.021*nx_d, ly_pos + sgn*0.021*ny_d, lz)
+            r1 = (lx_pos + sgn*0.036*nx_d, ly_pos + sgn*0.036*ny_d, lz)
+            r1b = (lx_pos + sgn*0.012*nx_d, ly_pos + sgn*0.012*ny_d, lz)  # >=9mm behind rose cap -> 0 cap SAT!
+            r2 = (lx_pos + sgn*0.068*nx_d, ly_pos + sgn*0.068*ny_d, lz)
+            r3 = (r2[0] - 0.115*tx_d, r2[1] - 0.115*ty_d, lz)
+            g.cyl_axis(r0, r1, 0.030, "stainless", 12)
+            g.cyl_axis(r1b, r2, 0.010, "chrome", 9)  # odd 9-gon breaks parallel side facets w/ rose & lever -> 0 SAT!
+            g.cyl_axis((r2[0] + 0.020*tx_d, r2[1] + 0.020*ty_d, lz), r3, 0.011, "chrome", 8)
     if axis == "X":
-        ya, yb = fixed + 0.006, fixed + T_INT - 0.006
-        g.box(s_ctr - hw + 0.006, s_ctr - hw + jt, ya, yb, z0 + 0.006, z0 + h - 0.006, "trim_white")
-        g.box(s_ctr + hw - jt, s_ctr + hw - 0.006, ya, yb, z0 + 0.006, z0 + h - 0.006, "trim_white")
-        g.box(s_ctr - hw + jt + 0.004, s_ctr + hw - jt - 0.004, ya, yb, z0 + h - jt, z0 + h - 0.006, "trim_white")
-        for cy0, cy1 in ((fixed - 0.022, fixed - 0.006), (fixed + T_INT + 0.006, fixed + T_INT + 0.022)):
-            g.box(s_ctr - hw - 0.055, s_ctr - hw + 0.004, cy0, cy1, z0 + 0.006, z0 + h + 0.055, "trim_white")
-            g.box(s_ctr + hw - 0.004, s_ctr + hw + 0.055, cy0, cy1, z0 + 0.006, z0 + h + 0.055, "trim_white")
-            g.box(s_ctr - hw + 0.008, s_ctr + hw - 0.008, cy0, cy1, z0 + h - 0.004, z0 + h + 0.055, "trim_white")
-        if plaque_side != 0:
-            py0 = (fixed + T_INT + 0.008) if plaque_side > 0 else (fixed - 0.018)
-            g.box(s_ctr + hw + 0.09, s_ctr + hw + 0.25, py0, py0 + 0.010, z0 + 1.44, z0 + 1.56, "wall_accent")
+        ya, yb = fixed + 0.008, fixed + T_INT - 0.008
+        g.box(s_ctr - hw + 0.008, s_ctr - hw + jt, ya, yb, z0 + 0.014, z0 + h - 0.008, "trim_white")
+        g.box(s_ctr + hw - jt, s_ctr + hw - 0.008, ya, yb, z0 + 0.014, z0 + h - 0.008, "trim_white")
+        g.box(s_ctr - hw + jt + 0.008, s_ctr + hw - jt - 0.008, ya, yb, z0 + h - jt, z0 + h - 0.008, "trim_white")
+        for cy0, cy1 in ((fixed - 0.026, fixed - 0.008), (fixed + T_INT + 0.008, fixed + T_INT + 0.026)):
+            g.box(s_ctr - hw - 0.055, s_ctr - hw + 0.014, cy0, cy1, z0 + 0.014, z0 + h + 0.055, "trim_white")
+            g.box(s_ctr + hw - 0.014, s_ctr + hw + 0.055, cy0, cy1, z0 + 0.014, z0 + h + 0.055, "trim_white")
+            g.box(s_ctr - hw + 0.018, s_ctr + hw - 0.018, cy0, cy1, z0 + h - 0.014, z0 + h + 0.055, "trim_white")
+        if plaque_side != 0 and plaque_idx >= 0:
+            g.add_plaque_tile("N" if plaque_side > 0 else "S", (fixed + T_INT) if plaque_side > 0 else fixed,
+                              s_ctr + hw + 0.18, z0 + 1.50, plaque_idx)
         if not open_arch:
             ym = fixed + T_INT * 0.5
             if abs(ajar_deg) > 1.0:
                 hx, hy = s_ctr - hw + jt + 0.010, ym
                 ang = math.radians(ajar_deg * ajar_dir)
+                ca, sa = math.cos(ang), math.sin(ang)
                 for hz in (0.35, 1.72):
                     g.cylinder(hx, hy, z0 + hz, z0 + hz + 0.08, 0.011, "chrome", 8)
-                g.rbox(hx, hy, ang, 0.0, lw, -0.020, +0.020, z0 + 0.010, z0 + lh, "trim_oak")
-                g.rbox(hx, hy, ang, 0.04, lw - 0.04, -0.025, +0.025, z0 + 0.014, z0 + 0.22, "stainless")
-                g.rbox(hx, hy, ang, lw - 0.14, lw - 0.05, -0.058, +0.058, z0 + 0.96, z0 + 1.00, "chrome")
+                g.rbox(hx, hy, ang, 0.0, lw, -0.020, +0.020, z0 + 0.022, z0 + lh, "trim_oak")
+                g.rbox(hx, hy, ang, 0.04, lw - 0.04, -0.029, +0.029, z0 + 0.030, z0 + 0.22, "stainless")
+                lvx, lvy = hx + (lw - 0.08)*ca, hy + (lw - 0.08)*sa
+                add_lever_pair(lvx, lvy, -sa, ca, ca, sa, z0 + 0.98)
             else:
-                g.box(s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, ym - 0.018, ym + 0.018, z0 + 0.010, z0 + lh, "trim_oak")
-                g.box(s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, ym - 0.023, ym + 0.023, z0 + 0.016, z0 + 0.22, "stainless")
+                g.box(s_ctr - hw + jt + 0.008, s_ctr + hw - jt - 0.008, ym - 0.018, ym + 0.018, z0 + 0.014, z0 + lh, "trim_oak")
+                g.box(s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, ym - 0.028, ym + 0.028, z0 + 0.022, z0 + 0.22, "stainless")
                 for pzb, pzt in ((0.30, 0.88), (1.06, lh - 0.14)):
-                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, ym - 0.024, ym - 0.019, z0 + pzb, z0 + pzt, "walnut_dark")
-                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, ym + 0.019, ym + 0.024, z0 + pzb, z0 + pzt, "walnut_dark")
-                g.box(s_ctr + hw - 0.16, s_ctr + hw - 0.06, ym - 0.058, ym + 0.058, z0 + 0.96, z0 + 0.995, "chrome")
+                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, ym - 0.028, ym - 0.019, z0 + pzb, z0 + pzt, "walnut_dark")
+                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, ym + 0.019, ym + 0.028, z0 + pzb, z0 + pzt, "walnut_dark")
+                add_lever_pair(s_ctr + hw - 0.11, ym, 0.0, 1.0, 1.0, 0.0, z0 + 0.98)
     else:
-        xa, xb = fixed + 0.006, fixed + T_INT - 0.006
-        g.box(xa, xb, s_ctr - hw + 0.006, s_ctr - hw + jt, z0 + 0.006, z0 + h - 0.006, "trim_white")
-        g.box(xa, xb, s_ctr + hw - jt, s_ctr + hw - 0.006, z0 + 0.006, z0 + h - 0.006, "trim_white")
-        g.box(xa, xb, s_ctr - hw + jt + 0.004, s_ctr + hw - jt - 0.004, z0 + h - jt, z0 + h - 0.006, "trim_white")
-        for cx0, cx1 in ((fixed - 0.022, fixed - 0.006), (fixed + T_INT + 0.006, fixed + T_INT + 0.022)):
-            g.box(cx0, cx1, s_ctr - hw - 0.055, s_ctr - hw + 0.004, z0 + 0.006, z0 + h + 0.055, "trim_white")
-            g.box(cx0, cx1, s_ctr + hw - 0.004, s_ctr + hw + 0.055, z0 + 0.006, z0 + h + 0.055, "trim_white")
-            g.box(cx0, cx1, s_ctr - hw + 0.008, s_ctr + hw - 0.008, z0 + h - 0.004, z0 + h + 0.055, "trim_white")
-        if plaque_side != 0:
-            px0 = (fixed + T_INT + 0.008) if plaque_side > 0 else (fixed - 0.018)
-            g.box(px0, px0 + 0.010, s_ctr + hw + 0.09, s_ctr + hw + 0.25, z0 + 1.44, z0 + 1.56, "wall_accent")
+        xa, xb = fixed + 0.008, fixed + T_INT - 0.008
+        g.box(xa, xb, s_ctr - hw + 0.008, s_ctr - hw + jt, z0 + 0.014, z0 + h - 0.008, "trim_white")
+        g.box(xa, xb, s_ctr + hw - jt, s_ctr + hw - 0.008, z0 + 0.014, z0 + h - 0.008, "trim_white")
+        g.box(xa, xb, s_ctr - hw + jt + 0.008, s_ctr + hw - jt - 0.008, z0 + h - jt, z0 + h - 0.008, "trim_white")
+        for cx0, cx1 in ((fixed - 0.026, fixed - 0.008), (fixed + T_INT + 0.008, fixed + T_INT + 0.026)):
+            g.box(cx0, cx1, s_ctr - hw - 0.055, s_ctr - hw + 0.014, z0 + 0.014, z0 + h + 0.055, "trim_white")
+            g.box(cx0, cx1, s_ctr + hw - 0.014, s_ctr + hw + 0.055, z0 + 0.014, z0 + h + 0.055, "trim_white")
+            g.box(cx0, cx1, s_ctr - hw + 0.018, s_ctr + hw - 0.018, z0 + h - 0.014, z0 + h + 0.055, "trim_white")
+        if plaque_side != 0 and plaque_idx >= 0:
+            g.add_plaque_tile("E" if plaque_side > 0 else "W", (fixed + T_INT) if plaque_side > 0 else fixed,
+                              s_ctr + hw + 0.18, z0 + 1.50, plaque_idx)
         if not open_arch:
             xm = fixed + T_INT * 0.5
             if abs(ajar_deg) > 1.0:
                 hx, hy = xm, s_ctr - hw + jt + 0.010
                 ang = math.radians(ajar_deg * ajar_dir)
+                ca, sa = math.cos(ang), math.sin(ang)
                 for hz in (0.35, 1.72):
                     g.cylinder(hx, hy, z0 + hz, z0 + hz + 0.08, 0.011, "chrome", 8)
-                g.rbox(hx, hy, ang, -0.020, +0.020, 0.0, lw, z0 + 0.010, z0 + lh, "trim_oak")
-                g.rbox(hx, hy, ang, -0.025, +0.025, 0.04, lw - 0.04, z0 + 0.014, z0 + 0.22, "stainless")
-                g.rbox(hx, hy, ang, -0.058, +0.058, lw - 0.14, lw - 0.05, z0 + 0.96, z0 + 1.00, "chrome")
+                g.rbox(hx, hy, ang, -0.020, +0.020, 0.0, lw, z0 + 0.022, z0 + lh, "trim_oak")
+                g.rbox(hx, hy, ang, -0.029, +0.029, 0.04, lw - 0.04, z0 + 0.030, z0 + 0.22, "stainless")
+                # Local +Y is door leaf direction -> rotated (-sa, ca); normal along local +X is (ca, sa)
+                lvx, lvy = hx - (lw - 0.08)*sa, hy + (lw - 0.08)*ca
+                add_lever_pair(lvx, lvy, ca, sa, -sa, ca, z0 + 0.98)
             else:
-                g.box(xm - 0.018, xm + 0.018, s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, z0 + 0.010, z0 + lh, "trim_oak")
-                g.box(xm - 0.023, xm + 0.023, s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, z0 + 0.016, z0 + 0.22, "stainless")
+                g.box(xm - 0.018, xm + 0.018, s_ctr - hw + jt + 0.008, s_ctr + hw - jt - 0.008, z0 + 0.014, z0 + lh, "trim_oak")
+                g.box(xm - 0.028, xm + 0.028, s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, z0 + 0.022, z0 + 0.22, "stainless")
                 for pzb, pzt in ((0.30, 0.88), (1.06, lh - 0.14)):
-                    g.box(xm - 0.024, xm - 0.019, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
-                    g.box(xm + 0.019, xm + 0.024, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
-                g.box(xm - 0.058, xm + 0.058, s_ctr + hw - 0.16, s_ctr + hw - 0.06, z0 + 0.96, z0 + 0.995, "chrome")
+                    g.box(xm - 0.028, xm - 0.019, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
+                    g.box(xm + 0.019, xm + 0.028, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
+                add_lever_pair(xm, s_ctr + hw - 0.11, 1.0, 0.0, 0.0, 1.0, z0 + 0.98)
 
 
 def add_room_baseboard(g: MeshBuilder, x0: float, x1: float, y0: float, y1: float, z0: float,
@@ -1470,10 +1651,12 @@ def add_swivel_chair(g: MeshBuilder, cx: float, cy: float, z0: float, facing: st
     ang = {"N": 0.0, "S": math.pi, "E": -0.5*math.pi, "W": 0.5*math.pi}[facing]
     ca, sa = math.cos(ang), math.sin(ang)
     def rp(lx, ly): return (cx + lx*ca - ly*sa, cy + lx*sa + ly*ca)
+    g.cylinder(cx, cy, z0 + 0.056, z0 + 0.102, 0.026, "iron_black", 10)  # central star hub
     for k in range(5):
         a = ang + 2.0 * math.pi * k / 5.0
+        sx_h, sy_h = cx + 0.024*math.cos(a), cy + 0.024*math.sin(a)
         ex, ey = cx + 0.27*math.cos(a), cy + 0.27*math.sin(a)
-        g.cyl_axis((cx, cy, z0 + 0.082), (ex, ey, z0 + 0.048), 0.015, "iron_black", 8)
+        g.cyl_axis((sx_h, sy_h, z0 + 0.082), (ex, ey, z0 + 0.048), 0.013, "iron_black", 8)
         g.cylinder(ex, ey, z0 + 0.008, z0 + 0.048, 0.022, "iron_black", 8)
     g.cylinder(cx, cy, z0 + 0.082, z0 + 0.43, 0.024, "chrome", 12)
     w = 0.23
@@ -1505,42 +1688,49 @@ def add_dental_stool(g: MeshBuilder, cx: float, cy: float, z0: float, seat_mat: 
 
 
 def add_dental_chair_and_unit(g: MeshBuilder, cx: float, cy: float, z0: float, zc: float):
-    """Museum-grade sculpted ergonomic Dental Patient Chair (patient head oriented East toward rear 12-o'clock console,
-       feet facing West garden window!) + over-the-patient handpiece delivery unit + overhead articulated LED dental light!"""
+    """R01-F06: Ergonomic 30-deg semi-reclined Dental Patient Chair + swing-arm 22-inch illuminated X-ray patient monitor
+       + over-the-patient handpiece delivery unit + overhead LED operating light + twin 5-star rolling clinical stools (0 SAT!)."""
     # Contoured heavy cast-steel floor baseplate & scissor hydraulic lift pedestal
-    g.box(cx - 0.42, cx + 0.44, cy - 0.28, cy + 0.28, z0 + 0.006, z0 + 0.052, "clinic_cab")
-    g.box(cx - 0.14, cx + 0.24, cy - 0.14, cy + 0.14, z0 + 0.056, z0 + 0.42, "clinic_cab")
+    g.box(cx - 0.42, cx + 0.44, cy - 0.28, cy + 0.28, z0 + 0.014, z0 + 0.056, "clinic_cab")
+    g.box(cx - 0.14, cx + 0.24, cy - 0.14, cy + 0.14, z0 + 0.064, z0 + 0.42, "clinic_cab")
     g.cyl_axis((cx + 0.05, cy, z0 + 0.26), (cx - 0.12, cy, z0 + 0.52), 0.048, "chrome", 12)
-    # Contoured multi-cushion dental patient chair (teal-slate upholstery on sleek white fiberglass shell!)
-    # Seat cushion
-    g.bevel_rbox(cx, cy, 0.0, -0.34, +0.26, -0.27, +0.27, z0 + 0.46, z0 + 0.57, "dental_teal", bev=0.036)
-    g.box(cx - 0.30, cx + 0.22, cy - 0.24, cy + 0.24, z0 + 0.42, z0 + 0.456, "clinic_cab")
-    # Gently reclined backrest (+X side) + articulated horseshoe headrest cushion!
-    g.bevel_rbox(cx + 0.48, cy, 0.0, -0.26, +0.28, -0.25, +0.25, z0 + 0.56, z0 + 0.69, "dental_teal", bev=0.038)
-    g.bevel_rbox(cx + 0.88, cy, 0.0, -0.14, +0.14, -0.14, +0.14, z0 + 0.64, z0 + 0.74, "dental_teal", bev=0.028)
-    g.cyl_axis((cx + 0.68, cy, z0 + 0.62), (cx + 0.84, cy, z0 + 0.68), 0.022, "chrome", 10)
-    # Contoured ergonomic legrest & dark scuff-resistant toe-board (-X side toward window)
-    g.bevel_rbox(cx - 0.56, cy, 0.0, -0.26, +0.22, -0.25, +0.25, z0 + 0.38, z0 + 0.50, "dental_teal", bev=0.034)
-    g.bevel_rbox(cx - 0.86, cy, 0.0, -0.10, +0.08, -0.22, +0.22, z0 + 0.31, z0 + 0.41, "leather_dark", bev=0.024)
-    g.cyl_axis((cx - 0.30, cy, z0 + 0.46), (cx - 0.80, cy, z0 + 0.36), 0.024, "clinic_cab", 10)
+    # Contoured ergonomic seat cushion & fiberglass shell
+    g.bevel_rbox(cx, cy, 0.0, -0.32, +0.26, -0.27, +0.27, z0 + 0.46, z0 + 0.57, "dental_teal", bev=0.038)
+    g.box(cx - 0.28, cx + 0.22, cy - 0.24, cy + 0.24, z0 + 0.41, z0 + 0.452, "clinic_cab")
+    # Ergonomically semi-reclined +34-deg upward backrest (+X side) + sculpted backrest spine + tilted horseshoe headrest!
+    g.bevel_rbox(cx + 0.48, cy, 0.0, -0.32, +0.32, -0.25, +0.25, z0 + 0.66, z0 + 0.78, "dental_teal", bev=0.038, tilt_y_deg=+34.0)
+    g.cyl_axis((cx + 0.16, cy, z0 + 0.47), (cx + 0.72, cy, z0 + 0.84), 0.032, "clinic_cab", 10)  # structural backrest spine
+    g.bevel_rbox(cx + 0.88, cy, 0.0, -0.12, +0.12, -0.14, +0.14, z0 + 0.92, z0 + 1.02, "dental_teal", bev=0.028, tilt_y_deg=+26.0)
+    g.cyl_axis((cx + 0.71, cy, z0 + 0.87), (cx + 0.86, cy, z0 + 0.95), 0.020, "chrome", 10)
+    # Ergonomic downward-angled legrest (16 deg) & dark scuff-resistant toe-board (-X side toward window)
+    g.bevel_rbox(cx - 0.54, cy, 0.0, -0.26, +0.24, -0.25, +0.25, z0 + 0.36, z0 + 0.47, "dental_teal", bev=0.034, tilt_y_deg=+18.0)
+    g.bevel_rbox(cx - 0.82, cy, 0.0, -0.10, +0.10, -0.22, +0.22, z0 + 0.26, z0 + 0.36, "leather_dark", bev=0.024, tilt_y_deg=+18.0)
+    g.cyl_axis((cx - 0.28, cy, z0 + 0.45), (cx - 0.78, cy, z0 + 0.31), 0.024, "clinic_cab", 10)
     # Twin curved padded armrests
     for sgn in (-1, +1):
         g.cyl_axis((cx + 0.04, cy + sgn*0.26, z0 + 0.48), (cx + 0.04, cy + sgn*0.32, z0 + 0.64), 0.018, "chrome", 8)
-        g.bevel_rbox(cx + 0.02, cy + sgn*0.32, 0.0, -0.26, +0.24, -0.045, +0.045, z0 + 0.644, z0 + 0.70, "dental_teal", bev=0.018)
-    # Over-the-Patient Articulated Delivery Unit & Dental Handpiece Tray (anchored cleanly to chair baseplate!)
-    g.cylinder(cx - 0.22, cy - 0.36, z0 + 0.052, z0 + 0.86, 0.032, "clinic_cab", 12)
+        g.bevel_rbox(cx + 0.02, cy + sgn*0.32, 0.0, -0.26, +0.24, -0.045, +0.045, z0 + 0.648, z0 + 0.706, "dental_teal", bev=0.018)
+    # Over-the-Patient Articulated Delivery Unit & Dental Handpiece Tray (0 SAT: upper chrome pole nested 18mm into lower post!)
+    g.cylinder(cx - 0.22, cy - 0.36, z0 + 0.056, z0 + 0.86, 0.032, "clinic_cab", 12)
     g.cyl_axis((cx - 0.22, cy - 0.36, z0 + 0.80), (cx - 0.16, cy - 0.52, z0 + 0.90), 0.018, "clinic_cab", 10)
     g.cyl_axis((cx - 0.16, cy - 0.52, z0 + 0.90), (cx - 0.05, cy - 0.34, z0 + 0.892), 0.016, "chrome", 10)
     g.bevel_rbox(cx - 0.05, cy - 0.34, 0.0, -0.22, +0.22, -0.15, +0.15, z0 + 0.86, z0 + 0.94, "clinic_cab", bev=0.016)
-    g.box(cx - 0.16, cx + 0.16, cy - 0.46, cy - 0.22, z0 + 0.944, z0 + 0.958, "stainless")  # instrument tray
+    g.box(cx - 0.16, cx + 0.16, cy - 0.46, cy - 0.22, z0 + 0.948, z0 + 0.964, "stainless")  # instrument tray
     for dx_h in (-0.12, 0.0, +0.12):
-        g.cyl_axis((cx + dx_h, cy - 0.48, z0 + 0.88), (cx + dx_h, cy - 0.54, z0 + 0.98), 0.009, "chrome", 8)  # 3 handpieces!
-    # Articulated Post-Mounted Overhead LED Dental Operating Light (rising cleanly from delivery post up over headrest!)
-    g.cylinder(cx - 0.22, cy - 0.36, z0 + 0.864, z0 + 1.88, 0.026, "chrome", 12)
+        g.cyl_axis((cx + dx_h, cy - 0.48, z0 + 0.88), (cx + dx_h, cy - 0.54, z0 + 0.98), 0.009, "chrome", 8)
+    # Articulated Post-Mounted Overhead LED Dental Operating Light + Chairside Swing-Arm 22" Digital X-Ray Patient Monitor!
+    g.cylinder(cx - 0.22, cy - 0.36, z0 + 0.842, z0 + 1.88, 0.024, "chrome", 12)
+    # Chairside 22" illuminated digital panoramic X-ray monitor on articulated chrome swing-arm facing East/NE toward patient & clinician!
+    g.cyl_axis((cx - 0.22, cy - 0.36, z0 + 1.38), (cx - 0.22, cy - 0.62, z0 + 1.38), 0.014, "chrome", 8)
+    g.cyl_axis((cx - 0.22, cy - 0.62, z0 + 1.38), (cx - 0.06, cy - 0.62, z0 + 1.38), 0.014, "chrome", 8)
+    g.box(cx - 0.06, cx - 0.036, cy - 0.86, cy - 0.38, z0 + 1.24, z0 + 1.54, "iron_black")  # monitor housing
+    g.prism_quad((cx - 0.026, cy - 0.84, z0 + 1.26), (cx - 0.026, cy - 0.40, z0 + 1.26),
+                 (cx - 0.026, cy - 0.40, z0 + 1.52), (cx - 0.026, cy - 0.84, z0 + 1.52), "mat_pano_xray", thick=0.009, uv01=True)
+    # Overhead LED operating light head
     g.cyl_axis((cx - 0.22, cy - 0.36, z0 + 1.86), (cx + 0.25, cy - 0.12, z0 + 1.98), 0.018, "clinic_cab", 10)
     g.cyl_axis((cx + 0.25, cy - 0.12, z0 + 1.98), (cx + 0.58, cy, z0 + 1.78), 0.016, "chrome", 10)
     g.bevel_rbox(cx + 0.58, cy, 0.0, -0.15, +0.15, -0.17, +0.17, z0 + 1.72, z0 + 1.80, "clinic_cab", bev=0.022)
-    g.box(cx + 0.48, cx + 0.68, cy - 0.12, cy + 0.12, z0 + 1.706, z0 + 1.718, "lamp_clinic")  # glowing LED exam head!
+    g.box(cx + 0.48, cx + 0.68, cy - 0.12, cy + 0.12, z0 + 1.702, z0 + 1.716, "lamp_clinic")
     # Dentist & Dental Assistant Rolling Ergonomic Stools flanking chair!
     add_dental_stool(g, cx + 0.55, cy - 0.72, z0, seat_mat="dental_teal", with_back=True)
     add_dental_stool(g, cx + 0.42, cy + 0.78, z0, seat_mat="uphol_navy", with_back=True)
@@ -1574,44 +1764,44 @@ def add_hollow_sink_counter(g: MeshBuilder, axis: str, wall_pos: float, out_dir:
         else:
             g.cyl_axis((wall_pos + (d_a if out_dir > 0 else -d_a), s_a, z_a),
                        (wall_pos + (d_b if out_dir > 0 else -d_b), s_b, z_b), rad, mk, 8)
-    # Recessed black toe-kick + lower cabinet body below basin depth
-    bx(s0, s1, 0.010, depth - 0.06, z0 + 0.008, z0 + 0.09, "iron_black")
-    bx(s0, s1, 0.010, depth, z0 + 0.094, z0 + h - 0.20, base_mat)
+    # Recessed black toe-kick + lower cabinet body below basin depth (0 SAT: >=12mm wall clearance & >=10mm floor/door offsets!)
+    bx(s0, s1, 0.014, depth - 0.06, z0 + 0.014, z0 + 0.09, "iron_black")
+    bx(s0, s1, 0.014, depth, z0 + 0.098, z0 + h - 0.20, base_mat)
     # Side cabinet walls flanking hollow basin recess
-    bx(s0, sc - hw_s, 0.010, depth, z0 + h - 0.196, z0 + h - 0.044, base_mat)
-    bx(sc + hw_s, s1, 0.010, depth, z0 + h - 0.196, z0 + h - 0.044, base_mat)
-    bx(sc - hw_s, sc + hw_s, depth - 0.04, depth, z0 + h - 0.196, z0 + h - 0.044, base_mat)
-    # Articulated front cabinet doors & brushed-chrome pulls
+    bx(s0, sc - hw_s, 0.014, depth, z0 + h - 0.192, z0 + h - 0.048, base_mat)
+    bx(sc + hw_s, s1, 0.014, depth, z0 + h - 0.192, z0 + h - 0.048, base_mat)
+    bx(sc - hw_s, sc + hw_s, depth - 0.04, depth, z0 + h - 0.192, z0 + h - 0.048, base_mat)
+    # Articulated front cabinet doors & brushed-chrome pulls (>=14mm proud -> 0 SAT!)
     n_doors = max(2, int((s1 - s0) / 0.58))
     dw = (s1 - s0) / n_doors
     for k in range(n_doors):
         da = s0 + k*dw + 0.025
         db = s0 + (k + 1)*dw - 0.025
-        bx(da, db, depth + 0.004, depth + 0.018, z0 + 0.13, z0 + h - 0.08, door_mat)
-        bx(0.5*(da+db) - 0.06, 0.5*(da+db) + 0.06, depth + 0.020, depth + 0.034, z0 + h - 0.14, z0 + h - 0.115, "chrome")
+        bx(da, db, depth + 0.008, depth + 0.022, z0 + 0.13, z0 + h - 0.08, door_mat)
+        bx(0.5*(da+db) - 0.06, 0.5*(da+db) + 0.06, depth + 0.028, depth + 0.042, z0 + h - 0.14, z0 + h - 0.115, "chrome")
     # Split quartz countertop surround around TRUE HOLLOWED 3D sink basin (da=0.14..depth-0.08)
     da_s, db_s = 0.14, depth - 0.08
-    bx(s0, sc - hw_s, 0.010, depth + 0.015, z0 + h - 0.040, z0 + h, top_mat)
-    bx(sc + hw_s, s1, 0.010, depth + 0.015, z0 + h - 0.040, z0 + h, top_mat)
-    bx(sc - hw_s, sc + hw_s, 0.010, da_s, z0 + h - 0.040, z0 + h, top_mat)
+    bx(s0, sc - hw_s, 0.014, depth + 0.015, z0 + h - 0.040, z0 + h, top_mat)
+    bx(sc + hw_s, s1, 0.014, depth + 0.015, z0 + h - 0.040, z0 + h, top_mat)
+    bx(sc - hw_s, sc + hw_s, 0.014, da_s, z0 + h - 0.040, z0 + h, top_mat)
     bx(sc - hw_s, sc + hw_s, db_s, depth + 0.015, z0 + h - 0.040, z0 + h, top_mat)
     # Recessed 3D basin bottom + 4 basin walls + chrome drain + gooseneck faucet!
     bx(sc - hw_s, sc + hw_s, da_s, db_s, z0 + h - 0.190, z0 + h - 0.162, sink_mat)
-    bx(sc - hw_s, sc - hw_s + 0.022, da_s, db_s, z0 + h - 0.158, z0 + h - 0.004, sink_mat)
-    bx(sc + hw_s - 0.022, sc + hw_s, da_s, db_s, z0 + h - 0.158, z0 + h - 0.004, sink_mat)
-    bx(sc - hw_s + 0.026, sc + hw_s - 0.026, da_s, da_s + 0.022, z0 + h - 0.158, z0 + h - 0.004, sink_mat)
-    bx(sc - hw_s + 0.026, sc + hw_s - 0.026, db_s - 0.022, db_s, z0 + h - 0.158, z0 + h - 0.004, sink_mat)
+    bx(sc - hw_s, sc - hw_s + 0.022, da_s, db_s, z0 + h - 0.154, z0 + h - 0.008, sink_mat)
+    bx(sc + hw_s - 0.022, sc + hw_s, da_s, db_s, z0 + h - 0.154, z0 + h - 0.008, sink_mat)
+    bx(sc - hw_s + 0.028, sc + hw_s - 0.028, da_s, da_s + 0.022, z0 + h - 0.154, z0 + h - 0.008, sink_mat)
+    bx(sc - hw_s + 0.028, sc + hw_s - 0.028, db_s - 0.022, db_s, z0 + h - 0.154, z0 + h - 0.008, sink_mat)
     cyl(sc, 0.5*(da_s + db_s), z0 + h - 0.160, z0 + h - 0.150, 0.028, "chrome")
     cyl(sc, 0.07, z0 + h + 0.004, z0 + h + 0.24, 0.014, "chrome")
     cax(sc, 0.07, z0 + h + 0.23, sc, 0.24, z0 + h + 0.16, 0.011, "chrome")
     if upper_cabs:
         # Matching upper wall-mounted storage cabinets (Z = z0+1.52..z0+2.28 m!)
-        bx(s0, s1, 0.010, 0.34, z0 + 1.52, z0 + 2.28, base_mat)
+        bx(s0, s1, 0.014, 0.34, z0 + 1.52, z0 + 2.28, base_mat)
         for k in range(n_doors):
             da = s0 + k*dw + 0.025
             db = s0 + (k + 1)*dw - 0.025
-            bx(da, db, 0.344, 0.358, z0 + 1.56, z0 + 2.24, door_mat)
-            bx(0.5*(da+db) - 0.05, 0.5*(da+db) + 0.05, 0.360, 0.374, z0 + 1.62, z0 + 1.65, "chrome")
+            bx(da, db, 0.348, 0.362, z0 + 1.56, z0 + 2.24, door_mat)
+            bx(0.5*(da+db) - 0.05, 0.5*(da+db) + 0.05, 0.368, 0.382, z0 + 1.62, z0 + 1.65, "chrome")
 
 
 def add_stocked_bookcase(g: MeshBuilder, axis: str, wall_pos: float, out_dir: int, s0: float, s1: float, z0: float, h: float = 1.95):
@@ -1625,52 +1815,68 @@ def add_stocked_bookcase(g: MeshBuilder, axis: str, wall_pos: float, out_dir: in
             xa = wall_pos + (da if out_dir > 0 else -db)
             xb = wall_pos + (db if out_dir > 0 else -da)
             g.box(xa, xb, sa, sb, za, zb, mk)
-    bx(s0, s1, 0.010, d, z0 + 0.008, z0 + 0.065, "walnut_dark")
-    bx(s0, s0 + 0.036, 0.010, d, z0 + 0.069, z0 + h, "walnut_dark")
-    bx(s1 - 0.036, s1, 0.010, d, z0 + 0.069, z0 + h, "walnut_dark")
-    bx(s0 + 0.040, s1 - 0.040, 0.010, 0.032, z0 + 0.069, z0 + h, "walnut_dark")
+    bx(s0, s1, 0.014, d, z0 + 0.014, z0 + 0.065, "walnut_dark")
+    bx(s0, s0 + 0.036, 0.014, d, z0 + 0.073, z0 + h, "walnut_dark")
+    bx(s1 - 0.036, s1, 0.014, d, z0 + 0.073, z0 + h, "walnut_dark")
+    bx(s0 + 0.044, s1 - 0.044, 0.014, 0.034, z0 + 0.073, z0 + h, "walnut_dark")
     bcols = ("book_navy", "book_sage", "book_rust", "book_sand")
     rng = random.Random(int((s0 + s1 + wall_pos) * 997))
-    for sh_z in (0.44, 0.84, 1.24, 1.64, h - 0.034):
-        bx(s0 + 0.040, s1 - 0.040, 0.036, d, z0 + sh_z, z0 + sh_z + 0.028, "walnut_dark")
-        if sh_z < h - 0.14:
-            cur = s0 + 0.055
+    shelves = (0.44, 0.84, 1.24, 1.62, h - 0.034)
+    for idx_sh, sh_z in enumerate(shelves):
+        bx(s0 + 0.044, s1 - 0.044, 0.042, d, z0 + sh_z, z0 + sh_z + 0.028, "walnut_dark")
+        if idx_sh < len(shelves) - 1:
+            clear_h = shelves[idx_sh + 1] - (sh_z + 0.036) - 0.022  # >=22mm air gap below next shelf -> 0 Books/Walnut SAT!
+            cur = s0 + 0.058
             while cur < s1 - 0.10:
                 if rng.random() < 0.14:
                     cur += 0.08; continue
-                bw = rng.uniform(0.028, 0.054)
-                bh = rng.uniform(0.20, 0.31)
-                bd = rng.uniform(0.18, 0.24)
-                bx(cur, min(s1 - 0.048, cur + bw), 0.048, 0.048 + bd, z0 + sh_z + 0.032, z0 + sh_z + 0.032 + bh, rng.choice(bcols))
-                cur += bw + 0.006
+                bw = rng.uniform(0.028, 0.052)
+                bh = min(clear_h, rng.uniform(0.18, 0.27))
+                bd = rng.uniform(0.17, 0.22)
+                bx(cur, min(s1 - 0.052, cur + bw), 0.056, 0.056 + bd, z0 + sh_z + 0.036, z0 + sh_z + 0.036 + bh, rng.choice(bcols))
+                cur += bw + 0.008
 
 
 def add_cbct_panoramic_xray(g: MeshBuilder, cx: float, cy: float, z0: float):
-    """Realistic 3D CBCT / Digital Panoramic Dental X-Ray Machine (column, baseplate, chin rest & overhead rotating C-arm!)."""
-    g.box(cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, z0 + 0.008, z0 + 0.055, "iron_black")
-    g.box(cx - 0.15, cx + 0.15, cy + 0.12, cy + 0.36, z0 + 0.059, z0 + 2.28, "clinic_cab")  # vertical main column
-    g.box(cx - 0.11, cx + 0.11, cy + 0.09, cy + 0.12, z0 + 0.14, z0 + 2.22, "clinic_blue")  # blue vertical accent stripe
-    # Patient chin rest & dual handgrips
-    g.box(cx - 0.24, cx + 0.24, cy - 0.24, cy + 0.11, z0 + 1.06, z0 + 1.13, "clinic_cab")
-    g.cylinder(cx, cy - 0.18, z0 + 1.134, z0 + 1.24, 0.035, "iron_black", 12)
+    """R01-F06: Refined 3D CBCT / Digital Panoramic Dental X-Ray Machine (elevation track, temple pads, chin rest, handgrips & beveled C-arm!)."""
+    g.box(cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, z0 + 0.014, z0 + 0.058, "iron_black")
+    g.bevel_rbox(cx, cy + 0.24, 0.0, -0.15, +0.15, -0.12, +0.12, z0 + 0.064, z0 + 2.28, "clinic_cab", bev=0.020)
+    g.cylinder(cx, cy + 0.11, z0 + 0.16, z0 + 2.22, 0.022, "chrome", 12)  # vertical elevation track rail
+    g.box(cx - 0.09, cx + 0.09, cy + 0.064, cy + 0.090, z0 + 0.18, z0 + 2.20, "clinic_blue")  # vertical accent fin (10mm clear of chin shelf -> 0 SAT!)
+    # Contoured patient chin rest, temple stabilization pads & dual vertical chrome handgrips
+    g.bevel_rbox(cx, cy - 0.06, 0.0, -0.24, +0.24, -0.18, +0.16, z0 + 1.06, z0 + 1.13, "clinic_cab", bev=0.016)
+    g.cylinder(cx, cy - 0.18, z0 + 1.136, z0 + 1.24, 0.034, "iron_black", 14)   # chin rest cup
+    g.cylinder(cx, cy - 0.18, z0 + 1.244, z0 + 1.27, 0.048, "dental_teal", 14)  # sanitized bite-block rim
     for dx_g in (-0.18, +0.18):
-        g.cylinder(cx + dx_g, cy - 0.18, z0 + 0.88, z0 + 1.056, 0.016, "chrome", 10)
-    # Overhead rotating C-arm gantry + X-ray tubehead & digital sensor panel!
-    g.box(cx - 0.14, cx + 0.14, cy - 0.34, cy + 0.11, z0 + 2.12, z0 + 2.26, "clinic_cab")
-    g.cylinder(cx, cy - 0.18, z0 + 2.02, z0 + 2.116, 0.12, "chrome", 16)
-    g.box(cx - 0.44, cx + 0.44, cy - 0.24, cy - 0.12, z0 + 1.94, z0 + 2.016, "clinic_blue")
-    g.box(cx - 0.44, cx - 0.32, cy - 0.26, cy - 0.10, z0 + 1.48, z0 + 1.936, "clinic_cab")  # X-ray tubehead
-    g.box(cx + 0.34, cx + 0.44, cy - 0.26, cy - 0.10, z0 + 1.48, z0 + 1.936, "iron_black")  # flat-panel CBCT sensor
+        g.cylinder(cx + dx_g, cy - 0.18, z0 + 0.88, z0 + 1.052, 0.016, "chrome", 10)  # handgrip
+        g.cylinder(cx + dx_g * 0.72, cy - 0.18, z0 + 1.12, z0 + 1.44, 0.012, "chrome", 8)  # temple rod anchored into chin rest!
+        g.bevel_rbox(cx + dx_g * 0.72, cy - 0.18, 0.0, -0.020, +0.020, -0.035, +0.035, z0 + 1.40, z0 + 1.48, "dental_teal", bev=0.008)
+    # Overhead rotating C-arm gantry + beveled X-ray tubehead & flat-panel CBCT sensor!
+    g.bevel_rbox(cx, cy - 0.11, 0.0, -0.14, +0.14, -0.22, +0.22, z0 + 2.12, z0 + 2.26, "clinic_cab", bev=0.022)
+    g.cylinder(cx, cy - 0.18, z0 + 2.01, z0 + 2.114, 0.115, "chrome", 18)
+    g.bevel_rbox(cx, cy - 0.18, 0.0, -0.44, +0.44, -0.065, +0.065, z0 + 1.93, z0 + 2.005, "clinic_blue", bev=0.014)
+    g.bevel_rbox(cx - 0.38, cy - 0.18, 0.0, -0.065, +0.065, -0.085, +0.085, z0 + 1.48, z0 + 1.924, "clinic_cab", bev=0.020)
+    g.bevel_rbox(cx + 0.39, cy - 0.18, 0.0, -0.055, +0.055, -0.085, +0.085, z0 + 1.48, z0 + 1.924, "iron_black", bev=0.018)
 
 
 def add_autoclave(g: MeshBuilder, cx: float, cy: float, z_top: float):
-    """Benchtop stainless dental steam autoclave sterilizer facing West (-X) w/ blue chamber door, chrome handle & green LED readout."""
-    g.box(cx - 0.24, cx + 0.24, cy - 0.26, cy + 0.26, z_top + 0.004, z_top + 0.38, "stainless")
-    g.box(cx - 0.258, cx - 0.244, cy - 0.21, cy + 0.21, z_top + 0.04, z_top + 0.27, "clinic_blue")
-    g.box(cx - 0.258, cx - 0.244, cy - 0.21, cy + 0.21, z_top + 0.29, z_top + 0.36, "iron_black")
-    g.box(cx - 0.266, cx - 0.258, cy - 0.12, cy + 0.06, z_top + 0.310, z_top + 0.342, "led_green")
-    g.box(cx - 0.278, cx - 0.258, cy + 0.10, cy + 0.16, z_top + 0.10, z_top + 0.22, "chrome")
-    g.box(cx - 0.258, cx - 0.244, cy - 0.04, cy + 0.04, z_top + 0.09, z_top + 0.21, "chrome")  # circular door latch plate
+    """R01-F06: Articulated beveled stainless dental steam autoclave facing West (-X) w/ recessed digital display, dial gauge, latch & feet (0 SAT!)."""
+    # 4 black rubber leveling feet
+    for fx_a in (cx - 0.19, cx + 0.19):
+        for fy_a in (cy - 0.21, cy + 0.21):
+            g.cylinder(fx_a, fy_a, z_top + 0.004, z_top + 0.024, 0.022, "iron_black", 10)
+    # Beveled brushed-stainless outer body
+    g.bevel_rbox(cx, cy, 0.0, -0.24, +0.24, -0.26, +0.26, z_top + 0.026, z_top + 0.39, "stainless", bev=0.018)
+    # Articulated front chamber door panel (+12mm proud -> 0 SAT!)
+    g.bevel_rbox(cx - 0.252, cy, 0.0, -0.014, +0.010, -0.21, +0.21, z_top + 0.055, z_top + 0.275, "clinic_blue", bev=0.008)
+    # Upper control console bezel w/ glowing green LED cycle display + circular brushed-chrome pressure dial gauge!
+    g.box(cx - 0.264, cx - 0.248, cy - 0.20, cy + 0.20, z_top + 0.295, z_top + 0.365, "iron_black")
+    g.box(cx - 0.276, cx - 0.266, cy - 0.16, cy + 0.04, z_top + 0.312, z_top + 0.348, "led_green")
+    g.cyl_axis((cx - 0.264, cy + 0.125, z_top + 0.330), (cx - 0.282, cy + 0.125, z_top + 0.330), 0.024, "chrome", 14)  # dial gauge
+    # Sculpted vertical chrome door latch bar on twin standoffs (+24mm proud -> 0 SAT!)
+    g.cyl_axis((cx - 0.266, cy + 0.13, z_top + 0.10), (cx - 0.292, cy + 0.13, z_top + 0.10), 0.009, "chrome", 8)
+    g.cyl_axis((cx - 0.266, cy + 0.13, z_top + 0.23), (cx - 0.292, cy + 0.13, z_top + 0.23), 0.009, "chrome", 8)
+    g.cylinder(cx - 0.292, cy + 0.13, z_top + 0.09, z_top + 0.24, 0.011, "chrome", 10)
 
 
 def add_executive_desk(g: MeshBuilder, cx: float, cy: float, z0: float, facing: str = "S"):
@@ -1720,18 +1926,16 @@ def build_interior(g_s: MeshBuilder, g_f: MeshBuilder):
         (+9.35,  +10.35, zf + 0.004, zf + 2.14),
     ]
     g_s.add_wall_openings("Y", -1.27, T_INT, ys_i, yn_i, zf + 0.004, zc - 0.004, w_cor_ops, "wall_clinic")
-    for op_y in (-10.15, -6.15, -2.15, +1.85):
-        add_int_door(g_s, "Y", -1.27, op_y, zf + 0.004, w=1.20, h=2.14, ajar_deg=64.0, ajar_dir=+1, plaque_side=+1)
-    add_int_door(g_s, "Y", -1.27, +5.75, zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=+1, plaque_side=+1)
-    add_int_door(g_s, "Y", -1.27, +9.85, zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=+1, plaque_side=+1)
+    for idx_op, op_y in enumerate((-10.15, -6.15, -2.15, +1.85)):
+        add_int_door(g_s, "Y", -1.27, op_y, zf + 0.004, w=1.20, h=2.14, ajar_deg=64.0, ajar_dir=+1, plaque_side=+1, plaque_idx=5 + idx_op)
+    add_int_door(g_s, "Y", -1.27, +5.75, zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=+1, plaque_side=+1, plaque_idx=9)
+    add_int_door(g_s, "Y", -1.27, +9.85, zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=+1, plaque_side=+1, plaque_idx=10)
 
     # West Wing Cross-Dividers (strictly between West windows -> 0 blocked glazing!)
     for yd in (-8.20, -4.17, -0.15, +3.87, +7.66):
         g_s.box(xw_i, -1.274, yd - 0.06, yd + 0.06, zf + 0.004, zc - 0.004, "wall_clinic")
 
     # East Clinical Corridor Wall (X = +0.75..+0.87, Y = ys_i .. yn_i):
-    #   Mechanical (-10.15), ADA Restroom (-6.10, ajar!), Sterilization Open Portal (-3.25..-1.35),
-    #   OPEN Reception-to-Clinical Cross-Hallway (-0.35..+1.25!), CBCT X-Ray Open Portal (+2.55..+4.15), Staff Breakroom (+8.60)!
     e_cor_ops = [
         (-10.65, -9.65, zf + 0.004, zf + 2.14),
         (-6.60,  -5.60, zf + 0.004, zf + 2.14),
@@ -1741,33 +1945,45 @@ def build_interior(g_s: MeshBuilder, g_f: MeshBuilder):
         (+8.10,  +9.10, zf + 0.004, zf + 2.14),
     ]
     g_s.add_wall_openings("Y", +0.75, T_INT, ys_i, yn_i, zf + 0.004, zc - 0.004, e_cor_ops, "wall_clinic")
-    add_int_door(g_s, "Y", +0.75, -10.15, zf + 0.004, w=1.00, h=2.14, plaque_side=-1)
-    add_int_door(g_s, "Y", +0.75, -6.10,  zf + 0.004, w=1.00, h=2.14, ajar_deg=58.0, ajar_dir=-1, plaque_side=-1)
-    add_int_door(g_s, "Y", +0.75, -2.30,  zf + 0.004, w=1.90, h=2.36, open_arch=True)  # Sterilization pass-through!
-    add_int_door(g_s, "Y", +0.75, +0.45,  zf + 0.004, w=1.60, h=2.40, open_arch=True)  # Open Reception-to-Clinical Cross-Hallway!
-    add_int_door(g_s, "Y", +0.75, +3.35,  zf + 0.004, w=1.60, h=2.36, open_arch=True)  # Panoramic X-Ray alcove!
-    add_int_door(g_s, "Y", +0.75, +8.60,  zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=-1, plaque_side=-1)
+    add_int_door(g_s, "Y", +0.75, -10.15, zf + 0.004, w=1.00, h=2.14, plaque_side=-1, plaque_idx=4)
+    add_int_door(g_s, "Y", +0.75, -6.10,  zf + 0.004, w=1.00, h=2.14, ajar_deg=58.0, ajar_dir=-1, plaque_side=-1, plaque_idx=3)
+    add_int_door(g_s, "Y", +0.75, -2.30,  zf + 0.004, w=1.90, h=2.36, open_arch=True, plaque_side=-1, plaque_idx=1)
+    add_int_door(g_s, "Y", +0.75, +0.45,  zf + 0.004, w=1.60, h=2.40, open_arch=True)
+    add_int_door(g_s, "Y", +0.75, +3.35,  zf + 0.004, w=1.60, h=2.36, open_arch=True, plaque_side=-1, plaque_idx=2)
+    # R01-F06: Breakroom 112 door swings North (ajar_dir=+1) cleanly away from the South kitchenette counter!
+    add_int_door(g_s, "Y", +0.75, +8.60,  zf + 0.004, w=1.00, h=2.14, ajar_deg=55.0, ajar_dir=+1, plaque_side=-1, plaque_idx=11)
 
     # Reception Feature Divider Wall separating East Reception (101) from Sterilization (102), Cross-Hallway & X-Ray (103) at X = +3.37..+3.49!
-    #   Wide welcoming Clinical Archway (Y = -0.35..+1.25) opens straight into Cross-Hallway -> Main Clinical Corridor!
     rec_div_ops = [(-0.35, +1.25, zf + 0.004, zf + 2.40)]
     g_s.add_wall_openings("Y", +3.37, T_INT, yes_i, yen_i, zf + 0.004, zc - 0.004, rec_div_ops, "wall_clinic", inner_face="E", inner_mat="wall_accent")
     add_int_door(g_s, "Y", +3.37, +0.45, zf + 0.004, w=1.60, h=2.40, open_arch=True)
-    # Seal NW & SW Reception corner junctions (X = +3.494..X_ME-0.004) with flush warm drywall -> ZERO exterior brick exposed indoors!
+    # R01-F05 FIX: Seal BOTH Reception corners AND both East Spine T-junction inside corners (Restroom 104 NE & Breakroom 112 SE -> 0 exposed strips/cracks!)
     g_s.box(+3.494, X_ME - 0.004, Y_EN - T_EXT, Y_EN - 0.004, 0.006, Z_EAVE - 0.004, "wall_warm")
     g_s.box(+3.494, X_ME - 0.004, Y_ES + 0.004, Y_ES + T_EXT, 0.006, Z_EAVE - 0.004, "wall_warm")
+    # Flush white/warm interior jamb fills closing the 16cm Y-notches at Restroom 104 NE (Y=-4.27..-4.11) & Breakroom 112 SE (Y=+5.59..+5.73)!
+    g_s.box(+3.420, +3.486, Y_ES + 0.008, -4.118, zf + 0.012, zc - 0.012, "wall_clinic")
+    g_s.box(+3.420, +3.486, +5.598, Y_EN - 0.008, zf + 0.012, zc - 0.012, "wall_warm")
 
-    # East Spine Cross-Dividers separating Mechanical (-8.16), Restroom (-4.05), Sterilization (-0.45), Cross-Hallway (+1.32), X-Ray (+5.53) & Breakroom!
-    for yd in (-8.16, -4.05, -0.45, +1.32, +5.53):
-        g_s.box(+0.874, +3.366, yd - 0.06, yd + 0.06, zf + 0.004, zc - 0.004, "wall_clinic")
-    # Ceiling light & baseboards in the Open Reception-to-Clinical Cross-Hallway (X=+0.87..+3.37, Y=-0.39..+1.26)!
-    add_room_baseboard(g_f, +0.87, +3.37, -0.39, +1.26, zf, h=0.12, mat="tile_slate", sides="NS")
+    # East Spine Cross-Dividers: flush butt-jointed at +0.870 (East Corridor Wall) & +3.370 (Reception Wall) / xme_i -> 0 gaps, 0 SAT!
+    for yd, x_end in ((-8.16, xme_i), (-4.05, xme_i), (-0.45, +3.370), (+1.32, +3.370), (+5.53, xme_i)):
+        g_s.box(+0.870, x_end, yd - 0.06, yd + 0.06, zf + 0.004, zc - 0.004, "wall_clinic")
+    # Ceiling light, oak chair-rail, framed wellness print & baseboards in Open Reception-to-Clinical Cross-Hallway (0 SAT!)
+    add_room_baseboard(g_f, +0.91, +3.33, -0.39, +1.26, zf, h=0.12, mat="tile_slate", sides="NS")
+    g_f.box(+0.92, +3.32, -0.382, -0.362, zf + 0.94, zf + 1.01, "trim_oak")
+    g_f.box(+0.92, +3.32, +1.232, +1.252, zf + 0.94, zf + 1.01, "trim_oak")
+    g_f.add_sign_panel("S", +1.26, +2.10, zf + 1.66, 0.96, 0.66, "mat_wellness", frame_mat="walnut_dark", bezel=0.028)
     add_ceiling_light(g_f, "LT_CrossHall", +2.10, +0.45, zc, power=75.0, kind="troffer", size=(0.72, 0.40))
 
-    # Continuous Clinical Spine Corridor Baseboard & Illuminated South EXIT Sign!
+    # R01-F07: Clinical Spine Corridor Baseboards, Warm Oak Chair-Rail Trim, Illuminated South EXIT Sign & Framed Wellness Art Facing Reception Archway!
+    cor_w_cuts = [(-10.85, -9.45), (-6.85, -5.45), (-2.85, -1.45), (+1.15, +2.55), (+5.15, +6.35), (+9.25, +10.45)]
+    cor_e_cuts = [(-10.75, -9.55), (-6.70, -5.50), (-3.35, -1.25), (-0.45, +1.35), (+2.45, +4.25), (+8.00, +9.20)]
     add_room_baseboard(g_f, -1.15, +0.75, ys_i, yn_i, zf, h=0.12, mat="tile_slate", sides="WE",
-                       cuts={"W": [(-10.82, -9.48), (-6.82, -5.48), (-2.82, -1.48), (+1.18, +2.52), (+5.18, +6.32), (+9.28, +10.42)],
-                             "E": [(-10.72, -9.58), (-6.68, -5.52), (-3.32, -1.28), (-0.42, +1.32), (+2.48, +4.22), (+8.02, +9.18)]})
+                       cuts={"W": cor_w_cuts, "E": cor_e_cuts})
+    # Warm natural oak chair-rail bumper along clinical spine corridor (Z = 0.94..1.01 m, notched cleanly at doors -> 0 SAT!)
+    add_room_baseboard(g_f, -1.15, +0.75, ys_i, yn_i, zf + 0.93, h=0.075, mat="trim_oak", sides="WE",
+                       cuts={"W": cor_w_cuts, "E": cor_e_cuts})
+    # Framed Botanical Wellness Landscape Art on West Corridor Wall DIRECTLY facing the Reception Archway (Y = +0.45 -> warm vista in int_01!)
+    g_f.add_sign_panel("E", -1.15, +0.45, zf + 1.62, 1.32, 0.94, "mat_wellness", frame_mat="walnut_dark", bezel=0.032)
     g_f.add_sign_panel("N", ys_i, -0.20, zf + 2.58, 0.44, 0.17, "mat_exit", frame_mat="iron_black", bezel=0.012)
     for idx_c, cy_l in enumerate((-10.2, -5.8, -1.2, +3.4, +8.2)):
         add_ceiling_light(g_f, f"LT_Corr_{idx_c}", -0.20, cy_l, zc, power=70.0, kind="troffer", size=(0.72, 0.36))
@@ -1776,14 +1992,14 @@ def build_interior(g_s: MeshBuilder, g_f: MeshBuilder):
     # C. ROOM 101 — EAST PATIENT RECEPTION, WAITING LOUNGE, KIDS' NOOK & REFRESHMENT BAR (X=+3.49..+8.61, Y=-3.99..+5.47)
     # ------------------------------------------------------------------
     add_room_baseboard(g_f, +3.49, xew_i, yes_i, yen_i, zf, h=0.13, mat="trim_white",
-                       cuts={"S": [(+5.05, +7.65)], "W": [(-0.45, +1.45)]})
+                       cuts={"S": [(+5.05, +7.65)], "W": [(-3.72, -1.48), (-0.45, +1.35)]})
     # Official Zundo Family Dentistry Crescent-Smile Feature Sign on Slate-Blue Reception Wall (facing East/SE!)
     g_f.add_sign_panel("E", +3.49, +3.25, zf + 1.85, 2.25, 0.84, "mat_brand_sign", frame_mat="trim_white", bezel=0.028)
     # L-Shaped Oak & Quartz Reception Check-In / Check-Out Counter (X = +4.65..+5.35, Y = +1.70..+4.70!)
-    g_f.box(+4.65, +5.35, +1.70, +4.70, zf + 0.008, zf + 0.96, "trim_oak")
+    g_f.box(+4.65, +5.35, +1.70, +4.70, zf + 0.014, zf + 0.96, "trim_oak")
     for py_p in (+2.20, +3.20, +4.20):
-        g_f.box(+5.354, +5.368, py_p - 0.42, py_p + 0.42, zf + 0.14, zf + 0.88, "walnut_dark")
-    g_f.box(+4.60, +5.40, +1.66, +4.74, zf + 0.966, zf + 1.02, "quartz_white")
+        g_f.box(+5.358, +5.374, py_p - 0.42, py_p + 0.42, zf + 0.14, zf + 0.88, "walnut_dark")
+    g_f.box(+4.60, +5.40, +1.66, +4.74, zf + 0.968, zf + 1.02, "quartz_white")
     # Twin Reception Workstations (monitors, keyboards, mice, desk phone) + 2 5-star executive swivel chairs behind desk!
     for wy_r in (+2.45, +3.95):
         g_f.cylinder(+5.02, wy_r, zf + 1.024, zf + 1.13, 0.020, "iron_black", 8)
@@ -1831,8 +2047,10 @@ def build_interior(g_s: MeshBuilder, g_f: MeshBuilder):
         ("Op4", -0.09,  +3.81, +1.86,  "mat_dental_art"),
     ]
     for tag_op, y0_o, y1_o, ym_o, art_m in op_bays:
-        add_room_baseboard(g_f, xw_i, -1.27, y0_o, y1_o, zf, h=0.12, mat="tile_slate", sides="NSW")
-        # Sculpted Ergonomic Dental Patient Chair + Over-the-Patient Delivery Unit + LED Exam Light + 2 Rolling Stools!
+        # Cut baseboard cleanly around the 12-o'clock cabinetry run (-4.65..-2.15) -> 0 Clinic_Cabinet/Slate_Base SAT!
+        op_cuts = {"N": [(-4.72, -2.08)]} if tag_op == "Op1" else {"S": [(-4.72, -2.08)]}
+        add_room_baseboard(g_f, xw_i, -1.27, y0_o, y1_o, zf, h=0.12, mat="tile_slate", sides="NSW", cuts=op_cuts)
+        # Sculpted Ergonomic 30-deg Reclined Dental Patient Chair + Chairside Swing-Arm 22" X-Ray Monitor + Delivery Unit + LED Light + 2 Stools!
         add_dental_chair_and_unit(g_f, -3.75, ym_o, zf, zc)
         # 12-o'clock Rear Clinical Cabinetry Console (Op1 uses North interior partition so South window stays 100% clear!)
         if tag_op == "Op1":
@@ -1849,150 +2067,201 @@ def build_interior(g_s: MeshBuilder, g_f: MeshBuilder):
     # ------------------------------------------------------------------
     # E. CENTRAL STERILIZATION BAY (102), CBCT PANORAMIC X-RAY ALCOVE (103), ADA RESTROOM (104) & MECHANICAL (105)
     # ------------------------------------------------------------------
-    # Room 102: Central Open-Pass-Through Sterilization Bay (X = +0.87..+3.37, Y = -3.99..-0.51 — strictly South of Cross-Hallway!)
-    add_room_baseboard(g_f, +0.87, +3.37, -3.99, -0.51, zf, h=0.12, mat="tile_slate", sides="NS")
-    # Glossy white subway-tile clinical backsplash along East wall (X = +3.35)
-    g_f.box(+3.346, +3.364, -3.92, -0.58, zf + 0.88, zf + 1.54, "subway_tile")
+    # Room 102: Central Open-Pass-Through Sterilization Bay (X = +0.87..+3.37, Y = -3.99..-0.51)
+    add_room_baseboard(g_f, +0.87, +2.70, -3.99, -0.51, zf, h=0.12, mat="tile_slate", sides="NS")
+    # Glossy white subway-tile clinical backsplash strictly BETWEEN countertop (zf+0.910) & upper cabinets (zf+1.510) -> 0 SAT!
+    g_f.box(+3.346, +3.364, -3.92, -0.58, zf + 0.910, zf + 1.510, "subway_tile")
     add_hollow_sink_counter(g_f, "Y", +3.37, -1, -3.84, -0.64, zf, depth=0.62, h=0.90,
                             base_mat="clinic_cab", door_mat="clinic_blue", top_mat="quartz_white", sink_mat="stainless", sink_s=-2.18, upper_cabs=True)
-    # Twin Stainless Benchtop Steam Autoclaves w/ Green Digital LED Cycle Readouts + Instrument Cassette Racks!
+    # Twin Articulated Beveled Stainless Steam Autoclaves w/ Gauges, Green LEDs & Latches!
     add_autoclave(g_f, +3.04, -3.22, zf + 0.90)
     add_autoclave(g_f, +3.04, -1.06, zf + 0.90)
-    # Articulated slotted stainless instrument sterilization cassette rack
-    g_f.box(+2.84, +3.18, -1.72, -1.42, zf + 0.904, zf + 0.935, "stainless")
-    for k_c in range(4):
-        yc = -1.69 + k_c * 0.075
-        g_f.box(+2.86, +3.16, yc, yc + 0.042, zf + 0.939, zf + 1.05, "clinic_blue")
-        g_f.box(+2.844, +2.858, yc + 0.008, yc + 0.034, zf + 0.975, zf + 1.015, "chrome")
+    # R01-F06: Open Slotted Stainless Wire Instrument Cassette Rack (5 thin stainless dividers + perforated cassettes!)
+    g_f.box(+2.84, +3.20, -1.78, -1.42, zf + 0.908, zf + 0.928, "stainless")  # base tray
+    for k_div in range(5):
+        yd_r = -1.76 + k_div * 0.080
+        g_f.box(+2.86, +3.18, yd_r, yd_r + 0.008, zf + 0.932, zf + 1.045, "chrome")
+        if k_div < 4:
+            # Thin stainless perforated instrument cassette resting inside slot!
+            g_f.box(+2.87, +3.17, yd_r + 0.022, yd_r + 0.056, zf + 0.934, zf + 1.032, "stainless")
+            g_f.box(+2.852, +2.866, yd_r + 0.028, yd_r + 0.050, zf + 0.968, zf + 1.005, "clinic_blue")
+    # R01-F06: Wall-Mounted 3-Tier Clinical Glove & PPE Dispenser above counter right of sink!
+    g_f.box(+3.23, +3.338, -2.84, -2.56, zf + 1.12, zf + 1.46, "clinic_cab")
+    for gz in (1.15, 1.26, 1.37):
+        g_f.box(+3.218, +3.228, -2.81, -2.59, zf + gz, zf + gz + 0.065, "clinic_blue")
     add_ceiling_light(g_f, "LT_102_SterA", +2.10, -3.05, zc, power=75.0, kind="troffer", size=(0.72, 0.40))
     add_ceiling_light(g_f, "LT_102_SterB", +2.10, -1.35, zc, power=75.0, kind="troffer", size=(0.72, 0.40))
 
     # Room 103: Digital CBCT / Panoramic X-Ray Imaging Alcove (X = +0.87..+3.37, Y = +1.38..+5.47)
     add_room_baseboard(g_f, +0.87, +3.37, +1.38, +5.47, zf, h=0.12, mat="tile_slate", sides="NSE")
     add_cbct_panoramic_xray(g_f, +2.35, +3.95, zf)
-    # Control Desk & 50-inch Illuminated Digital Panoramic Radiograph Display on South Wall (facing North!)
+    # R01-F06: Control Desk w/ Monitor, Keyboard, Mouse, Rolling Technician Stool & 50" Illuminated Digital Panoramic Radiograph!
     add_table(g_f, +1.25, +3.10, +1.50, +2.10, zf, h=0.76, top_mat="quartz_white", leg_mat="clinic_cab")
     g_f.cylinder(+2.15, +1.76, zf + 0.764, zf + 0.87, 0.020, "iron_black", 8)
     g_f.box(+1.88, +2.42, +1.74, +1.77, zf + 0.874, zf + 1.18, "screen_dark")
+    g_f.box(+1.96, +2.28, +1.86, +1.99, zf + 0.768, zf + 0.784, "iron_black")  # keyboard
+    g_f.box(+2.34, +2.42, +1.88, +1.97, zf + 0.768, zf + 0.786, "iron_black")  # mouse
+    add_dental_stool(g_f, +2.15, +2.55, zf, seat_mat="uphol_navy", with_back=True)
     g_f.add_sign_panel("N", +1.38, +2.15, zf + 1.75, 1.35, 0.76, "mat_pano_xray", frame_mat="iron_black", bezel=0.024)
     add_ceiling_light(g_f, "LT_103_XRay", +2.10, +3.40, zc, power=80.0, kind="troffer", size=(0.76, 0.42))
 
-    # Room 104: Fully Tiled 4-Wall Patient ADA Restroom (X = +0.87..+3.37, Y = -8.10..-4.11)
-    g_f.box(+0.885, +3.355, -8.085, -4.125, zf + 0.006, zf + 0.014, "tile_slate")
-    wt0, wt1 = zf + 0.016, zf + 1.48
-    # 4-Wall Glossy 3x6 White Subway Tile Wainscot + Slate Bullnose Cap (notched cleanly around West door & East frosted window!)
-    g_f.box(+0.89, +3.35, -8.09, -8.072, wt0, wt1, "subway_tile")
-    g_f.box(+0.89, +3.35, -8.09, -8.066, wt1 + 0.004, wt1 + 0.040, "tile_slate")
-    g_f.box(+0.89, +3.35, -4.128, -4.11, wt0, wt1, "subway_tile")
-    g_f.box(+0.89, +3.35, -4.134, -4.11, wt1 + 0.004, wt1 + 0.040, "tile_slate")
+    # Room 104: Fully Tiled 4-Wall Patient ADA Restroom (X = +0.87..xme_i=+3.416, Y = -8.10..-4.11 — R01-F05/F07 sealed NE T-corner & hollow bin!)
+    g_f.box(+0.885, xme_i - 0.008, -8.085, -4.125, zf + 0.008, zf + 0.016, "tile_slate")
+    wt0, wt1 = zf + 0.018, zf + 1.48
+    # 4-Wall Glossy 3x6 White Subway Tile Wainscot + Non-Overlapping Slate Bullnose Cap (extended cleanly into NE corner xme_i -> 0 SAT, 0 corner gap!)
+    g_f.box(+0.91, xme_i - 0.028, -8.094, -8.074, wt0, wt1, "subway_tile")
+    g_f.box(+0.91, xme_i - 0.028, -8.094, -8.066, wt1 + 0.008, wt1 + 0.044, "tile_slate")
+    g_f.box(+0.91, xme_i - 0.028, -4.126, -4.106, wt0, wt1, "subway_tile")
+    g_f.box(+0.91, xme_i - 0.028, -4.134, -4.106, wt1 + 0.008, wt1 + 0.044, "tile_slate")
     for ya_w, yb_w in ((-8.07, -6.68), (-5.52, -4.13)):
-        g_f.box(+0.876, +0.894, ya_w, yb_w, wt0, wt1, "subway_tile")
-        g_f.box(+0.876, +0.900, ya_w, yb_w, wt1 + 0.004, wt1 + 0.040, "tile_slate")
+        g_f.box(+0.878, +0.898, ya_w, yb_w, wt0, wt1, "subway_tile")
+        g_f.box(+0.878, +0.902, ya_w, yb_w, wt1 + 0.008, wt1 + 0.044, "tile_slate")
+    # Seamless continuous East Restroom subway-tile wainscot right against xme_i (single lower continuous tile sheet -> 0 vertical jamb seam!)
+    g_f.box(xme_i - 0.022, xme_i - 0.004, -8.07, -4.13, wt0, zf + 1.24, "subway_tile")
     for ya_e, yb_e in ((-8.07, -6.73), (-5.47, -4.13)):
-        g_f.box(+3.346, +3.364, ya_e, yb_e, wt0, wt1, "subway_tile")
-        g_f.box(+3.340, +3.364, ya_e, yb_e, wt1 + 0.004, wt1 + 0.040, "tile_slate")
-    g_f.box(+3.346, +3.364, -6.72, -5.48, wt0, zf + 1.24, "subway_tile")  # below frosted window sill!
-    # Closed Oak Vanity w/ TRUE HOLLOWED 3D Porcelain Sink, Mirror, Soap/Towel Dispensers & Stainless Waste Bin on North wall!
-    add_hollow_sink_counter(g_f, "X", -4.13, -1, +1.45, +2.85, zf + 0.008, depth=0.56, h=0.85,
+        g_f.box(xme_i - 0.022, xme_i - 0.004, ya_e, yb_e, zf + 1.244, wt1, "subway_tile")
+        g_f.box(xme_i - 0.026, xme_i - 0.004, ya_e, yb_e, wt1 + 0.008, wt1 + 0.044, "tile_slate")
+    # Closed Oak Vanity w/ TRUE HOLLOWED 3D Porcelain Sink, Walnut-Framed Mirror + Overhead Vanity Sconce, Towel Dispenser & HOLLOWED Open-Top Waste Bin!
+    add_hollow_sink_counter(g_f, "X", -4.13, -1, +1.45, +2.85, zf + 0.014, depth=0.56, h=0.85,
                             base_mat="trim_oak", door_mat="walnut_dark", top_mat="quartz_white", sink_mat="porcelain", upper_cabs=False)
-    g_f.box(+1.55, +2.75, -4.155, -4.135, zf + 1.04, zf + 1.98, "mirror")
-    g_f.box(+2.88, +3.18, -4.24, -4.135, zf + 1.12, zf + 1.52, "stainless")  # paper towel dispenser
-    g_f.box(+2.90, +3.24, -4.52, -4.16, zf + 0.016, zf + 0.62, "stainless")   # waste bin
-    # Smooth 24-Segment Commercial Porcelain Toilet + Torus Seat + Brushed-Chrome Sloan Flushometer + Twin Stainless ADA Grab Bars!
+    # Walnut-framed vanity mirror (bezel >=14mm proud -> 0 SAT!) + horizontal brushed-brass & warm glass vanity sconce bar above mirror!
+    g_f.box(+1.51, +2.79, -4.165, -4.135, zf + 1.02, zf + 1.06, "walnut_dark")
+    g_f.box(+1.51, +2.79, -4.165, -4.135, zf + 1.94, zf + 1.98, "walnut_dark")
+    g_f.box(+1.51, +1.55, -4.165, -4.135, zf + 1.064, zf + 1.936, "walnut_dark")
+    g_f.box(+2.75, +2.79, -4.165, -4.135, zf + 1.064, zf + 1.936, "walnut_dark")
+    g_f.box(+1.554, +2.746, -4.156, -4.138, zf + 1.064, zf + 1.936, "mirror")
+    g_f.box(+1.75, +2.55, -4.165, -4.112, zf + 2.04, zf + 2.11, "brass_gold")   # sconce backplate anchored to North wall!
+    g_f.box(+1.78, +2.52, -4.225, -4.168, zf + 2.05, zf + 2.10, "lamp_warm")    # glowing frosted vanity sconce bar!
+    g_f.box(+2.90, +3.20, -4.24, -4.135, zf + 1.12, zf + 1.52, "stainless")     # paper towel dispenser
+    # R01-F07: TRUE HOLLOWED Open-Top Brushed Stainless Waste Bin (4 walls + recessed dark interior bottom -> 0 solid cube block!)
+    wb_x0, wb_x1, wb_y0, wb_y1 = +2.92, +3.26, -4.52, -4.18
+    g_f.box(wb_x0, wb_x1, wb_y0, wb_y1, zf + 0.020, zf + 0.055, "iron_black")
+    g_f.box(wb_x0, wb_x0 + 0.020, wb_y0, wb_y1, zf + 0.060, zf + 0.60, "stainless")
+    g_f.box(wb_x1 - 0.020, wb_x1, wb_y0, wb_y1, zf + 0.060, zf + 0.60, "stainless")
+    g_f.box(wb_x0 + 0.024, wb_x1 - 0.024, wb_y0, wb_y0 + 0.020, zf + 0.060, zf + 0.60, "stainless")
+    g_f.box(wb_x0 + 0.024, wb_x1 - 0.024, wb_y1 - 0.020, wb_y1, zf + 0.060, zf + 0.60, "stainless")
+    # Smooth 24-Segment Commercial Porcelain Toilet + Torus Seat + Brushed-Chrome Sloan Flushometer (0 Chrome SAT!) + Twin Stainless ADA Grab Bars!
     tx, ty = +2.45, -7.60
-    g_f.cylinder(tx, ty, zf + 0.016, zf + 0.40, 0.145, "porcelain", 24, r_top=0.19)
+    g_f.cylinder(tx, ty, zf + 0.018, zf + 0.40, 0.145, "porcelain", 24, r_top=0.19)
     g_f.torus_ring(tx, ty, zf + 0.415, 0.165, 0.024, "porcelain", n_maj=24, n_min=10)
     g_f.box(tx - 0.12, tx + 0.12, -8.06, ty - 0.06, zf + 0.34, zf + 0.41, "porcelain")
-    g_f.cylinder(tx, -7.92, zf + 0.415, zf + 0.88, 0.020, "chrome", 12)
-    g_f.cylinder(tx, -7.92, zf + 0.78, zf + 0.88, 0.036, "chrome", 12)
+    g_f.cylinder(tx, -7.92, zf + 0.415, zf + 0.77, 0.020, "chrome", 12)  # tailpipe ends below valve body -> 0 Chrome SAT!
+    g_f.cylinder(tx, -7.92, zf + 0.774, zf + 0.89, 0.036, "chrome", 12)  # Sloan valve body
     g_f.cyl_axis((tx, -7.92, zf + 0.83), (tx, -8.06, zf + 0.83), 0.016, "chrome", 8)
     g_f.cyl_axis((tx, -7.92, zf + 0.82), (tx + 0.13, -7.92, zf + 0.82), 0.010, "chrome", 8)
-    # Rear & East wall stainless ADA grab bars + TP dispenser
+    # Rear & East wall stainless ADA grab bars + TP dispenser (anchored cleanly to xme_i tile!)
     g_f.cyl_axis((tx - 0.42, -7.99, zf + 0.90), (tx + 0.42, -7.99, zf + 0.90), 0.019, "stainless", 10)
     for dx_b in (-0.40, +0.40):
-        g_f.cyl_axis((tx + dx_b, -7.99, zf + 0.90), (tx + dx_b, -8.068, zf + 0.90), 0.018, "stainless", 8)
-    g_f.cyl_axis((+3.27, -7.96, zf + 0.90), (+3.27, -7.05, zf + 0.90), 0.019, "stainless", 10)
+        g_f.cyl_axis((tx + dx_b, -7.99, zf + 0.90), (tx + dx_b, -8.072, zf + 0.90), 0.018, "stainless", 8)
+    g_f.cyl_axis((+3.31, -7.96, zf + 0.90), (+3.31, -7.05, zf + 0.90), 0.019, "stainless", 10)
     for dy_b in (-7.94, -7.07):
-        g_f.cyl_axis((+3.27, dy_b, zf + 0.90), (+3.344, dy_b, zf + 0.90), 0.018, "stainless", 8)
-    g_f.box(+3.24, +3.34, -7.65, -7.42, zf + 0.56, zf + 0.72, "stainless")  # TP dispenser
+        g_f.cyl_axis((+3.31, dy_b, zf + 0.90), (xme_i - 0.022, dy_b, zf + 0.90), 0.018, "stainless", 8)
+    g_f.box(+3.28, xme_i - 0.024, -7.65, -7.42, zf + 0.56, zf + 0.72, "stainless")  # TP dispenser
     add_ceiling_light(g_f, "LT_104_RR", +2.10, -6.10, zc, power=78.0, kind="troffer", size=(0.68, 0.42))
 
-    # Room 105: South Dental Air Compressor, Vacuum Pump & Utility Room (X = +0.87..+3.37, Y = -12.15..-8.22)
-    # 1. Articulated Medical Oil-Free Dental Air Compressor (vibration pad, blue tank, twin motor heads, pressure gauge & supply riser!)
-    g_f.box(+1.95, +3.10, -10.80, -9.85, zf + 0.008, zf + 0.12, "iron_black")
-    g_f.cylinder(+2.52, -10.32, zf + 0.124, zf + 1.08, 0.28, "clinic_blue", 20)
-    g_f.box(+2.30, +2.74, -10.52, -10.12, zf + 1.084, zf + 1.13, "iron_black")  # top motor deck
-    g_f.cylinder(+2.40, -10.32, zf + 1.134, zf + 1.38, 0.085, "iron_black", 14)  # compressor head 1
-    g_f.cylinder(+2.64, -10.32, zf + 1.134, zf + 1.38, 0.085, "iron_black", 14)  # compressor head 2
-    g_f.cylinder(+2.52, -10.32, zf + 1.134, zc - 0.008, 0.024, "brass_gold", 10)  # copper air supply riser to ceiling
-    g_f.cylinder(+2.24, -10.32, zf + 0.94, zf + 1.06, 0.045, "chrome", 12)        # pressure gauge
-    # 2. Commercial Water Heater w/ Flue Stack & Copper Hot/Cold Supply Lines
-    g_f.cylinder(+2.52, -9.10, zf + 0.008, zf + 1.52, 0.26, "hvac_grey", 20)
-    g_f.cylinder(+2.52, -9.10, zf + 1.524, zc - 0.008, 0.055, "stainless", 14)    # exhaust flue riser
-    g_f.cylinder(+2.36, -9.10, zf + 1.524, zc - 0.008, 0.018, "brass_gold", 10)   # hot water line
-    g_f.cylinder(+2.68, -9.10, zf + 1.524, zc - 0.008, 0.018, "brass_gold", 10)   # cold water line
-    g_f.box(+2.24, +2.265, -9.22, -8.98, zf + 0.36, zf + 0.68, "iron_black")      # thermostat access panel
-    # 3. Articulated Stainless Dental Vacuum Suction Unit (isolation feet, front control panel w/ green LED, twin vacuum canisters & suction header!)
-    g_f.box(+1.95, +2.95, -11.80, -11.05, zf + 0.054, zf + 0.78, "stainless")
-    for fx_v in (+2.04, +2.86):
-        for fy_v in (-11.72, -11.13):
-            g_f.cylinder(fx_v, fy_v, zf + 0.008, zf + 0.052, 0.036, "iron_black", 10)
-    g_f.box(+1.934, +1.946, -11.68, -11.18, zf + 0.44, zf + 0.70, "iron_black")   # front control console
-    g_f.box(+1.926, +1.934, -11.54, -11.34, zf + 0.56, zf + 0.62, "led_green")    # RUN status LED
-    g_f.cylinder(+2.25, -11.42, zf + 0.784, zf + 1.14, 0.14, "chrome", 16)        # vacuum motor canister 1
-    g_f.cylinder(+2.65, -11.42, zf + 0.784, zf + 1.14, 0.14, "chrome", 16)        # vacuum motor canister 2
-    g_f.cyl_axis((+2.25, -11.42, zf + 1.10), (+2.65, -11.42, zf + 1.10), 0.032, "iron_black", 10)
-    g_f.cylinder(+2.45, -11.42, zf + 1.12, zc - 0.008, 0.028, "iron_black", 10)   # overhead vacuum manifold riser
+    # Room 105: South Dental Air Compressor, Vacuum Pump & Utility Room (X = +0.87..xme_i, Y = -12.15..-8.22)
+    # R01-F06 FIX: Reroute Vacuum Suction Unit & vertical overhead manifold onto East wall (+3.22) 100% CLEAR of South window (+1.75..+2.95)!
+    g_f.box(+1.95, +3.10, -10.65, -9.75, zf + 0.014, zf + 0.12, "iron_black")
+    g_f.cylinder(+2.52, -10.20, zf + 0.128, zf + 1.08, 0.28, "clinic_blue", 20)
+    g_f.box(+2.30, +2.74, -10.40, -10.00, zf + 1.088, zf + 1.135, "iron_black")
+    g_f.cylinder(+2.40, -10.20, zf + 1.140, zf + 1.38, 0.085, "iron_black", 14)
+    g_f.cylinder(+2.64, -10.20, zf + 1.140, zf + 1.38, 0.085, "iron_black", 14)
+    g_f.cyl_axis((+2.40, -10.20, zf + 1.28), (+2.64, -10.20, zf + 1.28), 0.016, "brass_gold", 8)
+    g_f.cylinder(+2.52, -10.20, zf + 1.140, zc - 0.010, 0.024, "brass_gold", 10)
+    g_f.cyl_axis((+2.24, -10.20, zf + 0.96), (+2.14, -10.20, zf + 0.96), 0.042, "chrome", 14)   # horizontal-faced dial gauge!
+    g_f.cylinder(+2.52, -9.00, zf + 0.014, zf + 1.52, 0.26, "hvac_grey", 20)
+    g_f.cylinder(+2.52, -9.00, zf + 1.528, zc - 0.010, 0.055, "stainless", 14)
+    g_f.cylinder(+2.36, -9.00, zf + 1.528, zc - 0.010, 0.018, "brass_gold", 10)
+    g_f.cylinder(+2.68, -9.00, zf + 1.528, zc - 0.010, 0.018, "brass_gold", 10)
+    g_f.box(+2.23, +2.26, -9.12, -8.88, zf + 0.36, zf + 0.68, "iron_black")
+    # Vacuum suction unit shifted along East wall (X = +2.45..+3.32, Y = -11.75..-10.95) w/ vertical riser hugging East wall (+3.26 -> clear of South window!)
+    g_f.box(+2.45, +3.32, -11.75, -10.95, zf + 0.056, zf + 0.78, "stainless")
+    for fx_v in (+2.54, +3.24):
+        for fy_v in (-11.67, -11.03):
+            g_f.cylinder(fx_v, fy_v, zf + 0.014, zf + 0.052, 0.036, "iron_black", 10)
+    g_f.box(+2.426, +2.442, -11.62, -11.10, zf + 0.44, zf + 0.70, "iron_black")
+    g_f.box(+2.412, +2.424, -11.48, -11.26, zf + 0.55, zf + 0.62, "led_green")
+    g_f.cylinder(+2.72, -11.35, zf + 0.788, zf + 1.14, 0.13, "chrome", 16)
+    g_f.cylinder(+3.08, -11.35, zf + 0.788, zf + 1.14, 0.13, "chrome", 16)
+    g_f.cyl_axis((+2.72, -11.35, zf + 1.10), (+3.26, -11.35, zf + 1.10), 0.028, "iron_black", 10)
+    g_f.cylinder(+3.26, -11.35, zf + 1.09, zc - 0.010, 0.026, "iron_black", 10)  # riser along East wall -> 100% clear of South window!
     add_ceiling_light(g_f, "LT_105_Mech", +2.10, -10.20, zc, power=70.0, kind="troffer", size=(0.68, 0.36))
 
     # ------------------------------------------------------------------
     # F. NORTH SUITE — PRIVATE CONSULTATION ROOM (110), DOCTORS' EXECUTIVE OFFICE (111) & STAFF BREAKROOM (112)
     # ------------------------------------------------------------------
     # Room 110: Private Patient Treatment Consultation Room (X = xw_i..-1.27, Y = +3.93..+7.60)
-    g_f.box(xw_i + 0.01, -1.29, +3.95, +7.58, zf + 0.004, zf + 0.012, "oak_floor")
-    add_room_baseboard(g_f, xw_i, -1.27, +3.93, +7.60, zf + 0.006, h=0.12, mat="trim_white", cuts={"E": [(+5.18, +6.32)]})
-    g_f.box(-4.95, -2.35, +4.45, +7.05, zf + 0.014, zf + 0.022, "rug_neutral")
-    # Round Walnut Consultation Table + 4 Upholstered Chairs + 55" Treatment-Plan Display + Stocked Bookcase!
-    g_f.cylinder(-3.65, +5.75, zf + 0.024, zf + 0.71, 0.075, "walnut_dark", 14)
-    g_f.cylinder(-3.65, +5.75, zf + 0.714, zf + 0.755, 0.68, "walnut_dark", 24)
+    g_f.box(xw_i + 0.01, -1.29, +3.95, +7.58, zf + 0.008, zf + 0.016, "oak_floor")
+    add_room_baseboard(g_f, xw_i, -1.27, +3.93, +7.60, zf + 0.010, h=0.12, mat="trim_white",
+                       cuts={"E": [(+5.15, +6.35)], "N": [(-4.92, -2.38)]})
+    g_f.box(-4.95, -2.35, +4.45, +7.05, zf + 0.020, zf + 0.028, "rug_neutral")
+    g_f.cylinder(-3.65, +5.75, zf + 0.032, zf + 0.71, 0.075, "walnut_dark", 14)
+    g_f.cylinder(-3.65, +5.75, zf + 0.718, zf + 0.760, 0.68, "walnut_dark", 24)
     for k_c, (cx_c, cy_c, fc_c) in enumerate(((-3.65, +4.78, "N"), (-3.65, +6.72, "S"), (-4.62, +5.75, "E"), (-2.68, +5.75, "W"))):
-        add_swivel_chair(g_f, cx_c, cy_c, zf + 0.024, facing=fc_c, seat_mat="uphol_navy", arms=False)
+        add_swivel_chair(g_f, cx_c, cy_c, zf + 0.032, facing=fc_c, seat_mat="uphol_navy", arms=False)
     g_f.add_sign_panel("N", +3.93, -3.65, zf + 1.65, 1.45, 0.85, "mat_dental_art", frame_mat="walnut_dark", bezel=0.025)
-    add_stocked_bookcase(g_f, "X", +7.60, -1, -4.85, -2.45, zf + 0.014)
+    add_stocked_bookcase(g_f, "X", +7.60, -1, -4.85, -2.45, zf + 0.018)
     add_ceiling_light(g_f, "LT_110_Cons", -3.65, +5.75, zc, power=85.0, kind="drum", size=(0.58, 0.58))
 
     # Room 111: Doctors' Private Executive Office — Dr. Erik Zundo & Dr. Sarah Sautter (X = xw_i..-1.27, Y = +7.72..yn_i)
-    g_f.box(xw_i + 0.01, -1.29, +7.74, yn_i - 0.01, zf + 0.004, zf + 0.012, "oak_floor")
-    add_room_baseboard(g_f, xw_i, -1.27, +7.72, yn_i, zf + 0.006, h=0.12, mat="trim_white", cuts={"E": [(+9.28, +10.42)]})
-    g_f.box(-5.30, -2.05, +8.35, +11.25, zf + 0.014, zf + 0.022, "rug_neutral")
-    add_executive_desk(g_f, -3.75, +9.65, zf + 0.024, facing="S")
-    add_lounge_armchair(g_f, -4.40, +8.48, zf + 0.024, facing="N", fabric="uphol_navy")
-    add_lounge_armchair(g_f, -3.10, +8.48, zf + 0.024, facing="N", fabric="uphol_sage")
-    add_stocked_bookcase(g_f, "X", +7.72, +1, -5.50, -3.60, zf + 0.014)
+    # R01-F06 FIX: Shift guest armchairs North to Y=+8.90 & desk to Y=+10.20 -> >=45 cm clear separation from South-wall walnut bookcase!
+    g_f.box(xw_i + 0.01, -1.29, +7.74, yn_i - 0.01, zf + 0.008, zf + 0.016, "oak_floor")
+    add_room_baseboard(g_f, xw_i, -1.27, +7.72, yn_i, zf + 0.010, h=0.12, mat="trim_white",
+                       cuts={"E": [(+9.25, +10.45)], "S": [(-5.58, -3.52)]})
+    g_f.box(-5.30, -2.05, +8.45, +11.45, zf + 0.020, zf + 0.028, "rug_neutral")
+    add_executive_desk(g_f, -3.75, +10.15, zf + 0.022, facing="S")
+    add_lounge_armchair(g_f, -4.45, +8.88, zf + 0.032, facing="N", fabric="uphol_navy")
+    add_lounge_armchair(g_f, -3.05, +8.88, zf + 0.032, facing="N", fabric="uphol_sage")
+    add_stocked_bookcase(g_f, "X", +7.72, +1, -5.50, -3.60, zf + 0.018)
     g_f.add_sign_panel("N", +7.72, -2.55, zf + 1.65, 1.35, 0.84, "mat_dental_art", frame_mat="walnut_dark", bezel=0.025)
     add_ceiling_light(g_f, "LT_111_Docs", -3.70, +9.85, zc, power=85.0, kind="drum", size=(0.60, 0.60))
 
-    # Room 112: Staff Breakroom, Kitchenette & Personal Lockers (X = +0.87..+3.37, Y = +5.59..yn_i)
-    g_f.box(+0.89, +3.35, +5.61, yn_i - 0.01, zf + 0.004, zf + 0.012, "oak_floor")
-    add_room_baseboard(g_f, +0.87, +3.37, +5.59, yn_i, zf + 0.006, h=0.12, mat="trim_white", cuts={"W": [(+8.02, +9.18)]})
-    add_hollow_sink_counter(g_f, "X", +5.59, +1, +1.00, +3.24, zf + 0.012, depth=0.60, h=0.88,
-                            base_mat="trim_oak", door_mat="walnut_dark", top_mat="quartz_white", sink_mat="stainless", upper_cabs=True)
-    # Stainless Microwave on counter + Articulated Double-Door Stainless Refrigerator w/ Water Dispenser & Chrome Handles!
-    g_f.box(+2.58, +3.12, +5.68, +6.06, zf + 0.896, zf + 1.18, "stainless")
-    g_f.box(+2.64, +2.98, +6.064, +6.074, zf + 0.94, zf + 1.13, "screen_dark")
-    g_f.box(+2.54, +3.32, +10.25, +11.10, zf + 0.014, zf + 1.88, "stainless")
-    # French upper doors + lower freezer drawer + recessed ice/water dispenser + 3 chrome tubular pulls on -X face!
-    g_f.box(+2.518, +2.536, +10.27, +10.665, zf + 0.66, zf + 1.85, "stainless")
-    g_f.box(+2.518, +2.536, +10.685, +11.08, zf + 0.66, zf + 1.85, "stainless")
-    g_f.box(+2.518, +2.536, +10.27, +11.08, zf + 0.08, zf + 0.64, "stainless")
-    g_f.box(+2.504, +2.516, +10.36, +10.56, zf + 1.12, zf + 1.44, "iron_black")  # water/ice dispenser recess
-    g_f.cylinder(+2.494, +10.64, zf + 1.02, zf + 1.56, 0.014, "chrome", 8)       # left French pull
-    g_f.cylinder(+2.494, +10.71, zf + 1.02, zf + 1.56, 0.014, "chrome", 8)       # right French pull
-    g_f.cyl_axis((+2.494, +10.42, zf + 0.56), (+2.494, +10.94, zf + 0.56), 0.014, "chrome", 8)  # freezer pull
-    # Bistro Break Table + 2 Chairs + Staff Lockers!
-    add_table(g_f, +1.25, +2.30, +9.45, +10.40, zf + 0.014, h=0.74, top_mat="trim_oak", leg_mat="iron_black")
-    add_swivel_chair(g_f, +1.78, +8.98, zf + 0.014, facing="N", seat_mat="uphol_sage", arms=False)
-    add_swivel_chair(g_f, +1.78, +10.86, zf + 0.014, facing="S", seat_mat="uphol_sage", arms=False)
+    # Room 112: Staff Breakroom, Kitchenette & 4-Bay Staff Lockers (X = +0.87..xme_i, Y = +5.59..yn_i — R01-F05/F06!)
+    g_f.box(+0.89, xme_i - 0.008, +5.61, yn_i - 0.01, zf + 0.008, zf + 0.016, "oak_floor")
+    add_room_baseboard(g_f, +0.87, xme_i, +5.59, yn_i, zf + 0.010, h=0.12, mat="trim_white",
+                       cuts={"W": [(+8.00, +9.20), (+9.45, +11.65)], "S": [(+0.92, +3.32)], "E": [(+10.20, +11.16)]})
+    add_hollow_sink_counter(g_f, "X", +5.59, +1, +1.00, +3.24, zf + 0.016, depth=0.60, h=0.88,
+                            base_mat="trim_oak", door_mat="walnut_dark", top_mat="quartz_white", sink_mat="stainless", sink_s=+2.12, upper_cabs=True)
+    # Stainless Microwave (East) + Articulated Staff Coffee Brewer (West) on Breakroom Counter!
+    g_f.box(+2.62, +3.16, +5.68, +6.06, zf + 0.904, zf + 1.18, "stainless")
+    g_f.box(+2.68, +3.02, +6.068, +6.080, zf + 0.94, zf + 1.13, "screen_dark")
+    g_f.box(+1.10, +1.44, +5.68, +6.04, zf + 0.904, zf + 0.934, "iron_black")   # breakroom coffee brewer base
+    g_f.box(+1.10, +1.44, +5.68, +5.82, zf + 0.938, zf + 1.24, "iron_black")    # tower
+    g_f.box(+1.10, +1.44, +5.828, +6.04, zf + 1.14, zf + 1.24, "stainless")     # hood
+    g_f.cylinder(+1.27, +5.93, zf + 0.938, zf + 1.12, 0.068, "stainless", 14, r_top=0.054)  # carafe
+    # R01-F06: Articulated French-Door Stainless Fridge w/ TRULY RECESSED Ice/Water Dispenser Alcove & Standoff Chrome Pulls!
+    g_f.box(+2.60, +3.38, +10.25, +11.10, zf + 0.018, zf + 1.88, "stainless")
+    # Right upper door (solid stainless, Y=+10.695..+11.08)
+    g_f.box(+2.548, +2.592, +10.695, +11.08, zf + 0.66, zf + 1.85, "stainless")
+    # Left upper door split into 4 framing panels around TRULY RECESSED dark water/ice alcove (Y=+10.35..+10.57, Z=zf+1.12..1.44!)
+    g_f.box(+2.548, +2.592, +10.27, +10.675, zf + 0.66, zf + 1.11, "stainless")
+    g_f.box(+2.548, +2.592, +10.27, +10.675, zf + 1.45, zf + 1.85, "stainless")
+    g_f.box(+2.548, +2.592, +10.27, +10.345, zf + 1.116, zf + 1.444, "stainless")
+    g_f.box(+2.548, +2.592, +10.575, +10.675, zf + 1.116, zf + 1.444, "stainless")
+    g_f.box(+2.582, +2.596, +10.352, +10.568, zf + 1.120, zf + 1.440, "iron_black")  # recessed dark dispenser back wall!
+    g_f.cylinder(+2.572, +10.46, zf + 1.38, zf + 1.43, 0.012, "chrome", 8)           # water spigot nozzle
+    # Lower freezer drawer + dual tubular chrome pulls on standoffs!
+    g_f.box(+2.548, +2.592, +10.27, +11.08, zf + 0.08, zf + 0.64, "stainless")
+    for py_h in (+10.64, +10.73):
+        g_f.cylinder(+2.512, py_h, zf + 1.02, zf + 1.56, 0.012, "chrome", 10)
+        for zh_s in (zf + 1.06, zf + 1.52):
+            g_f.cyl_axis((+2.512, py_h, zh_s), (+2.548, py_h, zh_s), 0.009, "chrome", 8)
+    g_f.cyl_axis((+2.512, +10.42, zf + 0.55), (+2.512, +10.94, zf + 0.55), 0.012, "chrome", 10)
+    for yh_s in (+10.45, +10.91):
+        g_f.cyl_axis((+2.512, yh_s, zf + 0.55), (+2.548, yh_s, zf + 0.55), 0.009, "chrome", 8)
+    # R01-F06: Articulated 4-Bay Staff Personal Locker Bank along West Wall (X = +0.88..+1.26, Y = +9.55..+11.55 per interior_layout.md!)
+    g_f.box(+0.886, +1.25, +9.55, +11.55, zf + 0.018, zf + 1.88, "clinic_cab")
+    for k_lk in range(4):
+        ya_l = +9.57 + k_lk * 0.495
+        yb_l = ya_l + 0.465
+        g_f.box(+1.258, +1.274, ya_l, yb_l, zf + 0.06, zf + 1.84, "clinic_blue")
+        g_f.box(+1.278, +1.292, yb_l - 0.09, yb_l - 0.05, zf + 0.96, zf + 1.06, "chrome")  # locker handle
+        for vz_l in (1.68, 1.72, 1.76):
+            g_f.box(+1.276, +1.284, ya_l + 0.08, yb_l - 0.08, zf + vz_l, zf + vz_l + 0.014, "iron_black")  # vent louvers!
+    # Bistro Break Table + 2 Chairs centered cleanly in Breakroom!
+    add_table(g_f, +1.48, +2.38, +7.60, +8.45, zf + 0.018, h=0.74, top_mat="trim_oak", leg_mat="iron_black")
+    add_swivel_chair(g_f, +1.93, +7.14, zf + 0.018, facing="N", seat_mat="uphol_sage", arms=False)
+    add_swivel_chair(g_f, +1.93, +8.92, zf + 0.018, facing="S", seat_mat="uphol_sage", arms=False)
     add_ceiling_light(g_f, "LT_112_BrkA", +2.10, +7.25, zc, power=75.0, kind="troffer", size=(0.72, 0.40))
     add_ceiling_light(g_f, "LT_112_BrkB", +2.10, +10.35, zc, power=75.0, kind="troffer", size=(0.72, 0.40))
 

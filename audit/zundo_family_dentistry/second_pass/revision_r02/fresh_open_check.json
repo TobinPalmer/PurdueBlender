@@ -1,0 +1,182 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/zundo_family_dentistry.blend",
+  "blend_sha256": "c277c8a0c1f44c45b7a55ea70c388bbcb2f6baa39c9e1a8e6146caa2b63d6423",
+  "blend_size_bytes": 2470244,
+  "blend_mtime_utc": "2026-12-10T12:57:10.193744+00:00",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_zundo_family_dentistry",
+  "collections": [
+    "Asset_massing_zundo_family_dentistry_f840e2b"
+  ],
+  "objects_total": 34,
+  "meshes_count": 6,
+  "mesh_names": [
+    "Zundo_CrossGable_Shingle_Roof",
+    "Zundo_Exterior_Glazing",
+    "Zundo_Exterior_Trim_Porches_And_Site",
+    "Zundo_Exterior_Walls_And_Gables",
+    "Zundo_Interior_Clinical_And_Furnishings",
+    "Zundo_Interior_Structure_And_Doors"
+  ],
+  "lights_count": 27,
+  "cameras_in_blend": 0,
+  "fonts_in_blend": 0,
+  "curves_in_blend": 0,
+  "packed_images_count": 13,
+  "missing_images_count": 0,
+  "glazing_and_sky_audit": {
+    "clear_glazing_faces_checked": 48,
+    "frosted_glazing_faces": 2,
+    "blocked_glazing_count": 26,
+    "blocked_glazing_samples": [
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -10.2,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.222,
+          -10.2,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -6.2,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.222,
+          -6.2,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -2.15,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.222,
+          -2.15,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          1.85,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.222,
+          1.85,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          5.75,
+          1.86
+        ]
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.222,
+          5.75,
+          1.86
+        ]
+      }
+    ],
+    "sky_leak_zones_checked": 15,
+    "sky_leaks_count": 1,
+    "sky_leak_samples": [
+      {
+        "zone": "112_staff_breakroom",
+        "elev": 25,
+        "az": 0
+      }
+    ]
+  },
+  "forensic_audit": {
+    "sha256": "c277c8a0c1f44c45b7a55ea70c388bbcb2f6baa39c9e1a8e6146caa2b63d6423",
+    "size_bytes": 2470244,
+    "scene_name": "Building_zundo_family_dentistry",
+    "collections": [
+      "Asset_massing_zundo_family_dentistry_f840e2b"
+    ],
+    "root_found": true,
+    "unparented_objects": [],
+    "cameras_count": 0,
+    "fonts_count": 0,
+    "curves_count": 0,
+    "libraries_count": 0,
+    "packed_images_count": 13,
+    "unpacked_images": [],
+    "bad_host_paths": [],
+    "materials_total": 60,
+    "flat_2node_materials": [],
+    "obj_coord_tex_brick": [],
+    "wave_wood_shaders": [],
+    "lights_total": 27,
+    "visible_lights": [],
+    "total_tris": 96364,
+    "sat_exact": {
+      "4mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "by_pair": {}
+      },
+      "6mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "by_pair": {}
+      }
+    },
+    "bounds_min": [
+      -7.64,
+      -14.75,
+      -0.0431
+    ],
+    "bounds_max": [
+      10.83,
+      12.65,
+      5.755
+    ],
+    "verts": 53910,
+    "polys": 47787,
+    "islands": 2876,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_closed_shells": 0,
+    "mirrored_img_uvs": 0,
+    "floating_18mm": 0,
+    "floating_25mm": 0,
+    "floating_samples": [],
+    "sky_leaks": 0
+  }
+}

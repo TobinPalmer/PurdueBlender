@@ -1,0 +1,159 @@
+{
+  "building_id": "massing_zundo_family_dentistry_f840e2b",
+  "building_name": "Zundo Family Dentistry",
+  "revision": "revision_r02",
+  "blend_path": "modular/buildings/zundo_family_dentistry.blend",
+  "blend_sha256": "c277c8a0c1f44c45b7a55ea70c388bbcb2f6baa39c9e1a8e6146caa2b63d6423",
+  "blend_size_bytes": 2470244,
+  "blend_mtime_utc": "2026-12-10T12:57:10.193744+00:00",
+  "blender_version": "5.3.1",
+  "renders_count": 29,
+  "stale_renders": 0,
+  "renders": [
+    {
+      "file": "renders_exterior/ext_01_se_hero_entry_sign.png",
+      "size_bytes": 1312212,
+      "mtime_utc": "2026-12-10T12:58:31.734908+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_02_east_northwestern_monument.png",
+      "size_bytes": 1242528,
+      "mtime_utc": "2026-12-10T12:58:41.531453+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_03_south_parking_porch_gable.png",
+      "size_bytes": 1228101,
+      "mtime_utc": "2026-12-10T12:58:52.806268+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_04_west_operatories_hvac.png",
+      "size_bytes": 1174146,
+      "mtime_utc": "2026-12-10T12:59:03.591410+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_05_north_lindberg_gable.png",
+      "size_bytes": 1197844,
+      "mtime_utc": "2026-12-10T12:59:15.869741+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_06_ne_oblique.png",
+      "size_bytes": 1257366,
+      "mtime_utc": "2026-12-10T12:59:24.722501+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_07_sw_oblique.png",
+      "size_bytes": 1244063,
+      "mtime_utc": "2026-12-10T12:59:34.029685+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_08_aerial_nadir_s02.png",
+      "size_bytes": 1325498,
+      "mtime_utc": "2026-12-10T12:59:48.740063+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_ext_01_se_valley_porch_sign.png",
+      "size_bytes": 1421812,
+      "mtime_utc": "2026-12-10T13:00:01.435555+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_ext_02_sw_porch_west_hvac.png",
+      "size_bytes": 1384352,
+      "mtime_utc": "2026-12-10T13:00:11.796170+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_ext_03_ne_monument_lindberg.png",
+      "size_bytes": 1323673,
+      "mtime_utc": "2026-12-10T13:00:22.036826+00:00"
+    },
+    {
+      "file": "renders_interior/int_01_reception_logo_waiting.png",
+      "size_bytes": 1382078,
+      "mtime_utc": "2026-12-10T13:00:47.688287+00:00"
+    },
+    {
+      "file": "renders_interior/int_02_reception_kids_nook_bar.png",
+      "size_bytes": 1409756,
+      "mtime_utc": "2026-12-10T13:01:07.409037+00:00"
+    },
+    {
+      "file": "renders_interior/int_03_clinical_corridor_spine.png",
+      "size_bytes": 1296749,
+      "mtime_utc": "2026-12-10T13:01:31.590372+00:00"
+    },
+    {
+      "file": "renders_interior/int_04_operatory_1_dental_chair.png",
+      "size_bytes": 1383732,
+      "mtime_utc": "2026-12-10T13:01:52.695458+00:00"
+    },
+    {
+      "file": "renders_interior/int_05_operatory_3_rear_sink_xray.png",
+      "size_bytes": 1349723,
+      "mtime_utc": "2026-12-10T13:02:13.740027+00:00"
+    },
+    {
+      "file": "renders_interior/int_06_sterilization_bay_autoclaves.png",
+      "size_bytes": 1257509,
+      "mtime_utc": "2026-12-10T13:02:44.869088+00:00"
+    },
+    {
+      "file": "renders_interior/int_07_cbct_panoramic_xray_alcove.png",
+      "size_bytes": 1313395,
+      "mtime_utc": "2026-12-10T13:03:09.447880+00:00"
+    },
+    {
+      "file": "renders_interior/int_08_ada_restroom_104_ajar.png",
+      "size_bytes": 1300238,
+      "mtime_utc": "2026-12-10T13:03:36.114544+00:00"
+    },
+    {
+      "file": "renders_interior/int_08b_ada_restroom_104_toilet.png",
+      "size_bytes": 1291668,
+      "mtime_utc": "2026-12-10T13:03:56.817235+00:00"
+    },
+    {
+      "file": "renders_interior/int_09_consult_room_110.png",
+      "size_bytes": 1342987,
+      "mtime_utc": "2026-12-10T13:04:14.680608+00:00"
+    },
+    {
+      "file": "renders_interior/int_10_doctors_office_111.png",
+      "size_bytes": 1381811,
+      "mtime_utc": "2026-12-10T13:04:42.162486+00:00"
+    },
+    {
+      "file": "renders_interior/int_11_staff_breakroom_112.png",
+      "size_bytes": 1318824,
+      "mtime_utc": "2026-12-10T13:05:04.140732+00:00"
+    },
+    {
+      "file": "renders_interior/int_12_mech_compressor_105.png",
+      "size_bytes": 1280722,
+      "mtime_utc": "2026-12-10T13:05:23.664053+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_int_01_reception_arch_nook.png",
+      "size_bytes": 1377848,
+      "mtime_utc": "2026-12-10T13:05:55.095828+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_int_02_op1_chair_window.png",
+      "size_bytes": 1353887,
+      "mtime_utc": "2026-12-10T13:06:19.635660+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_int_03_steril_cbct_corridor.png",
+      "size_bytes": 1292397,
+      "mtime_utc": "2026-12-10T13:06:57.407758+00:00"
+    },
+    {
+      "file": "renders_probes/r02_probe_int_04_ada_restroom_closeup.png",
+      "size_bytes": 1260074,
+      "mtime_utc": "2026-12-10T13:07:34.223628+00:00"
+    },
+    {
+      "file": "renders_interior/cut_01_full_clinic_floorplan.png",
+      "size_bytes": 1324928,
+      "mtime_utc": "2026-12-10T13:07:50.525542+00:00"
+    }
+  ]
+}
