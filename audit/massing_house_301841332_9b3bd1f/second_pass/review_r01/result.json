@@ -1,0 +1,219 @@
+{
+  "building_id": "massing_house_301841332_9b3bd1f",
+  "building_name": "Zeta Beta Tau Fraternity — Alpha Alpha Chapter (900 David Ross Rd, GIS FID 762, R221)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841332_9b3bd1f.blend",
+  "asset_sha256": "64396091b64eea1e438c3a46c39c5c5cc1ff4d6519270dd14af8e483ed36d64d",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T00:39:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.55,
+  "exterior_score": 10.0,
+  "interior_score": 8.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Uncanny 1:1 match to sv_01..08: 6 large white-mullioned multi-pane 2F windows per Pavilion face + 1F glazed storefront bays revealing real vaulted beams, banner, buffet & billiards indoors, 12 pier-aligned bays of paired portrait windows + brushed-silver AC louvers on the 3-story SE dorm bar, milky double-sided frosted privacy glass on stacked Bays 4-5 bathrooms, and 0/430 blocked glazing outward & inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Showstopping ground-truth reversal of the inverted legacy box: exposed buff-tan concrete-frame NW Pavilion w/ white serif 'Z B T' spandrel, Terracotta-Red Elevated Timber Front Deck w/ 3-rail guard & SW concrete steps, pyramidal dark-shingle hipped roof crowned by glazed skylight cupola & kitchen exhaust vent, NE black-steel fire-escape staircase w/ sloped side stringers, bold gold-and-navy 'ZBT 1898' diamond crest on the SW brick end wall, authentic giant painted 'Z B T / A A' white TPO roof letters, twin-post silver/brick '900 David Ross Road' monument sign, NE basketball court w/ twin 'Z B T' acrylic hoops, octagonal SW lawn gazebo, 50-star flagpole & lush 1,050-frond branching oaks."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 12-vertex Purdue GIS FID 762 world footprint locked <= 4 mm (X=[-994.4852, -952.0552], Y=[721.3288, 775.7823], Z=[0.0, 10.20]) matching 2018 3DEP LiDAR NDHM across Volume A (2-story Pavilion + pyramidal cupola), Volume B (1-story 4.88 m Link), and Volume C (3-story 9.56 m Dormitory Bar)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich dark espresso running-bond brick, warm buff-tan structural concrete pilasters & continuous dorm slab bands, matte brown roof shingles, bright white TPO roof membrane, terracotta wood decking, and crisp 19/19 packed RGBA textures."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views (ext_01..10) are rock-solid 10.0/10.0 with zero geometry, material, or framing issues; 25/25 strictly post-save PNGs (+33.88s..+600.82s, 0 stale), exact disk SHA-256 match, 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 8.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.6,
+        "deductions": [
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-1: 4 sloped walnut vault hip beams in 2F Great Hall stop ~0.7 m short of the walnut skylight curb corners leaving floating beam ends (int_04, int_12), and the far Kitchen-side edge of the 2F stairwell opening lacks a safety guardrail (int_05, plan_02)."
+          },
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-1: Thin vertical corner daylight slivers appear in 1F Fireplace Parlor (int_02, right of far blue sofa & far-right corner behind piano) and a thin dark ceiling/header seam runs across the far passage in 1F Link Study (int_06)."
+          }
+        ],
+        "notes": "Awesome 3-story architectural layout with real sunlit skylight vault, clean end-to-end 3-floor dormitory furnishing (plan_01..03), and zero raw exterior brick indoors."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.75,
+        "deductions": [
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-1 & INT-R1-3: Main 2F Great Hall banner clips left 'Z' and right 'T' across the gold border/frame (int_04); ceremonial ZBT flag beside dais is blank solid blue without crest/letters (int_12); 1F ADA Restroom (int_07) lacks brushed-stainless towel dispenser, waste bin & TP holder."
+          }
+        ],
+        "notes": "Super coherent fraternity interior program: Foyer trophy wall & composite, Parlor hearth, Billiards Lounge, Vaulted Skylight Great Hall, 2F Kitchen, 1F Study Library, 1F/2F/3F bathrooms, and 24+ fully furnished brother suites end-to-end."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-2: Billiards table lacks raised wood cushion rails & 6 corner/side pockets + billiard cues/rack are missing & TV media console is a blank solid brown box (int_03); 2F Commercial Kitchen 6-burner range front & center prep island are blank featureless boxes w/ no oven doors/knobs or Shaker cabinetry + blank right wall (int_05)."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-2: Great Hall buffet counter (int_04) & Foyer Trophy Case base (int_01) are flat unpaneled boxes; Great Hall banquet tables (int_04, int_12) & Parlor coffee table/sofas (int_02) are bare without place settings/props/throw pillows."
+          }
+        ],
+        "notes": "Vaulted skylight cupola Great Hall, ashlar fireplace w/ glowing embers, Royal-Blue corridor (int_08), and L2/L3 brother suites (int_09..10) are standout signature spaces."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.75,
+        "deductions": [
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-2 & INT-R1-3: Vanity sinks in int_07 & int_11 are flat raised white/grey pads rather than hollow recessed porcelain bowls, and the toilet combines a residential box tank with a top flushometer pipe intersecting the rear ADA grab bar; missing continuous baseboards & framed doorway casings in 1F Pavilion/Link (int_01..03, int_05..06) and no visible ceiling drum fixture in upper frame of int_09..10."
+          }
+        ],
+        "notes": "Clean 4-wall subway tile & frosted privacy glass in bathrooms, warm wood tones, glowing Brightspace laptops, and crisp brass ceiling fixtures."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "views": [
+        "int_02_1f_fireplace_parlor.png",
+        "int_04_2f_great_hall_chapter.png",
+        "int_05_2f_commercial_kitchen.png",
+        "int_06_1f_link_study_library.png",
+        "int_12_2f_skylight_vault_dais.png",
+        "plan_02_level2_cutaway.png"
+      ],
+      "issue": "2F Great Hall banner clips left 'Z' & right 'T' across the gold border/frame (int_04); 4 sloped walnut vault hip beams stop ~0.7 m short of the walnut skylight curb corners (int_04, int_12); ceremonial ZBT flag beside dais is blank solid blue (int_12); Kitchen-side edge of 2F stairwell opening lacks a safety guardrail (int_05, plan_02); thin vertical daylight corner slivers appear in Parlor (int_02) & thin ceiling/header seam in Link Study (int_06).",
+      "fix": "Add horizontal margin on the 2F ZBT banner so 'ZBT • ZETA BETA TAU • ZBT' fits cleanly inside the gold border; extend all 4 walnut hip beams cleanly into the skylight curb corners; texture the ceremonial ZBT flag w/ the gold-and-white ZBT crest; add a walnut-and-brass guardrail along the Kitchen-side stairwell edge; seal the Parlor corner daylight slivers & Link Study header seam."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_01_1f_foyer_trophy_stair.png",
+        "int_02_1f_fireplace_parlor.png",
+        "int_03_1f_billiards_rec.png",
+        "int_04_2f_great_hall_chapter.png",
+        "int_05_2f_commercial_kitchen.png",
+        "int_06_1f_link_study_library.png",
+        "int_12_2f_skylight_vault_dais.png"
+      ],
+      "issue": "Billiards table lacks raised walnut cushion rails & 6 pockets + cue sticks/rack are missing & TV console is a blank brown box (int_03); Kitchen 6-burner range front & center prep island are blank boxes w/ no oven doors/red knobs or Shaker cabinetry + blank right wall (int_05); Great Hall buffet counter (int_04) & Trophy Case base (int_01) are unpaneled flat boxes; Great Hall banquet tables & Parlor coffee table/sofas are bare; 1F Pavilion & Link rooms lack continuous baseboards & framed doorway trim casings.",
+      "fix": "Add raised wood cushion rails, 6 pockets, walnut wall cue rack/cues & articulated Shaker TV console in int_03; articulate Kitchen range w/ twin oven doors, handles & red knobs, add Shaker cabinet doors/lower shelf to prep island & wall board/shelving on right wall in int_05; panel Great Hall buffet & Trophy Case base, dress banquet tables & Parlor coffee table/sofas w/ props & soft pillows, and add continuous baseboards + framed doorway casings across 1F Pavilion & Link."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "views": [
+        "int_07_1f_link_ada_restroom.png",
+        "int_09_l2_se_suite_a.png",
+        "int_10_l3_nw_suite_b.png",
+        "int_11_l2_communal_bath.png"
+      ],
+      "issue": "Vanity sinks in int_07 & int_11 are flat raised white/grey discs instead of hollow recessed porcelain bowls; toilets combine a residential box tank with a top chrome flushometer pipe colliding with the rear ADA grab bar; int_07 lacks brushed-stainless towel dispenser, waste bin & TP holder; int_09 & int_10 have no visible ceiling light fixture in upper frame & blank desk pedestals.",
+      "fix": "Recess true hollow porcelain sink bowls w/ chrome drains in int_07 & int_11; seat rear ADA grab bar cleanly above a consistent toilet assembly (commercial flushometer OR residential tank w/ side lever) + add brushed-stainless towel dispenser, waste bin & TP holder in int_07; bring flush brass ceiling drums cleanly into upper frame of int_09 & int_10 and add drawer fronts to bedroom desk pedestals."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_house_301841332_9b3bd1f.blend = 64396091b64eea1e438c3a46c39c5c5cc1ff4d6519270dd14af8e483ed36d64d (2,708,176 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 25/25 PNG renders (ext_01..10, int_01..12, plan_01..03) strictly post-date saved .blend mtime (min_dt = +33.88s, max_dt = +600.82s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_house_301841332_9b3bd1f, collection Asset_massing_house_301841332_9b3bd1f, root AssetRoot at (0,0,0), kind=massing WORLD bounds locked <= 4 mm to 12-vertex Purdue GIS FID 762 & 2018 LiDAR (X=[-994.4852, -952.0552], Y=[721.3288, 775.7823], Z=[0.0, 10.20])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "11 semantic meshes, 44/44 invisible native Cycles AREA lights (0 bad), 19/19 packed RGBA images (0 unpacked, 0 external libs), 0 strays/unparented/cameras/fonts."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 3D BVH SAT overlaps (inter & intra), 0/430 blocked exterior glazing outward & inward."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior is ALREADY a locked 10.0/10.0 (0 exterior findings — preserve ext_01..10 intact!); Interior is 8.55/10.0 (3 clean surgical groups: INT-R1-1..3)."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_01_nw_front_hero.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_02_nw_sw_oblique.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_03_nw_ne_oblique.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_04_sw_end_crest.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_05_se_rear_parking.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_06_se_ne_oblique.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_07_aerial_nw_overview.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_08_aerial_roof_letters.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_09_detail_deck_sign.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/ext_10_detail_court_fireescape.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_01_1f_foyer_trophy_stair.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_02_1f_fireplace_parlor.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_03_1f_billiards_rec.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_04_2f_great_hall_chapter.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_05_2f_commercial_kitchen.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_06_1f_link_study_library.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_07_1f_link_ada_restroom.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_08_l2_dorm_corridor.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_09_l2_se_suite_a.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_10_l3_nw_suite_b.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_11_l2_communal_bath.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/int_12_2f_skylight_vault_dais.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/plan_01_level1_cutaway.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/plan_02_level2_cutaway.png",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/plan_03_level3_cutaway.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_house_301841332_9b3bd1f/README.md",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/r01/fresh_open_check.json",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/sources/sv_02_david_ross_w_wide.jpg",
+    "audit/massing_house_301841332_9b3bd1f/second_pass/sources/indiana_ortho_6in_zbt.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
