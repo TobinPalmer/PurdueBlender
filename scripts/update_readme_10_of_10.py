@@ -383,9 +383,9 @@ def update_upgrades_section(
         "",
         "| Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |",
         "| --- | ---: | ---: | ---: | ---: |",
-        f"| **Tobin** (odd ranks 1–231; master blend owner) | {totals['Tobin']} | **{dones['Tobin']}** | **{totals['Tobin'] - dones['Tobin']}** | {pct(dones['Tobin'], totals['Tobin'])} |",
-        f"| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | {totals['Tobin Mac']} | **{dones['Tobin Mac']}** | **{totals['Tobin Mac'] - dones['Tobin Mac']}** | {pct(dones['Tobin Mac'], totals['Tobin Mac'])} |",
-        f"| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | {totals['Rossen']} | **{dones['Rossen']}** | **{totals['Rossen'] - dones['Rossen']}** | {pct(dones['Rossen'], totals['Rossen'])} |",
+        f"| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | {totals['Tobin']} | **{dones['Tobin']}** | **{totals['Tobin'] - dones['Tobin']}** | {pct(dones['Tobin'], totals['Tobin'])} |",
+        f"| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | {totals['Tobin Mac']} | **{dones['Tobin Mac']}** | **{totals['Tobin Mac'] - dones['Tobin Mac']}** | {pct(dones['Tobin Mac'], totals['Tobin Mac'])} |",
+        f"| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | {totals['Rossen']} | **{dones['Rossen']}** | **{totals['Rossen'] - dones['Rossen']}** | {pct(dones['Rossen'], totals['Rossen'])} |",
         f"| **All campus buildings** | **{total_buildings}** | **{total_done}** | **{total_rem}** | **{pct(total_done, total_buildings)}** |",
         "<!-- 10-of-10-progress:end -->",
     ])
