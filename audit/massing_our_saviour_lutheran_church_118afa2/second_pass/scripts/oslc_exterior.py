@@ -19,9 +19,9 @@ def nart_pt(lx, ly, z):
 
 
 def _add_win_u(mb, u_out, u_in, va, vb, za, zb, out_dir, nx=1, nz=2, frosted=False, wrap_in=True):
-    """Punched dark-bronze window on u-facing wall w/ inward-wrapped trim (0 brick slivers indoors!)."""
+    """Punched dark-bronze window on u-facing wall w/ deep inward-wrapped trim (0 brick slivers indoors!)."""
     f = 0.055
-    u_in_f = (u_in - 0.065) if (wrap_in and out_dir > 0) else ((u_in + 0.065) if (wrap_in and out_dir < 0) else u_in)
+    u_in_f = (u_in - 0.095) if (wrap_in and out_dir > 0) else ((u_in + 0.095) if (wrap_in and out_dir < 0) else u_in)
     u0, u1 = min(u_out, u_in_f), max(u_out, u_in_f)
     uc = 0.5 * (u_out + u_in)
     mb.add_box(u0, u1, va + 0.002, va + f, za, zb, "OSLC_DarkBronze")
@@ -50,7 +50,7 @@ def _add_win_u(mb, u_out, u_in, va, vb, za, zb, out_dir, nx=1, nz=2, frosted=Fal
 
 def _add_win_v(mb, v_out, v_in, ua, ub, za, zb, out_dir, nx=1, nz=2, frosted=False, wrap_in=True):
     f = 0.055
-    v_in_f = (v_in - 0.065) if (wrap_in and out_dir > 0) else ((v_in + 0.065) if (wrap_in and out_dir < 0) else v_in)
+    v_in_f = (v_in - 0.095) if (wrap_in and out_dir > 0) else ((v_in + 0.095) if (wrap_in and out_dir < 0) else v_in)
     v0, v1 = min(v_out, v_in_f), max(v_out, v_in_f)
     vc = 0.5 * (v_out + v_in)
     mb.add_box(ua + 0.002, ua + f, v0, v1, za, zb, "OSLC_DarkBronze")
@@ -254,18 +254,20 @@ def build_exterior_shell(mb):
     # NW & SE Diagonal Narthex Side Walls (V2->V1 and V3->V4!)
     mb.add_rbox(nart_pt, -4.25, -3.91, 0.345, 5.20, 0.0, Z_EAVE_NART, "OSLC_BuffBrick")
     mb.add_rbox(nart_pt,  3.91,  4.25, 0.345, 4.42, 0.0, Z_EAVE_NART, "OSLC_BuffBrick")
-    # Iconic SW Concave-Sweeping Dusty Teal Vertical Board-and-Batten Narthex Gable (z = 3.65..10.20m, interior plaster strictly below roof soffit!)
+    # Iconic SW Concave-Sweeping Dusty Teal Vertical Board-and-Batten Narthex Gable (interior plaster sits cleanly BETWEEN roof top z0 and oak soffit z0-0.20 -> 0 outdoor streak & 0 indoor black slit!)
     for i in range(10):
         t0, t1 = i / 10.0, (i + 1) / 10.0
         x0, x1 = -4.25 + 8.50 * t0, -4.25 + 8.50 * t1
-        z0 = sanc_roof_z(abs(x0), half_w=4.45, z_eave=Z_EAVE_NART - 0.10, z_ridge=Z_PEAK_NART - 0.12, power=2.30)
-        z1 = sanc_roof_z(abs(x1), half_w=4.45, z_eave=Z_EAVE_NART - 0.10, z_ridge=Z_PEAK_NART - 0.12, power=2.30)
-        z0i = max(Z_EAVE_NART + 0.02, z0 - 0.34)
-        z1i = max(Z_EAVE_NART + 0.02, z1 - 0.34)
-        if z0 > Z_EAVE_NART + 0.02 or z1 > Z_EAVE_NART + 0.02:
-            mb.add_quad(nart_pt(x0, 0.02, Z_EAVE_NART), nart_pt(x1, 0.02, Z_EAVE_NART), nart_pt(x1, 0.02, max(Z_EAVE_NART+0.02, z1)), nart_pt(x0, 0.02, max(Z_EAVE_NART+0.02, z0)), "OSLC_TealSiding", uv_scale=0.35)
-        if z0i > Z_EAVE_NART + 0.04 or z1i > Z_EAVE_NART + 0.04:
-            mb.add_quad(nart_pt(x1, 0.32, Z_EAVE_NART), nart_pt(x0, 0.32, Z_EAVE_NART), nart_pt(x0, 0.32, z0i), nart_pt(x1, 0.32, z1i), "OSLC_Plaster", uv_scale=0.35)
+        z0 = sanc_roof_z(abs(x0), half_w=4.65, z_eave=Z_EAVE_NART - 0.22, z_ridge=Z_PEAK_NART, power=2.30)
+        z1 = sanc_roof_z(abs(x1), half_w=4.65, z_eave=Z_EAVE_NART - 0.22, z_ridge=Z_PEAK_NART, power=2.30)
+        z0e = max(Z_EAVE_NART + 0.02, z0 - 0.06)
+        z1e = max(Z_EAVE_NART + 0.02, z1 - 0.06)
+        z0i = max(Z_EAVE_NART + 0.02, z0 - 0.14)
+        z1i = max(Z_EAVE_NART + 0.02, z1 - 0.14)
+        if z0e > Z_EAVE_NART + 0.02 or z1e > Z_EAVE_NART + 0.02:
+            mb.add_quad(nart_pt(x0, 0.02, Z_EAVE_NART), nart_pt(x1, 0.02, Z_EAVE_NART), nart_pt(x1, 0.02, z1e), nart_pt(x0, 0.02, z0e), "OSLC_TealSiding", uv_scale=0.35)
+        if z0i > Z_EAVE_NART + 0.02 or z1i > Z_EAVE_NART + 0.02:
+            mb.add_quad(nart_pt(x1, 0.34, Z_EAVE_NART - 0.06), nart_pt(x0, 0.34, Z_EAVE_NART - 0.06), nart_pt(x0, 0.34, z0i), nart_pt(x1, 0.34, z1i), "OSLC_Plaster", uv_scale=0.35)
 
 
 def build_roof_assembly(mb_roof):
@@ -402,16 +404,18 @@ def build_site_grounds(mb_site):
     mb_site.add_box(-24.8, 11.6, -19.2, -16.8, 0.002, 0.04, "OSLC_Sidewalk")  # South W. Fowler Ave sidewalk
     mb_site.add_box(9.6, 11.6, -16.79, 19.2, 0.002, 0.04, "OSLC_Sidewalk")    # East N. Salisbury St sidewalk
     mb_site.add_box(-12.2, -8.6, -16.79, -7.62, 0.002, 0.04, "OSLC_Sidewalk") # Entry walkway right to sheltered glass doors!
-    # West Asphalt Church Parking Apron + NE Accessible Parking Pad (sv_05 & esri_z20!)
-    mb_site.add_box(-24.8, -17.5, -10.0, 18.8, 0.002, 0.036, "OSLC_Asphalt")
+    # West Asphalt Church Parking Apron (ends at u=-22.8 leaving a crisp West green lawn strip for NW tree!) + NE Accessible Parking Pad (sv_05 & esri_z20!)
+    mb_site.add_box(-22.8, -17.5, -10.0, 18.8, 0.002, 0.036, "OSLC_Asphalt")
     mb_site.add_box(6.4, 9.55, 13.8, 18.8, 0.002, 0.036, "OSLC_Asphalt")
-    # Iconic Curved Dry-Stacked Pale Limestone Retaining Wall & Mulch Flowerbed cleanly behind stones (0 SAT!)
+    # Iconic Curved Dry-Stacked Pale Limestone Retaining Wall & Mulch Flowerbed w/ Low Ornamental Shrubs flanking ceremonial doors (0 SAT!)
     mb_site.add_box(-6.6, 6.6, -16.00, -14.52, 0.002, 0.44, "OSLC_Mulch")
     for k in range(16):
         u0, u1 = -6.75 + k * (13.50 / 16.0), -6.75 + (k + 1) * (13.50 / 16.0)
         um = 0.5 * (u0 + u1)
         curve_y = -16.35 + 0.16 * ((um / 6.75) ** 2)
         mb_site.add_box(u0 + 0.01, u1 - 0.01, curve_y - 0.16, curve_y + 0.16, 0.002, 0.48, "OSLC_DryStackStone")
+    for bu in (-5.5, -4.1, -2.7, 2.7, 4.1, 5.5):
+        add_shrub(mb_site, bu, -15.32, 0.442, rad=0.44, h=0.42, seed=int(abs(bu)*11)+9)
     # SE Corner Buff-Brick & Limestone Monument Sign: "OUR SAVIOUR LUTHERAN CHURCH • ALL ARE WELCOME" (sv_03!)
     mb_site.add_box(7.0, 9.0, -15.6, -14.9, 0.002, 0.56, "OSLC_BuffBrick")
     mb_site.add_box(6.92, 9.08, -15.68, -14.82, 0.562, 0.66, "OSLC_Limestone")
@@ -429,9 +433,9 @@ def build_site_grounds(mb_site):
         mb_site.add_cyl(9.25, fv, 0.032, 0.002, 1.15, "OSLC_FenceGreen", segs=8)
     mb_site.add_box(9.23, 9.27, -11.0, 13.0, 1.08, 1.12, "OSLC_FenceGreen")
     mb_site.add_box(9.23, 9.27, -11.0, 13.0, 0.56, 0.60, "OSLC_FenceGreen")
-    # 6 Lush Branching Deciduous Campus Trees (3 East Salisbury St matching sv_04 + 2 West + 1 SW ornamental crabapple!)
+    # 6 Lush Branching Deciduous Campus Trees — ALL strictly on green grass lawn (0 trees in asphalt!)
     for idx, (tu, tv, h, r) in enumerate([
         (8.2, -8.5, 8.6, 2.55), (8.2, 1.2, 9.2, 2.75), (8.2, 11.2, 8.4, 2.45),
-        (-22.8, -12.5, 7.6, 2.30), (-22.6, 8.5, 8.8, 2.65), (-14.2, -13.2, 5.2, 1.65),
+        (-23.8, -12.5, 7.6, 2.30), (-23.9, 10.5, 8.8, 2.65), (-14.2, -13.2, 5.2, 1.65),
     ], 1):
         add_campus_tree(mb_site, tu, tv, 0.002, height=h, crown_r=r, seed=idx * 23)

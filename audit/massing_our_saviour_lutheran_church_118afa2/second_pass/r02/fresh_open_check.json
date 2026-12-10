@@ -1,0 +1,46 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_our_saviour_lutheran_church_118afa2.blend",
+  "blend_bytes": 1552774,
+  "blend_mtime": 1796882302.083308,
+  "blend_sha256": "6ab88f34f96e7b1b28aeb84d24fb266724ddc75b79b38f7e69b69cac47e49b76",
+  "PASS_ALL": true,
+  "scene": "Building_massing_our_saviour_lutheran_church_118afa2",
+  "scene_ok": true,
+  "collection": "Asset_massing_our_saviour_lutheran_church_118afa2",
+  "col_ok": true,
+  "root": "AssetRoot_massing_our_saviour_lutheran_church_118afa2",
+  "root_ok": true,
+  "meshes": [
+    "OSLC_Exterior_Shell",
+    "OSLC_Interior_Sanctuary",
+    "OSLC_Interior_West",
+    "OSLC_Roof_And_Vault",
+    "OSLC_Site",
+    "OSLC_West_Ceilings"
+  ],
+  "lights_total": 16,
+  "bad_lights": [],
+  "cameras_leaked": 0,
+  "fonts_leaked": 0,
+  "images_total": 18,
+  "unpacked_images": [],
+  "external_libs": [],
+  "nan_verts": 0,
+  "neighbor_collisions": [],
+  "bounds_world_min": [
+    420.889,
+    28.302,
+    -0.06
+  ],
+  "bounds_world_max": [
+    459.63,
+    67.922,
+    21.55
+  ],
+  "sat_boxes_audited": 1043,
+  "sat_overlaps_count": 0,
+  "sat_overlaps_sample": [],
+  "glazing_checked": 40,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

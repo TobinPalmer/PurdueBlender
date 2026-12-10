@@ -78,6 +78,30 @@ def _add_toilet(mb, cu, cv, z0, facing="+y"):
 
 def build_interior_west(mb, mb_ceil):
     """Build SW Diagonal Narthex Commons, West Wing Fellowship Hall + Kitchenette, Pastor's Study & 4-Wall Subway-Tiled ADA Restroom!"""
+    # Ensure horizontal running-bond subway tile uses clean wall UV coords (fixes vertical stripes on all 4 ADA restroom walls & backsplash!)
+    mt = mb.mats["OSLC_SubwayTile"]
+    nt = mt.node_tree
+    nt.nodes.clear()
+    out_t = nt.nodes.new("ShaderNodeOutputMaterial")
+    bs_t = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tc_t = nt.nodes.new("ShaderNodeTexCoord")
+    br_t = nt.nodes.new("ShaderNodeTexBrick")
+    br_t.offset = 0.5; br_t.offset_frequency = 2
+    br_t.inputs["Scale"].default_value = 4.5
+    br_t.inputs["Mortar Size"].default_value = 0.016
+    br_t.inputs["Mortar Smooth"].default_value = 0.10
+    br_t.inputs["Brick Width"].default_value = 0.56
+    br_t.inputs["Row Height"].default_value = 0.24
+    br_t.inputs["Color1"].default_value = (0.93, 0.93, 0.92, 1.0)
+    br_t.inputs["Color2"].default_value = (0.88, 0.89, 0.88, 1.0)
+    br_t.inputs["Mortar"].default_value = (0.62, 0.64, 0.66, 1.0)
+    bs_t.inputs["Roughness"].default_value = 0.20
+    bm_t = nt.nodes.new("ShaderNodeBump"); bm_t.inputs["Strength"].default_value = 0.08; bm_t.inputs["Distance"].default_value = 0.004
+    nt.links.new(tc_t.outputs["UV"], br_t.inputs["Vector"])
+    nt.links.new(br_t.outputs["Color"], bs_t.inputs["Base Color"])
+    nt.links.new(br_t.outputs["Fac"], bm_t.inputs["Height"])
+    nt.links.new(bm_t.outputs["Normal"], bs_t.inputs["Normal"])
+    nt.links.new(bs_t.outputs["BSDF"], out_t.inputs["Surface"])
     # =========================================================================
     # 1. FLOOR SLABS & FULL PERIMETER DRYWALL/TILE LINERS (0 raw brick indoors!)
     # =========================================================================
@@ -91,34 +115,60 @@ def build_interior_west(mb, mb_ceil):
     mb.add_tri((-16.65, -0.45, Z_FLR), (-12.06, -7.24, Z_FLR), (-12.06, -0.45, Z_FLR), "OSLC_Terrazzo", uv_scale=0.35)
     mb.add_quad(nart_pt(-3.90, 5.05, Z_FLR), nart_pt(3.90, 4.35, Z_FLR), (-12.06, -7.24, Z_FLR), (-16.65, -0.45, Z_FLR), "OSLC_Terrazzo", uv_scale=0.35)
 
-    # West Exterior Liner (u = -16.40..-16.36, v = -0.44..+14.08) punched cleanly around West windows!
+    # West Exterior Liner (u = -16.40..-16.36, v = -0.44..+14.08) punched TIGHTLY to West window jambs (0 brick slivers!)
     _add_liner_u(mb, -16.40, -16.36, -0.44, 14.08, Z_FLR + 0.002, ZC, [
-        (1.8, 3.6, 1.02, 2.88), (5.6, 7.4, 1.02, 2.88), (10.8, 12.6, 1.02, 2.88),
+        (1.8, 3.6, 1.05, 2.85), (5.6, 7.4, 1.05, 2.85), (10.8, 12.6, 1.05, 2.85),
     ], "OSLC_Plaster")
-    # North Exterior Liner (v = +14.06..+14.11): Pastor's Study plaster (-16.36..-10.80) + ADA Restroom subway tile (-10.76..-6.20, window clear of stall!)
-    _add_liner_v(mb, 14.06, 14.11, -16.36, -10.80, Z_FLR + 0.002, ZC, [(-14.6, -12.8, 1.02, 2.88)], "OSLC_Plaster")
-    _add_liner_v(mb, 14.06, 14.11, -10.76, -6.20, Z_FLR + 0.002, ZC, [(-10.10, -8.90, 1.42, 2.88)], "OSLC_SubwayTile")
-    # South Entry Vestibule Liner (v = -7.25..-7.20, u = -12.06..-6.19) punched around double glass entry doors & side window!
-    _add_liner_v(mb, -7.25, -7.20, -12.06, -6.19, Z_FLR + 0.002, 3.65, [(-11.45, -8.85, 0.06, 3.08), (-8.35, -7.05, 2.18, 3.28)], "OSLC_Plaster")
-    # SW Diagonal Narthex Interior Plaster Liners (strictly inside diagonal buff-brick walls, leaving 4-bay window 100% open!)
-    mb.add_rbox(nart_pt, -3.90, -1.75, 0.345, 0.39, Z_FLR + 0.002, 3.62, "OSLC_Plaster")
-    mb.add_rbox(nart_pt,  1.75,  3.90, 0.345, 0.39, Z_FLR + 0.002, 3.62, "OSLC_Plaster")
-    mb.add_rbox(nart_pt, -1.75,  1.75, 0.345, 0.39, 3.23, 3.62, "OSLC_Plaster")
-    mb.add_rbox(nart_pt, -3.90, -3.86, 0.395, 5.10, Z_FLR + 0.002, 3.62, "OSLC_Plaster")
-    mb.add_rbox(nart_pt,  3.86,  3.90, 0.395, 4.35, Z_FLR + 0.002, 3.62, "OSLC_Plaster")
+    # North Exterior Liner (v = +14.06..+14.11): Pastor's Study plaster (-16.36..-10.80) + ADA Restroom horizontal subway tile (-10.76..-6.20, tight to window jambs!)
+    _add_liner_v(mb, 14.06, 14.11, -16.36, -10.80, Z_FLR + 0.002, ZC, [(-14.6, -12.8, 1.05, 2.85)], "OSLC_Plaster")
+    _add_liner_v(mb, 14.06, 14.11, -10.76, -6.20, Z_FLR + 0.002, ZC, [(-10.10, -8.90, 1.45, 2.85)], "OSLC_SubwayTile")
+    # South Entry Vestibule Liner (v = -7.25..-7.20, u = -12.06..-6.19) punched cleanly around double glass entry doors & side window!
+    _add_liner_v(mb, -7.25, -7.20, -12.06, -6.19, Z_FLR + 0.002, 3.65, [(-11.45, -8.85, 0.06, 3.05), (-8.35, -7.05, 2.205, 3.25)], "OSLC_Plaster")
+    # SW Diagonal Narthex Interior Plaster Liners + Full Corner Brick Wraps + Continuous Walnut Baseboards (0 exposed brick indoors in int_06!)
+    mb.add_rbox(nart_pt, -3.90, -1.75, 0.345, 0.39, Z_FLR + 0.002, 3.65, "OSLC_Plaster")
+    mb.add_rbox(nart_pt,  1.75,  3.90, 0.345, 0.39, Z_FLR + 0.002, 3.65, "OSLC_Plaster")
+    mb.add_rbox(nart_pt, -1.75,  1.75, 0.345, 0.39, 3.22, 3.65, "OSLC_Plaster")
+    mb.add_rbox(nart_pt, -3.90, -3.86, 0.395, 5.20, Z_FLR + 0.002, 3.65, "OSLC_Plaster")
+    mb.add_rbox(nart_pt,  3.86,  3.90, 0.395, 4.46, Z_FLR + 0.002, 3.65, "OSLC_Plaster")
+    # Wrap NW & SE Narthex-to-Vestibule/West-Wing corner piers cleanly in white interior plaster (0 raw brick vertical strips in int_06!)
+    mb.add_rbox(nart_pt, -4.26, -3.86, 5.205, 5.25, Z_FLR + 0.002, 3.65, "OSLC_Plaster")   # NW corner end-cap facing Narthex!
+    mb.add_rbox(nart_pt,  3.86,  4.26, 4.465, 4.51, Z_FLR + 0.002, 3.65, "OSLC_Plaster")   # SE corner end-cap beside entry door!
+    mb.add_box(-16.76, -12.405, -0.49, -0.455, Z_FLR + 0.002, 3.85, "OSLC_Plaster")        # West-wing South exterior brick corner lined indoors!
+    # Continuous Walnut Baseboards along all SW Narthex & Entry Vestibule interior walls!
+    mb.add_rbox(nart_pt, -3.855, -1.76, 0.395, 0.415, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_rbox(nart_pt,  1.76,  3.855, 0.395, 0.415, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_rbox(nart_pt, -3.855, -3.835, 0.42, 5.18, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_rbox(nart_pt,  3.835,  3.855, 0.42, 4.44, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_box(-16.38, -10.82, -0.51, -0.492, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
 
     # =========================================================================
-    # 2. SW DIAGONAL NARTHEX & WELCOME COMMONS (4 Iconic Hanging Banners, Hospitality Counter & Board!)
+    # 2. SW DIAGONAL NARTHEX & WELCOME COMMONS (4 Iconic Hanging Banners, Articulated Credenza & Board!)
     # =========================================================================
     # 4 Colorful Vertical Hanging Banners ("Invite / Equip / Encourage / Inspire") positioned 0.72m inside storefront glass (0 blocked glazing!)
     mb.add_rbox(nart_pt, -1.65, 1.65, 0.72, 0.76, 3.12, 3.16, "OSLC_DarkBronze")  # Banner hanging rod
     mb.add_quad(nart_pt(-1.60, 0.74, 0.90), nart_pt(1.60, 0.74, 0.90), nart_pt(1.60, 0.74, 3.10), nart_pt(-1.60, 0.74, 3.10), "OSLC_Tex_SWBanners")
     mb.add_quad(nart_pt(1.60, 0.77, 0.90), nart_pt(-1.60, 0.77, 0.90), nart_pt(-1.60, 0.77, 3.10), nart_pt(1.60, 0.77, 3.10), "OSLC_Tex_SWBanners")
-    # Narthex Walnut Welcome Credenza w/ Guestbook, Bulletins & Floral Vase along NW Diagonal Wall (visible in int_06!)
-    mb.add_rbox(nart_pt, -3.84, -3.26, 1.45, 3.55, Z_FLR + 0.002, Z_FLR + 0.84, "OSLC_Walnut")
-    mb.add_rbox(nart_pt, -3.85, -3.22, 1.42, 3.58, Z_FLR + 0.842, Z_FLR + 0.89, "OSLC_Granite")
-    mb.add_rbox(nart_pt, -3.68, -3.38, 1.85, 2.25, Z_FLR + 0.892, Z_FLR + 0.94, "OSLC_AltarWhite")  # Stacked Sunday bulletins!
-    mb.add_rbox(nart_pt, -3.65, -3.40, 2.60, 2.95, Z_FLR + 0.892, Z_FLR + 0.96, "OSLC_HymnalRed")   # Visitor guestbook!
+    # Articulated Walnut Narthex Welcome Credenza (Recessed Toe-Kick, 4 Shaker Doors, 2 Top Drawers, Brass Pulls, Bulletins, Guestbook & Vase!)
+    mb.add_rbox(nart_pt, -3.83, -3.32, 1.48, 3.52, Z_FLR + 0.002, Z_FLR + 0.09, "OSLC_Charcoal")    # Recessed dark toe-kick
+    mb.add_rbox(nart_pt, -3.83, -3.26, 1.45, 3.55, Z_FLR + 0.092, Z_FLR + 0.84, "OSLC_Walnut")      # Main walnut body
+    # 4 Shaker cabinet door panels + 2 upper drawer fronts w/ crisp dark reveal seams & brushed-brass pulls facing Narthex (+lx!)
+    for di in range(4):
+        dy0 = 1.48 + di * 0.505
+        dy1 = dy0 + 0.475
+        mb.add_rbox(nart_pt, -3.258, -3.238, dy0, dy1, Z_FLR + 0.12, Z_FLR + 0.62, "OSLC_OakWood")
+        py = dy1 - 0.06 if di % 2 == 0 else dy0 + 0.06
+        mb.add_rbox(nart_pt, -3.236, -3.218, py - 0.012, py + 0.012, Z_FLR + 0.46, Z_FLR + 0.58, "OSLC_Brass")
+    for di in range(2):
+        dy0 = 1.48 + di * 1.01
+        dy1 = dy0 + 0.98
+        mb.add_rbox(nart_pt, -3.258, -3.238, dy0, dy1, Z_FLR + 0.64, Z_FLR + 0.81, "OSLC_OakWood")
+        ym = 0.5 * (dy0 + dy1)
+        mb.add_rbox(nart_pt, -3.236, -3.218, ym - 0.06, ym + 0.06, Z_FLR + 0.715, Z_FLR + 0.735, "OSLC_Brass")
+    mb.add_rbox(nart_pt, -3.84, -3.21, 1.42, 3.58, Z_FLR + 0.842, Z_FLR + 0.89, "OSLC_Granite")
+    mb.add_rbox(nart_pt, -3.68, -3.38, 1.75, 2.15, Z_FLR + 0.892, Z_FLR + 0.94, "OSLC_AltarWhite")  # Stacked Sunday bulletins!
+    mb.add_rbox(nart_pt, -3.65, -3.40, 2.35, 2.70, Z_FLR + 0.892, Z_FLR + 0.96, "OSLC_HymnalRed")   # Visitor guestbook!
+    vp = nart_pt(-3.52, 3.12, Z_FLR + 0.892)
+    mb.add_lathe(vp[0], vp[1], [(vp[2], 0.06), (vp[2]+0.10, 0.08), (vp[2]+0.24, 0.045), (vp[2]+0.28, 0.065)], "OSLC_Brass", segs=12)  # Brass welcome vase!
     # Framed "WELCOME TO OUR SAVIOUR LUTHERAN" Board prominently mounted on NW Narthex Wall above Credenza (readable in int_06!)
     mb.add_rbox(nart_pt, -3.85, -3.81, 1.75, 3.25, 1.48, 2.58, "OSLC_OakWood")
     mb.add_quad(nart_pt(-3.805, 1.78, 1.51), nart_pt(-3.805, 3.22, 1.51), nart_pt(-3.805, 3.22, 2.55), nart_pt(-3.805, 1.78, 2.55), "OSLC_Tex_WelcomeBoard")
@@ -136,19 +186,21 @@ def build_interior_west(mb, mb_ceil):
     # =========================================================================
     # 3. WEST WING FELLOWSHIP HALL & HOSPITALITY KITCHENETTE (u = -16.35..-6.18, v = -0.45..+9.45)
     # =========================================================================
-    # Open-Arch Wall between Narthex & Fellowship Hall (v = -0.45..-0.29, u = -12.40..-6.18) w/ wide 2.8m walnut-cased arch!
+    # Open-Arch Wall between Narthex & Fellowship Hall (v = -0.45..-0.29, u = -12.40..-6.18) extending up to sloped Vestibule oak ceiling!
     mb.add_box(-12.40, -10.80, -0.45, -0.29, Z_FLR + 0.002, ZC, "OSLC_Plaster")
     mb.add_box(-8.00, -6.18, -0.45, -0.29, Z_FLR + 0.002, ZC, "OSLC_Plaster")
     mb.add_box(-10.80, -8.00, -0.45, -0.29, Z_FLR + 2.40, ZC, "OSLC_Plaster")
+    mb.add_box(-12.40, -6.18, -0.45, -0.29, ZC + 0.082, 6.02, "OSLC_Plaster")   # Seals Vestibule gable above acoustic ceiling cleanly to oak roof!
     mb.add_box(-10.80, -10.74, -0.46, -0.28, Z_FLR + 0.002, Z_FLR + 2.398, "OSLC_Walnut")
     mb.add_box(-8.06, -8.00, -0.46, -0.28, Z_FLR + 0.002, Z_FLR + 2.398, "OSLC_Walnut")
     mb.add_box(-10.738, -8.062, -0.46, -0.28, Z_FLR + 2.33, Z_FLR + 2.398, "OSLC_Walnut")
     # Partition separating Fellowship Hall from Pastor's Study & ADA Restroom (v = +9.45..+9.61, u = -16.35..-6.18)
     # Dual-leaf on Restroom side (v=9.45..9.528 Plaster facing Fellowship; v=9.532..9.61 SubwayTile facing Restroom!) w/ 2 doorways!
+    # Unified continuous Fellowship North wall face (0 vertical wall seam behind mosaic art in int_07!)
     mb.add_box(-16.35, -12.80, 9.45, 9.61, Z_FLR + 0.002, ZC, "OSLC_Plaster")
-    mb.add_box(-11.60, -10.80, 9.45, 9.61, Z_FLR + 0.002, ZC, "OSLC_Plaster")
+    mb.add_box(-11.60, -10.80, 9.532, 9.61, Z_FLR + 0.002, ZC, "OSLC_Plaster")
     mb.add_box(-12.80, -11.60, 9.45, 9.61, Z_FLR + 2.28, ZC, "OSLC_Plaster")  # Pastor's Study doorway!
-    mb.add_box(-10.79, -9.80, 9.45, 9.528, Z_FLR + 0.002, ZC, "OSLC_Plaster")
+    mb.add_box(-11.60, -9.80, 9.45, 9.528, Z_FLR + 0.002, ZC, "OSLC_Plaster")  # Seamless unified front leaf across Study-Restroom pier!
     mb.add_box(-8.65, -6.18, 9.45, 9.528, Z_FLR + 0.002, ZC, "OSLC_Plaster")
     mb.add_box(-9.80, -8.65, 9.45, 9.528, Z_FLR + 2.28, ZC, "OSLC_Plaster")   # ADA Restroom doorway (drywall outside)!
     mb.add_box(-10.79, -9.80, 9.532, 9.61, Z_FLR + 0.002, ZC, "OSLC_SubwayTile")
@@ -183,24 +235,39 @@ def build_interior_west(mb, mb_ceil):
     mb.add_box(-14.35, -12.90, 8.78, 9.44, ck, cz1, "OSLC_OakWood")
     mb.add_box(-14.85, -14.35, 8.78, 8.935, ck, cz1, "OSLC_OakWood")
     mb.add_box(-14.85, -14.35, 9.265, 9.44, ck, cz1, "OSLC_OakWood")
+    # Articulated Lower Cabinet Shaker Doors & Top Drawer Fronts + Chrome Pulls (int_08!)
+    for (da, db) in [(-16.17, -15.53), (-15.51, -14.87), (-14.83, -14.37), (-14.33, -13.63), (-13.61, -12.93)]:
+        mb.add_box(da, db, 8.765, 8.778, ck + 0.02, cz1 - 0.16, "OSLC_OakWood")   # Recessed door panel w/ crisp vertical seams!
+        mb.add_box(da, db, 8.765, 8.778, cz1 - 0.145, cz1 - 0.015, "OSLC_OakWood")# Upper drawer front!
     for pu in (-15.85, -15.20, -13.95, -13.25):
-        mb.add_box(pu - 0.05, pu + 0.05, 8.755, 8.778, cz1 - 0.10, cz1 - 0.08, "OSLC_Chrome")
-        mb.add_box(pu - 0.012, pu + 0.012, 8.755, 8.778, cz1 - 0.42, cz1 - 0.25, "OSLC_Chrome")
+        mb.add_box(pu - 0.05, pu + 0.05, 8.745, 8.763, cz1 - 0.095, cz1 - 0.075, "OSLC_Chrome")
+        mb.add_box(pu - 0.012, pu + 0.012, 8.745, 8.763, cz1 - 0.42, cz1 - 0.25, "OSLC_Chrome")
     mb.add_box(-16.22, -14.85, 8.76, 9.44, cz1 + 0.002, cz1 + 0.05, "OSLC_Granite")
     mb.add_box(-14.35, -12.88, 8.76, 9.44, cz1 + 0.002, cz1 + 0.05, "OSLC_Granite")
     mb.add_box(-14.85, -14.35, 8.76, 8.935, cz1 + 0.002, cz1 + 0.05, "OSLC_Granite")
     mb.add_box(-14.85, -14.35, 9.265, 9.44, cz1 + 0.002, cz1 + 0.05, "OSLC_Granite")
     _add_recessed_sink(mb, -14.60, 9.10, cz1 + 0.05, facing="-y", mat="OSLC_Stainless", hx=0.25, hy=0.165, depth=0.15)
-    mb.add_box(-16.20, -12.90, 9.41, 9.44, cz1 + 0.055, Z_FLR + 1.54, "OSLC_SubwayTile")  # Backsplash!
+    mb.add_box(-16.20, -12.90, 9.41, 9.44, cz1 + 0.055, Z_FLR + 1.54, "OSLC_SubwayTile")  # Horizontal running-bond backsplash!
     for cu0, cu1 in [(-16.20, -15.05), (-14.15, -12.90)]:
         mb.add_box(cu0, cu1, 9.04, 9.44, Z_FLR + 1.545, Z_FLR + 2.38, "OSLC_OakWood")
+        cm = 0.5 * (cu0 + cu1)
+        mb.add_box(cu0 + 0.02, cm - 0.012, 9.026, 9.038, Z_FLR + 1.565, Z_FLR + 2.36, "OSLC_OakWood")  # Articulated left Shaker door!
+        mb.add_box(cm + 0.012, cu1 - 0.02, 9.026, 9.038, Z_FLR + 1.565, Z_FLR + 2.36, "OSLC_OakWood")  # Articulated right Shaker door!
         for di in range(2):
             dx = cu0 + (di + 0.5) * ((cu1 - cu0) / 2.0)
-            mb.add_box(dx - 0.012, dx + 0.012, 9.02, 9.038, Z_FLR + 1.62, Z_FLR + 1.78, "OSLC_Chrome")
-    # Microwave & Coffee Urn on Fellowship Kitchenette counter + Stainless Fridge!
-    mb.add_box(-13.85, -13.20, 8.88, 9.34, cz1 + 0.055, cz1 + 0.40, "OSLC_Stainless")
-    mb.add_box(-13.80, -13.42, 8.865, 8.878, cz1 + 0.11, cz1 + 0.34, "OSLC_Charcoal")
-    mb.add_cyl(-15.55, 9.08, 0.13, cz1 + 0.055, cz1 + 0.46, "OSLC_Stainless", segs=12)
+            mb.add_box(dx - 0.012, dx + 0.012, 9.008, 9.024, Z_FLR + 1.62, Z_FLR + 1.78, "OSLC_Chrome")
+    # Articulated Microwave (Dark-Glass Window, Chrome Handle, Charcoal Keypad & Glowing LED Clock!) + Brushed-Stainless Coffee Urn w/ Black Base/Lid/Spigot!
+    mb.add_box(-13.85, -13.18, 8.88, 9.34, cz1 + 0.055, cz1 + 0.40, "OSLC_Stainless")
+    mb.add_box(-13.80, -13.42, 8.865, 8.878, cz1 + 0.11, cz1 + 0.34, "OSLC_Charcoal")    # Microwave dark-glass door
+    mb.add_box(-13.40, -13.37, 8.842, 8.863, cz1 + 0.12, cz1 + 0.33, "OSLC_Chrome")      # Microwave door handle!
+    mb.add_box(-13.34, -13.21, 8.868, 8.878, cz1 + 0.11, cz1 + 0.34, "OSLC_Charcoal")    # Touch keypad panel!
+    mb.add_box(-13.32, -13.23, 8.860, 8.866, cz1 + 0.28, cz1 + 0.32, "OSLC_LightEmit")   # Digital LED clock display!
+    # Brushed-Stainless Church Coffee Urn w/ Black Molded Base, Domed Lid, Handles & Chrome Spigot!
+    mb.add_cyl(-15.55, 9.08, 0.135, cz1 + 0.055, cz1 + 0.11, "OSLC_Charcoal", segs=14)
+    mb.add_cyl(-15.55, 9.08, 0.125, cz1 + 0.112, cz1 + 0.44, "OSLC_Stainless", segs=14)
+    mb.add_cyl(-15.55, 9.08, 0.132, cz1 + 0.442, cz1 + 0.48, "OSLC_Charcoal", segs=14)
+    mb.add_cyl(-15.55, 9.08, 0.032, cz1 + 0.482, cz1 + 0.51, "OSLC_Charcoal", segs=10)
+    mb.add_box(-15.565, -15.535, 8.91, 8.96, cz1 + 0.16, cz1 + 0.20, "OSLC_Chrome")      # Dispensing spigot!
     mb.add_box(-16.20, -15.40, 7.80, 8.55, Z_FLR + 0.002, Z_FLR + 1.88, "OSLC_Stainless")
     mb.add_box(-15.395, -15.375, 8.12, 8.15, Z_FLR + 1.15, Z_FLR + 1.55, "OSLC_Chrome")
     for lv in (2.0, 6.0):
@@ -212,11 +279,22 @@ def build_interior_west(mb, mb_ceil):
     # Dual-leaf partition between Pastor's Study (Plaster) & ADA Restroom (SubwayTile) at u = -10.82..-10.66!
     mb.add_box(-10.82, -10.742, 9.62, 14.05, Z_FLR + 0.002, ZC, "OSLC_Plaster")
     mb.add_box(-10.738, -10.66, 9.62, 14.05, Z_FLR + 0.002, ZC, "OSLC_SubwayTile")
-    # Executive Walnut Pastor's Desk, Un-Mirrored Monitor, Brass Desk Lamp, Woven Rug, Swivel Chair & 2 Guest Chairs!
+    # Executive Walnut Pastor's Desk w/ Articulated 3-Drawer Pedestals & Brass Pulls, Un-Mirrored Monitor, Keyboard, Notebook, Brass Lamp & Baseboards!
     mb.add_box(-15.00, -12.10, 10.30, 13.15, Z_FLR + 0.002, Z_FLR + 0.012, "OSLC_RugCream")
     mb.add_box(-14.60, -12.60, 11.40, 12.25, Z_FLR + 0.72, Z_FLR + 0.77, "OSLC_Walnut")
     mb.add_box(-14.56, -14.08, 11.44, 12.21, Z_FLR + 0.014, Z_FLR + 0.718, "OSLC_Walnut")
     mb.add_box(-13.12, -12.64, 11.44, 12.21, Z_FLR + 0.014, Z_FLR + 0.718, "OSLC_Walnut")
+    # 3 Articulated Drawer Fronts & Brushed-Brass Pulls on BOTH Desk Pedestals (visible in int_09!)
+    for (pa, pb) in [(-14.54, -14.10), (-13.10, -12.66)]:
+        pm = 0.5 * (pa + pb)
+        for (za, zb) in [(0.05, 0.25), (0.27, 0.47), (0.49, 0.69)]:
+            mb.add_box(pa, pb, 11.425, 11.438, Z_FLR + za, Z_FLR + zb, "OSLC_OakWood")
+            zm = 0.5 * (za + zb)
+            mb.add_box(pm - 0.06, pm + 0.06, 11.408, 11.423, Z_FLR + zm - 0.012, Z_FLR + zm + 0.012, "OSLC_Brass")
+    # Keyboard, Mouse & Crimson Leather Sermon Notebook on Desk!
+    mb.add_box(-13.86, -13.38, 11.50, 11.66, Z_FLR + 0.772, Z_FLR + 0.788, "OSLC_Charcoal")
+    mb.add_box(-13.30, -13.21, 11.54, 11.63, Z_FLR + 0.772, Z_FLR + 0.786, "OSLC_Charcoal")
+    mb.add_box(-14.42, -14.10, 11.54, 11.86, Z_FLR + 0.772, Z_FLR + 0.802, "OSLC_HymnalRed")
     mb.add_box(-13.75, -13.45, 11.72, 11.96, Z_FLR + 0.772, Z_FLR + 0.79, "OSLC_Charcoal")
     mb.add_box(-13.63, -13.57, 11.81, 11.87, Z_FLR + 0.792, Z_FLR + 0.90, "OSLC_Charcoal")
     mb.add_box(-13.90, -13.30, 11.81, 11.87, Z_FLR + 0.902, Z_FLR + 1.26, "OSLC_Charcoal")
@@ -228,6 +306,11 @@ def build_interior_west(mb, mb_ceil):
     _add_office_chair(mb, -13.60, 12.75, Z_FLR + 0.014, facing="-y", seat_mat="OSLC_Charcoal")
     _add_office_chair(mb, -14.10, 10.75, Z_FLR + 0.014, facing="+y", seat_mat="OSLC_ChairTeal")
     _add_office_chair(mb, -13.10, 10.75, Z_FLR + 0.014, facing="+y", seat_mat="OSLC_ChairTeal")
+    # Continuous Walnut Baseboards along all Pastor's Study walls (int_09!)
+    mb.add_box(-16.358, -16.342, 9.62, 14.05, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_box(-16.34, -10.822, 14.042, 14.058, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_box(-10.838, -10.822, 9.62, 10.39, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
+    mb.add_box(-10.838, -10.822, 13.21, 14.04, Z_FLR + 0.002, Z_FLR + 0.11, "OSLC_Walnut")
     # Open-Front 5-Shelf Walnut Theological Bookcase facing WEST (-x) w/ Colorful Theological Books + Framed Luther Rose Art!
     mb.add_box(-10.87, -10.83, 10.40, 13.20, Z_FLR + 0.002, Z_FLR + 1.96, "OSLC_Walnut")       # Back panel against East wall
     mb.add_box(-11.24, -10.872, 10.40, 10.46, Z_FLR + 0.002, Z_FLR + 1.96, "OSLC_Walnut")      # South side cheek
@@ -287,7 +370,6 @@ def build_interior_west(mb, mb_ceil):
     mb.add_cyl(-8.40, 11.40, 0.28, ZC - 0.09, ZC - 0.01, "OSLC_LightEmit", segs=16)
 
     # =========================================================================
-    # 6. WEST WING & ENTRY VESTIBULE ACOUSTIC CEILING SLABS ON mb_ceil (SW Narthex opens upward to honey-oak cathedral vault!)
+    # 6. WEST WING ACOUSTIC CEILING SLAB ON mb_ceil (Entry Vestibule & SW Narthex share ONE seamless honey-oak cathedral vault — 0 white diagonal wedge in int_06!)
     # =========================================================================
     mb_ceil.add_box(-16.40, -6.185, -0.448, 14.115, ZC + 0.005, ZC + 0.08, "OSLC_AcousticCeil")
-    mb_ceil.add_box(-12.06, -6.185, -7.24, -0.452, 3.60, 3.65, "OSLC_AcousticCeil")
