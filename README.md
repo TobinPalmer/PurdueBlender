@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **165 / 232 buildings verified 10/10 (67 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **33 / 48** (15 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **166 / 232 buildings verified 10/10 (66 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **34 / 48** (14 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **33** | **15** | 68.8% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **34** | **14** | 70.8% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **165** | **67** | **71.1%** |
+| **All campus buildings** | **232** | **166** | **66** | **71.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -179,7 +179,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | **[10.0/10 (r02)](audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/ray_w_herrick_laboratories/) |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.5/10 ext · 8.3/10 int (r02)](audit/ross_ade/second_pass/review_r02/result.json) |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | **[10.0/10 (r03)](audit/ross_ade/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/ross_ade/) |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.5/10 ext · 5.8/10 int (r01)](audit/massing_veterinary_pathology_building_48b5a5b/second_pass/review_r01/result.json) |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |

@@ -1,0 +1,435 @@
+{
+  "asset_path": "modular/buildings/ross_ade.blend",
+  "asset_sha256": "1e8e7d42505f0392dfa344d9b1c10a4815edbe57fd0f3139edb2581e6ece600e",
+  "file_size_bytes": 6093903,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Building_ross_ade"
+  ],
+  "top_level_collections": [
+    "Asset_ross_ade"
+  ],
+  "root_objects": [
+    "AssetRoot_ross_ade"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {
+    "collection:Asset_ross_ade": {
+      "placement_origin_xy_m": [
+        -403.20001220703125,
+        805.2000122070312
+      ],
+      "coordinate_frame": "local; master placement marker supplies XY origin"
+    }
+  },
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": [],
+    "massing_hits": []
+  },
+  "counts": {
+    "objects_total": 76,
+    "mesh_objects": 12,
+    "light_objects": 63,
+    "total_verts": 225104,
+    "total_faces": 189836,
+    "total_tris": 398836,
+    "total_shells": 12843,
+    "materials": 67,
+    "images": 17
+  },
+  "bounds_local_m": {
+    "min": [
+      -131.6792,
+      -152.8431,
+      0.0
+    ],
+    "max": [
+      128.1822,
+      132.8262,
+      46.54
+    ],
+    "size": [
+      259.8614,
+      285.6693,
+      46.54
+    ]
+  },
+  "images": [
+    {
+      "name": "RA_Concession_Menu.png",
+      "size": [
+        1024,
+        320
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Concession_Menu.png",
+      "pf_paths": [
+        "//textures/RA_Concession_Menu.png"
+      ]
+    },
+    {
+      "name": "RA_Exit_Sign.png",
+      "size": [
+        256,
+        128
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Exit_Sign.png",
+      "pf_paths": [
+        "//textures/RA_Exit_Sign.png"
+      ]
+    },
+    {
+      "name": "RA_Field_Rohrman.png",
+      "size": [
+        1024,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Field_Rohrman.png",
+      "pf_paths": [
+        "//textures/RA_Field_Rohrman.png"
+      ]
+    },
+    {
+      "name": "RA_Lobby_Mural.png",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Lobby_Mural.png",
+      "pf_paths": [
+        "//textures/RA_Lobby_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Lobby_Special_Relief.png",
+      "size": [
+        800,
+        360
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Lobby_Special_Relief.png",
+      "pf_paths": [
+        "//textures/RA_Lobby_Special_Relief.png"
+      ]
+    },
+    {
+      "name": "RA_Locker_Whiteboard.png",
+      "size": [
+        640,
+        320
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Locker_Whiteboard.png",
+      "pf_paths": [
+        "//textures/RA_Locker_Whiteboard.png"
+      ]
+    },
+    {
+      "name": "RA_Motion_P_Gold.png",
+      "size": [
+        512,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Motion_P_Gold.png",
+      "pf_paths": [
+        "//textures/RA_Motion_P_Gold.png"
+      ]
+    },
+    {
+      "name": "RA_North_Fascia.png",
+      "size": [
+        2048,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_North_Fascia.png",
+      "pf_paths": [
+        "//textures/RA_North_Fascia.png"
+      ]
+    },
+    {
+      "name": "RA_North_Ribbon.png",
+      "size": [
+        2048,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_North_Ribbon.png",
+      "pf_paths": [
+        "//textures/RA_North_Ribbon.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Purdue.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Pavilion_Purdue.png",
+      "pf_paths": [
+        "//textures/RA_Pavilion_Purdue.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_RossAde.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Pavilion_RossAde.png",
+      "pf_paths": [
+        "//textures/RA_Pavilion_RossAde.png"
+      ]
+    },
+    {
+      "name": "RA_Press_Monitor.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Press_Monitor.png",
+      "pf_paths": [
+        "//textures/RA_Press_Monitor.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Rear.png",
+      "size": [
+        1024,
+        768
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Rohrman_Rear.png",
+      "pf_paths": [
+        "//textures/RA_Rohrman_Rear.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Screen.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Rohrman_Screen.png",
+      "pf_paths": [
+        "//textures/RA_Rohrman_Screen.png"
+      ]
+    },
+    {
+      "name": "RA_Suite_TV_Live.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Suite_TV_Live.png",
+      "pf_paths": [
+        "//textures/RA_Suite_TV_Live.png"
+      ]
+    },
+    {
+      "name": "RA_Tiller_Tunnel_Mural.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Tiller_Tunnel_Mural.png",
+      "pf_paths": [
+        "//textures/RA_Tiller_Tunnel_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Tyler_Trent_Gate.png",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Tyler_Trent_Gate.png",
+      "pf_paths": [
+        "//textures/RA_Tyler_Trent_Gate.png"
+      ]
+    }
+  ],
+  "external_image_issues": [],
+  "lights": {
+    "count": 63,
+    "visible_lights_count": 0
+  },
+  "shaders": {
+    "flat_2node_count": 0,
+    "brick_object_coord_count": 0,
+    "wave_wood_count": 0
+  },
+  "geometry_gates": {
+    "non_manifold_edges": 0,
+    "sharp_poly_smooth_edges_gt65": 0,
+    "inverted_closed_shells_count": 0,
+    "signage_uv_issues_count": 0,
+    "total_uv_image_faces": 189,
+    "sat_4mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 0,
+      "diff_obj": 0
+    },
+    "sat_4mm_total": 0,
+    "sat_4mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [],
+      "diff_obj": []
+    },
+    "sat_6mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 0,
+      "diff_obj": 0
+    },
+    "sat_6mm_total": 0,
+    "sat_6mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [],
+      "diff_obj": []
+    },
+    "floating_18mm_count": 0,
+    "floating_18mm_sample": [],
+    "floating_25mm_count": 0,
+    "blocked_glazing_count": 0,
+    "blocked_glazing_horiz_rim_edges": 108,
+    "blocked_glazing_total_tris": 3516,
+    "se_stair_headrooms": [
+      {
+        "v": -117.0,
+        "tread_z": 1.2,
+        "headroom_m": 99.0
+      },
+      {
+        "v": -115.0,
+        "tread_z": 1.95,
+        "headroom_m": 99.0
+      },
+      {
+        "v": -113.0,
+        "tread_z": 3.09,
+        "headroom_m": 99.0
+      },
+      {
+        "v": -111.0,
+        "tread_z": 4.22,
+        "headroom_m": 99.0
+      },
+      {
+        "v": -109.0,
+        "tread_z": 5.35,
+        "headroom_m": 99.0
+      },
+      {
+        "v": -107.0,
+        "tread_z": 6.86,
+        "headroom_m": 99.0
+      }
+    ],
+    "gate_k_stair_headrooms": [
+      {
+        "u": -94.0,
+        "tread_z": 9.58,
+        "headroom_m": 6.57
+      },
+      {
+        "u": -92.0,
+        "tread_z": 10.15,
+        "headroom_m": 6.0
+      },
+      {
+        "u": -90.0,
+        "tread_z": 11.58,
+        "headroom_m": 4.57
+      },
+      {
+        "u": -88.0,
+        "tread_z": 13.29,
+        "headroom_m": 2.86
+      },
+      {
+        "u": -86.0,
+        "tread_z": 13.58,
+        "headroom_m": 2.57
+      },
+      {
+        "u": -84.0,
+        "tread_z": 9.58,
+        "headroom_m": 6.57
+      }
+    ],
+    "sky_leaks": {
+      "Gate_K_Lobby_F01": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 5.0
+      },
+      "F02_Shively_Indoor_Club": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.35
+      },
+      "F03_Buchanan_Club": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.91
+      },
+      "F04_Suite_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "F04_Corridor": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.45
+      },
+      "F05_Suite_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "F06_Press_Box": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.25
+      },
+      "Tiller_Tunnel_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.35
+      },
+      "PAV_N_interior": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      },
+      "PAV_E2_interior": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      }
+    }
+  }
+}

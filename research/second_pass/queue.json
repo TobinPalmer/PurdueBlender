@@ -6904,8 +6904,8 @@
     {
       "name": "Ross Ade",
       "asset": "modular/buildings/ross_ade.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/ross_ade/independent_grade.md)",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r03)](audit/ross_ade/second_pass/review_r03/result.json)",
       "status": "Finished",
       "building_id": "ross_ade",
       "old_rank": 4,
@@ -6946,8 +6946,8 @@
       "prominence_points": 20.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/ross_ade/README.md",
       "rank": 140
     },
     {

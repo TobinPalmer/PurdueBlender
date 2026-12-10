@@ -94,7 +94,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Purdue Memorial Union | [purdue_memorial_union.blend](buildings/purdue_memorial_union.blend) | 650 |
 | R. B. Wetherill Laboratory of Chemistry | [wetherill_laboratory_of_chemistry.blend](buildings/wetherill_laboratory_of_chemistry.blend) | 362 |
 | Rawls Hall | [rawls_hall.blend](buildings/rawls_hall.blend) | 761 |
-| Ross Ade | [ross_ade.blend](buildings/ross_ade.blend) | 2118 |
+| Ross-Ade Stadium (STDM) | [ross_ade.blend](buildings/ross_ade.blend) | 76 |
 | SAMARA (John and Catherine Christian House) | [samara_f6b8e61.blend](buildings/samara_f6b8e61.blend) | 24 |
 | Smith Hall | [massing_smith_hall_4c2018f.blend](buildings/massing_smith_hall_4c2018f.blend) | 1 |
 | South Hall | [south_hall.blend](buildings/south_hall.blend) | 25 |
