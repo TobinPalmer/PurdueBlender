@@ -341,6 +341,58 @@ def make_signage_and_displays():
     draw_centered(d, W, 32, "EXIT", get_font(86, bold=True), (255, 255, 255, 255))
     save_rgba(im, "abe_sign_exit.png")
 
+    # 22. Unique Advisory Lounge Wall Plaque (int_10 exact — replaces duplicated Directory!)
+    W, H = 1024, 448
+    im = Image.new("RGBA", (W, H), (242, 240, 234, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([16, 16, W - 16, H - 16], outline=(38, 44, 50, 255), width=6)
+    d.rectangle([28, 28, W - 28, 128], fill=(28, 34, 40, 255))
+    draw_centered(d, W, 52, "PURDUE ABE  •  LEVEL 2", get_font(44, bold=True), (224, 182, 66, 255))
+    draw_centered(d, W, 164, "VOORHEES FAMILY", get_font(58, bold=True, serif=True), (32, 38, 44, 255))
+    draw_centered(d, W, 242, "ADVISORY LOUNGE", get_font(56, bold=True), (64, 118, 42, 255))
+    d.line([(120, 326), (W - 120, 326)], fill=(214, 172, 54, 255), width=5)
+    draw_centered(d, W, 352, "STUDENT COLLABORATION  •  ACADEMIC ADVISING", get_font(28, bold=True), (72, 78, 86, 255))
+    save_rgba(im, "abe_sign_advisory.png")
+
+    # 23. Framed Bioprocess Safety & Periodic Table Lab Wall Chart (int_12!)
+    W, H = 1024, 640
+    im = Image.new("RGBA", (W, H), (248, 249, 250, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 78], fill=(26, 36, 46, 255))
+    d.rectangle([0, 76, W, 84], fill=(218, 176, 58, 255))
+    draw_centered(d, W, 20, "PURDUE ABE  •  PERIODIC TABLE & LAB SAFETY", get_font(32, bold=True), (246, 248, 250, 255))
+    # Crisp color-coded periodic table grid (18 cols x 7 rows)
+    cell_w, cell_h = 50, 44
+    x0_g, y0_g = 62, 110
+    p_cols = [
+        (214, 92, 72), (236, 168, 58), (64, 152, 186), (92, 174, 88),
+        (168, 128, 196), (224, 134, 78), (74, 136, 118),
+    ]
+    syms = ["H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"]
+    f_el = get_font(16, bold=True)
+    for r in range(7):
+        for c in range(18):
+            if r == 0 and 1 <= c <= 16:
+                continue
+            if r in (1, 2) and 2 <= c <= 11:
+                continue
+            cx0, cy0 = x0_g + c * cell_w, y0_g + r * cell_h
+            col = p_cols[(c // 3 + r) % len(p_cols)]
+            d.rectangle([cx0 + 2, cy0 + 2, cx0 + cell_w - 2, cy0 + cell_h - 2],
+                        fill=(*col, 255), outline=(42, 48, 56, 255), width=2)
+            lbl = syms[(r * 18 + c) % len(syms)]
+            d.text((cx0 + 12, cy0 + 11), lbl, font=f_el, fill=(252, 252, 252, 255))
+    # Bottom BSL-1 / Bioprocess Safety Protocol Bar
+    d.rectangle([58, 444, W - 58, 600], fill=(236, 242, 246, 255), outline=(36, 98, 116, 255), width=4)
+    d.rectangle([58, 444, 330, 600], fill=(208, 68, 44, 255))
+    draw_centered(d, 388, 476, "BSL-1 / PPE", get_font(30, bold=True), (255, 255, 255, 255))
+    draw_centered(d, 388, 524, "REQUIRED", get_font(28, bold=True), (252, 232, 168, 255))
+    f_sf = get_font(22, bold=True)
+    d.text((356, 464), "•  LAB COAT, SAFETY GLASSES & NITRILE GLOVES AT ALL TIMES", font=f_sf, fill=(30, 42, 52, 255))
+    d.text((356, 508), "•  OPERATE VOLATILE SOLVENTS INSIDE FUME HOOD SASH LINE", font=f_sf, fill=(30, 42, 52, 255))
+    d.text((356, 552), "•  EYEWASH & EMERGENCY SHOWER AT NORTH CORRIDOR EXIT", font=f_sf, fill=(30, 42, 52, 255))
+    save_rgba(im, "abe_chart_bioprocess_safety.png")
+
 
 if __name__ == "__main__":
     make_exterior_textures()

@@ -323,7 +323,7 @@ def get_camera_specs():
         ("int_01_atrium_oak_moss_flad01",    (  6.0,   5.2,  2.1), ( 14.0,  11.8,  2.4), 17, "INT", 1280, 720),
         ("int_02_atrium_reception_msktd05",  ( 27.5,  10.2,  1.8), ( 18.0,   6.0,  1.7), 18, "INT", 1280, 720),
         ("int_03_highbay_tractor_crane",     (-17.8,   1.8,  2.4), (-26.0,  -8.5,  2.2), 18, "INT", 1280, 720),
-        ("int_04_highbay_bioprocess_tower",  (-32.0,  -3.5,  2.2), (-21.0, -13.0,  2.6), 18, "INT", 1280, 720),
+        ("int_04_highbay_bioprocess_tower",  (-27.8,  -5.4,  2.3), (-20.8, -13.2,  2.6), 18, "INT", 1280, 720),
         ("int_05_makerspace_lime_flad02",    ( -1.5, -23.5,  2.0), (-14.5, -16.8,  1.8), 18, "INT", 1280, 720),
         ("int_06_breakroom_island_pepper02", (  9.5, -23.5,  1.9), (  3.2, -16.5,  1.5), 18, "INT", 1280, 720),
         ("int_07_ada_restroom_terracotta",   ( 18.8, -12.5,  1.6), ( 20.4, -20.8,  1.2), 14, "INT", 1280, 720),

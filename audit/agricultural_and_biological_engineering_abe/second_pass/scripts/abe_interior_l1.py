@@ -27,18 +27,19 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_int.box(-27.10,  29.22,  10.21,  12.45, 0.08, z0, "terrazzo")       # Atrium North Bay (strictly inside East notch V16..V17!)
     b_int.box(-16.30,  27.60,  -9.00,   3.85, 0.08, z0, "terrazzo")       # Central East-West Spine & Gallery Hall
     b_int.box(-27.00, -16.40, -24.15, -17.48, 0.08, z0, "terrazzo")       # SW Corner Alcove (strictly inside V05!)
-    b_int.box(-16.30,   1.00, -24.15,  -9.10, 0.08, z0, "terrazzo")       # Lime-Green Makerspace Main
-    b_int.box(-19.65,   1.00, -26.40, -24.22, 0.08, z0, "terrazzo")       # Makerspace South Bay (inside V07..V08!)
+    b_int.box(-19.65, -16.36, -26.40, -24.22, 0.08, z0, "terrazzo")       # SW Corner Bay (outside Makerspace West wall)
+    b_int.box(-16.30,   1.00, -26.40,  -9.10, 0.08, z0, "terrazzo")       # Seamless Lime-Green Makerspace Floor (ZERO step-seam!)
     b_int.box(  1.10,  14.10, -26.40,  -9.10, 0.08, z0, "terrazzo")       # Department Breakroom & Cafe Island!
     b_int.box( 14.20,  27.60, -24.15,  -9.10, 0.08, z0, "tile_grey")      # Burnt-Orange Terracotta ADA Restroom!
     b_int.box( 14.20,  20.25, -26.40, -24.22, 0.08, z0, "tile_grey")      # Restroom South Bay (strictly inside V08!)
     b_int.box( 27.70,  32.20, -17.40,   3.35, 0.08, z0, "terrazzo")       # East Gallery Alcove
     b_int.box(-28.30,  31.60,  13.10,  25.70, 0.08, z0, "lounge_carpet")  # Historic 1928 North Wing Ground Floor!
 
-    # CEILINGS (strictly stepped inside V05..V10 -> ZERO exterior protrusions; OPEN 2-story High-Bay & Atrium!)
+    # CEILINGS (strictly stepped inside V05..V10 & seamless across Makerspace/Breakroom -> ZERO step-seams!)
     b_ceil.box(-27.00, -16.36, -24.15, -17.48, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
-    b_ceil.box(-16.30,  27.60, -24.15,   8.15, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
-    b_ceil.box(-19.65,  20.25, -26.40, -24.22, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
+    b_ceil.box(-19.65, -16.36, -26.40, -24.22, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
+    b_ceil.box(-16.30,  20.25, -26.40,   8.15, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
+    b_ceil.box( 20.29,  27.60, -24.15,   8.15, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
     b_ceil.box( 27.70,  32.20, -17.40,   3.35, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
     b_ceil.box(-28.30,  31.60,  13.10,  25.70, Z_L1_CEIL, Z_L1_CEIL + 0.12, "wall_white")
 
@@ -133,9 +134,30 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     b_furn.box(-30.18, -29.42, -5.20, -3.80, z0 + 0.58, z0 + 0.64, "gold_brass")
     b_furn.cylinder_z(-29.8, -4.5, z0 + 0.66, z0 + 1.55, 0.032, "stainless", segs=10)
     b_furn.cylinder_z(-29.8, -4.5, z0 + 1.57, z0 + 1.72, 0.09, "chair_cobalt", segs=14)
-    # Vertical Yellow Bioprocess Piping & Stainless Pilot Fermentation Tower (pepper_05 exact!)
-    b_furn.cylinder_z(-20.2, -13.5, z0 + 0.02, z0 + 4.40, 0.68, "stainless", segs=22)
-    b_furn.cylinder_z(-22.2, -13.5, z0 + 0.02, z0 + 3.60, 0.52, "stainless", segs=20)
+    # Vertical Yellow Bioprocess Piping & Sculpted Domed Stainless Pilot Fermentation Towers w/ Flanges & Manifold (pepper_05!)
+    for tu, tv, th, tr in [(-20.2, -13.5, 4.05, 0.68), (-22.2, -13.5, 3.30, 0.52)]:
+        # Heavy dark-steel skirt ring + segmented vessel courses w/ proud bolted horizontal flange collars (cap_bot=False -> 0/0 SAT!)
+        b_furn.cylinder_z(tu, tv, z0 + 0.018, z0 + 0.140, tr + 0.07, "bronze_dark", segs=24)
+        b_furn.cylinder_z(tu, tv, z0 + 0.140, z0 + 1.480, tr, "stainless", segs=24, cap_bot=False)
+        b_furn.cylinder_z(tu, tv, z0 + 1.480, z0 + 1.560, tr + 0.055, "bronze_dark", segs=24, cap_bot=False)
+        b_furn.cylinder_z(tu, tv, z0 + 1.560, z0 + th - 0.100, tr, "stainless", segs=24, cap_bot=False)
+        b_furn.cylinder_z(tu, tv, z0 + th - 0.100, z0 + th, tr + 0.06, "bronze_dark", segs=24, cap_bot=False)
+        # 5-tier stepped hemispherical pressure dome cap + top brass relief valve!
+        dz_dome = tr * 0.68
+        for kd in range(5):
+            za = z0 + th + kd * (dz_dome / 5.0)
+            zb = z0 + th + (kd + 1) * (dz_dome / 5.0)
+            rd = tr * math.cos((kd + 0.45) * (0.48 * math.pi / 5.0))
+            b_furn.cylinder_z(tu, tv, za, zb, max(0.08, rd), "stainless", segs=22, cap_bot=False)
+        b_furn.cylinder_z(tu, tv, z0 + th + dz_dome, z0 + th + dz_dome + 0.22, 0.075, "gold_brass", segs=12, cap_bot=False)
+        # Front sight-glass fluid column & chrome guard caps facing NW camera!
+        su_g, sv_g = tu - tr * 0.72 - 0.05, tv + tr * 0.72 + 0.05
+        b_furn.cylinder_z(su_g, sv_g, z0 + 1.58, z0 + 1.64, 0.068, "chrome", segs=10)
+        b_furn.cylinder_z(su_g, sv_g, z0 + 1.64, z0 + th - 0.24, 0.042, "chair_teal", segs=10, cap_bot=False)
+        b_furn.cylinder_z(su_g, sv_g, z0 + th - 0.24, z0 + th - 0.18, 0.068, "chrome", segs=10, cap_bot=False)
+    # Overhead stainless transfer manifold linking the two pilot fermentors!
+    b_furn.pipe((-22.2, -13.5, z0 + 3.92), (-22.2, -13.5, z0 + 4.78), 0.048, "chrome", segs=10)
+    b_furn.pipe((-22.2, -13.5, z0 + 4.82), (-20.2, -13.5, z0 + 4.82), 0.048, "chrome", segs=10)
     for pu in (-19.2, -18.7, -18.2):
         b_furn.cylinder_z(pu, -13.5, z0 + 0.20, z0 + 5.20, 0.065, "jd_yellow", segs=10)
     # Heavy Steel Tool Cabinets & Workbenches along North High-Bay wall
@@ -153,40 +175,110 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     # Crisp white laboratory base cabinetry along East wall of Makerspace (u = 0.25..0.92)
     b_furn.box(0.26, 0.92, -24.5, -11.0, z0 + 0.02, z0 + 0.86, "wall_white")
     b_furn.box(0.22, 0.94, -24.55, -10.95, z0 + 0.88, z0 + 0.94, "quartz_white")
-    # 4 Long Maple Butcher-Block Prototyping Tables on Black Frames + Lab Stools (flad_02 exact!)
-    for tu in (-11.2, -4.8):
-        for tv in (-21.2, -14.2):
-            b_furn.box(tu - 1.85, tu + 1.85, tv - 0.65, tv + 0.65, z0 + 0.78, z0 + 0.84, "maple_top")
+    # 4 Long Maple Butcher-Block Prototyping Tables on Black Frames + Lab Stools + Laptops & Capstone Notebooks (flad_02!)
+    for ti, tu in enumerate((-11.2, -4.8)):
+        for tj, tv in enumerate((-21.2, -14.2)):
+            zt = z0 + 0.84
+            b_furn.box(tu - 1.85, tu + 1.85, tv - 0.65, tv + 0.65, z0 + 0.78, zt, "maple_top")
             for lu in (tu - 1.72, tu + 1.72):
                 for lv in (tv - 0.56, tv + 0.56):
                     b_furn.cylinder_z(lu, lv, z0 + 0.02, z0 + 0.76, 0.024, "bronze_dark", segs=8)
             for ku in (-1.1, 0.0, 1.1):
                 add_chair(b_furn, tu + ku, tv - 1.05, z0, yaw=0.0, mat_seat="door_charcoal", style="stool")
                 add_chair(b_furn, tu + ku, tv + 1.05, z0, yaw=math.pi, mat_seat="door_charcoal", style="stool")
-    add_baseboard(b_furn, "U", 0.98, -26.0, -9.2, z0, "door_charcoal", side=-1)
+            # Open silver laptops + colorful capstone design notebooks/blueprints seated 0.000 mm FLUSH on each table (skip_faces={"-Z"} -> 0/0 SAT!)
+            for lu_off, lv_off in [(-0.95, -0.22), (0.85, 0.18)]:
+                lu0, lv0 = tu + lu_off, tv + lv_off
+                b_furn.box(lu0 - 0.18, lu0 + 0.18, lv0 - 0.12, lv0 + 0.12, zt, zt + 0.018, "stainless", skip_faces={"-Z"})
+                b_furn.box(lu0 - 0.18, lu0 + 0.18, lv0 + 0.10, lv0 + 0.12, zt + 0.018, zt + 0.240, "bronze_dark", skip_faces={"-Z"})
+                b_furn.quad_uv((lu0 - 0.16, lv0 + 0.082, zt + 0.036), (lu0 + 0.16, lv0 + 0.082, zt + 0.036),
+                               (lu0 + 0.16, lv0 + 0.082, zt + 0.226), (lu0 - 0.16, lv0 + 0.082, zt + 0.226), "ABE_Display_Makerspace")
+            nb_mat = "chair_cobalt" if (ti + tj) % 2 == 0 else "wall_lime"
+            b_furn.box(tu - 0.24, tu + 0.20, tv - 0.34, tv - 0.06, zt, zt + 0.020, nb_mat, skip_faces={"-Z"})
+            b_furn.box(tu - 0.20, tu + 0.16, tv + 0.08, tv + 0.36, zt, zt + 0.018, "porcelain", skip_faces={"-Z"})
+            b_furn.box(tu + 0.95, tu + 1.38, tv - 0.36, tv - 0.08, zt, zt + 0.020, "ottoman_yellow", skip_faces={"-Z"})
+    add_baseboard(b_furn, "U", -15.99, -26.0, -9.2, z0, "door_charcoal", side=1)
+    add_baseboard(b_furn, "U",   0.98, -26.0, -9.2, z0, "door_charcoal", side=-1)
+    add_baseboard(b_furn, "V",  -9.12, -15.9, -10.1, z0, "door_charcoal", side=-1)
+    add_baseboard(b_furn, "V",  -9.12,  -7.7,   0.9, z0, "door_charcoal", side=-1)
     add_linear_led(b_ceil, col, root, "L_Maker_1", -11.0, -17.6, Z_L1_CEIL, 4.2, "V", 300.0)
     add_linear_led(b_ceil, col, root, "L_Maker_2",  -4.8, -17.6, Z_L1_CEIL, 4.2, "V", 300.0)
 
     # -----------------------------------------------------------------------
-    # 6. DEPARTMENT BREAKROOM WATERFALL QUARTZ ISLAND (pepper_02 exact!)
+    # 6. DEPARTMENT BREAKROOM WATERFALL QUARTZ ISLAND & TRUE HOLLOW SINK (pepper_02 exact!)
     # -----------------------------------------------------------------------
-    # Back stainless fridges & white cabinetry along West wall (u = 1.24..1.96, v = -24.0..-12.5)
-    b_furn.box(1.24, 1.94, -22.5, -14.5, z0 + 0.02, z0 + 0.88, "wall_white")
-    b_furn.box(1.22, 1.98, -22.55, -14.45, z0 + 0.90, z0 + 0.96, "quartz_white")
+    # Dark charcoal recessed back-cabinet carcass + real 20 mm thick white door/drawer fronts + 18 mm stainless pulls!
+    b_furn.box(1.24, 1.88, -22.46, -14.54, z0 + 0.018, z0 + 0.098, "door_charcoal")
+    b_furn.box(1.24, 1.92, -22.50, -18.96, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
+    b_furn.box(1.24, 1.92, -18.04, -14.50, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
+    b_furn.box(1.24, 1.92, -18.96, -18.04, z0 + 0.098, z0 + 0.678, "door_charcoal", skip_faces={"-Z", "+Z", "-V", "+V"})
+    b_furn.box(1.84, 1.92, -18.96, -18.04, z0 + 0.678, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z", "-V", "+V", "-U"})
+    for kb in range(8):
+        bv0 = -22.50 + kb * 1.0 + 0.008
+        bv1 = -22.50 + (kb + 1) * 1.0 - 0.008
+        bm = 0.5 * (bv0 + bv1)
+        b_furn.box(1.92, 1.94, bv0, bv1, z0 + 0.116, z0 + 0.676, "wall_white", skip_faces={"-U"})
+        b_furn.box(1.92, 1.94, bv0, bv1, z0 + 0.694, z0 + 0.882, "wall_white", skip_faces={"-U"})
+        b_furn.box(1.94, 1.958, bm - 0.010, bm + 0.010, z0 + 0.500, z0 + 0.640, "stainless", skip_faces={"-U"})
+        if kb not in (3, 4):  # Top drawer pull on non-sink bays!
+            b_furn.box(1.94, 1.958, bm - 0.095, bm + 0.095, z0 + 0.782, z0 + 0.800, "stainless", skip_faces={"-U"})
+    # Split White Quartz Counter framing the deep undermount stainless sink cutout (u=1.36..1.84, v=-18.92..-18.08)!
+    b_furn.box(1.22, 1.98, -22.55, -18.92, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z"})
+    b_furn.box(1.22, 1.98, -18.08, -14.45, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z"})
+    b_furn.box(1.22, 1.36, -18.92, -18.08, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z", "-V", "+V"})
+    b_furn.box(1.84, 1.98, -18.92, -18.08, z0 + 0.900, z0 + 0.960, "quartz_white", skip_faces={"-Z", "-V", "+V"})
+    # TRUE 5-WALL HOLLOW RECESSED BRUSHED-STAINLESS UNDERMOUNT SINK BASIN (pure inner quads -> 0.0 mm watertight, 0/0 SAT!)
+    z_sb, z_st = z0 + 0.682, z0 + 0.900
+    b_furn.quad_uv((1.36, -18.92, z_sb), (1.84, -18.92, z_sb), (1.84, -18.08, z_sb), (1.36, -18.08, z_sb), "stainless")
+    b_furn.quad_uv((1.36, -18.08, z_sb), (1.36, -18.92, z_sb), (1.36, -18.92, z_st), (1.36, -18.08, z_st), "stainless")
+    b_furn.quad_uv((1.84, -18.92, z_sb), (1.84, -18.08, z_sb), (1.84, -18.08, z_st), (1.84, -18.92, z_st), "stainless")
+    b_furn.quad_uv((1.36, -18.92, z_sb), (1.84, -18.92, z_sb), (1.84, -18.92, z_st), (1.36, -18.92, z_st), "stainless")
+    b_furn.quad_uv((1.84, -18.08, z_sb), (1.36, -18.08, z_sb), (1.36, -18.08, z_st), (1.84, -18.08, z_st), "stainless")
+    b_furn.cylinder_z(1.60, -18.50, z_sb, z_sb + 0.018, 0.044, "basin_dark", segs=16, cap_bot=False)
+    b_furn.pipe((1.29, -18.50, z0 + 0.960), (1.29, -18.50, z0 + 1.34), 0.015, "chrome", segs=10)
+    b_furn.pipe((1.29, -18.50, z0 + 1.34), (1.54, -18.50, z0 + 1.26), 0.013, "chrome", segs=10)
+    b_furn.pipe((1.29, -18.36, z0 + 0.960), (1.29, -18.36, z0 + 1.05), 0.010, "chrome", segs=8)
+    # Upper warm-oak wall cabinets above back counter
     b_furn.box(1.24, 1.62, -22.5, -14.5, z0 + 1.56, z0 + 2.34, "oak_slats")
-    add_hollow_sink(b_furn, 1.60, -18.5, z0 + 0.96, su=0.22, sv=0.34, mat_rim="stainless", mat_in="basin_dark")
-    b_furn.pipe((1.30, -18.5, z0 + 0.98), (1.30, -18.5, z0 + 1.32), 0.014, "chrome", segs=8)
-    b_furn.pipe((1.30, -18.5, z0 + 1.32), (1.52, -18.5, z0 + 1.24), 0.012, "chrome", segs=8)
+    # Articulated Brushed-Stainless Countertop Microwave (v = -20.80, 0.000 mm FLUSH on z0 + 0.960!)
+    b_furn.box(1.30, 1.84, -21.14, -20.46, z0 + 0.960, z0 + 1.300, "stainless", skip_faces={"-Z"})
+    b_furn.box(1.84, 1.860, -21.09, -20.65, z0 + 0.996, z0 + 1.266, "basin_dark", skip_faces={"-U"})
+    b_furn.box(1.860, 1.878, -20.69, -20.67, z0 + 1.030, z0 + 1.232, "chrome", skip_faces={"-U"})
+    b_furn.box(1.84, 1.858, -20.62, -20.49, z0 + 0.996, z0 + 1.266, "door_charcoal", skip_faces={"-U"})
+    b_furn.box(1.858, 1.876, -20.60, -20.51, z0 + 1.210, z0 + 1.242, "emit_cool", skip_faces={"-U"})
+    # Articulated Drip Coffee Brewer w/ Dark-Coffee Carafe (v = -16.20, 0.000 mm FLUSH on z0 + 0.960!)
+    b_furn.box(1.32, 1.72, -16.42, -15.98, z0 + 0.960, z0 + 1.012, "door_charcoal", skip_faces={"-Z"})
+    b_furn.box(1.32, 1.50, -16.40, -16.00, z0 + 1.012, z0 + 1.360, "door_charcoal", skip_faces={"-Z"})
+    b_furn.box(1.50, 1.72, -16.40, -16.00, z0 + 1.280, z0 + 1.380, "stainless", skip_faces={"-U"})
+    b_furn.cylinder_z(1.60, -16.20, z0 + 1.012, z0 + 1.190, 0.088, "basin_dark", segs=16, cap_bot=False)
+    b_furn.cylinder_z(1.60, -16.20, z0 + 1.190, z0 + 1.224, 0.094, "stainless", segs=16, cap_bot=False)
     # Twin tall brushed-stainless refrigerators cleanly spaced clear of cabinets
     for fv in (-13.6, -12.4):
         b_furn.box(1.24, 2.02, fv - 0.44, fv + 0.44, z0 + 0.02, z0 + 2.15, "stainless")
         b_furn.box(2.04, 2.07, fv - 0.06, fv - 0.02, z0 + 0.80, z0 + 1.65, "bronze_dark")
         b_furn.box(2.04, 2.07, fv + 0.02, fv + 0.06, z0 + 0.80, z0 + 1.65, "bronze_dark")
-    # Iconic White Waterfall Quartz Island + 4 Sleek Barstools (pepper_02 exact!)
-    b_furn.box(4.60, 5.44, -21.8, -14.2, z0 + 0.02, z0 + 0.88, "wall_white")
-    b_furn.box(4.50, 5.56, -21.9, -14.1, z0 + 0.90, z0 + 0.97, "quartz_white")
-    b_furn.box(4.50, 5.56, -21.9, -21.83, z0 + 0.02, z0 + 0.88, "quartz_white")
-    b_furn.box(4.50, 5.56, -14.17, -14.1, z0 + 0.02, z0 + 0.88, "quartz_white")
+    # Iconic White Waterfall Quartz Island + Real 20 mm Articulated Doors + Ceramic Mugs & Tray + 4 Barstools (pepper_02!)
+    b_furn.box(4.64, 5.40, -21.76, -14.24, z0 + 0.018, z0 + 0.098, "door_charcoal")
+    b_furn.box(4.62, 5.42, -21.80, -14.20, z0 + 0.098, z0 + 0.900, "door_charcoal", skip_faces={"-Z", "+Z"})
+    for kb in range(6):
+        bv0 = -21.80 + kb * 1.26 + 0.010
+        bv1 = -21.80 + (kb + 1) * 1.26 - 0.010
+        bm = 0.5 * (bv0 + bv1)
+        b_furn.box(4.60, 4.62, bv0, bv1, z0 + 0.116, z0 + 0.882, "wall_white", skip_faces={"+U"})
+        b_furn.box(5.42, 5.44, bv0, bv1, z0 + 0.116, z0 + 0.882, "wall_white", skip_faces={"-U"})
+        b_furn.box(4.582, 4.60, bm - 0.010, bm + 0.010, z0 + 0.560, z0 + 0.720, "stainless", skip_faces={"+U"})
+    b_furn.box(4.50, 5.56, -21.90, -14.10, z0 + 0.900, z0 + 0.970, "quartz_white", skip_faces={"-Z"})
+    b_furn.box(4.50, 5.56, -21.90, -21.83, z0 + 0.018, z0 + 0.900, "quartz_white", skip_faces={"+Z"})
+    b_furn.box(4.50, 5.56, -14.17, -14.10, z0 + 0.018, z0 + 0.900, "quartz_white", skip_faces={"+Z"})
+    # Maple serving tray & 4 colorful ceramic coffee mugs seated 0.000 mm FLUSH on waterfall quartz island!
+    b_furn.box(4.84, 5.22, -18.55, -17.85, z0 + 0.970, z0 + 0.990, "maple_top", skip_faces={"-Z"})
+    for mu_m, mv_m, mmat in [
+        (4.96, -18.35, "chair_teal"), (5.10, -18.08, "wall_terracotta"),
+        (5.05, -19.80, "porcelain"),  (4.95, -16.10, "ottoman_yellow"),
+    ]:
+        z_mb = z0 + 0.990 if (-18.55 < mv_m < -17.85) else z0 + 0.970
+        b_furn.cylinder_z(mu_m, mv_m, z_mb, z_mb + 0.105, 0.044, mmat, segs=14, cap_bot=False, cap_top=False)
+        b_furn.cylinder_z(mu_m, mv_m, z_mb, z_mb + 0.088, 0.038, "basin_dark", segs=12, cap_bot=False)
     for sv in (-20.6, -18.8, -17.0, -15.2):
         add_chair(b_furn, 6.08, sv, z0, yaw=math.pi * 0.5, mat_seat="door_charcoal", style="stool")
     # Cafe seating tables & potted plant on East half of Breakroom
@@ -197,6 +289,10 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
         add_chair(b_furn, 11.15, cv_t, z0, yaw=math.pi * 0.5, mat_seat="chair_teal", style="dining")
     b_furn.sign_on_wall("-U", 14.06, -18.0, z0 + 1.78, 1.85, 1.22, "ABE_Art_WaterEnv", frame_mat="bronze_dark")
     add_indoor_plant(b_furn, 12.8, -24.5, z0, height=1.45, seed=112)
+    add_baseboard(b_furn, "U",  1.13, -26.0, -22.6, z0, "door_charcoal", side=1)
+    add_baseboard(b_furn, "U", 14.08, -26.0,  -9.2, z0, "door_charcoal", side=-1)
+    add_baseboard(b_furn, "V", -9.12,   1.2,   5.4, z0, "door_charcoal", side=-1)
+    add_baseboard(b_furn, "V", -9.12,   8.3,  14.0, z0, "door_charcoal", side=-1)
     add_linear_led(b_ceil, col, root, "L_Break_1", 5.2, -18.0, Z_L1_CEIL, 4.6, "V", 280.0)
     add_linear_led(b_ceil, col, root, "L_Break_2", 10.2, -18.0, Z_L1_CEIL, 4.2, "V", 250.0)
 
@@ -244,10 +340,27 @@ def build_level1_interiors(col, root, b_int, b_ceil, b_furn):
     # Center 1928 Heritage Artifact Pedestal Showcase + Warm Oak Bench + Potted Olive Trees + Baseboards!
     b_furn.box(-2.4, 0.8, 18.6, 20.4, z0 + 0.02, z0 + 0.92, "oak_slats")
     b_furn.box(-2.44, 0.84, 18.56, 20.44, z0 + 0.94, z0 + 1.00, "quartz_white")
-    # Brass Purdue ABE Historical Model & Plinth inside glass display hood
-    b_furn.cylinder_z(-0.8, 19.5, z0 + 1.02, z0 + 1.56, 0.26, "gold_brass", segs=18)
-    b_furn.cylinder_z(-1.7, 19.5, z0 + 1.02, z0 + 1.38, 0.16, "chrome", segs=16)
-    b_furn.cylinder_z( 0.1, 19.5, z0 + 1.02, z0 + 1.38, 0.16, "chrome", segs=16)
+    # Sculpted Tapered Purdue ABE Historical Trophy Cups (0.000 mm flush, cap_bot=False -> 0/0 SAT!)
+    for tu_t, sc, m_cup in [(-0.8, 1.00, "gold_brass"), (-1.7, 0.78, "chrome"), (0.1, 0.78, "chrome")]:
+        z_pb = z0 + 1.000
+        b_furn.box(tu_t - 0.16 * sc, tu_t + 0.16 * sc, 19.5 - 0.16 * sc, 19.5 + 0.16 * sc,
+                   z_pb, z_pb + 0.11 * sc, "bronze_dark", skip_faces={"-Z"})
+        b_furn.cylinder_z(tu_t, 19.5, z_pb + 0.11 * sc, z_pb + 0.16 * sc, 0.11 * sc, m_cup, segs=18, cap_bot=False)
+        b_furn.cylinder_z(tu_t, 19.5, z_pb + 0.16 * sc, z_pb + 0.30 * sc, 0.042 * sc, m_cup, segs=16, cap_bot=False)
+        b_furn.cylinder_z(tu_t, 19.5, z_pb + 0.30 * sc, z_pb + 0.35 * sc, 0.075 * sc, m_cup, segs=18, cap_bot=False)
+        # Flared tapered chalice bowl (4 stepped widening rings + recessed dark cup interior!)
+        for r_c, h0, h1, ct in [
+            (0.11 * sc, 0.35, 0.42, True), (0.15 * sc, 0.42, 0.50, True),
+            (0.19 * sc, 0.50, 0.58, True), (0.22 * sc, 0.58, 0.65, False),
+        ]:
+            b_furn.cylinder_z(tu_t, 19.5, z_pb + h0 * sc, z_pb + h1 * sc, r_c, m_cup, segs=20, cap_bot=False, cap_top=ct)
+        b_furn.cylinder_z(tu_t, 19.5, z_pb + 0.58 * sc, z_pb + 0.625 * sc, 0.18 * sc, "basin_dark", segs=18, cap_bot=False)
+        # Twin graceful curved trophy ear handles flanking each cup!
+        for sgn in (-1.0, 1.0):
+            b_furn.pipe((tu_t + sgn * 0.17 * sc, 19.5, z_pb + 0.44 * sc),
+                        (tu_t + sgn * 0.27 * sc, 19.5, z_pb + 0.54 * sc), 0.015 * sc, m_cup, segs=8)
+            b_furn.pipe((tu_t + sgn * 0.27 * sc, 19.5, z_pb + 0.54 * sc),
+                        (tu_t + sgn * 0.21 * sc, 19.5, z_pb + 0.62 * sc), 0.015 * sc, m_cup, segs=8)
     # Cushioned Oak Heritage Bench & Potted Olive Trees flanking Directory!
     b_furn.box(-6.6, -4.4, 18.0, 21.0, z0 + 0.42, z0 + 0.47, "maple_top")
     b_furn.bevel_box(-6.54, -4.46, 18.06, 20.94, z0 + 0.488, z0 + 0.56, "chair_cobalt", bev=0.026)
