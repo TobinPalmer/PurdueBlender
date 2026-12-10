@@ -1,0 +1,167 @@
+{
+  "ang_deg": -0.77083,
+  "origin_world_xy": [
+    -426.819,
+    -466.398
+  ],
+  "vertices_local_xy": [
+    [
+      -30.998,
+      -12.442
+    ],
+    [
+      -30.588,
+      4.125
+    ],
+    [
+      -2.963,
+      3.717
+    ],
+    [
+      -2.721,
+      17.799
+    ],
+    [
+      0.47,
+      17.804
+    ],
+    [
+      0.549,
+      3.634
+    ],
+    [
+      30.998,
+      3.337
+    ],
+    [
+      30.806,
+      -13.314
+    ],
+    [
+      0.395,
+      -12.926
+    ],
+    [
+      0.32,
+      -17.804
+    ],
+    [
+      -3.906,
+      -17.739
+    ],
+    [
+      -3.831,
+      -12.861
+    ]
+  ],
+  "vertices_frame_sd": [
+    [
+      -30.828,
+      -12.858
+    ],
+    [
+      -30.641,
+      3.713
+    ],
+    [
+      -3.013,
+      3.677
+    ],
+    [
+      -2.96,
+      17.76
+    ],
+    [
+      0.23,
+      17.809
+    ],
+    [
+      0.5,
+      3.641
+    ],
+    [
+      30.95,
+      3.754
+    ],
+    [
+      30.982,
+      -12.899
+    ],
+    [
+      0.569,
+      -12.919
+    ],
+    [
+      0.559,
+      -17.798
+    ],
+    [
+      -3.667,
+      -17.79
+    ],
+    [
+      -3.658,
+      -12.911
+    ]
+  ],
+  "attributes": {
+    "FID": 916,
+    "Entity": "Closed Shape",
+    "Level_": 4,
+    "Layer": "BLDG Building Primary",
+    "Color": 9,
+    "Linetype": "Solid",
+    "Elevation": 621.4,
+    "LineWt": 2,
+    "RefName": " ",
+    "BLDG_ABBR": "LSPS",
+    "BUILDING_N": "Life Science Plant And Soils Laboratory",
+    "OTHER_ABBR": " ",
+    "BUILDING_1": "1109",
+    "NUM_LEVELS": 4,
+    "OWNER": "PURDUE",
+    "ADDRESS": "150 S Russell Street",
+    "ZONES": 8,
+    "COMMENTS": " ",
+    "BUILT": -615513600000,
+    "OCCUPIED": -615600000000,
+    "CountOfFLO": 4,
+    "Extrution": 36,
+    "Floorplans": "G:\\GIS\\web_pages\\html_pages\\LSPS.html",
+    "SB": -24,
+    "B": -12,
+    "G": 0,
+    "M": " ",
+    "F01": 0,
+    "F02": 12,
+    "F03": 24,
+    "F04": 36,
+    "F05": 48,
+    "F06": 0,
+    "F07": 0,
+    "F08": 0,
+    "F09": 0,
+    "F10": 0,
+    "F11": 0,
+    "F12": 0,
+    "F13": 0,
+    "F14": 0,
+    "F15": 0,
+    "F16": " ",
+    "R": 61.1,
+    "RuleID": 1,
+    "PU_Occupie": "Y",
+    "DEMO": null,
+    "Zip": 47907,
+    "Plus4": 2043,
+    "Building_F": "4000-WADM-1109",
+    "Zone": "8",
+    "GlobalID": "{18174A61-068E-4C5B-AA25-70B497457F9C}",
+    "created_us": " ",
+    "created_da": null,
+    "last_edite": " ",
+    "last_edi_1": null,
+    "Shape__Area": 1887.11328125,
+    "Shape__Length": 255.3579216070579
+  }
+}

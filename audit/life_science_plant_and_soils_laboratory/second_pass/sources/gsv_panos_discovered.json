@@ -1,0 +1,80 @@
+[
+  {
+    "tag": "sv_01_west_russell_north",
+    "pano_id": "JRLEfQwlNlJEGIsxe7l8Hg",
+    "date": "2019-08",
+    "lat": 40.42345319286258,
+    "lon": -86.91952627649157,
+    "local_xy": [
+      -67.31,
+      28.14
+    ],
+    "dist_m": 47.8,
+    "bearing": 124.6
+  },
+  {
+    "tag": "sv_02_west_russell_mid",
+    "pano_id": "bhlczZfNU6xA1wGcRv4e1g",
+    "date": "2017-08",
+    "lat": 40.423174602184275,
+    "lon": -86.91952444157296,
+    "local_xy": [
+      -67.16,
+      -2.79
+    ],
+    "dist_m": 37.2,
+    "bearing": 91.9
+  },
+  {
+    "tag": "sv_03_west_russell_south",
+    "pano_id": "kjKijyhgBDj8LEDNqsZNQQ",
+    "date": "2017-08",
+    "lat": 40.422810596680335,
+    "lon": -86.9195295640539,
+    "local_xy": [
+      -67.59,
+      -43.21
+    ],
+    "dist_m": 52.3,
+    "bearing": 49.2
+  },
+  {
+    "tag": "sv_04_nw_russell_bridge",
+    "pano_id": "ryXtP4EhC2DJpeBVGNv7dQ",
+    "date": "2019-08",
+    "lat": 40.42369692201941,
+    "lon": -86.91940004921943,
+    "local_xy": [
+      -56.61,
+      55.21
+    ],
+    "dist_m": 72.0,
+    "bearing": 133.1
+  },
+  {
+    "tag": "sv_05_east_service_n",
+    "pano_id": "Iwp262zXoJ4HoZCtXghwiw",
+    "date": "2025-08",
+    "lat": 40.42412825904952,
+    "lon": -86.91802085522416,
+    "local_xy": [
+      60.36,
+      103.1
+    ],
+    "dist_m": 110.6,
+    "bearing": 198.1
+  },
+  {
+    "tag": "sv_06_east_service_s",
+    "pano_id": "0bkTF5LLeXvA33wNkQ0BXw",
+    "date": "2017-08",
+    "lat": 40.42298753509489,
+    "lon": -86.9195293346891,
+    "local_xy": [
+      -67.57,
+      -23.56
+    ],
+    "dist_m": 92.7,
+    "bearing": 81.0
+  }
+]
