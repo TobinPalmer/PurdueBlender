@@ -1,0 +1,131 @@
+{
+  "building_id": "massing_house_301840870_c45a5f4",
+  "building_name": "Alpha Tau Omega Fraternity — Gamma Omicron Chapter (Maltese Manor, 314 N. Russell St., NRHP #02000197)",
+  "rank": 104,
+  "revision": "r01",
+  "round": "r01",
+  "reviewer": "verifier-4",
+  "reviewed_at_utc": "2026-12-10T06:28:00Z",
+  "review_mode": "exterior_and_interior",
+  "score": 8.2,
+  "exterior_score": 9.25,
+  "interior_score": 8.2,
+  "accepted": false,
+  "overall_accepted": false,
+  "asset_path": "modular/buildings/massing_house_301840870_c45a5f4.blend",
+  "asset_sha256": "82c79b9fd151c416cb06fb46f882d5293a7c6044acbf093e6cdd30783548e6e6",
+  "asset_bytes": 3697609,
+  "criteria": {
+    "massing_and_proportions": 10.0,
+    "facade_and_fenestration": 9.0,
+    "roof_and_skyline": 9.25,
+    "materials_and_textures": 9.5,
+    "signage_and_branding": 9.5,
+    "site_and_entries": 8.75,
+    "lighting_and_presentation": 9.5
+  },
+  "interior": {
+    "score": 8.2,
+    "accepted": false,
+    "layout_and_circulation": 7.5,
+    "architectural_enclosure": 8.2,
+    "furniture_and_props": 8.8,
+    "materials_and_lighting": 8.5,
+    "exterior_interior_coherence": 8.5,
+    "spaces_verified": [
+      "1F Polygonal Indiana Limestone Flagstone Foyer & Octagonal-Newel Oak Staircase w/ 6 Paddles (11_int)",
+      "1F Formal Living Room & Limestone Tudor-Arch Inglenook Fireplace (12_int)",
+      "1F Billiards Lounge (13_int)",
+      "1F Formal Dining Hall & 55-Portrait Composite (14_int)",
+      "1F Commercial Kitchen (15_int)",
+      "1F Study Library (16_int)",
+      "1F 4-Wall Subway-Tiled ADA Restroom (17_int)",
+      "2F North Oriel Study Lounge (18_int)",
+      "2F NW Chapter Suite & Framed Corridor (19_int, 20_int)",
+      "3F Gamma Omicron Ritual Hall & Plastered Dormer Suite (21_int, 22_int)",
+      "L1, L2 & L3 Floorplan Cutaways (23_cutaway, 24_cutaway, 25_cutaway)"
+    ]
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 32.14,
+    "max_render_dt_sec": 383.46,
+    "manifest_scene_collection_root_exact": true,
+    "stray_objects_zero": true,
+    "unparented_objects_zero": true,
+    "zero_neighbor_collisions": true,
+    "nearest_neighbor_dist_m": 2.932,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "non_rgba_images_zero": true,
+    "packed_images_count": 18,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 20,
+    "sat_inter_overlaps": 0,
+    "sat_intra_overlaps": 0,
+    "blocked_exterior_glazing_45cm": 5,
+    "total_glazing_panes": 287,
+    "nan_verts": 0,
+    "all_gates_pass": false
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "scope": "exterior",
+      "severity": "major",
+      "views": [
+        "01_ext_hero_west_russell.png",
+        "03_ext_sw_tower_1963_gsv.png",
+        "05_ext_ne_kitchen_chimney.png",
+        "06_ext_se_east_rear_1963.png",
+        "07_ext_aerial_sw.png",
+        "08_ext_aerial_ne.png",
+        "09_ext_closeup_gothic_tower.png"
+      ],
+      "summary": "SE tree planted inside gray asphalt parking lot, opaque solid gray panels in both South roof dormers, flat entry door slab, and 5 inward glazing blocks at 0.40-0.42 m.",
+      "details": [
+        "Move the SE tree trunk (06_ext left foreground, 07_ext far right, 08_ext far left) off the gray asphalt parking lot onto green lawn or remove it.",
+        "Replace the flat opaque light-gray panels inside BOTH South 1963 roof dormers (01_ext, 03_ext, 07_ext, 09_ext upper-right) with recessed glazed multi-pane windows matching the North dormers.",
+        "Deepen and articulate the flat light-tan Gothic Entry Tower door (01_ext, 09_ext) into a rich dark-mahogany paneled arched-top door with recessed glazing and iron hardware matching gsv_03 and nrhp_photo_01.",
+        "Clear all 5 independent inward glazing blocks (0.399-0.420 m): move ATO_Floor2_Main walnut furniture clear of the NE 2F East windows ([-420.12, 80.02..80.88, Z=5.37..6.13], visibly dark brown inside the right 2F window in 05_ext) and ATO_Floor3_Main walnut furniture clear of the East 3F window ([-420.67, 57.95, Z=8.09]) so 0/287 panes are blocked out to 0.45 m."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "scope": "interior",
+      "severity": "critical",
+      "views": [
+        "11_int_f1_foyer_flagstone_stair.png",
+        "12_int_f1_living_inglenook.png",
+        "18_int_f2_oriel_study_lounge.png",
+        "20_int_f2_corridor.png",
+        "21_int_f3_ritual_chapter_hall.png",
+        "24_cutaway_f2_plan.png"
+      ],
+      "summary": "Solid 1F ceiling / 2F floor slab blocks the top of the grand oak staircase and a stair post pokes straight up through the middle of the 2F corridor floor; minor ceiling pinhole and wall seam.",
+      "details": [
+        "CRITICAL: Cut a proper stairwell opening through ATO_Floor1_Ceil and the 2F floor slab above the grand oak staircase (11_int currently shows a solid white ceiling capping the top of the stairs & paddles, and 24_cutaway shows a solid 2F floor over the stairwell), wrap the opening with a grounded oak 2F stairwell guardrail, and eliminate the stray wooden stair post poking straight up through the middle of the 2F corridor floor in 20_int_f2_corridor.png.",
+        "Seal the tiny bright daylight pinhole at the upper center-right wall-ceiling corner in 12_int_f1_living_inglenook.png, tighten the faint dark right-wall ceiling seam in 18_int, and close the tiny vertical slit on the far-right wall seam in 21_int."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "scope": "interior",
+      "severity": "moderate",
+      "views": [
+        "18_int_f2_oriel_study_lounge.png",
+        "21_int_f3_ritual_chapter_hall.png",
+        "24_cutaway_f2_plan.png"
+      ],
+      "summary": "Lectern overlaps bottom motto line of Ritual Hall banner, bare empty 2F SE corner room, and slightly dim 2F Oriel Study Lounge.",
+      "details": [
+        "Raise the Α Τ Ω / GAMMA OMICRON • PURDUE Ritual Hall banner ~20-25 cm in 21_int so the top of the lectern does not obscure the bottom motto line.",
+        "Furnish the empty bare SE corner room beside the 2F Bathroom (24_cutaway bottom-right) and slightly lift ambient warmth in 18_int_f2_oriel_study_lounge.png."
+      ]
+    }
+  ]
+}
