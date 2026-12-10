@@ -1,0 +1,50 @@
+{
+  "scenes": [
+    "Building_winifred_parker_hall"
+  ],
+  "collections": [
+    "Asset_winifred_parker_hall"
+  ],
+  "root_exists": true,
+  "root_loc": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "objects": 37,
+  "cameras": 0,
+  "camera_objects": 0,
+  "libraries": [],
+  "images_file": 21,
+  "images_unpacked": [],
+  "fonts": 0,
+  "asset_collection_objects": 37,
+  "objects_outside_asset_collection": [],
+  "mesh_bounds_local": {
+    "min": [
+      -53.2,
+      -39.932,
+      -0.04
+    ],
+    "max": [
+      8.25,
+      52.752,
+      21.26
+    ]
+  },
+  "mesh_objects": [
+    "PKRW_Exterior_Glazing",
+    "PKRW_Exterior_Roofs",
+    "PKRW_Exterior_Shell",
+    "PKRW_Interior_Drywall",
+    "PKRW_Interior_L1_Ceiling",
+    "PKRW_Interior_L1_Furnishings",
+    "PKRW_Interior_L1_Space",
+    "PKRW_Interior_L2_Ceiling",
+    "PKRW_Interior_L2_Space",
+    "PKRW_Interior_L3_Ceiling",
+    "PKRW_Interior_L3_Space",
+    "PKRW_Interior_L4_L5_Space",
+    "PKRW_Site_Context"
+  ]
+}
