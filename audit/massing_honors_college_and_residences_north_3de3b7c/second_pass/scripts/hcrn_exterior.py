@@ -171,35 +171,130 @@ def _add_roof_dormer(b_roof, b_glass, cu, cv, z_base, w=2.20, d=2.15, h=1.85, ya
         b_roof.pipe(loc(sx, hd - 0.03, z_base + 0.24), loc(sx, hd - 0.03, z_base + h - 0.18), 0.018, "bronze_dark", segs=6)
 
 
-def _add_angled_wing_roof(b_roof, b_glass, p_start, p_end, half_w, z_eave, z_ridge, side_dormer=1, dormer_ts=(0.36, 0.58, 0.80)):
-    """Pitched dark-slate roof following a 45-degree residential wing centerline (0/0 SAT!)."""
-    du, dv = p_end[0] - p_start[0], p_end[1] - p_start[1]
-    L = math.hypot(du, dv)
-    ux, uy = du / L, dv / L
-    nx, ny = -uy, ux  # Left perpendicular
-    hw = half_w + 0.36
-    # Ridge starts flush at p_start (mitered into horizontal arm) & hips back 4.2 m at outer chamfered end!
-    r0 = p_start
-    r1 = (p_end[0] - ux * 4.0, p_end[1] - uy * 4.0)
-    aL = (p_start[0] + nx * hw, p_start[1] + ny * hw, z_eave)
-    bL = (p_end[0] + nx * hw, p_end[1] + ny * hw, z_eave)
-    aR = (p_start[0] - nx * hw, p_start[1] - ny * hw, z_eave)
-    bR = (p_end[0] - nx * hw, p_end[1] - ny * hw, z_eave)
-    r0z = (r0[0], r0[1], z_ridge)
-    r1z = (r1[0], r1[1], z_ridge)
-    # Left slope, Right slope & Hip end triangle (back end joins cleanly inside horizontal wing roof -> 0/0 SAT!)
-    b_roof.face_uv([aL, bL, r1z, r0z], "slate_roof")
-    b_roof.face_uv([bR, aR, r0z, r1z], "slate_roof")
-    b_roof.face_uv([bL, bR, r1z], "slate_roof")
-    b_roof.pipe(r0z, r1z, 0.075, "bronze_dark", segs=6)
-    b_roof.pipe(bL, r1z, 0.06, "bronze_dark", segs=6)
-    b_roof.pipe(bR, r1z, 0.06, "bronze_dark", segs=6)
-    # Crisp 5th-floor attic dormers along outer slope (strictly clear of miter start & projecting SW hip pavilion!)
-    yaw_d = math.atan2(ny * side_dormer, nx * side_dormer) - math.pi * 0.5
-    for t in dormer_ts:
-        cu = p_start[0] + du * t + nx * side_dormer * (half_w * 0.72)
-        cv = p_start[1] + dv * t + ny * side_dormer * (half_w * 0.72)
-        _add_roof_dormer(b_roof, b_glass, cu, cv, z_eave + 0.68, w=2.1, d=2.1, h=1.80, yaw=yaw_d)
+def _roof_face(b_roof, pts, mat="slate_roof"):
+    """Emit a roof polygon guaranteed to have upward (+Z) outward normal."""
+    a, b, c = pts[0], pts[1], pts[2]
+    if (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0.0:
+        pts = list(reversed(pts))
+    b_roof.face_uv(pts, mat)
+
+
+def _sd_uv(s, d):
+    return (0.5 * (s + d), 0.5 * (s - d))
+
+
+def _build_mitered_wing_roofs(b_roof, b_glass):
+    """Exact GIS-polygon-matched pitched dark-slate roofs w/ uniform +0.42 m eaves & true 45-deg hip/valley miters!"""
+    SQ2 = math.sqrt(2.0)
+    ov = 0.42
+    ov_d = ov * SQ2
+    ze = Z_EAVE_WING + 0.08
+    zr = Z_RIDGE_WING
+
+    # Watertight dark-slate eave decks strictly inside GIS footprint directly under pitched eaves (0/0 SAT!)
+    b_roof.poly_slab(FOOTPRINT_UV[1:13], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
+    b_roof.poly_slab(FOOTPRINT_UV[13:31], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
+
+    # --- 1. NW 5-STORY WING (Horizontal E-W Arm + True 45-deg Mitered NW Arm + NW End Bay V06..V09!) ---
+    v_N, v_S, v_R = 37.98 + ov, 24.14 - ov, 31.06
+    d_out, d_in, d_R = -74.40 - ov_d, -54.86 + ov_d, -64.63
+    E_out = (v_N + d_out, v_N, ze)
+    E_in  = (v_S + d_in,  v_S, ze)
+    R_mit = (v_R + d_R,   v_R, zr)
+    s_end = -27.50 - ov_d
+    E_eo = (*_sd_uv(s_end, d_out), ze)
+    E_ei = (*_sd_uv(s_end, d_in),  ze)
+    R_end = (*_sd_uv(s_end + 5.8, d_R), zr)
+    # Main NW E-W slopes (u = -10.24..miter; exact shared miter edge E_out->R_mit & E_in->R_mit -> ZERO snouts!)
+    _roof_face(b_roof, [(-10.24, v_N, ze), E_out, R_mit, (-10.24, v_R, zr)])
+    _roof_face(b_roof, [E_in, (-10.24, v_S, ze), (-10.24, v_R, zr), R_mit])
+    # Main NW 45-deg slopes & end hip triangle (exact +0.42 m overhang along V04..V05, V05..V10 & V10..V11!)
+    _roof_face(b_roof, [E_out, E_eo, R_end, R_mit])
+    _roof_face(b_roof, [E_ei, E_in, R_mit, R_end])
+    _roof_face(b_roof, [E_eo, E_ei, R_end])
+    for pa, pb in [((-10.24, v_R, zr + 0.04), (R_mit[0], R_mit[1], zr + 0.04)),
+                   ((R_mit[0], R_mit[1], zr + 0.04), (R_end[0], R_end[1], zr + 0.04)),
+                   (E_out, R_mit), (E_eo, R_end), (E_ei, R_end)]:
+        b_roof.pipe(pa, pb, 0.068, "bronze_dark", segs=6)
+    # NW End Projecting Bay (V06..V09, exact +0.42 m uniform eave, ridge=20.15 m tucking into main NW hip!)
+    sb0, sb1 = -32.10 - ov_d, -26.50
+    db0, db1, dbm = -68.94 - ov_d, -57.16 + ov_d, -63.05
+    b0, b1 = (*_sd_uv(sb0, db0), ze), (*_sd_uv(sb0, db1), ze)
+    b2, b3 = (*_sd_uv(sb1, db1), ze), (*_sd_uv(sb1, db0), ze)
+    br0, br1 = (*_sd_uv(-30.2, dbm), 20.15), (*_sd_uv(-24.8, dbm), 20.15)
+    _roof_face(b_roof, [b0, b1, br0])
+    _roof_face(b_roof, [b1, b2, br1, br0])
+    _roof_face(b_roof, [b3, b0, br0, br1])
+    b_roof.pipe(br0, br1, 0.055, "bronze_dark", segs=6)
+    # NW Attic Dormers (E-W outer/inner + 45-deg outer/inner — 100% clear of miters & slopes!)
+    for du_d in (-31.8, -26.8, -21.8, -16.8):
+        _add_roof_dormer(b_roof, b_glass, du_d, 35.75, ze + 0.55, w=2.1, d=2.1, h=1.80, yaw=0.0)
+    for du_d in (-26.8, -20.6):
+        _add_roof_dormer(b_roof, b_glass, du_d, 26.25, ze + 0.55, w=2.1, d=2.1, h=1.80, yaw=math.pi)
+    for s_d in (-11.0, -18.5):
+        cu, cv = _sd_uv(s_d, d_R - 5.05 * SQ2)
+        _add_roof_dormer(b_roof, b_glass, cu, cv, ze + 0.62, w=2.1, d=2.1, h=1.80, yaw=math.pi * 0.25)
+    for s_d in (-13.0, -19.5):
+        cu, cv = _sd_uv(s_d, d_R + 5.05 * SQ2)
+        _add_roof_dormer(b_roof, b_glass, cu, cv, ze + 0.62, w=2.1, d=2.1, h=1.80, yaw=-math.pi * 0.75)
+
+    # --- 2. SW 5-STORY WING (Horizontal E-W Arm + True 45-deg Mitered SW Arm + End Bay V18..V21 + Side Bay V23..V26!) ---
+    v_N2, v_S2, v_R2 = -18.53 + ov, -32.35 - ov, -25.44
+    s_in2, s_out2, s_R2 = -49.25 + ov_d, -68.79 - ov_d, -59.02
+    E_out2 = (s_out2 - v_S2, v_S2, ze)
+    E_in2  = (s_in2  - v_N2, v_N2, ze)
+    R_mit2 = (s_R2   - v_R2, v_R2, zr)
+    d_end2 = -33.11 - ov_d
+    E_eo2 = (*_sd_uv(s_out2, d_end2), ze)
+    E_ei2 = (*_sd_uv(s_in2,  d_end2), ze)
+    R_end2 = (*_sd_uv(s_R2, d_end2 + 5.8), zr)
+    # Main SW E-W slopes terminate cleanly at East step-in (-13.48) w/ matching stepped link bridge (-13.48..-10.24)!
+    u_step = -13.90 + ov
+    _roof_face(b_roof, [(u_step, v_N2, ze), E_in2, R_mit2, (u_step, v_R2, zr)])
+    _roof_face(b_roof, [E_out2, (u_step, v_S2, ze), (u_step, v_R2, zr), R_mit2])
+    _roof_face(b_roof, [(u_step, v_N2, ze), (u_step, v_S2, ze), (u_step, v_R2, zr)])
+    # Narrower SW stair-link pitched roof bridge (-13.90..-10.24, V13..V14=-21.56 to V29..V30=-29.37 + 0.42m eave!)
+    vl_n, vl_s = -21.56 + ov, -29.37 - ov
+    _roof_face(b_roof, [(-10.24, vl_n, ze), (-13.90, vl_n, ze), (-13.90, v_R2, zr - 1.1), (-10.24, v_R2, zr - 1.1)])
+    _roof_face(b_roof, [(-13.90, vl_s, ze), (-10.24, vl_s, ze), (-10.24, v_R2, zr - 1.1), (-13.90, v_R2, zr - 1.1)])
+    # Main SW 45-deg slopes & end hip triangle (exact +0.42 m overhang along V16..V17, V17..V22 & V22..V27!)
+    _roof_face(b_roof, [E_out2, E_eo2, R_end2, R_mit2])
+    _roof_face(b_roof, [E_ei2, E_in2, R_mit2, R_end2])
+    _roof_face(b_roof, [E_eo2, E_ei2, R_end2])
+    for pa, pb in [((u_step, v_R2, zr + 0.04), (R_mit2[0], R_mit2[1], zr + 0.04)),
+                   ((R_mit2[0], R_mit2[1], zr + 0.04), (R_end2[0], R_end2[1], zr + 0.04)),
+                   (E_out2, R_mit2), (E_eo2, R_end2), (E_ei2, R_end2)]:
+        b_roof.pipe(pa, pb, 0.068, "bronze_dark", segs=6)
+    # SW End Projecting Bay (V18..V21, exact +0.42 m uniform eave!)
+    de0, de1 = -37.71 - ov_d, -32.10
+    se0, se1, sem = -63.33 - ov_d, -51.55 + ov_d, -57.44
+    e0, e1 = (*_sd_uv(se0, de0), ze), (*_sd_uv(se1, de0), ze)
+    e2, e3 = (*_sd_uv(se1, de1), ze), (*_sd_uv(se0, de1), ze)
+    er0, er1 = (*_sd_uv(sem, -35.8), 20.15), (*_sd_uv(sem, -30.4), 20.15)
+    _roof_face(b_roof, [e0, e1, er0])
+    _roof_face(b_roof, [e1, e2, er1, er0])
+    _roof_face(b_roof, [e3, e0, er0, er1])
+    b_roof.pipe(er0, er1, 0.055, "bronze_dark", segs=6)
+    # SW Side Projecting Bay (V23..V26, EXACT +0.42 m uniform eave on ALL 3 exposed walls -> ZERO pagoda hat!)
+    ss0, ss1 = -75.82 - ov_d, -67.60
+    ds0, ds1 = -31.91 - ov_d, -18.40 + ov_d
+    p0, p1 = (*_sd_uv(ss0, ds0), ze), (*_sd_uv(ss0, ds1), ze)
+    p2, p3 = (*_sd_uv(ss1, ds1), ze), (*_sd_uv(ss1, ds0), ze)
+    pra, prb = (*_sd_uv(-70.6, -28.6), 20.10), (*_sd_uv(-70.6, -21.7), 20.10)
+    _roof_face(b_roof, [p0, p1, prb, pra])
+    _roof_face(b_roof, [p1, p2, prb])
+    _roof_face(b_roof, [p2, p3, pra, prb])
+    _roof_face(b_roof, [p3, p0, pra])
+    for pa, pb in [(pra, prb), (p0, pra), (p1, prb)]:
+        b_roof.pipe(pa, pb, 0.055, "bronze_dark", segs=6)
+    # SW Attic Dormers (E-W outer/inner + 45-deg courtyard slope -> 100% clear of SW Side Bay & miters!)
+    for du_d in (-31.8, -26.8, -21.8, -16.8):
+        _add_roof_dormer(b_roof, b_glass, du_d, -30.12, ze + 0.55, w=2.1, d=2.1, h=1.80, yaw=math.pi)
+    for du_d in (-26.8, -20.6):
+        _add_roof_dormer(b_roof, b_glass, du_d, -20.62, ze + 0.55, w=2.1, d=2.1, h=1.80, yaw=0.0)
+    for d_d in (-18.5, -26.0):
+        cu, cv = _sd_uv(s_R2 + 5.05 * SQ2, d_d)
+        _add_roof_dormer(b_roof, b_glass, cu, cv, ze + 0.62, w=2.1, d=2.1, h=1.80, yaw=-math.pi * 0.25)
 
 
 def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
@@ -360,37 +455,8 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
         _add_roof_dormer(b_roof, b_glass,  6.20, dv, Z_EAVE_SPINE + 1.85, w=2.8, d=2.4, h=2.05, yaw=-math.pi * 0.5)
         _add_roof_dormer(b_roof, b_glass, -6.20, dv, Z_EAVE_SPINE + 1.85, w=2.8, d=2.4, h=2.05, yaw= math.pi * 0.5)
 
-    # 2. NW & SW 5-Story Horizontal Wing Pitched Dark-Slate Roofs (16.90 -> 21.75 m + 4 attic dormers each, sv_03 exact!)
-    for (wv0, wv1, d_out, yaw_out, yaw_in) in [
-        (23.74, 38.40, 35.6, 0.0, math.pi),
-        (-32.75, -18.13, -30.0, math.pi, 0.0),
-    ]:
-        rvm = 0.5 * (wv0 + wv1)
-        b_roof.face_uv([(-36.44, wv0, Z_EAVE_WING), (-10.24, wv0, Z_EAVE_WING), (-10.24, rvm, Z_RIDGE_WING), (-36.44, rvm, Z_RIDGE_WING)], "slate_roof")
-        b_roof.face_uv([(-10.24, wv1, Z_EAVE_WING), (-36.44, wv1, Z_EAVE_WING), (-36.44, rvm, Z_RIDGE_WING), (-10.24, rvm, Z_RIDGE_WING)], "slate_roof")
-        b_roof.pipe((-36.44, rvm, Z_RIDGE_WING + 0.04), (-10.24, rvm, Z_RIDGE_WING + 0.04), 0.08, "bronze_dark", segs=6)
-        for du_d in (-32.8, -27.6, -22.4, -17.2):
-            _add_roof_dormer(b_roof, b_glass, du_d, d_out, Z_EAVE_WING + 0.55, w=2.1, d=2.1, h=1.80, yaw=yaw_out)
-        for du_d in (-28.5, -21.5):
-            v_in = wv0 + 2.8 if d_out > 0 else wv1 - 2.8
-            _add_roof_dormer(b_roof, b_glass, du_d, v_in, Z_EAVE_WING + 0.55, w=2.1, d=2.1, h=1.80, yaw=yaw_in)
-
-    # 3. Watertight Dark-Slate Eave Decks + Full-Coverage 45-Degree Angled Wing Pitched Dark-Slate Hip Roofs!
-    #    (Seals 100% of NW & SW GIS wing footprints -> ZERO exposed brick ledges or roofless SW bay!)
-    b_roof.poly_slab(FOOTPRINT_UV[1:13], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
-    b_roof.poly_slab(FOOTPRINT_UV[13:31], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
-    _add_angled_wing_roof(b_roof, b_glass, (-32.2, 31.07), (-49.6, 13.67), 7.55, Z_EAVE_WING + 0.08, Z_RIDGE_WING, side_dormer=-1, dormer_ts=(0.36, 0.58, 0.80))
-    _add_angled_wing_roof(b_roof, b_glass, (-32.2, -25.44), (-49.6, -8.04), 7.55, Z_EAVE_WING + 0.08, Z_RIDGE_WING, side_dormer=1, dormer_ts=(0.28, 0.82))
-    # Proper 4-slope Pitched Dark-Slate Hip Roof Pavilion crowning the SW projecting bay (V23..V26, 16.98 -> 20.60 m)!
-    ca_sw, sa_sw = math.cos(-math.pi * 0.25), math.sin(-math.pi * 0.25)
-    def sw_loc(lu, lv, z): return (-48.7 + lu * ca_sw - lv * sa_sw, -23.6 + lu * sa_sw + lv * ca_sw, z)
-    c0, c1, c2, c3 = sw_loc(-3.6, -5.4, Z_EAVE_WING + 0.08), sw_loc(3.6, -5.4, Z_EAVE_WING + 0.08), sw_loc(3.6, 5.4, Z_EAVE_WING + 0.08), sw_loc(-3.6, 5.4, Z_EAVE_WING + 0.08)
-    p_ra, p_rb = sw_loc(0.0, -2.0, 20.60), sw_loc(0.0, 2.0, 20.60)
-    b_roof.face_uv([c0, c1, p_ra], "slate_roof")
-    b_roof.face_uv([c1, c2, p_rb, p_ra], "slate_roof")
-    b_roof.face_uv([c2, c3, p_rb], "slate_roof")
-    b_roof.face_uv([c3, c0, p_ra, p_rb], "slate_roof")
-    b_roof.pipe(p_ra, p_rb, 0.065, "bronze_dark", segs=6)
+    # 2. Exact GIS-Polygon-Matched 5-Story NW & SW Mitered Dark-Slate Wing Roofs (uniform +0.42 m eaves!)
+    _build_mitered_wing_roofs(b_roof, b_glass)
 
     # -----------------------------------------------------------------------
     # CONTEXT DESIGN CIRCULAR COLLEGIATE COURTYARD & PURDUE STREETSCAPE!
