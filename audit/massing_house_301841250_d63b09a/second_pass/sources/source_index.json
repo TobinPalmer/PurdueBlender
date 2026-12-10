@@ -1,6 +1,6 @@
 {
   "building_id": "massing_house_301841250_d63b09a",
-  "count": 18,
+  "count": 26,
   "sources": [
     {
       "file": "esri_z19_sigep_context.jpg",
@@ -91,6 +91,142 @@
       "file": "ndhm_sigep_heatmap.png",
       "bytes": 10046,
       "sha256": "15b77ca0119961c2ad5312fd988207f2e99410a1dd41720990cf654b60ee5e48"
+    },
+    {
+      "file": "gsv_07_se_alley_south_tail_2017-08_wide.jpg",
+      "bytes": 140125,
+      "sha256": "6b68f59b480641036a4ae055e853a89cfa2f2489a60d86ed52117a9332d73b77",
+      "panoid": "B8ktzD5LMSv1Mc4z5vNelg",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.4,
+        369.3
+      ],
+      "yaw_deg": 314.1,
+      "fov_deg": 90,
+      "pitch_deg_approx": -16,
+      "description": "SE alley looking NW at south tail + chimney + south addition",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=B8ktzD5LMSv1Mc4z5vNelg&cb_client=maps_sv.tactile&w=1200&h=800&yaw=314.1&pitch=-16&thumbfov=90",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_07_se_alley_south_tail_2017-08_zoom.jpg",
+      "bytes": 131524,
+      "sha256": "d73fe840d4ddb534f7e31d00a1ade6be9fc930877e86d0a54ccee0c2616305e8",
+      "panoid": "B8ktzD5LMSv1Mc4z5vNelg",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.4,
+        369.3
+      ],
+      "yaw_deg": 314.1,
+      "fov_deg": 60,
+      "pitch_deg_approx": -14,
+      "description": "SE alley looking NW at south tail + chimney + south addition",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=B8ktzD5LMSv1Mc4z5vNelg&cb_client=maps_sv.tactile&w=1200&h=800&yaw=314.1&pitch=-14&thumbfov=60",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_08_east_alley_se_corner_2017-08_wide.jpg",
+      "bytes": 144785,
+      "sha256": "35927c2a176181b5bb97f19b35b3b8f939eee7441712c2e99c942dadfa72e4c9",
+      "panoid": "HpRVoXMjbyJhAVj2Gz4QfQ",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.6,
+        379.6
+      ],
+      "yaw_deg": 293.5,
+      "fov_deg": 90,
+      "pitch_deg_approx": -16,
+      "description": "East alley looking WNW at SE bump-out / south addition",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=HpRVoXMjbyJhAVj2Gz4QfQ&cb_client=maps_sv.tactile&w=1200&h=800&yaw=293.5&pitch=-16&thumbfov=90",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_08_east_alley_se_corner_2017-08_zoom.jpg",
+      "bytes": 134719,
+      "sha256": "a32bd4bf1f294bd52645c806534b6cbaec3a4082ca6ee70db5df411cd3707bf4",
+      "panoid": "HpRVoXMjbyJhAVj2Gz4QfQ",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.6,
+        379.6
+      ],
+      "yaw_deg": 293.5,
+      "fov_deg": 60,
+      "pitch_deg_approx": -14,
+      "description": "East alley looking WNW at SE bump-out / south addition",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=HpRVoXMjbyJhAVj2Gz4QfQ&cb_client=maps_sv.tactile&w=1200&h=800&yaw=293.5&pitch=-14&thumbfov=60",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_09_east_alley_south_addition_2017-08_wide.jpg",
+      "bytes": 127475,
+      "sha256": "0ac957e97a38218953705254769338682259c241044df3ba7256e472739cf1f8",
+      "panoid": "Up8xKt83cpJG7O24AJiccg",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.2,
+        390.3
+      ],
+      "yaw_deg": 263.7,
+      "fov_deg": 90,
+      "pitch_deg_approx": -16,
+      "description": "East alley looking W at south addition east face + standing-seam roof",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Up8xKt83cpJG7O24AJiccg&cb_client=maps_sv.tactile&w=1200&h=800&yaw=263.7&pitch=-16&thumbfov=90",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_09_east_alley_south_addition_2017-08_zoom.jpg",
+      "bytes": 123495,
+      "sha256": "566a502434a89b7b8ac0721b17e66b951c25a9d2d5140b02a185ef38da9e4c78",
+      "panoid": "Up8xKt83cpJG7O24AJiccg",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.2,
+        390.3
+      ],
+      "yaw_deg": 263.7,
+      "fov_deg": 60,
+      "pitch_deg_approx": -14,
+      "description": "East alley looking W at south addition east face + standing-seam roof",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Up8xKt83cpJG7O24AJiccg&cb_client=maps_sv.tactile&w=1200&h=800&yaw=263.7&pitch=-14&thumbfov=60",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_10_east_alley_main_east_2017-08_wide.jpg",
+      "bytes": 132482,
+      "sha256": "599c01c56799eb5a38d7db9b588288cdfc336c6c2cec52cb6ffa0b555759e09f",
+      "panoid": "V0mRI_0HuMttjOKZBNjVag",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.9,
+        408.1
+      ],
+      "yaw_deg": 258.3,
+      "fov_deg": 90,
+      "pitch_deg_approx": -16,
+      "description": "East alley looking W at 3-storey east block + main east wall",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=V0mRI_0HuMttjOKZBNjVag&cb_client=maps_sv.tactile&w=1200&h=800&yaw=258.3&pitch=-16&thumbfov=90",
+      "added_in": "r02"
+    },
+    {
+      "file": "gsv_10_east_alley_main_east_2017-08_zoom.jpg",
+      "bytes": 125823,
+      "sha256": "d6e342c2a13d11bc6d7af9309cb5187137b153d33aa1f7c667d3358b419de3dd",
+      "panoid": "V0mRI_0HuMttjOKZBNjVag",
+      "capture": "2017-08",
+      "world_xy": [
+        -306.9,
+        408.1
+      ],
+      "yaw_deg": 258.3,
+      "fov_deg": 60,
+      "pitch_deg_approx": -14,
+      "description": "East alley looking W at 3-storey east block + main east wall",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=V0mRI_0HuMttjOKZBNjVag&cb_client=maps_sv.tactile&w=1200&h=800&yaw=258.3&pitch=-14&thumbfov=60",
+      "added_in": "r02"
     }
   ]
 }
