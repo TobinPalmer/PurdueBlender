@@ -1,0 +1,139 @@
+{
+  "building_id": "life_science_plant_and_soils_laboratory",
+  "building_name": "Life Science Plant and Soils Laboratory (LSPS)",
+  "rank": 106,
+  "revision": "r01",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T22:32:00Z",
+  "asset_path": "modular/buildings/life_science_plant_and_soils_laboratory.blend",
+  "asset_sha256": "2b04094034e69452abe1e5e6fa16dbc4e958ac6b8baf5548acdf5d49a01566f2",
+  "score": 8.85,
+  "exterior_score": 9.65,
+  "interior_score": 8.85,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 9.8,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 9.2,
+    "interior_spatial_program_and_layout": 9.5,
+    "interior_materials_lighting_and_furnishings": 8.5,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 8.85,
+    "accepted": false,
+    "spaces_verified": [
+      "1F West Entry Lobby & Soil Core Display (int_01)",
+      "1F Room 101 Plant & Pest Diagnostic Laboratory (int_02)",
+      "1F Agronomy Forced-Air Sample Drying Suite — 15 Dryers (int_03)",
+      "1F Soil Grinding Lab — 4 Grinders & Cyclone Arresters (int_04)",
+      "1F East Soil Chemistry & ICP-OES Wet Lab (int_05)",
+      "1F South Greenhouse Headhouse Connector (int_06)",
+      "1F 4-Wall Subway-Tiled ADA Restroom (int_07)",
+      "2F Plant Genetics & Molecular Biology Lab (int_08)",
+      "2F Controlled-Environment Conviron Plant Growth Chambers (int_09)",
+      "2F Agronomy Seminar Room (int_10)",
+      "2F Faculty Research Offices (int_11)",
+      "Basement Climate-Controlled Germplasm & Seed Vault (int_12)",
+      "1F, 2F & Basement Plan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "FAIL",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "minor",
+      "scope": "exterior",
+      "views": ["ext_04_south_ribbon.png", "ext_07_ne_bridge.png", "ext_10_west_portal_cu.png"],
+      "summary": "Cropped ext_04/ext_07 framing and plain green box utility transformers in ext_10.",
+      "details": [
+        "Pull ext_04_south_ribbon.png back ~12% so both West and East ends of the 62 m South elevation fit uncropped with clean margins, and nudge ext_07_ne_bridge.png slightly left/back so the far-left East service bay isn't clipped.",
+        "Articulate the 2 green pad-mounted utility transformers in the ext_10_west_portal_cu.png foreground with recessed front cabinet door seams, handles/latches, cooling fins, and beveled top lids."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "scope": "interior",
+      "views": ["int_01_west_lobby.png", "int_03_sample_dryers.png", "int_05_soil_chem_lab.png", "int_07_ada_bath_1f.png", "int_10_seminar_room_2f.png"],
+      "summary": "Floating toilet tank in int_07, clipped directory text & blank display case base in int_01, and minor lab prop/chart polish.",
+      "details": [
+        "Fix the floating white rectangular toilet tank hovering ~25 cm above the toilet bowl in int_07_ada_bath_1f.png (either seat the tank flush onto the rear bowl rim or use a commercial chrome Sloan flushometer behind the bowl), add a brushed-stainless waste bin beneath the wall towel dispenser, and add a visible ceiling light fixture.",
+        "Pad the right margin of the 'LIFE SCIENCE PLANT & SOILS LAB (LSPS)' Lobby Directory texture (int_01) so lines 2, 5, 7, and 8 do not clip against the right gold border, and articulate the lower base of the left brown Soil Core Display Case with recessed walnut panels & dark toe-kick.",
+        "Add a framed 'FORCED-AIR SAMPLE DRYING PROTOCOL' sign on the large blank back wall + caster wheels under the center cart in int_03.",
+        "Detail the plain white ICP-OES spectrometer box in int_05 with an autosampler vial rack, sample intake arm, and dark LED status panel, and slightly lower the tallest bar in 'ROOT BIOMASS vs. SOIL NITROGEN' (int_10) so it clears the chart header cleanly."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_01_nw_hero.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_02_west_entry.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_03_sw_hero.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_04_south_ribbon.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_05_se_hero.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_06_east_service.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_07_ne_bridge.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_08_aerial_sw.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_09_aerial_ne.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/ext_10_west_portal_cu.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_01_west_lobby.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_02_ppdl_rm101.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_03_sample_dryers.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_04_soil_grinders.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_05_soil_chem_lab.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_06_greenhouse_link.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_07_ada_bath_1f.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_08_genetics_lab_2f.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_09_growth_chambers.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_10_seminar_room_2f.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_11_faculty_office_2f.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/int_12_seed_vault_b.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/plan_01_l1_cutaway.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/plan_02_l2_cutaway.png",
+    "audit/life_science_plant_and_soils_laboratory/second_pass/r01/plan_03_basement_cutaway.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 2016900,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Scene",
+      "collection": "Asset_life_science_plant_and_soils_laboratory",
+      "root": "AssetRoot_life_science_plant_and_soils_laboratory",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 21,
+      "meshes": 4,
+      "verts": 102376,
+      "faces": 34909,
+      "nans": 0,
+      "lights": 16,
+      "bad_lights": 0,
+      "packed_images": 21,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "sat_intra_overlaps": 0,
+      "sat_inter_overlaps": 0,
+      "exterior_glazing_total": 430,
+      "exterior_glazing_blocked": 0
+    }
+  },
+  "recommended_gallery_renders": []
+}
