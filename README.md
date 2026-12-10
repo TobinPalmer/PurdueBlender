@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **133 / 232 buildings verified 10/10 (99 remaining).** Tobin: **107 / 143** (36 remaining, incl. user-handled R1 WALC). Tobin Mac: **22 / 48** (26 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **134 / 232 buildings verified 10/10 (98 remaining).** Tobin: **108 / 143** (35 remaining, incl. user-handled R1 WALC). Tobin Mac: **22 / 48** (26 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **107** | **36** | 74.8% |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **108** | **35** | 75.5% |
 | **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **22** | **26** | 45.8% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **133** | **99** | **57.3%** |
+| **All campus buildings** | **232** | **134** | **98** | **57.8%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -171,7 +171,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/shealy_frances_m_residence_hall_a210e50.blend) | Tobin | **[10.0/10 (r03)](audit/shealy_frances_m_residence_hall_a210e50/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/shealy_frances_m_residence_hall_a210e50/) |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | Remaining |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | **[10.0/10 (r02)](audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/latino_cultural_center_lcc_9cc71b3/) |
-| 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | Remaining |
+| 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | In progress |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | **[10.0/10 (r04)](audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/duhme_ophelia_residence_hall_1bb4e9c/) |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | Remaining |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/france_a_c_rdova_recreational_sports_center_ae69df0/) |
@@ -256,13 +256,13 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | In progress |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | [10.0/10 ext · 8.35/10 int (r01)](audit/massing_house_301841256_1cc7641/second_pass/review_r01/result.json) |
 | 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin Mac | [7.9/10 ext · 7.4/10 int (r01)](audit/massing_house_301841610_b6ad6ed/second_pass/review_r01/result.json) |
-| 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | [9.1/10 ext · 8.55/10 int (r01)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r01/result.json) |
+| 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_the_pete_dye_clubhouse_a3a9641/) |
 | 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | Remaining |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | [7.8/10 ext · 5.8/10 int (r01)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r01/result.json) |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | Remaining |
-| 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | In progress |
+| 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | [10.0/10 ext · 8.55/10 int (r01)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r01/result.json) |
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | Remaining |
-| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | In progress |
+| 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | [9.15/10 ext · 8.15/10 int (r01)](audit/massing_joyful_journeys_abaf5c3/second_pass/review_r01/result.json) |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | Remaining |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | Remaining |
 | 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | Remaining |
