@@ -192,24 +192,44 @@ def _draw_text_vertical_rotated_cw(arr: np.ndarray, text: str, cx: float, y_top:
         y_cur -= step * 1.15
 
 
+_LOWER_GLYPHS = {
+    "c": [((0.88, 0.72), (0.62, 0.88)), ((0.62, 0.88), (0.28, 0.88)), ((0.28, 0.88), (0.06, 0.64)),
+          ((0.06, 0.64), (0.06, 0.24)), ((0.06, 0.24), (0.28, 0.02)), ((0.28, 0.02), (0.64, 0.02)), ((0.64, 0.02), (0.88, 0.18))],
+    "o": [((0.28, 0.88), (0.72, 0.88)), ((0.72, 0.88), (0.94, 0.64)), ((0.94, 0.64), (0.94, 0.24)),
+          ((0.94, 0.24), (0.72, 0.02)), ((0.72, 0.02), (0.28, 0.02)), ((0.28, 0.02), (0.06, 0.24)),
+          ((0.06, 0.24), (0.06, 0.64)), ((0.06, 0.64), (0.28, 0.88))],
+    "n": [((0.08, 0.00), (0.08, 0.88)), ((0.08, 0.66), (0.34, 0.88)), ((0.34, 0.88), (0.68, 0.88)),
+          ((0.68, 0.88), (0.92, 0.64)), ((0.92, 0.64), (0.92, 0.00))],
+    "v": [((0.06, 0.88), (0.50, 0.00)), ((0.50, 0.00), (0.94, 0.88))],
+    "e": [((0.08, 0.46), (0.92, 0.46)), ((0.92, 0.46), (0.92, 0.66)), ((0.92, 0.66), (0.70, 0.88)),
+          ((0.70, 0.88), (0.28, 0.88)), ((0.28, 0.88), (0.06, 0.64)), ((0.06, 0.64), (0.06, 0.24)),
+          ((0.06, 0.24), (0.28, 0.02)), ((0.28, 0.02), (0.72, 0.02)), ((0.72, 0.02), (0.90, 0.14))],
+    "r": [((0.12, 0.00), (0.12, 0.88)), ((0.12, 0.62), (0.40, 0.86)), ((0.40, 0.86), (0.86, 0.86))],
+    "g": [((0.90, 0.88), (0.90, -0.22)), ((0.90, -0.22), (0.66, -0.40)), ((0.66, -0.40), (0.22, -0.40)),
+          ((0.90, 0.66), (0.68, 0.86)), ((0.68, 0.86), (0.28, 0.86)), ((0.28, 0.86), (0.08, 0.64)),
+          ((0.08, 0.64), (0.08, 0.24)), ((0.08, 0.24), (0.28, 0.02)), ((0.28, 0.02), (0.68, 0.02)), ((0.68, 0.02), (0.90, 0.24))],
+}
+
+
 def _draw_text_vertical_rotated_ccw(arr: np.ndarray, text: str, cx: float, y_bot: float, y_top: float,
-                                    ch_h: float, stroke: float, color):
-    """Draw 90°-CCW vertical text reading bottom-to-top (exact match to freestanding 'convergence' monument!)."""
+                                    ch_h: float, stroke: float, color, lowercase: bool = False):
+    """Draw 90°-CCW vertical text reading bottom-to-top (exact match to freestanding lowercase 'convergence' monument!)."""
     n = len(text)
     if n == 0:
         return
-    step = (y_top - y_bot) / (n * 1.15)
-    ch_w = step * 0.84
+    step = (y_top - y_bot) / (n * 1.12)
+    ch_w = step * 0.82
     y_cur = y_bot + step * 0.5
-    for ch in text.upper():
-        for (ax, ay), (bx, by) in _GLYPHS.get(ch, []):
+    for ch in text:
+        segs = _LOWER_GLYPHS.get(ch.lower()) if (lowercase and ch.lower() in _LOWER_GLYPHS) else _GLYPHS.get(ch.upper(), [])
+        for (ax, ay), (bx, by) in segs:
             # Rotate glyph 90 deg CCW: local x -> +Y (upward), local y -> -X (leftward)
             px0 = cx - (ay - 0.5) * ch_h
             py0 = y_cur + (ax - 0.5) * ch_w
             px1 = cx - (by - 0.5) * ch_h
             py1 = y_cur + (bx - 0.5) * ch_w
             _draw_segment(arr, px0, py0, px1, py1, stroke, color)
-        y_cur += step * 1.15
+        y_cur += step * 1.12
 
 
 def generate_all_textures() -> dict:
@@ -259,17 +279,22 @@ def generate_all_textures() -> dict:
         arr_acm[:, gx:gx+3, :3] *= 0.42
     tex["acm_silver"] = _pack_rgba_image("CONV_Tex_ACM_Silver", arr_acm)
 
-    # 3. Perforated Architectural Metal Mesh Screen (Connector Notch L2-L5 & NW Tower Backing)
+    # 3. Translucent Perforated Architectural Metal Veil Screen (Connector Notch L2-L5 & NW Tower Backing — F04!)
     arr_pf = np.ones((512, 512, 4), dtype=np.float32)
-    arr_pf[:, :, 0] = 0.70; arr_pf[:, :, 1] = 0.72; arr_pf[:, :, 2] = 0.75
+    arr_pf[:, :, 0] = 0.82; arr_pf[:, :, 1] = 0.84; arr_pf[:, :, 2] = 0.87
     yy, xx = np.mgrid[0:512, 0:512]
-    # Fine perforation dot grid + crisp structural subframe mullions
-    dot = ((xx % 8 - 4) ** 2 + (yy % 8 - 4) ** 2) < 5.0
-    arr_pf[dot, :3] *= 0.62
-    for gy in range(0, 512, 128):
-        arr_pf[gy:gy+5, :, :3] = [0.84, 0.86, 0.88]
-    for gx in range(0, 512, 128):
-        arr_pf[:, gx:gx+5, :3] = [0.84, 0.86, 0.88]
+    # Crisp micro-perforation holes with true alpha transparency (alpha=0.28 in holes, 0.96 on metal ribs -> authentic sunlit veil!)
+    dot = ((xx % 8 - 4) ** 2 + (yy % 8 - 4) ** 2) < 6.2
+    arr_pf[dot, :3] *= 0.58
+    arr_pf[dot, 3] = 0.22
+    arr_pf[~dot, 3] = 0.94
+    # Crisp horizontal & vertical panel edge borders (100% opaque white-silver aluminum subframe!)
+    for gy in (0, 256, 506):
+        arr_pf[gy:min(512, gy+7), :, :3] = [0.88, 0.90, 0.92]
+        arr_pf[gy:min(512, gy+7), :, 3] = 1.0
+    for gx in (0, 256, 506):
+        arr_pf[:, gx:min(512, gx+7), :3] = [0.88, 0.90, 0.92]
+        arr_pf[:, gx:min(512, gx+7), 3] = 1.0
     tex["perf_screen"] = _pack_rgba_image("CONV_Tex_Perf_Screen", arr_pf)
 
     # 4. Warm Russet-Brown Architectural Brick (L1 Piers — matching sv_01..05 & official_cso_convergence_03!)
@@ -374,22 +399,22 @@ def generate_all_textures() -> dict:
     _draw_text_vertical_rotated_cw(arr_dp, "DISCOVERY PARK DISTRICT", 258, 1986, 76, 185, 11.5, (0.98, 0.98, 0.99))
     tex["sign_dpd_tower"] = _pack_rgba_image("CONV_Sign_DiscoveryPark_Tower", arr_dp)
 
-    # 11. SIGNAGE #2: Freestanding Monument Front Charcoal Panel ("101 Foundry Drive" + Tenant Directory!)
+    # 11. SIGNAGE #2: Freestanding Monument Front High-Contrast Charcoal Panel ("101 FOUNDRY DRIVE" + Tenant Directory — F05!)
     arr_mf = np.ones((1024, 512, 4), dtype=np.float32)
-    arr_mf[:, :, :3] = [0.16, 0.17, 0.19]
-    arr_mf[24:1000, 24:488, :3] = [0.18, 0.19, 0.22]
-    _draw_text_centered(arr_mf, "101 FOUNDRY DRIVE", 900, 34, 21, 5, 3.0, (0.95, 0.96, 0.97))
-    arr_mf[850:854, 48:464, :3] = [0.75, 0.62, 0.30]  # Purdue gold accent rule
+    arr_mf[:, :, :3] = [0.09, 0.10, 0.11]
+    arr_mf[20:1004, 20:492, :3] = [0.11, 0.12, 0.14]
+    _draw_text_centered(arr_mf, "101 FOUNDRY DRIVE", 900, 36, 20, 5, 3.6, (0.98, 0.99, 1.00))
+    arr_mf[846:852, 44:468, :3] = [0.82, 0.67, 0.28]  # Purdue gold accent rule
     for iy, lbl in [(740, "PURDUE FOUNDRY"), (640, "PURDUE INNOVATES"), (540, "CARR WORKPLACES"),
                     (440, "DISCOVERY PARK"), (340, "BAYER   BECKS")]:
-        _draw_text_centered(arr_mf, lbl, iy, 24, 15, 4, 2.2, (0.86, 0.88, 0.90))
+        _draw_text_centered(arr_mf, lbl, iy, 26, 15, 4, 2.8, (0.94, 0.95, 0.97))
     tex["sign_monument_front"] = _pack_rgba_image("CONV_Sign_Monument_Front", arr_mf)
 
-    # 12. SIGNAGE #3: Freestanding Monument Pale-Silver Vertical "CONVERGENCE" Panel (exact match to purdue_2021_exterior!)
+    # 12. SIGNAGE #3: Freestanding Monument Silver Vertical Lowercase "convergence" Panel (exact match to purdue_2021_exterior — F05!)
     arr_mv = np.ones((1024, 256, 4), dtype=np.float32)
-    arr_mv[:, :, :3] = [0.76, 0.78, 0.80]
-    _draw_text_vertical_rotated_ccw(arr_mv, "CONVERGENCE", 136, 110, 860, 74, 6.2, (0.35, 0.37, 0.40))
-    _draw_text_vertical_rotated_ccw(arr_mv, "CONVERGENCE", 128, 114, 864, 74, 5.4, (0.98, 0.99, 1.00))
+    arr_mv[:, :, :3] = [0.74, 0.76, 0.78]
+    # Crisp upward-reading dark charcoal lowercase 'convergence' on pale silver (high contrast under bright sun!)
+    _draw_text_vertical_rotated_ccw(arr_mv, "convergence", 132, 95, 920, 82, 7.2, (0.14, 0.15, 0.17), lowercase=True)
     tex["sign_monument_vert"] = _pack_rgba_image("CONV_Sign_Monument_Vert", arr_mv)
 
     # 13. SIGNAGE #4: Atrium White Fluted Reception Desk Fascia ("CONVERGENCE" in brushed gold — exact CSO photo!)
@@ -419,12 +444,52 @@ def generate_all_textures() -> dict:
             arr_a[110:220, 220:420, :3] = [0.22, 0.44, 0.48]
             _draw_text_centered(arr_a, "DISCOVERY PARK", 70, 26, 17, 5, 2.4, (0.10, 0.10, 0.12))
         else:
-            arr_a[28:292, 28:484, :3] = [0.85, 0.83, 0.78]
-            arr_a[40:280, 50:220, :3] = [0.68, 0.24, 0.16]
-            arr_a[80:260, 190:360, :3] = [0.14, 0.16, 0.20]
-            arr_a[60:240, 320:460, :3] = [0.82, 0.64, 0.20]
-            _draw_text_centered(arr_a, "PURDUE FOUNDRY", 250, 22, 14, 4, 2.0, (0.95, 0.95, 0.94))
+            # Clean centered Purdue Foundry art panel with generous margins (0 text clipping — F03!)
+            arr_a[24:296, 24:488, :3] = [0.12, 0.14, 0.18]
+            arr_a[40:215, 46:196, :3] = [0.72, 0.25, 0.16]
+            arr_a[55:215, 196:336, :3] = [0.20, 0.44, 0.48]
+            arr_a[40:215, 336:466, :3] = [0.82, 0.64, 0.22]
+            arr_a[226:232, 46:466, :3] = [0.84, 0.68, 0.26]
+            _draw_text_centered(arr_a, "PURDUE FOUNDRY", 262, 22, 13, 4.5, 2.2, (0.96, 0.96, 0.95))
         tex[f"art_{k_a}"] = _pack_rgba_image(f"CONV_Art_Canvas_{k_a}", arr_a)
+
+    # 16. SIGNAGE #6: Foundry Cafe Dark Menu Board (F03!)
+    arr_mn = np.ones((384, 512, 4), dtype=np.float32)
+    arr_mn[:, :, :3] = [0.08, 0.09, 0.10]
+    arr_mn[16:368, 16:496, :3] = [0.11, 0.12, 0.13]
+    _draw_text_centered(arr_mn, "FOUNDRY CAFE", 322, 26, 16, 4.5, 2.6, (0.86, 0.70, 0.28))
+    arr_mn[296:300, 48:464, :3] = [0.82, 0.66, 0.26]
+    for iy, lbl in [(254, "ESPRESSO  LATTE"), (204, "COLD BREW  TEA"), (154, "CROISSANT  MUFFIN"), (104, "PANINI  SALAD")]:
+        _draw_text_centered(arr_mn, lbl, iy, 18, 11, 3.5, 1.8, (0.92, 0.93, 0.94))
+    tex["sign_cafe_menu"] = _pack_rgba_image("CONV_Sign_Cafe_Menu", arr_mn)
+
+    # 17. SIGNAGE #7: East Kohler Backup Generator Decal Plaque (F06!)
+    arr_kh = np.ones((160, 512, 4), dtype=np.float32)
+    arr_kh[:, :, :3] = [0.12, 0.14, 0.18]
+    arr_kh[12:148, 12:500, :3] = [0.15, 0.17, 0.22]
+    _draw_text_centered(arr_kh, "KOHLER", 94, 56, 36, 12, 5.2, (0.96, 0.97, 0.98))
+    _draw_text_centered(arr_kh, "POWER SYSTEMS", 32, 16, 10, 4, 1.6, (0.84, 0.74, 0.42))
+    tex["sign_kohler"] = _pack_rgba_image("CONV_Sign_Kohler", arr_kh)
+
+    # 18. SIGNAGE #8 & #9: Men's & Women's ADA Tactile Restroom Wall Plaques (F07!)
+    for tag, lbl in [("ada_men", "MEN"), ("ada_women", "WOMEN")]:
+        arr_ad = np.ones((256, 256, 4), dtype=np.float32)
+        arr_ad[:, :, :3] = [0.13, 0.15, 0.18]
+        arr_ad[12:244, 12:244, :3] = [0.17, 0.20, 0.24]
+        # Crisp white minimalist pictogram figure (head + torso)
+        yy, xx = np.mgrid[0:256, 0:256]
+        head = ((xx - 128) ** 2 + (yy - 196) ** 2) < 15 ** 2
+        arr_ad[head, :3] = [0.95, 0.96, 0.97]
+        if tag == "ada_men":
+            arr_ad[112:176, 110:146, :3] = [0.95, 0.96, 0.97]
+            arr_ad[130:174, 96:160, :3] = [0.95, 0.96, 0.97]
+        else:
+            # Classic A-line silhouette
+            for row in range(112, 176):
+                hw = int(16 + (176 - row) * 0.34)
+                arr_ad[row, 128 - hw:128 + hw, :3] = [0.95, 0.96, 0.97]
+        _draw_text_centered(arr_ad, lbl, 56, 32, 22, 6, 3.2, (0.96, 0.97, 0.98))
+        tex[tag] = _pack_rgba_image(f"CONV_Sign_{tag.upper()}", arr_ad)
 
     return tex
 
@@ -518,6 +583,29 @@ def _make_arch_glass(name: str, tint=(0.76, 0.85, 0.88), refl_tint=(0.72, 0.82, 
     return mat
 
 
+def _make_perf_screen_mat(name: str, img) -> bpy.types.Material:
+    """True translucent perforated architectural aluminum screen shader (Principled + Transparent via dot-grid Alpha -> F04!)."""
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.34
+    bsdf.inputs["Metallic"].default_value = 0.42
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.6, 1.6, 1.0)
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = img
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], ti.inputs["Vector"])
+    nt.links.new(ti.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(ti.outputs["Alpha"], bsdf.inputs["Alpha"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
 def build_materials(tex: dict) -> dict:
     m = {}
     # Exterior cladding & metals
@@ -529,8 +617,7 @@ def build_materials(tex: dict) -> dict:
                                 img=tex["acm_silver"], uv_scale=(0.22, 0.22))
     m["acm_white"] = _make_pbr("CONV_ACM_White_Portal", (0.89, 0.90, 0.91), rough=0.28, metal=0.14,
                                noise_scale=12.0, noise_str=0.04, bump_str=0.06)
-    m["perf_screen"] = _make_pbr("CONV_Perf_Metal_Screen", (0.72, 0.74, 0.77), rough=0.36, metal=0.45,
-                                 img=tex["perf_screen"], uv_scale=(0.45, 0.45))
+    m["perf_screen"] = _make_perf_screen_mat("CONV_Perf_Metal_Screen", tex["perf_screen"])
     m["brick"] = _make_pbr("CONV_Warm_Russet_Brick", (0.36, 0.17, 0.12), rough=0.82, metal=0.0,
                            img=tex["brick"], bump_img=tex["brick_bump"], bump_str=0.55, uv_scale=(0.55, 0.55))
     m["limestone"] = _make_pbr("CONV_Limestone_Plinth", (0.76, 0.74, 0.69), rough=0.72, noise_scale=10.0, noise_str=0.08, bump_str=0.20)
@@ -540,7 +627,8 @@ def build_materials(tex: dict) -> dict:
                               noise_scale=16.0, noise_str=0.04, bump_str=0.04)
     m["roof_tpo"] = _make_pbr("CONV_Roof_White_TPO", (0.74, 0.75, 0.74), rough=0.78, noise_scale=6.0, noise_str=0.08, bump_str=0.14)
     m["hvac_metal"] = _make_pbr("CONV_HVAC_Galv_Metal", (0.52, 0.54, 0.56), rough=0.42, metal=0.72, noise_scale=20.0, noise_str=0.08)
-    m["kohler_tan"] = _make_pbr("CONV_Kohler_Generator_Tan", (0.72, 0.68, 0.54), rough=0.45, metal=0.22, noise_scale=14.0, noise_str=0.06)
+    m["kohler_tan"] = _make_pbr("CONV_Kohler_Generator_Tan", (0.56, 0.50, 0.39), rough=0.52, metal=0.18, noise_scale=16.0, noise_str=0.06)
+    m["kohler_panel"] = _make_pbr("CONV_Kohler_Door_Tan", (0.48, 0.43, 0.33), rough=0.54, metal=0.18, noise_scale=18.0, noise_str=0.06)
 
     # Non-TIR Architectural Glass (Exterior dark-tinted modern curtain wall + Clear interior partitions!)
     m["glass_ext"] = _make_arch_glass("CONV_Exterior_Curtain_Glass", tint=(0.60, 0.72, 0.74), refl_tint=(0.68, 0.80, 0.86), fresnel_blend=0.34, rough=0.025)
@@ -556,13 +644,21 @@ def build_materials(tex: dict) -> dict:
         m[f"elev_{k}"] = _make_pbr(f"CONV_Elev_Disp_{k}", (0.1, 0.1, 0.1), rough=0.15, img=tex[f"elev_{k}"], emit=0.0, uv_scale=(1.0, 1.0))
     m["art_1"] = _make_pbr("CONV_WallArt_1", (0.9, 0.9, 0.9), rough=0.45, img=tex["art_1"], uv_scale=(1.0, 1.0))
     m["art_2"] = _make_pbr("CONV_WallArt_2", (0.9, 0.9, 0.9), rough=0.45, img=tex["art_2"], uv_scale=(1.0, 1.0))
+    m["sign_cafe_menu"] = _make_pbr("CONV_Sign_Cafe_Menu", (0.12, 0.12, 0.13), rough=0.38, img=tex["sign_cafe_menu"], uv_scale=(1.0, 1.0))
+    m["sign_kohler"] = _make_pbr("CONV_Sign_Kohler", (0.14, 0.16, 0.20), rough=0.32, img=tex["sign_kohler"], uv_scale=(1.0, 1.0))
+    m["ada_men"] = _make_pbr("CONV_Sign_ADA_Men", (0.16, 0.18, 0.22), rough=0.35, img=tex["ada_men"], uv_scale=(1.0, 1.0))
+    m["ada_women"] = _make_pbr("CONV_Sign_ADA_Women", (0.16, 0.18, 0.22), rough=0.35, img=tex["ada_women"], uv_scale=(1.0, 1.0))
 
     m["paver_light"] = _make_pbr("CONV_Plaza_Concrete_Light", (0.68, 0.66, 0.62), rough=0.80, noise_scale=12.0, noise_str=0.08, bump_str=0.22)
     m["paver_dark"] = _make_pbr("CONV_Plaza_Concrete_Dark", (0.36, 0.35, 0.34), rough=0.78, noise_scale=14.0, noise_str=0.08, bump_str=0.22)
-    m["mulch"] = _make_pbr("CONV_Mulch_Bed", (0.15, 0.10, 0.06), rough=0.95, noise_scale=35.0, noise_str=0.15, bump_str=0.45)
-    m["bark"] = _make_pbr("CONV_Tree_Bark", (0.20, 0.15, 0.11), rough=0.90, noise_scale=24.0, noise_str=0.16, bump_str=0.45)
-    m["foliage"] = _make_pbr("CONV_Deep_Leafy_Foliage", (0.11, 0.25, 0.08), rough=0.72, noise_scale=28.0, noise_str=0.18, bump_str=0.35)
-    m["arborvitae"] = _make_pbr("CONV_Evergreen_Arborvitae", (0.07, 0.18, 0.06), rough=0.78, noise_scale=30.0, noise_str=0.18, bump_str=0.38)
+    m["mulch"] = _make_pbr("CONV_Mulch_Bed", (0.13, 0.08, 0.045), rough=0.95, noise_scale=35.0, noise_str=0.15, bump_str=0.45)
+    m["bark"] = _make_pbr("CONV_Tree_Bark", (0.16, 0.11, 0.075), rough=0.92, noise_scale=28.0, noise_str=0.16, bump_str=0.50)
+    m["foliage"] = _make_pbr("CONV_Deep_Leafy_Foliage", (0.075, 0.175, 0.045), rough=0.86, noise_scale=32.0, noise_str=0.22, bump_str=0.42)
+    m["foliage_dark"] = _make_pbr("CONV_Shadow_Leafy_Foliage", (0.045, 0.115, 0.032), rough=0.88, noise_scale=34.0, noise_str=0.22, bump_str=0.45)
+    m["foliage_light"] = _make_pbr("CONV_Sunlit_Leafy_Foliage", (0.115, 0.225, 0.062), rough=0.84, noise_scale=30.0, noise_str=0.20, bump_str=0.40)
+    m["arborvitae"] = _make_pbr("CONV_Evergreen_Arborvitae", (0.038, 0.105, 0.035), rough=0.88, noise_scale=36.0, noise_str=0.22, bump_str=0.48)
+    m["pastry_gold"] = _make_pbr("CONV_Pastry_Golden", (0.72, 0.48, 0.18), rough=0.65, noise_scale=28.0, noise_str=0.14, bump_str=0.30)
+    m["rug_accent"] = _make_pbr("CONV_Accent_Area_Rug", (0.16, 0.24, 0.28), rough=0.92, noise_scale=42.0, noise_str=0.14, bump_str=0.28)
 
     # Interior Architecture & Finishes
     m["concrete_polish"] = _make_pbr("CONV_Polished_Concrete_Floor", (0.42, 0.41, 0.38), rough=0.22,
@@ -734,6 +830,34 @@ class MeshBuilder:
             self.bm.faces.new((c0[i], c1[i], c1[j], c0[j])).material_index = mi
         self.bm.faces.new(c0).material_index = mi
         self.bm.faces.new(list(reversed(c1))).material_index = mi
+
+    def cyl_ab(self, p0: tuple, p1: tuple, r0: float, r1: float, mat_key: str, segs: int = 8):
+        """True 3D tapered cylinder from arbitrary point p0 to p1 (for upward-spreading tree limbs & exhaust pipes!)."""
+        v0 = Vector(p0)
+        v1 = Vector(p1)
+        axis = v1 - v0
+        ln = axis.length
+        if ln < 1e-5 or r0 <= 1e-5 or r1 <= 1e-5:
+            return
+        z_ax = axis / ln
+        ref = Vector((0.0, 0.0, 1.0)) if abs(z_ax.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+        x_ax = ref.cross(z_ax).normalized()
+        y_ax = z_ax.cross(x_ax).normalized()
+        mi = self.m(mat_key)
+        c0, c1 = [], []
+        for i in range(segs):
+            ang = 2.0 * math.pi * i / segs
+            ca, sa = math.cos(ang), math.sin(ang)
+            d_dir = x_ax * ca + y_ax * sa
+            q0 = v0 + d_dir * r0
+            q1 = v1 + d_dir * r1
+            c0.append(self.bm.verts.new(W(q0.x, q0.y, q0.z)))
+            c1.append(self.bm.verts.new(W(q1.x, q1.y, q1.z)))
+        for i in range(segs):
+            j = (i + 1) % segs
+            self.bm.faces.new((c0[i], c0[j], c1[j], c1[i])).material_index = mi
+        self.bm.faces.new(list(reversed(c0))).material_index = mi
+        self.bm.faces.new(c1).material_index = mi
 
     def sloped_rail_y(self, y0: float, z0: float, y1: float, z1: float, xc: float, r: float, mat_key: str):
         if y1 < y0:
@@ -1017,26 +1141,80 @@ def _add_foliage_tuft(mb: MeshBuilder, xc: float, yc: float, zc: float, rx: floa
     tbm.free()
 
 
-def _add_plaza_tree(mb: MeshBuilder, xc: float, yc: float, z0: float, trunk_h: float = 2.1, rad: float = 1.35):
-    mb.cyl(xc, yc, max(0.0, z0 - 0.04), z0 + trunk_h + 0.55, 0.11, "bark", 10)
-    for ang in (0.3, 1.9, 3.4, 5.0):
-        lx = xc + 0.45 * rad * math.cos(ang)
-        ly = yc + 0.45 * rad * math.sin(ang)
-        mb.sloped_rail_x(min(xc, lx), z0 + trunk_h * 0.85, max(xc, lx), z0 + trunk_h + 0.42 * rad, 0.5 * (yc + ly), 0.042, "bark")
-    for k, (dx, dy, dz, rr) in enumerate([
-        (0.0, 0.0, 0.72, 0.54), (0.45, 0.25, 0.45, 0.42), (-0.42, 0.28, 0.48, 0.42),
-        (0.40, -0.35, 0.42, 0.40), (-0.40, -0.32, 0.44, 0.40), (0.0, 0.48, 0.58, 0.38),
-        (0.0, -0.48, 0.55, 0.38), (0.20, 0.15, 0.96, 0.36), (-0.22, -0.15, 0.94, 0.36),
-    ]):
-        _add_foliage_tuft(mb, xc + dx * rad, yc + dy * rad, z0 + trunk_h + dz * rad, rr * rad, rr * rad, rr * rad * 0.80, "foliage", k * 1.7)
-
-
-def _add_arborvitae(mb: MeshBuilder, xc: float, yc: float, z0: float, h: float = 2.4):
-    mb.cyl(xc, yc, max(0.0, z0 - 0.02), z0 + h * 0.75, 0.06, "bark", 6)
+def _add_plaza_tree(mb: MeshBuilder, xc: float, yc: float, z0: float, trunk_h: float = 2.15, rad: float = 1.40):
+    """Natural multi-limb leafy ornamental plaza tree with upward-spreading branches & 42 rich multi-tone foliage clusters (F05!)."""
+    # Tapered organic trunk grounded into mulch bed
+    mb.cyl_ab((xc, yc, max(0.0, z0 - 0.02)), (xc, yc, z0 + trunk_h * 0.58), 0.125, 0.095, "bark", 10)
+    mb.cyl_ab((xc, yc, z0 + trunk_h * 0.54), (xc, yc, z0 + trunk_h + 0.55), 0.095, 0.045, "bark", 8)
+    # 5 primary upward-spreading limbs + 10 secondary sub-branches angling cleanly UP & OUT (0 downward stubs!)
+    z_fork = z0 + trunk_h * 0.62
+    limb_tips = []
     for k in range(5):
-        t = k / 4.0
-        r = 0.46 * (1.0 - 0.62 * t)
-        _add_foliage_tuft(mb, xc, yc, z0 + 0.38 + t * (h - 0.60), r, r, 0.38, "arborvitae", k * 2.3 + xc)
+        ang = k * (2.0 * math.pi / 5.0) + 0.35 + (xc * 0.13)
+        r_out = 0.58 * rad
+        z_tip = z0 + trunk_h + 0.52 * rad + (k % 2) * 0.14
+        tx = xc + r_out * math.cos(ang)
+        ty = yc + r_out * math.sin(ang)
+        mb.cyl_ab((xc, yc, z_fork), (tx, ty, z_tip), 0.052, 0.026, "bark", 7)
+        limb_tips.append((tx, ty, z_tip))
+        # Twin upward sub-branches per primary limb
+        for sgn in (-1.0, 1.0):
+            ang2 = ang + sgn * 0.42
+            sx = tx + 0.34 * rad * math.cos(ang2)
+            sy = ty + 0.34 * rad * math.sin(ang2)
+            sz = z_tip + 0.30 * rad
+            mb.cyl_ab((tx, ty, z_tip - 0.04), (sx, sy, sz), 0.026, 0.014, "bark", 6)
+            limb_tips.append((sx, sy, sz))
+    # 40+ overlapping smaller multi-tone organic foliage clusters forming a rich, natural leafy canopy!
+    fol_mats = ("foliage_dark", "foliage", "foliage_light")
+    # Inner shaded crown core
+    for k, (dx, dy, dz, rr) in enumerate([
+        (0.0, 0.0, 0.62, 0.44), (0.28, 0.18, 0.52, 0.36), (-0.26, 0.22, 0.55, 0.36),
+        (0.24, -0.24, 0.50, 0.36), (-0.28, -0.20, 0.54, 0.36), (0.0, 0.0, 0.96, 0.38),
+    ]):
+        _add_foliage_tuft(mb, xc + dx * rad, yc + dy * rad, z0 + trunk_h + dz * rad,
+                          rr * rad, rr * rad, rr * rad * 0.78, "foliage_dark", k * 2.1 + xc)
+    # Branch-anchored mid & outer leafy clusters
+    for idx, (bx, by, bz) in enumerate(limb_tips):
+        _add_foliage_tuft(mb, bx, by, bz + 0.08, 0.30 * rad, 0.28 * rad, 0.24 * rad,
+                          fol_mats[idx % 3], idx * 3.1 + xc)
+        for j in range(2):
+            a_off = idx * 1.9 + j * 2.7
+            ox = bx + 0.18 * rad * math.cos(a_off)
+            oy = by + 0.18 * rad * math.sin(a_off)
+            oz = bz + 0.14 * rad + j * 0.10
+            _add_foliage_tuft(mb, ox, oy, oz, 0.24 * rad, 0.22 * rad, 0.19 * rad,
+                              fol_mats[(idx + j + 1) % 3], idx * 5.3 + j * 1.7 + yc)
+
+
+def _add_ornamental_shrub(mb: MeshBuilder, xc: float, yc: float, z0: float, rad: float = 0.62):
+    """Organic multi-tuft ornamental planter shrub (16 layered dark/mid/sunlit foliage tufts — F05!)."""
+    fol_mats = ("foliage_dark", "foliage", "foliage_light")
+    mb.cyl(xc, yc, max(0.0, z0 - 0.02), z0 + 0.26, 0.04, "bark", 6)
+    _add_foliage_tuft(mb, xc, yc, z0 + 0.24, rad * 0.55, rad * 0.50, 0.24, "foliage_dark", xc * 2.3)
+    for k in range(15):
+        ang = k * (2.0 * math.pi / 7.5) + (k // 7) * 0.45
+        ring = 0.32 if k < 7 else (0.58 if k < 13 else 0.15)
+        zh = 0.22 if k < 7 else (0.16 if k < 13 else 0.38)
+        rr = 0.24 if k < 13 else 0.22
+        _add_foliage_tuft(mb, xc + rad * ring * math.cos(ang), yc + rad * ring * math.sin(ang), z0 + zh,
+                          rr * rad * 1.15, rr * rad * 1.05, rr * rad * 0.85, fol_mats[k % 3], k * 2.7 + xc)
+
+
+def _add_arborvitae(mb: MeshBuilder, xc: float, yc: float, z0: float, h: float = 2.55):
+    """Lush multi-cluster dark-emerald pyramidal evergreen arborvitae conifer (F06!)."""
+    mb.cyl_ab((xc, yc, max(0.0, z0 - 0.02)), (xc, yc, z0 + h * 0.86), 0.065, 0.022, "bark", 7)
+    mats_ev = ("arborvitae", "foliage_dark")
+    for lvl in range(7):
+        t = lvl / 6.0
+        zc = z0 + 0.28 + t * (h - 0.45)
+        r_ring = 0.42 * (1.0 - 0.72 * (t ** 1.15))
+        _add_foliage_tuft(mb, xc, yc, zc, r_ring * 0.95, r_ring * 0.95, 0.28, "arborvitae", lvl * 3.1 + yc)
+        n_cl = 4 if lvl < 5 else 2
+        for j in range(n_cl):
+            ang = j * (2.0 * math.pi / n_cl) + lvl * 0.85
+            _add_foliage_tuft(mb, xc + r_ring * 0.52 * math.cos(ang), yc + r_ring * 0.52 * math.sin(ang), zc - 0.04,
+                              r_ring * 0.62, r_ring * 0.58, 0.24, mats_ev[(lvl + j) % 2], lvl * 4.3 + j + xc)
 
 
 def _add_potted_plant(mb: MeshBuilder, xc: float, yc: float, z0: float):
@@ -1198,19 +1376,30 @@ def build_exterior_architecture(mats: dict, coll, root):
             _add_curtainwall_y(glz, CN_Y0 + 0.06, CN_Y1 - 0.06, xc_c - sgn_c * 0.14, FL[fi] + 0.008, CL[fi] - 0.01, 4, [], "glass_ext")
         sa_c, sb_c = sorted((xc_c - sgn_c * 0.02, xc_c - sgn_c * 0.22))
         shell.box(sa_c, sb_c, CN_Y0 + 0.02, CN_Y1 - 0.02, CL[4] + 0.008, Z_ROOF - 0.008, "spandrel")
-        # Translucent perforated architectural metal veil grid proud 0.34 m outside glazing (0 SAT with mullions, 100% anchored!)
-        ma_c, mb_c = sorted((xc_c + sgn_c * 0.22, xc_c + sgn_c * 0.36))
-        pa_c, pb_c = sorted((xc_c + sgn_c * 0.25, xc_c + sgn_c * 0.33))
+        # Signature 4-Column x 10-Row Translucent White-Silver Perforated Metal Veil Screen Grid across L2..L5 (F04 — sv_06, sv_10!)
+        # Proud 0.34 m outside recessed glazing; vertical mullions thicker (0.22..0.38), horizontal rails narrower (0.24..0.36),
+        # translucent perforated metal sheets inset inside cells (0.27..0.33) -> ZERO SAT, ZERO floating, ZERO blocked glazing!
+        ma_c, mb_c = sorted((xc_c + sgn_c * 0.22, xc_c + sgn_c * 0.38))
+        ha_c, hb_c = sorted((xc_c + sgn_c * 0.24, xc_c + sgn_c * 0.36))
+        pa_c, pb_c = sorted((xc_c + sgn_c * 0.27, xc_c + sgn_c * 0.33))
         ta_c, tb_c = sorted((xc_c - sgn_c * 0.02, xc_c + sgn_c * 0.22))
-        for k in range(5):
-            ym = CN_Y0 + 0.06 + k * (CN_Y1 - CN_Y0 - 0.12) / 4.0
+        y_cols = [CN_Y0 + 0.06 + k * (CN_Y1 - CN_Y0 - 0.12) / 4.0 for k in range(5)]
+        z_rows = [FL[1] + r * ((Z_ROOF + 0.45) - FL[1]) / 10.0 for r in range(11)]
+        # 5 continuous white vertical framing fins anchored by steel tie-back struts at every floor spandrel!
+        for ym in y_cols:
             shell.box(ma_c, mb_c, ym - 0.055, ym + 0.055, FL[1], Z_ROOF + 0.45, "acm_white")
-            # Structural standoff tie-back struts into floor spandrels (100% grounded!)
             for fi in range(1, 5):
                 shell.box(ta_c, tb_c, ym - 0.04, ym + 0.04, FL[fi] - 0.20, FL[fi] - 0.06, "charcoal")
-        for fi in range(1, 5):
-            shell.box(pa_c, pb_c, CN_Y0 + 0.12, CN_Y1 - 0.12, FL[fi] - 0.30, FL[fi] + 0.55, "perf_screen")
-        shell.box(pa_c, pb_c, CN_Y0 + 0.12, CN_Y1 - 0.12, Z_ROOF - 0.28, Z_ROOF + 0.42, "perf_screen")
+            shell.box(ta_c, tb_c, ym - 0.04, ym + 0.04, Z_ROOF - 0.22, Z_ROOF - 0.08, "charcoal")
+        # 11 horizontal white framing rails cleanly spanning between vertical fins (0 SAT!)
+        for k in range(4):
+            ya_s, yb_s = y_cols[k] + 0.055, y_cols[k + 1] - 0.055
+            for zr in z_rows:
+                shell.box(ha_c, hb_c, ya_s, yb_s, zr - 0.032, zr + 0.032, "acm_white")
+            # 10 translucent perforated white-silver aluminum veil panels per column (4x10 = 40 panels per facade!)
+            for r in range(10):
+                za_p, zb_p = z_rows[r] + 0.032, z_rows[r + 1] - 0.032
+                shell.box(pa_c, pb_c, ya_s, yb_s, za_p, zb_p, "perf_screen")
 
     # ---- D. SOUTH WING (Y = -42.20 .. -27.14, X = -17.66 .. +17.75) ----
     # South Wing North Return Walls framing Connector Notch (cleanly inside SW_X0+T_EXT .. CN_X0!)
@@ -1392,14 +1581,14 @@ def build_exterior_site_plaza(mats: dict, coll, root):
     add_monument(-5.40, -48.20, 1.0)    # Primary South Plaza Monument (official_purdue_2021_exterior.jpg!)
     add_monument(-18.80, 42.80, 0.78)   # Secondary NW State St & Foundry Dr Corner Monument (sv_01!)
 
-    # 3. South Plaza Landscaped Planter Beds, Concrete-and-Wood Modern Benches, Trees & Café Tables (sv_08!)
+    # 3. South Plaza Landscaped Planter Beds, Concrete-and-Wood Modern Benches, Leafy Trees & Ornamental Shrubs (F05!)
     for (bx0, bx1) in [(-15.2, -7.8), (6.0, 14.5)]:
         site.box(bx0, bx1, -50.2, -46.8, 0.08, 0.34, "paver_light")
         site.box(bx0 + 0.18, bx1 - 0.18, -50.02, -46.98, 0.34, 0.42, "mulch")
-        _add_plaza_tree(site, 0.5 * (bx0 + bx1) - 1.6, -48.5, 0.42, trunk_h=2.1, rad=1.35)
-        _add_plaza_tree(site, 0.5 * (bx0 + bx1) + 1.8, -48.5, 0.42, trunk_h=1.9, rad=1.22)
-        for sx in (bx0 + 1.2, bx1 - 1.2):
-            _add_foliage_tuft(site, sx, -47.6, 0.68, 0.65, 0.55, 0.38, "foliage", sx)
+        _add_plaza_tree(site, 0.5 * (bx0 + bx1) - 1.6, -48.5, 0.42, trunk_h=2.15, rad=1.42)
+        _add_plaza_tree(site, 0.5 * (bx0 + bx1) + 1.8, -48.5, 0.42, trunk_h=1.95, rad=1.28)
+        for sx, sy in [(bx0 + 1.15, -47.65), (bx1 - 1.15, -47.65), (0.5 * (bx0 + bx1) + 0.1, -49.25)]:
+            _add_ornamental_shrub(site, sx, sy, 0.42, rad=0.62)
     # Modern wood-slat & dark-concrete plaza benches (official_purdue_2021_exterior.jpg!)
     for (bux, buy) in [(-11.5, -45.6), (-7.2, -45.6), (7.4, -45.6), (11.8, -45.6)]:
         site.box(bux - 1.10, bux - 0.86, buy - 0.26, buy + 0.26, 0.08, 0.48, "paver_dark")
@@ -1424,14 +1613,51 @@ def build_exterior_site_plaza(mats: dict, coll, root):
             py = py0 + k * (py1 - py0) / np_p
             site.box(-19.35, -19.29, py - 0.025, py + 0.025, 0.08, 0.96, "charcoal")
 
-    # 5. East Service Kohler Backup Generator Screened by 6 Evergreen Arborvitaes (sv_03, sv_11!)
-    gx0, gx1, gy0, gy1 = 19.8, 22.4, 21.5, 27.5
+    # 5. Detailed East Service Kohler Backup Generator + East & North Wrapping Arborvitae Hedge (F06 — sv_11!)
+    gx0, gx1, gy0, gy1 = 19.8, 22.2, 21.5, 27.5
+    # Concrete equipment pad
     site.box(gx0 - 0.3, gx1 + 0.3, gy0 - 0.3, gy1 + 0.3, 0.00, 0.16, "paver_dark")
-    site.box(gx0, gx1, gy0, gy1, 0.16, 2.35, "kohler_tan")
-    site.box(gx0 + 0.1, gx1 - 0.1, gy0 + 0.1, gy1 - 0.1, 2.35, 2.45, "charcoal")
-    site.box(gx0 - 0.3, gx1 + 0.3, gy1 + 0.3, gy1 + 1.4, 0.00, 0.14, "mulch")
-    for k in range(5):
-        _add_arborvitae(site, gx0 - 0.05 + k * 0.65, gy1 + 0.85, 0.14, h=2.55)
+    # Main heavy steel acoustic housing (warm industrial Kohler tan) + dark base skid rail
+    site.box(gx0, gx1, gy0, gy1, 0.16, 0.30, "charcoal")
+    site.box(gx0, gx1, gy0, gy1, 0.30, 2.32, "kohler_tan")
+    # Sloped weathered acoustic roof cap + exhaust muffler drum & rain-capped vertical exhaust stack!
+    site.box(gx0 - 0.04, gx1 + 0.04, gy0 - 0.04, gy1 + 0.04, 2.32, 2.46, "kohler_panel")
+    site.cyl_y(0.5 * (gx0 + gx1), gy0 + 1.10, gy0 + 3.10, 2.74, 0.28, "hvac_metal", 12)
+    site.box(0.5 * (gx0 + gx1) - 0.14, 0.5 * (gx0 + gx1) + 0.14, gy0 + 1.35, gy0 + 1.48, 2.46, 2.66, "charcoal")
+    site.box(0.5 * (gx0 + gx1) - 0.14, 0.5 * (gx0 + gx1) + 0.14, gy0 + 2.72, gy0 + 2.85, 2.46, 2.66, "charcoal")
+    site.cyl(0.5 * (gx0 + gx1), gy0 + 1.25, 2.94, 3.65, 0.09, "hvac_metal", 10)
+    site.cyl(0.5 * (gx0 + gx1), gy0 + 1.25, 3.65, 3.70, 0.13, "charcoal", 10)
+    # 4 recessed panelized double service doors along East (+X) & West (-X) faces with dark frames, hinges & black T-latches!
+    for dk in range(4):
+        dy0 = gy0 + 0.42 + dk * 1.30
+        dy1 = dy0 + 1.12
+        # Dark recessed gasket frame + proud door panel + T-handle latch on East face (+X)
+        site.box(gx1, gx1 + 0.025, dy0, dy1, 0.42, 1.96, "charcoal")
+        site.box(gx1 + 0.025, gx1 + 0.055, dy0 + 0.04, dy1 - 0.04, 0.46, 1.92, "kohler_panel")
+        site.box(gx1 + 0.055, gx1 + 0.085, 0.5 * (dy0 + dy1) - 0.04, 0.5 * (dy0 + dy1) + 0.04, 1.05, 1.25, "charcoal")
+        # Matching service doors on West face (-X)
+        site.box(gx0 - 0.025, gx0, dy0, dy1, 0.42, 1.96, "charcoal")
+        site.box(gx0 - 0.055, gx0 - 0.025, dy0 + 0.04, dy1 - 0.04, 0.46, 1.92, "kohler_panel")
+    # Dark charcoal intake/exhaust louver grilles on North (+Y), South (-Y) & upper East side!
+    for ly_e, sgn_g in [(gy1, 1.0), (gy0, -1.0)]:
+        la_g, lb_g = sorted((ly_e, ly_e + sgn_g * 0.04))
+        site.box(gx0 + 0.35, gx1 - 0.35, la_g, lb_g, 0.65, 1.95, "charcoal")
+        for r_l in range(7):
+            lz = 0.72 + r_l * 0.175
+            ba_g, bb_g = sorted((ly_e + sgn_g * 0.04, ly_e + sgn_g * 0.065))
+            site.box(gx0 + 0.40, gx1 - 0.40, ba_g, bb_g, lz, lz + 0.045, "hvac_metal")
+    # Crisp packed-RGBA KOHLER decals on East (+X) and North (+Y) faces!
+    site.box_uv01(gx1, gx1 + 0.035, gy0 + 1.95, gy0 + 4.05, 2.00, 2.28, "x1", "sign_kohler", "charcoal")
+    site.box_uv01(gx0 + 0.45, gx1 - 0.45, gy1, gy1 + 0.035, 2.02, 2.26, "y1", "sign_kohler", "charcoal")
+    # Continuous wrap-around mulched planting bed + 13 lush evergreen arborvitaes screening BOTH East & North sides (sv_11!)
+    site.box(gx1 + 0.32, gx1 + 1.45, gy0 - 0.30, gy1 + 1.45, 0.00, 0.14, "mulch")
+    site.box(gx0 - 0.30, gx1 + 0.32, gy1 + 0.32, gy1 + 1.45, 0.00, 0.14, "mulch")
+    # 9 lush evergreen arborvitaes wrapping the long East lawn/drive face!
+    for k in range(9):
+        _add_arborvitae(site, gx1 + 0.88, gy0 + 0.15 + k * 0.84, 0.14, h=2.45 + (k % 3) * 0.14)
+    # 4 evergreen arborvitaes screening the North end!
+    for k in range(4):
+        _add_arborvitae(site, gx0 - 0.02 + k * 0.72, gy1 + 0.88, 0.14, h=2.55 + (k % 2) * 0.12)
 
     site.finalize(coll, root)
 
@@ -1601,6 +1827,139 @@ def _add_workstation(mb: MeshBuilder, xc: float, yc: float, z0: float, facing: s
         _add_modern_chair(mb, xc - sgn * 0.68, yc, z0, chair_mat, "charcoal", facing)
 
 
+def _add_cowork_pod(mb: MeshBuilder, xc: float, yc: float, z0: float, screen_mat: str = "fab_teal", top_mat: str = "oak"):
+    """Modern 4-seat collaborative coworking benching pod with central acoustic privacy screen, 4 monitors & 4 task chairs (F08!)."""
+    # Shared 2.84m x 1.48m modern benching frame grounded cleanly on 6 matte-black steel legs
+    mb.box(xc - 1.42, xc + 1.42, yc - 0.74, yc + 0.74, z0 + 0.70, z0 + 0.745, top_mat)
+    for lx in (xc - 1.34, xc, xc + 1.34):
+        for ly in (yc - 0.66, yc + 0.66):
+            mb.box(lx - 0.025, lx + 0.025, ly - 0.025, ly + 0.025, z0, z0 + 0.70, "charcoal")
+    # Central fabric-upholstered acoustic desktop divider screen + aluminum cap
+    mb.box(xc - 1.38, xc + 1.38, yc - 0.024, yc + 0.024, z0 + 0.745, z0 + 1.18, screen_mat)
+    mb.box(xc - 1.38, xc + 1.38, yc - 0.026, yc + 0.026, z0 + 1.18, z0 + 1.205, "stainless")
+    # 4 workstations (2 facing +Y on South side, 2 facing -Y on North side)
+    for sx in (xc - 0.70, xc + 0.70):
+        for sgn, fac in ((1.0, "+Y"), (-1.0, "-Y")):
+            my = yc - sgn * 0.22
+            ky = yc - sgn * 0.52
+            mb.box(sx - 0.10, sx + 0.10, my - 0.055, my + 0.055, z0 + 0.745, z0 + 0.765, "black_plastic")
+            mb.box(sx - 0.025, sx + 0.025, my - 0.02, my + 0.02, z0 + 0.765, z0 + 0.86, "black_plastic")
+            mb.box(sx - 0.25, sx + 0.25, my - 0.02, my + 0.02, z0 + 0.86, z0 + 1.18, "black_plastic")
+            sa, sb = sorted((my - sgn * 0.02, my - sgn * 0.036))
+            mb.box(sx - 0.22, sx + 0.22, sa, sb, z0 + 0.89, z0 + 1.15, "screen_dark")
+            mb.box(sx - 0.17, sx + 0.17, ky - 0.065, ky + 0.065, z0 + 0.745, z0 + 0.765, "black_plastic")
+            _add_modern_chair(mb, sx, yc - sgn * 1.02, z0, "fab_charcoal", "charcoal", fac)
+
+
+def _add_credenza(mb: MeshBuilder, x0: float, x1: float, y0: float, y1: float, z0: float, facing: str = "-Y"):
+    """Detailed modern walnut office credenza with recessed toe-kick, paneled doors & stainless bar pulls (F08!)."""
+    mb.box(x0 + 0.03, x1 - 0.03, y0 + 0.03, y1 - 0.03, z0, z0 + 0.10, "charcoal")
+    mb.box(x0, x1, y0, y1, z0 + 0.10, z0 + 0.76, "walnut")
+    mb.box(x0 - 0.015, x1 + 0.015, y0 - 0.015, y1 + 0.015, z0 + 0.76, z0 + 0.80, "quartz")
+    if facing in ("-Y", "+Y"):
+        n_d = max(2, int(round((x1 - x0) / 0.55)))
+        dw = (x1 - x0) / n_d
+        sgn = -1.0 if facing == "-Y" else 1.0
+        ye = y0 if facing == "-Y" else y1
+        da, db = sorted((ye, ye + sgn * 0.02))
+        ha, hb = sorted((ye + sgn * 0.02, ye + sgn * 0.042))
+        for k in range(n_d):
+            dx0, dx1 = x0 + k * dw + 0.012, x0 + (k + 1) * dw - 0.012
+            mb.box(dx0, dx1, da, db, z0 + 0.12, z0 + 0.74, "walnut")
+            mb.box(0.5 * (dx0 + dx1) - 0.07, 0.5 * (dx0 + dx1) + 0.07, ha, hb, z0 + 0.65, z0 + 0.675, "stainless")
+    else:
+        n_d = max(2, int(round((y1 - y0) / 0.55)))
+        dw = (y1 - y0) / n_d
+        sgn = -1.0 if facing == "-X" else 1.0
+        xe = x0 if facing == "-X" else x1
+        da, db = sorted((xe, xe + sgn * 0.02))
+        ha, hb = sorted((xe + sgn * 0.02, xe + sgn * 0.042))
+        for k in range(n_d):
+            dy0, dy1 = y0 + k * dw + 0.012, y0 + (k + 1) * dw - 0.012
+            mb.box(da, db, dy0, dy1, z0 + 0.12, z0 + 0.74, "walnut")
+            mb.box(ha, hb, 0.5 * (dy0 + dy1) - 0.07, 0.5 * (dy0 + dy1) + 0.07, z0 + 0.65, z0 + 0.675, "stainless")
+
+
+def _add_breakroom_kitchenette(st: MeshBuilder, furn: MeshBuilder, zf: float, zp: float, zc: float):
+    """Detailed commercial office breakroom kitchenette (F02!): split-door stainless fridge w/ pulls/dispenser,
+    6-bay paneled walnut lower/upper cabinets w/ toe-kick & bar pulls, carved hollow stainless sink + gooseneck faucet,
+    microwave, commercial coffee brewer, mugs & under-cabinet LED bar!"""
+    # Full-height tiled wet backsplash wall cleanly North of w_suite_ys[-1]=32.99
+    st.box(-14.60, -7.10, 33.08, 33.18, zf, zp, "tile")
+    # 1. Lower 6-bay walnut base cabinetry (X = -14.50..-8.50) w/ dark charcoal recessed toe-kick & individual shaker doors/drawers!
+    furn.box(-14.48, -8.52, 33.18, 33.80, zf, zf + 0.11, "charcoal")              # recessed toe-kick
+    furn.box(-14.50, -8.50, 33.18, 33.86, zf + 0.11, zf + 0.89, "walnut")        # cabinet carcass
+    for k in range(6):
+        dx0 = -14.50 + k * 1.00 + 0.015
+        dx1 = -14.50 + (k + 1) * 1.00 - 0.015
+        # Top drawer front + pull (skip sink bay k==3 -> faux apron panel!)
+        furn.box(dx0, dx1, 33.86, 33.882, zf + 0.71, zf + 0.875, "walnut")
+        if k != 3:
+            furn.box(0.5 * (dx0 + dx1) - 0.09, 0.5 * (dx0 + dx1) + 0.09, 33.882, 33.904, zf + 0.78, zf + 0.805, "stainless")
+        # Twin lower shaker doors + vertical stainless pulls
+        dm = 0.5 * (dx0 + dx1)
+        furn.box(dx0, dm - 0.008, 33.86, 33.882, zf + 0.125, zf + 0.695, "walnut")
+        furn.box(dm + 0.008, dx1, 33.86, 33.882, zf + 0.125, zf + 0.695, "walnut")
+        furn.box(dm - 0.055, dm - 0.035, 33.882, 33.904, zf + 0.52, zf + 0.66, "stainless")
+        furn.box(dm + 0.035, dm + 0.055, 33.882, 33.904, zf + 0.52, zf + 0.66, "stainless")
+    # 2. Quartz countertop with CARVED HOLLOW STAINLESS UNDERMOUNT SINK & GOOSENECK FAUCET at X = -11.00 (bay k==3)!
+    sx0, sx1 = -11.34, -10.66
+    furn.box(-14.55, sx0, 33.18, 33.94, zf + 0.89, zf + 0.945, "quartz")
+    furn.box(sx1, -8.45, 33.18, 33.94, zf + 0.89, zf + 0.945, "quartz")
+    furn.box(sx0, sx1, 33.18, 33.36, zf + 0.89, zf + 0.945, "quartz")
+    furn.box(sx0, sx1, 33.82, 33.94, zf + 0.89, zf + 0.945, "quartz")
+    # Recessed hollow 4-wall stainless sink basin + dark drain + chrome high-arc gooseneck faucet
+    furn.box(sx0, sx1, 33.36, 33.82, zf + 0.72, zf + 0.745, "stainless")
+    furn.box(sx0, sx0 + 0.03, 33.36, 33.82, zf + 0.745, zf + 0.948, "stainless")
+    furn.box(sx1 - 0.03, sx1, 33.36, 33.82, zf + 0.745, zf + 0.948, "stainless")
+    furn.box(sx0 + 0.03, sx1 - 0.03, 33.36, 33.39, zf + 0.745, zf + 0.948, "stainless")
+    furn.box(sx0 + 0.03, sx1 - 0.03, 33.79, 33.82, zf + 0.745, zf + 0.948, "stainless")
+    furn.cyl(0.5 * (sx0 + sx1), 33.59, zf + 0.745, zf + 0.752, 0.045, "charcoal", 10)
+    furn.cyl(0.5 * (sx0 + sx1), 33.28, zf + 0.945, zf + 1.24, 0.018, "stainless", 8)
+    furn.box(0.5 * (sx0 + sx1) - 0.018, 0.5 * (sx0 + sx1) + 0.018, 33.28, 33.50, zf + 1.22, zf + 1.255, "stainless")
+    furn.cyl(0.5 * (sx0 + sx1), 33.48, zf + 1.15, zf + 1.22, 0.015, "stainless", 8)
+    furn.box(0.5 * (sx0 + sx1) + 0.06, 0.5 * (sx0 + sx1) + 0.09, 33.26, 33.32, zf + 0.945, zf + 1.03, "stainless")
+    # 3. Upper 6-bay paneled walnut wall cabinetry (zf+1.52..2.26) + discrete doors, pulls & warm under-cabinet LED strip!
+    furn.box(-14.50, -8.50, 33.18, 33.56, zf + 1.52, zf + 2.26, "walnut")
+    furn.box(-14.45, -8.55, 33.22, 33.28, zf + 1.495, zf + 1.52, "led_warm")
+    for k in range(6):
+        dx0 = -14.50 + k * 1.00 + 0.015
+        dx1 = -14.50 + (k + 1) * 1.00 - 0.015
+        dm = 0.5 * (dx0 + dx1)
+        furn.box(dx0, dm - 0.008, 33.56, 33.582, zf + 1.535, zf + 2.245, "walnut")
+        furn.box(dm + 0.008, dx1, 33.56, 33.582, zf + 1.535, zf + 2.245, "walnut")
+        furn.box(dm - 0.055, dm - 0.035, 33.582, 33.604, zf + 1.58, zf + 1.72, "stainless")
+        furn.box(dm + 0.035, dm + 0.055, 33.582, 33.604, zf + 1.58, zf + 1.72, "stainless")
+    # 4. Split-Door French-Door Stainless Refrigerator (X = -8.22..-7.22) w/ dark carcass, handles, freezer drawer & ice dispenser!
+    furn.box(-8.22, -7.22, 33.18, 33.90, zf, zf + 2.08, "charcoal")
+    # Lower freezer drawer + horizontal chrome bar pull
+    furn.box(-8.20, -7.24, 33.90, 33.95, zf + 0.05, zf + 0.68, "stainless")
+    furn.box(-8.02, -7.42, 33.95, 33.99, zf + 0.57, zf + 0.60, "stainless")
+    # Twin upper French doors w/ crisp 1.8 cm center reveal + vertical chrome tubular pulls
+    furn.box(-8.20, -7.73, 33.90, 33.95, zf + 0.71, zf + 2.05, "stainless")
+    furn.box(-7.71, -7.24, 33.90, 33.95, zf + 0.71, zf + 2.05, "stainless")
+    furn.box(-7.81, -7.78, 33.95, 33.995, zf + 0.88, zf + 1.62, "stainless")
+    furn.box(-7.66, -7.63, 33.95, 33.995, zf + 0.88, zf + 1.62, "stainless")
+    # Dark recessed ice/water dispenser alcove on left French door + glowing LED
+    furn.box(-8.10, -7.88, 33.95, 33.975, zf + 1.15, zf + 1.52, "black_plastic")
+    furn.box(-8.06, -7.92, 33.975, 33.988, zf + 1.44, zf + 1.48, "led_warm")
+    # 5. Countertop Appliances & Breakroom Props (Microwave, Commercial Coffee Brewer, Mug Rack & Mugs!)
+    # Commercial Stainless/Black Microwave (X = -14.10..-13.45)
+    furn.box(-14.10, -13.45, 33.24, 33.72, zf + 0.945, zf + 1.30, "stainless")
+    furn.box(-14.06, -13.62, 33.72, 33.74, zf + 0.98, zf + 1.26, "black_plastic")
+    furn.box(-13.58, -13.48, 33.72, 33.74, zf + 0.98, zf + 1.26, "charcoal")
+    furn.box(-13.61, -13.59, 33.74, 33.765, zf + 1.02, zf + 1.22, "stainless")
+    # Commercial Dual-Carafe Coffee Brewer (X = -12.85..-12.30, back tower + warming plate + grounded carafe -> 0 SAT!)
+    furn.box(-12.85, -12.30, 33.24, 33.44, zf + 0.945, zf + 1.40, "charcoal")
+    furn.box(-12.85, -12.30, 33.44, 33.68, zf + 0.945, zf + 0.975, "charcoal")
+    furn.box(-12.82, -12.33, 33.26, 33.68, zf + 1.28, zf + 1.42, "stainless")
+    furn.cyl(-12.58, 33.56, zf + 0.975, zf + 1.18, 0.082, "black_plastic", 10)
+    # Ceramic Coffee Mugs & Paper Towel Stand (X = -9.90..-9.00)
+    for mx_c, mcol in [(-9.85, "fab_mustard"), (-9.65, "porcelain"), (-9.45, "fab_teal"), (-9.25, "fab_burgundy")]:
+        furn.cyl(mx_c, 33.54, zf + 0.945, zf + 1.055, 0.042, mcol, 10)
+    furn.cyl(-8.85, 33.52, zf + 0.945, zf + 1.24, 0.068, "porcelain", 12)
+
+
 def _add_stairwell_u(st: MeshBuilder, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, is_top: bool = False):
     """Complete U-shaped concrete fire stairwell with intermediate landing & continuous diagonal sloped steel handrails!"""
     xa, xb = x0 + 0.08, x1 - 0.08
@@ -1676,21 +2035,39 @@ def _build_central_core_floor(st: MeshBuilder, furn: MeshBuilder, fi: int):
         furn.box(-6.24, -6.225, by - 0.02, by + 0.02, zf + 1.155, zf + 1.195, "led_warm")
         furn.box(-6.24, -6.225, by - 0.02, by + 0.02, zf + 1.065, zf + 1.105, "led_warm")
 
-    # ---- B. MODERN MEN'S & WOMEN'S TILED RESTROOMS (X = -3.45..+6.20, Y = -18.50..-10.50) ----
-    # Perimeter enclosure walls (doors open onto East corridor at X = +6.20)
+    # ---- B. MODERN MEN'S & WOMEN'S TILED RESTROOMS (X = -3.45..+6.20, Y = -18.50..-10.50 — F07!) ----
+    # Perimeter enclosure walls (closed walnut entry doors + ADA plaques along East corridor at X = +6.20!)
     _add_part_x(st, -3.45, 6.20, -18.43, zf, zc, doors=[], base_y1=False)
     _add_part_x(st, -3.45, 6.20, -10.57, zf, zc, doors=[], base_y0=False)
     _add_part_x(st, -3.45, 6.13, -14.50, zf, zc, doors=[], base_y0=False, base_y1=False)  # Men's / Women's divider
     _add_part_y(st, -18.36, -10.64, 6.20, zf, zc, doors=[(-17.80, -16.85), (-12.15, -11.20)], base_x0=False, cuts_x0=[-14.50])
-    # Full-height tiled floors & wet walls inside both restrooms
+    # Solid closed walnut restroom entry doors w/ stainless kickplates, push-plates & lever handles (concealing interior!)
+    for dy0, dy1, ada_mat, py_ada in [(-17.75, -16.90, "ada_men", -16.56), (-12.10, -11.25, "ada_women", -12.44)]:
+        furn.box(6.175, 6.225, dy0, dy1, zf + 0.012, zf + 2.12, "walnut")
+        furn.box(6.225, 6.238, dy0 + 0.04, dy1 - 0.04, zf + 0.02, zf + 0.28, "stainless")   # exterior kickplate
+        furn.box(6.162, 6.175, dy0 + 0.04, dy1 - 0.04, zf + 0.02, zf + 0.28, "stainless")   # interior kickplate
+        furn.box(6.225, 6.245, dy1 - 0.22, dy1 - 0.08, zf + 0.96, zf + 1.00, "stainless")   # corridor lever handle
+        furn.box(6.155, 6.175, dy1 - 0.22, dy1 - 0.08, zf + 0.96, zf + 1.00, "stainless")   # interior lever handle
+        # Crisp packed-RGBA Men's / Women's ADA tactile wall plaque mounted flush on East corridor wall (+X)!
+        furn.box_uv01(6.27, 6.30, py_ada - 0.12, py_ada + 0.12, zf + 1.44, zf + 1.68, "x1", ada_mat, "charcoal")
+    # Full-height tiled floors, tiled baseboards & wet walls inside both restrooms + visible recessed LED troffers!
     st.box(-3.45, 6.13, -18.36, -14.57, zf, zf + 0.012, "tile")
     st.box(-3.45, 6.13, -14.43, -10.64, zf, zf + 0.012, "tile")
+    # Tiled cove baseboards along West & South/North interior restroom walls (F07!)
+    st.box(-3.45, -3.43, -18.36, -14.62, zf + 0.012, zf + 0.12, "cove_base")
+    st.box(-3.45, -3.43, -14.38, -10.64, zf + 0.012, zf + 0.12, "cove_base")
+    st.box(-3.43, 6.13, -18.36, -18.34, zf + 0.012, zf + 0.12, "cove_base")
+    st.box(-3.43, 6.13, -10.66, -10.64, zf + 0.012, zf + 0.12, "cove_base")
+    # Recessed glowing LED ceiling troffers inside Men's & Women's restrooms (F07!)
+    for rlx in (-1.20, 2.80):
+        st.box(rlx - 0.60, rlx + 0.60, -16.70, -16.30, CL[fi] - 0.075, CL[fi] - 0.05, "led_warm")
+        st.box(rlx - 0.60, rlx + 0.60, -12.70, -12.30, CL[fi] - 0.075, CL[fi] - 0.05, "led_warm")
     # Wet-wall tile backing behind vanities (Y = -14.62..-14.57 for Men's, Y = -14.43..-14.38 for Women's)
     st.box(-3.42, 5.20, -14.62, -14.57, zf + 0.012, zc, "tile")
     st.box(-3.42, 5.20, -14.43, -14.38, zf + 0.012, zc, "tile")
 
     for is_women, vy_wall, sgn_w, stall_y_wall in [(False, -14.62, -1.0, -18.36), (True, -14.38, 1.0, -10.64)]:
-        # Grounded walnut vanity cabinet + quartz counter w/ 3 GENUINE HOLLOW RECESSED PORCELAIN SINKS!
+        # Grounded walnut vanity cabinet + quartz counter w/ 3 GENUINE HOLLOW RECESSED PORCELAIN SINKS + SOAP DISPENSERS!
         ya_c, yb_c = sorted((vy_wall, vy_wall + sgn_w * 0.62))
         ya_f, yb_f = sorted((vy_wall, vy_wall + sgn_w * 0.22))
         ya_b, yb_b = sorted((vy_wall + sgn_w * 0.22, vy_wall + sgn_w * 0.54))
@@ -1703,7 +2080,7 @@ def _build_central_core_floor(st: MeshBuilder, furn: MeshBuilder, fi: int):
         for sx in sink_xs:
             if sx - 0.24 > cur_x + 0.01:
                 furn.box(cur_x, sx - 0.24, ya_b, yb_b, zf + 0.76, zf + 0.85, "quartz")
-            # Hollow recessed porcelain basin + chrome gooseneck faucet
+            # Hollow recessed porcelain basin + chrome gooseneck faucet + stainless soap dispenser
             furn.box(sx - 0.24, sx + 0.24, ya_b, yb_b, zf + 0.76, zf + 0.785, "porcelain")
             furn.box(sx - 0.24, sx - 0.205, ya_b, yb_b, zf + 0.785, zf + 0.856, "porcelain")
             furn.box(sx + 0.205, sx + 0.24, ya_b, yb_b, zf + 0.785, zf + 0.856, "porcelain")
@@ -1713,9 +2090,16 @@ def _build_central_core_floor(st: MeshBuilder, furn: MeshBuilder, fi: int):
             furn.cyl(sx, fy_r, zf + 0.85, zf + 1.03, 0.018, "stainless", 8)
             fa_s, fb_s = sorted((fy_r, fy_r + sgn_w * 0.18))
             furn.box(sx - 0.018, sx + 0.018, fa_s, fb_s, zf + 1.01, zf + 1.045, "stainless")
+            # Countertop/wall stainless automatic soap dispenser beside faucet
+            furn.cyl(sx + 0.22, fy_r, zf + 0.85, zf + 0.96, 0.014, "stainless", 8)
+            furn.box(sx + 0.205, sx + 0.235, fa_s, fb_s, zf + 0.94, zf + 0.965, "stainless")
             cur_x = sx + 0.24
         if 2.20 > cur_x + 0.01:
             furn.box(cur_x, 2.20, ya_b, yb_b, zf + 0.76, zf + 0.85, "quartz")
+        # Stainless wall-mounted paper towel dispenser & recessed waste bin beside vanity (X = 2.65..3.05)
+        ta_d, tb_d = sorted((vy_wall, vy_wall + sgn_w * 0.14))
+        furn.box(2.65, 3.05, ta_d, tb_d, zf + 1.15, zf + 1.62, "stainless")
+        furn.box(2.70, 3.00, ta_d, tb_d, zf + 0.16, zf + 0.78, "stainless")
         # Backlit dark-framed vanity mirror mounted flush on tiled wet wall
         ma, mb = sorted((vy_wall, vy_wall + sgn_w * 0.04))
         mfa, mfb = sorted((vy_wall + sgn_w * 0.04, vy_wall + sgn_w * 0.06))
@@ -1798,11 +2182,27 @@ def build_all_interiors(mats: dict, coll, root):
     st.box(6.20, nw_x1_i, 33.00, 37.80, 0.015, z1, "carpet_office")               # East Carr East of NE Stair
     st.box(0.00, nw_x1_i, 37.80, nw_y1_i, 0.015, z1, "carpet_office")             # East Carr North
 
-    # Acoustic ceilings on Floor 1 (skipping the Double-Height SW Atrium void X = -6.8..+12.2, Y = -41.6..-27.5!)
+    # Acoustic ceilings on Floor 1 — CLEANLY CUT around Double-Height Atrium, 1F->2F Connector Feature Stair & BOTH Fire Stairwells (F01!)
     st.box(SW_X0 + T_EXT + 0.01, -6.80, SW_Y0 + T_EXT + 0.01, SW_Y1 - T_EXT - 0.01, c1 - 0.05, c1, "ceiling")
     st.box(12.20, SW_X1 - T_EXT - 0.01, SW_Y0 + T_EXT + 0.01, SW_Y1 - T_EXT - 0.01, c1 - 0.05, c1, "ceiling")
-    st.box(CN_X0 + 0.23, CN_X1 - 0.23, SW_Y1 - T_EXT - 0.01, NW_Y0 + T_EXT + 0.01, c1 - 0.05, c1, "ceiling")
-    st.box(nw_x0_i, nw_x1_i, nw_y0_i, nw_y1_i, c1 - 0.05, c1, "ceiling")
+    # Connector 1F ceiling split cleanly around open feature stair cutout (X = 6.40..12.70, Y = -23.00..-21.00 — F01!)
+    st.box(CN_X0 + 0.23, 6.40, SW_Y1 - T_EXT - 0.01, NW_Y0 + T_EXT + 0.01, c1 - 0.05, c1, "ceiling")
+    st.box(6.40, CN_X1 - 0.23, SW_Y1 - T_EXT - 0.01, -23.00, c1 - 0.05, c1, "ceiling")
+    st.box(6.40, CN_X1 - 0.23, -21.00, NW_Y0 + T_EXT + 0.01, c1 - 0.05, c1, "ceiling")
+    st.box(12.70, CN_X1 - 0.23, -23.00, -21.00, c1 - 0.05, c1, "ceiling")
+    # Crisp matte-black steel fascia trim framing all 4 inner edges of the 1F->2F stairwell cutout (strictly inside hole & Z=4.11..4.44 -> 0 SAT!)
+    st.box(6.405, 6.435, -22.995, -21.005, c1 - 0.04, FL[1] - 0.01, "charcoal")
+    st.box(12.665, 12.695, -22.995, -21.005, c1 - 0.04, FL[1] - 0.01, "charcoal")
+    st.box(6.435, 12.665, -22.995, -22.965, c1 - 0.04, FL[1] - 0.01, "charcoal")
+    st.box(6.435, 12.665, -21.035, -21.005, c1 - 0.04, FL[1] - 0.01, "charcoal")
+    # North Wing 1F ceiling split cleanly around BOTH enclosed Fire Stairwells (F01!)
+    st.box(nw_x0_i, -6.20, nw_y0_i, nw_y1_i, c1 - 0.05, c1, "ceiling")
+    st.box(-6.20, 6.20, nw_y0_i, -10.40, c1 - 0.05, c1, "ceiling")
+    st.box(-2.40, 6.20, -10.40, -5.60, c1 - 0.05, c1, "ceiling")
+    st.box(-6.20, 6.20, -5.60, 33.00, c1 - 0.05, c1, "ceiling")
+    st.box(-6.20, 2.40, 33.00, 37.80, c1 - 0.05, c1, "ceiling")
+    st.box(-6.20, 6.20, 37.80, nw_y1_i, c1 - 0.05, c1, "ceiling")
+    st.box(6.20, nw_x1_i, nw_y0_i, nw_y1_i, c1 - 0.05, c1, "ceiling")
 
     # ---- 1A. SIGNATURE 2-STORY DOUBLE-HEIGHT INNOVATION ATRIUM (DIRECT CSO PHOTO MATCH: official_cso_convergence_02.jpg!) ----
     # Exposed matte-black structural steel I-beam columns & 2F mezzanine girders framing the double-height atrium!
@@ -1899,63 +2299,129 @@ def build_all_interiors(mats: dict, coll, root):
         furn.cyl(-14.0, ry_l, c1 - 0.49, c1 - 0.05, 0.01, "stainless", 6)
         furn.cyl(-9.2, ry_l, c1 - 0.49, c1 - 0.05, 0.01, "stainless", 6)
 
-    # ---- 1C. CENTRAL CONNECTOR GALLERY & OPEN ARCHITECTURAL FEATURE STAIR (Y = -27.14..-19.91) ----
-    # Open steel-stringer & oak-tread architectural stair rising along North edge of Connector (X = +6.5..+13.2, Y = -23.0..-21.0)
+    # ---- 1C. CENTRAL CONNECTOR GALLERY & GROUNDED TWIN-STRINGER OPEN FEATURE STAIR (F01!) ----
+    # Open steel-stringer & oak-tread architectural stair rising along North edge of Connector (X = 6.50..12.70, Y = -22.90..-21.10)
     n_fs = 15
     sx_f0, sx_f1 = 6.60, 12.60
     sd_f = (sx_f1 - sx_f0) / n_fs
     sh_f = (FL[1] - z1) / n_fs
+    # Grounded steel anchor plinth cleanly in front of starter tread (0 oak/steel SAT!) + twin heavy sloped matte-black steel carriage stringers!
+    st.box(sx_f0 - 0.16, sx_f0 - 0.01, -22.82, -21.18, z1, z1 + 0.04, "charcoal")
+    st.sloped_rail_x(sx_f0 - 0.06, z1 + 0.06, sx_f1 + 0.08, FL[1] - 0.16, -22.62, 0.08, "charcoal")
+    st.sloped_rail_x(sx_f0 - 0.06, z1 + 0.06, sx_f1 + 0.08, FL[1] - 0.16, -21.38, 0.08, "charcoal")
     for s in range(n_fs):
         fx0, fx1 = sx_f0 + s * sd_f, sx_f0 + (s + 1) * sd_f
         fz1 = z1 + (s + 1) * sh_f
-        st.box(fx0, fx1, -22.90, -21.10, max(z1, fz1 - 0.14), fz1, "oak")
+        # Ground bottom starter tread firmly to 1F floor slab z1 (0 mm float — F01!)
+        fz0 = z1 if s == 0 else max(z1, fz1 - 0.12)
+        st.box(fx0, fx1, -22.90, -21.10, fz0, fz1, "oak")
         zr = z1 + ((s + 0.5) / n_fs) * (FL[1] - z1) + 0.90
         st.cyl(0.5 * (fx0 + fx1), -22.86, fz1, zr, 0.014, "charcoal", 6)
         st.cyl(0.5 * (fx0 + fx1), -21.14, fz1, zr, 0.014, "charcoal", 6)
-    st.sloped_rail_x(sx_f0, z1 + 0.92, sx_f1, FL[1] + 0.92, -22.86, 0.024, "charcoal")
-    st.sloped_rail_x(sx_f0, z1 + 0.92, sx_f1, FL[1] + 0.92, -21.14, 0.024, "charcoal")
+    st.sloped_rail_x(sx_f0, z1 + 0.92, sx_f1 + 0.10, FL[1] + 0.96, -22.86, 0.024, "charcoal")
+    st.sloped_rail_x(sx_f0, z1 + 0.92, sx_f1 + 0.10, FL[1] + 0.96, -21.14, 0.024, "charcoal")
     # Decorative slatted wood accent wall behind feature stair & Purdue art in Connector Gallery
     st.box(-14.6, -7.2, -20.15, -19.91, z1, zp1, "slat_wood")
     furn.box_uv01(-12.6, -9.2, -20.22, -20.15, z1 + 1.35, z1 + 2.45, "y0", "art_1", "charcoal")
 
-    # ---- 1D. NORTH WING FLOOR 1: FOUNDRY CAFÉ (NW) + CARR WORKPLACES COWORKING & HUDDLE SUITES (NE/EAST) ----
+    # ---- 1D. NORTH WING FLOOR 1: FOUNDRY CAFÉ (NW — F03!) + CARR WORKPLACES COWORKING & PITCH ROOM (F08!) ----
     _build_central_core_floor(st, furn, 0)
     # Partition dividing NW Foundry Café (X = -16.4..0.0, Y = +14.0..+41.0) from East Carr Workplaces 1F Commons
     _add_part_y(st, -5.50, 41.00, 0.00, z1, zp1, doors=[(4.0, 6.2), (24.0, 26.2)], cuts_x0=[14.0], cuts_x1=[14.0, 28.0])
     _add_part_x(st, -16.40, -0.07, 14.00, z1, zp1, doors=[(-9.2, -7.0)])
-    # Foundry Café Espresso Counter (NW Wing, X = -11.5..-4.5, Y = 33.0..34.0), 2-Group Espresso Machine & Pastry Case!
-    furn.box(-11.5, -4.5, 33.0, 33.9, z1, z1 + 0.96, "walnut")
-    furn.box(-11.6, -4.4, 32.9, 34.0, z1 + 0.96, z1 + 1.02, "quartz")
-    furn.box(-11.2, -10.2, 33.2, 33.8, z1 + 1.02, z1 + 1.56, "stainless")  # 2-group commercial espresso machine
-    furn.box(-11.1, -10.3, 33.16, 33.20, z1 + 1.32, z1 + 1.50, "charcoal")
-    furn.box(-9.4, -7.8, 33.1, 33.8, z1 + 1.02, z1 + 1.48, "quartz")        # glass pastry case base
-    iglz.box(-9.35, -7.85, 33.12, 33.78, z1 + 1.48, z1 + 1.72, "glass_clear")
-    # Slatted wood café backbar + shelves (Y = 35.8) + Café Bistro Tables & Armchairs overlooking State St & Foundry Dr!
-    furn.box(-11.4, -4.6, 35.6, 36.1, z1, z1 + 2.85, "slat_wood")
-    furn.box_uv01(-9.8, -6.2, 35.53, 35.60, z1 + 1.45, z1 + 2.45, "y0", "art_2", "charcoal")
+    # Overhauled Foundry Café Espresso Counter (X = -11.5..-4.5, Y = 33.0..33.9 — F03!)
+    furn.box(-11.48, -4.52, 33.05, 33.86, z1, z1 + 0.11, "charcoal")            # recessed dark toe-kick
+    furn.box(-11.50, -4.50, 33.00, 33.90, z1 + 0.11, z1 + 0.96, "walnut")       # front counter body
+    for sk_c in range(14):                                                      # vertical architectural walnut counter ribs
+        rx_c = -11.35 + sk_c * 0.50
+        furn.box(rx_c - 0.03, rx_c + 0.03, 32.97, 33.00, z1 + 0.12, z1 + 0.95, "oak")
+    furn.box(-11.60, -4.40, 32.90, 34.00, z1 + 0.96, z1 + 1.02, "quartz")
+    # Detailed 2-Group Commercial Stainless Espresso Machine (X = -11.20..-10.10) + Bean Grinder + POS Register!
+    furn.box(-11.20, -10.10, 33.24, 33.82, z1 + 1.02, z1 + 1.44, "stainless")
+    furn.box(-11.16, -10.14, 33.26, 33.80, z1 + 1.44, z1 + 1.48, "charcoal")    # cup-warmer rail deck
+    furn.box(-11.16, -10.14, 33.14, 33.24, z1 + 1.02, z1 + 1.07, "stainless")   # front drip tray
+    for gx_e in (-10.88, -10.42):
+        furn.cyl(gx_e, 33.20, z1 + 1.24, z1 + 1.36, 0.055, "charcoal", 10)      # chrome/black groupheads
+        furn.cyl(gx_e, 33.12, z1 + 1.20, z1 + 1.25, 0.018, "black_plastic", 8)  # portafilter handles
+        furn.cyl(gx_e + 0.13, 33.235, z1 + 1.12, z1 + 1.36, 0.011, "stainless", 6)  # steam wands anchored to chassis
+    # Commercial Coffee Grinder w/ Clear Bean Hopper (X = -9.75)
+    furn.box(-9.90, -9.60, 33.34, 33.66, z1 + 1.02, z1 + 1.36, "charcoal")
+    iglz.cyl(-9.75, 33.50, z1 + 1.36, z1 + 1.56, 0.11, "glass_clear", 10)
+    # Sleek Black POS Tablet Register (X = -8.75)
+    furn.box(-8.92, -8.58, 33.36, 33.56, z1 + 1.02, z1 + 1.05, "black_plastic")
+    furn.box(-8.80, -8.70, 33.42, 33.50, z1 + 1.05, z1 + 1.20, "black_plastic")
+    furn.box(-8.94, -8.56, 33.44, 33.48, z1 + 1.18, z1 + 1.40, "screen_dark")
+    # Clear Glass Pastry Display Case positioned cleanly to the RIGHT (X = -7.20..-5.30, real 4-post stainless rack + glass hood -> 0 floating, 0 SAT!)
+    furn.box(-7.20, -5.30, 33.10, 33.82, z1 + 1.02, z1 + 1.14, "charcoal")      # low sleek base (12cm)
+    iglz.box(-7.18, -5.32, 33.12, 33.80, z1 + 1.132, z1 + 1.60, "glass_clear")  # crystal-clear glass display hood
+    for cx_pc in (-7.12, -5.38):
+        for cy_pc in (33.20, 33.72):
+            furn.cyl(cx_pc, cy_pc, z1 + 1.14, z1 + 1.56, 0.012, "stainless", 6)
+    furn.box(-7.14, -5.36, 33.18, 33.74, z1 + 1.32, z1 + 1.345, "stainless")    # supported interior pastry shelf
+    for px_p in (-6.85, -6.45, -6.05, -5.65):
+        furn.cyl(px_p, 33.46, z1 + 1.14, z1 + 1.22, 0.075, "pastry_gold", 8)
+        furn.cyl(px_p, 33.46, z1 + 1.345, z1 + 1.425, 0.068, "pastry_gold", 8)
+    # Slatted wood café backbar (Y = 35.6) + raised unobstructed PURDUE FOUNDRY art + FOUNDRY CAFE menu board!
+    furn.box(-11.4, -4.6, 35.6, 36.1, z1, z1 + 2.95, "slat_wood")
+    furn.box_uv01(-11.0, -7.8, 35.53, 35.60, z1 + 1.72, z1 + 2.68, "y0", "art_2", "charcoal")
+    furn.box_uv01(-7.3, -5.0, 35.53, 35.60, z1 + 1.62, z1 + 2.68, "y0", "sign_cafe_menu", "charcoal")
+    # 3 Warm Café Globe Pendants suspended on rods directly over Espresso Bar (F03!)
+    for cpx in (-10.2, -8.0, -5.8):
+        furn.cyl(cpx, 33.45, c1 - 1.15, c1 - 0.05, 0.01, "charcoal", 6)
+        furn.globe(cpx, 33.45, c1 - 1.27, 0.13, "led_warm")
     for (bx, by) in [(-13.8, 28.5), (-9.6, 28.5), (-5.4, 28.5), (-13.8, 22.0), (-9.6, 22.0), (-5.4, 22.0)]:
         _add_table(furn, bx - 0.65, bx + 0.65, by - 0.65, by + 0.65, z1, 0.74, "oak", "charcoal")
         _add_modern_chair(furn, bx, by - 0.92, z1, "fab_mustard", "charcoal", "+Y")
         _add_modern_chair(furn, bx, by + 0.92, z1, "fab_charcoal", "charcoal", "-Y")
-    # Café Window Lounge Grouping along State St (Y = 38.6)
+    # Café Window Lounge Grouping along State St (Y = 38.6) + potted plants
     _add_lounge_chair_or_sofa(furn, -14.2, -12.0, 38.2, 39.2, z1, "fab_teal", "y1")
     _add_lounge_chair_or_sofa(furn, -9.2, -7.0, 38.2, 39.2, z1, "fab_orange", "y1")
-    # Carr Workplaces 1F Open Coworking Commons & Glass-Walled Huddle Rooms (East Wing X = 0.07..+16.4, Y = -5.5..+41.0; floor slab already carpet_office at z1!)
+    _add_potted_plant(furn, -14.8, 34.8, z1)
+    _add_potted_plant(furn, -3.2, 34.8, z1)
+
+    # Carr Workplaces 1F Open Coworking Commons (East Wing X = 0.07..+16.4 — upgraded to dense 4-seat pods + credenzas + whiteboards — F08!)
     _add_part_x(st, 0.07, 16.40, 14.00, z1, zp1, doors=[(6.5, 8.5)])
     _add_part_x(st, 0.07, 16.40, 28.00, z1, zp1, doors=[(6.5, 8.5)])
-    for wy in (0.5, 6.0, 19.5, 24.5):
-        for wx in (4.0, 9.0, 13.6):
-            _add_workstation(furn, wx, wy, z1, "+Y", "oak", "fab_charcoal")
-    # Glass-walled 1F Huddle Conference Rooms (Y = 28.0..32.8 & West-Mid Y = 0.0..13.5)
+    for py_cw, sc_m in [(2.5, "fab_teal"), (8.8, "fab_slate"), (18.2, "fab_mustard"), (23.8, "fab_teal")]:
+        _add_cowork_pod(furn, 4.8, py_cw, z1, sc_m, "oak")
+        _add_cowork_pod(furn, 11.4, py_cw, z1, "fab_slate" if sc_m != "fab_slate" else "fab_teal", "oak")
+    # Storage credenzas, framed glass whiteboards & potted plants in 1F Carr Workplaces bays!
+    _add_credenza(furn, 0.25, 0.85, 16.0, 20.5, z1, "+X")
+    _add_credenza(furn, 0.25, 0.85, 2.0, 6.5, z1, "+X")
+    furn.box(0.08, 0.12, 16.4, 20.1, z1 + 1.15, z1 + 2.35, "whiteboard")
+    furn.box(0.08, 0.12, 2.4, 6.1, z1 + 1.15, z1 + 2.35, "whiteboard")
+    _add_potted_plant(furn, 1.4, 13.1, z1)
+    _add_potted_plant(furn, 1.4, 27.1, z1)
+    # 1F NE Huddle Conference Room (Y = 28.0..40.5)
     _add_table(furn, 7.6, 13.8, 34.5, 36.2, z1, 0.75, "walnut", "charcoal")
     for cx_m in (8.6, 10.6, 12.6):
         _add_modern_chair(furn, cx_m, 34.15, z1, "fab_charcoal", "charcoal", "+Y")
         _add_modern_chair(furn, cx_m, 36.55, z1, "fab_charcoal", "charcoal", "-Y")
-    # West-Mid Collaboration Lounge & Startup Pitch Room (X = -16.4..-0.07, Y = -5.5..+13.9; floor slab already carpet_herring at z1!)
+    _add_credenza(furn, 8.5, 13.0, 28.10, 28.65, z1, "+Y")
+    furn.box(9.2, 12.3, 28.08, 28.14, z1 + 1.18, z1 + 2.42, "screen_dark")
+    # West-Mid Collaboration Lounge & Startup Pitch Room (X = -16.4..-0.07, Y = -5.5..+13.9 — enriched w/ 85" screen, credenza, lounge & plants!)
     _add_table(furn, -13.2, -5.2, 4.0, 5.6, z1, 0.75, "walnut", "charcoal")
     for cx_p in (-12.2, -10.2, -8.2, -6.2):
         _add_modern_chair(furn, cx_p, 3.65, z1, "fab_charcoal", "white_shell", "+Y")
         _add_modern_chair(furn, cx_p, 5.95, z1, "fab_charcoal", "white_shell", "-Y")
+    _add_credenza(furn, -11.8, -6.8, 13.30, 13.88, z1, "-Y")
+    furn.box(-11.2, -7.4, 13.86, 13.92, z1 + 1.18, z1 + 2.48, "black_plastic")
+    furn.box(-11.14, -7.46, 13.84, 13.86, z1 + 1.24, z1 + 2.42, "screen_dark")
+    _add_lounge_chair_or_sofa(furn, -14.2, -11.6, -2.5, -1.5, z1, "fab_slate", "y0")
+    _add_potted_plant(furn, -14.8, 12.8, z1)
+    _add_potted_plant(furn, -1.4, 12.8, z1)
+
+    # Visible Gridded Recessed LED Ceiling Troffers across ALL Floor 1 spaces (Foundry Cafe, Carr, Pitch, Connector, Elev Lobby — F03, F08!)
+    for lx in (-12.0, -8.0, -4.0, 4.5, 11.5):
+        for ly in (-15.0, -1.5, 4.5, 10.5, 18.0, 24.5, 31.0, 37.5):
+            # Keep strictly clear of both Fire Stairwells & Restrooms
+            if -6.6 < lx < 6.6 and -19.0 < ly < -5.2:
+                continue
+            if 2.0 < lx < 6.6 and 32.5 < ly < 38.2:
+                continue
+            st.box(lx - 0.65, lx + 0.65, ly - 0.18, ly + 0.18, c1 - 0.075, c1 - 0.05, "led_warm")
+    for lx in (-10.0, -3.5, 2.5):
+        st.box(lx - 0.65, lx + 0.65, -24.50, -24.14, c1 - 0.075, c1 - 0.05, "led_warm")
 
     # =========================================================================
     # FLOORS 2, 3, 4 & 5 (COMPLETE FURNISHED OFFICE, COWORKING, BOARDROOM & LAB FLOORS!)
@@ -1979,6 +2445,20 @@ def build_all_interiors(mats: dict, coll, root):
             st.box(6.40, CN_X1 - 0.23, sw_y1_i, -23.00, zf - SLAB_T, zf, "concrete_polish")
             st.box(6.40, CN_X1 - 0.23, -21.00, nw_y0_u, zf - SLAB_T, zf, "concrete_polish")
             st.box(12.70, CN_X1 - 0.23, -23.00, -21.00, zf - SLAB_T, zf, "concrete_polish")
+            # 3-Sided Matte-Black Steel-and-Cable Safety Guardrail enclosing 2F Feature Stairwell Cutout (X=6.40..12.70, Y=-23.0..-21.0 — F01!)
+            # South edge (Y = -23.04..-22.98), North edge (Y = -21.02..-20.96), West end (X = 6.34..6.40); East arrival open!
+            furn.box(6.34, 12.72, -23.04, -22.98, zf + 1.02, zf + 1.08, "charcoal")
+            furn.box(6.34, 12.72, -21.02, -20.96, zf + 1.02, zf + 1.08, "charcoal")
+            furn.box(6.34, 6.40, -22.98, -21.02, zf + 1.02, zf + 1.08, "charcoal")
+            for rz in (zf + 0.25, zf + 0.50, zf + 0.70, zf + 0.90):
+                furn.cyl_x(6.37, 12.70, -23.01, rz, 0.010, "charcoal", 6)
+                furn.cyl_x(6.37, 12.70, -20.99, rz, 0.010, "charcoal", 6)
+                furn.cyl_y(6.37, -23.00, -21.00, rz, 0.010, "charcoal", 6)
+            for k in range(6):
+                rx_g = 6.37 + k * ((12.70 - 6.37) / 5.0)
+                furn.box(rx_g - 0.02, rx_g + 0.02, -23.03, -22.99, zf, zf + 1.02, "charcoal")
+                furn.box(rx_g - 0.02, rx_g + 0.02, -21.01, -20.97, zf, zf + 1.02, "charcoal")
+            furn.box(6.35, 6.39, -22.02, -21.98, zf, zf + 1.02, "charcoal")
             # Iconic Matte-Black Cable/Rod Mezzanine Guardrails along open Atrium drop-offs (official_cso_convergence_02.jpg!)
             # North overlook rail (X = -6.80..+11.80 at Y = -27.50)
             furn.box(-6.80, 11.80, -27.54, -27.46, zf + 1.02, zf + 1.08, "charcoal")
@@ -2013,27 +2493,41 @@ def build_all_interiors(mats: dict, coll, root):
             st.box(sw_x0_i, sw_x1_i, sw_y0_i, sw_y1_i, zf - SLAB_T, zf, "carpet_office")
             st.box(CN_X0 + 0.23, CN_X1 - 0.23, sw_y1_i, nw_y0_u, zf - SLAB_T, zf, "concrete_polish")
             st.box(sw_x0_i, sw_x1_i, sw_y0_i, sw_y1_i, zc - 0.05, zc, "ceiling")
-            # South Wing Panoramic Executive Boardroom (West half) + Innovation Lounge (East half)!
+            # South Wing Panoramic Executive Boardroom (West half) + Innovation Lounge (East half — enriched w/ 85" AV, credenza, linear LEDs, baseboards & plants — F08!)
             _add_curtainwall_y(iglz, sw_y0_i + 0.1, sw_y1_i - 0.1, 0.0, zf, zc - 0.05, 6, [], "glass_clear", thick=0.08)
             _add_table(furn, -13.2, -4.2, -35.8, -33.6, zf, 0.75, "walnut", "charcoal")
             for cx_b in (-12.2, -10.4, -8.6, -6.8, -5.0):
                 _add_modern_chair(furn, cx_b, -36.15, zf, "fab_charcoal", "white_shell", "+Y")
                 _add_modern_chair(furn, cx_b, -33.25, zf, "fab_charcoal", "white_shell", "-Y")
-            # East Panoramic Lounge & Collaboration Zone
-            _add_lounge_chair_or_sofa(furn, 3.2, 4.2, -37.2, -34.2, zf, "fab_slate" if fi % 2 == 0 else "fab_burgundy", "x0")
-            _add_table(furn, 5.2, 6.8, -36.5, -34.9, zf, 0.44, "walnut", "charcoal")
-            _add_lounge_chair_or_sofa(furn, 7.6, 8.6, -37.0, -36.0, zf, "fab_mustard", "x1")
-            _add_lounge_chair_or_sofa(furn, 7.6, 8.6, -35.4, -34.4, zf, "fab_teal", "x1")
-            for wx_s in (11.5, 14.5):
-                _add_workstation(furn, wx_s, -33.5, zf, "-Y", "oak", "fab_charcoal")
-                _add_workstation(furn, wx_s, -38.0, zf, "+Y", "oak", "fab_charcoal")
+            # 85" Wall-Mounted Boardroom AV Display + Walnut AV Credenza + Glass Whiteboard on North Boardroom Wall (Y = sw_y1_i)
+            _add_part_x(st, -15.5, -1.5, sw_y1_i - 0.08, zf, zp, doors=[])
+            _add_credenza(furn, -11.5, -5.8, sw_y1_i - 0.74, sw_y1_i - 0.16, zf, "-Y")
+            furn.box(-10.8, -6.5, sw_y1_i - 0.22, sw_y1_i - 0.15, zf + 1.16, zf + 2.48, "black_plastic")
+            furn.box(-10.74, -6.56, sw_y1_i - 0.24, sw_y1_i - 0.22, zf + 1.22, zf + 2.42, "screen_dark")
+            furn.box(-14.6, -12.0, sw_y1_i - 0.19, sw_y1_i - 0.15, zf + 1.12, zf + 2.28, "whiteboard")
+            # Suspended Linear LED Light Bars directly over Boardroom Table + perimeter dark cove baseboards!
+            for lx_b in (-10.8, -6.6):
+                furn.box(lx_b - 1.6, lx_b + 1.6, -34.78, -34.62, zc - 0.52, zc - 0.46, "led_warm")
+                furn.cyl(lx_b - 1.3, -34.70, zc - 0.46, zc - 0.05, 0.01, "stainless", 6)
+                furn.cyl(lx_b + 1.3, -34.70, zc - 0.46, zc - 0.05, 0.01, "stainless", 6)
+            st.box(sw_x0_i, sw_x1_i, sw_y0_i, sw_y0_i + 0.018, zf + 0.008, zf + 0.118, "cove_base")
+            _add_potted_plant(furn, -15.2, -29.2, zf)
+            _add_potted_plant(furn, -1.6, -29.2, zf)
+            # East Panoramic Lounge & Collaboration Zone w/ accent area rug & plants
+            st.box(2.5, 9.4, -38.0, -33.4, zf, zf + 0.010, "rug_accent")
+            _add_lounge_chair_or_sofa(furn, 3.2, 4.2, -37.2, -34.2, zf + 0.010, "fab_slate" if fi % 2 == 0 else "fab_burgundy", "x0")
+            _add_table(furn, 5.2, 6.8, -36.5, -34.9, zf + 0.010, 0.44, "walnut", "charcoal")
+            _add_lounge_chair_or_sofa(furn, 7.6, 8.6, -37.0, -36.0, zf + 0.010, "fab_mustard", "x1")
+            _add_lounge_chair_or_sofa(furn, 7.6, 8.6, -35.4, -34.4, zf + 0.010, "fab_teal", "x1")
+            _add_cowork_pod(furn, 13.5, -35.6, zf, "fab_teal", "oak")
+            _add_potted_plant(furn, 15.8, -29.2, zf)
             # Connector Sky-Lounge Seating overlooking Foundry Dr & East Campus
             for lx_c in (-10.5, 10.5):
                 _add_table(furn, lx_c - 1.2, lx_c + 1.2, -24.2, -22.8, zf, 0.74, "oak", "charcoal")
                 _add_modern_chair(furn, lx_c - 0.6, -24.55, zf, "fab_charcoal", "charcoal", "+Y")
                 _add_modern_chair(furn, lx_c + 0.6, -22.45, zf, "fab_charcoal", "charcoal", "-Y")
 
-        # North Wing Floor Slab (split cleanly around the 2 enclosed fire stairwells & inset cleanly from exterior walls!) + Ceiling
+        # North Wing Floor Slab (split cleanly around the 2 enclosed fire stairwells & inset cleanly from exterior walls!)
         st.box(nw_x0_u, -6.20, nw_y0_u, nw_y1_u, zf - SLAB_T, zf, "carpet_office")
         st.box(-6.20, 6.20, nw_y0_u, -10.40, zf - SLAB_T, zf, "carpet_office")
         st.box(-2.40, 6.20, -10.40, -5.60, zf - SLAB_T, zf, "carpet_office")
@@ -2043,13 +2537,22 @@ def build_all_interiors(mats: dict, coll, root):
         st.box(6.20, nw_x1_u, nw_y0_u, nw_y1_u, zf - SLAB_T, zf, "carpet_office")
 
         st.box(CN_X0 + 0.23, CN_X1 - 0.23, sw_y1_i, nw_y0_u, zc - 0.05, zc, "ceiling")
-        st.box(nw_x0_u, nw_x1_u, nw_y0_u, nw_y1_u, zc - 0.05, zc, "ceiling")
+        # Split North Wing ACT ceiling around BOTH Fire Stairwells on Floors 2, 3, 4 (fi=1,2,3); cap solid on Floor 5 (fi==4 — F01!)
+        if fi < 4:
+            st.box(nw_x0_u, -6.20, nw_y0_u, nw_y1_u, zc - 0.05, zc, "ceiling")
+            st.box(-6.20, 6.20, nw_y0_u, -10.40, zc - 0.05, zc, "ceiling")
+            st.box(-2.40, 6.20, -10.40, -5.60, zc - 0.05, zc, "ceiling")
+            st.box(-6.20, 6.20, -5.60, 33.00, zc - 0.05, zc, "ceiling")
+            st.box(-6.20, 2.40, 33.00, 37.80, zc - 0.05, zc, "ceiling")
+            st.box(-6.20, 6.20, 37.80, nw_y1_u, zc - 0.05, zc, "ceiling")
+            st.box(6.20, nw_x1_u, nw_y0_u, nw_y1_u, zc - 0.05, zc, "ceiling")
+        else:
+            st.box(nw_x0_u, nw_x1_u, nw_y0_u, nw_y1_u, zc - 0.05, zc, "ceiling")
 
         # Build continuous Central Core (3-Car Elevators + Men's/Women's Tiled Restrooms + 2 Fire Stairwells!)
         _build_central_core_floor(st, furn, fi)
 
-        # ---- North Wing Glass-Front Perimeter Private Offices + Open Coworking/Research Core + Breakroom! ----
-        # Pier-aligned West & East suite dividers so EVERY partition lands dead-center on a solid exterior window pier (0 blocked glazing!)
+        # ---- North Wing Glass-Front Perimeter Executive Private Offices (enriched w/ credenzas, guest chairs, art & plants — F08!) ----
         w_suite_ys = [-5.57, -0.75, 4.07, 13.71, 18.53, 28.17, 32.99]
         e_suite_ys = [-3.23, 1.55, 6.33, 11.11, 20.67, 25.45, 30.23]
         for k in range(6):
@@ -2059,35 +2562,58 @@ def build_all_interiors(mats: dict, coll, root):
             _add_curtainwall_y(iglz, ya + 0.08, ym - 0.55, -10.80, zf, zc - 0.05, 2, [], "glass_clear", thick=0.07)
             _add_curtainwall_y(iglz, ym + 0.55, yb - 0.08, -10.80, zf, zc - 0.05, 2, [], "glass_clear", thick=0.07)
             _add_workstation(furn, -14.2, ym, zf, "+X", "walnut" if fi >= 3 else "oak", "fab_charcoal")
+            # Guest chairs, walnut credenza, framed art & potted plant inside every West perimeter office!
+            _add_modern_chair(furn, -12.6, ym - 0.45, zf, "fab_teal" if k % 2 == 0 else "fab_slate", "charcoal", "-X")
+            _add_modern_chair(furn, -12.6, ym + 0.45, zf, "fab_teal" if k % 2 == 0 else "fab_slate", "charcoal", "-X")
+            _add_credenza(furn, -15.4, -12.8, ya + 0.12, ya + 0.62, zf, "+Y")
+            furn.box_uv01(-14.8, -13.2, ya + 0.075, ya + 0.12, zf + 1.25, zf + 2.15, "y1", "art_1" if k % 2 == 0 else "art_2", "charcoal")
+            _add_potted_plant(furn, -16.1, yb - 0.55, zf)
+
             eya, eyb = e_suite_ys[k], e_suite_ys[k + 1]
             eym = 0.5 * (eya + eyb)
             _add_part_x(st, 10.87, nw_x1_u, eya, zf, zp, doors=[])
             _add_curtainwall_y(iglz, eya + 0.08, eym - 0.55, 10.80, zf, zc - 0.05, 2, [], "glass_clear", thick=0.07)
             _add_curtainwall_y(iglz, eym + 0.55, eyb - 0.08, 10.80, zf, zc - 0.05, 2, [], "glass_clear", thick=0.07)
             _add_workstation(furn, 14.2, eym, zf, "-X", "walnut" if fi >= 3 else "oak", "fab_charcoal")
+            _add_modern_chair(furn, 12.6, eym - 0.45, zf, "fab_mustard" if k % 2 == 0 else "fab_slate", "charcoal", "+X")
+            _add_modern_chair(furn, 12.6, eym + 0.45, zf, "fab_mustard" if k % 2 == 0 else "fab_slate", "charcoal", "+X")
+            _add_credenza(furn, 12.8, 15.4, eya + 0.12, eya + 0.62, zf, "+Y")
+            furn.box_uv01(13.2, 14.8, eya + 0.075, eya + 0.12, zf + 1.25, zf + 2.15, "y1", "art_2" if k % 2 == 0 else "art_1", "charcoal")
+            _add_potted_plant(furn, 16.1, eyb - 0.55, zf)
         _add_part_x(st, nw_x0_u, -10.87, w_suite_ys[-1], zf, zp, doors=[])
         _add_part_x(st, 10.87, nw_x1_u, e_suite_ys[-1], zf, zp, doors=[])
 
-        # Central Open Coworking / Innovation Benching & Research Workstations (X = -6.0..+6.0, Y = -2.0..+29.0)
-        for wy in (1.5, 7.5, 13.5, 19.5, 25.5):
-            for wx in (-4.2, -1.4, 1.4, 4.2):
-                _add_workstation(furn, wx, wy, zf, "+Y", "oak", "fab_charcoal")
+        # Central Open Collaborative Coworking Benching Pods (6 pods = 24 seats, acoustic screens, credenzas, whiteboards & plants — F08!)
+        pod_colors = ("fab_teal", "fab_slate", "fab_mustard")
+        for r_idx, wy in enumerate((2.2, 11.2, 20.2, 27.6)):
+            _add_cowork_pod(furn, -3.6, wy, zf, pod_colors[(r_idx + fi) % 3], "oak")
+            _add_cowork_pod(furn,  3.6, wy, zf, pod_colors[(r_idx + fi + 1) % 3], "oak")
+        # Central collaborative print/supply credenzas + framed glass whiteboard on SW stair North wall + potted greenery
+        _add_credenza(furn, -5.4, -3.0, -5.46, -4.92, zf, "+Y")
+        furn.box(-5.3, -3.1, -5.52, -5.48, zf + 1.15, zf + 2.30, "whiteboard")
+        for ppx, ppy in [(-7.4, 2.2), (7.4, 2.2), (-7.4, 15.5), (7.4, 15.5), (-7.4, 27.5), (7.4, 27.5)]:
+            _add_potted_plant(furn, ppx, ppy, zf)
 
-        # North End Community Breakroom & Kitchenette (X = -15.5..-3.5, Y = +33.08..+40.8, cleanly North of w_suite_ys[-1]=32.99!)
-        st.box(-14.6, -7.1, 33.08, 33.18, zf, zp, "tile")
-        furn.box(-14.5, -8.5, 33.18, 33.88, zf, zf + 0.90, "walnut")
-        furn.box(-14.6, -8.4, 33.18, 33.98, zf + 0.90, zf + 0.95, "quartz")
-        furn.box(-14.5, -8.5, 33.18, 33.58, zf + 1.50, zf + 2.25, "walnut")
-        furn.box(-8.2, -7.2, 33.18, 33.98, zf, zf + 2.08, "stainless")  # stainless fridge
+        # North End Community Breakroom & Detailed Commercial Kitchenette (F02!)
+        _add_breakroom_kitchenette(st, furn, zf, zp, zc)
         for btx in (-12.5, -8.5, -4.5):
             _add_table(furn, btx - 0.70, btx + 0.70, 37.2, 38.4, zf, 0.74, "oak", "charcoal")
             _add_modern_chair(furn, btx, 36.85, zf, "fab_mustard" if fi % 2 == 1 else "fab_teal", "charcoal", "+Y")
             _add_modern_chair(furn, btx, 38.75, zf, "fab_charcoal", "charcoal", "-Y")
 
-        # Recessed Linear LED Ceiling Troffers along Corridors & Work Zones (0 overlap, cleanly abutting ceiling bottom!)
-        for lx in (-8.4, 0.0, 8.4):
-            for ly in (-14.0, -4.0, 6.0, 16.0, 26.0, 36.0):
-                st.box(lx - 0.65, lx + 0.65, ly - 0.16, ly + 0.16, zc - 0.075, zc - 0.05, "led_warm")
+        # Comprehensive Visible Gridded Recessed LED Ceiling Troffers across ALL Upper-Floor Zones (F08!)
+        for lx in (-13.8, -8.4, -3.6, 3.6, 8.4, 13.8):
+            for ly in (-14.0, -2.0, 6.0, 14.0, 22.0, 29.2, 36.5):
+                # Keep strictly clear of both Fire Stairwells & Restroom area (restrooms have dedicated troffers!)
+                if -6.6 < lx < 6.6 and -19.0 < ly < -5.2:
+                    continue
+                if 2.0 < lx < 6.6 and 32.5 < ly < 38.2:
+                    continue
+                st.box(lx - 0.65, lx + 0.65, ly - 0.18, ly + 0.18, zc - 0.075, zc - 0.05, "led_warm")
+        if fi >= 2:
+            for lx in (4.5, 12.5):
+                for ly in (-37.5, -32.0):
+                    st.box(lx - 0.65, lx + 0.65, ly - 0.18, ly + 0.18, zc - 0.075, zc - 0.05, "led_warm")
         # Flush ceiling-mounted red EXIT signs near both Fire Stairwells
         st.box(-7.10, -7.06, -9.80, -9.46, zc - 0.25, zc - 0.05, "exit_red")
         st.box( 1.50,  1.54, 33.60, 33.94, zc - 0.25, zc - 0.05, "exit_red")
@@ -2122,43 +2648,46 @@ def add_area_light(name: str, x: float, y: float, z: float, energy: float,
 
 def add_interior_lights(coll, root):
     specs = [
-        # Floor 1 Grand Double-Height Atrium, Conference Room, Connector, Café, Coworking
-        ("L_F1_Atrium_S",     2.0, -37.0, CL[1] - 0.16, 520, 6.0, 5.0),
-        ("L_F1_Atrium_N",     2.0, -30.5, CL[1] - 0.16, 480, 6.0, 4.5),
-        ("L_F1_Atrium_W",    -4.0, -34.5, CL[1] - 0.16, 420, 4.5, 5.0),
-        ("L_F1_ConfRoom_S", -12.0, -37.5, CL[0] - 0.14, 320, 4.5, 4.5),
-        ("L_F1_ConfRoom_N", -12.0, -31.5, CL[0] - 0.14, 320, 4.5, 4.5),
-        ("L_F1_Connector_W", -8.0, -23.5, CL[0] - 0.14, 240, 4.0, 3.0),
-        ("L_F1_Connector_E",  8.0, -23.5, CL[0] - 0.14, 240, 4.0, 3.0),
-        ("L_F1_Cafe_N",      -8.5,  33.0, CL[0] - 0.14, 340, 5.0, 5.0),
-        ("L_F1_Cafe_S",      -8.5,  22.0, CL[0] - 0.14, 320, 5.0, 5.0),
-        ("L_F1_Pitch_W",     -8.5,   4.5, CL[0] - 0.14, 300, 5.0, 5.0),
-        ("L_F1_Carr_S",       8.5,   4.5, CL[0] - 0.14, 300, 5.0, 5.0),
-        ("L_F1_Carr_N",       8.5,  22.0, CL[0] - 0.14, 300, 5.0, 5.0),
-        ("L_F1_Carr_NE",     10.5,  35.5, CL[0] - 0.14, 260, 4.0, 4.0),
+        # Floor 1 Grand Double-Height Atrium, Conference Room, Connector, Café, Coworking & Pitch Room (bright balanced F03/F08!)
+        ("L_F1_Atrium_S",     2.0, -37.0, CL[1] - 0.16, 620, 6.0, 5.0),
+        ("L_F1_Atrium_N",     2.0, -30.5, CL[1] - 0.16, 560, 6.0, 4.5),
+        ("L_F1_Atrium_W",    -4.0, -34.5, CL[1] - 0.16, 480, 4.5, 5.0),
+        ("L_F1_ConfRoom_S", -12.0, -37.5, CL[0] - 0.14, 420, 4.5, 4.5),
+        ("L_F1_ConfRoom_N", -12.0, -31.5, CL[0] - 0.14, 420, 4.5, 4.5),
+        ("L_F1_Connector_W", -7.5, -23.5, CL[0] - 0.14, 380, 5.0, 3.5),
+        ("L_F1_Connector_E",  8.5, -25.0, CL[0] - 0.14, 340, 4.5, 2.2),
+        ("L_F1_Cafe_N",      -8.5,  33.5, CL[0] - 0.14, 520, 6.0, 5.0),
+        ("L_F1_Cafe_S",      -8.5,  22.0, CL[0] - 0.14, 480, 6.0, 5.0),
+        ("L_F1_Pitch_W",     -8.5,   4.5, CL[0] - 0.14, 460, 6.0, 6.0),
+        ("L_F1_Carr_S",       8.2,   5.0, CL[0] - 0.14, 520, 7.0, 6.0),
+        ("L_F1_Carr_N",       8.2,  21.0, CL[0] - 0.14, 520, 7.0, 6.0),
+        ("L_F1_Carr_NE",     10.5,  35.5, CL[0] - 0.14, 420, 5.0, 5.0),
         # Floor 2 Mezzanine & Sky-View Boardroom
-        ("L_F2_Mezz_W",     -12.0, -35.0, CL[1] - 0.14, 260, 4.0, 5.0),
-        ("L_F2_Boardroom",   14.6, -34.5, CL[1] - 0.14, 280, 3.5, 5.5),
+        ("L_F2_Mezz_W",     -12.0, -35.0, CL[1] - 0.14, 360, 4.5, 5.5),
+        ("L_F2_Boardroom",   14.6, -34.5, CL[1] - 0.14, 380, 3.5, 5.5),
     ]
-    # Add Core Elevators, Men's/Women's Restrooms, Stairwells & North/South Suite lights across all 5 floors!
+    # Add Core Elevators, East Corridor, Men's/Women's Restrooms, Stairwells & North/South Suite lights across all 5 floors!
     for fi in range(5):
         zc = CL[fi] - 0.14
         tag = f"F{fi + 1}"
-        specs.append((f"L_{tag}_ElevLobby",  -8.2, -14.5, zc, 160, 2.5, 4.5))
-        specs.append((f"L_{tag}_Bath_M",      0.5, -16.5, zc, 150, 4.0, 2.0))
-        specs.append((f"L_{tag}_Bath_W",      0.5, -12.5, zc, 150, 4.0, 2.0))
-        specs.append((f"L_{tag}_Stair_SW",   -4.3,  -8.0, zc, 110, 2.0, 2.5))
+        specs.append((f"L_{tag}_ElevLobby",  -9.5, -14.5, zc, 260, 3.5, 5.5))
+        specs.append((f"L_{tag}_EastCorr",    9.5, -14.5, zc, 280, 3.5, 5.5))
+        specs.append((f"L_{tag}_Bath_M",      0.5, -16.5, zc, 220, 4.5, 2.0))
+        specs.append((f"L_{tag}_Bath_W",      0.5, -12.5, zc, 220, 4.5, 2.0))
+        specs.append((f"L_{tag}_Stair_SW",   -4.3,  -8.0, zc, 160, 2.0, 2.5))
         if fi >= 1:
-            specs.append((f"L_{tag}_NW_Core_S",  0.0,   4.5, zc, 320, 6.0, 5.0))
-            specs.append((f"L_{tag}_NW_Core_M",  0.0,  16.5, zc, 320, 6.0, 5.0))
-            specs.append((f"L_{tag}_NW_Core_N",  0.0,  27.0, zc, 300, 6.0, 5.0))
-            specs.append((f"L_{tag}_Breakroom", -9.5,  36.5, zc, 260, 5.0, 4.0))
-            specs.append((f"L_{tag}_Suite_W",  -14.0,  14.0, zc, 240, 3.5, 6.0))
-            specs.append((f"L_{tag}_Suite_E",   14.0,  14.0, zc, 240, 3.5, 6.0))
+            specs.append((f"L_{tag}_NW_Core_S",  0.0,   4.0, zc, 520, 8.0, 6.0))
+            specs.append((f"L_{tag}_NW_Core_M",  0.0,  15.0, zc, 520, 8.0, 6.0))
+            specs.append((f"L_{tag}_NW_Core_N",  0.0,  26.5, zc, 480, 8.0, 6.0))
+            specs.append((f"L_{tag}_Breakroom", -9.5,  36.5, zc, 460, 6.0, 4.5))
+            specs.append((f"L_{tag}_Suite_WS", -14.0,   4.0, zc, 320, 3.5, 6.0))
+            specs.append((f"L_{tag}_Suite_WN", -14.0,  22.0, zc, 320, 3.5, 6.0))
+            specs.append((f"L_{tag}_Suite_ES",  14.0,   4.0, zc, 320, 3.5, 6.0))
+            specs.append((f"L_{tag}_Suite_EN",  14.0,  22.0, zc, 320, 3.5, 6.0))
         if fi >= 2:
-            specs.append((f"L_{tag}_S_Board",   -8.5, -34.8, zc, 320, 6.0, 5.0))
-            specs.append((f"L_{tag}_S_Lounge",   8.5, -34.8, zc, 320, 6.0, 5.0))
-            specs.append((f"L_{tag}_Conn",       0.0, -23.5, zc, 220, 6.0, 3.5))
+            specs.append((f"L_{tag}_S_Board",   -8.5, -34.8, zc, 520, 7.0, 6.0))
+            specs.append((f"L_{tag}_S_Lounge",   8.5, -34.8, zc, 520, 7.0, 6.0))
+            specs.append((f"L_{tag}_Conn",       0.0, -23.5, zc, 360, 8.0, 3.5))
 
     for name, x, y, z, en, sx, sy in specs:
         add_area_light(name, x, y, z, en, sx, sy, coll, root)

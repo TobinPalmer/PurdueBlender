@@ -1,0 +1,95 @@
+{
+  "asset_path": "modular/buildings/convergence_center.blend",
+  "asset_bytes": 10802978,
+  "asset_sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+  "contract": {
+    "scene_name": "Scene",
+    "scene_ok": true,
+    "sole_collection": "Asset_convergence_center",
+    "sole_collection_ok": true,
+    "coll_props": {
+      "building_id": "convergence_center",
+      "source_feature_id": 946,
+      "placement_origin_xy_m": [
+        -1131.698568664057,
+        -405.52500592356535
+      ],
+      "local_coordinates": true
+    },
+    "root_ok": true,
+    "total_objects": 89,
+    "mesh_objects": 7,
+    "light_objects": 81,
+    "total_verts": 211838,
+    "total_faces": 249417,
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0,
+    "unparented": [],
+    "preview_objs": [],
+    "massing_datablocks": 0,
+    "packed_images": 30,
+    "unpacked_images": [],
+    "bounds_m": {
+      "x": [
+        -20.4,
+        23.65
+      ],
+      "y": [
+        -51.5,
+        44.4
+      ],
+      "z": [
+        0.0,
+        23.45
+      ]
+    }
+  },
+  "sat": {
+    "4mm": {
+      "diff_mat": 0,
+      "cross_obj": 0,
+      "same_obj": 0,
+      "top_groups": []
+    },
+    "6mm": {
+      "diff_mat": 0,
+      "cross_obj": 0,
+      "same_obj": 0,
+      "top_groups": []
+    }
+  },
+  "integrity": {
+    "total_closed_shells": 16964,
+    "inverted_shells": 0,
+    "inverted_samples": [],
+    "non_manifold_edges": 0,
+    "smooth_90deg_faces": 0
+  },
+  "floating": {
+    "total_components": 16964,
+    "grounded_components": 16964,
+    "floating_gt_18mm": 0,
+    "floating_groups": []
+  },
+  "glazing_lighting_uv": {
+    "ext_glazing_panes": 1758,
+    "blocked_ext_panes": 0,
+    "blocked_samples": [],
+    "sky_leaks": 0,
+    "sky_leak_samples": [],
+    "visible_area_lights": 0,
+    "mirrored_sign_art_uvs": 0,
+    "mirrored_samples": [],
+    "flat_2node_materials": 0,
+    "forensic_circulation": {
+      "feature_stair_treads": 15,
+      "feature_stair_lowest_gap_m": 0.085,
+      "feature_stair_ceiling_blocks": 0,
+      "feature_stair_ceiling_block_samples": [],
+      "feature_stair_2f_guardrail_hits": 20,
+      "fire_stair_ceiling_blocks": 0,
+      "fire_stair_block_samples": []
+    }
+  }
+}
