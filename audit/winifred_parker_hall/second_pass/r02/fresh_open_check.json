@@ -1,0 +1,86 @@
+{
+  "asset_id": "winifred_parker_hall",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\winifred_parker_hall.blend",
+  "sha256": "13e64f3a099b699941b8369e914089c037dae2377659ae57b282101e991cd9c4",
+  "blend_mtime": 1796885128.6830046,
+  "PASS_ALL": true,
+  "checks": {
+    "scene_match": true,
+    "collection_match": true,
+    "root_match": true,
+    "zero_cameras": true,
+    "zero_external_libs": true,
+    "zero_fonts": true,
+    "zero_nan_verts": true,
+    "all_images_packed": true,
+    "zero_bad_visible_lights": true,
+    "zero_sat_inter": true,
+    "zero_sat_intra": true,
+    "zero_blocked_glazing": true,
+    "zero_neighbor_collisions": true
+  },
+  "counts": {
+    "objects": 37,
+    "meshes": 13,
+    "verts": 204203,
+    "polys": 49152,
+    "lights": 23,
+    "bad_visible_lights": 0,
+    "images_total": 21,
+    "images_packed": 21,
+    "ext_glass_panes": 356,
+    "blocked_glazing": 0,
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "neighbor_collisions": 0,
+    "nan_verts": 0
+  },
+  "bounds_local": {
+    "x": [
+      -53.2,
+      8.25
+    ],
+    "y": [
+      -39.9318,
+      52.7522
+    ],
+    "z": [
+      -0.04,
+      21.26
+    ]
+  },
+  "bounds_total_world": {
+    "x": [
+      -597.45,
+      -536.0
+    ],
+    "y": [
+      2.4932,
+      95.1772
+    ],
+    "z": [
+      -0.04,
+      21.26
+    ]
+  },
+  "bounds_building_world": {
+    "x": [
+      -589.6037,
+      -538.0072
+    ],
+    "y": [
+      10.365,
+      89.6477
+    ],
+    "z": [
+      0.0,
+      21.26
+    ]
+  },
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "blocked_glazing_samples": [],
+  "neighbor_collision_samples": [],
+  "bad_lights": [],
+  "unpacked_images": []
+}

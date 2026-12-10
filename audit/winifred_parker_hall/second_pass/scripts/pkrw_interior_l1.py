@@ -280,27 +280,33 @@ def build_level1_interior(col, root, b_l1, b_ceil, b_furn):
                        (5.33, sy_v - 0.46, z0 + 2.20), (5.33, sy_v + 0.46, z0 + 2.20), "mirror_glass")
     b_furn.box(5.14, 5.40, 17.00, 17.55, z0 + 1.28, z0 + 1.74, "stainless", skip_faces={"+X"})
     b_furn.box(4.86, 5.40, 16.95, 17.60, z0, z0 + 0.78, "stainless", skip_faces={"-Z"})
-    # Complete Floor-Anchored ADA Stall along South Tile Wall (-1.2..+2.0, Y=16.82..19.05) w/ Swung-Open Door!
-    add_sculpted_toilet(b_furn, 0.40, 17.45, z0, back_dir="-Y")
-    b_furn.cylinder_z(0.40, 17.16, z0 + 0.92, z0 + 1.24, 0.026, "chrome", segs=12, cap_bot=False)
-    b_furn.pipe((0.40, 17.16, z0 + 1.12), (0.40, 16.82, z0 + 1.12), 0.018, "chrome", segs=8)
-    b_furn.pipe((-0.15, 16.92, z0 + 1.00), (0.95, 16.92, z0 + 1.00), 0.018, "chrome", segs=8)
-    b_furn.pipe((-1.10, 17.05, z0 + 0.94), (-1.10, 18.45, z0 + 0.94), 0.018, "chrome", segs=8)
-    b_furn.cylinder_z(-1.04, 17.85, z0 + 0.62, z0 + 0.78, 0.085, "stainless", segs=12)
-    # Twin side panels + floor-anchored pilasters w/ stainless shoes + continuous chrome headrail + open door!
-    b_furn.box(-1.24, -1.18, 16.84, 18.90, z0 + 0.24, z0 + 2.06, "door_charcoal")
-    b_furn.box(-1.28, -1.12, 18.92, 19.08, z0 + 0.14, z0 + 2.10, "door_charcoal")
-    b_furn.box(-1.29, -1.11, 18.91, 19.09, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
-    b_furn.box( 1.98,  2.04, 16.84, 18.90, z0 + 0.24, z0 + 2.06, "door_charcoal")
-    b_furn.box( 1.92,  2.08, 18.92, 19.08, z0 + 0.14, z0 + 2.10, "door_charcoal")
-    b_furn.box( 1.91,  2.09, 18.91, 19.09, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
-    b_furn.box(-1.28,  2.08, 18.92, 19.08, z0 + 2.10, z0 + 2.18, "chrome", skip_faces={"-Z"})
-    b_furn.rbox(-1.58, 19.62, 1.24, 0.04, z0 + 0.24, z0 + 2.04, 1.18, "door_charcoal")
-    # TWO cleanly separated glowing brass-rim ceiling drums + invisible AREA fill!
-    for dy_r in (18.8, 21.8):
-        b_ceil.cylinder_z(1.4, dy_r, Z_L1_CEIL - 0.10, Z_L1_CEIL, 0.34, "gold_brass", segs=22, cap_top=False)
-        b_ceil.cylinder_z(1.4, dy_r, Z_L1_CEIL - 0.14, Z_L1_CEIL - 0.10, 0.28, "emit_cool", segs=20, cap_top=False)
-        add_area_light(col, root, f"L_ADA_{int(dy_r)}", 1.4, dy_r, Z_L1_CEIL - 0.26, 2.4, 2.4, 175.0)
+    # Complete True-Proportion 1.80 m Floor-Anchored ADA Stall (-0.55..+1.25, Y=16.82..19.05) w/ Hinged Open Door!
+    add_sculpted_toilet(b_furn, 0.35, 17.45, z0, back_dir="-Y")
+    b_furn.cylinder_z(0.35, 17.16, z0 + 0.92, z0 + 1.24, 0.026, "chrome", segs=12, cap_bot=False)
+    b_furn.pipe((0.35, 17.16, z0 + 1.12), (0.35, 16.82, z0 + 1.12), 0.018, "chrome", segs=8)
+    b_furn.pipe((-0.18, 16.92, z0 + 1.00), (0.88, 16.92, z0 + 1.00), 0.018, "chrome", segs=8)
+    b_furn.pipe((-0.44, 17.05, z0 + 0.94), (-0.44, 18.45, z0 + 0.94), 0.018, "chrome", segs=8)
+    b_furn.cylinder_z(-0.38, 17.85, z0 + 0.62, z0 + 0.78, 0.085, "stainless", segs=12)
+    # Twin side panels + floor-anchored pilasters w/ stainless shoes + continuous chrome headrail + HINGED ajar door!
+    b_furn.box(-0.58, -0.52, 16.84, 18.90, z0 + 0.24, z0 + 2.06, "door_charcoal")
+    b_furn.box(-0.62, -0.46, 18.92, 19.08, z0 + 0.14, z0 + 2.10, "door_charcoal")
+    b_furn.box(-0.63, -0.45, 18.91, 19.09, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
+    b_furn.box( 1.22,  1.28, 16.84, 18.90, z0 + 0.24, z0 + 2.06, "door_charcoal")
+    b_furn.box( 1.16,  1.32, 18.92, 19.08, z0 + 0.14, z0 + 2.10, "door_charcoal")
+    b_furn.box( 1.15,  1.33, 18.91, 19.09, z0, z0 + 0.14, "stainless", skip_faces={"-Z", "+Z"})
+    b_furn.box(-0.62,  1.32, 18.92, 19.08, z0 + 2.10, z0 + 2.18, "chrome", skip_faces={"-Z"})
+    # Door hinged DIRECTLY to West/right pilaster (-0.54, 19.08) via twin chrome barrel hinges, swinging 122 deg NW!
+    ang_d = math.radians(122.0)
+    d_len = 0.96
+    b_furn.rbox(-0.54 + 0.5 * d_len * math.cos(ang_d), 19.10 + 0.5 * d_len * math.sin(ang_d),
+                d_len, 0.04, z0 + 0.24, z0 + 2.04, ang_d, "door_charcoal")
+    for zh_b in (z0 + 0.55, z0 + 1.65):
+        b_furn.cylinder_z(-0.54, 19.10, zh_b - 0.06, zh_b + 0.06, 0.022, "chrome", segs=10)
+    # TWO cleanly separated glowing brass-rim ceiling drums (front drum framed cleanly in int_08!) + invisible AREA fill!
+    for dy_r in (18.6, 21.6):
+        b_ceil.cylinder_z(1.2, dy_r, Z_L1_CEIL - 0.10, Z_L1_CEIL, 0.36, "gold_brass", segs=22, cap_top=False)
+        b_ceil.cylinder_z(1.2, dy_r, Z_L1_CEIL - 0.14, Z_L1_CEIL - 0.10, 0.30, "emit_cool", segs=20, cap_top=False)
+        add_area_light(col, root, f"L_ADA_{int(dy_r)}", 1.2, dy_r, Z_L1_CEIL - 0.26, 2.4, 2.4, 175.0)
 
     # =======================================================================
     # 7. NORTH WING QUIET STUDY & READING COMMONS (X=-20.1..+1.4, Y=32.0..46.5, plan_01!)

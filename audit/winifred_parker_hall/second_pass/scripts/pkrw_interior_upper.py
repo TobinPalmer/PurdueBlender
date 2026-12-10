@@ -104,7 +104,8 @@ def _populate_residential_floor(b, b_ceil, col, root, z_top, z_ceil, tag, is_l2=
 
     # 2. SE CHAMFERED 5-STORY GLASS TOWER PANORAMIC STUDY / TV LOUNGE (X=-12.2..+5.4, Y=-30.8..-15.0, int_09 & int_12!)
     build_partition(b, "X", -12.4, -29.2, -14.8, z_top + 0.01, z_ceil - 0.01, doors=[(-23.2, -21.2)])
-    build_partition(b, "Y", -14.9,  -3.1, 5.4, z_top + 0.01, z_ceil - 0.01, doors=[(-1.8, 0.4)])
+    # Doorway strictly inside East Spine hallway (-2.85..-1.05, West of X=-0.8 spine wall -> ZERO bisection in int_12!)
+    build_partition(b, "Y", -14.9,  -3.1, 5.4, z_top + 0.01, z_ceil - 0.01, doors=[(-2.85, -1.05)])
     b.box(-6.8, 2.2, -27.2, -19.8, z_top, z_top + 0.022, "lounge_rug", skip_faces={"-Z"})
     add_sofa(b, -4.6, -23.5, z_top + 0.022, length=2.80, yaw=-math.pi * 0.45, mat="sofa_charcoal", pillow_a="chair_gold", pillow_b="chair_navy")
     add_sofa(b,  0.4, -21.2, z_top + 0.022, length=2.60, yaw= math.pi * 0.85, mat="sofa_slate", pillow_a="chair_gold", pillow_b="chair_teal")
@@ -202,9 +203,15 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l3, b_l3_ceil, b_upper):
         for (px, py) in [(-1.8, -28.0), (1.8, -26.2)]:
             b_upper.cylinder_z(px, py, zt + 0.72, zt + 0.77, 0.54, "oak_floor", segs=16)
             b_upper.cylinder_z(px, py, zt, zt + 0.72, 0.038, "bronze_dark", segs=8, cap_bot=False, cap_top=False)
-        # Partitioned corridor spine & glazing-visible desks/beds across upper floors
+        # Partitioned corridor spines & suite cross-walls across ALL 4 wings on L4-L5 (ZERO 5F NW sky-through in ext_08!)
         build_partition(b_upper, "Y", -22.3, -40.6, -12.6, zt + 0.01, zc - 0.01)
         build_partition(b_upper, "X",  -0.8, -14.6,  36.8, zt + 0.01, zc - 0.01)
+        for y_c_u in (8.55, 39.20):
+            build_partition(b_upper, "Y", y_c_u - 1.1, -20.0, -3.2, zt + 0.01, zc - 0.01)
+            build_partition(b_upper, "Y", y_c_u + 1.1, -20.0, -3.2, zt + 0.01, zc - 0.01)
+            for px_u in (-14.6, -9.0):
+                build_partition(b_upper, "X", px_u, y_c_u - 7.1, y_c_u - 1.22, zt + 0.01, zc - 0.01)
+                build_partition(b_upper, "X", px_u, y_c_u + 1.22, y_c_u + 7.1, zt + 0.01, zc - 0.01)
         for xa in (-38.0, -31.0, -24.0, -17.0):
             b_upper.box(xa - 0.7, xa + 0.7, -28.6, -27.9, zt + 0.72, zt + 0.77, "oak_floor")
             b_upper.box(xa - 0.6, xa + 0.6, -28.5, -28.0, zt, zt + 0.72, "walnut", skip_faces={"-Z", "+Z"})
