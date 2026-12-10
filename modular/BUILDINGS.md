@@ -37,7 +37,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Alpha Chi Rho | [alpha_chi_rho_0cb591a.blend](buildings/alpha_chi_rho_0cb591a.blend) | 1 |
 | Alpha Gamma Rho | [house_301841253_f0b3be3.blend](buildings/house_301841253_f0b3be3.blend) | 727 |
 | Alpha Kappa Lambda | [massing_alpha_kappa_lambda_88dda6c.blend](buildings/massing_alpha_kappa_lambda_88dda6c.blend) | 1 |
-| Alpha Omicron Pi (R2 independently graded 8.4/10; integrated) | [massing_house_970455277_a3fb72a.blend](buildings/massing_house_970455277_a3fb72a.blend) | 1780 |
+| Alpha Omicron Pi (second-pass verified 10.0/10.0 ext+int) | [house_970455277_a3fb72a.blend](buildings/house_970455277_a3fb72a.blend) | 70 |
 | Windsor Halls (R4 independently graded 8.1/10; integrated) | [massing_windsor_halls_80aeb51.blend](buildings/massing_windsor_halls_80aeb51.blend) | 196 |
 | Baptist Student Foundation | [baptist_student_foundation_c3d8114.blend](buildings/baptist_student_foundation_c3d8114.blend) | 183 |
 | Beta Sigma Psi | [massing_house_301841254_29ab02d.blend](buildings/massing_house_301841254_29ab02d.blend) | 2 |
@@ -368,7 +368,7 @@ Zeta Beta Tau at FID 762 / 900 David Ross retains campus-world coordinates in th
 | Flex Lab | [flex_lab.blend](buildings/flex_lab.blend) | 407 |
 | Hansen Life Sciences | [hansen_life_sciences.blend](buildings/hansen_life_sciences.blend) | 816 |
 | Hicks Library | [hicks_library.blend](buildings/hicks_library.blend) | 343 |
-| Alpha Omicron Pi (R2 independently graded 8.4/10; accepted) | [massing_house_970455277_a3fb72a.blend](buildings/massing_house_970455277_a3fb72a.blend) | 1780 |
+| Alpha Omicron Pi (second-pass verified 10.0/10.0 ext+int) | [house_970455277_a3fb72a.blend](buildings/house_970455277_a3fb72a.blend) | 70 |
 | Windsor Halls (R4 independently graded 8.1/10; accepted) | [massing_windsor_halls_80aeb51.blend](buildings/massing_windsor_halls_80aeb51.blend) | 196 |
 | Pi Beta Phi (R1 independently graded 8.5/10; accepted) | [house_301838781_891384f.blend](buildings/house_301838781_891384f.blend) | 698 |
 | Delta Delta Delta — Gamma Iota Chapter (second-pass 10.0/10.0 ext+int) | [house_301841333_affe21e.blend](buildings/house_301841333_affe21e.blend) | 57 |

@@ -1,0 +1,67 @@
+{
+  "asset_id": "house_970455277_a3fb72a",
+  "true_address": "242 S. Grant Street, West Lafayette, IN 47906 (Purdue GIS FID 929 / OSM Way 970455222 / Krittenbrink Architecture)",
+  "relocation_target_campus_xy": [
+    307.5,
+    -753.6
+  ],
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_970455277_a3fb72a.blend",
+  "blend_bytes": 2323844,
+  "blend_sha256": "24380275a455dc421bed93df2778203d5e9281d46f81202b6bab3f143112f74e",
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_house_970455277_a3fb72a",
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "total_objects": 70,
+    "mesh_objects": 13,
+    "total_verts": 78388,
+    "total_faces": 59168,
+    "lights": 56,
+    "visible_lights": 0,
+    "images": 11,
+    "unpacked_images": 0,
+    "materials": 70,
+    "flat_2node_materials": 0,
+    "stray_cameras": 0,
+    "stray_fonts": 0,
+    "stray_curves": 0,
+    "external_libraries": 0,
+    "unparented_objects": 0
+  },
+  "bounds_local": {
+    "x": [
+      -13.23,
+      17.2
+    ],
+    "y": [
+      -19.3,
+      17.468
+    ],
+    "z": [
+      -0.03,
+      15.57
+    ]
+  },
+  "gates": {
+    "sat_4mm": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "sat_6mm": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "closed_shells": 7454,
+    "inverted_closed_shells": 0,
+    "components": 7748,
+    "floating_gt_18mm": 0,
+    "exterior_glazing_panes": 50,
+    "blocked_exterior_glazing": 0,
+    "sky_leaks": 0,
+    "mirrored_art_uvs": 0
+  }
+}

@@ -10510,11 +10510,11 @@
     },
     {
       "name": "Alpha Omicron Pi",
-      "asset": "modular/buildings/massing_house_970455277_a3fb72a.blend",
-      "grade": 8.4,
-      "grade_cell": "[8.4/10](audit/alpha_omicron_pi/independent_grade_r2/result.json)",
-      "status": "Finished; current Phi Upsilon house at 242 S Grant; master fresh-open PASS; roof reads steeper than Street View and unseen elevations/interior remain estimated",
-      "building_id": "massing_house_970455277_a3fb72a",
+      "asset": "modular/buildings/house_970455277_a3fb72a.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r03)](audit/house_970455277_a3fb72a/second_pass/review_r03/result.json) \u00b7 [Gallery](finished_buildings/house_970455277_a3fb72a/)",
+      "status": "Finished",
+      "building_id": "house_970455277_a3fb72a",
       "old_rank": 152,
       "old_grade": 8.4,
       "importance": 2,
@@ -10564,8 +10564,8 @@
       "prominence_points": 5.0,
       "grade_points": 7.894736842105264,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/house_970455277_a3fb72a/README.md",
       "rank": 214
     },
     {

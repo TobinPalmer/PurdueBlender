@@ -111,3 +111,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Convergence Center for Innovation and Collaboration (101 Foundry Dr.) | `convergence_center` | `revision_r02` | 12 |
 | Purdue University Evans Scholars House (1001 Hilltop Dr.) | `house_301841610_b6ad6ed` | `revision_r02` | 12 |
 | Fairway Cooperative / Beta Upsilon Chi (1320 David Ross Rd.) | `fairway_cooperative_2101b77` | `revision_r02` | 12 |
+| Alpha Omicron Pi Sorority — Phi Upsilon Chapter (242 S. Grant St.) | `house_970455277_a3fb72a` | `revision_r03` | 12 |

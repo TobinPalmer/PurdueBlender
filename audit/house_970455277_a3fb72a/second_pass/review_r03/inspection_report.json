@@ -1,0 +1,241 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_970455277_a3fb72a.blend",
+  "size_bytes": 4460046,
+  "sha256": "6c11b22eb3ecc6bedf654b1748ea069f188133f220f062c14f7231972806b3f9",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_house_970455277_a3fb72a",
+  "all_scenes": [
+    "Building_house_970455277_a3fb72a"
+  ],
+  "collections": [
+    "Asset_house_970455277_a3fb72a"
+  ],
+  "root_exists": true,
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "packed_images_count": 15,
+  "packed_images": [
+    {
+      "name": "tex_aoii_bench_sign.png",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_brick.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_composite.png",
+      "size": [
+        1024,
+        700
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_hex_teal.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_limestone.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_marble_floor.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_persian_rug.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_plaid.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_plaque_242.png",
+      "size": [
+        512,
+        160
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_rose_art.png",
+      "size": [
+        512,
+        640
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_shingle.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_subway_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_umbrella_art.png",
+      "size": [
+        640,
+        640
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_walnut_plank.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    },
+    {
+      "name": "tex_aoii_wicker.png",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4
+    }
+  ],
+  "unpacked_images": [],
+  "broken_images": [],
+  "non_empty_image_paths": [],
+  "materials_total": 70,
+  "flat_2node_materials": [],
+  "frosted_glass_materials": [
+    {
+      "name": "glass_frost",
+      "nodes": 10
+    }
+  ],
+  "lights_total": 56,
+  "visible_lights": [],
+  "mesh_objects_count": 13,
+  "mesh_names": [
+    "AOII_Exterior_Glazing",
+    "AOII_Exterior_Shell",
+    "AOII_Exterior_Trim",
+    "AOII_L0_Interior",
+    "AOII_L1_Furnishings",
+    "AOII_L1_Structure",
+    "AOII_L2_Furnishings",
+    "AOII_L2_Structure",
+    "AOII_L3_Furnishings",
+    "AOII_L3_Structure",
+    "AOII_Podium_Parking",
+    "AOII_Roof_And_Mech",
+    "AOII_Terrace_And_Site"
+  ],
+  "total_verts": 130872,
+  "total_polys": 108947,
+  "total_tris": 226962,
+  "bounds_local_m": {
+    "x": [
+      -13.23,
+      17.2
+    ],
+    "y": [
+      -19.3,
+      17.468
+    ],
+    "z": [
+      -0.03,
+      15.57
+    ]
+  },
+  "islands_total": 8490,
+  "closed_islands": 8179,
+  "inverted_closed_shells": 0,
+  "inverted_shell_samples": [],
+  "mirrored_img_uvs_count": 0,
+  "mirrored_img_uvs_samples": [],
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_4mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "sat_6mm_samples": {
+    "diff_mat": [],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": []
+  },
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "exterior_panes_checked": 50,
+  "blocked_glazing_structural_count": 0,
+  "blocked_glazing_structural_samples": [],
+  "window_blocked_by_furniture_count": 0,
+  "window_blocked_by_furniture_samples": [],
+  "sky_leaks_count": 0,
+  "sky_leaks": [],
+  "kitchen_exposed_brick_hits": [],
+  "kitchen_doorway_passthrough": [
+    {
+      "x": 1.6,
+      "clear_dist_m": 8.0,
+      "hit_mat": null
+    },
+    {
+      "x": 2.4,
+      "clear_dist_m": 8.0,
+      "hit_mat": null
+    },
+    {
+      "x": 3.2,
+      "clear_dist_m": 8.0,
+      "hit_mat": null
+    }
+  ]
+}

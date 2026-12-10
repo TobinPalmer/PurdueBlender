@@ -1,0 +1,43 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_970455277_a3fb72a.blend",
+  "sha256": "6c11b22eb3ecc6bedf654b1748ea069f188133f220f062c14f7231972806b3f9",
+  "size_bytes": 4460046,
+  "scene_name": "Building_house_970455277_a3fb72a",
+  "collections": [
+    "Asset_house_970455277_a3fb72a"
+  ],
+  "root_exists": true,
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "packed_images_count": 15,
+  "unpacked_images": [],
+  "non_empty_image_paths": [],
+  "materials_total": 70,
+  "flat_2node_materials": [],
+  "lights_total": 56,
+  "visible_lights": [],
+  "total_verts": 130872,
+  "total_polys": 108947,
+  "islands_total": 8490,
+  "closed_islands": 8179,
+  "inverted_closed_shells": 0,
+  "mirrored_img_uvs_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "floating_gt_18mm_count": 0,
+  "blocked_glazing_structural_count": 0,
+  "window_blocked_by_furniture_count": 0,
+  "sky_leaks_count": 0,
+  "kitchen_exposed_brick_hits": []
+}

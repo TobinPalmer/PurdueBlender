@@ -1,0 +1,43 @@
+{
+  "asset_id": "house_970455277_a3fb72a",
+  "revision": "revision_r02",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/house_970455277_a3fb72a.blend",
+  "blend_sha256": "1597935c08f7c3bec1a8500aadb1fdd2740b91d6545c200ab2c36dfb0f2b6819",
+  "renders_count": 24,
+  "stale_renders": 0,
+  "elapsed_sec": 484.1,
+  "renders": [
+    "probe_ext_01_west_portico_aoii.png",
+    "probe_ext_02_north_podium_terrace.png",
+    "probe_int_01_l1_kitchen_close.png",
+    "probe_int_02_l1_foyer_console.png",
+    "probe_int_03_l1_teal_chairs_floor.png",
+    "probe_int_04_l1_house_director.png",
+    "probe_int_05_l2_bath_vanity_window.png",
+    "ext_01_west_hero.png",
+    "ext_02_sw_oblique.png",
+    "ext_03_nw_oblique_terrace.png",
+    "ext_04_east_parking_facade.png",
+    "ext_05_south_harrison.png",
+    "ext_06_aerial_roof_se_hvac.png",
+    "ext_07_west_porch_bench.png",
+    "int_01_l1_foyer_marble.png",
+    "int_02_l1_dining_hall.png",
+    "int_03_l1_teal_pocket_doors.png",
+    "int_04_l1_sw_media_lounge.png",
+    "int_05_l2_bunk_suite_nw2.png",
+    "int_06_l2_seafoam_teal_bath.png",
+    "int_07_l3_chapter_laundry.png",
+    "cut_01_l1_public_plan.png",
+    "cut_02_l2_residential_plan.png",
+    "cut_03_l3_upper_plan.png"
+  ],
+  "resolved_findings": [
+    "R01-F01",
+    "R01-F02",
+    "R01-F03",
+    "R01-F04",
+    "R01-F05",
+    "R01-F06"
+  ]
+}

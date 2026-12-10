@@ -165,3 +165,16 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc` (pre-rename certified SHA-256: `fcda1194f84329b21352c17adf5c65e332aad5a713274c0400fa0f0e361951f2`)
 - **Manifest Contract:** `id: "fairway_cooperative_2101b77"`, `kind: "detailed_world"` (world coordinates), `scene: "Building_fairway_cooperative_2101b77"`, `collection: "Asset_fairway_cooperative_2101b77"`, `root: "AssetRoot_fairway_cooperative_2101b77"`, `object_count: 81`, world bounds `X=[-1151.555298, -1116.710449]`, `Y=[488.032288, 533.537842]`, `Z=[0.0, 13.79]`, 11/11 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/fairway_cooperative_2101b77.blend` (`Asset_fairway_cooperative_2101b77`) in `purdue_campus_master.blend` (replacing superseded `Asset_massing_fairway_cooperative_2101b77`), verify placement & fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R206.
+
+### R214 — Alpha Omicron Pi Sorority — Phi Upsilon Chapter (`house_970455277_a3fb72a`, renamed from `massing_house_970455277_a3fb72a`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r03` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/house_970455277_a3fb72a/second_pass/review_r03/result.json`](audit/house_970455277_a3fb72a/second_pass/review_r03/result.json)
+- **Curated Gallery:** [`finished_buildings/house_970455277_a3fb72a/`](finished_buildings/house_970455277_a3fb72a/) (12 renders)
+- **Asset Path:** [`modular/buildings/house_970455277_a3fb72a.blend`](modular/buildings/house_970455277_a3fb72a.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `e6d82aeb612050ed4614a1f8788e96304a44f4a61426ddd2c8e7ea6c9fe0e551` (pre-rename certified SHA-256: `6c11b22eb3ecc6bedf654b1748ea069f188133f220f062c14f7231972806b3f9`)
+- **Manifest Contract:** `id: "house_970455277_a3fb72a"`, `kind: "detailed"` (local coordinates, current manifest `placement_origin_xy_m: [308.7021179199219, -719.9722595214844]`), `scene: "Building_house_970455277_a3fb72a"`, `collection: "Asset_house_970455277_a3fb72a"`, `root: "AssetRoot_house_970455277_a3fb72a"`, `object_count: 70`, local bounds `X=[-13.23, 17.200001]`, `Y=[-19.299999, 17.468]`, `Z=[-0.03, 15.57]`, 15/15 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration & Location Conflict Resolution Needed (Tobin only):**
+  - **Relocate marker `33.6 m` south:** Move `Placement_house_970455277_a3fb72a` (replacing superseded `Asset_massing_house_970455277_a3fb72a`) from legacy OSM Way `970455277` `(308.7, -720.0)` to **`(307.5, -753.6)`** (true 242 S. Grant St Krittenbrink Architecture / Purdue GIS `FID 929` `PR88` / OSM Way `970455222` footprint).
+  - **Exclude/replace overlapping massing:** Exclude/replace `massing_house_970455222_90fa014` in `purdue_campus_master.blend` during master sync so it does not collide with `Asset_house_970455277_a3fb72a` at `(307.5, -753.6)`.
+  - Verify placement & fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`) and update Section 2 alignment status for R214.
