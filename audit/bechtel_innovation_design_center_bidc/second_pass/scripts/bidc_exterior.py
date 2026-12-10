@@ -237,9 +237,16 @@ def build_exterior_shell(mb):
         ( -5.20,  -1.20, 5.45, 8.55, 2, 2, False),  # High-Bay center clerestory
         (  8.80,  12.40, 5.45, 8.35, 2, 2, False),  # 241 PESC 2F North window
     ], "BIDC_Brick", +1)
-    # Corrugated metal upper band strictly over NW High-Bay (X_W_NW..+4.40) + brick parapet on NE wing meeting East parapet seamlessly!
+    # Corrugated metal upper band strictly over NW High-Bay (X_W_NW..+4.40) + brick parapet on NE wing + continuous silver coping caps!
     mb.add_box(X_W_NW + TW, 4.40, Y_N - TW, Y_N, 9.555, 11.20, "BIDC_CorrugatedMetal")
     mb.add_box(4.405, X_E - TW, Y_N - TW, Y_N, 9.555, Z_PARAPET, "BIDC_Brick")
+    # Continuous anodized silver parapet coping caps ON Exterior_Shell so zero raw brick top shows in ext_05/10 OR plan_03!
+    mb.add_box(X_W_MAIN - 0.02, X_W_MAIN + TW + 0.02, -10.22, 10.15, Z_PARAPET + 0.002, Z_PARAPET + 0.062, "BIDC_AnodizedMullion")
+    mb.add_box(X_E - TW - 0.02, X_E + 0.02, Y_S_E - 0.02, Y_N + 0.02, Z_PARAPET + 0.002, Z_PARAPET + 0.062, "BIDC_AnodizedMullion")
+    mb.add_box(14.13, X_E - TW - 0.025, Y_S_E - 0.02, Y_S_E + TW + 0.02, Z_PARAPET + 0.002, Z_PARAPET + 0.062, "BIDC_AnodizedMullion")
+    mb.add_box(X_W_NW - 0.02, X_W_NW + TW + 0.02, 10.43, Y_N + 0.02, 11.202, 11.262, "BIDC_AnodizedMullion")
+    mb.add_box(X_W_NW + TW + 0.025, 4.42, Y_N - TW - 0.02, Y_N + 0.02, 11.202, 11.262, "BIDC_AnodizedMullion")
+    mb.add_box(4.425, X_E - TW - 0.025, Y_N - TW - 0.02, Y_N + 0.02, Z_PARAPET + 0.002, Z_PARAPET + 0.062, "BIDC_AnodizedMullion")
     for (du0, du1) in [(-11.40, -7.80), (4.80, 8.40)]:
         mb.add_box(du0, du1, Y_N + 0.004, Y_N + 0.06, 0.0, 3.60, "BIDC_CorrugatedMetal")
         mb.add_box(du0 - 0.10, du1 + 0.10, Y_N + 0.004, Y_N + 0.09, 3.605, 3.78, "BIDC_CharcoalACM")
@@ -301,11 +308,6 @@ def build_roof_assembly(mb_roof):
     mb_roof.add_box(X_W_NW + TW, X_E - TW, 10.145, Y_N - TW, Z_ROOF - 0.20, Z_ROOF, "BIDC_WhiteTPO")
     mb_roof.add_box(-17.59, -5.50, -5.495, 1.495, Z_ROOF - 0.20, Z_ROOF, "BIDC_WhiteTPO")
     mb_roof.add_box(5.50, X_E - TW, -5.495, 1.495, Z_ROOF - 0.20, Z_ROOF, "BIDC_WhiteTPO")
-    # Crisp anodized silver parapet coping cap around all roof edges (matching NW High-Bay 11.20m vs NE 10.25m!)
-    mb_roof.add_box(X_W_MAIN - 0.02, X_W_MAIN + TW + 0.02, -10.22, 10.15, Z_PARAPET, Z_PARAPET + 0.06, "BIDC_AnodizedMullion")
-    mb_roof.add_box(X_E - TW - 0.02, X_E + 0.02, Y_S_E, Y_N, Z_PARAPET, Z_PARAPET + 0.06, "BIDC_AnodizedMullion")
-    mb_roof.add_box(X_W_NW - 0.02, 4.42, Y_N - TW - 0.02, Y_N + 0.02, 11.20, 11.26, "BIDC_AnodizedMullion")
-    mb_roof.add_box(4.425, X_E - TW - 0.025, Y_N - TW - 0.02, Y_N + 0.02, Z_PARAPET, Z_PARAPET + 0.06, "BIDC_AnodizedMullion")
 
     # 2. Central Raised Atrium Skylight Clerestory Monitor (X=-5.5..+5.5, Y=-5.5..+1.5, Z=9.75..11.40m, esri_z20 & LiDAR p90=11.41m!)
     mb_roof.add_box(-5.50, -5.22, -5.50, 1.50, Z_ROOF + 0.005, Z_SKYLIGHT - 0.16, "BIDC_SilverACM")

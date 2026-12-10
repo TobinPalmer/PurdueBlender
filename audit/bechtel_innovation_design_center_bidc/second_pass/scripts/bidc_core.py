@@ -289,8 +289,8 @@ def build_materials():
         nt.links.new(br.outputs["Fac"], bmp.inputs["Height"]); nt.links.new(bmp.outputs["Normal"], b.inputs["Normal"])
         mats[name] = m
 
-    # Exterior Materials (1:1 to architect_photo.jpg & sv_01..06!)
-    brick_like("BIDC_Brick", (0.42, 0.14, 0.09), (0.31, 0.10, 0.065), (0.52, 0.49, 0.44), 1.0, 0.24, 0.075, 0.008, rough=0.82, off=0.5, bump=0.26)
+    # Exterior Materials (1:1 to architect_photo.jpg & sv_01..06 — deep warm Purdue red-brown brick!)
+    brick_like("BIDC_Brick", (0.30, 0.095, 0.060), (0.21, 0.065, 0.042), (0.46, 0.43, 0.39), 1.0, 0.24, 0.075, 0.008, rough=0.88, off=0.5, bump=0.28)
     brick_like("BIDC_SilverACM", (0.64, 0.67, 0.70), (0.60, 0.63, 0.66), (0.24, 0.26, 0.29), 1.0, 2.20, 1.15, 0.014, rough=0.34, off=0.0, bump=0.14, metal=0.68)
     brick_like("BIDC_CharcoalACM", (0.14, 0.16, 0.18), (0.12, 0.14, 0.16), (0.06, 0.07, 0.08), 1.0, 2.10, 1.10, 0.012, rough=0.38, off=0.0, bump=0.12, metal=0.45)
     brick_like("BIDC_CorrugatedMetal", (0.56, 0.59, 0.62), (0.44, 0.47, 0.50), (0.22, 0.24, 0.26), 1.0, 4.0, 0.11, 0.012, rough=0.36, off=0.0, bump=0.28, metal=0.72)

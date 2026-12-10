@@ -1,0 +1,43 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\bechtel_innovation_design_center_bidc.blend",
+  "blend_bytes": 2088146,
+  "blend_mtime": 1796869765.0893557,
+  "blend_sha256": "3bb9579890347a4e2f3c3f5763842d38de9131ef752e4f78c888cd87c377ef45",
+  "PASS_ALL": true,
+  "scene": "Scene",
+  "scene_ok": true,
+  "collection": "Asset_bechtel_innovation_design_center_bidc",
+  "col_ok": true,
+  "root": "AssetRoot_bechtel_innovation_design_center_bidc",
+  "root_ok": true,
+  "meshes": [
+    "BIDC_Exterior_Shell",
+    "BIDC_Interior_F1",
+    "BIDC_Interior_F2_And_Ceils",
+    "BIDC_Roof"
+  ],
+  "lights_total": 22,
+  "bad_lights": [],
+  "cameras_leaked": 0,
+  "fonts_leaked": 0,
+  "images_total": 16,
+  "unpacked_images": [],
+  "external_libs": [],
+  "nan_verts": 0,
+  "bounds_min": [
+    -23.5,
+    -22.368,
+    -0.05
+  ],
+  "bounds_max": [
+    22.0,
+    21.8,
+    12.35
+  ],
+  "sat_boxes_audited": 1064,
+  "sat_overlaps_count": 0,
+  "sat_overlaps_sample": [],
+  "glazing_checked": 155,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
