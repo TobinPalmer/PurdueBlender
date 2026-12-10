@@ -1,0 +1,211 @@
+{
+  "building_id": "massing_provenance_apartments_005_960f6b0",
+  "building_name": "Provenance Apartments 005 — Building F / 143 (Purdue GIS FID 506, R227)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_provenance_apartments_005_960f6b0.blend",
+  "asset_sha256": "a113a3cde7d0b65bcf4b06923793767f5107bc7a69a79d3f2866943d3c4cbb81",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:14:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 9.75,
+  "exterior_score": 10.0,
+  "interior_score": 9.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/240 blocked exterior glazing verified outward & inward; crisp matte-black 2x2 divided-lite picture windows, L2/L3 French-door Juliet balconies w/ vertical wrought-iron pickets above L1 private concrete stoops & coach sconces, and acid-etched frosted privacy windows on all bathrooms."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Uncanny 1:1 Studio M / European-Dutch canal-house row-block matching studio_m_photo_1..2 & indiana_2025_fid506_overlay.jpg: 4 South + 4 North pitched buff-brick cross-gables w/ gable vents & matte-black rake trim, horizontal charcoal belt courses & brick plinth, recessed warm cedar wood siding & matte-black connector wings, and stepped charcoal-brick PROVENANCE gold-sunburst monument sign."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 32-vertex Purdue GIS FID 506 footprint (<0.0001 m), exact hybrid roof (4 South + 4 North charcoal-slate pitched gables framing a bright white TPO central roof well w/ 5 paired fan-shrouded HVAC condenser racks & West stair penthouse — 1:1 match to indiana_2025_fid506_overlay.jpg!), full-width North striped parking lot w/ raised curbs & wheel stops."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Fine running-bond warm buff brick, dark charcoal brick plinth/belts, horizontal warm cedar siding, crisp charcoal-slate roof shingles, white TPO well, and lush 920-leaf branching street trees & multi-frond foundation boxwoods."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views (ext_01..10) are spotless, uncropped post-save OPTIX renders (+46.9s..+143.6s, 0 stale) with zero exterior defects — Exterior is a locked 10.0/10.0!"
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 9.75,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete walkable 3-story residential & amenity layout (100% populated end-to-end across plan_01..03, 3D West concrete stairwell, double-loaded L2 secured corridor w/ glowing EXIT sign, West Entry Lobby w/ parcel lockers, 1F ADA Community Restroom, East Co-Working Lounge, and showcase L1/L2/L3 units)."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & restroom craft",
+        "max": 3.5,
+        "awarded": 3.4,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.1,
+            "reason": "In int_04_u101_striped_bath.png, the white subway-tile surround on the walk-in shower back wall stops low at wainscot height (~1.0 m) leaving bare white drywall directly behind the showerhead; in int_06_1f_ada_restroom.png, the waste bin below the brushed-stainless towel dispenser is out of frame/not visibly grounded beneath it."
+          }
+        ],
+        "notes": "Showstopping 1:1 fidelity to prov_web_01..18: waterfall quartz kitchen islands w/ slatted white-oak fronts, true hollow recessed sinks, matte-black faucets, 3 cylinder pendants & stainless appliances (int_02, int_10); iconic striped shower curtain & frosted window (int_04); 2-sink hollow-basin oak vanity, frosted window, properly enclosed ADA stall w/ sculpted toilet, bilateral grab bars cleanly above tank & TP holder (int_06); crisp gold-framed directories & parcel lockers (int_05, int_07)."
+      },
+      "furniture_materials_and_craft": {
+        "label": "Furniture detailing, greenery & decor",
+        "max": 3.5,
+        "awarded": 3.35,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.15,
+            "reason": "The potted indoor olive/ficus plants featured prominently in int_01_u101_living_prov01.png, int_05_west_lobby_packages.png, int_09_l2_u202_juliet_living.png, int_11_l3_u303_loft_living.png (and bedrooms int_03, int_12) consist of a single bare straight vertical brown pole surrounded by ~20 sparse flat green triangles floating disconnected in mid-air with zero branches or twigs attaching them."
+          }
+        ],
+        "notes": "Buttery convex charcoal sofas w/ tilted orange & cream pillows, round marble/iron coffee tables, fluted media credenzas w/ brass pulls & lamps, articulated 2-drawer nightstands & 3-drawer dressers, spined office chairs, smoked-oak flooring, and unique framed art across all showcase views are already 10/10."
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_01_se_hero_4gable_match.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_02_south_monument_stoops.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_03_sw_cedar_gable_oblique.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_04_south_full_elevation.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_05_east_end_elevation.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_06_ne_parking_oblique.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_07_north_parking_elev.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_08_nw_cedar_parking.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_09_west_cedar_connector.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/ext_10_aerial_hybrid_roof.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_01_u101_living_prov01.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_02_u101_kitchen_island.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_03_u101_primary_bedroom.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_04_u101_striped_bath.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_05_west_lobby_packages.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_06_1f_ada_restroom.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_07_east_coworking_study.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_08_l2_secured_corridor.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_09_l2_u202_juliet_living.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_10_l2_u202_kitchen_bar.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_11_l3_u303_loft_living.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/int_12_l3_u303_primary_suite.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/plan_01_level1_cutaway.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/plan_02_level2_cutaway.png",
+    "audit/massing_provenance_apartments_005_960f6b0/second_pass/r01/plan_03_level3_cutaway.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R1-1",
+      "severity": "moderate",
+      "views": [
+        "int_01_u101_living_prov01.png",
+        "int_03_u101_primary_bedroom.png",
+        "int_04_u101_striped_bath.png",
+        "int_05_west_lobby_packages.png",
+        "int_06_1f_ada_restroom.png",
+        "int_09_l2_u202_juliet_living.png",
+        "int_11_l3_u303_loft_living.png",
+        "int_12_l3_u303_primary_suite.png"
+      ],
+      "summary": "Indoor potted olive/ficus trees consist of a bare straight vertical brown stick surrounded by ~20 floating disconnected green triangles hovering in mid-air without connecting branches/twigs (int_01, int_03, int_05, int_09, int_11, int_12); walk-in shower subway tile in int_04 stops low at ~1.0 m below the showerhead (leaving bare drywall inside the shower); brushed-stainless waste bin beneath the towel dispenser in int_06 is not visibly grounded in-frame.",
+      "required_fix": "Upgrade the indoor potted plant helper with 5-7 branching wooden limbs/twigs extending from the trunk and dense clustered botanical leaves anchored directly onto the branches (zero floating detached triangles); extend the int_04 walk-in shower subway-tile surround cleanly up to Z ~ 2.20 m around the showerhead (preserving 0 blocked glass around the frosted window); ensure the brushed-stainless open-top waste bin is visibly seated beneath the towel dispenser in int_06."
+    }
+  ],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 3041891,
+    "disk_blend_sha256": "a113a3cde7d0b65bcf4b06923793767f5107bc7a69a79d3f2866943d3c4cbb81",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 25,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 46.9,
+    "renders_max_post_save_dt_s": 143.6,
+    "independent_blender_check": {
+      "scene": "Building_massing_provenance_apartments_005_960f6b0",
+      "collection": "Asset_massing_provenance_apartments_005_960f6b0",
+      "root": "AssetRoot_massing_provenance_apartments_005_960f6b0",
+      "objects": 38,
+      "meshes": 11,
+      "verts": 269810,
+      "faces": 65948,
+      "nan_verts": 0,
+      "lights_total": 26,
+      "lights_bad": 0,
+      "images_packed": 23,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_inter_count": 0,
+      "sat_intra_count": 0,
+      "ext_glass_panes": 240,
+      "blocked_glazing": 0,
+      "bounds_all_min": [-1575.6058, -474.2583, -0.02],
+      "bounds_all_max": [-1520.6406, -430.4046, 11.4676]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_provenance_apartments_005_960f6b0.blend verified independently as a113a3cde7d0b65bcf4b06923793767f5107bc7a69a79d3f2866943d3c4cbb81 (3,041,891 bytes), exact match to r01/fresh_open_check.json and board #460."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "31 primary sources verified in audit/massing_provenance_apartments_005_960f6b0/second_pass/sources/ including studio_m_photo_1/2/poi26, 2025 Indiana 6-inch ortho overlay, Esri z20 overlay, county plan sheet C1.4, and 18 official interior photos (prov_web_01..18)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 quick surgical interior polish item (INT-R1-1) identified directly from visual inspection of all 25 r01 PNGs; Exterior is already a locked 10.0/10.0."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (11 meshes, 269,810 verts / 65,948 faces, 0 NaNs, 0/0 inter & intra 3D BVH SAT overlaps, 0/240 blocked glazing outward & inward) AND 25/25 PNGs strictly post-date saved .blend (+46.9s..+143.6s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_provenance_apartments_005_960f6b0, Collection Asset_massing_provenance_apartments_005_960f6b0, AssetRoot at (0,0,0), 26/26 completely invisible native Cycles lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 23/23 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Exact 32-vertex Purdue GIS FID 506 world polygon (<0.0001 m, overall site+building bounds X=[-1575.6058, -1520.6406], Y=[-474.2583, -430.4046], Z=[-0.02, 11.4676]) with zero footprint regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
