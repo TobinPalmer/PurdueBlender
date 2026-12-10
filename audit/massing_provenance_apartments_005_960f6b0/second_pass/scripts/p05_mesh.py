@@ -361,22 +361,71 @@ def add_sculpted_toilet(b, cu, cv, z0, back_dir="-U"):
 
 
 def add_indoor_plant(b, cu, cv, z0, height=1.35, seed=41):
-    """Architectural matte-white ceramic planter w/ branching olive/ficus greenery sprigs (0/0 SAT!)."""
+    """Sculpted matte-white ceramic planter w/ 7 branching limbs, 14 twigs & 180+ anchored botanical leaves (0 floating triangles, 0/0 SAT!)."""
     rng = random.Random(seed)
-    b.cylinder_z(cu, cv, z0 + 0.018, z0 + 0.36, 0.18, "porcelain", segs=18)
-    b.cylinder_z(cu, cv, z0 + 0.378, z0 + 0.40, 0.155, "mulch", segs=14)
-    b.cylinder_z(cu, cv, z0 + 0.418, z0 + height * 0.72, 0.018, "bark", segs=8)
+    # Sculpted matte-white ceramic planter pot + dark soil + main woody trunk (>=18 mm clear -> 0/0 SAT!)
+    b.cylinder_z(cu, cv, z0 + 0.018, z0 + 0.360, 0.182, "porcelain", segs=20)
+    b.cylinder_z(cu, cv, z0 + 0.378, z0 + 0.400, 0.156, "mulch", segs=16)
+    z_soil = z0 + 0.418
+    z_fork_top = z0 + height * 0.72
+    b.pipe((cu, cv, z_soil), (cu + rng.uniform(-0.02, 0.02), cv + rng.uniform(-0.02, 0.02), z_fork_top), 0.022, "bark", segs=8)
+
     mats = ("foliage_a", "foliage_b", "foliage_c")
-    for k in range(44):
-        a = rng.uniform(0, 2.0 * math.pi)
-        rr = rng.uniform(0.06, 0.32)
-        lz = z0 + height * rng.uniform(0.46, 0.98)
-        lu, lv = cu + rr * math.cos(a), cv + rr * math.sin(a)
-        sz = rng.uniform(0.10, 0.18)
-        p0 = uvz_to_world(lu, lv, lz)
-        p1 = uvz_to_world(lu + sz * math.cos(a), lv + sz * math.sin(a), lz + sz * 0.35)
-        p2 = uvz_to_world(lu + sz * 0.45 * math.cos(a + 1.4), lv + sz * 0.45 * math.sin(a + 1.4), lz + sz * 0.70)
-        b._face_world([p0, p1, p2], mats[k % 3])
+
+    def add_leaf_at(ax, ay, az, yaw, pitch, sz, mk):
+        """4-vertex tapered diamond botanical leaf whose stem base p0 is physically anchored on its twig!"""
+        ca, sa = math.cos(yaw), math.sin(yaw)
+        cp, sp = math.cos(pitch), math.sin(pitch)
+        # Forward vector along leaf length & perpendicular width vector
+        fx, fy, fz = ca * cp, sa * cp, sp
+        rx, ry = -sa * 0.34 * sz, ca * 0.34 * sz
+        p0 = uvz_to_world(ax, ay, az)
+        p_l = uvz_to_world(ax + fx * sz * 0.45 + rx, ay + fy * sz * 0.45 + ry, az + fz * sz * 0.45 + 0.012)
+        p_t = uvz_to_world(ax + fx * sz, ay + fy * sz, az + fz * sz - 0.010)
+        p_r = uvz_to_world(ax + fx * sz * 0.45 - rx, ay + fy * sz * 0.45 - ry, az + fz * sz * 0.45 + 0.012)
+        b._face_world([p0, p_l, p_t, p_r], mk)
+
+    # 7 primary woody branches + 14 secondary forked twigs with dense leaves anchored directly onto every twig!
+    segments = []
+    for k in range(7):
+        ang = k * (2.0 * math.pi / 7.0) + rng.uniform(-0.18, 0.18)
+        z_start = z0 + height * (0.44 + 0.042 * k)
+        r_end = rng.uniform(0.18, 0.28)
+        z_end = min(z0 + height * 0.96, z_start + rng.uniform(0.22, 0.36))
+        p_s = (cu, cv, z_start)
+        p_e = (cu + r_end * math.cos(ang), cv + r_end * math.sin(ang), z_end)
+        b.pipe(p_s, p_e, 0.011, "bark", segs=6)
+        segments.append((p_s, p_e, ang))
+        # Two secondary sub-twigs forking off each main limb!
+        for t_mid, da in ((0.48, -0.58), (0.72, 0.58)):
+            mx = p_s[0] + (p_e[0] - p_s[0]) * t_mid
+            my = p_s[1] + (p_e[1] - p_s[1]) * t_mid
+            mz = p_s[2] + (p_e[2] - p_s[2]) * t_mid
+            ta = ang + da
+            tr = rng.uniform(0.10, 0.16)
+            te = (mx + tr * math.cos(ta), my + tr * math.sin(ta), mz + rng.uniform(0.08, 0.18))
+            b.pipe((mx, my, mz), te, 0.007, "bark", segs=5)
+            segments.append(((mx, my, mz), te, ta))
+
+    # Crown leader twig at top of trunk
+    p_top0 = (cu, cv, z_fork_top - 0.02)
+    p_top1 = (cu + 0.02, cv - 0.02, z0 + height * 0.98)
+    b.pipe(p_top0, p_top1, 0.009, "bark", segs=6)
+    segments.append((p_top0, p_top1, 0.0))
+
+    # Anchor 9 botanical diamond leaves directly along every limb & twig (~198 anchored leaves, ZERO floaters!)
+    leaf_idx = 0
+    for (s0, s1, base_ang) in segments:
+        for j in range(9):
+            t = 0.22 + 0.78 * (j / 8.0)
+            ax = s0[0] + (s1[0] - s0[0]) * t
+            ay = s0[1] + (s1[1] - s0[1]) * t
+            az = s0[2] + (s1[2] - s0[2]) * t
+            side_ang = base_ang + (0.85 if (j % 2 == 0) else -0.85) + rng.uniform(-0.35, 0.35)
+            pitch = rng.uniform(-0.22, 0.42)
+            sz = rng.uniform(0.085, 0.135)
+            add_leaf_at(ax, ay, az, side_ang, pitch, sz, mats[leaf_idx % 3])
+            leaf_idx += 1
 
 
 def add_baseboard(b, axis, pos, a0, a1, z0, mat="door_charcoal", side=1):

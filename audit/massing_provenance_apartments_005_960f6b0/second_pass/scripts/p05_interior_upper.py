@@ -67,7 +67,7 @@ def _build_floor_level(col, root, b_fl, b_cl, z_fl, z_top, z_cl, tag, close_corr
 
     # West Connector Wing Suites (South Study Lounge + North Suite Bath w/ frosted L2 window!)
     add_provenance_living(b_fl, -21.25, -15.35, -9.12, z_top, facing_south=True, credenza_side="-U", art_mat="P05_Sign_ArtPurdue")
-    add_provenance_bath(b_fl, -21.22, -15.40, 1.44, 9.00, z_top)
+    add_provenance_bath(b_fl, -21.22, -15.40, 1.44, 9.00, z_top, win_u_range=(-19.40, -17.20))
 
     # All 4 Gable-Bay Apartments (South Living+Kitchen & North Primary Bedroom+Bath w/ 100% unique showcase art!)
     for idx, (gu0, gu1) in enumerate(GABLE_BAYS, 1):
@@ -83,9 +83,10 @@ def _build_floor_level(col, root, b_fl, b_cl, z_fl, z_top, z_cl, tag, close_corr
         # Split showcase Bay 2 (L2) and Bay 3 (L3) North into Bedroom + Striped-Curtain Bath; others full Bedroom!
         if (tag == "L2" and idx == 2) or (tag == "L3" and idx == 3):
             mid_u = gu0 + 5.05
+            cu_bay = 0.5 * (gu0 + gu1)
             build_partition(b_fl, "U", mid_u, 1.40, 9.04, z_top + 0.02, z_cl + 0.04, doors=[(1.55, 2.45)])
             add_provenance_bedroom(b_fl, gu0 + 0.12, mid_u - 0.10, 1.44, 9.00, z_top, art_mat=art_b, duvet_mat=duv)
-            add_provenance_bath(b_fl, mid_u + 0.08, gu1 - 0.12, 1.44, 9.00, z_top)
+            add_provenance_bath(b_fl, mid_u + 0.08, gu1 - 0.12, 1.44, 9.00, z_top, win_u_range=(cu_bay + 0.85, cu_bay + 2.65))
             add_baseboard(b_fl, "U", gu0 + 0.07, 1.44, 8.85, z_top, "door_charcoal", side=1)
             add_baseboard(b_fl, "U", mid_u - 0.07, 2.50, 8.85, z_top, "door_charcoal", side=-1)
             add_baseboard(b_fl, "V", 9.05, gu0 + 0.14, mid_u - 0.14, z_top, "door_charcoal", side=-1)
