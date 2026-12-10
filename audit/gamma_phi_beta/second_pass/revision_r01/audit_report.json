@@ -1,0 +1,75 @@
+{
+  "asset_file": "modular/buildings/gamma_phi_beta.blend",
+  "asset_sha256": "6962cb65f590b64a71bd6d720c8c2ba59f9f8429f64dc718fb7716dddcf86bf7",
+  "asset_bytes": 4315969,
+  "scene_name": "Building_gamma_phi_beta",
+  "collections": [
+    "Asset_gamma_phi_beta"
+  ],
+  "root_name": "AssetRoot_gamma_phi_beta",
+  "object_counts": {
+    "total": 69,
+    "meshes": 15,
+    "lights": 53
+  },
+  "geometry": {
+    "verts": 134568,
+    "polys": 113442,
+    "components": 10077
+  },
+  "bounds_local": {
+    "x": [
+      -17.2514,
+      17.2552
+    ],
+    "y": [
+      -21.053,
+      21.7854
+    ],
+    "z": [
+      -0.32,
+      12.58
+    ]
+  },
+  "gates": {
+    "massing_leaks": 0,
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "unpacked_images": 0,
+    "packed_images": 12,
+    "non_manifold_edges": 0,
+    "inverted_closed_shells": 0,
+    "mirrored_art_faces": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "floating_18mm": 0,
+    "floating_25mm": 0,
+    "glass_panes_checked": 228,
+    "blocked_glazing": 0
+  },
+  "details": {
+    "massing_leaks": [],
+    "flat_shaders": [],
+    "inverted_shells": [],
+    "mirrored_art_faces": [],
+    "sat_4mm_diff": [],
+    "sat_4mm_cross": [],
+    "sat_4mm_same": [],
+    "sat_6mm_diff": [],
+    "sat_6mm_cross": [],
+    "sat_6mm_same": [],
+    "floating_18mm": [],
+    "blocked_glazing": []
+  }
+}
