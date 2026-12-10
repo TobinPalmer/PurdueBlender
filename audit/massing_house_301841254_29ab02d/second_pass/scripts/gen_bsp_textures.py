@@ -96,7 +96,7 @@ def main():
             dr.ellipse([sx - 10, sy - 10, sx + 10, sy + 10], fill=WHITE)
     save_2x(im, "BSP_US_Flag_Tex.png", 760, 400)
 
-    # 6. BSP_Frat_Flag_Tex.png (Cardinal-Red & Gold Beta Sigma Psi Fraternity Flag — hoist on LEFT!)
+    # 6. BSP_Frat_Flag_Tex.png (East face: Luther Rose on LEFT hoist, ΒΣΨ forward on RIGHT!)
     W, H = 1400, 840
     im = Image.new("RGBA", (W, H), CARDINAL); dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, W, 90], fill=GOLD); dr.rectangle([0, H - 90, W, H], fill=GOLD)
@@ -107,6 +107,17 @@ def main():
     dr.text((740, 260), "ΒΣΨ", font=fnt(FONT_SERIF, 210), fill=GOLD)
     dr.text((765, 520), "BETA CHAPTER", font=fnt(FONT_BOLD, 56), fill=WHITE)
     save_2x(im, "BSP_Frat_Flag_Tex.png", 700, 420)
+
+    # 6b. BSP_Frat_Flag_Back_Tex.png (West face: Luther Rose on RIGHT hoist against pole, ΒΣΨ reads 100% forward left-to-right!)
+    im = Image.new("RGBA", (W, H), CARDINAL); dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, W, 90], fill=GOLD); dr.rectangle([0, H - 90, W, H], fill=GOLD)
+    dr.ellipse([730, 175, 1220, 665], fill=WHITE, outline=GOLD, width=16)
+    dr.ellipse([820, 265, 1130, 575], fill=CARDINAL, outline=GOLD, width=10)
+    dr.rectangle([954, 305, 996, 535], fill=CHARCOAL)
+    dr.rectangle([890, 388, 1060, 432], fill=CHARCOAL)
+    dr.text((135, 260), "ΒΣΨ", font=fnt(FONT_SERIF, 210), fill=GOLD)
+    dr.text((155, 520), "BETA CHAPTER", font=fnt(FONT_BOLD, 56), fill=WHITE)
+    save_2x(im, "BSP_Frat_Flag_Back_Tex.png", 700, 420)
 
     # 7. BSP_Foyer_Plaque_Tex.png (Foyer Bronze & Gold Heritage Plaque)
     W, H = 1600, 880

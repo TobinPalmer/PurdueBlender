@@ -88,12 +88,19 @@ def add_bsp_restroom(mb_w, mb_f, u0, u1, v0, v1, zf, zc, mats, n_sinks=2, win_op
         mb_f.add_box(u0 + 1.564, u0 + 1.66, sv_s - 0.035, v1 - 0.06, zf2 + 2.124, zf2 + 2.18, mats["chrome"])
         # Slightly-ajar brushed-slate stall door revealing sculpted Sloan toilet inside!
         mb_f.add_rot_box(u0 + 1.38, sv_s + 0.42, zf2 + 1.18, 0.035, 0.80, 1.76, -28.0, mats["stall_slate"])
-    # Brushed-Stainless Paper-Towel Dispenser (dark slot) & Waste Bin mounted on SOLID West Tiled Wall (0 window overlap!)
-    wv = v0 + 1.05
-    mb_f.add_box(u0 + 0.06, u0 + 0.18, wv - 0.20, wv + 0.20, zf2 + 1.24, zf2 + 1.68, mats["stainless"])
-    mb_f.add_box(u0 + 0.08, u0 + 0.16, wv - 0.15, wv + 0.15, zf2 + 1.21, zf2 + 1.236, mats["iron_black"])
-    mb_f.add_box(u0 + 0.06, u0 + 0.30, wv - 0.18, wv + 0.18, zf2 + GAP, zf2 + 0.66, mats["stainless"])
-    mb_f.add_box(u0 + 0.09, u0 + 0.27, wv - 0.14, wv + 0.14, zf2 + 0.664, zf2 + 0.68, mats["iron_black"])
+    # Brushed-Stainless Paper-Towel Dispenser (dark slot) & Waste Bin: North back tile wall if windowless (2F Bath int_11!), else solid West wall (1F Bath int_07!)
+    if not win_ops_n:
+        mu = 0.5 * (u0 + 1.68 + u1 - 0.76)  # Centered cleanly between toilet stall & marble vanity!
+        mb_f.add_box(mu - 0.22, mu + 0.22, v1 - 0.18, v1 - 0.06, zf2 + 1.24, zf2 + 1.68, mats["stainless"])
+        mb_f.add_box(mu - 0.16, mu + 0.16, v1 - 0.16, v1 - 0.08, zf2 + 1.21, zf2 + 1.236, mats["iron_black"])
+        mb_f.add_box(mu - 0.18, mu + 0.18, v1 - 0.32, v1 - 0.06, zf2 + GAP, zf2 + 0.66, mats["stainless"])
+        mb_f.add_box(mu - 0.14, mu + 0.14, v1 - 0.28, v1 - 0.10, zf2 + 0.664, zf2 + 0.68, mats["iron_black"])
+    else:
+        wv = v0 + 1.05
+        mb_f.add_box(u0 + 0.06, u0 + 0.18, wv - 0.20, wv + 0.20, zf2 + 1.24, zf2 + 1.68, mats["stainless"])
+        mb_f.add_box(u0 + 0.08, u0 + 0.16, wv - 0.15, wv + 0.15, zf2 + 1.21, zf2 + 1.236, mats["iron_black"])
+        mb_f.add_box(u0 + 0.06, u0 + 0.30, wv - 0.18, wv + 0.18, zf2 + GAP, zf2 + 0.66, mats["stainless"])
+        mb_f.add_box(u0 + 0.09, u0 + 0.27, wv - 0.14, wv + 0.14, zf2 + 0.664, zf2 + 0.68, mats["iron_black"])
     _add_drum(mb_f, 0.5 * (u0 + u1), 0.5 * (v0 + v1), zc - 0.026, mats, r=0.25)
 
 
@@ -110,9 +117,9 @@ def build_int_l1(coll, root_obj, mats):
     add_wall_u(mb_w, -0.676, -0.654, +4.48, +10.17, zf + GAP, zc - 0.026, mats["drywall"],
                openings=[(+7.2, +9.0, 1.05, 2.55)])
     add_wall_v(mb_w, +4.475, +4.496, -0.65, +10.96, zf + GAP, zc - 0.026, mats["drywall"],
-               openings=[(+1.05, +2.35, 0.48, 2.75), (+4.55, +5.75, 1.05, 2.55), (+8.25, +9.45, 1.05, 2.55)])
+               openings=[(+1.05, +2.35, zf, 2.75), (+4.55, +5.75, 1.05, 2.55), (+8.25, +9.45, 1.05, 2.55)])
     add_wall_u(mb_w, +10.954, +10.976, -10.22, +4.47, zf + GAP, zc - 0.026, mats["drywall"],
-               openings=[(-7.6, -6.4, 0.48, 2.65), (-2.6, -0.4, 1.05, 2.55), (+1.4, +3.6, 1.05, 2.55)])
+               openings=[(-7.6, -6.4, zf, 2.65), (-2.6, -0.4, 1.05, 2.55), (+1.4, +3.6, 1.05, 2.55)])
     add_wall_v(mb_w, -10.246, -10.224, -9.68, +10.95, zf + GAP, zc - 0.026, mats["drywall"],
                openings=[(-7.8, -6.2, 1.05, 2.55), (-3.2, -1.6, 1.05, 2.55), (+2.2, +3.8, 1.05, 2.55), (+7.2, +8.4, 1.05, 2.55)])
     add_wall_u(mb_w, -9.696, -9.674, -10.22, +10.17, zf + GAP, zc - 0.026, mats["drywall"],
@@ -148,10 +155,13 @@ def build_int_l1(coll, root_obj, mats):
     add_wall_v(mb_w, +0.42, +0.58, +7.12, +10.94, zf + GAP, zc - 0.026, mats["drywall"])
     add_wall_u(mb_w, +7.04, +7.20, -2.18, +0.42, zf + GAP, zc - 0.026, mats["drywall"], openings=[(-1.35, -0.25, zf, zf + 2.22)])
     _add_door_casing_u(mb_w, +7.04, -1.35, -0.25, zf, zf + 2.22, False, mats)
-    # Interior crisp white Georgian door casing around Front Red Entry Door (int_02!)
+    # Interior crisp white Georgian door casings around Front Red Entry Door (int_02!) & North Kitchen Service Door (int_06!)
     mb_w.add_box(+4.44, +4.472, +0.98, +1.05, zf + 0.018, 2.755, mats["trim_white"])
     mb_w.add_box(+4.44, +4.472, +2.35, +2.42, zf + 0.018, 2.755, mats["trim_white"])
     mb_w.add_box(+4.44, +4.472, +0.98, +2.42, 2.758, 2.84, mats["trim_white"])
+    mb_w.add_box(-7.68, -7.60, +10.922, +10.950, zf + 0.020, 2.655, mats["trim_white"])
+    mb_w.add_box(-6.40, -6.32, +10.922, +10.950, zf + 0.020, 2.655, mats["trim_white"])
+    mb_w.add_box(-7.68, -6.32, +10.922, +10.950, 2.658, 2.74, mats["trim_white"])
 
     # =========================================================================
     # 2. GRAND COLONIAL FOYER & OAK MAIN STAIRCASE (int_01, int_02!)
@@ -185,19 +195,23 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_box(+4.41, +4.47, +2.65, +4.35, zf + 1.25, zf + 2.35, mats["walnut"])
     mb_f.add_quad((+4.404, +4.28, zf + 1.32), (+4.404, +2.72, zf + 1.32),
                   (+4.404, +2.72, zf + 2.28), (+4.404, +4.28, zf + 2.28), mats["tex_wabash_art"])
-    # Grounded Oak & White-Riser Main Staircase rising L1 -> L2 (u=+0.72..+4.00, v=+4.45..+6.75!)
+    # Grounded Oak & White-Riser Main Staircase rising L1 -> L2 w/ Exact Rail-Height Balusters & Clean Newel Termination!
+    u_r0, z_r0, u_r1, z_r1 = +3.80, zf + 1.00, +0.665, Z_L2_FLR + 0.99
     for st in range(13):
         zs = zf + 0.04 + st * 0.215
         us = +3.82 - st * 0.245
         mb_f.add_box(us - 0.23, us, +4.45, +6.75, zs, zs + 0.045, mats["oak"])
         mb_f.add_box(us - 0.04, us, +4.45, +6.75, max(zf + 0.02, zs - 0.17), zs - GAP, mats["trim_white"])
-        if st % 2 == 0:
-            mb_f.add_cyl_z(us - 0.11, +4.52, zs + 0.05, zs + 0.86, 0.016, mats["iron_black"], segs=8)
-            mb_f.add_cyl_z(us - 0.11, +6.68, zs + 0.05, zs + 0.86, 0.016, mats["iron_black"], segs=8)
+        ub = us - 0.115
+        if u_r1 + 0.06 < ub < u_r0 - 0.06:
+            t_b = (u_r0 - ub) / (u_r0 - u_r1)
+            z_top = z_r0 + t_b * (z_r1 - z_r0) - 0.050  # Meets sloped handrail underside cleanly (0 floating, 0 SAT!)
+            mb_f.add_cyl_z(ub, +4.52, zs + 0.049, z_top, 0.015, mats["iron_black"], segs=8)
+            mb_f.add_cyl_z(ub, +6.68, zs + 0.049, z_top, 0.015, mats["iron_black"], segs=8)
     for ny in (+4.52, +6.68):
         mb_f.add_box(+3.85, +3.94, ny - 0.045, ny + 0.045, zf + 0.018, zf + 1.06, mats["oak"])
-    mb_f.add_beam((+3.78, +4.52, zf + 1.02), (+0.68, +4.52, Z_L2_FLR + 1.00), 0.055, 0.048, mats["oak"])
-    mb_f.add_beam((+3.78, +6.68, zf + 1.02), (+0.68, +6.68, Z_L2_FLR + 1.00), 0.055, 0.048, mats["oak"])
+    mb_f.add_beam((u_r0, +4.52, z_r0), (u_r1, +4.52, z_r1), 0.055, 0.048, mats["oak"])
+    mb_f.add_beam((u_r0, +6.68, z_r0), (u_r1, +6.68, z_r1), 0.055, 0.048, mats["oak"])
     mb_f.add_beam((+3.88, +4.37, zf + 0.08), (+0.72, +4.37, Z_L2_FLR - 0.14), 0.06, 0.15, mats["walnut"])
     mb_f.add_beam((+3.88, +6.83, zf + 0.08), (+0.72, +6.83, Z_L2_FLR - 0.14), 0.06, 0.15, mats["walnut"])
     for fu, fv in ((+1.2, +1.8), (+2.6, +9.0), (-0.8, +2.0)):
@@ -219,10 +233,17 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_box(+1.40, +2.10, -6.25, -4.05, zf + 1.054, zf + 1.32, mats["brick_bsp"])  # Brick lintel header
     mb_f.add_box(+1.40, +2.22, -6.38, -3.92, zf + 1.324, zf + 1.44, mats["trim_white"])  # Carved white Georgian mantel!
     mb_f.add_box(+1.40, +2.06, -6.15, -4.15, zf + 1.444, zc - 0.03, mats["drywall"])    # Chimney breast above mantel!
-    # Glowing Ember Bed, 3 Charred Oak Logs & Open-Bar Iron Spark Screen inside recessed firebox!
-    mb_f.add_box(+1.62, +1.96, -5.52, -4.78, zf + 0.108, zf + 0.18, mats["fire_glow"])
-    for lu, lz, lv in ((+1.70, zf + 0.24, -5.15), (+1.86, zf + 0.24, -5.15), (+1.78, zf + 0.35, -5.15)):
-        mb_f.add_cyl_v(lu, lv - 0.28, lv + 0.28, lz, 0.052, mats["bark"], segs=10)
+    # Forged Dark-Iron Fireplace Grate + Warm Glowing Ember Coals + Crossed Dark Firewood Logs + Open-Bar Spark Screen!
+    for gv in (-5.44, -5.25, -5.05, -4.86):
+        mb_f.add_box(+1.62, +1.96, gv - 0.014, gv + 0.014, zf + 0.155, zf + 0.175, mats["iron_black"])
+    for gu in (+1.66, +1.92):
+        for gv in (-5.44, -4.86):
+            mb_f.add_cyl_z(gu, gv, zf + 0.106, zf + 0.152, 0.015, mats["iron_black"], segs=6)
+    for eu, ev, er in ((+1.74, -5.33, 0.030), (+1.84, -5.18, 0.032), (+1.73, -5.06, 0.028), (+1.85, -4.96, 0.030), (+1.77, -5.15, 0.026)):
+        mb_f.add_sphere(eu, ev, zf + 0.130, er, mats["fire_glow"], subdivs=1)
+    mb_f.add_beam((+1.69, -5.42, zf + 0.228), (+1.73, -4.88, zf + 0.228), 0.082, 0.080, mats["bark"])
+    mb_f.add_beam((+1.84, -5.42, zf + 0.228), (+1.88, -4.88, zf + 0.228), 0.082, 0.080, mats["bark"])
+    mb_f.add_beam((+1.70, -5.36, zf + 0.326), (+1.88, -4.94, zf + 0.326), 0.078, 0.076, mats["bark"])
     for sv in [-5.56 + k * 0.14 for k in range(7)]:
         mb_f.add_cyl_z(+2.06, sv, zf + 0.108, zf + 0.92, 0.008, mats["iron_black"], segs=6)
     # Framed Purdue Bell Tower Sunset Art cleanly above the Georgian fireplace mantel (facing +u: -v is LEFT!)
@@ -324,11 +345,12 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_box(-3.32, -2.44, +6.80, +8.30, zf + 0.018, zf + 0.92, mats["stainless"])
     for kv in [+6.96 + k * 0.22 for k in range(6)]:
         mb_f.add_cyl_u(-3.36, -3.324, kv, zf + 0.84, 0.028, mats["cardinal_red"], segs=8)
-    mb_f.add_box(-3.40, -2.44, +6.75, +8.35, zf + 2.02, zf + 2.68, mats["stainless"])  # Overhead exhaust hood!
+    mb_f.add_box(-3.40, -2.44, +6.75, +8.35, zf + 2.02, zf + 2.48, mats["stainless"])  # Overhead exhaust hood!
+    mb_f.add_box(-3.12, -2.50, +7.25, +7.85, zf + 2.484, zc - 0.028, mats["stainless"])  # Vertical ceiling exhaust duct!
     mb_f.add_box(-3.34, -2.44, +8.55, +10.15, zf + 0.018, zf + 2.15, mats["stainless"])  # Double commercial fridge!
     for hv in (+9.26, +9.44):
         mb_f.add_box(-3.39, -3.35, hv - 0.018, hv + 0.018, zf + 1.05, zf + 1.75, mats["chrome"])
-    # Central Stainless Prep Island w/ Articulated Doors, Oak Cutting Board, Stockpot, Saucepan & Knife Block!
+    # Central Stainless Prep Island w/ Articulated Doors, Oak Cutting Board, Stockpot, Saucepan, Angled Knife Block & Pitcher!
     mb_f.add_box(-7.14, -5.66, +3.64, +7.56, zf + 0.018, zf + 0.09, mats["iron_black"])
     mb_f.add_box(-7.20, -5.60, +3.60, +7.60, zf + 0.094, zf + 0.88, mats["stainless"])
     for k in range(4):
@@ -341,7 +363,12 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_cyl_z(-6.40, +6.40, zf + 1.244, zf + 1.268, 0.17, mats["stainless"], segs=18)
     mb_f.add_cyl_z(-6.40, +6.40, zf + 1.272, zf + 1.31, 0.025, mats["iron_black"], segs=10)
     mb_f.add_cyl_z(-6.35, +5.85, zf + 0.944, zf + 1.07, 0.12, mats["brass"], segs=16)
-    mb_f.add_box(-6.60, -6.38, +3.90, +4.18, zf + 0.944, zf + 1.18, mats["walnut"])  # Chef knife block!
+    # Sculpted Angled Oak Chef Knife Block w/ 4 Dark-Handled Knives + Tall Brushed-Stainless Water Pitcher!
+    mb_f.add_beam((-6.60, +4.04, zf + 1.00), (-6.42, +4.04, zf + 1.18), 0.13, 0.09, mats["oak"])
+    for kv in (+3.99, +4.02, +4.06, +4.09):
+        mb_f.add_beam((-6.37, kv, zf + 1.23), (-6.30, kv, zf + 1.30), 0.016, 0.020, mats["iron_black"])
+    mb_f.add_cyl_z(-6.18, +3.84, zf + 0.944, zf + 1.22, 0.075, mats["chrome"], segs=16, r_top=0.056)
+    mb_f.add_box(-6.095, -6.05, +3.83, +3.85, zf + 1.02, zf + 1.18, mats["chrome"])  # Pitcher handle!
     for ku in (-8.0, -4.6):
         for kv in (+2.5, +7.5):
             _add_troffer(mb_f, ku, kv, zc, mats)

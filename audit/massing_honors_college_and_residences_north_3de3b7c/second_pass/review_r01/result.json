@@ -1,0 +1,319 @@
+{
+  "building_id": "massing_honors_college_and_residences_north_3de3b7c",
+  "building_name": "Honors College and Residences North (Lees-Such Tower, 1101 Third St., Purdue HCRN, R96)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend",
+  "asset_sha256": "8ea111ba26de416c26d39d6f6f117fc673ee067703ca856aaa1d1562ec96eb41",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T03:45:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.65,
+  "exterior_score": 8.15,
+  "interior_score": 7.65,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.35,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.3,
+          "reason": "North and South 2-story pale Indiana limestone entry portals have solid blank limestone on Floor 2 instead of the iconic tall recessed 2F portal windows clearly shown in purdue_news_2016.jpg & sv_02 (creating solid dead-end wall alcoves inside int_09 & int_10)."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.2,
+          "reason": "East N. Russell St elevation (ext_02, ext_03) has 2 projecting 5-story glass bays instead of the 3 symmetrical projecting East glass bays visible in sv_02_ne_third_russell_wide.jpg and indiana_ortho_6in_hcrn_overlay.jpg."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.15,
+          "reason": "Independent glazing BVH check caught 9 Floor-1 interior glazing blocks (HCRN_Walnut_Wood x5 from Honors Hall wainscot cutting across lower courtyard windows in int_01..02; HCRN_Acoustic_Grid x4 in Innovation Forum)."
+        }
+      ],
+      "notes": "434/443 exterior panes clean, strong 6-story vs 5-story wing step-down and authentic dark-bronze mullion proportions."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.05,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.25,
+          "reason": "South projecting glass tower's top 6th-floor cap pokes directly through the stepped South gable roof and pale Indiana limestone gable rake (ext_04_se_honors_quad_oblique.png upper-left, ext_05_south_pavilion_elev.png upper-right)."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.2,
+          "reason": "Foreground bushes in the NE monument planter hide the lower half of 'HONORS COLLEGE AND RESIDENCES' (ext_09), and bright green lawn grass shows inside the North limestone entry portal threshold in front of the glass doors (ext_09)."
+        }
+      ],
+      "notes": "Circular collegiate courtyard amphitheater, curved limestone seat-wall, glowing stone fire pit, pure-leaf campus oaks & East spine silhouette match purdue_news_2016.jpg & indiana_ortho_6in_hcrn_overlay.jpg closely."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.45,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.4,
+          "reason": "NW and SW 5-story wing pitched dark-slate hip roofs are undersized relative to the 38-vertex GIS wing footprint: exposed red brick wall ledges protrude outside the hip eaves along the inner courtyard (ext_10), and an entire 4-story roofless flat-topped brick bay + floating white overhang slab sticks out past the SW wing hip roof (ext_05 far-left, ext_07 far-right, ext_10 bottom-left)."
+        },
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "Thin horizontal interior floor slabs protrude outside the brick corner recesses as floating balcony ledges on both NW and SW inner courtyard bends (ext_07)."
+        }
+      ],
+      "notes": "Exact 38-vertex FID 544 world footprint, 0 manifest neighbor collisions, and accurate 2018 3DEP LiDAR ridge heights (28.5 m East spine, 21.75 m NW/SW wings)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.1,
+          "reason": "Add subtle slate shingle course texture/relief to the flat gray pitched roof slopes so they match the dark layered slate seen in sv_03."
+        }
+      ],
+      "notes": "Warm Purdue brick, pale Indiana limestone accents, dark bronze framing, and Context Design courtyard materials look crisp."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.1,
+          "reason": "Builder glazing raycast missed 9 L1 interior walnut/acoustic glazing blocks detected at 0.10-0.55 m."
+        }
+      ],
+      "notes": "All 25/25 PNGs strictly post-date the saved .blend (+126.0s to +188.01s, 0 stale), exact SHA-256 match, 23/23 packed images, 31/31 invisible lights (cam/glossy/trans), 0/0 SAT overlaps, 0 neighbor collisions."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 7.65,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 2.05,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.4,
+            "reason": "Level 3 cutaway (plan_03) shows open-barrack dorm beds with ZERO partition walls between rooms; 45-degree NW & SW wing tips on L2 & L3 (plan_02, plan_03) are bare unfurnished wood slabs; missing triangular floor slabs leave exposed grey ground voids in the 45-degree NW & SW wing elbow bends across plan_01, plan_02 & plan_03."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.3,
+            "reason": "Solid 2F limestone portal backs create dead-end blank grey wall alcoves blocking the main view of both the L2 North Glass Lounge (int_09) and L2 Music/Reading Room (int_10); Teaching Kitchen (int_06) upper walnut cabinets & stainless refrigerator overlap the far-right glazed doorway/window opening."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.25,
+            "reason": "Honors Hall walnut wainscot cuts straight across the lower half of the exterior courtyard windows (int_01 right, int_02 left), leaving stubby window slits above the paneling."
+          }
+        ],
+        "notes": "Honors Hall (int_01..02) and Active Learning Studio (int_05) are remarkably faithful to purdue_tour_jmhc12.jpg & purdue_tour_2025.jpg; fixing the elbow floor slabs, L3 room partitions, 2F portal glazing & kitchen clearance will make all 3 cutaway levels cohesive."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, stairs, signage & restrooms",
+        "max": 3.5,
+        "awarded": 2.5,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.45,
+            "reason": "CRITICAL floating grand staircase in Innovation Forum (int_03 left): 14 wooden stair treads float in mid-air with ZERO supporting steel/wood stringers, and the diagonal metal handrail floats above them with ZERO vertical balusters/posts."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.35,
+            "reason": "1F ADA Restroom (int_07) has open frontless stall dividers with NO visible toilet/flushometer inside the stall, a long linear ceiling LED crashing directly into the brass-rim round drum light, and clear transparent (un-frosted) far-left glass right beside the toilet stall."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.2,
+            "reason": "Two framed plaques float unsupported in mid-air: 'THE FIVE HONORS HOUSES' in Dean's Suite (int_08 back-left) hovers over an open corridor with no wall behind it, and 'JMHC HONORS HALL' in Music/Reading Room (int_10 right) hovers halfway across an exterior window."
+          }
+        ],
+        "notes": "Walnut-coffered Honors Hall beams & 6 brass/opal ring chandeliers (int_01..02), Innovation Forum circular ceiling disks & slate/cream floor (int_03..04), hollow kitchen/restroom sinks, and upright walnut piano (int_10) are strong anchors."
+      },
+      "furnishings_and_props": {
+        "label": "Furnishings, millwork & props",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          {
+            "id": "INT-R1-3",
+            "points": -0.15,
+            "reason": "Walnut bookcases in Honors Hall (int_01) and Music/Reading Room (int_10) hold identical flat square colored blocks in uniform grids instead of varied vertical books & stacks."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.15,
+            "reason": "L2 Honors Dorm Suite (int_11) right bed lacks a headboard and pillows (flat blue slab on white box), foreground left bed is cropped at bottom, and a blank brown wardrobe blocks the right 25% of the frame."
+          }
+        ],
+        "notes": "Teaching Kitchen cabinetry & waterfall island (int_06), Active Learning twin-screen studio pods (int_05), and sculpted upright piano (int_10) read cleanly."
+      },
+      "materials_lighting_and_craft": {
+        "label": "Materials, lighting & craft",
+        "max": 1.5,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "id": "INT-R1-3",
+            "points": -0.1,
+            "reason": "Add subtle baseboards in L2/L3 rooms and slightly lift upper-ceiling fill brightness in L2/L3 tower lounges (int_09, int_12)."
+          }
+        ],
+        "notes": "31/31 invisible native Cycles AREA lights (0 bad across cam/glossy/trans), 23/23 packed RGBA textures, zero raw brick indoors."
+      }
+    },
+    "reviewed_views": [
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_01_honors_hall_jmhc12.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_02_honors_hall_stage_view.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_03_innovation_forum_lobby.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_04_north_reception_entry.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_05_active_learning_studio.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_06_teaching_kitchen_cafe.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_07_ada_restroom_l1.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_08_deans_suite_advising.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_09_l2_north_glass_lounge.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_10_l2_music_reading_piano.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_11_l2_honors_dorm_suite.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_12_l3_east_tower_lounge.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_01_level1_cutaway.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_02_level2_cutaway.png",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_03_level3_cutaway.png"
+    ]
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "scope": "exterior",
+      "summary": "Fix undersized NW/SW wing hip roofs (exposed brick ledges & roofless SW end bay), South glass tower poking through gable rake, and protruding courtyard floor slabs.",
+      "details": "(1) Extend the NW and SW 5-story wing pitched slate hip roofs cleanly across the full wing footprint (eliminating exposed red brick wall ledges along the inner courtyard eaves in ext_10 and enclosing the 4-story roofless flat-topped SW end bay + floating white overhang slab in ext_05, ext_07 & ext_10). (2) Trim/lower or step the South projecting glass tower cap so it seats cleanly under the stepped South gable roof & pale limestone gable rake instead of intersecting through it (ext_04, ext_05). (3) Retract the protruding horizontal floor-slab ledges on the NW/SW courtyard bends flush inside the brick envelope (ext_07) and add subtle slate shingle texture relief to the pitched roofs."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "summary": "Punch 2F portal windows in North/South limestone portals, align 3 East projecting glass bays, clear 9 L1 glazing blocks, clear NE sign bushes & North portal grass.",
+      "details": "(1) Punch the iconic tall recessed 2F windows into both the North and South 2-story pale Indiana limestone portals (matching purdue_news_2016.jpg & sv_02 and opening daylight into int_09 & int_10!). (2) Add the 3rd projecting 5-story East N. Russell St glass bay matching sv_02 & indiana_ortho_6in_hcrn_overlay.jpg (or align bay rhythm cleanly). (3) Clear all 9 L1 interior walnut/acoustic glazing blocks (HCRN_Walnut_Wood x5, HCRN_Acoustic_Grid x4). (4) Lower/shift foreground shrubs in front of the NE monument sign so 'HONORS COLLEGE AND RESIDENCES' is 100% unobstructed, and extend concrete plaza paving inside the North limestone portal doorway threshold eliminating green lawn grass (ext_09)."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "summary": "Partition L3 dorm rooms, fill NW/SW 45-degree elbow floor voids & furnish wing tips, fix Honors Hall wainscot blocking windows & Kitchen cabinet/fridge window overlap.",
+      "details": "(1) Add interior partition walls & doorways separating Level 3 dorm suites (plan_03), fill the missing triangular floor slabs in the 45-degree NW & SW wing elbow bends across L1-L3 (plan_01..03), and furnish the bare NW/SW 45-degree wing tips on L2 & L3 (plan_02..03). (2) Lower or notch Honors Hall walnut wainscot cleanly beneath the exterior courtyard windows (int_01 right, int_02 left). (3) Shorten/shift Teaching Kitchen (int_06) upper walnut cabinets & stainless refrigerator cleanly clear of the far-right glazed corridor/window opening."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "summary": "Fix floating Innovation Forum staircase (missing stringers & balusters), 1F ADA Restroom stall/toilet/colliding ceiling lights/clear window, and floating wall plaques.",
+      "details": "(1) Add solid diagonal structural stringers supporting every wooden stair tread AND vertical stainless balusters/posts anchoring the handrail to the treads on the Innovation Forum grand staircase (int_03 left). (2) Upgrade 1F ADA Restroom (int_07): add front stall pilasters, headrail & ajar door revealing a sculpted porcelain toilet + chrome Sloan flushometer, separate the linear LED strip cleanly from the brass ceiling drum light (zero collision!), and frost the far-left window pane beside the toilet stall. (3) Mount 'THE FIVE HONORS HOUSES' (int_08) and 'JMHC HONORS HALL' (int_10) flush on solid interior walls (zero floating plaques or window overhangs)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "summary": "Upgrade bookcase books, L2 Dorm Suite beds & camera framing, baseboards & L2/L3 lounge ceiling fill.",
+      "details": "(1) Replace uniform flat square colored grid tiles in Honors Hall (int_01) & Music/Reading Room (int_10) bookcases with varied vertical books & horizontal stacks. (2) Add oak headboards, folded comforters & pillows to both L2 Dorm Suite beds and re-frame int_11 clear of the foreground wardrobe slab so both beds & study desks read cleanly. (3) Add baseboards in L2/L3 rooms and lift upper-ceiling fill slightly in int_09 & int_12."
+    }
+  ],
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "reviewed_views": [
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_01_north_hero_purdue2016.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_02_ne_third_russell_sv02.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_03_east_russell_bays_sv01.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_04_se_honors_quad_oblique.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_05_south_pavilion_elev.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_06_sw_wing_courtyard_obl.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_07_west_courtyard_firepit.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_08_nw_wing_third_sv03.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_09_ne_monument_portal.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/ext_10_aerial_slate_courtyard.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_01_honors_hall_jmhc12.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_02_honors_hall_stage_view.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_03_innovation_forum_lobby.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_04_north_reception_entry.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_05_active_learning_studio.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_06_teaching_kitchen_cafe.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_07_ada_restroom_l1.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_08_deans_suite_advising.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_09_l2_north_glass_lounge.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_10_l2_music_reading_piano.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_11_l2_honors_dorm_suite.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/int_12_l3_east_tower_lounge.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_01_level1_cutaway.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_02_level2_cutaway.png",
+    "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/r01/plan_03_level3_cutaway.png"
+  ],
+  "evidence": {
+    "disk_sha256_verified": "8ea111ba26de416c26d39d6f6f117fc673ee067703ca856aaa1d1562ec96eb41",
+    "disk_bytes": 5480439,
+    "renders_count": 25,
+    "stale_renders": 0,
+    "fresh_open_independent_blender_5_3": {
+      "scene": "Building_massing_honors_college_and_residences_north_3de3b7c",
+      "collection": "Asset_massing_honors_college_and_residences_north_3de3b7c",
+      "root_object": "AssetRoot_massing_honors_college_and_residences_north_3de3b7c",
+      "total_objects": 44,
+      "mesh_count": 12,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "libraries": 0,
+      "images_packed": 23,
+      "images_unpacked": 0,
+      "lights_total": 31,
+      "bad_lights": 0,
+      "nan_verts": 0,
+      "all_bounds_world_m": [
+        [-552.597, -473.322],
+        [-120.061, -20.592],
+        [-0.04, 28.756]
+      ],
+      "manifest_neighbor_collisions": 0,
+      "sat_overlaps_from_builder_audit": "0 / 0",
+      "independent_l1_glazing_blocks": 9
+    },
+    "sources_reviewed": [
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/indiana_ortho_6in_hcrn_overlay.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/sv_02_ne_third_russell_wide.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/sv_03_north_third_mid_wide.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/official_gallery/purdue_news_2016.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/official_gallery/purdue_tour_jmhc12.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/official_gallery/purdue_tour_entrance.jpg",
+      "audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/sources/official_gallery/purdue_tour_2025.jpg"
+    ]
+  },
+  "recommended_gallery_renders": []
+}
