@@ -135,3 +135,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256:** `6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a`
 - **Manifest Contract:** `id: "chi_psi"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-923.833154, 794.711836]`), `scene: "Building_chi_psi"`, `collection: "Asset_chi_psi"`, `object_count: 37`, local bounds `X=[-14.431238, 17.854576]`, `Y=[-16.485882, 15.765306]`, `Z=[0.0, 10.874]`, 16/16 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/chi_psi.blend` (`Asset_chi_psi`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment status for R204 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).
+
+### R208 — Convergence Center for Innovation and Collaboration (`convergence_center`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/convergence_center/second_pass/review_r02/result.json`](audit/convergence_center/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/convergence_center/`](finished_buildings/convergence_center/) (12 renders)
+- **Asset Path:** [`modular/buildings/convergence_center.blend`](modular/buildings/convergence_center.blend) (no `massing_` prefix; verified 0 `massing` datablocks)
+- **Verified Asset SHA-256:** `5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25`
+- **Manifest Contract:** `id: "convergence_center"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-1131.698568664057, -405.52500592356535]`), `scene: "Scene"`, `collection: "Asset_convergence_center"`, `root: "AssetRoot_convergence_center"`, `object_count: 89`, local bounds `X=[-20.4, 23.65]`, `Y=[-51.5, 44.400002]`, `Z=[0.0, 23.450001]`, 30/30 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/convergence_center.blend` (`Asset_convergence_center`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment status for R208 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

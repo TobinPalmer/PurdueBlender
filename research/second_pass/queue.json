@@ -10197,9 +10197,9 @@
     {
       "name": "Convergence Center for Innovation and Collaboration",
       "asset": "modular/buildings/convergence_center.blend",
-      "grade": 8.6,
-      "grade_cell": "[8.6/10](audit/convergence_center/independent_grade_r1/result.json)",
-      "status": "Finished; integrated into master and fresh-open verified; facade and interior limits documented",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/convergence_center/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/convergence_center/)",
+      "status": "Finished",
       "building_id": "convergence_center",
       "old_rank": 193,
       "old_grade": 8.6,
@@ -10237,8 +10237,8 @@
       "prominence_points": 5.0,
       "grade_points": 6.842105263157898,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/convergence_center/README.md",
       "rank": 208
     },
     {

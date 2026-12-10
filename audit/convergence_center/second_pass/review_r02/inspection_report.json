@@ -1,0 +1,90 @@
+{
+  "building_id": "convergence_center",
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/convergence_center.blend",
+  "asset_bytes": 10802978,
+  "asset_sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -20.4,
+      23.65
+    ],
+    "y": [
+      -51.5,
+      44.4
+    ],
+    "z": [
+      0.0,
+      23.45
+    ]
+  },
+  "contract": {
+    "scene": "Scene",
+    "sole_collection": "Asset_convergence_center",
+    "coll_props": {
+      "building_id": "convergence_center",
+      "source_feature_id": 946,
+      "placement_origin_xy_m": [
+        -1131.698568664057,
+        -405.52500592356535
+      ],
+      "local_coordinates": true
+    },
+    "root_ok": true,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "massing_datablocks": 0,
+    "packed_imgs": 30,
+    "unpacked_imgs": [],
+    "lights_count": 81,
+    "bad_lights": [],
+    "mesh_count": 7,
+    "total_verts": 211838
+  },
+  "materials_total": 69,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 355820,
+    "results": {
+      "4mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      }
+    }
+  },
+  "integrity": {
+    "closed_total": 16964,
+    "inverted_total": 0,
+    "non_manifold_edges": 0,
+    "samples": []
+  },
+  "forensic_checks": {
+    "feature_stair_tread_count": 15,
+    "feature_stair_lowest_tread_z": [
+      0.1,
+      0.39
+    ],
+    "feature_stair_highest_tread_z": [
+      4.33,
+      4.45
+    ],
+    "feature_stair_lowest_tread_gap_above_floor_m": 0.085,
+    "feature_stair_treads_blocked_by_ceiling_count": 0,
+    "feature_stair_ceiling_block_samples": [],
+    "feature_stair_2f_guardrail_hits": 16,
+    "fire_stair_ceiling_blocks": []
+  },
+  "elapsed_s": 21.27
+}

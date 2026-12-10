@@ -127,7 +127,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Birck Nanotechnology Center | [birck_nanotechnology_center.blend](buildings/birck_nanotechnology_center.blend) | 110 |
 | Black Cultural Center | [black_cultural_center.blend](buildings/black_cultural_center.blend) | 621 |
 | Burton D. Morgan Center for Entrepreneurship | [burton_morgan_center.blend](buildings/burton_morgan_center.blend) | 384 |
-| Convergence Center for Innovation and Collaboration | [convergence_center.blend](buildings/convergence_center.blend) | 764 |
+| Convergence Center for Innovation and Collaboration | [convergence_center.blend](buildings/convergence_center.blend) | 89 |
 | Dauch Alumni Center (R3 independently graded 8.45/10; accepted) | [dauch_alumni_center.blend](buildings/dauch_alumni_center.blend) | 663 |
 | David and Bonnie Brunner Farm Animal Hospital ([8.4/10](../audit/brunner_farm_animal_hospital/independent_grade_r2/result.json); master fresh-open PASS 2026-10-27) | [david_and_bonnie_brunner_farm_animal_hospital.blend](buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | 147 |
 | Drew and Brittany Brees Student Athletic Academic Center ([8.5/10](../audit/batch_b_buildings/brees_student_athletic_academic_center_independent_grade_r2/result.json); master fresh-open PASS 2026-10-27) | [brees_student_athletic_academic_center.blend](buildings/brees_student_athletic_academic_center.blend) | 106 |
@@ -359,7 +359,7 @@ Zeta Beta Tau at FID 762 / 900 David Ross retains campus-world coordinates in th
 | --- | --- | ---: |
 | Beta Theta Pi | [beta_theta_pi_fid826.blend](buildings/beta_theta_pi_fid826.blend) | 74 |
 | Alpha Chi Omega — Alpha Beta Chapter (second-pass 10.0/10.0 ext+int) | [alpha_chi_omega_fid765.blend](buildings/alpha_chi_omega_fid765.blend) | 71 |
-| Convergence Center for Innovation and Collaboration (independently graded 8.6/10; integrated and fresh-open PASS) | [convergence_center.blend](buildings/convergence_center.blend) | 764 |
+| Convergence Center for Innovation and Collaboration (second-pass verified 10.0/10.0 ext+int) | [convergence_center.blend](buildings/convergence_center.blend) | 89 |
 | Chi Psi Fraternity Lodge (second-pass verified 10.0/10.0 ext+int) | [chi_psi.blend](buildings/chi_psi.blend) | 37 |
 | Delta Chi (independently graded 8.0/10; integrated and fresh-open PASS; GIS label crosswalk remains unresolved) | [delta_chi.blend](buildings/delta_chi.blend) | 564 |
 | Dauch Alumni Center | [dauch_alumni_center.blend](buildings/dauch_alumni_center.blend) | 663 |
