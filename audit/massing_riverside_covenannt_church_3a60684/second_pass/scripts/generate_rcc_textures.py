@@ -248,7 +248,7 @@ def make_fellowship_banner():
     d = ImageDraw.Draw(img)
     d.rectangle([26, 26, W - 26, H - 26], outline=(76, 102, 84, 255), width=14)
     d.rectangle([48, 48, W - 48, H - 48], outline=(186, 146, 82, 255), width=6)
-    centered(d, W // 2, 120, "RIVERSIDE FELLOWSHIP HALL", get_font(118, bold=True, serif=True), (52, 74, 62, 255))
+    centered(d, W // 2, 128, "RIVERSIDE FELLOWSHIP HALL", get_font(94, bold=True, serif=True), (52, 74, 62, 255))
     d.line([340, 300, W - 340, 300], fill=(186, 146, 82, 255), width=6)
     centered(d, W // 2, 360, "\"They broke bread in their homes and ate together", get_font(62, serif=True), (78, 70, 58, 255))
     centered(d, W // 2, 445, "with glad and sincere hearts.\"  — Acts 2:46", get_font(62, serif=True), (78, 70, 58, 255))
@@ -288,25 +288,25 @@ def make_classroom_whiteboard():
     img = Image.new("RGBA", (W, H), (246, 248, 250, 255))
     d = ImageDraw.Draw(img)
     d.rectangle([20, 20, W - 20, H - 20], outline=(168, 176, 184, 255), width=12)
-    d.text((84, 65), "SUNDAY SCHOOL  •  THE BOOK OF PSALMS", font=get_font(68, bold=True), fill=(34, 68, 128, 255))
-    d.line([84, 155, 1680, 155], fill=(34, 68, 128, 255), width=6)
-    d.text((84, 200), "Today's Study: Psalm 1 — \"Planted by Streams of Water\"", font=get_font(54, bold=True), fill=(36, 108, 66, 255))
+    d.text((84, 65), "SUNDAY SCHOOL  •  THE BOOK OF PSALMS", font=get_font(62, bold=True), fill=(34, 68, 128, 255))
+    d.line([84, 150, 1420, 150], fill=(34, 68, 128, 255), width=6)
+    d.text((84, 195), "Today's Study: Psalm 1 — \"Planted by Streams\"", font=get_font(46, bold=True), fill=(36, 108, 66, 255))
     bullets = [
         "1. Delight & Meditation: Rooted in Scripture daily",
         "2. Community Life: Growing together in West Lafayette",
         "3. Discussion Questions:",
-        "     • What does a 'tree planted by streams' look like today?",
-        "     • How can our small group serve our neighbors this month?",
+        "    • What does a 'tree by streams' look like today?",
+        "    • How can our group serve neighbors this month?",
     ]
-    y = 305
+    y = 295
     for b in bullets:
-        d.text((100, y), b, font=get_font(46), fill=(44, 48, 56, 255))
+        d.text((92, y), b, font=get_font(38), fill=(44, 48, 56, 255))
         y += 96
-    # Right side diagram box
-    d.rounded_rectangle([1460, 210, 1965, 920], radius=24, fill=(238, 245, 252, 255), outline=(66, 110, 156, 255), width=6)
-    centered(d, 1712, 248, "UPCOMING DATES", get_font(44, bold=True), (34, 68, 128, 255))
+    # Right side diagram box (generous gap from left text!)
+    d.rounded_rectangle([1475, 200, 1975, 920], radius=24, fill=(238, 245, 252, 255), outline=(66, 110, 156, 255), width=6)
+    centered(d, 1725, 240, "UPCOMING DATES", get_font(42, bold=True), (34, 68, 128, 255))
     for idx, line in enumerate(["Oct 12: Fall Potluck", "Oct 19: Youth Retreat", "Oct 26: Hymn Sing", "Nov 02: Food Drive", "Nov 16: Thanksgiving"]):
-        d.text((1505, 345 + idx * 102), "• " + line, font=get_font(38), fill=(48, 60, 74, 255))
+        d.text((1515, 340 + idx * 102), "• " + line, font=get_font(36), fill=(48, 60, 74, 255))
     save_2x(img, "int_classroom_whiteboard.png", 1024, 512)
 
 
@@ -349,7 +349,7 @@ def make_pastor_diploma():
     d = ImageDraw.Draw(img)
     d.rectangle([28, 28, W - 28, H - 28], outline=(62, 52, 42, 255), width=12)
     d.rectangle([48, 48, W - 48, H - 48], outline=(176, 142, 74, 255), width=6)
-    centered(d, W // 2, 100, "NORTH PARK THEOLOGICAL SEMINARY", get_font(44, bold=True, serif=True), (46, 40, 34, 255))
+    centered(d, W // 2, 108, "NORTH PARK THEOLOGICAL SEMINARY", get_font(36, bold=True, serif=True), (46, 40, 34, 255))
     centered(d, W // 2, 185, "Master of Divinity", get_font(76, bold=True, serif=True), (36, 56, 86, 255))
     centered(d, W // 2, 310, "Evangelical Covenant Church Ordination", get_font(38, serif=True), (72, 64, 54, 255))
     d.line([210, 420, W - 210, 420], fill=(166, 134, 72, 255), width=4)

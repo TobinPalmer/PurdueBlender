@@ -87,19 +87,19 @@ def _build_side_wall_with_bays(coll, side_sign):
             fv0 = min(iv1 + 0.004, glass_v - 0.04) if side_sign > 0 else glass_v - 0.04
             fv1 = glass_v + 0.04 if side_sign > 0 else max(iv0 - 0.004, glass_v + 0.04)
             # Outer white window frame (4 non-overlapping bars)
-            fv0 = IN_V + 0.064 if side_sign > 0 else -(IN_V + 0.185)
-            fv1 = IN_V + 0.185 if side_sign > 0 else -(IN_V + 0.064)
+            fv0 = IN_V + 0.130 if side_sign > 0 else -(IN_V + 0.215)
+            fv1 = IN_V + 0.215 if side_sign > 0 else -(IN_V + 0.130)
             make_box(coll, f"Ext_Win_{lbl}{b_idx}_{tier}_L", bu0 + 0.005, bu0 + ft, fv0, fv1, wz0, wz1, MATS["white_trim"])
             make_box(coll, f"Ext_Win_{lbl}{b_idx}_{tier}_R", bu1 - ft, bu1 - 0.005, fv0, fv1, wz0, wz1, MATS["white_trim"])
             make_box(coll, f"Ext_Win_{lbl}{b_idx}_{tier}_B", bu0 + ft + GAP, bu1 - ft - GAP, fv0, fv1, wz0, wz0 + ft, MATS["white_trim"])
             make_box(coll, f"Ext_Win_{lbl}{b_idx}_{tier}_T", bu0 + ft + GAP, bu1 - ft - GAP, fv0, fv1, wz1 - ft, wz1, MATS["white_trim"])
-            # White interior jamb casing (flush inside drywall return, hides raw brick indoors!)
-            jv0 = IN_V - 0.006 if side_sign > 0 else -(IN_V + 0.058)
-            jv1 = IN_V + 0.058 if side_sign > 0 else -(IN_V - 0.006)
-            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_L", bu0, bu0 + 0.025, jv0, jv1, wz0, wz1, MATS["white_trim"])
-            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_R", bu1 - 0.025, bu1, jv0, jv1, wz0, wz1, MATS["white_trim"])
-            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_B", bu0 + 0.028, bu1 - 0.028, jv0, jv1, wz0, wz0 + 0.024, MATS["white_trim"])
-            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_T", bu0 + 0.028, bu1 - 0.028, jv0, jv1, wz1 - 0.024, wz1, MATS["white_trim"])
+            # Full-depth white interior jamb casing (covers 100% of brick reveal up to glass plane!)
+            jv0 = IN_V - 0.008 if side_sign > 0 else -(IN_V + 0.125)
+            jv1 = IN_V + 0.125 if side_sign > 0 else -(IN_V - 0.008)
+            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_L", bu0, bu0 + 0.032, jv0, jv1, wz0, wz1, MATS["white_trim"])
+            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_R", bu1 - 0.032, bu1, jv0, jv1, wz0, wz1, MATS["white_trim"])
+            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_B", bu0 + 0.036, bu1 - 0.036, jv0, jv1, wz0, wz0 + 0.028, MATS["white_trim"])
+            make_box(coll, f"Int_Jamb_{lbl}{b_idx}_{tier}_T", bu0 + 0.036, bu1 - 0.036, jv0, jv1, wz1 - 0.028, wz1, MATS["white_trim"])
             # Center horizontal meeting rail (1-over-1 double-hung on upper, crisp sash rail on lower)
             zm = 0.5 * (wz0 + wz1)
             if tier == "Up":
@@ -317,9 +317,14 @@ def _build_west_entry_portico(coll):
         make_box(coll, f"Ext_Portico_Step{i}", st_u0, st_u1, sv0, sv1, Z_GROUND, sz1, MATS["concrete"])
 
     # Black wrought-iron stair handrails & porch front/south balustrade
-    # Wall-side handrail along brick West wall
-    make_tube(coll, "Ext_Rail_WallHand", (-HALF_U - 0.14, pv1 + 0.065 + n_steps * step_d, 0.90),
-              (-HALF_U - 0.14, pv1 + 0.08, Z_PORCH + 0.90), 0.022, mat=MATS["wrought_iron"])
+    # Wall-side handrail along brick West wall + 3 wrought-iron wall-return mounting brackets (ext_03!)
+    v_wbot, v_wtop = pv1 + 0.065 + n_steps * step_d, pv1 + 0.08
+    make_tube(coll, "Ext_Rail_WallHand", (-HALF_U - 0.14, v_wbot, 0.90),
+              (-HALF_U - 0.14, v_wtop, Z_PORCH + 0.90), 0.022, mat=MATS["wrought_iron"])
+    for b_i, t in enumerate((0.12, 0.50, 0.88)):
+        bv = v_wbot + t * (v_wtop - v_wbot)
+        bz = 0.90 + t * Z_PORCH
+        make_box(coll, f"Ext_Rail_WallBrk{b_i}", -HALF_U - 0.115, -HALF_U - GAP, bv - 0.018, bv + 0.018, bz - 0.045, bz - 0.025, MATS["wrought_iron"])
     # Outer stair handrail & newel posts (seated strictly on top of each step tread!)
     u_rail = st_u0 + 0.08
     v_bot = pv1 + 0.065 + n_steps * step_d - 0.12
