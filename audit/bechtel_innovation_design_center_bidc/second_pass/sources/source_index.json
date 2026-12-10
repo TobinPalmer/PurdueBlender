@@ -1,0 +1,101 @@
+{
+  "building": "bechtel_innovation_design_center_bidc",
+  "centroid_wgs84": [
+    40.427445592025144,
+    -86.91885222810879
+  ],
+  "sources": {
+    "architect_photo.jpg": {
+      "bytes": 135151,
+      "sha256": "98225a324f0219fb14db25ed49a3d9d62389848baf636efd952caeab79a7be7f"
+    },
+    "basement_plan.png": {
+      "bytes": 260703,
+      "sha256": "e810c45cdc9ab3584d92ff8ba08ad5501a1b262e339d4916c2289af138d07e60"
+    },
+    "bidc_lidar_stats.json": {
+      "bytes": 660,
+      "sha256": "0e46bc6c10b9eb988898098a04a0e52f8101fedf0fbd2bba964af836321481ec"
+    },
+    "bidc_ndhm_heatmap.png": {
+      "bytes": 6228,
+      "sha256": "fc95ea85499c560403a4e8a6598b94a9ce12d32f77988fa93ff40df6e8929fce"
+    },
+    "esri_z19.jpg": {
+      "bytes": 209305,
+      "sha256": "e0c6855f4a862038bb93c9a1f2b3cce16e22971daee99f716914091723422aa4"
+    },
+    "esri_z20.jpg": {
+      "bytes": 383671,
+      "sha256": "ecb0963503ee77b50f374228dac27b097e638dbf513a3e710186beac8c09aa6b"
+    },
+    "esri_z20_gis_overlay.jpg": {
+      "bytes": 392243,
+      "sha256": "74d27dd05efe2d6b5303cc26856da63c7c0585e03f3aaad2cfdf3002c8fed654"
+    },
+    "first_floor_plan.png": {
+      "bytes": 258163,
+      "sha256": "055acab34df73ad71d539604831fac4f3144c5094db3bc76e2d2975541ad3349"
+    },
+    "gis_feature_912.json": {
+      "bytes": 4117,
+      "sha256": "533d94bed386f7f7aa66aabd592ce09704a2f447620b91b51f060cbe5f25d733"
+    },
+    "purdue_about_photo.jpg": {
+      "bytes": 93414,
+      "sha256": "501045acd59235f32c635aea718a16343080de3f73c0da20dc7c52a66deaa527"
+    },
+    "purdue_engr_2018.jpg": {
+      "bytes": 553200,
+      "sha256": "12b25294834784add4af1ac78da24b2b108b92984b9e56ed7d0aa2bbbcadf91a"
+    },
+    "second_floor_plan.png": {
+      "bytes": 610233,
+      "sha256": "8f8135244fbe1ef10788ba2910a79f7b25d2401f74f798df732bfe454e56d2f3"
+    },
+    "shive_n17.jpg": {
+      "bytes": 572523,
+      "sha256": "0c8a5206464e2c0fc4d30f5d47b0b56484c1b6fc5f19465ffc2356be900720e5"
+    },
+    "shive_n20.jpg": {
+      "bytes": 633426,
+      "sha256": "4f6f5fab1c0a331810d791f93752354b9c586cddf2376d037fa853de8c431a2a"
+    },
+    "shive_n22.jpg": {
+      "bytes": 610683,
+      "sha256": "ec8a0b529a3932c05be707ffcb0f8efb747e6d4182db1d3a8d5987b9a1d451bd"
+    },
+    "shive_n29.jpg": {
+      "bytes": 497701,
+      "sha256": "222a8ebae70baa1eea4c0953afee8a9e6ee64a896379f2cd8422ad09a171db89"
+    },
+    "shive_n33.jpg": {
+      "bytes": 466883,
+      "sha256": "8fc0517ac0d43fd187e01ef6a8f8538c4c6b091b60ffbe8bd4c9194a3870d821"
+    },
+    "sv_01_south_3rd_mid.jpg": {
+      "bytes": 137818,
+      "sha256": "2aab3e46e3a58a4e97ee429f81ff3d90a8d37e31a975c33c39daafe1dbd4e7e7"
+    },
+    "sv_02_sw_3rd_russell.jpg": {
+      "bytes": 157990,
+      "sha256": "f1c57d28ed0bd9253be0f391daeeb455d8b267256799da0001ecb34f5a695477"
+    },
+    "sv_03_se_3rd_east.jpg": {
+      "bytes": 176380,
+      "sha256": "7058ebeb543d62904e1ab50b705d8ae817d1b609296006199c4dca2fa8ee8d56"
+    },
+    "sv_04_west_russell_mid.jpg": {
+      "bytes": 169052,
+      "sha256": "31c3c6b9aecbb6ee064b33ee399e6f03c12b0d96064b9ecd2cf5d2b88dc5fb0c"
+    },
+    "sv_05_nw_russell_north.jpg": {
+      "bytes": 158611,
+      "sha256": "1159e5965bd8b44e398d5f568651cc3309acfdf0542d683cfd86307c983d9791"
+    },
+    "sv_06_east_alley.jpg": {
+      "bytes": 164230,
+      "sha256": "e41b81d5a5d52783790abf8f272c367c049a5c78ee7fd20576cf5feded58d136"
+    }
+  }
+}

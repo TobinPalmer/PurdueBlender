@@ -1,0 +1,35 @@
+{
+  "tile": "in2018_29951885_12_ndhm.tif",
+  "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+  "n_pixels": 524,
+  "p10_m": 9.51,
+  "p25_m": 9.67,
+  "p50_m": 9.86,
+  "p75_m": 10.01,
+  "p90_m": 11.41,
+  "max_m": 12.51,
+  "NW_HighBay": {
+    "p10": 7.57,
+    "med": 9.62,
+    "p90": 9.96,
+    "max": 11.41
+  },
+  "NE_Mech": {
+    "p10": 9.64,
+    "med": 9.91,
+    "p90": 11.53,
+    "max": 12.51
+  },
+  "SW_Atrium": {
+    "p10": 9.59,
+    "med": 9.67,
+    "p90": 10.24,
+    "max": 10.27
+  },
+  "SE_Offices": {
+    "p10": 9.81,
+    "med": 9.91,
+    "p90": 10.44,
+    "max": 10.71
+  }
+}
