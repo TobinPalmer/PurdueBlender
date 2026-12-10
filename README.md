@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **147 / 232 buildings verified 10/10 (85 remaining).** Tobin: **117 / 143** (26 remaining, incl. user-handled R1 WALC). Tobin Mac: **26 / 48** (22 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **148 / 232 buildings verified 10/10 (84 remaining).** Tobin: **118 / 143** (25 remaining, incl. user-handled R1 WALC). Tobin Mac: **26 / 48** (22 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **117** | **26** | 81.8% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **26** | **22** | 54.2% |
-| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **147** | **85** | **63.4%** |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **118** | **25** | 82.5% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **26** | **22** | 54.2% |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **148** | **84** | **63.8%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -123,7 +123,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | **[10.0/10 (r02)](audit/marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/marc_and_sharon_hagle_hall_hagl_071ffd6/) |
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | [9.5/10 ext · 7.8/10 int (r01)](audit/biochemistry_building/second_pass/review_r01/result.json) |
 | 83 | [Alpha Gamma Rho](modular/buildings/house_301841253_f0b3be3.blend) | Tobin | **[10.0/10 (r02)](audit/house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841253_f0b3be3/) |
-| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | [9.65/10 ext · 8.75/10 int (r01)](audit/bechtel_innovation_design_center_bidc/second_pass/review_r01/result.json) |
+| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | **[10.0/10 (r02)](audit/bechtel_innovation_design_center_bidc/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/bechtel_innovation_design_center_bidc/) |
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/) |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | Remaining |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | **[10.0/10 (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/) |
