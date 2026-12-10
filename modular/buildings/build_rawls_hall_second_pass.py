@@ -15,7 +15,7 @@ from rawls_exterior import build_exterior
 from rawls_interior import build_interior
 
 OUT_BLEND = r"C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\rawls_hall.blend"
-GLAZING_JSON = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\rawls_hall\second_pass\r01\glazing_manifest.json"
+GLAZING_JSON = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\rawls_hall\second_pass\r02\glazing_manifest.json"
 
 
 def reset_scene():

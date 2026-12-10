@@ -21,7 +21,7 @@ from rawls_core import (
 )
 
 BLEND_PATH = r"C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\rawls_hall.blend"
-OUT_DIR = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\rawls_hall\second_pass\r01"
+OUT_DIR = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\rawls_hall\second_pass\r02"
 GLAZING_JSON = os.path.join(OUT_DIR, "glazing_manifest.json")
 CHECK_JSON = os.path.join(OUT_DIR, "fresh_open_check.json")
 
@@ -221,6 +221,17 @@ def run_fresh_open_audit():
 def _setup_render_env(scene, is_interior=False):
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
+    try:
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type = 'OPTIX'
+        prefs.get_devices()
+        gpus = [d for d in prefs.devices if d.type == 'OPTIX']
+        if gpus:
+            for d in prefs.devices:
+                d.use = (d.type == 'OPTIX')
+            scene.cycles.device = 'GPU'
+    except Exception:
+        scene.cycles.device = 'CPU'
     scene.cycles.use_denoising = True
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = 0.03
@@ -327,11 +338,11 @@ def render_all_views():
         ("int_05_career_center_sw", (-7.8, -6.5, 2.2), (-7.8, -23.0, 2.2), 22.0, None),
         ("int_06_l2_trading_lab", (16.4, 6.8, 7.6), (26.2, 6.8, 7.3), 20.0, None),
         ("int_07_l3_mba_seminar", (5.0, 14.5, 12.3), (15.0, 16.0, 12.2), 20.0, None),
-        ("int_08_l3_faculty_suite", (41.2, 12.2, 12.2), (43.8, 6.2, 11.8), 19.0, None),
+        ("int_08_l3_faculty_suite", (46.2, 12.1, 12.25), (41.2, 7.0, 11.75), 18.0, None),
         ("int_09_l4_deans_boardroom", (-27.6, 10.6, 17.5), (-23.4, 4.0, 17.2), 20.0, None),
-        ("int_10_l4_krannert_skywalk", (-23.0, -1.9, 17.6), (-45.0, -1.9, 17.4), 22.0, None),
-        ("int_11_restroom_l1_ada", (33.1, 5.75, 1.72), (33.2, 9.8, 1.32), 16.5, None),
-        ("int_12_restroom_l2_ada", (33.1, 5.75, 7.09), (33.2, 9.8, 6.69), 16.5, None),
+        ("int_10_l4_krannert_skywalk", (-22.6, -1.2, 17.55), (-44.0, -1.2, 17.35), 20.0, None),
+        ("int_11_restroom_l1_ada", (32.25, 6.32, 1.66), (34.40, 8.85, 1.18), 15.0, None),
+        ("int_12_restroom_l2_ada", (35.20, 6.45, 7.04), (32.20, 8.85, 6.54), 15.5, None),
     ]
     for name, pos, tgt, lens, ortho in int_views:
         _aim_cam(cam_obj, pos, tgt, lens, ortho)
