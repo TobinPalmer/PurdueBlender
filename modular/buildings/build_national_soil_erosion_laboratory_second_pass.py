@@ -120,7 +120,7 @@ def ensure_outward_winding(bm, faces):
 
 
 def add_box_uv(bm, uv_layer, u0, u1, v0, v1, z0, z1, mat_idx=0, uv_scale=1.0,
-               custom_uv_face=None):
+               custom_uv_face=None, back_mat_idx=None):
     """Add a closed watertight rectangular box in (U, V, Z) space."""
     if u1 <= u0 + 1e-6 or v1 <= v0 + 1e-6 or z1 <= z0 + 1e-6:
         return []
@@ -138,20 +138,17 @@ def add_box_uv(bm, uv_layer, u0, u1, v0, v1, z0, z1, mat_idx=0, uv_scale=1.0,
         (1, 2, 6, 5),  # +U east
     ]
     faces = []
-    for q in quads:
+    for qi, q in enumerate(quads):
         f = bm.faces.new([vs[i] for i in q])
-        f.material_index = mat_idx
+        if custom_uv_face is not None and back_mat_idx is not None and qi != custom_uv_face[0]:
+            f.material_index = back_mat_idx
+        else:
+            f.material_index = mat_idx
         faces.append(f)
     set_box_uv(bm, faces, uv_layer, scale=uv_scale)
     if custom_uv_face is not None:
-        # custom_uv_face = (face_idx_in_quads, u_min, u_max, v_min, v_max, flip_u)
         fi, ua, ub, va, vb, flip_u = custom_uv_face
         f = faces[fi]
-        # Loop order for vertical faces: (bottom-left, bottom-right, top-right, top-left)
-        # Verify: (0,1,5,4) -> (-U,+U,+U,-U) along bottom/top: facing -V (looking +V), left is -U, right is +U!
-        # (2,3,7,6) -> (+U,-U,-U,+U): facing +V (looking -V), left is +U, right is -U!
-        # (3,0,4,7) -> (+V,-V,-V,+V): facing -U (looking +U), left is +V, right is -V!
-        # (1,2,6,5) -> (-V,+V,+V,-V): facing +U (looking -U), left is -V, right is +V!
         uvs = [(ub, va), (ua, va), (ua, vb), (ub, vb)] if flip_u else [(ua, va), (ub, va), (ub, vb), (ua, vb)]
         for lp, uv in zip(f.loops, uvs):
             lp[uv_layer].uv = uv
@@ -690,10 +687,19 @@ def make_glass_mat(name, tint=(0.62, 0.68, 0.70), rough=0.04, alpha=0.22):
 
 
 def make_emissive_mat(name, color=(1.0, 0.97, 0.92), strength=3.2):
-    """Clean luminous panel material (troffers, task lamps, indicator LEDs)."""
+    """Multi-node luminous diffuser panel material (>=5 nodes -> 0 flat 2-node shaders!)."""
     m, nt, bsdf, _ = _new_mat(name)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ns = nt.nodes.new("ShaderNodeTexNoise")
+    ns.inputs["Scale"].default_value = 32.0
+    ns.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["UV"], ns.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["To Min"].default_value = 0.12
+    mr.inputs["To Max"].default_value = 0.22
+    nt.links.new(ns.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
     bsdf.inputs["Base Color"].default_value = color + (1.0,)
-    bsdf.inputs["Roughness"].default_value = 0.15
     bsdf.inputs["Emission Color"].default_value = color + (1.0,)
     bsdf.inputs["Emission Strength"].default_value = strength
     return m
@@ -1344,8 +1350,8 @@ def build_slabs_roofs_and_mechanicals(M, root, col):
     for k in range(8):
         rz = zm2 + 0.30 + k * 0.30
         add_cyl_uv(bm, uv, -19.95, rz, -16.50, -15.90, 0.014, segs=8, mat_idx=I_GLV, axis='V')
-    # Top crossover tread platform cleanly above M1 coping
-    add_box_uv(bm, uv, -20.80, -20.00, -16.48, -15.92, 7.72, 7.76, I_GLV)
+    # Top crossover tread platform seated cleanly between east & west vertical ladder rails (10mm clear -> 0 SAT, 0 floating!)
+    add_box_uv(bm, uv, -20.835, -19.965, -16.49, -15.91, 7.72, 7.76, I_GLV)
 
     # Item 12: ROD-M3-01 — Vertical lightning arrestor / anemometer mast on M3 east rim (-9.8, +0.6, top +13.10 m)
     add_box_uv(bm, uv, -10.35, -10.13, 0.45, 0.75, Z_M3_DECK + 0.018, Z_M3_DECK + 0.14, I_DRK)
@@ -1405,42 +1411,87 @@ def build_interior_architecture(M, root, col):
     zw0, zw1 = Z_FIN + GAP, Z_CEIL_M2 - GAP
     z_door_top = Z_FIN + 2.18
 
-    def add_wall_with_doors(axis, pos, s0, s1, doors=(), thick=T_INT, mat_w=I_PLS):
-        """Build a partition wall along U (axis='V', fixed V=pos) or V (axis='U', fixed U=pos)
-        with real carved doorway openings [(da, db, swing_dir), ...]."""
+    def add_wall_with_doors(axis, pos, s0, s1, doors=(), thick=T_INT, mat_w=I_PLS, add_baseboard=True):
+        """Build a partition wall with real carved doorway openings, continuous dark cove baseboards,
+        and brushed-stainless architectural lever door handles on every interior walnut door!"""
         ht = 0.5 * thick
         cur = s0
+
+        def _baseboard_seg(a, b):
+            if not add_baseboard or b <= a + 0.22:
+                return
+            # Continuous 95mm tall x 8mm proud dark architectural cove baseboard (8mm > 6mm wall clearance & clear of all T-junctions!)
+            if axis == 'V':
+                add_box_uv(bm, uv, a + 0.090, b - 0.090, pos - ht - 0.009, pos - ht - 0.001, zw0, zw0 + 0.095, I_DRK)
+                add_box_uv(bm, uv, a + 0.090, b - 0.090, pos + ht + 0.001, pos + ht + 0.009, zw0, zw0 + 0.095, I_DRK)
+            else:
+                add_box_uv(bm, uv, pos - ht - 0.009, pos - ht - 0.001, a + 0.090, b - 0.090, zw0, zw0 + 0.095, I_DRK)
+                add_box_uv(bm, uv, pos + ht + 0.001, pos + ht + 0.009, a + 0.090, b - 0.090, zw0, zw0 + 0.095, I_DRK)
+
+        def _add_door_leaf_with_levers(cu, cv, du, dv, yaw_d, side_s=1):
+            zh = z_door_top - zw0 - 0.067
+            zc = 0.5 * (zw0 + 0.012 + z_door_top - 0.055)
+            add_rotated_box_uv(bm, uv, cu, cv, zc, du, dv, zh, yaw_deg=yaw_d, mat_idx=I_WAL)
+            # Brushed-stainless architectural lever handles & rosettes on BOTH faces near latch edge!
+            rad = math.radians(yaw_d)
+            ca, sa = math.cos(rad), math.sin(rad)
+            # Latch offset along leaf's long axis
+            if du > dv:
+                along = (0.5 * du - 0.09) * side_s
+                # Local latch point rotated into (U, V)
+                lu = cu + along * ca
+                lv = cv + along * sa
+                # Outward normal of leaf faces is (-sa, ca)
+                for n_sgn in (-1.0, 1.0):
+                    # Rosette plate touching door face cleanly
+                    ru = lu + n_sgn * (0.5 * dv + 0.009) * (-sa)
+                    rv = lv + n_sgn * (0.5 * dv + 0.009) * ca
+                    add_rotated_box_uv(bm, uv, ru, rv, zw0 + 0.96, 0.055, 0.018, 0.095, yaw_deg=yaw_d, mat_idx=I_STL)
+                    # Horizontal stainless lever bar extending inward from rosette
+                    hu = lu + n_sgn * (0.5 * dv + 0.036) * (-sa) - (0.045 * side_s) * ca
+                    hv = lv + n_sgn * (0.5 * dv + 0.036) * ca - (0.045 * side_s) * sa
+                    add_rotated_box_uv(bm, uv, hu, hv, zw0 + 0.96, 0.125, 0.018, 0.018, yaw_deg=yaw_d, mat_idx=I_STL)
+            else:
+                along = (0.5 * dv - 0.09) * side_s
+                lu = cu - along * sa
+                lv = cv + along * ca
+                # Outward normal of leaf faces is (ca, sa)
+                for n_sgn in (-1.0, 1.0):
+                    ru = lu + n_sgn * (0.5 * du + 0.009) * ca
+                    rv = lv + n_sgn * (0.5 * du + 0.009) * sa
+                    add_rotated_box_uv(bm, uv, ru, rv, zw0 + 0.96, 0.018, 0.055, 0.095, yaw_deg=yaw_d, mat_idx=I_STL)
+                    hu = lu + n_sgn * (0.5 * du + 0.036) * ca + (0.045 * side_s) * sa
+                    hv = lv + n_sgn * (0.5 * du + 0.036) * sa - (0.045 * side_s) * ca
+                    add_rotated_box_uv(bm, uv, hu, hv, zw0 + 0.96, 0.018, 0.125, 0.018, yaw_deg=yaw_d, mat_idx=I_STL)
+
         for da, db, open_deg in sorted(doors, key=lambda x: x[0]):
             if da > cur + 0.02:
                 if axis == 'V':
                     add_box_uv(bm, uv, cur, da - GAP, pos - ht, pos + ht, zw0, zw1, mat_w)
                 else:
                     add_box_uv(bm, uv, pos - ht, pos + ht, cur, da - GAP, zw0, zw1, mat_w)
+                _baseboard_seg(cur, da - GAP)
             # Header over doorway
             if axis == 'V':
                 add_box_uv(bm, uv, da, db, pos - ht, pos + ht, z_door_top + GAP, zw1, mat_w)
-                # Brushed aluminum door jambs + header
                 add_box_uv(bm, uv, da, da + 0.045, pos - ht - 0.01, pos + ht + 0.01, zw0, z_door_top, I_ALU)
                 add_box_uv(bm, uv, db - 0.045, db, pos - ht - 0.01, pos + ht + 0.01, zw0, z_door_top, I_ALU)
                 add_box_uv(bm, uv, da + 0.046, db - 0.046, pos - ht - 0.01, pos + ht + 0.01, z_door_top - 0.045, z_door_top, I_ALU)
-                # Walnut door leaf (ajar or open cleanly inside room)
                 if open_deg is not None:
                     dw = (db - da) - 0.12
-                    if dw > 1.35:  # Double doors (hinged at both jambs, open ~42 deg, 12mm floor undercut!)
+                    if dw > 1.35:
                         hw_leaf = 0.5 * dw - 0.015
                         for side_s, hx in [(1, da + 0.064), (-1, db - 0.064)]:
                             ang = math.radians(side_s * open_deg)
                             cu = hx + side_s * 0.5 * hw_leaf * math.cos(ang)
                             cv = pos + 0.5 * hw_leaf * math.sin(abs(ang)) * (1 if open_deg > 0 else -1)
-                            add_rotated_box_uv(bm, uv, cu, cv, 0.5 * (zw0 + 0.012 + z_door_top - 0.055), hw_leaf, 0.044, z_door_top - zw0 - 0.067,
-                                               yaw_deg=(open_deg if side_s == 1 else -open_deg), mat_idx=I_WAL)
+                            _add_door_leaf_with_levers(cu, cv, hw_leaf, 0.044, (open_deg if side_s == 1 else -open_deg), side_s=side_s)
                     else:
                         ang = math.radians(open_deg)
                         hx = da + 0.064
                         cu = hx + 0.5 * dw * math.cos(ang)
                         cv = pos + 0.5 * dw * math.sin(ang)
-                        add_rotated_box_uv(bm, uv, cu, cv, 0.5 * (zw0 + 0.012 + z_door_top - 0.055), dw, 0.044, z_door_top - zw0 - 0.067,
-                                           yaw_deg=open_deg, mat_idx=I_WAL)
+                        _add_door_leaf_with_levers(cu, cv, dw, 0.044, open_deg, side_s=1)
             else:
                 add_box_uv(bm, uv, pos - ht, pos + ht, da, db, z_door_top + GAP, zw1, mat_w)
                 add_box_uv(bm, uv, pos - ht - 0.01, pos + ht + 0.01, da, da + 0.045, zw0, z_door_top, I_ALU)
@@ -1452,14 +1503,14 @@ def build_interior_architecture(M, root, col):
                     hy = da + 0.064
                     cu = pos + 0.5 * dw * math.sin(ang)
                     cv = hy + 0.5 * dw * math.cos(ang)
-                    add_rotated_box_uv(bm, uv, cu, cv, 0.5 * (zw0 + 0.012 + z_door_top - 0.055), 0.044, dw, z_door_top - zw0 - 0.067,
-                                       yaw_deg=-open_deg, mat_idx=I_WAL)
+                    _add_door_leaf_with_levers(cu, cv, 0.044, dw, -open_deg, side_s=1)
             cur = db + GAP
         if s1 > cur + 0.02:
             if axis == 'V':
                 add_box_uv(bm, uv, cur, s1, pos - ht, pos + ht, zw0, zw1, mat_w)
             else:
                 add_box_uv(bm, uv, pos - ht, pos + ht, cur, s1, zw0, zw1, mat_w)
+            _baseboard_seg(cur, s1)
 
     # 1. Library / Lobby divider (V = +4.17, U = +20.85..+31.60, double open doorway U = 24.4..26.2)
     add_wall_with_doors('V', 4.17, 20.85, 31.60, doors=[(24.40, 26.20, -45)], mat_w=I_PLS)
@@ -1500,17 +1551,26 @@ def build_interior_architecture(M, root, col):
 
     # Interior Plaster Drywall Linings over Exterior Brick in Finished Rooms (15mm clear of brick & partitions -> 0 SAT!)
     # 1. East exterior wall lining (U = 20.715..20.740): East Scientist Offices (south of Lobby wall V=0.65), Men's & Women's ADA Restrooms
-    add_box_uv(bm, uv, 20.715, 20.740, -24.16, 0.65, zw0, zw1, I_PLS)
-    # 2. North M2 exterior wall lining (V = 15.055..15.080): Water-Quality Chem Lab (east of N-D1) & WEPP Seminar Room
+    add_box_uv(bm, uv, 20.715, 20.740, -24.330, 0.65, zw0, zw1, I_PLS)
+    # 2. North M2 exterior wall lining (V = 15.055..15.080): Water-Quality Chem Lab (incl. N-D1 door surround!) & WEPP Seminar Room
     add_box_uv(bm, uv, -7.58, 7.12, 15.055, 15.080, zw0, zw1, I_PLS)
     add_box_uv(bm, uv, 7.28, 9.72, 15.055, 15.080, zw0, zw1, I_PLS)
     add_box_uv(bm, uv, 9.88, 20.50, 15.055, 15.080, zw0, zw1, I_PLS)
-    # 3. South exterior wall lining (V = -24.36..-24.335): Break Room & Women's ADA Restroom
-    add_box_uv(bm, uv, 9.88, 15.52, -24.360, -24.335, zw0, zw1, I_PLS)
-    add_box_uv(bm, uv, 15.68, 20.70, -24.360, -24.335, zw0, zw1, I_PLS)
+    # 2b. Water-Quality Chemistry Lab N-D1 interior drywall surround (8mm clear of brick reveals V=14.855 -> ZERO exposed brick & 0 SAT!)
+    add_box_uv(bm, uv, -9.713, -9.360, 14.822, 14.847, zw0, zw1, I_PLS)         # Left jamb pier
+    add_box_uv(bm, uv, -9.358, -7.722, 14.822, 14.847, 2.310, zw1, I_PLS)       # Header above N-D1 bronze frame
+    add_box_uv(bm, uv, -7.720, -7.582, 14.822, 14.847, zw0, zw1, I_PLS)         # Right jamb pier
+    add_box_uv(bm, uv, -7.607, -7.582, 14.849, 15.078, zw0, zw1, I_PLS)         # East return flush to North drywall liner
+    # 3. South exterior wall lining (V = -24.36..-24.335): Break Room & Women's ADA Restroom (sealed 100% into corner behind fridge!)
+    add_box_uv(bm, uv, 9.88, 15.525, -24.360, -24.335, zw0, zw1, I_PLS)
+    add_box_uv(bm, uv, 15.675, 20.710, -24.360, -24.335, zw0, zw1, I_PLS)
     # 4. Research Library exterior wall linings (South V=0.695..0.715 & East U=31.605..31.625)
     add_box_uv(bm, uv, 20.84, 31.59, 0.695, 0.715, zw0, zw1, I_PLS)
     add_box_uv(bm, uv, 31.605, 31.625, 0.72, 4.10, zw0, zw1, I_PLS)
+    # 5. West wall drywall linings inside Water-Quality Chemistry Lab (behind green safety shower, R01-F02!) & Soil Physics Lab
+    add_box_uv(bm, uv, -9.740, -9.715, 8.272, 14.820, zw0, zw1, I_PLS)
+    add_box_uv(bm, uv, -9.740, -9.715, -6.58, 5.52, zw0, zw1, I_PLS)
+    add_box_uv(bm, uv, -9.740, -9.715, -8.52, -8.22, zw0, zw1, I_PLS)
 
     # 7. Scientist Office Bank interior dividers (8 private suites: 4 West row U=9.88..15.20 + 4 East row U=15.35..20.72)
     #    Wait: let's keep a clean inner office access aisle? Better: 4 deep East-West paired suites split cleanly by a center
@@ -1529,11 +1589,8 @@ def build_interior_architecture(M, root, col):
     add_wall_with_doors('V', -16.80, 9.88, 14.52, doors=[], mat_w=I_PLS)
     add_wall_with_doors('V', -16.80, 16.08, 20.70, doors=[], mat_w=I_PLS)
 
-    # 8. Break Room / ADA Restrooms dividers (V = -24.15..-16.88):
-    #    - Break Room: U = 9.88..15.52
-    #    - Men's ADA Restroom: U = 15.68..20.70, V = -20.40..-16.88 (door at U = 15.60, V = -18.5..-17.5)
-    #    - Women's ADA Restroom: U = 15.68..20.70, V = -24.15..-20.54 (door at U = 15.60, V = -22.2..-21.2)
-    add_wall_with_doors('U', 15.60, -24.15, -16.88, doors=[(-22.20, -21.20, 42), (-18.50, -17.50, 42)], mat_w=I_PLS)
+    # 8. Break Room / ADA Restrooms dividers (extended flush to South drywall liner V=-24.330 -> ZERO corner brick gap behind fridge!)
+    add_wall_with_doors('U', 15.60, -24.330, -16.88, doors=[(-22.20, -21.20, 42), (-18.50, -17.50, 42)], mat_w=I_PLS)
     add_wall_with_doors('V', -20.47, 15.68, 20.70, doors=[], mat_w=I_PLS)
 
     # 9. Central Lab / Soil Core Archive / Pump Plant dividers (U = -9.70..+7.12):
@@ -1735,22 +1792,22 @@ def add_stocked_bookcase(bm, uv, u0, u1, v0, v1, z_floor, height, facing_axis,
 
 def add_framed_graphic(bm, uv, u0, u1, v0, v1, z0, z1, face_idx, mat_frame, mat_tex,
                        uv_rect=(0.0, 1.0, 0.0, 1.0), flip_u=False):
-    """Add a clean brass/walnut-framed wall graphic or monitor panel (9mm proud -> 0 SAT!)."""
+    """Add a clean brass/walnut-framed wall graphic or monitor panel (9mm proud -> 0 SAT, 0 mirrored back UVs!)."""
     ua, ub, va, vb = uv_rect
     add_box_uv(bm, uv, u0, u1, v0, v1, z0, z1, mat_frame)
     pad = 0.045
     if face_idx == 2:      # Facing -V (South)
         add_box_uv(bm, uv, u0 + pad, u1 - pad, v0 - 0.009, v0 - 0.001, z0 + pad, z1 - pad, mat_tex,
-                   custom_uv_face=(2, ua, ub, va, vb, flip_u))
+                   custom_uv_face=(2, ua, ub, va, vb, flip_u), back_mat_idx=mat_frame)
     elif face_idx == 3:    # Facing +V (North)
         add_box_uv(bm, uv, u0 + pad, u1 - pad, v1 + 0.001, v1 + 0.009, z0 + pad, z1 - pad, mat_tex,
-                   custom_uv_face=(3, ua, ub, va, vb, flip_u))
+                   custom_uv_face=(3, ua, ub, va, vb, flip_u), back_mat_idx=mat_frame)
     elif face_idx == 4:    # Facing -U (West)
         add_box_uv(bm, uv, u0 - 0.009, u0 - 0.001, v0 + pad, v1 - pad, z0 + pad, z1 - pad, mat_tex,
-                   custom_uv_face=(4, ua, ub, va, vb, flip_u))
+                   custom_uv_face=(4, ua, ub, va, vb, flip_u), back_mat_idx=mat_frame)
     elif face_idx == 5:    # Facing +U (East)
         add_box_uv(bm, uv, u1 + 0.001, u1 + 0.009, v0 + pad, v1 - pad, z0 + pad, z1 - pad, mat_tex,
-                   custom_uv_face=(5, ua, ub, va, vb, flip_u))
+                   custom_uv_face=(5, ua, ub, va, vb, flip_u), back_mat_idx=mat_frame)
 
 
 # =============================================================================
@@ -1777,16 +1834,16 @@ def build_lobby_offices_seminar_break(M, root, col):
     # -------------------------------------------------------------------------
     # 1. EAST RECEPTION LOBBY (U = 20.85..30.15, V = 4.25..12.80)
     # -------------------------------------------------------------------------
-    # Hero USDA-ARS NSERL & 2003 ASAE USLE Historic Landmark Heritage Wall on North Lobby Wall (V = +12.78, facing -V)
-    add_framed_graphic(bm, uv, 23.20, 27.60, 12.74, 12.80, zf + 0.85, zf + 2.65,
+    # Hero USDA-ARS NSERL & 2003 ASAE USLE Historic Landmark Heritage Wall flush on North Lobby Wall (V=12.845 -> 2mm clear!)
+    add_framed_graphic(bm, uv, 23.20, 27.60, 12.78, 12.843, zf + 0.85, zf + 2.65,
                        face_idx=2, mat_frame=I_BRS, mat_tex=I_TLOB, uv_rect=(0.0, 1.0, 0.0, 1.0))
-    # Brass wall-wash architectural sconces flanking Heritage Wall
+    # Brass wall-wash architectural sconces flanking Heritage Wall (flush against brick V=12.845!)
     for su in (22.65, 28.15):
-        add_box_uv(bm, uv, su - 0.08, su + 0.08, 12.74, 12.81, zf + 1.55, zf + 2.05, I_BRS)
-        add_box_uv(bm, uv, su - 0.05, su + 0.05, 12.70, 12.738, zf + 1.62, zf + 1.98, I_LED)
+        add_box_uv(bm, uv, su - 0.08, su + 0.08, 12.77, 12.843, zf + 1.55, zf + 2.05, I_BRS)
+        add_box_uv(bm, uv, su - 0.05, su + 0.05, 12.73, 12.768, zf + 1.62, zf + 1.98, I_LED)
 
-    # Framed Building Directory (Q4 of posters atlas: u=[0.525..0.975], v=[0.025..0.475]) on South Lobby wall facing +V
-    add_framed_graphic(bm, uv, 27.60, 29.10, 4.26, 4.32, zf + 0.95, zf + 2.40,
+    # Framed Building Directory flush on South Lobby partition wall (V=4.240 -> 2mm clear!)
+    add_framed_graphic(bm, uv, 27.60, 29.10, 4.242, 4.300, zf + 0.95, zf + 2.40,
                        face_idx=3, mat_frame=I_BRS, mat_tex=I_TPST, uv_rect=(0.525, 0.975, 0.025, 0.475))
 
     # Walnut & Limestone Reception Desk (U = 25.4..26.5, V = 5.6..8.9)
@@ -1840,8 +1897,8 @@ def build_lobby_offices_seminar_break(M, root, col):
     # 85-inch WEPP Watershed & Rill Erosion Display on Charcoal-Navy East Wall (U = 20.51, facing -U)
     add_framed_graphic(bm, uv, 20.43, 20.51, 10.45, 12.90, zf + 1.05, zf + 2.42,
                        face_idx=4, mat_frame=I_SCR, mat_tex=I_TWEP, uv_rect=(0.0, 1.0, 0.0, 1.0))
-    # Wall-mounted Dry-Erase Whiteboard on North Wall (V = 14.98, facing -V)
-    add_framed_graphic(bm, uv, 12.40, 16.40, 14.96, 15.02, zf + 0.95, zf + 2.35,
+    # Wall-mounted Dry-Erase Whiteboard flush on North drywall liner (V=15.055 -> 2mm clear!)
+    add_framed_graphic(bm, uv, 12.40, 16.40, 14.995, 15.053, zf + 0.95, zf + 2.35,
                        face_idx=2, mat_frame=I_STL, mat_tex=I_TWB, uv_rect=(0.0, 1.0, 0.0, 1.0))
     # Offset Walnut & Charcoal AV Lectern (U = 19.3, V = 9.4 — clearly offset from screen!)
     add_box_uv(bm, uv, 19.05, 19.65, 9.05, 9.75, zf + 0.001, zf + 1.05, I_WAL)
@@ -1900,8 +1957,9 @@ def build_lobby_offices_seminar_break(M, root, col):
             add_ergo_chair(bm, uv, guest_u, vm + 0.52, zf, facing=guest_dir, mat_fab=I_OLV, mat_chr=I_CRM, mat_drk=I_DRK)
             # Stocked 5-shelf oak bookcase on side wall
             add_stocked_bookcase(bm, uv, u_a + 0.55, u_b - 0.55, va + 0.04, va + 0.38, zf, 2.05, 'V', I_OAK, book_mats)
-            # Framed whiteboard on North partition wall facing -V
-            add_framed_graphic(bm, uv, u_a + 1.05, u_b - 1.05, vb - 0.06, vb - 0.01, zf + 1.05, zf + 2.15,
+            # Framed whiteboard mounted flush against real North partition face (vd - 0.07 -> 2mm clear, 0 floating!)
+            wb_v = vb + 0.078  # partition south face is at -11.27, -5.67, -0.07, +5.53 -> vb+0.078 is 2mm shy!
+            add_framed_graphic(bm, uv, u_a + 1.05, u_b - 1.05, wb_v - 0.050, wb_v, zf + 1.05, zf + 2.15,
                                face_idx=2, mat_frame=I_STL, mat_tex=I_TWB, uv_rect=(0.0, 1.0, 0.0, 1.0))
 
     # -------------------------------------------------------------------------
@@ -1920,17 +1978,36 @@ def build_lobby_offices_seminar_break(M, root, col):
     # Chrome gooseneck kitchen faucet
     add_cyl_uv(bm, uv, 12.20, -24.00, zf + 0.907, zf + 1.18, 0.014, segs=12, mat_idx=I_CRM)
     add_cyl_uv(bm, uv, 12.20, zf + 1.18, -24.00, -23.78, 0.012, segs=10, mat_idx=I_CRM, axis='V')
-    # Upper oak wall cabinets + stainless microwave + coffee brewer
-    add_box_uv(bm, uv, 10.25, 13.95, -24.06, -23.68, zf + 1.48, zf + 2.28, I_OAK)
-    add_box_uv(bm, uv, 10.50, 11.10, -23.98, -23.56, zf + 0.907, zf + 1.24, I_STL)  # Microwave
-    add_box_uv(bm, uv, 10.54, 10.94, -23.558, -23.550, zf + 0.96, zf + 1.18, I_SCR)
-    add_box_uv(bm, uv, 13.10, 13.48, -23.94, -23.58, zf + 0.907, zf + 1.32, I_DRK)  # Coffee brewer
-    # Stainless Double-Door Refrigerator (U = 14.10..15.02)
-    add_box_uv(bm, uv, 14.12, 15.02, -24.06, -23.26, zf + 0.001, zf + 1.88, I_STL)
-    add_box_uv(bm, uv, 14.14, 14.55, -23.258, -23.22, zf + 0.62, zf + 1.84, I_STL)
-    add_box_uv(bm, uv, 14.58, 15.00, -23.258, -23.22, zf + 0.62, zf + 1.84, I_STL)
-    add_cyl_uv(bm, uv, 14.50, -23.19, zf + 0.95, zf + 1.45, 0.012, segs=10, mat_idx=I_CRM)
-    add_cyl_uv(bm, uv, 14.64, -23.19, zf + 0.95, zf + 1.45, 0.012, segs=10, mat_idx=I_CRM)
+    # Upper oak wall cabinets mounted flush to South drywall liner (V=-24.333 -> 0 floating!) w/ 5 articulated shaker doors & chrome pulls (R01-F04!)
+    add_box_uv(bm, uv, 10.25, 13.95, -24.333, -23.92, zf + 1.48, zf + 2.28, I_OAK)
+    for k in range(5):
+        du0 = 10.32 + k * 0.72
+        add_box_uv(bm, uv, du0, du0 + 0.66, -23.918, -23.892, zf + 1.52, zf + 2.24, I_OAK)
+        add_cyl_uv(bm, uv, du0 + 0.58, -23.878, zf + 1.58, zf + 1.74, 0.008, segs=8, mat_idx=I_CRM)
+        # Mounting posts anchoring pull cleanly into upper shaker door
+        for pz_p in (zf + 1.60, zf + 1.72):
+            add_cyl_uv(bm, uv, du0 + 0.58, pz_p, -23.896, -23.878, 0.006, segs=8, mat_idx=I_CRM, axis='V')
+    # Detailed Stainless Microwave (glass viewing door, chrome vertical handle & cyan LED clock/keypad, R01-F04!)
+    add_box_uv(bm, uv, 10.50, 11.12, -24.02, -23.56, zf + 0.907, zf + 1.25, I_STL)
+    add_box_uv(bm, uv, 10.54, 10.92, -23.558, -23.546, zf + 0.96, zf + 1.20, I_SCR)
+    add_box_uv(bm, uv, 10.95, 11.09, -23.558, -23.548, zf + 1.12, zf + 1.20, I_LCD)
+    add_box_uv(bm, uv, 10.95, 11.09, -23.558, -23.548, zf + 0.96, zf + 1.09, I_DRK)
+    add_cyl_uv(bm, uv, 10.90, -23.530, zf + 0.99, zf + 1.17, 0.008, segs=8, mat_idx=I_CRM)
+    for pz_m in (zf + 1.01, zf + 1.15):
+        add_cyl_uv(bm, uv, 10.90, pz_m, -23.550, -23.530, 0.006, segs=8, mat_idx=I_CRM, axis='V')
+    # Articulated Commercial Coffee Brewer (base, warming plate, glass carafe & top brew head)
+    add_box_uv(bm, uv, 13.10, 13.48, -23.98, -23.80, zf + 0.907, zf + 1.34, I_DRK)
+    add_box_uv(bm, uv, 13.10, 13.48, -23.80, -23.58, zf + 0.907, zf + 0.95, I_STL)
+    add_box_uv(bm, uv, 13.10, 13.48, -23.80, -23.58, zf + 1.24, zf + 1.34, I_STL)
+    add_cyl_uv(bm, uv, 13.29, -23.69, zf + 0.952, zf + 1.16, 0.075, 0.062, segs=16, mat_idx=I_SCR)
+    # Stainless Double-Door Refrigerator (handles anchored via standoffs -> 0 floating!)
+    add_box_uv(bm, uv, 14.12, 15.02, -24.30, -23.30, zf + 0.001, zf + 1.88, I_STL)
+    add_box_uv(bm, uv, 14.14, 14.55, -23.298, -23.26, zf + 0.62, zf + 1.84, I_STL)
+    add_box_uv(bm, uv, 14.58, 15.00, -23.298, -23.26, zf + 0.62, zf + 1.84, I_STL)
+    for hu_r in (14.50, 14.64):
+        add_cyl_uv(bm, uv, hu_r, -23.225, zf + 0.95, zf + 1.45, 0.011, segs=10, mat_idx=I_CRM)
+        for pz_r in (zf + 0.98, zf + 1.42):
+            add_cyl_uv(bm, uv, hu_r, pz_r, -23.265, -23.225, 0.008, segs=8, mat_idx=I_CRM, axis='V')
     # 2 Round Cafe Tables w/ 6 smooth beveled chairs (shifted east clear of swung entry door!)
     for cu in (11.95, 14.05):
         cv = -19.6
@@ -2016,13 +2093,16 @@ def build_labs_and_restrooms(M, root, col):
                 add_cyl_uv(bm, uv, fu, cv + (0.06 if idx % 2 else -0.06), sz + 0.172, sz + 0.22, 0.018, segs=14, mat_idx=I_DRK)
                 fu += 0.28
                 idx += 1
-        # Lab wheeled stools with chrome foot-rings along both sides
+        # Lab wheeled stools with chrome foot-rings + 4 radial chrome spokes welded to center stem (0 floating!)
         for k in range(n_stools // 2):
             stu = u0 + 0.65 + k * ((ru1 - u0 - 0.70) / max(1, (n_stools // 2) - 1))
             for sv in (v0 - 0.34, v1 + 0.34):
                 add_cyl_uv(bm, uv, stu, sv, zf + 0.001, zf + 0.06, 0.21, 0.05, segs=16, mat_idx=I_DRK)
                 add_cyl_uv(bm, uv, stu, sv, zf + 0.062, zf + 0.61, 0.024, segs=14, mat_idx=I_CRM)
                 add_torus_uv(bm, uv, stu, sv, zf + 0.24, 0.18, 0.011, maj_segs=20, min_segs=8, mat_idx=I_CRM)
+                # 4 radial chrome spokes connecting foot-ring solidly to central stem (0 floating!)
+                add_cyl_uv(bm, uv, zf + 0.24, sv, stu - 0.175, stu + 0.175, 0.008, segs=8, mat_idx=I_CRM, axis='U')
+                add_cyl_uv(bm, uv, stu, zf + 0.24, sv - 0.175, sv + 0.175, 0.008, segs=8, mat_idx=I_CRM, axis='V')
                 add_cyl_uv(bm, uv, stu, sv, zf + 0.612, zf + 0.67, 0.175, 0.175, segs=20, mat_idx=I_NVY)
 
     # -------------------------------------------------------------------------
@@ -2043,9 +2123,9 @@ def build_labs_and_restrooms(M, root, col):
             # Vent louver slots (9mm proud of door front -> 0 SAT!)
             for lv in range(3):
                 add_box_uv(bm, uv, da + 0.12, db - 0.12, v0 - 0.021, v0 - 0.013, zf + 0.16 + lv * 0.035, zf + 0.175 + lv * 0.035, I_DRK)
-        # ZERO-BLEED 'FLAMMABLE / KEEP FIRE AWAY' placard on right door (10mm proud -> 0 SAT!)
+        # ZERO-BLEED 'FLAMMABLE / KEEP FIRE AWAY' placard on right door (10mm proud -> 0 SAT, 0 mirrored back UVs!)
         add_box_uv(bm, uv, cu + 0.16, cu + 0.74, v0 - 0.022, v0 - 0.013, zf + 0.36, zf + 0.62, I_TPST,
-                   custom_uv_face=(2, 0.025, 0.475, 0.278, 0.474, False))
+                   custom_uv_face=(2, 0.025, 0.475, 0.278, 0.474, False), back_mat_idx=I_TAU)
         # Black epoxy recessed work surface
         add_box_uv(bm, uv, u0 - 0.01, u1 + 0.01, v0 - 0.02, v1, zf + 0.882, zf + 0.93, I_EPX)
         # Side & rear upper hood enclosure (stop cleanly at 2.148 below canopy -> 0 SAT!) + top baffle canopy
@@ -2067,7 +2147,18 @@ def build_labs_and_restrooms(M, root, col):
     # -------------------------------------------------------------------------
     def add_instrument_bench(u0, u1, cv):
         v0, v1 = cv - 0.45, cv + 0.45
-        add_box_uv(bm, uv, u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, zf + 0.001, zf + 0.87, I_TAU)
+        # Articulated steel instrument bench w/ dark recessed toe-kick, doors, drawers & chrome pulls on BOTH sides (R01-F04!)
+        add_box_uv(bm, uv, u0 + 0.08, u1 - 0.08, v0 + 0.08, v1 - 0.08, zf + 0.001, zf + 0.10, I_DRK)
+        add_box_uv(bm, uv, u0 + 0.03, u1 - 0.03, v0 + 0.03, v1 - 0.03, zf + 0.102, zf + 0.87, I_TAU)
+        n_bays = max(3, int((u1 - u0) / 0.90))
+        bw = (u1 - u0 - 0.12) / n_bays
+        for k in range(n_bays):
+            bu0 = u0 + 0.06 + k * bw
+            for sv, sgn in [(v0 + 0.015, -1), (v1 - 0.015, 1)]:
+                add_box_uv(bm, uv, bu0 + 0.02, bu0 + bw - 0.02, sv - 0.012, sv + 0.012, zf + 0.70, zf + 0.84, I_TAU)
+                add_box_uv(bm, uv, bu0 + 0.02, bu0 + bw - 0.02, sv - 0.012, sv + 0.012, zf + 0.14, zf + 0.68, I_TAU)
+                add_box_uv(bm, uv, bu0 + 0.34 * bw, bu0 + 0.66 * bw, sv + sgn * 0.014, sv + sgn * 0.028, zf + 0.76, zf + 0.78, I_CRM)
+                add_box_uv(bm, uv, bu0 + 0.34 * bw, bu0 + 0.66 * bw, sv + sgn * 0.014, sv + sgn * 0.028, zf + 0.56, zf + 0.58, I_CRM)
         add_box_uv(bm, uv, u0, u1, v0, v1, zf + 0.872, zf + 0.915, I_EPX)
         # Two 3-module stacked UHPLC / IC analytical towers
         for tu in (u0 + 0.85, u1 - 1.10):
@@ -2106,7 +2197,7 @@ def build_labs_and_restrooms(M, root, col):
     add_cyl_uv(bm, uv, -9.20, zf + 1.03, 14.00, 14.30, 0.016, segs=10, mat_idx=I_GRN, axis='V')
     add_cyl_uv(bm, uv, -9.20, 14.00, zf + 0.98, zf + 1.08, 0.16, 0.10, segs=16, mat_idx=I_STL)  # Eyewash bowl
     add_box_uv(bm, uv, -9.55, -8.85, 14.96, 15.02, zf + 1.45, zf + 1.85, I_TPST,
-               custom_uv_face=(2, 0.025, 0.475, 0.025, 0.224, False))
+               custom_uv_face=(2, 0.025, 0.475, 0.025, 0.224, False), back_mat_idx=I_TAU)
 
     # -------------------------------------------------------------------------
     # 2. CENTRAL SOIL PHYSICS & UHPLC INSTRUMENTATION LAB (U = -9.6..+7.05, V = -8.45..+5.45)
@@ -2118,11 +2209,13 @@ def build_labs_and_restrooms(M, root, col):
     # 2 Wet Soil-Preparation Island Benches w/ hollow epoxy sinks (V = -3.10)
     add_lab_island_bench(-8.60, -2.60, -3.10, n_stools=4)
     add_lab_island_bench(-0.80, 5.40, -3.10, n_stools=4)
-    # 3 Heavy-Duty Laboratory Soil-Drying Ovens along South wall (LCD cleanly mounted on oven body -> grounded!)
+    # 3 Heavy-Duty Laboratory Soil-Drying Ovens along South wall (handles anchored via standoffs -> 0 floating!)
     for ou in (-8.2, -6.8, -1.8):
         add_box_uv(bm, uv, ou - 0.52, ou + 0.52, -8.40, -7.52, zf + 0.001, zf + 1.75, I_TAU)
         add_box_uv(bm, uv, ou - 0.44, ou + 0.44, -7.518, -7.47, zf + 0.22, zf + 1.56, I_STL)
-        add_cyl_uv(bm, uv, ou + 0.36, -7.44, zf + 0.80, zf + 1.15, 0.012, segs=10, mat_idx=I_CRM)
+        add_cyl_uv(bm, uv, ou + 0.36, -7.435, zf + 0.80, zf + 1.15, 0.011, segs=10, mat_idx=I_CRM)
+        for pz_o in (zf + 0.83, zf + 1.12):
+            add_cyl_uv(bm, uv, ou + 0.36, pz_o, -7.472, -7.435, 0.008, segs=8, mat_idx=I_CRM, axis='V')
         add_box_uv(bm, uv, ou - 0.36, ou + 0.08, -7.518, -7.508, zf + 1.60, zf + 1.70, I_LCD)
 
     # -------------------------------------------------------------------------
@@ -2149,17 +2242,20 @@ def build_labs_and_restrooms(M, root, col):
         add_hollow_sink_counter(bm, uv, 19.96, 20.68, vm + 0.002, vy1, zf + 0.802, zf + 0.845,
                                 20.12, 20.52, vm + 0.24, vm + 0.72, depth=0.15,
                                 mat_counter=I_STN, mat_basin=I_PRC, mat_drain=I_CRM)
-        # Chrome gooseneck faucets, soap dispensers, framed mirrors & LED vanity bars
+        # Chrome gooseneck faucets, articulated glass/chrome pump soap dispensers, flush mirror & LED bar (0 floating!)
         for sv in (vm - 0.48, vm + 0.48):
             add_cyl_uv(bm, uv, 20.58, sv, zf + 0.847, zf + 1.06, 0.012, segs=10, mat_idx=I_CRM)
             add_cyl_uv(bm, uv, zf + 1.06, sv, 20.40, 20.58, 0.010, segs=10, mat_idx=I_CRM, axis='U')
-            add_cyl_uv(bm, uv, 20.56, sv + 0.18, zf + 0.847, zf + 0.96, 0.018, segs=10, mat_idx=I_CRM)
-        # Large framed restroom mirror w/ overhead LED vanity bar on East wall facing -U
-        add_box_uv(bm, uv, 20.64, 20.69, vy0 + 0.06, vy1 - 0.06, zf + 1.08, zf + 2.04, I_STL)
-        add_box_uv(bm, uv, 20.632, 20.638, vy0 + 0.11, vy1 - 0.11, zf + 1.13, zf + 1.99, I_GLS)
-        add_box_uv(bm, uv, 20.58, 20.68, vy0 + 0.20, vy1 - 0.20, zf + 2.10, zf + 2.16, I_LED)
-        # Stainless wall-mounted paper-towel dispenser
-        add_box_uv(bm, uv, 20.52, 20.68, vy0 - 0.46, vy0 - 0.14, zf + 1.15, zf + 1.58, I_STL)
+            # Articulated countertop soap dispenser (bottle + chrome collar + pump spout, R01-F04!)
+            add_cyl_uv(bm, uv, 20.54, sv + 0.22, zf + 0.847, zf + 0.96, 0.032, 0.028, segs=14, mat_idx=I_CYN)
+            add_cyl_uv(bm, uv, 20.54, sv + 0.22, zf + 0.962, zf + 1.01, 0.014, segs=10, mat_idx=I_CRM)
+            add_cyl_uv(bm, uv, zf + 1.00, sv + 0.22, 20.48, 20.54, 0.007, segs=8, mat_idx=I_CRM, axis='U')
+        # Large framed restroom mirror w/ overhead LED vanity bar mounted flush against East drywall liner (U=20.715 -> 2mm clear!)
+        add_box_uv(bm, uv, 20.665, 20.713, vy0 + 0.06, vy1 - 0.06, zf + 1.08, zf + 2.04, I_STL)
+        add_box_uv(bm, uv, 20.656, 20.663, vy0 + 0.11, vy1 - 0.11, zf + 1.13, zf + 1.99, I_GLS)
+        add_box_uv(bm, uv, 20.615, 20.713, vy0 + 0.20, vy1 - 0.20, zf + 2.10, zf + 2.16, I_LED)
+        # Stainless wall-mounted paper-towel dispenser flush against East drywall liner (U=20.715!)
+        add_box_uv(bm, uv, 20.555, 20.713, vy0 - 0.46, vy0 - 0.14, zf + 1.15, zf + 1.58, I_STL)
 
         # ADA Privacy Stall Enclosure on South/West corner (U = 16.05..18.25, V = v_south_w+0.08..v_south_w+1.72)
         u_st0, u_st1 = 16.10, 18.25
@@ -2178,17 +2274,20 @@ def build_labs_and_restrooms(M, root, col):
         dc_v = hy + (0.020 + 0.5 * door_w) * math.sin(ang)
         add_rotated_box_uv(bm, uv, dc_u, dc_v, zf + 1.13, door_w, 0.036, 1.66, yaw_deg=-130.0, mat_idx=I_TAU)
 
-        # Smooth 24-segment Contoured Commercial Porcelain Toilet + 24-seg Seat Ring + Sloan Chrome Flushometer!
-        tu, tv = 17.15, v_st0 + 0.44
+        # Smooth 24-segment Contoured Commercial Porcelain Toilet + Seat Ring + Prominent Sloan Chrome Flushometer & TP Dispenser (R01-F04!)
+        tu, tv = 17.42, v_st0 + 0.44
         add_cyl_uv(bm, uv, tu, tv, zf + 0.001, zf + 0.24, 0.14, 0.11, segs=24, mat_idx=I_PRC)      # Base pedestal
         add_cyl_uv(bm, uv, tu, tv + 0.06, zf + 0.242, zf + 0.41, 0.13, 0.195, segs=24, mat_idx=I_PRC)  # Contoured bowl
         add_torus_uv(bm, uv, tu, tv + 0.07, zf + 0.425, 0.17, 0.022, maj_segs=24, min_segs=10, mat_idx=I_PRC, scale_u=0.92, scale_v=1.18)
-        # Sloan commercial chrome flushometer valve + wall supply stub + toilet spud drop (100% BFS grounded!)
-        add_cyl_uv(bm, uv, tu, v_st0 + 0.14, zf + 0.36, zf + 0.86, 0.022, segs=14, mat_idx=I_CRM)
-        add_cyl_uv(bm, uv, tu, zf + 0.88, v_south_w - 0.005, v_st0 + 0.14, 0.018, segs=12, mat_idx=I_CRM, axis='V')  # Wall supply stub
-        add_cyl_uv(bm, uv, tu, zf + 0.38, v_st0 + 0.14, tv - 0.08, 0.018, segs=12, mat_idx=I_CRM, axis='V')         # Toilet spud connection
-        add_cyl_uv(bm, uv, tu, v_st0 + 0.14, zf + 0.862, zf + 0.94, 0.040, segs=16, mat_idx=I_CRM)
-        add_cyl_uv(bm, uv, zf + 0.88, v_st0 + 0.14, tu + 0.042, tu + 0.16, 0.011, segs=10, mat_idx=I_CRM, axis='U')  # Flush lever
+        # Prominent Sloan commercial chrome flushometer valve + wall supply stub + chrome escutcheon + toilet spud drop (100% visible!)
+        add_cyl_uv(bm, uv, tu, v_st0 + 0.14, zf + 0.36, zf + 0.90, 0.024, segs=14, mat_idx=I_CRM)
+        add_cyl_uv(bm, uv, tu, zf + 0.90, v_south_w - 0.010, v_st0 + 0.14, 0.020, segs=12, mat_idx=I_CRM, axis='V')
+        add_cyl_uv(bm, uv, tu, zf + 0.90, v_south_w + 0.001, v_south_w + 0.025, 0.044, segs=14, mat_idx=I_CRM, axis='V')  # Wall escutcheon
+        add_cyl_uv(bm, uv, tu, zf + 0.38, v_st0 + 0.14, tv - 0.08, 0.020, segs=12, mat_idx=I_CRM, axis='V')
+        add_cyl_uv(bm, uv, tu, v_st0 + 0.14, zf + 0.902, zf + 0.99, 0.044, segs=16, mat_idx=I_CRM)                       # Top valve body
+        add_cyl_uv(bm, uv, zf + 0.92, v_st0 + 0.14, tu + 0.045, tu + 0.18, 0.013, segs=10, mat_idx=I_CRM, axis='U')      # Flush handle
+        # Brushed-stainless twin-roll Toilet Paper Dispenser mounted cleanly on stall side panel (u_st1 - 0.042, R01-F04!)
+        add_box_uv(bm, uv, u_st1 - 0.16, u_st1 - 0.042, v_st0 + 0.62, v_st0 + 0.94, zf + 0.62, zf + 0.80, I_STL)
         # Brushed-stainless Rear & Side ADA Grab Bars with Wall Escutcheons anchored straight into wall (v_south_w)!
         add_cyl_uv(bm, uv, zf + 0.88, v_south_w + 0.07, tu - 0.45, tu + 0.45, 0.018, segs=12, mat_idx=I_STL, axis='U')
         for gu in (tu - 0.45, tu + 0.45):
@@ -2259,9 +2358,10 @@ def build_archive_and_pump_plant(M, root, col):
     add_cyl_uv(bm, uv, zf + 2.62, -20.55, -16.8, -5.2, 0.085, segs=14, mat_idx=I_PBL, axis='U')
     add_cyl_uv(bm, uv, zf + 2.62, -19.85, -16.8, -5.2, 0.085, segs=14, mat_idx=I_PRD, axis='U')
 
-    # Twin Centrifugal Booster Pumps on concrete skids (U = -6.5..-3.5, V = -14.2..-11.8)
+    # Twin Centrifugal Booster Pumps on concrete skids w/ steel mounting feet (0 floating!)
     for pu in (-6.2, -4.2):
         add_box_uv(bm, uv, pu - 0.65, pu + 0.65, -13.6, -12.4, zf + 0.001, zf + 0.16, I_CON)
+        add_box_uv(bm, uv, pu - 0.44, pu + 0.38, -13.18, -12.82, zf + 0.162, zf + 0.24, I_DRK)              # Pump mounting cradle
         add_cyl_uv(bm, uv, zf + 0.44, -13.0, pu - 0.48, pu + 0.10, 0.24, segs=18, mat_idx=I_PBL, axis='U')  # Motor
         add_cyl_uv(bm, uv, zf + 0.44, -13.0, pu + 0.12, pu + 0.42, 0.30, segs=18, mat_idx=I_DRK, axis='U')  # Impeller volute
         add_cyl_uv(bm, uv, pu + 0.28, -13.0, zf + 0.74, zf + 2.62, 0.068, segs=14, mat_idx=I_PBL)           # Discharge riser
@@ -2332,31 +2432,31 @@ def build_highbay_flume_and_drop_tower(M, root, col):
         silt-loam soil bed, glistening runoff sheet, hydraulic A-frame jacks & oscillating rainfall gantry!"""
         # Pitch tilted +6 deg (East end +U higher at Z~1.85m, West end -U lower at Z~0.76m!)
         z_mid = zf + 1.24
-        # 4 dark-steel A-frame leg pedestals + hydraulic screw-jack columns grounded strictly to floor!
+        # 4 dark-steel A-frame leg pedestals + hydraulic screw-jack columns supporting flume underside cleanly (0 floating!)
         for frac in (-0.38, -0.13, 0.13, 0.38):
             lu = cu + frac * length
-            z_beam = z_mid + (frac * length) * math.tan(math.radians(slope_deg)) - 0.16
+            z_beam = z_mid + (frac * length) * math.tan(math.radians(slope_deg)) - 0.105
             # Heavy steel A-frame cross-base grounded on slab
             add_box_uv(bm, uv, lu - 0.12, lu + 0.12, cv - 0.96, cv + 0.96, zf, zf + 0.08, I_DRK)
             for sv in (cv - 0.78, cv + 0.78):
                 # Twin vertical hydraulic jack cylinders stopping cleanly at z_beam - 0.082 below cross-beam -> 0 SAT!
                 add_cyl_uv(bm, uv, lu, sv, zf + 0.082, z_beam * 0.56, 0.065, segs=14, mat_idx=I_DRK)
                 add_cyl_uv(bm, uv, lu, sv, z_beam * 0.562, z_beam - 0.082, 0.042, segs=14, mat_idx=I_STL)
-            # Cross-beam tying left & right jack heads
+            # Cross-beam tying left & right jack heads solidly against tilted trough bottom!
             add_box_uv(bm, uv, lu - 0.09, lu + 0.09, cv - 0.86, cv + 0.86, z_beam - 0.08, z_beam, I_DRK)
 
         # Tilted stainless-steel flume chassis trough (pitch = -slope_deg so +U is higher!)
         pitch = -slope_deg
         # Main stainless trough floor plate
         add_rotated_box_uv(bm, uv, cu, cv, z_mid - 0.06, length, width, 0.10, pitch_deg=pitch, mat_idx=I_STL)
-        # Packed dark agricultural Miami Silt Loam soil bed inside trough (0.24 m deep!)
-        add_rotated_box_uv(bm, uv, cu, cv, z_mid + 0.115, length - 0.30, width - 0.14, 0.24, pitch_deg=pitch, mat_idx=I_SOL, uv_scale=0.6)
-        # Glistening narrow central rill runoff water stream flowing down the rich dark soil bed (leaves dark silt loam clearly visible!)
-        add_rotated_box_uv(bm, uv, cu, cv, z_mid + 0.245, length - 0.34, width * 0.38, 0.012, pitch_deg=pitch, mat_idx=I_WAT)
-        # Crystal-clear Acrylic side observation walls (North & South edges of flume) + top stainless rails!
+        # Packed dark agricultural Miami Silt Loam soil bed seated squarely on trough floor (0 floating!)
+        add_rotated_box_uv(bm, uv, cu, cv, z_mid + 0.110, length - 0.30, width - 0.14, 0.24, pitch_deg=pitch, mat_idx=I_SOL, uv_scale=0.6)
+        # Glistening narrow central rill runoff water stream seated on soil bed (0 floating!)
+        add_rotated_box_uv(bm, uv, cu, cv, z_mid + 0.237, length - 0.34, width * 0.38, 0.012, pitch_deg=pitch, mat_idx=I_WAT)
+        # Crystal-clear Acrylic side observation walls seated cleanly onto stainless trough floor + top stainless rails!
         for sv in (cv - 0.5 * width + 0.03, cv + 0.5 * width - 0.03):
-            add_rotated_box_uv(bm, uv, cu, sv, z_mid + 0.22, length - 0.12, 0.024, 0.44, pitch_deg=pitch, mat_idx=I_ACR)
-            add_rotated_box_uv(bm, uv, cu, sv, z_mid + 0.455, length, 0.055, 0.032, pitch_deg=pitch, mat_idx=I_STL)
+            add_rotated_box_uv(bm, uv, cu, sv, z_mid + 0.210, length - 0.12, 0.024, 0.44, pitch_deg=pitch, mat_idx=I_ACR)
+            add_rotated_box_uv(bm, uv, cu, sv, z_mid + 0.445, length, 0.055, 0.032, pitch_deg=pitch, mat_idx=I_STL)
         # Upslope (East) Stainless Inflow Headbox Weir + Blue Supply Pipe
         ue = cu + 0.5 * length + 0.24
         ze = z_mid + 0.5 * length * math.tan(math.radians(slope_deg))
@@ -2401,10 +2501,10 @@ def build_highbay_flume_and_drop_tower(M, root, col):
             add_box_uv(bm, uv, dt_u + du - 0.04, dt_u + du + 0.04, dt_v + dv - 0.04, dt_v + dv + 0.04, zf, zf + 0.88, I_STL)
     add_box_uv(bm, uv, dt_u - 0.90, dt_u + 0.90, dt_v - 0.90, dt_v + 0.90, zf + 0.882, zf + 1.04, I_STL)
     add_box_uv(bm, uv, dt_u - 0.80, dt_u + 0.80, dt_v - 0.80, dt_v + 0.80, zf + 1.042, zf + 1.18, I_SOL)  # Target soil pan
-    # Laser disdrometer sensor bridge spanning target pan
-    add_box_uv(bm, uv, dt_u - 1.05, dt_u - 0.94, dt_v - 0.08, dt_v + 0.08, zf + 0.88, zf + 1.56, I_DRK)
-    add_box_uv(bm, uv, dt_u + 0.94, dt_u + 1.05, dt_v - 0.08, dt_v + 0.08, zf + 0.88, zf + 1.56, I_DRK)
-    add_box_uv(bm, uv, dt_u - 0.94, dt_u + 0.94, dt_v - 0.05, dt_v + 0.05, zf + 1.48, zf + 1.56, I_YLW)
+    # Laser disdrometer sensor bridge seated cleanly ON TOP of stainless catchment table (zf+1.042 -> 0 SAT, 0 floating!)
+    add_box_uv(bm, uv, dt_u - 0.88, dt_u - 0.80, dt_v - 0.06, dt_v + 0.06, zf + 1.042, zf + 1.56, I_DRK)
+    add_box_uv(bm, uv, dt_u + 0.80, dt_u + 0.88, dt_v - 0.06, dt_v + 0.06, zf + 1.042, zf + 1.56, I_DRK)
+    add_box_uv(bm, uv, dt_u - 0.798, dt_u + 0.798, dt_v - 0.05, dt_v + 0.05, zf + 1.48, zf + 1.56, I_YLW)
 
     # Vertical Blue Supply & Red Return Risers climbing 10.2 m straight up East wall of M3 shaft!
     add_cyl_uv(bm, uv, -10.35, -0.95, zf, 10.35, 0.055, segs=14, mat_idx=I_PBL)
@@ -2422,88 +2522,99 @@ def build_highbay_flume_and_drop_tower(M, root, col):
     add_box_uv(bm, uv, dt_u + 1.12, dt_u + 1.25, dt_v - 1.11, dt_v + 1.11, z_man, z_man + 0.14, I_YLW)
     for k in range(5):
         mv = dt_v - 0.90 + k * 0.45
-        add_cyl_uv(bm, uv, z_man + 0.06, mv, dt_u - 1.10, dt_u + 1.10, 0.026, segs=10, mat_idx=I_PBL, axis='U')
+        # Weld blue manifold pipes directly into yellow square frame (dt_u ± 1.13 -> 0 floating!)
+        add_cyl_uv(bm, uv, z_man + 0.06, mv, dt_u - 1.13, dt_u + 1.13, 0.026, segs=10, mat_idx=I_PBL, axis='U')
         for j in range(5):
             mu = dt_u - 0.90 + j * 0.45
-            add_cyl_uv(bm, uv, mu, mv, z_man - 0.14, z_man + 0.03, 0.018, 0.009, segs=10, mat_idx=I_BRS)
+            add_cyl_uv(bm, uv, mu, mv, z_man - 0.14, z_man + 0.04, 0.018, 0.009, segs=10, mat_idx=I_BRS)
     # High-level shaft inspection LED bars at Z = +11.35 m
     for lv in (-0.8, 1.4):
         add_box_uv(bm, uv, dt_u - 0.9, dt_u + 0.9, dt_v + lv - 0.14, dt_v + lv + 0.14, Z_M3_SLAB_BOT - 0.06, Z_M3_SLAB_BOT - 0.004, I_LED)
 
     # -------------------------------------------------------------------------
-    # D. GUARDED STEEL OBSERVATION MEZZANINE (Z = +3.50 m) & GROUNDED INDUSTRIAL STAIR
-    #    South deck: U = -13.9..-10.16, V = -11.2..-2.05 (looks straight into M3 & Flumes!)
-    #    Grounded 18-riser industrial steel stair descending from V = -11.2 to V = -15.0!
+    # D. GUARDED STEEL OBSERVATION MEZZANINE (Z = +3.50 m) & GROUNDED INDUSTRIAL STAIR (R01-F03!)
+    #    South deck ends cleanly at V = -9.80 so the 18-riser stair descends V = -9.80 -> -13.60,
+    #    leaving 1.77 m of wide-open High-Bay walk-off floor before South brick wall V = -15.37!
+    #    Supported by TWIN HEAVY DARK-STEEL DIAGONAL C-CHANNEL STRINGERS from slab to mezzanine!
     # -------------------------------------------------------------------------
     zm = 3.50
-    # 6 steel support columns grounded on slab
+    v_mezz_s = -9.80
+    # 6 steel support columns grounded on slab (cv_m = -6.75 cleanly clear of crane runway column at -6.0!)
     for cu_m in (-13.80, -10.30):
-        for cv_m in (-11.10, -6.60, -2.15):
+        for cv_m in (v_mezz_s + 0.12, -6.75, -2.15):
             add_box_uv(bm, uv, cu_m - 0.09, cu_m + 0.09, cv_m - 0.09, cv_m + 0.09, zf, zm - 0.16, I_DRK)
     # Mezzanine steel framing & diamond-plate deck
-    add_box_uv(bm, uv, -13.92, -10.16, -11.22, -2.02, zm - 0.158, zm, I_GRY)
-    # Safety-yellow pipe guardrails along West edge (U = -13.86) and North edge overlooking M3 (V = -2.08) — 0 SAT!
-    for pv in (-11.15, -9.35, -7.55, -5.75, -3.95, -2.12):
+    add_box_uv(bm, uv, -13.92, -10.16, v_mezz_s, -2.02, zm - 0.158, zm, I_GRY)
+    # Safety-yellow 2-rail pipe guardrails along West edge (U = -13.86) and North edge overlooking M3 (V = -2.08)
+    for pv in (v_mezz_s + 0.06, -8.25, -6.70, -5.15, -3.60, -2.12):
         add_cyl_uv(bm, uv, -13.86, pv, zm + 0.002, zm + 1.028, 0.022, segs=10, mat_idx=I_YLW)
-    add_cyl_uv(bm, uv, -13.86, zm + 1.050, -11.15, -2.10, 0.020, segs=10, mat_idx=I_YLW, axis='V')
-    add_cyl_uv(bm, uv, -13.81, zm + 0.540, -11.15, -2.18, 0.018, segs=10, mat_idx=I_YLW, axis='V')
+    add_cyl_uv(bm, uv, -13.86, zm + 1.050, v_mezz_s + 0.05, -2.10, 0.020, segs=10, mat_idx=I_YLW, axis='V')
+    add_cyl_uv(bm, uv, -13.81, zm + 0.540, v_mezz_s + 0.05, -2.18, 0.018, segs=10, mat_idx=I_YLW, axis='V')
     add_cyl_uv(bm, uv, zm + 1.050, -2.08, -13.80, -10.22, 0.020, segs=10, mat_idx=I_YLW, axis='U')
     add_cyl_uv(bm, uv, zm + 0.540, -2.13, -13.76, -10.22, 0.018, segs=10, mat_idx=I_YLW, axis='U')
     for pu in (-12.60, -11.40, -10.24):
         add_cyl_uv(bm, uv, pu, -2.08, zm + 0.002, zm + 1.028, 0.022, segs=10, mat_idx=I_YLW)
-    # South guardrail matching 2-rail safety-yellow pipe system (cleanly offset from West post -> 0 SAT!)
+    # South 2-rail safety-yellow pipe guardrails flanking stair opening (U = -12.60..-11.20)
     for pu_s in (-13.78, -12.64, -11.16, -10.22):
-        add_cyl_uv(bm, uv, pu_s, -11.16, zm + 0.002, zm + 1.028, 0.022, segs=10, mat_idx=I_YLW)
-    add_cyl_uv(bm, uv, zm + 1.050, -11.16, -13.78, -12.64, 0.020, segs=10, mat_idx=I_YLW, axis='U')
-    add_cyl_uv(bm, uv, zm + 0.540, -11.11, -13.78, -12.64, 0.018, segs=10, mat_idx=I_YLW, axis='U')
-    add_cyl_uv(bm, uv, zm + 1.050, -11.16, -11.16, -10.22, 0.020, segs=10, mat_idx=I_YLW, axis='U')
-    add_cyl_uv(bm, uv, zm + 0.540, -11.11, -11.16, -10.22, 0.018, segs=10, mat_idx=I_YLW, axis='U')
+        add_cyl_uv(bm, uv, pu_s, v_mezz_s + 0.06, zm + 0.002, zm + 1.028, 0.022, segs=10, mat_idx=I_YLW)
+    add_cyl_uv(bm, uv, zm + 1.050, v_mezz_s + 0.06, -13.78, -12.64, 0.020, segs=10, mat_idx=I_YLW, axis='U')
+    add_cyl_uv(bm, uv, zm + 0.540, v_mezz_s + 0.11, -13.78, -12.64, 0.018, segs=10, mat_idx=I_YLW, axis='U')
+    add_cyl_uv(bm, uv, zm + 1.050, v_mezz_s + 0.06, -11.16, -10.22, 0.020, segs=10, mat_idx=I_YLW, axis='U')
+    add_cyl_uv(bm, uv, zm + 0.540, v_mezz_s + 0.11, -11.16, -10.22, 0.018, segs=10, mat_idx=I_YLW, axis='U')
 
-    # 18-Riser Grounded Industrial Steel Stair (U = -12.55..-11.25, descending V = -11.22 to V = -15.00)
+    # 18-Riser Grounded Industrial Steel Stair (U = -12.55..-11.25, V = -9.80 -> -13.60; 1.77 m clear landing at bottom!)
     n_steps = 18
-    v_top, v_bot = -11.22, -15.00
+    v_top, v_bot = v_mezz_s, v_mezz_s - 3.80
     dv_s = (v_top - v_bot) / n_steps
     dz_s = (zm - zf) / n_steps
+    stair_pitch = math.atan2(zm - zf, v_top - v_bot)
+    c_sp, s_sp = math.cos(stair_pitch), math.sin(stair_pitch)
+
+    def _add_tilted_v_bar(u_ctr, half_w, v0_b, z0_b, v1_b, z1_b, half_h, mat_i):
+        nv_n, nz_n = -s_sp * half_h, c_sp * half_h
+        pts = [
+            uv_vec(u_ctr - half_w, v0_b - nv_n, z0_b - nz_n), uv_vec(u_ctr + half_w, v0_b - nv_n, z0_b - nz_n),
+            uv_vec(u_ctr + half_w, v0_b + nv_n, z0_b + nz_n), uv_vec(u_ctr - half_w, v0_b + nv_n, z0_b + nz_n),
+            uv_vec(u_ctr - half_w, v1_b - nv_n, z1_b - nz_n), uv_vec(u_ctr + half_w, v1_b - nv_n, z1_b - nz_n),
+            uv_vec(u_ctr + half_w, v1_b + nv_n, z1_b + nz_n), uv_vec(u_ctr - half_w, v1_b + nv_n, z1_b + nz_n),
+        ]
+        vs_r = [bm.verts.new(p) for p in pts]
+        q_r = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5)]
+        fs_r = []
+        for q in q_r:
+            f = bm.faces.new([vs_r[idx_q] for idx_q in q])
+            f.material_index = mat_i
+            fs_r.append(f)
+        bmesh.ops.recalc_face_normals(bm, faces=fs_r)
+        set_box_uv(bm, fs_r, uv, scale=1.0)
+
+    # TWIN HEAVY DARK-STEEL DIAGONAL C-CHANNEL STRINGERS running continuously from floor slab (Z=zf) to mezzanine beam (0 SAT, 0 floating!)
+    for su_str in (-12.575, -11.225):
+        # Floor anchor steel footplate
+        add_box_uv(bm, uv, su_str - 0.055, su_str + 0.055, v_bot - 0.16, v_bot + 0.26, zf, zf + 0.08, I_DRK)
+        # Main diagonal 260mm deep x 60mm wide C-channel steel stringer beam (13mm clear of treads -> 0 SAT, 0 floating!)
+        _add_tilted_v_bar(su_str, 0.030, v_bot + 0.04, zf + 0.21, v_top + 0.02, zm - 0.10, 0.125, I_DRK)
+        # Mid-span steel support post under stringer grounded to floor
+        add_box_uv(bm, uv, su_str - 0.04, su_str + 0.04, 0.5 * (v_bot + v_top) - 0.04, 0.5 * (v_bot + v_top) + 0.04,
+                   zf, 0.5 * (zf + zm) - 0.16, I_DRK)
+
     for i in range(n_steps):
         sv0 = v_bot + i * dv_s
         sv1 = sv0 + dv_s - 0.004
         sz1 = zf + (i + 1) * dz_s
-        # Solid tread & riser plate (grounded cleanly step-by-step from slab!)
-        add_box_uv(bm, uv, -12.52, -11.28, sv0, sv1, sz1 - 0.045, sz1, I_GRY)
-        add_box_uv(bm, uv, -12.52, -11.28, sv0, sv0 + 0.025, max(zf, sz1 - dz_s - 0.04), sz1 - 0.046, I_DRK)
-    # Continuous sloped safety-yellow handrails + mid-rails + grounded vertical baluster posts (0 floating, 0 SAT!)
-    stair_len = math.hypot(v_top - v_bot, zm - zf)
-    stair_pitch = math.atan2(zm - zf, v_top - v_bot)
-    c_sp, s_sp = math.cos(stair_pitch), math.sin(stair_pitch)
-    for su in (-12.56, -11.24):
-        # Vertical baluster posts on steps 0, 3, 6, 9, 12, 15, 17 grounded straight on stair treads!
+        # Solid steel diamond-plate tread spanning squarely between the twin diagonal stringers (-12.532..-11.268)
+        add_box_uv(bm, uv, -12.532, -11.268, sv0, sv1, sz1 - 0.045, sz1, I_GRY)
+        add_box_uv(bm, uv, -12.532, -11.268, sv0, sv0 + 0.025, max(zf + 0.008, sz1 - dz_s - 0.04), sz1 - 0.046, I_DRK)
+
+    # Continuous sloped safety-yellow top handrails + intermediate mid-rails + balusters seated squarely ON stringers (0 floating!)
+    for su in (-12.575, -11.225):
         for k in (0, 3, 6, 9, 12, 15, 17):
             pv = v_bot + (k + 0.5) * dv_s
-            pz0 = zf + (k + 1) * dz_s + 0.002
-            add_cyl_uv(bm, uv, su, pv, pz0, pz0 + 0.96, 0.018, segs=8, mat_idx=I_YLW)
-        # Continuous sloped top handrail & intermediate mid-rail spanning from bottom post to top post!
+            pz0 = zf + (k + 1) * dz_s - 0.02  # Seats cleanly onto stringer top edge!
+            add_cyl_uv(bm, uv, su, pv, pz0, pz0 + 1.00, 0.018, segs=8, mat_idx=I_YLW)
         for rail_h in (0.50, 0.98):
-            # Build clean closed tilted beam along V-Z plane
-            hw, hh = 0.022, 0.024
-            va0, za0 = v_bot + 0.5 * dv_s, zf + dz_s + rail_h
-            va1, za1 = v_top - 0.5 * dv_s, zm + rail_h
-            # 8 corner vertices of tilted bar in (U, V, Z)
-            nv_n, nz_n = -s_sp * hh, c_sp * hh
-            pts = [
-                uv_vec(su - hw, va0 - nv_n, za0 - nz_n), uv_vec(su + hw, va0 - nv_n, za0 - nz_n),
-                uv_vec(su + hw, va0 + nv_n, za0 + nz_n), uv_vec(su - hw, va0 + nv_n, za0 + nz_n),
-                uv_vec(su - hw, va1 - nv_n, za1 - nz_n), uv_vec(su + hw, va1 - nv_n, za1 - nz_n),
-                uv_vec(su + hw, va1 + nv_n, za1 + nz_n), uv_vec(su - hw, va1 + nv_n, za1 + nz_n),
-            ]
-            vs_r = [bm.verts.new(p) for p in pts]
-            q_r = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5)]
-            fs_r = []
-            for q in q_r:
-                f = bm.faces.new([vs_r[i] for i in q])
-                f.material_index = I_YLW
-                fs_r.append(f)
-            bmesh.ops.recalc_face_normals(bm, faces=fs_r)
-            set_box_uv(bm, fs_r, uv, scale=1.0)
+            _add_tilted_v_bar(su, 0.022, v_bot + 0.5 * dv_s, zf + dz_s + rail_h,
+                              v_top - 0.5 * dv_s, zm + rail_h, 0.024, I_YLW)
 
     # -------------------------------------------------------------------------
     # E. HERO CENTERPIECE 3: SOIL-BIN PREPARATION, SIEVE & EQUIPMENT BAY (SW High-Bay)

@@ -1,0 +1,55 @@
+{
+  "sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
+  "file_bytes": 4893170,
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_national_soil_erosion_laboratory"
+  ],
+  "counts": {
+    "meshes": 7,
+    "lights": 25,
+    "empties": 1,
+    "materials": 57,
+    "images": 4,
+    "polys": 91124
+  },
+  "massing_datablocks": [],
+  "camera_visible_lights": [],
+  "non_portable_image_paths": [],
+  "flat_2node_materials": [],
+  "obj_coord_tex_brick": [],
+  "wave_wood_shaders": [],
+  "bounds_min": [
+    -32.4602,
+    -25.5869,
+    0.0
+  ],
+  "bounds_max": [
+    32.4644,
+    25.5867,
+    13.1
+  ],
+  "non_manifold_edges": 0,
+  "total_shells": 8246,
+  "inverted_shells": 0,
+  "mirrored_img_uvs_count": 0,
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "sky_leaks_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0,
+    "total": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0,
+    "total": 0,
+    "samples": []
+  }
+}
