@@ -1,0 +1,197 @@
+{
+  "building_id": "massing_house_301841256_1cc7641",
+  "building_name": "Delta Upsilon Fraternity — Purdue Chapter (SODU, R215, 1300 W. Stadium Ave)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_house_301841256_1cc7641.blend",
+  "asset_sha256": "843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:28:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0 blocked exterior glazing outward & inward; authentic royal-blue sash windows across all 3 stories, cantilevered 2F royal-blue bay window on burgundy corbel above 1F French doors, vaulted royal-blue glazed Gothic entry portal w/ 6-panel oak door, and double-sided acid-etched frosted privacy glass on the stacked North bathroom column match gsv_01..06 & official_du_house_2023.jpg 1:1."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Museum-grade 1:1 recreation of 1300 W. Stadium Ave preserved 100% intact from r01: 3-story Postmodern Gothic/Tudor boomerang V-plan w/ split-face grey stone plinth, warm red-brown running-bond brick divided by pale buff pilasters & gable tympanums, giant raised 3D royal-blue Δ Υ letters in center-left gable peak (ext_11), pointed-arch buff-brick Gothic porch w/ hanging lantern & 1300 plaque (ext_04), twin stepped brick end-wall chimneys w/ limestone stripes (ext_05..06), twin-pier brick & engraved limestone Δ Υ / Delta Upsilon / Established 1914 monument sign w/ uplight, 3-tier royal-blue DELTA U photo bleachers, US flagpole, hollow-rim West bike rack, East Carrier HVAC units, North striped parking lot, and NE sand beach-volleyball court."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 9-vertex V-plan Purdue GIS FID 751 local footprint (DU_Ext_Shell X=[-24.3121, 24.0735], Y=[-11.3417, 10.6501], Z=[0.0, 14.73], <=3 cm vs GIS) and watertight multi-gable boomerang shingle roof calibrated 1:1 to 2018 3DEP LiDAR NDHM."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Authentic warm red-brown brick, pale buff pilasters, deep burgundy rakes/eyebrow gablets/downspouts, weathered tan-grey shingles, royal-blue trim/bleachers, lush 340-frond branching trees & continuous evergreen hedges."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 26 renders strictly post-date saved .blend (+265.56s..+2767.01s, 0 stale) with 0/0 3D SAT overlaps and zero regressions."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1 verified 100% resolved: Commercial Kitchen right North wall extended cleanly floor-to-ceiling eliminating the upper-right ceiling gap (int_05); Dining Hall South slab inset flush w/ white baseboards, oak French-door threshold & white ceiling crown molding eliminating both the bottom-right green lawn leak and upper-right ceiling strip (int_06); West Parlor royal-blue exterior door framed w/ full-depth jamb, white interior casing & seamless panels eliminating the perimeter light sliver and mid-door seam (int_02)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-2 verified 100% resolved: BOTH West Parlor (int_02) and East Dining Hall (int_06) brick hearths rebuilt as 3-piece masonry surrounds framing genuine 35 cm-deep soot-lined recessed fireboxes w/ crisscrossed charred logs & glowing amber firelight behind the wrought-iron spark grate; Commercial Kitchen 3-bay stainless sink rebuilt with 3 true 26 cm-deep recessed hollow stainless basins + chrome drains, and all 4 hanging copper/stainless pots smoothed to 28 segments (int_05)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-3a verified 100% resolved: all Parlor & Billiards Lounge cognac leather sofas and armchairs upgraded with cylindrical 16-seg rolled arms, softly beveled cushions & leaning navy/gold throw pillows (int_01..04); 2F Bay Window banquette cushion & gold/navy throw pillows softly beveled & tilted (int_08); all 3 emerald pool-table pendant shades smoothed to 28 segments w/ brass trim rings (int_04)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-3b verified 100% resolved: 1F ADA Restroom (int_07) & 2F Communal Bathroom (int_11) feature continuous floor-to-ceiling white subway tile across all 4 walls around the frosted North window, brushed-stainless paper towel dispenser (dark bottom slot + white towel) & open-chute stainless waste bin, and clean chrome ADA grab bar mounted directly onto white subway tile; 36/36 invisible native Cycles AREA lights (0 bad), 23/23 packed RGBA images (0 unpacked), 0 blocked exterior glazing."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/fresh_open_check.json",
+      "audit/massing_house_301841256_1cc7641/second_pass/sources/official_du_house_2023.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_01_f1_grand_foyer.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_02_f1_parlor_hearth.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_03_f1_parlor_piano.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_04_f1_billiards_rec.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_05_f1_commercial_kitch.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_06_f1_dining_hall.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_07_f1_ada_restroom.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_08_f2_bay_study_lib.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_09_f2_corridor.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_10_f2_showcase_suite.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_11_f2_communal_bath.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_12_f3_chapter_ritual.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_01_f1_cutaway.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_02_f2_cutaway.png",
+      "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_03_f3_cutaway.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_house_301841256_1cc7641/second_pass/sources/official_du_house_2023.jpg",
+    "audit/massing_house_301841256_1cc7641/second_pass/sources/gsv_01_stadium_s_center_2023-07_wide.jpg",
+    "audit/massing_house_301841256_1cc7641/second_pass/sources/gis_footprint_overlay_z20.jpg",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/fresh_open_check.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_01_south_hero_34.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_02_south_west_hero.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_03_south_straight.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_04_entry_sign_bleach.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_05_east_bay_chimney.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_06_west_drive_chim.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_07_north_rear_vol.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_08_northwest_rear.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_09_aerial_se.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_10_aerial_nw.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_11_du_gable_closeup.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_01_f1_grand_foyer.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_02_f1_parlor_hearth.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_03_f1_parlor_piano.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_04_f1_billiards_rec.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_05_f1_commercial_kitch.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_06_f1_dining_hall.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_07_f1_ada_restroom.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_08_f2_bay_study_lib.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_09_f2_corridor.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_10_f2_showcase_suite.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_11_f2_communal_bath.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_12_f3_chapter_ritual.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_01_f1_cutaway.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_02_f2_cutaway.png",
+    "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_03_f3_cutaway.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts across F1-F3 are evidence-consistent fraternity reconstructions grounded in GIS FID 751 boomerang massing and verified exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_house_301841256_1cc7641.blend independently verified as 843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c (1,570,292 bytes), exact match to r02/fresh_open_check.json and board #474."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "23 primary sources archived in audit/massing_house_301841256_1cc7641/second_pass/sources/ including 12 GSV captures (gsv_01..06 wide/zoom), official_du_house_2023.jpg, Esri z19/z20 + GIS overlay, Purdue GIS FID 751 JSON, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 3 r01 interior finding groups (INT-R1-1, INT-R1-2, INT-R1-3) visually verified 100% resolved with zero material discrepancies and zero regressions while preserving the 10.0/10.0 exterior."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA 843fba87bb0f64fe1e0800b512f586e22610e7fdb9899262cb22cb86132ff10c (45 objects, 8 meshes / 133,251 verts / 31,361 faces, 36/36 invisible AREA lights, 0 bad, 0/0 SAT overlaps, 0 blocked exterior glazing outward & inward) AND 26/26 PNG renders strictly post-date saved .blend (+265.56s..+2767.01s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=detailed Scene Building_massing_house_301841256_1cc7641, Collection Asset_massing_house_301841256_1cc7641, AssetRoot_massing_house_301841256_1cc7641 at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 23/23 packed TrueType RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "DU_Ext_Shell local bounds X=[-24.3121, 24.0735], Y=[-11.3417, 10.6501], Z=[0.0, 14.73] match 9-vertex Purdue GIS FID 751 within <=3 cm and 2018 3DEP LiDAR elevations."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_south_hero_34.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_01_south_hero_34.png",
+    "02_ext_south_west_hero.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_02_south_west_hero.png",
+    "03_ext_entry_sign_bleach.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_04_entry_sign_bleach.png",
+    "04_ext_du_gable_closeup.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_11_du_gable_closeup.png",
+    "05_ext_aerial_se.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_09_aerial_se.png",
+    "06_ext_north_rear_vol.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/ext_07_north_rear_vol.png",
+    "07_int_f1_grand_foyer.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_01_f1_grand_foyer.png",
+    "08_int_f1_parlor_hearth.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_02_f1_parlor_hearth.png",
+    "09_int_f1_billiards_rec.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_04_f1_billiards_rec.png",
+    "10_int_f1_dining_hall.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_06_f1_dining_hall.png",
+    "11_int_f2_bay_study_lib.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/int_08_f2_bay_study_lib.png",
+    "12_int_plan_f1_cutaway.png": "audit/massing_house_301841256_1cc7641/second_pass/r02/renders/plan_01_f1_cutaway.png"
+  },
+  "valid": true
+}
