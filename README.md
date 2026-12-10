@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **159 / 232 buildings verified 10/10 (73 remaining).** Tobin: **124 / 143** (19 remaining, incl. user-handled R1 WALC). Tobin Mac: **31 / 48** (17 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **160 / 232 buildings verified 10/10 (72 remaining).** Tobin: **125 / 143** (18 remaining, incl. user-handled R1 WALC). Tobin Mac: **31 / 48** (17 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **124** | **19** | 86.7% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **125** | **18** | 87.4% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **31** | **17** | 64.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **159** | **73** | **68.5%** |
+| **All campus buildings** | **232** | **160** | **72** | **69.0%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -131,7 +131,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | **[10.0/10 (r02)](audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/grant_street_parking_garage_pgg_f46c894/) |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301841254_29ab02d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841254_29ab02d/) |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | **[10.0/10 (r02)](audit/black_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/black_cultural_center/) |
-| 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [10.0/10 ext · 9.65/10 int (r02)](audit/massing_house_301840871_5d1bc06/second_pass/review_r02/result.json) |
+| 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301840871_5d1bc06/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301840871_5d1bc06/) |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | **[10.0/10 (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/) |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | **[10.0/10 (r02)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_south_c663781/) |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/baptist_student_foundation_c3d8114/) |
