@@ -1,0 +1,163 @@
+{
+  "building_id": "massing_house_301841252_e4f8f05",
+  "building_name": "Pi Kappa Alpha Fraternity — Beta Phi Chapter (SOPKA, 629 N. University St.)",
+  "rank": 108,
+  "revision": "r01",
+  "round": "r01",
+  "reviewer": "verifier-4",
+  "reviewed_at_utc": "2026-12-10T06:34:00Z",
+  "review_mode": "exterior_and_interior",
+  "score": 7.5,
+  "exterior_score": 9.0,
+  "interior_score": 7.5,
+  "accepted": false,
+  "overall_accepted": false,
+  "asset_path": "modular/buildings/massing_house_301841252_e4f8f05.blend",
+  "asset_sha256": "69f27acbfa78842d881cb581560368f21b6fa5e79e15426542911fdd9e5e8bbc",
+  "asset_bytes": 3038561,
+  "criteria": {
+    "massing_and_proportions": 9.75,
+    "facade_and_fenestration": 9.5,
+    "roof_and_skyline": 9.5,
+    "materials_and_textures": 9.25,
+    "signage_and_branding": 8.25,
+    "site_and_entries": 8.5,
+    "lighting_and_presentation": 9.0
+  },
+  "interior": {
+    "score": 7.5,
+    "accepted": false,
+    "layout_and_circulation": 8.25,
+    "architectural_enclosure": 7.5,
+    "furniture_and_props": 7.0,
+    "materials_and_lighting": 7.25,
+    "exterior_interior_coherence": 8.0,
+    "spaces_verified": [
+      "1F Checkered Marble Grand Entry Foyer & Staircase (int_01)",
+      "1F Formal Brotherhood Great Room & Limestone Fireplace (int_02)",
+      "1F Walnut Chapter Library (int_03)",
+      "1F Formal Chapter Dining Hall (int_04)",
+      "1F Commercial Kitchen (int_05)",
+      "1F Guest ADA Restroom (int_06)",
+      "2F North Brotherhood Billiards Rec Lounge (int_07)",
+      "2F Garnet-Carpeted Chapter Corridor (int_08)",
+      "2F Brother Suite (int_09)",
+      "2F 3-Stall Brother Restroom (int_10)",
+      "3F Executive Chapter Boardroom (int_11)",
+      "3F Academic Study Commons (int_12)",
+      "L1, L2 & L3 Floorplan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 13.11,
+    "max_render_dt_sec": 304.89,
+    "manifest_scene_collection_root_exact": true,
+    "stray_objects_zero": true,
+    "unparented_objects_zero": true,
+    "zero_neighbor_collisions": true,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "non_rgba_images_zero": true,
+    "packed_images_count": 19,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 25,
+    "blocked_exterior_glazing_35cm": 0,
+    "blocked_exterior_glazing_45cm": 0,
+    "total_glazing_panes": 142,
+    "nan_verts": 0,
+    "technical_gates_pass": true,
+    "visual_fidelity_10_of_10": false
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "scope": "exterior",
+      "severity": "moderate",
+      "views": [
+        "ext_01_east_hero.png",
+        "ext_02_se_university_oblique.png",
+        "ext_03_ne_stadium_university.png",
+        "ext_05_nw_parking_corner.png",
+        "ext_08_south_gable_elevation.png",
+        "ext_09_high_se_aerial.png",
+        "plan_01_f1_cutaway.png"
+      ],
+      "summary": "Upside-down Π Κ Α inlaid plaza lettering, giant sparse flat kite/triangle leaves on large deciduous trees, and slightly cropped ext_01 outer edges.",
+      "details": [
+        "In ext_09 and plan_01..03, the inlaid brick-bordered concrete front plaza lettering reads upside-down ('Π Κ ∀' from University St.); flip orientation 180 degrees so 'Π Κ Α' reads right-side-up from the street matching pike_chapter_house_2023.jpg.",
+        "Replace the oversized sparse ~40 cm flat-shaded diamond/triangle leaf cards on the 3 large deciduous campus trees (ext_02, ext_03, ext_05, ext_08, ext_09) with denser, finer botanical foliage clusters.",
+        "Pull ext_01_east_hero.png back ~10% so the outermost North and South shuttered window bays are completely inside the frame."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "scope": "interior",
+      "severity": "critical",
+      "views": [
+        "int_01_f1_marble_foyer_stair.png",
+        "int_05_f1_commercial_kitchen.png",
+        "int_07_f2_billiards_rec_lounge.png",
+        "int_08_f2_chapter_corridor.png"
+      ],
+      "summary": "Floating 3-shade billiard lamp with no ceiling rods, floating kitchen range hood with no exhaust duct, floating open-riser 2F->3F stair treads with no stringers, and jagged dark jamb seam on rear exit door.",
+      "details": [
+        "Connect the floating 3-shade emerald billiard lamp in int_07 up to the ceiling with twin brass suspension rods.",
+        "Connect the floating commercial range exhaust hood in int_05 up to the ceiling with a brushed-stainless exhaust duct.",
+        "Add solid diagonal wood stringers supporting the floating open-riser 2F->3F stair treads visible down the corridor in int_08.",
+        "Add interior white doorway casing and chrome lever handle on the rear parking exit door under the EXIT sign in int_01 (far-left) to cover the jagged dark vertical brick/edge flicker along its right jamb."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "scope": "interior",
+      "severity": "major",
+      "views": [
+        "int_06_f1_ada_restroom.png",
+        "int_10_f2_brother_restroom.png"
+      ],
+      "summary": "Both 1F ADA Restroom and 2F Brother Restroom render as stark washed-out all-white voids with no visible tile grids, no visible vanities/mirrors, and no ceiling lights.",
+      "details": [
+        "Apply visible UV-mapped horizontal white subway tile with subtle gray grout on all 4 walls and gridded ceramic floor tile across int_06 and int_10 (currently flat blank white).",
+        "Give the toilet stall partitions a contrasting slate/charcoal finish with chrome latches/hardware, add visible ceiling drum light fixtures, and reframe BOTH int_06 and int_10 so the marble multi-basin vanity, faucets, mirrors, LED bars, towel dispenser/bin AND open ADA toilet/flushometer/grab bars are all clearly showcased."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "scope": "interior",
+      "severity": "major",
+      "views": [
+        "int_03_f1_chapter_library.png",
+        "int_05_f1_commercial_kitchen.png",
+        "int_07_f2_billiards_rec_lounge.png"
+      ],
+      "summary": "Flat un-tiled Commercial Kitchen with bare sink table & fridge block, flat cylinder billiard balls, and missing visible bookcases/props in Chapter Library.",
+      "details": [
+        "Upgrade int_05 Commercial Kitchen: add visible terracotta quarry-tile grout grid on the floor and white subway-tile grid backsplash on the walls, oven doors & grates on the 6-burner range, articulated double stainless refrigerator doors with chrome handles, a true hollow 3-bay stainless sink with gooseneck faucet (replacing the bare flat white table on right), cutting board/knife/cookware on the prep island, and cased doorways.",
+        "Upgrade int_07 Billiards Lounge: replace the flat-topped cylinder billiard balls with smooth 3D colored spheres, replace the flat gold corner disks with recessed dark pockets, add a wall-mounted cue stick rack, and add doorway casing + continuous baseboards.",
+        "In int_03 Chapter Library, place stocked walnut bookcases clearly visible inside the frame, dress the seminar table with open laptops & hardcover books, and wrap baseboards/wainscoting continuously around all walls."
+      ]
+    },
+    {
+      "id": "INT-R1-4",
+      "scope": "interior",
+      "severity": "moderate",
+      "views": [
+        "int_04_f1_chapter_dining_hall.png",
+        "int_09_f2_brother_suite.png",
+        "int_11_f3_executive_boardroom.png",
+        "int_12_f3_academic_study_commons.png"
+      ],
+      "summary": "Bare Boardroom & Study Commons tables, sparse Brother Suite nightstand/desk staging, and missing baseboards/doorway casings across several rooms.",
+      "details": [
+        "Dress the bare mahogany table in int_11 (leather folios/laptops, water carafe/glasses, speakerphone) and study tables in int_12 (open laptops, textbooks, desk lamps).",
+        "In int_09 Brother Suite, add a bedside nightstand with glowing lamp, desk lamp & books, and continuous baseboards.",
+        "Add continuous white baseboards and mahogany doorway casings across int_03, int_04, int_07, int_09, int_11, and int_12 (eliminating raw un-cased wall cutouts in int_04, int_05, int_07, int_11, int_12)."
+      ]
+    }
+  ]
+}
