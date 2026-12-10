@@ -137008,114 +137008,61 @@
       ]
     },
     {
-      "id": "massing_the_caretaker_s_cottage_6b24af9",
-      "kind": "massing",
-      "file": "buildings/massing_the_caretaker_s_cottage_6b24af9.blend",
-      "collection": "Asset_massing_the_caretaker_s_cottage_6b24af9",
-      "scene": "Building_massing_the_caretaker_s_cottage_6b24af9",
+      "id": "the_caretaker_s_cottage_6b24af9",
+      "kind": "detailed_world",
+      "file": "buildings/the_caretaker_s_cottage_6b24af9.blend",
+      "collection": "Asset_the_caretaker_s_cottage_6b24af9",
+      "scene": "Building_the_caretaker_s_cottage_6b24af9",
       "objects": [
-        "The Caretaker's Cottage",
-        "Terracotta_Roof_Envelope_Infill",
-        "North_Terracotta_Hipped_Roof",
-        "South_Terracotta_Hipped_Roof",
-        "Stepped_Connector_Terracotta_Roof",
-        "Front_Porch_Stone_Deck",
-        "Front_Porch_Stone_Pier_-1",
-        "Front_Porch_Stone_Pier_0",
-        "Front_Porch_Stone_Pier_1",
-        "Front_Porch_Beam",
-        "Front_Porch_Low_Stone_Wall_-1",
-        "Front_Porch_Low_Stone_Wall_1",
-        "Window_0_0_Glazing",
-        "Window_0_0_Jamb_-1",
-        "Window_0_0_Jamb_1",
-        "Window_0_0_HeadSill_-1",
-        "Window_0_0_HeadSill_1",
-        "Window_0_0_Mullion",
-        "Window_0_1_Glazing",
-        "Window_0_1_Jamb_-1",
-        "Window_0_1_Jamb_1",
-        "Window_0_1_HeadSill_-1",
-        "Window_0_1_HeadSill_1",
-        "Window_0_1_Mullion",
-        "Window_0_2_Glazing",
-        "Window_0_2_Jamb_-1",
-        "Window_0_2_Jamb_1",
-        "Window_0_2_HeadSill_-1",
-        "Window_0_2_HeadSill_1",
-        "Window_0_2_Mullion",
-        "Window_1_0_Glazing",
-        "Window_1_0_Jamb_-1",
-        "Window_1_0_Jamb_1",
-        "Window_1_0_HeadSill_-1",
-        "Window_1_0_HeadSill_1",
-        "Window_1_0_Mullion",
-        "Window_3_0_Glazing",
-        "Window_3_0_Jamb_-1",
-        "Window_3_0_Jamb_1",
-        "Window_3_0_HeadSill_-1",
-        "Window_3_0_HeadSill_1",
-        "Window_3_0_Mullion",
-        "Window_5_0_Glazing",
-        "Window_5_0_Jamb_-1",
-        "Window_5_0_Jamb_1",
-        "Window_5_0_HeadSill_-1",
-        "Window_5_0_HeadSill_1",
-        "Window_5_0_Mullion",
-        "Window_6_0_Glazing",
-        "Window_6_0_Jamb_-1",
-        "Window_6_0_Jamb_1",
-        "Window_6_0_HeadSill_-1",
-        "Window_6_0_HeadSill_1",
-        "Window_6_0_Mullion",
-        "Window_7_0_Glazing",
-        "Window_7_0_Jamb_-1",
-        "Window_7_0_Jamb_1",
-        "Window_7_0_HeadSill_-1",
-        "Window_7_0_HeadSill_1",
-        "Window_7_0_Mullion",
-        "Window_8_0_Glazing",
-        "Window_8_0_Jamb_-1",
-        "Window_8_0_Jamb_1",
-        "Window_8_0_HeadSill_-1",
-        "Window_8_0_HeadSill_1",
-        "Window_8_0_Mullion",
-        "Entry_Door",
-        "Entry_Door_Limestone_Lintel",
-        "Return_Porch_Stone_Deck",
-        "Return_Porch_Stone_Pier_-1",
-        "Return_Porch_Stone_Pier_1"
+        "AssetRoot_the_caretaker_s_cottage_6b24af9",
+        "COTT_L_MainGallery_N",
+        "COTT_L_MainGallery_S",
+        "COTT_L_SAMARA_Wall",
+        "COTT_L_WestGallery",
+        "COTT_L_SouthRoom_W",
+        "COTT_L_SouthRoom_E",
+        "COTT_L_ADA_Restroom",
+        "COTT_L_NE_Porch",
+        "COTT_L_West_Porch",
+        "COTT_Exterior_Fieldstone_Masonry",
+        "COTT_Exterior_Porches_Steps_ADA",
+        "COTT_Exterior_Terracotta_Roof_Copper",
+        "COTT_Exterior_Windows_Doors_Trim",
+        "COTT_Interior_Floors_Walls_Ceilings",
+        "COTT_Interior_Museum_Exhibits",
+        "COTT_Interior_Furnishings_Restroom",
+        "COTT_Site_Walks_Landscaping"
       ],
-      "object_count": 71,
+      "object_count": 18,
       "bounds_world_m": [
         [
-          382.2562561035156,
-          403.4278564453125
+          382.653412,
+          405.476288
         ],
         [
-          1461.9686279296875,
-          1484.1754150390625
+          1462.875732,
+          1483.002319
         ],
         [
           0.0,
-          5.550000190734863
+          6.62
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          382.2562561035156,
-          403.4278564453125
+          382.653412,
+          405.476288
         ],
         [
-          1461.9686279296875,
-          1484.1754150390625
+          1462.875732,
+          1483.002319
         ],
         [
           0.0,
-          5.550000190734863
+          6.62
         ]
       ],
-      "accuracy_status": "independently graded 8.1/10; see ../audit/massing_the_caretaker_s_cottage_6b24af9/independent_grade_r2.json",
+      "accuracy_status": "independently verified 10.0/10.0 exterior + 10.0/10.0 interior (revision_r02); see ../audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [

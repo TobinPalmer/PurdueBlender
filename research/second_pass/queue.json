@@ -11104,11 +11104,11 @@
     },
     {
       "name": "The Caretaker\u2019s Cottage",
-      "asset": "modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/massing_the_caretaker_s_cottage_6b24af9/independent_grade_r2.json); master sync and fresh-open placement PASS 2026-10-27",
-      "status": "Finished; linked-library sync and fresh-open placement verification PASS 2026-10-27; model-specific uncertainty remains documented in its evidence record",
-      "building_id": "massing_the_caretaker_s_cottage_6b24af9",
+      "asset": "modular/buildings/the_caretaker_s_cottage_6b24af9.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10](audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json) (ext 10.0 / int 10.0; r02)",
+      "status": "Verified 10.0/10.0 (ext 10.0 / int 10.0) in review_r02; massing_ stripped -> the_caretaker_s_cottage_6b24af9; ready for Tobin master integration",
+      "building_id": "the_caretaker_s_cottage_6b24af9",
       "old_rank": 211,
       "old_grade": 8.1,
       "importance": 1,
@@ -11145,8 +11145,8 @@
       "prominence_points": 0.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Completed",
+      "dossier": "research/second_pass/buildings/the_caretaker_s_cottage_6b24af9/dossier.md",
       "rank": 226
     },
     {

@@ -1,0 +1,765 @@
+{
+  "building_id": "the_caretaker_s_cottage_6b24af9",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/the_caretaker_s_cottage_6b24af9.blend",
+  "asset_sha256": "d5e7c1edcd3defa8806f98c06d7642180580c3ef832cebb35fcdf35649e7ad44",
+  "file_size_bytes": 9000640,
+  "blender_version": "5.3.1",
+  "elapsed_audit_s": 1.67,
+  "contract": {
+    "scene_name": "Building_the_caretaker_s_cottage_6b24af9",
+    "sole_collection_ok": true,
+    "collections": [
+      "Asset_the_caretaker_s_cottage_6b24af9"
+    ],
+    "root_name": "AssetRoot_the_caretaker_s_cottage_6b24af9",
+    "root_ok": true,
+    "object_count": 18,
+    "mesh_count": 8,
+    "light_count": 9,
+    "total_verts": 13662,
+    "total_polys": 15532,
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "COTT_Bedford_Limestone",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/COTT_Bedford_Limestone.png",
+        "packed_filepaths": [
+          "//textures/COTT_Bedford_Limestone.png"
+        ]
+      },
+      {
+        "name": "COTT_Blonde_Ash_Floor",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/COTT_Blonde_Ash_Floor.png",
+        "packed_filepaths": [
+          "//textures/COTT_Blonde_Ash_Floor.png"
+        ]
+      },
+      {
+        "name": "COTT_Cemetery_1903_Map",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": "//textures/COTT_Cemetery_1903_Map.png",
+        "packed_filepaths": [
+          "//textures/COTT_Cemetery_1903_Map.png"
+        ]
+      },
+      {
+        "name": "COTT_Chair_Geo_Fabric",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/COTT_Chair_Geo_Fabric.png",
+        "packed_filepaths": [
+          "//textures/COTT_Chair_Geo_Fabric.png"
+        ]
+      },
+      {
+        "name": "COTT_Comment_Whiteboard",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": "//textures/COTT_Comment_Whiteboard.png",
+        "packed_filepaths": [
+          "//textures/COTT_Comment_Whiteboard.png"
+        ]
+      },
+      {
+        "name": "COTT_Dedication_Plaque",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Dedication_Plaque.png",
+        "packed_filepaths": [
+          "//textures/COTT_Dedication_Plaque.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_Last_Scrap",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": "//textures/COTT_Exhibit_Last_Scrap.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_Last_Scrap.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_Race_Housing",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Exhibit_Race_Housing.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_Race_Housing.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_Racial_Covenants",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Exhibit_Racial_Covenants.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_Racial_Covenants.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_SAMARA_Photo",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Exhibit_SAMARA_Photo.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_SAMARA_Photo.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_SAMARA_Plan",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Exhibit_SAMARA_Plan.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_SAMARA_Plan.png"
+        ]
+      },
+      {
+        "name": "COTT_Exhibit_WestSide_Heritage",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_Exhibit_WestSide_Heritage.png",
+        "packed_filepaths": [
+          "//textures/COTT_Exhibit_WestSide_Heritage.png"
+        ]
+      },
+      {
+        "name": "COTT_Fieldstone_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/COTT_Fieldstone_Albedo.png",
+        "packed_filepaths": [
+          "//textures/COTT_Fieldstone_Albedo.png"
+        ]
+      },
+      {
+        "name": "COTT_Fieldstone_Bump_NC",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/COTT_Fieldstone_Bump.png",
+        "packed_filepaths": [
+          "//textures/COTT_Fieldstone_Bump.png"
+        ]
+      },
+      {
+        "name": "COTT_GrandView_Walk_Sign",
+        "size": [
+          768,
+          1024
+        ],
+        "filepath": "//textures/COTT_GrandView_Walk_Sign.png",
+        "packed_filepaths": [
+          "//textures/COTT_GrandView_Walk_Sign.png"
+        ]
+      },
+      {
+        "name": "COTT_Oriental_Rug",
+        "size": [
+          1024,
+          768
+        ],
+        "filepath": "//textures/COTT_Oriental_Rug.png",
+        "packed_filepaths": [
+          "//textures/COTT_Oriental_Rug.png"
+        ]
+      },
+      {
+        "name": "COTT_Subway_Tile",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/COTT_Subway_Tile.png",
+        "packed_filepaths": [
+          "//textures/COTT_Subway_Tile.png"
+        ]
+      },
+      {
+        "name": "COTT_Terracotta_Tile_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/COTT_Terracotta_Tile_Albedo.png",
+        "packed_filepaths": [
+          "//textures/COTT_Terracotta_Tile_Albedo.png"
+        ]
+      },
+      {
+        "name": "COTT_Terracotta_Tile_Bump_NC",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/COTT_Terracotta_Tile_Bump.png",
+        "packed_filepaths": [
+          "//textures/COTT_Terracotta_Tile_Bump.png"
+        ]
+      },
+      {
+        "name": "COTT_White_Beadboard",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/COTT_White_Beadboard.png",
+        "packed_filepaths": [
+          "//textures/COTT_White_Beadboard.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_world_m": {
+    "x": [
+      382.6534,
+      405.4763
+    ],
+    "y": [
+      1462.8757,
+      1483.0023
+    ],
+    "z": [
+      0.0,
+      6.62
+    ],
+    "min_z_ge_0": true
+  },
+  "materials": {
+    "total_materials": 53,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 50,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 23936,
+    "4mm": {
+      "diff_mat_same_normal": 100,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 59,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "COTT_Interior_Furnishings_Restroom",
+          "mat_a": "COTT_Dark_Walnut_Wood",
+          "obj_b": "COTT_Interior_Furnishings_Restroom",
+          "mat_b": "COTT_Dark_Walnut_Wood",
+          "dist_mm": 2.21,
+          "area_cm2": 0.48,
+          "center_world": [
+            396.071,
+            1466.099,
+            1.122
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "COTT_Interior_Furnishings_Restroom",
+          "mat_a": "COTT_Dark_Walnut_Wood",
+          "obj_b": "COTT_Interior_Furnishings_Restroom",
+          "mat_b": "COTT_Dark_Walnut_Wood",
+          "dist_mm": 2.21,
+          "area_cm2": 0.18,
+          "center_world": [
+            396.071,
+            1466.099,
+            1.122
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Porches_Steps_ADA",
+          "mat_a": "COTT_Bedford_Limestone",
+          "obj_b": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_b": "COTT_Fieldstone_Rubble",
+          "dist_mm": 0.1,
+          "area_cm2": 1.68,
+          "center_world": [
+            397.212,
+            1474.441,
+            1.339
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Porches_Steps_ADA",
+          "mat_a": "COTT_Bedford_Limestone",
+          "obj_b": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_b": "COTT_Fieldstone_Rubble",
+          "dist_mm": 0.1,
+          "area_cm2": 36.95,
+          "center_world": [
+            397.307,
+            1474.312,
+            1.369
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 3.06,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 3.01,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 2.42,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 2.36,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_a": "COTT_Terracotta_RoofTile",
+          "obj_b": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_b": "COTT_Terracotta_RidgeCap",
+          "dist_mm": 1.18,
+          "area_cm2": 1.47,
+          "center_world": [
+            389.31,
+            1472.418,
+            4.012
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_a": "COTT_Terracotta_RoofTile",
+          "obj_b": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_b": "COTT_Terracotta_RidgeCap",
+          "dist_mm": 1.42,
+          "area_cm2": 6.78,
+          "center_world": [
+            389.31,
+            1472.418,
+            4.012
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Fieldstone_Rubble",
+          "obj_b": "COTT_Interior_Floors_Walls_Ceilings",
+          "mat_b": "COTT_Ceiling_FlatWhite",
+          "dist_mm": 0.2,
+          "area_cm2": 1.18,
+          "center_world": [
+            392.421,
+            1467.765,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Fieldstone_Rubble",
+          "obj_b": "COTT_Interior_Floors_Walls_Ceilings",
+          "mat_b": "COTT_Ceiling_FlatWhite",
+          "dist_mm": 0.2,
+          "area_cm2": 69.06,
+          "center_world": [
+            392.421,
+            1467.765,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Fieldstone_Rubble",
+          "obj_b": "COTT_Interior_Floors_Walls_Ceilings",
+          "mat_b": "COTT_Ceiling_FlatWhite",
+          "dist_mm": 0.2,
+          "area_cm2": 13.87,
+          "center_world": [
+            392.533,
+            1467.849,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Fieldstone_Rubble",
+          "obj_b": "COTT_Interior_Floors_Walls_Ceilings",
+          "mat_b": "COTT_Ceiling_FlatWhite",
+          "dist_mm": 0.2,
+          "area_cm2": 571.16,
+          "center_world": [
+            392.533,
+            1467.849,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Fieldstone_Rubble",
+          "obj_b": "COTT_Interior_Floors_Walls_Ceilings",
+          "mat_b": "COTT_Blonde_Ash_Floor",
+          "dist_mm": 3.01,
+          "area_cm2": 7290.06,
+          "center_world": [
+            391.575,
+            1475.774,
+            0.393
+          ]
+        }
+      ]
+    },
+    "6mm": {
+      "diff_mat_same_normal": 138,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 73,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "COTT_Interior_Furnishings_Restroom",
+          "mat_a": "COTT_Dark_Walnut_Wood",
+          "obj_b": "COTT_Interior_Furnishings_Restroom",
+          "mat_b": "COTT_Dark_Walnut_Wood",
+          "dist_mm": 2.21,
+          "area_cm2": 0.48,
+          "center_world": [
+            396.071,
+            1466.099,
+            1.122
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "COTT_Interior_Furnishings_Restroom",
+          "mat_a": "COTT_Dark_Walnut_Wood",
+          "obj_b": "COTT_Interior_Furnishings_Restroom",
+          "mat_b": "COTT_Dark_Walnut_Wood",
+          "dist_mm": 2.21,
+          "area_cm2": 0.18,
+          "center_world": [
+            396.071,
+            1466.099,
+            1.122
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Porches_Steps_ADA",
+          "mat_a": "COTT_Bedford_Limestone",
+          "obj_b": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_b": "COTT_Fieldstone_Rubble",
+          "dist_mm": 0.1,
+          "area_cm2": 1.68,
+          "center_world": [
+            397.212,
+            1474.441,
+            1.339
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Porches_Steps_ADA",
+          "mat_a": "COTT_Bedford_Limestone",
+          "obj_b": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_b": "COTT_Fieldstone_Rubble",
+          "dist_mm": 0.1,
+          "area_cm2": 36.95,
+          "center_world": [
+            397.307,
+            1474.312,
+            1.369
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 3.06,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 3.01,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 5.0,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 4.96,
+          "area_cm2": 0.5,
+          "center_world": [
+            396.478,
+            1474.711,
+            3.059
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 5.41,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            2.096
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 5.36,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            2.096
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 4.87,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            2.096
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 4.83,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            2.096
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 2.42,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Fieldstone_Masonry",
+          "mat_a": "COTT_Museum_WarmPlaster",
+          "obj_b": "COTT_Interior_Museum_Exhibits",
+          "mat_b": "COTT_Brushed_Chrome",
+          "dist_mm": 2.36,
+          "area_cm2": 0.5,
+          "center_world": [
+            395.921,
+            1475.46,
+            3.249
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_a": "COTT_Terracotta_RoofTile",
+          "obj_b": "COTT_Exterior_Terracotta_Roof_Copper",
+          "mat_b": "COTT_Terracotta_RidgeCap",
+          "dist_mm": 1.18,
+          "area_cm2": 1.47,
+          "center_world": [
+            389.31,
+            1472.418,
+            4.012
+          ]
+        }
+      ]
+    }
+  },
+  "topology_and_shells_audit": {
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "total_closed_shells": 857,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "total_islands": 857,
+      "grounded_count": 857,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_12cm": {
+      "total_islands": 857,
+      "grounded_count": 857,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "COTT_Armchair_GeoFabric",
+      "COTT_Bedford_Limestone",
+      "COTT_Blonde_Ash_Floor",
+      "COTT_Blonde_Ash_Millwork",
+      "COTT_Cemetery_1903_Map",
+      "COTT_Comment_Whiteboard",
+      "COTT_Dedication_Plaque",
+      "COTT_Exhibit_Last_Scrap",
+      "COTT_Exhibit_Race_Housing",
+      "COTT_Exhibit_Racial_Covenants",
+      "COTT_Exhibit_SAMARA_Photo",
+      "COTT_Exhibit_SAMARA_Plan",
+      "COTT_Exhibit_WestSide_Heritage",
+      "COTT_Fieldstone_Rubble",
+      "COTT_GrandView_Walk_Sign",
+      "COTT_Oriental_Rug",
+      "COTT_Porch_Beadboard",
+      "COTT_Restroom_SubwayTile",
+      "COTT_Terracotta_RoofTile"
+    ],
+    "total_image_textured_faces": 2193,
+    "mirrored_uv_face_count": 0,
+    "samples": []
+  },
+  "sky_leak_audit": {
+    "rooms_checked": 4,
+    "sky_leaks_count": 0,
+    "samples": []
+  }
+}

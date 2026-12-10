@@ -127,3 +127,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Bill and Sally Hanley Hall (HNLY, 1202 Mitch Daniels Blvd) | `hanley_hall_c8a4551` | `revision_r02` | 12 |
 | Phi Kappa Psi / Indiana Delta (1307 Tower Drive) | `phi_kappa_psi_fid856` | `revision_r02` | 12 |
 | Purdue University Daniel Turf Center (DANL, 1340 Cherry Lane) | `purdue_university_daniel_turf_center_e69b7da` | `revision_r02` | 12 |
+| The Caretaker's Cottage (1496/1513 N. Salisbury St.) | `the_caretaker_s_cottage_6b24af9` | `revision_r02` | 12 |

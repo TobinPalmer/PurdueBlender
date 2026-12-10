@@ -211,7 +211,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 
 | Building | File | Objects |
 | --- | --- | ---: |
-| The Caretaker’s Cottage | [massing_the_caretaker_s_cottage_6b24af9.blend](buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | 71 |
+| The Caretaker’s Cottage | [the_caretaker_s_cottage_6b24af9.blend](buildings/the_caretaker_s_cottage_6b24af9.blend) | 18 |
 | Hillel | [hillel_36d2ba1.blend](buildings/hillel_36d2ba1.blend) | 1 |
 | Hillenbrand Hall | [massing_hillenbrand_hall_a71e418.blend](buildings/massing_hillenbrand_hall_a71e418.blend) | 1 |
 | Hockmeyer Hall of Structural Biology (HOCK) | [hockmeyer_hall_of_structural_biology_hock_4d524ab.blend](buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | 6 |
@@ -252,7 +252,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 | Triangle | [massing_triangle_fraternity_8477ad9.blend](buildings/massing_triangle_fraternity_8477ad9.blend) | 1 |
 | Union Club Hotel | [massing_union_club_hotel_0d22460.blend](buildings/massing_union_club_hotel_0d22460.blend) | 28 |
 
-The Caretaker’s Cottage retains campus-world coordinates. Its 8.1/10 independent grade matches all ten OSM wall/base points within 0.000058 m and supports the porch from official library and city imagery. Wall and ridge heights are estimates; the LiDAR roof envelope differs from the OSM wall footprint, and roof junctions/openings remain approximate. See [Caretaker’s Cottage grade](../audit/massing_the_caretaker_s_cottage_6b24af9/independent_grade_r2.json).
+The Caretaker’s Cottage (1496/1513 N. Salisbury St., 1903 Grand View Cemetery Lodge / 2024 West Lafayette Local History Center) retains campus-world coordinates and is independently verified **10.0/10.0 exterior + 10.0/10.0 interior** (`revision_r02`, `massing_` prefix removed). See [Caretaker’s Cottage review_r02](../audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json).
 
 Purdue University Daniel Turf Center (William H. Daniel Turfgrass Research & Diagnostic Center, DANL, Purdue GIS FID 208) retains campus-world coordinates and is independently certified 10.0/10.0 exterior + 10.0/10.0 interior (`revision_r02`, `massing_` prefix removed). See [Daniel Turf Center review](../audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json).
 
