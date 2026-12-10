@@ -7095,11 +7095,11 @@
     },
     {
       "name": "Wood Street Parking Garage",
-      "asset": "modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend",
-      "grade": 8.7,
-      "grade_cell": "[8.7/10](audit/purdue_wood_street_garage_pgw/independent_grade/result.json)",
+      "asset": "modular/buildings/wood_street_garage_pgw_2fa056e.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/wood_street_garage_pgw_2fa056e/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/wood_street_garage_pgw_2fa056e/)",
       "status": "Finished",
-      "building_id": "massing_wood_street_garage_pgw_2fa056e",
+      "building_id": "wood_street_garage_pgw_2fa056e",
       "old_rank": 230,
       "old_grade": 8.7,
       "importance": 1,
@@ -7138,8 +7138,8 @@
       "prominence_points": 0.0,
       "grade_points": 6.315789473684217,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/wood_street_garage_pgw_2fa056e/README.md",
       "rank": 144
     },
     {

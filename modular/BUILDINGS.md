@@ -183,7 +183,7 @@ CREC retains its legacy massing filename and campus-world direct-link coordinate
 | Veterinary Medicine Isolation Facility | [veterinary_medicine_isolation_facility_66d1305.blend](buildings/veterinary_medicine_isolation_facility_66d1305.blend) | 145 |
 | Veterinary Pathology Building | [massing_veterinary_pathology_building_48b5a5b.blend](buildings/massing_veterinary_pathology_building_48b5a5b.blend) | 1 |
 | Wang Hall | [wang_hall_wang_0dac5ab.blend](buildings/wang_hall_wang_0dac5ab.blend) | 12 |
-| Wood Street Parking Garage | [massing_wood_street_garage_pgw_2fa056e.blend](buildings/massing_wood_street_garage_pgw_2fa056e.blend) | 79 |
+| Wood Street Parking Garage (second-pass verified 10.0/10.0 ext+int) | [wood_street_garage_pgw_2fa056e.blend](buildings/wood_street_garage_pgw_2fa056e.blend) | 131 |
 
 Phi Gamma Delta (FID 787) retains campus-world coordinates and is linked into the master. Its 8.5/10 independent grade supports the ten-point GIS outline within approximately 0.21–0.45 m after the documented project transform; facade divisions, roof, and heights remain partly estimated. Interior plans are not registered to the GIS outline, so no unverified room layout was added. See [Phi Gamma Delta grade](../audit/phi_gamma_delta/independent_grade_r2/grade_report.md).
 
