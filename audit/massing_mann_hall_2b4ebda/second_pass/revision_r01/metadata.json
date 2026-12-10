@@ -1,0 +1,299 @@
+{
+  "asset_id": "massing_mann_hall_2b4ebda",
+  "revision": "revision_r01",
+  "blend_sha256": "f3e306073fe90dc1af517ad5e65ce442a070b47c766efb676dcefa164b3d3d3c",
+  "render_count": 22,
+  "elapsed_sec": 511.6,
+  "shots": [
+    {
+      "name": "ext_01_ne_hero_p01",
+      "file": "renders/ext_01_ne_hero_p01.png",
+      "location": [
+        -714.0,
+        -432.0,
+        9.0
+      ],
+      "target": [
+        -761.0,
+        -480.0,
+        6.2
+      ]
+    },
+    {
+      "name": "ext_02_west_nw_p02",
+      "file": "renders/ext_02_west_nw_p02.png",
+      "location": [
+        -814.0,
+        -468.0,
+        6.5
+      ],
+      "target": [
+        -769.0,
+        -486.0,
+        7.2
+      ]
+    },
+    {
+      "name": "ext_03_sw_step_p03",
+      "file": "renders/ext_03_sw_step_p03.png",
+      "location": [
+        -808.0,
+        -536.0,
+        5.5
+      ],
+      "target": [
+        -768.0,
+        -498.0,
+        6.2
+      ]
+    },
+    {
+      "name": "ext_04_north_canopy_p04",
+      "file": "renders/ext_04_north_canopy_p04.png",
+      "location": [
+        -784.0,
+        -435.0,
+        4.8
+      ],
+      "target": [
+        -767.0,
+        -461.0,
+        5.6
+      ]
+    },
+    {
+      "name": "ext_05_se_aerial_a01",
+      "file": "renders/ext_05_se_aerial_a01.png",
+      "location": [
+        -706.0,
+        -545.0,
+        34.0
+      ],
+      "target": [
+        -762.0,
+        -486.0,
+        5.5
+      ]
+    },
+    {
+      "name": "ext_06_south_pavilion",
+      "file": "renders/ext_06_south_pavilion.png",
+      "location": [
+        -758.0,
+        -546.0,
+        4.2
+      ],
+      "target": [
+        -760.0,
+        -514.0,
+        3.6
+      ]
+    },
+    {
+      "name": "ext_07_east_courtyards",
+      "file": "renders/ext_07_east_courtyards.png",
+      "location": [
+        -718.0,
+        -494.0,
+        7.5
+      ],
+      "target": [
+        -752.0,
+        -488.0,
+        5.8
+      ]
+    },
+    {
+      "name": "ext_08_nadir_roof_ortho",
+      "file": "renders/ext_08_nadir_roof_ortho.png",
+      "location": [
+        -763.0,
+        -488.0,
+        85.0
+      ],
+      "target": [
+        -763.0,
+        -488.0,
+        0.0
+      ]
+    },
+    {
+      "name": "int_01_rotunda_drum_p05",
+      "file": "renders/int_01_rotunda_drum_p05.png",
+      "location": [
+        -766.4,
+        -475.8,
+        1.75
+      ],
+      "target": [
+        -761.2,
+        -472.6,
+        8.8
+      ]
+    },
+    {
+      "name": "int_02_nw_stair_p06",
+      "file": "renders/int_02_nw_stair_p06.png",
+      "location": [
+        -771.2,
+        -469.5,
+        1.8
+      ],
+      "target": [
+        -776.6,
+        -466.5,
+        3.3
+      ]
+    },
+    {
+      "name": "int_03_f2_bridge_p07",
+      "file": "renders/int_03_f2_bridge_p07.png",
+      "location": [
+        -770.2,
+        -480.8,
+        6.2
+      ],
+      "target": [
+        -767.6,
+        -468.5,
+        6.6
+      ]
+    },
+    {
+      "name": "int_04_elev_cherry_pod_p08",
+      "file": "renders/int_04_elev_cherry_pod_p08.png",
+      "location": [
+        -762.2,
+        -469.2,
+        1.72
+      ],
+      "target": [
+        -765.8,
+        -476.8,
+        1.9
+      ]
+    },
+    {
+      "name": "int_05_nw_reception_plaque",
+      "file": "renders/int_05_nw_reception_plaque.png",
+      "location": [
+        -773.8,
+        -460.8,
+        1.72
+      ],
+      "target": [
+        -766.5,
+        -463.2,
+        1.4
+      ]
+    },
+    {
+      "name": "int_06_mann160_conference",
+      "file": "renders/int_06_mann160_conference.png",
+      "location": [
+        -762.9,
+        -478.9,
+        1.75
+      ],
+      "target": [
+        -766.8,
+        -480.6,
+        1.25
+      ]
+    },
+    {
+      "name": "int_07_lab154_hypersonics",
+      "file": "renders/int_07_lab154_hypersonics.png",
+      "location": [
+        -756.8,
+        -483.8,
+        1.75
+      ],
+      "target": [
+        -750.5,
+        -478.8,
+        1.3
+      ]
+    },
+    {
+      "name": "int_08_south_seminar_break",
+      "file": "renders/int_08_south_seminar_break.png",
+      "location": [
+        -764.8,
+        -514.8,
+        1.75
+      ],
+      "target": [
+        -755.2,
+        -506.0,
+        1.4
+      ]
+    },
+    {
+      "name": "int_09_f1_mens_restroom",
+      "file": "renders/int_09_f1_mens_restroom.png",
+      "location": [
+        -766.9,
+        -490.2,
+        1.65
+      ],
+      "target": [
+        -761.8,
+        -491.4,
+        1.2
+      ]
+    },
+    {
+      "name": "int_10_f2_pari_boardroom",
+      "file": "renders/int_10_f2_pari_boardroom.png",
+      "location": [
+        -752.4,
+        -476.2,
+        6.25
+      ],
+      "target": [
+        -756.0,
+        -482.5,
+        5.8
+      ]
+    },
+    {
+      "name": "int_11_f2_sw_clerestory",
+      "file": "renders/int_11_f2_sw_clerestory.png",
+      "location": [
+        -761.5,
+        -509.8,
+        6.25
+      ],
+      "target": [
+        -769.2,
+        -499.5,
+        6.4
+      ]
+    },
+    {
+      "name": "int_12_f2_rotunda_lookdown",
+      "file": "renders/int_12_f2_rotunda_lookdown.png",
+      "location": [
+        -768.2,
+        -471.5,
+        6.35
+      ],
+      "target": [
+        -762.5,
+        -474.8,
+        2.2
+      ]
+    },
+    {
+      "name": "cut_01_floor1",
+      "file": "renders/cut_01_floor1.png",
+      "z_cut": 2.95
+    },
+    {
+      "name": "cut_02_floor2",
+      "file": "renders/cut_02_floor2.png",
+      "z_cut": 7.35
+    }
+  ]
+}

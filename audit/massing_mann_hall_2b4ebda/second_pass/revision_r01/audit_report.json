@@ -1,0 +1,73 @@
+{
+  "asset_id": "massing_mann_hall_2b4ebda",
+  "blend_bytes": 2361738,
+  "sha256": "f3e306073fe90dc1af517ad5e65ce442a070b47c766efb676dcefa164b3d3d3c",
+  "scene_name": "Building_massing_mann_hall_2b4ebda",
+  "top_collections": [
+    "Asset_massing_mann_hall_2b4ebda"
+  ],
+  "root_name": "AssetRoot_massing_mann_hall_2b4ebda",
+  "unparented_count": 0,
+  "bounds_min": [
+    -779.7341,
+    -519.2284,
+    0.0026
+  ],
+  "bounds_max": [
+    -746.2299,
+    -455.9673,
+    15.4564
+  ],
+  "mesh_count": 6,
+  "light_count": 22,
+  "total_verts": 72464,
+  "total_polys": 56068,
+  "total_tris": 125260,
+  "total_shells": 4917,
+  "materials_count": 51,
+  "images_count": 8,
+  "sat_4mm": {
+    "total": 0,
+    "same": 0,
+    "opp": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "total": 0,
+    "same": 0,
+    "opp": 0,
+    "samples": []
+  },
+  "bfs_18mm": {
+    "floating_count": 0,
+    "total_shells": 4917,
+    "samples": []
+  },
+  "bfs_25mm": {
+    "floating_count": 0,
+    "total_shells": 4917,
+    "samples": []
+  },
+  "non_manifold_edges": 0,
+  "inverted_shells": 0,
+  "smooth_gt65": 0,
+  "mirrored_img_uvs": 0,
+  "sky_leaks": [],
+  "stair_headrooms": {
+    "NW_Fl1_low": 8.75,
+    "NW_Fl1_mid": 7.64,
+    "NW_Landing": 6.88,
+    "NW_Fl2_mid": 7.954,
+    "SW_Fl1_mid": 3.11,
+    "SW_Landing": 6.86,
+    "SW_Fl2_mid": 6.992
+  },
+  "stair_headroom_min": 3.11,
+  "flat_2node_materials": [],
+  "wave_wood_shaders": [],
+  "obj_coord_tex_brick": [],
+  "unpacked_images": [],
+  "non_portable_images": [],
+  "camera_visible_lights": [],
+  "ALL_GATES_PASS": true
+}
