@@ -1,0 +1,140 @@
+{
+  "count": 27,
+  "files": [
+    {
+      "file": "esri_z19_wslr.jpg",
+      "bytes": 505007,
+      "sha256": "441b233192c337b3452d90dac60460356c903681cccf0c5e436736c146b9c72b"
+    },
+    {
+      "file": "esri_z20_wslr.jpg",
+      "bytes": 360448,
+      "sha256": "243e2da15afd93ca59b1f957337fbe07db4fa1ccbee38219d168524a4bb62fc9"
+    },
+    {
+      "file": "esri_z20_wslr_overlay.jpg",
+      "bytes": 367736,
+      "sha256": "5537720505bfb7681804fc02e4a64f4ab1f7b3751d5de9fa2c3019d23de45ee8"
+    },
+    {
+      "file": "gsv_metadata.json",
+      "bytes": 2039,
+      "sha256": "59bb0d95ae66b306b2ce0f85955a173a12a66f832207c3371171d432bd577b91"
+    },
+    {
+      "file": "indiana_ortho_6in_wslr.jpg",
+      "bytes": 119739,
+      "sha256": "f44bdbfd11936b65166235c2885b93c8ca297e87d1904e40a738b71b7e48ef05"
+    },
+    {
+      "file": "indiana_ortho_6in_wslr_overlay.jpg",
+      "bytes": 205508,
+      "sha256": "46a5369290a39aee39be243a7a3921b5d3ac2babbdc40e66ec19feca5373ef77"
+    },
+    {
+      "file": "ndhm_heights_wslr_2018.json",
+      "bytes": 731,
+      "sha256": "3af63978dc2c8e9b35141ad1b61e5f817c68ad4d2746b59b8141b4f5a4f4b974"
+    },
+    {
+      "file": "ndhm_wslr_heatmap.png",
+      "bytes": 16325,
+      "sha256": "d5502cbaae1ea81bcd2e3d2c7590c652a6756d8b79c2ec4b200b666e74a90084"
+    },
+    {
+      "file": "purdue_gis_fid84_wgs84.json",
+      "bytes": 16834,
+      "sha256": "1ad427ce1669199fc49dca2aa67f15db8005e5694fdd4a4358af9efa608b0c84"
+    },
+    {
+      "file": "purdue_whistler_greenhouse_2015.jpg",
+      "bytes": 334576,
+      "sha256": "20f4da6bf15d74691137b45b6a51e9dd33649837ca84602ceea6ace6fea4ebc8"
+    },
+    {
+      "file": "sv_01_univ_nw_wide.jpg",
+      "bytes": 178661,
+      "sha256": "555b20a439123afc157b1186b95b5655074e68dc3a4e026e13ee9795b14472c2"
+    },
+    {
+      "file": "sv_01_univ_nw_zoom.jpg",
+      "bytes": 151451,
+      "sha256": "2e50ffc33b1c80fa6f12bcff903aabca78a5785763179ea62a9c4d9ddb1f1a51"
+    },
+    {
+      "file": "sv_02_univ_north_wide.jpg",
+      "bytes": 197010,
+      "sha256": "a83c24c0f06eb7ab0630a0b5805a00245298fb0bfe875237e6d21a6354bf3156"
+    },
+    {
+      "file": "sv_02_univ_north_zoom.jpg",
+      "bytes": 165275,
+      "sha256": "ab75e1a6be9c0f57f0cd8a565b1bb5bc853c08f619abe216171452d38bca9496"
+    },
+    {
+      "file": "sv_03_univ_center_wide.jpg",
+      "bytes": 219467,
+      "sha256": "6eb7ff7e1f5c7bdaa513919c5ed2f0e98677469fa12edad648652137388a6221"
+    },
+    {
+      "file": "sv_03_univ_center_zoom.jpg",
+      "bytes": 168329,
+      "sha256": "dffecb38fdb277247f2a07143232a8c4fdfd61b7cbcae4f5d9bdafdeff1b3521"
+    },
+    {
+      "file": "sv_04_univ_south_wide.jpg",
+      "bytes": 225467,
+      "sha256": "e0c7b65d24efcccb91adad73102dd1f909f7b8086fa4ee00cd1969922c79d09b"
+    },
+    {
+      "file": "sv_04_univ_south_zoom.jpg",
+      "bytes": 168353,
+      "sha256": "a9a3cca1e67f13fc5660760347d2a784b5f6f978169f33418cd6aa69ff20d356"
+    },
+    {
+      "file": "sv_05_univ_sw_wide.jpg",
+      "bytes": 130927,
+      "sha256": "de17f45c31a2c74cf5e06df71b16a4f10a306048456d78ae94f4e2ff3b26d194"
+    },
+    {
+      "file": "sv_05_univ_sw_zoom.jpg",
+      "bytes": 149773,
+      "sha256": "b22b9e6c4fbe5804344d3c5af60e6cbdd0b158e6df367d9e1e468d67721f4282"
+    },
+    {
+      "file": "sv_06_south_se_wide.jpg",
+      "bytes": 206407,
+      "sha256": "55b1f4a0fd2db2189713c99201a6d2a955bbf7d105f90c9d731e19f1a40aa82d"
+    },
+    {
+      "file": "sv_06_south_se_zoom.jpg",
+      "bytes": 215454,
+      "sha256": "d32821ff00444c85275323dbb9af7783cd51a2ea2db4fcbe8f78ab69eaf6fd48"
+    },
+    {
+      "file": "sv_07_agmall_se_wide.jpg",
+      "bytes": 254103,
+      "sha256": "afe2ce7d41802d12c694fbf4a924fd0912ca068d5244cc786cf6393c2f4e6de8"
+    },
+    {
+      "file": "sv_07_agmall_se_zoom.jpg",
+      "bytes": 192977,
+      "sha256": "da18ccf6c61e54273a754c1942049f60400a5130e89f7d212910d1ef0164c242"
+    },
+    {
+      "file": "sv_08_agmall_ne_wide.jpg",
+      "bytes": 210486,
+      "sha256": "428f77ab03c640eec24e31f1f1a77bd6f495888dc979be970c337459cf6fa4cf"
+    },
+    {
+      "file": "sv_08_agmall_ne_zoom.jpg",
+      "bytes": 211110,
+      "sha256": "000ac5ef02f90d75830affb7901e0e85d172283fb096192536616462321d0537"
+    },
+    {
+      "file": "wslr_footprint_local.json",
+      "bytes": 1791,
+      "sha256": "d24e2600cfbfdc3489af12be9e6a9b2b05d819c112bda2544ccad06f78ba7adc"
+    }
+  ]
+}
