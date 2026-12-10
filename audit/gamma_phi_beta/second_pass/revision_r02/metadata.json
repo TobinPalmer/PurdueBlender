@@ -1,0 +1,94 @@
+{
+  "building_id": "gamma_phi_beta",
+  "registry_id": "R212",
+  "revision": "revision_r02",
+  "asset_file": "modular/buildings/gamma_phi_beta.blend",
+  "asset_sha256": "b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94",
+  "asset_bytes": 3845838,
+  "bounds_local": {
+    "x": [
+      -17.2514,
+      17.2552
+    ],
+    "y": [
+      -21.053,
+      21.7854
+    ],
+    "z": [
+      -0.32,
+      12.58
+    ]
+  },
+  "object_counts": {
+    "total": 69,
+    "meshes": 15,
+    "lights": 53
+  },
+  "geometry": {
+    "verts": 122756,
+    "polys": 99256,
+    "components": 10877
+  },
+  "gates": {
+    "massing_leaks": 0,
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "wave_wood_shaders": 0,
+    "frosted_glass_materials": [
+      "Mat_Glass_Frosted"
+    ],
+    "frosted_glass_panes": 8,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 12,
+    "non_manifold_edges": 0,
+    "inverted_closed_shells": 0,
+    "mirrored_art_faces": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "glass_panes_checked": 228,
+    "blocked_glazing": 0
+  },
+  "renders_exterior": [
+    "ext_01_nnw_front_hero.png",
+    "ext_02_archival_1979_angle.png",
+    "ext_03_nnw_entry_shrubs_fixed.png",
+    "ext_04_ene_long_elevation.png",
+    "ext_05_sse_parking_oblique.png",
+    "ext_06_wsw_long_elevation.png",
+    "ext_07_aerial_roof_hero.png",
+    "ext_08_nnw_signage_canopy.png",
+    "ext_09_wsw_frosted_bath_windows.png"
+  ],
+  "renders_interior": [
+    "int_01_1f_entry_foyer.png",
+    "int_02_1f_formal_lounge_hearth.png",
+    "int_03_1f_piano_conservatory.png",
+    "int_04_1f_wisteria_dining_hall.png",
+    "int_05_1f_commercial_kitchen_fixed.png",
+    "int_06_1f_kitchen_sink_range.png",
+    "int_07_1f_study_library_lamps.png",
+    "int_08_1f_director_suite_nightstands.png",
+    "int_09_2f_corridor_plaques.png",
+    "int_10_2f_bedroom_marimekko.png",
+    "int_11_2f_communal_spa_bath.png",
+    "int_12_nnw_stairwell_tower.png",
+    "int_13_2f_spa_bath_frosted_stalls.png",
+    "int_14_1f_director_bath_door_wardrobe.png",
+    "int_cut_01_floor1.png",
+    "int_cut_02_floor2.png",
+    "int_cut_03_floor3.png"
+  ]
+}

@@ -151,6 +151,81 @@ class GeomBuilder:
         for fv in faces:
             self._add_face_uv(fv, mat_idx)
 
+    def add_beveled_local_box(self, cu, cv, cz, du, dv, dz, yaw_rad, mat_idx, bevel=0.024, segs=2, smooth=True):
+        """Plush beveled cushion/arm/mattress box in UVZ space (eliminates sharp 90-deg boxy furniture edges!)."""
+        hu, hv, hz = abs(du) * 0.5, abs(dv) * 0.5, abs(dz) * 0.5
+        b = min(bevel, hu * 0.35, hv * 0.35, hz * 0.35)
+        if b < 0.002:
+            self.add_local_box(cu, cv, cz, du, dv, dz, yaw_rad, mat_idx)
+            return
+        # Build clean small local bmesh, bevel edges, transform to world UVZ, merge into self.bm
+        tbm = bmesh.new()
+        bmesh.ops.create_cube(tbm, size=1.0)
+        for v in tbm.verts:
+            v.co.x *= (2.0 * hu)
+            v.co.y *= (2.0 * hv)
+            v.co.z *= (2.0 * hz)
+        bmesh.ops.bevel(tbm, geom=list(tbm.edges), offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        vmap = {}
+        for v in tbm.verts:
+            u = cu + v.co.x * cy - v.co.y * sy
+            vv = cv + v.co.x * sy + v.co.y * cy
+            vmap[v] = self.bm.verts.new(uvz(u, vv, cz + v.co.z))
+        for f in tbm.faces:
+            self._add_face_uv([vmap[v] for v in f.verts], mat_idx, smooth=smooth)
+        tbm.free()
+
+    def add_pitched_leaf(self, cu, cv, cz, length, width, thick, yaw_rad, pitch_rad, mat_idx):
+        """3D pitched diamond-tapered botanical leaf blade (zero horizontal coplanar top/bottom faces!)."""
+        hl, hw, ht = length * 0.5, width * 0.5, thick * 0.5
+        cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        # 6-vertex diamond leaf bipyramid in local (x=along blade, y=width, z=thickness):
+        # stem base (-hl), tip (+hl), left/right mid-blade, top/bottom mid-rib -> 8 crisp triangular botanical facets!
+        loc_pts = [
+            (-hl, 0.0, 0.0),      # 0: stem base
+            (hl, 0.0, 0.0),       # 1: pointed leaf tip
+            (-hl * 0.15, -hw, 0.0),  # 2: right lobe
+            (-hl * 0.15, hw, 0.0),   # 3: left lobe
+            (-hl * 0.15, 0.0, ht),   # 4: upper midrib
+            (-hl * 0.15, 0.0, -ht),  # 5: lower midrib
+        ]
+        vs = []
+        for lx, ly, lz in loc_pts:
+            # Pitch around local Y first, then yaw around Z
+            px = lx * cp - lz * sp
+            pz = lx * sp + lz * cp
+            u = cu + px * cy - ly * sy
+            v = cv + px * sy + ly * cy
+            vs.append(self.bm.verts.new(uvz(u, v, cz + pz)))
+        # 8 outward CCW triangular faces (verified positive volume!)
+        tris = [
+            (vs[0], vs[2], vs[4]), (vs[2], vs[1], vs[4]),
+            (vs[1], vs[3], vs[4]), (vs[3], vs[0], vs[4]),
+            (vs[2], vs[0], vs[5]), (vs[1], vs[2], vs[5]),
+            (vs[3], vs[1], vs[5]), (vs[0], vs[3], vs[5]),
+        ]
+        for fv in tris:
+            self._add_face_uv(fv, mat_idx)
+
+    def add_ruffled_bloom(self, cu, cv, cz, rad, h, mat_idx, segs=10, rot_off=0.0):
+        """Single unified sculpted ruffled carnation/hydrangea blossom cup (1 watertight shell, 0 overlapping petals!)."""
+        v_bot = self.bm.verts.new(uvz(cu, cv, cz))
+        v_top = self.bm.verts.new(uvz(cu, cv, cz + h * 0.72))  # recessed ruffled center
+        r_mid, r_rim = [], []
+        for i in range(segs):
+            a = rot_off + 2.0 * math.pi * i / segs
+            ruff = 1.0 + (0.24 if i % 2 == 0 else -0.14)
+            ca, sa = math.cos(a), math.sin(a)
+            r_mid.append(self.bm.verts.new(uvz(cu + rad * 0.68 * ca, cv + rad * 0.68 * sa, cz + h * 0.38)))
+            r_rim.append(self.bm.verts.new(uvz(cu + rad * ruff * ca, cv + rad * ruff * sa, cz + h * (0.95 if i % 2 == 0 else 0.78))))
+        for i in range(segs):
+            j = (i + 1) % segs
+            self._add_face_uv((v_bot, r_mid[j], r_mid[i]), mat_idx)
+            self._add_face_uv((r_mid[i], r_mid[j], r_rim[j], r_rim[i]), mat_idx)
+            self._add_face_uv((r_rim[i], r_rim[j], v_top), mat_idx)
+
     def add_box_z_split(self, u0, u1, v0, v1, z0, z1, z_cuts, mat_idx):
         """Split a tall wall/cabinet box into flush Z slices so rotated wall fixtures never get trapped inside a huge AABB."""
         cuts = sorted(set([z0, z1] + [z for z in z_cuts if z0 + 0.005 < z < z1 - 0.005]))
@@ -191,6 +266,81 @@ class GeomBuilder:
         ]
         for fv in faces:
             self._add_face_uv(fv, mat_idx)
+
+    def add_beveled_local_box(self, cu, cv, cz, du, dv, dz, yaw_rad, mat_idx, bevel=0.024, segs=2, smooth=True):
+        """Plush beveled cushion/arm/mattress box in UVZ space (eliminates sharp 90-deg boxy furniture edges!)."""
+        hu, hv, hz = abs(du) * 0.5, abs(dv) * 0.5, abs(dz) * 0.5
+        b = min(bevel, hu * 0.35, hv * 0.35, hz * 0.35)
+        if b < 0.002:
+            self.add_local_box(cu, cv, cz, du, dv, dz, yaw_rad, mat_idx)
+            return
+        # Build clean small local bmesh, bevel edges, transform to world UVZ, merge into self.bm
+        tbm = bmesh.new()
+        bmesh.ops.create_cube(tbm, size=1.0)
+        for v in tbm.verts:
+            v.co.x *= (2.0 * hu)
+            v.co.y *= (2.0 * hv)
+            v.co.z *= (2.0 * hz)
+        bmesh.ops.bevel(tbm, geom=list(tbm.edges), offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        vmap = {}
+        for v in tbm.verts:
+            u = cu + v.co.x * cy - v.co.y * sy
+            vv = cv + v.co.x * sy + v.co.y * cy
+            vmap[v] = self.bm.verts.new(uvz(u, vv, cz + v.co.z))
+        for f in tbm.faces:
+            self._add_face_uv([vmap[v] for v in f.verts], mat_idx, smooth=smooth)
+        tbm.free()
+
+    def add_pitched_leaf(self, cu, cv, cz, length, width, thick, yaw_rad, pitch_rad, mat_idx):
+        """3D pitched diamond-tapered botanical leaf blade (zero horizontal coplanar top/bottom faces!)."""
+        hl, hw, ht = length * 0.5, width * 0.5, thick * 0.5
+        cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        # 6-vertex diamond leaf bipyramid in local (x=along blade, y=width, z=thickness):
+        # stem base (-hl), tip (+hl), left/right mid-blade, top/bottom mid-rib -> 8 crisp triangular botanical facets!
+        loc_pts = [
+            (-hl, 0.0, 0.0),      # 0: stem base
+            (hl, 0.0, 0.0),       # 1: pointed leaf tip
+            (-hl * 0.15, -hw, 0.0),  # 2: right lobe
+            (-hl * 0.15, hw, 0.0),   # 3: left lobe
+            (-hl * 0.15, 0.0, ht),   # 4: upper midrib
+            (-hl * 0.15, 0.0, -ht),  # 5: lower midrib
+        ]
+        vs = []
+        for lx, ly, lz in loc_pts:
+            # Pitch around local Y first, then yaw around Z
+            px = lx * cp - lz * sp
+            pz = lx * sp + lz * cp
+            u = cu + px * cy - ly * sy
+            v = cv + px * sy + ly * cy
+            vs.append(self.bm.verts.new(uvz(u, v, cz + pz)))
+        # 8 outward CCW triangular faces (verified positive volume!)
+        tris = [
+            (vs[0], vs[2], vs[4]), (vs[2], vs[1], vs[4]),
+            (vs[1], vs[3], vs[4]), (vs[3], vs[0], vs[4]),
+            (vs[2], vs[0], vs[5]), (vs[1], vs[2], vs[5]),
+            (vs[3], vs[1], vs[5]), (vs[0], vs[3], vs[5]),
+        ]
+        for fv in tris:
+            self._add_face_uv(fv, mat_idx)
+
+    def add_ruffled_bloom(self, cu, cv, cz, rad, h, mat_idx, segs=10, rot_off=0.0):
+        """Single unified sculpted ruffled carnation/hydrangea blossom cup (1 watertight shell, 0 overlapping petals!)."""
+        v_bot = self.bm.verts.new(uvz(cu, cv, cz))
+        v_top = self.bm.verts.new(uvz(cu, cv, cz + h * 0.72))  # recessed ruffled center
+        r_mid, r_rim = [], []
+        for i in range(segs):
+            a = rot_off + 2.0 * math.pi * i / segs
+            ruff = 1.0 + (0.24 if i % 2 == 0 else -0.14)
+            ca, sa = math.cos(a), math.sin(a)
+            r_mid.append(self.bm.verts.new(uvz(cu + rad * 0.68 * ca, cv + rad * 0.68 * sa, cz + h * 0.38)))
+            r_rim.append(self.bm.verts.new(uvz(cu + rad * ruff * ca, cv + rad * ruff * sa, cz + h * (0.95 if i % 2 == 0 else 0.78))))
+        for i in range(segs):
+            j = (i + 1) % segs
+            self._add_face_uv((v_bot, r_mid[j], r_mid[i]), mat_idx)
+            self._add_face_uv((r_mid[i], r_mid[j], r_rim[j], r_rim[i]), mat_idx)
+            self._add_face_uv((r_rim[i], r_rim[j], v_top), mat_idx)
 
     def add_cyl_z(self, cu, cv, z0, z1, r0, r1=None, segs=12, mat_idx=0):
         if r1 is None:
@@ -335,6 +485,81 @@ class GeomBuilder:
         ]
         for fv in faces:
             self._add_face_uv(fv, mat_idx)
+
+    def add_beveled_local_box(self, cu, cv, cz, du, dv, dz, yaw_rad, mat_idx, bevel=0.024, segs=2, smooth=True):
+        """Plush beveled cushion/arm/mattress box in UVZ space (eliminates sharp 90-deg boxy furniture edges!)."""
+        hu, hv, hz = abs(du) * 0.5, abs(dv) * 0.5, abs(dz) * 0.5
+        b = min(bevel, hu * 0.35, hv * 0.35, hz * 0.35)
+        if b < 0.002:
+            self.add_local_box(cu, cv, cz, du, dv, dz, yaw_rad, mat_idx)
+            return
+        # Build clean small local bmesh, bevel edges, transform to world UVZ, merge into self.bm
+        tbm = bmesh.new()
+        bmesh.ops.create_cube(tbm, size=1.0)
+        for v in tbm.verts:
+            v.co.x *= (2.0 * hu)
+            v.co.y *= (2.0 * hv)
+            v.co.z *= (2.0 * hz)
+        bmesh.ops.bevel(tbm, geom=list(tbm.edges), offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        vmap = {}
+        for v in tbm.verts:
+            u = cu + v.co.x * cy - v.co.y * sy
+            vv = cv + v.co.x * sy + v.co.y * cy
+            vmap[v] = self.bm.verts.new(uvz(u, vv, cz + v.co.z))
+        for f in tbm.faces:
+            self._add_face_uv([vmap[v] for v in f.verts], mat_idx, smooth=smooth)
+        tbm.free()
+
+    def add_pitched_leaf(self, cu, cv, cz, length, width, thick, yaw_rad, pitch_rad, mat_idx):
+        """3D pitched diamond-tapered botanical leaf blade (zero horizontal coplanar top/bottom faces!)."""
+        hl, hw, ht = length * 0.5, width * 0.5, thick * 0.5
+        cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
+        cy, sy = math.cos(yaw_rad), math.sin(yaw_rad)
+        # 6-vertex diamond leaf bipyramid in local (x=along blade, y=width, z=thickness):
+        # stem base (-hl), tip (+hl), left/right mid-blade, top/bottom mid-rib -> 8 crisp triangular botanical facets!
+        loc_pts = [
+            (-hl, 0.0, 0.0),      # 0: stem base
+            (hl, 0.0, 0.0),       # 1: pointed leaf tip
+            (-hl * 0.15, -hw, 0.0),  # 2: right lobe
+            (-hl * 0.15, hw, 0.0),   # 3: left lobe
+            (-hl * 0.15, 0.0, ht),   # 4: upper midrib
+            (-hl * 0.15, 0.0, -ht),  # 5: lower midrib
+        ]
+        vs = []
+        for lx, ly, lz in loc_pts:
+            # Pitch around local Y first, then yaw around Z
+            px = lx * cp - lz * sp
+            pz = lx * sp + lz * cp
+            u = cu + px * cy - ly * sy
+            v = cv + px * sy + ly * cy
+            vs.append(self.bm.verts.new(uvz(u, v, cz + pz)))
+        # 8 outward CCW triangular faces (verified positive volume!)
+        tris = [
+            (vs[0], vs[2], vs[4]), (vs[2], vs[1], vs[4]),
+            (vs[1], vs[3], vs[4]), (vs[3], vs[0], vs[4]),
+            (vs[2], vs[0], vs[5]), (vs[1], vs[2], vs[5]),
+            (vs[3], vs[1], vs[5]), (vs[0], vs[3], vs[5]),
+        ]
+        for fv in tris:
+            self._add_face_uv(fv, mat_idx)
+
+    def add_ruffled_bloom(self, cu, cv, cz, rad, h, mat_idx, segs=10, rot_off=0.0):
+        """Single unified sculpted ruffled carnation/hydrangea blossom cup (1 watertight shell, 0 overlapping petals!)."""
+        v_bot = self.bm.verts.new(uvz(cu, cv, cz))
+        v_top = self.bm.verts.new(uvz(cu, cv, cz + h * 0.72))  # recessed ruffled center
+        r_mid, r_rim = [], []
+        for i in range(segs):
+            a = rot_off + 2.0 * math.pi * i / segs
+            ruff = 1.0 + (0.24 if i % 2 == 0 else -0.14)
+            ca, sa = math.cos(a), math.sin(a)
+            r_mid.append(self.bm.verts.new(uvz(cu + rad * 0.68 * ca, cv + rad * 0.68 * sa, cz + h * 0.38)))
+            r_rim.append(self.bm.verts.new(uvz(cu + rad * ruff * ca, cv + rad * ruff * sa, cz + h * (0.95 if i % 2 == 0 else 0.78))))
+        for i in range(segs):
+            j = (i + 1) % segs
+            self._add_face_uv((v_bot, r_mid[j], r_mid[i]), mat_idx)
+            self._add_face_uv((r_mid[i], r_mid[j], r_rim[j], r_rim[i]), mat_idx)
+            self._add_face_uv((r_rim[i], r_rim[j], v_top), mat_idx)
 
     def add_tilted_curved_lid(self, pts_uv, hinge_v, z_hinge, thickness, tilt_rad, mat_idx):
         """Curved S-shaped baby grand piano lid hinged cleanly at v=hinge_v and tilted open by tilt_rad toward +V."""
@@ -556,28 +781,30 @@ def build_materials():
         links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
         bsdf.inputs["Roughness"].default_value = rough
 
-    def add_wood_mat(name, col_a, col_b, rough=0.38, scale=18.0, bump_str=0.035):
+    def add_wood_mat(name, col_a, col_b, rough=0.40, scale=6.0, bump_str=0.025):
+        """Fine natural joinery wood grain using stretched anisotropic Noise (ZERO harsh TEX_WAVE zebra stripes!)."""
         m, nodes, links, bsdf = _new_mat(name)
         m.diffuse_color = (*col_a, 1.0)
         tc = nodes.new("ShaderNodeTexCoord")
-        wave = nodes.new("ShaderNodeTexWave")
-        wave.wave_type = "BANDS"
-        wave.bands_direction = "X"
-        wave.inputs["Scale"].default_value = scale
-        wave.inputs["Distortion"].default_value = 1.6
-        wave.inputs["Detail"].default_value = 3.0
+        mp = nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1.5, 14.0, 14.0)
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = scale
+        noise.inputs["Detail"].default_value = 6.0
+        noise.inputs["Roughness"].default_value = 0.55
         ramp = nodes.new("ShaderNodeValToRGB")
-        ramp.color_ramp.elements[0].position = 0.20
+        ramp.color_ramp.elements[0].position = 0.25
         ramp.color_ramp.elements[0].color = (*col_a, 1.0)
-        ramp.color_ramp.elements[1].position = 0.82
+        ramp.color_ramp.elements[1].position = 0.78
         ramp.color_ramp.elements[1].color = (*col_b, 1.0)
         bump = nodes.new("ShaderNodeBump")
         bump.inputs["Strength"].default_value = bump_str
-        bump.inputs["Distance"].default_value = 0.006
-        links.new(tc.outputs["UV"], wave.inputs["Vector"])
-        links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+        bump.inputs["Distance"].default_value = 0.004
+        links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        links.new(mp.outputs["Vector"], noise.inputs["Vector"])
+        links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
         links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-        links.new(wave.outputs["Fac"], bump.inputs["Height"])
+        links.new(noise.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
         bsdf.inputs["Roughness"].default_value = rough
 
@@ -601,37 +828,40 @@ def build_materials():
         links.new(map_r.outputs["Result"], bsdf.inputs["Roughness"])
         bsdf.inputs["Metallic"].default_value = metal
 
-    # Exterior palette (verified from panhellenic_gpb_2026.png + Fall 1979 Crescent + aerials)
-    add_noise_mat("Mat_Ext_BronzeSteel", (0.14, 0.085, 0.058), (0.19, 0.118, 0.082), rough=0.36, metal=0.38, scale=22.0, bump_str=0.05)
-    add_noise_mat("Mat_Ext_BronzeRib", (0.11, 0.068, 0.046), (0.16, 0.098, 0.068), rough=0.32, metal=0.46, scale=26.0, bump_str=0.04)
-    add_brick_mat("Mat_Ext_DarkBrick", (0.13, 0.078, 0.054), (0.19, 0.115, 0.080), (0.09, 0.072, 0.060), scale=4.2, rough=0.76, bump_str=0.20)
+    # Exterior palette (deep rich espresso/chocolate-bronze verified from panhellenic_gpb_2026.png & Fall 1979 Crescent!)
+    add_noise_mat("Mat_Ext_BronzeSteel", (0.044, 0.025, 0.016), (0.072, 0.042, 0.027), rough=0.40, metal=0.28, scale=22.0, bump_str=0.05)
+    add_noise_mat("Mat_Ext_BronzeRib", (0.032, 0.018, 0.012), (0.054, 0.031, 0.020), rough=0.36, metal=0.34, scale=26.0, bump_str=0.04)
+    add_brick_mat("Mat_Ext_DarkBrick", (0.052, 0.028, 0.019), (0.084, 0.046, 0.031), (0.034, 0.026, 0.021), scale=4.2, rough=0.78, bump_str=0.22)
     add_noise_mat("Mat_Ext_SilverFascia", (0.66, 0.69, 0.72), (0.76, 0.79, 0.81), rough=0.28, metal=0.78, scale=28.0, bump_str=0.04)
     add_noise_mat("Mat_Ext_SilverRoof", (0.60, 0.63, 0.66), (0.70, 0.73, 0.76), rough=0.34, metal=0.68, scale=18.0, bump_str=0.05)
-    add_noise_mat("Mat_Ext_DarkBronzeMetal", (0.055, 0.045, 0.038), (0.09, 0.075, 0.064), rough=0.30, metal=0.74, scale=24.0, bump_str=0.03)
+    add_noise_mat("Mat_Ext_DarkBronzeMetal", (0.038, 0.030, 0.025), (0.068, 0.056, 0.046), rough=0.30, metal=0.72, scale=24.0, bump_str=0.03)
     add_noise_mat("Mat_Ext_CreamTrim", (0.82, 0.78, 0.71), (0.89, 0.85, 0.79), rough=0.50, metal=0.0, scale=16.0, bump_str=0.04)
     add_noise_mat("Mat_Ext_Concrete", (0.48, 0.46, 0.43), (0.58, 0.56, 0.52), rough=0.82, metal=0.0, scale=12.0, bump_str=0.12)
-    add_wood_mat("Mat_Ext_CarvedWalnut", (0.18, 0.088, 0.042), (0.28, 0.145, 0.074), rough=0.36, scale=9.0, bump_str=0.08)
+    add_wood_mat("Mat_Ext_CarvedWalnut", (0.14, 0.070, 0.034), (0.20, 0.105, 0.054), rough=0.36, scale=7.0, bump_str=0.04)
     add_noise_mat("Mat_Ext_GoldLetters", (0.76, 0.58, 0.24), (0.88, 0.72, 0.34), rough=0.22, metal=0.92, scale=30.0, bump_str=0.02)
     add_noise_mat("Mat_Glass_Arch", (0.82, 0.89, 0.94), (0.88, 0.93, 0.97), rough=0.04, metal=0.0, scale=12.0, bump_str=0.0, trans=0.88, ior=1.50)
-    add_noise_mat("Mat_Ext_Mulch", (0.10, 0.068, 0.046), (0.16, 0.108, 0.072), rough=0.92, scale=28.0, bump_str=0.22)
-    add_noise_mat("Mat_Ext_ShrubDark", (0.055, 0.145, 0.062), (0.095, 0.215, 0.092), rough=0.72, scale=26.0, bump_str=0.16)
-    add_noise_mat("Mat_Ext_ShrubMid", (0.088, 0.21, 0.085), (0.145, 0.29, 0.12), rough=0.68, scale=24.0, bump_str=0.14)
-    add_noise_mat("Mat_Ext_PinkCarnation", (0.82, 0.34, 0.48), (0.94, 0.54, 0.66), rough=0.58, scale=34.0, bump_str=0.10)
-    add_noise_mat("Mat_Ext_WhiteHydrangea", (0.86, 0.84, 0.80), (0.95, 0.93, 0.90), rough=0.60, scale=32.0, bump_str=0.10)
+    # Genuine milky acid-etched frosted privacy glass for 2F & 3F Communal Spa Bath exterior windows (F03!)
+    add_noise_mat("Mat_Glass_Frosted", (0.84, 0.88, 0.90), (0.92, 0.94, 0.96), rough=0.52, metal=0.0, scale=65.0, bump_str=0.06, trans=0.74, ior=1.50)
+    add_noise_mat("Mat_Ext_Mulch", (0.075, 0.048, 0.032), (0.12, 0.078, 0.052), rough=0.94, scale=28.0, bump_str=0.24)
+    add_noise_mat("Mat_Ext_ShrubDark", (0.036, 0.105, 0.042), (0.068, 0.165, 0.066), rough=0.88, scale=32.0, bump_str=0.20)
+    add_noise_mat("Mat_Ext_ShrubMid", (0.062, 0.155, 0.058), (0.105, 0.225, 0.088), rough=0.86, scale=30.0, bump_str=0.18)
+    add_noise_mat("Mat_Ext_PinkCarnation", (0.78, 0.28, 0.44), (0.92, 0.48, 0.62), rough=0.72, scale=34.0, bump_str=0.12)
+    add_noise_mat("Mat_Ext_WhiteHydrangea", (0.85, 0.83, 0.79), (0.94, 0.92, 0.88), rough=0.74, scale=32.0, bump_str=0.12)
     add_noise_mat("Mat_Ext_HVAC", (0.32, 0.34, 0.36), (0.42, 0.44, 0.46), rough=0.46, metal=0.52, scale=16.0, bump_str=0.06)
 
-    # Interior architectural & furnishing materials
+    # Interior architectural & furnishing materials (silky natural wood grain, zero zebra stripes!)
     add_noise_mat("Mat_Int_PlasterCream", (0.84, 0.80, 0.74), (0.89, 0.86, 0.80), rough=0.78, scale=18.0, bump_str=0.03)
     add_noise_mat("Mat_Int_PlasterBlush", (0.86, 0.78, 0.74), (0.91, 0.84, 0.80), rough=0.76, scale=18.0, bump_str=0.03)
     add_noise_mat("Mat_Int_PlasterSage", (0.76, 0.80, 0.74), (0.82, 0.86, 0.80), rough=0.76, scale=18.0, bump_str=0.03)
     add_noise_mat("Mat_Int_CeilingWhite", (0.90, 0.89, 0.86), (0.94, 0.93, 0.91), rough=0.84, scale=14.0, bump_str=0.02)
-    add_wood_mat("Mat_Int_OakFloor", (0.42, 0.28, 0.16), (0.54, 0.38, 0.23), rough=0.38, scale=10.0, bump_str=0.05)
+    add_wood_mat("Mat_Int_OakFloor", (0.44, 0.31, 0.19), (0.50, 0.36, 0.23), rough=0.38, scale=5.5, bump_str=0.025)
     add_brick_mat("Mat_Int_Travertine", (0.76, 0.71, 0.63), (0.83, 0.78, 0.70), (0.58, 0.54, 0.48), scale=2.2, rough=0.32, bump_str=0.05)
     add_brick_mat("Mat_Int_QuarryTile", (0.46, 0.24, 0.17), (0.54, 0.29, 0.21), (0.32, 0.28, 0.25), scale=4.5, rough=0.52, bump_str=0.08)
     add_brick_mat("Mat_Int_PorcelainHex", (0.82, 0.82, 0.80), (0.88, 0.88, 0.86), (0.62, 0.63, 0.62), scale=7.0, rough=0.34, bump_str=0.06)
     add_brick_mat("Mat_Int_SubwayTile", (0.87, 0.86, 0.83), (0.92, 0.91, 0.89), (0.68, 0.68, 0.66), scale=6.5, rough=0.26, bump_str=0.06)
-    add_wood_mat("Mat_Int_Walnut", (0.19, 0.10, 0.052), (0.29, 0.16, 0.088), rough=0.34, scale=8.0, bump_str=0.05)
-    add_wood_mat("Mat_Int_OakTrim", (0.48, 0.33, 0.19), (0.60, 0.43, 0.26), rough=0.40, scale=9.0, bump_str=0.05)
+    add_wood_mat("Mat_Int_Walnut", (0.20, 0.115, 0.062), (0.26, 0.155, 0.088), rough=0.35, scale=6.0, bump_str=0.025)
+    add_wood_mat("Mat_Int_OakTrim", (0.50, 0.37, 0.23), (0.56, 0.42, 0.27), rough=0.40, scale=6.0, bump_str=0.02)
+    add_noise_mat("Mat_Int_EmeraldGlass", (0.04, 0.34, 0.14), (0.08, 0.48, 0.22), rough=0.14, metal=0.0, scale=18.0, bump_str=0.01, coat=0.55, emit_col=(0.12, 0.65, 0.28), emit_str=0.9)
     add_noise_mat("Mat_Int_WhiteTrim", (0.88, 0.86, 0.82), (0.93, 0.91, 0.88), rough=0.42, scale=16.0, bump_str=0.02)
     add_noise_mat("Mat_Int_MarbleTop", (0.84, 0.82, 0.79), (0.93, 0.91, 0.88), rough=0.18, scale=8.0, bump_str=0.02, coat=0.35)
     add_noise_mat("Mat_Int_Limestone", (0.72, 0.68, 0.60), (0.80, 0.76, 0.68), rough=0.68, scale=10.0, bump_str=0.10)
@@ -734,7 +964,8 @@ def build_wall_segment_with_openings(gb_ext, gb_int, axis, c_outer, c_inner, a0,
                 emit_strip(sa0, sa1, za, zb, False, m_trim)
 
 
-def add_vertical_window_slot(gb_win, gb_trim, axis, c_outer, c_inner, acenter, normal_sign, M, include_l1=True):
+def add_vertical_window_slot(gb_win, gb_trim, axis, c_outer, c_inner, acenter, normal_sign, M,
+                             include_l1=True, frosted_l23=False):
     """Build Drogo G. Panich continuous 2-story recessed vertical window slot (L2 + spandrel + L3) + aligned L1 window."""
     a0, a1 = acenter - WIN_HW, acenter + WIN_HW
     # Outward coordinate increases in direction of normal_sign
@@ -756,13 +987,15 @@ def add_vertical_window_slot(gb_win, gb_trim, axis, c_outer, c_inner, acenter, n
             gb_trim.add_box(pa0, pa1, w0, w1, z0, z1, m_i)
 
     m_frame = M["Mat_Ext_DarkBronzeMetal"]
-    m_glass = M["Mat_Glass_Arch"]
+    m_glass_clear = M["Mat_Glass_Arch"]
+    m_glass_frost = M["Mat_Glass_Frosted"]
     m_spand = M["Mat_Ext_BronzeRib"]
     m_oak = M["Mat_Int_OakTrim"]
     m_lev = M["Mat_Int_Levolor"]
 
-    def build_single_window(z0, z1, add_levolor=False):
+    def build_single_window(z0, z1, add_levolor=False, use_frosted=False):
         fw = 0.055
+        m_gl = m_glass_frost if use_frosted else m_glass_clear
         # Perimeter dark-bronze aluminum frame strictly in outer pocket (d=0.04..0.125, clear of 0.14 interface!)
         box_aw(0.04, 0.125, a0, a0 + fw, z0, z1, m_frame)
         box_aw(0.04, 0.125, a1 - fw, a1, z0, z1, m_frame)
@@ -775,10 +1008,10 @@ def add_vertical_window_slot(gb_win, gb_trim, axis, c_outer, c_inner, acenter, n
         box_aw(0.065, 0.115, acenter - 0.022, acenter + 0.022, z0 + fw, z1 - fw, m_frame)
         box_aw(0.065, 0.115, a0 + fw, acenter - 0.022, zm - 0.018, zm + 0.018, m_frame)
         box_aw(0.065, 0.115, acenter + 0.022, a1 - fw, zm - 0.018, zm + 0.018, m_frame)
-        # 4 clear architectural glass panes (d=0.084..0.096, strictly non-overlapping with mullions!)
+        # 4 architectural glass panes (frosted privacy glass for 2F/3F Communal Spa Baths!)
         for pa0, pa1 in [(a0 + fw, acenter - 0.022), (acenter + 0.022, a1 - fw)]:
             for pz0, pz1 in [(z0 + fw, zm - 0.018), (zm + 0.018, z1 - fw)]:
-                box_aw(0.084, 0.096, pa0, pa1, pz0, pz1, m_glass)
+                box_aw(0.084, 0.096, pa0, pa1, pz0, pz1, m_gl)
         # Interior oak jamb/head reveal liner (d=0.155..T_EXT - 0.008, clear of 0.14 & inner face!)
         box_trim(0.155, T_EXT - 0.008, a0, a0 + 0.035, z0 + 0.015, z1, m_oak)
         box_trim(0.155, T_EXT - 0.008, a1 - 0.035, a1, z0 + 0.015, z1, m_oak)
@@ -796,9 +1029,9 @@ def add_vertical_window_slot(gb_win, gb_trim, axis, c_outer, c_inner, acenter, n
                 box_trim(0.185, 0.215, a0 + 0.045, a1 - 0.045, sz - 0.004, sz + 0.004, m_lev)
 
     if include_l1:
-        build_single_window(W1_Z0, W1_Z1, add_levolor=True)
-    build_single_window(W2_Z0, W2_Z1, add_levolor=True)
-    build_single_window(W3_Z0, W3_Z1, add_levolor=True)
+        build_single_window(W1_Z0, W1_Z1, add_levolor=True, use_frosted=False)
+    build_single_window(W2_Z0, W2_Z1, add_levolor=True, use_frosted=frosted_l23)
+    build_single_window(W3_Z0, W3_Z1, add_levolor=True, use_frosted=frosted_l23)
 
     # Continuous 2-story vertical dark-bronze slot surround (strictly proud of outer face d=-0.032..0.0, starting cleanly at W2_Z0!)
     box_aw(-0.032, 0.0, a0 - 0.042, a0 - 0.008, W2_Z0, W3_Z1 + 0.04, m_frame)
@@ -885,10 +1118,10 @@ def build_exterior_shell_and_roof(col, root, mats, M):
         sse_ops.append((uc - WIN_HW, uc + WIN_HW, W3_Z0, W3_Z1))
     build_wall_segment_with_openings(gb_shell, gb_int_shell, "v", V0, VI0, UI0, UI1, sse_ops, m_brick, m_steel, m_dry, m_oak)
 
-    # --- C. All 18 Continuous 2-Story Vertical Window Slots (+ L1 aligned windows) ---
+    # --- C. All 18 Continuous 2-Story Vertical Window Slots (+ L1 aligned windows; frosted privacy glass on 2F/3F Spa Baths!) ---
     for vc in LONG_WIN_VS:
-        add_vertical_window_slot(gb_win, gb_int_trim, "u", U0, UI0, vc, -1, M, include_l1=True)
-        add_vertical_window_slot(gb_win, gb_int_trim, "u", U1, UI1, vc, +1, M, include_l1=True)
+        add_vertical_window_slot(gb_win, gb_int_trim, "u", U0, UI0, vc, -1, M, include_l1=True, frosted_l23=(abs(vc - 2.50) < 0.1))
+        add_vertical_window_slot(gb_win, gb_int_trim, "u", U1, UI1, vc, +1, M, include_l1=True, frosted_l23=False)
     for uc in NNW_WIN_US:
         add_vertical_window_slot(gb_win, gb_int_trim, "v", V1, VI1, uc, +1, M, include_l1=True)
     for uc in SSE_WIN_US:
@@ -1224,32 +1457,47 @@ def build_exterior_shell_and_roof(col, root, mats, M):
     rng = random.Random(759)
 
     def add_organic_shrub(cu, cv, rad=0.52, h=0.68, flowers=True):
-        # Dark woody base stem seated cleanly on top of mulch bed (Z=0.07 -> 0 coplanar faces at Z=0!)
-        gb_site.add_cyl_z(cu, cv, 0.07, 0.24, 0.07, 0.05, 8, M["Mat_Ext_Mulch"])
-        # Rich lush multi-scale smooth-shaded organic foliage clusters (14 varied leaf mounds, zero tangent overlaps!)
-        for k in range(14):
-            ang = k * 2.39996 + rng.uniform(-0.15, 0.15)
-            ring_frac = math.sqrt((k + 0.5) / 14.0)
-            rr = rad * ring_frac * rng.uniform(0.70, 0.90)
-            sx = cu + rr * math.cos(ang)
-            sy = cv + rr * math.sin(ang)
-            dome_h = h * (0.76 - 0.40 * ring_frac)
-            sz = max(0.20, dome_h + rng.uniform(-0.04, 0.06))
-            rx = rad * rng.uniform(0.24, 0.33)
-            ry = rad * rng.uniform(0.24, 0.33)
-            rz = h * rng.uniform(0.20, 0.28)
-            m_fol = M["Mat_Ext_ShrubDark"] if k % 3 != 0 else M["Mat_Ext_ShrubMid"]
-            gb_site.add_sphere(sx, sy, sz, rx, ry, rz, 10, 7, m_fol, smooth=True)
+        """Grounded multi-stem broadleaf evergreen bush with 3D pitched diamond foliage sprays & sculpted carnation blooms
+        (100% physically anchored to grounded woody trunk -> 0 BFS floating islands, 0 SAT overlaps, 0 sphere bubbles!)."""
+        m_stem = M["Mat_Ext_Mulch"]
+        m_d = M["Mat_Ext_ShrubDark"]
+        m_m = M["Mat_Ext_ShrubMid"]
+        m_pk = M["Mat_Ext_PinkCarnation"]
+        m_wh = M["Mat_Ext_WhiteHydrangea"]
+        # Central woody root crown anchored solidly into mulch bed (Z=0.07..h*0.80)
+        gb_site.add_cyl_z(cu, cv, 0.07, h * 0.80, 0.088, 0.052, 8, m_stem)
+        # 5 distinct-pitch odd-count tiers radiating cleanly from outer trunk wall (r_start inside trunk -> 0 BFS floating,
+        # non-overlapping angular sectors + >=12 deg pitch separation -> 0 same_mat SAT!)
+        tiers = [
+            (0.14, 0.055, 0.96, 9, 10.0, 0.17, 0.10),
+            (0.26, 0.052, 0.88, 7, 23.0, 0.18, 0.10),
+            (0.39, 0.048, 0.76, 7, 37.0, 0.17, 0.095),
+            (0.52, 0.044, 0.60, 5, 53.0, 0.16, 0.09),
+            (h * 0.76, 0.032, 0.44, 3, 73.0, 0.14, 0.08),
+        ]
+        for layer_i, (z_base, r_st, r_sc, n_sprays, pitch_deg, lw, lt) in enumerate(tiers):
+            for k in range(n_sprays):
+                ang = k * (2.0 * math.pi / n_sprays) + layer_i * 0.63
+                ca, sa = math.cos(ang), math.sin(ang)
+                spray_len = rad * r_sc * (0.94 + 0.04 * (k % 3))
+                pitch = math.radians(pitch_deg + (k % 3) * 1.4)
+                # Stem base (-hl) lands cleanly at r_st (inside central trunk) -> physically welded to trunk!
+                mid_r = r_st + spray_len * 0.50 * math.cos(pitch)
+                mid_z = z_base + spray_len * 0.50 * math.sin(pitch)
+                m_fol = m_d if (k + layer_i) % 3 != 0 else m_m
+                gb_site.add_pitched_leaf(cu + mid_r * ca, cv + mid_r * sa, mid_z,
+                                         spray_len, lw, lt, ang, pitch, m_fol)
         if flowers:
-            # Delicate multi-petal pink carnation & white hydrangea floral clusters nestled across foliage crown
-            for k in range(9):
-                ang = k * 2.39996 + 0.7
-                fr = rad * rng.uniform(0.20, 0.72)
+            # Grounded green flower stems rising from Z=0.07 mulch bed into sculpted ruffled pink carnation/hydrangea cups!
+            for k in range(6):
+                ang = k * 1.047 + rng.uniform(-0.14, 0.14)
+                fr = rad * rng.uniform(0.34, 0.58)
                 fx = cu + fr * math.cos(ang)
                 fy = cv + fr * math.sin(ang)
-                fz = h * (0.82 - 0.30 * (fr / rad)) + rng.uniform(-0.04, 0.05)
-                m_fl = M["Mat_Ext_PinkCarnation"] if k % 3 != 0 else M["Mat_Ext_WhiteHydrangea"]
-                gb_site.add_sphere(fx, fy, fz, 0.068, 0.068, 0.055, 8, 6, m_fl, smooth=True)
+                fz_top = h * rng.uniform(0.80, 0.96)
+                gb_site.add_cyl_z(fx, fy, 0.07, fz_top + 0.01, 0.011, 0.008, 6, m_d)
+                m_fl = m_pk if k % 3 != 0 else m_wh
+                gb_site.add_ruffled_bloom(fx, fy, fz_top, 0.068, 0.056, m_fl, segs=10)
 
     # Mulch foundation planting beds cleanly flanking NNW entry, SSE entry, and front/rear corners
     beds = [
@@ -1381,6 +1629,16 @@ def add_partition_with_door(gb, gb_trim, gb_art, axis, c_mid, a0, a1, z_fl, z_cl
             hu = hinge_a + math.cos(ang) * (leaf_w * 0.86)
             hv = c_mid + math.sin(ang) * (leaf_w * 0.86)
             gb_trim.add_local_box(hu, hv, z_fl + 0.98, 0.12, 0.14, 0.032, ang, m_brs)
+            # Raised 6-panel oak trim stiles on BOTH faces of V-wall doors too (F06 Director's Bath & Kitchen doors!)
+            nx_l, ny_l = -math.sin(ang), math.cos(ang)
+            for side_f in (-1.0, 1.0):
+                off_n = side_f * (leaf_t * 0.5 + 0.005)
+                for pfrac in (0.28, 0.72):
+                    for pz0, pz1 in [(0.18, 0.84), (1.06, 1.94)]:
+                        pu = hinge_a + math.cos(ang) * (leaf_w * pfrac) + nx_l * off_n
+                        pv = c_mid + math.sin(ang) * (leaf_w * pfrac) + ny_l * off_n
+                        gb_trim.add_local_box(pu, pv, z_fl + 0.015 + (pz0 + pz1) * 0.5,
+                                              leaf_w * 0.30, 0.010, pz1 - pz0, ang, m_oak)
 
     # Optional Packed-RGBA Numbered Room Plaque (201-210 / 301-310) mounted flush on corridor face beside doorway!
     if plaque_idx is not None:
@@ -1486,10 +1744,11 @@ def build_interior_structure_and_stairs(gb_int, gb_trim, gb_art, col, root, mats
     add_partition_with_door(gb_int, gb_trim, gb_art, "u", 4.62, -9.93, -7.57, Z1_FL, Z1_CL, None, 0, M)          # Back wall of Laundry
     add_partition_with_door(gb_int, gb_trim, gb_art, "u", 4.62, -7.43, -5.07, Z1_FL, Z1_CL, None, 0, M)          # Back wall of Powder Room
     add_partition_with_door(gb_int, gb_trim, gb_art, "v", -10.00, CORR_U1 + HP, 4.62 - HP, Z1_FL, Z1_CL, None, 0, M)
-    add_partition_with_door(gb_int, gb_trim, gb_art, "v", -10.00, 4.62 + HP, UI1, Z1_FL, Z1_CL, None, 0, M)       # Director Suite North wall
-    # House Director En-Suite Bath enclosure (U=1.72..4.66, V=-15.85..-12.30, cleanly non-overlapping corners!)
-    add_partition_with_door(gb_int, gb_trim, gb_art, "v", -12.30, CORR_U1 + HP, 4.73 - HP, Z1_FL, Z1_CL, 3.20, 0.84, M, door_swing_dir=-1)
+    add_partition_with_door(gb_int, gb_trim, gb_art, "v", -10.00, 4.73 + HP, UI1, Z1_FL, Z1_CL, None, 0, M)       # Director Suite North wall (clear of U=4.73!)
+    # House Director En-Suite Bath & Vestibule enclosure (F06: cased privacy doorway separating bedroom & vestibule/bath!)
+    add_partition_with_door(gb_int, gb_trim, gb_art, "v", -12.30, CORR_U1 + HP, 4.73 - HP, Z1_FL, Z1_CL, 3.20, 0.86, M, door_swing_dir=-1)
     add_partition_with_door(gb_int, gb_trim, gb_art, "u", 4.73, VI0 + 0.01, -12.30 - HP, Z1_FL, Z1_CL, None, 0, M)
+    add_partition_with_door(gb_int, gb_trim, gb_art, "u", 4.73, -12.30 + HP, -10.00 - HP, Z1_FL, Z1_CL, -11.15, 0.96, M, door_swing_dir=1)
 
     # --- C. LEVEL 2 & LEVEL 3 RESIDENTIAL PARTITIONS + NUMBERED ROOM PLAQUES (201-210 & 301-310) ---
     for fl_idx, (z_fl, z_cl) in enumerate([(Z2_FL, Z2_CL), (Z3_FL, Z3_CL)]):
@@ -1656,32 +1915,32 @@ def add_contoured_sofa(gb, cu, cv, z_fl, length, depth, yaw, m_fab, m_wood, m_p1
         for lv in (-depth * 0.38, depth * 0.38):
             px, py = loc(lu, lv)
             gb.add_cyl_z(px, py, z_fl, z_fl + 0.12, 0.026, 0.034, 8, m_wood)
-    # Base plinth & upholstered frame (z+0.12..z+0.30)
-    gb.add_local_box(cu, cv, z_fl + 0.21, length - 0.04, depth - 0.04, 0.18, yaw, m_fab)
-    # 3 distinct seat cushions (z+0.30..z+0.44, strictly between arms!)
+    # Base plinth & plush beveled upholstered frame (z+0.12..z+0.30)
+    gb.add_beveled_local_box(cu, cv, z_fl + 0.21, length - 0.04, depth - 0.04, 0.18, yaw, m_fab, bevel=0.022)
+    # 3 distinct plush beveled seat cushions (z+0.30..z+0.44, strictly between arms!)
     inner_l = length - 0.36
     cw = inner_l / 3.0 - 0.022
     for k in (-1, 0, 1):
         px, py = loc(k * (inner_l / 3.0), 0.06)
-        gb.add_local_box(px, py, z_fl + 0.37, cw, depth - 0.26, 0.14, yaw, m_fab)
-    # Sculpted backrest frame strictly BETWEEN left & right armrests (z+0.30..z+0.84)
+        gb.add_beveled_local_box(px, py, z_fl + 0.37, cw, depth - 0.26, 0.14, yaw, m_fab, bevel=0.032)
+    # Sculpted beveled backrest frame strictly BETWEEN left & right armrests (z+0.30..z+0.84)
     bx, by = loc(0.0, -depth * 0.39)
-    gb.add_local_box(bx, by, z_fl + 0.57, inner_l, 0.14, 0.54, yaw, m_fab)
-    # 3 plush back cushions strictly in front of backrest & cleanly below backrest top (z+0.44..z+0.80)
+    gb.add_beveled_local_box(bx, by, z_fl + 0.57, inner_l, 0.14, 0.54, yaw, m_fab, bevel=0.026)
+    # 3 plush beveled back cushions strictly in front of backrest & cleanly below backrest top (z+0.44..z+0.80)
     for k in (-1, 0, 1):
         px, py = loc(k * (inner_l / 3.0), -depth * 0.22)
-        gb.add_local_box(px, py, z_fl + 0.62, cw, 0.12, 0.36, yaw, m_fab)
-    # Left & right sculpted armrests seated cleanly on top of base frame (z+0.30..z+0.64)
+        gb.add_beveled_local_box(px, py, z_fl + 0.62, cw, 0.12, 0.36, yaw, m_fab, bevel=0.030)
+    # Left & right sculpted beveled armrests seated cleanly on top of base frame (z+0.30..z+0.64)
     for side in (-1, 1):
         ax, ay = loc(side * (length * 0.5 - 0.09), 0.0)
-        gb.add_local_box(ax, ay, z_fl + 0.47, 0.16, depth - 0.08, 0.34, yaw, m_fab)
+        gb.add_beveled_local_box(ax, ay, z_fl + 0.47, 0.16, depth - 0.08, 0.34, yaw, m_fab, bevel=0.034)
         # Soft rounded ellipsoid throw pillows nestled cleanly in front of back cushions
         px, py = loc(side * (length * 0.5 - 0.36), -depth * 0.04)
         gb.add_sphere(px, py, z_fl + 0.585, 0.16, 0.075, 0.15, 12, 8, m_p1 if side < 0 else m_p2, smooth=True)
 
 
 def add_rattan_armchair(gb, cu, cv, z_fl, yaw, m_rattan, m_cush, m_pil):
-    """Documented 1979 Gamma Phi Beta contemporary woven rattan accent armchair."""
+    """Documented 1979 Gamma Phi Beta contemporary woven rattan accent armchair w/ plush beveled cushions."""
     cy, sy = math.cos(yaw), math.sin(yaw)
 
     def loc(lu, lv):
@@ -1691,33 +1950,35 @@ def add_rattan_armchair(gb, cu, cv, z_fl, yaw, m_rattan, m_cush, m_pil):
         for lv in (-0.34, 0.34):
             px, py = loc(lu, lv)
             gb.add_cyl_z(px, py, z_fl, z_fl + 0.16, 0.024, 0.024, 8, m_rattan)
-    # Woven rattan seat base (z+0.16..z+0.32) + strictly non-overlapping side arms & backrest
-    gb.add_local_box(cu, cv, z_fl + 0.24, 0.72, 0.72, 0.16, yaw, m_rattan)
+    # Woven rattan seat base (z+0.16..z+0.32) + beveled side arms & backrest
+    gb.add_beveled_local_box(cu, cv, z_fl + 0.24, 0.72, 0.72, 0.16, yaw, m_rattan, bevel=0.018)
     bx, by = loc(0.0, -0.32)
-    gb.add_local_box(bx, by, z_fl + 0.58, 0.54, 0.08, 0.52, yaw, m_rattan)
+    gb.add_beveled_local_box(bx, by, z_fl + 0.58, 0.54, 0.08, 0.52, yaw, m_rattan, bevel=0.018)
     for s in (-1, 1):
         ax, ay = loc(s * 0.32, 0.0)
-        gb.add_local_box(ax, ay, z_fl + 0.46, 0.075, 0.68, 0.28, yaw, m_rattan)
-    # Plush seat & back cushions + accent pillow (cleanly separated in Z & V -> 0 SAT!)
+        gb.add_beveled_local_box(ax, ay, z_fl + 0.46, 0.075, 0.68, 0.28, yaw, m_rattan, bevel=0.018)
+    # Plush beveled seat & back cushions + rounded accent pillow!
     sx, sy_ = loc(0.0, 0.06)
-    gb.add_local_box(sx, sy_, z_fl + 0.385, 0.54, 0.52, 0.13, yaw, m_cush)
+    gb.add_beveled_local_box(sx, sy_, z_fl + 0.385, 0.54, 0.52, 0.13, yaw, m_cush, bevel=0.030)
     px, py = loc(0.0, -0.20)
-    gb.add_local_box(px, py, z_fl + 0.62, 0.52, 0.11, 0.34, yaw, m_cush)
+    gb.add_beveled_local_box(px, py, z_fl + 0.62, 0.52, 0.11, 0.34, yaw, m_cush, bevel=0.028)
     tx, ty = loc(0.06, -0.06)
-    gb.add_local_box(tx, ty, z_fl + 0.575, 0.23, 0.085, 0.23, yaw - 0.22, m_pil)
+    gb.add_sphere(tx, ty, z_fl + 0.565, 0.13, 0.065, 0.12, 12, 8, m_pil, smooth=True)
 
 
 def add_chandelier(gb, cu, cv, z_cl, drop, rad, arms, M):
-    """Multi-arm glowing brass chandelier matching 1979 Delta Iota dining room photo."""
+    """Multi-arm glowing brass chandelier matching 1979 Delta Iota dining room photo (F01: solid hub collar!)."""
     m_brs = M["Mat_Int_Brass"]
     m_glow = M["Mat_Int_LampGlow"]
     # Ceiling canopy rose & downrod
     gb.add_cyl_z(cu, cv, z_cl - 0.04, z_cl, 0.09, 0.12, 12, m_brs)
     gb.add_cyl_z(cu, cv, z_cl - drop, z_cl - 0.04, 0.016, 0.016, 10, m_brs)
     z_ring = z_cl - drop + 0.10
+    # Solid central brass hub collar (r=0.068) physically anchoring ALL radial arms -> 0.0 mm gap, 0 floating!
+    gb.add_cyl_z(cu, cv, z_ring - 0.032, z_ring + 0.032, 0.068, 0.068, 14, m_brs)
     gb.add_sphere(cu, cv, z_cl - drop, 0.065, 0.065, 0.055, 12, 8, m_brs)
-    # Brass arms starting outside hub cylinder (r=0.065..rad -> zero overlapping arms at center!)
-    r_in = 0.065
+    # Brass arms physically touching hub collar rim (r=0.066..rad -> 0 floating, 0 hub SAT!)
+    r_in = 0.066
     arm_len = max(0.05, rad - r_in)
     for k in range(arms):
         ang = 2.0 * math.pi * k / arms
@@ -1728,6 +1989,44 @@ def add_chandelier(gb, cu, cv, z_cl, drop, rad, arms, M):
         gb.add_local_box(mid_u, mid_v, z_ring, arm_len, 0.018, 0.018, ang, m_brs)
         gb.add_cyl_z(tip_u, tip_v, z_ring + 0.009, z_ring + 0.095, 0.036, 0.022, 10, m_brs)
         gb.add_sphere(tip_u, tip_v, z_ring + 0.145, 0.045, 0.045, 0.062, 10, 8, m_glow)
+
+
+def add_carnation_bouquet(gb, cu, cv, z_base, vase_h, M, vase_r=0.075):
+    """Multi-stem porcelain vase/bowl with green carnation stems, 3D pitched leaves & sculpted ruffled pink carnation blooms (0 SAT!)."""
+    m_por = M["Mat_Int_Porcelain"]
+    m_grn = M["Mat_Ext_ShrubMid"]
+    m_drk = M["Mat_Ext_ShrubDark"]
+    m_pk = M["Mat_Ext_PinkCarnation"]
+    gb.add_cyl_z(cu, cv, z_base, z_base + vase_h, vase_r * 0.78, vase_r * 1.15, 14, m_por)
+    # 7 grounded green stems with pitched botanical leaves & sculpted ruffled carnation cups (zero overlapping flat petals!)
+    for k in range(7):
+        ang = k * 0.90
+        rr = vase_r * (0.0 if k == 0 else 0.82)
+        fx = cu + rr * math.cos(ang)
+        fy = cv + rr * math.sin(ang)
+        stem_h = vase_h + (0.165 if k == 0 else (0.045 + k * 0.017))
+        gb.add_cyl_z(fx, fy, z_base + vase_h * 0.65, z_base + stem_h + 0.008, 0.006, 0.005, 6, m_drk)
+        # 3D pitched slender leaf blade attached directly to stem (no coplanar flat faces!)
+        gb.add_pitched_leaf(fx + 0.036 * math.cos(ang), fy + 0.036 * math.sin(ang), z_base + vase_h + 0.025 + k * 0.009,
+                            0.095, 0.028, 0.014, ang, math.radians(28 + k * 5), m_grn)
+        gb.add_ruffled_bloom(fx, fy, z_base + stem_h, 0.036, 0.038, m_pk, segs=10, rot_off=k * 0.41)
+
+
+def add_detailed_nightstand(gb, cu, cv, z_fl, normal_v_sign, m_wood, m_brs, m_glw):
+    """2-drawer paneled nightstand w/ recessed toe-kick, drawer fronts, brass knobs & warm bedside lamp (F06!)."""
+    # Recessed toe-kick + main carcass (0.50 x 0.48 m)
+    gb.add_box(cu - 0.23, cu + 0.23, cv - 0.22, cv + 0.22, z_fl, z_fl + 0.06, m_wood)
+    gb.add_box(cu - 0.25, cu + 0.25, cv - 0.24, cv + 0.24, z_fl + 0.06, z_fl + 0.56, m_wood)
+    gb.add_box(cu - 0.265, cu + 0.265, cv - 0.255, cv + 0.255, z_fl + 0.56, z_fl + 0.59, m_wood)  # overhanging top
+    # 2 distinct drawer fronts + brass knobs on front face (cv + normal_v_sign * 0.24)
+    vf0 = cv + normal_v_sign * 0.24
+    vf1 = cv + normal_v_sign * 0.256
+    for dz0, dz1 in [(z_fl + 0.10, z_fl + 0.30), (z_fl + 0.33, z_fl + 0.53)]:
+        gb.add_box(cu - 0.21, cu + 0.21, min(vf0, vf1), max(vf0, vf1), dz0, dz1, m_wood)
+        gb.add_cyl_v(cu, vf1, vf1 + normal_v_sign * 0.022, (dz0 + dz1) * 0.5, 0.012, 8, m_brs)
+    # Bedside table lamp
+    gb.add_cyl_z(cu, cv, z_fl + 0.59, z_fl + 0.83, 0.055, 0.035, 10, m_brs)
+    gb.add_cyl_z(cu, cv, z_fl + 0.80, z_fl + 1.00, 0.135, 0.095, 12, m_glw)
 
 
 def add_hanging_fern(gb, cu, cv, z_cl, drop, M):
@@ -1971,12 +2270,12 @@ def add_hollow_sink_vanity(gb, wall_axis, mount_c, a0, a1, z_fl, normal_sign, n_
                 gb.add_cyl_z(hu, c_f, z_top, z_top + 0.045, 0.014, 0.014, 8, m_chr)
             gb.add_cyl_z(sc + 0.18, c_f, z_top, z_top + 0.12, 0.028, 0.024, 8, m_brs)
 
-        # Shaker cabinet door panels + brass pulls on front face below each basin
-        if not is_stainless:
-            bx(depth, depth + 0.018, sa0 + 0.02, sc - 0.01, z_fl + 0.14, z_bot_basin - 0.04, m_cab)
-            bx(depth, depth + 0.018, sc + 0.01, sa1 - 0.02, z_fl + 0.14, z_bot_basin - 0.04, m_cab)
-            bx(depth + 0.018, depth + 0.036, sc - 0.045, sc - 0.025, z_bot_basin - 0.18, z_bot_basin - 0.08, m_brs)
-            bx(depth + 0.018, depth + 0.036, sc + 0.025, sc + 0.045, z_bot_basin - 0.18, z_bot_basin - 0.08, m_brs)
+        # Cabinet door panels & pulls on front face below EVERY basin (Shaker oak OR commercial stainless F05!)
+        m_pull = m_chr if is_stainless else m_brs
+        bx(depth, depth + 0.018, sa0 + 0.02, sc - 0.01, z_fl + 0.15, z_bot_basin - 0.04, m_cab)
+        bx(depth, depth + 0.018, sc + 0.01, sa1 - 0.02, z_fl + 0.15, z_bot_basin - 0.04, m_cab)
+        bx(depth + 0.018, depth + 0.036, sc - 0.045, sc - 0.025, z_bot_basin - 0.22, z_bot_basin - 0.08, m_pull)
+        bx(depth + 0.018, depth + 0.036, sc + 0.025, sc + 0.045, z_bot_basin - 0.22, z_bot_basin - 0.08, m_pull)
 
         # Optional backlit brass-framed mirror & twin sconces above each bathroom sink
         if add_mirrors:
@@ -2075,12 +2374,8 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
         for lv in (10.16, 10.50):
             gb_pub.add_cyl_z(lu, lv, z, z + 0.78, 0.025, 0.032, 8, m_wal)
     gb_pub.add_box(7.42, 9.08, 10.16, 10.50, z + 0.22, z + 0.25, m_wal)
-    # Porcelain urn vase w/ Gamma Phi Beta pink carnations on foyer console!
-    gb_pub.add_cyl_z(8.25, 10.33, z + 0.83, z + 1.12, 0.07, 0.11, 12, m_por)
-    for k in range(5):
-        ang = k * 1.25
-        gb_pub.add_sphere(8.25 + 0.09 * math.cos(ang), 10.33 + 0.09 * math.sin(ang), z + 1.19, 0.065, 0.065, 0.055, 8, 6, m_pk)
-    gb_pub.add_sphere(8.25, 10.33, z + 1.16, 0.11, 0.11, 0.06, 8, 6, m_grn)
+    # Porcelain urn vase w/ multi-stem botanical Gamma Phi Beta pink carnations on foyer console (F06!)
+    add_carnation_bouquet(gb_pub, 8.25, 10.33, z + 0.83, 0.28, M, vase_r=0.075)
     # Framed Gamma Phi Beta Crescent Crest above console (V=10.07, facing +V)
     gb_art.add_framed_art("v", 10.07, 7.65, 8.85, z + 1.32, z + 2.52, +1, M["Mat_Img_CrescentCrest"], m_brs)
     # Framed 2026 Chapter Composite on foyer inner wall (U=1.72, V=14.30..15.55, facing +U)
@@ -2127,8 +2422,7 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
     for lx in (5.14, 6.36):
         for ly in (1.84, 2.76):
             gb_pub.add_cyl_z(lx, ly, z + 0.020, z + 0.42, 0.026, 0.032, 8, m_wal)
-    gb_pub.add_cyl_z(5.75, 2.30, z + 0.478, z + 0.68, 0.06, 0.085, 10, m_por)
-    gb_pub.add_sphere(5.75, 2.30, z + 0.72, 0.11, 0.11, 0.08, 8, 6, m_pk)
+    add_carnation_bouquet(gb_pub, 5.75, 2.30, z + 0.478, 0.20, M, vase_r=0.065)
     # Secondary quiet reading seating nook in South parlor (V=-3.8..-1.2)
     add_rattan_armchair(gb_pub, 3.60, -3.10, z, math.radians(-35), m_rat, m_pc, m_cr)
     add_rattan_armchair(gb_pub, 5.20, -3.10, z, math.radians(35), m_rat, m_pc, m_sl)
@@ -2181,11 +2475,8 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
                 # Open-spindle white/rattan dining chair neatly tucked facing table
                 add_open_spindle_chair(gb_pub, tu + side * 0.82, pv, z,
                                        math.radians(-90 if side > 0 else 90), m_wht, m_bl)
-        # Center pink carnation bouquet in porcelain bowl
-        gb_pub.add_cyl_z(tu, tv, z + 0.775, z + 0.90, 0.08, 0.12, 10, m_por)
-        for k in range(5):
-            ang = k * 1.25
-            gb_pub.add_sphere(tu + 0.08 * math.cos(ang), tv + 0.08 * math.sin(ang), z + 0.95, 0.06, 0.06, 0.05, 8, 6, m_pk)
+        # Center multi-stem botanical pink carnation centerpiece in porcelain bowl (F06!)
+        add_carnation_bouquet(gb_pub, tu, tv, z + 0.775, 0.12, M, vase_r=0.085)
     # Walnut Serving Buffet Credenza along South Dining wall (V=-4.93, clear of kitchen door at U=-3.10)
     gb_pub.add_box(-8.60, -4.40, -4.90, -4.28, z, z + 0.86, m_wal)
     gb_pub.add_box(-8.64, -4.36, -4.91, -4.24, z + 0.86, z + 0.90, m_mar)
@@ -2231,17 +2522,31 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
     gb_ks.add_cyl_u(-2.14, -1.82, -6.45, z + 1.56, 0.012, 8, m_chr)
     gb_ks.add_cyl_z(-2.14, -6.45, z + 1.34, z + 1.56, 0.022, 0.016, 8, m_drk)
 
-    # 5c. Twin Commercial Stainless Reach-In Coolers on V=-5.07 (U=-7.80..-5.00, 100% clear of windows & door!)
+    # 5c. Twin Commercial Stainless Reach-In Coolers on V=-5.07 (F05: toe-kicks, slatted louvers, discrete split doors & center seams!)
     for cu0, cu1 in [(-7.75, -6.45), (-6.35, -5.05)]:
-        gb_ks.add_box_z_split(cu0, cu1, -5.85, -5.08, z, z + 2.18, [z + 0.25, z + 1.15, z + 1.85], m_st)
-        gb_ks.add_box(cu0 + 0.04, cu1 - 0.04, -5.87, -5.85, z + 1.88, z + 2.14, m_drk)  # top compressor louver
-        # Split double reach-in doors w/ vertical chrome handles
         cm = (cu0 + cu1) * 0.5
-        gb_ks.add_cyl_z(cm - 0.07, -5.90, z + 0.96, z + 1.48, 0.014, 0.014, 8, m_chr)
-        gb_ks.add_cyl_z(cm + 0.07, -5.90, z + 0.96, z + 1.48, 0.014, 0.014, 8, m_chr)
-        for hu in (cm - 0.07, cm + 0.07):
-            gb_ks.add_cyl_v(hu, -5.90, -5.85, z + 1.00, 0.010, 6, m_chr)
-            gb_ks.add_cyl_v(hu, -5.90, -5.85, z + 1.44, 0.010, 6, m_chr)
+        # Recessed dark steel toe-kick (z..z+0.10) + main insulated stainless body (z+0.10..z+2.18)
+        gb_ks.add_box(cu0 + 0.03, cu1 - 0.03, -5.80, -5.08, z, z + 0.10, m_drk)
+        gb_ks.add_box_z_split(cu0, cu1, -5.85, -5.08, z + 0.10, z + 2.18, [z + 0.25, z + 1.15, z + 1.85], m_st)
+        # Top compressor grille panel + 5 crisp horizontal slatted stainless louvers (F05!)
+        gb_ks.add_box(cu0 + 0.04, cu1 - 0.04, -5.865, -5.85, z + 1.88, z + 2.14, m_drk)
+        for lk in range(5):
+            lz = z + 1.905 + lk * 0.048
+            gb_ks.add_box(cu0 + 0.06, cu1 - 0.06, -5.882, -5.865, lz, lz + 0.022, m_st)
+        # Discrete split double reach-in doors with dark recessed vertical center seam & chrome bar handles!
+        gb_ks.add_box(cu0 + 0.02, cm - 0.014, -5.875, -5.85, z + 0.13, z + 1.84, m_st)
+        gb_ks.add_box(cm + 0.014, cu1 - 0.02, -5.875, -5.85, z + 0.13, z + 1.84, m_st)
+        gb_ks.add_box(cm - 0.012, cm + 0.012, -5.866, -5.85, z + 0.13, z + 1.84, m_drk)
+        gb_ks.add_cyl_z(cm - 0.075, -5.925, z + 0.96, z + 1.48, 0.014, 0.014, 8, m_chr)
+        gb_ks.add_cyl_z(cm + 0.075, -5.925, z + 0.96, z + 1.48, 0.014, 0.014, 8, m_chr)
+        for hu in (cm - 0.075, cm + 0.075):
+            gb_ks.add_cyl_v(hu, -5.925, -5.875, z + 1.00, 0.010, 6, m_chr)
+            gb_ks.add_cyl_v(hu, -5.925, -5.875, z + 1.44, 0.010, 6, m_chr)
+
+    # 5e. Visible Recessed Brushed-Aluminum LED Ceiling Troffers in Commercial Kitchen (F05!)
+    for tu_l, tv_l in [(-7.40, -7.80), (-4.00, -7.80), (-7.40, -12.60), (-4.00, -12.60)]:
+        gb_ks.add_box(tu_l - 0.34, tu_l + 0.34, tv_l - 0.64, tv_l + 0.64, Z1_CL - 0.032, Z1_CL, m_st)
+        gb_ks.add_box(tu_l - 0.28, tu_l + 0.28, tv_l - 0.58, tv_l + 0.58, Z1_CL - 0.042, Z1_CL - 0.032, m_glw)
 
     # 5d. Center Stocked Stainless Prep Island (U=-6.60..-4.40, V=-12.20..-8.60)
     gb_ks.add_box(-6.50, -4.50, -12.00, -8.80, z + 0.86, z + 0.92, m_st)
@@ -2280,9 +2585,14 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
         add_open_spindle_chair(gb_pub, cu_c, 14.05, z, math.radians(180), m_wal, m_sl)
     add_open_spindle_chair(gb_pub, -7.85, 12.90, z, math.radians(-90), m_wal, m_sl)
     add_open_spindle_chair(gb_pub, -3.75, 12.90, z, math.radians(90), m_wal, m_sl)
+    # Classic Traditional Brass & Arched Emerald-Green Glass Banker's Lamps on Library Table (F06!)
+    m_em = M["Mat_Int_EmeraldGlass"]
     for lu in (-6.60, -5.00):
-        gb_pub.add_cyl_z(lu, 12.90, z + 0.78, z + 1.08, 0.02, 0.02, 8, m_brs)
-        gb_pub.add_box(lu - 0.14, lu + 0.14, 12.82, 12.98, z + 1.04, z + 1.14, m_glw)
+        gb_pub.add_cyl_z(lu, 12.90, z + 0.78, z + 0.81, 0.095, 0.085, 14, m_brs)   # stepped brass base
+        gb_pub.add_cyl_z(lu, 12.90, z + 0.81, z + 1.08, 0.014, 0.012, 10, m_brs)   # brass stem
+        gb_pub.add_cyl_u(lu - 0.14, lu + 0.14, 12.90, z + 1.08, 0.010, 8, m_brs)   # brass shade pivot bar
+        gb_pub.add_cyl_u(lu - 0.125, lu + 0.125, 12.90, z + 1.09, 0.058, 12, m_em) # curved emerald-green banker's shade!
+        gb_pub.add_sphere(lu, 12.90, z + 1.04, 0.032, 0.032, 0.025, 8, 6, m_glw)   # warm bulb glow under shade
     gb_art.add_framed_art("u", -1.72, 10.45, 11.95, z + 1.38, z + 2.38, -1, M["Mat_Img_IndianaAcres"], m_wal)
     add_chandelier(gb_pub, -5.80, 12.90, Z1_CL, 0.62, 0.42, 6, M)
 
@@ -2318,13 +2628,23 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
     gb_ks.add_box(6.26, 7.94, -12.16, -11.42, z + 0.66, z + 0.70, m_bl)  # blush folded throw
     for pu in (6.68, 7.52):
         gb_ks.add_sphere(pu, -10.44, z + 0.72, 0.34, 0.21, 0.085, 14, 8, m_wht, smooth=True)  # plush rounded pillows!
-    # Nightstands & warm lamps
+    # Detailed 2-drawer nightstands w/ brass knobs & warm lamps (F06!)
     for nu in (5.75, 8.45):
-        gb_ks.add_box(nu - 0.26, nu + 0.26, -10.60, -10.08, z, z + 0.58, m_wal)
-        gb_ks.add_cyl_z(nu, -10.34, z + 0.58, z + 0.84, 0.06, 0.04, 10, m_brs)
-        gb_ks.add_cyl_z(nu, -10.34, z + 0.82, z + 1.04, 0.14, 0.10, 12, m_glw)
-    # Double wardrobe on U=4.82 wall (2 cm clear of baseboard!) + writing desk & rattan armchair
+        add_detailed_nightstand(gb_ks, nu, -10.35, z, -1, m_wal, m_brs, m_glw)
+    # Detailed Double-Door Paneled Walnut Wardrobe on U=4.82 wall (front doors + brass pulls facing +U!) + writing desk
     gb_ks.add_box(4.82, 5.40, -15.20, -13.60, z, z + 2.08, m_wal)
+    gb_ks.add_box(5.40, 5.42, -15.16, -14.42, z + 0.10, z + 1.98, m_wal)
+    gb_ks.add_box(5.40, 5.42, -14.38, -13.64, z + 0.10, z + 1.98, m_wal)
+    gb_ks.add_cyl_z(5.44, -14.46, z + 0.96, z + 1.18, 0.011, 0.011, 8, m_brs)
+    gb_ks.add_cyl_z(5.44, -14.34, z + 0.96, z + 1.18, 0.011, 0.011, 8, m_brs)
+    gb_ks.add_cyl_u(5.42, 5.44, -14.46, z + 1.00, 0.008, 6, m_brs)
+    gb_ks.add_cyl_u(5.42, 5.44, -14.46, z + 1.14, 0.008, 6, m_brs)
+    gb_ks.add_cyl_u(5.42, 5.44, -14.34, z + 1.00, 0.008, 6, m_brs)
+    gb_ks.add_cyl_u(5.42, 5.44, -14.34, z + 1.14, 0.008, 6, m_brs)
+    # Flush ceiling dome luminaires in Powder, Laundry, Director's Suite & En-Suite Bath
+    for du_l, dv_l in [(3.10, -6.25), (3.10, -8.75), (7.30, -12.80), (3.20, -14.10)]:
+        gb_ks.add_cyl_z(du_l, dv_l, Z1_CL - 0.04, Z1_CL, 0.20, 0.22, 12, m_brs)
+        gb_ks.add_sphere(du_l, dv_l, Z1_CL - 0.07, 0.17, 0.17, 0.06, 10, 6, m_glw)
     gb_ks.add_box(8.10, 9.45, -14.80, -14.10, z + 0.72, z + 0.76, m_oak)
     for lu in (8.16, 9.39):
         for lv in (-14.74, -14.16):
@@ -2344,8 +2664,8 @@ def build_l1_furnishings(gb_pub, gb_ks, gb_art, M):
     gb_ks.add_cyl_z(1.98, -15.25, z + 1.96, z + 2.02, 0.045, 0.018, 10, m_chr)  # showerhead
     gb_ks.add_cyl_v(2.70, -15.79, -14.69, z + 2.15, 0.012, 8, m_chr)        # curtain rod
 
-    # --- 10. 1F CENTRAL GALLERY CORRIDOR SCONCES & ART (strictly clear of each other!) ---
-    for sv in (-11.00, -4.00, 1.50, 9.20):
+    # --- 10. 1F CENTRAL GALLERY CORRIDOR SCONCES & ART (strictly on solid wall segments, clear of all doorways!) ---
+    for sv in (-10.35, -4.00, 1.50, 9.20):
         add_wall_sconce(gb_pub, "u", CORR_U0 + HP, sv, z + 1.85, +1, M)
         add_wall_sconce(gb_pub, "u", CORR_U1 - HP, sv, z + 1.85, -1, M)
     gb_art.add_framed_art("u", CORR_U0 + HP, 2.25, 3.50, z + 1.38, z + 2.30, +1, M["Mat_Img_Composite2026"], m_wal)
@@ -2418,11 +2738,9 @@ def build_upper_floor_furnishings(gb_fl, gb_art, z_fl, z_cl, floor_num, M):
             vp_c = vb0 + b_dir * 0.31
             gb_fl.add_sphere(u_bed_c, vp_c, z_fl + 0.655, 0.36, 0.19, 0.075, 14, 8, m_wht, smooth=True)
 
-        # Shared Nightstand + Brass Table Lamp cleanly clear of both bed (3.85+-0.54) & wardrobe (1.15..2.55)!
+        # Detailed 2-drawer Nightstand + Brass Table Lamp cleanly clear of both bed & wardrobe (F06!)
         u_ns = u_corr + side_sign * 2.95
-        gb_fl.add_box(u_ns - 0.24, u_ns + 0.24, v0 + 0.025, v0 + 0.525, z_fl, z_fl + 0.56, m_oak)
-        gb_fl.add_cyl_z(u_ns, v0 + 0.275, z_fl + 0.56, z_fl + 0.80, 0.05, 0.035, 10, m_brs)
-        gb_fl.add_cyl_z(u_ns, v0 + 0.275, z_fl + 0.78, z_fl + 0.98, 0.13, 0.09, 12, m_glw)
+        add_detailed_nightstand(gb_fl, u_ns, v0 + 0.28, z_fl, +1, m_oak, m_brs, m_glw)
 
         # Tall Double-Door Paneled Oak Wardrobe strictly on interior cross-partition (2.2 cm proud of baseboard -> 0 SAT!)
         u_wr0 = u_corr + side_sign * 1.15
@@ -2515,8 +2833,10 @@ def build_upper_floor_furnishings(gb_fl, gb_art, z_fl, z_cl, floor_num, M):
         gb_fl.add_box_z_split(su - 0.022, su + 0.022, 0.09, 1.54, z_fl + 0.28, z_fl + 2.06, [z_fl + 0.85, z_fl + 1.45], m_stall)
         if idx_u < 3:
             uc_st = (su + stall_us[idx_u + 1]) * 0.5
-            # Stall door (with 0.28 m ADA undercut + stainless latch)
+            # Stall door (with 0.28 m ADA undercut + 2 chrome barrel hinges anchored to pilaster F01! + stainless latch)
             gb_fl.add_box(su + 0.06, stall_us[idx_u + 1] - 0.06, 1.56, 1.60, z_fl + 0.28, z_fl + 2.02, m_stall)
+            for hz in (z_fl + 0.54, z_fl + 1.72):
+                gb_fl.add_box(su + 0.04, su + 0.06, 1.565, 1.595, hz - 0.045, hz + 0.045, m_chr)
             gb_fl.add_box(stall_us[idx_u + 1] - 0.14, stall_us[idx_u + 1] - 0.08, 1.54, 1.62, z_fl + 1.06, z_fl + 1.12, m_chr)
             # Sculpted porcelain toilet + chrome TP holder on side panel
             add_sculpted_toilet(gb_fl, "v", 0.09, uc_st, z_fl, +1, M)
