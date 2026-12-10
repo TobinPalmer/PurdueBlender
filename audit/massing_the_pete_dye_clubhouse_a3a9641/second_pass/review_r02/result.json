@@ -1,0 +1,199 @@
+{
+  "building_id": "massing_the_pete_dye_clubhouse_a3a9641",
+  "building_name": "The Pete Dye Clubhouse — Birck Boilermaker Golf Complex / Boilerhouse Prime (R217)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend",
+  "asset_sha256": "a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T00:48:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "EXT-R1-1a/b/c verified 100% resolved: recessed dark-bronze double service/egress steel doors w/ stainless handles installed cleanly underneath BOTH SE & NW end-gable canopies (01_ext, 05_ext, 06_ext, 08_ext, 09_ext); full 4-sided matte-bronze frames + vertical mullions + transom bars installed on BOTH NW & SE 2F end-gable windows (01_ext, 05_ext, 06_ext, 12_int); flush-to-deck glazed dark-bronze French terrace door installed in 04_ext (zero raised cutout or jamb sliver); 0/101 blocked exterior glazing outward & inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "EXT-R1-1c & EXT-R1-2a/c verified 100% resolved: twin sloped dark-steel side stringers, handrails, stanchions & 4 horizontal stainless tension cables added to BOTH sides of the SW exterior terrace stair w/ nearby lamp post shifted >4 m clear of the landing (06_ext, 09_ext); all 4 stacked-cone evergreens replaced by organic multi-branch conifers with drooping needle-cluster boughs (02_ext, 04_ext, 07_ext..10_ext, 07_int); articulated 3-slat terrace dining chairs w/ cushions and uncropped framing in 04_ext."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "EXT-R1-2c verified 100% resolved: 03_ext frames all 3 flagpoles & full PGA/US/Purdue flags uncropped, and 10_ext frames the entire building, monument sign, parking lot, 18th putting green & both sand bunkers with generous clean margins; exact 40.47 m x 17.43 m OSM way/1319175917 WORLD bounds (X=[-1064.4821, -1019.1237], Y=[1241.0767, 1278.3376], Z=[0.008, 15.79])."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "EXT-R1-2b verified 100% resolved: PDC_Fieldstone warmed & enriched toward golden-amber/ochre-buff Indiana fieldstone contrasting crisply against pale Indiana limestone ashlar end-wings, matte charcoal slate roof, and dark-bronze metal bays."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 24 renders strictly post-date saved .blend (+91.53s..+1436.82s, 0 stale) with 0/0 SAT overlaps and museum-grade visual consistency from every exterior & interior vantage."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-1a & INT-R1-2c/d verified 100% resolved: 01_int reframed frontally from mid-stair showcasing the Two-Story Wine Tower & PETE & ALICE DYE portrait 100% unobstructed w/ brushed-steel cable stair rail in foreground (matching ces_web_06.jpg) and full-width sloped dark-walnut gable filler sealing the upper ceiling junction (zero dark gap); Private Dining fieldstone chimney extended all the way to the vaulted slatted-oak ceiling w/ dark-bronze collar hood cleanly clear of both NE windows (12_int); ADA Restroom upper-left plaster wall extended flush into the corner & left ADA stall pilaster anchored to the left tiled wall w/ a stainless-bracketed wall-return panel (06_int)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R1-2a/b verified 100% resolved: ACKERMAN-ALLEN & KAMPEN-COSLER course map reads 100% unclipped in Pro Shop (03_int), paired with brand-new unique PURDUE BOILERMAKER GOLF art in 19th Hole Grill (04_int) and PETE DYE architect quote print in Golfer Locker Room (05_int); brushed-gold BOILERHOUSE PRIME / THE PETE DYE CLUBHOUSE • EST. 2025 obsidian plaque mounted cleanly unobstructed on the walnut bar-gallery wall in 09_int."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-1b/c & INT-R1-2a verified 100% resolved: F1 Welcome Lounge blue club sofas rebuilt with tailored stepped/beveled rectangular cushions & armrests (01_int, 02_int); Boilerhouse Prime fluted host stand topped with an open 3-ring crossed brass armillary sphere & frosted glass vase filled with multi-leaf emerald greenery & white rose blooms matching ktgy_bhp_01.jpg (08_int); recessed dark-steel toe-kick plinths added under all 4 Pro Shop display tables & vertical wall seams sealed (03_int, 05_int); Boilerhouse Prime grand oval marble bar, suspended gantry/globes, Purdue-plaid dining room, whiskey lockers & private dining boardroom are museum-grade."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "16/16 invisible native Cycles AREA lights (0 bad), 18/18 packed TrueType RGBA images (0 unpacked), 0/101 blocked exterior glazing, organic multi-branch conifers visible cleanly through 07_int windows, crisp framed NW 2F window visible in 12_int."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/fresh_open_check.json",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ktgy_bhp_01.jpg",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ktgy_bhp_02.jpg",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ces_web_06.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/01_int_f1_wine_tower_stair_pete_alice.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/02_int_f1_grand_entry_vestibule.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/03_int_f1_golf_pro_shop.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/04_int_f1_19th_hole_grill_lounge.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/05_int_f1_golfer_locker_room.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/06_int_f1_ada_tiled_restroom.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/07_int_f2_bhp_grand_bar_hero.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/08_int_f2_bhp_host_stand_wine_cellar.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/09_int_f2_bhp_bar_overlook_cathedral.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/10_int_f2_bhp_plaid_dining_room.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/11_int_f2_bhp_whiskey_lockers_booths.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/12_int_f2_bhp_private_dining_fireplace.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/13_cutaway_f1_clubhouse_plan.png",
+      "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/14_cutaway_f2_boilerhouse_prime_plan.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/exterior_04.webp",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/exterior_37.webp",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/esri_z19_footprint_overlay.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ktgy_bhp_01.jpg",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ktgy_bhp_02.jpg",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ces_web_06.jpg",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/fresh_open_check.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/01_ext_ne_entry_hero_photo_match.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/02_ext_sw_course_hero_photo_match.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/03_ext_ne_flagpoles_entry_closeup.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/04_ext_2f_terrace_overlook_photo_match.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/05_ext_se_end_gable_and_parking.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/06_ext_nw_end_gable_and_monument.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/07_ext_aerial_course_drone_match.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/08_ext_aerial_ne_iso.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/09_ext_aerial_sw_iso.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/10_ext_aerial_top_plan.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/01_int_f1_wine_tower_stair_pete_alice.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/02_int_f1_grand_entry_vestibule.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/03_int_f1_golf_pro_shop.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/04_int_f1_19th_hole_grill_lounge.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/05_int_f1_golfer_locker_room.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/06_int_f1_ada_tiled_restroom.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/07_int_f2_bhp_grand_bar_hero.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/08_int_f2_bhp_host_stand_wine_cellar.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/09_int_f2_bhp_bar_overlook_cathedral.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/10_int_f2_bhp_plaid_dining_room.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/11_int_f2_bhp_whiskey_lockers_booths.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/12_int_f2_bhp_private_dining_fireplace.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/13_cutaway_f1_clubhouse_plan.png",
+    "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/14_cutaway_f2_boilerhouse_prime_plan.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: F1 Clubhouse rooms (Pro Shop, 19th Hole Grill, Locker Room, ADA Restroom) are evidence-consistent reconstructions complementing the 1:1 KTGY/CE Solutions Boilerhouse Prime & Entry Wine Tower interiors."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend independently verified as a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe (1,882,832 bytes), exact match to r02/fresh_open_check.json and board #441."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "38 primary sources archived in audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/sources/ including 2025 CE Solutions exterior/interior photos, KTGY Boilerhouse Prime photos, Esri z18/z19 aerials + overlay, and OSM way/1319175917."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 4 r01 review groups (EXT-R1-1, EXT-R1-2, INT-R1-1, INT-R1-2) visually verified 100% resolved with zero material discrepancies and zero regressions across all 24 r02 renders."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA a233b6ed389450d1f3dad059c63209b9f33938dcb6309b6f48ac855c00690bbe (22 objects, 6 meshes / 65,476 verts / 56,331 faces, 16/16 invisible AREA lights, 0 bad, 0/0 SAT overlaps, 0/101 blocked exterior glazing outward & inward) AND 24/24 PNG renders strictly post-date saved .blend (+91.53s..+1436.82s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=massing Scene Building_massing_the_pete_dye_clubhouse_a3a9641, Collection Asset_massing_the_pete_dye_clubhouse_a3a9641, 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 18/18 packed TrueType RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "WORLD building bounds X=[-1064.4821, -1019.1237], Y=[1241.0767, 1278.3376], Z=[0.008, 15.79] match OSM way/1319175917 and manifest bounds within ~0.13 m."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_ne_entry_hero_photo_match.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/01_ext_ne_entry_hero_photo_match.png",
+    "02_ext_sw_course_hero_photo_match.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/02_ext_sw_course_hero_photo_match.png",
+    "03_ext_ne_flagpoles_entry_closeup.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/03_ext_ne_flagpoles_entry_closeup.png",
+    "04_ext_2f_terrace_overlook_photo_match.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/04_ext_2f_terrace_overlook_photo_match.png",
+    "05_ext_se_end_gable_and_parking.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/05_ext_se_end_gable_and_parking.png",
+    "06_ext_aerial_course_drone_match.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_exterior/07_ext_aerial_course_drone_match.png",
+    "07_int_f1_wine_tower_stair_pete_alice.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/01_int_f1_wine_tower_stair_pete_alice.png",
+    "08_int_f2_bhp_grand_bar_hero.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/07_int_f2_bhp_grand_bar_hero.png",
+    "09_int_f2_bhp_bar_overlook_cathedral.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/09_int_f2_bhp_bar_overlook_cathedral.png",
+    "10_int_f2_bhp_plaid_dining_room.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/10_int_f2_bhp_plaid_dining_room.png",
+    "11_int_f2_bhp_private_dining_fireplace.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/12_int_f2_bhp_private_dining_fireplace.png",
+    "12_int_cutaway_f2_boilerhouse_prime_plan.png": "audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/r02/renders_interior/14_cutaway_f2_boilerhouse_prime_plan.png"
+  },
+  "valid": true
+}
