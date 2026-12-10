@@ -1,0 +1,252 @@
+{
+  "building_id": "agricultural_and_biological_engineering_abe",
+  "building_name": "Agricultural and Biological Engineering (ABE, R80, 225 S. University St.)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/agricultural_and_biological_engineering_abe.blend",
+  "asset_sha256": "975f732e85ac2bce82e00707873cdba261d92bf664f4d16fbaece3ab7913568d",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T02:22:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.75,
+  "exterior_score": 10.0,
+  "interior_score": 8.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/164 blocked exterior glazing outward & inward; multi-story dark-bronze grid windows across the 2021 5-story addition, 6-over-6 white sash windows across the 1928 North wing, recessed dark-bronze glass atrium link w/ S. University St entry canopy revealing the Living-Moss wall & Reception indoors (ext_02), West High-Bay glass bays revealing the John Deere tractor, rover & yellow bridge crane (ext_03, ext_05), and frosted privacy glass on the terracotta ADA restroom."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Photorealistic 1:1 recreation of Flad / MSKTD / Pepper / Esri z20 ground truth: 1928 3-story North Wing w/ carved 1928 AGRICULTURAL ENGINEERING limestone portal & pitched clay-tile hipped roof (ext_07), 2021 5-story stepped brick/limestone addition w/ perimeter clay-tile hipped roof ring framing the white TPO central mechanical well, twin silver AHUs & 8 strobic lab exhaust stacks (ext_10), dark-bronze glazed Atrium Link w/ AGRICULTURAL AND BIOLOGICAL ENGINEERING canopy (ext_02), SW Purdue brick monument sign, West machinery court w/ overhead roll-up door & yellow bollards, East promenade limestone planters, and 7 branching 920-sprig campus oaks."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 22-vertex Purdue GIS FID 406 local footprint (ABE_Exterior_Shell X=[-36.1723, 33.8618], Y=[-27.5969, 27.2042], Z=[0.0, 17.2], roofs to 20.322 m) matching manifest bounds and 2021 stepped clay-tile hipped roof profile."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Authentic warm Purdue brick, pale Indiana limestone plinth/belt/cornice trim, terracotta clay roof tiles, matte dark-bronze curtain-wall frames, white TPO roof well, and lush branching campus oaks."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior views (ext_01..10) are crisp, uncropped, and strictly post-date saved .blend (+24.58s..+128.04s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 8.75,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.75,
+        "deductions": [
+          "-0.15: Thin dark floor/ceiling step-seam line visible on the left of Makerspace (int_05_makerspace_lime_flad02.png).",
+          "-0.10: Missing subtle wall baseboards across Makerspace (int_05), Breakroom (int_06), and L2/L3 Labs (int_11..12)."
+        ],
+        "notes": "Remarkable multi-floor architectural coherence across L1-L5 (plan_01..03) with soaring 2-story Main Atrium Commons, 2F Hexagonal-Carpet Mezzanine Overlook, 2-story West High-Bay, and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.4,
+        "deductions": [
+          "-0.35: Reagent cylinders/bottles hover ~5 cm detached in mid-air above the dark epoxy foreground benchtop and upper reagent shelves in Drone/Sensors Lab (int_11) and Bioprocess Wet Lab (int_12) with visible shadow gaps underneath.",
+          "-0.15: Breakroom back-wall sink is a flat raised gray disc rather than a recessed hollow stainless undermount basin, with a featureless white back counter and bare countertop/island (int_06).",
+          "-0.10: Framed 'PURDUE • #1 RANKED ABE' plaque in L2 Advisory Lounge (int_10) duplicates Heritage Vestibule (int_08), and rover LiDAR post is cropped awkwardly in the bottom-center foreground of int_04."
+        ],
+        "notes": "Extraordinary 1:1 visual fidelity to Flad, MSKTD & Pepper architectural photography across Main Atrium (int_01..02), 2F Hexagonal Mezzanine (int_09), Terracotta ADA Restroom (int_07), Lime Makerspace (int_05), and Advisory Lounge (int_10)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          "-0.15: Lab island benches across int_11 & int_12 are monolithic blank white boxes without cabinet/drawer bank seams or stainless pulls (compare msktd_12.jpg), and int_05 Makerspace tables are completely bare.",
+          "-0.15: Heritage Vestibule display plinth items (int_08) read as 3 plain thick metal cans rather than sculpted trophy cups/artifacts, and High-Bay stainless fermentation tanks (int_03..04) are plain flat-topped cylinders."
+        ],
+        "notes": "Main Atrium Moss Wall & Reception (int_01..02), Terracotta Oak-Slat ADA Restroom (int_07), and Hexagonal-Carpet Mezzanine Gallery (int_09) are already 10/10 showcase spaces."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.9,
+        "deductions": [
+          "-0.10: L3 Bioprocess Wet Lab (int_12) and upper-left corner of L2 Advisory Lounge (int_10) read slightly dim with a bare back wall in int_12."
+        ],
+        "notes": "24/24 invisible native Cycles AREA lights (0 bad), 24/24 packed RGBA images (0 unpacked), 0/164 blocked glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "views": [
+          "int_06_breakroom_island_pepper02.png",
+          "int_11_l2_drone_sensors_msktd11.png",
+          "int_12_l3_bioprocess_wetlab.png"
+        ],
+        "title": "Floating reagent cylinders on lab benches/shelves (int_11, int_12) & flat disc sink / blank counter in Breakroom (int_06)",
+        "details": "(a) Ground ALL floating reagent bottles/beakers/cylinders cleanly flush onto the dark epoxy benchtops and reagent shelf bars across int_11_l2_drone_sensors_msktd11.png and int_12_l3_bioprocess_wetlab.png so zero objects hover in mid-air with shadow gaps underneath; (b) in int_06_breakroom_island_pepper02.png, replace the flat gray disc sink with a true hollow recessed stainless undermount basin w/ dark drain, articulate the blank white back counter w/ cabinet door seams, pulls & recessed toe-kick, and dress the counter/island with a coffee brewer, microwave & mugs."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "moderate",
+        "scope": "interior",
+        "views": [
+          "int_04_highbay_bioprocess_tower.png",
+          "int_05_makerspace_lime_flad02.png",
+          "int_08_1928_heritage_vestibule.png",
+          "int_10_l2_advisory_lounge_msktd06.png",
+          "int_11_l2_drone_sensors_msktd11.png",
+          "int_12_l3_bioprocess_wetlab.png"
+        ],
+        "title": "Articulated lab casework & lighting (int_11..12), Makerspace seam/props (int_05), unique Advisory Lounge sign (int_10) & Heritage/High-Bay prop polish (int_04, int_08)",
+        "details": "(a) Articulate the blank white lab island benches in int_11 & int_12 with cabinet door/drawer bank seams + stainless pulls (matching msktd_12.jpg), brighten int_12 slightly & add a framed Bioprocess Safety / Periodic Table chart on its bare back wall, and add subtle baseboards across int_05, int_06, int_11 & int_12; (b) seal the thin dark floor/ceiling step-seam on the left of int_05_makerspace_lime_flad02.png and dress the 4 bare Makerspace tables with open laptops/capstone notebooks; (c) replace the duplicated plaque in int_10 with a unique VOORHEES FAMILY ADVISORY LOUNGE (or ABE STUDENT LOUNGE) sign & add a second ceiling linear light to lift the dim upper-left corner; (d) sculpt the 3 plain metal cans on the Heritage plinth (int_08) into tapered trophy cups w/ stems/bases, add domed caps/flanges to the High-Bay fermentation tanks, and nudge int_04 slightly clear of the cropped foreground rover mast."
+      }
+    ],
+    "evidence": [
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/fresh_open_check.json",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/sources/official_gallery_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_01_atrium_oak_moss_flad01.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_02_atrium_reception_msktd05.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_03_highbay_tractor_crane.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_04_highbay_bioprocess_tower.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_05_makerspace_lime_flad02.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_06_breakroom_island_pepper02.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_07_ada_restroom_terracotta.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_08_1928_heritage_vestibule.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_09_l2_hex_mezzanine_msktd08.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_10_l2_advisory_lounge_msktd06.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_11_l2_drone_sensors_msktd11.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_12_l3_bioprocess_wetlab.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_01_level1_cutaway.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_02_level2_cutaway.png",
+      "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_03_level3_cutaway.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/agricultural_and_biological_engineering_abe/second_pass/sources/official_gallery_sheet.jpg",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/sources/esri_z20_abe_overlay.jpg",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/fresh_open_check.json"
+  ],
+  "reviewed_views": [
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_01_se_hero_suniv_match.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_02_east_canopy_entry_flad10.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_03_sw_hero_monument_flad03.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_04_south_full_elevation.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_05_west_highbay_court.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_06_nw_1928_2021_oblique.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_07_north_1928_portal_match.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_08_ne_1928_atrium_msktd03.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_09_east_full_elevation.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/ext_10_aerial_clay_roof_tpo_well.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_01_atrium_oak_moss_flad01.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_02_atrium_reception_msktd05.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_03_highbay_tractor_crane.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_04_highbay_bioprocess_tower.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_05_makerspace_lime_flad02.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_06_breakroom_island_pepper02.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_07_ada_restroom_terracotta.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_08_1928_heritage_vestibule.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_09_l2_hex_mezzanine_msktd08.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_10_l2_advisory_lounge_msktd06.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_11_l2_drone_sensors_msktd11.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/int_12_l3_bioprocess_wetlab.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_01_level1_cutaway.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_02_level2_cutaway.png",
+    "audit/agricultural_and_biological_engineering_abe/second_pass/r01/plan_03_level3_cutaway.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_06_breakroom_island_pepper02.png",
+        "int_11_l2_drone_sensors_msktd11.png",
+        "int_12_l3_bioprocess_wetlab.png"
+      ],
+      "title": "Floating reagent cylinders on lab benches/shelves (int_11, int_12) & flat disc sink / blank counter in Breakroom (int_06)",
+      "details": "(a) Ground ALL floating reagent bottles/beakers/cylinders cleanly flush onto the dark epoxy benchtops and reagent shelf bars across int_11_l2_drone_sensors_msktd11.png and int_12_l3_bioprocess_wetlab.png so zero objects hover in mid-air with shadow gaps underneath; (b) in int_06_breakroom_island_pepper02.png, replace the flat gray disc sink with a true hollow recessed stainless undermount basin w/ dark drain, articulate the blank white back counter w/ cabinet door seams, pulls & recessed toe-kick, and dress the counter/island with a coffee brewer, microwave & mugs."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "views": [
+        "int_04_highbay_bioprocess_tower.png",
+        "int_05_makerspace_lime_flad02.png",
+        "int_08_1928_heritage_vestibule.png",
+        "int_10_l2_advisory_lounge_msktd06.png",
+        "int_11_l2_drone_sensors_msktd11.png",
+        "int_12_l3_bioprocess_wetlab.png"
+      ],
+      "title": "Articulated lab casework & lighting (int_11..12), Makerspace seam/props (int_05), unique Advisory Lounge sign (int_10) & Heritage/High-Bay prop polish (int_04, int_08)",
+      "details": "(a) Articulate the blank white lab island benches in int_11 & int_12 with cabinet door/drawer bank seams + stainless pulls (matching msktd_12.jpg), brighten int_12 slightly & add a framed Bioprocess Safety / Periodic Table chart on its bare back wall, and add subtle baseboards across int_05, int_06, int_11 & int_12; (b) seal the thin dark floor/ceiling step-seam on the left of int_05_makerspace_lime_flad02.png and dress the 4 bare Makerspace tables with open laptops/capstone notebooks; (c) replace the duplicated plaque in int_10 with a unique VOORHEES FAMILY ADVISORY LOUNGE (or ABE STUDENT LOUNGE) sign & add a second ceiling linear light to lift the dim upper-left corner; (d) sculpt the 3 plain metal cans on the Heritage plinth (int_08) into tapered trophy cups w/ stems/bases, add domed caps/flanges to the High-Bay fermentation tanks, and nudge int_04 slightly clear of the cropped foreground rover mast."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: L4-L5 laboratory layouts beyond the official Flad, MSKTD & Pepper L1-L3 photographic showcase spaces are evidence-consistent Purdue ABE reconstructions."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/agricultural_and_biological_engineering_abe.blend independently verified as 975f732e85ac2bce82e00707873cdba261d92bf664f4d16fbaece3ab7913568d (3,171,856 bytes), exact match to r01/fresh_open_check.json and board #512."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Rich primary source archive in audit/agricultural_and_biological_engineering_abe/second_pass/sources/ including Flad, MSKTD & Pepper official exterior/interior photography (official_gallery_sheet.jpg), Street View captures, Esri z19/z20 + GIS FID 406 overlay."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior is ALREADY 10.0/10.0 (0 exterior findings); 2 focused interior polish groups (INT-R1-1..2) require r02 resolution before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA 975f732e85ac2bce82e00707873cdba261d92bf664f4d16fbaece3ab7913568d (37 objects, 12 meshes / 101,566 verts / 58,739 faces, 24/24 invisible AREA lights, 0 bad, 0/0 SAT overlaps, 0/164 blocked exterior glazing outward & inward) AND 25/25 PNG renders strictly post-date saved .blend (+24.58s..+128.04s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=detailed Scene 'Scene', Collection Asset_agricultural_and_biological_engineering_abe, AssetRoot_agricultural_and_biological_engineering_abe at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 24/24 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "ABE_Exterior_Shell local bounds X=[-36.1723, 33.8618], Y=[-27.5969, 27.2042], Z=[0.0, 17.2] (roofs to 20.322 m) match 22-vertex Purdue GIS FID 406 and manifest bounds."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
