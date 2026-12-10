@@ -1,0 +1,30 @@
+{
+  "scenes": [
+    "Building_massing_house_301841252_e4f8f05"
+  ],
+  "collections": [
+    "Asset_massing_house_301841252_e4f8f05"
+  ],
+  "root_present": true,
+  "libraries": 0,
+  "cameras_saved": 0,
+  "camera_objects": 0,
+  "images": 22,
+  "images_unpacked": [],
+  "objects": 44,
+  "mesh_objects": 10,
+  "light_objects": 33,
+  "objects_outside_asset_collection": [],
+  "bounds": [
+    [
+      -286.2864685058594,
+      381.9599914550781,
+      -0.2303788661956787
+    ],
+    [
+      -269.3999938964844,
+      425.32000732421875,
+      13.329999923706055
+    ]
+  ]
+}

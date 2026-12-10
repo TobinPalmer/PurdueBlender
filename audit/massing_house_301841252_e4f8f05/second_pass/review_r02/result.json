@@ -1,0 +1,260 @@
+{
+  "building_id": "massing_house_301841252_e4f8f05",
+  "asset_id": "massing_house_301841252_e4f8f05",
+  "building_name": "Pi Kappa Alpha Fraternity — Beta Phi Chapter (SOPKA, 629 N. University St.)",
+  "rank": 108,
+  "round": "r02",
+  "revision": "r02",
+  "reviewer": "verifier-pika-r02",
+  "reviewed_at_utc": "2026-12-10T12:55:00Z",
+  "review_mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/massing_house_301841252_e4f8f05.blend",
+  "asset_sha256": "da9d99c604344ccdf320edc680cab1527de13529079229520ba2c8165fd5432d",
+  "asset_sha256_matches_fresh_open_check": true,
+  "asset_bytes": 4272203,
+  "score": 9.35,
+  "max_score": 10,
+  "exterior_score": 9.35,
+  "interior_score": 9.5,
+  "score_method": "score = min(exterior_score, interior_score); exterior = sum of the 5 weighted criteria; interior = sum of the 5 interior criteria",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "windows_fenestration": {
+      "max": 3.0,
+      "awarded": 2.75,
+      "citations": ["sources/pike_chapter_house_2023.jpg", "r02/ext_01_east_hero.png", "r02/ext_02_se_university_oblique.png", "r02/ext_10_portico_closeup.png"],
+      "deductions": [
+        "-0.25: In the reference photo, the 1F inner bay of the south outer wing's east face (the bay just south of the downspout at the wing step-back) is a shuttered half-glass side-entry door that runs down to grade. The model shows an ordinary sill-height shuttered window there (ext_01 x~455,y~437; ext_02 x~262,y~478). See EXT-R2-1."
+      ],
+      "notes": "East schedule 2|2|3|2|2 on 2F/3F and 2|2|1-D-1|2|2 on 1F now matches the photo. Shutters, meeting rails, sills and the 1-over-1 sash read correctly. The west, north and south schedules are not photo-verified (see REF-R2-1)."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 2.3,
+      "citations": ["sources/pike_chapter_house_2023.jpg", "r02/ext_10_portico_closeup.png", "review_r02/v3_entry_door_lanterns.png", "r02/ext_09_high_se_aerial.png"],
+      "deductions": [
+        "-0.10: The door lanterns are white glowing cylinders with black caps. The photo shows black metal carriage lanterns (EXT-R2-2).",
+        "-0.10: The crest between the 2F and 3F centre windows is a garnet heater shield with a white bend. The photo shows a white/silver diamond-shaped badge plaque with a dark centre (EXT-R2-3)."
+      ],
+      "notes": "The 4-column Tuscan portico, lap-siding pediment, charcoal PI KAPPA ALPHA frieze, gold ΠΚΑ letters, gabled door hood with sidelights and benches all match. The plaza ΠΚΑ inlay now reads upright from University St. (ext_09, plan_01), so the r01 finding is fixed."
+    },
+    "proportions_roof": {
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": ["sources/pike_lidar_heights.json", "sources/esri_z19_aerial.jpg", "r02/ext_09_high_se_aerial.png", "r02/ext_04_north_stadium_gable.png"],
+      "deductions": [],
+      "notes": "The stepped 12-vertex footprint, the 1.23 m outer-wing setback, the LiDAR eave/ridge heights, the stepped wing ridges, the portico cross-gable and the west chimney are all consistent with the aerial, LiDAR and photo."
+    },
+    "materials": {
+      "max": 1.5,
+      "awarded": 1.35,
+      "citations": ["r02/ext_01_east_hero.png", "r02/ext_04_north_stadium_gable.png", "r02/ext_06_west_parking_rear.png", "r02/ext_07_sw_rear_corner.png", "review_r02/v2_se_corner_from_east.png", "review_r02/v5_ne_corner_mid_oblique.png"],
+      "deductions": [
+        "-0.15: Thin white slivers of coplanar or intersecting geometry show through the brick about 0.25-0.30 m in from the outer gable-wing corners, broken at floor-slab heights (EXT-R2-4)."
+      ],
+      "notes": "Brick colour and scale, white trim, the light-gray standing-seam roof and the white shutters match the photo."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.95,
+      "citations": ["r02/ext_01..ext_10"],
+      "deductions": [
+        "-0.05: The corner sliver artifact repeats on every elevation (ext_01, ext_04, ext_06, ext_07). The render-only context trees still have a smooth dome-shaped canopy underside (EXT-R2-5)."
+      ]
+    },
+    "interior_layout_circulation": {
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": ["r02/plan_01_f1_cutaway.png", "r02/plan_02_f2_cutaway.png", "r02/plan_03_f3_cutaway.png", "r02/int_08_f2_chapter_corridor.png"],
+      "deductions": [],
+      "notes": "The 2F->3F stair is now reached from the corridor through a landing, not through a suite. All rooms connect."
+    },
+    "interior_enclosure_trim": {
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": ["r02/int_01_f1_marble_foyer_stair.png", "r02/int_04_f1_chapter_dining_hall.png", "r02/int_11_f3_executive_boardroom.png"],
+      "deductions": [],
+      "notes": "Cased doorways, baseboards, crown, window casings and drapes are now present throughout. The rear exit door is cased."
+    },
+    "interior_furniture_props": {
+      "max": 2.5,
+      "awarded": 2.05,
+      "citations": ["r02/int_02_f1_brotherhood_great_room.png", "r02/int_06_f1_ada_restroom.png", "r02/int_07_f2_billiards_rec_lounge.png", "r02/int_10_f2_brother_restroom.png", "r02/int_12_f3_academic_study_commons.png", "r02/int_13_f3_brother_restroom_showers.png"],
+      "deductions": [
+        "-0.20: The toilets are primitive tapered cylinders and the urinals are rectangular boxes with a flat recess (INT-R2-1).",
+        "-0.15: The lounge sofas and armchairs are sharp-edged boxes with cube pillows (INT-R2-2).",
+        "-0.10: The 3F Academic Study Commons is sparsely furnished (INT-R2-3)."
+      ]
+    },
+    "interior_materials_lighting": {
+      "max": 2.0,
+      "awarded": 1.95,
+      "citations": ["r02/int_05_f1_commercial_kitchen.png", "r02/int_04_f1_chapter_dining_hall.png"],
+      "deductions": [
+        "-0.05: The dining-hall plates are faceted 12-sided discs that read as low-poly in the foreground of int_04 (folded into INT-R2-2)."
+      ],
+      "notes": "Restroom tile, kitchen quarry tile and subway tile, ceiling drums and lighting levels are now convincing. The restrooms no longer read as white voids."
+    },
+    "interior_exterior_coherence": {
+      "max": 1.5,
+      "awarded": 1.5,
+      "citations": ["r02/ext_10_portico_closeup.png", "r02/ext_04_north_stadium_gable.png", "r02/plan_01_f1_cutaway.png"],
+      "deductions": [],
+      "notes": "Rooms seen through the exterior windows (stair, library, billiards lamp) agree with the interior plans. 0 blocked panes."
+    }
+  },
+  "interior": {
+    "score": 9.5,
+    "accepted": false,
+    "summary": "All r01 interior findings are fixed. The billiard lamp now has rods, the hood has a duct, the 2F->3F stair has stringers and the exit door is cased. Both restrooms are tiled, with charcoal partitions, drum lights and visible vanities. The kitchen is tiled, with fridge doors, shelving and a sink. Pool balls are spheres and the pockets are recessed. Trim and drapes now run through the whole house. What remains is prop fidelity: primitive toilet and urinal shapes, boxy lounge upholstery and low-poly plates, plus a sparsely furnished 3F study commons.",
+    "spaces_verified": [
+      "1F foyer & stair (int_01)", "1F great room (int_02)", "1F library (int_03)", "1F dining hall (int_04)", "1F kitchen (int_05)", "1F restroom (int_06)",
+      "2F billiards lounge (int_07)", "2F corridor (int_08)", "2F brother suite (int_09)", "2F restroom (int_10)",
+      "3F boardroom (int_11)", "3F study commons (int_12)", "3F restroom/showers (int_13)", "plan_01..03 cutaways"
+    ]
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": false,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "gate_evidence": {
+    "identity": "sha256sum of modular/buildings/massing_house_301841252_e4f8f05.blend = da9d99c6...5432d, identical to r02/fresh_open_check.json.",
+    "reference_coverage": "Only one ground-level photo has been archived (pike_chapter_house_2023.jpg: the east facade, oblique from the SE). The north, south and west elevations, the rear doors and the north/south end windows rely on the leaf-off aerial and LiDAR only, so their openings are unverified (REF-R2-1).",
+    "no_unresolved_material_discrepancy": "The south-wing 1F side door is modeled as a window (EXT-R2-1).",
+    "reopen": "Reopened headlessly in Blender 5.3 (review_r02/verify_r02.py -> verify_gates.json): 1 scene Building_massing_house_301841252_e4f8f05, 1 collection Asset_massing_house_301841252_e4f8f05, AssetRoot present, 44 objects (10 mesh, 33 lights + root), 0 objects outside the asset collection.",
+    "collection": "Scene, collection and root names match the manifest contract.",
+    "portability": "0 libraries, 0 cameras, 22 images all packed (0 unpacked).",
+    "no_footprint_regression": "Evaluated mesh bounds X[-286.286,-269.400] Y[381.960,425.320] Z[-0.230,13.330] match fresh_open_check.json and r01. 0 neighbour collisions reported."
+  },
+  "resolved_from_r01": [
+    "EXT-R1-1 RESOLVED: the plaza ΠΚΑ reads upright from the street (ext_09, plan_01). The flat leaf cards are gone. ext_01 is pulled back so both outer bays and the gable corners are in frame.",
+    "INT-R1-1 RESOLVED: the billiard lamp hangs on twin brass rods (int_07). The range hood has a duct (int_05). The 2F->3F stair has stringers (int_08). The rear exit door is cased with a lever (int_01).",
+    "INT-R1-2 RESOLVED: both restrooms have subway-tile wainscot, a gridded floor, charcoal partitions, drum lights, a vanity, a mirror with LED bar, and an open ADA stall (int_06, int_10, plus the new int_13).",
+    "INT-R1-3 RESOLVED: the kitchen has quarry tile, a backsplash, fridge doors with handles, shelving and a sink (int_05). The billiards table has sphere balls, recessed pockets and a cue rack (int_07). The library bookcases are stocked and the tables dressed (int_03).",
+    "INT-R1-4 RESOLVED: the boardroom has folios, a carafe and a composite (int_11). The study tables have laptops and lamps (int_12). The suite has a nightstand, lamps and a desk under the window (int_09). Baseboards and casings run throughout."
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "moderate",
+      "area": "exterior / fenestration",
+      "title": "South outer wing 1F east inner bay should be a shuttered half-glass side door, not a window",
+      "views": ["sources/pike_chapter_house_2023.jpg (px ~350-500, 1060-1240 of 2560x1920)", "r02/ext_01_east_hero.png", "r02/ext_02_se_university_oblique.png"],
+      "details": "In the photo, immediately south of the downspout at the south wing step-back, the 1F opening is a white half-lite door (glazed upper half, solid white lower panel) that runs down to grade, flanked by the same louvered shutters, with a small wall box beside it. The model has a standard sill-height shuttered window there (ext_01 x~455,y~437; ext_02 x~262,y~478). Fix: replace that window with a 0.9 m half-glass door whose head aligns with the 1F window heads. Add a threshold/concrete stoop at grade, a lever and the kick panel, keep the shutters, connect it to the interior (vestibule or room door), and keep the blocked-glazing gate at 0."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "minor",
+      "area": "exterior / entry",
+      "title": "Door lanterns are white cylinders instead of black carriage lanterns",
+      "views": ["r02/ext_10_portico_closeup.png", "review_r02/v3_entry_door_lanterns.png", "sources/pike_chapter_house_2023.jpg"],
+      "details": "The two fixtures flanking the door hood render as white glowing tubes with small black caps. The photo shows black metal carriage lanterns (framed glass box, pyramidal cap and finial, wall arm). Fix: model black framed lanterns with 4 glass panes and a dim warm emissive inner bulb, mounted on short black wall brackets at the same height."
+    },
+    {
+      "id": "EXT-R2-3",
+      "severity": "minor",
+      "area": "exterior / ornament",
+      "title": "Crest plaque shape and colour do not match the photo",
+      "views": ["r02/ext_10_portico_closeup.png", "sources/pike_chapter_house_2023.jpg (centre bay between 3F and 2F windows)"],
+      "details": "The model has a garnet heater-shaped shield with a white diagonal bend. The photo shows a white/silver diamond-shaped badge with a dark (navy) centre and pointed tips, about 0.5 m tall. Fix: replace it with a diamond-outline badge plaque (white/silver frame, dark centre field, small Greek letters) at the same position and scale."
+    },
+    {
+      "id": "EXT-R2-4",
+      "severity": "minor",
+      "area": "exterior / materials-geometry",
+      "title": "White slivers show through the brick near all four outer-wing corners",
+      "views": ["r02/ext_01_east_hero.png (SE corner, short white bar x~185 between 3F sill and 2F head)", "r02/ext_04_north_stadium_gable.png (bar x~455 ending mid-wall at ~4.5 m)", "r02/ext_06_west_parking_rear.png (bars x~100 and x~1180 at 3F)", "r02/ext_07_sw_rear_corner.png (segmented bars x~1015)", "review_r02/v2_se_corner_from_east.png", "review_r02/v5_ne_corner_mid_oblique.png"],
+      "details": "About 0.25-0.30 m in from each outer corner, a white strip pokes through the brick plane in segments. It is broken at the floor-slab heights and tapers in v5, so it is coplanar or almost-coplanar geometry. The most likely cause is interior end-wall plaster/lining or partition ends extending to the exterior brick face. It is not the downspout, which is separate and full height at the corner. Fix: trim the interior lining/partition ends at the outer-wing corners so they stop at least 2 cm inside the brick wall's inner face (or delete the overlapping faces), then re-render ext_01/04/06/07 to confirm clean brick."
+    },
+    {
+      "id": "EXT-R2-5",
+      "severity": "minor",
+      "area": "exterior / presentation (render context)",
+      "title": "Context tree canopies show a smooth dome underside",
+      "views": ["r02/ext_02_se_university_oblique.png", "r02/ext_03_ne_stadium_university.png", "r02/ext_05_nw_parking_corner.png", "r02/ext_08_south_gable_elevation.png"],
+      "details": "The render-only campus trees have a large smooth ellipsoid core whose flat, bald underside shows below the leaf clumps, so they read as lumpy broccoli in every hero/oblique view. Fix: shrink the core inside the clump shell or remove it, add clumps on the underside, and vary the silhouette. The saved crabapples/boxwoods are acceptable but should get the same treatment."
+    },
+    {
+      "id": "REF-R2-1",
+      "severity": "moderate",
+      "area": "evidence / reference coverage",
+      "title": "Only one real ground photo: north, south and west elevations are unverified",
+      "views": ["sources/source_index.json", "r02/ext_04_north_stadium_gable.png", "r02/ext_06_west_parking_rear.png", "r02/ext_08_south_gable_elevation.png"],
+      "details": "The rubric requires all elevations, two obliques and closeups. Only pike_chapter_house_2023.jpg (east facade) is archived. The 27 west windows, the west service doors, the 2-per-floor end-gable windows, the gable vents and the chimney position are modeled from aerial/LiDAR inference only. Fix: archive at least 3 more distinct real views (e.g. Street View/Mapillary or published photos of the north gable from Stadium Ave, the west/parking side from the alley, and the south gable/SE oblique), log camera positions in a coverage matrix, and correct any opening-schedule differences. If none can be obtained, document each attempt explicitly."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "minor",
+      "area": "interior / restrooms",
+      "title": "Primitive toilet and urinal geometry",
+      "views": ["r02/int_06_f1_ada_restroom.png", "r02/int_10_f2_brother_restroom.png", "r02/int_13_f3_brother_restroom_showers.png"],
+      "details": "The toilets read as plain tapered white cylinders with no seat, lid or bowl rim (int_10 middle stall, int_06 back stall). The urinals are rectangular boxes with a flat inset. Fix: model elongated vitreous-china bowls with an open-front seat, rim and pedestal plus a chrome flushometer, and wall-hung urinals with a rounded bowl, lip and top spud/flush valve."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "minor",
+      "area": "interior / furniture",
+      "title": "Boxy upholstered furniture and low-poly tableware",
+      "views": ["r02/int_02_f1_brotherhood_great_room.png", "r02/int_07_f2_billiards_rec_lounge.png", "r02/int_04_f1_chapter_dining_hall.png"],
+      "details": "The great-room sofa and armchairs and the billiards-lounge sofa are sharp-edged boxes, and the throw pillows are cubes. The dining plates are visibly 12-sided in the foreground. Fix: add bevels and subdivision to the upholstery, separate seat/back cushions with seams, use rolled or tapered arms and soft pillow shapes, and raise the plate/candle segment count to 32 or more."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "minor",
+      "area": "interior / 3F study commons",
+      "title": "Academic Study Commons sparsely furnished",
+      "views": ["r02/int_12_f3_academic_study_commons.png", "r02/plan_03_f3_cutaway.png"],
+      "details": "The roughly 11 x 9 m south-wing 3F room holds only two 4-seat tables, one bookcase and a whiteboard, so most of the floor is bare (plan_03). Fix: add 2-3 more study tables or a row of carrels, a soft-seating group on an area rug, a second bookcase or printer station, and wall art or corkboards."
+    }
+  ],
+  "uncertainties": [
+    "The west, north and south opening schedules are unverified by ground photography (REF-R2-1).",
+    "Window AC units visible in the reference photo are deliberately omitted. The photo may predate the 2023 renovation, so this is not counted as a defect.",
+    "Interior layout is a plausible reconstruction; no floor plans are available."
+  ],
+  "reviewed_views": [
+    "r02/ext_01_east_hero.png", "r02/ext_02_se_university_oblique.png", "r02/ext_03_ne_stadium_university.png", "r02/ext_04_north_stadium_gable.png",
+    "r02/ext_05_nw_parking_corner.png", "r02/ext_06_west_parking_rear.png", "r02/ext_07_sw_rear_corner.png", "r02/ext_08_south_gable_elevation.png",
+    "r02/ext_09_high_se_aerial.png", "r02/ext_10_portico_closeup.png",
+    "r02/int_01_f1_marble_foyer_stair.png", "r02/int_02_f1_brotherhood_great_room.png", "r02/int_03_f1_chapter_library.png", "r02/int_04_f1_chapter_dining_hall.png",
+    "r02/int_05_f1_commercial_kitchen.png", "r02/int_06_f1_ada_restroom.png", "r02/int_07_f2_billiards_rec_lounge.png", "r02/int_08_f2_chapter_corridor.png",
+    "r02/int_09_f2_brother_suite.png", "r02/int_10_f2_brother_restroom.png", "r02/int_11_f3_executive_boardroom.png", "r02/int_12_f3_academic_study_commons.png",
+    "r02/int_13_f3_brother_restroom_showers.png", "r02/plan_01_f1_cutaway.png", "r02/plan_02_f2_cutaway.png", "r02/plan_03_f3_cutaway.png",
+    "review_r02/v1_ne_corner_from_north.png", "review_r02/v2_se_corner_from_east.png", "review_r02/v3_entry_door_lanterns.png",
+    "review_r02/v4_north_gable_elevation.png", "review_r02/v5_ne_corner_mid_oblique.png"
+  ],
+  "evidence": [
+    "sources/pike_chapter_house_2023.jpg (only ground photo; east facade SE oblique)",
+    "sources/esri_z19_aerial.jpg, esri_z19_gis_overlay.jpg (roof/footprint)",
+    "sources/pike_lidar_heights.json, in2018_29951885_12_ndhm.tif (heights)",
+    "sources/purdue_gis_fid790.json, osm_way_301841252.json, pike_footprint_geometry.json (footprint)",
+    "r02/fresh_open_check.json, r02/change_log.md, review_r01/result.json",
+    "review_r02/verify_r02.py + verify_gates.json (independent reopen, gate checks, 5 EEVEE verification closeups)"
+  ],
+  "recommended_gallery_renders": {
+    "exterior": [
+      "r02/ext_01_east_hero.png",
+      "r02/ext_02_se_university_oblique.png",
+      "r02/ext_03_ne_stadium_university.png",
+      "r02/ext_09_high_se_aerial.png",
+      "r02/ext_10_portico_closeup.png",
+      "r02/ext_07_sw_rear_corner.png"
+    ],
+    "interior": [
+      "r02/int_01_f1_marble_foyer_stair.png",
+      "r02/int_03_f1_chapter_library.png",
+      "r02/int_04_f1_chapter_dining_hall.png",
+      "r02/int_07_f2_billiards_rec_lounge.png",
+      "r02/int_11_f3_executive_boardroom.png"
+    ],
+    "cutaway": ["r02/plan_01_f1_cutaway.png"]
+  }
+}
