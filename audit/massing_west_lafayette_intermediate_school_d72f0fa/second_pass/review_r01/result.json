@@ -1,0 +1,371 @@
+{
+  "building_id": "massing_west_lafayette_intermediate_school_d72f0fa",
+  "building_name": "West Lafayette Intermediate School (1838 N. Salisbury St., West Lafayette, R229)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend",
+  "asset_sha256": "8eb3c51d82748cfc9a5f63578a6dff93b755699c39b304d4d836c1facdd453e3",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:58:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 6.6,
+  "exterior_score": 6.8,
+  "interior_score": 6.6,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.15,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.35,
+          "reason": "Admin and academic wing facades lack the signature vertical smooth light-gray metal spandrel panels directly above each 4x3 window bay and twin mid-height/sill horizontal pale-limestone bands across the brick piers clearly shown in schmidt_exterior_main_entry.jpg (01_ext, 03_ext, 07_ext, 08_ext)."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.25,
+          "reason": "Media Center playground elevation (06_ext) is solid blank brick above the lower windows instead of featuring the continuous upper clerestory window band seen in schmidt_interior_media_center.jpg & idea_award_p61.png; raised clerestory spine has unenclosed end/side window openings letting sky show straight through around floating red trusses (07_ext, 08_ext)."
+        },
+        {
+          "id": "GATE-FOOTPRINT-1",
+          "points": -0.25,
+          "reason": "First glazed bay right of main entry lacks the double aluminum storefront door seen in schmidt_exterior_main_entry.jpg (01_ext, 02_ext); independent BVH audit detected 3 inter-mesh overlaps between WLIS_Exterior_Glazing and WLIS_Exterior_Shell (WLIS_Kalwall_Translucent vs WLIS_Wall_White; WLIS_Glass_Clear vs WLIS_Silver_Metal x2)."
+        }
+      ],
+      "notes": "Bi-directional glazing raycast verified 0 opaque wall blocks behind vertical glazing (mullions only at 0.044 m), and Kalwall clerestory band over the commons reads clearly, but spandrel bays, Media Center clerestory, spine enclosure, and 3 glazing/shell overlaps must be resolved."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.65,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.45,
+          "reason": "Main entry red-steel canopy (01_ext, 02_ext) lacks rear structural steel columns and cross-braced portal trusses (underside red open-web rafters terminate floating in mid-air behind the canopy), uses bright crimson-red roof fascia instead of silver/gray corrugated metal fascia, and mounts WEST LAFAYETTE INTERMEDIATE SCHOOL on an opaque beige slab with doubled ghost drop-shadow blocking the upper vestibule glazing instead of open red lettering on the horizontal red steel portal truss (schmidt_exterior_main_entry.jpg)."
+        },
+        {
+          "id": "EXT-R1-1",
+          "points": -0.25,
+          "reason": "Entry brick piers lack the 3 crisp horizontal pale-limestone bands and flanking dark-charcoal masonry bollard pedestals (schmidt_exterior_main_entry.jpg); exterior American flag UV is mirrored horizontally with the blue star canton on the right fly edge instead of attached to the left flagpole hoist (01_ext)."
+        },
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "Brick monument sign sits directly inside the visitor parking lot drive aisle (01_ext, 03_ext, 09_ext) where none exists in schmidt_exterior_main_entry.jpg or esri_z20_footprint_overlay.png, and the flagpole sits in an offset brown mulch box instead of a centered concrete pedestrian island walkway leading straight to the crosswalk."
+        }
+      ],
+      "notes": "Overall X-wing rotated campus layout, sloped silver commons shed roof, 3x3 Media Center skylight monitors, and gymnasium volume capture the school's silhouette, but hero entry portal, signage, piers, and flag need 1:1 fidelity fixes."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.1,
+      "deductions": [
+        {
+          "id": "GATE-FOOTPRINT-1",
+          "points": -0.6,
+          "reason": "CRITICAL no_footprint_regression failure: WLIS_Site_Grounds baked into the saved .blend spans 290 m x 290 m (X=[-47.179, 242.735], Y=[1805.679, 2095.593]), exceeding modular/manifest.json bounds_world_m (X=[26.051, 196.213], Y=[1856.0, 2020.777]) by 46-75 m on every side and colliding directly with 31 neighboring massing_house_* manifest buildings plus N. Salisbury St. and Meridian St."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.3,
+          "reason": "Open horizontal gap/slit is visible under the Media Center 3x3 skylight roof slab in 09_ext_aerial_overview_sw.png; SE Cafeteria exit door (04_ext) and East Orchestra exit door (05_ext) open directly onto flat green grass with zero concrete stoop, landing pad, or walkway."
+        }
+      ],
+      "notes": "Non-site building shell bounds (X=[26.177, 196.25], Y=[1867.509, 2020.823], Z=[-0.035, 12.19]) align closely with the 45-node OSM way/772742586 footprint, so tightening/removing the over-bounds site slab will immediately restore clean campus placement."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.15,
+      "deductions": [
+        {
+          "id": "EXT-R1-2",
+          "points": -0.2,
+          "reason": "Deciduous trees consist of sparse flat angular diamond/quad leaf cards floating around bare sticks (04_ext, 05_ext, 07_ext); bus-loop school buses are crude bright-yellow rectangular boxes with flat gray strips and tiny disc wheels (07_ext); site lawn is flat uniform bright green."
+        },
+        {
+          "id": "EXT-R1-2",
+          "points": -0.15,
+          "reason": "Sunlit East Gymnasium and Orchestra brick (05_ext) reads pale washed-out pink/beige rather than the richer warm reddish-brown brick seen in schmidt_exterior_main_entry.jpg."
+        }
+      ],
+      "notes": "Brick mortar scale, white TPO roof, corrugated silver roof panels, and crimson structural steel accents are on the right track."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        {
+          "id": "GATE-FOOTPRINT-1",
+          "points": -0.25,
+          "reason": "wlis_audit_render.py excluded WLIS_Exterior_Glazing from _check_sat_overlaps (missing 3 real inter-mesh overlaps) and omitted visible_transmission from the bad-lights check (though all 11 lights passed independently)."
+        }
+      ],
+      "notes": "All 24 PNGs strictly post-date the saved .blend (+15.3s to +291.1s, 0 stale), SHA-256 matches exactly, and 18/18 images are packed."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 6.6,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 1.85,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.5,
+            "reason": "Huge ~25 m x 25 m central zone between Media Center, Gymnasium, Commons, and Service Court is completely unmodeled bare white floor with 3 tiny red dashes (23_cutaway, 24_cutaway); Main Entry Commons Hall (12_int, 24_cutaway) is cavernous and mostly empty with a floating white diagonal ramp/soffit and dark unsealed corner void visible in 01_ext, 02_ext, 12_int, and 13_int."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.4,
+            "reason": "Raw brown exterior brick strips and vertical daylight/black wall gaps show inside finished interior rooms: Gymnasium scoreboard wall left brick strip & right corner slit (17_int), Orchestra room far-corner raw brick seam & raw brick doorway jambs (19_int), and Main Office far-left exterior daylight slit (13_int)."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.25,
+            "reason": "Unenclosed ceiling/roof soffit gaps show above the Spine/Media Center transition (11_int, 14_int right), and exterior windows/tree foliage poke visibly behind the top of the Cafeteria stage proscenium opening (18_int)."
+          }
+        ],
+        "notes": "Ambitious full-school cutaway covering all 36 diagonal wing classrooms plus civic spaces, but core connector rooms, wall/ceiling seams, and Commons Hall need complete architectural enclosure and programming."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & civic spaces",
+        "max": 3.5,
+        "awarded": 2.15,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.45,
+            "reason": "Red-Steel Clerestory Spine (11_int) mismatches idea_award_p61.png (top-right): uses skinny bare red pipes instead of paired brick-and-limestone structural piers supporting the trusses, omits upper charcoal acoustic panels, omits framed corridor storefront glazing & wood classroom doors with black metal frames, and shows a raw unframed white-brick cutout on the right."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.45,
+            "reason": "Media Center (14_int, 15_int) mismatches schmidt_interior_media_center.jpg: missing interior red-brick/limestone window piers, missing continuous upper clerestory band w/ vertical red steel mullions, missing coffered/linear LED ceiling, missing continuous birch wall bookshelves beneath the J.K. Rowling mural, and 80% empty gray floor with only 3 sparse shelves & blocky stepped cubes instead of curved bookcase rows and sculptural wave lounge benches."
+          },
+          {
+            "id": "INT-R1-4",
+            "points": -0.45,
+            "reason": "Robert 'Lefty' Troyer Court Gymnasium (16_int, 17_int) mismatches schmidt_interior_gymnasium.jpg: 'ROBERT \"LEFTY\" TROYER COURT' lettering is on the perpendicular end wall instead of centered above the bleachers, bleachers are dark charcoal w/ thin red strips instead of bright crimson w/ recessed silver step aisles, basketball hoops have nearly invisible glass backboards, opaque white cone-bucket nets, and a solid red bar sticking out of the foreground hoop, and ceiling lacks detailed open-web steel bar joists, perimeter gray pilasters, and two-tone white/cream CMU walls."
+          }
+        ],
+        "notes": "Good high-level layout mapping of WLIS's signature spaces, but the 3 hero civic spaces (Spine, Media Center, Gym) need direct 1:1 visual alignment with the archived Schmidt Associates & KJG IDEA Award photos."
+      },
+      "furnishings_and_props": {
+        "label": "Furnishings, seating, millwork & instruments",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          {
+            "id": "INT-R1-5",
+            "points": -0.25,
+            "reason": "Orchestra cellos/double basses (19_int) read as floating orange double-oval bowling pins on sticks alongside boxy music stands/chairs; STEM Lab table props (21_int) are crude gray T-posts and plain blue/green cylinders; Grade 5 Classroom cubby lockers (20_int) are flat gray rectangles instead of open 3D birch cubby compartments with hooks/items and contoured cantilever student chairs."
+          },
+          {
+            "id": "INT-R1-5",
+            "points": -0.3,
+            "reason": "Student Restroom (22_int) has a single unenclosed floating gray divider board (no front stall pilaster or door) and a smooth white bucket-cylinder toilet with no flushometer/tank or sculpted rim/seat; Main Office (13_int) has an unframed corridor hole exposing a red pole and lacks reception/visitor seating and finishes."
+          }
+        ],
+        "notes": "Folding cafeteria tables with red-rimmed stools and birch base cabinetry are strong starting points; upgrading sculptural fidelity of instruments, seating, cubbies, lab gear, and restroom fixtures will bring interiors to 10/10."
+      },
+      "materials_lighting_and_craft": {
+        "label": "Materials, lighting, textures & craft",
+        "max": 1.5,
+        "awarded": 1.15,
+        "deductions": [
+          {
+            "id": "INT-R1-5",
+            "points": -0.2,
+            "reason": "Gymnasium floor (16_int, 17_int) looks like flat matte tan plastic with 2 pink rectangles instead of varnished maple hardwood planks with crisp basketball key, 3-point arcs, free-throw circles, and crimson sidelines; Cafeteria (18_int) covers the entire dining floor in dizzying wall-to-wall red/white checkerboard instead of clean gray/white VCT with the red/white/gray checkered pattern restricted to the side corridor/serving-line border (schmidt_interior_cafeteria.jpg)."
+          },
+          {
+            "id": "INT-R1-5",
+            "points": -0.15,
+            "reason": "Grade 5 Classroom world map (20_int) shows 5 crude pastel polygons instead of recognizable continents; STEM Lab Periodic Table (21_int) shows blank colored squares with zero element symbols; Classroom, STEM Lab, and Orchestra ceilings lack full 2x4 acoustic grid troffer arrays (1 lone fixture per room)."
+          }
+        ],
+        "notes": "Clean AgX lighting with 0 visible AREA light panels and crisp TrueType headers on WLIS signs/scoreboards/mural."
+      }
+    },
+    "reviewed_views": [
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/11_int_clerestory_spine.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/12_int_commons_entry_hall.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/13_int_main_office_reception.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/14_int_media_center_hero.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/15_int_media_center_reading.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/16_int_gymnasium_hero.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/17_int_gymnasium_scoreboard.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/18_int_cafeteria_stage.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/19_int_orchestra_room.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/20_int_grade5_classroom.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/21_int_stem_science_lab.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/22_int_student_restroom.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/23_cutaway_full_campus_plan.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/24_cutaway_commons_core_oblique.png"
+    ]
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "GATE-FOOTPRINT-1",
+      "severity": "critical",
+      "scope": "technical_footprint",
+      "summary": "Saved WLIS_Site_Grounds slab (290 m x 290 m) collides with 31 neighboring manifest buildings and streets; 3 glazing/shell BVH overlaps.",
+      "details": "WLIS_Site_Grounds spans X=[-47.179, 242.735], Y=[1805.679, 2095.593], exceeding manifest bounds_world_m (X=[26.051, 196.213], Y=[1856.0, 2020.777]) and colliding with 31 massing_house_* assets plus N. Salisbury St. and Meridian St. Remove the over-bounds site slab from the saved .blend (keep wide roads/parking/lawn staging render-only, or strictly scope permanent plaza/courtyard/flagpole inside the school's own lot with 0 manifest collisions). Also fix the 3 WLIS_Exterior_Glazing vs WLIS_Exterior_Shell BVH overlaps (at [159.78, 1935.56, 8.35] and [111.48, 1907.35, 3.25]) and include WLIS_Exterior_Glazing + visible_transmission in wlis_audit_render.py."
+    },
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "scope": "exterior",
+      "summary": "Main Entry canopy, signage, brick piers, mirrored US flag & drive-aisle monument sign mismatch schmidt_exterior_main_entry.jpg.",
+      "details": "(1) Add rear red steel portal columns & cross-braced trusses connecting cleanly to the building wall (no floating rafters terminating in mid-air) and change canopy roof fascia from bright crimson to silver/gray corrugated metal. (2) Remove the opaque beige sign box & ghost drop-shadow blocking upper vestibule glass; mount open red WEST LAFAYETTE INTERMEDIATE SCHOOL lettering directly on the horizontal red steel portal truss. (3) Add 3 pale-limestone horizontal bands & flanking dark-charcoal masonry bollards to both entry brick piers. (4) Flip the US flag texture horizontally so the blue star canton attaches to the left flagpole hoist, center the flagpole on a concrete pedestrian island leading straight to the crosswalk, and remove the monument sign from the asphalt parking drive lane."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "summary": "Missing window spandrel panels & limestone bands, Media Center roof gap & missing upper clerestory, unenclosed spine bays, doors on grass, and crude trees/buses.",
+      "details": "(1) Add smooth light-gray metal spandrel panels directly above every Admin/Academic 4x3 window bay up to the silver fascia plus twin mid-height/sill pale-limestone bands across brick piers (schmidt_exterior_main_entry.jpg). (2) Seal the horizontal roof-wall gap under the Media Center 3x3 skylight roof (09_ext) and add the continuous Media Center upper clerestory window band overlooking the playground (06_ext). (3) Enclose all open clerestory spine end/side bays (07_ext, 08_ext). (4) Add double aluminum storefront entry door in the first glazed bay right of main entry, and add concrete landing stoops/walkways beneath the SE Cafeteria (04_ext) and East Orchestra (05_ext) exit doors. (5) Deepen sunlit east brick tone, replace sparse angular diamond-card trees with fuller layered organic canopies, and upgrade or remove boxy rectangular yellow school buses."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "summary": "Unmodeled 25m x 25m central core void, cavernous empty Commons Hall w/ floating diagonal ramp, raw exterior brick wall seams & daylight slits.",
+      "details": "(1) Program and furnish the empty central zone between Media Center, Gym, Commons, and Service Court (23_cutaway, 24_cutaway: kitchen/serving/corridor/restrooms/mechanical) and finish the Main Entry Commons Hall (12_int) eliminating the floating white diagonal soffit/ramp and dark corner void visible in 01_ext, 02_ext, 12_int, and 13_int. (2) Seal all exposed raw exterior brick strips and daylight wall gaps: Gym scoreboard wall left brick seam & right corner gap (17_int), Orchestra far-corner brick seam & brick doorway jambs (19_int), Main Office left daylight slit (13_int), Spine/Media Center ceiling soffit gaps (11_int, 14_int), and Cafeteria stage proscenium upper window/foliage leak (18_int)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "summary": "Clerestory Spine corridor (11_int) mismatches idea_award_p61.png (top-right).",
+      "details": "Replace skinny red pipes with paired brick-and-limestone structural piers supporting the red steel open-web trusses, add charcoal acoustic wall panels above the clerestory soffit, add framed interior storefront glazing & wood classroom doors in dark metal frames along corridor walls (replacing the unframed white-brick wall cutout on the right), and add patterned black/gray/red terrazzo corridor bands."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "summary": "Media Center (14_int, 15_int) mismatches schmidt_interior_media_center.jpg.",
+      "details": "Add warm brick-and-limestone interior piers between playground windows, continuous upper clerestory window band with vertical red steel mullions, coffered/linear LED ceiling with skylight wells, continuous wall-to-wall birch bookshelves packed with varied books directly below the J.K. Rowling mural, curved rows of low birch bookcases across the reading floor, warm striated beige/gray carpet with bold red/gray striped accent rug, and sculptural organic curved red & charcoal wave lounge benches on tapered wood legs (replacing sparse stepped-cube blocks)."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "scope": "interior",
+      "summary": "Gymnasium (16_int, 17_int) mismatches schmidt_interior_gymnasium.jpg.",
+      "details": "Move 'ROBERT \"LEFTY\" TROYER COURT' lettering above the bleachers wall, restyle bleachers bright crimson-red with recessed silver step aisles, upgrade maple court with realistic varnished hardwood plank grain + full basketball court key/3-pt/free-throw/center markings, replace opaque white bucket nets & foreground red bar with black-framed glass backboards, crimson bottom padding, diagonal dark steel ceiling trusses, orange breakaway rims & open mesh nets, and refine exposed open-web steel ceiling joists, vertical gray wall pilasters, and two-tone white/cream CMU walls."
+    },
+    {
+      "id": "INT-R1-5",
+      "severity": "major",
+      "scope": "interior",
+      "summary": "Cafeteria flooring, Orchestra instruments, Classroom/STEM graphics & props, Main Office, and Student Restroom craft need polish.",
+      "details": "(1) Cafeteria (18_int): restrict crimson/white/gray checkered VCT to the side serving-line/corridor border with clean gray/white VCT across the main dining floor (schmidt_interior_cafeteria.jpg), add acoustic wall panels & double oak exit doors w/ clock below the US flag. (2) Orchestra (19_int): replace double-oval orange snowman shapes with sculpted violin/cello/double-bass bodies on angled oak racks, contoured orchestra chairs, angled music stands w/ sheet music, and two-zone dark + diagonal red-striped carpet. (3) Grade 5 Classroom (20_int): replace 5-polygon world map with real continent artwork, carve open 3D birch cubbies w/ items below upper cabinets, add sink counter, contoured cantilever chairs, and full 2x4 ceiling troffer grid. (4) STEM Lab (21_int): populate Periodic Table with crisp element symbols, replace T-post/cylinder table props with recognizable microscopes/beakers/trays, add interior borrowed-light observation window over sink cabinets (schmidt_interior_science_classroom.jpg), and full 2x4 ceiling troffers. (5) Restroom (22_int): add full enclosed ADA stall partition with pilaster & door, commercial sculpted porcelain toilet w/ chrome flushometer valve, recessed hollow sink basins w/ faucets & soap dispensers, and floor tile/drain. (6) Main Office (13_int): frame corridor wood/glass door and add reception/visitor seating."
+    }
+  ],
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": false
+  },
+  "reviewed_views": [
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/01_ext_hero_main_entry.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/02_ext_canopy_detail.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/03_ext_monument_and_admin.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/04_ext_se_commons_cafe.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/05_ext_east_gym_orchestra.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/06_ext_playground_courtyard.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/07_ext_north_bus_loop.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/08_ext_nw_sw_academic_wings.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/09_ext_aerial_overview_sw.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/10_ext_aerial_overview_ne.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/11_int_clerestory_spine.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/12_int_commons_entry_hall.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/13_int_main_office_reception.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/14_int_media_center_hero.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/15_int_media_center_reading.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/16_int_gymnasium_hero.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/17_int_gymnasium_scoreboard.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/18_int_cafeteria_stage.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/19_int_orchestra_room.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/20_int_grade5_classroom.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/21_int_stem_science_lab.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/22_int_student_restroom.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/23_cutaway_full_campus_plan.png",
+    "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/r01/24_cutaway_commons_core_oblique.png"
+  ],
+  "evidence": {
+    "disk_sha256_verified": "8eb3c51d82748cfc9a5f63578a6dff93b755699c39b304d4d836c1facdd453e3",
+    "disk_bytes": 2657694,
+    "renders_count": 24,
+    "stale_renders": 0,
+    "fresh_open_independent_blender_5_3": {
+      "scene": "Building_massing_west_lafayette_intermediate_school_d72f0fa",
+      "collection": "Asset_massing_west_lafayette_intermediate_school_d72f0fa",
+      "root_object": "AssetRoot_massing_west_lafayette_intermediate_school_d72f0fa",
+      "total_objects": 18,
+      "mesh_count": 6,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "libraries": 0,
+      "images_packed": 18,
+      "images_unpacked": 0,
+      "lights_total": 11,
+      "bad_lights": 0,
+      "nan_verts": 0,
+      "non_site_bounds_world_m": [
+        [26.177, 196.25],
+        [1867.509, 2020.823],
+        [-0.035, 12.19]
+      ],
+      "all_bounds_world_m": [
+        [-47.179, 242.735],
+        [1805.679, 2095.593],
+        [-0.24, 12.19]
+      ],
+      "manifest_bounds_world_m": [
+        [26.05060386657715, 196.213134765625],
+        [1856.0, 2020.77685546875],
+        [0.0, 12.199999809265137]
+      ],
+      "manifest_neighbor_collisions_from_site_grounds": 31,
+      "inter_mesh_bvh_overlaps": [
+        {
+          "a": "WLIS_Exterior_Glazing",
+          "b": "WLIS_Exterior_Shell",
+          "pairs": 3
+        }
+      ],
+      "blocked_exterior_glazing_opaque_walls": 0
+    },
+    "sources_reviewed": [
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/esri_z20_footprint_overlay.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_exterior_main_entry.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/idea_award_p61.png",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_media_center.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_gymnasium.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_cafeteria.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_classroom.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_science_classroom.jpg",
+      "audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/sources/schmidt_interior_orchestra_room.jpg"
+    ]
+  },
+  "recommended_gallery_renders": []
+}
