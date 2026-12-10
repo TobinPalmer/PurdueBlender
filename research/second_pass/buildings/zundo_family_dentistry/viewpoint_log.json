@@ -1,0 +1,18 @@
+{
+  "asset_id": "zundo_family_dentistry",
+  "manifest_id": "massing_zundo_family_dentistry_f840e2b",
+  "address": "1827 Northwestern Avenue, West Lafayette, IN 47906",
+  "parcel_id": "79-07-18-102-015.000-026",
+  "coordinates_wgs84": [40.44577, -86.92196],
+  "placement_origin_xy_m": [-702.407752, 2039.75127],
+  "sources": [
+    {"id": "S01", "file": "audit/zundo_family_dentistry/second_pass/sources/S01_esri_aerial_z19.png", "type": "aerial_nadir", "view": "Neighborhood context (SW corner of Northwestern Ave & Lindberg Rd)"},
+    {"id": "S02", "file": "audit/zundo_family_dentistry/second_pass/sources/S02_esri_aerial_z20_closeup.png", "type": "aerial_closeup_leaf_off", "view": "Roof ridges, twin 45-deg valleys, twin West vents, SE concrete entry ramp, South gable covered porch, 17-space parking lot"},
+    {"id": "S03", "file": "audit/zundo_family_dentistry/second_pass/sources/S03_wayback_16453.png", "type": "aerial_wayback_2024", "view": "2024-12-12 Wayback confirmation of cross-gable roof & site entries"},
+    {"id": "S04", "file": "audit/zundo_family_dentistry/second_pass/sources/S04_bing_aerial_z19.png", "type": "aerial_leaf_on", "view": "Summer leaf-on context & Northwestern Ave driveway apron"},
+    {"id": "S05", "file": "audit/zundo_family_dentistry/second_pass/sources/S05_bing_aerial_z20.png", "type": "aerial_leaf_on_closeup", "view": "Summer roof pitch shadows, white soffits, landscaping & South porch"},
+    {"id": "S06", "file": "audit/zundo_family_dentistry/second_pass/sources/S06_indiana_parcel_record.json", "type": "gis_parcel", "view": "Tippecanoe County Assessor parcel 79-07-18-102-015.000-026 (Class 499 commercial)"},
+    {"id": "S07", "file": "audit/zundo_family_dentistry/second_pass/sources/S07_zundo_official_logo.png", "type": "official_brand", "view": "Official Zundo Family Dentistry slate-blue crescent-smile wordmark"},
+    {"id": "GIS", "file": "audit/zundo_family_dentistry/second_pass/sources/in_bldg_fp.json", "type": "lidar_footprint", "view": "Indiana 2018 LiDAR building footprint objectid 431121 corroborating OSM way 887558318"}
+  ]
+}

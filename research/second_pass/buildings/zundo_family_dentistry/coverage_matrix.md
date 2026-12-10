@@ -1,0 +1,11 @@
+# Coverage Matrix — R224 Zundo Family Dentistry (`zundo_family_dentistry`)
+
+| Architectural Aspect | Primary Sources | Coverage | Confidence | Notes |
+|---|---|---|---|---|
+| Identity, Address & Branding | `zundodental.com`, `S07_zundo_official_logo.png`, `S06` parcel record | Complete | **High** | 1827 Northwestern Ave (Parcel `79-07-18-102-015.000-026`), Dr. Erik Zundo DDS & Dr. Sarah Sautter DDS; exact slate-blue crescent-smile logo |
+| Plan Footprint & Orientation | `osm_way_887558318_raw.json`, `in_bldg_fp.json` (`objectid 431121`), `S01`–`S05` | Complete | **High** | 8-vertex T-shaped footprint (`10.02 × 24.65 m` main bar + `5.24 × 10.02 m` East wing), centroid `[-702.407752, 2039.751270]` |
+| Roof Form, Ridges, Valleys & Vents | `S01`, `S02`, `S03`, `S04`, `S05` | Complete | **High** | T-shaped pitched cross-gable weathered charcoal-taupe asphalt shingle roof, twin 45° valleys, white boxed eaves/gutters, twin dark rooftop vent pipes West of main ridge |
+| Vertical Scale (Eave & Ridge Z) | `S02` & `S05` shadow comparison vs adjacent 1-story ranch homes | Good | **Medium-High** | Single-story commercial-residential clinic (`3.20 m` eave / `5.35 m` `5:12` ridge; `min_z = 0.000 m`) |
+| Patient Entrances & Sidewalks | `S02`, `S05` | Complete | **High** | Paved 17-space South/SE parking lot, wide white SE concrete entry walkway/pad on East wing, recessed South gable covered porch stoop |
+| Wall Materials & Fenestration | `S02`, `S05`, `source_record_r2.md` (light-colored low office), West Lafayette corridor | Contextual | **Medium** | Warm tan brick wainscot + limestone water-table + cream-putty clapboard siding + white trim + recessed multi-pane clinical windows (explicitly documented where street closeup is tree-screened) |
+| Interior Clinical Program | `zundodental.com` clinical services (exams, cleanings, pediatric care, implants, digital imaging, 2 dentists) | Programmatic | **Medium** | Complete walkable 1-story 2-dentist clinic (~297 m²): East Reception & Kids' Nook, 4 West Windowed Dental Operatories, Central Sterilization Bay, Panoramic/CBCT X-Ray Alcove, Patient ADA Restroom, Doctors' Consult & Office Suite, Staff Breakroom & Compressor/Vacuum Mechanical Room |
