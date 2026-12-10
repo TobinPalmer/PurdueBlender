@@ -1,6 +1,6 @@
 import math
 from du_common import (
-    MeshBuilder, Frame2D, INNER_VERTS, UPPER_INNER, STAIR_SLAB_POLY, offset_poly_inward,
+    MeshBuilder, Frame2D, INNER_VERTS, UPPER_INNER, FULL_SLAB_POLY, STAIR_SLAB_POLY, offset_poly_inward,
     FW_S, FW_N, FW_W, FE_S, FE_N, FE_E, FP_S, FC_S,
     Z_F1, add_area_light,
 )
@@ -26,24 +26,65 @@ def _drum_light(mb, cx, cy, z_ceil, rad=0.22):
     mb.cyl_z(cx, cy, z_ceil - 0.035, z_ceil - 0.004, rad + 0.02, rad + 0.02, segs=14, mk="brass")
     mb.cyl_z(cx, cy, z_ceil - 0.10, z_ceil - 0.036, rad, rad * 0.92, segs=14, mk="lamp_glow")
 
+def _bevel_box(mb, fr, s0, s1, d0, d1, z0, z1, r, mk):
+    """Softly chamfered/beveled cushion or pillow prism along frame `fr` (eliminates harsh 90-deg flat blocks!)."""
+    r = min(r, 0.25 * (s1 - s0), 0.25 * (d1 - d0), 0.35 * (z1 - z0))
+    # Octagonal horizontal profile extruded across 3 Z-tiers (bottom inset, mid full, top inset)
+    def ring(ins, z):
+        a0, a1 = s0 + ins, s1 - ins; b0, b1 = d0 + ins, d1 - ins
+        c = max(r * 0.65, 0.01)
+        return [fr.pt(a0 + c, b0, z), fr.pt(a1 - c, b0, z), fr.pt(a1, b0 + c, z), fr.pt(a1, b1 - c, z),
+                fr.pt(a1 - c, b1, z), fr.pt(a0 + c, b1, z), fr.pt(a0, b1 - c, z), fr.pt(a0, b0 + c, z)]
+    r_b = ring(r, z0); r_m0 = ring(0.0, z0 + r); r_m1 = ring(0.0, z1 - r); r_t = ring(r, z1)
+    mb.poly(list(reversed(r_b)), mk); mb.poly(r_t, mk)
+    for ra, rb in [(r_b, r_m0), (r_m0, r_m1), (r_m1, r_t)]:
+        for i in range(8):
+            j = (i + 1) % 8
+            mb.quad(ra[i], ra[j], rb[j], rb[i], mk)
+
+def _tilted_pillow(mb, fr, sc, dc, z0, w=0.38, h=0.34, t=0.11, tilt_d=0.07, face="+D", mk="du_gold"):
+    """Softly beveled leaning throw pillow (never a rigid vertical cube!)."""
+    sgn = 1.0 if face == "+D" else -1.0
+    # 2x4 front/back faces with pinched edges & backward lean
+    hw, ht = 0.5 * w, 0.5 * t
+    def q(ds, dd, dz): return fr.pt(sc + ds, dc + sgn * dd, z0 + dz)
+    # Soft pillow profile: fuller in center, tapered edges, leaning back by tilt_d
+    b0, b1 = q(-hw, -ht*0.4, 0.0), q(hw, -ht*0.4, 0.0)
+    b2, b3 = q(hw, ht*0.4, 0.0), q(-hw, ht*0.4, 0.0)
+    m0, m1 = q(-hw*1.04, -ht - tilt_d*0.45, h*0.5), q(hw*1.04, -ht - tilt_d*0.45, h*0.5)
+    m2, m3 = q(hw*1.04, ht - tilt_d*0.45, h*0.5), q(-hw*1.04, ht - tilt_d*0.45, h*0.5)
+    t0, t1 = q(-hw*0.92, -ht*0.35 - tilt_d, h), q(hw*0.92, -ht*0.35 - tilt_d, h)
+    t2, t3 = q(hw*0.92, ht*0.35 - tilt_d, h), q(-hw*0.92, ht*0.35 - tilt_d, h)
+    mb.quad(b3, b2, b1, b0, mk); mb.quad(t0, t1, t2, t3, mk)
+    for ra, rb in [((b0,b1,b2,b3), (m0,m1,m2,m3)), ((m0,m1,m2,m3), (t0,t1,t2,t3))]:
+        for i in range(4):
+            j = (i + 1) % 4
+            mb.quad(ra[i], ra[j], rb[j], rb[i], mk)
+
 def _sofa(mb, fr, sc, dc, z0, length=2.15, depth=0.88, face="+D", mk="leather"):
-    """Rolled-arm leather/linen fraternity sofa (zero collisions!)."""
+    """Plush rolled-arm leather fraternity sofa with softly beveled cushions & leaning throw pillows!"""
     hs, hd = 0.5 * length, 0.5 * depth
-    mb.fbox(fr, sc - hs, sc + hs, dc - hd, dc + hd, z0 + 0.10, z0 + 0.42, mk)
+    _bevel_box(mb, fr, sc - hs, sc + hs, dc - hd, dc + hd, z0 + 0.10, z0 + 0.40, 0.035, mk)
     for sx in (sc - hs + 0.10, sc + hs - 0.10):
         for dy in (dc - hd + 0.10, dc + hd - 0.10):
             mb.fbox(fr, sx - 0.04, sx + 0.04, dy - 0.04, dy + 0.04, z0, z0 + 0.098, "walnut")
-    # Backrest & rolled arms
-    bd0, bd1 = (dc - hd, dc - hd + 0.22) if face == "+D" else (dc + hd - 0.22, dc + hd)
-    mb.fbox(fr, sc - hs + 0.18, sc + hs - 0.18, bd0, bd1, z0 + 0.422, z0 + 0.88, mk)
-    for ax0, ax1 in [(sc - hs, sc - hs + 0.18), (sc + hs - 0.18, sc + hs)]:
-        mb.fbox(fr, ax0, ax1, dc - hd, dc + hd, z0 + 0.422, z0 + 0.66, mk)
-    # 3 plush seat cushions
-    cw = (length - 0.40) / 3.0
-    sd0, sd1 = (bd1 + 0.01, dc + hd - 0.02) if face == "+D" else (dc - hd + 0.02, bd0 - 0.01)
+    # Softly beveled backrest cushions & cylindrical rolled bolster arms!
+    bd0, bd1 = (dc - hd, dc - hd + 0.23) if face == "+D" else (dc + hd - 0.23, dc + hd)
+    _bevel_box(mb, fr, sc - hs + 0.18, sc + hs - 0.18, bd0, bd1, z0 + 0.40, z0 + 0.88, 0.055, mk)
+    for ax0, ax1 in [(sc - hs, sc - hs + 0.17), (sc + hs - 0.17, sc + hs)]:
+        mb.fbox(fr, ax0 + 0.02, ax1 - 0.02, dc - hd + 0.02, dc + hd - 0.02, z0 + 0.402, z0 + 0.60, mk)
+        ac = 0.5 * (ax0 + ax1)
+        mb.cyl_axis(fr.pt(ac, dc - hd + 0.02, z0 + 0.62), fr.pt(ac, dc + hd - 0.02, z0 + 0.62), 0.098, mk, segs=16)
+    # 3 softly beveled plush seat cushions
+    cw = (length - 0.38) / 3.0
+    sd0, sd1 = (bd1 + 0.01, dc + hd - 0.01) if face == "+D" else (dc - hd + 0.01, bd0 - 0.01)
     for i in range(3):
-        c0 = sc - hs + 0.20 + i * cw + 0.015
-        mb.fbox(fr, c0, c0 + cw - 0.03, sd0, sd1, z0 + 0.422, z0 + 0.52, mk)
+        c0 = sc - hs + 0.19 + i * cw + 0.012
+        _bevel_box(mb, fr, c0, c0 + cw - 0.024, sd0, sd1, z0 + 0.402, z0 + 0.535, 0.042, mk)
+    # 2 soft angled accent throw pillows nestled in sofa corners!
+    pd = (bd1 + 0.10) if face == "+D" else (bd0 - 0.10)
+    _tilted_pillow(mb, fr, sc - hs + 0.42, pd, z0 + 0.536, w=0.38, h=0.34, t=0.12, tilt_d=0.07, face=face, mk="navy_wall")
+    _tilted_pillow(mb, fr, sc + hs - 0.42, pd, z0 + 0.536, w=0.38, h=0.34, t=0.12, tilt_d=0.07, face=face, mk="du_gold")
 
 def _chair(mb, fr, sc, dc, z0, face="+D", mk_wood="oak_trim", mk_seat="navy_wall"):
     mb.fbox(fr, sc - 0.23, sc + 0.23, dc - 0.23, dc + 0.23, z0 + 0.44, z0 + 0.49, mk_seat)
@@ -93,24 +134,33 @@ def _hollow_vanity(mb, fr, s0, s1, d0, d1, z0, sinks=2, face="+D"):
     mb.fbox(fr, s0 + 0.18, s1 - 0.18, md + 0.02, md + 0.075, z0 + 2.05, z0 + 2.08, "lamp_glow")
 
 def _toilet_stall(mb, fr, s0, s1, d0, d1, z0, open_door=True):
-    """Royal-Blue pilastered restroom stall w/ sculpted 3D porcelain toilet & chrome grab bar (100% open front visibility!)."""
-    # Right divider against wall + shorter left divider wing so open ADA toilet is clearly visible!
+    """Royal-Blue pilastered restroom stall w/ sculpted 3D porcelain toilet & wall-mounted chrome ADA grab bar on subway tile!"""
+    # Clean left Royal-Blue divider & front pilaster (NO redundant blue wall-cladding sheet on right subway-tiled wall!)
     mb.fbox(fr, s0, s0 + 0.045, d0 + 0.52, d1, z0 + 0.28, z0 + 1.96, "du_blue")
-    mb.fbox(fr, s1 - 0.045, s1, d0, d1, z0 + 0.28, z0 + 1.96, "du_blue")
     mb.fbox(fr, s0, s0 + 0.06, d0 + 0.48, d0 + 0.56, z0, z0 + 2.04, "du_blue")
-    mb.fbox(fr, s1 - 0.06, s1, d0, d0 + 0.08, z0, z0 + 2.04, "du_blue")
-    if open_door:
-        mb.fbox(fr, s1 - 0.11, s1 - 0.06, d0 + 0.08, d0 + 0.68, z0 + 0.28, z0 + 1.92, "du_blue")
-    else:
-        mb.fbox(fr, s0 + 0.08, s1 - 0.08, d0 + 0.02, d0 + 0.06, z0 + 0.28, z0 + 1.92, "du_blue")
     sc = 0.5 * (s0 + s1)
     mb.fbox(fr, sc - 0.21, sc + 0.21, d1 - 0.24, d1 - 0.04, z0 + 0.42, z0 + 0.84, "porcelain")
     tx, ty = fr.xy(sc, d1 - 0.44)
-    mb.cyl_z(tx, ty, z0, z0 + 0.34, 0.13, 0.16, segs=12, mk="porcelain")
-    mb.cyl_z(tx, ty, z0 + 0.342, z0 + 0.43, 0.20, 0.22, segs=14, mk="porcelain")
-    mb.cyl_z(tx, ty, z0 + 0.432, z0 + 0.455, 0.19, 0.19, segs=14, mk="white_trim")
-    mb.cyl_axis(fr.pt(sc - 0.24, d1 - 0.18, z0 + 0.78), fr.pt(sc - 0.16, d1 - 0.18, z0 + 0.78), 0.012, "chrome", segs=6)
-    mb.cyl_axis(fr.pt(s1 - 0.09, d1 - 0.88, z0 + 0.86), fr.pt(s1 - 0.09, d1 - 0.12, z0 + 0.86), 0.018, "chrome", segs=8)
+    mb.cyl_z(tx, ty, z0, z0 + 0.34, 0.13, 0.16, segs=16, mk="porcelain")
+    mb.cyl_z(tx, ty, z0 + 0.342, z0 + 0.43, 0.20, 0.22, segs=18, mk="porcelain")
+    mb.cyl_z(tx, ty, z0 + 0.432, z0 + 0.455, 0.19, 0.19, segs=18, mk="white_trim")
+    mb.cyl_axis(fr.pt(sc - 0.24, d1 - 0.18, z0 + 0.78), fr.pt(sc - 0.16, d1 - 0.18, z0 + 0.78), 0.012, "chrome", segs=8)
+    # Chrome ADA grab bar + wall mounting flanges mounted directly onto right white subway-tiled wall!
+    mb.cyl_axis(fr.pt(s1 - 0.075, d1 - 0.92, z0 + 0.86), fr.pt(s1 - 0.075, d1 - 0.14, z0 + 0.86), 0.019, "chrome", segs=10)
+    for gd in (d1 - 0.90, d1 - 0.16):
+        mb.cyl_axis(fr.pt(s1 - 0.075, gd, z0 + 0.86), fr.pt(s1 - 0.005, gd, z0 + 0.86), 0.018, "chrome", segs=8)
+
+def _towel_and_bin(mb, fr, sc, dn, z0):
+    """Brushed-stainless wall-mounted paper towel dispenser w/ dark bottom slot + open-chute stainless waste bin!"""
+    # Brushed-stainless paper towel dispenser + recessed dark towel slot & white towel tip
+    mb.fbox(fr, sc - 0.18, sc + 0.18, dn - 0.15, dn, z0 + 1.24, z0 + 1.72, "chrome")
+    mb.fbox(fr, sc - 0.15, sc + 0.15, dn - 0.156, dn - 0.148, z0 + 1.28, z0 + 1.68, "stainless")
+    mb.fbox(fr, sc - 0.13, sc + 0.13, dn - 0.14, dn - 0.06, z0 + 1.225, z0 + 1.242, "black_mat")
+    mb.fbox(fr, sc - 0.10, sc + 0.10, dn - 0.12, dn - 0.10, z0 + 1.18, z0 + 1.226, "linen")
+    # Open-chute brushed-stainless waste receptacle w/ recessed dark chute throat!
+    mb.fbox(fr, sc - 0.19, sc + 0.19, dn - 0.34, dn - 0.02, z0 + 0.008, z0 + 0.68, "chrome")
+    mb.fbox(fr, sc - 0.20, sc + 0.20, dn - 0.35, dn - 0.01, z0 + 0.682, z0 + 0.72, "stainless")
+    mb.fbox(fr, sc - 0.14, sc + 0.14, dn - 0.28, dn - 0.08, z0 + 0.721, z0 + 0.735, "black_mat")
 
 def build_interior_f1(mats, col, root):
     arch = MeshBuilder("DU_Int_F1_Arch", mats)
@@ -118,10 +168,8 @@ def build_interior_f1(mats, col, root):
     uv01 = [(0, 0), (1, 0), (1, 1), (0, 1)]
     Z0, ZC = 0.08, Z_F1  # 0.08m floor finish, 3.45m ceiling
 
-    # 1. SEALED F1 FLOOR SLAB & F1/F2 CEILING SLAB (flush 1.2cm inset along walls -> ZERO green grass slivers!)
-    flr_poly = list(offset_poly_inward(UPPER_INNER, 0.012))
-    flr_poly[2] = (flr_poly[2][0] + FC_S.vx * 0.32, flr_poly[2][1] + FC_S.vy * 0.32)
-    flr_poly[3] = (flr_poly[3][0] + FC_S.vx * 0.32, flr_poly[3][1] + FC_S.vy * 0.32)
+    # 1. SEALED F1 FLOOR SLAB & F1/F2 CEILING SLAB (flush 5mm parallel along ALL walls -> ZERO grass/ceiling gaps!)
+    flr_poly = FULL_SLAB_POLY
     def part_const_s(fr, s_c, d0, d1, holes=(), mk_l="plaster", mk_r="plaster"):
         pf = Frame2D(fr.xy(s_c + 0.07, d0), fr.xy(s_c + 0.07, d1))
         arch.wall_holes(pf, 0.0, d1 - d0, 0.0, 0.14, Z0 + 0.009, ZC - 0.012, holes, mk_r, mk_l)
@@ -149,38 +197,47 @@ def build_interior_f1(mats, col, root):
     part_const_s(FW_S, 20.78, 6.94, 10.34, holes=[], mk_l="plaster", mk_r="subway_tile")
     part_const_s(FW_S, 24.44, 6.94, 10.34, holes=[], mk_l="subway_tile", mk_r="plaster")
     part_const_d(FW_S, 6.88, 20.88, 24.34, holes=[(21.80, 22.85, Z0, 2.34)], mk_s="plaster", mk_n="subway_tile")
-    # 4-Wall Subway Tile in Kitchen (including behind West range!) & 1F Restroom (including under frosted window!)
+    # 4-Wall Full-Height Subway-Tiled North Kitchen Wall (seals floor-to-ceiling w/ clean North window opening -> ZERO upper gap!)
     arch.fbox(FW_S, 7.73, 7.765, 6.08, 10.30, Z0 + 0.01, 2.25, "subway_tile")
-    arch.fbox(FW_S, 7.76, 10.95, 10.30, 10.34, Z0 + 0.01, 2.25, "subway_tile")
-    arch.fbox(FW_S, 12.10, 13.68, 10.30, 10.34, Z0 + 0.01, 2.25, "subway_tile")
-    arch.fbox(FW_S, 20.88, 22.36, 10.30, 10.34, Z0 + 0.01, 2.35, "subway_tile")
-    arch.fbox(FW_S, 22.36, 23.44, 10.30, 10.34, Z0 + 0.01, 1.16, "subway_tile")
-    arch.fbox(FW_S, 23.44, 24.34, 10.30, 10.34, Z0 + 0.01, 2.35, "subway_tile")
-    # Continuous white baseboards along South & East/West exterior interior faces (clean & flush!)
-    arch.fbox(FW_S, 0.62, 7.52, 0.40, 0.42, Z0 + 0.008, Z0 + 0.14, "white_trim")
-    arch.fbox(FW_S, 7.76, 15.36, 0.40, 0.42, Z0 + 0.008, Z0 + 0.14, "white_trim")
-    arch.fbox(FE_S, 0.55, 6.56, 0.40, 0.42, Z0 + 0.008, Z0 + 0.14, "white_trim")
-    arch.fbox(FE_S, 8.84, 14.22, 0.40, 0.42, Z0 + 0.008, Z0 + 0.14, "white_trim")
+    arch.wall_holes(FW_S, 7.75, 13.70, 10.30, 10.42, Z0 + 0.009, 2.25, [(10.95, 12.05, 1.15, 2.25)], "subway_tile", "plaster", mk_jamb="plaster")
+    arch.wall_holes(FW_S, 7.75, 13.70, 10.30, 10.42, 2.254, ZC - 0.012, [(10.95, 12.05, 2.254, 2.80)], "plaster", "plaster", mk_jamb="plaster")
+    # 4-Wall FULL-HEIGHT Level Subway Tile on North 1F Restroom Wall (matches side walls to ceiling -> ZERO uneven steps!)
+    arch.wall_holes(FW_S, 20.86, 24.36, 10.30, 10.42, Z0 + 0.009, ZC - 0.012, [(22.38, 23.42, 1.15, 2.80)], "subway_tile", "plaster", mk_jamb="subway_tile")
+    # Flush continuous white baseboards (d=0.345..0.365) & East Dining Hall ceiling crown molding -> ZERO grass/ceiling slivers!
+    arch.fbox(FW_S, 0.62, 7.52, 0.348, 0.372, Z0 + 0.006, Z0 + 0.145, "white_trim")
+    arch.fbox(FW_S, 7.76, 15.36, 0.348, 0.372, Z0 + 0.006, Z0 + 0.145, "white_trim")
+    arch.fbox(FE_S, 0.55, 6.62, 0.348, 0.372, Z0 + 0.006, Z0 + 0.145, "white_trim")
+    arch.fbox(FE_S, 6.62, 8.78, 0.348, 0.382, Z0 + 0.004, 0.148, "oak_trim")  # Sealed oak threshold under East French doors!
+    arch.fbox(FE_S, 8.78, 14.22, 0.348, 0.372, Z0 + 0.006, Z0 + 0.145, "white_trim")
+    arch.fbox(FE_S, 0.55, 14.22, 0.348, 0.388, ZC - 0.075, ZC - 0.012, "white_trim")  # Crisp white Dining Hall ceiling crown!
 
     # 3. FORMAL FIREPLACE & PIANO SOCIAL PARLOR (FW_S: s = 0.62..7.52, d = 0.44..10.34)
-    # West Chimney Fireplace Hearth centered at d = 5.42 (s = 0.62..1.38 — strictly clear of angled FW_W!)
+    # West Chimney Fireplace Hearth with TRUE 3-PIECE OPEN RECESSED SOOT-LINED FIREBOX + GLOWING LOGS & EMBERS!
     furn.fbox(FW_S, 0.62, 1.40, 4.18, 6.66, Z0 + 0.004, Z0 + 0.16, "limestone")
-    furn.fbox(FW_S, 0.62, 1.20, 4.34, 6.50, Z0 + 0.162, 1.56, "brick_red")
+    # 3-piece brick surround framing open firebox alcove (d = 4.82..6.02, Z = 0.24..1.20)
+    furn.fbox(FW_S, 0.62, 1.20, 4.34, 4.82, Z0 + 0.162, 1.56, "brick_red")
+    furn.fbox(FW_S, 0.62, 1.20, 6.02, 6.50, Z0 + 0.162, 1.56, "brick_red")
+    furn.fbox(FW_S, 0.62, 1.20, 4.822, 6.018, 1.202, 1.56, "brick_red")
     furn.fbox(FW_S, 0.62, 1.28, 4.24, 6.60, 1.562, 1.72, "oak_trim")
     furn.fbox(FW_S, 0.62, 1.12, 4.50, 6.34, 1.724, ZC - 0.02, "plaster")
-    # Dark firebox backplate recessed behind logs & glowing embers (so fire shines warmly through open iron bars!)
-    furn.fbox(FW_S, 0.88, 0.94, 4.78, 6.06, Z0 + 0.165, 1.26, "black_mat")
-    furn.fbox(FW_S, 0.94, 1.205, 4.78, 4.86, Z0 + 0.165, 1.26, "black_mat")
-    furn.fbox(FW_S, 0.94, 1.205, 5.98, 6.06, Z0 + 0.165, 1.26, "black_mat")
-    for ly in (5.08, 5.42, 5.76):
-        furn.cyl_axis(FW_S.pt(1.04, ly - 0.18, Z0 + 0.30), FW_S.pt(1.12, ly + 0.18, Z0 + 0.38), 0.068, "walnut", segs=8)
-    furn.fbox(FW_S, 0.98, 1.18, 4.94, 5.90, Z0 + 0.18, Z0 + 0.28, "fire_glow")
-    # Open wrought-iron spark screen (perimeter frame + slim vertical bars so glowing fire shines through!)
-    furn.fbox(FW_S, 1.21, 1.23, 4.72, 6.12, Z0 + 0.165, Z0 + 0.20, "iron")
-    furn.fbox(FW_S, 1.21, 1.23, 4.72, 6.12, 1.14, 1.18, "iron")
-    for by_b in [4.74 + k * 0.17 for k in range(9)]:
+    # Dark soot-lined recessed firebox alcove (35cm deep!) + iron andiron grate + charred oak logs + glowing firelight!
+    furn.fbox(FW_S, 0.66, 0.80, 4.824, 6.016, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FW_S, 0.802, 1.196, 4.824, 4.88, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FW_S, 0.802, 1.196, 5.96, 6.016, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FW_S, 0.802, 1.196, 4.882, 5.958, 1.16, 1.20, "black_mat")
+    furn.fbox(FW_S, 0.84, 1.14, 4.98, 5.86, Z0 + 0.165, Z0 + 0.25, "fire_glow")
+    for ly in (5.14, 5.42, 5.70):
+        furn.cyl_axis(FW_S.pt(0.92, ly - 0.16, Z0 + 0.28), FW_S.pt(1.06, ly + 0.16, Z0 + 0.36), 0.062, "walnut", segs=10)
+    furn.cyl_axis(FW_S.pt(0.94, 5.05, Z0 + 0.36), FW_S.pt(1.04, 5.78, Z0 + 0.42), 0.055, "walnut", segs=10)
+    for fx_e, fy_e, fh_e in [(0.96, 5.22, 0.22), (1.02, 5.44, 0.28), (0.98, 5.64, 0.20)]:
+        ex_f, ey_f = FW_S.xy(fx_e, fy_e)
+        furn.cyl_z(ex_f, ey_f, Z0 + 0.26, Z0 + 0.26 + fh_e, 0.07, 0.01, segs=8, mk="fire_glow")
+    # Open wrought-iron spark screen (perimeter frame + slim vertical bars in front of recessed fire!)
+    furn.fbox(FW_S, 1.21, 1.23, 4.76, 6.08, Z0 + 0.165, Z0 + 0.20, "iron")
+    furn.fbox(FW_S, 1.21, 1.23, 4.76, 6.08, 1.16, 1.20, "iron")
+    for by_b in [4.78 + k * 0.16 for k in range(9)]:
         bx_b, by_w = FW_S.xy(1.22, by_b)
-        furn.cyl_z(bx_b, by_w, Z0 + 0.20, 1.14, 0.008, 0.008, segs=6, mk="iron")
+        furn.cyl_z(bx_b, by_w, Z0 + 0.20, 1.16, 0.008, 0.008, segs=8, mk="iron")
     # Framed ΔΥ Coat of Arms above Fireplace Mantel (facing +S into Parlor!)
     p_fp = Frame2D(FW_S.xy(1.14, 6.05), FW_S.xy(1.14, 4.79))
     furn.art_panel(p_fp, 0.0, 1.26, 0.0, 0.04, 1.88, 3.16, "+D", "tex_crest", "walnut")
@@ -235,13 +292,14 @@ def build_interior_f1(mats, col, root):
             furn.uv_sphere(bx, by, Z0 + 0.875, 0.030, b_cols[bi % len(b_cols)], segs=10, rings=7); bi += 1
     qbx, qby = FW_S.xy(10.85, 2.85)
     furn.uv_sphere(qbx, qby, Z0 + 0.875, 0.030, "white_trim", segs=10, rings=7)
-    # 3-shade Brass & Emerald Billiard Pendant above pool table
+    # Smooth 28-segment 3-shade Brass & Emerald Billiard Pendant above pool table!
     p0x, p0y = FW_S.xy(10.65, 2.85); p1x, p1y = FW_S.xy(12.25, 2.85)
-    furn.cyl_axis((p0x, p0y, ZC - 0.76), (p1x, p1y, ZC - 0.76), 0.018, "brass", segs=8)
+    furn.cyl_axis((p0x, p0y, ZC - 0.76), (p1x, p1y, ZC - 0.76), 0.018, "brass", segs=12)
     for px in (10.75, 11.45, 12.15):
         sx_p, sy_p = FW_S.xy(px, 2.85)
-        furn.cyl_z(sx_p, sy_p, ZC - 0.96, ZC - 0.76, 0.18, 0.06, segs=12, mk="banker_grn")
-        furn.uv_sphere(sx_p, sy_p, ZC - 0.88, 0.055, "lamp_glow", segs=8, rings=6)
+        furn.cyl_z(sx_p, sy_p, ZC - 0.96, ZC - 0.76, 0.185, 0.058, segs=28, mk="banker_grn")
+        furn.cyl_z(sx_p, sy_p, ZC - 0.972, ZC - 0.958, 0.188, 0.185, segs=28, mk="brass")
+        furn.uv_sphere(sx_p, sy_p, ZC - 0.88, 0.055, "lamp_glow", segs=12, rings=8)
     for rx in (10.85, 12.05):
         sx_p, sy_p = FW_S.xy(rx, 2.85)
         furn.cyl_z(sx_p, sy_p, ZC - 0.76, ZC - 0.01, 0.012, 0.012, segs=8, mk="brass")
@@ -284,39 +342,45 @@ def build_interior_f1(mats, col, root):
     furn.fbox(FW_S, 8.88, 8.92, 6.922, 6.94, Z0 + 0.15, 2.20, "charcoal")
     for hx in (8.76, 9.04):
         furn.cyl_axis(FW_S.pt(hx, 6.95, 1.05), FW_S.pt(hx, 6.95, 1.72), 0.016, "chrome", segs=8)
-    furn.fbox(FW_S, 10.10, 12.85, 6.09, 6.84, Z0 + 0.008, Z0 + 0.90, "stainless")
-    for sb in (10.58, 11.48, 12.38):
-        furn.fbox(FW_S, sb - 0.34, sb + 0.34, 6.20, 6.72, Z0 + 0.902, Z0 + 0.92, "charcoal")
-    fx, fy = FW_S.xy(11.48, 6.18)
-    furn.cyl_z(fx, fy, Z0 + 0.902, Z0 + 1.48, 0.018, 0.018, segs=8, mk="chrome")
-    furn.cyl_axis(FW_S.pt(11.48, 6.18, Z0 + 1.46), FW_S.pt(11.48, 6.50, Z0 + 1.32), 0.015, "chrome", segs=8)
-    # Central Stainless & Oak Butcher-Block Prep Island + Suspended Wrought-Iron Pot Rack w/ 3D Pots & Skillets!
+    # TRUE 3-Bay Recessed Hollow Stainless Commercial Sink (deep hollow basins + chrome drains, ZERO raised gray pads!)
+    furn.fbox(FW_S, 10.10, 12.85, 6.09, 6.84, Z0 + 0.008, Z0 + 0.64, "stainless")
+    # Front & rear stainless deck rails + 4 divider rails framing 3 true 26cm-deep hollow basins!
+    furn.fbox(FW_S, 10.10, 12.85, 6.09, 6.21, Z0 + 0.642, Z0 + 0.91, "stainless")
+    furn.fbox(FW_S, 10.10, 12.85, 6.72, 6.84, Z0 + 0.642, Z0 + 0.91, "stainless")
+    for ra, rb in [(10.10, 10.22), (10.94, 11.08), (11.86, 12.00), (12.73, 12.85)]:
+        furn.fbox(FW_S, ra, rb, 6.212, 6.718, Z0 + 0.642, Z0 + 0.91, "stainless")
+    # Recessed dark stainless basin bottoms & chrome basket-strainer drains inside all 3 hollow bays!
+    for ba, bb in [(10.222, 10.938), (11.082, 11.858), (12.002, 12.728)]:
+        furn.fbox(FW_S, ba, bb, 6.212, 6.718, Z0 + 0.642, Z0 + 0.652, "charcoal")
+        dx_d, dy_d = FW_S.xy(0.5 * (ba + bb), 6.46)
+        furn.cyl_z(dx_d, dy_d, Z0 + 0.653, Z0 + 0.662, 0.055, 0.055, segs=14, mk="chrome")
+    fx, fy = FW_S.xy(11.48, 6.16)
+    furn.cyl_z(fx, fy, Z0 + 0.912, Z0 + 1.48, 0.018, 0.018, segs=10, mk="chrome")
+    furn.cyl_axis(FW_S.pt(11.48, 6.16, Z0 + 1.46), FW_S.pt(11.48, 6.48, Z0 + 1.32), 0.015, "chrome", segs=10)
+    # Central Stainless & Oak Butcher-Block Prep Island + Smooth 28-Seg Hanging Copper & Steel Pots!
     furn.fbox(FW_S, 9.95, 12.65, 7.92, 9.02, Z0 + 0.008, Z0 + 0.86, "stainless")
     furn.fbox(FW_S, 9.90, 12.70, 7.88, 9.06, Z0 + 0.862, Z0 + 0.94, "oak_trim")
-    # Overhead pot rack (Z = 2.48) w/ hanging copper/steel skillets & pots w/ handles + hooks!
     furn.fbox(FW_S, 10.25, 12.35, 8.20, 8.74, 2.44, 2.49, "iron")
     for px in (10.32, 12.28):
         for py in (8.26, 8.68):
             cx, cy = FW_S.xy(px, py)
-            furn.cyl_z(cx, cy, 2.492, ZC - 0.015, 0.010, 0.010, segs=6, mk="iron")
+            furn.cyl_z(cx, cy, 2.492, ZC - 0.015, 0.010, 0.010, segs=8, mk="iron")
     for idx, ps in enumerate([10.55, 11.05, 11.55, 12.05]):
         cx, cy = FW_S.xy(ps, 8.47)
-        furn.cyl_z(cx, cy, 2.28, 2.435, 0.008, 0.008, segs=6, mk="iron")
+        furn.cyl_z(cx, cy, 2.28, 2.435, 0.008, 0.008, segs=8, mk="iron")
         mk_p = "brass" if idx % 2 == 0 else "stainless"
-        furn.cyl_z(cx, cy, 2.14, 2.28, 0.14, 0.15, segs=14, mk=mk_p, cap_t=False)
-        furn.cyl_axis(FW_S.pt(ps, 8.61, 2.26), FW_S.pt(ps, 8.82, 2.34), 0.012, "iron", segs=6)
+        furn.cyl_z(cx, cy, 2.13, 2.28, 0.145, 0.155, segs=28, mk=mk_p, cap_t=False)
+        furn.cyl_axis(FW_S.pt(ps, 8.62, 2.26), FW_S.pt(ps, 8.84, 2.34), 0.012, "iron", segs=8)
     for ts in (9.65, 12.15):
         _troffer(furn, FW_S, ts, 8.35, ZC)
     kcx, kcy = FW_S.xy(10.80, 8.35)
     add_area_light("L_F1_Kitchen", col, root, kcx, kcy, ZC - 0.28, 2.4, 1.6, 130.0, color=(0.98, 0.98, 1.0))
 
-    # 6. 1F SUBWAY-TILED GUEST / ADA RESTROOM (FW_S: s = 20.88..24.34, d = 6.98..10.34)
+    # 6. 1F SUBWAY-TILED GUEST / ADA RESTROOM (FW_S: s = 20.88..24.34, d = 6.98..10.30)
     fr_bv = Frame2D(FW_S.xy(20.90, 9.90), FW_S.xy(20.90, 7.45))
     _hollow_vanity(furn, fr_bv, 0.0, 2.44, 0.0, 0.56, Z0 + 0.008, sinks=2, face="+D")
-    furn.fbox(FW_S, 21.65, 22.05, 10.14, 10.28, 1.25, 1.72, "stainless")
-    furn.fbox(FW_S, 21.66, 22.04, 9.94, 10.28, Z0 + 0.008, 0.72, "stainless")
-    furn.fbox(FW_S, 21.70, 22.00, 9.98, 10.24, 0.722, 0.75, "black_mat")
-    _toilet_stall(furn, FW_S, 23.12, 24.32, 8.42, 10.28, Z0 + 0.008, open_door=True)
+    _towel_and_bin(furn, FW_S, 21.85, 10.28, Z0)
+    _toilet_stall(furn, FW_S, 23.12, 24.34, 8.42, 10.28, Z0 + 0.008, open_door=True)
     bx, by = FW_S.xy(22.55, 8.65)
     _drum_light(furn, bx, by, ZC, rad=0.22)
     add_area_light("L_F1_Bath", col, root, bx, by, ZC - 0.28, 1.4, 1.4, 95.0, color=(0.98, 0.99, 1.0))
@@ -380,16 +444,28 @@ def build_interior_f1(mats, col, root):
     add_area_light("L_F1_Foyer", col, root, fx, fy, ZC - 0.38, 2.2, 2.0, 145.0)
 
     # 8. EAST WING FORMAL CHAPTER DINING HALL (FE_S: s = 0.55..14.40, d = 0.42..10.50 — 36 SEATS!)
+    # East Chimney Fireplace with TRUE 3-PIECE OPEN RECESSED SOOT-LINED FIREBOX + GLOWING LOGS & EMBERS!
     furn.fbox(FE_S, 13.62, 14.38, 4.30, 6.80, Z0 + 0.004, Z0 + 0.16, "limestone")
-    furn.fbox(FE_S, 13.78, 14.38, 4.46, 6.64, Z0 + 0.162, 1.56, "brick_red")
+    furn.fbox(FE_S, 13.78, 14.38, 4.46, 4.94, Z0 + 0.162, 1.56, "brick_red")
+    furn.fbox(FE_S, 13.78, 14.38, 6.16, 6.64, Z0 + 0.162, 1.56, "brick_red")
+    furn.fbox(FE_S, 13.78, 14.38, 4.942, 6.158, 1.202, 1.56, "brick_red")
     furn.fbox(FE_S, 13.70, 14.38, 4.36, 6.74, 1.562, 1.72, "oak_trim")
     furn.fbox(FE_S, 13.88, 14.38, 4.62, 6.48, 1.724, ZC - 0.02, "plaster")
-    furn.fbox(FE_S, 14.06, 14.12, 4.92, 6.18, Z0 + 0.165, 1.24, "black_mat")
-    furn.fbox(FE_S, 13.775, 14.06, 4.92, 5.00, Z0 + 0.165, 1.24, "black_mat")
-    furn.fbox(FE_S, 13.775, 14.06, 6.10, 6.18, Z0 + 0.165, 1.24, "black_mat")
-    for ly in (5.20, 5.55, 5.90):
-        furn.cyl_axis(FE_S.pt(13.84, ly - 0.16, Z0 + 0.30), FE_S.pt(13.94, ly + 0.16, Z0 + 0.38), 0.065, "walnut", segs=8)
-    furn.fbox(FE_S, 13.80, 14.02, 5.08, 6.02, Z0 + 0.18, Z0 + 0.28, "fire_glow")
+    furn.fbox(FE_S, 14.20, 14.34, 4.944, 6.156, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FE_S, 13.784, 14.198, 4.944, 5.00, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FE_S, 13.784, 14.198, 6.10, 6.156, Z0 + 0.162, 1.20, "black_mat")
+    furn.fbox(FE_S, 13.784, 14.198, 5.002, 6.098, 1.16, 1.20, "black_mat")
+    furn.fbox(FE_S, 13.84, 14.14, 5.10, 6.00, Z0 + 0.165, Z0 + 0.25, "fire_glow")
+    for ly in (5.26, 5.55, 5.84):
+        furn.cyl_axis(FE_S.pt(13.92, ly - 0.16, Z0 + 0.28), FE_S.pt(14.08, ly + 0.16, Z0 + 0.36), 0.062, "walnut", segs=10)
+    for fx_e, fy_e, fh_e in [(14.00, 5.34, 0.22), (13.96, 5.55, 0.28), (14.00, 5.76, 0.20)]:
+        ex_f, ey_f = FE_S.xy(fx_e, fy_e)
+        furn.cyl_z(ex_f, ey_f, Z0 + 0.26, Z0 + 0.26 + fh_e, 0.07, 0.01, segs=8, mk="fire_glow")
+    furn.fbox(FE_S, 13.75, 13.77, 4.88, 6.22, Z0 + 0.165, Z0 + 0.20, "iron")
+    furn.fbox(FE_S, 13.75, 13.77, 4.88, 6.22, 1.16, 1.20, "iron")
+    for by_b in [4.90 + k * 0.16 for k in range(9)]:
+        bx_b, by_w = FE_S.xy(13.76, by_b)
+        furn.cyl_z(bx_b, by_w, Z0 + 0.20, 1.16, 0.008, 0.008, segs=8, mk="iron")
     p_dfp = Frame2D(FE_S.xy(13.86, 4.92), FE_S.xy(13.86, 6.18))
     furn.art_panel(p_dfp, 0.0, 1.26, 0.0, 0.04, 1.88, 3.16, "+D", "tex_crest", "walnut")
     # 3 Long Gleaming Oak Refectory Dining Tables (36 Chairs total!)

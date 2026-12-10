@@ -224,11 +224,21 @@ def build_exterior_shell(mats, col, root):
     ww_wins = [(2.65 - 0.42, 2.65 + 0.42, 4.24, 5.82, False), (2.65 - 0.42, 2.65 + 0.42, 7.30, 8.88, False),
                (8.65 - 0.42, 8.65 + 0.42, 4.24, 5.82, False), (8.65 - 0.42, 8.65 + 0.42, 7.30, 8.88, False)]
     _emit_3story_facade(mb, gl, FW_W, V[0], V[1], IV[0], IV[1], UI[0], UI[1], ww_wins, door_holes=[(8.12, 9.22, 0.14, 2.38)])
-    mb.fbox(FW_W, 8.15, 9.19, 0.10, 0.18, 0.15, 1.46, "du_blue")
-    mb.fbox(FW_W, 8.15, 9.19, 0.10, 0.18, 2.20, 2.36, "du_blue")
-    mb.fbox(FW_W, 8.15, 8.40, 0.10, 0.18, 1.464, 2.196, "du_blue")
-    mb.fbox(FW_W, 8.94, 9.19, 0.10, 0.18, 1.464, 2.196, "du_blue")
-    gl.quad(FW_W.pt(8.42, 0.14, 1.48), FW_W.pt(8.92, 0.14, 1.48), FW_W.pt(8.92, 0.14, 2.18), FW_W.pt(8.42, 0.14, 2.18), "glass")
+    # Sealed full-depth perimeter door jamb & seamless Royal-Blue West door leaf (ZERO perimeter light slivers or mid-door seam!)
+    mb.fbox(FW_W, 8.122, 8.172, 0.04, 0.335, 0.142, 2.378, "du_blue")
+    mb.fbox(FW_W, 9.168, 9.218, 0.04, 0.335, 0.142, 2.378, "du_blue")
+    mb.fbox(FW_W, 8.174, 9.166, 0.04, 0.335, 2.33, 2.378, "du_blue")
+    mb.fbox(FW_W, 8.174, 9.166, 0.04, 0.335, 0.142, 0.18, "limestone")
+    # Crisp interior white door casing framing West door cleanly on Parlor side!
+    mb.fbox(FW_W, 8.05, 8.17, 0.342, 0.365, 0.10, 2.46, "white_trim")
+    mb.fbox(FW_W, 9.17, 9.29, 0.342, 0.365, 0.10, 2.46, "white_trim")
+    mb.fbox(FW_W, 8.172, 9.168, 0.342, 0.365, 2.36, 2.46, "white_trim")
+    # Seamless blue door leaf (full-height side stiles + solid bottom/top rails -> ZERO horizontal mid-door line!)
+    mb.fbox(FW_W, 8.174, 8.41, 0.10, 0.18, 0.182, 2.328, "du_blue")
+    mb.fbox(FW_W, 8.93, 9.166, 0.10, 0.18, 0.182, 2.328, "du_blue")
+    mb.fbox(FW_W, 8.412, 8.928, 0.10, 0.18, 0.182, 1.475, "du_blue")
+    mb.fbox(FW_W, 8.412, 8.928, 0.10, 0.18, 2.185, 2.328, "du_blue")
+    gl.quad(FW_W.pt(8.414, 0.14, 1.478), FW_W.pt(8.926, 0.14, 1.478), FW_W.pt(8.926, 0.14, 2.182), FW_W.pt(8.414, 0.14, 2.182), "glass")
     _add_front_gable_wall(mb, FW_W, 0.02, FW_W.L - 0.02, Z_EAVE, Z_RIDGE, has_du_letters=False, cross_gable=False)
     _add_end_chimney(mb, FW_W, 0.5 * FW_W.L)
 

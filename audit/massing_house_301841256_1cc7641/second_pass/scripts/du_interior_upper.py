@@ -3,7 +3,7 @@ from du_common import (
     MeshBuilder, Frame2D, UPPER_INNER, STAIR_SLAB_POLY, offset_poly_inward,
     FW_S, FE_S, Z_F2, Z_EAVE, add_area_light,
 )
-from du_interior_f1 import _chandelier, _troffer, _drum_light, _chair, _sofa, _hollow_vanity, _toilet_stall
+from du_interior_f1 import _chandelier, _troffer, _drum_light, _chair, _sofa, _bevel_box, _tilted_pillow, _hollow_vanity, _toilet_stall, _towel_and_bin
 
 def _add_suite_furniture(furn, fr, s0, s1, d0, d1, z0, zc, flip_bed=False, art_mk="tex_purdue"):
     """100% furnished Brotherhood Bedroom Suite: beds, nightstands+lamps, articulated 4-drawer dressers, wall-clear desks+laptops+swivel chairs, art & ceiling drum!"""
@@ -76,17 +76,14 @@ def _add_suite_furniture(furn, fr, s0, s1, d0, d1, z0, zc, flip_bed=False, art_m
     _drum_light(furn, dcx, dcy, zc, rad=0.22)
 
 def _build_communal_bath(arch, furn, z0, zc, col, root, tag):
-    """Stacked 4-wall subway-tiled Communal Brotherhood Bathroom (F2 & F3) w/ vanity, frosted North window, walk-in shower & open stall!"""
-    arch.fbox(FW_S, 20.46, 24.34, 6.52, 10.34, z0 + 0.002, z0 + 0.008, "bath_floor")
-    arch.fbox(FW_S, 20.46, 22.36, 10.30, 10.34, z0 + 0.01, z0 + 2.25, "subway_tile")
-    arch.fbox(FW_S, 22.36, 23.44, 10.30, 10.34, z0 + 0.01, z0 + 1.16, "subway_tile")
-    arch.fbox(FW_S, 23.44, 24.34, 10.30, 10.34, z0 + 0.01, z0 + 2.25, "subway_tile")
-    # 2-sink hollow porcelain Shaker vanity along West front wall (facing +S into room — 100% visible alongside shower, frosted window & toilet!)
+    """Stacked 4-wall FULL-HEIGHT subway-tiled Communal Brotherhood Bathroom (F2 & F3) w/ vanity, frosted North window, shower & open stall!"""
+    arch.fbox(FW_S, 20.46, 24.34, 6.52, 10.30, z0 + 0.002, z0 + 0.008, "bath_floor")
+    # Level FULL-HEIGHT North wall subway tile (clean window hole around frosted window -> ZERO uneven stepped cutout!)
+    w_za, w_zb = (4.22, 5.84) if z0 < 5.0 else (7.28, 8.90)
+    arch.wall_holes(FW_S, 20.44, 24.36, 10.30, 10.42, z0 + 0.009, zc - 0.012, [(22.38, 23.42, w_za, w_zb)], "subway_tile", "plaster", mk_jamb="subway_tile")
     fr_bv = Frame2D(FW_S.xy(20.52, 8.38), FW_S.xy(20.52, 6.62))
     _hollow_vanity(furn, fr_bv, 0.0, 1.74, 0.0, 0.56, z0 + 0.008, sinks=2, face="+D")
-    furn.fbox(FW_S, 21.75, 22.15, 10.14, 10.28, z0 + 1.25, z0 + 1.72, "stainless")
-    furn.fbox(FW_S, 21.76, 22.14, 9.94, 10.28, z0 + 0.008, z0 + 0.72, "stainless")
-    furn.fbox(FW_S, 21.80, 22.10, 9.98, 10.24, z0 + 0.722, z0 + 0.75, "black_mat")
+    _towel_and_bin(furn, FW_S, 21.95, 10.28, z0)
     # Walk-in Tiled Shower Stall in NW corner (s = 20.48..21.52, d = 8.58..10.28) w/ chrome showerhead & drawn curtain!
     furn.fbox(FW_S, 20.48, 21.52, 8.58, 8.66, z0 + 0.008, z0 + 0.16, "marble_flr")
     furn.fbox(FW_S, 21.48, 21.54, 8.58, 10.28, z0 + 0.008, z0 + 2.15, "subway_tile")
@@ -94,8 +91,8 @@ def _build_communal_bath(arch, furn, z0, zc, col, root, tag):
     furn.fbox(FW_S, 20.52, 20.88, 8.60, 8.64, z0 + 0.24, z0 + 2.00, "linen")
     furn.cyl_axis(FW_S.pt(20.52, 9.48, z0 + 1.96), FW_S.pt(20.72, 9.48, z0 + 1.88), 0.014, "chrome", segs=8)
     sx, sy = FW_S.xy(20.74, 9.48)
-    furn.cyl_z(sx, sy, z0 + 1.82, z0 + 1.88, 0.065, 0.025, segs=10, mk="chrome")
-    _toilet_stall(furn, FW_S, 22.92, 24.32, 8.48, 10.28, z0 + 0.008, open_door=True)
+    furn.cyl_z(sx, sy, z0 + 1.82, z0 + 1.88, 0.065, 0.025, segs=12, mk="chrome")
+    _toilet_stall(furn, FW_S, 22.92, 24.34, 8.48, 10.28, z0 + 0.008, open_door=True)
     bx, by = FW_S.xy(22.40, 8.35)
     _drum_light(furn, bx, by, zc, rad=0.24)
     add_area_light(f"L_{tag}_Bath", col, root, bx, by, zc - 0.28, 1.6, 1.4, 105.0, color=(0.98, 0.99, 1.0))
@@ -177,11 +174,11 @@ def build_interior_upper(mats, col, root):
     arch.fbox(FE_S, 0.55, 14.20, 10.48, 10.50, Z2 + 0.006, Z2 + 0.14, "white_trim")
 
     # 2F East Bay-Window Academic Study Library!
-    # Bench cabinet strictly inside room (d=0.38..0.92), cushion + pillows resting on cantilevered bay sill (Z=4.20..4.56 > 4.18 corbel!)
+    # Bench cabinet strictly inside room (d=0.38..0.92), softly beveled navy cushion + leaning gold throw pillows on cantilevered bay sill!
     furn.fbox(FE_S, 6.66, 8.74, 0.38, 0.92, Z2 + 0.004, 4.17, "oak_trim")
-    furn.fbox(FE_S, 6.68, 8.72, -0.60, 0.90, 4.195, 4.30, "du_blue")
-    for ps in (6.94, 7.70, 8.46):
-        furn.fbox(FE_S, ps - 0.17, ps + 0.17, -0.56, -0.40, 4.302, 4.62, "du_gold")
+    _bevel_box(furn, FE_S, 6.68, 8.72, -0.60, 0.90, 4.195, 4.32, 0.035, "du_blue")
+    for ps, pmk in [(7.02, "du_gold"), (7.70, "navy_wall"), (8.38, "du_gold")]:
+        _tilted_pillow(furn, FE_S, ps, -0.44, 4.322, w=0.38, h=0.34, t=0.12, tilt_d=0.08, face="+D", mk=pmk)
     # Navy Library Rug, 2 Oak Study Tables w/ Stepped-Brass Deep-Emerald Bankers Lamps & Brightspace Laptops!
     furn.fbox(FE_S, 4.35, 10.95, 0.90, 3.85, Z2 + 0.004, Z2 + 0.018, "rug_navy")
     for ts in (5.65, 9.65):
@@ -238,7 +235,7 @@ def build_interior_upper(mats, col, root):
     Z3, Z3C = 6.68, Z_EAVE - 0.20
     arch.prism(STAIR_SLAB_POLY, Z3 - 0.01, Z3, "oak_flr")
     arch.fbox(FE_S, 2.66, 14.20, 0.44, 10.44, Z3 + 0.002, Z3 + 0.008, "walnut_flr")
-    arch.prism(offset_poly_inward(UPPER_INNER, 0.055), Z3C, Z3C + 0.14, "ceiling")
+    arch.prism(offset_poly_inward(UPPER_INNER, 0.005), Z3C, Z3C + 0.14, "ceiling")
     furn.fbox(FW_S, 24.56, 28.75, 6.66, 6.76, Z3, Z3 + 0.96, "walnut")
 
     # West Wing 3F: 6 Furnished Brotherhood Suites + Stacked 3F Communal Bathroom!

@@ -1,0 +1,106 @@
+[
+  {
+    "label": "sv_01_univ_nw",
+    "panoid": "m5defQN2iDw9LMb4c7jpFA",
+    "lat": 40.423349781722884,
+    "lon": -86.91597481379698,
+    "date": "2019-08",
+    "local_xy": [
+      -36.6,
+      47.3
+    ],
+    "dist_m": 40.1,
+    "yaw_deg": 125.5
+  },
+  {
+    "label": "sv_02_univ_north",
+    "panoid": "P1DhfLcaYSBbGCLl2mFH-w",
+    "lat": 40.42308182282758,
+    "lon": -86.91598429490648,
+    "date": "2019-08",
+    "local_xy": [
+      -37.4,
+      17.5
+    ],
+    "dist_m": 33.5,
+    "yaw_deg": 92.6
+  },
+  {
+    "label": "sv_03_univ_center",
+    "panoid": "qGafFn5JZyHAmeY9e_1tRw",
+    "lat": 40.42290380943001,
+    "lon": -86.91598788855237,
+    "date": "2019-08",
+    "local_xy": [
+      -37.7,
+      -2.2
+    ],
+    "dist_m": 33.8,
+    "yaw_deg": 86.2
+  },
+  {
+    "label": "sv_04_univ_south",
+    "panoid": "hl192Q8nH27FIcr32e-6qw",
+    "lat": 40.42273662451308,
+    "lon": -86.91599561106702,
+    "date": "2019-08",
+    "local_xy": [
+      -38.4,
+      -20.8
+    ],
+    "dist_m": 34.4,
+    "yaw_deg": 88.7
+  },
+  {
+    "label": "sv_05_univ_sw",
+    "panoid": "yvoSUVZIXb3GFZoK9obzXQ",
+    "lat": 40.42245463603098,
+    "lon": -86.91600631554077,
+    "date": "2019-08",
+    "local_xy": [
+      -39.3,
+      -52.1
+    ],
+    "dist_m": 45.1,
+    "yaw_deg": 66.3
+  },
+  {
+    "label": "sv_06_south_se",
+    "panoid": "EPl4YFHlxd-5-4nrUKP3kQ",
+    "lat": 40.42240234341995,
+    "lon": -86.91542161841572,
+    "date": "2023-07",
+    "local_xy": [
+      10.3,
+      -57.9
+    ],
+    "dist_m": 24.7,
+    "yaw_deg": 345.3
+  },
+  {
+    "label": "sv_07_agmall_se",
+    "panoid": "4X9WmY6G0BQtPYUcoFHNjA",
+    "lat": 40.42258492878749,
+    "lon": -86.91496498850815,
+    "date": "2017-08",
+    "local_xy": [
+      49.0,
+      -37.7
+    ],
+    "dist_m": 42.9,
+    "yaw_deg": 300.3
+  },
+  {
+    "label": "sv_08_agmall_ne",
+    "panoid": "m5ylKCbTdRMzIwy_moa9NA",
+    "lat": 40.42307494003939,
+    "lon": -86.91482911504421,
+    "date": "2017-08",
+    "local_xy": [
+      60.5,
+      16.8
+    ],
+    "dist_m": 48.6,
+    "yaw_deg": 266.8
+  }
+]
