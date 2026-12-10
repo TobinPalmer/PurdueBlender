@@ -976,6 +976,7 @@ B_FOUND.add_box( 7.77 - T_EXT, 7.77, -5.22,  2.10, 0.60, Z_F1 - _E, "rusticated_
 B_FOUND.add_box(-8.06, -8.06 + T_EXT,  1.35 + _E, 3.42, 0.60, Z_F1 - _E, "rusticated_block")
 B_FOUND.add_box( 2.85 + _E, 7.77 - T_EXT - _E,  2.10 - T_EXT,  2.10, 0.60, Z_F1 - _E, "rusticated_block")
 B_FOUND.add_box( 2.85 + _E, 7.77 - T_EXT - _E, -5.22, -5.22 + T_EXT, 0.60, Z_F1 - _E, "rusticated_block")
+B_FOUND.add_box( 2.85 - T_EXT, 2.85,  2.10 + _E, 3.42 - T_EXT - _E, 0.60, Z_F1 - _E, "rusticated_block")  # N-B jog skirting!
 B_FOUND.add_box(-8.06 + T_EXT + _E, 2.85,  3.42 - T_EXT,  3.42, 0.60, Z_F1 - _E, "rusticated_block")
 B_FOUND.add_box(-2.03 + _E, 2.85, -6.41, -6.41 + T_EXT, 0.60, Z_F1 - _E, "rusticated_block")
 B_FOUND.add_box(-8.06 + T_EXT + _E, -2.03, -5.70, -5.70 + T_EXT, 0.60, Z_F1 - _E, "rusticated_block")
@@ -1445,18 +1446,18 @@ B_ROOF.add_prism_extrude_z(
 # Porch North end cheek closure (8mm clear of East wall)
 B_PORCH.add_gable_prism_y(1.36, 1.48, 7.788, 10.14, 3.30 + _E, 7.788, 4.02, "clapboard_white")
 
-# Triangular East "CHAUNCEY" Porch Gable Pediment centered over steps (Y = -4.35..-1.65, apex Z = 4.62 m, S02B/S03C!)
-B_PORCH.add_gable_prism_x(10.06, 10.22, -4.35, -1.65, 3.30 + _E, -3.00, 4.62, "trim_white")
+# Triangular East "CHAUNCEY" Porch Gable Pediment centered over steps (Y = -4.35..-1.65, apex Z = 4.08 m flush w/ porch roof ridge, S02B!)
+B_PORCH.add_gable_prism_x(10.06, 10.22, -4.35, -1.65, 3.30 + _E, -3.00, 4.08, "trim_white")
 # Flush thin packed "CHAUNCEY" signboard plaque seated cleanly on tympanum (zero edge shadow, fit_face="+X")
-B_SIGN.add_box(10.221, 10.227, -3.82, -2.18, 3.37, 3.89, "tex_pediment", fit_face="+X")
-# Pediment pitched shingle roof (strictly triangular V-valley meeting main porch roof -> ZERO shingle poke-through!)
+B_SIGN.add_box(10.221, 10.227, -3.72, -2.28, 3.35, 3.74, "tex_pediment", fit_face="+X")
+# Pediment pitched shingle roof (exact horizontal ridge at Z=4.08 dying flush into East porch roof at X=7.79 -> ZERO fin/poke-through!)
 B_ROOF.add_prism_extrude_z(
-    [(8.55, -3.00 - _RG, 4.62), (10.44, -3.00 - _RG, 4.62), (10.44, -4.46, 3.34)],
-    0.10, "shingle_grey", mat_bot="trim_white", mat_side="trim_white"
+    [(7.79, -3.00 - _RG, 4.08), (10.44, -3.00 - _RG, 4.08), (10.44, -4.46, 3.34)],
+    0.09, "shingle_grey", mat_bot="trim_white", mat_side="trim_white"
 )
 B_ROOF.add_prism_extrude_z(
-    [(8.55, -3.00 + _RG, 4.62), (10.44, -1.54, 3.34), (10.44, -3.00 + _RG, 4.62)],
-    0.10, "shingle_grey", mat_bot="trim_white", mat_side="trim_white"
+    [(7.79, -3.00 + _RG, 4.08), (10.44, -1.54, 3.34), (10.44, -3.00 + _RG, 4.08)],
+    0.09, "shingle_grey", mat_bot="trim_white", mat_side="trim_white"
 )
 # Hanging Black Porch Swing on North Porch Side (X=8.75, Y=+0.15, S03C!)
 B_PORCH.add_box(8.45, 9.00, -0.50, 0.80, 1.22, 1.28, "shutter_black")        # Swing seat
@@ -1578,9 +1579,9 @@ B_SLABS.add_box(-2.03 + _E, 2.85, -2.00 + _E, 0.10,     Z_C1, Z_F2, "oak_floor",
 B_SLABS.add_box( 0.40 + _E, 2.61,  0.10 + _E, YI_NC,    Z_C1, Z_F2, "tile_bath_floor", face_mats={"-Z": "plaster_ceiling"})  # 2F Communal Bath
 B_SLABS.add_box(-2.60 + _E, 0.40,  0.10 + _E, YI_NC,    Z_C1, Z_F2, "carpet_taupe", face_mats={"-Z": "plaster_ceiling"})  # Room 5 North Center
 B_SLABS.add_box(XI_W, -2.03, YI_SR,          -2.00,     Z_C1, Z_F2, "carpet_taupe", face_mats={"-Z": "plaster_ceiling"})  # Room 3 SW
-B_SLABS.add_box(XI_W, -2.60, -2.00 + _E,      1.40,     Z_C1, Z_F2, "oak_floor",    face_mats={"-Z": "plaster_ceiling"})  # West Hall / Room 4 S
+B_SLABS.add_box(XI_W, -5.05, -2.00 + _E,      YI_NC,    Z_C1, Z_F2, "carpet_taupe", face_mats={"-Z": "plaster_ceiling"})  # Room 4 NW (100% uniform carpet!)
+B_SLABS.add_box(-5.05 + _E, -2.60, -2.00 + _E, 1.40,    Z_C1, Z_F2, "oak_floor",    face_mats={"-Z": "plaster_ceiling"})  # 2F West Hall outside stair
 B_SLABS.add_box(-2.60 + _E, -2.03, -2.00 + _E, 0.10,    Z_C1, Z_F2, "oak_floor",    face_mats={"-Z": "plaster_ceiling"})  # Central Hall West
-B_SLABS.add_box(XI_W, -5.05,  1.40 + _E,      YI_NC,    Z_C1, Z_F2, "carpet_taupe", face_mats={"-Z": "plaster_ceiling"})  # Room 4 NW (West of Stair!)
 # Note: X=-5.05..-2.60, Y=+1.40..+3.18 is COMPLETELY OPEN stairwell framing N-OVAL (Z=3.04..3.86)!
 
 # --- 8.3 Level 3 Walk-Up Attic Structural Floor Slabs (Z = 7.05 .. 7.30; CUT OUT around 2F->3F Stair X=-2.90..-0.40, Y=-1.85..-0.65!) ---

@@ -1,9 +1,9 @@
 {
   "asset_id": "massing_chauncey_cooperative_fid805",
-  "sha256": "03d82cd79d8cd6754e51c81650451ab37e4bb55619f80e76673b6efb31b6f85b",
+  "sha256": "b59ce854228c689e8dc438d4c53145f3817a2d51c832dff79d3ed14e09e03c01",
   "mesh_objects": 15,
   "light_objects": 19,
-  "total_islands": 2620,
+  "total_islands": 2621,
   "bounds_m": {
     "x": [
       -12.15,
@@ -30,7 +30,7 @@
   "non_manifold_edges": 0,
   "inverted_closed_shells": [],
   "mirrored_uv_faces": 0,
-  "total_uv_faces": 26836,
+  "total_uv_faces": 26842,
   "blocked_glazing": {
     "count": 0,
     "samples": []

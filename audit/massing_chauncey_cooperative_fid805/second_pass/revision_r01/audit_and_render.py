@@ -471,11 +471,11 @@ def render_suite():
         ("10_ext_roof_ortho_s09",       ( -0.8,  -1.5, 42.0), (-0.8, -1.5,  4.0), 35.0, 29.0),  # Uncropped top-down roof plan!
         # --- 7 Interior Hero Rooms (matching S05A/B, LivingRoom, Kitchen, Bath, Stair, Attic!) ---
         ("11_int_l1_red_living_room",   (  6.55, -1.30, 1.85), ( 3.85,  0.75,  1.65), 20.0, None),  # Red walls, paneled wainscot, leather sofas!
-        ("12_int_l1_chapter_room_s05a", (  3.15, -5.55, 2.00), (-0.65, -4.15,  1.85), 20.0, None),  # Blue walls, gold mural, jobs board, tables!
+        ("12_int_l1_chapter_room_s05a", (  2.42, -5.75, 2.00), (-0.55, -4.15,  1.85), 20.0, None),  # Blue walls, gold mural, jobs board, tables!
         ("13_int_l1_kitchen_pantry",    ( -2.85, -1.75, 2.05), (-6.85,  1.55,  1.65), 20.0, None),  # Range hood, shaker cabinets, island, sink!
         ("14_int_l1_stair_oval_window", ( -2.20,  0.90, 2.00), (-4.40,  3.15,  3.20), 20.0, None),  # Grand oak stair framing smooth N-OVAL!
         ("15_int_l2_frup_bedroom_s05b", (  6.80, -3.80, 5.20), ( 4.00,  1.20,  5.40), 20.0, None),  # FRUP loft beds, sofa, TV, sleek fan!
-        ("16_int_l2_communal_bath",     (  1.38,  0.38, 5.32), ( 1.05,  2.55,  5.05), 20.0, None),  # 3-basin vanity, hinged stall, shower!
+        ("16_int_l2_communal_bath",     (  1.38,  1.42, 5.28), ( 0.92,  2.75,  4.98), 18.0, None),  # 3-basin vanity, frosted window, shower!
         ("17_int_l3_attic_dormitory",   (  6.80, -1.56, 8.65), ( 1.80, -1.56,  8.50), 20.0, None),  # Vaulted 3F attic bunks, ridge beam & table!
     ]
     for name, pos, tgt, lens, oscale in shots:
