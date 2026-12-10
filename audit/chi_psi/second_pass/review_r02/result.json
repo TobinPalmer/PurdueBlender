@@ -1,0 +1,187 @@
+{
+  "building_id": "chi_psi",
+  "building_name": "Chi Psi Fraternity Lodge (Alpha Epsilon Tau)",
+  "revision": "revision_r02",
+  "review_revision": "review_r02",
+  "asset_path": "modular/buildings/chi_psi.blend",
+  "asset_sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+  "asset_size_bytes": 5527708,
+  "reviewer": "verifier-1 (Independent Visual Reviewer #1, Gemini)",
+  "reviewed_at": "2026-12-10T01:17:12Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_openings": {
+      "score": 3.0,
+      "max": 3.0,
+      "notes": "Exact 8-bay NW front rhythm matching chipsi_lodge_front_2024_native.jpg, crisp white casings, limestone sills, dark 1-over-1 sashes, 4 solid white semicircular arched lunettes, right-gable white vertical spandrel panels, SE French doors, milky acid-etched frosted privacy glass on all 3 exterior 2F Communal Bath windows (R01-F06 verified in ext_08 & r02_v_int_04), and 0/154 blocked exterior glazing panes."
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Corrected true NW +Y (+147.740 deg) orientation, twin +1.35 m projecting cross-gables w/ eave returns, white pedimented classical portico on twin tan columns w/ dark medallion, recessed warm golden-ochre 6-panel front entry door w/ transom & twin lanterns, concrete entrance steps w/ 3 parallel galvanized steel pipe handrails, pure-mesh 3D brushed-gold staggered X Psi + CHI PSI lettering directly on center red brick (0 FONT/CURVE), wooden front slat bench/rack, SE rear concrete hangout patio w/ picnic table, firepit & twin louvered HVAC condensers."
+    },
+    "proportions_roof_silhouette": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Watertight manifold 4-slope espresso-brown architectural-shingle hipped roof (Z_eave=7.05m, Z_ridge=10.65m) analytically intersected by twin cross-gables (Z_peak=9.18m), gutters, 4 downspouts, exact 12 evenly spaced SE roof box vents & 3 NE plumbing stacks verified against google_z20_aerial.png, exact local_coordinates=true frame & Z_min=0.000m."
+    },
+    "materials_color_depth": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "Warm russet brick, espresso shingle, cream trim, limestone sills, brushed-gold lettering, 16/16 packed RGBA textures (0/50 flat 2-node shaders), upgraded multi-octave jagged broadleaf evergreen foundation boxwood clusters on grounded mulch rings (R01-F06 verified in ext_01/02 & r02_v_ext_01), and true acid-etched frosted privacy glass on all 3 exterior 2F bath windows."
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max": 1.0,
+      "notes": "All 4 facades, roof, site patio, and visible interior rooms harmonize seamlessly with 0 massing datablock leaks, 0/0/0 BVH SAT (4 & 6 mm), 0/3,450 inverted shells, 0 negative UVs, 0 floating islands >18mm, and 0 sky leaks."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_circulation": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Complete 2-story fraternity lodge floorplan (100% floorplate coverage, 0 empty rooms): 1F Grand Foyer + guarded U-shaped oak staircase, Great Hall w/ recessed stone fireplace/logs/embers & Billiards Bay, Brotherhood Library, Formal Dining Hall, Commercial Kitchen, Butler's Pantry w/ wide-open 1.0m doorway straight into Kitchen (R01-F01 verified 5.248m clear in r02_v_int_01), Laundry/Mech, Guest Powder Room, swapped window-clear SE Egress Stairwell + furnished lit 1F SE Porch Mudroom Alcove (R01-F05 verified in r02_v_int_06), 2F guarded Stair Gallery, 10 furnished bedrooms, Left-Gable Study Alcove & 2F Communal Spa Bath."
+    },
+    "furnishings_fixtures_realism": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Custom Chi Psi rug/crest/composite, hollowed double-bowl kitchen sink & 3 hollowed 2F bath sinks, discrete framed oak shaker upper & lower kitchen cabinets w/ chrome pulls, SE-pier-centered range & baffle exhaust hood clear of windows, lidded handled stockpot + cutting board/knife (R01-F03 verified in r02_v_int_02), contoured capped Laundry detergent jugs, 4-legged folding table w/ folded towels, detailed hydronic boiler w/ gauges/header/valves, lidded Pantry canisters clear of coat bench, barrel-hinged walnut bath stall doors & 3 tiled walk-in showers, and fully furnished bedrooms."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Even, bright warm illumination from 27/27 invisible native Cycles AREA lights, 16/16 packed RGBA textures, 50/50 multi-node PBR shaders including dedicated smooth fine-joinery ChiPsi_Oak_Cabinetry (zero floorboard seams on cabinets/tables/desks), watertight interior L/T wall corners (zero vertical slits), continuous mitered crown molding & baseboards across all rooms & doorways (R01-F04 verified), and genuine milky acid-etched frosted privacy glass on 2F bath windows."
+    },
+    "zero_clipping_floating_purity": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "ALL technical purity gates pass at literal zeroes under independent fresh-open Blender 5.3.1 audit: 0/0/0 BVH SAT at 4 & 6 mm, 0/3,450 inverted closed shells, 0 floating islands >18mm via full component-graph BFS (down from 14 in review_r01; Laundry shelf/brackets & barrel-hinged stall doors verified flush in r02_v_int_03/04), 0 visible mirrored UVs, 0/154 blocked exterior glazing, and 0/27 direct sky leaks."
+    },
+    "cutaway_room_visual_polish": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "Crisp uncropped floor cutaways and cohesive room-by-room visual polish across all 27 revision_r02 renders & 7 independent verification probes; 2F Stair Gallery guardrail consolidated onto 6 clean shared capped newel posts with unified Flight 2 arrival handrails (R01-F04 verified in r02_v_int_05)."
+    }
+  },
+  "evidence": {
+    "prior_review": "audit/chi_psi/second_pass/review_r01/review.md",
+    "resolved_findings_verified": [
+      "R01-F01",
+      "R01-F02",
+      "R01-F03",
+      "R01-F04",
+      "R01-F05",
+      "R01-F06"
+    ],
+    "independent_audit_report": "audit/chi_psi/second_pass/review_r02/inspection_report.json",
+    "key_metrics": {
+      "mesh_objects": 10,
+      "verts": 46400,
+      "polys": 42437,
+      "islands": 3450,
+      "lights": 27,
+      "packed_rgba_images": 16,
+      "materials": 50,
+      "sat_4mm": {
+        "diff_mat": 0,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 0
+      },
+      "sat_6mm": {
+        "diff_mat": 0,
+        "cross_obj_same_mat": 0,
+        "same_obj_same_mat": 0
+      },
+      "inverted_closed_shells": 0,
+      "neg_uv_visible": 0,
+      "floating_gt_18mm": 0,
+      "blocked_exterior_glazing": 0,
+      "sky_leaks": 0
+    }
+  },
+  "reviewed_views": {
+    "builder_exterior": [
+      "revision_r02/renders_exterior/ext_01_nw_front_hero.png",
+      "revision_r02/renders_exterior/ext_02_nw_portico_signage_close.png",
+      "revision_r02/renders_exterior/ext_03_nw_ne_oblique.png",
+      "revision_r02/renders_exterior/ext_04_nw_sw_oblique.png",
+      "revision_r02/renders_exterior/ext_05_se_rear_patio.png",
+      "revision_r02/renders_exterior/ext_06_top_ortho_roof.png",
+      "revision_r02/renders_exterior/ext_07_aerial_elevated.png",
+      "revision_r02/renders_exterior/ext_08_sw_frosted_bath_close.png"
+    ],
+    "builder_interior": [
+      "revision_r02/renders_interior/int_01_1f_grand_foyer_stair.png",
+      "revision_r02/renders_interior/int_02_1f_great_hall_fireplace.png",
+      "revision_r02/renders_interior/int_03_1f_billiards_bay.png",
+      "revision_r02/renders_interior/int_04_1f_library_study.png",
+      "revision_r02/renders_interior/int_05_1f_dining_hall.png",
+      "revision_r02/renders_interior/int_06_1f_commercial_kitchen.png",
+      "revision_r02/renders_interior/int_07_1f_laundry_shelf_boiler.png",
+      "revision_r02/renders_interior/int_08_1f_powder_room.png",
+      "revision_r02/renders_interior/int_09_2f_stair_gallery.png",
+      "revision_r02/renders_interior/int_10_2f_gable_bedroom.png",
+      "revision_r02/renders_interior/int_11_2f_communal_bath.png",
+      "revision_r02/renders_interior/int_12_1f_pantry_open_doorway.png",
+      "revision_r02/renders_interior/int_13_1f_se_stair_alcove.png",
+      "revision_r02/renders_interior/int_14_2f_east_corridor_rm210.png",
+      "revision_r02/renders_interior/int_15_2f_rm210_crown_interior.png",
+      "revision_r02/renders_interior/int_16_1f_laundry_shelf_flush.png",
+      "revision_r02/renders_interior/int_17_1f_se_mudroom_alcove.png",
+      "revision_r02/renders_interior/int_cut_01_floor1.png",
+      "revision_r02/renders_interior/int_cut_02_floor2.png"
+    ],
+    "independent_probes": [
+      "review_r02/renders/r02_v_ext_01_nw_front_boxwoods.png",
+      "review_r02/renders/r02_v_int_01_pantry_open_doorway.png",
+      "review_r02/renders/r02_v_int_02_kitchen_shaker_hood.png",
+      "review_r02/renders/r02_v_int_03_laundry_flush_shelf.png",
+      "review_r02/renders/r02_v_int_04_2f_bath_frosted_hinges.png",
+      "review_r02/renders/r02_v_int_05_2f_stair_shared_newels.png",
+      "review_r02/renders/r02_v_int_06_1f_se_stair_mudroom.png"
+    ]
+  },
+  "recommended_gallery_renders": [
+    "audit/chi_psi/second_pass/revision_r02/renders_exterior/ext_01_nw_front_hero.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_exterior/ext_02_nw_portico_signage_close.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_exterior/ext_04_nw_sw_oblique.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_exterior/ext_05_se_rear_patio.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_exterior/ext_07_aerial_elevated.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_01_1f_grand_foyer_stair.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_02_1f_great_hall_fireplace.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_05_1f_dining_hall.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_06_1f_commercial_kitchen.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_11_2f_communal_bath.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png",
+    "audit/chi_psi/second_pass/revision_r02/renders_interior/int_cut_02_floor2.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Real-world interior room layout of 950 David Ross Rd is inferred from exterior window bays, aerial footprint, and standard fraternity lodge programming; verified for architectural realism, circulation validity, craftsmanship, and zero-defect execution.",
+    "The real lodge sits on a sloped embankment above the David Ross Rd parking lot requiring ~8 entrance steps; the flat-grade modular campus asset (Z_min=0.000 m, 1F floor 0.48 m) cleanly adapts the 3-rail entrance flight."
+  ],
+  "gates": {
+    "blend_fresh_open_ok": true,
+    "sha256_matches_metadata": true,
+    "scene_collection_contract_ok": true,
+    "zero_massing_datablock_leaks": true,
+    "zero_stray_cameras_fonts_curves_libs": true,
+    "all_textures_packed_rgba": true,
+    "zero_flat_2node_materials": true,
+    "zero_visible_area_lights": true,
+    "zero_inverted_closed_shells": true,
+    "zero_visible_mirrored_uvs": true,
+    "zero_sat_4mm_overlaps": true,
+    "zero_sat_6mm_overlaps": true,
+    "zero_floating_gt_18mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "zero_direct_sky_leaks": true,
+    "pantry_to_kitchen_doorway_clear": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "PASS - 10.0/10.0 Exterior + 10.0/10.0 Interior with ALL 16 independent technical gates passing at literal zeroes and all 6 review_r01 findings (R01-F01..F06) verified resolved with zero regressions.",
+  "accepted": true
+}

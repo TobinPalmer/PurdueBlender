@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **135 / 232 buildings verified 10/10 (97 remaining).** Tobin: **109 / 143** (34 remaining, incl. user-handled R1 WALC). Tobin Mac: **22 / 48** (26 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **136 / 232 buildings verified 10/10 (96 remaining).** Tobin: **109 / 143** (34 remaining, incl. user-handled R1 WALC). Tobin Mac: **23 / 48** (25 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **109** | **34** | 76.2% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **22** | **26** | 45.8% |
-| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **135** | **97** | **58.2%** |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **109** | **34** | 76.2% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **23** | **25** | 47.9% |
+| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **136** | **96** | **58.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -243,7 +243,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | **[10.0/10 (r02)](audit/massing_3rd_and_west_ffa3d05/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_3rd_and_west_ffa3d05/) |
 | 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | **[10.0/10 (r02)](audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_omega_fid765/) |
 | 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841608_d56a4c4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841608_d56a4c4/) |
-| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | [9.7/10 ext · 6.8/10 int (r01)](audit/chi_psi/second_pass/review_r01/result.json) |
+| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | **[10.0/10 (r02)](audit/chi_psi/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/chi_psi/) |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | **[10.0/10 (r02)](audit/massing_crosswalk_commons_7c01ecd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_crosswalk_commons_7c01ecd/) |
 | 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | [7.7/10 ext · 4.8/10 int (r01)](audit/massing_fairway_cooperative_2101b77/second_pass/review_r01/result.json) |
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | **[10.0/10 (r02)](audit/northwest_chiller_plant/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/northwest_chiller_plant/) |

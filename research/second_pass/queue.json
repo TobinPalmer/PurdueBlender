@@ -10007,9 +10007,9 @@
     {
       "name": "Chi Psi",
       "asset": "modular/buildings/chi_psi.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/chi_psi/independent_grade_r1/grade_report.md)",
-      "status": "Finished; source-backed lodge model integrated; GIS label/exclusive occupancy conflict with Zeta Psi remains unresolved",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/chi_psi/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/chi_psi/)",
+      "status": "Finished",
       "building_id": "chi_psi",
       "old_rank": 101,
       "old_grade": 8.1,
@@ -10047,8 +10047,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/chi_psi/README.md",
       "rank": 204
     },
     {

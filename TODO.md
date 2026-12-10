@@ -125,3 +125,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256 (post-rename / datablock cleanup):** `1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97` (pre-rename certified SHA-256: `57776b7cbc6099c808405f7eac9fa80213cec77aca1b7307d77e223b1480c199`)
 - **Manifest Contract:** `id: "redeemer_lutheran_church_2e5ce2f"`, `kind: "detailed_world"` (world coordinates), `scene: "Building_redeemer_lutheran_church_2e5ce2f"`, `collection: "Asset_redeemer_lutheran_church_2e5ce2f"`, `root: "AssetRoot_redeemer_lutheran_church_2e5ce2f"`, `object_count: 26`, world bounds `X=[-25.970612, 7.294704]`, `Y=[2065.107666, 2112.908447]`, `Z=[-0.024665, 8.175928]`, 5/5 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Relink `modular/buildings/redeemer_lutheran_church_2e5ce2f.blend` (`Asset_redeemer_lutheran_church_2e5ce2f`) in `purdue_campus_master.blend` (replacing superseded `Asset_massing_redeemer_lutheran_church_2e5ce2f`), verify placement & fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R198.
+
+### R204 — Chi Psi Fraternity Lodge (`chi_psi`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/chi_psi/second_pass/review_r02/result.json`](audit/chi_psi/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/chi_psi/`](finished_buildings/chi_psi/) (12 renders)
+- **Asset Path:** [`modular/buildings/chi_psi.blend`](modular/buildings/chi_psi.blend) (no `massing_` prefix; verified 0 `massing` datablocks)
+- **Verified Asset SHA-256:** `6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a`
+- **Manifest Contract:** `id: "chi_psi"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-923.833154, 794.711836]`), `scene: "Building_chi_psi"`, `collection: "Asset_chi_psi"`, `object_count: 37`, local bounds `X=[-14.431238, 17.854576]`, `Y=[-16.485882, 15.765306]`, `Z=[0.0, 10.874]`, 16/16 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Re-verify linked `modular/buildings/chi_psi.blend` (`Asset_chi_psi`) placement & fresh-open in `purdue_campus_master.blend`, and update Section 2 alignment status for R204 (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`).

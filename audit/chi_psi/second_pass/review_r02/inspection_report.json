@@ -1,0 +1,69 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/chi_psi.blend",
+  "size_bytes": 5527708,
+  "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+  "scene_name": "Building_chi_psi",
+  "all_scenes": [
+    "Building_chi_psi"
+  ],
+  "collections": [
+    "Asset_chi_psi"
+  ],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "massing_leaks": [],
+  "packed_images_count": 16,
+  "unpacked_images": [],
+  "broken_images": [],
+  "materials_total": 50,
+  "flat_2node_materials": [],
+  "lights_total": 27,
+  "visible_lights": [],
+  "mesh_objects_count": 10,
+  "total_verts": 46400,
+  "total_polys": 42437,
+  "z_min_m": 0.0,
+  "z_max_m": 10.874,
+  "bounds_xy_m": [
+    -14.431,
+    -16.486,
+    17.855,
+    15.765
+  ],
+  "islands_total": 3450,
+  "closed_islands": 3450,
+  "inverted_closed_shells": 0,
+  "neg_uv_visible_count": 0,
+  "neg_uv_buried_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "floating_gt_18mm_count": 0,
+  "floating_samples": [],
+  "exterior_glass_panes_checked": 154,
+  "blocked_glazing_count": 0,
+  "sky_leaks_count": 0,
+  "pantry_to_kitchen_door_rays": {
+    "z_0.85": {
+      "dist_m": null,
+      "mat": null
+    },
+    "z_1.50": {
+      "dist_m": 5.248,
+      "mat": "ChiPsi_Stainless_Steel"
+    },
+    "z_2.05": {
+      "dist_m": null,
+      "mat": null
+    }
+  }
+}

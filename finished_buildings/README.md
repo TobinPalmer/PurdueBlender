@@ -107,3 +107,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Alpha Chi Omega — Alpha Beta Chapter (851 David Ross Rd.) | `alpha_chi_omega_fid765` | `revision_r02` | 12 |
 | Delta Delta Delta — Gamma Iota Chapter (1200 Tower Dr.) | `house_301841333_affe21e` | `revision_r02` | 12 |
 | Redeemer Lutheran Church (510 E. Lindberg Ave.) | `redeemer_lutheran_church_2e5ce2f` | `revision_r03` | 12 |
+| Chi Psi Fraternity Lodge (950 David Ross Rd.) | `chi_psi` | `revision_r02` | 12 |
