@@ -257,15 +257,57 @@ def gen_clubhouse_f1_textures():
     dr2.ellipse((620, 110, 840, 260), fill=(56, 108, 144, 255))
     for bx, by in ((310, 175), (490, 255), (650, 325), (210, 315)):
         dr2.ellipse((bx, by, bx + 54, by + 32), fill=(236, 228, 198, 255))
-    f = fnt(FONT_SERIF, 40)
+    f = fnt(FONT_SERIF, 32)
     t = "ACKERMAN-ALLEN & KAMPEN-COSLER"
     bb = dr2.textbbox((0, 0), t, font=f)
-    dr2.text(((W - (bb[2] - bb[0])) // 2, 492), t, font=f, fill=WALNUT)
-    f_s = fnt(FONT_REG, 26)
+    dr2.text(((W - (bb[2] - bb[0])) // 2, 494), t, font=f, fill=WALNUT)
+    f_s = fnt(FONT_REG, 22)
     ts = "BIRCK BOILERMAKER GOLF COMPLEX  •  PETE DYE DESIGN"
     bbs = dr2.textbbox((0, 0), ts, font=f_s)
-    dr2.text(((W - (bbs[2] - bbs[0])) // 2, 552), ts, font=f_s, fill=(92, 84, 72, 255))
+    dr2.text(((W - (bbs[2] - bbs[0])) // 2, 548), ts, font=f_s, fill=(92, 84, 72, 255))
     save_2x(im2, "tex_pdc_course_map.png")
+
+    # 17. Unique Framed Vintage 'PURDUE BOILERMAKER GOLF' Heritage Poster (for 19th Hole Grill `04_int`!)
+    W, H = 960, 640
+    im5 = Image.new("RGBA", (W, H), (28, 30, 32, 255))
+    dr5 = ImageDraw.Draw(im5)
+    dr5.rectangle((20, 20, W - 20, H - 20), outline=GOLD, width=12)
+    dr5.rectangle((42, 42, W - 42, H - 42), outline=(112, 92, 52, 255), width=4)
+    # Stylized golden 18th green & championship pin flag emblem
+    dr5.ellipse((190, 120, 770, 360), fill=(36, 74, 42, 255), outline=GOLD, width=5)
+    dr5.line((480, 145, 480, 305), fill=WHITE, width=7)
+    dr5.polygon([(480, 148), (585, 178), (480, 210)], fill=GOLD_BRIGHT)
+    dr5.ellipse((468, 298, 492, 312), fill=(18, 20, 22, 255))
+    f5 = fnt(FONT_SERIF, 48)
+    t5 = "PURDUE BOILERMAKER GOLF"
+    bb5 = dr5.textbbox((0, 0), t5, font=f5)
+    dr5.text(((W - (bb5[2] - bb5[0])) // 2, 405), t5, font=f5, fill=GOLD_BRIGHT)
+    f5s = fnt(FONT_BOLD, 28)
+    t5s = "CHAMPIONSHIP TRADITION  •  EST. 1933"
+    bb5s = dr5.textbbox((0, 0), t5s, font=f5s)
+    dr5.text(((W - (bb5s[2] - bb5s[0])) // 2, 488), t5s, font=f5s, fill=WHITE)
+    save_2x(im5, "tex_pdc_art_boiler_golf.png")
+
+    # 18. Unique Framed Pete Dye Typography Print (for Golfer Locker Room `05_int`!)
+    W, H = 960, 640
+    im6 = Image.new("RGBA", (W, H), (240, 234, 220, 255))
+    dr6 = ImageDraw.Draw(im6)
+    dr6.rectangle((22, 22, W - 22, H - 22), outline=WALNUT, width=16)
+    dr6.rectangle((48, 48, W - 48, H - 48), outline=GOLD, width=5)
+    fq1 = fnt(FONT_SERIF, 44)
+    for idx_q, line in enumerate(('"A GREAT GOLF COURSE', 'TESTS EVERY CLUB IN THE BAG."')):
+        bbq = dr6.textbbox((0, 0), line, font=fq1)
+        dr6.text(((W - (bbq[2] - bbq[0])) // 2, 175 + idx_q * 74), line, font=fq1, fill=WALNUT)
+    dr6.line((320, 365, 640, 365), fill=GOLD, width=6)
+    fq2 = fnt(FONT_BOLD, 34)
+    t_pd = "— PETE DYE, ARCHITECT"
+    bbpd = dr6.textbbox((0, 0), t_pd, font=fq2)
+    dr6.text(((W - (bbpd[2] - bbpd[0])) // 2, 405), t_pd, font=fq2, fill=(116, 86, 36, 255))
+    fq3 = fnt(FONT_REG, 24)
+    t_loc = "BIRCK BOILERMAKER GOLF COMPLEX  •  WEST LAFAYETTE"
+    bbloc = dr6.textbbox((0, 0), t_loc, font=fq3)
+    dr6.text(((W - (bbloc[2] - bbloc[0])) // 2, 480), t_loc, font=fq3, fill=(84, 78, 68, 255))
+    save_2x(im6, "tex_pdc_art_pete_quote.png")
 
     # 15. Golf Complex Leaderboard TV Screen (19th Hole Bar & Pro Shop)
     W, H = 1024, 576

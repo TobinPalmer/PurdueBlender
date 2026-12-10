@@ -19,13 +19,18 @@ def _add_part_v(b, uc, v0, v1, z0, z1, mat="Drywall", base_mat="WalnutDark", t=0
 def _add_door_wall_v(b, uc, v0, v1, z0, z1, door_vc, door_w=1.40, door_h=2.45, mat="Drywall"):
     da, db = door_vc - door_w * 0.5, door_vc + door_w * 0.5
     if da - v0 > 0.08:
-        _add_part_v(b, uc, v0, da - 0.010, z0, z1, mat=mat)
+        _add_part_v(b, uc, v0, da - 0.010, z0, z0 + door_h + 0.002, mat=mat)
+        b.box_uvz(uc - 0.092, uc - 0.086, v0 + 0.02, da - 0.014, z0 + door_h - 0.022, z0 + door_h + 0.028, mat)
+        b.box_uvz(uc + 0.086, uc + 0.092, v0 + 0.02, da - 0.014, z0 + door_h - 0.022, z0 + door_h + 0.028, mat)
     if v1 - db > 0.08:
-        _add_part_v(b, uc, db + 0.010, v1, z0, z1, mat=mat)
-    b.box_uvz(uc - 0.08, uc + 0.08, da, db, z0 + door_h + 0.010, z1 - 0.010, mat)
-    b.box_uvz(uc - 0.09, uc + 0.09, da, da + 0.05, z0 + 0.012, z0 + door_h - 0.010, "BronzeFrame")
-    b.box_uvz(uc - 0.09, uc + 0.09, db - 0.05, db, z0 + 0.012, z0 + door_h - 0.010, "BronzeFrame")
-    b.box_uvz(uc - 0.09, uc + 0.09, da + 0.06, db - 0.06, z0 + door_h - 0.05, z0 + door_h - 0.010, "BronzeFrame")
+        _add_part_v(b, uc, db + 0.010, v1, z0, z0 + door_h + 0.002, mat=mat)
+        b.box_uvz(uc - 0.092, uc - 0.086, db + 0.014, v1 - 0.02, z0 + door_h - 0.022, z0 + door_h + 0.028, mat)
+        b.box_uvz(uc + 0.086, uc + 0.092, db + 0.014, v1 - 0.02, z0 + door_h - 0.022, z0 + door_h + 0.028, mat)
+    # Continuous full-span upper header band above door height (ZERO vertical seams & ZERO horizontal light leaks!)
+    b.box_uvz(uc - 0.08, uc + 0.08, v0, v1, z0 + door_h + 0.008, z1 - 0.010, mat)
+    b.box_uvz(uc - 0.085, uc + 0.085, da, da + 0.05, z0 + 0.012, z0 + door_h - 0.010, "BronzeFrame")
+    b.box_uvz(uc - 0.085, uc + 0.085, db - 0.05, db, z0 + 0.012, z0 + door_h - 0.010, "BronzeFrame")
+    b.box_uvz(uc - 0.085, uc + 0.085, da + 0.06, db - 0.06, z0 + door_h - 0.05, z0 + door_h - 0.010, "BronzeFrame")
 
 
 def build_interior_f1(b_arch, b_furn, coll):
@@ -116,17 +121,18 @@ def build_interior_f1(b_arch, b_furn, coll):
     b_furn.cyl_uvz(16.5, 3.52, 1.028, 1.11, 0.032, "SteelDark", segs=8)
     b_furn.cyl_uvz(17.7, 3.60, 1.028, 1.38, 0.018, "BrassGold", segs=8)
     b_furn.cyl_uvz(17.7, 3.60, 1.388, 1.50, 0.14, "LightWarm", segs=12, r_top=0.06)
-    # Back Feature Wall behind Pro Shop counter w/ 'PETE DYE CLUBHOUSE • GOLF PRO SHOP' Sign & Forward-Reading Course Map!
+    # Back Feature Wall behind Pro Shop counter w/ 'PETE DYE CLUBHOUSE • GOLF PRO SHOP' Sign & Seamless East Walnut Liner!
     _add_part_u(b_arch, 13.8, 19.7, 6.20, z0 + 0.018, zc, mat="WalnutDark")
     b_arch.sign_uvz((14.6, 6.10, 2.25), (18.8, 6.10, 2.25), (18.8, 6.10, 3.45), (14.6, 6.10, 3.45), "TexProShopSign")
-    b_arch.sign_uvz((19.78, -2.5, 1.45), (19.78, 0.8, 1.45), (19.78, 0.8, 3.30), (19.78, -2.5, 3.30), "TexCourseMap", flip_u=True)
-    # Continuous perimeter dark walnut baseboards inside Pro Shop
-    b_arch.box_uvz(19.76, 19.83, -8.25, 6.10, 0.022, 0.14, "WalnutDark")
-    # Pro Shop Display Tables w/ Layered Folded Polos, Golf Cap Domes & Ball Box Sleeves!
+    # Seamless continuous walnut liner along East Pro Shop wall (seals exterior stone/limestone joint cleanly!)
+    b_arch.box_uvz(19.73, 19.78, -8.25, 6.10, 0.148, zc - 0.01, "WalnutDark")
+    b_arch.box_uvz(19.72, 19.79, -8.25, 6.10, 0.022, 0.140, "WalnutDark")
+    b_arch.sign_uvz((19.715, -2.5, 1.45), (19.715, 0.8, 1.45), (19.715, 0.8, 3.30), (19.715, -2.5, 3.30), "TexCourseMap", flip_u=True)
+    # Pro Shop Display Tables w/ Recessed Dark-Steel Plinth Toe-Kicks, Folded Polos & Golf Caps!
     for tu, tv in ((8.8, -2.4), (12.2, -2.4), (8.8, 2.2), (12.2, 2.2)):
-        b_furn.box_uvz(tu - 0.85, tu + 0.85, tv - 0.52, tv + 0.52, 0.026, 0.78, "WalnutDark", mat_top="QuartzWhite")
+        b_furn.box_uvz(tu - 0.78, tu + 0.78, tv - 0.45, tv + 0.45, 0.026, 0.115, "SteelDark")
+        b_furn.box_uvz(tu - 0.85, tu + 0.85, tv - 0.52, tv + 0.52, 0.123, 0.78, "WalnutDark", mat_top="QuartzWhite")
         for dx, col in ((-0.54, "PurdueGold"), (-0.18, "NavyVelvet"), (0.18, "TableLinen"), (0.54, "TealVelvet")):
-            # 3 crisp thin folded shirt layers + cap dome on alternating stacks!
             for layer in range(3):
                 zl = 0.788 + layer * 0.036
                 b_furn.box_uvz(tu + dx - 0.14, tu + dx + 0.14, tv - 0.22, tv + 0.10, zl, zl + 0.028, col)
@@ -163,10 +169,10 @@ def build_interior_f1(b_arch, b_furn, coll):
     for k in range(12):
         add_sculpted_bottle(b_furn, -17.1 + k * 0.44, -1.58, 0.928, ("BottleAmber", "BottleRuby", "BottleGreen", "BottleClear")[k % 4], h=0.32)
     b_arch.sign_uvz((-16.2, -1.30, 1.45), (-13.2, -1.30, 1.45), (-13.2, -1.30, 3.15), (-16.2, -1.30, 3.15), "TexTV")
-    # Continuous dark walnut baseboard sealing SW window wall perimeter + framed art on West wall!
+    # Continuous dark walnut baseboard sealing SW window wall perimeter + UNIQUE Purdue Golf Heritage Poster on West wall!
     b_arch.box_uvz(-19.66, -5.60, -8.32, -8.24, 0.008, 0.14, "WalnutDark")
     b_arch.box_uvz(-19.76, -19.68, -8.20, -1.32, 0.008, 0.14, "WalnutDark")
-    b_arch.sign_uvz((-19.64, -6.2, 1.45), (-19.64, -3.2, 1.45), (-19.64, -3.2, 3.05), (-19.64, -6.2, 3.05), "TexCourseMap")
+    b_arch.sign_uvz((-19.64, -6.2, 1.45), (-19.64, -3.2, 1.45), (-19.64, -3.2, 3.05), (-19.64, -6.2, 3.05), "TexArtBoilerGolf")
     for bu in (-16.8, -15.8, -14.8, -13.8, -12.8):
         add_curved_barstool(b_furn, bu, -3.95, z0, yaw_deg=90.0, mat="NavyVelvet")
     # 3 Casual High-Top Pub Tables w/ Velvet Chairs & Glassware overlooking 18th Green Patio
@@ -201,10 +207,10 @@ def build_interior_f1(b_arch, b_furn, coll):
     b_furn.box_uvz(-10.2, -6.8, 1.2, 1.72, 0.44, 0.50, "OakLight")
     b_furn.box_uvz(-10.0, -9.88, 1.26, 1.66, 0.012, 0.43, "SteelDark")
     b_furn.box_uvz(-7.12, -7.00, 1.26, 1.66, 0.012, 0.43, "SteelDark")
-    # Folded crisp white golf towels on oak locker bench + framed Purdue art on West wall + recessed ceiling downlights!
+    # Folded crisp white golf towels on oak locker bench + UNIQUE Pete Dye Quote Print on West wall + recessed LED downlights!
     b_furn.box_uvz(-9.4, -8.8, 1.32, 1.60, 0.508, 0.57, "TableLinen")
     b_furn.box_uvz(-8.2, -7.6, 1.32, 1.60, 0.508, 0.57, "TableLinen")
-    b_arch.sign_uvz((-11.38, 3.1, 1.40), (-11.38, 5.4, 1.40), (-11.38, 5.4, 2.80), (-11.38, 3.1, 2.80), "TexCourseMap")
+    b_arch.sign_uvz((-11.38, 2.55, 1.38), (-11.38, 4.45, 1.38), (-11.38, 4.45, 2.62), (-11.38, 2.55, 2.62), "TexArtPeteQuote")
     for lku, lkv in ((-9.5, 1.5), (-7.5, 1.5), (-9.5, 4.8), (-7.5, 4.8)):
         b_arch.cyl_uvz(lku, lkv, zc - 0.032, zc - 0.010, 0.12, "BronzeFrame", segs=12)
         b_arch.cyl_uvz(lku, lkv, zc - 0.042, zc - 0.036, 0.095, "LightWarm", segs=10)
@@ -224,11 +230,11 @@ def build_interior_f1(b_arch, b_furn, coll):
     b_arch.box_uvz(-13.08, -11.64, 8.24, 8.32, 0.026, 1.65, "TileSubway")
     b_arch.box_uvz(-19.75, -19.67, 2.52, 8.22, 0.026, 1.65, "TileSubway")
     b_arch.box_uvz(-11.68, -11.60, 2.52, 8.22, 0.026, 1.65, "TileSubway")
-    # Crisp warm architectural greige plaster upper walls (zero raw brown wall above white subway tile!)
+    # Crisp warm architectural greige plaster upper walls FLUSH into ALL 4 corners (0/0 SAT!)
     b_arch.box_uvz(-19.72, -15.72, 8.24, 8.32, 1.66, zc - 0.01, "RestroomPaint")
     b_arch.box_uvz(-13.08, -11.64, 8.24, 8.32, 1.66, zc - 0.01, "RestroomPaint")
-    b_arch.box_uvz(-19.75, -19.67, 2.52, 8.22, 1.66, zc - 0.01, "RestroomPaint")
-    b_arch.box_uvz(-11.68, -11.60, 2.52, 8.22, 1.66, zc - 0.01, "RestroomPaint")
+    b_arch.box_uvz(-19.75, -19.67, 2.41, 8.23, 1.66, zc - 0.01, "RestroomPaint")
+    b_arch.box_uvz(-11.68, -11.60, 2.41, 8.23, 1.66, zc - 0.01, "RestroomPaint")
     # Articulated Walnut 3D Shaker Double-Sink Vanity + Mirror + Twin Brass Vanity Sconces on South tiled wall!
     add_double_vanity(b_furn, -14.8, 2.86, z0 + 0.018, yaw_deg=90.0, width=2.45)
     add_wall_sconce(b_furn, -16.22, 2.58, 1.72, face_dir="v_pos")
@@ -241,6 +247,10 @@ def build_interior_f1(b_arch, b_furn, coll):
     b_furn.box_uvz(-19.64, -17.28, 5.96, 6.04, 0.30, 2.02, "CharcoalVelvet")
     b_furn.box_uvz(-17.26, -17.14, 5.94, 6.06, 0.026, 2.10, "CharcoalVelvet")
     b_furn.box_uvz(-17.26, -17.14, 2.94, 3.06, 0.026, 2.10, "CharcoalVelvet")
+    # Grounded wall-return panel anchoring the left ADA pilaster solidly into the South tiled wall!
+    b_furn.box_uvz(-17.23, -17.17, 2.59, 2.93, 0.30, 2.02, "CharcoalVelvet")
+    b_furn.box_uvz(-17.24, -17.16, 2.51, 2.58, 0.55, 0.65, "Stainless")
+    b_furn.box_uvz(-17.24, -17.16, 2.51, 2.58, 1.75, 1.85, "Stainless")
     # Stall 2 CLOSED door w/ chrome latch (`v = +6.10..+8.16`)
     b_furn.box_uvz(-17.23, -17.17, 6.10, 8.16, 0.30, 2.00, "CharcoalVelvet")
     b_furn.box_uvz(-17.16, -17.13, 6.24, 6.38, 1.05, 1.18, "Chrome")

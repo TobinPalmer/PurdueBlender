@@ -165,8 +165,9 @@ def build_interior_f2(b_arch, b_furn, coll):
     b_furn.cyl_axis_uvz((5.48, 4.60, z0 + 3.55), (5.48, 5.40, z0 + 3.55), 0.018, "BrassGold", segs=8)
     add_wall_sconce(b_furn, 5.65, 3.15, z0 + 2.15, face_dir="u_neg")
     add_wall_sconce(b_furn, 5.65, 6.85, z0 + 2.15, face_dir="u_neg")
-    # Crisp FORWARD-READING Brushed-Gold 'BOILERHOUSE PRIME' Signage mounted above central bar opening!
-    b_arch.sign_uvz((-2.2, -8.32, 7.55), (2.2, -8.32, 7.55), (2.2, -8.32, 8.40), (-2.2, -8.32, 8.40), "TexBHPSign", flip_u=True)
+    # Crisp FORWARD-READING Brushed-Gold 'BOILERHOUSE PRIME' Plaque mounted 100% UNOBSTRUCTED on the solid walnut bar-gallery wall!
+    b_arch.box_uvz(-6.102, -6.086, -0.46, 2.46, 6.14, 7.02, "SteelDark")
+    b_arch.sign_uvz((-6.078, -0.40, 6.18), (-6.078, 2.40, 6.18), (-6.078, 2.40, 6.98), (-6.078, -0.40, 6.98), "TexBHPSign")
     # Sleek Dark-Bronze Architectural Ridge Beam running beneath vaulted slatted-oak cathedral ceiling!
     b_arch.box_uvz(-iu + 0.2, iu - 0.2, -0.10, 0.10, Z_RIDGE - 0.52, Z_RIDGE - 0.34, "BronzeFrame")
 
@@ -228,9 +229,23 @@ def build_interior_f2(b_arch, b_furn, coll):
     # =========================================================================
     # D. PRIVATE DINING ROOM & EXECUTIVE BOARDROOM (`u in [-19.7..-6.2]`, `ces_web_03.jpg` left!)
     # =========================================================================
-    # Dark Walnut Portal Wall w/ Glowing Overhead Book-Display Transom (`u = -6.20`, `ces_web_03.jpg` left!)
+    # Dark Walnut Portal Wall w/ Glowing Overhead Book-Display Transom + Sloped Upper Gable Cap sealing cleanly to vaulted oak roof!
     _add_p2_v(b_arch, -6.20, -8.25, -4.20, z0, 7.55, mat="WalnutDark")
     _add_p2_v(b_arch, -6.20, -1.20, 8.25, z0, 7.55, mat="WalnutDark")
+    # Sloped dark-walnut gable filler sealing from Z=7.56 straight up to the vaulted oak roof (ZERO dark ceiling gap in 01_int/02_int!)
+    for sv_g in (-1.0, 1.0):
+        va_g, vb_g = (0.12, 8.22) if sv_g > 0 else (-8.22, -0.12)
+        za_g = Z_RIDGE - 0.54 if sv_g > 0 else roof_z_at_v(8.22) - 0.26
+        zb_g = roof_z_at_v(8.22) - 0.26 if sv_g > 0 else Z_RIDGE - 0.54
+        pts_g = [
+            uvz(-6.29, va_g, 7.56), uvz(-6.11, va_g, 7.56), uvz(-6.11, vb_g, 7.56), uvz(-6.29, vb_g, 7.56),
+            uvz(-6.29, va_g, za_g), uvz(-6.11, va_g, za_g), uvz(-6.11, vb_g, zb_g), uvz(-6.29, vb_g, zb_g),
+        ]
+        vs_g = [b_arch.bm.verts.new(pt) for pt in pts_g]
+        mi_w = b_arch._mid("WalnutDark")
+        for idxs in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)):
+            f = b_arch.bm.faces.new([vs_g[i] for i in idxs])
+            f.material_index = mi_w
     b_arch.box_uvz(-6.30, -6.10, -4.18, -1.22, z0 + 2.55, z0 + 3.20, "WalnutDark")
     # Glowing overhead book shelf niche inside portal transom!
     b_arch.box_uvz(-6.32, -6.08, -4.10, -1.30, z0 + 2.62, z0 + 2.70, "LightAmber")
@@ -239,7 +254,7 @@ def build_interior_f2(b_arch, b_furn, coll):
         b_furn.box_uvz(-6.26, -6.12, bv, bv + 0.09, z0 + 2.71, z0 + 2.98 + (bk % 3) * 0.05,
                        ("BottleRuby", "PurdueGold", "NavyVelvet", "TableLinen")[bk % 4])
     add_wall_sconce(b_furn, -6.10, -4.85, z0 + 2.05, face_dir="u_pos")
-    add_wall_sconce(b_furn, -6.10, -0.55, z0 + 2.05, face_dir="u_pos")
+    add_wall_sconce(b_furn, -6.10, 2.95, z0 + 2.05, face_dir="u_pos")
     # Emerald Velvet Drapes framing Private Dining Room
     add_pleated_drape_uvz(b_furn, -6.45, -4.45, z0 + 0.02, z0 + 2.52, width=0.95, along="v", mat="EmeraldDrape")
     add_pleated_drape_uvz(b_furn, -19.55, -0.5, z0 + 0.02, 7.60, width=7.5, along="v", mat="EmeraldDrape")
@@ -266,15 +281,31 @@ def build_interior_f2(b_arch, b_furn, coll):
     b_arch.box_uvz(-19.72, -6.32, -8.28, -8.20, z0 + 0.012, z0 + 0.14, "WalnutDark")
     add_wall_sconce(b_furn, -19.55, -5.0, z0 + 2.15, face_dir="u_pos")
     add_wall_sconce(b_furn, -19.55, 4.2, z0 + 2.15, face_dir="u_pos")
-    # Two-Sided Open Stone & Black-Marble Hearth Fireplace (`u in [-14.2..-11.8], v in [+3.0..+4.2]`)!
-    b_arch.box_uvz(-14.2, -11.8, 3.00, 4.10, z0 + 0.012, z0 + 0.56, "BlackMarble")
-    b_arch.box_uvz(-14.2, -13.65, 3.00, 4.10, z0 + 0.57, 7.65, "Fieldstone")
-    b_arch.box_uvz(-12.35, -11.80, 3.00, 4.10, z0 + 0.57, 7.65, "Fieldstone")
-    b_arch.box_uvz(-13.64, -12.36, 3.00, 4.10, z0 + 1.55, 7.65, "Fieldstone")
+    # Two-Sided Open Fieldstone & Honed Black-Marble Hearth Fireplace ALIGNED ON SOLID PIER CLEAR OF NE WINDOWS & EXTENDING FULL HEIGHT TO VAULTED ROOF!
+    fu0, fu1, fv0, fv1 = -12.80, -10.50, 3.10, 4.20
+    b_arch.box_uvz(fu0, fu1, fv0, fv1, z0 + 0.012, z0 + 0.56, "BlackMarble")
+    b_arch.box_uvz(fu0, fu0 + 0.52, fv0, fv1, z0 + 0.57, z0 + 1.54, "Fieldstone")
+    b_arch.box_uvz(fu1 - 0.52, fu1, fv0, fv1, z0 + 0.57, z0 + 1.54, "Fieldstone")
+    # Dark-bronze steel hearth lintel across firebox opening
+    b_arch.box_uvz(fu0 + 0.53, fu1 - 0.53, fv0 + 0.02, fv1 - 0.02, z0 + 1.46, z0 + 1.54, "BronzeFrame")
+    # Full-height sloped-top fieldstone chimney breast rising all the way to the vaulted oak ceiling (`Z ~ 12.1..13.0 m`)!
+    z_ch_v0 = roof_z_at_v(fv0) - 0.24
+    z_ch_v1 = roof_z_at_v(fv1) - 0.24
+    pts_ch = [
+        uvz(fu0, fv0, z0 + 1.55), uvz(fu1, fv0, z0 + 1.55), uvz(fu1, fv1, z0 + 1.55), uvz(fu0, fv1, z0 + 1.55),
+        uvz(fu0, fv0, z_ch_v0),   uvz(fu1, fv0, z_ch_v0),   uvz(fu1, fv1, z_ch_v1),   uvz(fu0, fv1, z_ch_v1),
+    ]
+    vs_ch = [b_arch.bm.verts.new(pt) for pt in pts_ch]
+    mi_fs = b_arch._mid("Fieldstone")
+    for idxs in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)):
+        f = b_arch.bm.faces.new([vs_ch[i] for i in idxs])
+        f.material_index = mi_fs
+    # Sleek matte-bronze ceiling collar hood trimming chimney into vaulted oak ceiling
+    b_arch.box_uvz(fu0 - 0.06, fu1 + 0.06, fv0 - 0.06, fv1 + 0.06, z_ch_v1 - 0.22, z_ch_v1 - 0.06, "BronzeFrame")
     # Glowing amber ember bed & charred walnut fireplace logs visible from BOTH sides!
-    b_furn.box_uvz(-13.52, -12.48, 3.25, 3.85, z0 + 0.57, z0 + 0.66, "FireGlow")
+    b_furn.box_uvz(fu0 + 0.62, fu1 - 0.62, fv0 + 0.25, fv1 - 0.25, z0 + 0.57, z0 + 0.66, "FireGlow")
     for dy_l in (-0.12, 0.0, 0.12):
-        b_furn.cyl_axis_uvz((-13.42, 3.55 + dy_l, z0 + 0.72), (-12.58, 3.55 - dy_l * 0.6, z0 + 0.78), 0.055, "WalnutDark", segs=8)
+        b_furn.cyl_axis_uvz((fu0 + 0.72, 3.65 + dy_l, z0 + 0.72), (fu1 - 0.72, 3.65 - dy_l * 0.6, z0 + 0.78), 0.055, "WalnutDark", segs=8)
     # Suspended Warm Linear Chandelier over Private Dining Boardroom Table + Framed Course Art!
     b_furn.box_uvz(-15.5, -10.9, -1.78, -1.42, z0 + 2.85, z0 + 2.95, "BrassGold")
     b_furn.box_uvz(-15.4, -11.0, -1.72, -1.48, z0 + 2.81, z0 + 2.842, "LightWarm")

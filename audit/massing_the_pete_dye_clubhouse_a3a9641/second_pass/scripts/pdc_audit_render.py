@@ -270,14 +270,14 @@ def render_exterior(rev_dir: Path, samples=16, shard=None, only=None):
     shots = [
         ("01_ext_ne_entry_hero_photo_match.png",     uvz(-34.0, 32.0, 2.8), uvz(-4.5, 6.0, 6.4),   25.0, None, False),
         ("02_ext_sw_course_hero_photo_match.png",    uvz(22.0, -35.0, 2.8), uvz(-2.0, -5.0, 6.6),  28.0, None, False),
-        ("03_ext_ne_flagpoles_entry_closeup.png",    uvz(-19.0, 27.5, 2.6), uvz(-1.5, 9.0, 6.5),   28.0, None, False),
-        ("04_ext_2f_terrace_overlook_photo_match.png",uvz(-12.0, -13.6, 5.85),uvz(4.0, -12.6, 5.20), 22.0, None, False),
+        ("03_ext_ne_flagpoles_entry_closeup.png",    uvz(-23.0, 31.5, 2.8), uvz(-3.5, 9.0, 6.8),   24.0, None, False),
+        ("04_ext_2f_terrace_overlook_photo_match.png",uvz(-11.8, -13.6, 5.80),uvz(4.0, -12.4, 5.25), 24.0, None, False),
         ("05_ext_se_end_gable_and_parking.png",      uvz(36.0, -20.0, 6.5), uvz(6.0, 0.0, 6.5),    28.0, None, False),
         ("06_ext_nw_end_gable_and_monument.png",     uvz(-37.0, -18.0, 6.5),uvz(-6.0, 0.0, 6.5),   28.0, None, False),
         ("07_ext_aerial_course_drone_match.png",     uvz(0.0, -54.0, 28.0), uvz(0.0, -2.0, 5.5),   26.0, None, False),
         ("08_ext_aerial_ne_iso.png",                 uvz(36.0, 44.0, 32.0), uvz(0.0, 0.0, 4.5),    28.0, None, False),
         ("09_ext_aerial_sw_iso.png",                 uvz(-38.0, -42.0, 32.0),uvz(0.0, 0.0, 4.5),   28.0, None, False),
-        ("10_ext_aerial_top_plan.png",               (OX, OY, 125.0),       (OX, OY, 0.0),         35.0, 112.0, True),
+        ("10_ext_aerial_top_plan.png",               uvz(-2.5, -2.5, 135.0), uvz(-2.5, -2.5, 0.0), 35.0, 128.0, True),
     ]
     for idx, (fn, eye, tgt, lens, osc, upy) in enumerate(shots):
         if only and not any(k in fn for k in only):
@@ -316,15 +316,15 @@ def render_interior(rev_dir: Path, samples=18, shard=None, only=None):
     out = rev_dir / "renders_interior"
     out.mkdir(parents=True, exist_ok=True)
     shots = [
-        ("01_int_f1_wine_tower_stair_pete_alice.png", uvz(0.6, 8.8, 2.05),  uvz(-3.3, 3.6, 4.10), 19.0),
+        ("01_int_f1_wine_tower_stair_pete_alice.png", uvz(-2.05, 6.25, 3.15), uvz(-3.25, 3.55, 3.35), 16.5),
         ("02_int_f1_grand_entry_vestibule.png",       uvz(2.8, 9.2, 1.75),  uvz(-2.5, 1.5, 2.10), 19.0),
         ("03_int_f1_golf_pro_shop.png",               uvz(7.2, -5.2, 1.75), uvz(16.2, 1.8, 1.45), 20.0),
         ("04_int_f1_19th_hole_grill_lounge.png",      uvz(-7.8, -7.2, 1.72),uvz(-15.5, -2.5, 1.35),20.0),
-        ("05_int_f1_golfer_locker_room.png",          uvz(-6.5, 6.2, 1.65), uvz(-9.5, -0.4, 1.25),20.0),
+        ("05_int_f1_golfer_locker_room.png",          uvz(-6.2, 6.4, 1.65), uvz(-9.8, 0.4, 1.35), 17.5),
         ("06_int_f1_ada_tiled_restroom.png",          uvz(-12.8, 5.3, 1.56),uvz(-18.2, 4.5, 1.12),16.0),
         ("07_int_f2_bhp_grand_bar_hero.png",          uvz(-5.4, -6.2, 6.15),uvz(1.8, -1.0, 6.80), 18.0),
         ("08_int_f2_bhp_host_stand_wine_cellar.png",  uvz(1.75, 5.1, 6.02), uvz(5.6, 5.0, 5.85),  21.0),
-        ("09_int_f2_bhp_bar_overlook_cathedral.png",  uvz(2.8, 3.8, 6.25),  uvz(-1.5, -4.5, 6.60),19.0),
+        ("09_int_f2_bhp_bar_overlook_cathedral.png",  uvz(4.6, 1.6, 6.20),  uvz(-3.4, -1.6, 6.45),17.0),
         ("10_int_f2_bhp_plaid_dining_room.png",       uvz(7.0, -6.6, 6.05), uvz(14.5, 3.8, 5.95), 18.0),
         ("11_int_f2_bhp_whiskey_lockers_booths.png",  uvz(11.6, 2.2, 5.95), uvz(16.6, 7.8, 5.80), 20.0),
         ("12_int_f2_bhp_private_dining_fireplace.png",uvz(-7.2, -5.8, 6.05),uvz(-15.0, 1.0, 5.75),18.0),

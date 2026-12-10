@@ -1,0 +1,299 @@
+{
+  "building_id": "massing_joyful_journeys_abaf5c3",
+  "building_name": "Joyful Journey Adult Day Service (600 Lindberg Rd, West Lafayette, R223)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_joyful_journeys_abaf5c3.blend",
+  "asset_sha256": "f9123bfbf4687772547167eab69afa33a4fa3dcfcef8c745c6481dc0b84a34bb",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T24:44:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.15,
+  "exterior_score": 9.15,
+  "interior_score": 8.15,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.85,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "NE flagpole stands directly in front of the North 1F & 2F East Pavilion windows (flag hanging over the 2F window frame in ext_04 & ext_08)."
+        }
+      ],
+      "notes": "0/86 blocked exterior glazing verified outward & inward; authentic shuttered fieldstone twin windows, large south Dining picture window, glazed craftsman entry door, and clear interior sightlines."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.3,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.2,
+          "reason": "US flag blue canton has zero white stars (ext_04, ext_08); East & South 2F gable wall-dormers have stark black V outlines and lack the centered white square louver vents seen in sv_02_east_road_mid.jpg."
+        }
+      ],
+      "notes": "Uncanny architectural likeness to sv_01..05 & esri_z20: signature white louvered square rooftop cupola w/ concave dark-bronze bell roof & spire finial, projecting fieldstone front gable w/ barn-red shutters, recessed covered entrance porch w/ white balustrade & louvered attic-vent dormer, seamless concrete turnaround bulb, North vinyl privacy fence & twin-post 600 / Joyful Journey corner signs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "A tiny dark triangular gable/eave tip pokes slightly above the main hip roof ridge just right of the cupola in ext_08_elev_north.png."
+        }
+      ],
+      "notes": "Exact calibrated 12-vertex world footprint & 2018 3DEP LiDAR heights (NeighborClear=true, world bounds X=[-105.551, -59.28], Y=[2045.627, 2080.575], Z=[-0.06, 7.95])."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.3,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.2,
+          "reason": "1F fieldstone reads slightly cool grey-beige uniform masonry blocks rather than the warmer rustic brown/tan/terracotta irregular Indiana fieldstone visible in sv_01 & sv_05."
+        }
+      ],
+      "notes": "Taupe-olive horizontal lap siding, crisp white trim, barn-red shutters, weathered grey shingles, and Fibonacci pure-leaf deciduous trees & arborvitaes look great."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "ext_10_aerial_north.png slightly clips the Joyful Journey roadside sign at the bottom-right corner."
+        }
+      ],
+      "notes": "24/24 strictly post-save PNGs (+85.2s..+1376.8s, 0 stale) with clean lighting and zero Z-fighting."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 8.15,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 2.55,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.2,
+            "reason": "Dark floor-to-ceiling vertical wall seam/gap appears just left of the Hearth fireplace (int_02) and corner lip in OMA Studio (int_04); F2 East-wall nursing supply cabinets are off-camera in both int_10 and int_11 (nearly duplicate camera angles)."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.25,
+            "reason": "Uncapped dark horizontal joist slot shows along the upper-right stairwell ceiling cutout in int_08 (open stair treads w/o closed risers or soffit); ADA restroom open stall door swings awkwardly across the frosted North window and crops 70% of the towel dispenser & waste bin off the right edge (int_09)."
+          }
+        ],
+        "notes": "Coherent, warm, walkable 2-level Adult Day Service layout across Welcome Foyer, Hearth Living Room, OMA Art Studio & Gallery, Family Dining & Warming Kitchen, East Games/Bingo Parlor, 1F Senior ADA Restroom, and 2F Care Team & Nursing Suite."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, cabinetry & restroom/hearth craft",
+        "max": 3.5,
+        "awarded": 2.7,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.45,
+            "reason": "Foyer reception desk (int_01, monitor also blocks bottom of Welcome mural), Warming Kitchen island (int_01, int_06..07, w/ flat white disc instead of recessed hollow stainless sink & single lone knob on back cabinet), and F2 executive desk (int_10..11) are blank flat unarticulated tan slab boxes; Hearth fireplace firebox is a flat brown rectangle w/ a solid glowing white block instead of a recessed hearth, charred logs, grate & spark screen (int_02..03)."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.35,
+            "reason": "Both ADA restroom sinks (int_09) are flat raised white pancakes instead of recessed hollow porcelain basins w/ drains, and no visible ceiling light or vanity light bar appears in int_09."
+          }
+        ],
+        "notes": "4-wall subway tile in ADA Restroom, frosted North window, crisp Bingo cards & Daily Schedule board, Care Team plaque, and upright piano w/ sheet music are strong highlights."
+      },
+      "furniture_materials_and_craft": {
+        "label": "Furniture detailing, signage, trim & decor",
+        "max": 3.5,
+        "awarded": 2.9,
+        "deductions": [
+          {
+            "id": "INT-R1-3",
+            "points": -0.6,
+            "reason": "'OPENING MINDS THROUGH ART' banner touches/clips the right red border line (int_01, int_05); continuous baseboards are missing across F1 & F2 rooms (int_01..08, int_10..11); Dining/Hearth vases are faceted 8-sided polygons (int_02..03, int_06); Dining/Studio/Games chairs have vertical posts poking past seat-back edges (int_04, int_06, int_08); left OMA Gallery easel duplicates the Hearth landscape painting (int_05); OMA Studio tables & Gallery center are sparse."
+          }
+        ],
+        "notes": "Smooth 3-segment beveled sage/cream sofas, pastel oak flooring, warm flush ceiling drums, and crisp graphic signage provide a welcoming aesthetic once cabinetry, hearth, baseboards, and props are refined."
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_01_south_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_02_se_intersection_hero.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_03_east_salisbury.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_04_ne_garden_flagpole.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_05_sw_arborvitae_wing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_06_elev_south.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_07_elev_east.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_08_elev_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_09_elev_west.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/ext_10_aerial_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_01_foyer_reception.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_02_hearth_fireplace.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_03_piano_singalong.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_04_oma_art_studio.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_05_oma_gallery_north.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_06_dining_room.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_07_warming_kitchen.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_08_games_bingo_parlor.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_09_ada_restroom.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_10_f2_executive_office.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/int_11_f2_consult_nursing.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/plan_01_f1_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/plan_02_f2_cutaway.png",
+    "audit/massing_joyful_journeys_abaf5c3/second_pass/r01/plan_03_section_oblique.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "views": [
+        "ext_01_south_hero.png",
+        "ext_02_se_intersection_hero.png",
+        "ext_03_east_salisbury.png",
+        "ext_04_ne_garden_flagpole.png",
+        "ext_07_elev_east.png",
+        "ext_08_elev_north.png",
+        "ext_10_aerial_north.png"
+      ],
+      "summary": "NE flagpole overlaps the North 1F/2F windows & has a starless blue US flag union (ext_04, ext_08); small black gable ridge tip pokes slightly above the main hip roof in ext_08; 2F East/South white gable wall-dormers have stark black V outlines & lack white square louver vents (sv_02); 1F fieldstone reads cool grey-beige rather than warm rustic brown/tan fieldstone (sv_01, sv_05); ext_10 clips the bottom-right corner sign.",
+      "required_fix": "Shift NE flagpole cleanly NE onto the lawn corner clear of North windows (staying NeighborClear) & add white stars to the US flag canton; seat the small poking West gable ridge flush beneath the main hip roof (ext_08); give the East & South 2F gable dormers clean white raking fascia trim + centered white square louver vents (sv_02); warm 1F fieldstone toward rustic Indiana brown/tan/terracotta tones; pull ext_10 back ~6% so both corner signs frame uncropped."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "views": [
+        "int_01_foyer_reception.png",
+        "int_02_hearth_fireplace.png",
+        "int_03_piano_singalong.png",
+        "int_04_oma_art_studio.png",
+        "int_06_dining_room.png",
+        "int_07_warming_kitchen.png",
+        "int_10_f2_executive_office.png",
+        "int_11_f2_consult_nursing.png"
+      ],
+      "summary": "Flat blank unarticulated slab boxes for Foyer reception desk (w/ monitor blocking Welcome mural), Warming Kitchen island (w/ flat white disc sink & single lone back-cabinet knob), and F2 executive desk; flat white-block fireplace firebox w/ dark floor-to-ceiling vertical wall seam left of hearth (int_02) & corner lip in int_04; F2 East-wall nursing cabinets omitted from both int_10 & int_11.",
+      "required_fix": "Articulate Foyer reception desk (recessed wood panels, toe-kick, bud vase & offset monitor clear of WELCOME TO JOYFUL JOURNEY), Warming Kitchen island & back cabinets (3D Shaker doors/pulls across all bays + genuine recessed hollow stainless steel sink basin w/ drain under gooseneck faucet), and F2 executive desk (recessed panels, toe-kick, blotter/lamp); recess the Hearth fireplace chamber w/ crossed charred oak logs on iron grate over embers + spark screen and seal the vertical corner seam in int_02 (and int_04); aim int_11_f2_consult_nursing.png to clearly showcase the East-wall Shaker nursing supply cabinets, vitals organizer, stairwell balustrade & consultation seating."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_08_games_bingo_parlor.png",
+        "int_09_ada_restroom.png",
+        "plan_02_f2_cutaway.png"
+      ],
+      "summary": "Uncapped dark horizontal joist slot along upper-right stairwell ceiling opening & open stair treads in int_08; flat raised white pancake sinks, missing ceiling/vanity light fixtures, open stall door swinging across frosted North window, and 70%-cropped stainless towel dispenser/waste bin in int_09.",
+      "required_fix": "Wrap all 4 vertical perimeter edges of the F1-to-F2 stairwell ceiling opening with solid white drywall fascia rim strips (eliminating the horizontal slot in int_08) and add closed stair risers/soffit trim; recess genuine hollow porcelain sink basins w/ chrome drains into the int_09 vanity, add LED vanity light bars above both mirrors + visible ceiling drum light, and swing/frame the ADA stall & camera cleanly so the frosted North window, stainless towel dispenser, waste bin, hollow sinks, mirrors, sculpted toilet & bilateral chrome grab bars ALL appear uncropped & unobstructed."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "views": [
+        "int_01_foyer_reception.png",
+        "int_02_hearth_fireplace.png",
+        "int_03_piano_singalong.png",
+        "int_04_oma_art_studio.png",
+        "int_05_oma_gallery_north.png",
+        "int_06_dining_room.png",
+        "int_08_games_bingo_parlor.png",
+        "int_10_f2_executive_office.png",
+        "int_11_f2_consult_nursing.png"
+      ],
+      "summary": "'OPENING MINDS THROUGH ART' text clips right red border (int_01, int_05); missing continuous baseboards across F1 & F2 rooms; faceted 8-sided polygonal vases (int_02..03, int_06); protruding vertical backrest sticks on chairs (int_04, int_06, int_08); duplicated Hearth landscape canvas on left OMA Gallery easel (int_05) & sparse OMA Studio/Gallery props.",
+      "required_fix": "Add horizontal text margin to 'OPENING MINDS THROUGH ART' banner so every letter sits cleanly inside the red border; add continuous baseboards along all F1 & F2 interior walls; upgrade faceted vases to smooth 24-segment floral vases w/ greenery/blossoms; flush-mount chair backrest posts neatly behind seat backs; replace the duplicated landscape canvas on the left OMA Gallery easel with a unique 4th participant painting; add watercolor palettes/supply caddies & a viewing bench to enrich OMA Studio/Gallery."
+    }
+  ],
+  "uncertainties": [],
+  "evidence": {
+    "disk_blend_bytes": 1626322,
+    "disk_blend_sha256": "f9123bfbf4687772547167eab69afa33a4fa3dcfcef8c745c6481dc0b84a34bb",
+    "fresh_open_check_sha256_match": true,
+    "renders_total": 24,
+    "renders_stale": 0,
+    "renders_min_post_save_dt_s": 85.2,
+    "renders_max_post_save_dt_s": 1376.8,
+    "independent_blender_check": {
+      "scene": "Building_massing_joyful_journeys_abaf5c3",
+      "collection": "Asset_massing_joyful_journeys_abaf5c3",
+      "root": "AssetRoot_massing_joyful_journeys_abaf5c3",
+      "objects": 22,
+      "meshes": 4,
+      "verts": 60781,
+      "faces": 19646,
+      "nan_verts": 0,
+      "lights_total": 17,
+      "lights_bad": 0,
+      "images_packed": 12,
+      "images_unpacked": 0,
+      "external_libs": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "sat_overlap_count": 0,
+      "glass_face_count": 86,
+      "blocked_glazing_count": 0,
+      "neighbor_clear": true,
+      "bounds_all_min": [-105.551, 2045.627, -0.06],
+      "bounds_all_max": [-59.28, 2080.575, 7.95]
+    }
+  },
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_joyful_journeys_abaf5c3.blend verified independently as f9123bfbf4687772547167eab69afa33a4fa3dcfcef8c745c6481dc0b84a34bb (1,626,322 bytes), exact match to r01/fresh_open_check.json and board #439."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "14 primary sources verified in audit/massing_joyful_journeys_abaf5c3/second_pass/sources/ including sv_01..09 multi-angle Street View captures, esri_z19/z20 aerials, calibrated 12-vertex footprint, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "4 clean finding groups (EXT-R1-1, INT-R1-1..3) identified directly from visual inspection of all 24 r01 PNGs."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact saved SHA (4 meshes, 60,781 verts / 19,646 faces, 0 NaNs, 0 rotated-UV OBB SAT overlaps across 621 boxes, 0/86 blocked exterior glazing outward & inward) AND 24/24 PNGs strictly post-date saved .blend (+85.2s..+1376.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest Scene Building_massing_joyful_journeys_abaf5c3, Collection Asset_massing_joyful_journeys_abaf5c3, AssetRoot at (0,0,0), 17/17 completely invisible native Cycles lights (0 bad), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 12/12 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Calibrated 12-vertex world bounds X=[-105.551, -59.28], Y=[2045.627, 2080.575], Z=[-0.06, 7.95] match 2018 LiDAR & esri_z20 cleanly with NeighborClear=true and zero footprint regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
