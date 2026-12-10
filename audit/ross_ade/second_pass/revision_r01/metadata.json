@@ -1,0 +1,107 @@
+{
+  "building_id": "ross_ade",
+  "building_name": "R140 Ross-Ade Stadium",
+  "revision": "revision_r01",
+  "blend_sha256": "bc270caa499a0652d6aae589a7be266e33215efc0c206267b39f92062877be3f",
+  "blend_bytes": 4625230,
+  "render_engine": "CYCLES_METAL_GPU",
+  "samples": 32,
+  "denoiser": "OPENIMAGEDENOISE",
+  "stale_renders": 0,
+  "shots_rendered": 20,
+  "shots": [
+    {
+      "name": "r01_cut_01_pavilion_interior_cutaway",
+      "file": "renders/r01_cut_01_pavilion_interior_cutaway.png"
+    },
+    {
+      "name": "r01_cut_02_stadium_se_iso_overview",
+      "file": "renders/r01_cut_02_stadium_se_iso_overview.png"
+    },
+    {
+      "name": "r01_ext_01_nw_aerial_hero",
+      "file": "renders/r01_ext_01_nw_aerial_hero.png"
+    },
+    {
+      "name": "r01_ext_02_north_aerial_horseshoe",
+      "file": "renders/r01_ext_02_north_aerial_horseshoe.png"
+    },
+    {
+      "name": "r01_ext_03_sw_pavilion_street",
+      "file": "renders/r01_ext_03_sw_pavilion_street.png"
+    },
+    {
+      "name": "r01_ext_04_nw_pavilion_colonnade",
+      "file": "renders/r01_ext_04_nw_pavilion_colonnade.png"
+    },
+    {
+      "name": "r01_ext_05_se_rohrman_tyler_trent",
+      "file": "renders/r01_ext_05_se_rohrman_tyler_trent.png"
+    },
+    {
+      "name": "r01_ext_06_ne_tiller_east_lights",
+      "file": "renders/r01_ext_06_ne_tiller_east_lights.png"
+    },
+    {
+      "name": "r01_ext_07_bowl_pavilion_east_facade",
+      "file": "renders/r01_ext_07_bowl_pavilion_east_facade.png"
+    },
+    {
+      "name": "r01_ext_08_top_nadir_ortho",
+      "file": "renders/r01_ext_08_top_nadir_ortho.png"
+    },
+    {
+      "name": "r01_int_01_field_sez_rohrman",
+      "file": "renders/r01_int_01_field_sez_rohrman.png"
+    },
+    {
+      "name": "r01_int_02_tiller_portal_railyard",
+      "file": "renders/r01_int_02_tiller_portal_railyard.png"
+    },
+    {
+      "name": "r01_int_03_tiller_tunnel_walkout",
+      "file": "renders/r01_int_03_tiller_tunnel_walkout.png"
+    },
+    {
+      "name": "r01_int_04_team_staging_lockers",
+      "file": "renders/r01_int_04_team_staging_lockers.png"
+    },
+    {
+      "name": "r01_int_05_gate_k_vip_lobby",
+      "file": "renders/r01_int_05_gate_k_vip_lobby.png"
+    },
+    {
+      "name": "r01_int_06_f03_buchanan_club",
+      "file": "renders/r01_int_06_f03_buchanan_club.png"
+    },
+    {
+      "name": "r01_int_07_f04_luxury_suite",
+      "file": "renders/r01_int_07_f04_luxury_suite.png"
+    },
+    {
+      "name": "r01_int_08_f06_shively_press_box",
+      "file": "renders/r01_int_08_f06_shively_press_box.png"
+    },
+    {
+      "name": "r01_int_09_boiler_grill_concession",
+      "file": "renders/r01_int_09_boiler_grill_concession.png"
+    },
+    {
+      "name": "r01_int_10_stadium_restroom",
+      "file": "renders/r01_int_10_stadium_restroom.png"
+    }
+  ],
+  "audit_pass": true,
+  "gates_summary": {
+    "inv_shells": 0,
+    "non_manifold": 0,
+    "mirrored_tex": 0,
+    "bfs_floating_gt_18mm": 0,
+    "sat_4mm": 0,
+    "sat_6mm": 0,
+    "glazing_blocked": 0,
+    "packed_images": 14,
+    "external_paths": 0,
+    "visible_lights": 0
+  }
+}
