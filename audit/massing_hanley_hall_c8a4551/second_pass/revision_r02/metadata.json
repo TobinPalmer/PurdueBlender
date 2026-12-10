@@ -1,0 +1,106 @@
+{
+  "building_id": "massing_hanley_hall_c8a4551",
+  "registry_id": "R152",
+  "revision": "revision_r02",
+  "asset_file": "modular/buildings/massing_hanley_hall_c8a4551.blend",
+  "asset_sha256": "c97a56e2ba164934002ed8d139037dddce3a02b3efb58c81184984cbfdeaab91",
+  "asset_bytes": 3901620,
+  "bounds_world": {
+    "x": [
+      -805.7935,
+      -752.8396
+    ],
+    "y": [
+      -318.5669,
+      -278.5711
+    ],
+    "z": [
+      0.0,
+      15.7627
+    ]
+  },
+  "object_counts": {
+    "total": 88,
+    "meshes": 9,
+    "lights": 78
+  },
+  "geometry": {
+    "verts": 95124,
+    "polys": 74092,
+    "tris": 158668,
+    "components": 7890
+  },
+  "gates": {
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "object_coord_texbrick": 0,
+    "wave_wood_shaders": 0,
+    "frosted_clear_glass": 0,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 9,
+    "min_z_below_zero": 0,
+    "footprint_x_max_exceeded": 0,
+    "non_manifold_edges": 0,
+    "inverted_closed_shells": 0,
+    "total_image_textured_faces": 1989,
+    "mirrored_uv_face_count": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "bfs_floating_25mm": 0,
+    "glass_faces_checked": 586,
+    "blocked_glazing": 0,
+    "sky_leaks": 0,
+    "f3_hinge_open_exterior_rays": 0,
+    "f1_ceiling_hole_grid_hits": 0,
+    "sealed_rooms_count": 0
+  },
+  "renders_exterior": [
+    "ext_01_se_hero_src01.png",
+    "ext_02_east_canopy_skybridge_src01c.png",
+    "ext_03_south_spine_kink_src01b.png",
+    "ext_04_north_playground_src03.png",
+    "ext_05_west_turnaround_stairs_src05.png",
+    "ext_06_sw_nose_elevation.png",
+    "ext_07_aerial_se_iso.png",
+    "ext_08_aerial_nw_iso.png",
+    "ext_09_top_down_roof_plan_src08.png"
+  ],
+  "renders_interior": [
+    "int_01_f1_east_lobby_src07.png",
+    "int_02_f1_mcdls_classroom.png",
+    "int_03_f1_observation_corridor.png",
+    "int_04_f1_ada_restroom.png",
+    "int_05_f1_east_stairwell_elevator.png",
+    "int_06_f2_mfri_210_conference.png",
+    "int_07_f2_skybridge_gallery.png",
+    "int_08_f2_faculty_office.png",
+    "int_09_f3_clerestory_boardroom.png",
+    "int_10_f3_grad_commons_rm336.png",
+    "int_cut_01_floor1.png",
+    "int_cut_02_floor2.png",
+    "int_cut_03_floor3.png"
+  ],
+  "renders_probes": [
+    "probe_01_ext_north_kink_3f_sealed.png",
+    "probe_02_ext_west_entry_stairs_rail.png",
+    "probe_03_ext_roof_ribs_dark_epdm.png",
+    "probe_04_int_f3_corner_sealed.png",
+    "probe_05_int_f1_corridor_ceiling_fixed.png",
+    "probe_06_int_f1_lobby_ficus_chairs.png",
+    "probe_07_int_f1_restroom_tile_vanity.png",
+    "probe_08_int_f1_east_stairwell_shaft.png"
+  ]
+}

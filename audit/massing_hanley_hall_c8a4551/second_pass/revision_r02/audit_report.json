@@ -1,0 +1,115 @@
+{
+  "asset_file": "modular/buildings/massing_hanley_hall_c8a4551.blend",
+  "asset_sha256": "c97a56e2ba164934002ed8d139037dddce3a02b3efb58c81184984cbfdeaab91",
+  "asset_bytes": 3901620,
+  "scene_name": "Building_massing_hanley_hall_c8a4551",
+  "collections": [
+    "Asset_massing_hanley_hall_c8a4551"
+  ],
+  "root_name": "AssetRoot_massing_hanley_hall_c8a4551",
+  "bounds_world": {
+    "x": [
+      -805.7935,
+      -752.8396
+    ],
+    "y": [
+      -318.5669,
+      -278.5711
+    ],
+    "z": [
+      0.0,
+      15.7627
+    ]
+  },
+  "object_counts": {
+    "total": 88,
+    "meshes": 9,
+    "lights": 78
+  },
+  "geometry": {
+    "verts": 95124,
+    "polys": 74092,
+    "tris": 158668,
+    "components": 7890
+  },
+  "gates": {
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "object_coord_texbrick": 0,
+    "wave_wood_shaders": 0,
+    "frosted_clear_glass": 0,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 9,
+    "min_z_below_zero": 0,
+    "footprint_x_max_exceeded": 0,
+    "non_manifold_edges": 0,
+    "inverted_closed_shells": 0,
+    "total_image_textured_faces": 1989,
+    "mirrored_uv_face_count": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "bfs_floating_25mm": 0,
+    "glass_faces_checked": 586,
+    "blocked_glazing": 0,
+    "sky_leaks": 0,
+    "f3_hinge_open_exterior_rays": 0,
+    "f1_ceiling_hole_grid_hits": 0,
+    "sealed_rooms_count": 0
+  },
+  "forensic_r152_checks": {
+    "f3_hinge_leak_samples": [],
+    "f1_ceiling_hole_samples": [],
+    "sealed_room_checks": {
+      "2F_north_coding_lab": {
+        "origin": [
+          -789.0,
+          -298.8,
+          5.8
+        ],
+        "max_ray_m": 11.43,
+        "rays_gt_4_5m": 6
+      },
+      "2F_north_copy_room": {
+        "origin": [
+          -785.0,
+          -298.0,
+          5.8
+        ],
+        "max_ray_m": 7.71,
+        "rays_gt_4_5m": 7
+      },
+      "3F_north_aging_lounge": {
+        "origin": [
+          -787.0,
+          -298.5,
+          10.5
+        ],
+        "max_ray_m": 12.87,
+        "rays_gt_4_5m": 13
+      }
+    }
+  },
+  "details": {
+    "inverted_shells": [],
+    "mirrored_uv_faces": [],
+    "sat_6mm_diff": [],
+    "sat_6mm_cross": [],
+    "sat_6mm_same": [],
+    "bfs_floating_18mm": [],
+    "blocked_glazing": [],
+    "sky_leaks": []
+  }
+}
