@@ -1,0 +1,42 @@
+{
+  "building_id": "massing_house_301841328_39f169f",
+  "asset_bytes": 6710516,
+  "asset_sha256": "a47b46f38f6098e4a24cc9bf478531bbd5e9a359ee68d607d7e76da406021dea",
+  "scene_ok": true,
+  "sole_collection_ok": true,
+  "root_identity_ok": true,
+  "mesh_objects": 16,
+  "light_objects": 12,
+  "stray_cameras": 0,
+  "stray_suns": 0,
+  "islands": 2679,
+  "bounds_min_world_m": [
+    -1100.1072,
+    662.2461,
+    0.0
+  ],
+  "bounds_max_world_m": [
+    -1058.7991,
+    699.2026,
+    14.34
+  ],
+  "packed_images": 10,
+  "bad_image_paths": [],
+  "flat_2node_shaders": [],
+  "tex_wave_shaders": [],
+  "obj_coord_texbrick": [],
+  "mirrored_image_uvs": [],
+  "visible_lights": [],
+  "non_manifold_edges": 0,
+  "inverted_closed_shells": [],
+  "sat_4mm_cross": 0,
+  "sat_4mm_intra": 0,
+  "sat_6mm_cross": 0,
+  "sat_6mm_intra": 0,
+  "sat_4mm_samples": [],
+  "bfs_floating_18mm": 0,
+  "bfs_floating_25mm": 0,
+  "bfs_floating_samples": [],
+  "blocked_doorways": [],
+  "sky_leaks": []
+}
