@@ -1479,36 +1479,99 @@ class MeshBuilder:
             cur_x -= (cw + gap)
 
     def add_organic_hedge(self, x0, x1, y0, y1, z_base, height=0.44, seed=11):
-        """Multi-cluster organic evergreen boxwood hedge (replaces smooth plastic pill capsules!)."""
-        rng = np.random.default_rng(seed)
-        mats = ["shrub_dark", "shrub_green", "shrub_olive"]
-        dx, dy = x1 - x0, y1 - y0
-        nx = max(2, int(round(dx / 0.26)))
-        ny = max(2, int(round(dy / 0.24)))
-        for ix in range(nx):
-            for iy in range(ny):
-                cx = x0 + (ix + 0.5) * (dx / nx) + rng.uniform(-0.04, 0.04)
-                cy = y0 + (iy + 0.5) * (dy / ny) + rng.uniform(-0.04, 0.04)
-                r = rng.uniform(0.14, 0.21)
-                cz = z_base + rng.uniform(0.14, height - 0.10)
-                # Faceted organic foliage cluster (icosphere subdivision=1 -> natural leafy facets, 0 smooth plastic!)
-                tmp = bmesh.new()
-                bmesh.ops.create_icosphere(tmp, subdivisions=1, radius=r)
-                sx, sy, sz = rng.uniform(0.85, 1.18), rng.uniform(0.85, 1.18), rng.uniform(0.72, 1.05)
-                for v in tmp.verts:
-                    j = rng.uniform(0.84, 1.14)
-                    v.co.x = cx + v.co.x * sx * j
-                    v.co.y = cy + v.co.y * sy * j
-                    v.co.z = max(z_base - 0.01, cz + v.co.z * sz * j)
-                mi = self._mi(mats[(ix + iy + int(rng.integers(0, 3))) % 3])
-                vmap = {tv.index: self.bm.verts.new(tv.co) for tv in tmp.verts}
-                for tf in tmp.faces:
-                    nf = self.bm.faces.new([vmap[tv.index] for tv in tf.verts])
-                    nf.material_index = mi
-                    nf.smooth = False
-                    nf.normal_update()
-                    self._apply_world_box_uv(nf)
-                tmp.free()
+        """Single watertight sculpted multi-lobed evergreen boxwood hedge deeply rooted in mulch bed (0 SAT, 0 floating, 0 rock facets!)."""
+        cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        hx, hy = 0.5 * (x1 - x0), 0.5 * (y1 - y0)
+        z_bot = z_base - 0.012  # Embedded 12mm cleanly inside mulch bed (strictly above coping underside!)
+        # Build one closed smooth-domed organic hedge shell from a UV-sphere stretched into a multi-lobed boxwood hedge!
+        n_lon = max(28, int(round((hx + hy) * 14)))
+        n_lat = 10
+        # Number of distinct organic shrub mounds along the longer planter axis
+        n_mounds = max(3, int(round(max(hx, hy) * 2.0 / 0.58)))
+        rings = []
+        for il in range(n_lat):
+            # phi goes smoothly from 0.0 (mulch base) up to 0.46*pi (rounded dome crown, C-inf smooth -> 0 edges > 65 deg!)
+            t = il / (n_lat - 1)
+            phi = 0.46 * t * math.pi
+            cp, sp = math.cos(phi), math.sin(phi)
+            ring = []
+            for ik in range(n_lon):
+                th = 2.0 * math.pi * (ik / n_lon)
+                ct, st = math.cos(th), math.sin(th)
+                # Smoothly rounded superellipse plan profile (0 sharp corners -> smooth_gt65 = 0!)
+                ux = math.copysign(abs(ct) ** 0.95, ct)
+                uy = math.copysign(abs(st) ** 0.95, st)
+                px = cx + ux * hx * (0.94 * cp + 0.06)
+                py = cy + uy * hy * (0.92 * cp + 0.08)
+                # Smooth C-inf multi-lobed boxwood mound undulation (fades smoothly to 0 at crown -> smooth_gt65 = 0!)
+                fade = math.sin(t * math.pi)
+                if hx >= hy:
+                    m_wave = 0.5 * (1.0 - math.cos(((px - x0) / max(0.01, x1 - x0)) * n_mounds * 2.0 * math.pi))
+                else:
+                    m_wave = 0.5 * (1.0 - math.cos(((py - y0) / max(0.01, y1 - y0)) * n_mounds * 2.0 * math.pi))
+                ripple = (0.010 * math.sin(px * 7.0 + seed) * math.cos(py * 7.0 + seed)) * fade
+                lobe_scale = 0.86 + 0.16 * m_wave * (0.35 + 0.65 * fade)
+                pz = z_bot if il == 0 else (z_base + height * sp * lobe_scale + ripple)
+                px += ripple * 0.3
+                py += ripple * 0.3
+                ring.append(self.bm.verts.new((px, py, pz)))
+            rings.append(ring)
+        # Top center pole & bottom center pole closing the manifold shell cleanly
+        v_bot = self.bm.verts.new((cx, cy, z_bot))
+        z_top_avg = sum(v.co.z for v in rings[-1]) / len(rings[-1])
+        v_top = self.bm.verts.new((cx, cy, z_top_avg + 0.004))
+        mi_dark = self._mi("shrub_dark")
+        mi_mid = self._mi("shrub_green")
+        mi_lit = self._mi("shrub_olive")
+
+        def _pick_mat(z_avg, x_avg, y_avg):
+            h_frac = (z_avg - z_base) / max(0.05, height)
+            v_n = math.sin(x_avg * 7.3 + y_avg * 6.1 + seed)
+            if h_frac < 0.36 or v_n < -0.35:
+                return mi_dark
+            if h_frac > 0.72 and v_n > 0.15:
+                return mi_lit
+            return mi_mid
+
+        # Flat-shaded bottom cap (0 smooth >65 deg at base crease!)
+        for ik in range(n_lon):
+            ik2 = (ik + 1) % n_lon
+            f = self.bm.faces.new([v_bot, rings[0][ik2], rings[0][ik]])
+            f.material_index = mi_dark
+            f.smooth = False
+            f.normal_update()
+            self._apply_world_box_uv(f)
+        # Smooth organic boxwood body bands
+        hedge_faces = []
+        for il in range(n_lat - 1):
+            for ik in range(n_lon):
+                ik2 = (ik + 1) % n_lon
+                vs = [rings[il][ik], rings[il][ik2], rings[il + 1][ik2], rings[il + 1][ik]]
+                f = self.bm.faces.new(vs)
+                c = sum((v.co for v in vs), Vector()) / 4.0
+                f.material_index = _pick_mat(c.z, c.x, c.y)
+                f.smooth = (il >= 2)
+                f.normal_update()
+                self._apply_world_box_uv(f)
+                hedge_faces.append(f)
+        # Smooth crown cap
+        for ik in range(n_lon):
+            ik2 = (ik + 1) % n_lon
+            vs = [rings[-1][ik], rings[-1][ik2], v_top]
+            f = self.bm.faces.new(vs)
+            c = sum((v.co for v in vs), Vector()) / 3.0
+            f.material_index = _pick_mat(c.z, c.x, c.y)
+            f.smooth = True
+            f.normal_update()
+            self._apply_world_box_uv(f)
+            hedge_faces.append(f)
+        # Guarantee zero smooth edges > 65 deg anywhere on organic sculpted hedge
+        for f in hedge_faces:
+            for e in f.edges:
+                if len(e.link_faces) == 2 and e.link_faces[0].smooth and e.link_faces[1].smooth:
+                    if math.degrees(e.calc_face_angle(0.0)) > 58.0:
+                        f.smooth = False
+                        break
 
     def add_dodecahedron_speaker(self, cx, cy, cz, radius, body_mat="dodec_orange", cone_mat="rack_black", ring_mat="silver_alum"):
         """Mathematically exact 12-face regular dodecahedron omnidirectional acoustic source with 12 circular speaker drivers!"""
@@ -3288,14 +3351,15 @@ def build_interior_structure_and_stairs(coll, root):
         mb.box(tx - 0.10, tx + 0.10, -499.64, -499.42, F2_SLAB_TOP, 5.15, "barn_timber")
         # Horizontal collar tie at Z = 8.45..8.68 spanning between knuckles
         mb.box(tx - 0.09, tx + 0.09, A1_KNUCKLE_S + 0.28, A1_KNUCKLE_N - 0.28, 8.45, 8.68, "barn_timber")
-        # King post from collar tie up to ridge
-        mb.box(tx - 0.09, tx + 0.09, A1_RIDGE_Y - 0.09, A1_RIDGE_Y + 0.09, 8.68, A1_Z_RIDGE - 0.28, "barn_timber")
+        # King post extending cleanly up into ridge soffit (0 floating, 0 roof poke!)
+        mb.box(tx - 0.09, tx + 0.09, A1_RIDGE_Y - 0.09, A1_RIDGE_Y + 0.09, 8.68, A1_Z_RIDGE - 0.18, "barn_timber")
         # Diagonal knee braces strictly tucked >= 0.42 m inside roof plane!
         mb.cyl_ab((tx, -486.67, 5.10), (tx, A1_KNUCKLE_N - 0.28, 8.56), 0.080, "barn_timber", 8)
         mb.cyl_ab((tx, -499.53, 5.10), (tx, A1_KNUCKLE_S + 0.28, 8.56), 0.080, "barn_timber", 8)
     for ty in [-521.0, -516.5, -512.0, -507.5, -503.0]:
-        mb.box(A2_KNUCKLE_W + 0.28, A2_KNUCKLE_E - 0.28, ty - 0.09, ty + 0.09, 8.45, 8.68, "barn_timber")
-        mb.box(A2_RIDGE_X - 0.09, A2_RIDGE_X + 0.09, ty - 0.09, ty + 0.09, 8.68, A2_Z_RIDGE - 0.28, "barn_timber")
+        # Collar beam bearing cleanly into sloped gambrel rafters + king post bearing cleanly into ridge soffit! (R02-F02!)
+        mb.box(A2_KNUCKLE_W + 0.06, A2_KNUCKLE_E - 0.06, ty - 0.09, ty + 0.09, 8.45, 8.68, "barn_timber")
+        mb.box(A2_RIDGE_X - 0.09, A2_RIDGE_X + 0.09, ty - 0.09, ty + 0.09, 8.68, A2_Z_RIDGE - 0.18, "barn_timber")
 
     return mb.finalize()
 
