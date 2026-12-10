@@ -1,0 +1,75 @@
+{
+  "asset_id": "massing_herrick_laboratories_2138103",
+  "building_code": "HERL",
+  "rank": "R146",
+  "revision": "revision_r01",
+  "blend_path": "modular/buildings/massing_herrick_laboratories_2138103.blend",
+  "builder_script": "modular/buildings/build_massing_herrick_laboratories_2138103_second_pass.py",
+  "blend_size_bytes": 7221359,
+  "sha256": "ef1f4cf4e95cc1f17bf4be76eec61ed89f641c8f590983e9af7f4651b50fe2e2",
+  "render_count": 28,
+  "stale_renders": 0,
+  "renders": [
+    "cut_01_floor1_complex.png",
+    "cut_02_floor2_hayloft.png",
+    "ext_01_north_courtyard_hero.png",
+    "ext_02_portico_hayhood_cupola.png",
+    "ext_03_ne_courtyard_colonnade_east.png",
+    "ext_04_nw_courtyard_colonnade_west.png",
+    "ext_05_nw_elevated_aerial.png",
+    "ext_06_west_elevation_10bays.png",
+    "ext_07_sw_south_reverb_skylight.png",
+    "ext_08_se_south_plaque_reverb.png",
+    "ext_09_east_vestibule_rtus.png",
+    "ext_10_top_down_roof_plan.png",
+    "int_01_f1_lobby_crest_desk.png",
+    "int_02_f1_lobby_lounge_stair.png",
+    "int_03_f1_conference_room.png",
+    "int_04_f1_west_faculty_office.png",
+    "int_05_f1_ada_restroom.png",
+    "int_05b_f1_ada_vanity.png",
+    "int_06_f1_west_psychrometric_lab.png",
+    "int_07_f1_west_calorimeter_gantry.png",
+    "int_08_f1_east_anechoic_wedge_chamber.png",
+    "int_09_f1_east_control_room_window.png",
+    "int_10_f1_east_vibration_lab.png",
+    "int_11_f1_sw_skylit_machine_shop.png",
+    "int_12_f1_se_skylit_chiller_lab.png",
+    "int_13_f1_south_reverb_chamber.png",
+    "int_14_f2_hayloft_lounge_stair.png",
+    "int_15_f2_hayloft_grad_offices.png"
+  ],
+  "audit_summary": {
+    "meshes": 8,
+    "lights": 22,
+    "total_polys": 41237,
+    "materials": 72,
+    "packed_images": 28,
+    "bounds_world": {
+      "x": [
+        -651.825,
+        -573.23
+      ],
+      "y": [
+        -536.265,
+        -452.47
+      ],
+      "z": [
+        0.0,
+        14.55
+      ]
+    },
+    "z_ge_0_ok": true,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_shells": 0,
+    "bfs_floating_gt18mm": 0,
+    "sat_aabb_2d_4mm": 0,
+    "sat_aabb_2d_6mm": 0,
+    "unpacked_images": 0,
+    "bad_image_paths": 0,
+    "flat_2node_mats": 0,
+    "tex_wave_wood": 0,
+    "visible_area_lights": 0
+  }
+}
