@@ -129,8 +129,8 @@ def build_materials() -> dict[str, bpy.types.Material]:
 
     # Exterior Tudor / Cotswold masonry, wood cladding & ultra-matte weathered slate roof
     m["brick_tudor"] = _textured("SCHO_Brick_Tudor", "scho_tudor_brick.png", roughness=0.86, specular=0.14, bump_strength=0.18, uv_scale=1.15)
-    m["limestone_coursed"] = _textured("SCHO_Limestone_Coursed", "scho_coursed_limestone.png", roughness=0.84, specular=0.14, bump_strength=0.16, uv_scale=1.0)
-    m["limestone_trim"] = _principled("SCHO_Limestone_Trim", (0.58, 0.54, 0.46), roughness=0.78, specular=0.16)
+    m["limestone_coursed"] = _textured("SCHO_Limestone_Coursed", "scho_coursed_limestone.png", roughness=0.86, specular=0.12, bump_strength=0.18, uv_scale=1.0)
+    m["limestone_trim"] = _principled("SCHO_Limestone_Trim", (0.45, 0.42, 0.36), roughness=0.80, specular=0.14)
     m["wood_lap_cedar"] = _textured("SCHO_Wood_Lap_Cedar", "scho_wood_lap_cedar.png", roughness=0.84, specular=0.12, bump_strength=0.18, uv_scale=1.1)
     m["wood_lap_dark"] = _textured("SCHO_Wood_Lap_Dark", "scho_wood_lap_dark.png", roughness=0.86, specular=0.10, bump_strength=0.18, uv_scale=1.1)
     # Ultra-matte weathered dark slate roof (rough=0.95, spec=0.04 so zero glare under sunlight!)
@@ -139,7 +139,9 @@ def build_materials() -> dict[str, bpy.types.Material]:
     m["copper_dark"] = _principled("SCHO_Copper_Dark", (0.08, 0.065, 0.052), roughness=0.50, metallic=0.65, specular=0.35)
     m["chimney_flue"] = _principled("SCHO_Chimney_Flue", (0.22, 0.13, 0.10), roughness=0.86, specular=0.12)
     m["door_oak"] = _principled("SCHO_Door_Oak", (0.14, 0.075, 0.038), roughness=0.55, specular=0.25)
-    m["garage_brown"] = _principled("SCHO_Garage_Brown", (0.085, 0.058, 0.042), roughness=0.72, specular=0.15)
+    m["garage_brown"] = _principled("SCHO_Garage_Brown", (0.072, 0.048, 0.036), roughness=0.72, specular=0.14)
+    m["garage_panel"] = _principled("SCHO_Garage_Panel", (0.055, 0.036, 0.026), roughness=0.76, specular=0.12)
+    m["garage_glass"] = _principled("SCHO_Garage_Glass", (0.045, 0.052, 0.062), roughness=0.08, metallic=0.15, specular=0.65, coat=0.50)
     m["glass_arch"] = _glass_backfacing("SCHO_Glass_Arch", (0.72, 0.78, 0.84), rough=0.06, mix_fac=0.24)
     m["glass_frosted"] = _glass_frosted("SCHO_Glass_Frosted")
 
@@ -169,6 +171,7 @@ def build_materials() -> dict[str, bpy.types.Material]:
     m["granite_counter"] = _principled("SCHO_Granite_Counter", (0.16, 0.155, 0.15), roughness=0.22, specular=0.48, coat=0.35)
     m["porcelain_white"] = _principled("SCHO_Porcelain_White", (0.86, 0.86, 0.85), roughness=0.16, specular=0.50, coat=0.40)
     m["chrome_metal"] = _principled("SCHO_Chrome_Metal", (0.76, 0.78, 0.80), roughness=0.18, metallic=0.92, specular=0.55)
+    m["stainless_brushed"] = _principled("SCHO_Stainless_Brushed", (0.50, 0.52, 0.55), roughness=0.32, metallic=0.88, specular=0.50)
     m["brass_metal"] = _principled("SCHO_Brass_Metal", (0.68, 0.52, 0.24), roughness=0.28, metallic=0.86, specular=0.50)
     m["mirror_glass"] = _principled("SCHO_Mirror_Glass", (0.88, 0.90, 0.92), roughness=0.04, metallic=0.96, specular=0.60)
     m["leather_dark"] = _principled("SCHO_Leather_Dark", (0.095, 0.062, 0.045), roughness=0.46, specular=0.30)
@@ -191,8 +194,12 @@ def build_materials() -> dict[str, bpy.types.Material]:
     m["tex_foyer_plaque"] = _textured("SCHO_Tex_Foyer_Plaque", "scho_foyer_plaque.png", roughness=0.36, specular=0.30)
     m["tex_pcrd_screen"] = _textured("SCHO_Tex_PCRD_Screen", "scho_pcrd_map_screen.png", roughness=0.22, specular=0.35, emission_strength=0.55)
     m["tex_whiteboard"] = _textured("SCHO_Tex_Whiteboard", "scho_whiteboard.png", roughness=0.28, specular=0.30)
+    m["tex_collab_board"] = _textured("SCHO_Tex_Collab_Board", "scho_collab_board.png", roughness=0.28, specular=0.30)
     m["tex_allen_photo"] = _textured("SCHO_Tex_Allen_Photo", "scho_allen_photo.png", roughness=0.38, specular=0.22)
     m["tex_bell_tower"] = _textured("SCHO_Tex_Bell_Tower", "scho_bell_tower_art.png", roughness=0.38, specular=0.22)
+    m["tex_wabash_art"] = _textured("SCHO_Tex_Wabash_Art", "scho_wabash_art.png", roughness=0.38, specular=0.22)
+    m["tex_campus_quad"] = _textured("SCHO_Tex_Campus_Quad", "scho_campus_quad_art.png", roughness=0.38, specular=0.22)
+    m["tex_monitor_gis"] = _textured("SCHO_Tex_Monitor_GIS", "scho_monitor_gis.png", roughness=0.18, specular=0.35, emission_strength=0.60)
     m["tex_history_plaque"] = _textured("SCHO_Tex_History_Plaque", "scho_history_plaque.png", roughness=0.38, specular=0.24)
 
     return m

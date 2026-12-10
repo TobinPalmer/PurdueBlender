@@ -61,7 +61,7 @@ def setup_gpu_cycles(scene: bpy.types.Scene) -> None:
     scene.view_settings.look = "None"
 
 
-def setup_daylight_world(scene: bpy.types.Scene, sun_elev_deg: float = 34.0, sun_rot_deg: float = 148.0, strength: float = 0.42) -> None:
+def setup_daylight_world(scene: bpy.types.Scene, sun_elev_deg: float = 34.0, sun_rot_deg: float = 148.0, strength: float = 0.36) -> None:
     world = bpy.data.worlds.new("SCHO_Render_World")
     scene.world = world
     world.use_nodes = True
@@ -131,34 +131,35 @@ def main() -> None:
     # (name, loc_uvw, tgt_uvw, lens, mode, sun_rot, exposure, res, samples)
     views = [
         # --- 10 EXTERIOR VIEWS ---
-        ("01_ext_hero_ne_drive", (16.5, 22.5, 4.2), (1.5, 2.0, 3.8), 28.0, "ext", 215.0, -0.35, (1440, 900), 64),
-        ("02_ext_hero_se_cherry", (19.5, -23.0, 4.4), (3.2, -4.5, 4.3), 27.0, "ext", 142.0, -0.35, (1440, 900), 64),
-        ("03_ext_south_cherry", (3.2, -30.5, 4.0), (3.0, -6.5, 4.8), 27.0, "ext", 145.0, -0.35, (1440, 900), 56),
-        ("04_ext_east_northwestern", (31.5, -2.5, 4.2), (8.5, -2.5, 4.8), 27.0, "ext", 118.0, -0.35, (1440, 900), 56),
-        ("05_ext_north_west_wing", (-5.0, 24.5, 4.0), (-3.5, 4.0, 4.0), 28.0, "ext", 235.0, -0.35, (1440, 900), 56),
-        ("06_ext_sw_oblique", (-17.5, -21.5, 4.4), (-2.0, -2.0, 4.2), 27.0, "ext", 155.0, -0.35, (1440, 900), 56),
-        ("07_ext_aerial_se", (22.0, -22.0, 21.0), (1.0, -1.0, 3.5), 32.0, "ext", 142.0, -0.35, (1440, 900), 56),
-        ("08_ext_aerial_nw", (-20.0, 23.0, 21.0), (1.0, -1.0, 3.5), 32.0, "ext", 220.0, -0.35, (1440, 900), 56),
-        ("09_ext_closeup_entry_portal", (-0.5, 11.2, 2.3), (5.3, 5.5, 2.2), 34.0, "ext", 225.0, -0.35, (1280, 800), 56),
-        ("10_ext_closeup_monument_sign", (16.4, 8.10, 1.35), (12.15, 8.10, 0.95), 42.0, "ext", 110.0, -0.35, (1280, 800), 56),
+        # --- 10 EXTERIOR VIEWS (rich balanced exposure -0.52, uncropped spruce in 01_ext!) ---
+        ("01_ext_hero_ne_drive", (18.8, 25.2, 4.6), (1.8, 2.0, 4.3), 26.0, "ext", 215.0, -0.45, (1440, 900), 64),
+        ("02_ext_hero_se_cherry", (19.5, -23.0, 4.4), (3.2, -4.5, 4.3), 27.0, "ext", 142.0, -0.58, (1440, 900), 64),
+        ("03_ext_south_cherry", (3.2, -30.5, 4.0), (3.0, -6.5, 4.8), 27.0, "ext", 145.0, -0.58, (1440, 900), 56),
+        ("04_ext_east_northwestern", (31.5, -2.5, 4.2), (8.5, -2.5, 4.8), 27.0, "ext", 118.0, -0.58, (1440, 900), 56),
+        ("05_ext_north_west_wing", (-5.0, 24.5, 4.0), (-3.5, 4.0, 4.0), 28.0, "ext", 235.0, -0.45, (1440, 900), 56),
+        ("06_ext_sw_oblique", (-17.5, -21.5, 4.4), (-2.0, -2.0, 4.2), 27.0, "ext", 155.0, -0.58, (1440, 900), 56),
+        ("07_ext_aerial_se", (22.0, -22.0, 21.0), (1.0, -1.0, 3.5), 32.0, "ext", 142.0, -0.55, (1440, 900), 56),
+        ("08_ext_aerial_nw", (-20.0, 23.0, 21.0), (1.0, -1.0, 3.5), 32.0, "ext", 220.0, -0.48, (1440, 900), 56),
+        ("09_ext_closeup_entry_portal", (-0.5, 11.2, 2.3), (5.3, 5.5, 2.2), 34.0, "ext", 225.0, -0.42, (1280, 800), 56),
+        ("10_ext_closeup_monument_sign", (16.4, 8.10, 1.35), (12.15, 8.10, 0.95), 42.0, "ext", 110.0, -0.48, (1280, 800), 56),
 
-        # --- 12 INTERIOR VIEWS (wide 19-22mm architectural lenses, warm interior exposure +0.15) ---
-        ("11_int_f1_foyer_reception", (6.2, 6.4, 1.65), (8.6, 3.4, 1.40), 22.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("12_int_f1_stair_entry", (9.2, 6.3, 1.65), (6.0, 2.4, 1.50), 22.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("13_int_f1_boardroom_hearth", (5.8, -3.4, 1.65), (1.4, -9.6, 1.35), 22.0, "int", 145.0, 0.15, (1280, 800), 72),
-        ("14_int_f1_boardroom_screen", (4.8, -9.2, 1.65), (2.2, -3.0, 1.55), 22.0, "int", 145.0, 0.15, (1280, 800), 72),
-        ("15_int_f1_directors_suite", (8.65, -6.75, 1.65), (9.55, -2.1, 1.42), 21.0, "int", 125.0, 0.15, (1280, 800), 64),
-        ("16_int_f1_kitchenette_lounge", (4.9, 1.9, 1.65), (1.6, -2.0, 1.32), 21.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("17_int_f1_west_research_lab", (-0.4, 7.6, 1.70), (-6.8, 3.4, 1.35), 20.0, "int", 155.0, 0.15, (1280, 800), 64),
-        ("18_int_f1_restroom_ada", (-6.72, 2.58, 1.68), (-8.45, 0.45, 1.05), 18.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("19_int_f2_heritage_gallery", (9.2, 6.4, 4.75), (7.6, 0.8, 4.65), 22.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("20_int_f2_south_fellow_suite", (5.2, -2.6, 4.75), (3.1, -9.2, 4.55), 22.0, "int", 145.0, 0.15, (1280, 800), 64),
-        ("21_int_f2_east_fellow_suite", (6.35, -2.55, 4.75), (9.6, -4.2, 4.55), 20.0, "int", 125.0, 0.15, (1280, 800), 64),
-        ("22_int_f2_west_collab_room", (-0.5, 5.9, 4.75), (-5.2, 2.5, 4.55), 20.0, "int", 145.0, 0.15, (1280, 800), 64),
+        # --- 12 INTERIOR VIEWS (wide 17-22mm architectural lenses, warm interior exposure +0.18) ---
+        ("11_int_f1_foyer_reception", (6.2, 6.4, 1.65), (8.6, 3.4, 1.40), 22.0, "int", 145.0, 0.18, (1280, 800), 64),
+        ("12_int_f1_stair_entry", (9.2, 6.3, 1.65), (6.0, 2.4, 1.50), 22.0, "int", 145.0, 0.18, (1280, 800), 64),
+        ("13_int_f1_boardroom_hearth", (5.8, -3.4, 1.65), (1.4, -9.6, 1.35), 22.0, "int", 145.0, 0.18, (1280, 800), 72),
+        ("14_int_f1_boardroom_screen", (4.8, -9.2, 1.65), (2.2, -3.0, 1.55), 22.0, "int", 145.0, 0.18, (1280, 800), 72),
+        ("15_int_f1_directors_suite", (8.65, -6.75, 1.65), (9.55, -2.1, 1.42), 21.0, "int", 125.0, 0.18, (1280, 800), 64),
+        ("16_int_f1_kitchenette_lounge", (4.9, 1.9, 1.65), (1.8, -1.8, 1.52), 20.0, "int", 145.0, 0.18, (1280, 800), 64),
+        ("17_int_f1_west_research_lab", (-0.4, 7.6, 1.70), (-6.8, 3.4, 1.35), 20.0, "int", 155.0, 0.18, (1280, 800), 64),
+        ("18_int_f1_restroom_ada", (-6.72, 2.58, 1.62), (-8.45, 0.45, 1.35), 16.5, "int", 145.0, 0.18, (1280, 800), 64),
+        ("19_int_f2_heritage_gallery", (9.2, 6.4, 4.75), (7.6, 0.8, 4.65), 22.0, "int", 145.0, 0.18, (1280, 800), 64),
+        ("20_int_f2_south_fellow_suite", (5.2, -2.6, 4.75), (3.1, -9.2, 4.55), 22.0, "int", 145.0, 0.18, (1280, 800), 64),
+        ("21_int_f2_east_fellow_suite", (6.35, -2.55, 4.75), (9.6, -4.2, 4.55), 20.0, "int", 125.0, 0.18, (1280, 800), 64),
+        ("22_int_f2_west_collab_room", (-0.5, 5.9, 4.75), (-5.2, 2.5, 4.55), 20.0, "int", 145.0, 0.18, (1280, 800), 64),
 
-        # --- 2 ARCHITECTURAL FLOORPLAN CUTAWAY VIEWS (zoomed out cleanly + clipped below ALL ceilings!) ---
-        ("23_cutaway_f1_plan", (1.2, -1.0, 31.0), (1.2, -1.0, 1.0), 30.0, "cut_f1", 145.0, -0.10, (1440, 1080), 48),
-        ("24_cutaway_f2_plan", (1.2, -1.0, 31.0), (1.2, -1.0, 4.2), 30.0, "cut_f2", 145.0, -0.10, (1440, 1080), 48),
+        # --- 2 ARCHITECTURAL FLOORPLAN CUTAWAY VIEWS ---
+        ("23_cutaway_f1_plan", (1.2, -1.0, 31.0), (1.2, -1.0, 1.0), 30.0, "cut_f1", 145.0, -0.15, (1440, 1080), 48),
+        ("24_cutaway_f2_plan", (1.2, -1.0, 31.0), (1.2, -1.0, 4.2), 30.0, "cut_f2", 145.0, -0.15, (1440, 1080), 48),
     ]
 
     ext_shell = bpy.data.objects.get("SCHO_Exterior_Shell")
@@ -204,7 +205,7 @@ def main() -> None:
         if mode == "cut_f1":
             cam.data.clip_start = 28.05  # Slices cleanly at z=2.95 m (below ALL F1 & South Bay ceilings!)
         elif mode == "cut_f2":
-            cam.data.clip_start = 25.62  # Slices cleanly at z=5.38 m (below ALL F2 & Central Link ceilings!)
+            cam.data.clip_start = 25.72  # Slices cleanly at z=5.28 m (below ALL 2F ceilings & doorway lintels -> open doors clearly visible!)
 
         out_png = os.path.join(out_dir, f"{name}.png")
         scene.render.filepath = out_png

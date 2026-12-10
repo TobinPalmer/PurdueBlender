@@ -50,8 +50,9 @@ def _add_gable_roof_ns(
     overhang_v_pos: float = 0.32,
     thick: float = 0.22,
     east_clip_bands: list[tuple[float, float, float]] = (),
+    west_clip_bands: list[tuple[float, float, float]] = (),
 ) -> None:
-    """Steep matte weathered grey slate N-S gable roof with optional clean valley clips along East slope."""
+    """Steep matte weathered grey slate N-S gable roof with optional clean valley clips along East/West slopes."""
     uc = 0.5 * (u_min + u_max)
     half = 0.5 * (u_max - u_min)
     slope = (z_ridge - z_eave) / half
@@ -61,10 +62,18 @@ def _add_gable_roof_ns(
     va = v0 - overhang_v_neg
     vb = v1 + overhang_v_pos
 
-    # West slope prism (full length va..vb)
-    w_poly = [(ua, za), (uc - 0.003, z_ridge), (uc - 0.003, z_ridge + thick), (ua, za + thick)]
-    mb.add_prism_uz(w_poly, va, vb, "slate_roof")
-    mb.add_box_uv(ua - 0.09, ua - 0.005, va + 0.02, vb - 0.02, za - 0.04, za + 0.08, "copper_dark")
+    # West slope prism (optionally valley-clipped so intersecting Central Link ceilings stay 100% slate-free!)
+    if west_clip_bands:
+        for b0, b1, u_stop in west_clip_bands:
+            z_stop = z_ridge - (uc - u_stop) * slope
+            wp = [(u_stop, z_stop), (uc - 0.003, z_ridge), (uc - 0.003, z_ridge + thick), (u_stop, z_stop + thick)]
+            mb.add_prism_uz(wp, b0, b1, "slate_roof")
+            if u_stop <= u_min - 0.05:
+                mb.add_box_uv(u_stop - 0.09, u_stop - 0.005, b0 + 0.02, b1 - 0.02, z_stop - 0.04, z_stop + 0.08, "copper_dark")
+    else:
+        w_poly = [(ua, za), (uc - 0.003, z_ridge), (uc - 0.003, z_ridge + thick), (ua, za + thick)]
+        mb.add_prism_uz(w_poly, va, vb, "slate_roof")
+        mb.add_box_uv(ua - 0.09, ua - 0.005, va + 0.02, vb - 0.02, za - 0.04, za + 0.08, "copper_dark")
 
     # East slope prism: support clean valley clips so intersecting East Wing interiors are 100% roof-free!
     if east_clip_bands:
@@ -109,12 +118,23 @@ def _add_gable_roof_ew(
     ua = u0 - overhang_u_neg
     ub = u1 + overhang_u_pos
 
-    # South slope (optionally clipped at south_u_max_clip so ZERO eave pokes into Connector/Kitchenette!)
-    s_ub = south_u_max_clip if south_u_max_clip is not None else ub
-    s_poly = [(va, za_s), (vc - 0.003, z_ridge), (vc - 0.003, z_ridge + thick), (va, za_s + thick)]
-    mb.add_prism_vz(s_poly, ua, s_ub, "slate_roof")
-    if overhang_v_neg > 0.05:
-        mb.add_box_uv(ua + 0.02, s_ub - 0.02, va - 0.09, va - 0.005, za_s - 0.04, za_s + 0.08, "copper_dark")
+    # South slope: if clipped at south_u_max_clip, keep lower eave strictly outside Connector/Kitchenette
+    # while completing the upper roof triangle (v >= 1.85, z >= 6.31 m > 2F ceiling) cleanly to ub!
+    if south_u_max_clip is not None:
+        s_ub = south_u_max_clip
+        v_split = 1.85
+        z_split = z_eave + (v_split - v_min) * slope
+        s_poly = [(va, za_s), (vc - 0.003, z_ridge), (vc - 0.003, z_ridge + thick), (va, za_s + thick)]
+        mb.add_prism_vz(s_poly, ua, s_ub, "slate_roof")
+        s_upper = [(v_split, z_split), (vc - 0.003, z_ridge), (vc - 0.003, z_ridge + thick), (v_split, z_split + thick)]
+        mb.add_prism_vz(s_upper, s_ub + 0.004, ub, "slate_roof")
+        if overhang_v_neg > 0.05:
+            mb.add_box_uv(ua + 0.02, s_ub - 0.02, va - 0.09, va - 0.005, za_s - 0.04, za_s + 0.08, "copper_dark")
+    else:
+        s_poly = [(va, za_s), (vc - 0.003, z_ridge), (vc - 0.003, z_ridge + thick), (va, za_s + thick)]
+        mb.add_prism_vz(s_poly, ua, ub, "slate_roof")
+        if overhang_v_neg > 0.05:
+            mb.add_box_uv(ua + 0.02, ub - 0.02, va - 0.09, va - 0.005, za_s - 0.04, za_s + 0.08, "copper_dark")
 
     # North slope: SEALED lower eave apron UNDERNEATH both dormers (zero rectangular hole!) + upper slope behind dormers!
     if north_dormer_cuts:
@@ -161,9 +181,8 @@ def _add_gable_wall_ns(
     half = 0.5 * (u_max - u_min)
     slope = (z_peak - z_base) / half
 
-    # If openings exist (in z_base .. z_cut), split into windowed trapezoid band + pure upper triangle
     if openings:
-        z_cut = max(op[3] for op in openings) + 0.25
+        z_cut = max(op[3] for op in openings) + 0.38  # Strictly above 2F ceiling zc=5.82 -> ZERO ceiling gap slit!
         inset = (z_cut - z_base) / slope
         u_l_cut = u_min + inset
         u_r_cut = u_max - inset
@@ -205,7 +224,7 @@ def _add_gable_wall_ew(
     eb = max(u_ext, u_ext - out_sign * 0.14)
 
     if openings:
-        z_cut = max(op[3] for op in openings) + 0.25
+        z_cut = max(op[3] for op in openings) + 0.38  # Strictly above 2F ceiling zc=5.82 -> ZERO ceiling gap slit!
         inset = (z_cut - z_base) / slope
         v_l_cut = v_min + inset
         v_r_cut = v_max - inset
@@ -252,7 +271,7 @@ def _add_north_dormer(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshB
     h_wall = 1.65
     z_eave = z0 + h_wall
     z_peak = z_eave + 0.92
-    v_back = 6.62  # Stops strictly behind the 2F North knee wall (v=6.60) so zero cheek pokes into 2F Collab Room!
+    v_back = 6.64  # Strictly behind 2F North knee wall (v=6.60) so zero cheek/notch pokes into 2F Collab Room!
     # Front dormer wall (exterior siding full width; interior plaster cleanly between cheek liners -> 0 SAT!)
     w_op = [(uc - 0.54, uc + 0.54, z0 + 0.22, z0 + 1.44)]
     add_wall_with_openings_uv(mb_ext, mb_int, "v", v_front, +1, uc - hw, uc + hw, z0, z_eave, w_op, "wood_lap_dark", "", wall_thick=0.20, ext_thick=0.12)
@@ -267,8 +286,8 @@ def _add_north_dormer(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshB
     # Dormer sill bench & ceiling soffit
     mb_int.add_box_uv(uc - hw + 0.204, uc + hw - 0.204, v_back, v_front - 0.205, z0 - 0.01, z0 + 0.04, "walnut_trim")
     mb_int.add_box_uv(uc - hw + 0.204, uc + hw - 0.204, v_back, v_front - 0.205, z_eave - 0.04, z_eave - 0.006, "ceiling_white")
-    # Steep dormer slate roof
-    _add_gable_roof_ns(mb_ext, uc - hw, uc + hw, v_back, v_front, z_eave, z_peak, overhang_u=0.18, overhang_v_neg=0.18, overhang_v_pos=0.22, thick=0.14)
+    # Steep dormer slate roof (overhang_v_neg=0.0 so ZERO dormer eave pokes inside 2F Collab Room!)
+    _add_gable_roof_ns(mb_ext, uc - hw, uc + hw, v_back, v_front, z_eave, z_peak, overhang_u=0.18, overhang_v_neg=0.0, overhang_v_pos=0.22, thick=0.14)
 
 
 def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuilder, mb_int: MeshBuilder) -> None:
@@ -306,15 +325,30 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     add_wall_with_openings_uv(mb_ext, mb_int, "v", 8.63, +1, -9.20, 0.55, z_f1, z_eave, nw_ops, "brick_tudor", "plaster_warm")
     for op in nw_ops:
         add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 8.63, +1, op[0], op[1], op[2], op[3], cols=3, rows=3)
-    # Recessed decorative carriage-house wooden doors on NW end (u ∈ [-8.70, -4.30], proud by 4..35 mm -> 0 SAT!)
+    # Articulated Tudor Carriage-House Garage Doors on NW end (recessed panels, rails/stiles, strap hinges & dark smoked glass!)
     for gd_u0 in (-8.55, -6.25):
         gd_u1 = gd_u0 + 2.05
-        mb_trim.add_box_uv(gd_u0, gd_u1, 8.634, 8.675, z_f1, 2.58, "garage_brown")
-        mb_trim.add_box_uv(gd_u0 - 0.08, gd_u1 + 0.08, 8.636, 8.70, 2.584, 2.74, "limestone_trim")
+        mb_trim.add_box_uv(gd_u0, gd_u1, 8.634, 8.668, z_f1, 2.58, "garage_brown")
+        mb_trim.add_box_uv(gd_u0 - 0.08, gd_u1 + 0.08, 8.636, 8.705, 2.584, 2.74, "limestone_trim")
+        mb_trim.add_box_uv(gd_u0, gd_u0 + 0.09, 8.672, 8.698, z_f1, 2.576, "bronze_frame")
+        mb_trim.add_box_uv(gd_u1 - 0.09, gd_u1, 8.672, 8.698, z_f1, 2.576, "bronze_frame")
+        mid_g = 0.5 * (gd_u0 + gd_u1)
+        mb_trim.add_box_uv(mid_g - 0.04, mid_g + 0.04, 8.672, 8.698, z_f1, 1.096, "bronze_frame")
+        mb_trim.add_box_uv(mid_g - 0.04, mid_g + 0.04, 8.672, 8.698, 1.184, 1.936, "bronze_frame")
+        mb_trim.add_box_uv(gd_u0 + 0.094, gd_u1 - 0.094, 8.672, 8.698, 1.94, 2.04, "bronze_frame")
+        mb_trim.add_box_uv(gd_u0 + 0.094, gd_u1 - 0.094, 8.672, 8.698, 1.10, 1.18, "bronze_frame")
+        for lp0, lp1 in ((gd_u0 + 0.14, mid_g - 0.08), (mid_g + 0.08, gd_u1 - 0.14)):
+            mb_trim.add_box_uv(lp0, lp1, 8.672, 8.686, 0.36, 1.06, "garage_panel")
+            mb_trim.add_box_uv(lp0, lp1, 8.672, 8.686, 1.22, 1.90, "garage_panel")
+        for hz in (0.65, 1.65):
+            mb_trim.add_box_uv(gd_u0 + 0.094, gd_u0 + 0.42, 8.690, 8.706, hz, hz + 0.045, "sign_black")
+            mb_trim.add_box_uv(gd_u1 - 0.42, gd_u1 - 0.094, 8.690, 8.706, hz, hz + 0.045, "sign_black")
+        mb_trim.add_box_uv(mid_g - 0.12, mid_g - 0.08, 8.690, 8.712, 1.32, 1.48, "sign_black")
+        mb_trim.add_box_uv(mid_g + 0.08, mid_g + 0.12, 8.690, 8.712, 1.32, 1.48, "sign_black")
         for k in range(4):
-            pu0 = gd_u0 + 0.08 + k * 0.48
-            mb_trim.add_box_uv(pu0, pu0 + 0.40, 8.678, 8.698, 2.05, 2.48, "bronze_frame")
-            mb_trim.add_box_uv(pu0 + 0.04, pu0 + 0.36, 8.70, 8.706, 2.09, 2.44, "glass_arch")
+            pu0 = gd_u0 + 0.11 + k * 0.46
+            mb_trim.add_box_uv(pu0, pu0 + 0.40, 8.672, 8.696, 2.06, 2.50, "bronze_frame")
+            mb_trim.add_box_uv(pu0 + 0.035, pu0 + 0.365, 8.698, 8.706, 2.095, 2.465, "garage_glass")
 
     # East Return of West Wing (u = +0.55, out +u, v ∈ [+2.90, +8.38])
     we_ops = [(3.85, 5.45, 0.95, 2.65), (6.15, 7.65, 0.95, 2.65)]
@@ -338,12 +372,12 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "u", -4.20, +1, -1.95, -0.75, 0.95, 2.65, cols=2, rows=3)
     mb_ext.add_prism_vz([(-2.98, 3.12), (-0.14, 4.65), (-0.14, 4.82), (-2.98, 3.28)], -8.98, -3.95, "slate_roof")
 
-    # West Wing Main Steep E-W Slate Roof (sealed lower dormer aprons + clipped South eave at u=-0.05 so 0 Kitchenette poke!)
+    # West Wing Main Steep E-W Slate Roof (sealed lower dormer aprons + clean split South slope -> ZERO gap in 06_ext, ZERO spur in 01/07!)
     _add_gable_roof_ew(
         mb_ext, -9.45, 0.55, -0.13, 8.63, z_eave, 9.65,
         overhang_v_neg=0.36, overhang_v_pos=0.38, overhang_u_neg=0.36, overhang_u_pos=0.36,
         north_dormer_cuts=[(-7.44, -5.86), (-3.14, -1.56)],
-        south_u_max_clip=-0.05,
+        south_u_max_clip=0.30,
     )
     _add_north_dormer(mb_ext, mb_trim, mb_glass, mb_int, -6.65, 8.25, 4.30)
     _add_north_dormer(mb_ext, mb_trim, mb_glass, mb_int, -2.35, 8.25, 4.30)
@@ -354,13 +388,16 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     cn_ops = [(1.35, 3.55, 0.95, 2.65)]
     add_wall_with_openings_uv(mb_ext, mb_int, "v", 2.90, +1, 0.56, 5.41, z_f1, z_eave, cn_ops, "brick_tudor", "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 2.90, +1, 1.35, 3.55, 0.95, 2.65, cols=4, rows=3)
-    add_wall_with_openings_uv(mb_ext, mb_int, "v", 2.90, +1, 0.56, 5.41, z_eave + 0.004, 5.65, [(1.65, 3.25, 4.15, 5.35)], "wood_lap_dark", "plaster_warm")
+    add_wall_with_openings_uv(mb_ext, mb_int, "v", 2.90, +1, 0.56, 5.41, z_eave + 0.004, 5.82, [(1.65, 3.25, 4.15, 5.35)], "wood_lap_dark", "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 2.90, +1, 1.65, 3.25, 4.15, 5.35, cols=3, rows=2)
-    # West closure wall of Central Kitchenette (u = 0.31, v ∈ [-2.52, -0.14]) sealing outdoor courtyard corner!
-    add_wall_with_openings_uv(mb_ext, mb_int, "u", 0.14, -1, -2.48, -0.14, z_f1, z_eave, [], "brick_tudor", "plaster_warm", wall_thick=0.22, ext_thick=0.12)
-    # Connector slate roof strictly clear of NE Gallery (ends at u = 5.38, rises cleanly into South roof!)
-    mb_ext.add_prism_vz([(0.15, 7.20), (3.25, 5.64), (3.25, 5.82), (0.15, 7.38)], 0.56, 5.38, "slate_roof")
-    mb_ext.add_prism_uz([(0.56, 7.20), (5.38, 7.20), (3.405, 9.75)], 0.156, 0.30, "wood_lap_dark")
+    # Seal inside brick re-entrant corner (u=5.42, v=2.90) w/ authentic Tudor copper downspout + corner masonry closer!
+    mb_trim.add_box_uv(5.335, 5.415, 2.904, 2.984, z_f1, 5.82, "copper_dark")
+    mb_ext.add_box_uv(5.412, 5.426, 2.898, 2.918, z_f1, 5.82, "brick_tudor")
+    # West closure wall of Central Kitchenette (sealing v ∈ [-2.455, +0.115], strictly clear of v=-2.52 partition!)
+    add_wall_with_openings_uv(mb_ext, mb_int, "u", 0.13, -1, -2.455, 0.115, z_f1, z_eave, [], "brick_tudor", "plaster_warm", wall_thick=0.22, ext_thick=0.12)
+    # Connector slate roof strictly above 2F Central Link ceiling (z = 5.82..7.35 -> 0 roof visible in 19_int!)
+    mb_ext.add_prism_vz([(0.15, 7.35), (3.25, 5.80), (3.25, 5.98), (0.15, 7.53)], 0.56, 5.41, "slate_roof")
+    mb_ext.add_prism_uz([(0.56, 7.35), (5.41, 7.35), (3.405, 9.75)], 0.156, 0.30, "wood_lap_cedar")
 
     # =========================================================================
     # 3. NORTH-EAST HISTORIC 1929 FRONT-GABLE WING (u ∈ [+5.42, +10.09], v ∈ [+0.15, +7.44])
@@ -427,9 +464,14 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     for op in ne_e_f1 + ne_e_f2:
         add_tudor_window_uv(mb_trim, mb_glass, mb_int, "u", 10.09, +1, op[0], op[1], op[2], op[3], cols=2, rows=3)
 
-    _add_gable_roof_ns(mb_ext, 5.42, 10.09, 0.15, 7.44, z_ne_eave, 9.30, overhang_u=0.34, overhang_v_neg=0.0, overhang_v_pos=0.36)
-    # Clean dark slate valley deck sealing the attic triangle between NE Wing & East Wing (aerial 07!)
-    mb_ext.add_box_uv(5.85, 10.08, -2.20, 0.145, 6.22, 6.38, "slate_roof")
+    # NE Front-Gable Roof: West overhang clipped at u=5.42 over Central Link (v<2.90) so ZERO dark slate enters 19_int!
+    _add_gable_roof_ns(
+        mb_ext, 5.42, 10.09, -1.85, 7.44, z_ne_eave, 9.30,
+        overhang_u=0.34, overhang_v_neg=0.0, overhang_v_pos=0.36,
+        west_clip_bands=[(-1.85, 2.895, 5.42), (2.90, 7.80, 5.08)],
+    )
+    mb_ext.add_prism_uz([(5.42, z_ne_eave + 0.004), (10.09, z_ne_eave + 0.004), (7.755, 9.30)], -1.84, -1.70, "wood_lap_cedar")
+    mb_ext.add_box_uv(4.65, 10.15, -2.30, 0.145, 6.02, 6.18, "slate_roof")
 
     # =========================================================================
     # 4. EAST NORTHWESTERN AVE WING (u ∈ [+7.94, +11.21], v ∈ [-7.60, +0.15], ridge 9.30 m)
@@ -445,13 +487,19 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     _add_gable_wall_ew(mb_ext, mb_int, 11.21, +1, -7.60, 0.15, z_e_eave + 0.004, 9.30, "wood_lap_cedar", ee_f2, "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "u", 11.21, +1, -4.80, -2.65, 4.25, 5.55, cols=3, rows=3)
     add_wall_with_openings_uv(mb_ext, mb_int, "v", 0.15, +1, 9.86, 10.96, z_f1, z_e_eave, [], "brick_tudor", "plaster_warm")
+    mb_ext.add_box_uv(10.095, 11.06, -0.15, 0.138, z_e_eave + 0.010, z_ne_eave - 0.010, "brick_tudor")
     add_wall_with_openings_uv(mb_ext, mb_int, "v", -7.60, -1, 7.95, 10.96, z_f1, z_e_eave, [(8.55, 10.35, 0.95, 2.70)], "brick_tudor", "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", -7.60, -1, 8.55, 10.35, 0.95, 2.70, cols=3, rows=3)
-    # East Wing Roof: zero North overhang into NE Foyer (overhang_v_pos=0.0!) & meets South Wing cleanly at u=5.88!
+    # East Wing Roof split cleanly at u=5.95:
+    # - Main span (u >= 5.95) runs full eave-to-ridge (100% outside 2F South Suite!)
+    # - Upper valley extension (u ∈ [3.90, 5.946]) stays strictly ABOVE z=6.02 m (100% watertight exterior valley, ZERO slate in 20_int!)
     _add_gable_roof_ew(
-        mb_ext, 5.88, 11.21, -7.60, 0.15, z_e_eave, 9.30,
+        mb_ext, 5.95, 11.21, -7.60, 0.142, z_e_eave, 9.30,
         overhang_v_neg=0.36, overhang_v_pos=0.0, overhang_u_neg=0.0, overhang_u_pos=0.36,
     )
+    mb_ext.add_prism_vz([(-6.06, 6.02), (-3.732, 9.30), (-3.732, 9.52), (-6.06, 6.24)], 3.90, 5.946, "slate_roof")
+    mb_ext.add_prism_vz([(-3.726, 9.30), (-1.40, 6.02), (-1.40, 6.24), (-3.726, 9.52)], 3.90, 5.946, "slate_roof")
+    mb_ext.add_box_uv(3.90, 5.946, -3.819, -3.639, 9.524, 9.615, "copper_dark")
     _add_chimney(mb_ext, 11.26, 11.96, -1.45, -0.50, z_e_eave - 0.006, 10.50)
 
     # =========================================================================
@@ -462,9 +510,10 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", -10.50, -1, 2.65, 5.05, 0.95, 2.75, cols=4, rows=3)
 
     mb_ext.add_box_uv(7.18, 7.94, -10.50, -9.74, z_f1, z_eave, "limestone_coursed")
-    mb_ext.add_box_uv(5.655, 7.175, -10.50, -10.12, 2.85, z_eave, "limestone_coursed")
+    mb_ext.add_box_uv(5.655, 7.175, -10.50, -10.26, 2.85, z_eave, "limestone_coursed")
+    mb_ext.add_box_uv(5.655, 7.175, -10.256, -10.12, 2.85, 3.32, "limestone_coursed")
     mb_ext.add_box_uv(7.56, 7.94, -9.735, -7.605, 2.85, z_eave, "limestone_coursed")
-    mb_ext.add_box_uv(5.66, 7.92, -10.48, -7.62, 3.18, 3.32, "oak_cabinet")
+    mb_ext.add_box_uv(5.66, 7.92, -10.115, -7.62, 3.18, 3.32, "oak_cabinet")
     add_wall_with_openings_uv(mb_ext, mb_int, "v", -7.62, -1, 5.66, 7.92, z_f1, 3.27, [(6.05, 7.45, z_f1, 2.55)], "brick_tudor", "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", -7.62, -1, 6.05, 7.45, z_f1 + 0.04, 2.55, cols=2, rows=4)
     add_wall_with_openings_uv(mb_ext, mb_int, "u", 5.65, +1, -10.25, -7.63, z_f1, 3.27, [], "brick_tudor", "plaster_warm")
@@ -501,7 +550,9 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
         overhang_u=0.38, overhang_v_neg=0.40, overhang_v_pos=0.0,
         east_clip_bands=[
             (-10.90, -7.58, 8.32),
-            (-7.575, 0.15, 6.05),
+            (-7.575, -5.42, 7.92),
+            (-5.415, -2.02, 5.88),
+            (-2.015, 0.15, 7.80),
         ],
     )
 

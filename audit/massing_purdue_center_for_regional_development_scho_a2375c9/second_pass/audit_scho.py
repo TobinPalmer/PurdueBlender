@@ -217,6 +217,19 @@ def main() -> None:
 
     lights = [o for o in bpy.data.objects if o.type == "LIGHT"]
     invis_lights = [o for o in lights if not o.visible_camera]
+    glossy_lights = [o for o in lights if o.visible_glossy]
+    leaked_cameras = [o.name for o in bpy.data.objects if o.type == "CAMERA"]
+    leaked_fonts = [f.name for f in bpy.data.fonts]
+    external_libraries = [l.filepath for l in bpy.data.libraries]
+    col_names = set(o.name for o in col.objects) if col else set()
+    stray_objects = [o.name for o in bpy.data.objects if o.name not in col_names]
+    nan_verts = 0
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            for v in o.data.vertices:
+                if not (math.isfinite(v.co.x) and math.isfinite(v.co.y) and math.isfinite(v.co.z)):
+                    nan_verts += 1
+
     imgs = list(bpy.data.images)
     packed_imgs = [im for im in imgs if im.packed_file is not None]
     glass_res = check_glazing_bidirectional(scene, col)
@@ -228,8 +241,14 @@ def main() -> None:
         "root_at_origin": root is not None and root.location.length < 1e-4,
         "shell_bounds_local_ok": (-13.5 <= min(xs) <= -10.5) and (11.5 <= max(xs) <= 15.0) and (-12.5 <= min(ys) <= -9.5) and (9.5 <= max(ys) <= 12.5),
         "height_lidar_ok": 10.2 <= max(zs) <= 11.2,
-        "all_images_packed": len(imgs) >= 15 and len(packed_imgs) == len(imgs),
+        "all_images_packed": len(imgs) >= 19 and len(packed_imgs) == len(imgs),
         "all_lights_camera_invisible": len(lights) >= 12 and len(invis_lights) == len(lights),
+        "all_lights_glossy_invisible": len(glossy_lights) == 0,
+        "zero_leaked_cameras": len(leaked_cameras) == 0,
+        "zero_leaked_fonts": len(leaked_fonts) == 0,
+        "zero_external_libraries": len(external_libraries) == 0,
+        "zero_stray_objects": len(stray_objects) == 0,
+        "zero_nan_verts": nan_verts == 0,
         "glazing_zero_blocked": glass_res["panes"] >= 20 and glass_res["blocked"] == 0,
         "sat_zero_inter": sat_res["sat_inter_count"] == 0,
         "sat_zero_intra": sat_res["sat_intra_count"] == 0,
@@ -248,6 +267,12 @@ def main() -> None:
         "images_count": len(imgs),
         "images_packed": len(packed_imgs),
         "lights_count": len(lights),
+        "visible_glossy_lights": len(glossy_lights),
+        "leaked_cameras": leaked_cameras,
+        "leaked_fonts": leaked_fonts,
+        "external_libraries": external_libraries,
+        "stray_objects": stray_objects,
+        "nan_verts": nan_verts,
         "glazing": glass_res,
         "sat": sat_res,
         "checks": checks,

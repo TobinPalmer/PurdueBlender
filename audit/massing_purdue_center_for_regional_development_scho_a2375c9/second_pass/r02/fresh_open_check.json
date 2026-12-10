@@ -1,0 +1,87 @@
+{
+  "asset_id": "massing_purdue_center_for_regional_development_scho_a2375c9",
+  "revision": "r02",
+  "blend_sha256": "85e52df38152969aefceb5f59803c85f8f8052ab969c66a23166baf14dace944",
+  "blend_size_mb": 2.728,
+  "objects": [
+    "AssetRoot_massing_purdue_center_for_regional_development_scho_a2375c9",
+    "SCHO_Exterior_Glass",
+    "SCHO_Exterior_Shell",
+    "SCHO_Exterior_Trim",
+    "SCHO_Interior_F1",
+    "SCHO_Interior_F2",
+    "SCHO_Light_F1_BoardE",
+    "SCHO_Light_F1_BoardW",
+    "SCHO_Light_F1_Director",
+    "SCHO_Light_F1_FoyerN",
+    "SCHO_Light_F1_FoyerS",
+    "SCHO_Light_F1_Kitchen",
+    "SCHO_Light_F1_LabN",
+    "SCHO_Light_F1_LabS",
+    "SCHO_Light_F1_Restroom",
+    "SCHO_Light_F1_SouthBay",
+    "SCHO_Light_F2_Collab",
+    "SCHO_Light_F2_EastSuite",
+    "SCHO_Light_F2_GalleryN",
+    "SCHO_Light_F2_GalleryS",
+    "SCHO_Light_F2_Restroom",
+    "SCHO_Light_F2_SouthHall",
+    "SCHO_Light_F2_SouthSuite",
+    "SCHO_Light_F2_WestHall",
+    "SCHO_Site_Foliage",
+    "SCHO_Site_Ground"
+  ],
+  "shell_bounds_local": {
+    "x": [
+      -12.316,
+      13.609
+    ],
+    "y": [
+      -10.77,
+      10.914
+    ],
+    "z": [
+      -0.06,
+      10.78
+    ]
+  },
+  "images_count": 19,
+  "images_packed": 19,
+  "lights_count": 18,
+  "visible_glossy_lights": 0,
+  "leaked_cameras": [],
+  "leaked_fonts": [],
+  "external_libraries": [],
+  "stray_objects": [],
+  "nan_verts": 0,
+  "glazing": {
+    "panes": 39,
+    "blocked": 0,
+    "details": []
+  },
+  "sat": {
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "inter_samples": [],
+    "intra_samples": []
+  },
+  "checks": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_local_ok": true,
+    "height_lidar_ok": true,
+    "all_images_packed": true,
+    "all_lights_camera_invisible": true,
+    "all_lights_glossy_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": true,
+    "sat_zero_inter": true,
+    "sat_zero_intra": true
+  },
+  "PASS_ALL": true
+}
