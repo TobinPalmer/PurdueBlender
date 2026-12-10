@@ -19,7 +19,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(r"C:\Users\Tobin\Documents\Blender\PurdueMap") if os.name == "nt" else Path("/mnt/c/Users/Tobin/Documents/Blender/PurdueMap")
 BLEND_PATH = ROOT / "modular" / "buildings" / "massing_house_301840871_5d1bc06.blend"
 MANIFEST_PATH = ROOT / "modular" / "manifest.json"
-ROUND_NAME = os.environ.get("KKG_ROUND", "r02")
+ROUND_NAME = os.environ.get("KKG_ROUND", "r03")
 OUT_DIR = ROOT / "audit" / "massing_house_301840871_5d1bc06" / "second_pass" / ROUND_NAME
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 

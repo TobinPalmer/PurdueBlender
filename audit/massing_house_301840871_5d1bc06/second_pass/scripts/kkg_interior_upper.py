@@ -46,13 +46,13 @@ def build_interior_upper(M, coll, root):
     # LEVEL 2 (2F: Z = 4.10..7.10 m)
     # =========================================================================
     z2, z2c = Z_F2, Z_F2_CEIL
-    # Finished 2F floor pads SPLIT CLEANLY AROUND GRAND STAIRWELL SHAFT X=[-396.45, -393.55], Y=[68.20, 71.85]!
+    # Finished 2F floor pads SPLIT CLEANLY AROUND GRAND STAIRWELL SHAFT X=[-396.45, -393.55], Y=[69.90, 71.85]!
     bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0 + EXT_T, NW_Y1 - EXT_T, z2 - 0.02, z2, MA_OAK)
     bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1 - EXT_T, z2 - 0.02, z2, MA_OAK)
-    bm_box(bm_arch, -395.70, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, z2 - 0.02, z2, MA_OAK)
-    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
-    bm_box(bm_arch, -397.70, -395.70, SW_Y1 - EXT_T, 68.20, z2 - 0.015, z2 + 0.005, MA_CARP)
-    bm_box(bm_arch, -397.70, -396.45, 68.20, NW_Y0 + EXT_T, z2 - 0.015, z2 + 0.005, MA_CARP)
+    bm_box(bm_arch, -395.70, CS_X1 - EXT_T, SW_Y1 - EXT_T, 69.90, z2 - 0.02, z2, MA_OAK)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 69.90, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
+    bm_box(bm_arch, -397.70, -395.70, SW_Y1 - EXT_T, 69.90, z2 - 0.015, z2 + 0.005, MA_CARP)
+    bm_box(bm_arch, -397.70, -396.45, 69.90, NW_Y0 + EXT_T, z2 - 0.015, z2 + 0.005, MA_CARP)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, 58.00, 68.50, z2 - 0.02, z2, MA_BTILE)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, SW_Y1 - EXT_T, 58.00, z2 - 0.02, z2, MA_OAK)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, 68.50, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
@@ -60,9 +60,9 @@ def build_interior_upper(M, coll, root):
     # 2F Ceiling / 3F Subfloor Slab (Z = 7.10..7.35 m), punched cleanly for 2F->3F stairwell!
     bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1, z2c, Z_F3, MA_CEIL)
     bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0, NW_Y1 - EXT_T, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 69.90, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 69.90, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 69.90, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
 
     # 2F Corridor & Suite Partitions (ALL rooms connected via cased doorways -> ZERO walled-off rooms!)
     # West corridor wall at X = -397.70 (doors to 2F Study/Linen Alcove [55.8..56.8], Sister Restroom [62.6..63.65], 2F Laundry [69.4..70.4]!)
@@ -116,27 +116,28 @@ def build_interior_upper(M, coll, root):
     bm_box(bm_arch, CS_X1 - EXT_T - 0.06, CS_X1 + 0.02, SW_Y1 - EXT_T - 0.06, SW_Y1 + 0.02, z2, z2c, MA_CREAM)
     bm_box(bm_arch, CS_X1 - EXT_T - 0.06, CS_X1 + 0.02, NW_Y0 - 0.02, NW_Y0 + EXT_T + 0.06, z2, z2c, MA_CREAM)
 
-    # 2F -> 3F Hardwood Staircase w/ smooth sloped handrail!
+    # 2F -> 3F Hardwood Staircase flush to North stairwell wall (Y=70.05..71.88) w/ smooth sloped handrail!
     n_st = 15
     st_dx = 2.65 / n_st
     st_dz = (Z_F3 - Z_F2) / n_st
+    st_y0, st_y1 = 70.05, 71.88
     for k in range(n_st):
         sx1 = -393.65 - k * st_dx
         sx0 = sx1 - st_dx
         sz1 = z2 + (k + 1) * st_dz
-        bm_box(bm_arch, sx0, sx1, 69.10, 70.60, max(z2, sz1 - st_dz), sz1 - 0.04, MA_WAINS)
-        bm_box(bm_arch, sx0 - 0.02, sx1 + 0.02, 69.08, 70.60, sz1 - 0.04, sz1, MA_MAHOG)
-        bm_cyl(bm_arch, 0.5 * (sx0 + sx1), 69.14, sz1, sz1 + 0.88, 0.017, 0.017, 8, MA_WAINS)
+        bm_box(bm_arch, sx0, sx1, st_y0, st_y1, max(z2, sz1 - st_dz), sz1 - 0.04, MA_WAINS)
+        bm_box(bm_arch, sx0 - 0.02, sx1 + 0.02, st_y0 - 0.02, st_y1, sz1 - 0.04, sz1, MA_MAHOG)
+        bm_cyl(bm_arch, 0.5 * (sx0 + sx1), st_y0 + 0.04, sz1, sz1 + 0.88, 0.017, 0.017, 8, MA_WAINS)
     # Smooth sloped handrail for 2F->3F stair
-    pts_hr = [(-393.65, 69.09, z2 + 0.96), (-396.32, 69.09, Z_F3 + 0.88), (-396.32, 69.19, Z_F3 + 0.88), (-393.65, 69.19, z2 + 0.96),
-              (-393.65, 69.09, z2 + 1.02), (-396.32, 69.09, Z_F3 + 0.94), (-396.32, 69.19, Z_F3 + 0.94), (-393.65, 69.19, z2 + 1.02)]
+    pts_hr = [(-393.65, st_y0 - 0.01, z2 + 0.96), (-396.32, st_y0 - 0.01, Z_F3 + 0.88), (-396.32, st_y0 + 0.09, Z_F3 + 0.88), (-393.65, st_y0 + 0.09, z2 + 0.96),
+              (-393.65, st_y0 - 0.01, z2 + 1.02), (-396.32, st_y0 - 0.01, Z_F3 + 0.94), (-396.32, st_y0 + 0.09, Z_F3 + 0.94), (-393.65, st_y0 + 0.09, z2 + 1.02)]
     vs_h = [bm_arch.verts.new(p) for p in pts_hr]
     for ids in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
         bm_arch.faces.new([vs_h[i] for i in ids]).material_index = MA_MAHOG
     # Guardrail around 2F stairwell opening
-    bm_box(bm_arch, -396.45, -393.55, 68.18, 68.26, z2 + 0.92, z2 + 0.98, MA_MAHOG)
+    bm_box(bm_arch, -396.45, -393.55, 69.88, 69.96, z2 + 0.92, z2 + 0.98, MA_MAHOG)
     for k in range(14):
-        bm_cyl(bm_arch, -396.35 + k * 0.21, 68.22, z2, z2 + 0.92, 0.016, 0.016, 8, MA_WAINS)
+        bm_cyl(bm_arch, -396.35 + k * 0.21, 69.92, z2, z2 + 0.92, 0.016, 0.016, 8, MA_WAINS)
 
     # --- FURNISH ALL 6 2F SORORITY SUITES! ---
     def furnish_twin_suite(x0, x1, y0, y1, art_mi, quilt_mi):
@@ -230,16 +231,16 @@ def build_interior_upper(M, coll, root):
     # LEVEL 3 (3F MANSARD ATTIC DORMITORY LEVEL: Z = 7.35..10.55 m)
     # =========================================================================
     z3, z3c = Z_F3, Z_F3_CEIL
-    # Finished 3F hardwood floor SPLIT CLEANLY AROUND 2F->3F STAIRWELL SHAFT X=[-396.45, -393.55], Y=[68.20, 71.85]!
+    # Finished 3F hardwood floor SPLIT CLEANLY AROUND 2F->3F STAIRWELL SHAFT X=[-396.45, -393.55], Y=[69.90, 71.85]!
     bm_box(bm_arch, NW_X0 + 0.35, NW_X1 - 0.35, NW_Y0 + 0.35, NW_Y1 - 0.35, z3 - 0.02, z3, MA_OAK)
     bm_box(bm_arch, SW_X0 + 0.35, SW_X1 - 0.35, SW_Y0 + 0.35, SW_Y1 - 0.35, z3 - 0.02, z3, MA_OAK)
-    bm_box(bm_arch, CS_X0 + 0.35, CS_X1 - 0.35, SW_Y1 - 0.35, 68.20, z3 - 0.02, z3, MA_OAK)
-    bm_box(bm_arch, CS_X0 + 0.35, -396.45, 68.20, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
-    bm_box(bm_arch, -393.55, CS_X1 - 0.35, 68.20, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, CS_X0 + 0.35, CS_X1 - 0.35, SW_Y1 - 0.35, 69.90, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, CS_X0 + 0.35, -396.45, 69.90, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, -393.55, CS_X1 - 0.35, 69.90, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
     # Guardrail around 3F stairwell opening + clean cream plaster North/South dormer wing partitions w/ cased doorways!
-    bm_box(bm_arch, -396.45, -393.55, 68.18, 68.26, z3 + 0.92, z3 + 0.98, MA_MAHOG)
+    bm_box(bm_arch, -396.45, -393.55, 69.88, 69.96, z3 + 0.92, z3 + 0.98, MA_MAHOG)
     for k in range(14):
-        bm_cyl(bm_arch, -396.35 + k * 0.21, 68.22, z3, z3 + 0.92, 0.016, 0.016, 8, MA_WAINS)
+        bm_cyl(bm_arch, -396.35 + k * 0.21, 69.92, z3, z3 + 0.92, 0.016, 0.016, 8, MA_WAINS)
     # 3F North & South clean cream plaster partitions w/ open cased doorways into North & South Cold-Dorm Wings (ZERO raw slate indoors!)
     bm_wall_with_openings(bm_arch, "x", 71.90, -0.07, 0.07, -400.95, -392.45, z3, z3c,
                           [(-398.10, -395.50, z3, z3 + 2.35)], MA_CREAM)
