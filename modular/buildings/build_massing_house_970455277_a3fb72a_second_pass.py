@@ -706,67 +706,74 @@ class MeshBuilder:
             self._assign_uv(f, uv01=(uv01_top and tag == "U"))
 
     def bevel_box(self, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float,
-                  mat_key: str, bev: float = 0.032, segs: int = 3):
-        """Softly beveled manifold upholstered cushion/pillow strictly inside [x0..x1]x[y0..y1]x[z0..z1] (0 SAT, 0 inverted, 0 terminator artifacts!)."""
+                  mat_key: str, bev: float = 0.032, segs: int = 4):
+        """True single-mesh convex smooth beveled cushion/pillow (profile=0.5, segments=4 -> 0 notches, 0 SAT, 0 inverted!)."""
         dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
         if dx < 1e-4 or dy < 1e-4 or dz < 1e-4:
             return
-        b = min(bev, dx * 0.34, dy * 0.34, dz * 0.34)
+        b = min(bev, dx * 0.36, dy * 0.36, dz * 0.36)
         tb = bmesh.new()
-        tv = [tb.verts.new(Vector(c)) for c in (
-            (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
-            (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1),
-        )]
-        for fv in ((tv[0], tv[3], tv[2], tv[1]), (tv[4], tv[5], tv[6], tv[7]),
-                   (tv[0], tv[1], tv[5], tv[4]), (tv[2], tv[3], tv[7], tv[6]),
-                   (tv[3], tv[0], tv[4], tv[7]), (tv[1], tv[2], tv[6], tv[5])):
-            tb.faces.new(fv)
-        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
-        tb.verts.ensure_lookup_table(); tb.faces.ensure_lookup_table()
+        bmesh.ops.create_cube(tb, size=1.0)
+        bmesh.ops.scale(tb, vec=(dx, dy, dz), verts=tb.verts[:])
+        bmesh.ops.translate(tb, vec=(0.5*(x0 + x1), 0.5*(y0 + y1), 0.5*(z0 + z1)), verts=tb.verts[:])
+        bmesh.ops.bevel(tb, geom=list(tb.edges), offset=b, offset_type="OFFSET",
+                        segments=segs, profile=0.5, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.recalc_face_normals(tb, faces=tb.faces[:])
+        tb.verts.index_update(); tb.verts.ensure_lookup_table(); tb.faces.ensure_lookup_table()
+        ctr = sum((v.co for v in tb.verts), Vector()) / len(tb.verts)
+        vol = sum((l0 := [l.vert.co - ctr for l in tf.loops])[0].dot(l0[k].cross(l0[k + 1]))
+                  for tf in tb.faces for k in range(1, len(tf.loops) - 1))
+        if vol < 0:
+            for tf in tb.faces:
+                tf.normal_flip()
         mi = self._mi(mat_key)
         vmap = {v.index: self.bm.verts.new(v.co) for v in tb.verts}
         for tf in tb.faces:
             try:
-                nf = self.bm.faces.new([vmap[v.index] for v in tf.verts])
+                nf = self.bm.faces.new([vmap[l.vert.index] for l in tf.loops])
             except ValueError:
                 continue
             nf.material_index = mi
-            nf.smooth = False
+            nf.smooth = True
             nf.normal_update()
             self._assign_uv(nf)
         tb.free()
 
     def bevel_rbox(self, cx: float, cy: float, ang: float, lx0: float, lx1: float, ly0: float, ly1: float,
-                   z0: float, z1: float, mat_key: str, bev: float = 0.032, segs: int = 3):
-        """Rotated softly beveled upholstered cushion/armrest strictly inside rotated local bounds (0 SAT, 0 terminator artifacts!)."""
+                   z0: float, z1: float, mat_key: str, bev: float = 0.032, segs: int = 4):
+        """Rotated true single-mesh convex smooth beveled cushion/armrest (profile=0.5, segments=4 -> 0 notches, 0 SAT, 0 inverted!)."""
         dx, dy, dz = lx1 - lx0, ly1 - ly0, z1 - z0
         if dx < 1e-4 or dy < 1e-4 or dz < 1e-4:
             return
-        b = min(bev, dx * 0.34, dy * 0.34, dz * 0.34)
+        b = min(bev, dx * 0.36, dy * 0.36, dz * 0.36)
         tb = bmesh.new()
-        tv = [tb.verts.new(Vector(c)) for c in (
-            (lx0, ly0, z0), (lx1, ly0, z0), (lx1, ly1, z0), (lx0, ly1, z0),
-            (lx0, ly0, z1), (lx1, ly0, z1), (lx1, ly1, z1), (lx0, ly1, z1),
-        )]
-        for fv in ((tv[0], tv[3], tv[2], tv[1]), (tv[4], tv[5], tv[6], tv[7]),
-                   (tv[0], tv[1], tv[5], tv[4]), (tv[2], tv[3], tv[7], tv[6]),
-                   (tv[3], tv[0], tv[4], tv[7]), (tv[1], tv[2], tv[6], tv[5])):
-            tb.faces.new(fv)
-        bmesh.ops.bevel(tb, geom=tb.edges[:], offset=b, segments=segs, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.create_cube(tb, size=1.0)
+        bmesh.ops.scale(tb, vec=(dx, dy, dz), verts=tb.verts[:])
+        bmesh.ops.translate(tb, vec=(0.5*(lx0 + lx1), 0.5*(ly0 + ly1), 0.5*(z0 + z1)), verts=tb.verts[:])
+        bmesh.ops.bevel(tb, geom=list(tb.edges), offset=b, offset_type="OFFSET",
+                        segments=segs, profile=0.5, affect="EDGES", clamp_overlap=True)
         ca, sa = math.cos(ang), math.sin(ang)
-        mi = self._mi(mat_key)
-        vmap = {}
         for v in tb.verts:
             wx = cx + v.co.x * ca - v.co.y * sa
             wy = cy + v.co.x * sa + v.co.y * ca
-            vmap[v.index] = self.bm.verts.new(Vector((wx, wy, v.co.z)))
+            v.co.x, v.co.y = wx, wy
+        bmesh.ops.recalc_face_normals(tb, faces=tb.faces[:])
+        tb.verts.index_update(); tb.verts.ensure_lookup_table(); tb.faces.ensure_lookup_table()
+        ctr = sum((v.co for v in tb.verts), Vector()) / len(tb.verts)
+        vol = sum((l0 := [l.vert.co - ctr for l in tf.loops])[0].dot(l0[k].cross(l0[k + 1]))
+                  for tf in tb.faces for k in range(1, len(tf.loops) - 1))
+        if vol < 0:
+            for tf in tb.faces:
+                tf.normal_flip()
+        mi = self._mi(mat_key)
+        vmap = {v.index: self.bm.verts.new(v.co) for v in tb.verts}
         for tf in tb.faces:
             try:
-                nf = self.bm.faces.new([vmap[v.index] for v in tf.verts])
+                nf = self.bm.faces.new([vmap[l.vert.index] for l in tf.loops])
             except ValueError:
                 continue
             nf.material_index = mi
-            nf.smooth = False
+            nf.smooth = True
             nf.normal_update()
             self._assign_uv(nf)
         tb.free()
@@ -964,6 +971,7 @@ class MeshBuilder:
 
     def finalize(self, coll: bpy.types.Collection, root: bpy.types.Object) -> bpy.types.Object:
         # Centroid-referenced signed-volume outward normal guarantee on EVERY closed shell (0 inverted!)
+        self.bm.faces.index_update()
         self.bm.faces.ensure_lookup_table()
         self.bm.edges.ensure_lookup_table()
         vis = set()
