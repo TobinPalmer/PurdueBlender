@@ -42,74 +42,96 @@ def _save_2x(img: Image.Image, name: str) -> None:
 
 
 def make_clinker_brick() -> None:
-    """Rich dark chocolate/mahogany Tudor clinker brick with recessed mortar joints."""
+    """Rich dark chocolate-plum Tudor clinker brick (2x tighter authentic scale matching gsv_01/03/05!)."""
     W, H = 1024, 1024
     rng = random.Random(8601)
-    img = Image.new("RGB", (W, H), (54, 48, 44))
+    img = Image.new("RGB", (W, H), (44, 39, 36))
     draw = ImageDraw.Draw(img)
-    rows, cols = 16, 8
+    rows, cols = 32, 16
     rh, cw = H // rows, W // cols
     for r in range(rows):
         off = (cw // 2) if (r % 2 == 1) else 0
         for c in range(-1, cols + 1):
-            x0, y0 = c * cw + off + 4, r * rh + 4
-            x1, y1 = x0 + cw - 8, y0 + rh - 8
-            # Authentic dark reddish-chocolate clinker brick tone variation (gsv_01/03/05!)
-            v = rng.uniform(-16, 18)
-            clinker = rng.random() < 0.16
+            x0, y0 = c * cw + off + 2, r * rh + 2
+            x1, y1 = x0 + cw - 4, y0 + rh - 4
+            # Authentic dark chocolate-plum / mahogany Tudor clinker brick tone variation (gsv_01/03/05!)
+            v = rng.uniform(-14, 15)
+            clinker = rng.random() < 0.20
             if clinker:
-                col = (int(62 + v * 0.5), int(38 + v * 0.4), int(33 + v * 0.3))
+                col = (max(26, int(46 + v * 0.45)), max(16, int(27 + v * 0.35)), max(15, int(25 + v * 0.30)))
             else:
                 col = (
-                    max(48, min(135, int(92 + v))),
-                    max(28, min(78, int(49 + v * 0.65))),
-                    max(22, min(62, int(39 + v * 0.5))),
+                    max(42, min(108, int(74 + v))),
+                    max(22, min(56, int(36 + v * 0.55))),
+                    max(20, min(48, int(31 + v * 0.48))),
                 )
             draw.rectangle([x0, y0, x1, y1], fill=col)
-            # Subtle speckle grain
             x_lo, x_hi = max(0, x0), min(W - 1, x1)
             y_lo, y_hi = max(0, y0), min(H - 1, y1)
             if x_hi > x_lo and y_hi > y_lo:
-                for _ in range(10):
+                for _ in range(5):
                     sx = rng.randint(x_lo, x_hi)
                     sy = rng.randint(y_lo, y_hi)
-                    d = rng.randint(-12, 12)
-                    draw.rectangle([sx, sy, sx + 4, sy + 2], fill=(max(20, col[0] + d), max(14, col[1] + d // 2), max(12, col[2] + d // 2)))
+                    d = rng.randint(-10, 10)
+                    draw.rectangle([sx, sy, sx + 2, sy + 1], fill=(max(16, col[0] + d), max(10, col[1] + d // 2), max(10, col[2] + d // 2)))
     img.convert("RGBA").save(TEX_DIR / "sp_brick_clinker.png")
     print("Saved sp_brick_clinker.png")
 
 
 def make_fieldstone() -> None:
-    """Rustic multi-color Indiana fieldstone cobble/boulder terrace wall texture (gsv_01/02/05!)."""
+    """Interlocking angular rustic Indiana fieldstone ashlar/rubble with dark recessed mortar (gsv_01/02/05!)."""
     W, H = 1024, 1024
     rng = random.Random(8602)
-    img = Image.new("RGB", (W, H), (108, 103, 94))
+    # Deep shadowed dark-grey recessed mortar bed
+    img = Image.new("RGB", (W, H), (44, 42, 39))
     draw = ImageDraw.Draw(img)
     palette = [
-        (132, 126, 115), (96, 92, 86), (148, 134, 112), (82, 78, 74),
-        (118, 104, 88), (156, 148, 134), (72, 68, 64), (124, 116, 106),
+        (114, 109, 100), (88, 85, 80), (128, 118, 102), (74, 72, 69),
+        (106, 97, 84), (138, 132, 120), (66, 64, 62), (118, 112, 102),
+        (96, 89, 78), (82, 80, 77),
     ]
-    rows = 9
+    rows = 12
     rh = H // rows
     for r in range(rows):
-        x = -rng.randint(10, 40)
+        x = -rng.randint(15, 65)
+        y_top = r * rh
         while x < W + 40:
-            sw = rng.randint(85, 175)
-            sh = rng.randint(int(rh * 0.72), int(rh * 0.96))
-            y0 = r * rh + rng.randint(2, max(3, rh - sh))
+            sw = rng.randint(90, 210)
+            sh = rng.randint(int(rh * 0.80), int(rh * 0.96))
+            y0 = y_top + rng.randint(2, max(3, rh - sh))
             col = list(rng.choice(palette))
-            dv = rng.randint(-10, 10)
-            col = tuple(max(30, min(220, c + dv)) for c in col)
-            # Irregular rounded cobble polygon
-            cx, cy = x + sw * 0.5, y0 + sh * 0.5
-            pts = []
-            for k in range(10):
-                ang = 2 * math.pi * k / 10.0
-                rx = sw * 0.45 * rng.uniform(0.86, 1.04)
-                ry = sh * 0.44 * rng.uniform(0.86, 1.04)
-                pts.append((cx + rx * math.cos(ang), cy + ry * math.sin(ang)))
-            draw.polygon(pts, fill=col, outline=(66, 62, 56))
-            x += sw + rng.randint(5, 12)
+            dv = rng.randint(-9, 9)
+            col = tuple(max(32, min(176, c + dv)) for c in col)
+            # Crisp 6-to-8-vertex interlocking angular split-face stone polygon (zero polka-dot ovals!)
+            x0, x1 = x + 3, x + sw - 3
+            y1 = y0 + sh - 3
+            j = 6
+            pts = [
+                (x0 + rng.randint(0, j), y0 + rng.randint(0, j)),
+                (0.5 * (x0 + x1) + rng.randint(-12, 12), y0 + rng.randint(-2, j)),
+                (x1 - rng.randint(0, j), y0 + rng.randint(0, j)),
+                (x1 + rng.randint(-3, 2), 0.5 * (y0 + y1) + rng.randint(-6, 6)),
+                (x1 - rng.randint(0, j), y1 - rng.randint(0, j)),
+                (0.5 * (x0 + x1) + rng.randint(-12, 12), y1 + rng.randint(-j, 2)),
+                (x0 + rng.randint(0, j), y1 - rng.randint(0, j)),
+                (x0 + rng.randint(-2, 3), 0.5 * (y0 + y1) + rng.randint(-6, 6)),
+            ]
+            draw.polygon(pts, fill=col, outline=(34, 32, 30))
+            # Subtle upper-left bevel highlight & lower-right stone face shading
+            hi = tuple(min(200, c + 16) for c in col)
+            lo = tuple(max(22, c - 16) for c in col)
+            draw.line([pts[0], pts[1], pts[2]], fill=hi, width=2)
+            draw.line([pts[4], pts[5], pts[6]], fill=lo, width=2)
+            # Fine split-stone mineral speckles
+            ix0, ix1 = max(0, int(x0 + 8)), min(W - 1, int(x1 - 8))
+            iy0, iy1 = max(0, int(y0 + 8)), min(H - 1, int(y1 - 8))
+            if ix1 > ix0 and iy1 > iy0:
+                for _ in range(14):
+                    sx = rng.randint(ix0, ix1)
+                    sy = rng.randint(iy0, iy1)
+                    sd = rng.randint(-14, 14)
+                    draw.rectangle([sx, sy, sx + rng.randint(3, 8), sy + rng.randint(1, 3)], fill=(max(24, min(195, col[0] + sd)), max(22, min(190, col[1] + sd)), max(20, min(185, col[2] + sd))))
+            x += sw + rng.randint(2, 5)
     img.convert("RGBA").save(TEX_DIR / "sp_fieldstone.png")
     print("Saved sp_fieldstone.png")
 

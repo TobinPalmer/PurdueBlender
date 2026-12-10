@@ -168,4 +168,5 @@ def build_materials() -> dict[str, bpy.types.Material]:
         "book_navy": _new_bsdf("SP_Book_Navy", (0.11, 0.19, 0.36), roughness=0.72),
         "book_green": _new_bsdf("SP_Book_Green", (0.11, 0.30, 0.18), roughness=0.72),
         "book_tan": _new_bsdf("SP_Book_Tan", (0.64, 0.52, 0.34), roughness=0.72),
+        "laptop_screen": _new_bsdf("SP_Laptop_Screen", (0.72, 0.84, 0.96), roughness=0.18, emission=1.15),
     }
