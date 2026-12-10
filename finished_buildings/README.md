@@ -121,3 +121,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Ross-Ade Stadium (STDM, 850 Steven C. Beering Dr) | `ross_ade` | `revision_r03` | 12 |
 | National Soil Erosion Research Laboratory (SOIL / NSERL, 275 S. Russell St) | `national_soil_erosion_laboratory` | `revision_r02` | 12 |
 | Chauncey Cooperative (215 S. Chauncey Ave) | `chauncey_cooperative_fid805` | `revision_r02` | 12 |
+| Herrick Laboratories / Herrick Acoustics (HERL, 140 S. Martin Jischke Dr) | `herrick_laboratories_2138103` | `revision_r03` | 12 |

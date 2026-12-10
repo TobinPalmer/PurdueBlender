@@ -13,7 +13,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Harrison Street Parking Garage | [harrison_street_parking_garage_823c7d2.blend](buildings/harrison_street_parking_garage_823c7d2.blend) | 549 |
 | Hawkins Hall | [hawkins_hall_282335f.blend](buildings/hawkins_hall_282335f.blend) | 7 |
 | Henni's Hair Shop (second-pass verified 10.0/10.0 ext+int) | [henni_s_hair_shop_57f732b.blend](buildings/henni_s_hair_shop_57f732b.blend) | 23 |
-| Herrick Laboratories (HERL) | [massing_herrick_laboratories_2138103.blend](buildings/massing_herrick_laboratories_2138103.blend) | 1 |
+| Herrick Laboratories (HERL) | [herrick_laboratories_2138103.blend](buildings/herrick_laboratories_2138103.blend) | 37 |
 | Hi Vine | [hi_vine_dbdf0c5.blend](buildings/hi_vine_dbdf0c5.blend) | 1 |
 | 3rd and West | [massing_3rd_and_west_ffa3d05.blend](buildings/massing_3rd_and_west_ffa3d05.blend) | 19 |
 | Campus Edge | [campus_edge_343e3d8.blend](buildings/campus_edge_343e3d8.blend) | 15 |
@@ -297,7 +297,7 @@ Twin Pines Cooperative retains campus-world coordinates. Its 8.3/10 grade verifi
 
 Union Club Hotel retains campus-world coordinates. Its 8.1/10 independent grade verifies the Purdue GIS FID 663 / PMUC identity and all 53 shell vertices within 0.000019 m. Circle Design Group/White Lodging and Marriott exterior photos support the pale stone entrance tower, gabled entry, slate roof planes, brick wings, and paired windows. Roof/eave heights, floor spacing, and facade proportions remain estimates; Master sync and fresh-open placement verification passed 2026-10-27. See [Union Club Hotel grade](../audit/massing_union_club_hotel_0d22460/independent_grade_r2.json).
 
-Herrick Laboratories (historic Herrick Acoustics) retains campus-world coordinates. Its 8.4/10 grade verifies Purdue GIS FID 246 / HERL and distinguishes it from Ray W. Herrick Labs; height estimates and GIS area discrepancy remain unresolved. See [Herrick grade](../audit/massing_herrick_laboratories_2138103/independent_grade/r2/result.json).
+Herrick Laboratories (historic Herrick Acoustics, HERL, Purdue GIS FID 246) retains campus-world coordinates and is independently certified 10.0/10.0 exterior + 10.0/10.0 interior (`revision_r03`, `massing_` prefix removed). See [Herrick Laboratories review](../audit/herrick_laboratories_2138103/second_pass/review_r03/result.json).
 | Latino Cultural Center (current FID 925) | [latino_cultural_center_lcc_9cc71b3.blend](buildings/latino_cultural_center_lcc_9cc71b3.blend) | 426 |
 | Life Science Ranges Greenhouse & Service Building (LSR) | [massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend](buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | 49 |
 | Alpha Tau Omega | [massing_house_301840870_c45a5f4.blend](buildings/massing_house_301840870_c45a5f4.blend) | 126 |

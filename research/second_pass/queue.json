@@ -7191,11 +7191,11 @@
     },
     {
       "name": "Herrick Laboratories (HERL)",
-      "asset": "modular/buildings/massing_herrick_laboratories_2138103.blend",
-      "grade": 8.4,
-      "grade_cell": "[8.4/10](audit/massing_herrick_laboratories_2138103/independent_grade/r2/result.json)",
+      "asset": "modular/buildings/herrick_laboratories_2138103.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r03)](audit/herrick_laboratories_2138103/second_pass/review_r03/result.json)",
       "status": "Finished",
-      "building_id": "massing_herrick_laboratories_2138103",
+      "building_id": "herrick_laboratories_2138103",
       "old_rank": 161,
       "old_grade": 8.4,
       "importance": 2,
@@ -7234,8 +7234,8 @@
       "prominence_points": 5.0,
       "grade_points": 7.894736842105264,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/herrick_laboratories_2138103/README.md",
       "rank": 146
     },
     {

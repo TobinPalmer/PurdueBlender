@@ -1,0 +1,672 @@
+{
+  "asset_id": "herrick_laboratories_2138103",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/herrick_laboratories_2138103.blend",
+  "asset_sha256": "db3a106885aaa49e8571b672e03d446fcd346590e86a2be0e4361769259184f3",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_herrick_laboratories_2138103",
+  "collection_ok": true,
+  "collections": [
+    "Asset_herrick_laboratories_2138103"
+  ],
+  "root_ok": true,
+  "mesh_count": 8,
+  "light_count": 28,
+  "total_polys": 64515,
+  "material_count": 80,
+  "image_count": 30,
+  "bounds_world": {
+    "x": [
+      -651.825,
+      -573.23
+    ],
+    "y": [
+      -536.265,
+      -452.47
+    ],
+    "z": [
+      0.0,
+      14.55
+    ]
+  },
+  "z_ge_0_ok": true,
+  "stray_cameras": [],
+  "stray_curves_fonts": [],
+  "unparented_objects": [],
+  "visible_area_lights": [],
+  "unpacked_images": [],
+  "bad_image_paths": [],
+  "flat_2node_mats": [],
+  "tex_wave_wood": [],
+  "obj_tex_brick": [],
+  "non_manifold_edges": 0,
+  "smooth_gt65_edges": 0,
+  "inverted_shells_count": 0,
+  "inverted_shells_sample": [],
+  "island_count": 6956,
+  "aabb_bfs_floating_18mm_count": 0,
+  "bvh_bfs_floating_18mm_count": 23,
+  "bvh_bfs_floating_18mm_sample": [
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 243,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.823,
+        -483.345,
+        0.903
+      ],
+      "max": [
+        -612.504,
+        -482.98,
+        1.297
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 244,
+      "verts": 12,
+      "mats": [
+        "shrub_olive"
+      ],
+      "min": [
+        -612.848,
+        -483.008,
+        0.905
+      ],
+      "max": [
+        -612.537,
+        -482.662,
+        1.194
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 245,
+      "verts": 12,
+      "mats": [
+        "shrub_olive"
+      ],
+      "min": [
+        -612.515,
+        -483.299,
+        0.875
+      ],
+      "max": [
+        -612.285,
+        -483.075,
+        1.058
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 246,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.533,
+        -483.05,
+        0.864
+      ],
+      "max": [
+        -612.197,
+        -482.742,
+        1.135
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 247,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.301,
+        -483.276,
+        0.909
+      ],
+      "max": [
+        -611.967,
+        -483.05,
+        1.222
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 248,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.38,
+        -483.037,
+        0.878
+      ],
+      "max": [
+        -611.985,
+        -482.654,
+        1.287
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 249,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.089,
+        -483.288,
+        0.872
+      ],
+      "max": [
+        -611.799,
+        -482.95,
+        1.144
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 250,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.112,
+        -482.978,
+        0.929
+      ],
+      "max": [
+        -611.723,
+        -482.68,
+        1.325
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 251,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.789,
+        -483.283,
+        0.921
+      ],
+      "max": [
+        -611.497,
+        -482.958,
+        1.185
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 252,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.784,
+        -483.049,
+        0.986
+      ],
+      "max": [
+        -611.528,
+        -482.764,
+        1.259
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 253,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.561,
+        -483.281,
+        0.869
+      ],
+      "max": [
+        -611.237,
+        -482.997,
+        1.168
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 254,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.568,
+        -483.033,
+        0.972
+      ],
+      "max": [
+        -611.152,
+        -482.65,
+        1.244
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 255,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.304,
+        -483.308,
+        0.927
+      ],
+      "max": [
+        -611.019,
+        -483.068,
+        1.252
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 256,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.319,
+        -483.042,
+        1.001
+      ],
+      "max": [
+        -611.027,
+        -482.76,
+        1.283
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 257,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.118,
+        -483.379,
+        0.945
+      ],
+      "max": [
+        -610.754,
+        -482.987,
+        1.273
+      ]
+    }
+  ],
+  "bvh_bfs_floating_25mm_count": 15,
+  "bvh_bfs_floating_25mm_sample": [
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 243,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.823,
+        -483.345,
+        0.903
+      ],
+      "max": [
+        -612.504,
+        -482.98,
+        1.297
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 244,
+      "verts": 12,
+      "mats": [
+        "shrub_olive"
+      ],
+      "min": [
+        -612.848,
+        -483.008,
+        0.905
+      ],
+      "max": [
+        -612.537,
+        -482.662,
+        1.194
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 245,
+      "verts": 12,
+      "mats": [
+        "shrub_olive"
+      ],
+      "min": [
+        -612.515,
+        -483.299,
+        0.875
+      ],
+      "max": [
+        -612.285,
+        -483.075,
+        1.058
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 246,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.533,
+        -483.05,
+        0.864
+      ],
+      "max": [
+        -612.197,
+        -482.742,
+        1.135
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 247,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.301,
+        -483.276,
+        0.909
+      ],
+      "max": [
+        -611.967,
+        -483.05,
+        1.222
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 248,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.38,
+        -483.037,
+        0.878
+      ],
+      "max": [
+        -611.985,
+        -482.654,
+        1.287
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 249,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -612.089,
+        -483.288,
+        0.872
+      ],
+      "max": [
+        -611.799,
+        -482.95,
+        1.144
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 250,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -612.112,
+        -482.978,
+        0.929
+      ],
+      "max": [
+        -611.723,
+        -482.68,
+        1.325
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 251,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.789,
+        -483.283,
+        0.921
+      ],
+      "max": [
+        -611.497,
+        -482.958,
+        1.185
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 252,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.784,
+        -483.049,
+        0.986
+      ],
+      "max": [
+        -611.528,
+        -482.764,
+        1.259
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 253,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.561,
+        -483.281,
+        0.869
+      ],
+      "max": [
+        -611.237,
+        -482.997,
+        1.168
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 254,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.568,
+        -483.033,
+        0.972
+      ],
+      "max": [
+        -611.152,
+        -482.65,
+        1.244
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 255,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.304,
+        -483.308,
+        0.927
+      ],
+      "max": [
+        -611.019,
+        -483.068,
+        1.252
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 256,
+      "verts": 12,
+      "mats": [
+        "shrub_dark"
+      ],
+      "min": [
+        -611.319,
+        -483.042,
+        1.001
+      ],
+      "max": [
+        -611.027,
+        -482.76,
+        1.283
+      ]
+    },
+    {
+      "obj": "HERL_1919_Barn_Exterior",
+      "island": 257,
+      "verts": 12,
+      "mats": [
+        "shrub_green"
+      ],
+      "min": [
+        -611.118,
+        -483.379,
+        0.945
+      ],
+      "max": [
+        -610.754,
+        -482.987,
+        1.273
+      ]
+    }
+  ],
+  "sat_aabb_2d_4mm_count": 0,
+  "sat_aabb_2d_6mm_count": 0,
+  "sat_aabb_2d_6mm_sample": [],
+  "sky_leaks": {},
+  "east_vestibule_rays": {
+    "west_to_wing": {
+      "dist": 19.98,
+      "obj": "HERL_1957_Wings_Exterior",
+      "mat": "cmu_white"
+    },
+    "east_window": {
+      "dist": 1.9,
+      "obj": "HERL_1957_Wings_Exterior",
+      "mat": "glass_clear"
+    },
+    "north_wall": {
+      "dist": 1.74,
+      "obj": "HERL_1957_Wings_Exterior",
+      "mat": "drywall_warm"
+    },
+    "south_storefront": {
+      "dist": 2.02,
+      "obj": "HERL_1957_Wings_Exterior",
+      "mat": "glass_clear"
+    }
+  },
+  "west_pipe_islands": [
+    {
+      "obj": "HERL_Floor1_Research_Labs",
+      "island": 58,
+      "mats": [
+        "pipe_red"
+      ],
+      "min": [
+        -647.62,
+        -489.06,
+        4.29
+      ],
+      "max": [
+        -647.48,
+        -456.8,
+        4.43
+      ]
+    },
+    {
+      "obj": "HERL_Floor1_Research_Labs",
+      "island": 59,
+      "mats": [
+        "pipe_blue"
+      ],
+      "min": [
+        -647.97,
+        -489.06,
+        4.29
+      ],
+      "max": [
+        -647.83,
+        -456.8,
+        4.43
+      ]
+    },
+    {
+      "obj": "HERL_Floor1_Research_Labs",
+      "island": 65,
+      "mats": [
+        "pipe_blue"
+      ],
+      "min": [
+        -647.97,
+        -456.8,
+        4.29
+      ],
+      "max": [
+        -647.83,
+        -456.4,
+        4.43
+      ]
+    }
+  ]
+}

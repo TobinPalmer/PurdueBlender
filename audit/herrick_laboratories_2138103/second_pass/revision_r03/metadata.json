@@ -1,0 +1,127 @@
+{
+  "asset_id": "herrick_laboratories_2138103",
+  "building_name": "Herrick Laboratories (Ray W. Herrick Laboratories / Herrick Acoustics)",
+  "campus_code": "HERL",
+  "building_number": "1077",
+  "source_feature_id": 246,
+  "revision": "revision_r03",
+  "resolves_review": "review_r02",
+  "findings_resolved": [
+    "R02-F01",
+    "R02-F02"
+  ],
+  "blend_path": "modular/buildings/herrick_laboratories_2138103.blend",
+  "blend_bytes": 8637811,
+  "sha256": "db26d9121879ab376ae048d0f67ae6ad7e386fb7f20c36e0615492db0a0bca09",
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES",
+  "render_device": "METAL_GPU",
+  "resolution": [
+    1280,
+    800
+  ],
+  "samples": 24,
+  "view_count": 31,
+  "stale_renders": 0,
+  "views": [
+    "cut_01_floor1_complex.png",
+    "cut_02_floor2_hayloft.png",
+    "ext_01_north_courtyard_hero.png",
+    "ext_02_portico_hayhood_cupola.png",
+    "ext_02b_portico_arch_letters_closeup.png",
+    "ext_03_ne_courtyard_colonnade_east.png",
+    "ext_04_nw_courtyard_colonnade_west.png",
+    "ext_05_nw_elevated_aerial.png",
+    "ext_06_west_elevation_10bays.png",
+    "ext_07_sw_south_reverb_skylight.png",
+    "ext_08_se_south_plaque_reverb.png",
+    "ext_09_east_vestibule_rtus.png",
+    "ext_10_top_down_roof_plan.png",
+    "int_01_f1_lobby_crest_desk.png",
+    "int_02_f1_lobby_lounge_stair.png",
+    "int_03_f1_conference_room.png",
+    "int_04_f1_west_faculty_office.png",
+    "int_05_f1_ada_restroom.png",
+    "int_05b_f1_ada_vanity.png",
+    "int_06_f1_west_psychrometric_lab.png",
+    "int_07_f1_west_calorimeter_gantry.png",
+    "int_08_f1_east_anechoic_wedge_chamber.png",
+    "int_09_f1_east_control_room_window.png",
+    "int_10_f1_east_vibration_lab.png",
+    "int_11_f1_sw_skylit_machine_shop.png",
+    "int_12_f1_se_skylit_chiller_lab.png",
+    "int_13_f1_south_reverb_chamber.png",
+    "int_14_f2_hayloft_lounge_stair.png",
+    "int_14b_f2_hayhood_seal_probe.png",
+    "int_15_f2_hayloft_grad_offices.png",
+    "int_16_f1_central_corridor_vitrines.png"
+  ],
+  "forensic_summary": {
+    "meshes": 8,
+    "lights": 28,
+    "total_polys": 63399,
+    "materials": 80,
+    "images": 30,
+    "bounds_world": {
+      "x": [
+        -651.825,
+        -573.23
+      ],
+      "y": [
+        -536.265,
+        -452.47
+      ],
+      "z": [
+        0.0,
+        14.55
+      ]
+    },
+    "z_ge_0_ok": true,
+    "sat_aabb_2d_4mm": 0,
+    "sat_aabb_2d_6mm": 0,
+    "bfs_floating_exact_18mm": 0,
+    "bfs_floating_exact_25mm": 0,
+    "island_count": 6836,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_shells": 0,
+    "sky_leaks_total": 0,
+    "sky_leaks_by_probe": {
+      "f2_hayloft_lounge_center": 0,
+      "f2_hayloft_lounge_east_gap": 0,
+      "f2_hayloft_lounge_west_gap": 0,
+      "f2_west_hall": 0,
+      "f2_east_hall": 0,
+      "f2_south_hall": 0,
+      "f1_lobby": 0,
+      "f1_reverb_chamber": 0
+    },
+    "east_vestibule_rays": {
+      "west_to_wing": {
+        "hit_dist": 20.08,
+        "hit_mat": "cmu_white",
+        "hit_obj": "HERL_1957_Wings_Exterior"
+      },
+      "south_out": {
+        "hit_dist": 1.99,
+        "hit_mat": "silver_alum",
+        "hit_obj": "HERL_1957_Wings_Exterior"
+      },
+      "east_window": {
+        "hit_dist": 1.8,
+        "hit_mat": "glass_clear",
+        "hit_obj": "HERL_1957_Wings_Exterior"
+      }
+    },
+    "unpacked_images": 0,
+    "bad_image_paths": 0,
+    "flat_2node_mats": 0,
+    "tex_wave_wood": 0,
+    "obj_tex_brick": 0,
+    "visible_area_lights": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "unparented_objects": 0
+  },
+  "generated_utc": "2026-12-10T10:13:44Z"
+}

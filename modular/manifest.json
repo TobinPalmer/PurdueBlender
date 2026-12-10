@@ -25746,44 +25746,80 @@
       "independent_grade_file": "../audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json"
     },
     {
-      "id": "massing_herrick_laboratories_2138103",
-      "kind": "massing",
-      "file": "buildings/massing_herrick_laboratories_2138103.blend",
-      "collection": "Asset_massing_herrick_laboratories_2138103",
-      "scene": "Building_massing_herrick_laboratories_2138103",
+      "id": "herrick_laboratories_2138103",
+      "kind": "detailed_world",
+      "file": "buildings/herrick_laboratories_2138103.blend",
+      "collection": "Asset_herrick_laboratories_2138103",
+      "scene": "Building_herrick_laboratories_2138103",
       "objects": [
-        "Herrick Laboratories"
+        "AssetRoot_herrick_laboratories_2138103",
+        "HERL_1957_Wings_Exterior",
+        "HERL_1919_Barn_Exterior",
+        "HERL_South_Labs_Exterior",
+        "HERL_Interior_Structure",
+        "HERL_Floor1_Barn_Interiors",
+        "HERL_Floor1_Research_Labs",
+        "HERL_Floor2_HayLoft",
+        "L_1F_Lobby_N",
+        "L_1F_Lobby_E",
+        "L_1F_Stairwell",
+        "L_1F_WestOff_N",
+        "L_1F_WestOff_S",
+        "L_1F_Conference",
+        "L_1F_Restroom_M",
+        "L_1F_Restroom_W",
+        "L_1F_Corridor_S",
+        "L_1F_WestLab_N",
+        "L_1F_WestLab_Mid",
+        "L_1F_WestLab_S",
+        "L_1F_Anechoic",
+        "L_1F_ControlRm",
+        "L_1F_VibLab",
+        "L_1F_SW_Shop",
+        "L_1F_SE_Chiller",
+        "L_1F_Reverb_Main",
+        "L_2F_HayLounge",
+        "L_2F_WestHall",
+        "L_2F_EastHall",
+        "L_2F_SouthHall",
+        "L_2F_WestOff_N",
+        "L_2F_WestOff_S",
+        "L_2F_EastOff_N",
+        "L_2F_EastOff_S",
+        "L_2F_SouthOff_W",
+        "L_2F_SouthOff_E",
+        "HERL_Interior_Luminaires"
       ],
-      "object_count": 1,
+      "object_count": 37,
       "bounds_world_m": [
         [
-          -652.0380249023438,
-          -573.48095703125
+          -651.825012,
+          -573.22998
         ],
         [
-          -536.515625,
-          -452.4864196777344
+          -536.265015,
+          -452.470001
         ],
         [
           0.0,
-          10.949999809265137
+          14.55
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -652.0380249023438,
-          -573.48095703125
+          -651.825012,
+          -573.22998
         ],
         [
-          -536.515625,
-          -452.4864196777344
+          -536.265015,
+          -452.470001
         ],
         [
           0.0,
-          10.949999809265137
+          14.55
         ]
       ],
-      "accuracy_status": "independently graded 8.4/10; Purdue GIS FID 246 (HERL/Herrick Acoustics) footprint matches shell within 0.0000363 m and identity is distinguished from Ray W. Herrick Labs/HLAB FID 878. Heights and courtyard facade details are estimated; GIS Shape__Area conflicts with transformed ring area by a factor of 1.73 and remains unresolved. See ../audit/massing_herrick_laboratories_2138103/independent_grade/r2/result.json.",
+      "accuracy_status": "independently certified 10.0/10.0 exterior + 10.0/10.0 interior (second-pass revision_r03, Tobin Mac); massing_ prefix stripped; Purdue GIS FID 246 (HERL) campus-world coordinates preserved",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -25802,7 +25838,9 @@
       "official_feature_ids": [
         246
       ],
-      "official_code": "HERL"
+      "official_code": "HERL",
+      "asset_sha256": "a9f8f4a014bd5ce8df9ff4cb926d22694a6b1bb41849faed18fc3baaad055819",
+      "independent_grade_file": "../audit/herrick_laboratories_2138103/second_pass/review_r03/result.json"
     },
     {
       "id": "hi_vine_dbdf0c5",
