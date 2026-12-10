@@ -1,0 +1,204 @@
+{
+  "building_id": "ray_w_herrick_laboratories",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/ray_w_herrick_laboratories.blend",
+  "asset_sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
+  "file_size_bytes": 2550121,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Scene",
+    "sole_collection_ok": true,
+    "subcollections": [
+      "HLAB_Exterior_Shell",
+      "HLAB_Exterior_Glazing",
+      "HLAB_Exterior_Roof",
+      "HLAB_Interior_Structure",
+      "HLAB_Interior_Furniture",
+      "HLAB_Interior_Lighting"
+    ],
+    "root_name": "AssetRoot_ray_w_herrick_laboratories",
+    "root_ok": true,
+    "object_count": 56,
+    "mesh_count": 26,
+    "light_count": 29,
+    "total_verts": 86236,
+    "total_polys": 85749,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "massing_datablocks": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "HLAB_Building_BMS",
+        "size": [
+          512,
+          320
+        ],
+        "filepath": "//textures/HLAB_Building_BMS.png",
+        "packed_filepaths": [
+          "//textures/HLAB_Building_BMS.png"
+        ]
+      },
+      {
+        "name": "HLAB_CAD_Screen",
+        "size": [
+          512,
+          320
+        ],
+        "filepath": "//textures/HLAB_CAD_Screen.png",
+        "packed_filepaths": [
+          "//textures/HLAB_CAD_Screen.png"
+        ]
+      },
+      {
+        "name": "HLAB_DAQ_Screen",
+        "size": [
+          512,
+          320
+        ],
+        "filepath": "//textures/HLAB_DAQ_Screen.png",
+        "packed_filepaths": [
+          "//textures/HLAB_DAQ_Screen.png"
+        ]
+      },
+      {
+        "name": "HLAB_Exterior_Plaque",
+        "size": [
+          640,
+          256
+        ],
+        "filepath": "//textures/HLAB_Exterior_Plaque.png",
+        "packed_filepaths": [
+          "//textures/HLAB_Exterior_Plaque.png"
+        ]
+      },
+      {
+        "name": "HLAB_Sign_Main",
+        "size": [
+          1024,
+          240
+        ],
+        "filepath": "//textures/HLAB_Sign_Main.png",
+        "packed_filepaths": [
+          "//textures/HLAB_Sign_Main.png"
+        ]
+      },
+      {
+        "name": "HLAB_Whiteboard",
+        "size": [
+          560,
+          320
+        ],
+        "filepath": "//textures/HLAB_Whiteboard.png",
+        "packed_filepaths": [
+          "//textures/HLAB_Whiteboard.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -23.16,
+      23.16
+    ],
+    "y": [
+      -39.03,
+      39.03
+    ],
+    "z": [
+      0.0,
+      16.67
+    ],
+    "size": [
+      46.32,
+      78.06,
+      16.67
+    ]
+  },
+  "materials": {
+    "total_materials": 48,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 37,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 149384,
+    "4mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 46654,
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 46997,
+      "samples": []
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 5772,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 5772,
+      "grounded_count": 5772,
+      "floating_count": 0,
+      "samples": []
+    },
+    "18mm_ground_25mm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.025,
+      "total_islands": 5772,
+      "grounded_count": 5772,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_25mm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.025,
+      "total_islands": 5772,
+      "grounded_count": 5772,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "HLAB_BMS_Screen_Mat",
+      "HLAB_CAD_Screen_Mat",
+      "HLAB_DAQ_Screen_Mat",
+      "HLAB_Plaque_Mat",
+      "HLAB_Sign_Main_Mat",
+      "HLAB_Whiteboard_Mat"
+    ],
+    "total_image_textured_faces": 1014,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_stair_headroom": {
+    "HLAB_Int_Stairs_Elevators": {
+      "total_treads_checked": 123,
+      "blocked_lt_205cm": 0,
+      "samples": []
+    }
+  },
+  "forensic_exhaust_led_collisions": {
+    "pipes_found": 54,
+    "leds_found": 16,
+    "collisions": []
+  }
+}

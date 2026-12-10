@@ -115,3 +115,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Gamma Phi Beta Sorority — Delta Iota Chapter (810 David Ross Rd.) | `gamma_phi_beta` | `revision_r02` | 12 |
 | Henni's Hair Shop (121 Northwestern Ave.) | `henni_s_hair_shop_57f732b` | `revision_r02` | 12 |
 | Purdue Drug Discovery Facility (DRUG, 720 Clinic Dr.) | `purdue_drug_discovery_facility_fc72a4a` | `revision_r02` | 12 |
+| Ray W. Herrick Laboratories (HLAB, 177 S. Russell St.) | `ray_w_herrick_laboratories` | `revision_r02` | 12 |

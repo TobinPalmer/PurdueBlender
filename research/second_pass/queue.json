@@ -6808,8 +6808,8 @@
     {
       "name": "Ray W. Herrick Laboratories",
       "asset": "modular/buildings/ray_w_herrick_laboratories.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/ray_w_herrick_refine/independent_grade_r2.md)",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/ray_w_herrick_laboratories/)",
       "status": "Finished",
       "building_id": "ray_w_herrick_laboratories",
       "old_rank": 110,
@@ -6850,8 +6850,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/ray_w_herrick_laboratories/README.md",
       "rank": 138
     },
     {
