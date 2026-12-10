@@ -234,7 +234,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 | Pi Kappa Alpha (Pike) | [massing_house_301841252_e4f8f05.blend](buildings/massing_house_301841252_e4f8f05.blend) | 608 |
 | Pi Kappa Phi (Omega) | [pi_kappa_phi_50e4645.blend](buildings/pi_kappa_phi_50e4645.blend) | 239 |
 | Phi Kappa Sigma | [phi_kappa_sigma_fid829.blend](buildings/phi_kappa_sigma_fid829.blend) | 69 |
-| Phi Kappa Psi / Indiana Delta ([8.5/10](../audit/phi_kappa_psi_fid856/independent_grade_goal_r2/result.json); integrated, FID 856 crosswalk verified) | [phi_kappa_psi_fid856.blend](buildings/phi_kappa_psi_fid856.blend) | 969 |
+| Phi Kappa Psi / Indiana Delta (FID 856, 10.0/10.0 ext+int) | [phi_kappa_psi_fid856.blend](buildings/phi_kappa_psi_fid856.blend) | 34 |
 | Phi Kappa Tau | [massing_phi_kappa_tau_139b9d7.blend](buildings/massing_phi_kappa_tau_139b9d7.blend) | 1 |
 | Purdue Police Department (TERY) | [massing_purdue_police_department_19f467e.blend](buildings/massing_purdue_police_department_19f467e.blend) | 1 |
 | Purdue University Daniel Turf Center | [massing_purdue_university_daniel_turf_center_e69b7da.blend](buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | 1 |

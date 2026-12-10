@@ -125,3 +125,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Veterinary Pathology Building (VPTH, 725 Harrison St) | `veterinary_pathology_building_48b5a5b` | `revision_r02` | 12 |
 | Drew and Brittany Brees Student-Athlete Academic Center + Holloway Gymnasium (BRES, 1000 N. John R. Wooden Dr) | `brees_student_athletic_academic_center` | `revision_r02` | 12 |
 | Bill and Sally Hanley Hall (HNLY, 1202 Mitch Daniels Blvd) | `hanley_hall_c8a4551` | `revision_r02` | 12 |
+| Phi Kappa Psi / Indiana Delta (1307 Tower Drive) | `phi_kappa_psi_fid856` | `revision_r02` | 12 |

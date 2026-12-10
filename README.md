@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **172 / 232 buildings verified 10/10 (60 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **40 / 48** (8 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **173 / 232 buildings verified 10/10 (59 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **41 / 48** (7 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **40** | **8** | 83.3% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **41** | **7** | 85.4% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **172** | **60** | **74.1%** |
+| **All campus buildings** | **232** | **173** | **59** | **74.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -149,7 +149,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | **[10.0/10 (r02)](audit/alpha_chi_rho_0cb591a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_rho_0cb591a/) |
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [9.0/10 ext · 7.5/10 int (r01)](audit/massing_house_301841252_e4f8f05/second_pass/review_r01/result.json) |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | **[10.0/10 (r02)](audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/farmhouse_fraternity_purdue_chapter_0b8908b/) |
-| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.85/10 ext · 9.25/10 int (r01)](audit/winifred_parker_hall/second_pass/review_r01/result.json) |
+| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [7.3/10 ext · 8.6/10 int (r02)](audit/winifred_parker_hall/second_pass/review_r02/result.json) |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | **[10.0/10 (r02)](audit/lyles_porter_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lyles_porter_hall/) |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | Remaining |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/young_hall_yong_cae1b95.blend) | Tobin | **[10.0/10 (r02)](audit/young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/young_hall_yong_cae1b95/) |
@@ -257,7 +257,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841256_1cc7641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841256_1cc7641/) |
 | 216 | [Evans Scholars House](modular/buildings/house_301841610_b6ad6ed.blend) | Tobin Mac | **[10.0/10 (r02)](audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301841610_b6ad6ed/) |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | **[10.0/10 (r02)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_the_pete_dye_clubhouse_a3a9641/) |
-| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | [8.2/10 ext · 5.5/10 int (r01)](audit/phi_kappa_psi_fid856/second_pass/review_r01/result.json) |
+| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | **[10.0/10 (r02)](audit/phi_kappa_psi_fid856/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_kappa_psi_fid856/) |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/) |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | [7.6/10 ext · 5.4/10 int (r01)](audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json) |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841332_9b3bd1f/) |
@@ -269,7 +269,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | **[10.0/10 (r02)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_provenance_apartments_005_960f6b0/) |
 | 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | In progress |
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | **[10.0/10 (r02)](audit/massing_west_lafayette_intermediate_school_d72f0fa/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_west_lafayette_intermediate_school_d72f0fa/) |
-| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | Remaining |
+| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | In progress |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | **[10.0/10 (r02)](audit/massing_horizon_bank_debc8f2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_horizon_bank_debc8f2/) |
 | 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | [8.35/10 ext (front_r05)](audit/felix_haas_hall/second_pass/review_r05/result.json) |
 <!-- building-upgrades-table:end -->

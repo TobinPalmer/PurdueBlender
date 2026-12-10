@@ -10727,9 +10727,9 @@
     {
       "name": "Phi Kappa Psi / Indiana Delta",
       "asset": "modular/buildings/phi_kappa_psi_fid856.blend",
-      "grade": 8.5,
-      "grade_cell": "[8.5/10](audit/phi_kappa_psi_fid856/independent_grade_goal_r2/result.json)",
-      "status": "Finished; exact FID 856 structural outline; GIS address and current chapter identity crosswalk resolved; master fresh-open verified; roof height and schematic interior remain estimated",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/phi_kappa_psi_fid856/second_pass/review_r02/result.json)",
+      "status": "Finished",
       "building_id": "phi_kappa_psi_fid856",
       "old_rank": 180,
       "old_grade": 8.5,
@@ -10767,8 +10767,8 @@
       "prominence_points": 5.0,
       "grade_points": 7.3684210526315805,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/phi_kappa_psi_fid856/README.md",
       "rank": 218
     },
     {
