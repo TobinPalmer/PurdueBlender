@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **154 / 232 buildings verified 10/10 (78 remaining).** Tobin: **120 / 143** (23 remaining, incl. user-handled R1 WALC). Tobin Mac: **30 / 48** (18 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **155 / 232 buildings verified 10/10 (77 remaining).** Tobin: **121 / 143** (22 remaining, incl. user-handled R1 WALC). Tobin Mac: **30 / 48** (18 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **120** | **23** | 83.9% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **30** | **18** | 62.5% |
-| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **154** | **78** | **66.4%** |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **121** | **22** | 84.6% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **30** | **18** | 62.5% |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **155** | **77** | **66.8%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -133,7 +133,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | **[10.0/10 (r02)](audit/black_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/black_cultural_center/) |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | [9.0/10 ext · 7.65/10 int (r01)](audit/massing_house_301840871_5d1bc06/second_pass/review_r01/result.json) |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | **[10.0/10 (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/) |
-| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | [9.75/10 ext · 8.85/10 int (r01)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r01/result.json) |
+| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | **[10.0/10 (r02)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_south_c663781/) |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/baptist_student_foundation_c3d8114/) |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | In progress |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | **[10.0/10 (r02)](audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/cary_quadrangle_south_cqs_7ee2283/) |
