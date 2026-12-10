@@ -1,0 +1,180 @@
+{
+  "building_id": "massing_house_301836568_0fbca0e",
+  "building_name": "Sigma Pi Fraternity — Eta Chapter (130 N. Russell St.)",
+  "rank": 86,
+  "round": "r01",
+  "reviewer": "verifier-2",
+  "reviewed_at_utc": "2026-12-10T03:18:00Z",
+  "score": 8.3,
+  "exterior_score": 9.2,
+  "interior_score": 8.3,
+  "accepted": false,
+  "overall_accepted": false,
+  "asset_path": "modular/buildings/massing_house_301836568_0fbca0e.blend",
+  "asset_sha256": "5c7b57ce074c9a525f728886df09b5042758653054e6a7d8d30ef699d8b5b2f1",
+  "asset_bytes": 1977707,
+  "criteria": {
+    "massing_and_proportions": 10.0,
+    "facade_and_fenestration": 9.3,
+    "roof_and_skyline": 9.3,
+    "materials_and_textures": 8.5,
+    "signage_and_branding": 9.2,
+    "site_and_entries": 9.0,
+    "lighting_and_presentation": 9.4
+  },
+  "interior": {
+    "score": 8.3,
+    "layout_and_circulation": 8.8,
+    "architectural_enclosure": 7.8,
+    "furniture_and_props": 8.0,
+    "materials_and_lighting": 8.4,
+    "exterior_interior_coherence": 8.8
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 22.09,
+    "max_render_dt_sec": 389.03,
+    "manifest_collection_and_root_exact": true,
+    "zero_neighbor_collisions": true,
+    "leaked_objects_zero": true,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "packed_images_count": 18,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 20,
+    "sat_inter_overlaps": 0,
+    "sat_intra_overlaps": 0,
+    "blocked_exterior_glazing": 0,
+    "total_glazing_panes": 141,
+    "nan_verts": 0,
+    "footprint_orientation_scale_verified": true,
+    "all_gates_pass": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "scope": "exterior",
+      "severity": "moderate",
+      "views": [
+        "01_ext_hero_west_russell.png",
+        "02_ext_nw_russell_4th_gsv.png",
+        "03_ext_sw_catslide_gsv.png",
+        "04_ext_north_volleyball.png",
+        "05_ext_ne_chimney_kitchen.png",
+        "06_ext_se_solarium_east.png",
+        "07_ext_aerial_sw.png",
+        "09_ext_closeup_catslide_badge.png",
+        "10_ext_closeup_nw_monument_bench.png"
+      ],
+      "summary": "Flip reversed North/back-face US flag canton, tighten oversized brick & polka-dot fieldstone textures, add trim/windows to blank South dormers, add stoop/steps & handle to floating NE service door, and clean minor SE notch slab slivers.",
+      "details": [
+        "Flip the North/back-face UV of the US flag so the blue star canton attaches cleanly to the flagpole hoist on both sides (currently on the fly end in 02_ext and 04_ext).",
+        "Scale running-bond brick UV ~2x tighter & slightly deepen the dark chocolate-plum brick tone to match gsv_01, and replace the spotted oval pebble/polka-dot fieldstone texture with irregular angular dark-mortar rustic fieldstone (also upgrading the 1F Great Hall hearth in 12_int).",
+        "Add dark-brown half-timbering + small dormer window trim to the 2 blank white South roof dormer gable triangles (03_ext, 07_ext), and add vertical half-timber accent trim across the blank 3F panel above the middle West red door (01_ext).",
+        "Add concrete service steps/stoop + door handle + header trim under the NE 1-story kitchen wing service door (05_ext), and trim the 2 tiny white floor-slab slivers peeking along the SE inner wall notch above the Solarium (06_ext)."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "scope": "interior",
+      "severity": "critical",
+      "views": [
+        "15_int_f1_commercial_kitchen.png",
+        "17_int_f1_ada_restroom.png",
+        "18_int_f2_study_lounge.png",
+        "20_int_f2_corridor.png"
+      ],
+      "summary": "Seal floor-to-ceiling vertical wall gaps in 2F Study Lounge & 2F Corridor, cover raw exterior brick edge & perimeter seams in Commercial Kitchen, and seal thin light slit in 1F ADA Restroom.",
+      "details": [
+        "Seal the ~20 cm wide vertical open wall-corner gap beside the back doorway in 18_int_f2_study_lounge.png.",
+        "Seal the dark vertical wall-panel slit and upper ceiling seam on the right corridor wall in 20_int_f2_corridor.png.",
+        "Cover the raw exterior red brick edge visible on the far-left wall of 15_int_f1_commercial_kitchen.png, seal the dark floor/ceiling seams along the back subway-tile wall, and close the open slot beneath the stainless wash sink front.",
+        "Seal the thin white light-leak slit at the lower-left wall-floor corner seam in 17_int_f1_ada_restroom.png."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "scope": "interior",
+      "severity": "moderate",
+      "views": [
+        "11_int_f1_foyer_heritage_stair.png",
+        "12_int_f1_greathall_fireplace.png",
+        "13_int_f1_greathall_billiards.png",
+        "14_int_f1_formal_dining_hall.png",
+        "16_int_f1_library_study.png",
+        "18_int_f2_study_lounge.png",
+        "19_int_f2_chapter_suite_nw.png",
+        "20_int_f2_corridor.png",
+        "21_int_f3_ritual_chapter_hall.png",
+        "22_int_f3_dormer_suite.png"
+      ],
+      "summary": "Richly furnish sparse 2F/3F dorm suites (empty blue-rug foregrounds) and add continuous wood baseboards across interior rooms.",
+      "details": [
+        "Populate 19_int_f2_chapter_suite_nw.png and 22_int_f3_dormer_suite.png so the foreground isn't an empty blue rug: place study desk + chair + open laptop + desk lamp cleanly in frame, add bedside lamp & drawer pull on nightstand, door pulls on wardrobe, bookshelf/dresser, and framed Purdue / Sigma Pi wall art.",
+        "Add continuous walnut/oak baseboards along interior drywall walls across 11_int..14_int, 16_int, and 18_int..22_int."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "scope": "interior",
+      "severity": "minor",
+      "views": [
+        "11_int_f1_foyer_heritage_stair.png",
+        "13_int_f1_greathall_billiards.png",
+        "15_int_f1_commercial_kitchen.png",
+        "16_int_f1_library_study.png",
+        "21_int_f3_ritual_chapter_hall.png"
+      ],
+      "summary": "Polish key interior hero props (trophy cabinet, billiards balls/cue rack, kitchen prep island, library table props, ritual lectern).",
+      "details": [
+        "Sculpt varied stepped-plinth chapter trophies & add framed memorabilia on the empty top shelf of the 1F Foyer trophy cabinet (11_int).",
+        "Upgrade billiards balls in 13_int to smooth spheres w/ dark corner pockets and add a wall-mounted cue stick rack.",
+        "Dress the bare stainless prep island in 15_int with an oak cutting board, stockpot & bowls; add laptops/open books on the 1F Library table + framed art on its left wall (16_int); add Shaker front panel & gold trim band to the 3F Ritual Hall lectern (21_int)."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/01_ext_hero_west_russell.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/02_ext_nw_russell_4th_gsv.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/03_ext_sw_catslide_gsv.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/04_ext_north_volleyball.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/05_ext_ne_chimney_kitchen.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/06_ext_se_solarium_east.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/07_ext_aerial_sw.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/08_ext_aerial_ne.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/09_ext_closeup_catslide_badge.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/10_ext_closeup_nw_monument_bench.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/11_int_f1_foyer_heritage_stair.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/12_int_f1_greathall_fireplace.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/13_int_f1_greathall_billiards.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/14_int_f1_formal_dining_hall.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/15_int_f1_commercial_kitchen.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/16_int_f1_library_study.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/17_int_f1_ada_restroom.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/18_int_f2_study_lounge.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/19_int_f2_chapter_suite_nw.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/20_int_f2_corridor.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/21_int_f3_ritual_chapter_hall.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/22_int_f3_dormer_suite.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/23_cutaway_f1_plan.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/24_cutaway_f2_plan.png",
+    "audit/massing_house_301836568_0fbca0e/second_pass/r01/25_cutaway_iso_3floor.png"
+  ],
+  "evidence": {
+    "fresh_open_check": "audit/massing_house_301836568_0fbca0e/second_pass/r01/fresh_open_check.json",
+    "shell_bounds_world": {
+      "x": [-442.782, -419.164],
+      "y": [-180.128, -145.978],
+      "z": [-0.06, 13.25]
+    },
+    "reference_sources": [
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_01_west_russell_mid_2023-07.jpg",
+      "audit/massing_house_301836568_0fbca0e/second_pass/sources/gsv_06_west_russell_nw_2023-07.jpg"
+    ]
+  },
+  "recommended_gallery_renders": []
+}
