@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **152 / 232 buildings verified 10/10 (80 remaining).** Tobin: **120 / 143** (23 remaining, incl. user-handled R1 WALC). Tobin Mac: **28 / 48** (20 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **153 / 232 buildings verified 10/10 (79 remaining).** Tobin: **120 / 143** (23 remaining, incl. user-handled R1 WALC). Tobin Mac: **29 / 48** (19 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **120** | **23** | 83.9% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **28** | **20** | 58.3% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **29** | **19** | 60.4% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **152** | **80** | **65.5%** |
+| **All campus buildings** | **232** | **153** | **79** | **65.9%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -175,7 +175,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | **[10.0/10 (r04)](audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/duhme_ophelia_residence_hall_1bb4e9c/) |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | [7.8/10 ext · 6.7/10 int (r01)](audit/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r01/result.json) |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/france_a_c_rdova_recreational_sports_center_ae69df0/) |
-| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin Mac | [8.9/10 ext · 7.5/10 int (r01)](audit/massing_henni_s_hair_shop_57f732b/second_pass/review_r01/result.json) |
+| 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | **[10.0/10 (r02)](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/henni_s_hair_shop_57f732b/) |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [8.4/10 ext · 6.6/10 int (r01)](audit/ray_w_herrick_laboratories/second_pass/review_r01/result.json) |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
@@ -429,7 +429,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | world | Pending | location proxy |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin | world | Pending | — |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | world | Pending | — |
-| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin | world | Pending | location proxy |
+| 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin | world | Pending | location proxy |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | local (`588.7, -56.9`) | Pending | location proxy |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin | local (`-532.0, -569.1`) | Pending | — |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | world | Pending | location proxy |

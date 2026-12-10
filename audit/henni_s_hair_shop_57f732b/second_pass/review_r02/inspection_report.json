@@ -1,0 +1,514 @@
+{
+  "building_id": "henni_s_hair_shop_57f732b",
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/henni_s_hair_shop_57f732b.blend",
+  "asset_bytes": 4326860,
+  "asset_sha256": "3fee19b4ee1f54e11769711baa72a2d167bddc8df62244bb4be391dfd8815f2f",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      462.0975,
+      475.7145
+    ],
+    "y": [
+      -309.9017,
+      -302.4826
+    ],
+    "z": [
+      0.0,
+      9.6384
+    ]
+  },
+  "contract": {
+    "scene": "Building_henni_s_hair_shop_57f732b",
+    "sole_collection": "Asset_henni_s_hair_shop_57f732b",
+    "root_ok": true,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "libs": 0,
+    "packed_imgs": 23,
+    "lights_count": 13,
+    "bad_lights": [],
+    "mesh_count": 9,
+    "total_verts": 24216
+  },
+  "materials_total": 61,
+  "sat": {
+    "triangles_tested": 42060,
+    "results": {
+      "4mm": {
+        "diff_mat": 18,
+        "cross_obj": 9,
+        "same_obj": 2,
+        "samples": [
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Trim_Windows",
+            "m1": "HENNI_Window_White",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 0.0,
+            "area_cm2": 0.15,
+            "uvz": [
+              0.009,
+              1.844,
+              6.55
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Trim_Windows",
+            "m1": "HENNI_Window_White",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 0.0,
+            "area_cm2": 0.15,
+            "uvz": [
+              0.027,
+              4.726,
+              5.2
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Ceramic_Tile",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.193,
+              3.517,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.208,
+              5.063,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.208,
+              5.063,
+              0.06
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Buff_Alley_Masonry",
+            "dist_mm": 0.0,
+            "area_cm2": 0.12,
+            "uvz": [
+              1.21,
+              5.657,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.48,
+            "uvz": [
+              6.4,
+              6.26,
+              0.0
+            ]
+          },
+          {
+            "cat": "same_obj",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.14,
+            "uvz": [
+              2.25,
+              4.551,
+              3.65
+            ]
+          },
+          {
+            "cat": "same_obj",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.14,
+            "uvz": [
+              2.25,
+              4.551,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Drywall_White",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Window_White",
+            "dist_mm": 0.0,
+            "area_cm2": 0.12,
+            "uvz": [
+              3.555,
+              1.053,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Drywall_White",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Window_White",
+            "dist_mm": 0.0,
+            "area_cm2": 0.27,
+            "uvz": [
+              3.6,
+              1.831,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Floor1_Salon_Furnishings",
+            "m1": "HENNI_Warm_Walnut",
+            "o2": "HENNI_Floor1_Salon_Furnishings",
+            "m2": "HENNI_Espresso_Wood",
+            "dist_mm": 0.0,
+            "area_cm2": 0.1,
+            "uvz": [
+              7.287,
+              3.086,
+              0.48
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Brick",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Brick",
+            "dist_mm": 0.0,
+            "area_cm2": 0.2,
+            "uvz": [
+              11.716,
+              1.282,
+              3.88
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Lap_Siding",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 2.0,
+            "area_cm2": 126.51,
+            "uvz": [
+              11.716,
+              1.542,
+              6.75
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Lap_Siding",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 2.0,
+            "area_cm2": 28.54,
+            "uvz": [
+              11.716,
+              1.542,
+              6.75
+            ]
+          }
+        ]
+      },
+      "6mm": {
+        "diff_mat": 18,
+        "cross_obj": 9,
+        "same_obj": 2,
+        "samples": [
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Trim_Windows",
+            "m1": "HENNI_Window_White",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 0.0,
+            "area_cm2": 0.15,
+            "uvz": [
+              0.009,
+              1.844,
+              6.55
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Trim_Windows",
+            "m1": "HENNI_Window_White",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 0.0,
+            "area_cm2": 0.15,
+            "uvz": [
+              0.027,
+              4.726,
+              5.2
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Ceramic_Tile",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.193,
+              3.517,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.208,
+              5.063,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.18,
+            "uvz": [
+              0.208,
+              5.063,
+              0.06
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Exterior_Shell",
+            "m2": "HENNI_Buff_Alley_Masonry",
+            "dist_mm": 0.0,
+            "area_cm2": 0.12,
+            "uvz": [
+              1.21,
+              5.657,
+              0.0
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Buff_Alley_Masonry",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.48,
+            "uvz": [
+              6.4,
+              6.26,
+              0.0
+            ]
+          },
+          {
+            "cat": "same_obj",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.14,
+            "uvz": [
+              2.25,
+              4.551,
+              3.65
+            ]
+          },
+          {
+            "cat": "same_obj",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Oak_Floor",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Oak_Floor",
+            "dist_mm": 0.0,
+            "area_cm2": 0.14,
+            "uvz": [
+              2.25,
+              4.551,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Drywall_White",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Window_White",
+            "dist_mm": 0.0,
+            "area_cm2": 0.12,
+            "uvz": [
+              3.555,
+              1.053,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Interior_Structure",
+            "m1": "HENNI_Drywall_White",
+            "o2": "HENNI_Interior_Structure",
+            "m2": "HENNI_Window_White",
+            "dist_mm": 0.0,
+            "area_cm2": 0.27,
+            "uvz": [
+              3.6,
+              1.831,
+              3.85
+            ]
+          },
+          {
+            "cat": "diff_mat",
+            "o1": "HENNI_Floor1_Salon_Furnishings",
+            "m1": "HENNI_Warm_Walnut",
+            "o2": "HENNI_Floor1_Salon_Furnishings",
+            "m2": "HENNI_Espresso_Wood",
+            "dist_mm": 0.0,
+            "area_cm2": 0.1,
+            "uvz": [
+              7.287,
+              3.086,
+              0.48
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Brick",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Brick",
+            "dist_mm": 0.0,
+            "area_cm2": 0.2,
+            "uvz": [
+              11.716,
+              1.282,
+              3.88
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Lap_Siding",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 2.0,
+            "area_cm2": 126.51,
+            "uvz": [
+              11.716,
+              1.542,
+              6.75
+            ]
+          },
+          {
+            "cat": "cross_obj",
+            "o1": "HENNI_Exterior_Shell",
+            "m1": "HENNI_Cream_Lap_Siding",
+            "o2": "HENNI_Exterior_Trim_Windows",
+            "m2": "HENNI_Cream_Lap_Siding",
+            "dist_mm": 2.0,
+            "area_cm2": 28.54,
+            "uvz": [
+              11.716,
+              1.542,
+              6.75
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "integrity_and_floating": {
+    "closed_total": 1589,
+    "inverted_total": 0,
+    "non_manifold_edges": 0,
+    "inverted_samples": [],
+    "total_components": 1589,
+    "grounded_components": 1589,
+    "floating_gt_18mm": 0,
+    "floating_samples": []
+  },
+  "forensic": {
+    "direct_sky_leaks_count": 0,
+    "direct_sky_leaks": [],
+    "flat_2node_materials": [],
+    "object_coord_texbrick": [],
+    "wave_wood_shaders": [],
+    "unpacked_imgs": [],
+    "tmp_image_paths": [],
+    "host_packed_paths": [],
+    "frosted_glass_materials": [
+      "HENNI_Frosted_Privacy_Glass"
+    ],
+    "r02_fix_verification": {
+      "f03_shampoo_min_u_vs_door_u198": 3.129,
+      "f03_clear_distance_m": 1.149,
+      "f04_stair_handrail_max_u": 5.448,
+      "f04_guardrail_max_u": 5.487,
+      "f04_bedroom_door_leaf_found": true,
+      "f05_f2_baseboard_segments": 10,
+      "f05_rear_grabbar_z": [
+        1.001,
+        1.039
+      ]
+    }
+  },
+  "elapsed_s": 6.9
+}

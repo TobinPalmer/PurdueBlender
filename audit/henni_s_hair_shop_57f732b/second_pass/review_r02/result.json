@@ -1,0 +1,161 @@
+{
+  "building_id": "henni_s_hair_shop_57f732b",
+  "rank": "R136",
+  "building_name": "Henni's Hair Shop",
+  "revision": "revision_r02",
+  "review_round": "review_r02",
+  "asset_path": "modular/buildings/henni_s_hair_shop_57f732b.blend",
+  "asset_bytes": 4326860,
+  "asset_sha256": "fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-10T04:15:34Z",
+  "blender_version": "5.3.1",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "criteria": {
+    "windows_openings": {
+      "score": 3.0,
+      "max": 3.0,
+      "notes": "Exact S04/S05 fenestration across all four walls: flush coplanar matte-black aluminum East storefront (2.30 m S bay, flush glass door + transom w/ crisp alpha-vinyl lettering, 2.00 m N bay w/ glowing neon OPEN oval & lower black service bands), 2.35 m North brick alley display window + single 2F North window, blank zero-lot-line South party wall, West rear openings w/ frosted 2F bath glazing, centered 3F East attic window, cut-through skylights, and crisp white vertical center mullions on both East 2F segmental-arched windows matching S05-B (resolving F02)."
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Museum-grade streetfront recreation of 121 Northwestern Ave: open-truss sloped black fabric awning exposing 7 cream steel triangular trusses & 6 drum soffit lights with complete right-reading valance text wrapping 2.35 m around the NE corner, double-sided backlit 'henni's / hairshop' blade sign with crimson bar/brackets/J-conduit at exact center-south position, red & amber Paul Mitchell 'the color' banners, protruding louvered white window AC unit on diagonal brackets, and classical boxed gable eave returns."
+    },
+    "proportions_roof_silhouette": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Exact OSM way/116427257 world footprint and 2018 3DEP LiDAR gable geometry (Z_eave=+7.384 m, Z_ridge=+9.22 m), 2 true cut-through curbed skylights, 3 ridge vent pipes, and 6 static box vents with lifted flashings (0 roof SAT overlaps, resolving F01) and seamless continuous shingle alignment."
+    },
+    "materials_color_depth": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "Continuous slope-aligned world UV projection eliminates all vertical shingle panel seams and skylight course jumps across both roof slopes (resolving F02); warm cream/buff running-bond masonry, dark charcoal rowlock sills, 5-in beveled cream lap siding, 61/61 non-flat PBR shaders, 0 Object-coord TexBrick, and 23/23 portable packed RGBA textures (0 host or /tmp paths)."
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max": 1.0,
+      "notes": "All four elevations, roof, awning soffit, signage, and interior-through-glazing sightlines align cleanly with 0 inverted shells, 0 non-manifold edges, 0 floating >18 mm, and 0 visible Z-fighting."
+    }
+  },
+  "interior_criteria": {
+    "layout_circulation_floorplan": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Faithful 1F Henni's Hairshop salon matching S06-A/B/C with shifted South shampoo stations delivering 1.15 m completely unobstructed ADA floor clearance in front of the SW restroom doorway (resolving F03), grounded NW walnut-and-steel staircase with clean Floor 2 landing, and complete vaulted skylit Floor 2 loft with swinging warm-walnut private SW bedroom door (resolving F04)."
+    },
+    "furnishings_fixtures_equipment": {
+      "score": 2.5,
+      "max": 2.5,
+      "notes": "Museum-grade salon & residential fixtures: 3 mahogany/black-leather waiting chairs + snake plant, stocked 4-tier Paul Mitchell wall & central kiosk, 6 backlit styling stations & smooth hydraulic chairs, hooded dryers, hollow black porcelain shampoo bowls, commercial 38 mm cylindrical stainless ADA grab bars on circular wall escutcheon flanges cleanly elevated to Z=1.00..1.04 m above the toilet tank lid (resolving F05), stainless ADA door kickplate, full 2F kitchen/bedroom/tiled bath, and upgraded contoured rounded-arm slate sofa, mustard club armchair, and upholstered dining chairs (resolving F05)."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Crisp honey-oak flooring, continuous espresso Floor 1 and satin-white Floor 2 perimeter baseboards (resolving F05), right-reading hanging price board & ADA plaque, 13/13 invisible Cycles AREA lights, 0 TEX_WAVE wood striping, and 23/23 packed RGBA graphics."
+    },
+    "zero_clipping_floating_integrity": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Sloped walnut stair handrail terminates cleanly into the East guardrail newel post (u=5.448 <= 5.487) with matte-black steel return bracket and zero overhanging spear or double balusters (resolving F04); 0/1,589 inverted closed shells, 0 non-manifold edges, 0/1,589 BFS floating >18 mm, 0 direct sky leaks, and 0 visible Z-fighting across all 31 exterior/interior renders."
+    },
+    "cutaway_room_visual_polish": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "All 25 builder revision_r02 renders and 6 independent Cycles verification probes confirm warm, cohesive, defect-free lighting, materiality, trim, circulation, and storytelling across both stories."
+    }
+  },
+  "gates": {
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "packed_textures_portable": true,
+    "invisible_area_lights": true,
+    "no_flat_2node_materials": true,
+    "no_object_coord_texbrick": true,
+    "no_wave_wood_shaders": true,
+    "frosted_bath_glass_present": true,
+    "roof_vent_sat_zero": true,
+    "zero_inverted_and_non_manifold": true,
+    "zero_floating_gt_18mm": true,
+    "zero_direct_sky_leaks": true,
+    "all_r01_findings_resolved": true
+  },
+  "evidence": {
+    "inspection_report": "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/inspection_report.json",
+    "sources_checked": [
+      "audit/henni_s_hair_shop_57f732b/second_pass/sources/s01..s08 (2018 3DEP LiDAR, IGIO 2005-2023 orthos, 2022/2025 storefront & interior photos)",
+      "research/second_pass/buildings/henni_s_hair_shop_57f732b/discrepancy_checklist.md & interior_layout.md"
+    ],
+    "resolved_prior_findings": [
+      "F01: Resolved \u2014 Roof vent flashing SAT overlap reduced to 0 (no roof overlaps in either BVH or AABB-sweep SAT).",
+      "F02: Resolved \u2014 Prominent 48 mm white vertical center mullions added to both East 2F arched windows matching S05-B; continuous slope-aligned world UV projection eliminates all vertical shingle panel seams & skylight course shifts.",
+      "F03: Resolved \u2014 South-wall shampoo stations shifted East leaving 1.15 m completely unobstructed ADA clearance in front of SW restroom door (+ stainless ADA kickplate).",
+      "F04: Resolved \u2014 Sloped walnut stair handrail terminates cleanly into East guardrail post (u=5.448 <= 5.487) w/ matte-black return bracket & 0 double balusters; swinging warm-walnut SW bedroom door leaf w/ levers installed.",
+      "F05: Resolved \u2014 Commercial 38 mm cylindrical stainless ADA grab bars on circular escutcheon flanges raised cleanly to Z=1.00..1.04 m above toilet tank; continuous satin-white Floor 2 perimeter baseboards added; F2 slate sofa, mustard club armchair & dining chairs refined with contoured beveled upholstery."
+    ],
+    "metrics": {
+      "mesh_count": 9,
+      "total_verts": 24216,
+      "triangles_tested": 42060,
+      "materials_total": 61,
+      "lights_count": 13,
+      "packed_imgs": 23,
+      "closed_shells": 1589,
+      "grounded_components": 1589,
+      "floating_gt_18mm": 0,
+      "r02_fix_verification": {
+        "f03_shampoo_min_u_vs_door_u198": 3.129,
+        "f03_clear_distance_m": 1.149,
+        "f04_stair_handrail_max_u": 5.448,
+        "f04_guardrail_max_u": 5.487,
+        "f04_bedroom_door_leaf_found": true,
+        "f05_f2_baseboard_segments": 10,
+        "f05_rear_grabbar_z": [
+          1.001,
+          1.039
+        ]
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_01_se_storefront_hero.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_02_ne_gable_blade_hero.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_06_west_rear_oblique.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_07_awning_truss_closeup.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_08_blade_arch_ac_closeup.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_09_aerial_topdown_roof.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_03_f1_salon_floor_west.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_05_f1_backwash_color_bar.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_06_f1_ada_restroom_door.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_07_f1_ada_restroom_inside.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_09_f2_stair_landing_rail.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_10_f2_east_living_office.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_11_f2_kitchen_dining_sky.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_12_f2_bedroom_and_bath.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/cut_01_floor1_salon.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/cut_02_floor2_loft.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_ext_01_east_2f_mullions.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_ext_02_roof_seamless_vents.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_int_01_f1_ada_door_clear.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_int_02_f1_ada_grabbars.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_int_03_f2_stair_handrail_fixed.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/renders/r02_v_int_04_f2_living_dining_door.png"
+  ],
+  "recommended_gallery_renders": [
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_02_ne_gable_blade_hero.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_07_awning_truss_closeup.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/ext_09_aerial_topdown_roof.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_03_f1_salon_floor_west.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/int_10_f2_east_living_office.png",
+    "audit/henni_s_hair_shop_57f732b/second_pass/revision_r02/cut_01_floor1_salon.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "pre_rename_asset_sha256": "3fee19b4ee1f54e11769711baa72a2d167bddc8df62244bb4be391dfd8815f2f",
+  "massing_prefix_removed": true
+}

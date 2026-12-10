@@ -25667,44 +25667,66 @@
       "master_visibility": "superseded by detailed heine_pharmacy"
     },
     {
-      "id": "massing_henni_s_hair_shop_57f732b",
-      "kind": "massing",
-      "file": "buildings/massing_henni_s_hair_shop_57f732b.blend",
-      "collection": "Asset_massing_henni_s_hair_shop_57f732b",
-      "scene": "Building_massing_henni_s_hair_shop_57f732b",
+      "id": "henni_s_hair_shop_57f732b",
+      "kind": "detailed_world",
+      "file": "buildings/henni_s_hair_shop_57f732b.blend",
+      "collection": "Asset_henni_s_hair_shop_57f732b",
+      "scene": "Building_henni_s_hair_shop_57f732b",
       "objects": [
-        "Henni's Hair Shop"
+        "AssetRoot_henni_s_hair_shop_57f732b",
+        "HENNI_Exterior_Shell",
+        "HENNI_Exterior_Trim_Windows",
+        "HENNI_Exterior_Glazing",
+        "HENNI_Roof_And_Fixtures",
+        "HENNI_Awning_And_Signage",
+        "HENNI_Interior_Structure",
+        "HENNI_Floor1_Salon_Furnishings",
+        "HENNI_Staircase_And_Guardrail",
+        "HENNI_Floor2_Loft_Furnishings",
+        "HENNI_Light_F1_Waiting",
+        "HENNI_Light_F1_Reception",
+        "HENNI_Light_F1_Salon_E",
+        "HENNI_Light_F1_Salon_W",
+        "HENNI_Light_F1_Wash",
+        "HENNI_Light_F1_ColorBar",
+        "HENNI_Light_F1_Restroom",
+        "HENNI_Light_F2_Living",
+        "HENNI_Light_F2_Office",
+        "HENNI_Light_F2_Kitchen",
+        "HENNI_Light_F2_Stair",
+        "HENNI_Light_F2_Bedroom",
+        "HENNI_Light_F2_Bath"
       ],
-      "object_count": 1,
+      "object_count": 23,
       "bounds_world_m": [
         [
-          462.2721252441406,
-          474.83099365234375
+          462.097473,
+          475.714508
         ],
         [
-          -310.07598876953125,
-          -302.95697021484375
+          -309.901672,
+          -302.482605
         ],
         [
           0.0,
-          8.380000114440918
+          9.638441
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          462.2721252441406,
-          474.83099365234375
+          462.097473,
+          475.714508
         ],
         [
-          -310.07598876953125,
-          -302.95697021484375
+          -309.901672,
+          -302.482605
         ],
         [
           0.0,
-          8.380000114440918
+          9.638441
         ]
       ],
-      "accuracy_status": "independently graded 8.2/10; the named OSM footprint matches the model to 0.000525 m and storefront photo/business address corroborate identity and facade. Two-level height is estimated at 8.38 m; roofline is hidden in the photo and OSM is not an authoritative wall survey. See ../audit/massing_henni_s_hair_shop_57f732b/independent_grade/r1/result.json.",
+      "accuracy_status": "second_pass_verified_10_of_10",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -25719,7 +25741,9 @@
           0.0,
           0.0
         ]
-      ]
+      ],
+      "independent_grade": 10.0,
+      "independent_grade_file": "../audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_herrick_laboratories_2138103",

@@ -6713,11 +6713,11 @@
     },
     {
       "name": "Henni's Hair Shop",
-      "asset": "modular/buildings/massing_henni_s_hair_shop_57f732b.blend",
-      "grade": 8.2,
-      "grade_cell": "[8.2/10](audit/massing_henni_s_hair_shop_57f732b/independent_grade/r1/result.json)",
+      "asset": "modular/buildings/henni_s_hair_shop_57f732b.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/henni_s_hair_shop_57f732b/)",
       "status": "Finished",
-      "building_id": "massing_henni_s_hair_shop_57f732b",
+      "building_id": "henni_s_hair_shop_57f732b",
       "old_rank": 215,
       "old_grade": 8.2,
       "importance": 1,
@@ -6754,8 +6754,8 @@
       "prominence_points": 0.0,
       "grade_points": 8.947368421052637,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/henni_s_hair_shop_57f732b/README.md",
       "rank": 136
     },
     {

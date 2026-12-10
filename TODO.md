@@ -188,3 +188,13 @@ Building-specific uncertainty and any remaining research or quality improvements
 - **Verified Asset SHA-256:** `b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94`
 - **Manifest Contract:** `id: "gamma_phi_beta"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-1030.3176174569167, 706.9364654213132]`), `scene: "Building_gamma_phi_beta"`, `collection: "Asset_gamma_phi_beta"`, `root: "AssetRoot_gamma_phi_beta"`, `object_count: 69`, local bounds `X=[-17.251398, 17.255207]`, `Y=[-21.053003, 21.785364]`, `Z=[-0.32, 12.58]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
 - **Master Integration Needed (Tobin only):** Re-link/refresh `Asset_gamma_phi_beta` in `purdue_campus_master.blend` at `Placement_gamma_phi_beta` (`(-1030.32, 706.94)` / Purdue GIS `FID 759` 810 David Ross Rd), verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R212.
+
+### R136 — Henni's Hair Shop (`henni_s_hair_shop_57f732b`, renamed from `massing_henni_s_hair_shop_57f732b`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json`](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/henni_s_hair_shop_57f732b/`](finished_buildings/henni_s_hair_shop_57f732b/) (12 renders)
+- **Asset Path:** [`modular/buildings/henni_s_hair_shop_57f732b.blend`](modular/buildings/henni_s_hair_shop_57f732b.blend)
+- **Verified Asset SHA-256 (post-rename / datablock cleanup):** `fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059` (pre-rename certified SHA-256: `3fee19b4ee1f54e11769711baa72a2d167bddc8df62244bb4be391dfd8815f2f`)
+- **Manifest Contract:** `id: "henni_s_hair_shop_57f732b"`, `kind: "detailed_world"` (campus world coordinates, identity transform `(0,0,0)` on OSM `way/116427257`), `scene: "Building_henni_s_hair_shop_57f732b"`, `collection: "Asset_henni_s_hair_shop_57f732b"`, `root: "AssetRoot_henni_s_hair_shop_57f732b"`, `object_count: 23`, world bounds `X=[462.097473, 475.714508]`, `Y=[-309.901672, -302.482605]`, `Z=[0.0, 9.638441]`, 23/23 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Replace superseded `Asset_massing_henni_s_hair_shop_57f732b` with `Asset_henni_s_hair_shop_57f732b` in `purdue_campus_master.blend` (world-coordinate identity placement at 121 Northwestern Ave), verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R136.

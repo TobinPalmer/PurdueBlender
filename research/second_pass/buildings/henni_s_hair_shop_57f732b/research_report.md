@@ -1,0 +1,34 @@
+STATUS: DONE_WITH_CONCERNS
+
+Changed:
+- research/second_pass/buildings/henni_s_hair_shop_57f732b/README.md: authored second-pass exterior dossier (identity & 2006-2025 chronology, verified OSM way/116427257 vs Parcel 79-07-19-286-008.000-026 & NAD83 datum offset reconciliation, 2018 3DEP QL2 LiDAR 29.2 deg gable roof plane fits & skylight/vent schedule, per-face/per-floor opening schedules for E1/E2/E0/E3, 3D profile depths, multi-view material calibration, exterior_only glazing/interior rules, and gap register G01-G03)
+- research/second_pass/buildings/henni_s_hair_shop_57f732b/coverage_matrix.md: created face-and-feature by source (S01-S10) verification matrix including exterior_only interior presence note
+- research/second_pass/buildings/henni_s_hair_shop_57f732b/viewpoint_log.json: logged 8 distinct real viewpoints (V01-V08) across 2023 Z20 3-inch orthophoto, 2018 3DEP QL2 LiDAR, 2005-2023 IGIO orthos (including 2013 3-inch slight-east oblique), 2025 official SE storefront close-up, 2022 NE street oblique, interior-out NE & West glazing views, and Wikimedia 100-block Northwestern Ave context
+- research/second_pass/buildings/henni_s_hair_shop_57f732b/discrepancy_checklist.md: ranked 11 concrete exterior and gate discrepancies between first-pass asset `4a8ed0c7bf99...` and verified real-building evidence
+- research/second_pass/buildings/henni_s_hair_shop_57f732b/research_report.md: recorded verified checks, unresolved gaps, out-of-scope exclusions, and modeling/manifest concerns
+- audit/henni_s_hair_shop_57f732b/second_pass/reference_index.json: indexed S01-S08 staged JPEGs and S09-S10 GIS/OSM vector sources with URLs, providers, licenses, dates, viewpoints, pixel dimensions, byte sizes, and SHA-256 hashes
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s01_esri_2023_z20_ortho_and_footprint_overlay.jpg: staged 2023-02-11 3-inch Esri Z20 orthophoto and OSM/Parcel/State-Footprint overlay plate
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s02_lidar_3dep_2018_dsm_and_sections.jpg: staged 2018 USGS/Indiana 3DEP QL2 LiDAR DSM heightmap, N-S/E-W roof cross-sections, and plane-fit summary plate
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s03_igio_multiyear_orthos_2005_2013_2018_2023.jpg: staged 4-epoch Indiana GIO orthophoto comparison (2005, 2013 3-in, 2018, 2023) and calibrated 2013 roof/gable coordinate grid
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s04_official_2025_se_oblique_storefront_closeup.jpg: staged downscaled official SE-to-NW neutral-daylight storefront photograph (`hennishairshop.com/assets/images/storefront.png`)
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s05_ne_oblique_2022_gable_sign_and_north_alley.jpg: staged 2022 NE-to-WSW street oblique and calibrated upper-gable / North-alley zooms
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s06_official_glazing_and_interior_context_sheet.jpg: staged official through-glazing views, archived 2011 West-wall view (`front2.gif`), and official brand wordmark
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s07_wikimedia_100block_northwestern_context.jpg: staged Wikimedia Commons `File:Westlafayette indiana.jpg` opposing 128-136 Northwestern Ave context photo
+- audit/henni_s_hair_shop_57f732b/second_pass/sources/s08_first_pass_baseline_and_discrepancy_plate.jpg: staged first-pass baseline render vs real opposing obliques comparison sheet
+
+Verified:
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\henni_s_hair_shop_57f732b\scratch\step11_photogrammetry_and_lidar_fit.py"` -> 2018 3DEP QL2 LiDAR (`n = 41,860` cropped pts): East sidewalk Class-2 ground `Z0 = 184.654 m` NAVD88 (`605.82 ftUS`, `n = 121`); North gable plane `29.45 deg` (`n = 95`, `RMSE = 0.070 m`), South gable plane `29.01 deg` (`n = 88`, `RMSE = 0.041 m`); level E-W shingle ridge `Z_ridge = +9.22 m`, outer boxed eaves `Z_eave = +7.42 m`; East awning `+2.97 m`, North return awning `+3.03 m`; datum shift `NAD83 - OSM = (+0.869 m, +0.169 m)`
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\henni_s_hair_shop_57f732b\scratch\step3_fetch_gis_and_orthos.py"` -> verified Tippecanoe/Indiana Parcel `79-07-19-286-008.000-026` (`121 NORTHWESTERN AVE`, DLGF Class `429`), neighbor split (`117` North across `1.45 m` alley; `123-127` South zero-lot-line), Indiana Footprint `OID 407796`, Esri Z20 (`SRC_DATE=20230211, SRC_RES=0.0762 m`), and IGIO `2005/2013/2018/2023` orthophotos
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\henni_s_hair_shop_57f732b\scratch\step13_build_sources_and_index.py"` -> generated `S01-S08` JPEGs (`177.9-485.1 KB`, all `<= 1600 px`) and `reference_index.json` with verified SHA-256 digests
+
+Unverified:
+- `G01` Exterior ground-level photograph of the landlocked West rear gable wall (`E3: P3_NW -> P0_SW`) — `1F` south-central window (`Win W1_SC`) and NW exit corridor are verified from inside by `S06-C` (`2011` `front2.gif`), roof peak/eaves and parcel-rear `1S` stair/vestibule (`+4.50 m`) are measured in `S01-S03`, while `2F` rear windows (`Win W2_1, W2_2`) remain labeled estimates
+- `G02` Exact early-20th-century construction year & Tippecanoe County Assessor sketch card — interactive CAMA card is session-gated and `IDNR_Historic_Structures` leaves `121 Northwestern Ave` unrated; zero geometric impact as plan, heights, pitch, and openings are measured in `S01-S06`
+- `G03` Internal muntin division of the small `0.60 x 0.80 m` centered 3F East attic gable window (`Win E3_Attic`) — outer white frame and position (`Z = +7.35..+8.15 m`) are resolved at `0.076 m/px` in `S03` (`2013` 3-inch aerial), cropped just above `S05`
+
+Skipped (out of scope):
+- Editing `modular/buildings/henni_s_hair_shop_57f732b.blend` or its builder, launching Blender, and authoring a separate `interior_layout.md` (`exterior_only` research-only assignment per `SESSION_2026-12-08.md` Section C and `AGENT_BRIEF.md` Section 1.6)
+
+Concerns:
+- **World-coordinate manifest contract (`no_footprint_regression`):** `manifest.json` specifies `placement_transform = "identity; object coordinates retained in campus world space"`. `AssetRoot` must sit at `(0, 0, 0)` while building vertices stay on `OSM way/116427257` (`X in [462.379, 474.219] m, Y in [-309.580, -303.017] m, Z >= 0.00 m`). Do not recenter geometry to `(0, 0)` and do not extrude the parcel-rear `~3.2 m` 1-story lean-to outside `way/116427257`; record the `(+0.869 m, +0.169 m)` NAD83-vs-OSM datum offset in `TODO_handoff.md` for Tobin's master check.
+- **First-pass mirrored side facade & flat roof:** Baseline `4a8ed0c7bf99...` mistook NE oblique `S05` for a SE view, placing side windows and a `11.9 m` awning on the zero-lot-line South party wall (`E0`) instead of the North alley (`E2`), and built a flat roof instead of the `29.2 deg` front gable (`Z_ridge = +9.22 m`).

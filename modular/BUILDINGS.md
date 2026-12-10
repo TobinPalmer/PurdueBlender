@@ -12,7 +12,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Hanley Hall | [massing_hanley_hall_c8a4551.blend](buildings/massing_hanley_hall_c8a4551.blend) | 1 |
 | Harrison Street Parking Garage | [harrison_street_parking_garage_823c7d2.blend](buildings/harrison_street_parking_garage_823c7d2.blend) | 549 |
 | Hawkins Hall | [hawkins_hall_282335f.blend](buildings/hawkins_hall_282335f.blend) | 7 |
-| Henni's Hair Shop | [massing_henni_s_hair_shop_57f732b.blend](buildings/massing_henni_s_hair_shop_57f732b.blend) | 1 |
+| Henni's Hair Shop (second-pass verified 10.0/10.0 ext+int) | [henni_s_hair_shop_57f732b.blend](buildings/henni_s_hair_shop_57f732b.blend) | 23 |
 | Herrick Laboratories (HERL) | [massing_herrick_laboratories_2138103.blend](buildings/massing_herrick_laboratories_2138103.blend) | 1 |
 | Hi Vine | [hi_vine_dbdf0c5.blend](buildings/hi_vine_dbdf0c5.blend) | 1 |
 | 3rd and West | [massing_3rd_and_west_ffa3d05.blend](buildings/massing_3rd_and_west_ffa3d05.blend) | 19 |
@@ -203,7 +203,7 @@ Harrison Street Parking Garage retains campus-world coordinates. Its 8.2/10 grad
 
 Hanley Hall retains campus-world coordinates. Its 8.1/10 grade supports Purdue GIS OBJECTID 310 wall shell and OSM roof/eave projection; source semantics are inferential. Roof dimensions and entrance side remain estimated. See [Hanley grade](../audit/massing_hanley_hall_c8a4551/independent_grader/r3/result.json).
 
-Henni's Hair Shop retains campus-world coordinates. Its 8.2/10 grade confirms the named OSM footprint and photo-supported two-level facade; 8.38 m height is estimated. See [Henni grade](../audit/massing_henni_s_hair_shop_57f732b/independent_grade/r1/result.json).
+Henni's Hair Shop retains campus-world coordinates (`detailed_world`). Second-pass verified 10.0/10.0 exterior + interior (`review_r02`, `massing_` prefix removed). See [Henni second-pass review](../audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json).
 
 Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreement between named OSM footprint and aerial; six-story interpretation and 19.7 m height are estimates. See [Hi Vine grade](../audit/hi_vine_dbdf0c5_independent_grade_r1/grade_result.json).
 
