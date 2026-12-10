@@ -1,0 +1,284 @@
+{
+  "building_id": "bechtel_innovation_design_center_bidc",
+  "building_name": "Bechtel Innovation Design Center (1090 W. Third St., Purdue BIDC, R84)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/bechtel_innovation_design_center_bidc.blend",
+  "asset_sha256": "695bd6c2d995564e87e1ae1814acb58b719d17f417ebd2e3a981b60aec1db70e",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T02:23:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.75,
+  "exterior_score": 9.65,
+  "interior_score": 8.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/145 blocked exterior glazing independently verified outward & inward; outward-slanted 2F South curtain wall w/ SW horizontal sun louvers, staggered West N. Russell St vertical slot windows + recessed 2F clerestory ribbon, SE 2-story flush corner glass tower, 3 tall East portrait windows, frosted restroom glazing, and North high-bay clerestory all match Shive-Hattery & GSV 1:1 with clear interior sightlines."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.45,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.05,
+          "reason": "ext_09_sw_canopy_closeup.png slightly clips the left edge of the SW corner pier graphic ('THIS IS A BOILER MAKER SPACE' cropped to 'IS A / LER / KER / ACE')."
+        }
+      ],
+      "notes": "Showstopping Shive-Hattery likeness: canted glass front, silver ACM portal frame, charcoal canopy w/ brushed-silver BECHTEL INNOVATION DESIGN CENTER lettering, SW glass vestibule, corrugated NW bike-rack screen, SE blue-light EMERGENCY kiosk, yellow hydrant, cast-iron Purdue streetlamps & pure-leaf street trees in grates."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.15,
+          "reason": "East, NE, and North brick parapet walls show raw red-brick texture on their horizontal top cap surfaces (ext_05_ne_aerial_oblique.png, ext_10_aerial_roof_esri.png, plan_03_section_oblique.png) instead of a continuous silver metal parapet coping cap matching the West/South ACM parapet."
+        }
+      ],
+      "notes": "Exact 24-vertex Purdue GIS FID 912 local footprint, 0 manifest neighbor collisions, and exact 2018 3DEP LiDAR roof elevations (white TPO deck, raised central atrium skylight monitor, NW corrugated penthouse, NE screened AHU plant & exhaust stacks)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.1,
+          "reason": "Sunlit North and NW brick facades (ext_06_north_highbay.png, ext_07_nw_russell_brick.png) read slightly pale salmon-pink compared to the richer warm Purdue red-brown brick in sv_05_nw_russell_north.jpg and ext_03."
+        }
+      ],
+      "notes": "Silver-gray ACM panels, charcoal entry canopy, corrugated metal screens, cast-stone planters, and warm red-brown shaded brick look crisp and realistic."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.95,
+      "deductions": [
+        {
+          "id": "EXT-R1-1",
+          "points": -0.05,
+          "reason": "Pan/pull ext_09 slightly left (~10%) so both THIS IS A BOILER MAKER SPACE and BECHTEL INNOVATION DESIGN CENTER frame uncropped."
+        }
+      ],
+      "notes": "All 25/25 renders strictly post-date the saved .blend (+43.7s to +134.8s, 0 stale) with verified disk SHA-256 and 0 leaked/bad objects."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 8.75,
+    "max_score": 10.0,
+    "accepted": false,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 2.45,
+        "deductions": [
+          {
+            "id": "INT-R1-1",
+            "points": -0.3,
+            "reason": "Five East-column rooms are completely walled off with zero doorways in the cutaways (plan_01_f1_cutaway.png, plan_02_f2_cutaway.png, plan_03_section_oblique.png): Floor 1 Conference 122 & ADA Restroom 130/132, and Floor 2 PESC Collaboration Suite 241, 2F ADA Restroom 230/232 & Operations Office 222."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.15,
+            "reason": "A brushed-silver vertical balustrade post on the diagonal atrium staircase protrudes ~25 cm below the underside of the black stair stringer into mid-air (int_03_f1_ops_desk_stair.png upper-center)."
+          },
+          {
+            "id": "INT-R1-1",
+            "points": -0.1,
+            "reason": "A crisp dark vertical drywall seam line and ceiling-corner dark gap appear along the right wall and upper corner of Room 221 Design Studio Cafe (int_11_f2_cafe_ops_221.png)."
+          }
+        ],
+        "notes": "Outstanding 2-level BIDC program fidelity matching the published floor plans and Shive-Hattery photography; punching the 5 East-wing doorways, trimming the stair post, and sealing the Cafe seam will make layout 100% seamless."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, studio features & restrooms",
+        "max": 3.5,
+        "awarded": 3.15,
+        "deductions": [
+          {
+            "id": "INT-R1-2",
+            "points": -0.15,
+            "reason": "A floor-to-ceiling vertical strip of raw exterior red brick is exposed inside Room 203 Design Studio (int_08_f2_design_studio.png center-back, just left of the yellow bridge crane beam)."
+          },
+          {
+            "id": "INT-R1-2",
+            "points": -0.2,
+            "reason": "Room 130/132 ADA Restroom (int_07_f1_ada_restroom.png) has a single cantilevered stall slab with no floor pilaster or front door enclosing the stall (and the slab hides half the toilet/flushometer), lacks a brushed-stainless paper towel dispenser, waste bin, and soap dispensers, and shows no visible ceiling light drums."
+          }
+        ],
+        "notes": "Reclaimed-oak South gallery portals (int_01), Gene Haas Manufacturing Shop turquoise CMU & CNC mills (int_02), circular acoustic ceiling clouds & 4 weathered-steel columns + spiral HVAC ducts (int_08, int_09), 2-story High-Bay w/ yellow bridge crane & FSAE car (int_05), and hollow porcelain sinks (int_07) are genuinely extraordinary!"
+      },
+      "furnishings_and_props": {
+        "label": "Furnishings, machinery, equipment & props",
+        "max": 2.0,
+        "awarded": 1.75,
+        "deductions": [
+          {
+            "id": "INT-R1-3",
+            "points": -0.15,
+            "reason": "Room 103B Hot Work welding helmets read as plain dark-gray tin cans on the tables alongside flat-topped gas cylinders (int_04_f1_hot_work_bay.png); Room 229 3D printers read as plain grey boxes topped by solid cyan/magenta hockey-puck cylinders without recessed glazed print-chamber doors or hollow flanged filament spools (int_10_f2_3d_print_lab.png)."
+          },
+          {
+            "id": "INT-R1-3",
+            "points": -0.1,
+            "reason": "Room 122 Conference credenza (int_06) and Room 222 Operations desk pedestals (int_12) are blank flat white boxes without articulated cabinet doors/drawers or pulls, and the Room 222 bookcase holds uniform chunky square blocks instead of varied vertical books/binders."
+          }
+        ],
+        "notes": "Haas VF-2 CNC mills, blue rolling tool chests, Haas control simulators, espresso bar & pastry case, FSAE racecar, and speckled geometric carpet look super crisp."
+      },
+      "materials_lighting_and_craft": {
+        "label": "Materials, lighting & craft",
+        "max": 1.5,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "id": "INT-R1-3",
+            "points": -0.1,
+            "reason": "Room 122 Conference (int_06) and Room 222 Operations Office (int_12) read noticeably dimmer than surrounding rooms with only 1 small ceiling linear fixture each; add balanced paired linear LED fixtures + warm fill."
+          }
+        ],
+        "notes": "All 22/22 native Cycles AREA lights verified 100% invisible (cam/glossy/trans), 16/16 packed TrueType signage textures crisp and legible."
+      }
+    },
+    "reviewed_views": [
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_01_f1_oak_gallery.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_02_f1_haas_shop.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_03_f1_ops_desk_stair.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_04_f1_hot_work_bay.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_05_f1_highbay_137.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_06_f1_conf_122.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_07_f1_ada_restroom.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_08_f2_design_studio.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_09_f2_south_lounge.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_10_f2_3d_print_lab.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_11_f2_cafe_ops_221.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_12_f2_ops_suite_222.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_01_f1_cutaway.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_02_f2_cutaway.png",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_03_section_oblique.png"
+    ]
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "minor",
+      "scope": "exterior",
+      "summary": "Add silver parapet coping cap on East/NE/North brick parapet walls, deepen sunlit North/NW brick slightly, and uncrop ext_09 left pier sign.",
+      "details": "(1) Cap the horizontal top surface of the East, NE, and North red-brick parapet walls with continuous silver metal parapet coping so no raw red brick shows from above (ext_05, ext_10, plan_03). (2) Deepen the sunlit North/NW brick tone slightly to harmonize warm Purdue red-brown brick with ext_03 & sv_05_nw_russell_north.jpg. (3) Pan/pull ext_09_sw_canopy_closeup.png ~10% left so 'THIS IS A BOILER MAKER SPACE' frames completely uncropped."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "summary": "Punch framed doorways into the 5 sealed East-column rooms, trim protruding stair balustrade post in int_03, and seal Cafe wall seam in int_11.",
+      "details": "(1) Punch framed doorways connecting all 5 currently sealed East-side rooms to their adjacent lobbies/corridors: Floor 1 Conference 122 & ADA Restroom 130/132 (plan_01), and Floor 2 PESC Suite 241, 2F ADA Restroom 230/232 & Operations Office 222 (plan_02, plan_03). (2) Trim the brushed-silver vertical balustrade post on the diagonal staircase in int_03 so it seats cleanly on top of the stair stringer instead of poking ~25 cm underneath into mid-air. (3) Seal the dark vertical drywall seam and upper ceiling-corner gap on the right wall of Room 221 Cafe (int_11)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "summary": "Cover exposed exterior brick strip inside Room 203 Design Studio (int_08) and complete ADA Restroom enclosure/fixtures (int_07).",
+      "details": "(1) Cover the floor-to-ceiling vertical strip of raw exterior red brick showing inside Room 203 Design Studio just left of the yellow crane beam (int_08) with interior wall/trim finish. (2) Upgrade Room 130/132 ADA Restroom (int_07): add floor-anchored stall pilaster + slightly ajar door enclosing the toilet stall without blocking the camera sightline to the sculpted toilet & chrome flushometer, add wall-mounted brushed-stainless towel dispenser, waste bin, and soap dispensers, thicken chrome faucets, and include visible ceiling drum lights."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "summary": "Refine Hot Work helmets/cylinders (int_04), 3D printer chambers/spools (int_10), credenza/desk/bookcase articulation & brightness (int_06, int_12).",
+      "details": "(1) Replace plain tin-can welding helmets in int_04 with angled welding hoods w/ tinted visor screens and add domed shoulders + brass valve caps to gas cylinders. (2) Add recessed glazed chamber doors (showing build plate/gantry) and hollow flanged filament spools to the 8 3D printers in int_10. (3) Articulate cabinet doors/drawers + pulls on the Room 122 credenza (int_06) and Room 222 desk pedestals (int_12), vary book heights/widths on the Room 222 bookcase, and add paired linear LED ceiling fixtures + warm fill in int_06 & int_12."
+    }
+  ],
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "reviewed_views": [
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_01_sw_hero_architect.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_02_south_third_st.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_03_se_corner_tower.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_04_east_brick_elev.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_05_ne_aerial_oblique.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_06_north_highbay.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_07_nw_russell_brick.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_08_west_russell_elev.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_09_sw_canopy_closeup.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/ext_10_aerial_roof_esri.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_01_f1_oak_gallery.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_02_f1_haas_shop.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_03_f1_ops_desk_stair.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_04_f1_hot_work_bay.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_05_f1_highbay_137.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_06_f1_conf_122.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_07_f1_ada_restroom.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_08_f2_design_studio.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_09_f2_south_lounge.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_10_f2_3d_print_lab.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_11_f2_cafe_ops_221.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/int_12_f2_ops_suite_222.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_01_f1_cutaway.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_02_f2_cutaway.png",
+    "audit/bechtel_innovation_design_center_bidc/second_pass/r01/plan_03_section_oblique.png"
+  ],
+  "evidence": {
+    "disk_sha256_verified": "695bd6c2d995564e87e1ae1814acb58b719d17f417ebd2e3a981b60aec1db70e",
+    "disk_bytes": 1958364,
+    "renders_count": 25,
+    "stale_renders": 0,
+    "fresh_open_independent_blender_5_3": {
+      "scene": "Scene",
+      "collection": "Asset_bechtel_innovation_design_center_bidc",
+      "root_object": "AssetRoot_bechtel_innovation_design_center_bidc",
+      "total_objects": 27,
+      "mesh_count": 4,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "libraries": 0,
+      "images_packed": 16,
+      "images_unpacked": 0,
+      "lights_total": 22,
+      "bad_lights": 0,
+      "nan_verts": 0,
+      "local_bounds_m": [
+        [-23.5, 22.0],
+        [-22.368, 21.8],
+        [-0.05, 12.35]
+      ],
+      "manifest_neighbor_collisions": 0,
+      "blocked_exterior_glazing_opaque_walls": 0,
+      "sat_overlaps_from_builder_audit": "0 / 893"
+    },
+    "sources_reviewed": [
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/architect_photo.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_01_south_3rd_mid.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_03_se_3rd_east.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_04_west_russell_mid.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/sv_05_nw_russell_north.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/esri_z20_gis_overlay.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/shive_n17.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/shive_n22.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/shive_n29.jpg",
+      "audit/bechtel_innovation_design_center_bidc/second_pass/sources/shive_n33.jpg"
+    ]
+  },
+  "recommended_gallery_renders": []
+}
