@@ -1,0 +1,150 @@
+{
+  "building_id": "ross_ade",
+  "building_name": "Ross-Ade Stadium (STDM)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/ross_ade.blend",
+  "asset_sha256": "80549af01624ec88083fd35cb992329ad7b34b12b9e251f1522f5724e2f931f4",
+  "reviewer": "verifier-4 (Independent Gemini Reviewer)",
+  "reviewed_at": "2026-12-10T08:16:00+00:00",
+  "score": 8.9,
+  "exterior_score": 9.5,
+  "interior_score": 8.3,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Exact +15.19 deg CCW stadium orientation (S01b), preserved local coordinate contract (placement_origin_xy_m = [-403.20001220703125, 805.2000122070312]), Z=[0.0000, 46.5400] cleanly clear of FID 216 RAD & FID 231 RALR. All R01 massing flaws resolved: 3-tier red-brick terraced retaining walls along Beering Dr (rev_r02_ext_02 vs S10/S11), enclosed N/S East Pavilion corner glazing returns (S10/S16D), grounded NE Tiller Tunnel bridge piers & sealed bowl cheeks (rev_r02_probe_02), and open unobstructed SE Grand Stair opening (99.0 m open sky headroom, rev_r02_probe_03)."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "All R01 facade & glazing flaws resolved: authentic 1-story recessed red-brick Beering Dr ground loggia w/ dark double doors & double-height colonnade glazing backed by lit furnished F01/F02 interiors (rev_r02_ext_02), 0/3,492 blocked vertical glazing panes, crisp framed shutters/doors across all 9 brick concourse pavilions (rev_r02_probe_01) & articulated 1924 STDM1-4 ticket booths, and smooth 12-segment curved Tiller Tunnel arch w/ far-end retaining baffle blocking horizon sky (rev_r02_probe_02)."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 1.9,
+      "max": 2.0,
+      "notes": "Zero Cycles Z-fighting bands across the entire stadium (rev_r02_ext_01, rev_r02_ext_04), authentic deep Purdue red brick (#8E4337), dark charcoal-slate upper seating contrasting cleanly against silver lower bowl & Old Gold center block, razor-sharp North lower-bowl 'P U R D U E' letters, 17/17 portable //textures/RA_*.png packed RGBA images (0 host paths), 0 flat 2-node / Object-coord TexBrick / TEX_WAVE wood shaders. -0.1 for minor double-sided alpha lettering echo on the curved Tyler Trent arch ribbon at oblique angles (rev_r02_probe_03) & minor Motion P/text overlap on RA_North_Ribbon near Section 112 (rev_r02_probe_02)."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 1.9,
+      "max": 2.0,
+      "notes": "Outstanding open curved black wrought-iron double-chord Tyler Trent Student Gate arch on brick/limestone pedestals (rev_r02_probe_03 vs S15B-C), all 30 radial stepped bowl aisles w/ central black handrails & recessed U-throat vomitories (rev_r02_ext_03), bowed steel arch ribs on all 4 North PTFE canopies & strut-mounted North rim fascia (rev_r02_probe_01), and 11-column Musco East light truss. -0.1 for minor Tyler Trent double-sided alpha echo & North ribbon text overlap (R02-F04)."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 1.7,
+      "max": 2.0,
+      "notes": "Clean Building_ross_ade / sole Asset_ross_ade / identity AssetRoot_ross_ade contract, 0 massing/strays/unparented, 0/12,535 inverted closed shells, 0 non-manifold edges, 0 smooth >65 deg polygon edges, 0 mirrored UVs, 0 exterior floating shells (down from 56!). -0.3 for 1 residual 0.10 cm^2 same-facing coplanar SAT sliver at both 4 mm & 6 mm (0 / 1 / 0) on RA_Embankment_Concourse_Deck (RA_Concrete_Plaza @ [-8.94, 73.28, 0.0], down from 6,463 / 6,633!) (R02-F01)."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 1.5,
+      "max": 2.0,
+      "notes": "Major R01 layout breakthroughs: brand-new Zone I-2 F02 Shively Club Indoor Lounge & continuous F02 terrace glass/steel guardrail (rev_r02_probe_04, rev_r02_ext_03), brightly lit finished F04/F05 rear suite corridors w/ 3-car stainless elevator lobbies, 36 walnut suite doors & Fire Stairwell exits (rev_r02_probe_05), glass-fronted F06 broadcast booths & furnished West workroom (rev_r02_probe_06), 0 sky leaks across all 10 zones. -0.5 because the new Gate K Lobby Grand Staircase climbs straight into the uncut solid F01 2x2 ACT ceiling slab & back wall with zero stairwell opening, and a cream lounge chair partially crowds its bottom step (rev_r02_int_01 right) (R02-F02)."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 1.8,
+      "max": 2.0,
+      "notes": "Standout museum-grade Locker Alcove (rev_r02_int_04: smooth spherical Old Gold helmets w/ tubular facemasks, hanging jerseys, playbook whiteboard), curved walnut/granite Gate K desk + 2x4 pendants + Boilermaker Special mural + bench (rev_r02_int_01), backlit 3-tier bottle bars in F02 & F03 (rev_r02_probe_04, rev_r02_int_02), walnut/granite dry bars + pub tables + live BTN TVs + 2-stepped rows in Luxury Suites, oak ceiling baffles + keyboards + broadcast mixers in F06 (rev_r02_probe_06), stainless hood/fryer/soda/warmer in Concessions (rev_r02_int_05), and concave porcelain urinals + dispensers/dryers/bins in Restrooms (rev_r02_int_06). -0.2 for Luxury Suite stainless sink bowls floating/misaligned 70 mm from the granite countertop cutout, exposing brown walnut bottom inside the sink recess (r02_int_07) (R02-F01)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 1.8,
+      "max": 2.0,
+      "notes": "0/3 TEX_WAVE wood shaders across all interiors, crisp 1:1 square 2x2 ft RA_Int_ACT_Ceil tile grids everywhere, 0/63 camera-visible AREA lights, 4-wall white subway tile in Restrooms & Concessions, and sealed rubber floor at Locker Alcove doorway (rev_r02_int_04). -0.2 for top line of RA_Concession_Menu ('BOILERMAKER BURGER $10 | CHICKEN TENDERS $11') clipped/hidden behind the black shutter header beam (r02_int_09) and a thin vertical raw red-brick sliver peeking at the back-right interior corner of PAV-N Concession (rev_r02_int_05) (R02-F03)."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 1.3,
+      "max": 2.0,
+      "notes": "0 inverted closed shells, 0 non-manifold edges, 0 blocked vertical glazing panes, 0 sky leaks. -0.7 for 142/12,535 precise BFS floating interior shells (>18 mm, 112 >25 mm) — all interior wall/counter-offset fixtures: 36 Luxury Suite stainless sink bowls (70 mm off granite), 36 Luxury Suite upper walnut wine cabinets (40 mm off wall, visibly casting a detached gap shadow in rev_r02_int_03), 34 gold corridor suite plaques (visibly hovering off wall in r02_probe_05), 20 suite BTN TVs, 12 elevator call buttons/plates, and 4 restroom dispensers/hand dryers (20 mm off subway tile) (R02-F01), plus Gate K stair hitting uncut ceiling (R02-F02)."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 1.9,
+      "max": 2.0,
+      "notes": "Massive transformation visible in r02_cut_01_pavilion_interior_cutaway.png and across all 16 independent views; -0.1 for the Gate K stair ceiling dead-end & clipped concession menu top row."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 20,
+    "revision_r02_renders_reviewed": 13,
+    "independent_verification_renders": 16,
+    "inspection_report": "audit/ross_ade/second_pass/review_r02/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r02/renders/rev_r02_ext_01_north_aerial.png",
+    "review_r02/renders/rev_r02_ext_02_west_pavilion_sw.png",
+    "review_r02/renders/rev_r02_ext_03_east_pavilion_bowl.png",
+    "review_r02/renders/rev_r02_ext_04_nadir_ortho.png",
+    "review_r02/renders/rev_r02_probe_01_north_fascia_canopies.png",
+    "review_r02/renders/rev_r02_probe_02_tiller_bridge_arch.png",
+    "review_r02/renders/rev_r02_probe_03_tyler_trent_stair.png",
+    "review_r02/renders/rev_r02_probe_04_f02_shively_club.png",
+    "review_r02/renders/rev_r02_probe_05_f04_suite_corridor.png",
+    "review_r02/renders/rev_r02_probe_06_f06_broadcast_workroom.png",
+    "review_r02/renders/rev_r02_int_01_gate_k_lobby.png",
+    "review_r02/renders/rev_r02_int_02_f03_buchanan_club.png",
+    "review_r02/renders/rev_r02_int_03_f04_luxury_suite.png",
+    "review_r02/renders/rev_r02_int_04_locker_alcove.png",
+    "review_r02/renders/rev_r02_int_05_pav_n_concession.png",
+    "review_r02/renders/rev_r02_int_06_pav_n_restroom.png"
+  ],
+  "findings": [
+    {
+      "id": "R02-F01",
+      "severity": "critical",
+      "scope": "exterior+interior",
+      "title": "142 floating interior wall/counter fixtures (>18 mm, 112 >25 mm) & 1 residual 0.10 cm^2 ground SAT sliver",
+      "location": "RA_Pavilion_Interiors_Furniture (36 suite stainless sink bowls 70 mm off granite, 36 suite upper walnut wine cabinets 40 mm off wall [rev_r02_int_03], 20 suite BTN TVs); RA_Pavilion_Interiors_Structure (34 gold suite plaques [r02_probe_05], 12 elevator call buttons/plates); RA_Concourse_Pavilions_Canopies (4 PAV-N/E2 restroom dispensers/hand dryers 20 mm off subway tile); RA_Embankment_Concourse_Deck (1 SAT sliver 0.10 cm^2 @ [-8.94, 73.28, 0.0])",
+      "required_fix": "Seat all 142 floating interior fixtures tightly (within <= 2 mm contact or clean bracket embed without coplanar overlap) onto their host walls/counters so symmetric dense-sampled BFS floating hits literal 0/12,535 at BOTH 18 mm and 25 mm: align all 36 Luxury Suite stainless sink bowls directly inside the granite sink cutouts (eliminating the brown walnut bottom visible in r02_int_07), push all 36 upper walnut wine cabinets flush/bracketed onto the suite partition walls, mount all 34 gold suite plaques, 20 BTN TVs, 12 elevator call buttons/plates, and 4 restroom paper-towel dispensers/hand dryers flush against their walls. Trim the single 0.10 cm^2 ground-edge overlap on RA_Embankment_Concourse_Deck @ [-8.94, 73.28, 0.0] so true AABB-sweep SAT hits literal 0/0/0 at 4 mm & 6 mm."
+    },
+    {
+      "id": "R02-F02",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Gate K Lobby Grand Staircase slams into uncut solid F01 ceiling slab & back wall + lounge chair crowds bottom step",
+      "location": "F01 Gate K VIP Lobby South-East stair (rev_r02_int_01 right side)",
+      "required_fix": "Cut a clean stairwell opening through the F01 ceiling/F02 floor slab (with >= 2.4 m unobstructed headroom and upper mezzanine/landing glass guardrail) OR convert the Gate K stair to a switchback landing leading cleanly into an upper F02 mezzanine opening so zero treads ever collide with an uncut ceiling slab or blank wall, and shift the cream lounge chair clear of the bottom step."
+    },
+    {
+      "id": "R02-F03",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Concession menu top line clipped behind black shutter header & thin raw brick sliver in PAV-N back-right corner",
+      "location": "PAV-N & PAV-E2 Boiler Grill Concessions (r02_int_09 top menu line; rev_r02_int_05 back-right vertical wall seam)",
+      "required_fix": "Lower or inset the illuminated RA_Concession_Menu board ~0.18 m below the black roll-up shutter header beam so the entire top line ('BOILERMAKER BURGER $10 | CHICKEN TENDERS $11') is 100% unobstructed from customer eye level (r02_int_09), and extend the white subway-tile rear/right wall liner by ~0.05 m to completely cover the thin vertical red-brick sliver in the back-right corner (rev_r02_int_05)."
+    },
+    {
+      "id": "R02-F04",
+      "severity": "minor",
+      "scope": "exterior",
+      "title": "Subtle double-sided alpha text echo on Tyler Trent Gate arch ribbon & minor North LED ribbon graphic overlap",
+      "location": "SE Tyler Trent Student Gate arch (rev_r02_probe_03) & North bowl interior LED ribbon near Section 112 (rev_r02_probe_02)",
+      "required_fix": "Use a single-faced front alpha quad (or opaque black metal backing behind letter strokes only) on the curved Tyler Trent arch ribbon so oblique views show crisp single gold lettering with zero double-image ghosting (rev_r02_probe_03), and adjust RA_North_Ribbon.png text/logo spacing so the Motion P never overlaps adjacent letters (rev_r02_probe_02)."
+    }
+  ],
+  "uncertainties": [
+    "G1: Ground-level door/turnstile detail beneath the 2023 South Concourse Bridge and lower East Wooden Dr retaining wall is partially shadowed in aerials (S08/S09/S18A).",
+    "G2: Exterior NE portal mouth of Tiller Tunnel at the restricted Kozuch lawn relies on Feb 2023 ortho alignment (S01) and Populous design study (S18B)."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs_massing": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures": true,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "zero_wave_wood_shaders": true,
+    "strict_sat_4mm_zero": false,
+    "strict_sat_6mm_zero": false,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": false,
+    "zero_floating_25mm": false,
+    "zero_blocked_glazing": true,
+    "zero_mirrored_uvs": true,
+    "se_stair_headroom_clear": true,
+    "gate_k_stair_headroom_clear": false
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

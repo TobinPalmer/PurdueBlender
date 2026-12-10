@@ -1,0 +1,1292 @@
+{
+  "asset_path": "modular/buildings/ross_ade.blend",
+  "asset_sha256": "80549af01624ec88083fd35cb992329ad7b34b12b9e251f1522f5724e2f931f4",
+  "file_size_bytes": 6058667,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Building_ross_ade"
+  ],
+  "top_level_collections": [
+    "Asset_ross_ade"
+  ],
+  "root_objects": [
+    "AssetRoot_ross_ade"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {
+    "collection:Asset_ross_ade": {
+      "placement_origin_xy_m": [
+        -403.20001220703125,
+        805.2000122070312
+      ],
+      "coordinate_frame": "local; master placement marker supplies XY origin"
+    }
+  },
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": [],
+    "massing_hits": []
+  },
+  "counts": {
+    "objects_total": 76,
+    "mesh_objects": 12,
+    "light_objects": 63,
+    "total_verts": 222588,
+    "total_faces": 187962,
+    "total_tris": 395036,
+    "total_shells": 12535,
+    "materials": 67,
+    "images": 17
+  },
+  "bounds_local_m": {
+    "min": [
+      -131.6792,
+      -152.8431,
+      0.0
+    ],
+    "max": [
+      128.1822,
+      132.8262,
+      46.54
+    ],
+    "size": [
+      259.8614,
+      285.6693,
+      46.54
+    ]
+  },
+  "images": [
+    {
+      "name": "RA_Concession_Menu.png",
+      "size": [
+        1024,
+        320
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Concession_Menu.png",
+      "pf_paths": [
+        "//textures/RA_Concession_Menu.png"
+      ]
+    },
+    {
+      "name": "RA_Exit_Sign.png",
+      "size": [
+        256,
+        128
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Exit_Sign.png",
+      "pf_paths": [
+        "//textures/RA_Exit_Sign.png"
+      ]
+    },
+    {
+      "name": "RA_Field_Rohrman.png",
+      "size": [
+        1024,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Field_Rohrman.png",
+      "pf_paths": [
+        "//textures/RA_Field_Rohrman.png"
+      ]
+    },
+    {
+      "name": "RA_Lobby_Mural.png",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Lobby_Mural.png",
+      "pf_paths": [
+        "//textures/RA_Lobby_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Lobby_Special_Relief.png",
+      "size": [
+        800,
+        360
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Lobby_Special_Relief.png",
+      "pf_paths": [
+        "//textures/RA_Lobby_Special_Relief.png"
+      ]
+    },
+    {
+      "name": "RA_Locker_Whiteboard.png",
+      "size": [
+        640,
+        320
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Locker_Whiteboard.png",
+      "pf_paths": [
+        "//textures/RA_Locker_Whiteboard.png"
+      ]
+    },
+    {
+      "name": "RA_Motion_P_Gold.png",
+      "size": [
+        512,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Motion_P_Gold.png",
+      "pf_paths": [
+        "//textures/RA_Motion_P_Gold.png"
+      ]
+    },
+    {
+      "name": "RA_North_Fascia.png",
+      "size": [
+        2048,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_North_Fascia.png",
+      "pf_paths": [
+        "//textures/RA_North_Fascia.png"
+      ]
+    },
+    {
+      "name": "RA_North_Ribbon.png",
+      "size": [
+        2048,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_North_Ribbon.png",
+      "pf_paths": [
+        "//textures/RA_North_Ribbon.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Purdue.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Pavilion_Purdue.png",
+      "pf_paths": [
+        "//textures/RA_Pavilion_Purdue.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_RossAde.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Pavilion_RossAde.png",
+      "pf_paths": [
+        "//textures/RA_Pavilion_RossAde.png"
+      ]
+    },
+    {
+      "name": "RA_Press_Monitor.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Press_Monitor.png",
+      "pf_paths": [
+        "//textures/RA_Press_Monitor.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Rear.png",
+      "size": [
+        1024,
+        768
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Rohrman_Rear.png",
+      "pf_paths": [
+        "//textures/RA_Rohrman_Rear.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Screen.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Rohrman_Screen.png",
+      "pf_paths": [
+        "//textures/RA_Rohrman_Screen.png"
+      ]
+    },
+    {
+      "name": "RA_Suite_TV_Live.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Suite_TV_Live.png",
+      "pf_paths": [
+        "//textures/RA_Suite_TV_Live.png"
+      ]
+    },
+    {
+      "name": "RA_Tiller_Tunnel_Mural.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Tiller_Tunnel_Mural.png",
+      "pf_paths": [
+        "//textures/RA_Tiller_Tunnel_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Tyler_Trent_Gate.png",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": "//textures/RA_Tyler_Trent_Gate.png",
+      "pf_paths": [
+        "//textures/RA_Tyler_Trent_Gate.png"
+      ]
+    }
+  ],
+  "external_image_issues": [],
+  "lights": {
+    "count": 63,
+    "visible_lights_count": 0,
+    "visible_lights": []
+  },
+  "shaders": {
+    "flat_2node_count": 0,
+    "flat_2node": [],
+    "brick_object_coord_count": 0,
+    "brick_object_coord": [],
+    "wave_wood_count": 0,
+    "wave_wood": [],
+    "image_mats": [
+      "Tex_Concession_Menu",
+      "Tex_Exit_Sign",
+      "Tex_Field_Rohrman",
+      "Tex_Lobby_Mural",
+      "Tex_Lobby_Special",
+      "Tex_Locker_Whiteboard",
+      "Tex_Motion_P",
+      "Tex_North_Fascia",
+      "Tex_North_Ribbon",
+      "Tex_Pav_Purdue",
+      "Tex_Pav_RossAde",
+      "Tex_Press_Monitor",
+      "Tex_Rohrman_Rear",
+      "Tex_Rohrman_Screen",
+      "Tex_Suite_TV_Live",
+      "Tex_Tiller_Mural",
+      "Tex_Tyler_Trent"
+    ]
+  },
+  "geometry_gates": {
+    "non_manifold_edges": 0,
+    "sharp_poly_smooth_edges_gt65": 0,
+    "inverted_closed_shells_count": 0,
+    "inverted_closed_shells_sample": [],
+    "signage_uv_issues_count": 0,
+    "total_uv_image_faces": 188,
+    "signage_uv_issues_sample": [],
+    "sat_4mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 1,
+      "diff_obj": 0
+    },
+    "sat_4mm_total": 1,
+    "sat_4mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 1e-05,
+          "dist_mm": 0.0,
+          "pos": [
+            -8.94,
+            73.28,
+            0.0
+          ]
+        }
+      ],
+      "diff_obj": []
+    },
+    "sat_6mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 1,
+      "diff_obj": 0
+    },
+    "sat_6mm_total": 1,
+    "sat_6mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 1e-05,
+          "dist_mm": 0.0,
+          "pos": [
+            -8.94,
+            73.28,
+            0.0
+          ]
+        }
+      ],
+      "diff_obj": []
+    },
+    "floating_18mm_count": 142,
+    "floating_18mm_groups": [
+      {
+        "count": 18,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "z_ctr": 35.2,
+        "h": 0.78
+      },
+      {
+        "count": 18,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "z_ctr": 30.7,
+        "h": 0.78
+      },
+      {
+        "count": 18,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "z_ctr": 29.5,
+        "h": 0.03
+      },
+      {
+        "count": 18,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "z_ctr": 34.0,
+        "h": 0.03
+      },
+      {
+        "count": 17,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Purdue_Gold"
+        ],
+        "z_ctr": 34.8,
+        "h": 0.18
+      },
+      {
+        "count": 17,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Purdue_Gold"
+        ],
+        "z_ctr": 30.3,
+        "h": 0.18
+      },
+      {
+        "count": 10,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Steel_Black",
+          "Tex_Suite_TV_Live"
+        ],
+        "z_ctr": 35.3,
+        "h": 0.88
+      },
+      {
+        "count": 10,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Steel_Black",
+          "Tex_Suite_TV_Live"
+        ],
+        "z_ctr": 30.8,
+        "h": 0.88
+      },
+      {
+        "count": 3,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Int_LED_Green"
+        ],
+        "z_ctr": 29.9,
+        "h": 0.06
+      },
+      {
+        "count": 3,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Int_LED_Green"
+        ],
+        "z_ctr": 10.8,
+        "h": 0.06
+      },
+      {
+        "count": 3,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Int_LED_Green"
+        ],
+        "z_ctr": 34.4,
+        "h": 0.06
+      },
+      {
+        "count": 3,
+        "obj": "RA_Pavilion_Interiors_Structure",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "z_ctr": 10.8,
+        "h": 0.26
+      },
+      {
+        "count": 2,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "z_ctr": 10.9,
+        "h": 0.44
+      },
+      {
+        "count": 2,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Chrome"
+        ],
+        "z_ctr": 10.7,
+        "h": 0.32
+      }
+    ],
+    "floating_18mm_sample": [
+      {
+        "id": 2471,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -32.9,
+          106.76,
+          10.92
+        ],
+        "size": [
+          0.24,
+          0.37,
+          0.44
+        ]
+      },
+      {
+        "id": 2472,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Chrome"
+        ],
+        "ctr": [
+          -33.06,
+          107.34,
+          10.66
+        ],
+        "size": [
+          0.23,
+          0.31,
+          0.32
+        ]
+      },
+      {
+        "id": 2701,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          81.99,
+          -1.03,
+          10.92
+        ],
+        "size": [
+          0.37,
+          0.24,
+          0.44
+        ]
+      },
+      {
+        "id": 2702,
+        "obj": "RA_Concourse_Pavilions_Canopies",
+        "mats": [
+          "RA_Int_Chrome"
+        ],
+        "ctr": [
+          81.41,
+          -1.19,
+          10.66
+        ],
+        "size": [
+          0.31,
+          0.23,
+          0.32
+        ]
+      },
+      {
+        "id": 6936,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -62.55,
+          -93.26,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 6939,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -62.4,
+          -93.05,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7003,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -64.22,
+          -87.12,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7006,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -64.07,
+          -86.91,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7070,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -65.89,
+          -80.97,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7073,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -65.73,
+          -80.77,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7137,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -67.55,
+          -74.83,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7140,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -67.4,
+          -74.62,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7204,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -69.22,
+          -68.68,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7207,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -69.07,
+          -68.48,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7218,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Steel_Black",
+          "Tex_Suite_TV_Live"
+        ],
+        "ctr": [
+          -65.4,
+          -73.62,
+          30.83
+        ],
+        "size": [
+          1.51,
+          0.45,
+          0.88
+        ]
+      },
+      {
+        "id": 7288,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -70.89,
+          -62.54,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7291,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -70.74,
+          -62.33,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      },
+      {
+        "id": 7302,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Steel_Black",
+          "Tex_Suite_TV_Live"
+        ],
+        "ctr": [
+          -67.06,
+          -67.47,
+          30.83
+        ],
+        "size": [
+          1.51,
+          0.45,
+          0.88
+        ]
+      },
+      {
+        "id": 7372,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Stainless"
+        ],
+        "ctr": [
+          -72.56,
+          -56.4,
+          29.55
+        ],
+        "size": [
+          0.78,
+          0.57,
+          0.03
+        ]
+      },
+      {
+        "id": 7375,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "mats": [
+          "RA_Int_Walnut"
+        ],
+        "ctr": [
+          -72.41,
+          -56.19,
+          30.7
+        ],
+        "size": [
+          3.77,
+          1.38,
+          0.78
+        ]
+      }
+    ],
+    "floating_25mm_count": 112,
+    "blocked_glazing_count": 0,
+    "blocked_glazing_horiz_rim_edges": 108,
+    "blocked_glazing_total_tris": 3492,
+    "blocked_glazing_sample": [],
+    "se_stair_headrooms": [
+      {
+        "v": -117.0,
+        "tread_z": 1.2,
+        "headroom_m": 99.0,
+        "hit": null
+      },
+      {
+        "v": -115.0,
+        "tread_z": 1.95,
+        "headroom_m": 99.0,
+        "hit": null
+      },
+      {
+        "v": -113.0,
+        "tread_z": 3.09,
+        "headroom_m": 99.0,
+        "hit": null
+      },
+      {
+        "v": -111.0,
+        "tread_z": 4.22,
+        "headroom_m": 99.0,
+        "hit": null
+      },
+      {
+        "v": -109.0,
+        "tread_z": 5.35,
+        "headroom_m": 99.0,
+        "hit": null
+      },
+      {
+        "v": -107.0,
+        "tread_z": 6.86,
+        "headroom_m": 99.0,
+        "hit": null
+      }
+    ],
+    "sky_leaks": {
+      "Gate_K_Lobby_F01": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 5.0
+      },
+      "F02_Shively_Indoor_Club": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.35
+      },
+      "F03_Buchanan_Club": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.91
+      },
+      "F04_Suite_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "F04_Corridor": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.45
+      },
+      "F05_Suite_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "F06_Press_Box": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.25
+      },
+      "Tiller_Tunnel_mid": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.35
+      },
+      "PAV_N_interior": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      },
+      "PAV_E2_interior": {
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      }
+    }
+  },
+  "mesh_inventory": [
+    {
+      "name": "RA_Bowl_Concrete_Structure",
+      "verts": 12352,
+      "faces": 8722,
+      "tris": 19612,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -84.187,
+        -95.267,
+        0.95
+      ],
+      "bounds_max": [
+        86.786,
+        92.385,
+        24.8
+      ],
+      "materials": [
+        "RA_Concrete_Bowl",
+        "RA_Steel_Black",
+        "RA_Concrete_Dark"
+      ]
+    },
+    {
+      "name": "RA_Bowl_Seating_Signage",
+      "verts": 8376,
+      "faces": 6282,
+      "tris": 12564,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -83.415,
+        -94.716,
+        1.484
+      ],
+      "bounds_max": [
+        85.823,
+        92.635,
+        24.3
+      ],
+      "materials": [
+        "RA_Seat_Silver",
+        "RA_Seat_Slate",
+        "RA_Seat_Gold",
+        "RA_Seat_Black",
+        "Tex_North_Fascia",
+        "RA_Steel_Black",
+        "Tex_North_Ribbon",
+        "RA_Int_LED_Gold"
+      ]
+    },
+    {
+      "name": "RA_Concourse_Pavilions_Canopies",
+      "verts": 6544,
+      "faces": 4558,
+      "tris": 10516,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -109.932,
+        -83.592,
+        9.5
+      ],
+      "bounds_max": [
+        111.822,
+        113.769,
+        14.914
+      ],
+      "materials": [
+        "RA_Brick_Red",
+        "RA_Limestone",
+        "RA_Roof_TPO",
+        "RA_Steel_Black",
+        "RA_Int_Granite",
+        "RA_Int_Stainless",
+        "RA_Int_Restroom_Tile",
+        "RA_Int_Subway_Tile",
+        "RA_Int_Chrome",
+        "RA_Int_LED_Gold",
+        "RA_Purdue_Gold",
+        "Tex_Concession_Menu",
+        "RA_Int_Luminaire",
+        "RA_Int_Walnut",
+        "RA_Int_Porcelain",
+        "RA_Int_Mirror",
+        "RA_Int_Stall_Gray",
+        "RA_White_Trim",
+        "RA_PTFE_Canopy"
+      ]
+    },
+    {
+      "name": "RA_Embankment_Concourse_Deck",
+      "verts": 1416,
+      "faces": 1026,
+      "tris": 2196,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -131.679,
+        -152.843,
+        0.0
+      ],
+      "bounds_max": [
+        128.182,
+        132.826,
+        10.55
+      ],
+      "materials": [
+        "RA_Concrete_Plaza",
+        "RA_Concrete_Bowl",
+        "RA_Int_Stainless",
+        "RA_Brick_Red",
+        "RA_Limestone",
+        "RA_Hill_Grass",
+        "RA_Steel_Black"
+      ]
+    },
+    {
+      "name": "RA_Field_Turf_Goalposts",
+      "verts": 1100,
+      "faces": 776,
+      "tris": 1748,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -43.999,
+        -91.215,
+        0.0
+      ],
+      "bounds_max": [
+        50.377,
+        52.133,
+        12.2
+      ],
+      "materials": [
+        "RA_Turf_Apron",
+        "Tex_Field_Rohrman",
+        "RA_Pad_Black",
+        "RA_Goalpost_Yellow",
+        "RA_Seat_Silver",
+        "RA_Steel_Black",
+        "RA_Limestone"
+      ]
+    },
+    {
+      "name": "RA_Musco_Lighting_System",
+      "verts": 2236,
+      "faces": 1534,
+      "tris": 3640,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -84.731,
+        -124.877,
+        0.0
+      ],
+      "bounds_max": [
+        97.817,
+        76.02,
+        46.54
+      ],
+      "materials": [
+        "RA_Steel_Black",
+        "RA_Steel_Galv",
+        "RA_LED_Flood"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Interiors_Furniture",
+      "verts": 168496,
+      "faces": 148604,
+      "tris": 309608,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -100.978,
+        -101.002,
+        9.58
+      ],
+      "bounds_max": [
+        -51.886,
+        12.994,
+        38.92
+      ],
+      "materials": [
+        "Tex_Motion_P",
+        "RA_Int_Plaster",
+        "RA_Int_Leather_Black",
+        "RA_Int_Walnut",
+        "Tex_Lobby_Mural",
+        "RA_Int_Cherry",
+        "Tex_Lobby_Special",
+        "RA_Int_Granite",
+        "RA_Steel_Black",
+        "Tex_Press_Monitor",
+        "RA_Int_Leather_Tan",
+        "RA_Int_Luminaire",
+        "RA_Seat_Gold",
+        "RA_Int_Mirror",
+        "RA_Int_Chrome",
+        "RA_Int_LED_Gold",
+        "RA_Bottle_Amber",
+        "RA_Bottle_Green",
+        "RA_Int_Stainless",
+        "Tex_Suite_TV_Live",
+        "Tex_Exit_Sign",
+        "RA_Int_Oak"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Interiors_Structure",
+      "verts": 4684,
+      "faces": 3484,
+      "tris": 7084,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -109.244,
+        -103.552,
+        9.5
+      ],
+      "bounds_max": [
+        -51.193,
+        14.244,
+        41.39
+      ],
+      "materials": [
+        "RA_Int_Terrazzo",
+        "RA_Int_ACT_Ceil",
+        "RA_Int_Plaster",
+        "RA_Int_Cherry",
+        "RA_Int_Carpet_Beige",
+        "RA_Int_Luminaire",
+        "RA_Int_Stainless",
+        "RA_Int_LED_Green",
+        "RA_Steel_Black",
+        "RA_Concrete_Bowl",
+        "RA_Int_Walnut",
+        "RA_Purdue_Gold",
+        "RA_Int_Carpet_Dark",
+        "RA_Int_Oak"
+      ]
+    },
+    {
+      "name": "RA_South_EndZone_Rohrman",
+      "verts": 6852,
+      "faces": 4734,
+      "tris": 11256,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -42.208,
+        -143.573,
+        0.95
+      ],
+      "bounds_max": [
+        98.562,
+        -59.676,
+        33.55
+      ],
+      "materials": [
+        "RA_Concrete_Bowl",
+        "RA_Seat_Silver",
+        "RA_Seat_Slate",
+        "RA_Steel_Black",
+        "RA_White_Trim",
+        "RA_Concrete_Plaza",
+        "RA_Seat_Black",
+        "RA_Brick_Red",
+        "RA_Limestone",
+        "RA_Purdue_Gold",
+        "Tex_Rohrman_Screen",
+        "Tex_Rohrman_Rear",
+        "Tex_Tyler_Trent",
+        "RA_Int_Stainless",
+        "RA_Slate_Roof"
+      ]
+    },
+    {
+      "name": "RA_Tiller_Tunnel_RailYard",
+      "verts": 4388,
+      "faces": 3684,
+      "tris": 7496,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        0.888,
+        44.94,
+        0.0
+      ],
+      "bounds_max": [
+        36.025,
+        97.756,
+        20.88
+      ],
+      "materials": [
+        "RA_Concrete_Dark",
+        "RA_Concrete_Bowl",
+        "Tex_Motion_P",
+        "RA_Int_Rubber_Black",
+        "RA_Purdue_Gold",
+        "RA_Concrete_Plaza",
+        "RA_Int_LED_Gold",
+        "Tex_Tiller_Mural",
+        "RA_Steel_Black",
+        "RA_Int_ACT_Ceil",
+        "RA_Int_Walnut",
+        "RA_Int_Oak",
+        "RA_Int_Chrome",
+        "RA_Jersey_Black",
+        "Tex_Locker_Whiteboard",
+        "RA_Int_Luminaire"
+      ]
+    },
+    {
+      "name": "RA_West_Pavilion_Glazing",
+      "verts": 2328,
+      "faces": 1746,
+      "tris": 3492,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -106.831,
+        -100.07,
+        9.55
+      ],
+      "bounds_max": [
+        -50.067,
+        19.918,
+        41.37
+      ],
+      "materials": [
+        "RA_Glazing_Clear"
+      ]
+    },
+    {
+      "name": "RA_West_Pavilion_Shell",
+      "verts": 3816,
+      "faces": 2812,
+      "tris": 5824,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -113.333,
+        -108.204,
+        9.5
+      ],
+      "bounds_max": [
+        -48.176,
+        21.745,
+        45.22
+      ],
+      "materials": [
+        "RA_Brick_Red",
+        "RA_Brick_Charcoal",
+        "RA_Limestone",
+        "RA_Alucobond_Silver",
+        "RA_Steel_Black",
+        "Tex_Motion_P",
+        "RA_Int_Stainless",
+        "RA_Concrete_Bowl",
+        "Tex_Pav_Purdue",
+        "Tex_Pav_RossAde",
+        "RA_Roof_Silver"
+      ]
+    }
+  ]
+}
