@@ -1,0 +1,202 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/ross_ade.blend",
+  "blend_bytes": 6058667,
+  "blend_sha256": "80549af01624ec88083fd35cb992329ad7b34b12b9e251f1522f5724e2f931f4",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_ross_ade",
+  "scene_ok": true,
+  "contract": {
+    "collections": [
+      "Asset_ross_ade"
+    ],
+    "sole_collection_ok": true,
+    "root_ok": true,
+    "custom_props": {
+      "placement_origin_xy_m": [
+        -403.20001220703125,
+        805.2000122070312
+      ],
+      "coordinate_frame": "local; master placement marker supplies XY origin"
+    },
+    "has_placement_origin": true,
+    "has_coordinate_frame": true,
+    "object_count": 76,
+    "mesh_count": 12,
+    "light_count": 63,
+    "unparented_count": 0,
+    "unparented": [],
+    "massing_datablocks": 0,
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "libraries": 0
+  },
+  "bounds": {
+    "min": [
+      -131.6792,
+      -152.8431,
+      0.0
+    ],
+    "max": [
+      128.1822,
+      132.8262,
+      46.54
+    ],
+    "size": [
+      259.8614,
+      285.6693,
+      46.54
+    ],
+    "z_min_ge_zero": true,
+    "total_verts": 222588,
+    "total_faces": 187962,
+    "total_tris": 395036,
+    "meshes": [
+      {
+        "name": "RA_Bowl_Concrete_Structure",
+        "verts": 12352,
+        "faces": 8722,
+        "tris": 19612,
+        "z_min": 0.95,
+        "z_max": 24.8
+      },
+      {
+        "name": "RA_Bowl_Seating_Signage",
+        "verts": 8376,
+        "faces": 6282,
+        "tris": 12564,
+        "z_min": 1.4844,
+        "z_max": 24.3
+      },
+      {
+        "name": "RA_Concourse_Pavilions_Canopies",
+        "verts": 6544,
+        "faces": 4558,
+        "tris": 10516,
+        "z_min": 9.5,
+        "z_max": 14.9139
+      },
+      {
+        "name": "RA_Embankment_Concourse_Deck",
+        "verts": 1416,
+        "faces": 1026,
+        "tris": 2196,
+        "z_min": 0.0,
+        "z_max": 10.55
+      },
+      {
+        "name": "RA_Field_Turf_Goalposts",
+        "verts": 1100,
+        "faces": 776,
+        "tris": 1748,
+        "z_min": 0.0,
+        "z_max": 12.2
+      },
+      {
+        "name": "RA_Musco_Lighting_System",
+        "verts": 2236,
+        "faces": 1534,
+        "tris": 3640,
+        "z_min": 0.0,
+        "z_max": 46.54
+      },
+      {
+        "name": "RA_Pavilion_Interiors_Furniture",
+        "verts": 168496,
+        "faces": 148604,
+        "tris": 309608,
+        "z_min": 9.58,
+        "z_max": 38.92
+      },
+      {
+        "name": "RA_Pavilion_Interiors_Structure",
+        "verts": 4684,
+        "faces": 3484,
+        "tris": 7084,
+        "z_min": 9.5,
+        "z_max": 41.39
+      },
+      {
+        "name": "RA_South_EndZone_Rohrman",
+        "verts": 6852,
+        "faces": 4734,
+        "tris": 11256,
+        "z_min": 0.95,
+        "z_max": 33.55
+      },
+      {
+        "name": "RA_Tiller_Tunnel_RailYard",
+        "verts": 4388,
+        "faces": 3684,
+        "tris": 7496,
+        "z_min": 0.0,
+        "z_max": 20.88
+      },
+      {
+        "name": "RA_West_Pavilion_Glazing",
+        "verts": 2328,
+        "faces": 1746,
+        "tris": 3492,
+        "z_min": 9.55,
+        "z_max": 41.37
+      },
+      {
+        "name": "RA_West_Pavilion_Shell",
+        "verts": 3816,
+        "faces": 2812,
+        "tris": 5824,
+        "z_min": 9.5,
+        "z_max": 45.22
+      }
+    ]
+  },
+  "materials_and_lights": {
+    "material_count": 67,
+    "flat_2node_materials": 0,
+    "flat_list": [],
+    "object_coord_texbrick": 0,
+    "tex_wave_materials": 0,
+    "tex_wave_list": [],
+    "packed_images": 17,
+    "total_images": 17,
+    "unpacked_images": [],
+    "non_portable_image_paths": 0,
+    "non_portable_list": [],
+    "visible_lights_count": 0,
+    "visible_lights": []
+  },
+  "geometry_gates": {
+    "total_closed_shells": 12535,
+    "inverted_closed_shells": 0,
+    "non_manifold_edges": 0,
+    "smooth_gt_65deg_edges": 0,
+    "mirrored_tex_faces": 0,
+    "mirrored_samples": [],
+    "total_components": 12535,
+    "bfs_floating_gt_18mm": 0,
+    "bfs_floating_gt_25mm": 0,
+    "floating_samples": [],
+    "sat_4mm": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 0,
+      "diff_obj": 0,
+      "total": 0,
+      "area_m2": 0.0,
+      "samples": []
+    },
+    "sat_6mm": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 0,
+      "diff_obj": 0,
+      "total": 0,
+      "area_m2": 0.0,
+      "samples": []
+    },
+    "glazing_total_tris": 3492,
+    "glazing_dual_blocked": 0,
+    "glazing_blocked_samples": [],
+    "se_grand_stair_min_headroom_m": 5.171,
+    "audit_seconds": 30.62
+  },
+  "ALL_GATES_PASS": true
+}

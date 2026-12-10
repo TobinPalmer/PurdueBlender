@@ -1,0 +1,327 @@
+{
+  "building_id": "ross_ade",
+  "building_name": "R140 Ross-Ade Stadium",
+  "revision": "revision_r02",
+  "blend_sha256": "80549af01624ec88083fd35cb992329ad7b34b12b9e251f1522f5724e2f931f4",
+  "blend_bytes": 6058667,
+  "render_engine": "CYCLES_METAL_GPU",
+  "samples": 32,
+  "denoiser": "OPENIMAGEDENOISE",
+  "stale_renders": 0,
+  "shots_rendered": 26,
+  "shots": [
+    {
+      "name": "r02_ext_01_nw_aerial_hero",
+      "kind": "ext",
+      "file": "renders/r02_ext_01_nw_aerial_hero.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 34.0,
+      "ortho_scale": null,
+      "seconds": 21.48
+    },
+    {
+      "name": "r02_ext_02_north_aerial_horseshoe",
+      "kind": "ext",
+      "file": "renders/r02_ext_02_north_aerial_horseshoe.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 32.0,
+      "ortho_scale": null,
+      "seconds": 44.25
+    },
+    {
+      "name": "r02_ext_03_sw_pavilion_beering",
+      "kind": "ext",
+      "file": "renders/r02_ext_03_sw_pavilion_beering.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 28.0,
+      "ortho_scale": null,
+      "seconds": 42.21
+    },
+    {
+      "name": "r02_ext_04_nw_pavilion_colonnade",
+      "kind": "ext",
+      "file": "renders/r02_ext_04_nw_pavilion_colonnade.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 28.0,
+      "ortho_scale": null,
+      "seconds": 24.19
+    },
+    {
+      "name": "r02_ext_05_se_rohrman_tyler_trent",
+      "kind": "ext",
+      "file": "renders/r02_ext_05_se_rohrman_tyler_trent.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 30.0,
+      "ortho_scale": null,
+      "seconds": 23.04
+    },
+    {
+      "name": "r02_ext_06_ne_tiller_east_lights",
+      "kind": "ext",
+      "file": "renders/r02_ext_06_ne_tiller_east_lights.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 32.0,
+      "ortho_scale": null,
+      "seconds": 31.68
+    },
+    {
+      "name": "r02_ext_07_bowl_pavilion_east_facade",
+      "kind": "ext",
+      "file": "renders/r02_ext_07_bowl_pavilion_east_facade.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 25.0,
+      "ortho_scale": null,
+      "seconds": 34.14
+    },
+    {
+      "name": "r02_ext_08_top_nadir_ortho",
+      "kind": "ext",
+      "file": "renders/r02_ext_08_top_nadir_ortho.png",
+      "resolution": [
+        1200,
+        1200
+      ],
+      "lens_mm": 35.0,
+      "ortho_scale": 330.0,
+      "seconds": 65.94
+    },
+    {
+      "name": "r02_int_01_field_sez_rohrman",
+      "kind": "ext",
+      "file": "renders/r02_int_01_field_sez_rohrman.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 26.0,
+      "ortho_scale": null,
+      "seconds": 44.89
+    },
+    {
+      "name": "r02_int_02_tiller_portal_railyard",
+      "kind": "ext",
+      "file": "renders/r02_int_02_tiller_portal_railyard.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 26.0,
+      "ortho_scale": null,
+      "seconds": 51.59
+    },
+    {
+      "name": "r02_int_03_tiller_tunnel_walkout",
+      "kind": "int",
+      "file": "renders/r02_int_03_tiller_tunnel_walkout.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 37.3
+    },
+    {
+      "name": "r02_int_04_team_staging_lockers",
+      "kind": "int",
+      "file": "renders/r02_int_04_team_staging_lockers.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 21.0,
+      "ortho_scale": null,
+      "seconds": 53.41
+    },
+    {
+      "name": "r02_int_05_gate_k_vip_lobby",
+      "kind": "int",
+      "file": "renders/r02_int_05_gate_k_vip_lobby.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 72.28
+    },
+    {
+      "name": "r02_int_06_f03_buchanan_club",
+      "kind": "int",
+      "file": "renders/r02_int_06_f03_buchanan_club.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 73.3
+    },
+    {
+      "name": "r02_int_07_f04_luxury_suite",
+      "kind": "int",
+      "file": "renders/r02_int_07_f04_luxury_suite.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 21.0,
+      "ortho_scale": null,
+      "seconds": 112.24
+    },
+    {
+      "name": "r02_int_08_f06_shively_press_box",
+      "kind": "int",
+      "file": "renders/r02_int_08_f06_shively_press_box.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 92.23
+    },
+    {
+      "name": "r02_int_09_boiler_grill_concession",
+      "kind": "int",
+      "file": "renders/r02_int_09_boiler_grill_concession.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 24.0,
+      "ortho_scale": null,
+      "seconds": 70.06
+    },
+    {
+      "name": "r02_int_10_stadium_restroom",
+      "kind": "int",
+      "file": "renders/r02_int_10_stadium_restroom.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 19.0,
+      "ortho_scale": null,
+      "seconds": 52.49
+    },
+    {
+      "name": "r02_cut_01_pavilion_interior_cutaway",
+      "kind": "cut",
+      "file": "renders/r02_cut_01_pavilion_interior_cutaway.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 30.0,
+      "ortho_scale": null,
+      "seconds": 55.67
+    },
+    {
+      "name": "r02_cut_02_stadium_se_iso_overview",
+      "kind": "ext",
+      "file": "renders/r02_cut_02_stadium_se_iso_overview.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 34.0,
+      "ortho_scale": null,
+      "seconds": 19.38
+    },
+    {
+      "name": "r02_probe_01_north_fascia_struts",
+      "kind": "ext",
+      "file": "renders/r02_probe_01_north_fascia_struts.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 26.0,
+      "ortho_scale": null,
+      "seconds": 13.56
+    },
+    {
+      "name": "r02_probe_02_tiller_bridge_arch",
+      "kind": "ext",
+      "file": "renders/r02_probe_02_tiller_bridge_arch.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 24.0,
+      "ortho_scale": null,
+      "seconds": 28.39
+    },
+    {
+      "name": "r02_probe_03_f02_shively_club_glazing",
+      "kind": "int",
+      "file": "renders/r02_probe_03_f02_shively_club_glazing.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 52.43
+    },
+    {
+      "name": "r02_probe_04_tyler_trent_open_stair",
+      "kind": "ext",
+      "file": "renders/r02_probe_04_tyler_trent_open_stair.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 26.0,
+      "ortho_scale": null,
+      "seconds": 22.14
+    },
+    {
+      "name": "r02_probe_05_f04_lit_corridor_doors",
+      "kind": "int",
+      "file": "renders/r02_probe_05_f04_lit_corridor_doors.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 63.08
+    },
+    {
+      "name": "r02_probe_06_f06_west_broadcast_workroom",
+      "kind": "int",
+      "file": "renders/r02_probe_06_f06_west_broadcast_workroom.png",
+      "resolution": [
+        1280,
+        800
+      ],
+      "lens_mm": 22.0,
+      "ortho_scale": null,
+      "seconds": 56.01
+    }
+  ],
+  "audit_pass": true
+}
