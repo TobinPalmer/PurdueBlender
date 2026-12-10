@@ -31,9 +31,9 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **122** | **21** | 85.3% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **30** | **18** | 62.5% |
-| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **122** | **21** | 85.3% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **30** | **18** | 62.5% |
+| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
 | **All campus buildings** | **232** | **156** | **76** | **67.2%** |
 <!-- 10-of-10-progress:end -->
 
@@ -127,7 +127,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/) |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | [9.2/10 ext · 8.3/10 int (r01)](audit/massing_house_301836568_0fbca0e/second_pass/review_r01/result.json) |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | **[10.0/10 (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/) |
-| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | In progress |
+| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [8.65/10 ext · 7.5/10 int (r01)](audit/rawls_hall/second_pass/review_r01/result.json) |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | **[10.0/10 (r02)](audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/grant_street_parking_garage_pgg_f46c894/) |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301841254_29ab02d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841254_29ab02d/) |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | **[10.0/10 (r02)](audit/black_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/black_cultural_center/) |
@@ -135,9 +135,9 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | **[10.0/10 (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/) |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | **[10.0/10 (r02)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_south_c663781/) |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/baptist_student_foundation_c3d8114/) |
-| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | In progress |
+| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [8.15/10 ext · 7.65/10 int (r01)](audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/review_r01/result.json) |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | **[10.0/10 (r02)](audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/cary_quadrangle_south_cqs_7ee2283/) |
-| 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | In progress |
+| 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | [8.75/10 ext · 7.4/10 int (r01)](audit/massing_house_301841251_8a9a05b/second_pass/review_r01/result.json) |
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/) |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | Remaining |
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | **[10.0/10 (r02)](audit/mcdonald_s_ab77b70/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mcdonald_s_ab77b70/) |
@@ -183,11 +183,11 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | In progress |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |
-| 144 | [Wood Street Parking Garage](modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | In progress |
+| 144 | [Wood Street Parking Garage](modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend) | Tobin Mac | [9.4/10 ext · 7.2/10 int (r01)](audit/massing_wood_street_garage_pgw_2fa056e/second_pass/review_r01/result.json) |
 | 145 | [Campus Edge](modular/buildings/campus_edge_343e3d8.blend) | Tobin | **[10.0/10 (r03)](audit/campus_edge_343e3d8/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/campus_edge_343e3d8/) |
 | 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Tobin Mac | In progress |
 | 147 | [Harrison Street Parking Garage](modular/buildings/harrison_street_parking_garage_823c7d2.blend) | Tobin | **[10.0/10 (r02)](audit/harrison_street_parking_garage_823c7d2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/harrison_street_parking_garage_823c7d2/) |
-| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin Mac | Remaining |
+| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin Mac | In progress |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | **[10.0/10 (r03)](audit/owen_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/owen_hall/) |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Tobin Mac | Remaining |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | **[10.0/10 (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/) |

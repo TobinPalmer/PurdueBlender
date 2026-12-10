@@ -1,0 +1,161 @@
+{
+  "building_id": "massing_wood_street_garage_pgw_2fa056e",
+  "revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend",
+  "asset_bytes": 1061127,
+  "asset_sha256": "ca74db47741d008da369ff6e8e814d83ff697b1eb546c4358259e530ff078d6d",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -19.3928,
+      19.4189
+    ],
+    "y": [
+      -60.4469,
+      60.4567
+    ],
+    "z": [
+      0.0,
+      27.95
+    ]
+  },
+  "contract": {
+    "scene": "Building_massing_wood_street_garage_pgw_2fa056e",
+    "sole_collection": "Asset_massing_wood_street_garage_pgw_2fa056e",
+    "root_ok": true,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "curves": 0,
+    "libs": 0,
+    "packed_imgs": 5,
+    "lights_count": 64,
+    "bad_lights": [],
+    "mesh_count": 9,
+    "mesh_names": [
+      "PGW_Structure_ColumnsRibs",
+      "PGW_Exterior_SpandrelsWalls",
+      "PGW_Decks_DoubleHelix",
+      "PGW_Circulation_Towers",
+      "PGW_Tower_Curtainwalls",
+      "PGW_Tower_Stairs",
+      "PGW_Deck_StripingStops",
+      "PGW_Portals_GatesSignage",
+      "PGW_Lighting_LifeSafety"
+    ],
+    "total_verts": 32464
+  },
+  "materials_total": 27,
+  "sat": {
+    "triangles_tested": 49752,
+    "results": {
+      "4mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      }
+    }
+  },
+  "integrity_and_floating": {
+    "closed_total": 3794,
+    "inverted_total": 0,
+    "non_manifold_edges": 0,
+    "inverted_samples": [],
+    "total_components": 3794,
+    "grounded_components": 3794,
+    "floating_gt_18mm": 0,
+    "floating_samples": []
+  },
+  "forensic": {
+    "flat_2node_materials": [],
+    "object_coord_texbrick": [],
+    "wave_wood_shaders": [],
+    "unpacked_imgs": [],
+    "tmp_image_paths": [],
+    "host_packed_paths": [],
+    "key_materials": {
+      "Mat_Deck_Concrete": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.0,
+        "alpha": 1.0
+      },
+      "Mat_Glass_ClearLobby": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.84,
+        "alpha": 1.0
+      },
+      "Mat_Glass_SmokedBronze": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.5,
+        "alpha": 1.0
+      },
+      "Mat_Light_DeckLED": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.0,
+        "alpha": 1.0
+      },
+      "Mat_Precast_Spandrel": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.0,
+        "alpha": 1.0
+      },
+      "Mat_Soffit_Concrete": {
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.5,
+        "transmission": 0.0,
+        "alpha": 1.0
+      }
+    },
+    "light_summary": {
+      "count": 64,
+      "energies": [
+        180.0,
+        190.0,
+        200.0,
+        220.0,
+        240.0,
+        260.0
+      ],
+      "min_energy": 180.0,
+      "max_energy": 260.0
+    }
+  },
+  "elapsed_s": 24.1
+}
