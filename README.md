@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **166 / 232 buildings verified 10/10 (66 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **34 / 48** (14 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **167 / 232 buildings verified 10/10 (65 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **35 / 48** (13 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **34** | **14** | 70.8% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **35** | **13** | 72.9% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **166** | **66** | **71.6%** |
+| **All campus buildings** | **232** | **167** | **65** | **72.0%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -187,7 +187,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 145 | [Campus Edge](modular/buildings/campus_edge_343e3d8.blend) | Tobin | **[10.0/10 (r03)](audit/campus_edge_343e3d8/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/campus_edge_343e3d8/) |
 | 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Tobin Mac | [8.6/10 ext · 6.0/10 int (r01)](audit/massing_herrick_laboratories_2138103/second_pass/review_r01/result.json) |
 | 147 | [Harrison Street Parking Garage](modular/buildings/harrison_street_parking_garage_823c7d2.blend) | Tobin | **[10.0/10 (r02)](audit/harrison_street_parking_garage_823c7d2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/harrison_street_parking_garage_823c7d2/) |
-| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin Mac | [9.9/10 ext · 8.6/10 int (r01)](audit/national_soil_erosion_laboratory/second_pass/review_r01/result.json) |
+| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin Mac | **[10.0/10 (r02)](audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/national_soil_erosion_laboratory/) |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | **[10.0/10 (r03)](audit/owen_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/owen_hall/) |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Tobin Mac | [8.4/10 ext · 7.4/10 int (r01)](audit/massing_chauncey_cooperative_fid805/second_pass/review_r01/result.json) |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | **[10.0/10 (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/) |
@@ -195,7 +195,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | **[10.0/10 (r02)](audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/) |
 | 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | In progress |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | **[10.0/10 (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/) |
-| 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | Remaining |
+| 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin Mac | In progress |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | **[10.0/10 (r02)](audit/burton_morgan_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/burton_morgan_center/) |
 | 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | **[10.0/10 (r03)](audit/unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/unitarian_universalist_church_of_tippecanoe_county_2a6793d/) |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_police_department_19f467e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_police_department_19f467e/) |

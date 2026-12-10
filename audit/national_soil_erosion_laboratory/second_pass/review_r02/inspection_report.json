@@ -1,0 +1,124 @@
+{
+  "asset_id": "national_soil_erosion_laboratory",
+  "blend_path": "modular/buildings/national_soil_erosion_laboratory.blend",
+  "sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
+  "size_bytes": 4893170,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_national_soil_erosion_laboratory"
+  ],
+  "root_name": "AssetRoot",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "unparented_objects": [],
+  "cameras_count": 0,
+  "fonts_count": 0,
+  "curves_count": 0,
+  "libraries_count": 0,
+  "massing_datablocks": [],
+  "packed_images_count": 4,
+  "packed_images": [
+    {
+      "name": "nserl_lobby_usle_plaque",
+      "size": [
+        2048,
+        1024
+      ],
+      "channels": 4,
+      "filepath": "//textures/nserl_lobby_usle_plaque.png",
+      "packed_filepaths": [
+        "//textures/nserl_lobby_usle_plaque.png"
+      ]
+    },
+    {
+      "name": "nserl_posters_atlas",
+      "size": [
+        2048,
+        2048
+      ],
+      "channels": 4,
+      "filepath": "//textures/nserl_posters_atlas.png",
+      "packed_filepaths": [
+        "//textures/nserl_posters_atlas.png"
+      ]
+    },
+    {
+      "name": "nserl_wepp_screen",
+      "size": [
+        2048,
+        1152
+      ],
+      "channels": 4,
+      "filepath": "//textures/nserl_wepp_screen.png",
+      "packed_filepaths": [
+        "//textures/nserl_wepp_screen.png"
+      ]
+    },
+    {
+      "name": "nserl_whiteboard_notes",
+      "size": [
+        2048,
+        1024
+      ],
+      "channels": 4,
+      "filepath": "//textures/nserl_whiteboard_notes.png",
+      "packed_filepaths": [
+        "//textures/nserl_whiteboard_notes.png"
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "non_portable_image_paths": [],
+  "materials_total": 57,
+  "flat_2node_materials": [],
+  "obj_coord_tex_brick": [],
+  "wave_wood_shaders": [],
+  "lights_total": 25,
+  "visible_lights": [],
+  "mesh_objects": [
+    "NSERL_Archive_And_Pump_Plant",
+    "NSERL_Exterior_Brick_Shell",
+    "NSERL_HighBay_Flume_DropTower",
+    "NSERL_Interior_Labs_Restrooms",
+    "NSERL_Interior_Lobby_Offices_Seminar",
+    "NSERL_Interior_Partitions_Ceilings",
+    "NSERL_Slabs_Roofs_Mechanicals"
+  ],
+  "bounds_min": [
+    -32.4602,
+    -25.5869,
+    0.0
+  ],
+  "bounds_max": [
+    32.4644,
+    25.5867,
+    13.1
+  ],
+  "total_verts": 115176,
+  "total_polys": 91124,
+  "total_tris": 197604,
+  "non_manifold_edges": 0,
+  "islands_total": 8246,
+  "closed_islands": 8246,
+  "inverted_closed_shells": 0,
+  "mirrored_img_uvs_count": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj_same_mat": 0,
+    "same_obj_same_mat": 0
+  },
+  "floating_gt_18mm_count": 0,
+  "floating_gt_25mm_count": 0,
+  "sky_leaks_count": 0
+}

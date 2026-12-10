@@ -7290,8 +7290,8 @@
     {
       "name": "National Soil Erosion Laboratory",
       "asset": "modular/buildings/national_soil_erosion_laboratory.blend",
-      "grade": 8.0,
-      "grade_cell": "8.0/10",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json)",
       "status": "Finished",
       "building_id": "national_soil_erosion_laboratory",
       "old_rank": 84,
@@ -7332,8 +7332,8 @@
       "prominence_points": 5.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/national_soil_erosion_laboratory/README.md",
       "rank": 148
     },
     {
