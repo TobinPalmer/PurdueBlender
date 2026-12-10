@@ -1,0 +1,1498 @@
+{
+  "building_id": "massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+  "asset_sha256": "ad6021efdecbc6d5fb1a2972e560d7fd3a4b9917d1a0504de8342fc0fee8bb7b",
+  "file_size_bytes": 8244157,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+    "sole_collection_ok": true,
+    "root_name": "AssetRoot",
+    "root_ok": true,
+    "object_count": 43,
+    "mesh_count": 12,
+    "light_count": 30,
+    "total_verts": 123261,
+    "total_polys": 97811,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "MJIS_ACT_Ceiling_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_Brick_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_Brick_Bump",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_DonorSign_Art",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_LabMonitor_Art",
+        "size": [
+          512,
+          256
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_MetalPanel_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_MetalPanel_Bump",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_NavyCarpet_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_SlateTile_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_SlideScreen_Art",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_Terrazzo_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_TPO_Roof_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_WalnutPanel_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": ""
+      },
+      {
+        "name": "MJIS_Whiteboard_Art",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": ""
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_world_m": {
+    "x": [
+      -657.4152,
+      -569.9952
+    ],
+    "y": [
+      -610.4069,
+      -549.9681
+    ],
+    "z": [
+      0.0,
+      19.95
+    ],
+    "size": [
+      87.42,
+      60.4387,
+      19.95
+    ]
+  },
+  "materials": {
+    "total_materials": 46,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 30,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 206582,
+    "4mm": {
+      "diff_mat_same_normal": 928,
+      "cross_obj_same_mat_same_normal": 25,
+      "same_obj_same_mat_same_normal": 3729,
+      "opp_normal_total": 24369,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 4.72,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 2.35,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 6.22,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 2.35,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 1.14,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 17.53,
+          "local": [
+            -0.34,
+            2.55,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 4.73,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 2.36,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 6.28,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 2.36,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 1.14,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 17.63,
+          "local": [
+            -0.34,
+            11.22,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 6.27,
+          "local": [
+            -0.35,
+            2.59,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 17.63,
+          "local": [
+            -0.35,
+            2.59,
+            5.1
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_a": "MJIS_Anodized_Aluminum",
+          "obj_b": "MJIS_Exterior_CurtainWalls_Glazing",
+          "mat_b": "MJIS_Anodized_Aluminum",
+          "dist_mm": 0.0,
+          "area_cm2": 40.84,
+          "local": [
+            -0.35,
+            2.59,
+            5.1
+          ]
+        }
+      ]
+    },
+    "6mm": {
+      "diff_mat_same_normal": 1316,
+      "cross_obj_same_mat_same_normal": 25,
+      "same_obj_same_mat_same_normal": 3762,
+      "opp_normal_total": 59747,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            2.58,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            2.58,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            2.61,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            2.58,
+            12.5,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            2.61,
+            12.48,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            3.98,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            3.98,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            4.01,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            3.98,
+            12.5,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            4.01,
+            12.48,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            5.38,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            5.38,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            5.41,
+            12.53,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            5.38,
+            12.5,
+            0.67
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "MJIS_Interior_F1_Furnishings",
+          "mat_a": "MJIS_Brushed_Stainless",
+          "obj_b": "MJIS_Interior_F1_Furnishings",
+          "mat_b": "MJIS_Brushed_Stainless",
+          "dist_mm": 0.0,
+          "area_cm2": 0.15,
+          "local": [
+            5.41,
+            12.48,
+            0.67
+          ]
+        }
+      ]
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 10007,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 10007,
+      "grounded_count": 9981,
+      "floating_count": 26,
+      "samples": [
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 1.264,
+          "local": [
+            17.9,
+            17.93,
+            1.42
+          ],
+          "size": [
+            0.7,
+            0.05,
+            0.316
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 1.279,
+          "local": [
+            17.9,
+            17.89,
+            1.42
+          ],
+          "size": [
+            0.67,
+            0.006,
+            0.286
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 0.918,
+          "local": [
+            30.5,
+            6.98,
+            1.07
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 0.932,
+          "local": [
+            30.5,
+            6.95,
+            1.07
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 0.918,
+          "local": [
+            35.8,
+            6.98,
+            1.07
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 0.932,
+          "local": [
+            35.8,
+            6.95,
+            1.07
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 0.918,
+          "local": [
+            41.2,
+            6.98,
+            1.07
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 0.932,
+          "local": [
+            41.2,
+            6.95,
+            1.07
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 0.918,
+          "local": [
+            46.6,
+            6.98,
+            1.07
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 0.932,
+          "local": [
+            46.6,
+            6.95,
+            1.07
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F2_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 6.388,
+          "local": [
+            30.8,
+            6.68,
+            6.54
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F2_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 6.402,
+          "local": [
+            30.8,
+            6.65,
+            6.54
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F2_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 6.388,
+          "local": [
+            37.5,
+            6.68,
+            6.54
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F2_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 6.402,
+          "local": [
+            37.5,
+            6.65,
+            6.54
+          ],
+          "size": [
+            0.532,
+            0.006,
+            0.268
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F2_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 6.388,
+          "local": [
+            44.1,
+            6.68,
+            6.54
+          ],
+          "size": [
+            0.56,
+            0.04,
+            0.296
+          ]
+        }
+      ]
+    },
+    "25mm_ground_12cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.12,
+      "total_islands": 10007,
+      "grounded_count": 10005,
+      "floating_count": 2,
+      "samples": [
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Dark_Steel",
+          "z_min": 1.264,
+          "local": [
+            17.9,
+            17.93,
+            1.42
+          ],
+          "size": [
+            0.7,
+            0.05,
+            0.316
+          ]
+        },
+        {
+          "obj": "MJIS_Interior_F1_Furnishings",
+          "mat": "MJIS_Lab_Monitor",
+          "z_min": 1.279,
+          "local": [
+            17.9,
+            17.89,
+            1.42
+          ],
+          "size": [
+            0.67,
+            0.006,
+            0.286
+          ]
+        }
+      ]
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "MJIS_Donor_Plaque",
+      "MJIS_Int_ACT_Ceiling",
+      "MJIS_Int_Lab_Epoxy",
+      "MJIS_Int_Navy_Carpet",
+      "MJIS_Int_Slate_Tile",
+      "MJIS_Int_Terrazzo",
+      "MJIS_Int_Walnut_Paneling",
+      "MJIS_Lab_Monitor",
+      "MJIS_Lecture_Screen",
+      "MJIS_Metal_Panel",
+      "MJIS_Red_Brick",
+      "MJIS_Roof_TPO",
+      "MJIS_Whiteboard"
+    ],
+    "total_image_textured_faces": 3361,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_led_column_collisions": {
+    "count": 26,
+    "samples": [
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          69.0,
+          9.0,
+          4.12
+        ],
+        "col_obj": "MJIS_Structural_Slabs_Ceilings_Columns",
+        "col_mat": "MJIS_Int_Drywall_OffWhite",
+        "col_local": [
+          67.5,
+          8.8,
+          2.11
+        ],
+        "col_z": [
+          0.02,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          69.0,
+          9.0,
+          4.12
+        ],
+        "col_obj": "MJIS_Structural_Slabs_Ceilings_Columns",
+        "col_mat": "MJIS_Int_Drywall_OffWhite",
+        "col_local": [
+          73.5,
+          8.8,
+          2.11
+        ],
+        "col_z": [
+          0.02,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          17.9,
+          29.5,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.8,
+          29.5,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          33.5,
+          29.5,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.4,
+          29.5,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          17.9,
+          35.8,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.8,
+          35.8,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          33.5,
+          35.8,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.4,
+          35.8,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          17.9,
+          42.1,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.8,
+          42.1,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F1_Furnishings",
+        "led_local": [
+          33.5,
+          42.1,
+          3.76
+        ],
+        "col_obj": "MJIS_Interior_F1_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.4,
+          42.1,
+          3.05
+        ],
+        "col_z": [
+          1.9,
+          4.2
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          63.0,
+          20.85,
+          8.2
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          63.0,
+          20.8,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          70.5,
+          20.85,
+          8.2
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          70.5,
+          20.8,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          77.5,
+          20.85,
+          8.2
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          77.5,
+          20.8,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          17.6,
+          29.5,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.5,
+          29.5,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          33.6,
+          29.5,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.8,
+          29.5,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          17.6,
+          35.8,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.5,
+          35.8,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          33.6,
+          35.8,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.8,
+          35.8,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          17.6,
+          42.1,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          17.5,
+          42.1,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F2_Furnishings",
+        "led_local": [
+          33.6,
+          42.1,
+          8.23
+        ],
+        "col_obj": "MJIS_Interior_F2_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          33.8,
+          42.1,
+          8.01
+        ],
+        "col_z": [
+          7.37,
+          8.65
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F3_Furnishings",
+        "led_local": [
+          63.0,
+          20.85,
+          13.51
+        ],
+        "col_obj": "MJIS_Interior_F3_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          63.0,
+          20.8,
+          13.1
+        ],
+        "col_z": [
+          12.24,
+          13.95
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F3_Furnishings",
+        "led_local": [
+          70.5,
+          20.85,
+          13.51
+        ],
+        "col_obj": "MJIS_Interior_F3_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          70.5,
+          20.8,
+          13.1
+        ],
+        "col_z": [
+          12.24,
+          13.95
+        ]
+      },
+      {
+        "led_obj": "MJIS_Interior_F3_Furnishings",
+        "led_local": [
+          77.5,
+          20.85,
+          13.51
+        ],
+        "col_obj": "MJIS_Interior_F3_Furnishings",
+        "col_mat": "MJIS_Int_Drywall_AccentGrey",
+        "col_local": [
+          77.5,
+          20.8,
+          13.1
+        ],
+        "col_z": [
+          12.24,
+          13.95
+        ]
+      }
+    ]
+  },
+  "mesh_inventory": [
+    {
+      "name": "MJIS_Exterior_CurtainWalls_Glazing",
+      "verts": 17600,
+      "polys": 13200,
+      "local_x": [
+        -0.48,
+        84.86
+      ],
+      "local_y": [
+        1.47,
+        57.01
+      ],
+      "z": [
+        0.0,
+        16.75
+      ]
+    },
+    {
+      "name": "MJIS_Exterior_Masonry_Panels",
+      "verts": 5337,
+      "polys": 5580,
+      "local_x": [
+        -2.22,
+        85.09
+      ],
+      "local_y": [
+        0.0,
+        57.94
+      ],
+      "z": [
+        0.0,
+        19.65
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F1_Furnishings",
+      "verts": 33896,
+      "polys": 25322,
+      "local_x": [
+        1.2,
+        82.2
+      ],
+      "local_y": [
+        3.0,
+        53.85
+      ],
+      "z": [
+        0.02,
+        4.2
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F1_Walls_Trim",
+      "verts": 1744,
+      "polys": 1404,
+      "local_x": [
+        8.2,
+        81.33
+      ],
+      "local_y": [
+        2.65,
+        54.29
+      ],
+      "z": [
+        0.02,
+        4.2
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F2_Furnishings",
+      "verts": 26256,
+      "polys": 19534,
+      "local_x": [
+        1.2,
+        80.95
+      ],
+      "local_y": [
+        2.9,
+        53.85
+      ],
+      "z": [
+        5.49,
+        8.65
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F2_Walls_Trim",
+      "verts": 1872,
+      "polys": 1436,
+      "local_x": [
+        8.2,
+        81.33
+      ],
+      "local_y": [
+        2.25,
+        54.29
+      ],
+      "z": [
+        5.49,
+        8.65
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F3_Furnishings",
+      "verts": 26256,
+      "polys": 19534,
+      "local_x": [
+        1.2,
+        80.95
+      ],
+      "local_y": [
+        2.9,
+        53.85
+      ],
+      "z": [
+        10.36,
+        13.95
+      ]
+    },
+    {
+      "name": "MJIS_Interior_F3_Walls_Trim",
+      "verts": 1872,
+      "polys": 1436,
+      "local_x": [
+        8.2,
+        81.33
+      ],
+      "local_y": [
+        2.25,
+        54.29
+      ],
+      "z": [
+        10.36,
+        13.95
+      ]
+    },
+    {
+      "name": "MJIS_Roof_Mechanical_Flues",
+      "verts": 522,
+      "polys": 391,
+      "local_x": [
+        0.2,
+        84.95
+      ],
+      "local_y": [
+        1.54,
+        57.54
+      ],
+      "z": [
+        15.24,
+        19.95
+      ]
+    },
+    {
+      "name": "MJIS_Site_Walks_Landscaping",
+      "verts": 3438,
+      "polys": 6314,
+      "local_x": [
+        -2.2,
+        85.2
+      ],
+      "local_y": [
+        -2.5,
+        55.2
+      ],
+      "z": [
+        0.0,
+        3.5
+      ]
+    },
+    {
+      "name": "MJIS_Structural_Slabs_Ceilings_Columns",
+      "verts": 1116,
+      "polys": 1146,
+      "local_x": [
+        0.42,
+        84.72
+      ],
+      "local_y": [
+        1.76,
+        57.54
+      ],
+      "z": [
+        0.0,
+        14.01
+      ]
+    },
+    {
+      "name": "MJIS_Vertical_Circulation_Stairs_Elevators",
+      "verts": 3352,
+      "polys": 2514,
+      "local_x": [
+        20.03,
+        83.77
+      ],
+      "local_y": [
+        2.18,
+        17.6
+      ],
+      "z": [
+        0.02,
+        13.95
+      ]
+    }
+  ]
+}
