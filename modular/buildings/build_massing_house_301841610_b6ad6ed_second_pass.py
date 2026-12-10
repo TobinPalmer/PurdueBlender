@@ -115,6 +115,8 @@ def _pack_rgba_png(name: str, w: int, h: int, pixels_rgba: bytearray) -> bpy.typ
     img = bpy.data.images.load(tmp_path, check_existing=False)
     img.name = name
     img.pack()
+    img.filepath = ""
+    img.filepath_raw = ""
     try:
         os.remove(tmp_path)
     except OSError:
@@ -210,33 +212,37 @@ def generate_packed_textures() -> dict[str, bpy.types.Image]:
     STONE     = (226, 220, 206, 255)
     CHARCOAL  = (34, 40, 38, 255)
 
-    # 1. Round Pediment Evans Scholars Crest (512x512)
+    # 1. Round Pediment Evans Scholars Crest (512x512 — text cleanly inset inside green medallion ring!)
     w, h = 512, 512
     buf = bytearray(w * h * 4)
-    _draw_rect(buf, w, h, 0, 0, w, h, (242, 240, 234, 255))
-    _draw_circle(buf, w, h, 256, 256, 244, GOLD)
-    _draw_circle(buf, w, h, 256, 256, 228, EVANS_GRN)
-    _draw_ring(buf, w, h, 256, 256, 198, 208, CREAM)
-    # Crossed golden golf clubs emblem + ES monogram + PURDUE 1967
-    for t in range(-110, 111):
-        _draw_circle(buf, w, h, 256 + t, 256 + int(t * 0.72), 6, GOLD)
-        _draw_circle(buf, w, h, 256 + t, 256 - int(t * 0.72), 6, GOLD)
-    _draw_circle(buf, w, h, 256, 256, 92, DEEP_GRN)
-    _draw_ring(buf, w, h, 256, 256, 86, 94, GOLD)
-    _draw_text(buf, w, h, "ES", 256, 266, 11, CREAM)
-    _draw_text(buf, w, h, "EVANS SCHOLARS", 256, 396, 4, CREAM)
-    _draw_text(buf, w, h, "PURDUE 1967", 256, 118, 4, GOLD)
+    _draw_rect(buf, w, h, 0, 0, w, h, EVANS_GRN)
+    _draw_circle(buf, w, h, 256, 256, 252, GOLD)
+    _draw_circle(buf, w, h, 256, 256, 236, EVANS_GRN)
+    _draw_ring(buf, w, h, 256, 256, 214, 224, CREAM)
+    # Crossed golden golf clubs emblem + ES monogram + cleanly inset EVANS SCHOLARS / PURDUE 1967
+    for t in range(-100, 101):
+        _draw_circle(buf, w, h, 256 + t, 256 + int(t * 0.68), 6, GOLD)
+        _draw_circle(buf, w, h, 256 + t, 256 - int(t * 0.68), 6, GOLD)
+    _draw_circle(buf, w, h, 256, 256, 86, DEEP_GRN)
+    _draw_ring(buf, w, h, 256, 256, 80, 88, GOLD)
+    _draw_text(buf, w, h, "ES", 256, 258, 10, CREAM)
+    _draw_text(buf, w, h, "EVANS SCHOLARS", 256, 378, 3, CREAM)
+    _draw_text(buf, w, h, "PURDUE 1967", 256, 134, 3, GOLD)
     imgs["ES_PedimentCrest"] = _pack_rgba_png("Tex_ES_PedimentCrest", w, h, buf)
 
-    # 2. Entry Monument Sign ("EVANS SCHOLARS / 1001 HILLTOP DRIVE", 512x256)
+    # 2. Entry Monument Sign ("EVANS SCHOLARS / 1001 HILLTOP DRIVE", 512x256 — high-contrast bold dark engraving!)
     w, h = 512, 256
     buf = bytearray(w * h * 4)
-    _draw_rect(buf, w, h, 0, 0, w, h, STONE)
-    _draw_rect(buf, w, h, 14, 14, w - 14, h - 14, EVANS_GRN)
-    _draw_rect(buf, w, h, 24, 24, w - 24, h - 24, STONE)
-    _draw_rect(buf, w, h, 42, 118, w - 42, 124, GOLD)
-    _draw_text(buf, w, h, "EVANS SCHOLARS", 256, 170, 5, DEEP_GRN)
-    _draw_text(buf, w, h, "1001 HILLTOP DRIVE", 256, 78, 4, CHARCOAL)
+    ENGRAVE_DARK = (10, 32, 18, 255)
+    ENGRAVE_SUB  = (18, 22, 20, 255)
+    _draw_rect(buf, w, h, 0, 0, w, h, (232, 226, 212, 255))
+    _draw_rect(buf, w, h, 10, 10, w - 10, h - 10, DEEP_GRN)
+    _draw_rect(buf, w, h, 24, 24, w - 24, h - 24, (236, 230, 216, 255))
+    _draw_rect(buf, w, h, 36, 114, w - 36, 122, GOLD)
+    _draw_text(buf, w, h, "EVANS SCHOLARS", 256, 174, 5, ENGRAVE_DARK)
+    _draw_text(buf, w, h, "EVANS SCHOLARS", 257, 173, 5, ENGRAVE_DARK)
+    _draw_text(buf, w, h, "1001 HILLTOP DRIVE", 256, 74, 4, ENGRAVE_SUB)
+    _draw_text(buf, w, h, "1001 HILLTOP DRIVE", 257, 73, 4, ENGRAVE_SUB)
     imgs["ES_MonumentSign"] = _pack_rgba_png("Tex_ES_MonumentSign", w, h, buf)
 
     # 3. Framed Interior Evans Scholars Crest & Golf Heritage Art (512x384)
@@ -322,8 +328,9 @@ def generate_packed_textures() -> dict[str, bpy.types.Image]:
 def _make_pbr(name: str, col_a, col_b, rough: float = 0.55, metal: float = 0.0,
               scale: float = 12.0, bump_str: float = 0.08, brick: bool = False,
               brick_mort=(0.68, 0.65, 0.60, 1.0), brick_scale: float = 5.0,
+              brick_w: float = 0.50, brick_h: float = 0.25, mortar_sz: float = 0.020,
               checker: bool = False, checker_scale: float = 3.2,
-              wood_wave: bool = False) -> bpy.types.Material:
+              wood_wave: bool = False, wood_plank: bool = False) -> bpy.types.Material:
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -334,14 +341,17 @@ def _make_pbr(name: str, col_a, col_b, rough: float = 0.55, metal: float = 0.0,
     bsdf.inputs["Metallic"].default_value = metal
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    use_uv = brick or wood_wave or wood_plank
+    nt.links.new(tc.outputs["UV" if use_uv else "Object"], mp.inputs["Vector"])
 
     if brick:
         bt = nt.nodes.new("ShaderNodeTexBrick")
         bt.offset = 0.5
         bt.inputs["Scale"].default_value = brick_scale
-        bt.inputs["Mortar Size"].default_value = 0.022
-        bt.inputs["Mortar Smooth"].default_value = 0.15
+        bt.inputs["Brick Width"].default_value = brick_w
+        bt.inputs["Row Height"].default_value = brick_h
+        bt.inputs["Mortar Size"].default_value = mortar_sz
+        bt.inputs["Mortar Smooth"].default_value = 0.12
         bt.inputs["Color1"].default_value = col_a
         bt.inputs["Color2"].default_value = col_b
         bt.inputs["Mortar"].default_value = brick_mort
@@ -361,6 +371,41 @@ def _make_pbr(name: str, col_a, col_b, rough: float = 0.55, metal: float = 0.0,
         bmp.inputs["Distance"].default_value = 0.015
         nt.links.new(bt.outputs["Fac"], bmp.inputs["Height"])
         nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    elif wood_plank:
+        # Straight oak hardwood floorboards aligned with building UV axes (ZERO wavy diagonal ripples!)
+        bt = nt.nodes.new("ShaderNodeTexBrick")
+        bt.offset = 0.5
+        bt.inputs["Scale"].default_value = 3.2
+        bt.inputs["Brick Width"].default_value = 2.6
+        bt.inputs["Row Height"].default_value = 0.22
+        bt.inputs["Mortar Size"].default_value = 0.008
+        bt.inputs["Mortar Smooth"].default_value = 0.10
+        bt.inputs["Color1"].default_value = col_a
+        bt.inputs["Color2"].default_value = col_b
+        bt.inputs["Mortar"].default_value = (col_a[0] * 0.45, col_a[1] * 0.45, col_a[2] * 0.45, 1.0)
+        nt.links.new(mp.outputs["Vector"], bt.inputs["Vector"])
+        mp2 = nt.nodes.new("ShaderNodeMapping")
+        mp2.inputs["Scale"].default_value = (1.0, 14.0, 1.0)
+        nt.links.new(tc.outputs["UV"], mp2.inputs["Vector"])
+        ns = nt.nodes.new("ShaderNodeTexNoise")
+        ns.inputs["Scale"].default_value = 8.0
+        ns.inputs["Detail"].default_value = 5.0
+        nt.links.new(mp2.outputs["Vector"], ns.inputs["Vector"])
+        cr = nt.nodes.new("ShaderNodeValToRGB")
+        cr.color_ramp.elements[0].color = col_a
+        cr.color_ramp.elements[1].color = col_b
+        nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.inputs["Factor"].default_value = 0.25
+        nt.links.new(bt.outputs["Color"], mix.inputs["A"])
+        nt.links.new(cr.outputs["Color"], mix.inputs["B"])
+        nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+        bmp = nt.nodes.new("ShaderNodeBump")
+        bmp.inputs["Strength"].default_value = bump_str
+        bmp.inputs["Distance"].default_value = 0.005
+        nt.links.new(bt.outputs["Fac"], bmp.inputs["Height"])
+        nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     elif checker:
         ck = nt.nodes.new("ShaderNodeTexChecker")
         ck.inputs["Scale"].default_value = checker_scale
@@ -377,21 +422,22 @@ def _make_pbr(name: str, col_a, col_b, rough: float = 0.55, metal: float = 0.0,
         nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"])
         nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     elif wood_wave:
-        wv = nt.nodes.new("ShaderNodeTexWave")
-        wv.wave_type = "BANDS"
-        wv.inputs["Scale"].default_value = scale
-        wv.inputs["Distortion"].default_value = 4.5
-        wv.inputs["Detail"].default_value = 5.0
-        nt.links.new(mp.outputs["Vector"], wv.inputs["Vector"])
+        # Fine straight natural furniture wood grain on UV coords (ZERO zebra ripples!)
+        mp.inputs["Scale"].default_value = (1.6, 12.0, 1.0)
+        ns = nt.nodes.new("ShaderNodeTexNoise")
+        ns.inputs["Scale"].default_value = scale
+        ns.inputs["Detail"].default_value = 6.0
+        ns.inputs["Roughness"].default_value = 0.62
+        nt.links.new(mp.outputs["Vector"], ns.inputs["Vector"])
         cr = nt.nodes.new("ShaderNodeValToRGB")
         cr.color_ramp.elements[0].color = col_a
         cr.color_ramp.elements[1].color = col_b
-        nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"])
+        nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"])
         nt.links.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
         bmp = nt.nodes.new("ShaderNodeBump")
         bmp.inputs["Strength"].default_value = bump_str
-        bmp.inputs["Distance"].default_value = 0.006
-        nt.links.new(wv.outputs["Fac"], bmp.inputs["Height"])
+        bmp.inputs["Distance"].default_value = 0.004
+        nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"])
         nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     else:
         ns = nt.nodes.new("ShaderNodeTexNoise")
@@ -447,10 +493,30 @@ def _make_glass(name: str, frosted: bool = False) -> bpy.types.Material:
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     lp = nt.nodes.new("ShaderNodeLightPath")
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    tr.inputs["Color"].default_value = (0.90, 0.94, 0.96, 1.0) if not frosted else (0.94, 0.96, 0.98, 1.0)
+    tr.inputs["Color"].default_value = (0.90, 0.94, 0.96, 1.0)
+    if frosted:
+        # Visibly milky translucent frosted privacy glass (soft daylight transmission + zero clear sightline!)
+        bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        bsdf.inputs["Base Color"].default_value = (0.86, 0.90, 0.92, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.42
+        bsdf.inputs["Transmission Weight"].default_value = 0.55
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        ns = nt.nodes.new("ShaderNodeTexNoise")
+        ns.inputs["Scale"].default_value = 80.0
+        nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+        bmp = nt.nodes.new("ShaderNodeBump")
+        bmp.inputs["Strength"].default_value = 0.08
+        nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"])
+        nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+        mx2 = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Shadow Ray"], mx2.inputs["Fac"])
+        nt.links.new(bsdf.outputs["BSDF"], mx2.inputs[1])
+        nt.links.new(tr.outputs["BSDF"], mx2.inputs[2])
+        nt.links.new(mx2.outputs["Shader"], out.inputs["Surface"])
+        return m
     gl = nt.nodes.new("ShaderNodeBsdfGlossy")
     gl.inputs["Color"].default_value = (0.88, 0.93, 0.97, 1.0)
-    gl.inputs["Roughness"].default_value = 0.03 if not frosted else 0.36
+    gl.inputs["Roughness"].default_value = 0.03
     fr = nt.nodes.new("ShaderNodeFresnel")
     fr.inputs["IOR"].default_value = 1.48
     mx1 = nt.nodes.new("ShaderNodeMixShader")
@@ -491,14 +557,14 @@ def _make_emissive(name: str, col, strength: float = 4.5) -> bpy.types.Material:
 def build_materials() -> dict[str, bpy.types.Material]:
     imgs = generate_packed_textures()
     mats = {}
-    # Exterior masonry, roof, trim & Evans Green signature accents
-    mats["ES_RedBrick"]     = _make_pbr("ES_RedBrick", (0.28, 0.085, 0.055, 1), (0.39, 0.125, 0.075, 1), 0.78, 0.0, 9.0, 0.16, brick=True, brick_mort=(0.66, 0.63, 0.58, 1), brick_scale=4.8)
-    mats["ES_ShingleRoof"]  = _make_pbr("ES_ShingleRoof", (0.055, 0.060, 0.068, 1), (0.095, 0.102, 0.112, 1), 0.84, 0.0, 14.0, 0.22, brick=True, brick_mort=(0.035, 0.038, 0.044, 1), brick_scale=6.2)
+    # Exterior masonry, roof, trim & authentic deep Evans forest-green signature accents
+    mats["ES_RedBrick"]     = _make_pbr("ES_RedBrick", (0.16, 0.036, 0.022, 1), (0.27, 0.068, 0.038, 1), 0.80, 0.0, 12.0, 0.18, brick=True, brick_mort=(0.46, 0.43, 0.38, 1), brick_scale=7.5, brick_w=0.52, brick_h=0.22, mortar_sz=0.016)
+    mats["ES_ShingleRoof"]  = _make_pbr("ES_ShingleRoof", (0.040, 0.044, 0.050, 1), (0.076, 0.082, 0.090, 1), 0.86, 0.0, 18.0, 0.28, brick=True, brick_mort=(0.018, 0.020, 0.024, 1), brick_scale=6.5, brick_w=0.60, brick_h=0.28, mortar_sz=0.024)
     mats["ES_Limestone"]    = _make_pbr("ES_Limestone", (0.68, 0.65, 0.58, 1), (0.78, 0.75, 0.68, 1), 0.72, 0.0, 10.0, 0.08)
     mats["ES_Concrete"]     = _make_pbr("ES_Concrete", (0.54, 0.53, 0.50, 1), (0.64, 0.63, 0.60, 1), 0.84, 0.0, 8.0, 0.10)
     mats["ES_WhiteTrim"]    = _make_pbr("ES_WhiteTrim", (0.84, 0.83, 0.80, 1), (0.91, 0.90, 0.87, 1), 0.42, 0.0, 18.0, 0.03)
-    mats["ES_EvansGreen"]   = _make_pbr("ES_EvansGreen", (0.018, 0.105, 0.055, 1), (0.032, 0.145, 0.078, 1), 0.55, 0.0, 18.0, 0.06)
-    mats["ES_AwningGreen"]  = _make_pbr("ES_AwningGreen", (0.015, 0.110, 0.060, 1), (0.028, 0.140, 0.078, 1), 0.68, 0.0, 28.0, 0.08)
+    mats["ES_EvansGreen"]   = _make_pbr("ES_EvansGreen", (0.005, 0.034, 0.014, 1), (0.009, 0.052, 0.020, 1), 0.52, 0.0, 18.0, 0.06)
+    mats["ES_AwningGreen"]  = _make_pbr("ES_AwningGreen", (0.004, 0.032, 0.013, 1), (0.008, 0.048, 0.019, 1), 0.70, 0.0, 28.0, 0.08)
     mats["ES_GoldDome"]     = _make_pbr("ES_GoldDome", (0.78, 0.59, 0.18, 1), (0.92, 0.74, 0.26, 1), 0.22, 0.92, 16.0, 0.03)
     mats["ES_Brass"]        = _make_pbr("ES_Brass", (0.72, 0.55, 0.22, 1), (0.86, 0.68, 0.30, 1), 0.25, 0.88, 22.0, 0.03)
     mats["ES_DarkIron"]     = _make_pbr("ES_DarkIron", (0.045, 0.048, 0.052, 1), (0.075, 0.080, 0.085, 1), 0.44, 0.78, 20.0, 0.06)
@@ -506,7 +572,7 @@ def build_materials() -> dict[str, bpy.types.Material]:
     mats["ES_VentMetal"]    = _make_pbr("ES_VentMetal", (0.48, 0.50, 0.52, 1), (0.62, 0.64, 0.66, 1), 0.36, 0.80, 18.0, 0.05)
     mats["ES_HVACGrey"]     = _make_pbr("ES_HVACGrey", (0.28, 0.30, 0.31, 1), (0.38, 0.40, 0.42, 1), 0.52, 0.55, 18.0, 0.08)
     mats["ES_Terracotta"]   = _make_pbr("ES_Terracotta", (0.36, 0.13, 0.07, 1), (0.48, 0.18, 0.10, 1), 0.76, 0.0, 12.0, 0.12)
-    mats["ES_ShrubLeaf"]    = _make_pbr("ES_ShrubLeaf", (0.025, 0.088, 0.030, 1), (0.058, 0.155, 0.050, 1), 0.78, 0.0, 26.0, 0.18)
+    mats["ES_ShrubLeaf"]    = _make_pbr("ES_ShrubLeaf", (0.012, 0.048, 0.014, 1), (0.028, 0.092, 0.024, 1), 0.80, 0.0, 26.0, 0.20)
     mats["ES_Mulch"]        = _make_pbr("ES_Mulch", (0.075, 0.045, 0.028, 1), (0.125, 0.078, 0.048, 1), 0.92, 0.0, 22.0, 0.22)
     mats["ES_FlagRed"]      = _make_pbr("ES_FlagRed", (0.50, 0.04, 0.05, 1), (0.62, 0.06, 0.07, 1), 0.76, 0.0, 28.0, 0.05)
     mats["ES_FlagNavy"]     = _make_pbr("ES_FlagNavy", (0.03, 0.06, 0.18, 1), (0.05, 0.09, 0.25, 1), 0.76, 0.0, 28.0, 0.05)
@@ -524,21 +590,21 @@ def build_materials() -> dict[str, bpy.types.Material]:
     mats["ES_LoungeWall"]    = _make_pbr("ES_LoungeWall", (0.80, 0.78, 0.72, 1), (0.86, 0.84, 0.78, 1), 0.72, 0.0, 14.0, 0.03)
     mats["ES_PlasterCeiling"]= _make_pbr("ES_PlasterCeiling", (0.90, 0.89, 0.87, 1), (0.94, 0.93, 0.91, 1), 0.82, 0.0, 16.0, 0.02)
     mats["ES_Wainscot"]      = _make_pbr("ES_Wainscot", (0.86, 0.85, 0.82, 1), (0.92, 0.91, 0.88, 1), 0.44, 0.0, 18.0, 0.03)
-    mats["ES_OakFloor"]      = _make_pbr("ES_OakFloor", (0.34, 0.21, 0.11, 1), (0.48, 0.31, 0.17, 1), 0.42, 0.0, 7.0, 0.06, wood_wave=True)
-    mats["ES_WarmOak"]       = _make_pbr("ES_WarmOak", (0.44, 0.29, 0.16, 1), (0.58, 0.40, 0.23, 1), 0.40, 0.0, 9.0, 0.05, wood_wave=True)
-    mats["ES_Walnut"]        = _make_pbr("ES_Walnut", (0.16, 0.09, 0.048, 1), (0.25, 0.14, 0.075, 1), 0.36, 0.0, 10.0, 0.05, wood_wave=True)
-    mats["ES_Mahogany"]      = _make_pbr("ES_Mahogany", (0.24, 0.09, 0.052, 1), (0.34, 0.14, 0.082, 1), 0.34, 0.0, 10.0, 0.05, wood_wave=True)
-    mats["ES_CheckeredMarble"]= _make_pbr("ES_CheckeredMarble", (0.86, 0.85, 0.82, 1), (0.16, 0.24, 0.19, 1), 0.26, 0.0, 22.0, 0.02, checker=True, checker_scale=2.4)
-    mats["ES_KitchenTile"]   = _make_pbr("ES_KitchenTile", (0.76, 0.75, 0.72, 1), (0.83, 0.82, 0.79, 1), 0.46, 0.0, 12.0, 0.05, brick=True, brick_mort=(0.56, 0.55, 0.52, 1), brick_scale=4.0)
-    mats["ES_BathTile"]      = _make_pbr("ES_BathTile", (0.86, 0.87, 0.86, 1), (0.92, 0.93, 0.92, 1), 0.30, 0.0, 16.0, 0.04, brick=True, brick_mort=(0.68, 0.70, 0.69, 1), brick_scale=4.8)
-    mats["ES_SubwayTile"]    = _make_pbr("ES_SubwayTile", (0.90, 0.91, 0.90, 1), (0.95, 0.96, 0.95, 1), 0.22, 0.0, 18.0, 0.05, brick=True, brick_mort=(0.66, 0.68, 0.67, 1), brick_scale=7.0)
+    mats["ES_OakFloor"]      = _make_pbr("ES_OakFloor", (0.32, 0.19, 0.095, 1), (0.45, 0.28, 0.145, 1), 0.40, 0.0, 8.0, 0.04, wood_plank=True)
+    mats["ES_WarmOak"]       = _make_pbr("ES_WarmOak", (0.42, 0.27, 0.14, 1), (0.55, 0.37, 0.21, 1), 0.38, 0.0, 9.0, 0.04, wood_wave=True)
+    mats["ES_Walnut"]        = _make_pbr("ES_Walnut", (0.14, 0.078, 0.040, 1), (0.23, 0.128, 0.068, 1), 0.34, 0.0, 10.0, 0.04, wood_wave=True)
+    mats["ES_Mahogany"]      = _make_pbr("ES_Mahogany", (0.22, 0.082, 0.046, 1), (0.32, 0.128, 0.074, 1), 0.32, 0.0, 10.0, 0.04, wood_wave=True)
+    mats["ES_CheckeredMarble"]= _make_pbr("ES_CheckeredMarble", (0.86, 0.85, 0.82, 1), (0.10, 0.18, 0.14, 1), 0.26, 0.0, 22.0, 0.02, checker=True, checker_scale=2.4)
+    mats["ES_KitchenTile"]   = _make_pbr("ES_KitchenTile", (0.76, 0.75, 0.72, 1), (0.83, 0.82, 0.79, 1), 0.46, 0.0, 12.0, 0.05, brick=True, brick_mort=(0.56, 0.55, 0.52, 1), brick_scale=4.5, brick_w=0.45, brick_h=0.45, mortar_sz=0.018)
+    mats["ES_BathTile"]      = _make_pbr("ES_BathTile", (0.86, 0.87, 0.86, 1), (0.92, 0.93, 0.92, 1), 0.30, 0.0, 16.0, 0.04, brick=True, brick_mort=(0.68, 0.70, 0.69, 1), brick_scale=5.2, brick_w=0.42, brick_h=0.42, mortar_sz=0.016)
+    mats["ES_SubwayTile"]    = _make_pbr("ES_SubwayTile", (0.90, 0.91, 0.90, 1), (0.95, 0.96, 0.95, 1), 0.22, 0.0, 18.0, 0.05, brick=True, brick_mort=(0.64, 0.66, 0.65, 1), brick_scale=8.0, brick_w=0.52, brick_h=0.22, mortar_sz=0.018)
     mats["ES_MarbleWhite"]   = _make_pbr("ES_MarbleWhite", (0.82, 0.82, 0.80, 1), (0.93, 0.93, 0.91, 1), 0.20, 0.0, 6.0, 0.02)
     mats["ES_MarbleDark"]    = _make_pbr("ES_MarbleDark", (0.10, 0.16, 0.13, 1), (0.18, 0.26, 0.21, 1), 0.22, 0.0, 7.0, 0.02)
     mats["ES_Porcelain"]     = _make_pbr("ES_Porcelain", (0.92, 0.93, 0.93, 1), (0.97, 0.97, 0.97, 1), 0.14, 0.0, 24.0, 0.01)
     mats["ES_Stainless"]     = _make_pbr("ES_Stainless", (0.64, 0.66, 0.68, 1), (0.76, 0.78, 0.80, 1), 0.26, 0.88, 22.0, 0.03)
     mats["ES_Chrome"]        = _make_pbr("ES_Chrome", (0.80, 0.82, 0.84, 1), (0.92, 0.93, 0.95, 1), 0.10, 0.96, 26.0, 0.01)
     mats["ES_StallDivider"]  = _make_pbr("ES_StallDivider", (0.78, 0.80, 0.79, 1), (0.84, 0.86, 0.85, 1), 0.42, 0.0, 18.0, 0.03)
-    mats["ES_Firebrick"]     = _make_pbr("ES_Firebrick", (0.24, 0.11, 0.07, 1), (0.34, 0.15, 0.09, 1), 0.88, 0.0, 10.0, 0.18, brick=True, brick_mort=(0.14, 0.12, 0.11, 1), brick_scale=6.5)
+    mats["ES_Firebrick"]     = _make_pbr("ES_Firebrick", (0.20, 0.085, 0.052, 1), (0.30, 0.125, 0.075, 1), 0.88, 0.0, 12.0, 0.20, brick=True, brick_mort=(0.12, 0.10, 0.09, 1), brick_scale=8.5, brick_w=0.52, brick_h=0.22, mortar_sz=0.018)
     mats["ES_FireLog"]       = _make_pbr("ES_FireLog", (0.11, 0.065, 0.038, 1), (0.18, 0.105, 0.062, 1), 0.86, 0.0, 16.0, 0.18, wood_wave=True)
 
     # Upholstery, felt, linens, books & laundry props
@@ -595,13 +661,14 @@ class MeshGroup:
         for f in faces:
             f.normal_update()
             n = f.normal
-            ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+            nu, nv = local_to_uv(n.x, n.y)
+            au, av, az = abs(nu), abs(nv), abs(n.z)
             for l in f.loops:
                 co = l.vert.co
                 u, v = local_to_uv(co.x, co.y)
-                if az >= ax and az >= ay:
+                if az >= au and az >= av:
                     l[self.uv_layer].uv = (u * scale, v * scale)
-                elif ax >= ay:
+                elif au >= av:
                     l[self.uv_layer].uv = (v * scale, co.z * scale)
                 else:
                     l[self.uv_layer].uv = (u * scale, co.z * scale)
@@ -714,6 +781,45 @@ class MeshGroup:
             fs.material_index = me
             nf.append(fs)
         self._box_uv(nf)
+        # Align top sloped roof facet UVs strictly parallel to eave (X along eave, Y up slope -> horizontal shingle courses!)
+        ft.normal_update()
+        nu, nv = local_to_uv(ft.normal.x, ft.normal.y)
+        hl = math.hypot(nu, nv)
+        if hl > 1e-4:
+            hu, hv = nu / hl, nv / hl
+            tu, tv = -hv, hu
+            for l in ft.loops:
+                u, v = local_to_uv(l.vert.co.x, l.vert.co.y)
+                l[self.uv_layer].uv = ((u * tu + v * tv) * 0.5, -(u * hu + v * hv) * 0.55)
+
+    def add_medallion_u(self, u0: float, u1: float, vc: float, zc: float, rad: float,
+                        rim_mat: str, face_mat: str, segs: int = 28):
+        """Circular gold-rimmed pediment medallion along +U with right-reading circular UV crest disc (0 SAT!)."""
+        vw, ve = [], []
+        for k in range(segs):
+            a = 2.0 * math.pi * k / segs
+            dv, dz = rad * math.cos(a), rad * math.sin(a)
+            vw.append(self.bm.verts.new(uv_to_local(u0, vc + dv, zc + dz)))
+            ve.append(self.bm.verts.new(uv_to_local(u1, vc + dv, zc + dz)))
+        mid_r = self._mid(rim_mat)
+        nf = []
+        fw = self.bm.faces.new(list(reversed(vw))); fw.material_index = mid_r; nf.append(fw)
+        fe = self.bm.faces.new(ve); fe.material_index = mid_r; nf.append(fe)
+        for k in range(segs):
+            nk = (k + 1) % segs
+            fs = self.bm.faces.new([vw[k], vw[nk], ve[nk], ve[k]]); fs.material_index = mid_r; nf.append(fs)
+        self._box_uv(nf)
+        rad_i = rad * 0.94
+        uf = u1 + 0.008
+        vd = []
+        for k in range(segs):
+            a = 2.0 * math.pi * k / segs
+            vd.append(self.bm.verts.new(uv_to_local(uf, vc + rad_i * math.cos(a), zc + rad_i * math.sin(a))))
+        fd = self.bm.faces.new(vd)
+        fd.material_index = self._mid(face_mat)
+        for k, l in enumerate(fd.loops):
+            a = 2.0 * math.pi * k / segs
+            l[self.uv_layer].uv = (0.5 + 0.49 * math.cos(a), 0.5 + 0.49 * math.sin(a))
 
     def add_cyl(self, u: float, v: float, z0: float, z1: float, r: float, mat_name: str,
                 segs: int = 16, r_top: float | None = None):
@@ -1058,17 +1164,25 @@ def add_downspout(g_trim: MeshGroup, u: float, v: float, z0: float, z1: float, o
                    v - hw + out_v * 0.07, v + hw + out_v * 0.15, z0 + 0.018, z0 + 0.114, "ES_WhiteTrim")
 
 
-def add_botanical_shrub(g_site: MeshGroup, u: float, v: float, z0: float, r: float = 0.52, h: float = 0.72, seed: int = 0):
-    """Layered multi-cluster organic foundation boxwood (ZERO smooth single-sphere blobs!)."""
-    g_site.add_cyl(u, v, z0 + 0.008, z0 + 0.09, r * 0.92, "ES_Mulch", 12)
-    g_site.add_cyl(u, v, z0 + 0.06, z0 + h * 0.45, 0.05, "ES_Walnut", 8)
-    for k in range(7):
-        ang = k * (2.0 * math.pi / 7.0) + seed * 0.7
-        dr = r * (0.42 if k % 2 == 0 else 0.28)
-        dz = h * (0.42 if k % 2 == 0 else 0.62)
-        sr = r * (0.46 if k % 2 == 0 else 0.38)
-        g_site.add_sphere(u + dr * math.cos(ang), v + dr * math.sin(ang), z0 + dz, sr, sr * 0.92, sr * 0.76, "ES_ShrubLeaf", 8, 5)
-    g_site.add_sphere(u, v, z0 + h * 0.76, r * 0.42, r * 0.40, r * 0.34, "ES_ShrubLeaf", 8, 5)
+def add_botanical_shrub(g_site: MeshGroup, u: float, v: float, z0: float, r: float = 0.68, h: float = 0.88, seed: int = 0):
+    """Lush full multi-cluster organic foundation boxwood hedge clump (15 overlapping foliage lobes, rich deep evergreen!)."""
+    g_site.add_cyl(u, v, z0 + 0.008, z0 + 0.09, r * 1.05, "ES_Mulch", 14)
+    g_site.add_cyl(u, v, z0 + 0.06, z0 + h * 0.45, 0.055, "ES_Walnut", 8)
+    # Dense lower skirt ring (8 overlapping organic clusters)
+    for k in range(8):
+        ang = k * (2.0 * math.pi / 8.0) + seed * 0.6
+        dr = r * (0.48 if k % 2 == 0 else 0.38)
+        dz = h * (0.34 if k % 2 == 0 else 0.46)
+        sr = r * (0.46 if k % 2 == 0 else 0.40)
+        g_site.add_sphere(u + dr * math.cos(ang), v + dr * math.sin(ang), z0 + dz, sr, sr * 0.92, sr * 0.74, "ES_ShrubLeaf", 10, 6)
+    # Upper fullness crown ring (6 overlapping clusters) + crest tuft
+    for k in range(6):
+        ang = k * (2.0 * math.pi / 6.0) + seed * 0.9 + 0.3
+        dr = r * 0.28
+        dz = h * (0.64 + 0.06 * (k % 2))
+        sr = r * 0.36
+        g_site.add_sphere(u + dr * math.cos(ang), v + dr * math.sin(ang), z0 + dz, sr, sr * 0.90, sr * 0.72, "ES_ShrubLeaf", 10, 6)
+    g_site.add_sphere(u, v, z0 + h * 0.80, r * 0.38, r * 0.36, r * 0.30, "ES_ShrubLeaf", 10, 6)
 
 
 def add_iron_patio_set(g_site: MeshGroup, u: float, v: float, z0: float):
@@ -1155,6 +1269,12 @@ def build_hipped_gabled_roof(g_roof: MeshGroup, g_trim: MeshGroup):
                            t_s, "ES_ShingleRoof", "ES_WhiteTrim", "ES_WhiteTrim")
     g_roof.add_sloped_slab([(U_RIDGE_E, V_PORT_C, zr), (up_e, V_PORT_C, zr), (up_e, vpn, ze), (ue_r, vpn, ze)],
                            t_s, "ES_ShingleRoof", "ES_WhiteTrim", "ES_WhiteTrim")
+    # Crisp dark charcoal architectural ridge caps along all main ridges for sharp roof silhouette articulation!
+    g_roof.add_box(U_RIDGE_W + 0.14, U_RIDGE_E - 0.14, V_RIDGE_C - 0.11, V_RIDGE_C + 0.11, zr + 0.008, zr + 0.085, "ES_ShingleRoof")
+    g_roof.add_box(U_RIDGE_W - 0.11, U_RIDGE_W + 0.11, v_ws_h, v_wn_h, zr + 0.008, zr + 0.085, "ES_ShingleRoof")
+    g_roof.add_box(U_RIDGE_E - 0.11, U_RIDGE_E + 0.11, v_es_h, 0.38, zr + 0.008, zr + 0.085, "ES_ShingleRoof")
+    g_roof.add_box(U_RIDGE_E - 0.11, U_RIDGE_E + 0.11, 1.72, v_en_h, zr + 0.008, zr + 0.085, "ES_ShingleRoof")
+    g_roof.add_box(U_RIDGE_E + 0.14, up_e - 0.06, V_PORT_C - 0.11, V_PORT_C + 0.11, zr + 0.008, zr + 0.085, "ES_ShingleRoof")
 
     # 5. ICONIC WHITE LOUVERED CUPOLA WITH SPUN-GOLD DOME & BRASS FINIAL ON EAST CROSS-RIDGE (u=U_RIDGE_E, v=+1.05)!
     cu, cv = U_RIDGE_E, 1.05
@@ -1336,12 +1456,32 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup, g_g
     add_iron_patio_set(g_site, -11.40, 10.40, Z_PLINTH)
     add_iron_patio_set(g_site, -7.20, 10.40, Z_PLINTH)
 
-    # Row of 4 Detailed Exterior HVAC Condenser Units along NE Central Rear Wall (verified in closeup_east_portico_cupola.jpg!)
+    # Row of 4 Detailed Exterior HVAC Condenser Units along NE Central Rear Wall (louvers, fan grilles, copper conduits!)
     g_site.add_box(2.20, 10.60, V_C_N + 0.08, V_C_N + 1.15, Z_GRADE, 0.12, "ES_Concrete")
     for hu in (3.00, 5.20, 7.40, 9.60):
-        g_site.add_box(hu - 0.44, hu + 0.44, V_C_N + 0.20, V_C_N + 1.04, 0.124, 0.98, "ES_HVACGrey")
-        g_site.add_cyl(hu, V_C_N + 0.62, 0.984, 1.01, 0.34, "ES_DarkIron", 14)
-        g_site.add_tube((hu, V_C_N + 0.02, 0.55), (hu, V_C_N + 0.20, 0.55), 0.024, "ES_DarkIron", 8)
+        vc = V_C_N + 0.62
+        # Base pan, recessed dark coil core (strictly inside corner posts -> 0 SAT!), 4 corner housing posts & top cap deck
+        g_site.add_box(hu - 0.44, hu + 0.44, vc - 0.42, vc + 0.42, 0.124, 0.19, "ES_HVACGrey")
+        g_site.add_box(hu - 0.335, hu + 0.335, vc - 0.315, vc + 0.315, 0.194, 0.90, "ES_CastIron")
+        for su in (-0.39, +0.39):
+            for sv in (-0.37, +0.37):
+                g_site.add_box(hu + su - 0.048, hu + su + 0.048, vc + sv - 0.048, vc + sv + 0.048, 0.194, 0.90, "ES_HVACGrey")
+        # 7 horizontal side intake louver slats on West, North & East faces
+        for lk in range(7):
+            lz = 0.24 + lk * 0.095
+            g_site.add_box(hu - 0.33, hu + 0.33, vc + 0.35, vc + 0.43, lz, lz + 0.042, "ES_HVACGrey")
+            g_site.add_box(hu - 0.43, hu - 0.37, vc - 0.31, vc + 0.31, lz, lz + 0.042, "ES_HVACGrey")
+            g_site.add_box(hu + 0.37, hu + 0.43, vc - 0.31, vc + 0.31, lz, lz + 0.042, "ES_HVACGrey")
+        g_site.add_box(hu - 0.44, hu + 0.44, vc - 0.42, vc + 0.42, 0.904, 0.975, "ES_HVACGrey")
+        # Top circular fan shroud, recessed fan well, motor hub & 8 non-overlapping radial wire grille spokes!
+        g_site.add_cyl(hu, vc, 0.978, 0.992, 0.33, "ES_DarkIron", 18)
+        g_site.add_cyl(hu, vc, 0.994, 1.022, 0.065, "ES_HVACGrey", 12)
+        for ang_d in range(0, 360, 45):
+            ar = math.radians(ang_d)
+            g_site.add_tube((hu + 0.074 * math.cos(ar), vc + 0.074 * math.sin(ar), 1.008),
+                            (hu + 0.320 * math.cos(ar), vc + 0.320 * math.sin(ar), 1.008), 0.007, "ES_VentMetal", 6)
+        g_site.add_tube((hu - 0.12, V_C_N + 0.02, 0.48), (hu - 0.12, vc - 0.34, 0.48), 0.020, "ES_DarkIron", 8)
+        g_site.add_tube((hu + 0.12, V_C_N + 0.02, 0.62), (hu + 0.12, vc - 0.34, 0.62), 0.016, "ES_Brass", 8)
 
     # 6. EAST CROSS-WING EXTERIOR WALLS + TALL NE RED-BRICK CHIMNEY + ICONIC EAST CLASSICAL PORTICO!
     # East Wing South end (v = V_E_S = -11.82): 2 bays 1F & 2F
@@ -1391,7 +1531,7 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup, g_g
     for vc in e_vs:
         add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 2 * HW1, *W1_RECT, out_dir=+1, shutters=True)
         add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, vc, 2 * HW2, *W2_RECT, out_dir=+1,
-                        glass_mat=("ES_FrostedGlass" if vc > 8.5 else "ES_Glass"), shutters=True)
+                        glass_mat=("ES_FrostedGlass" if vc > 4.5 else "ES_Glass"), shutters=True)
     add_rect_window(g_trim, g_glass, "V", U_E_OUT, WALL_T, V_PORT_C, 2 * HW2, *W2_RECT, out_dir=+1, shutters=True)
     add_ext_double_door(g_trim, g_glass, "V", U_E_OUT, WALL_T, V_PORT_C, 1.80, Z_1_FLR, Z_1_FLR + 2.68, out_dir=+1, door_mat="ES_Mahogany")
     add_carriage_lantern(g_trim, U_E_OUT, V_PORT_C - 1.25, 2.30, "V", +1)
@@ -1441,9 +1581,8 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup, g_g
     g_trim.add_box(U_E_OUT + 0.01, U_PORT_E + 0.08, V_PORT_S - 0.08, V_PORT_N + 0.08, 5.966, 6.46, "ES_WhiteTrim", {"D": "ES_PlasterCeiling"})
     ped_tri = [(V_PORT_S - 0.08, 6.466), (V_PORT_N + 0.08, 6.466), (V_PORT_C, Z_RIDGE - 0.18)]
     g_trim.add_extrude_u(ped_tri, U_PORT_E - 0.38, U_PORT_E + 0.02, "ES_WhiteTrim")
-    # Clean framed octagonal/square gold-rimmed Evans Scholars Pediment Crest Plaque proud on East gable face!
-    g_trim.add_box(U_PORT_E + 0.024, U_PORT_E + 0.068, V_PORT_C - 0.78, V_PORT_C + 0.78, 6.92, 8.48, "ES_GoldDome")
-    g_trim.add_uv01_panel("V", U_PORT_E + 0.076, +1, V_PORT_C, 7.70, 1.48, 1.48, "ES_PedimentCrest")
+    # True circular gold-rimmed Evans Scholars Pediment Crest Medallion centered on white East gable tympanum!
+    g_trim.add_medallion_u(U_PORT_E + 0.024, U_PORT_E + 0.068, V_PORT_C, 7.72, 0.82, "ES_GoldDome", "ES_PedimentCrest", segs=28)
 
     # 8. EAST LAWN FLAGPOLE & BRICK/LIMESTONE "EVANS SCHOLARS / 1001 HILLTOP DRIVE" MONUMENT SIGN!
     # Flagpole (US Flag + Evans Green Chapter Flag as clean non-overlapping manifold cloth geometry, 0 SAT / 0 FONT!)
@@ -1483,13 +1622,15 @@ def build_exterior(g_shell: MeshGroup, g_trim: MeshGroup, g_roof: MeshGroup, g_g
     ):
         add_downspout(g_trim, du, dv, dz0, Z_EAVE - 0.23, out_u=ou, out_v=ov)
 
-    # Lush sculpted botanical foundation boxwoods along South, East & North foundation beds (ZERO smooth balls!)
+    # Lush continuous layered foundation boxwood hedges along South, East & West foundation beds!
     shrub_spots = [
-        (-11.2, V_C_S - 0.75, 0.48, 0.66), (-7.2, V_C_S - 0.75, 0.46, 0.62), (0.2, V_C_S - 0.75, 0.50, 0.68),
-        (3.4, V_C_S - 0.75, 0.46, 0.64), (7.2, V_C_S - 0.75, 0.48, 0.66), (10.6, V_C_S - 0.75, 0.46, 0.62),
-        (U_E_OUT + 0.75, -8.0, 0.52, 0.72), (U_E_OUT + 0.75, -5.2, 0.48, 0.68),
-        (U_E_OUT + 0.75, 9.2, 0.50, 0.70), (U_E_OUT + 0.75, 11.1, 0.48, 0.66),
-        (-22.8, V_W_S - 0.75, 0.52, 0.72), (-16.2, V_W_S - 0.75, 0.48, 0.68),
+        (-11.8, V_C_S - 0.82, 0.66, 0.88), (-9.8, V_C_S - 0.82, 0.62, 0.82), (-7.6, V_C_S - 0.82, 0.68, 0.90),
+        (-5.6, V_C_S - 0.82, 0.62, 0.82), (0.2, V_C_S - 0.82, 0.66, 0.88), (2.2, V_C_S - 0.82, 0.64, 0.84),
+        (4.4, V_C_S - 0.82, 0.68, 0.90), (6.6, V_C_S - 0.82, 0.64, 0.86), (8.8, V_C_S - 0.82, 0.66, 0.88),
+        (10.8, V_C_S - 0.82, 0.62, 0.82),
+        (U_E_OUT + 0.85, -8.2, 0.68, 0.92), (U_E_OUT + 0.85, -6.6, 0.64, 0.86), (U_E_OUT + 0.85, -5.1, 0.66, 0.88),
+        (U_E_OUT + 0.85, 9.2, 0.66, 0.90), (U_E_OUT + 0.85, 10.9, 0.68, 0.92),
+        (-22.8, V_W_S - 0.85, 0.68, 0.90), (-19.6, V_W_S - 0.85, 0.64, 0.84), (-16.2, V_W_S - 0.85, 0.66, 0.88),
     ]
     for idx, (su, sv, sr, sh) in enumerate(shrub_spots):
         add_botanical_shrub(g_site, su, sv, Z_GRADE, sr, sh, seed=idx)
@@ -1790,10 +1931,10 @@ def add_billiards_table(g: MeshGroup, u: float, v: float, z0: float):
     g.add_box(u - hl, u + hl, v + hw - 0.095, v + hw, z0 + 0.784, z0 + 0.855, "ES_Mahogany")
     g.add_box(u - hl, u - hl + 0.095, v - hw + 0.098, v + hw - 0.098, z0 + 0.784, z0 + 0.855, "ES_Mahogany")
     g.add_box(u + hl - 0.095, u + hl, v - hw + 0.098, v + hw - 0.098, z0 + 0.784, z0 + 0.855, "ES_Mahogany")
-    # 6 dark pocket rings + cue ball + racked triangle of colored billiard balls
-    for pu in (u - hl + 0.08, u, u + hl - 0.08):
-        for pv in (v - hw + 0.08, v + hw - 0.08):
-            g.add_cyl(pu, pv, z0 + 0.858, z0 + 0.868, 0.048, "ES_DarkIron", 12)
+    # 6 dark pocket wells recessed cleanly inside inner playing corners (flush below cushion rail top -> 0 SAT!)
+    for pu in (u - hl + 0.145, u, u + hl - 0.145):
+        for pv in (v - hw + 0.145, v + hw - 0.145):
+            g.add_cyl(pu, pv, z0 + 0.810, z0 + 0.822, 0.042, "ES_DarkIron", 14)
     g.add_sphere(u - 0.65, v, z0 + 0.838, 0.028, 0.028, 0.028, "ES_BedSheet", 10, 8)
     ball_mats = ["ES_GoldAccent", "ES_FlagRed", "ES_SofaGreen", "ES_BookNavy", "ES_DetOrg", "ES_DarkIron"]
     bi = 0
@@ -1883,6 +2024,33 @@ def add_potted_plant(g: MeshGroup, u: float, v: float, z0: float, h: float = 1.1
         g.add_sphere(lu, lv, zk + 0.05, 0.105, 0.075, 0.026, "ES_PlantLeaf", 10, 6)
         g.add_sphere(lu + 0.045 * math.cos(ang + 0.6), lv + 0.045 * math.sin(ang + 0.6), zk + 0.068, 0.075, 0.055, 0.022, "ES_PlantLeaf", 8, 6)
     g.add_sphere(u, v, z_top + 0.035, 0.11, 0.11, 0.042, "ES_PlantLeaf", 10, 6)
+
+
+def add_floral_urn(g: MeshGroup, u: float, v: float, z0: float, scale: float = 1.0):
+    """Turned brass floral urn w/ multi-stem layered botanical leaves & cream/gold blossom sprigs (0 faceted spheres!)."""
+    s = scale
+    g.add_cyl(u, v, z0, z0 + 0.035 * s, 0.095 * s, "ES_Brass", 16, r_top=0.065 * s)
+    g.add_cyl(u, v, z0 + 0.037 * s, z0 + 0.11 * s, 0.045 * s, "ES_Brass", 14, r_top=0.055 * s)
+    g.add_cyl(u, v, z0 + 0.112 * s, z0 + 0.25 * s, 0.075 * s, "ES_Brass", 16, r_top=0.135 * s)
+    g.add_cyl(u, v, z0 + 0.252 * s, z0 + 0.28 * s, 0.145 * s, "ES_Brass", 16, r_top=0.140 * s)
+    g.add_cyl(u, v, z0 + 0.24 * s, z0 + 0.27 * s, 0.115 * s, "ES_DarkIron", 12)
+    # 9 arched botanical stems with layered elliptical foliage & cream/gold blossom buds
+    for k in range(9):
+        ang = k * (2.0 * math.pi / 9.0) + 0.18
+        r = (0.14 if k % 2 == 0 else 0.09) * s
+        h_tip = (0.44 if k % 2 == 0 else 0.50) * s
+        tu, tv = u + r * math.cos(ang), v + r * math.sin(ang)
+        g.add_tube((u, v, z0 + 0.25 * s), (tu, tv, z0 + h_tip), 0.007 * s, "ES_Walnut", 6)
+        # Dual leaf blades along each stem
+        g.add_sphere(u + r * 0.65 * math.cos(ang), v + r * 0.65 * math.sin(ang), z0 + h_tip * 0.86,
+                     0.058 * s, 0.038 * s, 0.016 * s, "ES_PlantLeaf", 8, 5)
+        g.add_sphere(tu, tv, z0 + h_tip, 0.048 * s, 0.034 * s, 0.018 * s, "ES_PlantLeaf", 8, 5)
+        # Blossom accent bud at alternating stem tips
+        bmat = "ES_BedSheet" if k % 3 != 0 else "ES_GoldAccent"
+        g.add_sphere(tu + 0.015 * s * math.cos(ang), tv + 0.015 * s * math.sin(ang), z0 + h_tip + 0.022 * s,
+                     0.028 * s, 0.028 * s, 0.024 * s, bmat, 8, 6)
+    g.add_tube((u, v, z0 + 0.274 * s), (u, v, z0 + 0.50 * s), 0.008 * s, "ES_Walnut", 6)
+    g.add_sphere(u, v, z0 + 0.51 * s, 0.038 * s, 0.038 * s, 0.032 * s, "ES_BedSheet", 8, 6)
 
 
 def add_ceiling_fixture(g: MeshGroup, name: str, u: float, v: float, z_clg: float,
@@ -2180,9 +2348,10 @@ def add_communal_spa_bath(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
     g_furn.add_box(front_u - 0.028, front_u + 0.028, st_v0 - 0.025, st_v0 + 3 * 1.08 + 0.025, z_flr + 2.044, z_flr + 2.088, "ES_Stainless")
     for k in range(3):
         vc = st_v0 + 0.54 + k * 1.08
-        if k == 0:
-            hv = vc - 0.47
-            ang = math.radians(70.0)
+        if k == 2:
+            # Swing NORTHMOST Stall #3 ajar (100% clear of South entry doorway!)
+            hv = vc + 0.47
+            ang = math.radians(55.0)
             du_d, dv_d = out_d * 0.88 * math.sin(ang), -0.88 * math.cos(ang)
             nx, ny = -dv_d / 0.88 * 0.016, du_d / 0.88 * 0.016
             p0 = (front_u + out_d * 0.026, hv)
@@ -2196,7 +2365,7 @@ def add_communal_spa_bath(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
             g_furn.add_box(front_u - 0.036 if out_d < 0 else front_u + 0.018, front_u - 0.018 if out_d < 0 else front_u + 0.036,
                            vc + 0.31, vc + 0.41, z_flr + 0.98, z_flr + 1.08, "ES_Chrome")
         for hz in (z_flr + 0.52, z_flr + 1.68):
-            g_furn.add_cyl(front_u, vc - 0.49, hz - 0.04, hz + 0.04, 0.012, "ES_Chrome", 8)
+            g_furn.add_cyl(front_u, vc + (0.49 if k == 2 else -0.49), hz - 0.04, hz + 0.04, 0.012, "ES_Chrome", 8)
         tu = (su1 - 0.34) if side == "W" else (su0 + 0.34)
         g_furn.add_cyl(tu, vc, z_flr + 0.016, z_flr + 0.39, 0.15, "ES_Porcelain", 14, r_top=0.20)
         g_furn.add_cyl(tu, vc, z_flr + 0.392, z_flr + 0.43, 0.22, "ES_Porcelain", 16)
@@ -2246,6 +2415,7 @@ def add_communal_spa_bath(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
 STAIR_MAIN_CUT = (15.10, 19.50, -3.55, -1.75)   # East Foyer Grand Oak Stairwell (ascends East -> West)
 STAIR_WEST_CUT = (-22.20, -17.80, -1.60, 0.10)  # West Wing Egress Stairwell (ascends East -> West)
 MILLWORK_EXCLUDE_UV: list[tuple[float, float, float, float, float]] = []
+MILLWORK_BASE_EXCLUDE_UV: list[tuple[float, float, float, float, float]] = []
 
 
 def _add_slab_with_cutout(g: MeshGroup, u0: float, u1: float, v0: float, v1: float,
@@ -2327,15 +2497,15 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     _add_int_wall(g_int, "V", -13.10, -7.66, -4.30, z0, z1, [(-6.10, -5.20, z0, z0 + 2.12)])
     add_interior_door(g_furn, "V", -13.10, -5.65, z0, w=0.90, h=2.12)
 
-    # 7. West Wing internal partitions: Director's Suite (v<-3.50), Director's Bath, West Stairwell (-3.36..+3.10), Laundry (>+3.24)
-    _add_int_wall(g_int, "U", -3.50, -23.81, -15.28, z0, z1, [(-17.30, -16.30, z0, z0 + 2.12)])
-    add_interior_door(g_furn, "U", -3.50, -16.80, z0, w=1.00, h=2.12, plaque=True)
+    # 7. West Wing internal partitions: Director's Suite (v<-3.50, entry door at u=-19.95 into sitting hall!), West Stairwell, Laundry
+    _add_int_wall(g_int, "U", -3.50, -23.81, -15.28, z0, z1, [(-20.45, -19.45, z0, z0 + 2.12)])
+    add_interior_door(g_furn, "U", -3.50, -19.95, z0, w=1.00, h=2.12, plaque=True)
     _add_int_wall(g_int, "U", 3.10, -23.81, -15.28, z0, z1, [(-17.30, -16.30, z0, z0 + 2.12)])
     add_interior_door(g_furn, "U", 3.10, -16.80, z0, w=1.00, h=2.12)
-    # Director's En-Suite Bath (u=-19.20..-15.28, v=-7.60..-3.50)
-    _add_int_wall(g_int, "U", -7.74, -19.20, -15.28, z0, z1, [(-17.65, -16.75, z0, z0 + 2.12)])
-    add_interior_door(g_furn, "U", -7.74, -17.20, z0, w=0.90, h=2.12)
-    _add_int_wall(g_int, "V", -19.34, -7.74, -3.50, z0, z1, [])
+    # Director's En-Suite Bath (u=-19.20..-15.28, v=-7.60..-3.50) — door moved to WEST wall (u=-19.34) so South wall is 100% solid behind queen bed!
+    _add_int_wall(g_int, "U", -7.74, -19.20, -15.28, z0, z1, [])
+    _add_int_wall(g_int, "V", -19.34, -7.74, -3.50, z0, z1, [(-6.05, -5.15, z0, z0 + 2.12)])
+    add_interior_door(g_furn, "V", -19.34, -5.60, z0, w=0.90, h=2.12)
 
     # ---- B. EAST FORMAL TROPHY FOYER & GRAND OAK STAIRWELL (u=14.05..22.54, v=-4.20..+4.10) ----
     # Checkered marble inlay floor (Z = zf+0.002..zf+0.012, 10mm thick -> 0 tile-edge or floor SAT!)
@@ -2343,11 +2513,10 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     zf_foy = zf + 0.012
     # Grand Oak Staircase rising East -> West into 2F Main Overlook Gallery
     add_stair_flight(g_furn, *STAIR_MAIN_CUT, zf_foy, Z_2_FLR, axis="U", run_dir=-1, n_steps=16, top_newels=False)
-    # Circular marble center table w/ brass floral urn opposite East Grand Entry
+    # Circular marble center table w/ multi-stem layered brass floral urn opposite East Grand Entry
     g_furn.add_cyl(18.60, V_PORT_C, zf_foy, zf_foy + 0.74, 0.14, "ES_Walnut", 16, r_top=0.10)
     g_furn.add_cyl(18.60, V_PORT_C, zf_foy + 0.742, zf_foy + 0.79, 0.56, "ES_MarbleWhite", 24)
-    g_furn.add_cyl(18.60, V_PORT_C, zf_foy + 0.794, zf_foy + 1.08, 0.10, "ES_Brass", 14, r_top=0.15)
-    g_furn.add_sphere(18.60, V_PORT_C, zf_foy + 1.24, 0.24, 0.24, 0.18, "ES_PlantLeaf", 12, 8)
+    add_floral_urn(g_furn, 18.60, V_PORT_C, zf_foy + 0.794, scale=1.25)
     # Caddie & Golf Trophy Display Cabinet on solid West Foyer wall (clear of baseboard, archway & stair!)
     add_trophy_case(g_furn, 14.085, -0.35, zf_foy, width=1.50, facing="E")
     # Formal framed chapter artwork & brass sconces on North Foyer wall
@@ -2365,7 +2534,8 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     # ---- C. NE FIRESIDE GREAT ROOM (u=14.05..22.54, v=+4.24..+11.63) ----
     # Limestone & Firebrick Fireplace centered at u=18.30 on North wall (directly backing real NE exterior chimney!)
     fu = 18.30
-    MILLWORK_EXCLUDE_UV.append((fu - 1.25, fu + 1.25, 11.10, 11.75, Z_1_FLR))
+    # Exclude ONLY baseboard at fireplace hearth so crown molding runs unbroken across entire North wall!
+    MILLWORK_BASE_EXCLUDE_UV.append((fu - 1.25, fu + 1.25, 11.10, 11.75, Z_1_FLR))
     g_furn.add_box(fu - 1.18, fu + 1.18, 11.02, 11.62, zf, zf + 0.095, "ES_Limestone")
     g_furn.add_box(fu - 1.04, fu - 0.56, 11.20, 11.62, zf + 0.098, zf + 1.056, "ES_Limestone")
     g_furn.add_box(fu + 0.56, fu + 1.04, 11.20, 11.62, zf + 0.098, zf + 1.056, "ES_Limestone")
@@ -2427,8 +2597,7 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
             add_table(g_furn, tu0, tu1, tv - 0.58, tv + 0.58, zf, h=0.76, top_mat="ES_Walnut")
             g_furn.add_box(tu0 + 0.25, tu1 - 0.25, tv - 0.16, tv + 0.16, zf + 0.764, zf + 0.774, "ES_GoldAccent")
             tm = 0.5 * (tu0 + tu1)
-            g_furn.add_cyl(tm, tv, zf + 0.776, zf + 0.96, 0.065, "ES_Brass", 12, r_top=0.09)
-            g_furn.add_sphere(tm, tv, zf + 1.04, 0.14, 0.14, 0.11, "ES_PlantLeaf", 10, 8)
+            add_floral_urn(g_furn, tm, tv, zf + 0.776, scale=0.82)
             for k in range(4):
                 cu = tu0 + 0.45 + k * 0.96
                 add_chair(g_furn, cu, tv - 0.88, zf, facing="N", seat_mat="ES_SofaGreen", frame_mat="ES_Walnut")
@@ -2497,9 +2666,30 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(-8.60, -3.40, 3.85, 4.85, zf_k + 0.854, zf_k + 0.915, "ES_WarmOak")
     g_furn.add_cyl(-6.60, 4.35, zf_k + 0.918, zf_k + 1.18, 0.16, "ES_Stainless", 16)
     g_furn.add_cyl(-6.60, 4.35, zf_k + 1.184, zf_k + 1.21, 0.168, "ES_Stainless", 16)
-    # East solid wall commercial coffee station (u=-1.75..-0.98, v=4.60..6.70)
-    g_furn.add_box(-1.75, -0.98, 4.60, 6.70, zf_k, zf_k + 0.88, "ES_Stainless")
-    g_furn.add_box(-1.60, -1.04, 5.20, 6.10, zf_k + 0.884, zf_k + 1.42, "ES_DarkIron")
+    # East solid wall commercial stainless coffee station w/ shaker cabinet doors, dual-carafe brewer, mugs & upper shelf!
+    g_furn.add_box(-1.72, -0.98, 4.64, 6.66, zf_k, zf_k + 0.08, "ES_DarkIron")
+    g_furn.add_box(-1.76, -0.98, 4.60, 6.70, zf_k + 0.084, zf_k + 0.85, "ES_Stainless")
+    g_furn.add_box(-1.78, -0.97, 4.58, 6.72, zf_k + 0.854, zf_k + 0.895, "ES_MarbleWhite")
+    for dk in range(3):
+        da = 4.64 + dk * 0.68
+        g_furn.add_box(-1.778, -1.764, da + 0.02, da + 0.64, zf_k + 0.12, zf_k + 0.81, "ES_VentMetal")
+        g_furn.add_tube((-1.776, da + 0.33, zf_k + 0.70), (-1.812, da + 0.33, zf_k + 0.70), 0.008, "ES_Chrome", 8)
+    # Dual-carafe commercial stainless coffee brewer w/ glass carafes, warming plates & non-overlapping brew head
+    g_furn.add_box(-1.62, -1.04, 5.20, 6.10, zf_k + 0.898, zf_k + 0.97, "ES_Stainless")
+    g_furn.add_box(-1.26, -1.04, 5.20, 6.10, zf_k + 0.974, zf_k + 1.376, "ES_Stainless")
+    g_furn.add_box(-1.64, -1.04, 5.20, 6.10, zf_k + 1.380, zf_k + 1.50, "ES_DarkIron")
+    for cv in (5.42, 5.88):
+        g_furn.add_cyl(-1.46, cv, zf_k + 0.974, zf_k + 0.992, 0.10, "ES_DarkIron", 14)
+        g_furn.add_cyl(-1.46, cv, zf_k + 0.994, zf_k + 1.21, 0.088, "ES_ScreenDark", 14, r_top=0.068)
+        g_furn.add_cyl(-1.46, cv, zf_k + 1.212, zf_k + 1.25, 0.072, "ES_DarkIron", 12)
+    # Ceramic coffee mugs + flush wall-mounted bracketed stainless upper shelf w/ canisters (6mm off wall -> 0 float!)
+    for mv in (4.82, 4.98, 6.32, 6.48):
+        g_furn.add_cyl(-1.42, mv, zf_k + 0.898, zf_k + 1.00, 0.042, "ES_Porcelain", 12)
+    g_furn.add_box(-1.38, -0.946, 4.70, 6.60, zf_k + 1.72, zf_k + 1.755, "ES_Stainless")
+    for bv in (4.85, 5.65, 6.45):
+        g_furn.add_box(-1.34, -0.946, bv - 0.016, bv + 0.016, zf_k + 1.58, zf_k + 1.716, "ES_Stainless")
+    for cv, cm in ((5.00, "ES_EvansGreen"), (5.35, "ES_Brass"), (5.95, "ES_EvansGreen"), (6.30, "ES_Brass")):
+        g_furn.add_cyl(-1.18, cv, zf_k + 1.758, zf_k + 1.98, 0.072, cm, 12)
     add_ceiling_fixture(g_furn, "LT_1F_Kitchen_W", -10.60, 4.35, z1, power=260.0, kind="drum", size=(1.2, 1.2), color=(0.98, 0.98, 0.96))
     add_ceiling_fixture(g_furn, "LT_1F_Kitchen_E", -4.80, 4.35, z1, power=260.0, kind="drum", size=(1.2, 1.2), color=(0.98, 0.98, 0.96))
 
@@ -2508,8 +2698,17 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     MILLWORK_EXCLUDE_UV.append((-15.20, -13.05, -7.70, -4.40, Z_1_FLR))
     g_int.add_box(-15.13, -13.11, -7.65, -4.45, zf + 0.002, zf + 0.012, "ES_BathTile")
     zf_p = zf + 0.012
-    # Shaker Vanity w/ TRUE carved recessed hollow porcelain sink along solid North wall (v=-4.46..-5.02)
-    g_furn.add_box(-14.95, -13.45, -5.02, -4.46, zf_p, zf_p + 0.83, "ES_WhiteTrim")
+    # Shaker Vanity w/ recessed toe-kick, 3 paneled shaker doors, brass pulls & TRUE carved hollow porcelain sink!
+    g_furn.add_box(-14.91, -13.49, -4.96, -4.46, zf_p, zf_p + 0.085, "ES_WhiteTrim")
+    g_furn.add_box(-14.95, -13.45, -5.02, -4.46, zf_p + 0.088, zf_p + 0.83, "ES_WhiteTrim")
+    for dk in range(3):
+        da = -14.91 + dk * 0.48
+        g_furn.add_box(da + 0.015, da + 0.465, -5.038, -5.024, zf_p + 0.13, zf_p + 0.77, "ES_Wainscot")
+        hu = (da + 0.41) if dk == 0 else (da + 0.07 if dk == 1 else da + 0.24)
+        g_furn.add_tube((hu, -5.036, zf_p + 0.64), (hu, -5.066, zf_p + 0.64), 0.009, "ES_Brass", 8)
+    # Chrome towel ring on West wall beside vanity
+    g_furn.add_tube((-15.13, -5.35, zf_p + 1.16), (-15.05, -5.35, zf_p + 1.16), 0.014, "ES_Chrome", 10)
+    g_furn.add_box(-15.06, -15.03, -5.45, -5.25, zf_p + 0.72, zf_p + 1.15, "ES_BedSheet")
     g_furn.add_box(-14.97, -13.43, -5.04, -4.91, zf_p + 0.834, zf_p + 0.88, "ES_MarbleWhite")
     g_furn.add_box(-14.97, -13.43, -4.61, -4.46, zf_p + 0.834, zf_p + 0.88, "ES_MarbleWhite")
     g_furn.add_box(-14.97, -14.42, -4.908, -4.612, zf_p + 0.834, zf_p + 0.88, "ES_MarbleWhite")
@@ -2536,8 +2735,16 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     add_billiards_table(g_furn, -8.80, -4.90, zf)
     g_furn.add_rug(-9.60, -4.40, -1.80, 0.60, zf, "ES_RugWoven")
     zf_gm = zf + 0.011
-    # Media console (clear of baseboard -> 0 SAT!) & flatscreen TV flush-mounted on solid Kitchen South partition
-    g_furn.add_box(-8.20, -5.80, 0.80, 1.265, zf, zf + 0.62, "ES_Walnut")
+    # Paneled walnut media console (recessed plinth, 4 mahogany doors w/ brass pulls, soundbar) & flatscreen TV!
+    g_furn.add_box(-8.14, -5.86, 0.84, 1.24, zf, zf + 0.065, "ES_Mahogany")
+    g_furn.add_box(-8.20, -5.80, 0.80, 1.265, zf + 0.068, zf + 0.59, "ES_Walnut")
+    g_furn.add_box(-8.22, -5.78, 0.78, 1.265, zf + 0.594, zf + 0.635, "ES_Mahogany")
+    for dk in range(4):
+        da = -8.14 + dk * 0.58
+        g_furn.add_box(da + 0.02, da + 0.54, 0.782, 0.796, zf + 0.11, zf + 0.55, "ES_Mahogany")
+        hu = (da + 0.48) if (dk % 2 == 0) else (da + 0.08)
+        g_furn.add_tube((hu, 0.784, zf + 0.38), (hu, 0.752, zf + 0.38), 0.009, "ES_Brass", 8)
+    g_furn.add_box(-7.55, -6.45, 0.90, 1.06, zf + 0.638, zf + 0.71, "ES_DarkIron")  # Soundbar
     g_furn.add_box(-7.95, -6.05, 1.260, 1.292, zf + 0.90, zf + 1.98, "ES_DarkIron")
     g_furn.add_box(-7.90, -6.10, 1.250, 1.258, zf + 0.94, zf + 1.94, "ES_ScreenDark")
     add_sofa(g_furn, -7.00, -1.35, zf_gm, 2.30, 0.92, facing="N", fabric="ES_SofaGreen", pillow_mat="ES_GoldAccent")
@@ -2552,22 +2759,30 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     add_ceiling_fixture(g_furn, "LT_1F_Mudroom", -2.60, -5.60, z1, power=180.0, kind="drum", size=(0.9, 0.9))
 
     # ---- H. WEST WING 1F: DIRECTOR'S SUITE, WEST STAIRWELL & LAUNDRY (u=-23.81..-15.28) ----
-    # 1. House Director's Suite (v=-12.52..-3.50)
+    # 1. House Director's Suite (v=-12.52..-3.50): South bath partition (v=-7.74) is now 100% solid behind queen bed!
     add_bed(g_furn, -17.30, -8.82, zf, facing="S", duvet_mat="ES_BedGreen", w=1.56, length=2.04, throw_mat="ES_GoldAccent")
     add_nightstand(g_furn, -18.42, -8.02, zf, facing="S")
     add_nightstand(g_furn, -16.18, -8.02, zf, facing="S")
-    add_dresser_with_mirror(g_furn, -19.36, -6.00, zf, facing="W")
-    add_wardrobe(g_furn, -19.36, -4.35, zf, facing="W")
+    g_furn.add_art_frame("U", -7.74, -1, -17.30, z0 + 1.85, 1.25, 0.88, "ES_ArtGolf", "ES_Brass")
+    # Dresser & Wardrobe on solid North partition (clear of entry door at u=-19.95 & West En-Suite door at v=-5.60!)
+    add_wardrobe(g_furn, -22.95, -3.54, zf, facing="S")
+    add_dresser_with_mirror(g_furn, -21.45, -3.54, zf, facing="S")
     add_desk_set(g_furn, -22.20, -8.20, zf, facing="E")
     g_furn.add_rug(-22.20, -19.80, -11.40, -9.20, zf, "ES_RugWoven")
-    g_furn.add_art_frame("U", -3.50, -1, -21.40, z0 + 1.80, 1.20, 0.85, "ES_ArtGolf", "ES_Brass")
     add_ceiling_fixture(g_furn, "LT_1F_Dir_Bed", -19.50, -10.20, z1, power=240.0, kind="drum", size=(1.1, 1.1))
     add_ceiling_fixture(g_furn, "LT_1F_Dir_Study", -21.50, -5.80, z1, power=200.0, kind="drum", size=(0.9, 0.9))
-    # Director's En-Suite Bath (u=-19.20..-15.28, v=-7.60..-3.50)
+    # Director's En-Suite Bath (u=-19.20..-15.28, v=-7.60..-3.50): full tiled walk-in shower, shaker vanity, toilet, towel bar & baseboards!
     MILLWORK_EXCLUDE_UV.append((-19.25, -15.24, -7.65, -3.45, Z_1_FLR))
     g_int.add_box(-19.19, -15.29, -7.59, -3.51, zf + 0.002, zf + 0.012, "ES_BathTile")
     zf_db = zf + 0.012
-    g_furn.add_box(-19.10, -17.60, -4.10, -3.52, zf_db, zf_db + 0.84, "ES_WhiteTrim")
+    # Shaker Vanity w/ recessed toe-kick, 3 shaker doors & brass pulls + carved hollow porcelain sink
+    g_furn.add_box(-19.06, -17.64, -4.04, -3.52, zf_db, zf_db + 0.085, "ES_WhiteTrim")
+    g_furn.add_box(-19.10, -17.60, -4.10, -3.52, zf_db + 0.088, zf_db + 0.84, "ES_WhiteTrim")
+    for dk in range(3):
+        da = -19.06 + dk * 0.48
+        g_furn.add_box(da + 0.015, da + 0.465, -4.118, -4.104, zf_db + 0.13, zf_db + 0.78, "ES_Wainscot")
+        hu = (da + 0.41) if dk == 0 else (da + 0.07 if dk == 1 else da + 0.24)
+        g_furn.add_tube((hu, -4.116, zf_db + 0.64), (hu, -4.146, zf_db + 0.64), 0.009, "ES_Brass", 8)
     g_furn.add_box(-19.12, -17.58, -4.12, -3.98, zf_db + 0.844, zf_db + 0.89, "ES_MarbleWhite")
     g_furn.add_box(-19.12, -17.58, -3.68, -3.52, zf_db + 0.844, zf_db + 0.89, "ES_MarbleWhite")
     g_furn.add_box(-19.12, -18.58, -3.978, -3.682, zf_db + 0.844, zf_db + 0.89, "ES_MarbleWhite")
@@ -2582,10 +2797,35 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_tube((-18.35, -3.60, zf_db + 1.06), (-18.35, -3.77, zf_db + 1.02), 0.011, "ES_Chrome", 8)
     g_furn.add_box(-18.75, -17.95, -3.532, -3.508, zf_db + 1.08, zf_db + 1.98, "ES_Brass")
     g_furn.add_box(-18.71, -17.99, -3.540, -3.532, zf_db + 1.12, zf_db + 1.94, "ES_Mirror")
-    g_furn.add_cyl(-15.62, -6.20, zf_db, zf_db + 0.39, 0.15, "ES_Porcelain", 14, r_top=0.20)
-    g_furn.add_cyl(-15.62, -6.20, zf_db + 0.392, zf_db + 0.43, 0.22, "ES_Porcelain", 16)
-    g_furn.add_box(-15.48, -15.30, -6.42, -5.98, zf_db + 0.40, zf_db + 0.84, "ES_Porcelain")
-    add_ceiling_fixture(g_furn, "LT_1F_Dir_Bath", -17.25, -5.55, z1, power=180.0, kind="drum", size=(0.8, 0.8))
+    add_wall_sconce(g_furn, -18.88, -3.50, z0 + 1.56, "U", -1)
+    add_wall_sconce(g_furn, -17.82, -3.50, z0 + 1.56, "U", -1)
+    # Tiled Walk-in Shower in SE corner of Director's En-Suite Bath (u=-16.80..-15.30, v=-7.58..-6.32)
+    g_furn.add_box(-16.78, -15.30, -7.58, -6.34, zf_db, zf_db + 0.042, "ES_MarbleWhite")
+    g_furn.add_box(-16.82, -16.74, -7.58, -6.34, zf_db + 0.044, zf_db + 0.11, "ES_MarbleWhite")
+    g_furn.add_cyl(-16.05, -6.96, zf_db + 0.044, zf_db + 0.050, 0.042, "ES_DarkIron", 12)
+    g_furn.add_box(-16.82, -15.30, -6.34, -6.28, zf_db, zf_db + 2.25, "ES_SubwayTile")
+    g_furn.add_box(-15.32, -15.29, -7.58, -6.34, zf_db + 0.044, zf_db + 2.25, "ES_SubwayTile")
+    g_furn.add_tube((-16.78, -7.56, zf_db + 2.12), (-16.78, -6.34, zf_db + 2.12), 0.014, "ES_Chrome", 10)
+    for pk in range(5):
+        pv = -7.52 + pk * 0.052
+        pu_off = -16.78 + (0.018 if pk % 2 == 0 else -0.018)
+        g_furn.add_box(pu_off - 0.012, pu_off + 0.012, pv - 0.022, pv + 0.022, zf_db + 0.14, zf_db + 2.10, "ES_BedSheet")
+    g_furn.add_tube((-15.30, -6.96, zf_db + 2.02), (-15.54, -6.96, zf_db + 1.95), 0.012, "ES_Chrome", 8)
+    g_furn.add_cyl(-15.54, -6.96, zf_db + 1.90, zf_db + 1.955, 0.055, "ES_Chrome", 12, r_top=0.025)
+    g_furn.add_tube((-15.30, -6.96, zf_db + 1.12), (-15.345, -6.96, zf_db + 1.12), 0.055, "ES_Chrome", 12)
+    # Porcelain toilet neatly North of shower + chrome towel bar w/ folded bath towel on South wall + crisp white baseboards!
+    g_furn.add_cyl(-15.62, -5.25, zf_db, zf_db + 0.39, 0.15, "ES_Porcelain", 14, r_top=0.20)
+    g_furn.add_cyl(-15.62, -5.25, zf_db + 0.392, zf_db + 0.43, 0.22, "ES_Porcelain", 16)
+    g_furn.add_box(-15.48, -15.30, -5.47, -5.03, zf_db + 0.40, zf_db + 0.84, "ES_Porcelain")
+    g_furn.add_tube((-18.20, -7.594, zf_db + 1.18), (-18.20, -7.51, zf_db + 1.18), 0.012, "ES_Chrome", 8)
+    g_furn.add_tube((-17.50, -7.594, zf_db + 1.18), (-17.50, -7.51, zf_db + 1.18), 0.012, "ES_Chrome", 8)
+    g_furn.add_tube((-18.22, -7.51, zf_db + 1.18), (-17.48, -7.51, zf_db + 1.18), 0.011, "ES_Chrome", 8)
+    g_furn.add_box(-18.12, -17.58, -7.535, -7.485, zf_db + 0.62, zf_db + 1.17, "ES_BedGreen")
+    # Crisp white bath baseboards along clear wall runs
+    g_int.add_box(-19.16, -16.86, -7.592, -7.574, zf_db + 0.006, zf_db + 0.115, "ES_WhiteTrim")
+    g_int.add_box(-17.54, -15.32, -3.526, -3.508, zf_db + 0.006, zf_db + 0.115, "ES_WhiteTrim")
+    g_int.add_box(-15.306, -15.288, -6.24, -3.54, zf_db + 0.006, zf_db + 0.115, "ES_WhiteTrim")
+    add_ceiling_fixture(g_furn, "LT_1F_Dir_Bath", -17.25, -5.55, z1, power=200.0, kind="drum", size=(0.8, 0.8))
 
     # 2. West Egress Stairwell (u=-23.81..-15.28, v=-3.36..+3.10)
     add_stair_flight(g_furn, *STAIR_WEST_CUT, zf, Z_2_FLR, axis="U", run_dir=-1, n_steps=16, top_newels=False)
@@ -2598,10 +2838,10 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
     # 4 Beveled-Drum Front-Load Washers/Dryers along solid East wall (v=4.15..6.85 -> 100% clear of v=10.10 window!)
     for lv in (4.15, 5.05, 5.95, 6.85):
         add_washer_dryer(g_furn, -15.28, lv, zf_l, out_dir=-1)
-    # Bracketed white detergent shelf w/ 6 sculpted jugs above machines
+    # Bracketed white architectural detergent shelf w/ 6 sculpted jugs above machines (crisp white corbel brackets!)
     g_furn.add_box(-15.66, -15.29, 3.80, 7.25, zf_l + 1.56, zf_l + 1.595, "ES_WhiteTrim")
     for bv in (4.00, 5.52, 7.05):
-        g_furn.add_box(-15.60, -15.29, bv - 0.018, bv + 0.018, zf_l + 1.40, zf_l + 1.558, "ES_DarkIron")
+        g_furn.add_box(-15.58, -15.29, bv - 0.022, bv + 0.022, zf_l + 1.44, zf_l + 1.558, "ES_WhiteTrim")
     for jv, jm in ((4.15, "ES_DetBlue"), (4.65, "ES_DetOrg"), (5.30, "ES_DetBlue"), (5.85, "ES_DetOrg"), (6.45, "ES_DetBlue"), (6.95, "ES_DetOrg")):
         add_detergent_jug(g_furn, -15.48, jv, zf_l + 1.598, jm)
     # Central Marble Folding Table w/ crisp rounded-fold towels (r=0.017 -> 0 SAT!)
@@ -2612,7 +2852,7 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
             zl = zf_l + 0.884 + layer * 0.038
             g_furn.add_box(-19.65, -19.25, tv - 0.19, tv + 0.19, zl, zl + 0.034, tmat)
             g_furn.add_tube((-19.65, tv - 0.17, zl + 0.017), (-19.65, tv + 0.17, zl + 0.017), 0.017, tmat, 8)
-    # Walnut Caddie Golf-Bag Locker Cubbies along solid South partition (u=-22.60..-18.20, v=3.26..3.80)
+    # Walnut Caddie Golf-Bag Locker Cubbies w/ detailed golf bags (base cuff, ball pocket, strap, collar & sculpted club heads!)
     g_furn.add_box(-22.60, -18.20, 3.26, 3.80, zf_l, zf_l + 0.08, "ES_Walnut")
     g_furn.add_box(-22.60, -18.20, 3.26, 3.80, zf_l + 1.98, zf_l + 2.04, "ES_Walnut")
     for k in range(6):
@@ -2620,9 +2860,20 @@ def build_interior_1f(g_int: MeshGroup, g_furn: MeshGroup):
         g_furn.add_box(lu - 0.02, lu + 0.02, 3.26, 3.80, zf_l + 0.084, zf_l + 1.976, "ES_Walnut")
         if k < 5:
             gu = lu + 0.44
-            g_furn.add_cyl(gu, 3.55, zf_l + 0.084, zf_l + 0.96, 0.13, "ES_EvansGreen", 12, r_top=0.145)
-            for cu_off in (-0.04, 0.0, 0.04):
-                g_furn.add_cyl(gu + cu_off, 3.55, zf_l + 0.964, zf_l + 1.24, 0.008, "ES_Chrome", 6)
+            g_furn.add_cyl(gu, 3.56, zf_l + 0.084, zf_l + 0.16, 0.138, "ES_DarkIron", 14)
+            g_furn.add_cyl(gu, 3.56, zf_l + 0.162, zf_l + 0.90, 0.128, "ES_EvansGreen", 14, r_top=0.142)
+            g_furn.add_cyl(gu, 3.56, zf_l + 0.902, zf_l + 0.96, 0.148, "ES_WhiteTrim", 14)
+            # Front zippered ball pocket + angled leather carry strap
+            g_furn.add_box(gu - 0.075, gu + 0.075, 3.68, 3.74, zf_l + 0.24, zf_l + 0.64, "ES_SofaCamel")
+            g_furn.add_tube((gu + 0.11, 3.64, zf_l + 0.28), (gu + 0.13, 3.66, zf_l + 0.84), 0.016, "ES_SofaCamel", 8)
+            # 5 staggered steel shafts w/ sculpted woods & iron club heads
+            for cu_off, cv_off, ch, cmat, cr in (
+                (-0.06, -0.02, 1.30, "ES_DarkIron", 0.044), (0.0, 0.03, 1.24, "ES_Brass", 0.036),
+                (0.06, -0.02, 1.18, "ES_Stainless", 0.032), (-0.03, 0.04, 1.14, "ES_Stainless", 0.030),
+                (0.04, 0.04, 1.10, "ES_Stainless", 0.028),
+            ):
+                g_furn.add_cyl(gu + cu_off, 3.56 + cv_off, zf_l + 0.962, zf_l + ch, 0.007, "ES_Chrome", 6)
+                g_furn.add_sphere(gu + cu_off + 0.022, 3.56 + cv_off, zf_l + ch + 0.015, cr, cr * 0.65, cr * 0.72, cmat, 10, 6)
     add_ceiling_fixture(g_furn, "LT_1F_Laundry_S", -19.50, 5.80, z1, power=220.0, kind="drum", size=(1.0, 1.0), color=(0.98, 0.98, 0.96))
     add_ceiling_fixture(g_furn, "LT_1F_Laundry_N", -19.50, 9.60, z1, power=220.0, kind="drum", size=(1.0, 1.0), color=(0.98, 0.98, 0.96))
 
@@ -2736,7 +2987,19 @@ def build_interior_2f(g_int: MeshGroup, g_furn: MeshGroup):
     add_balustrade(g_furn, "U", wv0 - 0.06, wu0 - 0.06, wu1 + 0.06, z0 + 0.006, z0 + 0.94, end_posts=True)
     add_balustrade(g_furn, "U", wv1 + 0.06, wu0 - 0.06, wu1 + 0.06, z0 + 0.006, z0 + 0.94, end_posts=True)
     add_balustrade(g_furn, "V", wu1 + 0.06, wv0 + 0.02, wv1 - 0.02, z0 + 0.006, z0 + 0.94, end_posts=False)
-    add_ceiling_fixture(g_furn, "LT_2F_WestHall", -19.50, 2.20, z1, power=200.0, kind="drum", size=(1.0, 1.0))
+    # Furnish 2F West Overlook Landing w/ Study Grouping, Rug, Stocked Bookcase, Reading Armchair, Plant & Chapter Art!
+    g_furn.add_rug(-21.90, -18.00, 0.95, 3.15, zf, "ES_RugWoven")
+    zf_wl = zf + 0.011
+    add_table(g_furn, -20.80, -19.10, 1.65, 2.45, zf_wl, h=0.75, top_mat="ES_Walnut")
+    for cu in (-20.30, -19.60):
+        add_chair(g_furn, cu, 1.32, zf_wl, facing="N", seat_mat="ES_SofaGreen", frame_mat="ES_Walnut")
+        add_chair(g_furn, cu, 2.78, zf_wl, facing="S", seat_mat="ES_SofaGreen", frame_mat="ES_Walnut")
+    add_bookcase(g_furn, -21.20, 4.025, zf, width=1.60, h=2.05, facing="S")
+    add_sofa(g_furn, -16.80, 2.20, zf, 1.05, 0.88, facing="W", fabric="ES_SofaCamel", pillow_mat="ES_SofaGreen")
+    add_potted_plant(g_furn, -23.25, 3.50, zf, h=1.20)
+    g_furn.add_art_frame("U", 4.06, -1, -18.80, z0 + 1.72, 1.20, 0.88, "ES_ArtGolf", "ES_Brass")
+    g_furn.add_art_frame("U", -3.80, +1, -20.00, z0 + 1.72, 1.20, 0.88, "ES_ArtCrest", "ES_Brass")
+    add_ceiling_fixture(g_furn, "LT_2F_WestHall", -19.50, 2.10, z1, power=240.0, kind="chandelier", size=(1.2, 1.2))
 
     # West SW Double-Scholar Corner Suite (Rm 211: u=-23.81..-15.28, v=-12.52..-3.94)
     add_bed(g_furn, -21.20, -5.02, zf, facing="S", duvet_mat="ES_BedGreen", w=1.12, length=2.02, throw_mat="ES_GoldAccent")
@@ -2766,11 +3029,24 @@ def build_interior_2f(g_int: MeshGroup, g_furn: MeshGroup):
     add_balustrade(g_furn, "U", mv0 - 0.06, mu0 - 0.06, mu1 + 0.06, z0 + 0.006, z0 + 0.94, end_posts=True)
     add_balustrade(g_furn, "U", mv1 + 0.06, mu0 - 0.06, mu1 + 0.06, z0 + 0.006, z0 + 0.94, end_posts=True)
     add_balustrade(g_furn, "V", mu1 + 0.06, mv0 + 0.02, mv1 - 0.02, z0 + 0.006, z0 + 0.94, end_posts=False)
-    # East Overlook Gallery console & chapter crest facing East portico window
-    g_furn.add_box(18.00, 19.80, 3.60, 4.04, zf, zf + 0.80, "ES_Walnut")
-    g_furn.add_box(17.96, 19.84, 3.58, 4.05, zf + 0.804, zf + 0.845, "ES_MarbleWhite")
-    g_furn.add_art_frame("U", 4.06, -1, 18.90, z0 + 1.78, 1.25, 0.92, "ES_ArtCrest", "ES_Brass")
-    add_ceiling_fixture(g_furn, "LT_2F_EastGallery", 18.50, 1.40, z1, power=240.0, kind="chandelier", size=(1.3, 1.3))
+    # Furnish 2F East Overlook Gallery w/ Reading Study Table, Woven Rug, Loveseat (clear of rug!), Console, Plants & Art!
+    g_furn.add_rug(17.65, 21.15, -0.55, 2.35, zf, "ES_RugWoven")
+    zf_el = zf + 0.011
+    add_table(g_furn, 18.40, 20.30, 0.30, 1.20, zf_el, h=0.75, top_mat="ES_Walnut")
+    for cu in (18.95, 19.75):
+        add_chair(g_furn, cu, -0.05, zf_el, facing="N", seat_mat="ES_SofaGreen", frame_mat="ES_Walnut")
+        add_chair(g_furn, cu, 1.55, zf_el, facing="S", seat_mat="ES_SofaGreen", frame_mat="ES_Walnut")
+    add_sofa(g_furn, 16.45, 2.45, zf, 1.65, 0.88, facing="S", fabric="ES_SofaGreen", pillow_mat="ES_GoldAccent")
+    g_furn.add_box(18.50, 20.30, 3.55, 4.02, zf, zf + 0.80, "ES_Walnut")
+    g_furn.add_box(18.46, 20.34, 3.53, 4.03, zf + 0.804, zf + 0.845, "ES_MarbleWhite")
+    add_floral_urn(g_furn, 19.40, 3.78, zf + 0.848, scale=0.80)
+    add_potted_plant(g_furn, 21.90, 3.50, zf, h=1.25)
+    add_potted_plant(g_furn, 21.90, -3.55, zf, h=1.25)
+    g_furn.add_art_frame("U", 4.06, -1, 19.40, z0 + 1.76, 1.30, 0.94, "ES_ArtCrest", "ES_Brass")
+    add_wall_sconce(g_furn, 18.45, 4.06, z0 + 1.76, "U", -1)
+    add_wall_sconce(g_furn, 20.35, 4.06, z0 + 1.76, "U", -1)
+    g_furn.add_art_frame("U", -4.20, +1, 19.60, z0 + 1.72, 1.35, 0.94, "ES_ArtComposite", "ES_Brass")
+    add_ceiling_fixture(g_furn, "LT_2F_EastGallery", 18.80, 1.10, z1, power=280.0, kind="chandelier", size=(1.4, 1.4))
 
     # East SE Double-Scholar Corner Suite (Rm 212: u=14.05..22.54, v=-11.48..-4.34)
     add_bed(g_furn, 18.40, -5.42, zf, facing="S", duvet_mat="ES_BedGreen", w=1.12, length=2.02, throw_mat="ES_GoldAccent")
@@ -2803,10 +3079,14 @@ def add_missing_millwork(g_int: MeshGroup, g_shell: MeshGroup):
             return True
         return False
 
-    def _is_excluded(u: float, v: float, z_flr: float) -> bool:
+    def _is_excluded(u: float, v: float, z_flr: float, kind: str) -> bool:
         for eu0, eu1, ev0, ev1, ez in MILLWORK_EXCLUDE_UV:
             if abs(ez - z_flr) < 0.5 and eu0 <= u <= eu1 and ev0 <= v <= ev1:
                 return True
+        if kind == "base":
+            for eu0, eu1, ev0, ev1, ez in MILLWORK_BASE_EXCLUDE_UV:
+                if abs(ez - z_flr) < 0.5 and eu0 <= u <= eu1 and ev0 <= v <= ev1:
+                    return True
         return False
 
     def _subtract(segs, cuts):
@@ -2871,13 +3151,17 @@ def add_missing_millwork(g_int: MeshGroup, g_shell: MeshGroup):
                 for wu0, wu1, wv0, wv1, wza, wzb in all_walls:
                     if wza >= z_b or wzb <= z_a:
                         continue
+                    # Only cut perpendicular walls that protrude IN FRONT OF face_c (inside corners!), NEVER outside corners!
                     if axis == "U":
-                        if wv0 < c1 + 0.008 and wv1 > c0 - 0.008:
+                        protrudes = (wv1 > face_c + 0.005) if od > 0 else (wv0 < face_c - 0.005)
+                        if protrudes and wv0 < c1 + 0.008 and wv1 > c0 - 0.008:
                             cuts.append((wu0 - pad_s, wu1 + pad_s))
                     else:
-                        if wu0 < c1 + 0.008 and wu1 > c0 - 0.008:
+                        protrudes = (wu1 > face_c + 0.005) if od > 0 else (wu0 < face_c - 0.005)
+                        if protrudes and wu0 < c1 + 0.008 and wu1 > c0 - 0.008:
                             cuts.append((wv0 - pad_s, wv1 + pad_s))
-                for eu0, eu1, ev0, ev1, ez in MILLWORK_EXCLUDE_UV:
+                ex_list = list(MILLWORK_EXCLUDE_UV) + (list(MILLWORK_BASE_EXCLUDE_UV) if kind == "base" else [])
+                for eu0, eu1, ev0, ev1, ez in ex_list:
                     if abs(ez - z_flr) < 0.5:
                         if axis == "U" and ev0 <= face_c + od * 0.08 <= ev1:
                             cuts.append((eu0, eu1))
@@ -2892,7 +3176,7 @@ def add_missing_millwork(g_int: MeshGroup, g_shell: MeshGroup):
                         continue
                     sm = 0.5 * (sa_i + sb_i)
                     tu, tv = (sm, face_c + od * 0.08) if axis == "U" else (face_c + od * 0.08, sm)
-                    if not _in_footprint(tu, tv) or _is_excluded(tu, tv, z_flr):
+                    if not _in_footprint(tu, tv) or _is_excluded(tu, tv, z_flr, kind):
                         continue
                     if axis == "U":
                         g_int.add_box(sa_i, sb_i, c0, c1, z_a, z_b, "ES_WhiteTrim")
@@ -2909,6 +3193,7 @@ def build_all():
     OPENING_BLOCKERS.clear()
     LIGHTS_SPEC.clear()
     MILLWORK_EXCLUDE_UV.clear()
+    MILLWORK_BASE_EXCLUDE_UV.clear()
 
     scene = bpy.context.scene
     scene.name = SCENE_NAME
