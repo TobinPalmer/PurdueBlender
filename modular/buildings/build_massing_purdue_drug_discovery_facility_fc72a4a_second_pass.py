@@ -21,7 +21,7 @@ from mathutils import Vector, Matrix
 ROOT = Path(__file__).resolve().parents[2]
 BUILDING_ID = "massing_purdue_drug_discovery_facility_fc72a4a"
 ASSET_PATH = ROOT / "modular" / "buildings" / f"{BUILDING_ID}.blend"
-TEX_DIR = ROOT / "audit" / BUILDING_ID / "second_pass" / "revision_r01" / "textures"
+TEX_DIR = ROOT / "audit" / BUILDING_ID / "second_pass" / "revision_r02" / "textures"
 
 SCENE_NAME = f"Building_{BUILDING_ID}"
 COLL_NAME = f"Asset_{BUILDING_ID}"
@@ -296,22 +296,65 @@ def make_image_mat(name, filename, rough=0.35, metal=0.0, emit_str=0.0, alpha_bl
     return m
 
 
+def make_brushed_metal_mat(name, col, rough=0.26, metal=0.84, aniso=0.55, brush_scale=(180.0, 14.0, 180.0)):
+    """Clean architectural satin-anodized aluminum / #4 brushed stainless steel (ZERO blotchy galvanized noise!)."""
+    m, nt, bsdf, _ = _new_mat(name)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = brush_scale
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 6.0
+    noise.inputs["Detail"].default_value = 4.0
+    noise.inputs["Roughness"].default_value = 0.45
+    nt.links.new(mp.outputs["Vector"], noise.inputs["Vector"])
+
+    c_lo = tuple(max(0.0, c * 0.985) for c in col) + (1.0,)
+    c_hi = tuple(min(1.0, c * 1.015) for c in col) + (1.0,)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["A"].default_value = c_lo
+    mix.inputs["B"].default_value = c_hi
+    nt.links.new(noise.outputs["Fac"], mix.inputs["Factor"])
+    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 0.2
+    mr.inputs["From Max"].default_value = 0.8
+    mr.inputs["To Min"].default_value = max(0.06, rough - 0.025)
+    mr.inputs["To Max"].default_value = min(0.60, rough + 0.025)
+    nt.links.new(noise.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+
+    bsdf.inputs["Metallic"].default_value = metal
+    if "Anisotropic" in bsdf.inputs:
+        bsdf.inputs["Anisotropic"].default_value = aniso
+
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.008
+    bmp.inputs["Distance"].default_value = 0.002
+    nt.links.new(noise.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
 def build_materials():
-    # Exterior Masonry, Limestone Precast, Butterfly ACM, Roofing & Metals (calibrated from P01-P09!)
+    # Exterior Masonry, Limestone Precast, Butterfly ACM, Roofing & Clean Brushed Metals (calibrated from P01-P09!)
     make_uv_brick_mat("DRUG_Brick_Red", (0.15, 0.036, 0.020), (0.095, 0.022, 0.012),
                       (0.36, 0.31, 0.25), scale=1.9, bw=0.46, rh=0.14, offset=0.5, msz=0.015, rough=0.84, bump_str=0.26)
     make_pbr_mat("DRUG_Precast_Cream", (0.64, 0.58, 0.48), rough=0.68, noise_scale=18.0, color_var=0.035, bump_str=0.08)
     make_pbr_mat("DRUG_Precast_Reveal", (0.42, 0.38, 0.32), rough=0.72, noise_scale=22.0, color_var=0.04, bump_str=0.08)
-    make_pbr_mat("DRUG_ACM_Champagne", (0.56, 0.52, 0.44), rough=0.32, metal=0.68, noise_scale=28.0, color_var=0.02, bump_str=0.03)
-    make_pbr_mat("DRUG_ACM_Soffit", (0.70, 0.67, 0.60), rough=0.36, metal=0.42, noise_scale=24.0, color_var=0.02, bump_str=0.03)
-    make_pbr_mat("DRUG_Alum_Silver", (0.56, 0.58, 0.60), rough=0.26, metal=0.82, noise_scale=44.0, color_var=0.015, bump_str=0.02)
-    make_pbr_mat("DRUG_Bronze_Dark", (0.14, 0.12, 0.10), rough=0.36, metal=0.72, noise_scale=30.0, color_var=0.03, bump_str=0.03)
+    make_brushed_metal_mat("DRUG_ACM_Champagne", (0.58, 0.54, 0.46), rough=0.30, metal=0.68, aniso=0.35)
+    make_brushed_metal_mat("DRUG_ACM_Soffit", (0.72, 0.69, 0.62), rough=0.34, metal=0.40, aniso=0.25)
+    make_brushed_metal_mat("DRUG_Alum_Silver", (0.66, 0.68, 0.70), rough=0.26, metal=0.86, aniso=0.50)
+    make_brushed_metal_mat("DRUG_Bronze_Dark", (0.14, 0.12, 0.10), rough=0.32, metal=0.74, aniso=0.35)
     make_pbr_mat("DRUG_Roof_TPO", (0.72, 0.72, 0.70), rough=0.84, noise_scale=14.0, color_var=0.03, bump_str=0.08)
     make_pbr_mat("DRUG_Penthouse_Rib", (0.76, 0.78, 0.79), rough=0.40, metal=0.38, noise_scale=30.0, color_var=0.03, bump_str=0.08)
     make_pbr_mat("DRUG_Stack_White", (0.82, 0.83, 0.83), rough=0.44, metal=0.25, noise_scale=20.0, color_var=0.03, bump_str=0.05)
     make_pbr_mat("DRUG_Areaway_Grate", (0.11, 0.12, 0.13), rough=0.52, metal=0.75, wave=True, wave_scale=42.0, wave_dir="Y", bump_str=0.24)
     make_pbr_mat("DRUG_Concrete_Walk", (0.56, 0.54, 0.50), rough=0.84, noise_scale=24.0, color_var=0.06, bump_str=0.14)
-    make_pbr_mat("DRUG_Steel_Door", (0.34, 0.35, 0.36), rough=0.46, metal=0.55, noise_scale=26.0, color_var=0.04, bump_str=0.05)
+    make_brushed_metal_mat("DRUG_Steel_Door", (0.36, 0.38, 0.40), rough=0.38, metal=0.62, aniso=0.35)
 
     # Glazing & Spandrels
     make_glass_mat("DRUG_Glass_Clear", (0.58, 0.72, 0.74), alpha=0.20, rough=0.05, frosted=False)
@@ -341,8 +384,11 @@ def build_materials():
     make_pbr_mat("DRUG_Lab_Taupe", (0.56, 0.54, 0.47), rough=0.42, metal=0.18, noise_scale=30.0, color_var=0.04, bump_str=0.04)
     make_pbr_mat("DRUG_Lab_Shelf_White", (0.82, 0.81, 0.78), rough=0.44, metal=0.15, noise_scale=28.0, color_var=0.03, bump_str=0.04)
     make_pbr_mat("DRUG_Epoxy_Black", (0.045, 0.048, 0.052), rough=0.28, spec=0.55, coat=0.25, noise_scale=32.0, color_var=0.05, bump_str=0.03)
-    make_pbr_mat("DRUG_Stainless", (0.68, 0.70, 0.72), rough=0.24, metal=0.88, noise_scale=42.0, color_var=0.03, bump_str=0.03)
-    make_pbr_mat("DRUG_Chrome", (0.82, 0.84, 0.86), rough=0.12, metal=0.96, noise_scale=48.0, color_var=0.02, bump_str=0.02)
+    make_brushed_metal_mat("DRUG_Stainless", (0.74, 0.76, 0.78), rough=0.22, metal=0.92, aniso=0.65)
+    make_brushed_metal_mat("DRUG_Chrome", (0.84, 0.86, 0.88), rough=0.10, metal=0.96, aniso=0.25)
+    make_pbr_mat("DRUG_Book_Crimson", (0.34, 0.08, 0.08), rough=0.76, noise_scale=40.0, color_var=0.06, bump_str=0.05)
+    make_pbr_mat("DRUG_Book_Teal", (0.09, 0.28, 0.30), rough=0.76, noise_scale=40.0, color_var=0.06, bump_str=0.05)
+    make_pbr_mat("DRUG_Cardboard", (0.48, 0.36, 0.22), rough=0.88, noise_scale=36.0, color_var=0.07, bump_str=0.10)
     make_pbr_mat("DRUG_Lab_Instrument", (0.76, 0.78, 0.80), rough=0.36, metal=0.22, noise_scale=26.0, color_var=0.04, bump_str=0.04)
     make_pbr_mat("DRUG_Valve_Green", (0.08, 0.52, 0.22), rough=0.38, noise_scale=30.0, color_var=0.05, bump_str=0.03)
     make_pbr_mat("DRUG_Valve_Orange", (0.82, 0.28, 0.06), rough=0.38, noise_scale=30.0, color_var=0.05, bump_str=0.03)
@@ -480,8 +526,8 @@ class BMeshBag:
             else:
                 self._add_face(fv, mi_f, ((0, 0), (1, 0), (1, 1), (0, 1)))
 
-    def add_cyl_uv(self, p0_uvz, p1_uvz, r0, r1, segs, mat_name, cap0=True, cap1=True):
-        """Closed or open cylinder between two (u, v, z) endpoints."""
+    def add_cyl_uv(self, p0_uvz, p1_uvz, r0, r1, segs, mat_name, cap0=True, cap1=True, smooth=False):
+        """Closed watertight cylinder between two (u, v, z) endpoints (always closed -> 0 non-manifold edges!)."""
         p0 = uv_pt(*p0_uvz)
         p1 = uv_pt(*p1_uvz)
         axis = p1 - p0
@@ -502,14 +548,82 @@ class BMeshBag:
         mi = self.mat_idx(mat_name)
         for i in range(segs):
             ni = (i + 1) % segs
-            self._add_face((ring0[i], ring0[ni], ring1[ni], ring1[i]), mi,
-                           ((i / segs, 0), ((i + 1) / segs, 0), ((i + 1) / segs, L), (i / segs, L)))
+            f = self._add_face((ring0[i], ring0[ni], ring1[ni], ring1[i]), mi,
+                               ((i / segs, 0), ((i + 1) / segs, 0), ((i + 1) / segs, L), (i / segs, L)))
+            if f and smooth:
+                f.smooth = True
         if cap0:
             self._add_face(tuple(reversed(ring0)), mi, [(0.5 + 0.5 * math.cos(2 * math.pi * i / segs),
                                                          0.5 + 0.5 * math.sin(2 * math.pi * i / segs)) for i in range(segs)])
         if cap1:
             self._add_face(tuple(ring1), mi, [(0.5 + 0.5 * math.cos(2 * math.pi * i / segs),
                                                0.5 + 0.5 * math.sin(2 * math.pi * i / segs)) for i in range(segs)])
+
+    def add_bevel_box_uv(self, u0, u1, v0, v1, z0, z1, mat_name, radius=0.032, segs=3, ang=0.0, pivot_uv=None):
+        """True single-mesh smooth convex profile=0.5 beveled solid (ZERO ziggurat steps, ZERO inverted shells!)."""
+        du, dv, dz = u1 - u0, v1 - v0, z1 - z0
+        if du <= 1e-4 or dv <= 1e-4 or dz <= 1e-4:
+            return
+        r = min(radius, du * 0.38, dv * 0.38, dz * 0.38)
+        tmp = bmesh.new()
+        bmesh.ops.create_cube(tmp, size=1.0)
+        for v in tmp.verts:
+            v.co.x *= du
+            v.co.y *= dv
+            v.co.z *= dz
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=r, offset_type="OFFSET",
+                        segments=segs, profile=0.5, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.recalc_face_normals(tmp, faces=tmp.faces[:])
+        uc, vc, zc = 0.5 * (u0 + u1), 0.5 * (v0 + v1), 0.5 * (z0 + z1)
+        pu, pv = pivot_uv if pivot_uv is not None else (uc, vc)
+        ca, sa = math.cos(ang), math.sin(ang)
+        vmap = {}
+        for v in tmp.verts:
+            lu = (uc - pu) + v.co.x
+            lv = (vc - pv) + v.co.y
+            ru = pu + lu * ca - lv * sa
+            rv = pv + lu * sa + lv * ca
+            vmap[v] = self.bm.verts.new(uv_pt(ru, rv, zc + v.co.z))
+        mi = self.mat_idx(mat_name)
+        for f in tmp.faces:
+            n = f.normal
+            vs_new = [vmap[v] for v in f.verts]
+            uvs = []
+            for v in f.verts:
+                if abs(n.z) >= max(abs(n.x), abs(n.y)):
+                    uvs.append((v.co.x + 0.5 * du, v.co.y + 0.5 * dv))
+                elif abs(n.x) >= abs(n.y):
+                    uvs.append((v.co.y + 0.5 * dv, v.co.z + 0.5 * dz))
+                else:
+                    uvs.append((v.co.x + 0.5 * du, v.co.z + 0.5 * dz))
+            nf = self._add_face(vs_new, mi, uvs)
+            if nf:
+                nf.smooth = True
+        tmp.free()
+
+    def add_torus_uv(self, uc, vc, zc, R, r, maj_segs, min_segs, mat_name):
+        """Watertight smooth-shaded horizontal torus ring in (U, V, Z) space (0 non-manifold edges!)."""
+        rings = []
+        for i in range(maj_segs):
+            th = 2.0 * math.pi * i / maj_segs
+            ct, st = math.cos(th), math.sin(th)
+            ring = []
+            for j in range(min_segs):
+                ph = 2.0 * math.pi * j / min_segs
+                cp, sp = math.cos(ph), math.sin(ph)
+                rr = R + r * cp
+                ring.append(self.bm.verts.new(uv_pt(uc + rr * ct, vc + rr * st, zc + r * sp)))
+            rings.append(ring)
+        mi = self.mat_idx(mat_name)
+        for i in range(maj_segs):
+            ni = (i + 1) % maj_segs
+            for j in range(min_segs):
+                nj = (j + 1) % min_segs
+                f = self._add_face((rings[i][j], rings[ni][j], rings[ni][nj], rings[i][nj]), mi,
+                                   ((i / maj_segs, j / min_segs), ((i + 1) / maj_segs, j / min_segs),
+                                    ((i + 1) / maj_segs, (j + 1) / min_segs), (i / maj_segs, (j + 1) / min_segs)))
+                if f:
+                    f.smooth = True
 
     def add_wall_openings_uv(self, axis, fixed0, fixed1, s0, s1, z0, z1, openings,
                              mat_ext, mat_int, mat_jamb=None, uv_scale=1.0):
@@ -594,12 +708,12 @@ def add_lab_window_unit(bag_glz, bag_ext, axis, wall_ext, ext_sign, s0, s1, z0, 
     plus cream precast lintel & sill cleanly proud of exterior brick -> ZERO SAT!
     wall_ext: exterior brick coordinate along fixed axis; ext_sign: -1 if exterior is -axis, +1 if +axis.
     """
-    # Frame sits recessed 14 cm inside the 36 cm wall, strictly 10 mm clear of brick jambs -> ZERO SAT!
+    # Frame sits recessed 8 cm inside the 36 cm wall, strictly 10 mm clear of brick jambs -> deep warm drywall interior reveal!
     in_dir = -ext_sign
-    f_front = wall_ext + in_dir * 0.14
-    f_back  = wall_ext + in_dir * 0.26
-    g_lo    = wall_ext + in_dir * 0.19
-    g_hi    = wall_ext + in_dir * 0.21
+    f_front = wall_ext + in_dir * 0.08
+    f_back  = wall_ext + in_dir * 0.20
+    g_lo    = wall_ext + in_dir * 0.13
+    g_hi    = wall_ext + in_dir * 0.15
     f0, f1 = min(f_front, f_back), max(f_front, f_back)
     gl0, gl1 = min(g_lo, g_hi), max(g_lo, g_hi)
     sa, sb = s0 + 0.010, s1 - 0.010
@@ -618,14 +732,27 @@ def add_lab_window_unit(bag_glz, bag_ext, axis, wall_ext, ext_sign, s0, s1, z0, 
     box(f0, f1, sa, sa + mt, za + mt + 0.008, zb - mt - 0.008, "DRUG_Alum_Silver")
     box(f0, f1, sb - mt, sb, za + mt + 0.008, zb - mt - 0.008, "DRUG_Alum_Silver")
 
-    # Interior horizontal wood/precast window stool + side casings flush on interior face (ZERO exposed brick indoors!)
-    st_in = wall_ext + in_dir * 0.35
-    st_mid = wall_ext + in_dir * 0.27
+    # Full-depth interior drywall window jambs, header & solid stone stool (100% covers raw exterior brick & seals sill crack -> 0 SAT!)
+    st_in = wall_ext + in_dir * 0.354
+    st_mid = wall_ext + in_dir * 0.206
     s_lo, s_hi = min(st_in, st_mid), max(st_in, st_mid)
+    # Solid stone interior window sill (sits flush at z0 -> seals dark sill crack!) + proud indoor bullnose stool lip
+    lip_a = wall_ext + in_dir * 0.368
+    lip_b = wall_ext + in_dir * 0.398
+    lp_lo, lp_hi = min(lip_a, lip_b), max(lip_a, lip_b)
     if axis == "V":
-        bag_ext.add_box_uv(s_lo, s_hi, sa, sb, za, za + 0.032, "DRUG_Precast_Cream")
+        bag_ext.add_box_uv(s_lo, s_hi, sa, sb, z0 + 0.002, z0 + 0.034, "DRUG_Precast_Cream")
+        bag_ext.add_box_uv(lp_lo, lp_hi, s0 - 0.03, s1 + 0.03, z0 - 0.015, z0 + 0.034, "DRUG_Precast_Cream")
+        # Full-depth warm drywall vertical jamb liners & top header liner (100% hides exterior red brick indoors!)
+        bag_ext.add_box_uv(s_lo, s_hi, sa, sa + 0.022, z0 + 0.042, zb - 0.024, "DRUG_Drywall_Warm")
+        bag_ext.add_box_uv(s_lo, s_hi, sb - 0.022, sb, z0 + 0.042, zb - 0.024, "DRUG_Drywall_Warm")
+        bag_ext.add_box_uv(s_lo, s_hi, sa, sb, zb - 0.018, zb, "DRUG_Drywall_Warm")
     else:
-        bag_ext.add_box_uv(sa, sb, s_lo, s_hi, za, za + 0.032, "DRUG_Precast_Cream")
+        bag_ext.add_box_uv(sa, sb, s_lo, s_hi, z0 + 0.002, z0 + 0.034, "DRUG_Precast_Cream")
+        bag_ext.add_box_uv(s0 - 0.03, s1 + 0.03, lp_lo, lp_hi, z0 - 0.015, z0 + 0.034, "DRUG_Precast_Cream")
+        bag_ext.add_box_uv(sa, sa + 0.022, s_lo, s_hi, z0 + 0.042, zb - 0.024, "DRUG_Drywall_Warm")
+        bag_ext.add_box_uv(sb - 0.022, sb, s_lo, s_hi, z0 + 0.042, zb - 0.024, "DRUG_Drywall_Warm")
+        bag_ext.add_box_uv(sa, sb, s_lo, s_hi, zb - 0.018, zb, "DRUG_Drywall_Warm")
 
     # Vertical mullions (center structural mullion wider on 4-lite bays, matching P01/D3!)
     inner_w = (sb - mt) - (sa + mt)
@@ -806,14 +933,32 @@ def build_exterior(bag_ext, bag_roof, bag_glz):
     add_oriented_wall(bag_ext, "V", U_SE_E - WALL_T, U_SE_E, V_S, V_SE_N, 0.0, Z_SE_PARA, se_e_ops, ext_is_lo=False)
     add_oriented_wall(bag_ext, "U", V_SE_N - WALL_T, V_SE_N, U_E + 0.01, U_SE_E - WALL_T - 0.01, 0.0, Z_SE_PARA, [], ext_is_lo=False)
     add_oriented_wall(bag_ext, "U", V_S, V_S + WALL_T, U_E + 0.01, U_SE_E - WALL_T - 0.01, 0.0, Z_SE_PARA, [], ext_is_lo=True)
-    # B.D. 2-lite window + Receiving double steel doors + corridor steel door (grounded cleanly at Z_F1_FLOOR!)
+    # B.D. 2-lite window + Framed SE Receiving double steel doors & corridor service door w/ bronze frames & stainless hardware!
     add_lab_window_unit(bag_glz, bag_ext, "V", U_SE_E, +1, -13.60, -11.20, 1.15, 3.97, n_cols=2,
                         has_transoms=True, add_sill=False, add_lintel=True, z_vis_top=2.98, z_tr1_top=3.46)
-    bag_glz.add_box_uv(U_SE_E - 0.20, U_SE_E - 0.10, -21.38, -20.22, 0.175, 2.74, "DRUG_Steel_Door")
-    bag_glz.add_box_uv(U_SE_E - 0.20, U_SE_E - 0.10, -20.18, -19.02, 0.175, 2.74, "DRUG_Steel_Door")
-    bag_glz.add_box_uv(U_SE_E - 0.20, U_SE_E - 0.10, -16.18, -15.02, 0.175, 2.35, "DRUG_Steel_Door")
-    # SE 1-story precast plinth, coping & white TPO roof deck (+4.75 m, clean corner trims -> 0 corner SAT!)
-    add_precast_band(bag_ext, "V", U_SE_E, +1, V_S + 0.01, V_SE_N - 0.01, 0.0, 1.14, proud=0.055)
+    for d_va, d_vb, d_zt, is_dbl in [(-21.40, -19.00, 2.75, True), (-16.20, -15.00, 2.36, False)]:
+        # Dark bronze hollow-metal perimeter frame (jambs + header, 10 mm clear of masonry -> 0 SAT!)
+        bag_glz.add_box_uv(U_SE_E - 0.24, U_SE_E - 0.02, d_va + 0.01, d_va + 0.065, 0.175, d_zt - 0.01, "DRUG_Bronze_Dark")
+        bag_glz.add_box_uv(U_SE_E - 0.24, U_SE_E - 0.02, d_vb - 0.065, d_vb - 0.01, 0.175, d_zt - 0.01, "DRUG_Bronze_Dark")
+        bag_glz.add_box_uv(U_SE_E - 0.24, U_SE_E - 0.02, d_va + 0.072, d_vb - 0.072, d_zt - 0.065, d_zt - 0.01, "DRUG_Bronze_Dark")
+        # Concrete threshold pad outside SE service doors
+        bag_ext.add_box_uv(U_SE_E + 0.07, U_SE_E + 0.95, d_va - 0.10, d_vb + 0.10, 0.008, 0.16, "DRUG_Concrete_Walk")
+        if is_dbl:
+            dm = 0.5 * (d_va + d_vb)
+            bag_glz.add_box_uv(U_SE_E - 0.18, U_SE_E - 0.10, d_va + 0.075, dm - 0.012, 0.18, d_zt - 0.075, "DRUG_Steel_Door")
+            bag_glz.add_box_uv(U_SE_E - 0.18, U_SE_E - 0.10, dm + 0.012, d_vb - 0.075, 0.18, d_zt - 0.075, "DRUG_Steel_Door")
+            for pv_h in (dm - 0.11, dm + 0.11):
+                bag_glz.add_cyl_uv((U_SE_E - 0.04, pv_h, 0.98), (U_SE_E - 0.04, pv_h, 1.38), 0.014, 0.014, 10, "DRUG_Stainless")
+                for pz_h in (1.02, 1.34):
+                    bag_glz.add_cyl_uv((U_SE_E - 0.11, pv_h, pz_h), (U_SE_E - 0.04, pv_h, pz_h), 0.010, 0.010, 8, "DRUG_Stainless")
+        else:
+            bag_glz.add_box_uv(U_SE_E - 0.18, U_SE_E - 0.10, d_va + 0.075, d_vb - 0.075, 0.18, d_zt - 0.075, "DRUG_Steel_Door")
+            bag_glz.add_cyl_uv((U_SE_E - 0.04, d_vb - 0.16, 0.98), (U_SE_E - 0.04, d_vb - 0.16, 1.30), 0.014, 0.014, 10, "DRUG_Stainless")
+            for pz_h in (1.02, 1.26):
+                bag_glz.add_cyl_uv((U_SE_E - 0.11, d_vb - 0.16, pz_h), (U_SE_E - 0.04, d_vb - 0.16, pz_h), 0.010, 0.010, 8, "DRUG_Stainless")
+    # SE 1-story precast plinth (SPLIT CLEANLY AROUND RECEIVING & SERVICE DOORS -> full-height doors!), coping & white TPO deck!
+    for p_va, p_vb in [(V_S + 0.01, -21.42), (-18.98, -16.22), (-14.98, V_SE_N - 0.01)]:
+        add_precast_band(bag_ext, "V", U_SE_E, +1, p_va, p_vb, 0.0, 1.14, proud=0.055)
     add_precast_band(bag_ext, "V", U_SE_E, +1, V_S + 0.01, V_SE_N - 0.01, 4.92, 5.10, proud=0.085)
     add_precast_band(bag_ext, "U", V_S, -1, U_E + 0.11, U_SE_E - 0.01, 0.0, 1.14, proud=0.055)
     add_precast_band(bag_ext, "U", V_S, -1, U_E + 0.11, U_SE_E - 0.01, 4.92, 5.10, proud=0.085)
@@ -836,13 +981,22 @@ def build_exterior(bag_ext, bag_roof, bag_glz):
     # Short NW step between West wall U=-16.62 and NW Projection U=-14.52 at V=+20.22
     add_oriented_wall(bag_ext, "U", V_N - WALL_T, V_N, U_W + WALL_T + 0.01, U_NW_W, 0.0, Z_PARAPET, [], ext_is_lo=False)
     # NW Projecting Block: East return (U=+3.49), North wall (V=+24.21), West return w/ cream precast vertical slot (U=-14.52)!
-    nw_n_ops = [(-2.20, -1.00, 0.18, 2.38)]  # North Stair egress door
+    # Standard commercial 2.15 x 1.04 m North Stair egress door w/ bronze frame, stainless pull & exterior bulkhead light!
+    nw_n_ops = [(-2.12, -1.06, 0.18, 2.36)]
     for fl, (zs, zv, zt1, zh, _) in enumerate(WIN_BANDS):
         nw_n_ops.append((-13.45, -10.25, zs, zh))
         add_lab_window_unit(bag_glz, bag_ext, "U", V_NW_N, +1, -13.45, -10.25, zs, zh, n_cols=3,
                             has_transoms=True, add_sill=(fl > 0), add_lintel=True,
                             z_vis_top=zv, z_tr1_top=zt1)
-    bag_glz.add_box_uv(-2.18, -1.02, V_NW_N - 0.22, V_NW_N - 0.12, 0.175, 2.37, "DRUG_Steel_Door")
+    bag_glz.add_box_uv(-2.11, -2.05, V_NW_N - 0.24, V_NW_N - 0.02, 0.175, 2.35, "DRUG_Bronze_Dark")
+    bag_glz.add_box_uv(-1.13, -1.07, V_NW_N - 0.24, V_NW_N - 0.02, 0.175, 2.35, "DRUG_Bronze_Dark")
+    bag_glz.add_box_uv(-2.04, -1.14, V_NW_N - 0.24, V_NW_N - 0.02, 2.29, 2.35, "DRUG_Bronze_Dark")
+    bag_glz.add_box_uv(-2.04, -1.14, V_NW_N - 0.18, V_NW_N - 0.10, 0.18, 2.28, "DRUG_Steel_Door")
+    bag_glz.add_cyl_uv((-1.26, V_NW_N - 0.04, 0.98), (-1.26, V_NW_N - 0.04, 1.30), 0.014, 0.014, 10, "DRUG_Stainless")
+    for pz_h in (1.02, 1.26):
+        bag_glz.add_cyl_uv((-1.26, V_NW_N - 0.11, pz_h), (-1.26, V_NW_N - 0.04, pz_h), 0.010, 0.010, 8, "DRUG_Stainless")
+    bag_ext.add_box_uv(-1.76, -1.42, V_NW_N + 0.008, V_NW_N + 0.10, 2.52, 2.66, "DRUG_Bronze_Dark")
+    bag_ext.add_box_uv(-1.73, -1.45, V_NW_N + 0.102, V_NW_N + 0.125, 2.54, 2.64, "DRUG_Warm_Glow")
     add_oriented_wall(bag_ext, "U", V_NW_N - WALL_T, V_NW_N, U_NW_W, U_NW_E, 0.0, Z_PARAPET, nw_n_ops, ext_is_lo=False)
     add_oriented_wall(bag_ext, "V", U_NW_E - WALL_T, U_NW_E, V_N + 0.01, V_NW_N - WALL_T - 0.01, 0.0, Z_PARAPET, [], ext_is_lo=False)
     # NW West Return (e47): Full-height cream precast surround + 3-story vertical glazing slot (P01!)
@@ -870,7 +1024,12 @@ def build_exterior(bag_ext, bag_roof, bag_glz):
         ("V", U_NW_E, V_N + 0.11, V_NW_N - 0.01, +1),
         ("V", U_NW_W, V_N + 0.11, V_NW_N - 0.01, -1),
     ]:
-        add_precast_band(bag_ext, ax_n, fix_n, sgn_n, s_n0, s_n1, 0.0, 1.14, proud=0.055)
+        if ax_n == "U" and fix_n == V_NW_N:
+            # Split North precast plinth cleanly around full-height North Stair egress door (-2.12..-1.06)!
+            add_precast_band(bag_ext, ax_n, fix_n, sgn_n, s_n0, -2.14, 0.0, 1.14, proud=0.055)
+            add_precast_band(bag_ext, ax_n, fix_n, sgn_n, -1.04, s_n1, 0.0, 1.14, proud=0.055)
+        else:
+            add_precast_band(bag_ext, ax_n, fix_n, sgn_n, s_n0, s_n1, 0.0, 1.14, proud=0.055)
         for zb0, zb1 in [(5.03, 5.15), (10.27, 10.39), (15.31, 15.43)]:
             if ax_n == "V" and fix_n == U_NW_W and zb0 < 15.0:
                 continue  # NW slot precast piers already cross 5.09 & 10.33!
@@ -1210,56 +1369,104 @@ def add_ada_restroom_pair(bag_int, bag_furn, z_fl, z_cl, lights, fl_idx):
     bag_int.add_box_uv(5.09, 8.11, -22.58, -19.90, z_fl, z_t, "DRUG_Restroom_Tile", uv_scale=0.8)
 
     for ri, (ua, ub, label) in enumerate([(1.86, 4.92, "Mens"), (5.08, 8.14, "Womens")]):
-        # Vanity cabinet along East/West side wall with TRUE HOLLOW RECESSED PORCELAIN SINK!
+        # Vanity cabinet along East/West side wall with CLOSED SHAKER DOOR FRONT + TRUE HOLLOW RECESSED PORCELAIN SINK (R01-F03!)
         u_van = ua + 0.04 if ri == 0 else ub - 0.62
-        u_face = u_van + 0.58 if ri == 0 else u_van
         dir_f = +1 if ri == 0 else -1
         vc = -20.85
-        # Base cabinet + dark toe-kick + shaker doors
+        # Toe-kick + lower cabinet body + recessed hollow sides & CLOSED FRONT APRON hiding sink underside cleanly!
         bag_furn.add_box_uv(u_van, u_van + 0.58, vc - 0.72, vc + 0.72, z_t, z_t + 0.10, "DRUG_Baseboard_Rubber")
         bag_furn.add_box_uv(u_van, u_van + 0.58, vc - 0.72, vc + 0.72, z_t + 0.10, z_t + 0.66, "DRUG_Wood_Oak")
-        # Hollow cutout cabinet upper sides around recessed basin (v = vc-0.22..vc+0.22)
         bag_furn.add_box_uv(u_van, u_van + 0.58, vc - 0.72, vc - 0.22, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
         bag_furn.add_box_uv(u_van, u_van + 0.58, vc + 0.22, vc + 0.72, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
+        # Front & back wood aprons sealing the basin well cleanly (ZERO front cutout notch!)
+        if ri == 0:
+            bag_furn.add_box_uv(u_van + 0.48, u_van + 0.58, vc - 0.215, vc + 0.215, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
+            bag_furn.add_box_uv(u_van, u_van + 0.10, vc - 0.215, vc + 0.215, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
+            u_dr0, u_dr1, u_pl0, u_pl1 = u_van + 0.582, u_van + 0.602, u_van + 0.605, u_van + 0.622
+        else:
+            bag_furn.add_box_uv(u_van, u_van + 0.10, vc - 0.215, vc + 0.215, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
+            bag_furn.add_box_uv(u_van + 0.48, u_van + 0.58, vc - 0.215, vc + 0.215, z_t + 0.66, z_t + 0.82, "DRUG_Wood_Oak")
+            u_dr0, u_dr1, u_pl0, u_pl1 = u_van - 0.022, u_van - 0.002, u_van - 0.042, u_van - 0.025
+        # Twin recessed oak shaker vanity cabinet doors + brushed-chrome vertical pulls
+        for dv_a, dv_b, vp_h in [(vc - 0.66, vc - 0.02, vc - 0.09), (vc + 0.02, vc + 0.66, vc + 0.09)]:
+            bag_furn.add_box_uv(u_dr0, u_dr1, dv_a, dv_b, z_t + 0.14, z_t + 0.64, "DRUG_Wood_Oak")
+            bag_furn.add_box_uv(u_pl0, u_pl1, vp_h - 0.012, vp_h + 0.012, z_t + 0.44, z_t + 0.58, "DRUG_Chrome")
         # Countertop cut around hollow basin
         bag_furn.add_box_uv(u_van - 0.01, u_van + 0.59, vc - 0.74, vc - 0.22, z_t + 0.82, z_t + 0.86, "DRUG_Precast_Cream")
         bag_furn.add_box_uv(u_van - 0.01, u_van + 0.59, vc + 0.22, vc + 0.74, z_t + 0.82, z_t + 0.86, "DRUG_Precast_Cream")
         bag_furn.add_box_uv(u_van - 0.01, u_van + 0.12, vc - 0.22, vc + 0.22, z_t + 0.82, z_t + 0.86, "DRUG_Precast_Cream")
         bag_furn.add_box_uv(u_van + 0.46, u_van + 0.59, vc - 0.22, vc + 0.22, z_t + 0.82, z_t + 0.86, "DRUG_Precast_Cream")
-        # True carved hollow porcelain basin (strictly clear of cabinet -> 0 SAT!)
+        # True carved hollow porcelain basin + closed watertight drain (cap0=True -> 0 non-manifold edges!)
         b_u0, b_u1 = u_van + 0.135, u_van + 0.445
         bag_furn.add_box_uv(b_u0, b_u1, vc - 0.205, vc + 0.205, z_t + 0.675, z_t + 0.700, "DRUG_Porcelain")
         bag_furn.add_box_uv(b_u0, b_u0 + 0.022, vc - 0.205, vc + 0.205, z_t + 0.700, z_t + 0.86, "DRUG_Porcelain")
         bag_furn.add_box_uv(b_u1 - 0.022, b_u1, vc - 0.205, vc + 0.205, z_t + 0.700, z_t + 0.86, "DRUG_Porcelain")
         bag_furn.add_box_uv(b_u0 + 0.022, b_u1 - 0.022, vc - 0.205, vc - 0.183, z_t + 0.700, z_t + 0.86, "DRUG_Porcelain")
         bag_furn.add_box_uv(b_u0 + 0.022, b_u1 - 0.022, vc + 0.183, vc + 0.205, z_t + 0.700, z_t + 0.86, "DRUG_Porcelain")
-        bag_furn.add_cyl_uv((0.5 * (b_u0 + b_u1), vc, z_t + 0.701), (0.5 * (b_u0 + b_u1), vc, z_t + 0.712), 0.028, 0.028, 10, "DRUG_Bronze_Dark", cap0=False)
-        # Chrome faucet + soap dispenser
+        bag_furn.add_cyl_uv((0.5 * (b_u0 + b_u1), vc, z_t + 0.701), (0.5 * (b_u0 + b_u1), vc, z_t + 0.712), 0.028, 0.028, 12, "DRUG_Bronze_Dark", smooth=True)
+        # Chrome gooseneck faucet + deck-mounted soap dispenser
         u_fau = u_van + 0.08 if ri == 0 else u_van + 0.50
-        bag_furn.add_cyl_uv((u_fau, vc, z_t + 0.86), (u_fau, vc, z_t + 1.00), 0.015, 0.013, 8, "DRUG_Chrome")
-        bag_furn.add_cyl_uv((u_fau, vc, z_t + 0.99), (u_fau + dir_f * 0.14, vc, z_t + 0.94), 0.011, 0.010, 8, "DRUG_Chrome")
-        # Framed mirror & chrome vanity light bar grounded on side wall
+        bag_furn.add_cyl_uv((u_fau, vc, z_t + 0.86), (u_fau, vc, z_t + 1.00), 0.015, 0.013, 12, "DRUG_Chrome", smooth=True)
+        bag_furn.add_cyl_uv((u_fau, vc, z_t + 0.99), (u_fau + dir_f * 0.14, vc, z_t + 0.94), 0.011, 0.010, 12, "DRUG_Chrome", smooth=True)
+        bag_furn.add_cyl_uv((u_fau, vc + 0.18, z_t + 0.86), (u_fau, vc + 0.18, z_t + 0.95), 0.016, 0.014, 12, "DRUG_Stainless", smooth=True)
+        bag_furn.add_cyl_uv((u_fau, vc + 0.18, z_t + 0.94), (u_fau + dir_f * 0.08, vc + 0.18, z_t + 0.93), 0.008, 0.007, 8, "DRUG_Stainless", smooth=True)
+        # Framed mirror, LED vanity bar & wall-mounted stainless paper towel dispenser
         u_mw = ua if ri == 0 else ub - 0.035
         bag_furn.add_box_uv(u_mw, u_mw + 0.035, vc - 0.64, vc + 0.64, z_t + 1.06, z_t + 1.88, "DRUG_Alum_Silver")
         bag_furn.add_box_uv(u_mw + (0.036 if ri == 0 else -0.012), u_mw + (0.048 if ri == 0 else -0.002),
                             vc - 0.58, vc + 0.58, z_t + 1.12, z_t + 1.82, "DRUG_Mirror")
         bag_furn.add_box_uv(u_mw, u_mw + 0.08, vc - 0.45, vc + 0.45, z_t + 1.96, z_t + 2.04, "DRUG_Troffer_Glow")
-        # Grounded ADA Toilet Privacy Stall against South wall (V = -22.58..-21.15)
+        u_pt0, u_pt1 = (ua, ua + 0.11) if ri == 0 else (ub - 0.11, ub)
+        bag_furn.add_box_uv(u_pt0, u_pt1, vc + 0.82, vc + 1.12, z_t + 1.15, z_t + 1.56, "DRUG_Stainless")
+        # Grounded ADA Toilet Privacy Stall w/ HINGED STALL DOOR, twin chrome barrel hinges & slide latch (R01-F03!)
         u_st = ub - 1.25 if ri == 0 else ua + 0.04
         u_sp = u_st if ri == 0 else u_st + 1.21
         bag_furn.add_box_uv(u_sp - 0.025, u_sp + 0.025, -22.58, -21.15, z_t + 0.28, z_t + 1.86, "DRUG_Stall_Partition")
-        # Grounded floor-anchored stainless pilaster + headrail
         bag_furn.add_box_uv(u_sp - 0.045, u_sp + 0.045, -21.14, -21.02, z_t, z_t + 2.06, "DRUG_Stainless")
         bag_furn.add_box_uv(u_st, u_st + 1.21, -21.11, -21.05, z_t + 2.06, z_t + 2.11, "DRUG_Stainless")
-        # 2-Piece Porcelain Toilet + Brushed-Steel ADA Grab Bar (grounded cleanly into bowl & South wall!)
+        # Hinged stall door swung neatly 50 deg ajar inward on twin chrome barrel hinges (shows BOTH door/hinges AND contoured toilet!)
+        if ri == 0:
+            piv_u, piv_v, ang_d = u_sp + 0.048, -21.08, math.radians(-50.0)
+            bag_furn.add_bevel_box_uv(piv_u + 0.014, piv_u + 0.90, piv_v - 0.020, piv_v + 0.020, z_t + 0.28, z_t + 1.86,
+                                      "DRUG_Stall_Partition", radius=0.006, segs=1, ang=ang_d, pivot_uv=(piv_u, piv_v))
+            lu_e = piv_u + 0.84 * math.cos(ang_d)
+            lv_e = piv_v + 0.84 * math.sin(ang_d)
+            bag_furn.add_cyl_uv((lu_e, lv_e, z_t + 1.10), (lu_e, lv_e, z_t + 1.16), 0.024, 0.024, 12, "DRUG_Chrome", smooth=True)
+            for zh_b in (z_t + 0.56, z_t + 1.58):
+                bag_furn.add_cyl_uv((piv_u + 0.004, piv_v, zh_b - 0.045), (piv_u + 0.004, piv_v, zh_b + 0.045), 0.022, 0.022, 12, "DRUG_Chrome", smooth=True)
+        else:
+            piv_u, piv_v, ang_d = u_sp - 0.048, -21.08, math.radians(50.0)
+            bag_furn.add_bevel_box_uv(piv_u - 0.90, piv_u - 0.014, piv_v - 0.020, piv_v + 0.020, z_t + 0.28, z_t + 1.86,
+                                      "DRUG_Stall_Partition", radius=0.006, segs=1, ang=ang_d, pivot_uv=(piv_u, piv_v))
+            lu_e = piv_u - 0.84 * math.cos(ang_d)
+            lv_e = piv_v - 0.84 * math.sin(ang_d)
+            bag_furn.add_cyl_uv((lu_e, lv_e, z_t + 1.10), (lu_e, lv_e, z_t + 1.16), 0.024, 0.024, 12, "DRUG_Chrome", smooth=True)
+            for zh_b in (z_t + 0.56, z_t + 1.58):
+                bag_furn.add_cyl_uv((piv_u - 0.004, piv_v, zh_b - 0.045), (piv_u - 0.004, piv_v, zh_b + 0.045), 0.022, 0.022, 12, "DRUG_Chrome", smooth=True)
+        # Smooth 24-Segment Contoured Commercial Vitreous-China Toilet w/ Seat Ring & Sloan Chrome Flushometer Valve!
         ut = u_st + 0.60
-        bag_furn.add_box_uv(ut - 0.22, ut + 0.22, -22.54, -22.30, z_t + 0.425, z_t + 0.86, "DRUG_Porcelain")
-        bag_furn.add_cyl_uv((ut, -22.08, z_t), (ut, -22.08, z_t + 0.35), 0.12, 0.16, 12, "DRUG_Porcelain", cap1=False)
-        bag_furn.add_cyl_uv((ut, -22.08, z_t + 0.35), (ut, -22.08, z_t + 0.43), 0.18, 0.19, 14, "DRUG_Porcelain", cap0=False)
-        bag_furn.add_cyl_uv((ut, -22.36, z_t), (ut, -22.36, z_t + 0.43), 0.06, 0.06, 10, "DRUG_Porcelain")
-        bag_furn.add_cyl_uv((ut - 0.45, -22.48, z_t + 0.82), (ut + 0.45, -22.48, z_t + 0.82), 0.018, 0.018, 8, "DRUG_Stainless")
+        bag_furn.add_cyl_uv((ut, -22.10, z_t), (ut, -22.10, z_t + 0.18), 0.135, 0.115, 24, "DRUG_Porcelain", smooth=True)
+        bag_furn.add_cyl_uv((ut, -22.10, z_t + 0.18), (ut, -22.10, z_t + 0.36), 0.115, 0.195, 24, "DRUG_Porcelain", smooth=True)
+        bag_furn.add_cyl_uv((ut, -22.10, z_t + 0.36), (ut, -22.10, z_t + 0.42), 0.195, 0.200, 24, "DRUG_Porcelain", smooth=True)
+        # Rear ceramic trapway spine connecting bowl solidly to South wall
+        bag_furn.add_bevel_box_uv(ut - 0.13, ut + 0.13, -22.58, -22.18, z_t + 0.10, z_t + 0.42, "DRUG_Porcelain", radius=0.035, segs=3)
+        # Smooth contoured 24-seg porcelain toilet seat ring (torus!)
+        bag_furn.add_torus_uv(ut, -22.08, z_t + 0.432, 0.165, 0.020, 24, 10, "DRUG_Porcelain")
+        # Commercial Brushed-Chrome Sloan Flushometer Valve (vertical spud, cylindrical valve head, wall supply & flush handle!)
+        bag_furn.add_cyl_uv((ut, -22.44, z_t + 0.415), (ut, -22.44, z_t + 0.78), 0.018, 0.018, 16, "DRUG_Chrome", smooth=True)
+        bag_furn.add_cyl_uv((ut, -22.44, z_t + 0.76), (ut, -22.44, z_t + 0.87), 0.036, 0.032, 16, "DRUG_Chrome", smooth=True)
+        bag_furn.add_cyl_uv((ut, -22.62, z_t + 0.81), (ut, -22.44, z_t + 0.81), 0.016, 0.016, 12, "DRUG_Chrome", smooth=True)
+        bag_furn.add_cyl_uv((ut + 0.03, -22.44, z_t + 0.80), (ut + 0.13, -22.44, z_t + 0.80), 0.010, 0.008, 10, "DRUG_Chrome", smooth=True)
+        # Wall-mounted rear + side brushed-stainless ADA Grab Bars w/ escutcheon flanges
+        bag_furn.add_cyl_uv((ut - 0.45, -22.48, z_t + 0.86), (ut + 0.45, -22.48, z_t + 0.86), 0.019, 0.019, 14, "DRUG_Stainless", smooth=True)
         for gx in (ut - 0.40, ut + 0.40):
-            bag_furn.add_cyl_uv((gx, -22.68, z_t + 0.82), (gx, -22.48, z_t + 0.82), 0.015, 0.015, 8, "DRUG_Stainless")
+            bag_furn.add_cyl_uv((gx, -22.64, z_t + 0.86), (gx, -22.48, z_t + 0.86), 0.015, 0.015, 12, "DRUG_Stainless", smooth=True)
+            bag_furn.add_cyl_uv((gx, -22.61, z_t + 0.86), (gx, -22.58, z_t + 0.86), 0.038, 0.038, 14, "DRUG_Stainless", smooth=True)
+        u_sw = 4.935 if ri == 0 else 5.065
+        u_sg = u_sw - 0.08 if ri == 0 else u_sw + 0.08
+        bag_furn.add_cyl_uv((u_sg, -22.35, z_t + 0.86), (u_sg, -21.45, z_t + 0.86), 0.019, 0.019, 14, "DRUG_Stainless", smooth=True)
+        for gy in (-22.30, -21.50):
+            bag_furn.add_cyl_uv((u_sw, gy, z_t + 0.86), (u_sg, gy, z_t + 0.86), 0.015, 0.015, 12, "DRUG_Stainless", smooth=True)
         # Dedicated recessed 2x2 LED troffer & bright invisible Cycles AREA light
         uc_r = 0.5 * (ua + ub)
         bag_int.add_box_uv(uc_r - 0.32, uc_r + 0.32, -21.55, -20.91, z_cl - 0.035, z_cl - 0.005, "DRUG_Troffer_Glow")
@@ -1314,21 +1521,15 @@ def build_interior_structure(bag_int, bag_st, bag_furn, lights):
             # Full-Height Atrium North Fascia Closure Wall (V = -4.20, 10 mm clear of F2 partition bottom -> 0 SAT & 0 floating!)
             bag_int.add_box_uv(-16.22, -12.68, -4.27, -4.13, Z_F1_CEIL + 0.025, Z_F2_FLOOR - 0.025, "DRUG_Drywall_Warm")
             bag_int.add_box_uv(-16.22, -12.68, -4.27, -4.13, Z_F2_CEIL + 0.025, Z_F3_SLAB - 0.01, "DRUG_Drywall_Warm")
-            # 3 Suspended Open Hollow Glowing LED Ring Halo Pendants (12-segment octagon ring + 3 aircraft wires, P11!)
+            # 3 Suspended Smooth 36-Segment Glowing LED Ring Halo Pendants on triple aircraft cables (P11 exact match!)
             for vr_h in (-15.0, -11.4, -7.8):
-                n_seg = 12
-                r_halo = 0.56
+                r_halo = 0.58
                 z_halo = 7.56
-                for si_h in range(n_seg):
-                    a0 = 2.0 * math.pi * si_h / n_seg
-                    a1 = 2.0 * math.pi * (si_h + 1) / n_seg
-                    p0 = (-16.45 + r_halo * math.cos(a0), vr_h + r_halo * math.sin(a0), z_halo)
-                    p1 = (-16.45 + r_halo * math.cos(a1), vr_h + r_halo * math.sin(a1), z_halo)
-                    bag_int.add_cyl_uv(p0, p1, 0.036, 0.036, 8, "DRUG_Warm_Glow")
+                bag_int.add_torus_uv(-16.45, vr_h, z_halo, r_halo, 0.036, 36, 12, "DRUG_Warm_Glow")
                 for wi in range(3):
                     aw = 2.0 * math.pi * wi / 3.0
                     wu, wv = -16.45 + r_halo * math.cos(aw), vr_h + r_halo * math.sin(aw)
-                    bag_int.add_cyl_uv((wu, wv, z_halo + 0.03), (wu, wv, Z_F3_SLAB - 0.06), 0.008, 0.008, 6, "DRUG_Alum_Silver")
+                    bag_int.add_cyl_uv((wu, wv, z_halo + 0.025), (wu, wv, Z_F3_SLAB - 0.06), 0.007, 0.007, 8, "DRUG_Alum_Silver")
 
     # --- 2. ACT ACOUSTIC DROP CEILINGS (Z = 3.20, 8.15, 13.15) — CLEANLY CUT AROUND BOTH STAIRWELLS & SW ATRIUM! ---
     for fl_i, zc in [(1, Z_F1_CEIL), (2, Z_F2_CEIL), (3, Z_F3_CEIL)]:
@@ -1351,26 +1552,41 @@ def build_interior_structure(bag_int, bag_st, bag_furn, lights):
     # --- 3. ENCLOSED GUARDED CONCRETE FIRE STAIRWELLS (NORTH & SOUTH) + SE ELEVATOR BANK ---
     add_u_stairwell(bag_st, -8.15, -0.95, 19.95, 23.75, [Z_F1_FLOOR, Z_F2_FLOOR, Z_F3_FLOOR])
     add_u_stairwell(bag_st, -6.68, -2.82, -24.75, -19.95, [Z_F1_FLOOR, Z_F2_FLOOR, Z_F3_FLOOR])
-    # Stairwell interior lighting on every level
+    # Stairwell interior linear wall LED sconces & bright stairwell AREA lighting on every level + mid-landings!
     for fl_i, zf in [(1, Z_F1_FLOOR), (2, Z_F2_FLOOR), (3, Z_F3_FLOOR)]:
-        lights.append((f"DRUG_LT_NStair_F{fl_i}", uv_pt(-4.55, 21.85, zf + 2.75), 240, 1.3, (1.0, 0.97, 0.93)))
-        lights.append((f"DRUG_LT_SStair_F{fl_i}", uv_pt(-4.75, -22.35, zf + 2.75), 240, 1.3, (1.0, 0.97, 0.93)))
+        lights.append((f"DRUG_LT_NStair_F{fl_i}", uv_pt(-4.55, 21.85, zf + 2.75), 420, 1.5, (1.0, 0.97, 0.93)))
+        lights.append((f"DRUG_LT_SStair_F{fl_i}", uv_pt(-4.75, -22.35, zf + 2.75), 420, 1.5, (1.0, 0.97, 0.93)))
+        # Wall-mounted glowing white linear stairwell LED fixtures (10 mm clear of stairwell wall -> grounded & 0 SAT!)
+        bag_int.add_box_uv(-2.54, -2.46, -23.00, -21.80, zf + 2.40, zf + 2.52, "DRUG_Troffer_Glow")
+        bag_int.add_box_uv(-1.01, -0.93, 21.25, 22.45, zf + 2.40, zf + 2.52, "DRUG_Troffer_Glow")
+    # Seal TOP ceiling soffits of both North & South Fire Stairwell shafts cleanly (zero dark roof-plenum void!)
+    bag_int.add_box_uv(-8.16, -0.94, 19.95, 23.82, Z_ROOF_DECK - 0.34, Z_ROOF_DECK - 0.29, "DRUG_Drywall_White")
+    bag_int.add_box_uv(-6.70, -2.78, -24.78, -19.89, Z_ROOF_DECK - 0.34, Z_ROOF_DECK - 0.29, "DRUG_Drywall_White")
 
-    # SE Elevator Bank (U = +12.60..+16.25, V = -17.90..-15.20) w/ brushed-stainless split doors & call panels on F1-F3!
+    # SE Elevator Bank (U = +12.60..+16.25, V = -17.90..-15.20) w/ brushed-stainless split doors, glowing call buttons & lit lobby!
     for fl_i, zf, zc in [(1, Z_F1_FLOOR, Z_F1_CEIL), (2, Z_F2_FLOOR, Z_F2_CEIL), (3, Z_F3_FLOOR, Z_F3_CEIL)]:
         # Elevator shaft walls (North, South, East) & West front door wall facing East corridor (U=+12.60)
         add_int_partition(bag_int, "U", -17.90, 12.68, 16.24, zf, zc, add_bb=False)
         add_int_partition(bag_int, "U", -15.20, 12.68, 16.24, zf, zc, add_bb=False)
         bag_int.add_wall_openings_uv("V", 12.53, 12.67, -17.82, -15.28, zf - 0.015, zc + 0.015,
                                      [(-17.15, -15.90, zf - 0.015, zf + 2.29)], "DRUG_Drywall_Warm", "DRUG_Drywall_Warm", "DRUG_Drywall_Warm")
-        # Brushed-stainless split elevator doors, jamb frame & hall call button panel (non-overlapping lintel -> 0 SAT!)
+        # Brushed-stainless split elevator doors, jamb frame, glowing hall call buttons & lit digital floor indicator!
         bag_st.add_box_uv(12.48, 12.68, -17.14, -17.08, zf, zf + 2.21, "DRUG_Stainless")
         bag_st.add_box_uv(12.48, 12.68, -15.97, -15.91, zf, zf + 2.21, "DRUG_Stainless")
         bag_st.add_box_uv(12.48, 12.68, -17.14, -15.91, zf + 2.22, zf + 2.28, "DRUG_Stainless")
         bag_st.add_box_uv(12.58, 12.64, -17.07, -16.535, zf + 0.01, zf + 2.21, "DRUG_Stainless")
         bag_st.add_box_uv(12.58, 12.64, -16.515, -15.98, zf + 0.01, zf + 2.21, "DRUG_Stainless")
-        bag_st.add_box_uv(12.50, 12.525, -15.72, -15.60, zf + 1.02, zf + 1.24, "DRUG_Alum_Silver")
-        bag_st.add_box_uv(12.50, 12.525, -16.68, -16.36, zf + 2.34, zf + 2.48, "DRUG_Screen_Dark")
+        # Hall call plate + twin glowing up/down illuminated buttons
+        bag_st.add_box_uv(12.50, 12.525, -15.72, -15.58, zf + 1.00, zf + 1.28, "DRUG_Stainless")
+        bag_st.add_cyl_uv((12.488, -15.65, zf + 1.19), (12.502, -15.65, zf + 1.19), 0.020, 0.020, 12, "DRUG_Exit_Green")
+        bag_st.add_cyl_uv((12.488, -15.65, zf + 1.09), (12.502, -15.65, zf + 1.09), 0.020, 0.020, 12, "DRUG_Warm_Glow")
+        # Illuminated transom digital floor indicator housing + glowing floor bars
+        bag_st.add_box_uv(12.495, 12.525, -16.72, -16.32, zf + 2.34, zf + 2.50, "DRUG_Screen_Dark")
+        bag_st.add_box_uv(12.482, 12.496, -16.64, -16.56, zf + 2.38, zf + 2.46, "DRUG_Exit_Green")
+        bag_st.add_box_uv(12.482, 12.496, -16.50, -16.38, zf + 2.38, zf + 2.46, "DRUG_Warm_Glow")
+        # Dedicated SE Elevator Lobby LED ceiling troffer + bright invisible AREA light (fixes dark lobby R01-F02!)
+        bag_int.add_box_uv(11.10, 11.70, -17.15, -15.95, zc - 0.025, zc - 0.004, "DRUG_Troffer_Glow")
+        lights.append((f"DRUG_LT_F{fl_i}_ElevLobby", uv_pt(11.40, -16.55, zc - 0.22), 460, 1.8, (1.0, 0.97, 0.93)))
 
     # --- 4. ALL-FLOOR RACE-TRACK CORRIDOR & ROOM PARTITIONS + ADA RESTROOMS (F1, F2, F3) ---
     for fl_i, zf, zc in [(1, Z_F1_FLOOR, Z_F1_CEIL), (2, Z_F2_FLOOR, Z_F2_CEIL), (3, Z_F3_FLOOR, Z_F3_CEIL)]:
@@ -1400,10 +1616,16 @@ def build_interior_structure(bag_int, bag_st, bag_furn, lights):
         add_int_partition(bag_int, "V", -7.02, -22.62, -19.73, zf, zc, bag_doors=bag_st)
         for up_s in (-2.38, 1.80, 5.00, 8.20, 12.55):
             add_int_partition(bag_int, "V", up_s, -22.62, -19.875, zf, zc, bag_doors=bag_st)
-        # Close South Stairwell West plenum above F1/F2 ceilings (grounded within 10 mm -> 0 SAT & 0 floating!)
-        if fl_i < 3:
-            z_next_s = Z_F2_SLAB if fl_i == 1 else Z_F3_SLAB
-            bag_int.add_box_uv(-7.09, -6.95, -22.62, -19.73, zc + 0.025, z_next_s - 0.01, "DRUG_Drywall_Warm")
+        # Close ALL South & North Fire Stairwell plenum bands cleanly up to slab soffits (8 mm clearance -> 0 SAT, 0 void!)
+        z_next_s = Z_F2_SLAB - 0.008 if fl_i == 1 else (Z_F3_SLAB - 0.008 if fl_i == 2 else Z_ROOF_DECK - 0.35)
+        # South Stairwell interior shaft walls: West (-7.02), East (-2.38), North (-19.80)
+        bag_int.add_box_uv(-7.09, -6.95, -22.62, -19.73, zc + 0.025, z_next_s, "DRUG_Drywall_White")
+        bag_int.add_box_uv(-2.45, -2.31, -22.62, -19.875, zc + 0.025, z_next_s, "DRUG_Drywall_White")
+        bag_int.add_box_uv(-6.93, -2.42, -19.87, -19.73, zc + 0.025, z_next_s, "DRUG_Drywall_White")
+        # North Stairwell interior shaft walls: West (-8.25), East (-0.85), South (+19.86)
+        bag_int.add_box_uv(-8.32, -8.18, 19.94, 23.80, zc + 0.025, z_next_s, "DRUG_Drywall_White")
+        bag_int.add_box_uv(-0.92, -0.78, 19.94, 23.80, zc + 0.025, z_next_s, "DRUG_Drywall_White")
+        bag_int.add_box_uv(-8.18, -0.92, 19.79, 19.93, zc + 0.025, z_next_s, "DRUG_Drywall_White")
         # Note: Elevator south wall at V=-17.90 already encloses SE Conference north side (zero duplicate wall!)
 
         # Men's & Women's ADA Restrooms on every floor (hollow sinks, stalls, toilets, grab bars, bright LED!)
@@ -1461,10 +1683,24 @@ def add_lab_island_bench(bag, uc, vc, zf, length=4.60, add_stools=True):
     hl = length * 0.5
     u0, u1 = uc - hl, uc + hl
 
-    # 1. Recessed dark toe-kick & taupe steel base cabinet banks (split around hollow sink well at u0..u0+0.88!)
+    # 1. Recessed dark toe-kick & taupe steel base cabinet banks WITH CLOSED SINK APRON + UNDER-SINK CABINET DOORS (R01-F04!)
     bag.add_box_uv(u0 + 0.04, u1 - 0.04, vc - hw + 0.06, vc + hw - 0.06, zf, zf + 0.10, "DRUG_Baseboard_Rubber")
     bag.add_box_uv(u0 + 0.02, u1 - 0.02, vc - hw + 0.03, vc + hw - 0.03, zf + 0.10, zf + 0.66, "DRUG_Lab_Taupe")
     bag.add_box_uv(u0 + 0.86, u1 - 0.02, vc - hw + 0.03, vc + hw - 0.03, zf + 0.66, zf + 0.86, "DRUG_Lab_Taupe")
+    # Enclose the sink cabinet perimeter around hollow black epoxy sink (ZERO open gap under sink!)
+    bag.add_box_uv(u0 + 0.02, u0 + 0.13, vc - hw + 0.03, vc + hw - 0.03, zf + 0.66, zf + 0.86, "DRUG_Lab_Taupe")
+    bag.add_box_uv(u0 + 0.75, u0 + 0.86, vc - hw + 0.03, vc + hw - 0.03, zf + 0.66, zf + 0.86, "DRUG_Lab_Taupe")
+    bag.add_box_uv(u0 + 0.13, u0 + 0.75, vc - hw + 0.03, vc - 0.28, zf + 0.66, zf + 0.86, "DRUG_Lab_Taupe")
+    bag.add_box_uv(u0 + 0.13, u0 + 0.75, vc + 0.28, vc + hw - 0.03, zf + 0.66, zf + 0.86, "DRUG_Lab_Taupe")
+    # Under-sink recessed double cabinet doors & chrome pulls on both sides
+    for side_v in (-1, +1):
+        vy_d = vc + side_v * (hw - 0.015)
+        v_a, v_b = min(vy_d, vy_d + side_v * 0.018), max(vy_d, vy_d + side_v * 0.018)
+        vh_a, vh_b = min(vy_d + side_v * 0.022, vy_d + side_v * 0.038), max(vy_d + side_v * 0.022, vy_d + side_v * 0.038)
+        bag.add_box_uv(u0 + 0.06, u0 + 0.42, v_a, v_b, zf + 0.14, zf + 0.64, "DRUG_Lab_Taupe")
+        bag.add_box_uv(u0 + 0.45, u0 + 0.81, v_a, v_b, zf + 0.14, zf + 0.64, "DRUG_Lab_Taupe")
+        bag.add_box_uv(u0 + 0.36, u0 + 0.39, vh_a, vh_b, zf + 0.46, zf + 0.58, "DRUG_Chrome")
+        bag.add_box_uv(u0 + 0.48, u0 + 0.51, vh_a, vh_b, zf + 0.46, zf + 0.58, "DRUG_Chrome")
     # Crisp drawer fronts & chrome wire pulls along both sides of island (10 mm proud -> 0 SAT!)
     n_bays = max(3, int((length - 0.90) / 0.85))
     bay_w = (length - 0.96) / n_bays
@@ -1494,7 +1730,7 @@ def add_lab_island_bench(bag, uc, vc, zf, length=4.60, add_stools=True):
     bag.add_box_uv(su1 - 0.024, su1, sv0, sv1, zf + 0.705, zf + 0.905, "DRUG_Epoxy_Black")
     bag.add_box_uv(su0 + 0.024, su1 - 0.024, sv0, sv0 + 0.024, zf + 0.705, zf + 0.905, "DRUG_Epoxy_Black")
     bag.add_box_uv(su0 + 0.024, su1 - 0.024, sv1 - 0.024, sv1, zf + 0.705, zf + 0.905, "DRUG_Epoxy_Black")
-    bag.add_cyl_uv((0.5 * (su0 + su1), vc, zf + 0.706), (0.5 * (su0 + su1), vc, zf + 0.718), 0.032, 0.032, 10, "DRUG_Chrome", cap0=False)
+    bag.add_cyl_uv((0.5 * (su0 + su1), vc, zf + 0.706), (0.5 * (su0 + su1), vc, zf + 0.718), 0.032, 0.032, 12, "DRUG_Chrome", smooth=True)
     # Chrome high-arc laboratory gooseneck water faucet + green cold-water valve (clean 0-SAT joint!)
     bag.add_cyl_uv((u0 + 0.79, vc, zf + 0.90), (u0 + 0.79, vc, zf + 1.24), 0.015, 0.013, 8, "DRUG_Chrome")
     bag.add_cyl_uv((u0 + 0.775, vc, zf + 1.22), (u0 + 0.56, vc, zf + 1.18), 0.012, 0.011, 8, "DRUG_Chrome")
@@ -1516,12 +1752,15 @@ def add_lab_island_bench(bag, uc, vc, zf, length=4.60, add_stools=True):
     for zs_r in (zf + 1.38, zf + 1.80):
         bag.add_box_uv(u0 + 1.04, u1 - 0.08, vc - 0.36, vc - 0.05, zs_r, zs_r + 0.032, "DRUG_Lab_Shelf_White")
         bag.add_box_uv(u0 + 1.04, u1 - 0.08, vc + 0.05, vc + 0.36, zs_r, zs_r + 0.032, "DRUG_Lab_Shelf_White")
-        # Stocked amber/cyan/clear chemical reagent bottles & Erlenmeyer flasks seated directly on shelves!
+        # Stocked smooth 20-seg amber/cyan/clear chemical reagent bottles & Erlenmeyer flasks w/ screw caps (R01-F04!)
         for bi_r in range(5):
             bu = u0 + 1.28 + bi_r * ((length - 1.55) / 5.0)
             bm_r = ["DRUG_Reagent_Amber", "DRUG_Reagent_Cyan", "DRUG_Glass_Clear", "DRUG_Lab_Shelf_White"][(bi_r + int(zs_r * 10)) % 4]
-            bag.add_cyl_uv((bu, vc - 0.22, zs_r + 0.030), (bu, vc - 0.22, zs_r + 0.21), 0.042, 0.038, 10, bm_r)
-            bag.add_cyl_uv((bu + 0.16, vc + 0.22, zs_r + 0.030), (bu + 0.16, vc + 0.22, zs_r + 0.18), 0.038, 0.018, 10, "DRUG_Reagent_Amber")
+            bag.add_cyl_uv((bu, vc - 0.22, zs_r + 0.030), (bu, vc - 0.22, zs_r + 0.17), 0.042, 0.040, 20, bm_r, smooth=True)
+            bag.add_cyl_uv((bu, vc - 0.22, zs_r + 0.17), (bu, vc - 0.22, zs_r + 0.21), 0.018, 0.018, 16, bm_r, smooth=True)
+            bag.add_cyl_uv((bu, vc - 0.22, zs_r + 0.21), (bu, vc - 0.22, zs_r + 0.228), 0.021, 0.021, 16, "DRUG_Accent_Charcoal", smooth=True)
+            bag.add_cyl_uv((bu + 0.16, vc + 0.22, zs_r + 0.030), (bu + 0.16, vc + 0.22, zs_r + 0.15), 0.044, 0.016, 20, "DRUG_Reagent_Amber", smooth=True)
+            bag.add_cyl_uv((bu + 0.16, vc + 0.22, zs_r + 0.15), (bu + 0.16, vc + 0.22, zs_r + 0.19), 0.016, 0.016, 16, "DRUG_Reagent_Amber", smooth=True)
 
     # 5. Wheeled Chrome-Ring Charcoal Lab Stools (legs start 22 mm radially off center post -> 0 Chrome SAT!)
     if add_stools:
@@ -1569,51 +1808,155 @@ def add_chemical_fume_hood(bag, uc, vc, zf, zc, facing="+V"):
         # 5 Color-Coded Utility Knobs on left jamb post (Green/Yellow/Orange/Blue/Black, P12/P15!)
         for ki, km in enumerate(["DRUG_Valve_Green", "DRUG_Valve_Yellow", "DRUG_Valve_Orange", "DRUG_Valve_Blue", "DRUG_Epoxy_Black"]):
             zk = zf + 1.12 + ki * 0.18
-            bag.add_cyl_uv((uc - hw + 0.08, v_front, zk), (uc - hw + 0.08, v_front + sgn * 0.045, zk), 0.024, 0.020, 8, km)
-        # FLAMMABLE safety warning placard on lower cabinet face (UV quad from posters atlas Q2!)
-        vp_a, vp_b = min(v_front + sgn * 0.008, v_front + sgn * 0.022), max(v_front + sgn * 0.008, v_front + sgn * 0.022)
-        bag.add_art_box_uv(uc - 0.35, uc + 0.35, vp_a, vp_b, zf + 0.42, zf + 0.78,
-                           "DRUG_Poster_Atlas", "DRUG_Lab_Taupe", "+V" if sgn > 0 else "-V", uv_rect=(0.0, 0.25, 0.5, 0.5))
-        # Interior glassware on dark epoxy work deck
-        bag.add_cyl_uv((uc - 0.32, vc, zf + 0.932), (uc - 0.32, vc, zf + 1.18), 0.055, 0.025, 10, "DRUG_Reagent_Amber")
-        bag.add_cyl_uv((uc + 0.24, vc, zf + 0.932), (uc + 0.24, vc, zf + 1.14), 0.048, 0.048, 10, "DRUG_Reagent_Cyan")
+            bag.add_cyl_uv((uc - hw + 0.08, v_front, zk), (uc - hw + 0.08, v_front + sgn * 0.045, zk), 0.024, 0.020, 14, km, smooth=True)
+        # Articulated Double Recessed FLAMMABLE/ACID Steel Cabinet Doors, Chrome Wire Pulls & Vent Louver Slots (P15 exact match!)
+        vd_a, vd_b = min(v_front + sgn * 0.002, v_front + sgn * 0.018), max(v_front + sgn * 0.002, v_front + sgn * 0.018)
+        vp_h0, vp_h1 = min(v_front + sgn * 0.020, v_front + sgn * 0.036), max(v_front + sgn * 0.020, v_front + sgn * 0.036)
+        bag.add_box_uv(uc - hw + 0.04, uc - 0.02, vd_a, vd_b, zf + 0.14, zf + 0.84, "DRUG_Lab_Taupe")
+        bag.add_box_uv(uc + 0.02, uc + hw - 0.04, vd_a, vd_b, zf + 0.14, zf + 0.84, "DRUG_Lab_Taupe")
+        bag.add_box_uv(uc - 0.10, uc - 0.065, vp_h0, vp_h1, zf + 0.62, zf + 0.76, "DRUG_Chrome")
+        bag.add_box_uv(uc + 0.065, uc + 0.10, vp_h0, vp_h1, zf + 0.62, zf + 0.76, "DRUG_Chrome")
+        for lv_i in range(3):
+            zl_v = zf + 0.22 + lv_i * 0.055
+            bag.add_box_uv(uc + 0.18, uc + hw - 0.18, vp_h0, vp_h1, zl_v, zl_v + 0.022, "DRUG_Accent_Charcoal")
+        # Crisp ZERO-BLEED FLAMMABLE safety warning placard on left cabinet door (strictly isolated Q2A UV rect!)
+        vp_a, vp_b = min(v_front + sgn * 0.020, v_front + sgn * 0.030), max(v_front + sgn * 0.020, v_front + sgn * 0.030)
+        bag.add_art_box_uv(uc - hw + 0.14, uc - 0.18, vp_a, vp_b, zf + 0.42, zf + 0.70,
+                           "DRUG_Poster_Atlas", "DRUG_Lab_Taupe", "+V" if sgn > 0 else "-V", uv_rect=(0.018, 0.272, 0.482, 0.484))
+        # Smooth 20-seg interior Erlenmeyer flask & volumetric bottle on dark epoxy work deck
+        bag.add_cyl_uv((uc - 0.32, vc, zf + 0.932), (uc - 0.32, vc, zf + 1.11), 0.060, 0.020, 20, "DRUG_Reagent_Amber", smooth=True)
+        bag.add_cyl_uv((uc - 0.32, vc, zf + 1.11), (uc - 0.32, vc, zf + 1.18), 0.020, 0.020, 16, "DRUG_Reagent_Amber", smooth=True)
+        bag.add_cyl_uv((uc + 0.24, vc, zf + 0.932), (uc + 0.24, vc, zf + 1.10), 0.048, 0.046, 20, "DRUG_Reagent_Cyan", smooth=True)
+        bag.add_cyl_uv((uc + 0.24, vc, zf + 1.10), (uc + 0.24, vc, zf + 1.15), 0.020, 0.020, 16, "DRUG_Reagent_Cyan", smooth=True)
+        bag.add_cyl_uv((uc + 0.24, vc, zf + 1.15), (uc + 0.24, vc, zf + 1.17), 0.023, 0.023, 16, "DRUG_Accent_Charcoal", smooth=True)
+
+
+def add_ergo_chair(bag, cu, cv, zf, facing_ang, mat_back="DRUG_Chair_OliveGold", add_arms=True):
+    """Smooth convex beveled ergonomic 5-star rolling chair (ZERO flat L-brackets, ZERO solid hex pucks!).
+    facing_ang: direction the seated person faces (0=+U, pi/2=+V, pi=-U, -pi/2=-V). Backrest is at -facing!
+    """
+    ca, sa = math.cos(facing_ang), math.sin(facing_ang)
+    # 5-star radial aluminum caster base + 5 dark casters resting on zf (legs start 22 mm off hub -> 0 SAT!)
+    bag.add_cyl_uv((cu, cv, zf + 0.085), (cu, cv, zf + 0.14), 0.036, 0.034, 14, "DRUG_Alum_Silver", smooth=True)
+    bag.add_cyl_uv((cu, cv, zf + 0.135), (cu, cv, zf + 0.435), 0.022, 0.022, 12, "DRUG_Chrome", smooth=True)
+    for k in range(5):
+        a = facing_ang + k * (2.0 * math.pi / 5.0) + 0.25
+        c_a, s_a = math.cos(a), math.sin(a)
+        bag.add_cyl_uv((cu + 0.032 * c_a, cv + 0.032 * s_a, zf + 0.115),
+                       (cu + 0.25 * c_a, cv + 0.25 * s_a, zf + 0.055), 0.014, 0.012, 8, "DRUG_Alum_Silver", smooth=True)
+        bag.add_cyl_uv((cu + 0.25 * c_a, cv + 0.25 * s_a, zf),
+                       (cu + 0.25 * c_a, cv + 0.25 * s_a, zf + 0.058), 0.022, 0.022, 10, "DRUG_Accent_Charcoal", smooth=True)
+    # Smooth convex beveled seat cushion & contoured backrest (local +X = facing, -X = behind!)
+    bag.add_bevel_box_uv(cu - 0.22, cu + 0.22, cv - 0.22, cv + 0.22, zf + 0.435, zf + 0.505,
+                         "DRUG_Accent_Charcoal", radius=0.026, segs=3, ang=facing_ang, pivot_uv=(cu, cv))
+    bag.add_bevel_box_uv(cu - 0.24, cu - 0.17, cv - 0.21, cv + 0.21, zf + 0.525, zf + 0.94,
+                         mat_back, radius=0.024, segs=3, ang=facing_ang, pivot_uv=(cu, cv))
+    # Aluminum spine connecting seat pan solidly to backrest
+    bag.add_cyl_uv((cu - 0.16 * ca, cv - 0.16 * sa, zf + 0.46),
+                   (cu - 0.21 * ca, cv - 0.21 * sa, zf + 0.62), 0.018, 0.016, 10, "DRUG_Alum_Silver", smooth=True)
+    if add_arms:
+        for sy in (-0.23, +0.23):
+            au = cu - 0.04 * ca - sy * sa
+            av = cv - 0.04 * sa + sy * ca
+            bag.add_cyl_uv((au, av, zf + 0.48), (au, av, zf + 0.65), 0.012, 0.012, 8, "DRUG_Accent_Charcoal", smooth=True)
+            bag.add_bevel_box_uv(cu - 0.16, cu + 0.10, cv + sy - 0.028, cv + sy + 0.028, zf + 0.645, zf + 0.675,
+                                 "DRUG_Accent_Charcoal", radius=0.010, segs=2, ang=facing_ang, pivot_uv=(cu, cv))
+
+
+def add_instrument_bench(bag, vi_c, zf):
+    """Articulated Laboratory Instrument Core Bench w/ stacked HPLC chromatographs, solvent bottles & analytical units!"""
+    # Base taupe cabinet + toe-kick + black epoxy top
+    bag.add_box_uv(-1.66, 1.66, vi_c - 0.39, vi_c + 0.39, zf, zf + 0.10, "DRUG_Baseboard_Rubber")
+    bag.add_box_uv(-1.70, 1.70, vi_c - 0.42, vi_c + 0.42, zf + 0.10, zf + 0.88, "DRUG_Lab_Taupe")
+    bag.add_box_uv(-1.72, 1.72, vi_c - 0.44, vi_c + 0.44, zf + 0.88, zf + 0.925, "DRUG_Epoxy_Black")
+    # Recessed double cabinet doors + chrome pulls on both long faces
+    for sv in (-1, +1):
+        v0d = vi_c + sv * 0.422
+        v1d = vi_c + sv * 0.438
+        va, vb = min(v0d, v1d), max(v0d, v1d)
+        vh0, vh1 = min(vi_c + sv * 0.440, vi_c + sv * 0.456), max(vi_c + sv * 0.440, vi_c + sv * 0.456)
+        for du0, du1 in [(-1.62, -0.86), (-0.82, -0.04), (0.04, 0.82), (0.86, 1.62)]:
+            bag.add_box_uv(du0, du1, va, vb, zf + 0.15, zf + 0.82, "DRUG_Lab_Taupe")
+            bag.add_box_uv(0.5 * (du0 + du1) - 0.06, 0.5 * (du0 + du1) + 0.06, vh0, vh1, zf + 0.72, zf + 0.75, "DRUG_Chrome")
+    # Left Unit: 3-Module Stacked UHPLC/HPLC Chromatograph Tower w/ solvent tray & 3 smooth reagent bottles!
+    for mi, (za, zb) in enumerate([(zf + 0.925, zf + 1.12), (zf + 1.13, zf + 1.32), (zf + 1.33, zf + 1.50)]):
+        bag.add_bevel_box_uv(-1.42, -0.44, vi_c - 0.30, vi_c + 0.30, za, zb, "DRUG_Lab_Instrument", radius=0.015, segs=2)
+        bag.add_box_uv(-1.34, -0.52, vi_c - 0.312, vi_c - 0.296, za + 0.03, zb - 0.03, "DRUG_Screen_Dark")
+        bag.add_box_uv(-1.30, -1.22, vi_c - 0.318, vi_c - 0.310, za + 0.06, za + 0.09, "DRUG_Exit_Green" if mi != 1 else "DRUG_Valve_Blue")
+    # Stainless solvent tray + 3 smooth 18-seg mobile-phase solvent bottles on top of HPLC tower
+    bag.add_box_uv(-1.38, -0.48, vi_c - 0.26, vi_c + 0.26, zf + 1.50, zf + 1.53, "DRUG_Stainless")
+    for bu, bmat in [(-1.18, "DRUG_Reagent_Amber"), (-0.93, "DRUG_Glass_Clear"), (-0.68, "DRUG_Reagent_Cyan")]:
+        bag.add_cyl_uv((bu, vi_c, zf + 1.528), (bu, vi_c, zf + 1.67), 0.045, 0.043, 18, bmat, smooth=True)
+        bag.add_cyl_uv((bu, vi_c, zf + 1.67), (bu, vi_c, zf + 1.71), 0.019, 0.019, 14, bmat, smooth=True)
+        bag.add_cyl_uv((bu, vi_c, zf + 1.71), (bu, vi_c, zf + 1.73), 0.022, 0.022, 14, "DRUG_Valve_Blue", smooth=True)
+    # Right Unit: Benchtop Mass-Spectrometer / Plate-Reader Analyzer + attached control monitor!
+    bag.add_bevel_box_uv(0.18, 1.02, vi_c - 0.29, vi_c + 0.29, zf + 0.925, zf + 1.44, "DRUG_Lab_Instrument", radius=0.020, segs=2)
+    bag.add_box_uv(0.28, 0.92, vi_c - 0.305, vi_c - 0.288, zf + 1.14, zf + 1.38, "DRUG_Screen_Dark")
+    bag.add_box_uv(0.32, 0.88, vi_c - 0.305, vi_c - 0.288, zf + 0.98, zf + 1.08, "DRUG_Stainless")
+    # Companion benchtop workstation monitor
+    bag.add_box_uv(1.16, 1.58, vi_c - 0.04, vi_c + 0.01, zf + 1.06, zf + 1.36, "DRUG_Screen_Dark")
+    bag.add_box_uv(1.34, 1.40, vi_c - 0.03, vi_c + 0.01, zf + 0.94, zf + 1.06, "DRUG_Alum_Silver")
+    bag.add_box_uv(1.26, 1.48, vi_c - 0.10, vi_c + 0.06, zf + 0.925, zf + 0.942, "DRUG_Alum_Silver")
 
 
 def add_conference_room(bag, u0, u1, v0, v1, zf, screen_wall="+U", rows=False):
     """Furnish either F1 Main Seminar Conference Room (rows=True, P14 match!) or executive boardroom (rows=False)."""
     uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
     if rows:
-        # P14 exact match: 3 rows of cherry-wood seminar tables + olive-gold mesh rolling chairs + AV podium + 85" screen!
+        # P14 exact match: 3 rows of cherry-wood seminar tables + 15 smooth 5-star olive-gold chairs + offset dark AV lectern!
         for ri, rv in enumerate([v0 + 1.85, v0 + 3.45, v0 + 5.05]):
-            bag.add_box_uv(u0 + 1.10, u1 - 1.25, rv - 0.34, rv + 0.34, zf + 0.72, zf + 0.76, "DRUG_Wood_Cherry")
-            for lu in (u0 + 1.25, uc, u1 - 1.40):
-                bag.add_cyl_uv((lu, rv - 0.24, zf), (lu, rv - 0.24, zf + 0.72), 0.024, 0.024, 8, "DRUG_Alum_Silver")
-                bag.add_cyl_uv((lu, rv + 0.24, zf), (lu, rv + 0.24, zf + 0.72), 0.024, 0.024, 8, "DRUG_Alum_Silver")
-            # 5 Olive-Gold ergonomic rolling chairs per row facing South/East screen
+            bag.add_bevel_box_uv(u0 + 1.10, u1 - 1.35, rv - 0.34, rv + 0.34, zf + 0.72, zf + 0.76, "DRUG_Wood_Cherry", radius=0.012, segs=2)
+            for lu in (u0 + 1.25, uc - 0.05, u1 - 1.50):
+                bag.add_cyl_uv((lu, rv - 0.24, zf), (lu, rv - 0.24, zf + 0.72), 0.024, 0.024, 12, "DRUG_Alum_Silver", smooth=True)
+                bag.add_cyl_uv((lu, rv + 0.24, zf), (lu, rv + 0.24, zf + 0.72), 0.024, 0.024, 12, "DRUG_Alum_Silver", smooth=True)
+            # 5 Smooth Beveled Olive-Gold 5-Star Rolling Chairs per row facing East/South screen (-V)!
             for ci in range(5):
-                cu = u0 + 1.50 + ci * 0.92
-                bag.add_box_uv(cu - 0.22, cu + 0.22, rv + 0.42, rv + 0.84, zf + 0.44, zf + 0.49, "DRUG_Accent_Charcoal")
-                bag.add_box_uv(cu - 0.22, cu + 0.22, rv + 0.79, rv + 0.85, zf + 0.49, zf + 0.92, "DRUG_Chair_OliveGold")
-                bag.add_cyl_uv((cu, rv + 0.63, zf + 0.04), (cu, rv + 0.63, zf + 0.44), 0.028, 0.028, 8, "DRUG_Alum_Silver")
-                bag.add_cyl_uv((cu, rv + 0.63, zf), (cu, rv + 0.63, zf + 0.04), 0.24, 0.24, 8, "DRUG_Accent_Charcoal")
-        # Black AV Instructor Podium w/ monitor (P14!)
-        bag.add_box_uv(u1 - 1.05, u1 - 0.45, vc - 0.55, vc + 0.55, zf, zf + 1.02, "DRUG_Accent_Charcoal")
-        bag.add_box_uv(u1 - 0.85, u1 - 0.78, vc - 0.26, vc + 0.26, zf + 1.06, zf + 1.38, "DRUG_Screen_Dark")
-        bag.add_box_uv(u1 - 0.84, u1 - 0.79, vc - 0.04, vc + 0.04, zf + 1.02, zf + 1.06, "DRUG_Alum_Silver")
+                cu = u0 + 1.50 + ci * 0.90
+                add_ergo_chair(bag, cu, rv + 0.62, zf, -math.pi * 0.5, "DRUG_Chair_OliveGold", add_arms=True)
+        # Detailed Dark Charcoal & Walnut AV Instructor Lectern OFFSET CLEANLY LEFT OF 85" TV (vc + 1.65 -> ZERO TV overlap, P14!)
+        pv_l = vc + 1.65
+        bag.add_box_uv(u1 - 1.02, u1 - 0.42, pv_l - 0.48, pv_l + 0.48, zf, zf + 0.10, "DRUG_Baseboard_Rubber")
+        bag.add_box_uv(u1 - 1.00, u1 - 0.44, pv_l - 0.46, pv_l + 0.46, zf + 0.10, zf + 1.02, "DRUG_Accent_Charcoal")
+        bag.add_box_uv(u1 - 1.02, u1 - 0.99, pv_l - 0.42, pv_l + 0.42, zf + 0.18, zf + 0.94, "DRUG_Wood_Walnut")
+        bag.add_bevel_box_uv(u1 - 1.06, u1 - 0.40, pv_l - 0.52, pv_l + 0.52, zf + 1.02, zf + 1.07, "DRUG_Wood_Walnut", radius=0.012, segs=2)
+        # Slim instructor monitor, keyboard & gooseneck mic on lectern
+        bag.add_box_uv(u1 - 0.80, u1 - 0.76, pv_l - 0.24, pv_l + 0.24, zf + 1.15, zf + 1.42, "DRUG_Screen_Dark")
+        bag.add_box_uv(u1 - 0.79, u1 - 0.77, pv_l - 0.03, pv_l + 0.03, zf + 1.07, zf + 1.15, "DRUG_Alum_Silver")
+        bag.add_cyl_uv((u1 - 0.90, pv_l - 0.28, zf + 1.07), (u1 - 0.84, pv_l - 0.28, zf + 1.32), 0.008, 0.008, 8, "DRUG_Accent_Charcoal", smooth=True)
+        # Wall-mounted whiteboard with aluminum marker tray on North seminar wall (v1 - 0.04)
+        bag.add_box_uv(uc - 1.40, uc + 1.40, v1 - 0.04, v1 + 0.02, zf + 1.10, zf + 2.25, "DRUG_Alum_Silver")
+        bag.add_box_uv(uc - 1.34, uc + 1.34, v1 - 0.052, v1 - 0.038, zf + 1.16, zf + 2.19, "DRUG_Whiteboard")
+        bag.add_box_uv(uc - 1.10, uc + 1.10, v1 - 0.11, v1 - 0.04, zf + 1.08, zf + 1.11, "DRUG_Alum_Silver")
     else:
-        # Executive boardroom oval/rectangular cherry conference table + rolling chairs
-        tw = min(2.80, (u1 - u0) - 1.80)
-        td = min(1.30, (v1 - v0) - 1.80)
-        bag.add_box_uv(uc - tw * 0.5, uc + tw * 0.5, vc - td * 0.5, vc + td * 0.5, zf + 0.72, zf + 0.76, "DRUG_Wood_Cherry")
-        for lu in (uc - tw * 0.35, uc + tw * 0.35):
-            bag.add_cyl_uv((lu, vc, zf), (lu, vc, zf + 0.72), 0.08, 0.08, 10, "DRUG_Alum_Silver")
+        # Executive boardroom cherry conference table + 6 smooth 5-star rolling chairs + credenza + whiteboard!
+        tw = min(2.40, (u1 - u0) - 1.40)
+        td = min(1.20, (v1 - v0) - 1.80)
+        bag.add_bevel_box_uv(uc - tw * 0.5, uc + tw * 0.5, vc - td * 0.5, vc + td * 0.5, zf + 0.72, zf + 0.76, "DRUG_Wood_Cherry", radius=0.015, segs=2)
+        for lu in (uc - tw * 0.34, uc + tw * 0.34):
+            bag.add_cyl_uv((lu, vc, zf + 0.03), (lu, vc, zf + 0.72), 0.065, 0.065, 16, "DRUG_Alum_Silver", smooth=True)
+            bag.add_cyl_uv((lu, vc, zf), (lu, vc, zf + 0.032), 0.24, 0.22, 18, "DRUG_Alum_Silver", smooth=True)
         for ci in range(3):
             cu = uc - tw * 0.35 + ci * (tw * 0.35)
             for sv in (-1, +1):
-                cv = vc + sv * (td * 0.5 + 0.34)
-                bag.add_box_uv(cu - 0.22, cu + 0.22, cv - 0.20, cv + 0.20, zf + 0.44, zf + 0.49, "DRUG_Accent_Charcoal")
-                bag.add_box_uv(cu - 0.22, cu + 0.22, cv + sv * 0.16, cv + sv * 0.22, zf + 0.49, zf + 0.90, "DRUG_Chair_OliveGold")
-                bag.add_cyl_uv((cu, cv, zf), (cu, cv, zf + 0.44), 0.03, 0.03, 8, "DRUG_Alum_Silver")
+                cv = vc + sv * (td * 0.5 + 0.36)
+                add_ergo_chair(bag, cu, cv, zf, -math.pi * 0.5 if sv > 0 else math.pi * 0.5, "DRUG_Chair_OliveGold", add_arms=True)
+        # Walnut executive credenza sideboard + stainless coffee carafe & ceramic mugs + wall-anchored whiteboard!
+        if screen_wall == "-U":
+            # SE Conference: credenza along West wall (-U) under TV, whiteboard anchored flush into North elevator wall (-17.97)!
+            bag.add_box_uv(u0 + 0.04, u0 + 0.52, vc - 0.90, vc + 0.90, zf, zf + 0.76, "DRUG_Wood_Walnut")
+            bag.add_bevel_box_uv(u0 + 0.02, u0 + 0.54, vc - 0.92, vc + 0.92, zf + 0.76, zf + 0.80, "DRUG_Precast_Cream", radius=0.010, segs=2)
+            bag.add_cyl_uv((u0 + 0.28, vc - 0.30, zf + 0.80), (u0 + 0.28, vc - 0.30, zf + 1.04), 0.075, 0.055, 16, "DRUG_Stainless", smooth=True)
+            for my in (vc - 0.08, vc + 0.06):
+                bag.add_cyl_uv((u0 + 0.28, my, zf + 0.80), (u0 + 0.28, my, zf + 0.90), 0.038, 0.040, 14, "DRUG_Porcelain", smooth=True)
+            bag.add_box_uv(uc - 1.05, uc + 1.05, -18.01, -17.965, zf + 1.15, zf + 2.20, "DRUG_Alum_Silver")
+            bag.add_box_uv(uc - 1.00, uc + 1.00, -18.022, -18.008, zf + 1.20, zf + 2.15, "DRUG_Whiteboard")
+        else:
+            # NW Conference: credenza along East wall (+U), whiteboard anchored flush into East stair partition (-8.32)!
+            bag.add_box_uv(u1 - 0.52, u1 - 0.04, vc - 0.85, vc + 0.85, zf, zf + 0.76, "DRUG_Wood_Walnut")
+            bag.add_bevel_box_uv(u1 - 0.54, u1 - 0.02, vc - 0.87, vc + 0.87, zf + 0.76, zf + 0.80, "DRUG_Precast_Cream", radius=0.010, segs=2)
+            bag.add_cyl_uv((u1 - 0.28, vc - 0.25, zf + 0.80), (u1 - 0.28, vc - 0.25, zf + 1.04), 0.075, 0.055, 16, "DRUG_Stainless", smooth=True)
+            bag.add_box_uv(-8.36, -8.315, vc - 0.95, vc + 0.95, zf + 1.15, zf + 2.20, "DRUG_Alum_Silver")
+            bag.add_box_uv(-8.372, -8.358, vc - 0.90, vc + 0.90, zf + 1.20, zf + 2.15, "DRUG_Whiteboard")
 
     # 85-inch Wall-Mounted Molecular Docking Display (anchored solidly to wall -> 0 floating!)
     if screen_wall == "+U":
@@ -1628,71 +1971,89 @@ def add_conference_room(bag, u0, u1, v0, v1, zf, screen_wall="+U", rows=False):
 
 
 def add_pi_office(bag, u0, u1, v0, v1, zf, desk_side="east"):
-    """Furnished Faculty / PI Office or Paired Write-Up Pod cleanly clear of exterior windows!"""
+    """Richly furnished Faculty / PI Executive Office (bookcase, 2 guest chairs, lamp, whiteboard, 5-star chair, 0 blocked glass!)."""
     uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-    # Executive oak/cherry desk (0.72 x 1.65 m) + monitor + task chair + guest chair + credenza
-    du = u0 + 0.95 if desk_side == "east" else u1 - 0.95
-    bag.add_box_uv(du - 0.36, du + 0.36, vc - 0.82, vc + 0.82, zf + 0.72, zf + 0.76, "DRUG_Wood_Oak")
+    sgn = +1 if desk_side == "east" else -1  # direction from desk toward executive chair
+    # Executive oak desk (0.76 x 1.68 m) w/ modesty panel, drawer pedestals & chrome pulls
+    du = u0 + 1.15 if desk_side == "east" else u1 - 1.15
+    bag.add_bevel_box_uv(du - 0.38, du + 0.38, vc - 0.84, vc + 0.84, zf + 0.72, zf + 0.76, "DRUG_Wood_Oak", radius=0.012, segs=2)
     bag.add_box_uv(du - 0.34, du + 0.34, vc - 0.80, vc - 0.38, zf, zf + 0.72, "DRUG_Wood_Oak")
     bag.add_box_uv(du - 0.34, du + 0.34, vc + 0.38, vc + 0.80, zf, zf + 0.72, "DRUG_Wood_Oak")
-    # Flat-panel monitor & keyboard
-    bag.add_box_uv(du - 0.04, du + 0.02, vc - 0.30, vc + 0.30, zf + 0.84, zf + 1.18, "DRUG_Screen_Dark")
-    bag.add_box_uv(du - 0.03, du + 0.03, vc - 0.05, vc + 0.05, zf + 0.76, zf + 0.84, "DRUG_Alum_Silver")
-    # Rolling task chair behind desk
-    cu_ch = du + (0.62 if desk_side == "east" else -0.62)
-    bag.add_box_uv(cu_ch - 0.22, cu_ch + 0.22, vc - 0.22, vc + 0.22, zf + 0.44, zf + 0.49, "DRUG_Chair_Navy")
-    bag.add_box_uv(cu_ch + (0.16 if desk_side == "east" else -0.22),
-                   cu_ch + (0.22 if desk_side == "east" else -0.16), vc - 0.22, vc + 0.22, zf + 0.49, zf + 0.92, "DRUG_Chair_Navy")
-    bag.add_cyl_uv((cu_ch, vc, zf), (cu_ch, vc, zf + 0.44), 0.03, 0.03, 8, "DRUG_Alum_Silver")
-
-
-def _add_rot_box_uv(bag, uc, vc, ang, lx0, lx1, ly0, ly1, z0, z1, mat_name):
-    """Closed oriented box rotated by `ang` around (uc, vc) in (U, V) space (zero SAT, crisp outward normals!)."""
-    ca, sa = math.cos(ang), math.sin(ang)
-    def pt(lx, ly, z):
-        return uv_pt(uc + lx * ca - ly * sa, vc + lx * sa + ly * ca, z)
-    corners = [
-        pt(lx0, ly0, z0), pt(lx1, ly0, z0), pt(lx1, ly1, z0), pt(lx0, ly1, z0),
-        pt(lx0, ly0, z1), pt(lx1, ly0, z1), pt(lx1, ly1, z1), pt(lx0, ly1, z1),
-    ]
-    vs = [bag.bm.verts.new(p) for p in corners]
-    mi = bag.mat_idx(mat_name)
-    du, dv, dz = lx1 - lx0, ly1 - ly0, z1 - z0
-    f_defs = [
-        ((vs[0], vs[3], vs[2], vs[1]), ((0, 0), (0, dv), (du, dv), (du, 0))),
-        ((vs[4], vs[5], vs[6], vs[7]), ((0, 0), (du, 0), (du, dv), (0, dv))),
-        ((vs[0], vs[1], vs[5], vs[4]), ((0, 0), (du, 0), (du, dz), (0, dz))),
-        ((vs[2], vs[3], vs[7], vs[6]), ((0, 0), (du, 0), (du, dz), (0, dz))),
-        ((vs[3], vs[0], vs[4], vs[7]), ((0, 0), (dv, 0), (dv, dz), (0, dz))),
-        ((vs[1], vs[2], vs[6], vs[5]), ((0, 0), (dv, 0), (dv, dz), (0, dz))),
-    ]
-    for fv, uvs in f_defs:
-        bag._add_face(fv, mi, uvs)
+    bag.add_box_uv(du - sgn * 0.32, du - sgn * 0.28, vc - 0.38, vc + 0.38, zf + 0.18, zf + 0.72, "DRUG_Wood_Oak")
+    # Widescreen monitor, aluminum base, keyboard, mouse & warm executive desk task lamp
+    bag.add_box_uv(du - 0.03, du + 0.01, vc - 0.28, vc + 0.28, zf + 0.85, zf + 1.18, "DRUG_Screen_Dark")
+    bag.add_box_uv(du - 0.02, du + 0.02, vc - 0.04, vc + 0.04, zf + 0.775, zf + 0.85, "DRUG_Alum_Silver")
+    bag.add_box_uv(du - 0.08, du + 0.08, vc - 0.11, vc + 0.11, zf + 0.76, zf + 0.776, "DRUG_Alum_Silver")
+    bag.add_box_uv(du + sgn * 0.12, du + sgn * 0.26, vc - 0.22, vc + 0.22, zf + 0.76, zf + 0.775, "DRUG_Accent_Charcoal")
+    # Warm brushed-brass/chrome desk task lamp on north end of desk
+    bag.add_cyl_uv((du - sgn * 0.12, vc + 0.62, zf + 0.76), (du - sgn * 0.12, vc + 0.62, zf + 0.785), 0.085, 0.080, 16, "DRUG_Bronze_Dark", smooth=True)
+    bag.add_cyl_uv((du - sgn * 0.12, vc + 0.62, zf + 0.78), (du - sgn * 0.10, vc + 0.56, zf + 1.16), 0.011, 0.010, 10, "DRUG_Chrome", smooth=True)
+    bag.add_cyl_uv((du - sgn * 0.10, vc + 0.52, zf + 1.14), (du - sgn * 0.10, vc + 0.52, zf + 1.22), 0.105, 0.055, 16, "DRUG_Purdue_Gold", smooth=True)
+    # Smooth 5-star rolling navy executive task chair behind desk
+    cu_ch = du + sgn * 0.68
+    add_ergo_chair(bag, cu_ch, vc, zf, math.pi if desk_side == "east" else 0.0, "DRUG_Chair_Navy", add_arms=True)
+    # 2 Smooth Beveled Olive-Gold Guest Armchairs facing desk
+    gu_ch = du - sgn * 0.68
+    for gv in (vc - 0.48, vc + 0.48):
+        add_ergo_chair(bag, gu_ch, gv, zf, 0.0 if desk_side == "east" else math.pi, "DRUG_Chair_OliveGold", add_arms=True)
+    # 5-Shelf Stocked Oak Bookcase & Wall Whiteboard (strictly on solid interior partitions -> 0 blocked North windows!)
+    bu0, bu1 = uc - 0.68, uc + 0.68
+    if v1 > 19.0:
+        # Northmost corner offices have North exterior windows at V=+20.22: put bookcase cleanly on solid South cross-wall!
+        bv0, bv1 = v0 + 0.04, v0 + 0.38
+        b_back0, b_back1 = bv0, bv0 + 0.024
+        sh_v0, sh_v1 = bv0 + 0.025, bv1
+        bk_v0, bk_v1 = bv0 + 0.05, bv1 - 0.06
+    else:
+        bv1 = v1 - 0.06
+        bv0 = bv1 - 0.34
+        b_back0, b_back1 = bv1 - 0.024, bv1
+        sh_v0, sh_v1 = bv0, bv1 - 0.025
+        bk_v0, bk_v1 = bv0 + 0.06, bv1 - 0.05
+        # Framed Wall Whiteboard + Aluminum Marker Tray mounted solidly on South partition wall (v0)!
+        bag.add_box_uv(uc - 0.72, uc + 0.72, v0 - 0.005, v0 + 0.035, zf + 1.15, zf + 2.05, "DRUG_Alum_Silver")
+        bag.add_box_uv(uc - 0.67, uc + 0.67, v0 + 0.036, v0 + 0.050, zf + 1.20, zf + 2.00, "DRUG_Whiteboard")
+        bag.add_box_uv(uc - 0.55, uc + 0.55, v0 + 0.036, v0 + 0.095, zf + 1.13, zf + 1.16, "DRUG_Alum_Silver")
+    bag.add_box_uv(bu0, bu1, bv0, bv1, zf, zf + 0.06, "DRUG_Wood_Oak")
+    bag.add_box_uv(bu0, bu0 + 0.032, bv0, bv1, zf + 0.06, zf + 1.86, "DRUG_Wood_Oak")
+    bag.add_box_uv(bu1 - 0.032, bu1, bv0, bv1, zf + 0.06, zf + 1.86, "DRUG_Wood_Oak")
+    bag.add_box_uv(bu0 + 0.032, bu1 - 0.032, b_back0, b_back1, zf + 0.06, zf + 1.86, "DRUG_Wood_Oak")
+    book_mats = ["DRUG_Book_Crimson", "DRUG_Chair_Navy", "DRUG_Book_Teal", "DRUG_Wood_Walnut", "DRUG_Chair_OliveGold"]
+    for si in range(5):
+        zs_b = zf + 0.40 + si * 0.36
+        bag.add_box_uv(bu0 + 0.032, bu1 - 0.032, sh_v0, sh_v1, zs_b - 0.028, zs_b, "DRUG_Wood_Oak")
+        if si < 4:
+            for bi in range(6):
+                bx0 = bu0 + 0.09 + bi * 0.195
+                bh = 0.22 + ((si + bi) % 3) * 0.035
+                bag.add_box_uv(bx0, bx0 + 0.145, bk_v0, bk_v1, zs_b, zs_b + bh, book_mats[(si * 3 + bi) % len(book_mats)])
 
 
 def add_commons_lounge_cluster(bag, uc, vc, zf):
-    """Signature SW Commons lounge grouping: crisp round white table + 4 rotated upholstered club armchairs (P11 match!)."""
-    bag.add_cyl_uv((uc, vc, zf + 0.44), (uc, vc, zf + 0.48), 0.52, 0.52, 20, "DRUG_Table_White")
-    bag.add_cyl_uv((uc, vc, zf + 0.018), (uc, vc, zf + 0.44), 0.045, 0.045, 10, "DRUG_Alum_Silver")
-    bag.add_cyl_uv((uc, vc, zf), (uc, vc, zf + 0.025), 0.26, 0.26, 16, "DRUG_Alum_Silver")
+    """Signature SW Commons lounge grouping: crisp smooth round white table + 4 smooth beveled rotated club armchairs (P11!)."""
+    bag.add_cyl_uv((uc, vc, zf + 0.44), (uc, vc, zf + 0.48), 0.52, 0.52, 28, "DRUG_Table_White", smooth=True)
+    bag.add_cyl_uv((uc, vc, zf + 0.018), (uc, vc, zf + 0.44), 0.045, 0.045, 16, "DRUG_Alum_Silver", smooth=True)
+    bag.add_cyl_uv((uc, vc, zf), (uc, vc, zf + 0.025), 0.26, 0.26, 24, "DRUG_Alum_Silver", smooth=True)
     for ci in range(4):
         ang = ci * (math.pi * 0.5) + 0.45  # outward radial angle from table center -> chair local +X points outward!
         cu = uc + 1.08 * math.cos(ang)
         cv = vc + 1.08 * math.sin(ang)
-        # Upholstered lower plinth + plush seat cushion
-        _add_rot_box_uv(bag, cu, cv, ang, -0.32, 0.30, -0.34, 0.34, zf + 0.14, zf + 0.34, "DRUG_Lounge_Grey")
-        _add_rot_box_uv(bag, cu, cv, ang, -0.30, 0.18, -0.26, 0.26, zf + 0.34, zf + 0.45, "DRUG_Lounge_Back")
-        # Full-width upholstered backrest (strictly behind cushion -> 0 SAT!)
-        _add_rot_box_uv(bag, cu, cv, ang, 0.19, 0.31, -0.34, 0.34, zf + 0.34, zf + 0.80, "DRUG_Lounge_Grey")
-        # Left & right sculpted upholstered armrests (flush to backrest -> 0 SAT!)
-        _add_rot_box_uv(bag, cu, cv, ang, -0.28, 0.18, -0.34, -0.265, zf + 0.34, zf + 0.62, "DRUG_Lounge_Grey")
-        _add_rot_box_uv(bag, cu, cv, ang, -0.28, 0.18, 0.265, 0.34, zf + 0.34, zf + 0.62, "DRUG_Lounge_Grey")
-        # 4 Tapered brushed-aluminum legs
+        # Smooth convex profile=0.5 beveled upholstered club armchair (ZERO 90-degree flat slabs!)
+        bag.add_bevel_box_uv(cu - 0.32, cu + 0.30, cv - 0.34, cv + 0.34, zf + 0.14, zf + 0.34,
+                             "DRUG_Lounge_Grey", radius=0.032, segs=3, ang=ang, pivot_uv=(cu, cv))
+        bag.add_bevel_box_uv(cu - 0.30, cu + 0.18, cv - 0.26, cv + 0.26, zf + 0.33, zf + 0.46,
+                             "DRUG_Lounge_Back", radius=0.036, segs=3, ang=ang, pivot_uv=(cu, cv))
+        bag.add_bevel_box_uv(cu + 0.18, cu + 0.32, cv - 0.34, cv + 0.34, zf + 0.33, zf + 0.80,
+                             "DRUG_Lounge_Grey", radius=0.036, segs=3, ang=ang, pivot_uv=(cu, cv))
+        bag.add_bevel_box_uv(cu - 0.28, cu + 0.18, cv - 0.34, cv - 0.255, zf + 0.33, zf + 0.62,
+                             "DRUG_Lounge_Grey", radius=0.030, segs=3, ang=ang, pivot_uv=(cu, cv))
+        bag.add_bevel_box_uv(cu - 0.28, cu + 0.18, cv + 0.255, cv + 0.34, zf + 0.33, zf + 0.62,
+                             "DRUG_Lounge_Grey", radius=0.030, segs=3, ang=ang, pivot_uv=(cu, cv))
         ca, sa = math.cos(ang), math.sin(ang)
         for lx in (-0.25, 0.24):
             for ly in (-0.26, 0.26):
                 lu, lv = cu + lx * ca - ly * sa, cv + lx * sa + ly * ca
-                bag.add_cyl_uv((lu, lv, zf), (lu, lv, zf + 0.14), 0.014, 0.020, 8, "DRUG_Alum_Silver")
+                bag.add_cyl_uv((lu, lv, zf), (lu, lv, zf + 0.15), 0.014, 0.020, 12, "DRUG_Alum_Silver", smooth=True)
 
 
 def build_f1_interiors(bag_comm, bag_labs, lights):
@@ -1738,26 +2099,24 @@ def build_f1_interiors(bag_comm, bag_labs, lights):
     add_lab_island_bench(bag_labs, 6.20, -14.00, zf, length=4.40, add_stools=True)
     for uf_se in (4.20, 8.20):
         add_chemical_fume_hood(bag_labs, uf_se, -17.25, zf, Z_F1_CEIL, facing="+V")
-    # Central Instrument Lab & Cell Culture Core Equipment (U = -2.30..+2.30, V = -7.0..+14.5)
+    # Central Instrument Lab & Cell Culture Core Equipment (articulated HPLC towers, solvent bottles & analyzers!)
     for vi_c in (-4.80, -1.80, 3.80, 6.40, 11.80):
-        bag_labs.add_box_uv(-1.70, 1.70, vi_c - 0.42, vi_c + 0.42, zf, zf + 0.88, "DRUG_Lab_Taupe")
-        bag_labs.add_box_uv(-1.72, 1.72, vi_c - 0.44, vi_c + 0.44, zf + 0.88, zf + 0.92, "DRUG_Epoxy_Black")
-        # Benchtop HPLC / Mass-Spectrometer / Biosafety Analyzer units
-        bag_labs.add_box_uv(-1.30, -0.25, vi_c - 0.28, vi_c + 0.28, zf + 0.92, zf + 1.54, "DRUG_Lab_Instrument")
-        bag_labs.add_box_uv(0.25, 1.30, vi_c - 0.28, vi_c + 0.28, zf + 0.92, zf + 1.46, "DRUG_Lab_Instrument")
-        bag_labs.add_box_uv(0.45, 1.10, vi_c - 0.30, vi_c - 0.28, zf + 1.12, zf + 1.38, "DRUG_Screen_Dark")
-    # Emergency Deluge Safety Shower & Eyewash Station near North Lab entrance (P12 left!)
-    bag_labs.add_cyl_uv((-9.80, 14.50, zf), (-9.80, 14.50, Z_F1_CEIL), 0.024, 0.024, 10, "DRUG_Chrome")
-    bag_labs.add_cyl_uv((-9.80, 14.50, zf + 2.38), (-9.40, 14.50, zf + 2.38), 0.020, 0.020, 8, "DRUG_Chrome")
-    bag_labs.add_cyl_uv((-9.40, 14.50, zf + 2.24), (-9.40, 14.50, zf + 2.38), 0.11, 0.03, 12, "DRUG_Chrome")
-    bag_labs.add_cyl_uv((-9.80, 14.50, zf + 0.98), (-9.45, 14.50, zf + 0.98), 0.018, 0.018, 8, "DRUG_Chrome")
-    bag_labs.add_cyl_uv((-9.45, 14.50, zf + 0.94), (-9.45, 14.50, zf + 1.02), 0.14, 0.16, 12, "DRUG_Stainless")
+        add_instrument_bench(bag_labs, vi_c, zf)
+    # Emergency Deluge Safety Shower & Eyewash Station near North Lab entrance + wall SAFETY SHOWER sign!
+    bag_labs.add_cyl_uv((-9.80, 14.50, zf), (-9.80, 14.50, Z_F1_CEIL), 0.024, 0.024, 14, "DRUG_Chrome", smooth=True)
+    bag_labs.add_cyl_uv((-9.80, 14.50, zf + 2.38), (-9.40, 14.50, zf + 2.38), 0.020, 0.020, 12, "DRUG_Chrome", smooth=True)
+    bag_labs.add_cyl_uv((-9.40, 14.50, zf + 2.24), (-9.40, 14.50, zf + 2.38), 0.11, 0.03, 16, "DRUG_Chrome", smooth=True)
+    bag_labs.add_cyl_uv((-9.80, 14.50, zf + 0.98), (-9.45, 14.50, zf + 0.98), 0.018, 0.018, 12, "DRUG_Chrome", smooth=True)
+    bag_labs.add_cyl_uv((-9.45, 14.50, zf + 0.94), (-9.45, 14.50, zf + 1.02), 0.14, 0.16, 16, "DRUG_Stainless", smooth=True)
+    bag_labs.add_art_box_uv(-10.22, -10.19, 14.15, 14.85, zf + 1.45, zf + 1.98,
+                            "DRUG_Poster_Atlas", "DRUG_Alum_Silver", "+U", uv_rect=(0.018, 0.016, 0.482, 0.240))
 
     # --- 4. F1 PERIMETER PI OFFICES, WRITE-UP SUITES, NW CONFERENCE, RECEIVING & CORRIDOR POSTERS ---
-    for vp_w in (-1.60, 4.20, 10.50, 16.80):
-        add_pi_office(bag_labs, -16.15, -12.75, vp_w - 2.40, vp_w + 2.40, zf + 0.012, desk_side="west")
-    for vp_e in (-5.60, 0.80, 7.10, 13.30, 18.10):
-        add_pi_office(bag_labs, 12.75, 16.20, vp_e - 2.30, vp_e + 2.30, zf + 0.012, desk_side="east")
+    # Exact partition-locked room spans so every bookcase & wall whiteboard anchors solidly into real walls!
+    for va_w, vb_w in [(-4.13, 0.98), (1.12, 7.26), (7.40, 13.54), (13.68, 19.78)]:
+        add_pi_office(bag_labs, -16.15, -12.75, va_w, vb_w, zf + 0.012, desk_side="west")
+    for va_e, vb_e in [(-8.73, -2.43), (-2.29, 3.85), (3.99, 10.13), (10.27, 16.25), (16.39, 19.78)]:
+        add_pi_office(bag_labs, 12.75, 16.20, va_e, vb_e, zf + 0.012, desk_side="east")
     add_conference_room(bag_labs, -14.05, -8.38, 19.95, 23.75, zf, screen_wall="-V", rows=False)
     # Framed Scientific Research Posters along East & West Corridors!
     for pv_p, qr in [(-6.0, (0.0, 0.5, 0.5, 1.0)), (4.5, (0.5, 0.5, 1.0, 1.0)), (13.0, (0.0, 0.5, 0.5, 1.0))]:
@@ -1765,12 +2124,32 @@ def build_f1_interiors(bag_comm, bag_labs, lights):
                                 "DRUG_Poster_Atlas", "DRUG_Alum_Silver", "-U", uv_rect=qr)
         bag_comm.add_art_box_uv(10.37, 10.42, pv_p - 0.72, pv_p + 0.72, zf + 1.25, zf + 2.25,
                                 "DRUG_Poster_Atlas", "DRUG_Alum_Silver", "+U", uv_rect=qr)
-    # SE 1-Story Receiving & Mail Shelving + B.D. Desk
-    bag_labs.add_box_uv(16.85, 17.55, -22.20, -18.80, zf, zf + 2.05, "DRUG_Alum_Silver")
-    add_pi_office(bag_labs, 16.80, 19.55, -14.20, -9.40, zf, desk_side="east")
-    # Chemical Storage Steel Cabinets (U = +8.30..+12.40, V = -22.50..-19.95)
+    # SE 1-Story Receiving & Mail Warehouse Racks (stocked w/ shipping cartons + stainless utility cart + B.D. Office!)
+    for su_p in (16.88, 17.52):
+        for sv_p in (-22.15, -20.50, -18.85):
+            bag_labs.add_box_uv(su_p - 0.025, su_p + 0.025, sv_p - 0.025, sv_p + 0.025, zf, zf + 2.02, "DRUG_Alum_Silver")
+    for zs_w in (zf + 0.14, zf + 0.72, zf + 1.30, zf + 1.88):
+        bag_labs.add_box_uv(16.86, 17.54, -22.18, -18.82, zs_w, zs_w + 0.035, "DRUG_Stainless")
+        if zs_w < zf + 1.80:
+            for cv_b, cw_b, ch_b, cmat in [(-21.75, 0.56, 0.36, "DRUG_Cardboard"), (-21.00, 0.52, 0.42, "DRUG_Cardboard"),
+                                           (-20.05, 0.58, 0.34, "DRUG_Book_Teal"), (-19.25, 0.50, 0.38, "DRUG_Cardboard")]:
+                bag_labs.add_box_uv(16.94, 17.46, cv_b - cw_b * 0.5, cv_b + cw_b * 0.5, zs_w + 0.035, zs_w + 0.035 + ch_b, cmat)
+    # Rolling brushed-stainless lab receiving utility cart (U = 18.25..19.05, V = -18.2..-17.1)
+    bag_labs.add_box_uv(18.25, 19.05, -18.10, -17.30, zf + 0.22, zf + 0.25, "DRUG_Stainless")
+    bag_labs.add_box_uv(18.25, 19.05, -18.10, -17.30, zf + 0.84, zf + 0.87, "DRUG_Stainless")
+    for cu_c in (18.28, 19.02):
+        for cv_c in (-18.07, -17.33):
+            bag_labs.add_cyl_uv((cu_c, cv_c, zf), (cu_c, cv_c, zf + 0.94), 0.016, 0.016, 10, "DRUG_Chrome", smooth=True)
+    bag_labs.add_box_uv(18.40, 18.90, -17.92, -17.48, zf + 0.87, zf + 1.18, "DRUG_Cardboard")
+    # B.D. Office inside SE 1-story wing (Whiteboard anchored on solid North wall V=-9.18!)
+    add_pi_office(bag_labs, 16.80, 19.55, -14.20, -9.20, zf, desk_side="east")
+    # Also anchor the B.D. Office South whiteboard cleanly onto a dedicated partition divider wall at V=-14.27!
+    bag_labs.add_box_uv(16.72, 19.62, -14.34, -14.20, zf, Z_F1_CEIL, "DRUG_Drywall_Warm")
+    # Chemical Storage Steel Cabinets & IDF Server Rack in South Core Service Rooms
     for uc_ch in (9.20, 10.80):
         bag_labs.add_box_uv(uc_ch - 0.55, uc_ch + 0.55, -22.45, -21.85, zf, zf + 1.85, "DRUG_Valve_Yellow")
+    bag_labs.add_box_uv(-1.95, -1.05, -22.45, -21.65, zf, zf + 2.10, "DRUG_Accent_Charcoal")
+    bag_labs.add_box_uv(0.25, 1.35, -22.45, -21.75, zf, zf + 1.95, "DRUG_Alum_Silver")
 
 
 # ---------------------------------------------------------------------------
@@ -1798,20 +2177,21 @@ def build_upper_floor_interiors(bag_f2, bag_f3, lights):
         for uf_h in (-8.40, -4.20, 4.20, 8.40):
             add_chemical_fume_hood(bag, uf_h, 16.05, zf, zc, facing="-V")
             add_chemical_fume_hood(bag, uf_h, -17.05, zf, zc, facing="+V")
-        # Central Cell Culture, Instrument Lab & Equipment Core
+        # Central Cell Culture, Instrument Lab & Equipment Core (articulated HPLC towers & analyzers!)
         for vi_c in (-12.50, -4.80, -1.80, 3.80, 6.40, 11.80):
-            bag.add_box_uv(-1.70, 1.70, vi_c - 0.42, vi_c + 0.42, zf, zf + 0.88, "DRUG_Lab_Taupe")
-            bag.add_box_uv(-1.72, 1.72, vi_c - 0.44, vi_c + 0.44, zf + 0.88, zf + 0.92, "DRUG_Epoxy_Black")
-            bag.add_box_uv(-1.25, -0.20, vi_c - 0.28, vi_c + 0.28, zf + 0.92, zf + 1.50, "DRUG_Lab_Instrument")
-            bag.add_box_uv(0.25, 1.25, vi_c - 0.28, vi_c + 0.28, zf + 0.92, zf + 1.44, "DRUG_Lab_Instrument")
+            add_instrument_bench(bag, vi_c, zf)
+        # Stocked South Core Chemical/Supply Cabinets & IDF Rack on F2 & F3
+        for uc_ch in (9.20, 10.80):
+            bag.add_box_uv(uc_ch - 0.55, uc_ch + 0.55, -22.45, -21.85, zf, zf + 1.85, "DRUG_Valve_Yellow")
+        bag.add_box_uv(-1.95, -1.05, -22.45, -21.65, zf, zf + 2.10, "DRUG_Accent_Charcoal")
 
-        # 3. West & East Perimeter PI Offices & Graduate Write-Up Suites (all clear of 4-lite exterior windows!)
-        for vp_w in (-1.60, 4.20, 10.50, 16.80):
-            add_pi_office(bag, -16.15, -12.75, vp_w - 2.40, vp_w + 2.40, zf, desk_side="west")
-        for vp_e in (-5.60, 0.80, 7.10, 13.30, 18.10):
-            add_pi_office(bag, 12.75, 16.20, vp_e - 2.30, vp_e + 2.30, zf, desk_side="east")
-        # Southern East Office above 1-story SE roof (U=+12.75..+16.20, V=-14.80..-9.00)
-        add_pi_office(bag, 12.75, 16.20, -14.80, -9.20, zf, desk_side="east")
+        # 3. West & East Perimeter PI Offices & Graduate Write-Up Suites (exact partition-locked spans -> 0 floating!)
+        for va_w, vb_w in [(-4.13, 0.98), (1.12, 7.26), (7.40, 13.54), (13.68, 19.78)]:
+            add_pi_office(bag, -16.15, -12.75, va_w, vb_w, zf, desk_side="west")
+        for va_e, vb_e in [(-8.73, -2.43), (-2.29, 3.85), (3.99, 10.13), (10.27, 16.25), (16.39, 19.78)]:
+            add_pi_office(bag, 12.75, 16.20, va_e, vb_e, zf, desk_side="east")
+        # Southern East Office above 1-story SE roof (between V=-15.13 Elevator North wall and V=-8.87 office wall!)
+        add_pi_office(bag, 12.75, 16.20, -15.13, -8.87, zf, desk_side="east")
 
         # 4. NW & SE Conference Rooms (executive boardroom w/ 85" screen!)
         add_conference_room(bag, -14.05, -8.38, 19.95, 23.75, zf, screen_wall="-V", rows=False)
