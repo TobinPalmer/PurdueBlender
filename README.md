@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **162 / 232 buildings verified 10/10 (70 remaining).** Tobin: **126 / 143** (17 remaining, incl. user-handled R1 WALC). Tobin Mac: **32 / 48** (16 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **163 / 232 buildings verified 10/10 (69 remaining).** Tobin: **127 / 143** (16 remaining, incl. user-handled R1 WALC). Tobin Mac: **32 / 48** (16 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **126** | **17** | 88.1% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **32** | **16** | 66.7% |
-| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **162** | **70** | **69.8%** |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **127** | **16** | 88.8% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **32** | **16** | 66.7% |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **163** | **69** | **70.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -127,7 +127,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 85 | [Phi Mu](modular/buildings/house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/house_301836574_fff1661/) |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301836568_0fbca0e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301836568_0fbca0e/) |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/islamic_societyof_greater_lafayette_0130012.blend) | Tobin | **[10.0/10 (r02)](audit/islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/islamic_societyof_greater_lafayette_0130012/) |
-| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | [8.65/10 ext · 7.5/10 int (r01)](audit/rawls_hall/second_pass/review_r01/result.json) |
+| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | **[10.0/10 (r02)](audit/rawls_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/rawls_hall/) |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/grant_street_parking_garage_pgg_f46c894.blend) | Tobin | **[10.0/10 (r02)](audit/grant_street_parking_garage_pgg_f46c894/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/grant_street_parking_garage_pgg_f46c894/) |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301841254_29ab02d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301841254_29ab02d/) |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | **[10.0/10 (r02)](audit/black_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/black_cultural_center/) |
