@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **173 / 232 buildings verified 10/10 (59 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **41 / 48** (7 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **174 / 232 buildings verified 10/10 (58 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **42 / 48** (6 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **41** | **7** | 85.4% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **42** | **6** | 87.5% |
 | **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **173** | **59** | **74.6%** |
+| **All campus buildings** | **232** | **174** | **58** | **75.0%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -261,7 +261,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | **[10.0/10 (r02)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_purdue_center_for_regional_development_scho_a2375c9/) |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | [7.6/10 ext · 5.4/10 int (r01)](audit/massing_house_301841328_39f169f/second_pass/review_r01/result.json) |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841332_9b3bd1f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841332_9b3bd1f/) |
-| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | [9.1/10 ext · 6.9/10 int (r01)](audit/massing_purdue_university_daniel_turf_center_e69b7da/second_pass/review_r01/result.json) |
+| 222 | [Purdue University Daniel Turf Center](modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | **[10.0/10 (r02)](audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/purdue_university_daniel_turf_center_e69b7da/) |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | **[10.0/10 (r03)](audit/massing_joyful_journeys_abaf5c3/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_joyful_journeys_abaf5c3/) |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | [7.4/10 ext · 7.2/10 int (r01)](audit/zundo_family_dentistry/second_pass/review_r01/result.json) |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | **[10.0/10 (r02)](audit/massing_riverside_covenannt_church_3a60684/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_riverside_covenannt_church_3a60684/) |
@@ -515,7 +515,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | local (`-393.1, 1320.3`) | Pending | location proxy |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin | world | Pending | — |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | world | Pending | location proxy |
-| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin | world | Pending | location proxy |
+| 222 | [Purdue University Daniel Turf Center](modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend) | Tobin | world | Pending | location proxy |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | world | Pending | location proxy |
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin | local (`-702.4, 2039.8`) | Pending | location proxy |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | world | Pending | location proxy |

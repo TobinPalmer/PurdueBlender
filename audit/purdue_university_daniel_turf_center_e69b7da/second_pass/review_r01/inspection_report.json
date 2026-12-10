@@ -1,0 +1,246 @@
+{
+  "asset_id": "purdue_university_daniel_turf_center_e69b7da",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend",
+  "file_size_bytes": 6396502,
+  "sha256": "aa5172f1c56797f8393d194f9777a6b8edf26c5edb18a2b90882d6991ec8bb60",
+  "scene_name": "Building_purdue_university_daniel_turf_center_e69b7da",
+  "scene_ok": true,
+  "collections": [
+    "Asset_purdue_university_daniel_turf_center_e69b7da"
+  ],
+  "collection_ok": true,
+  "root_name": "AssetRoot_purdue_university_daniel_turf_center_e69b7da",
+  "root_exists": true,
+  "unparented_strays": [],
+  "cameras_in_blend": [],
+  "mesh_count": 5,
+  "light_count": 33,
+  "mesh_breakdown": [
+    {
+      "name": "DANL_Exterior_Shell",
+      "verts": 4686,
+      "polys": 3641,
+      "mats": 24
+    },
+    {
+      "name": "DANL_Interior_Structure",
+      "verts": 1082,
+      "polys": 715,
+      "mats": 13
+    },
+    {
+      "name": "DANL_Finished_Interior",
+      "verts": 24400,
+      "polys": 17460,
+      "mats": 38
+    },
+    {
+      "name": "DANL_Lab_And_Mower_Shop",
+      "verts": 6484,
+      "polys": 4794,
+      "mats": 26
+    },
+    {
+      "name": "DANL_Lighting_Fixtures",
+      "verts": 720,
+      "polys": 516,
+      "mats": 4
+    }
+  ],
+  "bounds": {
+    "x": [
+      -1409.2,
+      -1363.776
+    ],
+    "y": [
+      1609.349,
+      1627.98
+    ],
+    "z": [
+      0.0,
+      6.49
+    ]
+  },
+  "total_verts": 37372,
+  "total_polys": 27126,
+  "image_count": 22,
+  "image_issues": [],
+  "material_count": 72,
+  "flat_2node_materials": [],
+  "wave_wood_materials": [],
+  "obj_brick_materials": [],
+  "visible_area_lights": [],
+  "non_manifold_edges": 0,
+  "smooth_gt65_edges": 0,
+  "smooth_gt65_by_mat": {},
+  "inverted_closed_shells": 0,
+  "inverted_samples": [],
+  "mirrored_uv_faces_by_mat": {
+    "metal_roof": 3
+  },
+  "sat_4mm_count": 0,
+  "sat_6mm_count": 0,
+  "component_count": 2719,
+  "floating_18mm_count": 0,
+  "floating_25mm_count": 0,
+  "sky_leak_count": 0,
+  "porcelain_sample_bounds": [
+    [
+      "subway_tile",
+      [
+        -1397.42,
+        1612.07,
+        0.1
+      ],
+      [
+        -1394.9,
+        1612.08,
+        1.42
+      ]
+    ],
+    [
+      "subway_tile",
+      [
+        -1397.43,
+        1612.09,
+        0.1
+      ],
+      [
+        -1397.42,
+        1617.56,
+        1.42
+      ]
+    ],
+    [
+      "subway_tile",
+      [
+        -1394.9,
+        1612.09,
+        0.1
+      ],
+      [
+        -1394.89,
+        1617.56,
+        1.42
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1397.29,
+        1616.19,
+        0.75
+      ],
+      [
+        -1396.94,
+        1616.67,
+        0.77
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1397.29,
+        1616.19,
+        0.77
+      ],
+      [
+        -1397.27,
+        1616.67,
+        0.88
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1396.96,
+        1616.19,
+        0.77
+      ],
+      [
+        -1396.94,
+        1616.67,
+        0.88
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1397.27,
+        1616.19,
+        0.77
+      ],
+      [
+        -1396.96,
+        1616.21,
+        0.88
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1397.27,
+        1616.65,
+        0.77
+      ],
+      [
+        -1396.96,
+        1616.67,
+        0.88
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1396.51,
+        1612.3,
+        0.1
+      ],
+      [
+        -1396.25,
+        1612.56,
+        0.48
+      ]
+    ],
+    [
+      "porcelain",
+      [
+        -1396.57,
+        1612.17,
+        0.46
+      ],
+      [
+        -1396.19,
+        1612.71,
+        0.54
+      ]
+    ],
+    [
+      "subway_tile",
+      [
+        -1394.73,
+        1612.07,
+        0.1
+      ],
+      [
+        -1392.21,
+        1612.08,
+        1.42
+      ]
+    ],
+    [
+      "subway_tile",
+      [
+        -1394.74,
+        1612.09,
+        0.1
+      ],
+      [
+        -1394.73,
+        1617.56,
+        1.42
+      ]
+    ]
+  ],
+  "audit_seconds": 5.46
+}

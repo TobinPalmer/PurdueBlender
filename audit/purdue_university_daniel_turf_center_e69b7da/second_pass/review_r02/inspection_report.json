@@ -1,0 +1,86 @@
+{
+  "asset_id": "purdue_university_daniel_turf_center_e69b7da",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend",
+  "file_size_bytes": 7516981,
+  "sha256": "a9fd04b6f4074054daf74331b450142c858708f616804e7c11842b621c86f1b9",
+  "scene_name": "Building_purdue_university_daniel_turf_center_e69b7da",
+  "scene_ok": true,
+  "collections": [
+    "Asset_purdue_university_daniel_turf_center_e69b7da"
+  ],
+  "collection_ok": true,
+  "root_name": "AssetRoot_purdue_university_daniel_turf_center_e69b7da",
+  "root_exists": true,
+  "unparented_strays": [],
+  "cameras_in_blend": [],
+  "mesh_count": 5,
+  "light_count": 33,
+  "mesh_breakdown": [
+    {
+      "name": "DANL_Exterior_Shell",
+      "verts": 6510,
+      "polys": 6733,
+      "mats": 25
+    },
+    {
+      "name": "DANL_Interior_Structure",
+      "verts": 1082,
+      "polys": 715,
+      "mats": 13
+    },
+    {
+      "name": "DANL_Finished_Interior",
+      "verts": 38024,
+      "polys": 30616,
+      "mats": 42
+    },
+    {
+      "name": "DANL_Lab_And_Mower_Shop",
+      "verts": 15492,
+      "polys": 12322,
+      "mats": 31
+    },
+    {
+      "name": "DANL_Lighting_Fixtures",
+      "verts": 720,
+      "polys": 516,
+      "mats": 4
+    }
+  ],
+  "bounds": {
+    "x": [
+      -1409.2,
+      -1363.776
+    ],
+    "y": [
+      1609.349,
+      1627.98
+    ],
+    "z": [
+      0.0,
+      6.49
+    ]
+  },
+  "total_verts": 61828,
+  "total_polys": 50902,
+  "image_count": 25,
+  "image_issues": [],
+  "material_count": 80,
+  "flat_2node_materials": [],
+  "wave_wood_materials": [],
+  "obj_brick_materials": [],
+  "visible_area_lights": [],
+  "non_manifold_edges": 0,
+  "smooth_gt65_edges": 0,
+  "inverted_closed_shells": 0,
+  "mirrored_uv_faces_by_mat": {},
+  "sat_4mm_count": 0,
+  "sat_6mm_count": 0,
+  "sat_6mm_samples": [],
+  "component_count": 3008,
+  "floating_18mm_count": 0,
+  "floating_25mm_count": 0,
+  "floating_18mm_samples": [],
+  "sky_leak_count": 0,
+  "audit_seconds": 2.86
+}

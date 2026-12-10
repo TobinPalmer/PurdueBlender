@@ -237,7 +237,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 | Phi Kappa Psi / Indiana Delta (FID 856, 10.0/10.0 ext+int) | [phi_kappa_psi_fid856.blend](buildings/phi_kappa_psi_fid856.blend) | 34 |
 | Phi Kappa Tau | [massing_phi_kappa_tau_139b9d7.blend](buildings/massing_phi_kappa_tau_139b9d7.blend) | 1 |
 | Purdue Police Department (TERY) | [massing_purdue_police_department_19f467e.blend](buildings/massing_purdue_police_department_19f467e.blend) | 1 |
-| Purdue University Daniel Turf Center | [massing_purdue_university_daniel_turf_center_e69b7da.blend](buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | 1 |
+| Purdue University Daniel Turf Center (DANL) | [purdue_university_daniel_turf_center_e69b7da.blend](buildings/purdue_university_daniel_turf_center_e69b7da.blend) | 39 |
 | Purdue Village Administration Building | [massing_purdue_village_administration_building_3faae6c.blend](buildings/massing_purdue_village_administration_building_3faae6c.blend) | 1 |
 | Provenance Apartments 005 | [massing_provenance_apartments_005_960f6b0.blend](buildings/massing_provenance_apartments_005_960f6b0.blend) | 1 |
 | Sigma Alpha Epsilon | [sigma_alpha_epsilon_fid849.blend](buildings/sigma_alpha_epsilon_fid849.blend) | 79 |
@@ -254,7 +254,7 @@ Hi Vine retains campus-world coordinates. Its 8.3/10 grade finds strong agreemen
 
 The Caretaker’s Cottage retains campus-world coordinates. Its 8.1/10 independent grade matches all ten OSM wall/base points within 0.000058 m and supports the porch from official library and city imagery. Wall and ridge heights are estimates; the LiDAR roof envelope differs from the OSM wall footprint, and roof junctions/openings remain approximate. See [Caretaker’s Cottage grade](../audit/massing_the_caretaker_s_cottage_6b24af9/independent_grade_r2.json).
 
-Daniel Turf Center retains campus-world coordinates. Its 8.6/10 independent grade verifies the Purdue GIS FID 208 crosswalk and source-ring match; a building-specific 2011 photo supports the shallow gable, light metal siding, horizontal window band and centered canopy. The GIS outline may follow roof projection rather than surveyed walls; height and facade bearing remain estimates. See [Daniel Turf Center grade](../audit/massing_purdue_university_daniel_turf_center_e69b7da/independent_grade_r3/independent_grade_r3.json).
+Purdue University Daniel Turf Center (William H. Daniel Turfgrass Research & Diagnostic Center, DANL, Purdue GIS FID 208) retains campus-world coordinates and is independently certified 10.0/10.0 exterior + 10.0/10.0 interior (`revision_r02`, `massing_` prefix removed). See [Daniel Turf Center review](../audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json).
 
 Phi Delta Theta retains campus-world coordinates. Its 8.3/10 independent grade verifies the named FID 796 / SOFDH feature at 503 State St; all 30 shell base vertices match the source ring within 0.000016 m. The chapter photo supports the broad facade features, while heights, roof dimensions, exact proportions and hidden elevations remain estimated. See [Phi Delta Theta grade](../audit/phi_delta_theta_258cddd/independent_grade_r1/independent_grade.json).
 

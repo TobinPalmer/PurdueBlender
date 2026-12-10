@@ -135141,44 +135141,82 @@
       ]
     },
     {
-      "id": "massing_purdue_university_daniel_turf_center_e69b7da",
-      "kind": "massing",
-      "file": "buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend",
-      "collection": "Asset_massing_purdue_university_daniel_turf_center_e69b7da",
-      "scene": "Building_massing_purdue_university_daniel_turf_center_e69b7da",
+      "id": "purdue_university_daniel_turf_center_e69b7da",
+      "kind": "detailed_world",
+      "file": "buildings/purdue_university_daniel_turf_center_e69b7da.blend",
+      "collection": "Asset_purdue_university_daniel_turf_center_e69b7da",
+      "scene": "Building_purdue_university_daniel_turf_center_e69b7da",
       "objects": [
-        "Purdue University Daniel Turf Center"
+        "AssetRoot_purdue_university_daniel_turf_center_e69b7da",
+        "DANL_Exterior_Shell",
+        "DANL_Interior_Structure",
+        "DANL_Finished_Interior",
+        "DANL_Lab_And_Mower_Shop",
+        "DANL_Lighting_Fixtures",
+        "Light_Lobby_S",
+        "Light_Lobby_N",
+        "Light_Corr_W",
+        "Light_Corr_MidW",
+        "Light_Corr_E",
+        "Light_RR_Men",
+        "Light_RR_Women",
+        "Light_Off1",
+        "Light_Off2_W",
+        "Light_Off2_E",
+        "Light_Off3_W",
+        "Light_Off3_E",
+        "Light_Conf_W",
+        "Light_Conf_E",
+        "Light_Lab_0_0",
+        "Light_Lab_0_1",
+        "Light_Lab_1_0",
+        "Light_Lab_1_1",
+        "Light_Class_0_0",
+        "Light_Class_0_1",
+        "Light_Class_0_2",
+        "Light_Class_1_0",
+        "Light_Class_1_1",
+        "Light_Class_1_2",
+        "Light_Class_2_0",
+        "Light_Class_2_1",
+        "Light_Class_2_2",
+        "Light_Shop_0_0",
+        "Light_Shop_0_1",
+        "Light_Shop_1_0",
+        "Light_Shop_1_1",
+        "Light_Shop_2_0",
+        "Light_Shop_2_1"
       ],
-      "object_count": 1,
+      "object_count": 39,
       "bounds_world_m": [
         [
-          -1408.48046875,
-          -1363.87646484375
+          -1409.199951,
+          -1363.776001
         ],
         [
-          1609.4888916015625,
-          1627.1295166015625
+          1609.348999,
+          1627.97998
         ],
         [
           0.0,
-          4.050000190734863
+          6.49
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -1408.48046875,
-          -1363.87646484375
+          -1409.199951,
+          -1363.776001
         ],
         [
-          1609.4888916015625,
-          1627.1295166015625
+          1609.348999,
+          1627.97998
         ],
         [
           0.0,
-          4.050000190734863
+          6.49
         ]
       ],
-      "accuracy_status": "Independently graded 8.6/10 in r3; pass, awaiting master integration. Purdue GIS FID 208 identifies the Daniel Turf Center at 1340 Cherry Lane; source-ring max vertex error is 0.000078 m. The footprint may represent a roof projection rather than surveyed walls; eave/ridge heights are low-confidence visual estimates and facade bearing is inferred. See ../audit/massing_purdue_university_daniel_turf_center_e69b7da/independent_grade_r3/independent_grade_r3.json",
+      "accuracy_status": "independently certified 10.0/10.0 exterior + 10.0/10.0 interior (second-pass revision_r02, Tobin Mac); massing_ prefix stripped; Purdue GIS FID 208 (DANL) campus-world coordinates preserved",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -135193,7 +135231,9 @@
           0.0,
           0.0
         ]
-      ]
+      ],
+      "asset_sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+      "independent_grade_file": "../audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_purdue_village_administration_building_3faae6c",

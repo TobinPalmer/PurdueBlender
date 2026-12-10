@@ -10916,11 +10916,11 @@
     },
     {
       "name": "Purdue University Daniel Turf Center",
-      "asset": "modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend",
-      "grade": 8.6,
-      "grade_cell": "[8.6/10](audit/massing_purdue_university_daniel_turf_center_e69b7da/independent_grade_r3/independent_grade_r3.json); master sync and fresh-open placement PASS 2026-10-27",
-      "status": "Finished; linked-library sync and fresh-open placement verification PASS 2026-10-27; model-specific uncertainty remains documented in its evidence record",
-      "building_id": "massing_purdue_university_daniel_turf_center_e69b7da",
+      "asset": "modular/buildings/purdue_university_daniel_turf_center_e69b7da.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json)",
+      "status": "Finished",
+      "building_id": "purdue_university_daniel_turf_center_e69b7da",
       "old_rank": 196,
       "old_grade": 8.6,
       "importance": 2,
@@ -10957,8 +10957,8 @@
       "prominence_points": 5.0,
       "grade_points": 6.842105263157898,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/purdue_university_daniel_turf_center_e69b7da/README.md",
       "rank": 222
     },
     {
