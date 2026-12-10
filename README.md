@@ -256,9 +256,9 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | In progress |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | Remaining |
 | 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin Mac | In progress |
-| 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | Remaining |
+| 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | [9.1/10 ext · 8.55/10 int (r01)](audit/massing_the_pete_dye_clubhouse_a3a9641/second_pass/review_r01/result.json) |
 | 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | Remaining |
-| 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | Remaining |
+| 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | [7.8/10 ext · 5.8/10 int (r01)](audit/massing_purdue_center_for_regional_development_scho_a2375c9/second_pass/review_r01/result.json) |
 | 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | Remaining |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | Remaining |
 | 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | Remaining |
