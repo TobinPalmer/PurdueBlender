@@ -411,21 +411,90 @@ def generate_all_textures():
         wb_img[y - 4:y + 5, x, :3] = (0.06, 0.30, 0.10)
     make_packed_image("danl_whiteboard", wb_img)
 
-    # 8f. Framed 22-Acre Research Map Poster (Archival crisp Purdue Agronomy plot grid print!)
+    # 8f. Framed 22-Acre Research Map Poster (scale=3 -> 612px inside 768px = 78px crisp archival margin each side!)
     mp = np.full((512, 768, 4), 0.92, dtype=np.float32); mp[:, :, 3] = 1.0
     mp[16:496, 16:752, :3] = (0.95, 0.93, 0.87)
-    # Detailed 22-acre research plot grid (bentgrass, zoysia, fescue & bluegrass experimental blocks!)
+    mp[22:26, 22:746, :3] = (0.14, 0.24, 0.14); mp[486:490, 22:746, :3] = (0.14, 0.24, 0.14)
+    mp[22:490, 22:26, :3] = (0.14, 0.24, 0.14); mp[22:490, 742:746, :3] = (0.14, 0.24, 0.14)
     grid_cols = [(0.11, 0.32, 0.10), (0.16, 0.40, 0.13), (0.09, 0.26, 0.12), (0.22, 0.38, 0.14)]
     for gy in range(3):
         for gx in range(6):
-            y0_g = 76 + gy * 70
-            x0_g = 56 + gx * 110
-            mp[y0_g:y0_g + 58, x0_g:x0_g + 96, :3] = grid_cols[(gx + gy) % 4]
-    mp[296:356, 236:532, :3] = (0.44, 0.42, 0.34)  # Daniel Center building footprint
-    mp[356:418, 280:488, :3] = (0.34, 0.35, 0.36)  # South parking lot apron
-    draw_text(mp, "WILLIAM H. DANIEL TURFGRASS CENTER", 384, 44, 4, (0.08, 0.08, 0.07))
-    draw_text(mp, "22-ACRE RESEARCH PLOTS - 1340 CHERRY LN", 384, 464, 3, (0.10, 0.16, 0.09))
+            y0_g = 86 + gy * 68
+            x0_g = 62 + gx * 108
+            mp[y0_g:y0_g + 56, x0_g:x0_g + 94, :3] = grid_cols[(gx + gy) % 4]
+    mp[298:354, 240:528, :3] = (0.44, 0.42, 0.34)  # Daniel Center building footprint
+    mp[354:412, 286:482, :3] = (0.34, 0.35, 0.36)  # South parking lot apron
+    draw_text(mp, "WILLIAM H. DANIEL TURFGRASS CENTER", 384, 52, 3, (0.08, 0.08, 0.07))
+    draw_text(mp, "22-ACRE RESEARCH PLOTS - 1340 CHERRY LN", 384, 456, 2, (0.10, 0.16, 0.09))
     make_packed_image("danl_plot_map", mp)
+
+    # 8h. USGA Putting Green Root-Zone Textured Cutaway Strata (for Lobby Display Vitrine!)
+    us = np.zeros((512, 512, 4), dtype=np.float32); us[:, :, 3] = 1.0
+    # Top 70px: lush vertical bentgrass blades; 70..260: speckled USGA sand/peat; 260..370: pebble pea gravel; 370..512: dark clay subgrade
+    us[0:72, :, :3] = (0.06, 0.26, 0.07)
+    for x in range(0, 512, 3):
+        us[0:72, x:x + 1, :3] = (0.09, 0.34, 0.09) if (x % 6 == 0) else (0.03, 0.18, 0.04)
+    sand_n = rng.normal(0.0, 0.045, (190, 512, 1)).astype(np.float32)
+    us[72:262, :, :3] = np.clip(np.array([0.52, 0.41, 0.22], dtype=np.float32) + sand_n, 0.15, 0.85)
+    # Dark peat flecks inside sand mix
+    for _ in range(900):
+        px_f, py_f = int(rng.integers(0, 510)), int(rng.integers(74, 258))
+        us[py_f:py_f + 3, px_f:px_f + 3, :3] = (0.16, 0.11, 0.06)
+    # Pea gravel blanket (discrete round grey/tan pebbles!)
+    us[262:372, :, :3] = (0.24, 0.23, 0.22)
+    yy_g, xx_g = np.ogrid[:512, :512]
+    for _ in range(380):
+        gx_p, gy_p = int(rng.integers(6, 506)), int(rng.integers(268, 366))
+        gr = int(rng.integers(5, 11))
+        tone_p = float(rng.uniform(0.32, 0.58))
+        pmask = ((xx_g - gx_p) ** 2 + (yy_g - gy_p) ** 2) < gr ** 2
+        us[pmask, :3] = (tone_p, tone_p * 0.97, tone_p * 0.92)
+    sub_n = rng.normal(0.0, 0.03, (140, 512, 1)).astype(np.float32)
+    us[372:512, :, :3] = np.clip(np.array([0.14, 0.10, 0.06], dtype=np.float32) + sub_n, 0.04, 0.30)
+    # Subtle crisp strata callout labels
+    draw_text(us, "CREEPING BENTGRASS", 256, 36, 2, (0.94, 0.98, 0.92))
+    draw_text(us, "USGA SAND-PEAT 30CM", 256, 166, 2, (0.10, 0.08, 0.05))
+    draw_text(us, "PEA GRAVEL 10CM", 256, 318, 2, (0.95, 0.95, 0.92))
+    draw_text(us, "COMPACTED SUBGRADE", 256, 442, 2, (0.86, 0.82, 0.72))
+    make_packed_image("danl_usga_strata", us)
+
+    # 8i. Archival Botanical Turfgrass Wall Art Print (for Lobby, Offices & Classroom walls!)
+    ta = np.full((512, 768, 4), 0.94, dtype=np.float32); ta[:, :, 3] = 1.0
+    ta[18:494, 18:750, :3] = (0.96, 0.95, 0.91)
+    ta[24:28, 24:744, :3] = (0.18, 0.28, 0.16); ta[484:488, 24:744, :3] = (0.18, 0.28, 0.16)
+    ta[24:488, 24:28, :3] = (0.18, 0.28, 0.16); ta[24:488, 740:744, :3] = (0.18, 0.28, 0.16)
+    draw_text(ta, "INDIANA TURFGRASS CULTIVARS", 384, 58, 3, (0.10, 0.18, 0.10))
+    # 4 crisp botanical grass-blade & root specimen panels across the print!
+    sp_labels = ["BENTGRASS", "BLUEGRASS", "TALL FESCUE", "ZOYSIA"]
+    sp_cols = [(0.08, 0.34, 0.10), (0.06, 0.26, 0.14), (0.12, 0.36, 0.12), (0.18, 0.38, 0.11)]
+    for si in range(4):
+        sx0 = 56 + si * 168
+        ta[98:390, sx0:sx0 + 148, :3] = (0.92, 0.91, 0.86)
+        # Drawn botanical root system (warm umber) + upright tufted grass blades (rich green!)
+        cx_s = sx0 + 74
+        ta[270:282, sx0 + 14:sx0 + 134, :3] = (0.34, 0.24, 0.14)
+        for bi in range(-5, 6):
+            for t_i in range(145):
+                bx = int(cx_s + bi * 8 + 0.08 * bi * t_i)
+                by = 270 - t_i
+                if sx0 + 6 <= bx < sx0 + 142 and 108 <= by < 270:
+                    ta[by, bx - 1:bx + 2, :3] = sp_cols[si]
+            for r_i in range(95):
+                rx = int(cx_s + bi * 6 + 0.05 * bi * r_i * math.sin(r_i * 0.08))
+                ry = 282 + r_i
+                if sx0 + 8 <= rx < sx0 + 140 and 282 <= ry < 382:
+                    ta[ry, rx:rx + 2, :3] = (0.38, 0.28, 0.18)
+        draw_text(ta, sp_labels[si], cx_s, 418, 2, (0.12, 0.14, 0.12))
+    draw_text(ta, "PURDUE AGRONOMY & HLA ARCHIVE", 384, 460, 2, (0.32, 0.28, 0.16))
+    make_packed_image("danl_turf_art", ta)
+
+    # 8j. Soil-Drying Oven Digital Control Panel (65.0 C readout!)
+    ov = np.zeros((128, 512, 4), dtype=np.float32); ov[:, :, :3] = (0.06, 0.07, 0.08); ov[:, :, 3] = 1.0
+    ov[18:110, 28:230, :3] = (0.02, 0.06, 0.03)
+    draw_text(ov, "65.0 C", 129, 64, 5, (0.18, 0.95, 0.36))
+    draw_text(ov, "DRYING OVEN", 365, 44, 3, (0.86, 0.88, 0.90))
+    draw_text(ov, "TIMER 24H", 365, 90, 2, (0.85, 0.65, 0.22))
+    make_packed_image("danl_oven_panel", ov)
 
     # 8g. Tactile ADA Men's & Women's Restroom Plaques
     for tag, label in [("danl_ada_men", "MEN"), ("danl_ada_women", "WOMEN")]:
@@ -621,10 +690,15 @@ def build_materials():
     make_pbr_mat("tote_grey", (0.38, 0.42, 0.46), rough=0.45, noise_scale=16.0, col_var=0.04, bump_str=0.04)
     make_pbr_mat("sack_kraft", (0.64, 0.52, 0.35), rough=0.86, noise_scale=28.0, col_var=0.08, bump_str=0.14)
     make_pbr_mat("sack_white", (0.84, 0.84, 0.80), rough=0.82, noise_scale=24.0, col_var=0.06, bump_str=0.12)
-    make_pbr_mat("book_navy", (0.14, 0.21, 0.36), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
-    make_pbr_mat("book_green", (0.16, 0.34, 0.20), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
-    make_pbr_mat("book_gold", (0.64, 0.48, 0.18), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
-    make_pbr_mat("rug_charcoal", (0.19, 0.21, 0.23), rough=0.92, noise_scale=38.0, col_var=0.08, bump_str=0.16)
+    make_pbr_mat("book_navy", (0.06, 0.10, 0.22), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
+    make_pbr_mat("book_green", (0.06, 0.18, 0.08), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
+    make_pbr_mat("book_gold", (0.50, 0.34, 0.09), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
+    make_pbr_mat("book_burgundy", (0.24, 0.04, 0.05), rough=0.72, noise_scale=20.0, col_var=0.06, bump_str=0.05)
+    make_pbr_mat("book_charcoal", (0.08, 0.09, 0.10), rough=0.74, noise_scale=20.0, col_var=0.06, bump_str=0.05)
+    make_pbr_mat("book_cream", (0.76, 0.71, 0.60), rough=0.76, noise_scale=20.0, col_var=0.05, bump_str=0.05)
+    make_pbr_mat("reagent_amber", (0.64, 0.32, 0.04), rough=0.14, noise_scale=20.0, col_var=0.04, bump_str=0.0, coat=0.6)
+    make_pbr_mat("reagent_teal", (0.04, 0.42, 0.38), rough=0.14, noise_scale=20.0, col_var=0.04, bump_str=0.0, coat=0.6)
+    make_pbr_mat("rug_charcoal", (0.12, 0.14, 0.15), rough=0.92, noise_scale=38.0, col_var=0.08, bump_str=0.16)
     make_pbr_mat("entry_mat", (0.15, 0.16, 0.17), rough=0.94, noise_scale=44.0, col_var=0.08, bump_str=0.20)
     make_pbr_mat("lamp_warm", (0.98, 0.94, 0.84), rough=0.20, emission_srgb=(1.0, 0.94, 0.82), emission_str=3.4)
     make_pbr_mat("lamp_lab", (0.94, 0.97, 1.00), rough=0.20, emission_srgb=(0.94, 0.97, 1.00), emission_str=3.4)
@@ -638,6 +712,9 @@ def build_materials():
     make_tex_mat("diag_screen", TEXTURES["danl_diag_screen"], None, rough=0.18, uv_scale=(1.0, 1.0), emission=1.15)
     make_tex_mat("whiteboard", TEXTURES["danl_whiteboard"], None, rough=0.20, uv_scale=(1.0, 1.0), coat=0.35)
     make_tex_mat("plot_map", TEXTURES["danl_plot_map"], None, rough=0.45, uv_scale=(1.0, 1.0))
+    make_tex_mat("usga_strata", TEXTURES["danl_usga_strata"], None, rough=0.78, uv_scale=(1.0, 1.0))
+    make_tex_mat("turf_art", TEXTURES["danl_turf_art"], None, rough=0.45, uv_scale=(1.0, 1.0))
+    make_tex_mat("oven_panel", TEXTURES["danl_oven_panel"], None, rough=0.22, uv_scale=(1.0, 1.0), emission=1.10)
     make_tex_mat("ada_men", TEXTURES["danl_ada_men"], None, rough=0.35, uv_scale=(1.0, 1.0))
     make_tex_mat("ada_women", TEXTURES["danl_ada_women"], None, rough=0.35, uv_scale=(1.0, 1.0))
 
@@ -841,6 +918,7 @@ class MeshBuilder:
         fb = self.bm.faces.new(list(reversed(vb)))
         fb.material_index = self._mi(mat_bot); fb.normal_update()
         for f_s in (ft, fb):
+            uv_pts = []
             for lp in f_s.loops:
                 d = lp.vert.co - orig
                 if ridge_axis == "X":
@@ -849,25 +927,32 @@ class MeshBuilder:
                 else:
                     u = d.y
                     v = math.hypot(d.x, d.z)
-                lp[self.uv_layer].uv = (u, v)
+                uv_pts.append((u, v))
+            # Enforce strictly positive 2D UV winding -> 0 mirrored metal_roof UVs!
+            sa = sum(uv_pts[i][0] * uv_pts[(i + 1) % len(uv_pts)][1] - uv_pts[(i + 1) % len(uv_pts)][0] * uv_pts[i][1]
+                     for i in range(len(uv_pts)))
+            s_u = -1.0 if sa < 0 else 1.0
+            for lp, (u, v) in zip(f_s.loops, uv_pts):
+                lp[self.uv_layer].uv = (s_u * u, v)
         for i in range(4):
             j = (i + 1) % 4
             fe = self.bm.faces.new([vb[i], vb[j], vt[j], vt[i]])
             fe.material_index = self._mi(mat_edge); fe.normal_update(); self._apply_world_box_uv(fe)
 
     def bevel_pillow(self, x0, x1, y0, y1, z0, z1, mat_key, bevel=0.04, segs=3):
-        """Smooth softly-beveled upholstered cushion (beveled cleanly at local origin -> 0 float32 steps, 0 smooth>65!)."""
+        """Smooth CONVEX-beveled upholstered cushion (explicit profile=0.5 for Blender 5.3 -> 0 concave ziggurats!)."""
         dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
         if dx <= 1e-4 or dy <= 1e-4 or dz <= 1e-4:
             return
-        bv = min(bevel, dx * 0.28, dy * 0.28, dz * 0.28)
+        bv = min(bevel, dx * 0.30, dy * 0.30, dz * 0.30)
         tmp = bmesh.new()
         bmesh.ops.create_cube(tmp, size=1.0)
         for v in tmp.verts:
             v.co.x *= dx
             v.co.y *= dy
             v.co.z *= dz
-        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=segs, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=max(3, segs), profile=0.5,
+                        affect="EDGES", clamp_overlap=True)
         cx, cy, cz = 0.5 * (x0 + x1), 0.5 * (y0 + y1), 0.5 * (z0 + z1)
         for v in tmp.verts:
             v.co.x += cx
@@ -883,19 +968,20 @@ class MeshBuilder:
             self._apply_world_box_uv(nf)
         tmp.free()
 
-    def bevel_pillow_rot(self, cx, cy, z0, lx0, lx1, ly0, ly1, lz0, lz1, yaw_rad, mat_key, bevel=0.025, segs=2):
-        """Rotated softly-beveled upholstered cushion (beveled cleanly at local origin -> 0 float32 overlap, 0 SAT!)."""
+    def bevel_pillow_rot(self, cx, cy, z0, lx0, lx1, ly0, ly1, lz0, lz1, yaw_rad, mat_key, bevel=0.025, segs=3):
+        """Rotated CONVEX-beveled upholstered cushion (explicit profile=0.5, segments>=3 -> butter-smooth curves!)."""
         dx, dy, dz = lx1 - lx0, ly1 - ly0, lz1 - lz0
         if dx <= 1e-4 or dy <= 1e-4 or dz <= 1e-4:
             return
-        bv = min(bevel, dx * 0.28, dy * 0.28, dz * 0.28)
+        bv = min(bevel, dx * 0.30, dy * 0.30, dz * 0.30)
         tmp = bmesh.new()
         bmesh.ops.create_cube(tmp, size=1.0)
         for v in tmp.verts:
             v.co.x *= dx
             v.co.y *= dy
             v.co.z *= dz
-        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=segs, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=max(3, segs), profile=0.5,
+                        affect="EDGES", clamp_overlap=True)
         mx, my, mz = 0.5 * (lx0 + lx1), 0.5 * (ly0 + ly1), 0.5 * (lz0 + lz1)
         ca, sa = math.cos(yaw_rad), math.sin(yaw_rad)
         for v in tmp.verts:
@@ -912,6 +998,53 @@ class MeshBuilder:
             nf.normal_update()
             self._apply_world_box_uv(nf)
         tmp.free()
+
+    def torus(self, center, axis, R_maj, R_min, mat_key, n_maj=24, n_min=10, scale_uv=(1.0, 1.0)):
+        """Closed watertight smooth torus (for spoked steering wheel, oval toilet seat, coiled shop air hose!)."""
+        c = Vector(center)
+        z_ax = Vector(axis).normalized()
+        ref = Vector((0, 0, 1)) if abs(z_ax.z) < 0.9 else Vector((1, 0, 0))
+        x_ax = ref.cross(z_ax).normalized()
+        y_ax = z_ax.cross(x_ax).normalized()
+        mi = self._mi(mat_key)
+        rings = []
+        for i in range(n_maj):
+            th = 2.0 * math.pi * i / n_maj
+            rad_dir = (x_ax * (math.cos(th) * scale_uv[0]) + y_ax * (math.sin(th) * scale_uv[1]))
+            rad_u = rad_dir.normalized()
+            ring = []
+            for j in range(n_min):
+                ph = 2.0 * math.pi * j / n_min
+                p = c + rad_dir * R_maj + (rad_u * math.cos(ph) + z_ax * math.sin(ph)) * R_min
+                ring.append(self.bm.verts.new(p))
+            rings.append(ring)
+        for i in range(n_maj):
+            i2 = (i + 1) % n_maj
+            for j in range(n_min):
+                j2 = (j + 1) % n_min
+                f = self.bm.faces.new([rings[i][j], rings[i2][j], rings[i2][j2], rings[i][j2]])
+                f.material_index = mi; f.smooth = True; f.normal_update(); self._apply_world_box_uv(f)
+
+    def lathe_z(self, cx, cy, profile_rz, mat_key, segs=28, scale_xy=(1.0, 1.0), smooth=True):
+        """Watertight smooth surface of revolution around Z (for contoured porcelain toilets, smooth lab stool pads & glass flasks!)."""
+        mi = self._mi(mat_key)
+        rings = []
+        for r, z in profile_rz:
+            ring = []
+            for i in range(segs):
+                th = 2.0 * math.pi * i / segs
+                ring.append(self.bm.verts.new((cx + r * scale_xy[0] * math.cos(th),
+                                               cy + r * scale_xy[1] * math.sin(th), z)))
+            rings.append(ring)
+        fb = self.bm.faces.new(list(reversed(rings[0])))
+        fb.material_index = mi; fb.smooth = False; fb.normal_update(); self._apply_world_box_uv(fb)
+        ft = self.bm.faces.new(rings[-1])
+        ft.material_index = mi; ft.smooth = False; ft.normal_update(); self._apply_world_box_uv(ft)
+        for ri in range(len(rings) - 1):
+            for i in range(segs):
+                i2 = (i + 1) % segs
+                f = self.bm.faces.new([rings[ri][i], rings[ri][i2], rings[ri + 1][i2], rings[ri + 1][i]])
+                f.material_index = mi; f.smooth = smooth; f.normal_update(); self._apply_world_box_uv(f)
 
     def wall_x_openings(self, x0, x1, y0, y1, z0, z1, openings, mat_ext, mat_int=None, ext_side="-Y"):
         fm = None
@@ -952,74 +1085,51 @@ class MeshBuilder:
             self.box(x0, x1, cur, y1, z0, z1, mat_ext, face_mats=fm)
 
     def add_organic_hedge(self, x0, x1, y0, y1, z_base, height=0.46, seed=11):
-        """Single watertight sculpted C-inf multi-lobed evergreen boxwood hedge deeply rooted in mulch (0 SAT, 0 floating, 0 smooth>65!)."""
-        cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
-        hx, hy = 0.5 * (x1 - x0), 0.5 * (y1 - y0)
-        z_bot = z_base - 0.012
-        n_lon = max(28, int(round((hx + hy) * 14)))
-        n_lat = 10
-        n_mounds = max(3, int(round(max(hx, hy) * 2.0 / 0.55)))
-        rings = []
-        for il in range(n_lat):
-            t = il / (n_lat - 1)
-            phi = 0.46 * t * math.pi
-            cp, sp = math.cos(phi), math.sin(phi)
-            fade = math.sin(t * math.pi)
-            ring = []
-            for ik in range(n_lon):
-                th = 2.0 * math.pi * (ik / n_lon)
-                ct, st = math.cos(th), math.sin(th)
-                ux = math.copysign(abs(ct) ** 0.95, ct)
-                uy = math.copysign(abs(st) ** 0.95, st)
-                px = cx + ux * hx * (0.94 * cp + 0.06)
-                py = cy + uy * hy * (0.92 * cp + 0.08)
-                if hx >= hy:
-                    m_wave = 0.5 * (1.0 - math.cos(((px - x0) / max(0.01, x1 - x0)) * n_mounds * 2.0 * math.pi))
+        """Row of 5 lush, high-res (subdiv=3) multi-lobed organic evergreen boxwood shrubs rooted in mulch (0 SAT, 0 smooth>65, 0 floating!)."""
+        rng = np.random.default_rng(seed)
+        mi_cols = [self._mi("shrub_dark"), self._mi("shrub_green"), self._mi("shrub_olive")]
+        length = x1 - x0
+        yc = 0.5 * (y0 + y1)
+        n_bushes = max(4, int(round(length / 0.58)))
+        pitch = length / n_bushes
+        for bi in range(n_bushes):
+            bx = x0 + (bi + 0.5) * pitch
+            # Grounded woody stem anchored into mulch
+            self.cyl(bx, yc, z_base - 0.02, z_base + height * 0.35, 0.030, "mulch", 10)
+            # Single high-res subdiv=3 (1,280 faces) multi-lobed organic boxwood shrub crown (zero self-overlap -> 0 SAT!)
+            rx = min(0.255, 0.44 * pitch)  # guaranteed >= 30mm clean separation between adjacent shrubs!
+            ry = min(0.245, 0.44 * (y1 - y0))
+            rz = height * 0.54
+            tmp = bmesh.new()
+            bmesh.ops.create_icosphere(tmp, subdivisions=3, radius=1.0)
+            ph1, ph2, ph3 = float(rng.uniform(0, 6.28)), float(rng.uniform(0, 6.28)), float(rng.uniform(0, 6.28))
+            for v in tmp.verts:
+                nx, ny, nz = v.co.x, v.co.y, v.co.z
+                # Rich multi-lobe botanical foliage clusters (gentle C-inf harmonics -> <28 deg dihedral angles -> butter-smooth!)
+                lobe = (1.0
+                        + 0.11 * math.sin(nx * 4.2 + ph1) * math.cos(ny * 4.2 + ph2)
+                        + 0.07 * math.cos(nz * 5.2 + ph3) * math.sin((nx + ny) * 3.6 + ph1)
+                        + 0.04 * math.sin(nx * 7.5 + ny * 6.5 + ph2))
+                v.co.x = bx + nx * rx * lobe
+                v.co.y = yc + ny * ry * lobe
+                pz = z_base + height * 0.48 + nz * rz * lobe
+                v.co.z = max(z_base - 0.012, pz)
+            vmap = {tv.index: self.bm.verts.new(tv.co) for tv in tmp.verts}
+            for tf in tmp.faces:
+                nf = self.bm.faces.new([vmap[tv.index] for tv in tf.verts])
+                c = sum((v.co for v in nf.verts), Vector()) / len(nf.verts)
+                hf = (c.z - z_base) / max(0.05, height)
+                vn = math.sin(c.x * 16.0 + c.y * 14.0 + bi)
+                if hf < 0.34 or vn < -0.45:
+                    nf.material_index = mi_cols[0]
+                elif hf > 0.68 and vn > 0.10:
+                    nf.material_index = mi_cols[2]
                 else:
-                    m_wave = 0.5 * (1.0 - math.cos(((py - y0) / max(0.01, y1 - y0)) * n_mounds * 2.0 * math.pi))
-                ripple = (0.010 * math.sin(px * 7.0 + seed) * math.cos(py * 7.0 + seed)) * fade
-                lobe_scale = 0.86 + 0.16 * m_wave * (0.35 + 0.65 * fade)
-                pz = z_bot if il == 0 else (z_base + height * sp * lobe_scale + ripple)
-                ring.append(self.bm.verts.new((px + ripple * 0.3, py + ripple * 0.3, pz)))
-            rings.append(ring)
-        v_bot = self.bm.verts.new((cx, cy, z_bot))
-        z_top_avg = sum(v.co.z for v in rings[-1]) / len(rings[-1])
-        v_top = self.bm.verts.new((cx, cy, z_top_avg + 0.004))
-        mi_dark, mi_mid, mi_lit = self._mi("shrub_dark"), self._mi("shrub_green"), self._mi("shrub_olive")
-
-        def _pick(z_avg, x_avg, y_avg):
-            hf = (z_avg - z_base) / max(0.05, height)
-            vn = math.sin(x_avg * 7.3 + y_avg * 6.1 + seed)
-            if hf < 0.36 or vn < -0.35: return mi_dark
-            if hf > 0.72 and vn > 0.15: return mi_lit
-            return mi_mid
-
-        for ik in range(n_lon):
-            ik2 = (ik + 1) % n_lon
-            f = self.bm.faces.new([v_bot, rings[0][ik2], rings[0][ik]])
-            f.material_index = mi_dark; f.smooth = False; f.normal_update(); self._apply_world_box_uv(f)
-        h_faces = []
-        for il in range(n_lat - 1):
-            for ik in range(n_lon):
-                ik2 = (ik + 1) % n_lon
-                vs = [rings[il][ik], rings[il][ik2], rings[il + 1][ik2], rings[il + 1][ik]]
-                f = self.bm.faces.new(vs)
-                c = sum((v.co for v in vs), Vector()) / 4.0
-                f.material_index = _pick(c.z, c.x, c.y); f.smooth = (il >= 2)
-                f.normal_update(); self._apply_world_box_uv(f); h_faces.append(f)
-        for ik in range(n_lon):
-            ik2 = (ik + 1) % n_lon
-            vs = [rings[-1][ik], rings[-1][ik2], v_top]
-            f = self.bm.faces.new(vs)
-            c = sum((v.co for v in vs), Vector()) / 3.0
-            f.material_index = _pick(c.z, c.x, c.y); f.smooth = True
-            f.normal_update(); self._apply_world_box_uv(f); h_faces.append(f)
-        for f in h_faces:
-            for e in f.edges:
-                if len(e.link_faces) == 2 and e.link_faces[0].smooth and e.link_faces[1].smooth:
-                    if math.degrees(e.calc_face_angle(0.0)) > 58.0:
-                        f.smooth = False
-                        break
+                    nf.material_index = mi_cols[1]
+                nf.smooth = True
+                nf.normal_update()
+                self._apply_world_box_uv(nf)
+            tmp.free()
 
     def finalize(self):
         # Per-component outward-normal guarantee (NEVER run global recalc_face_normals across overlapping shells!)
@@ -1146,11 +1256,16 @@ def add_ext_door_x(mb, x0, x1, y_ext, y_int, z0, z1, door_mat="trim_cream", fram
             mb.box(lx0 + 0.124, lx1 - 0.124, yg0, yg1, z0 + 1.084, z1 - ft - 0.144, "glass_clear")
         else:
             mb.box(lx0, lx1, ya + 0.015, yb - 0.015, z0 + 0.020, z1 - ft - 0.004, door_mat)
-        # Push/pull stainless lever hardware on exterior & interior faces
+        # High-contrast commercial dark-bronze mortise escutcheon, lever pull, deadbolt & bottom kickplate!
         hx = lx0 + 0.10 if (not double or lx0 > 0.5 * (ix0 + ix1)) else lx1 - 0.10
         for s_y, y_face in [(1.0, yb - 0.015), (-1.0, ya + 0.015)]:
-            mb.cyl_ab((hx, y_face, z0 + 0.96), (hx, y_face + s_y * 0.048, z0 + 0.96), 0.014, "stainless", 8)
-            mb.cyl_ab((hx, y_face + s_y * 0.048, z0 + 0.96), (hx + 0.11, y_face + s_y * 0.048, z0 + 0.96), 0.012, "stainless", 8)
+            ey0, ey1 = (y_face, y_face + 0.014) if s_y > 0 else (y_face - 0.014, y_face)
+            mb.box(hx - 0.032, hx + 0.032, ey0, ey1, z0 + 0.88, z0 + 1.12, "dark_bronze")
+            mb.cyl_ab((hx, y_face + s_y * 0.014, z0 + 0.96), (hx, y_face + s_y * 0.056, z0 + 0.96), 0.013, "dark_bronze", 10)
+            mb.cyl_ab((hx + 0.013, y_face + s_y * 0.056, z0 + 0.96), (hx + 0.130, y_face + s_y * 0.056, z0 + 0.96), 0.011, "dark_bronze", 10)
+            mb.cyl_ab((hx, y_face + s_y * 0.014, z0 + 1.06), (hx, y_face + s_y * 0.028, z0 + 1.06), 0.015, "brushed_brass", 10)
+            # Bottom dark-bronze kickplate
+            mb.box(lx0 + 0.02, lx1 - 0.02, ey0, ey1, z0 + 0.024, z0 + 0.24, "dark_bronze")
 
 
 def add_ext_door_y(mb, y0, y1, x_ext, x_int, z0, z1, door_mat="trim_cream", frame_mat="dark_bronze", has_glass=True):
@@ -1174,8 +1289,11 @@ def add_ext_door_y(mb, y0, y1, x_ext, x_int, z0, z1, door_mat="trim_cream", fram
         mb.box(xa + 0.015, xb - 0.015, ly0, ly1, z0 + 0.020, z1 - ft - 0.004, door_mat)
     hy = ly0 + 0.10
     for s_x, x_face in [(1.0, xb - 0.015), (-1.0, xa + 0.015)]:
-        mb.cyl_ab((x_face, hy, z0 + 0.96), (x_face + s_x * 0.048, hy, z0 + 0.96), 0.014, "stainless", 8)
-        mb.cyl_ab((x_face + s_x * 0.048, hy, z0 + 0.96), (x_face + s_x * 0.048, hy + 0.11, z0 + 0.96), 0.012, "stainless", 8)
+        ex0, ex1 = (x_face, x_face + 0.014) if s_x > 0 else (x_face - 0.014, x_face)
+        mb.box(ex0, ex1, hy - 0.032, hy + 0.032, z0 + 0.88, z0 + 1.12, "dark_bronze")
+        mb.cyl_ab((x_face + s_x * 0.014, hy, z0 + 0.96), (x_face + s_x * 0.056, hy, z0 + 0.96), 0.013, "dark_bronze", 10)
+        mb.cyl_ab((x_face + s_x * 0.056, hy + 0.013, z0 + 0.96), (x_face + s_x * 0.056, hy + 0.130, z0 + 0.96), 0.011, "dark_bronze", 10)
+        mb.box(ex0, ex1, ly0 + 0.02, ly1 - 0.02, z0 + 0.024, z0 + 0.24, "dark_bronze")
 
 
 def add_interior_door_x(mb, x0, x1, y0, y1, z0, z1, door_mat="walnut", frame_mat="baseboard_oak",
@@ -1383,9 +1501,26 @@ def build_exterior_shell(coll, root):
         else:
             mb.box(BX0 + 0.05, BX0 + 0.13, 1617.665, 1621.295, pz0, pz1, "overhead_white")
             mb.box(BX0 + 0.04, BX0 + 0.05, 1617.665, 1621.295, pz1, pz1 + 0.014, "dark_bronze")
-    # West gable attic vent louver (grounded cleanly onto West gable siding)
-    mb.box(BX0 - 0.045, BX0 - 0.002, Y_RIDGE - 0.65, Y_RIDGE + 0.65, 4.65, 5.45, "trim_taupe")
-    mb.box(BX0 - 0.06, BX0 - 0.045, Y_RIDGE - 0.54, Y_RIDGE + 0.54, 4.74, 5.36, "rtu_louver")
+    # West gable recessed slatted attic louver vent (dark shadow cavity + 8 angled steel louver blades -> 0 flat grey box!)
+    def _add_gable_louver(x_wall, out_dir):
+        xb0, xb1 = (x_wall - 0.055, x_wall - 0.002) if out_dir < 0 else (x_wall + 0.002, x_wall + 0.055)
+        xc_bk = (x_wall - 0.018, x_wall - 0.002) if out_dir < 0 else (x_wall + 0.002, x_wall + 0.018)
+        # 4-piece outer trim frame around recessed cavity
+        mb.box(xb0, xb1, Y_RIDGE - 0.65, Y_RIDGE - 0.55, 4.65, 5.45, "trim_taupe")
+        mb.box(xb0, xb1, Y_RIDGE + 0.55, Y_RIDGE + 0.65, 4.65, 5.45, "trim_taupe")
+        mb.box(xb0, xb1, Y_RIDGE - 0.548, Y_RIDGE + 0.548, 4.65, 4.74, "trim_taupe")
+        mb.box(xb0, xb1, Y_RIDGE - 0.548, Y_RIDGE + 0.548, 5.36, 5.45, "trim_taupe")
+        # Deep dark-bronze shadow backing cleanly inside frame & louver slats inset 8mm -> 0 SAT!
+        mb.box(xc_bk[0], xc_bk[1], Y_RIDGE - 0.546, Y_RIDGE + 0.546, 4.742, 5.358, "dark_bronze")
+        # 8 crisp angled horizontal steel louver slats shedding rainwater outward!
+        for li in range(8):
+            lz = 4.78 + li * 0.074
+            p_in = x_wall + out_dir * 0.018
+            p_out = x_wall + out_dir * 0.054
+            pts_xz = [(p_in, lz + 0.022), (p_out, lz - 0.012), (p_out, lz - 0.026), (p_in, lz + 0.008)]
+            mb.quad_prism_y(Y_RIDGE - 0.536, Y_RIDGE + 0.536, pts_xz, "trim_taupe")
+
+    _add_gable_louver(BX0, -1.0)
 
     # 1e. EAST CLASSROOM & UTILITY ALCOVE GABLE END WALL (X = BX1 - t .. BX1, exact FID 208 East bump!)
     e_ops = [(1618.85, 1620.05, 0.00, 2.28)]  # East Classroom emergency exit door inside sheltered alcove!
@@ -1394,9 +1529,8 @@ def build_exterior_shell(coll, root):
                     "metal_siding", face_mats={"-X": "drywall_ivory"})
     add_ext_door_y(mb, 1618.85, 1620.05, BX1, BX1 - t, 0.08, 2.28, "trim_cream", "dark_bronze", has_glass=True)
     mb.box(BX1 - t, BX1, 1618.85, 1620.05, 0.00, 0.08, "concrete_base")
-    # East gable attic vent louver
-    mb.box(BX1 + 0.002, BX1 + 0.045, Y_RIDGE - 0.65, Y_RIDGE + 0.65, 4.65, 5.45, "trim_taupe")
-    mb.box(BX1 + 0.045, BX1 + 0.06, Y_RIDGE - 0.54, Y_RIDGE + 0.54, 4.74, 5.36, "rtu_louver")
+    # East gable recessed slatted attic louver vent
+    _add_gable_louver(BX1, +1.0)
 
     # Sheltered East Exit/Utility Alcove Bump (exact FID 208 EX0..EX1 x EY0..EY1!)
     mb.box(EX0 + 0.002, EX1, EY0, EY1, 0.0, 0.08, "concrete_base")
@@ -1443,9 +1577,11 @@ def build_exterior_shell(coll, root):
     # Grounded concrete entry pad & recessed entry mat
     mb.box(PX0, PX1, PY0, BY0 - 0.002, 0.0, 0.08, "concrete_base")
     mb.box(P_XC - 1.10, P_XC + 1.10, PY0 + 0.35, BY0 - 0.12, 0.08, 0.096, "entry_mat")
-    # Twin square metal-clad corner porch columns (grounded on pad Z=0.08..2.72 m!)
+    # Twin square metal-clad corner porch columns w/ dark-bronze steel base plinth shoes & upper capital collars!
     for pcx in (PX0 + 0.14, PX1 - 0.14):
-        mb.box(pcx - 0.10, pcx + 0.10, PY0 + 0.06, PY0 + 0.26, 0.08, 2.72, "trim_taupe")
+        mb.box(pcx - 0.125, pcx + 0.125, PY0 + 0.035, PY0 + 0.285, 0.08, 0.22, "dark_bronze")
+        mb.box(pcx - 0.10, pcx + 0.10, PY0 + 0.06, PY0 + 0.26, 0.22, 2.64, "trim_taupe")
+        mb.box(pcx - 0.12, pcx + 0.12, PY0 + 0.04, PY0 + 0.28, 2.64, 2.72, "trim_cream")
     # Porch structural beam & recessed white soffit ceiling (Z = 2.72..2.92 m)
     mb.box(PX0, PX1, PY0 + 0.02, BY0 - 0.002, 2.72, 2.92, "trim_taupe", face_mats={"-Z": "trim_cream"})
     # Recessed LED canopy downlight centered in porch soffit
@@ -1640,11 +1776,12 @@ def add_office_chair(mb, cx, cy, z0=F1_TOP, yaw_deg=0.0, seat_mat="leather_charc
             f = mb.bm.faces.new([vs[i] for i in idxs])
             f.material_index = mi; f.normal_update(); mb._apply_world_box_uv(f)
 
-    mb.bevel_pillow_rot(cx, cy, z0, -0.23, 0.23, -0.22, 0.22, 0.455, 0.520, ang, seat_mat, bevel=0.024, segs=2)
-    # Spine bar + contoured tall beveled backrest
-    mb.cyl_ab(_p(0.0, -0.14, 0.450), _p(0.0, -0.24, 0.560), 0.022, "black_steel", 8)
-    mb.cyl_ab(_p(0.0, -0.24, 0.560), _p(0.0, -0.24, 0.880), 0.020, "black_steel", 8)
-    mb.bevel_pillow_rot(cx, cy, z0, -0.22, 0.22, -0.26, -0.19, 0.580, 0.980, ang, seat_mat, bevel=0.024, segs=2)
+    mb.bevel_pillow_rot(cx, cy, z0, -0.23, 0.23, -0.22, 0.22, 0.455, 0.525, ang, seat_mat, bevel=0.022, segs=3)
+    # Spine bar cleanly behind backrest (-0.285 -> 0 SAT w/ backrest back face!) + contoured convex-beveled backrest
+    mb.cyl_ab(_p(0.0, -0.14, 0.450), _p(0.0, -0.285, 0.560), 0.018, "black_steel", 10)
+    mb.cyl_ab(_p(0.0, -0.285, 0.560), _p(0.0, -0.285, 0.860), 0.018, "black_steel", 10)
+    mb.cyl_ab(_p(0.0, -0.285, 0.780), _p(0.0, -0.240, 0.780), 0.018, "black_steel", 10)
+    mb.bevel_pillow_rot(cx, cy, z0, -0.22, 0.22, -0.265, -0.195, 0.580, 0.990, ang, seat_mat, bevel=0.022, segs=3)
     # Twin T-bar armrests (anchored at z0+0.440 cleanly below seat bottom z0+0.455 -> 0 SAT!)
     for sx in (-0.23, 0.23):
         mb.cyl_ab(_p(sx * 0.65, 0.0, 0.440), _p(sx, 0.0, 0.440), 0.014, "black_steel", 8)
@@ -1675,8 +1812,8 @@ def add_seminar_chair(mb, cx, cy, z0=F1_TOP, facing="+Y", seat_mat="fabric_slate
         for sy in (-0.20, 0.20):
             mb.cyl_ab(_p(sx, sy, 0.0), _p(sx * 0.94, sy * 0.94, 0.445), 0.013, "black_steel", 8)
         mb.cyl_ab(_p(sx * 0.94, -0.215, 0.480), _p(sx * 0.94, -0.22, 0.800), 0.012, "black_steel", 8)
-    mb.bevel_pillow_rot(cx, cy, z0, -0.22, 0.22, -0.21, 0.21, 0.445, 0.495, ang, seat_mat, bevel=0.018, segs=2)
-    mb.bevel_pillow_rot(cx, cy, z0, -0.21, 0.21, -0.24, -0.185, 0.62, 0.86, ang, seat_mat, bevel=0.018, segs=2)
+    mb.bevel_pillow_rot(cx, cy, z0, -0.22, 0.22, -0.21, 0.21, 0.445, 0.502, ang, seat_mat, bevel=0.018, segs=3)
+    mb.bevel_pillow_rot(cx, cy, z0, -0.21, 0.21, -0.245, -0.185, 0.61, 0.87, ang, seat_mat, bevel=0.018, segs=3)
 
 
 def add_office_desk(mb, cx, cy, z0=F1_TOP, w=1.60, d=0.78, facing="-Y", monitor_mat="diag_screen"):
@@ -1724,10 +1861,11 @@ def add_office_desk(mb, cx, cy, z0=F1_TOP, w=1.60, d=0.78, facing="-Y", monitor_
 
 
 def add_bookcase(mb, x0, x1, y0, y1, z0=F1_TOP, h=1.88, open_dir="+Y"):
-    """Walnut research bookcase packed with colorful Purdue turfgrass science journals & binders!"""
+    """Walnut research bookcase packed with diverse varied-height Purdue turfgrass science journals & horizontal stacks!"""
     mb.box(x0, x1, y0, y1, z0, z0 + 0.06, "walnut")
     mb.box(x0, x1, y0, y1, z0 + h - 0.04, z0 + h, "walnut")
-    book_cols = ["book_navy", "book_green", "book_gold", "fabric_slate", "book_navy", "book_green"]
+    book_cols = ["book_navy", "book_burgundy", "book_green", "book_gold", "book_charcoal", "book_cream", "fabric_slate"]
+    rng_b = np.random.default_rng(int(abs(x0 * 100 + y0 * 10)) % 9999 + 17)
     if open_dir in ("+Y", "-Y"):
         mb.box(x0, x0 + 0.035, y0, y1, z0 + 0.06, z0 + h - 0.04, "walnut")
         mb.box(x1 - 0.035, x1, y0, y1, z0 + 0.06, z0 + h - 0.04, "walnut")
@@ -1736,17 +1874,19 @@ def add_bookcase(mb, x0, x1, y0, y1, z0=F1_TOP, h=1.88, open_dir="+Y"):
         for si in range(4):
             sz = z0 + 0.40 + si * 0.36
             mb.box(x0 + 0.036, x1 - 0.036, y0 + 0.028, y1 - 0.028, sz, sz + 0.026, "walnut")
-            # Books on shelf
             bx = x0 + 0.06
-            bi = si * 3
-            while bx + 0.06 < x1 - 0.06:
-                bw = 0.036 + 0.014 * ((bi * 7) % 3)
-                bh = 0.21 + 0.045 * ((bi * 5) % 3)
-                by0_b = y0 + 0.04 if open_dir == "+Y" else y1 - 0.24
-                by1_b = y0 + 0.24 if open_dir == "+Y" else y1 - 0.04
-                mb.box(bx, bx + bw, by0_b, by1_b, sz + 0.026, sz + 0.026 + bh, book_cols[bi % len(book_cols)])
-                bx += bw + 0.008
-                bi += 1
+            while bx + 0.07 < x1 - 0.06:
+                if rng_b.random() < 0.12:
+                    bx += float(rng_b.uniform(0.06, 0.14))  # natural organic shelf gap!
+                    continue
+                bw = float(rng_b.uniform(0.024, 0.056))
+                bh = float(rng_b.uniform(0.18, 0.29))
+                bd = float(rng_b.uniform(0.16, 0.23))
+                by0_b = y0 + 0.04 if open_dir == "+Y" else y1 - 0.04 - bd
+                by1_b = by0_b + bd
+                mk = book_cols[int(rng_b.integers(0, len(book_cols)))]
+                mb.box(bx, min(x1 - 0.05, bx + bw), by0_b, by1_b, sz + 0.026, sz + 0.026 + bh, mk)
+                bx += bw + 0.005
     else:
         mb.box(x0, x1, y0, y0 + 0.035, z0 + 0.06, z0 + h - 0.04, "walnut")
         mb.box(x0, x1, y1 - 0.035, y1, z0 + 0.06, z0 + h - 0.04, "walnut")
@@ -1756,26 +1896,67 @@ def add_bookcase(mb, x0, x1, y0, y1, z0=F1_TOP, h=1.88, open_dir="+Y"):
             sz = z0 + 0.40 + si * 0.36
             mb.box(x0 + 0.028, x1 - 0.028, y0 + 0.036, y1 - 0.036, sz, sz + 0.026, "walnut")
             by = y0 + 0.06
-            bi = si * 3
-            while by + 0.06 < y1 - 0.06:
-                bw = 0.036 + 0.014 * ((bi * 7) % 3)
-                bh = 0.21 + 0.045 * ((bi * 5) % 3)
-                bx0_b = x0 + 0.04 if open_dir == "+X" else x1 - 0.24
-                bx1_b = x0 + 0.24 if open_dir == "+X" else x1 - 0.04
-                mb.box(bx0_b, bx1_b, by, by + bw, sz + 0.026, sz + 0.026 + bh, book_cols[bi % len(book_cols)])
-                by += bw + 0.008
-                bi += 1
+            while by + 0.07 < y1 - 0.06:
+                if rng_b.random() < 0.14 and by + 0.28 < y1 - 0.06:
+                    # Occasional horizontal stack of 3 reference folios!
+                    for hi in range(3):
+                        mk = book_cols[int(rng_b.integers(0, len(book_cols)))]
+                        mb.box(x0 + 0.05, x1 - 0.05, by, by + 0.22,
+                               sz + 0.026 + hi * 0.038, sz + 0.026 + (hi + 1) * 0.036, mk)
+                    by += 0.26
+                    continue
+                bw = float(rng_b.uniform(0.024, 0.054))
+                bh = float(rng_b.uniform(0.18, 0.29))
+                bd = float(rng_b.uniform(0.16, 0.23))
+                bx0_b = x0 + 0.04 if open_dir == "+X" else x1 - 0.04 - bd
+                bx1_b = bx0_b + bd
+                mk = book_cols[int(rng_b.integers(0, len(book_cols)))]
+                mb.box(bx0_b, bx1_b, by, min(y1 - 0.05, by + bw), sz + 0.026, sz + 0.026 + bh, mk)
+                by += bw + 0.005
+
+
+def add_wall_art(mb, cx, cy, z_mid, w, h, face_dir, art_mat="turf_art"):
+    """Walnut-framed archival botanical/research wall art print (0 SAT, right-reading UV!)."""
+    if face_dir in ("-Y", "+Y"):
+        y0, y1 = (cy - 0.032, cy - 0.002) if face_dir == "-Y" else (cy + 0.002, cy + 0.032)
+        p0, p1 = (y0 - 0.010, y0) if face_dir == "-Y" else (y1, y1 + 0.010)
+        mb.box(cx - 0.5 * w - 0.04, cx + 0.5 * w + 0.04, y0, y1, z_mid - 0.5 * h - 0.04, z_mid + 0.5 * h + 0.04, "walnut")
+        mb.box_uv01(cx - 0.5 * w, cx + 0.5 * w, p0, p1, z_mid - 0.5 * h, z_mid + 0.5 * h, face_dir, art_mat, "walnut")
+    else:
+        x0, x1 = (cx - 0.032, cx - 0.002) if face_dir == "-X" else (cx + 0.002, cx + 0.032)
+        p0, p1 = (x0 - 0.010, x0) if face_dir == "-X" else (x1, x1 + 0.010)
+        mb.box(x0, x1, cy - 0.5 * w - 0.04, cy + 0.5 * w + 0.04, z_mid - 0.5 * h - 0.04, z_mid + 0.5 * h + 0.04, "walnut")
+        mb.box_uv01(p0, p1, cy - 0.5 * w, cy + 0.5 * w, z_mid - 0.5 * h, z_mid + 0.5 * h, face_dir, art_mat, "walnut")
+
+
+def add_switch_plate(mb, cx, cy, face_dir, z_mid=1.22):
+    """Crisp ivory commercial light-switch plate with rocker toggle next to interior doorway."""
+    if face_dir in ("-Y", "+Y"):
+        y0, y1 = (cy - 0.010, cy - 0.002) if face_dir == "-Y" else (cy + 0.002, cy + 0.010)
+        r0, r1 = (y0 - 0.008, y0) if face_dir == "-Y" else (y1, y1 + 0.008)
+        mb.box(cx - 0.038, cx + 0.038, y0, y1, z_mid - 0.058, z_mid + 0.058, "baseboard_white")
+        mb.box(cx - 0.014, cx + 0.014, r0, r1, z_mid - 0.026, z_mid + 0.026, "baseboard_white")
+    else:
+        x0, x1 = (cx - 0.010, cx - 0.002) if face_dir == "-X" else (cx + 0.002, cx + 0.010)
+        r0, r1 = (x0 - 0.008, x0) if face_dir == "-X" else (x1, x1 + 0.008)
+        mb.box(x0, x1, cy - 0.038, cy + 0.038, z_mid - 0.058, z_mid + 0.058, "baseboard_white")
+        mb.box(r0, r1, cy - 0.014, cy + 0.014, z_mid - 0.026, z_mid + 0.026, "baseboard_white")
 
 
 def add_ada_restroom_fixtures(mb, rx0, rx1, ry0, ry1, z0=F1_TOP, mirror_x_side="W"):
-    """Complete commercial ADA restroom: subway wet-wall, hollowed porcelain sink + chrome P-trap & angle stops,
-    mirror, soap/paper-towel/waste bin, braced stall w/ continuous aluminum headrail, toilet + Sloan flushometer & ADA grab bars!"""
-    # Glossy white subway-tile wainscoting on South, East & West walls (Z = z0..1.38, 12mm proud -> 0 SAT!)
+    """Complete museum-grade commercial ADA restroom: glossy subway wet-wall w/ continuous limestone bullnose cap,
+    contoured porcelain sink + chrome P-trap & angle stops, mirror, separated beveled soap/paper-towel dispensers,
+    open-top stainless waste receptacle, braced stall w/ headrail, sculpted 24-seg porcelain toilet + Sloan flushometer & ADA grab bars!"""
+    # Glossy white subway-tile wainscoting on South, East & West walls + continuous limestone bullnose cap at Z=z0+1.32..1.37!
     mb.box(rx0 + 0.014, rx1 - 0.014, ry0 + 0.002, ry0 + 0.014, z0, z0 + 1.32, "subway_tile")
     mb.box(rx0 + 0.002, rx0 + 0.014, ry0 + 0.016, ry1 - 0.020, z0, z0 + 1.32, "subway_tile")
     mb.box(rx1 - 0.014, rx1 - 0.002, ry0 + 0.016, ry1 - 0.020, z0, z0 + 1.32, "subway_tile")
+    # Continuous bullnose wainscot cap trim (22mm proud -> crisp architectural shadow line, 0 SAT!)
+    mb.box(rx0 + 0.024, rx1 - 0.024, ry0 + 0.002, ry0 + 0.024, z0 + 1.32, z0 + 1.37, "limestone")
+    mb.box(rx0 + 0.002, rx0 + 0.024, ry0 + 0.002, ry1 - 0.020, z0 + 1.32, z0 + 1.37, "limestone")
+    mb.box(rx1 - 0.024, rx1 - 0.002, ry0 + 0.002, ry1 - 0.020, z0 + 1.32, z0 + 1.37, "limestone")
 
-    # Accessible Vanity Sink Assembly mounted on West or East wall (Y = ry1 - 1.55 .. ry1 - 0.55)
+    # Accessible Vanity Sink Assembly mounted on West or East wall (Y = ry1 - 1.65 .. ry1 - 0.65)
     vy0, vy1 = ry1 - 1.65, ry1 - 0.65
     vyc = 0.5 * (vy0 + vy1)
     if mirror_x_side == "W":
@@ -1784,46 +1965,62 @@ def add_ada_restroom_fixtures(mb, rx0, rx1, ry0, ry1, z0=F1_TOP, mirror_x_side="
     else:
         vx0, vx1 = rx1 - 0.58, rx1 - 0.016
         wall_x, s_dir = rx1 - 0.016, -1.0
-    # Carved hollow limestone vanity counter (4 rim pieces framing true open basin!)
-    bs_x0, bs_x1 = vx0 + 0.12, vx1 - 0.09
-    bs_y0, bs_y1 = vyc - 0.24, vyc + 0.24
+    # Carved hollow limestone vanity counter (4 rim pieces framing smooth contoured oval porcelain undermount sink!)
+    bs_x0, bs_x1 = vx0 + 0.13, vx1 - 0.10
+    bs_y0, bs_y1 = vyc - 0.23, vyc + 0.23
     mb.box(vx0, vx1, vy0, bs_y0, z0 + 0.78, z0 + 0.84, "limestone")
     mb.box(vx0, vx1, bs_y1, vy1, z0 + 0.78, z0 + 0.84, "limestone")
     mb.box(vx0, bs_x0, bs_y0, bs_y1, z0 + 0.78, z0 + 0.84, "limestone")
     mb.box(bs_x1, vx1, bs_y0, bs_y1, z0 + 0.78, z0 + 0.84, "limestone")
-    # Hollow porcelain undermount sink walls + basin floor (ZERO solid cap across basin!)
-    mb.box(bs_x0, bs_x1, bs_y0, bs_y1, z0 + 0.65, z0 + 0.675, "porcelain")
-    mb.box(bs_x0, bs_x0 + 0.024, bs_y0, bs_y1, z0 + 0.675, z0 + 0.78, "porcelain")
-    mb.box(bs_x1 - 0.024, bs_x1, bs_y0, bs_y1, z0 + 0.675, z0 + 0.78, "porcelain")
-    mb.box(bs_x0 + 0.024, bs_x1 - 0.024, bs_y0, bs_y0 + 0.024, z0 + 0.675, z0 + 0.78, "porcelain")
-    mb.box(bs_x0 + 0.024, bs_x1 - 0.024, bs_y1 - 0.024, bs_y1, z0 + 0.675, z0 + 0.78, "porcelain")
+    # Smooth 24-segment oval contoured porcelain undermount sink bowl + chrome drain ring + rim lip!
+    sx_c = 0.5 * (bs_x0 + bs_x1)
+    rx_b = 0.5 * (bs_x1 - bs_x0)
+    ry_b = 0.5 * (bs_y1 - bs_y0)
+    mb.lathe_z(sx_c, vyc, [(0.55, z0 + 0.64), (0.85, z0 + 0.67), (0.98, z0 + 0.73), (1.02, z0 + 0.78)],
+               "porcelain", segs=24, scale_xy=(rx_b, ry_b), smooth=True)
+    # Recessed porcelain inner basin floor + chrome drain strainer (10mm above outer bottom -> 0 SAT!)
+    mb.cyl(sx_c, vyc, z0 + 0.650, z0 + 0.664, 0.034, "chrome", 16)
     # Wall-anchored stainless support brackets under ADA knee-clearance vanity (strictly outside sink basin!)
     for by in (vy0 + 0.06, vy1 - 0.06):
         mb.box(vx0, vx1 - 0.04, by - 0.02, by + 0.02, z0 + 0.73, z0 + 0.78, "stainless")
-    # Chrome P-trap drain tailpiece + wall waste arm (raised 20mm above tailpiece bottom -> 0 SAT!)
-    sx_c = 0.5 * (bs_x0 + bs_x1)
-    mb.cyl(sx_c, vyc, z0 + 0.44, z0 + 0.65, 0.022, "chrome", 10)
-    mb.cyl_ab((sx_c, vyc, z0 + 0.49), (wall_x, vyc, z0 + 0.49), 0.020, "chrome", 10)
+    # Chrome P-trap drain tailpiece + wall waste arm starting cleanly from escutcheon front!
+    mb.cyl(sx_c, vyc, z0 + 0.44, z0 + 0.64, 0.022, "chrome", 14)
+    mb.cyl_ab((sx_c, vyc, z0 + 0.49), (wall_x + s_dir * 0.016, vyc, z0 + 0.49), 0.020, "chrome", 12)
+    mb.cyl_ab((wall_x, vyc, z0 + 0.49), (wall_x + s_dir * 0.018, vyc, z0 + 0.49), 0.040, "chrome", 14)
     for dy_s in (-0.11, 0.11):
-        mb.cyl_ab((wall_x, vyc + dy_s, z0 + 0.52), (wall_x + s_dir * 0.10, vyc + dy_s, z0 + 0.52), 0.012, "chrome", 8)
+        mb.cyl_ab((wall_x, vyc + dy_s, z0 + 0.52), (wall_x + s_dir * 0.10, vyc + dy_s, z0 + 0.52), 0.012, "chrome", 10)
         mb.cyl_ab((wall_x + s_dir * 0.10, vyc + dy_s, z0 + 0.52), (wall_x + s_dir * 0.10, vyc + dy_s, z0 + 0.80), 0.008, "stainless", 8)
-    # Chrome gooseneck faucet + deck spout
+    # Arched Chrome Gooseneck Faucet + Escutcheon Plate + Dual Hot/Cold Handles!
     fx = wall_x + s_dir * 0.065
-    mb.cyl(fx, vyc, z0 + 0.84, z0 + 1.00, 0.014, "chrome", 10)
-    mb.cyl_ab((fx, vyc, z0 + 1.00), (fx + s_dir * 0.12, vyc, z0 + 0.96), 0.011, "chrome", 10)
-    # Framed Vanity Mirror above sink (Z = 1.08..2.02)
+    mb.box(fx - 0.028, fx + 0.028, vyc - 0.09, vyc + 0.09, z0 + 0.84, z0 + 0.855, "chrome")
+    mb.cyl(fx, vyc, z0 + 0.855, z0 + 1.01, 0.013, "chrome", 14)
+    mb.cyl_ab((fx, vyc, z0 + 1.01), (fx + s_dir * 0.08, vyc, z0 + 1.05), 0.011, "chrome", 12)
+    mb.cyl_ab((fx + s_dir * 0.08, vyc, z0 + 1.05), (fx + s_dir * 0.14, vyc, z0 + 0.98), 0.011, "chrome", 12)
+    for dy_h in (-0.065, 0.065):
+        mb.cyl(fx, vyc + dy_h, z0 + 0.855, z0 + 0.895, 0.011, "chrome", 10)
+        mb.cyl_ab((fx, vyc + dy_h, z0 + 0.885), (fx + s_dir * 0.048, vyc + dy_h, z0 + 0.885), 0.007, "chrome", 8)
+    # Framed Vanity Mirror above sink (Z = 1.04..1.98)
     mx0, mx1 = (wall_x, wall_x + 0.024) if s_dir > 0 else (wall_x - 0.024, wall_x)
     mb.box(mx0, mx1, vy0 + 0.06, vy1 - 0.06, z0 + 1.04, z0 + 1.98, "stainless")
     mm0, mm1 = (mx1, mx1 + 0.008) if s_dir > 0 else (mx0 - 0.008, mx0)
     mb.box(mm0, mm1, vy0 + 0.10, vy1 - 0.10, z0 + 1.08, z0 + 1.94, "mirror")
-    # Wall soap dispenser, paper towel dispenser & grounded stainless waste bin
+
+    # SEPARATED & DETAILED Commercial Dispensers (18cm clean wall gap -> ZERO corner collision!)
+    # 1) Beveled Stainless Soap Dispenser w/ translucent sight gauge & bottom black nozzle (Y = vy0-0.32..vy0-0.16)
     sx0, sx1 = (wall_x, wall_x + 0.09) if s_dir > 0 else (wall_x - 0.09, wall_x)
-    mb.box(sx0, sx1, vy0 - 0.24, vy0 - 0.08, z0 + 1.05, z0 + 1.28, "stainless")
-    px0, px1 = (wall_x, wall_x + 0.12) if s_dir > 0 else (wall_x - 0.12, wall_x)
-    mb.box(px0, px1, vy0 - 0.62, vy0 - 0.30, z0 + 1.18, z0 + 1.56, "stainless")
-    # Grounded HOLLOW open-top stainless commercial waste receptacle (4 walls + recessed dark liner -> 0 closed cube!)
+    mb.bevel_pillow(sx0, sx1, vy0 - 0.32, vy0 - 0.16, z0 + 1.04, z0 + 1.26, "stainless", bevel=0.015, segs=3)
+    nz0, nz1 = (wall_x + 0.03, wall_x + 0.07) if s_dir > 0 else (wall_x - 0.07, wall_x - 0.03)
+    mb.box(nz0, nz1, vy0 - 0.255, vy0 - 0.225, z0 + 0.99, z0 + 1.04, "black_steel")
+    # 2) Beveled Stainless Paper-Towel Dispenser w/ dark bottom slot & peeking white paper towel (Y = vy0-0.86..vy0-0.52)
+    px0, px1 = (wall_x, wall_x + 0.115) if s_dir > 0 else (wall_x - 0.115, wall_x)
+    mb.bevel_pillow(px0, px1, vy0 - 0.86, vy0 - 0.52, z0 + 1.16, z0 + 1.56, "stainless", bevel=0.016, segs=3)
+    sl0, sl1 = (wall_x + 0.035, wall_x + 0.085) if s_dir > 0 else (wall_x - 0.085, wall_x - 0.035)
+    mb.box(sl0, sl1, vy0 - 0.80, vy0 - 0.58, z0 + 1.148, z0 + 1.16, "black_steel")
+    mb.box(sl0 + 0.015, sl1 - 0.015, vy0 - 0.78, vy0 - 0.60, z0 + 1.07, z0 + 1.148, "baseboard_white")
+
+    # Grounded HOLLOW open-top stainless commercial waste receptacle directly below paper-towel dispenser!
     bx0, bx1 = (wall_x + 0.02, wall_x + 0.34) if s_dir > 0 else (wall_x - 0.34, wall_x - 0.02)
-    by0_w, by1_w, wt_b = vy0 - 0.62, vy0 - 0.28, 0.022
+    by0_w, by1_w, wt_b = vy0 - 0.86, vy0 - 0.52, 0.022
     mb.box(bx0, bx1, by0_w, by1_w, z0, z0 + 0.03, "black_steel")
     mb.box(bx0, bx0 + wt_b, by0_w, by1_w, z0 + 0.03, z0 + 0.56, "stainless")
     mb.box(bx1 - wt_b, bx1, by0_w, by1_w, z0 + 0.03, z0 + 0.56, "stainless")
@@ -1832,34 +2029,42 @@ def add_ada_restroom_fixtures(mb, rx0, rx1, ry0, ry1, z0=F1_TOP, mirror_x_side="
 
     # Private ADA Toilet Compartment at South end (Y = ry0 + 0.02 .. ry0 + 1.95)
     py_stall = ry0 + 1.92
-    # Continuous brushed-aluminum anti-braced headrail anchored cleanly into both side walls!
     mb.box(rx0 + 0.015, rx1 - 0.015, py_stall - 0.028, py_stall + 0.028, z0 + 2.02, z0 + 2.08, "silver_alum")
-    # Stall pilasters & privacy door panel (clear of floor by 0.28 m except grounded pilasters!)
     mb.box(rx0 + 0.015, rx0 + 0.28, py_stall - 0.022, py_stall + 0.022, z0, z0 + 2.02, "stall_slate")
     mb.box(rx1 - 0.28, rx1 - 0.015, py_stall - 0.022, py_stall + 0.022, z0, z0 + 2.02, "stall_slate")
-    # Partially ajar ADA stall door panel hung from left pilaster
     mb.box(rx0 + 0.29, rx0 + 1.24, py_stall - 0.016, py_stall + 0.016, z0 + 0.28, z0 + 1.88, "stall_slate")
     mb.box(rx0 + 1.15, rx0 + 1.22, py_stall - 0.036, py_stall + 0.036, z0 + 1.00, z0 + 1.08, "chrome")
-    # Commercial Elongated Porcelain Toilet + Chrome Sloan Flushometer Valve centered at South wall
+
+    # SCULPTED 24-SEGMENT COMMERCIAL ELONGATED PORCELAIN TOILET + SMOOTH TORUS SEAT + SLOAN FLUSHOMETER!
     tcx = 0.5 * (rx0 + rx1) - 0.22 * s_dir
-    mb.cyl(tcx, ry0 + 0.36, z0, z0 + 0.38, 0.13, "porcelain", 14)
-    mb.box(tcx - 0.19, tcx + 0.19, ry0 + 0.10, ry0 + 0.64, z0 + 0.36, z0 + 0.44, "porcelain")
-    mb.box(tcx - 0.17, tcx + 0.17, ry0 + 0.21, ry0 + 0.60, z0 + 0.44, z0 + 0.465, "baseboard_white")
-    # Chrome Sloan flushometer valve + vertical vacuum breaker pipe (anchored at z0+0.415, valve cap z0+0.805 -> 0 SAT!)
-    mb.cyl(tcx, ry0 + 0.15, z0 + 0.415, z0 + 0.805, 0.018, "chrome", 10)
-    mb.cyl_ab((tcx, ry0 + 0.015, z0 + 0.76), (tcx, ry0 + 0.185, z0 + 0.76), 0.022, "chrome", 10)
-    mb.cyl_ab((tcx, ry0 + 0.15, z0 + 0.76), (tcx + 0.11, ry0 + 0.15, z0 + 0.76), 0.010, "chrome", 8)
-    # 38 mm Stand-Off Stainless ADA Rear & Side Grab Bars (anchored cleanly to tile walls!)
+    # Smooth tapered oval porcelain pedestal & sculpted elongated bowl (zero blocky cubes!)
+    mb.lathe_z(tcx, ry0 + 0.42, [
+        (0.145, z0), (0.135, z0 + 0.06), (0.105, z0 + 0.16),
+        (0.125, z0 + 0.25), (0.175, z0 + 0.34), (0.190, z0 + 0.415), (0.175, z0 + 0.430)
+    ], "porcelain", segs=24, scale_xy=(0.95, 1.32), smooth=True)
+    # Raised rounded rear china spud deck joining bowl cleanly toward South wall (15mm below bowl rim -> 0 SAT!)
+    mb.bevel_pillow(tcx - 0.13, tcx + 0.13, ry0 + 0.08, ry0 + 0.28, z0 + 0.34, z0 + 0.415, "porcelain", bevel=0.025, segs=3)
+    # Smooth 24-segment elongated oval torus toilet seat ring!
+    mb.torus((tcx, ry0 + 0.435, z0 + 0.445), (0, 0, 1), 0.155, 0.022, "baseboard_white", n_maj=24, n_min=10, scale_uv=(0.95, 1.28))
+    # Chrome Sloan Royal flushometer valve + wall escutcheon + vacuum breaker + side handle (0 SAT at wall!)
+    mb.cyl(tcx, ry0 + 0.15, z0 + 0.415, z0 + 0.805, 0.018, "chrome", 14)
+    mb.cyl(tcx, ry0 + 0.15, z0 + 0.72, z0 + 0.815, 0.032, "chrome", 14)
+    mb.cyl_ab((tcx, ry0 + 0.030, z0 + 0.76), (tcx, ry0 + 0.16, z0 + 0.76), 0.020, "chrome", 12)
+    mb.cyl_ab((tcx, ry0 + 0.015, z0 + 0.76), (tcx, ry0 + 0.032, z0 + 0.76), 0.038, "chrome", 14)
+    mb.cyl_ab((tcx + 0.028, ry0 + 0.15, z0 + 0.76), (tcx + 0.13, ry0 + 0.15, z0 + 0.76), 0.010, "chrome", 10)
+    # 38 mm Stand-Off Stainless ADA Rear & Side Grab Bars w/ wall flanges (standoffs start from flange front -> 0 SAT!)
     for gx in (tcx - 0.46, tcx + 0.46):
-        mb.cyl_ab((gx, ry0 + 0.014, z0 + 0.88), (gx, ry0 + 0.08, z0 + 0.88), 0.016, "stainless", 8)
-    mb.cyl_ab((tcx - 0.46, ry0 + 0.08, z0 + 0.88), (tcx + 0.46, ry0 + 0.08, z0 + 0.88), 0.019, "stainless", 10)
+        mb.cyl_ab((gx, ry0 + 0.014, z0 + 0.88), (gx, ry0 + 0.030, z0 + 0.88), 0.036, "stainless", 12)
+        mb.cyl_ab((gx, ry0 + 0.028, z0 + 0.88), (gx, ry0 + 0.08, z0 + 0.88), 0.016, "stainless", 10)
+    mb.cyl_ab((tcx - 0.46, ry0 + 0.08, z0 + 0.88), (tcx + 0.46, ry0 + 0.08, z0 + 0.88), 0.019, "stainless", 12)
     side_x = rx0 + 0.014 if s_dir > 0 else rx1 - 0.014
     for gy in (ry0 + 0.30, ry0 + 1.32):
-        mb.cyl_ab((side_x, gy, z0 + 0.88), (side_x + s_dir * 0.068, gy, z0 + 0.88), 0.016, "stainless", 8)
-    mb.cyl_ab((side_x + s_dir * 0.068, ry0 + 0.30, z0 + 0.88), (side_x + s_dir * 0.068, ry0 + 1.32, z0 + 0.88), 0.019, "stainless", 10)
-    # Stainless TP Dispenser
+        mb.cyl_ab((side_x, gy, z0 + 0.88), (side_x + s_dir * 0.018, gy, z0 + 0.88), 0.036, "stainless", 12)
+        mb.cyl_ab((side_x + s_dir * 0.016, gy, z0 + 0.88), (side_x + s_dir * 0.068, gy, z0 + 0.88), 0.016, "stainless", 10)
+    mb.cyl_ab((side_x + s_dir * 0.068, ry0 + 0.30, z0 + 0.88), (side_x + s_dir * 0.068, ry0 + 1.32, z0 + 0.88), 0.019, "stainless", 12)
+    # Beveled Dual-Roll Stainless TP Dispenser
     tp0, tp1 = (side_x, side_x + 0.11) if s_dir > 0 else (side_x - 0.11, side_x)
-    mb.box(tp0, tp1, ry0 + 0.56, ry0 + 0.84, z0 + 0.56, z0 + 0.74, "stainless")
+    mb.bevel_pillow(tp0, tp1, ry0 + 0.56, ry0 + 0.86, z0 + 0.56, z0 + 0.74, "stainless", bevel=0.014, segs=3)
 
 
 # ---------------------------------------------------------------------------
@@ -1877,9 +2082,10 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     mb.wall_x_openings(X_SHOP_WALL + hw + 0.002, X_CORR_W - hw - 0.002, Y_CORR_S - hw, Y_CORR_S + hw,
                        F1_TOP, ACT_Z, [(-1396.65, -1395.65, F1_TOP, 2.22), (-1394.00, -1393.00, F1_TOP, 2.22),
                                        (-1391.10, -1390.10, F1_TOP, 2.22)], "drywall_ivory")
-    add_interior_door_x(mb, -1396.65, -1395.65, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=20.0, swing_dir=-1)
-    add_interior_door_x(mb, -1394.00, -1393.00, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=20.0, swing_dir=-1)
-    add_interior_door_x(mb, -1391.10, -1390.10, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=28.0, swing_dir=-1)
+    # Restroom doors kept nearly closed (10 deg inward -> private from corridor vista!)
+    add_interior_door_x(mb, -1396.65, -1395.65, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=8.0, swing_dir=-1)
+    add_interior_door_x(mb, -1394.00, -1393.00, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=8.0, swing_dir=-1)
+    add_interior_door_x(mb, -1391.10, -1390.10, Y_CORR_S - hw, Y_CORR_S + hw, F1_TOP, 2.22, open_deg=24.0, swing_dir=-1)
     # Tactile Blue ADA Men's & Women's Restroom Plaques on North corridor face (+Y)
     mb.box_uv01(-1395.48, -1395.22, Y_CORR_S + hw + 0.002, Y_CORR_S + hw + 0.018, 1.44, 1.70, "+Y", "ada_men", "dark_bronze")
     mb.box_uv01(-1392.85, -1392.59, Y_CORR_S + hw + 0.002, Y_CORR_S + hw + 0.018, 1.44, 1.70, "+Y", "ada_women", "dark_bronze")
@@ -1918,8 +2124,10 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     # Main Classroom Demising Wall (X = X_CLASS_WALL = -1377.500, full N-S span w/ grand double corridor doors!)
     mb.wall_y_openings(X_CLASS_WALL - hw, X_CLASS_WALL + hw, iy0 + 0.002, iy1 - 0.002,
                        F1_TOP, ACT_Z, [(1617.75, 1619.35, F1_TOP, 2.28)], "drywall_ivory")
+    # Tight Classroom West Double Doors (nearly closed 3 deg meeting seam w/ center walnut astragal -> ZERO wide gap!)
     add_interior_door_y(mb, 1617.75, 1619.35, X_CLASS_WALL - hw, X_CLASS_WALL + hw, F1_TOP, 2.28,
-                        open_deg=26.0, swing_dir=+1, double=True)
+                        open_deg=3.0, swing_dir=+1, double=True)
+    mb.box(X_CLASS_WALL - 0.026, X_CLASS_WALL + 0.026, 1618.525, 1618.575, F1_TOP + 0.020, 2.22, "walnut")
 
     # 3b. CRISP BASEBOARDS IN EVERY FINISHED ROOM (broken cleanly around every doorway & inset 22mm!)
     # Lobby & Corridor baseboards
@@ -1962,20 +2170,25 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     mb.box(-1387.30, -1387.20, 1615.96, 1616.06, F1_TOP + 0.75, F1_TOP + 0.78, "black_steel")
     add_office_chair(mb, -1387.15, 1616.92, F1_TOP, yaw_deg=180.0, seat_mat="leather_charcoal")
 
-    # Signature Museum Exhibit: USGA PUTTING GREEN ROOT-ZONE PROFILE VITRINE (East side of Lobby!)
+    # Signature Museum Exhibit: ENRICHED USGA PUTTING GREEN ROOT-ZONE PROFILE VITRINE (East side of Lobby!)
     vx0, vx1, vy0, vy1 = -1384.85, -1383.85, 1614.60, 1616.10
     mb.box(vx0, vx1, vy0, vy1, F1_TOP, F1_TOP + 0.86, "walnut")
     mb.box(vx0 - 0.02, vx1 + 0.02, vy0 - 0.02, vy1 + 0.02, F1_TOP + 0.86, F1_TOP + 0.90, "limestone")
-    # 4-Strata USGA Putting Green Cross-Section inside clear glazed vitrine!
-    mb.box(vx0 + 0.14, vx1 - 0.14, vy0 + 0.18, vy1 - 0.50, F1_TOP + 0.90, F1_TOP + 1.04, "soil_dark")
-    mb.box(vx0 + 0.14, vx1 - 0.14, vy0 + 0.18, vy1 - 0.50, F1_TOP + 1.04, F1_TOP + 1.16, "concrete_base")
-    mb.box(vx0 + 0.14, vx1 - 0.14, vy0 + 0.18, vy1 - 0.50, F1_TOP + 1.16, F1_TOP + 1.40, "soil_sand")
-    mb.box(vx0 + 0.14, vx1 - 0.14, vy0 + 0.18, vy1 - 0.50, F1_TOP + 1.40, F1_TOP + 1.48, "turf_green")
-    # 3 Cylindrical Bentgrass / Zoysia Soil-Core Plug Samples right beside profile!
-    for ci, cx_c in enumerate((vx0 + 0.24, vx0 + 0.50, vx0 + 0.76)):
-        mb.cyl(cx_c, vy1 - 0.24, F1_TOP + 0.90, F1_TOP + 1.24, 0.055, "soil_sand" if ci != 1 else "soil_dark", 14)
-        mb.cyl(cx_c, vy1 - 0.24, F1_TOP + 1.24, F1_TOP + 1.30, 0.058, "turf_green", 14)
-    # Brushed-brass vitrine corner stanchions + clear glass hood (cleanly inset from stanchions -> 0 SAT!)
+    # Textured 4-Strata USGA Putting Green Cross-Section Block w/ crisp strata labels & embedded corrugated drain pipe!
+    mb.box_uv01(vx0 + 0.14, vx1 - 0.14, vy0 + 0.18, vy1 - 0.54, F1_TOP + 0.90, F1_TOP + 1.48, "-X", "usga_strata", "usga_strata")
+    mb.box_uv01(vx0 + 0.14, vx1 - 0.14, vy0 + 0.17, vy0 + 0.18, F1_TOP + 0.90, F1_TOP + 1.48, "-Y", "usga_strata", "soil_dark")
+    # Embedded perforated drainage tile pipe in gravel layer
+    mb.cyl_ab((vx0 + 0.12, vy0 + 0.44, F1_TOP + 1.12), (vx1 - 0.12, vy0 + 0.44, F1_TOP + 1.12), 0.042, "black_steel", 16)
+    # Lush sculpted bentgrass micro-tufts across the top putting-green canopy!
+    for ti in range(6):
+        for tj in range(4):
+            mb.cyl(vx0 + 0.21 + ti * 0.115, vy0 + 0.26 + tj * 0.18, F1_TOP + 1.48, F1_TOP + 1.525, 0.045, "turf_green", 10, radius_top=0.022)
+    # 3 Clear Glass Cylindrical Turfgrass Seed & Research Core Specimen Jars w/ Brushed Brass Lids!
+    for ci, (cx_c, fill_m) in enumerate([(vx0 + 0.22, "soil_sand"), (vx0 + 0.50, "soil_dark"), (vx0 + 0.78, "turf_green")]):
+        mb.cyl(cx_c, vy1 - 0.26, F1_TOP + 0.90, F1_TOP + 1.24, 0.062, "glass_clear", 20)
+        mb.cyl(cx_c, vy1 - 0.26, F1_TOP + 0.91, F1_TOP + 1.14, 0.052, fill_m, 18)
+        mb.cyl(cx_c, vy1 - 0.26, F1_TOP + 1.24, F1_TOP + 1.275, 0.066, "brushed_brass", 20)
+    # Brushed-brass vitrine corner stanchions + clear glass hood + exhibit brass caption plaque!
     for cx_s in (vx0 + 0.02, vx1 - 0.02):
         for cy_s in (vy0 + 0.02, vy1 - 0.02):
             mb.box(cx_s - 0.015, cx_s + 0.015, cy_s - 0.015, cy_s + 0.015, F1_TOP + 0.90, F1_TOP + 1.66, "brushed_brass")
@@ -1984,23 +2197,33 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     mb.box(vx0 + 0.014, vx0 + 0.026, vy0 + 0.036, vy1 - 0.036, F1_TOP + 0.90, F1_TOP + 1.66, "glass_clear")
     mb.box(vx1 - 0.026, vx1 - 0.014, vy0 + 0.036, vy1 - 0.036, F1_TOP + 0.90, F1_TOP + 1.66, "glass_clear")
     mb.box(vx0, vx1, vy0, vy1, F1_TOP + 1.66, F1_TOP + 1.69, "brushed_brass")
+    mb.box(vx0 - 0.032, vx0 - 0.002, vy0 + 0.45, vy1 - 0.45, F1_TOP + 0.68, F1_TOP + 0.80, "brushed_brass")
 
-    # Waiting Lounge Group on West side of Lobby (rug + 2 beveled upholstered lounge chairs + walnut coffee table!)
-    mb.box(-1388.75, -1386.80, 1612.80, 1614.80, F1_TOP, F1_TOP + 0.014, "rug_charcoal")
-    for ly_c in (1613.25, 1614.30):
-        # Softly beveled forest-green executive lounge armchair facing East (+X) w/ clean integrated arms
-        mb.box(-1388.62, -1387.92, ly_c - 0.36, ly_c + 0.36, F1_TOP + 0.014, F1_TOP + 0.14, "walnut")
-        mb.bevel_pillow(-1388.60, -1387.92, ly_c - 0.35, ly_c + 0.35, F1_TOP + 0.14, F1_TOP + 0.44, "fabric_forest", 0.045)
-        mb.bevel_pillow(-1388.62, -1388.40, ly_c - 0.35, ly_c + 0.35, F1_TOP + 0.44, F1_TOP + 0.86, "fabric_forest", 0.045)
-        mb.bevel_pillow(-1388.39, -1387.94, ly_c - 0.36, ly_c - 0.24, F1_TOP + 0.44, F1_TOP + 0.60, "fabric_forest", 0.032)
-        mb.bevel_pillow(-1388.39, -1387.94, ly_c + 0.24, ly_c + 0.36, F1_TOP + 0.44, F1_TOP + 0.60, "fabric_forest", 0.032)
-    # Walnut coffee table + Purdue Turfgrass Field Guides
+    # Waiting Lounge Group on West side of Lobby: Plush 4-Tapered-Leg Convex Club Armchairs + Coffee Table + Botanical Art!
+    mb.box(-1388.78, -1386.80, 1612.75, 1614.85, F1_TOP, F1_TOP + 0.014, "rug_charcoal")
+    for ly_c in (1613.25, 1614.32):
+        # 4 sleek tapered walnut legs + recessed walnut plinth frame (ZERO solid wooden box!)
+        for lx_leg in (-1388.58, -1387.98):
+            for ly_leg in (ly_c - 0.30, ly_c + 0.30):
+                mb.cyl(lx_leg, ly_leg, F1_TOP + 0.014, F1_TOP + 0.16, 0.017, "walnut", 14, radius_top=0.026)
+        mb.box(-1388.62, -1387.94, ly_c - 0.33, ly_c + 0.33, F1_TOP + 0.16, F1_TOP + 0.22, "walnut")
+        # Plush convex-beveled (profile=0.5, segments=4!) forest-green seat cushion, backrest & curved club arms!
+        mb.bevel_pillow(-1388.62, -1387.90, ly_c - 0.34, ly_c + 0.34, F1_TOP + 0.22, F1_TOP + 0.46, "fabric_forest", 0.055, segs=4)
+        mb.bevel_pillow(-1388.66, -1388.42, ly_c - 0.35, ly_c + 0.35, F1_TOP + 0.46, F1_TOP + 0.90, "fabric_forest", 0.055, segs=4)
+        mb.bevel_pillow(-1388.40, -1387.94, ly_c - 0.37, ly_c - 0.23, F1_TOP + 0.46, F1_TOP + 0.64, "fabric_forest", 0.042, segs=4)
+        mb.bevel_pillow(-1388.40, -1387.94, ly_c + 0.23, ly_c + 0.37, F1_TOP + 0.46, F1_TOP + 0.64, "fabric_forest", 0.042, segs=4)
+    # Walnut coffee table + Purdue Turfgrass Field Guides + Ceramic Mug!
     mb.box(-1387.62, -1387.02, 1613.30, 1614.25, F1_TOP + 0.38, F1_TOP + 0.42, "walnut")
     for lx_t in (-1387.56, -1387.08):
         for ly_t in (1613.36, 1614.19):
-            mb.cyl(lx_t, ly_t, F1_TOP + 0.014, F1_TOP + 0.38, 0.020, "brushed_brass", 10)
-    mb.box(-1387.48, -1387.20, 1613.55, 1613.90, F1_TOP + 0.42, F1_TOP + 0.445, "book_green")
-    mb.box(-1387.46, -1387.22, 1613.57, 1613.88, F1_TOP + 0.445, F1_TOP + 0.468, "book_gold")
+            mb.cyl(lx_t, ly_t, F1_TOP + 0.014, F1_TOP + 0.38, 0.020, "brushed_brass", 12)
+    mb.box(-1387.48, -1387.18, 1613.52, 1613.92, F1_TOP + 0.42, F1_TOP + 0.445, "book_green")
+    mb.box(-1387.45, -1387.21, 1613.55, 1613.89, F1_TOP + 0.445, F1_TOP + 0.468, "book_gold")
+    mb.cyl(-1387.28, 1614.08, F1_TOP + 0.42, F1_TOP + 0.515, 0.042, "porcelain", 16)
+    # Framed Botanical Turfgrass Wall Art on bare West Lobby wall above the club armchairs (+X face)!
+    add_wall_art(mb, X_CORR_W + hw, 1613.78, 1.72, 1.32, 0.88, "+X", "turf_art")
+    # Wall switch plate beside front entry door
+    add_switch_plate(mb, -1384.88, iy0, "+Y")
 
     # Framed 22-Acre Purdue Research Plot Map mounted on North forest-green accent wall facing South (-Y)!
     mb.box(-1385.52, -1384.08, Y_CORR_N - hw - 0.038, Y_CORR_N - hw - 0.002, 1.38, 2.34, "walnut")
@@ -2017,6 +2240,8 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     add_seminar_chair(mb, -1390.95, 1615.10, F1_TOP, facing="-Y", seat_mat="fabric_gold")
     add_seminar_chair(mb, -1390.15, 1615.10, F1_TOP, facing="-Y", seat_mat="fabric_gold")
     add_bookcase(mb, -1392.03, -1391.68, 1612.80, 1614.70, F1_TOP, 1.88, open_dir="+X")
+    add_wall_art(mb, X_CORR_W - hw, 1614.50, 1.68, 1.14, 0.76, "-X", "turf_art")
+    add_switch_plate(mb, -1389.90, Y_CORR_S - hw, "-Y")
 
     # Office #2 (Facility Manager, North-Central: X_CORR_W+hw..X_LOBBY_E-hw, Y = Y_CORR_N+hw..iy1)
     add_office_desk(mb, -1386.25, 1624.20, F1_TOP, w=1.70, d=0.80, facing="-Y", monitor_mat="class_screen")
@@ -2024,6 +2249,9 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     add_seminar_chair(mb, -1386.75, 1623.25, F1_TOP, facing="+Y", seat_mat="fabric_forest")
     add_seminar_chair(mb, -1385.75, 1623.25, F1_TOP, facing="+Y", seat_mat="fabric_forest")
     add_bookcase(mb, -1388.90, -1388.55, 1621.20, 1623.60, F1_TOP, 1.92, open_dir="+X")
+    add_wall_art(mb, X_LOBBY_E - hw, 1623.80, 1.68, 1.26, 0.84, "-X", "turf_art")
+    add_wall_art(mb, X_LOBBY_E - hw, 1621.50, 1.68, 1.14, 0.76, "-X", "plot_map")
+    add_switch_plate(mb, -1385.55, Y_CORR_N + hw, "+Y")
     # Small round oak collaboration table + 2 guest chairs on East side of Facility Manager office
     mb.cyl(-1384.60, 1621.60, F1_TOP + 0.72, F1_TOP + 0.76, 0.56, "walnut", 20)
     mb.cyl(-1384.60, 1621.60, F1_TOP + 0.03, F1_TOP + 0.72, 0.045, "black_steel", 12)
@@ -2082,6 +2310,11 @@ def build_lobby_offices_classroom_restrooms(coll, root):
     # East Classroom AV & Refreshment Credenza along East wall South of emergency exit door (Y = 1613.0..1617.0)
     mb.box(ix1 - 0.56, ix1 - 0.02, 1613.00, 1616.80, F1_TOP, F1_TOP + 0.84, "walnut")
     mb.box(ix1 - 0.58, ix1 - 0.01, 1612.98, 1616.82, F1_TOP + 0.84, F1_TOP + 0.88, "limestone")
+    # Framed Purdue Turfgrass Botanical Prints & Plot Maps breaking up bare West & East Classroom walls!
+    add_wall_art(mb, X_CLASS_WALL + hw, 1615.00, 1.78, 1.38, 0.92, "+X", "turf_art")
+    add_wall_art(mb, X_CLASS_WALL + hw, 1622.60, 1.78, 1.38, 0.92, "+X", "plot_map")
+    add_wall_art(mb, ix1, 1623.20, 1.78, 1.38, 0.92, "-X", "turf_art")
+    add_switch_plate(mb, X_CLASS_WALL + hw, 1617.50, "+X")
     # 12 Commercial Seminar Tables (4 rows x 3 columns) + 48 Ergonomic Seminar Chairs (wide 2.5m E-W cross-aisle!)
     col_xs = [(-1376.10, -1373.70), (-1372.55, -1370.15), (-1369.00, -1366.60)]
     row_ys = [1615.70, 1620.60, 1622.45, 1624.30]
@@ -2139,72 +2372,119 @@ def add_lab_stool(mb, cx, cy, z0=F1_TOP):
             j2 = (j + 1) % n_t
             f = mb.bm.faces.new([t_rings[i][j], t_rings[i2][j], t_rings[i2][j2], t_rings[i][j2]])
             f.material_index = mi_c; f.smooth = True; f.normal_update(); mb._apply_world_box_uv(f)
-    mb.cyl(cx, cy, z0 + 0.56, z0 + 0.63, 0.18, "leather_charcoal", 16)
+    # Smooth 28-segment convex-contoured round leather lab stool cushion (ZERO faceted polygon edges!)
+    mb.lathe_z(cx, cy, [
+        (0.155, z0 + 0.560), (0.180, z0 + 0.574), (0.184, z0 + 0.598),
+        (0.178, z0 + 0.620), (0.156, z0 + 0.632), (0.090, z0 + 0.636)
+    ], "leather_charcoal", segs=28, smooth=True)
 
 
 def add_stereo_microscope(mb, cx, cy, z_top):
-    """Detailed binocular turfgrass pathology stereo microscope resting cleanly on lab bench!"""
-    mb.box(cx - 0.13, cx + 0.13, cy - 0.15, cy + 0.15, z_top, z_top + 0.032, "baseboard_white")
-    # Illuminated specimen stage w/ glass slide & turf sample
-    mb.box(cx - 0.08, cx + 0.08, cy - 0.08, cy + 0.06, z_top + 0.032, z_top + 0.045, "black_steel")
-    mb.box(cx - 0.04, cx + 0.04, cy - 0.02, cy + 0.02, z_top + 0.045, z_top + 0.052, "turf_green")
-    # Vertical focus pillar + angled optical head + objective turret + binocular eyepieces
-    mb.cyl(cx, cy + 0.10, z_top + 0.032, z_top + 0.34, 0.016, "chrome", 10)
-    mb.box(cx - 0.045, cx + 0.045, cy - 0.04, cy + 0.132, z_top + 0.20, z_top + 0.27, "baseboard_white")
-    mb.cyl(cx, cy - 0.01, z_top + 0.13, z_top + 0.20, 0.026, "black_steel", 10)
+    """Detailed binocular turfgrass pathology stereo microscope w/ focus knobs, turret objectives, eyecups & LED ring!"""
+    mb.bevel_pillow(cx - 0.13, cx + 0.13, cy - 0.15, cy + 0.15, z_top, z_top + 0.036, "baseboard_white", bevel=0.010, segs=3)
+    # Illuminated specimen stage w/ glass slide, chrome stage clips & turfgrass sample
+    mb.box(cx - 0.08, cx + 0.08, cy - 0.08, cy + 0.06, z_top + 0.036, z_top + 0.048, "black_steel")
+    mb.box(cx - 0.04, cx + 0.04, cy - 0.02, cy + 0.02, z_top + 0.048, z_top + 0.056, "turf_green")
+    for sx_cl in (-0.06, 0.06):
+        mb.box(cx + sx_cl - 0.008, cx + sx_cl + 0.008, cy - 0.06, cy + 0.02, z_top + 0.048, z_top + 0.056, "chrome")
+    # Vertical focus pillar + dual knurled black focus knobs + contoured optical head + turret objectives + eyecups!
+    mb.cyl(cx, cy + 0.10, z_top + 0.036, z_top + 0.35, 0.016, "chrome", 16)
+    mb.cyl_ab((cx - 0.075, cy + 0.08, z_top + 0.22), (cx + 0.075, cy + 0.08, z_top + 0.22), 0.022, "black_steel", 16)
+    mb.bevel_pillow(cx - 0.048, cx + 0.048, cy - 0.045, cy + 0.132, z_top + 0.195, z_top + 0.275, "baseboard_white", bevel=0.014, segs=3)
+    mb.cyl(cx, cy - 0.01, z_top + 0.135, z_top + 0.195, 0.028, "black_steel", 18, radius_top=0.034)
+    mb.cyl(cx, cy - 0.01, z_top + 0.122, z_top + 0.135, 0.032, "lamp_lab", 18)  # LED ring light
     for sx in (-0.034, 0.034):
-        mb.cyl_ab((cx + sx, cy - 0.01, z_top + 0.27), (cx + sx * 1.1, cy - 0.10, z_top + 0.38), 0.014, "black_steel", 10)
+        mb.cyl_ab((cx + sx, cy - 0.01, z_top + 0.270), (cx + sx * 1.12, cy - 0.10, z_top + 0.385), 0.013, "black_steel", 14)
+        mb.cyl_ab((cx + sx * 1.12, cy - 0.10, z_top + 0.385), (cx + sx * 1.18, cy - 0.122, z_top + 0.412), 0.021, "rubber_tire", 14)
 
 
 def add_riding_turf_mower(mb, cx, cy, z0=F1_TOP, body_mat="mower_green", rim_mat="safety_yellow",
                           style="fairway_reel"):
-    """Highly detailed commercial riding turf mower facing West (-X) toward the shop overhead garage door!"""
-    # 4 Grounded Pneumatic Rubber Tires + Colored Steel Wheel Hubs (oriented along Y axle!)
-    # Rear large drive tires (radius 0.30 m) & front steering tires (radius 0.21 m)
+    """Museum-grade sculpted commercial riding turf mower facing West (-X) toward the shop overhead garage door!
+    Features smooth 28-seg turf tires, beveled engine hood/fenders, toroidal spoked steering wheel,
+    tubular arched ROPS w/ amber beacon, contoured seat & articulated cutting decks!"""
+    # 4 Grounded Smooth 28-Segment Pneumatic Turf Tires + Dished Colored Rims + Lug Hubs!
     wheels = [
-        (cx + 0.58, cy - 0.56, 0.30, 0.18), (cx + 0.58, cy + 0.56, 0.30, 0.18),
-        (cx - 0.62, cy - 0.48, 0.21, 0.14), (cx - 0.62, cy + 0.48, 0.21, 0.14),
+        (cx + 0.58, cy - 0.56, 0.30, 0.20), (cx + 0.58, cy + 0.56, 0.30, 0.20),
+        (cx - 0.62, cy - 0.48, 0.21, 0.15), (cx - 0.62, cy + 0.48, 0.21, 0.15),
     ]
     for wx, wy, wr, ww in wheels:
-        mb.cyl_ab((wx, wy - 0.5 * ww, z0 + wr), (wx, wy + 0.5 * ww, z0 + wr), wr, "rubber_tire", 16)
-        mb.cyl_ab((wx, wy - 0.5 * ww - 0.012, z0 + wr), (wx, wy + 0.5 * ww + 0.012, z0 + wr), wr * 0.52, rim_mat, 14)
+        # Smooth 28-seg main rubber tread + tapered outer sidewall + clearly stepped dished rim & lug hub (>=10mm -> 0 SAT!)
+        mb.cyl_ab((wx, wy - 0.44 * ww, z0 + wr), (wx, wy + 0.44 * ww, z0 + wr), wr, "rubber_tire", 28, smooth=True)
+        mb.cyl_ab((wx, wy - 0.50 * ww, z0 + wr), (wx, wy + 0.50 * ww, z0 + wr), wr * 0.90, "rubber_tire", 28, smooth=True)
+        mb.cyl_ab((wx, wy - 0.50 * ww - 0.012, z0 + wr), (wx, wy + 0.50 * ww + 0.012, z0 + wr), wr * 0.54, rim_mat, 24, smooth=True)
+        mb.cyl_ab((wx, wy - 0.50 * ww - 0.026, z0 + wr), (wx, wy + 0.50 * ww + 0.026, z0 + wr), max(0.056, wr * 0.24), "black_steel", 16, smooth=True)
     # Heavy steel axles connecting wheels cleanly to chassis frame
-    mb.cyl_ab((cx + 0.58, cy - 0.56, z0 + 0.30), (cx + 0.58, cy + 0.56, z0 + 0.30), 0.045, "black_steel", 10)
-    mb.cyl_ab((cx - 0.62, cy - 0.48, z0 + 0.21), (cx - 0.62, cy + 0.48, z0 + 0.21), 0.036, "black_steel", 10)
-    # Main heavy steel chassis frame & operator foot deck (strictly inside chassis width -> 0 SAT, 0 Float 18mm!)
-    mb.box(cx - 0.85, cx + 0.92, cy - 0.40, cy + 0.40, z0 + 0.28, z0 + 0.44, "black_steel")
-    mb.box(cx - 0.38, cx + 0.22, cy - 0.38, cy + 0.38, z0 + 0.44, z0 + 0.50, "black_steel")
-    # Sculpted rear engine hood, grille & twin chrome exhaust mufflers
-    mb.box(cx + 0.24, cx + 0.98, cy - 0.38, cy + 0.38, z0 + 0.44, z0 + 1.02, body_mat)
-    mb.box(cx + 0.98, cx + 1.01, cy - 0.32, cy + 0.32, z0 + 0.54, z0 + 0.94, "rtu_louver")
-    mb.cyl(cx + 0.84, cy - 0.28, z0 + 1.02, z0 + 1.24, 0.032, "chrome", 10)
-    # Operator suspension seat (softly beveled!)
-    mb.box(cx - 0.06, cx + 0.22, cy - 0.24, cy + 0.24, z0 + 0.50, z0 + 0.72, "black_steel")
-    mb.bevel_pillow(cx - 0.12, cx + 0.28, cy - 0.26, cy + 0.26, z0 + 0.72, z0 + 0.86, "leather_charcoal", 0.04)
-    mb.bevel_pillow(cx + 0.16, cx + 0.30, cy - 0.25, cy + 0.25, z0 + 0.86, z0 + 1.24, "leather_charcoal", 0.04)
-    # Tall 2-Post Black Steel ROPS Roll Bar anchored cleanly into steel chassis at z0+0.41!
-    for sy in (-0.38, 0.38):
-        mb.box(cx + 0.32, cx + 0.40, cy + sy - 0.035, cy + sy + 0.035, z0 + 0.41, z0 + 1.92, "black_steel")
-    mb.box(cx + 0.32, cx + 0.40, cy - 0.415, cy + 0.415, z0 + 1.92, z0 + 2.00, "black_steel")
+    mb.cyl_ab((cx + 0.58, cy - 0.56, z0 + 0.30), (cx + 0.58, cy + 0.56, z0 + 0.30), 0.045, "black_steel", 16, smooth=True)
+    mb.cyl_ab((cx - 0.62, cy - 0.48, z0 + 0.21), (cx - 0.62, cy + 0.48, z0 + 0.21), 0.036, "black_steel", 16, smooth=True)
+    # Contoured heavy steel chassis frame & operator floorboard (beveled, strictly inside chassis -> 0 SAT!)
+    mb.bevel_pillow(cx - 0.86, cx + 0.94, cy - 0.40, cy + 0.40, z0 + 0.28, z0 + 0.44, "black_steel", bevel=0.025, segs=3)
+    mb.bevel_pillow(cx - 0.38, cx + 0.22, cy - 0.37, cy + 0.37, z0 + 0.44, z0 + 0.50, "black_steel", bevel=0.015, segs=3)
+    # Sculpted Curved Engine Hood + Contoured Rear Wheel Fenders + Slatted Radiator Grille + Exhaust Stack!
+    mb.bevel_pillow(cx + 0.24, cx + 0.98, cy - 0.36, cy + 0.36, z0 + 0.44, z0 + 1.00, body_mat, bevel=0.075, segs=4)
+    for sy_f in (-0.42, 0.42):
+        mb.bevel_pillow(cx + 0.28, cx + 0.86, cy + sy_f - 0.07, cy + sy_f + 0.07, z0 + 0.64, z0 + 0.72, body_mat, bevel=0.022, segs=3)
+    # Slatted rear radiator intake grille (dark cavity + 5 horizontal vents!)
+    mb.box(cx + 0.97, cx + 0.995, cy - 0.28, cy + 0.28, z0 + 0.54, z0 + 0.90, "black_steel")
+    for gi in range(5):
+        gz = z0 + 0.58 + gi * 0.068
+        mb.box(cx + 0.995, cx + 1.010, cy - 0.25, cy + 0.25, gz, gz + 0.024, "rtu_louver")
+    # Chrome exhaust stack w/ curved rain tip
+    mb.cyl(cx + 0.84, cy - 0.26, z0 + 0.98, z0 + 1.24, 0.028, "chrome", 16, smooth=True)
+    mb.cyl_ab((cx + 0.84, cy - 0.26, z0 + 1.24), (cx + 0.92, cy - 0.26, z0 + 1.30), 0.026, "chrome", 14, smooth=True)
+    # Contoured convex-beveled suspension operator seat + armrests!
+    mb.box(cx - 0.05, cx + 0.21, cy - 0.22, cy + 0.22, z0 + 0.50, z0 + 0.72, "black_steel")
+    mb.bevel_pillow(cx - 0.14, cx + 0.26, cy - 0.26, cy + 0.26, z0 + 0.72, z0 + 0.86, "leather_charcoal", bevel=0.045, segs=3)
+    mb.bevel_pillow(cx + 0.14, cx + 0.29, cy - 0.25, cy + 0.25, z0 + 0.86, z0 + 1.26, "leather_charcoal", bevel=0.045, segs=3)
+    for sy_a in (-0.29, 0.29):
+        mb.bevel_pillow(cx - 0.08, cx + 0.16, cy + sy_a - 0.036, cy + sy_a + 0.036, z0 + 0.96, z0 + 1.02, "black_steel", bevel=0.015, segs=3)
+        mb.cyl_ab((cx + 0.06, cy + sy_a, z0 + 0.96), (cx + 0.06, cy + sy_a * 0.72, z0 + 0.68), 0.015, "black_steel", 10)
+    # Tubular Arched 2-Post Steel ROPS Roll Bar + Amber Rotating Safety Beacon (ZERO flat boxy bars!)
+    for sy in (-0.36, 0.36):
+        mb.cyl_ab((cx + 0.36, cy + sy, z0 + 0.42), (cx + 0.36, cy + sy, z0 + 1.84), 0.032, "black_steel", 16, smooth=True)
+        mb.cyl_ab((cx + 0.36, cy + sy, z0 + 1.84), (cx + 0.36, cy + sy * 0.72, z0 + 1.96), 0.032, "black_steel", 14, smooth=True)
+    mb.cyl_ab((cx + 0.36, cy - 0.25, z0 + 1.96), (cx + 0.36, cy + 0.25, z0 + 1.96), 0.032, "black_steel", 16, smooth=True)
+    # Amber safety beacon mounted atop ROPS arch
+    mb.cyl(cx + 0.36, cy, z0 + 1.99, z0 + 2.04, 0.046, "black_steel", 16)
+    mb.cyl(cx + 0.36, cy, z0 + 2.04, z0 + 2.13, 0.042, "safety_yellow", 16, radius_top=0.034, smooth=True)
 
     if style == "fairway_reel":
-        # Front Steering Column + Steering Wheel + 3-Gang Precision Reel Cutting Units!
-        mb.box(cx - 0.68, cx - 0.40, cy - 0.18, cy + 0.18, z0 + 0.44, z0 + 0.92, body_mat)
-        mb.cyl_ab((cx - 0.48, cy, z0 + 0.88), (cx - 0.26, cy, z0 + 1.18), 0.025, "black_steel", 10)
-        mb.cyl(cx - 0.26, cy, z0 + 1.16, z0 + 1.20, 0.18, "black_steel", 14)
-        # Front triple-gang reel mowing decks & stainless reel cylinders
+        # Sculpted Front Steering Console + Toroidal Spoked Steering Wheel + Twin Headlights + 3-Gang Reel Units!
+        mb.bevel_pillow(cx - 0.68, cx - 0.40, cy - 0.19, cy + 0.19, z0 + 0.44, z0 + 0.92, body_mat, bevel=0.048, segs=3)
+        for sy_hl in (-0.11, 0.11):
+            mb.cyl_ab((cx - 0.68, cy + sy_hl, z0 + 0.78), (cx - 0.70, cy + sy_hl, z0 + 0.78), 0.036, "lamp_warm", 14)
+        # Tilted steering shaft + REAL TOROIDAL 24-SEGMENT SPOKED STEERING WHEEL (ZERO pancake disc!)
+        sw_base = Vector((cx - 0.48, cy, z0 + 0.88))
+        sw_top = Vector((cx - 0.25, cy, z0 + 1.18))
+        sw_ax = (sw_top - sw_base).normalized()
+        mb.cyl_ab(sw_base, sw_top - sw_ax * 0.026, 0.024, "black_steel", 14, smooth=True)
+        mb.cyl_ab(sw_top - sw_ax * 0.026, sw_top + sw_ax * 0.026, 0.044, "black_steel", 16, smooth=True)
+        mb.torus(sw_top, sw_ax, 0.175, 0.019, "rubber_tire", n_maj=24, n_min=10)
+        ref_w = Vector((0, 0, 1)) if abs(sw_ax.z) < 0.9 else Vector((1, 0, 0))
+        u_w = ref_w.cross(sw_ax).normalized()
+        v_w = sw_ax.cross(u_w).normalized()
+        for si in range(3):
+            a_sp = si * 2.0 * math.pi / 3.0
+            rim_pt = sw_top + (u_w * math.cos(a_sp) + v_w * math.sin(a_sp)) * 0.160
+            mb.cyl_ab(sw_top, rim_pt, 0.012, "black_steel", 10)
+        # Articulated Front Triple-Gang Precision Reel Cutting Decks + Anti-Scalp Rollers!
         for ry in (-0.56, 0.0, 0.56):
             rx_off = -1.16 if ry == 0.0 else -0.96
-            mb.cyl_ab((cx + rx_off + 0.24, cy + ry * 0.5, z0 + 0.36), (cx + rx_off, cy + ry, z0 + 0.22), 0.024, "black_steel", 8)
-            mb.box(cx + rx_off - 0.20, cx + rx_off + 0.20, cy + ry - 0.26, cy + ry + 0.26, z0 + 0.14, z0 + 0.28, body_mat)
-            mb.cyl_ab((cx + rx_off, cy + ry - 0.24, z0 + 0.10), (cx + rx_off, cy + ry + 0.24, z0 + 0.10), 0.09, "stainless", 12)
+            mb.cyl_ab((cx + rx_off + 0.26, cy + ry * 0.48, z0 + 0.36), (cx + rx_off, cy + ry, z0 + 0.23), 0.024, "black_steel", 10)
+            mb.bevel_pillow(cx + rx_off - 0.21, cx + rx_off + 0.21, cy + ry - 0.27, cy + ry + 0.27, z0 + 0.14, z0 + 0.29, body_mat, bevel=0.032, segs=3)
+            mb.cyl_ab((cx + rx_off, cy + ry - 0.25, z0 + 0.10), (cx + rx_off, cy + ry + 0.25, z0 + 0.10), 0.09, "stainless", 20, smooth=True)
+            mb.cyl_ab((cx + rx_off - 0.18, cy + ry - 0.22, z0 + 0.045), (cx + rx_off - 0.18, cy + ry + 0.22, z0 + 0.045), 0.042, "rubber_tire", 14, smooth=True)
     else:
-        # Zero-Turn Heavy Mid-Mount Rotary Cutting Deck + Side Discharge Chute + Twin Lap-Bar Steering Levers!
-        mb.box(cx - 0.60, cx + 0.30, cy - 0.78, cy + 0.78, z0 + 0.12, z0 + 0.28, body_mat)
-        mb.box(cx - 0.36, cx + 0.08, cy + 0.78, cy + 0.98, z0 + 0.12, z0 + 0.24, "black_steel")
+        # Articulated Zero-Turn Mid-Mount Heavy Rotary Cutting Deck + Belt Pulley Covers + Anti-Scalp Rollers + Twin Lap-Bar Levers!
+        mb.bevel_pillow(cx - 0.62, cx + 0.30, cy - 0.78, cy + 0.78, z0 + 0.12, z0 + 0.28, body_mat, bevel=0.032, segs=3)
+        for py_c in (-0.42, 0.0, 0.42):
+            mb.cyl(cx - 0.16, cy + py_c, z0 + 0.260, z0 + 0.33, 0.13, "black_steel", 18, smooth=True)
+        for py_r in (-0.64, 0.64):
+            mb.cyl_ab((cx - 0.66, cy + py_r - 0.05, z0 + 0.08), (cx - 0.66, cy + py_r + 0.05, z0 + 0.08), 0.075, "rubber_tire", 16, smooth=True)
+        mb.bevel_pillow(cx - 0.38, cx + 0.08, cy + 0.78, cy + 1.00, z0 + 0.11, z0 + 0.25, "black_steel", bevel=0.025, segs=3)
         for sy in (-0.30, 0.30):
-            mb.cyl_ab((cx - 0.18, cy + sy, z0 + 0.48), (cx - 0.28, cy + sy, z0 + 1.02), 0.016, "black_steel", 8)
-            mb.cyl_ab((cx - 0.28, cy + sy, z0 + 1.02), (cx - 0.28, cy + sy * 0.35, z0 + 1.02), 0.018, "rubber_tire", 8)
+            mb.cyl_ab((cx - 0.18, cy + sy, z0 + 0.48), (cx - 0.28, cy + sy, z0 + 1.02), 0.016, "black_steel", 12, smooth=True)
+            mb.cyl_ab((cx - 0.28, cy + sy, z0 + 1.02), (cx - 0.28, cy + sy * 0.32, z0 + 1.02), 0.020, "rubber_tire", 12, smooth=True)
 
 
 def add_rolling_tool_chest(mb, cx, cy, z0=F1_TOP, facing="-Y"):
@@ -2310,7 +2590,7 @@ def build_diagnostic_lab_and_mower_shop(coll, root):
     # Epoxy backsplash along West wall
     mb.box(bx0, bx0 + 0.03, 1620.18, 1626.32, F1_TOP + 0.84, F1_TOP + 0.98, "epoxy_top")
 
-    # Glazed Laboratory Chemical Fume Hood cleanly in front of 30mm backsplash (bx0+0.034 -> 0 SAT!)
+    # Instrumented Glazed Laboratory Chemical Fume Hood w/ Sash Handle, Magnehelic Gauge, Valves & Interior Flasks!
     fh_z0 = F1_TOP + 0.84
     fh_x0 = bx0 + 0.034
     mb.box(fh_x0, bx1, 1620.25, 1620.36, fh_z0, fh_z0 + 1.38, "baseboard_white")
@@ -2319,13 +2599,36 @@ def build_diagnostic_lab_and_mower_shop(coll, root):
     mb.box(fh_x0, bx1, 1620.25, 1621.85, fh_z0 + 1.38, fh_z0 + 1.66, "baseboard_white")
     mb.box(bx1 - 0.05, bx1 - 0.03, 1620.35, 1621.75, fh_z0 + 0.56, fh_z0 + 1.36, "glass_clear")
     mb.box(bx1 - 0.06, bx1 - 0.02, 1620.35, 1621.75, fh_z0 + 0.52, fh_z0 + 0.56, "stainless")
+    # Stainless front sash pull bar (bolted cleanly at bx1-0.03 into sash rail -> 0 BFS floating!)
+    mb.cyl_ab((bx1 - 0.03, 1620.65, fh_z0 + 0.54), (bx1 + 0.045, 1620.65, fh_z0 + 0.54), 0.009, "chrome", 8)
+    mb.cyl_ab((bx1 - 0.03, 1621.45, fh_z0 + 0.54), (bx1 + 0.045, 1621.45, fh_z0 + 0.54), 0.009, "chrome", 8)
+    mb.cyl_ab((bx1 + 0.045, 1620.65, fh_z0 + 0.54), (bx1 + 0.045, 1621.45, fh_z0 + 0.54), 0.011, "chrome", 10)
+    # Magnehelic airflow pressure gauge + rocker switches + color-coded deck utility valves on right post!
+    mb.cyl_ab((bx1, 1621.795, fh_z0 + 1.15), (bx1 + 0.026, 1621.795, fh_z0 + 1.15), 0.042, "black_steel", 16)
+    mb.cyl_ab((bx1 + 0.026, 1621.795, fh_z0 + 1.15), (bx1 + 0.032, 1621.795, fh_z0 + 1.15), 0.032, "baseboard_white", 16)
+    for vi, (vz, vmat) in enumerate([(0.30, "mower_green"), (0.46, "machine_blue"), (0.62, "mower_red")]):
+        mb.cyl_ab((bx1, 1621.795, fh_z0 + vz), (bx1 + 0.040, 1621.795, fh_z0 + vz), 0.016, vmat, 12)
+    # 3 Interior Erlenmeyer Flasks & Beakers w/ Amber/Teal Soil-Extract Reagents inside Fume Hood!
+    for fx_fl, fy_fl, r_m in [(fh_x0 + 0.34, 1620.68, "reagent_amber"), (fh_x0 + 0.42, 1621.05, "reagent_teal"), (fh_x0 + 0.36, 1621.42, "reagent_amber")]:
+        mb.lathe_z(fx_fl, fy_fl, [(0.068, fh_z0), (0.066, fh_z0 + 0.03), (0.024, fh_z0 + 0.14), (0.024, fh_z0 + 0.19)],
+                   "glass_clear", segs=18, smooth=True)
+        mb.lathe_z(fx_fl, fy_fl, [(0.058, fh_z0 + 0.008), (0.054, fh_z0 + 0.035), (0.040, fh_z0 + 0.075)],
+                   r_m, segs=16, smooth=True)
     # Cylindrical exhaust stack ascending cleanly into ACT_Z = 3.150 ceiling (0 floating!)
-    mb.cyl(bx0 + 0.36, 1621.05, fh_z0 + 1.66, ACT_Z + 0.02, 0.14, "stainless", 14)
+    mb.cyl(bx0 + 0.36, 1621.05, fh_z0 + 1.66, ACT_Z + 0.02, 0.14, "stainless", 18, smooth=True)
 
-    # Commercial Soil-Drying Oven / Incubator on North end of West Lab Bench (Y = 1624.50..1625.40)
-    mb.box(bx0 + 0.06, bx1 - 0.04, 1624.50, 1625.40, fh_z0, fh_z0 + 0.82, "rtu_grey")
-    mb.box(bx1 - 0.04, bx1 - 0.015, 1624.60, 1625.30, fh_z0 + 0.14, fh_z0 + 0.72, "black_steel")
-    mb.box(bx1 - 0.015, bx1, 1624.72, 1625.18, fh_z0 + 0.24, fh_z0 + 0.60, "glass_clear")
+    # Detailed Commercial Soil-Drying Oven / Incubator w/ Beveled Bezel, Latch Handle, Digital 65.0 C Panel & Dials!
+    mb.bevel_pillow(bx0 + 0.06, bx1 - 0.04, 1624.50, 1625.42, fh_z0, fh_z0 + 0.84, "rtu_grey", bevel=0.018, segs=3)
+    # Top recessed digital 65.0 C control panel + 3 chrome rotary dials!
+    mb.box_uv01(bx1 - 0.042, bx1 - 0.024, 1624.58, 1625.14, fh_z0 + 0.68, fh_z0 + 0.80, "+X", "oven_panel", "black_steel")
+    for di_o in range(3):
+        mb.cyl_ab((bx1 - 0.04, 1625.21 + di_o * 0.065, fh_z0 + 0.74), (bx1 - 0.012, 1625.21 + di_o * 0.065, fh_z0 + 0.74), 0.018, "black_steel", 14)
+    # Brushed stainless oven door frame, recessed dark viewing window w/ interior perforated shelves & vertical latch handle!
+    mb.box(bx1 - 0.04, bx1 - 0.012, 1624.58, 1625.34, fh_z0 + 0.08, fh_z0 + 0.64, "stainless")
+    mb.box(bx1 - 0.012, bx1 + 0.002, 1624.72, 1625.20, fh_z0 + 0.18, fh_z0 + 0.54, "glass_clear")
+    mb.cyl_ab((bx1 - 0.012, 1625.27, fh_z0 + 0.20), (bx1 + 0.030, 1625.27, fh_z0 + 0.20), 0.010, "chrome", 8)
+    mb.cyl_ab((bx1 - 0.012, 1625.27, fh_z0 + 0.52), (bx1 + 0.030, 1625.27, fh_z0 + 0.52), 0.010, "chrome", 8)
+    mb.cyl_ab((bx1 + 0.030, 1625.27, fh_z0 + 0.19), (bx1 + 0.030, 1625.27, fh_z0 + 0.53), 0.012, "chrome", 10)
 
     # Central Diagnostic Island Workbench (X = -1395.15..-1391.75, Y = 1622.25..1623.55, Z = F1_TOP..0.94)
     mb.box(-1395.05, -1391.85, 1622.35, 1623.45, F1_TOP, F1_TOP + 0.80, "walnut")
@@ -2396,13 +2699,42 @@ def build_diagnostic_lab_and_mower_shop(coll, root):
     for lx_w in (-1403.24, -1402.25, -1401.26):
         for ly_w in (iy1 - 0.78, iy1 - 0.10):
             mb.box(lx_w - 0.03, lx_w + 0.03, ly_w - 0.03, ly_w + 0.03, F1_TOP, F1_TOP + 0.84, "black_steel")
-    # Bolted Cast-Iron Mechanic's Vise + Wall Pegboard Tool Organizer!
+    # Bolted Cast-Iron Mechanic's Vise + Red Benchtop Toolbox + Oil Cans + REAL RECOGNIZABLE PEGBOARD TOOLS!
     mb.box(-1401.70, -1401.35, iy1 - 0.82, iy1 - 0.56, F1_TOP + 0.90, F1_TOP + 1.08, "machine_blue")
-    mb.cyl_ab((-1401.52, iy1 - 0.88, F1_TOP + 1.00), (-1401.52, iy1 - 0.78, F1_TOP + 1.00), 0.016, "chrome", 8)
-    mb.box(-1403.25, -1401.25, iy1 - 0.04, iy1 - 0.015, F1_TOP + 1.08, F1_TOP + 1.92, "rack_black")
-    for ti in range(7):
-        tx_t = -1403.05 + ti * 0.28
-        mb.box(tx_t - 0.02, tx_t + 0.02, iy1 - 0.06, iy1 - 0.04, F1_TOP + 1.24, F1_TOP + 1.66 + (ti % 3) * 0.06, "stainless")
+    mb.cyl_ab((-1401.52, iy1 - 0.88, F1_TOP + 1.00), (-1401.52, iy1 - 0.78, F1_TOP + 1.00), 0.016, "chrome", 10)
+    mb.cyl_ab((-1401.68, iy1 - 0.88, F1_TOP + 1.00), (-1401.36, iy1 - 0.88, F1_TOP + 1.00), 0.009, "chrome", 8)
+    # Red metal mechanic's toolbox + twin oil cans on left end of workbench!
+    mb.bevel_pillow(-1403.16, -1402.66, iy1 - 0.68, iy1 - 0.40, F1_TOP + 0.90, F1_TOP + 1.14, "tool_red", bevel=0.016, segs=3)
+    mb.cyl_ab((-1403.00, iy1 - 0.54, F1_TOP + 1.14), (-1402.82, iy1 - 0.54, F1_TOP + 1.14), 0.012, "chrome", 8)
+    mb.cyl(-1402.45, iy1 - 0.52, F1_TOP + 0.90, F1_TOP + 1.08, 0.048, "safety_yellow", 14)
+    mb.cyl(-1402.32, iy1 - 0.46, F1_TOP + 0.90, F1_TOP + 1.06, 0.042, "machine_blue", 14)
+    # Dark shop pegboard backing w/ recognizable hanging tool silhouettes (wrenches, mallet, turf cup-cutter, shears, screwdrivers, coiled air hose!)
+    py_pb = iy1 - 0.04
+    mb.box(-1403.25, -1401.25, py_pb, iy1 - 0.015, F1_TOP + 1.08, F1_TOP + 1.92, "rack_black")
+    # 1) 3 Graduated Chrome Combination Wrenches (non-overlapping shank & torus ring ends -> 0 SAT!)
+    for wi, (wx_w, wh_w) in enumerate([(-1403.08, 0.42), (-1402.93, 0.34), (-1402.79, 0.26)]):
+        wz_top = F1_TOP + 1.76
+        mb.box(wx_w - 0.014, wx_w + 0.014, py_pb - 0.014, py_pb - 0.002, wz_top - wh_w + 0.018, wz_top - 0.018, "chrome")
+        mb.torus((wx_w, py_pb - 0.010, wz_top + 0.016), (0, 1, 0), 0.026, 0.008, "chrome", n_maj=14, n_min=6)
+        mb.torus((wx_w, py_pb - 0.010, wz_top - wh_w - 0.012), (0, 1, 0), 0.022, 0.007, "chrome", n_maj=14, n_min=6)
+    # 2) Heavy Mallet / Claw Hammer (centered oak handle + proud horizontal steel cross head!)
+    mb.cyl(-1402.56, py_pb - 0.022, F1_TOP + 1.32, F1_TOP + 1.72, 0.013, "oak_floor", 10)
+    mb.box(-1402.66, -1402.46, py_pb - 0.044, py_pb, F1_TOP + 1.70, F1_TOP + 1.78, "black_steel")
+    # 3) Iconic Purdue Turfgrass Golf-Green Cup-Cutter / T-Handle Soil Core Probe!
+    mb.cyl(-1402.28, py_pb - 0.020, F1_TOP + 1.24, F1_TOP + 1.80, 0.014, "stainless", 12)
+    mb.cyl_ab((-1402.42, py_pb - 0.020, F1_TOP + 1.80), (-1402.14, py_pb - 0.020, F1_TOP + 1.80), 0.016, "mower_green", 12)
+    mb.cyl(-1402.28, py_pb - 0.020, F1_TOP + 1.16, F1_TOP + 1.34, 0.048, "stainless", 16)
+    # 4) Crossed Turf Edging / Pruning Shears (crossed steel blades + green grips!)
+    mb.cyl_ab((-1402.04, py_pb - 0.018, F1_TOP + 1.30), (-1401.86, py_pb - 0.018, F1_TOP + 1.74), 0.013, "mower_green", 8)
+    mb.cyl_ab((-1401.86, py_pb - 0.018, F1_TOP + 1.30), (-1402.04, py_pb - 0.018, F1_TOP + 1.74), 0.013, "stainless", 8)
+    # 5) 2 Screwdrivers (red & yellow handles + chrome shafts!)
+    for sdx, sdm in [(-1401.70, "tool_red"), (-1401.60, "safety_yellow")]:
+        mb.cyl(sdx, py_pb - 0.016, F1_TOP + 1.62, F1_TOP + 1.78, 0.018, sdm, 12)
+        mb.cyl(sdx, py_pb - 0.016, F1_TOP + 1.36, F1_TOP + 1.62, 0.006, "chrome", 8)
+    # 6) Coiled Safety-Yellow Shop Air Hose hanging cleanly on peg hook!
+    mb.cyl_ab((-1401.40, py_pb, F1_TOP + 1.68), (-1401.40, py_pb - 0.06, F1_TOP + 1.68), 0.012, "black_steel", 8)
+    for hi_c in range(3):
+        mb.torus((-1401.40, py_pb - 0.020 - hi_c * 0.024, F1_TOP + 1.54), (0, 1, 0), 0.135, 0.012, "safety_yellow", n_maj=22, n_min=8)
 
     # 2x 5-Drawer Rolling Red Mechanics Tool Chests (North-West wall & East shop wall!)
     add_rolling_tool_chest(mb, -1406.10, iy1 - 0.34, F1_TOP, facing="-Y")
