@@ -1,0 +1,188 @@
+{
+  "asset_id": "phi_kappa_psi_fid856",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/phi_kappa_psi_fid856.blend",
+  "asset_sha256": "373e290f542a2e0772938f5c6ebed2fbf38b0c49e7b3d48f5825075ac6dec60a",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_phi_kappa_psi_fid856",
+  "collection_ok": true,
+  "collections": [
+    "Asset_phi_kappa_psi_fid856"
+  ],
+  "root_ok": true,
+  "root_custom_props": {
+    "building_id": "phi_kappa_psi_fid856",
+    "building_name": "Phi Kappa Psi / Indiana Delta",
+    "address": "1307 Tower Drive, West Lafayette, IN 47906",
+    "source_feature_id": 856,
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -1116.752906,
+      605.237879
+    ]
+  },
+  "mesh_count": 7,
+  "light_count": 26,
+  "total_polys": 41425,
+  "material_count": 51,
+  "image_count": 3,
+  "bounds_local": {
+    "x": [
+      -19.3718,
+      18.5444
+    ],
+    "y": [
+      -15.3803,
+      15.9019
+    ],
+    "z": [
+      0.0,
+      17.69
+    ]
+  },
+  "z_ge_0_ok": true,
+  "massing_datablocks": [],
+  "stray_cameras": [],
+  "stray_curves_fonts": [],
+  "unparented_objects": [],
+  "visible_area_lights": [],
+  "unpacked_images": [],
+  "bad_image_paths": [],
+  "flat_2node_mats": [],
+  "tex_wave_wood": [],
+  "obj_tex_brick": [],
+  "mirrored_img_uvs_count": 0,
+  "non_manifold_edges": 0,
+  "smooth_gt65_edges": 0,
+  "inverted_shells_count": 0,
+  "island_count": 5351,
+  "bvh_bfs_floating_18mm_count": 0,
+  "bvh_bfs_floating_18mm_sample": [],
+  "bvh_bfs_floating_25mm_count": 0,
+  "sat_aabb_2d_4mm_count": 4,
+  "sat_aabb_2d_6mm_count": 8,
+  "sky_leaks": {},
+  "rear_sw_1f_win_hits": {
+    "u_-13.0": {
+      "dist": 1.615,
+      "obj": "PKP_Exterior_Shell",
+      "mat": "PKP_Brick_RedBrown"
+    },
+    "u_-9.8": {
+      "dist": 1.779,
+      "obj": "PKP_Windows_And_Doors",
+      "mat": "PKP_Window_Glass"
+    },
+    "u_-6.6": {
+      "dist": 1.779,
+      "obj": "PKP_Windows_And_Doors",
+      "mat": "PKP_Window_Glass"
+    }
+  },
+  "mesh_breakdown": [
+    {
+      "name": "PKP_Exterior_Shell",
+      "polys": 2566,
+      "verts": 3440,
+      "min": [
+        -18.534,
+        -13.881,
+        0.0
+      ],
+      "max": [
+        17.16,
+        14.516,
+        11.65
+      ]
+    },
+    {
+      "name": "PKP_Interior_Furniture",
+      "polys": 12432,
+      "verts": 17488,
+      "min": [
+        -17.264,
+        -11.1,
+        0.124
+      ],
+      "max": [
+        14.363,
+        12.722,
+        11.014
+      ]
+    },
+    {
+      "name": "PKP_Interior_Stairs",
+      "polys": 2194,
+      "verts": 2976,
+      "min": [
+        -12.911,
+        -13.008,
+        0.122
+      ],
+      "max": [
+        16.282,
+        7.777,
+        9.952
+      ]
+    },
+    {
+      "name": "PKP_Interior_Structure",
+      "polys": 6372,
+      "verts": 8816,
+      "min": [
+        -17.147,
+        -13.526,
+        0.01
+      ],
+      "max": [
+        16.882,
+        13.947,
+        11.64
+      ]
+    },
+    {
+      "name": "PKP_Portico_And_Site",
+      "polys": 10088,
+      "verts": 7216,
+      "min": [
+        -19.372,
+        -15.089,
+        0.0
+      ],
+      "max": [
+        11.878,
+        15.902,
+        10.34
+      ]
+    },
+    {
+      "name": "PKP_Roof_And_Trim",
+      "polys": 645,
+      "verts": 950,
+      "min": [
+        -19.009,
+        -15.38,
+        0.04
+      ],
+      "max": [
+        18.544,
+        15.263,
+        17.69
+      ]
+    },
+    {
+      "name": "PKP_Windows_And_Doors",
+      "polys": 7128,
+      "verts": 9520,
+      "min": [
+        -18.338,
+        -12.328,
+        0.14
+      ],
+      "max": [
+        16.128,
+        13.747,
+        10.948
+      ]
+    }
+  ]
+}
