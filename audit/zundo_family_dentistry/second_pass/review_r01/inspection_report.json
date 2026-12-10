@@ -1,0 +1,770 @@
+{
+  "building_id": "zundo_family_dentistry",
+  "manifest_id": "massing_zundo_family_dentistry_f840e2b",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/zundo_family_dentistry.blend",
+  "asset_sha256": "17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f",
+  "file_size_bytes": 1494540,
+  "blender_version": "5.3.1",
+  "elapsed_audit_s": 1.42,
+  "contract": {
+    "scene_name": "Building_zundo_family_dentistry",
+    "sole_collection_ok": true,
+    "collections": [
+      "Asset_massing_zundo_family_dentistry_f840e2b"
+    ],
+    "root_name": "AssetRoot_massing_zundo_family_dentistry_f840e2b",
+    "root_ok": true,
+    "object_count": 34,
+    "mesh_count": 6,
+    "light_count": 27,
+    "total_verts": 36548,
+    "total_polys": 30049,
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "tex_zundo_brand_sign.png",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "//textures/tex_zundo_brand_sign.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_brand_sign.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_brick.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_brick.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_brick.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_dental_chart.png",
+        "size": [
+          1024,
+          640
+        ],
+        "filepath": "//textures/tex_zundo_dental_chart.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_dental_chart.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_exit_sign.png",
+        "size": [
+          512,
+          192
+        ],
+        "filepath": "//textures/tex_zundo_exit_sign.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_exit_sign.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_limestone.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_limestone.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_limestone.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_oak_plank.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_oak_plank.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_oak_plank.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_pano_xray.png",
+        "size": [
+          1024,
+          576
+        ],
+        "filepath": "//textures/tex_zundo_pano_xray.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_pano_xray.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_shingle.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_shingle.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_shingle.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_siding.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_siding.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_siding.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_subway_tile.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_subway_tile.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_subway_tile.png"
+        ]
+      },
+      {
+        "name": "tex_zundo_terrazzo_vct.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/tex_zundo_terrazzo_vct.png",
+        "packed_filepaths": [
+          "//textures/tex_zundo_terrazzo_vct.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_local_m": {
+    "x": [
+      -7.64,
+      10.83
+    ],
+    "y": [
+      -14.75,
+      12.65
+    ],
+    "z": [
+      0.0,
+      5.755
+    ],
+    "min_z_ge_0": true
+  },
+  "materials": {
+    "total_materials": 56,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 51,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 63684,
+    "4mm": {
+      "diff_mat_same_normal": 279,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 73,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.57,
+          "center": [
+            3.619,
+            7.793,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.21,
+          "center": [
+            3.619,
+            7.793,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.17,
+          "center": [
+            3.677,
+            9.857,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.96,
+          "center": [
+            3.677,
+            -6.9,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.57,
+          "center": [
+            3.619,
+            7.793,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.21,
+          "center": [
+            3.619,
+            7.793,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.17,
+          "center": [
+            3.677,
+            9.857,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.96,
+          "center": [
+            3.677,
+            -6.9,
+            1.124
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 39.05,
+          "center": [
+            -6.642,
+            -4.377,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 2.41,
+          "center": [
+            -6.642,
+            -4.377,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 12.79,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 51.84,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 2.71,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 5.12,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Trim_White",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Eave_Soffit",
+          "dist_mm": 2.0,
+          "area_cm2": 5.12,
+          "center": [
+            3.619,
+            12.119,
+            3.194
+          ]
+        }
+      ]
+    },
+    "6mm": {
+      "diff_mat_same_normal": 402,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 111,
+      "samples": [
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.57,
+          "center": [
+            3.619,
+            7.793,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.21,
+          "center": [
+            3.619,
+            7.793,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.17,
+          "center": [
+            3.677,
+            9.857,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.96,
+          "center": [
+            3.677,
+            -6.9,
+            1.04
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.57,
+          "center": [
+            3.619,
+            7.793,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.21,
+          "center": [
+            3.619,
+            7.793,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 0.17,
+          "center": [
+            3.677,
+            9.857,
+            1.124
+          ]
+        },
+        {
+          "cat": "same_obj_same_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Limestone",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Limestone",
+          "dist_mm": 0.0,
+          "area_cm2": 12.96,
+          "center": [
+            3.677,
+            -6.9,
+            1.124
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 39.05,
+          "center": [
+            -6.642,
+            -4.377,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 2.41,
+          "center": [
+            -6.642,
+            -4.377,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 12.79,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 51.84,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 2.71,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Eave_Soffit",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Trim_White",
+          "dist_mm": 2.0,
+          "area_cm2": 5.12,
+          "center": [
+            -6.494,
+            4.137,
+            3.192
+          ]
+        },
+        {
+          "cat": "diff_mat_same_normal",
+          "obj_a": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_a": "Zundo_Trim_White",
+          "obj_b": "Zundo_Exterior_Trim_Porches_And_Site",
+          "mat_b": "Zundo_Eave_Soffit",
+          "dist_mm": 2.0,
+          "area_cm2": 5.12,
+          "center": [
+            3.619,
+            12.119,
+            3.194
+          ]
+        }
+      ]
+    }
+  },
+  "topology_and_shells_audit": {
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "total_closed_shells": 2364,
+    "inverted_count": 0,
+    "inverted_samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "total_islands": 2364,
+      "grounded_count": 2364,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_12cm": {
+      "total_islands": 2364,
+      "grounded_count": 2364,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "Zundo_Brand_Sign",
+      "Zundo_Brick_Tan",
+      "Zundo_Clapboard_Siding",
+      "Zundo_Clinical_VCT",
+      "Zundo_Dental_Anatomy_Chart",
+      "Zundo_Exit_Sign",
+      "Zundo_Limestone",
+      "Zundo_Oak_Plank_Floor",
+      "Zundo_Pano_XRay_Screen",
+      "Zundo_Roof_Shingle",
+      "Zundo_Subway_Tile"
+    ],
+    "total_image_textured_faces": 1265,
+    "mirrored_uv_face_count": 0,
+    "samples": []
+  },
+  "glazing_and_sky_audit": {
+    "clear_glazing_faces_checked": 48,
+    "frosted_glazing_faces": 2,
+    "blocked_glazing_count": 17,
+    "blocked_glazing_samples": [
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -10.2,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -6.2,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          -2.15,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          1.85,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          5.75,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -6.23,
+          9.85,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -4.3,
+          12.09,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -2.35,
+          12.09,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          2.15,
+          12.09,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      },
+      {
+        "mat": "Zundo_Glass_Clear",
+        "center": [
+          -4.1,
+          -12.33,
+          1.86
+        ],
+        "hit_pos_m": 0.002,
+        "hit_neg_m": 0.002
+      }
+    ],
+    "sky_leak_zones_checked": 15,
+    "sky_leaks_count": 1,
+    "sky_leak_samples": [
+      {
+        "zone": "112_staff_breakroom",
+        "elev": 25,
+        "az": 0
+      }
+    ]
+  }
+}
