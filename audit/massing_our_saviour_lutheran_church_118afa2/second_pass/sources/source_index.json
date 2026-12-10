@@ -1,0 +1,77 @@
+{
+  "building": "massing_our_saviour_lutheran_church_118afa2",
+  "centroid_wgs84": [
+    40.427803900496315,
+    -86.90853147703204
+  ],
+  "sources": {
+    "esri_z19_context.jpg": {
+      "bytes": 184979,
+      "sha256": "d1deda4d7d2247f3964e9cbce8b75e5426dd20c81e66304849f06888da524ad1"
+    },
+    "esri_z20_oslc.jpg": {
+      "bytes": 124633,
+      "sha256": "a889443eb5239fc92d0ae128a30af2ac8fadd6336cd228ab69d0028d89c7614f"
+    },
+    "esri_z20_osm_overlay.jpg": {
+      "bytes": 129697,
+      "sha256": "9477f3ad0250ff98c86494be477ea14930f56ac408ebf82968222328602b27c6"
+    },
+    "oslc_footprint_9v.json": {
+      "bytes": 1090,
+      "sha256": "388d8a2584169ca835893be21ca71052b4f6fc3d729986f16b5654d21dc3b118"
+    },
+    "oslc_lidar_stats.json": {
+      "bytes": 1077,
+      "sha256": "bce4d3a0284bef40399ca059a2abc6390ce696a841610f3e8af295f38a65a3da"
+    },
+    "oslc_ndhm_heatmap.png": {
+      "bytes": 25538,
+      "sha256": "0d4afa29069532a8bb42185db24f9157fc441f76953429ace47b2fd4e97ecddc"
+    },
+    "oslc_photo_2020_0405_110e3.png": {
+      "bytes": 1402863,
+      "sha256": "469d18b3b17c7dd49954527a8e55bf4bb34a2c645d318a7123b7ca2c38923d43"
+    },
+    "oslc_photo_2020_0420_115e.jpg": {
+      "bytes": 642364,
+      "sha256": "39d68a9611c221bb40c2f2e1eb5815bd561cb7105c80578c5c251e3d8f6c1799"
+    },
+    "oslc_photo_2020_0920_02.jpg": {
+      "bytes": 1135245,
+      "sha256": "3162279c81626346ea56fbd03cee34d96c7b69a1e97262d082546007147bf2bd"
+    },
+    "oslc_photo_2023_0716_105.jpg": {
+      "bytes": 551009,
+      "sha256": "882df017ca815a36c90da9c7acb845729d05562d25910901d4486f40de524196"
+    },
+    "sv_01_south_fowler_hero.jpg": {
+      "bytes": 112046,
+      "sha256": "3e85370af13f84a217f7dc76185beee81f6676b5dc20c2c459d8cb97d2179406"
+    },
+    "sv_02_sw_fowler_narthex.jpg": {
+      "bytes": 116025,
+      "sha256": "133e9c4cfb72d74c0a96cb931434596334813a66292bc637a2640291967fbbb5"
+    },
+    "sv_03_se_fowler_corner.jpg": {
+      "bytes": 97908,
+      "sha256": "ec7b7e36faf4eafe6c90267a8a3daa1afc8a82c779100f83908ce613aacbce69"
+    },
+    "sv_04_east_salisbury_side.jpg": {
+      "bytes": 191014,
+      "sha256": "8931d26cecbc5d353a51c332885a79e7b343a9a651707716830e95d19aa3291f"
+    },
+    "sv_05_ne_salisbury_rear.jpg": {
+      "bytes": 140034,
+      "sha256": "1abb6f851ea8d8b14da45038488bcb2a688f84b1ebb257ac18130970529987a4"
+    },
+    "sv_06_west_parking_side.jpg": {
+      "bytes": 105752,
+      "sha256": "cdb25c115e002680f8eb34899a05c906036d4a800e10cede94e0723805f1c86c"
+    },
+    "sv_captures.json": {
+      "bytes": 1314,
+      "sha256": "ee00d274964748f6280091b4b784f1b13c564d4c9287582d253940c343284dfc"
+    }
+  }
+}

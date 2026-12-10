@@ -1,0 +1,56 @@
+[
+  {
+    "file": "sv_01_south_fowler_hero.jpg",
+    "panoid": "c7nrs4LV2U1ReZrmbV_sFQ",
+    "pano_lat": 40.427584491706504,
+    "pano_lon": -86.90848637303118,
+    "yaw": 351.1,
+    "pitch": -14,
+    "bytes": 112046
+  },
+  {
+    "file": "sv_02_sw_fowler_narthex.jpg",
+    "panoid": "LrpypC90ePTX1eVUb8K87g",
+    "pano_lat": 40.42758732297526,
+    "pano_lon": -86.90872366639961,
+    "yaw": 34.0,
+    "pitch": -12,
+    "bytes": 116025
+  },
+  {
+    "file": "sv_03_se_fowler_corner.jpg",
+    "panoid": "U2vS2MX7U51NWHU6yr8h_Q",
+    "pano_lat": 40.42756701290459,
+    "pano_lon": -86.90812503944565,
+    "yaw": 307.4,
+    "pitch": -14,
+    "bytes": 97908
+  },
+  {
+    "file": "sv_04_east_salisbury_side.jpg",
+    "panoid": "56BmpSPMdzPty7d0ZgyGGQ",
+    "pano_lat": 40.4278530308938,
+    "pano_lon": -86.9081295513526,
+    "yaw": 260.9,
+    "pitch": -12,
+    "bytes": 191014
+  },
+  {
+    "file": "sv_05_ne_salisbury_rear.jpg",
+    "panoid": "4L-FIWMlJAqcW7kbWVZQFw",
+    "pano_lat": 40.428179368635206,
+    "pano_lon": -86.90814614598976,
+    "yaw": 218.0,
+    "pitch": -12,
+    "bytes": 140034
+  },
+  {
+    "file": "sv_06_west_parking_side.jpg",
+    "panoid": "w61Rp-cp4C0bf2BROv6Mbw",
+    "pano_lat": 40.42758920350872,
+    "pano_lon": -86.90884082144507,
+    "yaw": 47.6,
+    "pitch": -10,
+    "bytes": 105752
+  }
+]

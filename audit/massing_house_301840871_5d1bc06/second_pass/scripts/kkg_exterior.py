@@ -120,11 +120,17 @@ def _add_arched_dormer(bm_roof, bm_trim, bm_glass, axis, eave_c, out_dir, s_mid,
     b_ori(bm_roof, s0 - 0.04, s1 + 0.04, dlo_o, dhi_o, z_arch_c, z_arch_c + 0.14, mi_slate)
     b_ori(bm_roof, s0 + 0.10, s1 - 0.10, dlo_o, dhi_o, z_arch_c + 0.14, z_top - 0.06, mi_slate)
     b_ori(bm_roof, s0 + 0.28, s1 - 0.28, dlo_o, dhi_o, z_top - 0.06, z_top + 0.04, mi_slate)
-    # Interior clean cream plaster alcove cheeks, soffit & sill bench (ZERO raw slate inside 3F!)
-    b_ori(bm_roof, s0 + 0.08, s0 + 0.14, dlo_i, dhi_i, z_bot, z_arch_c, mi_plaster)
-    b_ori(bm_roof, s1 - 0.14, s1 - 0.08, dlo_i, dhi_i, z_bot, z_arch_c, mi_plaster)
-    b_ori(bm_roof, s0 + 0.08, s1 - 0.08, dlo_i, dhi_i, z_arch_c - 0.02, z_arch_c + 0.06, mi_plaster)
-    b_ori(bm_roof, s0 + 0.08, s1 - 0.08, dlo_i, dhi_i, z_bot - 0.05, z_bot + 0.05, mi_plaster)
+    # Watertight Interior Cream Plaster Dormer Alcove Surround (strictly recessed behind outer mansard slope -> ZERO exterior poke-through & ZERO 3F cracks!)
+    d_in_deep = eave_c - out_dir * 1.85
+    d_upper_in = eave_c - out_dir * 1.55  # Strictly inside mansard slope at Z=10.56 m (mansard is at 1.49 m)!
+    dlo_a, dhi_a = min(d_front - out_dir * 0.14, d_in_deep), max(d_front - out_dir * 0.14, d_in_deep)
+    dlo_u, dhi_u = min(d_upper_in, d_in_deep), max(d_upper_in, d_in_deep)
+    b_ori(bm_roof, s0 - 0.14, s0 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_arch_c + 0.04, mi_plaster)
+    b_ori(bm_roof, s1 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_arch_c + 0.04, mi_plaster)
+    b_ori(bm_roof, s0 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_arch_c - 0.02, z_arch_c + 0.06, mi_plaster)
+    b_ori(bm_roof, s0 - 0.14, s1 + 0.14, dlo_a, dhi_a, z_bot - 0.12, z_bot + 0.05, mi_plaster)
+    # Upper recessed plaster bulkhead sealing cleanly up to 3F ceiling (strictly interior of slate roof!)
+    b_ori(bm_roof, s0 - 0.16, s1 + 0.16, dlo_u, dhi_u, z_arch_c - 0.02, Z_ROOF - 0.34, mi_plaster)
 
     # Cream carved limestone front surround & segmental arch pediment (matching purdue_student_life_2017.jpg!)
     f_o = d_front + out_dir * 0.07
@@ -284,8 +290,8 @@ def build_exterior(M, coll, root):
                  M["wrought_iron"], M["bronze"], M["tex_portal"], M["warm_glow"], M["brass"]]
     MI_SASH, MI_LIME, MI_SHUT, MI_VERD, MI_IRON, MI_BRZ, MI_PORTAL_TX, MI_GLOW, MI_BRASS = range(9)
 
-    glass_mats = [M["glass"]]
-    MI_GLASS = 0
+    glass_mats = [M["glass"], M["frosted_glass"]]
+    MI_GLASS, MI_FROST = 0, 1
 
     # 1. Raised Warm Limestone Water-Table Plinth (Z = 0.00..0.60 m) + beveled drip course
     bm_box(bm_wall, SW_X0 - 0.04, SW_X1 + 0.04, SW_Y0 - 0.04, SW_Y1, Z_GRADE, Z_F1, MI_PLINTH)
@@ -298,19 +304,21 @@ def build_exterior(M, coll, root):
     Z1_W0, Z1_W1 = Z_F1 + 0.80, Z_F1 + 2.65
     Z2_W0, Z2_W1 = Z_F2 + 0.78, Z_F2 + 2.48
 
-    def build_facade(axis, outer_c, out_dir, s0, s1, win_specs, door_specs=()):
+    def build_facade(axis, outer_c, out_dir, s0, s1, win_specs, door_specs=(), frosted_keys=()):
         """win_specs: list of (s_mid, width, levels, shutters) where levels subset of (1, 2)."""
         openings = []
         for s_mid, w, lvls, sh in win_specs:
             hw = 0.5 * w
             if 1 in lvls:
                 openings.append((s_mid - hw, s_mid + hw, Z1_W0, Z1_W1))
+                gmi = MI_FROST if (1, round(s_mid, 1)) in frosted_keys else MI_GLASS
                 _add_paired_window(bm_trim, bm_glass, axis, outer_c, out_dir, s_mid, Z1_W0, Z1_W1, w,
-                                   MI_SASH, MI_LIME, MI_SHUT, MI_GLASS, shutters=sh)
+                                   MI_SASH, MI_LIME, MI_SHUT, gmi, shutters=sh)
             if 2 in lvls:
                 openings.append((s_mid - hw, s_mid + hw, Z2_W0, Z2_W1))
+                gmi = MI_FROST if (2, round(s_mid, 1)) in frosted_keys else MI_GLASS
                 _add_paired_window(bm_trim, bm_glass, axis, outer_c, out_dir, s_mid, Z2_W0, Z2_W1, w,
-                                   MI_SASH, MI_LIME, MI_SHUT, MI_GLASS, shutters=sh)
+                                   MI_SASH, MI_LIME, MI_SHUT, gmi, shutters=sh)
         for ds0, ds1, dz0, dz1 in door_specs:
             openings.append((ds0, ds1, dz0, dz1))
 
@@ -336,12 +344,13 @@ def build_exterior(M, coll, root):
     build_facade("x", NW_Y1, +1, NW_X0, NW_X1 - 0.32,
                  [(-399.60, 1.48, (1, 2), True), (-396.30, 1.48, (1, 2), True), (-393.00, 1.48, (1, 2), True),
                   (-389.60, 1.48, (1, 2), True), (-386.20, 1.48, (2,), True), (-382.80, 1.48, (1, 2), True)])
-    # (f) Central + North West Rear Facade (w/ rear kitchen service door at Y=60.1)
+    # (f) Central + North West Rear Facade (frosted privacy glazing on 1F ADA & 2F Sister Restroom windows!)
     build_facade("y", CS_X0, -1, SW_Y1, NW_Y1 - 0.32,
                  [(57.10, 1.48, (1, 2), True), (60.10, 1.48, (2,), True), (63.10, 1.48, (1, 2), True),
                   (66.20, 1.48, (1, 2), True), (69.30, 1.48, (1, 2), True), (73.80, 1.48, (1, 2), True),
                   (77.20, 1.48, (1, 2), True), (80.40, 1.48, (1, 2), True)],
-                 door_specs=[(59.55, 60.65, Z_F1, Z_F1 + 2.25)])
+                 door_specs=[(59.55, 60.65, Z_F1, Z_F1 + 2.25)],
+                 frosted_keys={(1, 66.2), (1, 69.3), (2, 60.1), (2, 63.1), (2, 66.2)})
     # (g) South Wing West Step-Out North Wall
     build_facade("x", SW_Y1, +1, SW_X0, CS_X0, [])
     # (h) South Wing West Facade
@@ -429,9 +438,30 @@ def build_exterior(M, coll, root):
     bm_cyl(bm_trim, px + 0.12, ey, Z_F1 + 2.12, Z_F1 + 2.36, 0.085, 0.10, 6, MI_GLOW)
     bm_cyl(bm_trim, px + 0.12, ey, Z_F1 + 2.06, Z_F1 + 2.12, 0.03, 0.085, 6, MI_IRON)
 
-    # Rear Kitchen Service Door (West wall Y = 60.10)
-    bm_box(bm_trim, CS_X0 + 0.10, CS_X0 + 0.18, 59.58, 60.62, Z_F1 + 0.02, Z_F1 + 2.23, MI_SHUT)
-    bm_cyl(bm_trim, CS_X0 + 0.07, 60.45, Z_F1 + 0.98, Z_F1 + 1.06, 0.03, 0.03, 12, MI_BRASS)
+    # Grounded Rear Kitchen Service Door (West wall Y=60.10: limestone casing, raised panels, brass levers, 3-step stoop & rail!)
+    bm_box(bm_trim, CS_X0 - 0.06, CS_X0 + 0.06, 59.45, 59.56, Z_F1, Z_F1 + 2.34, MI_LIME)
+    bm_box(bm_trim, CS_X0 - 0.06, CS_X0 + 0.06, 60.64, 60.75, Z_F1, Z_F1 + 2.34, MI_LIME)
+    bm_box(bm_trim, CS_X0 - 0.08, CS_X0 + 0.06, 59.42, 60.78, Z_F1 + 2.25, Z_F1 + 2.40, MI_LIME)
+    # Interior white door casing on Kitchen side (X = CS_X0 + 0.30..0.34)
+    bm_box(bm_trim, CS_X0 + 0.28, CS_X0 + 0.34, 59.48, 59.56, Z_F1, Z_F1 + 2.32, MI_SASH)
+    bm_box(bm_trim, CS_X0 + 0.28, CS_X0 + 0.34, 60.64, 60.72, Z_F1, Z_F1 + 2.32, MI_SASH)
+    bm_box(bm_trim, CS_X0 + 0.28, CS_X0 + 0.34, 59.48, 60.72, Z_F1 + 2.24, Z_F1 + 2.32, MI_SASH)
+    bm_box(bm_trim, CS_X0 + 0.10, CS_X0 + 0.18, 59.56, 60.64, Z_F1 + 0.02, Z_F1 + 2.24, MI_SHUT)
+    for pz0, pz1 in [(Z_F1 + 0.18, Z_F1 + 0.96), (Z_F1 + 1.16, Z_F1 + 2.04)]:
+        bm_box(bm_trim, CS_X0 + 0.075, CS_X0 + 0.205, 59.72, 60.04, pz0, pz1, MI_SHUT)
+        bm_box(bm_trim, CS_X0 + 0.075, CS_X0 + 0.205, 60.16, 60.48, pz0, pz1, MI_SHUT)
+    # Exterior & interior brass lever handles
+    bm_box(bm_trim, CS_X0 + 0.03, CS_X0 + 0.10, 60.42, 60.56, Z_F1 + 0.99, Z_F1 + 1.03, MI_BRASS)
+    bm_box(bm_trim, CS_X0 + 0.18, CS_X0 + 0.25, 60.42, 60.56, Z_F1 + 0.99, Z_F1 + 1.03, MI_BRASS)
+    # Grounded concrete/limestone service stoop & 3 steps descending West from Z=0.60 -> Z=0.00 + iron handrail!
+    bm_box(bm_trim, CS_X0 - 0.88, CS_X0, 59.35, 60.85, Z_GRADE, Z_F1, MI_LIME)
+    bm_box(bm_trim, CS_X0 - 1.18, CS_X0 - 0.88, 59.45, 60.75, Z_GRADE, 0.40, MI_LIME)
+    bm_box(bm_trim, CS_X0 - 1.48, CS_X0 - 1.18, 59.45, 60.75, Z_GRADE, 0.20, MI_LIME)
+    for ry in (59.42, 60.78):
+        bm_cyl(bm_trim, CS_X0 - 0.08, ry, Z_F1, Z_F1 + 0.88, 0.018, 0.018, 8, MI_IRON)
+        bm_cyl(bm_trim, CS_X0 - 0.82, ry, Z_F1, Z_F1 + 0.88, 0.018, 0.018, 8, MI_IRON)
+        bm_cyl(bm_trim, CS_X0 - 1.42, ry, 0.20, 1.06, 0.018, 0.018, 8, MI_IRON)
+        bm_box(bm_trim, CS_X0 - 0.84, CS_X0 - 0.06, ry - 0.018, ry + 0.018, Z_F1 + 0.84, Z_F1 + 0.89, MI_IRON)
 
     # 5. Signature Verdigris Patina Copper Cylindrical Downspouts w/ Ornate Hopper Leader Heads (matching photo!)
     for dx, dy in [
@@ -455,9 +485,9 @@ def build_exterior(M, coll, root):
     for dy in cs_w_dormers:
         _add_arched_dormer(bm_roof, bm_trim, bm_glass, "y", CS_X0 - 0.10, -1, dy, MI_SLATE, MI_RPLAST, MI_LIME, MI_SASH, MI_GLASS)
 
-    # North Wing Mansard (punch South slope where Central Spine joins so ZERO slate blocks 3F passage!)
+    # North Wing Mansard (punch South slope at Central Spine junction AND behind NE corner turret dormer!)
     nw_holes = [
-        ("S", -402.50, -390.85), ("S", -383.36, -382.24), ("E", 74.44, 75.56), ("E", 79.04, 80.16),
+        ("S", -402.50, -390.85), ("S", -389.02, -386.30), ("S", -383.36, -382.24), ("E", 74.44, 75.56), ("E", 79.04, 80.16),
         ("N", -399.06, -397.94), ("N", -394.06, -392.94), ("N", -389.06, -387.94), ("N", -384.06, -382.94),
         ("W", 76.64, 77.76),
     ]
@@ -470,20 +500,34 @@ def build_exterior(M, coll, root):
         _add_arched_dormer(bm_roof, bm_trim, bm_glass, "x", NW_Y1 + 0.10, +1, dx, MI_SLATE, MI_RPLAST, MI_LIME, MI_SASH, MI_GLASS)
     _add_arched_dormer(bm_roof, bm_trim, bm_glass, "y", NW_X0 - 0.10, -1, 77.20, MI_SLATE, MI_RPLAST, MI_LIME, MI_SASH, MI_GLASS)
 
-    # Signature North Wing SW Corner Projecting Mansard Turret Dormer (seen right side of purdue_student_life_2017.jpg!)
+    # Signature North Wing SW Corner Projecting Mansard Turret Dormer w/ RECESSED GLAZED MULTI-PANE WINDOWS!
     tx0, tx1, ty0, ty1 = -389.02, -386.30, 71.55, 73.90
-    bm_box(bm_roof, tx0, tx1, ty0, ty1, z_m0, z_m0 + 1.85, MI_SLATE)
-    bm_box(bm_roof, tx0 + 0.30, tx1 - 0.30, ty0 + 0.30, ty1 - 0.30, z_m0 + 1.85, z_m0 + 2.75, MI_SLATE)
-    bm_box(bm_trim, tx0 - 0.08, tx1 + 0.08, ty0 - 0.08, ty1 + 0.08, z_m0 + 1.78, z_m0 + 1.92, MI_LIME)
-    # Turret multi-pane windows facing West into courtyard & South!
-    bm_box(bm_trim, tx0 - 0.04, tx0 + 0.04, ty0 + 0.45, ty1 - 0.45, z_m0 + 0.38, z_m0 + 1.58, MI_SASH)
-    bm_box(bm_trim, tx0 - 0.05, tx0 + 0.02, ty0 + 0.56, ty1 - 0.56, z_m0 + 0.48, z_m0 + 1.48, MI_SHUT)
-    bm_box(bm_trim, tx0 + 0.45, tx1 - 0.45, ty0 - 0.04, ty0 + 0.04, z_m0 + 0.38, z_m0 + 1.58, MI_SASH)
-    bm_box(bm_trim, tx0 + 0.56, tx1 - 0.56, ty0 - 0.05, ty0 + 0.02, z_m0 + 0.48, z_m0 + 1.48, MI_SHUT)
+    tz0, tz1 = z_m0, z_m0 + 1.85
+    # Hollow turret walls so recessed glazed windows open into a warm cream-plaster interior bay (0 blocked glazing!)
+    bm_box(bm_roof, tx0, tx1, ty0, ty1, tz1, tz1 + 0.12, MI_SLATE)
+    bm_box(bm_roof, tx0 + 0.30, tx1 - 0.30, ty0 + 0.30, ty1 - 0.30, tz1 + 0.12, z_m0 + 2.75, MI_SLATE)
+    bm_box(bm_trim, tx0 - 0.08, tx1 + 0.08, ty0 - 0.08, ty1 + 0.08, tz1 - 0.06, tz1 + 0.08, MI_LIME)
+    # Turret South face (Y=ty0) punched around recessed 6-pane window (X = tx0+0.55..tx1-0.55, Z = tz0+0.38..tz0+1.58)
+    bm_box(bm_roof, tx0, tx0 + 0.55, ty0, ty0 + 0.24, tz0, tz1, MI_SLATE)
+    bm_box(bm_roof, tx1 - 0.55, tx1, ty0, ty0 + 0.24, tz0, tz1, MI_SLATE)
+    bm_box(bm_roof, tx0 + 0.55, tx1 - 0.55, ty0, ty0 + 0.24, tz0, tz0 + 0.38, MI_SLATE)
+    bm_box(bm_roof, tx0 + 0.55, tx1 - 0.55, ty0, ty0 + 0.24, tz0 + 1.58, tz1, MI_SLATE)
+    # Turret West face (X=tx0) punched around recessed 6-pane window (Y = ty0+0.62..ty1-0.48, cleanly clear of NE valley!)
+    bm_box(bm_roof, tx0, tx0 + 0.24, ty0 + 0.24, ty0 + 0.62, tz0, tz1, MI_SLATE)
+    bm_box(bm_roof, tx0, tx0 + 0.24, ty1 - 0.48, ty1, tz0, tz1, MI_SLATE)
+    bm_box(bm_roof, tx0, tx0 + 0.24, ty0 + 0.62, ty1 - 0.48, tz0, tz0 + 0.38, MI_SLATE)
+    bm_box(bm_roof, tx0, tx0 + 0.24, ty0 + 0.62, ty1 - 0.48, tz0 + 1.58, tz1, MI_SLATE)
+    # Turret East & North solid backing walls (plaster-lined interior >= 0.70 m behind glass -> 0 blocked glazing!)
+    bm_box(bm_roof, tx1 - 0.16, tx1, ty0 + 0.24, ty1, tz0, tz1, MI_RPLAST)
+    bm_box(bm_roof, tx0 + 0.24, tx1 - 0.16, ty1 - 0.16, ty1, tz0, tz1, MI_RPLAST)
+    _add_paired_window(bm_trim, bm_glass, "x", ty0, -1, 0.5 * (tx0 + tx1), tz0 + 0.38, tz0 + 1.58,
+                       (tx1 - tx0) - 1.10, MI_SASH, MI_LIME, MI_SHUT, MI_GLASS, shutters=False)
+    _add_paired_window(bm_trim, bm_glass, "y", tx0, -1, 0.5 * (ty0 + 0.62 + ty1 - 0.48), tz0 + 0.38, tz0 + 1.58,
+                       (ty1 - 0.48) - (ty0 + 0.62), MI_SASH, MI_LIME, MI_SHUT, MI_GLASS, shutters=False)
 
-    # South Wing Mansard (punch North slope where Central Spine joins so ZERO slate blocks 3F passage!)
+    # South Wing Mansard (punch North slope strictly where Central Spine meets [-402.30..-390.85] -> crisp sloped SW step-out!)
     sw_holes = [
-        ("N", -402.50, -390.85), ("N", -388.36, -387.24), ("E", 46.44, 47.56), ("E", 51.24, 52.36),
+        ("N", -402.30, -390.85), ("N", -388.36, -387.24), ("E", 46.44, 47.56), ("E", 51.24, 52.36),
         ("S", -400.76, -399.64), ("S", -396.56, -395.44), ("S", -392.36, -391.24), ("S", -388.16, -387.04),
         ("W", 46.44, 47.56), ("W", 51.24, 52.36),
     ]
@@ -496,9 +540,12 @@ def build_exterior(M, coll, root):
     for dx in (-400.20, -396.00, -391.80, -387.60):
         _add_arched_dormer(bm_roof, bm_trim, bm_glass, "x", SW_Y0 - 0.10, -1, dx, MI_SLATE, MI_RPLAST, MI_LIME, MI_SASH, MI_GLASS)
 
-    # Watertight slate valley gusset caps sealing NE inner corner & SW step-out roof junctions!
-    bm_box(bm_roof, -392.60, -390.85, 71.65, 73.45, z_m0, Z_ROOF - 0.14, MI_SLATE)
-    bm_box(bm_roof, -403.85, -402.20, 53.40, 55.12, z_m0, Z_ROOF - 0.14, MI_SLATE)
+    # True Sloped 45-deg French Mansard Valley Triangles sealing NE & SE inner courtyard valleys flush w/ 10.90 m deck!
+    # NE courtyard inner valley corner at (-390.88, 71.75, z_m0) -> (-392.53, 73.40, Z_ROOF)
+    _add_mansard_slope(bm_roof, (-390.88, 71.75, z_m0), (-390.88, 73.40, z_m0), (-392.53, 73.40, Z_ROOF), (-392.53, 71.75, Z_ROOF), MI_SLATE)
+    _add_mansard_slope(bm_roof, (-390.88, 71.75, z_m0), (-389.05, 71.75, z_m0), (-389.05, 73.40, Z_ROOF), (-392.53, 73.40, Z_ROOF), MI_SLATE)
+    # SW step-out sloped valley transition triangle flush w/ Z_ROOF (ZERO protruding vertical box!)
+    _add_mansard_slope(bm_roof, (-402.55, 55.08, z_m0), (-403.88, 55.08, z_m0), (-402.23, 53.43, Z_ROOF), (-400.90, 53.43, Z_ROOF), MI_SLATE)
 
     # 7. Three Carved Cream Limestone Chimneys rising cleanly to Z = 12.40 m (matching LiDAR 12.4 m peak!)
     for cx, cy in [(-397.20, 72.60), (-396.60, 54.40), (-385.50, 80.90)]:

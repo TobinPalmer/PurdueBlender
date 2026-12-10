@@ -169,6 +169,30 @@ def _architectural_glass():
     return m
 
 
+def _frosted_privacy_glass():
+    """Frosted milky privacy glazing for restroom windows (diffuses outdoor view while transmitting bright daylight!)."""
+    m, nt, _, out = _new_mat("KKG_Frosted_Glass")
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+    trans.inputs["Color"].default_value = (0.94, 0.96, 0.98, 1.0)
+    transl = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    transl.inputs["Color"].default_value = (0.86, 0.91, 0.95, 1.0)
+    diff = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    diff.inputs["Color"].default_value = (0.88, 0.92, 0.95, 1.0)
+    mix_f = nt.nodes.new("ShaderNodeMixShader")
+    mix_f.inputs["Fac"].default_value = 0.62
+    mix_sh = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(diff.outputs["BSDF"], mix_f.inputs[1])
+    nt.links.new(transl.outputs["BSDF"], mix_f.inputs[2])
+    nt.links.new(lp.outputs["Is Shadow Ray"], mix_sh.inputs["Fac"])
+    nt.links.new(mix_f.outputs["Shader"], mix_sh.inputs[1])
+    nt.links.new(trans.outputs["BSDF"], mix_sh.inputs[2])
+    nt.links.new(mix_sh.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
 def _img_mat(name, fname, rough=0.55, emit_str=0.0):
     m, nt, bsdf, _ = _new_mat(name)
     p = TEX_DIR / fname
@@ -205,7 +229,10 @@ def build_materials():
     M["chrome"]       = _simple("KKG_Chrome", (0.84, 0.86, 0.88), rough=0.14, metal=0.96)
     M["stainless"]    = _simple("KKG_Stainless", (0.58, 0.60, 0.62), rough=0.26, metal=0.92)
     M["glass"]        = _architectural_glass()
+    M["frosted_glass"]= _frosted_privacy_glass()
     M["mirror"]       = _simple("KKG_Mirror", (0.90, 0.92, 0.94), rough=0.02, metal=0.98)
+    M["tile_bath_flr"]= _wood_floor("KKG_Bath_Floor_Tile", (0.72, 0.75, 0.78), (0.86, 0.85, 0.82), scale=3.8, rough=0.26)
+    M["charred_log"]  = _simple("KKG_Charred_Log", (0.04, 0.03, 0.025), rough=0.92)
 
     # Interior Finishes
     M["plaster_cream"]= _simple("KKG_Plaster_Cream", (0.80, 0.76, 0.68), rough=0.80)

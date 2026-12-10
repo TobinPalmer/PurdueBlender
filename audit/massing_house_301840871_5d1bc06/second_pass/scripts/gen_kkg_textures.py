@@ -140,10 +140,10 @@ def make_composite_wall():
     dr = ImageDraw.Draw(im)
     dr.rectangle((28, 28, W - 28, H - 28), outline=(32, 52, 86, 255), width=18)
     dr.rectangle((56, 56, W - 56, H - 56), outline=(198, 166, 86, 255), width=6)
-    f_h = fnt(FONT_SERIF_B, 68)
+    f_h = fnt(FONT_SERIF_B, 52)
     t = "KAPPA KAPPA GAMMA  •  GAMMA DELTA  •  PURDUE"
     bb = dr.textbbox((0, 0), t, font=f_h)
-    dr.text(((W - (bb[2] - bb[0])) // 2, 92), t, font=f_h, fill=(28, 46, 78, 255))
+    dr.text(((W - (bb[2] - bb[0])) // 2, 98), t, font=f_h, fill=(28, 46, 78, 255))
     # Portrait grid (4 rows x 9 cols)
     tones = [(62, 84, 118), (82, 102, 134), (50, 70, 102), (96, 114, 142)]
     for r in range(4):

@@ -19,7 +19,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(r"C:\Users\Tobin\Documents\Blender\PurdueMap") if os.name == "nt" else Path("/mnt/c/Users/Tobin/Documents/Blender/PurdueMap")
 BLEND_PATH = ROOT / "modular" / "buildings" / "massing_house_301840871_5d1bc06.blend"
 MANIFEST_PATH = ROOT / "modular" / "manifest.json"
-ROUND_NAME = os.environ.get("KKG_ROUND", "r01")
+ROUND_NAME = os.environ.get("KKG_ROUND", "r02")
 OUT_DIR = ROOT / "audit" / "massing_house_301840871_5d1bc06" / "second_pass" / ROUND_NAME
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -253,15 +253,24 @@ def _add_render_only_context(sc):
             f.smooth = True
 
     def leaf_blob(cx, cy, cz, rx, ry, rz, mi, seed=0):
-        ret = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
-        verts = ret["verts"]
-        for i, v in enumerate(verts):
-            p = v.co
-            j = 0.78 + 0.36 * abs(math.sin((i + 1) * 2.13 + seed * 1.9 + p.x * 3.1 + p.y * 2.7))
-            v.co = (cx + p.x * rx * j, cy + p.y * ry * j, cz + p.z * rz * j)
-        for f in {f for v in verts for f in v.link_faces}:
-            f.material_index = mi
-            f.smooth = False
+        """Dense multi-frond deciduous tree foliage cluster (20 angled botanical diamond leaves!)."""
+        for k in range(20):
+            ang = k * 2.39996 + seed * 1.37
+            pitch = -0.35 + 1.05 * ((k % 5) / 4.0)
+            flen = min(rx, ry) * (0.95 + 0.35 * ((k + seed) % 3) / 2.0)
+            fwid = flen * 0.56
+            cyw, syw = math.cos(ang), math.sin(ang)
+            cp, sp = math.cos(pitch), math.sin(pitch)
+            fx, fy, fz = cyw * cp, syw * cp, sp
+            rxv, ryv = -syw, cyw
+            ox = cx + rx * 0.25 * cyw
+            oy = cy + ry * 0.25 * syw
+            oz = cz + rz * 0.25 * math.sin(k * 1.9 + seed)
+            p0 = (ox, oy, oz)
+            p1 = (ox + fx * flen * 0.45 + rxv * fwid * 0.5, oy + fy * flen * 0.45 + ryv * fwid * 0.5, oz + fz * flen * 0.45)
+            p2 = (ox + fx * flen, oy + fy * flen, oz + fz * flen - fwid * 0.08)
+            p3 = (ox + fx * flen * 0.45 - rxv * fwid * 0.5, oy + fy * flen * 0.45 - ryv * fwid * 0.5, oz + fz * flen * 0.45)
+            bm.faces.new([bm.verts.new(p) for p in (p0, p1, p2, p3)]).material_index = mi
 
     # Wide surrounding campus lawn at Z = -0.025 (strictly below saved courtyard Z=0.01 -> zero z-fighting!)
     box(-480, -310, -25, 155, -0.08, -0.025, 0)
@@ -366,13 +375,13 @@ def render_suite():
         ("ext_01_east_courtyard_hero.png",   (-371.5, 62.5, 2.2),  (-389.5, 64.2, 5.2), 28),
         ("ext_02_se_waldron_oblique.png",    (-366.0, 34.0, 6.0),  (-391.0, 61.5, 5.5), 32),
         ("ext_03_ne_waldron_4th.png",        (-366.5, 96.0, 6.0),  (-390.0, 67.5, 5.5), 32),
-        ("ext_04_north_4th_st.png",          (-391.0, 102.0, 4.5), (-391.0, 77.0, 5.5), 30),
+        ("ext_04_north_4th_st.png",          (-391.0, 105.0, 5.0), (-391.0, 77.0, 5.8), 28),
         ("ext_05_nw_rear_corner.png",        (-422.0, 96.0, 6.5),  (-394.0, 66.0, 5.5), 32),
-        ("ext_06_west_rear_elevation.png",   (-425.0, 63.0, 5.5),  (-398.0, 63.0, 5.5), 28),
+        ("ext_06_west_rear_elevation.png",   (-432.5, 63.0, 5.5),  (-398.0, 63.0, 5.8), 26),
         ("ext_07_sw_rear_corner.png",        (-422.0, 30.0, 6.5),  (-394.0, 58.0, 5.5), 32),
         ("ext_08_south_elevation.png",       (-394.0, 24.0, 4.5),  (-394.0, 50.0, 5.5), 30),
         ("ext_09_high_se_aerial.png",        (-360.0, 32.0, 32.0), (-392.0, 63.5, 5.0), 35),
-        ("ext_10_portal_sign_closeup.png",   (-375.5, 63.0, 1.85), (-387.5, 64.2, 2.3), 30),
+        ("ext_10_portal_sign_closeup.png",   (-374.2, 62.6, 1.85), (-386.8, 63.2, 2.25), 27),
     ]
     for fn, loc, tgt, fl in ext_views:
         if fn.startswith(("ext_05", "ext_06", "ext_07")):
@@ -390,10 +399,10 @@ def render_suite():
         ("int_04_f1_chapter_dining_hall.png",  (-386.2, 45.2, 2.15), (-396.5, 50.8, 1.60), 22),
         ("int_05_f1_commercial_kitchen.png",   (-397.4, 55.8, 2.10), (-400.6, 62.2, 1.50), 22),
         ("int_06_f1_walnut_library.png",       (-401.2, 81.4, 2.10), (-394.8, 75.5, 1.60), 22),
-        ("int_07_f1_ada_restroom.png",         (-396.9, 68.4, 2.00), (-401.2, 68.3, 1.35), 18),
-        ("int_08_f1_house_director_suite.png", (-391.9, 55.6, 2.00), (-395.2, 59.6, 1.45), 22),
+        ("int_07_f1_ada_restroom.png",         (-396.85, 70.35, 2.08), (-400.85, 67.45, 1.35), 15),
+        ("int_08_f1_house_director_suite.png", (-391.9, 55.6, 2.15), (-395.2, 59.5, 1.65), 21),
         ("int_09_f2_chapter_corridor.png",     (-396.7, 55.4, 5.65), (-396.7, 66.0, 5.45), 22),
-        ("int_10_f2_sorority_suite.png",       (-393.8, 75.4, 5.65), (-390.5, 81.2, 5.15), 22),
+        ("int_10_f2_sorority_suite.png",       (-393.9, 75.5, 5.65), (-389.6, 80.2, 5.20), 20),
         ("int_11_f2_recruitment_lounge.png",   (-386.0, 45.0, 5.65), (-392.4, 50.2, 5.30), 22),
         ("int_12_f3_mansard_dormer_dorm.png",  (-393.5, 56.2, 8.85), (-397.5, 64.5, 8.35), 22),
     ]

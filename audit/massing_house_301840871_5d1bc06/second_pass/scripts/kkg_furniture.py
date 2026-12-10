@@ -2,11 +2,29 @@
 All helpers place geometry with 0.000 mm floor/counter contact and zero overlaps.
 """
 import math
+import bmesh
 from kkg_config import bm_box, bm_cyl, bm_uv_quad
 
 
+def _soft_box(bm, x0, x1, y0, y1, z0, z1, mat_idx, bev=0.042):
+    """Plush beveled upholstery cushion/armrest box (ZERO harsh 90-degree Lego edges!)."""
+    if x1 <= x0 + 1e-4 or y1 <= y0 + 1e-4 or z1 <= z0 + 1e-4:
+        return
+    faces = bm_box(bm, x0, x1, y0, y1, z0, z1, mat_idx)
+    edges = list({e for f in faces for e in f.edges})
+    off = min(bev, 0.32 * min(x1 - x0, y1 - y0, z1 - z0))
+    if off > 0.004:
+        ret = bmesh.ops.bevel(bm, geom=edges, offset=off, offset_type="OFFSET", segments=2, profile=0.55, affect="EDGES", clamp_overlap=True)
+        for f in ret.get("faces", []):
+            f.material_index = mat_idx
+            f.smooth = True
+    for f in faces:
+        if f.is_valid:
+            f.smooth = True
+
+
 def add_sofa(bm, cx, cy, z0, length, facing, mi_fab, mi_pill, mi_wood):
-    """Plush tufted parlor/lounge sofa facing 'N'(+Y), 'S'(-Y), 'E'(+X), or 'W'(-X)."""
+    """Plush beveled parlor/lounge sofa w/ soft rolled armrests & cushions facing 'N','S','E','W'."""
     depth = 0.88
     hl, hd = 0.5 * length, 0.5 * depth
     arm_w = 0.16
@@ -14,49 +32,7 @@ def add_sofa(bm, cx, cy, z0, length, facing, mi_fab, mi_pill, mi_wood):
     seat_h = 0.44
     back_h = 0.86
 
-    def box_loc(lx0, lx1, ly0, ly1, za, zb, mi):
-        # Local +Y is front (facing direction), local X is along length
-        pts = [(lx0, ly0), (lx1, ly1)]
-        if facing == "N":
-            x0, x1, y0, y1 = cx + lx0, cx + lx1, cy + ly0, cy + ly1
-        elif facing == "S":
-            x0, x1, y0, y1 = cx - lx1, cx - lx0, cy - ly1, cy - ly0
-        elif facing == "E":
-            x0, x1, y0, y1 = cx + ly0, cx + ly1, cy - lx1, cy - lx0
-        else:  # W
-            x0, x1, y0, y1 = cx - ly1, cx - ly0, cy + lx0, cy + lx1
-        bm_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi)
-
-    # 4 turned wooden legs
-    for sx in (-hl + 0.08, hl - 0.08):
-        for sy in (-hd + 0.08, hd - 0.08):
-            box_loc(sx - 0.03, sx + 0.03, sy - 0.03, sy + 0.03, z0, z0 + leg_h, mi_wood)
-    # Base plinth frame
-    box_loc(-hl, hl, -hd, hd, z0 + leg_h, z0 + 0.28, mi_fab)
-    # Rolled armrests
-    box_loc(-hl, -hl + arm_w, -hd, hd, z0 + 0.28, z0 + 0.64, mi_fab)
-    box_loc(hl - arm_w, hl, -hd, hd, z0 + 0.28, z0 + 0.64, mi_fab)
-    # Backrest structure
-    box_loc(-hl + arm_w, hl - arm_w, -hd, -hd + 0.22, z0 + 0.28, z0 + back_h, mi_fab)
-    # Individual plush seat & back cushions (3 cushions for >= 1.9 m, else 2)
-    n_c = 3 if length >= 1.85 else 2
-    cw = (length - 2 * arm_w) / n_c
-    for k in range(n_c):
-        ca = -hl + arm_w + k * cw + 0.015
-        cb = -hl + arm_w + (k + 1) * cw - 0.015
-        box_loc(ca, cb, -hd + 0.22, hd - 0.02, z0 + 0.28, z0 + seat_h, mi_fab)
-        box_loc(ca + 0.01, cb - 0.01, -hd + 0.22, -hd + 0.36, z0 + seat_h, z0 + back_h - 0.04, mi_fab)
-    # Accent throw pillows in corners
-    box_loc(-hl + arm_w + 0.02, -hl + arm_w + 0.26, -hd + 0.36, -hd + 0.54, z0 + seat_h, z0 + seat_h + 0.28, mi_pill)
-    box_loc(hl - arm_w - 0.26, hl - arm_w - 0.02, -hd + 0.36, -hd + 0.54, z0 + seat_h, z0 + seat_h + 0.28, mi_pill)
-
-
-def add_armchair(bm, cx, cy, z0, facing, mi_fab, mi_wood):
-    """Sculpted upholstered club parlor armchair (single wide cushion + smooth rolled arms, ZERO blocky steps!)."""
-    hl, hd = 0.44, 0.42
-    arm_w = 0.12
-
-    def box_loc(lx0, lx1, ly0, ly1, za, zb, mi):
+    def box_loc(lx0, lx1, ly0, ly1, za, zb, mi, soft=False, bev=0.045):
         if facing == "N":
             x0, x1, y0, y1 = cx + lx0, cx + lx1, cy + ly0, cy + ly1
         elif facing == "S":
@@ -65,18 +41,95 @@ def add_armchair(bm, cx, cy, z0, facing, mi_fab, mi_wood):
             x0, x1, y0, y1 = cx + ly0, cx + ly1, cy - lx1, cy - lx0
         else:
             x0, x1, y0, y1 = cx - ly1, cx - ly0, cy + lx0, cy + lx1
-        bm_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi)
+        if soft:
+            _soft_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi, bev=bev)
+        else:
+            bm_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi)
+
+    for sx in (-hl + 0.08, hl - 0.08):
+        for sy in (-hd + 0.08, hd - 0.08):
+            box_loc(sx - 0.03, sx + 0.03, sy - 0.03, sy + 0.03, z0, z0 + leg_h, mi_wood)
+    box_loc(-hl, hl, -hd, hd, z0 + leg_h, z0 + 0.28, mi_fab, soft=True, bev=0.03)
+    box_loc(-hl, -hl + arm_w, -hd, hd, z0 + 0.26, z0 + 0.64, mi_fab, soft=True, bev=0.065)
+    box_loc(hl - arm_w, hl, -hd, hd, z0 + 0.26, z0 + 0.64, mi_fab, soft=True, bev=0.065)
+    box_loc(-hl + arm_w, hl - arm_w, -hd, -hd + 0.22, z0 + 0.26, z0 + back_h, mi_fab, soft=True, bev=0.06)
+    n_c = 3 if length >= 1.85 else 2
+    cw = (length - 2 * arm_w) / n_c
+    for k in range(n_c):
+        ca = -hl + arm_w + k * cw + 0.012
+        cb = -hl + arm_w + (k + 1) * cw - 0.012
+        box_loc(ca, cb, -hd + 0.21, hd - 0.01, z0 + 0.28, z0 + seat_h, mi_fab, soft=True, bev=0.05)
+        box_loc(ca + 0.01, cb - 0.01, -hd + 0.20, -hd + 0.36, z0 + seat_h - 0.02, z0 + back_h - 0.03, mi_fab, soft=True, bev=0.05)
+    box_loc(-hl + arm_w + 0.02, -hl + arm_w + 0.28, -hd + 0.35, -hd + 0.54, z0 + seat_h, z0 + seat_h + 0.29, mi_pill, soft=True, bev=0.055)
+    box_loc(hl - arm_w - 0.28, hl - arm_w - 0.02, -hd + 0.35, -hd + 0.54, z0 + seat_h, z0 + seat_h + 0.29, mi_pill, soft=True, bev=0.055)
+
+
+def add_armchair(bm, cx, cy, z0, facing, mi_fab, mi_wood, mi_pill=None):
+    """Plush beveled club parlor armchair w/ soft rolled armrests, deep cushion & optional throw pillow."""
+    hl, hd = 0.44, 0.43
+    arm_w = 0.13
+
+    def box_loc(lx0, lx1, ly0, ly1, za, zb, mi, soft=False, bev=0.05):
+        if facing == "N":
+            x0, x1, y0, y1 = cx + lx0, cx + lx1, cy + ly0, cy + ly1
+        elif facing == "S":
+            x0, x1, y0, y1 = cx - lx1, cx - lx0, cy - ly1, cy - ly0
+        elif facing == "E":
+            x0, x1, y0, y1 = cx + ly0, cx + ly1, cy - lx1, cy - lx0
+        else:
+            x0, x1, y0, y1 = cx - ly1, cx - ly0, cy + lx0, cy + lx1
+        if soft:
+            _soft_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi, bev=bev)
+        else:
+            bm_box(bm, min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1), za, zb, mi)
 
     for sx in (-hl + 0.06, hl - 0.06):
         for sy in (-hd + 0.06, hd - 0.06):
             box_loc(sx - 0.028, sx + 0.028, sy - 0.028, sy + 0.028, z0, z0 + 0.12, mi_wood)
-    box_loc(-hl, hl, -hd, hd, z0 + 0.12, z0 + 0.28, mi_fab)
-    box_loc(-hl, -hl + arm_w, -hd, hd - 0.02, z0 + 0.28, z0 + 0.62, mi_fab)
-    box_loc(hl - arm_w, hl, -hd, hd - 0.02, z0 + 0.28, z0 + 0.62, mi_fab)
-    box_loc(-hl + arm_w, hl - arm_w, -hd, -hd + 0.18, z0 + 0.28, z0 + 0.86, mi_fab)
-    # Single smooth wide seat cushion + single contoured back cushion
-    box_loc(-hl + arm_w + 0.01, hl - arm_w - 0.01, -hd + 0.18, hd - 0.01, z0 + 0.28, z0 + 0.44, mi_fab)
-    box_loc(-hl + arm_w + 0.02, hl - arm_w - 0.02, -hd + 0.18, -hd + 0.30, z0 + 0.44, z0 + 0.82, mi_fab)
+    box_loc(-hl, hl, -hd, hd, z0 + 0.12, z0 + 0.28, mi_fab, soft=True, bev=0.03)
+    box_loc(-hl, -hl + arm_w, -hd, hd - 0.01, z0 + 0.26, z0 + 0.63, mi_fab, soft=True, bev=0.06)
+    box_loc(hl - arm_w, hl, -hd, hd - 0.01, z0 + 0.26, z0 + 0.63, mi_fab, soft=True, bev=0.06)
+    box_loc(-hl + arm_w, hl - arm_w, -hd, -hd + 0.18, z0 + 0.26, z0 + 0.87, mi_fab, soft=True, bev=0.055)
+    box_loc(-hl + arm_w + 0.01, hl - arm_w - 0.01, -hd + 0.17, hd - 0.01, z0 + 0.28, z0 + 0.45, mi_fab, soft=True, bev=0.05)
+    box_loc(-hl + arm_w + 0.02, hl - arm_w - 0.02, -hd + 0.17, -hd + 0.31, z0 + 0.43, z0 + 0.83, mi_fab, soft=True, bev=0.05)
+    if mi_pill is not None:
+        box_loc(-0.14, 0.14, -hd + 0.31, -hd + 0.46, z0 + 0.45, z0 + 0.70, mi_pill, soft=True, bev=0.05)
+
+
+def add_nightstand(bm, cx, cy, z0, facing, mi_wood, mi_brass, mi_glow):
+    """Articulated 2-drawer bedside nightstand w/ brass pulls & glowing warm brass table lamp."""
+    add_dresser(bm, cx, cy, z0, 0.54, 0.44, 0.60, facing, mi_wood, mi_brass)
+    bm_cyl(bm, cx, cy, z0 + 0.60, z0 + 0.86, 0.05, 0.03, 10, mi_brass)
+    bm_cyl(bm, cx, cy, z0 + 0.86, z0 + 1.08, 0.14, 0.09, 12, mi_glow)
+
+
+def add_sideboard(bm, x0, x1, y0, y1, z0, facing, mi_wood, mi_brass, mi_silver):
+    """Articulated formal Dining Hall mahogany sideboard w/ toe-kick, 4 Shaker doors, 2 drawers, pulls & tea service."""
+    h = 0.88
+    bm_box(bm, x0 + 0.04, x1 - 0.04, y0 + 0.04, y1 - 0.02, z0, z0 + 0.09, mi_wood)  # Recessed toe-kick
+    bm_box(bm, x0, x1, y0, y1, z0 + 0.09, z0 + h - 0.04, mi_wood)
+    bm_box(bm, x0 - 0.03, x1 + 0.03, y0 - 0.03, y1 + 0.03, z0 + h - 0.04, z0 + h, mi_wood)
+    # 4 proud Shaker door panels + 2 upper drawers + brass pulls along South (-Y) front
+    w = (x1 - x0 - 0.10) / 4.0
+    for k in range(4):
+        dx0 = x0 + 0.05 + k * w + 0.015
+        dx1 = x0 + 0.05 + (k + 1) * w - 0.015
+        xm = 0.5 * (dx0 + dx1)
+        bm_box(bm, dx0, dx1, y0 - 0.02, y0, z0 + 0.12, z0 + 0.64, mi_wood)
+        bm_box(bm, xm - 0.015, xm + 0.015, y0 - 0.042, y0 - 0.02, z0 + 0.44, z0 + 0.54, mi_brass)
+    for k in range(2):
+        dx0 = x0 + 0.05 + k * (x1 - x0 - 0.10) * 0.5 + 0.015
+        dx1 = x0 + 0.05 + (k + 1) * (x1 - x0 - 0.10) * 0.5 - 0.015
+        xm = 0.5 * (dx0 + dx1)
+        bm_box(bm, dx0, dx1, y0 - 0.02, y0, z0 + 0.67, z0 + 0.81, mi_wood)
+        bm_box(bm, xm - 0.04, xm + 0.04, y0 - 0.042, y0 - 0.02, z0 + 0.72, z0 + 0.76, mi_brass)
+    # Silver serving tray + teapot & twin brass candlesticks on sideboard top!
+    cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+    bm_box(bm, cx - 0.34, cx + 0.34, cy - 0.16, cy + 0.16, z0 + h, z0 + h + 0.018, mi_silver)
+    bm_cyl(bm, cx - 0.08, cy, z0 + h + 0.018, z0 + h + 0.22, 0.08, 0.06, 12, mi_silver)
+    bm_cyl(bm, cx + 0.14, cy, z0 + h + 0.018, z0 + h + 0.14, 0.045, 0.055, 10, mi_silver)
+    for sx in (x0 + 0.22, x1 - 0.22):
+        bm_cyl(bm, sx, cy, z0 + h, z0 + h + 0.24, 0.035, 0.02, 10, mi_brass)
 
 
 def add_dresser(bm, cx, cy, z0, wx, wy, h, facing, mi_body, mi_knob):
@@ -209,19 +262,31 @@ def add_baby_grand_piano(bm, cx, cy, z0, mi_black, mi_ivory, mi_brass, mi_bench_
             bm_box(bm, bx + dx - 0.02, bx + dx + 0.02, cy + dy - 0.02, cy + dy + 0.02, z0, z0 + 0.44, mi_black)
 
 
-def add_fireplace(bm, cx, y_wall, z0, mi_lime, mi_dark, mi_fire, mi_brass):
-    """Carved Indiana limestone parlor fireplace against North wall (facing South -Y)."""
-    # Raised hearth slab
+def add_fireplace(bm, cx, y_wall, z0, mi_lime, mi_dark, mi_fire, mi_brass, mi_log=None):
+    """Carved Indiana limestone parlor fireplace w/ crossed charred firewood logs, iron grate, brass andirons & glowing embers."""
+    if mi_log is None:
+        mi_log = mi_dark
     bm_box(bm, cx - 1.15, cx + 1.15, y_wall - 0.72, y_wall, z0, z0 + 0.08, mi_lime)
-    # Surround jambs & lintel
     bm_box(bm, cx - 1.05, cx - 0.52, y_wall - 0.48, y_wall, z0 + 0.08, z0 + 1.32, mi_lime)
     bm_box(bm, cx + 0.52, cx + 1.05, y_wall - 0.48, y_wall, z0 + 0.08, z0 + 1.32, mi_lime)
     bm_box(bm, cx - 1.05, cx + 1.05, y_wall - 0.48, y_wall, z0 + 0.96, z0 + 1.32, mi_lime)
-    # Projecting carved mantel shelf
     bm_box(bm, cx - 1.18, cx + 1.18, y_wall - 0.58, y_wall, z0 + 1.32, z0 + 1.44, mi_lime)
-    # Dark firebox cavity + glowing embers & iron grate
-    bm_box(bm, cx - 0.52, cx + 0.52, y_wall - 0.12, y_wall, z0 + 0.08, z0 + 0.96, mi_dark)
-    bm_box(bm, cx - 0.36, cx + 0.36, y_wall - 0.36, y_wall - 0.14, z0 + 0.12, z0 + 0.26, mi_fire)
+    # Dark soot firebox cavity
+    bm_box(bm, cx - 0.52, cx + 0.52, y_wall - 0.10, y_wall, z0 + 0.08, z0 + 0.96, mi_dark)
+    # Iron fire grate + twin brass ball-top andirons
+    bm_box(bm, cx - 0.38, cx + 0.38, y_wall - 0.40, y_wall - 0.14, z0 + 0.14, z0 + 0.18, mi_dark)
+    for ax in (cx - 0.34, cx + 0.34):
+        bm_cyl(bm, ax, y_wall - 0.44, z0 + 0.08, z0 + 0.42, 0.025, 0.018, 8, mi_brass)
+        bm_cyl(bm, ax, y_wall - 0.44, z0 + 0.42, z0 + 0.50, 0.045, 0.045, 10, mi_brass)
+    # Glowing orange-amber ember coal bed (clustered irregular coals, ZERO flat white box!)
+    for k in range(7):
+        ex = cx - 0.24 + k * 0.08
+        ey = y_wall - 0.26 + (0.04 if k % 2 == 0 else -0.04)
+        bm_cyl(bm, ex, ey, z0 + 0.15, z0 + 0.23 + 0.03 * (k % 2), 0.055, 0.035, 7, mi_fire)
+    # Crossed charred firewood logs resting atop grate & glowing embers!
+    bm_box(bm, cx - 0.34, cx + 0.34, y_wall - 0.32, y_wall - 0.20, z0 + 0.22, z0 + 0.33, mi_log)
+    bm_box(bm, cx - 0.28, cx + 0.24, y_wall - 0.36, y_wall - 0.24, z0 + 0.30, z0 + 0.40, mi_log)
+    bm_box(bm, cx - 0.18, cx + 0.32, y_wall - 0.26, y_wall - 0.16, z0 + 0.32, z0 + 0.42, mi_log)
     # Brass candlesticks on mantel
     for dx in (-0.86, 0.86):
         bm_cyl(bm, cx + dx, y_wall - 0.32, z0 + 1.44, z0 + 1.66, 0.04, 0.025, 10, mi_brass)
