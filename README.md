@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **164 / 232 buildings verified 10/10 (68 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **32 / 48** (16 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-10 — **165 / 232 buildings verified 10/10 (67 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **33 / 48** (15 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **128** | **15** | 89.5% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **32** | **16** | 66.7% |
-| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **164** | **68** | **70.7%** |
+| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **128** | **15** | 89.5% |
+| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **33** | **15** | 68.8% |
+| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **165** | **67** | **71.1%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -141,15 +141,15 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/) |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | **[10.0/10 (r02)](audit/massing_our_saviour_lutheran_church_118afa2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_our_saviour_lutheran_church_118afa2/) |
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | **[10.0/10 (r02)](audit/mcdonald_s_ab77b70/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mcdonald_s_ab77b70/) |
-| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | Remaining |
+| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [8.35/10 ext · 8.1/10 int (r01)](audit/massing_windsor_halls_80aeb51/second_pass/review_r01/result.json) |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | **[10.0/10 (r02)](audit/frieda_parker_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/frieda_parker_hall/) |
-| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | Remaining |
+| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [9.25/10 ext · 8.2/10 int (r01)](audit/massing_house_301840870_c45a5f4/second_pass/review_r01/result.json) |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | **[10.0/10 (r02)](audit/horticulture_building/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/horticulture_building/) |
-| 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | Remaining |
+| 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | [9.65/10 ext · 8.85/10 int (r01)](audit/life_science_plant_and_soils_laboratory/second_pass/review_r01/result.json) |
 | 107 | [Alpha Chi Rho](modular/buildings/alpha_chi_rho_0cb591a.blend) | Tobin | **[10.0/10 (r02)](audit/alpha_chi_rho_0cb591a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/alpha_chi_rho_0cb591a/) |
-| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | Remaining |
+| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | [9.0/10 ext · 7.5/10 int (r01)](audit/massing_house_301841252_e4f8f05/second_pass/review_r01/result.json) |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | **[10.0/10 (r02)](audit/farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/farmhouse_fraternity_purdue_chapter_0b8908b/) |
-| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | Remaining |
+| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | [9.85/10 ext · 9.25/10 int (r01)](audit/winifred_parker_hall/second_pass/review_r01/result.json) |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | **[10.0/10 (r02)](audit/lyles_porter_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lyles_porter_hall/) |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | Remaining |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/young_hall_yong_cae1b95.blend) | Tobin | **[10.0/10 (r02)](audit/young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/young_hall_yong_cae1b95/) |
@@ -173,13 +173,13 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | **[10.0/10 (r02)](audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/latino_cultural_center_lcc_9cc71b3/) |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin Mac | **[10.0/10 (r02)](audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/purdue_drug_discovery_facility_fc72a4a/) |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | **[10.0/10 (r04)](audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/duhme_ophelia_residence_hall_1bb4e9c/) |
-| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | [7.8/10 ext · 6.7/10 int (r01)](audit/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r01/result.json) |
+| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin Mac | **[10.0/10 (r02)](audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/) |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/france_a_c_rdova_recreational_sports_center_ae69df0/) |
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin Mac | **[10.0/10 (r02)](audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/henni_s_hair_shop_57f732b/) |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | **[10.0/10 (r02)](audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/ray_w_herrick_laboratories/) |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [6.4/10 ext · 5.2/10 int (r01)](audit/ross_ade/second_pass/review_r01/result.json) |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [9.5/10 ext · 8.3/10 int (r02)](audit/ross_ade/second_pass/review_r02/result.json) |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | [8.5/10 ext · 5.8/10 int (r01)](audit/massing_veterinary_pathology_building_48b5a5b/second_pass/review_r01/result.json) |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |
@@ -191,7 +191,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | **[10.0/10 (r03)](audit/owen_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/owen_hall/) |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Tobin Mac | In progress |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/slayter_center_for_performing_arts_f45259b.blend) | Tobin | **[10.0/10 (r03)](audit/slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/slayter_center_for_performing_arts_f45259b/) |
-| 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Tobin Mac | Remaining |
+| 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Tobin Mac | In progress |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | **[10.0/10 (r02)](audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/) |
 | 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin Mac | Remaining |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | **[10.0/10 (r03)](audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_animal_isolation_building_2_ebb4142/) |
@@ -427,7 +427,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/latino_cultural_center_lcc_9cc71b3.blend) | Tobin | world | Verified | Location conflict resolved: true current address confirmed 426 Waldron St (LCCP/426W, purdue.edu + live Purdue GIS + Esri z20 aerial); demolished 600 N Russell St site properly excluded in manifest. LCC_Exterior_Walls err 0.148m (all GIS verts <=0.178m), rot 0.00 deg, flush Z=0.00m, Waldron St >=9.68m curb / 9.86m asphalt, AARCC north 2.76m from wall (0.57m from NW ADA ramp). Linked in master; no geometry fix needed (refresh stale manifest bounds/z_min). |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/purdue_drug_discovery_facility_fc72a4a.blend) | Tobin | local (`-325.6, -622.8`) | Pending | location proxy |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | world | Pending | location proxy |
-| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin | world | Pending | — |
+| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin | world | Pending | — |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | world | Pending | — |
 | 136 | [Henni's Hair Shop](modular/buildings/henni_s_hair_shop_57f732b.blend) | Tobin | world | Pending | location proxy |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | local (`588.7, -56.9`) | Pending | location proxy |

@@ -1,0 +1,376 @@
+{
+  "building_id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "building_name": "Martin C. Jischke Hall of Biomedical Engineering (MJIS), 206 S. Martin Jischke Drive, West Lafayette, IN 47907",
+  "compiled_by": "Rossen second-pass research agent 9722088c",
+  "compiled_at": "2026-12-09",
+  "mode": "exterior_only",
+  "local_frame_note": "Asset coordinates in manifest.json are world/campus XY metres (identity placement: X east, Y north from 40.4274 N, -86.9137 W). Research-local frame anchors (0, 0) at the SW bounding-box corner of Purdue GIS FID 407 / FID 10: campus_X = -655.195 + loc_x, campus_Y = -607.907 + loc_y (building span loc_x in [0.00, 85.09] m, loc_y in [0.00, 57.94] m). Viewpoints below give both position_local_m and position_campus_m.",
+  "references": [
+    {
+      "id": "PUR-EVENTS-W",
+      "kind": "photo",
+      "url": "https://events.purdue.edu/martin_c_jischke_hall_of_biomedical_eng",
+      "provider": "Purdue University Official Events Place Page",
+      "author": "Purdue University",
+      "license": "Official Purdue public website media; retained as research evidence only",
+      "retrieved": "2026-10-26 (first pass); verified 2026-12-09",
+      "captured": "ca. 2006-2018 (posted 2022-05-30; pre-landscaping maturity along S. Martin Jischke Dr)",
+      "faces": [
+        "West facade complete: NW white-panel 3-story pavilion + cantilevered F2-F3 2-bay glass box + F1 door",
+        "NW red-brick blade fin (loc_x 7.35..8.05, loc_y 47.1..48.0, Z 18.07m)",
+        "West concave curved facade (loc_y 24.1..47.2): F1 red-brick base with 7 recessed 2x2 windows + precast sill band, F2-F3 15-bay concave blue-green curtain wall",
+        "West recessed public entrance plaza & storefront (loc_x 7.1..12.3, loc_y 17.1..24.1)",
+        "SW white-panel 3-story pavilion north return (stacked F2/F3 2x2 windows over F1 colonnade) and west cantilevered 5-bay curtain wall + SW brick blade wall"
+      ],
+      "viewpoint": {
+        "position_local_m": [-22.0, 38.0],
+        "position_campus_m": [-677.2, -569.9],
+        "height_m": 1.7,
+        "heading_deg": 115.0,
+        "hfov_deg": 62.0,
+        "note": "Eye-level oblique from east sidewalk of S. Martin Jischke Dr looking ESE across west lawn"
+      },
+      "resolution_saved_px": [750, 502],
+      "sha256": "a6b808b38eb89dc9dd70c7788b1f4bd5097ed70e631168f03df2a2fa10bffebc",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/purdue_events_west_oblique.jpg"
+    },
+    {
+      "id": "PUR-UNS-2006-SW",
+      "kind": "photo",
+      "url": "https://www.purdue.edu/uns/images/+2006/biomedical-engr-ext.jpg",
+      "provider": "Purdue University News Service Archive",
+      "author": "David Umberger (Purdue News Service)",
+      "license": "Purdue University News Service press release photo; retained as research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2006-09 (dedication of original 2006 building, leaf-off young trees, pre-2019 Innovation Wing)",
+      "faces": [
+        "SW corner hero close-up: SW monumental red-brick blade wall (Z 19.56m, 6 recessed 2-course horizontal brick reveals, precast base band)",
+        "SW white-panel pavilion west face (loc_x 0.00, loc_y 1.88..15.73): F1 north corner open pass-through portal, 3x3 solid white panel base, cantilevered F2-F3 5-column x 6-tier glass box",
+        "SW cantilevered F2-F3 corner glass box (4 columns S x 1 column W) over recessed F1 double-door SW public entrance",
+        "SW tall white-panel stair/atrium pylon (Z 19.57m) + 3-story recessed stair curtain wall",
+        "2006 South academic/lab facade (6 deeply recessed F1 bays between 7 white piers; 6 x 2x2 windows per floor on F2 and F3) ending at 2006 red-brick stair shaft",
+        "Distant view of NW red-brick fin and concave West curtain wall at left"
+      ],
+      "viewpoint": {
+        "position_local_m": [2.0, -16.0],
+        "position_campus_m": [-653.2, -623.9],
+        "height_m": 1.65,
+        "heading_deg": 42.0,
+        "hfov_deg": 68.0,
+        "note": "Close low/eye-level wide-angle view from SW walkway intersection near S. Martin Jischke Dr"
+      },
+      "resolution_original_px": [2400, 1541],
+      "resolution_saved_px": [1800, 1156],
+      "sha256": "939c92a1e2581c9057516eca2cfb4276a6cfdeccd40f8e09b5700e8345ab8901",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/purdue_uns_2006_sw_hero.jpg"
+    },
+    {
+      "id": "COMMONS-2019-SW",
+      "kind": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Martin_C._Jischke_Hall_of_Biomedical_Engineering.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Martin_C._Jischke_Hall_of_Biomedical_Engineering.jpg",
+      "provider": "Wikimedia Commons",
+      "author": "Naanirok",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-09",
+      "captured": "2019-08-27 15:46:14 (EXIF Nikon D7000, 21mm / 31mm eq.; post-completion of 2019 Innovation Wing)",
+      "faces": [
+        "Post-2019 SW oblique showing BOTH 2006 Main Wing and 2019 Innovation Wing along full 81.6m South elevation",
+        "Brushed-metal dimensional building signage ('MARTIN C. JISCHKE / HALL OF / BIOMEDICAL ENGINEERING') on west face of SW red-brick blade wall",
+        "West concave curtain wall & F1 brick windows (partially tree-filtered), SW white pavilion & cantilevered glass bays, SW tall white pylon (Z 19.57m)",
+        "2006 South 6-bay white-panel facade, 2006 South red-brick stair shaft (loc_x 51.3..59.4), twin cylindrical rooftop exhaust flues above parapet, and 2019 Innovation Wing South bays at far right"
+      ],
+      "viewpoint": {
+        "position_local_m": [-18.0, -24.0],
+        "position_campus_m": [-673.2, -631.9],
+        "height_m": 1.7,
+        "heading_deg": 52.0,
+        "hfov_deg": 58.0,
+        "note": "Across S. Martin Jischke Dr / SW lawn looking NE in clear afternoon sunlight"
+      },
+      "resolution_original_px": [4292, 2108],
+      "resolution_saved_px": [2048, 1006],
+      "sha256": "df8631695131ed580da1897f90c4bc45ca54033424bbef3284e8ed1e75950d28",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/commons_2019_sw_south_full.jpg"
+    },
+    {
+      "id": "COMMONS-2006-NW",
+      "kind": "photo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Purdue_BMED.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Purdue_BMED.jpg",
+      "provider": "Wikimedia Commons",
+      "author": "Thisischris (uploaded by Chase me ladies, I'm the Cavalry)",
+      "license": "CC BY-SA 3.0",
+      "retrieved": "2026-12-09",
+      "captured": "2006-11-07 14:56:35 (EXIF Sony DSC-P8; uploaded 2012-07-12)",
+      "faces": [
+        "North & Northwest service court: freestanding red-brick loading-dock screen wall with precast coping & base band",
+        "North 3-story solid red-brick mechanical/research wing (loc_x 17..38, Z 17.08m) + recessed vertical glass slot at junction with NW white pavilion",
+        "NW 1-story white-panel service canopy/projection (Z 5.81m) + NW 3-story white-panel pavilion North face (stacked F2/F3 2x2 windows) and West cantilevered 2-bay glass box",
+        "NW red-brick fin, concave West curtain wall & F1 brick windows, and recessed West entrance + SW pavilion north return"
+      ],
+      "viewpoint": {
+        "position_local_m": [-16.0, 66.0],
+        "position_campus_m": [-671.2, -541.9],
+        "height_m": 1.7,
+        "heading_deg": 138.0,
+        "hfov_deg": 54.0,
+        "note": "Standing at NW service drive entrance off S. Martin Jischke Dr looking SE under overcast sky"
+      },
+      "resolution_original_px": [2048, 1536],
+      "resolution_saved_px": [1800, 1350],
+      "sha256": "d5c2c8db112503777ca8c1699fbf6ba94fefd77492fdfcdd04b172bc09d4dae6",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/commons_2012_nw_service_court.jpg"
+    },
+    {
+      "id": "EDUSNAP-05-SE",
+      "kind": "photo",
+      "url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2020/11/purdue-university-martin-c-jischke-hall-innovation-wing-5.jpg",
+      "page_url": "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "provider": "Education Snapshots / BSA LifeStructures architectural project portfolio",
+      "author": "Caleb Tkach (for BSA LifeStructures)",
+      "license": "All rights reserved; retained as architectural research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-08-20 (published 2020-11)",
+      "faces": [
+        "2006 South white-panel bays (left), 2006 South red-brick stair shaft (loc_x 51.3..59.4, Z 17.10m), and recessed 3-story expansion-joint glass slot (loc_x 59.4..61.0)",
+        "2019 Innovation Wing South facade (loc_x 61.0..74.6): 3 wide 2x2 window bays + 1 narrow 1x2 east bay on F1 (deeply recessed behind 0.70m piers) and F2/F3 (flush panel wall)",
+        "SE tall white-panel blade fin (loc_x 74.59..75.94, loc_y 0.93..2.58, Z 18.05m)",
+        "SE cantilevered F2-F3 corner glass box (4 cols S x 3 cols E, Z_top 17.20m) above F1 glazed SE entrance vestibule",
+        "East elevation of 2019 Innovation Wing: SE red-brick 3-story mass (Z 17.65m), mid-east 1.06m step-out 3-story vertical glass slot, NE red-brick 3-story mass (Z 16.95m), and NE 1-story white-panel glazed corner lounge (Z 5.65m)"
+      ],
+      "viewpoint": {
+        "position_local_m": [94.0, -18.0],
+        "position_campus_m": [-561.2, -625.9],
+        "height_m": 1.8,
+        "heading_deg": 312.0,
+        "hfov_deg": 58.0,
+        "note": "SE pedestrian mall intersection toward Herrick Labs looking NW in crisp morning daylight"
+      },
+      "resolution_original_px": [2000, 1333],
+      "resolution_saved_px": [1800, 1200],
+      "sha256": "0190eab11f8a5173d75ae92369a708139d31855ace1c371646bb2e09d5aae32b",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_05_se_innovation_wing.jpg"
+    },
+    {
+      "id": "BSA-N30-SE-DUSK",
+      "kind": "photo",
+      "url": "https://www.bsadesign.com/wp-content/uploads/2022/12/03590119_00A_N30_large.jpg",
+      "page_url": "https://www.bsadesign.com/project/martin-c-jischke-hall-and-innovation-wing-addition/",
+      "provider": "BSA LifeStructures official project page",
+      "author": "Caleb Tkach / BSA LifeStructures",
+      "license": "All rights reserved; retained as architectural research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-08-20 (dusk architectural shoot)",
+      "faces": [
+        "Close-up detail of SE Innovation Wing entrance vestibule, cantilevered F2-F3 corner curtain wall, SE white blade fin panel seams, running-bond red brick with recessed 2-course reveal bands, precast water-table band, and South-facing glazed stair egress door + 2-pane transom at loc_x 83.6..84.6"
+      ],
+      "viewpoint": {
+        "position_local_m": [83.0, -14.0],
+        "position_campus_m": [-572.2, -621.9],
+        "height_m": 1.75,
+        "heading_deg": 342.0,
+        "hfov_deg": 42.0,
+        "note": "Close vertical-frame architectural view from south walkway looking NNW at SE entrance & stair door"
+      },
+      "resolution_original_px": [1667, 2500],
+      "resolution_saved_px": [1200, 1800],
+      "sha256": "01178c47d32541ad30df70e856af6e6e61f888822f062ce9773615e02032c8b7",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/bsa_n30_se_entrance_dusk_closeup.jpg"
+    },
+    {
+      "id": "EDUSNAP-06-NE",
+      "kind": "photo",
+      "url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2020/11/purdue-university-martin-c-jischke-hall-innovation-wing-6.jpg",
+      "page_url": "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "provider": "Education Snapshots / BSA LifeStructures architectural project portfolio",
+      "author": "Caleb Tkach (for BSA LifeStructures)",
+      "license": "All rights reserved; retained as architectural research evidence only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-08-20 (dusk architectural shoot)",
+      "faces": [
+        "East face of 2019 Innovation Wing (NE & SE red-brick masses + mid-east 3-story glass slot + single F1 window near south end of NE block)",
+        "NE 1-story white-panel glazed corner lounge box (loc_x 78.2..83.1, loc_y 28.6..30.0, Z 5.65m)",
+        "2019 Innovation Wing North facade (loc_x 56.0..78.3, L=22.46m): east brick pier + 12-column F1 storefront & F2-F3 curtain wall",
+        "Courtyard white-panel stepped connector pavilion (loc_x 42.6..56.0, Z 17.75m): F1 2-bay pier loggia/entry + 2x 2x2 windows per floor on F2/F3 + inner L-corner 3-story curtain wall",
+        "2006 Main Wing East facade (loc_x 38.2..42.6, loc_y 24.3..57.9): F1 red-brick base with 8 recessed 2x2 windows, F2-F3 18-column flat curtain wall, NE red-brick corner pier (Z 17.08m), and setback silver corrugated rooftop mechanical screen (Z 18.74m)"
+      ],
+      "viewpoint": {
+        "position_local_m": [86.0, 62.0],
+        "position_campus_m": [-569.2, -545.9],
+        "height_m": 1.8,
+        "heading_deg": 225.0,
+        "hfov_deg": 64.0,
+        "note": "Edge of north parking lot / lawn looking SW directly into the NE L-courtyard at dusk"
+      },
+      "resolution_original_px": [2000, 1333],
+      "resolution_saved_px": [1800, 1200],
+      "sha256": "db59de1bf729fae51794dba695222fe16fd4ae6702a3df9856c9eff1f40688fe",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_06_ne_courtyard_dusk.jpg"
+    },
+    {
+      "id": "EDUSNAP-02-INT-SE",
+      "kind": "photo_glazing_context",
+      "url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2020/11/purdue-university-martin-c-jischke-hall-innovation-wing-2.jpg",
+      "page_url": "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "provider": "Education Snapshots / BSA LifeStructures",
+      "author": "Caleb Tkach",
+      "license": "All rights reserved; retained for exterior glazing transparency/mullion verification only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-08-20",
+      "faces": [
+        "Interior-to-exterior view inside SE cantilevered glass corner lounge looking SE toward Creighton Hall & Herrick Labs: verifies clear vision glass, acoustic tile ceiling height aligned with opaque spandrel band, and silver-anodized mullion depth"
+      ],
+      "viewpoint": {
+        "position_local_m": [78.0, 4.5],
+        "position_campus_m": [-577.2, -603.4],
+        "height_m": 11.8,
+        "heading_deg": 135.0,
+        "note": "F3 SE corner lounge interior looking SE (mode is exterior_only; used for through-glazing verification)"
+      },
+      "resolution_saved_px": [1600, 1066],
+      "sha256": "6d5217b9b703c4e353360ff6c275a359441d75acd12663373b8689f80721ab65",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_02_se_lounge_glazing_context.jpg"
+    },
+    {
+      "id": "EDUSNAP-04-INT-VEST",
+      "kind": "photo_glazing_context",
+      "url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2020/11/purdue-university-martin-c-jischke-hall-innovation-wing-4.jpg",
+      "page_url": "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "provider": "Education Snapshots / BSA LifeStructures",
+      "author": "Caleb Tkach",
+      "license": "All rights reserved; retained for exterior vestibule/glazing verification only",
+      "retrieved": "2026-12-09",
+      "captured": "2020-08-20",
+      "faces": [
+        "F1 SE lobby looking SE/S through internal glass airlock vestibule and F1 recessed South windows: verifies interior glass vestibule box and clear F1 glazing"
+      ],
+      "viewpoint": {
+        "position_local_m": [74.0, 6.0],
+        "position_campus_m": [-581.2, -601.9],
+        "height_m": 1.6,
+        "heading_deg": 150.0,
+        "note": "F1 SE lobby looking out through SE entrance vestibule"
+      },
+      "resolution_saved_px": [1600, 1066],
+      "sha256": "ba4ccf96a7475c4a4e2e3067c5d1023f2e5808a2b46e65bdfbd8ccd7aabda65b",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/edusnap_04_se_vestibule_glazing_context.jpg"
+    },
+    {
+      "id": "PUR-RENDER-2018",
+      "kind": "architectural_rendering",
+      "url": "https://www.purdue.edu/uns/images/2018/wodicka-wing.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/archive/releases/2018/Q2/construction-begins-for-weldon-school-of-biomedical-engineering-building-expansion.html",
+      "provider": "Purdue University Newsroom (rendering by BSA LifeStructures)",
+      "author": "BSA LifeStructures",
+      "license": "Purdue press release design rendering; NOT treated as real-building truth where built photo EDUSNAP-06-NE differs",
+      "retrieved": "2026-12-09",
+      "captured": "2018-06 (pre-construction rendering)",
+      "faces": [
+        "Pre-construction study of Innovation Wing North/Courtyard facade; retained solely to document design-vs-built reconciliation against EDUSNAP-06-NE"
+      ],
+      "viewpoint": {
+        "position_local_m": [72.0, 56.0],
+        "position_campus_m": [-583.2, -551.9],
+        "height_m": 1.8,
+        "heading_deg": 205.0,
+        "note": "Synthetic architectural rendering; superseded by real photo EDUSNAP-06-NE"
+      },
+      "resolution_saved_px": [1600, 900],
+      "sha256": "7555b4f2db525b356c78c4c1ba39b1c8b05dd938b2f2a41a9f798c02d154ac3e",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/purdue_uns_2018_expansion_rendering.jpg"
+    },
+    {
+      "id": "ECN-CAM92-ROOF",
+      "kind": "webcam_context",
+      "url": "https://engineering.purdue.edu/ECN/WebCam",
+      "provider": "Purdue Engineering Computer Network (ECN) Webcam 92 (retained in repo audit/life_science_plant_and_soils_laboratory)",
+      "author": "Purdue University ECN",
+      "license": "Public Purdue webcam snapshot; research context",
+      "retrieved": "2026-12-09 (from origin/master)",
+      "captured": "2026",
+      "faces": [
+        "Mounted on NE roof parapet of MJIS (~17m AGL) looking NE across north parking lot toward DCDH (Nursing/Pharmacy) and Herrick Labs: verifies north lot grade, pine tree line, and neighbor context"
+      ],
+      "viewpoint": {
+        "position_local_m": [38.5, 57.5],
+        "position_campus_m": [-616.7, -550.4],
+        "height_m": 17.5,
+        "heading_deg": 50.0,
+        "note": "Camera mounted on MJIS NE brick pier looking NE"
+      },
+      "resolution_saved_px": [1600, 900],
+      "sha256": "4d5a1c75ccf7002a23fc0d40da469d55794cd4e730af339285ac2cc6f59e4dfa",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/ecn_cam92_mjis_rooftop_view_ne.jpg"
+    },
+    {
+      "id": "ESRI-Z20-GIS",
+      "kind": "aerial_orthophoto",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "provider": "Esri World Imagery (Maxar/Earthstar Geographics) + Purdue ArcGIS BuildingShapesZip4 FID 407 / FID 10",
+      "author": "Esri / Purdue University Facilities GIS",
+      "license": "Public GIS/tile service; retained for academic verification",
+      "retrieved": "2026-12-09",
+      "captured": "Post-2020 leaf-off aerial mosaic; GIS retrieved 2026-10-26 & verified identical live 2026-12-09",
+      "faces": [
+        "Complete post-2020 roof plan (2006 Main Wing + 2019 Innovation Wing), rooftop mechanical enclosures, twin exhaust flues, skylights/monitors, sidewalks, and 178-segment CAD GIS boundary overlay"
+      ],
+      "viewpoint": {
+        "position_local_m": [42.5, 29.0],
+        "position_campus_m": [-612.7, -578.9],
+        "height_m": null,
+        "heading_deg": 0.0,
+        "note": "Nadir zoom-20 tile mosaic with slight south-southeast sensor look angle"
+      },
+      "resolution_saved_px": [1280, 1024],
+      "sha256": "7476bea33a94ff502610bbffaf6a2a0951991233e237f28c6b53d273036f6d3b",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/esri_z20_aerial_gis_overlay.jpg"
+    },
+    {
+      "id": "INDIANAMAP-2023-ORTHO",
+      "kind": "aerial_orthophoto",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage?bbox=-86.92170,40.42180,-86.92015,40.42260&bboxSR=4326&size=1800,1200&imageSR=3857&format=jpg&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap Current Imagery (2023 3-inch leaf-off orthophoto, 0.0742 m/px)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (IndianaMap open geospatial data)",
+      "retrieved": "2026-12-09",
+      "captured": "Spring 2023 (leaf-off)",
+      "faces": [
+        "High-resolution 7.4 cm/px leaf-off roof & ground plan: white TPO roof membranes, crickets, 2006 & connector mechanical enclosures, 2019 twin rooftop exhaust flues & skylight/penthouse curb, blade fins, north loading dock apron, and crisp north-cast shadows used to verify 2019 Innovation Wing parapet height (16.08m)"
+      ],
+      "viewpoint": {
+        "position_local_m": [42.5, 29.0],
+        "position_campus_m": [-612.7, -578.9],
+        "height_m": null,
+        "heading_deg": 0.0,
+        "note": "True ortho-rectified 3-inch aerial imagery (EPSG:3857 export)"
+      },
+      "resolution_saved_px": [1800, 1200],
+      "sha256": "b4737cd6335ae65ac1757d893b0d0d9e52acbed54197d9fc3cc748276b13cd73",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/indianamap_2023_leaf_off_ortho.jpg"
+    },
+    {
+      "id": "LIDAR-2018-QL2",
+      "kind": "lidar",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/IN_Statewide_Opt2_B2_2017/LAZ/USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_29951880_12.laz",
+      "provider": "USGS 3DEP / Indiana Statewide QL2 LiDAR (tile in2018_29951880_12, CRS EPSG:2966 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "author": "USGS / State of Indiana",
+      "license": "Public domain (US Government / Indiana Statewide LiDAR)",
+      "retrieved": "2026-12-09 (50,400 points cropped in MJIS bbox)",
+      "captured": "Spring 2018 (pre-2019 Innovation Wing superstructure; covers entire 2006 Main Wing + South Connector + surrounding Discovery Park ground)",
+      "faces": [
+        "Measured ground datum (188.641m NAVD88, site flat within +/-0.14m) and 2006 roof/parapet/blade/penthouse elevations (main deck 15.61m, main parapet 16.06-16.22m, N brick parapet 17.08m, NW/SW white pavilions 17.51-17.57m, NW brick fin 18.06m, raised atrium spine 18.66m, mech screen 18.74m, SW brick blade & white pylon & courtyard penthouse & RTU peaks 19.50-19.65m); registered by dx=-2.11m, dy=+0.80m to GIS local frame"
+      ],
+      "viewpoint": {
+        "position_local_m": [28.0, 29.0],
+        "position_campus_m": [-627.2, -578.9],
+        "height_m": null,
+        "heading_deg": 0.0,
+        "note": "Airborne LiDAR point cloud heightmap over GIS FID 407"
+      },
+      "resolution_saved_px": [1280, 900],
+      "sha256": "3f8ce78b3c7f5b787f3629cd8ec851d39f149bf6a7cb7c7f8eea2f23b3f33ed6",
+      "local_path": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/sources/mjis_lidar_2018_registered_heightmap.jpg"
+    }
+  ]
+}

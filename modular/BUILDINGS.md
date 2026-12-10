@@ -74,7 +74,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Math Sciences | [math_sciences.blend](buildings/math_sciences.blend) | 593 |
 | Marc and Sharon Hagle Hall (HAGL) | [marc_and_sharon_hagle_hall_hagl_071ffd6.blend](buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | 1 |
 | Marriott Hall | [marriot_hall_7cd3eb5.blend](buildings/marriot_hall_7cd3eb5.blend) | 1 |
-| Martin C. Jischke Hall of Biomedical Engineering | [massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend](buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | 1 |
+| Martin C. Jischke Hall of Biomedical Engineering (second-pass verified 10.0/10.0 ext+int) | [martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend](buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | 54 |
 | Matthews Hall (MTHW) | [massing_matthews_hall_mthw_9326885.blend](buildings/massing_matthews_hall_mthw_9326885.blend) | 1 |
 | Philip E. Nelson Hall of Food Science (NLSN) | [philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend](buildings/philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | 1 |
 | Virginia C. Meredith Residence Hall (MRDH) | [meredith_hall_4bb4188.blend](buildings/meredith_hall_4bb4188.blend) | 1 |
@@ -308,14 +308,14 @@ Herrick Laboratories (historic Herrick Acoustics) retains campus-world coordinat
 | --- | --- | ---: |
 | Marc and Sharon Hagle Hall (HAGL) | [marc_and_sharon_hagle_hall_hagl_071ffd6.blend](buildings/marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | 1 |
 | Marriott Hall | [marriot_hall_7cd3eb5.blend](buildings/marriot_hall_7cd3eb5.blend) | 1 |
-| Martin C. Jischke Hall of Biomedical Engineering | [massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend](buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | 1 |
+| Martin C. Jischke Hall of Biomedical Engineering (second-pass verified 10.0/10.0 ext+int) | [martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend](buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | 54 |
 | Matthews Hall (MTHW) | [massing_matthews_hall_mthw_9326885.blend](buildings/massing_matthews_hall_mthw_9326885.blend) | 1 |
 | McDonald's (605 W Stadium Ave) | [mcdonald_s_ab77b70.blend](buildings/mcdonald_s_ab77b70.blend) | 1 |
 | MRI Modular Facility (MRI1 / PMRI) | [massing_mri_modular_facility_mri1_a93e22b.blend](buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | 1 |
 
 Marriott Hall retains campus-world coordinates. Its 8.5/10 independent grade verifies all 33 Purdue GIS FID 862 footprint vertices within 0.1 mm. Roof planes, the lobby canopy, and height remain estimated; GIS's four-level field does not clearly resolve the visible above-grade facade bands. See [Marriott evidence](../audit/marriott_hall/evidence.json).
 
-Martin C. Jischke Hall retains campus-world coordinates. Its 8.0/10 independent grade verifies the transformed Purdue GIS FID 407 footprint within 1.02 m after generalization. Purdue confirms three floors over a basement; the 14.2 m height is estimated, and the model simplifies the prominent curtain wall and entrances. See [Jischke evidence](../audit/martin_c_jischke_hall/evidence.json).
+Martin C. Jischke Hall of Biomedical Engineering (`MJIS`) retains campus-world coordinates (`detailed_world`). Second-pass verified 10.0/10.0 exterior + interior (`review_r02`, `massing_` prefix removed). See [MJIS second-pass review](../audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json).
 
 Marc and Sharon Hagle Hall retains campus-world coordinates. Its 8.5/10 grade matches Purdue GIS FID 430 and reviews Purdue completion photographs; the projecting canopy extends beyond the GIS wall ring, so keep updated manifest bounds. Height remains estimated and the entrance/canopy are simplified. See [HAGL grade](../audit/marc_and_sharon_hagle_hall_hagl_071ffd6/grade.json).
 

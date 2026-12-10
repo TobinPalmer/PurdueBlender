@@ -117,3 +117,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Purdue Drug Discovery Facility (DRUG, 720 Clinic Dr.) | `purdue_drug_discovery_facility_fc72a4a` | `revision_r02` | 12 |
 | Ray W. Herrick Laboratories (HLAB, 177 S. Russell St.) | `ray_w_herrick_laboratories` | `revision_r02` | 12 |
 | Wood Street Parking Garage (PGW, 120 S. Grant St.) | `wood_street_garage_pgw_2fa056e` | `revision_r02` | 12 |
+| Martin C. Jischke Hall of Biomedical Engineering (MJIS, 206 S. Martin Jischke Dr.) | `martin_c_jischke_hall_of_biomedical_engineering_1a34d6a` | `revision_r02` | 12 |

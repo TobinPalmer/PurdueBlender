@@ -1,0 +1,191 @@
+{
+  "building_id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "building_name": "Martin C. Jischke Hall of Biomedical Engineering (MJIS)",
+  "revision": "revision_r02",
+  "review": "review_r02",
+  "asset_path": "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+  "asset_sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",
+  "asset_size_bytes": 13010887,
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-10T08:14:03.822665+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_silhouette_and_proportions": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Exact GIS FID 407 / ArcGIS FID 10 U-shaped courtyard massing (87.42 x 60.44 x 20.15 m), stepped 2006 red-brick concave West/South/North wings and 2019 white metal-panel Innovation Wing with cantilevered SE glass corner box, rooftop penthouse, exhaust manifold stacks, and sealed West colonnade loggia / NW brick blade fin seam."
+    },
+    "facade_composition_and_fenestration": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "All 4 review_r01 exterior envelope holes and protruding floor-slab tabs completely eliminated; South 2006 (7-bay) and 2019 (3 wide + 1 narrow) punched windows widened to authentic paired 2x2 bays matching commons_2019_sw_south_full.jpg and edusnap_05_se_innovation_wing.jpg; South expansion-joint slot spandrel-backed; twin NW loading dock roll-up doors articulated with ribbed slats, steel jambs, and dual vision-lites."
+    },
+    "materials_and_surface_craft": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "46 multi-node PBR materials (0 flat 2-node, 29 with bump/normal maps, 0 Object-coord TexBrick, 0 TEX_WAVE wood), 15/15 portable packed RGBA textures (//textures/MJIS_*.png across both img.filepath and packed_files[*].filepath), 0 mirrored UV faces across 3,516 image-textured faces, crisp running-bond red brick, scored pale-grey metal panels, teal-tinted spandrel glass, and TPO roof membrane."
+    },
+    "architectural_detail_signage_and_site": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Accurate brick monument signage ('MARTIN C. JISCHKE HALL OF BIOMEDICAL ENGINEERING') with Weldon BME fascia signage, organic multi-cluster broadleaf shrubs and layered branching spruce replacing faceted primitives, detailed courtyard plaza, West colonnade portico, rooftop mechanical equipment, and NW service court."
+    },
+    "technical_mesh_integrity_and_contract": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Literal-zero pass across every fresh-open Blender 5.3.1 gate: sole Asset_ collection, AssetRoot identity contract, 0 stray/unparented/cameras/fonts/curves/ext-libs, 0/41 visible AREA lights, 0/0/0 SAT 4mm & 6mm across 435,488 tris, 0 non-manifold edges, 0/11,951 inverted closed shells, and 0/11,951 BFS floating components at 18mm & 25mm."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_circulation_and_floorplan_fidelity": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Full 3-story walkable floorplan matching BSA LifeStructures 2006+2019 dossier: F1 SE Lobby/Vestibule with brushed-aluminum stairwell exit door, Active-Learning Classroom, MJIS 1001 Tiered Auditorium, West Atrium & Elevators, Teaching Wet Lab, Courtyard Connector Commons, Prototyping Shop, Cryo/Autoclave Core, 2006 South Brick Fire Stairwell; F2/F3 Innovation Wet Labs, SE Corner/Sky Lounges, Grad Write-Up Bullpen, unobstructed SW Glazed Feature Stairwell with full floor-well & mid-landing safety guardrails, and enclosed walnut-and-glass MJIS 2001/3001 Boardrooms."
+    },
+    "furnishings_fixtures_and_equipment_realism": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "High-fidelity biomedical research and academic furnishings throughout all 3 floors: wet lab benches with reagent shelves, fume hoods, microscope monitors, incubators, rolling lab stools, curved 4-leg white-shell lounge chairs, radiating rosette succulents & potted Sansevieria snake plant, tiered auditorium seating & lectern, and fully outfitted tiled restrooms (3 contoured urinals w/ Sloan flushometers & walnut modesty screens, 3-basin vanity, hand dryer, articulated stall doors w/ hinges, pulls & latches)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "Balanced bright architectural illumination across all rooms and cores (zero pitch-black rooms across F1-F3 cutaways), 300x300mm gridded porcelain restroom floor & 1.35m wainscot tile (15th packed texture), recessed 2x4 ceiling troffers, warm-drywall interior window reveal liners, terrazzo floors, walnut paneling, donor plaque wall, Weldon BME whiteboard graphics, and clean ACT ceiling grids."
+    },
+    "zero_clipping_floating_and_collision_errors": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "0 SAT 4mm/6mm overlaps, 0/11,951 BFS floating islands (18mm & 25mm), 0 LED-vs-column/utility-drop collisions (forensic_led_column_collisions=0), 0 sky leaks (East wet lab slit sealed), unobstructed 1.75m SW stair entry, and grounded fixtures throughout."
+    },
+    "cutaway_and_room_by_room_visual_polish": {
+      "score": 10.0,
+      "max_score": 10.0,
+      "notes": "All 15 interior renders (12 room heroes + 3 full-floor cutaways) and 3 independent Cycles interior verification probes exhibit crisp architectural clarity, cohesive palette fidelity to edusnap_00-06 and bsa_n24_int.jpg, and publication-grade gallery presentation."
+    }
+  },
+  "evidence": {
+    "primary_sources_count": 20,
+    "research_docs_count": 6,
+    "revision_renders_inspected": 29,
+    "independent_probes_rendered": 6,
+    "sources": [
+      "research/README.md",
+      "research/coverage_matrix.md",
+      "research/discrepancy_checklist.md",
+      "research/interior_layout.md",
+      "research/research_report.md",
+      "research/viewpoint_log.json",
+      "sources/bsa_n23_int.jpg",
+      "sources/bsa_n24_int.jpg",
+      "sources/bsa_n30_se_entrance_dusk_closeup.jpg",
+      "sources/commons_2012_nw_service_court.jpg",
+      "sources/commons_2019_sw_south_full.jpg",
+      "sources/ecn_cam92_mjis_rooftop_view_ne.jpg",
+      "sources/edusnap_00_int_wet_lab.jpg",
+      "sources/edusnap_01_int_collab.jpg",
+      "sources/edusnap_02_se_lounge_glazing_context.jpg",
+      "sources/edusnap_03_int_classroom.jpg",
+      "sources/edusnap_04_se_vestibule_glazing_context.jpg",
+      "sources/edusnap_05_se_innovation_wing.jpg",
+      "sources/edusnap_06_ne_courtyard_dusk.jpg",
+      "sources/esri_z20_aerial_gis_overlay.jpg",
+      "sources/indianamap_2023_leaf_off_ortho.jpg",
+      "sources/mjis_lidar_2018_registered_heightmap.jpg",
+      "sources/purdue_events_west_oblique.jpg",
+      "sources/purdue_gis_MJIS.json",
+      "sources/purdue_uns_2006_sw_hero.jpg",
+      "sources/purdue_uns_2018_expansion_rendering.jpg"
+    ],
+    "inspection_report": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r02/renders/r02_probe_ext_01_west_entry_sealed.png",
+    "review_r02/renders/r02_probe_ext_02_nw_blade_sealed.png",
+    "review_r02/renders/r02_probe_ext_03_se_wide_windows.png",
+    "review_r02/renders/r02_probe_int_01_wetlab_leds_clear.png",
+    "review_r02/renders/r02_probe_int_02_sw_stair_open.png",
+    "review_r02/renders/r02_probe_int_03_f2_restroom_tiled.png",
+    "revision_r02/renders_exterior/ext_01_sw_south_hero.png",
+    "revision_r02/renders_exterior/ext_02_west_concave_oblique.png",
+    "revision_r02/renders_exterior/ext_03_se_innovation_wing.png",
+    "revision_r02/renders_exterior/ext_04_ne_courtyard.png",
+    "revision_r02/renders_exterior/ext_05_nw_service_court.png",
+    "revision_r02/renders_exterior/ext_06_top_ortho_roof.png",
+    "revision_r02/renders_exterior/ext_07_aerial_se_elevated.png",
+    "revision_r02/renders_exterior/ext_08_sw_signage_close.png",
+    "revision_r02/renders_interior/int_01_f1_se_lobby_vestibule.png",
+    "revision_r02/renders_interior/int_02_f1_active_learning_classroom.png",
+    "revision_r02/renders_interior/int_03_f1_auditorium_mjis1001.png",
+    "revision_r02/renders_interior/int_04_f1_west_atrium_elevators.png",
+    "revision_r02/renders_interior/int_05_f1_teaching_wet_lab.png",
+    "revision_r02/renders_interior/int_06_f2_se_corner_lounge_pendants.png",
+    "revision_r02/renders_interior/int_07_f2_grad_writeup_bullpen.png",
+    "revision_r02/renders_interior/int_08_f2_innov_wet_lab.png",
+    "revision_r02/renders_interior/int_09_f2_sw_stair_gallery.png",
+    "revision_r02/renders_interior/int_10_f2_restroom_stalls.png",
+    "revision_r02/renders_interior/int_11_f3_se_sky_lounge.png",
+    "revision_r02/renders_interior/int_12_f3_mjis3001_boardroom.png",
+    "revision_r02/renders_interior/int_cut_01_floor1.png",
+    "revision_r02/renders_interior/int_cut_02_floor2.png",
+    "revision_r02/renders_interior/int_cut_03_floor3.png",
+    "revision_r02/renders_probes/probe_ext_01_west_entry_sealed.png",
+    "revision_r02/renders_probes/probe_ext_02_nw_blade_sealed.png",
+    "revision_r02/renders_probes/probe_ext_03_se_wing_wide_windows.png",
+    "revision_r02/renders_probes/probe_int_01_wetlab_leds_clear.png",
+    "revision_r02/renders_probes/probe_int_02_sw_stair_open_entry.png",
+    "revision_r02/renders_probes/probe_int_03_f2_restroom_tiled.png"
+  ],
+  "findings": [],
+  "prior_findings_resolution": {
+    "R01-F01": "RESOLVED \u2014 Fresh-open Blender 5.3.1 audit confirms SAT 4mm=0/0/0, SAT 6mm=0/0/0 (435,488 tris), 0/11,951 BFS floating (18mm & 25mm), 0 non-manifold, 0/11,951 inverted closed shells, 0/3,516 mirrored UVs, and 15/15 portable packed RGBA images (//textures/MJIS_*.png across both img.filepath and packed_files[*].filepath).",
+    "R01-F02": "RESOLVED \u2014 All 4 exterior envelope holes and protruding floor-slab tabs sealed airtight: West entry loggia wall/soffit (r02_probe_ext_01_west_entry_sealed.png), NW brick blade fin slot & 4 slab tabs (r02_probe_ext_02_nw_blade_sealed.png), South expansion-joint spandrel backing (r02_probe_ext_03_se_wide_windows.png), and East F2/F3 wet lab sky slit (r02_probe_int_01_wetlab_leds_clear.png).",
+    "R01-F03": "RESOLVED \u2014 Organic multi-cluster broadleaf shrubs and layered spruce replace faceted primitives; South 2006 (7-bay) & 2019 (3 wide + 1 narrow) windows widened to authentic paired 2x2 bays; twin NW loading dock roll-up doors articulated with ribbed slats, jambs & vision-lites.",
+    "R01-F04": "RESOLVED \u2014 forensic_led_column_collisions=0, independently confirmed across r02_probe_int_01_wetlab_leds_clear.png, int_01, int_02, int_05, and int_08.",
+    "R01-F05": "RESOLVED \u2014 SW glazed feature stairwell has open 1.75m walk-in entry, full glass/stainless floor-well & mid-landing safety guardrails, and sloped handrails/mid-rails (r02_probe_int_02_sw_stair_open.png); MJIS 2001/3001 Boardrooms enclosed w/ walnut-and-glass corridor walls; all previously dark/empty cores brightly lit & furnished; F1 SE Lobby stairwell exit door & Sansevieria plant added.",
+    "R01-F06": "RESOLVED \u2014 F1-F3 Restrooms outfitted with 300x300mm gridded porcelain floor & 1.35m wainscot tile, recessed 2x4 ceiling troffer, 3 contoured urinals w/ Sloan flushometers & walnut dividers, 3-basin vanity, hand dryer & articulated stall hardware (r02_probe_int_03_f2_restroom_tiled.png); drywall window reveal liners, curved 4-leg white-shell chairs & rosette succulents added."
+  },
+  "uncertainties": [],
+  "gates": {
+    "asset_opens_in_blender_5_3": true,
+    "sha256_verified": true,
+    "sole_collection_contract": true,
+    "root_contract": true,
+    "zero_stray_or_unparented": true,
+    "zero_cameras_fonts_curves_extlibs": true,
+    "zero_camera_visible_lights": true,
+    "all_textures_packed_and_portable": true,
+    "zero_flat_2node_shaders": true,
+    "zero_object_coord_texbrick": true,
+    "zero_tex_wave_wood": true,
+    "zero_sat_4mm_coplanar": true,
+    "zero_sat_6mm_coplanar": true,
+    "zero_non_manifold_edges": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_mirrored_uv_faces": true,
+    "zero_led_column_collisions": true,
+    "all_6_independent_probes_rendered": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "recommended_gallery_renders": [
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_01_sw_south_hero.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_02_west_concave_oblique.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_03_se_innovation_wing.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_04_ne_courtyard.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_07_aerial_se_elevated.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_exterior/ext_08_sw_signage_close.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_01_f1_se_lobby_vestibule.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_03_f1_auditorium_mjis1001.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_06_f2_se_corner_lounge_pendants.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_09_f2_sw_stair_gallery.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_12_f3_mjis3001_boardroom.png",
+    "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png"
+  ],
+  "pre_rename_asset_sha256": "875dead8d014f90447e3e8f8fe38f06a0c60e2753bfa1e4ad6a5ec6378e35a2d",
+  "massing_prefix_removed": true
+}

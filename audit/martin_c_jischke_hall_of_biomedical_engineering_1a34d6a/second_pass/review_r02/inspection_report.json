@@ -1,0 +1,287 @@
+{
+  "building_id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+  "asset_sha256": "875dead8d014f90447e3e8f8fe38f06a0c60e2753bfa1e4ad6a5ec6378e35a2d",
+  "file_size_bytes": 13010887,
+  "blender_version": "5.3.1",
+  "contract": {
+    "scene_name": "Building_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+    "sole_collection_ok": true,
+    "root_name": "AssetRoot",
+    "root_ok": true,
+    "object_count": 54,
+    "mesh_count": 12,
+    "light_count": 41,
+    "total_verts": 241602,
+    "total_polys": 219654,
+    "non_manifold_edges": 0,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "MJIS_ACT_Ceiling_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_act_ceil.png"
+        ]
+      },
+      {
+        "name": "MJIS_Brick_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_brick_albedo.png"
+        ]
+      },
+      {
+        "name": "MJIS_Brick_Bump",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_brick_bump.png"
+        ]
+      },
+      {
+        "name": "MJIS_DonorSign_Art",
+        "size": [
+          1024,
+          384
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_donor_sign.png"
+        ]
+      },
+      {
+        "name": "MJIS_LabMonitor_Art",
+        "size": [
+          512,
+          256
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_lab_monitor.png"
+        ]
+      },
+      {
+        "name": "MJIS_MetalPanel_Albedo",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_panel_albedo.png"
+        ]
+      },
+      {
+        "name": "MJIS_MetalPanel_Bump",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_panel_bump.png"
+        ]
+      },
+      {
+        "name": "MJIS_NavyCarpet_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_navy_carpet.png"
+        ]
+      },
+      {
+        "name": "MJIS_RestroomTile_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_restroom_tile.png"
+        ]
+      },
+      {
+        "name": "MJIS_SlateTile_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_slate_tile.png"
+        ]
+      },
+      {
+        "name": "MJIS_SlideScreen_Art",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_slide_screen.png"
+        ]
+      },
+      {
+        "name": "MJIS_Terrazzo_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_terrazzo.png"
+        ]
+      },
+      {
+        "name": "MJIS_TPO_Roof_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_tpo_roof.png"
+        ]
+      },
+      {
+        "name": "MJIS_WalnutPanel_Albedo",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_walnut_panel.png"
+        ]
+      },
+      {
+        "name": "MJIS_Whiteboard_Art",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": "",
+        "packed_filepaths": [
+          "//textures/MJIS_whiteboard.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_world_m": {
+    "x": [
+      -657.4152,
+      -569.9952
+    ],
+    "y": [
+      -610.4069,
+      -549.9681
+    ],
+    "z": [
+      -0.1978,
+      19.95
+    ],
+    "size": [
+      87.42,
+      60.4387,
+      20.1478
+    ]
+  },
+  "materials": {
+    "total_materials": 46,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 29,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 435488,
+    "4mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 9634,
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 22254,
+      "samples": []
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 11951,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 11951,
+      "grounded_count": 11951,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_12cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.12,
+      "total_islands": 11951,
+      "grounded_count": 11951,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "MJIS_Donor_Plaque",
+      "MJIS_Int_ACT_Ceiling",
+      "MJIS_Int_Lab_Epoxy",
+      "MJIS_Int_Navy_Carpet",
+      "MJIS_Int_Slate_Tile",
+      "MJIS_Int_Terrazzo",
+      "MJIS_Int_Walnut_Paneling",
+      "MJIS_Lab_Monitor",
+      "MJIS_Lecture_Screen",
+      "MJIS_Metal_Panel",
+      "MJIS_Red_Brick",
+      "MJIS_Restroom_Tile",
+      "MJIS_Roof_TPO",
+      "MJIS_Whiteboard"
+    ],
+    "total_image_textured_faces": 3516,
+    "mirrored_uv_face_count": 0
+  },
+  "forensic_led_column_collisions": {
+    "count": 0,
+    "samples": []
+  }
+}

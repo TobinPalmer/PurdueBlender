@@ -131169,44 +131169,97 @@
       "master_visibility": null
     },
     {
-      "id": "massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
-      "kind": "massing",
-      "file": "buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
-      "collection": "Asset_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
-      "scene": "Building_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "kind": "detailed_world",
+      "file": "buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+      "collection": "Asset_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "scene": "Building_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
       "objects": [
-        "Martin C. Jischke Hall of Biomedical Engineering"
+        "AssetRoot",
+        "L1_SW_Auditorium",
+        "L1_West_Atrium",
+        "L1_SW_Stair",
+        "L1_West_TeachingLab",
+        "L1_East_TeachingLab",
+        "L1_Restrooms",
+        "L1_NW_ProtoCore",
+        "L1_NE_CryoCore",
+        "L1_S06_FireStair",
+        "L1_South_Advising",
+        "L1_Courtyard_Lobby",
+        "L1_SE_Lobby",
+        "L1_Active_Classroom",
+        "L1_NE_Corner_Lounge",
+        "L2_MJIS2001_Conf",
+        "L2_West_Atrium",
+        "L2_West_WetLab",
+        "L2_East_WetLab",
+        "L2_Restrooms",
+        "L2_NW_ProtoCore",
+        "L2_NE_CryoCore",
+        "L2_S06_FireStair",
+        "L2_Courtyard_Lounge",
+        "L2_South_Offices",
+        "L2_Innov_WetLab",
+        "L2_Grad_Bullpen",
+        "L2_SE_Corner_Lounge",
+        "L3_MJIS3001_Admin",
+        "L3_West_Atrium",
+        "L3_West_WetLab",
+        "L3_East_WetLab",
+        "L3_Restrooms",
+        "L3_NW_ProtoCore",
+        "L3_NE_CryoCore",
+        "L3_S06_FireStair",
+        "L3_Courtyard_Lounge",
+        "L3_South_Offices",
+        "L3_Innov_WetLab",
+        "L3_Grad_Bullpen",
+        "L3_SE_Sky_Lounge",
+        "L3_SW_Stair_Top",
+        "MJIS_Exterior_Masonry_Panels",
+        "MJIS_Exterior_CurtainWalls_Glazing",
+        "MJIS_Roof_Mechanical_Flues",
+        "MJIS_Site_Walks_Landscaping",
+        "MJIS_Structural_Slabs_Ceilings_Columns",
+        "MJIS_Vertical_Circulation_Stairs_Elevators",
+        "MJIS_Interior_F1_Walls_Trim",
+        "MJIS_Interior_F1_Furnishings",
+        "MJIS_Interior_F2_Walls_Trim",
+        "MJIS_Interior_F2_Furnishings",
+        "MJIS_Interior_F3_Walls_Trim",
+        "MJIS_Interior_F3_Furnishings"
       ],
-      "object_count": 1,
+      "object_count": 54,
       "bounds_world_m": [
         [
-          -655.3953,
-          -569.9009
+          -657.415222,
+          -569.995178
         ],
         [
-          -608.1069,
-          -549.7646
+          -610.40686,
+          -549.96814
         ],
         [
-          0.0,
-          14.2
+          -0.197828,
+          19.950001
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -655.3953,
-          -569.9009
+          -657.415222,
+          -569.995178
         ],
         [
-          -608.1069,
-          -549.7646
+          -610.40686,
+          -549.96814
         ],
         [
-          0.0,
-          14.2
+          -0.197828,
+          19.950001
         ]
       ],
-      "accuracy_status": "independently graded 8.0/10; awaiting master integration; height estimated; see ../audit/martin_c_jischke_hall",
+      "accuracy_status": "second_pass_verified_10_of_10",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -131221,7 +131274,9 @@
           0.0,
           16.0
         ]
-      ]
+      ],
+      "independent_grade": 10.0,
+      "independent_grade_file": "../audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json"
     },
     {
       "id": "massing_materials_science_and_electrical_engineering_msee_003a4e2",

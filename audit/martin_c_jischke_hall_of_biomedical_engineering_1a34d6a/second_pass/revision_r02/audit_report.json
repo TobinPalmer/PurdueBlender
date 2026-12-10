@@ -1,0 +1,65 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+  "size_bytes": 13010887,
+  "sha256": "875dead8d014f90447e3e8f8fe38f06a0c60e2753bfa1e4ad6a5ec6378e35a2d",
+  "elapsed_s": 11.8,
+  "scene_name": "Building_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+  "sole_collection_ok": true,
+  "root_ok": true,
+  "stray_objects": [],
+  "unparented_objects": [],
+  "cameras_fonts_curves_libs": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "packed_images_count": 15,
+  "unpacked_images": [],
+  "bad_packed_image_paths": [],
+  "materials_total": 46,
+  "flat_2node_materials": [],
+  "brick_obj_coord": [],
+  "wave_wood": [],
+  "lights_total": 41,
+  "visible_lights": [],
+  "mesh_objects": 12,
+  "total_verts": 241602,
+  "total_polys": 219654,
+  "closed_shells": 11951,
+  "inverted_closed_shells": 0,
+  "non_manifold_edges": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "top_groups": []
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "top_groups": []
+  },
+  "floating_18mm": {
+    "floating_count": 0,
+    "samples": []
+  },
+  "floating_25mm": {
+    "floating_count": 0,
+    "samples": []
+  },
+  "mirrored_uv_faces": 0,
+  "total_img_faces": 3516,
+  "forensic_led_column_collisions": {
+    "count": 0,
+    "samples": []
+  },
+  "blocked_glazing_count": 0,
+  "glazing_panes_checked": 1306,
+  "sky_leaks_count": 0,
+  "sky_leaks": []
+}

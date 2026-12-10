@@ -6615,11 +6615,11 @@
     },
     {
       "name": "Martin C. Jischke Hall of Biomedical Engineering",
-      "asset": "modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/martin_c_jischke_hall/grade.json); master sync and fresh-open placement PASS 2026-10-27",
-      "status": "Finished; linked-library sync and fresh-open placement verification PASS 2026-10-27; model-specific uncertainty remains documented in its evidence record",
-      "building_id": "massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "asset": "modular/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/)",
+      "status": "Finished",
+      "building_id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
       "old_rank": 36,
       "old_grade": 8.0,
       "importance": 3,
@@ -6658,8 +6658,8 @@
       "prominence_points": 10.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/README.md",
       "rank": 134
     },
     {
