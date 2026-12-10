@@ -1,0 +1,169 @@
+{
+  "building_id": "massing_house_301841328_39f169f",
+  "building_name": "Theta Chi Fraternity — Alpha Delta Chapter (800 David Ross Rd)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841328_39f169f.blend",
+  "asset_sha256": "a47b46f38f6098e4a24cc9bf478531bbd5e9a359ee68d607d7e76da406021dea",
+  "reviewer": "verifier-4 (Independent Reviewer)",
+  "reviewed_at": "2026-12-10T12:03:00+00:00",
+  "score": 6.5,
+  "exterior_score": 7.6,
+  "interior_score": 5.4,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 1.7,
+      "max": 2.0,
+      "notes": "Resolved South-Southwest front orientation toward Tower Drive via Esri z=19 GIS FID 760 overlay, preserved campus world-space contract (Building_massing_house_301841328_39f169f / Asset_... / identity AssetRoot at (0,0,0), Z >= 0.000 m), authentic two-tier interlocking hip roofs, projecting Theta Chi pedimented risalit, massive East brick chimney with flared classical limestone crown, and walkout West CMU lower level (image316.jpg, theta_chi_national_alpha_delta_house.jpg). -0.3 for a dark roof eave corner protruding beyond the white soffit fascia on the SW/West corner (05_ext_nw_west.png upper-right) and overly reflective/pale tan appearance of sunlit West hip roof slopes (05)."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 1.5,
+      "max": 2.0,
+      "notes": "Accurate 2 South + 1 East recessed segmental porch arches, 3-story West residential windows with curved 2F limestone lintels + 4th peeking 3F window, arched walkout entry, and 0/154 blocked vertical glazing panes. -0.5 for awkward protruding triangular limestone wing ears at both springings of every porch arch surround (probe_01, 03 vs monolithic flush arch surrounds in theta_chi_national_alpha_delta_house.jpg) and unguarded 1.45 m-high 6-step SE concrete terrace stairs (open on two sides, 01, probe_02) and North rear parking stairs (04, 05) lacking any handrails or guardrails."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 1.6,
+      "max": 2.0,
+      "notes": "0 flat 2-node shaders, 0 Object-coord TexBrick, 0 TEX_WAVE wood shaders, 10/10 portable packed RGBA //textures/TC_*.png images, crisp red brick & cream CMU contrast, and clean bronze 800 DAVID ROSS ROAD plaque. -0.4 for overly shiny/pale sunlit West roof shingle shader (05) and glossy plastic Play-Doh shrub & neon-green ramp surface shaders (probe_01, probe_02)."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "Good placement of the 14.34 m silver flagpole, brick-faced SE terrace, carved Theta Chi risalit tablet, and fluted Blue Spruce conifer. -0.8 for broken dashed-segment oval 'Theta' carving with dark gaps between pieces (probe_01, 03 vs smooth continuous carved limestone Theta in theta_chi_national_alpha_delta_house.jpg), smooth glossy Play-Doh green bean blobs sitting directly on bare concrete with zero mulch beds or leaf texture (probe_01, probe_02), and a detached bright lime-green sharp-edged flat ramp wedge sticking out like a green yoga mat on the South lawn (01, 02, 06, probe_02)."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 1.6,
+      "max": 2.0,
+      "notes": "Preserved exact campus world-space Scene/Collection/AssetRoot contract, 0 strays/cameras/fonts/curves/ext-libs/unparented, 0 non-manifold edges, 0/2,679 inverted closed shells, 0/2,679 exact BVH BFS floating shells (18 mm & 25 mm), 0/154 blocked glazing, 0/21 mirrored image UVs. -0.4 for failing true AABB-sweep exact 2D-clipped SAT with 7 exact 0.00 mm coplanar overlaps at both 4 mm & 6 mm (6 same_obj_diff_shell on TC_Ext_LimestoneTrim at Z=5.02 m & 5.66 m around [-1080.87, 672.9] + 1 same_obj_same_shell on TC_Ext_Landscaping TC_Foliage_Spruce at [-1082.55, 675.43, 0.44]) and 20 polygon-smooth >65 deg edges on TC_Ext_Landscaping."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "Ambitious 4-level split-level layout (0F Walkout, 1F Public/Atrium, 1F-W, 2F Unified, 3F-W) with 0 direct sky leaks across 16 probed zones. -1.0 for severe architectural enclosure & safety defects exposed by independent probes: massive unlit 2F center hall void with an unguarded blocky staircase to 3F lacking any handrails/perimeter guardrails and exposing raw red exterior brick inside the 3F ceiling hole (probe_05, 18), 2F East bedroom partition walls stopping ~40 cm short of the ceiling leaving gaping overhead air gaps (probe_06), ZERO interior door leaves on all 21 brother suites, communal baths & 0F side rooms (17, 18, probe_05, probe_07), unfinished stepped white block sticking above the Atrium stair parapet (07 upper-right), and an empty dead porch-ceiling ledge with raw red brick inside the 2F Atrium (probe_04)."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "Good conceptual coverage of Formal Room, Atrium, Dining, Kitchen, Game Room, Library & Suites. -1.0 for pervasive low-craft placeholder props across both hero and secondary spaces: rigid Lego-box sofas with 10-sided cylinder arms, 5 green dowel sticks topped with inverted yellow cones as a 'floral centerpiece', glowing white rectangle fireplace card (no logs/screen), uniform inverted-cone trophies & plain rectangular boards (no paddle handles/Theta Chi), boxy Grandfather Clock missing swan-neck pediment & flanking certificates (probe_03, 09, 10, 11 vs image1743-1749); 6-sided vertical cylinders as pool balls (14); giant 1-ft pastel Rubik's-cube 'books' in 2F Library (15); bare stark brother suites containing only a single red box bed, solid brown cube wardrobe & chairless slab desk (16, probe_06); completely empty 0F side room (probe_07); and sparse Kitchen missing triple-basin sink/faucet, range knobs/grates/backsplash & shelving (13)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "0/12 camera/glossy-visible AREA lights, 0/21 mirrored image UVs, crisp Coat of Arms & Alpha Delta Charter graphics. -1.0 for raw exterior red brick & beige CMU block exposed inside finished rooms (1F Formal Living right of fireplace probe_03/09/10, 2F Atrium vertical column & horizontal ledge edge probe_04/08) AND raw exterior red brick exposed around EVERY interior window reveal across 2F Atrium, 1F Dining Hall, and Brother Suites (08, 12, 16, probe_04, probe_06); 7+ unlit/pitch-black rooms across 0F NW side room (14/probe_07), 1F-W & 2F-W baths, 2F East suites (probe_06), 2F Center Hall (probe_05), and 3F-W suites (only 12 AREA lights total for 40+ rooms); untextured shiny beige plastic floors in Dining, Library & Suites (12, 15, 16, probe_06); rectangular pasted thin-serif Atrium mural plate instead of Old English Gothic blackletter (07 vs housing_IMG_0426_2021.jpg); coarse faceted curved mezzanine rail (08); and blank white box back of EXIT sign (probe_04)."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "0/2,679 BFS floating shells, 0 inverted closed shells, 0 non-manifold edges, 0 sky leaks, 0 blocked glazing, 0 mirrored UVs. -0.6 for short 2F bedroom walls failing to reach the ceiling (probe_06), raw brick penetration/exposure inside 1F Formal Living, 2F Atrium & 3F stairwell hole (probe_03, probe_04, probe_05), unfinished block protruding above the Atrium parapet (07), and 7 exterior SAT overlaps."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "17_cutaway_1f_public.png, 18_cutaway_2f_unified.png, and independent probes probe_03..07 expose a sharp craft gap between the framed hero angles and the rest of the 4-level interior (doorless single-bed stark suites, unlit center hall & 3F/2F-E/0F rooms, short walls, exposed exterior brick everywhere, and blocky placeholder props)."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 12,
+    "revision_r01_renders_reviewed": 18,
+    "independent_verification_renders": 7,
+    "inspection_report": "audit/massing_house_301841328_39f169f/second_pass/review_r01/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r01/renders/probe_01_ext_portico_theta_chi_shrubs.png",
+    "review_r01/renders/probe_02_ext_se_stairs_ramp.png",
+    "review_r01/renders/probe_03_int_formal_raw_brick_sofas.png",
+    "review_r01/renders/probe_04_int_2f_atrium_brick_ledge.png",
+    "review_r01/renders/probe_05_int_2f_unguarded_stair_void.png",
+    "review_r01/renders/probe_06_int_2f_east_suite_unlit.png",
+    "review_r01/renders/probe_07_int_0f_game_room_dark_side.png"
+  ],
+  "findings": [
+    {
+      "id": "R01-F01",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "7 exact 0.00 mm coplanar SAT overlaps (4 mm & 6 mm) & 20 polygon-smooth >65 deg edges",
+      "location": "TC_Ext_LimestoneTrim (6 same_obj_diff_shell overlaps at Z=5.02 m & 5.66 m around [-1080.87, 672.9], up to 0.01355 m^2) and TC_Ext_Landscaping (1 same_obj_same_shell overlap on TC_Foliage_Spruce at [-1082.55, 675.43, 0.44] + 20 polygon-smooth >65 deg edges)",
+      "required_fix": "Miter/trim the overlapping horizontal limestone belt-course segments at Z=5.02 m & 5.66 m and clean the spruce base face overlap so true AABB-sweep exact 2D-clipped SAT hits literal 0/0/0 at both 4 mm and 6 mm; eliminate all polygon-smooth >65 deg edges on TC_Ext_Landscaping."
+    },
+    {
+      "id": "R01-F02",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Broken dashed-segment 'Theta' carving & protruding triangular porch-arch springing ears",
+      "location": "Front limestone risalit Theta Chi tablet & all 3 segmental porch arches (probe_01, 03_ext_portico_closeup.png vs theta_chi_national_alpha_delta_house.jpg)",
+      "required_fix": "Replace the disconnected dashed-oval Theta with a smooth continuous extruded manifold carved limestone Theta Chi relief (Blender FONT/curve converted to clean welded mesh matching theta_chi_national_alpha_delta_house.jpg). Join each segmental porch arch surround smoothly flush into its vertical limestone jambs with zero protruding triangular ears."
+    },
+    {
+      "id": "R01-F03",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Glossy Play-Doh green bean shrubs on bare concrete & detached bright lime-green lawn ramp wedge",
+      "location": "Front SE terrace & SW lawn (TC_Ext_Landscaping; probe_01, probe_02, 01, 02, 06)",
+      "required_fix": "Replace smooth glossy plastic bean blobs with organic multi-lobed broadleaf evergreen boxwood/holly shrubs seated in curbed dark-bark mulch beds matching theta_chi_national_alpha_delta_house.jpg & image316.jpg. Replace the detached bright lime-green sharp-edged rectangular wedge on the South lawn with a clean brick/limestone-edged foundation planting terrace integrating cleanly with the flat Z=0.00 m campus datum."
+    },
+    {
+      "id": "R01-F04",
+      "severity": "high",
+      "scope": "exterior",
+      "title": "Unguarded 1.45 m-high SE & North entry stairs, SW roof eave protrusion & pale sunlit roof sheen",
+      "location": "SE concrete terrace stairs (both South & East flights, probe_02, 01), North rear parking stair (04, 05), and SW roof eave corner (05_ext_nw_west.png upper-right)",
+      "required_fix": "Install continuous stanchioned black wrought-iron or brushed-aluminum handrails & landing guardrails along both SE concrete terrace stair flights and the North rear stair/landing. Trim the protruding dark roof geometry flush with the white SW eave soffit (05 upper-right), and deepen TC_Roof_Shingle roughness (~0.80) and dark-charcoal albedo so sunlit roof slopes do not wash out pale tan (05)."
+    },
+    {
+      "id": "R01-F05",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Raw exterior red brick & CMU block exposed inside Formal Living, 2F Grand Atrium & every interior window reveal",
+      "location": "1F Formal Living Room right of fireplace (probe_03, 09, 10), 2F Grand Atrium vertical brick column & horizontal brick ledge edge (probe_04, 08), and ALL interior window reveals across Atrium, 1F Dining Hall (12) & Brother Suites (16, probe_06)",
+      "required_fix": "Line all interior faces of exterior walls with full-height finished drywall/plaster so ZERO raw exterior red brick or beige CMU block is visible inside Formal Living, Grand Atrium, Dining Hall, Kitchen, or Brother Suites. Frame EVERY interior window opening with clean painted wood casing, sill, and jamb liners, and close off / finish the bare dead ledge above the 1F porch ceiling cleanly (probe_04)."
+    },
+    {
+      "id": "R01-F06",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Unguarded dark 2F center stair void w/ raw brick 3F hole, short bedroom walls not reaching ceiling, doorless rooms & 7+ unlit zones",
+      "location": "2F Center Hallway & 3F stair opening (probe_05, 18), 2F East Brother Suites (probe_06), 0F NW side room (14, probe_07), 1F-W/2F-W baths, 3F-W suites, and all 21 suite/bath doorways (17, 18)",
+      "required_fix": "(1) Enclose/guard the 2F center stair floor opening with full guardrails, add continuous handrails/balusters to all stairs (0F-3F, West & Central), and line the 3F stairwell shaft with finished drywall (concealing raw red brick in probe_05). (2) Extend EVERY interior bedroom/corridor partition wall cleanly full-height to the ceiling slab (eliminating the ~40 cm open air gap in probe_06). (3) Install framed hinged shaker wood doors with brass levers on all brother suites, communal baths & 0F rooms. (4) Add physical ceiling fixtures + dedicated ray-invisible AREA lights across ALL 0F side rooms, 1F-W/2F-W baths, 2F Center Hall, 2F East suites, and 3F-W suites so ZERO dark/unlit spaces remain."
+    },
+    {
+      "id": "R01-F07",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Low-craft hero furnishings in Formal Living Room & Grand Atrium polish vs primary photos",
+      "location": "1F Formal Living Room (probe_03, 09, 10, 11 vs image1743-1749) & Grand Atrium (07, 08, probe_04 vs housing_IMG_0426_2021.jpg)",
+      "required_fix": "(1) Formal Living: Resculpt plush contoured espresso leather sofas with smooth rolled arms (profile=0.5 bevels, zero Lego boxes/10-sided cylinders); replace the 5 green dowels + inverted yellow cones with a natural botanical floral centerpiece (image1744.jpg); replace the glowing flat white fireplace rectangle with sculpted charred ceramic logs, grate, flame tongues & black louvered insert; replace plain wooden boards & uniform inverted cones in the 3-bay trophy cabinet with real contoured Theta Chi paddles (handles + Theta Chi crest) and varied trophy cups/plaques (image1743/1747); upgrade Grandfather Clock with curved swan-neck pediment crown, glass pendulum door & 3 flanking framed certificates (image1749.jpg). (2) Grand Atrium: Paint bold Old English Gothic 'Theta Chi / Alpha Delta' blackletter seamlessly onto the butter-cream stairwell wall (no pasted thin-serif rectangle, housing_IMG_0426_2021.jpg), smooth the faceted curved mezzanine stainless handrail (08), make the hanging EXIT sign double-sided (probe_04), and cap/remove the unfinished white stepped block protruding above the stair parapet (07 upper-right)."
+    },
+    {
+      "id": "R01-F08",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Stark empty single-bed suites, empty 0F side room, cylinder pool balls, Rubik's-cube library books & shiny plastic floors",
+      "location": "Brother Suites (16, probe_06, 17, 18), 0F Game Room & side room (14, probe_07), 2F Library (15), 1F Dining Hall (12), Commercial Kitchen (13)",
+      "required_fix": "(1) Furnish double brother suites with 2 contoured beds (headboards/pillows), study desks w/ chairs/lamps/laptops, articulated 2-door wardrobes, baseboards, rugs & ceiling lights; fully equip communal tiled restrooms (vanities/sinks/mirrors, stalls, showers). (2) In 0F Game Room, replace 6-sided cylinder pool balls with smooth spheres, add rail cushions/pockets, smooth lamp shades, baseboards & wall art, and furnish + light the empty 0F Study/Laundry side room (probe_07). (3) In 2F Library, replace giant 1-ft pastel blocks with realistic varied-width book spines & sculpted banker's lamps. (4) Texture hardwood floors in Dining, Library & Suites with realistic oak plank grain (eliminating shiny flat beige plastic slabs), add walnut wainscoting & framed composites in Dining Hall (12), and equip Commercial Kitchen (13) with ceiling light fixtures, triple-basin sink/faucet, range knobs/grates/backsplash, stainless wall shelves & a proper framed rear door."
+    }
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures": true,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "zero_wave_wood_shaders": true,
+    "strict_sat_4mm_zero": false,
+    "strict_sat_6mm_zero": false,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": true,
+    "zero_floating_25mm": true,
+    "zero_blocked_glazing": true,
+    "zero_mirrored_uvs": true,
+    "zero_sky_leaks": true,
+    "zero_unlit_rooms": false
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

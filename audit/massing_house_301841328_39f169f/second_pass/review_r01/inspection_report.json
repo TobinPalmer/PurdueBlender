@@ -1,0 +1,860 @@
+{
+  "asset_path": "modular/buildings/massing_house_301841328_39f169f.blend",
+  "asset_sha256": "a47b46f38f6098e4a24cc9bf478531bbd5e9a359ee68d607d7e76da406021dea",
+  "file_size_bytes": 6710516,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Building_massing_house_301841328_39f169f"
+  ],
+  "top_level_collections": [
+    "Asset_massing_house_301841328_39f169f"
+  ],
+  "all_collections": [
+    "Asset_massing_house_301841328_39f169f"
+  ],
+  "root_objects": [
+    "AssetRoot_massing_house_301841328_39f169f"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {},
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": []
+  },
+  "counts": {
+    "objects_total": 29,
+    "mesh_objects": 16,
+    "light_objects": 12,
+    "total_verts": 26388,
+    "total_faces": 21301,
+    "total_tris": 42060,
+    "total_shells": 2679,
+    "materials": 52,
+    "images": 10
+  },
+  "bounds_world_m": {
+    "min": [
+      -1100.1072,
+      662.2461,
+      0.0
+    ],
+    "max": [
+      -1058.7991,
+      699.2026,
+      14.34
+    ]
+  },
+  "obj_bounds": {
+    "TC_Ext_BrickWalls": {
+      "min": [
+        -1099.353,
+        668.341,
+        1.4
+      ],
+      "max": [
+        -1060.033,
+        698.448,
+        12.65
+      ],
+      "polys": 1038
+    },
+    "TC_Ext_CMU_Base": {
+      "min": [
+        -1099.353,
+        668.341,
+        0.0
+      ],
+      "max": [
+        -1060.033,
+        698.448,
+        3.25
+      ],
+      "polys": 288
+    },
+    "TC_Ext_Glazing": {
+      "min": [
+        -1098.709,
+        668.713,
+        0.35
+      ],
+      "max": [
+        -1060.591,
+        697.878,
+        9.841
+      ],
+      "polys": 444
+    },
+    "TC_Ext_Landscaping": {
+      "min": [
+        -1089.018,
+        665.12,
+        0.002
+      ],
+      "max": [
+        -1062.315,
+        676.268,
+        2.74
+      ],
+      "polys": 3012
+    },
+    "TC_Ext_LimestoneTrim": {
+      "min": [
+        -1100.107,
+        667.587,
+        0.0
+      ],
+      "max": [
+        -1059.279,
+        699.203,
+        14.34
+      ],
+      "polys": 2085
+    },
+    "TC_Ext_Roofs": {
+      "min": [
+        -1100.107,
+        667.587,
+        9.122
+      ],
+      "max": [
+        -1059.279,
+        699.203,
+        13.45
+      ],
+      "polys": 54
+    },
+    "TC_Ext_SitePlaza": {
+      "min": [
+        -1091.895,
+        662.246,
+        0.0
+      ],
+      "max": [
+        -1058.799,
+        698.221,
+        1.62
+      ],
+      "polys": 334
+    },
+    "TC_Ext_WindowsDoors": {
+      "min": [
+        -1098.77,
+        668.652,
+        0.102
+      ],
+      "max": [
+        -1060.53,
+        697.94,
+        9.898
+      ],
+      "polys": 5862
+    },
+    "TC_Int_DiningKitchen": {
+      "min": [
+        -1077.702,
+        680.396,
+        1.452
+      ],
+      "max": [
+        -1062.016,
+        693.917,
+        5.198
+      ],
+      "polys": 1262
+    },
+    "TC_Int_DoorsTrim": {
+      "min": [
+        -1093.118,
+        675.621,
+        0.104
+      ],
+      "max": [
+        -1062.953,
+        689.81,
+        10.268
+      ],
+      "polys": 432
+    },
+    "TC_Int_FormalRoom": {
+      "min": [
+        -1080.736,
+        670.278,
+        1.452
+      ],
+      "max": [
+        -1072.065,
+        684.203,
+        5.198
+      ],
+      "polys": 1906
+    },
+    "TC_Int_GameRoom0F": {
+      "min": [
+        -1095.707,
+        681.046,
+        0.102
+      ],
+      "max": [
+        -1078.405,
+        687.194,
+        2.75
+      ],
+      "polys": 396
+    },
+    "TC_Int_GrandAtrium": {
+      "min": [
+        -1073.523,
+        672.184,
+        1.452
+      ],
+      "max": [
+        -1063.193,
+        680.076,
+        8.248
+      ],
+      "polys": 768
+    },
+    "TC_Int_Slabs": {
+      "min": [
+        -1098.954,
+        668.741,
+        0.0
+      ],
+      "max": [
+        -1060.432,
+        698.049,
+        10.64
+      ],
+      "polys": 138
+    },
+    "TC_Int_SuitesLibrary": {
+      "min": [
+        -1097.084,
+        670.725,
+        0.102
+      ],
+      "max": [
+        -1060.879,
+        696.222,
+        10.1
+      ],
+      "polys": 2694
+    },
+    "TC_Int_Walls": {
+      "min": [
+        -1097.113,
+        670.248,
+        0.102
+      ],
+      "max": [
+        -1061.078,
+        697.433,
+        10.448
+      ],
+      "polys": 588
+    }
+  },
+  "external_image_issues": [],
+  "material_audit": {
+    "flat_2node": [],
+    "obj_coord_brick": [],
+    "tex_wave_wood": []
+  },
+  "lights_audit": {
+    "count": 12,
+    "visible_camera": [],
+    "visible_glossy": [],
+    "list": [
+      [
+        "TC_Light_1FW_Suite",
+        [
+          -1087.44,
+          681.91,
+          5.1
+        ],
+        180.0
+      ],
+      [
+        "TC_Light_2FW_Hall",
+        [
+          -1086.43,
+          687.02,
+          7.75
+        ],
+        200.0
+      ],
+      [
+        "TC_Light_2F_Library",
+        [
+          -1076.78,
+          675.64,
+          7.9
+        ],
+        280.0
+      ],
+      [
+        "TC_Light_3FW_Hall",
+        [
+          -1085.44,
+          686.84,
+          10.25
+        ],
+        180.0
+      ],
+      [
+        "TC_Light_Atrium_High",
+        [
+          -1068.42,
+          675.78,
+          7.55
+        ],
+        420.0
+      ],
+      [
+        "TC_Light_Atrium_Low",
+        [
+          -1069.29,
+          674.92,
+          4.75
+        ],
+        180.0
+      ],
+      [
+        "TC_Light_Dining_N",
+        [
+          -1065.95,
+          687.93,
+          4.9
+        ],
+        320.0
+      ],
+      [
+        "TC_Light_Dining_S",
+        [
+          -1066.9,
+          682.62,
+          4.9
+        ],
+        340.0
+      ],
+      [
+        "TC_Light_Formal_N",
+        [
+          -1076.0,
+          679.97,
+          4.7
+        ],
+        280.0
+      ],
+      [
+        "TC_Light_Formal_S",
+        [
+          -1077.22,
+          674.3,
+          4.7
+        ],
+        260.0
+      ],
+      [
+        "TC_Light_GameRoom",
+        [
+          -1091.78,
+          683.81,
+          2.4
+        ],
+        260.0
+      ],
+      [
+        "TC_Light_Kitchen",
+        [
+          -1074.39,
+          689.03,
+          4.9
+        ],
+        360.0
+      ]
+    ]
+  },
+  "topology_audit": {
+    "non_manifold_edges": 0,
+    "polygon_smooth_gt65_by_obj": {
+      "TC_Ext_Landscaping": 20
+    },
+    "inverted_closed_shells": 0,
+    "inverted_samples": []
+  },
+  "sat_4mm": {
+    "total": 7,
+    "diff_obj": 0,
+    "same_obj_diff_shell": 6,
+    "same_obj_same_shell": 1,
+    "samples": [
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00014,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.57,
+          674.77,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.01355,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00022,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_same_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00296,
+        "o1": "TC_Ext_Landscaping",
+        "m1": "TC_Foliage_Spruce",
+        "o2": "TC_Ext_Landscaping",
+        "m2": "TC_Foliage_Spruce",
+        "pos": [
+          -1082.55,
+          675.43,
+          0.44
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00022,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1078.77,
+          670.63,
+          5.66
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.01355,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.66
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00014,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.57,
+          674.77,
+          5.66
+        ]
+      }
+    ]
+  },
+  "sat_6mm": {
+    "total": 7,
+    "diff_obj": 0,
+    "same_obj_diff_shell": 6,
+    "same_obj_same_shell": 1,
+    "samples": [
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00014,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.57,
+          674.77,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.01355,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00022,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.02
+        ]
+      },
+      {
+        "cat": "same_obj_same_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00296,
+        "o1": "TC_Ext_Landscaping",
+        "m1": "TC_Foliage_Spruce",
+        "o2": "TC_Ext_Landscaping",
+        "m2": "TC_Foliage_Spruce",
+        "pos": [
+          -1082.55,
+          675.43,
+          0.44
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00022,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1078.77,
+          670.63,
+          5.66
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.01355,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.87,
+          672.9,
+          5.66
+        ]
+      },
+      {
+        "cat": "same_obj_diff_shell",
+        "sep_mm": 0.0,
+        "area_m2": 0.00014,
+        "o1": "TC_Ext_LimestoneTrim",
+        "m1": "TC_Limestone_Trim",
+        "o2": "TC_Ext_LimestoneTrim",
+        "m2": "TC_Limestone_Trim",
+        "pos": [
+          -1080.57,
+          674.77,
+          5.66
+        ]
+      }
+    ]
+  },
+  "floating_bfs": {
+    "18mm_count": 0,
+    "18mm_samples": [],
+    "25mm_count": 0,
+    "25mm_samples": []
+  },
+  "glazing_audit": {
+    "vertical_panes_checked": 154,
+    "blocked_count": 0,
+    "blocked_samples": []
+  },
+  "image_uv_audit": {
+    "total": 21,
+    "mirrored": 0,
+    "upside_down": 0,
+    "by_mat": {
+      "TC_Mat_Address_Plaque": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Chapter_Composite": {
+        "total": 2,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Chapter_Charter": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Historical_Photo": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Clock_Dial": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_GameRoom_TV": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Exit_Sign": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Atrium_Banner": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_Coat_Of_Arms": {
+        "total": 11,
+        "mirrored": 0,
+        "upside_down": 0
+      },
+      "TC_Mat_House_Board": {
+        "total": 1,
+        "mirrored": 0,
+        "upside_down": 0
+      }
+    }
+  },
+  "sky_leaks": {
+    "total": 0,
+    "zones_probed": 16,
+    "by_zone": {
+      "0F_Game_Room": 0,
+      "0F_Walkout_Vestibule": 0,
+      "1F_Grand_Atrium": 0,
+      "1F_Formal_Living": 0,
+      "1F_Dining_Hall": 0,
+      "1F_Kitchen": 0,
+      "1F_W_Corridor": 0,
+      "1F_W_Suite_N": 0,
+      "1F_W_Suite_S": 0,
+      "2F_Mezzanine": 0,
+      "2F_Library": 0,
+      "2F_E_Suite": 0,
+      "2F_W_Corridor": 0,
+      "3F_W_Corridor": 0,
+      "3F_W_Suite_N": 0,
+      "3F_W_Suite_S": 0
+    }
+  },
+  "room_lights_los": [
+    {
+      "zone": "0F_Game_Room",
+      "los_light": [
+        4.8,
+        "TC_Light_GameRoom"
+      ],
+      "nearest_any": [
+        4.8,
+        "TC_Light_GameRoom"
+      ]
+    },
+    {
+      "zone": "0F_Walkout_Vestibule",
+      "los_light": [
+        3.35,
+        "TC_Light_GameRoom"
+      ],
+      "nearest_any": [
+        3.35,
+        "TC_Light_GameRoom"
+      ]
+    },
+    {
+      "zone": "1F_Grand_Atrium",
+      "los_light": [
+        1.88,
+        "TC_Light_Atrium_Low"
+      ],
+      "nearest_any": [
+        1.88,
+        "TC_Light_Atrium_Low"
+      ]
+    },
+    {
+      "zone": "1F_Formal_Living",
+      "los_light": [
+        3.31,
+        "TC_Light_Formal_S"
+      ],
+      "nearest_any": [
+        3.31,
+        "TC_Light_Formal_S"
+      ]
+    },
+    {
+      "zone": "1F_Dining_Hall",
+      "los_light": [
+        3.42,
+        "TC_Light_Dining_N"
+      ],
+      "nearest_any": [
+        3.42,
+        "TC_Light_Dining_S"
+      ]
+    },
+    {
+      "zone": "1F_Kitchen",
+      "los_light": [
+        2.12,
+        "TC_Light_Kitchen"
+      ],
+      "nearest_any": [
+        2.12,
+        "TC_Light_Kitchen"
+      ]
+    },
+    {
+      "zone": "1F_W_Corridor",
+      "los_light": [
+        5.8,
+        "TC_Light_1FW_Suite"
+      ],
+      "nearest_any": [
+        4.14,
+        "TC_Light_2FW_Hall"
+      ]
+    },
+    {
+      "zone": "1F_W_Suite_N",
+      "los_light": [
+        11.15,
+        "TC_Light_1FW_Suite"
+      ],
+      "nearest_any": [
+        7.12,
+        "TC_Light_2FW_Hall"
+      ]
+    },
+    {
+      "zone": "1F_W_Suite_S",
+      "los_light": [
+        1.84,
+        "TC_Light_1FW_Suite"
+      ],
+      "nearest_any": [
+        1.84,
+        "TC_Light_1FW_Suite"
+      ]
+    },
+    {
+      "zone": "2F_Mezzanine",
+      "los_light": [
+        2.66,
+        "TC_Light_Atrium_Low"
+      ],
+      "nearest_any": [
+        1.24,
+        "TC_Light_Atrium_High"
+      ]
+    },
+    {
+      "zone": "2F_Library",
+      "los_light": [
+        1.14,
+        "TC_Light_2F_Library"
+      ],
+      "nearest_any": [
+        1.14,
+        "TC_Light_2F_Library"
+      ]
+    },
+    {
+      "zone": "2F_E_Suite",
+      "los_light": null,
+      "nearest_any": [
+        2.95,
+        "TC_Light_Dining_N"
+      ]
+    },
+    {
+      "zone": "2F_W_Corridor",
+      "los_light": [
+        1.86,
+        "TC_Light_2FW_Hall"
+      ],
+      "nearest_any": [
+        1.86,
+        "TC_Light_2FW_Hall"
+      ]
+    },
+    {
+      "zone": "3F_W_Corridor",
+      "los_light": [
+        1.11,
+        "TC_Light_3FW_Hall"
+      ],
+      "nearest_any": [
+        1.11,
+        "TC_Light_3FW_Hall"
+      ]
+    },
+    {
+      "zone": "3F_W_Suite_N",
+      "los_light": null,
+      "nearest_any": [
+        5.9,
+        "TC_Light_3FW_Hall"
+      ]
+    },
+    {
+      "zone": "3F_W_Suite_S",
+      "los_light": null,
+      "nearest_any": [
+        4.24,
+        "TC_Light_1FW_Suite"
+      ]
+    }
+  ]
+}
