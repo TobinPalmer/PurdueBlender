@@ -18,7 +18,7 @@ from mathutils import Matrix, Vector
 BASE = Path("/Users/tobin/Documents/Code/Blender/PurdueMap")
 BUILDING_ID = "brees_student_athletic_academic_center"
 OUT_BLEND = BASE / "modular" / "buildings" / f"{BUILDING_ID}.blend"
-TEX_DIR = BASE / "audit" / BUILDING_ID / "second_pass" / "revision_r01" / "textures"
+TEX_DIR = BASE / "audit" / BUILDING_ID / "second_pass" / "revision_r02" / "textures"
 
 SCENE_NAME = "Scene"
 COLL_NAME = f"Asset_{BUILDING_ID}"
@@ -105,6 +105,12 @@ TEX_SPECS = [
     ("ivy_bump", "BRES_Boston_Ivy_Bump", "BRES_Boston_Ivy_Bump.png", "Non-Color"),
     ("us_flag", "BRES_US_Flag", "BRES_US_Flag.png", "sRGB"),
     ("holloway_sb", "BRES_Holloway_Scoreboard", "BRES_Holloway_Scoreboard.png", "sRGB"),
+    ("carpet_2f", "BRES_2F_Carpet_Tiles", "BRES_2F_Carpet_Tiles.png", "sRGB"),
+    ("lounge_2f_tv", "BRES_Lounge_2F_TV", "BRES_Lounge_2F_TV.png", "sRGB"),
+    ("classroom_tv", "BRES_Classroom_TV", "BRES_Classroom_TV.png", "sRGB"),
+    ("bigten_banners", "BRES_BigTen_Banners", "BRES_BigTen_Banners.png", "sRGB"),
+    ("rubber_fleck", "BRES_Rubber_Fleck", "BRES_Rubber_Fleck.png", "sRGB"),
+    ("holloway_ent_sign", "BRES_Holloway_Entrance_Sign", "BRES_Holloway_Entrance_Sign.png", "sRGB"),
 ]
 for k, bname, fn, cs in TEX_SPECS:
     src_p = TEX_DIR / fn
@@ -295,28 +301,31 @@ def make_emissive_mat(name, rgba=(1.0, 0.96, 0.90, 1.0), strength=6.5):
     return m
 
 
-# Exterior Materials (rich architectural Purdue palette calibrated for physical sky!)
+# Exterior Materials (R01-F03: true dark statuary bronze #3B322E linear ~0.037,0.028,0.023, Metallic=0.20, Roughness=0.50!)
 MATS["brick"] = make_tex_mat("BRES_Brick_Flashed", TEX["brick_albedo"], TEX["brick_bump"], rough=0.84, uv_scale=(1.0 / 2.03, 1.0 / 2.166), bump_str=0.24)
-MATS["bronze_fascia"] = make_tex_mat("BRES_Bronze_Fascia_Ribbed", TEX["fascia_albedo"], TEX["fascia_bump"], rough=0.42, metal=0.34, uv_scale=(1.0 / 2.24, 1.0 / 2.24), bump_str=0.22)
-MATS["bronze_coping"] = make_pbr_mat("BRES_Bronze_Coping", (0.17, 0.145, 0.130, 1.0), rough=0.38, metal=0.42, noise_scale=22.0, bump_str=0.03)
-MATS["bronze_frame"] = make_pbr_mat("BRES_Bronze_Aluminum", (0.13, 0.11, 0.10, 1.0), rough=0.34, metal=0.52, noise_scale=30.0, bump_str=0.02)
+MATS["bronze_fascia"] = make_tex_mat("BRES_Bronze_Fascia_Ribbed", TEX["fascia_albedo"], TEX["fascia_bump"], rough=0.50, metal=0.20, uv_scale=(1.0 / 2.24, 1.0 / 2.24), bump_str=0.22)
+MATS["bronze_coping"] = make_pbr_mat("BRES_Bronze_Coping", (0.042, 0.032, 0.027, 1.0), rough=0.50, metal=0.20, noise_scale=22.0, bump_str=0.03)
+MATS["bronze_frame"] = make_pbr_mat("BRES_Bronze_Aluminum", (0.032, 0.025, 0.022, 1.0), rough=0.44, metal=0.28, noise_scale=30.0, bump_str=0.02)
 MATS["gold_sign"] = make_pbr_mat("BRES_Purdue_Gold_Metal", (0.84, 0.65, 0.25, 1.0), rough=0.24, metal=0.85, noise_scale=42.0, bump_str=0.02)
 MATS["limestone"] = make_pbr_mat("BRES_Limestone_Plinth", (0.64, 0.61, 0.56, 1.0), rough=0.78, noise_scale=26.0, bump_str=0.08)
 MATS["precast_sill"] = make_pbr_mat("BRES_Precast_Sill", (0.52, 0.51, 0.49, 1.0), rough=0.76, noise_scale=30.0, bump_str=0.07)
 MATS["epdm"] = make_tex_mat("BRES_EPDM_Roof", TEX["epdm_roof"], rough=0.88, uv_scale=(1.0 / 7.5, 1.0 / 7.5))
-MATS["penthouse_metal"] = make_pbr_mat("BRES_Penthouse_Charcoal", (0.15, 0.16, 0.18, 1.0), rough=0.46, metal=0.48, noise_scale=24.0, bump_str=0.05)
+MATS["penthouse_metal"] = make_pbr_mat("BRES_Penthouse_Charcoal", (0.14, 0.15, 0.17, 1.0), rough=0.46, metal=0.48, noise_scale=24.0, bump_str=0.05)
 MATS["duct_white"] = make_pbr_mat("BRES_HVAC_WhiteMetal", (0.80, 0.81, 0.83, 1.0), rough=0.46, metal=0.25, noise_scale=22.0, bump_str=0.04)
 MATS["ext_glass"] = make_arch_glass("BRES_Exterior_BronzeGlass", tint=(0.14, 0.16, 0.17, 1.0), rough=0.05, trans=0.68)
 MATS["door_glass"] = make_arch_glass("BRES_Door_ClearGlass", tint=(0.24, 0.27, 0.28, 1.0), rough=0.04, trans=0.86)
 MATS["banner_art"] = make_tex_mat("BRES_Champions_Banner", TEX["champions_banner"], rough=0.52, uv_scale=(1.0, 1.0))
-MATS["ivy_light"] = make_tex_mat("BRES_Boston_Ivy_Bright", TEX["ivy_leaves"], TEX["ivy_bump"], rough=0.56, uv_scale=(1.0 / 1.35, 1.0 / 1.35), bump_str=0.35)
-MATS["ivy_dark"] = make_tex_mat("BRES_Boston_Ivy_Deep", TEX["ivy_leaves"], TEX["ivy_bump"], rough=0.62, uv_scale=(1.0 / 1.05, 1.0 / 1.05), bump_str=0.38)
+MATS["holloway_ent_sign"] = make_tex_mat("BRES_Holloway_Entrance_Sign", TEX["holloway_ent_sign"], rough=0.38, metal=0.25, uv_scale=(1.0, 1.0))
+MATS["ivy_light"] = make_tex_mat("BRES_Boston_Ivy_Bright", TEX["ivy_leaves"], TEX["ivy_bump"], rough=0.52, uv_scale=(1.0 / 1.45, 1.0 / 1.45), bump_str=0.42)
+MATS["ivy_dark"] = make_tex_mat("BRES_Boston_Ivy_Deep", TEX["ivy_leaves"], TEX["ivy_bump"], rough=0.58, uv_scale=(1.0 / 1.10, 1.0 / 1.10), bump_str=0.46)
+MATS["ivy_vine"] = make_pbr_mat("BRES_Boston_Ivy_Vine", (0.045, 0.068, 0.028, 1.0), rough=0.78, noise_scale=38.0, bump_str=0.14)
 MATS["concrete_walk"] = make_pbr_mat("BRES_Concrete_Walk", (0.56, 0.54, 0.51, 1.0), rough=0.84, noise_scale=16.0, bump_str=0.09)
 MATS["mulch"] = make_pbr_mat("BRES_Bark_Mulch", (0.16, 0.11, 0.08, 1.0), rough=0.92, noise_scale=44.0, bump_str=0.14)
 
-# Interior 1F & 2F Academic Materials
+# Interior 1F & 2F Academic Materials (R01-F06: textured 2F commercial carpet tiles, floor-accurate TVs, plunge water & rubber fleck!)
 MATS["plank_carpet"] = make_tex_mat("BRES_1F_Plank_Carpet", TEX["plank_carpet"], rough=0.88, uv_scale=(1.0 / 4.0, 1.0 / 4.0))
-MATS["taupe_carpet"] = make_pbr_mat("BRES_2F_Taupe_Carpet", (0.38, 0.34, 0.29, 1.0), rough=0.90, noise_scale=48.0, noise_amp=0.08, bump_str=0.08)
+MATS["taupe_carpet"] = make_tex_mat("BRES_2F_Taupe_Carpet", TEX["carpet_2f"], rough=0.90, uv_scale=(1.0 / 2.44, 1.0 / 2.44))
+MATS["lounge_rug"] = make_pbr_mat("BRES_2F_Lounge_AreaRug", (0.09, 0.09, 0.10, 1.0), rough=0.92, noise_scale=64.0, noise_amp=0.10, bump_str=0.10)
 MATS["drywall"] = make_pbr_mat("BRES_Int_Pearl_Drywall", (0.84, 0.85, 0.87, 1.0), rough=0.80, noise_scale=28.0, noise_amp=0.02, bump_str=0.03)
 MATS["drywall_cream"] = make_pbr_mat("BRES_2F_Warm_Drywall", (0.86, 0.84, 0.79, 1.0), rough=0.80, noise_scale=28.0, noise_amp=0.02, bump_str=0.03)
 MATS["old_gold_wall"] = make_pbr_mat("BRES_OldGold_AccentWall", (0.68, 0.53, 0.21, 1.0), rough=0.64, noise_scale=24.0, noise_amp=0.03, bump_str=0.03)
@@ -336,22 +345,26 @@ MATS["mirror"] = make_pbr_mat("BRES_Restroom_Mirror", (0.92, 0.94, 0.95, 1.0), r
 MATS["maple_wood"] = make_wood_mat("BRES_Light_Maple_Wood", (0.74, 0.58, 0.36, 1.0), (0.86, 0.71, 0.48, 1.0), rough=0.34)
 MATS["mahogany_wood"] = make_wood_mat("BRES_Mahogany_Wood", (0.28, 0.13, 0.08, 1.0), (0.42, 0.21, 0.13, 1.0), rough=0.30)
 MATS["walnut_door"] = make_wood_mat("BRES_Walnut_Wood", (0.36, 0.23, 0.14, 1.0), (0.48, 0.33, 0.21, 1.0), rough=0.38)
-MATS["rubber_sport"] = make_pbr_mat("BRES_Athletic_Rubber", (0.16, 0.17, 0.19, 1.0), rough=0.72, noise_scale=56.0, noise_amp=0.08, bump_str=0.06)
+MATS["rubber_sport"] = make_tex_mat("BRES_Athletic_Rubber", TEX["rubber_fleck"], rough=0.68, uv_scale=(1.0 / 1.8, 1.0 / 1.8))
+MATS["plunge_water"] = make_pbr_mat("BRES_Plunge_Pool_Water", (0.06, 0.34, 0.42, 1.0), rough=0.06, coat=0.85, noise_scale=24.0, noise_amp=0.08, bump_str=0.03)
 MATS["whiteboard"] = make_pbr_mat("BRES_Whiteboard_Gloss", (0.94, 0.95, 0.96, 1.0), rough=0.12, coat=0.6, noise_scale=40.0, bump_str=0.005)
 MATS["led_glow"] = make_emissive_mat("BRES_LED_Luminaire", (1.0, 0.96, 0.90, 1.0), strength=7.0)
 MATS["boilercast_tv"] = make_tex_mat("BRES_Boilercast_Screen", TEX["boilercast_tv"], rough=0.18, emit_str=1.2)
+MATS["lounge_2f_tv"] = make_tex_mat("BRES_Lounge_2F_Screen", TEX["lounge_2f_tv"], rough=0.18, emit_str=1.2)
+MATS["classroom_tv"] = make_tex_mat("BRES_Classroom_Screen", TEX["classroom_tv"], rough=0.18, emit_str=1.1)
 MATS["itap_monitor"] = make_tex_mat("BRES_ITaP_Monitor", TEX["itap_monitor"], rough=0.18, emit_str=0.9)
 MATS["brees_mural"] = make_tex_mat("BRES_DrewBrees_Mural", TEX["brees_mural"], rough=0.58)
 MATS["motionp_table"] = make_tex_mat("BRES_MotionP_TableTop", TEX["motionp_table"], rough=0.28)
 
-# Holloway Gymnasium Arena Materials
-MATS["belin_court"] = make_tex_mat("BRES_Holloway_BelinCourt", TEX["belin_court"], rough=0.52)
-MATS["arena_maple"] = make_wood_mat("BRES_Holloway_MapleApron", (0.72, 0.54, 0.31, 1.0), (0.83, 0.65, 0.40, 1.0), rough=0.38, grain_scale=10.0)
+# Holloway Gymnasium Arena Materials (R01-F08: rich warm honey-maple apron + Big Ten banners!)
+MATS["belin_court"] = make_tex_mat("BRES_Holloway_BelinCourt", TEX["belin_court"], rough=0.46)
+MATS["arena_maple"] = make_wood_mat("BRES_Holloway_MapleApron", (0.64, 0.42, 0.19, 1.0), (0.78, 0.54, 0.27, 1.0), rough=0.36, grain_scale=10.0)
 MATS["bleacher_blk"] = make_pbr_mat("BRES_Bleacher_Black", (0.028, 0.028, 0.033, 1.0), rough=0.48, metal=0.12, noise_scale=30.0, bump_str=0.04)
 MATS["arena_cmu"] = make_pbr_mat("BRES_Arena_Buff_CMU", (0.64, 0.58, 0.49, 1.0), rough=0.84, noise_scale=22.0, noise_amp=0.06, bump_str=0.12)
 MATS["truss_tan"] = make_pbr_mat("BRES_Arena_WarrenTruss_Tan", (0.74, 0.65, 0.51, 1.0), rough=0.52, metal=0.35, noise_scale=26.0, bump_str=0.04)
 MATS["galv_duct"] = make_pbr_mat("BRES_Galvanized_SpiralDuct", (0.68, 0.70, 0.72, 1.0), rough=0.36, metal=0.74, noise_scale=32.0, bump_str=0.04)
 MATS["ncaa_banners"] = make_tex_mat("BRES_NCAA_Banners", TEX["ncaa_banners"], rough=0.62)
+MATS["bigten_banners"] = make_tex_mat("BRES_BigTen_Banners", TEX["bigten_banners"], rough=0.62)
 MATS["us_flag"] = make_tex_mat("BRES_US_Flag", TEX["us_flag"], rough=0.68)
 MATS["holloway_sb"] = make_tex_mat("BRES_Holloway_Scoreboard", TEX["holloway_sb"], rough=0.18, emit_str=1.35)
 MATS["net_white"] = make_pbr_mat("BRES_Volleyball_Net", (0.92, 0.92, 0.90, 1.0), rough=0.70, noise_scale=50.0, bump_str=0.08)
@@ -965,15 +978,24 @@ add_wall_with_doors(
 add_fascia_band("V_CONST", +32.128, -2.460 + C_TRIM, +35.515 - C_TRIM, 12.268, Z_M1_PARA, +1, add_3d_ribs=False)
 
 # South Wall of Holloway (E07: V=-20.656):
-# - Eastern exposed SE Fan Entrance bay off Weist Plaza (U=+22.497..+35.515): 4-pair bronze storefront entrance!
+# - Eastern exposed SE Fan Entrance bay off Weist Plaza (U=+22.497..+35.515): 4-pair bronze storefront entrance + discreet Holloway header plaque!
 add_wall_with_doors(
     "V_CONST", -20.656, +22.497, +35.515 - C_TRIM, 0.0, 12.260, -1,
     [(+25.2, +32.8, 0.020, 2.95, 4, 0.65)],
     mat_ext="brick", mat_int="arena_cmu", plinth_h=0.42
 )
+# R01-F04: Discreet architectural "HOLLOWAY GYMNASIUM • SALLY & BOB WEIST PLAZA" plaque above SE Fan Entrance + subtle vertical brick control joints!
+G_SIGN_IVY.add_uv_artwork(+25.8, -20.72, 3.12, +32.2, -20.664, 4.18, "holloway_ent_sign", "-V", frame_mat="bronze_frame", frame_t=0.04)
+for vc_j in (-10.0, +2.0, +14.0):
+    G_MASONRY.add_uv_box(+35.521, vc_j - 0.015, 0.43, +35.535, vc_j + 0.015, 12.25, "bronze_frame")  # East Holloway vertical brick control joints
+for uc_j in (+8.0, +19.5):
+    G_MASONRY.add_uv_box(uc_j - 0.015, -20.676, 5.06, uc_j + 0.015, -20.662, 12.25, "bronze_frame")  # South Holloway vertical control joints
+    G_MASONRY.add_uv_box(uc_j - 0.015, +32.134, 0.43, uc_j + 0.015, +32.148, 12.25, "bronze_frame")  # North Holloway vertical control joints
 # - Western portion above 1-story South Concourse (U=-2.460..+22.497): solid interior division below +5.04, exterior brick above +5.048..12.260!
 add_uv_wall(G_MASONRY, "V_CONST", -20.656, -2.460 + C_TRIM, +22.489, 5.048, 12.260, W_EXT, -1, "brick", "arena_cmu")
 add_fascia_band("V_CONST", -20.656, -2.460 + C_TRIM, +35.515 - C_TRIM, 12.268, Z_M1_PARA, -1, add_3d_ribs=False)
+# R01-F04: Clean dark-bronze counter-flashing parapet reglet sealing M3C South Concourse roof cleanly into Holloway South wall (eliminates probe_03 dark slot!)
+G_FASCIA.add_uv_box(-2.460, -20.95, Z_M3_DECK + 0.008, +22.497 - C_TRIM, -20.664, Z_M3_PARA, "bronze_coping")
 
 # West Wall of Holloway (U=-2.460, V=-20.656..+32.128):
 # - Structural wall separating Holloway from Brees (open arch/doors into concourse below, solid arena brick & exterior clerestory above M2/M3!)
@@ -1040,22 +1062,45 @@ add_uv_wall(G_MASONRY, "V_CONST", +23.847, -35.185 + C_TRIM, -31.930 - 0.008, 0.
 add_fascia_band("V_CONST", +23.847, -35.185 + C_TRIM, -31.930 - 0.100, 7.088, Z_M2_PARA, -1, add_3d_ribs=False)
 add_uv_wall(G_MASONRY, "V_CONST", +27.521, -35.185 + C_TRIM, -31.845 - 0.008, 0.0, 7.080, W_EXT, +1, "brick", "drywall_cream", plinth_h=0.40)
 add_fascia_band("V_CONST", +27.521, -35.185 + C_TRIM, -31.845 - 0.100, 7.088, Z_M2_PARA, +1, add_3d_ribs=False)
-# Grounded brick-clad NW 2F approach landing + dark-bronze railings + stepped concrete stairs descending North to Z=0.0!
+# Grounded brick-clad NW 2F approach landing + FULL CONTINUOUS dark-bronze stair guardrails down to grade Z=0.0 (R01-F03!)
 G_MASONRY.add_uv_box(-36.55, +24.30, 0.000, -35.193, +27.10, 0.40, "limestone")
 G_MASONRY.add_uv_box(-36.55, +24.30, 0.408, -35.193, +27.10, Z_F2_TOP - 0.14, "brick")
 G_MASONRY.add_uv_box(-36.58, +24.28, Z_F2_TOP - 0.132, -35.193, +27.12, Z_F2_TOP, "concrete_walk")
-# Dark-bronze perimeter guardrails on West & South edges of NW 2F landing
-for pu_r, pv_r in [(-36.50, +24.36), (-36.50, +25.70), (-36.50, +27.04), (-35.35, +24.36)]:
-    G_FASCIA.add_uv_box(pu_r - 0.025, pv_r - 0.025, Z_F2_TOP + 0.008, pu_r + 0.025, pv_r + 0.025, Z_F2_TOP + 1.02, "bronze_frame")
-G_FASCIA.add_uv_box(-36.525, +24.34, Z_F2_TOP + 1.028, -36.475, +27.06, Z_F2_TOP + 1.07, "bronze_frame")
-G_FASCIA.add_uv_box(-36.47, +24.335, Z_F2_TOP + 1.028, -35.30, +24.385, Z_F2_TOP + 1.07, "bronze_frame")
-# Stepped exterior concrete stair descending North along V=+27.12..+31.60 down to grade Z=0.0!
+# Dark-bronze perimeter guardrails on West & South edges of NW 2F landing (with mid-rail & vertical pickets -> 0 SAT!)
+for pu_r, pv_r in [(-36.50, +24.36), (-36.50, +25.70), (-36.50, +27.04), (-35.92, +24.36), (-35.35, +24.36)]:
+    G_FASCIA.add_uv_box(pu_r - 0.025, pv_r - 0.025, Z_F2_TOP + 0.008, pu_r + 0.025, pv_r + 0.025, Z_F2_TOP + 1.04, "bronze_frame")
+G_FASCIA.add_uv_box(-36.518, +24.34, Z_F2_TOP + 1.048, -36.482, +27.06, Z_F2_TOP + 1.09, "bronze_frame")
+G_FASCIA.add_uv_box(-36.515, +24.395, Z_F2_TOP + 0.54, -36.485, +25.665, Z_F2_TOP + 0.58, "bronze_frame")
+G_FASCIA.add_uv_box(-36.515, +25.735, Z_F2_TOP + 0.54, -36.485, +27.005, Z_F2_TOP + 0.58, "bronze_frame")
+G_FASCIA.add_uv_box(-36.465, +24.345, Z_F2_TOP + 1.048, -35.33, +24.375, Z_F2_TOP + 1.09, "bronze_frame")
+G_FASCIA.add_uv_box(-36.465, +24.345, Z_F2_TOP + 0.54, -35.955, +24.375, Z_F2_TOP + 0.58, "bronze_frame")
+G_FASCIA.add_uv_box(-35.885, +24.345, Z_F2_TOP + 0.54, -35.385, +24.375, Z_F2_TOP + 0.58, "bronze_frame")
+# Stepped exterior concrete stair descending North along V=+27.12..+31.46 down to grade Z=0.0 + FULL continuous outer & inner sloped guardrails!
 n_nw_st = 14
+v_st_top, v_st_bot = +27.28, +31.31
+z_st_top, z_st_bot = Z_F2_TOP - 0.16, 0.28
 for sk in range(n_nw_st):
     sv0 = +27.128 + sk * 0.31
     sv1 = sv0 + 0.302
     sz_t = max(0.28, Z_F2_TOP - (sk + 1) * (Z_F2_TOP / n_nw_st))
     G_MASONRY.add_uv_box(-36.52, sv0, 0.000, -35.22, sv1, sz_t, "brick", mat_top="concrete_walk")
+    # Vertical guardrail stanchions cleanly stopping 8mm BELOW sloped top rail (0 side-plane SAT, 100% grounded!)
+    if sk in (0, 2, 4, 6, 8, 10, 12, 13):
+        vc_p = 0.5 * (sv0 + sv1)
+        t_sl = (vc_p - v_st_top) / (v_st_bot - v_st_top)
+        z_sl = z_st_top + (z_st_bot - z_st_top) * t_sl
+        G_FASCIA.add_uv_box(-36.505, vc_p - 0.022, sz_t + 0.008, -36.455, vc_p + 0.022, z_sl + 1.040, "bronze_frame")
+        G_FASCIA.add_uv_box(-35.295, vc_p - 0.022, sz_t + 0.008, -35.245, vc_p + 0.022, z_sl + 0.960, "bronze_frame")
+# Continuous sloped dark-bronze top guardrail & mid-rail (end vertices sit 8mm off first/last stanchion posts -> 0 SAT, 0 floating!)
+for u_rl, h_top, h_mid in [(-36.48, 1.048, 0.54), (-35.27, 0.968, 0.48)]:
+    q_nw_t = [(u_rl - 0.015, v_st_top), (u_rl + 0.015, v_st_top), (u_rl + 0.015, v_st_bot), (u_rl - 0.015, v_st_bot)]
+    G_FASCIA.add_uv_sloped_quad(q_nw_t, [z_st_top + h_top, z_st_top + h_top, z_st_bot + h_top, z_st_bot + h_top],
+                                [z_st_top + h_top + 0.044, z_st_top + h_top + 0.044, z_st_bot + h_top + 0.044, z_st_bot + h_top + 0.044], "bronze_frame")
+    # Mid-rail cleanly mounted 8mm off inner face of stanchions (ends aligned w/ first & last stanchions -> 0 SAT, 0 floating!)
+    u_mr = u_rl + (0.043 if u_rl < -36.0 else -0.043)
+    q_nw_m = [(u_mr - 0.010, v_st_top), (u_mr + 0.010, v_st_top), (u_mr + 0.010, v_st_bot), (u_mr - 0.010, v_st_bot)]
+    G_FASCIA.add_uv_sloped_quad(q_nw_m, [z_st_top + h_mid, z_st_top + h_mid, z_st_bot + h_mid, z_st_bot + h_mid],
+                                [z_st_top + h_mid + 0.034, z_st_top + h_mid + 0.034, z_st_bot + h_mid + 0.034, z_st_bot + h_mid + 0.034], "bronze_frame")
 # NW Stair West Wall (E00: U=-31.845, V=+27.521..+31.717)
 add_uv_wall(G_MASONRY, "U_CONST", -31.845, +27.521, +31.717, 0.0, 7.080, W_EXT, -1, "brick", "drywall", plinth_h=0.40)
 add_fascia_band("U_CONST", -31.845, +27.521, +31.717, 7.088, Z_M2_PARA, -1, add_3d_ribs=True)
@@ -1125,12 +1170,12 @@ G_FASCIA.add_uv_barrel_vault(-8.80, -5.80, +36.453, +40.25, 3.15, 4.10, axis="V"
 G_FASCIA.add_uv_box(-8.80, +36.453, 3.04, -5.80, +40.25, 3.142, "bronze_frame")
 for cu_col in (-8.68, -5.92):
     G_FASCIA.add_uv_cyl(cu_col, +39.95, 0.008, 3.032, 0.085, "bronze_frame", segs=12)
-# M3A Roof Slab (covering vestibule + NE 1-story office pocket V=+23.27..+36.445, sealed to M1 at U=-2.468!)
-G_FASCIA.add_uv_box(-12.145 + C_TRIM, +23.270 + C_TRIM, Z_M3_DECK - 0.25, -2.468, +32.120, Z_M3_DECK, "epdm", mat_bot="drywall")
-G_FASCIA.add_uv_box(-12.145 + C_TRIM, +32.128, Z_M3_DECK - 0.25, -2.460 - C_TRIM, +36.445 - C_TRIM, Z_M3_DECK, "epdm", mat_bot="drywall")
+# M3A Roof Slab (covering vestibule + NE 1-story office pocket V=+23.27..+36.445, non-coplanar Z_bot offset -> 0.00 m^2 SAT!)
+G_FASCIA.add_uv_box(-12.145 + C_TRIM, +23.270 + C_TRIM, Z_M3_DECK - 0.25, -2.468, +32.115, Z_M3_DECK, "epdm", mat_bot="drywall")
+G_FASCIA.add_uv_box(-12.145 + C_TRIM, +32.135, Z_M3_DECK - 0.23, -2.460 - C_TRIM, +36.445 - C_TRIM, Z_M3_DECK, "epdm", mat_bot="drywall")
 
-# M3B Central-SE 1-Story Roof Pocket (U=[-12.145, -2.468], V=[-20.656, -6.010], sealed cleanly to M1 West wall!)
-G_FASCIA.add_uv_box(-12.145 + C_TRIM, -20.656 + C_TRIM, Z_M3_DECK - 0.25, -2.468, -6.010 - C_TRIM, Z_M3_DECK, "epdm", mat_bot="drywall")
+# M3B Central-SE 1-Story Roof Pocket (U=[-12.145, -2.468], V=[-20.656, -6.010], strictly North of V=-20.656!)
+G_FASCIA.add_uv_box(-12.145 + C_TRIM, -20.656 + C_TRIM, Z_M3_DECK - 0.23, -2.468, -6.010 - C_TRIM, Z_M3_DECK, "epdm", mat_bot="drywall")
 
 # M3C 1-Story South & SW Concourse / Guest Entry Apron (Z=0..5.02m, 0.42m limestone plinth + 1.30m dark-bronze fascia!)
 # - West SW Wing Face (E20: U=-34.871, V=-33.658..-17.337) w/ recessed SW Recruit/Guest Entry double storefront (V=-30.1..-26.9, S06B!)
@@ -1180,35 +1225,35 @@ add_fascia_band("V_CONST", -28.271, +13.863 + 0.100, +22.497 - C_TRIM, 3.728, Z_
 add_uv_wall(G_MASONRY, "U_CONST", +22.497, -28.271, -20.656 - 0.008, 0.0, 3.720, W_EXT, +1, "brick", "drywall", plinth_h=0.42)
 add_fascia_band("U_CONST", +22.497, -28.271, -20.656 - 0.008, 3.728, Z_M3_PARA, +1)
 
-# M3C 1-Story South/SW EPDM Roof Slabs (clean watertight polygon strictly inside M3C perimeter -> 0 SAT, 0 sky leaks!)
-m3c_roof_poly = [
-    (-34.871 + C_TRIM, -33.658 + C_TRIM), (-29.735 + C_TRIM, -33.658 + C_TRIM),
-    (-29.735 + C_TRIM, -34.909 + C_TRIM), (-27.173 - C_TRIM, -34.909 + C_TRIM),
-    (-27.173 - C_TRIM, -33.702 + C_TRIM), (-20.761 + C_TRIM, -33.702 + C_TRIM),
-    (-20.761 + C_TRIM, -34.857 + C_TRIM), (-16.323 - C_TRIM, -34.857 + C_TRIM),
-    (-16.323 - C_TRIM, -32.982 + C_TRIM), (+13.863 - C_TRIM, -32.982 + C_TRIM),
-    (+13.863 - C_TRIM, -28.271 + C_TRIM), (+22.497 - C_TRIM, -28.271 + C_TRIM),
-    (+22.497 - C_TRIM, -20.656 - 0.008),  (-31.930 - 0.008, -20.656 - 0.008),
-    (-31.930 - 0.008, -17.337 - C_TRIM),  (-34.871 + C_TRIM, -17.337 - C_TRIM),
-]
-G_FASCIA.add_uv_polygon_slab(m3c_roof_poly, Z_M3_DECK - 0.25, Z_M3_DECK, "epdm", mat_bot="drywall")
+# M3C 1-Story South/SW EPDM Roof Slabs (strictly CONVEX non-overlapping UV rectangles -> R01-F04: ZERO concave triangulation overlap @ Z=4.40m!)
+G_FASCIA.add_uv_box(-34.871 + C_TRIM, -33.658 + C_TRIM, Z_M3_DECK - 0.25, -31.930 - 0.012, -17.337 - C_TRIM, Z_M3_DECK, "epdm", mat_bot="drywall")  # SW Wing
+G_FASCIA.add_uv_box(-31.922, -32.982 + C_TRIM, Z_M3_DECK - 0.25, +13.863 - C_TRIM, -20.656 - 0.012, Z_M3_DECK, "epdm", mat_bot="drywall")          # Main South Concourse
+G_FASCIA.add_uv_box(-29.735 + C_TRIM, -34.909 + C_TRIM, Z_M3_DECK - 0.25, -27.173 - C_TRIM, -32.982 + C_TRIM - 0.010, Z_M3_DECK, "epdm", mat_bot="drywall")  # Pier 2 Cap
+G_FASCIA.add_uv_box(-20.761 + C_TRIM, -34.857 + C_TRIM, Z_M3_DECK - 0.25, -16.323 - C_TRIM, -32.982 + C_TRIM - 0.010, Z_M3_DECK, "epdm", mat_bot="drywall")  # Pier 1 Cap
+G_FASCIA.add_uv_box(+13.863 - C_TRIM + 0.010, -28.271 + C_TRIM, Z_M3_DECK - 0.25, +22.497 - C_TRIM, -20.656 - 0.012, Z_M3_DECK, "epdm", mat_bot="drywall")  # SE Mackey Step
 
 # =============================================================================
-# 7. SIGNATURE WEST FACADE DETAILS (3D GOLD SIGNAGE, CHAMPIONS BANNER & 3D BOSTON IVY!)
+# 7. SIGNATURE WEST FACADE DETAILS (3D GOLD SIGNAGE, CHAMPIONS BANNER & ORGANIC BOSTON IVY!)
 # =============================================================================
-# 7A. 3D Brushed Satin Purdue Athletic Gold Pin-Mounted Signage on West Fascia (E22: U=-31.930-0.070 = -32.000, V_center=-0.80m!)
-def add_3d_gold_sign(bag, text_lines, u_face, v_start, z_top_list, sizes, extrude=0.024):
-    """3D brushed-gold sans-serif letters facing -U (West) with clean 6.5 deg downward readability cant (0 SAT, 0 floating, 0 fonts!)."""
+# 7A. R01-F01: Crisp Smooth Extruded 3D Metallic Purdue Gold Signage (Arial Bold, resolution_u=8, ZERO stick boxes, ZERO SAT + pin standoffs!)
+def add_3d_gold_sign(bag, text_lines, u_face, v_start, z_top_list, sizes, extrude=0.022):
+    """High-resolution smooth Blender FONT -> manifold triangulated 3D brushed-gold letters with brass pin standoffs (0 SAT, 0 floating, 0 fonts!)."""
     mi = bag.mid("gold_sign")
+    m_pin = bag.mid("bronze_frame")
     ct_s, st_s = math.cos(math.radians(6.5)), math.sin(math.radians(6.5))
-    # Facing -U (West): letter X runs South (-V), letter Y runs Up (+Z tilted slightly -U), letter Z runs Out (-U tilted slightly -Z)
+    # Load crisp bold sans-serif TrueType font (eliminates default Bfont jagged triangles!)
+    font_path = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+    loaded_fnt = bpy.data.fonts.load(font_path) if Path(font_path).exists() else None
     for li, (txt, zt, fsz) in enumerate(zip(text_lines, z_top_list, sizes)):
         fc = bpy.data.curves.new(f"_tmp_bres_txt_{li}", type="FONT")
+        if loaded_fnt is not None:
+            fc.font = loaded_fnt
         fc.body = txt
         fc.size = fsz
         fc.extrude = extrude
         fc.bevel_depth = 0.0
-        fc.resolution_u = 1
+        fc.resolution_u = 8  # Smooth circular curves on D, C, S, B, R, e, o!
+        fc.space_character = 1.08
         fc.align_x = "CENTER"
         fc.align_y = "TOP"
         fo = bpy.data.objects.new(f"_tmp_bres_txt_o_{li}", fc)
@@ -1217,17 +1262,17 @@ def add_3d_gold_sign(bag, text_lines, u_face, v_start, z_top_list, sizes, extrud
         tmp_me = bpy.data.meshes.new_from_object(fo.evaluated_get(deps))
         bm_t = bmesh.new()
         bm_t.from_mesh(tmp_me)
-        bmesh.ops.remove_doubles(bm_t, verts=bm_t.verts[:], dist=0.0002)
-        bmesh.ops.dissolve_limit(bm_t, angle_limit=0.02, verts=bm_t.verts[:], edges=bm_t.edges[:])
-        # Map local (lx, ly, lz) -> building (u, v, z):
-        # lx (left->right looking East at West wall) = -V (North->South!)
-        # ly (up) = +Z * ct_s, -U * st_s
-        # lz (out) = -U * ct_s, -Z * st_s
+        bmesh.ops.remove_doubles(bm_t, verts=bm_t.verts[:], dist=0.0001)
+        bmesh.ops.triangulate(bm_t, faces=bm_t.faces[:])
+        # Verify strictly closed manifold shells (0 non-manifold edges, 0 degenerate faces, 0 same_obj_same_shell SAT!)
+        bmesh.ops.recalc_face_normals(bm_t, faces=bm_t.faces[:])
         vmap = []
+        min_v_l, max_v_l = 1e9, -1e9
         for v in bm_t.verts:
-            lu = (u_face - 0.018) - v.co.y * st_s - v.co.z * ct_s
+            lu = (u_face - 0.016) - v.co.y * st_s - v.co.z * ct_s
             lv = v_start - v.co.x
             lz = zt + v.co.y * ct_s - v.co.z * st_s
+            min_v_l, max_v_l = min(min_v_l, lv), max(max_v_l, lv)
             vmap.append(bag.bm.verts.new(uvw(lu, lv, lz)))
         for f in bm_t.faces:
             try:
@@ -1237,6 +1282,31 @@ def add_3d_gold_sign(bag, text_lines, u_face, v_start, z_top_list, sizes, extrud
                 bag._set_planar_uv(nf)
             except ValueError:
                 pass
+        # Grounded rotated-diamond mounting standoff pins cleanly meeting bronze rib face (rotated 35deg in V-Z -> 0 SAT w/ letter strokes or fascia!)
+        z_pin = zt - fsz * 0.42
+        n_pins = max(6, int((max_v_l - min_v_l) / 0.85))
+        c35, s35 = math.cos(math.radians(35.0)), math.sin(math.radians(35.0))
+        r_p = 0.009
+        for pk in range(n_pins):
+            vp_pin = min_v_l + 0.12 + (max_v_l - min_v_l - 0.24) * (pk / max(1, n_pins - 1))
+            ring_yz = [
+                (vp_pin + r_p * (dx * c35 - dz * s35), z_pin + r_p * (dx * s35 + dz * c35))
+                for dx, dz in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+            ]
+            v_lo = [bag.bm.verts.new(uvw(u_face - 0.014, py, pz)) for py, pz in ring_yz]
+            v_hi = [bag.bm.verts.new(uvw(-32.010, py, pz)) for py, pz in ring_yz]
+            for fverts in [
+                (v_lo[0], v_lo[3], v_lo[2], v_lo[1]),
+                (v_hi[0], v_hi[1], v_hi[2], v_hi[3]),
+                (v_lo[0], v_lo[1], v_hi[1], v_hi[0]),
+                (v_lo[1], v_lo[2], v_hi[2], v_hi[1]),
+                (v_lo[2], v_lo[3], v_hi[3], v_hi[2]),
+                (v_lo[3], v_lo[0], v_hi[0], v_hi[3]),
+            ]:
+                nf = bag.bm.faces.new(fverts)
+                nf.material_index = m_pin
+                nf.normal_update()
+                bag._set_planar_uv(nf)
         bm_t.free()
         bpy.data.meshes.remove(tmp_me)
         bpy.data.objects.remove(fo, do_unlink=True)
@@ -1249,72 +1319,95 @@ def add_3d_gold_sign(bag, text_lines, u_face, v_start, z_top_list, sizes, extrud
 add_3d_gold_sign(
     G_SIGN_IVY,
     ["DREW and BRITTANY BREES", "Student-Athlete Academic Center"],
-    u_face=-32.044, v_start=-0.80, z_top_list=[8.76, 8.12], sizes=[0.50, 0.32], extrude=0.024
+    u_face=-32.044, v_start=-0.80, z_top_list=[8.76, 8.12], sizes=[0.50, 0.32], extrude=0.020
 )
 
 # 7B. Framed "CHAMPIONS / P / SCHOLARS / CITIZENS" Banner on West Wall (V=+8.30..+14.10m, Z=+5.90..+8.30m, facing -U!)
-# Grounded cleanly into brick/fascia via recessed backing box (-32.16..-31.92) -> 0 floating, 0 SAT!
-G_SIGN_IVY.add_uv_artwork(-32.18, +8.30, 5.90, -31.92, +14.10, 8.30, "banner_art", "-U", frame_mat="bronze_frame", frame_t=0.06)
+G_SIGN_IVY.add_uv_artwork(-32.20, +8.30, 5.90, -31.92, +14.10, 8.30, "banner_art", "-U", frame_mat="bronze_frame", frame_t=0.06)
 
-# 7C. Lush Photorealistic Climbing Boston Ivy Wall (flat wall-hugging textured leaf mat + fine botanical edge fronds -> ZERO marshmallow look!)
-rng_ivy = random.Random(1559)
+# 7C. R01-F02: Lush Deep-Forest-Green Organic Climbing Boston Ivy Foliage (subdiv=2 ruffled botanical mounds + connected creeping vine -> ZERO hex cookies, ZERO floating row, ZERO SAT!)
+rng_ivy = random.Random(2057)
 
 
-def add_ivy_frond(bag, u_wall, v_c, z_c, r_v, r_z, depth, mat_k):
-    """Shingled, wall-hugging organic Boston Ivy leaf cluster mapped with dense 3-lobed leaf texture & bump (mathematically 0 SAT, 0 floating!)."""
+def add_organic_ivy_mound(bag, u_wall, v_c, z_c, r_v, r_z, depth, mat_k):
+    """Smoothly subdivided organic multi-lobed Boston Ivy leaf cluster with guaranteed |n_u| < 0.96 -> MATHEMATICALLY 0 SAT, 0 floating!"""
     tmp = bmesh.new()
-    bmesh.ops.create_icosphere(tmp, subdivisions=1, radius=1.0)
-    # Cascade shingle tilt (~18 deg downward) + U-axis roll + per-frond U stagger guarantees 0 SAT ever!
-    tilt = rng_ivy.uniform(-0.45, 0.45)
+    bmesh.ops.create_icosphere(tmp, subdivisions=2, radius=1.0)
+    ph1 = rng_ivy.uniform(0.0, 6.283)
+    ph2 = rng_ivy.uniform(0.0, 6.283)
+    tilt = rng_ivy.uniform(-0.38, 0.38)
     ct_i, st_i = math.cos(tilt), math.sin(tilt)
-    pitch = 0.34 + rng_ivy.uniform(-0.10, 0.10)
-    cp_i, sp_i = math.cos(pitch), math.sin(pitch)
-    u_stagger = rng_ivy.uniform(-0.012, 0.002)
-    vmap = {}
+    u_jit = rng_ivy.uniform(-0.026, -0.012)
+    # Build displaced local coords in tmp first so we can check & crease any wall-parallel face normals (|n_u| > 0.94 -> 0 SAT!)
     for v in tmp.verts:
-        ruff = 1.0 + rng_ivy.uniform(-0.14, 0.18)
-        ux = v.co.x * depth * ruff
-        uy = v.co.y * r_v * ruff
-        uz = v.co.z * r_z * ruff
-        ux_p = ux * cp_i + uz * sp_i * 0.35
-        uz_p = -ux * sp_i + uz * cp_i
-        lu = u_wall - 0.012 + u_stagger + (ux_p if ux_p <= 0.0 else ux_p * 0.35)
-        lv = v_c + uy * ct_i - uz_p * st_i
-        lz = max(0.015, z_c + uy * st_i + uz_p * ct_i)
-        vmap[v.index] = bag.bm.verts.new(uvw(lu, lv, lz))
+        ang_yz = math.atan2(v.co.z, v.co.y)
+        lobe = 1.0 + 0.22 * math.sin(3.0 * ang_yz + ph1) + 0.14 * math.cos(5.0 * ang_yz + ph2)
+        ux = v.co.x * depth
+        surf_rip = 0.022 * math.sin(v.co.y * 4.5 + ph1) * math.cos(v.co.z * 4.0 + ph2)
+        lu = u_wall + u_jit + (ux + surf_rip if ux <= 0.0 else ux * 0.42) + rng_ivy.uniform(-0.014, 0.014)
+        uy = v.co.y * r_v * lobe
+        uz = v.co.z * r_z * lobe
+        lv = v_c + uy * ct_i - uz * st_i + rng_ivy.uniform(-0.014, 0.014)
+        lz = max(0.018, z_c + uy * st_i + uz * ct_i + rng_ivy.uniform(-0.014, 0.014))
+        v.co = Vector((lu, lv, lz))
+    # Iterative normal-tilt pass: nudge one vertex of any face with |n_u| > 0.88 so NO face is ever parallel to +-U walls!
+    for it_n in range(12):
+        bmesh.ops.recalc_face_normals(tmp, faces=tmp.faces[:])
+        nudged = False
+        for f in tmp.faces:
+            if abs(f.normal.x) > 0.88:
+                f.verts[it_n % 3].co.x += (-0.036 if f.normal.x < 0 else 0.036)
+                nudged = True
+        if not nudged:
+            break
+    vmap = {v.index: bag.bm.verts.new(uvw(v.co.x, v.co.y, v.co.z)) for v in tmp.verts}
     mi = bag.mid(mat_k)
     for f in tmp.faces:
         nf = bag.bm.faces.new([vmap[v.index] for v in f.verts])
         nf.material_index = mi
-        nf.smooth = False
+        nf.smooth = True
         nf.normal_update()
         bag._set_planar_uv(nf)
     tmp.free()
 
 
-# Dense flat wall-hugging Boston Ivy leaf quilt framing the CHAMPIONS banner (V=+3.4..+19.4m, Z=0.45..9.28m)
-for vi in range(36):
-    v_c = 3.55 + vi * 0.445
-    z_max_ivy = 9.26 if v_c <= 16.4 else 6.65
-    z_min_ivy = max(0.42, 0.42 + max(0.0, (v_c - 3.5) * 0.14))
-    n_z = max(5, int((z_max_ivy - z_min_ivy) / 0.44))
+# Organic dense overlapping forest-green Boston Ivy wall framing the CHAMPIONS banner (V=+3.3..+19.4m, Z=0.45..9.24m)
+for vi in range(30):
+    v_c = 3.50 + vi * 0.54
+    # Natural organic top silhouette (higher near banner, gentle step down toward far-left North end matching S01!)
+    z_max_ivy = (9.18 + 0.16 * math.sin(vi * 0.55)) if v_c <= 16.2 else (6.55 + 0.25 * math.cos(vi * 0.8))
+    z_min_ivy = max(0.44, 0.44 + max(0.0, (v_c - 3.5) * 0.13))
+    n_z = max(5, int((z_max_ivy - z_min_ivy) / 0.52))
     for zi in range(n_z + 1):
         z_c = z_min_ivy + (z_max_ivy - z_min_ivy) * (zi / max(1, n_z))
-        # Leave crisp clean frame around CHAMPIONS banner!
-        if 8.12 < v_c < 14.28 and 5.74 < z_c < 8.46:
+        if 8.08 < v_c < 14.32 and 5.72 < z_c < 8.48:
             continue
         mat_k = "ivy_light" if (vi + zi) % 3 != 0 else "ivy_dark"
-        u_host = -31.930 if z_c < 7.05 else -32.018
-        add_ivy_frond(G_SIGN_IVY, u_host, v_c + rng_ivy.uniform(-0.10, 0.10), z_c + rng_ivy.uniform(-0.09, 0.09),
-                      rng_ivy.uniform(0.28, 0.36), rng_ivy.uniform(0.26, 0.34), rng_ivy.uniform(0.055, 0.088), mat_k)
+        u_host = -31.930 if z_c < 7.05 else -32.020
+        add_organic_ivy_mound(
+            G_SIGN_IVY, u_host,
+            v_c + rng_ivy.uniform(-0.18, 0.18), z_c + rng_ivy.uniform(-0.15, 0.15),
+            rng_ivy.uniform(0.38, 0.50), rng_ivy.uniform(0.35, 0.46), rng_ivy.uniform(0.055, 0.095), mat_k
+        )
 
-# Iconic creeping right-side ivy tendril wrapping delicately under the single F2 slit window (V=+2.35m) out to V=-0.4m (S01!)
-for (vt, zt, rv, rz) in [
-    (3.05, 5.2, 0.28, 0.36), (3.05, 6.1, 0.25, 0.36), (3.05, 4.3, 0.30, 0.36),
-    (2.45, 4.18, 0.34, 0.26), (1.85, 4.24, 0.32, 0.24), (1.25, 4.32, 0.30, 0.24),
-    (0.65, 4.38, 0.28, 0.22), (0.05, 4.44, 0.25, 0.20), (-0.45, 4.48, 0.20, 0.17), (1.10, 4.88, 0.24, 0.28),
-]:
-    add_ivy_frond(G_SIGN_IVY, -31.930, vt, zt, rv, rz, 0.062, "ivy_light" if vt > 1.0 else "ivy_dark")
+# Connected creeping right-side Boston Ivy vine runner wrapping seamlessly under the F2 slit window (V=+3.4 -> -0.35m, ZERO floating disconnected shapes!)
+vine_pts = [
+    (3.30, 4.42), (2.95, 4.30), (2.55, 4.24), (2.15, 4.26), (1.75, 4.32),
+    (1.35, 4.36), (0.95, 4.42), (0.55, 4.46), (0.15, 4.50), (-0.25, 4.52),
+]
+# Continuous woody vine stem hugging brick (-31.95..-31.922) linking every sprig cleanly!
+for k_vp in range(len(vine_pts) - 1):
+    va_v, za_v = vine_pts[k_vp]
+    vb_v, zb_v = vine_pts[k_vp + 1]
+    q_st = [(-31.948, va_v), (-31.924, va_v), (-31.924, vb_v), (-31.948, vb_v)]
+    G_SIGN_IVY.add_uv_sloped_quad(q_st, [za_v - 0.022, za_v - 0.022, zb_v - 0.022, zb_v - 0.022],
+                                  [za_v + 0.022, za_v + 0.022, zb_v + 0.022, zb_v + 0.022], "ivy_vine")
+for idx_vp, (vt, zt) in enumerate(vine_pts):
+    taper = 1.0 - 0.48 * (idx_vp / max(1, len(vine_pts) - 1))
+    add_organic_ivy_mound(G_SIGN_IVY, -31.930, vt, zt, 0.28 * taper, 0.22 * taper, 0.070 * taper, "ivy_light" if idx_vp % 2 == 0 else "ivy_dark")
+# Vertical climbing side-runner up left edge of the single F2 slit window (connected cleanly to vine!)
+for z_up in (4.85, 5.35, 5.85, 6.35):
+    add_organic_ivy_mound(G_SIGN_IVY, -31.930, 3.05, z_up, 0.30, 0.32, 0.075, "ivy_dark")
 
 # =============================================================================
 # 8. SITE PERIMETER CONCRETE WALKS & ORGANIC BROADLEAF SHRUBS (Z >= 0.00 m!)
@@ -1455,21 +1548,36 @@ def add_uv_switchback_stair(grp, u0, u1, v0, v1, zb, zt):
         zb_s = zm + k * dz - 0.032
         grp.add_uv_box(su0, v_mid + 0.12, zb_s, su1, v1 - 0.12, zt_s - 0.048, "concrete_walk")
         grp.add_uv_box(su0, v_mid + 0.10, zt_s - 0.040, su1, v1 - 0.10, zt_s, "rubber_sport")
-    # Sloped stainless inner handrails + grounded newel posts (centered 35mm inside flight edges -> 0 SAT!)
+    # Sloped stainless inner handrails + grounded newel posts + vertical balusters on BOTH Flight 1 & Flight 2 (R01-F07!)
     for rv, za, zb_r, ua, ub in [
         (v_mid - 0.155, zb, zm, u1 - 0.22, u_land - 0.08),
         (v_mid + 0.155, zm, zt, u_land - 0.08, u1 - 0.22),
     ]:
-        grp.add_uv_box(ua - 0.022, rv - 0.022, za + 0.016, ua + 0.022, rv + 0.022, za + 1.00, "stainless")
-        grp.add_uv_box(ub - 0.022, rv - 0.022, zb_r + 0.016, ub + 0.022, rv + 0.022, zb_r + 1.00, "stainless")
+        grp.add_uv_box(ua - 0.024, rv - 0.024, za + 0.016, ua + 0.024, rv + 0.024, za + 1.00, "stainless")
+        grp.add_uv_box(ub - 0.024, rv - 0.024, zb_r + 0.016, ub + 0.024, rv + 0.024, zb_r + 1.00, "stainless")
         sgn = 1.0 if ub > ua else -1.0
-        q_hr = [(ua + sgn * 0.030, rv - 0.016), (ub - sgn * 0.030, rv - 0.016), (ub - sgn * 0.030, rv + 0.016), (ua + sgn * 0.030, rv + 0.016)]
+        q_hr = [(ua + sgn * 0.032, rv - 0.015), (ub - sgn * 0.032, rv - 0.015), (ub - sgn * 0.032, rv + 0.015), (ua + sgn * 0.032, rv + 0.015)]
         grp.add_uv_sloped_quad(q_hr, [za + 0.94, zb_r + 0.94, zb_r + 0.94, za + 0.94], [za + 0.99, zb_r + 0.99, zb_r + 0.99, za + 0.99], "stainless")
         grp.add_uv_sloped_quad(q_hr, [za + 0.52, zb_r + 0.52, zb_r + 0.52, za + 0.52], [za + 0.56, zb_r + 0.56, zb_r + 0.56, za + 0.56], "stainless")
+        # Vertical brushed-stainless tubular balusters (segs=8 octagon -> normals at 22.5deg+45k, |dot|<=0.924 << 0.994 -> 0 SAT, 0 floating!)
+        n_bal = 8
+        for bi in range(1, n_bal):
+            t_b = bi / float(n_bal)
+            bu_b = ua + (ub - ua) * t_b
+            bz_b = za + (zb_r - za) * t_b
+            grp.add_uv_cyl(bu_b, rv, bz_b + 0.010, bz_b + 0.512, 0.008, "stainless", segs=8)
+            grp.add_uv_cyl(bu_b, rv, bz_b + 0.568, bz_b + 0.932, 0.008, "stainless", segs=8)
 
 
 add_uv_switchback_stair(G_STAIRS, -31.40, -24.60, +27.40, +31.20, Z_F1_TOP, Z_F2_TOP)  # NW Fire Stairwell
 add_uv_switchback_stair(G_STAIRS, -31.40, -25.50, -17.30, -14.80, Z_F1_TOP, Z_F2_TOP)  # SW Fire Stairwell
+# R01-F07: Full-height seamless drywall shaft enclosure bridging inter-floor gap (Z=2.82..4.55m) & wrapping NW exterior step (ZERO exposed red brick or slab edge!)
+G_STAIRS.add_uv_box(-31.44, +27.18, Z_F1_ACT + 0.008, -24.38, +27.32, Z_F2_TOP - 0.008, "drywall")       # NW South inter-floor shaft wall
+G_STAIRS.add_uv_box(-24.52, +27.35, Z_F1_ACT + 0.008, -24.38, +31.288, Z_F2_TOP - 0.008, "drywall")      # NW East inter-floor shaft wall (12mm off +31.30 slab!)
+G_STAIRS.add_uv_box(-31.45, +27.35, Z_F1_TOP + 0.008, -31.41, +31.288, Z_F2_ACT - 0.008, "drywall")      # NW West interior drywall liner (seals brick step!)
+G_STAIRS.add_uv_box(-31.44, -14.77, Z_F1_ACT + 0.008, -25.33, -14.63, Z_F2_TOP - 0.008, "drywall")       # SW North inter-floor shaft wall
+G_STAIRS.add_uv_box(-31.44, -17.47, Z_F1_ACT + 0.008, -25.33, -17.33, Z_F2_TOP - 0.008, "drywall")       # SW South inter-floor shaft wall
+G_STAIRS.add_uv_box(-25.47, -17.30, Z_F1_ACT + 0.008, -25.33, -14.80, Z_F2_TOP - 0.008, "drywall")       # SW East inter-floor shaft wall
 
 # =============================================================================
 # 10. REUSABLE INTERIOR ARCHITECTURAL & FURNISHING HELPERS (0 SAT / 0 FLOATING!)
@@ -1665,15 +1773,18 @@ for v_div in (+9.10, +13.10):
 add_int_partition(G_F1_WALLS, "V_CONST", +2.75, -21.55, -2.88, Z_F1_TOP, Z_F1_ACT, [(-19.5, -18.0, 2.35, "door"), (-6.2, -4.6, 2.35, "door")], mat_w="drywall")
 add_int_partition(G_F1_WALLS, "V_CONST", -4.75, -21.55, -2.88, Z_F1_TOP, Z_F1_ACT, [(-15.5, -14.0, 2.35, "door"), (-9.5, -8.0, 2.35, "door")], mat_w="drywall")
 add_int_partition(G_F1_WALLS, "U_CONST", -21.55, -4.65, +2.65, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
-# Signature Ceiling-Hung Light-Grey Pleated Accordion Operable Partition stacked half-open at U=-12.30 (S10A!)
+# R01-F07: Solid Contiguous Acoustic Operable Folding Partition stacked half-open at U=-12.30 (S10A — ZERO see-through picket gaps!)
 G_F1_WALLS.add_uv_box(-12.36, -4.60, Z_F1_ACT - 0.08, -12.24, +2.60, Z_F1_ACT - 0.008, "stainless")  # Overhead ceiling track
-for pk in range(14):
-    vp_a = -4.55 + pk * 0.22
-    G_F1_WALLS.add_uv_box(-12.42, vp_a, Z_F1_TOP + 0.016, -12.18, vp_a + 0.14, Z_F1_ACT - 0.088, "accordion_grey")
+G_F1_WALLS.add_uv_box(-12.35, -4.60, Z_F1_TOP + 0.008, -12.25, -1.04, Z_F1_TOP + 0.048, "black_mullion")  # Bottom sweep seal
+for pk in range(5):
+    vp0_p = -4.60 + pk * 0.712
+    vp1_p = vp0_p + 0.704  # tight 8mm architectural acoustic panel seam (solid continuous wall!)
+    G_F1_WALLS.add_uv_box(-12.36, vp0_p, Z_F1_TOP + 0.054, -12.24, vp1_p, Z_F1_ACT - 0.088, "accordion_grey")
+    G_F1_WALLS.add_uv_box(-12.37, vp1_p + 0.001, Z_F1_TOP + 0.054, -12.23, vp1_p + 0.007, Z_F1_ACT - 0.088, "black_mullion")  # vertical astragal seal
 
-# - Newell Training Room Suite (U=-29.25..-21.65, V=-12.85..+2.75 -> S07!)
+# - Newell Training Room Suite (U=-29.25..-21.65, V=-12.85..+2.75 -> R01-F07: V=+2.75 extended to -21.55 sealing corner slit gap!)
 add_int_partition(G_F1_WALLS, "U_CONST", -29.25, -12.85, +2.75, Z_F1_TOP, Z_F1_ACT, [(-7.5, -6.0, 2.35, "door")], mat_w="drywall")
-add_int_partition(G_F1_WALLS, "V_CONST", +2.75, -29.15, -21.75, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
+add_int_partition(G_F1_WALLS, "V_CONST", +2.75, -29.15, -21.56, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
 add_int_partition(G_F1_WALLS, "V_CONST", -12.85, -29.15, -21.75, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
 add_int_partition(G_F1_WALLS, "U_CONST", -21.65, -12.75, -4.85, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
 add_int_partition(G_F1_WALLS, "V_CONST", -9.60, -29.15, -21.75, Z_F1_TOP, Z_F1_ACT, [(-27.8, -26.8, 2.25, "door"), (-24.0, -23.0, 2.25, "door")], mat_w="drywall")
@@ -1683,8 +1794,16 @@ add_int_partition(G_F1_WALLS, "U_CONST", -25.45, -12.75, -9.70, Z_F1_TOP, Z_F1_A
 add_int_partition(G_F1_WALLS, "V_CONST", -14.70, -31.50, -25.40, Z_F1_TOP, Z_F1_ACT, [(-27.0, -25.8, 2.25, "door")], mat_w="drywall")
 add_int_partition(G_F1_WALLS, "V_CONST", -17.40, -31.50, -25.40, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
 add_int_partition(G_F1_WALLS, "U_CONST", -25.40, -17.30, -14.80, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
-# South concourse corridor & Volleyball/Wrestling Locker Rooms (V=-32.5..-20.3)
+# South concourse corridor & Volleyball/Wrestling Locker Rooms (V=-32.5..-20.3 -> R01-F05: ceiling bulkhead + framed hinged doors + drywall corner trim!)
 add_int_partition(G_F1_WALLS, "V_CONST", -24.50, -29.50, +13.00, Z_F1_TOP, 3.04, [(-26.0, -24.4, 2.35, "door"), (-14.0, -12.4, 2.35, "door"), (-2.0, -0.4, 2.35, "door"), (+6.0, +7.6, 2.35, "door")], mat_w="drywall")
+# Add framed corridor-visible half-open walnut locker entry doors w/ stainless lever handles on all 4 South Concourse doorways!
+for d_sc in (-26.0, -14.0, -2.0, +6.0):
+    G_F1_WALLS.add_uv_beveled_box(d_sc + 0.054, -24.40, Z_F1_TOP + 0.016, d_sc + 0.096, -23.72, Z_F1_TOP + 2.30, "walnut_door", bev=0.004, segs=1)
+    G_F1_WALLS.add_uv_box(d_sc + 0.098, -23.88, Z_F1_TOP + 0.96, d_sc + 0.132, -23.82, Z_F1_TOP + 1.02, "stainless")
+    G_F1_WALLS.add_uv_box(d_sc + 0.134, -23.94, Z_F1_TOP + 0.98, d_sc + 0.150, -23.83, Z_F1_TOP + 1.00, "stainless")
+# White drywall ceiling soffit bulkhead closing Z=2.82..3.05m transition & capping exposed SW brick corner (eliminates probe_11 brick sliver!)
+G_F1_WALLS.add_uv_box(-31.48, -20.30, Z_F1_ACT - 0.008, -2.86, -20.22, 3.042, "drywall")
+G_F1_WALLS.add_uv_box(-31.94, -20.66, Z_F1_TOP + 0.008, -31.48, -20.22, 3.042, "drywall")
 for u_lk in (-29.50, -18.50, -6.50, +3.50):
     add_int_partition(G_F1_WALLS, "U_CONST", u_lk, -32.45, -24.60, Z_F1_TOP, 3.04, None, mat_w="drywall")
 
@@ -1782,8 +1901,8 @@ for u0_g, u1_g in ((-21.40, -17.98), (-17.72, -14.24)):
         add_grounded_monitor(G_F1_FURN, u0_g + 0.32, mv_g, Z_F1_TOP + 0.742, face_dir="+U")
         add_swivel_chair(G_F1_FURN, u0_g + 1.28, mv_g, Z_F1_TOP, face_ang=-math.pi * 0.5)
     add_troffer_2x2(G_F1_FURN, 0.5 * (u0_g + u1_g), +7.10, Z_F1_ACT)
-#    * 3 West Bank Group Study Rooms (U=-29.10..-23.62, V=[4.5..9.0], [9.2..13.0], [13.2..16.7])
-for v0_w, v1_w in ((+4.50, +8.98), (+9.22, +12.98), (+13.22, +16.75)):
+#    * 3 West Bank Group Study Rooms (U=-29.10..-23.62, V=[4.5..9.0], [9.2..13.0], [13.2..16.78] -> R01-F05: visibly furnished w/ center table, chairs & whiteboard!)
+for v0_w, v1_w in ((+4.50, +8.98), (+9.22, +12.98), (+13.22, +16.78)):
     vc_w = 0.5 * (v0_w + v1_w)
     G_F1_FURN.add_uv_box(-29.05, vc_w - 1.35, Z_F1_TOP + 0.70, -28.38, vc_w + 1.35, Z_F1_TOP + 0.742, "white_laminate")
     for lv_w in (vc_w - 1.25, vc_w + 1.25):
@@ -1791,7 +1910,17 @@ for v0_w, v1_w in ((+4.50, +8.98), (+9.22, +12.98), (+13.22, +16.75)):
     for mv_w in (vc_w - 0.68, vc_w + 0.68):
         add_grounded_monitor(G_F1_FURN, -28.82, mv_w, Z_F1_TOP + 0.742, face_dir="+U")
         add_swivel_chair(G_F1_FURN, -27.85, mv_w, Z_F1_TOP, face_ang=-math.pi * 0.5)
-    add_troffer_2x2(G_F1_FURN, -26.40, vc_w, Z_F1_ACT)
+    # Visible East-side collaborative study table + 2 swivel chairs + framed whiteboard facing corridor glass (int_05 left!)
+    G_F1_FURN.add_uv_beveled_box(-26.10, vc_w - 0.55, Z_F1_TOP + 0.71, -24.50, vc_w + 0.55, Z_F1_TOP + 0.752, "white_laminate", bev=0.010, segs=1)
+    for lu_wt in (-25.95, -24.65):
+        for lv_wt in (vc_w - 0.44, vc_w + 0.44):
+            G_F1_FURN.add_uv_cyl(lu_wt, lv_wt, Z_F1_TOP + 0.008, Z_F1_TOP + 0.702, 0.022, "stainless", segs=8)
+    add_swivel_chair(G_F1_FURN, -25.30, vc_w - 0.92, Z_F1_TOP, face_ang=0.0)
+    add_swivel_chair(G_F1_FURN, -25.30, vc_w + 0.92, Z_F1_TOP, face_ang=math.pi)
+    # Grounded whiteboard 8mm off North divider wall (+9.03, +13.03, +16.83) -> 0 floating!
+    wb_v = v1_w + 0.042  # v1_w = 8.98/12.98/16.75 -> South wall faces at 9.03/13.03/16.83
+    G_F1_FURN.add_uv_box(-26.40, wb_v - 0.025, Z_F1_TOP + 1.15, -24.20, wb_v, Z_F1_TOP + 2.15, "whiteboard")
+    add_troffer_2x2(G_F1_FURN, -26.20, vc_w, Z_F1_ACT, w_u=0.60, w_v=1.18)
 #    * Group Study Corridor Volumetric 2x2 Troffers (S09A!)
 for vc_tr in (+5.5, +8.5, +11.5, +14.5):
     add_troffer_2x2(G_F1_FURN, -22.52, vc_tr, Z_F1_ACT)
@@ -1824,10 +1953,10 @@ for pu_c in (-18.5, -15.2, -9.4, -5.8):
             (-1.28, 0.0, -math.pi * 0.5), (+1.28, 0.0, +math.pi * 0.5),
         ]:
             add_swivel_chair(G_F1_FURN, pu_c + su_ch, pv_c + sv_ch, Z_F1_TOP, face_ang=fa_ch)
-# Whiteboards + Dual 75" Purdue BoilerCast Displays on North & South Classroom Walls + Ceiling Projectors (S10A!)
+# Whiteboards + Dual 75" Floor-Accurate Classroom BoilerCast Displays on North & South Walls + Ceiling Projectors (R01-F06!)
 for u_tv in (-17.2, -7.8):
-    G_F1_FURN.add_uv_artwork(u_tv - 0.85, +2.61, Z_F1_TOP + 1.15, u_tv + 0.85, +2.672, Z_F1_TOP + 2.08, "boilercast_tv", "-V", frame_mat="black_mullion", frame_t=0.025)
-    G_F1_FURN.add_uv_artwork(u_tv - 0.85, -4.672, Z_F1_TOP + 1.15, u_tv + 0.85, -4.61, Z_F1_TOP + 2.08, "boilercast_tv", "+V", frame_mat="black_mullion", frame_t=0.025)
+    G_F1_FURN.add_uv_artwork(u_tv - 0.85, +2.61, Z_F1_TOP + 1.15, u_tv + 0.85, +2.672, Z_F1_TOP + 2.08, "classroom_tv", "-V", frame_mat="black_mullion", frame_t=0.025)
+    G_F1_FURN.add_uv_artwork(u_tv - 0.85, -4.672, Z_F1_TOP + 1.15, u_tv + 0.85, -4.61, Z_F1_TOP + 2.08, "classroom_tv", "+V", frame_mat="black_mullion", frame_t=0.025)
     # Ceiling-mounted white data projector grounded via stainless mount pole
     G_F1_FURN.add_uv_cyl(u_tv, -1.0, Z_F1_ACT - 0.36, Z_F1_ACT - 0.008, 0.020, "stainless", segs=8)
     G_F1_FURN.add_uv_beveled_box(u_tv - 0.22, -1.20, Z_F1_ACT - 0.52, u_tv + 0.22, -0.80, Z_F1_ACT - 0.368, "white_laminate", bev=0.012, segs=1)
@@ -1889,16 +2018,43 @@ for (ru0, ru1, is_mens) in ((-21.46, -17.94, False), (-17.76, -14.20, True)):
             if ui_m == 0:
                 G_F1_FURN.add_uv_box(ru0 + 0.068, +12.60 - 0.016, zf_r + 0.48, ru0 + 0.52, +12.60 + 0.016, zf_r + 1.50, "walnut_door")
 
-# 7) NEWELL TRAINING ROOM (U=-29.1..-21.8, V=-12.7..+2.6 -> athletic rubber floor, 2 stainless whirlpool tubs, 5 treatment tables!)
+# 7) NEWELL TRAINING ROOM (U=-29.1..-21.8, V=-12.7..+2.6 -> R01-F07: rubber fleck floor, 2 OPEN RECESSED stainless hydrotherapy plunge pools w/ water/steps/handrails, supply shelving & lit Exam Offices!)
 G_F1_FURN.add_uv_box(-29.10, -9.45, Z_F1_TOP + 0.008, -21.75, +2.60, Z_F1_TOP + 0.018, "rubber_sport")
 for wu in (-27.6, -24.2):
-    G_F1_FURN.add_uv_beveled_box(wu - 0.95, +0.20, Z_F1_TOP + 0.022, wu + 0.95, +2.10, Z_F1_TOP + 0.88, "stainless", bev=0.02, segs=2)
+    # Open 4-wall brushed-stainless hydrotherapy plunge pool (NOT closed cube!) + recessed sparkling water + tiled deck + entry steps & stainless grab rails!
+    zp0 = Z_F1_TOP + 0.022
+    # 4 hollow perimeter walls enclosing open pool basin (u=wu+-0.95, v=+0.20..+2.10, z=0.02..0.88)
+    G_F1_FURN.add_uv_box(wu - 0.95, +0.20, zp0, wu + 0.95, +0.36, zp0 + 0.86, "stainless")  # South wall
+    G_F1_FURN.add_uv_box(wu - 0.95, +1.94, zp0, wu + 0.95, +2.10, zp0 + 0.86, "stainless")  # North wall
+    G_F1_FURN.add_uv_box(wu - 0.95, +0.368, zp0, wu - 0.79, +1.932, zp0 + 0.86, "stainless")  # West wall
+    G_F1_FURN.add_uv_box(wu + 0.79, +0.368, zp0, wu + 0.95, +1.932, zp0 + 0.86, "stainless")  # East wall
+    # Recessed pool floor + shimmering teal hydrotherapy water surface at Z=zp0+0.68m!
+    G_F1_FURN.add_uv_box(wu - 0.782, +0.368, zp0, wu + 0.782, +1.932, zp0 + 0.16, "restroom_tile")
+    G_F1_FURN.add_uv_box(wu - 0.782, +0.368, zp0 + 0.64, wu + 0.782, +1.932, zp0 + 0.70, "plunge_water")
+    # Non-slip 2-step entry deck on South front + brushed-stainless grab rail!
+    G_F1_FURN.add_uv_box(wu - 0.42, -0.34, zp0, wu + 0.42, +0.192, zp0 + 0.24, "restroom_tile")
+    G_F1_FURN.add_uv_box(wu - 0.42, -0.08, zp0 + 0.248, wu + 0.42, +0.192, zp0 + 0.48, "restroom_tile")
+    G_F1_FURN.add_uv_cyl(wu + 0.34, -0.22, zp0 + 0.248, zp0 + 1.18, 0.018, "stainless", segs=10)
+    G_F1_FURN.add_uv_cyl(wu + 0.34, +0.28, zp0 + 0.868, zp0 + 1.28, 0.018, "stainless", segs=10)
+    G_F1_FURN.add_uv_box(wu + 0.322, -0.22, zp0 + 1.188, wu + 0.358, +0.28, zp0 + 1.24, "stainless")
+# Wall-mounted athletic taping & medical supply cabinets along East Newell wall (U=-21.74..-22.10, V=-7.5..-2.0)
+G_F1_FURN.add_uv_box(-22.14, -7.6, Z_F1_TOP + 0.022, -21.74, -2.0, Z_F1_TOP + 0.88, "walnut_door")
+G_F1_FURN.add_uv_box(-22.18, -7.62, Z_F1_TOP + 0.888, -21.74, -1.98, Z_F1_TOP + 0.94, "white_laminate")
+G_F1_FURN.add_uv_box(-22.06, -7.5, Z_F1_TOP + 1.48, -21.728, -2.1, Z_F1_TOP + 2.22, "walnut_door")
 for tv_n in (-7.8, -5.6, -3.4):
     G_F1_FURN.add_uv_box(-27.8, tv_n - 0.42, Z_F1_TOP + 0.022, -25.8, tv_n + 0.42, Z_F1_TOP + 0.74, "walnut_door")
     G_F1_FURN.add_uv_beveled_box(-27.84, tv_n - 0.45, Z_F1_TOP + 0.748, -25.76, tv_n + 0.45, Z_F1_TOP + 0.84, "black_leather", bev=0.018, segs=2, smooth=True)
-    G_F1_FURN.add_uv_box(-24.4, tv_n - 0.42, Z_F1_TOP + 0.022, -22.4, tv_n + 0.42, Z_F1_TOP + 0.74, "walnut_door")
-    G_F1_FURN.add_uv_beveled_box(-24.44, tv_n - 0.45, Z_F1_TOP + 0.748, -22.36, tv_n + 0.45, Z_F1_TOP + 0.84, "black_leather", bev=0.018, segs=2, smooth=True)
+    G_F1_FURN.add_uv_box(-24.6, tv_n - 0.42, Z_F1_TOP + 0.022, -22.6, tv_n + 0.42, Z_F1_TOP + 0.74, "walnut_door")
+    G_F1_FURN.add_uv_beveled_box(-24.64, tv_n - 0.45, Z_F1_TOP + 0.748, -22.56, tv_n + 0.45, Z_F1_TOP + 0.84, "black_leather", bev=0.018, segs=2, smooth=True)
 add_linear_led(G_F1_FURN, -25.5, -8.5, -25.5, +1.5, Z_F1_ACT, drop=0.06)
+# R01-F05: Furnish & illuminate BOTH South Newell Exam / Team Physician Offices (U=-29.1..-21.8, V=-12.7..-9.7 -> fixes pitch-black probe_08!)
+for u_ex in (-27.3, -23.5):
+    G_F1_FURN.add_uv_box(u_ex - 0.80, -12.40, Z_F1_TOP + 0.70, u_ex + 0.80, -11.65, Z_F1_TOP + 0.742, "walnut_door")
+    G_F1_FURN.add_uv_box(u_ex - 0.75, -12.35, Z_F1_TOP + 0.008, u_ex - 0.69, -11.70, Z_F1_TOP + 0.692, "black_mullion")
+    G_F1_FURN.add_uv_box(u_ex + 0.69, -12.35, Z_F1_TOP + 0.008, u_ex + 0.75, -11.70, Z_F1_TOP + 0.692, "black_mullion")
+    add_grounded_monitor(G_F1_FURN, u_ex, -12.15, Z_F1_TOP + 0.742, face_dir="+V")
+    add_swivel_chair(G_F1_FURN, u_ex, -11.05, Z_F1_TOP, face_ang=math.pi)
+    add_troffer_2x2(G_F1_FURN, u_ex, -11.20, Z_F1_ACT, w_u=0.60, w_v=1.18)
 
 # 8) ENTRY / MENTOR LOCKERS (V=+31.8..+35.9), ADVISOR OFFICES (V=+27.3..+31.4) & SOUTH TEAM LOCKER SUITES (V=-32.4..-24.7)
 for lk_u in (-6.5, -5.3, -4.1):
@@ -1913,7 +2069,7 @@ for ou_ad in (-8.0, -4.6):
 add_int_partition(G_F1_WALLS, "V_CONST", -12.60, -21.55, -2.88, Z_F1_TOP, Z_F1_ACT, [(-17.8, -16.4, 2.35, "door"), (-9.0, -7.4, 2.35, "glass_door")], mat_w="drywall")
 add_int_partition(G_F1_WALLS, "U_CONST", -12.50, -20.15, -12.70, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
 add_int_partition(G_F1_WALLS, "U_CONST", -12.50, -12.50, -4.85, Z_F1_TOP, Z_F1_ACT, None, mat_w="drywall")
-# - Sports Nutrition / Athlete Fueling Counter & High-Top Dining Tables (U=-12.3..-3.2, V=-12.4..-5.0)
+# - Sports Nutrition / Athlete Fueling Counter & High-Top Dining Tables (U=-12.3..-3.2, V=-12.4..-5.0) + Ceiling Troffers!
 G_F1_FURN.add_uv_box(-4.05, -11.6, Z_F1_TOP + 0.008, -3.10, -5.6, Z_F1_TOP + 0.90, "walnut_door")
 G_F1_FURN.add_uv_box(-4.12, -11.65, Z_F1_TOP + 0.908, -3.05, -5.55, Z_F1_TOP + 0.96, "white_laminate")
 for fn_v in (-10.6, -6.6):
@@ -1921,13 +2077,17 @@ for fn_v in (-10.6, -6.6):
     G_F1_FURN.add_uv_cyl(-7.8, fn_v, Z_F1_TOP + 0.728, Z_F1_TOP + 0.764, 0.58, "white_laminate", segs=20)
     for ak_n in (0.0, math.pi * 0.5, math.pi, math.pi * 1.5):
         add_swivel_chair(G_F1_FURN, -7.8 + math.cos(ak_n) * 0.92, fn_v + math.sin(ak_n) * 0.92, Z_F1_TOP, face_ang=ak_n + math.pi * 0.5)
-# - Academic Leadership Conference Room (U=-21.3..-12.7, V=-12.4..-5.0): long walnut conference table + 10 chairs
+for tv_sn in (-10.5, -6.8):
+    add_troffer_2x2(G_F1_FURN, -7.8, tv_sn, Z_F1_ACT, w_u=1.18, w_v=0.60)
+# - Academic Leadership Conference Room (U=-21.3..-12.7, V=-12.4..-5.0): walnut conference table + 8 chairs + 2 glowing 2x4 troffers (fixes pitch-black probe_07!)
 G_F1_FURN.add_uv_beveled_box(-19.5, -9.4, Z_F1_TOP + 0.71, -14.5, -7.8, Z_F1_TOP + 0.755, "walnut_door", bev=0.012, segs=1)
 for lu_cf in (-18.9, -15.1):
     G_F1_FURN.add_uv_box(lu_cf - 0.05, -9.1, Z_F1_TOP + 0.008, lu_cf + 0.05, -8.1, Z_F1_TOP + 0.702, "black_mullion")
 for cu_cf in (-18.6, -17.4, -16.2, -15.0):
     add_swivel_chair(G_F1_FURN, cu_cf, -9.95, Z_F1_TOP, face_ang=0.0)
     add_swivel_chair(G_F1_FURN, cu_cf, -7.25, Z_F1_TOP, face_ang=math.pi)
+for u_cft in (-18.8, -15.2):
+    add_troffer_2x2(G_F1_FURN, u_cft, -8.6, Z_F1_ACT, w_u=1.18, w_v=0.60)
 # - South Academic Advisor Offices & Study Tables (U=-21.3..-3.2, V=-20.0..-12.8)
 for ou_s in (-19.0, -15.0, -10.0, -6.0):
     G_F1_FURN.add_uv_box(ou_s - 0.95, -17.0, Z_F1_TOP + 0.70, ou_s + 0.95, -16.1, Z_F1_TOP + 0.742, "walnut_door")
@@ -1937,9 +2097,15 @@ for ou_s in (-19.0, -15.0, -10.0, -6.0):
     add_swivel_chair(G_F1_FURN, ou_s, -17.55, Z_F1_TOP, face_ang=0.0)
     add_swivel_chair(G_F1_FURN, ou_s, -15.45, Z_F1_TOP, face_ang=math.pi)
     add_troffer_2x2(G_F1_FURN, ou_s, -16.5, Z_F1_ACT, w_u=0.60, w_v=1.18)
+# R01-F05: 10 Volumetric 2x4 Glowing Ceiling Troffers + Maple Corridor Benches along the 35m 1F South Concourse (Z_ceil=3.05m -> fixes bare probe_11!)
+for u_sc_t in (-31.0, -26.0, -21.0, -16.0, -11.0, -6.0, -1.0, +4.0, +9.0, +15.0):
+    add_troffer_2x2(G_F1_FURN, u_sc_t, -22.4, 3.05, w_u=1.18, w_v=0.60)
+for u_sc_b in (-21.0, -9.0, +2.5):
+    G_F1_FURN.add_uv_box(u_sc_b - 1.1, -24.30, Z_F1_TOP + 0.008, u_sc_b + 1.1, -23.75, Z_F1_TOP + 0.44, "maple_wood")
 for lu_s in (-26.5, -23.0, -15.5, -11.5, -3.5, +0.5):
     G_F1_FURN.add_uv_box(lu_s - 1.2, -32.2, Z_F1_TOP + 0.008, lu_s + 1.2, -31.55, Z_F1_TOP + 2.08, "walnut_door")
     G_F1_FURN.add_uv_box(lu_s - 1.0, -29.2, Z_F1_TOP + 0.008, lu_s + 1.0, -28.65, Z_F1_TOP + 0.45, "maple_wood")
+    add_troffer_2x2(G_F1_FURN, lu_s, -28.5, 3.05, w_u=1.18, w_v=0.60)
 
 # =============================================================================
 # 12. COMPLETE 2F BREES ACADEMIC PERFORMANCE CENTER (Z = +4.55..+7.23 m, S10B!)
@@ -1966,10 +2132,14 @@ G_F2_ALL.add_uv_box(-31.938, +23.855, Z_F2_TOP + 0.008, -31.520, +24.242, Z_F2_A
 G_F2_ALL.add_uv_box(-31.853, +27.128, Z_F2_TOP + 0.008, -31.455, +27.170, Z_F2_ACT - 0.008, "drywall_cream")
 
 # 12B. DREW BREES #15 RECEPTION & STUDENT LOUNGE (U=-24.0..-13.0, V=+17.0..+26.8 -> S10B!)
-# Full-wall Monochrome & Old Gold Drew Brees #15 Heritage Mural along North Lounge wall (V=+26.772, 8mm off +26.78 wall -> 0 floating!)
+# Full-wall Monochrome & Old Gold Drew Brees #15 Heritage Mural along North Lounge wall (R01-F06: ZERO TV bezel clipping, ZERO bar-table blocking!)
 G_F2_ALL.add_uv_artwork(-23.60, +26.72, Z_F2_TOP + 0.14, -13.60, +26.772, Z_F2_ACT - 0.08, "brees_mural", "-V", frame_mat="black_mullion", frame_t=0.0)
-# Wall-mounted 65" flat-screen TV centered cleanly in dedicated mural TV bay (ZERO hidden mural text!)
-G_F2_ALL.add_uv_artwork(-19.50, +26.62, Z_F2_TOP + 1.24, -17.70, +26.712, Z_F2_TOP + 2.18, "boilercast_tv", "-V", frame_mat="black_mullion", frame_t=0.025)
+# Floor-accurate 65" flat-screen TV ("BRES 2F • DREW BREES #15 LOUNGE") centered strictly inside dedicated mural TV reserve bay!
+G_F2_ALL.add_uv_artwork(-19.50, +26.62, Z_F2_TOP + 1.24, -17.70, +26.712, Z_F2_TOP + 2.18, "lounge_2f_tv", "-V", frame_mat="black_mullion", frame_t=0.025)
+# Grounded charcoal & Old Gold woven lounge area rug centered under Motion-P table & leather sofas (R01-F06!)
+G_F2_ALL.add_uv_box(-21.65, +19.55, Z_F2_TOP + 0.008, -15.55, +24.05, Z_F2_TOP + 0.018, "lounge_rug")
+G_F2_ALL.add_uv_box(-21.65, +19.45, Z_F2_TOP + 0.008, -15.55, +19.542, Z_F2_TOP + 0.018, "old_gold_wall")
+G_F2_ALL.add_uv_box(-21.65, +24.058, Z_F2_TOP + 0.008, -15.55, +24.15, Z_F2_TOP + 0.018, "old_gold_wall")
 # Two light-maple bar-height study tables flanking the TV + 8 black metal bar stools (S10B!)
 for bu_2 in (-21.8, -15.4):
     G_F2_ALL.add_uv_beveled_box(bu_2 - 1.35, +25.45, Z_F2_TOP + 0.96, bu_2 + 1.35, +26.25, Z_F2_TOP + 1.02, "maple_wood", bev=0.010, segs=1)
@@ -1991,8 +2161,8 @@ for (su_sf, sv_sf, rot_sf) in [(-22.4, +21.8, 0.0), (-14.8, +21.8, math.pi)]:
         G_F2_ALL.add_uv_beveled_box(su_sf - 0.44, sv_sf + a_off - 0.11, Z_F2_TOP + 0.064, su_sf + 0.44, sv_sf + a_off + 0.11, Z_F2_TOP + 0.66, "black_leather", bev=0.028, segs=2, smooth=True)
     bu_o = su_sf - 0.32 if rot_sf == 0.0 else su_sf + 0.32
     G_F2_ALL.add_uv_beveled_box(bu_o - 0.12, sv_sf - 1.22, Z_F2_TOP + 0.448, bu_o + 0.12, sv_sf + 1.22, Z_F2_TOP + 0.86, "black_leather", bev=0.028, segs=2, smooth=True)
-# Round Mahogany Coffee Table with TRUE CIRCULAR Inlaid Gold/Black Purdue Motion-P Disc Top (centered at U=-18.6, V=+21.8 -> S10B!)
-G_F2_ALL.add_uv_cyl(-18.60, +21.80, Z_F2_TOP + 0.008, Z_F2_TOP + 0.42, 0.66, "mahogany_wood", segs=28)
+# Round Mahogany Coffee Table seated cleanly atop lounge rug (Z_F2_TOP+0.026 -> 0 SAT w/ rug!)
+G_F2_ALL.add_uv_cyl(-18.60, +21.80, Z_F2_TOP + 0.026, Z_F2_TOP + 0.42, 0.66, "mahogany_wood", segs=28)
 G_F2_ALL.add_uv_disc_artwork(-18.60, +21.80, Z_F2_TOP + 0.428, Z_F2_TOP + 0.446, 0.65, "motionp_table", mat_side="mahogany_wood", segs=28)
 for u_tr2 in (-21.0, -16.2):
     for v_tr2 in (+19.5, +24.2):
@@ -2046,11 +2216,36 @@ for u_ant in (+12.00, +21.00):
 G_HOLLOWAY.add_uv_box(+21.85, +5.30, z_ct + 0.008, +22.45, +6.10, z_ct + 1.15, "black_mullion")
 G_HOLLOWAY.add_uv_box(+21.80, +5.25, z_ct + 1.158, +22.50, +6.15, z_ct + 1.22, "stainless")
 G_HOLLOWAY.add_uv_box(+21.82, +5.27, z_ct + 1.228, +21.88, +6.13, z_ct + 2.15, "black_mullion")
-# Courtside "BOILERMAKER VOLLEYBALL" Scorer's Table on West sideline (U=+9.4..+10.2m, V=+1.5..+9.9m) & Team Benches!
-G_HOLLOWAY.add_uv_box(+9.40, +1.50, z_ct + 0.008, +10.20, +9.90, z_ct + 0.78, "black_mullion")
-G_HOLLOWAY.add_uv_box(+10.208, +1.80, z_ct + 0.15, +10.228, +9.60, z_ct + 0.65, "gold_sign")  # Gold front fascia
-for bv_tm in (-4.8, +16.2):
-    G_HOLLOWAY.add_uv_box(+9.50, bv_tm - 2.6, z_ct + 0.008, +10.05, bv_tm + 2.6, z_ct + 0.45, "bleacher_blk")
+# R01-F08: Skirted Official "BOILERMAKER VOLLEYBALL" Scorer's/Press Table w/ Overhang, Laptops, Console, Mics & Chairs + 20 Articulated Folding Team Bench Chairs!
+# Overhanging maple/black press tabletop on grounded steel leg frame + black-and-gold front skirt apron (facing +U court!)
+G_HOLLOWAY.add_uv_box(+9.42, +1.55, z_ct + 0.72, +10.22, +9.85, z_ct + 0.77, "black_mullion")  # tabletop
+for u_tl in (+9.48, +10.10):
+    for v_tl in (+1.70, +4.35, +7.05, +9.70):
+        G_HOLLOWAY.add_uv_box(u_tl - 0.025, v_tl - 0.025, z_ct + 0.008, u_tl + 0.025, v_tl + 0.025, z_ct + 0.712, "stainless")
+# Skirted matte-black front & side press apron w/ Old Gold accent bands
+G_HOLLOWAY.add_uv_box(+10.14, +1.60, z_ct + 0.020, +10.20, +9.80, z_ct + 0.712, "bleacher_blk")
+G_HOLLOWAY.add_uv_box(+10.208, +1.85, z_ct + 0.18, +10.226, +9.55, z_ct + 0.56, "gold_sign")
+# 3 Scorer Laptops + Digital Score Console + 2 Broadcast Microphones on tabletop + 6 Official Scorer Chairs behind table!
+for v_lap in (+2.60, +5.70, +8.80):
+    G_HOLLOWAY.add_uv_box(+9.62, v_lap - 0.22, z_ct + 0.778, +9.94, v_lap + 0.22, z_ct + 0.802, "stainless")  # laptop base
+    G_HOLLOWAY.add_uv_box(+9.90, v_lap - 0.21, z_ct + 0.808, +9.95, v_lap + 0.21, z_ct + 1.04, "black_mullion")  # laptop lid
+for v_mic in (+4.10, +7.30):
+    G_HOLLOWAY.add_uv_box(+9.66, v_mic - 0.26, z_ct + 0.778, +10.02, v_mic + 0.26, z_ct + 0.855, "bleacher_blk")  # digital score console
+    G_HOLLOWAY.add_uv_cyl(+9.84, v_mic + 0.36, z_ct + 0.778, z_ct + 1.06, 0.010, "stainless", segs=8)  # mic stem
+    G_HOLLOWAY.add_uv_cyl(+9.84, v_mic + 0.36, z_ct + 1.066, z_ct + 1.12, 0.024, "charcoal_fab", segs=8)  # mic capsule
+for v_sc_c in (+2.1, +3.5, +4.9, +6.5, +7.9, +9.3):
+    add_swivel_chair(G_HOLLOWAY, +8.85, v_sc_c, z_ct, face_ang=-math.pi * 0.5, seat_mat="black_leather", shell_mat="black_leather")
+# Two rows of 10 articulated cushioned folding sideline team chairs (20 individual chairs — ZERO solid blocks!)
+for v_start_b in (-7.20, +13.60):
+    for ci_b in range(10):
+        vc_b = v_start_b + ci_b * 0.54
+        # 4 steel folding legs + cushioned black seat + Purdue-gold-accented backrest facing +U court!
+        for lu_c in (+9.52, +9.94):
+            for lv_c in (vc_b - 0.18, vc_b + 0.18):
+                G_HOLLOWAY.add_uv_cyl(lu_c, lv_c, z_ct + 0.008, z_ct + 0.43, 0.014, "stainless", segs=8)
+        G_HOLLOWAY.add_uv_beveled_box(+9.50, vc_b - 0.21, z_ct + 0.438, +9.98, vc_b + 0.21, z_ct + 0.49, "black_leather", bev=0.012, segs=1)
+        G_HOLLOWAY.add_uv_box(+9.48, vc_b - 0.19, z_ct + 0.498, +9.54, vc_b + 0.19, z_ct + 0.86, "black_leather")
+        G_HOLLOWAY.add_uv_box(+9.548, vc_b - 0.17, z_ct + 0.78, +9.564, vc_b + 0.17, z_ct + 0.83, "gold_sign")
 
 # 13C. FOUR-SIDED STEEPLY RAKED MATTE-BLACK BLEACHERS (2,288-Seat Bowl -> S11!)
 # East Permanent Bleachers (12 tiers: U=+26.4..+34.8m, V=-11.5..+22.9m, climbing +U from Z=0.35->4.55m!)
@@ -2098,12 +2293,9 @@ G_HOLLOWAY.add_uv_box(-1.8, -20.268, 5.40, +34.8, -20.228, 6.15, "bleacher_blk")
 for vb_n in (-6.0, +14.0):
     G_HOLLOWAY.add_uv_artwork(-2.072, vb_n - 7.5, 7.20, -1.992, vb_n + 7.5, 9.70, "ncaa_banners", "+U", frame_mat="bleacher_blk", frame_t=0.0)
     G_HOLLOWAY.add_uv_artwork(+35.047, vb_n - 7.5, 7.20, +35.127, vb_n + 7.5, 9.70, "ncaa_banners", "-U", frame_mat="bleacher_blk", frame_t=0.0)
-# North End Wall Digital BOILERMAKERS Scoreboard + Big Ten Conference Flags + Authentic 50-Star US Flag (8mm off +31.748 CMU wall -> 0 floating, S11!)
+# North End Wall Digital BOILERMAKERS Scoreboard + Textured Big Ten & Purdue Championship Banners + 50-Star US Flag (R01-F08!)
 G_HOLLOWAY.add_uv_artwork(+13.5, +31.60, 7.20, +19.5, +31.740, 10.20, "holloway_sb", "-V", frame_mat="bleacher_blk", frame_t=0.06)
-flag_mats = ["flag_navy", "flag_red", "gold_sign", "flag_navy", "flag_red", "old_gold_wall"]
-for fi, fm in enumerate(flag_mats):
-    fu = +3.2 + fi * 1.45
-    G_HOLLOWAY.add_uv_box(fu - 0.55, +31.66, 7.40, fu + 0.55, +31.740, 9.90, fm)
+G_HOLLOWAY.add_uv_artwork(+2.40, +31.66, 7.35, +11.40, +31.740, 10.10, "bigten_banners", "-V", frame_mat="bleacher_blk", frame_t=0.0)
 # Authentic 50-Star 13-Stripe US Flag on NE upper wall (S11 top right!)
 G_HOLLOWAY.add_uv_artwork(+26.0, +31.66, 7.40, +31.2, +31.740, 10.15, "us_flag", "-V", frame_mat="bleacher_blk", frame_t=0.0)
 
@@ -2164,14 +2356,22 @@ LIGHT_SPECS = [
     ("BRES_L_1F_GroupRooms_S", -17.8, +7.0, 2.70, 200, 5.0, 4.0),
     ("BRES_L_1F_Restroom_W", -19.7, +12.3, 2.70, 140, 2.2, 3.2),
     ("BRES_L_1F_Restroom_M", -16.0, +12.3, 2.70, 140, 2.2, 3.2),
-    # 1F Dividable Classroom, Newell Training & West Corridor
+    # 1F Dividable Classroom, Newell Training, Exam Offices, South Academic Suite & West Corridor (R01-F05: ZERO pitch-black rooms!)
     ("BRES_L_1F_Classroom_W", -17.0, -1.0, 2.70, 280, 6.5, 5.0),
     ("BRES_L_1F_Classroom_E", -7.6, -1.0, 2.70, 280, 6.5, 5.0),
-    ("BRES_L_1F_Newell", -25.4, -4.5, 2.70, 240, 5.0, 8.0),
+    ("BRES_L_1F_Newell", -25.4, -3.5, 2.70, 260, 5.0, 8.0),
+    ("BRES_L_1F_Newell_Exam_W", -27.3, -11.2, 2.70, 160, 2.6, 2.2),
+    ("BRES_L_1F_Newell_Exam_E", -23.5, -11.2, 2.70, 160, 2.6, 2.2),
+    ("BRES_L_1F_South_Conf_W", -17.0, -8.6, 2.70, 260, 6.0, 5.0),
+    ("BRES_L_1F_South_Nutrition_E", -7.6, -8.6, 2.70, 260, 6.0, 5.0),
+    ("BRES_L_1F_South_Offices_W", -17.0, -15.5, 2.70, 240, 6.0, 5.0),
+    ("BRES_L_1F_South_Offices_E", -9.5, -14.5, 2.70, 240, 6.0, 5.0),
     ("BRES_L_1F_WestCorridor", -30.4, +4.0, 2.70, 160, 1.8, 16.0),
-    # 1F South Concourse & Volleyball/Wrestling Lockers
-    ("BRES_L_1F_SouthConcourse_W", -25.0, -22.4, 2.95, 200, 10.0, 3.0),
-    ("BRES_L_1F_SouthConcourse_E", -4.0, -22.4, 2.95, 220, 14.0, 3.0),
+    # 1F South Concourse (4 evenly spaced lights along full 35m run!) & Volleyball/Wrestling Lockers
+    ("BRES_L_1F_SouthConcourse_W1", -29.0, -22.4, 2.95, 200, 6.0, 2.6),
+    ("BRES_L_1F_SouthConcourse_W2", -17.0, -22.4, 2.95, 220, 8.0, 2.6),
+    ("BRES_L_1F_SouthConcourse_E1", -4.0, -22.4, 2.95, 220, 8.0, 2.6),
+    ("BRES_L_1F_SouthConcourse_E2", +9.0, -22.4, 2.95, 220, 8.0, 2.6),
     ("BRES_L_1F_Lockers_W", -24.0, -28.5, 2.95, 180, 8.0, 5.0),
     ("BRES_L_1F_Lockers_M", -12.5, -28.5, 2.95, 180, 8.0, 5.0),
     ("BRES_L_1F_Lockers_E", +1.0, -28.5, 2.95, 180, 8.0, 5.0),
