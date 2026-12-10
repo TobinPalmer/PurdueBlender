@@ -1,0 +1,172 @@
+{
+  "building_id": "rawls_hall",
+  "building_name": "Jerry S. Rawls Hall (RAWL, Mitchell E. Daniels, Jr. School of Business, 100 S. Grant St.)",
+  "rank": 88,
+  "revision": "r01",
+  "reviewer": "verifier-4",
+  "reviewed_at_utc": "2026-12-10T04:25:00Z",
+  "review_mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/rawls_hall.blend",
+  "asset_sha256": "3000e24a43557e2184cbe7356f139c26034d92ea29713b18592bd8dc7f55417e",
+  "asset_bytes": 3266785,
+  "score": 7.5,
+  "exterior_score": 8.65,
+  "interior_score": 7.5,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "massing_silhouette_and_footprint": 9.5,
+    "materials_and_color_fidelity": 8.5,
+    "fenestration_and_architectural_detail": 8.0,
+    "roof_and_mechanical_accuracy": 9.0,
+    "site_context_and_signage": 8.5,
+    "interior_spatial_program_and_layout": 7.25,
+    "interior_materials_lighting_and_furnishings": 7.75,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 7.5,
+    "accepted": false,
+    "spaces_verified": [
+      "4-Story Barrel-Vaulted Central Atrium & Mezzanines (int_01, int_02)",
+      "L1 State St. Commons & Boiler Coffee Bar (int_03)",
+      "L1 Room 1086 Tiered Case-Study Auditorium (int_04)",
+      "L1 SW Daniels Career & Advising Center (int_05)",
+      "L2 Finance & Markets Trading Lab (int_06)",
+      "L3 Graduate MBA Seminar Room (int_07)",
+      "L3 Faculty Office Suite (int_08)",
+      "L4 NW Dean's Executive Boardroom (int_09)",
+      "L4 Krannert Building Skywalk Gallery (int_10)",
+      "L1 & L2 Stacked Subway-Tiled ADA Restrooms (int_11, int_12)",
+      "L1, L2 & L4 Floorplan Cutaways (cut_01, cut_02, cut_03)"
+    ]
+  },
+  "gates": {
+    "sha256_matches_disk": true,
+    "renders_postdate_blend": true,
+    "stale_render_count": 0,
+    "min_render_dt_sec": 52.2,
+    "max_render_dt_sec": 1319.33,
+    "manifest_scene_collection_root_exact": true,
+    "stray_objects_zero": true,
+    "unparented_objects_zero": true,
+    "leaked_cameras_zero": true,
+    "leaked_fonts_zero": true,
+    "external_libraries_zero": true,
+    "unpacked_images_zero": true,
+    "non_rgba_images_zero": true,
+    "packed_images_count": 18,
+    "bad_visible_lights_zero": true,
+    "native_area_lights_count": 16,
+    "neighbor_collisions_zero": true,
+    "krannert_clearance_m": 0.03,
+    "wood_st_garage_clearance_m": 6.464,
+    "sat_bvh_overlaps": 0,
+    "blocked_exterior_glazing_35cm": 0,
+    "blocked_exterior_glazing_45cm": 0,
+    "total_glazing_panes": 103,
+    "nan_verts": 0,
+    "technical_gates_pass": true,
+    "visual_fidelity_10_of_10": false
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "views": [
+        "ext_04_ne_loggia_sheetz.png",
+        "ext_05_east_sheetz_bikes.png",
+        "ext_06_se_diagonal_courtyard.png",
+        "ext_07_sw_loggia_skywalk.png",
+        "ext_08_west_grant_skywalk.png",
+        "ext_10_aerial_se_vault.png"
+      ],
+      "summary": "SE diagonal courtyard wall missing its 3 stories of paired windows; NE, East, and SW tan-brick facades missing horizontal dark pinstripes, recessed vertical corner window slot, and South granite plinth.",
+      "details": [
+        "Compare ext_06_se_diagonal_courtyard.png and ext_10 to gsv_up_07_se_courtyard_2017-09.jpg: the real SE diagonal courtyard facade has 3 upper stories (L2–L4) of paired rectangular windows above the trees rather than a 100% solid windowless wall. Add these recessed paired courtyard windows cleanly with unobstructed glazing.",
+        "Compare ext_04, ext_05, ext_07, and ext_08 to gsv_up_04..08: extend the signature dark-charcoal horizontal brick pinstripes consistently across the NE/East wing, SW wing West & South faces, and East return wall (currently omitted on those faces).",
+        "Add the 4-story recessed vertical glass window column with horizontal sunshade fins in the West-tower/SW-wing inside corner (gsv_up_05, gsv_up_06), wrap the dark honed-granite plinth continuously along the South face of the SW wing (ext_07, ext_10), and add the subtle recessed South-face windows on the SW wing (gsv_up_06 right)."
+      ]
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_01_nw_hero_state_grant.png",
+        "ext_04_ne_loggia_sheetz.png",
+        "ext_05_east_sheetz_bikes.png",
+        "ext_07_sw_loggia_skywalk.png",
+        "ext_09_aerial_nw_vault.png",
+        "ext_10_aerial_se_vault.png",
+        "ext_11_top_ortho.png"
+      ],
+      "summary": "Blank SW loggia back wall & missing courtyard tables/planters, simplified East Sheetz window rhythm, and bare flat white roof decks.",
+      "details": [
+        "In ext_07 and ext_08, glaze the ground-floor SW loggia back wall (matching the storefront windows visible under the 3-bay loggia in gsv_up_06) and add the outdoor courtyard benches/picnic tables and low planter bed.",
+        "In ext_05 (vs gsv_up_04 and gsv_up_08), refine the Sheetz St. East wing fenestration to capture the authentic wide/narrow window bay rhythm and wrap the dark granite base cleanly.",
+        "Add subtle rooftop mechanical screens, exhaust vents, and parapet flashing to the completely bare flat white roofs (ext_09..11, matching esri_z20_rawls_raw.jpg), and consider adding the subtle projecting corner bay glazing on the NW State St. limestone pier (gsv_up_01)."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_01_atrium_hero_east.png",
+        "int_02_atrium_mezzanine_lookdown.png",
+        "int_07_l3_mba_seminar.png",
+        "int_08_l3_faculty_suite.png",
+        "int_09_l4_deans_boardroom.png",
+        "int_10_l4_krannert_skywalk.png",
+        "cut_01_l1_plan.png",
+        "cut_02_l2_plan.png",
+        "cut_03_l4_plan.png"
+      ],
+      "summary": "Atrium grand stair terminates on a floating mid-air landing disconnected from the L2 mezzanine; raw exterior brick & ashlar limestone exposed indoors; vast empty unpartitioned upper floorplates.",
+      "details": [
+        "CRITICAL: In int_01 (right) and int_02 (bottom-right), the monumental atrium grand staircase climbs to a small floating cantilevered landing touching a column that is COMPLETELY DISCONNECTED from the L2 mezzanine walkway with its guardrail ending in mid-air. Tie the stair landing structurally and continuously into the L2 mezzanine deck (with a clean balustrade opening), and include vertical stair circulation linking all 4 levels in cut_01..03.",
+        "CRITICAL: Raw exterior tan brick is visibly exposed indoors along the South/East atrium balconies (int_01, int_02), above the Dean's Boardroom partition (int_09), and around the Skywalk portal jambs/header (int_10), while raw exterior ashlar limestone blocks show indoors on the window walls of L3 MBA Seminar (int_07) and L3 Faculty Suite (int_08). Add continuous interior drywall linings, clean painted window reveals, and baseboards across all rooms.",
+        "Enrich the huge empty sterile gray floor zones across cut_01..03 and int_02 (left mezzanine): add interior room partitions/corridors, mezzanine study seating pods/benches, wall art/wayfinding, and ceiling lighting fixtures so upper floors feel like an active business school rather than isolated tables in vast blank gray voids."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_03_state_st_commons_cafe.png",
+        "int_04_room1086_auditorium.png",
+        "int_06_l2_trading_lab.png",
+        "int_09_l4_deans_boardroom.png"
+      ],
+      "summary": "Clipped LED ticker text in Trading Lab, blank white rectangular block nameplates & flat-box podium in Room 1086, sparse Boiler Coffee Bar props, and bare Dean's Boardroom table.",
+      "details": [
+        "In int_06_l2_trading_lab.png, add right-side margin to the PURDUE TRADING LAB LED ticker texture so 'NVDA 138.6' is not clipped at the right bezel; add keyboards/mice on the trading desks and vary the candlestick/market screens slightly across monitors.",
+        "In int_04_room1086_auditorium.png, replace the blank solid white rectangular blocks on the mahogany desk tiers with angled folded tent nameplates (with printed student names/Purdue branding) or slim laptops/notebooks, and upgrade the flat-box podium into an angled-top executive lectern with book lip, front paneling, and gooseneck microphone.",
+        "In int_03_state_st_commons_cafe.png, dress the Boiler Coffee Bar counter (articulated espresso machine w/ portafilters/cup warmer, visible croissants/muffins inside the glass pastry case, condiment bar, menu stand) and add richer seating/tables + warm rugs/lighting across the barren foreground commons.",
+        "In int_09_l4_deans_boardroom.png, dress the bare 12-seat walnut/Old Gold table (conference speakerphone, water carafe/glasses, executive leather folios/laptops, suspended architectural linear pendant) and extend the partition wall cleanly to the ceiling/soffit."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "views": [
+        "int_05_career_center_sw.png",
+        "int_08_l3_faculty_suite.png",
+        "int_10_l4_krannert_skywalk.png",
+        "int_11_restroom_l1_ada.png",
+        "int_12_restroom_l2_ada.png"
+      ],
+      "summary": "Sparse barren Career Center & Faculty Suite (missing visible bookcase & visible ceiling/floor polygon seams), near-identical restroom views with cropped toilet & empty back wall, and blank foreground Skywalk entry walls.",
+      "details": [
+        "In int_05_career_center_sw.png, add a reception chair, monitor UI graphic/keyboard, visitor sofa/armchairs + coffee table props, branching potted indoor plant, framed art/credentials on the blank side walls, and continuous baseboards.",
+        "In int_08_l3_faculty_suite.png, place a stocked walnut bookcase in view, dress the desk with keyboard/mouse/books/folios, add a high-back desk chair and side wall shelving/art, and eliminate the thin dark polygon seam lines visible across the ceiling and floor.",
+        "In int_11_restroom_l1_ada.png and int_12_restroom_l2_ada.png, tighten proportions or add a second stall/baby-changing station so the back wall isn't a vast empty tile expanse, reframe so the ADA toilet + flushometer + grab bars are completely inside the frame (not cropped on the far right), and vary the L2 view/angle so int_11 and int_12 are distinct.",
+        "In int_10_l4_krannert_skywalk.png, add clean metal/drywall portal jamb trim covering the raw brick edge and add baseboards/wayfinding trim on the two large blank foreground walls."
+      ]
+    }
+  ]
+}
