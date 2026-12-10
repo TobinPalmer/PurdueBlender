@@ -1,0 +1,238 @@
+{
+  "asset_id": "massing_fairway_cooperative_2101b77",
+  "revision": "revision_r02",
+  "blend_sha256": "fcda1194f84329b21352c17adf5c65e332aad5a713274c0400fa0f0e361951f2",
+  "blend_bytes": 1827449,
+  "stale": 0,
+  "renders": [
+    {
+      "file": "r02_ext_01_sw_hero.png",
+      "sec": 8.77,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_02_se_gazebo.png",
+      "sec": 6.05,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_03_nw_walkout_chimney.png",
+      "sec": 6.4,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_04_ne_roof_well_byx.png",
+      "sec": 6.29,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_05_aerial_sw.png",
+      "sec": 6.42,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_06_oculus_porch_flag.png",
+      "sec": 7.22,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_07_chimney_crest_close.png",
+      "sec": 6.07,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_ext_08_flag_pediment_close.png",
+      "sec": 7.39,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_01_l0_banquet.png",
+      "sec": 12.3,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_02_l0_kitchen_shaker.png",
+      "sec": 17.72,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 36
+    },
+    {
+      "file": "r02_int_03_l0_kitchen_island.png",
+      "sec": 17.54,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 36
+    },
+    {
+      "file": "r02_int_04_l0_laundry_unblocked.png",
+      "sec": 13.9,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_05_l0_lounge_elevator.png",
+      "sec": 13.18,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_06_l1_living_fireplace.png",
+      "sec": 14.51,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 36
+    },
+    {
+      "file": "r02_int_07_l1_sleeping_dorm.png",
+      "sec": 17.57,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_08_l1_bath_unblocked.png",
+      "sec": 25.31,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 36
+    },
+    {
+      "file": "r02_int_09_l1_study_clear_win.png",
+      "sec": 17.86,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 28
+    },
+    {
+      "file": "r02_int_10_l1_corridor_elevator.png",
+      "sec": 19.66,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_11_west_stair_headroom.png",
+      "sec": 14.9,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_int_12_l2_lounge_reading.png",
+      "sec": 19.46,
+      "res": [
+        1024,
+        640
+      ],
+      "samples": 32
+    },
+    {
+      "file": "r02_cut_01_l0_plan.png",
+      "sec": 9.79,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 48
+    },
+    {
+      "file": "r02_cut_02_l1_plan.png",
+      "sec": 15.24,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 48
+    },
+    {
+      "file": "r02_cut_03_l2_plan.png",
+      "sec": 15.49,
+      "res": [
+        1280,
+        720
+      ],
+      "samples": 48
+    }
+  ],
+  "audit_summary": {
+    "sat_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "inverted_shells": 0,
+    "floating_gt_18mm_count": 0,
+    "blocked_glazing_structural_count": 0,
+    "window_blocked_by_furniture_count": 0,
+    "sky_leaks_count": 0,
+    "mirrored_tex_panels_count": 0,
+    "neg_uv_visible_count": 8079,
+    "flat_2node_shaders_count": 0,
+    "images_packed": "11/11",
+    "visible_lights_count": 0
+  }
+}
