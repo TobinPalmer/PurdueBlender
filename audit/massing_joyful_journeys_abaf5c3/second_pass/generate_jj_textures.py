@@ -99,8 +99,8 @@ def make_oma_poster():
     for i, c in enumerate(cols):
         cx = 260 + i * 240
         d.ellipse((cx-58, 95, cx+58, 211), fill=c)
-    d.text((W//2, 340), "OPENING MINDS THROUGH ART", fill=(46, 78, 62, 255), font=fnt(F_BOLD, 74), anchor="mm")
-    d.text((W//2, 465), "EVENING OF THE ARTS  •  PARTICIPANT GALLERY", fill=(168, 64, 52, 255), font=fnt(F_SANS, 46), anchor="mm")
+    d.text((W//2, 340), "OPENING MINDS THROUGH ART", fill=(46, 78, 62, 255), font=fnt(F_BOLD, 56), anchor="mm")
+    d.text((W//2, 465), "EVENING OF THE ARTS  •  PARTICIPANT GALLERY", fill=(168, 64, 52, 255), font=fnt(F_SANS, 42), anchor="mm")
     d.text((W//2, 590), "WATERCOLOR  •  COLLAGE  •  ACRYLICS  •  CRAFTS", fill=(78, 84, 80, 255), font=fnt(F_REG, 40), anchor="mm")
     d.text((W//2, 695), "IN PARTNERSHIP WITH PURDUE UNIVERSITY INTERNS", fill=(62, 102, 142, 255), font=fnt(F_SANS, 36), anchor="mm")
     save_2x(im, "tex_jj_oma_poster.png")
@@ -225,6 +225,64 @@ def make_care_monitor():
         d.text((85, 465 + i*62), nt, fill=(45, 52, 48, 255), font=fnt(F_REG, 30), anchor="lm")
     save_2x(im, "tex_jj_care_monitor.png")
 
+# 13. tex_jj_us_flag.png — Crisp 50-Star, 13-Stripe American Flag (EXT-R1-1)
+def make_us_flag():
+    W, H = 1140, 600
+    im = Image.new("RGBA", (W, H), (250, 248, 244, 255))
+    d = ImageDraw.Draw(im)
+    sh = H / 13.0
+    for i in range(13):
+        if i % 2 == 0:
+            d.rectangle((0, int(i * sh), W, int((i + 1) * sh)), fill=(178, 34, 52, 255))
+    cw, ch = int(W * 0.40), int(sh * 7)
+    d.rectangle((0, 0, cw, ch), fill=(30, 52, 108, 255))
+    for r in range(9):
+        cols = 6 if r % 2 == 0 else 5
+        cy = int((r + 1) * ch / 10.0)
+        for c in range(cols):
+            cx = int(((c + 0.5) if cols == 6 else (c + 1.0)) * cw / 6.0)
+            pts = []
+            for k in range(10):
+                rad = 11 if k % 2 == 0 else 4.5
+                ang = -math.pi * 0.5 + k * math.pi / 5.0
+                pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
+            d.polygon(pts, fill=(255, 255, 255, 255))
+    save_2x(im, "tex_jj_us_flag.png")
+
+# 14. tex_jj_art_garden.png — Unique 4th OMA Watercolor Botanical Tulip & Iris Garden (INT-R1-3)
+def make_art_garden():
+    W, H = 960, 760
+    im = Image.new("RGBA", (W, H), (234, 245, 238, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 490, W, H), fill=(116, 166, 98, 255))
+    d.ellipse((700, 50, 860, 210), fill=(250, 224, 120, 255))
+    stems = [(180, 320, (218, 86, 104)), (320, 260, (148, 88, 178)), (470, 290, (238, 162, 54)),
+             (620, 250, (214, 92, 134)), (760, 330, (92, 136, 206))]
+    for sx, sy, col in stems:
+        d.line((sx, sy + 45, sx, 640), fill=(58, 118, 62, 255), width=16)
+        d.polygon([(sx, 540), (sx - 55, 450), (sx - 12, 480)], fill=(74, 142, 76, 255))
+        d.polygon([(sx, 570), (sx + 58, 475), (sx + 14, 505)], fill=(74, 142, 76, 255))
+        d.ellipse((sx - 52, sy - 42, sx + 52, sy + 52), fill=col)
+        d.ellipse((sx - 24, sy - 58, sx + 24, sy + 18), fill=(min(255, col[0]+24), min(255, col[1]+24), min(255, col[2]+24), 255))
+    save_2x(im, "tex_jj_art_garden.png")
+
+# 15. tex_jj_art_wabash.png — Unique 5th Artwork: Golden-Hour Wabash River & Autumn Trees for 2F Suite (INT-R1-3)
+def make_art_wabash():
+    W, H = 960, 960
+    im = Image.new("RGBA", (W, H), (242, 212, 164, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 380), fill=(238, 196, 138, 255))
+    d.ellipse((360, 190, 580, 410), fill=(252, 232, 152, 255))
+    d.rectangle((0, 460, W, H), fill=(76, 122, 156, 255))
+    d.polygon([(0, 460), (340, 390), (620, 440), (W, 380), (W, 490), (0, 490)], fill=(86, 112, 72, 255))
+    for tx, ty, tr, tc in [(140, 360, 95, (198, 92, 48)), (260, 390, 80, (224, 152, 54)),
+                           (740, 350, 105, (186, 78, 46)), (850, 385, 85, (218, 142, 50))]:
+        d.ellipse((tx - tr, ty - tr, tx + tr, ty + tr), fill=tc)
+    for k in range(6):
+        ry = 530 + k * 65
+        d.line((280 + k*20, ry, 660 - k*20, ry), fill=(248, 220, 148, 255), width=12)
+    save_2x(im, "tex_jj_art_wabash.png")
+
 if __name__ == "__main__":
     make_monument()
     make_addr600()
@@ -238,4 +296,7 @@ if __name__ == "__main__":
     make_bingo()
     make_nurse_sign()
     make_care_monitor()
-    print("ALL 12 JOYFUL JOURNEY TEXTURES GENERATED!")
+    make_us_flag()
+    make_art_garden()
+    make_art_wabash()
+    print("ALL 15 JOYFUL JOURNEY TEXTURES GENERATED!")

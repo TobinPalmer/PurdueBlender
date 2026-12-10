@@ -57,6 +57,20 @@ def build_floor2_suite(mb_f2, mb_roof):
         mb_roof.add_cyl(lu, lv, 0.22, zc - 0.03, zc, "JJ_Brass", segs=12)
         mb_roof.add_cyl(lu, lv, 0.18, zc - 0.04, zc - 0.03, "JJ_LightEmit", segs=12)
 
+    # Continuous White Baseboards around 2F perimeter (0 SAT, clear of bookcase & nursing cabinet!)
+    mb_f2.add_box(U_CE + TW + tl + 0.002, U_E - TW - tl - 0.002, V_ES + TW + tl + 0.002, V_ES + TW + tl + 0.024, z0, z0 + 0.11, "JJ_WhiteTrim")
+    mb_f2.add_box(U_E - TW - tl - 0.024, U_E - TW - tl - 0.002, V_ES + TW + tl + 0.026, 0.94, z0, z0 + 0.11, "JJ_WhiteTrim")
+    mb_f2.add_box(U_E - TW - tl - 0.024, U_E - TW - tl - 0.002, 2.86, V_CN - TW - tl - 0.026, z0, z0 + 0.11, "JJ_WhiteTrim")
+    mb_f2.add_box(15.26, U_E - TW - tl - 0.002, V_CN - TW - tl - 0.024, V_CN - TW - tl - 0.002, z0, z0 + 0.11, "JJ_WhiteTrim")
+    mb_f2.add_box(U_CE + TW + tl + 0.002, U_CE + TW + tl + 0.024, -3.38, V_CN - TW - tl - 0.026, z0, z0 + 0.11, "JJ_WhiteTrim")
+    mb_f2.add_box(U_CE + TW + tl + 0.002, 10.58, V_CN - TW - tl - 0.024, V_CN - TW - tl - 0.002, z0, z0 + 0.11, "JJ_WhiteTrim")
+
+    # Stairwell Opening White Drywall Rim Fascia sealing all 4 joist edges (Z = 2.98..3.195, INT-R1-2!)
+    mb_f2.add_box(10.60, 15.20, 3.165, 3.195, 2.98, z0 - 0.002, "JJ_Drywall")
+    mb_f2.add_box(10.60, 15.20, V_CN - TW - tl - 0.025, V_CN - TW - tl - 0.002, 2.98, z0 - 0.002, "JJ_Drywall")
+    mb_f2.add_box(10.585, 10.615, 3.20, V_CN - TW - tl - 0.03, 2.98, z0 - 0.002, "JJ_Drywall")
+    mb_f2.add_box(15.185, 15.215, 3.20, V_CN - TW - tl - 0.03, 2.98, z0 - 0.002, "JJ_Drywall")
+
     # 3. 2F STAIRWELL GUARDRAIL BALUSTRADE (leaving U=9.8..10.8 open for stair egress!)
     mb_f2.add_box(10.60, 15.20, 3.04, 3.16, z0 + 0.96, z0 + 1.03, "JJ_Walnut")
     for pu in (10.66, 12.90, 15.14):
@@ -71,16 +85,26 @@ def build_floor2_suite(mb_f2, mb_roof):
 
     # 4. EXECUTIVE DIRECTOR & CARE-TEAM NURSING OFFICE + FAMILY CONSULTATION SUITE!
     add_framed_art(mb_f2, "+u", U_CE + TW + tl, -1.60, z0 + 1.72, 1.85, 0.90, "JJ_Tex_NurseSign", "JJ_OakWood")
-    add_framed_art(mb_f2, "+u", U_CE + TW + tl, 1.40, z0 + 1.72, 1.25, 1.25, "JJ_Tex_ArtAbstract", "JJ_OakWood")
-    # Executive Oak Desk facing South-East w/ Grounded Care-Portal Monitor & 5-Star Swivel Chair!
-    mb_f2.add_box(11.40, 13.60, -2.10, -1.10, z0, z0 + 0.74, "JJ_Walnut")
+    add_framed_art(mb_f2, "+u", U_CE + TW + tl, 1.40, z0 + 1.72, 1.25, 1.25, "JJ_Tex_ArtWabash", "JJ_OakWood")  # Unique 5th artwork!
+    # Articulated Executive Oak Desk w/ Toe-Kick, 3 Recessed Walnut Front Panels, Leather Blotter, Brass Desk Lamp & Care-Portal Monitor!
+    mb_f2.add_box(11.46, 13.54, -2.04, -1.16, z0, z0 + 0.08, "JJ_DarkBronze")          # Recessed toe-kick
+    mb_f2.add_box(11.40, 13.60, -2.10, -1.10, z0 + 0.08, z0 + 0.74, "JJ_Walnut")
+    for pk in range(3):
+        pu0 = 11.48 + pk * 0.69
+        mb_f2.add_box(pu0, pu0 + 0.62, -2.122, -2.102, z0 + 0.14, z0 + 0.68, "JJ_OakWood")  # South recessed panels
+        mb_f2.add_box(pu0, pu0 + 0.62, -1.098, -1.076, z0 + 0.14, z0 + 0.68, "JJ_OakWood")  # North front panels
     mb_f2.add_box(11.34, 13.66, -2.16, -1.04, z0 + 0.742, z0 + 0.79, "JJ_OakWood")
+    mb_f2.add_box(12.10, 12.90, -1.48, -1.08, z0 + 0.792, z0 + 0.802, "JJ_Leather")         # Leather blotter pad
+    # Warm Brass Banker's Desk Lamp on East corner of Executive Desk
+    mb_f2.add_cyl(13.32, -1.78, 0.09, z0 + 0.792, z0 + 0.82, "JJ_Brass", segs=16)
+    mb_f2.add_cyl(13.32, -1.78, 0.018, z0 + 0.822, z0 + 1.14, "JJ_Brass", segs=10)
+    mb_f2.add_lathe(13.32, -1.78, [(z0 + 1.10, 0.16), (z0 + 1.24, 0.09)], "JJ_SofaSage", segs=20, smooth=True)
     # Grounded Care-Portal Monitor + Keyboard
-    mb_f2.add_box(12.35, 12.65, -1.65, -1.45, z0 + 0.792, z0 + 0.81, "JJ_DarkBronze")
+    mb_f2.add_box(12.35, 12.65, -1.65, -1.482, z0 + 0.792, z0 + 0.81, "JJ_DarkBronze")
     mb_f2.add_box(12.47, 12.53, -1.58, -1.52, z0 + 0.812, z0 + 0.92, "JJ_DarkBronze")
     mb_f2.add_box(12.16, 12.84, -1.58, -1.53, z0 + 0.922, z0 + 1.32, "JJ_DarkBronze")
     mb_f2.add_quad((12.82, -1.525, z0 + 0.94), (12.18, -1.525, z0 + 0.94), (12.18, -1.525, z0 + 1.30), (12.82, -1.525, z0 + 1.30), "JJ_Tex_CareMonitor")
-    mb_f2.add_box(12.28, 12.72, -1.32, -1.16, z0 + 0.792, z0 + 0.81, "JJ_DarkBronze")
+    mb_f2.add_box(12.28, 12.72, -1.32, -1.16, z0 + 0.804, z0 + 0.822, "JJ_DarkBronze")
     _add_swivel_chair(mb_f2, 12.50, -0.45, z0, facing="-v", mat="JJ_SofaSage")
     # Family Consultation Armchairs & Round Oak Side Table (South-East bay overlooking Salisbury & Lindberg!)
     mb_f2.add_box(11.00, 16.80, -5.60, -2.60, z0 + 0.002, z0 + 0.015, "JJ_RugBorder")

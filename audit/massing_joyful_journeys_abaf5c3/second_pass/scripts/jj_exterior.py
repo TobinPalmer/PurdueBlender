@@ -312,15 +312,13 @@ def build_exterior_shell(mb):
     mb.add_box(1.30, 4.50, 7.70, 8.50, 0.622, 0.66, "JJ_Mulch")
     mb.add_box(6.20, 8.20, 7.80, 8.35, 0.44, 0.50, "JJ_OakWood")
     for bu in (6.40, 8.00): mb.add_box(bu - 0.05, bu + 0.05, 7.85, 8.30, 0.065, 0.435, "JJ_DarkBronze")
-    # NE Lawn Silver American Flagpole w/ Striped US Flag & Blue Canton (sv_04! 0 SAT!)
-    mb.add_cyl(14.2, 6.5, 0.048, 0.0, 6.20, "JJ_Chrome", segs=10)
-    mb.add_cyl(14.2, 6.5, 0.08, 6.20, 6.34, "JJ_Brass", segs=10)
-    mb.add_box(14.26, 14.84, 6.48, 6.52, 5.66, 6.12, "JJ_FlagBlue")
-    for st_i in range(13):
-        z_a = 5.25 + st_i * (0.87 / 13.0)
-        z_b = 5.25 + (st_i + 1) * (0.87 / 13.0) - 0.002
-        u_start = 14.845 if z_a >= 5.64 else 14.26
-        mb.add_box(u_start, 15.66, 6.48, 6.52, z_a, z_b, "JJ_FlagRed" if st_i % 2 == 0 else "JJ_WhiteTrim")
+    # NE Lawn Silver American Flagpole shifted NE clear of North windows (U=16.6, V=6.55 -> NeighborClear!) w/ 50-Star US Flag!
+    mb.add_cyl(16.6, 6.55, 0.048, 0.0, 6.20, "JJ_Chrome", segs=12)
+    mb.add_cyl(16.6, 6.55, 0.08, 6.20, 6.34, "JJ_Brass", segs=12)
+    mb.add_quad((16.66, 6.54, 5.26), (18.14, 6.54, 5.26), (18.14, 6.54, 6.10), (16.66, 6.54, 6.10), "JJ_Tex_USFlag",
+                uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
+    mb.add_quad((18.14, 6.56, 5.26), (16.66, 6.56, 5.26), (16.66, 6.56, 6.10), (18.14, 6.56, 6.10), "JJ_Tex_USFlag",
+                uvs=[(1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0)])
     # SE Corner Signage: Black twin-post "600 LINDBERG RD" + Cream/Green "Joyful Journey" Monument Sign (sv_05!)
     # 1. "600" Address Sign at (U=19.8, V=-12.8)
     for pu in (19.35, 20.25): mb.add_cyl(pu, -12.8, 0.032, 0.0, 1.85, "JJ_DarkBronze", segs=8)
@@ -349,21 +347,37 @@ def build_roofs_and_cupola(mb_roof):
     """Build ALL weathered brown-gray hipped & gabled roofs, white wall-dormers & signature white rooftop cupola (sv_01/02/05!)."""
     # 1. East 2-Story Hipped Roof (U=9.45..17.98, V=-6.40..5.85, eave=5.95 -> peak=7.95m!)
     _add_hip_roof(mb_roof, U_CE, U_E, V_ES, V_CN, Z_EAVE2 + 0.01, Z_PEAK2, ov=0.45)
-    # Decorative White Gable Wall-Dormer Accents on BOTH South & East 2F Eaves (sv_02, sv_04, sv_05!)
+    # South 2F White Gable Wall-Dormer w/ Crisp White Raking Fascia & Square Louvered Attic Vent (sv_05!)
     _add_gable_tri_v(mb_roof, 12.60, 14.80, V_ES - 0.35, V_ES + 0.15, Z_EAVE2 + 0.02, Z_EAVE2 + 1.02, "JJ_WhiteTrim")
-    _add_gable_roof_v(mb_roof, 12.50, 14.90, V_ES - 0.40, V_ES + 0.85, Z_EAVE2 + 0.02, Z_EAVE2 + 1.08, ov=0.14)
-    # East 2F Wall-Dormer facing Salisbury St (sv_02, sv_04!)
+    _add_gable_roof_v(mb_roof, 12.50, 14.90, V_ES - 0.40, V_ES + 0.85, Z_EAVE2 + 0.02, Z_EAVE2 + 1.10, ov=0.14)
+    mb_roof.add_box(13.45, 13.95, V_ES - 0.39, V_ES - 0.355, Z_EAVE2 + 0.16, Z_EAVE2 + 0.62, "JJ_WhiteTrim")
+    for dl_i in range(4):
+        dz = Z_EAVE2 + 0.21 + dl_i * 0.10
+        mb_roof.add_box(13.50, 13.90, V_ES - 0.405, V_ES - 0.392, dz, dz + 0.04, "JJ_DarkBronze")
+    # East 2F White Gable Wall-Dormer facing Salisbury St w/ Crisp White Raking Fascia & Square Louver Vent (sv_02, sv_04!)
     vm_e = -0.30
-    mb_roof.add_poly([(U_E + 0.35, vm_e - 1.05, Z_EAVE2 + 0.02), (U_E + 0.35, vm_e + 1.05, Z_EAVE2 + 0.02), (U_E + 0.35, vm_e, Z_EAVE2 + 1.02)], "JJ_WhiteTrim")
-    mb_roof.add_quad((U_E + 0.42, vm_e - 1.15, Z_EAVE2 + 0.02), (U_E - 0.80, vm_e - 1.15, Z_EAVE2 + 0.02),
-                     (U_E - 0.80, vm_e, Z_EAVE2 + 1.08), (U_E + 0.42, vm_e, Z_EAVE2 + 1.08), "JJ_Shingles")
-    mb_roof.add_quad((U_E - 0.80, vm_e + 1.15, Z_EAVE2 + 0.02), (U_E + 0.42, vm_e + 1.15, Z_EAVE2 + 0.02),
-                     (U_E + 0.42, vm_e, Z_EAVE2 + 1.08), (U_E - 0.80, vm_e, Z_EAVE2 + 1.08), "JJ_Shingles")
+    ze_d = Z_EAVE2 + 0.02
+    zp_d = Z_EAVE2 + 1.08
+    mb_roof.add_poly([(U_E + 0.36, vm_e - 1.05, ze_d), (U_E + 0.36, vm_e + 1.05, ze_d), (U_E + 0.36, vm_e, zp_d - 0.05)], "JJ_WhiteTrim")
+    # Crisp white raking fascia trim framing East dormer gable V (replaces dark edge outline!)
+    mb_roof.add_quad((U_E + 0.44, vm_e - 1.15, ze_d - 0.09), (U_E + 0.44, vm_e, zp_d - 0.09),
+                     (U_E + 0.44, vm_e, zp_d + 0.01), (U_E + 0.44, vm_e - 1.15, ze_d + 0.01), "JJ_WhiteTrim")
+    mb_roof.add_quad((U_E + 0.44, vm_e, zp_d - 0.09), (U_E + 0.44, vm_e + 1.15, ze_d - 0.09),
+                     (U_E + 0.44, vm_e + 1.15, ze_d + 0.01), (U_E + 0.44, vm_e, zp_d + 0.01), "JJ_WhiteTrim")
+    mb_roof.add_quad((U_E + 0.44, vm_e - 1.15, ze_d + 0.01), (U_E - 0.80, vm_e - 1.15, ze_d + 0.01),
+                     (U_E - 0.80, vm_e, zp_d + 0.01), (U_E + 0.44, vm_e, zp_d + 0.01), "JJ_Shingles")
+    mb_roof.add_quad((U_E - 0.80, vm_e + 1.15, ze_d + 0.01), (U_E + 0.44, vm_e + 1.15, ze_d + 0.01),
+                     (U_E + 0.44, vm_e, zp_d + 0.01), (U_E - 0.80, vm_e, zp_d + 0.01), "JJ_Shingles")
+    # Centered white square louvered attic vent on East 2F wall-dormer (sv_02!)
+    mb_roof.add_box(U_E + 0.365, U_E + 0.40, vm_e - 0.24, vm_e + 0.24, ze_d + 0.14, ze_d + 0.58, "JJ_WhiteTrim")
+    for dl_i in range(4):
+        dz = ze_d + 0.19 + dl_i * 0.095
+        mb_roof.add_box(U_E + 0.402, U_E + 0.415, vm_e - 0.19, vm_e + 0.19, dz, dz + 0.038, "JJ_DarkBronze")
 
     # 2. Center 1-Story Main Hipped Roof (U=-7.92..9.45, V=-8.75..5.85, eave=3.10 -> ridge=5.55m!)
     _add_hip_roof(mb_roof, U_CW, U_CE, V_CS, V_CN, Z_EAVE1 + 0.01, 5.55, ov=0.40)
-    # Projecting Stone Front Gable Roof (U=-7.92..-1.20, V=-8.75..-2.0, peak=5.05m, sv_01!)
-    _add_gable_roof_v(mb_roof, U_CW, -1.20, V_CS, -2.0, Z_EAVE1 + 0.02, 5.05, ov=0.32)
+    # Projecting Stone Front Gable Roof seated cleanly inside main hip roof (peak=4.78m, vb=-3.60 -> ZERO back poke!)
+    _add_gable_roof_v(mb_roof, U_CW, -1.20, V_CS, -3.60, Z_EAVE1 + 0.02, 4.78, ov=0.32)
     # Recessed Front Entrance Porch Dormer Gable w/ White Louvered Square Attic Vent (U=0.10..2.80, sv_01!)
     mb_roof.add_box(0.25, 2.65, V_CS + 0.05, V_CS + 0.35, Z_EAVE1 + 0.02, Z_EAVE1 + 1.05, "JJ_LapSiding")
     mb_roof.add_box(1.12, 1.78, V_CS + 0.01, V_CS + 0.048, Z_EAVE1 + 0.25, Z_EAVE1 + 0.88, "JJ_WhiteTrim")
@@ -371,7 +385,7 @@ def build_roofs_and_cupola(mb_roof):
         lz = Z_EAVE1 + 0.32 + lv_i * 0.11
         mb_roof.add_box(1.19, 1.71, V_CS + 0.001, V_CS + 0.009, lz, lz + 0.04, "JJ_DarkBronze")
     _add_gable_tri_v(mb_roof, 0.25, 2.65, V_CS + 0.05, V_CS + 0.35, Z_EAVE1 + 1.052, Z_EAVE1 + 1.65, "JJ_LapSiding")
-    _add_gable_roof_v(mb_roof, 0.20, 2.70, V_CS - 0.10, -2.50, Z_EAVE1 + 1.05, Z_EAVE1 + 1.72, ov=0.22)
+    _add_gable_roof_v(mb_roof, 0.20, 2.70, V_CS - 0.10, -4.10, Z_EAVE1 + 1.05, Z_EAVE1 + 1.72, ov=0.22)
 
     # 3. SIGNATURE WHITE SQUARE ROOFTOP CUPOLA w/ Concave Dark Bronze Bell Roof & Spire Finial (sv_01, sv_05!)
     cu, cv, zc = 1.45, -1.45, 5.45
@@ -394,7 +408,7 @@ def build_roofs_and_cupola(mb_roof):
         (zc + 1.282, 0.78), (zc + 1.45, 0.52), (zc + 1.68, 0.30), (zc + 1.95, 0.12), (zc + 2.15, 0.04), (zc + 2.48, 0.012)
     ], "JJ_DarkBronze", segs=8)
 
-    # 4. West 1-Story Hipped Wing Roof (U_W..U_CW, V_WS..V_WN) + Taupe Front Gable Roof + North Rear Wing Roof!
+    # 4. West 1-Story Hipped Wing Roof (U_W..U_CW, V_WS..V_WN) + Taupe Front Gable Roof (seated flush inside hip!) + North Rear Wing Roof!
     _add_hip_roof(mb_roof, U_W, U_CW + 0.4, V_WS, V_WN, Z_EAVE1 + 0.01, 5.15, ov=0.40)
-    _add_gable_roof_v(mb_roof, -13.60, U_CW, V_WS, 0.5, Z_EAVE1 + 0.02, 4.82, ov=0.28)
+    _add_gable_roof_v(mb_roof, -13.60, U_CW, V_WS, -1.20, Z_EAVE1 + 0.02, 4.65, ov=0.28)
     _add_hip_roof(mb_roof, U_NW, U_NE, V_WN - 0.4, V_NN, Z_EAVE1 + 0.01, 4.75, ov=0.38)

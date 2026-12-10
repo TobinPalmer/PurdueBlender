@@ -129,19 +129,30 @@ class MeshBuilder:
             self._add_face(list(reversed(r0)), mat_name)
             self._add_face(r1, mat_name)
 
-    def add_lathe(self, cu, cv, profile, mat_name, segs=12):
+    def add_lathe(self, cu, cv, profile, mat_name, segs=12, smooth=False):
         rings = []
         for z, r in profile:
-            rings.append([(cu + r * math.cos(2*math.pi*k/segs), cv + r * math.sin(2*math.pi*k/segs), z) for k in range(segs)])
+            rings.append([self.bm.verts.new(uv_to_world(cu + r * math.cos(2*math.pi*k/segs), cv + r * math.sin(2*math.pi*k/segs), z)) for k in range(segs)])
+        mi = self._mi(mat_name)
         for i in range(len(rings) - 1):
             r0, r1 = rings[i], rings[i + 1]
             for k in range(segs):
                 kn = (k + 1) % segs
-                self._add_face([r0[k], r0[kn], r1[kn], r1[k]], mat_name)
+                try:
+                    f = self.bm.faces.new([r0[k], r0[kn], r1[kn], r1[k]])
+                    f.material_index = mi; f.smooth = smooth
+                except ValueError:
+                    pass
         if profile[0][1] > 1e-4:
-            self._add_face(list(reversed(rings[0])), mat_name)
+            try:
+                f = self.bm.faces.new(list(reversed(rings[0]))); f.material_index = mi; f.smooth = False
+            except ValueError:
+                pass
         if profile[-1][1] > 1e-4:
-            self._add_face(rings[-1], mat_name)
+            try:
+                f = self.bm.faces.new(rings[-1]); f.material_index = mi; f.smooth = False
+            except ValueError:
+                pass
 
     def finalize(self, col, root):
         mesh = bpy.data.meshes.new(self.name)
@@ -329,8 +340,8 @@ def build_materials():
         mats[name] = m
 
     # Exterior Materials matching sv_01..sv_05 & esri_z20!
-    # 1. Rustic Tan/Russet Stacked Indiana Fieldstone (sv_01, sv_02, sv_05!)
-    brick_like("JJ_Fieldstone", (0.48, 0.36, 0.25), (0.31, 0.22, 0.16), (0.58, 0.54, 0.48), scale=1.0, bw=0.38, bh=0.16, msz=0.016, rough=0.86, off=0.45, bump=0.28)
+    # 1. Warm Rustic Brown/Tan/Terracotta Stacked Indiana Fieldstone (sv_01, sv_02, sv_05!)
+    brick_like("JJ_Fieldstone", (0.56, 0.37, 0.22), (0.37, 0.23, 0.14), (0.58, 0.53, 0.46), scale=1.0, bw=0.38, bh=0.16, msz=0.016, rough=0.86, off=0.45, bump=0.28)
     # 2. Warm Taupe-Olive Horizontal Lap Siding (sv_01, sv_02, sv_04, sv_05!)
     brick_like("JJ_LapSiding", (0.34, 0.31, 0.24), (0.30, 0.27, 0.21), (0.18, 0.16, 0.13), scale=1.0, bw=4.5, bh=0.16, msz=0.008, rough=0.68, off=0.0, bump=0.18)
     # 3. Weathered Brown-Gray Architectural Asphalt Shingles (sv_01..05, esri_z20!)
@@ -395,8 +406,11 @@ def build_materials():
     pbr("JJ_LightEmit", (0.99, 0.96, 0.89), rough=0.20, emit=2.8)
     pbr("JJ_PaintBlue", (0.22, 0.48, 0.78), rough=0.50)
     pbr("JJ_PaintYellow", (0.90, 0.72, 0.16), rough=0.50)
+    pbr("JJ_Charcoal", (0.045, 0.042, 0.040), rough=0.88)
+    pbr("JJ_Leather", (0.22, 0.15, 0.10), rough=0.42)
+    pbr("JJ_Stainless", (0.68, 0.70, 0.72), rough=0.22, metal=0.92)
 
-    # All 12 Packed TrueType RGBA Texture Materials
+    # All 15 Packed TrueType RGBA Texture Materials
     tex_defs = [
         ("JJ_Tex_Monument",      "tex_jj_monument.png",      0.0,  0.35),
         ("JJ_Tex_Addr600",       "tex_jj_addr600.png",       0.0,  0.35),
@@ -406,10 +420,13 @@ def build_materials():
         ("JJ_Tex_ArtSunflowers", "tex_jj_art_sunflowers.png",0.0,  0.35),
         ("JJ_Tex_ArtLandscape",  "tex_jj_art_landscape.png", 0.0,  0.35),
         ("JJ_Tex_ArtAbstract",   "tex_jj_art_abstract.png",  0.0,  0.35),
+        ("JJ_Tex_ArtGarden",     "tex_jj_art_garden.png",    0.0,  0.35),
+        ("JJ_Tex_ArtWabash",     "tex_jj_art_wabash.png",    0.0,  0.35),
         ("JJ_Tex_SheetMusic",    "tex_jj_sheet_music.png",   0.0,  0.35),
         ("JJ_Tex_Bingo",         "tex_jj_bingo.png",         0.0,  0.30),
         ("JJ_Tex_NurseSign",     "tex_jj_nurse_sign.png",    0.0,  0.30),
         ("JJ_Tex_CareMonitor",   "tex_jj_care_monitor.png",  1.15, 0.18),
+        ("JJ_Tex_USFlag",        "tex_jj_us_flag.png",       0.0,  0.72),
     ]
     for mn, fn, em, rgh in tex_defs:
         img = bpy.data.images.load(os.path.join(TEX_DIR, fn), check_existing=True)
