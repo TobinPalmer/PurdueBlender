@@ -1,0 +1,161 @@
+{
+  "building_id": "rawls_hall",
+  "count": 31,
+  "files": [
+    {
+      "file": "esri_z19_rawls_context.jpg",
+      "bytes": 262858,
+      "sha256": "6d1ae127a6c2fedc073537175c31b323cb5b73ece70e390ef5849f8520b6b5df"
+    },
+    {
+      "file": "esri_z20_rawls_overlay.jpg",
+      "bytes": 228824,
+      "sha256": "8d4c8bec7320a698d15abd6c6f05380dc81413c0bc090af8f732fcb7a4ec6487"
+    },
+    {
+      "file": "esri_z20_rawls_raw.jpg",
+      "bytes": 219565,
+      "sha256": "de5b0dcb4fff23c4f5aeb3348fa03fe6592ba8bb33e703b63a4b9b3fe71051c9"
+    },
+    {
+      "file": "gsv_01_nw_state_grant_2025-08_wide.jpg",
+      "bytes": 151631,
+      "sha256": "856b973fad840a847f93b7699f1eeed9fc494f9edc0f6872c87255283cee6ab3"
+    },
+    {
+      "file": "gsv_01_nw_state_grant_2025-08_zoom.jpg",
+      "bytes": 121528,
+      "sha256": "b443d986219c33daf816985bc77035b37abd2fb93b6c0295d318b6ac4e81f26c"
+    },
+    {
+      "file": "gsv_02_north_state_w_2025-08_wide.jpg",
+      "bytes": 158743,
+      "sha256": "192cab5dcb1c8a7b191364e37e8bae8783667f58f77a598c2fbf8b13c92d9790"
+    },
+    {
+      "file": "gsv_02_north_state_w_2025-08_zoom.jpg",
+      "bytes": 117812,
+      "sha256": "18ed8d244b5e2be1f6064a95a4975cad1d6027494ea744dc342f1e16ef05ceeb"
+    },
+    {
+      "file": "gsv_03_north_state_e_2025-08_wide.jpg",
+      "bytes": 143169,
+      "sha256": "db05f2196cff8d8cc178ffe1688297e24997c5dfc4e5172370c9e3a3dd29df9e"
+    },
+    {
+      "file": "gsv_03_north_state_e_2025-08_zoom.jpg",
+      "bytes": 113763,
+      "sha256": "bbd2b679143e7eb9c5e61da6cafcab3a1755ddad5b5c3a4f88b48acb1a6bf682"
+    },
+    {
+      "file": "gsv_04_ne_state_sheetz_2018-08_wide.jpg",
+      "bytes": 170918,
+      "sha256": "f497bc5dd82cc586a89cd49bc602d10de7e3ad0edc6e5273c33a43862c4aa614"
+    },
+    {
+      "file": "gsv_04_ne_state_sheetz_2018-08_zoom.jpg",
+      "bytes": 144086,
+      "sha256": "11603ded0290dc17039e021bd3874ee454d751b9aeeaf34788931546aa59330f"
+    },
+    {
+      "file": "gsv_05_west_grant_skywalk_2023-07_wide.jpg",
+      "bytes": 119218,
+      "sha256": "eff0d044677982964434c90c2b657c9ece2767e0a2300a236441865d4ff03bda"
+    },
+    {
+      "file": "gsv_05_west_grant_skywalk_2023-07_zoom.jpg",
+      "bytes": 93740,
+      "sha256": "67c1606c082b20efd232712d6f4ed77d5d48d032c86e5bc602813bf2bf8e7888"
+    },
+    {
+      "file": "gsv_06_sw_grant_wood_2023-07_wide.jpg",
+      "bytes": 129172,
+      "sha256": "2856d70f52ce5ab20a31a2deecce04897350044ba0da1705635c5e652a0f817c"
+    },
+    {
+      "file": "gsv_06_sw_grant_wood_2023-07_zoom.jpg",
+      "bytes": 110659,
+      "sha256": "75fd110618474f1c980c1bced09cd6215fc6ee748e21d6465045dcd3673aef6e"
+    },
+    {
+      "file": "gsv_07_se_courtyard_2017-09_wide.jpg",
+      "bytes": 206284,
+      "sha256": "e61b9f887fed792e0761aea8cfacc7b026be8e9581ad5489b204bc1c3cb63fb6"
+    },
+    {
+      "file": "gsv_07_se_courtyard_2017-09_zoom.jpg",
+      "bytes": 141337,
+      "sha256": "10c48be49216bf98b7b75e72a8e2a785d7932f57fe254eebce03c76f75a10a9b"
+    },
+    {
+      "file": "gsv_08_east_plaza_2017-09_wide.jpg",
+      "bytes": 179225,
+      "sha256": "599e0d8237d550acb5443848c3a35fb221a12df9a4aed7c44e0db908b8771e91"
+    },
+    {
+      "file": "gsv_08_east_plaza_2017-09_zoom.jpg",
+      "bytes": 142511,
+      "sha256": "ca8e4a1b0a9c85e918b4abc327a68c6693ab21e3073b93775643ed9e4c3b2d80"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1605,
+      "sha256": "206770bd98d3536b4104aaa7581424c66905f7317cea904b7ef324bd31c04c2b"
+    },
+    {
+      "file": "gsv_up_01_nw_state_grant_2025-08.jpg",
+      "bytes": 119114,
+      "sha256": "f47de6880e281809ba897cb104929895de07a7e0d58a1bd7cd3ad92056a1644e"
+    },
+    {
+      "file": "gsv_up_02_north_state_w_2025-08.jpg",
+      "bytes": 114277,
+      "sha256": "6efd1ee5fd588f7d18df70570e5e5f423c9d8f8b6568ad8a6935967e7587ea0b"
+    },
+    {
+      "file": "gsv_up_03_north_state_e_2025-08.jpg",
+      "bytes": 119025,
+      "sha256": "39c6fa62711bb9931d66b1a0e211189edee43e5c6e62524400a1a6679fe055fe"
+    },
+    {
+      "file": "gsv_up_04_ne_state_sheetz_2018-08.jpg",
+      "bytes": 106569,
+      "sha256": "d3edb34e56df7658df168f89a2641dd678327d92973ab3a2685de83eedc03a83"
+    },
+    {
+      "file": "gsv_up_05_west_grant_skywalk_2023-07.jpg",
+      "bytes": 107150,
+      "sha256": "47af45a2fe37674cdef1fdfcdfbc3478107075dfca5e5c0a8bb299dc743a461e"
+    },
+    {
+      "file": "gsv_up_06_sw_grant_wood_2023-07.jpg",
+      "bytes": 121384,
+      "sha256": "0e7011925023c8b86a98a8a1338ecf4becfc321e0c78908b88872d39d1b19dc4"
+    },
+    {
+      "file": "gsv_up_07_se_courtyard_2017-09.jpg",
+      "bytes": 149853,
+      "sha256": "d24f665fad2615b5271ae1c2e3b1e8dee6848596005f9382f36e3121c05ed04a"
+    },
+    {
+      "file": "gsv_up_08_east_plaza_2017-09.jpg",
+      "bytes": 143807,
+      "sha256": "b8a42989bbf191b47ab8a4deb45af174c9b897313396d3138897c3695d0def1b"
+    },
+    {
+      "file": "lidar_2018_ndhm_rawls.json",
+      "bytes": 6477,
+      "sha256": "b6dbee42be8464a94bd8b4fa9e2d6a72466b778be686af0cac52a975f0c20b04"
+    },
+    {
+      "file": "ndhm_rawls_heatmap.png",
+      "bytes": 17811,
+      "sha256": "7937ba77a8334663d860ff5db90ea07e51d62dfbb0a63aab54ac6a7da88e9900"
+    },
+    {
+      "file": "rawls_frame.json",
+      "bytes": 2964,
+      "sha256": "7d455ad84e253906b090ca27d01a8fa77387b7e39db7c69254fed447c9d99b47"
+    }
+  ]
+}

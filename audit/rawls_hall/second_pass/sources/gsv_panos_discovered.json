@@ -1,0 +1,74 @@
+[
+  {
+    "panoid": "nPciif9dSB0y4xnQhHHW4Q",
+    "lat": 40.42395011842686,
+    "lon": -86.9103869049389,
+    "date": "2025-08",
+    "label": "nw_state_grant",
+    "yaw": 120.5,
+    "dist_m": 28.6
+  },
+  {
+    "panoid": "yrICQhySnVst06aXRRLOsQ",
+    "lat": 40.42394582172743,
+    "lon": -86.90999828578097,
+    "date": "2025-08",
+    "label": "north_state_w",
+    "yaw": 135.7,
+    "dist_m": 19.6
+  },
+  {
+    "panoid": "mFDKRdTby3kYc72vFyMlPw",
+    "lat": 40.423957416368566,
+    "lon": -86.90960561055026,
+    "date": "2025-08",
+    "label": "north_state_e",
+    "yaw": 193.2,
+    "dist_m": 15.8
+  },
+  {
+    "panoid": "hd5GFrc-IFGvcSZWqXbxug",
+    "lat": 40.424028531502344,
+    "lon": -86.90916429636752,
+    "date": "2018-08",
+    "label": "ne_state_sheetz",
+    "yaw": 229.0,
+    "dist_m": 38.5
+  },
+  {
+    "panoid": "8LZpVOSLu2xa8Jz7wqtFcA",
+    "lat": 40.42360849476372,
+    "lon": -86.91033972328353,
+    "date": "2023-07",
+    "label": "west_grant_skywalk",
+    "yaw": 41.6,
+    "dist_m": 20.6
+  },
+  {
+    "panoid": "38ltFuYVg3In6bmsujtX9A",
+    "lat": 40.42342690765885,
+    "lon": -86.91033154104687,
+    "date": "2023-07",
+    "label": "sw_grant_wood",
+    "yaw": 55.1,
+    "dist_m": 34.1
+  },
+  {
+    "panoid": "BOSk-En1PWpZ1RlsshsWiQ",
+    "lat": 40.42342827876498,
+    "lon": -86.90921713804609,
+    "date": "2017-09",
+    "label": "se_courtyard",
+    "yaw": 308.0,
+    "dist_m": 41.3
+  },
+  {
+    "panoid": "m7h74lQ25aF7meai8SDUgA",
+    "lat": 40.42370661080548,
+    "lon": -86.90922394398892,
+    "date": "2017-09",
+    "label": "east_plaza",
+    "yaw": 284.0,
+    "dist_m": 18.5
+  }
+]
