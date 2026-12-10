@@ -1,0 +1,124 @@
+{
+  "building_id": "massing_zundo_family_dentistry_f840e2b",
+  "building_name": "Zundo Family Dentistry",
+  "revision": "revision_r01",
+  "blend_path": "modular/buildings/zundo_family_dentistry.blend",
+  "blend_sha256": "17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f",
+  "blend_size_bytes": 1494540,
+  "blend_mtime_utc": "2026-12-10T12:02:44.219945+00:00",
+  "blender_version": "5.3.1",
+  "renders_count": 22,
+  "stale_renders": 0,
+  "renders": [
+    {
+      "file": "renders_exterior/ext_01_se_hero_entry_sign.png",
+      "size_bytes": 1307163,
+      "mtime_utc": "2026-12-10T12:03:05.739126+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_02_east_northwestern_monument.png",
+      "size_bytes": 1229682,
+      "mtime_utc": "2026-12-10T12:03:12.305780+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_03_south_parking_porch_gable.png",
+      "size_bytes": 1219891,
+      "mtime_utc": "2026-12-10T12:03:21.012672+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_04_west_operatories_hvac.png",
+      "size_bytes": 1171016,
+      "mtime_utc": "2026-12-10T12:03:26.890427+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_05_north_lindberg_gable.png",
+      "size_bytes": 1193293,
+      "mtime_utc": "2026-12-10T12:03:34.362836+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_06_ne_oblique.png",
+      "size_bytes": 1253242,
+      "mtime_utc": "2026-12-10T12:03:40.355928+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_07_sw_oblique.png",
+      "size_bytes": 1239021,
+      "mtime_utc": "2026-12-10T12:03:46.794078+00:00"
+    },
+    {
+      "file": "renders_exterior/ext_08_aerial_nadir_s02.png",
+      "size_bytes": 1321057,
+      "mtime_utc": "2026-12-10T12:03:55.542696+00:00"
+    },
+    {
+      "file": "renders_interior/int_01_reception_logo_waiting.png",
+      "size_bytes": 1375021,
+      "mtime_utc": "2026-12-10T12:04:09.931395+00:00"
+    },
+    {
+      "file": "renders_interior/int_02_reception_kids_nook_bar.png",
+      "size_bytes": 1405803,
+      "mtime_utc": "2026-12-10T12:04:25.268524+00:00"
+    },
+    {
+      "file": "renders_interior/int_03_clinical_corridor_spine.png",
+      "size_bytes": 1258750,
+      "mtime_utc": "2026-12-10T12:04:41.838141+00:00"
+    },
+    {
+      "file": "renders_interior/int_04_operatory_1_dental_chair.png",
+      "size_bytes": 1361280,
+      "mtime_utc": "2026-12-10T12:04:57.783275+00:00"
+    },
+    {
+      "file": "renders_interior/int_05_operatory_3_rear_sink_xray.png",
+      "size_bytes": 1325874,
+      "mtime_utc": "2026-12-10T12:05:14.638627+00:00"
+    },
+    {
+      "file": "renders_interior/int_06_sterilization_bay_autoclaves.png",
+      "size_bytes": 1239290,
+      "mtime_utc": "2026-12-10T12:05:29.373928+00:00"
+    },
+    {
+      "file": "renders_interior/int_07_cbct_panoramic_xray_alcove.png",
+      "size_bytes": 1294287,
+      "mtime_utc": "2026-12-10T12:05:45.818308+00:00"
+    },
+    {
+      "file": "renders_interior/int_08_ada_restroom_104_ajar.png",
+      "size_bytes": 1298017,
+      "mtime_utc": "2026-12-10T12:06:00.514693+00:00"
+    },
+    {
+      "file": "renders_interior/int_08b_ada_restroom_104_toilet.png",
+      "size_bytes": 1290121,
+      "mtime_utc": "2026-12-10T12:06:10.255564+00:00"
+    },
+    {
+      "file": "renders_interior/int_09_consult_room_110.png",
+      "size_bytes": 1342673,
+      "mtime_utc": "2026-12-10T12:06:19.791531+00:00"
+    },
+    {
+      "file": "renders_interior/int_10_doctors_office_111.png",
+      "size_bytes": 1379956,
+      "mtime_utc": "2026-12-10T12:06:28.935247+00:00"
+    },
+    {
+      "file": "renders_interior/int_11_staff_breakroom_112.png",
+      "size_bytes": 1285743,
+      "mtime_utc": "2026-12-10T12:06:38.987247+00:00"
+    },
+    {
+      "file": "renders_interior/int_12_mech_compressor_105.png",
+      "size_bytes": 1289099,
+      "mtime_utc": "2026-12-10T12:06:50.088682+00:00"
+    },
+    {
+      "file": "renders_interior/cut_01_full_clinic_floorplan.png",
+      "size_bytes": 1319934,
+      "mtime_utc": "2026-12-10T12:06:59.409423+00:00"
+    }
+  ]
+}

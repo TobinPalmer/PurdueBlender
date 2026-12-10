@@ -1,0 +1,96 @@
+{
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/zundo_family_dentistry.blend",
+  "blend_sha256": "17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f",
+  "blend_size_bytes": 1494540,
+  "blend_mtime_utc": "2026-12-10T12:02:44.219945+00:00",
+  "blender_version": "5.3.1",
+  "scene_name": "Building_zundo_family_dentistry",
+  "collections": [
+    "Asset_massing_zundo_family_dentistry_f840e2b"
+  ],
+  "objects_total": 34,
+  "meshes_count": 6,
+  "mesh_names": [
+    "Zundo_CrossGable_Shingle_Roof",
+    "Zundo_Exterior_Glazing",
+    "Zundo_Exterior_Trim_Porches_And_Site",
+    "Zundo_Exterior_Walls_And_Gables",
+    "Zundo_Interior_Clinical_And_Furnishings",
+    "Zundo_Interior_Structure_And_Doors"
+  ],
+  "lights_count": 27,
+  "cameras_in_blend": 0,
+  "fonts_in_blend": 0,
+  "curves_in_blend": 0,
+  "packed_images_count": 11,
+  "missing_images_count": 0,
+  "forensic_audit": {
+    "sha256": "17eb9f1bf2d93be53d211ee63f855c564d93b74a59e51a796099f10ca09a8a7f",
+    "size_bytes": 1494540,
+    "scene_name": "Building_zundo_family_dentistry",
+    "collections": [
+      "Asset_massing_zundo_family_dentistry_f840e2b"
+    ],
+    "root_found": true,
+    "unparented_objects": [],
+    "cameras_count": 0,
+    "fonts_count": 0,
+    "curves_count": 0,
+    "libraries_count": 0,
+    "packed_images_count": 11,
+    "unpacked_images": [],
+    "bad_host_paths": [],
+    "materials_total": 56,
+    "flat_2node_materials": [],
+    "obj_coord_tex_brick": [],
+    "wave_wood_shaders": [],
+    "lights_total": 27,
+    "visible_lights": [],
+    "bounds_min": [
+      -7.64,
+      -14.75,
+      0.0
+    ],
+    "bounds_max": [
+      10.83,
+      12.65,
+      5.755
+    ],
+    "total_verts": 36548,
+    "total_polys": 30049,
+    "islands_total": 2364,
+    "closed_islands": 2364,
+    "non_manifold_edges": 0,
+    "non_manifold_by_obj": {},
+    "smooth_gt65_edges": 0,
+    "inverted_closed_shells": 0,
+    "inverted_samples": [],
+    "mirrored_img_uvs_count": 0,
+    "mirrored_samples": [],
+    "sat_4mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mat": 0,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 0
+    },
+    "sat_6mm_samples": {
+      "diff_mat": [],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": []
+    },
+    "floating_gt_18mm_count": 0,
+    "floating_gt_25mm_count": 0,
+    "floating_18mm_samples": [],
+    "frosted_glass_faces": 2,
+    "blocked_glazing_structural_count": 0,
+    "blocked_glazing_structural_samples": [],
+    "window_blocked_by_furniture_count": 0,
+    "window_blocked_by_furniture_samples": [],
+    "sky_leaks_count": 0,
+    "sky_leak_samples": []
+  }
+}
