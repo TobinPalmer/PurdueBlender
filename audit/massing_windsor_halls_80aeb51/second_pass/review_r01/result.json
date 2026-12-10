@@ -1,0 +1,185 @@
+{
+  "asset_id": "massing_windsor_halls_80aeb51",
+  "building_name": "Windsor Halls (Warren Hall, Wood Hall, Vawter Hall & Windsor Dining Court)",
+  "revision": "r01",
+  "reviewer": "verifier-3",
+  "reviewed_commit": "5da3428e1",
+  "asset_sha256": "44d072b3568cd46c06b09ed382b90edc5638fcc96824d58bc3dc503d6747daed",
+  "score": 8.20,
+  "exterior_score": 8.35,
+  "interior_score": 8.10,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "massing_and_silhouette": 8.6,
+    "facade_fidelity": 8.1,
+    "materials_and_color": 8.5,
+    "roof_and_skyline": 8.3,
+    "site_and_entries": 8.2,
+    "interior_spatial_coherence": 8.0,
+    "interior_furnishing_and_craft": 8.1,
+    "lighting_and_presentation": 8.2
+  },
+  "interior": {
+    "score": 8.10,
+    "accepted": false,
+    "summary": "Strong multi-hall interior architecture across Windsor Dining Court (grand timber-trussed Marketplace, 5 themed serving stations, Check-In Lobby, 4-wall subway-tiled Commercial Kitchen & ADA Restroom) and Wood/Warren/Vawter residence halls (Tudor parlors, oak staircase, Study Hall, 2F Oriel Lounge, Student Suite, Community Bath, plus coherent plan_01..03 cutaways). Blocked from acceptance by 25 inward blocked exterior glazing panes at 0.21-0.34 m (student wardrobes, Study Hall board, Community Bath stall partition), vertical exposed red-brick corner strips & wall-ceiling daylight leak slivers in lobbies/study/suites, open gap behind the Dining Brick Oven, unguarded 2F stairwell floor cutout, missing ceiling fixtures in int_08..11, 3-wall drywall mismatch & hidden toilet in int_11, cartoon geometric over-mantel art, and unpatterned solid-red rugs."
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Detached SW Dining Connector & Wood SW Annex gaps + hollow 1-story bay windows & unbacked 3F oriel/window sky-through",
+      "views": [
+        "ext_01_wood_oriel_circular_plaza.png",
+        "ext_02_warren_south_3rd_st.png",
+        "ext_03_vawter_north_facade.png",
+        "ext_05_wood_west_russell_st.png",
+        "ext_06_warren_vawter_east_oblique.png",
+        "ext_07_nw_complex_aerial.png",
+        "ext_09_top_down_roof_plan.png",
+        "ext_10_monument_and_portal_closeup.png"
+      ],
+      "reference": "audit/massing_windsor_halls_80aeb51/second_pass/sources/indiana_2023_6in_windsor_overlay.jpg",
+      "details": "(1) Extend the SW Windsor Dining Court connector flush into Wood Hall's NE brick wall (removing the green lawn gap in ext_07 & ext_09), seat Wood's SW 1-story flat-roofed service annex flush against Wood's SW wall (ext_05, ext_09), and extend the NE/SE triangular Dining Court terrace aprons flush against Vawter's & Warren's inner walls (ext_09, plan_01). (2) Enclose all 1-story copper-roofed limestone bay windows (ext_02, ext_03, ext_05, ext_06, ext_10) with recessed dark-bronze multi-pane glazing and interior backing walls instead of hollow open white-pillared frames. (3) Add side glazing and mullion divisions to the 2F/3F limestone oriel bays and add a sealed 3F interior floor/wall/ceiling shell across Warren, Wood & Vawter so blue sky / empty white void is never visible through 3rd-floor windows or oriels (ext_01, ext_05, ext_10)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "area": "exterior",
+      "title": "Flat tan Tudor entry doors, hollow courtyard roof dormers & giant sparse flat-triangle tree leaves blocking ext_01 hero view",
+      "views": [
+        "ext_01_wood_oriel_circular_plaza.png",
+        "ext_02_warren_south_3rd_st.png",
+        "ext_03_vawter_north_facade.png",
+        "ext_04_dining_court_east_quad.png",
+        "ext_06_warren_vawter_east_oblique.png",
+        "ext_10_monument_and_portal_closeup.png"
+      ],
+      "reference": "audit/massing_windsor_halls_80aeb51/second_pass/sources/purdue_housing_windsor_hero.jpg",
+      "details": "(1) Upgrade the flat tan front entrance boxes on Wood, Warren & Vawter to recessed dark-oak paneled Tudor double doors with glazed upper lites, brass pulls, and carved limestone arched head molding (matching purdue_housing_windsor_hero.jpg & sv_01). (2) Seat all inner-courtyard roof dormers cleanly into the slate roof slope with enclosed brick/slate cheek walls, dark-bronze sashes, and gabled roofs (eliminating the hollow black under-sill shadow gaps and floating white frames in ext_01, ext_04, ext_06). (3) Replace the giant sparse ~50 cm flat-shaded green triangular leaves on foreground trees (ext_01, ext_04) with dense finer botanical leaf clusters, and move the foreground left tree in ext_01 out of the circular plaza hero sightline so Wood Hall's full chevron and pink-petunia sculpture plaza read cleanly unobstructed."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "area": "interior",
+      "title": "25 inward blocked exterior glazing panes (0.21-0.34 m) + exposed vertical red-brick corner seams & wall-ceiling daylight leaks",
+      "views": [
+        "int_03_dining_checkin_lobby.png",
+        "int_04_dining_commercial_kitchen.png",
+        "int_06_wood_f1_grand_parlor.png",
+        "int_07_wood_f1_reception_stair.png",
+        "int_08_wood_f1_study_hall.png",
+        "int_09_wood_f2_oriel_lounge.png",
+        "int_10_wood_f2_student_suite.png",
+        "int_11_wood_f2_community_bath.png",
+        "int_12_warren_vawter_f1_lobby.png",
+        "plan_02_wood_f1_cutaway.png",
+        "plan_03_wood_f2_cutaway.png"
+      ],
+      "details": "(1) Independent Blender 5.3 inward raycast (0.10-0.55 m) caught 25 exterior glazing panes blocked by Windsor_Interior_Furniture at 0.21-0.34 m across Wood, Warren & Vawter: move all student-suite double wardrobes onto solid interior partition walls clear of windows (int_10 clearly shows the wardrobe overhanging the window), move the Study Hall Study Board clear of the far windows (int_08), and move the Community Bath stall partition clear of the frosted window (int_11) so independent 0.55 m raycast reports 0/885 blocked glazing. (2) Overlap/extend interior drywall corner linings to eliminate all exposed vertical red-brick strips where chevron wings meet central lounges (int_06, int_07, int_09, int_12), Dining Lobby door jamb & upper gable sliver (int_03), Kitchen far-left edge (int_04), and the dark vertical back-wall crack above the far bed in int_10. (3) Seal the bright white wall-ceiling daylight leak slivers in int_08 (top-left) and int_10 (top-left)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Dining Brick Oven back-wall gap, Kitchen hood/window clip & range detailing, and Restroom stall/4-wall tile polish",
+      "views": [
+        "int_02_dining_serving_stations.png",
+        "int_03_dining_checkin_lobby.png",
+        "int_04_dining_commercial_kitchen.png",
+        "int_05_dining_ada_restroom.png",
+        "int_11_wood_f2_community_bath.png"
+      ],
+      "details": "(1) In int_02, seal the open window/pass-through gap behind the Brick Oven so brick/sky do not peek around the oven box, clad the Brick Oven in warm refractory brick with an arched hearth mouth, and add lower panel trim/toe-kicks to the 5 serving counters. (2) In int_04, nudge the range exhaust hood slightly left clear of the right window frame and add stainless oven doors & control knobs to the 6-burner range; add push-bars/pulls to the double doors in int_03. (3) In int_05, swing the ADA stall door wider/outward (or adjust framing) so the porcelain toilet, chrome Sloan flushometer & grab bars read completely unobstructed and add soap dispensers + wall towel/waste bin. (4) In int_11, clad the exterior window wall in matching horizontal white subway tile (4-wall consistency), move the stall clear of the frosted window, open one stall door / re-frame to clearly show toilet fixtures and all 3 sinks, and add visible ceiling light fixtures."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Unguarded 2F stairwell cutout, bare ceilings/dim Study lamps, cartoon over-mantel art, unpatterned flat red rugs & desk/bookcase polish",
+      "views": [
+        "int_06_wood_f1_grand_parlor.png",
+        "int_07_wood_f1_reception_stair.png",
+        "int_08_wood_f1_study_hall.png",
+        "int_09_wood_f2_oriel_lounge.png",
+        "int_10_wood_f2_student_suite.png",
+        "int_12_warren_vawter_f1_lobby.png"
+      ],
+      "details": "(1) Add a grounded oak balustrade/guardrail around the open 2F stairwell floor cutout on the left of int_09. (2) Add visible brass-drum/semi-flush ceiling light fixtures in int_08, int_09 & int_10 and give the green Study Hall banker's lamps a warm glowing underside (int_08). (3) Replace the simplistic geometric block over-mantel art in int_06 & int_12 with cropped real photographic prints from sources/ (purdue_housing_windsor_hero.jpg / sv_01), and add framed Purdue wall art + continuous oak baseboards in int_10. (4) Replace the flat solid-red plastic rug shader across int_06, int_07, int_09, int_10 & int_12 with a textured woven bordered crimson wool rug. (5) Articulate the Wood Reception Desk in int_07 with Shaker paneling & toe-kick and stock the empty top shelf of the lobby bookcase."
+    }
+  ],
+  "reviewed_views": [
+    "ext_01_wood_oriel_circular_plaza.png",
+    "ext_02_warren_south_3rd_st.png",
+    "ext_03_vawter_north_facade.png",
+    "ext_04_dining_court_east_quad.png",
+    "ext_05_wood_west_russell_st.png",
+    "ext_06_warren_vawter_east_oblique.png",
+    "ext_07_nw_complex_aerial.png",
+    "ext_08_se_complex_aerial.png",
+    "ext_09_top_down_roof_plan.png",
+    "ext_10_monument_and_portal_closeup.png",
+    "int_01_dining_grand_marketplace.png",
+    "int_02_dining_serving_stations.png",
+    "int_03_dining_checkin_lobby.png",
+    "int_04_dining_commercial_kitchen.png",
+    "int_05_dining_ada_restroom.png",
+    "int_06_wood_f1_grand_parlor.png",
+    "int_07_wood_f1_reception_stair.png",
+    "int_08_wood_f1_study_hall.png",
+    "int_09_wood_f2_oriel_lounge.png",
+    "int_10_wood_f2_student_suite.png",
+    "int_11_wood_f2_community_bath.png",
+    "int_12_warren_vawter_f1_lobby.png",
+    "plan_01_dining_court_cutaway.png",
+    "plan_02_wood_f1_cutaway.png",
+    "plan_03_wood_f2_cutaway.png"
+  ],
+  "evidence": {
+    "blend_bytes": 4487297,
+    "sha256_matches_fresh_open_check": true,
+    "renders_total": 25,
+    "stale_renders": 0,
+    "min_render_dt_s": 48.35,
+    "max_render_dt_s": 430.88,
+    "independent_blender_audit": {
+      "scene_match": true,
+      "collection_exists": true,
+      "root_exists": true,
+      "root_loc": [0.0, 0.0, 0.0],
+      "objects": 44,
+      "meshes": 8,
+      "lights": 35,
+      "bad_visible_lights": 0,
+      "images_total": 20,
+      "unpacked_images": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "external_libs": 0,
+      "nan_verts": 0,
+      "leaked_objects": 0,
+      "unparented_objects": 0,
+      "manifest_neighbor_collisions": 0,
+      "glass_opaque_overlaps": 0,
+      "glass_panes_checked": 885,
+      "blocked_glazing_0p55m": 25,
+      "bounds_local": {
+        "x": [-58.012, 55.608],
+        "y": [-63.158, 79.258],
+        "z": [0.0, 20.01]
+      }
+    }
+  },
+  "recommended_gallery_renders": []
+}
