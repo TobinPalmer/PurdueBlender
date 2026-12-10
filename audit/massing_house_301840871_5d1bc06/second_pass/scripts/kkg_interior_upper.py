@@ -9,7 +9,7 @@ from kkg_config import (
 )
 from kkg_furniture import (
     add_sofa, add_armchair, add_dining_chair, add_table, add_bed, add_study_desk,
-    add_bookshelf, add_toilet_fixture, add_hollow_sink_vanity, add_ceiling_drum, add_dresser,
+    add_bookshelf, add_toilet_fixture, add_hollow_sink_vanity, add_ceiling_drum, add_dresser, add_nightstand,
 )
 from kkg_interior_f1 import _framed_art
 
@@ -46,26 +46,28 @@ def build_interior_upper(M, coll, root):
     # LEVEL 2 (2F: Z = 4.10..7.10 m)
     # =========================================================================
     z2, z2c = Z_F2, Z_F2_CEIL
-    # Finished floor pads (oak in suites/lounge, blue carpet in corridor, blue-white tile in restroom)
+    # Finished 2F floor pads SPLIT CLEANLY AROUND GRAND STAIRWELL SHAFT X=[-396.45, -393.55], Y=[68.20, 71.85]!
     bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0 + EXT_T, NW_Y1 - EXT_T, z2 - 0.02, z2, MA_OAK)
     bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1 - EXT_T, z2 - 0.02, z2, MA_OAK)
-    bm_box(bm_arch, -396.60, CS_X1 - EXT_T, SW_Y1 - EXT_T, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
-    bm_box(bm_arch, -397.70, -395.70, SW_Y1 - EXT_T, NW_Y0 + EXT_T, z2 - 0.015, z2 + 0.005, MA_CARP)
+    bm_box(bm_arch, -395.70, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, z2 - 0.02, z2, MA_OAK)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
+    bm_box(bm_arch, -397.70, -395.70, SW_Y1 - EXT_T, 68.20, z2 - 0.015, z2 + 0.005, MA_CARP)
+    bm_box(bm_arch, -397.70, -396.45, 68.20, NW_Y0 + EXT_T, z2 - 0.015, z2 + 0.005, MA_CARP)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, 58.00, 68.50, z2 - 0.02, z2, MA_BTILE)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, SW_Y1 - EXT_T, 58.00, z2 - 0.02, z2, MA_OAK)
     bm_box(bm_arch, CS_X0 + EXT_T, -397.70, 68.50, NW_Y0 + EXT_T, z2 - 0.02, z2, MA_OAK)
 
     # 2F Ceiling / 3F Subfloor Slab (Z = 7.10..7.35 m), punched cleanly for 2F->3F stairwell!
-    bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1 - EXT_T, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0 + EXT_T, NW_Y1 - EXT_T, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0, NW_Y1 - EXT_T, z2c, Z_F3, MA_CEIL)
     bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + EXT_T, z2c, Z_F3, MA_CEIL)
-    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + EXT_T, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + 0.10, z2c, Z_F3, MA_CEIL)
 
-    # 2F Corridor & Suite Partitions (every room cleanly enclosed with doorways!)
-    # Double-loaded Central Corridor walls at X = -397.70 (West) and X = -395.70 (East)
+    # 2F Corridor & Suite Partitions (ALL rooms connected via cased doorways -> ZERO walled-off rooms!)
+    # West corridor wall at X = -397.70 (doors to 2F Study/Linen Alcove [55.8..56.8], Sister Restroom [62.6..63.65], 2F Laundry [69.4..70.4]!)
     bm_wall_with_openings(bm_arch, "y", -397.70, -0.07, 0.07, SW_Y1 - EXT_T, NW_Y0, z2, z2c,
-                          [(62.60, 63.65, z2, z2 + 2.20)], MA_CREAM)
+                          [(55.80, 56.80, z2, z2 + 2.20), (62.60, 63.65, z2, z2 + 2.20), (69.40, 70.40, z2, z2 + 2.20)], MA_CREAM)
     bm_wall_with_openings(bm_arch, "y", -395.70, -0.07, 0.07, SW_Y1 - EXT_T, 68.20, z2, z2c,
                           [(57.80, 58.80, z2, z2 + 2.20), (64.40, 65.40, z2, z2 + 2.20)], MA_CREAM)
     # East-side Central Suites divider (Y = 61.50)
@@ -78,20 +80,35 @@ def build_interior_upper(M, coll, root):
                           [(-399.5, -398.5, z2, z2 + 2.20), (-391.5, -390.5, z2, z2 + 2.20), (-384.5, -383.5, z2, z2 + 2.20)], MA_CREAM)
     bm_wall_with_openings(bm_arch, "y", -394.50, -0.07, 0.07, 75.02, NW_Y1 - EXT_T, z2, z2c, [], MA_CREAM)
     bm_wall_with_openings(bm_arch, "y", -387.50, -0.07, 0.07, 75.02, NW_Y1 - EXT_T, z2, z2c, [], MA_CREAM)
-    # South Wing 2F Divider: West = Suite S1 (X=-403.4..-394.0), East = 2F Corner Study & Recruitment Lounge (X=-394.0..-385.1)!
+    # South Wing 2F Partition at Y = 54.65: WIDE OPEN corridor landing into BOTH SW Suite S1 AND East 2F Recruitment Lounge!
     bm_wall_with_openings(bm_arch, "x", 54.65, -0.07, 0.07, SW_X0 + EXT_T, CS_X1 - EXT_T, z2, z2c,
-                          [(-397.5, -395.9, z2, z2 + 2.40)], MA_CREAM)
+                          [(-397.55, -395.85, z2, z2 + 2.40), (-393.30, -391.60, z2, z2 + 2.40)], MA_CREAM)
     bm_wall_with_openings(bm_arch, "y", -394.00, -0.07, 0.07, SW_Y0 + EXT_T, 54.58, z2, z2c,
-                          [(51.80, 53.60, z2, z2 + 2.40)], MA_CREAM)
+                          [(52.10, 53.70, z2, z2 + 2.40)], MA_CREAM)
+    # Furnish 2F West Study/Linen Alcove (Y=55.0..57.9) & 2F Laundry Room (Y=68.6..71.8) so ZERO rooms on plan_02 are empty!
+    add_study_desk(bm_furn, -400.20, 56.40, z2, "E", MF_WHITE, MF_STEEL, MF_LAP, MF_SBLUE, uv_f)
+    for ly in (69.30, 70.35):
+        bm_box(bm_furn, -402.05, -401.30, ly - 0.36, ly + 0.36, z2, z2 + 0.92, MF_WHITE)
+        bm_cyl(bm_furn, -401.28, ly, z2 + 0.48, z2 + 0.50, 0.22, 0.22, 12, MF_CHROME)
+    bm_box(bm_furn, -400.20, -399.10, 70.80, 71.75, z2, z2 + 0.88, MF_WHITE)  # Folding table
 
-    # 2F Corridor Wainscoting, Baseboards & Cased Mahogany Doorway Trim (eliminates bare hallway feel!)
-    bm_box(bm_arch, -397.62, -397.59, SW_Y1, 62.58, z2, z2 + 1.05, MA_WAINS)
-    bm_box(bm_arch, -397.62, -397.59, 63.67, NW_Y0, z2, z2 + 1.05, MA_WAINS)
+    # 2F Corridor Wainscoting, Chair Rails, Baseboards & Cased Mahogany Doorway Trim!
+    bm_box(bm_arch, -397.62, -397.59, SW_Y1, 55.78, z2, z2 + 1.05, MA_WAINS)
+    bm_box(bm_arch, -397.62, -397.59, 56.82, 62.58, z2, z2 + 1.05, MA_WAINS)
+    bm_box(bm_arch, -397.62, -397.59, 63.67, 69.38, z2, z2 + 1.05, MA_WAINS)
+    bm_box(bm_arch, -397.62, -397.56, 56.82, 62.58, z2 + 1.03, z2 + 1.08, MA_WAINS)
     bm_box(bm_arch, -395.81, -395.78, SW_Y1, 57.78, z2, z2 + 1.05, MA_WAINS)
     bm_box(bm_arch, -395.81, -395.78, 58.82, 64.38, z2, z2 + 1.05, MA_WAINS)
     bm_box(bm_arch, -395.81, -395.78, 65.42, 68.18, z2, z2 + 1.05, MA_WAINS)
+    bm_box(bm_arch, -395.84, -395.78, 58.82, 64.38, z2 + 1.03, z2 + 1.08, MA_WAINS)
+    # Ceiling-mounted illuminated green EXIT sign hanging in 2F Chapter Corridor (visible in int_09!)
+    bm_box(bm_arch, -396.95, -396.45, 62.40, 62.48, z2c - 0.34, z2c - 0.08, MA_EXIT)
+    bm_cyl(bm_arch, -396.70, 62.44, z2c - 0.08, z2c, 0.015, 0.015, 8, MA_BRASS)
+    bm_uv_quad(bm_arch, (-396.93, 62.398, z2c - 0.32), (-396.47, 62.398, z2c - 0.32),
+               (-396.47, 62.398, z2c - 0.10), (-396.93, 62.398, z2c - 0.10), MA_EXIT, uv_a)
     # Cased mahogany doorway frames along 2F corridor
-    for dx, dy0, dy1 in [(-397.70, 62.60, 63.65), (-395.70, 57.80, 58.80), (-395.70, 64.40, 65.40)]:
+    for dx, dy0, dy1 in [(-397.70, 55.80, 56.80), (-397.70, 62.60, 63.65), (-397.70, 69.40, 70.40),
+                         (-395.70, 57.80, 58.80), (-395.70, 64.40, 65.40)]:
         bm_box(bm_arch, dx - 0.09, dx + 0.09, dy0 - 0.07, dy0, z2, z2 + 2.26, MA_MAHOG)
         bm_box(bm_arch, dx - 0.09, dx + 0.09, dy1, dy1 + 0.07, z2, z2 + 2.26, MA_MAHOG)
         bm_box(bm_arch, dx - 0.09, dx + 0.09, dy0 - 0.07, dy1 + 0.07, z2 + 2.20, z2 + 2.28, MA_MAHOG)
@@ -128,12 +145,19 @@ def build_interior_upper(M, coll, root):
                    (cx + 1.35, cy + 1.35, z2 + 0.008), (cx - 1.35, cy + 1.35, z2 + 0.008), MF_RUG_S, uv_f)
         add_bed(bm_furn, x0 + 0.85, y1 - 1.20, z2, "S", MF_WHITE, MF_LINEN, quilt_mi, MF_LINEN)
         add_bed(bm_furn, x1 - 0.85, y1 - 1.20, z2, "S", MF_WHITE, MF_LINEN, quilt_mi, MF_LINEN)
+        # Bedside nightstand w/ glowing brass table lamp + visible study desk along East wall (showcased in int_10!)
+        add_nightstand(bm_furn, x0 + 1.78, y1 - 0.34, z2, "S", MF_WHITE, MF_BRASS, MF_GLOW)
+        add_study_desk(bm_furn, x1 - 0.52, cy - 0.35, z2, "W", MF_WHITE, MF_STEEL, MF_LAP, MF_SBLUE, uv_f)
         add_study_desk(bm_furn, x0 + 1.00, y0 + 0.65, z2, "N", MF_WHITE, MF_STEEL, MF_LAP, MF_SBLUE, uv_f)
-        add_study_desk(bm_furn, x1 - 1.00, y0 + 0.65, z2, "N", MF_WHITE, MF_STEEL, MF_LAP, MF_SBLUE, uv_f)
         add_dresser(bm_furn, cx, y1 - 0.29, z2, 0.94, 0.46, 0.86, "S", MF_WHITE, MF_BRASS)
         _framed_art(bm_furn, (cx + 0.55, y1 - 0.06, z2 + 1.18), (cx - 0.55, y1 - 0.06, z2 + 1.18),
                     (cx - 0.55, y1 - 0.06, z2 + 2.02), (cx + 0.55, y1 - 0.06, z2 + 2.02), (0, -1), MF_BRASS, art_mi, uv_f)
-        add_ceiling_drum(bm_furn, cx, cy, z2c, MF_BRASS, MF_GLOW, r=0.20)
+        _framed_art(bm_furn, (x1 - 0.04, cy + 0.30, z2 + 1.25), (x1 - 0.04, cy - 0.80, z2 + 1.25),
+                    (x1 - 0.04, cy - 0.80, z2 + 2.05), (x1 - 0.04, cy + 0.30, z2 + 2.05), (-1, 0), MF_BRASS, MF_ART_F, uv_f)
+        # White baseboards wrapping suite walls
+        bm_box(bm_arch, x0, x1, y1 - 0.04, y1, z2, z2 + 0.12, MA_WAINS)
+        bm_box(bm_arch, x1 - 0.04, x1, y0, y1, z2, z2 + 0.12, MA_WAINS)
+        add_ceiling_drum(bm_furn, cx, cy, z2c, MF_BRASS, MF_GLOW, r=0.22)
 
     furnish_twin_suite(-402.00, -394.70, 75.10, 82.45, MF_ART_F, MF_KLT)     # Suite N1
     furnish_twin_suite(-394.35, -387.65, 75.10, 82.45, MF_ART_SK, MF_KBLUE)  # Suite N2
@@ -158,6 +182,14 @@ def build_interior_upper(M, coll, root):
     add_sofa(bm_furn, -389.40, 49.40, z2, 2.50, "W", MF_SCREAM, MF_SBLUE, MF_OAK)
     add_sofa(bm_furn, -391.40, 46.50, z2, 2.00, "N", MF_SBLUE, MF_GOLD, MF_OAK)
     add_table(bm_furn, -391.20, 49.40, z2, 0.85, 1.40, 0.45, MF_MARBLE, MF_BRASS)
+    # Dress 2F Lounge coffee table w/ stacked books, brass tray & mugs + baseboards + cased doorway!
+    bm_box(bm_furn, -391.40, -391.05, 49.00, 49.30, z2 + 0.45, z2 + 0.49, MF_BNAV)
+    bm_box(bm_furn, -391.38, -391.07, 49.02, 49.28, z2 + 0.49, z2 + 0.525, MF_GOLD)
+    bm_box(bm_furn, -391.42, -391.00, 49.55, 49.95, z2 + 0.45, z2 + 0.47, MF_BRASS)
+    bm_cyl(bm_furn, -391.28, 49.70, z2 + 0.47, z2 + 0.57, 0.042, 0.042, 10, MF_LINEN)
+    bm_cyl(bm_furn, -391.12, 49.80, z2 + 0.47, z2 + 0.57, 0.042, 0.042, 10, MF_KBLUE)
+    bm_box(bm_arch, -393.92, -393.88, 44.10, 52.08, z2, z2 + 0.13, MA_WAINS)
+    bm_box(bm_arch, -393.92, -385.10, 54.52, 54.56, z2, z2 + 0.13, MA_WAINS)
     # 65" Wall-Mounted Smart TV displaying Gamma Delta Chapter Calendar!
     _framed_art(bm_furn, (-393.90, 48.55, z2 + 1.22), (-393.90, 50.25, z2 + 1.22),
                 (-393.90, 50.25, z2 + 2.22), (-393.90, 48.55, z2 + 2.22), (+1, 0), MF_MAHOG, MF_TV, uv_f)
@@ -198,10 +230,12 @@ def build_interior_upper(M, coll, root):
     # LEVEL 3 (3F MANSARD ATTIC DORMITORY LEVEL: Z = 7.35..10.55 m)
     # =========================================================================
     z3, z3c = Z_F3, Z_F3_CEIL
-    # Finished hardwood floor strictly inside mansard attic footprint
+    # Finished 3F hardwood floor SPLIT CLEANLY AROUND 2F->3F STAIRWELL SHAFT X=[-396.45, -393.55], Y=[68.20, 71.85]!
     bm_box(bm_arch, NW_X0 + 0.35, NW_X1 - 0.35, NW_Y0 + 0.35, NW_Y1 - 0.35, z3 - 0.02, z3, MA_OAK)
     bm_box(bm_arch, SW_X0 + 0.35, SW_X1 - 0.35, SW_Y0 + 0.35, SW_Y1 - 0.35, z3 - 0.02, z3, MA_OAK)
-    bm_box(bm_arch, CS_X0 + 0.35, CS_X1 - 0.35, SW_Y1 - 0.35, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, CS_X0 + 0.35, CS_X1 - 0.35, SW_Y1 - 0.35, 68.20, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, CS_X0 + 0.35, -396.45, 68.20, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
+    bm_box(bm_arch, -393.55, CS_X1 - 0.35, 68.20, NW_Y0 + 0.35, z3 - 0.02, z3, MA_OAK)
     # Guardrail around 3F stairwell opening + clean cream plaster North/South dormer wing partitions w/ cased doorways!
     bm_box(bm_arch, -396.45, -393.55, 68.18, 68.26, z3 + 0.92, z3 + 0.98, MA_MAHOG)
     for k in range(14):

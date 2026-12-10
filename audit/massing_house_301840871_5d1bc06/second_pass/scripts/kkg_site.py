@@ -12,18 +12,37 @@ from kkg_config import (
 )
 
 
+def _add_leaf_frond(bm, cx, cy, cz, yaw, pitch, length, width, mi):
+    """Crisp diamond-tapered 3D botanical leaf/sprig frond (ZERO chunky icosphere blobs!)."""
+    cyw, syw = math.cos(yaw), math.sin(yaw)
+    cp, sp = math.cos(pitch), math.sin(pitch)
+    # Forward axis along frond, right axis perpendicular, up axis slightly cupped
+    fx, fy, fz = cyw * cp, syw * cp, sp
+    rx, ry, rz = -syw, cyw, 0.0
+    ux, uy, uz = -cyw * sp, -syw * sp, cp
+    p0 = (cx, cy, cz)
+    p1 = (cx + fx * length * 0.45 + rx * width * 0.5 + ux * width * 0.12,
+          cy + fy * length * 0.45 + ry * width * 0.5 + uy * width * 0.12,
+          cz + fz * length * 0.45 + rz * width * 0.5 + uz * width * 0.12)
+    p2 = (cx + fx * length, cy + fy * length, cz + fz * length - width * 0.08)
+    p3 = (cx + fx * length * 0.45 - rx * width * 0.5 + ux * width * 0.12,
+          cy + fy * length * 0.45 - ry * width * 0.5 + uy * width * 0.12,
+          cz + fz * length * 0.45 - rz * width * 0.5 + uz * width * 0.12)
+    f = bm.faces.new([bm.verts.new(p) for p in (p0, p1, p2, p3)])
+    f.material_index = mi
+
+
 def _add_leaf_cluster(bm, cx, cy, cz, rx, ry, rz, mi, seed=0):
-    """Natural irregular multi-faceted botanical leaf tuft (subdivided & organically displaced, ZERO cake-tier cones!)."""
-    ret = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
-    verts = ret["verts"]
-    for i, v in enumerate(verts):
-        p = v.co
-        # Deterministic organic foliage ripple
-        j = 0.78 + 0.36 * abs(math.sin((i + 1) * 2.13 + seed * 1.7 + p.x * 3.1 + p.y * 2.7))
-        v.co = (cx + p.x * rx * j, cy + p.y * ry * j, cz + p.z * rz * j)
-    for f in {f for v in verts for f in v.link_faces}:
-        f.material_index = mi
-        f.smooth = False
+    """Dense botanical rosette of 14 angled diamond leaf fronds radiating organically from a twig tip."""
+    for k in range(14):
+        ang = k * 2.39996 + seed * 1.13
+        pitch = -0.35 + 1.05 * ((k % 5) / 4.0)
+        flen = max(0.14, min(rx, ry) * (0.95 + 0.35 * ((k + seed) % 3) / 2.0))
+        fwid = flen * 0.58
+        ox = cx + rx * 0.18 * math.cos(ang)
+        oy = cy + ry * 0.18 * math.sin(ang)
+        oz = cz + rz * 0.22 * math.sin(k * 1.7 + seed)
+        _add_leaf_frond(bm, ox, oy, oz, ang, pitch, flen, fwid, mi)
 
 
 def _add_branch(bm, p0, p1, r0, r1, mi_bark, segs=6):
@@ -47,46 +66,44 @@ def _add_branch(bm, p0, p1, r0, r1, mi_bark, segs=6):
 
 
 def _add_organic_shrub(bm, cx, cy, z0, rx, ry, h, mi_leaf, tiers=5, seed=0):
-    """Lush natural boxwood / flowering shrub built from 14 overlapping irregular leaf clusters."""
-    for k in range(14):
+    """Dense multi-frond botanical boxwood / flower shrub (~110 individual tapered leaf fronds!)."""
+    for k in range(8):
         ang = k * 2.39996 + seed * 1.3
-        frac = (k / 13.0)
-        rad = math.sqrt(frac) * 0.62
+        frac = k / 7.0
+        rad = math.sqrt(frac) * 0.45
         lx = cx + rad * rx * math.cos(ang)
         ly = cy + rad * ry * math.sin(ang)
-        lz = z0 + h * (0.30 + 0.56 * (1.0 - rad * 0.55) + 0.12 * math.sin(k * 1.9 + seed))
-        lr = min(rx, ry) * (0.42 + 0.14 * ((k + seed) % 3) / 2.0)
-        _add_leaf_cluster(bm, lx, ly, lz, lr, lr, lr * 0.85, mi_leaf, seed=seed * 17 + k)
+        lz = z0 + h * (0.28 + 0.50 * (1.0 - rad * 0.5))
+        _add_leaf_cluster(bm, lx, ly, lz, rx * 0.55, ry * 0.55, h * 0.40, mi_leaf, seed=seed * 19 + k)
 
 
 def _add_conical_spruce(bm, cx, cy, z0, r_base, h, mi_spruce, mi_bark, seed=0):
-    """Natural feathery conical dwarf Alberta spruce flanking the Kappa Kappa Gamma monument sign."""
-    _add_branch(bm, (cx, cy, z0), (cx, cy, z0 + h * 0.72), r_base * 0.13, r_base * 0.04, mi_bark, segs=7)
-    for k in range(26):
-        frac = k / 25.0
+    """Lush dense multi-frond conical dwarf Alberta spruce (~180 layered evergreen boughs hiding trunk cleanly!)."""
+    _add_branch(bm, (cx, cy, z0), (cx, cy, z0 + h * 0.72), r_base * 0.10, r_base * 0.02, mi_bark, segs=7)
+    for k in range(180):
+        frac = k / 179.0
         ang = k * 2.39996 + seed * 2.1
-        z_k = z0 + 0.16 + frac * (h - 0.24)
-        rad = r_base * (1.0 - 0.86 * frac) * 0.62
-        lx = cx + rad * math.cos(ang)
-        ly = cy + rad * math.sin(ang)
-        lr = max(0.11, r_base * (0.46 - 0.30 * frac))
-        _add_leaf_cluster(bm, lx, ly, z_k, lr, lr, lr * 0.82, mi_spruce, seed=seed * 31 + k)
+        z_k = z0 + 0.08 + frac * (h - 0.10)
+        rad = r_base * (1.0 - 0.85 * frac)
+        bx = cx + rad * 0.10 * math.cos(ang)
+        by = cy + rad * 0.10 * math.sin(ang)
+        _add_leaf_frond(bm, bx, by, z_k, ang, -0.18 + 0.55 * frac, max(0.18, rad * 1.18), max(0.12, rad * 0.62), mi_spruce)
 
 
 def _add_ornamental_tree(bm, cx, cy, z0, h, crown_r, mi_bark, mi_leaf, seed=0):
-    """Graceful courtyard ornamental tree (Japanese red maple / serviceberry) w/ true angled Y-fork branches."""
-    fork_z = z0 + h * 0.40
-    _add_branch(bm, (cx, cy, z0), (cx, cy, fork_z), 0.085, 0.055, mi_bark, segs=8)
+    """Graceful courtyard ornamental tree (Japanese red maple / serviceberry) w/ angled Y-fork branches & multi-frond canopy."""
+    fork_z = z0 + h * 0.42
+    _add_branch(bm, (cx, cy, z0), (cx, cy, fork_z), 0.08, 0.05, mi_bark, segs=8)
     limbs = [(0.52, 0.36, 0.76), (-0.48, 0.32, 0.80), (0.10, -0.56, 0.74), (-0.34, -0.36, 0.86), (0.04, 0.06, 0.92)]
     for idx, (dx, dy, hf) in enumerate(limbs):
         tip = (cx + dx * crown_r * 0.72, cy + dy * crown_r * 0.72, z0 + h * hf)
-        _add_branch(bm, (cx, cy, fork_z - 0.04), tip, 0.042, 0.018, mi_bark, segs=6)
-        for sub in range(5):
-            a = sub * 1.25 + idx + seed
-            ox = tip[0] + crown_r * 0.28 * math.cos(a)
-            oy = tip[1] + crown_r * 0.28 * math.sin(a)
-            oz = tip[2] + crown_r * 0.16 * math.sin(a * 1.7)
-            _add_leaf_cluster(bm, ox, oy, oz, crown_r * 0.34, crown_r * 0.34, crown_r * 0.26, mi_leaf, seed=seed * 23 + idx * 7 + sub)
+        _add_branch(bm, (cx, cy, fork_z - 0.04), tip, 0.04, 0.016, mi_bark, segs=6)
+        for sub in range(4):
+            a = sub * 1.57 + idx + seed
+            ox = tip[0] + crown_r * 0.25 * math.cos(a)
+            oy = tip[1] + crown_r * 0.25 * math.sin(a)
+            oz = tip[2] + crown_r * 0.14 * math.sin(a * 1.7)
+            _add_leaf_cluster(bm, ox, oy, oz, crown_r * 0.45, crown_r * 0.45, crown_r * 0.32, mi_leaf, seed=seed * 23 + idx * 7 + sub)
 
 
 def build_site(M, coll, root):

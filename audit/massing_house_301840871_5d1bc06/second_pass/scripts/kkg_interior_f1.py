@@ -17,6 +17,7 @@ from kkg_furniture import (
     add_sofa, add_armchair, add_dining_chair, add_table, add_baby_grand_piano,
     add_fireplace, add_bed, add_study_desk, add_bookshelf, add_toilet_fixture,
     add_hollow_sink_vanity, add_chandelier, add_ceiling_drum, add_wardrobe,
+    add_nightstand, add_sideboard,
 )
 
 
@@ -48,7 +49,7 @@ def build_interior_f1(M, coll, root):
     bm_furn = bmesh.new()
 
     arch_mats = [
-        M["oak_floor"], M["tex_slate_flr"], M["tile_kitchen"], M["marble_wh"],
+        M["oak_floor"], M["tex_slate_flr"], M["tile_kitchen"], M["tile_bath_flr"],
         M["plaster_cream"], M["plaster_blue"], M["wainscot_wh"], M["walnut"],
         M["ceil_white"], M["mahogany"], M["brass"], M["tile_bath"], M["stall_panel"],
         M["tex_exit"], M["warm_glow"],
@@ -64,13 +65,13 @@ def build_interior_f1(M, coll, root):
         M["warm_glow"], M["book_red"], M["book_green"], M["book_navy"], M["book_tan"],
         M["tex_rug_parlor"], M["tex_rug_suite"], M["tex_charter"], M["tex_composite"],
         M["tex_art_parlor"], M["tex_art_dining"], M["tex_art_lib"], M["tex_art_flora"],
-        M["tex_laptop"], M["tex_clock"],
+        M["tex_laptop"], M["tex_clock"], M["charred_log"],
     ]
     (MF_SCREAM, MF_SBLUE, MF_GOLD, MF_MAHOG, MF_WALNUT, MF_OAK, MF_WHITE, MF_LINEN,
      MF_KBLUE, MF_KLT, MF_PIANO, MF_LIME, MF_IRON, MF_FIRE, MF_BRASS, MF_CHROME,
      MF_STEEL, MF_PORC, MF_MARBLE, MF_MIRROR, MF_GLOW, MF_BRED, MF_BGRN, MF_BNAV,
      MF_BTAN, MF_RUG_P, MF_RUG_S, MF_CHARTER, MF_COMP, MF_ART_P, MF_ART_D, MF_ART_L,
-     MF_ART_F, MF_LAP, MF_CLOCK) = range(35)
+     MF_ART_F, MF_LAP, MF_CLOCK, MF_LOG) = range(36)
     uv_a = bm_arch.loops.layers.uv.verify()
     uv_f = bm_furn.loops.layers.uv.verify()
 
@@ -91,37 +92,61 @@ def build_interior_f1(M, coll, root):
     # House Director Suite (Central East South: X=-396.60..-391.30, Y=54.66..62.50)
     bm_box(bm_arch, -396.60, CS_X1 - EXT_T, SW_Y1 - EXT_T, 62.50, z0 - 0.03, z0, MA_OAK)
 
-    # 2. Continuous 1F Ceiling / 2F Subfloor Slab (Z = 3.85..4.10 m) punched cleanly for Grand Stairwell opening!
-    # Stairwell shaft: X = [-396.45, -393.55], Y = [68.20, 71.65]
-    bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1 - EXT_T, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0 + EXT_T, NW_Y1 - EXT_T, zc, Z_F2, MA_CEIL)
-    # Central spine ceiling split cleanly around stairwell opening (X=-396.45..-393.55, Y=68.20..71.85)
+    # 2. Continuous 1F Ceiling / 2F Subfloor Slab (Z = 3.85..4.10 m) sealed cleanly across wing joints & punched for Grand Stairwell!
+    bm_box(bm_arch, SW_X0 + EXT_T, SW_X1 - EXT_T, SW_Y0 + EXT_T, SW_Y1, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, NW_X0 + EXT_T, NW_X1 - EXT_T, NW_Y0, NW_Y1 - EXT_T, zc, Z_F2, MA_CEIL)
     bm_box(bm_arch, CS_X0 + EXT_T, CS_X1 - EXT_T, SW_Y1 - EXT_T, 68.20, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + EXT_T, zc, Z_F2, MA_CEIL)
-    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + EXT_T, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, CS_X0 + EXT_T, -396.45, 68.20, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
+    bm_box(bm_arch, -393.55, CS_X1 - EXT_T, 68.20, NW_Y0 + 0.10, zc, Z_F2, MA_CEIL)
 
-    # 3. 1F Interior Partitions with Punched Doorways & Cased Archways (0 overlaps!)
-    # (a) Central Spine N–S Divider at X = -396.60 (separates West Kitchen/Restroom from East Foyer/HD Suite)
+    # 3. 1F Interior Partitions with Cased Privacy Doorways & Formal Archways!
+    # (a) Central Spine N–S Divider at X = -396.60 (Kitchen door + private cased ADA Restroom door from Foyer!)
     bm_wall_with_openings(bm_arch, "y", -396.60, -0.07, 0.07, SW_Y1 - EXT_T, NW_Y0, z0, zc,
-                          [(63.10, 64.20, z0, z0 + 2.25), (65.40, 66.40, z0, z0 + 2.20)], MA_CREAM)
+                          [(63.10, 64.10, z0, z0 + 2.22), (65.40, 66.35, z0, z0 + 2.20)], MA_CREAM)
+    # Cased mahogany doorway frames & privacy door for 1F ADA Restroom & Kitchen!
+    for dy0, dy1 in [(63.10, 64.10), (65.40, 66.35)]:
+        bm_box(bm_arch, -396.69, -396.51, dy0 - 0.07, dy0, z0, z0 + 2.26, MA_MAHOG)
+        bm_box(bm_arch, -396.69, -396.51, dy1, dy1 + 0.07, z0, z0 + 2.26, MA_MAHOG)
+        bm_box(bm_arch, -396.69, -396.51, dy0 - 0.07, dy1 + 0.07, z0 + 2.20, z0 + 2.28, MA_MAHOG)
     # (b) Kitchen / 1F ADA Restroom East-West Wall at Y = 64.80
     bm_wall_with_openings(bm_arch, "x", 64.80, -0.07, 0.07, CS_X0 + EXT_T, -396.67, z0, zc, [], MA_CREAM)
-    # (c) Foyer / House Director Suite Wall at Y = 62.50 (doorway into HD Suite)
+    # (c) Foyer / House Director Suite Wall at Y = 62.50 (cased privacy doorway into HD Suite)
     bm_wall_with_openings(bm_arch, "x", 62.50, -0.07, 0.07, -396.53, CS_X1 - EXT_T, z0, zc,
-                          [(-395.60, -394.60, z0, z0 + 2.20)], MA_CREAM)
-    # (d) South Wing / Central Spine Partition at Y = 54.80 (wide formal double archway into Dining Hall + Kitchen butler door!)
+                          [(-395.55, -394.60, z0, z0 + 2.20)], MA_CREAM)
+    bm_box(bm_arch, -395.62, -395.55, 62.41, 62.59, z0, z0 + 2.26, MA_MAHOG)
+    bm_box(bm_arch, -394.60, -394.53, 62.41, 62.59, z0, z0 + 2.26, MA_MAHOG)
+    bm_box(bm_arch, -395.62, -394.53, 62.41, 62.59, z0 + 2.20, z0 + 2.28, MA_MAHOG)
+    # (d) South Wing / Central Spine Partition at Y = 54.80 (Butler door to Kitchen + standard cased privacy doorway w/ closed mahogany door to HD Suite!)
     bm_wall_with_openings(bm_arch, "x", 54.80, -0.07, 0.07, CS_X0 + EXT_T, CS_X1 - EXT_T, z0, zc,
-                          [(-399.80, -398.60, z0, z0 + 2.25), (-395.20, -392.80, z0, z0 + 2.60)], MA_CREAM)
-    # (e) North Wing / Central Spine Partition at Y = 71.95 (wide cased archway to Living Parlor & Library!)
+                          [(-399.80, -398.60, z0, z0 + 2.25), (-394.50, -393.55, z0, z0 + 2.20)], MA_CREAM)
+    bm_box(bm_arch, -394.57, -394.50, 54.71, 54.89, z0, z0 + 2.26, MA_MAHOG)
+    bm_box(bm_arch, -393.55, -393.48, 54.71, 54.89, z0, z0 + 2.26, MA_MAHOG)
+    bm_box(bm_arch, -394.57, -393.48, 54.71, 54.89, z0 + 2.20, z0 + 2.28, MA_MAHOG)
+    bm_box(bm_arch, -394.49, -393.56, 54.78, 54.83, z0 + 0.01, z0 + 2.19, MA_MAHOG)  # Privacy door to HD Suite!
+    bm_cyl(bm_arch, -393.68, 54.74, z0 + 0.96, z0 + 1.04, 0.025, 0.025, 8, MA_BRASS)
+    # (e) North Wing / Central Spine Partition at Y = 71.95 (SEALED solid behind 1F ADA Restroom West of -396.60! Wide cased archway from Foyer to Parlor!)
     bm_wall_with_openings(bm_arch, "x", 71.95, -0.07, 0.07, CS_X0 + EXT_T, CS_X1 - EXT_T, z0, zc,
-                          [(-399.80, -397.80, z0, z0 + 2.55), (-393.30, -391.50, z0, z0 + 2.65)], MA_CREAM)
-    # (f) North Wing Parlor / Library Divider at X = -392.10 (cleanly clear of Bay 6 NE notch window!)
+                          [(-393.30, -391.50, z0, z0 + 2.65)], MA_CREAM)
+    # (f) North Wing Parlor / Library Divider at X = -392.10 (wide cased double pocket-door archway!)
     bm_wall_with_openings(bm_arch, "y", -392.10, -0.07, 0.07, NW_Y0 + EXT_T, NW_Y1 - EXT_T, z0, zc,
                           [(75.60, 78.80, z0, z0 + 2.65)], MA_CREAM)
 
-    # Classic White Wainscoting & Crown Molding accents along key formal rooms (Foyer, Parlor, Dining)
+    # Continuous White Baseboards & Chair-Rail Moldings over Wainscoting in Formal 1F Rooms (Foyer, Parlor, Dining, Library, HD Suite!)
+    # South Wing Dining Room wainscot + chair rail + baseboard
     bm_box(bm_arch, SW_X0 + EXT_T + 0.01, SW_X1 - EXT_T - 0.01, SW_Y0 + EXT_T + 0.01, SW_Y0 + EXT_T + 0.04, z0, z0 + 1.05, MA_WAINS)
-    bm_box(bm_arch, -391.22, NW_X1 - EXT_T - 0.01, NW_Y1 - EXT_T - 0.04, NW_Y1 - EXT_T - 0.01, z0, z0 + 1.05, MA_WAINS)
+    bm_box(bm_arch, SW_X0 + EXT_T + 0.01, SW_X1 - EXT_T - 0.01, SW_Y0 + EXT_T + 0.01, SW_Y0 + EXT_T + 0.065, z0 + 1.03, z0 + 1.08, MA_WAINS)
+    bm_box(bm_arch, SW_X0 + EXT_T + 0.01, SW_X1 - EXT_T - 0.01, SW_Y0 + EXT_T + 0.01, SW_Y0 + EXT_T + 0.06, z0, z0 + 0.13, MA_WAINS)
+    bm_box(bm_arch, SW_X0 + EXT_T + 0.01, SW_X0 + EXT_T + 0.04, SW_Y0 + EXT_T + 0.01, SW_Y1 - EXT_T - 0.01, z0, z0 + 0.13, MA_WAINS)
+    bm_box(bm_arch, CS_X0 + EXT_T + 0.01, SW_X1 - EXT_T - 0.01, 54.68, 54.73, z0, z0 + 0.13, MA_WAINS)
+    # North Wing Parlor & Library wainscot + chair rail + baseboards
+    bm_box(bm_arch, -392.02, NW_X1 - EXT_T - 0.01, NW_Y1 - EXT_T - 0.04, NW_Y1 - EXT_T - 0.01, z0, z0 + 1.05, MA_WAINS)
+    bm_box(bm_arch, -392.02, NW_X1 - EXT_T - 0.01, NW_Y1 - EXT_T - 0.065, NW_Y1 - EXT_T - 0.01, z0 + 1.03, z0 + 1.08, MA_WAINS)
+    bm_box(bm_arch, -392.02, NW_X1 - EXT_T - 0.01, NW_Y1 - EXT_T - 0.06, NW_Y1 - EXT_T - 0.01, z0, z0 + 0.13, MA_WAINS)
+    bm_box(bm_arch, NW_X1 - EXT_T - 0.04, NW_X1 - EXT_T - 0.01, NW_Y0 + EXT_T + 0.01, NW_Y1 - EXT_T - 0.01, z0, z0 + 0.13, MA_WAINS)
+    # Foyer & House Director Suite baseboards
+    bm_box(bm_arch, -396.52, -396.49, 54.88, 62.42, z0, z0 + 0.13, MA_WAINS)
+    bm_box(bm_arch, -396.52, -396.49, 66.42, 71.88, z0, z0 + 0.13, MA_WAINS)
+    bm_box(bm_arch, -396.52, CS_X1 - EXT_T - 0.01, 62.38, 62.43, z0, z0 + 0.13, MA_WAINS)
 
     # 4. Grand Hardwood & White-Spindle Staircase w/ SMOOTH Sloped Mahogany Stringer & Continuous Handrail!
     n_st = 16
@@ -174,14 +199,14 @@ def build_interior_f1(M, coll, root):
     bm_uv_quad(bm_furn, (-389.60, 74.60, z0 + 0.008), (-384.20, 74.60, z0 + 0.008),
                (-384.20, 80.20, z0 + 0.008), (-389.60, 80.20, z0 + 0.008), MF_RUG_P, uv_f)
     # Carved Cream Limestone Fireplace on North wall (X = -386.9, Y = 82.56) + Purdue Bell Tower oil painting above mantel!
-    add_fireplace(bm_furn, -386.90, NW_Y1 - EXT_T - 0.02, z0, MF_LIME, MF_IRON, MF_FIRE, MF_BRASS)
+    add_fireplace(bm_furn, -386.90, NW_Y1 - EXT_T - 0.02, z0, MF_LIME, MF_IRON, MF_FIRE, MF_BRASS, MF_LOG)
     _framed_art(bm_furn, (-386.05, NW_Y1 - EXT_T - 0.04, z0 + 1.62), (-387.75, NW_Y1 - EXT_T - 0.04, z0 + 1.62),
                 (-387.75, NW_Y1 - EXT_T - 0.04, z0 + 2.72), (-386.05, NW_Y1 - EXT_T - 0.04, z0 + 2.72), (0, -1), MF_BRASS, MF_ART_P, uv_f)
-    # Conversation Grouping: 2 Plush Tufted Sofas (Cream + Powder Blue) + 2 Wingback Armchairs + Brass Coffee Table!
+    # Conversation Grouping: 2 Plush Beveled Sofas + 2 Soft Armchairs w/ Throw Pillows + Dressed Brass Coffee Table!
     add_sofa(bm_furn, -386.90, 75.50, z0, 2.30, "N", MF_SCREAM, MF_SBLUE, MF_MAHOG)
     add_sofa(bm_furn, -389.30, 77.90, z0, 2.00, "E", MF_SBLUE, MF_GOLD, MF_MAHOG)
-    add_armchair(bm_furn, -384.60, 78.60, z0, "W", MF_SCREAM, MF_MAHOG)
-    add_armchair(bm_furn, -384.60, 76.60, z0, "W", MF_SCREAM, MF_MAHOG)
+    add_armchair(bm_furn, -384.60, 78.60, z0, "W", MF_SCREAM, MF_MAHOG, MF_SBLUE)
+    add_armchair(bm_furn, -384.60, 76.60, z0, "W", MF_SCREAM, MF_MAHOG, MF_GOLD)
     add_table(bm_furn, -386.90, 77.70, z0, 1.35, 0.78, 0.46, MF_MARBLE, MF_BRASS)
     # Dressed Parlor Coffee Table: stacked hardbound art books + brass floral bowl!
     bm_box(bm_furn, -387.35, -386.98, 77.52, 77.82, z0 + 0.46, z0 + 0.50, MF_BNAV)
@@ -205,8 +230,8 @@ def build_interior_f1(M, coll, root):
         for ky in (47.55, 48.78, 50.02, 51.25):
             add_dining_chair(bm_furn, tx - 0.88, ky, z0, "E", MF_MAHOG, MF_SBLUE)
             add_dining_chair(bm_furn, tx + 0.88, ky, z0, "W", MF_MAHOG, MF_SBLUE)
-    # Mahogany Buffet Sideboard + Framed French Iris Botanical Print on North Dining wall (cleanly clear of courtyard window!)
-    bm_box(bm_furn, -392.70, -390.60, 54.08, 54.62, z0, z0 + 0.88, MF_MAHOG)
+    # Articulated Mahogany Buffet Sideboard + Silver Tea Service + Framed French Iris Print!
+    add_sideboard(bm_furn, -392.70, -390.60, 54.08, 54.62, z0, "S", MF_MAHOG, MF_BRASS, MF_CHROME)
     _framed_art(bm_furn, (-390.80, 54.62, z0 + 1.25), (-392.60, 54.62, z0 + 1.25),
                 (-392.60, 54.62, z0 + 2.45), (-390.80, 54.62, z0 + 2.45), (0, -1), MF_BRASS, MF_ART_D, uv_f)
     # Framed Chapter Composite Gallery on Dining North-West wall
@@ -249,12 +274,15 @@ def build_interior_f1(M, coll, root):
         bm_box(bm_furn, rx - 0.65, rx + 0.65, 63.82, 64.70, z0, z0 + 2.15, MF_STEEL)
         bm_box(bm_furn, rx - 0.08, rx - 0.04, 63.76, 63.82, z0 + 0.85, z0 + 1.55, MF_CHROME)
         bm_box(bm_furn, rx + 0.04, rx + 0.08, 63.76, 63.82, z0 + 0.85, z0 + 1.55, MF_CHROME)
-    # True 5-Wall Hollow Recessed Double Stainless Sink along West Kitchen wall (sunny window above, NO mirror!)
+    # True 5-Wall Hollow Recessed Double Stainless Sink w/ Articulated Shaker Cabinet Doors, Toe-Kick & Chrome Bar Pulls!
     add_hollow_sink_vanity(bm_furn, -402.10, -401.38, 61.00, 63.40, z0, [61.75, 62.65], "E",
                            MF_WHITE, MF_STEEL, MF_STEEL, MF_CHROME, None)
-    # Classic Roman-numeral kitchen wall clock
-    _framed_art(bm_furn, (-396.68, 60.40, z0 + 2.15), (-396.68, 59.80, z0 + 2.15),
-                (-396.68, 59.80, z0 + 2.75), (-396.68, 60.40, z0 + 2.75), (-1, 0), MF_IRON, MF_CLOCK, uv_f)
+    for ky0, ky1 in [(61.08, 61.62), (61.68, 62.18), (62.24, 62.74), (62.80, 63.32)]:
+        bm_box(bm_furn, -401.38, -401.355, ky0, ky1, z0 + 0.12, z0 + 0.74, MF_WHITE)
+        bm_box(bm_furn, -401.355, -401.33, 0.5*(ky0+ky1)-0.015, 0.5*(ky0+ky1)+0.015, z0 + 0.54, z0 + 0.68, MF_CHROME)
+    # Classic Roman-numeral kitchen wall clock mounted cleanly on North wall clear of range hood!
+    _framed_art(bm_furn, (-398.15, 64.72, z0 + 1.95), (-397.55, 64.72, z0 + 1.95),
+                (-397.55, 64.72, z0 + 2.55), (-398.15, 64.72, z0 + 2.55), (0, -1), MF_IRON, MF_CLOCK, uv_f)
     for ky in (57.2, 60.0, 62.8):
         add_ceiling_drum(bm_furn, -399.30, ky, zc, MF_CHROME, MF_GLOW, r=0.22)
 
@@ -285,38 +313,51 @@ def build_interior_f1(M, coll, root):
     bm_uv_quad(bm_furn, (-395.90, 56.20, z0 + 0.008), (-392.10, 56.20, z0 + 0.008),
                (-392.10, 61.20, z0 + 0.008), (-395.90, 61.20, z0 + 0.008), MF_RUG_S, uv_f)
     add_bed(bm_furn, -395.10, 58.60, z0, "E", MF_MAHOG, MF_LINEN, MF_KLT, MF_LINEN, width=1.54, length=2.04)
+    add_nightstand(bm_furn, -396.15, 57.30, z0, "E", MF_MAHOG, MF_BRASS, MF_GLOW)
     add_study_desk(bm_furn, -392.40, 61.60, z0, "S", MF_MAHOG, MF_STEEL, MF_LAP, MF_SCREAM, uv_f)
-    add_armchair(bm_furn, -392.40, 56.60, z0, "W", MF_SBLUE, MF_MAHOG)
+    add_armchair(bm_furn, -392.40, 56.60, z0, "W", MF_SBLUE, MF_MAHOG, MF_GOLD)
     add_wardrobe(bm_furn, -396.48, -395.88, 60.40, 61.90, z0, 2.08, "E", MF_MAHOG, MF_BRASS)
     _framed_art(bm_furn, (-396.50, 57.90, z0 + 1.35), (-396.50, 59.30, z0 + 1.35),
                 (-396.50, 59.30, z0 + 2.35), (-396.50, 57.90, z0 + 2.35), (+1, 0), MF_BRASS, MF_ART_F, uv_f)
-    add_ceiling_drum(bm_furn, -393.90, 58.60, zc, MF_BRASS, MF_GLOW, r=0.22)
+    add_ceiling_drum(bm_furn, -394.40, 58.90, zc, MF_BRASS, MF_GLOW, r=0.24)
 
-    # --- (G) 1F ENCLOSED ADA GUEST RESTROOM (Central West North: X=-402.1..-396.7, Y=64.9..71.8) ---
-    # Full floor-anchored ADA Toilet Stall tucked cleanly in North corner (Y=70.1..71.8, strictly NORTH of Y=69.3 window!)
-    bm_box(bm_arch, -402.10, -400.05, 70.12, 70.18, z0 + 0.28, z0 + 2.02, MA_STALL)  # South stall panel (clear of window!)
+    # --- (G) 1F 4-WALL SUBWAY-TILED ENCLOSED ADA GUEST RESTROOM (Central West North: X=-402.1..-396.7, Y=64.9..71.8) ---
+    # 4-Wall White Subway Tile Wainscoting (Z = z0..z0+1.95 m, cleanly framing around both frosted West windows!)
+    bm_box(bm_arch, -402.12, -396.68, 64.88, 64.91, z0, z0 + 1.95, MA_BTILE)   # South wall
+    bm_box(bm_arch, -402.12, -396.68, 71.84, 71.87, z0, z0 + 1.95, MA_BTILE)   # North wall
+    bm_box(bm_arch, -396.71, -396.68, 66.38, 71.86, z0, z0 + 1.95, MA_BTILE)   # East wall
+    bm_box(bm_arch, -402.12, -402.09, 64.88, 65.44, z0, z0 + 1.95, MA_BTILE)   # West wall South pier
+    bm_box(bm_arch, -402.12, -402.09, 66.96, 68.54, z0, z0 + 1.95, MA_BTILE)   # West wall Center pier
+    bm_box(bm_arch, -402.12, -402.09, 70.06, 71.86, z0, z0 + 1.95, MA_BTILE)   # West wall North pier
+    bm_box(bm_arch, -402.12, -402.09, 65.44, 70.06, z0, z0 + 0.78, MA_BTILE)   # Below West windows
+    # Full floor-anchored ADA Toilet Stall in North-West corner (strictly NORTH of Y=69.3 window, wide open ajar door revealing toilet!)
+    bm_box(bm_arch, -402.10, -400.05, 70.12, 70.18, z0 + 0.28, z0 + 2.02, MA_STALL)  # South stall panel
     bm_box(bm_arch, -400.09, -400.01, 70.10, 70.24, z0, z0 + 2.15, MA_STALL)         # South pilaster
-    bm_box(bm_arch, -400.09, -400.01, 71.50, 71.82, z0, z0 + 2.15, MA_STALL)         # North pilaster
-    bm_box(bm_arch, -400.10, -400.00, 70.10, 71.82, z0 + 2.12, z0 + 2.18, MA_STALL)  # Continuous headrail
-    # Swung-ajar stall door revealing sculpted porcelain toilet + chrome flushometer + ADA grab bars!
-    bm_box(bm_arch, -400.85, -400.07, 71.40, 71.46, z0 + 0.28, z0 + 2.02, MA_STALL)
-    add_toilet_fixture(bm_furn, -401.70, 70.95, z0, "E", MF_PORC, MF_CHROME)
-    bm_box(bm_furn, -401.95, -400.90, 70.22, 70.26, z0 + 0.84, z0 + 0.88, MF_CHROME)  # Side ADA grab bar
-    bm_box(bm_furn, -402.04, -402.00, 70.40, 71.45, z0 + 0.84, z0 + 0.88, MF_CHROME)  # Rear ADA grab bar
-    # Twin Hollow Recessed Porcelain Vanity Sinks + Marble Counter + Brass Gooseneck Faucets + Mirrors along South wall!
+    bm_box(bm_arch, -400.09, -400.01, 71.60, 71.84, z0, z0 + 2.15, MA_STALL)         # North pilaster
+    bm_box(bm_arch, -400.10, -400.00, 70.10, 71.84, z0 + 2.12, z0 + 2.18, MA_STALL)  # Continuous headrail
+    # Swung-open stall door tucked neatly along North wall so toilet + flushometer + grab bars + TP holder shine cleanly!
+    bm_box(bm_arch, -400.04, -399.18, 71.64, 71.70, z0 + 0.28, z0 + 2.02, MA_STALL)
+    add_toilet_fixture(bm_furn, -401.28, 70.95, z0, "E", MF_PORC, MF_CHROME)
+    bm_box(bm_furn, -401.95, -400.55, 70.22, 70.26, z0 + 0.84, z0 + 0.88, MF_CHROME)  # Side ADA grab bar
+    bm_box(bm_furn, -402.04, -402.00, 70.40, 71.48, z0 + 0.84, z0 + 0.88, MF_CHROME)  # Rear ADA grab bar
+    bm_box(bm_furn, -400.75, -400.60, 70.20, 70.30, z0 + 0.62, z0 + 0.74, MF_CHROME)  # Toilet paper dispenser!
+    # Twin Hollow Recessed Porcelain Vanity Sinks + Articulated Cabinet + Mirrors + Linear Brass Vanity Sconce!
     add_hollow_sink_vanity(bm_furn, -401.40, -398.10, 64.92, 65.58, z0, [-400.45, -399.05], "N",
                            MF_WHITE, MF_MARBLE, MF_PORC, MF_BRASS, MF_MIRROR)
-    # Articulated cabinet doors & brass pulls on vanity front + soap dispensers!
     for vx0, vx1 in [(-401.30, -400.55), (-400.45, -399.80), (-399.70, -399.10), (-399.00, -398.20)]:
         bm_box(bm_furn, vx0, vx1, 65.58, 65.605, z0 + 0.12, z0 + 0.74, MF_WHITE)
         bm_box(bm_furn, 0.5*(vx0+vx1)-0.015, 0.5*(vx0+vx1)+0.015, 65.605, 65.63, z0 + 0.60, z0 + 0.66, MF_BRASS)
     for sx in (-400.80, -399.40):
         bm_cyl(bm_furn, sx, 65.10, z0 + 0.84, z0 + 0.98, 0.032, 0.028, 8, MF_BRASS)
+    # Brushed-brass linear glowing vanity sconces above BOTH mirrors!
+    for mx in (-400.45, -399.05):
+        bm_box(bm_furn, mx - 0.30, mx + 0.30, 64.92, 64.98, z0 + 2.10, z0 + 2.18, MF_BRASS)
+        bm_box(bm_furn, mx - 0.28, mx + 0.28, 64.98, 65.03, z0 + 2.11, z0 + 2.17, MF_GLOW)
     # Stainless wall towel dispenser & floor waste bin
     bm_box(bm_furn, -397.70, -397.35, 64.92, 65.06, z0 + 1.15, z0 + 1.55, MF_STEEL)
     bm_box(bm_furn, -397.70, -397.30, 64.98, 65.38, z0, z0 + 0.56, MF_STEEL)
-    add_ceiling_drum(bm_furn, -399.40, 68.40, zc, MF_BRASS, MF_GLOW, r=0.22)
-    add_ceiling_drum(bm_furn, -399.40, 66.20, zc, MF_BRASS, MF_GLOW, r=0.18)
+    add_ceiling_drum(bm_furn, -399.60, 68.40, zc, MF_BRASS, MF_GLOW, r=0.24)
+    add_ceiling_drum(bm_furn, -399.60, 66.20, zc, MF_BRASS, MF_GLOW, r=0.20)
 
     # 6. Native Cycles Invisible AREA Lights lighting EVERY 1F room cleanly (0 camera/glossy/transmission visibility!)
     warm = (1.0, 0.94, 0.84)
