@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **137 / 232 buildings verified 10/10 (95 remaining).** Tobin: **110 / 143** (33 remaining, incl. user-handled R1 WALC). Tobin Mac: **23 / 48** (25 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **138 / 232 buildings verified 10/10 (94 remaining).** Tobin: **111 / 143** (32 remaining, incl. user-handled R1 WALC). Tobin Mac: **23 / 48** (25 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231 + even ranks 78–130; master blend owner) | 143 | **110** | **33** | 76.9% |
-| **Tobin Mac** (even ranks 132–230 excl. unavailable; non-Tobin rules — no master edits) | 48 | **23** | **25** | 47.9% |
-| **Rossen** (even ranks 2–76 + unavailable 180/210 + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **137** | **95** | **59.1%** |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **111** | **32** | 77.6% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **23** | **25** | 47.9% |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
+| **All campus buildings** | **232** | **138** | **94** | **59.5%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -266,7 +266,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | Remaining |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | In progress |
 | 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | Remaining |
-| 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | [10.0/10 ext · 9.75/10 int (r01)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r01/result.json) |
+| 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | **[10.0/10 (r02)](audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_provenance_apartments_005_960f6b0/) |
 | 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | Remaining |
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | Remaining |
 | 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | Remaining |
