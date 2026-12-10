@@ -1,0 +1,41 @@
+{
+  "asset_id": "massing_house_301841332_9b3bd1f",
+  "blend_bytes": 2708176,
+  "blend_sha256": "64396091b64eea1e438c3a46c39c5c5cc1ff4d6519270dd14af8e483ed36d64d",
+  "blend_mtime": 1796862003.241,
+  "scene": "Building_massing_house_301841332_9b3bd1f",
+  "collection": "Asset_massing_house_301841332_9b3bd1f",
+  "root": "AssetRoot_massing_house_301841332_9b3bd1f",
+  "mesh_count": 11,
+  "light_count": 44,
+  "packed_images": 19,
+  "unpacked_images": [],
+  "bad_visible_lights": [],
+  "strays": [],
+  "unparented": [],
+  "cameras": [],
+  "fonts": [],
+  "libraries": [],
+  "shell_bounds_min": [
+    -994.4852,
+    721.3288,
+    0.0
+  ],
+  "shell_bounds_max": [
+    -952.0552,
+    775.7823,
+    9.16
+  ],
+  "roof_z_max": 10.2,
+  "bounds_ok": true,
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "glazing_panes": 430,
+  "blocked_glazing_out": 0,
+  "blocked_glazing_in": 0,
+  "blocked_out_samples": [],
+  "blocked_in_samples": [],
+  "PASS_ALL": true
+}

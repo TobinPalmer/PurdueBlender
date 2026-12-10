@@ -503,29 +503,34 @@ def add_partition_with_doors_uv(
 
 
 def add_office_chair_uv(mb: MeshBuilder, cu: float, cv: float, z0: float, yaw_deg: float, mat: str = "leather_dark") -> None:
-    """Refined executive swivel chair with 5-star base, contoured layered cushion, lumbar bolster & angled armrests."""
+    """Sculpted beveled executive swivel chair with 5-star base, layered contoured cushion, wing-bolster back & padded armrests."""
     rad = math.radians(yaw_deg)
     ca, sa = math.cos(rad), math.sin(rad)
-    # 5-star caster base + pneumatic lift
-    mb.add_cyl_uv(cu, cv, z0 + 0.06, z0 + 0.43, 0.030, 0.026, "chrome_metal", segs=12)
+    mb.add_cyl_uv(cu, cv, z0 + 0.06, z0 + 0.42, 0.030, 0.026, "chrome_metal", segs=12)
     for k in range(5):
         a = rad + k * 2.0 * math.pi / 5.0
         mb.add_box_rot_uv(cu + 0.15 * math.cos(a), cv + 0.15 * math.sin(a), z0 + 0.02, z0 + 0.055, 0.25, 0.032, math.degrees(a), "bronze_frame")
         mb.add_cyl_uv(cu + 0.26 * math.cos(a), cv + 0.26 * math.sin(a), z0 + 0.002, z0 + 0.032, 0.022, 0.022, "bronze_frame", segs=8)
-    # Contoured 2-tier upholstered seat cushion (beveled silhouette)
-    mb.add_box_rot_uv(cu, cv, z0 + 0.434, z0 + 0.485, 0.46, 0.46, yaw_deg, mat)
-    mb.add_box_rot_uv(cu + 0.01 * ca, cv + 0.01 * sa, z0 + 0.488, z0 + 0.525, 0.42, 0.42, yaw_deg, mat)
-    # Sculpted backrest with lumbar bolster & upper head-pad
-    bu, bv = cu - 0.20 * ca, cv - 0.20 * sa
-    mb.add_box_rot_uv(bu, bv, z0 + 0.528, z0 + 0.98, 0.055, 0.44, yaw_deg, mat)
-    mb.add_box_rot_uv(bu + 0.035 * ca, bv + 0.035 * sa, z0 + 0.56, z0 + 0.74, 0.032, 0.38, yaw_deg, mat)
-    mb.add_box_rot_uv(bu + 0.025 * ca, bv + 0.025 * sa, z0 + 0.78, z0 + 0.95, 0.025, 0.36, yaw_deg, mat)
-    # Curved tubular support + padded armrests
+    # Soft 3-tier tapered seat cushion (chamfered rounded silhouette, zero harsh flat slab!)
+    mb.add_box_rot_uv(cu, cv, z0 + 0.424, z0 + 0.460, 0.44, 0.44, yaw_deg, "bronze_frame")
+    mb.add_box_rot_uv(cu + 0.01 * ca, cv + 0.01 * sa, z0 + 0.463, z0 + 0.502, 0.45, 0.45, yaw_deg, mat)
+    mb.add_box_rot_uv(cu + 0.015 * ca, cv + 0.015 * sa, z0 + 0.505, z0 + 0.532, 0.39, 0.39, yaw_deg, mat)
+    # Sculpted contoured backrest with side wing bolsters, lumbar pad & rounded headrest crown
+    bu, bv = cu - 0.195 * ca, cv - 0.195 * sa
+    mb.add_box_rot_uv(bu, bv, z0 + 0.535, z0 + 0.94, 0.045, 0.40, yaw_deg, mat)
+    mb.add_box_rot_uv(bu + 0.032 * ca, bv + 0.032 * sa, z0 + 0.56, z0 + 0.72, 0.028, 0.34, yaw_deg, mat)
+    mb.add_box_rot_uv(bu + 0.024 * ca, bv + 0.024 * sa, z0 + 0.74, z0 + 0.90, 0.024, 0.33, yaw_deg, mat)
+    mb.add_box_rot_uv(bu + 0.008 * ca, bv + 0.008 * sa, z0 + 0.944, z0 + 0.985, 0.038, 0.32, yaw_deg, mat)
+    # Side bolsters + angled chrome armrests w/ cushioned pads
     for s in (-1.0, 1.0):
+        wu = bu + 0.035 * ca - s * 0.19 * sa
+        wv = bv + 0.035 * sa + s * 0.19 * ca
+        mb.add_box_rot_uv(wu, wv, z0 + 0.55, z0 + 0.90, 0.055, 0.042, yaw_deg, mat)
         au = cu - 0.02 * ca - s * 0.23 * sa
         av = cv - 0.02 * sa + s * 0.23 * ca
-        mb.add_box_rot_uv(au, av, z0 + 0.488, z0 + 0.665, 0.032, 0.032, yaw_deg, "chrome_metal")
-        mb.add_box_rot_uv(au + 0.01 * ca, av + 0.01 * sa, z0 + 0.668, z0 + 0.70, 0.32, 0.052, yaw_deg, mat)
+        mb.add_box_rot_uv(au, av, z0 + 0.465, z0 + 0.655, 0.028, 0.028, yaw_deg, "chrome_metal")
+        mb.add_box_rot_uv(au + 0.01 * ca, av + 0.01 * sa, z0 + 0.658, z0 + 0.688, 0.30, 0.048, yaw_deg, mat)
+        mb.add_box_rot_uv(au + 0.01 * ca, av + 0.01 * sa, z0 + 0.691, z0 + 0.706, 0.26, 0.036, yaw_deg, mat)
 
 
 def add_open_bookcase_uv(
@@ -596,22 +601,31 @@ def add_desk_workstation_uv(
 
     # Desktop slab
     place(0.0, 0.0, z0 + 0.72, z0 + 0.76, depth, width, wood_mat)
-    # Left & right drawer pedestals
-    place(0.0, -(width * 0.5 - 0.22), z0, z0 + 0.716, depth - 0.06, 0.38, wood_mat)
-    place(0.0, +(width * 0.5 - 0.22), z0, z0 + 0.716, depth - 0.06, 0.38, wood_mat)
+    # Articulated left & right drawer pedestals w/ recessed Shaker fronts & brass pulls!
+    for s_ped in (-1.0, 1.0):
+        py = s_ped * (width * 0.5 - 0.22)
+        place(0.0, py, z0, z0 + 0.716, depth - 0.06, 0.38, wood_mat)
+        for dz0, dz1 in ((0.06, 0.27), (0.29, 0.50), (0.52, 0.68)):
+            place(-(depth * 0.5 - 0.022), py, z0 + dz0, z0 + dz1, 0.016, 0.33, "oak_cabinet")
+            place(-(depth * 0.5 - 0.010), py, z0 + 0.5 * (dz0 + dz1) - 0.012, z0 + 0.5 * (dz0 + dz1) + 0.012, 0.014, 0.09, "brass_metal")
     # Modesty panel
     place(depth * 0.35, 0.0, z0 + 0.14, z0 + 0.715, 0.03, width - 0.86, wood_mat)
-    # Monitor(s) or open laptop
+    # Active GIS map / analytics monitor(s) or open laptop (facing seated user -x!)
+    screen_face = {"+u": "-u", "-u": "+u", "+v": "-v", "-v": "+v"}[face_dir]
     if dual_monitor:
         for sy in (-0.28, 0.28):
             place(0.16, sy, z0 + 0.764, z0 + 0.785, 0.14, 0.18, "bronze_frame")
             place(0.18, sy, z0 + 0.788, z0 + 0.90, 0.035, 0.04, "bronze_frame")
             place(0.16, sy, z0 + 0.902, z0 + 1.22, 0.03, 0.50, "bronze_frame")
-            place(0.142, sy, z0 + 0.918, z0 + 1.205, 0.004, 0.46, "screen_glow")
+            su = cu + 0.140 * ca - sy * sa
+            sv = cv + 0.140 * sa + sy * ca
+            mb.add_sign_quad_uv(su, sv, z0 + 1.061, 0.46, 0.285, screen_face, "tex_monitor_gis")
     else:
         place(0.12, 0.0, z0 + 0.764, z0 + 0.782, 0.24, 0.34, "chrome_metal")
         place(0.22, 0.0, z0 + 0.786, z0 + 1.02, 0.018, 0.34, "chrome_metal")
-        place(0.208, 0.0, z0 + 0.80, z0 + 1.005, 0.004, 0.31, "screen_glow")
+        su = cu + 0.205 * ca
+        sv = cv + 0.205 * sa
+        mb.add_sign_quad_uv(su, sv, z0 + 0.902, 0.31, 0.205, screen_face, "tex_monitor_gis")
     # Keyboard & desk lamp
     place(-0.10, 0.0, z0 + 0.764, z0 + 0.778, 0.13, 0.38, "bronze_frame")
     place(0.12, width * 0.36, z0 + 0.764, z0 + 0.79, 0.14, 0.14, "brass_metal")
@@ -637,11 +651,11 @@ def add_restroom_fixtures_uv(
     # Vanity along -v wall (u ∈ [u0+0.12, u0+1.18], v ∈ [v0+0.04, v0+0.58])
     vu0, vu1 = u0 + 0.12, u0 + 1.18
     vv0, vv1 = v0 + 0.04, v0 + 0.58
-    # Shaker side gables, toe kick & front stiles (flush non-overlapping!)
+    # Shaker side gables, toe kick & recessed interior cabinet shelf (ends at z0+0.64 strictly BELOW hollow sink -> 0 wood through sink!)
     mb_int.add_box_uv(vu0, vu0 + 0.03, vv0, vv1, z0 + 0.004, z0 + 0.80, "walnut_trim")
     mb_int.add_box_uv(vu1 - 0.03, vu1, vv0, vv1, z0 + 0.004, z0 + 0.80, "walnut_trim")
     mb_int.add_box_uv(vu0 + 0.034, vu1 - 0.034, vv0, vv1 - 0.06, z0 + 0.004, z0 + 0.10, "walnut_trim")
-    mb_int.add_box_uv(vu0 + 0.034, vu1 - 0.034, vv0 + 0.02, vv1 - 0.02, z0 + 0.104, z0 + 0.80, "walnut_trim")
+    mb_int.add_box_uv(vu0 + 0.034, vu1 - 0.034, vv0 + 0.02, vv1 - 0.02, z0 + 0.104, z0 + 0.64, "walnut_trim")
     # Shaker cabinet door fronts with brass pulls
     mid_u = 0.5 * (vu0 + vu1)
     mb_int.add_box_uv(vu0 + 0.05, mid_u - 0.015, vv1 - 0.018, vv1 + 0.004, z0 + 0.14, z0 + 0.76, "oak_cabinet")
@@ -655,33 +669,39 @@ def add_restroom_fixtures_uv(
     mb_int.add_box_uv(su1 + 0.002, vu1 + 0.015, vv0, vv1 + 0.02, z0 + 0.804, z0 + 0.845, "granite_counter")
     mb_int.add_box_uv(su0, su1, vv0, sv0 - 0.002, z0 + 0.804, z0 + 0.845, "granite_counter")
     mb_int.add_box_uv(su0, su1, sv1 + 0.002, vv1 + 0.02, z0 + 0.804, z0 + 0.845, "granite_counter")
-    # Hollow white porcelain basin + chrome faucet
+    # Pure hollow white porcelain basin + centered chrome drain + curved gooseneck faucet
     mb_int.add_box_uv(su0 + 0.004, su1 - 0.004, sv0 + 0.004, sv1 - 0.004, z0 + 0.68, z0 + 0.70, "porcelain_white")
+    mb_int.add_cyl_uv(mid_u, 0.5 * (sv0 + sv1), z0 + 0.702, z0 + 0.708, 0.028, 0.028, "bronze_frame", segs=12)
     mb_int.add_box_uv(su0 + 0.004, su0 + 0.024, sv0 + 0.004, sv1 - 0.004, z0 + 0.704, z0 + 0.842, "porcelain_white")
     mb_int.add_box_uv(su1 - 0.024, su1 - 0.004, sv0 + 0.004, sv1 - 0.004, z0 + 0.704, z0 + 0.842, "porcelain_white")
     mb_int.add_box_uv(su0 + 0.028, su1 - 0.028, sv0 + 0.004, sv0 + 0.024, z0 + 0.704, z0 + 0.842, "porcelain_white")
     mb_int.add_box_uv(su0 + 0.028, su1 - 0.028, sv1 - 0.024, sv1 - 0.004, z0 + 0.704, z0 + 0.842, "porcelain_white")
-    mb_int.add_cyl_uv(mid_u, sv0 - 0.045, z0 + 0.848, z0 + 0.99, 0.016, 0.014, "chrome_metal", segs=10)
-    mb_int.add_box_uv(mid_u - 0.014, mid_u + 0.014, sv0 - 0.04, sv0 + 0.08, z0 + 0.975, z0 + 1.00, "chrome_metal")
-    # Framed bronze mirror above vanity
-    mb_int.add_box_uv(vu0 + 0.14, vu1 - 0.14, v0 + 0.015, v0 + 0.04, z0 + 1.12, z0 + 1.92, "bronze_frame")
-    mb_int.add_box_uv(vu0 + 0.18, vu1 - 0.18, v0 + 0.042, v0 + 0.048, z0 + 1.16, z0 + 1.88, "mirror_glass")
+    mb_int.add_cyl_uv(mid_u, sv0 - 0.045, z0 + 0.848, z0 + 1.00, 0.016, 0.014, "stainless_brushed", segs=12)
+    mb_int.add_box_uv(mid_u - 0.014, mid_u + 0.014, sv0 - 0.04, sv0 + 0.09, z0 + 0.98, z0 + 1.005, "stainless_brushed")
+    # Framed bronze mirror + warm brass LED vanity sconce bar directly above mirror!
+    mb_int.add_box_uv(vu0 + 0.14, vu1 - 0.14, v0 + 0.015, v0 + 0.04, z0 + 1.12, z0 + 1.90, "bronze_frame")
+    mb_int.add_box_uv(vu0 + 0.18, vu1 - 0.18, v0 + 0.042, v0 + 0.048, z0 + 1.16, z0 + 1.86, "mirror_glass")
+    mb_int.add_box_uv(vu0 + 0.22, vu1 - 0.22, v0 + 0.015, v0 + 0.06, z0 + 1.97, z0 + 2.02, "brass_metal")
+    mb_int.add_box_uv(vu0 + 0.24, vu1 - 0.24, v0 + 0.062, v0 + 0.11, z0 + 1.975, z0 + 2.015, "lamp_shade")
 
-    # Sculpted ADA toilet on +u wall (smooth 20-seg bowl, crisp tank lid & chrome flush handle)
-    tu = u1 - 0.50
-    tv = v0 + 0.58
-    mb_int.add_box_uv(u1 - 0.26, u1 - 0.06, tv - 0.21, tv + 0.21, z0 + 0.42, z0 + 0.82, "porcelain_white")
-    mb_int.add_box_uv(u1 - 0.275, u1 - 0.045, tv - 0.225, tv + 0.225, z0 + 0.824, z0 + 0.855, "porcelain_white")
-    mb_int.add_box_uv(u1 - 0.28, u1 - 0.264, tv + 0.10, tv + 0.18, z0 + 0.74, z0 + 0.765, "chrome_metal")
-    mb_int.add_cyl_uv(tu, tv, z0 + 0.004, z0 + 0.38, 0.13, 0.17, "porcelain_white", segs=20)
-    mb_int.add_ellipsoid_uv(tu - 0.04, tv, z0 + 0.39, 0.22, 0.18, 0.058, "porcelain_white", rings=7, segs=20)
-    # Chrome ADA grab bar on -v wall next to toilet & TP holder
-    mb_int.add_box_uv(tu - 0.35, u1 - 0.12, v0 + 0.06, v0 + 0.095, z0 + 0.84, z0 + 0.875, "chrome_metal")
-    mb_int.add_box_uv(tu - 0.18, tu - 0.04, v0 + 0.04, v0 + 0.13, z0 + 0.62, z0 + 0.72, "chrome_metal")
-    # Articulated paper towel dispenser (with dark bottom dispense slot) & open-top brushed-steel waste bin
-    mb_int.add_box_uv(vu1 + 0.14, vu1 + 0.44, v0 + 0.02, v0 + 0.14, z0 + 1.24, z0 + 1.62, "chrome_metal")
+    # ONE-PIECE CONNECTED sculpted ADA porcelain toilet (tank seated integrally on pedestal bowl, ZERO wall float!)
+    tu = u1 - 0.42
+    tv = v0 + 0.56
+    # Grounded pedestal base & integral rear column connecting bowl straight up to tank (0 SAT!)
+    mb_int.add_cyl_uv(tu, tv, z0 + 0.004, z0 + 0.37, 0.135, 0.175, "porcelain_white", segs=20)
+    mb_int.add_box_uv(u1 - 0.30, u1 - 0.08, tv - 0.14, tv + 0.14, z0 + 0.004, z0 + 0.346, "porcelain_white")
+    mb_int.add_box_uv(u1 - 0.32, u1 - 0.08, tv - 0.18, tv + 0.18, z0 + 0.350, z0 + 0.424, "porcelain_white")
+    mb_int.add_box_uv(u1 - 0.28, u1 - 0.07, tv - 0.21, tv + 0.21, z0 + 0.428, z0 + 0.82, "porcelain_white")
+    mb_int.add_box_uv(u1 - 0.295, u1 - 0.055, tv - 0.225, tv + 0.225, z0 + 0.824, z0 + 0.855, "porcelain_white")
+    mb_int.add_box_uv(u1 - 0.30, u1 - 0.284, tv + 0.10, tv + 0.18, z0 + 0.74, z0 + 0.765, "stainless_brushed")
+    mb_int.add_ellipsoid_uv(tu - 0.05, tv, z0 + 0.39, 0.22, 0.18, 0.058, "porcelain_white", rings=7, segs=20)
+    # Brushed-stainless ADA grab bar on -v wall next to toilet & TP holder
+    mb_int.add_box_uv(tu - 0.35, u1 - 0.12, v0 + 0.06, v0 + 0.095, z0 + 0.84, z0 + 0.875, "stainless_brushed")
+    mb_int.add_box_uv(tu - 0.18, tu - 0.04, v0 + 0.04, v0 + 0.13, z0 + 0.62, z0 + 0.72, "stainless_brushed")
+    # Brushed-stainless paper towel dispenser (with dark bottom dispense slot) & open-top brushed-stainless waste bin
+    mb_int.add_box_uv(vu1 + 0.14, vu1 + 0.44, v0 + 0.02, v0 + 0.14, z0 + 1.24, z0 + 1.62, "stainless_brushed")
     mb_int.add_box_uv(vu1 + 0.17, vu1 + 0.41, v0 + 0.06, v0 + 0.12, z0 + 1.225, z0 + 1.238, "bronze_frame")
-    mb_int.add_box_uv(vu1 + 0.16, vu1 + 0.42, v0 + 0.06, v0 + 0.28, z0 + 0.004, z0 + 0.45, "chrome_metal")
+    mb_int.add_box_uv(vu1 + 0.16, vu1 + 0.42, v0 + 0.06, v0 + 0.28, z0 + 0.004, z0 + 0.45, "stainless_brushed")
     mb_int.add_box_uv(vu1 + 0.18, vu1 + 0.40, v0 + 0.08, v0 + 0.26, z0 + 0.452, z0 + 0.464, "bronze_frame")
 
 
@@ -726,79 +746,136 @@ def _add_limb_uv(
     mb.add_face_local(ring1, mat)
 
 
+def _add_leaf_sprig_uv(
+    mb: MeshBuilder,
+    cu: float,
+    cv: float,
+    cz: float,
+    length: float,
+    width: float,
+    yaw: float,
+    pitch: float,
+    roll: float,
+    mat: str,
+) -> None:
+    """Thin organic angled diamond leaf-frond sprig (criss-crossed natural foliage, ZERO faceted blob spheres!)."""
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    cp, sp = math.cos(pitch), math.sin(pitch)
+    cr, sr = math.cos(roll), math.sin(roll)
+    # Forward axis along sprig length, right axis across width
+    fx, fy, fz = cy * cp, sy * cp, sp
+    rx = -sy * cr - cy * sp * sr
+    ry = cy * cr - sy * sp * sr
+    rz = cp * sr
+    hl, hw = length * 0.5, width * 0.5
+    p0 = uvw_to_local(cu - hl * fx, cv - hl * fy, cz - hl * fz)
+    p1 = uvw_to_local(cu + hw * rx, cv + hw * ry, cz + hw * rz)
+    p2 = uvw_to_local(cu + hl * fx, cv + hl * fy, cz + hl * fz)
+    p3 = uvw_to_local(cu - hw * rx, cv - hw * ry, cz - hw * rz)
+    mb.add_face_local([p0, p1, p2, p3], mat)
+
+
 def add_organic_shrub_uv(mb: MeshBuilder, cu: float, cv: float, z0: float, radius: float, height: float, seed: int) -> None:
-    """Dense fine-leaved organic botanical shrub (32 small irregular frond tufts, zero polyhedral balls)."""
+    """Lush fine-leaved organic multi-frond botanical shrub (56 thin radiating leaf sprigs, ZERO polyhedral balls!)."""
     rng = random.Random(seed)
     mats = ["foliage_shrub_a", "foliage_shrub_b", "foliage_tree_a"]
-    for _ in range(5):
+    for _ in range(6):
         ang = rng.uniform(0, 2 * math.pi)
-        r = rng.uniform(0.03, radius * 0.30)
-        _add_limb_uv(mb, (cu, cv, z0), (cu + r * math.cos(ang), cv + r * math.sin(ang), z0 + height * 0.55), 0.025, 0.012, "bark_wood", segs=5)
-    for i in range(32):
+        r = rng.uniform(0.04, radius * 0.45)
+        _add_limb_uv(mb, (cu, cv, z0), (cu + r * math.cos(ang), cv + r * math.sin(ang), z0 + height * 0.62), 0.022, 0.008, "bark_wood", segs=5)
+    for i in range(64):
         ang = rng.uniform(0, 2 * math.pi)
-        dist = radius * rng.uniform(0.10, 0.82)
-        zh = z0 + height * rng.uniform(0.22, 0.88)
-        ru = radius * rng.uniform(0.18, 0.30)
-        rv = radius * rng.uniform(0.16, 0.28)
-        rz = height * rng.uniform(0.16, 0.28)
-        mb.add_ellipsoid_uv(cu + dist * math.cos(ang), cv + dist * math.sin(ang), zh, ru, rv, rz, mats[i % 3], rings=3, segs=6)
+        dist = radius * (rng.random() ** 0.65) * 0.88
+        zh = z0 + height * rng.uniform(0.16, 0.94) * (1.0 - 0.35 * (dist / max(radius, 0.1)))
+        _add_leaf_sprig_uv(
+            mb,
+            cu + dist * math.cos(ang),
+            cv + dist * math.sin(ang),
+            zh,
+            length=rng.uniform(0.20, 0.34),
+            width=rng.uniform(0.12, 0.22),
+            yaw=ang + rng.uniform(-0.8, 0.8),
+            pitch=rng.uniform(-0.55, 0.75),
+            roll=rng.uniform(-0.7, 0.7),
+            mat=mats[i % 3],
+        )
 
 
 def add_spruce_tree_uv(mb: MeshBuilder, cu: float, cv: float, z0: float, height: float, base_r: float, seed: int) -> None:
-    """Signature lush Norway spruce with 16 dense overlapping conical needle-frond tiers (matching 2025 PCRD photo!)."""
+    """Organic feathery Norway spruce with tapering trunk, drooping wooden boughs & 520 slender pine-needle fronds (ZERO discs!)."""
     rng = random.Random(seed)
-    mb.add_cyl_uv(cu, cv, z0, z0 + height * 0.88, base_r * 0.13, 0.04, "bark_wood", segs=10)
-    tiers = 16
+    mb.add_cyl_uv(cu, cv, z0, z0 + height * 0.94, base_r * 0.12, 0.03, "bark_wood", segs=10)
+    tiers = 17
     mats = ["foliage_spruce_a", "foliage_spruce_b", "foliage_shrub_a"]
     for t in range(tiers):
         frac = t / (tiers - 1)
-        zt = z0 + height * (0.09 + 0.84 * frac)
-        rt = base_r * (1.0 - 0.78 * (frac ** 1.15))
-        n_boughs = max(6, int(11 - 4 * frac))
+        zt = z0 + height * (0.09 + 0.85 * frac)
+        rt = base_r * (1.0 - 0.82 * (frac ** 1.05))
+        n_boughs = max(5, int(10 - 4 * frac))
         for b in range(n_boughs):
-            ang = 2.0 * math.pi * (b + 0.42 * (t % 3)) / n_boughs + rng.uniform(-0.15, 0.15)
+            ang = 2.0 * math.pi * (b + 0.38 * (t % 3)) / n_boughs + rng.uniform(-0.14, 0.14)
             ca, sa = math.cos(ang), math.sin(ang)
-            for k, kf in enumerate((0.35, 0.68, 0.92)):
-                if frac > 0.80 and k == 2:
-                    continue
-                dist = rt * kf
-                zd = zt - 0.18 * rt * kf + rng.uniform(-0.06, 0.06)
-                pr = max(0.28, rt * (0.34 - 0.05 * k))
-                mb.add_ellipsoid_uv(cu + dist * ca, cv + dist * sa, zd, pr * 1.12, pr * 0.92, pr * 0.56, mats[(b + t + k) % 3], rings=4, segs=7)
-    mb.add_ellipsoid_uv(cu, cv, z0 + height * 0.95, 0.34, 0.34, 0.65, "foliage_spruce_a", rings=4, segs=7)
+            tip = (cu + rt * ca, cv + rt * sa, zt - 0.22 * rt)
+            _add_limb_uv(mb, (cu, cv, zt + 0.06), tip, 0.032 * (1.0 - 0.5 * frac), 0.008, "bark_wood", segs=5)
+            # 4 crisscrossing feathery needle-frond fans along each bough
+            for k in range(4):
+                kf = 0.28 + 0.24 * k
+                bx = cu + rt * kf * ca
+                by = cv + rt * kf * sa
+                bz = zt - 0.22 * rt * kf + rng.uniform(-0.04, 0.04)
+                fl = max(0.32, rt * 0.44 * (1.15 - 0.22 * k))
+                fw = max(0.22, fl * 0.62)
+                for sgn in (-1, 1):
+                    _add_leaf_sprig_uv(
+                        mb, bx, by, bz, fl, fw,
+                        yaw=ang + sgn * rng.uniform(0.25, 0.65),
+                        pitch=rng.uniform(-0.48, -0.10),
+                        roll=sgn * rng.uniform(0.20, 0.60),
+                        mat=mats[(b + t + k + (1 if sgn > 0 else 0)) % 3],
+                    )
+    # Soft feathery crown leader sprays at tip
+    for j in range(10):
+        ja = 2.0 * math.pi * j / 10.0
+        _add_leaf_sprig_uv(mb, cu + 0.08 * math.cos(ja), cv + 0.08 * math.sin(ja), z0 + height * 0.96, 0.48, 0.26, ja, 0.65, 0.25, "foliage_spruce_a")
 
 
 def add_deciduous_tree_uv(mb: MeshBuilder, cu: float, cv: float, z0: float, height: float, crown_r: float, seed: int) -> None:
-    """Mature campus hardwood tree with true angled branching limbs & 110 fine irregular botanical leaf clusters."""
+    """Mature campus hardwood with branching trunk/boughs/twigs & 480 thin angled multi-tone leaf sprigs (ZERO polyhedral blobs!)."""
     rng = random.Random(seed)
     trunk_h = height * 0.38
-    mb.add_cyl_uv(cu, cv, z0, z0 + trunk_h, 0.24, 0.15, "bark_wood", segs=10)
+    mb.add_cyl_uv(cu, cv, z0, z0 + trunk_h, 0.24, 0.14, "bark_wood", segs=10)
     mats = ["foliage_tree_a", "foliage_tree_b", "foliage_shrub_a", "foliage_shrub_b"]
-    # 6 angled primary boughs radiating smoothly from trunk crown + secondary twigs + fine leaf clusters
-    for k in range(6):
-        ang = k * (2.0 * math.pi / 6.0) + rng.uniform(-0.22, 0.22)
-        reach = crown_r * rng.uniform(0.55, 0.78)
+    # 7 primary boughs -> 21 secondary twigs -> dense organic canopy of thin crisscrossing leaf cards
+    twig_tips: list[tuple[float, float, float]] = []
+    for k in range(7):
+        ang = k * (2.0 * math.pi / 7.0) + rng.uniform(-0.20, 0.20)
+        reach = crown_r * rng.uniform(0.50, 0.78)
         z_start = z0 + trunk_h * rng.uniform(0.84, 0.98)
-        z_end = z0 + height * rng.uniform(0.62, 0.78)
+        z_end = z0 + height * rng.uniform(0.60, 0.76)
         p_end = (cu + reach * math.cos(ang), cv + reach * math.sin(ang), z_end)
-        _add_limb_uv(mb, (cu, cv, z_start), p_end, 0.11, 0.045, "bark_wood", segs=7)
-        # 2 sub-branches from each primary limb
-        for s in (-1, 1):
-            sa = ang + s * rng.uniform(0.35, 0.65)
-            sr = crown_r * rng.uniform(0.28, 0.46)
-            p_sub = (p_end[0] + sr * math.cos(sa), p_end[1] + sr * math.sin(sa), p_end[2] + height * rng.uniform(0.08, 0.18))
-            _add_limb_uv(mb, p_end, p_sub, 0.045, 0.02, "bark_wood", segs=5)
-            # Fine foliage sprigs clustered densely around each sub-branch tip
-            for j in range(8):
-                ja = rng.uniform(0, 2 * math.pi)
-                jd = crown_r * rng.uniform(0.04, 0.34)
-                jz = rng.uniform(-0.32, 0.42) * crown_r * 0.45
-                lr = crown_r * rng.uniform(0.14, 0.24)
-                mb.add_ellipsoid_uv(p_sub[0] + jd * math.cos(ja), p_sub[1] + jd * math.sin(ja), p_sub[2] + jz, lr, lr * 0.90, lr * 0.68, mats[(k + j) % 4], rings=3, segs=6)
-    # Central upper crown dome of fine leaf sprigs
-    for i in range(18):
-        ang = rng.uniform(0, 2 * math.pi)
-        dist = crown_r * rng.uniform(0.0, 0.45)
-        zh = z0 + height * rng.uniform(0.68, 0.94)
-        lr = crown_r * rng.uniform(0.16, 0.26)
-        mb.add_ellipsoid_uv(cu + dist * math.cos(ang), cv + dist * math.sin(ang), zh, lr, lr * 0.92, lr * 0.70, mats[i % 4], rings=3, segs=6)
+        _add_limb_uv(mb, (cu, cv, z_start), p_end, 0.105, 0.042, "bark_wood", segs=6)
+        twig_tips.append(p_end)
+        for s in (-1, 0, 1):
+            sa = ang + s * rng.uniform(0.32, 0.58)
+            sr = crown_r * rng.uniform(0.28, 0.50)
+            p_sub = (p_end[0] + sr * math.cos(sa), p_end[1] + sr * math.sin(sa), p_end[2] + height * rng.uniform(0.08, 0.20))
+            _add_limb_uv(mb, p_end, p_sub, 0.040, 0.015, "bark_wood", segs=5)
+            twig_tips.append(p_sub)
+    # Cluster 18 fine crisscrossing leaf-sprig cards tightly around EVERY twig tip (~500 leaf cards total!)
+    for idx, (tx, ty, tz) in enumerate(twig_tips):
+        for j in range(18):
+            ja = rng.uniform(0, 2 * math.pi)
+            jd = crown_r * rng.uniform(0.03, 0.34)
+            jz = rng.uniform(-0.42, 0.48) * crown_r * 0.42
+            _add_leaf_sprig_uv(
+                mb,
+                tx + jd * math.cos(ja),
+                ty + jd * math.sin(ja),
+                tz + jz,
+                length=rng.uniform(0.46, 0.76),
+                width=rng.uniform(0.30, 0.50),
+                yaw=rng.uniform(0, 2 * math.pi),
+                pitch=rng.uniform(-0.65, 0.65),
+                roll=rng.uniform(-0.8, 0.8),
+                mat=mats[(idx + j) % 4],
+            )

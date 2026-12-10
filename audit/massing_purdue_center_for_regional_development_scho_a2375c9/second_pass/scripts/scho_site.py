@@ -29,8 +29,9 @@ def build_site(mb_site: MeshBuilder, mb_foliage: MeshBuilder) -> None:
 
     # Mulch foundation planting beds (strictly clear of foundation, chimneys, piers & walks!)
     mb_site.add_box_uv(5.45, 10.65, 7.52, 8.95, 0.0, 0.04, "mulch_bed")       # North gable planting bed
-    mb_site.add_box_uv(11.55, 12.85, -6.95, -1.55, 0.0, 0.04, "mulch_bed")    # East Northwestern Ave bed (clear of piers & chimney!)
-    mb_site.add_box_uv(2.25, 5.45, -12.05, -10.60, 0.0, 0.04, "mulch_bed")    # South Cherry Lane bed (clear of South chimney!)
+    mb_site.add_box_uv(11.55, 12.85, -6.95, -1.55, 0.0, 0.04, "mulch_bed")    # East Northwestern Ave bed
+    mb_site.add_box_uv(2.25, 5.45, -12.05, -10.60, 0.0, 0.04, "mulch_bed")    # South Cherry Lane bed
+    mb_site.add_box_uv(-3.20, -1.70, -11.75, -10.35, 0.0, 0.04, "mulch_bed")  # SW South shrub mulch bed (EXT-R1-1!)
     mb_site.add_box_uv(-10.95, -9.52, 0.20, 8.40, 0.0, 0.04, "mulch_bed")     # West wing bed
 
     # PURDUE BUILDING MONUMENT SIGN (clear of curb at v = 9.35!)
@@ -48,13 +49,13 @@ def build_site(mb_site: MeshBuilder, mb_foliage: MeshBuilder) -> None:
     # =========================================================================
     # SIGNATURE BOTANICAL LANDSCAPING (never blocking windows or monument sign!)
     # =========================================================================
-    # 1. Prominent tall evergreen spruce on NE lawn (clear of East Foyer windows by >1.2 m!)
-    add_spruce_tree_uv(mb_foliage, 13.35, 4.65, 0.0, height=11.4, base_r=2.05, seed=21910)
+    # 1. Signature NE Norway Spruce shifted ~2.3 m SE clear of BOTH 1F/2F NE windows & "S" on monument sign (EXT-R1-1!)
+    add_spruce_tree_uv(mb_foliage, 13.45, 2.25, 0.0, height=10.4, base_r=1.78, seed=21910)
 
     # 2. Mature campus deciduous hardwoods framing the parcel perimeter (100% clear of hero camera sightlines!)
-    add_deciduous_tree_uv(mb_foliage, -11.9, -9.8, 0.0, height=11.4, crown_r=3.0, seed=21911)
-    add_deciduous_tree_uv(mb_foliage, -12.2, 7.6, 0.0, height=10.6, crown_r=2.6, seed=21912)
-    add_deciduous_tree_uv(mb_foliage, 15.8, -10.6, 0.0, height=10.8, crown_r=2.7, seed=21913)
+    add_deciduous_tree_uv(mb_foliage, -11.9, -9.8, 0.0, height=11.0, crown_r=2.8, seed=21911)
+    add_deciduous_tree_uv(mb_foliage, -12.2, 7.6, 0.0, height=10.4, crown_r=2.5, seed=21912)
+    add_deciduous_tree_uv(mb_foliage, 15.8, -10.6, 0.0, height=10.6, crown_r=2.6, seed=21913)
 
     # 3. Low organic multi-frond foundation shrubs (kept <= 0.72 m tall & >= 0.65 m clear of all walls/glazing!)
     shrub_spots = [

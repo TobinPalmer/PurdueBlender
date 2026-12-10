@@ -87,11 +87,11 @@ def make_pcrd_map_screen() -> None:
     W, H = 1280, 720
     im = Image.new("RGBA", (W * 2, H * 2), (244, 246, 249, 255))
     d = ImageDraw.Draw(im)
-    # Top Purdue dark header
+    # Top Purdue dark header (generous horizontal margin -> ZERO text collision!)
     d.rectangle([0, 0, W * 2, 185], fill=(26, 28, 32, 255))
     d.rectangle([0, 175, W * 2, 192], fill=(207, 185, 145, 255))
-    d.text((75, 92), "PURDUE CENTER FOR REGIONAL DEVELOPMENT (PCRD)", font=_font(54, True, False), fill=(207, 185, 145, 255), anchor="lm")
-    d.text((W * 2 - 75, 92), "INDIANA REGIONAL DASHBOARD", font=_font(46, False, False), fill=(235, 235, 235, 255), anchor="rm")
+    d.text((75, 92), "PURDUE CENTER FOR REGIONAL DEVELOPMENT", font=_font(44, True, False), fill=(207, 185, 145, 255), anchor="lm")
+    d.text((W * 2 - 75, 92), "INDIANA DATA DASHBOARD", font=_font(42, False, False), fill=(235, 235, 235, 255), anchor="rm")
 
     # Left panel: Stylized Indiana 92-county choropleth map
     d.rectangle([60, 235, 960, 1375], fill=(255, 255, 255, 255), outline=(205, 212, 222, 255), width=4)
@@ -148,33 +148,119 @@ def make_pcrd_map_screen() -> None:
 
 
 def make_whiteboard() -> None:
-    """Clean academic research whiteboard for West Wing Data Lab & 2F Collaboration Room."""
+    """High-contrast academic research whiteboard for 1F West Wing Data Lab."""
     W, H = 1024, 640
-    im = Image.new("RGBA", (W * 2, H * 2), (248, 249, 251, 255))
+    im = Image.new("RGBA", (W * 2, H * 2), (246, 248, 251, 255))
     d = ImageDraw.Draw(im)
-    d.rectangle([16, 16, W * 2 - 16, H * 2 - 16], outline=(165, 172, 182, 255), width=10)
-    d.text((90, 105), "PCRD RESEARCH AGENDA  —  SCHOWE HOUSE", font=_font(56, True, False), fill=(26, 56, 104, 255), anchor="lm")
-    d.line([85, 155, W * 2 - 85, 155], fill=(42, 86, 148, 255), width=6)
+    d.rectangle([16, 16, W * 2 - 16, H * 2 - 16], outline=(135, 145, 160, 255), width=12)
+    d.text((90, 105), "PCRD RESEARCH AGENDA  —  SCHOWE HOUSE", font=_font(56, True, False), fill=(16, 38, 82, 255), anchor="lm")
+    d.line([85, 155, W * 2 - 85, 155], fill=(24, 62, 124, 255), width=8)
     bullets = [
-        ("1. Broadband Equity & Digital Inclusion", (34, 38, 46, 255)),
-        ("   • Rural fiber mapping across 92 Indiana counties", (74, 82, 96, 255)),
-        ("2. Regional Economic & Workforce Resilience", (34, 38, 46, 255)),
-        ("   • READI 2.0 corridor impact + cluster analytics", (74, 82, 96, 255)),
-        ("3. Community Leadership & Quality of Place", (34, 38, 46, 255)),
-        ("   • Municipal workshops & Extension partnerships", (74, 82, 96, 255)),
+        ("1. Broadband Equity & Digital Inclusion", (16, 20, 28, 255)),
+        ("   • Rural fiber mapping across 92 Indiana counties", (34, 42, 56, 255)),
+        ("2. Regional Economic & Workforce Resilience", (16, 20, 28, 255)),
+        ("   • READI 2.0 corridor impact + cluster analytics", (34, 42, 56, 255)),
+        ("3. Community Leadership & Quality of Place", (16, 20, 28, 255)),
+        ("   • Municipal workshops & Extension partnerships", (34, 42, 56, 255)),
     ]
     y = 245
     for txt, col in bullets:
-        d.text((100, y), txt, font=_font(44, not txt.startswith(" "), False), fill=col, anchor="lm")
+        d.text((100, y), txt, font=_font(44, True if not txt.startswith(" ") else False, False), fill=col, anchor="lm")
         y += 96
-    # Simple sketched flow boxes on right side
     boxes = [(1460, 260, "GIS DATA"), (1460, 500, "POLICY LAB"), (1460, 740, "INDIANA IMPACT")]
     for bx, by, lbl in boxes:
-        d.rounded_rectangle([bx, by, bx + 460, by + 150], radius=24, outline=(168, 62, 52, 255), width=6)
-        d.text((bx + 230, by + 75), lbl, font=_font(44, True, False), fill=(154, 48, 40, 255), anchor="mm")
-    d.line([1690, 410, 1690, 500], fill=(38, 102, 74, 255), width=7)
-    d.line([1690, 650, 1690, 740], fill=(38, 102, 74, 255), width=7)
+        d.rounded_rectangle([bx, by, bx + 460, by + 150], radius=24, outline=(148, 36, 28, 255), width=8)
+        d.text((bx + 230, by + 75), lbl, font=_font(44, True, False), fill=(134, 28, 22, 255), anchor="mm")
+    d.line([1690, 410, 1690, 500], fill=(22, 86, 56, 255), width=9)
+    d.line([1690, 650, 1690, 740], fill=(22, 86, 56, 255), width=9)
     _save_ss(im, "scho_whiteboard.png", W, H)
+
+
+def make_collab_board() -> None:
+    """Unique 2F Collaboration Room project sprint & READI 2.0 planning board."""
+    W, H = 1024, 640
+    im = Image.new("RGBA", (W * 2, H * 2), (247, 249, 252, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([16, 16, W * 2 - 16, H * 2 - 16], outline=(135, 145, 160, 255), width=12)
+    d.rectangle([28, 28, W * 2 - 28, 170], fill=(28, 34, 44, 255))
+    d.text((W, 99), "INDIANA REGIONAL COLLABORATION  •  Q2 MILESTONES", font=_font(50, True, False), fill=(214, 190, 142, 255), anchor="mm")
+    cols = [
+        (80, "DISCOVERY & GIS", (42, 84, 134, 255), ["County Fiber Audit", "Commuter Sheds", "Census Tract Layers"]),
+        (730, "POLICY ANALYSIS", (152, 114, 48, 255), ["READI 2.0 ROI Model", "Housing Affordability", "Workforce Pipelines"]),
+        (1380, "FIELD PARTNERS", (38, 102, 74, 255), ["Mayor Roundtables", "Purdue Extension", "Grant Briefings"]),
+    ]
+    for cx, title, col, items in cols:
+        d.rectangle([cx, 220, cx + 590, 310], fill=col)
+        d.text((cx + 295, 265), title, font=_font(40, True, False), fill=(255, 255, 255, 255), anchor="mm")
+        for idx, it in enumerate(items):
+            cy = 360 + idx * 240
+            d.rounded_rectangle([cx + 20, cy, cx + 570, cy + 190], radius=20, fill=(255, 254, 248, 255), outline=col, width=6)
+            d.text((cx + 295, cy + 95), it, font=_font(40, True, False), fill=(24, 28, 36, 255), anchor="mm")
+    _save_ss(im, "scho_collab_board.png", W, H)
+
+
+def make_wabash_art() -> None:
+    """Unique framed Tippecanoe / Wabash Valley autumn landscape art for Director's Suite."""
+    W, H = 768, 640
+    im = Image.new("RGBA", (W * 2, H * 2), (242, 237, 228, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([85, 85, W * 2 - 85, H * 2 - 180], fill=(214, 226, 238, 255), outline=(92, 74, 56, 255), width=8)
+    for y in range(100, 620):
+        t = (y - 100) / 520.0
+        d.line([100, y, W * 2 - 100, y], fill=(int(156 + 78 * t), int(188 + 44 * t), int(224 - 22 * t), 255))
+    d.polygon([(100, 720), (340, 560), (620, 610), (960, 530), (1436, 660), (1436, 860), (100, 860)], fill=(138, 84, 42, 255))
+    d.polygon([(100, 760), (420, 640), (840, 690), (1220, 610), (1436, 730), (1436, 920), (100, 920)], fill=(96, 114, 58, 255))
+    d.polygon([(520, 780), (880, 780), (1180, H * 2 - 195), (260, H * 2 - 195)], fill=(78, 118, 154, 255))
+    d.polygon([(620, 820), (810, 820), (980, H * 2 - 195), (460, H * 2 - 195)], fill=(116, 152, 184, 255))
+    d.text((W, H * 2 - 115), "WABASH RIVER VALLEY  •  TIPPECANOE COUNTY", font=_font(38, True, True), fill=(52, 42, 34, 255), anchor="mm")
+    _save_ss(im, "scho_wabash_art.png", W, H)
+
+
+def make_campus_quad_art() -> None:
+    """Unique framed architectural print of Purdue Engineering Mall & Fountain for 2F East Fellow Suite."""
+    W, H = 640, 768
+    im = Image.new("RGBA", (W * 2, H * 2), (242, 238, 230, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([85, 85, W * 2 - 85, H * 2 - 180], fill=(224, 232, 240, 255), outline=(92, 74, 56, 255), width=8)
+    for y in range(100, 760):
+        t = (y - 100) / 660.0
+        d.line([100, y, W * 2 - 100, y], fill=(int(172 + 54 * t), int(198 + 32 * t), int(226 - 14 * t), 255))
+    d.rectangle([100, 760, W * 2 - 100, H * 2 - 195], fill=(82, 114, 68, 255))
+    d.rectangle([220, 520, 1060, 820], fill=(128, 62, 46, 255))
+    d.polygon([(200, 520), (640, 390), (1080, 520)], fill=(72, 76, 82, 255))
+    d.rectangle([500, 460, 780, 820], fill=(212, 200, 180, 255))
+    d.ellipse([430, 960, 850, 1160], fill=(186, 182, 174, 255), outline=(92, 88, 82, 255), width=8)
+    d.ellipse([475, 995, 805, 1125], fill=(92, 146, 186, 255))
+    d.polygon([(640, 740), (590, 1050), (690, 1050)], fill=(232, 244, 252, 255))
+    d.text((W, H * 2 - 115), "PURDUE ENGINEERING MALL  •  WEST LAFAYETTE", font=_font(36, True, True), fill=(52, 42, 34, 255), anchor="mm")
+    _save_ss(im, "scho_campus_quad_art.png", W, H)
+
+
+def make_monitor_gis() -> None:
+    """Active workstation screen showing Indiana GIS regional map & economic charts."""
+    W, H = 640, 400
+    im = Image.new("RGBA", (W * 2, H * 2), (24, 30, 40, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W * 2, 92], fill=(18, 22, 30, 255))
+    d.rectangle([0, 86, W * 2, 96], fill=(207, 185, 145, 255))
+    d.text((40, 46), "PCRD GIS WORKSPACE  •  INDIANA ANALYTICS", font=_font(34, True, False), fill=(214, 192, 148, 255), anchor="lm")
+    d.rectangle([36, 124, 620, 764], fill=(32, 42, 56, 255), outline=(72, 88, 112, 255), width=4)
+    rng = random.Random(2199)
+    cols = [(64, 128, 178, 255), (196, 162, 92, 255), (76, 152, 124, 255), (96, 142, 186, 255)]
+    for r in range(7):
+        for c in range(5):
+            x0, y0 = 155 + c * 68, 170 + r * 76
+            d.rectangle([x0, y0, x0 + 60, y0 + 68], fill=rng.choice(cols), outline=(26, 34, 46, 255), width=3)
+    d.rectangle([650, 124, W * 2 - 36, 430], fill=(32, 42, 56, 255), outline=(72, 88, 112, 255), width=4)
+    for i, frac in enumerate((0.45, 0.58, 0.72, 0.84, 0.92, 0.96)):
+        bx = 695 + i * 86
+        bh = int(210 * frac)
+        d.rectangle([bx, 395 - bh, bx + 54, 395], fill=(207, 185, 145, 255) if i >= 4 else (74, 138, 196, 255))
+    d.rectangle([650, 456, W * 2 - 36, 764], fill=(32, 42, 56, 255), outline=(72, 88, 112, 255), width=4)
+    d.text((685, 515), "READI 2.0 CORRIDORS:  ACTIVE", font=_font(32, True, False), fill=(124, 206, 162, 255), anchor="lm")
+    d.text((685, 590), "BROADBAND COVERAGE:  94.6%", font=_font(32, True, False), fill=(214, 192, 148, 255), anchor="lm")
+    d.text((685, 665), "COUNTIES SYNCED:  92 / 92", font=_font(32, True, False), fill=(182, 210, 238, 255), anchor="lm")
+    _save_ss(im, "scho_monitor_gis.png", W, H)
 
 
 def make_allen_heritage_art() -> None:
@@ -229,24 +315,25 @@ def make_bell_tower_art() -> None:
 
 
 def make_history_plaque() -> None:
-    """Level 2 Gallery architectural timeline exhibit."""
+    """Level 2 Gallery architectural timeline exhibit (high-contrast dark ink + generous margins, 0 clipping!)."""
     W, H = 1024, 640
-    im = Image.new("RGBA", (W * 2, H * 2), (242, 236, 224, 255))
+    im = Image.new("RGBA", (W * 2, H * 2), (244, 239, 228, 255))
     d = ImageDraw.Draw(im)
-    d.rectangle([38, 38, W * 2 - 38, H * 2 - 38], outline=(62, 44, 28, 255), width=12)
-    d.rectangle([62, 62, W * 2 - 62, 220], fill=(38, 32, 28, 255))
-    d.text((W, 141), "SCHOWE HOUSE ARCHITECTURAL HERITAGE", font=_font(58, True, True), fill=(212, 185, 132, 255), anchor="mm")
+    d.rectangle([38, 38, W * 2 - 38, H * 2 - 38], outline=(48, 34, 22, 255), width=14)
+    d.rectangle([62, 62, W * 2 - 62, 215], fill=(32, 28, 24, 255))
+    d.text((W, 138), "SCHOWE HOUSE ARCHITECTURAL HERITAGE", font=_font(56, True, True), fill=(218, 192, 138, 255), anchor="mm")
     entries = [
-        ("1929", "Constructed in English Cotswold Tudor Revival style by Purdue photographer J. C. Allen."),
-        ("1990", "West slate-roofed residential wing & twin dormers added by Kent & Linda Fuchs."),
-        ("2009", "Dedicated as Schowe House for Purdue policy and regional development initiatives."),
-        ("TODAY", "Headquarters of the Purdue Center for Regional Development (PCRD)."),
+        ("1929", "Built in English Cotswold Tudor Revival style by", "pioneering Purdue photographer J. C. Allen."),
+        ("1990", "West slate-roofed wing & twin North dormers", "added by Provost Kent & Linda Fuchs."),
+        ("2009", "Dedicated as Schowe House for Purdue global", "policy and regional development initiatives."),
+        ("TODAY", "Headquarters of the Purdue Center for", "Regional Development (PCRD)."),
     ]
     y = 335
-    for yr, desc in entries:
-        d.rounded_rectangle([110, y - 48, 360, y + 48], radius=16, fill=(166, 134, 76, 255))
-        d.text((235, y), yr, font=_font(48, True, False), fill=(255, 252, 245, 255), anchor="mm")
-        d.text((415, y), desc, font=_font(38, False, False), fill=(44, 38, 34, 255), anchor="lm")
+    for yr, line1, line2 in entries:
+        d.rounded_rectangle([115, y - 52, 370, y + 52], radius=16, fill=(148, 116, 56, 255))
+        d.text((242, y), yr, font=_font(48, True, False), fill=(255, 252, 246, 255), anchor="mm")
+        d.text((425, y - 24), line1, font=_font(40, True, False), fill=(26, 22, 18, 255), anchor="lm")
+        d.text((425, y + 28), line2, font=_font(40, False, False), fill=(42, 36, 30, 255), anchor="lm")
         y += 225
     _save_ss(im, "scho_history_plaque.png", W, H)
 
@@ -367,15 +454,15 @@ def make_slate_roof() -> None:
 
 
 def make_tudor_brick() -> None:
-    """Rich variegated dark reddish-brown English Tudor running-bond brick."""
+    """Deep rich variegated dark reddish-brown English Tudor running-bond brick (never washes pale in sun!)."""
     W, H = 1024, 1024
-    im = Image.new("RGBA", (W, H), (144, 134, 120, 255))  # warm recessed mortar
+    im = Image.new("RGBA", (W, H), (104, 96, 86, 255))
     d = ImageDraw.Draw(im)
     rng = random.Random(21906)
     bw, bh = 128, 42
     tones = [
-        (114, 58, 42), (98, 48, 36), (126, 66, 48), (82, 42, 34),
-        (106, 54, 40), (74, 40, 34), (118, 64, 46),
+        (88, 42, 30), (74, 35, 26), (98, 48, 34), (62, 30, 24),
+        (82, 40, 28), (56, 28, 24), (92, 46, 32),
     ]
     for r in range(H // bh + 1):
         y0 = r * bh
@@ -383,19 +470,18 @@ def make_tudor_brick() -> None:
         for c in range(-1, W // bw + 2):
             x0 = c * bw + ox
             cr, cg, cb = rng.choice(tones)
-            j = rng.randint(-8, 8)
-            col = (max(30, cr + j), max(20, cg + j), max(16, cb + j), 255)
+            j = rng.randint(-6, 6)
+            col = (max(24, cr + j), max(16, cg + j), max(12, cb + j), 255)
             d.rectangle([x0 + 3, y0 + 3, x0 + bw - 3, y0 + bh - 3], fill=col)
-            # Subtle clinker variation
-            if rng.random() < 0.25:
-                d.rectangle([x0 + 14, y0 + 8, x0 + bw - 22, y0 + bh - 10], fill=(max(24, cr - 18), max(16, cg - 14), max(14, cb - 10), 255))
+            if rng.random() < 0.28:
+                d.rectangle([x0 + 14, y0 + 8, x0 + bw - 22, y0 + bh - 10], fill=(max(20, cr - 16), max(14, cg - 12), max(12, cb - 10), 255))
     im.save(OUT_DIR / "scho_tudor_brick.png", format="PNG")
 
 
 def make_coursed_limestone() -> None:
-    """Rough-coursed warm buff Indiana limestone blocks (quoins, entry portal, chimney base)."""
+    """Rough-coursed weathered warm buff Indiana limestone blocks (zero bright blowout in sun!)."""
     W, H = 1024, 1024
-    im = Image.new("RGBA", (W, H), (138, 130, 118, 255))
+    im = Image.new("RGBA", (W, H), (118, 110, 98, 255))
     d = ImageDraw.Draw(im)
     rng = random.Random(21907)
     row_h = 85
@@ -404,13 +490,13 @@ def make_coursed_limestone() -> None:
         x = -rng.randint(0, 120)
         while x < W:
             sw = rng.randint(150, 290)
-            base = rng.randint(168, 196)
+            base = rng.randint(146, 174)
             col = (base, base - rng.randint(6, 12), base - rng.randint(18, 28), 255)
             d.rectangle([x + 3, y0 + 3, x + sw - 3, y0 + row_h - 3], fill=col)
             for _ in range(18):
                 px = x + rng.randint(8, sw - 12)
                 py = y0 + rng.randint(8, row_h - 12)
-                d.rectangle([px, py, px + rng.randint(6, 20), py + rng.randint(4, 10)], fill=(base - 14, base - 20, base - 30, 255))
+                d.rectangle([px, py, px + rng.randint(6, 20), py + rng.randint(4, 10)], fill=(base - 16, base - 22, base - 32, 255))
             x += sw
     im.save(OUT_DIR / "scho_coursed_limestone.png", format="PNG")
 
@@ -420,14 +506,18 @@ def main() -> None:
     make_foyer_plaque()
     make_pcrd_map_screen()
     make_whiteboard()
+    make_collab_board()
     make_allen_heritage_art()
     make_bell_tower_art()
+    make_wabash_art()
+    make_campus_quad_art()
+    make_monitor_gis()
     make_history_plaque()
     make_oak_planks()
     make_ceramic_floor()
     make_subway_tile()
-    make_wood_lap("scho_wood_lap_cedar.png", (94, 54, 36), 21904)
-    make_wood_lap("scho_wood_lap_dark.png", (62, 44, 35), 21908)
+    make_wood_lap("scho_wood_lap_cedar.png", (82, 46, 30), 21904)
+    make_wood_lap("scho_wood_lap_dark.png", (56, 38, 30), 21908)
     make_slate_roof()
     make_tudor_brick()
     make_coursed_limestone()
