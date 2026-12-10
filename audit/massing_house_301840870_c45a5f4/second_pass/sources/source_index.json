@@ -1,0 +1,116 @@
+{
+  "asset_id": "massing_house_301840870_c45a5f4",
+  "count": 22,
+  "sources": [
+    {
+      "file": "ato_geometry_lidar_summary.json",
+      "bytes": 21161,
+      "sha256": "61802690ab78f30ca25c263a16b157135262ec25015f29eeb59a59fbd645a3c5"
+    },
+    {
+      "file": "esri_z19_context.jpg",
+      "bytes": 112234,
+      "sha256": "68e4664f9b88467b43f85fe730b41554d4d1cd2245f876a89a8fbb3ca3c1367d"
+    },
+    {
+      "file": "esri_z20_overlay.jpg",
+      "bytes": 162187,
+      "sha256": "e41b0dad410ecf5e52c1eae4bc476fa0045cfe1c4821bb77e5034cfabca5c6c9"
+    },
+    {
+      "file": "esri_z20_tight.jpg",
+      "bytes": 155938,
+      "sha256": "94a6f9094b95994d4aff2545e02e0f9fb0b49eadfd9020797e551ac59e43994a"
+    },
+    {
+      "file": "gsv_01_north_4th_w_2023-07.jpg",
+      "bytes": 141303,
+      "sha256": "4e3fdf9862d324d3ae9eabd0f609f39b9ece0229cb513ff7637f3c5ddca7cfdb"
+    },
+    {
+      "file": "gsv_02_north_4th_e_2023-07.jpg",
+      "bytes": 145343,
+      "sha256": "b869a339652e692c72fec89ad5288773ef8466439a2640e9fafb70acaad7b2d9"
+    },
+    {
+      "file": "gsv_03_west_russell_mid_2023-07.jpg",
+      "bytes": 167089,
+      "sha256": "445c7a9082bf490bc1a50afb1f32020d880c231ec7b1bb557edb83c017550360"
+    },
+    {
+      "file": "gsv_04_west_russell_nw_2023-07.jpg",
+      "bytes": 166024,
+      "sha256": "ea85eadc5ef08f026a5e05c15e9ea0a2616b84696c7b01715962411ef5206ff4"
+    },
+    {
+      "file": "gsv_05_west_russell_sw_2023-07.jpg",
+      "bytes": 158178,
+      "sha256": "4cb2bc511efcfc9a2955f1e5b6869093fafef9990cec62d2104cccd7d4bc91f4"
+    },
+    {
+      "file": "gsv_06_south_3rd_w_2023-07.jpg",
+      "bytes": 159835,
+      "sha256": "f548678db5aa6a426079d0fe8497b6fe8e89a1c1d002f2c701f39b118092a7bf"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "nrhp_02000197_nomination.pdf",
+      "bytes": 371686,
+      "sha256": "8be8162741b0d2d2203dcdccc3c7cc5abed29203ff5af149a0f142c5e3fede04"
+    },
+    {
+      "file": "nrhp_photo_01_west_front_tower.png",
+      "bytes": 258313,
+      "sha256": "dca868a67a9d2b2cfdd24cd29b295862a10104149f9209a673e955d06695ecb4"
+    },
+    {
+      "file": "nrhp_photo_02_north_chimney_oriel.png",
+      "bytes": 175792,
+      "sha256": "7666353a25912f798539713368ffeddafbd3cced828804bd6f75cbff8f0d2ee8"
+    },
+    {
+      "file": "nrhp_photo_03_east_rear_addition.png",
+      "bytes": 195822,
+      "sha256": "fe5c0e184d6f1431f571730be3cbf56a87aed0caa61bbb0e147df9035b7937a5"
+    },
+    {
+      "file": "nrhp_photo_04_int_living_inglenook.png",
+      "bytes": 178067,
+      "sha256": "c9c365f1997bfb05490196a1223db6090bd028451f72a45acfb446e538018a69"
+    },
+    {
+      "file": "nrhp_photo_05_int_foyer_flagstone.png",
+      "bytes": 176675,
+      "sha256": "148339adb41f342963a06709c0d684727ae135fd93bb12074a3086dfe2588a23"
+    },
+    {
+      "file": "nrhp_photo_06_int_oak_stair_paddles.png",
+      "bytes": 169342,
+      "sha256": "77df3e1d7ae25adb0f99b9bb9e84f1603a217cb92450ba0cc5ab83e8290c96ad"
+    },
+    {
+      "file": "nrhp_photo_07_int_ashlar_fireplace.png",
+      "bytes": 175188,
+      "sha256": "1f3cd351fbd430549b0941654bdf01b5e73674e60d5d5e86b0473e8fe5d228a5"
+    },
+    {
+      "file": "purdue_gis_fid785.json",
+      "bytes": 15534,
+      "sha256": "13fbf1ac2a7d3ebd24a55fad3a0a98996188234b36734f14f91a42352697496b"
+    },
+    {
+      "file": "west_lafayette_2022_historic_review.pdf",
+      "bytes": 1023408,
+      "sha256": "7ecad2a9f576918b4e70f5eb0af2466af959fdce83f568a3d558c211d7f63f87"
+    },
+    {
+      "file": "wl_2022_historic_district_map.png",
+      "bytes": 660585,
+      "sha256": "39d299622a401a485f8c233825325d430974b5c61200387992d118aadd3c8215"
+    }
+  ]
+}
