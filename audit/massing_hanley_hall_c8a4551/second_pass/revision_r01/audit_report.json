@@ -1,0 +1,78 @@
+{
+  "asset_file": "modular/buildings/massing_hanley_hall_c8a4551.blend",
+  "asset_sha256": "8ed15ef87c6ad145c34812e4fcb11632a844a869b059b915f45fe15a688eac72",
+  "asset_bytes": 2596734,
+  "scene_name": "Building_massing_hanley_hall_c8a4551",
+  "collections": [
+    "Asset_massing_hanley_hall_c8a4551"
+  ],
+  "root_name": "AssetRoot_massing_hanley_hall_c8a4551",
+  "bounds_world": {
+    "x": [
+      -805.7935,
+      -752.8396
+    ],
+    "y": [
+      -318.5669,
+      -278.5711
+    ],
+    "z": [
+      0.0,
+      15.7578
+    ]
+  },
+  "object_counts": {
+    "total": 67,
+    "meshes": 9,
+    "lights": 57
+  },
+  "geometry": {
+    "verts": 65244,
+    "polys": 46016,
+    "tris": 104360,
+    "components": 6527
+  },
+  "gates": {
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "object_coord_texbrick": 0,
+    "wave_wood_shaders": 0,
+    "frosted_clear_glass": 0,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 8,
+    "min_z_below_zero": 0,
+    "footprint_x_max_exceeded": 0,
+    "non_manifold_edges": 0,
+    "inverted_closed_shells": 0,
+    "mirrored_sign_faces": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "bfs_floating_25mm": 0,
+    "glass_faces_checked": 534,
+    "blocked_glazing": 0,
+    "sky_leaks": 0
+  },
+  "details": {
+    "inverted_shells": [],
+    "mirrored_sign_faces": [],
+    "sat_6mm_diff": [],
+    "sat_6mm_cross": [],
+    "sat_6mm_same": [],
+    "bfs_floating_18mm": [],
+    "blocked_glazing": [],
+    "sky_leaks": []
+  }
+}
