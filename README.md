@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-09 — **160 / 232 buildings verified 10/10 (72 remaining).** Tobin: **125 / 143** (18 remaining, incl. user-handled R1 WALC). Tobin Mac: **31 / 48** (17 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-09 — **161 / 232 buildings verified 10/10 (71 remaining).** Tobin: **126 / 143** (17 remaining, incl. user-handled R1 WALC). Tobin Mac: **31 / 48** (17 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **125** | **18** | 87.4% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 143 | **126** | **17** | 88.1% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 48 | **31** | **17** | 64.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 41 | **4** | **37** | 9.8% |
-| **All campus buildings** | **232** | **160** | **72** | **69.0%** |
+| **All campus buildings** | **232** | **161** | **71** | **69.4%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -135,7 +135,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | **[10.0/10 (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/) |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | **[10.0/10 (r02)](audit/massing_honors_college_and_residences_south_c663781/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_south_c663781/) |
 | 95 | [Baptist Student Foundation](modular/buildings/baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/baptist_student_foundation_c3d8114/) |
-| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | [8.15/10 ext · 7.65/10 int (r01)](audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/review_r01/result.json) |
+| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | **[10.0/10 (r03)](audit/massing_honors_college_and_residences_north_3de3b7c/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_honors_college_and_residences_north_3de3b7c/) |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | **[10.0/10 (r02)](audit/cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/cary_quadrangle_south_cqs_7ee2283/) |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841251_8a9a05b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841251_8a9a05b/) |
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/) |
