@@ -1,0 +1,107 @@
+{
+  "sha256": "37151ff380fcebb77b563417ef436e6ee299b1a5c41a617af3f8aea41e9805c3",
+  "file_bytes": 4795370,
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_national_soil_erosion_laboratory"
+  ],
+  "counts": {
+    "meshes": 7,
+    "lights": 25,
+    "empties": 1,
+    "materials": 57,
+    "images": 4,
+    "polys": 88196
+  },
+  "massing_datablocks": [],
+  "camera_visible_lights": [],
+  "bounds_min": [
+    -32.4602,
+    -25.5869,
+    0.0
+  ],
+  "bounds_max": [
+    32.4644,
+    25.5867,
+    13.1
+  ],
+  "images": [
+    {
+      "name": "nserl_lobby_usle_plaque",
+      "size": [
+        2048,
+        1024
+      ],
+      "packed": true,
+      "bytes": 420059,
+      "filepath": "//textures/nserl_lobby_usle_plaque.png",
+      "packed_paths": [
+        "//textures/nserl_lobby_usle_plaque.png"
+      ]
+    },
+    {
+      "name": "nserl_posters_atlas",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "bytes": 727749,
+      "filepath": "//textures/nserl_posters_atlas.png",
+      "packed_paths": [
+        "//textures/nserl_posters_atlas.png"
+      ]
+    },
+    {
+      "name": "nserl_wepp_screen",
+      "size": [
+        2048,
+        1152
+      ],
+      "packed": true,
+      "bytes": 332986,
+      "filepath": "//textures/nserl_wepp_screen.png",
+      "packed_paths": [
+        "//textures/nserl_wepp_screen.png"
+      ]
+    },
+    {
+      "name": "nserl_whiteboard_notes",
+      "size": [
+        2048,
+        1024
+      ],
+      "packed": true,
+      "bytes": 325361,
+      "filepath": "//textures/nserl_whiteboard_notes.png",
+      "packed_paths": [
+        "//textures/nserl_whiteboard_notes.png"
+      ]
+    }
+  ],
+  "non_portable_image_paths": [],
+  "non_manifold_edges": 0,
+  "total_shells": 7818,
+  "inverted_shells": 0,
+  "bfs_floating_count": 0,
+  "bfs_floating_samples": [],
+  "flat_2node_mats": [],
+  "object_coord_brick_mats": [],
+  "tex_wave_mats": [],
+  "sky_leaks": 0,
+  "sky_leak_samples": [],
+  "sat_4mm": {
+    "same_dir": 0,
+    "opp_dir": 0,
+    "total": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "same_dir": 0,
+    "opp_dir": 0,
+    "total": 0,
+    "samples": []
+  }
+}
