@@ -21,7 +21,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from zbt_core import ASSET_ID, SCENE_NAME, COLL_NAME, ROOT_NAME, uvz
 
 BLEND_PATH = ROOT_DIR / "modular" / "buildings" / f"{ASSET_ID}.blend"
-OUT_DIR = AUDIT_DIR / "r01"
+OUT_DIR = AUDIT_DIR / "r02"
 
 
 def _split_components_inset(obj, inset=0.0035):
@@ -184,7 +184,7 @@ def run_audit():
     pass_all = (
         scene.name == SCENE_NAME and coll is not None and root is not None and
         len(strays) == 0 and len(unparented) == 0 and len(cams) == 0 and len(fonts) == 0 and len(libs) == 0 and
-        bounds_ok and len(unpacked) == 0 and n_images == 19 and
+        bounds_ok and len(unpacked) == 0 and n_images == 21 and
         len(lights) > 0 and len(bad_lights) == 0 and
         len(inter_hits) == 0 and len(intra_hits) == 0 and
         len(blocked_out) == 0 and len(blocked_in) == 0
@@ -352,8 +352,8 @@ def render_all():
         ("int_06_1f_link_study_library.png",  (+0.1,  +2.2, 1.55), (+2.6,  -2.8, 1.25), 20.0),
         ("int_07_1f_link_ada_restroom.png",   (+5.3, -1.60, 1.48), (+5.3,  -4.5, 1.05), 15.0),
         ("int_08_l2_dorm_corridor.png",       (-21.5, -10.86, 4.65), (-9.0, -10.86, 4.45), 22.0),
-        ("int_09_l2_se_suite_a.png",          (-18.2, -12.35, 4.60), (-18.6, -15.5, 4.15), 16.0),
-        ("int_10_l3_nw_suite_b.png",          (+2.9,  -9.35, 7.70), (+2.4,  -6.2, 7.25), 16.0),
+        ("int_09_l2_se_suite_a.png",          (-18.2, -12.35, 4.55), (-18.6, -15.5, 4.42), 15.0),
+        ("int_10_l3_nw_suite_b.png",          (+2.9,  -9.35, 7.65), (+2.4,  -6.2, 7.52), 15.0),
         ("int_11_l2_communal_bath.png",       (-11.4, -12.35, 4.60), (-8.4, -15.4, 4.15), 16.0),
         ("int_12_2f_skylight_vault_dais.png", (-4.8,  +9.4, 4.85), (+3.2, +17.8, 5.45), 18.0),
     ]

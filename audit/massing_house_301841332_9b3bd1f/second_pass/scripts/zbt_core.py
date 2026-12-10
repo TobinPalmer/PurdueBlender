@@ -548,6 +548,8 @@ def build_materials():
         ("tex_sheet",        "ZBT_Sheet_Music_Tex.png",       0.45, 0.0, False),
         ("tex_laptop",       "ZBT_Laptop_Screen_Tex.png",     0.18, 0.95, False),
         ("tex_tv",           "ZBT_TV_Screen_Tex.png",         0.18, 0.90, False),
+        ("tex_zbt_flag",     "ZBT_Flag_Ceremonial_Tex.png",   0.72, 0.0, False),
+        ("tex_kitchen_menu", "ZBT_Kitchen_Menu_Tex.png",      0.34, 0.0, False),
     ]:
         img = bpy.data.images.load(str(TEX_DIR / fname), check_existing=True)
         img.pack()

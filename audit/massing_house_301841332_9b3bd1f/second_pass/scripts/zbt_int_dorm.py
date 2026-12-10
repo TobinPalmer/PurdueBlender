@@ -70,7 +70,9 @@ def _add_suite(mb, u0, u1, v0, v1, z_flr, z_ceil, is_se_row, art_key, mats):
     mb.add_box(u0 + 0.025, u1 - 0.025, ext_v0, ext_v1, zf, zf + 0.11, mats["trim_white"])
     mb.add_box(u0 + 0.025, u0 + 0.48, cor_v0, cor_v1, zf, zf + 0.11, mats["trim_white"])
     mb.add_box(u0 + 1.60, u1 - 0.025, cor_v0, cor_v1, zf, zf + 0.11, mats["trim_white"])
-    _add_drum(mb, 0.5 * (u0 + u1), 0.5 * (v0 + v1), z_ceil - 0.024, mats, r=0.20)
+    # Shift ceiling drum fixture cleanly toward window end so it frames visibly in BOTH int_09 & int_10!
+    v_drum = (v0 + 1.42) if is_se_row else (v1 - 1.42)
+    _add_drum(mb, 0.5 * (u0 + u1), v_drum, z_ceil - 0.024, mats, r=0.22)
 
     # Twin XL Walnut Bed along West partition wall (grounded cleanly above 1 cm rug!)
     zi = zf + 0.014
@@ -95,11 +97,15 @@ def _add_suite(mb, u0, u1, v0, v1, z_flr, z_ceil, is_se_row, art_key, mats):
     av0 = v1 - 0.98 if is_se_row else v0 + 0.14
     _add_armoire(mb, u0 + 0.08, u0 + 0.66, av0, av0 + 0.88, zi, "+u", mats)
 
-    # Study Desk + Glowing Brightspace Laptop + Spined Swivel Chair along East Wall (u1 - 0.66..u1 - 0.06)!
+    # Study Desk (w/ articulated 3-drawer oak/brass pedestal!) + Glowing Brightspace Laptop + Spined Swivel Chair!
     dv0 = v0 + 0.72 if is_se_row else v1 - 2.04
     dv1 = dv0 + 1.32
     mb.add_box(u1 - 0.66, u1 - 0.06, dv0, dv1, zi + 0.72, zi + 0.76, mats["oak"])
     mb.add_box(u1 - 0.64, u1 - 0.08, dv0 + 0.02, dv0 + 0.44, zi, zi + 0.716, mats["walnut"])
+    for k in range(3):
+        dz0 = zi + 0.06 + k * 0.21
+        mb.add_box(u1 - 0.664, u1 - 0.644, dv0 + 0.05, dv0 + 0.41, dz0, dz0 + 0.175, mats["oak"])
+        mb.add_box(u1 - 0.684, u1 - 0.668, dv0 + 0.17, dv0 + 0.29, dz0 + 0.08, dz0 + 0.10, mats["brass"])
     mb.add_box(u1 - 0.64, u1 - 0.08, dv1 - 0.08, dv1 - 0.02, zi, zi + 0.716, mats["walnut"])
     # Open Brightspace Laptop facing -U into room
     mb.add_box(u1 - 0.48, u1 - 0.22, dv0 + 0.54, dv0 + 0.96, zi + 0.764, zi + 0.782, mats["ac_silver"])
@@ -129,14 +135,16 @@ def _add_communal_bath(mb_w, mb_f, u0, u1, v0, v1, z_flr, z_ceil, z_win0, z_win1
     add_wall_v(mb_w, u0 + 0.05, u0 + 0.07, v0 + 0.09, v1 - 0.09, zf + GAP, z_ceil - 0.03, mats["subway_tile"])
     add_wall_v(mb_w, u1 - 0.07, u1 - 0.05, v0 + 0.09, v1 - 0.09, zf + GAP, z_ceil - 0.03, mats["subway_tile"])
 
-    # Wide-Open ADA Stall 1 flush against West Tiled Wall (ZERO foreground panel blocking camera!) + Stall 2 East of it
+    # Consistent Commercial Sloan Flushometer Toilets + Cleanly Separated Rear ADA Grab Bar (ZERO collision!)
     for sx in (u0 + 0.90, u0 + 2.45):
-        mb_f.add_box(sx - 0.20, sx + 0.20, v0 + 0.10, v0 + 0.34, zf + 0.34, zf + 0.84, mats["porcelain"])
-        mb_f.add_cyl_z(sx, v0 + 0.58, zf + GAP, zf + 0.42, 0.19, mats["porcelain"], segs=14)
-        mb_f.add_cyl_z(sx, v0 + 0.28, zf + 0.844, zf + 1.04, 0.020, mats["chrome"], segs=8)
-    # Stainless ADA L-Grab Bars on West & South tiled walls of Stall 1
-    mb_f.add_cyl_u(u0 + 0.36, u0 + 1.44, v0 + 0.14, zf + 0.86, 0.020, mats["stainless"], segs=8)
-    mb_f.add_cyl_v(u0 + 0.14, v0 + 0.20, v0 + 1.24, zf + 0.86, 0.020, mats["stainless"], segs=8)
+        mb_f.add_cyl_z(sx, v0 + 0.56, zf + GAP, zf + 0.30, 0.14, mats["porcelain"], segs=16, r_top=0.18)
+        mb_f.add_cyl_z(sx, v0 + 0.56, zf + 0.304, zf + 0.42, 0.195, mats["porcelain"], segs=18)
+        mb_f.add_cyl_z(sx, v0 + 0.34, zf + 0.424, zf + 0.72, 0.022, mats["chrome"], segs=10)
+        mb_f.add_cyl_u(sx + 0.026, sx + 0.16, v0 + 0.34, zf + 0.68, 0.014, mats["chrome"], segs=8)
+    # Stainless ADA L-Grab Bars cleanly at zf + 0.92 (20 cm ABOVE flushometer!)
+    mb_f.add_cyl_u(u0 + 0.36, u0 + 1.44, v0 + 0.14, zf + 0.92, 0.020, mats["stainless"], segs=8)
+    mb_f.add_cyl_v(u0 + 0.14, v0 + 0.20, v0 + 1.24, zf + 0.92, 0.020, mats["stainless"], segs=8)
+    mb_f.add_box(u0 + 0.074, u0 + 0.16, v0 + 0.66, v0 + 0.82, zf + 0.64, zf + 0.74, mats["chrome"])
     # Slate privacy dividers grounded cleanly to floor via brushed-chrome pilasters!
     for px in (u0 + 1.72, u0 + 3.16):
         mb_f.add_box(px, px + 0.06, v0 + 0.12, v0 + 1.62, zf + 0.28, zf + 1.92, mats["stone_fab"])
@@ -157,21 +165,36 @@ def _add_communal_bath(mb_w, mb_f, u0, u1, v0, v1, z_flr, z_ceil, z_win0, z_win1
     mb_f.add_cyl_z(sh_u1 - 0.28, sh_v0 + 0.90, zf + 1.94, zf + 2.018, 0.075, mats["chrome"], segs=12, r_top=0.028)
     mb_f.add_cyl_z(0.5 * (sh_u0 + sh_u1), 0.5 * (sh_v0 + sh_v1), zf + GAP, zf + 0.015, 0.06, mats["chrome"], segs=10)
 
-    # Articulated 3-Sink Shaker Oak & Carrara-Marble Recessed Porcelain Vanity + Wide Brass Mirror + LED Bar!
+    # Articulated 3-Sink Shaker Vanity w/ TRUE HOLLOW RECESSED PORCELAIN UNDERMOUNT BOWLS & Chrome Drains!
     vu0, vu1 = u0 + 2.10, u1 - 1.35
     mb_f.add_box(vu0 + 0.02, vu1 - 0.02, v1 - 0.66, v1 - 0.10, zf + GAP, zf + 0.09, mats["walnut"])
-    mb_f.add_box(vu0, vu1, v1 - 0.72, v1 - 0.10, zf + 0.094, zf + 0.82, mats["oak"])
+    mb_f.add_box(vu0, vu1, v1 - 0.72, v1 - 0.10, zf + 0.094, zf + 0.70, mats["oak"])
+    mb_f.add_box(vu0, vu1, v1 - 0.72, v1 - 0.66, zf + 0.704, zf + 0.82, mats["oak"])
+    mb_f.add_box(vu0, vu1, v1 - 0.18, v1 - 0.10, zf + 0.704, zf + 0.82, mats["oak"])
     for k in range(6):
         du0 = vu0 + 0.04 + k * ((vu1 - vu0 - 0.08) / 6.0)
         du1 = du0 + ((vu1 - vu0 - 0.08) / 6.0) - 0.03
         mb_f.add_box(du0, du1, v1 - 0.744, v1 - 0.724, zf + 0.14, zf + 0.78, mats["walnut"])
         mb_f.add_box(0.5*(du0+du1)-0.012, 0.5*(du0+du1)+0.012, v1 - 0.766, v1 - 0.748, zf + 0.54, zf + 0.70, mats["brass"])
-    mb_f.add_box(vu0 - 0.04, vu1 + 0.04, v1 - 0.78, v1 - 0.09, zf + 0.824, zf + 0.88, mats["marble_wht"])
-    for su in (vu0 + 0.62, 0.5 * (vu0 + vu1), vu1 - 0.62):
-        mb_f.add_cyl_z(su, v1 - 0.44, zf + 0.884, zf + 0.908, 0.21, mats["porcelain"], segs=14)
-        mb_f.add_cyl_z(su, v1 - 0.44, zf + 0.910, zf + 0.916, 0.145, mats["ac_silver"], segs=14)
-        mb_f.add_cyl_z(su, v1 - 0.20, zf + 0.884, zf + 1.11, 0.016, mats["chrome"], segs=8)
-        mb_f.add_cyl_v(su, v1 - 0.34, v1 - 0.222, zf + 1.09, 0.013, mats["chrome"], segs=8)
+    # Cutout Carrara Marble Countertop framing 3 true hollow recessed porcelain undermount basins!
+    s_us = (vu0 + 0.62, 0.5 * (vu0 + vu1), vu1 - 0.62)
+    mb_f.add_box(vu0 - 0.04, vu1 + 0.04, v1 - 0.25, v1 - 0.09, zf + 0.824, zf + 0.88, mats["marble_wht"])
+    mb_f.add_box(vu0 - 0.04, vu1 + 0.04, v1 - 0.78, v1 - 0.63, zf + 0.824, zf + 0.88, mats["marble_wht"])
+    cuts = [vu0 - 0.04]
+    for su in s_us:
+        cuts += [su - 0.214, su + 0.214]
+    cuts.append(vu1 + 0.04)
+    for k in range(0, len(cuts), 2):
+        mb_f.add_box(cuts[k], cuts[k + 1], v1 - 0.626, v1 - 0.254, zf + 0.824, zf + 0.88, mats["marble_wht"])
+    for su in s_us:
+        mb_f.add_box(su - 0.21, su + 0.21, v1 - 0.63, v1 - 0.25, zf + 0.73, zf + 0.75, mats["porcelain"])
+        mb_f.add_box(su - 0.21, su - 0.19, v1 - 0.63, v1 - 0.25, zf + 0.754, zf + 0.82, mats["porcelain"])
+        mb_f.add_box(su + 0.19, su + 0.21, v1 - 0.63, v1 - 0.25, zf + 0.754, zf + 0.82, mats["porcelain"])
+        mb_f.add_box(su - 0.186, su + 0.186, v1 - 0.63, v1 - 0.61, zf + 0.754, zf + 0.82, mats["porcelain"])
+        mb_f.add_box(su - 0.186, su + 0.186, v1 - 0.27, v1 - 0.25, zf + 0.754, zf + 0.82, mats["porcelain"])
+        mb_f.add_cyl_z(su, v1 - 0.44, zf + 0.754, zf + 0.762, 0.038, mats["iron_black"], segs=12)
+        mb_f.add_cyl_z(su, v1 - 0.19, zf + 0.884, zf + 1.11, 0.015, mats["chrome"], segs=8)
+        mb_f.add_cyl_v(su, v1 - 0.36, v1 - 0.210, zf + 1.09, 0.012, mats["chrome"], segs=8)
     mb_f.add_box(vu0 + 0.06, vu1 - 0.06, v1 - 0.13, v1 - 0.09, zf + 1.14, zf + 2.14, mats["brass"])
     mb_f.add_box(vu0 + 0.12, vu1 - 0.12, v1 - 0.142, v1 - 0.132, zf + 1.20, zf + 2.08, mats["mirror"])
     mb_f.add_box(vu0 + 0.18, vu1 - 0.18, v1 - 0.18, v1 - 0.10, zf + 2.20, zf + 2.30, mats["led_warm"])
