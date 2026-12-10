@@ -33,9 +33,9 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
     # East Bay Entrance Pavilion projecting to X=+20.30, Y=[26.6, 30.9] (exact GIS FID 66 East projection!)
     mb_sh.add_box(+19.2, +20.30, 26.60, 30.90, 0.0, z_f1, mats["limestone"])
 
-    # NE & SE 1-story Dining Terrace Wings filling GIS FID 66 pockets strictly clear of Warren/Vawter chevron walls!
-    se_poly = [(+4.5, 21.68), (+18.85, 8.80), (+18.85, 21.68)]
-    ne_poly = [(+4.5, 35.82), (+18.85, 35.82), (+18.85, 48.70)]
+    # NE & SE 1-story Dining Terrace Wings seated FLUSH against Warren & Vawter inner walls (indiana_2023_6in_windsor_overlay.jpg!)
+    se_poly = [(-3.20, 21.68), (+18.85, -0.35), (+18.85, 21.68)]
+    ne_poly = [(-3.20, 35.82), (+18.85, 35.82), (+18.85, 57.85)]
     for poly in (se_poly, ne_poly):
         mb_sh.add_prism(poly, 0.0, z_d1, mats["brick_tudor"])
         mb_tr.add_prism(poly, z_d1 + GAP, z_d1 + 0.14, mats["tpo_roof"])
@@ -47,18 +47,18 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
             mb_tr.add_beam((p0[0], p0[1], z_par - 0.16), (p1[0], p1[1], z_par - 0.16), 0.34, 0.32, mats["brick_tudor"])
             mb_tr.add_beam((p0[0], p0[1], z_par + 0.04), (p1[0], p1[1], z_par + 0.04), 0.42, 0.10, mats["limestone"])
 
-    # SW 1-Story Brick Connector Wing linking Dining Court West flush toward Wood NE (strictly clear of South Kitchen windows!)
-    fr_sw = Frame(-24.80, 21.68, -135.0)
-    mb_sh.add_box(-1.10, 9.80, -2.5, +2.5, 0.0, z_d1, mats["brick_tudor"], fr=fr_sw)
-    mb_tr.add_box(-1.14, 9.86, -2.56, +2.56, z_d1 + GAP, z_d1 + 0.14, mats["tpo_roof"], fr=fr_sw)
-    mb_tr.add_box(-1.16, 9.88, -2.58, -2.26, z_d1 + 0.144, z_par, mats["limestone"], fr=fr_sw)
-    mb_tr.add_box(-1.16, 9.88, +2.26, +2.58, z_d1 + 0.144, z_par, mats["limestone"], fr=fr_sw)
-    mb_tr.add_box(9.56, 9.88, -2.25, +2.25, z_d1 + 0.144, z_par, mats["limestone"], fr=fr_sw)
+    # SW 1-Story Brick Connector Wing connecting Dining Court SW FLUSH into Wood Hall NE end wall (0 lawn gap!)
+    sw_conn = [(-25.20, 21.68), (-25.20, 6.25), (-21.00, 2.05), (-21.00, 21.68)]
+    mb_sh.add_prism(sw_conn, 0.0, z_d1, mats["brick_tudor"])
+    mb_tr.add_prism(sw_conn, z_d1 + GAP, z_d1 + 0.14, mats["tpo_roof"])
+    for p0, p1 in (((-25.20, 21.68), (-25.20, 6.25)), ((-21.00, 2.05), (-21.00, 21.68))):
+        mb_tr.add_beam((p0[0], p0[1], z_par - 0.16), (p1[0], p1[1], z_par - 0.16), 0.34, 0.32, mats["brick_tudor"])
+        mb_tr.add_beam((p0[0], p0[1], z_par + 0.04), (p1[0], p1[1], z_par + 0.04), 0.42, 0.10, mats["limestone"])
 
     # =========================================================================
     # 2. 1-STORY WEST KITCHEN & ADA RESTROOM SHELL (X in [-25.2, -15.8], Y in [21.70, 38.60])
     # =========================================================================
-    k_s_ops = [(-23.2, -21.2, z_f1 + 1.05, z_f1 + 2.55), (-19.8, -17.8, z_f1 + 1.05, z_f1 + 2.55)]
+    k_s_ops = [(-19.8, -17.4, z_f1 + 1.05, z_f1 + 2.55)]  # Clear of SW flush connector (-25.2..-21.0)!
     k_n_ops = [(-22.8, -20.8, z_f1 + 1.25, z_f1 + 2.55)]  # Frosted ADA Restroom exterior window!
     k_w_ops = [(24.5, 26.5, z_f1 + 1.05, z_f1 + 2.55), (30.5, 32.5, z_f1 + 1.05, z_f1 + 2.55)]
     add_wall_u(mb_sh, 21.70, 21.70 + WT, -25.2, -15.8, z_f1 + 0.064, z_d1, mats["brick_tudor"], openings=k_s_ops)
@@ -93,11 +93,11 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
     # =========================================================================
     # 3. 2-STORY STEEP DARK-SLATE GABLED DINING PAVILION (X=[-15.8, +19.2], Y=[21.70, 35.80], Z=0.30..11.55 m!)
     # =========================================================================
-    # Rhythmic tall Tudor dining windows on 1F (open-air bays xb<=+4.0, clear of SE/NE attached 1-story terrace wings!) + ALL 8 2F Clerestory bays!
+    # Rhythmic tall Tudor dining windows on 1F (open-air bays xb<=-4.0, strictly clear of flush SE/NE attached terrace wings!) + ALL 8 2F Clerestory bays!
     xs_bays = [-13.4, -9.2, -5.0, -0.8, +3.4, +7.6, +11.8, +16.0]
     dn_ops = []
     for xb in xs_bays:
-        if xb <= 4.0:
+        if xb <= -4.5:
             dn_ops.append((xb - 1.15, xb + 1.15, z_f1 + 0.85, z_f1 + 3.15))  # Tall 1F dining hall windows
         dn_ops.append((xb - 1.00, xb + 1.00, z_d1 + 0.70, z_eave - 0.65))  # 2F Clerestory windows
     add_wall_u(mb_sh, 21.70, 21.70 + WT, -15.8, +19.2, z_f1 + 0.064, z_eave, mats["brick_tudor"], openings=dn_ops)
@@ -120,12 +120,16 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
     # Forward-reading WINDSOR DINING COURT sign facing +X East!
     mb_tr.add_quad((19.83, 27.15, z_f1 + 3.22), (19.83, 30.35, z_f1 + 3.22),
                    (19.83, 30.35, z_f1 + 3.82), (19.83, 27.15, z_f1 + 3.82), mats["tex_dining_sign"])
-    # Double oak & glass entrance doors (glazed upper lights!)
+    # Double oak & glass entrance doors (glazed upper lights + interior oak jamb casing + brushed-brass panic push-bars!)
+    mb_tr.add_box(18.82, 19.18, 27.24, 27.33, z_f1, z_f1 + 3.16, mats["door_oak_dk"])  # Full-depth oak jamb wrap (0 brick edge!)
+    mb_tr.add_box(18.82, 19.18, 30.17, 30.26, z_f1, z_f1 + 3.16, mats["door_oak_dk"])
+    mb_tr.add_box(18.82, 19.18, 27.24, 30.26, z_f1 + 3.09, z_f1 + 3.18, mats["door_oak_dk"])
     for y0, y1 in ((27.34, 28.72), (28.78, 30.16)):
         mb_tr.add_box(19.00, 19.16, y0, y1, z_f1 + 0.015, z_f1 + 1.05, mats["door_oak_dk"])
         mb_tr.add_box(19.00, 19.16, y0, y0 + 0.14, z_f1 + 1.054, z_f1 + 3.08, mats["door_oak_dk"])
         mb_tr.add_box(19.00, 19.16, y1 - 0.14, y1, z_f1 + 1.054, z_f1 + 3.08, mats["door_oak_dk"])
         mb_tr.add_box(19.00, 19.16, y0 + 0.144, y1 - 0.144, z_f1 + 2.94, z_f1 + 3.08, mats["door_oak_dk"])
+        mb_tr.add_box(18.92, 18.99, y0 + 0.16, y1 - 0.16, z_f1 + 0.96, z_f1 + 1.03, mats["brass_gold"])  # Interior panic push-bar!
         mb_gl.add_quad((19.08, y0 + 0.15, z_f1 + 1.06), (19.08, y1 - 0.15, z_f1 + 1.06),
                        (19.08, y1 - 0.15, z_f1 + 2.93), (19.08, y0 + 0.15, z_f1 + 2.93), mats["glass"])
     # Brass handles + copper entry lanterns + 2 broad limestone steps
@@ -139,9 +143,9 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
     add_wall_v(mb_sh, -15.8, -15.8 + WT, 21.70 + WT + GAP, 35.80 - WT - GAP, z_d1 + GAP, z_eave, mats["brick_tudor"],
                openings=[(25.5, 32.0, z_d1 + 0.85, z_eave - 0.65)])
     add_tudor_win_v(mb_tr, mb_gl, 25.5, 32.0, -15.8, -15.8 + WT, z_d1 + 0.85, z_eave - 0.65, False, mats, n_cols=4)
-    # Partition between Serving Area and Kitchen below z_d1 (with 2 wide service doorways + pass-through counter!)
-    add_wall_v(mb_in, -15.8 + 0.04, -15.8 + 0.24, 22.08, 35.42, z_f1 + GAP, z_d1 - 0.165, mats["drywall"],
-               openings=[(23.0, 24.8, z_f1, z_f1 + 2.35), (27.2, 30.8, z_f1 + 1.05, z_f1 + 2.30), (32.6, 34.4, z_f1, z_f1 + 2.35)])
+    # Partition between Serving Area and Kitchen below z_d1 (SOLID behind Brick Pizza Oven Y=22.08..25.30 — ZERO sky/window peek!)
+    add_wall_v(mb_in, -15.8 + 0.04, -15.8 + 0.24, 22.06, 35.44, z_f1 + GAP, z_d1 - 0.160, mats["drywall"],
+               openings=[(25.35, 26.85, z_f1, z_f1 + 2.35), (27.40, 30.80, z_f1 + 1.05, z_f1 + 2.30), (32.60, 34.40, z_f1, z_f1 + 2.35)])
 
     # Steep Charcoal-Brown Slate Pitched Roof over 2-Story Dining Hall (X=[-16.1, +19.5], Y=[21.38..36.12], Z=7.34..11.55 m!)
     ym = 28.75
@@ -161,9 +165,11 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
     ruv = ((0, 0), (17.8, 0), (17.8, 4.2), (0, 4.2))
     mb_rf.add_quad((-16.1, 21.40, z_eave - 0.06), (+19.5, 21.40, z_eave - 0.06), (+19.5, ym, z_ridge), (-16.1, ym, z_ridge), mats["slate_roof"], uvs=ruv)
     mb_rf.add_quad((+19.5, 36.10, z_eave - 0.06), (-16.1, 36.10, z_eave - 0.06), (-16.1, ym, z_ridge), (+19.5, ym, z_ridge), mats["slate_roof"], uvs=ruv)
-    # Interior warm timber-lined cathedral ceiling underside (so looking UP inside Dining Hall shows dark oak & cream plaster!)
-    mb_in.add_quad((+18.80, 22.08, z_eave - 0.12), (-15.40, 22.08, z_eave - 0.12), (-15.40, ym, z_ridge - 0.36), (+18.80, ym, z_ridge - 0.36), mats["ceil_white"])
-    mb_in.add_quad((-15.40, 35.42, z_eave - 0.12), (+18.80, 35.42, z_eave - 0.12), (+18.80, ym, z_ridge - 0.36), (-15.40, ym, z_ridge - 0.36), mats["ceil_white"])
+    # Interior warm timber-lined cathedral ceiling underside (extended tightly to East/West gable walls -> 0 upper brick sliver!)
+    mb_in.add_quad((+18.92, 22.04, z_eave - 0.12), (-15.50, 22.04, z_eave - 0.12), (-15.50, ym, z_ridge - 0.34), (+18.92, ym, z_ridge - 0.34), mats["ceil_white"])
+    mb_in.add_quad((-15.50, 35.46, z_eave - 0.12), (+18.92, 35.46, z_eave - 0.12), (+18.92, ym, z_ridge - 0.34), (-15.50, ym, z_ridge - 0.34), mats["ceil_white"])
+    # Interior cream-plaster East gable triangle sealing upper East gable cleanly inside Check-in Lobby!
+    mb_in.add_tri((18.84, 35.46, z_eave - 0.18), (18.84, 22.04, z_eave - 0.18), (18.84, ym, z_ridge - 0.34), mats["drywall"])
     # 7 Exposed Tudor Dark-Oak Hammer-Beam Roof Trusses spanning Dining Hall!
     for xt in (-12.0, -7.2, -2.4, +2.4, +7.2, +12.0, +16.4):
         mb_in.add_box(xt - 0.14, xt + 0.14, 22.10, 35.40, z_eave - 0.32, z_eave - 0.04, mats["wood_walnut"])
@@ -250,7 +256,11 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
         (-8.6,  33.3, "tex_menu_piccadilly", False),  # Piccadilly (Burrito/Salad Bar)
     ]
     for (sx, sy, mkey, is_pizza) in stations:
-        mb_fu.add_box(sx - 0.90, sx + 0.90, sy - 1.55, sy + 1.55, z_f1 + 0.02, z_f1 + 0.92, mats["limestone"])
+        # Articulated serving counter w/ recessed dark charcoal toe-kick & walnut Shaker front panels!
+        mb_fu.add_box(sx - 0.86, sx + 0.86, sy - 1.52, sy + 1.52, z_f1 + 0.02, z_f1 + 0.12, mats["metal_dark"])
+        mb_fu.add_box(sx - 0.90, sx + 0.90, sy - 1.55, sy + 1.55, z_f1 + 0.124, z_f1 + 0.92, mats["limestone"])
+        for py_p in (sy - 1.00, sy, sy + 1.00):
+            mb_fu.add_box(sx + 0.90, sx + 0.93, py_p - 0.42, py_p + 0.42, z_f1 + 0.20, z_f1 + 0.84, mats["wood_walnut"])
         mb_fu.add_box(sx - 0.96, sx + 0.96, sy - 1.60, sy + 1.60, z_f1 + 0.924, z_f1 + 0.98, mats["stainless"])
         # 4 stainless chafing pans w/ appetizing culinary trays recessed on counter top!
         food_mats = [mats["fabric_gold"], mats["fabric_green"], mats["fabric_burg"], mats["wood_oak"]]
@@ -269,20 +279,35 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
         for py in (sy - 1.0, sy + 1.0):
             mb_fu.add_cyl_z(sx + 0.70, py, z_f1 + 3.354, z_eave - 0.35, 0.015, mats["metal_dark"], segs=6)
         if is_pizza:
-            mb_fu.add_cyl_z(sx - 1.35, sy, z_f1 + 0.02, z_f1 + 2.15, 0.82, mats["brick_tudor"], segs=14)
-            mb_fu.add_box(sx - 0.62, sx - 0.50, sy - 0.42, sy + 0.42, z_f1 + 1.05, z_f1 + 1.52, mats["fire_glow"])
+            # Warm refractory brick arched Pizza Oven w/ limestone hearth ledge, glowing hearth mouth & stacked wood niche!
+            mb_fu.add_box(sx - 1.75, sx - 0.92, sy - 1.15, sy + 1.15, z_f1 + 0.02, z_f1 + 0.92, mats["brick_tudor"])
+            mb_fu.add_box(sx - 1.80, sx - 0.84, sy - 1.20, sy + 1.20, z_f1 + 0.924, z_f1 + 1.02, mats["limestone"])
+            mb_fu.add_box(sx - 1.75, sx - 0.92, sy - 1.05, sy + 1.05, z_f1 + 1.024, z_f1 + 2.35, mats["brick_tudor"])
+            mb_fu.add_box(sx - 1.78, sx - 0.88, sy - 1.10, sy + 1.10, z_f1 + 2.354, z_f1 + 2.48, mats["limestone"])
+            mb_fu.add_box(sx - 1.05, sx - 0.91, sy - 0.56, sy + 0.56, z_f1 + 1.024, z_f1 + 1.68, mats["limestone"])
+            mb_fu.add_box(sx - 0.91, sx - 0.86, sy - 0.44, sy + 0.44, z_f1 + 1.04, z_f1 + 1.56, mats["fire_glow"])
+            # Wood-stack niche below hearth
+            mb_fu.add_box(sx - 0.98, sx - 0.90, sy - 0.50, sy + 0.50, z_f1 + 0.14, z_f1 + 0.72, mats["soot_dark"])
+            for wy in (sy - 0.30, sy, sy + 0.30):
+                mb_fu.add_cyl_z(sx - 0.92, wy, z_f1 + 0.18, z_f1 + 0.58, 0.07, mats["wood_walnut"], segs=8)
 
-    # D. Commercial Kitchen (-24.8..-15.9, Y=[22.1..34.8]): Ceiling-Ducted Hood, Hollow Double Sink, Prep Island & Flat-Bottom Knife Block!
-    mb_in.add_box(-24.84, -15.82, 22.08, 34.86, z_d1 - 0.185, z_d1 - 0.165, mats["ceil_white"])
-    add_wall_u(mb_in, 22.046, 22.066, -24.84, -15.82, z_f1 + GAP, z_d1 - 0.186, mats["subway_tile"], openings=k_s_ops)
-    add_wall_v(mb_in, -24.854, -24.834, 22.07, 34.86, z_f1 + GAP, z_d1 - 0.186, mats["subway_tile"], openings=k_w_ops)
-    # 6-Burner Commercial Range + Ceiling-Ducted Exhaust Hood along West Kitchen Wall (-24.6..-23.5, Y=[26.8..30.2])
-    mb_fu.add_box(-24.75, -23.65, 26.80, 30.20, z_f1 + 0.02, z_f1 + 0.92, mats["stainless"])
-    for by in (27.3, 28.0, 28.7, 29.4):
+    # D. Commercial Kitchen (-24.8..-15.9, Y=[22.1..34.8]): Ceiling-Ducted Hood (clear of windows!), Detailed Range, Hollow Double Sink & Island!
+    mb_in.add_box(-24.86, -15.80, 22.04, 34.88, z_d1 - 0.185, z_d1 - 0.160, mats["ceil_white"])
+    add_wall_u(mb_in, 22.044, 22.066, -24.88, -15.80, z_f1 + GAP, z_d1 - 0.184, mats["subway_tile"], openings=k_s_ops)
+    add_wall_v(mb_in, -24.856, -24.834, 22.04, 34.88, z_f1 + GAP, z_d1 - 0.184, mats["subway_tile"], openings=k_w_ops)
+    # 6-Burner Commercial Range (w/ twin oven doors & rotary knobs!) + Ceiling-Ducted Hood strictly clear of West window (Y=30.5..32.5)!
+    mb_fu.add_box(-24.75, -23.65, 26.75, 29.75, z_f1 + 0.02, z_f1 + 0.92, mats["stainless"])
+    for oy0, oy1 in ((26.90, 28.15), (28.35, 29.60)):
+        mb_fu.add_box(-23.65, -23.61, oy0, oy1, z_f1 + 0.16, z_f1 + 0.70, mats["stall_slate"])
+        mb_fu.add_box(-23.60, -23.56, oy0 + 0.10, oy1 - 0.10, z_f1 + 0.62, z_f1 + 0.66, mats["chrome"])  # Oven handle!
+    for ki in range(8):
+        ky = 26.95 + ki * 0.36
+        mb_fu.add_sphere(-23.63, ky, z_f1 + 0.82, 0.032, mats["metal_dark"], subdivs=1)  # Rotary burner knobs!
+    for by in (27.15, 27.85, 28.60, 29.30):
         for bx in (-24.40, -23.95):
             mb_fu.add_cyl_z(bx, by, z_f1 + 0.925, z_f1 + 0.96, 0.14, mats["metal_dark"], segs=12)
-    mb_fu.add_box(-24.78, -23.45, 26.60, 30.40, z_f1 + 2.18, z_f1 + 2.68, mats["stainless"])
-    mb_fu.add_box(-24.55, -23.95, 28.10, 28.90, z_f1 + 2.684, z_d1 - 0.186, mats["stainless"])  # Duct to ceiling!
+    mb_fu.add_box(-24.78, -23.45, 26.65, 29.95, z_f1 + 2.18, z_f1 + 2.68, mats["stainless"])
+    mb_fu.add_box(-24.55, -23.95, 27.90, 28.70, z_f1 + 2.684, z_d1 - 0.184, mats["stainless"])  # Duct to ceiling!
     # Stainless Prep Island (-21.4..-19.6, Y=[26.2..30.8]) + FLAT-BOTTOMED SLANTED WELDED KNIFE BLOCK (0.000mm flush!)
     mb_fu.add_box(-21.40, -19.60, 26.20, 30.80, z_f1 + 0.88, z_f1 + 0.94, mats["stainless"])
     for lx in (-21.28, -19.72):
@@ -332,19 +357,25 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
         mb_fu.add_box(sx - 0.018, sx + 0.018, 35.16, 35.34, z_f1 + 1.05, z_f1 + 1.08, mats["chrome"])
         mb_fu.add_box(sx - 0.42, sx + 0.42, 35.06, 35.09, z_f1 + 1.15, z_f1 + 1.95, mats["mirror"])
         mb_fu.add_box(sx - 0.28, sx + 0.28, 35.06, 35.12, z_f1 + 2.00, z_f1 + 2.10, mats["lamp_glow"])
-    # Floor-Anchored ADA Toilet Stall w/ SWUNG-OPEN DOOR revealing Toilet, Chrome Sloan Flushometer & Grab Bars!
-    mb_fu.add_box(-22.66, -22.60, 35.65, 36.45, z_f1 + 0.02, z_f1 + 2.05, mats["stall_slate"])  # Left pilaster!
+        # Wall-mounted chrome soap dispenser right beside each sink!
+        mb_fu.add_box(sx + 0.26, sx + 0.34, 35.06, 35.14, z_f1 + 1.02, z_f1 + 1.24, mats["chrome"])
+    # Wall-mounted brushed-stainless paper towel dispenser & recessed waste bin on North wall clear of window!
+    mb_fu.add_box(-19.50, -19.10, 38.08, 38.22, z_f1 + 1.18, z_f1 + 1.65, mats["stainless"])
+    mb_fu.add_box(-19.52, -19.08, 37.88, 38.22, z_f1 + 0.02, z_f1 + 0.72, mats["stainless"])
+    # Floor-Anchored ADA Toilet Stall w/ WIDE-OPEN DOOR revealing Toilet, Chrome Sloan Flushometer, Grab Bars & TP Holder!
+    mb_fu.add_box(-22.66, -22.60, 35.65, 36.25, z_f1 + 0.02, z_f1 + 2.05, mats["stall_slate"])  # Left pilaster!
     mb_fu.add_box(-22.66, -22.60, 37.90, 38.20, z_f1 + 0.02, z_f1 + 2.05, mats["stall_slate"])  # Right pilaster!
     mb_fu.add_box(-22.68, -22.58, 35.65, 38.20, z_f1 + 2.054, z_f1 + 2.12, mats["chrome"])      # Continuous headrail!
-    # 45-deg swung-open ADA stall door pivoting into stall from (-22.63, 36.45)!
-    fr_door = Frame(-22.63, 36.45, 138.0)
-    mb_fu.add_box(0.0, 0.92, -0.025, +0.025, z_f1 + 0.18, z_f1 + 1.95, mats["stall_slate"], fr=fr_door)
+    # Wide-open ADA stall door swung outward-left (clear of toilet sightline!)
+    fr_door = Frame(-22.63, 36.25, -25.0)
+    mb_fu.add_box(0.0, 0.88, -0.025, +0.025, z_f1 + 0.18, z_f1 + 1.95, mats["stall_slate"], fr=fr_door)
     mb_fu.add_box(-24.80, -23.95, 35.65, 35.71, z_f1 + 0.02, z_f1 + 2.05, mats["stall_slate"])
-    mb_fu.add_cyl_z(-24.25, 37.15, z_f1 + 0.02, z_f1 + 0.42, 0.20, mats["porcelain"], segs=14)
-    mb_fu.add_box(-24.76, -24.42, 36.90, 37.40, z_f1 + 0.42, z_f1 + 0.90, mats["porcelain"])
-    mb_fu.add_cyl_z(-24.58, 37.15, z_f1 + 0.904, z_f1 + 1.18, 0.024, mats["chrome"], segs=8)
+    mb_fu.add_cyl_z(-24.22, 37.18, z_f1 + 0.02, z_f1 + 0.42, 0.21, mats["porcelain"], segs=14)
+    mb_fu.add_box(-24.76, -24.40, 36.92, 37.44, z_f1 + 0.42, z_f1 + 0.90, mats["porcelain"])
+    mb_fu.add_cyl_z(-24.58, 37.18, z_f1 + 0.904, z_f1 + 1.20, 0.024, mats["chrome"], segs=8)
     mb_fu.add_box(-24.78, -23.50, 38.10, 38.16, z_f1 + 0.84, z_f1 + 0.89, mats["chrome"])  # Rear ADA grab bar!
     mb_fu.add_box(-24.78, -24.72, 36.60, 37.80, z_f1 + 0.84, z_f1 + 0.89, mats["chrome"])  # Side ADA grab bar!
+    mb_fu.add_box(-24.00, -23.82, 38.08, 38.20, z_f1 + 0.62, z_f1 + 0.76, mats["chrome"])  # TP dispenser!
 
     # Native Invisible Cycles AREA Lights across Dining Court Marketplace, Kitchen & ADA Restroom!
     add_invisible_area_light("L_Dining_Hall_E", (+9.0, 28.75, z_eave - 0.60), 6.0, 5.0, 520.0, (1.0, 0.93, 0.82), root_obj, col)
@@ -357,16 +388,15 @@ def build_dining_court(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, mb_fu, root_obj, col, 
 
 def build_wood_sw_annex_and_site(mb_sh, mb_tr, mb_rf, mb_st, mb_fo, mats):
     """Build Wood Hall 1-story SW service annex (FID 64) + 3rd St. Circular Sculpture/Petunia Plaza + Courtyards (clear of Shealy!)."""
-    # 1. Wood Hall 1-Story SW Brick Service Annex (flush attached to Wood SE wing outer wall — ZERO floating gap!)
-    fr_anx = Frame(-33.40, -56.20, -135.0)
-    mb_sh.add_box(0.05, 9.80, -9.80, -0.05, 0.0, 3.85, mats["brick_tudor"], fr=fr_anx)
-    mb_tr.add_box(0.00, 9.86, -9.86, -0.02, 3.854, 3.98, mats["tpo_roof"], fr=fr_anx)
-    for (u0, u1, v0, v1) in ((0.00, 9.86, -9.86, -9.54), (0.00, 9.86, -0.34, -0.02),
-                             (9.54, 9.86, -9.53, -0.35), (0.00, 0.32, -9.53, -0.35)):
-        mb_tr.add_box(u0, u1, v0, v1, 3.984, 4.28, mats["limestone"], fr=fr_anx)
-    # Recessed double service doors on SW annex
-    mb_tr.add_box(3.4, 5.8, -9.90, -9.805, 0.0, 2.45, mats["door_oak_dk"], fr=fr_anx)
-    mb_tr.add_box(3.2, 6.0, -9.94, -9.805, 2.454, 2.68, mats["limestone"], fr=fr_anx)
+    # 1. Wood Hall 1-Story SW Brick Service Annex seated 100% FLUSH against Wood SE outer brick wall (>0.85m clear of bay 1!)
+    fr_wood_l = Frame(-55.70, -24.40, +90.29).child(-11.22, -4.72, +45.0)
+    mb_sh.add_box(-31.95, -23.80, +0.01, +9.80, 0.0, 3.85, mats["brick_tudor"], fr=fr_wood_l)
+    mb_tr.add_box(-32.00, -23.74, +0.01, +9.86, 3.854, 3.98, mats["tpo_roof"], fr=fr_wood_l)
+    for (u0, u1, v0, v1) in ((-32.00, -23.74, +9.54, +9.86), (-32.00, -31.68, +0.01, +9.53), (-24.06, -23.74, +0.01, +9.53)):
+        mb_tr.add_box(u0, u1, v0, v1, 3.984, 4.28, mats["limestone"], fr=fr_wood_l)
+    # Recessed double service doors on SW annex outer face
+    mb_tr.add_box(-28.80, -26.40, +9.805, +9.90, 0.0, 2.45, mats["door_oak_dk"], fr=fr_wood_l)
+    mb_tr.add_box(-29.00, -26.20, +9.805, +9.94, 2.454, 2.68, mats["limestone"], fr=fr_wood_l)
 
     # =========================================================================
     # 2. ICONIC 3RD ST. CIRCULAR PINK-PETUNIA SCULPTURE PLAZA (1:1 purdue_housing_windsor_hero.jpg!)
@@ -453,10 +483,10 @@ def build_wood_sw_annex_and_site(mb_sh, mb_tr, mb_rf, mb_st, mb_fo, mats):
     for idx, (sx, sy, sr, sh) in enumerate(shrub_pts):
         add_shrub(mb_fo, sx, sy, 0.0, radius=sr, height=sh,
                   mat_fol=mats["fol_dark"] if idx % 2 else mats["fol_green"], seed=400 + idx * 13)
-    # 8 Mature Campus Deciduous Trees framing courtyards (strictly clear of axial portals, glazing & Shealy!)
+    # 8 Mature Campus Deciduous Trees framing courtyards (strictly clear of ext_01 plaza hero sightline, portals, glazing & Shealy!)
     tree_pts = [
         (+32.5, +34.5, 8.0, 3.0), (+32.5, +23.0, 7.8, 2.9), (+45.5, +34.5, 8.4, 3.2), (+45.5, +23.0, 8.2, 3.1),
-        (-16.5, -13.8, 7.6, 2.9), (-14.5, -35.8, 7.8, 3.0),
+        (-16.5, -13.2, 7.6, 2.9), (-16.5, -45.5, 7.8, 3.0),
         (+9.5, -19.5, 7.5, 2.8), (+9.5, +76.0, 7.8, 3.0),
     ]
     for idx, (tx, ty, th, tr) in enumerate(tree_pts):

@@ -122,44 +122,60 @@ def main():
     center_txt(dr, 520, "1934", fnt(FONT_SERIF, 110), WHITE, W)
     save_2x(im, "WND_Tudor_Crest.png", 400, 480)
 
-    # 12. Painterly Purdue Bell Tower Sunset Print (Wood/Warren Parlor!)
-    W, H = 1200, 1400
-    im = Image.new("RGBA", (W, H), CREAM); dr = ImageDraw.Draw(im)
-    for y in range(52, 1080):
-        t = (y - 52) / 1028.0
-        col = (int(36 + 206 * (t ** 1.15)), int(54 + 124 * t), int(124 + 14 * (1 - t) - 44 * (t ** 2)), 255)
-        dr.line([52, y, W - 52, y], fill=col)
-    dr.ellipse([430, 620, 770, 960], fill=(255, 224, 142, 255))
-    dr.rectangle([52, 1020, W - 52, 1348], fill=(42, 76, 38, 255))
-    dr.polygon([(475, 1348), (565, 1045), (635, 1045), (725, 1348)], fill=(182, 174, 158, 255))
-    for tx, ty, rad, col in [(185, 920, 155, (148, 72, 28, 255)), (1015, 910, 160, (132, 62, 26, 255))]:
-        dr.ellipse([tx - rad, ty - rad, tx + rad, ty + rad], fill=col)
-    dr.rectangle([455, 965, 745, 1055], fill=(214, 204, 184, 255), outline=CHARCOAL, width=5)
-    dr.rectangle([485, 315, 715, 965], fill=(138, 46, 32, 255), outline=CHARCOAL, width=6)
-    dr.rectangle([474, 228, 726, 318], fill=(224, 214, 192, 255), outline=CHARCOAL, width=5)
-    dr.polygon([(470, 228), (730, 228), (600, 92)], fill=(46, 52, 60, 255))
-    dr.ellipse([555, 350, 645, 440], fill=(252, 238, 188, 255), outline=GOLD_DK, width=7)
-    for wx in (530, 634):
-        for wy in (515, 690, 855):
-            dr.rounded_rectangle([wx, wy, wx + 36, wy + 84], radius=14, fill=(248, 222, 146, 255))
-    dr.rectangle([40, 40, W - 40, H - 40], outline=GOLD_DK, width=16)
-    save_2x(im, "WND_Art_BellTower.png", 600, 700)
+    # 12. Real Framed Archival Photo Print — Warren Hall Historic Tudor Facade (sources/sv_01_warren_south_wide.jpg!)
+    src_dir = Path(__file__).resolve().parents[1] / "sources"
+    def make_framed_photo(src_name, out_name, out_w, out_h, crop_box=None):
+        W, H = out_w * 2, out_h * 2
+        im = Image.new("RGBA", (W, H), CREAM); dr = ImageDraw.Draw(im)
+        p = src_dir / src_name
+        ph = Image.open(p).convert("RGBA")
+        if crop_box:
+            pw, ph_h = ph.size
+            ph = ph.crop((int(pw * crop_box[0]), int(ph_h * crop_box[1]), int(pw * crop_box[2]), int(ph_h * crop_box[3])))
+        pad = 96
+        iw, ih = W - 2 * pad, H - 2 * pad
+        # Center-crop aspect fit
+        sw, sh = ph.size
+        if sw / sh > iw / ih:
+            nw = int(sh * iw / ih); x0 = (sw - nw) // 2; ph = ph.crop((x0, 0, x0 + nw, sh))
+        else:
+            nh = int(sw * ih / iw); y0 = (sh - nh) // 2; ph = ph.crop((0, y0, sw, y0 + nh))
+        ph = ph.resize((iw, ih), Image.Resampling.LANCZOS)
+        im.paste(ph, (pad, pad))
+        dr.rectangle([pad - 6, pad - 6, W - pad + 6, H - pad + 6], outline=GOLD_DK, width=8)
+        dr.rectangle([24, 24, W - 24, H - 24], outline=CHARCOAL, width=10)
+        save_2x(im, out_name, out_w, out_h)
 
-    # 13. Painterly Windsor Courtyard Spring Petunias & Tudor Gables Print!
-    W, H = 1400, 960
-    im = Image.new("RGBA", (W, H), CREAM); dr = ImageDraw.Draw(im)
-    for y in range(44, 520):
-        t = (y - 44) / 476.0
-        dr.line([44, y, W - 44, y], fill=(int(96 + 115 * t), int(152 + 72 * t), int(226 - 30 * t), 255))
-    dr.rectangle([44, 520, W - 44, 916], fill=(56, 98, 48, 255))
-    # Tudor gable silhouette + limestone center oriel + pink petunia circle!
-    dr.rectangle([220, 340, 1180, 650], fill=(134, 48, 36, 255))
-    dr.polygon([(560, 340), (840, 340), (700, 165)], fill=(134, 48, 36, 255), outline=CREAM)
-    dr.rectangle([620, 345, 780, 650], fill=(214, 206, 188, 255), outline=CHARCOAL, width=4)
-    dr.ellipse([380, 685, 1020, 865], fill=(214, 44, 118, 255), outline=(196, 188, 174, 255), width=14)
-    dr.ellipse([610, 720, 790, 815], fill=(108, 96, 86, 255))
-    dr.rectangle([36, 36, W - 36, H - 36], outline=GOLD_DK, width=16)
-    save_2x(im, "WND_Art_Courtyard.png", 700, 480)
+    make_framed_photo("sv_01_warren_south_3rd_wide.jpg", "WND_Art_BellTower.png", 700, 480, crop_box=(0.08, 0.08, 0.92, 0.85))
+    make_framed_photo("purdue_housing_windsor_hero.jpg", "WND_Art_Courtyard.png", 700, 480, crop_box=(0.04, 0.04, 0.96, 0.92))
+
+    # 21. Woven Bordered Crimson & Purdue-Gold Tudor Wool Area Rug!
+    W, H = 1200, 900
+    im = Image.new("RGBA", (W, H), (118, 22, 24, 255)); dr = ImageDraw.Draw(im)
+    # Subtle woven wool warp & weft texture across entire carpet
+    for y in range(0, H, 6):
+        c = (106, 18, 20, 255) if (y // 6) % 2 == 0 else (128, 26, 28, 255)
+        dr.line([0, y, W, y], fill=c, width=3)
+    for x in range(0, W, 10):
+        dr.line([x, 0, x, H], fill=(96, 16, 18, 70), width=2)
+    # Ornate concentric Navy, Antique Gold & Cream Tudor carpet borders + central diamond medallion!
+    dr.rectangle([24, 24, W - 24, H - 24], outline=(28, 36, 58, 255), width=28)
+    dr.rectangle([66, 66, W - 66, H - 66], outline=(196, 152, 68, 255), width=18)
+    dr.rectangle([104, 104, W - 104, H - 104], outline=(232, 218, 188, 255), width=8)
+    dr.rectangle([126, 126, W - 126, H - 126], outline=(182, 138, 56, 255), width=10)
+    # Repeating geometric diamond border motifs along top, bottom, left, right bands
+    for x in range(110, W - 100, 64):
+        for y in (46, H - 46):
+            dr.polygon([(x, y - 14), (x + 14, y), (x, y + 14), (x - 14, y)], fill=(196, 152, 68, 255))
+    for y in range(110, H - 100, 64):
+        for x in (46, W - 46):
+            dr.polygon([(x, y - 14), (x + 14, y), (x, y + 14), (x - 14, y)], fill=(196, 152, 68, 255))
+    # Central Tudor floral medallion
+    cx, cy = W // 2, H // 2
+    dr.polygon([(cx, cy - 170), (cx + 250, cy), (cx, cy + 170), (cx - 250, cy)], fill=(28, 36, 58, 255), outline=(196, 152, 68, 255))
+    dr.polygon([(cx, cy - 125), (cx + 185, cy), (cx, cy + 125), (cx - 185, cy)], fill=(142, 32, 34, 255), outline=(232, 218, 188, 255))
+    dr.polygon([(cx, cy - 64), (cx + 96, cy), (cx, cy + 64), (cx - 96, cy)], fill=(196, 152, 68, 255))
+    save_2x(im, "WND_Rug_Woven.png", 600, 450)
 
     # 14. Windsor Halls Campus Directory & Tunnel Map Board!
     W, H = 1400, 920

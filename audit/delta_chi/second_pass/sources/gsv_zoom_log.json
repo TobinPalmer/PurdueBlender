@@ -1,0 +1,352 @@
+[
+  {
+    "file": "gsv_z01_east_pavilion.jpg",
+    "panoid": "1TxzZk4iekxpJaN4f01oJA",
+    "pano_local_xy": [
+      30.1,
+      10.0
+    ],
+    "target_local": [
+      7.5,
+      10.5,
+      4.5
+    ],
+    "yaw": 271.3,
+    "pitch": 5.1,
+    "fov": 34,
+    "dist_m": 22.6
+  },
+  {
+    "file": "gsv_z02_east_north_bays.jpg",
+    "panoid": "3cL9Sw1VBti99c-q69Jq6g",
+    "pano_local_xy": [
+      29.9,
+      20.0
+    ],
+    "target_local": [
+      7.0,
+      16.0,
+      4.0
+    ],
+    "yaw": 260.1,
+    "pitch": 3.7,
+    "fov": 40,
+    "dist_m": 23.2
+  },
+  {
+    "file": "gsv_z03_east_dormers.jpg",
+    "panoid": "4tJspnsapm_rCPKrXMhUww",
+    "pano_local_xy": [
+      30.2,
+      0.0
+    ],
+    "target_local": [
+      3.0,
+      8.0,
+      9.0
+    ],
+    "yaw": 286.4,
+    "pitch": 12.9,
+    "fov": 40,
+    "dist_m": 28.4
+  },
+  {
+    "file": "gsv_z04_south_wing_east_gable.jpg",
+    "panoid": "wUHcTRvNnZin-b-hZqgCrQ",
+    "pano_local_xy": [
+      30.3,
+      -10.0
+    ],
+    "target_local": [
+      12.1,
+      -9.0,
+      5.5
+    ],
+    "yaw": 273.1,
+    "pitch": 9.3,
+    "fov": 50,
+    "dist_m": 18.2
+  },
+  {
+    "file": "gsv_z05_north_face_ne.jpg",
+    "panoid": "xxKe6p75IgZN-WiDWxGUeA",
+    "pano_local_xy": [
+      29.6,
+      50.3
+    ],
+    "target_local": [
+      0.0,
+      21.0,
+      5.0
+    ],
+    "yaw": 225.3,
+    "pitch": 3.4,
+    "fov": 50,
+    "dist_m": 41.6
+  },
+  {
+    "file": "gsv_z06_north_face_nne.jpg",
+    "panoid": "nwr0bqRppKTX0541xCTq5Q",
+    "pano_local_xy": [
+      29.6,
+      40.1
+    ],
+    "target_local": [
+      0.0,
+      21.0,
+      5.0
+    ],
+    "yaw": 237.2,
+    "pitch": 4.1,
+    "fov": 55,
+    "dist_m": 35.2
+  },
+  {
+    "file": "gsv_z07_west_2007_north_wing.jpg",
+    "panoid": "Ky1waPA_M5xG5e02rFHj5Q",
+    "pano_local_xy": [
+      -28.9,
+      7.0
+    ],
+    "target_local": [
+      -6.4,
+      7.0,
+      4.5
+    ],
+    "yaw": 90.0,
+    "pitch": 5.1,
+    "fov": 70,
+    "dist_m": 22.5
+  },
+  {
+    "file": "gsv_z08_west_2007_mid.jpg",
+    "panoid": "t9N-r2ymH3Mk5F_F_mKNkQ",
+    "pano_local_xy": [
+      -28.7,
+      -3.5
+    ],
+    "target_local": [
+      -9.0,
+      -6.0,
+      4.5
+    ],
+    "yaw": 97.2,
+    "pitch": 5.8,
+    "fov": 70,
+    "dist_m": 19.9
+  },
+  {
+    "file": "gsv_z09_west_gable_2007.jpg",
+    "panoid": "zl6NaRaBGmWEQ9XZktv7Vw",
+    "pano_local_xy": [
+      -28.6,
+      -13.2
+    ],
+    "target_local": [
+      -13.2,
+      -9.5,
+      5.0
+    ],
+    "yaw": 76.5,
+    "pitch": 9.0,
+    "fov": 60,
+    "dist_m": 15.8
+  },
+  {
+    "file": "gsv_z10_sw_corner_2007.jpg",
+    "panoid": "04556yl0rfG2zrQna3a_og",
+    "pano_local_xy": [
+      -28.6,
+      -23.7
+    ],
+    "target_local": [
+      -5.0,
+      -15.5,
+      4.0
+    ],
+    "yaw": 70.8,
+    "pitch": 3.4,
+    "fov": 70,
+    "dist_m": 25.0
+  },
+  {
+    "file": "gsv_z11_nw_2007.jpg",
+    "panoid": "ijWe4x_483ta9OE9zmqFRQ",
+    "pano_local_xy": [
+      -29.2,
+      27.4
+    ],
+    "target_local": [
+      -3.0,
+      18.0,
+      4.5
+    ],
+    "yaw": 109.7,
+    "pitch": 4.1,
+    "fov": 70,
+    "dist_m": 27.8
+  },
+  {
+    "file": "gsv_z12_north_lot_2007.jpg",
+    "panoid": "kW5eIM5pAD7L7m5DD79g_Q",
+    "pano_local_xy": [
+      -29.3,
+      59.0
+    ],
+    "target_local": [
+      0.0,
+      21.0,
+      4.5
+    ],
+    "yaw": 142.4,
+    "pitch": 2.4,
+    "fov": 50,
+    "dist_m": 48.0
+  },
+  {
+    "file": "gsv_z13_se_south_facade.jpg",
+    "panoid": "mYVV0WeIOegmKQaNO6CIXw",
+    "pano_local_xy": [
+      30.3,
+      -20.3
+    ],
+    "target_local": [
+      0.0,
+      -15.5,
+      4.0
+    ],
+    "yaw": 279.0,
+    "pitch": 2.8,
+    "fov": 45,
+    "dist_m": 30.7
+  },
+  {
+    "file": "gsv_z14_s_far_south_facade.jpg",
+    "panoid": "f7rX5KT9rt49_v-zvFSSow",
+    "pano_local_xy": [
+      30.3,
+      -40.3
+    ],
+    "target_local": [
+      -2.0,
+      -15.5,
+      4.0
+    ],
+    "yaw": 307.5,
+    "pitch": 2.1,
+    "fov": 40,
+    "dist_m": 40.7
+  },
+  {
+    "file": "gsv_z15_north_end_zoom.jpg",
+    "panoid": "nwr0bqRppKTX0541xCTq5Q",
+    "pano_local_xy": [
+      29.6,
+      40.1
+    ],
+    "target_local_xy": [
+      4.0,
+      21.0
+    ],
+    "yaw": 233.3,
+    "pitch_param": -8,
+    "fov": 26,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z16_pavilion_pediment.jpg",
+    "panoid": "1TxzZk4iekxpJaN4f01oJA",
+    "pano_local_xy": [
+      30.1,
+      10.0
+    ],
+    "target_local_xy": [
+      7.5,
+      10.5
+    ],
+    "yaw": 271.3,
+    "pitch_param": -14,
+    "fov": 30,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z17_east_roof_dormers.jpg",
+    "panoid": "4tJspnsapm_rCPKrXMhUww",
+    "pano_local_xy": [
+      30.2,
+      0.0
+    ],
+    "target_local_xy": [
+      4.0,
+      8.0
+    ],
+    "yaw": 287.0,
+    "pitch_param": -16,
+    "fov": 40,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z18_east_roof_dormers_n.jpg",
+    "panoid": "3cL9Sw1VBti99c-q69Jq6g",
+    "pano_local_xy": [
+      29.9,
+      20.0
+    ],
+    "target_local_xy": [
+      4.0,
+      12.0
+    ],
+    "yaw": 252.8,
+    "pitch_param": -16,
+    "fov": 40,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z19_south_gable_east_up.jpg",
+    "panoid": "wUHcTRvNnZin-b-hZqgCrQ",
+    "pano_local_xy": [
+      30.3,
+      -10.0
+    ],
+    "target_local_xy": [
+      12.1,
+      -9.0
+    ],
+    "yaw": 273.1,
+    "pitch_param": -14,
+    "fov": 45,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z20_bay_window_red.jpg",
+    "panoid": "4tJspnsapm_rCPKrXMhUww",
+    "pano_local_xy": [
+      30.2,
+      0.0
+    ],
+    "target_local_xy": [
+      7.3,
+      1.0
+    ],
+    "yaw": 272.5,
+    "pitch_param": 0,
+    "fov": 30,
+    "note": "pitch param negative = camera looks up"
+  },
+  {
+    "file": "gsv_z21_north_end_from_ne.jpg",
+    "panoid": "xxKe6p75IgZN-WiDWxGUeA",
+    "pano_local_xy": [
+      29.6,
+      50.3
+    ],
+    "target_local_xy": [
+      3.0,
+      21.0
+    ],
+    "yaw": 222.2,
+    "pitch_param": -6,
+    "fov": 28,
+    "note": "pitch param negative = camera looks up"
+  }
+]

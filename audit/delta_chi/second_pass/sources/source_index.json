@@ -1,0 +1,440 @@
+{
+  "asset_id": "delta_chi",
+  "sources": [
+    {
+      "file": "esri_z19_context.jpg",
+      "bytes": 113881,
+      "sha256": "96b5081582cf3e8f4aa06d2ebbbcc9ff446fe0760c3975eeb8335506bfdf92ac"
+    },
+    {
+      "file": "esri_z19_overlay.jpg",
+      "bytes": 116042,
+      "sha256": "6aa99c1eff715e92d1685faf6c95cc2e41c422934e8dc48ce0eb1bb138f54c48"
+    },
+    {
+      "file": "esri_z20_overlay.jpg",
+      "bytes": 104710,
+      "sha256": "17a6f469ebcccecc41782e75ee13e9b5f4a7b0bf027aac102dbd45f6e7413786"
+    },
+    {
+      "file": "esri_z20_tight.jpg",
+      "bytes": 100610,
+      "sha256": "d0a7d58ef9262d0e2637d1a40d485d0ec5ccf6f83e25564dcb85c38d0cd552c4"
+    },
+    {
+      "file": "footprint_local_frame.json",
+      "bytes": 492,
+      "sha256": "bba4d218647741636adbe876419a14abf5f3295e1d2ff8810f62259860b32341"
+    },
+    {
+      "file": "gsv_01c_west_alley_2007-09.jpg",
+      "bytes": 63136,
+      "sha256": "a06fe7b7ecf01cdb2ae91fc6bec527a41b7e0dcd5188a17eeae13a722af8fbe0"
+    },
+    {
+      "file": "gsv_01l_west_alley_2007-09.jpg",
+      "bytes": 72723,
+      "sha256": "12f70dea7547a1bfe16a04f0f4f042c117dad2621bb5179f153fd1da8b27679f"
+    },
+    {
+      "file": "gsv_01r_west_alley_2007-09.jpg",
+      "bytes": 62485,
+      "sha256": "b95edd15bdddfd54936a7352648fb3869e008bf781b27d08a4000b8f02adc034"
+    },
+    {
+      "file": "gsv_02c_russell_e_2023-07.jpg",
+      "bytes": 154761,
+      "sha256": "58e631f825cfdf65532c58fa8ec6df17e9d9efbd5e77b782d13e16167dc53999"
+    },
+    {
+      "file": "gsv_02l_russell_e_2023-07.jpg",
+      "bytes": 148725,
+      "sha256": "12d823fecdb547a3c49fe64d293c97de2643d1554ba4995eb6ea5d27bfb642b8"
+    },
+    {
+      "file": "gsv_02r_russell_e_2023-07.jpg",
+      "bytes": 160225,
+      "sha256": "4e0f0f231d620bb6b17063ce06133621554d0cbc472552cb0d5bad9223ac8127"
+    },
+    {
+      "file": "gsv_03c_russell_ne_2023-07.jpg",
+      "bytes": 137354,
+      "sha256": "d414f1e9c8c3909247e05d9f6e2d4f05a099aba4abc94213143b9685945d9655"
+    },
+    {
+      "file": "gsv_03l_russell_ne_2023-07.jpg",
+      "bytes": 110151,
+      "sha256": "f4b71cf56b8f2511cdd65ca7fb74deb085e7d5735f142a4cc3972ea45ae64b8f"
+    },
+    {
+      "file": "gsv_03r_russell_ne_2023-07.jpg",
+      "bytes": 161290,
+      "sha256": "7d1dfba227f3fe8b41d922bce0d353a080ce7b95c8ea243bb69938e9c37bc406"
+    },
+    {
+      "file": "gsv_04c_russell_se_2023-07.jpg",
+      "bytes": 151743,
+      "sha256": "cf4fe6060b376920babcae86ab940ab0b3d25a449869ad3caaf4e210b763a7bd"
+    },
+    {
+      "file": "gsv_04l_russell_se_2023-07.jpg",
+      "bytes": 176209,
+      "sha256": "ee12113f4da91a4efe266ff795a628f02732c0343092e9de4745cd0016143a4b"
+    },
+    {
+      "file": "gsv_04r_russell_se_2023-07.jpg",
+      "bytes": 155405,
+      "sha256": "4065524a24a6975b301f63b42f405ed5e089b613f5a1b25badd40a6ae34eacad"
+    },
+    {
+      "file": "gsv_05c_se_corner_2023-07.jpg",
+      "bytes": 162085,
+      "sha256": "e5dfce1425c2ee9eaa52e6700f9515dcd24262f7cc61d89d811a2c7a8da3e1a5"
+    },
+    {
+      "file": "gsv_05l_se_corner_2023-07.jpg",
+      "bytes": 175115,
+      "sha256": "f2aab4e16f94745bd3d717a114d87aa4e76afd51df9bb83f02586ea85d2209df"
+    },
+    {
+      "file": "gsv_05r_se_corner_2023-07.jpg",
+      "bytes": 151975,
+      "sha256": "ff9ca0b24c1a1f9af4effc3f1e52f836d5e8fe368ea7e07b3a8b0114bfc2adac"
+    },
+    {
+      "file": "gsv_06c_south_mid_2007-09.jpg",
+      "bytes": 61247,
+      "sha256": "a3271e3a8c494c874ff7a10cfa5cbf826e7f33aeedf2a4308eff15268be3fb05"
+    },
+    {
+      "file": "gsv_06l_south_mid_2007-09.jpg",
+      "bytes": 62071,
+      "sha256": "86d53798cf120a3123ada39973ac76f69732c2f4b8a80e946fcdefe0cdf3992f"
+    },
+    {
+      "file": "gsv_06r_south_mid_2007-09.jpg",
+      "bytes": 60884,
+      "sha256": "db11f91516aab0e725ce8ab27e16b5189b0872caf5b6055300c161671330ac8b"
+    },
+    {
+      "file": "gsv_07c_north_2007-09.jpg",
+      "bytes": 63391,
+      "sha256": "00862513ac0095fdbcfa2e7efd16b84007aecd0f855d73a8ed3dc2a46392ae6b"
+    },
+    {
+      "file": "gsv_07l_north_2007-09.jpg",
+      "bytes": 50918,
+      "sha256": "67e27298b52478d5860525d0c7a6b98f0aff8028288d59cd18e4cc7cf382252a"
+    },
+    {
+      "file": "gsv_07r_north_2007-09.jpg",
+      "bytes": 58634,
+      "sha256": "1eff5f910f4a122edcb152a77925bed6000c05525a3be995344bd40d2c5990cf"
+    },
+    {
+      "file": "gsv_08c_russell_far_n_2023-07.jpg",
+      "bytes": 122812,
+      "sha256": "2aebc8280d1c6c4d05382d5cc7f8154b8866a5839ae15df77dadf3614df74517"
+    },
+    {
+      "file": "gsv_08l_russell_far_n_2023-07.jpg",
+      "bytes": 97565,
+      "sha256": "c3df121342716a1a01737924c4224877dda5dbd56a4545d8ed85474430285ed9"
+    },
+    {
+      "file": "gsv_08r_russell_far_n_2023-07.jpg",
+      "bytes": 178784,
+      "sha256": "ba7ecedbc2eb9bf299728ae255b3100873e3db2a9e63fe1c3cba87c97811c930"
+    },
+    {
+      "file": "gsv_09c_russell_far_s_2023-07.jpg",
+      "bytes": 180877,
+      "sha256": "88cd893b496f568b04c5f99f8debede231f42cbe2c2f5fb07ae3cedec526144c"
+    },
+    {
+      "file": "gsv_09l_russell_far_s_2023-07.jpg",
+      "bytes": 204397,
+      "sha256": "79020c8e3cf5bd12aeffe279eab95d19c4ac4ba4bad2b8f7744443c4c1b87f6a"
+    },
+    {
+      "file": "gsv_09r_russell_far_s_2023-07.jpg",
+      "bytes": 142825,
+      "sha256": "6c3e5135027494343bba8c2695b57d5bf12eecd665a6c8d827cc8a1ce3090b95"
+    },
+    {
+      "file": "gsv_log.json",
+      "bytes": 8784,
+      "sha256": "c3595f56e11e47c9cd8e6cd090a5006f547a063bc8f9dc92e5b13268d4702fb9"
+    },
+    {
+      "file": "gsv_z01_east_pavilion.jpg",
+      "bytes": 114605,
+      "sha256": "5cd7ccf1cc0c9c81ac8fe8756c33196ff513b5fa60e5441069e6562695bb841f"
+    },
+    {
+      "file": "gsv_z02_east_north_bays.jpg",
+      "bytes": 142018,
+      "sha256": "31fefa5d62cb2c184d92c8e42b6d96de3259804e89b5e5ff1cd993a52c839ae0"
+    },
+    {
+      "file": "gsv_z03_east_dormers.jpg",
+      "bytes": 123174,
+      "sha256": "4c2f3b409694f84bc0bbf6b5be75cd964b990aae1d35bd52451cb5bef8a9bc25"
+    },
+    {
+      "file": "gsv_z04_south_wing_east_gable.jpg",
+      "bytes": 156171,
+      "sha256": "32573732c066ca8a8a4cc481f614ae748a13a9c1c9dafe6b571baa62c2e57571"
+    },
+    {
+      "file": "gsv_z05_north_face_ne.jpg",
+      "bytes": 164199,
+      "sha256": "1bffd0409627f0e09e7506f9b096d7f3fc6d9df145730f8cb9c0ca9f06d989de"
+    },
+    {
+      "file": "gsv_z06_north_face_nne.jpg",
+      "bytes": 152807,
+      "sha256": "edd7b7e58d202d5a9783c87bb68a9917820cafb792e2c5f51f2fc30b43dc1b64"
+    },
+    {
+      "file": "gsv_z07_west_2007_north_wing.jpg",
+      "bytes": 65202,
+      "sha256": "ccd45bfd3c86cbb4e9f4e08dce44e73fa2109de740b9076425eaef8c0c359e87"
+    },
+    {
+      "file": "gsv_z08_west_2007_mid.jpg",
+      "bytes": 62490,
+      "sha256": "e278b3e50317bb7dff797dd066d5d806c76a209b596f181691a38191f05a2d49"
+    },
+    {
+      "file": "gsv_z09_west_gable_2007.jpg",
+      "bytes": 60215,
+      "sha256": "251646a5f2b8107be6a85bb65f38d55cd23d708b8acc568c38622d574deae973"
+    },
+    {
+      "file": "gsv_z10_sw_corner_2007.jpg",
+      "bytes": 67143,
+      "sha256": "d845c8443a3c072e27fa6b05f722bffccd73c3d83e408bfd54fccc2a53d60b77"
+    },
+    {
+      "file": "gsv_z11_nw_2007.jpg",
+      "bytes": 70010,
+      "sha256": "4c10dfa040e0b0f85fc5270431be24a025d653af6d92b9c6fa910b742000cd6d"
+    },
+    {
+      "file": "gsv_z12_north_lot_2007.jpg",
+      "bytes": 73665,
+      "sha256": "bcba1a7e4847933b33155bae3088c2c1dfb02d4a773382ccc343b9a45b11c882"
+    },
+    {
+      "file": "gsv_z13_se_south_facade.jpg",
+      "bytes": 154907,
+      "sha256": "75018f209243a779d27dfe036054b15a720f8e3d14aa55bdfe5d3f227c547f9d"
+    },
+    {
+      "file": "gsv_z14_s_far_south_facade.jpg",
+      "bytes": 175309,
+      "sha256": "5b501b9a4b01a86a9c3780b7b786172058d97c5e59d5607977eb94638cb3fb9d"
+    },
+    {
+      "file": "gsv_z15_north_end_zoom.jpg",
+      "bytes": 90086,
+      "sha256": "ec4944a846323029776aad0c75d6f81d4df9a92f479f09b58988c39d2effac0f"
+    },
+    {
+      "file": "gsv_z16_pavilion_pediment.jpg",
+      "bytes": 91351,
+      "sha256": "bda3c2211cb35899fc2ed15a5147dbc48e15f50dc6305206929a09aa0f956877"
+    },
+    {
+      "file": "gsv_z17_east_roof_dormers.jpg",
+      "bytes": 82801,
+      "sha256": "4a2a73d84f11a3cba8a066ede31009c65674bf6ed7e91910739ccfadb0b08f84"
+    },
+    {
+      "file": "gsv_z18_east_roof_dormers_n.jpg",
+      "bytes": 81362,
+      "sha256": "d16906bb8710e2c4db8dd9e9811f629df4a20651a101ad9151ba0cc24d90939e"
+    },
+    {
+      "file": "gsv_z19_south_gable_east_up.jpg",
+      "bytes": 109698,
+      "sha256": "cba87147a8ae0ded3587ebdf60412e2499fcd2a807be2317b3b8300d88598fda"
+    },
+    {
+      "file": "gsv_z20_bay_window_red.jpg",
+      "bytes": 131529,
+      "sha256": "41d4c7189abc9f109e2a8f1a3812742cad35a61ec1e5ff9a99c18ddcfeaf3237"
+    },
+    {
+      "file": "gsv_z21_north_end_from_ne.jpg",
+      "bytes": 152089,
+      "sha256": "bc2157d5d0a58182a22e4f2d0775897e735ddc8c4dff97c079f3d8d9166afd50"
+    },
+    {
+      "file": "gsv_zoom_log.json",
+      "bytes": 6058,
+      "sha256": "5576651bf60e384b8c3b10a9ed3919275f4176b300714546323977ec2a165aed"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "indiana_footprint_oid409891.json",
+      "bytes": 2518,
+      "sha256": "76bebc5c88fda76f0efd54927470b5aa7ab51bb662adea65e85e5b8e299c19ef"
+    },
+    {
+      "file": "lidar_ndhm_delta_chi.json",
+      "bytes": 26241,
+      "sha256": "55a2900970ea6bd285b37a77b5ab1f057106a6ec8b7f78dbc129900c422244d1"
+    },
+    {
+      "file": "photo_501russell_000_double_room.jpeg",
+      "bytes": 10697,
+      "sha256": "9067494d5e42e7bb31b303d30ef01264e58006d6f8cbcb82b70f9510a42ae406"
+    },
+    {
+      "file": "photo_501russell_001_double_room_b.jpeg",
+      "bytes": 43173,
+      "sha256": "230026ae2f68b146020e68c97292a03420b7fc74d8b456d718a6696705b17b64"
+    },
+    {
+      "file": "photo_501russell_006_kitchen.webp",
+      "bytes": 2666,
+      "sha256": "d212296540741f3d9943d1f964ceb1ba1fa6c4f7dcee2d40db7b5cc1436bb269"
+    },
+    {
+      "file": "photo_501russell_007_kitchen_b.webp",
+      "bytes": 29088,
+      "sha256": "9fdb1eeab9e70ac78ce17ba3438338b12401055ff9c9f477bf11e21fd717ab34"
+    },
+    {
+      "file": "photo_501russell_012_study_room.webp",
+      "bytes": 2484,
+      "sha256": "8f9db69074947385fc25f21e719a31214866f120100d80109a9436a4318101cb"
+    },
+    {
+      "file": "photo_501russell_013_study_room_b.webp",
+      "bytes": 23034,
+      "sha256": "a9802df6aa43c2d36845b494e2be334ca9a153ed21965c7c6e935a33bcf24db3"
+    },
+    {
+      "file": "photo_501russell_030_serving_line.jpeg",
+      "bytes": 18334,
+      "sha256": "1db253ca254864be1106599ec434db516ec1c5a91d756c4f72c186f722708134"
+    },
+    {
+      "file": "photo_501russell_034_attic_lounge.jpeg",
+      "bytes": 16184,
+      "sha256": "884d03ca71fcfa297671373b153d9fa6fcde945c64493c9b5c87accb455a9fa1"
+    },
+    {
+      "file": "photo_501russell_036_basement_game_room.jpeg",
+      "bytes": 24263,
+      "sha256": "0ccbe1a67fcd4e98aeba71c156355f294f21b20e2e8ec0224bb6d715c2bbf23e"
+    },
+    {
+      "file": "photo_501russell_037_basement_game_room_b.jpeg",
+      "bytes": 558251,
+      "sha256": "f76fa03116481abc3faf7fc6d22d15a9246a4f6d5d109274aaaba0b0bd33178c"
+    },
+    {
+      "file": "photo_501russell_038_gang_bath.jpg",
+      "bytes": 191504,
+      "sha256": "5aac79e04db7c919c0a4e0dcb560dc8627b48e560f0a8e14fc0f1667bde67ff8"
+    },
+    {
+      "file": "photo_501russell_039_gang_bath_b.jpg",
+      "bytes": 10447,
+      "sha256": "89c59a25c87d18823020bab4f93bbc528e1bb702c38a47fd22489555861a3e76"
+    },
+    {
+      "file": "photo_501russell_043_laundry.jpg",
+      "bytes": 108571,
+      "sha256": "36cd28fdbcb55ae74ff2aa823b69e26a23aec31cd9501ef1781dec22f89de09c"
+    },
+    {
+      "file": "photo_501russell_048_conference_room.jpg",
+      "bytes": 11047,
+      "sha256": "de3329a573c44d2bcf1775deba6fbc8295c535304f85c7d2b159754db024db68"
+    },
+    {
+      "file": "photo_501russell_052_lounge_sectional.jpg",
+      "bytes": 10675,
+      "sha256": "4584aede1303e9a2453d5a981abfdf53b556e2a7378432070d59daea202311dc"
+    },
+    {
+      "file": "photo_501russell_053_lounge_sectional_b.jpg",
+      "bytes": 875171,
+      "sha256": "391891c4e599a33bacb0fd01a1c7a664b84eaff45f6409ee9501caac3688f511"
+    },
+    {
+      "file": "photo_501russell_056_attic_lounge_b.jpg",
+      "bytes": 10928,
+      "sha256": "88d90f07e2c073965971a3e787dd6488b1b23d77cd322fe62341d180a58693e6"
+    },
+    {
+      "file": "photo_501russell_061_south_facade_2021.jpeg",
+      "bytes": 1345627,
+      "sha256": "0de8904e3a6e46e2fa923731e6a75e323581bb3c5386b3fc13f2161b72123b3f"
+    },
+    {
+      "file": "photo_501russell_121_attic_bedroom.jpeg",
+      "bytes": 319287,
+      "sha256": "d698d68dfae33291ec75575a97a779a64cc4de61c62bc508aa1d27734ef58289"
+    },
+    {
+      "file": "photo_501russell_122_attic_bedroom_b.jpeg",
+      "bytes": 13672,
+      "sha256": "4c7825d3b52a1c840940d3e55f18df617dbe1b6a158a3455e4e265355d5131f7"
+    },
+    {
+      "file": "photo_501russell_131_shower_stalls.jpeg",
+      "bytes": 830531,
+      "sha256": "67602ab969da3a9d960c7efb7f13e3b336faac6740438d8f370e88d18eac8def"
+    },
+    {
+      "file": "photo_501russell_132_formal_living_fireplace.jpeg",
+      "bytes": 223128,
+      "sha256": "c7c3d51b484ca5edba7a8f03d4d5d784c4bd550329e09546fca2af66cee40a16"
+    },
+    {
+      "file": "photo_501russell_133_formal_living_a.jpeg",
+      "bytes": 10419,
+      "sha256": "26158e6a56565943128e9ecb2498569c32faa1d612b8b996c7b0203baa22ccbd"
+    },
+    {
+      "file": "photo_501russell_134_formal_living_b.jpeg",
+      "bytes": 25298,
+      "sha256": "af731590b1b9a37ce88a6e4648adea8cfdfe4580f21ac723941f9fedff34245f"
+    },
+    {
+      "file": "photo_501russell_135_formal_living_c.jpeg",
+      "bytes": 131235,
+      "sha256": "0e7f1d2a574ded77bfbc5fa1691449cd554e24f201ad4dde4715390a02f8d5b6"
+    },
+    {
+      "file": "photo_501russell_136_formal_living_d.jpeg",
+      "bytes": 434407,
+      "sha256": "d21f578f8b57f69519d064428f5005af45bdacf3ef429fdd1555b8fbeed8523b"
+    },
+    {
+      "file": "photo_501russell_137_formal_living_e.jpeg",
+      "bytes": 11053,
+      "sha256": "605baf1b2232b20fa5c1b7bef74c2121b2f4dd9285295f757659967ca0f5ddf6"
+    },
+    {
+      "file": "photo_501russell_138_formal_living_f.jpeg",
+      "bytes": 1248583,
+      "sha256": "9b12a2a859dba8ff0719fe7a18c696fbfc3b6c3d49a0402f24415db20b78a7c2"
+    },
+    {
+      "file": "photo_provenance.json",
+      "bytes": 10512,
+      "sha256": "3e577278cc27cec2c1719c8e39be2a2faadf5f780d72da55ebe0fa4b96bea72f"
+    }
+  ]
+}

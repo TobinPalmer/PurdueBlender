@@ -1,0 +1,925 @@
+[
+  {
+    "name": "Glazing_Ext_NWBay_W_F1_0",
+    "center_xyz": [
+      -330.48,
+      410.6,
+      2.125
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_W_F1_1",
+    "center_xyz": [
+      -330.48,
+      414.20000000000005,
+      2.125
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_W_F2_0",
+    "center_xyz": [
+      -330.48,
+      410.6,
+      5.8999999999999995
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_W_F2_1",
+    "center_xyz": [
+      -330.48,
+      414.20000000000005,
+      5.8999999999999995
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_AtticW_0",
+    "center_xyz": [
+      -330.48,
+      410.575,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_AtticW_1",
+    "center_xyz": [
+      -330.48,
+      411.825,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_AtticW_2",
+    "center_xyz": [
+      -330.48,
+      413.075,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NWBay_AtticW_3",
+    "center_xyz": [
+      -330.48,
+      414.325,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_W_F1_0",
+    "center_xyz": [
+      -330.40000000000003,
+      394.20000000000005,
+      2.125
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_W_F1_1",
+    "center_xyz": [
+      -330.40000000000003,
+      397.9,
+      2.125
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_W_F2_0",
+    "center_xyz": [
+      -330.40000000000003,
+      394.20000000000005,
+      5.8999999999999995
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_W_F2_1",
+    "center_xyz": [
+      -330.40000000000003,
+      397.9,
+      5.8999999999999995
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_AtticW_0",
+    "center_xyz": [
+      -330.40000000000003,
+      394.175,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_AtticW_1",
+    "center_xyz": [
+      -330.40000000000003,
+      395.425,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_AtticW_2",
+    "center_xyz": [
+      -330.40000000000003,
+      396.675,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_CWBay_AtticW_3",
+    "center_xyz": [
+      -330.40000000000003,
+      397.925,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Entry_F2_0",
+    "center_xyz": [
+      -327.46000000000004,
+      401.9,
+      5.6000000000000005
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Entry_F2_1",
+    "center_xyz": [
+      -327.46000000000004,
+      404.29999999999995,
+      5.6000000000000005
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Entry_F2_2",
+    "center_xyz": [
+      -327.46000000000004,
+      406.7,
+      5.6000000000000005
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F1_W_0",
+    "center_xyz": [
+      -328.5,
+      416.54,
+      2.1
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F1_E_0",
+    "center_xyz": [
+      -316.65,
+      416.54,
+      2.1
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F2_0",
+    "center_xyz": [
+      -328.6,
+      416.54,
+      5.8
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F2_1",
+    "center_xyz": [
+      -325.8,
+      416.54,
+      5.8
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F2_2",
+    "center_xyz": [
+      -323.5,
+      416.54,
+      5.8
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F2_3",
+    "center_xyz": [
+      -319.5,
+      416.54,
+      5.8
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_North_F2_4",
+    "center_xyz": [
+      -317.0,
+      416.54,
+      5.8
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Sunroom_N_0",
+    "center_xyz": [
+      -325.2,
+      419.51,
+      2.025
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Sunroom_N_1",
+    "center_xyz": [
+      -323.0,
+      419.51,
+      2.025
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Sunroom_N_2",
+    "center_xyz": [
+      -320.8,
+      419.51,
+      2.025
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_Sunroom_N_3",
+    "center_xyz": [
+      -318.79999999999995,
+      419.51,
+      2.025
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F1_0",
+    "center_xyz": [
+      -315.53999999999996,
+      403.1,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F1_1",
+    "center_xyz": [
+      -315.53999999999996,
+      406.90000000000003,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F1_2",
+    "center_xyz": [
+      -315.53999999999996,
+      410.90000000000003,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F1_3",
+    "center_xyz": [
+      -315.53999999999996,
+      414.2,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastWing_F1_0",
+    "center_xyz": [
+      -312.26,
+      393.90000000000003,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastWing_F1_1",
+    "center_xyz": [
+      -312.26,
+      397.70000000000005,
+      2.1
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F2_0",
+    "center_xyz": [
+      -315.53999999999996,
+      403.1,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F2_1",
+    "center_xyz": [
+      -315.53999999999996,
+      406.90000000000003,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F2_2",
+    "center_xyz": [
+      -315.53999999999996,
+      410.90000000000003,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastN_F2_3",
+    "center_xyz": [
+      -315.53999999999996,
+      414.2,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastWing_F2_0",
+    "center_xyz": [
+      -312.26,
+      393.90000000000003,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_EastWing_F2_1",
+    "center_xyz": [
+      -312.26,
+      397.70000000000005,
+      5.875
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F1_0",
+    "center_xyz": [
+      -326.38,
+      383.3,
+      2.0
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F1_1",
+    "center_xyz": [
+      -326.38,
+      386.9,
+      2.0
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F1_2",
+    "center_xyz": [
+      -326.38,
+      390.05,
+      2.0
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F1_0",
+    "center_xyz": [
+      -314.62,
+      383.4,
+      2.0
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F1_1",
+    "center_xyz": [
+      -314.62,
+      387.2,
+      2.0
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F2_0",
+    "center_xyz": [
+      -326.38,
+      383.3,
+      5.65
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F2_1",
+    "center_xyz": [
+      -326.38,
+      386.9,
+      5.65
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F2_2",
+    "center_xyz": [
+      -326.38,
+      390.05,
+      5.65
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F2_0",
+    "center_xyz": [
+      -314.62,
+      383.4,
+      5.65
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F2_1",
+    "center_xyz": [
+      -314.62,
+      387.2,
+      5.65
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F3_0",
+    "center_xyz": [
+      -326.38,
+      383.3,
+      8.625
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F3_1",
+    "center_xyz": [
+      -326.38,
+      386.9,
+      8.625
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthW_F3_2",
+    "center_xyz": [
+      -326.38,
+      390.05,
+      8.625
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F3_0",
+    "center_xyz": [
+      -314.62,
+      383.4,
+      8.625
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_SouthE_F3_1",
+    "center_xyz": [
+      -314.62,
+      387.2,
+      8.625
+    ],
+    "out_xy": [
+      1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_TailS_F1_0",
+    "center_xyz": [
+      -320.4,
+      376.61,
+      2.5999999999999996
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_TailS_F1_1",
+    "center_xyz": [
+      -318.2,
+      376.61,
+      2.5999999999999996
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_TailS_F2_0",
+    "center_xyz": [
+      -320.4,
+      376.61,
+      6.225
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_TailS_F2_1",
+    "center_xyz": [
+      -318.2,
+      376.61,
+      6.225
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": true
+  },
+  {
+    "name": "Glazing_Ext_TailS_F3_0",
+    "center_xyz": [
+      -320.4,
+      376.61,
+      8.625
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_TailS_F3_1",
+    "center_xyz": [
+      -318.2,
+      376.61,
+      8.625
+    ],
+    "out_xy": [
+      0.0,
+      -1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_0",
+    "center_xyz": [
+      -328.81,
+      401.75,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_1",
+    "center_xyz": [
+      -328.81,
+      402.77,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_2",
+    "center_xyz": [
+      -328.81,
+      403.79,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_3",
+    "center_xyz": [
+      -328.81,
+      404.81,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_4",
+    "center_xyz": [
+      -328.81,
+      405.83,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_WestDormer_5",
+    "center_xyz": [
+      -328.81,
+      406.85,
+      9.725
+    ],
+    "out_xy": [
+      -1.0,
+      0.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NorthDormer0_0",
+    "center_xyz": [
+      -324.8,
+      416.91,
+      9.799999999999999
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  },
+  {
+    "name": "Glazing_Ext_NorthDormer1_0",
+    "center_xyz": [
+      -318.4,
+      416.91,
+      9.799999999999999
+    ],
+    "out_xy": [
+      0.0,
+      1.0
+    ],
+    "frosted": false
+  }
+]

@@ -121,14 +121,14 @@ def run_fresh_open_audit(out_dir):
                 continue  # interior serving station sneeze guard!
             n_ext_panes += 1
             nrm = f.normal.normalized()
-            # Outward & inward raycast test (0.12..0.55 m) against Shell, Trim, Roofs, Interior Walls
+            # Outward & inward raycast test (0.09..0.56 m) against Shell, Interior Walls AND Interior Furniture (exact verifier gate!)
             for side_name, sgn, bucket in (("out", +1.0, blocked_out), ("in", -1.0, blocked_in)):
                 orig = c + nrm * (0.09 * sgn)
-                for sn in ("Windsor_Exterior_Shell", "Windsor_Interior_Walls_Floors"):
+                for sn in ("Windsor_Exterior_Shell", "Windsor_Interior_Walls_Floors", "Windsor_Interior_Furniture"):
                     if sn not in solid_bvhs:
                         continue
-                    hit, _, _, dist = solid_bvhs[sn].ray_cast(orig, nrm * sgn, 0.48)
-                    if hit is not None and dist < 0.45:
+                    hit, _, _, dist = solid_bvhs[sn].ray_cast(orig, nrm * sgn, 0.56)
+                    if hit is not None and dist < 0.55:
                         bucket.append((sn, round(c.x, 2), round(c.y, 2), round(c.z, 2), round(dist, 3)))
                         break
         # BVH triangle overlap between glass (shrunk slightly by 0.004 along edges) & solid meshes
@@ -351,7 +351,7 @@ def render_suite(out_dir, only_prefixes=None):
         ("int_02_dining_serving_stations.png",  (-4.2, 24.5, 2.4),  (-13.8, 29.5, 1.8), 20.0),
         ("int_03_dining_checkin_lobby.png",     (+12.6, 23.8, 2.1), (+17.5, 29.5, 1.7), 20.0),
         ("int_04_dining_commercial_kitchen.png",(-16.6, 23.4, 2.1), (-23.6, 29.5, 1.4), 20.0),
-        ("int_05_dining_ada_restroom.png",      (-17.0, 36.2, 1.9), (-23.8, 36.8, 1.3), 18.0),
+        ("int_05_dining_ada_restroom.png",      (-17.0, 36.85, 1.85), (-24.3, 37.10, 1.15), 18.0),
         ("int_06_wood_f1_grand_parlor.png",     fr_pt(-55.70, -24.40, 90.29, +2.0, -4.8, 2.85),
                                                 fr_pt(-55.70, -24.40, 90.29, -5.2, -7.8, 2.25), 20.0),
         ("int_07_wood_f1_reception_stair.png",  fr_pt(-55.70, -24.40, 90.29, -2.5, -5.0, 2.85),
@@ -360,10 +360,10 @@ def render_suite(out_dir, only_prefixes=None):
                                                 fr_pt(wr_ox, wr_oy, 45.29, +18.0, -6.2, 2.10), 20.0),
         ("int_09_wood_f2_oriel_lounge.png",     fr_pt(-55.70, -24.40, 90.29, -2.4, -3.6, 6.25),
                                                 fr_pt(-55.70, -24.40, 90.29, +0.4, -12.5, 5.80), 20.0),
-        ("int_10_wood_f2_student_suite.png",    fr_pt(wl_ox, wl_oy, 135.29, -7.8, -4.0, 6.20),
-                                                fr_pt(wl_ox, wl_oy, 135.29, -3.4, -1.5, 5.35), 18.0),
-        ("int_11_wood_f2_community_bath.png",   fr_pt(wl_ox, wl_oy, 135.29, -16.8, -7.8, 6.15),
-                                                fr_pt(wl_ox, wl_oy, 135.29, -22.2, -9.6, 5.55), 18.0),
+        ("int_10_wood_f2_student_suite.png",    fr_pt(wl_ox, wl_oy, 135.29, -7.8, -3.8, 6.20),
+                                                fr_pt(wl_ox, wl_oy, 135.29, -2.5, -1.8, 5.45), 18.0),
+        ("int_11_wood_f2_community_bath.png",   fr_pt(wl_ox, wl_oy, 135.29, -16.4, -8.3, 6.15),
+                                                fr_pt(wl_ox, wl_oy, 135.29, -22.8, -9.1, 5.50), 16.0),
         ("int_12_warren_vawter_f1_lobby.png",   fr_pt(+22.15, -13.59, 180.29, +2.2, -4.6, 2.85),
                                                 fr_pt(+22.15, -13.59, 180.29, -5.2, -7.6, 2.30), 20.0),
     ]

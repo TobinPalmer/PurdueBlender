@@ -61,8 +61,21 @@ def _add_upright_piano(mb_fu, u, v, zf, yaw_deg, mats, fr_parent):
             mb_fu.add_box(lx - 0.025, lx + 0.025, ly - 0.025, ly + 0.025, zf + 0.018, zf + 0.436, mats["wood_ebony"], fr=fr)
 
 
+def _add_woven_rug(mb_fu, u0, u1, v0, v1, z_bot, z_top, mat_rug, fr_parent):
+    """Add a bordered Persian-Tudor woven wool area rug with exact (0..1) UV mapping so borders frame cleanly!"""
+    mb_fu.add_box(u0, u1, v0, v1, z_bot, z_top - 0.002, mat_rug, fr=fr_parent)
+    mb_fu.add_quad((u0, v0, z_top), (u1, v0, z_top), (u1, v1, z_top), (u0, v1, z_top),
+                   mat_rug, uvs=((0, 0), (1, 0), (1, 1), (0, 1)), fr=fr_parent)
+
+
+def _add_ceiling_drum(mb_fu, u, v, z_ceil, mats, fr_parent, rad=0.28):
+    """Visible brushed-brass rimmed opal LED ceiling drum light fixture flush to ceiling!"""
+    mb_fu.add_cyl_z(u, v, z_ceil - 0.035, z_ceil, rad + 0.03, mats["brass_gold"], segs=16, fr=fr_parent)
+    mb_fu.add_cyl_z(u, v, z_ceil - 0.095, z_ceil - 0.035, rad, mats["lamp_glow"], segs=16, fr=fr_parent)
+
+
 def _add_bookcase(mb_fu, u, v, zf, yaw_deg, mats, fr_parent, width=1.60, height=2.15):
-    """Stocked walnut Tudor library bookcase w/ multi-colored hardcover book rows!"""
+    """Stocked walnut Tudor library bookcase w/ multi-colored hardcover book rows on ALL shelves (incl. top shelf!)."""
     fr = fr_parent.child(u, v, yaw_deg)
     hw = width * 0.5
     mb_fu.add_box(-hw, +hw, 0.0, +0.04, zf + 0.018, zf + height, mats["wood_walnut"], fr=fr)
@@ -71,17 +84,16 @@ def _add_bookcase(mb_fu, u, v, zf, yaw_deg, mats, fr_parent, width=1.60, height=
     mb_fu.add_box(-hw - 0.03, +hw + 0.03, 0.0, +0.37, zf + height + 0.003, zf + height + 0.06, mats["wood_walnut"], fr=fr)
     book_mats = [mats["fabric_burg"], mats["fabric_green"], mats["fabric_gold"], mats["wood_oak"], mats["fabric_cream"]]
     for si in range(5):
-        sz = zf + 0.14 + si * 0.40
+        sz = zf + 0.14 + si * 0.39
         mb_fu.add_box(-hw + 0.054, +hw - 0.054, 0.044, +0.33, sz, sz + 0.03, mats["wood_walnut"], fr=fr)
-        if si < 4:
-            bx = -hw + 0.10
-            bi = 0
-            while bx < hw - 0.18:
-                bw = 0.065 + ((si + bi) % 3) * 0.025
-                bh = 0.24 + ((si * 3 + bi) % 4) * 0.028
-                mb_fu.add_box(bx, bx + bw, 0.08, +0.28, sz + 0.034, sz + 0.034 + bh, book_mats[(si + bi) % len(book_mats)], fr=fr)
-                bx += bw + 0.012
-                bi += 1
+        bx = -hw + 0.10
+        bi = 0
+        while bx < hw - 0.18:
+            bw = 0.065 + ((si + bi) % 3) * 0.025
+            bh = 0.23 + ((si * 3 + bi) % 4) * 0.026
+            mb_fu.add_box(bx, bx + bw, 0.08, +0.28, sz + 0.034, sz + 0.034 + bh, book_mats[(si + bi) % len(book_mats)], fr=fr)
+            bx += bw + 0.012
+            bi += 1
 
 
 def _add_oak_staircase(mb_fu, u, v, z_bot, z_top, yaw_deg, mats, fr_parent):
@@ -118,17 +130,21 @@ def _add_oak_staircase(mb_fu, u, v, z_bot, z_top, yaw_deg, mats, fr_parent):
                 mb_fu.add_box(bx - 0.016, bx + 0.016, sy - 0.016, sy + 0.016, z_tread, z_rail_b, mats["wood_walnut"], fr=fr)
 
 
-def _add_student_suite(mb_fu, u_c, v_c, zf, yaw_deg, mats, fr_parent, deluxe=True):
-    """Furnished Double Student Residence Suite (XL Oak Beds, Articulated 2-Drawer Nightstand, Twin Study Desks, Wardrobe & Art!)."""
+def _add_student_suite(mb_fu, u_c, v_c, zf, yaw_deg, mats, fr_parent, deluxe=True, z_ceil_h=2.86):
+    """Furnished Double Student Suite (XL Oak Beds, Nightstand, Desks, Side-Wall Wardrobe clear of windows, Art & Baseboards!)."""
     fr = fr_parent.child(u_c, v_c, yaw_deg)
-    # Warm rug centered between twin beds
-    mb_fu.add_box(-1.35, +1.35, -1.05, +1.05, zf + 0.018, zf + 0.028, mats["tex_rug_tudor"], fr=fr)
-    # Twin XL Student Beds on Left (-2.55) & Right (+2.55) walls
-    for sx in (-2.40, +2.40):
-        mb_fu.add_box(sx - 0.56, sx + 0.56, -1.55, +0.55, zf + 0.018, zf + 0.36, mats["wood_oak"], fr=fr)
+    # Woven bordered crimson & gold Tudor area rug centered between twin beds
+    _add_woven_rug(mb_fu, -1.35, +1.35, -1.00, +0.95, zf + 0.018, zf + 0.028, mats["tex_rug_tudor"], fr)
+    # Continuous oak baseboards along interior suite walls!
+    mb_fu.add_box(-3.65, +3.65, -1.96, -1.92, zf + 0.018, zf + 0.14, mats["wood_oak"], fr=fr)
+    mb_fu.add_box(-3.65, -3.61, -1.92, +1.85, zf + 0.018, zf + 0.14, mats["wood_oak"], fr=fr)
+    mb_fu.add_box(+3.61, +3.65, -1.92, +1.85, zf + 0.018, zf + 0.14, mats["wood_oak"], fr=fr)
+    # Twin XL Student Beds on Left (-2.10) & Right (+2.10) walls
+    for sx in (-2.05, +2.05):
+        mb_fu.add_box(sx - 0.56, sx + 0.56, -1.55, +0.50, zf + 0.018, zf + 0.36, mats["wood_oak"], fr=fr)
         mb_fu.add_box(sx - 0.58, sx + 0.58, -1.60, -1.54, zf + 0.018, zf + 0.98, mats["wood_oak"], fr=fr)  # Headboard
-        mb_fu.add_bevel_box(sx - 0.52, sx + 0.52, -1.50, +0.50, zf + 0.364, zf + 0.58, mats["fabric_cream"], bevel=0.04, fr=fr)
-        mb_fu.add_bevel_box(sx - 0.53, sx + 0.53, -0.35, +0.51, zf + 0.42, zf + 0.60,
+        mb_fu.add_bevel_box(sx - 0.52, sx + 0.52, -1.50, +0.46, zf + 0.364, zf + 0.58, mats["fabric_cream"], bevel=0.04, fr=fr)
+        mb_fu.add_bevel_box(sx - 0.53, sx + 0.53, -0.35, +0.47, zf + 0.42, zf + 0.60,
                             mats["fabric_burg"] if sx < 0 else mats["fabric_gold"], bevel=0.03, fr=fr)
         mb_fu.add_bevel_box(sx - 0.36, sx + 0.36, -1.44, -1.02, zf + 0.584, zf + 0.72, mats["porcelain"], bevel=0.04, fr=fr)
     # Articulated 2-Drawer Oak Bedside Nightstand w/ Brass Pulls & Glowing Brass Lamp between beds!
@@ -140,20 +156,25 @@ def _add_student_suite(mb_fu, u_c, v_c, zf, yaw_deg, mats, fr_parent, deluxe=Tru
     mb_fu.add_cyl_z(0.0, -1.28, zf + 0.664, zf + 0.92, 0.075, mats["brass_gold"], segs=10, r_top=0.035, fr=fr)
     mb_fu.add_cyl_z(0.0, -1.28, zf + 0.88, zf + 1.16, 0.17, mats["lamp_glow"], segs=12, r_top=0.11, fr=fr)
     if deluxe:
-        # Twin Study Desks w/ Laptops, Monitors & Spined Chairs along opposite side (+1.10..+1.85)!
-        for sx in (-1.65, +1.65):
-            mb_fu.add_box(sx - 0.68, sx + 0.68, +1.15, +1.80, zf + 0.73, zf + 0.78, mats["wood_oak"], fr=fr)
-            mb_fu.add_box(sx - 0.66, sx - 0.28, +1.18, +1.76, zf + 0.018, zf + 0.726, mats["wood_oak"], fr=fr)
-            mb_fu.add_box(sx + 0.56, sx + 0.64, +1.18, +1.76, zf + 0.018, zf + 0.726, mats["wood_oak"], fr=fr)
-            mb_fu.add_box(sx - 0.24, sx + 0.24, +1.55, +1.60, zf + 0.86, zf + 1.18, mats["monitor_scr"], fr=fr)
-            mb_fu.add_box(sx - 0.05, sx + 0.05, +1.56, +1.64, zf + 0.784, zf + 0.856, mats["metal_dark"], fr=fr)
-            add_spined_chair(mb_fu, sx + 0.15, +0.76, zf + 0.018, +90.0, mats["wood_oak"], mats["fabric_burg"], fr=fr)
-        # Double Oak Wardrobe Closet on Right corner & Framed Purdue Pennant above nightstand!
-        mb_fu.add_box(-0.58, +0.58, +1.28, +1.84, zf + 0.018, zf + 2.05, mats["wood_walnut"], fr=fr)
-        for px in (-0.04, +0.04):
-            mb_fu.add_box(px - 0.015, px + 0.015, +1.255, +1.276, zf + 0.96, zf + 1.18, mats["brass_gold"], fr=fr)
-        mb_fu.add_quad((-0.64, -1.62, zf + 1.48), (+0.64, -1.62, zf + 1.48),
-                       (+0.64, -1.62, zf + 2.06), (-0.64, -1.62, zf + 2.06), mats["tex_pennant"], fr=fr)
+        # Twin Study Desks w/ Monitors & Spined Chairs inset cleanly >=0.68 m clear of ALL exterior window panes!
+        for sx in (-1.45, +1.45):
+            mb_fu.add_box(sx - 0.66, sx + 0.66, +0.92, +1.48, zf + 0.73, zf + 0.78, mats["wood_oak"], fr=fr)
+            mb_fu.add_box(sx - 0.64, sx - 0.28, +0.94, +1.46, zf + 0.018, zf + 0.726, mats["wood_oak"], fr=fr)
+            mb_fu.add_box(sx + 0.54, sx + 0.62, +0.94, +1.46, zf + 0.018, zf + 0.726, mats["wood_oak"], fr=fr)
+            mb_fu.add_box(sx - 0.24, sx + 0.24, +1.28, +1.33, zf + 0.86, zf + 1.18, mats["monitor_scr"], fr=fr)
+            mb_fu.add_box(sx - 0.05, sx + 0.05, +1.29, +1.37, zf + 0.784, zf + 0.856, mats["metal_dark"], fr=fr)
+            add_spined_chair(mb_fu, sx + 0.12, +0.58, zf + 0.018, +90.0, mats["wood_oak"], mats["fabric_burg"], fr=fr)
+        # Double Oak Wardrobe placed strictly on SOLID side partition wall (-3.58..-3.02, v in [-0.55..+0.65] -> 0 window block!)
+        mb_fu.add_box(-3.58, -3.02, -0.55, +0.65, zf + 0.018, zf + 2.05, mats["wood_walnut"], fr=fr)
+        for py in (-0.06, +0.16):
+            mb_fu.add_box(-3.016, -2.992, py - 0.015, py + 0.015, zf + 0.96, zf + 1.22, mats["brass_gold"], fr=fr)
+        # Framed Photographic Purdue Campus Print + Boilermakers Pennant flush on solid suite wall (+3.60)!
+        mb_fu.add_box(+3.55, +3.60, -0.85, +0.55, zf + 1.35, zf + 2.15, mats["wood_walnut"], fr=fr)
+        mb_fu.add_quad((+3.542, +0.49, zf + 1.41), (+3.542, -0.79, zf + 1.41),
+                       (+3.542, -0.79, zf + 2.09), (+3.542, +0.49, zf + 2.09), mats["tex_art_windsor"], fr=fr)
+        mb_fu.add_quad((+3.545, -1.80, zf + 1.48), (+3.545, -0.92, zf + 1.48),
+                       (+3.545, -0.92, zf + 1.98), (+3.545, -1.80, zf + 1.98), mats["tex_pennant"], fr=fr)
+        _add_ceiling_drum(mb_fu, 0.0, -0.10, zf + z_ceil_h, mats, fr, rad=0.26)
 
 
 def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eave, hall_name, plaque_key,
@@ -164,8 +185,8 @@ def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eav
     mb_in.add_box(-2.90, +2.90, -12.95, -12.92, z_f1 + GAP, z_f1 + 0.14, mats["wood_walnut"], fr=fr_core)
 
     # 1F GRAND TUDOR LOBBY & FIRESIDE PARLOR (Centered inside core: u in [-6, +6], v in [-12.5, -0.8])
-    # Warm Tudor area rug + Carved Limestone Fireplace + Beveled Velvet Sofas + Walnut Coffee Table!
-    mb_fu.add_box(-3.10, +3.10, -8.80, -4.40, z_f1 + 0.018, z_f1 + 0.030, mats["tex_rug_tudor"], fr=fr_core)
+    # Woven Bordered Persian-Tudor area rug + Carved Limestone Fireplace + Beveled Velvet Sofas + Walnut Coffee Table!
+    _add_woven_rug(mb_fu, -3.10, +3.10, -8.80, -4.40, z_f1 + 0.018, z_f1 + 0.030, mats["tex_rug_tudor"], fr_core)
     # Fireplace on West/Side core pier (u = -5.60, v = -6.60 facing +u into parlor!)
     _add_fireplace(mb_fu, -5.85, -6.60, z_f1, -90.0, mats, fr_core,
                    art_key="tex_art_windsor" if is_wood else "tex_art_campus")
@@ -181,8 +202,12 @@ def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eav
     mb_fu.add_box(-3.92, -3.56, -6.82, -6.46, z_f1 + 0.474, z_f1 + 0.515, mats["fabric_burg"], fr=fr_core)  # Art book
     mb_fu.add_cyl_z(-3.36, -6.42, z_f1 + 0.474, z_f1 + 0.50, 0.16, mats["brass_gold"], segs=12, fr=fr_core)  # Brass tray
 
-    # Hall Reception Front Desk & Mailroom Cubbies (+2.4..+5.0, v in [-4.5..-2.2]) + Heritage Wall Plaque!
-    mb_fu.add_box(+2.30, +4.90, -4.30, -3.45, z_f1 + 0.018, z_f1 + 1.06, mats["wood_walnut"], fr=fr_core)
+    # Articulated Hall Reception Front Desk w/ Recessed Toe-Kick & 3 Raised Oak Shaker Panels (+2.3..+4.9, v in [-4.3..-3.45])!
+    mb_fu.add_box(+2.34, +4.86, -4.26, -3.48, z_f1 + 0.018, z_f1 + 0.12, mats["metal_dark"], fr=fr_core)
+    mb_fu.add_box(+2.30, +4.90, -4.30, -3.45, z_f1 + 0.124, z_f1 + 1.06, mats["wood_walnut"], fr=fr_core)
+    for px0, px1 in ((2.48, 3.16), (3.26, 3.94), (4.04, 4.72)):
+        mb_fu.add_box(px0, px1, -4.33, -4.30, z_f1 + 0.20, z_f1 + 0.96, mats["wood_oak"], fr=fr_core)
+    mb_fu.add_box(+2.26, +2.30, -4.16, -3.58, z_f1 + 0.20, z_f1 + 0.96, mats["wood_oak"], fr=fr_core)
     mb_fu.add_box(+2.24, +4.96, -4.36, -3.39, z_f1 + 1.064, z_f1 + 1.12, mats["marble_top"], fr=fr_core)
     mb_fu.add_box(+3.30, +3.90, -3.85, -3.78, z_f1 + 1.19, z_f1 + 1.54, mats["monitor_scr"], fr=fr_core)
     add_spined_chair(mb_fu, +3.60, -2.85, z_f1 + 0.018, -90.0, mats["wood_oak"], mats["fabric_burg"], fr=fr_core)
@@ -208,8 +233,21 @@ def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eav
     mb_fu.add_cyl_z(0.0, -6.60, z_c1 - 0.96, z_c1 - 0.72, 0.36, mats["lamp_glow"], segs=12, fr=fr_core)
     mb_fu.add_cyl_z(0.0, -6.60, z_c1 - 1.00, z_c1 - 0.96, 0.40, mats["brass_gold"], segs=12, fr=fr_core)
 
-    # 2F CENTRAL ORIEL STUDY LOUNGE (Facing Wood's 3-story East Limestone Oriel Bay & Circular Plaza, or Warren/Vawter Oriel!)
-    mb_fu.add_box(-2.80, +2.80, -10.80, -5.80, z_f2 + 0.018, z_f2 + 0.030, mats["tex_rug_tudor"], fr=fr_core)
+    # 2F CENTRAL ORIEL STUDY LOUNGE (Woven Bordered Rug + Grounded Oak Stairwell Guardrail + Ceiling LED Drum!)
+    _add_woven_rug(mb_fu, -2.80, +2.80, -10.80, -5.80, z_f2 + 0.018, z_f2 + 0.030, mats["tex_rug_tudor"], fr_core)
+    _add_ceiling_drum(mb_fu, 0.0, -8.30, z_f3 - 0.185, mats, fr_core, rad=0.34)
+    # Grounded 2F Oak Balustrade Guardrail enclosing open 2F stairwell floor cutout (u=[+1.48..+5.40], v=[-10.52..-8.68])!
+    for gx, gy in ((+1.52, -8.64), (+1.52, -10.52), (+4.95, -8.64)):
+        mb_fu.add_box(gx - 0.055, gx + 0.055, gy - 0.055, gy + 0.055, z_f2 + 0.015, z_f2 + 0.98, mats["wood_walnut"], fr=fr_core)
+        mb_fu.add_sphere(gx, gy, z_f2 + 1.03, 0.058, mats["brass_gold"], segs=8, rings=6, fr=fr_core)
+    mb_fu.add_box(+1.52, +4.95, -8.68, -8.60, z_f2 + 0.90, z_f2 + 0.96, mats["wood_oak"], fr=fr_core)
+    mb_fu.add_box(+1.48, +1.56, -10.52, -8.64, z_f2 + 0.90, z_f2 + 0.96, mats["wood_oak"], fr=fr_core)
+    for bi in range(1, 14):
+        bu = 1.52 + bi * (3.43 / 14.0)
+        mb_fu.add_box(bu - 0.015, bu + 0.015, -8.655, -8.625, z_f2 + 0.018, z_f2 + 0.90, mats["wood_walnut"], fr=fr_core)
+    for bi in range(1, 8):
+        bv = -10.52 + bi * (1.88 / 8.0)
+        mb_fu.add_box(+1.505, +1.535, bv - 0.015, bv + 0.015, z_f2 + 0.018, z_f2 + 0.90, mats["wood_walnut"], fr=fr_core)
     add_sofa(mb_fu, -2.10, -8.30, z_f2 + 0.030, -90.0, mats["fabric_green"], mats["wood_walnut"],
              mat_pillow=mats["fabric_gold"], fr=fr_core)
     add_sofa(mb_fu, +2.10, -8.30, z_f2 + 0.030, +90.0, mats["fabric_burg"], mats["wood_walnut"],
@@ -256,18 +294,22 @@ def _populate_wing_interiors(mb_in, mb_fu, fr_w, u0, u1, w_wing, z_f1, z_f2, z_f
                 for lx in (uc - 1.45, uc + 1.45):
                     for ly in (-w_wing * 0.5 - 0.50, -w_wing * 0.5 + 0.50):
                         mb_fu.add_box(lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, zf + 0.018, zf + 0.736, mats["wood_walnut"], fr=fr_w)
-                # Green-shaded brass banker's lamps centered on each study table!
+                # Green-shaded brass banker's lamps w/ warm glowing underside diffuser centered on each study table!
                 for lx in (uc - 0.75, uc + 0.75):
                     mb_fu.add_cyl_z(lx, -w_wing * 0.5, zf + 0.794, zf + 1.12, 0.04, mats["brass_gold"], segs=8, fr=fr_w)
-                    mb_fu.add_box(lx - 0.14, lx + 0.14, -w_wing * 0.5 - 0.08, -w_wing * 0.5 + 0.08, zf + 1.10, zf + 1.22, mats["fabric_green"], fr=fr_w)
+                    mb_fu.add_box(lx - 0.15, lx + 0.15, -w_wing * 0.5 - 0.09, -w_wing * 0.5 + 0.09, zf + 1.12, zf + 1.23, mats["fabric_green"], fr=fr_w)
+                    mb_fu.add_box(lx - 0.12, lx + 0.12, -w_wing * 0.5 - 0.06, -w_wing * 0.5 + 0.06, zf + 1.09, zf + 1.12, mats["lamp_glow"], fr=fr_w)
                     add_spined_chair(mb_fu, lx, -w_wing * 0.5 - 1.05, zf + 0.018, +90.0, mats["wood_oak"], mats["fabric_burg"], fr=fr_w)
                     add_spined_chair(mb_fu, lx, -w_wing * 0.5 + 1.05, zf + 0.018, -90.0, mats["wood_oak"], mats["fabric_burg"], fr=fr_w)
-                # Tall stocked walnut bookcases placed strictly on brick piers between window bays!
-                _add_bookcase(mb_fu, u_start + bi * r_step, -WT - 0.04, zf, 180.0, mats, fr_w, width=1.40, height=2.25)
-            # Study Hall Dry-Erase / Chalkboard Easel at far end of Wood 1F Study Hall
-            mb_fu.add_box(u1 - 1.15, u1 - 1.05, -w_wing * 0.5 - 1.10, -w_wing * 0.5 + 1.10, zf + 0.018, zf + 2.15, mats["wood_walnut"], fr=fr_w)
-            mb_fu.add_quad((u1 - 1.158, -w_wing * 0.5 + 1.02, zf + 0.92), (u1 - 1.158, -w_wing * 0.5 - 1.02, zf + 0.92),
-                           (u1 - 1.158, -w_wing * 0.5 - 1.02, zf + 2.06), (u1 - 1.158, -w_wing * 0.5 + 1.02, zf + 2.06), mats["tex_study_board"], fr=fr_w)
+                # Visible brushed-brass rimmed opal LED ceiling drum light above each study table!
+                _add_ceiling_drum(mb_fu, uc, -w_wing * 0.5, zc - 0.025, mats, fr_w, rad=0.30)
+                # Tall stocked walnut bookcases placed strictly on solid brick piers between window bays (0 window block!)
+                u_pier = u0 + 2.60 + bi * 5.355
+                _add_bookcase(mb_fu, u_pier, -WT - 0.04, zf, 180.0, mats, fr_w, width=1.40, height=2.25)
+            # Study Hall Dry-Erase / Academic Board placed cleanly on solid courtyard pier midway between bays 2 & 3 (0 window block!)
+            mb_fu.add_box(u0 + 17.65, u0 + 19.65, -w_wing + WT + 0.04, -w_wing + WT + 0.14, zf + 0.018, zf + 2.15, mats["wood_walnut"], fr=fr_w)
+            mb_fu.add_quad((u0 + 17.73, -w_wing + WT + 0.148, zf + 0.92), (u0 + 19.57, -w_wing + WT + 0.148, zf + 0.92),
+                           (u0 + 19.57, -w_wing + WT + 0.148, zf + 2.06), (u0 + 17.73, -w_wing + WT + 0.148, zf + 2.06), mats["tex_study_board"], fr=fr_w)
             lx, ly, lz = fr_w.pt(u0 + L * 0.5, -w_wing * 0.5, zc - 0.15)
             add_invisible_area_light(f"L_{hall_name}_{side_tag}_Study", (lx, ly, lz), L * 0.65, 5.0, 480.0, (1.0, 0.94, 0.84), root_obj, col)
             continue
@@ -325,14 +367,17 @@ def _populate_wing_interiors(mb_in, mb_fu, fr_w, u0, u1, w_wing, z_f1, z_f2, z_f
                     mb_fu.add_cyl_z(su, v_c0 - 0.26, zf + 0.904, zf + 1.08, 0.02, mats["chrome"], segs=8, fr=fr_w)
                     mb_fu.add_box(su - 0.42, su + 0.42, v_c0 - 0.22, v_c0 - 0.19, zf + 1.18, zf + 1.98, mats["mirror"], fr=fr_w)
                     mb_fu.add_box(su - 0.26, su + 0.26, v_c0 - 0.24, v_c0 - 0.19, zf + 2.02, zf + 2.12, mats["lamp_glow"], fr=fr_w)
-                # 2 Floor-Anchored Privacy Toilet Stalls (brushed slate + chrome headrail!) along outer side (v = -10.8..-9.2)
-                for st_i, su in enumerate((u_a + 1.30, u_b - 1.30)):
+                # 2 Floor-Anchored Privacy Toilet Stalls strictly clear of frosted window bay (-21.37±0.78 -> ZERO window block!)
+                for st_i, su in enumerate((u_a + 0.82, u_b - 0.85)):
                     mb_fu.add_box(su - 0.65, su - 0.60, -w_wing + WT + 0.06, -w_wing + WT + 1.65, zf + 0.032, zf + 2.05, mats["stall_slate"], fr=fr_w)
                     mb_fu.add_box(su + 0.60, su + 0.65, -w_wing + WT + 0.06, -w_wing + WT + 1.65, zf + 0.032, zf + 2.05, mats["stall_slate"], fr=fr_w)
                     mb_fu.add_box(su - 0.65, su + 0.65, -w_wing + WT + 1.60, -w_wing + WT + 1.66, zf + 2.054, zf + 2.11, mats["chrome"], fr=fr_w)
-                    mb_fu.add_cyl_z(su, -w_wing + WT + 0.55, zf + 0.032, zf + 0.42, 0.18, mats["porcelain"], segs=12, fr=fr_w)
-                    mb_fu.add_box(su - 0.22, su + 0.22, -w_wing + WT + 0.10, -w_wing + WT + 0.36, zf + 0.42, zf + 0.86, mats["porcelain"], fr=fr_w)
-                    mb_fu.add_cyl_z(su, -w_wing + WT + 0.24, zf + 0.864, zf + 1.12, 0.022, mats["chrome"], segs=8, fr=fr_w)
+                    mb_fu.add_cyl_z(su, -w_wing + WT + 0.55, zf + 0.032, zf + 0.42, 0.20, mats["porcelain"], segs=14, fr=fr_w)
+                    mb_fu.add_box(su - 0.22, su + 0.22, -w_wing + WT + 0.10, -w_wing + WT + 0.36, zf + 0.42, zf + 0.88, mats["porcelain"], fr=fr_w)
+                    mb_fu.add_cyl_z(su, -w_wing + WT + 0.24, zf + 0.884, zf + 1.16, 0.022, mats["chrome"], segs=8, fr=fr_w)
+                # Visible brushed-brass ceiling LED drums inside 2F Community Restroom!
+                _add_ceiling_drum(mb_fu, u_a + 2.2, -w_wing * 0.5 - 3.2, zc - 0.025, mats, fr_w, rad=0.26)
+                _add_ceiling_drum(mb_fu, u_b - 2.2, -w_wing * 0.5 - 3.2, zc - 0.025, mats, fr_w, rad=0.26)
                 # Dedicated warm invisible native Cycles AREA lights inside 2F Showcase Suite & 2F Community Bath!
                 sx_l, sy_l, sz_l = fr_w.pt(u_start + 3.5 * r_step, -2.35, zc - 0.15)
                 add_invisible_area_light(f"L_{hall_name}_ShowcaseSuite_F2", (sx_l, sy_l, sz_l), 3.6, 2.8, 210.0, (1.0, 0.94, 0.84), root_obj, col)
