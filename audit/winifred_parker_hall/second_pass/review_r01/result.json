@@ -1,0 +1,146 @@
+{
+  "asset_id": "winifred_parker_hall",
+  "building_name": "Winifred Parker Residence Hall (PKRW)",
+  "revision": "r01",
+  "reviewer": "verifier-3",
+  "reviewed_commit": "28b55a77d",
+  "asset_sha256": "722ae6304886998fbdc75025f44efe8080a08dee2fda3fd87d21f80f54cb49d4",
+  "score": 9.40,
+  "exterior_score": 9.85,
+  "interior_score": 9.25,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "massing_and_silhouette": 10.0,
+    "facade_fidelity": 9.8,
+    "materials_and_color": 10.0,
+    "roof_and_skyline": 10.0,
+    "site_and_entries": 9.9,
+    "interior_spatial_coherence": 9.3,
+    "interior_furnishing_and_craft": 9.1,
+    "lighting_and_presentation": 9.5
+  },
+  "interior": {
+    "score": 9.25,
+    "accepted": false,
+    "summary": "Exceptionally cohesive 5-floor mixed-use residence hall interior across Starbucks, Main Reception Lobby & steel-stringer Grand Staircase, Third Street Market, East Learning Studio, Community Kitchen, 1F ADA Restroom, SE Glass Tower Lounges, Showcase 2F Suite Living Room & Double Bedroom, and uncropped plan_01..03 cutaways with 0/356 blocked glazing and 0/0 SAT overlaps. Just 2 surgical polish groups remain: (1) ADA restroom stall door detached past right pilaster + 3-wall tile mismatch in int_08, plus partition edge bisecting the right-center doorway in int_12; (2) text overlap/margin clipping on 4 interior graphic textures (Starbucks 3-column menu in int_01, Learning Commons header in int_10/12, heritage print caption in int_11, and tight directory title border in int_03/04)."
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "minor",
+      "area": "exterior",
+      "title": "Minor right-edge monument sign crop in ext_01 & 5F NW corner sky-through in ext_08",
+      "views": [
+        "ext_01_south_third_hero_sv01.png",
+        "ext_08_nw_courtyard_elev.png"
+      ],
+      "details": "(1) Pull ext_01 camera back ~6% so the WINIFRED PARKER HALL monument sign on the far right fits cleanly uncropped inside the frame. (2) Add lightweight L4-L5 interior central corridor partition walls inside PKRW_Interior_L4_L5_Space so exterior oblique views like ext_08 (upper-left 5F North wing corner windows) do not show empty blue sky straight through the 5th-floor corner windows."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Detached ADA stall door & 3-wall tile mismatch in int_08 + partition wall bisecting doorway in int_12",
+      "views": [
+        "int_08_ada_restroom_l1.png",
+        "int_12_l3_se_tower_tv_lounge.png"
+      ],
+      "details": "(1) In int_08 (1F ADA Restroom), hinge the gray ADA stall door cleanly to the right pilaster (currently detached floating to the far right past the pilaster), tighten the oversized ~2.6 m stall width to true ADA ~1.6 m proportions, clad the right exterior window wall in matching horizontal white subway tile for 4-wall consistency, and frame a visible brass-rim ceiling drum light overhead. (2) In int_12 (L3 SE Tower TV Lounge), trim or offset the perpendicular interior partition wall currently bisecting the middle of the open hallway doorway immediately left of the display screen so the doorway opens cleanly unobstructed."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Text column overlap & frame margin clipping on 4 interior graphic textures (int_01, int_03/04, int_10/12, int_11)",
+      "views": [
+        "int_01_starbucks_espresso_bar.png",
+        "int_03_main_lobby_reception.png",
+        "int_04_lobby_grand_staircase.png",
+        "int_10_l2_suite_living_room.png",
+        "int_11_l2_double_dorm_suite.png",
+        "int_12_l3_se_tower_tv_lounge.png"
+      ],
+      "details": "(1) Starbucks chalkboard menu (int_01): widen column gutters / reduce font size slightly so the 3 column headers ('ESPRESSO & COFFEE', 'TEAS & REFRESHERS', 'WARM BAKERY') and prices ('5.45', '3.95', '4.95') have crisp separation with zero overlapping characters. (2) Learning Commons display screen (int_10, int_12): pad/shrink the header 'PURDUE UNIVERSITY | WINIFRED PARKER LEARNING COMMONS' so 'COMMONS' is 100% unclipped inside the right edge. (3) 2F Dorm Suite framed heritage print (int_11): pad/shrink 'PURDUE UNIVERSITY • THIRD STREET RESIDENCES' so neither 'PU' on the left nor 'ES' on the right clips against the frame. (4) Main Lobby directory (int_03, int_04): shrink 'WINIFRED PARKER RESIDENCE HALL' ~6% for crisp breathing room inside the inner white border."
+    }
+  ],
+  "reviewed_views": [
+    "ext_01_south_third_hero_sv01.png",
+    "ext_02_se_glass_tower_sv03.png",
+    "ext_03_sw_starbucks_slot_sv02.png",
+    "ext_04_east_promenade_vpsl2021.png",
+    "ext_05_east_spine_full_elev.png",
+    "ext_06_ne_north_wings_oblique.png",
+    "ext_07_west_courtyards_oblique.png",
+    "ext_08_nw_courtyard_elev.png",
+    "ext_09_se_monument_starbucks.png",
+    "ext_10_aerial_tpo_penthouses.png",
+    "int_01_starbucks_espresso_bar.png",
+    "int_02_starbucks_seating_view.png",
+    "int_03_main_lobby_reception.png",
+    "int_04_lobby_grand_staircase.png",
+    "int_05_third_street_market.png",
+    "int_06_east_learning_studio.png",
+    "int_07_community_kitchen.png",
+    "int_08_ada_restroom_l1.png",
+    "int_09_l2_se_glass_tower_lounge.png",
+    "int_10_l2_suite_living_room.png",
+    "int_11_l2_double_dorm_suite.png",
+    "int_12_l3_se_tower_tv_lounge.png",
+    "plan_01_level1_cutaway.png",
+    "plan_02_level2_cutaway.png",
+    "plan_03_level3_cutaway.png"
+  ],
+  "evidence": {
+    "blend_bytes": 5159101,
+    "sha256_matches_fresh_open_check": true,
+    "renders_total": 25,
+    "stale_renders": 0,
+    "min_render_dt_s": 211.22,
+    "max_render_dt_s": 279.48,
+    "independent_blender_audit": {
+      "scene_match": true,
+      "collection_exists": true,
+      "root_exists": true,
+      "root_loc": [0.0, 0.0, 0.0],
+      "objects": 37,
+      "meshes": 13,
+      "lights": 23,
+      "bad_visible_lights": 0,
+      "images_total": 21,
+      "unpacked_images": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "external_libs": 0,
+      "nan_verts": 0,
+      "leaked_objects": 0,
+      "unparented_objects": 0,
+      "manifest_neighbor_collisions": 0,
+      "nearest_neighbor_m": 0.815,
+      "nearest_neighbor_id": "frieda_parker_hall",
+      "glass_panes_checked": 356,
+      "blocked_glazing_0p55m": 0,
+      "sat_overlaps_builder_check": "0 inter / 0 intra",
+      "bounds_local": {
+        "x": [-53.2, 8.25],
+        "y": [-39.932, 52.752],
+        "z": [-0.04, 21.26]
+      },
+      "bounds_world": {
+        "x": [-597.45, -536.0],
+        "y": [2.493, 95.177],
+        "z": [-0.04, 21.26]
+      }
+    }
+  },
+  "recommended_gallery_renders": []
+}
