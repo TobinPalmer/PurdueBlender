@@ -83,11 +83,12 @@ def build_upright_piano(coll, name, u_c, v_c, z0):
     make_box(coll, f"{name}_BackBody", u_c - 0.74, u_c + 0.74, v_c + 0.02, v_c + 0.34, z0, z0 + 1.24, MATS["ebony"])
     make_box(coll, f"{name}_Keybed", u_c - 0.74, u_c + 0.74, v_c - 0.28, v_c + 0.015, z0 + 0.66, z0 + 0.74, MATS["ebony"])
     make_box(coll, f"{name}_WhiteKeys", u_c - 0.64, u_c + 0.64, v_c - 0.25, v_c - 0.04, z0 + 0.745, z0 + 0.775, MATS["ivory"])
-    for k in range(18):
+    # Crisp raised black sharp keys clearly standing above the white keys (int_02!)
+    for k in range(21):
         if k % 7 in (2, 6):
             continue
-        ku = u_c - 0.59 + k * 0.068
-        make_box(coll, f"{name}_BKey_{k}", ku - 0.012, ku + 0.012, v_c - 0.16, v_c - 0.04, z0 + 0.780, z0 + 0.798, MATS["ebony"])
+        ku = u_c - 0.60 + k * 0.058
+        make_box(coll, f"{name}_BKey_{k}", ku - 0.013, ku + 0.013, v_c - 0.17, v_c - 0.04, z0 + 0.779, z0 + 0.806, MATS["ebony"])
     for su in (-0.66, 0.66):
         make_box(coll, f"{name}_Leg_{su:+.1f}", u_c + su - 0.04, u_c + su + 0.04, v_c - 0.26, v_c - 0.14, z0, z0 + 0.655, MATS["ebony"])
     # Brass pedals
@@ -140,31 +141,35 @@ def build_banquet_table_set(coll, name, u_c, v_c, z0, n_chairs=4):
                 make_cyl(coll, f"{name}_Ch{i}_Leg_{du:+.1f}_{dv:+.1f}", cu + du, cv + dv, z0, z0 + 0.415, 0.014, segs=8, mat=MATS["wrought_iron"])
 
 
-def build_tiled_ada_restroom(coll, name, u0, u1, v0, v1, z0, z1, door_v_wall="N"):
-    """Full 4-wall subway-tiled ADA restroom with recessed vanity/mirror, open ADA stall,
-    porcelain toilet, grab bars, brushed-stainless towel dispenser & waste bin (0 blocked glazing!)."""
-    # Floor tile overlay + 4-wall subway tile wainscoting (Z0..Z0+1.95 m, stops clear of Bay 5 South window!)
-    # Note: South wall v0 = -6.363 has Bay 5 window at u in [9.24, 10.36]; wrap tile cleanly left & right of window!
+def build_tiled_ada_restroom(coll, name, u0, u1, v0, v1, z0, z1, door_v_wall="N", win_z1=None):
+    """Full 4-wall floor-to-ceiling subway-tiled ADA restroom with recessed hollow porcelain sink,
+    LED vanity bar, vanity pulls, brushed-stainless towel dispenser & clearly visible waste bin,
+    TP holder, open ADA toilet + grab bars & flush ceiling drum light (0 blocked glazing!)."""
     make_box(coll, f"{name}_Floor", u0 + 0.01, u1 - 0.01, v0 + 0.01, v1 - 0.01, z0, z0 + 0.015, MATS["floor_tile"], 1.2)
     z_flr = z0 + 0.018
     t_tile = 0.016
-    tile_h = min(z1 - 0.08, z_flr + 1.96)
-    # West tile wall (u0), East tile wall (u1), North tile wall (v1, leaving doorway u in [u0+0.35, u0+1.28])
+    tile_h = z1 - 0.004  # flush all the way up to ceiling -> 0 upper seam!
+    # West, East & North full-height subway tile walls
     make_box(coll, f"{name}_TileW", u0 + GAP, u0 + GAP + t_tile, v0 + 0.025, v1 - 0.025, z_flr, tile_h, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileE", u1 - GAP - t_tile, u1 - GAP, v0 + 0.025, v1 - 0.025, z_flr, tile_h, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileN_R", u0 + 1.32, u1 - 0.025, v1 - GAP - t_tile, v1 - GAP, z_flr, tile_h, MATS["subway_tile"], 1.0)
-    # South wall tile flanking Bay 5 window (u in [9.22, 10.38]) so frosted window stays 100% clear!
+    # South wall tile flanking Bay 5 window (u in [9.22, 10.38]) AND above lower daylight window header!
     make_box(coll, f"{name}_TileS_W", u0 + 0.025, 9.20, v0 + GAP, v0 + GAP + t_tile, z_flr, tile_h, MATS["subway_tile"], 1.0)
     make_box(coll, f"{name}_TileS_E", 10.40, u1 - 0.025, v0 + GAP, v0 + GAP + t_tile, z_flr, tile_h, MATS["subway_tile"], 1.0)
+    if win_z1 is not None and win_z1 + 0.04 < tile_h:
+        make_box(coll, f"{name}_TileS_AboveWin", 9.205, 10.395, v0 + GAP, v0 + GAP + t_tile, win_z1 + 0.02, tile_h, MATS["subway_tile"], 1.0)
 
-    # Vanity cabinet split cleanly around hollow recessed porcelain basin (0 SAT overlaps!)
+    # Vanity cabinet split cleanly around hollow recessed porcelain basin (0 SAT overlaps!) + brass cabinet pulls
     vy0, vy1 = v0 + 1.35, v1 - 1.15
     vm = 0.5 * (vy0 + vy1)
     make_box(coll, f"{name}_VanityCabS", u0 + 0.03, u0 + 0.54, vy0, vm - 0.24, z_flr, z_flr + 0.78, MATS["oak"])
     make_box(coll, f"{name}_VanityCabN", u0 + 0.03, u0 + 0.54, vm + 0.24, vy1, z_flr, z_flr + 0.78, MATS["oak"])
     make_box(coll, f"{name}_VanityCabLow", u0 + 0.03, u0 + 0.54, vm - 0.235, vm + 0.235, z_flr, z_flr + 0.674, MATS["oak"])
     make_box(coll, f"{name}_VanityCabF", u0 + 0.48, u0 + 0.54, vm - 0.235, vm + 0.235, z_flr + 0.678, z_flr + 0.78, MATS["oak"])
-    # Countertop split cleanly around recessed porcelain basin (no Z-fighting!)
+    # Vertical chrome vanity door pulls
+    for pv in (vy0 + 0.45, vm - 0.34, vm + 0.34, vy1 - 0.45):
+        make_box(coll, f"{name}_VanPull_{pv:.2f}", u0 + 0.545, u0 + 0.568, pv - 0.008, pv + 0.008, z_flr + 0.50, z_flr + 0.64, MATS["chrome"])
+    # Countertop split cleanly around recessed porcelain basin
     make_box(coll, f"{name}_CntS", u0 + 0.03, u0 + 0.58, vy0 - 0.02, vm - 0.24, z_flr + 0.785, z_flr + 0.835, MATS["counter_granite"])
     make_box(coll, f"{name}_CntN", u0 + 0.03, u0 + 0.58, vm + 0.24, vy1 + 0.02, z_flr + 0.785, z_flr + 0.835, MATS["counter_granite"])
     make_box(coll, f"{name}_CntB", u0 + 0.03, u0 + 0.14, vm - 0.235, vm + 0.235, z_flr + 0.785, z_flr + 0.835, MATS["counter_granite"])
@@ -176,31 +181,35 @@ def build_tiled_ada_restroom(coll, name, u0, u1, v0, v1, z0, z1, door_v_wall="N"
     make_box(coll, f"{name}_BasinWallF", u0 + 0.455, u0 + 0.475, vm - 0.210, vm + 0.210, z_flr + 0.714, z_flr + 0.830, MATS["porcelain"])
     make_box(coll, f"{name}_FaucetBase", u0 + 0.08, u0 + 0.13, vm - 0.03, vm + 0.03, z_flr + 0.84, z_flr + 0.96, MATS["chrome"])
     make_box(coll, f"{name}_FaucetSpout", u0 + 0.135, u0 + 0.25, vm - 0.015, vm + 0.015, z_flr + 0.93, z_flr + 0.955, MATS["chrome"])
-    # Framed mirror above vanity
-    make_box(coll, f"{name}_MirrorFrm", u0 + 0.025, u0 + 0.055, vy0 + 0.08, vy1 - 0.08, z_flr + 1.05, z_flr + 1.88, MATS["oak_dark"])
-    make_box(coll, f"{name}_MirrorGlass", u0 + 0.058, u0 + 0.068, vy0 + 0.12, vy1 - 0.12, z_flr + 1.09, z_flr + 1.84, MATS["mirror"])
-    # Brushed-stainless paper towel dispenser (with dark slot) & recessed-rim waste bin beside vanity
-    make_box(coll, f"{name}_TowelDisp", u0 + 0.03, u0 + 0.16, vy0 - 0.58, vy0 - 0.24, z_flr + 1.15, z_flr + 1.56, MATS["steel"])
-    make_box(coll, f"{name}_TowelSlot", u0 + 0.07, u0 + 0.15, vy0 - 0.52, vy0 - 0.30, z_flr + 1.13, z_flr + 1.148, MATS["wrought_iron"])
-    make_box(coll, f"{name}_WasteBin", u0 + 0.04, u0 + 0.30, vy0 - 0.60, vy0 - 0.22, z_flr, z_flr + 0.56, MATS["steel"])
-    make_box(coll, f"{name}_WasteRim", u0 + 0.08, u0 + 0.26, vy0 - 0.55, vy0 - 0.27, z_flr + 0.562, z_flr + 0.574, MATS["wrought_iron"])
+    # Framed mirror + glowing linear chrome-and-opal LED vanity light bar above mirror!
+    make_box(coll, f"{name}_MirrorFrm", u0 + 0.025, u0 + 0.055, vy0 + 0.08, vy1 - 0.08, z_flr + 1.02, z_flr + 1.80, MATS["oak_dark"])
+    make_box(coll, f"{name}_MirrorGlass", u0 + 0.058, u0 + 0.068, vy0 + 0.12, vy1 - 0.12, z_flr + 1.06, z_flr + 1.76, MATS["mirror"])
+    make_box(coll, f"{name}_VanityBarBase", u0 + 0.025, u0 + 0.085, vy0 + 0.32, vy1 - 0.32, z_flr + 1.84, z_flr + 1.92, MATS["chrome"])
+    make_box(coll, f"{name}_VanityBarLED", u0 + 0.088, u0 + 0.112, vy0 + 0.36, vy1 - 0.36, z_flr + 1.855, z_flr + 1.905, MATS["lamp_opal"])
+    # Brushed-stainless paper towel dispenser (with dark slot) & clearly visible open-rim waste bin in SW corner!
+    make_box(coll, f"{name}_TowelDisp", u0 + 0.03, u0 + 0.16, vy0 - 0.72, vy0 - 0.36, z_flr + 1.15, z_flr + 1.56, MATS["steel"])
+    make_box(coll, f"{name}_TowelSlot", u0 + 0.07, u0 + 0.15, vy0 - 0.66, vy0 - 0.42, z_flr + 1.13, z_flr + 1.148, MATS["wrought_iron"])
+    make_box(coll, f"{name}_WasteBin", u0 + 0.10, u0 + 0.44, v0 + 0.14, v0 + 0.54, z_flr, z_flr + 0.58, MATS["steel"])
+    make_box(coll, f"{name}_WasteRim", u0 + 0.14, u0 + 0.40, v0 + 0.19, v0 + 0.49, z_flr + 0.582, z_flr + 0.596, MATS["wrought_iron"])
 
-    # Open ADA Toilet Stall along East wall (partition on South side v = v0 + 1.15 so NW camera sees
-    # open porcelain toilet + grab bars + frosted South window + West vanity ALL unobstructed!)
+    # Open ADA Toilet Stall along East wall
     su0 = u1 - 1.55
     sv_div = v0 + 1.15
     make_box(coll, f"{name}_StallPanelS", su0, u1 - 0.04, sv_div, sv_div + 0.04, z_flr + 0.26, z_flr + 1.84, MATS["partition_tan"])
     make_box(coll, f"{name}_StallPilaster", su0, su0 + 0.12, sv_div + 0.045, sv_div + 0.18, z_flr, z_flr + 1.90, MATS["partition_tan"])
-    # Open stall door swung neatly back along North wall side
     make_box(coll, f"{name}_StallDoorOpen", su0 + 0.04, su0 + 0.90, v1 - 0.24, v1 - 0.20, z_flr + 0.26, z_flr + 1.82, MATS["partition_tan"])
-    # Porcelain ADA toilet mounted against East wall (clearly visible from NW doorway!)
+    # Porcelain ADA toilet + chrome grab bars + stainless TP roll dispenser on South stall panel!
     tv = v0 + 2.45
     make_box(coll, f"{name}_ToiletTank", u1 - 0.26, u1 - 0.05, tv - 0.22, tv + 0.22, z_flr + 0.42, z_flr + 0.84, MATS["porcelain"])
     make_cyl(coll, f"{name}_ToiletPed", u1 - 0.44, tv, z_flr, z_flr + 0.36, 0.14, 0.18, segs=16, mat=MATS["porcelain"])
     make_cyl(coll, f"{name}_ToiletBowl", u1 - 0.48, tv, z_flr + 0.365, z_flr + 0.45, 0.20, 0.21, segs=16, mat=MATS["porcelain"])
-    # Chrome ADA grab bars on East wall & South stall partition
     make_tube(coll, f"{name}_GrabE", (u1 - 0.09, tv - 0.48, z_flr + 0.88), (u1 - 0.09, tv + 0.48, z_flr + 0.88), 0.018, mat=MATS["chrome"])
     make_tube(coll, f"{name}_GrabS", (u1 - 1.10, sv_div + 0.09, z_flr + 0.88), (u1 - 0.16, sv_div + 0.09, z_flr + 0.88), 0.018, mat=MATS["chrome"])
+    make_box(coll, f"{name}_TPDisp", u1 - 0.78, u1 - 0.52, sv_div + 0.045, sv_div + 0.14, z_flr + 0.56, z_flr + 0.72, MATS["steel"])
+    # Visible flush ceiling drum light
+    cm_u, cm_v = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+    make_cyl(coll, f"{name}_CeilRing", cm_u, cm_v, z1 - 0.05, z1 - 0.005, 0.22, mat=MATS["chrome"])
+    make_cyl(coll, f"{name}_CeilLens", cm_u, cm_v, z1 - 0.08, z1 - 0.052, 0.19, mat=MATS["lamp_opal"])
 
 
 def build_split_staircase(coll, name, u0, u1, v0, v1, z_start, z_end, n_steps, dir_u=+1):
@@ -279,6 +288,10 @@ def build_office_desk(coll, name, u_c, v_c, z0):
     make_box(coll, f"{name}_PedS", u_c - 0.38, u_c + 0.38, v_c - 0.80, v_c - 0.36, z0, z0 + 0.715, MATS["oak"])
     make_box(coll, f"{name}_PedN", u_c - 0.38, u_c + 0.38, v_c + 0.36, v_c + 0.80, z0, z0 + 0.715, MATS["oak"])
     make_box(coll, f"{name}_Modesty", u_c - 0.38, u_c - 0.34, v_c - 0.355, v_c + 0.355, z0 + 0.18, z0 + 0.715, MATS["oak"])
+    # Articulated recessed front Shaker panels & dark toe-kick facing visitors (-u side, int_06!)
+    for idx_p, (pv0, pv1) in enumerate(((v_c - 0.76, v_c - 0.30), (v_c - 0.24, v_c + 0.24), (v_c + 0.30, v_c + 0.76))):
+        make_box(coll, f"{name}_Panel{idx_p}", u_c - 0.398, u_c - 0.382, pv0, pv1, z0 + 0.12, z0 + 0.66, MATS["oak_dark"])
+    make_box(coll, f"{name}_ToeKick", u_c - 0.392, u_c - 0.382, v_c - 0.78, v_c + 0.78, z0, z0 + 0.08, MATS["oak_dark"])
     # Open laptop facing East (+u, pastor seated on +u side)
     make_box(coll, f"{name}_LaptopBase", u_c - 0.06, u_c + 0.18, v_c - 0.18, v_c + 0.18, z0 + 0.770, z0 + 0.788, MATS["steel"])
     make_box(coll, f"{name}_LaptopLid", u_c - 0.08, u_c - 0.062, v_c - 0.18, v_c + 0.18, z0 + 0.790, z0 + 1.03, MATS["steel"])

@@ -17,7 +17,7 @@ from rcc_exterior import build_exterior
 from rcc_interior import build_interior
 
 OUT_BLEND = r"C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\massing_riverside_covenannt_church_3a60684.blend"
-GLAZING_JSON = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\massing_riverside_covenannt_church_3a60684\second_pass\r01\glazing_manifest.json"
+GLAZING_JSON = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\massing_riverside_covenannt_church_3a60684\second_pass\r02\glazing_manifest.json"
 
 
 def reset_scene():

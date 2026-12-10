@@ -417,7 +417,9 @@ def _procedural_shingle_mat():
     nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(brk.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    bsdf.inputs["Roughness"].default_value = 0.88
+    bsdf.inputs["Roughness"].default_value = 0.94
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.14
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return m
 

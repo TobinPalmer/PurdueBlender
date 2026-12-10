@@ -20,7 +20,7 @@ from rcc_core import (
 )
 
 BLEND_PATH = r"C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\massing_riverside_covenannt_church_3a60684.blend"
-OUT_DIR = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\massing_riverside_covenannt_church_3a60684\second_pass\r01"
+OUT_DIR = r"C:\Users\Tobin\Documents\Blender\PurdueMap\audit\massing_riverside_covenannt_church_3a60684\second_pass\r02"
 GLAZING_JSON = os.path.join(OUT_DIR, "glazing_manifest.json")
 CHECK_JSON = os.path.join(OUT_DIR, "fresh_open_check.json")
 
@@ -200,7 +200,7 @@ def _setup_render_env(scene, is_interior=False):
     scene.cycles.use_denoising = True
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = 0.03
-    scene.cycles.samples = 30 if is_interior else 26
+    scene.cycles.samples = 24 if is_interior else 20
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3
     scene.cycles.transmission_bounces = 5
@@ -241,15 +241,39 @@ def _aim_cam(cam_obj, pos_uvz, tgt_uvz, lens=28.0, ortho_scale=None):
         cam_obj.data.lens = lens
 
 
+def _add_temp_surround_turf(scene):
+    """Temporary wide campus turf ground plane used ONLY during rendering (never saved to .blend!)
+    to eliminate dark outer-space void around site apron and outside windows."""
+    import bmesh
+    me = bpy.data.meshes.new("TempRenderTurf")
+    bm = bmesh.new()
+    s = 160.0
+    pts = [uvz_to_world(-s, -s, -0.055), uvz_to_world(s, -s, -0.055),
+           uvz_to_world(s, s, -0.055), uvz_to_world(-s, s, -0.055)]
+    bm.faces.new([bm.verts.new(p) for p in pts])
+    bm.to_mesh(me)
+    bm.free()
+    mat = bpy.data.materials.new("TempTurfMat")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (0.072, 0.168, 0.046, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.94
+    obj = bpy.data.objects.new("TempRenderTurf", me)
+    obj.data.materials.append(mat)
+    scene.collection.objects.link(obj)
+    return obj
+
+
 def render_all_views():
     bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
     scene = bpy.context.scene
+    turf_obj = _add_temp_surround_turf(scene)
     cam_data = bpy.data.cameras.new("TempAuditCam")
     cam_obj = bpy.data.objects.new("TempAuditCam", cam_data)
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
 
-    # --- 11 EXTERIOR VIEWS (matching all GSV angles + aerial + uncropped top ortho) ---
+    # --- 11 EXTERIOR VIEWS (matching all GSV angles + uncropped ext_07/ext_10/ext_11!) ---
     _setup_render_env(scene, is_interior=False)
     ext_views = [
         ("ext_01_nw_hero", (-29.5, 19.5, 4.2), (-2.0, 0.0, 2.8), 32.0, None),
@@ -258,10 +282,10 @@ def render_all_views():
         ("ext_04_north_elev", (0.0, 25.0, 3.2), (0.0, 4.0, 2.8), 28.0, None),
         ("ext_05_ne_hero", (27.0, 20.0, 4.2), (3.0, 0.0, 2.8), 32.0, None),
         ("ext_06_ne_sign_closeup", (14.2, 14.5, 2.6), (13.6, 6.6, 2.4), 45.0, None),
-        ("ext_07_east_gable", (27.5, 1.5, 2.8), (16.2, 0.0, 2.8), 32.0, None),
+        ("ext_07_east_gable", (31.5, 1.8, 2.8), (16.2, 0.6, 2.8), 28.0, None),
         ("ext_08_sw_chimney", (-27.0, -18.5, 4.2), (-3.0, -2.0, 3.4), 32.0, None),
         ("ext_09_south_elev", (0.0, -24.5, 3.8), (0.0, -4.0, 3.0), 28.0, None),
-        ("ext_10_aerial_nw", (-26.0, 22.0, 18.5), (0.0, 0.5, 2.5), 32.0, None),
+        ("ext_10_aerial_nw", (-31.0, 25.5, 21.0), (-0.5, 0.8, 2.4), 28.0, None),
         ("ext_11_top_ortho", (-0.5, 2.2, 34.0), (-0.5, 2.2, 0.0), 35.0, 48.0),
     ]
     for name, pos, tgt, lens, ortho in ext_views:
@@ -276,7 +300,7 @@ def render_all_views():
         ("int_02_sanctuary_chancel_detail", (0.5, -2.4, 4.1), (6.6, 0.8, 3.8), 24.0, None),
         ("int_03_sanctuary_west_vault", (3.2, 0.0, 4.1), (-12.5, 0.0, 3.8), 20.0, None),
         ("int_04_narthex_split_foyer", (-15.5, 0.2, 3.1), (-11.5, 0.5, 2.6), 20.0, None),
-        ("int_05_narthex_welcome_board", (-12.6, 4.2, 4.0), (-15.8, 4.0, 3.8), 22.0, None),
+        ("int_05_narthex_welcome_board", (-12.5, 4.2, 4.18), (-15.8, 4.0, 3.95), 22.0, None),
         ("int_06_pastor_study", (8.3, 5.4, 3.9), (14.2, 3.2, 3.4), 20.0, None),
         ("int_07_upper_ada_restroom", (8.65, -1.55, 3.95), (10.1, -4.6, 3.35), 18.0, None),
         ("int_08_fellowship_hall", (-11.0, 4.8, 1.65), (1.8, -1.2, 1.15), 20.0, None),
@@ -313,7 +337,7 @@ def render_all_views():
             b = obj_local_uvz_bounds(o)
             if b and b[4] >= Z_MAIN_FLR - 0.16:
                 o.hide_render = True
-            if o.name.startswith(("Int_Slab_Upper", "Int_Ceil_Lower", "Int_Slab_Narthex", "Int_Stair_WestUp")):
+            if o.name.startswith(("Int_Slab_Upper", "Int_Ceil_Lower", "Int_Slab_Narthex", "Int_Stair_WestUp")) or any(t in o.name for t in ("_LedFrm", "_LedLens", "_CeilRing", "_CeilLens")):
                 o.hide_render = True
     _aim_cam(cam_obj, (0.0, 0.0, 26.0), (0.0, 0.0, 0.10), 35.0, 38.0)
     scene.render.filepath = os.path.join(OUT_DIR, "cut_02_lower_plan.png")
