@@ -1,0 +1,79 @@
+{
+  "asset_file": "modular/buildings/massing_family_express_a07e1fb.blend",
+  "asset_sha256": "dc7793d70e920b0804389dcc0a0df39a3c16d5915107cd3dbc6aa6c8eb62e2b5",
+  "asset_bytes": 2350024,
+  "scene_name": "Building_massing_family_express_a07e1fb",
+  "collections": [
+    "Asset_massing_family_express_a07e1fb"
+  ],
+  "root_name": "AssetRoot_massing_family_express_a07e1fb",
+  "bounds_world": {
+    "x": [
+      -610.1791,
+      -551.7617
+    ],
+    "y": [
+      1969.105,
+      2020.6622
+    ],
+    "z": [
+      0.0,
+      7.24
+    ]
+  },
+  "object_counts": {
+    "total": 31,
+    "meshes": 8,
+    "lights": 22
+  },
+  "geometry": {
+    "verts": 52536,
+    "polys": 34942,
+    "tris": 92868,
+    "components": 3051
+  },
+  "gates": {
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "object_coord_texbrick": 0,
+    "wave_wood_shaders": 0,
+    "frosted_clear_glass": 0,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 11,
+    "min_z_below_zero": 0,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_closed_shells": 0,
+    "total_image_textured_faces": 375,
+    "mirrored_uv_face_count": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "bfs_floating_25mm": 0,
+    "glass_faces_checked": 102,
+    "blocked_glazing": 0,
+    "sky_leaks": 0
+  },
+  "details": {
+    "inverted_shells": [],
+    "mirrored_uv_faces": [],
+    "sat_6mm_diff": [],
+    "sat_6mm_cross": [],
+    "sat_6mm_same": [],
+    "bfs_floating_18mm": [],
+    "blocked_glazing": [],
+    "sky_leaks": []
+  }
+}

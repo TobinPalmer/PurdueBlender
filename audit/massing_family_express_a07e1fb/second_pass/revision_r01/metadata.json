@@ -1,0 +1,91 @@
+{
+  "building_id": "massing_family_express_a07e1fb",
+  "registry_id": "R228",
+  "revision": "revision_r01",
+  "asset_file": "modular/buildings/massing_family_express_a07e1fb.blend",
+  "asset_sha256": "dc7793d70e920b0804389dcc0a0df39a3c16d5915107cd3dbc6aa6c8eb62e2b5",
+  "asset_bytes": 2350024,
+  "bounds_world": {
+    "x": [
+      -610.1791,
+      -551.7617
+    ],
+    "y": [
+      1969.105,
+      2020.6622
+    ],
+    "z": [
+      0.0,
+      7.24
+    ]
+  },
+  "object_counts": {
+    "total": 31,
+    "meshes": 8,
+    "lights": 22
+  },
+  "geometry": {
+    "verts": 52536,
+    "polys": 34942,
+    "tris": 92868,
+    "components": 3051
+  },
+  "gates": {
+    "unparented_objects": 0,
+    "stray_cameras": 0,
+    "stray_curves_fonts": 0,
+    "visible_area_lights": 0,
+    "flat_2node_shaders": 0,
+    "object_coord_texbrick": 0,
+    "wave_wood_shaders": 0,
+    "frosted_clear_glass": 0,
+    "unpacked_images": 0,
+    "tmp_image_paths": 0,
+    "packed_images": 11,
+    "min_z_below_zero": 0,
+    "non_manifold_edges": 0,
+    "smooth_gt65_edges": 0,
+    "inverted_closed_shells": 0,
+    "total_image_textured_faces": 375,
+    "mirrored_uv_face_count": 0,
+    "sat_4mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "sat_6mm": {
+      "diff_mesh": 0,
+      "cross_mat": 0,
+      "same_mat": 0
+    },
+    "bfs_floating_18mm": 0,
+    "bfs_floating_25mm": 0,
+    "glass_faces_checked": 102,
+    "blocked_glazing": 0,
+    "sky_leaks": 0
+  },
+  "renders_exterior": [
+    "ext_01_ssw_hero_s09_match.png",
+    "ext_02_storefront_closeup.png",
+    "ext_03_canopy_dispensers_flags.png",
+    "ext_04_nw_oblique_umbrellas.png",
+    "ext_05_se_south_rear_wall.png",
+    "ext_06_ne_rear_service_door.png",
+    "ext_07_aerial_sw_iso.png",
+    "ext_08_top_down_plan_s02.png"
+  ],
+  "renders_interior": [
+    "int_01_entry_checkout_counter.png",
+    "int_02_cravins_square_donuts.png",
+    "int_03_java_wave_squeeze_freeze.png",
+    "int_04_cravins_prep_kitchen.png",
+    "int_05_retail_gondola_aisles.png",
+    "int_06_12door_cooler_wall.png",
+    "int_07_walkin_cooler_vault.png",
+    "int_08_sw_window_cafe_nook.png",
+    "int_09_ada_restroom_womens.png",
+    "int_10_manager_office_cctv.png",
+    "int_11_dry_storage_stockroom.png",
+    "int_cut_01_floor1.png"
+  ]
+}
