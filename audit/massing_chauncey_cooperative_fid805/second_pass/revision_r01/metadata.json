@@ -1,0 +1,61 @@
+{
+  "asset_id": "massing_chauncey_cooperative_fid805",
+  "sha256": "03d82cd79d8cd6754e51c81650451ab37e4bb55619f80e76673b6efb31b6f85b",
+  "mesh_objects": 15,
+  "light_objects": 19,
+  "total_islands": 2620,
+  "bounds_m": {
+    "x": [
+      -12.15,
+      12.4
+    ],
+    "y": [
+      -7.92,
+      4.25
+    ],
+    "z": [
+      0.0,
+      12.46
+    ]
+  },
+  "stray_objects": [],
+  "unparented_objects": [],
+  "font_datablocks": [],
+  "unpacked_images": [],
+  "bad_image_paths": [],
+  "flat_2node_materials": [],
+  "bad_object_coord_brick_mats": [],
+  "bad_wave_wood_mats": [],
+  "visible_lights": [],
+  "non_manifold_edges": 0,
+  "inverted_closed_shells": [],
+  "mirrored_uv_faces": 0,
+  "total_uv_faces": 26836,
+  "blocked_glazing": {
+    "count": 0,
+    "samples": []
+  },
+  "sky_leaks": 0,
+  "sat_4mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "samples": []
+  },
+  "sat_6mm": {
+    "diff_mat": 0,
+    "cross_obj": 0,
+    "same_obj": 0,
+    "total": 0,
+    "samples": []
+  },
+  "bfs_floating_18mm_z12": {
+    "count": 0,
+    "samples": []
+  },
+  "bfs_floating_25mm_z025": {
+    "count": 0,
+    "samples": []
+  }
+}
