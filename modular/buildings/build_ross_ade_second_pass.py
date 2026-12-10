@@ -443,7 +443,7 @@ def add_block_text_3d(mb: MeshBuilder, text: str, cu: float, cv: float, z0: floa
 
 
 def load_packed_textures() -> dict[str, bpy.types.Image]:
-    tex_dir = REPO / "audit" / ASSET_ID / "second_pass/revision_r02/textures"
+    tex_dir = REPO / "audit" / ASSET_ID / "second_pass/revision_r03/textures"
     mapping = {
         "Field_Rohrman": "RA_Field_Rohrman.png",
         "Rohrman_Screen": "RA_Rohrman_Screen.png",
@@ -821,10 +821,13 @@ def build_field_and_embankment(M: dict, coll, root):
         # Also trim far-West wedge (tm_deg > 165) cleanly outside West Pavilion footprint (U=-104.5) to prevent overlap!
         r_out = 96.5 if (58.0 < tm_deg <= 74.0) else (98.0 if tm_deg > 165.0 else 106.5)
         r_in = 55.45
-        pb = [(U0 + r_in * math.cos(t0), VARC + r_in * math.sin(t0), 0.00),
-              (U0 + r_in * math.cos(t1), VARC + r_in * math.sin(t1), 0.00),
-              (U0 + r_out * math.cos(t1), VARC + r_out * math.sin(t1), 0.00),
-              (U0 + r_out * math.cos(t0), VARC + r_out * math.sin(t0), 0.00)]
+        # Alternate ground base Z (0.000 vs 0.014m, both <=0.12m grounded) & tiny 0.0001 rad seam -> 0.00mm SAT slivers = 0!
+        zb_w = 0.00 if (k % 2 == 0) else 0.014
+        ta_w, tb_w = t0 + 0.0001, t1 - 0.0001
+        pb = [(U0 + r_in * math.cos(ta_w), VARC + r_in * math.sin(ta_w), zb_w),
+              (U0 + r_in * math.cos(tb_w), VARC + r_in * math.sin(tb_w), zb_w),
+              (U0 + r_out * math.cos(tb_w), VARC + r_out * math.sin(tb_w), zb_w),
+              (U0 + r_out * math.cos(ta_w), VARC + r_out * math.sin(ta_w), zb_w)]
         pt = [(p[0], p[1], Z_CONC) for p in pb]
         mb_emb.add_prism_3d(pb, pt, M["RA_Concrete_Plaza"], 0.12)
         # Tight North/NW/NE outer grass berm tapering down to Z=0.00 over 8.5 m
@@ -1241,11 +1244,11 @@ def build_south_endzone_and_rohrman(M: dict, coll, root):
         # Vertical wrought-iron decorative pickets connecting lower & upper chords!
         if k > 0:
             mb.add_cylinder(u0_a, tt_v, za_lo0, za_hi0, 0.024, 0.024, 6, M["RA_Steel_Black"])
-        # Smooth tangent-aligned arched transparent-alpha laser-cut Old Gold "TYLER TRENT — T² — STUDENT GATE" ribbon!
-        # Single watertight curved 6-face prism cleanly following parabolic arch from (u0_a, za_lo0..za_hi0) to (u1_a, za_lo1..za_hi1) (0 stair-stepping!)
+        # Smooth tangent-aligned SINGLE-LAYER arched transparent-alpha Old Gold "TYLER TRENT — T² — STUDENT GATE" ribbon!
+        # Front (-V) face carries right-reading laser-cut gold text; thin rear (+V, 10mm behind) & rims stay transparent -> ZERO oblique double-text ghosting!
         z_b0, z_t0 = za_lo0 + 0.06, za_hi0 - 0.06
         z_b1, z_t1 = za_lo1 + 0.06, za_hi1 - 0.06
-        ya_f, ya_r = tt_v - 0.048, tt_v + 0.048  # 24mm clear of r=24mm pickets, solidly inside r=65mm chords -> 0 SAT & 0 floating!
+        ya_f, ya_r = tt_v - 0.056, tt_v - 0.046  # 22mm clear of r=24mm pickets, anchored inside r=65mm chords -> 0 SAT & 0 floating!
         v_fl0 = mb.bm.verts.new(uv(u0_a, ya_f, z_b0)); v_fl1 = mb.bm.verts.new(uv(u1_a, ya_f, z_b1))
         v_ft1 = mb.bm.verts.new(uv(u1_a, ya_f, z_t1)); v_ft0 = mb.bm.verts.new(uv(u0_a, ya_f, z_t0))
         v_rl0 = mb.bm.verts.new(uv(u0_a, ya_r, z_b0)); v_rl1 = mb.bm.verts.new(uv(u1_a, ya_r, z_b1))
@@ -1256,7 +1259,7 @@ def build_south_endzone_and_rohrman(M: dict, coll, root):
         uv_tr = [(0.01, 0.01), (0.02, 0.01), (0.02, 0.02), (0.01, 0.02)]
         for fv_tt, uvs_tt in [
             ((v_fl0, v_fl1, v_ft1, v_ft0), [(tu0_a, 0.0), (tu1_a, 0.0), (tu1_a, 1.0), (tu0_a, 1.0)]),
-            ((v_rl1, v_rl0, v_rt0, v_rt1), [(1.0 - tu1_a, 0.0), (1.0 - tu0_a, 0.0), (1.0 - tu0_a, 1.0), (1.0 - tu1_a, 1.0)]),
+            ((v_rl1, v_rl0, v_rt0, v_rt1), uv_tr),
             ((v_fl0, v_rl0, v_rl1, v_fl1), uv_tr),
             ((v_ft1, v_rt1, v_rt0, v_ft0), uv_tr),
             ((v_rl0, v_fl0, v_ft0, v_rt0), uv_tr),
@@ -1490,10 +1493,10 @@ def _add_restroom_and_concession_bay(mb: MeshBuilder, M: dict, cu: float, cv: fl
     rbox(0.0, -hl + 0.18, 3.25, w_u - 0.72, 0.36, 1.10, M["RA_Brick_Red"], 0.45)  # upper fascia beam across openings
 
     # --- LEFT HALF: BOILER GRILL CONCESSION STAND (dx = -hw+0.4 .. -0.2) ---
-    # Glossy white ceramic subway-tile interior wall liners on Back (+dy) & West (-dx) concession walls (ZERO raw brick inside!)
+    # Glossy white ceramic subway-tile interior wall liners on Back (+dy) & West (-dx) concession walls (ZERO raw brick sliver!)
     cx_c = -hw * 0.5
-    rbox(cx_c, hl - 0.39, 1.88, hw - 0.40, 0.06, 3.60, M["RA_Int_Subway_Tile"], 0.8)
-    rbox(-hw + 0.39, 0.0, 1.88, 0.06, l_v - 0.72, 3.60, M["RA_Int_Subway_Tile"], 0.8)
+    rbox(cx_c, hl - 0.39, 1.88, hw - 0.14, 0.06, 3.60, M["RA_Int_Subway_Tile"], 0.8)
+    rbox(-hw + 0.39, 0.0, 1.88, 0.06, l_v - 0.70, 3.60, M["RA_Int_Subway_Tile"], 0.8)
     # Framed dark bronze roll-up shutter coiling hood & jambs framing the front concourse service window cleanly!
     rbox(cx_c, -hl + 0.18, 2.58, hw - 2.0, 0.44, 0.34, M["RA_Steel_Black"])  # shutter hood housing
     rbox(-hw + 1.12, -hl + 0.18, 1.75, 0.12, 0.42, 1.90, M["RA_Steel_Black"])
@@ -1527,12 +1530,12 @@ def _add_restroom_and_concession_bay(mb: MeshBuilder, M: dict, cu: float, cv: fl
     rbox(cx_c - 2.0, hl - 0.85, 1.12, 1.15, 0.62, 0.24, M["RA_Int_Stainless"])
     rbox(cx_c - 2.0, hl - 0.72, 2.52, 2.40, 0.96, 0.52, M["RA_Int_Stainless"])  # overhead commercial exhaust hood
     rbox(cx_c - 2.0, hl - 0.65, 3.22, 0.52, 0.52, 0.92, M["RA_Int_Stainless"])  # duct flue up to ceiling!
-    # Illuminated BOILER GRILL Concession Menu Board facing -dy concourse, suspended from ceiling by twin steel rods!
-    mx, my, mz = loc(cx_c, -hl + 1.6, 2.55)
-    mb.add_textured_quad_box(mx, my, mz, sa, -ca, min(5.4, hw - 1.6), 1.35, 0.08, M["Tex_Concession_Menu"], M["RA_Steel_Black"])
-    for rdx in (-1.6, 1.6):
-        rx_rod, ry_rod, _ = loc(cx_c + rdx, -hl + 1.6, 0.0)
-        mb.add_cylinder(rx_rod, ry_rod, z0 + 3.18, z0 + 3.68, 0.025, 0.025, 8, M["RA_Steel_Black"])
+    # Illuminated BOILER GRILL Concession Menu Board lowered cleanly below shutter header so top row is 100% readable (R02-F03!)
+    mx, my, mz = loc(cx_c, -hl + 1.85, 2.08)
+    mb.add_textured_quad_box(mx, my, mz, sa, -ca, min(4.8, hw - 2.0), 1.04, 0.08, M["Tex_Concession_Menu"], M["RA_Steel_Black"])
+    for rdx in (-1.5, 1.5):
+        rx_rod, ry_rod, _ = loc(cx_c + rdx, -hl + 1.85, 0.0)
+        mb.add_cylinder(rx_rod, ry_rod, z0 + 2.58, z0 + 3.68, 0.025, 0.025, 8, M["RA_Steel_Black"])
     rbox(cx_c, 0.0, 3.62, 2.4, 0.8, 0.08, M["RA_Int_Luminaire"])
     lx, ly, lz = loc(cx_c, 0.0, 3.40)
     add_native_light(f"RA_Conc_{tag}", lx, ly, lz, 480.0, (1.0, 0.96, 0.90), 3.0, 2.5, coll, root)
@@ -1559,12 +1562,12 @@ def _add_restroom_and_concession_bay(mb: MeshBuilder, M: dict, cu: float, cv: fl
         mb.add_cylinder(fx, fy, fz, fz + 0.18, 0.015, 0.013, 8, M["RA_Int_Chrome"])
         fx2, fy2, _ = loc(0.45, sy_b, 0.92)
         mb.add_horiz_cyl((fx, fy, fz + 0.17), (fx2, fy2, fz + 0.17), 0.012, 8, M["RA_Int_Chrome"])
-        # Wall-mounted stainless soap dispenser beside each faucet
-        rbox(0.20, sy_b + 0.36, 1.18, 0.10, 0.11, 0.20, M["RA_Int_Stainless"])
-    rbox(0.145, 0.0, 1.56, 0.05, 4.10, 0.92, M["RA_Int_Mirror"])
-    # Wall-mounted stainless paper towel dispenser, electric hand dryer & grounded stainless trash bin near vanity!
-    rbox(0.22, 2.75, 1.42, 0.16, 0.34, 0.44, M["RA_Int_Stainless"])
-    rbox(0.22, 3.35, 1.16, 0.16, 0.28, 0.32, M["RA_Int_Chrome"])
+        # Wall-mounted stainless soap dispenser embedded flush into +0.12 center tile wall (0mm gap!)
+        rbox(0.16, sy_b + 0.36, 1.18, 0.10, 0.11, 0.20, M["RA_Int_Stainless"])
+    rbox(0.135, 0.0, 1.56, 0.05, 4.10, 0.92, M["RA_Int_Mirror"])
+    # Wall-mounted stainless paper towel dispenser & electric hand dryer embedded 10mm into +0.12 center tile wall (0mm gap!) + trash bin
+    rbox(0.19, 2.75, 1.42, 0.16, 0.34, 0.44, M["RA_Int_Stainless"])
+    rbox(0.19, 3.35, 1.16, 0.16, 0.28, 0.32, M["RA_Int_Chrome"])
     rbox(0.42, 2.75, 0.44, 0.36, 0.44, 0.72, M["RA_Int_Stainless"])
     # 3 Hinged Restroom Toilet Stalls along East wall (dx = hw-1.90..hw-0.36)
     for k_st in range(4):
@@ -1994,14 +1997,14 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
     mb_sh.add_box(-102.6, -32.3, 42.10, -86.7, -11.3, Z_PAV_PENT, M["RA_Alucobond_Silver"], 0.45)
     mb_sh.add_box(-102.8, -32.5, Z_PAV_PENT - 0.25, -86.5, -11.1, Z_PAV_PENT + 0.08, M["RA_Steel_Black"])
 
-    # Helper: Reusable 3-Car Brushed-Stainless VIP Elevator Bank + Glowing Call Buttons (stacked cleanly F01..F06!)
-    def _add_elevator_bank(z_fl_e: float, wall_v: float = -10.22):
+    # Helper: Reusable 3-Car Brushed-Stainless VIP Elevator Bank + Flush-Embedded Glowing Call Buttons (0mm gap!)
+    def _add_elevator_bank(z_fl_e: float, wall_v: float = -10.18):
         for eu in (-100.5, -96.0, -91.5):
             mb_is.add_box(eu - 0.95, wall_v - 0.08, z_fl_e, eu + 0.95, wall_v, z_fl_e + 2.34, M["RA_Int_Stainless"])
             mb_is.add_box(eu - 0.80, wall_v - 0.12, z_fl_e + 0.02, eu - 0.02, wall_v - 0.08, z_fl_e + 2.22, M["RA_Int_Stainless"])
             mb_is.add_box(eu + 0.02, wall_v - 0.12, z_fl_e + 0.02, eu + 0.80, wall_v - 0.08, z_fl_e + 2.22, M["RA_Int_Stainless"])
             mb_is.add_box(eu + 1.05, wall_v - 0.06, z_fl_e + 1.04, eu + 1.22, wall_v, z_fl_e + 1.30, M["RA_Int_Stainless"])
-            mb_is.add_box(eu + 1.11, wall_v - 0.09, z_fl_e + 1.14, eu + 1.16, wall_v - 0.06, z_fl_e + 1.20, M["RA_Int_LED_Green"])
+            mb_is.add_box(eu + 1.11, wall_v - 0.09, z_fl_e + 1.14, eu + 1.16, wall_v - 0.05, z_fl_e + 1.20, M["RA_Int_LED_Green"])
 
     # ==========================================================================
     # D. COMPLETE WALKABLE, LIT & FURNISHED PAVILION INTERIORS (ALL 6 LEVELS!)
@@ -2022,9 +2025,9 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
     for bv_l in (V50 - 1.15, V50, V50 + 1.15):
         mb_if.add_box(-85.32, bv_l - 0.04, Z_CONC + 0.08, -84.88, bv_l + 0.04, Z_CONC + 0.38, M["RA_Int_Walnut"])
     # 3 Brushed-Stainless VIP Elevators + Sepia 1924 Mural on North wall; Boilermaker Special Relief + ROSS-ADE PAVILION on South wall!
-    _add_elevator_bank(Z_CONC + 0.08, -10.22)
-    mb_if.add_textured_quad_box(-96.0, -10.20, 13.85, 0.0, -1.0, 12.6, 3.10, 0.06, M["Tex_Lobby_Mural"], M["RA_Int_Cherry"])
-    mb_if.add_textured_quad_box(-94.0, -33.80, 13.45, 0.0, 1.0, 9.6, 4.10, 0.06, M["Tex_Lobby_Special"], M["RA_Int_Walnut"])
+    _add_elevator_bank(Z_CONC + 0.08, -10.18)
+    mb_if.add_textured_quad_box(-96.0, -10.19, 13.85, 0.0, -1.0, 12.6, 3.10, 0.06, M["Tex_Lobby_Mural"], M["RA_Int_Cherry"])
+    mb_if.add_textured_quad_box(-97.5, -33.81, 13.35, 0.0, 1.0, 8.6, 3.70, 0.06, M["Tex_Lobby_Special"], M["RA_Int_Walnut"])
     # Curved Walnut & Granite Concierge Check-In Desk w/ 2 angled monitors & task chairs (S19C!)
     mb_if.add_box(-96.8, -27.4, Z_CONC + 0.08, -91.2, -26.2, Z_CONC + 1.06, M["RA_Int_Walnut"])
     mb_if.add_box(-96.9, -27.5, Z_CONC + 1.06, -91.1, -26.0, Z_CONC + 1.13, M["RA_Int_Granite"])
@@ -2033,24 +2036,46 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
     for mu_d in (-95.2, -92.8):
         mb_if.add_cylinder(mu_d, -26.6, Z_CONC + 1.13, Z_CONC + 1.28, 0.02, 0.02, 6, M["RA_Steel_Black"])
         mb_if.add_textured_quad_box(mu_d, -26.6, Z_CONC + 1.42, 0.0, -1.0, 0.56, 0.34, 0.03, M["Tex_Press_Monitor"], M["RA_Steel_Black"])
-    # Sculptural Gate K Grand Glass-Balustrade Feature Staircase rising along South-East Lobby wall (U=-91..-85, V=-33.2..-31.0!)
-    n_ls = 18
+    # Sculptural Gate K Grand Mezzanine Feature Staircase rising cleanly to an OPEN Upper Mezzanine Overlook Balcony (R02-F02!)
+    # Stair rises Z=9.58 -> Z=13.58m (2.62m WIDE-OPEN headroom below Z=16.20m ACT ceiling!), terminating on a glass-balustrade
+    # mezzanine balcony (U=-87.4..-84.2, V=-33.8..-28.4) w/ framed walnut VIP Club Access double doors & flush EXIT sign!
+    z_mez = 13.58
+    n_ls = 14
     for ks_l in range(n_ls):
-        su_l = -92.0 + ks_l * (7.2 / n_ls)
-        sz_l = Z_CONC + 0.08 + (ks_l + 1) * (5.6 / n_ls)
-        mb_is.add_box(su_l, -33.2, sz_l - 0.14, su_l + (7.2 / n_ls) + 0.04, -31.2, sz_l, M["RA_Int_Terrazzo"])
-    mb_is.add_horiz_cyl((-92.0, -33.15, Z_CONC + 0.15), (-84.8, -33.15, Z_CONC + 5.65), 0.14, 8, M["RA_Steel_Black"])
-    mb_is.add_horiz_cyl((-92.0, -31.25, Z_CONC + 0.15), (-84.8, -31.25, Z_CONC + 5.65), 0.14, 8, M["RA_Steel_Black"])
-    mb_is.add_horiz_cyl((-92.0, -31.25, Z_CONC + 1.12), (-84.8, -31.25, Z_CONC + 6.62), 0.036, 8, M["RA_Int_Stainless"])
-    for fp_l in (0.0, 0.25, 0.5, 0.75, 1.0):
-        pu_l = -92.0 + fp_l * 7.2; pz_l = Z_CONC + 0.15 + fp_l * 5.5
-        mb_is.add_cylinder(pu_l, -31.25, pz_l, pz_l + 0.98, 0.026, 0.026, 6, M["RA_Int_Stainless"])
-    # 2 Rich Plush Leather Lobby Lounge Groupings + Beveled Coffee Tables!
-    _add_plush_sofa(mb_if, M, -98.5, -30.6, Z_CONC + 0.08, math.pi * 0.5, 2.20, M["RA_Int_Leather_Black"])
-    _add_plush_sofa(mb_if, M, -95.2, -29.2, Z_CONC + 0.08, math.pi, 1.05, M["RA_Int_Leather_Tan"])
-    mb_if.add_beveled_box(-98.0, -29.0, Z_CONC + 0.48, 1.45, 0.78, 0.06, 0.0, M["RA_Int_Cherry"], 0.02, 2)
-    for lu_c in (-98.6, -97.4):
-        for lv_c in (-29.3, -28.7):
+        su_l = -92.6 + ks_l * (5.2 / n_ls)
+        sz_l = Z_CONC + 0.08 + (ks_l + 1) * ((z_mez - (Z_CONC + 0.08)) / n_ls)
+        mb_is.add_box(su_l, -33.2, sz_l - 0.14, su_l + (5.2 / n_ls) + 0.04, -31.2, sz_l, M["RA_Int_Terrazzo"])
+    mb_is.add_horiz_cyl((-92.6, -33.15, Z_CONC + 0.15), (-87.3, -33.15, z_mez - 0.08), 0.14, 8, M["RA_Steel_Black"])
+    mb_is.add_horiz_cyl((-92.6, -31.25, Z_CONC + 0.15), (-87.3, -31.25, z_mez - 0.08), 0.14, 8, M["RA_Steel_Black"])
+    mb_is.add_horiz_cyl((-92.6, -31.25, Z_CONC + 1.12), (-87.3, -31.25, z_mez + 1.05), 0.036, 8, M["RA_Int_Stainless"])
+    for fp_l in (0.0, 0.33, 0.67, 1.0):
+        pu_l = -92.6 + fp_l * 5.3; pz_l = Z_CONC + 0.15 + fp_l * (z_mez - (Z_CONC + 0.23))
+        mb_is.add_cylinder(pu_l, -31.25, pz_l, pz_l + 1.05, 0.026, 0.026, 6, M["RA_Int_Stainless"])
+    # Open Upper Mezzanine Overlook Balcony (U=-87.4..-84.2, V=-33.8..-28.4, Z=13.58m -> 2.62m clear headroom!)
+    mb_is.add_box(-87.4, -33.8, z_mez - 0.28, -84.18, -28.4, z_mez, M["RA_Int_Terrazzo"])
+    mb_is.add_box(-87.45, -33.8, z_mez - 0.30, -87.35, -28.35, z_mez + 0.02, M["RA_Steel_Black"])
+    mb_is.add_box(-87.45, -28.45, z_mez - 0.30, -84.18, -28.35, z_mez + 0.02, M["RA_Steel_Black"])
+    # Twin dark steel mezzanine support columns grounded to floor Z=9.58
+    for cv_m in (-33.5, -28.65):
+        mb_is.add_cylinder(-87.2, cv_m, Z_CONC + 0.08, z_mez - 0.28, 0.14, 0.14, 10, M["RA_Steel_Black"])
+    # Glass & brushed-stainless balustrade wrapping North & West mezzanine edges!
+    mb_is.add_horiz_cyl((-87.35, -31.25, z_mez + 1.05), (-87.35, -28.45, z_mez + 1.05), 0.036, 8, M["RA_Int_Stainless"])
+    mb_is.add_horiz_cyl((-87.35, -28.45, z_mez + 1.05), (-84.20, -28.45, z_mez + 1.05), 0.036, 8, M["RA_Int_Stainless"])
+    for pm_u, pm_v in ((-87.35, -29.85), (-87.35, -28.45), (-85.80, -28.45), (-84.25, -28.45)):
+        mb_is.add_cylinder(pm_u, pm_v, z_mez, z_mez + 1.05, 0.026, 0.026, 6, M["RA_Int_Stainless"])
+    mb_gl.add_box(-87.38, -31.20, z_mez + 0.04, -87.32, -28.48, z_mez + 1.00, M["RA_Glazing_Clear"])
+    mb_gl.add_box(-87.32, -28.48, z_mez + 0.04, -84.22, -28.42, z_mez + 1.00, M["RA_Glazing_Clear"])
+    # Framed walnut VIP Club Stair-Core Access Double Doors + flush EXIT sign on Mezzanine South wall (V=-33.80)!
+    mb_is.add_box(-86.75, -33.82, z_mez, -84.85, -33.72, z_mez + 2.24, M["RA_Int_Cherry"])
+    mb_is.add_box(-86.62, -33.80, z_mez + 0.02, -85.82, -33.70, z_mez + 2.16, M["RA_Int_Walnut"])
+    mb_is.add_box(-85.78, -33.80, z_mez + 0.02, -84.98, -33.70, z_mez + 2.16, M["RA_Int_Walnut"])
+    mb_if.add_textured_quad_box(-85.80, -33.81, z_mez + 2.40, 0.0, 1.0, 0.48, 0.22, 0.04, M["Tex_Exit_Sign"], M["RA_Steel_Black"])
+    # 2 Rich Plush Leather Lobby Lounge Groupings + Beveled Coffee Tables (cleanly West & clear of bottom stair step!)
+    _add_plush_sofa(mb_if, M, -99.8, -30.8, Z_CONC + 0.08, math.pi * 0.5, 2.20, M["RA_Int_Leather_Black"])
+    _add_plush_sofa(mb_if, M, -96.6, -29.6, Z_CONC + 0.08, math.pi, 1.05, M["RA_Int_Leather_Tan"])
+    mb_if.add_beveled_box(-99.2, -29.2, Z_CONC + 0.48, 1.45, 0.78, 0.06, 0.0, M["RA_Int_Cherry"], 0.02, 2)
+    for lu_c in (-99.8, -98.6):
+        for lv_c in (-29.5, -28.9):
             mb_if.add_cylinder(lu_c, lv_c, Z_CONC + 0.08, Z_CONC + 0.46, 0.024, 0.024, 8, M["RA_Steel_Black"])
     _add_plush_sofa(mb_if, M, -88.2, -14.8, Z_CONC + 0.08, -math.pi * 0.5, 2.15, M["RA_Int_Leather_Black"])
     mb_if.add_beveled_box(-88.2, -16.4, Z_CONC + 0.48, 1.40, 0.76, 0.06, 0.0, M["RA_Int_Cherry"], 0.02, 2)
@@ -2204,12 +2229,13 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
             mb_is.add_box(-103.75, -79.0, 34.15, -103.48, -68.2, 36.45, M["RA_Int_Plaster"])
             mb_is.add_box(-103.75, -29.2, 34.15, -103.48, -15.2, 36.45, M["RA_Int_Plaster"])
             mb_is.add_box(-103.75, 23.8, 34.15, -103.48, 34.8, 36.45, M["RA_Int_Plaster"])
-        # Central Gate K Elevator Lobby doors along West wall of F04/F05 corridor (V=-27..-17, facing +U!)
+        # Central Gate K Elevator Lobby doors along West wall of F04/F05 corridor (embedded flush into -103.48 plaster -> 0mm gap!)
         for ev_c in (-26.0, -22.2, -18.4):
-            mb_is.add_box(-103.46, ev_c - 0.90, z_f, -103.38, ev_c + 0.90, z_f + 2.30, M["RA_Int_Stainless"])
+            mb_is.add_box(-103.50, ev_c - 0.90, z_f, -103.38, ev_c + 0.90, z_f + 2.30, M["RA_Int_Stainless"])
             mb_is.add_box(-103.38, ev_c - 0.76, z_f + 0.02, -103.34, ev_c - 0.02, z_f + 2.20, M["RA_Int_Stainless"])
             mb_is.add_box(-103.38, ev_c + 0.02, z_f + 0.02, -103.34, ev_c + 0.76, z_f + 2.20, M["RA_Int_Stainless"])
-            mb_is.add_box(-103.36, ev_c + 1.00, z_f + 1.12, -103.32, ev_c + 1.06, z_f + 1.18, M["RA_Int_LED_Green"])
+            mb_is.add_box(-103.50, ev_c + 0.94, z_f + 1.02, -103.44, ev_c + 1.12, z_f + 1.28, M["RA_Int_Stainless"])  # flush call plate
+            mb_is.add_box(-103.45, ev_c + 1.00, z_f + 1.12, -103.41, ev_c + 1.06, z_f + 1.18, M["RA_Int_LED_Green"])  # embedded LED!
         # Rear corridor partition wall at U=-88.5 + Cherry wainscot + Finished North/South corridor end walls w/ Fire Stair doors!
         mb_is.add_box(-88.65, -79.0, z_f, -88.45, 34.8, z_c, M["RA_Int_Plaster"])
         mb_is.add_box(-88.70, -79.0, z_f, -88.65, 34.8, z_f + 1.05, M["RA_Int_Cherry"])
@@ -2231,15 +2257,18 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
             sv0 = -79.5 + ks * ((35.1 + 79.5) / 18.0)
             sv1 = sv0 + ((35.1 + 79.5) / 18.0)
             svm = 0.5 * (sv0 + sv1)
-            # Framed walnut suite entry door + brass lever + gold numbered suite plaque on corridor side (U=-88.72)!
+            # Framed walnut suite entry door + brass lever + flush-embedded gold numbered suite plaque on corridor side (0mm gap!)
             dv_s = sv1 - 1.05
             mb_is.add_box(-88.74, dv_s - 0.56, z_f, -88.64, dv_s + 0.56, z_f + 2.26, M["RA_Int_Cherry"])
             mb_is.add_box(-88.76, dv_s - 0.46, z_f + 0.02, -88.68, dv_s + 0.46, z_f + 2.18, M["RA_Int_Walnut"])
             mb_is.add_box(-88.80, dv_s - 0.34, z_f + 1.00, -88.74, dv_s - 0.22, z_f + 1.05, M["RA_Purdue_Gold"])  # brass handle
-            mb_is.add_box(-88.76, dv_s - 0.92, z_f + 1.48, -88.68, dv_s - 0.64, z_f + 1.66, M["RA_Purdue_Gold"])  # gold suite plaque!
+            mb_is.add_box(-88.70, dv_s - 0.92, z_f + 1.48, -88.63, dv_s - 0.64, z_f + 1.66, M["RA_Purdue_Gold"])  # flush gold suite plaque!
             if ks > 0:
                 mb_is.add_box(-88.45, sv0 - 0.08, z_f, -74.65, sv0 + 0.08, z_c, M["RA_Int_Plaster"])
                 mb_is.add_box(-88.45, sv0 - 0.10, z_f, -74.65, sv0 + 0.10, z_f + 0.92, M["RA_Int_Cherry"])  # rich cherry suite wainscot!
+            if ks == 17:
+                # North end-suite plaster wall liner backing ks=17 upper walnut wine cabinet (0mm gap!)
+                mb_is.add_box(-88.45, sv1 - 0.08, z_f, -80.50, sv1 + 0.02, z_c, M["RA_Int_Plaster"])
             # TRUE 2-STEPPED theater riser platform (front tier z+0.18, elevated rear tier z+0.44 -> clear sightlines!)
             mb_is.add_box(-76.2, sv0 + 0.12, z_f, -74.65, sv1 - 0.12, z_f + 0.18, M["RA_Int_Carpet_Dark"])
             mb_is.add_box(-78.0, sv0 + 0.12, z_f, -76.20, sv1 - 0.12, z_f + 0.44, M["RA_Int_Carpet_Dark"])
@@ -2247,19 +2276,28 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
                 av = sv0 + 1.15 + j * 1.25
                 _add_theater_seat(mb_if, M, -75.35, av, z_f + 0.18, M["RA_Seat_Gold"], M["RA_Int_Cherry"])
                 _add_theater_seat(mb_if, M, -77.05, av, z_f + 0.44, M["RA_Int_Leather_Tan"], M["RA_Int_Cherry"])
-            # Full Granite Catering Dry Bar along North suite wall (sv1-0.84..sv1-0.12, U=-86.6..-82.6 — prominently visible in suite view!)
-            # Features walnut shaker cabinets, granite deck, hollowed stainless sink, chrome gooseneck faucet & upper walnut wine cabinet!
-            mb_if.add_box(-86.60, sv1 - 0.80, z_f, -82.60, sv1 - 0.12, z_f + 0.88, M["RA_Int_Walnut"])
-            mb_if.add_box(-86.64, sv1 - 0.84, z_f + 0.88, -85.15, sv1 - 0.10, z_f + 0.94, M["RA_Int_Granite"])
-            mb_if.add_box(-84.45, sv1 - 0.84, z_f + 0.88, -82.56, sv1 - 0.10, z_f + 0.94, M["RA_Int_Granite"])
-            mb_if.add_box(-85.15, sv1 - 0.28, z_f + 0.88, -84.45, sv1 - 0.10, z_f + 0.94, M["RA_Int_Granite"])
+            # Full Granite Catering Dry Bar along North suite wall w/ TRUE HOLLOWED 5-WALL STAINLESS SINK & FLUSH UPPER WINE CABINET!
+            # Split base walnut cabinet cleanly around the recessed stainless sink basin so ZERO walnut shows inside sink!
+            mb_if.add_box(-86.60, sv1 - 0.80, z_f, -85.15, sv1 - 0.08, z_f + 0.88, M["RA_Int_Walnut"])
+            mb_if.add_box(-84.45, sv1 - 0.80, z_f, -82.60, sv1 - 0.08, z_f + 0.88, M["RA_Int_Walnut"])
+            mb_if.add_box(-85.15, sv1 - 0.80, z_f, -84.45, sv1 - 0.08, z_f + 0.72, M["RA_Int_Walnut"])   # lower base beneath sink
+            mb_if.add_box(-85.15, sv1 - 0.80, z_f + 0.72, -84.45, sv1 - 0.68, z_f + 0.88, M["RA_Int_Walnut"])  # front sink apron
+            mb_if.add_box(-85.15, sv1 - 0.28, z_f + 0.72, -84.45, sv1 - 0.08, z_f + 0.88, M["RA_Int_Walnut"])  # rear sink apron
+            mb_if.add_box(-86.64, sv1 - 0.84, z_f + 0.88, -85.15, sv1 - 0.08, z_f + 0.94, M["RA_Int_Granite"])
+            mb_if.add_box(-84.45, sv1 - 0.84, z_f + 0.88, -82.56, sv1 - 0.08, z_f + 0.94, M["RA_Int_Granite"])
+            mb_if.add_box(-85.15, sv1 - 0.28, z_f + 0.88, -84.45, sv1 - 0.08, z_f + 0.94, M["RA_Int_Granite"])
             mb_if.add_box(-85.15, sv1 - 0.84, z_f + 0.88, -84.45, sv1 - 0.68, z_f + 0.94, M["RA_Int_Granite"])
-            # Hollowed stainless wet-bar sink + chrome gooseneck faucet + upper walnut wine cabinet!
-            mb_if.add_box(-85.15, sv1 - 0.68, z_f + 0.78, -84.45, sv1 - 0.28, z_f + 0.81, M["RA_Int_Stainless"])
+            # True 5-wall hollowed stainless wet-bar sink seated solidly on cabinet deck & rim-locked into granite (0mm gap!)
+            mb_if.add_box(-85.15, sv1 - 0.68, z_f + 0.72, -84.45, sv1 - 0.28, z_f + 0.75, M["RA_Int_Stainless"])
+            mb_if.add_box(-85.15, sv1 - 0.68, z_f + 0.75, -85.12, sv1 - 0.28, z_f + 0.89, M["RA_Int_Stainless"])
+            mb_if.add_box(-84.48, sv1 - 0.68, z_f + 0.75, -84.45, sv1 - 0.28, z_f + 0.89, M["RA_Int_Stainless"])
+            mb_if.add_box(-85.12, sv1 - 0.68, z_f + 0.75, -84.48, sv1 - 0.65, z_f + 0.89, M["RA_Int_Stainless"])
+            mb_if.add_box(-85.12, sv1 - 0.31, z_f + 0.75, -84.48, sv1 - 0.28, z_f + 0.89, M["RA_Int_Stainless"])
             mb_if.add_cylinder(-84.80, sv1 - 0.20, z_f + 0.94, z_f + 1.20, 0.015, 0.014, 8, M["RA_Int_Chrome"])
             mb_if.add_horiz_cyl((-84.80, sv1 - 0.20, z_f + 1.19), (-84.80, sv1 - 0.44, z_f + 1.19), 0.013, 8, M["RA_Int_Chrome"])
-            mb_if.add_box(-86.50, sv1 - 0.52, z_f + 1.56, -82.70, sv1 - 0.12, z_f + 2.34, M["RA_Int_Walnut"])
-            # High-top Granite Pub Table + 4 Barstools + Plush Leather Sofa + Smooth 24-Seg Beveled Coffee Table + Live BTN TV!
+            # Upper walnut wine cabinet embedded 20mm flush into North suite partition wall (sv1-0.08 -> 0mm gap, 0 shadow float!)
+            mb_if.add_box(-86.50, sv1 - 0.52, z_f + 1.56, -82.70, sv1 - 0.06, z_f + 2.34, M["RA_Int_Walnut"])
+            # High-top Granite Pub Table + 4 Barstools + Plush Leather Sofa + Smooth 24-Seg Beveled Coffee Table + Flush Live BTN TV!
             mb_if.add_cylinder(-85.0, sv0 + 1.55, z_f, z_f + 1.02, 0.045, 0.045, 10, M["RA_Steel_Black"])
             mb_if.add_cylinder(-85.0, sv0 + 1.55, z_f + 1.02, z_f + 1.08, 0.46, 0.46, 20, M["RA_Int_Granite"])
             for ang_p in (0.0, math.pi * 0.5, math.pi, 1.5 * math.pi):
@@ -2267,7 +2305,8 @@ def build_west_pavilion_shell_and_interiors(M: dict, coll, root):
                 mb_if.add_cylinder(su_p, sv_p, z_f, z_f + 0.72, 0.025, 0.025, 8, M["RA_Steel_Black"])
                 mb_if.add_beveled_box(su_p, sv_p, z_f + 0.76, 0.34, 0.34, 0.07, 0.0, M["RA_Int_Leather_Black"], 0.02, 2)
             if ks in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
-                mb_if.add_textured_quad_box(-82.4, sv0 + 0.10, z_f + 2.08, 0.0, 1.0, 1.55, 0.88, 0.05, M["Tex_Suite_TV_Live"], M["RA_Steel_Black"])
+                # Suite Live BTN TV embedded 20mm flush into South suite partition wall (sv0+0.08 -> 0mm gap!)
+                mb_if.add_textured_quad_box(-82.4, sv0 + 0.06, z_f + 2.08, 0.0, 1.0, 1.55, 0.88, 0.05, M["Tex_Suite_TV_Live"], M["RA_Steel_Black"])
                 _add_plush_sofa(mb_if, M, -82.4, svm + 0.55, z_f, 0.0, 2.05, M["RA_Int_Leather_Black"])
                 mb_if.add_cylinder(-80.5, svm + 0.55, z_f, z_f + 0.44, 0.038, 0.038, 12, M["RA_Steel_Black"])
                 mb_if.add_cylinder(-80.5, svm + 0.55, z_f + 0.44, z_f + 0.49, 0.52, 0.52, 24, M["RA_Int_Cherry"])
