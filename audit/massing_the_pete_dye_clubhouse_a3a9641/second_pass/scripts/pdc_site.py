@@ -64,16 +64,46 @@ def _add_smooth_deciduous_tree(b, cu, cv, z0=0.0, scale=1.0, seed=1):
         )
 
 
-def _add_pine_tree(b, cu, cv, z0=0.0, scale=1.0):
-    """Full layered evergreen conifer matching the Ackerman-Allen 18th green backdrop (golf_complex_09.webp!)."""
+def _add_pine_tree(b, cu, cv, z0=0.0, scale=1.0, seed=50):
+    """Organic multi-branch evergreen pine/spruce tree w/ 24 drooping boughs & 144 fine needle-cluster sprigs (ZERO stacked cones!)."""
+    rng = random.Random(seed)
     sc = scale
-    b.cyl_uvz(cu, cv, z0 - 0.01, z0 + 1.4 * sc, 0.14 * sc, "Bark", segs=8, r_top=0.09 * sc)
-    tiers = 9
-    for i in range(tiers):
-        frac = i / (tiers - 1)
-        zt = z0 + (1.15 + frac * 5.3) * sc
-        rad = (2.10 * (1.0 - 0.78 * frac)) * sc
-        b.cyl_uvz(cu, cv, zt, zt + 0.92 * sc, rad, "PineDark" if i % 2 == 0 else "LeafA", segs=12, r_top=rad * 0.24, smooth=False)
+    h_tot = 7.4 * sc
+    b.cyl_uvz(cu, cv, z0 - 0.01, z0 + h_tot * 0.88, 0.14 * sc, "Bark", segs=8, r_top=0.035 * sc)
+    mats = ("PineDark", "LeafA", "PineDark", "LeafB")
+    # 6 vertical tiers of 4 radiating gently drooping evergreen boughs + dense needle-cluster sprigs!
+    for tier in range(6):
+        frac = tier / 5.0
+        zb = z0 + (1.45 + frac * 5.1) * sc
+        b_len = (2.10 * (1.0 - 0.68 * frac)) * sc
+        for arm in range(4):
+            ang = arm * (0.5 * math.pi) + tier * 0.55 + rng.uniform(-0.18, 0.18)
+            su = cu + math.cos(ang) * 0.08 * sc
+            sv = cv + math.sin(ang) * 0.08 * sc
+            tu = cu + math.cos(ang) * b_len
+            tv = cv + math.sin(ang) * b_len
+            zt = zb - 0.28 * sc * (1.0 - 0.5 * frac)
+            b.cyl_axis_uvz((su, sv, zb), (tu, tv, zt), 0.034 * sc * (1.0 - 0.45 * frac), "Bark", segs=6)
+            # 6 layered needle-cluster diamond sprigs hugging each bough!
+            for s in range(6):
+                sf = (s + 1) / 6.0
+                lu = cu + (tu - cu) * sf + rng.uniform(-0.26, 0.26) * sc
+                lv = cv + (tv - cv) * sf + rng.uniform(-0.26, 0.26) * sc
+                lz = zb + (zt - zb) * sf + rng.uniform(-0.14, 0.22) * sc
+                _add_leaf_diamond(
+                    b, lu, lv, lz,
+                    rng.uniform(0.24, 0.40) * sc * (1.0 - 0.35 * frac),
+                    rng.uniform(0.36, 0.58) * sc * (1.0 - 0.35 * frac),
+                    rng.uniform(0.12, 0.22) * sc,
+                    math.degrees(ang) + rng.uniform(-35, 35), rng.uniform(-22, 18),
+                    mats[(tier + arm + s) % 4],
+                )
+    # Soft feathery spire crown at top
+    for k in range(10):
+        a = rng.uniform(0, 2 * math.pi)
+        _add_leaf_diamond(b, cu + math.cos(a) * 0.22 * sc, cv + math.sin(a) * 0.22 * sc,
+                          z0 + (6.65 + k * 0.09) * sc, 0.18 * sc, 0.26 * sc, 0.14 * sc,
+                          math.degrees(a), rng.uniform(10, 40), "PineDark" if k % 2 == 0 else "LeafA")
 
 
 def _add_rose_shrub(b, cu, cv, z0=0.0, rx=0.68, ry=0.58, h=0.60, seed=1, flowers=True):
@@ -156,7 +186,7 @@ def build_exterior_site(b_site):
         _add_rose_shrub(b_site, -17.5 + idx * 1.65, 17.6, z0=-0.008, rx=0.52, ry=0.48, h=0.52, seed=80 + idx, flowers=(idx % 2 == 0))
 
     # 5. SW COURSE WALKOUT PATIO, SE LIMESTONE RETAINING TERRACE & GOLF CART PATHS (`exterior_37.webp` & `ces_web_07.jpg`!)
-    b_site.box_uvz(-18.5, 24.5, -15.6, -8.72, -0.020, 0.016, "ConcreteWalk")
+    b_site.box_uvz(-20.8, 24.5, -15.6, -8.76, -0.020, 0.016, "ConcreteWalk")
     # SE stepped limestone retaining wall & cart staging apron (`u in [+20.3..+31.0], v in [-14.0..+10.0]`)
     b_site.box_uvz(20.3, 28.5, -14.0, 8.95, -0.024, 0.012, "ConcreteWalk")
     b_site.box_uvz(24.5, 29.5, -14.2, -13.6, 0.02, 0.78, "Limestone")
@@ -188,8 +218,8 @@ def build_exterior_site(b_site):
             bpts.append((bcu + math.cos(a) * bru * r_mod, bcv + math.sin(a) * brv * r_mod))
         b_site.prism_uvz(bpts, -0.012, 0.010, "BunkerSand")
 
-    # 7. Exterior Pedestrian Lamp Posts & Lush Golf-Course Trees Framing Both Sides
-    for lu, lv in ((-21.5, 13.5), (21.5, 13.5), (-18.5, -14.8), (18.5, -14.8), (-29.8, 19.6)):
+    # 7. Exterior Pedestrian Lamp Posts (SW West pole shifted >4m clear of exterior egress stair landing!) & Organic Golf-Course Trees
+    for lu, lv in ((-21.5, 13.5), (21.5, 13.5), (-20.2, -15.1), (18.5, -14.8), (-29.8, 19.6)):
         b_site.cyl_uvz(lu, lv, 0.026, 4.35, 0.062, "BronzeFrame", segs=10, r_top=0.045)
         b_site.cyl_uvz(lu, lv, 4.36, 4.60, 0.10, "LightWarm", segs=10)
         b_site.cyl_uvz(lu, lv, 4.61, 4.68, 0.14, "BronzeFrame", segs=10)
@@ -200,8 +230,8 @@ def build_exterior_site(b_site):
         (35.0, 7.5, 1.00, 14), (-34.0, -33.0, 1.15, 15), (32.0, -33.0, 1.10, 16),
     ):
         _add_smooth_deciduous_tree(b_site, tu, tv, z0=0.0, scale=sc, seed=sd)
-    for pu, pv, sc in ((-28.0, -33.0, 1.15), (26.5, -34.0, 1.20), (-36.5, -8.0, 1.05), (36.5, -6.0, 1.10)):
-        _add_pine_tree(b_site, pu, pv, z0=0.0, scale=sc)
+    for idx_p, (pu, pv, sc) in enumerate(((-28.0, -33.0, 1.15), (26.5, -34.0, 1.20), (-36.5, -8.0, 1.05), (36.5, -6.0, 1.10))):
+        _add_pine_tree(b_site, pu, pv, z0=0.0, scale=sc, seed=50 + idx_p)
     # Foundation shrubs along NE Entry & SW Course facades (strictly clear of walkways & doors!)
     for idx, su in enumerate((-18.2, -16.8, -11.8, -6.5, 6.5, 11.8, 17.5)):
         _add_rose_shrub(b_site, su, 9.65, z0=0.018, rx=0.58, ry=0.45, h=0.54, seed=200 + idx, flowers=(idx % 2 == 0))

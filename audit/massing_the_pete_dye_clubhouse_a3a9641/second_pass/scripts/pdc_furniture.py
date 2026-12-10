@@ -137,13 +137,50 @@ def add_host_podium(b, cu, cv, z0, yaw_deg=0.0):
         b.cyl_uvz(ru, rv, z0 + 0.02, z0 + 0.73, 0.022, "SteelDark", segs=8)
     b.rot_box_uvz(cu, cv, z0 + 0.748, z0 + 0.772, 0.58, 1.34, yaw_deg, "LightAmber")
     b.rot_box_uvz(cu, cv, z0 + 0.780, z0 + 1.08, 0.60, 1.38, yaw_deg, "BrassGold", mat_top="WalnutDark")
-    # Decorative brass armillary sphere & white floral bouquet vase on top!
-    su, sv = _ruv(cu, cv, 0.0, -0.32, yaw_deg)
-    b.cyl_uvz(su, sv, z0 + 1.088, z0 + 1.18, 0.022, "BrassGold", segs=8)
-    b.sphere_uvz(su, sv, z0 + 1.29, 0.11, 0.11, 0.11, "BrassGold", subdivs=2, smooth=True)
+    # Sculpted OPEN 3-Ring Crossed Brass Armillary Sphere & Glass Vase w/ Multi-Leaf Greenery + White Roses (`ktgy_bhp_09.jpg`!)
+    su, sv = _ruv(cu, cv, 0.0, -0.34, yaw_deg)
+    b.cyl_uvz(su, sv, z0 + 1.088, z0 + 1.115, 0.075, "BrassGold", segs=14)
+    b.cyl_uvz(su, sv, z0 + 1.122, z0 + 1.185, 0.016, "BrassGold", segs=8)
+    zc_arm, r_arm = z0 + 1.32, 0.125
+    n_h = 16
+    for ring_mode in (0, 1, 2):
+        for i in range(n_h):
+            a0 = 2.0 * math.pi * i / n_h
+            a1 = 2.0 * math.pi * (i + 1) / n_h
+            if ring_mode == 0:    # Horizontal equatorial brass hoop
+                p0 = (*_ruv(su, sv, math.cos(a0) * r_arm, math.sin(a0) * r_arm, yaw_deg), zc_arm)
+                p1 = (*_ruv(su, sv, math.cos(a1) * r_arm, math.sin(a1) * r_arm, yaw_deg), zc_arm)
+            elif ring_mode == 1:  # Vertical meridian brass hoop 1
+                p0 = (*_ruv(su, sv, math.cos(a0) * r_arm, 0.0, yaw_deg), zc_arm + math.sin(a0) * r_arm)
+                p1 = (*_ruv(su, sv, math.cos(a1) * r_arm, 0.0, yaw_deg), zc_arm + math.sin(a1) * r_arm)
+            else:                 # Vertical meridian brass hoop 2 (90° crossed!)
+                p0 = (*_ruv(su, sv, 0.0, math.cos(a0) * r_arm, yaw_deg), zc_arm + math.sin(a0) * r_arm)
+                p1 = (*_ruv(su, sv, 0.0, math.cos(a1) * r_arm, yaw_deg), zc_arm + math.sin(a1) * r_arm)
+            b.cyl_axis_uvz(p0, p1, 0.006, "BrassGold", segs=6)
+    # Diagonal polar axis arrow piercing the armillary sphere
+    pa0 = (*_ruv(su, sv, -0.10, -0.08, yaw_deg), zc_arm - 0.12)
+    pa1 = (*_ruv(su, sv, 0.10, 0.08, yaw_deg), zc_arm + 0.12)
+    b.cyl_axis_uvz(pa0, pa1, 0.005, "BrassGold", segs=6)
+    # Sculpted dark-glass cylinder vase w/ organic multi-leaf emerald foliage sprigs & white rose blossoms!
+    from pdc_site import _add_leaf_diamond
+    import random as _rnd
     vu, vv = _ruv(cu, cv, 0.0, 0.36, yaw_deg)
-    b.cyl_uvz(vu, vv, z0 + 1.088, z0 + 1.28, 0.048, "Chrome", segs=10)
-    b.sphere_uvz(vu, vv, z0 + 1.38, 0.14, 0.14, 0.12, "FlowerWhite", subdivs=2, smooth=True)
+    b.cyl_uvz(vu, vv, z0 + 1.088, z0 + 1.29, 0.062, "BottleClear", segs=14, r_top=0.052, smooth=True)
+    b.cyl_uvz(vu, vv, z0 + 1.095, z0 + 1.28, 0.048, "LeafA", segs=10)
+    rng_v = _rnd.Random(901)
+    for k_l in range(18):
+        ang = k_l * (2.0 * math.pi / 18.0) + rng_v.uniform(-0.2, 0.2)
+        rr = rng_v.uniform(0.03, 0.14)
+        lz = z0 + rng_v.uniform(1.31, 1.47)
+        _add_leaf_diamond(b, vu + math.cos(ang) * rr, vv + math.sin(ang) * rr, lz,
+                          0.032, 0.058, 0.018, math.degrees(ang), rng_v.uniform(-35, 35),
+                          ("LeafA", "LeafB", "PineDark")[k_l % 3])
+    for k_f in range(9):
+        ang = k_f * (2.0 * math.pi / 9.0) + rng_v.uniform(-0.15, 0.15)
+        rr = rng_v.uniform(0.02, 0.11)
+        lz = z0 + rng_v.uniform(1.36, 1.49)
+        _add_leaf_diamond(b, vu + math.cos(ang) * rr, vv + math.sin(ang) * rr, lz,
+                          0.032, 0.034, 0.022, math.degrees(ang), rng_v.uniform(-20, 20), "FlowerWhite")
 
 
 def add_wall_sconce(b, cu, cv, z_mid, face_dir="v_neg"):
@@ -264,23 +301,30 @@ def add_tufted_banquette_booth(b, cu, cv, z0, length=2.60, depth=0.84, double_si
 
 
 def add_plush_club_sofa(b, cu, cv, z0, yaw_deg=0.0, length=2.10, mat="NavyVelvet"):
-    """Plush beveled/rounded 3-seat clubhouse lounge sofa w/ tapered walnut legs & bolster arms (0/0 SAT!)."""
+    """Tailored luxury 3-seat clubhouse lounge sofa w/ tapered walnut legs & sculpted beveled rectangular cushions (ZERO sphere balls!)."""
     hl = length * 0.5
     for du in (-0.34, 0.34):
         for dv in (-hl + 0.14, hl - 0.14):
             lu, lv = _ruv(cu, cv, du, dv, yaw_deg)
-            b.cyl_uvz(lu, lv, z0 + 0.010, z0 + 0.16, 0.028, "WalnutDark", segs=8)
-    b.rot_box_uvz(cu, cv, z0 + 0.168, z0 + 0.34, 0.80, length - 0.08, yaw_deg, mat)
-    # 3 plush rounded seat cushions & back pillows
+            b.cyl_uvz(lu, lv, z0 + 0.010, z0 + 0.155, 0.026, "WalnutDark", segs=8)
+    # Upholstered lower deck frame & full-width tailored rear back frame
+    b.rot_box_uvz(cu, cv, z0 + 0.163, z0 + 0.32, 0.80, length - 0.04, yaw_deg, mat)
+    bu_f, bv_f = _ruv(cu, cv, -0.33, 0.0, yaw_deg)
+    b.rot_box_uvz(bu_f, bv_f, z0 + 0.328, z0 + 0.84, 0.14, length - 0.04, yaw_deg, mat)
+    # 3 tailored stepped/beveled rectangular seat cushions & rectangular backrest cushions (0/0 SAT!)
     cw = (length - 0.36) / 3.0
     for k in (-1, 0, 1):
         yc = k * cw
-        su, sv = _ruv(cu, cv, 0.05, yc, yaw_deg)
-        b.sphere_uvz(su, sv, z0 + 0.42, 0.34, cw * 0.48, 0.095, mat, subdivs=2, smooth=True, yaw_deg=yaw_deg)
-        bu, bv = _ruv(cu, cv, -0.26, yc, yaw_deg)
-        b.sphere_uvz(bu, bv, z0 + 0.68, 0.14, cw * 0.46, 0.24, mat, subdivs=2, smooth=True, yaw_deg=yaw_deg)
-    # Rounded bolster armrests
+        su, sv = _ruv(cu, cv, 0.07, yc, yaw_deg)
+        b.rot_box_uvz(su, sv, z0 + 0.328, z0 + 0.455, 0.58, cw - 0.025, yaw_deg, mat)
+        b.rot_box_uvz(su, sv, z0 + 0.463, z0 + 0.495, 0.52, cw - 0.065, yaw_deg, mat)
+        ru, rv = _ruv(cu, cv, -0.17, yc, yaw_deg)
+        b.rot_box_uvz(ru, rv, z0 + 0.503, z0 + 0.825, 0.14, cw - 0.032, yaw_deg, mat)
+        b.rot_box_uvz(ru, rv, z0 + 0.833, z0 + 0.865, 0.10, cw - 0.075, yaw_deg, mat)
+    # Clean tailored rectangular armrests strictly clear of rear back frame!
     for side in (-1.0, 1.0):
-        a0 = _ruv(cu, cv, -0.32, side * (hl - 0.10), yaw_deg)
-        a1 = _ruv(cu, cv, 0.32, side * (hl - 0.10), yaw_deg)
-        b.cyl_axis_uvz((*a0, z0 + 0.54), (*a1, z0 + 0.54), 0.10, mat, segs=12)
+        au, av = _ruv(cu, cv, 0.07, side * (hl - 0.09), yaw_deg)
+        b.rot_box_uvz(au, av, z0 + 0.328, z0 + 0.62, 0.62, 0.14, yaw_deg, mat)
+        a0 = _ruv(cu, cv, -0.23, side * (hl - 0.09), yaw_deg)
+        a1 = _ruv(cu, cv, 0.37, side * (hl - 0.09), yaw_deg)
+        b.cyl_axis_uvz((*a0, z0 + 0.635), (*a1, z0 + 0.635), 0.064, mat, segs=10)

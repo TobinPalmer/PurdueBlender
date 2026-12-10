@@ -60,9 +60,9 @@ def _fieldstone_indiana(name):
     br.inputs["Row Height"].default_value = 0.24
     br.inputs["Mortar Size"].default_value = 0.018
     br.inputs["Mortar Smooth"].default_value = 0.28
-    br.inputs["Color1"].default_value = (0.56, 0.44, 0.27, 1.0)
-    br.inputs["Color2"].default_value = (0.34, 0.26, 0.16, 1.0)
-    br.inputs["Mortar"].default_value = (0.54, 0.50, 0.43, 1.0)
+    br.inputs["Color1"].default_value = (0.68, 0.50, 0.27, 1.0)
+    br.inputs["Color2"].default_value = (0.45, 0.31, 0.15, 1.0)
+    br.inputs["Mortar"].default_value = (0.60, 0.53, 0.42, 1.0)
     ns = nt.nodes.new("ShaderNodeTexNoise")
     ns.inputs["Scale"].default_value = 9.0
     ns.inputs["Detail"].default_value = 8.0
@@ -398,6 +398,8 @@ def build_materials() -> dict:
         "TexWineCellar": _tex_mat("PDC_Tex_WineCellar", "tex_pdc_wine_cellar.png", rough=0.25, emit_str=0.48),
         "TexProShopSign": _tex_mat("PDC_Tex_ProShopSign", "tex_pdc_proshop_sign.png", rough=0.30, emit_str=0.25),
         "TexCourseMap": _tex_mat("PDC_Tex_CourseMap", "tex_pdc_course_map.png", rough=0.35),
+        "TexArtBoilerGolf": _tex_mat("PDC_Tex_ArtBoilerGolf", "tex_pdc_art_boiler_golf.png", rough=0.32),
+        "TexArtPeteQuote": _tex_mat("PDC_Tex_ArtPeteQuote", "tex_pdc_art_pete_quote.png", rough=0.35),
         "TexTV": _tex_mat("PDC_Tex_TV", "tex_pdc_tv_leaderboard.png", rough=0.18, emit_str=1.30),
         "TexExitSign": _tex_mat("PDC_Tex_ExitSign", "tex_pdc_exit_sign.png", rough=0.22, emit_str=1.80),
     }

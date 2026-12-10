@@ -65,27 +65,39 @@ def _add_cathedral_gable_wall(b, v_front, sign_v, z_ridge_peak, is_entry=True):
     va, vb = (v_front - WALL_T, v_front) if sign_v > 0 else (v_front, v_front + WALL_T)
     vg = v_front - sign_v * 0.14
     kw = {"mat_pos_v": "Fieldstone", "mat_neg_v": "WalnutDark"} if sign_v > 0 else {"mat_neg_v": "Fieldstone", "mat_pos_v": "WalnutDark"}
-    # 1. Left & right return side cheeks (v between main wall & v_front) with tall side windows!
-    vc0, vc1 = (v_back + 0.012, v_front - WALL_T - 0.012) if sign_v > 0 else (v_front + WALL_T + 0.012, v_back - 0.012)
+    # 1. Left & right return side cheeks (v between main wall & v_front) with tall side windows / flush 2F terrace French door!
+    vc0, vc1 = (v_back + 0.008, v_front - WALL_T - 0.008) if sign_v > 0 else (v_front + WALL_T + 0.008, v_back - 0.008)
     for su in (-1.0, 1.0):
         ua, ub = (su * half_w - WALL_T, su * half_w) if su > 0 else (su * half_w, su * half_w + WALL_T)
         if abs(vc1 - vc0) > 1.2:
-            # F1 & F2 side cheek masonry piers + open side glass pane
             vm = 0.5 * (vc0 + vc1)
             hw_win = min(0.72, abs(vc1 - vc0) * 0.34)
+            is_terrace_door = (sign_v < 0 and su < 0)
             b.box_uvz(ua, ub, vc0, vm - hw_win - 0.008, 0.01, Z_EAVE - 0.01, "Fieldstone")
             b.box_uvz(ua, ub, vm + hw_win + 0.008, vc1, 0.01, Z_EAVE - 0.01, "Fieldstone")
             b.box_uvz(ua, ub, vm - hw_win, vm + hw_win, 0.01, 0.72, "Fieldstone")
-            b.box_uvz(ua, ub, vm - hw_win, vm + hw_win, 3.25, 4.95, "Limestone")
+            z_f2_sill = 4.43 if is_terrace_door else 4.95
+            b.box_uvz(ua, ub, vm - hw_win, vm + hw_win, 3.25, z_f2_sill - 0.01, "Limestone")
             b.box_uvz(ua, ub, vm - hw_win, vm + hw_win, 7.65, Z_EAVE - 0.01, "Fieldstone")
             ux_g = 0.5 * (ua + ub)
-            for zga, zgb in ((0.76, 3.20), (4.99, 7.60)):
-                if su > 0:
-                    b.quad_uvz((ux_g, vm - hw_win + 0.04, zga), (ux_g, vm + hw_win - 0.04, zga),
-                               (ux_g, vm + hw_win - 0.04, zgb), (ux_g, vm - hw_win + 0.04, zgb), "GlassArch")
+            for zga, zgb in ((0.76, 3.20), (z_f2_sill + 0.05, 7.60)):
+                # Perimeter dark-bronze frame around side window / flush 2F terrace French door!
+                b.box_uvz(ua + 0.04, ub - 0.04, vm - hw_win + 0.004, vm - hw_win + 0.054, zga - 0.03, zgb + 0.03, "BronzeFrame")
+                b.box_uvz(ua + 0.04, ub - 0.04, vm + hw_win - 0.054, vm + hw_win - 0.004, zga - 0.03, zgb + 0.03, "BronzeFrame")
+                b.box_uvz(ua + 0.04, ub - 0.04, vm - hw_win + 0.062, vm + hw_win - 0.062, zga - 0.03, zga + 0.02, "BronzeFrame")
+                b.box_uvz(ua + 0.04, ub - 0.04, vm - hw_win + 0.062, vm + hw_win - 0.062, zgb - 0.02, zgb + 0.03, "BronzeFrame")
+                if is_terrace_door and zga > 4.0:
+                    b.box_uvz(ua + 0.05, ub - 0.05, vm - 0.022, vm + 0.022, zga + 0.028, zgb - 0.028, "BronzeFrame")
+                    b.box_uvz(ua - 0.04, ua - 0.01, vm - 0.14, vm - 0.10, zga + 0.88, zga + 1.24, "Stainless")
+                    b.box_uvz(ua - 0.04, ua - 0.01, vm + 0.10, vm + 0.14, zga + 0.88, zga + 1.24, "Stainless")
+                    for ga, gb in ((vm - hw_win + 0.062, vm - 0.030), (vm + 0.030, vm + hw_win - 0.062)):
+                        b.quad_uvz((ux_g, gb, zga + 0.028), (ux_g, ga, zga + 0.028), (ux_g, ga, zgb - 0.028), (ux_g, gb, zgb - 0.028), "GlassArch")
+                elif su > 0:
+                    b.quad_uvz((ux_g, vm - hw_win + 0.062, zga + 0.028), (ux_g, vm + hw_win - 0.062, zga + 0.028),
+                               (ux_g, vm + hw_win - 0.062, zgb - 0.028), (ux_g, vm - hw_win + 0.062, zgb - 0.028), "GlassArch")
                 else:
-                    b.quad_uvz((ux_g, vm + hw_win - 0.04, zga), (ux_g, vm - hw_win + 0.04, zga),
-                               (ux_g, vm - hw_win + 0.04, zgb), (ux_g, vm + hw_win - 0.04, zgb), "GlassArch")
+                    b.quad_uvz((ux_g, vm + hw_win - 0.062, zga + 0.028), (ux_g, vm - hw_win + 0.062, zga + 0.028),
+                               (ux_g, vm - hw_win + 0.062, zgb - 0.028), (ux_g, vm + hw_win - 0.062, zgb - 0.028), "GlassArch")
         else:
             b.box_uvz(ua, ub, vc0, vc1, 0.01, Z_EAVE - 0.01, "Fieldstone")
 
@@ -235,18 +247,24 @@ def _add_end_gable_wall(b, sign_u):
     ua, ub = (u_in, u_ext) if sign_u > 0 else (u_ext, u_in)
     kw_ls = {"mat_pos_u": "Limestone", "mat_neg_u": "WalnutDark"} if sign_u > 0 else {"mat_neg_u": "Limestone", "mat_pos_u": "WalnutDark"}
     kw_fs = {"mat_pos_u": "Fieldstone", "mat_neg_u": "WalnutDark"} if sign_u > 0 else {"mat_neg_u": "Fieldstone", "mat_pos_u": "WalnutDark"}
-    # Smooth pale Indiana limestone outer wings (v in [-HALF_V..-4.1] and [+4.1..+HALF_V])
-    # On SE gable (+u), add a wide 2F Boilerhouse Prime Dining window at v in [-7.2..-4.4]!
+    # Smooth pale Indiana limestone outer wings + full perimeter bronze frames & mullions on BOTH SE & NW 2F end-gable windows!
     if sign_u > 0:
         b.box_uvz(ua, ub, -HALF_V + 0.01, -4.12, 0.01, Z_F2 + 0.45, "Limestone", **kw_ls)
         b.box_uvz(ua, ub, -HALF_V + 0.01, -7.22, Z_F2 + 0.46, Z_EAVE - 0.01, "Limestone", **kw_ls)
         b.box_uvz(ua, ub, -4.38, -4.12, Z_F2 + 0.46, Z_EAVE - 0.01, "Limestone", **kw_ls)
         b.box_uvz(ua, ub, -7.20, -4.40, Z_EAVE - 0.65, Z_EAVE - 0.01, "Limestone", **kw_ls)
-        # 2-pane bronze window on SE end gable
         ug = u_ext - 0.14
-        b.box_uvz(ua + 0.06, ub - 0.06, -5.83, -5.77, Z_F2 + 0.48, Z_EAVE - 0.68, "BronzeFrame")
-        for ga, gb in ((-7.16, -5.85), (-5.75, -4.44)):
-            b.quad_uvz((ug, ga, Z_F2 + 0.48), (ug, gb, Z_F2 + 0.48), (ug, gb, Z_EAVE - 0.68), (ug, ga, Z_EAVE - 0.68), "GlassArch")
+        zwa, zwb = Z_F2 + 0.46, Z_EAVE - 0.66
+        ztm = 0.5 * (zwa + zwb) + 0.35
+        b.box_uvz(ua + 0.05, ub - 0.05, -7.20, -7.12, zwa + 0.006, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, -4.48, -4.40, zwa + 0.006, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, -7.11, -4.49, zwa + 0.006, zwa + 0.075, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, -7.11, -4.49, zwb - 0.075, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, -7.11, -4.49, ztm - 0.024, ztm + 0.024, "BronzeFrame")
+        for za, zb in ((zwa + 0.084, ztm - 0.032), (ztm + 0.032, zwb - 0.084)):
+            b.box_uvz(ua + 0.05, ub - 0.05, -5.83, -5.77, za, zb, "BronzeFrame")
+            for ga, gb in ((-7.11, -5.84), (-5.76, -4.49)):
+                b.quad_uvz((ug, ga, za), (ug, gb, za), (ug, gb, zb), (ug, ga, zb), "GlassArch")
         b.box_uvz(ua, ub, 4.12, HALF_V - 0.01, 0.01, Z_EAVE - 0.01, "Limestone", **kw_ls)
     else:
         b.box_uvz(ua, ub, -HALF_V + 0.01, -4.12, 0.01, Z_EAVE - 0.01, "Limestone", **kw_ls)
@@ -255,9 +273,32 @@ def _add_end_gable_wall(b, sign_u):
         b.box_uvz(ua, ub, 6.80, HALF_V - 0.01, Z_F2 + 0.56, Z_EAVE - 0.01, "Limestone", **kw_ls)
         b.box_uvz(ua, ub, 5.12, 6.78, Z_EAVE - 0.72, Z_EAVE - 0.01, "Limestone", **kw_ls)
         ug = u_ext + 0.14
-        b.quad_uvz((ug, 6.74, Z_F2 + 0.58), (ug, 5.16, Z_F2 + 0.58), (ug, 5.16, Z_EAVE - 0.74), (ug, 6.74, Z_EAVE - 0.74), "GlassArch")
-    # Center Fieldstone tower wall (`v in [-4.10..+4.10]`, `Z = 0.01..Z_EAVE`) w/ covered 1F door canopy!
-    b.box_uvz(ua, ub, -4.10, 4.10, 0.01, Z_EAVE - 0.01, "Fieldstone", **kw_fs)
+        zwa, zwb = Z_F2 + 0.56, Z_EAVE - 0.73
+        ztm = 0.5 * (zwa + zwb) + 0.30
+        b.box_uvz(ua + 0.05, ub - 0.05, 5.12, 5.20, zwa + 0.006, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, 6.70, 6.78, zwa + 0.006, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, 5.21, 6.69, zwa + 0.006, zwa + 0.075, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, 5.21, 6.69, zwb - 0.075, zwb - 0.006, "BronzeFrame")
+        b.box_uvz(ua + 0.05, ub - 0.05, 5.21, 6.69, ztm - 0.024, ztm + 0.024, "BronzeFrame")
+        for za, zb in ((zwa + 0.084, ztm - 0.032), (ztm + 0.032, zwb - 0.084)):
+            b.box_uvz(ua + 0.05, ub - 0.05, 5.92, 5.98, za, zb, "BronzeFrame")
+            for ga, gb in ((5.21, 5.91), (5.99, 6.69)):
+                b.quad_uvz((ug, gb, za), (ug, ga, za), (ug, ga, zb), (ug, gb, zb), "GlassArch")
+    # Center Fieldstone tower wall (`v in [-4.10..+4.10]`) split around RECESSED DARK-BRONZE SERVICE/EGRESS DOUBLE DOORS under canopy!
+    b.box_uvz(ua, ub, -4.10, -1.36, 0.01, Z_EAVE - 0.01, "Fieldstone", **kw_fs)
+    b.box_uvz(ua, ub, 0.56, 4.10, 0.01, Z_EAVE - 0.01, "Fieldstone", **kw_fs)
+    b.box_uvz(ua, ub, -1.34, 0.54, 2.58, Z_EAVE - 0.01, "Fieldstone", **kw_fs)
+    # Recessed dark-bronze service/egress doorway frame, twin flush steel door leaves & stainless handles (`v in [-1.34..+0.54]`)!
+    b.box_uvz(ua + 0.04, ub - 0.04, -1.34, -1.26, 0.02, 2.57, "BronzeFrame")
+    b.box_uvz(ua + 0.04, ub - 0.04, 0.46, 0.54, 0.02, 2.57, "BronzeFrame")
+    b.box_uvz(ua + 0.04, ub - 0.04, -1.25, 0.45, 2.49, 2.57, "BronzeFrame")
+    b.box_uvz(ua + 0.04, ub - 0.04, -0.43, -0.37, 0.02, 2.48, "BronzeFrame")
+    ud0, ud1 = (ua + 0.06, ua + 0.22) if sign_u > 0 else (ub - 0.22, ub - 0.06)
+    b.box_uvz(ud0, ud1, -1.25, -0.44, 0.02, 2.48, "BlackMetal", mat_neg_u="WalnutDark" if sign_u > 0 else "BlackMetal", mat_pos_u="BlackMetal" if sign_u > 0 else "WalnutDark")
+    b.box_uvz(ud0, ud1, -0.36, 0.45, 0.02, 2.48, "BlackMetal", mat_neg_u="WalnutDark" if sign_u > 0 else "BlackMetal", mat_pos_u="BlackMetal" if sign_u > 0 else "WalnutDark")
+    uh0, uh1 = (ud1 + 0.01, ud1 + 0.06) if sign_u > 0 else (ud0 - 0.06, ud0 - 0.01)
+    b.box_uvz(uh0, uh1, -0.56, -0.50, 0.96, 1.24, "Stainless")
+    b.box_uvz(uh0, uh1, -0.30, -0.24, 0.96, 1.24, "Stainless")
     b.box_uvz(u_ext + (0.01 if sign_u > 0 else -0.95), u_ext + (0.95 if sign_u > 0 else -0.01), -1.6, 0.8, 2.75, 2.95, "BlackMetal")
     # Steep End Gable Triangle (`Z = Z_EAVE..Z_RIDGE`) — tucked cleanly under roof thickness (zero eave pokes!)
     for sv in (-1.0, 1.0):
@@ -320,37 +361,53 @@ def _add_elevated_2f_terrace(b):
         for kz in range(6):
             zc = 4.58 + kz * 0.15
             b.cyl_axis_uvz((u_rail, -14.26, zc), (u_rail, v_end, zc), 0.006, "Chrome", segs=6)
-    # 5 Dark Patio Dining Tables + Slatted Backrest Chairs + 3 White Market Umbrellas on 2F Terrace (`ces_web_08.jpg`!)
+    # 5 Dark Patio Dining Tables + Articulated Open-Slatted Chairs + 3 White Market Umbrellas (idx 1, 2, 4 -> clear 04_ext!)
     for idx, tu in enumerate((-10.4, -7.2, -3.8, -0.2, 3.0)):
         tv = -12.55
         b.box_uvz(tu - 0.56, tu + 0.56, tv - 0.56, tv + 0.56, 5.14, 5.18, "SteelDark")
         b.cyl_uvz(tu, tv, 4.43, 5.13, 0.045, "SteelDark", segs=8)
         for du, dv in ((-0.78, 0.0), (0.78, 0.0), (0.0, -0.78), (0.0, 0.78)):
             cu_c, cv_c = tu + du, tv + dv
-            b.box_uvz(cu_c - 0.22, cu_c + 0.22, cv_c - 0.22, cv_c + 0.22, 4.84, 4.89, "BronzeFrame")
+            # Open-frame patio chair w/ slim seat cushion (strictly clear of backrest stiles!), twin stiles & 3 backrest slats!
+            b.box_uvz(cu_c - 0.21, cu_c + 0.21, cv_c - 0.21, cv_c + 0.21, 4.84, 4.88, "BronzeFrame")
+            b.box_uvz(cu_c - 0.16, cu_c + 0.16, cv_c - 0.16, cv_c + 0.16, 4.888, 4.925, "CharcoalVelvet")
             for lx in (-0.18, 0.18):
                 for ly in (-0.18, 0.18):
-                    b.cyl_uvz(cu_c + lx, cv_c + ly, 4.43, 4.83, 0.016, "BronzeFrame", segs=6)
-            # Sleek patio chair backrest facing the table!
+                    b.cyl_uvz(cu_c + lx, cv_c + ly, 4.43, 4.83, 0.014, "BronzeFrame", segs=6)
             if abs(du) > 0.1:
-                bx = cu_c + (0.20 if du > 0 else -0.20)
-                b.box_uvz(bx - 0.02, bx + 0.02, cv_c - 0.21, cv_c + 0.21, 4.90, 5.34, "BronzeFrame")
+                bx = cu_c + (0.19 if du > 0 else -0.19)
+                for sy in (-0.18, 0.18):
+                    b.cyl_uvz(bx, cv_c + sy, 4.89, 5.34, 0.013, "BronzeFrame", segs=6)
+                for zs in (5.00, 5.14, 5.28):
+                    b.box_uvz(bx - 0.014, bx + 0.014, cv_c - 0.16, cv_c + 0.16, zs, zs + 0.045, "BronzeFrame")
             else:
-                by = cv_c + (0.20 if dv > 0 else -0.20)
-                b.box_uvz(cu_c - 0.21, cu_c + 0.21, by - 0.02, by + 0.02, 4.90, 5.34, "BronzeFrame")
-        if idx in (0, 2, 4):
+                by = cv_c + (0.19 if dv > 0 else -0.19)
+                for sx in (-0.18, 0.18):
+                    b.cyl_uvz(cu_c + sx, by, 4.89, 5.34, 0.013, "BronzeFrame", segs=6)
+                for zs in (5.00, 5.14, 5.28):
+                    b.box_uvz(cu_c - 0.16, cu_c + 0.16, by - 0.014, by + 0.014, zs, zs + 0.045, "BronzeFrame")
+        if idx in (1, 2, 4):
             b.cyl_uvz(tu, tv, 5.19, 6.72, 0.025, "Stainless", segs=8)
             b.cyl_uvz(tu, tv, 6.42, 6.82, 1.38, "UmbrellaCream", segs=12, r_top=0.06)
-    # Exterior Covered Dark-Steel Egress Stair descending West from 2F Terrace (`u=[-16.2..-12.6]`, `ces_web_08.jpg`!)
+    # Exterior Dark-Steel Egress Stair descending West from 2F Terrace w/ twin sloped stringers, stanchions & cable rails!
     n_st = 14
     for i in range(n_st):
         su = -12.68 - i * 0.25
         sz = 4.22 - (i + 1) * (4.18 / n_st)
-        b.box_uvz(su - 0.22, su, -11.85, -10.65, sz, sz + 0.06, "SteelDark")
-    b.cyl_axis_uvz((-12.62, -11.82, 5.20), (-16.15, -11.82, 1.05), 0.028, "BronzeFrame", segs=8)
-    b.cyl_axis_uvz((-12.62, -10.68, 5.20), (-16.15, -10.68, 1.05), 0.028, "BronzeFrame", segs=8)
-    b.cyl_uvz(-16.15, -11.82, 0.028, 1.04, 0.032, "BronzeFrame", segs=8)
-    b.cyl_uvz(-16.15, -10.68, 0.028, 1.04, 0.032, "BronzeFrame", segs=8)
+        b.box_uvz(su - 0.22, su, -11.82, -10.68, sz, sz + 0.06, "SteelDark")
+    for sv_e in (-11.86, -10.64):
+        # Twin sloped dark-steel side stringers + handrails + stanchions + 4 stainless cable rails!
+        b.cyl_axis_uvz((-12.60, sv_e, 4.18), (-16.18, sv_e, 0.08), 0.055, "SteelDark", segs=8)
+        b.cyl_axis_uvz((-12.54, sv_e, 5.50), (-16.18, sv_e, 1.06), 0.026, "BronzeFrame", segs=8)
+        for pk in range(5):
+            frac = pk / 4.0
+            pu = -12.62 + frac * (-16.16 - (-12.62))
+            pz0 = 4.24 + frac * (0.04 - 4.24)
+            pz1 = 5.46 + frac * (1.04 - 5.46)
+            b.cyl_uvz(pu, sv_e, pz0, pz1, 0.020, "BronzeFrame", segs=8)
+        for ck in range(4):
+            off_z = 0.26 + ck * 0.20
+            b.cyl_axis_uvz((-12.60, sv_e, 4.24 + off_z), (-16.16, sv_e, 0.06 + off_z), 0.005, "Chrome", segs=6)
 
 
 def build_exterior_shell(b_shell):
