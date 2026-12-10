@@ -1,0 +1,122 @@
+{
+  "building_id": "massing_house_301841254_29ab02d",
+  "building_name": "Beta Sigma Psi Fraternity — Beta Chapter",
+  "rank": 90,
+  "revision": "r02",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T20:26:00Z",
+  "asset_path": "modular/buildings/massing_house_301841254_29ab02d.blend",
+  "asset_sha256": "af5905ede680c6be19d47f409efb018ef40fef88cc8c4979f0555f0579449f07",
+  "score": 9.8,
+  "exterior_score": 10.0,
+  "interior_score": 9.8,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 10.0,
+    "materials_and_color_fidelity": 10.0,
+    "fenestration_and_architectural_detail": 10.0,
+    "roof_and_mechanical_accuracy": 10.0,
+    "site_context_and_signage": 10.0,
+    "interior_spatial_program_and_layout": 10.0,
+    "interior_materials_lighting_and_furnishings": 9.6,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 9.8,
+    "accepted": false,
+    "spaces_verified": [
+      "L1 Grand Foyer & Staircase (int_01, int_02)",
+      "L1 Formal Great Room & Upright Piano (int_03, int_04)",
+      "L1 Formal Chapter Dining Hall (int_05)",
+      "L1 Commercial Fraternity Kitchen (int_06)",
+      "L1 ADA Guest Restroom (int_07)",
+      "L2 Study Library (int_08)",
+      "L2 SW Brother Bedroom (int_09)",
+      "L2 Central Hallway & Stairwells (int_10)",
+      "L2 Brothers' Bathroom (int_11)",
+      "L3 Chapter Meeting Room & Rec Lounge (int_12)",
+      "L1, L2 & L3 Plan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "FAIL",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "resolved_from_r01": [
+    "EXT-R1-1: Back-face ΒΣΨ flag reads forward left-to-right with Luther Rose on hoist; South projecting brick bay capped with white cornice and pitched hipped shingle rooflet; North blue service door framed with white casing, panel relief, brass lever, 2-step stoop, and iron railings; sunlit West/South brick deepened to warm Purdue Colonial red-brown.",
+    "INT-R1-1: 2F Brothers' Bathroom walnut-cased doorway opened onto central L2 hallway (plan_02); all vertical black stair balusters on L1->L2 and L2->L3 meet sloped oak handrails solidly; both upper sloped stair handrails terminate cleanly into upper guardrail corner newels; L2 Study Schedule board centered cleanly on drywall (int_08).",
+    "INT-R1-2: Vertical stainless exhaust duct added to Kitchen range hood; North blue kitchen door cased with handle; interior red front door threshold sealed with brass saddle/kickplate/lever (int_02); SW bedroom nightstand articulated with 2 drawers & brass pulls; white baseboards & walnut door casings added across L2/L3; 1F ADA restroom window frosted (int_07); stainless towel dispenser & waste bin added in 2F Brothers' Bath (int_11).",
+    "INT-R1-3: int_03 camera moved clear of sofa back & fireplace upgraded to forged iron grate with crossed logs over glowing embers; L3 Chapter Banner raised clear of oak Shaker-trimmed podium & billiard pockets recessed flush into rails (int_12)."
+  ],
+  "findings": [
+    {
+      "id": "INT-R2-1",
+      "severity": "minor",
+      "scope": "interior",
+      "views": ["int_06_commercial_kitchen.png"],
+      "summary": "Floating tilted knife block on Kitchen prep island.",
+      "details": [
+        "The newly added angled oak chef's knife block in the foreground of int_06_commercial_kitchen.png is rotated around its lower corner without a flat horizontal bottom, leaving its bottom face hovering ~4 cm in mid-air above the stainless countertop. Replace with a flat-bottomed slanted parallelogram/wedge knife block seated 0.000 mm flush on the stainless island surface."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_01_east_front_hero.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_03_se_corner_oak.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_04_north_6th_elev.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_05_nw_alley_dormers.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_06_west_elevation.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/ext_07_south_elevation.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_01_foyer_heritage.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_02_foyer_staircase.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_03_great_room_fireplace.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_06_commercial_kitchen.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_07_l1_ada_restroom.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_08_l2_study_library.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_09_l2_sw_bedroom.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_10_l2_hallway_stairs.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_11_l2_brothers_bath.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/int_12_l3_chapter_rec.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/plan_02_cutaway_l2.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r02/plan_03_cutaway_l3.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 1504681,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_house_301841254_29ab02d",
+      "collection": "Asset_massing_house_301841254_29ab02d",
+      "root": "AssetRoot_massing_house_301841254_29ab02d",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 27,
+      "meshes": 10,
+      "verts": 33273,
+      "faces": 19049,
+      "nans": 0,
+      "lights": 16,
+      "bad_visible_lights": 0,
+      "packed_images": 19,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "neighbor_collisions": 0,
+      "sat_overlaps": 0,
+      "sat_components_checked": 2052,
+      "blocked_exterior_glazing": 0,
+      "glazing_panes_checked": 130
+    }
+  },
+  "recommended_gallery_renders": []
+}
