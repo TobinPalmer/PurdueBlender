@@ -1,0 +1,25 @@
+{
+  "building_id": "massing_the_caretaker_s_cottage_6b24af9",
+  "building_name": "The Caretaker's Cottage (Grand View Cemetery / West Lafayette Local History Center)",
+  "ranking": "R226",
+  "address": "1496 / 1513 N. Salisbury Street, West Lafayette, IN 47906",
+  "origin_campus_xy_m": [396.2283, 1471.4932],
+  "axis_theta_deg_ccw": 36.6289,
+  "viewpoints": [
+    {"id": "ext_01", "role": "NW Front Hero (S06 1:1 match)", "description": "Looking SE from cemetery drive at 16.36m NW facade: NE stone gable porch, 3-window canted bay, West porch, steps, ADA ramp & terracotta roof"},
+    {"id": "ext_02", "role": "SW Salisbury Street Approach (S01/S15 match)", "description": "Looking NE from N. Salisbury St. at concrete walk, West covered porch, full-lite ash entry door, SW roof skirt & steep main hip"},
+    {"id": "ext_03", "role": "NE Porch Gable, Dedication Plaque & ADA Ramp (S06/S08 match)", "description": "Close-up of NE stone gable tympanum + attic window, paired fieldstone piers, limestone coping, copper downspout, dedication plaque & SE ADA ramp"},
+    {"id": "ext_04", "role": "SE Rear Wing & Water-Tower Side (S03/S07 match)", "description": "Looking NW at South/SE projecting hipped wing, recessed 1-over-1 windows, stone chimney & copper downspouts"},
+    {"id": "ext_05", "role": "NW Elevated Oblique Aerial", "description": "Elevated 3/4 view verifying multi-plane terracotta roof, NE gable, flat roof valley crickets, double porches & site apron"},
+    {"id": "ext_06", "role": "SE Elevated Oblique Aerial", "description": "Elevated opposite 3/4 view verifying SE hip wing, East valley flat cricket, ADA ramp & rear masonry"},
+    {"id": "ext_07", "role": "Top-Down Orthographic Roof Plan (S01 1:1 match)", "description": "Direct overhead roof plan matching indiana_current_orthophoto_cottage.png"},
+    {"id": "ext_08", "role": "Porch Overlook Detail (S04/S08 1:1 match)", "description": "Standing on NE porch looking past paired stone piers, limestone coping, beadboard soffit & black handrail"},
+    {"id": "int_01", "role": "Main Bay-Window Welcome Gallery (S11 1:1 match)", "description": "Blonde-ash trestle reading table on floral Oriental rug, 4 folding chairs, Grand View Walk display, comment easel, 3-window bay & full-lite entry door"},
+    {"id": "int_02", "role": "Frank Lloyd Wright SAMARA Exhibit Wall (S05/S14 1:1 match)", "description": "4x2 grid of 8 clear acrylic standoff plaques, twin ash vitrine pedestals w/ miniature SAMARA chair/ottoman & walnut archival lectern"},
+    {"id": "int_03", "role": "West Heritage & Red Devils Gallery (S13/S15 match)", "description": "West gallery w/ Red Devils vitrine pedestal, standoff plaques, full-lite Salisbury St. entry door, vintage red toolbox & patterned reading armchair"},
+    {"id": "int_04", "role": "South Reading Room & Curator Desk (S07 1:1 match)", "description": "Slant-top oak curator desk, folding chair, floral Oriental rug, deep ash window w/ books on sill & The Last Scrap standoff plaque"},
+    {"id": "int_05", "role": "Archive Bookcases & Digitization Nook", "description": "WLPL archival bookcases w/ Hollinger boxes, 1903 Grand View Cemetery map & curator workstation"},
+    {"id": "int_06", "role": "ADA Accessible Restroom (S09/S10 style)", "description": "Ajar 3-panel blonde-ash Craftsman door revealing 3x6 glossy subway tile wainscot, porcelain ADA toilet w/ flushometer & grab bars, sink, mirror & waste bin"},
+    {"id": "int_07", "role": "Full 1F Interior Cutaway Plan", "description": "Top-down cutaway showing complete furnished 4-zone museum floor plan, double porches & ADA ramp"}
+  ]
+}

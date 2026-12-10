@@ -1,0 +1,12 @@
+# R226 The Caretaker's Cottage — Source Coverage Matrix
+
+| Facade / Zone | Primary Sources | Coverage | Notes |
+|---|---|---|---|
+| **NW Front Facade (`V=+6.62`, facing Grand View Cemetery)** | `S01`, `S02`, `S04`, `S06`, `S08`, `S16` | **Complete (100%)** | Full restored 2024 elevation (`S06`): NE stone gable porch w/ attic window, paired stone piers, steps & rails, 3-window canted bay window, single window, West porch + steps + ADA ramp |
+| **SW Salisbury Street Facade (`U=-9.50`)** | `S01`, `S02`, `S06`, `S15`, `S16` | **Complete (100%)** | Concrete sidewalk/ADA apron (`S01`), West covered porch w/ fieldstone piers & coping, full-lite blonde-ash entry door overlooking Salisbury St. (`S15`), SW canted roof & flat cricket (`S01`) |
+| **NE / East Facade (`U=+5.5..+6.87`)** | `S01`, `S02`, `S03`, `S06`, `S08`, `S16` | **Complete (100%)** | Projecting stone gable tympanum w/ vertical dark-framed attic window (`S06`), SE ADA ramp & black guardrails (`S08`), dedication plaque (`S08`), copper gutter & downspout (`S08`), East hip wing (`S03`) |
+| **South / SE Wing (`V=-5.68..-1.70`, facing water tower)** | `S01`, `S02`, `S03`, `S07`, `S16` | **High (90%)** | Broad 3-sided terracotta hipped wing (`S01`), fieldstone walls w/ recessed 1-over-1 windows overlooking the SE municipal water tower (`S07`) |
+| **Roof Plan & Silhouette** | `S01`, `S02`, `S03`, `S06`, `S16` | **Complete (100%)** | Steep central terracotta hip roof (`Z≈6.10 m`), NE projecting gable, SE hip wing, SW skirt + two dark-EPDM flat roof valley crickets, scalloped ridge/hip caps, stone chimney |
+| **Interior: Front Main Gallery & Bay Window** | `S05`, `S10`, `S11`, `S14`, `S15` | **Complete (100%)** | Blonde ash plank floor, trestle reading table on Oriental rug, 4 dark folding chairs, Grand View Walk display, white comment easel, black-framed exhibit panels, full-lite ash doors, SAMARA vitrines + lectern + 8 acrylic standoff plaques |
+| **Interior: West & South Reading / Exhibit Galleries** | `S07`, `S09`, `S10`, `S13`, `S15` | **Complete (100%)** | Slant-top oak curator desk, Oriental rug, West Side heritage vitrine & standoff plaques, vintage red toolbox, geometric mid-century armchair, 3-panel ash Craftsman doors, deep ash window jambs w/ bullseye rosettes |
+| **Interior: Archival Reference & ADA Restroom** | `S09`, `S10`, `S12`, WLPL/City 2024 press releases | **High (90%)** | Accessible 2024 retrofit (`S12` framing + ADA mandate): archival bookshelves/digitization desk & tiled ADA restroom w/ porcelain fixtures & stainless grab bars |
