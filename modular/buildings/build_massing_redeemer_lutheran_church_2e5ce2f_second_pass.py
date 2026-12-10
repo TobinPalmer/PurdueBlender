@@ -1291,7 +1291,7 @@ def add_3d_text_to_bag(bag, text_str, origin, ux, uy_out, uz, size, extrude, bev
 
     tb = bmesh.new()
     tb.from_mesh(tmp_me)
-    bmesh.ops.remove_doubles(tb, verts=tb.verts, dist=0.0005)
+    bmesh.ops.remove_doubles(tb, verts=tb.verts, dist=0.0018)
     bmesh.ops.transform(tb, matrix=xform, verts=tb.verts)
     bmesh.ops.recalc_face_normals(tb, faces=tb.faces)
 
@@ -1616,8 +1616,9 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
                            miter_in0=km[9], miter_in1=km[10])
 
     # 1i. Sanctuary NW Seam Wall (V16 -> V17 exterior stub + V17 -> V8 shared partition w/ North Wing!)
+    # Seamless white plaster inside V16->V17 + white end-cap so ZERO exterior brick can ever peek at V17!
     add_wall_with_openings(bag_shell, V[16], V[17], wall_t, 0.0, ceil_z_kite,
-                           "RLC_Brick_Exterior", "RLC_Plaster_Warm", "RLC_Brick_Exterior",
+                           "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Plaster_White",
                            openings=[], inward_sign=-1.0, uv_scale=0.55,
                            miter_in0=km[16], miter_in1=km[17])
     # V17 -> V8 (11.38 m shared cavity wall; double doors centered at u=5.60..7.40 straight down North Wing corridor u=5.40..7.56!)
@@ -1640,17 +1641,17 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
                                "RLC_Brick_Exterior", "RLC_Plaster_White", "RLC_Brick_Exterior",
                                openings=[], inward_sign=-1.0, uv_scale=0.55,
                                trim_u1=0.015)
-    # Continuous seamless Sanctuary interior drywall wythe (offset 210..280 mm inward, trimmed cleanly inside corners -> ZERO miter SAT!)
+    # Continuous seamless Sanctuary interior drywall wythe (offset 210..320 mm inward -> flush with km[17] & km[8], ZERO brick gap!)
     p17_in = (V[17][0] + nin_178.x * 0.21, V[17][1] + nin_178.y * 0.21)
     p8_in  = (V[8][0]  + nin_178.x * 0.21, V[8][1]  + nin_178.y * 0.21)
-    add_wall_with_openings(bag_int, p17_in, p8_in, 0.07, 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
+    add_wall_with_openings(bag_int, p17_in, p8_in, 0.11, 0.015, lambda x, y: roof_z_kite(x, y) - 0.10,
                            "RLC_Plaster_White", "RLC_Plaster_White", "RLC_Plaster_White",
                            openings=op_seam_nw, inward_sign=-1.0, uv_scale=0.5,
                            trim_u0=0.015, trim_u1=0.015)
-    add_double_door(bag_glz, V[17], V[8], 5.60, 7.40, Z_FLOOR, Z_FLOOR + 2.18, 0.28,
+    add_double_door(bag_glz, V[17], V[8], 5.60, 7.40, Z_FLOOR, Z_FLOOR + 2.18, 0.32,
                     inward_sign=-1.0, mat_frame="RLC_Warm_Oak", mat_leaf="RLC_Warm_Oak", glazed=True)
     # Illuminated green EXIT sign mounted centered above sanctuary double doors (matching Pulpit1.jpg!)
-    orig_exit = Vector((V[17][0], V[17][1], 0.0)) + ux_178 * 6.30 + nin_178 * 0.28
+    orig_exit = Vector((V[17][0], V[17][1], 0.0)) + ux_178 * 6.30 + nin_178 * 0.32
     bag_int.add_box_frame(orig_exit, ux_178, nin_178, uz, 0.0, 0.40, 0.010, 0.068,
                           Z_FLOOR + 2.26, Z_FLOOR + 2.46, "RLC_White_Coping",
                           face_mats=["RLC_White_Coping", "RLC_White_Coping", "RLC_White_Coping",
@@ -1688,8 +1689,8 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
                            trim_u0=0.015, trim_u1=0.36)
     add_single_door(bag_glz, Vector((V[10][0], V[10][1], 0.0)) + ux_1014 * 1.80,
                     ux_1014, nin_1014, uz, 1.00, Z_FLOOR, Z_FLOOR + 2.14, 0.28)
-    # Crisp 36 mm white plaster vertical corner beads sealing Sanctuary V8, V10 & V14 inner wall joints (segs=11 -> 0 SAT!)
-    for k_cid in (8, 10, 14):
+    # Crisp 36 mm white plaster vertical corner beads sealing ALL 4 Sanctuary inner wall joints V8, V10, V14 & V17 (segs=11 -> 0 SAT!)
+    for k_cid in (8, 10, 14, 17):
         cx, cy = km[k_cid]
         z_ctop = ceil_z_kite(cx, cy) - 0.04
         bag_int.add_cylinder(Vector((cx, cy, Z_FLOOR + 0.015)), Vector((cx, cy, z_ctop)),
@@ -1835,8 +1836,8 @@ def build_exterior(bag_shell, bag_roof, bag_glz, bag_int):
         bag_roof.add_cylinder(oc + ux_1920 * (-0.12) + nout_1920 * (-0.30) + uz * 0.28,
                               oc + ux_1920 * (-0.12) + nout_1920 * 0.10 + uz * 0.28, 0.016, 0.016, 8, "RLC_Bronze_Trim")
 
-    # North Wing recessed dark EPDM flat roof deck (flush at shared Sanctuary seam v=0.015, inset 35 mm clear of exterior walls -> ZERO SAT & ZERO sky slit!)
-    nw_slab_poly = inset_polygon_2d(nw_poly, wall_t + 0.035)
+    # North Wing recessed dark EPDM flat roof deck (embeds 40 mm into 320 mm exterior brick walls -> ZERO ceiling corner pockets at V7/V21 & ZERO SAT!)
+    nw_slab_poly = inset_polygon_2d(nw_poly, wall_t - 0.04)
     u17_r, _ = to_nw(*nw_slab_poly[0])
     u8_r,  _ = to_nw(*nw_slab_poly[15])
     nw_slab_poly[0]  = (nw_pt(u17_r + 0.015, 0.015)[0], nw_pt(u17_r + 0.015, 0.015)[1])
@@ -2306,10 +2307,10 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
             bag_int.add_box_frame(Vector((pA[0], pA[1], 0.0)) + nin * 0.310, ux, nin, uz,
                                   sa, sb, 0.0, 0.15, zbase + 0.032, zbase + 0.37, "RLC_Baseboard_Dark")
 
-    # Rear Sanctuary wood baseboards along shared seam walls V17->V8, V10->V14 & stub V16->V17 (clean 10 cm oak trim!)
+    # Rear Sanctuary wood baseboards along shared seam walls V17->V8, V10->V14 & stub V16->V17 (clean 10 cm oak trim meeting seamlessly at V17!)
     for pA, pB, wt_s, segs_bb in [
-        (V[16], V[17], 0.32, [(0.38, 2.85)]),
-        (V[17], V[8],  0.28, [(0.15, 5.52), (7.48, 10.95)]),
+        (V[16], V[17], 0.32, [(0.38, 3.09)]),
+        (V[17], V[8],  0.32, [(0.04, 5.52), (7.48, 10.95)]),
         (V[10], V[14], 0.28, [(0.35, 1.74), (2.86, 10.35)]),
     ]:
         dv = Vector((pB[0] - pA[0], pB[1] - pA[1], 0.0))
@@ -2319,7 +2320,7 @@ def build_sanctuary_interior(bag_int, bag_furn, lights):
         for ba, bb in segs_bb:
             if bb > ba + 0.05:
                 bag_int.add_box_frame(Vector((pA[0], pA[1], 0.0)) + nin * wt_s, ux, nin, uz,
-                                      ba, min(bb, L - 0.15), 0.010, 0.028, Z_FLOOR + 0.010, Z_FLOOR + 0.115, "RLC_Warm_Oak")
+                                      ba, min(bb, L - 0.04), 0.010, 0.028, Z_FLOOR + 0.010, Z_FLOOR + 0.115, "RLC_Warm_Oak")
 
     # 15. 4 Colorful Hanging Liturgical Banners on White Piers (brackets deeply anchored 55 mm into wall -> 0.0 mm floating!)
     # 3 on East wall (u=6.58 Purple, u=11.28 Red, u=13.50 Blue) + 1 on NW wall pier (u=4.95 Green)
@@ -2705,7 +2706,8 @@ def add_framed_art(bag, origin, ux, uy_out, uz, w, h, z0, mat_art, uv_rect=(0.0,
                      ux, uy_out, uz, w - 2 * ft + 0.024, 0.014, h - 2 * ft + 0.024, mat_art, mat_frame, uv_rect=uv_rect)
 
 
-def add_baseboard_run(bag, p0, p1, n_out, z_base, mat="RLC_Warm_Oak", skips=None, h=0.105, thick=0.018):
+def add_baseboard_run(bag, p0, p1, n_out, z_base, mat="RLC_Warm_Oak", skips=None, h=0.105, thick=0.018,
+                      end_trim0=0.042, end_trim1=0.042):
     """Add continuous interior wood baseboard strip along wall p0->p1 facing +n_out, skipping doorway spans."""
     dv = Vector((p1[0] - p0[0], p1[1] - p0[1], 0.0))
     L = dv.length
@@ -2714,8 +2716,8 @@ def add_baseboard_run(bag, p0, p1, n_out, z_base, mat="RLC_Warm_Oak", skips=None
     ux = dv / L
     uz = Vector((0.0, 0.0, 1.0))
     orig = Vector((p0[0], p0[1], 0.0))
-    # Build intervals cleanly trimmed 22 cm at wall ends (prevents ALL L-corner/T-junction/sawtooth-step baseboard SAT!)
-    segs = [(0.22, L - 0.22)]
+    # Tight 42 mm corner trim clears 28 mm perpendicular baseboards by >=14 mm -> crisp mitered corners & ZERO SAT!
+    segs = [(end_trim0, L - end_trim1)]
     for sa, sb in (skips or []):
         nxt = []
         for a, b in segs:
@@ -2761,7 +2763,8 @@ def build_wings_interior(bag_int, bag_glz, bag_furn, lights):
     # 2. North Wing Interior Partition Walls (100% sealed watertight T-junctions & perimeter butts -> ZERO sky slits!)
     def nw_part(u0, v0, u1, v1, mat="RLC_Plaster_Warm", doors=None, pass_through=None,
                 bb_left=True, bb_right=True, z_bb_left=Z_FLOOR, z_bb_right=Z_FLOOR,
-                z_bot_override=None, z_top_override=None):
+                z_bot_override=None, z_top_override=None, bb_trim0=0.042, bb_trim1=0.042,
+                bb_left_skips=None, bb_right_skips=None):
         p0 = nw_pt(u0, v0, 0.0)
         p1 = nw_pt(u1, v1, 0.0)
         ops = []
@@ -2781,36 +2784,43 @@ def build_wings_interior(bag_int, bag_glz, bag_furn, lights):
                             db - da, Z_FLOOR, Z_FLOOR + 2.12, 0.14)
         # Continuous interior oak baseboards on both faces of partition!
         if bb_right:  # face at y=0 facing -nin
-            add_baseboard_run(bag_int, (p0.x, p0.y), (p1.x, p1.y), -nin, z_bb_right, skips=skips)
+            add_baseboard_run(bag_int, (p0.x, p0.y), (p1.x, p1.y), -nin, z_bb_right,
+                              skips=skips + list(bb_right_skips or []), end_trim0=bb_trim0, end_trim1=bb_trim1)
         if bb_left:   # face at y=0.14 facing +nin
             p0i = p0 + nin * 0.14
             p1i = p1 + nin * 0.14
-            add_baseboard_run(bag_int, (p0i.x, p0i.y), (p1i.x, p1i.y), nin, z_bb_left, skips=skips)
+            add_baseboard_run(bag_int, (p0i.x, p0i.y), (p1i.x, p1i.y), nin, z_bb_left,
+                              skips=skips + list(bb_left_skips or []), end_trim0=bb_trim0, end_trim1=bb_trim1)
 
     # Continuous West Corridor Spine (v = 0.02..18.34 unbroken -> ZERO 20 mm corner slit in Pastor's Study!)
-    nw_part(5.40, 0.02, 5.40, 18.34, "RLC_Plaster_Warm", doors=[(3.80, 4.75), (13.60, 14.55)])
+    nw_part(5.40, 0.02, 5.40, 18.34, "RLC_Plaster_Warm", doors=[(3.80, 4.75), (13.60, 14.55)],
+            bb_left_skips=[(10.14, 10.36)])
     # Bible Study / EFL Room East wall (v = 18.34..25.05, occupies u = [6.46, 6.60])
-    nw_part(6.60, 18.34, 6.60, 25.05, "RLC_Plaster_Blue", doors=[(2.20, 3.15)])
+    nw_part(6.60, 18.34, 6.60, 25.05, "RLC_Plaster_Blue", doors=[(2.20, 3.15)], bb_trim1=0.22)
     # Cross walls between the 3 West Classrooms (butt cleanly flush at u=5.26 -> ZERO gaps, ZERO T-junction cross SAT!)
-    nw_part(-0.55, 10.20, 5.26, 10.20, "RLC_Plaster_Warm")
-    nw_part(2.40, 18.20, 5.26, 18.20, "RLC_Plaster_Sage")
+    nw_part(-0.55, 10.20, 5.26, 10.20, "RLC_Plaster_Warm", bb_trim0=0.26)
+    nw_part(2.40, 18.20, 5.26, 18.20, "RLC_Plaster_Sage", bb_trim0=0.26)
     nw_part(5.40, 18.20, 6.46, 18.20, "RLC_Plaster_Warm")
     # East Corridor Spine: Men's & Women's ADA Restrooms (occupies u = [7.56, 7.70], continuous v=0.02..6.74)
     nw_part(7.70, 0.02, 7.70, 6.74, "RLC_Plaster_Warm", doors=[(1.20, 2.10), (4.60, 5.50)],
-            z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+            z_bb_left=Z_FLOOR, z_bb_right=Z_TILE, bb_right_skips=[(3.46, 3.68)], bb_trim1=0.16)
     # Restroom divider wall (v = [3.50, 3.64]) & North restroom wall (v = [6.60, 6.74]) extending flush to east brick wall!
-    nw_part(7.70, 3.50, 11.12, 3.50, "RLC_Plaster_Warm", z_bb_left=Z_TILE, z_bb_right=Z_TILE)
-    nw_part(7.70, 6.60, 11.16, 6.60, "RLC_Plaster_Warm", z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+    nw_part(7.70, 3.50, 11.12, 3.50, "RLC_Plaster_Warm", z_bb_left=Z_TILE, z_bb_right=Z_TILE, bb_trim1=0.14)
+    nw_part(7.70, 6.60, 11.16, 6.60, "RLC_Plaster_Warm", z_bb_left=Z_FLOOR, z_bb_right=Z_TILE, bb_trim1=0.18)
     # Commercial Kitchen enclosure (overlapping perpendicular corner + 15 mm bot/top embed -> ZERO hairline & LITERAL 0 SAT!)
-    nw_part(8.00, 8.90, 8.00, 15.19, "RLC_Plaster_White", doors=[(2.30, 3.25)], z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+    nw_part(8.00, 8.90, 8.00, 15.19, "RLC_Plaster_White", doors=[(2.30, 3.25)], z_bb_left=Z_FLOOR, z_bb_right=Z_TILE,
+            bb_trim0=0.08, bb_trim1=0.05)
     nw_part(7.84, 8.80, 14.18, 8.80, "RLC_Plaster_White", bb_right=False, z_bb_left=Z_TILE, z_bb_right=Z_FLOOR,
-            z_bot_override=Z_FLOOR - 0.015, z_top_override=Z_NW_CEIL + 0.015)
-    nw_part(8.00, 15.20, 14.22, 15.20, "RLC_Plaster_Warm", pass_through=(2.0, 4.8), z_bb_left=Z_FLOOR, z_bb_right=Z_TILE)
+            z_bot_override=Z_FLOOR - 0.015, z_top_override=Z_NW_CEIL + 0.015, bb_trim0=0.20, bb_trim1=0.20)
+    nw_part(8.00, 15.20, 14.22, 15.20, "RLC_Plaster_Warm", pass_through=(2.0, 4.8), z_bb_left=Z_FLOOR, z_bb_right=Z_TILE,
+            bb_trim1=0.22)
 
-    # Continuous interior baseboards around ALL 15 North Wing exterior brick walls (trimmed 14 cm at corners -> ZERO concave miter SAT!)
+    # Continuous interior baseboards around ALL 15 North Wing exterior brick walls (tight 42 mm corner clearance -> crisp corners & ZERO SAT!)
     nw_inner_bb = inset_polygon_2d(nw_outer, 0.32)
     nw_ext_skips = {9: [(1.00, 4.00)], 14: [(2.30, 5.10)]}
     for si in range(15):
+        if si == 13:  # V6->V7 South Kitchen exterior wall covered cleanly by nw_part(7.84, 8.80, 14.18, 8.80) baseboard!
+            continue
         pA, pB = nw_inner_bb[si], nw_inner_bb[si + 1]
         dv = Vector((pB[0] - pA[0], pB[1] - pA[1], 0.0))
         if dv.length < 0.60:
@@ -2818,13 +2828,13 @@ def build_wings_interior(bag_int, bag_glz, bag_furn, lights):
         ux_e = dv.normalized()
         nin_e = Vector((ux_e.y, -ux_e.x, 0.0))
         zb_e = Z_TILE if si in (11, 12, 13, 14) else Z_FLOOR
-        pA_t = (pA[0] + ux_e.x * 0.14, pA[1] + ux_e.y * 0.14)
-        pB_t = (pB[0] - ux_e.x * 0.14, pB[1] - ux_e.y * 0.14)
-        sk_t = [(max(0.0, a - 0.14), max(0.0, b - 0.14)) for a, b in nw_ext_skips.get(si, [])]
-        add_baseboard_run(bag_int, pA_t, pB_t, nin_e, zb_e, skips=sk_t)
+        t0 = 0.38 if si == 14 else 0.042
+        t1 = 0.22 if si == 12 else 0.042
+        add_baseboard_run(bag_int, pA, pB, nin_e, zb_e, skips=nw_ext_skips.get(si, []),
+                          end_trim0=t0, end_trim1=t1)
     # Baseboard along North Wing face of shared Sanctuary seam V17->V8
-    add_baseboard_run(bag_int, V[17], V[8], n_vx, Z_FLOOR, skips=[(5.20, 11.40)])
-    add_baseboard_run(bag_int, nw_pt(7.78, 0.0, 0.0), nw_pt(11.02, 0.0, 0.0), n_vx, Z_TILE)
+    add_baseboard_run(bag_int, V[17], V[8], n_vx, Z_FLOOR, skips=[(5.20, 11.40)], end_trim0=0.042, end_trim1=0.042)
+    add_baseboard_run(bag_int, nw_pt(7.70, 0.0, 0.0), nw_pt(11.06, 0.0, 0.0), n_vx, Z_TILE, end_trim0=0.042, end_trim1=0.042)
 
     # Kitchen pass-through serving counter (wraps cleanly 15 mm below sill Z_FLOOR+0.95 -> ZERO opp SAT!)
     bag_furn.add_box_frame(nw_pt(9.95, 15.05, Z_FLOOR), n_ux, n_vx, uz,
@@ -3136,10 +3146,10 @@ def build_wings_interior(bag_int, bag_glz, bag_furn, lights):
         bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.42, 0.42, 0.035, 0.048, 1.14, 1.78, "RLC_Mirror_Glass")
         bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.34, 0.34, -0.015, 0.09, 1.92, 2.00, "RLC_Satin_Aluminum")
         bag_furn.add_box_frame(pm_v, n_vx, n_ux, uz, -0.30, 0.30, 0.05, 0.11, 1.93, 1.99, "RLC_Troffer_Glow")
-        # Wall-mounted stainless paper towel dispenser & floor waste bin beside vanity!
+        # Wall-mounted stainless paper towel dispenser & floor waste bin beside vanity (cleanly clear of oak baseboards -> 0 SAT!)
         p_ptd = nw_pt(7.70, rv_max - 0.12, Z_TILE)
         bag_furn.add_box_frame(p_ptd, n_vx, n_ux, uz, -0.14, 0.08, -0.015, 0.14, 1.16, 1.56, "RLC_Stainless")
-        bag_furn.add_box_frame(p_ptd, n_vx, n_ux, uz, -0.14, 0.12, 0.02, 0.30, 0.0, 0.48, "RLC_Dark_Grille")
+        bag_furn.add_box_frame(p_ptd, n_vx, n_ux, uz, -0.16, 0.06, 0.045, 0.32, 0.0, 0.48, "RLC_Dark_Grille")
         # Dedicated invisible Cycles AREA ceiling light in EACH ADA restroom!
         lights.append((f"RLC_Light_Restroom_{r_idx+1}", nw_pt(9.40, rv_mid, 2.68), 220, 1.2, (1.0, 0.97, 0.92)))
 
