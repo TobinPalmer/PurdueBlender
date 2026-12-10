@@ -1,0 +1,144 @@
+{
+  "building_id": "dauch_alumni_center",
+  "rank": 114,
+  "files": {
+    "dach_baseline_shell.json": {
+      "bytes": 5251,
+      "sha256": "9a7987dfd6ce867b06ab7eb59ebf882ae72bb5e2f62dfc8942224d431b084e09"
+    },
+    "dach_gis_footprint.json": {
+      "bytes": 15271,
+      "sha256": "4f025960ce2b1f5ba89d16572bea0af5ba45fea7019c11b473b49923b21095d7"
+    },
+    "dach_lidar_stats.json": {
+      "bytes": 1050,
+      "sha256": "5fdc4892346ef580f3343f038de2846d78cd63a03f6e954ec065374ff6615297"
+    },
+    "dach_ndhm_heatmap.png": {
+      "bytes": 10527,
+      "sha256": "79e08eb5c63e92a72da7bc64e262aa4eeedcaf1bce1d0996342128babaaf0612"
+    },
+    "esri_z19_context.jpg": {
+      "bytes": 220161,
+      "sha256": "8c8fcb0d66b9104f437773d4545f8aded9f1189568a219dd02192da3e0808256"
+    },
+    "esri_z20_dach.jpg": {
+      "bytes": 150709,
+      "sha256": "359ccd2cf99337471893b257d4977456e4bf83a8c071a352f52661937961e901"
+    },
+    "esri_z20_gis_overlay.jpg": {
+      "bytes": 157779,
+      "sha256": "9270a46684c8acebbde6f05e66c02214879d08f39a57ca5616d7ca18a3324490"
+    },
+    "in2018_30001880_12_ndhm.tif": {
+      "bytes": 3407202,
+      "sha256": "04a4ce2298a4c9d9ec09b9c517fb8557c773718b35fc041ab3985a23abbcae23"
+    },
+    "sv_01_ne_grant_wood_hero.jpg": {
+      "bytes": 217112,
+      "sha256": "557c9629c1cb1142d7c77f8674787c48539e10ed0a6f50d49acee0395eff6662"
+    },
+    "sv_02_north_wood_east.jpg": {
+      "bytes": 274947,
+      "sha256": "98c5f511f1058eebbf9a0dd4d0d4a2353224f5a5e0819b74cc01f1ee3e142be8"
+    },
+    "sv_03_north_wood_west.jpg": {
+      "bytes": 339585,
+      "sha256": "826d6340b1a6a99740371570b6a72df6f78a2d2e02ef0f8d2004d2543bc8daf1"
+    },
+    "sv_04_nw_wood_marsteller.jpg": {
+      "bytes": 203756,
+      "sha256": "235a0c9d8e25097cde9fbd74d77f64d926b31994e6565cbc24c027ec5b3751f7"
+    },
+    "sv_05_east_grant_facade.jpg": {
+      "bytes": 236210,
+      "sha256": "9b9f46c73f845813d8a234c5ad7771aa971fd566300611aa5a4d3c266ef35549"
+    },
+    "sv_06_se_grant_oblique.jpg": {
+      "bytes": 181452,
+      "sha256": "31efea426789e580d3d6a1c116ed50419b7b8f83848e05beca4ce002115d0789"
+    },
+    "sv_07_west_marsteller_facade.jpg": {
+      "bytes": 420946,
+      "sha256": "c1014decbfc90535db600c056bbcd8e7594415e261dddc72d8fda1717a3ad1fc"
+    },
+    "sv_08_sw_south_rear.jpg": {
+      "bytes": 259625,
+      "sha256": "a6a3d6483dc8f5400c426c2353a7c09683cc18fc4912c98a18f05df13c031a08"
+    }
+  },
+  "gsv_meta": {
+    "sv_01_ne_grant_wood_hero.jpg": {
+      "pano_id": "XtXLop7TF5O21alVliqtcA",
+      "lat": 40.4221041379595,
+      "lon": -86.9102979709212,
+      "date": "2026-03",
+      "heading": 232,
+      "pitch": 1,
+      "fov": 86
+    },
+    "sv_02_north_wood_east.jpg": {
+      "pano_id": "7x0gLoNEYFUl3ueLs_V-oA",
+      "lat": 40.42215895104268,
+      "lon": -86.9106205949217,
+      "date": "2019-08",
+      "heading": 188,
+      "pitch": 1,
+      "fov": 86
+    },
+    "sv_03_north_wood_west.jpg": {
+      "pano_id": "dk0PcOWJNfqaWvoa0WWi5g",
+      "lat": 40.42216919917512,
+      "lon": -86.91112482920501,
+      "date": "2019-08",
+      "heading": 165,
+      "pitch": 1,
+      "fov": 86
+    },
+    "sv_04_nw_wood_marsteller.jpg": {
+      "pano_id": "b7QgIsyXmzRXaubogHeffw",
+      "lat": 40.42218747414728,
+      "lon": -86.91144056558275,
+      "date": "2026-03",
+      "heading": 130,
+      "pitch": 2,
+      "fov": 86
+    },
+    "sv_05_east_grant_facade.jpg": {
+      "pano_id": "C_nydNxqB-7zW4H6ywOtcA",
+      "lat": 40.42183369575854,
+      "lon": -86.91030187086866,
+      "date": "2026-03",
+      "heading": 272,
+      "pitch": 2,
+      "fov": 86
+    },
+    "sv_06_se_grant_oblique.jpg": {
+      "pano_id": "0iTGciW3hJHOzmMGckeJCg",
+      "lat": 40.42155321521282,
+      "lon": -86.91031097074485,
+      "date": "2026-03",
+      "heading": 308,
+      "pitch": 2,
+      "fov": 86
+    },
+    "sv_07_west_marsteller_facade.jpg": {
+      "pano_id": "eATW4FiyutWFkqqFMwvkpA",
+      "lat": 40.42186276241996,
+      "lon": -86.91134337497297,
+      "date": "2026-03",
+      "heading": 90,
+      "pitch": 2,
+      "fov": 86
+    },
+    "sv_08_sw_south_rear.jpg": {
+      "pano_id": "E3iUeCGyK8a3arsKza1p2Q",
+      "lat": 40.42141043862318,
+      "lon": -86.91126124837285,
+      "date": "2026-03",
+      "heading": 42,
+      "pitch": 2,
+      "fov": 86
+    }
+  }
+}
