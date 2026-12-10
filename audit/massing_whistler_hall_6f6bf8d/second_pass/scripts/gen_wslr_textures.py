@@ -113,12 +113,12 @@ def main():
     center_txt(dr, 92, "DATA-DRIVEN AGRICULTURE & CARBOHYDRATE BIOCHEMISTRY SEMINAR", fnt(FONT_REG, 30), WHITE, W)
     # Bar chart + molecular insight slide
     dr.rectangle([70, 225, 860, 815], fill=WHITE, outline=(200, 208, 218, 255), width=4)
-    dr.text((105, 255), "STARCH POLYSACCHARIDE YIELD BY HYBRID", font=fnt(FONT_BOLD, 30), fill=CHARCOAL)
+    dr.text((105, 255), "STARCH POLYSACCHARIDE YIELD BY HYBRID", font=fnt(FONT_BOLD, 28), fill=CHARCOAL)
     cols = [AG_GREEN, TEAL, GOLD_DK, CRIMSON, NAVY]
-    vals = [360, 440, 390, 485, 420]
+    vals = [260, 330, 290, 375, 315]
     for k, (v, c) in enumerate(zip(vals, cols)):
         x0 = 135 + k * 135
-        dr.rectangle([x0, 750 - v, x0 + 82, 750], fill=c)
+        dr.rectangle([x0, 760 - v, x0 + 82, 760], fill=c)
     dr.rectangle([910, 225, 1530, 815], fill=(238, 244, 240, 255), outline=AG_GREEN, width=4)
     dr.text((945, 265), "KEY FINDINGS (2026):", font=fnt(FONT_BOLD, 32), fill=AG_GREEN)
     bullets = ["• Amylopectin branching +18.4%", "• Cryo-EM granule resolution 2.1 nm",

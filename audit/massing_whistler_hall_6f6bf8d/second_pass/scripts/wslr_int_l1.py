@@ -58,20 +58,18 @@ def add_ada_restroom(mb_w, mb_f, x0, x1, y0, y1, zf, zc, mats, win_y0=+14.8, win
     add_wall_x(mb_w, y0 + 0.035, y0 + 0.055, x0 + 0.06, x1 - 0.06, zf2 + GAP, zc - 0.03, mats["subway_tile"])
     add_wall_x(mb_w, y1 - 0.055, y1 - 0.035, x0 + 0.06, x1 - 0.06, zf2 + GAP, zc - 0.03, mats["subway_tile"])
 
-    # 2 Commercial Sloan Flushometer Toilets on East Tiled Wall + Separate Stainless ADA Grab Bars (20 cm above!)
-    for ty in (y0 + 1.05, y0 + 2.75):
+    # 2 Commercial Sloan Flushometer Toilets on East Tiled Wall (North Stall = Wide-Open ADA Stall clearly visible from entry!)
+    for ty in (y0 + 1.35, y0 + 3.85):
         mb_f.add_cyl_z(x1 - 0.56, ty, zf2 + GAP, zf2 + 0.30, 0.14, mats["porcelain"], segs=16, r_top=0.18)
         mb_f.add_cyl_z(x1 - 0.56, ty, zf2 + 0.304, zf2 + 0.42, 0.195, mats["porcelain"], segs=18)
         mb_f.add_cyl_z(x1 - 0.34, ty, zf2 + 0.424, zf2 + 0.72, 0.022, mats["chrome"], segs=10)
         mb_f.add_cyl_y(x1 - 0.34, ty + 0.026, ty + 0.16, zf2 + 0.68, 0.014, mats["chrome"], segs=8)
-    # Stainless ADA L-Grab Bars on South & East tiled walls of wide-open ADA Stall 1!
-    mb_f.add_cyl_y(x1 - 0.12, y0 + 0.48, y0 + 1.62, zf2 + 0.92, 0.020, mats["stainless"], segs=8)
-    mb_f.add_cyl_x(x1 - 1.25, x1 - 0.16, y0 + 0.12, zf2 + 0.92, 0.020, mats["stainless"], segs=8)
-    mb_f.add_box(x1 - 0.85, x1 - 0.68, y0 + 0.06, y0 + 0.14, zf2 + 0.64, zf2 + 0.74, mats["chrome"])
-    # Grounded Slate Stall Dividers w/ Brushed-Stainless Floor Pilasters (between Stall 1 & Stall 2, and North of Stall 2!)
-    for py in (y0 + 1.92, y0 + 3.55):
-        mb_f.add_box(x1 - 1.68, x1 - 0.10, py, py + 0.06, zf2 + 0.28, zf2 + 1.94, mats["lab_slate"])
-        mb_f.add_box(x1 - 1.76, x1 - 1.684, py - 0.01, py + 0.07, zf2 + GAP, zf2 + 1.98, mats["stainless"])
+    # Stainless ADA Grab Bars on East tiled wall behind wide-open North ADA Toilet (y0+3.85) + Chrome TP Holder!
+    mb_f.add_cyl_y(x1 - 0.12, y0 + 3.20, y0 + 4.55, zf2 + 0.92, 0.020, mats["stainless"], segs=8)
+    mb_f.add_box(x1 - 0.16, x1 - 0.06, y0 + 4.35, y0 + 4.52, zf2 + 0.64, zf2 + 0.74, mats["chrome"])
+    # Grounded Slate Stall Dividers w/ Brushed-Stainless Floor Pilasters (between South Stall 2 & Open North ADA Stall 1!)
+    mb_f.add_box(x1 - 1.68, x1 - 0.10, y0 + 2.55, y0 + 2.61, zf2 + 0.28, zf2 + 1.94, mats["lab_slate"])
+    mb_f.add_box(x1 - 1.76, x1 - 1.684, y0 + 2.54, y0 + 2.62, zf2 + GAP, zf2 + 1.98, mats["stainless"])
 
     # Articulated 3-Sink Shaker Vanity w/ TRUE HOLLOW RECESSED PORCELAIN UNDERMOUNT BOWLS & Chrome Drains (West Wall!)
     vy0, vy1 = y0 + 0.70, y1 - 1.85
@@ -110,8 +108,8 @@ def add_ada_restroom(mb_w, mb_f, x0, x1, y0, y1, zf, zc, mats, win_y0=+14.8, win
     mb_f.add_box(x0 + 1.56, x0 + 1.88, y0 + 0.08, y0 + 0.16, zf2 + 1.21, zf2 + 1.236, mats["iron_black"])
     mb_f.add_box(x0 + 1.54, x0 + 1.90, y0 + 0.06, y0 + 0.32, zf2 + GAP, zf2 + 0.66, mats["stainless"])
     mb_f.add_box(x0 + 1.58, x0 + 1.86, y0 + 0.10, y0 + 0.28, zf2 + 0.664, zf2 + 0.68, mats["iron_black"])
-    _add_drum(mb_f, 0.5 * (x0 + x1), y0 + 2.20, zc - 0.026, mats, r=0.24)
-    _add_drum(mb_f, 0.5 * (x0 + x1), y1 - 1.80, zc - 0.026, mats, r=0.24)
+    _add_drum(mb_f, 0.5 * (x0 + x1), y0 + 1.85, zc - 0.026, mats, r=0.28)
+    _add_drum(mb_f, 0.5 * (x0 + x1), y0 + 4.35, zc - 0.026, mats, r=0.28)
 
 
 def build_int_l1(coll, root_obj, mats):
@@ -159,15 +157,36 @@ def build_int_l1(coll, root_obj, mats):
     add_wall_y(mb_w, -9.59, -9.568, +9.16, +13.84, zf + GAP, zc - 0.026, mats["drywall"])
 
     # Interior L1 Structural Partitions dividing Lobby, WSLR 116 Auditorium, Electron Microscopy & 1F Restroom!
-    # North Auditorium Wall (Y=+13.86..+14.04) w/ double entry doors from Lobby
-    aud_n_doors = [(-8.2, -6.2, zf, 2.65), (+3.2, +5.2, zf, 2.65)]
+    # North Auditorium Wall (Y=+13.86..+14.04) w/ double entry doors cleanly flanking BOTH projection screens!
+    aud_n_doors = [(-8.4, -6.4, zf, 2.65), (+11.2, +13.2, zf, 2.65)]
     add_wall_x(mb_w, +13.86, +14.04, -9.56, +15.50, zf + GAP, zc - 0.026, mats["drywall"], openings=aud_n_doors)
+    # Proud Walnut Door Casings on North & South Auditorium Doorways + Lobby Feature Wall Doorways!
+    for dx0, dx1, _, dz1 in aud_n_doors:
+        for fy0, fy1 in ((+13.825, +13.856), (+14.044, +14.075)):
+            mb_w.add_box(dx0 - 0.07, dx0, fy0, fy1, zf + 0.018, dz1 - GAP, mats["walnut"])
+            mb_w.add_box(dx1, dx1 + 0.07, fy0, fy1, zf + 0.018, dz1 - GAP, mats["walnut"])
+            mb_w.add_box(dx0 - 0.07, dx1 + 0.07, fy0, fy1, dz1, dz1 + 0.07, mats["walnut"])
+    # Architectural Walnut Acoustic Service Door Leaf w/ Stainless Crash Bar sealing NE Auditorium opening (+11.2..+13.2) cleanly!
+    mb_f.add_box(+11.22, +13.18, +13.92, +13.98, zf + 0.018, 2.63, mats["walnut"])
+    mb_f.add_box(+11.50, +12.90, +13.86, +13.916, 1.02, 1.10, mats["stainless"])
     # South Auditorium Wall (Y=-4.36..-4.18) separating WSLR 116 from Electron Microscopy Center
-    add_wall_x(mb_w, -4.36, -4.18, -9.56, +15.50, zf + GAP, zc - 0.026, mats["drywall"],
-               openings=[(-8.4, -6.6, zf, 2.65), (+5.4, +7.6, zf, 2.65)])
+    aud_s_doors = [(-8.4, -6.6, zf, 2.65), (+5.4, +7.6, zf, 2.65)]
+    add_wall_x(mb_w, -4.36, -4.18, -9.56, +15.50, zf + GAP, zc - 0.026, mats["drywall"], openings=aud_s_doors)
+    for dx0, dx1, _, dz1 in aud_s_doors:
+        for fy0, fy1 in ((-4.395, -4.364), (-4.176, -4.145)):
+            mb_w.add_box(dx0 - 0.07, dx0, fy0, fy1, zf + 0.018, dz1 - GAP, mats["walnut"])
+            mb_w.add_box(dx1, dx1 + 0.07, fy0, fy1, zf + 0.018, dz1 - GAP, mats["walnut"])
+            mb_w.add_box(dx0 - 0.07, dx1 + 0.07, fy0, fy1, dz1, dz1 + 0.07, mats["walnut"])
+    # Architectural Walnut Exit Door Leaf w/ Stainless Crash Bar seated cleanly inside SW Auditorium doorway (-8.4..-6.6)!
+    mb_f.add_box(-8.38, -6.62, -4.30, -4.24, zf + 0.018, 2.63, mats["walnut"])
+    mb_f.add_box(-8.10, -6.90, -4.236, -4.19, 1.02, 1.10, mats["stainless"])
     # Lobby Feature Wall separating NW Atrium from 1F Restroom & East Office Corridor (X=+7.00..+7.18, Y=+14.06..+29.5)
     add_wall_y(mb_w, +7.00, +7.18, +14.06, +29.50, zf + GAP, zc - 0.026, mats["drywall"],
                openings=[(+19.85, +20.95, zf, 2.26), (+24.2, +26.4, zf, 2.65)])
+    for dy0, dy1, dz1 in ((+19.85, +20.95, 2.26), (+24.2, +26.4, 2.65)):
+        mb_w.add_box(+6.965, +6.996, dy0 - 0.07, dy0, zf + GAP, dz1 - GAP, mats["walnut"])
+        mb_w.add_box(+6.965, +6.996, dy1, dy1 + 0.07, zf + GAP, dz1 - GAP, mats["walnut"])
+        mb_w.add_box(+6.965, +6.996, dy0 - 0.07, dy1 + 0.07, dz1, dz1 + 0.07, mats["walnut"])
     add_wall_x(mb_w, +21.38, +21.56, +7.20, +15.50, zf + GAP, zc - 0.026, mats["drywall"])
 
     # =========================================================================
@@ -218,15 +237,21 @@ def build_int_l1(coll, root_obj, mats):
         if st % 2 == 0:
             mb_f.add_cyl_z(xs + 0.11, +24.62, zs + 0.05, zs + 0.88, 0.016, mats["iron_black"], segs=8)
             mb_f.add_cyl_z(xs + 0.11, +27.38, zs + 0.05, zs + 0.88, 0.016, mats["iron_black"], segs=8)
-    # Continuous Smooth Sloped Oak Handrails cleanly topping stair balusters + Dark-Steel Under-Stringers!
-    mb_f.add_beam((-14.62, +24.62, zf + 1.03), (-10.42, +24.62, zf + 5.19), 0.055, 0.048, mats["oak"])
-    mb_f.add_beam((-14.62, +27.38, zf + 1.03), (-10.42, +27.38, zf + 5.19), 0.055, 0.048, mats["oak"])
+    # Matching Twin Oak Bottom Newel Posts + Continuous Smooth Sloped Oak Handrails on BOTH Sides + Dark-Steel Under-Stringers!
+    for ny in (+24.62, +27.38):
+        mb_f.add_box(-14.80, -14.71, ny - 0.045, ny + 0.045, zf + GAP, zf + 1.08, mats["oak"])
+    mb_f.add_beam((-14.68, +24.62, zf + 1.03), (-10.18, +24.62, Z_L2_FLR + 1.03), 0.058, 0.052, mats["oak"])
+    mb_f.add_beam((-14.68, +27.38, zf + 1.03), (-10.18, +27.38, Z_L2_FLR + 1.03), 0.058, 0.052, mats["oak"])
     mb_f.add_beam((-14.65, +24.47, zf + 0.08), (-10.35, +24.47, zf + 4.10), 0.06, 0.16, mats["iron_black"])
     mb_f.add_beam((-14.65, +27.53, zf + 0.08), (-10.35, +27.53, zf + 4.10), 0.06, 0.16, mats["iron_black"])
-    # Continuous White Baseboards along Main Lobby & EMC walls
+    # Continuous White Baseboards across Lobby & EMC walls (cleanly trimmed around doorways!)
     mb_w.add_box(-14.98, -9.95, +33.65, +33.675, zf + GAP, zf + 0.12, mats["trim_white"])
-    mb_w.add_box(-6.15, +3.15, +14.045, +14.07, zf + GAP, zf + 0.12, mats["trim_white"])
-    mb_w.add_box(-6.55, +5.35, -4.39, -4.365, zf + GAP, zf + 0.12, mats["trim_white"])
+    mb_w.add_box(-6.30, +6.95, +14.045, +14.07, zf + GAP, zf + 0.12, mats["trim_white"])
+    mb_w.add_box(+6.97, +6.996, +14.12, +19.75, zf + GAP, zf + 0.12, mats["trim_white"])
+    mb_w.add_box(+6.97, +6.996, +21.05, +24.10, zf + GAP, zf + 0.12, mats["trim_white"])
+    mb_w.add_box(+6.97, +6.996, +26.50, +29.45, zf + GAP, zf + 0.12, mats["trim_white"])
+    mb_w.add_box(-6.50, +5.30, -4.39, -4.365, zf + 0.018, zf + 0.13, mats["trim_white"])
+    mb_w.add_box(+7.70, +15.45, -4.39, -4.365, zf + 0.018, zf + 0.13, mats["trim_white"])
     for lx, ly in ((-11.2, +18.2), (-4.0, +24.0), (+2.0, +28.0), (+2.0, +18.5), (-4.0, +30.5)):
         _add_drum(mb_f, lx, ly, zc - 0.026, mats, r=0.28)
 
@@ -243,12 +268,12 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_box(+1.20, +2.40, +10.55, +11.20, 0.284, 1.38, mats["walnut"])
     mb_f.add_box(+1.12, +2.48, +10.48, +11.28, 1.384, 1.44, mats["oak"])
     mb_f.add_cyl_z(+1.80, +10.70, 1.444, 1.66, 0.012, mats["iron_black"], segs=8)
-    # Dual Glowing Projection Screens on North Wall (Y=+13.82, facing -Y: -X is LEFT!)
-    mb_f.add_box(-5.20, +3.60, +13.76, +13.84, 1.15, 3.85, mats["iron_black"])
-    mb_f.add_quad((-5.12, +13.754, 1.23), (+3.52, +13.754, 1.23), (+3.52, +13.754, 3.77), (-5.12, +13.754, 3.77), mats["tex_116_main"])
-    mb_f.add_box(+4.40, +10.40, +13.76, +13.84, 1.25, 3.75, mats["iron_black"])
-    mb_f.add_quad((+4.48, +13.754, 1.33), (+10.32, +13.754, 1.33), (+10.32, +13.754, 3.67), (+4.48, +13.754, 3.67), mats["tex_116_mol"])
-    # 5 Stepped Tiered Rows of Crimson Auditorium Seats & Oak Writing Tablets (facing North toward screens!)
+    # Dual Glowing Projection Screens on North Wall (Y=+13.82, facing -Y: -X is LEFT — 100% clear of BOTH doorways!)
+    mb_f.add_box(-5.20, +3.20, +13.76, +13.84, 1.15, 3.85, mats["iron_black"])
+    mb_f.add_quad((-5.12, +13.754, 1.23), (+3.12, +13.754, 1.23), (+3.12, +13.754, 3.77), (-5.12, +13.754, 3.77), mats["tex_116_main"])
+    mb_f.add_box(+4.20, +10.20, +13.76, +13.84, 1.25, 3.75, mats["iron_black"])
+    mb_f.add_quad((+4.28, +13.754, 1.33), (+10.12, +13.754, 1.33), (+10.12, +13.754, 3.67), (+4.28, +13.754, 3.67), mats["tex_116_mol"])
+    # 5 Stepped Tiered Rows of Crimson Auditorium Seats (w/ solid steel rear spine posts!) & Oak Writing Tablets!
     for r in range(5):
         ry0 = 6.80 - r * 2.10
         ry1 = ry0 + 1.85
@@ -263,8 +288,11 @@ def build_int_l1(coll, root_obj, mats):
             n_s = int((blk_x1 - blk_x0) / 1.12)
             for k in range(n_s):
                 sx = blk_x0 + 0.55 + k * 1.10
-                mb_f.add_cyl_z(sx, ry0 + 0.65, zr + GAP, zr + 0.42, 0.032, mats["iron_black"], segs=8)
-                mb_f.add_bevel_box(sx - 0.24, sx + 0.24, ry0 + 0.44, ry0 + 0.88, zr + 0.424, zr + 0.50, mats["seat_crimson"], 0.02)
+                mb_f.add_cyl_z(sx, ry0 + 0.65, zr + GAP, zr + 0.40, 0.032, mats["iron_black"], segs=8)
+                # Sturdy steel under-seat support bar + twin vertical rear spine posts joining seat pan & backrest!
+                mb_f.add_box(sx - 0.04, sx + 0.04, ry0 + 0.34, ry0 + 0.72, zr + 0.404, zr + 0.422, mats["iron_black"])
+                mb_f.add_box(sx - 0.04, sx + 0.04, ry0 + 0.33, ry0 + 0.356, zr + 0.426, zr + 0.76, mats["iron_black"])
+                mb_f.add_bevel_box(sx - 0.24, sx + 0.24, ry0 + 0.44, ry0 + 0.88, zr + 0.426, zr + 0.50, mats["seat_crimson"], 0.02)
                 mb_f.add_bevel_box(sx - 0.24, sx + 0.24, ry0 + 0.36, ry0 + 0.436, zr + 0.504, zr + 0.92, mats["seat_crimson"], 0.02)
     for ax in (-5.0, +2.4, +10.0):
         for ay in (+0.5, +6.5, +11.8):
@@ -323,9 +351,9 @@ def build_int_l1(coll, root_obj, mats):
     # =========================================================================
     # Dark-steel central drainage grate running N-S down main greenhouse aisle
     mb_g.add_box(+6.35, +6.95, -42.60, -32.20, zf + GAP, zf + 0.018, mats["iron_black"])
-    # Framed "WSLR RESEARCH GREENHOUSE • CLIMATE LOG" mounted cleanly on North brick headhouse wall (facing -Y!)
-    mb_g.add_box(+0.40, +3.20, -31.93, -31.87, 1.35, 2.75, mats["alum_gh"])
-    mb_g.add_quad((+0.48, -31.936, 1.42), (+3.12, -31.936, 1.42), (+3.12, -31.936, 2.68), (+0.48, -31.936, 2.68), mats["tex_gh_log"])
+    # Framed "WSLR RESEARCH GREENHOUSE • CLIMATE LOG" lowered cleanly clear of overhead grow-light bar (facing -Y!)
+    mb_g.add_box(+0.40, +3.20, -31.93, -31.87, 1.12, 2.42, mats["alum_gh"])
+    mb_g.add_quad((+0.48, -31.936, 1.19), (+3.12, -31.936, 1.19), (+3.12, -31.936, 2.35), (+0.48, -31.936, 2.35), mats["tex_gh_log"])
     # 4 Rolling Galvanized-Steel Research Plant Benches stocked w/ 48 Potted Hybrid Maize, Soybean & Wheat Specimens + Overhead LED Grow-Lights!
     for bx0, bx1 in ((+0.15, +5.35), (+8.15, +13.35)):
         for by0, by1 in ((-41.80, -38.20), (-36.40, -32.80)):

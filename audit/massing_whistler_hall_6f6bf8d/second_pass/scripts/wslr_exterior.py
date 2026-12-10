@@ -256,8 +256,14 @@ def build_exterior(coll, root_obj, mats):
     mb_st.add_quad((sx + 0.126, sy - 1.26, 0.56), (sx + 0.126, sy + 1.26, 0.56),
                    (sx + 0.126, sy + 1.26, 1.92), (sx + 0.126, sy - 1.26, 1.92), mats["tex_campus_sign"])
 
-    # SW Landscaped Pocket Plaza & Black-Steel Slatted Park Benches (sv_05_zoom!)
+    # SW Landscaped Pocket Plaza & Black-Steel Slatted Park Benches + Curbed Dark-Mulch Boxwood Planter Bed (sv_05_zoom!)
     mb_st.add_box(-17.40, -3.40, -43.00, -34.20, 0.004, 0.055, mats["paver_dark"])
+    # Indiana Limestone Curbed Planter Bed along South Edge of SW Plaza (cleanly seated above pavers, zero overlap!)
+    mb_st.add_box(-14.70, -3.80, -42.85, -42.73, 0.059, 0.26, mats["limestone"])
+    mb_st.add_box(-14.70, -3.80, -41.67, -41.55, 0.059, 0.26, mats["limestone"])
+    mb_st.add_box(-14.70, -14.58, -42.726, -41.674, 0.059, 0.26, mats["limestone"])
+    mb_st.add_box(-3.92, -3.80, -42.726, -41.674, 0.059, 0.26, mats["limestone"])
+    mb_st.add_box(-14.576, -3.924, -42.726, -41.674, 0.059, 0.21, mats["soil_dark"])
     for bx, by in ((-14.8, -39.2), (-11.6, -39.2), (-8.4, -39.2)):
         for lx in (bx - 0.72, bx + 0.72):
             mb_st.add_box(lx - 0.04, lx + 0.04, by - 0.24, by + 0.24, 0.06, 0.44, mats["iron_black"])
@@ -265,12 +271,13 @@ def build_exterior(coll, root_obj, mats):
         mb_st.add_box(bx - 0.84, bx + 0.84, by + 0.20, by + 0.26, 0.504, 0.88, mats["iron_black"])
 
     # Foundation Boxwoods (110-frond shrubs) & 4 Balanced 1,050-Frond Purdue Campus Oaks (clear of curtain wall & sign!)
-    for i, (fx, fy, h, r) in enumerate([
-        (-17.4, +37.8, 0.72, 0.60), (-17.4, +33.8, 0.72, 0.60),
-        (-11.2, +5.4,  0.80, 0.72), (-11.2, -3.4,  0.80, 0.72), (-11.2, -11.4, 0.80, 0.72),
-        (-13.8, -42.2, 0.68, 0.58), (-10.8, -42.2, 0.68, 0.58), (-7.8, -42.2, 0.68, 0.58), (-4.8, -42.2, 0.68, 0.58),
+    for i, (fx, fy, fz, h, r, wm) in enumerate([
+        (-17.4, +37.8, 0.0,   0.72, 0.60, True),  (-17.4, +33.8, 0.0,   0.72, 0.60, True),
+        (-11.2, +5.4,  0.0,   0.80, 0.72, True),  (-11.2, -3.4,  0.0,   0.80, 0.72, True), (-11.2, -11.4, 0.0, 0.80, 0.72, True),
+        (-13.5, -42.2, 0.214, 0.68, 0.52, False), (-10.7, -42.2, 0.214, 0.68, 0.52, False),
+        (-7.9,  -42.2, 0.214, 0.68, 0.52, False), (-5.1,  -42.2, 0.214, 0.68, 0.52, False),
     ]):
-        add_shrub(mb_fo, fx, fy, 0.0, h, r, mats["bark"], mats["leaf_green" if i % 2 == 0 else "leaf_mid"], seed=21 + i)
+        add_shrub(mb_fo, fx, fy, fz, h, r, mats["bark"], mats["leaf_green" if i % 2 == 0 else "leaf_mid"], seed=21 + i, with_mulch=wm)
     for i, (tx, ty, sc) in enumerate([
         (-14.6, +3.6,  1.25),   # Central West lawn oak (clear of NW curtain wall!)
         (-14.8, -9.2,  1.20),   # South-Central West lawn oak

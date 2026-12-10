@@ -1,0 +1,49 @@
+{
+  "asset_id": "massing_whistler_hall_6f6bf8d",
+  "blend_path": "modular\\buildings\\massing_whistler_hall_6f6bf8d.blend",
+  "blend_bytes": 2643552,
+  "blend_sha256": "2f495deec21b6d5dfdf8e9fc21d820e90ea6bd87c9c5ccaa65816a214d9a13b2",
+  "blend_mtime": 1796868881.2572613,
+  "scene": "Building_massing_whistler_hall_6f6bf8d",
+  "collection": "Asset_massing_whistler_hall_6f6bf8d",
+  "root": "AssetRoot_massing_whistler_hall_6f6bf8d",
+  "mesh_count": 13,
+  "total_verts": 87880,
+  "total_faces": 42850,
+  "light_count": 18,
+  "packed_images": 20,
+  "shell_bounds_local_m": {
+    "x": [
+      -15.85,
+      15.85
+    ],
+    "y": [
+      -43.42,
+      43.39
+    ],
+    "z": [
+      0.0,
+      10.85
+    ]
+  },
+  "sat_components_checked": 3850,
+  "sat_overlaps": 0,
+  "sat_overlap_samples": [],
+  "glazing_panes_checked": 227,
+  "blocked_glazing": 0,
+  "blocked_glazing_samples": [],
+  "bad_lights": [],
+  "unpacked_images": [],
+  "strays": [],
+  "unparented": [],
+  "gates": {
+    "scene_and_collection_ok": true,
+    "bounds_match_gis_fid84_local": true,
+    "lights_all_invisible_area": true,
+    "images_all_packed": true,
+    "zero_leaks": true,
+    "zero_sat_overlaps": true,
+    "zero_blocked_glazing": true
+  },
+  "PASS_ALL": true
+}

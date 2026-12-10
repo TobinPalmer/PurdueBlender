@@ -378,25 +378,25 @@ def render_suite(out_dir: Path):
 
     ext_shots = [
         ("ext_01_nw_hero_univ.png",          (-44.0, +48.0, 12.5), (-4.0, +16.0, 5.2), 34.0, None),
-        ("ext_02_west_elevation.png",        (-68.0, -2.0,  9.0),  (-8.0, -2.0,  5.5), 36.0, None),
+        ("ext_02_west_elevation.png",        (-94.0, 0.0,   10.0), (-8.0, 0.0,   5.5), 30.0, None),
         ("ext_03_sw_crimson_greenhouse.png", (-38.0, -56.0, 11.5), (-3.0, -28.0, 4.8), 32.0, None),
         ("ext_04_south_greenhouse_hero.png", (+14.0, -64.0, 9.5),  (+5.5, -36.5, 3.6), 34.0, None),
-        ("ext_05_east_long_facade.png",      (+66.0, -2.0,  10.5), (+14.0, -2.0, 5.8), 34.0, None),
+        ("ext_05_east_long_facade.png",      (+94.0, 0.0,   11.0), (+14.0, 0.0,  5.8), 30.0, None),
         ("ext_06_ne_oblique_link.png",       (+46.0, +62.0, 13.5), (+4.0, +24.0, 5.5), 34.0, None),
         ("ext_07_aerial_roof_spine.png",     (-52.0, -52.0, 44.0), (+1.0, -2.0,  6.5), 32.0, None),
-        ("ext_08_aerial_ortho_top.png",      (0.0,   0.0,   110.0),(0.0,   0.0,   0.0), 35.0, 122.0),
+        ("ext_08_aerial_ortho_top.png",      (0.0,   0.0,   120.0),(0.0,   0.0,   0.0), 35.0, 166.0),
         ("ext_09_nw_entry_sign_closeup.png", (-27.0, +35.0, 2.2),  (-15.5, +32.8, 1.8), 32.0, None),
         ("ext_10_sw_greenhouse_detail.png",  (-24.0, -49.5, 4.2),  (-6.5, -34.0, 3.6), 30.0, None),
     ]
     int_shots = [
         ("int_01_nw_lobby_heritage.png",       (-6.8, +29.5, 1.85), (+5.5, +24.5, 1.80), 22.0, None),
-        ("int_02_atrium_stairs_curtain.png",   (-2.0, +20.0, 1.95), (-13.5, +21.5, 1.85), 22.0, None),
+        ("int_02_atrium_stairs_curtain.png",   (-2.0, +20.2, 2.05), (-13.2, +22.2, 1.95), 22.0, None),
         ("int_03_wslr116_auditorium_front.png",(+1.8, -2.2,  2.35), (+1.8, +13.5, 2.15), 22.0, None),
         ("int_04_wslr116_auditorium_tiers.png",(+2.5, +11.2, 2.10), (+1.5, +0.5,  1.45), 22.0, None),
         ("int_05_electron_microscopy.png",     (+1.5, -24.5, 1.95), (+1.5, -13.5, 1.65), 22.0, None),
         ("int_06_greenhouse_interior_north.png",(+6.6, -42.4, 2.15),(+4.8, -32.2, 1.80), 22.0, None),
         ("int_07_greenhouse_interior_south.png",(+6.6, -32.4, 2.10),(+5.2, -42.5, 1.60), 22.0, None),
-        ("int_08_l1_ada_restroom.png",         (+10.3, +20.9, 1.85),(+11.1, +14.6, 1.05), 18.0, None),
+        ("int_08_l1_ada_restroom.png",         (+10.4, +21.05, 1.72),(+11.4, +15.8, 1.48), 16.5, None),
         ("int_09_l2_research_corridor.png",    (+2.0, +1.2,  6.20), (+2.0, +16.0, 6.05), 22.0, None),
         ("int_10_l2_wet_biochem_lab.png",      (-10.8, +29.0, 6.45),(-2.2, +15.0, 5.75), 22.0, None),
         ("int_11_l2_analytical_hplc_lab.png",  (+9.5, -11.5, 6.40), (+8.8, +9.0,  5.70), 22.0, None),
@@ -425,8 +425,8 @@ def render_suite(out_dir: Path):
     scene.cycles.samples = 36
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.14
     for fname, z_cut, x_cut, loc, tgt, ortho in [
-        ("plan_01_cutaway_l1.png",        3.65, None,  (-26.0, -14.0, 54.0), (+1.0, -2.0, 1.5), 76.0),
-        ("plan_02_cutaway_l2.png",        7.95, None,  (-26.0, -14.0, 58.0), (+1.0, +4.0, 5.5), 74.0),
+        ("plan_01_cutaway_l1.png",        3.65, None,  (-28.0, -14.0, 64.0), (+1.0, -1.0, 1.5), 96.0),
+        ("plan_02_cutaway_l2.png",        7.95, None,  (-28.0, -14.0, 68.0), (+1.0, +3.0, 5.5), 96.0),
         ("plan_03_section_longitudinal.png", None, -1.5, (-58.0, -4.0, 12.0), (+5.0, -4.0, 4.8), 72.0),
     ]:
         _apply_cutaway(coll, z_cut=z_cut, x_cut_min=x_cut)
