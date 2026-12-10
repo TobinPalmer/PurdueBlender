@@ -179,7 +179,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin Mac | [8.4/10 ext · 6.6/10 int (r01)](audit/ray_w_herrick_laboratories/second_pass/review_r01/result.json) |
 | 139 | [Stewart Cooperative House](modular/buildings/house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_1089875810_8c9b95d/) |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | In progress |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin Mac | [6.4/10 ext · 5.2/10 int (r01)](audit/ross_ade/second_pass/review_r01/result.json) |
 | 141 | [Jimmy John's](modular/buildings/jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin Mac | In progress |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | **[10.0/10 (r02)](audit/creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/creighton_hall_of_animal_sciences_crtn_a88d450/) |

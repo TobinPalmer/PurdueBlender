@@ -1,0 +1,172 @@
+{
+  "building_id": "ross_ade",
+  "building_name": "Ross-Ade Stadium (STDM)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/ross_ade.blend",
+  "asset_sha256": "bc270caa499a0652d6aae589a7be266e33215efc0c206267b39f92062877be3f",
+  "reviewer": "verifier-4 (Independent Gemini Reviewer)",
+  "reviewed_at": "2026-12-10T03:56:00+00:00",
+  "score": 5.8,
+  "exterior_score": 6.4,
+  "interior_score": 5.2,
+  "max_score": 10.0,
+  "criteria": {
+    "massing_footprint_and_roof_fidelity": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "Accurate +15.19 deg CCW stadium rotation (S01b), preserved local coordinate contract (placement_origin_xy_m = [-403.20001220703125, 805.2000122070312]), Z >= 0.000 m datum (max 46.54 m), single-tier horseshoe bowl, 9 concourse brick pavilions, 4 North canopies, 2020 Rohrman Board, 2023 South End Zone, NE Tiller Tunnel & 2017 Musco 11-column East truss + 4 corner poles, cleanly clear of excluded FID 216 RAD & FID 231 RALR. -0.6 for crude blocky lime-green trapezoidal perimeter berms instead of Beering Dr brick terracing (rev_ext_03/04 vs S10/S11), open unenclosed East corner shelves on West Pavilion N/S ends (rev_ext_02/03/04/06 vs S10/S16D), uncut South concourse slab blocking SE Grand Stair at 0.60 m headroom (rev_ext_07), and vertical bowl-to-Tiller cheek gaps (rev_ext_08)."
+    },
+    "facade_fenestration_and_openings": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "Clean East field Pavilion tier rhythm (F02-F06), Gate K glass tower, Rohrman Board front/rear cladding, and open black steel under-bowl raking bents/X-bracing. -0.8 for major Beering Dr street-facade mismatch (double-height colonnade glass drops to grade instead of sitting above the real 1-story red-brick ground loggia in S10/S11, and reveals a completely hollow empty void straight out to the horizon in rev_ext_03/04), 164 blocked glazing tris in RA_West_Pavilion_Glazing where F03 carpet slab pierces the curtainwall at Z=24.75 m (rev_diag_03, rev_int_02), gaping unframed exterior wall holes on PAV-E2/PAV-N exposing raw interiors (rev_ext_09), flat grey rectangles on other brick pavilions (rev_diag_01), and coarse 4-segment trapezoid Tiller Tunnel mouth seeing straight out to flat sky (rev_ext_08 vs S14C)."
+    },
+    "materials_color_and_surface_craft": {
+      "score": 1.3,
+      "max": 2.0,
+      "notes": "0 flat 2-node shaders, 0 Object-coord TexBrick, crisp Rohrman Field turf & right-reading signage textures, 0 mirrored UVs. -0.7 for severe pitch-black Cycles Z-fighting bands caused by exact 0.00 mm coplanar overlaps across the entire North bowl cross-aisle (385.34 m^2, rev_ext_01/10, rev_int_02) and NW/East concourse decks (366.82 m^2, rev_ext_04/09/10), washed-out pale dusty salmon-pink brick instead of rich Purdue red brick (#8E4337, S10/S11), washed-out low-contrast upper bowl seating & unreadable dashed-bar North lower-bowl 'PURDUE' lettering (rev_ext_10 vs S01b/S06/S07), and 14/14 packed images still storing host-specific absolute paths (/Users/tobin/...) in packed_files[0].filepath."
+    },
+    "architectural_detail_signage_and_site_context": {
+      "score": 1.4,
+      "max": 2.0,
+      "notes": "Crisp right-reading North rim fascia, Rohrman Board rear cladding, East Pavilion PURDUE UNIVERSITY / ROSS-ADE STADIUM signs, 3D PURDUE crown, and 11-column Musco truss. -0.6 for Tyler Trent Student Gate built as a flat rectangular grey signboard atop a solid concrete barrier blocking the bottom of the SE Grand Stair instead of the real open curved wrought-iron double-chord arch with laser-cut gold letters (rev_ext_07 vs S15B-C), 0 radial stepped concrete aisles/handrails across all 30 bowl sections & sealed solid-block vomitories (rev_ext_05 vs S12), primitive 1924 STDM1-4 brick cubes with flat grey rectangles (rev_ext_06 vs S07), razor-thin PTFE canopies (rev_diag_01), blocky voxelized TILLER/TUNNEL letters (rev_diag_02), and ribbon board overlap at NE cheek (rev_ext_08)."
+    },
+    "geometry_cleanliness_and_contract": {
+      "score": 1.1,
+      "max": 2.0,
+      "notes": "Preserved Building_ross_ade / Asset_ross_ade / AssetRoot_ross_ade contract & custom properties, 0 massing datablocks, 0 strays/cameras/fonts/curves/libs, 0/8,888 inverted closed shells, 0 non-manifold edges, 0 smooth >65 deg polygon edges, 0 mirrored UVs. -0.9 for failing both true coplanar SAT and precise BFS floating gates: true AABB-sweep 2D-clipped SAT finds 6,463 (4 mm) / 6,633 (6 mm) same-facing coplanar overlaps (missed by Blender BVHTree.overlap() on exact 0.00 mm parallel planes, including 1,053.7 m^2, 385.3 m^2, 366.8 m^2, and 358.4 m^2 exterior Z-fighting overlaps), and precise BFS flags 56/8,888 floating shells (>18 mm & >25 mm), including the entire NE Tiller Tunnel upper bridge/columns/letters (41 shells floating 100-9,000 mm in midair, rev_diag_02), 8 North rim fascia panels (98.5-190.5 mm, rev_diag_01), 5 SEZ drink-rails (102.8 mm), and 2 Tiller murals (50 mm)."
+    }
+  },
+  "interior_criteria": {
+    "architectural_layout_and_circulation": {
+      "score": 0.9,
+      "max": 2.0,
+      "notes": "Ambitious multi-zone walkable interior program (Gate K Lobby, Buchanan Club, Luxury Suites, Shively Press Box, Tiller Tunnel, Locker Alcove, PAV-N & PAV-E2 Concessions/Restrooms) with 0 direct upward sky leaks. -1.1 for completely missing/hollow Zone I-2 (F02 Shively Club Indoor Lounge) and hollow F01/F02 North/South colonnade wings exposing empty sky (rev_int_02, r01_cut_01, rev_ext_03/04), pitch-black unlit F04/F05 rear suite corridors with ZERO entry doors into any of the 36 suites & zero suite plaques/elevator lobbies (rev_int_04b, r01_cut_01), missing Gate K grand glass-balustrade stair & Pavilion fire stairwells/upper elevator shafts (rev_int_01, r01_cut_01), missing F02 Gold Club Terrace front safety guardrail (rev_int_02), and 0.60 m SE Grand Stair headroom collision (rev_ext_07)."
+    },
+    "furnishings_fixtures_and_equipment": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "Clean 3-basin hollowed restroom vanity with faucets/mirror, barrel-hinged restroom stalls, Buchanan Club bar & window seating, and 32 dual-tier press desks/monitors. -1.0 for Luxury Suites missing granite catering dry bar, hollow stainless sink, walnut shaker cabinets, high-top pub table & stools, and stepped second seat row (boxy chairs + 12-sided faceted coffee table; rev_int_04, r01_int_07), sterile stark Gate K lobby missing curved walnut/granite desk, S19C bench & Boilermaker Special relief mural (rev_int_01), sparse Buchanan Club missing backlit bar shelves, buffet stations & club restrooms (rev_int_03), empty dark West half of F06 Press Box missing media workroom/dining, broadcast/coaches booths, mixers, mics & VIP suites (rev_int_05), faceted 8-sided frustum 'helmets' with cube facemasks in Locker Alcove (r01_int_04), 3 solid black cube 'POS terminals' + blank box rear counter in Concessions (r01_int_09, rev_int_08), and 2 flat uncarved rectangular boxes as Restroom urinals (rev_int_09, r01_int_10)."
+    },
+    "materials_lighting_trim_and_signage": {
+      "score": 1.0,
+      "max": 2.0,
+      "notes": "0/38 camera-visible AREA lights and crisp antialiased interior signage graphics. -1.0 for 3 prohibited zebra TEX_WAVE (Object-coord BANDS) wood shaders (RA_Int_Cherry, RA_Int_Oak, RA_Int_Walnut) visibly zebra-striping Buchanan Club columns/bar, suite baseboards/tables, Press Box desks/counter, Locker Alcove walnut lockers & oak bench, and Restroom vanity (rev_int_03/04/05/07, r01_int_04/10); raw exterior Alucobond cladding exposed inside F04/F05 suite corridors (rev_int_04b), raw exterior red brick exposed on 2 interior walls of PAV-N Concession (rev_int_08, r01_int_09) & corner of Restroom (r01_int_10), raw green turf showing through floor gap at Locker Alcove doorway (rev_int_06/07); pitch-black unlit F04/F05 corridors & dark F06 West half; stretched parallel-stripe acoustic ceiling grid (rev_int_03/04/05); and identical telemetry texture repeated on every monitor across press box & luxury suites."
+    },
+    "zero_clipping_floating_and_errors": {
+      "score": 1.1,
+      "max": 2.0,
+      "notes": "0 inverted closed shells, 0 non-manifold edges, 0 mirrored UVs, 0 direct ceiling sky leaks. -0.9 for hundreds of interior exact 0.00 mm coplanar SAT overlaps (76.04 m^2 RA_Int_Plaster vs RA_Int_Cherry, 68.52 m^2 RA_Int_ACT_Ceil vs RA_Alucobond_Silver, 40.16 m^2 RA_Int_ACT_Ceil vs RA_Int_Carpet_*, 43.31 m^2 restroom tile vs stainless/brick, plus black floor artifact in rev_int_03), 164 East glazing tris blocked on both sides by F03 carpet slab poking through the F02 soffit (rev_diag_03, rev_int_02), 2 Tiller Tunnel signs/murals floating 50 mm off concrete walls, and 0.60 m SE Grand Stair headroom block."
+    },
+    "cutaway_and_room_by_room_polish": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "Cleanly organized 12-mesh batched architecture and full multi-zone coverage ambition. -0.8 because r01_cut_01_pavilion_interior_cutaway.png and our independent interior probes expose massive unfinished/hollow Pavilion volumes (F01/F02 wings, dark doorless F04/F05 corridors, empty West half of F06) and low-density/blocky furnishings well short of museum-grade 10/10 craft."
+    }
+  },
+  "evidence": {
+    "primary_sources_reviewed": 20,
+    "revision_r01_renders_reviewed": 5,
+    "independent_verification_renders": 23,
+    "inspection_report": "audit/ross_ade/second_pass/review_r01/inspection_report.json"
+  },
+  "reviewed_views": [
+    "review_r01/renders/rev_ext_01_north_aerial_hero.png",
+    "review_r01/renders/rev_ext_02_south_sez_aerial_hero.png",
+    "review_r01/renders/rev_ext_03_west_pavilion_sw_street.png",
+    "review_r01/renders/rev_ext_04_west_pavilion_nw_street.png",
+    "review_r01/renders/rev_ext_05_east_pavilion_field_facade.png",
+    "review_r01/renders/rev_ext_06_south_plaza_rohrman_rear_booths.png",
+    "review_r01/renders/rev_ext_07_se_tyler_trent_gate_closeup.png",
+    "review_r01/renders/rev_ext_08_ne_tiller_tunnel_railyard_ext.png",
+    "review_r01/renders/rev_ext_09_east_musco_truss_pavilions.png",
+    "review_r01/renders/rev_ext_10_nadir_ortho_footprint.png",
+    "review_r01/renders/rev_diag_01_north_fascia_floating_gap.png",
+    "review_r01/renders/rev_diag_02_tiller_bridge_floating_gap.png",
+    "review_r01/renders/rev_diag_03_pavilion_glazing_slab_block.png",
+    "review_r01/renders/rev_int_01_gate_k_vip_lobby.png",
+    "review_r01/renders/rev_int_02_f02_shively_outdoor_club.png",
+    "review_r01/renders/rev_int_03_f03_buchanan_club.png",
+    "review_r01/renders/rev_int_04_f04_luxury_suite.png",
+    "review_r01/renders/rev_int_04b_f04_suite_corridor.png",
+    "review_r01/renders/rev_int_05_f06_shively_press_box.png",
+    "review_r01/renders/rev_int_06_tiller_tunnel_interior.png",
+    "review_r01/renders/rev_int_07_team_locker_alcove.png",
+    "review_r01/renders/rev_int_08_pav_n_concession.png",
+    "review_r01/renders/rev_int_09_pav_n_restroom.png"
+  ],
+  "findings": [
+    {
+      "id": "R01-F01",
+      "severity": "critical",
+      "scope": "exterior+interior",
+      "title": "6,463 (4 mm) / 6,633 (6 mm) exact coplanar SAT Z-fighting overlaps & 56 floating shells (up to 9 m air gap)",
+      "location": "RA_Embankment_Concourse_Deck & RA_Bowl_Concrete_Structure (North cross-aisle black crescent 385.3 m^2 + NW/East concourse black holes 366.8 m^2, rev_ext_01/04/09/10); RA_West_Pavilion_Shell (358.4 m^2); RA_Pavilion_Interiors_Structure (184.7 m^2); RA_Tiller_Tunnel_RailYard (41 floating bridge/column/TILLER-letter shells + 2 floating murals, rev_diag_02); RA_Bowl_Seating_Signage (8 North fascia panels floating 98.5-190.5 mm, rev_diag_01); RA_South_EndZone_Rohrman (5 floating drink-rails 102.8 mm)",
+      "required_fix": "Replace Blender BVHTree.overlap()-only checks with an AABB-sweep exact 2D-clipped coplanar SAT test (since BVHTree.overlap() silently skips exact 0.00 mm parallel planes) and eliminate ALL 6,463/6,633 same-facing coplanar overlaps (>=0.1 cm^2 at 4 mm & 6 mm) so every Cycles black Z-fighting band disappears and true SAT hits literal 0/0/0. Ground/connect all 56 floating shells cleanly: extend the NE Tiller Tunnel upper bridge deck & both portal columns solidly onto the Rail Yard/concourse structure (0 mm gap, rev_diag_02), add steel mounting struts attaching all 8 North rim fascia panels to the bowl parapet (rev_diag_01), connect all 5 SEZ terrace drink-rails to vertical posts/slabs, and seat both Tiller Tunnel signs/murals flush/bracketed onto their concrete walls."
+    },
+    {
+      "id": "R01-F02",
+      "severity": "critical",
+      "scope": "exterior+interior",
+      "title": "Hollow empty West Pavilion F01/F02 wings, wrong Beering Dr colonnade elevation (S10/S11), open N/S East corners & 164 blocked F03 glazing tris",
+      "location": "West Pavilion West Colonnades (U=-104.5, Z=9.5..24.8, rev_ext_03/04, r01_cut_01), F02 Shively Club (Z=20.35..24.8, rev_int_02), Pavilion N/S East corner returns (U=-80.5..-74.05, rev_ext_02/03/04/06), and RA_West_Pavilion_Glazing at Z=24.75 m (rev_diag_03)",
+      "required_fix": "Match S10 & S11 on the West Beering Drive facade: build the 1-story recessed red-brick ground loggia with brick piers, limestone stringcourses, and stepped brick plaza retaining walls (replacing the blocky lime-green wedges), with the double-height colonnade curtainwall rising cleanly on F02/F03 above it. Build out the missing Zone I-2 F02 Shively Club Indoor Lounge (buffet, bar, dining/lounge, HDTVs, club restrooms, ceiling lights) and F01/F02 flanking colonnade dining/arrival spaces (S19A/S19D) so zero hollow horizon sky is ever visible through Pavilion glass. Add the black glass/steel safety guardrail along the front edge of the F02 Gold Club Terrace (rev_int_02). Enclose the East corner returns on both North and South Pavilion ends with full 3-pane corner curtainwall glass & mullions (S10/S16D). Trim RA_West_Pavilion_Glazing cleanly above/below the F03 floor slab so 0/2,964 glazing tris are blocked or protrude downward through the F02 soffit (rev_diag_03, rev_int_02)."
+    },
+    {
+      "id": "R01-F03",
+      "severity": "critical",
+      "scope": "exterior",
+      "title": "Blocked SE Grand Stair (0.60 m headroom), wrong Tyler Trent Gate billboard (S15B-C), bowl aisles/vomitories, Tiller arch & open PAV-E2 walls",
+      "location": "SE Tyler Trent Student Gate & SE Grand Stair (UV=(56..64, -124..-106), rev_ext_07); Main Horseshoe Bowl (rev_ext_01/05/10); NE Tiller Tunnel portal (rev_ext_08); PAV-E2 & PAV-N exteriors (rev_ext_09, rev_diag_01); 1924 STDM1-4 South booths (rev_ext_06)",
+      "required_fix": "Cut a clean stairwell opening through the South Concourse Bridge slab so the SE Grand Stair has >= 2.4 m unobstructed headroom up to +9.50 m with perimeter guardrails, and replace the flat rectangular grey 'TYLER TRENT' signboard & concrete stair-blocking barrier with the authentic open curved black wrought-iron double-chord arch + see-through Old Gold 'TYLER TRENT — script T^2 — STUDENT GATE' lettering flanking open pedestrian access (S15B-C). Add all 30 radial stepped concrete aisles with central black handrails and recessed open concrete vomitory portals to the main bowl (S12), darken upper flanking seating to charcoal-slate (#343A42) and spell crisp black block letters 'P U R D U E' across North lower Sections 114-119 (S01b/S06/S07). Smooth the NE Tiller Tunnel portal into a true curved segmental concrete arch (S14C), seal bowl-to-tunnel cheek gaps, close the far outer end with a realistic curved berm exit/dark baffle so flat horizon sky is not visible through the tunnel, and fix the North LED ribbon clip near Section 112 (rev_ext_08). Frame PAV-N/PAV-E2 openings cleanly with roll-up shutter housings & recessed doors (and articulate shutters/doors/copings on the other 7 brick pavilions + STDM1-4 booths per S07), deepen RA_Brick_Red to authentic warm Purdue brick (#8E4337, S10/S11), and give the 4 North PTFE canopies bowed steel arch ribs."
+    },
+    {
+      "id": "R01-F04",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Pitch-black doorless F04/F05 suite corridors w/ raw Alucobond walls, missing Pavilion vertical circulation & unlined interior brick/turf gaps",
+      "location": "F04 & F05 rear suite corridors (U=-103..-92, rev_int_04b, r01_cut_01); F01 Gate K Lobby (rev_int_01); PAV-N/PAV-E2 Concessions & Restrooms (rev_int_08, r01_int_09/10); Locker Alcove doorway threshold (rev_int_06/07)",
+      "required_fix": "Line the West walls of F04 & F05 suite corridors with finished interior drywall & cherry wainscoting (hiding all exterior Alucobond seams), add ceiling luminaires + invisible AREA lights, cut framed walnut entry doors with numbered gold suite plaques (401-418, 501-518) into every suite, and build elevator lobbies connecting all levels F01-F06. Add the grand glass-balustrade stair & enclosed fire stairwells to Gate K Lobby (Zone I-1). Line the raw exterior red brick inside PAV-N & PAV-E2 Concessions (rev_int_08, r01_int_09) and seal the exposed brick corner inside PAV-N Restroom (r01_int_10). Seal the floor threshold between Tiller Tunnel and the Locker Alcove so zero green turf apron shows through (rev_int_06/07)."
+    },
+    {
+      "id": "R01-F05",
+      "severity": "high",
+      "scope": "exterior+interior",
+      "title": "3 prohibited zebra TEX_WAVE wood shaders & 14/14 absolute host-specific packed image paths",
+      "location": "Materials RA_Int_Cherry, RA_Int_Oak, RA_Int_Walnut (visible in rev_int_03/04/05/07, r01_int_04/10); all 14 images in bpy.data.images[*].packed_files[0].filepath",
+      "required_fix": "Replace TEX_WAVE (BANDS) in RA_Int_Cherry, RA_Int_Oak, and RA_Int_Walnut with anisotropic stretched Noise/Voronoi grain mapped in UV/local grain coordinates (0 TEX_WAVE wood shaders anywhere). Repack/rewrite all 14 packed images so img.filepath, img.filepath_raw, and img.packed_files[0].filepath all use clean portable '//textures/RA_*.png' paths with zero '/Users/tobin/...' host paths. Fix RA_Int_ACT_Ceil UV tiling so acoustic ceilings render as crisp 2x2 ft square tile grids rather than stretched parallel stripes (rev_int_03/04/05)."
+    },
+    {
+      "id": "R01-F06",
+      "severity": "high",
+      "scope": "interior",
+      "title": "Sparse/incomplete Pavilion rooms & primitive boxy fixtures (suites, lobby, press box, lockers, concessions, restrooms)",
+      "location": "F01 Gate K Lobby (rev_int_01 vs S19C); F03 Buchanan Club (rev_int_03 vs S19B); F04/F05 Luxury Suites (rev_int_04, r01_int_07); F06 Shively Press Box (rev_int_05); Locker Alcove (r01_int_04); PAV-N/PAV-E2 Concessions & Restrooms (rev_int_08/09, r01_int_09/10)",
+      "required_fix": "Bring every interior zone to museum-grade craft per interior_layout.md & S19: (1) F01 Gate K Lobby: upgrade to curved walnut/granite concierge desk w/ monitors & chairs, add flanking 2x2 pendant layout, bench beneath Motion P, Boilermaker Special right-wall relief mural, 'ROSS-ADE PAVILION' lettering, and rich lounge groupings (S19C). (2) F03 Buchanan Club: populate dining floor densely per S19B, add backlit bar bottle shelves/glasses/taps, chef buffet counters, and club restrooms. (3) F04/F05 Luxury Suites: add granite catering dry bar w/ carved hollow stainless sink & walnut shaker cabinets, high-top pub table & barstools, cherry wainscoting, true 2-stepped theater seating w/ contoured armchairs, smooth beveled coffee table, and varied game/broadcast TV graphics (not identical press telemetry). (4) F06 Shively Press Box: furnish West media dining/workroom, build glass-fronted TV/Radio/Coaches broadcast booths w/ mixer consoles & boom mics, furnish N/S President's & AD VIP Suites, add acoustic ceiling baffles & keyboards/mics at desks. (5) Locker Alcove: replace 8-sided frustum 'helmets' w/ smooth contoured spherical helmets & tubular facemasks, add hanging jerseys/shoulder pads, locker nameplates, whiteboard & wall graphics. (6) Concessions & Restrooms: replace plain black cube POS terminals & blank stainless box w/ angled touchscreen POS, warmers, soda fountain, fryers & exhaust hood; replace flat white wall boxes w/ contoured concave porcelain urinals, and add soap/towel dispensers, hand dryers & trash receptacles."
+    }
+  ],
+  "uncertainties": [
+    "G1: Ground-level door/turnstile detail beneath the 2023 South Concourse Bridge and lower East Wooden Dr retaining wall is partially shadowed in aerials (S08/S09/S18A).",
+    "G2: Exterior NE portal mouth of Tiller Tunnel at the restricted Kozuch lawn relies on Feb 2023 ortho alignment (S01) and Populous design study (S18B)."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "scene_and_collection_contract": true,
+    "zero_stray_unparented_cameras_fonts_libs_massing": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures": false,
+    "zero_flat_2node_shaders": true,
+    "zero_brick_tex_object_coords": true,
+    "zero_wave_wood_shaders": false,
+    "strict_sat_4mm_zero": false,
+    "strict_sat_6mm_zero": false,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_18mm": false,
+    "zero_floating_25mm": false,
+    "zero_blocked_glazing": false,
+    "zero_mirrored_uvs": true,
+    "stair_headroom_clear": false
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

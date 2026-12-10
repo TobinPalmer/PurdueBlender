@@ -1,0 +1,3014 @@
+{
+  "asset_path": "modular/buildings/ross_ade.blend",
+  "asset_sha256": "bc270caa499a0652d6aae589a7be266e33215efc0c206267b39f92062877be3f",
+  "file_size_bytes": 4625230,
+  "blender_version": "5.3.1",
+  "scenes": [
+    "Building_ross_ade"
+  ],
+  "top_level_collections": [
+    "Asset_ross_ade"
+  ],
+  "all_collections": [
+    "Asset_ross_ade"
+  ],
+  "root_objects": [
+    "AssetRoot_ross_ade"
+  ],
+  "root_matrix_identity": true,
+  "custom_properties": {
+    "collection:Asset_ross_ade": {
+      "placement_origin_xy_m": [
+        -403.20001220703125,
+        805.2000122070312
+      ],
+      "coordinate_frame": "local; master placement marker supplies XY origin"
+    }
+  },
+  "stray_audit": {
+    "cameras": [],
+    "fonts": [],
+    "curves": [],
+    "libraries": [],
+    "unparented_non_root": [],
+    "massing_hits": []
+  },
+  "counts": {
+    "objects_total": 51,
+    "mesh_objects": 12,
+    "light_objects": 38,
+    "total_verts": 160488,
+    "total_faces": 138532,
+    "total_tris": 285424,
+    "total_shells": 8888,
+    "materials": 61,
+    "images": 14
+  },
+  "bounds_local_m": {
+    "min": [
+      -127.5569,
+      -152.8431,
+      0.0
+    ],
+    "max": [
+      128.1822,
+      132.8262,
+      46.54
+    ],
+    "size": [
+      255.7391,
+      285.6693,
+      46.54
+    ]
+  },
+  "images": [
+    {
+      "name": "RA_Concession_Menu.png",
+      "size": [
+        1024,
+        320
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Exit_Sign.png",
+      "size": [
+        256,
+        128
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Field_Rohrman.png",
+      "size": [
+        1024,
+        2048
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Lobby_Mural.png",
+      "size": [
+        1024,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Motion_P_Gold.png",
+      "size": [
+        512,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_North_Fascia.png",
+      "size": [
+        2048,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_North_Ribbon.png",
+      "size": [
+        2048,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Pavilion_Purdue.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Pavilion_RossAde.png",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Press_Monitor.png",
+      "size": [
+        512,
+        288
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Rohrman_Rear.png",
+      "size": [
+        1024,
+        768
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Rohrman_Screen.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Tiller_Tunnel_Mural.png",
+      "size": [
+        1024,
+        384
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "RA_Tyler_Trent_Gate.png",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "filepath": ""
+    }
+  ],
+  "external_image_issues": [
+    {
+      "name": "RA_Concession_Menu.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Concession_Menu.png"
+      ]
+    },
+    {
+      "name": "RA_Exit_Sign.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Exit_Sign.png"
+      ]
+    },
+    {
+      "name": "RA_Field_Rohrman.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Field_Rohrman.png"
+      ]
+    },
+    {
+      "name": "RA_Lobby_Mural.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Lobby_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Motion_P_Gold.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Motion_P_Gold.png"
+      ]
+    },
+    {
+      "name": "RA_North_Fascia.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_North_Fascia.png"
+      ]
+    },
+    {
+      "name": "RA_North_Ribbon.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_North_Ribbon.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Purdue.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Pavilion_Purdue.png"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_RossAde.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Pavilion_RossAde.png"
+      ]
+    },
+    {
+      "name": "RA_Press_Monitor.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Press_Monitor.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Rear.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Rohrman_Rear.png"
+      ]
+    },
+    {
+      "name": "RA_Rohrman_Screen.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Rohrman_Screen.png"
+      ]
+    },
+    {
+      "name": "RA_Tiller_Tunnel_Mural.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Tiller_Tunnel_Mural.png"
+      ]
+    },
+    {
+      "name": "RA_Tyler_Trent_Gate.png",
+      "packed": true,
+      "filepath": "",
+      "filepath_raw": "",
+      "pf_paths": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/ross_ade/second_pass/revision_r01/textures/RA_Tyler_Trent_Gate.png"
+      ]
+    }
+  ],
+  "lights": {
+    "count": 38,
+    "visible_lights_count": 0,
+    "visible_lights": [],
+    "details": [
+      {
+        "name": "RA_Conc_E2",
+        "type": "AREA",
+        "energy": 380.0,
+        "location": [
+          86.007,
+          -5.351,
+          12.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Conc_N",
+        "type": "AREA",
+        "energy": 380.0,
+        "location": [
+          -37.34,
+          102.704,
+          12.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_108",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -84.126,
+          -14.551,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_124",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -88.319,
+          0.89,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_34",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -64.737,
+          -85.966,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_48",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -68.405,
+          -72.455,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_64",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -72.598,
+          -57.014,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_77",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -76.213,
+          -43.696,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F03_Club_92",
+        "type": "AREA",
+        "energy": 950.0,
+        "location": [
+          -79.934,
+          -29.992,
+          28.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_104",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -79.218,
+          -17.363,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_122",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -83.935,
+          0.008,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_34",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -60.877,
+          -84.918,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_52",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -65.593,
+          -67.547,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_70",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -70.309,
+          -50.176,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F04_Ste_86",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -74.502,
+          -34.735,
+          32.8
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_104",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -79.218,
+          -17.363,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_122",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -83.935,
+          0.008,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_34",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -60.877,
+          -84.918,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_52",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -65.593,
+          -67.547,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_70",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -70.309,
+          -50.176,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F05_Ste_86",
+        "type": "AREA",
+        "energy": 760.0,
+        "location": [
+          -74.502,
+          -34.735,
+          36.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F06_Press_116",
+        "type": "AREA",
+        "energy": 860.0,
+        "location": [
+          -82.362,
+          -5.783,
+          41.09
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F06_Press_35",
+        "type": "AREA",
+        "energy": 860.0,
+        "location": [
+          -61.139,
+          -83.953,
+          41.09
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F06_Press_56",
+        "type": "AREA",
+        "energy": 860.0,
+        "location": [
+          -66.641,
+          -63.686,
+          41.09
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F06_Press_73",
+        "type": "AREA",
+        "energy": 860.0,
+        "location": [
+          -71.095,
+          -47.28,
+          41.09
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_F06_Press_90",
+        "type": "AREA",
+        "energy": 860.0,
+        "location": [
+          -75.55,
+          -30.874,
+          41.09
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Lobby_L_101",
+        "type": "AREA",
+        "energy": 920.0,
+        "location": [
+          -91.649,
+          -47.908,
+          15.6
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Lobby_L_87",
+        "type": "AREA",
+        "energy": 920.0,
+        "location": [
+          -78.621,
+          -44.37,
+          15.6
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Lobby_L_94",
+        "type": "AREA",
+        "energy": 920.0,
+        "location": [
+          -84.894,
+          -46.074,
+          15.6
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Locker_Light_59",
+        "type": "AREA",
+        "energy": 480.0,
+        "location": [
+          12.134,
+          73.628,
+          3.72
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Locker_Light_64",
+        "type": "AREA",
+        "energy": 480.0,
+        "location": [
+          14.466,
+          78.051,
+          3.72
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Rest_E2",
+        "type": "AREA",
+        "energy": 340.0,
+        "location": [
+          83.387,
+          4.299,
+          12.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Rest_N",
+        "type": "AREA",
+        "energy": 340.0,
+        "location": [
+          -27.448,
+          105.39,
+          12.9
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Tiller_Light_47",
+        "type": "AREA",
+        "energy": 560.0,
+        "location": [
+          12.373,
+          59.935,
+          4.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Tiller_Light_55",
+        "type": "AREA",
+        "energy": 560.0,
+        "location": [
+          16.105,
+          67.011,
+          4.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Tiller_Light_63",
+        "type": "AREA",
+        "energy": 560.0,
+        "location": [
+          19.838,
+          74.087,
+          4.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Tiller_Light_71",
+        "type": "AREA",
+        "energy": 560.0,
+        "location": [
+          23.57,
+          81.163,
+          4.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      },
+      {
+        "name": "RA_Tiller_Light_78",
+        "type": "AREA",
+        "energy": 560.0,
+        "location": [
+          26.836,
+          87.355,
+          4.3
+        ],
+        "visible_camera": false,
+        "visible_glossy": false,
+        "visible_transmission": false
+      }
+    ]
+  },
+  "shaders": {
+    "flat_2node_count": 0,
+    "flat_2node": [],
+    "brick_object_coord_count": 0,
+    "brick_object_coord": [],
+    "wave_wood_count": 3,
+    "wave_wood": [
+      "RA_Int_Cherry",
+      "RA_Int_Oak",
+      "RA_Int_Walnut"
+    ],
+    "image_mats": [
+      "Tex_Concession_Menu",
+      "Tex_Exit_Sign",
+      "Tex_Field_Rohrman",
+      "Tex_Lobby_Mural",
+      "Tex_Motion_P",
+      "Tex_North_Fascia",
+      "Tex_North_Ribbon",
+      "Tex_Pav_Purdue",
+      "Tex_Pav_RossAde",
+      "Tex_Press_Monitor",
+      "Tex_Rohrman_Rear",
+      "Tex_Rohrman_Screen",
+      "Tex_Tiller_Mural",
+      "Tex_Tyler_Trent"
+    ],
+    "glass_mats": []
+  },
+  "geometry_gates": {
+    "non_manifold_edges": 0,
+    "sharp_smooth_edges_gt65": 88997,
+    "inverted_closed_shells_count": 0,
+    "inverted_closed_shells_sample": [],
+    "mirrored_uv_faces_count": 0,
+    "total_uv_image_faces": 102,
+    "mirrored_uv_faces_sample": [],
+    "sat_4mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 5969,
+      "diff_obj": 494
+    },
+    "sat_4mm_total": 6463,
+    "sat_4mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 256.4151,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.41,
+            -47.3,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 243.6216,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.12,
+            -50.24,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 136.5539,
+          "dist_mm": 0.0,
+          "pos": [
+            -73.68,
+            -66.38,
+            20.35
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 126.5542,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.41,
+            -47.3,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 124.5032,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.36,
+            -44.34,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 116.9437,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.12,
+            -50.24,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 103.0875,
+          "dist_mm": 0.0,
+          "pos": [
+            -66.02,
+            -94.6,
+            20.35
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Brick_Red",
+          "area_m2": 81.5441,
+          "dist_mm": 0.0,
+          "pos": [
+            70.68,
+            -26.47,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 68.2192,
+          "dist_mm": 0.0,
+          "pos": [
+            54.49,
+            -17.4,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 63.574,
+          "dist_mm": 0.0,
+          "pos": [
+            -99.53,
+            -57.19,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 63.5572,
+          "dist_mm": 0.0,
+          "pos": [
+            -73.0,
+            -53.1,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 50.7734,
+          "dist_mm": 0.0,
+          "pos": [
+            -100.11,
+            -51.24,
+            9.5
+          ]
+        }
+      ],
+      "diff_obj": [
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 18.8295,
+          "dist_mm": 0.0,
+          "pos": [
+            -69.03,
+            -86.2,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_Bowl_Concrete_Structure",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 14.7542,
+          "dist_mm": 0.0,
+          "pos": [
+            -71.85,
+            -65.1,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_Pavilion_Interiors_Structure",
+          "mat2": "RA_Int_ACT_Ceil",
+          "area_m2": 12.6415,
+          "dist_mm": 0.0,
+          "pos": [
+            -75.38,
+            -62.8,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 12.6302,
+          "dist_mm": 0.0,
+          "pos": [
+            72.52,
+            -66.83,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 11.8804,
+          "dist_mm": 0.0,
+          "pos": [
+            -64.98,
+            -101.08,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Bowl_Concrete_Structure",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 11.0838,
+          "dist_mm": 0.0,
+          "pos": [
+            -64.19,
+            -93.33,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 10.2707,
+          "dist_mm": 0.0,
+          "pos": [
+            -69.03,
+            -86.2,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_Pavilion_Interiors_Structure",
+          "mat2": "RA_Int_ACT_Ceil",
+          "area_m2": 9.1547,
+          "dist_mm": 0.0,
+          "pos": [
+            -75.38,
+            -62.8,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.8109,
+          "dist_mm": 0.0,
+          "pos": [
+            -2.89,
+            -117.38,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.8109,
+          "dist_mm": 0.0,
+          "pos": [
+            -2.89,
+            -117.38,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.6668,
+          "dist_mm": 0.0,
+          "pos": [
+            -19.95,
+            -122.01,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.6667,
+          "dist_mm": 0.0,
+          "pos": [
+            -19.95,
+            -122.01,
+            0.0
+          ]
+        }
+      ]
+    },
+    "sat_6mm_counts": {
+      "same_obj_same_shell": 0,
+      "same_obj_diff_shell": 6139,
+      "diff_obj": 494
+    },
+    "sat_6mm_total": 6633,
+    "sat_6mm_samples": {
+      "same_obj_same_shell": [],
+      "same_obj_diff_shell": [
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 256.4151,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.41,
+            -47.3,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 243.6216,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.12,
+            -50.24,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 136.5539,
+          "dist_mm": 0.0,
+          "pos": [
+            -73.68,
+            -66.38,
+            20.35
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 126.5542,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.41,
+            -47.3,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 124.5032,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.36,
+            -44.34,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 116.9437,
+          "dist_mm": 0.0,
+          "pos": [
+            -70.12,
+            -50.24,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 103.0875,
+          "dist_mm": 0.0,
+          "pos": [
+            -66.02,
+            -94.6,
+            20.35
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Brick_Red",
+          "area_m2": 81.5441,
+          "dist_mm": 0.0,
+          "pos": [
+            70.68,
+            -26.47,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 68.2192,
+          "dist_mm": 0.0,
+          "pos": [
+            54.49,
+            -17.4,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 63.574,
+          "dist_mm": 0.0,
+          "pos": [
+            -99.53,
+            -57.19,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 63.5572,
+          "dist_mm": 0.0,
+          "pos": [
+            -73.0,
+            -53.1,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Embankment_Concourse_Deck",
+          "mat2": "RA_Concrete_Plaza",
+          "area_m2": 50.7734,
+          "dist_mm": 0.0,
+          "pos": [
+            -100.11,
+            -51.24,
+            9.5
+          ]
+        }
+      ],
+      "diff_obj": [
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 18.8295,
+          "dist_mm": 0.0,
+          "pos": [
+            -69.03,
+            -86.2,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_Bowl_Concrete_Structure",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 14.7542,
+          "dist_mm": 0.0,
+          "pos": [
+            -71.85,
+            -65.1,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_Pavilion_Interiors_Structure",
+          "mat2": "RA_Int_ACT_Ceil",
+          "area_m2": 12.6415,
+          "dist_mm": 0.0,
+          "pos": [
+            -75.38,
+            -62.8,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 12.6302,
+          "dist_mm": 0.0,
+          "pos": [
+            72.52,
+            -66.83,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 11.8804,
+          "dist_mm": 0.0,
+          "pos": [
+            -64.98,
+            -101.08,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Bowl_Concrete_Structure",
+          "mat1": "RA_Concrete_Bowl",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Concrete_Bowl",
+          "area_m2": 11.0838,
+          "dist_mm": 0.0,
+          "pos": [
+            -64.19,
+            -93.33,
+            9.5
+          ]
+        },
+        {
+          "obj1": "RA_Pavilion_Interiors_Structure",
+          "mat1": "RA_Int_ACT_Ceil",
+          "obj2": "RA_West_Pavilion_Shell",
+          "mat2": "RA_Alucobond_Silver",
+          "area_m2": 10.2707,
+          "dist_mm": 0.0,
+          "pos": [
+            -69.03,
+            -86.2,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_West_Pavilion_Shell",
+          "mat1": "RA_Alucobond_Silver",
+          "obj2": "RA_Pavilion_Interiors_Structure",
+          "mat2": "RA_Int_ACT_Ceil",
+          "area_m2": 9.1547,
+          "dist_mm": 0.0,
+          "pos": [
+            -75.38,
+            -62.8,
+            37.05
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.8109,
+          "dist_mm": 0.0,
+          "pos": [
+            -2.89,
+            -117.38,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.8109,
+          "dist_mm": 0.0,
+          "pos": [
+            -2.89,
+            -117.38,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.6668,
+          "dist_mm": 0.0,
+          "pos": [
+            -19.95,
+            -122.01,
+            0.0
+          ]
+        },
+        {
+          "obj1": "RA_Embankment_Concourse_Deck",
+          "mat1": "RA_Concrete_Plaza",
+          "obj2": "RA_Field_Turf_Goalposts",
+          "mat2": "RA_Pad_Black",
+          "area_m2": 8.6667,
+          "dist_mm": 0.0,
+          "pos": [
+            -19.95,
+            -122.01,
+            0.0
+          ]
+        }
+      ]
+    },
+    "floating_18mm_count": 58,
+    "floating_18mm_sample": [
+      {
+        "shell_id": 1543,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          2.268,
+          91.46,
+          17.15
+        ],
+        "size": [
+          9.038,
+          1.616,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1544,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -6.784,
+          92.381,
+          17.15
+        ],
+        "size": [
+          9.134,
+          0.508,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1545,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -15.881,
+          92.192,
+          17.15
+        ],
+        "size": [
+          9.117,
+          0.887,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1546,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -24.887,
+          90.896,
+          17.15
+        ],
+        "size": [
+          8.975,
+          1.988,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1547,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -33.668,
+          88.512,
+          17.15
+        ],
+        "size": [
+          8.699,
+          3.06,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1548,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -42.092,
+          85.075,
+          17.15
+        ],
+        "size": [
+          8.293,
+          4.087,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1549,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -50.036,
+          80.638,
+          17.15
+        ],
+        "size": [
+          7.764,
+          5.052,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1550,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -57.379,
+          75.265,
+          17.15
+        ],
+        "size": [
+          7.119,
+          5.942,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 3906,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "z_min": 27.06,
+        "center": [
+          -69.737,
+          -53.543,
+          27.45
+        ],
+        "size": [
+          0.412,
+          1.319,
+          0.78
+        ]
+      },
+      {
+        "shell_id": 3910,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "z_min": 27.06,
+        "center": [
+          -82.524,
+          -6.448,
+          27.45
+        ],
+        "size": [
+          0.412,
+          1.319,
+          0.78
+        ]
+      },
+      {
+        "shell_id": 7724,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 5.757,
+        "center": [
+          19.821,
+          -91.13,
+          5.78
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7736,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 6.817,
+        "center": [
+          20.633,
+          -94.122,
+          6.84
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7748,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 7.877,
+        "center": [
+          21.445,
+          -97.114,
+          7.9
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7760,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 8.937,
+        "center": [
+          22.257,
+          -100.106,
+          8.96
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7772,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 9.997,
+        "center": [
+          23.07,
+          -103.097,
+          10.02
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 8047,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 4.655,
+        "center": [
+          9.858,
+          55.168,
+          5.38
+        ],
+        "size": [
+          2.16,
+          1.19,
+          1.45
+        ]
+      },
+      {
+        "shell_id": 8178,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 1.3,
+        "center": [
+          15.701,
+          80.82,
+          2.1
+        ],
+        "size": [
+          3.738,
+          2.004,
+          1.6
+        ]
+      },
+      {
+        "shell_id": 8239,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 12.8,
+        "center": [
+          22.52,
+          79.173,
+          13.225
+        ],
+        "size": [
+          17.635,
+          16.005,
+          0.85
+        ]
+      },
+      {
+        "shell_id": 8240,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 13.65,
+        "center": [
+          30.658,
+          80.025,
+          16.075
+        ],
+        "size": [
+          1.356,
+          1.481,
+          4.85
+        ]
+      },
+      {
+        "shell_id": 8241,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 13.65,
+        "center": [
+          18.63,
+          86.374,
+          16.075
+        ],
+        "size": [
+          1.352,
+          1.473,
+          4.85
+        ]
+      },
+      {
+        "shell_id": 8242,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 16.85,
+        "center": [
+          24.639,
+          83.2,
+          17.675
+        ],
+        "size": [
+          13.377,
+          7.822,
+          1.65
+        ]
+      },
+      {
+        "shell_id": 8243,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 20.372,
+        "center": [
+          19.64,
+          85.395,
+          20.636
+        ],
+        "size": [
+          1.728,
+          1.218,
+          0.528
+        ]
+      },
+      {
+        "shell_id": 8244,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 18.5,
+        "center": [
+          19.64,
+          85.395,
+          19.436
+        ],
+        "size": [
+          0.585,
+          0.615,
+          1.872
+        ]
+      },
+      {
+        "shell_id": 8245,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 20.372,
+        "center": [
+          21.569,
+          84.378,
+          20.636
+        ],
+        "size": [
+          1.367,
+          1.027,
+          0.528
+        ]
+      },
+      {
+        "shell_id": 8246,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 19.028,
+        "center": [
+          21.569,
+          84.378,
+          19.7
+        ],
+        "size": [
+          0.585,
+          0.615,
+          1.344
+        ]
+      }
+    ],
+    "floating_25mm_count": 58,
+    "floating_25mm_sample": [
+      {
+        "shell_id": 1543,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          2.268,
+          91.46,
+          17.15
+        ],
+        "size": [
+          9.038,
+          1.616,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1544,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -6.784,
+          92.381,
+          17.15
+        ],
+        "size": [
+          9.134,
+          0.508,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1545,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -15.881,
+          92.192,
+          17.15
+        ],
+        "size": [
+          9.117,
+          0.887,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1546,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -24.887,
+          90.896,
+          17.15
+        ],
+        "size": [
+          8.975,
+          1.988,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1547,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -33.668,
+          88.512,
+          17.15
+        ],
+        "size": [
+          8.699,
+          3.06,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1548,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -42.092,
+          85.075,
+          17.15
+        ],
+        "size": [
+          8.293,
+          4.087,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1549,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -50.036,
+          80.638,
+          17.15
+        ],
+        "size": [
+          7.764,
+          5.052,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 1550,
+        "obj": "RA_Bowl_Seating_Signage",
+        "z_min": 15.825,
+        "center": [
+          -57.379,
+          75.265,
+          17.15
+        ],
+        "size": [
+          7.119,
+          5.942,
+          2.65
+        ]
+      },
+      {
+        "shell_id": 3906,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "z_min": 27.06,
+        "center": [
+          -69.737,
+          -53.543,
+          27.45
+        ],
+        "size": [
+          0.412,
+          1.319,
+          0.78
+        ]
+      },
+      {
+        "shell_id": 3910,
+        "obj": "RA_Pavilion_Interiors_Furniture",
+        "z_min": 27.06,
+        "center": [
+          -82.524,
+          -6.448,
+          27.45
+        ],
+        "size": [
+          0.412,
+          1.319,
+          0.78
+        ]
+      },
+      {
+        "shell_id": 7724,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 5.757,
+        "center": [
+          19.821,
+          -91.13,
+          5.78
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7736,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 6.817,
+        "center": [
+          20.633,
+          -94.122,
+          6.84
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7748,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 7.877,
+        "center": [
+          21.445,
+          -97.114,
+          7.9
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7760,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 8.937,
+        "center": [
+          22.257,
+          -100.106,
+          8.96
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 7772,
+        "obj": "RA_South_EndZone_Rohrman",
+        "z_min": 9.997,
+        "center": [
+          23.07,
+          -103.097,
+          10.02
+        ],
+        "size": [
+          25.588,
+          6.994,
+          0.045
+        ]
+      },
+      {
+        "shell_id": 8047,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 4.655,
+        "center": [
+          9.858,
+          55.168,
+          5.38
+        ],
+        "size": [
+          2.16,
+          1.19,
+          1.45
+        ]
+      },
+      {
+        "shell_id": 8178,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 1.3,
+        "center": [
+          15.701,
+          80.82,
+          2.1
+        ],
+        "size": [
+          3.738,
+          2.004,
+          1.6
+        ]
+      },
+      {
+        "shell_id": 8239,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 12.8,
+        "center": [
+          22.52,
+          79.173,
+          13.225
+        ],
+        "size": [
+          17.635,
+          16.005,
+          0.85
+        ]
+      },
+      {
+        "shell_id": 8240,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 13.65,
+        "center": [
+          30.658,
+          80.025,
+          16.075
+        ],
+        "size": [
+          1.356,
+          1.481,
+          4.85
+        ]
+      },
+      {
+        "shell_id": 8241,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 13.65,
+        "center": [
+          18.63,
+          86.374,
+          16.075
+        ],
+        "size": [
+          1.352,
+          1.473,
+          4.85
+        ]
+      },
+      {
+        "shell_id": 8242,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 16.85,
+        "center": [
+          24.639,
+          83.2,
+          17.675
+        ],
+        "size": [
+          13.377,
+          7.822,
+          1.65
+        ]
+      },
+      {
+        "shell_id": 8243,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 20.372,
+        "center": [
+          19.64,
+          85.395,
+          20.636
+        ],
+        "size": [
+          1.728,
+          1.218,
+          0.528
+        ]
+      },
+      {
+        "shell_id": 8244,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 18.5,
+        "center": [
+          19.64,
+          85.395,
+          19.436
+        ],
+        "size": [
+          0.585,
+          0.615,
+          1.872
+        ]
+      },
+      {
+        "shell_id": 8245,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 20.372,
+        "center": [
+          21.569,
+          84.378,
+          20.636
+        ],
+        "size": [
+          1.367,
+          1.027,
+          0.528
+        ]
+      },
+      {
+        "shell_id": 8246,
+        "obj": "RA_Tiller_Tunnel_RailYard",
+        "z_min": 19.028,
+        "center": [
+          21.569,
+          84.378,
+          19.7
+        ],
+        "size": [
+          0.585,
+          0.615,
+          1.344
+        ]
+      }
+    ],
+    "blocked_glazing_count": 164,
+    "blocked_glazing_sample": [],
+    "sky_leaks": {
+      "Gate_K_Lobby_F01": {
+        "pos_xy": [
+          -86.82,
+          -46.6,
+          11.2
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 5.0
+      },
+      "Buchanan_Club_F03": {
+        "pos_xy": [
+          -77.17,
+          -43.98,
+          26.5
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 1.91
+      },
+      "Luxury_Suite_F04_mid": {
+        "pos_xy": [
+          -73.31,
+          -42.93,
+          30.5
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "Luxury_Suite_F05_mid": {
+        "pos_xy": [
+          -73.31,
+          -42.93,
+          35.0
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.25
+      },
+      "Shively_Press_Box_F06": {
+        "pos_xy": [
+          -73.31,
+          -42.93,
+          39.0
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.25
+      },
+      "Tiller_Tunnel_mid": {
+        "pos_xy": [
+          21.83,
+          72.24,
+          2.2
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 2.35
+      },
+      "PAV_N_interior": {
+        "pos_xy": [
+          -32.39,
+          104.05,
+          11.2
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      },
+      "PAV_E2_interior": {
+        "pos_xy": [
+          84.7,
+          -0.53,
+          11.2
+        ],
+        "up_rays": 9,
+        "sky_misses": 0,
+        "min_ceiling_hit_m": 0.5
+      }
+    },
+    "bvh_overlap_sat_4mm_total": 0,
+    "bvh_overlap_sat_note": "Blender BVHTree.overlap() misses exact 0.00 mm coplanar parallel triangles; true AABB-sweep 2D-clipped SAT below captures all coplanar overlaps.",
+    "sat_top_overlaps_by_area": [
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 16,
+        "total_area_m2": 1053.734
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Concrete_Plaza",
+        "tri_pairs": 379,
+        "total_area_m2": 366.823
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Bowl_Concrete_Structure",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 141,
+        "total_area_m2": 307.924
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_West_Pavilion_Shell",
+        "mat1": "RA_Concrete_Bowl",
+        "obj2": "RA_West_Pavilion_Shell",
+        "mat2": "RA_Alucobond_Silver",
+        "tri_pairs": 6,
+        "total_area_m2": 200.478
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Hill_Grass",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Hill_Grass",
+        "tri_pairs": 10,
+        "total_area_m2": 171.416
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_West_Pavilion_Shell",
+        "mat1": "RA_Alucobond_Silver",
+        "obj2": "RA_West_Pavilion_Shell",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 3,
+        "total_area_m2": 157.942
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_South_EndZone_Rohrman",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_South_EndZone_Rohrman",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 7,
+        "total_area_m2": 147.917
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 5,
+        "total_area_m2": 119.55
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Bowl",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Concrete_Plaza",
+        "tri_pairs": 2,
+        "total_area_m2": 84.469
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Bowl_Concrete_Structure",
+        "mat1": "RA_Concrete_Bowl",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Concrete_Plaza",
+        "tri_pairs": 51,
+        "total_area_m2": 77.42
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_Plaster",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_Cherry",
+        "tri_pairs": 92,
+        "total_area_m2": 63.093
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Field_Turf_Goalposts",
+        "mat2": "RA_Pad_Black",
+        "tri_pairs": 8,
+        "total_area_m2": 61.549
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Concourse_Pavilions_Canopies",
+        "mat1": "RA_Roof_TPO",
+        "obj2": "RA_Concourse_Pavilions_Canopies",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 56,
+        "total_area_m2": 57.246
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_ACT_Ceil",
+        "obj2": "RA_West_Pavilion_Shell",
+        "mat2": "RA_Alucobond_Silver",
+        "tri_pairs": 5,
+        "total_area_m2": 46.724
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Tiller_Tunnel_RailYard",
+        "mat1": "RA_Concrete_Dark",
+        "obj2": "RA_Tiller_Tunnel_RailYard",
+        "mat2": "RA_Concrete_Dark",
+        "tri_pairs": 61,
+        "total_area_m2": 31.963
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Concourse_Pavilions_Canopies",
+        "mat1": "RA_Int_Restroom_Tile",
+        "obj2": "RA_Concourse_Pavilions_Canopies",
+        "mat2": "RA_Int_Stainless",
+        "tri_pairs": 10,
+        "total_area_m2": 27.92
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Concourse_Pavilions_Canopies",
+        "mat1": "RA_Brick_Red",
+        "obj2": "RA_Concourse_Pavilions_Canopies",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 110,
+        "total_area_m2": 25.401
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Concrete_Plaza",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Hill_Grass",
+        "tri_pairs": 3,
+        "total_area_m2": 24.551
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_Carpet_Beige",
+        "obj2": "RA_West_Pavilion_Shell",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 4,
+        "total_area_m2": 24.512
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Embankment_Concourse_Deck",
+        "mat1": "RA_Hill_Grass",
+        "obj2": "RA_Embankment_Concourse_Deck",
+        "mat2": "RA_Concrete_Plaza",
+        "tri_pairs": 4,
+        "total_area_m2": 23.928
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_South_EndZone_Rohrman",
+        "mat1": "RA_Limestone",
+        "obj2": "RA_South_EndZone_Rohrman",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 12,
+        "total_area_m2": 22.065
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_West_Pavilion_Shell",
+        "mat1": "RA_Alucobond_Silver",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_ACT_Ceil",
+        "tri_pairs": 2,
+        "total_area_m2": 21.796
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_ACT_Ceil",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_Carpet_Beige",
+        "tri_pairs": 12,
+        "total_area_m2": 20.076
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_ACT_Ceil",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_Carpet_Dark",
+        "tri_pairs": 12,
+        "total_area_m2": 20.076
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_Bowl_Concrete_Structure",
+        "mat1": "RA_Concrete_Bowl",
+        "obj2": "RA_West_Pavilion_Shell",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 2,
+        "total_area_m2": 17.042
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Concourse_Pavilions_Canopies",
+        "mat1": "RA_Int_Restroom_Tile",
+        "obj2": "RA_Concourse_Pavilions_Canopies",
+        "mat2": "RA_Brick_Red",
+        "tri_pairs": 22,
+        "total_area_m2": 15.393
+      },
+      {
+        "category": "diff_obj",
+        "obj1": "RA_West_Pavilion_Shell",
+        "mat1": "RA_Concrete_Bowl",
+        "obj2": "RA_Bowl_Concrete_Structure",
+        "mat2": "RA_Concrete_Bowl",
+        "tri_pairs": 4,
+        "total_area_m2": 15.139
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_South_EndZone_Rohrman",
+        "mat1": "RA_Steel_Black",
+        "obj2": "RA_South_EndZone_Rohrman",
+        "mat2": "RA_Steel_Black",
+        "tri_pairs": 14,
+        "total_area_m2": 14.08
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_Cherry",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_Plaster",
+        "tri_pairs": 110,
+        "total_area_m2": 12.951
+      },
+      {
+        "category": "same_obj_diff_shell",
+        "obj1": "RA_Pavilion_Interiors_Structure",
+        "mat1": "RA_Int_Carpet_Beige",
+        "obj2": "RA_Pavilion_Interiors_Structure",
+        "mat2": "RA_Int_Plaster",
+        "tri_pairs": 12,
+        "total_area_m2": 12.71
+      }
+    ],
+    "sharp_poly_smooth_edges_gt65": 0,
+    "floating_18mm_precise_bfs_count": 56,
+    "floating_25mm_precise_bfs_count": 56,
+    "floating_breakdown": {
+      "north_rim_fascia_panels": {
+        "count": 8,
+        "gap_mm_range": [
+          98.5,
+          190.5
+        ],
+        "obj": "RA_Bowl_Seating_Signage"
+      },
+      "sez_drink_rails": {
+        "count": 5,
+        "gap_mm_range": [
+          102.8,
+          102.8
+        ],
+        "obj": "RA_South_EndZone_Rohrman"
+      },
+      "tiller_tunnel_signs_murals": {
+        "count": 2,
+        "gap_mm_range": [
+          50.0,
+          50.0
+        ],
+        "obj": "RA_Tiller_Tunnel_RailYard"
+      },
+      "tiller_upper_bridge_columns_letters": {
+        "count": 41,
+        "gap_mm_range": [
+          100.0,
+          9000.0
+        ],
+        "obj": "RA_Tiller_Tunnel_RailYard"
+      }
+    },
+    "blocked_glazing_note": "164 triangles in RA_West_Pavilion_Glazing at Z=24.75m blocked on both sides (<0.25m) by RA_Pavilion_Interiors_Structure (RA_Int_Carpet_Beige) F03 floor slab.",
+    "se_grand_stair_headroom_m": 0.6,
+    "se_grand_stair_note": "Top treads of SE Grand Stair (Z=8.85m) sit directly under uncut South Concourse Bridge slab (RA_South_EndZone_Rohrman, Z=9.45m) with 0.60m headroom."
+  },
+  "mesh_inventory": [
+    {
+      "name": "RA_Bowl_Concrete_Structure",
+      "verts": 8048,
+      "faces": 5842,
+      "tris": 12460,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -84.187,
+        -95.267,
+        0.95
+      ],
+      "bounds_max": [
+        86.786,
+        92.321,
+        24.8
+      ],
+      "materials": [
+        "RA_Concrete_Bowl",
+        "RA_Steel_Black"
+      ]
+    },
+    {
+      "name": "RA_Bowl_Seating_Signage",
+      "verts": 5240,
+      "faces": 3930,
+      "tris": 7860,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -83.415,
+        -94.716,
+        1.484
+      ],
+      "bounds_max": [
+        85.823,
+        92.635,
+        24.3
+      ],
+      "materials": [
+        "RA_Seat_Silver",
+        "RA_Seat_Slate",
+        "RA_Seat_Gold",
+        "RA_Seat_Black",
+        "Tex_North_Fascia",
+        "RA_Steel_Black",
+        "Tex_North_Ribbon",
+        "RA_Int_LED_Gold"
+      ]
+    },
+    {
+      "name": "RA_Concourse_Pavilions_Canopies",
+      "verts": 2536,
+      "faces": 1796,
+      "tris": 4016,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -109.912,
+        -83.574,
+        9.5
+      ],
+      "bounds_max": [
+        111.804,
+        113.769,
+        14.9
+      ],
+      "materials": [
+        "RA_Brick_Red",
+        "RA_Limestone",
+        "RA_Roof_TPO",
+        "RA_Steel_Black",
+        "RA_Int_Restroom_Tile",
+        "RA_Int_Subway_Tile",
+        "RA_Int_Stainless",
+        "RA_Int_Granite",
+        "Tex_Concession_Menu",
+        "RA_Int_Luminaire",
+        "RA_Int_Walnut",
+        "RA_Int_Porcelain",
+        "RA_Int_Chrome",
+        "RA_Int_Mirror",
+        "RA_Int_Stall_Gray",
+        "RA_White_Trim",
+        "RA_PTFE_Canopy"
+      ]
+    },
+    {
+      "name": "RA_Embankment_Concourse_Deck",
+      "verts": 912,
+      "faces": 684,
+      "tris": 1368,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -127.557,
+        -152.843,
+        0.0
+      ],
+      "bounds_max": [
+        128.182,
+        132.826,
+        10.55
+      ],
+      "materials": [
+        "RA_Concrete_Plaza",
+        "RA_Concrete_Bowl",
+        "RA_Limestone",
+        "RA_Hill_Grass",
+        "RA_Brick_Red"
+      ]
+    },
+    {
+      "name": "RA_Field_Turf_Goalposts",
+      "verts": 1100,
+      "faces": 776,
+      "tris": 1748,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -43.999,
+        -91.215,
+        0.0
+      ],
+      "bounds_max": [
+        50.377,
+        52.133,
+        12.2
+      ],
+      "materials": [
+        "RA_Turf_Apron",
+        "Tex_Field_Rohrman",
+        "RA_Pad_Black",
+        "RA_Goalpost_Yellow",
+        "RA_Seat_Silver",
+        "RA_Steel_Black",
+        "RA_Limestone"
+      ]
+    },
+    {
+      "name": "RA_Musco_Lighting_System",
+      "verts": 2236,
+      "faces": 1534,
+      "tris": 3640,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -84.731,
+        -124.877,
+        0.0
+      ],
+      "bounds_max": [
+        97.817,
+        76.02,
+        46.54
+      ],
+      "materials": [
+        "RA_Steel_Black",
+        "RA_Steel_Galv",
+        "RA_LED_Flood"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Interiors_Furniture",
+      "verts": 125248,
+      "faces": 113230,
+      "tris": 230308,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -97.601,
+        -100.085,
+        9.58
+      ],
+      "bounds_max": [
+        -51.886,
+        12.994,
+        38.92
+      ],
+      "materials": [
+        "Tex_Motion_P",
+        "RA_Int_Plaster",
+        "Tex_Lobby_Mural",
+        "RA_Int_Cherry",
+        "RA_Int_Stainless",
+        "RA_Int_Granite",
+        "RA_Steel_Black",
+        "RA_Int_Walnut",
+        "RA_Int_Leather_Black",
+        "RA_Int_Luminaire",
+        "RA_Seat_Gold",
+        "Tex_Press_Monitor",
+        "RA_Int_Leather_Tan",
+        "RA_Int_Mirror",
+        "Tex_Exit_Sign",
+        "RA_Int_Oak"
+      ]
+    },
+    {
+      "name": "RA_Pavilion_Interiors_Structure",
+      "verts": 2016,
+      "faces": 1494,
+      "tris": 3060,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -109.055,
+        -103.552,
+        9.5
+      ],
+      "bounds_max": [
+        -50.952,
+        14.309,
+        41.39
+      ],
+      "materials": [
+        "RA_Int_Terrazzo",
+        "RA_Int_Plaster",
+        "RA_Int_Carpet_Beige",
+        "RA_Int_ACT_Ceil",
+        "RA_Int_Luminaire",
+        "RA_Int_Cherry",
+        "RA_Int_Stainless",
+        "RA_Int_LED_Green",
+        "RA_Concrete_Bowl",
+        "RA_Int_Carpet_Dark"
+      ]
+    },
+    {
+      "name": "RA_South_EndZone_Rohrman",
+      "verts": 5524,
+      "faces": 3736,
+      "tris": 9100,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -42.208,
+        -143.45,
+        0.95
+      ],
+      "bounds_max": [
+        95.976,
+        -64.462,
+        33.55
+      ],
+      "materials": [
+        "RA_Concrete_Bowl",
+        "RA_Seat_Silver",
+        "RA_Seat_Slate",
+        "RA_Steel_Black",
+        "RA_White_Trim",
+        "RA_Concrete_Plaza",
+        "RA_Seat_Black",
+        "RA_Brick_Red",
+        "RA_Limestone",
+        "RA_Purdue_Gold",
+        "Tex_Rohrman_Screen",
+        "Tex_Rohrman_Rear",
+        "Tex_Tyler_Trent",
+        "RA_Slate_Roof"
+      ]
+    },
+    {
+      "name": "RA_Tiller_Tunnel_RailYard",
+      "verts": 2684,
+      "faces": 1822,
+      "tris": 4408,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        0.888,
+        44.94,
+        0.0
+      ],
+      "bounds_max": [
+        33.832,
+        93.599,
+        20.9
+      ],
+      "materials": [
+        "RA_Concrete_Dark",
+        "Tex_Motion_P",
+        "RA_Int_Rubber_Black",
+        "RA_Purdue_Gold",
+        "RA_Int_LED_Gold",
+        "Tex_Tiller_Mural",
+        "RA_Steel_Black",
+        "RA_Int_ACT_Ceil",
+        "RA_Int_Walnut",
+        "RA_Int_Oak",
+        "RA_Int_Chrome",
+        "RA_Int_Luminaire",
+        "RA_Concrete_Bowl",
+        "RA_Concrete_Plaza"
+      ]
+    },
+    {
+      "name": "RA_West_Pavilion_Glazing",
+      "verts": 1976,
+      "faces": 1482,
+      "tris": 2964,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -106.831,
+        -100.095,
+        9.55
+      ],
+      "bounds_max": [
+        -50.102,
+        19.917,
+        41.4
+      ],
+      "materials": [
+        "RA_Glazing_Clear"
+      ]
+    },
+    {
+      "name": "RA_West_Pavilion_Shell",
+      "verts": 2968,
+      "faces": 2206,
+      "tris": 4492,
+      "non_manifold_edges": 0,
+      "bounds_min": [
+        -113.333,
+        -108.204,
+        9.5
+      ],
+      "bounds_max": [
+        -48.176,
+        21.745,
+        45.22
+      ],
+      "materials": [
+        "RA_Brick_Red",
+        "RA_Brick_Charcoal",
+        "RA_Limestone",
+        "RA_Alucobond_Silver",
+        "RA_Steel_Black",
+        "Tex_Motion_P",
+        "RA_Concrete_Bowl",
+        "Tex_Pav_Purdue",
+        "Tex_Pav_RossAde",
+        "RA_Roof_Silver"
+      ]
+    }
+  ]
+}
