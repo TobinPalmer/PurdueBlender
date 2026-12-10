@@ -56,9 +56,9 @@ def _add_crenellations(mb, s0, s1, d0, d1, z_base, h=0.68, step=1.35):
 def _add_tudor_dormer(mb, fr, sc, z0, w=1.55, h_wall=1.22, h_peak=2.05, d_in=2.35):
     """Half-timbered cream-stucco gabled roof dormer w/ variegated clay-tile pitched roof & white casement window!"""
     hw = 0.5 * w; ov = 0.14
-    # Dormer cheeks + front lower/side trim framing recessed white casement window
-    mb.fbox(fr, sc - hw, sc - hw + 0.14, 0.0, d_in, z0, z0 + h_wall, "stucco")
-    mb.fbox(fr, sc + hw - 0.14, sc + hw, 0.0, d_in, z0, z0 + h_wall, "stucco")
+    # Dormer cheeks clad in variegated red-slate roof material (ONLY front gable pediment is white stucco per sv_01!)
+    mb.fbox(fr, sc - hw, sc - hw + 0.14, 0.0, d_in, z0, z0 + h_wall, "roof_tile")
+    mb.fbox(fr, sc + hw - 0.14, sc + hw, 0.0, d_in, z0, z0 + h_wall, "roof_tile")
     mb.fbox(fr, sc - hw, sc + hw, 0.0, 0.16, z0, z0 + 0.16, "timber")
     _add_tudor_win(mb, fr, sc, w - 0.28, z0 + 0.16, z0 + h_wall, panes_x=2, stone_sill=False)
     # Dark-timber corner & gable framing + cream stucco triangular tympanum
@@ -88,7 +88,11 @@ def _add_stone_quoined_arch(mb, fr, sc, w=2.30, z0=0.90, z1=3.55, has_window=Tru
     mb.fbox(fr, sc - hw - 0.42, sc + hw + 0.42, -0.08, 0.08, z0 - 0.16, z0, "limestone")
     if has_window:
         if is_door:
-            _add_tudor_win(mb, fr, sc, w - 0.10, z0, z1 - 0.04, panes_x=2, stone_sill=False)
+            # Raised walnut lower door kickplate (z0..z0+0.44) + clean upper glazed French doors (0 blocked glazing!)
+            mb.fbox(fr, sc - hw + 0.05, sc + hw - 0.05, 0.08, 0.22, z0, z0 + 0.44, "walnut")
+            _add_tudor_win(mb, fr, sc, w - 0.10, z0 + 0.44, z1 - 0.04, panes_x=2, stone_sill=False)
+            mb.fbox(fr, sc - 0.12, sc - 0.06, 0.04, 0.08, z0 + 0.88, z0 + 1.06, "brass")
+            mb.fbox(fr, sc + 0.06, sc + 0.12, 0.04, 0.08, z0 + 0.88, z0 + 1.06, "brass")
         else:
             _add_tudor_win(mb, fr, sc, w - 0.14, z0 + 0.25, z1 - 0.08, panes_x=2, stone_sill=True)
     else:
@@ -151,8 +155,19 @@ def build_exterior(mb):
             _add_tudor_win(mb, fr_ne, sc, 1.16, za, zb, panes_x=2)
     mb.wall_holes(fr_ne, 0.0, fr_ne.L, 0.0, T_WALL, 0.0, Z_NORTH - 0.72, ne_holes, "brick", "plaster", "plaster")
     _add_crenellations(mb, ns1 - T_WALL, ns1 + 0.02, nd0, nd1, Z_NORTH - 0.72, h=0.62, step=1.48)
-    # Bright white flat TPO roof on North 3-story wing (exact esri_z20!)
-    mb.box(ns0 + 0.28, ns1 - 0.28, nd0 + 0.28, nd1 - 0.28, Z_NORTH - 0.42, Z_NORTH - 0.28, "roof_white")
+    # Bright white flat TPO roof on North 3-story wing w/ roof access hatch, twin HVAC condensers & vent stacks (esri_z20!)
+    z_rt = Z_NORTH - 0.28
+    mb.box(ns0 + 0.28, ns1 - 0.28, nd0 + 0.28, nd1 - 0.28, Z_NORTH - 0.42, z_rt, "roof_white")
+    # Roof access hatch
+    mb.box(-5.80, -4.55, 3.60, 4.75, z_rt, z_rt + 0.34, "charcoal")
+    mb.box(-5.86, -4.49, 3.54, 4.81, z_rt + 0.34, z_rt + 0.42, "stainless")
+    # 2 low-profile brushed-metal HVAC condenser units w/ louvered dark top grilles
+    for hx in (1.50, 4.10):
+        mb.box(hx, hx + 1.25, 3.85, 5.05, z_rt, z_rt + 0.56, "stainless")
+        mb.box(hx + 0.12, hx + 1.13, 3.97, 4.93, z_rt + 0.56, z_rt + 0.59, "charcoal")
+    # 3 iron plumbing roof vent stacks
+    for vx, vy in [(-1.80, 5.20), (6.80, 4.15), (8.20, 5.40)]:
+        mb.cyl_z(*A_FRM.xy(vx, vy), z_rt, z_rt + 0.48, 0.075, 0.075, segs=12, mk="iron")
 
     # =========================================================================
     # 2. MAIN 2.5-STORY TUDOR REVIVAL WEST FRONT WALL (s=-4.35, d=[-20.67..1.55])
@@ -174,12 +189,18 @@ def build_exterior(mb):
     mb.fbox(fr_mw, pc - 0.98, pc - 0.72, -0.09, 0.06, Z_L1, 3.18, "limestone")
     mb.fbox(fr_mw, pc + 0.72, pc + 0.98, -0.09, 0.06, Z_L1, 3.18, "limestone")
     mb.fbox(fr_mw, pc - 0.72, pc + 0.72, 0.14, 0.24, Z_L1, 3.18, "walnut")
-    # Carved Tudor raised walnut door stiles & rails + brass pull handle
-    mb.fbox(fr_mw, pc - 0.56, pc - 0.08, 0.12, 0.14, Z_L1 + 0.22, Z_L1 + 1.02, "oak_trim")
-    mb.fbox(fr_mw, pc + 0.08, pc + 0.56, 0.12, 0.14, Z_L1 + 0.22, Z_L1 + 1.02, "oak_trim")
-    mb.fbox(fr_mw, pc - 0.56, pc - 0.08, 0.12, 0.14, Z_L1 + 1.18, Z_L1 + 2.12, "oak_trim")
-    mb.fbox(fr_mw, pc + 0.08, pc + 0.56, 0.12, 0.14, Z_L1 + 1.18, Z_L1 + 2.12, "oak_trim")
+    # Carved Tudor raised walnut door stiles & rails + brass pull handles on BOTH exterior & interior faces (ext_10 & int_10!)
+    for d_pa, d_pb in [(0.12, 0.14), (0.24, 0.26)]:
+        mb.fbox(fr_mw, pc - 0.56, pc - 0.08, d_pa, d_pb, Z_L1 + 0.22, Z_L1 + 1.02, "oak_trim")
+        mb.fbox(fr_mw, pc + 0.08, pc + 0.56, d_pa, d_pb, Z_L1 + 0.22, Z_L1 + 1.02, "oak_trim")
+        mb.fbox(fr_mw, pc - 0.56, pc - 0.08, d_pa, d_pb, Z_L1 + 1.18, Z_L1 + 2.12, "oak_trim")
+        mb.fbox(fr_mw, pc + 0.08, pc + 0.56, d_pa, d_pb, Z_L1 + 1.18, Z_L1 + 2.12, "oak_trim")
     mb.fbox(fr_mw, pc + 0.54, pc + 0.62, 0.08, 0.14, Z_L1 + 0.95, Z_L1 + 1.25, "brass")
+    mb.fbox(fr_mw, pc + 0.48, pc + 0.62, 0.24, 0.30, Z_L1 + 1.02, Z_L1 + 1.07, "brass")
+    # Interior oak doorway casing trim around front door (int_10!)
+    mb.fbox(fr_mw, pc - 0.80, pc - 0.72, T_WALL - 0.02, T_WALL + 0.02, Z_L1, 3.24, "oak_trim")
+    mb.fbox(fr_mw, pc + 0.72, pc + 0.80, T_WALL - 0.02, T_WALL + 0.02, Z_L1, 3.24, "oak_trim")
+    mb.fbox(fr_mw, pc - 0.80, pc + 0.80, T_WALL - 0.02, T_WALL + 0.02, 3.18, 3.26, "oak_trim")
     _add_tudor_win(mb, fr_mw, pc - 1.35, 0.40, 1.65, 2.95, panes_x=1)
     _add_tudor_win(mb, fr_mw, pc + 1.35, 0.40, 1.65, 2.95, panes_x=1)
 
@@ -216,10 +237,23 @@ def build_exterior(mb):
         mb.fbox(fr_mw, px - 0.06, px + 0.06, -2.18, -2.10, 2.60, 2.82, "lamp_glow")
     # Flat pale limestone porch roof & entablature fascia (Z=4.18..4.68m, exact acacia_front_porch.jpg!)
     mb.fbox(fr_mw, pc - 3.12, pc + 3.12, -2.22, 0.0, 4.18, 4.66, "limestone")
-    # Illuminated Warm-Gold "ACACIA" Arch Panel framed cleanly inside porch header (Z=3.48..4.18m!)
-    mb.fbox(fr_mw, pc - 2.15, pc + 2.15, -2.00, -1.78, 3.45, 4.18, "limestone")
-    mb.quad(fr_mw.pt(pc - 2.02, -2.01, 3.52), fr_mw.pt(pc + 2.02, -2.01, 3.52),
-            fr_mw.pt(pc + 2.02, -2.01, 4.12), fr_mw.pt(pc - 2.02, -2.01, 4.12), "tex_porch", uvs=uv01)
+    # Segmental Indiana Limestone Porch Arch Spandrel w/ Curved Embossed Gold "ACACIA" Letters (exact sv_05_waldron_west_zoom.jpg!)
+    # Sculpted curved 3D limestone arch backing segments strictly following the segmental arch opening (Z=2.92..4.18m!)
+    n_arch = 16
+    for i in range(n_arch):
+        u0, u1 = -1.0 + 2.0 * i / n_arch, -1.0 + 2.0 * (i + 1) / n_arch
+        a0, a1 = math.radians(90.0 - u0 * 66.0), math.radians(90.0 - u1 * 66.0)
+        z_a0 = min(4.18, 2.92 + 0.92 * (math.sin(a0) - math.sin(math.radians(24.0))) / (1.0 - math.sin(math.radians(24.0))))
+        z_a1 = min(4.18, 2.92 + 0.92 * (math.sin(a1) - math.sin(math.radians(24.0))) / (1.0 - math.sin(math.radians(24.0))))
+        sa, sb = pc + u0 * 2.10, pc + u1 * 2.10
+        # Extrude clean curved limestone arch soffit & top spandrel depth (-2.00..-1.68)
+        mb.quad(fr_mw.pt(sa, -2.00, z_a0), fr_mw.pt(sb, -2.00, z_a1),
+                fr_mw.pt(sb, -1.68, z_a1), fr_mw.pt(sa, -1.68, z_a0), "limestone")
+        mb.quad(fr_mw.pt(sa, -1.68, z_a0), fr_mw.pt(sb, -1.68, z_a1),
+                fr_mw.pt(sb, -1.68, 4.18), fr_mw.pt(sa, -1.68, 4.18), "limestone")
+    # Crisp alpha-cut segmental limestone arch front face w/ curved gold "A C A C I A" letters!
+    mb.quad(fr_mw.pt(pc - 2.10, -2.01, 2.92), fr_mw.pt(pc + 2.10, -2.01, 2.92),
+            fr_mw.pt(pc + 2.10, -2.01, 4.18), fr_mw.pt(pc - 2.10, -2.01, 4.18), "tex_porch", uvs=uv01)
     # 5 Wide Concrete Entry Steps w/ Black Wrought-Iron Handrails descending West from porch!
     for i in range(5):
         zt = Z_L1 * (5 - i) / 6.0
@@ -286,9 +320,17 @@ def build_exterior(mb):
     _add_stone_quoined_arch(mb, fr_ss, 1.95, w=2.24, z0=0.90, z1=3.52, has_window=True)
     _add_stone_quoined_arch(mb, fr_ss, 5.55, w=2.24, z0=0.90, z1=3.52, has_window=True)
 
-    fr_sw = _wfr(ss0, sd1, ss0, sd0)  # West face of Sun Room w/ 1 grand arched stone-quoined French-door bay (sv_04!)
+    fr_sw = _wfr(ss0, sd1, ss0, sd0)  # West face of Sun Room w/ framed glass Tudor entry door & concrete steps (sv_04!)
     mb.wall_holes(fr_sw, 0.0, fr_sw.L - T_WALL, 0.0, T_WALL, 0.0, Z_SUN, [(0.65, 2.45, 0.85, 3.45)], "brick", "plaster", "plaster")
     _add_stone_quoined_arch(mb, fr_sw, 1.55, w=1.90, z0=0.85, z1=3.48, has_window=True, is_door=True)
+    # 4 concrete West Sun Room exterior entry steps + black wrought-iron handrail descending to grade!
+    for i in range(4):
+        zt = Z_L1 * (4 - i) / 4.0
+        mb.fbox(fr_sw, 0.62, 2.48, -0.34 * (i + 1) - 0.16, -0.34 * i - 0.16, 0.0, zt, "concrete")
+    mb.fbox(fr_sw, 0.56, 2.54, -2.10, -1.52, -0.02, 0.04, "concrete")
+    mb.cyl_axis(fr_sw.pt(0.68, -0.22, Z_L1 + 0.88), fr_sw.pt(0.68, -1.52, 0.90), 0.020, "iron", segs=8)
+    mb.cyl_z(*fr_sw.xy(0.68, -0.22), Z_L1, Z_L1 + 0.88, 0.018, 0.018, segs=8, mk="iron")
+    mb.cyl_z(*fr_sw.xy(0.68, -1.52), 0.0, 0.90, 0.018, 0.018, segs=8, mk="iron")
     # 2F Rooftop Balcony deck, limestone parapet w/ corner ball finials & black wrought-iron balustrade (sv_02!)
     mb.box(ss0, ss1, sd0, sd1, Z_SUN - 0.16, Z_SUN, "concrete")
     mb.box(ss0 - 0.06, ss1 + 0.04, sd0 - 0.06, sd0 + 0.34, Z_SUN, Z_SUN + 0.34, "limestone")

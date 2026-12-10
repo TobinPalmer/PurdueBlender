@@ -123,16 +123,40 @@ def make_stucco_and_stone():
     save_ss(im, "acacia_bath_floor.png")
 
 def make_acacia_branding_and_art():
-    # 1. Illuminated Gold ACACIA Porch Arch Sign (matching acacia_front_porch.jpg!)
-    im = Image.new("RGBA", (1800, 420), (248, 194, 86, 255))
+    # 1. Segmental Indiana Limestone Porch Arch Spandrel w/ Curved Backlit Gold "ACACIA" Letters (exact sv_05_waldron_west_zoom.jpg!)
+    W_p, H_p = 1800, 720
+    im = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    for y in range(420):
-        t = abs(y - 210) / 210.0
-        r = int(252 - 18 * t); g = int(206 - 28 * t); b = int(104 - 24 * t)
-        dr.line([(0, y), (1800, y)], fill=(r, g, b, 255))
-    dr.rectangle([18, 18, 1782, 402], outline=(140, 88, 22, 255), width=14)
-    dr.rectangle([38, 38, 1762, 382], outline=(196, 134, 42, 255), width=6)
-    dr.text((900, 212), "A  C  A  C  I  A", fill=(36, 22, 10, 255), font=fnt(196), anchor="mm")
+    # Draw pale Indiana limestone spandrel above segmental arch opening (center x=900, arch crown y=290, springings y=680!)
+    arch_pts = [(0, 0), (W_p, 0), (W_p, H_p)]
+    for i in range(41):
+        t = 1.0 - i / 40.0  # right to left
+        ang = math.radians(24.0 + t * 132.0)  # gentle segmental arch
+        x = int(W_p * 0.5 + (W_p * 0.54) * math.cos(ang))
+        y = int(H_p * 1.62 - (H_p * 1.24) * math.sin(ang))
+        arch_pts.append((max(0, min(W_p, x)), max(220, min(H_p, y))))
+    arch_pts.append((0, H_p))
+    dr.polygon(arch_pts, fill=(212, 204, 186, 255))
+    # Subtle warm gold inner arch trim molding
+    trim_pts = arch_pts[3:-1]
+    dr.line(trim_pts, fill=(176, 166, 146, 255), width=22)
+    dr.line([(x, y - 16) for x, y in trim_pts], fill=(232, 198, 128, 255), width=6)
+    # 6 individually curved, unstretched gold-serif "A C A C I A" letters hugging the exact segmental arch curve!
+    f_arch = fnt(132)
+    letters = "ACACIA"
+    for idx, ch in enumerate(letters):
+        u = (idx - 2.5) / 2.5  # -1.0 .. +1.0
+        ang_rad = math.radians(90.0 - u * 23.0)
+        cx = int(W_p * 0.5 + 880 * math.cos(ang_rad))
+        cy = int(H_p * 1.56 - 920 * math.sin(ang_rad))
+        rot_deg = -u * 16.0
+        tile = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+        tdr = ImageDraw.Draw(tile)
+        # Warm backlit golden halo + crisp dark-bronze embossed gold letter face
+        tdr.text((112, 114), ch, fill=(76, 52, 18, 220), font=f_arch, anchor="mm")
+        tdr.text((110, 110), ch, fill=(214, 168, 52, 255), font=f_arch, anchor="mm")
+        rot = tile.rotate(rot_deg, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(rot, (cx - rot.width // 2, cy - rot.height // 2))
     save_ss(im, "acacia_porch_arch.png")
 
     # 2. Iconic Black & Gold "Acacia / AKAKIA" Patio Terrace Sign (exact sv_04/sv_05!)
@@ -154,15 +178,15 @@ def make_acacia_branding_and_art():
     dr.text((700, 450), "608 WALDRON STREET  •  WEST LAFAYETTE", fill=(214, 180, 74, 255), font=fnt(36, "sans"), anchor="mm")
     save_ss(im, "acacia_monument_sign.png")
 
-    # 4. Inlaid Lobby Terrazzo Crest Medallion ("ACACIA • PURDUE 1907" — exact acacia_plan_gallery_3.jpeg CREST!)
-    im = Image.new("RGBA", (1024, 1024), (220, 214, 200, 255))
+    # 4. Flush Circular Inlaid Lobby Terrazzo Crest Medallion (TRANSPARENT outer corners — ZERO square patch!)
+    im = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
-    dr.ellipse([48, 48, 976, 976], fill=(24, 22, 20, 255), outline=(218, 178, 56, 255), width=22)
-    dr.ellipse([96, 96, 928, 928], outline=(218, 178, 56, 255), width=8)
+    dr.ellipse([36, 36, 988, 988], fill=(24, 22, 20, 255), outline=(218, 178, 56, 255), width=26)
+    dr.ellipse([88, 88, 936, 936], outline=(218, 178, 56, 255), width=10)
     # Iconic Acacia 3-4-5 right triangle emblem in gold!
-    dr.polygon([(512, 200), (270, 690), (754, 690)], outline=(232, 192, 62, 255), width=18)
-    dr.text((512, 500), "A", fill=(232, 192, 62, 255), font=fnt(200), anchor="mm")
-    dr.text((512, 790), "ACACIA • 1907", fill=(238, 202, 76, 255), font=fnt(64, "sans"), anchor="mm")
+    dr.polygon([(512, 192), (266, 688), (758, 688)], outline=(232, 192, 62, 255), width=18)
+    dr.text((512, 498), "A", fill=(232, 192, 62, 255), font=fnt(204), anchor="mm")
+    dr.text((512, 792), "ACACIA • 1907", fill=(238, 202, 76, 255), font=fnt(64, "sans"), anchor="mm")
     save_ss(im, "acacia_lobby_crest.png")
 
     # 5. Founders' Wall Bronze Roster Plaque (Founders' Room!)
@@ -256,34 +280,31 @@ def make_acacia_branding_and_art():
         dr.rectangle([60, 100 + k*72, 740, 150 + k*72], fill=(34, 42, 58, 255), outline=(92, 112, 142, 255), width=3)
     save_ss(im, "acacia_laptop_ui.png")
 
-    # 10. Historic Terry House 1929 Framed Archival Oil Print (derived from genuine archived acacia_front_porch.jpg!)
+    # 10. Historic Terry House 1929 Framed Archival Oil Print (clean sv_05_waldron_west_zoom.jpg — ZERO caution tape/signs!)
     im = Image.new("RGBA", (1200, 760), (242, 236, 222, 255))
     dr = ImageDraw.Draw(im)
     dr.rectangle([18, 18, 1182, 742], outline=(176, 140, 48, 255), width=8)
-    src_porch = os.path.join(ROOT, "audit", BID, "second_pass", "sources", "acacia_front_porch.jpg")
-    if os.path.exists(src_porch):
-        ph = Image.open(src_porch).convert("RGB")
-        # Crop cleanly to 1100x580 aspect & apply warm heritage painterly oil tone
+    src_hero = os.path.join(ROOT, "audit", BID, "second_pass", "sources", "sv_05_waldron_west_zoom.jpg")
+    if os.path.exists(src_hero):
+        ph = Image.open(src_hero).convert("RGB")
         pw, ph_h = ph.size
-        target_ar = 1100.0 / 580.0
-        if (pw / ph_h) > target_ar:
-            nw = int(ph_h * target_ar); x0 = (pw - nw) // 2; ph = ph.crop((x0, 0, x0 + nw, ph_h))
-        else:
-            nh = int(pw / target_ar); y0 = (ph_h - nh) // 2; ph = ph.crop((0, y0, pw, y0 + nh))
+        # Crop strictly above lawn yard-sign (y=8%..83%) & frame entire Tudor roof, chimney, porch arch & North turret!
+        ph = ph.crop((int(pw * 0.02), int(ph_h * 0.14), int(pw * 0.98), int(ph_h * 0.84)))
         ph = ph.resize((1100, 580), Image.LANCZOS)
-        ph = ImageEnhance.Color(ph).enhance(1.12)
-        ph = ImageEnhance.Contrast(ph).enhance(1.08)
-        ph = ph.filter(ImageFilter.SMOOTH_MORE)
+        ph = ImageEnhance.Color(ph).enhance(1.18)
+        ph = ImageEnhance.Contrast(ph).enhance(1.10)
         im.paste(ph.convert("RGBA"), (50, 48))
     dr.rectangle([50, 48, 1150, 628], outline=(156, 122, 40, 255), width=6)
     dr.text((600, 688), "OLIVER PERKINS TERRY HOUSE  •  608 WALDRON ST.  •  EST. 1929", fill=(38, 32, 24, 255), font=fnt(29), anchor="mm")
     save_ss(im, "acacia_terry_painting.png")
 
-    # 11. Vertical White "A C A C I A" Sign Plate mounted on North Wing South Return (exact acacia_front_porch.jpg!)
-    im = Image.new("RGBA", (320, 1600), (88, 36, 26, 255))
+    # 11. Individual White Vertical "A C A C I A" Letters Mounted Directly on Brick (TRANSPARENT background — ZERO red slab!)
+    im = Image.new("RGBA", (360, 1600), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
     for i, ch in enumerate("ACACIA"):
-        dr.text((160, 160 + i * 255), ch, fill=(244, 242, 236, 255), font=fnt(188), anchor="mm")
+        cy = 145 + i * 260
+        dr.text((186, cy + 6), ch, fill=(24, 14, 10, 165), font=fnt(196), anchor="mm")
+        dr.text((180, cy), ch, fill=(248, 246, 240, 255), font=fnt(196), anchor="mm")
     save_ss(im, "acacia_vert_letters.png")
 
 if __name__ == "__main__":
