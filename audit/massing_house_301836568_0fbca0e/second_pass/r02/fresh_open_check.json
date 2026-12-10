@@ -1,0 +1,100 @@
+{
+  "asset_id": "massing_house_301836568_0fbca0e",
+  "revision": "r02",
+  "blend_sha256": "2354ef130bc63a68ce20bada4ddb346e0cf346a76518ca901465044ee026e5c0",
+  "blend_size_mb": 2.127,
+  "objects": [
+    "AssetRoot_massing_house_301836568_0fbca0e",
+    "SP_Exterior_Glass",
+    "SP_Exterior_Shell",
+    "SP_Exterior_Trim",
+    "SP_Floor1_Ceil",
+    "SP_Floor1_Main",
+    "SP_Floor2_Ceil",
+    "SP_Floor2_Main",
+    "SP_Floor3_Ceil",
+    "SP_Floor3_Main",
+    "SP_Light_F1_DiningN",
+    "SP_Light_F1_DiningS",
+    "SP_Light_F1_Foyer",
+    "SP_Light_F1_GreatN",
+    "SP_Light_F1_GreatS",
+    "SP_Light_F1_Kitchen",
+    "SP_Light_F1_Library",
+    "SP_Light_F1_Restroom",
+    "SP_Light_F2_Bath",
+    "SP_Light_F2_HallN",
+    "SP_Light_F2_HallS",
+    "SP_Light_F2_Study",
+    "SP_Light_F2_SuiteE1",
+    "SP_Light_F2_SuiteE2",
+    "SP_Light_F2_SuiteMW",
+    "SP_Light_F2_SuiteNW",
+    "SP_Light_F3_Hall",
+    "SP_Light_F3_Ritual",
+    "SP_Light_F3_SuiteE",
+    "SP_Light_F3_SuiteW",
+    "SP_Site_Foliage",
+    "SP_Site_Ground"
+  ],
+  "shell_bounds_world": {
+    "x": [
+      -442.782,
+      -419.164
+    ],
+    "y": [
+      -180.128,
+      -145.978
+    ],
+    "z": [
+      -0.06,
+      13.25
+    ]
+  },
+  "full_asset_xy_world": [
+    -448.752,
+    -410.945,
+    -190.979,
+    -133.545
+  ],
+  "neighbor_collisions": [],
+  "images_count": 18,
+  "images_packed": 18,
+  "lights_count": 20,
+  "bad_lights": [],
+  "leaked_cameras": [],
+  "leaked_fonts": [],
+  "external_libraries": [],
+  "stray_objects": [],
+  "nan_verts": 0,
+  "glazing": {
+    "panes": 141,
+    "blocked": 0,
+    "details": []
+  },
+  "sat": {
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "inter_samples": [],
+    "intra_samples": []
+  },
+  "checks": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": true,
+    "height_lidar_ok": true,
+    "zero_neighbor_collisions": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": true,
+    "sat_zero_inter": true,
+    "sat_zero_intra": true
+  },
+  "PASS_ALL": true
+}

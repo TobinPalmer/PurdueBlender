@@ -254,7 +254,9 @@ class MeshBuilder:
             except ValueError:
                 pass
 
-    def add_sign_quad_uv(self, uc: float, vc: float, zc: float, width: float, height: float, face_dir: str, mat_key: str) -> None:
+    def add_sign_quad_uv(
+        self, uc: float, vc: float, zc: float, width: float, height: float, face_dir: str, mat_key: str, flip_u: bool = False,
+    ) -> None:
         hw, hh = 0.5 * width, 0.5 * height
         if face_dir == "-u":
             pts = [uv_to_world(uc, vc + hw, zc - hh), uv_to_world(uc, vc - hw, zc - hh), uv_to_world(uc, vc - hw, zc + hh), uv_to_world(uc, vc + hw, zc + hh)]
@@ -264,7 +266,37 @@ class MeshBuilder:
             pts = [uv_to_world(uc + hw, vc, zc - hh), uv_to_world(uc - hw, vc, zc - hh), uv_to_world(uc - hw, vc, zc + hh), uv_to_world(uc + hw, vc, zc + hh)]
         else:
             pts = [uv_to_world(uc - hw, vc, zc - hh), uv_to_world(uc + hw, vc, zc - hh), uv_to_world(uc + hw, vc, zc + hh), uv_to_world(uc - hw, vc, zc + hh)]
-        self._add_face_uv(pts, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], mat_key)
+        uvs = [(1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0)] if flip_u else [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+        self._add_face_uv(pts, uvs, mat_key)
+
+    def add_sphere_uv(self, uc: float, vc: float, zc: float, r: float, mat_key: str, segs: int = 14, rings: int = 8) -> None:
+        """Smooth UV sphere in building (u,v,z) coordinates for billiard balls & finials."""
+        slot = self._slot(mat_key)
+        bot = self.bm.verts.new(uv_to_world(uc, vc, zc - r))
+        top = self.bm.verts.new(uv_to_world(uc, vc, zc + r))
+        ring_v: list[list] = []
+        for ri in range(1, rings):
+            phi = -0.5 * math.pi + math.pi * ri / rings
+            zr = zc + r * math.sin(phi)
+            rr = r * math.cos(phi)
+            row = [self.bm.verts.new(uv_to_world(uc + rr * math.cos(2 * math.pi * si / segs), vc + rr * math.sin(2 * math.pi * si / segs), zr)) for si in range(segs)]
+            ring_v.append(row)
+        for si in range(segs):
+            sj = (si + 1) % segs
+            for vs in ([bot, ring_v[0][sj], ring_v[0][si]], [ring_v[-1][si], ring_v[-1][sj], top]):
+                try:
+                    f = self.bm.faces.new(vs)
+                    f.material_index = slot
+                except ValueError:
+                    pass
+        for ri in range(len(ring_v) - 1):
+            for si in range(segs):
+                sj = (si + 1) % segs
+                try:
+                    f = self.bm.faces.new([ring_v[ri][si], ring_v[ri][sj], ring_v[ri + 1][sj], ring_v[ri + 1][si]])
+                    f.material_index = slot
+                except ValueError:
+                    pass
 
     def add_glass_quad_uv(self, uc: float, vc: float, zc: float, width: float, height: float, out_dir: str, mat_key: str = "glass_arch") -> None:
         self.add_sign_quad_uv(uc, vc, zc, width, height, out_dir, mat_key)
@@ -447,12 +479,39 @@ def add_tudor_window_uv(
                 mb_glass.add_glass_quad_uv(sc, d_gl, zc, gw, gh, out_dir, glass_mat)
 
 
+def add_baseboard_strip_uv(
+    mb: MeshBuilder, axis: str, pos: float, sign: int, s0: float, s1: float, z0: float,
+    skips: list[tuple[float, float]] | None = None, mat: str = "walnut_dark",
+    height: float = 0.088, thick: float = 0.012,
+) -> None:
+    """Continuous wood/tile baseboard strip split cleanly around doors/walls (5 mm clear of wall, 14.5 mm above floor -> 0 SAT!)."""
+    d0 = pos + sign * 0.005
+    d1 = pos + sign * (0.005 + thick)
+    lo, hi = min(d0, d1), max(d0, d1)
+    za, zb = z0 + 0.0145, z0 + 0.0145 + height
+    intervals = sorted([(max(s0, a), min(s1, b)) for a, b in (skips or []) if b > a + 0.01])
+    cur = s0
+    for a, b in intervals:
+        if a > cur + 0.03:
+            if axis == "u":
+                mb.add_box_uv(lo, hi, cur, a, za, zb, mat)
+            else:
+                mb.add_box_uv(cur, a, lo, hi, za, zb, mat)
+        cur = max(cur, b)
+    if s1 > cur + 0.03:
+        if axis == "u":
+            mb.add_box_uv(lo, hi, cur, s1, za, zb, mat)
+        else:
+            mb.add_box_uv(cur, s1, lo, hi, za, zb, mat)
+
+
 def add_partition_with_doors_uv(
     mb_int: MeshBuilder, axis: str, pos: float, s0: float, s1: float, z0: float, z1: float,
     doors: list[tuple[float, float, float]], mat: str = "plaster_warm", thick: float = 0.14,
+    add_baseboard: bool = True, bb_mat: str = "walnut_dark",
 ) -> None:
     ht = 0.5 * thick
-    za_w, zb_w = z0 + 0.010, z1 - 0.010
+    za_w, zb_w = z0 + 0.0095, z1 - 0.0055
     d_list = sorted(doors)
     cur = s0
 
@@ -467,13 +526,17 @@ def add_partition_with_doors_uv(
     for da, db, dz in d_list:
         zd = z0 + dz if dz < 3.0 else dz
         zd = min(zd, zb_w - 0.06)
-        _w(cur, da - 0.008, za_w, zb_w, mat)
-        _w(da, db, zd + 0.008, zb_w, mat)
+        _w(cur, da - 0.006, za_w, zb_w, mat)
+        _w(da, db, zd + 0.006, zb_w, mat)
         _w(da, da + 0.034, za_w, zd - 0.044, "walnut_dark", ht + 0.014)
         _w(db - 0.034, db, za_w, zd - 0.044, "walnut_dark", ht + 0.014)
         _w(da, db, zd - 0.036, zd, "walnut_dark", ht + 0.014)
-        cur = db + 0.008
+        cur = db + 0.006
     _w(cur, s1, za_w, zb_w, mat)
+    if add_baseboard:
+        skips = [(da - 0.025, db + 0.025) for da, db, _ in d_list]
+        for sgn in (-1, 1):
+            add_baseboard_strip_uv(mb_int, axis, pos + sgn * ht, sgn, s0 + 0.12, s1 - 0.12, z0, skips=skips, mat=bb_mat, height=0.088, thick=0.012)
 
 
 def add_organic_tree_uv(

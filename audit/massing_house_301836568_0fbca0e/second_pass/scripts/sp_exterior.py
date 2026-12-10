@@ -263,6 +263,9 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
         rails=[z_12 + 0.04, z_23, z_eave - 0.06],
         openings=w_stucco_ops,
     )
+    # Vertical Tudor half-timber accent trim across the 3F panel above the middle West crimson door (01_ext!)
+    for tv in (4.85, 5.65, 6.45):
+        mb_trim.add_box_uv(u_w - 0.044, u_w - 0.012, tv - 0.052, tv + 0.052, z_23 + 0.082, z_eave - 0.142, "timber_espresso")
 
     # DRAMATIC SW ALL-BRICK CATSLIDE GABLE TRIANGLE & SWEEPING OVERHANG OVER MAIN ENTRY (v ∈ [-16.54, -4.30], gsv_01/03/08!)
     # Brick gable facade rising above u_w at v ∈ [-16.54, -7.20], sweeping North to v = -4.30 at z = 3.65 m!
@@ -340,10 +343,12 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     for su in (-1.20, -0.30, 0.70, 1.70, 2.64):
         mb_trim.add_prism_vz([(v_ew_s + 0.01, 3.25), (v_sol_n, 3.94), (v_sol_n, 4.02), (v_ew_s + 0.01, 3.33)], su - 0.035, su + 0.035, "paint_white")
     mb_ext.add_quad_3d_thick([(-1.26, v_ew_s + 0.04, 3.26), (u_se_lim - 0.04, v_ew_s + 0.04, 3.26), (u_se_lim - 0.04, v_sol_n - 0.04, 3.96), (-1.26, v_sol_n - 0.04, 3.96)], 0.035, "glass_solarium")
-    # Upper 2F/3F South Wall above Solarium (v = v_sol_n = -10.134, u = -1.30..+2.72)
+    # Upper 2F/3F South Wall above Solarium (v = v_sol_n = -10.134, u = -1.30..+2.72) + SE Return Wall at u = u_sol_e (seals 06_ext inner notch!)
     add_wall_with_openings_uv(mb_ext, mb_int, "v", v_sol_n, -1, u_e_s + 0.015, u_sol_e, z_12 + 0.012, z_eave, [(0.0, 1.50, 4.95, 6.32), (0.0, 1.50, 7.58, 8.92)], "stucco_cream", "plaster_warm")
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", v_sol_n, -1, 0.0, 1.50, 4.95, 6.32, cols=2)
     add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", v_sol_n, -1, 0.0, 1.50, 7.58, 8.92, cols=2)
+    add_wall_with_openings_uv(mb_ext, mb_int, "u", u_sol_e, -1, v_ew_s + 0.275, v_sol_n - 0.012, z_12 + 0.012, z_eave, [], "stucco_cream", "plaster_warm")
+    _add_half_timber_grid_uv(mb_trim, "u", u_sol_e, -1, v_ew_s + 0.28, v_sol_n - 0.02, z_12, z_eave, [-11.5], [z_12 + 0.04, z_23, z_eave - 0.06], [])
 
     # =========================================================================
     # 5. EAST WING, NE 1-STORY BRICK KITCHEN & BATTERED FIELDSTONE CHIMNEY (gsv_04/07!)
@@ -388,13 +393,27 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
         add_tudor_window_uv(mb_trim, mb_glass, mb_int, "u", u_e_n, +1, va, vb, za, zb, cols=2)
     _add_half_timber_grid_uv(mb_trim, "u", u_e_n, +1, v_ew_n + 0.02, v_n - 0.28, z_12, z_eave, [5.2, 8.8, 11.4, 15.0], [z_12 + 0.04, z_23, z_eave - 0.06], nw_e_hi)
 
-    # 1-Story Flat-Roof NE Brick Commercial Kitchen Wing (left window cleanly clear of exterior fieldstone chimney!)
+    # 1-Story Flat-Roof NE Brick Commercial Kitchen Wing (windows clear of fieldstone chimney + grounded concrete service stoop!)
     mb_ext.add_box_uv(1.11, 7.35, 4.30, 9.25, -0.06, z_t, "fieldstone")
-    add_wall_with_openings_uv(mb_ext, mb_int, "v", 9.25, +1, 1.38, 7.08, z_t + 0.012, 4.20, [(2.75, 4.05, 2.05, 3.35), (4.55, 5.75, 2.05, 3.35)], "brick_clinker", "subway_tile")
-    add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 9.25, +1, 2.75, 4.05, 2.05, 3.35, cols=2)
-    add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 9.25, +1, 4.55, 5.75, 2.05, 3.35, cols=2)
+    add_wall_with_openings_uv(mb_ext, mb_int, "v", 9.25, +1, 1.38, 7.08, z_t + 0.012, 4.20, [(3.05, 4.25, 2.05, 3.35), (4.65, 5.80, 2.05, 3.35)], "brick_clinker", "subway_tile")
+    add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 9.25, +1, 3.05, 4.25, 2.05, 3.35, cols=2)
+    add_tudor_window_uv(mb_trim, mb_glass, mb_int, "v", 9.25, +1, 4.65, 5.80, 2.05, 3.35, cols=2)
     add_wall_with_openings_uv(mb_ext, mb_int, "u", 7.35, +1, 4.32, 9.25, z_t + 0.012, 4.20, [(5.6, 6.7, 1.24, 3.32)], "brick_clinker", "subway_tile")
+    # Commercial NE Kitchen Service Door w/ limestone header, dark surround, vision light, chrome lever & concrete stoop/steps (05_ext!)
     mb_trim.add_box_uv(7.30, 7.42, 5.62, 6.68, 1.24, 3.30, "timber_espresso")
+    mb_trim.add_box_uv(7.428, 7.46, 5.70, 6.60, 1.26, 3.22, "walnut_dark")
+    mb_trim.add_box_uv(7.468, 7.484, 5.86, 6.44, 2.48, 3.02, "charcoal_metal")
+    mb_trim.add_box_uv(7.468, 7.515, 5.78, 5.83, 2.12, 2.26, "chrome_metal")
+    mb_trim.add_box_uv(7.36, 7.49, 5.48, 6.82, 3.32, 3.46, "limestone_cap")
+    # Grounded concrete service stoop + 5 concrete steps descending East + wrought-iron handrail (clear of parking lot u >= 10.20!)
+    mb_trim.add_box_uv(7.38, 8.38, 5.38, 6.92, 0.008, 1.18, "concrete_walk")
+    for k in range(5):
+        su0 = 8.40 + k * 0.28
+        mb_trim.add_box_uv(su0, su0 + 0.268, 5.44, 6.86, 0.008, 1.00 - k * 0.18, "concrete_walk")
+    for hv in (5.44, 6.86):
+        mb_trim.add_box_uv(8.30, 8.35, hv - 0.02, hv + 0.02, 1.19, 2.08, "iron_black")
+        mb_trim.add_box_uv(9.62, 9.67, hv - 0.02, hv + 0.02, 0.02, 1.10, "iron_black")
+        mb_trim.add_prism_uz([(8.32, 2.04), (9.65, 1.06), (9.65, 1.12), (8.32, 2.10)], hv - 0.022, hv + 0.022, "iron_black")
     mb_ext.add_box_uv(1.12, 7.34, 4.32, 9.24, 4.21, 4.34, "roof_flat_dark")
     mb_trim.add_box_uv(1.10, 7.40, 9.18, 9.32, 4.22, 4.44, "limestone_cap")
     mb_trim.add_box_uv(7.28, 7.42, 4.30, 9.17, 4.22, 4.44, "limestone_cap")
@@ -447,11 +466,28 @@ def build_exterior(mb_ext: MeshBuilder, mb_trim: MeshBuilder, mb_glass: MeshBuil
     for dv in (-2.20, 2.40, 8.80, 13.20):
         _add_west_dormer_uv(mb_ext, mb_trim, mb_glass, mb_int, dv)
 
-    # Twin South Brick-Wing Gable Dormers (esri_z20_overlay!)
+    # Twin South Brick-Wing Half-Timbered Tudor Gable Dormers sitting cleanly ABOVE South roof slope (0 SAT, 03_ext & 07_ext!)
     for du in (-7.40, -3.70):
-        mb_ext.add_prism_uz([(du - 1.15, ze + 0.85), (du - 0.01, 11.75), (du - 0.01, 11.90), (du - 1.15, ze + 1.00)], v_s - 0.25, -13.2, "shingle_roof")
-        mb_ext.add_prism_uz([(du + 0.01, 11.75), (du + 1.15, ze + 0.85), (du + 1.15, ze + 1.00), (du + 0.01, 11.90)], v_s - 0.25, -13.2, "shingle_roof")
-        mb_ext.add_prism_uz([(du - 1.00, ze + 0.90), (du + 1.00, ze + 0.90), (du, 11.68)], v_s - 0.16, v_s - 0.02, "stucco_cream")
+        vf = v_s - 0.16
+        hw_d = 1.04
+        z_bot, zb_d, zp_d = 9.84, 10.50, 11.88
+        # Dormer triangular side cheeks & solid front wall strictly above South roof top (z_roof_top <= 9.81 at vf+0.14!)
+        cheek_poly = [(vf, z_bot), (-15.78, zb_d), (vf, zb_d)]
+        mb_ext.add_prism_vz(cheek_poly, du - hw_d, du - hw_d + 0.12, "stucco_cream")
+        mb_ext.add_prism_vz(cheek_poly, du + hw_d - 0.12, du + hw_d, "stucco_cream")
+        mb_ext.add_box_uv(du - hw_d + 0.13, du + hw_d - 0.13, vf, vf + 0.14, z_bot, zb_d, "stucco_cream")
+        mb_ext.add_prism_uz([(du - hw_d, zb_d + 0.012), (du + hw_d, zb_d + 0.012), (du, zp_d - 0.12)], vf, vf + 0.14, "stucco_cream")
+        # Recessed dark-espresso attic double window + half-timber gable collar-tie & king-post
+        mb_trim.add_box_uv(du - 0.62, du + 0.62, vf - 0.044, vf - 0.010, z_bot + 0.08, zb_d - 0.04, "timber_espresso")
+        mb_trim.add_box_uv(du - 0.54, du - 0.03, vf - 0.064, vf - 0.052, z_bot + 0.14, zb_d - 0.10, "charcoal_metal")
+        mb_trim.add_box_uv(du + 0.03, du + 0.54, vf - 0.064, vf - 0.052, z_bot + 0.14, zb_d - 0.10, "charcoal_metal")
+        mb_trim.add_box_uv(du - 0.64, du + 0.64, vf - 0.044, vf - 0.010, zp_d - 0.80, zp_d - 0.70, "timber_espresso")
+        mb_trim.add_box_uv(du - 0.05, du + 0.05, vf - 0.044, vf - 0.010, zp_d - 0.69, zp_d - 0.18, "timber_espresso")
+        # Sloped shingle dormer roof planes terminating cleanly along true roof valley + dark-espresso bargeboards
+        mb_ext.add_quad_3d_thick([(du - hw_d - 0.16, vf - 0.18, zb_d - 0.08), (du - 0.01, vf - 0.18, zp_d), (du - 0.01, -13.72, zp_d), (du - hw_d - 0.16, -15.74, zb_d - 0.08)], 0.15, "shingle_roof")
+        mb_ext.add_quad_3d_thick([(du + 0.01, vf - 0.18, zp_d), (du + hw_d + 0.16, vf - 0.18, zb_d - 0.08), (du + hw_d + 0.16, -15.74, zb_d - 0.08), (du + 0.01, -13.72, zp_d)], 0.15, "shingle_roof")
+        mb_trim.add_prism_uz([(du - hw_d - 0.16, zb_d - 0.14), (du - 0.01, zp_d - 0.06), (du - 0.01, zp_d + 0.04), (du - hw_d - 0.16, zb_d - 0.04)], vf - 0.26, vf - 0.19, "timber_espresso")
+        mb_trim.add_prism_uz([(du + 0.01, zp_d - 0.06), (du + hw_d + 0.16, zb_d - 0.14), (du + hw_d + 0.16, zb_d - 0.04), (du + 0.01, zp_d + 0.04)], vf - 0.26, vf - 0.19, "timber_espresso")
 
     # Secondary Brick Chimney rising cleanly from central flat well (visible in esri_z20_overlay!)
     mb_ext.add_box_uv(-4.60, -3.55, -5.80, -4.65, zw + 0.012, 13.25, "brick_clinker")

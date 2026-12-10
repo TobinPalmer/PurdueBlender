@@ -54,12 +54,12 @@ def build_site(mb_site: MeshBuilder, mb_foliage: MeshBuilder) -> None:
     mb_site.add_box_uv(mu - 0.71, mu + 0.71, mv - 0.18, mv + 0.18, 0.448, 1.16, "limestone_cap")
     mb_site.add_sign_quad_uv(mu, mv + 0.194, 0.804, 1.36, 0.68, "+v", "tex_monument")
     mb_site.add_sign_quad_uv(mu, mv - 0.194, 0.804, 1.36, 0.68, "-v", "tex_monument")
-    # Tall Silver Flagpole right behind monument sign + 50-Star US Flag (hoist on left!)
+    # Tall Silver Flagpole right behind monument sign + 50-Star US Flag (blue star canton on flagpole hoist BOTH sides!)
     fu, fv = mu, mv - 0.62
     mb_site.add_cyl_uv(fu, fv, 0.038, 8.80, 0.062, 0.038, "stainless_brushed", segs=14)
     mb_site.add_cyl_uv(fu, fv, 8.808, 8.95, 0.08, 0.08, "sigma_gold", segs=14)
-    mb_site.add_sign_quad_uv(fu + 0.92, fv - 0.015, 8.15, 1.72, 0.96, "-v", "tex_us_flag")
-    mb_site.add_sign_quad_uv(fu + 0.92, fv + 0.015, 8.15, 1.72, 0.96, "+v", "tex_us_flag")
+    mb_site.add_sign_quad_uv(fu + 0.90, fv - 0.015, 8.15, 1.72, 0.96, "-v", "tex_us_flag")
+    mb_site.add_sign_quad_uv(fu + 0.90, fv + 0.015, 8.15, 1.72, 0.96, "+v", "tex_us_flag", flip_u=True)
 
     # SIGNATURE ROYAL PURPLE & GOLD "ΣΠ" WOODEN BENCH ON NW CORNER DECK (u ∈ [-11.55, -10.10], v ∈ [12.10, 14.35], gsv_02/05!)
     mb_site.add_box_uv(-11.35, -10.35, 12.35, 14.15, 0.848, 1.30, "sigma_purple")
