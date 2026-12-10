@@ -10402,9 +10402,9 @@
     {
       "name": "Gamma Phi Beta",
       "asset": "modular/buildings/gamma_phi_beta.blend",
-      "grade": 8.3,
-      "grade_cell": "[8.3/10](audit/gamma_phi_beta/independent_grade_r1/result.json)",
-      "status": "Finished; integrated and fresh-open verified; GIS area and story-count conflicts, current facade details and interior remain uncertain or schematic",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/gamma_phi_beta/second_pass/review_r02/result.json) \u00b7 [Gallery](finished_buildings/gamma_phi_beta/)",
+      "status": "Finished",
       "building_id": "gamma_phi_beta",
       "old_rank": 137,
       "old_grade": 8.3,
@@ -10444,8 +10444,8 @@
       "prominence_points": 5.0,
       "grade_points": 8.421052631578945,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/gamma_phi_beta/README.md",
       "rank": 212
     },
     {

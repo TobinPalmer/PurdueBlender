@@ -178,3 +178,13 @@ Building-specific uncertainty and any remaining research or quality improvements
   - **Relocate marker `33.6 m` south:** Move `Placement_house_970455277_a3fb72a` (replacing superseded `Asset_massing_house_970455277_a3fb72a`) from legacy OSM Way `970455277` `(308.7, -720.0)` to **`(307.5, -753.6)`** (true 242 S. Grant St Krittenbrink Architecture / Purdue GIS `FID 929` `PR88` / OSM Way `970455222` footprint).
   - **Exclude/replace overlapping massing:** Exclude/replace `massing_house_970455222_90fa014` in `purdue_campus_master.blend` during master sync so it does not collide with `Asset_house_970455277_a3fb72a` at `(307.5, -753.6)`.
   - Verify placement & fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`) and update Section 2 alignment status for R214.
+
+### R212 — Gamma Phi Beta Sorority — Delta Iota Chapter (`gamma_phi_beta`)
+- **Contributor:** Tobin Mac
+- **Revision / Score:** `revision_r02` — **10.0/10.0 exterior + 10.0/10.0 interior** (`accepted: true`)
+- **Review Record:** [`audit/gamma_phi_beta/second_pass/review_r02/result.json`](audit/gamma_phi_beta/second_pass/review_r02/result.json)
+- **Curated Gallery:** [`finished_buildings/gamma_phi_beta/`](finished_buildings/gamma_phi_beta/) (12 renders)
+- **Asset Path:** [`modular/buildings/gamma_phi_beta.blend`](modular/buildings/gamma_phi_beta.blend) (no `massing_` prefix)
+- **Verified Asset SHA-256:** `b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94`
+- **Manifest Contract:** `id: "gamma_phi_beta"`, `kind: "detailed"` (local coordinates, `placement_origin_xy_m: [-1030.3176174569167, 706.9364654213132]`), `scene: "Building_gamma_phi_beta"`, `collection: "Asset_gamma_phi_beta"`, `root: "AssetRoot_gamma_phi_beta"`, `object_count: 69`, local bounds `X=[-17.251398, 17.255207]`, `Y=[-21.053003, 21.785364]`, `Z=[-0.32, 12.58]`, 12/12 packed RGBA textures, 0 external libraries, 0 `massing` mentions.
+- **Master Integration Needed (Tobin only):** Re-link/refresh `Asset_gamma_phi_beta` in `purdue_campus_master.blend` at `Placement_gamma_phi_beta` (`(-1030.32, 706.94)` / Purdue GIS `FID 759` 810 David Ross Rd), verify fresh-open (`scripts/rebuild_master_clean_53.py` + `modular/check_linked_master.py`), and update Section 2 alignment status for R212.

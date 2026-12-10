@@ -373,7 +373,7 @@ Zeta Beta Tau at FID 762 / 900 David Ross retains campus-world coordinates in th
 | Pi Beta Phi (R1 independently graded 8.5/10; accepted) | [house_301838781_891384f.blend](buildings/house_301838781_891384f.blend) | 698 |
 | Delta Delta Delta — Gamma Iota Chapter (second-pass 10.0/10.0 ext+int) | [house_301841333_affe21e.blend](buildings/house_301841333_affe21e.blend) | 57 |
 | Evans Scholars House (second-pass verified 10.0/10.0 ext+int) | [house_301841610_b6ad6ed.blend](buildings/house_301841610_b6ad6ed.blend) | 53 |
-| Gamma Phi Beta (independently graded 8.3/10; integrated and fresh-open PASS) | [gamma_phi_beta.blend](buildings/gamma_phi_beta.blend) | 255 |
+| Gamma Phi Beta (second-pass verified 10.0/10.0 ext+int) | [gamma_phi_beta.blend](buildings/gamma_phi_beta.blend) | 69 |
 | West Lafayette Junior-Senior High School | [massing_west_lafayette_junior_senior_high_school_fa45bd1.blend](buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | 11 |
 | West Lafayette Intermediate School (R3 independently graded 8.4/10; accepted) | [massing_west_lafayette_intermediate_school_d72f0fa.blend](buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | 1862 |
 | Alpha Phi Sorority — Delta Mu Chapter (801 David Ross Rd.) | [house_301841331_735e92f.blend](buildings/house_301841331_735e92f.blend) | 96 |
