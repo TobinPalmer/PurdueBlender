@@ -1,0 +1,41 @@
+{
+  "asset_id": "ray_w_herrick_laboratories",
+  "sha256": "d82819876b36be80016bff7c1890cbc7113bcff6965f162f20d46b43ef751fb3",
+  "mesh_objects": 26,
+  "light_objects": 24,
+  "total_islands": 5312,
+  "bounds_m": {
+    "x": [
+      -23.16,
+      23.16
+    ],
+    "y": [
+      -39.03,
+      39.03
+    ],
+    "z": [
+      0.0,
+      16.67
+    ]
+  },
+  "bounds_ok": true,
+  "stray_objects": [],
+  "massing_datablocks": [],
+  "font_datablocks": [],
+  "unpacked_images": [],
+  "bad_image_paths": [],
+  "flat_2node_materials": [],
+  "bad_object_coord_brick_mats": [],
+  "visible_lights": [],
+  "inverted_closed_shells": [],
+  "mirrored_uv_faces": 0,
+  "total_uv_faces": 61469,
+  "sat_4mm_count": 0,
+  "sat_4mm_pairs": [],
+  "sat_6mm_count": 0,
+  "sat_6mm_pairs": [],
+  "floating_18mm_count": 0,
+  "floating_18mm_sample": [],
+  "floating_25mm_count": 0,
+  "floating_25mm_sample": []
+}
