@@ -1,0 +1,44 @@
+{
+  "asset_id": "massing_house_301841252_e4f8f05",
+  "round": "r01",
+  "PASS_ALL": true,
+  "gates": {
+    "manifest_contract": true,
+    "within_manifest_xy_bounds": true,
+    "zero_neighbor_collisions": true,
+    "zero_nans_and_leaks": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_glazing_bvh_overlaps": true,
+    "zero_blocked_exterior_glazing": true
+  },
+  "blend_sha256": "69f27acbfa78842d881cb581560368f21b6fa5e79e15426542911fdd9e5e8bbc",
+  "blend_bytes": 3038561,
+  "scene": "Building_massing_house_301841252_e4f8f05",
+  "collection": "Asset_massing_house_301841252_e4f8f05",
+  "root": "AssetRoot_massing_house_301841252_e4f8f05",
+  "mesh_count": 9,
+  "light_count": 25,
+  "verts": 51968,
+  "polys": 33547,
+  "images_packed": 19,
+  "bounds_world_m": [
+    [
+      -286.2865,
+      -269.3337
+    ],
+    [
+      381.96,
+      425.32
+    ],
+    [
+      -0.18,
+      13.33
+    ]
+  ],
+  "neighbor_collisions": [],
+  "glass_overlaps": [],
+  "total_glazing_panes": 142,
+  "blocked_glazing": 0,
+  "blocked_samples": []
+}
