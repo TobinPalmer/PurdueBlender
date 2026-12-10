@@ -1,0 +1,100 @@
+{
+  "asset_id": "massing_horizon_bank_debc8f2",
+  "sources": [
+    {
+      "file": "esri_z19_context.jpg",
+      "bytes": 106631,
+      "sha256": "e285ca7fd9d8a5743178c16c9c9526a916e60c494ea39e2b2f70c80a956aaf01"
+    },
+    {
+      "file": "esri_z19_overlay.jpg",
+      "bytes": 108649,
+      "sha256": "3c2ac3e9db01a682d3d205a2e9a0c154c1ff88cada7b6176bb6aeadb53a7eecd"
+    },
+    {
+      "file": "esri_z20_overlay.jpg",
+      "bytes": 160001,
+      "sha256": "16508f072d7550c78f2edb2607e1aed9886d6c5801877ac2458b80815913d5d2"
+    },
+    {
+      "file": "esri_z20_tight.jpg",
+      "bytes": 156740,
+      "sha256": "f75ba10d3256e039b66d5714ec71c5dde9771ce125319182b22592102d4d2cf1"
+    },
+    {
+      "file": "gsv_01_north_road_2026-04.jpg",
+      "bytes": 191638,
+      "sha256": "36da4ca107fc0e63aac6877cc9d50b343ad0e2bbcd3f04590cbbe7df26d6652a"
+    },
+    {
+      "file": "gsv_01_nw_front_hero.jpg",
+      "bytes": 136590,
+      "sha256": "510935de9871fa2598bfc2a8950d90d555883ca00ce20f9c8f2e8d2fb9021c01"
+    },
+    {
+      "file": "gsv_02_ne_road_2019-08.jpg",
+      "bytes": 70393,
+      "sha256": "741edb946fa1423a433396d92ffff5a4e6162efc51353bc39424ea429974b111"
+    },
+    {
+      "file": "gsv_02_nw_front_zoom.jpg",
+      "bytes": 146611,
+      "sha256": "670a14d405b2dbfa816f6a69da1a951756b57bd407a77121427b0b9af499e1bc"
+    },
+    {
+      "file": "gsv_03_nw_west_side.jpg",
+      "bytes": 130136,
+      "sha256": "4b0b7d1993e327c87f3ab2544b7710305b8039a231906a533a2650f0cd70b88a"
+    },
+    {
+      "file": "gsv_03_west_nw_ave_mid_2023-07.jpg",
+      "bytes": 162947,
+      "sha256": "0b34dc655a8e15f2b43cc77c906fee93c41d625608c86b8987549174a36444b0"
+    },
+    {
+      "file": "gsv_04_sw_nw_ave_2023-07.jpg",
+      "bytes": 136152,
+      "sha256": "b69ea3741f81f6cfb2aee18ca638c1a3903c06898d6188a68b78d066da052d6e"
+    },
+    {
+      "file": "gsv_05_nw_corner_2019-08.jpg",
+      "bytes": 154645,
+      "sha256": "911452c89e1525327d034d23c7b51270a3999f6a405eb316c0355965d6015585"
+    },
+    {
+      "file": "gsv_06_east_side_2019-08.jpg",
+      "bytes": 67447,
+      "sha256": "232b4f2180a8b6ee28dedc546a6b9aff8ca0a5f3325794379f825a451a5a7426"
+    },
+    {
+      "file": "gsv_07_south_lot_2023-07.jpg",
+      "bytes": 105646,
+      "sha256": "7f1396f5234f65a7b99ac81074f1a12c98192ceb0e7bb033514784a8f568e2ae"
+    },
+    {
+      "file": "gsv_08_west_nw_ave_n_2023-07.jpg",
+      "bytes": 148915,
+      "sha256": "3ac7fc62994c06848fd853015b912d2d1ab3a987f6d41c65328420d8ce6e0912"
+    },
+    {
+      "file": "in2018_29951890_12_ndhm.tif",
+      "bytes": 3631158,
+      "sha256": "77611e46f9f853a0a3c385b75063f0ee6e8aa8213afe2784708bc721bd76d2cb"
+    },
+    {
+      "file": "indiana_footprint_oid430274.geojson",
+      "bytes": 667,
+      "sha256": "90aa25c32a56094c6f6dab9727c0ef8f5f2a3a687bd307758a51969948adc58e"
+    },
+    {
+      "file": "lidar_ndhm_horizon.json",
+      "bytes": 11350,
+      "sha256": "f5870f2622094eac80fa3ac1d465fabacad65abf80c8d59130770e52d80dd079"
+    },
+    {
+      "file": "oid430274_geometry_summary.json",
+      "bytes": 2436,
+      "sha256": "046899b173bee9197353c5856c772ff5c38cf3f815fa55950f7af40e896e56a9"
+    }
+  ]
+}

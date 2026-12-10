@@ -1,0 +1,85 @@
+{
+  "building_id": "massing_west_lafayette_intermediate_school_d72f0fa",
+  "count": 13,
+  "sources": [
+    {
+      "file": "osm_way_772742586_full.json",
+      "bytes": 8876,
+      "sha256": "2afec659ae319d767045efb811027312eebc1d23e7263be45755379d738364c4",
+      "notes": "OSM way/772742586 exact 45-node footprint JSON"
+    },
+    {
+      "file": "schmidt_exterior_main_entry.jpg",
+      "bytes": 350600,
+      "sha256": "c8ea129dc00691d0e36d45a4ef5048e2abc0bf0eee62a9aeb40d83ee9c261923",
+      "notes": "Official Schmidt Associates main entry exterior photo (red-steel truss canopy, brick/limestone wings, flagpole)"
+    },
+    {
+      "file": "schmidt_interior_media_center.jpg",
+      "bytes": 2741108,
+      "sha256": "d0bfa0e704b76fb5d5ce74addb203bd68c35feb0d0a737e1fadb96f9b03bd09e",
+      "notes": "Official Schmidt Associates Media Center photo (J.K. Rowling open-book mural, wave benches, brick clerestory)"
+    },
+    {
+      "file": "schmidt_interior_gymnasium.jpg",
+      "bytes": 486158,
+      "sha256": "3dd8c192cdd042d5ef0fee892a6767e95a0579e17aee053ab80f76e5f619d91a",
+      "notes": "Official Schmidt Associates Robert 'Lefty' Troyer Court Gymnasium photo (red bleachers, WL court, 6 hoops)"
+    },
+    {
+      "file": "schmidt_interior_cafeteria.jpg",
+      "bytes": 425365,
+      "sha256": "2ee90a136b794e18ee2a2083ab12d7a50b2b1204a8bcdad24b6841b895ed523f",
+      "notes": "Official Schmidt Associates Cafeteria & Stage photo (red/white checkered VCT border, folding stool tables, stage)"
+    },
+    {
+      "file": "schmidt_interior_classroom.jpg",
+      "bytes": 403755,
+      "sha256": "429d03b4b0d46b10336387fbbafe08cbd43242fe3c432cb9598a814878bc637e",
+      "notes": "Official Schmidt Associates 4-6th Grade Classroom photo (birch cubbies, collaborative Chromebook pods)"
+    },
+    {
+      "file": "schmidt_interior_science_classroom.jpg",
+      "bytes": 388933,
+      "sha256": "280156fa7c66c48f61dea0b78bc73b149e6e3d22d9e96460eb537a3e008f267d",
+      "notes": "Official Schmidt Associates STEM/Science Lab photo (geometric VCT, birch lab cabinets/sinks, lab stools)"
+    },
+    {
+      "file": "schmidt_interior_orchestra_room.jpg",
+      "bytes": 406835,
+      "sha256": "cbfb0bc872eeddbe7b0002a8a7c2814d3bb71d595b0428d490d1839e64849ca0",
+      "notes": "Official Schmidt Associates Orchestra/Strings Room photo (cello/bass racks, red-striped geometric carpet)"
+    },
+    {
+      "file": "idea_award_p61.png",
+      "bytes": 1770540,
+      "sha256": "67f92543fe358fa16ac5f7f25eda8f32b83ce98127db6af05a0a9a247ba54576",
+      "notes": "2019 IIDA Indiana IDEA Awards p.61 spread (KJG Architecture: red-steel truss clerestory corridor, gym, media center, classroom)"
+    },
+    {
+      "file": "esri_world_imagery_site_aerial.jpg",
+      "bytes": 293448,
+      "sha256": "3f16455b6d655b2bf3fee09cf69f3d1e710c81c2b6a2a5c2eafb2c52621efe89",
+      "notes": "Esri World Imagery top-down aerial showing exact X-wings, SE commons/gym/cafeteria, bus loop, parking & playground"
+    },
+    {
+      "file": "osm_footprint_geometry.json",
+      "bytes": 10812,
+      "sha256": "9bfbbb62b5a5b91f7b7fef958da760161ab3cbc95cde6b40f40aa4d53bbb8097",
+      "notes": "Exact 45-node CCW campus-world footprint & edge azimuths"
+    },
+    {
+      "file": "esri_z20_wlis_aerial.png",
+      "bytes": 1266720,
+      "sha256": "8ba21c09e28b7cfda93bf3f0fe387bf3d04eb0ea03141366987e3af0d550011a",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-86.913942,40.443766,-86.910837,40.446048&bboxSR=4326&size=1400,1400&format=png&f=image",
+      "notes": "Esri World Imagery high-res georeferenced site aerial (1400x1400)"
+    },
+    {
+      "file": "esri_z20_footprint_overlay.png",
+      "bytes": 2584672,
+      "sha256": "46af170fe90dc6a7699d1d4c23dabd74c6fc618eb8f4af8c3af0e38b832339fc",
+      "notes": "Labeled 45-vertex OSM way/772742586 overlay on Esri aerial"
+    }
+  ]
+}

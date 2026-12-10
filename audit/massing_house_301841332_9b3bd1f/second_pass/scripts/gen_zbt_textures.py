@@ -157,15 +157,15 @@ def main():
     draw_centered(dr, 815, "ALPHA ALPHA CHAPTER  •  PURDUE UNIVERSITY  •  EST. 1916", fnt(FONT_REG, 32), SLATE, W)
     save_2x(im, "ZBT_Credo_Tex.png", 700, 500)
 
-    # 10. Grand Chapter & Dining Great Hall Ceremonial Banner
+    # 10. Grand Chapter & Dining Great Hall Ceremonial Banner (generous margins inside gold border!)
     W, H = 1800, 720
     im = Image.new("RGBA", (W, H), NAVY)
     dr = ImageDraw.Draw(im)
     dr.rectangle([38, 38, W - 38, H - 38], outline=GOLD, width=14)
     dr.rectangle([68, 68, W - 68, H - 68], outline=CREAM, width=4)
-    draw_centered(dr, 130, "ΖΒΤ  •  ZETA BETA TAU  •  ΖΒΤ", fnt(FONT_SERIF, 102), GOLD, W)
-    draw_centered(dr, 315, "ALPHA ALPHA CHAPTER  —  PURDUE UNIVERSITY", fnt(FONT_BOLD, 56), CREAM, W)
-    draw_centered(dr, 455, "A BROTHERHOOD OF PERSPECTIVE  •  EST. 1916", fnt(FONT_SERIF, 48), GOLD, W)
+    draw_centered(dr, 145, "ZBT  •  ZETA BETA TAU  •  ZBT", fnt(FONT_SERIF, 78), GOLD, W)
+    draw_centered(dr, 325, "ALPHA ALPHA CHAPTER  —  PURDUE UNIVERSITY", fnt(FONT_BOLD, 50), CREAM, W)
+    draw_centered(dr, 465, "A BROTHERHOOD OF PERSPECTIVE  •  EST. 1916", fnt(FONT_SERIF, 44), GOLD, W)
     save_2x(im, "ZBT_Chapter_Banner_Tex.png", 900, 360)
 
     # 11. Academic Study Library Whiteboard ("ALPHA ALPHA ACADEMIC EXCELLENCE CENTER")
@@ -321,6 +321,42 @@ def main():
     draw_centered(dr, 398, "SUNDAY CHAPTER 7:00 PM  •  BOILERMAKER GAME DAY", fnt(FONT_BOLD, 34), CREAM, W)
     draw_centered(dr, 472, "900 DAVID ROSS ROAD  •  ESTABLISHED 1916", fnt(FONT_REG, 34), GOLD, W)
     save_2x(im, "ZBT_TV_Screen_Tex.png", 640, 360)
+
+    # 20. Ceremonial ZBT Chapter Flag (Gold & White ZBT Diamond Crest on Royal-Blue Field, int_12!)
+    W, H = 900, 1400
+    im = Image.new("RGBA", (W, H), ROYAL)
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([30, 30, W - 30, H - 30], outline=GOLD, width=18)
+    dr.rectangle([62, 62, W - 62, H - 62], outline=CREAM, width=5)
+    cx, cy = W // 2, 540
+    dr.polygon([(cx, cy - 300), (cx + 280, cy), (cx, cy + 300), (cx - 280, cy)], fill=NAVY, outline=GOLD, width=18)
+    draw_centered(dr, cy - 115, "Z B T", fnt(FONT_SERIF, 132), GOLD, W)
+    draw_centered(dr, cy + 55, "1898", fnt(FONT_BOLD, 64), CREAM, W)
+    draw_centered(dr, 980, "ALPHA ALPHA", fnt(FONT_SERIF, 78), GOLD, W)
+    draw_centered(dr, 1105, "PURDUE  •  EST. 1916", fnt(FONT_BOLD, 48), CREAM, W)
+    save_2x(im, "ZBT_Flag_Ceremonial_Tex.png", 450, 700)
+
+    # 21. 2F Commercial Fraternity Kitchen Weekly Dining Menu & Steward Notice Board (int_05!)
+    W, H = 1400, 900
+    im = Image.new("RGBA", (W, H), CREAM)
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([28, 28, W - 28, H - 28], outline=NAVY, width=12)
+    dr.rectangle([48, 48, W - 48, 175], fill=NAVY)
+    draw_centered(dr, 78, "ALPHA ALPHA  •  WEEKLY DINING MENU", fnt(FONT_BOLD, 54), GOLD, W)
+    menu = [
+        ("MONDAY:",    "Grilled Chicken Alfredo, Caesar Salad & Garlic Bread"),
+        ("TUESDAY:",   "Steak & Chicken Fajita Bar, Spanish Rice & Churros"),
+        ("WEDNESDAY:", "Slow-Braised Pot Roast, Mashed Potatoes & Green Beans"),
+        ("THURSDAY:",  "Boilermaker Burger Night, Fries & Fresh Fruit Bowl"),
+        ("FRIDAY:",    "Chef's Smoked Brisket, Mac & Cheese & Cornbread"),
+        ("STEWARD:",   "Sanitize Prep Island & Restock Servery After Dinner"),
+    ]
+    for i, (day, meal) in enumerate(menu):
+        yy = 212 + i * 108
+        dr.text((80, yy), day, font=fnt(FONT_BOLD, 34), fill=ROYAL)
+        dr.text((350, yy), meal, font=fnt(FONT_REG, 32), fill=CHARCOAL)
+        dr.line([75, yy + 64, W - 75, yy + 64], fill=(210, 206, 198, 255), width=3)
+    save_2x(im, "ZBT_Kitchen_Menu_Tex.png", 700, 450)
 
 
 if __name__ == "__main__":

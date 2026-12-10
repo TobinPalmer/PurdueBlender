@@ -29,7 +29,7 @@ VIEWS = [
     ("ext_07_elev_east",            ( 42.0,  -0.5,  4.2), ( 12.0,  -0.5, 3.6), 44, "ext", []),
     ("ext_08_elev_north",           (  0.0,  41.0,  4.4), (  0.0,   2.0, 3.5), 30, "ext", []),
     ("ext_09_elev_west",            (-42.0,   0.5,  4.0), (-10.0,   0.5, 3.2), 44, "ext", []),
-    ("ext_10_aerial_north",         (  0.0, -24.0, 44.0), (  0.0,   0.0, 2.0), 34, "ext", []),
+    ("ext_10_aerial_north",         (  0.0, -27.5, 48.5), (  0.5,  -1.0, 2.0), 31, "ext", []),
     # 11 Interior views (all 6 walkable 1F spaces + 2F Executive/Care-Team Suite)
     ("int_01_foyer_reception",      (  1.1,  -5.7,  1.62), (  0.8,   1.4, 1.32), 23, "int", []),
     ("int_02_hearth_fireplace",     ( -1.5,  -2.2,  1.55), ( -7.2,  -5.2, 1.08), 23, "int", []),
@@ -39,9 +39,9 @@ VIEWS = [
     ("int_06_dining_room",          (  8.8,  -6.2,  1.70), (  4.4,  -2.4, 1.05), 23, "int", []),
     ("int_07_warming_kitchen",      (  3.2,  -1.4,  1.60), (  7.2,   4.5, 1.25), 23, "int", []),
     ("int_08_games_bingo_parlor",   ( 17.1,  -5.5,  1.65), ( 10.9,  -0.8, 1.30), 21, "int", []),
-    ("int_09_ada_restroom",         (  2.45,  3.55, 1.54), ( -1.8,   4.15, 1.05), 18, "int", []),
+    ("int_09_ada_restroom",         (  2.55,  3.15, 1.54), ( -1.5,   4.15, 1.05), 17, "int", []),
     ("int_10_f2_executive_office",  ( 16.1,   2.7,  4.78), ( 12.2,  -1.7, 4.26), 22, "int", []),
-    ("int_11_f2_consult_nursing",   ( 16.7,  -1.0,  4.78), ( 11.2,  -4.2, 4.18), 23, "int", []),
+    ("int_11_f2_consult_nursing",   ( 10.5,  -5.0,  4.78), ( 16.4,   1.8, 4.24), 21, "int", []),
     # 3 Architectural Cutaways
     ("plan_01_f1_cutaway",          (  0.0, -14.0, 32.0), (  0.0,   0.5, 1.0), 31, "cut", ["JJ_Roof", "JJ_Interior_F2_And_Ceils"]),
     ("plan_02_f2_cutaway",          ( 13.5, -14.0, 20.0), ( 13.5,  -0.5, 4.0), 33, "cut", ["JJ_Roof"]),
