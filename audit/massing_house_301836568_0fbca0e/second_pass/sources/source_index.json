@@ -1,0 +1,100 @@
+{
+  "asset_id": "massing_house_301836568_0fbca0e",
+  "sources": [
+    {
+      "file": "esri_z19_context.jpg",
+      "bytes": 110992,
+      "sha256": "7715cecfb1f4ca2f2cff8a67dad60f75a2b6799014f928791ba5455b928a9f30"
+    },
+    {
+      "file": "esri_z19_overlay.jpg",
+      "bytes": 114367,
+      "sha256": "0891b1ff66aafc44725f8098fa42fe7a738512812baec12e5ba2540ee380cd56"
+    },
+    {
+      "file": "esri_z20_overlay.jpg",
+      "bytes": 164303,
+      "sha256": "a25718d0a98378dbaba6163d3b8bca7dee8d9c46c955a480064be89a60d1e924"
+    },
+    {
+      "file": "esri_z20_tight.jpg",
+      "bytes": 157681,
+      "sha256": "24183ef7d4bedf40219e1f64b69ed34f62a733872a08c3ec9bb20ad50decaa55"
+    },
+    {
+      "file": "eta_data_2004_page1_house_photo.png",
+      "bytes": 863537,
+      "sha256": "f123fdf90ead6f8723f0c3b28b0c2381c798bc7273d8681ae5a38e2996e062e3"
+    },
+    {
+      "file": "eta_data_2004_page6_house_photo.png",
+      "bytes": 625389,
+      "sha256": "bbcbc33012c76b985660dd915b61a7168373a26b9e523e97fceba40918167c61"
+    },
+    {
+      "file": "gsv_01_west_russell_mid_2023-07.jpg",
+      "bytes": 175232,
+      "sha256": "e54f8df88a2c39fdb75e70abf240febfb21dfabe26b32b2ed5522e3861dedd21"
+    },
+    {
+      "file": "gsv_02_north_4th_w_2019-08.jpg",
+      "bytes": 176117,
+      "sha256": "18e526af5a0e6ac8664e0b32ce3684d2f88ab7755be3e06de55e89a0cd718a07"
+    },
+    {
+      "file": "gsv_03_west_russell_sw_2023-07.jpg",
+      "bytes": 175550,
+      "sha256": "000be9283a7a5c41f25fa4fd596b86c426aee5b20d650f9e7b0c949257762e9a"
+    },
+    {
+      "file": "gsv_04_east_alley_n_2019-08.jpg",
+      "bytes": 149063,
+      "sha256": "fe8d62227e8450a70918e2940908d3d2b4a4fcb68abe5f55c2b339a582a66928"
+    },
+    {
+      "file": "gsv_05_west_russell_n_far_2019-08.jpg",
+      "bytes": 169147,
+      "sha256": "5292e9b449343e62cec27388c85c27c8fab1cb32247fa619da9380dbbf732771"
+    },
+    {
+      "file": "gsv_06_west_russell_nw_2023-07.jpg",
+      "bytes": 148176,
+      "sha256": "06ad8723aafdc23b774673149a62f1248f3e431f801432fdaac50a8555cbaa84"
+    },
+    {
+      "file": "gsv_07_north_4th_e_2026-04.jpg",
+      "bytes": 160321,
+      "sha256": "7569f81bb22d05dc2c340e0e0b2985580b1b1790afa4be85be831744379a1e59"
+    },
+    {
+      "file": "gsv_08_south_side_2023-07.jpg",
+      "bytes": 171814,
+      "sha256": "78137a358060c532d93341c45684378cd1460060410e44edb11def8f2414f1ef"
+    },
+    {
+      "file": "gsv_09_east_alley_s_2019-08.jpg",
+      "bytes": 161048,
+      "sha256": "f866f137741c60f299233453e87163f479cbb544f3c99219f8636cffec0fe6fc"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "file": "indiana_current_aerial_sigma_pi_3857.jpg",
+      "bytes": 146497,
+      "sha256": "6238ef87d8ac18c8918945db3a794f51770f61ea4bbeea3da93630c4d99b54d0"
+    },
+    {
+      "file": "purdue_gis_fid776.json",
+      "bytes": 4351,
+      "sha256": "e9c84973646544a8db0fe519fa8dfd688161d5a92e766a1e70739764853c2bf9"
+    },
+    {
+      "file": "sigma_pi_geometry_lidar_summary.json",
+      "bytes": 19858,
+      "sha256": "4781f5e9a1bce6b45798cc0cc97ebe88c40a1ad7b4c8b3d717bc1c33196b8ca7"
+    }
+  ]
+}
