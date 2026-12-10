@@ -1,0 +1,227 @@
+{
+  "building_id": "convergence_center",
+  "revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/convergence_center.blend",
+  "asset_bytes": 7071445,
+  "asset_sha256": "75355eb45f4148eff8425302e6bd3d4e6ef03a0344bf1f76bdf8353eaa3c0a05",
+  "sha256_matches_expected": true,
+  "blender_version": "5.3.1",
+  "bounds": {
+    "x": [
+      -20.4,
+      22.827
+    ],
+    "y": [
+      -51.5,
+      44.4
+    ],
+    "z": [
+      0.0,
+      23.45
+    ]
+  },
+  "contract": {
+    "scene": "Scene",
+    "sole_collection": "Asset_convergence_center",
+    "coll_props": {
+      "building_id": "convergence_center",
+      "source_feature_id": 946,
+      "placement_origin_xy_m": [
+        -1131.698568664057,
+        -405.52500592356535
+      ],
+      "local_coordinates": true
+    },
+    "root_ok": true,
+    "unparented": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "massing_datablocks": 0,
+    "packed_imgs": 26,
+    "unpacked_imgs": [],
+    "lights_count": 68,
+    "bad_lights": [],
+    "mesh_count": 7,
+    "total_verts": 99208
+  },
+  "materials_total": 59,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 153484,
+    "results": {
+      "4mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      },
+      "6mm": {
+        "diff_mat": 0,
+        "cross_obj": 0,
+        "same_obj": 0,
+        "samples": []
+      }
+    }
+  },
+  "integrity": {
+    "closed_total": 11233,
+    "inverted_total": 0,
+    "non_manifold_edges": 0,
+    "samples": []
+  },
+  "forensic_checks": {
+    "feature_stair_tread_count": 15,
+    "feature_stair_lowest_tread_z": [
+      0.25,
+      0.39
+    ],
+    "feature_stair_highest_tread_z": [
+      4.31,
+      4.45
+    ],
+    "feature_stair_lowest_tread_gap_above_floor_m": 0.15,
+    "feature_stair_treads_blocked_by_ceiling_count": 7,
+    "feature_stair_ceiling_block_samples": [
+      {
+        "tread_z": 2.13,
+        "hit_z": 4.1,
+        "headroom_m": 1.97,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 2.42,
+        "hit_z": 4.1,
+        "headroom_m": 1.68,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 2.71,
+        "hit_z": 4.1,
+        "headroom_m": 1.39,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 3.0,
+        "hit_z": 4.1,
+        "headroom_m": 1.1,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 3.29,
+        "hit_z": 4.1,
+        "headroom_m": 0.81,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 3.58,
+        "hit_z": 4.1,
+        "headroom_m": 0.52,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "tread_z": 3.87,
+        "hit_z": 4.1,
+        "headroom_m": 0.23,
+        "hit_obj": "CONV_Interior_Structure_Partitions",
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      }
+    ],
+    "feature_stair_2f_guardrail_hits": 0,
+    "fire_stair_ceiling_blocks": [
+      {
+        "stair": "central_fire_stair",
+        "from_z": 2.5,
+        "hit_z": 4.1,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "central_fire_stair",
+        "from_z": 6.8,
+        "hit_z": 8.1,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "central_fire_stair",
+        "from_z": 11.0,
+        "hit_z": 12.15,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "central_fire_stair",
+        "from_z": 15.2,
+        "hit_z": 16.2,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "north_fire_stair",
+        "from_z": 2.5,
+        "hit_z": 4.1,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "north_fire_stair",
+        "from_z": 6.8,
+        "hit_z": 8.1,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "north_fire_stair",
+        "from_z": 11.0,
+        "hit_z": 12.15,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      },
+      {
+        "stair": "north_fire_stair",
+        "from_z": 15.2,
+        "hit_z": 16.2,
+        "hit_mat": "CONV_Acoustic_Ceiling"
+      }
+    ],
+    "restroom_ray_probes": {
+      "1f_mens_restroom": {
+        "+X": {
+          "dist_m": 4.63,
+          "mat": "CONV_Interior_White_Drywall"
+        },
+        "-X": {
+          "dist_m": 5.0,
+          "mat": "CONV_Interior_White_Drywall"
+        },
+        "+Y": {
+          "dist_m": 1.78,
+          "mat": "CONV_Restroom_Tile"
+        },
+        "-Y": {
+          "dist_m": 0.39,
+          "mat": "CONV_Stall_Partition"
+        }
+      },
+      "1f_womens_restroom": {
+        "+X": {
+          "dist_m": 4.63,
+          "mat": "CONV_Interior_White_Drywall"
+        },
+        "-X": {
+          "dist_m": 5.0,
+          "mat": "CONV_Interior_White_Drywall"
+        },
+        "+Y": {
+          "dist_m": 0.79,
+          "mat": "CONV_Stall_Partition"
+        },
+        "-Y": {
+          "dist_m": 1.38,
+          "mat": "CONV_Restroom_Tile"
+        }
+      }
+    }
+  },
+  "elapsed_s": 7.97
+}
