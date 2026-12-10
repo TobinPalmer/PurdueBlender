@@ -76,20 +76,22 @@ def make_exterior_textures():
     save_rgba(im, "hcrn_limestone_albedo.png")
     save_rgba(bp, "hcrn_limestone_bump.png")
 
-    # 3. Deep Charcoal-Slate Architectural Shingle Roof (indiana_ortho_6in & purdue_news_2016 exact!)
-    im = Image.new("RGBA", (W, H), (44, 48, 54, 255))
-    bp = Image.new("RGBA", (W, H), (90, 90, 90, 255))
+    # 3. Deep Charcoal-Slate Architectural Shingle Roof w/ crisp layered course shadows (sv_03 exact!)
+    im = Image.new("RGBA", (W, H), (36, 40, 46, 255))
+    bp = Image.new("RGBA", (W, H), (55, 55, 55, 255))
     d, db = ImageDraw.Draw(im), ImageDraw.Draw(bp)
     for r in range(16):
         y0, y1 = r * 32, (r + 1) * 32
         off = 32 if (r % 2 == 1) else 0
         for c in range(-1, 9):
             x0 = c * 64 + off
-            v = rng.randint(-9, 10)
-            d.rectangle([x0 + 1, y0 + 1, x0 + 62, y1 - 2], fill=(54 + v, 58 + v, 64 + v, 255))
-            d.line([(x0 + 1, y1 - 2), (x0 + 62, y1 - 2)], fill=(28, 30, 34, 255), width=2)
-            bv = rng.randint(165, 225)
-            db.rectangle([x0 + 1, y0 + 1, x0 + 62, y1 - 2], fill=(bv, bv, bv, 255))
+            v = rng.randint(-14, 16)
+            d.rectangle([x0 + 2, y0 + 2, x0 + 62, y1 - 3], fill=(56 + v, 60 + v, 67 + v, 255))
+            d.line([(x0 + 1, y1 - 2), (x0 + 63, y1 - 2)], fill=(18, 20, 24, 255), width=3)
+            d.line([(x0 + 2, y0 + 2), (x0 + 62, y0 + 2)], fill=(78 + v // 2, 82 + v // 2, 90 + v // 2, 255), width=1)
+            bv = rng.randint(175, 245)
+            db.rectangle([x0 + 2, y0 + 2, x0 + 62, y1 - 3], fill=(bv, bv, bv, 255))
+            db.line([(x0 + 1, y1 - 2), (x0 + 63, y1 - 2)], fill=(25, 25, 25, 255), width=3)
     save_rgba(im, "hcrn_slate_roof_albedo.png")
     save_rgba(bp, "hcrn_slate_roof_bump.png")
 

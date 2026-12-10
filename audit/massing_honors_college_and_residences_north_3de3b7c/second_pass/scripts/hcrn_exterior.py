@@ -171,7 +171,7 @@ def _add_roof_dormer(b_roof, b_glass, cu, cv, z_base, w=2.20, d=2.15, h=1.85, ya
         b_roof.pipe(loc(sx, hd - 0.03, z_base + 0.24), loc(sx, hd - 0.03, z_base + h - 0.18), 0.018, "bronze_dark", segs=6)
 
 
-def _add_angled_wing_roof(b_roof, b_glass, p_start, p_end, half_w, z_eave, z_ridge, side_dormer=1):
+def _add_angled_wing_roof(b_roof, b_glass, p_start, p_end, half_w, z_eave, z_ridge, side_dormer=1, dormer_ts=(0.36, 0.58, 0.80)):
     """Pitched dark-slate roof following a 45-degree residential wing centerline (0/0 SAT!)."""
     du, dv = p_end[0] - p_start[0], p_end[1] - p_start[1]
     L = math.hypot(du, dv)
@@ -194,12 +194,12 @@ def _add_angled_wing_roof(b_roof, b_glass, p_start, p_end, half_w, z_eave, z_rid
     b_roof.pipe(r0z, r1z, 0.075, "bronze_dark", segs=6)
     b_roof.pipe(bL, r1z, 0.06, "bronze_dark", segs=6)
     b_roof.pipe(bR, r1z, 0.06, "bronze_dark", segs=6)
-    # 3 crisp 5th-floor attic dormers along outer slope (strictly clear of miter start t >= 0.34!)
+    # Crisp 5th-floor attic dormers along outer slope (strictly clear of miter start & projecting SW hip pavilion!)
     yaw_d = math.atan2(ny * side_dormer, nx * side_dormer) - math.pi * 0.5
-    for t in (0.36, 0.58, 0.80):
-        cu = p_start[0] + du * t + nx * side_dormer * (half_w * 0.62)
-        cv = p_start[1] + dv * t + ny * side_dormer * (half_w * 0.62)
-        _add_roof_dormer(b_roof, b_glass, cu, cv, z_eave + 0.55, w=2.1, d=2.1, h=1.80, yaw=yaw_d)
+    for t in dormer_ts:
+        cu = p_start[0] + du * t + nx * side_dormer * (half_w * 0.72)
+        cv = p_start[1] + dv * t + ny * side_dormer * (half_w * 0.72)
+        _add_roof_dormer(b_roof, b_glass, cu, cv, z_eave + 0.68, w=2.1, d=2.1, h=1.80, yaw=yaw_d)
 
 
 def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
@@ -250,14 +250,14 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
             wins.append((0.20, 0.80, 0.25, 3.60, "bronze_dark", None, "portal"))
             for za, zb in fl_spine:
                 wins.append((0.20, 0.80, za, zb, "bronze_dark", None, "bay"))
-        elif i == 36:  # East N. Russell St Elevation (V36..V37, L=77.01m -> 15 bays, sv_01 & sv_02 exact!)
+        elif i == 36:  # East N. Russell St Elevation (V36..V37, L=77.01m -> 15 bays w/ 3 symmetrical projecting glass bays, sv_02 exact!)
             n_b = 15
             for k in range(n_b):
                 ta, tb = (k + 0.16) / n_b, (k + 0.84) / n_b
                 # Ground floor continuous academic storefront (Honors Hall tall windows in center!)
                 wins.append((ta, tb, 0.55, 3.65, "bronze_dark", "glass_ext", "store"))
-                if k in (3, 4, 10, 11):
-                    # Open behind the TWO symmetrical projecting 5-story East Glass Lounge Bays!
+                if k in (2, 3, 6, 7, 11, 12):
+                    # Open behind the THREE symmetrical projecting 5-story East Glass Lounge Bays!
                     for za, zb in fl_spine:
                         wins.append((ta, tb, za, zb, "bronze_dark", None, "bay"))
                 else:
@@ -267,15 +267,16 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
             n_b = 9
             for k in range(n_b):
                 ta, tb = (k + 0.16) / n_b, (k + 0.84) / n_b
-                wins.append((ta, tb, 0.55, 3.65, "bronze_dark", "glass_ext", "store"))
+                # Sill at 1.15 m clears Honors Hall walnut wainscot (1.10 m) cleanly -> ZERO blocked glazing!
+                wins.append((ta, tb, 1.15, 3.65, "bronze_dark", "glass_ext", "store"))
                 for za, zb in fl_spine:
                     wins.append((ta + 0.01, tb - 0.01, za, zb, "bronze_dark", "glass_ext", "res"))
         elif L >= 7.5:  # All major NW & SW 5-story residential wing facades!
             n_b = max(2, int(round(L / 4.8)))
-            is_sw_restroom = (mu < -20.0 and mv < -31.5)
+            is_sw_restroom = (mu < -18.0 and mv < -31.5)
             for k in range(n_b):
                 ta, tb = (k + 0.18) / n_b, (k + 0.82) / n_b
-                gm_l1 = "glass_frosted" if (is_sw_restroom and k in (0, 1)) else "glass_ext"
+                gm_l1 = "glass_frosted" if is_sw_restroom else "glass_ext"
                 wins.append((ta, tb, 0.55, 3.55, "bronze_dark", gm_l1, "store"))
                 for za, zb in fl_wing:
                     wins.append((ta + 0.02, tb - 0.02, za, zb, "bronze_dark", "glass_ext", "res"))
@@ -286,9 +287,9 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
 
         _build_punched_wall(b_ext, b_int, b_glass, p0, p1, q0, q1, z_top, bands, wins, inner_mat="wall_white")
 
-    # Seal West face of 6-Story East Spine ABOVE the 5-story NW & SW wing eaves (u = -10.24, Z = 16.90..20.60!)
+    # Seal West face of 6-Story East Spine ABOVE the 5-story NW & SW wing slate eave decks (u = -10.24, Z = 16.98..20.60!)
     for va, vb in [(24.14, 37.06), (-29.37, -21.56)]:
-        b_ext.face_uv([(-10.24, vb, Z_EAVE_WING), (-10.24, va, Z_EAVE_WING),
+        b_ext.face_uv([(-10.24, vb, Z_EAVE_WING + 0.08), (-10.24, va, Z_EAVE_WING + 0.08),
                        (-10.24, va, Z_EAVE_SPINE - 0.65), (-10.24, vb, Z_EAVE_SPINE - 0.65)], "brick_purdue")
         b_ext.face_uv([(-10.24, vb, Z_EAVE_SPINE - 0.65), (-10.24, va, Z_EAVE_SPINE - 0.65),
                        (-10.24, va, Z_EAVE_SPINE), (-10.24, vb, Z_EAVE_SPINE)], "limestone")
@@ -302,27 +303,34 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
     # MONUMENTAL 2-STORY INDIANA LIMESTONE PORTALS & PROJECTING GLASS BAYS!
     #   (purdue_news_2016.jpg & sv_01..02 exact!)
     # -----------------------------------------------------------------------
-    # 1. North Third St Portal (u=-4.15..+4.15, v=41.33..42.55, Z=0..6.80) + 5-Story Projecting Glass Bay (Z=6.82..24.15)!
+    # 1. North Third St Portal (u=-4.15..+4.15, v=41.33..42.55) w/ TALL RECESSED 2F PORTAL WINDOW (purdue_news_2016 exact!)
     b_ext.box(-4.15, -2.55, 41.33, 42.55, 0.00, 6.80, "limestone", skip_faces={"-V", "-Z"})
     b_ext.box( 2.55,  4.15, 41.33, 42.55, 0.00, 6.80, "limestone", skip_faces={"-V", "-Z"})
-    b_ext.box(-2.55,  2.55, 41.33, 42.55, 3.65, 6.80, "limestone", skip_faces={"-V", "-U", "+U"})
-    b_ext.sign_on_wall("+V", 0.0, 42.55, 5.25, 4.90, 0.85, "HCRN_Sign_Portal")
-    # Recessed dark-bronze North entrance storefront doors!
+    b_ext.box(-2.55,  2.55, 41.33, 42.55, 3.65, 4.35, "limestone", skip_faces={"-V", "-U", "+U"})
+    b_ext.box(-2.55,  2.55, 41.33, 42.55, 6.20, 6.80, "limestone", skip_faces={"-V", "-U", "+U"})
+    b_ext.sign_on_wall("+V", 0.0, 42.55, 6.50, 4.80, 0.46, "HCRN_Sign_Portal")
+    # Recessed dark-bronze L1 North entrance doors + soaring L2 portal glass window (opens daylight into int_09!)
     b_glass.quad_uv((-2.50, 41.65, 0.20), (2.50, 41.65, 0.20), (2.50, 41.65, 3.60), (-2.50, 41.65, 3.60), "glass_ext")
+    b_glass.quad_uv((-2.50, 41.68, 4.38), (2.50, 41.68, 4.38), (2.50, 41.68, 6.18), (-2.50, 41.68, 6.18), "glass_ext")
     for um in (-0.85, 0.85):
-        b_ext.pipe((um, 41.66, 0.20), (um, 41.66, 3.60), 0.030, "bronze_dark", segs=6)
-    b_ext.pipe((-2.50, 41.66, 2.40), (2.50, 41.66, 2.40), 0.030, "bronze_dark", segs=6)
+        b_ext.pipe((um, 41.66, 0.20), (um, 41.66, 3.60), 0.028, "bronze_dark", segs=6)
+        b_ext.pipe((um, 41.69, 4.38), (um, 41.69, 6.18), 0.026, "bronze_dark", segs=6)
+    b_ext.pipe((-2.50, 41.66, 2.40), (2.50, 41.66, 2.40), 0.028, "bronze_dark", segs=6)
     _add_projecting_glass_bay(b_ext, b_glass, -3.95, 3.95, 41.34, 42.45, 6.84, 24.15, "+V", n_floors=5)
 
-    # 2. South Honors-South Portal (u=-3.85..+3.85, v=-42.55..-41.41) + 5-Story Projecting Glass Bay (Z=6.84..24.15)!
+    # 2. South Honors-South Portal w/ TALL 2F PORTAL WINDOW + 4-Story Bay tucked CLEANLY BELOW South Gable Rake (21.85 m < 22.57 m)!
     b_ext.box(-3.85, -2.35, -42.55, -41.41, 0.00, 6.80, "limestone", skip_faces={"+V", "-Z"})
     b_ext.box( 2.35,  3.85, -42.55, -41.41, 0.00, 6.80, "limestone", skip_faces={"+V", "-Z"})
-    b_ext.box(-2.35,  2.35, -42.55, -41.41, 3.65, 6.80, "limestone", skip_faces={"+V", "-U", "+U"})
+    b_ext.box(-2.35,  2.35, -42.55, -41.41, 3.65, 4.35, "limestone", skip_faces={"+V", "-U", "+U"})
+    b_ext.box(-2.35,  2.35, -42.55, -41.41, 6.20, 6.80, "limestone", skip_faces={"+V", "-U", "+U"})
     b_glass.quad_uv((2.30, -41.72, 0.20), (-2.30, -41.72, 0.20), (-2.30, -41.72, 3.60), (2.30, -41.72, 3.60), "glass_ext")
-    _add_projecting_glass_bay(b_ext, b_glass, -3.65, 3.65, -42.45, -41.42, 6.84, 24.15, "-V", n_floors=5)
+    b_glass.quad_uv((2.30, -41.75, 4.38), (-2.30, -41.75, 4.38), (-2.30, -41.75, 6.18), (2.30, -41.75, 6.18), "glass_ext")
+    for um in (-0.80, 0.80):
+        b_ext.pipe((um, -41.76, 4.38), (um, -41.76, 6.18), 0.026, "bronze_dark", segs=6)
+    _add_projecting_glass_bay(b_ext, b_glass, -3.65, 3.65, -42.45, -41.42, 6.84, 21.85, "-V", n_floors=4)
 
-    # 3. TWO Symmetrical East N. Russell St 5-Story Projecting Glass Lounge Bays (sv_01 & sv_02 exact!)
-    for va, vb in [(-20.30, -10.00), (15.60, 25.90)]:
+    # 3. THREE Symmetrical East N. Russell St 5-Story Projecting Glass Lounge Bays (sv_02 & indiana_ortho_6in exact!)
+    for va, vb in [(-25.43, -15.16), (-4.90, 5.37), (20.77, 31.04)]:
         _add_projecting_glass_bay(b_ext, b_glass, 10.30, 11.24, va, vb, 3.90, Z_EAVE_SPINE - 0.10, "+U", n_floors=5)
 
     # -----------------------------------------------------------------------
@@ -367,24 +375,37 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
             v_in = wv0 + 2.8 if d_out > 0 else wv1 - 2.8
             _add_roof_dormer(b_roof, b_glass, du_d, v_in, Z_EAVE_WING + 0.55, w=2.1, d=2.1, h=1.80, yaw=yaw_in)
 
-    # 3. NW & SW 45-Degree Angled Wing Pitched Dark-Slate Roofs (extended cleanly over full wing tips!)
-    _add_angled_wing_roof(b_roof, b_glass, (-33.6, 31.07), (-48.5, 16.17), 7.15, Z_EAVE_WING, Z_RIDGE_WING, side_dormer=-1)
-    _add_angled_wing_roof(b_roof, b_glass, (-33.6, -25.44), (-48.5, -10.54), 7.15, Z_EAVE_WING, Z_RIDGE_WING, side_dormer=1)
-    # Seal the SW projecting corner pavilion bump (V23..V26) w/ crisp dark roof membrane & limestone coping!
-    b_roof.rbox(-48.7, -23.6, 5.2, 9.6, Z_EAVE_WING - 0.16, Z_EAVE_WING + 0.04, -math.pi * 0.25, "roof_flat")
+    # 3. Watertight Dark-Slate Eave Decks + Full-Coverage 45-Degree Angled Wing Pitched Dark-Slate Hip Roofs!
+    #    (Seals 100% of NW & SW GIS wing footprints -> ZERO exposed brick ledges or roofless SW bay!)
+    b_roof.poly_slab(FOOTPRINT_UV[1:13], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
+    b_roof.poly_slab(FOOTPRINT_UV[13:31], Z_EAVE_WING + 0.015, Z_EAVE_WING + 0.078, "slate_roof", skip_bot=True)
+    _add_angled_wing_roof(b_roof, b_glass, (-32.2, 31.07), (-49.6, 13.67), 7.55, Z_EAVE_WING + 0.08, Z_RIDGE_WING, side_dormer=-1, dormer_ts=(0.36, 0.58, 0.80))
+    _add_angled_wing_roof(b_roof, b_glass, (-32.2, -25.44), (-49.6, -8.04), 7.55, Z_EAVE_WING + 0.08, Z_RIDGE_WING, side_dormer=1, dormer_ts=(0.28, 0.82))
+    # Proper 4-slope Pitched Dark-Slate Hip Roof Pavilion crowning the SW projecting bay (V23..V26, 16.98 -> 20.60 m)!
+    ca_sw, sa_sw = math.cos(-math.pi * 0.25), math.sin(-math.pi * 0.25)
+    def sw_loc(lu, lv, z): return (-48.7 + lu * ca_sw - lv * sa_sw, -23.6 + lu * sa_sw + lv * ca_sw, z)
+    c0, c1, c2, c3 = sw_loc(-3.6, -5.4, Z_EAVE_WING + 0.08), sw_loc(3.6, -5.4, Z_EAVE_WING + 0.08), sw_loc(3.6, 5.4, Z_EAVE_WING + 0.08), sw_loc(-3.6, 5.4, Z_EAVE_WING + 0.08)
+    p_ra, p_rb = sw_loc(0.0, -2.0, 20.60), sw_loc(0.0, 2.0, 20.60)
+    b_roof.face_uv([c0, c1, p_ra], "slate_roof")
+    b_roof.face_uv([c1, c2, p_rb, p_ra], "slate_roof")
+    b_roof.face_uv([c2, c3, p_rb], "slate_roof")
+    b_roof.face_uv([c3, c0, p_ra, p_rb], "slate_roof")
+    b_roof.pipe(p_ra, p_rb, 0.065, "bronze_dark", segs=6)
 
     # -----------------------------------------------------------------------
     # CONTEXT DESIGN CIRCULAR COLLEGIATE COURTYARD & PURDUE STREETSCAPE!
     #   (strictly inside u=[-60.0,+18.0], v=[-49.5,+49.5] -> >= 9 m CLEAR OF ALL NEIGHBORS!)
     # -----------------------------------------------------------------------
-    # Ground turf base & crisp East/North sidewalks + walkways
+    # Ground turf base & crisp East/North sidewalks + walkways (concrete extends cleanly INSIDE North & South portal thresholds!)
     b_site.box(-60.0, 18.0, -49.5, 49.5, -0.04, 0.00, "lawn")
     b_site.box(12.2, 17.8, -49.2, 49.2, 0.00, 0.03, "concrete", skip_faces={"-Z"})   # N. Russell St sidewalk!
     b_site.box(-59.6, 12.15, 43.2, 49.2, 0.00, 0.03, "concrete", skip_faces={"-Z"})  # W. Third St sidewalk!
     b_site.box(-59.6, 12.15, -49.2, -43.5, 0.00, 0.03, "concrete", skip_faces={"-Z"}) # South Honors Quad walk!
     b_site.box(-59.6, -10.5, -1.5, 7.1, 0.00, 0.03, "concrete", skip_faces={"-Z"})   # Central West courtyard axis walk!
-    b_site.box(-4.2, 4.2, 42.58, 43.18, 0.00, 0.03, "concrete", skip_faces={"-Z"})    # North portal apron!
-    b_site.box(-4.0, 4.0, -43.48, -42.58, 0.00, 0.03, "concrete", skip_faces={"-Z"})  # South portal apron!
+    b_site.box(-4.2, 4.2, 42.58, 43.18, 0.00, 0.03, "concrete", skip_faces={"-Z"})   # North portal outer apron!
+    b_site.box(-2.52, 2.52, 41.36, 42.55, 0.00, 0.03, "concrete", skip_faces={"-Z"}) # North portal interior threshold (0 grass!)
+    b_site.box(-4.0, 4.0, -43.48, -42.58, 0.00, 0.03, "concrete", skip_faces={"-Z"}) # South portal outer apron!
+    b_site.box(-2.32, 2.32, -42.55, -41.44, 0.00, 0.03, "concrete", skip_faces={"-Z"}) # South portal interior threshold!
 
     # Iconic Circular Collegiate Amphitheater Plaza & Stone Fire Pit at (u = -27.5, v = +2.8)!
     cu_c, cv_c = -27.5, 2.8
@@ -410,8 +431,9 @@ def build_exterior_and_site(b_ext, b_roof, b_int, b_glass, b_site):
     b_site.box(12.2, 15.8, 43.7, 44.3, 0.42, 1.62, "limestone", skip_faces={"-Z"})
     b_site.sign_on_wall("+V", 14.0, 44.30, 1.04, 3.30, 0.80, "HCRN_Sign_Monument")
     b_site.sign_on_wall("-V", 14.0, 43.70, 1.04, 3.30, 0.80, "HCRN_Sign_Monument")
-    for k, (su, sv) in enumerate([(12.2, 43.1), (13.4, 43.0), (14.6, 43.0), (15.7, 43.1), (12.8, 44.9), (15.2, 44.9)]):
-        b_site.add_shrub(su, sv, 0.42, radius=0.46, height=0.56, seed=960 + k)
+    # Shift shrubs strictly to flanking ends of NE Monument Sign so "HONORS COLLEGE AND RESIDENCES" is 100% unobstructed!
+    for k, (su, sv) in enumerate([(11.95, 43.2), (16.05, 43.2), (11.95, 44.8), (16.05, 44.8)]):
+        b_site.add_shrub(su, sv, 0.42, radius=0.38, height=0.40, seed=960 + k)
 
     # Black Steel Bike Racks along N. Russell St (sv_01 exact!) & Classic Black Cast-Iron Purdue Lampposts!
     for bv in (-28.0, -26.8, -25.6, 4.0, 5.2, 6.4):
