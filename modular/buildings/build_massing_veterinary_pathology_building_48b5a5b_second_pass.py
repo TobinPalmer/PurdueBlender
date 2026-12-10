@@ -140,6 +140,8 @@ def generate_textures() -> dict[str, Path]:
         "oak_plank": TEX_DIR / "tex_vpth_oak_plank.png",
         "chalkboard": TEX_DIR / "tex_vpth_chalkboard.png",
         "histology": TEX_DIR / "tex_vpth_histology.png",
+        "anatomy_chart": TEX_DIR / "tex_vpth_anatomy_chart.png",
+        "biosafety_chart": TEX_DIR / "tex_vpth_biosafety_chart.png",
         "plaque_vpth": TEX_DIR / "tex_vpth_plaque_vpth.png",
         "exit_sign": TEX_DIR / "tex_vpth_exit_sign.png",
     }
@@ -193,17 +195,17 @@ def generate_textures() -> dict[str, Path]:
                 dr.point((sx, sy), fill=(col[0]+d, col[1]+d, col[2]+d, 255))
     im.save(p); paths["limestone"] = p
 
-    # 3. Matte Terracotta/Barn-Red Standing-Seam Kynar Metal Roof (#8B3B33 — S01/S08!)
+    # 3. Matte Terracotta/Barn-Red Standing-Seam Kynar Metal Roof (#8B4038 — crisp vertical rib contrast, S01/S08!)
     p = expected["roof_metal"]
-    im = Image.new("RGBA", (512, 512), (132, 58, 50, 255))
+    im = Image.new("RGBA", (512, 512), (139, 64, 56, 255))
     dr = ImageDraw.Draw(im)
-    pan_w = 64
+    pan_w = 32
     for c in range(512 // pan_w):
         x0 = c * pan_w
-        v = rng.randint(-5, 5)
-        dr.rectangle([x0 + 5, 0, x0 + pan_w - 4, 512], fill=(134 + v, 60 + v//2, 52 + v//2, 255))
-        dr.rectangle([x0, 0, x0 + 4, 512], fill=(82, 32, 28, 255))
-        dr.rectangle([x0 + 4, 0, x0 + 6, 512], fill=(164, 82, 74, 255))
+        v = rng.randint(-4, 4)
+        dr.rectangle([x0 + 4, 0, x0 + pan_w - 2, 512], fill=(139 + v, 64 + v//2, 56 + v//2, 255))
+        dr.rectangle([x0, 0, x0 + 3, 512], fill=(74, 28, 24, 255))
+        dr.rectangle([x0 + 3, 0, x0 + 5, 512], fill=(168, 86, 78, 255))
     im.save(p); paths["roof_metal"] = p
 
     # 4. Speckled Ivory-and-Slate 1916 Institutional Terrazzo Floor Tile
@@ -237,24 +239,27 @@ def generate_textures() -> dict[str, Path]:
             dr.line([(x0, y1), (x1, y1)], fill=(214, 218, 220, 255), width=2)
     im.save(p); paths["subway_tile"] = p
 
-    # 6. Warm Quarter-Sawn Golden-Honey Oak Hardwood Plank Flooring & Casework
+    # 6. Realistic Narrow Staggered Quarter-Sawn Oak Hardwood Strips (16 narrow strips w/ subtle warm hairline seams, NO black tile outlines!)
     p = expected["oak_plank"]
-    im = Image.new("RGBA", (512, 512), (64, 44, 26, 255))
+    im = Image.new("RGBA", (512, 512), (118, 84, 52, 255))
     dr = ImageDraw.Draw(im)
-    n_c = 8
+    n_c = 16
     cw = 512 // n_c
+    oak_tones = [(154, 114, 72), (144, 105, 65), (162, 122, 78), (136, 98, 60), (149, 110, 69)]
     for c in range(n_c):
-        x0, x1 = c * cw + 2, (c + 1) * cw - 2
-        y_off = (c * 139) % 256
+        x0, x1 = c * cw, (c + 1) * cw - 1
+        y_off = (c * 97) % 256
         for seg in range(-1, 3):
-            ya, yb = y_off + seg * 256, y_off + seg * 256 + 252
-            base = rng.choice([(138, 98, 58), (126, 88, 50), (148, 106, 64), (118, 82, 46)])
-            dr.rectangle([x0, ya, x1, yb], fill=(*base, 255))
-            for gx in range(x0 + 3, x1 - 2, 3):
-                gv = rng.randint(-10, 10)
+            ya, yb = y_off + seg * 256, y_off + seg * 256 + 255
+            base = rng.choice(oak_tones)
+            dr.rectangle([x0, max(0, ya), x1, min(511, yb)], fill=(*base, 255))
+            for gx in range(x0 + 2, x1 - 1, 2):
+                gv = rng.randint(-7, 7)
                 dr.line([(gx, max(0, ya)), (gx, min(511, yb))],
-                        fill=(max(40, base[0]+gv), max(28, base[1]+gv//2), max(18, base[2]+gv//2), 255), width=1)
-            dr.line([(x0, yb), (x1, yb)], fill=(58, 38, 22, 255), width=3)
+                        fill=(max(60, base[0]+gv), max(42, base[1]+gv//2), max(26, base[2]+gv//2), 255), width=1)
+            if 0 <= yb < 512:
+                dr.line([(x0, yb), (x1, yb)], fill=(108, 76, 46, 255), width=1)
+        dr.line([(x0, 0), (x0, 511)], fill=(112, 79, 48, 255), width=1)
     im.save(p); paths["oak_plank"] = p
 
     # 7. Classroom 112 Slate Chalkboard w/ Crisp Veterinary Neuroanatomy & Olfactory Epithelium Diagrams (S14!)
@@ -312,6 +317,47 @@ def generate_textures() -> dict[str, Path]:
         dr.ellipse([cx - 18, cy - 14, cx + 18, cy + 14], fill=(222, 152, 186, 255), outline=(196, 118, 158, 255), width=1)
         dr.ellipse([cx - 6, cy - 5, cx + 6, cy + 5], fill=(86, 46, 132, 255))
     im.save(p); paths["histology"] = p
+
+    # 8b. Veterinary Comparative Pathology Anatomy Plate (Varied Wall Chart for Offices & Labs!)
+    p = expected["anatomy_chart"]
+    im = Image.new("RGBA", (640, 420), (245, 241, 232, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 640, 56], fill=(56, 36, 28, 255))
+    dr.text((320, 28), "PURDUE CVM — COMPARATIVE ANATOMY ATLAS", fill=(238, 214, 152, 255), font=_load_font(20), anchor="mm")
+    dr.rectangle([28, 76, 305, 392], fill=(236, 230, 218, 255), outline=(120, 104, 86, 255), width=2)
+    dr.rectangle([335, 76, 612, 392], fill=(236, 230, 218, 255), outline=(120, 104, 86, 255), width=2)
+    dr.text((166, 102), "CANINE THORACIC ORGANS", fill=(54, 42, 34, 255), font=_load_font(15), anchor="mm")
+    dr.ellipse([96, 138, 236, 276], fill=(192, 118, 110, 255), outline=(92, 42, 38, 255), width=3)
+    dr.ellipse([128, 170, 206, 246], fill=(162, 68, 64, 255), outline=(78, 30, 28, 255), width=2)
+    dr.line([(166, 122), (166, 170)], fill=(120, 148, 176, 255), width=8)
+    dr.text((166, 326), "Pulmonary Lobes • Myocardium", fill=(68, 56, 48, 255), font=_load_font(14), anchor="mm")
+    dr.text((474, 102), "EQUINE HEPATIC LOBULE", fill=(54, 42, 34, 255), font=_load_font(15), anchor="mm")
+    pts_hex = [(474 + int(74*math.cos(math.radians(60*k))), 212 + int(74*math.sin(math.radians(60*k)))) for k in range(6)]
+    dr.polygon(pts_hex, fill=(182, 126, 108, 255), outline=(84, 48, 38, 255))
+    dr.ellipse([458, 196, 490, 228], fill=(242, 224, 216, 255), outline=(92, 46, 42, 255), width=3)
+    for px, py in pts_hex:
+        dr.ellipse([px-7, py-7, px+7, py+7], fill=(82, 112, 152, 255))
+    dr.text((474, 326), "Central Vein • Portal Triad", fill=(68, 56, 48, 255), font=_load_font(14), anchor="mm")
+    im.save(p); paths["anatomy_chart"] = p
+
+    # 8c. BSL-2 Veterinary Diagnostic Biosafety & Necropsy Protocol Board
+    p = expected["biosafety_chart"]
+    im = Image.new("RGBA", (640, 420), (242, 246, 248, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 640, 60], fill=(24, 62, 92, 255))
+    dr.text((320, 30), "BIOSAFETY LEVEL 2 — DIAGNOSTIC PROTOCOL", fill=(244, 248, 252, 255), font=_load_font(20), anchor="mm")
+    dr.rectangle([32, 82, 608, 134], fill=(214, 168, 54, 255), outline=(64, 52, 20, 255), width=2)
+    dr.text((320, 108), "PPE REQUIRED: LAB COAT • NITRILE GLOVES • EYE PROTECTION", fill=(28, 24, 16, 255), font=_load_font(15), anchor="mm")
+    steps = [
+        "1. Verify Sash Height <= 18 in. & Airflow >= 100 fpm",
+        "2. Log Specimen Accession & 10% Formalin Fixation",
+        "3. Disinfect Stainless Surfaces w/ 1:10 Bleach Solution",
+        "4. Autoclave Biohazard Waste Prior to Removal",
+        "5. Emergency Eyewash & Safety Shower Clear at All Times",
+    ]
+    for si, txt in enumerate(steps):
+        dr.text((48, 162 + si * 44), txt, fill=(32, 44, 56, 255), font=_load_font(17))
+    im.save(p); paths["biosafety_chart"] = p
 
     # 9. Cast-Bronze Purdue Veterinary Pathology Building Entrance & Lobby Plaque
     p = expected["plaque_vpth"]
@@ -470,7 +516,8 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     # Exterior Calibrated Materials (Matching README §8 Multi-View sRGB Samples!)
     make_tex_pbr("brick",        tex_paths["brick"],      rough=0.84, bump_str=0.18, uv_scale=(0.55, 0.55))
     make_tex_pbr("limestone",    tex_paths["limestone"],  rough=0.76, bump_str=0.12, uv_scale=(0.50, 0.50))
-    make_tex_pbr("roof_metal",   tex_paths["roof_metal"], rough=0.54, metal=0.16, bump_str=0.14, uv_scale=(0.85, 0.85))
+    make_tex_pbr("roof_metal",   tex_paths["roof_metal"], rough=0.64, metal=0.05, bump_str=0.20, uv_scale=(1.10, 1.10))
+    make_pbr("dormer_brown",     (0.18, 0.13, 0.11), rough=0.62, metal=0.12, bump_scale=42.0, bump_str=0.05)
     make_pbr("eave_white",       (0.84, 0.83, 0.79), rough=0.58, bump_scale=40.0, bump_str=0.03, var_col=(0.78, 0.77, 0.73))
     make_pbr("gutter_maroon",    (0.24, 0.075, 0.06), rough=0.40, metal=0.35, bump_scale=40.0, bump_str=0.03)
     make_pbr("bronze_frame",     (0.055, 0.040, 0.034), rough=0.36, metal=0.68, bump_scale=45.0, bump_str=0.02)
@@ -487,9 +534,11 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     make_tex_pbr("subway_tile",  tex_paths["subway_tile"], rough=0.18, bump_str=0.12, uv_scale=(0.85, 0.85), coat=0.38)
     make_tex_pbr("oak_floor",    tex_paths["oak_plank"],   rough=0.36, bump_str=0.08, uv_scale=(0.50, 0.50), coat=0.18)
     make_tex_pbr("mat_chalk",    tex_paths["chalkboard"],  rough=0.82, bump_str=0.03, uv_scale=(1.0, 1.0))
-    make_tex_pbr("mat_histo",    tex_paths["histology"],   rough=0.28, bump_str=0.01, uv_scale=(1.0, 1.0), emit_str=0.45)
-    make_tex_pbr("mat_plaque",   tex_paths["plaque_vpth"], rough=0.32, metal=0.45, bump_str=0.02, uv_scale=(1.0, 1.0))
-    make_tex_pbr("mat_exit",     tex_paths["exit_sign"],   rough=0.30, bump_str=0.01, uv_scale=(1.0, 1.0), emit_str=1.6)
+    make_tex_pbr("mat_histo",    tex_paths["histology"],       rough=0.28, bump_str=0.01, uv_scale=(1.0, 1.0), emit_str=0.35)
+    make_tex_pbr("mat_anatomy",  tex_paths["anatomy_chart"],   rough=0.32, bump_str=0.01, uv_scale=(1.0, 1.0))
+    make_tex_pbr("mat_biosafety",tex_paths["biosafety_chart"], rough=0.30, bump_str=0.01, uv_scale=(1.0, 1.0))
+    make_tex_pbr("mat_plaque",   tex_paths["plaque_vpth"],     rough=0.32, metal=0.45, bump_str=0.02, uv_scale=(1.0, 1.0))
+    make_tex_pbr("mat_exit",     tex_paths["exit_sign"],       rough=0.30, bump_str=0.01, uv_scale=(1.0, 1.0), emit_str=1.8)
 
     make_pbr("wall_plaster",     (0.84, 0.81, 0.74), rough=0.74, bump_scale=45.0, bump_str=0.03, var_col=(0.79, 0.76, 0.69))
     make_pbr("wall_lab",         (0.82, 0.84, 0.83), rough=0.68, bump_scale=45.0, bump_str=0.03, var_col=(0.77, 0.80, 0.79))
@@ -514,10 +563,14 @@ def build_materials(tex_paths: dict[str, Path]) -> dict[str, bpy.types.Material]
     make_pbr("uphol_navy",       (0.08, 0.14, 0.25), rough=0.84, bump_scale=65.0, bump_str=0.06, var_col=(0.06, 0.10, 0.19))
     make_pbr("uphol_crimson",    (0.42, 0.08, 0.10), rough=0.84, bump_scale=65.0, bump_str=0.06, var_col=(0.33, 0.06, 0.08))
     make_pbr("screen_dark",      (0.04, 0.05, 0.06), rough=0.12, bump_scale=50.0, bump_str=0.01, coat=0.40)
-    make_pbr("book_navy",        (0.10, 0.18, 0.36), rough=0.68, bump_scale=40.0, bump_str=0.03)
-    make_pbr("book_crimson",     (0.52, 0.12, 0.15), rough=0.68, bump_scale=40.0, bump_str=0.03)
-    make_pbr("book_gold",        (0.72, 0.56, 0.20), rough=0.68, bump_scale=40.0, bump_str=0.03)
-    make_pbr("book_green",       (0.12, 0.34, 0.22), rough=0.68, bump_scale=40.0, bump_str=0.03)
+    make_pbr("led_readout",      (0.12, 0.88, 0.42), rough=0.18, bump_scale=30.0, bump_str=0.01, emit_str=3.5)
+    make_pbr("rug_neutral",      (0.46, 0.43, 0.37), rough=0.94, bump_scale=95.0, bump_str=0.12, var_col=(0.38, 0.35, 0.30))
+    make_pbr("book_navy",        (0.08, 0.13, 0.22), rough=0.72, bump_scale=40.0, bump_str=0.04)
+    make_pbr("book_crimson",     (0.28, 0.09, 0.10), rough=0.72, bump_scale=40.0, bump_str=0.04)
+    make_pbr("book_gold",        (0.44, 0.36, 0.22), rough=0.72, bump_scale=40.0, bump_str=0.04)
+    make_pbr("book_green",       (0.11, 0.20, 0.14), rough=0.72, bump_scale=40.0, bump_str=0.04)
+    make_pbr("book_charcoal",    (0.14, 0.14, 0.15), rough=0.72, bump_scale=40.0, bump_str=0.04)
+    make_pbr("flask_glass",      (0.76, 0.90, 0.94), rough=0.08, metal=0.05, bump_scale=40.0, bump_str=0.01, coat=0.60)
     make_pbr("lamp_warm",        (1.00, 0.93, 0.78), rough=0.25, bump_scale=30.0, bump_str=0.01, emit_str=5.5)
     make_pbr("lamp_lab",         (0.95, 0.98, 1.00), rough=0.22, bump_scale=30.0, bump_str=0.01, emit_str=5.0)
     make_pbr("hvac_grey",        (0.48, 0.50, 0.52), rough=0.46, metal=0.52, bump_scale=40.0, bump_str=0.04)
@@ -566,29 +619,93 @@ class MeshBuilder:
             for l in face.loops:
                 l[self.uv].uv = (l.vert.co.dot(u_dir), l.vert.co.dot(v_dir))
 
-    def quad(self, p0, p1, p2, p3, mat_key: str, uv01: bool = False):
-        vs = [self._v(*p) for p in (p0, p1, p2, p3)]
-        try:
-            f = self.bm.faces.new(vs)
-        except ValueError:
+    def plate(self, pts: list[tuple[float, float, float]], dz: float, mat_key: str):
+        """Closed watertight manifold slab/roof plate extruded along Z by dz (0 non-manifold edges!)."""
+        n = len(pts)
+        if n < 3 or abs(dz) < 1e-5:
             return
-        f.material_index = self._mi(mat_key)
-        f.normal_update()
+        vt = [self._v(*p) for p in pts]
+        vb = [self._v(p[0], p[1], p[2] + dz) for p in pts]
+        mi = self._mi(mat_key)
+        top_v, bot_v = (vt, vb) if dz < 0 else (vb, vt)
+        ft = self.bm.faces.new(top_v); ft.material_index = mi; ft.normal_update(); self._assign_uv(ft)
+        fb = self.bm.faces.new(list(reversed(bot_v))); fb.material_index = mi; fb.normal_update(); self._assign_uv(fb)
+        for i in range(n):
+            ni = (i + 1) % n
+            f = self.bm.faces.new((bot_v[i], bot_v[ni], top_v[ni], top_v[i]))
+            f.material_index = mi; f.normal_update(); self._assign_uv(f)
+
+    def rbox(self, cu: float, cv: float, ang: float, lu0: float, lu1: float, lv0: float, lv1: float,
+             z0: float, z1: float, mat_key: str):
+        """Rotated closed watertight manifold box (0 non-manifold edges, 0 inverted!)."""
+        if lu1 - lu0 < 1e-5 or lv1 - lv0 < 1e-5 or z1 - z0 < 1e-5:
+            return
+        ca, sa = math.cos(ang), math.sin(ang)
+        def p(lu, lv): return (cu + lu*ca - lv*sa, cv + lu*sa + lv*ca)
+        self.poly_prism([p(lu0, lv0), p(lu1, lv0), p(lu1, lv1), p(lu0, lv1)], z0, z1, mat_key)
+
+    def torus_ring(self, cu: float, cv: float, cz: float, r_maj: float, r_min: float, mat_key: str,
+                   n_maj: int = 24, n_min: int = 10):
+        """Smooth closed watertight manifold torus (toilet seats, chrome rings — 0 non-manifold edges!)."""
+        mi = self._mi(mat_key)
+        grid = []
+        for i in range(n_maj):
+            th = 2.0 * math.pi * i / n_maj
+            ct, st = math.cos(th), math.sin(th)
+            ring = []
+            for j in range(n_min):
+                ph = 2.0 * math.pi * j / n_min
+                rr = r_maj + r_min * math.cos(ph)
+                zz = cz + r_min * math.sin(ph)
+                ring.append(self._v(cu + rr * ct, cv + rr * st, zz))
+            grid.append(ring)
+        for i in range(n_maj):
+            ni = (i + 1) % n_maj
+            for j in range(n_min):
+                nj = (j + 1) % n_min
+                f = self.bm.faces.new((grid[i][j], grid[ni][j], grid[ni][nj], grid[i][nj]))
+                f.material_index = mi; f.smooth = True; f.normal_update(); self._assign_uv(f)
+
+    def quad(self, p0, p1, p2, p3, mat_key: str, uv01: bool = False):
+        """Watertight manifold quad extruded 8mm along -normal (0 non-manifold edges!)."""
+        a0, a1, a2, a3 = [Vector(p) for p in (p0, p1, p2, p3)]
+        n = (a1 - a0).cross(a2 - a0)
+        if n.length < 1e-8:
+            return
+        n.normalize()
+        off = -n * 0.008
+        vf = [self._v(*p) for p in (p0, p1, p2, p3)]
+        vb = [self._v(*(Vector(p) + off)) for p in (p0, p1, p2, p3)]
+        mi = self._mi(mat_key)
+        ff = self.bm.faces.new(vf); ff.material_index = mi; ff.normal_update()
         if uv01:
-            for l, uv in zip(f.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+            for l, uv in zip(ff.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
                 l[self.uv].uv = uv
         else:
-            self._assign_uv(f, uv01=False)
+            self._assign_uv(ff, uv01=False)
+        fb = self.bm.faces.new(list(reversed(vb))); fb.material_index = mi; fb.normal_update(); self._assign_uv(fb)
+        for i in range(4):
+            ni = (i + 1) % 4
+            fs = self.bm.faces.new((vb[i], vb[ni], vf[ni], vf[i]))
+            fs.material_index = mi; fs.normal_update(); self._assign_uv(fs)
 
     def tri(self, p0, p1, p2, mat_key: str):
-        vs = [self._v(*p) for p in (p0, p1, p2)]
-        try:
-            f = self.bm.faces.new(vs)
-        except ValueError:
+        """Watertight manifold triangle extruded 8mm along -normal (0 non-manifold edges!)."""
+        a0, a1, a2 = [Vector(p) for p in (p0, p1, p2)]
+        n = (a1 - a0).cross(a2 - a0)
+        if n.length < 1e-8:
             return
-        f.material_index = self._mi(mat_key)
-        f.normal_update()
-        self._assign_uv(f, uv01=False)
+        n.normalize()
+        off = -n * 0.008
+        vf = [self._v(*p) for p in (p0, p1, p2)]
+        vb = [self._v(*(Vector(p) + off)) for p in (p0, p1, p2)]
+        mi = self._mi(mat_key)
+        ff = self.bm.faces.new(vf); ff.material_index = mi; ff.normal_update(); self._assign_uv(ff)
+        fb = self.bm.faces.new(list(reversed(vb))); fb.material_index = mi; fb.normal_update(); self._assign_uv(fb)
+        for i in range(3):
+            ni = (i + 1) % 3
+            fs = self.bm.faces.new((vb[i], vb[ni], vf[ni], vf[i]))
+            fs.material_index = mi; fs.normal_update(); self._assign_uv(fs)
 
     def box(self, u0: float, u1: float, v0: float, v1: float, z0: float, z1: float,
             mat_key: str, face_mats: dict[str, str | None] | None = None, uv01_top: bool = False):
@@ -779,44 +896,44 @@ class MeshBuilder:
 
     def add_sign_panel(self, facing: str, wall_pos: float, s_ctr: float, z_ctr: float,
                        w: float, h: float, art_mat: str, frame_mat: str = "walnut_dark", bezel: float = 0.030):
-        """Wall-mounted framed plaque/chalkboard/display (0 SAT, 0 mirrored UVs, 0 floating!)."""
+        """Wall-mounted framed plaque/chalkboard/display (closed watertight manifold -> 0 non-manifold, 0 SAT, 0 mirrored UVs!)."""
         hw, hh = w * 0.5, h * 0.5
         if facing == "E":
             u0, u1 = wall_pos + 0.008, wall_pos + 0.034
             self.box(u0, u1, s_ctr - hw - bezel, s_ctr - hw, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
             self.box(u0, u1, s_ctr + hw, s_ctr + hw + bezel, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
-            self.box(u0, u1, s_ctr - hw + 0.002, s_ctr + hw - 0.002, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
-            self.box(u0, u1, s_ctr - hw + 0.002, s_ctr + hw - 0.002, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
-            uf = u0 + 0.012
-            self.quad((uf, s_ctr - hw + 0.002, z_ctr - hh + 0.002), (uf, s_ctr + hw - 0.002, z_ctr - hh + 0.002),
-                      (uf, s_ctr + hw - 0.002, z_ctr + hh - 0.002), (uf, s_ctr - hw + 0.002, z_ctr + hh - 0.002), art_mat, uv01=True)
+            self.box(u0, u1, s_ctr - hw + 0.004, s_ctr + hw - 0.004, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
+            self.box(u0, u1, s_ctr - hw + 0.004, s_ctr + hw - 0.004, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
+            uf = u0 + 0.018
+            self.quad((uf, s_ctr - hw + 0.004, z_ctr - hh + 0.004), (uf, s_ctr + hw - 0.004, z_ctr - hh + 0.004),
+                      (uf, s_ctr + hw - 0.004, z_ctr + hh - 0.004), (uf, s_ctr - hw + 0.004, z_ctr + hh - 0.004), art_mat, uv01=True)
         elif facing == "W":
             u0, u1 = wall_pos - 0.034, wall_pos - 0.008
             self.box(u0, u1, s_ctr - hw - bezel, s_ctr - hw, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
             self.box(u0, u1, s_ctr + hw, s_ctr + hw + bezel, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
-            self.box(u0, u1, s_ctr - hw + 0.002, s_ctr + hw - 0.002, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
-            self.box(u0, u1, s_ctr - hw + 0.002, s_ctr + hw - 0.002, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
-            uf = u1 - 0.012
-            self.quad((uf, s_ctr + hw - 0.002, z_ctr - hh + 0.002), (uf, s_ctr - hw + 0.002, z_ctr - hh + 0.002),
-                      (uf, s_ctr - hw + 0.002, z_ctr + hh - 0.002), (uf, s_ctr + hw - 0.002, z_ctr + hh - 0.002), art_mat, uv01=True)
+            self.box(u0, u1, s_ctr - hw + 0.004, s_ctr + hw - 0.004, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
+            self.box(u0, u1, s_ctr - hw + 0.004, s_ctr + hw - 0.004, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
+            uf = u1 - 0.018
+            self.quad((uf, s_ctr + hw - 0.004, z_ctr - hh + 0.004), (uf, s_ctr - hw + 0.004, z_ctr - hh + 0.004),
+                      (uf, s_ctr - hw + 0.004, z_ctr + hh - 0.004), (uf, s_ctr + hw - 0.004, z_ctr + hh - 0.004), art_mat, uv01=True)
         elif facing == "N":
             v0, v1 = wall_pos + 0.008, wall_pos + 0.034
             self.box(s_ctr - hw - bezel, s_ctr - hw, v0, v1, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
             self.box(s_ctr + hw, s_ctr + hw + bezel, v0, v1, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
-            self.box(s_ctr - hw + 0.002, s_ctr + hw - 0.002, v0, v1, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
-            self.box(s_ctr - hw + 0.002, s_ctr + hw - 0.002, v0, v1, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
-            vf = v0 + 0.012
-            self.quad((s_ctr + hw - 0.002, vf, z_ctr - hh + 0.002), (s_ctr - hw + 0.002, vf, z_ctr - hh + 0.002),
-                      (s_ctr - hw + 0.002, vf, z_ctr + hh - 0.002), (s_ctr + hw - 0.002, vf, z_ctr + hh - 0.002), art_mat, uv01=True)
+            self.box(s_ctr - hw + 0.004, s_ctr + hw - 0.004, v0, v1, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
+            self.box(s_ctr - hw + 0.004, s_ctr + hw - 0.004, v0, v1, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
+            vf = v0 + 0.018
+            self.quad((s_ctr + hw - 0.004, vf, z_ctr - hh + 0.004), (s_ctr - hw + 0.004, vf, z_ctr - hh + 0.004),
+                      (s_ctr - hw + 0.004, vf, z_ctr + hh - 0.004), (s_ctr + hw - 0.004, vf, z_ctr + hh - 0.004), art_mat, uv01=True)
         else:  # "S"
             v0, v1 = wall_pos - 0.034, wall_pos - 0.008
             self.box(s_ctr - hw - bezel, s_ctr - hw, v0, v1, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
             self.box(s_ctr + hw, s_ctr + hw + bezel, v0, v1, z_ctr - hh - bezel, z_ctr + hh + bezel, frame_mat)
-            self.box(s_ctr - hw + 0.002, s_ctr + hw - 0.002, v0, v1, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
-            self.box(s_ctr - hw + 0.002, s_ctr + hw - 0.002, v0, v1, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
-            vf = v1 - 0.012
-            self.quad((s_ctr - hw + 0.002, vf, z_ctr - hh + 0.002), (s_ctr + hw - 0.002, vf, z_ctr - hh + 0.002),
-                      (s_ctr + hw - 0.002, vf, z_ctr + hh - 0.002), (s_ctr - hw + 0.002, vf, z_ctr + hh - 0.002), art_mat, uv01=True)
+            self.box(s_ctr - hw + 0.004, s_ctr + hw - 0.004, v0, v1, z_ctr - hh - bezel, z_ctr - hh, frame_mat)
+            self.box(s_ctr - hw + 0.004, s_ctr + hw - 0.004, v0, v1, z_ctr + hh, z_ctr + hh + bezel, frame_mat)
+            vf = v1 - 0.018
+            self.quad((s_ctr - hw + 0.004, vf, z_ctr - hh + 0.004), (s_ctr + hw - 0.004, vf, z_ctr - hh + 0.004),
+                      (s_ctr + hw - 0.004, vf, z_ctr + hh - 0.004), (s_ctr - hw + 0.004, vf, z_ctr + hh - 0.004), art_mat, uv01=True)
 
     def add_wall_openings(self, axis: str, fixed: float, thick: float, s0: float, s1: float,
                           z0: float, z1: float, openings: list[tuple[float, float, float, float]],
@@ -960,22 +1077,36 @@ def add_vpth_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall_e
             us0 = u_out + (out_dir * 0.068 if out_dir < 0 else 0.008)
             us1 = u_out + (-0.008 if out_dir < 0 else out_dir * 0.068)
             g_trim.box(min(us0, us1), max(us0, us1), s0 - 0.07, s1 + 0.07, z0 - 0.092, z0 - 0.008, "limestone")
-        # Interior oak window stool (8mm inside inner wall face -> 0 SAT!)
-        ui0 = u_in - (out_dir * 0.042 if out_dir < 0 else 0.008)
-        ui1 = u_in - (-0.008 if out_dir < 0 else out_dir * 0.042)
-        g_trim.box(min(ui0, ui1), max(ui0, ui1), s0 - 0.03, s1 + 0.03, z0 - 0.044, z0 - 0.008, "trim_oak")
+        # Interior drywall reveal liners & oak window stool + casing (ZERO exposed exterior brick indoors — R01-F04!)
+        if out_dir < 0:
+            # u_in = wall_ext + thick (East inner face); line inner half [ub+0.004 .. u_in-0.004]
+            li_a, li_b = ub + 0.004, u_in - 0.004
+            ci_a, ci_b = u_in + 0.008, u_in + 0.026
+            ui0, ui1 = u_in + 0.008, u_in + 0.044
+        else:
+            # u_in = wall_ext (West inner face); line inner half [u_in+0.004 .. ua-0.004]
+            li_a, li_b = u_in + 0.004, ua - 0.004
+            ci_a, ci_b = u_in - 0.026, u_in - 0.008
+            ui0, ui1 = u_in - 0.044, u_in - 0.008
+        if li_b - li_a > 0.005:
+            g_trim.box(li_a, li_b, s0 + 0.004, s0 + 0.022, z0 + 0.004, z1 - 0.004, "wall_plaster")
+            g_trim.box(li_a, li_b, s1 - 0.022, s1 - 0.004, z0 + 0.004, z1 - 0.004, "wall_plaster")
+            g_trim.box(li_a, li_b, s0 + 0.026, s1 - 0.026, z1 - 0.022, z1 - 0.004, "wall_plaster")
+            g_trim.box(li_a, li_b, s0 + 0.026, s1 - 0.026, z0 + 0.004, z0 + 0.022, "trim_oak")
+        # Full interior oak window casing (sides + head + stool!)
+        g_trim.box(ci_a, ci_b, s0 - 0.055, s0 + 0.004, z0 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(ci_a, ci_b, s1 - 0.004, s1 + 0.055, z0 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(ci_a, ci_b, s0 + 0.008, s1 - 0.008, z1 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(ui0, ui1, s0 - 0.065, s1 + 0.065, z0 - 0.044, z0 - 0.008, "trim_oak")
         if jack_arch:
-            # Signature VPTH triple-keyed splayed Indiana limestone jack-arch lintel (S07/S08!)
+            # Authentic 3-stone triple-keyed splayed Indiana limestone jack-arch lintel (left skewback, center keystone, right skewback — S07/S08/S10!)
             uk0 = u_out + (out_dir * 0.036 if out_dir < 0 else 0.008)
             uk1 = u_out + (-0.008 if out_dir < 0 else out_dir * 0.036)
             ka, kb = min(uk0, uk1), max(uk0, uk1)
             sm = 0.5 * (s0 + s1)
-            hw = 0.5 * (s1 - s0)
-            g_trim.box(ka, kb, sm - 0.11, sm + 0.11, z1 + 0.008, z1 + 0.36, "limestone")           # tall center keystone
-            g_trim.box(ka, kb, sm - hw*0.58 - 0.08, sm - hw*0.58 + 0.08, z1 + 0.008, z1 + 0.30, "limestone")  # flank key L
-            g_trim.box(ka, kb, sm + hw*0.58 - 0.08, sm + hw*0.58 + 0.08, z1 + 0.008, z1 + 0.30, "limestone")  # flank key R
-            g_trim.box(ka, kb, s0 - 0.09, s0 + 0.09, z1 + 0.008, z1 + 0.25, "limestone")           # end skewback L
-            g_trim.box(ka, kb, s1 - 0.09, s1 + 0.09, z1 + 0.008, z1 + 0.25, "limestone")           # end skewback R
+            g_trim.box(ka, kb, sm - 0.11, sm + 0.11, z1 + 0.008, z1 + 0.36, "limestone")  # tall center keystone
+            g_trim.box(ka, kb, s0 - 0.08, s0 + 0.14, z1 + 0.008, z1 + 0.28, "limestone")  # left splayed skewback
+            g_trim.box(ka, kb, s1 - 0.14, s1 + 0.08, z1 + 0.008, z1 + 0.28, "limestone")  # right splayed skewback
     else:  # "U": Wall runs along U (North/South wall, fixed V = wall_ext..wall_ext+thick)
         v_out = wall_ext if out_dir < 0 else (wall_ext + thick)
         v_in  = (wall_ext + thick) if out_dir < 0 else wall_ext
@@ -1002,20 +1133,33 @@ def add_vpth_window(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall_e
             vs0 = v_out + (out_dir * 0.068 if out_dir < 0 else 0.008)
             vs1 = v_out + (-0.008 if out_dir < 0 else out_dir * 0.068)
             g_trim.box(s0 - 0.07, s1 + 0.07, min(vs0, vs1), max(vs0, vs1), z0 - 0.092, z0 - 0.008, "limestone")
-        vi0 = v_in - (out_dir * 0.042 if out_dir < 0 else 0.008)
-        vi1 = v_in - (-0.008 if out_dir < 0 else out_dir * 0.042)
-        g_trim.box(s0 - 0.03, s1 + 0.03, min(vi0, vi1), max(vi0, vi1), z0 - 0.044, z0 - 0.008, "trim_oak")
+        # Interior drywall reveal liners & oak window casing + stool (ZERO exposed exterior brick indoors — R01-F04!)
+        if out_dir < 0:
+            li_a, li_b = vb + 0.004, v_in - 0.004
+            ci_a, ci_b = v_in + 0.008, v_in + 0.026
+            vi0, vi1 = v_in + 0.008, v_in + 0.044
+        else:
+            li_a, li_b = v_in + 0.004, va - 0.004
+            ci_a, ci_b = v_in - 0.026, v_in - 0.008
+            vi0, vi1 = v_in - 0.044, v_in - 0.008
+        if li_b - li_a > 0.005:
+            g_trim.box(s0 + 0.004, s0 + 0.022, li_a, li_b, z0 + 0.004, z1 - 0.004, "wall_plaster")
+            g_trim.box(s1 - 0.022, s1 - 0.004, li_a, li_b, z0 + 0.004, z1 - 0.004, "wall_plaster")
+            g_trim.box(s0 + 0.026, s1 - 0.026, li_a, li_b, z1 - 0.022, z1 - 0.004, "wall_plaster")
+            g_trim.box(s0 + 0.026, s1 - 0.026, li_a, li_b, z0 + 0.004, z0 + 0.022, "trim_oak")
+        g_trim.box(s0 - 0.055, s0 + 0.004, ci_a, ci_b, z0 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(s1 - 0.004, s1 + 0.055, ci_a, ci_b, z0 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(s0 + 0.008, s1 - 0.008, ci_a, ci_b, z1 - 0.004, z1 + 0.060, "trim_oak")
+        g_trim.box(s0 - 0.065, s1 + 0.065, vi0, vi1, z0 - 0.044, z0 - 0.008, "trim_oak")
         if jack_arch:
+            # Authentic 3-stone triple-keyed splayed Indiana limestone jack-arch lintel (S07/S08/S10!)
             vk0 = v_out + (out_dir * 0.036 if out_dir < 0 else 0.008)
             vk1 = v_out + (-0.008 if out_dir < 0 else out_dir * 0.036)
             ka, kb = min(vk0, vk1), max(vk0, vk1)
             sm = 0.5 * (s0 + s1)
-            hw = 0.5 * (s1 - s0)
-            g_trim.box(sm - 0.11, sm + 0.11, ka, kb, z1 + 0.008, z1 + 0.36, "limestone")
-            g_trim.box(sm - hw*0.58 - 0.08, sm - hw*0.58 + 0.08, ka, kb, z1 + 0.008, z1 + 0.30, "limestone")
-            g_trim.box(sm + hw*0.58 - 0.08, sm + hw*0.58 + 0.08, ka, kb, z1 + 0.008, z1 + 0.30, "limestone")
-            g_trim.box(s0 - 0.09, s0 + 0.09, ka, kb, z1 + 0.008, z1 + 0.25, "limestone")
-            g_trim.box(s1 - 0.09, s1 + 0.09, ka, kb, z1 + 0.008, z1 + 0.25, "limestone")
+            g_trim.box(sm - 0.11, sm + 0.11, ka, kb, z1 + 0.008, z1 + 0.36, "limestone")  # tall center keystone
+            g_trim.box(s0 - 0.08, s0 + 0.14, ka, kb, z1 + 0.008, z1 + 0.28, "limestone")  # left skewback
+            g_trim.box(s1 - 0.14, s1 + 0.08, ka, kb, z1 + 0.008, z1 + 0.28, "limestone")  # right skewback
 
 
 def add_bronze_entry_doors(g_trim: MeshBuilder, g_glass: MeshBuilder, axis: str, wall_ext: float, thick: float,
@@ -1145,6 +1289,16 @@ def add_eyebrow_dormer_and_stair_window(g_shell: MeshBuilder, g_trim: MeshBuilde
     g_trim.box(ua, ub, -r_w + 0.008, -r_w + 0.052, 7.808, z_sp, "bronze_frame")
     g_trim.box(ua, ub, r_w - 0.052, r_w - 0.008, 7.808, z_sp, "bronze_frame")
     g_trim.box(ua, ub, -r_w + 0.056, r_w - 0.056, 7.808, 7.852, "bronze_frame")
+    # Interior drywall reveal liners & oak sill/casing on lower stair window jambs (ZERO exposed raw brick indoors!)
+    iu_a = (u_in - 0.045) if out_dir < 0 else (u_in + 0.004)
+    iu_b = (u_in - 0.004) if out_dir < 0 else (u_in + 0.045)
+    g_trim.box(iu_a, iu_b, -r_w + 0.002, -r_w + 0.016, 7.808, z_sp, "wall_plaster")
+    g_trim.box(iu_a, iu_b, r_w - 0.016, r_w - 0.002, 7.808, z_sp, "wall_plaster")
+    cas_a = (u_in + 0.004) if out_dir < 0 else (u_in - 0.022)
+    cas_b = (u_in + 0.022) if out_dir < 0 else (u_in - 0.004)
+    g_trim.box(cas_a, cas_b, -r_w - 0.075, -r_w + 0.004, 7.79, z_sp, "trim_oak")
+    g_trim.box(cas_a, cas_b, r_w - 0.004, r_w + 0.075, 7.79, z_sp, "trim_oak")
+    g_trim.box(min(iu_a, cas_a), max(iu_b, cas_b), -r_w - 0.09, r_w + 0.09, 7.775, 7.806, "trim_oak")
     g_trim.box(ug - 0.028, ug + 0.028, -r_w + 0.056, r_w - 0.056, z_sp - 0.024, z_sp + 0.024, "bronze_frame")
     for vm in (-0.29, +0.29):
         g_trim.box(ug - 0.018, ug + 0.018, vm - 0.018, vm + 0.018, 7.858, z_sp - 0.030, "bronze_frame")
@@ -1177,17 +1331,17 @@ def add_hipped_dormer(g_trim: MeshBuilder, g_glass: MeshBuilder, g_roof: MeshBui
     v_back = v_front - sgn * 3.10  # extends solidly back into 26-deg roof slope!
     va, vb = min(v_front, v_back), max(v_front, v_back)
     z_bot = z_sill - 1.05          # extends cleanly down into roof mass -> 100% grounded!
-    # Dormer side walls + front spandrel around paired dark-bronze sash
-    g_trim.box(u_ctr - hw, u_ctr - hw + 0.24, va, vb, z_bot, z_eave - 0.008, "eave_white")
-    g_trim.box(u_ctr + hw - 0.24, u_ctr + hw, va, vb, z_bot, z_eave - 0.008, "eave_white")
+    # Dormer side cheeks & front surround in authentic dark-brown recessed cladding tucked under wide white soffit (S04/S07/S10/S11!)
+    g_trim.box(u_ctr - hw, u_ctr - hw + 0.24, va, vb, z_bot, z_eave - 0.008, "dormer_brown")
+    g_trim.box(u_ctr + hw - 0.24, u_ctr + hw, va, vb, z_bot, z_eave - 0.008, "dormer_brown")
     vf0 = (v_front - 0.24) if facing == "N" else v_front
     vf1 = v_front if facing == "N" else (v_front + 0.24)
-    g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, vf0, vf1, z_bot, z_sill - 0.008, "eave_white")
-    g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, vf0, vf1, z_eave - 0.26, z_eave - 0.008, "eave_white")
+    g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, vf0, vf1, z_bot, z_sill - 0.008, "dormer_brown")
+    g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, vf0, vf1, z_eave - 0.20, z_eave - 0.008, "dormer_brown")
     # Paired bronze window in dormer face
     vg = v_front - sgn * 0.12
     wu0, wu1 = u_ctr - hw + 0.26, u_ctr + hw - 0.26
-    wz0, wz1 = z_sill, z_eave - 0.27
+    wz0, wz1 = z_sill, z_eave - 0.21
     g_trim.box(wu0, wu0 + 0.045, vg - 0.025, vg + 0.025, wz0, wz1, "bronze_frame")
     g_trim.box(wu1 - 0.045, wu1, vg - 0.025, vg + 0.025, wz0, wz1, "bronze_frame")
     g_trim.box(u_ctr - 0.022, u_ctr + 0.022, vg - 0.025, vg + 0.025, wz0 + 0.050, wz1 - 0.050, "bronze_frame")
@@ -1199,21 +1353,21 @@ def add_hipped_dormer(g_trim: MeshBuilder, g_glass: MeshBuilder, g_roof: MeshBui
     else:
         g_glass.quad((wu0 + 0.048, vg, wz0 + 0.048), (wu1 - 0.048, vg, wz0 + 0.048),
                      (wu1 - 0.048, vg, wz1 - 0.048), (wu0 + 0.048, vg, wz1 - 0.048), "glass_ext")
-    # Finished dark attic backing box 1.05 m behind dormer glazing (prevents sunlight shining through open dormer cavity, 0 blocked glazing, 0 SAT!)
+    # Finished dark attic backing box 1.05 m behind dormer glazing (0 blocked glazing, 0 SAT!)
     v_bk_a = (v_front - 1.15) if facing == "N" else (v_front + 1.05)
     v_bk_b = (v_front - 1.05) if facing == "N" else (v_front + 1.15)
-    v_fl_a = (v_bk_b + 0.006) if facing == "N" else (v_front + 0.246)
-    v_fl_b = (v_front - 0.246) if facing == "N" else (v_bk_a - 0.006)
+    v_fl_a = (v_bk_b + 0.008) if facing == "N" else (v_front + 0.248)
+    v_fl_b = (v_front - 0.248) if facing == "N" else (v_bk_a - 0.008)
     g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, v_bk_a, v_bk_b, z_bot, z_eave - 0.008, "wall_plaster")
     g_trim.box(u_ctr - hw + 0.244, u_ctr + hw - 0.244, v_fl_a, v_fl_b, z_sill - 0.08, z_sill - 0.012, "wall_plaster")
-    # Overhanging white boxed dormer eave + hipped terracotta-red standing-seam dormer roof!
-    ov = 0.26
+    # Wide overhanging white boxed dormer soffit/fascia (0.38 m) + TALL terracotta-red standing-seam hipped roof (S04/S10/S11!)
+    ov = 0.38
     ea, eb = u_ctr - hw - ov, u_ctr + hw + ov
     ev_f = v_front + sgn * ov
     ev_b = v_back
-    g_trim.box(ea, eb, min(ev_f, ev_b), max(ev_f, ev_b), z_eave, z_eave + 0.14, "eave_white")
-    z_rb = z_eave + 0.146
-    v_pk_f = v_front - sgn * 0.72
+    g_trim.box(ea, eb, min(ev_f, ev_b), max(ev_f, ev_b), z_eave, z_eave + 0.13, "eave_white")
+    z_rb = z_eave + 0.138
+    v_pk_f = v_front - sgn * 0.95
     p_fl = (ea, ev_f, z_rb); p_fr = (eb, ev_f, z_rb)
     p_bl = (ea, ev_b, z_rb); p_br = (eb, ev_b, z_rb)
     p_rf = (u_ctr, v_pk_f, z_peak); p_rb = (u_ctr, ev_b, z_peak)
@@ -1227,6 +1381,9 @@ def add_hipped_dormer(g_trim: MeshBuilder, g_glass: MeshBuilder, g_roof: MeshBui
         g_roof.quad(p_bl, p_fl, p_rf, p_rb, "roof_metal")
         g_roof.quad(p_fr, p_br, p_rb, p_rf, "roof_metal")
         g_roof.tri(p_br, p_bl, p_rb, "roof_metal")
+    g_roof.cyl_axis(p_rf, p_rb, 0.036, "gutter_maroon", 8)
+    g_roof.cyl_axis(p_fl, p_rf, 0.030, "gutter_maroon", 8)
+    g_roof.cyl_axis(p_fr, p_rf, 0.030, "gutter_maroon", 8)
 
 
 # ==============================================================================
@@ -1265,20 +1422,43 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
         g_trim.box(ua, ub, V_M1_N + 0.008, V_M1_N + 0.042, 0.008, 0.195, "limestone")
         g_trim.box(ua, ub, V_M1_N + 0.008, V_M1_N + 0.052, 1.28, 1.42, "limestone")
 
-    # 2. M1a PROJECTING ROUND-ARCHED INDIANA LIMESTONE NORTH PORTAL & F02 IRON BALCONETTE (u = -3.00..+2.60, v = +9.19..+10.44 — S10/S11!)
+    # 2. M1a PROJECTING RED-BRICK NORTH PORTAL BAY W/ RUSTICATED INDIANA LIMESTONE QUOINS & BALCONETTE (u = -2.85..+2.45, v = +9.19..+10.44 — S10/S11!)
     u_pc = -0.20  # Portal center u
-    # Solid limestone side piers flanking 2.65m wide semicircular arched opening (u = -1.52..+1.12)
-    g_trim.box(U_PORT_W, -1.52, V_M1_N + 0.008, V_PORT_N, 0.008, 5.10, "limestone")
-    g_trim.box(+1.12, U_PORT_E, V_M1_N + 0.008, V_PORT_N, 0.008, 5.10, "limestone")
-    # Semicircular limestone arch ring & spandrel (springline Z=3.52 m, intrados R=1.32 m, crown Z=4.84 m -> 8mm reveal from piers/cornice!)
+    # Red-brick projecting side piers flanking 2.64 m wide semicircular arched opening (u = -1.52..+1.12)
+    g_shell.box(U_PORT_W, -1.52, V_M1_N + 0.008, V_PORT_N, 0.008, 5.06, "brick")
+    g_shell.box(+1.12, U_PORT_E, V_M1_N + 0.008, V_PORT_N, 0.008, 5.06, "brick")
+    # Limestone base plinth & water-table wrapping M1a projecting brick piers!
+    for upa, upb in ((U_PORT_W - 0.042, -1.528), (+1.128, U_PORT_E + 0.042)):
+        g_trim.box(upa, upb, V_M1_N + 0.012, V_PORT_N + 0.042, 0.008, 0.195, "limestone")
+        g_trim.box(upa, upb, V_M1_N + 0.012, V_PORT_N + 0.052, 1.28, 1.42, "limestone")
+    # Red-brick semicircular arch spandrel above opening (springline Z=3.52 m, intrados R=1.325 m, crown Z=4.845 m)
     z_pa_sp = 3.52; r_pa = 1.325
     for k in range(12):
         a0 = math.pi * k / 12.0; a1 = math.pi * (k + 1) / 12.0
         u0_a, z0_a = u_pc + r_pa * math.cos(a0), z_pa_sp + r_pa * math.sin(a0)
         u1_a, z1_a = u_pc + r_pa * math.cos(a1), z_pa_sp + r_pa * math.sin(a1)
-        g_trim.extrude_v([(u0_a, z0_a), (u1_a, z1_a), (u1_a, 5.092), (u0_a, 5.092)], V_M1_N + 0.016, V_PORT_N - 0.008, "limestone")
-    # Molded projecting limestone portal cornice (Z = 5.10..5.35 m) + dark-bronze recessed double doors + fanlight!
-    g_trim.box(U_PORT_W - 0.16, U_PORT_E + 0.16, V_M1_N + 0.006, V_PORT_N + 0.18, 5.104, 5.35, "limestone")
+        g_shell.extrude_v([(u0_a, z0_a), (u1_a, z1_a), (u1_a, 5.052), (u0_a, 5.052)], V_M1_N + 0.016, V_PORT_N - 0.008, "brick")
+    # Rusticated alternating Indiana limestone jamb quoins & radiating arch-ring voussoirs + tall keystone (S10/S11!)
+    for qi in range(5):
+        qz0 = 1.46 + qi * 0.41
+        qz1 = qz0 + 0.36
+        qw = 0.56 if (qi % 2 == 0) else 0.36
+        g_trim.box(-1.52 - qw, -1.52, V_PORT_N + 0.008, V_PORT_N + 0.056, qz0, qz1, "limestone")
+        g_trim.box(+1.12, +1.12 + qw, V_PORT_N + 0.008, V_PORT_N + 0.056, qz0, qz1, "limestone")
+    # Radiating limestone arch ring around semicircular opening (R = 1.325..1.66, alternating long/short extrados!)
+    for k in range(11):
+        a0 = math.pi * k / 11.0; a1 = math.pi * (k + 1) / 11.0
+        r_ext = 1.72 if (k % 2 == 1) else 1.58
+        if k == 5: r_ext = 1.78  # proud center keystone
+        q_v = [
+            (u_pc + r_pa * math.cos(a0), z_pa_sp + r_pa * math.sin(a0)),
+            (u_pc + r_pa * math.cos(a1), z_pa_sp + r_pa * math.sin(a1)),
+            (u_pc + r_ext * math.cos(a1), min(5.04, z_pa_sp + r_ext * math.sin(a1))),
+            (u_pc + r_ext * math.cos(a0), min(5.04, z_pa_sp + r_ext * math.sin(a0))),
+        ]
+        g_trim.extrude_v(q_v, V_PORT_N + 0.008, V_PORT_N + 0.062, "limestone")
+    # Molded projecting Indiana limestone portal cornice (Z = 5.068..5.35 m) + dark-bronze recessed double doors + fanlight!
+    g_trim.box(U_PORT_W - 0.16, U_PORT_E + 0.16, V_M1_N + 0.008, V_PORT_N + 0.18, 5.068, 5.35, "limestone")
     add_bronze_entry_doors(g_trim, g_glass, "U", V_M1_N - T_EXT, T_EXT, -1.48, +1.08, Z_F01 + 0.01, 4.75,
                            out_dir=+1, double_leaf=True, transom_z=Z_F01 + 2.25)
     # 7 Grand Limestone Exterior Steps descending North from Z=1.35 m landing to Z=0.008 m + cheek walls!
@@ -1331,12 +1511,16 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     for va, vb, z0, z1, nc, nr, ja, ls, gm, is_l in w_win_specs:
         add_vpth_window(g_trim, g_glass, "V", U_M1_W, T_EXT, va, vb, z0, z1, out_dir=-1,
                         n_cols=nc, n_rows=nr, jack_arch=ja, lug_sill=ls, glass_mat=gm, louver=is_l)
-    # Recessed West Grade Entry 1S01 (u=-15.30 inner jambs + brick cheeks + ceiling + bronze door/sidelight/3-lite transom — S08!)
-    g_shell.box(U_M1_W + T_EXT, U_REC_IN, -1.36, -1.00, 0.00, 2.84, "brick", {"N": "brick"})
-    g_shell.box(U_M1_W + T_EXT, U_REC_IN, +1.00, +1.36, 0.00, 2.84, "brick", {"S": "brick"})
-    g_shell.box(U_M1_W + T_EXT, U_REC_IN, -1.00, +1.00, 2.84, 3.06, "brick", {"D": "eave_white"})
+    # Recessed West Grade Entry 1S01 (brick exterior cheeks, drywall+oak interior lining -> ZERO raw brick inside 1S01 — R01-F03!)
+    g_shell.box(U_M1_W + T_EXT, U_REC_IN, -1.36, -1.00, 0.00, 2.84, "brick", {"N": "brick", "E": "wall_plaster", "S": "wall_plaster"})
+    g_shell.box(U_M1_W + T_EXT, U_REC_IN, +1.00, +1.36, 0.00, 2.84, "brick", {"S": "brick", "E": "wall_plaster", "N": "wall_plaster"})
+    g_shell.box(U_M1_W + T_EXT, U_REC_IN, -1.00, +1.00, 2.84, 3.06, "brick", {"D": "eave_white", "E": "wall_plaster", "U": "wall_plaster"})
     add_bronze_entry_doors(g_trim, g_glass, "V", U_REC_IN, T_EXT, -1.00, +1.00, 0.02, 2.82,
                            out_dir=-1, double_leaf=True, transom_z=2.16)
+    # Interior oak surround casing around West M1b entry inside 1S01 (u = U_REC_IN + T_EXT + 0.008 -> 0 raw brick indoors!)
+    g_trim.box(U_REC_IN + T_EXT + 0.008, U_REC_IN + T_EXT + 0.032, -1.10, -0.99, 0.068, 2.90, "trim_oak")
+    g_trim.box(U_REC_IN + T_EXT + 0.008, U_REC_IN + T_EXT + 0.032, +0.99, +1.10, 0.068, 2.90, "trim_oak")
+    g_trim.box(U_REC_IN + T_EXT + 0.008, U_REC_IN + T_EXT + 0.032, -0.985, +0.985, 2.81, 2.92, "trim_oak")
     # Tripartite West Limestone Base Plinth (0.008..0.195) & STEPPED Water-Table rising to Z=3.02 framing West Portal (S08!)
     for va, vb in ((V_M1_S + 0.008, -1.16), (+1.16, V_M1_N - 0.008)):
         g_trim.box(U_M1_W - 0.042, U_M1_W - 0.008, va, vb, 0.008, 0.195, "limestone")
@@ -1452,22 +1636,36 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_roof.tri(p_se, e_s0, p_re, "roof_metal")
     g_roof.tri(e_n0, p_ne, p_re, "roof_metal")
     g_roof.tri(e_sc, e_nc, p_re, "roof_metal")
-    # Standing-seam ridge cap + 4 hip ridge caps + tubular snow-retention rails w/ grounded stanchions!
+    # Standing-seam ridge cap + 4 hip ridge caps + 3D raised standing-seam ribs on M1 N & S slopes + snow rails!
     g_roof.cyl_axis(p_rw, p_re, 0.055, "gutter_maroon", 8)
     for p_c, p_r in ((p_sw, p_rw), (p_nw, p_rw), (p_se, p_re), (p_ne, p_re)):
         g_roof.cyl_axis(p_c, p_r, 0.045, "gutter_maroon", 8)
+    # Real 3D standing-seam ribs down M1 North & South hip slopes (spaced every 0.72 m -> crisp raking shadows in sunlight, S08!)
+    for rib_u in [eu_w + 1.0 + k * 0.72 for k in range(int((eu_e - eu_w - 2.0) / 0.72) + 1)]:
+        # Find hip-ridge intersection fraction t along V (if inside [ru_w..ru_e], reaches ridge v=0; else stops on hip diagonal!)
+        if rib_u < ru_w:
+            t_max = max(0.05, (rib_u - eu_w) / (ru_w - eu_w))
+        elif rib_u > ru_e:
+            t_max = max(0.05, (eu_e - rib_u) / (eu_e - ru_e))
+        else:
+            t_max = 1.0
+        v_top_n = ev_n * (1.0 - t_max)
+        v_top_s = ev_s * (1.0 - t_max)
+        z_top = z_rb1 + t_max * (Z_M1_RIDGE - z_rb1)
+        g_roof.cyl_axis((rib_u, ev_n - 0.08, z_rb1 + 0.055), (rib_u, v_top_n + 0.06, z_top + 0.015), 0.015, "roof_metal", 6)
+        g_roof.cyl_axis((rib_u, ev_s + 0.08, z_rb1 + 0.055), (rib_u, v_top_s - 0.06, z_top + 0.015), 0.015, "roof_metal", 6)
     for rv_sn, sgn_sn in ((ev_n - 0.55, -1), (ev_s + 0.55, +1)):
         g_roof.cyl_axis((eu_w + 1.2, rv_sn, z_rb1 + 0.30), (eu_e - 1.2, rv_sn, z_rb1 + 0.30), 0.022, "iron_black", 8)
         for su_sn in (-14.0, -9.0, -4.0, +4.0, +9.0, +14.0):
             g_roof.cylinder(su_sn, rv_sn, z_rb1 + 0.16, z_rb1 + 0.30, 0.014, "iron_black", 6)
 
-    # 3 North Hipped Roof Dormers (ND-W, ND-C, ND-E — S01/S10/S11!)
+    # 3 North Hipped Roof Dormers (tall terracotta-red hip caps + dark recessed cheeks + wide white eaves — S04/S07/S10/S11!)
     for du_d in (-8.22, -0.20, +8.08):
-        add_hipped_dormer(g_trim, g_glass, g_roof, du_d, V_M1_N - 0.85, w=2.60, z_sill=11.40, z_eave=12.88, z_peak=13.85, facing="N")
+        add_hipped_dormer(g_trim, g_glass, g_roof, du_d, V_M1_N - 0.90, w=2.50, z_sill=11.35, z_eave=12.28, z_peak=13.95, facing="N")
     # South Hip Central Cross-Gable (+14.14 m) + 2 Small Flanking South Dormers (S01/S03/S13!)
-    add_hipped_dormer(g_trim, g_glass, g_roof, -0.08, V_M1_S + 1.25, w=4.60, z_sill=11.40, z_eave=12.75, z_peak=14.14, facing="S")
-    add_hipped_dormer(g_trim, g_glass, g_roof, -6.20, V_M1_S + 1.15, w=1.80, z_sill=11.20, z_eave=12.15, z_peak=12.75, facing="S")
-    add_hipped_dormer(g_trim, g_glass, g_roof, +6.10, V_M1_S + 1.15, w=1.80, z_sill=11.20, z_eave=12.15, z_peak=12.75, facing="S")
+    add_hipped_dormer(g_trim, g_glass, g_roof, -0.08, V_M1_S + 1.25, w=4.60, z_sill=11.40, z_eave=12.50, z_peak=14.14, facing="S")
+    add_hipped_dormer(g_trim, g_glass, g_roof, -6.20, V_M1_S + 1.15, w=1.80, z_sill=11.20, z_eave=12.05, z_peak=12.90, facing="S")
+    add_hipped_dormer(g_trim, g_glass, g_roof, +6.10, V_M1_S + 1.15, w=1.80, z_sill=11.20, z_eave=12.05, z_peak=12.90, facing="S")
     # Twin East Brick Chimneys on M1 (+14.55 m — S01/S03/S07!)
     for cv_ch in (-3.05, +3.05):
         g_shell.box(U_M1_E - 2.35, U_M1_E - 1.50, cv_ch - 0.55, cv_ch + 0.55, Z_M1_WALL - 0.50, 14.40, "brick")
@@ -1476,22 +1674,34 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     # ------------------------------------------------------------------
     # C. M2 SOUTH CLINIC / DIAGNOSTIC WING (u in [-8.95, +8.78], v in [-31.46, -9.19], wall +5.25 m, 26.1-deg Gable +9.56 m!)
     # ------------------------------------------------------------------
-    # 1. M2 West Wall (u = -8.95..-8.59): 2 Open Northern Windows + 4 Recessed Brick-Infilled Blind Segmental Arches + West Chimney + Pipe Rail (S08!)
+    # 1. M2 West Wall (u = -8.95..-8.59): 2 Open Northern Windows + 4 TRUE 0.12m RECESSED CURVED SEGMENTAL BLIND ARCHES + West Chimney & Separate North Metal Flue (S08!)
     m2w_open = [(-11.08, -9.98, 2.95, 4.35, 1), (-16.12, -14.19, 2.95, 4.35, 2)]
-    m2w_ops = [(va, vb, z0, z1) for va, vb, z0, z1, _ in m2w_open]
-    g_shell.add_wall_openings("V", U_M2_W, T_EXT, V_M2_S + T_EXT, V_M1_S - 0.004, 0.00, Z_M2_WALL,
-                              m2w_ops, "brick", inner_face="E", inner_mat="wall_lab", reveal_mat="brick")
+    m2w_blind = [(V_M1_S - sb, V_M1_S - sa, 1.84, 3.84) for sa, sb in ((12.83, 13.77), (15.20, 16.16), (17.74, 18.68), (20.28, 21.22))]
+    # Outer 0.12m brick wythe cut around BOTH 2 open windows AND 4 blind arches (creating crisp real 0.12m recessed brick niches!)
+    g_shell.add_wall_openings("V", U_M2_W, 0.12, V_M2_S + T_EXT, V_M1_S - 0.004, 0.00, Z_M2_WALL,
+                              [(va, vb, z0, z1) for va, vb, z0, z1, _ in m2w_open] + m2w_blind, "brick", reveal_mat="brick")
+    # Inner 0.24m brick+lab-wall wythe cut ONLY around the 2 open windows (backing all 4 recessed blind niches solidly in brick!)
+    g_shell.add_wall_openings("V", U_M2_W + 0.124, T_EXT - 0.124, V_M2_S + T_EXT, V_M1_S - 0.004, 0.00, Z_M2_WALL,
+                              [(va, vb, z0, z1) for va, vb, z0, z1, _ in m2w_open], "brick", inner_face="E", inner_mat="wall_lab", reveal_mat="brick")
     for va, vb, z0, z1, nc in m2w_open:
         add_vpth_window(g_trim, g_glass, "V", U_M2_W, T_EXT, va, vb, z0, z1, out_dir=-1,
                         n_cols=nc, n_rows=2, jack_arch=False, lug_sill=True, glass_mat="glass_ext")
-    # 4 Recessed Brick-Infilled Blind Segmental Arches along southern two-thirds of M2 West (S08!)
-    for sa, sb in ((12.83, 13.77), (15.20, 16.16), (17.74, 18.68), (20.28, 21.22)):
-        va, vb = V_M1_S - sb, V_M1_S - sa
-        # Protruding brick frame surround & limestone sill creating authentic 0.09 m recessed blind-arch reveal (0 SAT!)
-        g_trim.box(U_M2_W - 0.068, U_M2_W - 0.008, va - 0.06, vb + 0.06, 1.72, 1.82, "limestone")
-        g_shell.box(U_M2_W - 0.052, U_M2_W - 0.008, va - 0.09, va, 1.826, 3.88, "brick")
-        g_shell.box(U_M2_W - 0.052, U_M2_W - 0.008, vb, vb + 0.09, 1.826, 3.88, "brick")
-        g_shell.box(U_M2_W - 0.058, U_M2_W - 0.008, va - 0.09, vb + 0.09, 3.886, 4.04, "brick")
+    # Sculpted curved segmental brick arch heads + dressed limestone sills crowning all 4 recessed blind arches (S08!)
+    for va, vb, z0_b, z1_b in m2w_blind:
+        vm_b = 0.5 * (va + vb); hw_b = 0.5 * (vb - va)
+        g_trim.box(U_M2_W - 0.072, U_M2_W + 0.118, va - 0.07, vb + 0.07, z0_b - 0.11, z0_b - 0.006, "limestone")
+        # 7-segment curved segmental arch ring (rise = 0.18 m, proud 28 mm outside brick wall casting deep arch shadows!)
+        r_seg = (hw_b * hw_b + 0.18 * 0.18) / (2.0 * 0.18)
+        zc_seg = (z1_b + 0.18) - r_seg
+        a_half = math.asin(min(0.99, hw_b / r_seg))
+        for k in range(7):
+            t0 = -a_half + (2.0 * a_half) * k / 7.0
+            t1 = -a_half + (2.0 * a_half) * (k + 1) / 7.0
+            p0_in = (vm_b + r_seg * math.sin(t0), zc_seg + r_seg * math.cos(t0))
+            p1_in = (vm_b + r_seg * math.sin(t1), zc_seg + r_seg * math.cos(t1))
+            p0_ou = (vm_b + (r_seg + 0.22) * math.sin(t0), zc_seg + (r_seg + 0.22) * math.cos(t0))
+            p1_ou = (vm_b + (r_seg + 0.22) * math.sin(t1), zc_seg + (r_seg + 0.22) * math.cos(t1))
+            g_shell.extrude_u([p0_in, p1_in, p1_ou, p0_ou], U_M2_W - 0.028, U_M2_W + 0.116, "brick")
     # Small masonry vent louver at s=10.25 m + Black steel pipe basement areaway guardrail along grade (s=7.0..19.8 m — S08!)
     g_trim.box(U_M2_W - 0.04, U_M2_W - 0.008, V_M1_S - 10.50, V_M1_S - 10.00, 3.75, 4.05, "alum_louver")
     # M2 West limestone base plinth & water-table split cleanly around West Chimney (vc_m2 ± 0.46 -> 0 SAT!)
@@ -1505,10 +1715,15 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
         g_trim.cylinder(ru_rail, rv, 0.008, 1.05, 0.022, "iron_black", 8)
     for rz in (0.35, 0.70, 1.02):
         g_trim.cyl_axis((ru_rail, V_M1_S - 19.8, rz), (ru_rail, V_M1_S - 7.0, rz), 0.018, "iron_black", 8)
-    # Tall Square Red-Brick M2 West Chimney + Round Metal Flue (+10.18 m — cleanly outside M2 West wall -> 0 brick SAT!)
+    # Tall Square Red-Brick M2 West Chimney (+9.66 m) + SEPARATE Vertical Round Metal Exhaust Flue rising immediately NORTH (S08!)
     g_shell.box(U_M2_W - 0.72, U_M2_W - 0.008, vc_m2 - 0.45, vc_m2 + 0.45, 0.008, 9.52, "brick")
     g_trim.box(U_M2_W - 0.77, U_M2_W + 0.04, vc_m2 - 0.50, vc_m2 + 0.50, 9.528, 9.66, "limestone")
-    g_trim.cylinder(U_M2_W - 0.36, vc_m2, 9.668, 10.18, 0.14, "gutter_maroon", 12, smooth_sides=True)
+    # Separate tall vertical round dark-maroon metal exhaust pipe rising from roof slope up to +10.20 m right North of chimney (S08!)
+    v_flue = vc_m2 + 0.72
+    g_trim.cylinder(U_M2_W - 0.36, v_flue, 5.10, 10.20, 0.145, "gutter_maroon", 14, smooth_sides=True)
+    g_trim.cylinder(U_M2_W - 0.36, v_flue, 10.206, 10.30, 0.18, "gutter_maroon", 14, r_top=0.05, smooth_sides=True)  # conical rain cap
+    for z_tie in (6.60, 8.50):
+        g_trim.box(U_M2_W - 0.42, U_M2_W - 0.30, vc_m2 + 0.454, v_flue - 0.14, z_tie - 0.035, z_tie + 0.035, "iron_black")
 
     # 2. M2 East Wall (u = +8.42..+8.78): 2 Wide Paired Bays (1.94 m) + 4 Narrow Single Bays (0.94 m) — S05/S12!
     m2e_bays = [(4.99, 6.92, 2), (9.17, 11.12, 2), (12.82, 13.75, 1), (15.18, 16.15, 1), (17.72, 18.66, 1), (20.26, 21.20, 1)]
@@ -1565,6 +1780,10 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     p_m2_rs = (u_m2_c, V_M2_S - ov2, Z_M2_RIDGE); p_m2_rn = (u_m2_c, V_M1_S - 0.006, Z_M2_RIDGE)
     g_roof.quad(p_m2_nw, p_m2_sw, p_m2_rs, p_m2_rn, "roof_metal")
     g_roof.quad(p_m2_se, p_m2_ne, p_m2_rn, p_m2_rs, "roof_metal")
+    # Real 3D raised standing-seam roof ribs down BOTH M2 West & East gable slopes (spaced every 0.68 m -> crisp S08 rib shadows!)
+    for rib_v in [V_M2_S - 0.30 + k * 0.68 for k in range(int((V_M1_S - V_M2_S + 0.10) / 0.68) + 1)]:
+        g_roof.cyl_axis((U_M2_W - ov2 + 0.08, rib_v, Z_M2_EAVE + 0.055), (u_m2_c - 0.08, rib_v, Z_M2_RIDGE - 0.01), 0.015, "roof_metal", 6)
+        g_roof.cyl_axis((U_M2_E + ov2 - 0.08, rib_v, Z_M2_EAVE + 0.055), (u_m2_c + 0.08, rib_v, Z_M2_RIDGE - 0.01), 0.015, "roof_metal", 6)
     # Crisp maroon metal step-flashing along M2-to-M1 roof-wall intersection
     g_roof.cyl_axis(p_m2_nw, p_m2_rn, 0.035, "gutter_maroon", 8)
     g_roof.cyl_axis(p_m2_ne, p_m2_rn, 0.035, "gutter_maroon", 8)
@@ -1587,15 +1806,15 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_shell.add_wall_openings("U", V_M1_S, T_EXT, U_M3A_W + 0.004, U_M3A_E, Z_M1_WALL + 0.008, Z_M3A_EAVE,
                               [(+10.15, +11.30, 12.65, 13.80)], "brick", inner_face="S", inner_mat="wall_plaster")
     g_shell.box(U_M3A_W + 0.004, U_M3A_W + T_EXT, V_M3A_S + T_EXT, V_M1_S - 0.004, Z_M2_WALL, Z_M3A_EAVE, "brick")
-    # Upper square recessed dark-bronze 8-blade machine-room louvers on N, E, S faces of M3a tower (0 SAT, 0 floating!)
+    # Upper square recessed dark-bronze 8-blade machine-room louvers on N, E, S faces of M3a tower (North blades face OUTWARD +V! — R01-F02!)
     g_trim.box(U_M3A_E - 0.24, U_M3A_E - 0.14, -11.492, -10.358, 12.658, 13.792, "bronze_frame")
     g_trim.box(+10.158, +11.292, V_M3A_S + 0.14, V_M3A_S + 0.24, 12.658, 13.792, "bronze_frame")
-    g_trim.box(+10.158, +11.292, V_M1_S + 0.14, V_M1_S + 0.24, 12.658, 13.792, "bronze_frame")
+    g_trim.box(+10.158, +11.292, V_M1_S + 0.04, V_M1_S + 0.14, 12.658, 13.792, "bronze_frame")
     for kl in range(8):
         zl = 12.74 + kl * 0.14
-        g_trim.box(U_M3A_E - 0.135, U_M3A_E - 0.03, -11.47, -10.38, zl - 0.022, zl + 0.022, "alum_louver")
-        g_trim.box(+10.18, +11.27, V_M3A_S + 0.03, V_M3A_S + 0.135, zl - 0.022, zl + 0.022, "alum_louver")
-        g_trim.box(+10.18, +11.27, V_M1_S + 0.03, V_M1_S + 0.135, zl - 0.022, zl + 0.022, "alum_louver")
+        g_trim.box(U_M3A_E - 0.132, U_M3A_E - 0.02, -11.47, -10.38, zl - 0.022, zl + 0.022, "alum_louver")
+        g_trim.box(+10.18, +11.27, V_M3A_S + 0.02, V_M3A_S + 0.132, zl - 0.022, zl + 0.022, "alum_louver")
+        g_trim.box(+10.18, +11.27, V_M1_S + 0.148, V_M1_S + 0.34, zl - 0.022, zl + 0.022, "alum_louver")
     # Boxed white eave (+14.41..+14.66 m) & Pyramidal Terracotta-Red Standing-Seam Cap (+15.37 m peak — 0 SAT with M3a brick!)
     ov3 = 0.42
     g_trim.box(U_M3A_W - ov3, U_M3A_E + ov3, V_M3A_S - ov3, V_M1_S + ov3, Z_M3A_EAVE + 0.008, Z_M3A_EAVE + 0.26, "eave_white")
@@ -1617,25 +1836,33 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_roof.box(U_M3A_E + 0.004, U_M3B_E - T_EXT - 0.004, V_M3A_S, -10.77 - T_EXT - 0.004, Z_M3B_ROOF - 0.24, Z_M3B_ROOF, "epdm_tan", {"D": "ceil_plaster"})
     g_trim.box(U_M3A_W, U_M3B_E + 0.05, V_M3B_S - 0.05, V_M3B_S + T_EXT + 0.04, 5.104, 5.22, "limestone")
     g_trim.box(U_M3B_E - T_EXT - 0.04, U_M3B_E + 0.05, V_M3B_S + T_EXT + 0.044, -10.72, 5.104, 5.22, "limestone")
-    # SE Exterior Concrete Landing & Steps descending North along East face of M3b + Black Iron Handrail (S04/S05!)
-    g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.35, -13.30, -11.75, 0.008, Z_F01, "concrete_step")
+    # SE Exterior Concrete Landing & Steps w/ limestone tread nosing + dual-rail black steel handrails (S04/S05 — R01-F02!)
+    g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.35, -13.30, -11.75, 0.008, Z_F01 - 0.05, "concrete_step")
+    g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.40, -13.34, -11.73, Z_F01 - 0.044, Z_F01, "limestone")
     for k in range(6):
-        vs0 = -11.74 + k * 0.28
-        g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.35, vs0, vs0 + 0.272, 0.008, Z_F01 * (1.0 - (k + 0.5)/6.0), "concrete_step")
+        vs0 = -11.72 + k * 0.28
+        zt_s = Z_F01 * (1.0 - (k + 0.5) / 6.0)
+        g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.35, vs0, vs0 + 0.268, 0.008, zt_s - 0.045, "concrete_step")
+        g_trim.box(U_M3B_E + 0.008, U_M3B_E + 1.39, vs0 - 0.004, vs0 + 0.278, zt_s - 0.040, zt_s, "limestone")
     ru_hr = U_M3B_E + 1.24
-    g_trim.cylinder(ru_hr, -13.20, Z_F01 + 0.008, Z_F01 + 0.94, 0.020, "iron_black", 8)
-    g_trim.cylinder(ru_hr, -11.82, Z_F01 + 0.008, Z_F01 + 0.94, 0.020, "iron_black", 8)
-    g_trim.cylinder(ru_hr, -10.02, 0.008, 1.02, 0.020, "iron_black", 8)
-    g_trim.cyl_axis((ru_hr, -13.20, Z_F01 + 0.92), (ru_hr, -11.82, Z_F01 + 0.92), 0.020, "iron_black", 8)
-    g_trim.cyl_axis((ru_hr, -11.82, Z_F01 + 0.92), (ru_hr, -10.02, 1.00), 0.020, "iron_black", 8)
+    g_trim.cylinder(ru_hr, -13.22, Z_F01 + 0.008, Z_F01 + 0.94, 0.022, "iron_black", 8)
+    g_trim.cylinder(ru_hr, -11.82, Z_F01 + 0.008, Z_F01 + 0.94, 0.022, "iron_black", 8)
+    g_trim.cylinder(ru_hr, -10.02, 0.008, 1.02, 0.022, "iron_black", 8)
+    g_trim.cylinder(U_M3B_E + 0.14, -13.22, Z_F01 + 0.008, Z_F01 + 0.94, 0.022, "iron_black", 8)
+    for dz_r in (0.48, 0.92):
+        g_trim.cyl_axis((U_M3B_E + 0.14, -13.22, Z_F01 + dz_r), (ru_hr, -13.22, Z_F01 + dz_r), 0.018, "iron_black", 8)
+        g_trim.cyl_axis((ru_hr, -13.22, Z_F01 + dz_r), (ru_hr, -11.82, Z_F01 + dz_r), 0.018, "iron_black", 8)
+        g_trim.cyl_axis((ru_hr, -11.82, Z_F01 + dz_r), (ru_hr, -10.02, 0.08 + dz_r), 0.018, "iron_black", 8)
 
     # ------------------------------------------------------------------
     # E. M4 1-STORY EAST STAIR VESTIBULE (1S02), QUARTER-CIRCLE CURVED BRICK CORRIDOR TO LYNN HALL & M4b NORTH SHED (S01/S02/S12!)
     # ------------------------------------------------------------------
-    # 1. East Stair Vestibule (u in [16.48, 21.43], v in [-1.54, +1.68]) w/ Centered North Double Glazed Entry Doors!
+    # 1. East Stair Vestibule (u in [16.48, 21.43], v in [-1.54, +1.68]) w/ Centered North Double Glazed Doors, Limestone Lintel & Concrete Pad!
     g_shell.add_wall_openings("U", V_VEST_N - T_EXT, T_EXT, U_M1_E + 0.004, U_VEST_E, 0.00, Z_M4_WALL,
                               [(+18.00, +19.86, 0.02, 2.68)], "brick", inner_face="S", inner_mat="wall_plaster")
     add_bronze_entry_doors(g_trim, g_glass, "U", V_VEST_N - T_EXT, T_EXT, +18.00, +19.86, 0.02, 2.68, out_dir=+1, double_leaf=True, transom_z=2.14)
+    g_trim.box(+17.88, +19.98, V_VEST_N + 0.008, V_VEST_N + 0.065, 2.688, 2.94, "limestone")  # dressed limestone door lintel
+    g_trim.box(+17.90, +19.96, V_VEST_N + 0.008, V_VEST_N + 0.72, 0.008, 0.09, "concrete_step")  # entrance threshold stoop
     g_shell.box(U_VEST_E - T_EXT, U_VEST_E, -1.54, V_VEST_N - T_EXT - 0.004, 0.00, Z_M4_WALL, "brick", {"W": "wall_plaster"})
     g_shell.box(U_M1_E + 0.004, U_M1_E + 1.80, -1.54 - T_EXT, -1.54, 0.00, Z_M4_WALL, "brick", {"N": "wall_plaster"})
     g_roof.box(U_M1_E + 0.004, U_VEST_E - T_EXT - 0.004, -1.54, V_VEST_N - T_EXT - 0.004, Z_M4_ROOF - 0.26, Z_M4_ROOF, "epdm_tan", {"D": "ceil_plaster"})
@@ -1696,30 +1923,41 @@ def build_exterior(g_shell: MeshBuilder, g_trim: MeshBuilder, g_glass: MeshBuild
     g_trim.box(ARC_UC + 0.004, U_LYNN_E + 0.04, v_st_s - 0.04, v_st_s + T_EXT + 0.04, Z_M4_WALL + 0.004, Z_M4_COPE, "limestone")
     g_trim.box(U_LYNN_E - T_EXT - 0.04, U_LYNN_E + 0.04, v_st_s + T_EXT + 0.044, v_st_n - T_EXT - 0.044, Z_M4_WALL + 0.004, Z_M4_COPE, "limestone")
 
-    # 4. M4b 1-Story North Utility Shed Annex (u in [28.25, 32.85], v in [-7.43, -4.42], terracotta red metal hip roof +4.19 m — S01/S03!)
-    g_shell.box(U_SHED_W, U_SHED_E, V_SHED_N - 0.26, V_SHED_N, 0.00, Z_M4B_EAVE, "brick")
-    g_shell.box(U_SHED_E - 0.26, U_SHED_E, V_SHED_S + 0.008, V_SHED_N - 0.264, 0.00, Z_M4B_EAVE, "brick")
-    g_shell.add_wall_openings("V", U_SHED_W, 0.26, V_SHED_S + 0.008, V_SHED_N - 0.264, 0.00, Z_M4B_EAVE,
-                              [(V_SHED_S + 0.85, V_SHED_S + 1.85, 0.02, 2.15)], "brick")
-    g_trim.box(U_SHED_W + 0.04, U_SHED_W + 0.14, V_SHED_S + 0.87, V_SHED_S + 1.83, 0.02, 2.14, "bronze_frame")
-    ov_sh = 0.20
-    g_trim.box(U_SHED_W - ov_sh, U_SHED_E + ov_sh, V_SHED_S + 0.008, V_SHED_N + ov_sh, Z_M4B_EAVE + 0.006, Z_M4B_EAVE + 0.16, "eave_white")
+    # 4. M4b 1-Story North Utility Shed Annex (u in [28.25, 32.85], v in [-7.43, -4.42], pitched terracotta-red hip roof +4.62 m + recessed service door — S01/S04!)
+    g_shell.add_wall_openings("U", V_SHED_N - 0.26, 0.26, U_SHED_W, U_SHED_E, 0.00, Z_M4B_EAVE,
+                              [(U_SHED_W + 1.65, U_SHED_W + 2.68, 0.02, 2.18)], "brick")
+    # Recessed dark-bronze steel service door + limestone lintel + chrome lever + concrete stoop on M4b North wall (visible in ext_08!)
+    g_trim.box(U_SHED_W + 1.66, U_SHED_W + 2.67, V_SHED_N - 0.20, V_SHED_N - 0.08, 0.02, 2.17, "bronze_frame")
+    g_trim.box(U_SHED_W + 2.48, U_SHED_W + 2.58, V_SHED_N - 0.075, V_SHED_N - 0.03, 0.98, 1.03, "chrome")
+    g_trim.box(U_SHED_W + 1.56, U_SHED_W + 2.77, V_SHED_N + 0.008, V_SHED_N + 0.055, 2.188, 2.38, "limestone")
+    g_trim.box(U_SHED_W + 1.60, U_SHED_W + 2.74, V_SHED_N + 0.008, V_SHED_N + 0.52, 0.008, 0.08, "concrete_step")
+    g_shell.box(U_SHED_E - 0.26, U_SHED_E, V_SHED_S + 0.008, V_SHED_N - 0.268, 0.00, Z_M4B_EAVE, "brick")
+    g_shell.box(U_SHED_W, U_SHED_W + 0.26, V_SHED_S + 0.008, V_SHED_N - 0.268, 0.00, Z_M4B_EAVE, "brick")
+    ov_sh = 0.28
+    g_trim.box(U_SHED_W - ov_sh, U_SHED_E + ov_sh, V_SHED_S + 0.008, V_SHED_N + ov_sh, Z_M4B_EAVE + 0.008, Z_M4B_EAVE + 0.16, "eave_white")
     sc_u, sc_v = 0.5*(U_SHED_W + U_SHED_E), 0.5*(V_SHED_S + V_SHED_N)
-    sh_z = Z_M4B_EAVE + 0.166
+    sh_z = Z_M4B_EAVE + 0.168
+    sh_pk = 4.62  # crisp visible pitched hip roof matching S01/S04!
     sh_sw = (U_SHED_W - ov_sh, V_SHED_S + 0.008, sh_z); sh_se = (U_SHED_E + ov_sh, V_SHED_S + 0.008, sh_z)
     sh_ne = (U_SHED_E + ov_sh, V_SHED_N + ov_sh, sh_z); sh_nw = (U_SHED_W - ov_sh, V_SHED_N + ov_sh, sh_z)
-    sh_rw = (sc_u - 0.75, sc_v, Z_M4B_RIDGE); sh_re = (sc_u + 0.75, sc_v, Z_M4B_RIDGE)
+    sh_rw = (sc_u - 0.72, sc_v, sh_pk); sh_re = (sc_u + 0.72, sc_v, sh_pk)
     g_roof.quad(sh_sw, sh_se, sh_re, sh_rw, "roof_metal"); g_roof.quad(sh_ne, sh_nw, sh_rw, sh_re, "roof_metal")
     g_roof.tri(sh_nw, sh_sw, sh_rw, "roof_metal"); g_roof.tri(sh_se, sh_ne, sh_re, "roof_metal")
+    g_roof.cyl_axis(sh_rw, sh_re, 0.036, "gutter_maroon", 8)
+    for pc_s, pr_s in ((sh_sw, sh_rw), (sh_nw, sh_rw), (sh_se, sh_re), (sh_ne, sh_re)):
+        g_roof.cyl_axis(pc_s, pr_s, 0.028, "gutter_maroon", 8)
 
 
 # ==============================================================================
 # 7. INTERIOR MILLWORK, LAB EQUIPMENT, RESTROOM, STAIR & FURNITURE HELPERS
 # ==============================================================================
 def add_int_door(g: MeshBuilder, axis: str, fixed: float, s_ctr: float, z0: float,
-                 w: float = 0.92, h: float = 2.16, open_arch: bool = False, leaf_mat: str = "trim_oak"):
-    """Framed institutional oak interior door or cased archway (0 SAT, 0 floating!)."""
+                 w: float = 0.92, h: float = 2.16, open_arch: bool = False, leaf_mat: str = "trim_oak",
+                 ajar_deg: float = 0.0, ajar_dir: int = +1, plaque: bool = True):
+    """Paneled institutional oak door w/ shaker rails, brushed-chrome levers, stainless kickplates, room plaque & optional ajar leaf (0 SAT, 0 floating!)."""
     hw = w * 0.5; jt = 0.042
+    lw = w - 2 * jt - 0.012
+    lh = h - jt - 0.016
     if axis == "U":
         va, vb = fixed + 0.008, fixed + T_INT - 0.008
         g.box(s_ctr - hw + 0.008, s_ctr - hw + jt, va, vb, z0 + 0.008, z0 + h - 0.008, "trim_oak")
@@ -1729,10 +1967,31 @@ def add_int_door(g: MeshBuilder, axis: str, fixed: float, s_ctr: float, z0: floa
             g.box(s_ctr - hw - 0.055, s_ctr - hw + 0.004, cv0, cv1, z0 + 0.008, z0 + h + 0.055, "trim_oak")
             g.box(s_ctr + hw - 0.004, s_ctr + hw + 0.055, cv0, cv1, z0 + 0.008, z0 + h + 0.055, "trim_oak")
             g.box(s_ctr - hw + 0.008, s_ctr + hw - 0.008, cv0, cv1, z0 + h - 0.004, z0 + h + 0.055, "trim_oak")
+        if plaque:
+            # Small dark-bronze institutional room-number plaque on corridor face
+            pv0 = (fixed - 0.018) if ajar_dir > 0 else (fixed + T_INT + 0.008)
+            g.box(s_ctr + hw + 0.10, s_ctr + hw + 0.28, pv0, pv0 + 0.010, z0 + 1.48, z0 + 1.60, "bronze_frame")
         if not open_arch:
             vm = fixed + T_INT * 0.5
-            g.box(s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, vm - 0.022, vm + 0.022, z0 + 0.010, z0 + h - jt - 0.006, leaf_mat)
-            g.box(s_ctr + hw - 0.14, s_ctr + hw - 0.07, vm - 0.056, vm + 0.056, z0 + 0.98, z0 + 1.01, "chrome")
+            if abs(ajar_deg) > 1.0:
+                # Hinged ajar paneled leaf swung into room on twin chrome barrel hinges!
+                hu = s_ctr - hw + jt + 0.010
+                hv = vm
+                ang = math.radians(ajar_deg * ajar_dir)
+                for hz in (0.35, 1.75):
+                    g.cylinder(hu, hv, z0 + hz, z0 + hz + 0.09, 0.012, "chrome", 8)
+                g.rbox(hu, hv, ang, 0.0, lw, -0.022, +0.022, z0 + 0.010, z0 + lh, leaf_mat)
+                g.rbox(hu, hv, ang, 0.04, lw - 0.04, -0.027, +0.027, z0 + 0.014, z0 + 0.22, "stainless")  # kickplate
+                g.rbox(hu, hv, ang, lw - 0.14, lw - 0.05, -0.062, +0.062, z0 + 0.96, z0 + 1.00, "chrome")  # lever
+            else:
+                g.box(s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, vm - 0.018, vm + 0.018, z0 + 0.010, z0 + lh, leaf_mat)
+                # Raised shaker stiles/rails + brushed-stainless kickplate + chrome lever handle on rosette!
+                g.box(s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, vm - 0.024, vm + 0.024, z0 + 0.016, z0 + 0.22, "stainless")
+                for pzb, pzt in ((0.30, 0.88), (1.06, lh - 0.14)):
+                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, vm - 0.025, vm - 0.019, z0 + pzb, z0 + pzt, "walnut_dark")
+                    g.box(s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, vm + 0.019, vm + 0.025, z0 + pzb, z0 + pzt, "walnut_dark")
+                g.box(s_ctr + hw - 0.16, s_ctr + hw - 0.06, vm - 0.062, vm + 0.062, z0 + 0.97, z0 + 1.00, "chrome")
+                g.box(s_ctr + hw - 0.12, s_ctr + hw - 0.07, vm - 0.032, vm + 0.032, z0 + 0.93, z0 + 1.04, "chrome")
     else:
         ua, ub = fixed + 0.008, fixed + T_INT - 0.008
         g.box(ua, ub, s_ctr - hw + 0.008, s_ctr - hw + jt, z0 + 0.008, z0 + h - 0.008, "trim_oak")
@@ -1742,39 +2001,89 @@ def add_int_door(g: MeshBuilder, axis: str, fixed: float, s_ctr: float, z0: floa
             g.box(cu0, cu1, s_ctr - hw - 0.055, s_ctr - hw + 0.004, z0 + 0.008, z0 + h + 0.055, "trim_oak")
             g.box(cu0, cu1, s_ctr + hw - 0.004, s_ctr + hw + 0.055, z0 + 0.008, z0 + h + 0.055, "trim_oak")
             g.box(cu0, cu1, s_ctr - hw + 0.008, s_ctr + hw - 0.008, z0 + h - 0.004, z0 + h + 0.055, "trim_oak")
+        if plaque:
+            pu0 = (fixed - 0.018) if ajar_dir > 0 else (fixed + T_INT + 0.008)
+            g.box(pu0, pu0 + 0.010, s_ctr + hw + 0.10, s_ctr + hw + 0.28, z0 + 1.48, z0 + 1.60, "bronze_frame")
         if not open_arch:
             um = fixed + T_INT * 0.5
-            g.box(um - 0.022, um + 0.022, s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, z0 + 0.010, z0 + h - jt - 0.006, leaf_mat)
-            g.box(um - 0.056, um + 0.056, s_ctr + hw - 0.14, s_ctr + hw - 0.07, z0 + 0.98, z0 + 1.01, "chrome")
+            if abs(ajar_deg) > 1.0:
+                hu = um
+                hv = s_ctr - hw + jt + 0.010
+                ang = math.radians(ajar_deg * ajar_dir)
+                for hz in (0.35, 1.75):
+                    g.cylinder(hu, hv, z0 + hz, z0 + hz + 0.09, 0.012, "chrome", 8)
+                g.rbox(hu, hv, ang, -0.022, +0.022, 0.0, lw, z0 + 0.010, z0 + lh, leaf_mat)
+                g.rbox(hu, hv, ang, -0.027, +0.027, 0.04, lw - 0.04, z0 + 0.014, z0 + 0.22, "stainless")
+                g.rbox(hu, hv, ang, -0.062, +0.062, lw - 0.14, lw - 0.05, z0 + 0.96, z0 + 1.00, "chrome")
+            else:
+                g.box(um - 0.018, um + 0.018, s_ctr - hw + jt + 0.006, s_ctr + hw - jt - 0.006, z0 + 0.010, z0 + lh, leaf_mat)
+                g.box(um - 0.024, um + 0.024, s_ctr - hw + jt + 0.04, s_ctr + hw - jt - 0.04, z0 + 0.016, z0 + 0.22, "stainless")
+                for pzb, pzt in ((0.30, 0.88), (1.06, lh - 0.14)):
+                    g.box(um - 0.025, um - 0.019, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
+                    g.box(um + 0.019, um + 0.025, s_ctr - hw + jt + 0.10, s_ctr + hw - jt - 0.10, z0 + pzb, z0 + pzt, "walnut_dark")
+                g.box(um - 0.062, um + 0.062, s_ctr + hw - 0.16, s_ctr + hw - 0.06, z0 + 0.97, z0 + 1.00, "chrome")
+                g.box(um - 0.032, um + 0.032, s_ctr + hw - 0.12, s_ctr + hw - 0.07, z0 + 0.93, z0 + 1.04, "chrome")
+
+
+def add_room_baseboard(g: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z0: float,
+                       h: float = 0.13, mat: str = "trim_oak", sides: str = "NSEW",
+                       cuts: dict[str, list[tuple[float, float]]] | None = None):
+    """Continuous perimeter baseboard/cove base flush inside room walls, cleanly notched at door openings (0 SAT, 0 floating!)."""
+    t = 0.018
+    cuts = cuts or {}
+    def segs(a: float, b: float, cs: list[tuple[float, float]]):
+        res = [(a, b)]
+        for ca, cb in sorted(cs):
+            nxt = []
+            for sa, sb in res:
+                if cb <= sa or ca >= sb:
+                    nxt.append((sa, sb))
+                else:
+                    if ca > sa + 0.08: nxt.append((sa, ca))
+                    if cb < sb - 0.08: nxt.append((cb, sb))
+            res = nxt
+        return res
+    if "S" in sides:
+        for sa, sb in segs(u0 + 0.012, u1 - 0.012, cuts.get("S", [])):
+            g.box(sa, sb, v0 + 0.008, v0 + 0.008 + t, z0 + 0.012, z0 + h, mat)
+    if "N" in sides:
+        for sa, sb in segs(u0 + 0.012, u1 - 0.012, cuts.get("N", [])):
+            g.box(sa, sb, v1 - 0.008 - t, v1 - 0.008, z0 + 0.012, z0 + h, mat)
+    if "W" in sides:
+        for sa, sb in segs(v0 + 0.032, v1 - 0.032, cuts.get("W", [])):
+            g.box(u0 + 0.008, u0 + 0.008 + t, sa, sb, z0 + 0.012, z0 + h, mat)
+    if "E" in sides:
+        for sa, sb in segs(v0 + 0.032, v1 - 0.032, cuts.get("E", [])):
+            g.box(u1 - 0.008 - t, u1 - 0.008, sa, sb, z0 + 0.012, z0 + h, mat)
 
 
 def add_stair_flight_u(g: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, z1: float,
                        run_dir: int = +1, n_steps: int = 10, rail_s: bool = True, rail_n: bool = True):
-    """Switchback oak-and-iron stair flight running along U (u0..u1) cleanly touching both landing edges within 8mm (0 SAT, 0 floating!)."""
+    """Switchback oak-and-iron stair flight running along U w/ tight gap-free closed soffit & stringers (0 SAT, 0 floating!)."""
     du = (u1 - u0) / n_steps
     dz = (z1 - z0) / n_steps
     for i in range(n_steps):
         sa = (u0 + i * du) if run_dir > 0 else (u1 - (i + 1) * du)
         sb = sa + du - 0.008
         zt = z0 + (i + 1) * dz
-        zb = max(z0 + 0.010, zt - dz - 0.05)
+        zb = max(z0 + 0.010, zt - dz - 0.08)
         g.box(sa, sb, v0 + 0.068, v1 - 0.068, zb, zt, "wall_plaster")
         g.box(sa, sb, v0 + 0.058, v1 - 0.058, zt + 0.008, zt + 0.036, "trim_oak")
-    # Smooth sloped drywall soffit + closed oak side stringers (8mm inset & lateral separation -> 0 SAT, 0 floating!)
+    # Deep solid sloped drywall soffit closing ALL underside step saw-tooth gaps cleanly against wall/stringers (R01-F03!)
     ua_s, ub_s = u0 + 0.016, u1 - 0.016
     za_s = z0 if run_dir > 0 else z1
     zb_s = z1 if run_dir > 0 else z0
-    soff = [(ua_s, max(z0 + 0.010, za_s - 0.28)), (ub_s, max(z0 + 0.010, zb_s - 0.28)),
-            (ub_s, zb_s - 0.04), (ua_s, za_s - 0.04)]
-    g.extrude_v(soff, v0 + 0.048, v1 - 0.048, "wall_plaster")
-    str_p = [(u0 + 0.016, max(z0 + 0.010, za_s - 0.28)), (u1 - 0.016, max(z0 + 0.010, zb_s - 0.28)),
-             (u1 - 0.016, zb_s + 0.08), (u0 + 0.016, za_s + 0.08)]
-    g.extrude_v(str_p, v0 + 0.010, v0 + 0.040, "trim_oak")
-    g.extrude_v(str_p, v1 - 0.040, v1 - 0.010, "trim_oak")
+    soff = [(ua_s, max(z0 + 0.010, za_s - 0.24)), (ub_s, max(z0 + 0.010, zb_s - 0.24)),
+            (ub_s, zb_s - 0.01), (ua_s, za_s - 0.01)]
+    g.extrude_v(soff, v0 + 0.046, v1 - 0.046, "wall_plaster")
+    str_p = [(u0 + 0.016, max(z0 + 0.010, za_s - 0.24)), (u1 - 0.016, max(z0 + 0.010, zb_s - 0.24)),
+             (u1 - 0.016, zb_s + 0.12), (u0 + 0.016, za_s + 0.12)]
+    g.extrude_v(str_p, v0 + 0.010, v0 + 0.038, "trim_oak")
+    g.extrude_v(str_p, v1 - 0.038, v1 - 0.010, "trim_oak")
     sa_r, sb_r = u0 + 0.06, u1 - 0.06
     za_r = (z0 + 0.06) if run_dir > 0 else (z1 - 0.06)
     zb_r = (z1 - 0.06) if run_dir > 0 else (z0 + 0.06)
-    for flag, rv in ((rail_s, v0 + 0.030), (rail_n, v1 - 0.030)):
+    for flag, rv in ((rail_s, v0 + 0.024), (rail_n, v1 - 0.024)):
         if not flag: continue
         g.cyl_axis((sa_r, rv, za_r + 0.94), (sb_r, rv, zb_r + 0.94), 0.025, "walnut_dark", 8)
         for k in range(9):
@@ -1782,7 +2091,7 @@ def add_stair_flight_u(g: MeshBuilder, u0: float, u1: float, v0: float, v1: floa
             up = sa_r + t * (sb_r - sa_r)
             zp = za_r + t * (zb_r - za_r)
             if k in (0, 8):
-                g.box(up - 0.036, up + 0.036, rv - 0.036, rv + 0.036, zp + 0.015, zp + 0.96, "walnut_dark")
+                g.box(up - 0.034, up + 0.034, rv - 0.034, rv + 0.034, zp + 0.015, zp + 0.96, "walnut_dark")
             else:
                 g.cylinder(up, rv, zp + 0.015, zp + 0.915, 0.011, "iron_black", 8)
 
@@ -1869,9 +2178,65 @@ def add_microscope(g: MeshBuilder, cu: float, cv: float, z0: float):
         g.cyl_axis((cu + du_e, cv + 0.02, z0 + 0.33), (cu + du_e, cv + 0.11, z0 + 0.40), 0.012, "iron_black", 8)
 
 
+def add_swivel_chair(g: MeshBuilder, cu: float, cv: float, z0: float, facing: str = "N",
+                     seat_mat: str = "leather_charcoal", arms: bool = True):
+    """5-star rolling executive/conference swivel armchair w/ pneumatic column & smooth beveled cushions (0 SAT, 0 floating!)."""
+    ang = {"N": 0.0, "S": math.pi, "E": -0.5*math.pi, "W": 0.5*math.pi}[facing]
+    ca, sa = math.cos(ang), math.sin(ang)
+    def rp(lu, lv): return (cu + lu*ca - lv*sa, cv + lu*sa + lv*ca)
+    # 5-star caster base + pneumatic gas cylinder
+    for k in range(5):
+        a = ang + 2.0 * math.pi * k / 5.0
+        eu, ev = cu + 0.28 * math.cos(a), cv + 0.28 * math.sin(a)
+        g.cyl_axis((cu, cv, z0 + 0.085), (eu, ev, z0 + 0.052), 0.016, "iron_black", 8)
+        g.cylinder(eu, ev, z0 + 0.008, z0 + 0.052, 0.024, "iron_black", 8)  # caster wheel
+    g.cylinder(cu, cv, z0 + 0.085, z0 + 0.44, 0.026, "chrome", 12, smooth_sides=True)
+    # Smooth convex beveled seat + tall executive backrest + curved armrests!
+    w = 0.24
+    g.bevel_rbox(cu, cv, ang, -w, +w, -w, +w, z0 + 0.444, z0 + 0.515, seat_mat, bev=0.026)
+    g.bevel_rbox(cu, cv, ang, -w, +w, -w, -w + 0.085, z0 + 0.520, z0 + 0.98, seat_mat, bev=0.028)
+    if arms:
+        for sgn_a in (-1, +1):
+            pu, pv = rp(sgn_a * (w + 0.02), -0.02)
+            g.cylinder(pu, pv, z0 + 0.48, z0 + 0.66, 0.015, "iron_black", 8)
+            g.bevel_rbox(cu, cv, ang, sgn_a*(w - 0.01) if sgn_a > 0 else -(w + 0.05),
+                         sgn_a*(w + 0.05) if sgn_a > 0 else -(w - 0.01),
+                         -w + 0.06, +w - 0.04, z0 + 0.662, z0 + 0.698, "iron_black", bev=0.012)
+
+
+def add_lab_stool(g: MeshBuilder, cu: float, cv: float, z0: float, seat_mat: str = "leather_charcoal"):
+    """5-star rolling chrome-footring laboratory stool (M2 & F02 wet/microscopy labs — R01-F06!)."""
+    for k in range(5):
+        a = 2.0 * math.pi * k / 5.0
+        eu, ev = cu + 0.24 * math.cos(a), cv + 0.24 * math.sin(a)
+        g.cyl_axis((cu, cv, z0 + 0.075), (eu, ev, z0 + 0.045), 0.014, "iron_black", 8)
+        g.cylinder(eu, ev, z0 + 0.008, z0 + 0.045, 0.022, "iron_black", 8)
+    g.cylinder(cu, cv, z0 + 0.075, z0 + 0.56, 0.024, "chrome", 12, smooth_sides=True)
+    g.torus_ring(cu, cv, z0 + 0.22, 0.19, 0.010, "chrome", n_maj=16, n_min=8)  # chrome footring
+    g.cylinder(cu, cv, z0 + 0.564, z0 + 0.63, 0.185, seat_mat, 18, smooth_sides=True)
+
+
+def add_lab_props_on_bench(g: MeshBuilder, cu: float, cv: float, z_top: float):
+    """Realistic lab benchtop accessories: slide staining tray, colorful reagent bottles, pipette rack & lab notebook (0 floating!)."""
+    # Histology slide staining rack
+    g.box(cu - 0.16, cu + 0.16, cv - 0.09, cv + 0.09, z_top + 0.004, z_top + 0.032, "stainless")
+    for k in range(5):
+        g.box(cu - 0.13 + k * 0.06, cu - 0.10 + k * 0.06, cv - 0.07, cv + 0.07, z_top + 0.034, z_top + 0.088, "flask_glass")
+    # 3 reagent bottles (amber/blue/clear)
+    for du_b, dv_b, r_b, h_b, mat_b in ((-0.32, +0.06, 0.036, 0.14, "flask_glass"),
+                                        (-0.24, -0.05, 0.030, 0.12, "lab_blue"),
+                                        (+0.28, +0.04, 0.034, 0.15, "book_gold")):
+        g.cylinder(cu + du_b, cv + dv_b, z_top + 0.004, z_top + h_b, r_b, mat_b, 12, smooth_sides=True)
+        g.cylinder(cu + du_b, cv + dv_b, z_top + h_b + 0.002, z_top + h_b + 0.026, r_b * 0.55, "iron_black", 10)
+    # Pipette carousel stand
+    g.cylinder(cu + 0.36, cv - 0.06, z_top + 0.004, z_top + 0.022, 0.065, "trim_white", 12)
+    g.cylinder(cu + 0.36, cv - 0.06, z_top + 0.024, z_top + 0.24, 0.014, "chrome", 10)
+    g.cylinder(cu + 0.36, cv - 0.06, z_top + 0.21, z_top + 0.23, 0.058, "lab_blue", 12)
+
+
 def add_fume_hood(g: MeshBuilder, axis: str, wall_pos: float, out_dir: int, s_ctr: float, z0: float, zc: float,
                   w: float = 1.65, d: float = 0.84):
-    """Vented laboratory chemical fume hood / Class II biosafety cabinet anchored to floor, wall & ceiling duct (0 SAT, 0 floating!)."""
+    """Detailed vented chemical fume hood w/ chrome pulls, sash frame, airflow gauge & internal lab flasks (0 SAT, 0 floating!)."""
     hw = w * 0.5
     def bx(sa, sb, da, db, za, zb, mk):
         if axis == "U":
@@ -1882,34 +2247,66 @@ def add_fume_hood(g: MeshBuilder, axis: str, wall_pos: float, out_dir: int, s_ct
             ua = wall_pos + (da if out_dir > 0 else -db)
             ub = wall_pos + (db if out_dir > 0 else -da)
             g.box(ua, ub, sa, sb, za, zb, mk)
-    # Recessed black toe-kick + lower chemical storage cabinet w/ twin doors + black epoxy work deck
-    bx(s_ctr - hw + 0.04, s_ctr + hw - 0.04, 0.01, d - 0.08, z0 + 0.006, z0 + 0.09, "iron_black")
+    def cyl(sc, dc, za, zb, rad, mk):
+        if axis == "U":
+            g.cylinder(sc, wall_pos + (dc if out_dir > 0 else -dc), za, zb, rad, mk, 12, smooth_sides=True)
+        else:
+            g.cylinder(wall_pos + (dc if out_dir > 0 else -dc), sc, za, zb, rad, mk, 12, smooth_sides=True)
+    # Recessed black toe-kick + lower chemical storage cabinet w/ twin doors, chrome pulls & epoxy deck
+    bx(s_ctr - hw + 0.04, s_ctr + hw - 0.04, 0.01, d - 0.08, z0 + 0.008, z0 + 0.09, "iron_black")
     bx(s_ctr - hw, s_ctr + hw, 0.01, d, z0 + 0.095, z0 + 0.86, "lab_enamel")
-    bx(s_ctr - hw + 0.04, s_ctr - 0.02, d + 0.006, d + 0.022, z0 + 0.14, z0 + 0.82, "lab_blue")
-    bx(s_ctr + 0.02, s_ctr + hw - 0.04, d + 0.006, d + 0.022, z0 + 0.14, z0 + 0.82, "lab_blue")
-    bx(s_ctr - hw - 0.01, s_ctr + hw + 0.01, 0.01, d + 0.02, z0 + 0.865, z0 + 0.915, "epoxy_black")
-    # Hood side walls, back baffle, header plenum, sash frame & full-height exhaust duct reaching zc-0.008 (10mm separation -> 0 AABB SAT!)
+    bx(s_ctr - hw + 0.04, s_ctr - 0.02, d + 0.008, d + 0.024, z0 + 0.14, z0 + 0.82, "lab_blue")
+    bx(s_ctr + 0.02, s_ctr + hw - 0.04, d + 0.008, d + 0.024, z0 + 0.14, z0 + 0.82, "lab_blue")
+    bx(s_ctr - 0.11, s_ctr - 0.07, d + 0.028, d + 0.046, z0 + 0.56, z0 + 0.72, "chrome")  # left cabinet pull
+    bx(s_ctr + 0.07, s_ctr + 0.11, d + 0.028, d + 0.046, z0 + 0.56, z0 + 0.72, "chrome")  # right cabinet pull
+    bx(s_ctr - hw - 0.01, s_ctr + hw + 0.01, 0.01, d + 0.02, z0 + 0.868, z0 + 0.915, "epoxy_black")
+    # Hood side cheeks, back baffle, header plenum w/ digital airflow monitor & sash frame w/ chrome handle!
     bx(s_ctr - hw, s_ctr - hw + 0.11, 0.01, d, z0 + 0.922, z0 + 2.38, "lab_enamel")
     bx(s_ctr + hw - 0.11, s_ctr + hw, 0.01, d, z0 + 0.922, z0 + 2.38, "lab_enamel")
     bx(s_ctr - hw + 0.120, s_ctr + hw - 0.120, 0.020, 0.14, z0 + 0.922, z0 + 2.38, "lab_enamel")
     bx(s_ctr - hw + 0.120, s_ctr + hw - 0.120, 0.150, d - 0.010, z0 + 2.02, z0 + 2.372, "lab_blue")
-    bx(s_ctr - hw + 0.120, s_ctr + hw - 0.120, d - 0.06, d - 0.010, z0 + 1.56, z0 + 1.62, "stainless")  # sash pull bar
-    bx(s_ctr - 0.28, s_ctr + 0.28, 0.12, 0.56, z0 + 2.388, zc - 0.008, "stainless")                    # exhaust duct
+    # Airflow monitor gauge + green digital LED readout on upper hood cheek
+    bx(s_ctr + hw - 0.10, s_ctr + hw - 0.02, d + 0.008, d + 0.026, z0 + 2.06, z0 + 2.24, "iron_black")
+    bx(s_ctr + hw - 0.088, s_ctr + hw - 0.032, d + 0.028, d + 0.036, z0 + 2.13, z0 + 2.20, "led_readout")
+    # Glazed sash pull rail + chrome handle + vertical sash stiles
+    bx(s_ctr - hw + 0.120, s_ctr + hw - 0.120, d - 0.06, d - 0.010, z0 + 1.56, z0 + 1.62, "stainless")
+    bx(s_ctr - 0.16, s_ctr + 0.16, d - 0.006, d + 0.032, z0 + 1.57, z0 + 1.605, "chrome")
+    bx(s_ctr - hw + 0.120, s_ctr - hw + 0.155, d - 0.05, d - 0.015, z0 + 1.624, z0 + 2.012, "chrome")
+    bx(s_ctr + hw - 0.155, s_ctr + hw - 0.120, d - 0.05, d - 0.015, z0 + 1.624, z0 + 2.012, "chrome")
+    # Internal lab glassware (Erlenmeyer flasks & reagent bottle sitting cleanly on black epoxy deck!)
+    cyl(s_ctr - 0.32, 0.42, z0 + 0.920, z0 + 1.07, 0.055, "flask_glass")
+    cyl(s_ctr - 0.32, 0.42, z0 + 1.074, z0 + 1.15, 0.022, "flask_glass")
+    cyl(s_ctr + 0.25, 0.46, z0 + 0.920, z0 + 1.09, 0.042, "book_gold")
+    cyl(s_ctr + 0.25, 0.46, z0 + 1.094, z0 + 1.13, 0.022, "iron_black")
+    bx(s_ctr - 0.28, s_ctr + 0.28, 0.12, 0.56, z0 + 2.388, zc - 0.008, "stainless")  # exhaust duct
 
 
 def add_necropsy_table(g: MeshBuilder, cu: float, cv: float, z0: float, zc: float, length: float = 2.35, width: float = 0.98):
-    """Heavy-gauge stainless-steel veterinary necropsy/dissection table w/ recessed perimeter trough, dual pedestals & overhead surgical light!"""
+    """Heavy-gauge stainless-steel veterinary necropsy table w/ twin cylindrical pedestals, drain trap, floor drain, surgical cart & overhead light!"""
     hl, hw = length * 0.5, width * 0.5
-    # Dual heavy stainless pedestals grounded to lab floor + recessed rim table top!
-    for du in (-hl + 0.45, +hl - 0.45):
-        g.box(cu + du - 0.16, cu + du + 0.16, cv - 0.24, cv + 0.24, z0 + 0.006, z0 + 0.80, "stainless")
-    g.box(cu - hl, cu + hl, cv - hw, cv + hw, z0 + 0.806, z0 + 0.855, "stainless")
-    # Raised perimeter surgical lip framing recessed dissection pan
+    # Twin 16-segment cylindrical stainless pedestals + circular base flanges + central waste drain trap (R01-F06!)
+    for du in (-hl + 0.48, +hl - 0.48):
+        g.cylinder(cu + du, cv, z0 + 0.008, z0 + 0.045, 0.20, "stainless", 16, smooth_sides=True)
+        g.cylinder(cu + du, cv, z0 + 0.048, z0 + 0.798, 0.115, "stainless", 16, smooth_sides=True)
+    # Central floor drain grate + chrome P-trap waste pipe below table drain!
+    g.box(cu + hl - 0.38, cu + hl - 0.06, cv - 0.16, cv + 0.16, z0 + 0.008, z0 + 0.022, "chrome")
+    g.cylinder(cu + hl - 0.22, cv, z0 + 0.026, z0 + 0.80, 0.032, "chrome", 12, smooth_sides=True)
+    # Recessed stainless dissection table top w/ raised surgical perimeter trough
+    g.box(cu - hl, cu + hl, cv - hw, cv + hw, z0 + 0.804, z0 + 0.855, "stainless")
     g.box(cu - hl, cu + hl, cv - hw, cv - hw + 0.045, z0 + 0.860, z0 + 0.905, "stainless")
     g.box(cu - hl, cu + hl, cv + hw - 0.045, cv + hw, z0 + 0.860, z0 + 0.905, "stainless")
     g.box(cu - hl, cu - hl + 0.045, cv - hw + 0.050, cv + hw - 0.050, z0 + 0.860, z0 + 0.905, "stainless")
     g.box(cu + hl - 0.045, cu + hl, cv - hw + 0.050, cv + hw - 0.050, z0 + 0.860, z0 + 0.905, "stainless")
-    g.cylinder(cu + hl - 0.22, cv, z0 + 0.856, z0 + 0.864, 0.045, "chrome", 12)  # center drain strainer
+    g.cylinder(cu + hl - 0.22, cv, z0 + 0.858, z0 + 0.866, 0.045, "chrome", 12)
+    # Rolling 2-tier stainless surgical instrument cart parked beside table!
+    cu_c, cv_c = cu - hl - 0.62, cv + 0.20
+    for du_l in (-0.28, +0.28):
+        for dv_l in (-0.18, +0.18):
+            g.cylinder(cu_c + du_l, cv_c + dv_l, z0 + 0.008, z0 + 0.055, 0.024, "iron_black", 8)
+            g.cylinder(cu_c + du_l, cv_c + dv_l, z0 + 0.058, z0 + 0.84, 0.014, "chrome", 8)
+    g.box(cu_c - 0.31, cu_c + 0.31, cv_c - 0.21, cv_c + 0.21, z0 + 0.24, z0 + 0.27, "stainless")
+    g.box(cu_c - 0.31, cu_c + 0.31, cv_c - 0.21, cv_c + 0.21, z0 + 0.81, z0 + 0.845, "stainless")
+    g.box(cu_c - 0.22, cu_c + 0.16, cv_c - 0.14, cv_c + 0.14, z0 + 0.850, z0 + 0.885, "chrome")  # surgical tray
     # Overhead articulated ceiling-mounted surgical exam light boom (anchored cleanly to ceiling zc-0.008 -> 0 floating!)
     g.cylinder(cu, cv, zc - 0.08, zc - 0.008, 0.12, "trim_white", 12)
     g.cylinder(cu, cv, z0 + 2.24, zc - 0.084, 0.024, "chrome", 10, smooth_sides=True)
@@ -1918,18 +2315,42 @@ def add_necropsy_table(g: MeshBuilder, cu: float, cv: float, z0: float, zc: floa
 
 
 def add_restroom(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, zc: float,
-                 n_sinks: int = 2, n_stalls: int = 2, vanity_side: str = "N", tag: str = "RR"):
-    """Institutional VPTH restroom w/ grouted 3x6 subway tile wainscot, TRUE HOLLOWED porcelain sinks,
-       mirrors, chrome faucets & hinged privacy stalls w/ chrome barrel hinges & anti-grip headrail (0 floating, 0 SAT!)."""
-    g_f.box(u0 + 0.015, u1 - 0.015, v0 + 0.015, v1 - 0.015, z0 + 0.004, z0 + 0.012, "tile_slate")
+                 n_sinks: int = 2, n_stalls: int = 2, vanity_side: str = "N", tag: str = "RR",
+                 door_cut_n: tuple[float, float] | None = None, door_cut_w: tuple[float, float] | None = None,
+                 win_cut_s: tuple[float, float] | None = None):
+    """Institutional VPTH restroom w/ 4-WALL 3x6 subway tile wainscot, TRUE HOLLOWED porcelain sinks,
+       paneled vanity doors, soap/towel dispensers, waste bin, stalls pulled clear of door w/ 48-deg ajar stall
+       revealing smooth 24-seg toilet, torus seat, Sloan flushometer, TP dispenser & ADA grab bars (0 floating, 0 SAT!)."""
+    g_f.box(u0 + 0.015, u1 - 0.015, v0 + 0.015, v1 - 0.015, z0 + 0.008, z0 + 0.016, "tile_slate")
+    # 4-WALL glossy white 3x6 subway tile wainscot (Z = z0+0.018..z0+1.55) w/ dark-slate bullnose cap trim (R01-F04!)
+    wt_z0, wt_z1 = z0 + 0.018, z0 + 1.55
+    # East wall (always solid inside)
+    g_f.box(u1 - 0.026, u1 - 0.008, v0 + 0.032, v1 - 0.032, wt_z0, wt_z1, "subway_tile")
+    g_f.box(u1 - 0.032, u1 - 0.008, v0 + 0.032, v1 - 0.032, wt_z1 + 0.004, wt_z1 + 0.044, "tile_slate")
+    # West wall (notched cleanly around door_cut_w if present!)
+    w_segs = [(v0 + 0.032, door_cut_w[0] - 0.08), (door_cut_w[1] + 0.08, v1 - 0.032)] if door_cut_w else [(v0 + 0.032, v1 - 0.032)]
+    for sa, sb in w_segs:
+        if sb - sa > 0.10:
+            g_f.box(u0 + 0.008, u0 + 0.026, sa, sb, wt_z0, wt_z1, "subway_tile")
+            g_f.box(u0 + 0.008, u0 + 0.032, sa, sb, wt_z1 + 0.004, wt_z1 + 0.044, "tile_slate")
+    # North wall (notched cleanly around door_cut_n if present!)
+    n_segs = [(u0 + 0.032, door_cut_n[0] - 0.08), (door_cut_n[1] + 0.08, u1 - 0.032)] if door_cut_n else [(u0 + 0.032, u1 - 0.032)]
+    for sa, sb in n_segs:
+        if sb - sa > 0.10:
+            g_f.box(sa, sb, v1 - 0.026, v1 - 0.008, wt_z0, wt_z1, "subway_tile")
+            g_f.box(sa, sb, v1 - 0.032, v1 - 0.008, wt_z1 + 0.004, wt_z1 + 0.044, "tile_slate")
+    # South wall (full width below window sill Z=1.90 -> z0+1.55 is below sill, or notched if win_cut_s!)
+    s_segs = [(u0 + 0.032, win_cut_s[0] - 0.08), (win_cut_s[1] + 0.08, u1 - 0.032)] if win_cut_s else [(u0 + 0.032, u1 - 0.032)]
+    for sa, sb in s_segs:
+        if sb - sa > 0.10:
+            g_f.box(sa, sb, v0 + 0.008, v0 + 0.026, wt_z0, wt_z1, "subway_tile")
+            g_f.box(sa, sb, v0 + 0.008, v0 + 0.032, wt_z1 + 0.004, wt_z1 + 0.044, "tile_slate")
     vh = 0.85
     if vanity_side == "W":
-        # Glossy white 3x6 subway tile wainscot along West wall (completely clear of North entry door!)
-        g_f.box(u0 + 0.008, u0 + 0.026, v0 + 0.12, v1 - 0.12, z0 + 0.014, z0 + 1.55, "subway_tile")
         vv0 = v0 + 1.25
         vv1 = vv0 + n_sinks * 0.96
         vu0, vu1 = u0 + 0.032, u0 + 0.62
-        g_f.box(vu0, vu1 - 0.06, vv0, vv1, z0 + 0.014, z0 + 0.10, "iron_black")
+        g_f.box(vu0, vu1 - 0.06, vv0, vv1, z0 + 0.018, z0 + 0.10, "iron_black")
         g_f.box(vu0, vu1, vv0, vv1, z0 + 0.105, z0 + vh - 0.19, "trim_white")
         g_f.box(vu1 - 0.04, vu1, vv0, vv1, z0 + vh - 0.186, z0 + vh - 0.048, "trim_white")
         g_f.box(vu0, vu1 - 0.044, vv0, vv0 + 0.036, z0 + vh - 0.186, z0 + vh - 0.048, "trim_white")
@@ -1940,6 +2361,11 @@ def add_restroom(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z
         cur_v = vv0
         for si in range(n_sinks):
             sv = vv0 + (si + 0.5) * step_v
+            # Articulated recessed vanity cabinet front doors & chrome pulls!
+            g_f.box(vu1 + 0.004, vu1 + 0.018, sv - 0.40, sv - 0.03, z0 + 0.14, z0 + vh - 0.22, "lab_enamel")
+            g_f.box(vu1 + 0.004, vu1 + 0.018, sv + 0.03, sv + 0.40, z0 + 0.14, z0 + vh - 0.22, "lab_enamel")
+            g_f.box(vu1 + 0.020, vu1 + 0.034, sv - 0.08, sv - 0.05, z0 + 0.50, z0 + 0.60, "chrome")
+            g_f.box(vu1 + 0.020, vu1 + 0.034, sv + 0.05, sv + 0.08, z0 + 0.50, z0 + 0.60, "chrome")
             g_f.box(vu0, vu1, cur_v, sv - hw_b, z0 + vh - 0.045, z0 + vh, "quartz_speck")
             g_f.box(vu0, bu_a, sv - hw_b, sv + hw_b, z0 + vh - 0.045, z0 + vh, "quartz_speck")
             g_f.box(bu_b, vu1, sv - hw_b, sv + hw_b, z0 + vh - 0.045, z0 + vh, "quartz_speck")
@@ -1953,15 +2379,18 @@ def add_restroom(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z
             fu = vu0 + 0.08
             g_f.cylinder(fu, sv, z0 + vh + 0.004, z0 + vh + 0.16, 0.014, "chrome", 10)
             g_f.cyl_axis((fu, sv, z0 + vh + 0.15), (fu + 0.13, sv, z0 + vh + 0.11), 0.011, "chrome", 8)
+            # Wall-mounted brushed-stainless soap dispenser beside each basin!
+            g_f.box(vu0, vu0 + 0.09, sv + 0.28, sv + 0.38, z0 + vh + 0.14, z0 + vh + 0.34, "stainless")
         g_f.box(vu0, vu1, cur_v, vv1, z0 + vh - 0.045, z0 + vh, "quartz_speck")
         g_f.box(vu0, vu0 + 0.018, vv0, vv1, z0 + vh + 0.12, z0 + vh + 1.25, "mirror")
+        # Wall-mounted paper towel dispenser + brushed-stainless waste receptacle beside vanity!
+        g_f.box(vu0, vu0 + 0.14, vv1 + 0.18, vv1 + 0.50, z0 + 1.12, z0 + 1.54, "stainless")
+        g_f.box(vu0 + 0.04, vu0 + 0.38, vv1 + 0.16, vv1 + 0.52, z0 + 0.018, z0 + 0.64, "stainless")
     else:
-        # Glossy white 3x6 subway tile wainscot along North wall (Z = z0+0.014..z0+1.55)
-        g_f.box(u0 + 0.08, u1 - 0.02, v1 - 0.026, v1 - 0.008, z0 + 0.014, z0 + 1.55, "subway_tile")
         vu0 = u0 + 0.25
         vu1 = vu0 + n_sinks * 0.92
-        vv0, vv1 = (v1 - 0.62, v1 - 0.032) if vanity_side == "N" else (v0 + 0.032, v0 + 0.62)
-        g_f.box(vu0, vu1, vv0 + 0.06, vv1, z0 + 0.014, z0 + 0.10, "iron_black")
+        vv0, vv1 = v1 - 0.62, v1 - 0.032
+        g_f.box(vu0, vu1, vv0 + 0.06, vv1, z0 + 0.018, z0 + 0.10, "iron_black")
         g_f.box(vu0, vu1, vv0, vv1, z0 + 0.105, z0 + vh - 0.19, "trim_white")
         g_f.box(vu0, vu1, vv0, vv0 + 0.04, z0 + vh - 0.186, z0 + vh - 0.048, "trim_white")
         g_f.box(vu0, vu0 + 0.036, vv0 + 0.044, vv1, z0 + vh - 0.186, z0 + vh - 0.048, "trim_white")
@@ -1972,6 +2401,10 @@ def add_restroom(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z
         cur_u = vu0
         for si in range(n_sinks):
             su = vu0 + (si + 0.5) * step_u
+            g_f.box(su - 0.38, su - 0.03, vv0 - 0.018, vv0 - 0.004, z0 + 0.14, z0 + vh - 0.22, "lab_enamel")
+            g_f.box(su + 0.03, su + 0.38, vv0 - 0.018, vv0 - 0.004, z0 + 0.14, z0 + vh - 0.22, "lab_enamel")
+            g_f.box(su - 0.08, su - 0.05, vv0 - 0.034, vv0 - 0.020, z0 + 0.50, z0 + 0.60, "chrome")
+            g_f.box(su + 0.05, su + 0.08, vv0 - 0.034, vv0 - 0.020, z0 + 0.50, z0 + 0.60, "chrome")
             g_f.box(cur_u, su - hw_b, vv0, vv1, z0 + vh - 0.045, z0 + vh, "quartz_speck")
             g_f.box(su - hw_b, su + hw_b, vv0, bv_a, z0 + vh - 0.045, z0 + vh, "quartz_speck")
             g_f.box(su - hw_b, su + hw_b, bv_b, vv1, z0 + vh - 0.045, z0 + vh, "quartz_speck")
@@ -1985,33 +2418,56 @@ def add_restroom(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z
             fv = vv1 - 0.08
             g_f.cylinder(su, fv, z0 + vh + 0.004, z0 + vh + 0.16, 0.014, "chrome", 10)
             g_f.cyl_axis((su, fv, z0 + vh + 0.15), (su, fv - 0.13, z0 + vh + 0.11), 0.011, "chrome", 8)
+            g_f.box(su + 0.26, su + 0.36, vv1 - 0.09, vv1, z0 + vh + 0.14, z0 + vh + 0.34, "stainless")
         g_f.box(cur_u, vu1, vv0, vv1, z0 + vh - 0.045, z0 + vh, "quartz_speck")
         g_f.box(vu0, vu1, vv1 - 0.018, vv1, z0 + vh + 0.12, z0 + vh + 1.25, "mirror")
-    # Privacy toilet stalls along East side (u1 - 1.50..u1 - 0.02) w/ barrel hinges & grounded porcelain toilets!
-    st_u0, st_u1 = u1 - 1.48, u1 - 0.02
+        g_f.box(u0 + 0.032, u0 + 0.17, v0 + 0.25, v0 + 0.58, z0 + 1.12, z0 + 1.54, "stainless")
+        g_f.box(u0 + 0.04, u0 + 0.36, v0 + 0.24, v0 + 0.58, z0 + 0.018, z0 + 0.64, "stainless")
+    # Privacy toilet stalls along East side — pulled >= 0.85 m South of North door frame when vanity_side=="W" (R01-F05!)
+    st_u0, st_u1 = u1 - 1.48, u1 - 0.032
+    v_top_st = (v1 - 0.90) if vanity_side == "W" else (v1 - 0.30)
     for ti in range(n_stalls):
-        sv0 = v1 - 0.25 - (ti + 1) * 1.05
-        sv1 = sv0 + 1.05
-        g_f.box(st_u0, st_u1, sv0, sv0 + 0.036, z0 + 0.24, z0 + 2.06, "lab_enamel")
+        sv0 = v_top_st - (ti + 1) * 1.12
+        sv1 = sv0 + 1.12
+        g_f.box(st_u0 + 0.044, st_u1, sv0, sv0 + 0.036, z0 + 0.24, z0 + 2.06, "lab_enamel")
         if ti == 0:
-            g_f.box(st_u0, st_u1, sv1 - 0.036, sv1, z0 + 0.24, z0 + 2.06, "lab_enamel")
-        g_f.box(st_u0, st_u0 + 0.038, sv0 + 0.042, sv0 + 0.20, z0 + 0.014, z0 + 2.10, "lab_enamel")
-        g_f.box(st_u0, st_u0 + 0.038, sv1 - 0.20, sv1 - 0.042, z0 + 0.014, z0 + 2.10, "lab_enamel")
-        g_f.box(st_u0 + 0.004, st_u0 + 0.034, sv0 + 0.212, sv1 - 0.212, z0 + 0.26, z0 + 2.04, "lab_enamel")
+            g_f.box(st_u0 + 0.044, st_u1, sv1 - 0.036, sv1, z0 + 0.24, z0 + 2.06, "lab_enamel")
+        g_f.box(st_u0, st_u0 + 0.038, sv0 + 0.042, sv0 + 0.20, z0 + 0.018, z0 + 2.10, "lab_enamel")
+        g_f.box(st_u0, st_u0 + 0.038, sv1 - 0.20, sv1 - 0.042, z0 + 0.018, z0 + 2.10, "lab_enamel")
         for hz in (0.55, 1.72):
             g_f.cylinder(st_u0 + 0.019, sv0 + 0.206, z0 + hz, z0 + hz + 0.08, 0.012, "chrome", 8)
-        g_f.box(st_u0 - 0.018, st_u0, sv1 - 0.30, sv1 - 0.24, z0 + 1.02, z0 + 1.06, "chrome")
+        dw_st = (sv1 - 0.212) - (sv0 + 0.212)
+        if ti == n_stalls - 1:
+            # Leave southern stall door swung 48 deg ajar inward on twin chrome hinges revealing full commercial toilet & ADA hardware!
+            g_f.rbox(st_u0 + 0.019, sv0 + 0.206, math.radians(-48.0), -0.015, +0.015, 0.008, dw_st, z0 + 0.26, z0 + 2.04, "lab_enamel")
+        else:
+            g_f.box(st_u0 + 0.008, st_u0 + 0.030, sv0 + 0.212, sv1 - 0.212, z0 + 0.26, z0 + 2.04, "lab_enamel")
+            g_f.box(st_u0 - 0.018, st_u0, sv1 - 0.30, sv1 - 0.24, z0 + 1.02, z0 + 1.06, "chrome")
+        # Smooth 24-segment contoured commercial porcelain toilet + torus seat + Sloan chrome flushometer + ADA grab bars + TP dispenser!
         tcv = 0.5 * (sv0 + sv1)
-        g_f.box(st_u1 - 0.24, st_u1 - 0.04, tcv - 0.20, tcv + 0.20, z0 + 0.36, z0 + 0.80, "porcelain")
-        g_f.box(st_u1 - 0.35, st_u1 - 0.242, tcv - 0.10, tcv + 0.10, z0 + 0.30, z0 + 0.382, "porcelain")
-        g_f.cylinder(st_u1 - 0.44, tcv, z0 + 0.014, z0 + 0.39, 0.14, "porcelain", 12, r_top=0.18, smooth_sides=True)
-        g_f.cylinder(st_u1 - 0.44, tcv, z0 + 0.395, z0 + 0.425, 0.185, "porcelain", 12, smooth_sides=True)
-    g_f.box(st_u0 - 0.005, st_u0 + 0.045, v1 - 0.25 - n_stalls * 1.05 - 0.02, v1 - 0.23, z0 + 2.104, z0 + 2.144, "chrome")
-    add_ceiling_light(g_f, f"LT_{tag}", 0.5*(u0+u1), 0.5*(v0+v1), zc, power=160.0, kind="troffer", size=(0.65, 0.40))
+        g_f.cylinder(st_u1 - 0.42, tcv, z0 + 0.018, z0 + 0.39, 0.145, "porcelain", 24, r_top=0.19, smooth_sides=True)
+        g_f.torus_ring(st_u1 - 0.42, tcv, z0 + 0.405, 0.165, 0.024, "porcelain", n_maj=24, n_min=10)
+        g_f.box(st_u1 - 0.30, st_u1 - 0.04, tcv - 0.12, tcv + 0.12, z0 + 0.34, z0 + 0.41, "porcelain")
+        # Sloan brushed-chrome vertical flushometer valve & handle
+        g_f.cylinder(st_u1 - 0.16, tcv, z0 + 0.415, z0 + 0.88, 0.020, "chrome", 12, smooth_sides=True)
+        g_f.cylinder(st_u1 - 0.16, tcv, z0 + 0.78, z0 + 0.88, 0.038, "chrome", 12, smooth_sides=True)
+        g_f.cyl_axis((st_u1 - 0.16, tcv, z0 + 0.83), (st_u1 - 0.035, tcv, z0 + 0.83), 0.016, "chrome", 8)
+        g_f.cyl_axis((st_u1 - 0.16, tcv, z0 + 0.82), (st_u1 - 0.16, tcv + 0.13, z0 + 0.82), 0.010, "chrome", 8)
+        # Commercial stainless ADA grab bars (38mm tubes on wall escutcheon flanges) + chrome TP dispenser
+        g_f.cyl_axis((st_u1 - 0.075, tcv - 0.38, z0 + 0.90), (st_u1 - 0.075, tcv + 0.38, z0 + 0.90), 0.019, "stainless", 10)
+        for dy_g in (-0.36, +0.36):
+            g_f.cyl_axis((st_u1 - 0.075, tcv + dy_g, z0 + 0.90), (st_u1 - 0.005, tcv + dy_g, z0 + 0.90), 0.018, "stainless", 8)
+        g_f.cyl_axis((st_u1 - 0.95, sv0 + 0.085, z0 + 0.90), (st_u1 - 0.12, sv0 + 0.085, z0 + 0.90), 0.019, "stainless", 10)
+        for dx_g in (-0.93, -0.14):
+            g_f.cyl_axis((st_u1 + dx_g, sv0 + 0.085, z0 + 0.90), (st_u1 + dx_g, sv0 + 0.038, z0 + 0.90), 0.018, "stainless", 8)
+        g_f.box(st_u1 - 0.65, st_u1 - 0.40, sv0 + 0.040, sv0 + 0.12, z0 + 0.56, z0 + 0.72, "stainless")  # TP dispenser
+    g_f.box(st_u0 - 0.005, st_u0 + 0.045, v_top_st - n_stalls * 1.12 - 0.02, v_top_st + 0.02, z0 + 2.104, z0 + 2.144, "chrome")
+    add_ceiling_light(g_f, f"LT_{tag}a", 0.5*(u0+u1) - 0.35, v0 + 1.45, zc, power=135.0, kind="troffer", size=(0.65, 0.40))
+    add_ceiling_light(g_f, f"LT_{tag}b", 0.5*(u0+u1) - 0.35, v1 - 1.45, zc, power=135.0, kind="troffer", size=(0.65, 0.40))
 
 
 def add_stocked_bookcase(g: MeshBuilder, axis: str, wall_pos: float, out_dir: int, s0: float, s1: float, z0: float, h: float = 2.05):
-    """Walnut institutional academic bookcase stocked with veterinary textbooks & binders (0 SAT, 0 floating!)."""
+    """Walnut institutional academic bookcase stocked w/ varied-height muted veterinary textbooks & binders (0 SAT, 0 floating!)."""
     d = 0.34
     def bx(sa, sb, da, db, za, zb, mk):
         if axis == "U":
@@ -2022,30 +2478,86 @@ def add_stocked_bookcase(g: MeshBuilder, axis: str, wall_pos: float, out_dir: in
             ua = wall_pos + (da if out_dir > 0 else -db)
             ub = wall_pos + (db if out_dir > 0 else -da)
             g.box(ua, ub, sa, sb, za, zb, mk)
-    bx(s0, s1, 0.008, d, z0 + 0.006, z0 + 0.07, "walnut_dark")
+    bx(s0, s1, 0.008, d, z0 + 0.008, z0 + 0.07, "walnut_dark")
     bx(s0, s0 + 0.04, 0.008, d, z0 + 0.074, z0 + h, "walnut_dark")
     bx(s1 - 0.04, s1, 0.008, d, z0 + 0.074, z0 + h, "walnut_dark")
     bx(s0 + 0.044, s1 - 0.044, 0.008, 0.032, z0 + 0.074, z0 + h, "walnut_dark")
-    bcols = ("book_navy", "book_crimson", "book_gold", "book_green")
+    bcols = ("book_navy", "book_charcoal", "book_gold", "book_crimson", "book_green")
+    rng_b = random.Random(int((s0 + s1 + wall_pos) * 1000))
     for si, sh_z in enumerate((0.46, 0.88, 1.30, 1.72, h - 0.036)):
         bx(s0 + 0.044, s1 - 0.044, 0.036, d, z0 + sh_z, z0 + sh_z + 0.032, "walnut_dark")
         if sh_z < h - 0.15:
-            n_b = max(4, int((s1 - s0 - 0.14) / 0.11))
-            for bi in range(n_b):
-                bs = s0 + 0.08 + bi * ((s1 - s0 - 0.22) / max(1, n_b - 1))
-                bx(bs, bs + 0.052, 0.06, d - 0.06, z0 + sh_z + 0.036, z0 + sh_z + 0.26 + 0.04*(bi % 2), bcols[(bi + si) % 4])
+            cur = s0 + 0.06
+            while cur < s1 - 0.11:
+                if rng_b.random() < 0.12:
+                    cur += 0.09  # realistic breathing gap between clusters!
+                    continue
+                bw = rng_b.uniform(0.028, 0.056)
+                bh = rng_b.uniform(0.21, 0.33)
+                bd = rng_b.uniform(0.18, 0.25)
+                bx(cur, min(s1 - 0.05, cur + bw), 0.05, 0.05 + bd, z0 + sh_z + 0.036, z0 + sh_z + 0.036 + bh, rng_b.choice(bcols))
+                cur += bw + 0.006
+
+
+def add_faculty_office(g_f: MeshBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, zc: float,
+                       tag: str, bookcase_wall: str = "E", art_mat: str = "mat_anatomy", rug_u_off: float = 0.0,
+                       door_cuts: dict[str, list[tuple[float, float]]] | None = None):
+    """Fully furnished Purdue CPB faculty office (desk w/ pedestal + monitor + keyboard + brass lamp, 5-star executive swivel chair,
+       2 beveled guest armchairs, woven rug, muted academic bookcase, 2-drawer filing cabinet, baseboards, art & ceiling fixture — R01-F06!)."""
+    um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+    g_f.box(u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, z0 + 0.006, z0 + 0.014, "oak_floor")
+    add_room_baseboard(g_f, u0, u1, v0, v1, z0 + 0.006, h=0.13, mat="trim_oak", cuts=door_cuts)
+    # Woven neutral area rug centered under desk & guest seating
+    rw_u = min(1.55, 0.34 * (u1 - u0)); rw_v = min(1.55, 0.34 * (v1 - v0))
+    g_f.box(um + rug_u_off - rw_u, um + rug_u_off + rw_u, vm - rw_v, vm + rw_v, z0 + 0.016, z0 + 0.024, "rug_neutral")
+    # Executive walnut desk w/ side drawer pedestal & modesty panel
+    du0, du1, dv0, dv1 = um - 0.90, um + 0.90, vm - 0.25, vm + 0.55
+    g_f.box(du0, du1, dv0, dv1, z0 + 0.72, z0 + 0.765, "walnut_dark")
+    g_f.box(du0 + 0.04, du0 + 0.46, dv0 + 0.04, dv1 - 0.04, z0 + 0.026, z0 + 0.716, "walnut_dark")  # drawer pedestal
+    for dz_d in (0.14, 0.34, 0.54):
+        g_f.box(du0 + 0.08, du0 + 0.42, dv1 - 0.036, dv1 - 0.024, z0 + dz_d, z0 + dz_d + 0.16, "trim_oak")
+        g_f.box(du0 + 0.20, du0 + 0.30, dv1 - 0.022, dv1 - 0.008, z0 + dz_d + 0.07, z0 + dz_d + 0.095, "chrome")
+    g_f.box(du1 - 0.09, du1 - 0.04, dv0 + 0.04, dv1 - 0.04, z0 + 0.026, z0 + 0.716, "walnut_dark")
+    g_f.box(du0 + 0.464, du1 - 0.094, dv0 + 0.04, dv0 + 0.08, z0 + 0.16, z0 + 0.716, "walnut_dark")  # modesty panel
+    # Desktop widescreen monitor + keyboard + mouse + brass banker/desk lamp!
+    g_f.cylinder(um, vm + 0.05, z0 + 0.768, z0 + 0.87, 0.022, "iron_black", 8)
+    g_f.box(um - 0.28, um + 0.28, vm + 0.03, vm + 0.06, z0 + 0.874, z0 + 1.18, "screen_dark")
+    g_f.box(um - 0.20, um + 0.14, vm + 0.24, vm + 0.38, z0 + 0.768, z0 + 0.786, "iron_black")  # keyboard
+    g_f.box(um + 0.20, um + 0.27, vm + 0.27, vm + 0.36, z0 + 0.768, z0 + 0.788, "iron_black")  # mouse
+    g_f.cylinder(du1 - 0.22, dv0 + 0.18, z0 + 0.768, z0 + 0.79, 0.075, "brass_gold", 12)
+    g_f.cylinder(du1 - 0.22, dv0 + 0.18, z0 + 0.792, z0 + 1.08, 0.012, "brass_gold", 8)
+    g_f.cylinder(du1 - 0.22, dv0 + 0.18, z0 + 1.04, z0 + 1.16, 0.11, "lamp_warm", 14, r_top=0.075, smooth_sides=True)
+    # 5-star executive swivel chair behind desk + 2 beveled guest armchairs in front!
+    add_swivel_chair(g_f, um, dv1 + 0.42, z0 + 0.024, facing="S", seat_mat="leather_charcoal", arms=True)
+    if (v1 - v0) > 4.8:
+        add_lounge_armchair(g_f, um - 0.62, dv0 - 0.78, z0 + 0.024, facing="N", fabric="uphol_navy")
+        add_lounge_armchair(g_f, um + 0.62, dv0 - 0.78, z0 + 0.024, facing="N", fabric="uphol_gold")
+    else:
+        add_bevel_chair(g_f, um - 0.45, dv0 - 0.55, z0 + 0.024, facing="N", seat_mat="uphol_navy")
+        add_bevel_chair(g_f, um + 0.45, dv0 - 0.55, z0 + 0.024, facing="N", seat_mat="uphol_navy")
+    # Stocked muted-spine walnut bookcase + 2-drawer lateral filing cabinet + framed veterinary chart!
+    if bookcase_wall == "E":
+        add_stocked_bookcase(g_f, "V", u1 - 0.02, -1, max(v0 + 0.40, vm - 0.80), min(v1 - 0.40, vm + 1.40), z0 + 0.016)
+        g_f.box(u1 - 0.50, u1 - 0.03, v0 + 0.35, v0 + 1.15, z0 + 0.016, z0 + 0.76, "lab_enamel")
+        g_f.box(u1 - 0.52, u1 - 0.504, v0 + 0.42, v0 + 1.08, z0 + 0.54, z0 + 0.57, "chrome")
+        g_f.add_sign_panel("W", u1 - 0.01, max(v0 + 1.15, vm - 1.60), z0 + 1.85, 1.35, 0.88, art_mat, frame_mat="walnut_dark", bezel=0.025)
+    else:
+        add_stocked_bookcase(g_f, "V", u0 + 0.02, +1, max(v0 + 0.40, vm - 0.80), min(v1 - 0.40, vm + 1.40), z0 + 0.016)
+        g_f.box(u0 + 0.03, u0 + 0.50, v0 + 0.35, v0 + 1.15, z0 + 0.016, z0 + 0.76, "lab_enamel")
+        g_f.box(u0 + 0.504, u0 + 0.52, v0 + 0.42, v0 + 1.08, z0 + 0.54, z0 + 0.57, "chrome")
+        g_f.add_sign_panel("E", u0 + 0.01, max(v0 + 1.15, vm - 1.60), z0 + 1.85, 1.35, 0.88, art_mat, frame_mat="walnut_dark", bezel=0.025)
+    add_ceiling_light(g_f, f"LT_{tag}", um, vm, zc, power=185.0, kind="drum", size=(0.60, 0.60))
 
 
 def add_m1_slab(g_s: MeshBuilder, z0: float, z1: float, top_mat: str, bot_mat: str, cut_stairs: bool = True):
-    """M1 horizontal floor/ceiling slab cleanly cut around West Stair 1S01 (-15.30..-11.60, -1.96..+1.96)
-       and East Stair 1S02 (+11.60..+16.10, -1.96..+1.96) with finished oak/plaster fascia rims (0 SAT!)."""
-    ua, ub = U_M1_W + T_EXT + 0.004, U_M1_E - T_EXT - 0.004
-    va, vb = V_M1_S + T_EXT + 0.004, V_M1_N - T_EXT - 0.004
-    fm = {"U": top_mat, "D": bot_mat, "W": None, "E": None, "S": None, "N": None}
+    """Watertight closed manifold M1 floor/ceiling slab cut cleanly around 1S01 (-16.12..-12.60) & 1S02 (+12.60..+16.12) (0 non-manifold edges!)."""
+    ua, ub = U_M1_W + T_EXT + 0.008, U_M1_E - T_EXT - 0.008
+    va, vb = V_M1_S + T_EXT + 0.008, V_M1_N - T_EXT - 0.008
+    fm = {"U": top_mat, "D": bot_mat, "W": "wall_plaster", "E": "wall_plaster", "S": "wall_plaster", "N": "wall_plaster"}
     if not cut_stairs:
         g_s.box(ua, ub, va, vb, z0, z1, "wall_plaster", fm)
         return
-    holes = [(-16.12, -11.60, -1.96, +1.96), (+11.60, +16.12, -1.96, +1.96)]
+    holes = [(-16.12, -12.60, -1.96, +1.96), (+12.60, +16.12, -1.96, +1.96)]
     us = sorted({ua, ub} | {c for h in holes for c in (h[0], h[1]) if ua < c < ub})
     vs = sorted({va, vb} | {c for h in holes for c in (h[2], h[3]) if va < c < vb})
     for iu in range(len(us) - 1):
