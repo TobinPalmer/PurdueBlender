@@ -1,0 +1,155 @@
+{
+  "building_id": "massing_house_301841251_8a9a05b",
+  "sources": [
+    {
+      "file": "purdue_gis_fid791.json",
+      "sha256": "06e4b8c5b85ff5dd1b9f4d2ead89e042d994cdaf4f6d76e30dd2707a2f0a284a",
+      "bytes": 15360,
+      "source": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D%27SOA%27&outFields=*&returnGeometry=true&outSR=4326&f=pjson"
+    },
+    {
+      "file": "acacia_fid791_frame.json",
+      "sha256": "1ef3ee29917deb780c2d5e4f2aa1bec7efa8b31c5e8d95d74afef1424cd86116",
+      "bytes": 1096,
+      "source": "derived from Purdue GIS FID 791"
+    },
+    {
+      "file": "esri_z19_acacia_aerial.jpg",
+      "sha256": "c117ca47d191d08b36989e2609228dc8984897dffc58b535dc5ecb639378638e",
+      "bytes": 231432,
+      "source": "Esri World_Imagery z=19"
+    },
+    {
+      "file": "esri_z20_acacia_aerial.jpg",
+      "sha256": "bfd652e4eef78b95bb01682e3c9c16362d7c1b0f49c28873b777ce4b8434926e",
+      "bytes": 159395,
+      "source": "Esri World_Imagery z=20"
+    },
+    {
+      "file": "gis_footprint_overlay_z20.jpg",
+      "sha256": "95dc8aba7f2ddbbed98f5460c55fcd2dc50a0cc977624a13919519dcf21b7ee5",
+      "bytes": 163725,
+      "source": "Esri z20 + FID 791 overlay"
+    },
+    {
+      "file": "in2018_29951885_12_ndhm.tif",
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b",
+      "bytes": 3646344,
+      "source": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif"
+    },
+    {
+      "file": "lidar_ndhm_heights.json",
+      "sha256": "12567c6a194649c801403a34fc1decd44b0b167bdd5993ab5186da36f747a513",
+      "bytes": 128,
+      "source": "2018 5ft NDHM over FID 791"
+    },
+    {
+      "file": "ndhm_acacia_heatmap.png",
+      "sha256": "b9d3b4362caca0ff4a80bf3eba1b73074dbb3dbdb346674e12d2e7789f7ac29a",
+      "bytes": 4712,
+      "source": "2018 5ft NDHM heatmap"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2,
+      "source": "Google GeoPhotoService"
+    },
+    {
+      "file": "acacia_front_porch.jpg",
+      "sha256": "3e5db7d252aa14906bb3e972d5e7466f6b7be60ae7ba359f8300db13117fee3b",
+      "bytes": 377496,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_front_porch.jpg)"
+    },
+    {
+      "file": "acacia_plan_gallery_1.jpeg",
+      "sha256": "37fddf8fb8e28b31b4286518923a8da5f8256b3cad675987bf862417d782a01e",
+      "bytes": 154519,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_plan_gallery_1.jpeg)"
+    },
+    {
+      "file": "acacia_plan_gallery_2.jpeg",
+      "sha256": "bec86e4cd3541702de2c048f69e4acb60338bb142595e7c34e0b2f2f8c810a8b",
+      "bytes": 238720,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_plan_gallery_2.jpeg)"
+    },
+    {
+      "file": "acacia_plan_gallery_3.jpeg",
+      "sha256": "8dacb77953e2fc86f7b15ebf66c34c175b6f6106553a86baa868218019acd0b2",
+      "bytes": 200060,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_plan_gallery_3.jpeg)"
+    },
+    {
+      "file": "acacia_plan_gallery_4.jpeg",
+      "sha256": "c3ea9d84700b383d545d1d7f8a10a35fa1abc667ea64bc2a17fdcc395c43dcc8",
+      "bytes": 210893,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_plan_gallery_4.jpeg)"
+    },
+    {
+      "file": "acacia_plan_gallery_5.jpeg",
+      "sha256": "e2ebb4d73b8458c17a23030974a4abada5831cd229c47038e0ded2b1d2d766f4",
+      "bytes": 212527,
+      "source": "Purdue Acacia Chapter / Renew Acacia (acacia_plan_gallery_5.jpeg)"
+    },
+    {
+      "file": "sv_01_se_alley_wide.jpg",
+      "sha256": "9c3f353ab49962d5a7956c81798b9075f2a04b2983fcf9cb3199641059a36bec",
+      "bytes": 146400,
+      "source": "GSV panoid=fa5sBnYZeFUY7Q2FiS8F5g yaw=328.7 fov=78"
+    },
+    {
+      "file": "sv_01_se_alley_zoom.jpg",
+      "sha256": "9aaba1f0ef7a717bd95dfc6f165d5035539b7419fa6c57bda653f655f95016cd",
+      "bytes": 133780,
+      "source": "GSV panoid=fa5sBnYZeFUY7Q2FiS8F5g yaw=328.7 fov=42"
+    },
+    {
+      "file": "sv_02_south_6th_wide.jpg",
+      "sha256": "3b47fa922e23acef1c49aa131b9d3bd74ede4f35df7df52257f1f9ac78d97a88",
+      "bytes": 137312,
+      "source": "GSV panoid=4P5CVDD7l_zb-l-OTXFusg yaw=351.8 fov=78"
+    },
+    {
+      "file": "sv_02_south_6th_zoom.jpg",
+      "sha256": "6d67dff9f1cedcbead18b5c6c9360f71f84a581c1fb216c3f26f2ab353ebaf31",
+      "bytes": 121730,
+      "source": "GSV panoid=4P5CVDD7l_zb-l-OTXFusg yaw=351.8 fov=42"
+    },
+    {
+      "file": "sv_03_waldron_nw_wide.jpg",
+      "sha256": "66558c561193e37a2631cb681638776afe9a148a92d5e2f91db27347cb5cd668",
+      "bytes": 141359,
+      "source": "GSV panoid=gpPdTk8Gg-eM-V3wUgWSiQ yaw=100.9 fov=78"
+    },
+    {
+      "file": "sv_03_waldron_nw_zoom.jpg",
+      "sha256": "959b430556e18048d9c1be0a889bb1711e8c87b3cbbdd27bdc8bf634feb6a92b",
+      "bytes": 120179,
+      "source": "GSV panoid=gpPdTk8Gg-eM-V3wUgWSiQ yaw=100.9 fov=42"
+    },
+    {
+      "file": "sv_04_waldron_sw_wide.jpg",
+      "sha256": "68978b50d42d496f85c83a9e941373e48c73122cbde4adb1ca72ab197d745eb2",
+      "bytes": 194138,
+      "source": "GSV panoid=plVHiyS9NJOEoC86XOjF4g yaw=64.2 fov=60"
+    },
+    {
+      "file": "sv_04_waldron_sw_zoom.jpg",
+      "sha256": "95063e965695981f4380c3f312e95948a2e16f6967819792310430043bfaf72e",
+      "bytes": 178869,
+      "source": "GSV panoid=plVHiyS9NJOEoC86XOjF4g yaw=64.2 fov=42"
+    },
+    {
+      "file": "sv_05_waldron_west_wide.jpg",
+      "sha256": "4636fab3fe1c797c289d1fec4649df6c0ada2562c861dbd75a17dd9cfee5b47e",
+      "bytes": 127997,
+      "source": "GSV panoid=Ng1Gvkbs1omlHxjnvA71LA yaw=97.8 fov=78"
+    },
+    {
+      "file": "sv_05_waldron_west_zoom.jpg",
+      "sha256": "adbbcc76701cf1c6ac78e1f4f1e2f4c1e4a0f08d697361c90a48d4e0ef320a0e",
+      "bytes": 126759,
+      "source": "GSV panoid=Ng1Gvkbs1omlHxjnvA71LA yaw=97.8 fov=42"
+    }
+  ]
+}

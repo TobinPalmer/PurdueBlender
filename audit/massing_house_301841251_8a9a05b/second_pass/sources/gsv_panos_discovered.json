@@ -1,0 +1,57 @@
+[
+  {
+    "panoid": "Ng1Gvkbs1omlHxjnvA71LA",
+    "lat": 40.43066102144775,
+    "lon": -86.91797673932676,
+    "date": "2009-06",
+    "lx": -36.98,
+    "ly": -0.93,
+    "dist_m": 37.3,
+    "yaw": 97.8,
+    "tag": "waldron_west"
+  },
+  {
+    "panoid": "gpPdTk8Gg-eM-V3wUgWSiQ",
+    "lat": 40.43075069039258,
+    "lon": -86.91797253416979,
+    "date": "2019-08",
+    "lx": -36.63,
+    "ly": 9.03,
+    "dist_m": 37.3,
+    "yaw": 100.9,
+    "tag": "waldron_nw"
+  },
+  {
+    "panoid": "plVHiyS9NJOEoC86XOjF4g",
+    "lat": 40.43036962176287,
+    "lon": -86.91798843730695,
+    "date": "2019-08",
+    "lx": -37.98,
+    "ly": -33.28,
+    "dist_m": 44.4,
+    "yaw": 64.2,
+    "tag": "waldron_sw"
+  },
+  {
+    "panoid": "4P5CVDD7l_zb-l-OTXFusg",
+    "lat": 40.43024025353357,
+    "lon": -86.91745460894369,
+    "date": "2019-08",
+    "lx": 7.3,
+    "ly": -47.65,
+    "dist_m": 30.0,
+    "yaw": 351.8,
+    "tag": "south_6th"
+  },
+  {
+    "panoid": "fa5sBnYZeFUY7Q2FiS8F5g",
+    "lat": 40.43035971405181,
+    "lon": -86.91732355937071,
+    "date": "2017-08",
+    "lx": 18.41,
+    "ly": -34.38,
+    "dist_m": 23.9,
+    "yaw": 328.7,
+    "tag": "se_alley"
+  }
+]
