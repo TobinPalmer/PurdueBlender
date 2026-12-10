@@ -245,7 +245,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841608_d56a4c4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841608_d56a4c4/) |
 | 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | [9.7/10 ext · 6.8/10 int (r01)](audit/chi_psi/second_pass/review_r01/result.json) |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | **[10.0/10 (r02)](audit/massing_crosswalk_commons_7c01ecd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_crosswalk_commons_7c01ecd/) |
-| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | In progress |
+| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | [7.7/10 ext · 4.8/10 int (r01)](audit/massing_fairway_cooperative_2101b77/second_pass/review_r01/result.json) |
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | **[10.0/10 (r02)](audit/northwest_chiller_plant/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/northwest_chiller_plant/) |
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | In progress |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841603_654031c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841603_654031c/) |
