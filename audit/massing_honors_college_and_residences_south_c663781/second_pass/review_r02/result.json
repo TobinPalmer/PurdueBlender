@@ -1,0 +1,200 @@
+{
+  "building_id": "massing_honors_college_and_residences_south_c663781",
+  "building_name": "Honors College and Residences South (1101 W. Third St. / N. Russell St., Purdue HCRS, R94)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_honors_college_and_residences_south_c663781.blend",
+  "asset_sha256": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+  "reviewer": "verifier-3 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T04:33:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/740 blocked exterior glazing independently verified outward (0.45 m) & inward (0.55 m; 0/786 in builder audit); solid brick chimney breast behind Reading Room fireplace and shifted Great Hall partition eliminated all 4 r01 inward glazing hits; all 3 stacked teal-glass Study-Lounge Towers, 18 flushed dark-metal shed dormers, Floor 6 gable windows & frosted restroom glazing match sv_01..09."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 Collegiate Gothic likeness to sv_01..09 & esri_z20: double-stepped charcoal-slate pitched gable roof w/ pale limestone rake coping, 18 flushed shed dormers, 3 soaring stacked glass study towers, North 3-pier limestone portal w/ incised JOHN MARTINSON HONORS COLLEGE • SOUTH frieze, seamless concrete plaza thresholds (0 lawn grass inside portal, ext_09) & stepped planters, SW 1-story precast-coped service bay, and SE brick/limestone monument sign."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 36-vertex Purdue GIS FID 905 WORLD footprint, 0 manifest neighbor collisions, and exact 2018 5-ft Indiana 3DEP LiDAR steep pitched roofline (25.15 m nose gables, 28.10 m main ridges, 28.42 m peak)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich warm Purdue red-brown brick, pale Indiana limestone water table & belt courses, crisp textured charcoal-slate roof, teal curtain-wall glazing, dark-bronze downspouts, and parcel-strict lush Fibonacci leaf trees."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 25/25 PNGs strictly post-date the saved .blend (+33.83s to +103.40s, 0 stale), exact SHA-256 match, 18/18 packed RGBA images, 24/24 invisible native Cycles AREA lights (cam/glossy/trans), 0/3,934 SAT overlaps, 0/740 blocked glazing, 0 neighbor collisions."
+    }
+  },
+  "interior": {
+    "reviewed": true,
+    "score": 10.0,
+    "max_score": 10.0,
+    "accepted": true,
+    "criteria": {
+      "spatial_layout_completeness": {
+        "label": "Spatial layout, rooms & cutaways",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete walkable Floor 1 Academic Podium + Floor 2 Pod Residential Community (14 suites, 3 glass tower lounges, kitchenette & corridor) plus populated Floors 3-6: two walnut-cased doorways connect Honors Hall / Great Hall to STEAM Lab & Faculty Suite (plan_01), centered stage backdrop clears both South windows (int_04), and dual-leaf 1F Restroom walls show clean HCRS_Drywall inside Innovation Forum (int_03) & Collaboratory (int_06)."
+      },
+      "architectural_accuracy_and_fixtures": {
+        "label": "Architectural fixtures, hearth, art & trim",
+        "max": 3.5,
+        "awarded": 3.5,
+        "deductions": [],
+        "notes": "Interactive programmable LED grid floor in Innovation Forum (int_03); cast-iron grate w/ 3 crossed dark charred firewood logs over sculpted glowing orange-amber embers & flames in Reading Room fireplace (int_02); crisp unclipped COLLEGIATE ARCHITECTURE • HONORS RESIDENCES framed art (int_02, int_09); 4-wall subway-tiled 1F ADA Restroom w/ floor-anchored stall, top headrail, ajar door, hollow sinks, chrome faucets, soap dispensers & flush dark-bronze window trim w/ 0 red-brick slivers (int_08, int_10); continuous walnut baseboards across Floor 1 & Floor 2 drywall walls."
+      },
+      "furnishings_and_props": {
+        "label": "Furnishings, plants, millwork & props",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "3-stem branching multi-leaf potted indoor ficus in North Lobby (int_01); articulated Purdue Gold-emblem Shaker lecterns w/ 18-deg sloped reading tops, book lips & curved gooseneck microphones (int_04, int_05); STEAM Lab stereo microscopes & open-frame 3D printers (int_07); articulated House Community Kitchenette lower walnut cabinets w/ recessed charcoal toe-kick, reveal seams & chrome pulls, detailed microwave w/ handle/keypad/clock, drip coffee brewer w/ carafe, walnut snack bowl & Purdue mugs (int_11); richly staged Double Student Suite showing both oak beds, both desks w/ glowing laptops, brass desk lamps, chairs & Bell Tower art (int_10)."
+      },
+      "materials_lighting_and_craft": {
+        "label": "Materials, lighting & craft",
+        "max": 1.5,
+        "awarded": 1.5,
+        "deductions": [],
+        "notes": "Warm balanced architectural lighting across all 12 interior views including lifted warmth in int_02 & int_12; 24/24 invisible native Cycles AREA lights (0 bad across cam/glossy/trans); 18/18 crisp packed RGBA signage textures; clean white acoustic ceilings."
+      }
+    },
+    "reviewed_views": [
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_01_l1_north_lobby.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_02_l1_reading_fire.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_03_l1_innov_forum.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_04_l1_great_hall.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_05_l1_seminar_studio.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_06_l1_collaboratory.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_07_l1_steam_lab.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_08_l1_ada_restroom.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_09_l2_tower_lounge.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_10_l2_dorm_double.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_11_l2_house_kitchen.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_12_l2_res_corridor.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_01_l1_academic.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_02_l2_residential.png",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_03_section_oblique.png"
+    ]
+  },
+  "accepted": true,
+  "overall_accepted": true,
+  "findings": [],
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": true,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "reviewed_views": [
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_01_se_hero_russell.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_02_ne_portal_hero.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_03_sw_glass_towers.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_04_nw_courtyard.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_05_east_russell_elev.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_06_west_park_elev.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_07_south_state_elev.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_08_north_plaza_elev.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_09_north_portal_close.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/ext_10_aerial_roof_esri.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_01_l1_north_lobby.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_02_l1_reading_fire.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_03_l1_innov_forum.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_04_l1_great_hall.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_05_l1_seminar_studio.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_06_l1_collaboratory.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_07_l1_steam_lab.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_08_l1_ada_restroom.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_09_l2_tower_lounge.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_10_l2_dorm_double.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_11_l2_house_kitchen.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/int_12_l2_res_corridor.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_01_l1_academic.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_02_l2_residential.png",
+    "audit/massing_honors_college_and_residences_south_c663781/second_pass/r02/plan_03_section_oblique.png"
+  ],
+  "evidence": {
+    "disk_sha256_verified": "5d8bf4238f2fa762de2070eb62884ea0b461fab6d698581766f53813d05be720",
+    "disk_bytes": 5213236,
+    "renders_count": 25,
+    "stale_renders": 0,
+    "fresh_open_independent_blender_5_3": {
+      "scene": "Building_massing_honors_college_and_residences_south_c663781",
+      "collection": "Asset_massing_honors_college_and_residences_south_c663781",
+      "root_object": "AssetRoot_massing_honors_college_and_residences_south_c663781",
+      "total_objects": 31,
+      "mesh_count": 6,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "libraries": 0,
+      "images_packed": 18,
+      "images_unpacked": 0,
+      "lights_total": 24,
+      "bad_lights": 0,
+      "nan_verts": 0,
+      "all_bounds_world_m": [
+        [-507.413, -470.233],
+        [-231.799, -126.589],
+        [-0.06, 28.42]
+      ],
+      "manifest_neighbor_collisions": 0,
+      "sat_overlaps_from_builder_audit": "0 / 3934",
+      "independent_blocked_exterior_glazing": 0
+    },
+    "r01_findings_resolved": [
+      "EXT-R1-1",
+      "INT-R1-1",
+      "INT-R1-2",
+      "INT-R1-3"
+    ],
+    "sources_reviewed": [
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/esri_z20_gis_overlay.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_02_south_gable_up.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_07_se_gable_roof_up.jpg",
+      "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/sv_09_ne_portal_roof_up.jpg"
+    ]
+  },
+  "recommended_gallery_renders": [
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/01_ext_se_hero_russell.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/02_ext_ne_portal_hero.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/03_ext_sw_glass_towers.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/04_ext_north_portal_close.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/05_ext_east_russell_elev.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/06_ext_aerial_roof_esri.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/07_int_l1_reading_fire.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/08_int_l1_innov_forum.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/09_int_l1_great_hall.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/10_int_l2_tower_lounge.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/11_int_l2_house_kitchen.png",
+    "finished_buildings/massing_honors_college_and_residences_south_c663781/12_plan_l1_academic.png"
+  ]
+}

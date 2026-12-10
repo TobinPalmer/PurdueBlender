@@ -363,11 +363,20 @@ def build_int_l1(coll, root_obj, mats):
     mb_f.add_cyl_z(-6.40, +6.40, zf + 1.244, zf + 1.268, 0.17, mats["stainless"], segs=18)
     mb_f.add_cyl_z(-6.40, +6.40, zf + 1.272, zf + 1.31, 0.025, mats["iron_black"], segs=10)
     mb_f.add_cyl_z(-6.35, +5.85, zf + 0.944, zf + 1.07, 0.12, mats["brass"], segs=16)
-    # Sculpted Angled Oak Chef Knife Block w/ 4 Dark-Handled Knives + Tall Brushed-Stainless Water Pitcher!
-    mb_f.add_beam((-6.60, +4.04, zf + 1.00), (-6.42, +4.04, zf + 1.18), 0.13, 0.09, mats["oak"])
-    for kv in (+3.99, +4.02, +4.06, +4.09):
-        mb_f.add_beam((-6.37, kv, zf + 1.23), (-6.30, kv, zf + 1.30), 0.016, 0.020, mats["iron_black"])
-    mb_f.add_cyl_z(-6.18, +3.84, zf + 0.944, zf + 1.22, 0.075, mats["chrome"], segs=16, r_top=0.056)
+    # Flat-Bottomed Welded Slanted Oak Chef Knife Block seated flush on stainless island + 4 Knives & Pitcher!
+    zb, zt = zf + 0.942, zf + 1.15
+    u0b, u1b, u0t, u1t = -6.62, -6.48, -6.50, -6.36
+    v0k, v1k = +3.97, +4.11
+    vs_k = [mb_f._v(p) for p in [
+        (u0b, v0k, zb), (u1b, v0k, zb), (u1b, v1k, zb), (u0b, v1k, zb),
+        (u0t, v0k, zt), (u1t, v0k, zt), (u1t, v1k, zt), (u0t, v1k, zt),
+    ]]
+    mi_k = mb_f.mat_idx(mats["oak"])
+    for idxs in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (3, 0, 4, 7)):
+        mb_f.bm.faces.new([vs_k[i] for i in idxs]).material_index = mi_k
+    for kv in (+3.995, +4.025, +4.055, +4.085):
+        mb_f.add_beam((-6.42, kv, zt + 0.018), (-6.35, kv, zt + 0.095), 0.016, 0.020, mats["iron_black"])
+    mb_f.add_cyl_z(-6.18, +3.84, zf + 0.941, zf + 1.22, 0.075, mats["chrome"], segs=16, r_top=0.056)
     mb_f.add_box(-6.095, -6.05, +3.83, +3.85, zf + 1.02, zf + 1.18, mats["chrome"])  # Pitcher handle!
     for ku in (-8.0, -4.6):
         for kv in (+2.5, +7.5):

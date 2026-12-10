@@ -1,0 +1,65 @@
+{
+  "asset_id": "massing_house_301841254_29ab02d",
+  "blend_path": "modular\\buildings\\massing_house_301841254_29ab02d.blend",
+  "blend_bytes": 1504831,
+  "blend_sha256": "355448b0e481d7e0ca3fb4788027194930f6f3b1ee1d864539f696316c6d74bb",
+  "blend_mtime": 1796876968.338037,
+  "scene": "Building_massing_house_301841254_29ab02d",
+  "collection": "Asset_massing_house_301841254_29ab02d",
+  "root": "AssetRoot_massing_house_301841254_29ab02d",
+  "mesh_count": 10,
+  "total_verts": 33273,
+  "total_faces": 19049,
+  "light_count": 16,
+  "packed_images": 19,
+  "shell_bounds_world_m": {
+    "x": [
+      -298.0263,
+      -276.7425
+    ],
+    "y": [
+      278.4294,
+      301.3501
+    ],
+    "z": [
+      0.0,
+      10.45
+    ]
+  },
+  "full_bounds_world_m": {
+    "x": [
+      -299.4192,
+      -269.4172
+    ],
+    "y": [
+      275.334,
+      306.5171
+    ],
+    "z": [
+      0.0,
+      11.09
+    ]
+  },
+  "neighbor_collisions": [],
+  "sat_components_checked": 2052,
+  "sat_overlaps": 0,
+  "sat_overlap_samples": [],
+  "glazing_panes_checked": 130,
+  "blocked_glazing": 0,
+  "blocked_glazing_samples": [],
+  "bad_lights": [],
+  "unpacked_images": [],
+  "strays": [],
+  "unparented": [],
+  "gates": {
+    "scene_and_collection_ok": true,
+    "bounds_match_gis_fid793_world": true,
+    "zero_neighbor_collisions": true,
+    "lights_all_invisible_area": true,
+    "images_all_packed": true,
+    "zero_leaks": true,
+    "zero_sat_overlaps": true,
+    "zero_blocked_glazing": true
+  },
+  "PASS_ALL": true
+}
