@@ -34,6 +34,7 @@ def _new_tex_mat(
     metallic: float = 0.0,
     bump_strength: float = 0.0,
     emission: float = 0.0,
+    specular: float | None = None,
 ) -> bpy.types.Material:
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -46,6 +47,8 @@ def _new_tex_mat(
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
+    if specular is not None and "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = specular
     if emission > 0.0 and "Emission Strength" in bsdf.inputs:
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
         bsdf.inputs["Emission Strength"].default_value = emission
@@ -104,7 +107,7 @@ def build_materials() -> dict[str, bpy.types.Material]:
         "brick_horizon": _new_tex_mat("HB_Brick", "hb_brick.png", roughness=0.82, bump_strength=0.14),
         "limestone_plinth": _new_tex_mat("HB_Limestone_Plinth", "hb_limestone_plinth.png", roughness=0.78, bump_strength=0.16),
         "fluted_stone": _new_tex_mat("HB_Fluted_Stone", "hb_fluted_stone.png", roughness=0.68, bump_strength=0.12),
-        "shingle_roof": _new_tex_mat("HB_Shingle_Roof", "hb_shingle_roof.png", roughness=0.84, bump_strength=0.18),
+        "shingle_roof": _new_tex_mat("HB_Shingle_Roof", "hb_shingle_roof.png", roughness=0.93, bump_strength=0.28, specular=0.14),
         "travertine_floor": _new_tex_mat("HB_Travertine_Floor", "hb_travertine_floor.png", roughness=0.34, bump_strength=0.04),
         "wood_floor": _new_tex_mat("HB_Wood_Floor", "hb_wood_floor.png", roughness=0.38, bump_strength=0.05),
         "subway_tile": _new_tex_mat("HB_Subway_Tile", "hb_subway_tile.png", roughness=0.28, bump_strength=0.06),
@@ -125,6 +128,7 @@ def build_materials() -> dict[str, bpy.types.Material]:
         "horizon_green": _new_bsdf("HB_Horizon_Green", (0.025, 0.16, 0.095), roughness=0.34, metallic=0.05),
         "sign_charcoal": _new_bsdf("HB_Sign_Charcoal", (0.08, 0.09, 0.09), roughness=0.42, metallic=0.20),
         "stainless_brushed": _new_bsdf("HB_Stainless", (0.74, 0.76, 0.78), roughness=0.26, metallic=0.88),
+        "stainless_satin": _new_bsdf("HB_Stainless_Satin", (0.48, 0.51, 0.54), roughness=0.28, metallic=0.90),
         "vault_steel": _new_bsdf("HB_Vault_Steel", (0.58, 0.61, 0.64), roughness=0.22, metallic=0.94),
         "chrome_metal": _new_bsdf("HB_Chrome", (0.86, 0.88, 0.90), roughness=0.14, metallic=0.96),
         "brass_metal": _new_bsdf("HB_Brass", (0.72, 0.54, 0.22), roughness=0.26, metallic=0.88),

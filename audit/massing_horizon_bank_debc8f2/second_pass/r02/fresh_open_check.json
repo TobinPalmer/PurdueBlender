@@ -1,0 +1,83 @@
+{
+  "asset_id": "massing_horizon_bank_debc8f2",
+  "revision": "r02",
+  "blend_sha256": "cd31f0c8f9ca8c466abcefbcdca3d6d31d377412675c2008731e4131e46e491c",
+  "blend_size_mb": 1.483,
+  "objects": [
+    "AssetRoot_massing_horizon_bank_debc8f2",
+    "HB_Exterior_Glass",
+    "HB_Exterior_Shell",
+    "HB_Exterior_Trim",
+    "HB_Interior_Ceiling",
+    "HB_Interior_Main",
+    "HB_Light_Advisor",
+    "HB_Light_Breakroom",
+    "HB_Light_ConfE",
+    "HB_Light_ConfW",
+    "HB_Light_DrivePod",
+    "HB_Light_LobbyCtr",
+    "HB_Light_LobbyNW",
+    "HB_Light_LobbySW",
+    "HB_Light_Manager",
+    "HB_Light_Restroom",
+    "HB_Light_TellerN",
+    "HB_Light_TellerS",
+    "HB_Light_VaultIn",
+    "HB_Light_VaultView",
+    "HB_Site_Foliage",
+    "HB_Site_Ground"
+  ],
+  "shell_bounds_world": {
+    "x": [
+      -745.831,
+      -721.204
+    ],
+    "y": [
+      2244.622,
+      2268.829
+    ],
+    "z": [
+      -0.14,
+      6.81
+    ]
+  },
+  "images_count": 16,
+  "images_packed": 16,
+  "lights_count": 14,
+  "visible_glossy_lights": 0,
+  "leaked_cameras": [],
+  "leaked_fonts": [],
+  "external_libraries": [],
+  "stray_objects": [],
+  "nan_verts": 0,
+  "glazing": {
+    "panes": 23,
+    "blocked": 0,
+    "details": []
+  },
+  "sat": {
+    "sat_inter_count": 0,
+    "sat_intra_count": 0,
+    "inter_samples": [],
+    "intra_samples": []
+  },
+  "checks": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": true,
+    "height_lidar_ok": true,
+    "all_images_packed": true,
+    "all_lights_camera_invisible": true,
+    "all_lights_glossy_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": true,
+    "sat_zero_inter": true,
+    "sat_zero_intra": true
+  },
+  "PASS_ALL": true
+}

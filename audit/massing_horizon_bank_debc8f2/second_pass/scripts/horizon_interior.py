@@ -33,17 +33,33 @@ def _add_bank_vault_uv(mb: MeshBuilder, z0: float, zc: float) -> None:
     mb.add_box_uv(1.260, 1.32, 8.54, 9.92, z0 + 2.188, z0 + 2.30, "stainless_brushed")
     mb.add_box_uv(1.260, 1.32, 8.54, 8.64, zv0, z0 + 2.178, "stainless_brushed")
     mb.add_box_uv(1.260, 1.32, 9.82, 9.92, zv0, z0 + 2.178, "stainless_brushed")
-    # Swung-open heavy steel vault door
+    # Swung-open heavy steel vault door w/ exposed 4-spoke chrome handwheel on BOTH faces (100% visible in 15_int!)
     ang = 52.0
     rad = math.radians(ang)
     ca, sa = math.cos(rad), math.sin(rad)
     du_c = 1.33 + 0.56 * sa
     dv_c = 9.84 - 0.56 * ca
     mb.add_box_rot_uv(du_c, dv_c, z0 + 0.04, z0 + 2.14, 0.16, 1.12, ang, "stainless_brushed")
-    wu = 1.33 + 0.56 * sa + 0.13 * ca
-    wv = 9.84 - 0.56 * ca + 0.13 * sa
-    mb.add_box_rot_uv(wu, wv, z0 + 1.02, z0 + 1.18, 0.06, 0.34, ang, "chrome_metal")
-    mb.add_box_rot_uv(wu, wv, z0 + 0.94, z0 + 1.26, 0.06, 0.06, ang, "chrome_metal")
+    # Camera-facing SW handwheel + dial escutcheon (-0.125 along door normal -> crisp 3D relief in 15_int!)
+    for side_n in (-1.0, 1.0):
+        wu = du_c + side_n * 0.128 * ca
+        wv = dv_c + side_n * 0.128 * sa
+        # Dark combination dial escutcheon plate above hub
+        du_d = du_c + side_n * 0.095 * ca
+        dv_d = dv_c + side_n * 0.095 * sa
+        mb.add_box_rot_uv(du_d, dv_d, z0 + 1.36, z0 + 1.56, 0.022, 0.20, ang, "sign_charcoal")
+        mb.add_box_rot_uv(du_c + side_n * 0.114 * ca, dv_c + side_n * 0.114 * sa, z0 + 1.42, z0 + 1.50, 0.018, 0.08, ang, "chrome_metal")
+        # Central hub shaft & 4 radial chrome spokes + perimeter wheel rim bars
+        mb.add_box_rot_uv(du_c + side_n * 0.104 * ca, dv_c + side_n * 0.104 * sa, z0 + 1.04, z0 + 1.12, 0.036, 0.08, ang, "brass_metal")
+        mb.add_box_rot_uv(wu, wv, z0 + 1.062, z0 + 1.098, 0.026, 0.40, ang, "chrome_metal")
+        mb.add_box_rot_uv(wu, wv, z0 + 0.880, z0 + 1.280, 0.026, 0.036, ang, "chrome_metal")
+        # Outer wheel rim frame segments cleanly around spoke tips
+        mb.add_box_rot_uv(wu, wv, z0 + 1.288, z0 + 1.320, 0.032, 0.34, ang, "chrome_metal")
+        mb.add_box_rot_uv(wu, wv, z0 + 0.840, z0 + 0.872, 0.032, 0.34, ang, "chrome_metal")
+        for off_t in (-0.215, 0.215):
+            ru = wu - off_t * sa
+            rv = wv + off_t * ca
+            mb.add_box_rot_uv(ru, rv, z0 + 0.880, z0 + 1.280, 0.032, 0.032, ang, "chrome_metal")
     for bz in (0.45, 0.88, 1.32, 1.75):
         bu = 1.33 + 1.16 * sa
         bv = 9.84 - 1.16 * ca
@@ -80,14 +96,14 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
     # =========================================================================
     # 2. PIER-ALIGNED INTERIOR PARTITIONS (ZERO window collisions, ZERO SAT!)
     # =========================================================================
-    # North main partition (v = +6.62): openings into NW Manager Suite, North Hall/Advisor & NE Safe Deposit Viewing!
+    # North main partition (v = +6.62): direct framed walnut doorways into NW Manager Suite, North Loan Advisor Office, North Hall & NE Safe Deposit Viewing!
     add_partition_with_doors_uv(
         mb_int, "v", 6.62, -10.80, 3.14, z0, zc,
-        [(-8.60, -7.20, 2.48), (-4.40, -3.00, 2.48), (1.45, 2.65, 2.48)], "plaster_warm",
+        [(-8.60, -7.20, 2.48), (-6.15, -5.05, 2.48), (-4.35, -3.15, 2.48), (1.45, 2.65, 2.48)], "plaster_warm",
     )
     # North quadrant dividers aligned with solid North brick piers (u = -6.60, -4.52, -2.88, -0.80)!
     add_partition_with_doors_uv(mb_int, "u", -6.60, 6.70, 10.79, z0, zc, [], "plaster_warm")
-    add_partition_with_doors_uv(mb_int, "u", -4.52, 6.70, 10.79, z0, zc, [(7.25, 8.35, 2.45)], "plaster_warm")
+    add_partition_with_doors_uv(mb_int, "u", -4.52, 6.70, 10.79, z0, zc, [], "plaster_warm")
     add_partition_with_doors_uv(mb_int, "u", -2.88, 6.70, 10.79, z0, zc, [(7.25, 8.35, 2.45)], "plaster_warm")
     add_partition_with_doors_uv(mb_int, "u", -0.80, 6.70, 10.79, z0, zc, [], "plaster_warm")
     # South main partition (v = -6.62): wide open archway into SW Conference Room + ADA Restroom door!
@@ -112,13 +128,19 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
     mb_int.add_box_uv(2.070, 2.100, -9.152, -7.848, z_t0, 0.790, "subway_tile")
     mb_int.add_box_uv(2.070, 2.100, -9.152, -7.848, 2.860, z_t1, "subway_tile")
 
-    # Continuous Walnut Baseboards & Crown Moldings throughout Lobby, Suites & Conference Room (>=16mm clear of partitions!)
+    # Segmented Walnut Baseboards (stop cleanly at door jambs) + CONTINUOUS Unbroken Walnut Crown Moldings across ALL doorway headers!
     for u0, u1, v0, v1 in (
-        (-10.78, -8.62, 6.500, 6.530), (-7.18, -4.42, 6.500, 6.530), (-2.98, 1.43, 6.500, 6.530),
+        (-10.78, -8.62, 6.500, 6.530), (-7.18, -6.17, 6.500, 6.530), (-5.03, -4.37, 6.500, 6.530), (-3.13, 1.43, 6.500, 6.530),
         (-10.78, -5.52, -6.530, -6.500), (-3.68, -1.77, -6.530, -6.500), (-0.63, 2.08, -6.530, -6.500),
         (-10.78, -2.23, -10.896, -10.866), (-10.78, -6.68, 10.752, 10.782),
     ):
         mb_int.add_box_uv(u0, u1, v0, v1, z0 + 0.012, z0 + 0.14, "walnut_trim")
+    for u0, u1, v0, v1 in (
+        (-10.78, 3.10, 6.500, 6.530),
+        (-10.78, 2.08, -6.530, -6.500),
+        (-10.78, -2.23, -10.896, -10.866),
+        (-10.78, -6.68, 10.752, 10.782),
+    ):
         mb_int.add_box_uv(u0, u1, v0, v1, zc - 0.08, zc - 0.012, "walnut_trim")
 
     # =========================================================================
@@ -148,7 +170,7 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
     mb_int.add_box_uv(-5.48, -5.22, -3.55, -2.15, z0 + 1.038, z0 + 1.16, "walnut_trim")
     mb_int.add_box_uv(-5.42, -5.28, -3.38, -2.92, z0 + 1.168, z0 + 1.186, "porcelain_white")
 
-    # Articulated Customer Hospitality Coffee & Water Credenza (Shaker doors, brass pulls & smooth 28-seg urns!)
+    # Articulated Customer Hospitality Coffee & Water Credenza (Shaker doors, brass pulls & sculpted 36-seg lidded urns w/ spigots & handles!)
     mb_int.add_box_uv(-5.66, -5.04, 1.98, 3.72, z0 + 0.010, z0 + 0.11, "bronze_frame")
     mb_int.add_box_uv(-5.70, -5.00, 1.95, 3.75, z0 + 0.118, z0 + 0.836, "walnut_trim")
     for sv in (2.38, 3.32):
@@ -156,10 +178,19 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
         mb_int.add_box_uv(-4.992, -4.978, sv - 0.36, sv + 0.36, z0 + 0.20, z0 + 0.76, "oak_cabinet")
         mb_int.add_box_uv(-5.740, -5.726, sv - 0.02, sv + 0.02, z0 + 0.56, z0 + 0.68, "brass_metal")
     mb_int.add_box_uv(-5.76, -4.94, 1.88, 3.82, z0 + 0.844, z0 + 0.89, "quartz_counter")
-    mb_int.add_cyl_uv(-5.35, 2.45, z0 + 0.898, z0 + 1.32, 0.13, 0.12, "stainless_brushed", segs=28)
-    mb_int.add_cyl_uv(-5.35, 3.05, z0 + 0.898, z0 + 1.24, 0.11, 0.10, "stainless_brushed", segs=28)
-    for cv in (3.42, 3.58):
-        mb_int.add_cyl_uv(-5.35, cv, z0 + 0.898, z0 + 1.04, 0.04, 0.045, "porcelain_white", segs=18)
+    for uv_v, r_u, h_u in ((2.45, 0.125, 0.38), (3.05, 0.105, 0.32)):
+        # Stepped black plinth base, smooth 36-seg satin-stainless urn body, domed black lid w/ brass finial, front spigot + drip tray & side handles
+        mb_int.add_cyl_uv(-5.35, uv_v, z0 + 0.898, z0 + 0.946, r_u + 0.014, r_u + 0.008, "sign_charcoal", segs=36)
+        mb_int.add_cyl_uv(-5.35, uv_v, z0 + 0.954, z0 + 0.954 + h_u, r_u, r_u - 0.008, "stainless_satin", segs=36)
+        mb_int.add_cyl_uv(-5.35, uv_v, z0 + 0.962 + h_u, z0 + 1.008 + h_u, r_u + 0.004, r_u * 0.45, "sign_charcoal", segs=36)
+        mb_int.add_cyl_uv(-5.35, uv_v, z0 + 1.016 + h_u, z0 + 1.044 + h_u, 0.024, 0.018, "brass_metal", segs=20)
+        mb_int.add_box_uv(-5.35 - r_u - 0.068, -5.35 - r_u - 0.008, uv_v - 0.016, uv_v + 0.016, z0 + 1.02, z0 + 1.048, "sign_charcoal")
+        mb_int.add_box_uv(-5.35 - r_u - 0.072, -5.35 - r_u - 0.052, uv_v - 0.012, uv_v + 0.012, z0 + 0.99, z0 + 1.055, "sign_charcoal")
+        mb_int.add_box_uv(-5.35 - r_u - 0.11, -5.35 - r_u - 0.018, uv_v - 0.06, uv_v + 0.06, z0 + 0.898, z0 + 0.916, "sign_charcoal")
+        for hs in (-1.0, 1.0):
+            mb_int.add_box_uv(-5.37, -5.33, uv_v + hs * (r_u + 0.008), uv_v + hs * (r_u + 0.036), z0 + 0.954 + h_u * 0.56, z0 + 0.954 + h_u * 0.86, "sign_charcoal")
+    for cv in (3.44, 3.60):
+        mb_int.add_cyl_uv(-5.35, cv, z0 + 0.898, z0 + 1.05, 0.04, 0.045, "porcelain_white", segs=24)
 
     # --- 4-STATION SCULPTED WALNUT & QUARTZ TELLER LINE (>= 8 mm clear joints -> 0 SAT!) ---
     mb_int.add_box_uv(-2.30, -1.25, -4.35, 4.35, z0 + 0.010, z0 + 0.116, "bronze_frame")
@@ -181,9 +212,22 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
     mb_int.add_box_uv(1.15, 1.35, -2.75, 2.75, z0 + 0.010, zc - 0.012, "plaster_sage")
     mb_int.add_box_uv(1.09, 1.140, -2.15, 2.15, z0 + 1.28, z0 + 2.78, "walnut_trim")
     mb_int.add_sign_quad_uv(1.078, 0.0, z0 + 2.03, 4.12, 1.36, "-u", "tex_teller_brand")
-    # Drive-Thru Teller Console directly behind feature wall
+    # Articulated Drive-Thru Teller Console directly behind feature wall (glowing terminal + twin pneumatic tube stations!)
     mb_int.add_box_uv(2.38, 3.12, -2.05, 2.05, z0 + 0.010, z0 + 0.896, "walnut_trim")
     mb_int.add_box_uv(2.34, 3.12, -2.10, 2.10, z0 + 0.904, z0 + 0.95, "quartz_counter")
+    # Active glowing Horizon Banking Terminal Monitor + keyboard + transaction tray facing teller (-u)
+    mb_int.add_box_uv(2.60, 2.74, -0.44, -0.26, z0 + 0.958, z0 + 0.978, "sign_charcoal")
+    mb_int.add_box_uv(2.65, 2.69, -0.375, -0.325, z0 + 0.986, z0 + 1.08, "sign_charcoal")
+    mb_int.add_box_uv(2.65, 2.69, -0.59, -0.11, z0 + 1.088, z0 + 1.41, "sign_charcoal")
+    mb_int.add_sign_quad_uv(2.638, -0.35, z0 + 1.249, 0.44, 0.29, "-u", "tex_teller_screen")
+    mb_int.add_box_uv(2.38, 2.54, -0.56, -0.14, z0 + 0.958, z0 + 0.978, "sign_charcoal")
+    mb_int.add_box_uv(2.44, 2.98, -1.48, -0.92, z0 + 0.958, z0 + 1.015, "stainless_satin")
+    # Twin Stainless Pneumatic Tube Send/Receive Station rising into ceiling soffit!
+    mb_int.add_box_uv(2.44, 2.96, 0.58, 1.56, z0 + 0.958, z0 + 1.30, "sign_charcoal")
+    mb_int.add_box_uv(2.42, 2.98, 0.56, 1.58, z0 + 1.308, z0 + 1.365, "horizon_green")
+    for tv_p in (0.86, 1.28):
+        mb_int.add_cyl_uv(2.70, tv_p, z0 + 1.374, zc - 0.016, 0.062, 0.062, "stainless_brushed", segs=20)
+        mb_int.add_box_uv(2.41, 2.43, tv_p - 0.06, tv_p + 0.06, z0 + 1.18, z0 + 1.23, "lamp_shade")
     add_office_chair_uv(mb_int, 1.85, 0.0, z0, yaw_deg=0.0, mat="leather_dark")
 
     # Lobby Ceiling Fixtures placed in mb_ceil so cutaways stay 100% open!
@@ -214,19 +258,42 @@ def build_interior(mb_int: MeshBuilder, mb_ceil: MeshBuilder) -> None:
     add_office_chair_uv(mb_int, -5.55, 8.15, z0, yaw_deg=90.0, mat="leather_cognac")
     add_ceiling_drum_uv(mb_ceil, -5.55, 8.75, zc, r=0.20)
 
-    # Articulated Staff Breakroom Kitchenette (Shaker doors, brass pulls, subway backsplash, coffee maker & French-door fridge!)
-    mb_int.add_box_uv(-1.55, -0.90, 7.35, 9.55, z0 + 0.010, z0 + 0.876, "walnut_trim")
+    # Articulated Staff Breakroom Kitchenette (Shaker doors, brass pulls, subway backsplash, HOLLOW stainless sink/faucet, detailed microwave & French-door fridge!)
+    # Base cabinet split around hollow sink cutout (v ∈ [7.68, 8.22])
+    mb_int.add_box_uv(-1.55, -0.90, 7.35, 7.67, z0 + 0.010, z0 + 0.876, "walnut_trim")
+    mb_int.add_box_uv(-1.55, -0.90, 8.23, 9.55, z0 + 0.010, z0 + 0.876, "walnut_trim")
+    mb_int.add_box_uv(-1.55, -0.90, 7.678, 8.222, z0 + 0.010, z0 + 0.700, "walnut_trim")
     for dv in (7.44, 8.14, 8.84):
         mb_int.add_box_uv(-1.576, -1.560, dv, dv + 0.62, z0 + 0.14, z0 + 0.78, "oak_cabinet")
         mb_int.add_box_uv(-1.594, -1.580, dv + 0.08, dv + 0.12, z0 + 0.56, z0 + 0.68, "brass_metal")
         mb_int.add_box_uv(-1.376, -1.360, dv, dv + 0.62, z0 + 1.50, z0 + 2.10, "oak_cabinet")
         mb_int.add_box_uv(-1.394, -1.380, dv + 0.08, dv + 0.12, z0 + 1.56, z0 + 1.68, "brass_metal")
-    mb_int.add_box_uv(-1.60, -0.88, 7.32, 9.58, z0 + 0.884, z0 + 0.93, "quartz_counter")
+    # Quartz countertop cleanly framing genuine HOLLOW recessed stainless steel sink (v ∈ [7.68, 8.22], u ∈ [-1.48, -1.04])!
+    mb_int.add_box_uv(-1.60, -0.88, 7.32, 7.672, z0 + 0.884, z0 + 0.93, "quartz_counter")
+    mb_int.add_box_uv(-1.60, -0.88, 8.228, 9.58, z0 + 0.884, z0 + 0.93, "quartz_counter")
+    mb_int.add_box_uv(-1.60, -1.488, 7.680, 8.220, z0 + 0.884, z0 + 0.93, "quartz_counter")
+    mb_int.add_box_uv(-1.032, -0.88, 7.680, 8.220, z0 + 0.884, z0 + 0.93, "quartz_counter")
+    # 5-wall hollow brushed-stainless undermount basin + drain + tall chrome gooseneck faucet!
+    mb_int.add_box_uv(-1.480, -1.040, 7.680, 8.220, z0 + 0.720, z0 + 0.750, "stainless_satin")
+    mb_int.add_box_uv(-1.480, -1.456, 7.710, 8.190, z0 + 0.758, z0 + 0.922, "stainless_satin")
+    mb_int.add_box_uv(-1.064, -1.040, 7.710, 8.190, z0 + 0.758, z0 + 0.922, "stainless_satin")
+    mb_int.add_box_uv(-1.480, -1.040, 7.680, 7.704, z0 + 0.758, z0 + 0.922, "stainless_satin")
+    mb_int.add_box_uv(-1.480, -1.040, 8.196, 8.220, z0 + 0.758, z0 + 0.922, "stainless_satin")
+    mb_int.add_cyl_uv(-1.26, 7.95, z0 + 0.758, z0 + 0.766, 0.036, 0.036, "sign_charcoal", segs=16)
+    mb_int.add_cyl_uv(-0.96, 7.95, z0 + 0.938, z0 + 1.24, 0.018, 0.015, "chrome_metal", segs=16)
+    mb_int.add_box_uv(-1.14, -0.978, 7.936, 7.964, z0 + 1.215, z0 + 1.240, "chrome_metal")
+    mb_int.add_cyl_uv(-1.13, 7.95, z0 + 1.15, z0 + 1.210, 0.012, 0.014, "chrome_metal", segs=14)
     mb_int.add_box_uv(-0.94, -0.90, 7.35, 9.55, z0 + 0.94, z0 + 1.44, "subway_tile")  # Subway-tile backsplash!
     mb_int.add_box_uv(-1.35, -0.90, 7.35, 9.55, z0 + 1.45, z0 + 2.15, "walnut_trim")
-    # Commercial coffee maker & mugs on Breakroom counter
-    mb_int.add_box_uv(-1.42, -1.04, 8.85, 9.25, z0 + 0.938, z0 + 1.32, "sign_charcoal")
-    mb_int.add_cyl_uv(-1.25, 8.55, z0 + 0.938, z0 + 1.04, 0.04, 0.04, "porcelain_white", segs=16)
+    # Articulated Brushed-Stainless Countertop Microwave (dark glass window, chrome pull, keypad & glowing digital clock!)
+    mb_int.add_box_uv(-1.40, -0.98, 8.76, 9.38, z0 + 0.938, z0 + 1.28, "stainless_satin")
+    mb_int.add_box_uv(-1.422, -1.408, 8.80, 9.18, z0 + 0.975, z0 + 1.245, "sign_charcoal")
+    mb_int.add_box_uv(-1.448, -1.430, 9.135, 9.160, z0 + 1.00, z0 + 1.22, "chrome_metal")
+    mb_int.add_box_uv(-1.418, -1.408, 9.21, 9.35, z0 + 0.975, z0 + 1.245, "bronze_frame")
+    mb_int.add_box_uv(-1.428, -1.422, 9.23, 9.33, z0 + 1.185, z0 + 1.225, "lamp_shade")
+    mb_int.add_box_uv(-1.428, -1.422, 9.245, 9.315, z0 + 1.02, z0 + 1.15, "stainless_brushed")
+    for mv_m in (8.42, 8.56):
+        mb_int.add_cyl_uv(-1.26, mv_m, z0 + 0.938, z0 + 1.045, 0.04, 0.04, "porcelain_white", segs=18)
     # Articulated French-Door Stainless Refrigerator w/ freezer drawer & vertical dark handles!
     mb_int.add_box_uv(-1.64, -0.92, 9.72, 10.58, z0 + 0.010, z0 + 1.92, "sign_charcoal")
     mb_int.add_box_uv(-1.69, -1.65, 9.73, 10.14, z0 + 0.62, z0 + 1.90, "stainless_brushed")
