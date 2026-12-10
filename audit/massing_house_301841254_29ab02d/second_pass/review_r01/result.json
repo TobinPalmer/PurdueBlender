@@ -1,0 +1,168 @@
+{
+  "building_id": "massing_house_301841254_29ab02d",
+  "building_name": "Beta Sigma Psi Fraternity — Beta Chapter",
+  "rank": 90,
+  "revision": "r01",
+  "reviewer": "verifier-1",
+  "review_timestamp": "2026-12-09T19:23:00Z",
+  "asset_path": "modular/buildings/massing_house_301841254_29ab02d.blend",
+  "asset_sha256": "0df9daac53542dff765935b0f16f4280a4eb188f283064abd4c45756e0e43ba1",
+  "score": 8.15,
+  "exterior_score": 9.25,
+  "interior_score": 8.15,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "criteria": {
+    "massing_silhouette_and_footprint": 9.5,
+    "materials_and_color_fidelity": 9.0,
+    "fenestration_and_architectural_detail": 9.25,
+    "roof_and_mechanical_accuracy": 9.25,
+    "site_context_and_signage": 9.25,
+    "interior_spatial_program_and_layout": 8.0,
+    "interior_materials_lighting_and_furnishings": 8.3,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "interior": {
+    "score": 8.15,
+    "accepted": false,
+    "spaces_verified": [
+      "L1 Grand Foyer & Staircase (int_01, int_02)",
+      "L1 Formal Great Room & Upright Piano (int_03, int_04)",
+      "L1 Formal Chapter Dining Hall (int_05)",
+      "L1 Commercial Fraternity Kitchen (int_06)",
+      "L1 ADA Guest Restroom (int_07)",
+      "L2 Study Library (int_08)",
+      "L2 SW Brother Bedroom (int_09)",
+      "L2 Central Hallway & Stairwells (int_10)",
+      "L2 Brothers' Bathroom (int_11)",
+      "L3 Chapter Meeting Room & Rec Lounge (int_12)",
+      "L1, L2 & L3 Plan Cutaways (plan_01, plan_02, plan_03)"
+    ]
+  },
+  "gates": {
+    "identity": "PASS",
+    "reference_coverage": "PASS",
+    "no_unresolved_material_discrepancy": "FAIL",
+    "reopen": "PASS",
+    "collection": "PASS",
+    "portability": "PASS",
+    "no_footprint_regression": "PASS"
+  },
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": ["ext_03_se_corner_oak.png", "ext_04_north_6th_elev.png", "ext_05_nw_alley_dormers.png", "ext_06_west_elevation.png", "ext_07_south_elevation.png"],
+      "summary": "Mirrored back-face ΒΣΨ flag, uncapped flat-topped South brick bay, unframed North service door, and pale sunlit West/South brick.",
+      "details": [
+        "Flip/regenerate the back face of the cardinal ΒΣΨ flag so 'ΒΣΨ / BETA CHAPTER' reads left-to-right with the Luther Rose on the hoist side on BOTH faces (currently mirrored backwards in ext_04 and ext_05).",
+        "Cap the central South projecting brick bay (ext_03, ext_07) with a pitched/hipped dark-shingle rooflet and white cornice trim matching sv_03 and indiana_ortho_6in_bsp.jpg instead of ending in a flat raw-brick top mid-gable.",
+        "Add crisp white door trim/casing, panel relief, lever handle, and stepped stoop/railing to the North blue-gray service door (ext_04, ext_05).",
+        "Deepen and warm the colonial brick albedo/saturation slightly so sunlit West/South walls (ext_05..07) do not wash out pale dusty-pink while keeping rich colonial red-brick tone on shaded East walls (ext_01)."
+      ]
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": ["int_01_foyer_heritage.png", "int_02_foyer_staircase.png", "int_08_l2_study_library.png", "int_10_l2_hallway_stairs.png", "plan_02_cutaway_l2.png", "plan_03_cutaway_l3.png"],
+      "summary": "Sealed 2F Brothers' Bathroom without a doorway, short floating stair balusters, overshooting sloped stair handrails, and overhanging L2 schedule board.",
+      "details": [
+        "Punch a walnut-cased entry doorway into the currently 100% walled-off 2F Brothers' Bathroom (plan_02_cutaway_l2.png) opening onto the central L2 hallway.",
+        "Extend every vertical black stair baluster on BOTH the L1->L2 (int_01, int_02) and L2->L3 (int_10) staircases so each baluster meets the underside of the sloped oak handrail solidly (currently stopping ~12-15 cm short in mid-air).",
+        "Trim the upper ends of BOTH sloped oak stair handrails (L1->L2 in int_10 and L2->L3 in plan_03) to terminate cleanly into the upper stairwell guardrail corner posts instead of protruding ~40 cm into open space.",
+        "Shift or narrow the 'BETA CHAPTER • ACADEMIC & STUDY SCHEDULE' board in int_08 ~35 cm right so its left end sits 100% on drywall instead of overhanging into the open L2 hallway."
+      ]
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "views": ["int_02_foyer_staircase.png", "int_06_commercial_kitchen.png", "int_07_l1_ada_restroom.png", "int_09_l2_sw_bedroom.png", "int_10_l2_hallway_stairs.png", "int_11_l2_brothers_bath.png", "int_12_l3_chapter_rec.png"],
+      "summary": "Floating Kitchen hood without duct, unframed Kitchen North door & primitive island cube, door threshold sliver, blank nightstand, missing L2/L3 casings/baseboards, and restroom polish.",
+      "details": [
+        "Extend a stainless vertical exhaust duct from the Kitchen range hood up to the ceiling (int_06), add interior door casing + lever handle covering the raw right jamb sliver on the North blue door, and replace the plain brown island cube with a sculpted angled knife block or pitcher.",
+        "Seal the thin checkered threshold sliver beneath the interior red front door and refine its brass lever handle (int_02).",
+        "Articulate the blank brown center nightstand in int_09 with 2 drawer fronts and brass pulls; add continuous baseboards and walnut interior door casings across L2/L3 rooms and hallways (int_09, int_10, int_12).",
+        "Apply frosted privacy glass to the 1F ADA restroom exterior window (int_07) and add a brushed-stainless paper towel dispenser + waste bin on the empty back subway-tile wall in 2F Brothers' Bath (int_11)."
+      ]
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "minor",
+      "scope": "interior",
+      "views": ["int_03_great_room_fireplace.png", "int_12_l3_chapter_rec.png"],
+      "summary": "Foreground sofa crop & blocky embers in int_03; podium overlapping L3 banner & proud pool pockets in int_12.",
+      "details": [
+        "Nudge the int_03 camera ~0.5 m forward clear of the foreground cognac sofa back and upgrade the white-block hearth embers to crossed dark firewood logs over warm glowing coals.",
+        "Raise the L3 'Β Σ Ψ' Chapter Banner ~20 cm clear of the podium top, add recessed Shaker trim to the podium front, and sink the 6 billiard pocket discs flush into the table rails (int_12)."
+      ]
+    }
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_01_east_front_hero.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_02_ne_corner_hero.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_03_se_corner_oak.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_04_north_6th_elev.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_05_nw_alley_dormers.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_06_west_elevation.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_07_south_elevation.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_08_aerial_ne_oblique.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_09_aerial_ortho_top.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/ext_10_portico_bench_detail.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_01_foyer_heritage.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_02_foyer_staircase.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_03_great_room_fireplace.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_04_great_room_piano.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_05_dining_hall.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_06_commercial_kitchen.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_07_l1_ada_restroom.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_08_l2_study_library.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_09_l2_sw_bedroom.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_10_l2_hallway_stairs.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_11_l2_brothers_bath.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/int_12_l3_chapter_rec.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/plan_01_cutaway_l1.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/plan_02_cutaway_l2.png",
+    "audit/massing_house_301841254_29ab02d/second_pass/r01/plan_03_cutaway_l3.png"
+  ],
+  "evidence": {
+    "disk_sha256_matches_fresh_open_check": true,
+    "blend_size_bytes": 1435298,
+    "renders_strictly_postdate_blend": true,
+    "stale_renders": 0,
+    "render_count": 25,
+    "independent_blender_5_3_fresh_open": {
+      "scene": "Building_massing_house_301841254_29ab02d",
+      "collection": "Asset_massing_house_301841254_29ab02d",
+      "root": "AssetRoot_massing_house_301841254_29ab02d",
+      "root_location": [0.0, 0.0, 0.0],
+      "objects": 27,
+      "meshes": 10,
+      "verts": 31919,
+      "faces": 18048,
+      "nans": 0,
+      "lights": 16,
+      "bad_visible_lights": 0,
+      "packed_images": 18,
+      "unpacked_images": 0,
+      "external_libraries": 0,
+      "leaked_objects": 0,
+      "cameras": 0,
+      "fonts": 0,
+      "shell_bounds_world_m": {
+        "x": [-298.026, -276.742],
+        "y": [278.429, 301.35],
+        "z": [0.0, 10.45]
+      },
+      "neighbor_collisions": 0,
+      "sat_overlaps": 0,
+      "sat_components_checked": 1925,
+      "blocked_exterior_glazing": 0,
+      "glazing_panes_checked": 130
+    }
+  },
+  "recommended_gallery_renders": []
+}
