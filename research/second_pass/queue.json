@@ -7483,11 +7483,11 @@
     },
     {
       "name": "Hanley Hall",
-      "asset": "modular/buildings/massing_hanley_hall_c8a4551.blend",
-      "grade": 8.1,
-      "grade_cell": "[8.1/10](audit/massing_hanley_hall_c8a4551/independent_grader/r3/result.json)",
+      "asset": "modular/buildings/hanley_hall_c8a4551.blend",
+      "grade": 10.0,
+      "grade_cell": "[10.0/10 (r02)](audit/hanley_hall_c8a4551/second_pass/review_r02/result.json)",
       "status": "Finished",
-      "building_id": "massing_hanley_hall_c8a4551",
+      "building_id": "hanley_hall_c8a4551",
       "old_rank": 107,
       "old_grade": 8.1,
       "importance": 2,
@@ -7524,8 +7524,8 @@
       "prominence_points": 5.0,
       "grade_points": 9.47368421052632,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Accepted (10.0/10)",
+      "dossier": "research/second_pass/buildings/hanley_hall_c8a4551/README.md",
       "rank": 152
     },
     {

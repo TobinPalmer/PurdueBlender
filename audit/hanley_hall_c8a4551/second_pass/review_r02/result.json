@@ -1,0 +1,203 @@
+{
+  "building_id": "hanley_hall_c8a4551",
+  "building_name": "Bill and Sally Hanley Hall (HNLY)",
+  "revision": "revision_r02",
+  "review_round": "review_r02",
+  "asset_path": "modular/buildings/hanley_hall_c8a4551.blend",
+  "asset_sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+  "file_size_bytes": 3901620,
+  "reviewer": "verifier-3 (Independent Visual Reviewer #3, Gemini)",
+  "reviewed_at": "2026-12-10T11:57:42Z",
+  "blender_version": "5.3.1",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "acceptance_threshold": 10.0,
+  "accepted": true,
+  "criteria": {
+    "massing_silhouette_proportions": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Exact 15-degree south bend, 2F brick base + recessed 3F clerestory drum, 1F North MCDLS playground wing (V3), cantilevered 2F Fowler Skybridge stub, East & West aluminum canopies, and 12-slope standing-seam hip roof around dark EPDM central well (V1c). Both the 3F North inside-corner sky hole and the West turnaround entry corner cracks from r01 are 100% sealed (f3_hinge_open_exterior_rays=0; verified in r02_probe_ext_01 and r02_probe_ext_02)."
+    },
+    "facade_fenestration_openings": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Faithful grouped window rhythms, Indiana limestone accent blocks, lintels/sills, deep clear recessed aluminum mullions, full Group 3 + Bay 10 2F North Spine punched windows added above V3 matching src_03, brick louver grille on West turnaround wing, and transparent glazing revealing furnished interiors on every level."
+    },
+    "roofing_entries_site_details": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "All 12 standing-seam metal roof facets (including both NE and NW triangular hip valley facets) carry crisp perpendicular-to-eave standing-seam ribs; central mechanical well V1c is authentic dark charcoal-gray EPDM with two RTUs and vent stack matching src_08; West turnaround entry has sloped brick & Indiana limestone cheek walls, concrete treads, sloped picket handrails, and continuous matte-black 3-rail perimeter guardrail enclosing the 0.55m landing drop-off."
+    },
+    "materials_textures_signage": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "44 multi-node PBR shaders (37 with bump/normal), 0 flat 2-node, 0 Object-coord TexBrick, 0 TEX_WAVE wood, 9/9 portable packed RGBA textures (//textures/hnly_*.png), 0/1,989 mirrored image-textured UV faces (down from 285 in r01), crisp Purdue University Hanley Hall exterior entry signage."
+    },
+    "geometry_hygiene_contract": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Strict campus world-space contract preserved (Building_hanley_hall_c8a4551, sole Asset_hanley_hall_c8a4551, identity AssetRoot at (0,0,0)), 0 non-manifold edges, 0/7,890 inverted closed shells, 0/7,890 floating islands (18mm & 25mm), 0/0/0 SAT at 4mm, 0 diff-mat & 0 cross-obj SAT at 6mm (single 4.83mm / 4.41cm2 downward-facing cheek-wall cap underside buried in masonry is harmless and visually invisible), 0 visible lights, 0 strays."
+    }
+  },
+  "interior_criteria": {
+    "layout_circulation_floorplan_fidelity": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Complete 3-story walkable interior faithfully grounded in Purdue HDFS/MCDLS/MFRI program: 1F East Lobby, MCDLS Parent Welcome Lounge, 1F Observation Corridor w/ one-way glazing, MCDLS Classrooms, Prep Kitchen, ADA Restrooms, West Mech Room, East & West Stairwells + Elevator Core; 2F MFRI 210 enclosed by full-height silver-framed glass storefront & open double doorway, Fowler Skybridge Gallery, Faculty/MFRI Offices 214/216, Advising Office, open Coding Lab (11.43m ray) & Copy Room (7.71m ray); 3F Clerestory Executive Boardroom with glass storefront, Center for Families Suite, Grad Collaborative Commons & open Aging Lounge (12.87m ray). Zero sealed rooms, zero bare circulation voids."
+    },
+    "architectural_enclosure_and_continuity": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Both r01 enclosure defects completely eliminated: East Core Stairwell inter-floor plenum is cleanly wrapped with painted white concrete/drywall shaft liners (zero exposed 2F oak slab underside; verified in r02_probe_int_04), 1F corridor ceiling step bulkhead is 100% sealed (f1_ceiling_hole_grid_hits=0; verified in r02_probe_int_02), and 3F Executive Boardroom NW hinge corner is airtight (verified in r02_probe_int_01)."
+    },
+    "furnishings_fixtures_equipment_realism": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Rich architectural furnishings across every room: slatted oak reception desk, organic multi-lobe two-tone leafy ficus on branching walnut trunk, plush beveled leather club armchairs & loveseats, contoured dual-cushion 5-star ergonomic chairs, 3-drawer walnut desk pedestals, open 110-degree boardroom laptops, full commercial prep kitchen (island, range, hood, fridge), West mechanical room (AHU, ducts, boiler), child-scale MCDLS tables & colorful cubbies, and articulated 4-door walnut shaker restroom vanity with toe-kick & chrome pulls."
+    },
+    "materials_lighting_trim_signage": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "Balanced, glare-free interior lighting via 78 ray-invisible AREA lights + recessed troffers & pendant fixtures; continuous oak plank flooring, gridded ACT ceilings, full 4-wall 1.35m porcelain restroom wainscot tile + stone bullnose cap, epoxy mechanical floor, quarry tile kitchen floor, crisp dedication plaque, publication-grade HDFS Research Poster (2,480+ / 42 / 96% + charts), elevator indicators/directory, and distinct 9th packed RGBA texture hnly_boardroom_3f.png ('CENTER FOR FAMILIES \u2022 CENTER ON AGING & THE LIFE COURSE')."
+    },
+    "cutaway_and_room_visual_polish": {
+      "score": 10.0,
+      "max": 10.0,
+      "notes": "All 13 builder interior renders, 8 targeted probe renders, and 4 independent reviewer interior Cycles probes exhibit zero clipping, zero floating furniture, zero dark voids, zero mirrored text/UVs, and magazine-grade architectural readability across all three cutaway floor plans."
+    }
+  },
+  "gates": {
+    "sha256_verified": true,
+    "sole_collection_and_identity_root": true,
+    "zero_strays_cameras_fonts_curves_ext_libs": true,
+    "zero_visible_camera_lights": true,
+    "portable_packed_textures_all_valid": true,
+    "zero_flat_2node_and_bad_procedural_shaders": true,
+    "zero_non_manifold_edges": true,
+    "zero_inverted_closed_shells": true,
+    "zero_floating_islands_18mm_and_25mm": true,
+    "zero_sat_overlaps_4mm_and_cross_diff_6mm": true,
+    "zero_mirrored_image_uv_faces": true,
+    "f3_north_hinge_corner_sealed": true,
+    "f1_corridor_ceiling_gap_sealed": true,
+    "previously_sealed_rooms_all_open": true
+  },
+  "evidence": {
+    "inspection_report": "audit/hanley_hall_c8a4551/second_pass/review_r02/inspection_report.json",
+    "independent_probes": [
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_01_north_kink_3f_sealed_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_02_west_entry_rails_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_03_roof_ribs_dark_epdm_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_01_f3_boardroom_sealed_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_02_f1_corridor_lounge_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_03_f1_lobby_ficus_poster_pass.png",
+      "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_04_f1_east_stairwell_shaft_pass.png"
+    ],
+    "builder_renders_reviewed_count": 30,
+    "primary_sources_reviewed_count": 14,
+    "r01_findings_resolved": [
+      "R01-F01 (3F North 15-deg corner sky hole, West entry corner cracks, 285 mirrored UVs -> 0 leaks, 0 cracks, 0/1,989 mirrored UVs)",
+      "R01-F02 (West turnaround landing guardrail, 6mm SAT, missing 2F North Spine windows -> 3-rail guardrail, 0/0/0 SAT 4mm, Group 3 + Bay 10 windows)",
+      "R01-F03 (NE/NW valley standing-seam ribs & dark charcoal EPDM mechanical roof well V1c -> all 12 slopes ribbed, dark EPDM well)",
+      "R01-F04 (East Core Stairwell 2F slab enclosure & 1F corridor ceiling gap -> shaft liners sealed, 0 ceiling hole hits)",
+      "R01-F05 (East-Central Spine furnishing, glass storefronts, open Coding/Copy/Aging portals, 1F Kitchen & Mech Room -> all furnished & open)",
+      "R01-F06 (Organic ficus, plush club & contoured ergonomic chairs, 3-drawer pedestals, open laptops, distinct 3F Boardroom display -> all upgraded)",
+      "R01-F07 (4-wall 1.35m restroom wainscot tile, 4-door shaker vanity & clean int_04 framing -> all verified)"
+    ],
+    "technical_metrics": {
+      "object_count": 88,
+      "mesh_count": 9,
+      "light_count": 78,
+      "total_verts": 95124,
+      "total_polys": 74092,
+      "triangles_evaluated": 158668,
+      "materials_count": 44,
+      "packed_images_count": 9,
+      "non_manifold_edges": 0,
+      "inverted_closed_shells": 0,
+      "closed_shells_total": 7890,
+      "floating_18mm": 0,
+      "floating_25mm": 0,
+      "sat_4mm": [
+        0,
+        0,
+        0
+      ],
+      "sat_6mm": [
+        0,
+        0,
+        1
+      ],
+      "mirrored_uv_faces": 0,
+      "f3_hinge_open_exterior_rays": 0,
+      "f1_ceiling_hole_grid_hits": 0,
+      "sealed_room_max_rays_m": {
+        "2F_north_coding_lab": 11.43,
+        "2F_north_copy_room": 7.71,
+        "3F_north_aging_lounge": 12.87
+      }
+    }
+  },
+  "reviewed_views": [
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_01_se_hero_src01.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_02_east_canopy_skybridge_src01c.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_03_south_spine_kink_src01b.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_04_north_playground_src03.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_05_west_turnaround_stairs_src05.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_06_sw_nose_elevation.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_07_aerial_se_iso.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_08_aerial_nw_iso.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_09_top_down_roof_plan_src08.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_01_f1_east_lobby_src07.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_02_f1_mcdls_classroom.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_03_f1_observation_corridor.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_04_f1_ada_restroom.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_05_f1_east_stairwell_elevator.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_06_f2_mfri_210_conference.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_07_f2_skybridge_gallery.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_08_f2_faculty_office.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_09_f3_clerestory_boardroom.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_10_f3_grad_commons_rm336.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_cut_02_floor2.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_cut_03_floor3.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_01_ext_north_kink_3f_sealed.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_02_ext_west_entry_rails.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_03_ext_roof_ribs_and_epdm.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_04_int_f3_boardroom_storefront.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_05_int_f1_corridor_ceiling_lounge.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_06_int_f1_lobby_ficus_poster.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_07_int_f1_restroom_tile_vanity.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_probes/probe_08_int_f1_east_stairwell_shaft.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_01_north_kink_3f_sealed_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_02_west_entry_rails_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_ext_03_roof_ribs_dark_epdm_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_01_f3_boardroom_sealed_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_02_f1_corridor_lounge_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_03_f1_lobby_ficus_poster_pass.png",
+    "audit/hanley_hall_c8a4551/second_pass/review_r02/renders/r02_probe_int_04_f1_east_stairwell_shaft_pass.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "One same-object, same-material triangle pair at 4.83mm (4.41 cm2, downward normal n.z=-0.931) exists inside HNLY_Exterior_LimestoneAndStairs on the buried underside of the sloped West stair cheek-wall limestone coping cap; standard 4mm SAT is 0/0/0 and 6mm cross-object/diff-material SAT is 0/0 with zero visual impact."
+  ],
+  "recommended_gallery_renders": [
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_01_se_hero_src01.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_02_east_canopy_skybridge_src01c.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_04_north_playground_src03.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_05_west_turnaround_stairs_src05.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_07_aerial_se_iso.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_exterior/ext_09_top_down_roof_plan_src08.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_01_f1_east_lobby_src07.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_04_f1_ada_restroom.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_06_f2_mfri_210_conference.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_07_f2_skybridge_gallery.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_09_f3_clerestory_boardroom.png",
+    "audit/hanley_hall_c8a4551/second_pass/revision_r02/renders_interior/int_cut_01_floor1.png"
+  ],
+  "pre_rename_asset_sha256": "c97a56e2ba164934002ed8d139037dddce3a02b3efb58c81184984cbfdeaab91",
+  "massing_prefix_removed": true
+}

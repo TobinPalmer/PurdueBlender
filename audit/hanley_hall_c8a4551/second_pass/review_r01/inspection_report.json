@@ -1,0 +1,385 @@
+{
+  "building_id": "hanley_hall_c8a4551",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/hanley_hall_c8a4551.blend",
+  "asset_sha256": "8ed15ef87c6ad145c34812e4fcb11632a844a869b059b915f45fe15a688eac72",
+  "file_size_bytes": 2596734,
+  "blender_version": "5.3.1",
+  "elapsed_audit_s": 8.95,
+  "contract": {
+    "scene_name": "Building_hanley_hall_c8a4551",
+    "sole_collection_ok": true,
+    "root_name": "AssetRoot_hanley_hall_c8a4551",
+    "root_ok": true,
+    "object_count": 67,
+    "mesh_count": 9,
+    "light_count": 57,
+    "total_verts": 65244,
+    "total_polys": 46016,
+    "non_manifold_edges": 0,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "camera_objects": [],
+    "font_objects": [],
+    "curve_objects": [],
+    "font_datablocks": [],
+    "external_libraries": [],
+    "visible_camera_lights": [],
+    "packed_images": [
+      {
+        "name": "hnly_act_ceiling.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/hnly_act_ceiling.png",
+        "packed_filepaths": [
+          "//textures/hnly_act_ceiling.png"
+        ]
+      },
+      {
+        "name": "hnly_brick_running_bond.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/hnly_brick_running_bond.png",
+        "packed_filepaths": [
+          "//textures/hnly_brick_running_bond.png"
+        ]
+      },
+      {
+        "name": "hnly_dedication_lobby.png",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": "//textures/hnly_dedication_lobby.png",
+        "packed_filepaths": [
+          "//textures/hnly_dedication_lobby.png"
+        ]
+      },
+      {
+        "name": "hnly_door_signage.png",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": "//textures/hnly_door_signage.png",
+        "packed_filepaths": [
+          "//textures/hnly_door_signage.png"
+        ]
+      },
+      {
+        "name": "hnly_elevator_fixtures.png",
+        "size": [
+          1024,
+          512
+        ],
+        "filepath": "//textures/hnly_elevator_fixtures.png",
+        "packed_filepaths": [
+          "//textures/hnly_elevator_fixtures.png"
+        ]
+      },
+      {
+        "name": "hnly_hdfs_displays.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/hnly_hdfs_displays.png",
+        "packed_filepaths": [
+          "//textures/hnly_hdfs_displays.png"
+        ]
+      },
+      {
+        "name": "hnly_oak_plank.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "filepath": "//textures/hnly_oak_plank.png",
+        "packed_filepaths": [
+          "//textures/hnly_oak_plank.png"
+        ]
+      },
+      {
+        "name": "hnly_restroom_tile.png",
+        "size": [
+          512,
+          512
+        ],
+        "filepath": "//textures/hnly_restroom_tile.png",
+        "packed_filepaths": [
+          "//textures/hnly_restroom_tile.png"
+        ]
+      }
+    ],
+    "unpacked_images": [],
+    "bad_packed_image_paths": []
+  },
+  "bounds_world_m": {
+    "x": [
+      -805.7935,
+      -752.8396
+    ],
+    "y": [
+      -318.5669,
+      -278.5711
+    ],
+    "z": [
+      0.0,
+      15.7578
+    ],
+    "size": [
+      52.9539,
+      39.9958,
+      15.7578
+    ]
+  },
+  "materials": {
+    "total_materials": 40,
+    "flat_2node_count": 0,
+    "flat_2node_names": [],
+    "bump_material_count": 34,
+    "brick_tex_object_coord_materials": [],
+    "wave_wood_materials": []
+  },
+  "sat_coplanar_audit": {
+    "triangles_evaluated": 104360,
+    "4mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 0,
+      "opp_normal_total": 37093,
+      "samples": []
+    },
+    "6mm": {
+      "diff_mat_same_normal": 0,
+      "cross_obj_same_mat_same_normal": 0,
+      "same_obj_same_mat_same_normal": 1,
+      "opp_normal_total": 38306,
+      "samples": [
+        {
+          "cat": "same_obj",
+          "obj_a": "HNLY_Exterior_LimestoneAndStairs",
+          "mat_a": "Mat_Limestone_Indiana",
+          "obj_b": "HNLY_Exterior_LimestoneAndStairs",
+          "mat_b": "Mat_Limestone_Indiana",
+          "dist_mm": 4.83,
+          "area_cm2": 4.41,
+          "pos": [
+            -795.981,
+            -301.235,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "closed_shells_audit": {
+    "total_closed_shells": 6527,
+    "inverted_count": 0,
+    "samples": []
+  },
+  "floating_audit": {
+    "18mm_ground_12cm": {
+      "tol_mm": 18.0,
+      "ground_z": 0.12,
+      "total_islands": 6527,
+      "grounded_count": 6527,
+      "floating_count": 0,
+      "samples": []
+    },
+    "25mm_ground_12cm": {
+      "tol_mm": 25.0,
+      "ground_z": 0.12,
+      "total_islands": 6527,
+      "grounded_count": 6527,
+      "floating_count": 0,
+      "samples": []
+    }
+  },
+  "uv_mirror_audit": {
+    "image_materials": [
+      "Mat_Brick_Hanley",
+      "Mat_Int_ACT_Ceil",
+      "Mat_Int_OakPlank",
+      "Mat_Int_RestroomTile",
+      "Mat_Sign_Dedication",
+      "Mat_Sign_Displays",
+      "Mat_Sign_DoorExit",
+      "Mat_Sign_ElevFix"
+    ],
+    "total_image_textured_faces": 1695,
+    "mirrored_uv_face_count": 285
+  },
+  "forensic_r152_checks": {
+    "f3_hinge_open_exterior_rays": 30,
+    "f3_hinge_leak_samples": [
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          10.2
+        ],
+        "ang_deg": 100
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          10.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          10.2
+        ],
+        "ang_deg": 140
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          11.2
+        ],
+        "ang_deg": 100
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          11.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          11.2
+        ],
+        "ang_deg": 140
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          12.2
+        ],
+        "ang_deg": 100
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          12.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -765.5,
+          -291.0,
+          12.2
+        ],
+        "ang_deg": 140
+      },
+      {
+        "orig": [
+          -764.5,
+          -294.0,
+          10.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -764.5,
+          -294.0,
+          11.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -764.5,
+          -294.0,
+          12.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -764.5,
+          -292.5,
+          10.2
+        ],
+        "ang_deg": 110
+      },
+      {
+        "orig": [
+          -764.5,
+          -292.5,
+          10.2
+        ],
+        "ang_deg": 120
+      },
+      {
+        "orig": [
+          -764.5,
+          -292.5,
+          11.2
+        ],
+        "ang_deg": 110
+      }
+    ],
+    "f1_ceiling_hole_grid_hits": 3,
+    "f1_ceiling_hole_samples": [
+      [
+        -759,
+        -298
+      ],
+      [
+        -758,
+        -298
+      ],
+      [
+        -757,
+        -298
+      ]
+    ],
+    "sealed_room_checks": {
+      "2F_north_coding_lab": {
+        "origin": [
+          -789.0,
+          -298.8,
+          5.8
+        ],
+        "max_ray_m": 6.43,
+        "rays_gt_4_5m": 3
+      },
+      "2F_north_copy_room": {
+        "origin": [
+          -785.0,
+          -298.0,
+          5.8
+        ],
+        "max_ray_m": 0.69,
+        "rays_gt_4_5m": 0
+      },
+      "3F_north_aging_lounge": {
+        "origin": [
+          -787.0,
+          -298.5,
+          10.5
+        ],
+        "max_ray_m": 8.96,
+        "rays_gt_4_5m": 11
+      }
+    }
+  }
+}

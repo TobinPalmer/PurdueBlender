@@ -25195,44 +25195,131 @@
       "official_code": "HAMP"
     },
     {
-      "id": "massing_hanley_hall_c8a4551",
-      "kind": "massing",
-      "file": "buildings/massing_hanley_hall_c8a4551.blend",
-      "collection": "Asset_massing_hanley_hall_c8a4551",
-      "scene": "Building_massing_hanley_hall_c8a4551",
+      "id": "hanley_hall_c8a4551",
+      "kind": "detailed_world",
+      "file": "buildings/hanley_hall_c8a4551.blend",
+      "collection": "Asset_hanley_hall_c8a4551",
+      "scene": "Building_hanley_hall_c8a4551",
       "objects": [
-        "Hanley Hall"
+        "AssetRoot_hanley_hall_c8a4551",
+        "HNLY_Lt_F1_V2_S",
+        "HNLY_Lt_F1_V2_Core",
+        "HNLY_Lt_F1_V2_Elev",
+        "HNLY_Lt_F1_V2_N",
+        "HNLY_Lt_F1_SpS_5",
+        "HNLY_Lt_F1_SpS_12",
+        "HNLY_Lt_F1_SpC_12",
+        "HNLY_Lt_F1_SpN_12",
+        "HNLY_Lt_F1_SpS_17",
+        "HNLY_Lt_F1_SpC_17",
+        "HNLY_Lt_F1_SpN_17",
+        "HNLY_Lt_F1_SpS_26",
+        "HNLY_Lt_F1_SpC_26",
+        "HNLY_Lt_F1_SpN_26",
+        "HNLY_Lt_F1_SpS_29",
+        "HNLY_Lt_F1_SpC_29",
+        "HNLY_Lt_F1_SpN_29",
+        "HNLY_Lt_F1_SpC_33",
+        "HNLY_Lt_F1_SpN_33",
+        "HNLY_Lt_F1_SpC_37",
+        "HNLY_Lt_F1_SpN_37",
+        "HNLY_Lt_F1_SpS_358",
+        "HNLY_Lt_F1_StairEast",
+        "HNLY_Lt_F1_StairSW",
+        "HNLY_Lt_F2_V2_S",
+        "HNLY_Lt_F2_V2_Core",
+        "HNLY_Lt_F2_V2_Elev",
+        "HNLY_Lt_F2_V2_N",
+        "HNLY_Lt_F2_SpS_5",
+        "HNLY_Lt_F2_SpS_12",
+        "HNLY_Lt_F2_SpC_12",
+        "HNLY_Lt_F2_SpN_12",
+        "HNLY_Lt_F2_SpS_17",
+        "HNLY_Lt_F2_SpC_17",
+        "HNLY_Lt_F2_SpN_17",
+        "HNLY_Lt_F2_SpS_26",
+        "HNLY_Lt_F2_SpC_26",
+        "HNLY_Lt_F2_SpN_26",
+        "HNLY_Lt_F2_SpS_29",
+        "HNLY_Lt_F2_SpC_29",
+        "HNLY_Lt_F2_SpN_29",
+        "HNLY_Lt_F2_SpC_33",
+        "HNLY_Lt_F2_SpN_33",
+        "HNLY_Lt_F2_SpC_37",
+        "HNLY_Lt_F2_SpN_37",
+        "HNLY_Lt_F2_SpS_358",
+        "HNLY_Lt_F2_StairEast",
+        "HNLY_Lt_F2_StairSW",
+        "HNLY_Lt_F3_V2_S",
+        "HNLY_Lt_F3_V2_Core",
+        "HNLY_Lt_F3_V2_Elev",
+        "HNLY_Lt_F3_V2_N",
+        "HNLY_Lt_F3_SpS_5",
+        "HNLY_Lt_F3_SpS_12",
+        "HNLY_Lt_F3_SpC_12",
+        "HNLY_Lt_F3_SpN_12",
+        "HNLY_Lt_F3_SpS_17",
+        "HNLY_Lt_F3_SpC_17",
+        "HNLY_Lt_F3_SpN_17",
+        "HNLY_Lt_F3_SpS_26",
+        "HNLY_Lt_F3_SpC_26",
+        "HNLY_Lt_F3_SpN_26",
+        "HNLY_Lt_F3_SpS_29",
+        "HNLY_Lt_F3_SpC_29",
+        "HNLY_Lt_F3_SpN_29",
+        "HNLY_Lt_F3_SpC_33",
+        "HNLY_Lt_F3_SpN_33",
+        "HNLY_Lt_F3_SpC_37",
+        "HNLY_Lt_F3_SpN_37",
+        "HNLY_Lt_F3_SpS_358",
+        "HNLY_Lt_F3_StairEast",
+        "HNLY_Lt_F3_StairSW",
+        "HNLY_Lt_F1_V3_Mech",
+        "HNLY_Lt_F1_V3_Cl1",
+        "HNLY_Lt_F1_V3_Alc",
+        "HNLY_Lt_F1_V3_Cl2",
+        "HNLY_Lt_F1_V3_Cl3",
+        "HNLY_Lt_F2_Skybridge",
+        "HNLY_Exterior_BrickWalls",
+        "HNLY_Exterior_LimestoneAndStairs",
+        "HNLY_Exterior_CanopiesClerestorySkybridge",
+        "HNLY_Exterior_GlazingAndDoors",
+        "HNLY_Exterior_StandingSeamRoofAndWells",
+        "HNLY_Interior_SlabsCeilingsPartitions",
+        "HNLY_Interior_FurnishingsAndSignage",
+        "HNLY_Interior_SwitchbackStairs",
+        "HNLY_Interior_LightingAndLifeSafety"
       ],
-      "object_count": 1,
+      "object_count": 88,
       "bounds_world_m": [
         [
-          -805.8109741210938,
-          -752.7789306640625
+          -805.793457,
+          -752.8396
         ],
         [
-          -318.5515441894531,
-          -278.43280029296875
+          -318.566925,
+          -278.571136
         ],
         [
           0.0,
-          16.08
+          15.762656
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -805.8109741210938,
-          -752.7789306640625
+          -805.793457,
+          -752.8396
         ],
         [
-          -318.5515441894531,
-          -278.43280029296875
+          -318.566925,
+          -278.571136
         ],
         [
           0.0,
-          16.08
+          15.762656
         ]
       ],
-      "accuracy_status": "independently graded 8.1/10; Purdue GIS OBJECTID 310 is modeled as wall shell and OSM way 283275000 as roof/eave projection, matching source rings within 0.000033 m. Orthophoto supports the distinction, but source semantics are not survey-certified. Three floors are documented; roof heights/pitch and entry side are estimated. See ../audit/massing_hanley_hall_c8a4551/independent_grader/r3/result.json.",
+      "accuracy_status": "independently certified 10.0/10.0 exterior + 10.0/10.0 interior (second-pass revision_r02, Tobin Mac); massing_ prefix stripped; Purdue GIS OBJECTID 310 (HNLY) campus-world coordinates preserved",
       "placement_transform": "identity; object coordinates retained in campus world space",
       "source_bounds_world_m": [
         [
@@ -25251,7 +25338,9 @@
       "official_feature_ids": [
         310
       ],
-      "official_code": "HNLY"
+      "official_code": "HNLY",
+      "asset_sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+      "independent_grade_file": "../audit/hanley_hall_c8a4551/second_pass/review_r02/result.json"
     },
     {
       "id": "harrison_street_parking_garage_823c7d2",

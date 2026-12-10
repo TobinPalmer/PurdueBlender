@@ -9,7 +9,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Hall of Data Science and AI (DSAI) | [hall_of_data_science_and_ai_dsai_c8a41cc.blend](buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | 45 |
 | Grissom Hall | [grissom_hall_01fd0e0.blend](buildings/grissom_hall_01fd0e0.blend) | 27 |
 | Hampton Hall of Civil Engineering (HAMP) | [hampton_hall_of_civil_engineering_hamp_9715f0e.blend](buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | 6 |
-| Hanley Hall | [massing_hanley_hall_c8a4551.blend](buildings/massing_hanley_hall_c8a4551.blend) | 1 |
+| Bill and Sally Hanley Hall (HNLY) | [hanley_hall_c8a4551.blend](buildings/hanley_hall_c8a4551.blend) | 88 |
 | Harrison Street Parking Garage | [harrison_street_parking_garage_823c7d2.blend](buildings/harrison_street_parking_garage_823c7d2.blend) | 549 |
 | Hawkins Hall | [hawkins_hall_282335f.blend](buildings/hawkins_hall_282335f.blend) | 7 |
 | Henni's Hair Shop (second-pass verified 10.0/10.0 ext+int) | [henni_s_hair_shop_57f732b.blend](buildings/henni_s_hair_shop_57f732b.blend) | 23 |
@@ -201,7 +201,7 @@ Hawkins Hall retains campus-world coordinates. Its 8.2/10 grade verifies Purdue 
 
 Harrison Street Parking Garage retains campus-world coordinates. Its 8.2/10 grade verifies Purdue GIS FID 892 and aerial-supported rooftop parking/canopy; floor spacing and facade details remain estimates. See [Harrison grade](../audit/harrison_street_parking_garage_823c7d2_independent_grade_r3/grade_result.json).
 
-Hanley Hall retains campus-world coordinates. Its 8.1/10 grade supports Purdue GIS OBJECTID 310 wall shell and OSM roof/eave projection; source semantics are inferential. Roof dimensions and entrance side remain estimated. See [Hanley grade](../audit/massing_hanley_hall_c8a4551/independent_grader/r3/result.json).
+Bill and Sally Hanley Hall (HNLY, Purdue GIS OBJECTID 310) retains campus-world coordinates and is independently certified 10.0/10.0 exterior + 10.0/10.0 interior (`revision_r02`, `massing_` prefix removed). See [Hanley Hall review](../audit/hanley_hall_c8a4551/second_pass/review_r02/result.json).
 
 Henni's Hair Shop retains campus-world coordinates (`detailed_world`). Second-pass verified 10.0/10.0 exterior + interior (`review_r02`, `massing_` prefix removed). See [Henni second-pass review](../audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json).
 

@@ -1,0 +1,434 @@
+{
+  "building_id": "hanley_hall_c8a4551",
+  "building_name": "Bill and Sally Hanley Hall",
+  "building_code": "HNLY",
+  "rank": 152,
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "independent_viewpoint_count": 9,
+  "total_saved_snapshots": 14,
+  "sources": [
+    {
+      "id": "SP-SRC-01",
+      "viewpoint_id": "VP-01",
+      "is_independent_viewpoint": true,
+      "title": "MFRI Hero Exterior Photograph \u2014 Hanley Hall South & East Facades, East Canopy, and Fowler Skybridge",
+      "url": "https://www.mfri.purdue.edu/wp-content/uploads/2017/12/2017-OurHistory-HanleyHall.jpg",
+      "page_url": "https://www.mfri.purdue.edu/about/our-history/",
+      "provider": "Purdue University Military Family Research Institute (MFRI)",
+      "license_note": "Purdue University official institutional photography; downscaled reference snapshot saved per repo policy.",
+      "capture_date": "c. 2011-2017 (uploaded 2017-12)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -744.0,
+        -317.5
+      ],
+      "camera_bearing_deg_cw_from_north": 300,
+      "faces_covered": [
+        "south_se_return",
+        "south_angled_spine",
+        "south_sw_nose",
+        "east_facade",
+        "east_canopy",
+        "fowler_skybridge_south",
+        "roof_soffits_and_clerestory"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_01_mfri_se_hero_south_and_east.jpg",
+      "bytes": 564465,
+      "sha256": "abb0c24d958c2267353b23d7fd3e8584f2dc2810ee763d3bbdbee9c39ab389dd",
+      "dimensions_px": [
+        1920,
+        878
+      ],
+      "derived_crops": [
+        {
+          "crop_id": "SP-SRC-01b",
+          "purpose": "Zoom inspection of angled South spine 4x3 window groups, limestone piers, 3F clerestory cylindrical columns, and deep white soffit.",
+          "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_01b_mfri_crop_south_spine_bays.jpg",
+          "bytes": 711819,
+          "sha256": "2628eb4fb75cf6e6493af3e3e098392a4e873c8ff681b177048a86ac39d1e3dc",
+          "dimensions_px": [
+            1600,
+            1241
+          ]
+        },
+        {
+          "crop_id": "SP-SRC-01c",
+          "purpose": "Zoom inspection of East entrance canopy, glazed double doors, recessed blind brick panels with limestone trim, 3F blind panels, and 2F Fowler skybridge.",
+          "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_01c_mfri_crop_east_canopy_and_skybridge.jpg",
+          "bytes": 592714,
+          "sha256": "edfbaba946c23e717f65f1b090fa2d177a8555640199ba49fd8f14c6d327a0ea",
+          "dimensions_px": [
+            1600,
+            1407
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SP-SRC-02",
+      "viewpoint_id": "VP-02",
+      "is_independent_viewpoint": true,
+      "title": "Purdue Arboretum Explorer \u2014 Bioswale at Bill and Sally Hanley Hall (SSE View with Fowler House)",
+      "url": "https://www.arboretum.purdue.edu/explorer/wp-content/uploads/sites/2/2023/06/HanleyHall-Bioswale1.jpg",
+      "page_url": "https://www.arboretum.purdue.edu/explorer/features/bioswale-at-bill-and-sally-hanley-hall/",
+      "provider": "Purdue Arboretum Explorer (Purdue University)",
+      "license_note": "Purdue University Campus Arboretum public educational feature; downscaled snapshot.",
+      "capture_date": "c. 2023-06",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -747.0,
+        -327.0
+      ],
+      "camera_bearing_deg_cw_from_north": 332,
+      "faces_covered": [
+        "south_se_return",
+        "south_angled_spine",
+        "east_canopy",
+        "fowler_skybridge_south",
+        "south_bioswale_grade"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_02_arboretum_south_bioswale_and_fowler.jpg",
+      "bytes": 928629,
+      "sha256": "e93e9399fbcdc17cac17af8f5f7824cfd75d3fcc04de7fc4aaf31675fd3bac77",
+      "dimensions_px": [
+        1800,
+        1200
+      ]
+    },
+    {
+      "id": "SP-SRC-03",
+      "viewpoint_id": "VP-03",
+      "is_independent_viewpoint": true,
+      "title": "Purdue HHS News \u2014 North Playground Oblique View of 3F East Wing, 1F Classroom Wing & Set-Back 3F Spine",
+      "url": "https://www.purdue.edu/hhs/news/wp-content/uploads/2026/09/Hanley-Hall-kids-playing.jpg",
+      "page_url": "https://www.purdue.edu/hhs/news/2026/09/purdue-center-for-early-learning-connects-researchers-educators-and-community-to-strengthen-indiana-early-childhood-education/",
+      "provider": "Purdue College of Health and Human Sciences (HHS News)",
+      "license_note": "Purdue University public news release photo.",
+      "capture_date": "c. 2026-09 (summer leaf-on)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -267.0
+      ],
+      "camera_bearing_deg_cw_from_north": 155,
+      "faces_covered": [
+        "north_east_3f_wing_north",
+        "north_east_3f_wing_west_return",
+        "north_1f_classroom_wing",
+        "north_playground_alcove_canopy",
+        "north_3f_spine_upper"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_03_hhs_north_playground_wing_and_3f_spine.jpg",
+      "bytes": 45079,
+      "sha256": "4b2c2634ea1a5578e166ae7f3de711271b4110534c5b1e6a4c8f2c49a5f52085",
+      "dimensions_px": [
+        450,
+        306
+      ]
+    },
+    {
+      "id": "SP-SRC-04",
+      "viewpoint_id": "VP-04",
+      "is_independent_viewpoint": true,
+      "title": "MCDLS Banner \u2014 Ground-Level Panorama of North 1F Classroom Curtainwall, Recessed Entry Alcove & East Wing Storefront",
+      "url": "https://hhs.purdue.edu/miller-child-lab-school/wp-content/uploads/sites/19/2023/04/Playground_Banner-1.jpg",
+      "page_url": "https://hhs.purdue.edu/miller-child-lab-school/",
+      "provider": "Purdue Ben and Maxine Miller Child Development Laboratory School (MCDLS)",
+      "license_note": "Purdue University departmental web banner; saved at 1920x460.",
+      "capture_date": "c. 2023-04",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -780.0,
+        -271.5
+      ],
+      "camera_bearing_deg_cw_from_north": 168,
+      "faces_covered": [
+        "north_east_3f_wing_1f_storefront",
+        "north_1f_classroom_wing",
+        "north_playground_alcove_recess"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_04_mcdls_north_playground_curtainwall_and_alcove.jpg",
+      "bytes": 377702,
+      "sha256": "bb4f1c97bebba9c1a8b43250e57f91aa6f44cb49df71a5b549b5c5c25ea43684",
+      "dimensions_px": [
+        1920,
+        460
+      ]
+    },
+    {
+      "id": "SP-SRC-05",
+      "viewpoint_id": "VP-05",
+      "is_independent_viewpoint": true,
+      "title": "MCDLS Staff Group Photo \u2014 West Drop-Off Turnaround Entrance Canopy, Double Doors, Mechanical Louvers & Exterior Stairs",
+      "url": "https://hhs.purdue.edu/miller-child-lab-school/wp-content/uploads/sites/19/2026/08/Group-Photo-MCDLS.jpg",
+      "page_url": "https://hhs.purdue.edu/miller-child-lab-school/about-us/faculty-staff-directory/",
+      "provider": "Purdue MCDLS (College of Health and Human Sciences)",
+      "license_note": "Purdue University public directory header photograph; downscaled snapshot.",
+      "capture_date": "c. 2026-08",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -807.5,
+        -296.5
+      ],
+      "camera_bearing_deg_cw_from_north": 92,
+      "faces_covered": [
+        "west_turnaround_recessed_entry",
+        "west_canopy",
+        "west_1f_classroom_wall_louver",
+        "west_exterior_stairs_and_cheek_walls"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_05_mcdls_west_turnaround_entrance_and_stairs.jpg",
+      "bytes": 605186,
+      "sha256": "b247b86315daadfc9aa89fb4d31be9ac1c5c78412bc8735c5ba51b420135c918",
+      "dimensions_px": [
+        1800,
+        1200
+      ]
+    },
+    {
+      "id": "SP-SRC-06",
+      "viewpoint_id": "VP-06",
+      "is_independent_viewpoint": true,
+      "title": "MCDLS Director Playground Photo \u2014 Close-Up Calibration of Running-Bond Red/Flashed Brick & Mortar Color",
+      "url": "https://hhs.purdue.edu/miller-child-lab-school/wp-content/uploads/sites/19/2023/04/Elizabeth-on-Bike-scaled.jpg",
+      "page_url": "https://hhs.purdue.edu/miller-child-lab-school/about-us/",
+      "provider": "Purdue MCDLS",
+      "license_note": "Purdue University public departmental photograph; downscaled snapshot.",
+      "capture_date": "c. 2023-04",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -789.0,
+        -278.0
+      ],
+      "camera_bearing_deg_cw_from_north": 210,
+      "faces_covered": [
+        "brick_masonry_material_reference"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_06_mcdls_playground_brick_bond_detail.jpg",
+      "bytes": 439519,
+      "sha256": "82c327503d90658e2fc9fcf84143a8f369ea5a65441863fa2d987efe779087ba",
+      "dimensions_px": [
+        1600,
+        1067
+      ]
+    },
+    {
+      "id": "SP-SRC-07",
+      "viewpoint_id": "VP-INT-01",
+      "is_independent_viewpoint": false,
+      "title": "Purdue HHS 2016 News \u2014 Hanley Hall Main Lobby Interior Context (Glazing Daylight & Trim Reference)",
+      "url": "https://www.purdue.edu/uns/images/2016/hanley-lobby.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/archive/releases/2016/Q3/purdues-hanley-hall-celebrates-five-years-of-strengthening-families.html",
+      "provider": "Purdue University News Service",
+      "license_note": "Purdue University News Service public press release image (exterior_only mode: logged for interior evidence presence only).",
+      "capture_date": "2016-09",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -761.0,
+        -303.0
+      ],
+      "camera_bearing_deg_cw_from_north": 140,
+      "faces_covered": [
+        "interior_lobby_evidence_presence"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_07_hhs_lobby_interior_glazing_context.jpg",
+      "bytes": 43746,
+      "sha256": "a6cc0e476e3bc487a32d7f593005f12c73a1195ac547e4cb6ddf011584fc441b",
+      "dimensions_px": [
+        450,
+        300
+      ]
+    },
+    {
+      "id": "SP-SRC-08",
+      "viewpoint_id": "VP-07",
+      "is_independent_viewpoint": true,
+      "title": "IndianaMap / IGIO 2023 3-Inch Leaf-Off Orthophoto \u2014 Hanley Hall Roof Ridges, Central EPDM Well, 1F Flat Roof & Skybridge",
+      "url": "https://gisdata.in.gov/server/rest/services/Imagery/Indiana_Current_Imagery_2023/ImageServer/exportImage",
+      "page_url": "https://gisdata.in.gov/server/rest/services/Imagery/Indiana_Current_Imagery_2023/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Tippecanoe County 2023 3-inch Orthoimagery",
+      "license_note": "Public domain / open state GIS data (IndianaMap).",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -299.0
+      ],
+      "camera_bearing_deg_cw_from_north": 0,
+      "faces_covered": [
+        "roof_3f_standing_seam",
+        "roof_central_epdm_well",
+        "roof_1f_epdm",
+        "east_canopy_roof",
+        "west_canopy_roof",
+        "fowler_skybridge_roof",
+        "site_walks_and_stairs"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_08_igio_2023_3in_ortho_hanley.jpg",
+      "bytes": 177553,
+      "sha256": "134199a496c6202c60f393d90ee498dd00498229a5dd244f45d9ea800500c8da",
+      "dimensions_px": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "SP-SRC-09",
+      "viewpoint_id": "VP-08",
+      "is_independent_viewpoint": true,
+      "title": "IndianaMap / IGIO 2018 3-Inch Leaf-Off Orthophoto \u2014 Sunlit Standing-Seam Bronze Roof, White RTU Curbs & West Turnaround Stairs",
+      "url": "https://gisdata.in.gov/server/rest/services/Imagery/Indiana_Imagery_2018/ImageServer/exportImage",
+      "page_url": "https://gisdata.in.gov/server/rest/services/Imagery/Indiana_Imagery_2018/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 2018 Statewide Orthoimagery",
+      "license_note": "Public domain / open state GIS data (IndianaMap).",
+      "capture_date": "Spring 2018 (leaf-off)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -299.0
+      ],
+      "camera_bearing_deg_cw_from_north": 0,
+      "faces_covered": [
+        "roof_3f_standing_seam",
+        "roof_central_epdm_well",
+        "roof_1f_epdm",
+        "west_exterior_stairs_plan",
+        "fowler_skybridge_roof"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_09_igio_2018_3in_ortho_hanley.jpg",
+      "bytes": 195314,
+      "sha256": "2ecfbf2d5292c6e8e525850d01638328f3db078ae0232f6f5f00d8b6f91b1f4b",
+      "dimensions_px": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "SP-SRC-10",
+      "viewpoint_id": "VP-09",
+      "is_independent_viewpoint": true,
+      "title": "Esri World Imagery z19 Tile Mosaic \u2014 Summer Leaf-On Roof Color & Campus Block Context",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197954/134484",
+      "page_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Esri World Imagery (fetched via repo tools/tiles.py)",
+      "license_note": "Esri World Imagery basemap tiles for audit visual verification.",
+      "capture_date": "c. 2022-2024 (summer leaf-on)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -299.0
+      ],
+      "camera_bearing_deg_cw_from_north": 0,
+      "faces_covered": [
+        "roof_3f_standing_seam",
+        "roof_central_epdm_well",
+        "roof_1f_epdm",
+        "fowler_skybridge_roof"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_10_esri_world_imagery_z19_context.jpg",
+      "bytes": 341631,
+      "sha256": "a478f066dec3085c449445eca9c12775ea7ecb83121347d0aada8bc021a686e8",
+      "dimensions_px": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "id": "SP-SRC-11",
+      "viewpoint_id": "DIAG-01",
+      "is_independent_viewpoint": false,
+      "title": "Synthesized VOA CAD Wall/Pier Trace (Purdue GIS OBJECTID 310) + OSM Eaves + Fowler Skybridge 6-Volume Plan Decomposition",
+      "url": "local://audit/hanley_hall_c8a4551/sources/purdue_campus_gis_hanley.json",
+      "page_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Purdue Campus Facilities GIS + OpenStreetMap contributors (synthesized second-pass diagram)",
+      "license_note": "Derived from Purdue GIS CAD building polygon and ODbL OpenStreetMap ways 283275000, 1072474689, 283275001.",
+      "capture_date": "2026-12-09",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -299.0
+      ],
+      "camera_bearing_deg_cw_from_north": 0,
+      "faces_covered": [
+        "plan_footprint_all_volumes",
+        "pier_and_bay_cad_offsets",
+        "fowler_boundary"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_11_gis_cad_osm_6volume_plan_overlay.jpg",
+      "bytes": 161253,
+      "sha256": "f1d39e863f34339ea7e8d682dc050ad3a8d9044de4034df716295fab6dcf925a",
+      "dimensions_px": [
+        1600,
+        1133
+      ]
+    },
+    {
+      "id": "SP-SRC-12",
+      "viewpoint_id": "DIAG-02",
+      "is_independent_viewpoint": false,
+      "title": "2018 USGS 3DEP LiDAR Height-Above-Datum (Z0 = 191.521 m NAVD88) Scatter & N-S / W-E Roof Cross-Sections",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/IN_Tippecanoe_2018/",
+      "page_url": "https://www.usgs.gov/3d-elevation-program",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR 2018 (Tile 29951885_12, EPSG:2966 ftUS)",
+      "license_note": "U.S. Government public domain (USGS 3DEP).",
+      "capture_date": "2018 (Tippecanoe County QL2 LiDAR)",
+      "retrieved_at": "2026-12-09",
+      "approx_camera_campus_xy_m": [
+        -779.0,
+        -299.0
+      ],
+      "camera_bearing_deg_cw_from_north": 0,
+      "faces_covered": [
+        "lidar_elevations_all_volumes",
+        "roof_pitch_5_12",
+        "recessed_mech_well_15_20m",
+        "classroom_wing_4_79m",
+        "skybridge_9_31m"
+      ],
+      "local_path": "audit/hanley_hall_c8a4551/second_pass/sources/src_12_usgs_2018_3dep_lidar_hag_and_sections.jpg",
+      "bytes": 411404,
+      "sha256": "1d646c46187bb8be927d9d191679fda594061bacf93d5e0e454558b534d4e59e",
+      "dimensions_px": [
+        1600,
+        1067
+      ]
+    }
+  ],
+  "documentary_and_vector_records": [
+    {
+      "id": "DOC-01",
+      "title": "Purdue Board of Trustees Minutes (2008-07-11, 2009-09-25, 2009-11-13) \u2014 VOA Associates Architect Selection & Pepper Construction Award",
+      "urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/32190",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/34611",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/34556"
+      ],
+      "provider": "Purdue University Libraries e-Archives (Board of Trustees Minutes)",
+      "retrieved_at": "2026-12-09",
+      "key_facts": "Confirms architect VOA Associates, Inc. (Chicago, IL; project leader Michael Emerson BS 1988), civil/survey subconsultant Schneider Corp., and general contractor Pepper Construction Company of Indiana, LLC ($11.5M budget, 32,770 GSF, constructed 2009-2011, dedicated Oct 2011)."
+    },
+    {
+      "id": "DOC-02",
+      "title": "MCDLS 2026-2027 Parent Handbook & Purdue OEP Building Emergency Plan (HNLY)",
+      "urls": [
+        "https://hhs.purdue.edu/miller-child-lab-school/wp-content/uploads/sites/19/2026/08/2026-2027-MCDLS_Parent_Handbook.pdf",
+        "https://www.purdue.edu/ehps/emergency_preparedness/flipchart/building-emergency-plans/wl-campus/hnly/"
+      ],
+      "provider": "Purdue University MCDLS & Office of Emergency Preparedness",
+      "retrieved_at": "2026-12-09",
+      "key_facts": "Confirms 1202 Mitch Daniels Blvd address, 3 above-grade stories with ZERO basement in Hanley Hall (reinforced 1F hallway/restrooms serve as tornado shelter; Fowler House has basement), West turnaround keypad entry, and enclosed North playground layout."
+    },
+    {
+      "id": "DOC-03",
+      "title": "Existing First-Pass Audit Sources (Purdue GIS OBJECTID 310 CAD Polygon & OSM Way 283275000)",
+      "urls": [
+        "local://audit/hanley_hall_c8a4551/sources/purdue_campus_gis_hanley.json",
+        "local://audit/hanley_hall_c8a4551/sources/osm_way_283275000_raw.json"
+      ],
+      "provider": "Purdue Campus Facilities GIS / OpenStreetMap",
+      "retrieved_at": "2026-12-09",
+      "key_facts": "96-vertex VOA CAD ground wall polygon (encoding 1.016m corner piers, 1.219m/0.610m piers, and 7.920m/2.235m window bays) and 24-vertex OSM roof-eave + canopy footprint."
+    }
+  ]
+}
