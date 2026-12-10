@@ -1,0 +1,328 @@
+{
+  "building_id": "massing_whistler_hall_6f6bf8d",
+  "building_name": "Roy L. Whistler Hall of Agricultural Research (WSLR, R78, 170 S. University St.)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_whistler_hall_6f6bf8d.blend",
+  "asset_sha256": "b452805ceac631fd38a067ea7c1bad27bc35e568aad6ad2582107d7eb53198a2",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T02:02:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.9,
+  "exterior_score": 9.05,
+  "interior_score": 7.9,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.9,
+      "deductions": [
+        "-0.10: Strong glancing sky-glare across the center roof glass of the South greenhouse in ext_04_south_greenhouse_hero.png slightly veils the middle crop benches."
+      ],
+      "notes": "0/227 blocked exterior glazing outward & inward; authentic continuous horizontal dark-bronze ribbon windows, tall 12-pane NW curtain wall revealing the Lobby crimson sofa & staircase, recessed glazed NW double-door entry w/ brass push bars, frosted East restroom glazing, and crystal-clear attached South glass greenhouse."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.35,
+      "deductions": [
+        "-0.15: Four boxwood shrubs on the SW pocket plaza sit directly on bare concrete pavers without a curbed mulch planter bed (ext_03, ext_10)."
+      ],
+      "notes": "Huge ground-truth rescue from the legacy HANS-confused 4-story block: authentic 1983 Late-Modernist 2-story+basement massing, twin 45-deg crimson standing-seam accent roofs on the stepped SW pavilion, attached asymmetric sloped glass research greenhouse w/ brick knee wall & limestone coping, gleaming East-spine laboratory fume-hood exhaust manifold w/ 8 strobic stacks, stepped North BCHM link, crisp bronze-and-gold ROY L. WHISTLER HALL monolith sign (ext_09), and 1,050-frond branching campus oaks."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.8,
+      "deductions": [
+        "-0.20: Tight framing crops both ends of the building in ext_02_west_elevation.png and ext_05_east_long_facade.png, and clips the North BCHM link & South greenhouse in ext_08_aerial_ortho_top.png."
+      ],
+      "notes": "Exact 31-vertex Purdue GIS FID 84 local footprint (WSLR_Ext_Shell X=[-15.85, 15.85], Y=[-43.11, 43.39], Z=[0.0, 10.85]) and 2018 3DEP LiDAR elevations (parapet 10.85 m, stacks 13.62 m, greenhouse peak 6.26 m)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.1,
+      "deductions": [
+        "-0.40: Sunlit South and East brick facades wash out to flat pale salmon-peach (ext_03, ext_04, ext_05, ext_06, ext_10) rather than the rich dark chocolate-russet brick documented in sv_05_univ_sw_wide.jpg and visible in shaded ext_01/ext_09."
+      ],
+      "notes": "Crimson standing-seam roofs, bronze window frames, silver rooftop manifold, and crisp gold-on-bronze monument sign read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.10: Tight elevation/ortho framing in ext_02, ext_05, ext_08 & plan_01..02."
+      ],
+      "notes": "All 25 renders strictly post-date saved .blend (+21.69s..+184.12s, 0 stale) with 0/3248 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.9,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.4,
+        "deductions": [
+          "-0.35: In WSLR 116 Auditorium (int_03), BOTH glowing projection screens overhang/overlap across the open center doorway behind the lectern, and a white panel partially blocks the back-right doorway in int_04.",
+          "-0.25: L1 Atrium staircase lacks a matching right-side (North) handrail (int_02), and the L2 stairwell floor-opening guardrail in int_10 bottom-right leaves an unclosed corner gap next to the diagonal stair rail."
+        ],
+        "notes": "Coherent 2-story scientific research floor plans (plan_01..03) with full interior drywall liners (zero raw exterior brick indoors) and 0/3248 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.45,
+        "deductions": [
+          "-0.20: In int_03 left screen, the tall red bar overlaps right through the title text 'STARCH POLYSACCHARIDE YIELD BY HYBRID'; in int_06, the suspended grow-light bar crosses the top border of the Greenhouse Climate Log whiteboard.",
+          "-0.20: In int_08_l1_ada_restroom.png, the sculpted porcelain toilet & Sloan flushometer are hidden behind the stall divider panel, and no ceiling drum fixtures appear in frame.",
+          "-0.15: Oversized ~4.5 m x 4.5 m flat square conference table in L2 Colloquium Suite (int_12) with bare ceiling lacking visible light fixtures."
+        ],
+        "notes": "Outstanding Purdue College of Agriculture scientific storytelling: Roy L. Whistler Heritage Lobby w/ 3D carbohydrate models (int_01..02), WSLR 116 Auditorium (int_03..04), Electron Microscopy Center w/ twin TEM/SEM columns (int_05), breathtaking sunlit Research Greenhouse w/ 48 crop plants (int_06..07), Wet Biochem Fume-Hood Lab (int_10), and HPLC Chromatograph Lab (int_11)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.35,
+        "deductions": [
+          "-0.45: Every chair backrest across WSLR 116 lecture seats (int_04), Electron Microscopy operator chairs (int_05), and all 10 L2 Colloquium crimson swivel chairs (int_12) hovers detached ~10 cm in mid-air above the seat pan with zero rear connecting spine post.",
+          "-0.20: Lab island bench cabinets & fume hood bases across Wet Biochem Lab (int_10) and Analytical HPLC Lab (int_11) are flat monolithic slate-gray boxes without cabinet doors, drawers, pulls, or recessed toe-kicks."
+        ],
+        "notes": "Glass Research Greenhouse (int_06..07), NW Heritage Lobby (int_01), and L2 Research Corridor (int_09) are standout showcase spaces."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.7,
+        "deductions": [
+          "-0.15: Missing visible ceiling light fixtures in L2 Colloquium Suite (int_12) & ADA Restroom camera frame (int_08).",
+          "-0.15: Missing continuous wall baseboards & framed doorway casings across NW Lobby (int_01), EMC Lab (int_05), and L2 Labs (int_10..11)."
+        ],
+        "notes": "18/18 invisible native Cycles AREA lights (0 bad), 20/20 packed RGBA images (0 unpacked), 0/227 blocked exterior glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "moderate",
+        "scope": "exterior",
+        "views": [
+          "ext_02_west_elevation.png",
+          "ext_03_sw_crimson_greenhouse.png",
+          "ext_04_south_greenhouse_hero.png",
+          "ext_05_east_long_facade.png",
+          "ext_06_ne_oblique_link.png",
+          "ext_08_aerial_ortho_top.png",
+          "ext_10_sw_greenhouse_detail.png",
+          "plan_01_cutaway_l1.png",
+          "plan_02_cutaway_l2.png"
+        ],
+        "title": "Sunlit salmon-peach brick washout (ext_03..06, ext_10), bare-concrete SW shrubs & cropped elevation/ortho/plan views (ext_02, ext_05, ext_08, plan_01..02)",
+        "details": "(a) Darken & enrich the russet-mahogany brick albedo/mortar contrast so sunlit South & East facades read rich dark chocolate-russet brick matching sv_05_univ_sw_wide.jpg & ext_09 instead of pale flat salmon-peach, and soften greenhouse roof glass specular glare slightly in ext_04; (b) place the 4 SW pocket plaza boxwoods inside a curbed dark-mulch planter strip (ext_03, ext_10); (c) pull back ext_02, ext_05, ext_08 (~20%) and plan_01..02 (~12%) so the North BCHM link, South greenhouse & full building ends frame cleanly uncropped."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "views": [
+          "int_03_wslr116_auditorium_front.png",
+          "int_04_wslr116_auditorium_tiers.png",
+          "int_05_electron_microscopy.png",
+          "int_12_l2_colloquium_suite.png"
+        ],
+        "title": "Floating detached chair backrests across 3 rooms (int_04, int_05, int_12) & Auditorium projection screens overhanging open center doorway (int_03, int_04)",
+        "details": "(a) Add solid steel rear spine posts connecting every backrest cleanly to its seat pan on ALL WSLR 116 lecture chairs (int_04), Electron Microscopy operator chairs (int_05), and all 10 L2 Colloquium swivel chairs (int_12); (b) relocate/narrow the doorway behind the WSLR 116 lectern (or adjust screen width/position) so ZERO projection screen overhangs an open doorway (int_03), fix the tall red chart bar cutting through 'STARCH POLYSACCHARIDE YIELD BY HYBRID' on the left screen (int_03), and clear the white panel partially blocking the back-right doorway in int_04."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "scope": "interior",
+        "views": [
+          "int_02_atrium_stairs_curtain.png",
+          "int_08_l1_ada_restroom.png",
+          "int_10_l2_wet_biochem_lab.png",
+          "int_12_l2_colloquium_suite.png"
+        ],
+        "title": "Incomplete L1->L2 stair handrails/L2 guardrail (int_02, int_10), hidden Restroom toilet & missing ceiling fixtures (int_08, int_12)",
+        "details": "(a) Add a matching right-side (North) handrail to the L1 Atrium staircase (int_02) and close the L2 stairwell floor-opening guardrail cleanly around all 3 non-entry sides joining the diagonal stair handrail post with zero open corner gap (int_10 bottom-right); (b) adjust int_08_l1_ada_restroom.png framing/stall angle so the sculpted porcelain toilet & chrome Sloan flushometer appear clearly alongside the 3-sink hollow-basin vanity, frosted window & stainless towel/bin, bring visible ceiling drum fixtures cleanly into frame in int_08, and add recessed LED troffers to the bare ceiling of int_12."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "moderate",
+        "scope": "interior",
+        "views": [
+          "int_01_nw_lobby_heritage.png",
+          "int_05_electron_microscopy.png",
+          "int_06_greenhouse_interior_north.png",
+          "int_10_l2_wet_biochem_lab.png",
+          "int_11_l2_analytical_hplc_lab.png",
+          "int_12_l2_colloquium_suite.png"
+        ],
+        "title": "Monolithic flat lab bench/fume-hood bases (int_10..11), oversized square Colloquium table (int_12), greenhouse sign overlap (int_06) & missing trim",
+        "details": "(a) Articulate the flat slate-gray lab island benches & fume hood bases across int_10 & int_11 with recessed lab cabinet doors/drawers, stainless pulls & dark recessed toe-kicks; (b) narrow the oversized square int_12 Colloquium table to a sleek rectangular 10-seat conference table (~2.0 m x 4.4 m); (c) lower the Greenhouse Climate Log whiteboard ~15-20 cm in int_06 cleanly clear of the grow-light bar; (d) add continuous baseboards & framed door casings across int_01, int_05, int_10, and int_11."
+      }
+    ],
+    "evidence": [
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/fresh_open_check.json",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_05_univ_sw_wide.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_01_nw_lobby_heritage.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_02_atrium_stairs_curtain.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_03_wslr116_auditorium_front.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_04_wslr116_auditorium_tiers.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_05_electron_microscopy.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_06_greenhouse_interior_north.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_07_greenhouse_interior_south.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_08_l1_ada_restroom.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_09_l2_research_corridor.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_10_l2_wet_biochem_lab.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_11_l2_analytical_hplc_lab.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_12_l2_colloquium_suite.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_01_cutaway_l1.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_02_cutaway_l2.png",
+      "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_03_section_longitudinal.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_01_univ_nw_wide.jpg",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/sv_05_univ_sw_wide.jpg",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/indiana_ortho_6in_wslr_overlay.jpg",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/fresh_open_check.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_01_nw_hero_univ.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_02_west_elevation.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_03_sw_crimson_greenhouse.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_04_south_greenhouse_hero.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_05_east_long_facade.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_06_ne_oblique_link.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_07_aerial_roof_spine.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_08_aerial_ortho_top.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_09_nw_entry_sign_closeup.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/ext_10_sw_greenhouse_detail.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_01_nw_lobby_heritage.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_02_atrium_stairs_curtain.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_03_wslr116_auditorium_front.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_04_wslr116_auditorium_tiers.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_05_electron_microscopy.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_06_greenhouse_interior_north.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_07_greenhouse_interior_south.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_08_l1_ada_restroom.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_09_l2_research_corridor.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_10_l2_wet_biochem_lab.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_11_l2_analytical_hplc_lab.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/int_12_l2_colloquium_suite.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_01_cutaway_l1.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_02_cutaway_l2.png",
+    "audit/massing_whistler_hall_6f6bf8d/second_pass/r01/plan_03_section_longitudinal.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_02_west_elevation.png",
+        "ext_03_sw_crimson_greenhouse.png",
+        "ext_04_south_greenhouse_hero.png",
+        "ext_05_east_long_facade.png",
+        "ext_06_ne_oblique_link.png",
+        "ext_08_aerial_ortho_top.png",
+        "ext_10_sw_greenhouse_detail.png",
+        "plan_01_cutaway_l1.png",
+        "plan_02_cutaway_l2.png"
+      ],
+      "title": "Sunlit salmon-peach brick washout (ext_03..06, ext_10), bare-concrete SW shrubs & cropped elevation/ortho/plan views (ext_02, ext_05, ext_08, plan_01..02)",
+      "details": "(a) Darken & enrich the russet-mahogany brick albedo/mortar contrast so sunlit South & East facades read rich dark chocolate-russet brick matching sv_05_univ_sw_wide.jpg & ext_09 instead of pale flat salmon-peach, and soften greenhouse roof glass specular glare slightly in ext_04; (b) place the 4 SW pocket plaza boxwoods inside a curbed dark-mulch planter strip (ext_03, ext_10); (c) pull back ext_02, ext_05, ext_08 (~20%) and plan_01..02 (~12%) so the North BCHM link, South greenhouse & full building ends frame cleanly uncropped."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_03_wslr116_auditorium_front.png",
+        "int_04_wslr116_auditorium_tiers.png",
+        "int_05_electron_microscopy.png",
+        "int_12_l2_colloquium_suite.png"
+      ],
+      "title": "Floating detached chair backrests across 3 rooms (int_04, int_05, int_12) & Auditorium projection screens overhanging open center doorway (int_03, int_04)",
+      "details": "(a) Add solid steel rear spine posts connecting every backrest cleanly to its seat pan on ALL WSLR 116 lecture chairs (int_04), Electron Microscopy operator chairs (int_05), and all 10 L2 Colloquium swivel chairs (int_12); (b) relocate/narrow the doorway behind the WSLR 116 lectern (or adjust screen width/position) so ZERO projection screen overhangs an open doorway (int_03), fix the tall red chart bar cutting through 'STARCH POLYSACCHARIDE YIELD BY HYBRID' on the left screen (int_03), and clear the white panel partially blocking the back-right doorway in int_04."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_02_atrium_stairs_curtain.png",
+        "int_08_l1_ada_restroom.png",
+        "int_10_l2_wet_biochem_lab.png",
+        "int_12_l2_colloquium_suite.png"
+      ],
+      "title": "Incomplete L1->L2 stair handrails/L2 guardrail (int_02, int_10), hidden Restroom toilet & missing ceiling fixtures (int_08, int_12)",
+      "details": "(a) Add a matching right-side (North) handrail to the L1 Atrium staircase (int_02) and close the L2 stairwell floor-opening guardrail cleanly around all 3 non-entry sides joining the diagonal stair handrail post with zero open corner gap (int_10 bottom-right); (b) adjust int_08_l1_ada_restroom.png framing/stall angle so the sculpted porcelain toilet & chrome Sloan flushometer appear clearly alongside the 3-sink hollow-basin vanity, frosted window & stainless towel/bin, bring visible ceiling drum fixtures cleanly into frame in int_08, and add recessed LED troffers to the bare ceiling of int_12."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "views": [
+        "int_01_nw_lobby_heritage.png",
+        "int_05_electron_microscopy.png",
+        "int_06_greenhouse_interior_north.png",
+        "int_10_l2_wet_biochem_lab.png",
+        "int_11_l2_analytical_hplc_lab.png",
+        "int_12_l2_colloquium_suite.png"
+      ],
+      "title": "Monolithic flat lab bench/fume-hood bases (int_10..11), oversized square Colloquium table (int_12), greenhouse sign overlap (int_06) & missing trim",
+      "details": "(a) Articulate the flat slate-gray lab island benches & fume hood bases across int_10 & int_11 with recessed lab cabinet doors/drawers, stainless pulls & dark recessed toe-kicks; (b) narrow the oversized square int_12 Colloquium table to a sleek rectangular 10-seat conference table (~2.0 m x 4.4 m); (c) lower the Greenhouse Climate Log whiteboard ~15-20 cm in int_06 cleanly clear of the grow-light bar; (d) add continuous baseboards & framed door casings across int_01, int_05, int_10, and int_11."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior lab & auditorium layouts are evidence-consistent Purdue College of Agriculture reconstructions grounded in verified WSLR 116, Electron Microscopy Center, Whistler Carbohydrate Research Center & South Glass Greenhouse programs."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_whistler_hall_6f6bf8d.blend independently verified as b452805ceac631fd38a067ea7c1bad27bc35e568aad6ad2582107d7eb53198a2 (2,593,011 bytes), exact match to r01/fresh_open_check.json and board #502."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "28 primary sources archived in audit/massing_whistler_hall_6f6bf8d/second_pass/sources/ including 16 GSV captures (sv_01..08), 2023 6-in Indiana ortho + overlay, Esri z19/z20, Purdue GIS FID 84, and 2018 3DEP LiDAR NDHM."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 exterior finding (EXT-R1-1) and 3 interior findings (INT-R1-1..3) require r02 resolution before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA b452805ceac631fd38a067ea7c1bad27bc35e568aad6ad2582107d7eb53198a2 (32 objects, 13 meshes / 83,320 verts / 39,374 faces, 18/18 invisible AREA lights, 0 bad, 0/3248 SAT overlaps, 0/227 blocked exterior glazing outward & inward) AND 25/25 PNG renders strictly post-date saved .blend (+21.69s..+184.12s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=detailed Scene Building_massing_whistler_hall_6f6bf8d, Collection Asset_massing_whistler_hall_6f6bf8d, AssetRoot_massing_whistler_hall_6f6bf8d at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 20/20 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "WSLR_Ext_Shell local bounds X=[-15.85, 15.85], Y=[-43.11, 43.39], Z=[0.0, 10.85] match 31-vertex Purdue GIS FID 84 and 2018 3DEP LiDAR heights."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

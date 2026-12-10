@@ -1,0 +1,213 @@
+{
+  "building_id": "massing_horizon_bank_debc8f2",
+  "building_name": "Horizon Bank — West Lafayette Branch (1980 Northwestern Ave, IN GIO OID 430274, R231)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_horizon_bank_debc8f2.blend",
+  "asset_sha256": "53bd5bf942298518eb9ab5184e6d1de518de7a3a711d1efda25760b7ac16d3d7",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-10T01:58:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 9.1,
+  "exterior_score": 9.85,
+  "interior_score": 9.1,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.95,
+      "deductions": [
+        {
+          "amount": 0.05,
+          "reason": "EXT-R1-1: Two hairline vertical black seam slits flank the brick spandrel edges on either side of the semicircular arched West entry transom (09_ext_closeup_entry_tower.png)."
+        }
+      ],
+      "notes": "Monumental semicircular arched dark-bronze West entry portal revealing the sunlit Banking Hall, paired brick-mullioned windows, recessed drive-thru teller window w/ forest-green valance, milky frosted restroom window, and 0/23 blocked glazing outward & inward."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Uncanny 1:1 ground-truth reversal of both legacy errors: grand West-facing red-brick arched entrance tower w/ forest-green illuminated HORIZON BANK sign & sconces, true open 2-lane East hipped drive-thru portico on 4 fluted classical limestone columns w/ 2 pneumatic tube dispensers & 24-hour HORIZON ATM kiosk + bollards, fluted pilasters on split-face limestone pedestals, twin N/S brick pediment gablets, 50-star US flag, flowering ornamental tree & razor-crisp HORIZON BANK 1980 monument sign!"
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 8-vertex IN GIO OID 430274 T-plan footprint & 2018 3DEP LiDAR hipped cross-roof heights (6.65 m main ridge, 6.10 m entry tower, 5.85 m drive-thru canopy, 5.15 m N/S gablets) with 100% watertight valleys (07_ext, 08_ext)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deductions": [
+        {
+          "amount": 0.1,
+          "reason": "EXT-R1-1: Slight glancing sky reflection softens shingle contrast on the North hipped roof slope (04_ext_north_parking.png)."
+        }
+      ],
+      "notes": "Rich variegated running-bond brick, split-face Indiana limestone water table, cream fluted pilasters, charcoal architectural shingles, Horizon forest-green & gold branding, and crisp organic multi-frond foliage."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "22/22 strictly post-save PNGs (+46.19s..+551.24s, 0 stale), exact disk SHA-256 match, full 16/16 hygiene audit PASS (0/0 SAT, 0/23 blocked glazing, 0 leaked cameras/fonts/libs/strays/NaNs, 0 glossy-visible lights)."
+    }
+  },
+  "interior": {
+    "score": 9.1,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.85,
+        "deductions": [
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-1: Tiny red exterior brick slivers peek along the outer side of the inner window jambs in the South Conference Room (17_int right, 18_int left), and walnut crown molding skips over the NW Manager doorway header (12_int)."
+          }
+        ],
+        "notes": "Crisp travertine & oak floors, coffered beamed lobby ceiling, and razor-clean full-building plan/iso cutaways (21_cutaway, 22_cutaway)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.55,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-1: In 21_cutaway_plan.png and 22_cutaway_iso.png, the North Loan Advisor Office (2nd room from left along top wall, between Manager's Office & North Corridor) has ALL 4 WALLS COMPLETELY SOLID WITH ZERO DOORWAY, cutting it off from the entire bank!"
+          }
+        ],
+        "notes": "Super coherent retail bank floor plan: sunlit Banking Hall, 4-station teller line, rear drive-thru pod, brushed-steel vault w/ safe deposit room, Manager Suite, Wealth Conference Room, Breakroom & ADA Restroom."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.75,
+        "deductions": [
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-2: Breakroom microwave is a completely blank featureless grey cube w/ no glass door/keypad/handle & no visible breakroom sink/faucet in 19_int; Lobby coffee urns are faceted plain silver cylinders w/o lids/spigots/handles (12_int); right-side drive-thru teller counter in 14_int is completely bare without its teller monitor & pneumatic tube station."
+          }
+        ],
+        "notes": "Main Banking Hall (11_int), Wealth & Mortgage Conference Room (17_int..18_int), and open brushed-steel Bank Vault w/ brass-lock safe deposit boxes (15_int) are standout spaces."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.95,
+        "deductions": [
+          {
+            "amount": 0.05,
+            "reason": "INT-R1-2: 20_int_ada_restroom.png lacks a visible chrome TP holder beside the toilet and brushed-stainless towel dispenser/waste bin read slightly light against white subway tile."
+          }
+        ],
+        "notes": "Warm chandeliers/brass ceiling drums, LED troffers, 4-wall white subway tile, pure hollow white porcelain undermount restroom sink + glowing LED vanity bar, and crisp views out every window."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "minor",
+      "views": [
+        "04_ext_north_parking.png",
+        "09_ext_closeup_entry_tower.png"
+      ],
+      "issue": "Two hairline vertical black seam slits flank the brick spandrel edges on either side of the semicircular arched West entry transom (09_ext); slight glancing sky reflection softens shingle contrast on the North hipped roof slope (04_ext).",
+      "fix": "Close the two hairline vertical brick seam slits flanking the arched West entry transom in 09_ext, and raise roof shingle roughness slightly (0.90-0.94, low specular) so the North hipped roof slope shows crisp charcoal shingle texture in 04_ext."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "views": [
+        "12_int_lobby_nw_lounge.png",
+        "17_int_conf_room_screen.png",
+        "18_int_conf_room_windows.png",
+        "21_cutaway_plan.png",
+        "22_cutaway_iso.png"
+      ],
+      "issue": "In 21_cutaway_plan.png and 22_cutaway_iso.png, the North Loan Advisor Office (2nd room from left along top wall) has ALL 4 WALLS COMPLETELY SOLID WITH ZERO DOORWAY, cutting it off from the entire bank; tiny red exterior brick slivers peek along the outer side of the inner window jambs in the South Conference Room (17_int right, 18_int left); walnut crown molding stops short over the NW Manager doorway header (12_int).",
+      "fix": "Punch a framed walnut doorway connecting the North Loan Advisor Office into the Main Banking Hall (or North entry corridor) in 21_cutaway/22_cutaway; extend the inner window jamb casings slightly flush over the brick edge in 17_int/18_int; run the walnut crown molding continuously over the Manager doorway header in 12_int."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "views": [
+        "12_int_lobby_nw_lounge.png",
+        "14_int_teller_back_drivethru.png",
+        "15_int_steel_vault_open.png",
+        "19_int_breakroom_advisor.png",
+        "20_int_ada_restroom.png"
+      ],
+      "issue": "Breakroom microwave is a blank solid grey cube w/ no glass door/keypad/handle & no visible breakroom sink/faucet (19_int); Lobby coffee urns are faceted plain silver cylinders w/o lids/spigots/handles (12_int); right-side drive-thru teller counter in 14_int is bare without its monitor & pneumatic tube station; ADA Restroom (20_int) lacks a visible chrome TP holder beside the toilet & slightly pale towel/bin contrast.",
+      "fix": "Articulate the Breakroom microwave w/ recessed dark glass window, handle & LED keypad + show stainless sink/faucet on the counter (19_int); smooth Lobby coffee urns (24-32 segs) w/ black lids, spigots & handles (12_int); place a glowing monitor & pneumatic tube carrier station on the bare right drive-thru counter (14_int); add a chrome TP holder beside the toilet & slightly deepen brushed-stainless towel/bin contrast (20_int); optionally expose the spoked steel vault handwheel cleanly in 15_int."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_horizon_bank_debc8f2.blend = 53bd5bf942298518eb9ab5184e6d1de518de7a3a711d1efda25760b7ac16d3d7 (1,515,619 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 22/22 PNG renders (01_ext..10_ext, 11_int..20_int, 21_cutaway..22_cutaway) strictly post-date saved .blend mtime (min_dt = +46.19s, max_dt = +551.24s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_horizon_bank_debc8f2, collection Asset_massing_horizon_bank_debc8f2, root AssetRoot at (0,0,0), kind=massing WORLD bounds locked to IN GIO OID 430274 & 2018 LiDAR (X=[-745.831, -721.204], Y=[2244.622, 2268.829], Z=[-0.140, 6.810])."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "22 objects, 14/14 camera- & glossy-invisible native Cycles AREA lights (0 bad), 16/16 packed RGBA images (0 unpacked), 0 leaked cameras/fonts/external libraries/strays/NaNs."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 exact 2D-polygon SAT coplanar overlaps (inter & intra), 0/23 blocked exterior glazing outward & inward."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 9.85/10.0 (1 tiny item: EXT-R1-1) and Interior 9.10/10.0 (2 quick items: INT-R1-1..2) — super close to 10.0/10.0!"
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/01_ext_hero_west_nw_ave.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/02_ext_nw_corner_gsv_match.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/03_ext_sw_oblique_gsv_match.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/04_ext_north_parking.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/05_ext_ne_drivethru_atm.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/06_ext_se_drivethru_south.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/07_ext_aerial_sw.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/08_ext_aerial_ne.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/09_ext_closeup_entry_tower.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/10_ext_closeup_monument_sign.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/11_int_lobby_teller_hero.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/12_int_lobby_nw_lounge.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/13_int_lobby_sw_checkstand.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/14_int_teller_back_drivethru.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/15_int_steel_vault_open.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/16_int_nw_manager_suite.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/17_int_conf_room_screen.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/18_int_conf_room_windows.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/19_int_breakroom_advisor.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/20_int_ada_restroom.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/21_cutaway_plan.png",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/22_cutaway_iso.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_horizon_bank_debc8f2/README.md",
+    "audit/massing_horizon_bank_debc8f2/second_pass/r01/fresh_open_check.json",
+    "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_01_nw_front_hero.jpg",
+    "audit/massing_horizon_bank_debc8f2/second_pass/sources/gsv_06_east_side_2019-08.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
