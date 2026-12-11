@@ -1,0 +1,259 @@
+{
+  "source_osm": "https://api.openstreetmap.org/api/0.6/map?bbox=-86.9230,40.4422,-86.9183,40.4480",
+  "current_way": "338666667",
+  "continuation_way": "896718885",
+  "shared_osm_node": "9681506237",
+  "shared_xy_m": [
+    -483.5731,
+    1700.622
+  ],
+  "seam_centerline_nearby_class2_median_elevation_m": 218.78,
+  "faith_west_site_candidate_datum_m": 217.78,
+  "proposed_uniform_faith_site_and_building_z_delta_m": -1.0,
+  "ground_controls": {
+    "896718885": [
+      {
+        "xy_m": [
+          -483.5731,
+          1700.622
+        ],
+        "ground_median_elev_m": 218.78,
+        "fifteenth_neighbor_dist_m": 1.703
+      },
+      {
+        "xy_m": [
+          -510.051,
+          1768.0788
+        ],
+        "ground_median_elev_m": 218.94,
+        "fifteenth_neighbor_dist_m": 1.69
+      },
+      {
+        "xy_m": [
+          -541.4139,
+          1836.3462
+        ],
+        "ground_median_elev_m": 219.15,
+        "fifteenth_neighbor_dist_m": 1.426
+      },
+      {
+        "xy_m": [
+          -579.46,
+          1905.9128
+        ],
+        "ground_median_elev_m": 219.19,
+        "fifteenth_neighbor_dist_m": 1.692
+      },
+      {
+        "xy_m": [
+          -588.5432,
+          1921.7915
+        ],
+        "ground_median_elev_m": 219.19,
+        "fifteenth_neighbor_dist_m": 1.445
+      },
+      {
+        "xy_m": [
+          -607.7528,
+          1953.8376
+        ],
+        "ground_median_elev_m": 219.1,
+        "fifteenth_neighbor_dist_m": 1.667
+      },
+      {
+        "xy_m": [
+          -634.1289,
+          1996.6102
+        ],
+        "ground_median_elev_m": 219.03,
+        "fifteenth_neighbor_dist_m": 1.567
+      },
+      {
+        "xy_m": [
+          -650.9638,
+          2023.915
+        ],
+        "ground_median_elev_m": 218.89,
+        "fifteenth_neighbor_dist_m": 1.601
+      },
+      {
+        "xy_m": [
+          -657.0617,
+          2033.5866
+        ],
+        "ground_median_elev_m": 218.81,
+        "fifteenth_neighbor_dist_m": 1.51
+      },
+      {
+        "xy_m": [
+          -661.7347,
+          2041.004
+        ],
+        "ground_median_elev_m": 218.75,
+        "fifteenth_neighbor_dist_m": 1.565
+      },
+      {
+        "xy_m": [
+          -666.1619,
+          2048.0218
+        ],
+        "ground_median_elev_m": 218.7,
+        "fifteenth_neighbor_dist_m": 1.49
+      },
+      {
+        "xy_m": [
+          -668.5874,
+          2051.8637
+        ],
+        "ground_median_elev_m": 218.66,
+        "fifteenth_neighbor_dist_m": 1.514
+      },
+      {
+        "xy_m": [
+          -678.4255,
+          2068.0756
+        ],
+        "ground_median_elev_m": 218.51,
+        "fifteenth_neighbor_dist_m": 1.416
+      }
+    ],
+    "860931179": [
+      {
+        "xy_m": [
+          -678.4255,
+          2068.0756
+        ],
+        "ground_median_elev_m": 218.51,
+        "fifteenth_neighbor_dist_m": 1.416
+      },
+      {
+        "xy_m": [
+          -688.2805,
+          2086.2417
+        ],
+        "ground_median_elev_m": 218.41,
+        "fifteenth_neighbor_dist_m": 1.567
+      },
+      {
+        "xy_m": [
+          -689.7816,
+          2088.618
+        ],
+        "ground_median_elev_m": 218.39,
+        "fifteenth_neighbor_dist_m": 1.658
+      },
+      {
+        "xy_m": [
+          -694.5564,
+          2096.1576
+        ],
+        "ground_median_elev_m": 218.34,
+        "fifteenth_neighbor_dist_m": 1.802
+      }
+    ],
+    "860272943": [
+      {
+        "xy_m": [
+          -694.5564,
+          2096.1576
+        ],
+        "ground_median_elev_m": 218.34,
+        "fifteenth_neighbor_dist_m": 1.802
+      },
+      {
+        "xy_m": [
+          -695.7438,
+          2101.643
+        ],
+        "ground_median_elev_m": 218.32,
+        "fifteenth_neighbor_dist_m": 1.789
+      },
+      {
+        "xy_m": [
+          -697.9404,
+          2107.9612
+        ],
+        "ground_median_elev_m": 218.23,
+        "fifteenth_neighbor_dist_m": 1.614
+      }
+    ],
+    "860273655": [
+      {
+        "xy_m": [
+          -697.9404,
+          2107.9612
+        ],
+        "ground_median_elev_m": 218.23,
+        "fifteenth_neighbor_dist_m": 1.614
+      },
+      {
+        "xy_m": [
+          -708.0753,
+          2127.6374
+        ],
+        "ground_median_elev_m": 218.07,
+        "fifteenth_neighbor_dist_m": 1.578
+      },
+      {
+        "xy_m": [
+          -708.9318,
+          2128.9699
+        ],
+        "ground_median_elev_m": 218.07,
+        "fifteenth_neighbor_dist_m": 1.536
+      }
+    ],
+    "860273656": [
+      {
+        "xy_m": [
+          -708.9318,
+          2128.9699
+        ],
+        "ground_median_elev_m": 218.07,
+        "fifteenth_neighbor_dist_m": 1.536
+      },
+      {
+        "xy_m": [
+          -755.9339,
+          2208.1859
+        ],
+        "ground_median_elev_m": 217.53,
+        "fifteenth_neighbor_dist_m": 1.466
+      }
+    ]
+  },
+  "limits": "Proposal uses nearby bare-earth medians to tie the current road seam. It requires confirmation of the saved pavement triangulation at the exact end and measurement of painted lane, curb, median and approach edges. It is not a survey datum.",
+  "approved_pavement_seam_profile": {
+    "span_m": 13.999978793272156,
+    "cross_section_world_vertices_m": [
+      [
+        -477.05927,
+        1703.18518,
+        0.0
+      ],
+      [
+        -480.31619,
+        1701.90356,
+        0.009
+      ],
+      [
+        -483.57309,
+        1700.62195,
+        0.012
+      ],
+      [
+        -486.83002,
+        1699.34045,
+        0.009
+      ],
+      [
+        -490.08694,
+        1698.05884,
+        0.0
+      ]
+    ],
+    "source_module": "modular/site/roads/roads_stadium_northwestern.blend",
+    "grade_identification": "direct fresh-open export from the approved road library"
+  },
+  "connector_context_county_ortho": "northwestern-connector-ortho.json"
+}

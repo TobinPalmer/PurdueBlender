@@ -1,0 +1,114 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "roof_offsets": [
+    {
+      "RLC_EPDM_Roof": {
+        "north_y_over_2090": {
+          "count": 1235,
+          "z_return_percentiles_m": [
+            222.08,
+            222.1,
+            222.12,
+            222.14,
+            222.17
+          ],
+          "z_residual_percentiles_m": [
+            218.78,
+            218.8,
+            218.82,
+            218.84,
+            218.87
+          ]
+        },
+        "central_y_2080_to_2090": {
+          "count": 239,
+          "z_return_percentiles_m": [
+            222.08,
+            222.11,
+            222.14,
+            222.16,
+            222.21
+          ],
+          "z_residual_percentiles_m": [
+            218.78,
+            218.81,
+            218.84,
+            218.86,
+            218.91
+          ]
+        },
+        "south_y_below_2080": {
+          "count": 199,
+          "z_return_percentiles_m": [
+            224.47,
+            224.985,
+            225.01,
+            225.04,
+            225.13
+          ],
+          "z_residual_percentiles_m": [
+            221.02,
+            221.535,
+            221.56,
+            221.59,
+            221.68
+          ]
+        }
+      },
+      "RLC_Shingle_Roof": {
+        "north_y_over_2090": {
+          "count": 43,
+          "z_return_percentiles_m": [
+            219.202,
+            224.205,
+            224.34,
+            224.515,
+            224.704
+          ],
+          "z_residual_percentiles_m": [
+            213.911,
+            218.322,
+            218.461,
+            218.544,
+            218.795
+          ]
+        },
+        "central_y_2080_to_2090": {
+          "count": 770,
+          "z_return_percentiles_m": [
+            224.19,
+            224.652,
+            225.36,
+            226.16,
+            226.891
+          ],
+          "z_residual_percentiles_m": [
+            218.842,
+            219.437,
+            220.021,
+            220.52,
+            220.828
+          ]
+        },
+        "south_y_below_2080": {
+          "count": 979,
+          "z_return_percentiles_m": [
+            225.108,
+            226.18,
+            227.69,
+            228.95,
+            230.042
+          ],
+          "z_residual_percentiles_m": [
+            220.726,
+            221.213,
+            221.676,
+            222.301,
+            222.882
+          ]
+        }
+      }
+    }
+  ],
+  "grade_evidence": "See site-height-controls.json for paired north parking and south approach class-2 medians. No universal world-Z correction is asserted."
+}

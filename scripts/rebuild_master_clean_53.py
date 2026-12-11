@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 import time
 from datetime import date
 from pathlib import Path
@@ -38,6 +39,10 @@ OLD_MASTER_COPY = ROOT / "purdue_campus_master_pre_53_sync.blend"
 
 manifest_path = MODULAR / "manifest.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+if manifest.get("master_terrain_pads"):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from grade_terrain_pads import grade_terrain_pads
+
 asset_by_id = {a["id"]: a for a in manifest["assets"]}
 detailed = [a for a in manifest["assets"] if a.get("kind") == "detailed"]
 excluded_ids = {r["id"] for r in manifest.get("excluded_assets", [])}
@@ -298,7 +303,7 @@ for idx, rec in enumerate(active_assets):
             marker.instance_type = "COLLECTION"
             marker.instance_collection = col
             xy = rec["placement_origin_xy_m"]
-            marker.location = (xy[0], xy[1], 0.0)
+            marker.location = (xy[0], xy[1], rec.get("placement_origin_z_m", 0.0))
             marker["asset_id"] = aid
             marker["placement_origin_xy_m"] = list(xy)
             marker["linked_library"] = rec["file"]
@@ -335,6 +340,8 @@ def link_site_group(group_col_name: str, specs: list[tuple[str, str, str]]) -> N
         inst["site_module_id"] = mod_id
         inst["linked_library"] = rel_file
         g_col.objects.link(inst)
+        if mod_id == "terrain_campus_wabash" and manifest.get("master_terrain_pads"):
+            grade_terrain_pads(inst, manifest["master_terrain_pads"])
         site_modules_linked.append({
             "module_id": mod_id,
             "file": rel_file,
@@ -396,7 +403,8 @@ for bid in fin_ids:
     kind = rec.get("kind")
     if kind == "detailed":
         xy = rec["placement_origin_xy_m"]
-        world = [[v + xy[i] for v in local[i]] if i < 2 else local[i] for i in range(3)]
+        offset = (*xy, rec.get("placement_origin_z_m", 0.0))
+        world = [[v + offset[i] for v in local[i]] for i in range(3)]
         rec["local_bounds_m"] = local
         rec["bounds_world_m"] = world
     else:

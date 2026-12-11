@@ -1,0 +1,9 @@
+{
+  "master_sha256": "22c781cb3fc955242cfc1b0acc357f832acf27f5a6a5bbc95bc2188e8d30e124",
+  "preserved_world_arrays": 196,
+  "added_arrays": [
+    "Fairway_Addition_Trial_Exterior_Shell",
+    "Fairway_Addition_Trial_Hipped_Roof",
+    "Fairway_Addition_Trial_Window_Bands"
+  ]
+}

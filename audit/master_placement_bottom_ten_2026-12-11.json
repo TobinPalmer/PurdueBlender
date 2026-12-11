@@ -1,0 +1,944 @@
+{
+  "status": "IN_PROGRESS",
+  "master_file": "purdue_campus_master.blend",
+  "reviewed_master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "grader": "GPT-6.1 Terra Medium",
+  "scope": "The ten lowest prior placement grades, with ties selected by project rank.",
+  "review_rounds": [
+    {
+      "round": 1,
+      "buildings": [
+        {
+          "rank": 140,
+          "name": "Ross Ade",
+          "previous_grade": 9.0,
+          "independent_grade": 9,
+          "review": {
+            "rank": 140,
+            "score": 9,
+            "findings": [
+              "GIS 403 describes a complex boundary, not the same feature as the open bowl or turf. LiDAR 407721 describes primarily the west pavilion: its IoU with the pavilion is 0.668 versus 0.159 with the entire shell. These discrepancies cannot be treated as a single whole-stadium displacement.",
+              "The 2018 image shows the south end in its earlier configuration; 2023 shows substantial south-end construction. The north horseshoe, playing field and west pavilion are the homologous features to compare across dates; do not fit a common rigid transform to the changed south end. The image and source overlay establish recognizable spatial relationships but do not independently quantify a field-to-model residual.",
+              "Complete projected shell ground coverage resolves the original terrain sampling concern for the modeled tile. The nearby Mollenkopf clearance is from GIS and does not certify a mesh collision."
+            ],
+            "measurement": {
+              "gis": {
+                "area_model": 21103.267,
+                "area_reference": 25641.483,
+                "intersection": 19650.889,
+                "iou": 0.7253,
+                "centroid_delta_east_north_m": [
+                  6.138,
+                  9.212
+                ]
+              },
+              "lidar": {
+                "area_model": 21103.267,
+                "area_reference": 3661.451,
+                "intersection": 3397.3,
+                "iou": 0.159,
+                "centroid_delta_east_north_m": [
+                  -59.965,
+                  -55.966
+                ]
+              },
+              "parts": {
+                "RA_Field_Turf_Goalposts": {
+                  "area_m2": 8954.961,
+                  "gis_iou": 0.0051,
+                  "lidar_iou": 0.0
+                },
+                "RA_Bowl_Concrete_Structure": {
+                  "area_m2": 13627.827,
+                  "gis_iou": 0.5302,
+                  "lidar_iou": 0.0279
+                },
+                "RA_West_Pavilion_Shell": {
+                  "area_m2": 4249.897,
+                  "gis_iou": 0.1339,
+                  "lidar_iou": 0.6681
+                },
+                "RA_Pavilion_Interiors_Structure": {
+                  "area_m2": 3435.717,
+                  "gis_iou": 0.1168,
+                  "lidar_iou": 0.6974
+                }
+              },
+              "terrain_full_projection": {
+                "coverage_fraction": 1.0,
+                "z_minmax_m": [
+                  -0.02,
+                  -0.02
+                ],
+                "intersecting_triangles": 355
+              }
+            },
+            "remaining_10_of_10_gate": "Measure matched field corners, north bowl edges and pavilion edges against the same-phase registered imagery; account for roof displacement and document residuals. Resolve south-end phase separately. No translation is justified from the aggregate GIS centroid."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_a/report.json"
+        },
+        {
+          "rank": 150,
+          "name": "Chauncey Cooperative",
+          "previous_grade": 8,
+          "independent_grade": 8,
+          "review": {
+            "rank": 150,
+            "score": 8,
+            "findings": [
+              "2018 and 2023 show the same principal house roof with a long approximately east-west edge and a separate smaller projection at the east end; the adjacent roof to the south and the basketball court are distinct features. The image is consistent with an approximately east-west structure, but the roof, porch and true wall envelope cannot be equated.",
+              "The roof and foundation give materially different areas and overlap; GIS and roof-derived LiDAR contours also differ. The earlier 170.02 versus 0 degree rectangle-axis comparison by itself does not establish a 10 degree building rotation, since a long-axis orientation is modulo 180 degrees and source definitions differ. The centroid offsets are not evidence of a rigid northward translation.",
+              "Complete footprint terrain coverage resolves the one-point concern on the modeled tile. No quantitative matched imagery-edge fit was obtained, so uncertainty remains in orientation and wall/porch placement."
+            ],
+            "measurement": {
+              "gis": {
+                "area_model": 209.43,
+                "area_reference": 253.352,
+                "intersection": 187.705,
+                "iou": 0.6824,
+                "centroid_delta_east_north_m": [
+                  -0.07,
+                  1.863
+                ]
+              },
+              "lidar": {
+                "area_model": 209.43,
+                "area_reference": 190.05,
+                "intersection": 168.216,
+                "iou": 0.7274,
+                "centroid_delta_east_north_m": [
+                  -0.075,
+                  1.093
+                ]
+              },
+              "parts": {
+                "CC_Ext_Foundation_Site": {
+                  "area_m2": 161.772,
+                  "gis_iou": 0.5595,
+                  "lidar_iou": 0.6968
+                },
+                "CC_Ext_Clapboard_Shell": {
+                  "area_m2": 15.521,
+                  "gis_iou": 0.0463,
+                  "lidar_iou": 0.055
+                },
+                "CC_Ext_Roof_Shingles": {
+                  "area_m2": 209.414,
+                  "gis_iou": 0.6823,
+                  "lidar_iou": 0.7273
+                }
+              },
+              "terrain_full_projection": {
+                "coverage_fraction": 1.0,
+                "z_minmax_m": [
+                  -0.02,
+                  -0.02
+                ],
+                "intersecting_triangles": 7
+              }
+            },
+            "remaining_10_of_10_gate": "Digitize multiple homologous long roof edges and corners in both dated images, estimate registration and roof parallax, then compare separately to model roof and porch; use a true wall outline or reliable wall-visible reference to evaluate the foundation. Propose a rigid shift or rotation only if multiple corresponding features show a consistent improvement."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_a/report.json"
+        },
+        {
+          "rank": 152,
+          "name": "Hanley Hall",
+          "previous_grade": 9,
+          "independent_grade": 10,
+          "review": {
+            "rank": 152,
+            "score": 10,
+            "findings": [
+              "Original roof-to-GIS mismatch compares different contours: the slab/partition projection matches individual GIS footprint 0.968 IoU, whereas the wider eave-bearing roof gives 0.864. LiDAR 407797 merges a larger complex and is not an individual Hanley perimeter. The orthophoto shows the long angled roof and its east wing in the corresponding location and orientation.",
+              "Exact-master terrain covers the entire exterior projection, at modeled -0.02 m, across 37 triangles. That resolves the original one-point coverage gap. The floor is a wall-envelope proxy, and neither this nor the flat modeled terrain is a field survey; these limitations do not prevent a map-level 10."
+            ],
+            "measurement": {
+              "gis": {
+                "area_model": 1354.874,
+                "area_reference": 1184.159,
+                "intersection": 1178.517,
+                "iou": 0.8662,
+                "centroid_delta_east_north_m": [
+                  -0.625,
+                  0.2
+                ]
+              },
+              "lidar": {
+                "area_model": 1354.874,
+                "area_reference": 3660.972,
+                "intersection": 1348.897,
+                "iou": 0.3679,
+                "centroid_delta_east_north_m": [
+                  28.783,
+                  9.256
+                ]
+              },
+              "parts": {
+                "HNLY_Exterior_BrickWalls": {
+                  "area_m2": 44.601,
+                  "gis_iou": 0.0325,
+                  "lidar_iou": 0.012
+                },
+                "HNLY_Exterior_StandingSeamRoofAndWells": {
+                  "area_m2": 1350.489,
+                  "gis_iou": 0.8635,
+                  "lidar_iou": 0.367
+                },
+                "HNLY_Interior_SlabsCeilingsPartitions": {
+                  "area_m2": 1147.028,
+                  "gis_iou": 0.968,
+                  "lidar_iou": 0.3133
+                }
+              },
+              "terrain_full_projection": {
+                "coverage_fraction": 1.0,
+                "z_minmax_m": [
+                  -0.02,
+                  -0.02
+                ],
+                "intersecting_triangles": 37
+              }
+            },
+            "remaining_10_of_10_gate": "None for map-level placement. For a stricter wall or grade claim, independently trace exposed walls and compare real elevation; do not infer survey precision."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_a/report.json"
+        },
+        {
+          "rank": 190,
+          "name": "Mccutcheon Hall",
+          "previous_grade": 9,
+          "independent_grade": 9,
+          "review": {
+            "rank": 190,
+            "score": 9,
+            "findings": [
+              "Original shell-only 0.565 GIS IoU omits the filled interiors of the towers: their vertical shells project to only 130.308 m\u00b2, while each tower structure contributes about 724 m\u00b2. The tower-plus-commons union improves to 0.868 GIS IoU and 0.831 LiDAR IoU, with GIS centroid offset only 0.202 m east and 0.020 m north. Remaining outline disagreement is real as a comparison but includes differing wall/roof/overhang definitions.",
+              "2018 and 2023 imagery show two long towers, central commons and parking along the east interface. Cars and paving meet the commons vicinity; overhead images cannot by themselves establish an exposed coplanar collision. The computed 8.930 m\u00b2 low overlap is entirely beneath commons surfaces above datum, including 7.513 m\u00b2 beneath downward-facing foundation faces. It is not evidence to remove asphalt.",
+              "Terrain under the full structural projection is completely covered by modeled -0.02 m terrain. This addresses modeled coverage, not real grade."
+            ],
+            "measurement": {
+              "gis": {
+                "area_model": 2878.276,
+                "area_reference": 4553.526,
+                "intersection": 2683.586,
+                "iou": 0.5652,
+                "centroid_delta_east_north_m": [
+                  -0.676,
+                  0.161
+                ]
+              },
+              "lidar": {
+                "area_model": 2878.276,
+                "area_reference": 4876.595,
+                "intersection": 2736.108,
+                "iou": 0.5452,
+                "centroid_delta_east_north_m": [
+                  -0.451,
+                  0.001
+                ]
+              },
+              "parts": {
+                "MCUT_Exterior_Towers_Shell": {
+                  "area_m2": 130.308,
+                  "gis_iou": 0.0249,
+                  "lidar_iou": 0.026
+                },
+                "MCUT_Exterior_Commons_Shell": {
+                  "area_m2": 2757.155,
+                  "gis_iou": 0.5432,
+                  "lidar_iou": 0.5212
+                },
+                "MCUT_NorthTower_Interior_Structure": {
+                  "area_m2": 723.999,
+                  "gis_iou": 0.159,
+                  "lidar_iou": 0.1485
+                },
+                "MCUT_SouthTower_Interior_Structure": {
+                  "area_m2": 724.0,
+                  "gis_iou": 0.159,
+                  "lidar_iou": 0.1485
+                }
+              },
+              "full_structure_gis": {
+                "area_model": 4314.294,
+                "area_reference": 4553.526,
+                "intersection": 4119.603,
+                "iou": 0.8676,
+                "centroid_delta_east_north_m": [
+                  0.202,
+                  0.02
+                ]
+              },
+              "full_structure_lidar": {
+                "area_model": 4314.294,
+                "area_reference": 4876.595,
+                "intersection": 4172.126,
+                "iou": 0.8313,
+                "centroid_delta_east_north_m": [
+                  0.427,
+                  -0.14
+                ]
+              },
+              "parking": {
+                "low_overlap_m2": 8.92983821285181,
+                "downward_bottom_overlap_m2": 7.513395118798463,
+                "above_datum_overlap_m2": 8.929838212851944
+              },
+              "terrain_full_projection": {
+                "coverage_fraction": 1.0,
+                "z_minmax_m": [
+                  -0.02,
+                  -0.02
+                ],
+                "intersecting_triangles": 58
+              }
+            },
+            "remaining_10_of_10_gate": "Trace corresponding tower and commons wall or roof edges separately in registered imagery, and check the eastern service/paving boundary at the same elevation. Resolve the residual footprint differences before calling the placement fully verified; no rigid shift is supported by centroid proximity alone."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_a/report.json"
+        },
+        {
+          "rank": 192,
+          "name": "SAMARA (John and Catherine Christian House)",
+          "previous_grade": 9,
+          "independent_grade": 7.5,
+          "review": {
+            "rank": 192,
+            "name": "SAMARA",
+            "current_placement_grade_out_of_10": 7.5,
+            "evidence": [
+              "Exact-hash principal projection is 100% covered by existing terrain, Z -0.0200 to -0.0186 m; this flat surface is not evidence of actual site slope.",
+              "2018 bare-earth values in the 0\u20132 m exterior ring have p10 671.698 and p90 673.402 raw units; 5\u201310 m ring p10 666.231 and p90 676.448. They support non-flat surrounding terrain but not a wall-level survey.",
+              "Model Cherokee concrete extends Z 0 to 0.659 m, brick pavers 0 to 0.060 m and mahogany door material begins at 0.070 m. These are model geometry, not independently measured as-built elevations.",
+              "HABS IN-247 measured site plan sheet 02 and entrance/section drawings are the appropriate relative site and architectural datum evidence; prior architectural grade records three entry steps and Z_MAIN=0.659 m as a model adaptation. Confirm actual drawing labels and common physical point before equating either model value with the measured entrance datum."
+            ],
+            "ground_treatment": "Modify or locally replace the existing covered terrain, cutting it around slabs, pavers and walls; retain the modeled building's level orientation. Register HABS sheet 02 to fixed building corners, transfer its contours and entrance/section elevations to the same relative datum, and blend outward to the raster's verified relative shape. Preserve real steps and terrace edges instead of intersecting or burying them. Do not stack a coincident pad over existing terrain.",
+            "threshold_or_grade_anchor": "HABS IN-247 entrance and building section datum, tied to the same identifiable entrance or finished floor on sheet 02; the modeled 0.659 m main-level value is only a candidate correspondence, not a verified survey elevation.",
+            "remaining_10_of_10_gates": [
+              "Read and register actual HABS sheet 02 contours and entrance/section labels, including unit and contour interval; measure their relationship to corresponding model slab and door.",
+              "Check multiple exterior grade points and footings against current photographs or survey, and establish any raster-to-model relative offset at an observable grade point.",
+              "Verify XY and rotation using at least three fixed ground features in registered 2018/2023 imagery or a site survey; distinguish roof parallax and canopy from walls."
+            ],
+            "prioritized_fixes": [
+              "P1: Digitize plan contours and entrance grade; use a relative entrance anchor to shape terrain outside actual pavers and slabs.",
+              "P2: Blend graded local cut into the surrounding terrain, then inspect sections through each terrace, stairs and doorway; retain a single visible ground surface.",
+              "P3: Recheck survey-supported placement before any numerical XY, yaw or global Z change."
+            ]
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_b/result.json"
+        },
+        {
+          "rank": 196,
+          "name": "Faith West Community Center",
+          "previous_grade": 9,
+          "independent_grade": 7.0,
+          "review": {
+            "rank": 196,
+            "name": "Faith West",
+            "current_placement_grade_out_of_10": 7.0,
+            "evidence": [
+              "Exact-hash terrain intersection covers 0 of 3275.1637 m\u00b2 principal projection; no terrain faces overlap. This corrects the earlier sparse-hit diagnosis and justifies missing local ground, not a blanket elevation change.",
+              "2018 bare-earth 0\u20132 m exterior ring p10 715.009 and p90 715.965 raw units, 995 samples; a modest but nonzero grade variation may be present. Raster near walls and beneath the building is interpolated and cannot locate door sills.",
+              "Model exterior limestone wall material begins at Z 0 and brick at Z 0.420 m; the latter is a material transition, not proof of exterior grade or threshold.",
+              "The Faith West research dossier identifies KJG architectural exterior photographs kjg_photo_05.jpg and faith_west_campus_ext.jpg and Titan aerial as evidence for east main entrance and cafe patio. These are specific source-photo targets for tracing pavement and checking doorway-to-grade, not surveyed elevations."
+            ],
+            "ground_treatment": "An isolated local site ground mesh is justified because existing terrain has zero overlap. Bound it by observable walks, patio, parking and roadway, triangulate a graded surface from verified exterior raster differences and entrance observations, cut around building walls, and meet modeled walk/door edges. Bridge it to any neighboring terrain where they meet; avoid a floating coplanar rectangle and mark the vertical tie provisional.",
+            "threshold_or_grade_anchor": "East main entrance threshold and adjoining pavement in KJG kjg_photo_05.jpg, as identified in research/second_pass/buildings/faith_west_community_center_84aa829/README.md; obtain original photograph and surveyed threshold/pavement elevation or dimension. No independent numeric threshold established here.",
+            "remaining_10_of_10_gates": [
+              "Obtain threshold-to-adjacent-grade measurement or construction grading plan at east entrance and cafe; confirm raster units and vertical tie.",
+              "Trace 2018/2023 pavement and entrances and assess registered fixed points; reviewer_b's 8 m road width was hypothetical.",
+              "Check local mesh boundary and connections to surrounding modeled terrain and prevent buried doors or visible gaps."
+            ],
+            "prioritized_fixes": [
+              "P1: Create a local site ground mesh using relative grades and observed pavement boundaries, anchored provisionally to the identified entrance pending measurement.",
+              "P2: Inspect entrance, cafe patio, gym and residential perimeter sections; match actual thresholds and transition to existing terrain.",
+              "P3: Do not translate or rotate the asset without additional independent control."
+            ]
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_b/result.json"
+        },
+        {
+          "rank": 198,
+          "name": "Redeemer Lutheran Church",
+          "previous_grade": 9,
+          "independent_grade": 7.0,
+          "review": {
+            "rank": 198,
+            "name": "Redeemer Lutheran Church",
+            "current_placement_grade_out_of_10": 7.0,
+            "evidence": [
+              "Exact-hash terrain coverage is 0 of 868.5093 m\u00b2 principal projection. Separate local ground is warranted, with site-boundary integration.",
+              "The manually traced approximate pavement in 198-driveway-measured.png includes pedestrian apron; it is a broad 2D plan trace, not a surveyed vehicle envelope. The RLC_Ext_Shell low projection overlap is 13.903 m\u00b2, of which concrete is 13.810 m\u00b2 and brick only 0.094 m\u00b2; low concrete is Z 0\u20130.165 m. A paving-on-paving overlap is not a wall collision.",
+              "Grille and HVAC low projections overlap the trace by 1.002 and 1.446 m\u00b2 respectively, and mulch 1.374 m\u00b2; component placement and actual use must be checked against the photo and registered trace. The apparent 0.094 m\u00b2 brick overlap is small relative to registration and tracing uncertainty and a projected triangle is not a 3D collision.",
+              "2018 bare-earth 0\u20132 m exterior p10 717.584 and p90 727.402 raw units: a large local range that requires spatial inspection and validation, not a single fitted flat grade or assumed continuous steep slope."
+            ],
+            "ground_treatment": "Create a bounded local ground surface joining existing site edges and a separately traced walkway/drive; anchor to the observable south entry pavement and north parking entrance using measured thresholds. Inspect raster around its sharp high/low transition for interpolation or feature artifacts before applying its shape; include retaining or grade breaks only if corroborated. Cut ground around the building and merge or trim modeled apron where pavement overlaps instead of doubling faces.",
+            "threshold_or_grade_anchor": "South entry double doors and adjacent entry plaza shown in redeemer_blog_DSC00622.jpg, identified in research/second_pass/buildings/redeemer_lutheran_church_2e5ce2f/README.md; the north parking-lot vestibule and pavement provide a second check. Obtain original photo and measure threshold-to-pavement or survey elevations; no independently measured numerical threshold is established.",
+            "remaining_10_of_10_gates": [
+              "Inspect registered 2018 and 2023 imagery and source photo, trace the conservative visible vehicle pavement separately from pedestrian apron with uncertainty, and compare at ground-level walls, grille and HVAC.",
+              "Measure a doorway threshold and neighboring grade; validate anomalous raster high/low transition and tie relative heights to model Z without assuming a NAVD88 mapping.",
+              "Check new local mesh against parking, walks and any adjacent terrain with no gaps or duplicate surfaces."
+            ],
+            "prioritized_fixes": [
+              "P1: Preserve whole-church transform; distinguish wall, paving, grille, HVAC and landscaping at the traced edge and only trim or reposition a specific site component if registration and source photos support it.",
+              "P2: Add bounded local terrain with a provisional entrance tie, retaining concrete apron as pavement and resolving coplanar overlap locally.",
+              "P3: Survey the north and south thresholds and pavement edge; use those observations to refine relative grade and determine whether any wall/pavement conflict remains."
+            ]
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_b/result.json"
+        },
+        {
+          "rank": 200,
+          "name": "Alpha Phi",
+          "previous_grade": 9,
+          "independent_grade": 9.0,
+          "review": {
+            "rank": 200,
+            "name": "Alpha Phi",
+            "score": 9.0,
+            "independent_measurements": {
+              "objects": [
+                "82",
+                "84",
+                "85"
+              ],
+              "model_area_m2": 546.9418125000001,
+              "lidar_area_m2": 715.6822616693585,
+              "overlap_m2": 519.9092599487536,
+              "iou": 0.7000119695933898,
+              "model_long_axis_length_angle": [
+                30.9109054174221,
+                52.71050028545122
+              ],
+              "lidar_long_axis_length_angle": [
+                37.29558896583394,
+                148.97215779537217
+              ],
+              "lidar_minus_model_centroid_m": [
+                3.0596358734517253,
+                0.5612537866397815
+              ]
+            },
+            "findings": [
+              "Model roof and walls projected area 546.94 m\u00b2; 2018 LiDAR contour 715.68 m\u00b2, overlap 519.91 m\u00b2 and IoU 0.700. GIS wall ring agreement near 0.999 is expected because the model was built from that ring and is not independent verification.",
+              "2018 and 2023 imagery show the same broad L-shaped roof; imagery and roof contour do not establish the wall boundary or a dated expansion. No evidence justifies shifting the building to match the LiDAR centroid.",
+              "Existing full-projection terrain analysis reports 100% modeled surface coverage at Z=-0.02 m; masonry minimum -0.10 m indicates 0.08 m model subgrade embedment, not measured real-world grade. Prior modeled service pavement separation is 11.920 m."
+            ],
+            "remaining_10_of_10_gate": "Independent dimensioned wall and roof boundaries and grade/site verification to resolve LiDAR versus GIS contours; fix any demonstrated discrepancies."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_c/result.json"
+        },
+        {
+          "rank": 204,
+          "name": "Chi Psi",
+          "previous_grade": 9,
+          "independent_grade": 9.0,
+          "review": {
+            "rank": 204,
+            "name": "Chi Psi",
+            "score": 9.0,
+            "independent_measurements": {
+              "objects": [
+                "171",
+                "172",
+                "175"
+              ],
+              "model_area_m2": 573.6369375000012,
+              "lidar_area_m2": 472.84358945303825,
+              "overlap_m2": 463.5905739466107,
+              "iou": 0.795331213989029,
+              "model_long_axis_length_angle": [
+                29.071555362253523,
+                147.73040571315434
+              ],
+              "lidar_long_axis_length_angle": [
+                24.876167042716197,
+                57.74021804229106
+              ],
+              "lidar_minus_model_centroid_m": [
+                -1.199505752533014,
+                0.11751599071988039
+              ]
+            },
+            "findings": [
+              "Lodge roof location matches the 2018 and 2023 imagery; the physical placement is supported independently of present exclusive occupancy. 2018 LiDAR overlap 463.59 m\u00b2, IoU 0.795, centroid offset 1.21 m; rectangle axes differ by 89.99 degrees, equivalent orientations. Differences in contour include roof and projecting components.",
+              "Address-specific Chi Psi lodge announcement supports 950 David Ross in 2024; Purdue GIS Zeta Psi label is conflicting occupancy evidence and its GIS polygon is not reliable grounds for translating the lodge.",
+              "Full-projection modeled terrain coverage is 100% at Z=-0.02 m; prior modeled parking separation 1.952 m."
+            ],
+            "remaining_10_of_10_gate": "Independent dimensioned current roof and wall footprint, facade and grade confirmation. Resolve chapter occupancy separately if the assignment asserts exclusivity."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_c/result.json"
+        },
+        {
+          "rank": 206,
+          "name": "Fairway Cooperative",
+          "previous_grade": 9,
+          "independent_grade": 8.5,
+          "review": {
+            "rank": 206,
+            "name": "Fairway Cooperative / BYX",
+            "score": 8.5,
+            "independent_measurements": {
+              "objects": [
+                "98",
+                "100"
+              ],
+              "model_area_m2": 683.7406875000011,
+              "lidar_area_m2": 610.8244140585281,
+              "overlap_m2": 585.8128852731622,
+              "iou": 0.8265411688494753,
+              "model_long_axis_length_angle": [
+                42.07725847055678,
+                121.00096963325879
+              ],
+              "lidar_long_axis_length_angle": [
+                41.36272869582406,
+                119.87380294786799
+              ],
+              "lidar_minus_model_centroid_m": [
+                0.2642936175120667,
+                0.24302420886709797
+              ]
+            },
+            "findings": [
+              "2018 and 2023 imagery show the earlier residence. Raw OSM way 220568267 version 3 has timestamp 2023-10-12; this source geometry predates the City 2025-11-20 three-story addition permit. Independent model-versus-2018 LiDAR IoU 0.827 and centroid separation 0.36 m substantiate the older-phase location, not the as-expanded 2026 configuration.",
+              "City permit 27954 is primary evidence of a new addition; 2026-09-28 WLFI reporting describes an expanded residence. The available imagery cannot identify or measure the addition, and a post-expansion primary site plan or dated as-built image was not established in this review. The GIS ring date and phase remain uncertain.",
+              "Full-projection modeled terrain coverage is 100% at Z=-0.02 m. Prior component check gives masonry-to-modeled-parking separation 0.208 m and roof XY overlap 0.0020 m\u00b2; roof Z starts at 6.206 m, so this overlap does not demonstrate a three-dimensional clash. Precision and modeled pavement limit interpretation."
+            ],
+            "remaining_10_of_10_gate": "Obtain post-expansion primary dimensioned site/as-built plan or dated ground/aerial imagery establishing added footprint, heights and pavement; compare to exact saved model and correct any demonstrated mismatch. Verify grade against real site evidence."
+          },
+          "review_artifact": "tmp/master_bottom10_20261211/regrade_c/result.json"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+      "grader": "GPT-6.1 Terra Medium",
+      "method": "2018 USGS original point-return comparison against exact-master evaluated triangles.",
+      "buildings": [
+        {
+          "rank": 140,
+          "independent_grade": 8,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar_regrade_a/report.md",
+          "finding": "Field level matches within the field. Exterior level changes are materially larger than the flat model terrain represents."
+        },
+        {
+          "rank": 150,
+          "independent_grade": 8,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar_regrade_a/report.md",
+          "finding": "Matched roof-like cluster near model; canopy and separate wall and porch contours leave unresolved boundaries."
+        },
+        {
+          "rank": 190,
+          "independent_grade": 9,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar_regrade_a/report.md",
+          "finding": "Similar tower-height residuals with mixed surfaces and local ground uncertainty. No quantified whole-building correction supported."
+        },
+        {
+          "rank": 200,
+          "independent_grade": 7.5,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar_regrade_c/measurements.json",
+          "finding": "Dominant observed roof plane is approximately 1.8\u20132.0 m below the model relative to local terrain."
+        },
+        {
+          "rank": 204,
+          "independent_grade": 8.5,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar_regrade_c/measurements.json",
+          "finding": "Principal roof residual near 0.17 m, with unresolved site relief."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+      "grader": "GPT-6.1 Terra Medium",
+      "method": "Tippecanoe County true-orthophoto and additional ground/roof LiDAR controls.",
+      "buildings": [
+        {
+          "rank": 150,
+          "independent_grade": 8,
+          "review_artifact": "tmp/master_bottom10_20261211/county_ortho_regrade_a/report.md"
+        },
+        {
+          "rank": 190,
+          "independent_grade": 9,
+          "review_artifact": "tmp/master_bottom10_20261211/county_ortho_regrade_a/report.md"
+        },
+        {
+          "rank": 198,
+          "independent_grade": 6,
+          "review_artifact": "tmp/master_bottom10_20261211/lidar/redeemer-wing-heights.json",
+          "finding": "Classified north and south access spot grades differ by 3.13 m, and corresponding EPDM roof datums differ by 2.74 m. Model uses common near-zero base. North vehicular area is distinct from pedestrian approach. An evidence-backed correction requires separate wing/interface elevations."
+        },
+        {
+          "rank": 204,
+          "independent_grade": 8.5,
+          "review_artifact": "tmp/master_bottom10_20261211/chi_county_review/check.py",
+          "finding": "Same physical orientation and approximate location. Image/model visible roof corners differ about 1.5\u20132.8 m. Image registration, vegetation and the roof edge definition prevent a quantified roof correction. Nearby controls support site slope."
+        }
+      ]
+    }
+  ],
+  "unresolved_placement_count": 9,
+  "additional_evidence": {
+    "blender_fresh_open_log": "tmp/master_bottom10_20261211/blender-baseline.log",
+    "terrain_coverage": {
+      "140": {
+        "principal_projection_area_m2": 21101.9484,
+        "covered_area_m2": 21101.9484,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 355,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "150": {
+        "principal_projection_area_m2": 209.6318,
+        "covered_area_m2": 209.6318,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 7,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "152": {
+        "principal_projection_area_m2": 1354.9025,
+        "covered_area_m2": 1354.9025,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 37,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "190": {
+        "principal_projection_area_m2": 2877.8604,
+        "covered_area_m2": 2877.8604,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 58,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "192": {
+        "principal_projection_area_m2": 349.3793,
+        "covered_area_m2": 349.3793,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 7,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.0186
+        ]
+      },
+      "196": {
+        "principal_projection_area_m2": 3275.1637,
+        "covered_area_m2": 0.0,
+        "coverage_percent": 0.0,
+        "terrain_faces_with_overlap": 0,
+        "min_max_ground_z_m": null
+      },
+      "198": {
+        "principal_projection_area_m2": 868.5093,
+        "covered_area_m2": 0.0,
+        "coverage_percent": 0.0,
+        "terrain_faces_with_overlap": 0,
+        "min_max_ground_z_m": null
+      },
+      "200": {
+        "principal_projection_area_m2": 547.0831,
+        "covered_area_m2": 547.0831,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 26,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "204": {
+        "principal_projection_area_m2": 573.5387,
+        "covered_area_m2": 573.5387,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 21,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      },
+      "206": {
+        "principal_projection_area_m2": 683.5131,
+        "covered_area_m2": 683.5131,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 23,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.02
+        ]
+      }
+    },
+    "dated_imagery_comparison": "All ten Indiana Current Imagery exports are pixel-identical to the dated 2023 layer at the same extent. The 2025 annual layer returns transparent pixels for these sites.",
+    "faith_west_redeemer_and_samara_dem": "tmp/master_bottom10_20261211/ground-and-access.json",
+    "ross_ade_goalpost_landmarks": {
+      "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+      "source_registration": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-86.92041943332569%2C40.43261661286891%2C-86.91653004469032%2C40.436506001504284&bboxSR=4326&imageSR=4326&size=1000%2C1000&format=png32&f=json",
+      "ortho_crossbar_pixels": [
+        [
+          467,
+          411
+        ],
+        [
+          554,
+          657
+        ]
+      ],
+      "sensitivity_pixels": 3,
+      "real": {
+        "centroid": [
+          -401.48495530031454,
+          780.5077077216072
+        ],
+        "distance_m": 110.04961122966651,
+        "north_axis_deg": 105.11592042805432,
+        "points_campus_xy_m": [
+          [
+            -415.83392620005236,
+            833.6286665520788
+          ],
+          [
+            -387.1359844005767,
+            727.3867488911355
+          ]
+        ]
+      },
+      "model": {
+        "centroid": [
+          -401.96197509765625,
+          782.51171875
+        ],
+        "distance_m": 110.74717712402344,
+        "north_axis_deg": 105.04577456744958,
+        "points_campus_xy_m": [
+          [
+            -416.33642578125,
+            835.987060546875
+          ],
+          [
+            -387.5874938964844,
+            729.0364379882812
+          ]
+        ]
+      },
+      "model_points_minus_source_m": [
+        [
+          -0.5024995811976396,
+          2.358393994796188
+        ],
+        [
+          -0.45150949590765777,
+          1.6496890971457105
+        ]
+      ],
+      "analysis": "Roof and stadium-complex boundaries are not used. Crossbar centers are approximate image readings and elevated objects. Transfer to elevated crossbar projection can include orthorectification and viewing effects."
+    },
+    "fairway_2026_expansion": "The OSM outline was last edited in 2023. The September 2026 WLFI video confirms completed use of the expansion, but the available ground-level exterior clip does not show its full footprint.",
+    "campus_component_regrade": "tmp/master_bottom10_20261211/regrade_matched_landmarks/report.json",
+    "fairway_permit_27954_review": "tmp/master_bottom10_20261211/fairway_permit_review/review.md",
+    "samara_habs_grade_control_review": "tmp/master_bottom10_20261211/habs_control_review/findings.md",
+    "usgs_raw_lidar_crop_source": "tmp/master_bottom10_20261211/lidar/crop-source.json",
+    "lidar_site_controls": "tmp/master_bottom10_20261211/lidar/site-height-controls.json",
+    "fresh_2025_naip": "USDA NAIP imagery dated 2025-07-22 is available as independent phase corroboration for these sites. It predates Fairway permit 27954.",
+    "off_campus_parcel_controls": "tmp/master_bottom10_20261211/offcampus_site_control/README.md",
+    "county_true_orthophotos": {
+      "files": "tmp/master_bottom10_20261211/county-ortho",
+      "source": "Tippecanoe County Aerial2025_TrueCertifiedWGS84",
+      "limits": "Service labels imagery 2025. Exact acquisition dates and local registration are unverified."
+    },
+    "county_true_ortho_chauncey_mccutcheon_regrade": "tmp/master_bottom10_20261211/county_ortho_regrade_a/report.md",
+    "fairway_county_footing_review": "tmp/master_bottom10_20261211/fairway_county_review/review.md",
+    "verified_goal_count": 1,
+    "latest_reviewed_master_revisions": "The live master has one verified 10/10 entry, Hanley Hall. Candidate scores are recorded separately by SHA and do not change the live-master grades.",
+    "ross_ade_spatial_grade_controls": "tmp/master_bottom10_20261211/lidar/140-matched-ground-controls.json",
+    "faith_west_missing_northwestern_segment": "tmp/master_bottom10_20261211/offcampus_site_control/faith-northwestern-connector-grade.json",
+    "placement_progress_note": "No candidate has been promoted. The live master and approved linked source files retain their verified hashes.",
+    "fairway_owner_drawings": {
+      "campaign_site": "https://purduebyx.com/",
+      "source_site_and_basement_plan": "https://purduebyx.com/wp-content/uploads/2026/01/parking.png",
+      "source_first_second_floors": "https://purduebyx.com/wp-content/uploads/2026/01/floors.png",
+      "source_model_render": "https://purduebyx.com/wp-content/uploads/2026/01/drawfront.png",
+      "plan_registration": "tmp/master_bottom10_20261211/fairway_county/project-page/plan-registration.json",
+      "registered_overlay": "tmp/master_bottom10_20261211/fairway_county/project-page/plan-registration-overlay.jpg",
+      "finding": "Public plan matched by a similarity to the retained near-rectangular roof. The preliminary added outline is roughly 400 m\u00b2 in plan. Selected trench axes broadly agree with the added footprint, but construction lines, exterior walls and eaves require separate checks. Finishing dimensions and exact plan revision are unresolved."
+    },
+    "fairway_source_date_scope": "User accepts mixed-date placement evidence, including older intact imagery when excavation obscures ground features. The staged wing uses the public owner plans; existing access and retained context can use the 2023 state ortho or July 2025 NAIP."
+  },
+  "terrain_candidate_reviews": [
+    {
+      "file": "purdue_campus_master_bottom10_terrain_stage.blend",
+      "master_sha256": "a8abee13369ac38a5fe23b07e8b92ee41646cc462f651c02774b954197ff1271",
+      "status": "REJECTED_FOR_PROMOTION",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "192": 7.5,
+        "196": 7.5,
+        "198": 7
+      },
+      "findings": {
+        "192": "Full modeled coverage. Terrain buries parts of Northwestern Avenue. Measured HABS sections currently lack a reproducible terrain-datum registration.",
+        "196": "Full modeled coverage. Rectangular patch terminates before site transitions and entrance elevations remain provisional.",
+        "198": "Full modeled coverage. Rectangular patch truncates pavement and surrounding grade. Entrance elevation and driveway interface remain provisional."
+      },
+      "inspection": "tmp/master_bottom10_20261211/stage-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/stage-preservation.json",
+      "review_checks": "tmp/master_bottom10_20261211/regrade_stage_terrain"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_samara_road_stage.blend",
+      "master_sha256": "e385e7927e8a4a48add55274fb1456cff638a62a93acd29f60aab877820267c6",
+      "status": "REJECTED_FOR_PROMOTION",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "192": 7
+      },
+      "findings": {
+        "192": "Clears all 166.23 m\u00b2 of arterial overlap inside the first zone. Residual road and curb intrusion remains outside it, and the model rises across two east controls where 2018 LiDAR falls."
+      },
+      "inspection": "tmp/master_bottom10_20261211/samara-road-verified.json",
+      "review_checks": "tmp/master_bottom10_20261211/samara_road_regrade/report.md"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_samara_relief_stage.blend",
+      "master_sha256": "a79cb293494bc054561cb235bc3d3fe3350c2c33c0bbf6b72e19369e5fb80fa6",
+      "status": "SUPERSEDED_AFTER_LOCAL_GEOMETRY_CHECK",
+      "scores": {},
+      "findings": {
+        "192": "Road clearance and relative slope improved. The under-slab interpolation exposed visible terrain through low concrete and paver faces."
+      },
+      "inspection": "tmp/master_bottom10_20261211/samara-relief-visible-contact.json"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_samara_relief_r2_stage.blend",
+      "master_sha256": "65c2fba35decf605e11456bd38392746bf85c2033a2bae4987db713637706099",
+      "status": "INDEPENDENT_8_OF_10_CANDIDATE",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "192": 8
+      },
+      "findings": {
+        "192": "Master-only 2.172 m downward shift uses the relative LiDAR road-to-roof tie. Review recommends promotion at map precision, with road grade, access connections and patch joins still unresolved. Candidate remains separate pending final placement grade."
+      },
+      "inspection": "tmp/master_bottom10_20261211/samara-relief-r2-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/samara-relief-r2-preservation.json",
+      "review_checks": "tmp/master_bottom10_20261211/samara_relief_r2_review/report.md"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_faith_site_stage.blend",
+      "master_sha256": "1488733f321075aa9dba3cbdfab2d7e2a401dc22e18d7e1ff0430a8d3f7099a4",
+      "status": "SUPERSEDED_AFTER_LOCAL_GEOMETRY_CHECK",
+      "scores": {},
+      "findings": {
+        "196": "Matched west patio to classified LiDAR and added polygonal scene terrain across the measured parcel. Full coverage achieved, but terrain buries parts of the playground."
+      },
+      "inspection": "tmp/master_bottom10_20261211/faith-site-terrain-contact.json"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_faith_site_r2_stage.blend",
+      "master_sha256": "f8b9779f74ca730e3ecae53dd2cc9ff023934fbd8ea8d6fee6d0a224cd920a70",
+      "status": "INDEPENDENT_7_OF_10_CANDIDATE",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "196": 7
+      },
+      "findings": {
+        "196": "Full parcel coverage and local matched patio datum, with no sampled significant penetration. Same-source terrain RMSE 0.0685 m. Northwestern Avenue road connection, curb and parking details, visible contact and roof/site fit must still be checked."
+      },
+      "inspection": "tmp/master_bottom10_20261211/faith-site-r2-verified.json",
+      "review_checks": "tmp/master_bottom10_20261211/faith_site_r2_review/REPORT.md"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_faith_connector_r2_stage.blend",
+      "master_sha256": "4efc5d3dba85399d3499c368f0d9a2035c781241d8ad8441e18dddc0c203428f",
+      "status": "INDEPENDENT_7_5_OF_10_CANDIDATE",
+      "scores": {
+        "196": 7.5
+      },
+      "findings": {
+        "196": "A contiguous asphalt candidate connects the approved 14 m road end to the two source-traced access transitions. Maximum old-to-new seam Z residual 0.74 mm, parcel paved contact ~8.04 m and max Z difference 11.1 mm at measured common points. The original ground and asset move down together by 1 m using independent same-feature patio and road-seam LiDAR controls. Degree of approximation and further optical validation remain for independent review. Independent review confirmed route alignment and identified unfinished divided-road, intersection and visual contact details."
+      },
+      "inspection": "tmp/master_bottom10_20261211/faith-connector-r2-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/faith-connector-r2-geometry.json",
+      "review_checks": "tmp/master_bottom10_20261211/faith_connector_r2_review/REPORT.md"
+    }
+  ],
+  "latest_live_master_grades": {
+    "140": 8,
+    "150": 8,
+    "152": 10,
+    "190": 9,
+    "192": 7.5,
+    "196": 7,
+    "198": 6,
+    "200": 7.5,
+    "204": 8.5,
+    "206": 8.5
+  },
+  "building_candidate_reviews": [
+    {
+      "file": "purdue_campus_master_bottom10_alpha_phi_stage.blend",
+      "master_sha256": "7046b3632f7ae25719eaf406d0b80b2d2049992b27f28df03f91ef04f039a675",
+      "status": "HOLD_FOR_MORE_NARROW_CORRECTION",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "200": 8.5
+      },
+      "findings": {
+        "200": "Main roof median residual improves from -1.78 m to +0.02 m; lower doors, stairs, canopy and interiors were compressed without equivalent measurement support. Terrain slope and access grade are unresolved."
+      },
+      "review_checks": "tmp/master_bottom10_20261211/alpha_phi_stage_regrade/roof.json"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_alpha_phi_upper_stage.blend",
+      "master_sha256": "4dedb483c99a6e3b808d70a9cd5d97645882ccd1de83e27106862fe3b8b2eed5",
+      "status": "INDEPENDENT_8_OF_10_CANDIDATE",
+      "grader": "GPT-6.1 Terra Medium",
+      "scores": {
+        "200": 8
+      },
+      "findings": {
+        "200": "Reviewer supports promotion as an incremental improvement. Lower geometry is preserved through 5.5 m; roof trajectory lowers uniformly by 1.8 m and dominant residual improves to +0.02 m. Upper roof, facade, interior and access/ground gates remain."
+      },
+      "inspection": "tmp/master_bottom10_20261211/alpha-phi-upper-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/alpha-phi-upper-preservation.json"
+    },
+    {
+      "file": "purdue_campus_master_bottom10_fairway_wing_stage.blend",
+      "master_sha256": "22c781cb3fc955242cfc1b0acc357f832acf27f5a6a5bbc95bc2188e8d30e124",
+      "status": "INDEPENDENT_7_5_OF_10_CANDIDATE",
+      "scores": {
+        "206": 7.5
+      },
+      "inspection": "tmp/master_bottom10_20261211/fairway-wing-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/fairway-wing-preservation.json",
+      "grader": "GPT-6.1 Terra Medium",
+      "review_checks": "tmp/master_bottom10_20261211/fairway_wing_saved_review/report.md",
+      "findings": {
+        "206": "Owner plans and intact older references support placement; mixed dates accepted. Review identified the duplicated wall, 10.19 m\u00b2 roof projection overlap and unresolved trim, geometry and finish detail."
+      }
+    },
+    {
+      "file": "purdue_campus_master_bottom10_fairway_junction_stage.blend",
+      "master_sha256": "18f4864384913447b14f57b408bf08cd2e76ffde3c07b50779f42cdc452853ee",
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "scores": {},
+      "inspection": "tmp/master_bottom10_20261211/fairway-junction-verified.json",
+      "preservation": "tmp/master_bottom10_20261211/fairway-junction-geometry.json",
+      "junction_intersection_checks": "tmp/master_bottom10_20261211/fairway-junction-bvh.json",
+      "findings": {
+        "206": "No new wall triangles on the attachment edge. Roof XY overlap under 0.0001 m\u00b2, and sampled seam variation max 0.0123 m. Retained trim remains in place, and the original interior wall opening is unverified. The addition retains provisional fa\u00e7ade and roof details."
+      }
+    }
+  ]
+}

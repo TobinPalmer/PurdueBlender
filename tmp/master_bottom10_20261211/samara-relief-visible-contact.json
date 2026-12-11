@@ -1,0 +1,17 @@
+{
+  "master_sha256": "a79cb293494bc054561cb235bc3d3fe3350c2c33c0bbf6b72e19369e5fb80fa6",
+  "terrain_vs_low_upward_material_surfaces": {
+    "Samara_Driveway_Brick_Paver": {
+      "max_terrain_above_top_surface_m": 0.2267109494087549,
+      "triangle_pair_plan_overlap_m2": 49.09021352790311,
+      "triangle_pair_count": 144,
+      "triangle_pairs_with_terrain_above_top_by_1mm": 40
+    },
+    "Samara_Cherokee_Concrete": {
+      "max_terrain_above_top_surface_m": 1.9455253247824942,
+      "triangle_pair_plan_overlap_m2": 110.79491671919844,
+      "triangle_pair_count": 307,
+      "triangle_pairs_with_terrain_above_top_by_1mm": 127
+    }
+  }
+}

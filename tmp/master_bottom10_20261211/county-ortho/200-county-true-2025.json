@@ -1,0 +1,17 @@
+{
+  "href": "https://maps.tippecanoe.in.gov/image/rest/directories/arcgisoutput/Aerial2025_TrueCertifiedWGS84_MapServer/_ags_map50e6770ff985467e87729b2a9cc987a3.png",
+  "width": 1050,
+  "height": 1050,
+  "extent": {
+    "xmin": -86.92753223137653,
+    "ymin": 40.43362915779287,
+    "xmax": -86.92619134127064,
+    "ymax": 40.434970047898766,
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    }
+  },
+  "scale": 537.2936972361803,
+  "source_query": "https://maps.tippecanoe.in.gov/image/rest/services/Aerial2025_TrueCertifiedWGS84/MapServer/export?bbox=-86.92753223137655%2C40.43362915779287%2C-86.92619134127065%2C40.434970047898766&bboxSR=4326&imageSR=4326&size=1050%2C1050&format=png32&transparent=false&f=json"
+}

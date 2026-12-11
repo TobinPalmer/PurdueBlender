@@ -1,0 +1,108 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "hash_method": "Independent sha256sum of purdue_campus_master.blend",
+  "scope": "Placement review; scores are judgment, not survey certification. Measurements use approximate local map coordinates and principal object projections from exact-master triangle export.",
+  "ranks": [
+    {
+      "rank": 200,
+      "name": "Alpha Phi",
+      "score": 9.0,
+      "independent_measurements": {
+        "objects": [
+          "82",
+          "84",
+          "85"
+        ],
+        "model_area_m2": 546.9418125000001,
+        "lidar_area_m2": 715.6822616693585,
+        "overlap_m2": 519.9092599487536,
+        "iou": 0.7000119695933898,
+        "model_long_axis_length_angle": [
+          30.9109054174221,
+          52.71050028545122
+        ],
+        "lidar_long_axis_length_angle": [
+          37.29558896583394,
+          148.97215779537217
+        ],
+        "lidar_minus_model_centroid_m": [
+          3.0596358734517253,
+          0.5612537866397815
+        ]
+      },
+      "findings": [
+        "Model roof and walls projected area 546.94 m\u00b2; 2018 LiDAR contour 715.68 m\u00b2, overlap 519.91 m\u00b2 and IoU 0.700. GIS wall ring agreement near 0.999 is expected because the model was built from that ring and is not independent verification.",
+        "2018 and 2023 imagery show the same broad L-shaped roof; imagery and roof contour do not establish the wall boundary or a dated expansion. No evidence justifies shifting the building to match the LiDAR centroid.",
+        "Existing full-projection terrain analysis reports 100% modeled surface coverage at Z=-0.02 m; masonry minimum -0.10 m indicates 0.08 m model subgrade embedment, not measured real-world grade. Prior modeled service pavement separation is 11.920 m."
+      ],
+      "remaining_10_of_10_gate": "Independent dimensioned wall and roof boundaries and grade/site verification to resolve LiDAR versus GIS contours; fix any demonstrated discrepancies."
+    },
+    {
+      "rank": 204,
+      "name": "Chi Psi",
+      "score": 9.0,
+      "independent_measurements": {
+        "objects": [
+          "171",
+          "172",
+          "175"
+        ],
+        "model_area_m2": 573.6369375000012,
+        "lidar_area_m2": 472.84358945303825,
+        "overlap_m2": 463.5905739466107,
+        "iou": 0.795331213989029,
+        "model_long_axis_length_angle": [
+          29.071555362253523,
+          147.73040571315434
+        ],
+        "lidar_long_axis_length_angle": [
+          24.876167042716197,
+          57.74021804229106
+        ],
+        "lidar_minus_model_centroid_m": [
+          -1.199505752533014,
+          0.11751599071988039
+        ]
+      },
+      "findings": [
+        "Lodge roof location matches the 2018 and 2023 imagery; the physical placement is supported independently of present exclusive occupancy. 2018 LiDAR overlap 463.59 m\u00b2, IoU 0.795, centroid offset 1.21 m; rectangle axes differ by 89.99 degrees, equivalent orientations. Differences in contour include roof and projecting components.",
+        "Address-specific Chi Psi lodge announcement supports 950 David Ross in 2024; Purdue GIS Zeta Psi label is conflicting occupancy evidence and its GIS polygon is not reliable grounds for translating the lodge.",
+        "Full-projection modeled terrain coverage is 100% at Z=-0.02 m; prior modeled parking separation 1.952 m."
+      ],
+      "remaining_10_of_10_gate": "Independent dimensioned current roof and wall footprint, facade and grade confirmation. Resolve chapter occupancy separately if the assignment asserts exclusivity."
+    },
+    {
+      "rank": 206,
+      "name": "Fairway Cooperative / BYX",
+      "score": 8.5,
+      "independent_measurements": {
+        "objects": [
+          "98",
+          "100"
+        ],
+        "model_area_m2": 683.7406875000011,
+        "lidar_area_m2": 610.8244140585281,
+        "overlap_m2": 585.8128852731622,
+        "iou": 0.8265411688494753,
+        "model_long_axis_length_angle": [
+          42.07725847055678,
+          121.00096963325879
+        ],
+        "lidar_long_axis_length_angle": [
+          41.36272869582406,
+          119.87380294786799
+        ],
+        "lidar_minus_model_centroid_m": [
+          0.2642936175120667,
+          0.24302420886709797
+        ]
+      },
+      "findings": [
+        "2018 and 2023 imagery show the earlier residence. Raw OSM way 220568267 version 3 has timestamp 2023-10-12; this source geometry predates the City 2025-11-20 three-story addition permit. Independent model-versus-2018 LiDAR IoU 0.827 and centroid separation 0.36 m substantiate the older-phase location, not the as-expanded 2026 configuration.",
+        "City permit 27954 is primary evidence of a new addition; 2026-09-28 WLFI reporting describes an expanded residence. The available imagery cannot identify or measure the addition, and a post-expansion primary site plan or dated as-built image was not established in this review. The GIS ring date and phase remain uncertain.",
+        "Full-projection modeled terrain coverage is 100% at Z=-0.02 m. Prior component check gives masonry-to-modeled-parking separation 0.208 m and roof XY overlap 0.0020 m\u00b2; roof Z starts at 6.206 m, so this overlap does not demonstrate a three-dimensional clash. Precision and modeled pavement limit interpretation."
+      ],
+      "remaining_10_of_10_gate": "Obtain post-expansion primary dimensioned site/as-built plan or dated ground/aerial imagery establishing added footprint, heights and pavement; compare to exact saved model and correct any demonstrated mismatch. Verify grade against real site evidence."
+    }
+  ]
+}

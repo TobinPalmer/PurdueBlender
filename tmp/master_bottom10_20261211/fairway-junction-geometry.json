@@ -1,0 +1,11 @@
+{
+  "master_sha256": "18f4864384913447b14f57b408bf08cd2e76ffde3c07b50779f42cdc452853ee",
+  "old_master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "preserved_world_arrays": 196,
+  "new_shared_wall_triangles": 0,
+  "roof_plan_overlap_m2": 9.157930592008816e-05,
+  "seam_samples": 76,
+  "seam_vertical_gap_max_m": 0.012286524529429244,
+  "seam_vertical_gap_p95_m": 6.305451151433772e-06,
+  "limits": "Shared wall opening is unresolved. Old fascia and trim were preserved and still need rendered junction inspection. Small mesh distances establish numerical fit at the matching edge."
+}

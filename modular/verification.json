@@ -1,15 +1,15 @@
 {
   "status": "PASS",
-  "date": "2026-12-08",
+  "date": "2026-12-11",
   "blender_version": "5.3.0",
-  "master_blend_sha256": "b6af938416820532b8939506020ddcf912da22d51f0f84af6f3994cbd82dbcc6",
+  "master_blend_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
   "asset_count": 1994,
   "building_count": 1993,
-  "detailed_asset_count": 111,
-  "master_placement_markers": 111,
-  "library_count": 859,
+  "detailed_asset_count": 113,
+  "master_placement_markers": 113,
+  "library_count": 856,
   "missing_library_count": 0,
-  "verified_10_of_10_integrated_count": 91,
+  "verified_10_of_10_integrated_count": 176,
   "site_realism_modules_linked": 18,
   "site_realism_collections": [
     "Site_00_Terrain_Wabash",
@@ -152,5 +152,24 @@
     "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
     "status": "PASS"
   },
-  "errors": []
+  "errors": [],
+  "positional_review": {
+    "status": "PASS",
+    "model": "GPT-6.1 Terra (medium)",
+    "building_count": 35,
+    "reviewed_building_count": 35,
+    "verified_building_count": 35,
+    "accuracy_scope": "Placement in the campus coordinate frame, checked against measured model geometry and available map sources.",
+    "independent_review_groups": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "supplement-a",
+      "supplement-d",
+      "supplement-222",
+      "supplement-226"
+    ],
+    "integration_audit": "audit/master_integration_10_of_10_2026-12-11.json"
+  }
 }

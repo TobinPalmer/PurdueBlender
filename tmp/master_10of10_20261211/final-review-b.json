@@ -1,0 +1,602 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "rows": [
+    {
+      "rank": 150,
+      "score": 8,
+      "verified": true,
+      "findings": [
+        "GIS FID 692: exterior projection 0.683 IoU, reference/model centroid separation 1.86 m, axis 0.00\u00b0 vs 170.02\u00b0; envelope 209.63 vs GIS 253.35 m\u00b2.",
+        "Model Z bounds 0.00 to 12.46 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (46/46 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 3.347 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: massing_house_970455265_6a4cc52 5.190 m clearance, 0.000 m\u00b2 overlap",
+        "LiDAR 444180 is a distinct roof-derived contour: roof projection 209.41 m\u00b2, 168.20 m\u00b2 overlap with its 190.05 m\u00b2 contour; model envelope IoU 0.728. Purdue GIS footprint is 253.35 m\u00b2 and differs from LiDAR. Roof/porch extent and divergent contours limit confidence in a specific shift or rotation; no justified material correction."
+      ],
+      "evidence": {
+        "name": "Chauncey Cooperative",
+        "gis_fid": 692,
+        "lidar_id": 444180,
+        "lidar_envelope_iou": 0.728,
+        "model_bounds_xyz_m": [
+          [
+            463.8883,
+            488.4383
+          ],
+          [
+            -659.2607,
+            -647.0908
+          ],
+          [
+            0.0,
+            12.46
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 3.347,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "CNS_Asphalt_Weathered",
+              "clearance_m": 11.813,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 46,
+          "terrain_sample_points": 46
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "massing_house_970455265_6a4cc52",
+            "clearance_m": 5.19,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/150.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 152,
+      "score": 9,
+      "verified": true,
+      "findings": [
+        "GIS FID 800: exterior projection 0.866 IoU, reference/model centroid separation 0.66 m, axis 9.41\u00b0 vs 7.84\u00b0; envelope 1354.90 vs GIS 1184.16 m\u00b2.",
+        "Model Z bounds 0.00 to 15.76 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (1/1 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.395 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: massing_house_1072474689_8bfed5e 2.185 m clearance, 0.000 m\u00b2 overlap; massing_fowler_memorial_house_9970560 9.734 m clearance, 0.000 m\u00b2 overlap; massing_house_988509817_c56a2a6 10.718 m clearance, 0.000 m\u00b2 overlap",
+        "LiDAR 407797 merges a larger complex (3660.97 m\u00b2), so GIS FID 800 is the relevant individual-building outline. Terrain sampling has only one hit and does not establish a detailed grade."
+      ],
+      "evidence": {
+        "name": "Hanley Hall",
+        "gis_fid": 800,
+        "lidar_id": 407797,
+        "lidar_envelope_iou": 0.368,
+        "model_bounds_xyz_m": [
+          [
+            -805.7935,
+            -752.8396
+          ],
+          [
+            -318.5669,
+            -278.5711
+          ],
+          [
+            0.0,
+            15.7627
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.395,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 13.301,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 1,
+          "terrain_sample_points": 1
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "massing_house_1072474689_8bfed5e",
+            "clearance_m": 2.185,
+            "intersection_m2": 0.0
+          },
+          {
+            "id": "massing_fowler_memorial_house_9970560",
+            "clearance_m": 9.734,
+            "intersection_m2": 0.0
+          },
+          {
+            "id": "massing_house_988509817_c56a2a6",
+            "clearance_m": 10.718,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/152.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 154,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 255: exterior projection 0.987 IoU, reference/model centroid separation 0.22 m, axis 94.35\u00b0 vs 93.02\u00b0; envelope 4338.88 vs GIS 4302.88 m\u00b2.",
+        "Model Z bounds 0.00 to 16.80 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (105/105 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt NA_Asphalt_Cycleways: 8.128 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: mackey_arena 7.332 m clearance, 0.000 m\u00b2 overlap"
+      ],
+      "evidence": {
+        "name": "Drew and Brittany Brees Student Athletic Academic Center",
+        "gis_fid": 255,
+        "lidar_id": 407720,
+        "lidar_envelope_iou": 0.64,
+        "model_bounds_xyz_m": [
+          [
+            -281.6387,
+            -203.212
+          ],
+          [
+            707.2465,
+            786.9925
+          ],
+          [
+            0.0,
+            16.8
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "NA_Asphalt_Cycleways",
+              "clearance_m": 8.128,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 105,
+          "terrain_sample_points": 105
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "mackey_arena",
+            "clearance_m": 7.332,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/154.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 178,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 735: exterior projection 0.921 IoU, reference/model centroid separation 0.14 m, axis 66.76\u00b0 vs 66.40\u00b0; envelope 388.76 vs GIS 357.93 m\u00b2.",
+        "Model Z bounds -0.12 to 15.00 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (56/56 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 4.680 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Beta Theta Pi",
+        "gis_fid": 735,
+        "lidar_id": 410170,
+        "lidar_envelope_iou": 0.609,
+        "model_bounds_xyz_m": [
+          [
+            805.9536,
+            827.3402
+          ],
+          [
+            -417.7447,
+            -375.297
+          ],
+          [
+            -0.12,
+            15.0
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 4.68,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 10.971,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 56,
+          "terrain_sample_points": 56
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/178.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 182,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 741: exterior projection 0.995 IoU, reference/model centroid separation 0.03 m, axis 67.54\u00b0 vs 67.51\u00b0; envelope 645.73 vs GIS 643.10 m\u00b2.",
+        "Model Z bounds 0.00 to 10.72 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (62/62 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 1.892 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Phi Kappa Sigma",
+        "gis_fid": 741,
+        "lidar_id": 410054,
+        "lidar_envelope_iou": 0.721,
+        "model_bounds_xyz_m": [
+          [
+            875.564,
+            912.5907
+          ],
+          [
+            -218.8269,
+            -178.5191
+          ],
+          [
+            0.0,
+            10.72
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 1.892,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 62,
+          "terrain_sample_points": 62
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/182.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 184,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 297: exterior projection 0.937 IoU, reference/model centroid separation 0.41 m, axis 90.33\u00b0 vs 90.44\u00b0; envelope 475.51 vs GIS 446.01 m\u00b2.",
+        "Model Z bounds 0.00 to 10.66 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (119/119 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.990 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Utility Plant Office Facility",
+        "gis_fid": 297,
+        "lidar_id": 410669,
+        "lidar_envelope_iou": 0.846,
+        "model_bounds_xyz_m": [
+          [
+            95.5729,
+            116.7578
+          ],
+          [
+            -1064.2106,
+            -1040.1313
+          ],
+          [
+            0.0,
+            10.6623
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.99,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 119,
+          "terrain_sample_points": 119
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/184.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 186,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 788: exterior projection 0.850 IoU, reference/model centroid separation 0.18 m, axis 71.18\u00b0 vs 73.44\u00b0; envelope 804.01 vs GIS 683.17 m\u00b2.",
+        "Model Z bounds 0.00 to 12.60 m; sampled terrain [-0.032, -0.02, -0.02, -0.02, -0.02] m (60/60 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.479 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Sigma Alpha Epsilon",
+        "gis_fid": 788,
+        "lidar_id": 409944,
+        "lidar_envelope_iou": 0.785,
+        "model_bounds_xyz_m": [
+          [
+            983.325,
+            1017.0612
+          ],
+          [
+            48.3924,
+            100.438
+          ],
+          [
+            0.0,
+            12.6
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.479,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.032,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 60,
+          "terrain_sample_points": 60
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/186.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 188,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 797: exterior projection 0.985 IoU, reference/model centroid separation 0.02 m, axis 89.90\u00b0 vs 89.90\u00b0; envelope 1319.74 vs GIS 1302.26 m\u00b2.",
+        "Model Z bounds -0.10 to 24.00 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (53/53 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RWS_Asphalt_Roadways: 8.603 m clearance and 0.000 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: first_street_towers_central_fstc_929924d 9.534 m clearance, 0.000 m\u00b2 overlap"
+      ],
+      "evidence": {
+        "name": "First Street Towers, West (FSTW)",
+        "gis_fid": 797,
+        "lidar_id": 410111,
+        "lidar_envelope_iou": 0.854,
+        "model_bounds_xyz_m": [
+          [
+            -1005.0167,
+            -967.5346
+          ],
+          [
+            -316.8046,
+            -242.2706
+          ],
+          [
+            -0.1,
+            23.996
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RWS_Asphalt_Roadways",
+              "clearance_m": 8.603,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 53,
+          "terrain_sample_points": 53
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "first_street_towers_central_fstc_929924d",
+            "clearance_m": 9.534,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/188.json",
+          "source_notes.md"
+        ]
+      }
+    },
+    {
+      "rank": 190,
+      "score": 9,
+      "verified": true,
+      "findings": [
+        "GIS FID 57: exterior projection 0.565 IoU, reference/model centroid separation 0.70 m, axis 90.33\u00b0 vs 90.34\u00b0; envelope 2877.86 vs GIS 4553.53 m\u00b2.",
+        "Model Z bounds -0.03 to 25.95 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (12/12 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Parking_Weathered: 0.000 m clearance and 8.898 m\u00b2 low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification.",
+        "Shell-only plan misses tower interiors and understates footprint. Independent union of commons shell, tower shells and two tower structures is 4314.29 m\u00b2, IoU 0.868 with GIS and 0.831 with LiDAR. Raw triangles show 8.93 m\u00b2 parking projection overlap, Z=0; 7.51 m\u00b2 coincides with downward-facing foundation bottoms at Z=0, and the full overlap has commons surfaces above datum (minimum 0.01 m). This is covered foundation contact, not exposed pavement or visible coplanar upper-surface z-fighting. No road correction indicated."
+      ],
+      "evidence": {
+        "name": "Mccutcheon Hall",
+        "gis_fid": 57,
+        "lidar_id": 407793,
+        "lidar_envelope_iou": 0.545,
+        "model_bounds_xyz_m": [
+          [
+            -1252.7439,
+            -1181.3075
+          ],
+          [
+            -303.9101,
+            -217.3919
+          ],
+          [
+            -0.03,
+            25.95
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 0.0,
+              "intersection_m2": 8.898
+            },
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 14.399,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 12,
+          "terrain_sample_points": 12
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/190.json",
+          "source_notes.md"
+        ]
+      }
+    }
+  ]
+}

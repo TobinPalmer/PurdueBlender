@@ -1,6 +1,6 @@
 # Purdue Campus Map
 
-3D Blender campus map of **232** Purdue West Lafayette buildings and verified fraternity, sorority, cooperative, and Evans Scholars houses linked into [`purdue_campus_master.blend`](purdue_campus_master.blend) (Blender 5.3; [latest master verification](modular/verification.json) · [sync audit](audit/master_sync_10_of_10_2026-12-07.json)). Individual building `.blend` libraries and builders live in [`modular/buildings/`](modular/buildings/), curated 10/10 exterior + interior galleries live in [`finished_buildings/`](finished_buildings/README.md), and full modeling/review rules live in [`AGENT.md`](AGENT.md).
+3D Blender campus map of **232** Purdue West Lafayette buildings and verified fraternity, sorority, cooperative, and Evans Scholars houses linked into [`purdue_campus_master.blend`](purdue_campus_master.blend) (Blender 5.3; [latest master verification](modular/verification.json) · [sync audit](audit/master_integration_10_of_10_2026-12-11.json)). Individual building `.blend` libraries and builders live in [`modular/buildings/`](modular/buildings/), curated 10/10 exterior + interior galleries live in [`finished_buildings/`](finished_buildings/README.md), and full modeling/review rules live in [`AGENT.md`](AGENT.md).
 
 ## Quick-Start Prompts
 

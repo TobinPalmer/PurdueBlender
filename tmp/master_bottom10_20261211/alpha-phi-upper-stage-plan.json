@@ -1,0 +1,26 @@
+{
+  "baseline_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "candidate_sha256": "4dedb483c99a6e3b808d70a9cd5d97645882ccd1de83e27106862fe3b8b2eed5",
+  "approved_asset_sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
+  "lower_limit_m": 5.5,
+  "roof_drop_m": 1.8,
+  "roof_drop_reaches_full_m": 13.28,
+  "changed_vertices_by_component": {
+    "Ext_Walls_Masonry": 2228,
+    "Ext_Waffle_Trim": 1696,
+    "Ext_Roof_Membrane": 264,
+    "Ext_Roof_HVAC": 528,
+    "Ext_Glazing_Frames": 3752,
+    "Ext_Glazing_Glass": 1700,
+    "Ext_Terrace_Canopy": 0,
+    "Ext_Site_Patio_Stairs": 0,
+    "Ext_Signage": 520,
+    "Int_Slabs_Ceilings": 544,
+    "Int_Partitions": 3412,
+    "Int_Millwork_Doors": 12920,
+    "Int_Stairs_Railings": 3208,
+    "Int_Lighting_Fixtures": 7824,
+    "Int_Furnishings": 26454,
+    "Int_Artwork": 1508
+  }
+}

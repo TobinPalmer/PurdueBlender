@@ -1,0 +1,84 @@
+{
+  "master_sha256": "18f4864384913447b14f57b408bf08cd2e76ffde3c07b50779f42cdc452853ee",
+  "pairs": {
+    "Fairway_Addition_Trial_Exterior_Shell / FCH_Exterior_Masonry": {
+      "triangle_pairs_touching_or_intersecting": 43,
+      "old_hit_triangle_bounds_m": [
+        [
+          -1135.4442138671875,
+          494.97900390625,
+          1.75
+        ],
+        [
+          -1117.54736328125,
+          532.6934814453125,
+          9.449999809265137
+        ]
+      ]
+    },
+    "Fairway_Addition_Trial_Exterior_Shell / FCH_Exterior_Trim_Porches": {
+      "triangle_pairs_touching_or_intersecting": 52,
+      "old_hit_triangle_bounds_m": [
+        [
+          -1135.4736328125,
+          502.8677978515625,
+          0.0
+        ],
+        [
+          -1117.14990234375,
+          532.7556762695312,
+          9.329999923706055
+        ]
+      ]
+    },
+    "Fairway_Addition_Trial_Exterior_Shell / FCH_Roof_Dormers_RTUs": {
+      "triangle_pairs_touching_or_intersecting": 9,
+      "old_hit_triangle_bounds_m": [
+        [
+          -1129.0020751953125,
+          502.67718505859375,
+          9.23639965057373
+        ],
+        [
+          -1116.861328125,
+          511.09979248046875,
+          13.649999618530273
+        ]
+      ]
+    },
+    "Fairway_Addition_Trial_Hipped_Roof / FCH_Exterior_Masonry": {
+      "triangle_pairs_touching_or_intersecting": 0,
+      "old_hit_triangle_bounds_m": null
+    },
+    "Fairway_Addition_Trial_Hipped_Roof / FCH_Exterior_Trim_Porches": {
+      "triangle_pairs_touching_or_intersecting": 141,
+      "old_hit_triangle_bounds_m": [
+        [
+          -1149.326904296875,
+          502.639404296875,
+          9.3100004196167
+        ],
+        [
+          -1116.71044921875,
+          533.5377807617188,
+          10.010000228881836
+        ]
+      ]
+    },
+    "Fairway_Addition_Trial_Hipped_Roof / FCH_Roof_Dormers_RTUs": {
+      "triangle_pairs_touching_or_intersecting": 35,
+      "old_hit_triangle_bounds_m": [
+        [
+          -1137.3865966796875,
+          502.67718505859375,
+          9.23639965057373
+        ],
+        [
+          -1116.861328125,
+          524.9140014648438,
+          13.649999618530273
+        ]
+      ]
+    }
+  }
+}

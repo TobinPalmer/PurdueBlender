@@ -1,0 +1,103 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "scope": "Independent map-level placement regrade of the saved master; no model edits or survey precision claimed. Scores retain unresolved gates rather than treating roof projection as ground position.",
+  "ranks": [
+    {
+      "rank": 140,
+      "name": "Ross-Ade Stadium",
+      "score": 9,
+      "measurements": {
+        "goalpost_crossbar_centroid_model_minus_2018_m_east_north": [
+          -0.477,
+          2.004
+        ],
+        "goalpost_endpoint_residuals_m_east_north": [
+          [
+            -0.502,
+            2.358
+          ],
+          [
+            -0.452,
+            1.65
+          ]
+        ],
+        "crossbar_spacing_model_m": 110.747,
+        "crossbar_spacing_image_m": 110.05,
+        "axis_model_deg": 105.046,
+        "axis_2018_deg": 105.116,
+        "axis_difference_deg": 0.07,
+        "notes": "The image crossbar picks are approximate and elevated. A 3-pixel pick sensitivity and orthophoto lean limit interpretation; the angle and 2 m north difference are not a demonstrated ground error. The model playing-surface outline has broadly corresponding position and orientation in the image, but visual agreement is not a digitized ground-corner fit. 2018 and 2023 south-end phases differ. Earlier pavilion-to-LiDAR IoU 0.668 and complete projected terrain coverage 1.0 are retained; differing feature definitions limit the pavilion comparison."
+      },
+      "remaining_gate": "Independently measure corresponding ground-level field corners and identifiable north bowl and west pavilion ground edges with registration uncertainty; evaluate south end in its matching construction phase. Resolve any consistent residual before awarding 10.",
+      "concrete_correction": "None established. Do not rotate 0.07 degrees or translate the whole stadium from elevated crossbars or complex centroids."
+    },
+    {
+      "rank": 150,
+      "name": "Chauncey",
+      "score": 8,
+      "measurements": {
+        "imagery_main_ridge_axis_deg_2018_2023": [
+          0.0,
+          0.0
+        ],
+        "model_roof_area_m2": 209.414,
+        "foundation_projection_area_m2": 161.772,
+        "roof_gis_iou": 0.6823,
+        "foundation_gis_iou": 0.5595,
+        "roof_lidar_iou": 0.7273,
+        "foundation_lidar_iou": 0.6968,
+        "terrain_coverage_fraction": 1.0,
+        "notes": "The chosen ridge segments demonstrate an approximately east-west direction only, not matched corners or a wall outline. The roof, wraparound porch and foundation have distinct projections; the neighboring southern roof is a separate building. Image-dependent roof displacement, eaves and shadows limit wall inference. Prior 170.02-degree versus 0-degree rectangle orientations are modulo 180 degrees and compare different contours."
+      },
+      "remaining_gate": "Digitize multiple corresponding roof corners and edges in both dates and quantify registration and height displacement; independently verify the wall/foundation and porch using exposed wall evidence. Establish a consistent placement residual before awarding 10.",
+      "concrete_correction": "None established; no rigid translation or rotation is supported by the ridge picks or unmatched centroid differences."
+    },
+    {
+      "rank": 190,
+      "name": "McCutcheon Hall",
+      "score": 9,
+      "measurements": {
+        "tower_model_roof_major_m": 62.365,
+        "tower_2018_roof_major_m_north_south": [
+          63.79,
+          63.792
+        ],
+        "tower_2023_roof_major_m_north_south": [
+          63.293,
+          63.505
+        ],
+        "image_roof_center_minus_model_m_east_north": {
+          "2018_north": [
+            -7.515,
+            -0.932
+          ],
+          "2018_south": [
+            -6.891,
+            -0.783
+          ],
+          "2023_north": [
+            0.025,
+            3.658
+          ],
+          "2023_south": [
+            0.052,
+            3.056
+          ]
+        },
+        "full_structure_gis_iou": 0.8676,
+        "full_structure_gis_centroid_model_minus_reference_m": [
+          0.202,
+          0.02
+        ],
+        "full_structure_lidar_iou": 0.8313,
+        "low_parking_overlap_m2": 8.93,
+        "downward_foundation_overlap_m2": 7.513,
+        "low_overlap_under_above_datum_commons_m2": 8.93,
+        "terrain_coverage_fraction": 1.0,
+        "notes": "The two flights show similar tower shape and orientation but markedly different roof-center projections while surrounding ground features remain stable; elevated-roof parallax is a plausible explanation. The approximately 0.9\u20131.4 m roof-length difference needs feature-definition and picking uncertainty before any geometry correction. The original parking intersection uses actual lower geometry: all low overlap lies under above-datum commons surfaces and much is under downward-facing foundation faces; it does not establish exposed coplanar pavement conflict."
+      },
+      "remaining_gate": "Check corresponding lower tower and commons ground/wall edges and service-pavement interface in ground-referenced evidence; bound roof edge and registration uncertainties and resolve remaining wall/roof footprint differences before awarding 10.",
+      "concrete_correction": "None established. Do not apply the 2018 west or 2023 north roof shifts to the building, or cut pavement based on projected overlap alone."
+    }
+  ]
+}

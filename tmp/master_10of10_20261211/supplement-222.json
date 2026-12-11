@@ -1,0 +1,12 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "rows": [
+    {
+      "rank": 222,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement, surrounding clearance, and modeled ground are supported within the available source and modeling limits. The previously identified terrain intrusion is resolved by the master-only subgrade pad; no building lift is warranted. The flat subgrade is a project datum, not a surveyed finished-grade measurement.",
+      "evidence": "The live master SHA-256 matches the requested hash; graded-verified.json reports PASS, no errors or missing libraries, and the approved five-mesh Daniel asset at its expected bounds with base Z=0. The evaluated site triangle index is bound to the same master hash. Graded local-context metrics report terrain coverage of the entire 751.991 m\u00b2 exterior projection with both height extrema at Z=-0.020 m, 0.020 m below the base; this addresses the prior +0.823 m west-edge and +0.224 m samples. Manifest pad bounds (-1409.21, 1609.34)\u2013(-1363.77, 1627.99) encompass the exterior and specify the -0.02 m subgrade datum. Corrected building plan reports GIS footprint IoU 0.900, centroid offset 0.045 m and axes 179.56\u00b0/0.05\u00b0 modulo 180; LiDAR IoU 0.914 and nearest other LiDAR feature 23.30 m clear. OSM identifies the 1340 Cherry Lane building and maps service way 5329316 9.078 m from the exterior centerline-to-outline; an assumed 8 m full width leaves 5.078 m clearance, not a surveyed road edge. The georeferenced imagery overlay shows the building aligned with the roof and access/parking outside its footprint. Road widths, imagery registration, facade direction, and real finished grade remain subject to source uncertainty."
+    }
+  ]
+}

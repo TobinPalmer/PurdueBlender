@@ -1,0 +1,482 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "dem_description": "2018 Indiana bare-earth raster. Raw pixel values preserved. The model datum has no established association with a published geodetic datum.",
+  "results": {
+    "192": {
+      "relative_dem_context": {
+        "0-2_m_from_exterior": {
+          "count": 268,
+          "raw_percentiles": [
+            670.8001708984375,
+            671.6980590820312,
+            672.3191528320312,
+            673.4021179199219,
+            674.1170654296875
+          ],
+          "p90_minus_p10_raw": 1.7040588378906705
+        },
+        "2-5_m_from_exterior": {
+          "count": 444,
+          "raw_percentiles": [
+            668.3898315429688,
+            670.6301574707031,
+            672.0655212402344,
+            674.0594421386719,
+            675.7232666015625
+          ],
+          "p90_minus_p10_raw": 3.4292846679687727
+        },
+        "5-10_m_from_exterior": {
+          "count": 887,
+          "raw_percentiles": [
+            662.5013427734375,
+            666.2310791015625,
+            671.9280395507812,
+            676.4477783203125,
+            681.5742797851562
+          ],
+          "p90_minus_p10_raw": 10.216699218750023
+        },
+        "10-15_m_from_exterior": {
+          "count": 1081,
+          "raw_percentiles": [
+            660.130615234375,
+            662.5110473632812,
+            671.705322265625,
+            679.9336547851562,
+            684.21875
+          ],
+          "p90_minus_p10_raw": 17.422607421875
+        }
+      },
+      "material_sections": [
+        {
+          "object": "Samara_Foundations_Slabs_Terraces",
+          "material": "Samara_Driveway_Brick_Paver",
+          "triangles": 36,
+          "min_z": 0.0,
+          "max_z": 0.05999999865889549,
+          "low_projection_area_m2": 49.069
+        },
+        {
+          "object": "Samara_Foundations_Slabs_Terraces",
+          "material": "Samara_Cherokee_Concrete",
+          "triangles": 252,
+          "min_z": 0.0,
+          "max_z": 0.6589999794960022,
+          "low_projection_area_m2": 254.323
+        },
+        {
+          "object": "Samara_Exterior_Brick_Walls",
+          "material": "Samara_Attica_Brick",
+          "triangles": 744,
+          "min_z": 0.0,
+          "max_z": 5.040999889373779,
+          "low_projection_area_m2": 23.455
+        },
+        {
+          "object": "Samara_Windows_Doors_Glazing",
+          "material": "Samara_Philippine_Mahogany",
+          "triangles": 1452,
+          "min_z": 0.05999999865889549,
+          "max_z": 3.3570001125335693,
+          "low_projection_area_m2": 0.871
+        },
+        {
+          "object": "Samara_Windows_Doors_Glazing",
+          "material": "Samara_Mahogany_Door",
+          "triangles": 24,
+          "min_z": 0.07000000029802322,
+          "max_z": 2.615000009536743,
+          "low_projection_area_m2": 0.051
+        },
+        {
+          "object": "Samara_Windows_Doors_Glazing",
+          "material": "Samara_Glass_Clear",
+          "triangles": 564,
+          "min_z": 0.23999999463558197,
+          "max_z": 3.2899999618530273,
+          "low_projection_area_m2": 0.114
+        },
+        {
+          "object": "Samara_Exterior_Accessories",
+          "material": "Samara_Planter_Mulch",
+          "triangles": 12,
+          "min_z": 0.10400000214576721,
+          "max_z": 0.5199999809265137,
+          "low_projection_area_m2": 4.247
+        },
+        {
+          "object": "Samara_Exterior_Accessories",
+          "material": "Samara_Limestone_Plinth",
+          "triangles": 24,
+          "min_z": 0.10400000214576721,
+          "max_z": 0.5099999904632568,
+          "low_projection_area_m2": 0.431
+        },
+        {
+          "object": "Samara_Exterior_Accessories",
+          "material": "Samara_Philippine_Mahogany",
+          "triangles": 72,
+          "min_z": 0.4300000071525574,
+          "max_z": 0.578000009059906,
+          "low_projection_area_m2": 1.7
+        }
+      ],
+      "master_terrain": {
+        "principal_projection_area_m2": 349.3793,
+        "covered_area_m2": 349.3793,
+        "coverage_percent": 100.0,
+        "terrain_faces_with_overlap": 7,
+        "min_max_ground_z_m": [
+          -0.02,
+          -0.0186
+        ]
+      }
+    },
+    "196": {
+      "relative_dem_context": {
+        "0-2_m_from_exterior": {
+          "count": 995,
+          "raw_percentiles": [
+            714.3034057617188,
+            715.0093383789062,
+            715.6220092773438,
+            715.9649169921875,
+            718.2364501953125
+          ],
+          "p90_minus_p10_raw": 0.9555786132812045
+        },
+        "2-5_m_from_exterior": {
+          "count": 1386,
+          "raw_percentiles": [
+            713.4829711914062,
+            714.45849609375,
+            715.246337890625,
+            715.7569580078125,
+            716.2860717773438
+          ],
+          "p90_minus_p10_raw": 1.2984619140625
+        },
+        "5-10_m_from_exterior": {
+          "count": 2382,
+          "raw_percentiles": [
+            713.2600708007812,
+            713.697412109375,
+            714.5613098144531,
+            715.2809875488281,
+            716.0071411132812
+          ],
+          "p90_minus_p10_raw": 1.5835754394530568
+        },
+        "10-15_m_from_exterior": {
+          "count": 2495,
+          "raw_percentiles": [
+            712.4764404296875,
+            713.4171630859375,
+            714.0354614257812,
+            714.7092041015625,
+            715.4745483398438
+          ],
+          "p90_minus_p10_raw": 1.2920410156249318
+        }
+      },
+      "material_sections": [
+        {
+          "object": "FW_Exterior_Walls",
+          "material": "Ext_Limestone_Trim",
+          "triangles": 828,
+          "min_z": 0.0,
+          "max_z": 7.78000020980835,
+          "low_projection_area_m2": 89.236
+        },
+        {
+          "object": "FW_Exterior_Walls",
+          "material": "Ext_Brick_Red",
+          "triangles": 2172,
+          "min_z": 0.41999998688697815,
+          "max_z": 13.699999809265137,
+          "low_projection_area_m2": 74.334
+        },
+        {
+          "object": "FW_Exterior_Trim_Balconies",
+          "material": "Ext_Dark_Bronze",
+          "triangles": 2268,
+          "min_z": 0.22200000286102295,
+          "max_z": 13.619999885559082,
+          "low_projection_area_m2": 0.13
+        },
+        {
+          "object": "FW_Exterior_Trim_Balconies",
+          "material": "Ext_Limestone_Trim",
+          "triangles": 2664,
+          "min_z": 0.0,
+          "max_z": 11.34000015258789,
+          "low_projection_area_m2": 2.118
+        },
+        {
+          "object": "FW_Exterior_Trim_Balconies",
+          "material": "Ext_Trim_White",
+          "triangles": 20100,
+          "min_z": 0.22200000286102295,
+          "max_z": 12.979999542236328,
+          "low_projection_area_m2": 4.916
+        },
+        {
+          "object": "FW_Exterior_Trim_Balconies",
+          "material": "Int_Stainless",
+          "triangles": 928,
+          "min_z": 0.20000000298023224,
+          "max_z": 1.50600004196167,
+          "low_projection_area_m2": 2.119
+        },
+        {
+          "object": "FW_Interior_Doors_And_Trim",
+          "material": "Int_Baseboard_Dark",
+          "triangles": 9120,
+          "min_z": 0.20800000429153442,
+          "max_z": 10.71500015258789,
+          "low_projection_area_m2": 4.77
+        },
+        {
+          "object": "FW_Interior_Doors_And_Trim",
+          "material": "Int_Wood_Maple",
+          "triangles": 16416,
+          "min_z": 0.20000000298023224,
+          "max_z": 12.821999549865723,
+          "low_projection_area_m2": 0.196
+        },
+        {
+          "object": "FW_Interior_Doors_And_Trim",
+          "material": "Int_Door_Oak",
+          "triangles": 2436,
+          "min_z": 0.20999999344348907,
+          "max_z": 12.708000183105469,
+          "low_projection_area_m2": 0.617
+        },
+        {
+          "object": "FW_Interior_Doors_And_Trim",
+          "material": "Ext_Dark_Bronze",
+          "triangles": 744,
+          "min_z": 0.20999999344348907,
+          "max_z": 12.220000267028809,
+          "low_projection_area_m2": 0.185
+        }
+      ],
+      "master_terrain": {
+        "principal_projection_area_m2": 3275.1637,
+        "covered_area_m2": 0.0,
+        "coverage_percent": 0.0,
+        "terrain_faces_with_overlap": 0,
+        "min_max_ground_z_m": null
+      }
+    },
+    "198": {
+      "relative_dem_context": {
+        "0-2_m_from_exterior": {
+          "count": 481,
+          "raw_percentiles": [
+            717.170654296875,
+            717.5839233398438,
+            718.7483520507812,
+            727.40185546875,
+            727.8397216796875
+          ],
+          "p90_minus_p10_raw": 9.81793212890625
+        },
+        "2-5_m_from_exterior": {
+          "count": 705,
+          "raw_percentiles": [
+            717.1243286132812,
+            717.3914306640625,
+            718.4548950195312,
+            727.099267578125,
+            727.5140380859375
+          ],
+          "p90_minus_p10_raw": 9.707836914062568
+        },
+        "5-10_m_from_exterior": {
+          "count": 1277,
+          "raw_percentiles": [
+            717.0333862304688,
+            717.2419311523438,
+            718.3990478515625,
+            725.2179443359375,
+            727.4793701171875
+          ],
+          "p90_minus_p10_raw": 7.97601318359375
+        },
+        "10-15_m_from_exterior": {
+          "count": 1455,
+          "raw_percentiles": [
+            716.7183227539062,
+            717.0507690429688,
+            718.6286010742188,
+            723.424267578125,
+            725.4564208984375
+          ],
+          "p90_minus_p10_raw": 6.373498535156159
+        }
+      },
+      "material_sections": [
+        {
+          "object": "RLC_Ext_Shell",
+          "material": "RLC_Brick_Exterior",
+          "triangles": 1406,
+          "min_z": 0.0,
+          "max_z": 7.820000648498535,
+          "low_projection_area_m2": 48.813,
+          "low_projection_into_apron_m2": 0.094,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Shell",
+          "material": "RLC_Plaster_White",
+          "triangles": 76,
+          "min_z": 0.0,
+          "max_z": 7.793021202087402,
+          "low_projection_area_m2": 0.956,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 1.417
+        },
+        {
+          "object": "RLC_Ext_Shell",
+          "material": "RLC_Concrete",
+          "triangles": 101,
+          "min_z": 0.0,
+          "max_z": 0.16500000655651093,
+          "low_projection_area_m2": 43.544,
+          "low_projection_into_apron_m2": 13.81,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Shell",
+          "material": "RLC_Limestone",
+          "triangles": 218,
+          "min_z": 0.011999998241662979,
+          "max_z": 1.9279999732971191,
+          "low_projection_area_m2": 1.497,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 16.578
+        },
+        {
+          "object": "RLC_Ext_Shell",
+          "material": "RLC_Mulch_Soil",
+          "triangles": 5,
+          "min_z": 0.07500000298023224,
+          "max_z": 0.07500000298023224,
+          "low_projection_area_m2": 7.583,
+          "low_projection_into_apron_m2": 1.374,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Roof_Trim",
+          "material": "RLC_Dark_Grille",
+          "triangles": 360,
+          "min_z": 0.1899999976158142,
+          "max_z": 7.679999828338623,
+          "low_projection_area_m2": 1.203,
+          "low_projection_into_apron_m2": 1.002,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Roof_Trim",
+          "material": "RLC_Mulch_Soil",
+          "triangles": 133,
+          "min_z": 0.06499999761581421,
+          "max_z": 0.22499999403953552,
+          "low_projection_area_m2": 0.073,
+          "low_projection_into_apron_m2": 0.012,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Roof_Trim",
+          "material": "RLC_Boxwood_Dark",
+          "triangles": 217,
+          "min_z": 0.15799999237060547,
+          "max_z": 0.6941999793052673,
+          "low_projection_area_m2": 0.772,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 0.039
+        },
+        {
+          "object": "RLC_Ext_Roof_Trim",
+          "material": "RLC_Bronze_Trim",
+          "triangles": 712,
+          "min_z": 0.005477346479892731,
+          "max_z": 8.175928115844727,
+          "low_projection_area_m2": 0.148,
+          "low_projection_into_apron_m2": 0.003,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Roof_Trim",
+          "material": "RLC_HVAC_Steel",
+          "triangles": 1176,
+          "min_z": 0.11999999731779099,
+          "max_z": 4.409999847412109,
+          "low_projection_area_m2": 1.826,
+          "low_projection_into_apron_m2": 1.446,
+          "distance_to_apron_m": 0.0
+        },
+        {
+          "object": "RLC_Ext_Glazing_Doors",
+          "material": "RLC_Satin_Aluminum",
+          "triangles": 2776,
+          "min_z": 0.18000000715255737,
+          "max_z": 1.559999942779541,
+          "low_projection_area_m2": 2.24,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 1.303
+        },
+        {
+          "object": "RLC_Ext_Glazing_Doors",
+          "material": "RLC_Bronze_Trim",
+          "triangles": 2496,
+          "min_z": 0.18999993801116943,
+          "max_z": 6.6751708984375,
+          "low_projection_area_m2": 0.614,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 1.383
+        },
+        {
+          "object": "RLC_Ext_Glazing_Doors",
+          "material": "RLC_Clear_Glass",
+          "triangles": 432,
+          "min_z": 0.21599996089935303,
+          "max_z": 2.4170000553131104,
+          "low_projection_area_m2": 0.055,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 1.435
+        },
+        {
+          "object": "RLC_Ext_Glazing_Doors",
+          "material": "RLC_Warm_Oak",
+          "triangles": 420,
+          "min_z": 0.18999993801116943,
+          "max_z": 2.384000062942505,
+          "low_projection_area_m2": 0.314,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 8.096
+        },
+        {
+          "object": "RLC_Ext_Glazing_Doors",
+          "material": "RLC_Blond_Oak",
+          "triangles": 1056,
+          "min_z": 0.19200003147125244,
+          "max_z": 2.7320001125335693,
+          "low_projection_area_m2": 0.291,
+          "low_projection_into_apron_m2": 0.0,
+          "distance_to_apron_m": 8.17
+        }
+      ],
+      "master_terrain": {
+        "principal_projection_area_m2": 868.5093,
+        "covered_area_m2": 0.0,
+        "coverage_percent": 0.0,
+        "terrain_faces_with_overlap": 0,
+        "min_max_ground_z_m": null
+      }
+    }
+  }
+}

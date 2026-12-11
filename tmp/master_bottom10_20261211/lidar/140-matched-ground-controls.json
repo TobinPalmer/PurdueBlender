@@ -1,0 +1,256 @@
+{
+  "reference": "2025 county true ortho extent with original 2018 Class 2 points",
+  "controls": {
+    "north_approach_walk": [
+      {
+        "pixel_at_880": [
+          245,
+          172
+        ],
+        "xy_m": [
+          -478.0428,
+          926.7179
+        ],
+        "ground_points": 18,
+        "elev_m_q25_median_q75": [
+          204.41,
+          204.41,
+          204.43
+        ]
+      },
+      {
+        "pixel_at_880": [
+          310,
+          150
+        ],
+        "xy_m": [
+          -453.678,
+          937.5149
+        ],
+        "ground_points": 15,
+        "elev_m_q25_median_q75": [
+          204.025,
+          204.04,
+          204.07
+        ]
+      },
+      {
+        "pixel_at_880": [
+          370,
+          142
+        ],
+        "xy_m": [
+          -431.1875,
+          941.441
+        ],
+        "ground_points": 18,
+        "elev_m_q25_median_q75": [
+          204.012,
+          204.03,
+          204.047
+        ]
+      }
+    ],
+    "west_state_road_segment": [
+      {
+        "pixel_at_880": [
+          149,
+          366
+        ],
+        "xy_m": [
+          -514.0277,
+          831.5085
+        ],
+        "ground_points": 17,
+        "elev_m_q25_median_q75": [
+          203.98,
+          204.0,
+          204.09
+        ]
+      },
+      {
+        "pixel_at_880": [
+          137,
+          460
+        ],
+        "xy_m": [
+          -518.5258,
+          785.3761
+        ],
+        "ground_points": 16,
+        "elev_m_q25_median_q75": [
+          203.67,
+          203.68,
+          203.728
+        ]
+      },
+      {
+        "pixel_at_880": [
+          151,
+          542
+        ],
+        "xy_m": [
+          -513.278,
+          745.133
+        ],
+        "ground_points": 8,
+        "elev_m_q25_median_q75": [
+          201.755,
+          201.77,
+          201.818
+        ]
+      }
+    ],
+    "east_approach_road": [
+      {
+        "pixel_at_880": [
+          677,
+          344
+        ],
+        "xy_m": [
+          -316.1108,
+          842.3055
+        ],
+        "ground_points": 17,
+        "elev_m_q25_median_q75": [
+          203.88,
+          203.9,
+          203.93
+        ]
+      },
+      {
+        "pixel_at_880": [
+          713,
+          462
+        ],
+        "xy_m": [
+          -302.6165,
+          784.3946
+        ],
+        "ground_points": 29,
+        "elev_m_q25_median_q75": [
+          201.7,
+          201.74,
+          201.78
+        ]
+      },
+      {
+        "pixel_at_880": [
+          741,
+          546
+        ],
+        "xy_m": [
+          -292.1209,
+          743.1699
+        ],
+        "ground_points": 16,
+        "elev_m_q25_median_q75": [
+          196.95,
+          196.98,
+          197.065
+        ]
+      }
+    ],
+    "playing_field_center": [
+      {
+        "pixel_at_880": [
+          450,
+          468
+        ],
+        "xy_m": [
+          -401.2001,
+          781.45
+        ],
+        "ground_points": 13,
+        "elev_m_q25_median_q75": [
+          194.76,
+          194.77,
+          194.78
+        ]
+      },
+      {
+        "pixel_at_880": [
+          445,
+          503
+        ],
+        "xy_m": [
+          -403.0743,
+          764.273
+        ],
+        "ground_points": 15,
+        "elev_m_q25_median_q75": [
+          194.75,
+          194.76,
+          194.765
+        ]
+      },
+      {
+        "pixel_at_880": [
+          445,
+          533
+        ],
+        "xy_m": [
+          -403.0743,
+          749.5499
+        ],
+        "ground_points": 14,
+        "elev_m_q25_median_q75": [
+          194.752,
+          194.76,
+          194.76
+        ]
+      }
+    ],
+    "south_plaza_context_not_phase_matched": [
+      {
+        "pixel_at_880": [
+          380,
+          715
+        ],
+        "xy_m": [
+          -427.4391,
+          660.2298
+        ],
+        "ground_points": 14,
+        "elev_m_q25_median_q75": [
+          194.97,
+          195.065,
+          195.198
+        ]
+      },
+      {
+        "pixel_at_880": [
+          455,
+          712
+        ],
+        "xy_m": [
+          -399.3259,
+          661.7021
+        ],
+        "ground_points": 11,
+        "elev_m_q25_median_q75": [
+          196.055,
+          196.06,
+          196.1
+        ]
+      },
+      {
+        "pixel_at_880": [
+          521,
+          711
+        ],
+        "xy_m": [
+          -374.5863,
+          662.1928
+        ],
+        "ground_points": 15,
+        "elev_m_q25_median_q75": [
+          195.69,
+          195.82,
+          195.905
+        ]
+      }
+    ]
+  },
+  "limits": "Picks are approximate. Current south-phase controls need as-built grading or postconstruction lidar. Use relative site elevations only and check any intervening retaining walls."
+}

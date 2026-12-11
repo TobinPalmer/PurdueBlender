@@ -1,0 +1,28 @@
+{
+  "master_sha256": "65c2fba35decf605e11456bd38392746bf85c2033a2bae4987db713637706099",
+  "approved_building_collections": 176,
+  "missing_libraries": [],
+  "rank": 192,
+  "world": {
+    "byte_identical_exported_object_arrays": 185,
+    "checked_modifications": {
+      "Samara_Foundations_Slabs_Terraces": 0.0,
+      "Samara_Exterior_Brick_Walls": 0.0,
+      "Samara_Windows_Doors_Glazing": 0.0,
+      "Samara_Roofs_Soffits_Pergola": 0.0,
+      "Samara_Copper_Fascia_And_Chimney": 0.0,
+      "Samara_Clerestory_Samara_Motif": 0.0,
+      "Samara_Exterior_Accessories": 0.0,
+      "Samara_Interior_Partitions_Woodwork": 0.0,
+      "Samara_Interior_Living_Dining_Furniture": 0.0,
+      "Samara_Interior_Kitchen_Utility": 0.0,
+      "Samara_Interior_Bedrooms_Study_Baths": 0.0
+    }
+  },
+  "site": {
+    "byte_identical_exported_object_arrays": 29,
+    "checked_modifications": {
+      "Campus_Terrain_Subgrade_Graded": "1978 to 7060 exported triangles"
+    }
+  }
+}

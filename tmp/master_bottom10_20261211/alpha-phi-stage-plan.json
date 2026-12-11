@@ -1,0 +1,35 @@
+{
+  "source_master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "asset_sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
+  "baseline_dominant_roof_m": 13.6,
+  "candidate_dominant_roof_m": 11.8,
+  "scale_z": 0.8676470588235294,
+  "applied_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.8676470518112183,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "method": "Master-level linked collection instance. XY, yaw, base Z and approved source file are unchanged. Vertical scale is provisional and applies to all parts of the model, including interiors.",
+  "evidence": "lidar_regrade_c/measurements.json and July 2025 USDA NAIP roof comparison."
+}

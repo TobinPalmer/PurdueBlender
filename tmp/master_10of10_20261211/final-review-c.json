@@ -1,0 +1,68 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "rows": [
+    {
+      "rank": 192,
+      "score": 9,
+      "verified": true,
+      "findings": "SAMARA: LiDAR 434551 shell projection IoU 0.765, 323.98 m\u00b2 intersection; centroid difference 0.83 m and principal axis differs about 5\u00b0. The source and model outline/roof/terrace definitions differ. Base Z=0; terrain samples -0.020 to -0.019 m. Asphalt clearance 12.211 m; no projected nearby building overlap. Flat datum adapts a sloped actual site.",
+      "evidence": "2018 Indiana LiDAR 434551; named OSM 1096999543; evaluated 1,788 shell triangles; 66 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 194,
+      "score": 10,
+      "verified": true,
+      "findings": "Delta Delta Delta: low shell versus Purdue FID 608 IoU 0.993, centroid difference 0.09 m and axis difference 0.09\u00b0; LiDAR roof-envelope IoU 0.919. Base Z=0, sampled ground -0.02 m; nearest asphalt 1.196 m clear, and no nearby model overlap.",
+      "evidence": "Purdue BuildingShapes FID 608; Indiana 2018 LiDAR 409754; 19,000 evaluated triangles, 86 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 196,
+      "score": 9,
+      "verified": true,
+      "findings": "Faith West: LiDAR envelope IoU 0.887, intersection 3149.57 m\u00b2, centroid offset 0.63 m; axis difference 9.56\u00b0 describes bounding rectangles of irregular multiwing outlines and is not alone a rotation error. Base Z=0 is the designed flat datum; 0 of 72 terrain samples hit and no asphalt within 15 m of the low footprint, so local ground contact and actual street collision cannot be established from this master tile. No nearby building mesh overlap found.",
+      "evidence": "1920 Northwestern Ave geocode and OSM way 743763888 in audit/faith_west_community_center; Indiana 2018 LiDAR 407701; 12,860 triangles. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 198,
+      "score": 9,
+      "verified": true,
+      "findings": "Redeemer: LiDAR envelope IoU 0.831, overlap 798.14 m\u00b2 and centroid difference 1.25 m; rectangle axis difference 3.7\u00b0. Shell base Z=0, an interior element reaches -0.0247 m. No terrain samples hit (0/43) and no asphalt within 15 m of low footprint, so road and terrain contact are outside measured tile coverage. No nearby building mesh overlap found.",
+      "evidence": "OSM way 473799725 and address/source audit in audit/redeemer_lutheran_church; Indiana 2018 LiDAR 409430; 13,209 triangles. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 200,
+      "score": 9,
+      "verified": true,
+      "findings": "Alpha Phi: low shell versus Purdue FID 621 IoU 0.999 and axis difference 0.02\u00b0; LiDAR envelope IoU 0.700 reflects 715.68 m\u00b2 LiDAR against 546.94 m\u00b2 model, a source footprint discrepancy. Masonry bottom -0.10 m versus -0.02 m terrain: 0.08 m subgrade embedment; nearest modeled asphalt 11.920 m, no nearby model overlap.",
+      "evidence": "Purdue FID 621; Indiana 2018 LiDAR 409731; 5,736 evaluated triangles, 70 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 202,
+      "score": 10,
+      "verified": true,
+      "findings": "Alpha Chi Omega: low shell versus Purdue FID 623 IoU 0.992, centroid difference 0.05 m and axis agreement to displayed 0.01\u00b0; LiDAR envelope IoU 0.898. Base Z=0, sampled ground -0.02 m; nearest asphalt 3.495 m clear, no nearby mesh overlap.",
+      "evidence": "Purdue FID 623; Indiana 2018 LiDAR 409712; 26,310 triangles, 72 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 204,
+      "score": 9,
+      "verified": true,
+      "findings": "Chi Psi: LiDAR envelope IoU 0.795 and low projection IoU 0.829, with 1.20 m envelope centroid offset; rectangle axes 147.73\u00b0 and 57.74\u00b0 are equivalent modulo 90\u00b0. Purdue GIS FID 603 Zeta Psi polygon IoU 0.397 and offset 7.98 m; address matches but polygon is conflicting evidence, not a reliable reason to shift the lodge. Base Z=0 and sampled terrain -0.02 m; asphalt 1.952 m clear, no nearby model overlap. Chapter identity at 950 David Ross is supported, exclusive current occupancy remains unresolved.",
+      "evidence": "Chi Psi 2024 lodge announcement and parcel in audit/chi_psi/evidence.md; Indiana LiDAR 409718; Purdue FID 603; 3,448 triangles, 77 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 206,
+      "score": 9,
+      "verified": true,
+      "findings": "Fairway: LiDAR envelope IoU 0.827, 585.79 m\u00b2 overlap, centroid offset 0.36 m, axis difference 1.12\u00b0. Purdue FID 289 envelope IoU 0.530 and centroid offset 5.26 m; source dates/expansion and mapped footprints differ. Z=0 base and sampled terrain -0.02 m; asphalt parking projection is 0.208 m clear, service drive 2.985 m clear, no nearby building overlap. Low projection is incomplete (137 m\u00b2) and this parking clearance does not guarantee full-height clearance.",
+      "evidence": "City permit 27954 BYX/Fairway 1320 David Ross and OSM way 220568267 in audit/fairway_cooperative/evidence.md; Indiana LiDAR 409818; 8,784 triangles, 14 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    },
+    {
+      "rank": 208,
+      "score": 9,
+      "verified": true,
+      "findings": "Convergence: envelope versus Purdue FID 935 IoU 0.930, centroid offset 0.31 m and axis difference 0.21\u00b0; base Z=0 and sampled terrain -0.02 m. Nearest asphalt 5.503 m from low projection, no nearby model overlap. Low shell projection is sparse (278 m\u00b2), limiting inference about ground-level surface collisions.",
+      "evidence": "Purdue FID 935 and OSM way 803755067; 14,124 evaluated triangles, 20 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "master_sha256": "4dedb483c99a6e3b808d70a9cd5d97645882ccd1de83e27106862fe3b8b2eed5",
+  "source_sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
+  "other_identical_mesh_arrays": 180,
+  "components": {
+    "Ext_Walls_Masonry": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.28,
+        11.48
+      ]
+    },
+    "Ext_Waffle_Trim": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.6,
+        11.8
+      ]
+    },
+    "Ext_Roof_Membrane": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        14.16,
+        12.36
+      ]
+    },
+    "Ext_Roof_HVAC": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        14.84,
+        13.04
+      ]
+    },
+    "Ext_Glazing_Frames": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.14,
+        11.37239
+      ]
+    },
+    "Ext_Glazing_Glass": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.083,
+        11.32858
+      ]
+    },
+    "Ext_Terrace_Canopy": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        5.5,
+        5.5
+      ]
+    },
+    "Ext_Site_Patio_Stairs": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        4.49,
+        4.49
+      ]
+    },
+    "Ext_Signage": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        9.32,
+        8.4362
+      ]
+    },
+    "Int_Slabs_Ceilings": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        10.28,
+        9.17409
+      ]
+    },
+    "Int_Partitions": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.28,
+        11.48
+      ]
+    },
+    "Int_Millwork_Doors": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.28,
+        11.48
+      ]
+    },
+    "Int_Stairs_Railings": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.28,
+        11.48
+      ]
+    },
+    "Int_Lighting_Fixtures": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        13.28,
+        11.48
+      ]
+    },
+    "Int_Furnishings": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        12.46,
+        10.84972
+      ]
+    },
+    "Int_Artwork": {
+      "unchanged_through_5_5m": true,
+      "xy_vertex_projections_unchanged": true,
+      "max_z_before_after_m": [
+        12.43,
+        10.82666
+      ]
+    }
+  }
+}

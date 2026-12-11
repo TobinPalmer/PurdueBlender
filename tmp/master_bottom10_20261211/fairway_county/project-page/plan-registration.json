@@ -1,0 +1,113 @@
+{
+  "map_source": "2025 Tippecanoe County Aerial2025_TrueCertifiedWGS84 206",
+  "plan_source": "https://purduebyx.com/wp-content/uploads/2026/01/parking.png",
+  "main_building_plan_control_px": [
+    [
+      300,
+      442
+    ],
+    [
+      362,
+      405
+    ],
+    [
+      447,
+      547
+    ],
+    [
+      387,
+      583
+    ]
+  ],
+  "main_building_county_roof_control_px": [
+    [
+      393,
+      421
+    ],
+    [
+      519,
+      363
+    ],
+    [
+      698,
+      583
+    ],
+    [
+      560,
+      640
+    ]
+  ],
+  "addition_outline_plan_px": [
+    [
+      412,
+      487
+    ],
+    [
+      446,
+      466
+    ],
+    [
+      463,
+      399
+    ],
+    [
+      530,
+      417
+    ],
+    [
+      507,
+      512
+    ],
+    [
+      450,
+      547
+    ]
+  ],
+  "proposed_outline_campus_xy_m": [
+    [
+      -1124.624,
+      515.25
+    ],
+    [
+      -1117.659,
+      519.486
+    ],
+    [
+      -1114.097,
+      533.129
+    ],
+    [
+      -1100.455,
+      529.363
+    ],
+    [
+      -1105.281,
+      510.017
+    ],
+    [
+      -1116.957,
+      502.958
+    ]
+  ],
+  "estimated_outline_area_m2": 400.36,
+  "metres_per_plan_pixel": 0.2039885656961339,
+  "retained_control_residuals_m": [
+    0.226,
+    0.087,
+    0.75,
+    0.781
+  ],
+  "leave_one_out_max_addition_vertex_delta_m": [
+    0.1940529084352813,
+    0.10574383680431688,
+    0.9581670011853203,
+    0.7786282748367852
+  ],
+  "nearest_trench_axis_distance_m": [
+    1.289,
+    0.24,
+    1.346,
+    14.072
+  ],
+  "phase_and_lims": "Owner schematic rendering of site and floor plans. This similarity uses approximate roof corners as proxies for wall corners. Construction trench axes are intermediate works; no point is a surveyed as-built wall tie."
+}

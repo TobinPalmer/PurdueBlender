@@ -1,0 +1,62 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "method": "Independent Shapely projections and 17\u00d717 terrain-grid interpolation from corrected raw evaluated world/site triangles, plus exact-SHA measured GIS/LiDAR and asphalt metrics. Distances and areas are XY projections, not 3D collision tests. Verified requires adequate evidence for every requested dimension; false also covers unresolved evidence, not solely confirmed errors. Axes are modulo 180\u00b0, so do not prove facade facing.",
+  "rows": [
+    {
+      "rank": 212,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement supported within source uncertainty.",
+      "evidence": "GIS 615 low projection IoU 0.963, center offset 0.03 m, major axes 114.42\u00b0 each; LiDAR 409751 exterior IoU 0.915. Nearest other LiDAR footprint 19.20 m; modeled parking 2.657 m away with zero projected intersection. Shell base -0.32 m is a foundation; 137 independent terrain samples are -0.02 m."
+    },
+    {
+      "rank": 214,
+      "score": 8.0,
+      "verified": false,
+      "findings": "Parcel correction confirmed, but the podium footprint is substantially oversized against GIS; resolve scale before a full placement pass. Retired proxy is absent from exported scene geometry.",
+      "evidence": "Official 242 S Grant chapter address and city Z-2618 northeast-corner plan identify GIS 919/LiDAR 410436, not the next parcel north (OSM 970455277). Raw projected corrected shell/podium is 818.58 m\u00b2, GIS 576.58 m\u00b2, intersection 566.38 m\u00b2, IoU 0.683; LiDAR 741.21 m\u00b2, IoU 0.671. Centroids differ 1.00 m from GIS and 2.28 m from LiDAR; axes differ 0.4\u00b0/1.29\u00b0. Next parcel LiDAR 444500 is 6.45 m clear; asphalt clearance 1.235 m with zero projected intersection. Raw 258 terrain samples -0.02 m, podium base 0 m. Correct XY move was -1.2 m X, -33.4 m Y. GIS width 18.71 m versus podium 24.57 m: compare approved podium to a surveyed/primary site plan and reduce/rebuild its excess roughly 5.86 m in X if confirmed; retain corrected parcel center, then recheck setbacks. LiDAR includes roof geometry and cannot by itself prove wall width."
+    },
+    {
+      "rank": 216,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement supported within source uncertainty.",
+      "evidence": "GIS 611 exterior IoU 0.921, low IoU 0.955; exterior centroid difference 0.095 m, axis 158.20\u00b0 versus 158.18\u00b0. LiDAR 409703 exterior IoU 0.811. Modeled parking and service pavement clear by 6.270 and 7.287 m; no overlap. Raw 105 ground samples -0.02 m; shell base 0 m."
+    },
+    {
+      "rank": 218,
+      "score": 8.5,
+      "verified": false,
+      "findings": "Position and rotation supported; tight clearance to a separate LiDAR feature remains unresolved. Confirm whether it is a separate structure or a roof/site feature before altering placement.",
+      "evidence": "GIS 795 IoU 0.826, axis 32.78\u00b0 versus 32.80\u00b0; LiDAR 409782 IoU 0.824, centroid difference 0.55 m. LiDAR object 438244 is only 0.57 m from exterior projection, without overlap; check original imagery and its classification for adequate real clearance. Modeled parking is 8.578 m clear. Raw 16 terrain hits -0.02 m; base 0 m. GIS historical Phi Kappa Tau label differs from project name; geometry identifies the 1307 Tower Drive parcel, not current occupancy or facade direction."
+    },
+    {
+      "rank": 222,
+      "score": 8.0,
+      "verified": false,
+      "findings": "XY is sound, but one modeled terrain sample rises into the west edge of the base; inspect local site geometry and grade rather than lifting the whole building.",
+      "evidence": "GIS 209 exterior IoU 0.900, centroid offset 0.045 m, axis 179.56\u00b0 versus 0.05\u00b0 modulo 180; LiDAR 409519 IoU 0.914. Other LiDAR object 432673 is 23.30 m away. Base Z=0; independent triangle interpolation found 13 hits spanning -0.02 to +0.823 m, with the +0.823 m hit at (-1409.20, 1615.17), on the west projection boundary, and another +0.224 m at (-1392.17, 1627.98). Check actual shell/terrain intersection at those coordinates and locally grade or cut terrain to base where necessary; a boundary hit alone does not establish penetration volume. No modeled asphalt detected within 15 m, which does not establish real road clearance."
+    },
+    {
+      "rank": 224,
+      "score": 8.5,
+      "verified": false,
+      "findings": "XY and orientation supported; terrain and road clearance cannot be verified outside modeled site coverage.",
+      "evidence": "OSM way 887558318 and official office address identify site; LiDAR 431121 exterior IoU 0.884, centroid offset 0.61 m, axis 90.00\u00b0 versus 90.07\u00b0. Nearest other LiDAR roof 7.42 m from exterior projection with no overlap. Walls start Z=0, but zero independent terrain hits and no modeled asphalt within 15 m; Z=0 is a nominal datum only. Add or consult local terrain and road geometry before assigning a vertical correction or claiming road clearance."
+    },
+    {
+      "rank": 226,
+      "score": 8.5,
+      "verified": false,
+      "findings": "Placement and local terrain are supported; road clearance remains unverified where no road surface was found nearby.",
+      "evidence": "OSM 953041335 identifies cottage; LiDAR 433415 IoU 0.784, centroid offset 0.87 m, axis 36.62\u00b0 versus 35.23\u00b0. Nearest other LiDAR feature 11.75 m clear. Base Z=0, independent terrain hits range -0.020 to +0.037 m. No modeled asphalt within 15 m; compare local road/drive geometry or imagery before asserting clearance. Porch and roof overhang differences limit footprint comparisons."
+    },
+    {
+      "rank": 227,
+      "score": 9.0,
+      "verified": false,
+      "findings": "The 1.8 m lift fits the modeled terrain; road clearance remains unverified.",
+      "evidence": "GIS Building F 847 exterior IoU 0.968, centroid offset 0.05 m and axis 179.91\u00b0 versus 179.90\u00b0; neighboring GIS E and G footprints are 3.40 m and 5.71 m away. Independent 226 raw terrain samples span Z=1.685\u20131.898 m, versus shell base Z=1.800 m: local deviations -0.115 to +0.098 m; site hardscape begins 1.78 m. This confirms the +1.8 m correction within the terrain variation, subject to localized grading. No modeled asphalt within 15 m, so check local roads before a complete clearance pass."
+    }
+  ]
+}

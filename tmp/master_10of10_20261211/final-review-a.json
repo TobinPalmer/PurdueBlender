@@ -1,0 +1,68 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "rows": [
+    {
+      "rank": 132,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. Roof envelope exceeds mapped footprint, consistent with overhang and differing outlines.",
+      "evidence": "Independent triangle union: GIS 851 IoU 0.913, centroid offset 1.09 m east/1.33 m north from model to GIS; model/GIS axes 88.61/88.67 degrees. LiDAR 410333 IoU 0.854. Base Z 0 and terrain -0.02 m; nearest asphalt 4.616 m, no intersection."
+    },
+    {
+      "rank": 134,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. LiDAR outline appears incomplete relative to the GIS and model; do not shift the building to its centroid.",
+      "evidence": "GIS 622 IoU 0.973, centroid offset 0.03/-0.11 m, axes 0.93/1.09 degrees. LiDAR 407827 IoU 0.705, area 2355.75 versus 2961.29 m\u00b2 model; GIS area 2923.97 m\u00b2. Terrain -0.02 m, model has lowest detail at -0.198 m; no road overlap, clearance 5.605 m."
+    },
+    {
+      "rank": 136,
+      "score": 9.0,
+      "verified": false,
+      "findings": "XY placement is supported, but scene ground elevation is unverified: the terrain sampling found zero usable points in the low projection. Sample or inspect nearby actual ground/sidewalk mesh and adjust Z only if a real mismatch is established.",
+      "evidence": "Independent exterior-triangle union against named OSM way 116427257: IoU 0.885, 73.83 of 74.92 m\u00b2 covered, centroid difference -0.04/0.00 m. LiDAR 407796 is a 2660.57 m\u00b2 merged block and is not a valid single-storefront IoU reference. Nearby modeled houses clear by 0.498 and 1.317 m; asphalt clearance 5.848 m. Asset bottom Z 0; ground sample count 0, so no elevation certification."
+    },
+    {
+      "rank": 138,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure.",
+      "evidence": "GIS 820 IoU 0.971, centroid offset -0.10/-0.10 m, axes 86.08/86.02 degrees; LiDAR 407828 IoU 0.932. Base Z 0 and terrain -0.02 m; service drive clear by 0.330 m, no intersection."
+    },
+    {
+      "rank": 140,
+      "score": 9.0,
+      "verified": true,
+      "findings": "No evidence of a Mollenkopf collision. The complex footprint differs from the stadium shell and limits precision of a single outline comparison; a survey-level claim is not supported.",
+      "evidence": "Independent exterior projection versus GIS 403 IoU 0.725, overlap 19648.43 m\u00b2; GIS includes the broader complex. Exterior shell clears GIS Mollenkopf 925 by 25.63 m, low-Z shell by 78.40 m; field turf projection clears it by 87.34 m. Turf projection 8955.25 m\u00b2 is wholly inside the named OSM stadium polygon; this polygon is a 45322.68 m\u00b2 complex, not the playing field. Base Z 0, sampled terrain -0.02 m, service drive clearance 8.453 m. Mollenkopf comparison uses its GIS footprint because no Mollenkopf mesh appears in the exported neighbor index."
+    },
+    {
+      "rank": 142,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure; roof/corridor extent accounts for some difference in envelope.",
+      "evidence": "GIS 221 envelope IoU 0.923 and low projection IoU 0.964; centroid offset 0.29/0.05 m and axes 178.23/178.44 degrees. LiDAR 410490 IoU 0.839. Base Z 0, terrain -0.02 m; service-drive clearance 0.271 m without overlap."
+    },
+    {
+      "rank": 144,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure.",
+      "evidence": "GIS 254 IoU 0.968, centroid offset -0.24/0.35 m, axes 90.49/90.65 degrees; LiDAR 407819 IoU 0.953. Rawls model clears low projection by 10.179 m. Base Z 0, terrain -0.02 m; closest service drive clears by 0.202 m."
+    },
+    {
+      "rank": 146,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. Both superseded Herrick Acoustics proxies are absent from the corrected scene roster; the retirement record identifies both explicitly.",
+      "evidence": "GIS 246 IoU 0.980, centroid offset 0.00/0.20 m, axes 90.00/89.96 degrees. LiDAR 407815 and 410217 cover portions of the complex rather than one equivalent footprint. Corrected roster and world-triangle index contain neither 117396597 nor 117396616; corrected merge record lists both as retired. Base Z 0, terrain -0.02 m; drive clearance 2.868 m."
+    },
+    {
+      "rank": 148,
+      "score": 10,
+      "verified": true,
+      "findings": "No material placement failure at repository map precision.",
+      "evidence": "GIS 242 IoU 0.998, centroid offset -0.01/0.00 m, axes 177.87/177.67 degrees; LiDAR 407832 IoU 0.950. Base Z 0, terrain -0.02 m; nearest service drive 7.584 m away, no overlap."
+    }
+  ]
+}

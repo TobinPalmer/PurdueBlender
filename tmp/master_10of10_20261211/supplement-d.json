@@ -1,0 +1,26 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "rows": [
+    {
+      "rank": 224,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement is supported against the approved asset anchor and mapped surroundings. Z=0 is the documented nominal project anchor, not a surveyed elevation or a verified terrain contact; the building lies beyond the modeled subgrade. No vertical correction is supported.",
+      "evidence": "The source record specifies campus origin (-702.407752, 2039.751270, 0); exterior walls start at Z=0. The terrain builder ends at Y=1800 and the source footprint spans Y=2027.30–2051.95, so zero terrain hits are expected and no subgrade height can be inferred. OSM 887558318 identifies the office; LiDAR 431121 exterior IoU 0.884, centroid offset 0.61 m, axis 90.00° versus 90.07°. Nearest other LiDAR roof is 7.42 m clear; neighboring OSM building 887558311 is 9.12 m clear in XY. OSM service centerline is 8.127 m from projection (4.127 m under an assumed 8 m width); Lindberg 17.701 m and Northwestern 24.000 m from respective centerlines (8.701 m and 15.000 m under assumed 18 m widths). Overlay shows the footprint over the building and clear of visible roads. These are approximate plan comparisons, not surveyed pavement edges or 3D collision tests. Sources: audit/zundo_family_dentistry/source_record.md; modular/site/terrain/build_campus_terrain.py; corrected-site-metrics.json; final-review-d.json; local-context-metrics.json and local_context_metrics.py; rank-224-osm-context.xml, rank-224-ortho.png/.json and rank-224-overlay.png."
+    },
+    {
+      "rank": 226,
+      "score": 9.0,
+      "verified": false,
+      "findings": "Cottage position, rotation, modeled ground and clearance to North Salisbury are supported. The adjacent narrow service/garden access remains a close clearance constraint: imagery does not establish its exact edge under the roof and tree shadows, so do not treat the generic width calculation as an observed collision or claim a measured setback.",
+      "evidence": "OSM 953041335 identifies the cottage; LiDAR 433415 IoU 0.784, centroid offset 0.87 m, axes 36.62° versus 35.23°; porch and roof overhang limit footprint precision. Nearest other LiDAR feature 11.75 m clear. Base Z=0; modeled terrain samples -0.020 to +0.037 m. North Salisbury centerline is 16.346 m from exterior projection, yielding 7.346 m under a conservative assumed 18 m width; the overlay shows visible vehicle lanes and sidewalk separated from the model. Service way 673009783 centerline is 1.961 m away: an assumed 8 m width gives -2.039 m, but is not a measured width and the orthophoto shows a much narrower adjacent access. Its apparent edge is close to the roof projection and partly obscured; verify the actual edge if precise access clearance is required. Sources: final-review-d.json; local-context-metrics.json and local_context_metrics.py; rank-226-osm-context.xml, rank-226-ortho.png/.json and rank-226-overlay.png."
+    },
+    {
+      "rank": 227,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Corrected Building F placement and road separation are supported. The +1.8 m base fits modeled grade to local terrain variation, with localized grading potentially needed; precise survey elevations are not established.",
+      "evidence": "GIS 847 exterior IoU 0.968, centroid offset 0.05 m, axes 179.91° and 179.90°; neighboring GIS E and G are 3.40 m and 5.71 m clear in plan. The 226 terrain samples span Z=1.685–1.898 m against base Z=1.800 m; hardscape begins at 1.78 m. OSM District Boulevard and Parkerwood Lane centerlines are 19.007 m and 19.133 m away, giving 13.007 m and 13.133 m with assumed 12 m carriageway widths; the alley centerline is 24.918 m away (20.918 m with assumed 8 m width). The georegistered overlay shows the projected building on Building F and separated from visible street and parking aisles. Widths are assumptions, imagery and source footprints have registration uncertainty, and plan clearance is not a 3D collision test. Sources: final-review-d.json; local-context-metrics.json and local_context_metrics.py; rank-227-osm-context.xml, rank-227-ortho.png/.json and rank-227-overlay.png."
+    }
+  ]
+}

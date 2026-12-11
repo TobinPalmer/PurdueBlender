@@ -1,0 +1,268 @@
+{
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "scope": "Map-level placement fidelity; no field survey claimed. Scores reflect evidence, not a proposed unverified transform. Measurements rerun on exact-master exported triangles using reviewer_a method and original reference polygons. Ortho visual comparisons are qualitative, not digitized control points.",
+  "ranks": [
+    {
+      "rank": 140,
+      "score": 9,
+      "findings": [
+        "GIS 403 describes a complex boundary, not the same feature as the open bowl or turf. LiDAR 407721 describes primarily the west pavilion: its IoU with the pavilion is 0.668 versus 0.159 with the entire shell. These discrepancies cannot be treated as a single whole-stadium displacement.",
+        "The 2018 image shows the south end in its earlier configuration; 2023 shows substantial south-end construction. The north horseshoe, playing field and west pavilion are the homologous features to compare across dates; do not fit a common rigid transform to the changed south end. The image and source overlay establish recognizable spatial relationships but do not independently quantify a field-to-model residual.",
+        "Complete projected shell ground coverage resolves the original terrain sampling concern for the modeled tile. The nearby Mollenkopf clearance is from GIS and does not certify a mesh collision."
+      ],
+      "measurement": {
+        "gis": {
+          "area_model": 21103.267,
+          "area_reference": 25641.483,
+          "intersection": 19650.889,
+          "iou": 0.7253,
+          "centroid_delta_east_north_m": [
+            6.138,
+            9.212
+          ]
+        },
+        "lidar": {
+          "area_model": 21103.267,
+          "area_reference": 3661.451,
+          "intersection": 3397.3,
+          "iou": 0.159,
+          "centroid_delta_east_north_m": [
+            -59.965,
+            -55.966
+          ]
+        },
+        "parts": {
+          "RA_Field_Turf_Goalposts": {
+            "area_m2": 8954.961,
+            "gis_iou": 0.0051,
+            "lidar_iou": 0.0
+          },
+          "RA_Bowl_Concrete_Structure": {
+            "area_m2": 13627.827,
+            "gis_iou": 0.5302,
+            "lidar_iou": 0.0279
+          },
+          "RA_West_Pavilion_Shell": {
+            "area_m2": 4249.897,
+            "gis_iou": 0.1339,
+            "lidar_iou": 0.6681
+          },
+          "RA_Pavilion_Interiors_Structure": {
+            "area_m2": 3435.717,
+            "gis_iou": 0.1168,
+            "lidar_iou": 0.6974
+          }
+        },
+        "terrain_full_projection": {
+          "coverage_fraction": 1.0,
+          "z_minmax_m": [
+            -0.02,
+            -0.02
+          ],
+          "intersecting_triangles": 355
+        }
+      },
+      "remaining_10_of_10_gate": "Measure matched field corners, north bowl edges and pavilion edges against the same-phase registered imagery; account for roof displacement and document residuals. Resolve south-end phase separately. No translation is justified from the aggregate GIS centroid."
+    },
+    {
+      "rank": 150,
+      "score": 8,
+      "findings": [
+        "2018 and 2023 show the same principal house roof with a long approximately east-west edge and a separate smaller projection at the east end; the adjacent roof to the south and the basketball court are distinct features. The image is consistent with an approximately east-west structure, but the roof, porch and true wall envelope cannot be equated.",
+        "The roof and foundation give materially different areas and overlap; GIS and roof-derived LiDAR contours also differ. The earlier 170.02 versus 0 degree rectangle-axis comparison by itself does not establish a 10 degree building rotation, since a long-axis orientation is modulo 180 degrees and source definitions differ. The centroid offsets are not evidence of a rigid northward translation.",
+        "Complete footprint terrain coverage resolves the one-point concern on the modeled tile. No quantitative matched imagery-edge fit was obtained, so uncertainty remains in orientation and wall/porch placement."
+      ],
+      "measurement": {
+        "gis": {
+          "area_model": 209.43,
+          "area_reference": 253.352,
+          "intersection": 187.705,
+          "iou": 0.6824,
+          "centroid_delta_east_north_m": [
+            -0.07,
+            1.863
+          ]
+        },
+        "lidar": {
+          "area_model": 209.43,
+          "area_reference": 190.05,
+          "intersection": 168.216,
+          "iou": 0.7274,
+          "centroid_delta_east_north_m": [
+            -0.075,
+            1.093
+          ]
+        },
+        "parts": {
+          "CC_Ext_Foundation_Site": {
+            "area_m2": 161.772,
+            "gis_iou": 0.5595,
+            "lidar_iou": 0.6968
+          },
+          "CC_Ext_Clapboard_Shell": {
+            "area_m2": 15.521,
+            "gis_iou": 0.0463,
+            "lidar_iou": 0.055
+          },
+          "CC_Ext_Roof_Shingles": {
+            "area_m2": 209.414,
+            "gis_iou": 0.6823,
+            "lidar_iou": 0.7273
+          }
+        },
+        "terrain_full_projection": {
+          "coverage_fraction": 1.0,
+          "z_minmax_m": [
+            -0.02,
+            -0.02
+          ],
+          "intersecting_triangles": 7
+        }
+      },
+      "remaining_10_of_10_gate": "Digitize multiple homologous long roof edges and corners in both dated images, estimate registration and roof parallax, then compare separately to model roof and porch; use a true wall outline or reliable wall-visible reference to evaluate the foundation. Propose a rigid shift or rotation only if multiple corresponding features show a consistent improvement."
+    },
+    {
+      "rank": 152,
+      "score": 10,
+      "findings": [
+        "Original roof-to-GIS mismatch compares different contours: the slab/partition projection matches individual GIS footprint 0.968 IoU, whereas the wider eave-bearing roof gives 0.864. LiDAR 407797 merges a larger complex and is not an individual Hanley perimeter. The orthophoto shows the long angled roof and its east wing in the corresponding location and orientation.",
+        "Exact-master terrain covers the entire exterior projection, at modeled -0.02 m, across 37 triangles. That resolves the original one-point coverage gap. The floor is a wall-envelope proxy, and neither this nor the flat modeled terrain is a field survey; these limitations do not prevent a map-level 10."
+      ],
+      "measurement": {
+        "gis": {
+          "area_model": 1354.874,
+          "area_reference": 1184.159,
+          "intersection": 1178.517,
+          "iou": 0.8662,
+          "centroid_delta_east_north_m": [
+            -0.625,
+            0.2
+          ]
+        },
+        "lidar": {
+          "area_model": 1354.874,
+          "area_reference": 3660.972,
+          "intersection": 1348.897,
+          "iou": 0.3679,
+          "centroid_delta_east_north_m": [
+            28.783,
+            9.256
+          ]
+        },
+        "parts": {
+          "HNLY_Exterior_BrickWalls": {
+            "area_m2": 44.601,
+            "gis_iou": 0.0325,
+            "lidar_iou": 0.012
+          },
+          "HNLY_Exterior_StandingSeamRoofAndWells": {
+            "area_m2": 1350.489,
+            "gis_iou": 0.8635,
+            "lidar_iou": 0.367
+          },
+          "HNLY_Interior_SlabsCeilingsPartitions": {
+            "area_m2": 1147.028,
+            "gis_iou": 0.968,
+            "lidar_iou": 0.3133
+          }
+        },
+        "terrain_full_projection": {
+          "coverage_fraction": 1.0,
+          "z_minmax_m": [
+            -0.02,
+            -0.02
+          ],
+          "intersecting_triangles": 37
+        }
+      },
+      "remaining_10_of_10_gate": "None for map-level placement. For a stricter wall or grade claim, independently trace exposed walls and compare real elevation; do not infer survey precision."
+    },
+    {
+      "rank": 190,
+      "score": 9,
+      "findings": [
+        "Original shell-only 0.565 GIS IoU omits the filled interiors of the towers: their vertical shells project to only 130.308 m\u00b2, while each tower structure contributes about 724 m\u00b2. The tower-plus-commons union improves to 0.868 GIS IoU and 0.831 LiDAR IoU, with GIS centroid offset only 0.202 m east and 0.020 m north. Remaining outline disagreement is real as a comparison but includes differing wall/roof/overhang definitions.",
+        "2018 and 2023 imagery show two long towers, central commons and parking along the east interface. Cars and paving meet the commons vicinity; overhead images cannot by themselves establish an exposed coplanar collision. The computed 8.930 m\u00b2 low overlap is entirely beneath commons surfaces above datum, including 7.513 m\u00b2 beneath downward-facing foundation faces. It is not evidence to remove asphalt.",
+        "Terrain under the full structural projection is completely covered by modeled -0.02 m terrain. This addresses modeled coverage, not real grade."
+      ],
+      "measurement": {
+        "gis": {
+          "area_model": 2878.276,
+          "area_reference": 4553.526,
+          "intersection": 2683.586,
+          "iou": 0.5652,
+          "centroid_delta_east_north_m": [
+            -0.676,
+            0.161
+          ]
+        },
+        "lidar": {
+          "area_model": 2878.276,
+          "area_reference": 4876.595,
+          "intersection": 2736.108,
+          "iou": 0.5452,
+          "centroid_delta_east_north_m": [
+            -0.451,
+            0.001
+          ]
+        },
+        "parts": {
+          "MCUT_Exterior_Towers_Shell": {
+            "area_m2": 130.308,
+            "gis_iou": 0.0249,
+            "lidar_iou": 0.026
+          },
+          "MCUT_Exterior_Commons_Shell": {
+            "area_m2": 2757.155,
+            "gis_iou": 0.5432,
+            "lidar_iou": 0.5212
+          },
+          "MCUT_NorthTower_Interior_Structure": {
+            "area_m2": 723.999,
+            "gis_iou": 0.159,
+            "lidar_iou": 0.1485
+          },
+          "MCUT_SouthTower_Interior_Structure": {
+            "area_m2": 724.0,
+            "gis_iou": 0.159,
+            "lidar_iou": 0.1485
+          }
+        },
+        "full_structure_gis": {
+          "area_model": 4314.294,
+          "area_reference": 4553.526,
+          "intersection": 4119.603,
+          "iou": 0.8676,
+          "centroid_delta_east_north_m": [
+            0.202,
+            0.02
+          ]
+        },
+        "full_structure_lidar": {
+          "area_model": 4314.294,
+          "area_reference": 4876.595,
+          "intersection": 4172.126,
+          "iou": 0.8313,
+          "centroid_delta_east_north_m": [
+            0.427,
+            -0.14
+          ]
+        },
+        "parking": {
+          "low_overlap_m2": 8.92983821285181,
+          "downward_bottom_overlap_m2": 7.513395118798463,
+          "above_datum_overlap_m2": 8.929838212851944
+        },
+        "terrain_full_projection": {
+          "coverage_fraction": 1.0,
+          "z_minmax_m": [
+            -0.02,
+            -0.02
+          ],
+          "intersecting_triangles": 58
+        }
+      },
+      "remaining_10_of_10_gate": "Trace corresponding tower and commons wall or roof edges separately in registered imagery, and check the eastern service/paving boundary at the same elevation. Resolve the residual footprint differences before calling the placement fully verified; no rigid shift is supported by centroid proximity alone."
+    }
+  ]
+}

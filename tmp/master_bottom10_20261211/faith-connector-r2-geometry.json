@@ -1,0 +1,17 @@
+{
+  "master_sha256": "4efc5d3dba85399d3499c368f0d9a2035c781241d8ad8441e18dddc0c203428f",
+  "approved_count": 176,
+  "missing_libraries": [],
+  "old_to_new_road_max_height_difference_m": 0.0007361281902435457,
+  "old_road_to_new_road_plan_overlap_m2": 0.00010360683936745836,
+  "old_road_to_new_road_seam_width_m": 13.999983837920416,
+  "site_metrics": {
+    "candidate_road_footprint_components": 1,
+    "plan_overlap_road_and_parcel_m2": 0.0012915071369386036,
+    "road_to_parcel_asphalt_contact_length_m": 8.04322943744701,
+    "common_edge_matched_sample_count": 54,
+    "edge_height_delta_max_m": 0.011079182835938894,
+    "edge_height_delta_p95_m": 0.009514429237928999
+  },
+  "exact_source_building_geometry_change": "Rank 196 and parcel translated together by -1 m; source hashes match."
+}

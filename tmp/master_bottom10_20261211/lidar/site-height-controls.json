@@ -1,0 +1,871 @@
+{
+  "192": {
+    "ground_controls": {
+      "west_drive_approach": [
+        {
+          "pixel_1000": [
+            366,
+            445
+          ],
+          "xy_m": [
+            -260.8868,
+            1248.4711
+          ],
+          "ground_returns": 17,
+          "z_p05_p25_median_p75_p95_m": [
+            204.834,
+            204.87,
+            204.88,
+            204.9,
+            204.912
+          ]
+        },
+        {
+          "pixel_1000": [
+            374,
+            435
+          ],
+          "xy_m": [
+            -260.0991,
+            1249.7602
+          ],
+          "ground_returns": 12,
+          "z_p05_p25_median_p75_p95_m": [
+            204.806,
+            204.84,
+            204.85,
+            204.86,
+            204.874
+          ]
+        },
+        {
+          "pixel_1000": [
+            383,
+            429
+          ],
+          "xy_m": [
+            -259.213,
+            1250.5337
+          ],
+          "ground_returns": 15,
+          "z_p05_p25_median_p75_p95_m": [
+            204.8,
+            204.815,
+            204.84,
+            204.85,
+            204.86
+          ]
+        }
+      ],
+      "north_drive_midsection": [
+        {
+          "pixel_1000": [
+            520,
+            382
+          ],
+          "xy_m": [
+            -245.7241,
+            1256.5924
+          ],
+          "ground_returns": 13,
+          "z_p05_p25_median_p75_p95_m": [
+            204.77,
+            204.79,
+            204.8,
+            204.81,
+            204.878
+          ]
+        },
+        {
+          "pixel_1000": [
+            570,
+            385
+          ],
+          "xy_m": [
+            -240.8012,
+            1256.2057
+          ],
+          "ground_returns": 14,
+          "z_p05_p25_median_p75_p95_m": [
+            204.66,
+            204.69,
+            204.715,
+            204.73,
+            204.737
+          ]
+        },
+        {
+          "pixel_1000": [
+            620,
+            388
+          ],
+          "xy_m": [
+            -235.8783,
+            1255.8189
+          ],
+          "ground_returns": 13,
+          "z_p05_p25_median_p75_p95_m": [
+            204.646,
+            204.66,
+            204.68,
+            204.68,
+            204.694
+          ]
+        }
+      ],
+      "northwestern_avenue": [
+        {
+          "pixel_1000": [
+            175,
+            500
+          ],
+          "xy_m": [
+            -279.6923,
+            1241.3812
+          ],
+          "ground_returns": 17,
+          "z_p05_p25_median_p75_p95_m": [
+            207.074,
+            207.09,
+            207.16,
+            207.19,
+            207.204
+          ]
+        },
+        {
+          "pixel_1000": [
+            210,
+            550
+          ],
+          "xy_m": [
+            -276.2463,
+            1234.9357
+          ],
+          "ground_returns": 17,
+          "z_p05_p25_median_p75_p95_m": [
+            206.698,
+            206.72,
+            206.75,
+            206.79,
+            206.802
+          ]
+        },
+        {
+          "pixel_1000": [
+            254,
+            600
+          ],
+          "xy_m": [
+            -271.9141,
+            1228.4903
+          ],
+          "ground_returns": 18,
+          "z_p05_p25_median_p75_p95_m": [
+            206.278,
+            206.31,
+            206.34,
+            206.37,
+            206.4
+          ]
+        }
+      ],
+      "east_grounds": [
+        {
+          "pixel_1000": [
+            680,
+            520
+          ],
+          "xy_m": [
+            -229.9708,
+            1238.803
+          ],
+          "ground_returns": 12,
+          "z_p05_p25_median_p75_p95_m": [
+            203.784,
+            203.983,
+            204.155,
+            204.305,
+            204.489
+          ]
+        },
+        {
+          "pixel_1000": [
+            720,
+            570
+          ],
+          "xy_m": [
+            -226.0324,
+            1232.3575
+          ],
+          "ground_returns": 14,
+          "z_p05_p25_median_p75_p95_m": [
+            202.406,
+            202.462,
+            202.555,
+            202.745,
+            202.853
+          ]
+        },
+        {
+          "pixel_1000": [
+            760,
+            620
+          ],
+          "xy_m": [
+            -222.0941,
+            1225.9121
+          ],
+          "ground_returns": 10,
+          "z_p05_p25_median_p75_p95_m": [
+            201.539,
+            201.612,
+            201.68,
+            201.718,
+            201.778
+          ]
+        }
+      ]
+    },
+    "roof_comparison": {
+      "candidate_point_returns": 1164,
+      "individual_georeferenced_z_minus_modeled_z_percentiles_m": [
+        203.873,
+        204.525,
+        204.555,
+        204.583,
+        205.285
+      ],
+      "by_modeled_z_band_m": {
+        "[1, 4]": {
+          "returns": 1164,
+          "z_offset_percentiles_m": [
+            203.873,
+            204.525,
+            204.555,
+            204.583,
+            205.285
+          ]
+        }
+      },
+      "limits": "Candidate first-class returns include tree and context contamination. This diagnostic uses the saved XY and does not solve a rigid transform or infer an entrance datum. Compare narrow clusters and check controls on imagery."
+    }
+  },
+  "196": {
+    "ground_controls": {
+      "west_cafe_patio": [
+        {
+          "pixel_1000": [
+            274,
+            411
+          ],
+          "xy_m": [
+            -699.0969,
+            2198.7419
+          ],
+          "ground_returns": 7,
+          "z_p05_p25_median_p75_p95_m": [
+            217.873,
+            217.885,
+            217.9,
+            217.905,
+            217.917
+          ]
+        },
+        {
+          "pixel_1000": [
+            286,
+            431
+          ],
+          "xy_m": [
+            -697.4494,
+            2195.1469
+          ],
+          "ground_returns": 9,
+          "z_p05_p25_median_p75_p95_m": [
+            217.87,
+            217.88,
+            217.9,
+            217.9,
+            217.944
+          ]
+        },
+        {
+          "pixel_1000": [
+            306,
+            452
+          ],
+          "xy_m": [
+            -694.7036,
+            2191.3722
+          ],
+          "ground_returns": 7,
+          "z_p05_p25_median_p75_p95_m": [
+            217.912,
+            217.94,
+            217.95,
+            217.955,
+            217.974
+          ]
+        }
+      ],
+      "south_walk": [
+        {
+          "pixel_1000": [
+            565,
+            758
+          ],
+          "xy_m": [
+            -659.1458,
+            2136.3691
+          ],
+          "ground_returns": 7,
+          "z_p05_p25_median_p75_p95_m": [
+            217.6,
+            217.625,
+            217.66,
+            217.665,
+            217.677
+          ]
+        },
+        {
+          "pixel_1000": [
+            610,
+            762
+          ],
+          "xy_m": [
+            -652.9677,
+            2135.6501
+          ],
+          "ground_returns": 8,
+          "z_p05_p25_median_p75_p95_m": [
+            217.484,
+            217.61,
+            217.68,
+            217.692,
+            217.706
+          ]
+        },
+        {
+          "pixel_1000": [
+            670,
+            769
+          ],
+          "xy_m": [
+            -644.7304,
+            2134.3919
+          ],
+          "ground_returns": 9,
+          "z_p05_p25_median_p75_p95_m": [
+            217.554,
+            217.56,
+            217.62,
+            217.63,
+            217.652
+          ]
+        }
+      ],
+      "north_access": [
+        {
+          "pixel_1000": [
+            327,
+            215
+          ],
+          "xy_m": [
+            -691.8206,
+            2233.9726
+          ],
+          "ground_returns": 9,
+          "z_p05_p25_median_p75_p95_m": [
+            217.754,
+            217.78,
+            217.84,
+            217.86,
+            217.866
+          ]
+        },
+        {
+          "pixel_1000": [
+            417,
+            217
+          ],
+          "xy_m": [
+            -679.4645,
+            2233.6131
+          ],
+          "ground_returns": 9,
+          "z_p05_p25_median_p75_p95_m": [
+            217.788,
+            217.81,
+            217.81,
+            217.82,
+            217.848
+          ]
+        },
+        {
+          "pixel_1000": [
+            500,
+            218
+          ],
+          "xy_m": [
+            -668.0695,
+            2233.4333
+          ],
+          "ground_returns": 7,
+          "z_p05_p25_median_p75_p95_m": [
+            217.77,
+            217.775,
+            217.79,
+            217.795,
+            217.8
+          ]
+        }
+      ],
+      "east_access": [
+        {
+          "pixel_1000": [
+            793,
+            374
+          ],
+          "xy_m": [
+            -627.8438,
+            2205.3926
+          ],
+          "ground_returns": 10,
+          "z_p05_p25_median_p75_p95_m": [
+            217.694,
+            217.71,
+            217.72,
+            217.72,
+            217.725
+          ]
+        },
+        {
+          "pixel_1000": [
+            792,
+            420
+          ],
+          "xy_m": [
+            -627.9811,
+            2197.1241
+          ],
+          "ground_returns": 9,
+          "z_p05_p25_median_p75_p95_m": [
+            217.704,
+            217.72,
+            217.73,
+            217.74,
+            217.74
+          ]
+        },
+        {
+          "pixel_1000": [
+            793,
+            463
+          ],
+          "xy_m": [
+            -627.8438,
+            2189.3949
+          ],
+          "ground_returns": 5,
+          "z_p05_p25_median_p75_p95_m": [
+            217.682,
+            217.69,
+            217.7,
+            217.72,
+            217.744
+          ]
+        }
+      ]
+    },
+    "roof_comparison": {
+      "candidate_point_returns": 8004,
+      "individual_georeferenced_z_minus_modeled_z_percentiles_m": [
+        211.065,
+        218.97,
+        219.454,
+        220.439,
+        221.927
+      ],
+      "by_modeled_z_band_m": {
+        "[1, 4]": {
+          "returns": 8,
+          "z_offset_percentiles_m": [
+            221.457,
+            222.52,
+            222.95,
+            223.023,
+            223.03
+          ]
+        },
+        "[4, 7]": {
+          "returns": 2305,
+          "z_offset_percentiles_m": [
+            217.63,
+            218.28,
+            219.02,
+            219.09,
+            226.036
+          ]
+        },
+        "[7, 10]": {
+          "returns": 73,
+          "z_offset_percentiles_m": [
+            214.574,
+            217.72,
+            217.9,
+            218.6,
+            219.34
+          ]
+        },
+        "[10, 14]": {
+          "returns": 686,
+          "z_offset_percentiles_m": [
+            208.763,
+            212.075,
+            219.188,
+            219.89,
+            221.18
+          ]
+        },
+        "[14, 22]": {
+          "returns": 4932,
+          "z_offset_percentiles_m": [
+            211.066,
+            219.218,
+            219.852,
+            220.681,
+            221.581
+          ]
+        }
+      },
+      "limits": "Candidate first-class returns include tree and context contamination. This diagnostic uses the saved XY and does not solve a rigid transform or infer an entrance datum. Compare narrow clusters and check controls on imagery."
+    }
+  },
+  "198": {
+    "ground_controls": {
+      "south_entry_apron": [
+        {
+          "pixel_1000": [
+            467,
+            668
+          ],
+          "xy_m": [
+            -12.7457,
+            2066.2941
+          ],
+          "ground_returns": 8,
+          "z_p05_p25_median_p75_p95_m": [
+            221.73,
+            221.73,
+            221.73,
+            221.735,
+            221.796
+          ]
+        },
+        {
+          "pixel_1000": [
+            476,
+            677
+          ],
+          "xy_m": [
+            -11.8163,
+            2065.0773
+          ],
+          "ground_returns": 15,
+          "z_p05_p25_median_p75_p95_m": [
+            221.727,
+            221.73,
+            221.74,
+            221.755,
+            221.763
+          ]
+        },
+        {
+          "pixel_1000": [
+            487,
+            680
+          ],
+          "xy_m": [
+            -10.6804,
+            2064.6717
+          ],
+          "ground_returns": 16,
+          "z_p05_p25_median_p75_p95_m": [
+            221.718,
+            221.72,
+            221.74,
+            221.742,
+            221.76
+          ]
+        }
+      ],
+      "south_entry_walk": [
+        {
+          "pixel_1000": [
+            542,
+            687
+          ],
+          "xy_m": [
+            -5.0008,
+            2063.7252
+          ],
+          "ground_returns": 19,
+          "z_p05_p25_median_p75_p95_m": [
+            221.637,
+            221.665,
+            221.68,
+            221.71,
+            221.721
+          ]
+        },
+        {
+          "pixel_1000": [
+            569,
+            698
+          ],
+          "xy_m": [
+            -2.2126,
+            2062.238
+          ],
+          "ground_returns": 18,
+          "z_p05_p25_median_p75_p95_m": [
+            221.356,
+            221.395,
+            221.435,
+            221.478,
+            221.552
+          ]
+        },
+        {
+          "pixel_1000": [
+            591,
+            710
+          ],
+          "xy_m": [
+            0.0592,
+            2060.6156
+          ],
+          "ground_returns": 17,
+          "z_p05_p25_median_p75_p95_m": [
+            221.014,
+            221.07,
+            221.11,
+            221.17,
+            221.212
+          ]
+        }
+      ],
+      "west_walk_north_end": [
+        {
+          "pixel_1000": [
+            251,
+            358
+          ],
+          "xy_m": [
+            -35.051,
+            2108.2068
+          ],
+          "ground_returns": 13,
+          "z_p05_p25_median_p75_p95_m": [
+            218.71,
+            218.73,
+            218.74,
+            218.75,
+            218.768
+          ]
+        },
+        {
+          "pixel_1000": [
+            262,
+            385
+          ],
+          "xy_m": [
+            -33.9151,
+            2104.5563
+          ],
+          "ground_returns": 16,
+          "z_p05_p25_median_p75_p95_m": [
+            218.798,
+            218.83,
+            218.835,
+            218.842,
+            218.852
+          ]
+        },
+        {
+          "pixel_1000": [
+            272,
+            411
+          ],
+          "xy_m": [
+            -32.8824,
+            2101.041
+          ],
+          "ground_returns": 15,
+          "z_p05_p25_median_p75_p95_m": [
+            218.927,
+            218.945,
+            218.96,
+            218.97,
+            218.983
+          ]
+        }
+      ],
+      "north_access_asphalt": [
+        {
+          "pixel_1000": [
+            371,
+            293
+          ],
+          "xy_m": [
+            -22.6592,
+            2116.9949
+          ],
+          "ground_returns": 17,
+          "z_p05_p25_median_p75_p95_m": [
+            218.59,
+            218.6,
+            218.61,
+            218.62,
+            218.64
+          ]
+        },
+        {
+          "pixel_1000": [
+            412,
+            283
+          ],
+          "xy_m": [
+            -18.4253,
+            2118.3469
+          ],
+          "ground_returns": 13,
+          "z_p05_p25_median_p75_p95_m": [
+            218.586,
+            218.6,
+            218.62,
+            218.62,
+            218.638
+          ]
+        },
+        {
+          "pixel_1000": [
+            451,
+            274
+          ],
+          "xy_m": [
+            -14.3979,
+            2119.5637
+          ],
+          "ground_returns": 14,
+          "z_p05_p25_median_p75_p95_m": [
+            218.59,
+            218.6,
+            218.61,
+            218.62,
+            218.63
+          ]
+        }
+      ],
+      "south_public_walk": [
+        {
+          "pixel_1000": [
+            467,
+            820
+          ],
+          "xy_m": [
+            -12.7457,
+            2045.7434
+          ],
+          "ground_returns": 16,
+          "z_p05_p25_median_p75_p95_m": [
+            220.18,
+            220.19,
+            220.2,
+            220.222,
+            220.24
+          ]
+        },
+        {
+          "pixel_1000": [
+            512,
+            820
+          ],
+          "xy_m": [
+            -8.0988,
+            2045.7434
+          ],
+          "ground_returns": 15,
+          "z_p05_p25_median_p75_p95_m": [
+            220.09,
+            220.11,
+            220.11,
+            220.14,
+            220.15
+          ]
+        },
+        {
+          "pixel_1000": [
+            549,
+            820
+          ],
+          "xy_m": [
+            -4.278,
+            2045.7434
+          ],
+          "ground_returns": 11,
+          "z_p05_p25_median_p75_p95_m": [
+            220.025,
+            220.035,
+            220.04,
+            220.055,
+            220.075
+          ]
+        }
+      ]
+    },
+    "roof_comparison": {
+      "candidate_point_returns": 3465,
+      "individual_georeferenced_z_minus_modeled_z_percentiles_m": [
+        218.6,
+        218.82,
+        219.439,
+        221.253,
+        222.55
+      ],
+      "by_modeled_z_band_m": {
+        "[1, 4]": {
+          "returns": 1799,
+          "z_offset_percentiles_m": [
+            218.549,
+            218.8,
+            218.83,
+            218.86,
+            221.57
+          ]
+        },
+        "[4, 7]": {
+          "returns": 1444,
+          "z_offset_percentiles_m": [
+            218.843,
+            219.963,
+            220.734,
+            221.557,
+            222.55
+          ]
+        },
+        "[7, 10]": {
+          "returns": 222,
+          "z_offset_percentiles_m": [
+            217.523,
+            221.622,
+            222.426,
+            222.989,
+            223.715
+          ]
+        }
+      },
+      "limits": "Candidate first-class returns include tree and context contamination. This diagnostic uses the saved XY and does not solve a rigid transform or infer an entrance datum. Compare narrow clusters and check controls on imagery."
+    }
+  }
+}

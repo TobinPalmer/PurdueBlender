@@ -1,0 +1,26 @@
+{
+  "master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "rows": [
+    {
+      "rank": 136,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement and modeled ground elevation are supported at map precision. The prior zero-point low-projection sample does not establish missing terrain. Sidewalk clearance remains approximate because OSM gives a centerline, not a measured width.",
+      "evidence": "Corrected exterior projection versus named OSM way 116427257: IoU 0.885, 73.83 of 74.92 m² covered and centroid difference 0.04 m. Exact triangle projection–terrain intersection covers all 82.281 of 82.281 m², with terrain Z=-0.02 m under the projection and asset base Z=0; this establishes a 0.02 m modeled gap, not surveyed grade. Modeled asphalt clearance 5.848 m. OSM Northwestern Avenue centerline is 10.399 m away; footway 301736437 is 2.007 m away and its actual width is unknown. Sources: final-review-a.json, local-context-metrics.json and local-context-metrics.log."
+    },
+    {
+      "rank": 214,
+      "score": 9.0,
+      "verified": true,
+      "findings": "Corrected parcel, position and orientation are supported at map precision. The asserted 5.86 m excess compares a parking podium to a residential building outline and is not by itself evidence of an oversized building or grounds for shrinking the podium. The exact parking and pedestrian setbacks remain unverified without a dimensioned as-built site plan.",
+      "evidence": "Official Z-2618 staff report PDF pp. 2–3 locates the project at the northeast Grant/Harrison corner and describes a two-story residential structure covering half the ground-level parking lot, with an open terrace. Corrected roof (cyan) closely follows GIS 919 (yellow) and the visible roof in rank-214-overlay.png; green is the larger full exterior including parking. The full exterior area is 818.58 m² versus GIS 576.58 m², intersection 566.38 m², IoU 0.683; these are different extents and do not establish wall-width error. Full exterior centroid differs 1.00 m from GIS and axes 0.4°; next parcel LiDAR 444500 is 6.45 m away. Modeled asphalt clearance 1.235 m, terrain samples Z=-0.02 m versus podium base Z=0. OSM South Grant centerline is 6.434 m away and footway 303228584 crosses the full exterior projection; mapped lines and assumed widths do not prove a physical obstruction. A dimensioned plan would be needed to establish actual podium edges and setbacks."
+    },
+    {
+      "rank": 218,
+      "score": 9.0,
+      "verified": true,
+      "findings": "Position and rotation are supported at map precision. The separate smaller structure is close, but the available projections show a positive gap rather than physical interference; its true setback and clearance are not survey certified.",
+      "evidence": "GIS 795 exterior IoU 0.826, axes 32.78° and 32.80°; LiDAR 409782 IoU 0.824 and centroid difference 0.55 m. In rank-218-overlay.png the smaller visible structure corresponds to yellow LiDAR 438244; its projection is about 0.57 m from the green model exterior, with no overlap. This is a 2D clearance between datasets with positional and roof-edge uncertainty, not proof of a 3D collision or code-compliant setback. Modeled parking is 8.578 m away, 16 terrain hits are Z=-0.02 m and building base Z=0. OSM service way 301841327 centerline is 10.883 m away; footway centerlines in the vicinity do not establish their paved widths."
+    }
+  ]
+}

@@ -1,0 +1,2841 @@
+{
+  "master_file": "purdue_campus_master.blend",
+  "master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e",
+  "date": "2026-12-11",
+  "additional_approved_assets_source_commit": "1d40dc5347a84638858a68b15ad0f4c6d0aa4012",
+  "summary": {
+    "approved_collections_in_master": 176,
+    "missing_approved_collections_integrated": 25,
+    "existing_library_revisions_updated": 10,
+    "unresolved_libraries": 0
+  },
+  "fresh_open_verification": "Blender 5.3.0 loaded one active collection with geometry for every approved building. The site groups and PGSC override are present.",
+  "positional_review": {
+    "status": "PASS",
+    "model": "GPT-6.1 Terra (medium)",
+    "building_count": 35,
+    "reviewed_building_count": 35,
+    "verified_building_count": 35,
+    "accuracy_scope": "Placement in the campus coordinate frame, checked against measured model geometry and available map sources.",
+    "independent_review_groups": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "supplement-a",
+      "supplement-d",
+      "supplement-222",
+      "supplement-226"
+    ],
+    "integration_audit": "audit/master_integration_10_of_10_2026-12-11.json"
+  },
+  "placement_corrections": [
+    {
+      "rank": 146,
+      "retired_duplicate_osm_ways": [
+        117396597,
+        117396616
+      ],
+      "basis": "Both placeholder wings are contained within the approved Herrick Acoustics footprint and Purdue GIS FID 246."
+    },
+    {
+      "rank": 214,
+      "translation_east_north_up_m": [
+        -1.2,
+        -33.4,
+        0
+      ],
+      "retired_duplicate_osm_way": 970455222,
+      "basis": "The chapter address, APC case Z-2618, Purdue GIS FID 919 and Indiana LiDAR footprint 410436 identify 242 S Grant St on the correct parcel."
+    },
+    {
+      "rank": 227,
+      "translation_east_north_up_m": [
+        0,
+        0,
+        1.8
+      ],
+      "basis": "Purdue GIS FID 847 identifies Building F. The master terrain triangles near the foundation span approximately 1.68 to 1.90 m above the campus datum."
+    },
+    {
+      "rank": 222,
+      "terrain_grade_m": -0.02,
+      "basis": "The coarse campus terrain interpolated through the west side of Daniel Turf Center. A master-local pad levels the building footprint with a short transition to unchanged adjoining terrain.",
+      "measured_subgrade_extrema": [
+        [
+          -0.019999999552965164,
+          [
+            -1409.205,
+            1614.7949999999998
+          ]
+        ],
+        [
+          -0.019999999552965164,
+          [
+            -1363.77,
+            1621.5149999999999
+          ]
+        ]
+      ]
+    }
+  ],
+  "building_updates": [
+    {
+      "rank": 132,
+      "name": "Purdue Drug Discovery Facility",
+      "id": "purdue_drug_discovery_facility_fc72a4a",
+      "sha256": "b6649adad9f6e325f10de587239dcb4b4769caf7c4c2d06503bccb3c0af8d4f9",
+      "library": "//modular\\buildings\\purdue_drug_discovery_facility_fc72a4a.blend",
+      "collection": "Asset_purdue_drug_discovery_facility_fc72a4a",
+      "objects": 87,
+      "placement": "Placement_purdue_drug_discovery_facility_fc72a4a",
+      "retired": [
+        "Placement_massing_purdue_drug_discovery_facility_fc72a4a"
+      ],
+      "approval_record": "audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/purdue_drug_discovery_facility_fc72a4a/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -348.1816,
+          -304.9993
+        ],
+        [
+          -649.0438,
+          -597.4978
+        ],
+        [
+          0.0,
+          20.28
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -325.61126708984375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -622.8134765625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 134,
+      "name": "Martin C. Jischke Hall of Biomedical Engineering",
+      "id": "martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "sha256": "e782763fa17583c5b4d9c9cd6da3b577ea52946828e8bcc6ec58b30561b596f0",
+      "library": "//modular\\buildings\\martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+      "collection": "Asset_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "objects": 54,
+      "placement": null,
+      "retired": [
+        "Asset_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a"
+      ],
+      "approval_record": "audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -657.4152,
+          -569.9952
+        ],
+        [
+          -610.4069,
+          -549.9681
+        ],
+        [
+          -0.1978,
+          19.95
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 136,
+      "name": "Henni's Hair Shop",
+      "id": "henni_s_hair_shop_57f732b",
+      "sha256": "fc3a3e79c8a57d4c93f1c5ab422238366940e35a42488c04f5ee65a3dc5f3059",
+      "library": "//modular\\buildings\\henni_s_hair_shop_57f732b.blend",
+      "collection": "Asset_henni_s_hair_shop_57f732b",
+      "objects": 23,
+      "placement": null,
+      "retired": [
+        "Asset_massing_henni_s_hair_shop_57f732b"
+      ],
+      "approval_record": "audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/henni_s_hair_shop_57f732b/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          462.0975,
+          475.7145
+        ],
+        [
+          -309.9017,
+          -302.4826
+        ],
+        [
+          0.0,
+          9.6384
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 138,
+      "name": "Ray W. Herrick Laboratories",
+      "id": "ray_w_herrick_laboratories",
+      "sha256": "ad06bd364f751862130df3a398a1d810d1068c0360400e8dc3eba4504af3b871",
+      "library": "//modular\\buildings\\ray_w_herrick_laboratories.blend",
+      "collection": "Asset_ray_w_herrick_laboratories",
+      "objects": 56,
+      "placement": "Placement_ray_w_herrick_laboratories",
+      "retired": [],
+      "approval_record": "audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/ray_w_herrick_laboratories/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -555.119,
+          -508.799
+        ],
+        [
+          -608.0932,
+          -530.0331
+        ],
+        [
+          0.0,
+          16.67
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -531.9590454101562
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -569.0631713867188
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 140,
+      "name": "Ross Ade",
+      "id": "ross_ade",
+      "sha256": "1e8e7d42505f0392dfa344d9b1c10a4815edbe57fd0f3139edb2581e6ece600e",
+      "library": "//modular\\buildings\\ross_ade.blend",
+      "collection": "Asset_ross_ade",
+      "objects": 76,
+      "placement": "Placement_ross_ade",
+      "retired": [],
+      "approval_record": "audit/ross_ade/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/ross_ade/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -534.8792,
+          -275.0178
+        ],
+        [
+          652.3569,
+          938.0262
+        ],
+        [
+          0.0,
+          46.54
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -403.20001220703125
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          805.2000122070312
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 142,
+      "name": "Veterinary Pathology Building",
+      "id": "veterinary_pathology_building_48b5a5b",
+      "sha256": "5364796e032ed8ef565384ddd2045f7844db4d88f60afab3d0a9355686786e67",
+      "library": "//modular\\buildings\\veterinary_pathology_building_48b5a5b.blend",
+      "collection": "Asset_veterinary_pathology_building_48b5a5b",
+      "objects": 85,
+      "placement": "Placement_veterinary_pathology_building_48b5a5b",
+      "retired": [
+        "Asset_massing_veterinary_pathology_building_48b5a5b"
+      ],
+      "approval_record": "audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/veterinary_pathology_building_48b5a5b/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -182.7411,
+          -127.5802
+        ],
+        [
+          -840.6842,
+          -795.6437
+        ],
+        [
+          0.0,
+          15.37
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -162.8212432861328
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -816.2567749023438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 144,
+      "name": "Wood Street Parking Garage",
+      "id": "wood_street_garage_pgw_2fa056e",
+      "sha256": "1bee0b6f720acf369beae759f5e900edf71851edac51ea4bfd74424c0d561c88",
+      "library": "//modular\\buildings\\wood_street_garage_pgw_2fa056e.blend",
+      "collection": "Asset_wood_street_garage_pgw_2fa056e",
+      "objects": 131,
+      "placement": "Placement_wood_street_garage_pgw_2fa056e",
+      "retired": [
+        "Placement_massing_wood_street_garage_pgw_2fa056e"
+      ],
+      "approval_record": "audit/wood_street_garage_pgw_2fa056e/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/wood_street_garage_pgw_2fa056e/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          294.1378,
+          332.9496
+        ],
+        [
+          -564.2992,
+          -443.3956
+        ],
+        [
+          0.0,
+          27.95
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          313.5306091308594
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -503.852294921875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 146,
+      "name": "Herrick Laboratories (HERL)",
+      "id": "herrick_laboratories_2138103",
+      "sha256": "a9f8f4a014bd5ce8df9ff4cb926d22694a6b1bb41849faed18fc3baaad055819",
+      "library": "//modular\\buildings\\herrick_laboratories_2138103.blend",
+      "collection": "Asset_herrick_laboratories_2138103",
+      "objects": 37,
+      "placement": null,
+      "retired": [
+        "Asset_massing_herrick_laboratories_2138103",
+        "Asset_massing_house_117396616_13da063",
+        "Asset_massing_house_117396597_757136b"
+      ],
+      "approval_record": "audit/herrick_laboratories_2138103/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/herrick_laboratories_2138103/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -651.825,
+          -573.23
+        ],
+        [
+          -536.265,
+          -452.47
+        ],
+        [
+          0.0,
+          14.55
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 148,
+      "name": "National Soil Erosion Laboratory",
+      "id": "national_soil_erosion_laboratory",
+      "sha256": "ac46ea3c5781ef34386670dee5acb50ff78cfe69d8d68544eb3670db3e1950dc",
+      "library": "//modular\\buildings\\national_soil_erosion_laboratory.blend",
+      "collection": "Asset_national_soil_erosion_laboratory",
+      "objects": 33,
+      "placement": "Placement_national_soil_erosion_laboratory",
+      "retired": [],
+      "approval_record": "audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/national_soil_erosion_laboratory/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -580.7432,
+          -515.8186
+        ],
+        [
+          -699.9849,
+          -648.8113
+        ],
+        [
+          0.0,
+          13.1
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -548.2830200195312
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -674.3980102539062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 150,
+      "name": "Chauncey Cooperative",
+      "id": "chauncey_cooperative_fid805",
+      "sha256": "53212086b4e5468ee9d069cbfb9381026fc45402eeb6a65d474f1c0f46274de3",
+      "library": "//modular\\buildings\\chauncey_cooperative_fid805.blend",
+      "collection": "Asset_chauncey_cooperative_fid805",
+      "objects": 36,
+      "placement": "Placement_chauncey_cooperative_fid805",
+      "retired": [
+        "Placement_massing_chauncey_cooperative_fid805"
+      ],
+      "approval_record": "audit/chauncey_cooperative_fid805/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/chauncey_cooperative_fid805/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          463.8883,
+          488.4383
+        ],
+        [
+          -659.2607,
+          -647.0908
+        ],
+        [
+          0.0,
+          12.46
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          476.0382995605469
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -651.3407592773438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 152,
+      "name": "Hanley Hall",
+      "id": "hanley_hall_c8a4551",
+      "sha256": "ea81f4c7aca49a11c5bf1b49d2ca01d7f3f1aea1cb2b19b9259f09e1b896c5c6",
+      "library": "//modular\\buildings\\hanley_hall_c8a4551.blend",
+      "collection": "Asset_hanley_hall_c8a4551",
+      "objects": 88,
+      "placement": null,
+      "retired": [
+        "Asset_massing_hanley_hall_c8a4551"
+      ],
+      "approval_record": "audit/hanley_hall_c8a4551/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/hanley_hall_c8a4551/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -805.7935,
+          -752.8396
+        ],
+        [
+          -318.5669,
+          -278.5711
+        ],
+        [
+          0.0,
+          15.7627
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 154,
+      "name": "Drew and Brittany Brees Student Athletic Academic Center",
+      "id": "brees_student_athletic_academic_center",
+      "sha256": "6b327329a8a1fb301a1ce8f4242200cf8bd4a3d68497099b89d62a561faeb16d",
+      "library": "//modular\\buildings\\brees_student_athletic_academic_center.blend",
+      "collection": "Asset_brees_student_athletic_academic_center",
+      "objects": 58,
+      "placement": "Placement_brees_student_athletic_academic_center",
+      "retired": [],
+      "approval_record": "audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/brees_student_athletic_academic_center/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -281.6387,
+          -203.212
+        ],
+        [
+          707.2465,
+          786.9925
+        ],
+        [
+          0.0,
+          16.8
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -243.3527069091797
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          745.9921264648438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 178,
+      "name": "Beta Theta Pi",
+      "id": "beta_theta_pi_fid826",
+      "sha256": "d69c4a27a62e6e1a95b2817221bdbeeba80f64eb2ed2c9c4c0f25bbed7223551",
+      "library": "//modular\\buildings\\beta_theta_pi_fid826.blend",
+      "collection": "Asset_beta_theta_pi_fid826",
+      "objects": 74,
+      "placement": null,
+      "retired": [
+        "Asset_massing_beta_theta_pi_fid826"
+      ],
+      "approval_record": "audit/beta_theta_pi_fid826/second_pass/review_r04/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/beta_theta_pi_fid826/second_pass/review_r04/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          805.9536,
+          827.3402
+        ],
+        [
+          -417.7447,
+          -375.297
+        ],
+        [
+          -0.12,
+          15.0
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 182,
+      "name": "Phi Kappa Sigma",
+      "id": "phi_kappa_sigma_fid829",
+      "sha256": "57bd05da72ffb51914f442aa02dfb443725bdc29300fa9c857d73d751619fcfa",
+      "library": "//modular\\buildings\\phi_kappa_sigma_fid829.blend",
+      "collection": "Asset_phi_kappa_sigma_fid829",
+      "objects": 69,
+      "placement": null,
+      "retired": [
+        "Asset_massing_phi_kappa_sigma_fid829"
+      ],
+      "approval_record": "audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/phi_kappa_sigma_fid829/second_pass/review_r04/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          875.564,
+          912.5907
+        ],
+        [
+          -218.8269,
+          -178.5191
+        ],
+        [
+          0.0,
+          10.72
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 184,
+      "name": "Utility Plant Office Facility",
+      "id": "utility_plant_office_facility_e219ef5",
+      "sha256": "7d6b85d212d5c04a87ea0e239129d95c3277d6fa8d3017e4e00596787db9b3f6",
+      "library": "//modular\\buildings\\utility_plant_office_facility_e219ef5.blend",
+      "collection": "Asset_utility_plant_office_facility_e219ef5",
+      "objects": 60,
+      "placement": null,
+      "retired": [],
+      "approval_record": "audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/utility_plant_office_facility_e219ef5/second_pass/review_r04/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          95.5729,
+          116.7578
+        ],
+        [
+          -1064.2106,
+          -1040.1313
+        ],
+        [
+          0.0,
+          10.6623
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 186,
+      "name": "Sigma Alpha Epsilon",
+      "id": "sigma_alpha_epsilon_fid849",
+      "sha256": "81b700d12cee048bd7ef5f034abfb68eacdf34054c607ca126fb9135004ff559",
+      "library": "//modular\\buildings\\sigma_alpha_epsilon_fid849.blend",
+      "collection": "Asset_sigma_alpha_epsilon_fid849",
+      "objects": 79,
+      "placement": null,
+      "retired": [
+        "Asset_massing_sigma_alpha_epsilon_fid849"
+      ],
+      "approval_record": "audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/sigma_alpha_epsilon_fid849/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          983.325,
+          1017.0612
+        ],
+        [
+          48.3924,
+          100.438
+        ],
+        [
+          0.0,
+          12.6
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 188,
+      "name": "First Street Towers, West (FSTW)",
+      "id": "first_street_towers_west_fstw_b6c3bbe",
+      "sha256": "2abcd077ef781d17bf82e5c441f53f844764f1dc2aa0690e83fe7ed67b43d267",
+      "library": "//modular\\buildings\\first_street_towers_west_fstw_b6c3bbe.blend",
+      "collection": "Asset_first_street_towers_west_fstw_b6c3bbe",
+      "objects": 298,
+      "placement": null,
+      "retired": [
+        "Asset_massing_first_street_towers_west_fstw_b6c3bbe"
+      ],
+      "approval_record": "audit/first_street_towers_west_fstw_b6c3bbe/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/first_street_towers_west_fstw_b6c3bbe/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -1005.0167,
+          -967.5346
+        ],
+        [
+          -316.8046,
+          -242.2706
+        ],
+        [
+          -0.1,
+          23.996
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 190,
+      "name": "Mccutcheon Hall",
+      "id": "mccutcheon_hall",
+      "sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+      "library": "//modular\\buildings\\mccutcheon_hall.blend",
+      "collection": "Asset_mccutcheon_hall",
+      "objects": 97,
+      "placement": "Placement_mccutcheon_hall",
+      "retired": [],
+      "approval_record": "audit/mccutcheon_hall/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/mccutcheon_hall/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -1252.7439,
+          -1181.3075
+        ],
+        [
+          -303.9101,
+          -217.3919
+        ],
+        [
+          -0.03,
+          25.95
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1215.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -260.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 192,
+      "name": "SAMARA (John and Catherine Christian House)",
+      "id": "samara_f6b8e61",
+      "sha256": "3cc2b7c69b5cc5b1e8c275cd7be55f8452815219009518f1ef542d71dae23a82",
+      "library": "//modular\\buildings\\samara_f6b8e61.blend",
+      "collection": "Asset_samara_f6b8e61",
+      "objects": 24,
+      "placement": null,
+      "retired": [
+        "Asset_massing_samara_f6b8e61"
+      ],
+      "approval_record": "audit/samara_f6b8e61/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/samara_f6b8e61/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -261.9226,
+          -233.464
+        ],
+        [
+          1227.9502,
+          1254.8121
+        ],
+        [
+          0.0,
+          5.195
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 194,
+      "name": "Delta Delta Delta",
+      "id": "house_301841333_affe21e",
+      "sha256": "7416e2b2cccd42054b9907e2eaf6c817877da953bf61a9eae2865ab8ab106e67",
+      "library": "//modular\\buildings\\house_301841333_affe21e.blend",
+      "collection": "Asset_house_301841333_affe21e",
+      "objects": 57,
+      "placement": "Placement_house_301841333_affe21e",
+      "retired": [
+        "Placement_massing_house_301841333_affe21e"
+      ],
+      "approval_record": "audit/house_301841333_affe21e/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/house_301841333_affe21e/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -884.8965,
+          -825.1676
+        ],
+        [
+          676.5006,
+          711.1335
+        ],
+        [
+          0.0,
+          11.53
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -855.168212890625
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          694.730224609375
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 196,
+      "name": "Faith West Community Center",
+      "id": "faith_west_community_center_84aa829",
+      "sha256": "75bb9adb74ccf42c1ae317e65c5cb7e7320911a966283fa6642db84b9dc50cd1",
+      "library": "//modular\\buildings\\faith_west_community_center_84aa829.blend",
+      "collection": "Asset_faith_west_community_center_84aa829",
+      "objects": 135,
+      "placement": null,
+      "retired": [
+        "Asset_massing_faith_west_community_center_84aa829"
+      ],
+      "approval_record": "audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -701.7141,
+          -634.425
+        ],
+        [
+          2139.6301,
+          2225.8584
+        ],
+        [
+          0.0,
+          15.88
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 198,
+      "name": "Redeemer Lutheran Church",
+      "id": "redeemer_lutheran_church_2e5ce2f",
+      "sha256": "1e6d602efffcf818c9ae87fa31acad48f14c7a40db8dfa0f26b3b275d2641c97",
+      "library": "//modular\\buildings\\redeemer_lutheran_church_2e5ce2f.blend",
+      "collection": "Asset_redeemer_lutheran_church_2e5ce2f",
+      "objects": 26,
+      "placement": null,
+      "retired": [
+        "Asset_massing_redeemer_lutheran_church_2e5ce2f"
+      ],
+      "approval_record": "audit/redeemer_lutheran_church_2e5ce2f/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/redeemer_lutheran_church_2e5ce2f/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -25.9706,
+          7.2947
+        ],
+        [
+          2065.1077,
+          2112.9084
+        ],
+        [
+          -0.0247,
+          8.1759
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 200,
+      "name": "Alpha Phi",
+      "id": "house_301841331_735e92f",
+      "sha256": "47e2123cf52ec30ca68f29af1cc758bb83647bfcee8dccdf8f01c534d8085c56",
+      "library": "//modular\\buildings\\house_301841331_735e92f.blend",
+      "collection": "Asset_house_301841331_735e92f",
+      "objects": 96,
+      "placement": null,
+      "retired": [
+        "Asset_massing_house_301841331_735e92f"
+      ],
+      "approval_record": "audit/house_301841331_735e92f/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/house_301841331_735e92f/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -1138.1199,
+          -1094.3982
+        ],
+        [
+          750.4143,
+          781.8495
+        ],
+        [
+          -0.1,
+          14.84
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 202,
+      "name": "Alpha Chi Omega",
+      "id": "alpha_chi_omega_fid765",
+      "sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+      "library": "//modular\\buildings\\alpha_chi_omega_fid765.blend",
+      "collection": "Asset_alpha_chi_omega_fid765",
+      "objects": 71,
+      "placement": "Placement_alpha_chi_omega_fid765",
+      "retired": [],
+      "approval_record": "audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/alpha_chi_omega_fid765/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -1098.322,
+          -1061.2031
+        ],
+        [
+          797.1982,
+          834.3447
+        ],
+        [
+          0.0,
+          12.14
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1081.0865478515625
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          817.2396850585938
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 204,
+      "name": "Chi Psi",
+      "id": "chi_psi",
+      "sha256": "6d79fe5039b01d45b8ec5302fca46b99ff0b9a49c47c2d130641d956df29ba4a",
+      "library": "//modular\\buildings\\chi_psi.blend",
+      "collection": "Asset_chi_psi",
+      "objects": 37,
+      "placement": "Placement_chi_psi",
+      "retired": [],
+      "approval_record": "audit/chi_psi/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/chi_psi/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -938.2643,
+          -905.9786
+        ],
+        [
+          778.226,
+          810.4772
+        ],
+        [
+          0.0,
+          10.874
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -923.8331298828125
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          794.7118530273438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 206,
+      "name": "Fairway Cooperative",
+      "id": "fairway_cooperative_2101b77",
+      "sha256": "2621ec1b20a182c3e4fb20045491a297598ebf6d742305c4de91704ae7198dfc",
+      "library": "//modular\\buildings\\fairway_cooperative_2101b77.blend",
+      "collection": "Asset_fairway_cooperative_2101b77",
+      "objects": 81,
+      "placement": null,
+      "retired": [
+        "Asset_massing_fairway_cooperative_2101b77"
+      ],
+      "approval_record": "audit/fairway_cooperative_2101b77/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/fairway_cooperative_2101b77/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -1151.5553,
+          -1116.7104
+        ],
+        [
+          488.0323,
+          533.5378
+        ],
+        [
+          0.0,
+          13.79
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 208,
+      "name": "Convergence Center for Innovation and Collaboration",
+      "id": "convergence_center",
+      "sha256": "5fd681c7b63f6aa06d25603db4a827fd7b276d12f89fec9c9f1a3b988533eb25",
+      "library": "//modular\\buildings\\convergence_center.blend",
+      "collection": "Asset_convergence_center",
+      "objects": 89,
+      "placement": "Placement_convergence_center",
+      "retired": [],
+      "approval_record": "audit/convergence_center/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/convergence_center/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -1152.0986,
+          -1108.0486
+        ],
+        [
+          -457.025,
+          -361.125
+        ],
+        [
+          0.0,
+          23.45
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1131.6986083984375
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -405.5249938964844
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 212,
+      "name": "Gamma Phi Beta",
+      "id": "gamma_phi_beta",
+      "sha256": "b9e3accb8cf3daf3a82139863117dfee8b8a202f549ad2c6af15b3ae45a7df94",
+      "library": "//modular\\buildings\\gamma_phi_beta.blend",
+      "collection": "Asset_gamma_phi_beta",
+      "objects": 69,
+      "placement": "Placement_gamma_phi_beta",
+      "retired": [],
+      "approval_record": "audit/gamma_phi_beta/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/gamma_phi_beta/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -1047.569,
+          -1013.0624
+        ],
+        [
+          685.8835,
+          728.7218
+        ],
+        [
+          -0.32,
+          12.58
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1030.317626953125
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          706.9364624023438
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 214,
+      "name": "Alpha Omicron Pi",
+      "id": "house_970455277_a3fb72a",
+      "sha256": "e6d82aeb612050ed4614a1f8788e96304a44f4a61426ddd2c8e7ea6c9fe0e551",
+      "library": "//modular\\buildings\\house_970455277_a3fb72a.blend",
+      "collection": "Asset_house_970455277_a3fb72a",
+      "objects": 70,
+      "placement": "Placement_house_970455277_a3fb72a",
+      "retired": [
+        "Placement_massing_house_970455277_a3fb72a",
+        "Asset_massing_house_970455222_90fa014"
+      ],
+      "approval_record": "audit/house_970455277_a3fb72a/second_pass/review_r03/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/house_970455277_a3fb72a/second_pass/review_r03/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          294.2721,
+          324.7021
+        ],
+        [
+          -772.6722,
+          -735.9042
+        ],
+        [
+          -0.03,
+          15.57
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          307.5021057128906
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -753.3722534179688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 216,
+      "name": "Evans Scholars House",
+      "id": "house_301841610_b6ad6ed",
+      "sha256": "5bfb0872f2428d38ed3e0ea617f779f143a5508cd70d7b6e029c5d189694e07d",
+      "library": "//modular\\buildings\\house_301841610_b6ad6ed.blend",
+      "collection": "Asset_house_301841610_b6ad6ed",
+      "objects": 53,
+      "placement": "Placement_house_301841610_b6ad6ed",
+      "retired": [
+        "Placement_massing_house_301841610_b6ad6ed"
+      ],
+      "approval_record": "audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/house_301841610_b6ad6ed/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -839.7431,
+          -783.6631
+        ],
+        [
+          845.0805,
+          886.3251
+        ],
+        [
+          0.0,
+          11.78
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -811.9594116210938
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          865.1373291015625
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 218,
+      "name": "Phi Kappa Psi / Indiana Delta",
+      "id": "phi_kappa_psi_fid856",
+      "sha256": "f824c689f13e247888a9d596ae8f20df20e3d0b544ee9fad9449194a6af91cde",
+      "library": "//modular\\buildings\\phi_kappa_psi_fid856.blend",
+      "collection": "Asset_phi_kappa_psi_fid856",
+      "objects": 34,
+      "placement": "Placement_phi_kappa_psi_fid856",
+      "retired": [],
+      "approval_record": "audit/phi_kappa_psi_fid856/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/phi_kappa_psi_fid856/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 1,
+      "world_bounds_m": [
+        [
+          -1136.1248,
+          -1098.2085
+        ],
+        [
+          589.8576,
+          621.1397
+        ],
+        [
+          0.0,
+          17.69
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1116.7529296875
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          605.2378540039062
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 222,
+      "name": "Purdue University Daniel Turf Center",
+      "id": "purdue_university_daniel_turf_center_e69b7da",
+      "sha256": "d2e9a15236ea2b16f02ec8ac64ee8433ad4964fc88f84e3dc7eb2405acb5e9a0",
+      "library": "//modular\\buildings\\purdue_university_daniel_turf_center_e69b7da.blend",
+      "collection": "Asset_purdue_university_daniel_turf_center_e69b7da",
+      "objects": 39,
+      "placement": null,
+      "retired": [
+        "Asset_massing_purdue_university_daniel_turf_center_e69b7da"
+      ],
+      "approval_record": "audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/purdue_university_daniel_turf_center_e69b7da/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -1409.2,
+          -1363.776
+        ],
+        [
+          1609.349,
+          1627.98
+        ],
+        [
+          0.0,
+          6.49
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 224,
+      "name": "Zundo Family Dentistry",
+      "id": "zundo_family_dentistry",
+      "sha256": "2594d6307de6e3c4eec4a0ee76ff3372bea9bc371962a14ec3ba3f903956c5b5",
+      "library": "//modular\\buildings\\zundo_family_dentistry.blend",
+      "collection": "Asset_zundo_family_dentistry",
+      "objects": 34,
+      "placement": "Placement_zundo_family_dentistry",
+      "retired": [
+        "Placement_massing_zundo_family_dentistry_f840e2b"
+      ],
+      "approval_record": "audit/zundo_family_dentistry/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/zundo_family_dentistry/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -710.0478,
+          -691.5778
+        ],
+        [
+          2025.0012,
+          2052.4011
+        ],
+        [
+          -0.0431,
+          5.755
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -702.4077758789062
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          2039.751220703125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 226,
+      "name": "The Caretaker’s Cottage",
+      "id": "the_caretaker_s_cottage_6b24af9",
+      "sha256": "f8a93617fd99f916712644931b0f7dcc82d430ab7cddccb2575261c5f8bd84ae",
+      "library": "//modular\\buildings\\the_caretaker_s_cottage_6b24af9.blend",
+      "collection": "Asset_the_caretaker_s_cottage_6b24af9",
+      "objects": 18,
+      "placement": null,
+      "retired": [
+        "Asset_massing_the_caretaker_s_cottage_6b24af9"
+      ],
+      "approval_record": "audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": "https://github.com/TobinPalmer/PurdueBlender/blob/1d40dc5347a84638858a68b15ad0f4c6d0aa4012/audit/the_caretaker_s_cottage_6b24af9/second_pass/review_r02/result.json",
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          382.6534,
+          405.4763
+        ],
+        [
+          1462.8757,
+          1483.0023
+        ],
+        [
+          0.0,
+          6.62
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "rank": 227,
+      "name": "Provenance Apartments 005",
+      "id": "massing_provenance_apartments_005_960f6b0",
+      "sha256": "a580a1638ca87a81960db9f261de6ed8ef6a4fa01f61c33adb104caafb291f90",
+      "library": "//modular\\buildings\\massing_provenance_apartments_005_960f6b0.blend",
+      "collection": "Asset_massing_provenance_apartments_005_960f6b0",
+      "objects": 38,
+      "placement": "Placement_massing_provenance_apartments_005_960f6b0",
+      "retired": [],
+      "approval_record": "audit/massing_provenance_apartments_005_960f6b0/second_pass/review_r02/result.json",
+      "approval_record_at_source_commit": null,
+      "previous_approved_link_count": 0,
+      "world_bounds_m": [
+        [
+          -1575.6058,
+          -1520.6406
+        ],
+        [
+          -474.2583,
+          -430.4046
+        ],
+        [
+          1.78,
+          13.2676
+        ]
+      ],
+      "world_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.7999999523162842
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "independent_positional_grades": [
+    {
+      "rank": 132,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. Roof envelope exceeds mapped footprint, consistent with overhang and differing outlines.",
+      "evidence": "Independent triangle union: GIS 851 IoU 0.913, centroid offset 1.09 m east/1.33 m north from model to GIS; model/GIS axes 88.61/88.67 degrees. LiDAR 410333 IoU 0.854. Base Z 0 and terrain -0.02 m; nearest asphalt 4.616 m, no intersection.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 134,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. LiDAR outline appears incomplete relative to the GIS and model; do not shift the building to its centroid.",
+      "evidence": "GIS 622 IoU 0.973, centroid offset 0.03/-0.11 m, axes 0.93/1.09 degrees. LiDAR 407827 IoU 0.705, area 2355.75 versus 2961.29 m² model; GIS area 2923.97 m². Terrain -0.02 m, model has lowest detail at -0.198 m; no road overlap, clearance 5.605 m.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 136,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement and modeled ground elevation are supported at map precision. The prior zero-point low-projection sample does not establish missing terrain. Sidewalk clearance remains approximate because OSM gives a centerline, not a measured width.",
+      "evidence": "Corrected exterior projection versus named OSM way 116427257: IoU 0.885, 73.83 of 74.92 m² covered and centroid difference 0.04 m. Exact triangle projection–terrain intersection covers all 82.281 of 82.281 m², with terrain Z=-0.02 m under the projection and asset base Z=0; this establishes a 0.02 m modeled gap, not surveyed grade. Modeled asphalt clearance 5.848 m. OSM Northwestern Avenue centerline is 10.399 m away; footway 301736437 is 2.007 m away and its actual width is unknown. Sources: final-review-a.json, local-context-metrics.json and local-context-metrics.log.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 138,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure.",
+      "evidence": "GIS 820 IoU 0.971, centroid offset -0.10/-0.10 m, axes 86.08/86.02 degrees; LiDAR 407828 IoU 0.932. Base Z 0 and terrain -0.02 m; service drive clear by 0.330 m, no intersection.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 140,
+      "score": 9.0,
+      "verified": true,
+      "findings": "No evidence of a Mollenkopf collision. The complex footprint differs from the stadium shell and limits precision of a single outline comparison; a survey-level claim is not supported.",
+      "evidence": "Independent exterior projection versus GIS 403 IoU 0.725, overlap 19648.43 m²; GIS includes the broader complex. Exterior shell clears GIS Mollenkopf 925 by 25.63 m, low-Z shell by 78.40 m; field turf projection clears it by 87.34 m. Turf projection 8955.25 m² is wholly inside the named OSM stadium polygon; this polygon is a 45322.68 m² complex, not the playing field. Base Z 0, sampled terrain -0.02 m, service drive clearance 8.453 m. Mollenkopf comparison uses its GIS footprint because no Mollenkopf mesh appears in the exported neighbor index.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 142,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure; roof/corridor extent accounts for some difference in envelope.",
+      "evidence": "GIS 221 envelope IoU 0.923 and low projection IoU 0.964; centroid offset 0.29/0.05 m and axes 178.23/178.44 degrees. LiDAR 410490 IoU 0.839. Base Z 0, terrain -0.02 m; service-drive clearance 0.271 m without overlap.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 144,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure.",
+      "evidence": "GIS 254 IoU 0.968, centroid offset -0.24/0.35 m, axes 90.49/90.65 degrees; LiDAR 407819 IoU 0.953. Rawls model clears low projection by 10.179 m. Base Z 0, terrain -0.02 m; closest service drive clears by 0.202 m.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 146,
+      "score": 9.5,
+      "verified": true,
+      "findings": "No material placement failure. Both superseded Herrick Acoustics proxies are absent from the corrected scene roster; the retirement record identifies both explicitly.",
+      "evidence": "GIS 246 IoU 0.980, centroid offset 0.00/0.20 m, axes 90.00/89.96 degrees. LiDAR 407815 and 410217 cover portions of the complex rather than one equivalent footprint. Corrected roster and world-triangle index contain neither 117396597 nor 117396616; corrected merge record lists both as retired. Base Z 0, terrain -0.02 m; drive clearance 2.868 m.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 148,
+      "score": 10,
+      "verified": true,
+      "findings": "No material placement failure at repository map precision.",
+      "evidence": "GIS 242 IoU 0.998, centroid offset -0.01/0.00 m, axes 177.87/177.67 degrees; LiDAR 407832 IoU 0.950. Base Z 0, terrain -0.02 m; nearest service drive 7.584 m away, no overlap.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 150,
+      "score": 8,
+      "verified": true,
+      "findings": [
+        "GIS FID 692: exterior projection 0.683 IoU, reference/model centroid separation 1.86 m, axis 0.00° vs 170.02°; envelope 209.63 vs GIS 253.35 m².",
+        "Model Z bounds 0.00 to 12.46 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (46/46 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 3.347 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: massing_house_970455265_6a4cc52 5.190 m clearance, 0.000 m² overlap",
+        "LiDAR 444180 is a distinct roof-derived contour: roof projection 209.41 m², 168.20 m² overlap with its 190.05 m² contour; model envelope IoU 0.728. Purdue GIS footprint is 253.35 m² and differs from LiDAR. Roof/porch extent and divergent contours limit confidence in a specific shift or rotation; no justified material correction."
+      ],
+      "evidence": {
+        "name": "Chauncey Cooperative",
+        "gis_fid": 692,
+        "lidar_id": 444180,
+        "lidar_envelope_iou": 0.728,
+        "model_bounds_xyz_m": [
+          [
+            463.8883,
+            488.4383
+          ],
+          [
+            -659.2607,
+            -647.0908
+          ],
+          [
+            0.0,
+            12.46
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 3.347,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "CNS_Asphalt_Weathered",
+              "clearance_m": 11.813,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 46,
+          "terrain_sample_points": 46
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "massing_house_970455265_6a4cc52",
+            "clearance_m": 5.19,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/150.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 152,
+      "score": 9,
+      "verified": true,
+      "findings": [
+        "GIS FID 800: exterior projection 0.866 IoU, reference/model centroid separation 0.66 m, axis 9.41° vs 7.84°; envelope 1354.90 vs GIS 1184.16 m².",
+        "Model Z bounds 0.00 to 15.76 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (1/1 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.395 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: massing_house_1072474689_8bfed5e 2.185 m clearance, 0.000 m² overlap; massing_fowler_memorial_house_9970560 9.734 m clearance, 0.000 m² overlap; massing_house_988509817_c56a2a6 10.718 m clearance, 0.000 m² overlap",
+        "LiDAR 407797 merges a larger complex (3660.97 m²), so GIS FID 800 is the relevant individual-building outline. Terrain sampling has only one hit and does not establish a detailed grade."
+      ],
+      "evidence": {
+        "name": "Hanley Hall",
+        "gis_fid": 800,
+        "lidar_id": 407797,
+        "lidar_envelope_iou": 0.368,
+        "model_bounds_xyz_m": [
+          [
+            -805.7935,
+            -752.8396
+          ],
+          [
+            -318.5669,
+            -278.5711
+          ],
+          [
+            0.0,
+            15.7627
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.395,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 13.301,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 1,
+          "terrain_sample_points": 1
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "massing_house_1072474689_8bfed5e",
+            "clearance_m": 2.185,
+            "intersection_m2": 0.0
+          },
+          {
+            "id": "massing_fowler_memorial_house_9970560",
+            "clearance_m": 9.734,
+            "intersection_m2": 0.0
+          },
+          {
+            "id": "massing_house_988509817_c56a2a6",
+            "clearance_m": 10.718,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/152.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 154,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 255: exterior projection 0.987 IoU, reference/model centroid separation 0.22 m, axis 94.35° vs 93.02°; envelope 4338.88 vs GIS 4302.88 m².",
+        "Model Z bounds 0.00 to 16.80 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (105/105 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt NA_Asphalt_Cycleways: 8.128 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: mackey_arena 7.332 m clearance, 0.000 m² overlap"
+      ],
+      "evidence": {
+        "name": "Drew and Brittany Brees Student Athletic Academic Center",
+        "gis_fid": 255,
+        "lidar_id": 407720,
+        "lidar_envelope_iou": 0.64,
+        "model_bounds_xyz_m": [
+          [
+            -281.6387,
+            -203.212
+          ],
+          [
+            707.2465,
+            786.9925
+          ],
+          [
+            0.0,
+            16.8
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "NA_Asphalt_Cycleways",
+              "clearance_m": 8.128,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 105,
+          "terrain_sample_points": 105
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "mackey_arena",
+            "clearance_m": 7.332,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/154.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 178,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 735: exterior projection 0.921 IoU, reference/model centroid separation 0.14 m, axis 66.76° vs 66.40°; envelope 388.76 vs GIS 357.93 m².",
+        "Model Z bounds -0.12 to 15.00 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (56/56 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 4.680 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Beta Theta Pi",
+        "gis_fid": 735,
+        "lidar_id": 410170,
+        "lidar_envelope_iou": 0.609,
+        "model_bounds_xyz_m": [
+          [
+            805.9536,
+            827.3402
+          ],
+          [
+            -417.7447,
+            -375.297
+          ],
+          [
+            -0.12,
+            15.0
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 4.68,
+              "intersection_m2": 0.0
+            },
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 10.971,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 56,
+          "terrain_sample_points": 56
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/178.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 182,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 741: exterior projection 0.995 IoU, reference/model centroid separation 0.03 m, axis 67.54° vs 67.51°; envelope 645.73 vs GIS 643.10 m².",
+        "Model Z bounds 0.00 to 10.72 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (62/62 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 1.892 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Phi Kappa Sigma",
+        "gis_fid": 741,
+        "lidar_id": 410054,
+        "lidar_envelope_iou": 0.721,
+        "model_bounds_xyz_m": [
+          [
+            875.564,
+            912.5907
+          ],
+          [
+            -218.8269,
+            -178.5191
+          ],
+          [
+            0.0,
+            10.72
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 1.892,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 62,
+          "terrain_sample_points": 62
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/182.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 184,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 297: exterior projection 0.937 IoU, reference/model centroid separation 0.41 m, axis 90.33° vs 90.44°; envelope 475.51 vs GIS 446.01 m².",
+        "Model Z bounds 0.00 to 10.66 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (119/119 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.990 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Utility Plant Office Facility",
+        "gis_fid": 297,
+        "lidar_id": 410669,
+        "lidar_envelope_iou": 0.846,
+        "model_bounds_xyz_m": [
+          [
+            95.5729,
+            116.7578
+          ],
+          [
+            -1064.2106,
+            -1040.1313
+          ],
+          [
+            0.0,
+            10.6623
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.99,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 119,
+          "terrain_sample_points": 119
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/184.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 186,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 788: exterior projection 0.850 IoU, reference/model centroid separation 0.18 m, axis 71.18° vs 73.44°; envelope 804.01 vs GIS 683.17 m².",
+        "Model Z bounds 0.00 to 12.60 m; sampled terrain [-0.032, -0.02, -0.02, -0.02, -0.02] m (60/60 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Service_Drives: 6.479 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification."
+      ],
+      "evidence": {
+        "name": "Sigma Alpha Epsilon",
+        "gis_fid": 788,
+        "lidar_id": 409944,
+        "lidar_envelope_iou": 0.785,
+        "model_bounds_xyz_m": [
+          [
+            983.325,
+            1017.0612
+          ],
+          [
+            48.3924,
+            100.438
+          ],
+          [
+            0.0,
+            12.6
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 6.479,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.032,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 60,
+          "terrain_sample_points": 60
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/186.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 188,
+      "score": 10,
+      "verified": true,
+      "findings": [
+        "GIS FID 797: exterior projection 0.985 IoU, reference/model centroid separation 0.02 m, axis 89.90° vs 89.90°; envelope 1319.74 vs GIS 1302.26 m².",
+        "Model Z bounds -0.10 to 24.00 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (53/53 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RWS_Asphalt_Roadways: 8.603 m clearance and 0.000 m² low projection intersection.",
+        "Exported nearby building geometry: first_street_towers_central_fstc_929924d 9.534 m clearance, 0.000 m² overlap"
+      ],
+      "evidence": {
+        "name": "First Street Towers, West (FSTW)",
+        "gis_fid": 797,
+        "lidar_id": 410111,
+        "lidar_envelope_iou": 0.854,
+        "model_bounds_xyz_m": [
+          [
+            -1005.0167,
+            -967.5346
+          ],
+          [
+            -316.8046,
+            -242.2706
+          ],
+          [
+            -0.1,
+            23.996
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RWS_Asphalt_Roadways",
+              "clearance_m": 8.603,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 53,
+          "terrain_sample_points": 53
+        },
+        "neighbor_low_projection": [
+          {
+            "id": "first_street_towers_central_fstc_929924d",
+            "clearance_m": 9.534,
+            "intersection_m2": 0.0
+          }
+        ],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/188.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 190,
+      "score": 9,
+      "verified": true,
+      "findings": [
+        "GIS FID 57: exterior projection 0.565 IoU, reference/model centroid separation 0.70 m, axis 90.33° vs 90.34°; envelope 2877.86 vs GIS 4553.53 m².",
+        "Model Z bounds -0.03 to 25.95 m; sampled terrain [-0.02, -0.02, -0.02, -0.02, -0.02] m (12/12 points). Lowest geometry can be intentional foundation or subgrade.",
+        "Nearest asphalt RPS_Asphalt_Parking_Weathered: 0.000 m clearance and 8.898 m² low projection intersection.",
+        "Exported nearby building geometry: no low-projection neighbor within 12 m; this is not a whole-scene collision certification.",
+        "Shell-only plan misses tower interiors and understates footprint. Independent union of commons shell, tower shells and two tower structures is 4314.29 m², IoU 0.868 with GIS and 0.831 with LiDAR. Raw triangles show 8.93 m² parking projection overlap, Z=0; 7.51 m² coincides with downward-facing foundation bottoms at Z=0, and the full overlap has commons surfaces above datum (minimum 0.01 m). This is covered foundation contact, not exposed pavement or visible coplanar upper-surface z-fighting. No road correction indicated."
+      ],
+      "evidence": {
+        "name": "Mccutcheon Hall",
+        "gis_fid": 57,
+        "lidar_id": 407793,
+        "lidar_envelope_iou": 0.545,
+        "model_bounds_xyz_m": [
+          [
+            -1252.7439,
+            -1181.3075
+          ],
+          [
+            -303.9101,
+            -217.3919
+          ],
+          [
+            -0.03,
+            25.95
+          ]
+        ],
+        "modeled_terrain": {
+          "asphalt": [
+            {
+              "object": "RPS_Asphalt_Parking_Weathered",
+              "clearance_m": 0.0,
+              "intersection_m2": 8.898
+            },
+            {
+              "object": "RPS_Asphalt_Service_Drives",
+              "clearance_m": 14.399,
+              "intersection_m2": 0.0
+            }
+          ],
+          "terrain_z_percentiles_0_10_50_90_100_m": [
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02,
+            -0.02
+          ],
+          "terrain_sample_hits": 12,
+          "terrain_sample_points": 12
+        },
+        "neighbor_low_projection": [],
+        "sources": [
+          "corrected-verified.json",
+          "corrected-world_triangles.npz and corrected-world_triangles_index.json",
+          "corrected-site_triangles.npz and corrected-site_triangles_index.json",
+          "corrected-mesh-plan.json",
+          "corrected-site-metrics.json",
+          "purdue-gis.json",
+          "indiana-footprints/190.json",
+          "source_notes.md"
+        ]
+      },
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 192,
+      "score": 9,
+      "verified": true,
+      "findings": "SAMARA: LiDAR 434551 shell projection IoU 0.765, 323.98 m² intersection; centroid difference 0.83 m and principal axis differs about 5°. The source and model outline/roof/terrace definitions differ. Base Z=0; terrain samples -0.020 to -0.019 m. Asphalt clearance 12.211 m; no projected nearby building overlap. Flat datum adapts a sloped actual site.",
+      "evidence": "2018 Indiana LiDAR 434551; named OSM 1096999543; evaluated 1,788 shell triangles; 66 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 194,
+      "score": 10,
+      "verified": true,
+      "findings": "Delta Delta Delta: low shell versus Purdue FID 608 IoU 0.993, centroid difference 0.09 m and axis difference 0.09°; LiDAR roof-envelope IoU 0.919. Base Z=0, sampled ground -0.02 m; nearest asphalt 1.196 m clear, and no nearby model overlap.",
+      "evidence": "Purdue BuildingShapes FID 608; Indiana 2018 LiDAR 409754; 19,000 evaluated triangles, 86 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 196,
+      "score": 9,
+      "verified": true,
+      "findings": "Faith West: LiDAR envelope IoU 0.887, intersection 3149.57 m², centroid offset 0.63 m; axis difference 9.56° describes bounding rectangles of irregular multiwing outlines and is not alone a rotation error. Base Z=0 is the designed flat datum; 0 of 72 terrain samples hit and no asphalt within 15 m of the low footprint, so local ground contact and actual street collision cannot be established from this master tile. No nearby building mesh overlap found.",
+      "evidence": "1920 Northwestern Ave geocode and OSM way 743763888 in audit/faith_west_community_center; Indiana 2018 LiDAR 407701; 12,860 triangles. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 198,
+      "score": 9,
+      "verified": true,
+      "findings": "Redeemer: LiDAR envelope IoU 0.831, overlap 798.14 m² and centroid difference 1.25 m; rectangle axis difference 3.7°. Shell base Z=0, an interior element reaches -0.0247 m. No terrain samples hit (0/43) and no asphalt within 15 m of low footprint, so road and terrain contact are outside measured tile coverage. No nearby building mesh overlap found.",
+      "evidence": "OSM way 473799725 and address/source audit in audit/redeemer_lutheran_church; Indiana 2018 LiDAR 409430; 13,209 triangles. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 200,
+      "score": 9,
+      "verified": true,
+      "findings": "Alpha Phi: low shell versus Purdue FID 621 IoU 0.999 and axis difference 0.02°; LiDAR envelope IoU 0.700 reflects 715.68 m² LiDAR against 546.94 m² model, a source footprint discrepancy. Masonry bottom -0.10 m versus -0.02 m terrain: 0.08 m subgrade embedment; nearest modeled asphalt 11.920 m, no nearby model overlap.",
+      "evidence": "Purdue FID 621; Indiana 2018 LiDAR 409731; 5,736 evaluated triangles, 70 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 202,
+      "score": 10,
+      "verified": true,
+      "findings": "Alpha Chi Omega: low shell versus Purdue FID 623 IoU 0.992, centroid difference 0.05 m and axis agreement to displayed 0.01°; LiDAR envelope IoU 0.898. Base Z=0, sampled ground -0.02 m; nearest asphalt 3.495 m clear, no nearby mesh overlap.",
+      "evidence": "Purdue FID 623; Indiana 2018 LiDAR 409712; 26,310 triangles, 72 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 204,
+      "score": 9,
+      "verified": true,
+      "findings": "Chi Psi: LiDAR envelope IoU 0.795 and low projection IoU 0.829, with 1.20 m envelope centroid offset; rectangle axes 147.73° and 57.74° are equivalent modulo 90°. Purdue GIS FID 603 Zeta Psi polygon IoU 0.397 and offset 7.98 m; address matches but polygon is conflicting evidence, not a reliable reason to shift the lodge. Base Z=0 and sampled terrain -0.02 m; asphalt 1.952 m clear, no nearby model overlap. Chapter identity at 950 David Ross is supported, exclusive current occupancy remains unresolved.",
+      "evidence": "Chi Psi 2024 lodge announcement and parcel in audit/chi_psi/evidence.md; Indiana LiDAR 409718; Purdue FID 603; 3,448 triangles, 77 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 206,
+      "score": 9,
+      "verified": true,
+      "findings": "Fairway: LiDAR envelope IoU 0.827, 585.79 m² overlap, centroid offset 0.36 m, axis difference 1.12°. Purdue FID 289 envelope IoU 0.530 and centroid offset 5.26 m; source dates/expansion and mapped footprints differ. Z=0 base and sampled terrain -0.02 m; asphalt parking projection is 0.208 m clear, service drive 2.985 m clear, no nearby building overlap. Low projection is incomplete (137 m²) and this parking clearance does not guarantee full-height clearance.",
+      "evidence": "City permit 27954 BYX/Fairway 1320 David Ross and OSM way 220568267 in audit/fairway_cooperative/evidence.md; Indiana LiDAR 409818; 8,784 triangles, 14 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 208,
+      "score": 9,
+      "verified": true,
+      "findings": "Convergence: envelope versus Purdue FID 935 IoU 0.930, centroid offset 0.31 m and axis difference 0.21°; base Z=0 and sampled terrain -0.02 m. Nearest asphalt 5.503 m from low projection, no nearby model overlap. Low shell projection is sparse (278 m²), limiting inference about ground-level surface collisions.",
+      "evidence": "Purdue FID 935 and OSM way 803755067; 14,124 evaluated triangles, 20 terrain hits. Measured projections are XY unions of evaluated shell triangles, not a 3-D collision test; clearance is from the low projection to mapped asphalt, with asphalt triangles filtered and snapped to 1 cm. Ground sampling is modeled terrain, not surveyed elevation. Source geometry and local coordinate conversion have map-level tolerance.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 212,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement supported within source uncertainty.",
+      "evidence": "GIS 615 low projection IoU 0.963, center offset 0.03 m, major axes 114.42° each; LiDAR 409751 exterior IoU 0.915. Nearest other LiDAR footprint 19.20 m; modeled parking 2.657 m away with zero projected intersection. Shell base -0.32 m is a foundation; 137 independent terrain samples are -0.02 m.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 214,
+      "score": 9.0,
+      "verified": true,
+      "findings": "Corrected parcel, position and orientation are supported at map precision. The asserted 5.86 m excess compares a parking podium to a residential building outline and is not by itself evidence of an oversized building or grounds for shrinking the podium. The exact parking and pedestrian setbacks remain unverified without a dimensioned as-built site plan.",
+      "evidence": "Official Z-2618 staff report PDF pp. 2–3 locates the project at the northeast Grant/Harrison corner and describes a two-story residential structure covering half the ground-level parking lot, with an open terrace. Corrected roof (cyan) closely follows GIS 919 (yellow) and the visible roof in rank-214-overlay.png; green is the larger full exterior including parking. The full exterior area is 818.58 m² versus GIS 576.58 m², intersection 566.38 m², IoU 0.683; these are different extents and do not establish wall-width error. Full exterior centroid differs 1.00 m from GIS and axes 0.4°; next parcel LiDAR 444500 is 6.45 m away. Modeled asphalt clearance 1.235 m, terrain samples Z=-0.02 m versus podium base Z=0. OSM South Grant centerline is 6.434 m away and footway 303228584 crosses the full exterior projection; mapped lines and assumed widths do not prove a physical obstruction. A dimensioned plan would be needed to establish actual podium edges and setbacks.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 216,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement supported within source uncertainty.",
+      "evidence": "GIS 611 exterior IoU 0.921, low IoU 0.955; exterior centroid difference 0.095 m, axis 158.20° versus 158.18°. LiDAR 409703 exterior IoU 0.811. Modeled parking and service pavement clear by 6.270 and 7.287 m; no overlap. Raw 105 ground samples -0.02 m; shell base 0 m.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 218,
+      "score": 9.0,
+      "verified": true,
+      "findings": "Position and rotation are supported at map precision. The separate smaller structure is close, but the available projections show a positive gap rather than physical interference; its true setback and clearance are not survey certified.",
+      "evidence": "GIS 795 exterior IoU 0.826, axes 32.78° and 32.80°; LiDAR 409782 IoU 0.824 and centroid difference 0.55 m. In rank-218-overlay.png the smaller visible structure corresponds to yellow LiDAR 438244; its projection is about 0.57 m from the green model exterior, with no overlap. This is a 2D clearance between datasets with positional and roof-edge uncertainty, not proof of a 3D collision or code-compliant setback. Modeled parking is 8.578 m away, 16 terrain hits are Z=-0.02 m and building base Z=0. OSM service way 301841327 centerline is 10.883 m away; footway centerlines in the vicinity do not establish their paved widths.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 222,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement, surrounding clearance, and modeled ground are supported within the available source and modeling limits. The previously identified terrain intrusion is resolved by the master-only subgrade pad; no building lift is warranted. The flat subgrade is a project datum, not a surveyed finished-grade measurement.",
+      "evidence": "The live master SHA-256 matches the requested hash; graded-verified.json reports PASS, no errors or missing libraries, and the approved five-mesh Daniel asset at its expected bounds with base Z=0. The evaluated site triangle index is bound to the same master hash. Graded local-context metrics report terrain coverage of the entire 751.991 m² exterior projection with both height extrema at Z=-0.020 m, 0.020 m below the base; this addresses the prior +0.823 m west-edge and +0.224 m samples. Manifest pad bounds (-1409.21, 1609.34)–(-1363.77, 1627.99) encompass the exterior and specify the -0.02 m subgrade datum. Corrected building plan reports GIS footprint IoU 0.900, centroid offset 0.045 m and axes 179.56°/0.05° modulo 180; LiDAR IoU 0.914 and nearest other LiDAR feature 23.30 m clear. OSM identifies the 1340 Cherry Lane building and maps service way 5329316 9.078 m from the exterior centerline-to-outline; an assumed 8 m full width leaves 5.078 m clearance, not a surveyed road edge. The georeferenced imagery overlay shows the building aligned with the roof and access/parking outside its footprint. Road widths, imagery registration, facade direction, and real finished grade remain subject to source uncertainty.",
+      "reviewed_master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e"
+    },
+    {
+      "rank": 224,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Placement is supported against the approved asset anchor and mapped surroundings. Z=0 is the documented nominal project anchor, not a surveyed elevation or a verified terrain contact; the building lies beyond the modeled subgrade. No vertical correction is supported.",
+      "evidence": "The source record specifies campus origin (-702.407752, 2039.751270, 0); exterior walls start at Z=0. The terrain builder ends at Y=1800 and the source footprint spans Y=2027.30–2051.95, so zero terrain hits are expected and no subgrade height can be inferred. OSM 887558318 identifies the office; LiDAR 431121 exterior IoU 0.884, centroid offset 0.61 m, axis 90.00° versus 90.07°. Nearest other LiDAR roof is 7.42 m clear; neighboring OSM building 887558311 is 9.12 m clear in XY. OSM service centerline is 8.127 m from projection (4.127 m under an assumed 8 m width); Lindberg 17.701 m and Northwestern 24.000 m from respective centerlines (8.701 m and 15.000 m under assumed 18 m widths). Overlay shows the footprint over the building and clear of visible roads. These are approximate plan comparisons, not surveyed pavement edges or 3D collision tests. Sources: audit/zundo_family_dentistry/source_record.md; modular/site/terrain/build_campus_terrain.py; corrected-site-metrics.json; final-review-d.json; local-context-metrics.json and local_context_metrics.py; rank-224-osm-context.xml, rank-224-ortho.png/.json and rank-224-overlay.png.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    },
+    {
+      "rank": 226,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Cottage placement, orientation and modeled grade are supported at map scale. The archival imagery and component-specific checks do not demonstrate a material building placement error at the cemetery access. Roof overhang, porch edge and connected site paving remain approximate; imagery shadows and registration prevent a surveyed setback or definitive clearance claim. No whole-building move is supported. If a future surveyed driveway edge demonstrates interference, adjust the affected porch or paving locally against that edge before considering a building translation.",
+      "evidence": "Live purdue_campus_master.blend SHA256 matches this record. Rank 226 records in corrected-verified.json and graded-verified.json are identical, including library hash, transform and component bounds, supporting use of corrected-world_triangles.npz after the unrelated grade change. Named OSM 953041335 and official library/city evidence identify the cottage; LiDAR 433415 roof comparison gives IoU 0.784, centroid offset 0.87 m and axes 36.62 versus 35.23 degrees. Modeled base Z=0 and terrain samples -0.020 to +0.037 m; North Salisbury centerline is 16.346 m away, and the current overlay shows visible lanes and sidewalk separated. Indiana Geographic Information Office 2005, 2013, 2018 and 2023 imagery gives independent historical context; visible 2018 access away from the obscured cottage edge is approximately 3.5–4.1 m wide. With raw OSM way 673009783 as centerline, evaluated triangle projections and a hypothetical 5 m band give masonry 3.457 m and porch 0.217 m minimum plan clearance through the 4 m triangle-height selection; neither overlaps. Roof projection overlaps that band by 0.320 m² through 4 m, while its selected geometry below 2.5 m clears by only 0.005 m; the height filter selects whole triangles with a vertex below the cutoff, not clipped solids. Site paving intersects the 5 m band by 1.876 m² and can connect to the drive; it should not be treated as a wall collision. A deliberately broad digitized 2018 envelope gives masonry 0.753 m clearance but overlaps porch 5.204 m², roof 7.058 m² and site paving 6.352 m²; its obscured southern edge is an uncertainty envelope, not a measured road boundary. OSM and imagery registration, tree shadows and model detail limit precision, and plan overlaps do not establish 3D obstruction. Sources: cottage_clearance.py, cottage-driveway-clearance.json, cottage-2018-driveway-envelope.png, cottage-indiana-<year>.png/.json, rank-226-overlay.png, rank-226-osm-context.xml, corrected/graded-verified.json, supplement-d.json and audit/massing_the_caretaker_s_cottage_6b24af9/source_evidence.md.",
+      "reviewed_master_sha256": "aee8445996f09f945210c3148e39f4960f0d59aee6d6b15a06d18dd95987ca5e"
+    },
+    {
+      "rank": 227,
+      "score": 9.5,
+      "verified": true,
+      "findings": "Corrected Building F placement and road separation are supported. The +1.8 m base fits modeled grade to local terrain variation, with localized grading potentially needed; precise survey elevations are not established.",
+      "evidence": "GIS 847 exterior IoU 0.968, centroid offset 0.05 m, axes 179.91° and 179.90°; neighboring GIS E and G are 3.40 m and 5.71 m clear in plan. The 226 terrain samples span Z=1.685–1.898 m against base Z=1.800 m; hardscape begins at 1.78 m. OSM District Boulevard and Parkerwood Lane centerlines are 19.007 m and 19.133 m away, giving 13.007 m and 13.133 m with assumed 12 m carriageway widths; the alley centerline is 24.918 m away (20.918 m with assumed 8 m width). The georegistered overlay shows the projected building on Building F and separated from visible street and parking aisles. Widths are assumptions, imagery and source footprints have registration uncertainty, and plan clearance is not a 3D collision test. Sources: final-review-d.json; local-context-metrics.json and local_context_metrics.py; rank-227-osm-context.xml, rank-227-ortho.png/.json and rank-227-overlay.png.",
+      "reviewed_master_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453"
+    }
+  ],
+  "review_input_before_local_terrain_pad_sha256": "8a2a8bfa54f8e6ac727c76ed47cb0901c076c38a5d1b308c56452cfc0ce19453",
+  "review_input_equivalence": "All 35 buildings have exactly the same fresh-open asset hashes, link paths, object bounds and transforms as the earlier placement review. The only scene change is the configured terrain pad near Daniel Turf Center."
+}

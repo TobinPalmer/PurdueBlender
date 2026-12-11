@@ -1,0 +1,107 @@
+{
+  "master_sha256": "1488733f321075aa9dba3cbdfab2d7e2a401dc22e18d7e1ff0430a8d3f7099a4",
+  "data": {
+    "196": {
+      "sampled_site_triangle_elevation_m_percentiles": [
+        -0.625,
+        -0.2800000011920929,
+        0.07000000029802322,
+        1.1699999570846558,
+        2.369999885559082
+      ],
+      "components": {
+        "FW_Patio_And_Playground / Ext_Patio_Concrete": {
+          "low_triangle_count": 14,
+          "sample_count": 42,
+          "ground_covered_sample_count": 42,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.16,
+            -0.16,
+            -0.11,
+            -0.0189,
+            -0.0159
+          ],
+          "sampled_points_with_over_2cm_penetration": 0
+        },
+        "FW_Patio_And_Playground / Ext_Brick_Red": {
+          "low_triangle_count": 2,
+          "sample_count": 6,
+          "ground_covered_sample_count": 6,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.1423,
+            -0.142,
+            -0.14,
+            -0.14,
+            -0.14
+          ],
+          "sampled_points_with_over_2cm_penetration": 0
+        },
+        "FW_Patio_And_Playground / Ext_Metal_Black": {
+          "low_triangle_count": 333,
+          "sample_count": 544,
+          "ground_covered_sample_count": 544,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.17,
+            -0.17,
+            -0.15,
+            -0.14,
+            -0.023
+          ],
+          "sampled_points_with_over_2cm_penetration": 0
+        },
+        "FW_Patio_And_Playground / Ext_Mulch_Tan": {
+          "low_triangle_count": 4,
+          "sample_count": 12,
+          "ground_covered_sample_count": 12,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.1653,
+            -0.1213,
+            0.0763,
+            0.3629,
+            0.4069
+          ],
+          "sampled_points_with_over_2cm_penetration": 7
+        },
+        "FW_Patio_And_Playground / Ext_Trim_White": {
+          "low_triangle_count": 54,
+          "sample_count": 162,
+          "ground_covered_sample_count": 162,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.1675,
+            -0.1125,
+            -0.0005,
+            0.2931,
+            0.3305
+          ],
+          "sampled_points_with_over_2cm_penetration": 75
+        },
+        "FW_Patio_And_Playground / Ext_Play_Green": {
+          "low_triangle_count": 12,
+          "sample_count": 32,
+          "ground_covered_sample_count": 32,
+          "ground_minus_low_surface_m_percentiles": [
+            0.0506,
+            0.0507,
+            0.0617,
+            0.0797,
+            0.0802
+          ],
+          "sampled_points_with_over_2cm_penetration": 32
+        },
+        "FW_Structural_Slabs_And_Floors / Int_Stair_Concrete": {
+          "low_triangle_count": 43,
+          "sample_count": 114,
+          "ground_covered_sample_count": 114,
+          "ground_minus_low_surface_m_percentiles": [
+            -0.035,
+            -0.035,
+            -0.035,
+            -0.0343,
+            -0.0317
+          ],
+          "sampled_points_with_over_2cm_penetration": 0
+        }
+      }
+    }
+  }
+}
