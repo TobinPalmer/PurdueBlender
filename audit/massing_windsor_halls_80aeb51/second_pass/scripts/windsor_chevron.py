@@ -457,10 +457,10 @@ def _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_w: Frame, u0, u1, w_
     # tall slender chimney through the courtyard roof slope near the outer end (hero photo)
     if chimney:
         cu = (u1 - 2.2) if is_right else (u0 + 2.2)
-        z_top = z_ridge + 3.3
+        z_top = z_ridge + .35
         cv0, cv1 = -w_wing + 0.10, -w_wing + 1.40
         mb_rf.add_box(cu - 0.75, cu + 0.75, cv0, cv1, z_eave + 0.02, z_top - 0.40, mats["brick_tudor"], fr=fr_w)
-        mb_rf.add_box(cu - 0.80, cu + 0.80, cv0 - 0.05, cv1 + 0.05, z_ridge + 0.40, z_ridge + 0.58, mats["limestone"], fr=fr_w)
+        mb_rf.add_box(cu - 0.80, cu + 0.80, cv0 - 0.05, cv1 + 0.05, z_ridge - .78, z_ridge - .60, mats["limestone"], fr=fr_w)
         mb_rf.add_box(cu - 0.86, cu + 0.86, cv0 - 0.11, cv1 + 0.11, z_top - 0.40, z_top - 0.22, mats["limestone"], fr=fr_w)
         mb_rf.add_box(cu - 0.80, cu + 0.80, cv0 - 0.05, cv1 + 0.05, z_top - 0.22, z_top, mats["brick_tudor"], fr=fr_w)
         mb_rf.add_box(cu - 0.86, cu + 0.86, cv0 - 0.11, cv1 + 0.11, z_top, z_top + 0.10, mats["limestone"], fr=fr_w)
@@ -714,9 +714,9 @@ def build_chevron_hall(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_hall: Frame, cfg: d
         mb_rf.add_quad((+4.20, -6.66, z_eave), (+4.20, -13.34, z_eave), (0.0, -13.34, z_gable), (0.0, -6.66, z_gable - 0.15), sl, uvs=ruv, fr=fr_hall)
     mb_tr.add_box(-6.60, 6.60, 0.20, 0.40, z_eo - 0.17, z_eo - 0.02, mats["iron_black"], fr=fr_hall) if portal_on_courtyard else None
     # core chimney (tall, limestone-capped)
-    cz0, cz1 = z_eave + 0.02, z_ridge + 3.0
+    cz0, cz1 = z_eave + 0.02, z_ridge + .40
     mb_rf.add_box(5.35, 6.65, -10.15, -8.85, cz0, cz1 - 0.30, mats["brick_tudor"], fr=fr_hall)
-    mb_rf.add_box(5.25, 6.75, -10.25, -8.75, z_ridge + 0.30, z_ridge + 0.48, ms, fr=fr_hall)
+    mb_rf.add_box(5.25, 6.75, -10.25, -8.75, z_ridge - .62, z_ridge - .44, ms, fr=fr_hall)
     mb_rf.add_box(5.24, 6.76, -10.26, -8.74, cz1 - 0.30, cz1 - 0.14, ms, fr=fr_hall)
     mb_rf.add_box(5.30, 6.70, -10.20, -8.80, cz1 - 0.14, cz1, mats["brick_tudor"], fr=fr_hall)
     mb_rf.add_box(5.24, 6.76, -10.26, -8.74, cz1, cz1 + 0.09, ms, fr=fr_hall)

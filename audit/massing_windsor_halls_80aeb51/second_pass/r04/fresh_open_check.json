@@ -1,0 +1,41 @@
+{
+  "bid": "massing_windsor_halls_80aeb51",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\windsor04\\modular\\buildings\\massing_windsor_halls_80aeb51.blend",
+  "blend_bytes": 17945088,
+  "blend_sha256": "d62f137c5170d21b3edeb5441a416f079180104f54052661e5e2f8b5e00e4187",
+  "n_objects": 62,
+  "n_meshes": 8,
+  "n_verts": 889988,
+  "n_faces": 376215,
+  "n_lights": 53,
+  "n_packed_images": 20,
+  "n_total_images": 20,
+  "bounds_local": {
+    "min": [
+      -91.657,
+      -71.869,
+      0.0
+    ],
+    "max": [
+      55.65,
+      80.337,
+      20.6
+    ]
+  },
+  "shealy_collisions": 0,
+  "duhme_collisions": 0,
+  "glass_overlaps": [],
+  "n_exterior_panes": 1056,
+  "blocked_out_count": 0,
+  "blocked_in_count": 0,
+  "blocked_out_sample": [],
+  "blocked_in_sample": [],
+  "bad_lights": [],
+  "leaks": {
+    "cameras": 0,
+    "fonts": 0,
+    "libraries": 0
+  },
+  "issues": [],
+  "PASS_ALL": true
+}

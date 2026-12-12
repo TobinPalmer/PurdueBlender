@@ -32,6 +32,8 @@ def _add_fireplace(mb_fu, u, v, zf, yaw_deg, mats, fr_parent, art_key="tex_art_c
         mb_fu.add_sphere(ex, ey, zf + 0.18, er, mats["fire_glow"], subdivs=2, fr=fr)
     mb_fu.add_beam((-0.38, 0.24, zf + 0.24), (+0.36, 0.30, zf + 0.38), 0.08, 0.08, mats["wood_ebony"], fr=fr)
     mb_fu.add_beam((+0.36, 0.22, zf + 0.24), (-0.34, 0.32, zf + 0.39), 0.08, 0.08, mats["wood_ebony"], fr=fr)
+    if art_key == "tex_art_windsor":
+        return
     # Framed Purdue campus oil painting & brass candlesticks on mantel!
     mb_fu.add_box(-0.78, +0.78, +0.02, +0.07, zf + 2.12, zf + 3.06, mats["brass_gold"], fr=fr)
     mb_fu.add_quad((-0.72, +0.078, zf + 2.18), (+0.72, +0.078, zf + 2.18),
@@ -271,9 +273,36 @@ def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eav
     z_c1 = z_f2 - 0.182
     if is_wood:
         # ---- WOOD 1F GRAND TUDOR FIRESIDE PARLOR ----
-        _add_woven_rug(mb_fu, -3.10, +3.10, -8.80, -4.40, z_f1 + 0.018, z_f1 + 0.030, mats["tex_rug_tudor"], fr_core)
+        # Renovation photograph in review_r03/sources/wood_living_room.jpg.
+        # Projected grid dimensions and finish colours are estimates.
+        mb_fu.add_box(-5.88, 5.88, -12.70, -.44, z_f1+.011, z_f1+.026,
+                      mats["carpet_warm"], fr=fr_core)
+        for i in range(-5, 6):
+            for j in range(-5, 6):
+                cx, cy = i*1.04, -6.6 + j*1.04
+                ring = [(-.215,-.52),(.215,-.52),(.52,-.215),(.52,.215),
+                        (.215,.52),(-.215,.52),(-.52,.215),(-.52,-.215)]
+                for k, (u,v) in enumerate(ring):
+                    if (k==4 and j<5) or (k==2 and i<5):
+                        continue
+                    x,y = ring[(k+1)%8]
+                    mb_fu.add_beam((cx+u,cy+v,z_c1-.043),(cx+x,cy+y,z_c1-.043),
+                                   .064,.081,mats["drywall"],fr=fr_core)
+        for sign in (-1,1):
+            _add_bookcase(mb_fu,-5.83,-6.6+sign*2.71,z_f1,-90,mats,fr_core,
+                          width=1.72,height=2.30)
+            v = -6.60+sign*1.59
+            mb_fu.add_box(-5.90,-5.80,v-.08,v+.08,z_f1+2.03,z_f1+2.36,
+                          mats["brass_gold"],fr=fr_core)
+            for arm in (-.13,.13):
+                mb_fu.add_beam((-5.81,v,z_f1+2.11),(-5.57,v+arm,z_f1+2.20),
+                               .025,.025,mats["brass_gold"],fr=fr_core)
+                mb_fu.add_cyl_z(-5.57,v+arm,z_f1+2.19,z_f1+2.26,.06,
+                                mats["brass_gold"],r_top=.045,fr=fr_core)
+                mb_fu.add_cyl_z(-5.57,v+arm,z_f1+2.26,z_f1+2.42,.032,
+                                mats["led_warm"],r_top=.014,fr=fr_core)
         _add_fireplace(mb_fu, -5.85, -6.60, z_f1, -90.0, mats, fr_core, art_key="tex_art_windsor")
-        add_sofa(mb_fu, -1.90, -6.60, z_f1 + 0.030, +90.0, mats["fabric_burg"], mats["wood_walnut"],
+        add_sofa(mb_fu, -1.90, -6.60, z_f1 + 0.030, +90.0, mats["fabric_green"], mats["wood_walnut"],
                  mat_pillow=mats["fabric_gold"], fr=fr_core)
         add_sofa(mb_fu, -3.70, -4.55, z_f1 + 0.030, 180.0, mats["fabric_green"], mats["wood_walnut"],
                  mat_pillow=mats["fabric_cream"], fr=fr_core)
@@ -296,7 +325,7 @@ def _populate_hall_lobby_and_core(mb_in, mb_fu, fr_core, z_f1, z_f2, z_f3, z_eav
                        (+0.82, -2.408, z_f1 + 2.18), (-0.82, -2.408, z_f1 + 2.18), mats[plaque_key], fr=fr_core)
         mb_fu.add_quad((-0.82, -2.292, z_f1 + 1.25), (+0.82, -2.292, z_f1 + 1.25),
                        (+0.82, -2.292, z_f1 + 2.18), (-0.82, -2.292, z_f1 + 2.18), mats["tex_directory"], fr=fr_core)
-        _add_pendant_drum(mb_fu, 0.0, -6.60, z_c1, 0.72, mats, fr_core, rad=0.38)
+
     else:
         # ---- WARREN / VAWTER 1F ENTRANCE LOBBY: front desk, brass mail wall, oak stair, dedication plaque ----
         _add_mailbox_wall(mb_fu, -5.85, -6.60, z_f1, -90.0, mats, fr_core, plaque_key)

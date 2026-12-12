@@ -721,7 +721,7 @@ def build_materials(tex_dir=None):
         mats[key] = m
 
     # 3. Architectural, Tudor Interior, Dining Court & Site PBR Materials
-    mats["limestone"]    = make_pbr("WND_Indiana_Limestone", (0.60, 0.565, 0.49), rough=0.76, noise=18.0, bump=0.06, spec=0.20)
+    mats["limestone"]    = make_pbr("WND_Indiana_Limestone", (.48,.45,.395), rough=0.76, noise=18.0, bump=0.06, spec=0.20)
     mats["bronze_frame"] = make_pbr("WND_Dark_Bronze",       (0.092, 0.070, 0.048), rough=0.36, metal=0.70)
     mats["copper_dk"]    = make_pbr("WND_Copper_Weathered_Brown", (0.13, 0.078, 0.050), rough=0.48, metal=0.62, noise=22.0, bump=0.05)
     mats["glass_dark_lite"] = make_pbr("WND_Door_Lite_DarkGlass", (0.020, 0.024, 0.028), rough=0.06, spec=0.6)
