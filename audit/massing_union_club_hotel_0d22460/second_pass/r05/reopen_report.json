@@ -1,0 +1,127 @@
+{
+  "asset": "massing_union_club_hotel_0d22460.blend",
+  "sha256": "376b89ab85b0fecd1f83e31ec336fa5be1afcf0de1abe992617a9492bed8d6ca",
+  "blender": "5.3.0",
+  "collection": "Asset_massing_union_club_hotel_0d22460",
+  "world_bounds": [
+    [
+      235.45091247558594,
+      -284.9401550292969,
+      -0.25
+    ],
+    [
+      277.9054870605469,
+      -165.05453491210938,
+      21.549999237060547
+    ]
+  ],
+  "local_bounds": [
+    [
+      -0.3510894775390625,
+      -0.114166259765625,
+      -0.25
+    ],
+    [
+      42.103485107421875,
+      119.77145385742188,
+      21.549999237060547
+    ]
+  ],
+  "object_count": 788,
+  "mesh_count": 739,
+  "empty_evaluated_meshes": [],
+  "external_blend_libraries": [],
+  "external_image_paths": [],
+  "canted_bay_masonry_components": 1,
+  "canted_bay_masonry_faces": 1332,
+  "porte_cochere_letter_clearance_min_m": 0.5091,
+  "e_part_roof_at_skylight_probe": {
+    "hit": false,
+    "local_hit": null
+  },
+  "e_part_roof_adjacent_slate_probe": {
+    "hit": true,
+    "local_hit": [
+      27.75,
+      18.70001220703125,
+      6.313044548034668
+    ]
+  },
+  "west_to_lobby_portal_probe": {
+    "hit": false,
+    "local_hit": null
+  },
+  "east_to_vestibule_portal_probe": {
+    "hit": false,
+    "local_hit": null
+  },
+  "r02_caps_removed": {
+    "entry_vault": {
+      "hit": false,
+      "local_hit": null
+    },
+    "south_wing": {
+      "hit": false,
+      "local_hit": null
+    },
+    "north_wing": {
+      "hit": false,
+      "local_hit": null
+    }
+  },
+  "glazing_masonry_clear": {
+    "west_atrium": {
+      "hit": false,
+      "local_hit": null
+    },
+    "east_entry": {
+      "hit": false,
+      "local_hit": null
+    },
+    "north_guest": {
+      "hit": false,
+      "local_hit": null
+    }
+  },
+  "grand_stair_level_and_inclined_routes": {
+    "stair_start_south_body": {
+      "hit": false,
+      "local_hit": null
+    },
+    "stair_start_c_link": {
+      "hit": false,
+      "local_hit": null
+    },
+    "stair_landing_c_link": {
+      "hit": false,
+      "local_hit": null
+    },
+    "stair_landing_block_a": {
+      "hit": false,
+      "local_hit": null
+    }
+  },
+  "vestibule_roof_clear_under_vault": {
+    "hit": false,
+    "local_hit": null
+  },
+  "vestibule_roof_retained_outside": {
+    "hit": true,
+    "local_hit": [
+      31.6400146484375,
+      14.3800048828125,
+      6.5
+    ]
+  },
+  "glass_transmission": 1.0,
+  "interior_collections": {
+    "UCH 01 Vestibule and vaulted fireplace lounge": 97,
+    "UCH 02 Main atrium, bridge, desk and hidden bar": 114,
+    "UCH 03 PMU junction, grand stair, and fitness center": 41,
+    "UCH L01 guest floors and corridors": 62,
+    "UCH L02 guest floors and corridors": 72,
+    "UCH L03 guest floors and corridors": 72,
+    "UCH L04 guest floors and corridors": 40,
+    "UCH L05 guest floors and corridors": 40
+  }
+}
