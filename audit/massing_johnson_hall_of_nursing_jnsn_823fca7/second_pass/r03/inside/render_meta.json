@@ -1,0 +1,86 @@
+{
+  "sha256": "230c12dc33ff0dcc31f544c600d20d7defa1285d39aa230ada25fbf492e4cf9a",
+  "blender": "5.3.0",
+  "views": {
+    "sim_1": {
+      "eye": [
+        -161.26635438,
+        234.67396031,
+        1.62
+      ],
+      "target": [
+        -164.60064869999997,
+        237.11610415,
+        1.21
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "sim_2": {
+      "eye": [
+        -155.68170785999996,
+        238.64885432000003,
+        1.62
+      ],
+      "target": [
+        -159.68728059999998,
+        241.0596152,
+        1.21
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "sim_3": {
+      "eye": [
+        -150.77508197999998,
+        235.10187101000002,
+        1.62
+      ],
+      "target": [
+        -154.45747797999996,
+        236.70513196000002,
+        1.11
+      ],
+      "lens": 18,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "northwest_stair": {
+      "eye": [
+        -169.36498781,
+        232.11979237000003,
+        1.49
+      ],
+      "target": [
+        -167.87750573999998,
+        230.24885888,
+        2.01
+      ],
+      "lens": 18,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "faculty_room": {
+      "eye": [
+        -167.56034766,
+        225.81009852,
+        5.15
+      ],
+      "target": [
+        -171.04059826999998,
+        222.75172689,
+        4.75
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    }
+  }
+}
