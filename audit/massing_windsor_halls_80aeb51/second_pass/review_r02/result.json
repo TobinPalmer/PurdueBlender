@@ -1,0 +1,205 @@
+{
+  "building_id": "massing_windsor_halls_80aeb51",
+  "asset_id": "massing_windsor_halls_80aeb51",
+  "building_name": "Windsor Halls (Warren Hall, Wood Hall, Vawter Hall & Windsor Dining Court)",
+  "rank": 102,
+  "round": 2,
+  "revision": "r02",
+  "reviewer": "verifier-windsor-r02",
+  "reviewed_at_utc": "2026-12-10T12:01:13Z",
+  "asset_path": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+  "asset_sha256": "70e0a82aebd6f6d51477a2ef1d0c52ebfc44caa497aac4d311ea0ba4faa07964",
+  "asset_bytes": 6067630,
+  "score": 7.95,
+  "score_method": "mean of exterior_score and interior_score",
+  "exterior_score": 7.3,
+  "interior_score": 8.6,
+  "max_score": 10,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "criteria": {
+    "windows_fenestration": {
+      "max": 3.0,
+      "awarded": 2.0,
+      "citations": ["sources/purdue_housing_windsor_hero.jpg", "sources/sv_01_warren_south_3rd_wide.jpg", "sources/sv_04_vawter_north_4th_wide.jpg", "sources/sv_07_wood_west_3rd_wide.jpg", "r02/ext_01", "r02/ext_02", "r02/ext_03", "r02/ext_10"],
+      "deductions": "Every window in the model is a single plain sash with a thin white sill and head. The real windows are paired or tripled casements with leaded quarry lights set in raised Indiana-limestone surrounds. Window count on Wood's plaza-facing (east) wings is far too low: the hero photo shows about 8 window bays per floor between the central gable and the outer chimney on each arm, but ext_01 shows 3. The partly exposed garden/basement level of small windows below the limestone water table (sv_01 lower left with an AC unit, hero lower left, sv_04 lower right) is missing. Central-pavilion bay counts on Warren and Vawter (one column on each side of the oriel) do match sv_01 and sv_04, so points are kept for that."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 1.6,
+      "citations": ["sources/purdue_housing_windsor_hero.jpg", "sources/sv_01_warren_south_3rd_wide.jpg", "sources/sv_04_vawter_north_4th_wide.jpg", "r02/ext_01", "r02/ext_10", "r02/int_09"],
+      "deductions": "The oriels on Wood, Warren and Vawter are flat rectangular white boxes with open corner posts. The real oriels are canted, 3-sided cantilevered limestone bays on stepped corbels, with carved spandrel panels and leaded windows. int_09 also shows the oriel is still hollow: the 2F lounge window looks out at the oriel posts instead of into the bay. The entry portals are rectangular white post frames with tan glazed double doors. The real portals are Tudor-arched limestone surrounds with a single dark-oak arched door (sv_01, sv_04, hero). The 1-story bay windows are tall white-framed boxes that read like booths, not limestone polygonal bays with copper roofs. Brick wall-gables that rise through the eave with windows and limestone coping (hero: courtyard gables with oculus; sv_04/sv_07: rows of wing gables) are replaced by small roof dormers and blank triangles. The Wood plaza sculpture is an abstract arch, but the real one is a bronze figure group (hero). Credit kept for the stepped central gables, finials, chimneys, plaques, monument sign and the circular petunia plaza layout."
+    },
+    "proportions_roof": {
+      "max": 2.0,
+      "awarded": 1.65,
+      "citations": ["sources/indiana_2023_6in_windsor_overlay.jpg", "sources/windsor_gis_rings.json", "sources/ndhm_heights_windsor_2018.json", "r02/ext_07", "r02/ext_09"],
+      "deductions": "The chevron plans, orientations, eave and ridge heights (max Z 20.01 m including finials vs LiDAR 18.8-19.5 m), dining pavilion and the r02 connector and apron closures are good. However, about 220 m2 of the GIS FID 66 Dining Court footprint is still lawn. That is the wedge between the SW connector (x=-21) and the diagonal edge (-19.6,4.5)->(-3.6,21.2) (about 160 m2), plus the west lobe out to x=-32.4 (about 57 m2). Both are flat-roofed in the 2023 orthophoto. The Wood SW service annex is undersized: the model extent ends at Y=-65.1 m but GIS FID 64 reaches Y=-71.8 m, and the real annex is a roughly 19 m x 9 m flat roof (overlay, lower left). Chimneys are short and squat compared with the tall stacks in the hero photo."
+    },
+    "materials": {
+      "max": 1.5,
+      "awarded": 1.2,
+      "citations": ["sources/purdue_housing_windsor_hero.jpg", "sources/sv_04_vawter_north_4th_wide.jpg", "r02/ext_01", "r02/ext_10"],
+      "deductions": "The brick colour and scale are good. Limestone trim is limited to thin sills and heads, but the references show heavy limestone window surrounds, quoins, string courses and gable copings. Window frames are white or black, not the dark-bronze leaded sash in the photos. A continuous teal/copper fascia band runs along every eave (ext_01, ext_02, ext_10); the photos show dark gutters and limestone-coped eaves, not a green band. The roof reads as uniform grey asphalt rather than variegated dark slate."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.85,
+      "citations": ["r02/ext_01..ext_10"],
+      "deductions": "Wings, plaza, connector and oblique views are coherent across all elevations. Deductions: the hollow oriels seen from inside and outside, the white booth-like bay windows repeated on every hall, and the dark-blue 'ocean' world horizon visible in ext_02, ext_05, ext_07, ext_08 and int_10."
+    },
+    "interior_spatial_coherence_and_envelope": 8.4,
+    "interior_furnishing_and_craft": 8.5,
+    "interior_lighting_and_presentation": 8.7,
+    "interior_program_fidelity": 8.8
+  },
+  "interior": {
+    "score": 8.6,
+    "accepted": false,
+    "summary": "r02 genuinely fixed most r01 interior defects. Fixed: exposed brick corner seams in int_03/06/07/09/12, the int_10 back-wall crack, the brick-oven gap (now a refractory-brick oven) and counter toe-kicks in int_02, the range oven doors/knobs in int_04, push-bars in int_03, the open ADA stall with visible toilet, towel dispenser and bin in int_05, 4-wall tile and a ceiling fixture in int_11, the 2F stairwell guardrail in int_09, ceiling fixtures in int_08-10, real-photo over-mantel art, patterned woven rugs, reception-desk paneling and a stocked bookcase. Still remaining: the 'oriel lounge' (int_09) is not inside the oriel and looks out at hollow oriel posts past an exposed brick jamb. int_08 has a new exposed brick jamb with an apparently unglazed left window, a blank end wall, and the same top-left wall/ceiling daylight streak as r01. int_11 still hides every toilet behind a closed box partition. The int_10 double room lost its wardrobe (no storage at all) and its window shows the dark-blue world horizon. int_12 is a near-copy of the Wood parlor and has no reception, mailboxes or stair. Craft shortfalls remain: flat colored slabs as food pans (int_02), a ceiling with no fixtures (int_04), visibly faceted pendant drums (int_06/07/12), and a red block seen through the stair opening plus a clipped foreground sofa (int_07)."
+  },
+  "gates": {
+    "identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancy": false,
+    "reopen": true,
+    "collection": true,
+    "portability": true,
+    "no_footprint_regression": true
+  },
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Windows are single plain sashes, not paired leaded casements in limestone surrounds; Wood plaza wings under-counted; garden level missing",
+      "views": ["ext_01_wood_oriel_circular_plaza.png", "ext_02_warren_south_3rd_st.png", "ext_03_vawter_north_facade.png", "ext_05_wood_west_russell_st.png", "ext_10_monument_and_portal_closeup.png"],
+      "reference": "sources/purdue_housing_windsor_hero.jpg; sources/sv_01_warren_south_3rd_wide.jpg; sources/sv_04_vawter_north_4th_wide.jpg",
+      "details": "(1) Replace every residence-hall window with paired or tripled dark-bronze casements (a central limestone mullion plus leaded diamond/quarry glazing divisions) inside a raised limestone surround with a projecting sill and head (about 0.15 m reveal). (2) Re-space Wood's plaza-facing (east) arms to the hero-photo rhythm: about 8 window bays per floor from the central gable to the outer chimney on each arm, against the current 3 in ext_01. Check the courtyard faces of Warren and Vawter against the orthophoto dormer/gable rhythm. (3) Add the partly exposed garden/basement level of small paired windows below the limestone water table on all three halls (sv_01 lower left with AC unit, hero lower left, sv_04 lower right)."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Oriels are hollow flat white boxes; portals are rectangular frames, not Tudor-arched limestone; bay windows read as white booths",
+      "views": ["ext_01_wood_oriel_circular_plaza.png", "ext_02_warren_south_3rd_st.png", "ext_03_vawter_north_facade.png", "ext_10_monument_and_portal_closeup.png", "int_09_wood_f2_oriel_lounge.png"],
+      "reference": "sources/sv_01_warren_south_3rd_wide.jpg; sources/sv_04_vawter_north_4th_wide.jpg; sources/purdue_housing_windsor_hero.jpg",
+      "details": "(1) Rebuild each central oriel as a 3-sided canted (about 45 deg) limestone bay. Warren and Vawter: cantilevered over 2F-3F on a stepped corbel. Wood: rising from the portal through 3F. Give each bay solid stone faces with leaded paired windows on the front and both canted sides, carved spandrel panels between floors and a crenellated or coped parapet. Its interior must be floored, ceiled and open to the 2F/3F lounge, so int_09 sees the bay from inside instead of white posts outside the window. (2) Replace the rectangular white portal posts and tan glazed double doors with a Tudor (four-centred) arched limestone surround, label moulding and a single dark-oak arched door with a small lite (sv_01, sv_04, hero). (3) Rebuild the 1-story bay windows as polygonal limestone bays with dark-bronze leaded multi-pane sash and a low copper hip roof, instead of tall white-framed boxes (ext_02 left/right, ext_03 left/right, ext_10 right)."
+    },
+    {
+      "id": "EXT-R2-3",
+      "severity": "moderate",
+      "area": "exterior",
+      "title": "Missing brick wall-gables through the eave, teal eave band, short chimneys and abstract plaza sculpture",
+      "views": ["ext_01_wood_oriel_circular_plaza.png", "ext_03_vawter_north_facade.png", "ext_05_wood_west_russell_st.png", "ext_10_monument_and_portal_closeup.png"],
+      "reference": "sources/purdue_housing_windsor_hero.jpg; sources/sv_04_vawter_north_4th_wide.jpg; sources/sv_07_wood_west_3rd_wide.jpg",
+      "details": "(1) Replace the small set-back roof dormers and blank white-edged triangles with brick wall-gables flush with the facade. They should rise through the eave line, with a window (or oculus, as on the Wood courtyard gables in the hero photo) and limestone coping and kneelers, at the rhythm shown in the hero photo, sv_04 (right wing) and sv_07. (2) Remove the continuous teal/copper fascia band on every eave and use a dark gutter over a limestone-coped brick eave. (3) Raise the chimneys to tall slender stacks with limestone caps (hero: about 3-4 m above the ridge line). (4) Replace the abstract arch sculpture in the Wood plaza with a bronze seated figure group on a round stone pedestal (hero photo)."
+    },
+    {
+      "id": "EXT-R2-4",
+      "severity": "moderate",
+      "area": "exterior",
+      "title": "Dining Court SW wedge (~220 m2 of GIS FID 66) is still lawn and Wood SW annex is undersized",
+      "views": ["ext_07_nw_complex_aerial.png", "ext_09_top_down_roof_plan.png"],
+      "reference": "sources/indiana_2023_6in_windsor_overlay.jpg; sources/windsor_gis_rings.json (FID 66, FID 64)",
+      "details": "(1) Fill the remaining FID 66 footprint with 1-story flat-roofed brick (z 0-3.7 m, TPO deck, limestone coping): the wedge bounded by the SW connector x=-21, the GIS diagonal (-19.6,4.5)->(-11.3,12.9)->(-3.6,21.2) and y=21.7 (about 160 m2, lawn in ext_09 between the connector and Warren's NW arm), plus the west lobe (-30.4,15.5)/(-32.4,17.4)/(-26,23.9) beyond x=-25.2 (about 57 m2). Both read as flat roof in the 2023 orthophoto. (2) Enlarge the Wood SW service annex to the GIS FID 64 rectangle (-40.2,-51.4)/(-47.2,-58.5)/(-33.8,-71.8)/(-28.2,-66.2), about 19 m x 9 m. Model bounds currently stop at Y=-65.1 m against GIS -71.8 m."
+    },
+    {
+      "id": "EXT-R2-5",
+      "severity": "minor",
+      "area": "exterior",
+      "title": "Flat triangle tree foliage and dark-blue world horizon band in renders",
+      "views": ["ext_04_dining_court_east_quad.png", "ext_02_warren_south_3rd_st.png", "ext_05_wood_west_russell_st.png", "ext_07_nw_complex_aerial.png", "ext_08_se_complex_aerial.png", "int_10_wood_f2_student_suite.png"],
+      "details": "(1) The ext_04 courtyard trees still use sparse flat green triangles (smaller than r01 but still cartoon). Use dense clustered leaf cards or the finer canopy already used in ext_02/ext_06. (2) The world shader shows a saturated dark-blue 'ocean' band below the horizon in the aerials and in the int_10 window view. Use a neutral ground-coloured lower hemisphere or extend the ground plane so no blue band appears."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Oriel lounge not inside the oriel; exposed brick jambs and unglazed window; daylight streak in Study Hall",
+      "views": ["int_09_wood_f2_oriel_lounge.png", "int_08_wood_f1_study_hall.png", "int_01_dining_grand_marketplace.png"],
+      "details": "(1) int_09: once the oriel is enclosed (EXT-R2-2), open the lounge into the 3-sided bay with window seats, so the camera looks into the bay rather than out at white oriel posts. Plaster the left jamb, which currently shows red brick at x~560. (2) int_08: the left window (x~195-285) now shows a full red-brick jamb and appears to have no glass or frame. Glaze it, plaster the reveal, and restore the far end-wall windows that r01 had. Remove the bright wall/ceiling streak at top-left (x~60-280, y~140-250), which is unchanged from r01. (3) int_01: plaster the brick reveal of the upper-left clerestory window (x~118-135)."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "moderate",
+      "area": "interior",
+      "title": "Community bath still hides all toilets; student room has no storage; Warren/Vawter lobby duplicates Wood parlor",
+      "views": ["int_11_wood_f2_community_bath.png", "int_10_wood_f2_student_suite.png", "int_12_warren_vawter_f1_lobby.png"],
+      "details": "(1) int_11: the stall is still a closed grey box, and the left foreground partition fills a third of the frame. Add stall doors (one ajar) with visible toilets and flushometers, and re-frame so all 3 sinks show (only 2 are visible). (2) int_10: the wardrobe was deleted instead of relocated, so the double room has no storage. Add two wardrobes or closets against the solid partition or corridor wall, clear of the window. (3) int_12 is almost the same composition as int_06 (same sofas, fireplace, pendant, rug and window). Give the Warren/Vawter lobby its dossier program: reception counter, wall of brass mailboxes, oak stair and a hall-specific plaque."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "minor",
+      "area": "interior",
+      "title": "Craft polish: flat food slabs, bare kitchen ceiling, faceted pendants, stairwell red block, clipped sofa",
+      "views": ["int_02_dining_serving_stations.png", "int_04_dining_commercial_kitchen.png", "int_06_wood_f1_grand_parlor.png", "int_07_wood_f1_reception_stair.png", "int_12_warren_vawter_f1_lobby.png"],
+      "details": "(1) int_02: replace the flat green/red/tan slabs with recessed stainless hotel pans holding textured food, and add proper glass sneeze guards (currently single posts). (2) int_04: add ceiling light fixtures and a hand sink or 3-compartment sink, since the ceiling is completely bare. (3) Raise the pendant drum segment count (visible octagonal facets in int_06, int_07 and int_12). (4) int_07: fix the dark-red block seen through the stairwell ceiling opening (top right, x~890-1060), and move the camera or sofa so the red sofa back does not clip the bottom-right corner."
+    }
+  ],
+  "resolved_from_r01": {
+    "EXT-R1-1": "Partly resolved. The SW connector now meets Wood, the Wood SW annex is flush, the NE/SE aprons are flush, and the 3F windows now show interiors. Still open: the bay windows are still white booths and the oriels are still hollow (see EXT-R2-2).",
+    "EXT-R1-2": "Partly resolved. Dormers are now closed with dark cheeks and the ext_01 foreground tree is removed. The doors changed, but to glazed double doors that do not match the Tudor-arched single door in the photos (EXT-R2-2), and the ext_04 trees are still flat triangles (EXT-R2-5).",
+    "INT-R1-1": "Mostly resolved. fresh_open_check reports 0 blocked glazing; the brick seams in int_03/06/07/09/12 and the int_10 crack are gone. Regressions or holdovers: int_08 jamb and streak, int_09 jamb (INT-R2-1).",
+    "INT-R1-2": "Mostly resolved: int_02 oven, int_03 push bars, int_04 range, int_05 stall, and int_11 tile/fixture are done. Still open: toilets in int_11 not visible (INT-R2-2).",
+    "INT-R1-3": "Resolved: guardrail, ceiling fixtures, art, rugs and desk/bookcase are done."
+  },
+  "uncertainties": [
+    "No change_log.md exists in r02; fixes were identified by comparing r01 and r02 renders directly.",
+    "No close-range photos of the Warren/Vawter courtyard faces or the Dining Court east facade; the dining east gable is judged only for plausibility against the orthophoto.",
+    "Real interior photos of the Windsor lobbies and dining court are not archived; interiors are judged on coherence, craft and consistency with the dossier program."
+  ],
+  "reviewed_views": [
+    "ext_01_wood_oriel_circular_plaza.png", "ext_02_warren_south_3rd_st.png", "ext_03_vawter_north_facade.png", "ext_04_dining_court_east_quad.png", "ext_05_wood_west_russell_st.png", "ext_06_warren_vawter_east_oblique.png", "ext_07_nw_complex_aerial.png", "ext_08_se_complex_aerial.png", "ext_09_top_down_roof_plan.png", "ext_10_monument_and_portal_closeup.png",
+    "int_01_dining_grand_marketplace.png", "int_02_dining_serving_stations.png", "int_03_dining_checkin_lobby.png", "int_04_dining_commercial_kitchen.png", "int_05_dining_ada_restroom.png", "int_06_wood_f1_grand_parlor.png", "int_07_wood_f1_reception_stair.png", "int_08_wood_f1_study_hall.png", "int_09_wood_f2_oriel_lounge.png", "int_10_wood_f2_student_suite.png", "int_11_wood_f2_community_bath.png", "int_12_warren_vawter_f1_lobby.png",
+    "plan_01_dining_court_cutaway.png", "plan_02_wood_f1_cutaway.png", "plan_03_wood_f2_cutaway.png"
+  ],
+  "evidence": {
+    "sha256_matches_fresh_open_check": true,
+    "fresh_open_check_sha256": "70e0a82aebd6f6d51477a2ef1d0c52ebfc44caa497aac4d311ea0ba4faa07964",
+    "blend_mtime_local": "2026-12-09 22:42:49 -0800",
+    "renders_mtime_range_local": "2026-12-09 22:43:36 .. 22:57:46 -0800 (all after save)",
+    "r02_change_log_present": false,
+    "independent_blender_audit": {
+      "script": "audit/massing_windsor_halls_80aeb51/second_pass/review_r02/gate_check.py",
+      "scenes": ["Building_massing_windsor_halls_80aeb51"],
+      "collection_exists": true,
+      "root_exists": true,
+      "root_loc": [0.0, 0.0, 0.0],
+      "objects": 44,
+      "objects_outside_asset_collection": 0,
+      "cameras": 0,
+      "external_libs": 0,
+      "images_file": 21,
+      "unpacked_images": 0,
+      "bounds_local": {"min": [-58.012, -65.116, 0.0], "max": [55.608, 79.268, 20.01]}
+    },
+    "footprint_checks": {
+      "fid66_missing_wedge_m2_est": 162,
+      "fid66_missing_west_lobe_m2_est": 57,
+      "fid64_gis_min_y": -71.77,
+      "model_min_y": -65.116
+    },
+    "window_count_check": {
+      "wood_east_arm_bays_per_floor_hero_photo": "~8 (center gable to chimney)",
+      "wood_east_arm_bays_per_floor_ext_01": 3,
+      "warren_vawter_central_pavilion_columns_each_side": "1 (matches sv_01/sv_04)"
+    }
+  },
+  "recommended_gallery_renders": [
+    "ext_01_wood_oriel_circular_plaza.png",
+    "ext_02_warren_south_3rd_st.png",
+    "ext_03_vawter_north_facade.png",
+    "ext_06_warren_vawter_east_oblique.png",
+    "ext_08_se_complex_aerial.png",
+    "ext_10_monument_and_portal_closeup.png",
+    "int_01_dining_grand_marketplace.png",
+    "int_02_dining_serving_stations.png",
+    "int_06_wood_f1_grand_parlor.png",
+    "int_07_wood_f1_reception_stair.png",
+    "int_09_wood_f2_oriel_lounge.png",
+    "plan_01_dining_court_cutaway.png"
+  ]
+}
