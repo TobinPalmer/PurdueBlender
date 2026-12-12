@@ -27,7 +27,7 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-11 — **176 / 232 buildings verified 10/10 (56 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-12 — **176 / 232 buildings verified 10/10 (56 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,13 +97,13 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | **[10.0/10 (r02)](audit/phi_delta_theta_258cddd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_delta_theta_258cddd/) |
 | 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [8.81/10 ext · 7.74/10 int (r04)](audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json) |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | **[10.0/10 (r02)](audit/house_860826641_2c90f97/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_860826641_2c90f97/) |
-| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | Remaining |
+| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | [6.7/10 ext · 2.0/10 int (r01)](audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/review_r01/result.json) |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/lilly_hall_e7fc13e.blend) | Tobin | **[10.0/10 (r02)](audit/lilly_hall_e7fc13e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lilly_hall_e7fc13e/) |
-| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | Remaining |
+| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | [5.2/10 ext · 2.7/10 int (r01)](audit/massing_twin_pines_cooperative_8f606f9/second_pass/review_r01/result.json) |
 | 61 | [Hillel](modular/buildings/hillel_36d2ba1.blend) | Tobin | **[10.0/10 (r02)](audit/hillel_36d2ba1/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hillel_36d2ba1/) |
-| 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | Remaining |
+| 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | [5.6/10 ext · 1.9/10 int (r01)](audit/kappa_delta/second_pass/review_r01/result.json) |
 | 63 | [Telecommunications Building (TEL)](modular/buildings/telecommunications_building_tel_8dfaccf.blend) | Tobin | **[10.0/10 (r02)](audit/telecommunications_building_tel_8dfaccf/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/telecommunications_building_tel_8dfaccf/) |
-| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | Remaining |
+| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | [5.15/10 ext · 3.3/10 int (r02)](audit/massing_house_301841249_f827941/second_pass/review_r02/result.json) |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | **[10.0/10 (r03)](audit/hansen_life_sciences/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hansen_life_sciences/) |
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | Remaining |
 | 67 | [Hawkins Hall](modular/buildings/hawkins_hall_282335f.blend) | Tobin | **[10.0/10 (r02)](audit/hawkins_hall_282335f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/hawkins_hall_282335f/) |
@@ -249,7 +249,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | **[10.0/10 (r02)](audit/northwest_chiller_plant/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/northwest_chiller_plant/) |
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | **[10.0/10 (r02)](audit/convergence_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/convergence_center/) |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841603_654031c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841603_654031c/) |
-| 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | Remaining |
+| 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | [3.8/10 ext · 2.0/10 int (candidate r01)](audit/alpha_epsilon_pi/second_pass/review_r01/result.json) |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/) |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | **[10.0/10 (r02)](audit/gamma_phi_beta/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/gamma_phi_beta/) |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
@@ -284,7 +284,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-11 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
+**Last updated:** 2026-12-12 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
