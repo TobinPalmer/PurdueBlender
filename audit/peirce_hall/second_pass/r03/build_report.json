@@ -1,0 +1,1243 @@
+{
+ "revision": "r03",
+ "base": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\peirce_hall.blend",
+ "base_sha256": "86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c",
+ "deleted": 0,
+ "created": [
+  {
+   "name": "Peirce2 wall N",
+   "verts": 932,
+   "faces": 843,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings N",
+   "verts": 3118,
+   "faces": 2469,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 door dark",
+    "Peirce2 limestone",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce3 service door trim",
+    "Peirce2 metal grey"
+   ]
+  },
+  {
+   "name": "Peirce2 wall E",
+   "verts": 308,
+   "faces": 281,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings E",
+   "verts": 2436,
+   "faces": 1940,
+   "materials": [
+    "Peirce3 service door trim",
+    "Peirce2 door dark",
+    "Peirce2 metal grey",
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 limestone",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall NotchN",
+   "verts": 248,
+   "faces": 216,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings NotchN",
+   "verts": 1352,
+   "faces": 1072,
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingE",
+   "verts": 96,
+   "faces": 82,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingE",
+   "verts": 816,
+   "faces": 646,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingS",
+   "verts": 32,
+   "faces": 20,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingS",
+   "verts": 36,
+   "faces": 30,
+   "materials": [
+    "Peirce3 service door trim",
+    "Peirce2 metal grey"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingW",
+   "verts": 32,
+   "faces": 20,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingW",
+   "verts": 20,
+   "faces": 18,
+   "materials": [
+    "Peirce3 service door trim"
+   ]
+  },
+  {
+   "name": "Peirce2 wall ProjS",
+   "verts": 8,
+   "faces": 2,
+   "materials": [
+    "Peirce2 pale panel",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 wall ProjW",
+   "verts": 8,
+   "faces": 2,
+   "materials": [
+    "Peirce2 pale panel",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 wall MainS",
+   "verts": 108,
+   "faces": 88,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings MainS",
+   "verts": 396,
+   "faces": 316,
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall W",
+   "verts": 408,
+   "faces": 376,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings W",
+   "verts": 2178,
+   "faces": 1711,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 pale base band (P1)",
+   "verts": 224,
+   "faces": 216,
+   "materials": [
+    "Peirce2 pale base"
+   ]
+  },
+  {
+   "name": "Peirce2 limestone coping (LiDAR top 11.40)",
+   "verts": 32,
+   "faces": 32,
+   "materials": [
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 projection low coping (LiDAR 11.0)",
+   "verts": 14,
+   "faces": 9,
+   "materials": [
+    "Peirce3 dark cap flashing"
+   ]
+  },
+  {
+   "name": "Peirce2 roof slab and membrane (LiDAR 10.81)",
+   "verts": 24,
+   "faces": 8,
+   "materials": [
+    "Peirce2 roof membrane",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 roof units (LiDAR heights, 2018 and 2023 ortho positions)",
+   "verts": 286,
+   "faces": 186,
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 unit light grey",
+    "Peirce2 window frame white"
+   ]
+  },
+  {
+   "name": "Peirce2 low service enclosure (LiDAR 3.1 m)",
+   "verts": 73,
+   "faces": 50,
+   "materials": [
+    "Peirce2 roof membrane",
+    "Peirce2 enclosure dark",
+    "Peirce2 metal grey",
+    "Peirce2 pale base",
+    "Peirce2 brick",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 low enclosure louvre screen (P1)",
+   "verts": 146,
+   "faces": 57,
+   "materials": [
+    "Peirce2 louvre grey",
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "Peirce2 black steel fence and gate (P1)",
+   "verts": 56,
+   "faces": 38,
+   "materials": [
+    "Peirce2 steel black"
+   ]
+  },
+  {
+   "name": "Peirce2 notch low element (LiDAR 0.85-0.9 m)",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "Peirce3 shaft cladding vertical joints",
+   "verts": 48,
+   "faces": 36,
+   "materials": [
+    "Peirce3 shaft panel joints"
+   ]
+  },
+  {
+   "name": "Peirce3 East exit rail and wall utilities",
+   "verts": 128,
+   "faces": 76,
+   "materials": [
+    "Peirce2 steel black",
+    "Peirce3 fire connection red",
+    "Peirce2 door dark"
+   ]
+  },
+  {
+   "name": "F1 structural floor",
+   "verts": 34,
+   "faces": 43,
+   "materials": [
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "F1 finished floor",
+   "verts": 70,
+   "faces": 103,
+   "materials": [
+    "Peirce3 cream vinyl composition tile",
+    "Peirce3 grey taupe vinyl"
+   ]
+  },
+  {
+   "name": "F1 2x4 suspended acoustic ceiling",
+   "verts": 186,
+   "faces": 298,
+   "materials": [
+    "Peirce3 acoustic tile"
+   ]
+  },
+  {
+   "name": "F2 structural floor",
+   "verts": 148,
+   "faces": 231,
+   "materials": [
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "F2 finished floor",
+   "verts": 216,
+   "faces": 348,
+   "materials": [
+    "Peirce3 cream vinyl composition tile",
+    "Peirce3 classroom charcoal loop"
+   ]
+  },
+  {
+   "name": "F2 2x4 suspended acoustic ceiling",
+   "verts": 148,
+   "faces": 231,
+   "materials": [
+    "Peirce3 acoustic tile"
+   ]
+  },
+  {
+   "name": "F3 structural floor",
+   "verts": 148,
+   "faces": 231,
+   "materials": [
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "F3 finished floor",
+   "verts": 148,
+   "faces": 231,
+   "materials": [
+    "Peirce3 warm loop carpet"
+   ]
+  },
+  {
+   "name": "F3 2x4 suspended acoustic ceiling",
+   "verts": 20,
+   "faces": 21,
+   "materials": [
+    "Peirce3 acoustic tile"
+   ]
+  },
+  {
+   "name": "F1 CAD partitions and door casings",
+   "verts": 4804,
+   "faces": 3940,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 honey oak",
+    "Peirce3 brushed steel",
+    "Peirce3 espresso vinyl cove"
+   ]
+  },
+  {
+   "name": "F2 wall and room group layout",
+   "verts": 2186,
+   "faces": 1809,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 honey oak",
+    "Peirce3 brushed steel",
+    "Peirce3 espresso vinyl cove"
+   ]
+  },
+  {
+   "name": "F3 wall and room group layout",
+   "verts": 2290,
+   "faces": 1893,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 honey oak",
+    "Peirce3 brushed steel",
+    "Peirce3 taupe vinyl cove",
+    "Peirce3 frosted door vision panel"
+   ]
+  },
+  {
+   "name": "F1 luminaires and corridor fixtures",
+   "verts": 432,
+   "faces": 324,
+   "materials": [
+    "Peirce3 brushed steel",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "F2 luminaires and corridor fixtures",
+   "verts": 432,
+   "faces": 324,
+   "materials": [
+    "Peirce3 brushed steel",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "F3 luminaires and corridor fixtures",
+   "verts": 432,
+   "faces": 324,
+   "materials": [
+    "Peirce3 brushed steel",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "F1 central stair enclosure and elevator 169",
+   "verts": 1168,
+   "faces": 832,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 espresso vinyl cove",
+    "Peirce3 brushed steel",
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "F2 central stair enclosure and elevator 169",
+   "verts": 1440,
+   "faces": 1024,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 espresso vinyl cove",
+    "Peirce3 brushed steel",
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "F3 central stair enclosure and elevator 169",
+   "verts": 208,
+   "faces": 168,
+   "materials": [
+    "Peirce3 warm painted plaster",
+    "Peirce3 brown hollow metal",
+    "Peirce3 espresso vinyl cove",
+    "Peirce3 brushed steel"
+   ]
+  },
+  {
+   "name": "PRCE 171 | waiting room photographed furnishings",
+   "verts": 1256,
+   "faces": 886,
+   "materials": [
+    "Peirce3 honey oak",
+    "Peirce3 painted pipe insulation",
+    "Peirce3 brown hollow metal",
+    "Peirce3 red enamel",
+    "Peirce3 brushed steel",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "PRCE 277 | 55 tablet-arm seats and teaching equipment",
+   "verts": 4560,
+   "faces": 3420,
+   "materials": [
+    "Peirce3 blue-grey chair",
+    "Peirce3 brown hollow metal",
+    "Peirce3 honey oak",
+    "Peirce3 brushed steel",
+    "Peirce3 porcelain board",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "PRCE 250 | F2 departmental electronics benches",
+   "verts": 312,
+   "faces": 234,
+   "materials": [
+    "Peirce3 classroom charcoal loop",
+    "Peirce3 brown hollow metal",
+    "Peirce3 blue-grey chair"
+   ]
+  },
+  {
+   "name": "F3 copy centre, offices and break lounge",
+   "verts": 1664,
+   "faces": 1248,
+   "materials": [
+    "Peirce3 honey oak",
+    "Peirce3 brown hollow metal",
+    "Peirce3 blue-grey chair",
+    "Peirce3 brushed steel",
+    "Peirce3 porcelain board",
+    "Peirce3 red enamel",
+    "Peirce3 diffuser 4000 K"
+   ]
+  },
+  {
+   "name": "Lounge south wall abstract mural",
+   "verts": 146,
+   "faces": 30,
+   "materials": [
+    "Lounge south wall abstract mural pigment 0",
+    "Lounge south wall abstract mural pigment 1",
+    "Lounge south wall abstract mural pigment 2",
+    "Lounge south wall abstract mural pigment 3",
+    "Lounge south wall abstract mural pigment 4"
+   ]
+  },
+  {
+   "name": "Lounge north wall abstract mural",
+   "verts": 146,
+   "faces": 30,
+   "materials": [
+    "Lounge north wall abstract mural pigment 0",
+    "Lounge north wall abstract mural pigment 1",
+    "Lounge north wall abstract mural pigment 2",
+    "Lounge north wall abstract mural pigment 3",
+    "Lounge north wall abstract mural pigment 4"
+   ]
+  }
+ ],
+ "interior_hidden": [],
+ "interior_moved": [],
+ "interior_reshaped": [],
+ "notes": [],
+ "interior_levels": [
+  {
+   "floor": 1,
+   "floor_top_m": 0.08,
+   "ceiling_m": 2.85,
+   "basis": "2026 public CAD"
+  },
+  {
+   "floor": 2,
+   "floor_top_m": 3.3,
+   "ceiling_m": 6.95,
+   "basis": "documented program / inferred plan"
+  },
+  {
+   "floor": 3,
+   "floor_top_m": 7.8,
+   "ceiling_m": 10.28,
+   "basis": "documented program / inferred plan"
+  }
+ ],
+ "classroom_277_seats": 55,
+ "ground_cad_partitions": 60,
+ "interior_layout_assumptions": [
+  "Upper room boundaries, partition and furnishings inferred where unpublished",
+  "PRCE 171 photographic layout reconstructed in interior core; location approximate",
+  "Opposing mural surfaces depict original abstract placeholders",
+  "The first floor is grade-shifted to 0.08 m above local asset zero",
+  "South upper-floor stair configuration is interpretive"
+ ],
+ "external_images_before_purge": [],
+ "mesh_objects_without_material": [],
+ "exterior_bbox": [
+  -19.755,
+  19.69,
+  -12.75,
+  12.77,
+  0.0,
+  12.84
+ ],
+ "root_matrix_identity": true,
+ "counts": {
+  "objects_total": 149,
+  "interior_objects": 119,
+  "interior_hidden": 0,
+  "exterior_objects": 29,
+  "openings": {
+   "N": 33,
+   "E": 19,
+   "NotchN": 14,
+   "WingE": 6,
+   "WingS": 1,
+   "WingW": 1,
+   "ProjS": 0,
+   "ProjW": 0,
+   "MainS": 6,
+   "W": 27
+  }
+ },
+ "schedule": [
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "dh_g_louvre",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "N",
+   "a": -16.12,
+   "kind": "door",
+   "source": "PS-SIGN; OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -16.12,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -16.12,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -14.64,
+   "kind": "dh_g",
+   "source": "PS-SIGN; OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -14.64,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -14.64,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -13.18,
+   "kind": "dh_g",
+   "source": "PS-SIGN; OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -13.18,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -13.18,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -9.46,
+   "kind": "dh_g",
+   "source": "OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -9.46,
+   "kind": "blind",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": -9.46,
+   "kind": "dh_t",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": -7.83,
+   "kind": "dh_g",
+   "source": "OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -7.83,
+   "kind": "blind",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": -7.83,
+   "kind": "dh_t",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": -6.22,
+   "kind": "dh_g",
+   "source": "OEP-PLAN-2026"
+  },
+  {
+   "face": "N",
+   "a": -6.22,
+   "kind": "blind",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": -6.22,
+   "kind": "dh_t",
+   "source": "estimate above CAD bay"
+  },
+  {
+   "face": "N",
+   "a": 7.96,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 7.96,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 9.5,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 9.5,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 11.04,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 11.04,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 13.76,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 13.76,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 15.3,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 15.3,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 16.84,
+   "kind": "dh_m",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": 16.84,
+   "kind": "dh_t",
+   "source": "SC-SV; EARCH-2621"
+  },
+  {
+   "face": "N",
+   "a": -2.27,
+   "kind": "link1",
+   "source": "OEP-PLAN-2026; OEP-CONN-2026"
+  },
+  {
+   "face": "N",
+   "a": -2.27,
+   "kind": "link2",
+   "source": "OEP-PLAN-2026; OEP-CONN-2026"
+  },
+  {
+   "face": "N",
+   "a": -2.27,
+   "kind": "link3",
+   "source": "OEP-PLAN-2026; OEP-CONN-2026"
+  },
+  {
+   "face": "WingS",
+   "a": -2.27,
+   "kind": "link1",
+   "source": "OEP-PLAN-2026; CL50-OEP"
+  },
+  {
+   "face": "WingW",
+   "a": -9.15,
+   "kind": "mechanical_link",
+   "source": "OEP-PLAN-2026"
+  },
+  {
+   "face": "E",
+   "a": 8.705,
+   "kind": "east_exit",
+   "source": "OEP-PLAN-2026; SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 7.16,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 7.16,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 8.7,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 8.7,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 10.24,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 10.24,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 1.66,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 1.66,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 3.2,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 3.2,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 4.74,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": 4.74,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -3.89,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -3.89,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -2.35,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -2.35,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -0.81,
+   "kind": "dh_m",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "E",
+   "a": -0.81,
+   "kind": "dh_t",
+   "source": "SC-SV; ORTHO-2013; EARCH-2621"
+  },
+  {
+   "face": "NotchN",
+   "a": 5.39,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 5.39,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 6.93,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 6.93,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 8.47,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 8.47,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 10.01,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 10.01,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 13.93,
+   "kind": "dh_m",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 13.93,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 15.47,
+   "kind": "dh_m",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 15.47,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 17.01,
+   "kind": "dh_m",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "NotchN",
+   "a": 17.01,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "WingE",
+   "a": -7.75,
+   "kind": "dh_m",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "WingE",
+   "a": -7.75,
+   "kind": "dh_t",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "WingE",
+   "a": -9.3,
+   "kind": "dh_m",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "WingE",
+   "a": -9.3,
+   "kind": "dh_t",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "WingE",
+   "a": -10.85,
+   "kind": "dh_m",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "WingE",
+   "a": -10.85,
+   "kind": "dh_t",
+   "source": "ORTHO-2013"
+  },
+  {
+   "face": "MainS",
+   "a": -16.44,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "MainS",
+   "a": -16.44,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "MainS",
+   "a": -14.84,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "MainS",
+   "a": -14.84,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "MainS",
+   "a": -13.23,
+   "kind": "blind",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  },
+  {
+   "face": "MainS",
+   "a": -13.23,
+   "kind": "dh_t",
+   "source": "EARCH-2617/2618; ORTHO-2023"
+  }
+ ],
+ "out": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\peirce_next\\peirce_hall.blend",
+ "out_sha256": "a63d677a54d4926d443a37b1379286f8ea96e2b31e149e35bee90691afd58abe",
+ "out_bytes": 757445
+}
