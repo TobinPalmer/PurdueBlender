@@ -1,0 +1,2037 @@
+[
+  {
+    "name": "L1 south east wing segment 1",
+    "center": [
+      17.455,
+      28.895000000000003
+    ],
+    "floor": 0.05,
+    "width": 4.810000000000006,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L1 south east wing segment 2",
+    "center": [
+      17.455,
+      33.972500000000004
+    ],
+    "floor": 0.05,
+    "width": 5.344999999999999,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L1 south east wing segment 3",
+    "center": [
+      17.455,
+      38.6075
+    ],
+    "floor": 0.05,
+    "width": 3.924999999999997,
+    "depth": 7.249999999999998,
+    "type": "double"
+  },
+  {
+    "name": "L1 middle west wing segment 1",
+    "center": [
+      17.634999999999998,
+      46.1725
+    ],
+    "floor": 0.05,
+    "width": 4.105000000000004,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle west wing segment 2",
+    "center": [
+      17.634999999999998,
+      50.832499999999996
+    ],
+    "floor": 0.05,
+    "width": 5.214999999999996,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle west wing segment 3",
+    "center": [
+      17.634999999999998,
+      56.4525
+    ],
+    "floor": 0.05,
+    "width": 6.025000000000006,
+    "depth": 6.309999999999999,
+    "type": "double"
+  },
+  {
+    "name": "L1 middle west wing segment 4",
+    "center": [
+      17.634999999999998,
+      62.5275
+    ],
+    "floor": 0.05,
+    "width": 6.125,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle west wing segment 5",
+    "center": [
+      17.634999999999998,
+      68.465
+    ],
+    "floor": 0.05,
+    "width": 5.75,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle west wing segment 6",
+    "center": [
+      17.634999999999998,
+      73.98
+    ],
+    "floor": 0.05,
+    "width": 5.280000000000001,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle east wing segment 1",
+    "center": [
+      26.6,
+      50.504999999999995
+    ],
+    "floor": 0.05,
+    "width": 6.270000000000003,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle east wing segment 2",
+    "center": [
+      26.6,
+      56.67
+    ],
+    "floor": 0.05,
+    "width": 6.060000000000002,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle east wing segment 3",
+    "center": [
+      26.6,
+      62.722500000000004
+    ],
+    "floor": 0.05,
+    "width": 6.045000000000002,
+    "depth": 7.52,
+    "type": "double"
+  },
+  {
+    "name": "L1 middle east wing segment 4",
+    "center": [
+      26.6,
+      68.62
+    ],
+    "floor": 0.05,
+    "width": 5.75,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 middle east wing segment 5",
+    "center": [
+      26.6,
+      74.1275
+    ],
+    "floor": 0.05,
+    "width": 5.265000000000001,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 1",
+    "center": [
+      3.04,
+      81.2075
+    ],
+    "floor": 0.05,
+    "width": 3.7949999999999875,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 2",
+    "center": [
+      3.04,
+      84.585
+    ],
+    "floor": 0.05,
+    "width": 2.960000000000008,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 3",
+    "center": [
+      3.04,
+      87.8675
+    ],
+    "floor": 0.05,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block west outer segment 4",
+    "center": [
+      3.04,
+      91.47749999999999
+    ],
+    "floor": 0.05,
+    "width": 3.614999999999995,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 5",
+    "center": [
+      3.04,
+      95.08500000000001
+    ],
+    "floor": 0.05,
+    "width": 3.6000000000000085,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 6",
+    "center": [
+      3.04,
+      98.6875
+    ],
+    "floor": 0.05,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 7",
+    "center": [
+      3.04,
+      102.51750000000001
+    ],
+    "floor": 0.05,
+    "width": 4.054999999999993,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block west outer segment 8",
+    "center": [
+      3.04,
+      107.36000000000001
+    ],
+    "floor": 0.05,
+    "width": 5.63000000000001,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west outer segment 9",
+    "center": [
+      3.04,
+      111.95750000000001
+    ],
+    "floor": 0.05,
+    "width": 3.5649999999999835,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west courtyard segment 1",
+    "center": [
+      11.425,
+      84.54499999999999
+    ],
+    "floor": 0.05,
+    "width": 3.049999999999997,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west courtyard segment 2",
+    "center": [
+      11.425,
+      87.88499999999999
+    ],
+    "floor": 0.05,
+    "width": 3.6300000000000097,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west courtyard segment 3",
+    "center": [
+      11.425,
+      91.5025
+    ],
+    "floor": 0.05,
+    "width": 3.605000000000004,
+    "depth": 7.250000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block west courtyard segment 4",
+    "center": [
+      11.425,
+      95.11500000000001
+    ],
+    "floor": 0.05,
+    "width": 3.6199999999999903,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west courtyard segment 5",
+    "center": [
+      11.425,
+      98.73249999999999
+    ],
+    "floor": 0.05,
+    "width": 3.614999999999995,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block west courtyard segment 6",
+    "center": [
+      11.425,
+      102.155
+    ],
+    "floor": 0.05,
+    "width": 3.230000000000004,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 1",
+    "center": [
+      8.915,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 3.5699999999999994,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 2",
+    "center": [
+      12.2875,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 3.1750000000000007,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 3",
+    "center": [
+      15.24,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block north facing segment 4",
+    "center": [
+      17.97,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 5",
+    "center": [
+      20.9025,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 3.134999999999998,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 6",
+    "center": [
+      24.8375,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 4.734999999999999,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block north facing segment 7",
+    "center": [
+      29.5925,
+      115.94
+    ],
+    "floor": 0.05,
+    "width": 4.775000000000002,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block courtyard south segment 1",
+    "center": [
+      16.5825,
+      107.595
+    ],
+    "floor": 0.05,
+    "width": 1.9250000000000025,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block courtyard south segment 2",
+    "center": [
+      19.5725,
+      107.595
+    ],
+    "floor": 0.05,
+    "width": 4.055,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L1 north block courtyard south segment 3",
+    "center": [
+      24.4225,
+      107.595
+    ],
+    "floor": 0.05,
+    "width": 5.644999999999996,
+    "depth": 6.810000000000002,
+    "type": "double"
+  },
+  {
+    "name": "L1 north block courtyard south segment 4",
+    "center": [
+      29.717499999999998,
+      107.595
+    ],
+    "floor": 0.05,
+    "width": 4.945,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L2 south west wing segment 1",
+    "center": [
+      8.64,
+      22.65
+    ],
+    "floor": 3.65,
+    "width": 4.599999999999998,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 south west wing segment 2",
+    "center": [
+      8.64,
+      28.012500000000003
+    ],
+    "floor": 3.65,
+    "width": 6.1250000000000036,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 south west wing segment 3",
+    "center": [
+      8.64,
+      33.7525
+    ],
+    "floor": 3.65,
+    "width": 5.354999999999997,
+    "depth": 6.279999999999999,
+    "type": "double"
+  },
+  {
+    "name": "L2 south west wing segment 4",
+    "center": [
+      8.64,
+      38.89
+    ],
+    "floor": 3.65,
+    "width": 4.920000000000002,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 south east wing segment 1",
+    "center": [
+      17.455,
+      22.7875
+    ],
+    "floor": 3.65,
+    "width": 4.875,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L2 south east wing segment 2",
+    "center": [
+      17.455,
+      28.262500000000003
+    ],
+    "floor": 3.65,
+    "width": 6.075000000000003,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L2 south east wing segment 3",
+    "center": [
+      17.455,
+      33.972500000000004
+    ],
+    "floor": 3.65,
+    "width": 5.344999999999999,
+    "depth": 7.249999999999998,
+    "type": "double"
+  },
+  {
+    "name": "L2 south east wing segment 4",
+    "center": [
+      17.455,
+      38.6075
+    ],
+    "floor": 3.65,
+    "width": 3.924999999999997,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle west wing segment 1",
+    "center": [
+      17.634999999999998,
+      46.1725
+    ],
+    "floor": 3.65,
+    "width": 4.105000000000004,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle west wing segment 2",
+    "center": [
+      17.634999999999998,
+      50.832499999999996
+    ],
+    "floor": 3.65,
+    "width": 5.214999999999996,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle west wing segment 3",
+    "center": [
+      17.634999999999998,
+      56.4525
+    ],
+    "floor": 3.65,
+    "width": 6.025000000000006,
+    "depth": 6.309999999999999,
+    "type": "double"
+  },
+  {
+    "name": "L2 middle west wing segment 4",
+    "center": [
+      17.634999999999998,
+      62.5275
+    ],
+    "floor": 3.65,
+    "width": 6.125,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle west wing segment 5",
+    "center": [
+      17.634999999999998,
+      68.465
+    ],
+    "floor": 3.65,
+    "width": 5.75,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle west wing segment 6",
+    "center": [
+      17.634999999999998,
+      73.98
+    ],
+    "floor": 3.65,
+    "width": 5.280000000000001,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle east wing segment 1",
+    "center": [
+      26.6,
+      50.504999999999995
+    ],
+    "floor": 3.65,
+    "width": 6.270000000000003,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle east wing segment 2",
+    "center": [
+      26.6,
+      56.67
+    ],
+    "floor": 3.65,
+    "width": 6.060000000000002,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle east wing segment 3",
+    "center": [
+      26.6,
+      62.722500000000004
+    ],
+    "floor": 3.65,
+    "width": 6.045000000000002,
+    "depth": 7.52,
+    "type": "double"
+  },
+  {
+    "name": "L2 middle east wing segment 4",
+    "center": [
+      26.6,
+      68.62
+    ],
+    "floor": 3.65,
+    "width": 5.75,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 middle east wing segment 5",
+    "center": [
+      26.6,
+      74.1275
+    ],
+    "floor": 3.65,
+    "width": 5.265000000000001,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 1",
+    "center": [
+      3.04,
+      81.2075
+    ],
+    "floor": 3.65,
+    "width": 3.7949999999999875,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 2",
+    "center": [
+      3.04,
+      84.585
+    ],
+    "floor": 3.65,
+    "width": 2.960000000000008,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 3",
+    "center": [
+      3.04,
+      87.8675
+    ],
+    "floor": 3.65,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block west outer segment 4",
+    "center": [
+      3.04,
+      91.47749999999999
+    ],
+    "floor": 3.65,
+    "width": 3.614999999999995,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 5",
+    "center": [
+      3.04,
+      95.08500000000001
+    ],
+    "floor": 3.65,
+    "width": 3.6000000000000085,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 6",
+    "center": [
+      3.04,
+      98.6875
+    ],
+    "floor": 3.65,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 7",
+    "center": [
+      3.04,
+      102.51750000000001
+    ],
+    "floor": 3.65,
+    "width": 4.054999999999993,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block west outer segment 8",
+    "center": [
+      3.04,
+      107.36000000000001
+    ],
+    "floor": 3.65,
+    "width": 5.63000000000001,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west outer segment 9",
+    "center": [
+      3.04,
+      111.95750000000001
+    ],
+    "floor": 3.65,
+    "width": 3.5649999999999835,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west courtyard segment 1",
+    "center": [
+      11.425,
+      84.54499999999999
+    ],
+    "floor": 3.65,
+    "width": 3.049999999999997,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west courtyard segment 2",
+    "center": [
+      11.425,
+      87.88499999999999
+    ],
+    "floor": 3.65,
+    "width": 3.6300000000000097,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west courtyard segment 3",
+    "center": [
+      11.425,
+      91.5025
+    ],
+    "floor": 3.65,
+    "width": 3.605000000000004,
+    "depth": 7.250000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block west courtyard segment 4",
+    "center": [
+      11.425,
+      95.11500000000001
+    ],
+    "floor": 3.65,
+    "width": 3.6199999999999903,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west courtyard segment 5",
+    "center": [
+      11.425,
+      98.73249999999999
+    ],
+    "floor": 3.65,
+    "width": 3.614999999999995,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block west courtyard segment 6",
+    "center": [
+      11.425,
+      102.155
+    ],
+    "floor": 3.65,
+    "width": 3.230000000000004,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 1",
+    "center": [
+      8.915,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 3.5699999999999994,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 2",
+    "center": [
+      12.2875,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 3.1750000000000007,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 3",
+    "center": [
+      15.24,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block north facing segment 4",
+    "center": [
+      17.97,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 5",
+    "center": [
+      20.9025,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 3.134999999999998,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 6",
+    "center": [
+      24.8375,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 4.734999999999999,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block north facing segment 7",
+    "center": [
+      29.5925,
+      115.94
+    ],
+    "floor": 3.65,
+    "width": 4.775000000000002,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block courtyard south segment 1",
+    "center": [
+      16.5825,
+      107.595
+    ],
+    "floor": 3.65,
+    "width": 1.9250000000000025,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block courtyard south segment 2",
+    "center": [
+      19.5725,
+      107.595
+    ],
+    "floor": 3.65,
+    "width": 4.055,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L2 north block courtyard south segment 3",
+    "center": [
+      24.4225,
+      107.595
+    ],
+    "floor": 3.65,
+    "width": 5.644999999999996,
+    "depth": 6.810000000000002,
+    "type": "double"
+  },
+  {
+    "name": "L2 north block courtyard south segment 4",
+    "center": [
+      29.717499999999998,
+      107.595
+    ],
+    "floor": 3.65,
+    "width": 4.945,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L3 south west wing segment 1",
+    "center": [
+      8.64,
+      11.0525
+    ],
+    "floor": 6.85,
+    "width": 3.745000000000001,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 south west wing segment 2",
+    "center": [
+      8.64,
+      15.8075
+    ],
+    "floor": 6.85,
+    "width": 5.764999999999997,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 south west wing segment 3",
+    "center": [
+      8.64,
+      21.82
+    ],
+    "floor": 6.85,
+    "width": 6.260000000000002,
+    "depth": 6.279999999999999,
+    "type": "double"
+  },
+  {
+    "name": "L3 south west wing segment 4",
+    "center": [
+      8.64,
+      28.012500000000003
+    ],
+    "floor": 6.85,
+    "width": 6.1250000000000036,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 south west wing segment 5",
+    "center": [
+      8.64,
+      33.7525
+    ],
+    "floor": 6.85,
+    "width": 5.354999999999997,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 south west wing segment 6",
+    "center": [
+      8.64,
+      38.89
+    ],
+    "floor": 6.85,
+    "width": 4.920000000000002,
+    "depth": 6.279999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 south east wing segment 1",
+    "center": [
+      17.455,
+      14.087500000000002
+    ],
+    "floor": 6.85,
+    "width": 9.735000000000001,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L3 south east wing segment 2",
+    "center": [
+      17.455,
+      22.090000000000003
+    ],
+    "floor": 6.85,
+    "width": 6.27,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L3 south east wing segment 3",
+    "center": [
+      17.455,
+      28.262500000000003
+    ],
+    "floor": 6.85,
+    "width": 6.075000000000003,
+    "depth": 7.249999999999998,
+    "type": "double"
+  },
+  {
+    "name": "L3 south east wing segment 4",
+    "center": [
+      17.455,
+      33.972500000000004
+    ],
+    "floor": 6.85,
+    "width": 5.344999999999999,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L3 south east wing segment 5",
+    "center": [
+      17.455,
+      38.6075
+    ],
+    "floor": 6.85,
+    "width": 3.924999999999997,
+    "depth": 7.249999999999998,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle west wing segment 1",
+    "center": [
+      17.634999999999998,
+      46.1725
+    ],
+    "floor": 6.85,
+    "width": 4.105000000000004,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle west wing segment 2",
+    "center": [
+      17.634999999999998,
+      50.832499999999996
+    ],
+    "floor": 6.85,
+    "width": 5.214999999999996,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle west wing segment 3",
+    "center": [
+      17.634999999999998,
+      56.4525
+    ],
+    "floor": 6.85,
+    "width": 6.025000000000006,
+    "depth": 6.309999999999999,
+    "type": "double"
+  },
+  {
+    "name": "L3 middle west wing segment 4",
+    "center": [
+      17.634999999999998,
+      62.5275
+    ],
+    "floor": 6.85,
+    "width": 6.125,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle west wing segment 5",
+    "center": [
+      17.634999999999998,
+      68.465
+    ],
+    "floor": 6.85,
+    "width": 5.75,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle west wing segment 6",
+    "center": [
+      17.634999999999998,
+      73.98
+    ],
+    "floor": 6.85,
+    "width": 5.280000000000001,
+    "depth": 6.309999999999999,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle east wing segment 1",
+    "center": [
+      26.6,
+      50.504999999999995
+    ],
+    "floor": 6.85,
+    "width": 6.270000000000003,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle east wing segment 2",
+    "center": [
+      26.6,
+      56.67
+    ],
+    "floor": 6.85,
+    "width": 6.060000000000002,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle east wing segment 3",
+    "center": [
+      26.6,
+      62.722500000000004
+    ],
+    "floor": 6.85,
+    "width": 6.045000000000002,
+    "depth": 7.52,
+    "type": "double"
+  },
+  {
+    "name": "L3 middle east wing segment 4",
+    "center": [
+      26.6,
+      68.62
+    ],
+    "floor": 6.85,
+    "width": 5.75,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 middle east wing segment 5",
+    "center": [
+      26.6,
+      74.1275
+    ],
+    "floor": 6.85,
+    "width": 5.265000000000001,
+    "depth": 7.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 1",
+    "center": [
+      3.04,
+      81.2075
+    ],
+    "floor": 6.85,
+    "width": 3.7949999999999875,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 2",
+    "center": [
+      3.04,
+      84.585
+    ],
+    "floor": 6.85,
+    "width": 2.960000000000008,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 3",
+    "center": [
+      3.04,
+      87.8675
+    ],
+    "floor": 6.85,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block west outer segment 4",
+    "center": [
+      3.04,
+      91.47749999999999
+    ],
+    "floor": 6.85,
+    "width": 3.614999999999995,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 5",
+    "center": [
+      3.04,
+      95.08500000000001
+    ],
+    "floor": 6.85,
+    "width": 3.6000000000000085,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 6",
+    "center": [
+      3.04,
+      98.6875
+    ],
+    "floor": 6.85,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 7",
+    "center": [
+      3.04,
+      102.51750000000001
+    ],
+    "floor": 6.85,
+    "width": 4.054999999999993,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block west outer segment 8",
+    "center": [
+      3.04,
+      107.36000000000001
+    ],
+    "floor": 6.85,
+    "width": 5.63000000000001,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west outer segment 9",
+    "center": [
+      3.04,
+      111.95750000000001
+    ],
+    "floor": 6.85,
+    "width": 3.5649999999999835,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west courtyard segment 1",
+    "center": [
+      11.425,
+      84.54499999999999
+    ],
+    "floor": 6.85,
+    "width": 3.049999999999997,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west courtyard segment 2",
+    "center": [
+      11.425,
+      87.88499999999999
+    ],
+    "floor": 6.85,
+    "width": 3.6300000000000097,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west courtyard segment 3",
+    "center": [
+      11.425,
+      91.5025
+    ],
+    "floor": 6.85,
+    "width": 3.605000000000004,
+    "depth": 7.250000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block west courtyard segment 4",
+    "center": [
+      11.425,
+      95.11500000000001
+    ],
+    "floor": 6.85,
+    "width": 3.6199999999999903,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west courtyard segment 5",
+    "center": [
+      11.425,
+      98.73249999999999
+    ],
+    "floor": 6.85,
+    "width": 3.614999999999995,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block west courtyard segment 6",
+    "center": [
+      11.425,
+      102.155
+    ],
+    "floor": 6.85,
+    "width": 3.230000000000004,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 1",
+    "center": [
+      8.915,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 3.5699999999999994,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 2",
+    "center": [
+      12.2875,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 3.1750000000000007,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 3",
+    "center": [
+      15.24,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block north facing segment 4",
+    "center": [
+      17.97,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 5",
+    "center": [
+      20.9025,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 3.134999999999998,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 6",
+    "center": [
+      24.8375,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 4.734999999999999,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block north facing segment 7",
+    "center": [
+      29.5925,
+      115.94
+    ],
+    "floor": 6.85,
+    "width": 4.775000000000002,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block courtyard south segment 1",
+    "center": [
+      16.5825,
+      107.595
+    ],
+    "floor": 6.85,
+    "width": 1.9250000000000025,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block courtyard south segment 2",
+    "center": [
+      19.5725,
+      107.595
+    ],
+    "floor": 6.85,
+    "width": 4.055,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L3 north block courtyard south segment 3",
+    "center": [
+      24.4225,
+      107.595
+    ],
+    "floor": 6.85,
+    "width": 5.644999999999996,
+    "depth": 6.810000000000002,
+    "type": "double"
+  },
+  {
+    "name": "L3 north block courtyard south segment 4",
+    "center": [
+      29.717499999999998,
+      107.595
+    ],
+    "floor": 6.85,
+    "width": 4.945,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 1",
+    "center": [
+      3.04,
+      81.2075
+    ],
+    "floor": 9.95,
+    "width": 3.7949999999999875,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 2",
+    "center": [
+      3.04,
+      84.585
+    ],
+    "floor": 9.95,
+    "width": 2.960000000000008,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 3",
+    "center": [
+      3.04,
+      87.8675
+    ],
+    "floor": 9.95,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block west outer segment 4",
+    "center": [
+      3.04,
+      91.47749999999999
+    ],
+    "floor": 9.95,
+    "width": 3.614999999999995,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 5",
+    "center": [
+      3.04,
+      95.08500000000001
+    ],
+    "floor": 9.95,
+    "width": 3.6000000000000085,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 6",
+    "center": [
+      3.04,
+      98.6875
+    ],
+    "floor": 9.95,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 7",
+    "center": [
+      3.04,
+      102.51750000000001
+    ],
+    "floor": 9.95,
+    "width": 4.054999999999993,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block west outer segment 8",
+    "center": [
+      3.04,
+      107.36000000000001
+    ],
+    "floor": 9.95,
+    "width": 5.63000000000001,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west outer segment 9",
+    "center": [
+      3.04,
+      111.95750000000001
+    ],
+    "floor": 9.95,
+    "width": 3.5649999999999835,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west courtyard segment 1",
+    "center": [
+      11.425,
+      84.54499999999999
+    ],
+    "floor": 9.95,
+    "width": 3.049999999999997,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west courtyard segment 2",
+    "center": [
+      11.425,
+      87.88499999999999
+    ],
+    "floor": 9.95,
+    "width": 3.6300000000000097,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west courtyard segment 3",
+    "center": [
+      11.425,
+      91.5025
+    ],
+    "floor": 9.95,
+    "width": 3.605000000000004,
+    "depth": 7.250000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block west courtyard segment 4",
+    "center": [
+      11.425,
+      95.11500000000001
+    ],
+    "floor": 9.95,
+    "width": 3.6199999999999903,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west courtyard segment 5",
+    "center": [
+      11.425,
+      98.73249999999999
+    ],
+    "floor": 9.95,
+    "width": 3.614999999999995,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block west courtyard segment 6",
+    "center": [
+      11.425,
+      102.155
+    ],
+    "floor": 9.95,
+    "width": 3.230000000000004,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 1",
+    "center": [
+      8.915,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 3.5699999999999994,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 2",
+    "center": [
+      12.2875,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 3.1750000000000007,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 3",
+    "center": [
+      15.24,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block north facing segment 4",
+    "center": [
+      17.97,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 5",
+    "center": [
+      20.9025,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 3.134999999999998,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 6",
+    "center": [
+      24.8375,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 4.734999999999999,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block north facing segment 7",
+    "center": [
+      29.5925,
+      115.94
+    ],
+    "floor": 9.95,
+    "width": 4.775000000000002,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block courtyard south segment 1",
+    "center": [
+      16.5825,
+      107.595
+    ],
+    "floor": 9.95,
+    "width": 1.9250000000000025,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block courtyard south segment 2",
+    "center": [
+      19.5725,
+      107.595
+    ],
+    "floor": 9.95,
+    "width": 4.055,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L4 north block courtyard south segment 3",
+    "center": [
+      24.4225,
+      107.595
+    ],
+    "floor": 9.95,
+    "width": 5.644999999999996,
+    "depth": 6.810000000000002,
+    "type": "double"
+  },
+  {
+    "name": "L4 north block courtyard south segment 4",
+    "center": [
+      29.717499999999998,
+      107.595
+    ],
+    "floor": 9.95,
+    "width": 4.945,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 1",
+    "center": [
+      3.04,
+      81.2075
+    ],
+    "floor": 13.05,
+    "width": 3.7949999999999875,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 2",
+    "center": [
+      3.04,
+      84.585
+    ],
+    "floor": 13.05,
+    "width": 2.960000000000008,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 3",
+    "center": [
+      3.04,
+      87.8675
+    ],
+    "floor": 13.05,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block west outer segment 4",
+    "center": [
+      3.04,
+      91.47749999999999
+    ],
+    "floor": 13.05,
+    "width": 3.614999999999995,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 5",
+    "center": [
+      3.04,
+      95.08500000000001
+    ],
+    "floor": 13.05,
+    "width": 3.6000000000000085,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 6",
+    "center": [
+      3.04,
+      98.6875
+    ],
+    "floor": 13.05,
+    "width": 3.605000000000004,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 7",
+    "center": [
+      3.04,
+      102.51750000000001
+    ],
+    "floor": 13.05,
+    "width": 4.054999999999993,
+    "depth": 5.52,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block west outer segment 8",
+    "center": [
+      3.04,
+      107.36000000000001
+    ],
+    "floor": 13.05,
+    "width": 5.63000000000001,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west outer segment 9",
+    "center": [
+      3.04,
+      111.95750000000001
+    ],
+    "floor": 13.05,
+    "width": 3.5649999999999835,
+    "depth": 5.52,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west courtyard segment 1",
+    "center": [
+      11.425,
+      84.54499999999999
+    ],
+    "floor": 13.05,
+    "width": 3.049999999999997,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west courtyard segment 2",
+    "center": [
+      11.425,
+      87.88499999999999
+    ],
+    "floor": 13.05,
+    "width": 3.6300000000000097,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west courtyard segment 3",
+    "center": [
+      11.425,
+      91.5025
+    ],
+    "floor": 13.05,
+    "width": 3.605000000000004,
+    "depth": 7.250000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block west courtyard segment 4",
+    "center": [
+      11.425,
+      95.11500000000001
+    ],
+    "floor": 13.05,
+    "width": 3.6199999999999903,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west courtyard segment 5",
+    "center": [
+      11.425,
+      98.73249999999999
+    ],
+    "floor": 13.05,
+    "width": 3.614999999999995,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block west courtyard segment 6",
+    "center": [
+      11.425,
+      102.155
+    ],
+    "floor": 13.05,
+    "width": 3.230000000000004,
+    "depth": 7.250000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 1",
+    "center": [
+      8.915,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 3.5699999999999994,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 2",
+    "center": [
+      12.2875,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 3.1750000000000007,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 3",
+    "center": [
+      15.24,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block north facing segment 4",
+    "center": [
+      17.97,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 2.7300000000000004,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 5",
+    "center": [
+      20.9025,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 3.134999999999998,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 6",
+    "center": [
+      24.8375,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 4.734999999999999,
+    "depth": 6.280000000000001,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block north facing segment 7",
+    "center": [
+      29.5925,
+      115.94
+    ],
+    "floor": 13.05,
+    "width": 4.775000000000002,
+    "depth": 6.280000000000001,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block courtyard south segment 1",
+    "center": [
+      16.5825,
+      107.595
+    ],
+    "floor": 13.05,
+    "width": 1.9250000000000025,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block courtyard south segment 2",
+    "center": [
+      19.5725,
+      107.595
+    ],
+    "floor": 13.05,
+    "width": 4.055,
+    "depth": 6.810000000000002,
+    "type": "king"
+  },
+  {
+    "name": "L5 north block courtyard south segment 3",
+    "center": [
+      24.4225,
+      107.595
+    ],
+    "floor": 13.05,
+    "width": 5.644999999999996,
+    "depth": 6.810000000000002,
+    "type": "double"
+  },
+  {
+    "name": "L5 north block courtyard south segment 4",
+    "center": [
+      29.717499999999998,
+      107.595
+    ],
+    "floor": 13.05,
+    "width": 4.945,
+    "depth": 6.810000000000002,
+    "type": "king"
+  }
+]
