@@ -1,0 +1,125 @@
+{
+  "building_id": "massing_alpha_kappa_lambda_88dda6c",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend",
+  "asset_sha256": "cbd08bdf013d439d5008f296c52b97415c8d8994cc4627a57d764ff53da0656b",
+  "exterior_score": 6.6,
+  "interior_score": 5.0,
+  "score": 5.0,
+  "max_score": 10,
+  "target_score": 7.0,
+  "passed_7": false,
+  "accepted": false,
+  "criteria": [
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.6,
+      "sources": "A1 A2 D1",
+      "views": "hero_ne.png roof.png",
+      "deduction": "Recognizable three-volume mass and stepped decks; dimensions not certified."
+    },
+    {
+      "category": "exterior",
+      "maximum": 3,
+      "awarded": 2.0,
+      "sources": "P1 P2 H2 A1",
+      "views": "entrance.png east.png west.png",
+      "deduction": "White pickets and inscription improve r02, but entrance, chimney shoulder, monument and window details remain simplified."
+    },
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.2,
+      "sources": "P1 A2 D1",
+      "views": "south.png roof.png",
+      "deduction": "Cross-gable and white decks present; pitched roof is visibly glossy and lacks shingle detail."
+    },
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.2,
+      "sources": "P1 P2 H2",
+      "views": "entrance.png hero_se.png",
+      "deduction": "Brick bond now visible; CMU, glazing, trim and shingles remain schematic."
+    },
+    {
+      "category": "exterior",
+      "maximum": 1,
+      "awarded": 0.6,
+      "sources": "P1 H2 A1 A2",
+      "views": "north.png south.png",
+      "deduction": "Coverage includes all sides but north and west return lack reliable clear source views."
+    },
+    {
+      "category": "interior",
+      "maximum": 3,
+      "awarded": 1.6,
+      "sources": "I1 P3",
+      "views": "foyer.png",
+      "deduction": "Tall foyer and sidelights suggested, but the door, openings, trim and prominent slab edges differ from the image."
+    },
+    {
+      "category": "interior",
+      "maximum": 3,
+      "awarded": 1.6,
+      "sources": "I2",
+      "views": "reception.png",
+      "deduction": "Wainscot, furniture and ceiling grid are present, but finishes, walls and furnishing are crude; location inferred."
+    },
+    {
+      "category": "interior",
+      "maximum": 2,
+      "awarded": 0.9,
+      "sources": "I3 I4 I5 I6",
+      "views": "living.png cutaway.png",
+      "deduction": "Sofa grounding improved but living area is sparse, mostly bare brick and historic basement is absent."
+    },
+    {
+      "category": "interior",
+      "maximum": 2,
+      "awarded": 0.9,
+      "sources": "I3 interior_layout.md",
+      "views": "study.png cutaway.png",
+      "deduction": "Desks and partitions remain block-like; layout and circulation are inferred."
+    }
+  ],
+  "findings": [
+    "Refine entrance, white rails, sign, CMU and chimney shoulder against P1/P2.",
+    "Replace glossy roof appearance with rough shingle material; refine glazing and trim.",
+    "Develop foyer door, openings and trim and remove intrusive slab edges against I1.",
+    "Develop reception finishes and furnishings against I2; improve living and study furniture and circulation.",
+    "Seek reliable current basement and private-room evidence; retain inference labels."
+  ],
+  "evidence": [
+    "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/",
+    "research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/README.md",
+    "research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/interior_layout.md",
+    "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r02/review.md"
+  ],
+  "reviewed_views": [
+    "hero_se.png",
+    "hero_ne.png",
+    "east.png",
+    "west.png",
+    "north.png",
+    "south.png",
+    "entrance.png",
+    "roof.png",
+    "foyer.png",
+    "reception.png",
+    "living.png",
+    "study.png",
+    "cutaway.png"
+  ],
+  "uncertainties": [
+    "North elevation and west short return lack clear coverage; H2 and other interior sources are historical.",
+    "Private room plan, reception location, and current basement use are unverified.",
+    "Cameras are approximate with artificial lighting; no measured dimensional survey, portability, master or alignment verification."
+  ],
+  "gates": {
+    "hash_before_after_match": true,
+    "factory_startup_reopen": "Windows Blender 5.3.1",
+    "master_and_alignment": "not evaluated"
+  }
+}
