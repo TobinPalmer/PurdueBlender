@@ -1,0 +1,7 @@
+# R74 revision r02
+
+This revision starts from r01 SHA-256 `f1743ea3eb3fb9c5aa49da0673c4518719aa2b017252d6dcd6b372927cc237f1`, preserves its exported collection and world-coordinate frame, and adds white opaque spandrel stacks, a glazed courtyard exit, a south cross-gable, chimney shoulder, flagpole, procedural masonry and roof variation, and entry glazing and moulding. The reception has an inferred position, tile floor, oak wainscot, ceiling grid and chairs informed by I2. The foyer assembly is informed by I1; H2 informs the spandrels and chimney. The geometric and material details are approximations, not measured construction drawings.
+
+The private-room arrangements and reception location remain inferred. The basement and its historic kitchen/dining are not modeled: their actual configuration and present use remain unverified. Masonry is a subtle procedural variation, not a faithful brick bond. The foyer and circulation still need independent inspection for clashes; no score or acceptance is claimed. Historic photographs may differ from the present building. The render cameras are inspection views, not exact photographic matches.
+
+Reproduce using Windows Blender 5.3.1: open the exact r01 file named by the hash above and run `build.py`; it writes `candidate.blend` in this directory. Open that saved candidate and run `render.py` for the inspection views. It uses procedural materials and no external image paths. The separate reviewer should open and render the saved asset independently.
