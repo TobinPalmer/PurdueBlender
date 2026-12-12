@@ -1,0 +1,36 @@
+{
+  "sha256": "2d372e81219917dc7aa5b5954389b88ea844a727c99dcf6d4be460c7acfac583",
+  "blender": "5.3.0",
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Asset_life_science_plant_and_soils_laboratory"
+  ],
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_parent": null,
+  "objects": 32,
+  "strays": [],
+  "libraries": 0,
+  "cameras": 0,
+  "fonts": 0,
+  "image_count": 38,
+  "unpacked": [],
+  "absolute_image_paths": [],
+  "vertices": 437869,
+  "nonfinite": 0,
+  "bounds_min": [
+    -34.7849235534668,
+    -17.84659194946289,
+    -3.630000114440918
+  ],
+  "bounds_max": [
+    39.64484405517578,
+    17.869417190551758,
+    10.4399995803833
+  ]
+}
