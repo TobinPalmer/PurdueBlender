@@ -65,7 +65,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | **[10.0/10 (r04)](audit/brown_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/brown_laboratory_of_chemistry/) |
 | 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | [8.88/10 ext · 7.15/10 int (r04)](audit/psychological_sciences/second_pass/review_r04/result.json) |
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | **[10.0/10 (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/) |
-| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [8.73/10 ext · 7.41/10 int (r04)](audit/lawson_hall/second_pass/review_r04/result.json) |
+| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [8.73/10 ext · 8.25/10 int (r05)](audit/lawson_hall/second_pass/review_r05/result.json) |
 | 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | **[10.0/10 (r05)](audit/grissom_hall_01fd0e0/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/grissom_hall_01fd0e0/) |
 | 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.05/10 ext (r03)](audit/hicks_library/second_pass/review_r03/result.json) |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | **[10.0/10 (r05)](audit/schleman_hall_schm_ad4b05b/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/schleman_hall_schm_ad4b05b/) |
