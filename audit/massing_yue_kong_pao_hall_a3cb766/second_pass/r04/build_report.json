@@ -1,0 +1,39 @@
+{
+  "revision": "r04",
+  "baseline_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+  "sha256": "57ac9e572c0a8450ec638e731befa0e4e065e903633111ab82e124dd57fb6042",
+  "bounds_min": [
+    13.981560707092285,
+    -569.7498779296875,
+    0.0
+  ],
+  "bounds_max": [
+    108.88417053222656,
+    -506.3052673339844,
+    24.5
+  ],
+  "objects": 369,
+  "interior": {
+    "finished_z_m": [
+      0.12,
+      5.49,
+      10.36
+    ],
+    "f2_cutout_regions": [
+      "atrium",
+      "Hansen",
+      "Mallett",
+      "scene shop",
+      "movement studios",
+      "stair towers"
+    ],
+    "Hansen_chart_seat_symbols_mapped": 287,
+    "Hansen_published_capacity": 300,
+    "Mallett_flexible_setup": 120,
+    "below_grade_modeled": false,
+    "evidence": [
+      "https://www.cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "https://www.cla.purdue.edu/academic/rueffschool/rueffgalleries/Requests/index.html"
+    ]
+  }
+}

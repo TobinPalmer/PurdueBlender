@@ -1,0 +1,64 @@
+{
+  "sha256": "57ac9e572c0a8450ec638e731befa0e4e065e903633111ab82e124dd57fb6042",
+  "blender_version": "5.3.0",
+  "objects": 369,
+  "types": {
+    "EMPTY": 1,
+    "MESH": 176,
+    "LIGHT": 188,
+    "FONT": 4
+  },
+  "bounds_min": [
+    13.9816,
+    -569.7499,
+    0.0
+  ],
+  "bounds_max": [
+    108.8842,
+    -506.3053,
+    24.5
+  ],
+  "root_identity": true,
+  "orphaned_members": [],
+  "unmaterialled_meshes": [],
+  "external_libraries": [],
+  "external_images": [],
+  "hidden_members": [],
+  "masonry_shells": {
+    "SouthWing": {
+      "faces": 190,
+      "nonmanifold_edges": 0
+    },
+    "MainBand": {
+      "faces": 332,
+      "nonmanifold_edges": 0
+    },
+    "NWBlock": {
+      "faces": 46,
+      "nonmanifold_edges": 0
+    },
+    "NEBlock": {
+      "faces": 104,
+      "nonmanifold_edges": 0
+    },
+    "Dock": {
+      "faces": 16,
+      "nonmanifold_edges": 0
+    }
+  },
+  "interior_xy_outliers_outside_envelope_75mm": {},
+  "shared_wing_room_seam_hits": {
+    "Mallett": {
+      "MainBand at 2.10m": null,
+      "NEBlock at 2.10m": null,
+      "MainBand at 7.45m": null,
+      "NEBlock at 7.45m": null
+    },
+    "scene_shop": {
+      "MainBand at 2.10m": null,
+      "NEBlock at 2.10m": null,
+      "MainBand at 7.45m": null,
+      "NEBlock at 7.45m": null
+    }
+  }
+}
