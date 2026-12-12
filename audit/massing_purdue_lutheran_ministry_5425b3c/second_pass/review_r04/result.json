@@ -1,0 +1,114 @@
+{
+  "building_id": "massing_purdue_lutheran_ministry_5425b3c",
+  "revision": "r04",
+  "asset_sha256": "78442a805f97c755233a5d162b41b2c3384f116b518e67e05edcfc8240b78d96",
+  "blender_version": "5.3.0",
+  "exterior_score": 8.81,
+  "interior_score": 7.74,
+  "exterior": {
+    "score": 8.81,
+    "criteria": {
+      "proportions_massing_roof": {
+        "awarded": 1.89,
+        "maximum": 2,
+        "deducted": 0.11,
+        "finding": "The volume splits, eave, ridge, chimney and rear deck match the documented dimensions. Main hip slopes are 32.81\u201333.90 degrees against 34.1\u201334.8 degrees in the LiDAR interpretation."
+      },
+      "signature_architecture": {
+        "awarded": 2.23,
+        "maximum": 2.5,
+        "deducted": 0.27,
+        "finding": "The raised glazed vestibule, four-light box, six-riser entry and guarded rear deck read. The correct current artwork is packed on the south board. West board still has plain text and no rose."
+      },
+      "windows_and_openings": {
+        "awarded": 2.7,
+        "maximum": 3,
+        "deducted": 0.3,
+        "finding": "West and south one-over-one sashes and shutters, front bay and sidelight read. A full north and upper east opening survey is absent."
+      },
+      "materials_and_colour": {
+        "awarded": 1.14,
+        "maximum": 1.5,
+        "deducted": 0.36,
+        "finding": "Butter-yellow siding, pale trim and cleaner charcoal base read. The chimney now reads as red-brown brick. The shingle field still reads smooth and the blinds densely patterned."
+      },
+      "consistency": {
+        "awarded": 0.85,
+        "maximum": 1,
+        "deducted": 0.15,
+        "finding": "Forms read across the principal sides. Staged ground plane is presentation only. Front patio detail and rear approaches remain incomplete."
+      }
+    }
+  },
+  "interior": {
+    "score": 7.74,
+    "criteria": {
+      "layout_and_program": {
+        "awarded": 2.3,
+        "maximum": 3,
+        "deducted": 0.7,
+        "finding": "Floor 1 public room groupings read, with observable lounge and dining relationships. The pantry doorway is offset, the office and restroom fit-outs are schematic, and Floor 2 partitions remain estimated."
+      },
+      "elevations_slabs_and_stairs": {
+        "awarded": 2.14,
+        "maximum": 2.5,
+        "deducted": 0.36,
+        "finding": "Raised floors at 1.08 and 3.92 m, drop ceilings and sampled circulation are present. Guards are present on both sides of the upper stairwell. Actual stair location and dimensions are architectural estimates."
+      },
+      "finishes_and_fixtures": {
+        "awarded": 1.88,
+        "maximum": 2.5,
+        "deducted": 0.62,
+        "finding": "Painted linings and lit troffers improve the public rooms. Closely documented trim, panel grooves, pantry fittings, and furniture remain schematic."
+      },
+      "room_detail_and_evidence": {
+        "awarded": 1.42,
+        "maximum": 2,
+        "deducted": 0.58,
+        "finding": "Both wall decorations mount outside door apertures. Public room views show source anchors, with residual furniture and decor differences against IN4 and IN8. Exact finishes of estimated rooms remain unresolved."
+      }
+    }
+  },
+  "accepted": false,
+  "reviewed_views": {
+    "builder": [
+      "southwest_fowler",
+      "dining",
+      "student_lounge"
+    ]
+  },
+  "gates": {
+    "exact_native_asset_reopens": {
+      "pass": true,
+      "evidence": "Exact SHA and Blender 5.3.0 fresh reopen. Object, material and packed-image comparison against exact r03 finds only four intended room decoration edits."
+    },
+    "self_contained": {
+      "pass": true,
+      "evidence": "No unpacked external file images or linked libraries."
+    },
+    "no_footprint_regression": {
+      "pass": true,
+      "evidence": "No unexplained footprint change. Documented volume corrections keep main width 8.31 m and local root; The stair toe reaches -8.95 m as in r02. The added rear guard cap extends the overall bounds to +7.316 m at the landing."
+    },
+    "representative_stair_checks": {
+      "pass": true,
+      "evidence": "18 entry, 48 interior and 60 rear modeled tread and overhead samples pass."
+    },
+    "sampled_modeled_guards": {
+      "pass": true,
+      "evidence": "15 rail-height rays hit the three edge guards added at the upper stair and rear landing."
+    },
+    "reference_coverage": {
+      "pass": false,
+      "evidence": "Rear and upper east openings, Floor 1 enclosed rooms and complete Floor 2 fit-out remain incompletely photographed. IN2 and IN7 unavailable for independent inspection."
+    },
+    "no_unresolved_material_discrepancy": {
+      "pass": false,
+      "evidence": "The two modeled doorway clashes are resolved. West sign graphics, shingle surface and source-matched room furnishings remain approximate."
+    },
+    "aperture_clearance": {
+      "pass": true,
+      "evidence": "50 modeled doorway rays and the two previous collision rays are clear."
+    }
+  }
+}
