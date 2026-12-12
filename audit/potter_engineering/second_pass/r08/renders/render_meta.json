@@ -1,0 +1,39 @@
+{
+  "asset": "modular/buildings/potter_engineering.blend",
+  "asset_sha256": "2f19190a875c66f17428fd86e51e61000cb45ace7d2c7a637852e0e54aa2b70a",
+  "engine": "CYCLES CPU",
+  "samples": 8,
+  "denoiser": "OpenImageDenoise",
+  "world": "uniform sky 0.6 + sun 2.6 (as sp_render), Standard view",
+  "ground": "plane at z=-0.02 (real grade)",
+  "never_saved": true,
+  "views": {
+    "int_room254_waffle": {
+      "group": "interior",
+      "target": [
+        34.2,
+        31.4,
+        6.65
+      ],
+      "ground_plane_hidden": false,
+      "res": [
+        760,
+        471
+      ],
+      "exposure": 2.35,
+      "cam_loc": [
+        35.82,
+        27.75,
+        6.41
+      ],
+      "cam_rot_deg": [
+        93.44,
+        0.0,
+        23.93
+      ],
+      "lens_mm": 16.0,
+      "type": "PERSP",
+      "ortho_scale": null
+    }
+  }
+}

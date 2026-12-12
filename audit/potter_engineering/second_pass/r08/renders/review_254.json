@@ -1,0 +1,16 @@
+{
+  "asset_sha256": "2f19190a875c66f17428fd86e51e61000cb45ace7d2c7a637852e0e54aa2b70a",
+  "camera": [
+    37.6,
+    30.6,
+    6.5
+  ],
+  "target": [
+    33,
+    28,
+    7.6
+  ],
+  "lens_mm": 16,
+  "samples": 8,
+  "blender": "5.3.0"
+}

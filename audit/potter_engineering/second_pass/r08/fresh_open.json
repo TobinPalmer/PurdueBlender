@@ -1,0 +1,52 @@
+{
+  "file": "modular/buildings/potter_engineering.blend",
+  "sha256": "2f19190a875c66f17428fd86e51e61000cb45ace7d2c7a637852e0e54aa2b70a",
+  "blender": "5.3.0",
+  "collection": "Asset_potter_engineering",
+  "collection_objects": 176,
+  "added": [
+    "POTR_r08_254_conduit",
+    "POTR_r08_254_cross_pipe",
+    "POTR_r08_254_dark_main",
+    "POTR_r08_254_pale_main",
+    "POTR_r08_254_service_hanger",
+    "POTR_r08_254_service_hanger.001",
+    "POTR_r08_254_service_hanger.002",
+    "POTR_r08_254_service_hanger.003",
+    "POTR_r08_254_service_hanger.004",
+    "POTR_r08_254_service_hanger.005"
+  ],
+  "external_libraries": 0,
+  "external_images": [],
+  "roots": [
+    {
+      "name": "AssetRoot_potter_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}
