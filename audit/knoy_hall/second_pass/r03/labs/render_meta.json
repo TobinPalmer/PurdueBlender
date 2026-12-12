@@ -1,0 +1,100 @@
+{
+ "views": {
+  "inspect_lab_106": {
+   "group": "int",
+   "loc": [
+    -8.4,
+    -25.8,
+    2.05
+   ],
+   "target": [
+    -6.2,
+    -37.5,
+    1.48
+   ],
+   "lens": 17,
+   "file": "inspect_lab_106.jpg",
+   "res": [
+    820,
+    558
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 12.1
+  },
+  "inspect_lab_114": {
+   "group": "int",
+   "loc": [
+    5.2,
+    -18.2,
+    2.1
+   ],
+   "target": [
+    2.3,
+    -30.5,
+    1.62
+   ],
+   "lens": 17,
+   "file": "inspect_lab_114.jpg",
+   "res": [
+    820,
+    558
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 14.1
+  },
+  "inspect_lab_346": {
+   "group": "int",
+   "loc": [
+    0.6,
+    -16.4,
+    11.05
+   ],
+   "target": [
+    0.2,
+    -19.5,
+    10.8
+   ],
+   "lens": 17,
+   "file": "inspect_lab_346.jpg",
+   "res": [
+    820,
+    558
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 15.6
+  },
+  "inspect_corridor": {
+   "group": "int",
+   "loc": [
+    -11.15,
+    -39.4,
+    2.1
+   ],
+   "target": [
+    -11.04,
+    -27.0,
+    2.0
+   ],
+   "lens": 19,
+   "file": "inspect_corridor.jpg",
+   "res": [
+    820,
+    558
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 15.1
+  }
+ },
+ "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final\\knoy_hall.blend",
+ "asset_sha256": "b003087ec7dd04dddf2668775c0585bda5b135d784375cdc01080a98ac4d1291",
+ "renderer": "Cycles CPU",
+ "blender": "5.3.0",
+ "lighting": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 (angle 2 deg) at rotation (50,0,35) deg = elevation 40 deg from azimuth 145 deg; Standard view; max_bounces 4; OIDN; ground (0.32,0.33,0.30) at asset min z - 0.02 (as sp_render.py)",
+ "script": "audit/knoy_hall/second_pass/tools/render_knoy_extra.py",
+ "viewfile": "cameras.json",
+ "cut_rule": "cut [n, p] removes points with (x - p).n > 0, asset-local frame"
+}
