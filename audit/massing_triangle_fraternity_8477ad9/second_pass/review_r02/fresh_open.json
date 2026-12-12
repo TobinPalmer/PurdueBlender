@@ -1,0 +1,48 @@
+{
+  "sha256": "9c752149213e05162de9d28ce356661879dc19dc1c252bcac145c8afbadeb18b",
+  "blender_version": "5.3.0",
+  "scene": "Building_massing_triangle_fraternity_8477ad9",
+  "collection": "Asset_massing_triangle_fraternity_8477ad9",
+  "collection_reachable": true,
+  "root_transform_is_identity": true,
+  "bounds_min": [
+    -301.5574,
+    -236.1362,
+    0.0
+  ],
+  "bounds_max": [
+    -264.1135,
+    -203.4872,
+    11.45
+  ],
+  "object_types": {
+    "EMPTY": 1,
+    "MESH": 88,
+    "FONT": 9,
+    "LIGHT": 73
+  },
+  "external_libraries": [],
+  "unpacked_image_paths": [],
+  "orphaned_members": [],
+  "hidden_members": [],
+  "nonfinite_meshes": [],
+  "shell_topology": {
+    "Triangle_SouthWest_Walls": {
+      "faces": 185,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_North_Walls": {
+      "faces": 165,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_EntryHyphen_Walls": {
+      "faces": 18,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_WorkshopGarage_Walls": {
+      "faces": 18,
+      "nonmanifold_edges": 0
+    }
+  },
+  "interior_footprint_outliers_75mm": {}
+}

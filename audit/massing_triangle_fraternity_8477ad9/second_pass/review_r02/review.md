@@ -1,0 +1,9 @@
+# Triangle Fraternity r02 independent review
+
+**Exterior 9.28/10. Interior 8.05/10.** Neither reaches 10.0. Blender 5.3.0 independently reopened the frozen asset at SHA-256 `9c752149213e05162de9d28ce356661879dc19dc1c252bcac145c8afbadeb18b`. The expected collection is reachable, no linked libraries or unpacked external images were found, and all four masonry shell meshes have zero nonmanifold edges. The asset minimum is Z = 0.0 m and the 75 mm interior envelope test finds no outlier vertices. [Exact inspection](fresh_open.json)
+
+The model follows the post-2023 exterior repaint and summer 2026 lounge furniture shown in current chapter sources. The southeast and east comparisons show the eight courtyard glazing bays, continuous black window strips on the north wing, courtyard terrace, cedar entry, Delta crest and diagonal Triangle letters. The exact northwest opening schedule, older roof/grade transitions, exterior material weathering and photographed emblem details remain approximate. [Chapter photo and building history](https://www.purduetriangle.com/) · [Southeast comparison](comparisons/current_southeast.jpg) · [East comparison](comparisons/current_east.jpg)
+
+Independent same-angle images confirm the upper-room furniture no longer protrudes from the blind east facade. The exact lounge view shows the ivory sofas and ottomans, fireplace, shelving and dark ceiling tray. The model simplifies the shapes, fixtures and furnishing detail. The split levels, stairs, workshop and private room layouts are representative. Below-grade rooms and the sunken walkout are omitted. [East correction](comparisons/east_corrections.jpg) · [Lounge comparison](comparisons/current_lounge.jpg) · [Chapter account of the 2026 furniture update](https://www.purduetriangle.com/about)
+
+[Exact inspection](fresh_open.json) · [Scored result](result.json) · [Evaluator](evaluate.py)

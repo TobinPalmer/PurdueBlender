@@ -1,0 +1,112 @@
+{
+  "sha256": "9acd64627ea72a84dcdfa5244522bae871bfae1b9902ecf8559751b74caaf3bc",
+  "blender_version": "5.3.0",
+  "scene": "Building_massing_triangle_fraternity_8477ad9",
+  "collection": "Asset_massing_triangle_fraternity_8477ad9",
+  "collection_reachable": true,
+  "root_transform_is_identity": true,
+  "bounds_min": [
+    -301.5574,
+    -236.1362,
+    -0.04
+  ],
+  "bounds_max": [
+    -264.0988,
+    -203.4872,
+    11.45
+  ],
+  "object_types": {
+    "EMPTY": 1,
+    "MESH": 88,
+    "FONT": 9,
+    "LIGHT": 73
+  },
+  "external_libraries": [],
+  "unpacked_image_paths": [],
+  "orphaned_members": [],
+  "hidden_members": [],
+  "nonfinite_meshes": [],
+  "shell_topology": {
+    "Triangle_SouthWest_Walls": {
+      "faces": 185,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_North_Walls": {
+      "faces": 165,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_EntryHyphen_Walls": {
+      "faces": 24,
+      "nonmanifold_edges": 0
+    },
+    "Triangle_WorkshopGarage_Walls": {
+      "faces": 18,
+      "nonmanifold_edges": 0
+    }
+  },
+  "interior_footprint_outliers_75mm": {
+    "2026 main lounge, fireplace, bookcase and Delta foyer | walnut": {
+      "vertices": 2,
+      "furthest_m_and_local_position": [
+        0.091,
+        17.45,
+        15.06,
+        4.094
+      ]
+    },
+    "North wing F2 floor slabs and corridors | walnut": {
+      "vertices": 84,
+      "furthest_m_and_local_position": [
+        0.673,
+        35.25,
+        25.05,
+        5.028
+      ]
+    },
+    "North wing F2 floor slabs and corridors | black": {
+      "vertices": 68,
+      "furthest_m_and_local_position": [
+        0.413,
+        34.99,
+        25.059,
+        4.298
+      ]
+    },
+    "South West wing F2 slab and interior arrangements | walnut": {
+      "vertices": 6,
+      "furthest_m_and_local_position": [
+        0.195,
+        17.654,
+        15.165,
+        6.26
+      ]
+    },
+    "South West wing F2 slab and interior arrangements | black": {
+      "vertices": 16,
+      "furthest_m_and_local_position": [
+        0.174,
+        17.623,
+        15.144,
+        5.775
+      ]
+    },
+    "North wing F3 floor slabs and corridors | walnut": {
+      "vertices": 84,
+      "furthest_m_and_local_position": [
+        0.673,
+        35.25,
+        25.05,
+        7.928
+      ]
+    },
+    "North wing F3 floor slabs and corridors | black": {
+      "vertices": 68,
+      "furthest_m_and_local_position": [
+        0.413,
+        34.99,
+        25.059,
+        7.198
+      ]
+    }
+  }
+}
