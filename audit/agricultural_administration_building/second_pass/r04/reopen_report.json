@@ -1,0 +1,359 @@
+{
+  "asset": "agricultural_administration_building.blend",
+  "revision": "R04 exterior and interior",
+  "sha256": "bcf40ee6d1ccca1696f0bddd9fe9ccf92649804466cd91f8720e6ce598651f07",
+  "blender": "5.3.0",
+  "asset_collection": "Asset_agricultural_administration_building",
+  "asset_basis": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bounds": [
+    [
+      -34.479888916015625,
+      -25.88571548461914,
+      -0.08320271223783493
+    ],
+    [
+      29.57671356201172,
+      16.883907318115234,
+      21.799999237060547
+    ]
+  ],
+  "external_libraries": [],
+  "external_images": [],
+  "asset_meshes": 322,
+  "empty_evaluated_meshes": [],
+  "footprint": {
+    "count": 24,
+    "source_count": 24,
+    "max_m": 1.4668292244451573e-06
+  },
+  "no_opaque_glazing_backup": true,
+  "probes": {
+    "east_storefront_base": {
+      "hit": false,
+      "coord": null
+    },
+    "east_storefront_head": {
+      "hit": false,
+      "coord": null
+    },
+    "north_arch": {
+      "hit": false,
+      "coord": null
+    },
+    "n_portal_raise_stone": {
+      "hit": false,
+      "coord": null
+    },
+    "east_stair_f01_void": {
+      "hit": false,
+      "coord": null
+    },
+    "east_stair_f02_void": {
+      "hit": false,
+      "coord": null
+    },
+    "west_stair_f02_void": {
+      "hit": false,
+      "coord": null
+    },
+    "attic_central_stair_void": {
+      "hit": false,
+      "coord": null
+    },
+    "hageman_entry": {
+      "hit": false,
+      "coord": null
+    },
+    "upper_slab_present": {
+      "hit": true,
+      "coord": [
+        12.430000305175781,
+        9.600000381469727,
+        7.53000020980835
+      ]
+    },
+    "upper_shell_solid_caps_removed": {
+      "hit": false,
+      "coord": null
+    }
+  },
+  "open_inner_vestibules": {
+    "north_eye_height": {
+      "North inner vestibule bronze jamb": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule bronze jamb.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule bronze jamb.002": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule bronze jamb.003": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule fixed sidelight": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule sidelight cross bar": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule sidelight cross bar.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule fixed sidelight.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule sidelight cross bar.002": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule sidelight cross bar.003": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule glazed transom": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule full-width bronze transom rail": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule full-width bronze transom rail.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule hinged vision leaf": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf stile": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf stile.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail.002": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule hinged vision leaf.001": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf stile.002": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf stile.003": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail.003": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail.004": {
+        "hit": false,
+        "coord": null
+      },
+      "North inner vestibule operable leaf rail.005": {
+        "hit": false,
+        "coord": null
+      }
+    },
+    "east_eye_height": {
+      "East inner vestibule bronze jamb": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule bronze jamb.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule bronze jamb.002": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule bronze jamb.003": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule fixed sidelight": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule sidelight cross bar": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule sidelight cross bar.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule fixed sidelight.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule sidelight cross bar.002": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule sidelight cross bar.003": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule glazed transom": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule full-width bronze transom rail": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule full-width bronze transom rail.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule hinged vision leaf": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf stile": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf stile.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail.002": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule hinged vision leaf.001": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf stile.002": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf stile.003": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail.003": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail.004": {
+        "hit": false,
+        "coord": null
+      },
+      "East inner vestibule operable leaf rail.005": {
+        "hit": false,
+        "coord": null
+      }
+    }
+  },
+  "lateral_stair_landings": {
+    "West stair path landing": {
+      "hit": true,
+      "coord": [
+        -29.860000610351562,
+        5.829999923706055,
+        2.5
+      ]
+    },
+    "West stair path landing.001": {
+      "hit": true,
+      "coord": [
+        -29.860000610351562,
+        5.829999923706055,
+        7.53000020980835
+      ]
+    },
+    "East stair path landing": {
+      "hit": true,
+      "coord": [
+        24.639999389648438,
+        4.380000114440918,
+        2.5
+      ]
+    },
+    "East stair path landing.001": {
+      "hit": true,
+      "coord": [
+        24.639999389648438,
+        4.380000114440918,
+        7.53000020980835
+      ]
+    }
+  },
+  "structural_floors": {
+    "B lower-level walking surface": 0.02500000037252903,
+    "AGAD floor 01 structural slab": 2.5,
+    "AGAD floor 02 structural slab": 7.53000020980835,
+    "AGAD floor 03 structural slab": 12.479999542236328
+  },
+  "interior_collections": {
+    "AGAD B raised basement and terrace": 79,
+    "AGAD F01 administration and advising": 75,
+    "AGAD F02 extension and ceremonial room": 80,
+    "AGAD F03 storage attic": 7,
+    "AGAD Vertical circulation and formal entry": 122,
+    "AGAD Named administrative and ceremonial spaces": 60
+  }
+}
