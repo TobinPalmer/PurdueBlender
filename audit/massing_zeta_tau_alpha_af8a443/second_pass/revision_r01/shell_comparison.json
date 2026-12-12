@@ -1,0 +1,44 @@
+{
+  "baseline_candidate_shell_and_collection_offset_identical": true,
+  "shell_vertex_count": 28,
+  "shell_face_count": 38,
+  "matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "collection_offset": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fonts": [
+    {
+      "name": "Bfont Regular",
+      "filepath": "<builtin>",
+      "packed": false
+    }
+  ],
+  "external_libraries": []
+}
