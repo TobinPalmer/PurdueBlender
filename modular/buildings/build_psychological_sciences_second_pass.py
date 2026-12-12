@@ -96,7 +96,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'scripts' / 'second_pass'))
 import sp_kit as K  # noqa: E402
 
-REV = 'r02'
+REV = 'r03'
 BASE_SHA = 'd7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909'
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 BASE, OUT = argv[0], argv[1]
@@ -631,8 +631,23 @@ spandrel(B2, S_FACE, 0.0, SPAN_PROJ)
 spandrel(B2, E_FACE, SPAN_PROJ, 0.0)
 for f, e0, e1 in zip(NW_RETURNS, (SPAN_PROJ, 0.0, SPAN_PROJ, 0.0), (0.0, SPAN_PROJ, 0.0, 0.0)):
     spandrel(B2, f, e0, e1)
-# west elevation: brick, windowless above the west wing (s7_001); the 4th floor covers it above the deck
-brick_face(B2, *W_FACE, WW_TOP, DECK, bands=False)
+# CAPS-NW 2024: recessed upper precast bay behind the west wing. Estimate its
+# width from the visible narrow/solid repeats, not the old all-brick assumption.
+wi=eidx(B2,*W_FACE)
+wa,wt,wn,wl=B2.edge(wi)
+start=5.15 if wa[1]>0 else wl-5.15-11.2
+end=start+11.2
+lay=bay_layout(end-start,.15)
+for key in ('narrow','wide'):
+    lay[key]=[(a+start,b+start) for a,b in lay[key]]
+lay['joints']=[a+start for a in lay['joints']]
+bay_face(B2,B1,W_FACE,'west_inset',layout=lay,blank_wide=True,skip=[(-12.96,8.8,35)])
+for lo,hi in ((0,start),(end,wl)):
+    brick_face(B2,*W_FACE,WW_TOP,DECK,u0=lo,u1=hi,bands=False)
+for u in (start,end):
+    lo,hi=(u-1.35,u) if u==start else (u,u+1.35)
+    K.bm_box_oriented(B2.part('brick'),wa,wt,wn,lo,hi,WW_TOP,DECK+.12,.025,.64)
+    K.bm_box_oriented(B2.part('stone'),wa,wt,wn,lo-.04,hi+.04,DECK+.12,DECK+.19,.014,.68)
 # NE corner east face: full-height brick with recessed bands (w004); the pier below covers u > 1.84
 brick_face(B2, *NE_CORNER_E, PC_BOT - 0.02, DECK + PAR, u0=0.0, u1=1.84, bands=True)
 for j in (1, 11):           # two lanterns, ten bay spacings apart, above F1 windows 1 and 11 (w004)
@@ -875,12 +890,26 @@ def pip(x, y, P):
 
 def inside_any(co):
     for nm, P, z0, z1 in VOL_IN:
+        if co.z>=4.1 and nm in ('WestWing','SWBump'):
+            continue
         if z0 - 0.02 <= co.z <= z1 - 0.1 and pip(co.x, co.y, P):
             return True
     return False
 
 
 fix = {'floors': {}, 'meshes': {}, 'fonts_hidden': [], 'hidden_objects': []}
+# OEP floor counts and measured pitch. Retain furniture heights and re-level
+# each group together. Retire the fifth above-grade level and schematic text.
+levels=(.15,4.16,8.33,12.60)
+for o in list(kept):
+    if o.type=="FONT" or o.name.endswith("_S4"):
+        kept.remove(o)
+        bpy.data.objects.remove(o,do_unlink=True)
+        continue
+    if o.type=="MESH" and o.name[-3:-1]=="_S":
+        k=int(o.name[-1])
+        o.location.z += levels[k]-(.28+2.96*k)
+bpy.context.view_layer.update()
 for o in kept:
     if o.type == 'MESH' and o.name.startswith('PSYC_Interior_Floor_S') and len(o.data.vertices):
         mw = o.matrix_world
@@ -889,9 +918,11 @@ for o in kept:
         bm = bmesh.new()
         used = []
         for nm, P, z0, z1 in VOL_FLOOR:
-            if z0 - 0.15 <= zf <= z1 - 0.3:
-                bm.faces.new([bm.verts.new(inv @ Vector((x, y, zf))) for x, y in P])
+            if nm in (('Base','Stem','NE','WestWing','SWBump','VestW','VestE'),
+                      ('Base','Stem','NE'),('Base','Stem','NE'),('F4','NE'))[int(o.name[-1])] :
+                K.bm_prism(bm,K.ccw(P),max(0,zf-.30),zf)
                 used.append(nm)
+        bm.transform(inv)
         bm.to_mesh(o.data)
         bm.free()
         fix['floors'][o.name] = {'z': round(zf, 3), 'rebuilt_in': used}

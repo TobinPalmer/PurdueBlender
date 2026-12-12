@@ -1,0 +1,187 @@
+{
+ "revision": "r03",
+ "base_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
+ "builder": "modular/buildings/build_psychological_sciences_second_pass.py",
+ "kept_interior_objects": {
+  "MESH": 31,
+  "FONT": 40
+ },
+ "render_filepath_reset": "//",
+ "interior_fix": {
+  "floors": {
+   "PSYC_Interior_Floor_S0": {
+    "z": 0.15,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE",
+     "WestWing",
+     "SWBump",
+     "VestW",
+     "VestE"
+    ]
+   },
+   "PSYC_Interior_Floor_S1": {
+    "z": 4.16,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE"
+    ]
+   },
+   "PSYC_Interior_Floor_S2": {
+    "z": 8.33,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE"
+    ]
+   },
+   "PSYC_Interior_Floor_S3": {
+    "z": 12.6,
+    "rebuilt_in": [
+     "NE",
+     "F4"
+    ]
+   }
+  },
+  "meshes": {
+   "PSYC_Corridor_Wall_Return_S0": {
+    "parts": 60,
+    "parts_removed_outside_massing": 2
+   },
+   "PSYC_Reception_Counter_S0": {
+    "parts": 28,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Waiting_Seat_S0": {
+    "parts": 24,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_One_Way_Observation_Glazing_S0": {
+    "parts": 1,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Teaching_Display_S0": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Desk_Monitor_S0": {
+    "parts": 12,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S1": {
+    "parts": 60,
+    "parts_removed_outside_massing": 26
+   },
+   "PSYC_Oak_Research_Desk_S1": {
+    "parts": 27,
+    "parts_removed_outside_massing": 6
+   },
+   "PSYC_Research_Chair_S1": {
+    "parts": 13,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Desk_Monitor_S1": {
+    "parts": 16,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Observation_Window_S1": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S2": {
+    "parts": 60,
+    "parts_removed_outside_massing": 26
+   },
+   "PSYC_Oak_Research_Desk_S2": {
+    "parts": 26,
+    "parts_removed_outside_massing": 6
+   },
+   "PSYC_Research_Chair_S2": {
+    "parts": 10,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Desk_Monitor_S2": {
+    "parts": 20,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Observation_Window_S2": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S3": {
+    "parts": 60,
+    "parts_removed_outside_massing": 32
+   },
+   "PSYC_Oak_Research_Desk_S3": {
+    "parts": 31,
+    "parts_removed_outside_massing": 13
+   },
+   "PSYC_Research_Chair_S3": {
+    "parts": 21,
+    "parts_removed_outside_massing": 5
+   },
+   "PSYC_Desk_Monitor_S3": {
+    "parts": 16,
+    "parts_removed_outside_massing": 9
+   },
+   "PSYC_Teaching_Display_S3": {
+    "parts": 2,
+    "parts_removed_outside_massing": 1
+   }
+  },
+  "fonts_hidden": [],
+  "hidden_objects": []
+ },
+ "facade_counts": {
+  "north_narrow": 26,
+  "north_blank": 28,
+  "north_joints": 26,
+  "north_f1": 11,
+  "south_narrow": 22,
+  "south_blank": 24,
+  "south_joints": 22,
+  "south_f1": 11,
+  "east_narrow": 12,
+  "east_blank": 14,
+  "east_joints": 12,
+  "east_f1": 6,
+  "door_lettering": 1,
+  "entrances": 4,
+  "utility_box": 1,
+  "spandrel_faces": 12,
+  "west_inset_narrow": 8,
+  "west_inset_blank": 6,
+  "west_inset_joints": 8,
+  "west_inset_f1": 0,
+  "brick_faces": 4,
+  "wall_lanterns": 2,
+  "stem_east_narrow": 12,
+  "stem_east_blank": 10,
+  "stem_east_joints": 12,
+  "stem_east_f1": 4,
+  "stem_west_narrow": 10,
+  "stem_west_blank": 10,
+  "stem_west_joints": 10,
+  "stem_west_f1": 4,
+  "main_parapet_segments": 14,
+  "ne_dark_band_faces": 3,
+  "ne_small_windows": 2,
+  "ne_neck_door": 1,
+  "f4_brick_faces": 5,
+  "f4_doors": 2,
+  "slots_westwing": 21,
+  "slots_swbump": 4,
+  "ne_roof_hood": 1,
+  "ne_stepover_ladder": 1,
+  "neck_goosenecks": 2,
+  "westwing_roof_curbs": 9
+ },
+ "objects_total": 120,
+ "objects_by_type": {
+  "MESH": 119,
+  "EMPTY": 1
+ },
+ "out": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\psyc03/modular/buildings/psychological_sciences.blend"
+}
