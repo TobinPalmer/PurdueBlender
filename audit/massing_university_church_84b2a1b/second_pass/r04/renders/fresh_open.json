@@ -1,0 +1,40 @@
+{
+  "sha256": "63dd0cb91811c089fac5549087f9daa2f2c56b518c7ed0a944eb7eb0cdc3a81b",
+  "blender_version": "5.3.0",
+  "bounds_min": [
+    -28.42,
+    -23.61,
+    0.0
+  ],
+  "bounds_max": [
+    23.5618,
+    21.669,
+    33.62
+  ],
+  "asset_types": {
+    "EMPTY": 1,
+    "MESH": 92
+  },
+  "root_identity": true,
+  "nonmanifold_shell_edges": {
+    "Nave": 0,
+    "Connector": 0,
+    "East": 0,
+    "Tower": 0,
+    "Portico_Pediment": 0
+  },
+  "interior_collections": [
+    "UC F1 | 114, chancel, narthex",
+    "UC F1 | East Wing CAD rooms",
+    "UC F1 | loggia, parlor and tower stair",
+    "UC F2 | East Wing estimated rooms",
+    "UC ceiling | East Wing",
+    "UC ceiling | connector",
+    "UC ceiling | sanctuary vault",
+    "UC gallery | balcony and stairs"
+  ],
+  "hidden_asset_objects": [],
+  "nonparented_asset_meshes": [],
+  "external_libraries": [],
+  "external_images": []
+}

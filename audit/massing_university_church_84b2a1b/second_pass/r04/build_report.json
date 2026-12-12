@@ -1,0 +1,11 @@
+{
+  "baseline_sha256": "7e0e88769d49aa3524206ae9bf498a73ef6e45e35df9a78996ae9b101b6c8fd9",
+  "sha256": "63dd0cb91811c089fac5549087f9daa2f2c56b518c7ed0a944eb7eb0cdc3a81b",
+  "asset_collection": "Asset_massing_university_church_84b2a1b",
+  "gis_fid": 797,
+  "uc114_fixed_seats": 273,
+  "uc114_wheelchair_locations": 5,
+  "modeled_chandeliers": 8,
+  "source_precision": "FID vertices rounded to 0.01 metres",
+  "current_fit_out_limits": "Private east wing upper floor and secondary furniture are source-constrained estimates"
+}
