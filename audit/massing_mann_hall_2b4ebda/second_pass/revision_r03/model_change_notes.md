@@ -1,0 +1,11 @@
+# Mann Hall r03 candidate
+
+Saved asset SHA-256 `93809e79ddf51e46b13df4d979af58fa493d566af3db67c6f80bae3f6c1b5324`; baseline r02 `37abae2fcdd325d547e959cbe8fb6eb606fd584cc46cc294fc9423fdf656ae8b`, from repository commit `68340ec6dd3d4aaa1089b17b02d7ded65fe3a690`. Blender 5.3.0. The stable export collection and world coordinate frame are retained.
+
+- Extended the elevator gallery slab into the south bridge and aligned the carpet edge with its adjacent carpet, closing the observed seam without changing the inferred route. Fresh-open `probe_r03.json`: 1,313 vertical samples across x=-761.35..-759.79 and y=-477.60..-477.50 hit at z=4.58000; 20 horizontal rays at heights 4.62, 5.15, 5.55 and 6.05 m find no obstruction across the joint. This tests model geometry, not the as-built route.
+- Added narrow metal perimeter frames to the existing inclined stair mesh panels. [Purdue P06](https://www.purdue.edu/uns/images/+2007/manns-centergift.jpg) and [Purdue dedication video 2:25](https://www.purdue.edu/uns/mov/2007/07manndedication.mov) show framed gridded infill and tubular rails. The view is partly obscured; precise panel sizes and the full route are inferred.
+- The 2:35 frame of the video independently supports the east wing rhythm but its low resolution does not support changing courtyard openings, footprint or fine mullion counts. No exterior geometry changes are claimed. Render settings and cameras are in `render_metadata.json` and reproducible with `render_r03.py`.
+
+**Open findings:** Pod depth and glazing, carpet pattern, colored wall-light reflections, exterior palette, roof details and west entry are not resolved in this revision; r02 findings remain applicable. Private room partitions and furnishing, inner east court faces, north canopy supports, south elevation, and landing as-built dimensions remain unverified. No independent score or acceptance is claimed.
+
+Reproduce: open the exact r02 asset in Blender 5.3 background and run `revision_r03.py -- <output.blend>`; open that output freshly for `probe_r03.py` and `render_r03.py`. Scripts accept Blender Windows paths and render script creates its own temporary lighting/ground without saving them into the library. The geometry script checks r02 face indices and material names. It is intentionally an incremental r02 patch, not a replacement for the upstream full builder.

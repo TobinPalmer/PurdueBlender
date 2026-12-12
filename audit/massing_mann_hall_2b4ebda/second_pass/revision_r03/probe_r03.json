@@ -1,0 +1,8010 @@
+{
+  "asset_sha256": "93809e79ddf51e46b13df4d979af58fa493d566af3db67c6f80bae3f6c1b5324",
+  "samples": 1313,
+  "misses": 0,
+  "min_z": 4.58,
+  "max_z": 4.58,
+  "vertical": [
+    {
+      "x": -761.35,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.35,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.22,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -761.09,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.96,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.83,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.7,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.57,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.44,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.31,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.18,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -760.05,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.92,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.6,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.599,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.598,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.597,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.596,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.595,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.594,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.593,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.592,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.591,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.59,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.589,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.588,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.587,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.586,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.585,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.584,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.583,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.582,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.581,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.58,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.579,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.578,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.577,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.576,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.575,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.574,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.573,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.572,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.571,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.57,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.569,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.568,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.567,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.566,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.565,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.564,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.563,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.562,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.561,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.56,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.559,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.558,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.557,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.556,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.555,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.554,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.553,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.552,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.551,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.55,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.549,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.548,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.547,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.546,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.545,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.544,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.543,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.542,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.541,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.54,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.539,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.538,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.537,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.536,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.535,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.534,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.533,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.532,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.531,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.53,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.529,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.528,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.527,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.526,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.525,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.524,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.523,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.522,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.521,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.52,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.519,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.518,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.517,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.516,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.515,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.514,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.513,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.512,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.511,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.51,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.509,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.508,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.507,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.506,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.505,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.504,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.503,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.502,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.501,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    },
+    {
+      "x": -759.79,
+      "y": -477.5,
+      "z": 4.58,
+      "object": "Mann_Int_Architecture"
+    }
+  ],
+  "horizontal": [
+    {
+      "x": -761.3,
+      "z": 4.62,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.3,
+      "z": 5.15,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.3,
+      "z": 5.55,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.3,
+      "z": 6.05,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.0,
+      "z": 4.62,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.0,
+      "z": 5.15,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.0,
+      "z": 5.55,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -761.0,
+      "z": 6.05,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.7,
+      "z": 4.62,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.7,
+      "z": 5.15,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.7,
+      "z": 5.55,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.7,
+      "z": 6.05,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.4,
+      "z": 4.62,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.4,
+      "z": 5.15,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.4,
+      "z": 5.55,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.4,
+      "z": 6.05,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.1,
+      "z": 4.62,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.1,
+      "z": 5.15,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.1,
+      "z": 5.55,
+      "collision": null,
+      "distance": null
+    },
+    {
+      "x": -760.1,
+      "z": 6.05,
+      "collision": null,
+      "distance": null
+    }
+  ],
+  "test_is_model_geometry": true
+}
