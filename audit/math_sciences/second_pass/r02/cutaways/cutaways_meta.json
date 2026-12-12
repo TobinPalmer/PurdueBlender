@@ -1,0 +1,120 @@
+{
+ "blend": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\math02\\modular\\buildings\\math_sciences.blend",
+ "sha256": "8c144f95a050eb4cedb02af92ef56b0ee4c10703b9afc5839f36398a9441e9bf",
+ "res": 1000,
+ "samples": 6,
+ "cuts": {
+  "cut_x_section_looking_east": {
+   "axis": "x",
+   "plane": -2.0,
+   "camera": [
+    -102.0,
+    0.0,
+    21.5
+   ],
+   "ortho_scale": 74.0,
+   "faces_removed_in_memory": 3953
+  },
+  "cut_y_section_looking_north": {
+   "axis": "y",
+   "plane": -2.39,
+   "camera": [
+    0.0,
+    -102.39,
+    21.5
+   ],
+   "ortho_scale": 72.0,
+   "faces_removed_in_memory": 8167
+  },
+  "cut_z_plan_ground_floor_z1.6": {
+   "axis": "z",
+   "plane": 1.6,
+   "camera": [
+    0.0,
+    0.0,
+    101.6
+   ],
+   "ortho_scale": 74.0,
+   "faces_removed_in_memory": 14874
+  },
+  "cut_z_plan_F03_library_z9.6": {
+   "axis": "z",
+   "plane": 9.6,
+   "camera": [
+    0.0,
+    0.0,
+    109.6
+   ],
+   "ortho_scale": 74.0,
+   "faces_removed_in_memory": 7452
+  }
+ },
+ "method": "faces entirely in front of the section plane deleted in memory + camera clip at the plane; never saved",
+ "group_bounds": {
+  "lecture_hall_175": {
+   "objects": 162,
+   "min": [
+    -11.7,
+    -26.59,
+    0.39
+   ],
+   "max": [
+    2.7,
+    -4.19,
+    4.4
+   ]
+  },
+  "third_floor_library": {
+   "objects": 209,
+   "min": [
+    -4.9,
+    -13.59,
+    8.0
+   ],
+   "max": [
+    15.3,
+    8.81,
+    11.21
+   ]
+  },
+  "tenth_floor": {
+   "objects": 97,
+   "min": [
+    -2.3,
+    -28.1,
+    32.36
+   ],
+   "max": [
+    14.15,
+    14.45,
+    35.57
+   ]
+  },
+  "typical_floors": {
+   "objects": 9,
+   "min": [
+    -5.25,
+    -28.1,
+    4.42
+   ],
+   "max": [
+    17.05,
+    14.45,
+    32.35
+   ]
+  },
+  "glazing_support": {
+   "objects": 3,
+   "min": [
+    -5.37,
+    -28.22,
+    4.58
+   ],
+   "max": [
+    17.17,
+    14.57,
+    36.1
+   ]
+  }
+ }
+}

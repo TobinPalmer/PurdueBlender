@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\math02/modular/buildings/math_sciences.blend",
+  "asset_sha256": "8c144f95a050eb4cedb02af92ef56b0ee4c10703b9afc5839f36398a9441e9bf",
+  "collection": "Asset_math_sciences",
+  "object_count": 602,
+  "mesh_objects": 558,
+  "bounds_min": [
+    -18.815000534057617,
+    -33.96099853515625,
+    0.0
+  ],
+  "bounds_max": [
+    18.579999923706055,
+    33.8050422668457,
+    40.5
+  ],
+  "size_m": [
+    37.39500045776367,
+    67.76603698730469,
+    40.5
+  ],
+  "blender": "5.3.0"
+}
