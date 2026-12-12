@@ -1,0 +1,48 @@
+{
+  "blender": "5.3.0",
+  "collection": "Asset_mechanical_engineering",
+  "objects": 312,
+  "meshes": 302,
+  "roots": [
+    {
+      "name": "AssetRoot_mechanical_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "libraries": [],
+  "unpacked_file_images": [],
+  "carpet_material_slots": [
+    "ME_SP_Int_Floor_Carpet_Gray",
+    "ME_R09_Atrium_Upper_Carpet"
+  ],
+  "carpet_polygons_by_slot": {
+    "0": 8,
+    "1": 17
+  },
+  "asset_sha256": "650ff16f338098ab9a29984e77e8e859e85c0b08a813932068d3657580f26f7a"
+}
