@@ -1,0 +1,228 @@
+{
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "building_name": "Purdue Graduate Student Center",
+  "rank": 42,
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+  "asset_sha256": "d77f90a9a807fa37bd0232d9c74539d07a068e23449f129a5b9ed031bec388ac",
+  "review_type": "primary",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T05:26:29+00:00",
+  "score": 8.72,
+  "exterior_score": 8.72,
+  "exterior_accepted_10": false,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.61,
+      "deducted": 0.39,
+      "finding": "The two-by-four entrance grid, double doors, corner glazing, narrow sidelight and two second-bay slit windows align visually. The NW rear opening treatment is schematic. Modern close South detail remains unresolved and the garage plan only supports the hidden faces at the outline level.",
+      "source_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-11",
+        "REF-12",
+        "PRIOR-SV"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg",
+        "exterior/north.png",
+        "exterior/south.png"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.37,
+      "deducted": 0.13,
+      "finding": "The four colored 2025 words now show in order. The corresponding image panels remain plain, and part of the shared arcade continues beyond the model.",
+      "source_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-03",
+        "REF-13",
+        "REF-14"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.87,
+      "deducted": 0.13,
+      "finding": "The low flat profile and front parapet are coherent against imagery and LiDAR. The visible fascia datum is retained and the recessed wall keeps its documented photo-based shift against GIS. Garage-side surfaces and membrane junctions remain estimates.",
+      "source_ids": [
+        "REF-02",
+        "REF-06",
+        "REF-09",
+        "GIS-01"
+      ],
+      "model_views": [
+        "exterior/southwest.png",
+        "exterior/east.png",
+        "r01_extent_only/top.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.14,
+      "deducted": 0.36,
+      "finding": "The glazing now reads the source graphics more clearly, while the model\u2019s bright mortar and saturated brick and plain alternating panels remain different.",
+      "source_ids": [
+        "REF-02",
+        "REF-06",
+        "REF-11",
+        "REF-13"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.73,
+      "deducted": 0.27,
+      "finding": "The exact four cardinal views and measured shell are coherent. The three additional shared arcade bays and garage upper structure are outside the supplied asset. South and garage-edge finish details have weak evidence.",
+      "source_ids": [
+        "REF-03",
+        "REF-04",
+        "REF-06",
+        "REF-12",
+        "GIS-02"
+      ],
+      "model_views": [
+        "exterior/north.png",
+        "exterior/south.png",
+        "exterior/east.png",
+        "exterior/west.png",
+        "exterior/southwest.png"
+      ]
+    }
+  },
+  "interior_score": 6.33,
+  "interior_status": "partial",
+  "interior": {
+    "score": 6.33,
+    "max_score": 10.0,
+    "scored": true,
+    "status": "partial",
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 1.8,
+        "deducted": 1.2,
+        "finding": "Nine interior floor spots read 0.030 m while the arcade control is clear. The actual Basement Study Area and its floor and stair are absent, so vertical completeness cannot be awarded.",
+        "source_ids": [
+          "Purdue OGSPS PGSC building page",
+          "GIS-01"
+        ],
+        "model_views": [
+          "detail/interior_cutaway.jpg",
+          "inside/conference.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 1.94,
+        "deducted": 1.06,
+        "finding": "The former lobby-to-108 partition blockage clears for the same ray. The named ground rooms are represented, while the detailed current floor plan and the Basement are unavailable in the asset.",
+        "source_ids": [
+          "Purdue OGSPS PGSC building page",
+          "REF-12"
+        ],
+        "model_views": [
+          "detail/interior_cutaway.jpg",
+          "inside/boardroom.jpg",
+          "inside/meeting_112.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.39,
+        "deducted": 0.61,
+        "finding": "Representative appliances and cabinets, lounge wood frames and green seats, and the Room 108 whiteboard improve comparison. Vending, exact seating and room equipment distributions and the Basement are incomplete.",
+        "source_ids": [
+          "Purdue OGSPS room 105, 108, 112, kitchen, lounge and basement photographs"
+        ],
+        "model_views": [
+          "inside/kitchen.jpg",
+          "inside/lounge.jpg",
+          "inside/boardroom.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.2,
+        "deducted": 0.8,
+        "finding": "Added carpets, sage upholstery and honey maple better distinguish rooms. Repeated carpet pattern, wall art, ceiling lighting grids and surface characterization remain schematic.",
+        "source_ids": [
+          "Purdue OGSPS room 105, 108, 112, kitchen and lounge photographs"
+        ],
+        "model_views": [
+          "inside/kitchen.jpg",
+          "inside/lounge.jpg",
+          "inside/boardroom.jpg",
+          "inside/conference.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Exact SHA, GIS FID 526 and expected scene and collection verified."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Current close South edge and garage-side finishes, ground-floor partitions and Basement level/circulation geometry remain unverified."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Storefront words and Room 108 passage now pass. The alternating storefront imagery, public-room fit-out and Basement remain incomplete."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent Blender 5.3.0 reopen with 74 active meshes."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected collection and identity root present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No unpacked file images, linked Blender libraries, missing materials or empty active meshes."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Same bounds, retained FID samples and 19 matching exterior fingerprints. The five changed objects are the storefront graphics."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "inside/reception.jpg",
+    "inside/boardroom.jpg",
+    "inside/conference.jpg",
+    "inside/kitchen.jpg",
+    "inside/lounge.jpg",
+    "inside/meeting_112.jpg",
+    "detail/front_ref02.jpg",
+    "detail/front_eyelevel.jpg",
+    "detail/reception_desk.jpg",
+    "detail/interior_cutaway.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false,
+  "inherited_exterior_review": "R02 full fa\u00e7ade/roof comparison carried forward for 19 exactly matching exterior objects. Five changed graphics objects were visually reviewed from the same camera."
+}
