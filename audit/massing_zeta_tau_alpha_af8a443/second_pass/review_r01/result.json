@@ -1,0 +1,188 @@
+{
+  "building_id": "massing_zeta_tau_alpha_af8a443",
+  "revision": "second_pass_r01",
+  "asset_path": "modular/buildings/zeta_tau_alpha.blend",
+  "asset_sha256": "4ad130645c8f8fe0e3478bf827836fa92a761db5ec102cdff15fc25d0dbf9134",
+  "baseline_sha256": "1e9b54a032ac508e3e473e1757b6edce6ee8724b581c884d54e984572ed8a7af",
+  "reviewer": "independent review agent",
+  "reviewed_at": "2026-12-12T06:01:29.896144+00:00",
+  "score": 5.05,
+  "interior_score": 1.9,
+  "max_score": 10,
+  "criteria": {
+    "openings": {
+      "max": 3,
+      "awarded": 1.5,
+      "citations": [
+        "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+        "detail.png",
+        "raycast.json"
+      ],
+      "deductions": "Three upper windows present; uncut wall and first assembly offset; fine grid and blue glazing differ from observed sash; other elevations unsupported."
+    },
+    "signature": {
+      "max": 2.5,
+      "awarded": 1.25,
+      "citations": [
+        "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 0\u20134s, 12s",
+        "detail.png",
+        "front.png"
+      ],
+      "deductions": "Four columns and applied letters present. Actual letter forms are serifed; candidate sans serif. Entrance is a plain dark block without the observed white door, transom and lantern."
+    },
+    "form_roof": {
+      "max": 2,
+      "awarded": 1.2,
+      "citations": [
+        "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+        "https://www.google.com/maps/place/118+Waldron+St,+West+Lafayette,+IN+47906/@40.4255967,-86.91789,3a,75y,65.05h,90t/data=!3m5!1e1!3m3!1s8sVKIehKbcyb50bjkmpU1Q!2e0",
+        "roof.png",
+        "front_left.png"
+      ],
+      "deductions": "Broad pitched mass and portico recognizable; five regular dormers and roof junctions remain unverified under obstructed source coverage."
+    },
+    "materials_depth": {
+      "max": 1.5,
+      "awarded": 0.75,
+      "citations": [
+        "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+        "detail.png",
+        "raycast.json"
+      ],
+      "deductions": "Brick and pale trim broadly recognizable, but glazing and sash appear conspicuously different and assemblies project over continuous wall."
+    },
+    "whole_building": {
+      "max": 1,
+      "awarded": 0.35,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 52\u201360s",
+        "rear.png",
+        "left.png",
+        "right.png"
+      ],
+      "deductions": "Several views exist in model; source coverage is insufficient to verify rear/side rhythm, courtyard connection, or whole-building consistency."
+    }
+  },
+  "interior_criteria": {
+    "plan_rooms": {
+      "max": 3,
+      "awarded": 0.4,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 16\u201348s",
+        "interior_cutaway.png",
+        "inspection.json"
+      ],
+      "deductions": "Three plates and generic furniture exist; no source establishes room dimensions, locations, adjacencies or full plan, and modeled spaces lack evidenced room enclosures."
+    },
+    "circulation": {
+      "max": 2,
+      "awarded": 0.4,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 36\u201340s",
+        "inspection.json",
+        "interior_cutaway.png"
+      ],
+      "deductions": "Corridor and stair objects are schematic; location, connections, stairs and floor assignments are unverified."
+    },
+    "visible_rooms": {
+      "max": 2,
+      "awarded": 0.6,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 16\u201332s, 44\u201348s",
+        "inspection.json",
+        "interior_cutaway.png"
+      ],
+      "deductions": "Lounge, dining and beds have generic proxies; Gold Room and study are not visibly reproduced as source-matched spaces."
+    },
+    "finishes_features": {
+      "max": 2,
+      "awarded": 0.35,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535 at 16\u201332s",
+        "interior_cutaway.png"
+      ],
+      "deductions": "No evidenced match to fireplace, wall articulation, dining beams, study and identifiable finishes; movable furnishings cannot establish a plan."
+    },
+    "coverage": {
+      "max": 1,
+      "awarded": 0.15,
+      "citations": [
+        "https://www.tiktok.com/@fetiiride/video/7487308251940277535",
+        "interior_cutaway.png"
+      ],
+      "deductions": "One edited 2025 tour covers selected spaces only; hidden rooms and changes since filming remain unverified."
+    }
+  },
+  "evidence": [
+    "https://zetataualpha.org/uploads/card-images/AlphaThetaWeb2.jpg",
+    "https://www.tiktok.com/@fetiiride/video/7487308251940277535",
+    "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/773?f=pjson",
+    "/tmp/zta-research-checkpoint/README.md",
+    "inspection.json",
+    "raycast.json"
+  ],
+  "reviewed_views": [
+    "front.png",
+    "detail.png",
+    "front_left.png",
+    "front_right.png",
+    "rear.png",
+    "left.png",
+    "right.png",
+    "roof.png",
+    "interior_cutaway.png"
+  ],
+  "findings": [
+    "Serif lettering versus sans-serif model",
+    "Entrance lacks source-visible white door, transom and lantern",
+    "Three windows applied over continuous shell; one projects farther than other two",
+    "Interior remains schematic and unregistered"
+  ],
+  "uncertainties": [
+    "Full rear, ends, roof junctions, dormer total, room locations, floor assignments and private spaces lack sufficient evidence",
+    "No alignment, master or marker checks performed"
+  ],
+  "gates": {
+    "correct_identity": {
+      "status": "pass",
+      "evidence": "Purdue GIS FID 773 and chapter 2022 article identify 118 Waldron / Alpha Theta."
+    },
+    "adequate_exterior_reference_coverage": {
+      "status": "fail",
+      "evidence": "Both ends, full rear, roof and complete corners not covered; courtyard view is unregistered."
+    },
+    "no_material_exterior_discrepancies": {
+      "status": "fail",
+      "evidence": "Serif letters, entrance, sash and wall/window offsets differ or are unresolved."
+    },
+    "saved_file_reopen": {
+      "status": "pass",
+      "evidence": "inspection.json and independently rendered images from native Blender 5.3.0 opening exact SHA."
+    },
+    "expected_collection_export": {
+      "status": "pass",
+      "evidence": "inspection.json records expected scene and asset collection; 600 objects in child collections."
+    },
+    "portable_dependencies": {
+      "status": "pass",
+      "evidence": "inspection.json shows four packed FILE textures and no linked libraries; no external font used."
+    },
+    "no_regression_verified_footprint_orientation_scale": {
+      "status": "unverified",
+      "evidence": "Baseline and candidate shell comparison may support preservation but this review did not perform prohibited alignment or verification checks."
+    },
+    "interior_source_coverage_and_fidelity": {
+      "status": "fail",
+      "evidence": "Unregistered selective tour and schematic rooms, no floor plan."
+    },
+    "master_integration": {
+      "status": "not_checked",
+      "evidence": "Separate coordinator/Tobin-only task, outside review scope."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "interior_acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

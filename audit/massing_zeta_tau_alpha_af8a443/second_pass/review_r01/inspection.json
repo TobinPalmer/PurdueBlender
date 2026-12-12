@@ -1,0 +1,2637 @@
+{
+  "version": "5.3.0",
+  "scene": "Building_massing_zeta_tau_alpha_af8a443",
+  "collection": "Asset_massing_zeta_tau_alpha_af8a443",
+  "collections": {
+    "Asset_massing_zeta_tau_alpha_af8a443": 0,
+    "Collection": 0,
+    "ZTA_Entry_and_Landscape": 7,
+    "ZTA_Exterior": 481,
+    "ZTA_Schematic_Interior": 112
+  },
+  "images": [
+    {
+      "name": "diffuse.jpg",
+      "filepath": "//../../materials/textures/red_brick/diffuse.jpg",
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "height.jpg",
+      "filepath": "//../../materials/textures/red_brick/height.jpg",
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "normal.jpg",
+      "filepath": "//../../materials/textures/red_brick/normal.jpg",
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "Render Result",
+      "filepath": "",
+      "packed": false,
+      "source": "VIEWER"
+    },
+    {
+      "name": "rough.jpg",
+      "filepath": "//../../materials/textures/red_brick/rough.jpg",
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "Viewer Node",
+      "filepath": "",
+      "packed": false,
+      "source": "VIEWER"
+    }
+  ],
+  "libraries": [],
+  "objects": [
+    {
+      "name": "SecondPass_Front_Upper_01_Glass",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.544122695922852,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.054999999701976776,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Meeting_Rail",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.589122772216797,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.07500000298023224
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Rail_-0.28",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.589122772216797,
+        5.0
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Rail_-0.56",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.589122772216797,
+        4.71999979019165
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Rail_0.28",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.589122772216797,
+        5.559999942779541
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Rail_0.56",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.589122772216797,
+        5.840000152587891
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Stile_-0.32",
+      "type": "MESH",
+      "location": [
+        -4.02409553527832,
+        15.589122772216797,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sash_Stile_0.32",
+      "type": "MESH",
+      "location": [
+        -3.3840954303741455,
+        15.589122772216797,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Shutter_-1",
+      "type": "MESH",
+      "location": [
+        -4.644095420837402,
+        15.464122772216797,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Shutter_1",
+      "type": "MESH",
+      "location": [
+        -2.7640953063964844,
+        15.464122772216797,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Sill",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.57412338256836,
+        4.329999923706055
+      ],
+      "dimensions": [
+        1.6200000047683716,
+        0.27000001072883606,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_01_Surround",
+      "type": "MESH",
+      "location": [
+        -3.7040953636169434,
+        15.454122543334961,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.5499999523162842,
+        0.12999999523162842,
+        1.940000057220459
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Glass",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.527726173400879,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.054999999701976776,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Meeting_Rail",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.572726249694824,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.07500000298023224
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Rail_-0.28",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.572726249694824,
+        5.0
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Rail_-0.56",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.572726249694824,
+        4.71999979019165
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Rail_0.28",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.572726249694824,
+        5.559999942779541
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Rail_0.56",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.572726249694824,
+        5.840000152587891
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Stile_-0.32",
+      "type": "MESH",
+      "location": [
+        -1.0590953826904297,
+        15.572726249694824,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sash_Stile_0.32",
+      "type": "MESH",
+      "location": [
+        -0.41909539699554443,
+        15.572726249694824,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Shutter_-1",
+      "type": "MESH",
+      "location": [
+        -1.6790953874588013,
+        15.447726249694824,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Shutter_1",
+      "type": "MESH",
+      "location": [
+        0.20090459287166595,
+        15.447726249694824,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Sill",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.55772590637207,
+        4.329999923706055
+      ],
+      "dimensions": [
+        1.6200000047683716,
+        0.27000001072883606,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_02_Surround",
+      "type": "MESH",
+      "location": [
+        -0.7390953898429871,
+        15.437726020812988,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.5499999523162842,
+        0.12999999523162842,
+        1.940000057220459
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Glass",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.51132869720459,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.054999999701976776,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Meeting_Rail",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.556328773498535,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.07500000298023224
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Rail_-0.28",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.556328773498535,
+        5.0
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Rail_-0.56",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.556328773498535,
+        4.71999979019165
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Rail_0.28",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.556328773498535,
+        5.559999942779541
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Rail_0.56",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.556328773498535,
+        5.840000152587891
+      ],
+      "dimensions": [
+        1.2699999809265137,
+        0.05000000074505806,
+        0.03500000014901161
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Stile_-0.32",
+      "type": "MESH",
+      "location": [
+        1.9059046506881714,
+        15.556328773498535,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sash_Stile_0.32",
+      "type": "MESH",
+      "location": [
+        2.5459046363830566,
+        15.556328773498535,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.03500000014901161,
+        0.05000000074505806,
+        1.649999976158142
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Shutter_-1",
+      "type": "MESH",
+      "location": [
+        1.2859046459197998,
+        15.431328773498535,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Shutter_1",
+      "type": "MESH",
+      "location": [
+        3.1659045219421387,
+        15.431328773498535,
+        5.28000020980835
+      ],
+      "dimensions": [
+        0.28999999165534973,
+        0.11999999731779099,
+        1.75
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Sill",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.541329383850098,
+        4.329999923706055
+      ],
+      "dimensions": [
+        1.6200000047683716,
+        0.27000001072883606,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Front_Upper_03_Surround",
+      "type": "MESH",
+      "location": [
+        2.225904703140259,
+        15.421329498291016,
+        5.28000020980835
+      ],
+      "dimensions": [
+        1.5499999523162842,
+        0.12999999523162842,
+        1.940000057220459
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Pediment_Letter_A",
+      "type": "FONT",
+      "location": [
+        -1.8590954542160034,
+        19.290000915527344,
+        9.1899995803833
+      ],
+      "dimensions": [
+        0.7337000966072083,
+        0.7546000480651855,
+        0.02800000086426735
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Pediment_Letter_T",
+      "type": "FONT",
+      "location": [
+        -0.7390953898429871,
+        19.290000915527344,
+        9.1899995803833
+      ],
+      "dimensions": [
+        0.627000093460083,
+        0.7502000331878662,
+        0.02800000086426735
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "SecondPass_Pediment_Letter_Z",
+      "type": "FONT",
+      "location": [
+        0.38090458512306213,
+        19.290000915527344,
+        9.1899995803833
+      ],
+      "dimensions": [
+        0.6765000820159912,
+        0.7502000331878662,
+        0.02800000086426735
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "ZTA_Continuous_Red_Brick_Exterior_Shell",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        28.028076171875,
+        36.70515060424805,
+        8.030000686645508
+      ],
+      "collections": [
+        "ZTA_Exterior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L2_0",
+      "type": "MESH",
+      "location": [
+        -9.0,
+        10.0,
+        3.9700000286102295
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L2_1",
+      "type": "MESH",
+      "location": [
+        -3.700000047683716,
+        10.0,
+        3.9700000286102295
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L2_2",
+      "type": "MESH",
+      "location": [
+        1.600000023841858,
+        10.0,
+        3.9700000286102295
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L2_3",
+      "type": "MESH",
+      "location": [
+        6.900000095367432,
+        10.0,
+        3.9700000286102295
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L3_0",
+      "type": "MESH",
+      "location": [
+        -9.0,
+        10.0,
+        7.25
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L3_1",
+      "type": "MESH",
+      "location": [
+        -3.700000047683716,
+        10.0,
+        7.25
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L3_2",
+      "type": "MESH",
+      "location": [
+        1.600000023841858,
+        10.0,
+        7.25
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Bed_L3_3",
+      "type": "MESH",
+      "location": [
+        6.900000095367432,
+        10.0,
+        7.25
+      ],
+      "dimensions": [
+        1.350000023841858,
+        2.049999952316284,
+        0.4000000059604645
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L2_0",
+      "type": "MESH",
+      "location": [
+        -7.849999904632568,
+        8.649999618530273,
+        4.150000095367432
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L2_1",
+      "type": "MESH",
+      "location": [
+        -2.549999952316284,
+        8.649999618530273,
+        4.150000095367432
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L2_2",
+      "type": "MESH",
+      "location": [
+        2.75,
+        8.649999618530273,
+        4.150000095367432
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L2_3",
+      "type": "MESH",
+      "location": [
+        8.050000190734863,
+        8.649999618530273,
+        4.150000095367432
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L3_0",
+      "type": "MESH",
+      "location": [
+        -7.849999904632568,
+        8.649999618530273,
+        7.429999828338623
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L3_1",
+      "type": "MESH",
+      "location": [
+        -2.549999952316284,
+        8.649999618530273,
+        7.429999828338623
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L3_2",
+      "type": "MESH",
+      "location": [
+        2.75,
+        8.649999618530273,
+        7.429999828338623
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Desk_L3_3",
+      "type": "MESH",
+      "location": [
+        8.050000190734863,
+        8.649999618530273,
+        7.429999828338623
+      ],
+      "dimensions": [
+        1.149999976158142,
+        0.5799999833106995,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_0_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -4.599999904632568,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_0_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -3.799999952316284,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_0_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -4.599999904632568,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_0_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -3.799999952316284,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_1_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -0.20000000298023224,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_1_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        0.6000000238418579,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_1_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -0.20000000298023224,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_1_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        0.6000000238418579,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_2_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        4.199999809265137,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_2_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        5.0,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_2_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        4.199999809265137,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L1_2_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        5.0,
+        0.7799999713897705
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_0_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -4.599999904632568,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_0_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -3.799999952316284,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_0_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -4.599999904632568,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_0_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -3.799999952316284,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_1_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -0.20000000298023224,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_1_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        0.6000000238418579,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_1_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -0.20000000298023224,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_1_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        0.6000000238418579,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_2_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        4.199999809265137,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_2_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        5.0,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_2_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        4.199999809265137,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L2_2_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        5.0,
+        3.930000066757202
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_0_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -4.599999904632568,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_0_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -3.799999952316284,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_0_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -4.599999904632568,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_0_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -3.799999952316284,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_1_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        -0.20000000298023224,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_1_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        0.6000000238418579,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_1_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        -0.20000000298023224,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_1_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        0.6000000238418579,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_2_-0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        4.199999809265137,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_2_-0.65_0.4",
+      "type": "MESH",
+      "location": [
+        4.949999809265137,
+        5.0,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_2_0.65_-0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        4.199999809265137,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Chair_L3_2_0.65_0.4",
+      "type": "MESH",
+      "location": [
+        6.25,
+        5.0,
+        7.210000038146973
+      ],
+      "dimensions": [
+        0.47999998927116394,
+        0.47999998927116394,
+        0.5199999809265137
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L1_0",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        -4.199999809265137,
+        1.0499999523162842
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L1_1",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        0.20000000298023224,
+        1.0499999523162842
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L1_2",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        4.599999904632568,
+        1.0499999523162842
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L2_0",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        -4.199999809265137,
+        4.199999809265137
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L2_1",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        0.20000000298023224,
+        4.199999809265137
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L2_2",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        4.599999904632568,
+        4.199999809265137
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L3_0",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        -4.199999809265137,
+        7.480000019073486
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L3_1",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        0.20000000298023224,
+        7.480000019073486
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Dining_Table_L3_2",
+      "type": "MESH",
+      "location": [
+        5.599999904632568,
+        4.599999904632568,
+        7.480000019073486
+      ],
+      "dimensions": [
+        2.0,
+        0.949999988079071,
+        0.11999999731779099
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Ground_Floor_Plate",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        28.028076171875,
+        36.70515060424805,
+        0.13999998569488525
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Level_2_Plate",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        28.028076171875,
+        36.70515060424805,
+        0.1400001049041748
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Level_3_Plate",
+      "type": "MESH",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        28.028076171875,
+        36.70515060424805,
+        0.1399998664855957
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L1_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -4.0,
+        0.9200000166893005
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L1_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        0.800000011920929,
+        0.9200000166893005
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L1_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        5.599999904632568,
+        0.9200000166893005
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L2_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -4.0,
+        4.070000171661377
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L2_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        0.800000011920929,
+        4.070000171661377
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L2_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        5.599999904632568,
+        4.070000171661377
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L3_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -4.0,
+        7.349999904632568
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L3_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        0.800000011920929,
+        7.349999904632568
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Sofa_L3_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        5.599999904632568,
+        7.349999904632568
+      ],
+      "dimensions": [
+        2.200000047683716,
+        0.8500000238418579,
+        0.7200000286102295
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L1_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -2.799999952316284,
+        0.800000011920929
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L1_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        2.0,
+        0.800000011920929
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L1_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        6.800000190734863,
+        0.800000011920929
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L2_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -2.799999952316284,
+        3.950000047683716
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L2_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        2.0,
+        3.950000047683716
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L2_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        6.800000190734863,
+        3.950000047683716
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L3_0",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        -2.799999952316284,
+        7.230000019073486
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L3_1",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        2.0,
+        7.230000019073486
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Lounge_Table_L3_2",
+      "type": "MESH",
+      "location": [
+        -7.199999809265137,
+        6.800000190734863,
+        7.230000019073486
+      ],
+      "dimensions": [
+        1.0,
+        0.75,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Main_Corridor_Level_1",
+      "type": "MESH",
+      "location": [
+        -0.7390955090522766,
+        2.4000000953674316,
+        0.5400000214576721
+      ],
+      "dimensions": [
+        2.200000047683716,
+        19.0,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Main_Corridor_Level_2",
+      "type": "MESH",
+      "location": [
+        -0.7390955090522766,
+        2.4000000953674316,
+        3.690000057220459
+      ],
+      "dimensions": [
+        2.200000047683716,
+        19.0,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Main_Corridor_Level_3",
+      "type": "MESH",
+      "location": [
+        -0.7390955090522766,
+        2.4000000953674316,
+        6.96999979019165
+      ],
+      "dimensions": [
+        2.200000047683716,
+        19.0,
+        0.10000000149011612
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Core_L1",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.0,
+        0.9200000166893005
+      ],
+      "dimensions": [
+        2.0,
+        4.0,
+        0.20000000298023224
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Core_L2",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.0,
+        4.070000171661377
+      ],
+      "dimensions": [
+        2.0,
+        4.0,
+        0.20000000298023224
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Core_L3",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.0,
+        7.349999904632568
+      ],
+      "dimensions": [
+        2.0,
+        4.0,
+        0.20000000298023224
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_0",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -10.300000190734863,
+        0.6499999761581421
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_1",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.920000076293945,
+        0.8100000023841858
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_2",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.539999961853027,
+        0.9700000286102295
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_3",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.15999984741211,
+        1.1299999952316284
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_4",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.779999732971191,
+        1.2899999618530273
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_5",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.399999618530273,
+        1.4500000476837158
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_6",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.020000457763672,
+        1.6100000143051147
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L1_7",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -7.639999866485596,
+        1.7699999809265137
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_0",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -10.300000190734863,
+        3.799999952316284
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_1",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.920000076293945,
+        3.9600000381469727
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_2",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.539999961853027,
+        4.119999885559082
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_3",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.15999984741211,
+        4.28000020980835
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_4",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.779999732971191,
+        4.440000057220459
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_5",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.399999618530273,
+        4.599999904632568
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_6",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.020000457763672,
+        4.760000228881836
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L2_7",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -7.639999866485596,
+        4.920000076293945
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_0",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -10.300000190734863,
+        7.079999923706055
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_1",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.920000076293945,
+        7.239999771118164
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_2",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.539999961853027,
+        7.400000095367432
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_3",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -9.15999984741211,
+        7.559999942779541
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_4",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.779999732971191,
+        7.71999979019165
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_5",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.399999618530273,
+        7.880000114440918
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_6",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -8.020000457763672,
+        8.039999961853027
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    },
+    {
+      "name": "ZTA_Interior_Stair_Tread_L3_7",
+      "type": "MESH",
+      "location": [
+        2.0,
+        -7.639999866485596,
+        8.199999809265137
+      ],
+      "dimensions": [
+        1.5,
+        0.41999998688697815,
+        0.1599999964237213
+      ],
+      "collections": [
+        "ZTA_Schematic_Interior"
+      ]
+    }
+  ]
+}
