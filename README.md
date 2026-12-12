@@ -73,7 +73,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | **[10.0/10 (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/) |
 | 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [6.6/10 ext (r02)](audit/massing_union_club_hotel_0d22460/second_pass/review_r02/result.json) |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | **[10.0/10 (r05)](audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/hampton_hall_of_civil_engineering_hamp_9715f0e/) |
-| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.5/10 ext (r02)](audit/peirce_hall/second_pass/review_r02/result.json) |
+| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.75/10 ext · 8.8/10 int (r03)](audit/peirce_hall/second_pass/review_r03/result.json) |
 | 35 | [Wang Hall](modular/buildings/wang_hall_wang_0dac5ab.blend) | Tobin | **[10.0/10 (r02)](audit/wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wang_hall_wang_0dac5ab/) |
 | 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | In progress |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | **[10.0/10 (r05)](audit/heine_pharmacy/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/heine_pharmacy/) |
