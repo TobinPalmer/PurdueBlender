@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\jnsn\\modular\\buildings\\massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+ "asset_sha256": "1ee4b5ee8527973f7f672ba4a439e86b8543cfc3bd419bf477ff5f1799e338ba",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1264,
+ "mesh_count": 1226,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -176.709,
+   -133.656
+  ],
+  [
+   201.393,
+   244.169
+  ],
+  [
+   0.0,
+   9.085
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

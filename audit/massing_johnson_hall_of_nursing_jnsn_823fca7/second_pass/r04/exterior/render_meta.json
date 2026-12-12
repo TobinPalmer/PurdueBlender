@@ -1,0 +1,70 @@
+{
+  "sha256": "1ee4b5ee8527973f7f672ba4a439e86b8543cfc3bd419bf477ff5f1799e338ba",
+  "blender": "5.3.0",
+  "views": {
+    "southwest_street": {
+      "eye": [
+        -174.203551,
+        177.855547,
+        3.3
+      ],
+      "target": [
+        -160.21405099999998,
+        217.658717,
+        4.25
+      ],
+      "lens": 42,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "northwest_portal": {
+      "eye": [
+        -201.220441,
+        226.79515200000003,
+        2.65
+      ],
+      "target": [
+        -168.77794899999998,
+        231.32105300000003,
+        3.45
+      ],
+      "lens": 33,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "northeast": {
+      "eye": [
+        -140.02548699999997,
+        262.51871900000003,
+        11.8
+      ],
+      "target": [
+        -154.014987,
+        222.715549,
+        4.15
+      ],
+      "lens": 43,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "roof": {
+      "eye": [
+        -154.15776599999998,
+        221.30856200000002,
+        59
+      ],
+      "target": [
+        -154.15776599999998,
+        221.30856200000002,
+        2.6
+      ],
+      "lens": 32,
+      "ortho": 54,
+      "diagnostic_fill": false,
+      "cutaway": false
+    }
+  }
+}
