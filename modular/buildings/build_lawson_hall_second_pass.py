@@ -10,7 +10,7 @@ WC = str(Path(__file__).resolve().parents[2])
 SP = os.path.join(WC, "modular", "buildings", "second_pass")
 if SP not in sys.path:
     sys.path.insert(0, SP)
-REV = os.environ.get("LWSN_REV", "r04")
+REV = os.environ.get("LWSN_REV", "r05")
 LIB = os.environ.get("LWSN_LIB", "build_lawson_hall_lib")
 BASE = os.environ.get("LWSN_BASE", os.path.join(WC, "base_7a190341cef8.blend"))
 BASE_SHA = "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb"
@@ -220,6 +220,8 @@ for o in sorted((o for o in interior if o.type in ("MESH", "CURVE", "FONT")), ke
 # Interior changes follow inherited-object audits and preserve the exterior shell.
 import build_lawson_hall_interiors_r04 as I
 I.build(coll, root, P1, P3, cut_slab, REP)
+import build_lawson_hall_completion_r05 as C
+C.build(coll, root, cut_slab, REP)
 bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 
 # ------------------------------------------------------------------ save
