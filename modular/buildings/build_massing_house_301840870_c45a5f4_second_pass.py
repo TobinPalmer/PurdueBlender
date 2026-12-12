@@ -132,18 +132,24 @@ def main() -> None:
                 box(left,left+.12,-17.85,-11.38,.001,2.67,"paint_white")
             wall_with_door(left,right,-11.32,door)
             box(left,right,-18.25,-11.37,2.67,2.74,"paint_white")
-            kitchen_run(modern,left+.38,-12.0,floor+.018,0,length=min(3.6,w-1.2))
-            track_sofa(modern,left+1.25,-17.55,floor+.018,0,length=1.80)
-            coffee_table(modern,left+1.40,-16.15,floor+.018,0)
-            tv_console(modern,left+1.35,-14.9,floor+.018,2,width=1.20)
-            round_table(modern,left+2.55,-13.9,floor+.018,chairs=3)
-            x=right-2.84
-            box(x-.06,x+.06,-18.25,-15.05,0,2.67,"paint_grey")
-            box(x,right,-15.1,-15.01,2.12,2.67,"paint_white")
-            box(x,x+.44,-15.1,-15.01,0,2.12,"paint_white")
-            box(x+1.45,right,-15.1,-15.01,0,2.12,"paint_white")
-            box(x+.45,x+1.43,-15.084,-15.037,0,2.1,"oak_dark")
-            tub_bath(modern,x+.08,right-.10,-18.16,-15.19,floor+.018)
+            corner=right>11
+            living=left+1.4 if not corner else 8.74
+            kitchen=left+.38 if not corner else 7.19
+            kitchen_run(modern,kitchen,-12.0,floor+.018,0,length=min(3.6,w-1.2))
+            track_sofa(modern,living,-17.55,floor+.018,0,length=1.80)
+            coffee_table(modern,living,-16.15,floor+.018,0)
+            tv_console(modern,living,-14.9,floor+.018,2,width=1.20)
+            round_table(modern,living+1.15,-13.9,floor+.018,chairs=3)
+            # The corner apartment's bathroom belongs inside the unit so
+            # the east windows remain clear. Exact plans are unavailable.
+            bath_left,bath_right=(left+.11,left+2.86) if corner else (right-2.84,right-.10)
+            for x in (bath_left,bath_right):
+                box(x-.05,x+.05,-18.22,-15.08,0,2.67,"paint_grey")
+            box(bath_left,bath_right,-15.10,-15.01,2.12,2.67,"paint_white")
+            box(bath_left,bath_left+.44,-15.1,-15.01,0,2.12,"paint_white")
+            box(bath_left+1.45,bath_right,-15.1,-15.01,0,2.12,"paint_white")
+            box(bath_left+.45,bath_left+1.43,-15.084,-15.037,0,2.1,"oak_dark")
+            tub_bath(modern,bath_left+.06,bath_right-.05,-18.16,-15.19,floor+.018)
         box(-21.93,11.48,-11.24,-9.10,.001,.017,"carpet_tile")
         box(-21.93,11.48,-11.25,-9.08,2.67,2.74,"paint_white")
         for y0,y1 in ((-6.25,0.0),(0.0,6.7),(6.7,13.95)):
