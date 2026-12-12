@@ -1,0 +1,102 @@
+{
+  "sha256": "1a600677440b18174a498e7fe7dc8e0cb49789cffd761aba67d3e6a4ce33f25a",
+  "blender": "5.3.0",
+  "views": {
+    "reception": {
+      "eye": [
+        -10.7,
+        -1.8,
+        1.58
+      ],
+      "target": [
+        -10.95,
+        -3.3,
+        1.36
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "boardroom": {
+      "eye": [
+        -8.1,
+        -7.98,
+        1.69
+      ],
+      "target": [
+        -6.48,
+        -6.72,
+        1.4
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "conference": {
+      "eye": [
+        0.71,
+        -8.8,
+        1.64
+      ],
+      "target": [
+        3.41,
+        -4.4,
+        1.57
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "kitchen": {
+      "eye": [
+        2.85,
+        0.97,
+        1.67
+      ],
+      "target": [
+        0.8,
+        -2.6,
+        1.58
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "lounge": {
+      "eye": [
+        10,
+        -8.75,
+        1.64
+      ],
+      "target": [
+        13.3,
+        -4.51,
+        1.4
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "meeting_112": {
+      "eye": [
+        -4.4,
+        2.75,
+        1.66
+      ],
+      "target": [
+        -3.06,
+        5.48,
+        1.45
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    }
+  }
+}
