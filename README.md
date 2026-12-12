@@ -41,7 +41,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | Rank | Building / asset | Owner | 10/10 status |
 | ---: | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | **[10.0/10 (r03)](audit/walc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/walc/) |
-| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [9.12/10 ext · 9.06/10 int (r08)](audit/mechanical_engineering/second_pass/review_r08/result.json) |
+| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.4/10 ext · 7.6/10 int (r09)](audit/mechanical_engineering/second_pass/review_r09/result.json) |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
 | 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | **[10.0/10 (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/) |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | **[10.0/10 (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/) |
@@ -85,7 +85,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 43 | [Student Health Center (PUSH)](modular/buildings/student_health_center_push_1200c3b.blend) | Tobin | **[10.0/10 (r06)](audit/student_health_center_push_1200c3b/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/student_health_center_push_1200c3b/) |
 | 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | [8.89/10 ext · 8.34/10 int (r05)](audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/review_r05/result.json) |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | **[10.0/10 (r04)](audit/krannert_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/krannert_building/) |
-| 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | Remaining |
+| 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | [9.28/10 ext · 8.05/10 int (r02)](audit/massing_triangle_fraternity_8477ad9/second_pass/review_r02/result.json) |
 | 47 | [St. Thomas Aquinas Center](modular/buildings/st_thomas_aquinas_5535390.blend) | Tobin | **[10.0/10 (r04)](audit/st_thomas_aquinas_5535390/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/st_thomas_aquinas_5535390/) |
 | 48 | [Native American Educational and Cultural Center](modular/buildings/native_american_educational_and_cultural_center_nacc.blend) | Rossen | Remaining |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | **[10.0/10 (r03)](audit/pi_kappa_phi_50e4645/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/pi_kappa_phi_50e4645/) |
