@@ -1,4 +1,4 @@
-"""Smith Hall R02. Run Blender 5.3 -b asset.blend --python this_script.
+"""Smith Hall R03. Run Blender 5.3 -b asset.blend --python this_script.
 Campus XY retained. Sources: research/second_pass/buildings/massing_smith_hall_4c2018f/.
 """
 import bpy, math, os
@@ -66,7 +66,9 @@ for x in (-269.03,-265.83):box('Buff limestone',x,-411.36,2.65,.38,.65,4.25)
 box('Buff limestone',-267.43,-411.33,4.32,3.65,.75,.43)
 box('Buff limestone',-267.43,-411.29,4.73,3.9,.83,.30)
 for x in (-269.8,-265.05):box('Red brown brick',x,-409.85,.56,.36,3.3,1.12);box('Buff limestone',x,-409.85,1.15,.43,3.4,.12)
-for z in (1.42,1.68,8.63,8.97):box('Buff limestone',-267.43,-411.70,z,36.5,.42,.1)
+for z in (1.42,1.68):
+ for a,b in [(-285.62,-269.1),(-265.75,-249.24)]:box('Buff limestone',(a+b)/2,-411.70,z,b-a,.42,.1)
+for z in (8.63,8.97):box('Buff limestone',-267.43,-411.70,z,36.5,.42,.1)
 for x in (-285.3,-278.5,-269.7,-265.1,-256.5,-249.5):box('Red brown brick',x,-411.51,5.0,.45,.25,7.2);box('Buff limestone',x,-411.47,8.4,.65,.40,.45)
 # side clerestories and south wall
 ys=[-414.2,-417,-419.8,-424.6,-427.4,-430.2]
@@ -96,7 +98,8 @@ for y in [-445,-448,-451,-454,-457,-460,-463,-466,-469,-472,-475]:
 # Creamery and neck.
 facade('x',-451.02,-279.04,-256.35,4.15,[],[],[(-267.5,1.8,3.05)])
 for x in (-279.04,-256.35):facade('y',x,-451.02,-432.89,4.15,[-448,-444,-440,-436],[(1.3,3.75,1.55,0)])
-hip(-279.5,-255.9,-451.5,-438.2,4.15,8.86,-270,-265.5,-446.8,'Creamery dark roof')
+hip(-279.5,-255.9,-451.5,-438.2,4.15,7.2,-271,-264,-444.8,'Creamery dark roof')
+hip(-272.8,-262.3,-451.5,-432.5,4.15,8.0,-267.55,-267.55,-441.7,'Creamery dark roof')
 box('Membrane roof',-267.5,-435.7,4.7,16.5,5.6,.15)
 # first floor with modest separations for circulation; floors are grouped by wing.
 for x,y,w,d in [(-267.43,-422.3,36.0,20.6),(-295.66,-421.2,19.7,35),(-239.3,-421.2,19.3,35),(-296.66,-459,20.8,40),(-267.7,-442,22,17)]:box('Terrazzo floor',x,y,.84,w,d,.22)
@@ -149,10 +152,107 @@ for y in (-433,-428,-423,-418,-413,-408):
 for y in (-419.4,-425.1):partition_x(y,-279,-251,[-275,-270,-262,-256],4.85,8.2)
 for x in (-277,-271,-265,-259,-253):
  for y in (-416,-428):desk(x,y,4.85);chair(x,y+.8,4.85)
+# R03: footprint returns and enclosed wing junctions based on registered S17 and S01.
+# The 1950 wings close at their southern ends and have short courtyard returns.
+facade('x',-439.0,-305.7,-285.62,6,[-302.5,-299.4,-289.0],[(1.73,4.15,1.65,.95)], [(-292.0,1.2,3.0)])
+facade('x',-439.0,-249.24,-229.44,6,[-246.2,-243.2,-235.0],[(1.73,4.15,1.65,.95)], [(-240.0,1.4,3.0)])
+facade('y',-285.62,-439.0,-432.89,6,[-436],[(1.73,4.15,1.55,.95)])
+facade('y',-249.24,-439.0,-432.89,6,[-436],[(1.73,4.15,1.55,.95)])
+# East service projection and south entrance porch, approximate stepped plan outlines.
+facade('x',-431.5,-229.44,-225.2,5.9,[-227.3],[(1.5,4.05,1.45,.95)])
+facade('y',-225.2,-431.5,-412.8,5.9,[-428,-424,-420,-416],[(1.5,4.05,1.45,.95)])
+facade('x',-412.8,-229.44,-225.2,5.9,[],[])
+box('Membrane roof',-227.3,-422.15,5.48,4.3,18.7,.18)
+facade('x',-442.4,-243.5,-235.5,3.15,[],[],[(-239.5,1.8,2.6)])
+for x in (-243.5,-235.5):wall('y',x,-442.4,-439,3.15)
+box('Membrane roof',-239.5,-440.7,3.2,8.1,3.6,.18)
+# 1972 wing offsets and emergency stair at the south end.
+facade('x',-483.7,-298,-294.7,4.4,[],[],[(-296.35,1.2,2.5)])
+for x in (-298,-294.7):wall('y',x,-483.7,-479.68,4.4)
+box('Membrane roof',-296.35,-481.7,4.45,3.4,4.1,.18)
+# Roof edge coping, gutters and simple rooftop equipment.
+for x0,x1 in [(-305.7,-285.62),(-249.24,-229.44)]:
+ for y in (-403.45,-439):box('Buff limestone',(x0+x1)/2,y,6.03,x1-x0,.28,.18)
+ for x in (x0,x1):box('Buff limestone',x,-421.2,6.03,.28,35.55,.18)
+for x,y,w,d in [(-238,-422,3,2),(-242,-429,2.2,1.4),(-300,-446,2.8,1.8),(-290,-458,2,1.5)]:
+ box('Metal',x,y,7.12,w,d,.75);box('Membrane roof',x,y,7.53,w+.2,d+.2,.12)
+# Fine standing roof courses provide visible tiled roof scale.
+for y in [(-433.9+i*.38) for i in range(59)]:
+ # Conform lines to hip slopes; shorten towards the ridge.
+ t=min(max((y+434.38)/11.25,0),max((-410.85-y)/11.25,0),1)
+ width=39.62-19.2*t; z=9.02+5.92*t
+ box('Terracotta roof',-267.31,y,z,width,.035,.035)
+# Plan-informed first floor: partition lines have explicit door gaps.
+def partition_y(x,y0,y1,doors,z0=.95,z1=3.75):
+ cuts=sorted([y0,y1]+[v for d in doors for v in (d-.55,d+.55) if y0<v<y1])
+ for a,b in zip(cuts,cuts[1:]):
+  if not any(abs((a+b)/2-d)<.54 for d in doors):box('Interior warm plaster',x,(a+b)/2,(z0+z1)/2,.16,b-a,z1-z0)
+# East wing central north-south corridor and office suites 127/131/122/123/124.
+for x in (-242.7,-240.1):partition_y(x,-438.8,-403.7,[-435.5,-430,-425,-419,-414,-409])
+for y in (-409.4,-419,-422,-430.5,-435.5):
+ partition_x(y,-249,-242.7,[-246]);partition_x(y,-240.1,-229.7,[-237])
+for x in (-246.3,-243.9,-237.8,-235.1,-232.4):partition_y(x,-409.4,-403.7,[])
+# West auditorium corridor, offices and service rooms.
+for x in (-292.7,-290.3):partition_y(x,-438.8,-403.7,[-435,-430,-425,-419,-414,-409])
+for y in (-409.5,-419,-424.5,-430,-435):partition_x(y,-290.3,-285.8,[-288])
+for x in (-302,-299,-296):partition_y(x,-409.5,-403.7,[])
+# Southwest wing corridor 1H05, laboratories and ancillary rooms 170-183.
+for x in (-298.6,-296.1):partition_y(x,-479.4,-439.1,[-476,-470,-464,-458,-452,-446,-441])
+for y in (-444,-450,-456,-462,-468,-474):
+ partition_x(y,-307,-298.6,[-300]);partition_x(y,-296.1,-286.3,[-294.5])
+for x in (-304,-301):partition_y(x,-456,-439.1,[-446,-452])
+# Creamery H07 central corridor and rooms 150/151/152/160/160A.
+for x in (-270.5,-267.8):partition_y(x,-450.8,-433.0,[-447,-443,-439,-435])
+for y in (-446.4,-438.2):
+ partition_x(y,-278.8,-270.5,[-272]);partition_x(y,-267.8,-256.6,[-266])
+partition_y(-274.5,-446.4,-438.2,[-442])
+# Furnishings: counters, sinks, shelving and office workstations, with corridor clear.
+for y in (-447,-443,-439,-435):
+ for x in (-276,-261):
+  box('Lab blue',x,y,1.37,2.4,.7,.85);box('Slate',x,y,1.83,2.45,.75,.10)
+  box('Metal',x+.65,y,1.91,.50,.37,.07)
+for y in (-476,-470,-464,-458,-452,-446,-441):
+ for x in (-304,-291):
+  box('Lab blue',x,y,1.37,2.2,.7,.85);box('Slate',x,y,1.83,2.25,.75,.10)
+  box('White',x+.4,y,2.25,.45,.35,.7)
+for y in (-436,-432,-427,-423,-416,-412,-406):
+ for x in (-246,-235):desk(x,y);chair(x,y+.65)
+# Door leaves and frame jambs at selected room entries; signs show corridor organization.
+for x,y in [(-242.7,-435.5),(-240.1,-430),(-298.6,-470),(-296.1,-458),(-270.5,-443),(-267.8,-447)]:
+ box('Oak',x,y+.45,2,.12,.8,2.1);box('Metal',x,y-.54,2,.22,.07,2.15)
+# Portal is a deep masonry vestibule with set-back glazed door and stone threshold.
+for x in (-268.45,-266.41):box('Red brown brick',x,-412.1,2,.25,1.0,3.6)
+box('Slate',-267.43,-412.15,.91,2.1,1.25,.12)
+window('x',-412.55,-267.43,1.9,.95,3.35)
+for x in (-267.9,-266.95):box('Metal',x,-412.48,1.8,.05,.06,.5)
+
+# S21 creamery exterior fire escape and rear landing.
+box('Metal',-267.5,-451.75,3.7,2.2,1.3,.14)
+for x in (-268.55,-266.45):box('Metal',x,-452.2,2.1,.10,.10,3.3)
+for i in range(16):
+ x=-273.5+i*.34; z=.85+i*.18
+ box('Metal',x,-452.4,z,.36,.85,.10)
+for i in range(7):
+ x=-273.4+i*.8;z=.9+(x+273.5)*.53
+ box('Metal',x,-452.85,z+.55,.06,.06,1.1)
+# Source S23 exposed beams and suspended strips in east-wing studio.
+for y in (-414,-416.5,-419,-421.5,-424):
+ box('White',-235.5,y,4.8,8.4,.26,.38)
+ box('White',-235.5,y,4.35,5.8,.18,.11)
+ for x in (-237.8,-233.2):box('Metal',x,y,4.58,.035,.035,.45)
+# Work surfaces and a meeting table furnish studio / instructional rooms.
+box('Oak',-236,-416,1.73,2.2,1.3,.12)
+for x in (-237.5,-234.5):
+ for y in (-417,-415):chair(x,y)
+for y in (-414,-418,-422):
+ box('Lab blue',-229.9,y,1.36,.65,2.4,.8);box('Slate',-229.9,y,1.8,.72,2.45,.10)
 # Convert batched meshes to collection.
 for name in V:
  if not V[name]:continue
  data=bpy.data.meshes.new(name);data.from_pydata(V[name],[],F[name]);data.materials.append(mats[name]);data.update();o=bpy.data.objects.new(name,data);coll.objects.link(o);o.parent=root
+# Stone inscription, positioned on the front face of the lintel.
+font=bpy.data.curves.new('SMITH HALL inscription','FONT');font.body='SMITH HALL';font.align_x='CENTER';font.align_y='CENTER';font.size=.35;font.extrude=.002
+ins=bpy.data.objects.new('SMITH HALL inscription',font);coll.objects.link(ins);ins.parent=root;ins.location=(-267.43,-410.899,4.32);ins.rotation_euler=(math.pi/2,0,math.pi);font.materials.append(mats['Bronze frames'])
 # portable and deterministic saved artifact.
 bpy.context.scene.world.color=(.65,.65,.65)
 bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
