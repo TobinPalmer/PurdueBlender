@@ -1,0 +1,341 @@
+{
+  "building_id": "stewart_center",
+  "revision": "r05",
+  "asset_path": "modular/buildings/stewart_center.blend",
+  "asset_sha256": "2279e9d3809fde25a1e8af4d95c8ee3516d65f57cff1d0a0bc7d6134b8996699",
+  "reviewer": "Independent Stewart Center visual reviewer (separate from r05 builder)",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T01:24:44+00:00",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "evidence": [
+    "../sources/",
+    "../r04/comparisons/",
+    "reopen.json",
+    "review_views.json",
+    "../../../../research/second_pass/buildings/stewart_center/interior_layout.md",
+    "../../../../research/second_pass/buildings/stewart_center/coverage_matrix.md"
+  ],
+  "reviewed_views": {
+    "independent": [
+      "north.jpg",
+      "east.jpg",
+      "south.jpg",
+      "west.jpg",
+      "northeast.jpg",
+      "northwest.jpg",
+      "southeast.jpg",
+      "southwest.jpg",
+      "roof.jpg",
+      "west_entrance.jpg",
+      "plan_level1.jpg",
+      "welcome.jpg",
+      "conference.jpg",
+      "loeb_house.jpg",
+      "loeb_proscenium.jpg",
+      "west_foyer.jpg",
+      "fowler.jpg",
+      "hsse.jpg",
+      "theatre.jpg",
+      "admissions.jpg",
+      "west_portals.jpg",
+      "south_pavilion.jpg"
+    ],
+    "builder_supplied": [
+      "../r05/west.jpg",
+      "../r05/welcome_desk.jpg",
+      "../r05/conference.jpg",
+      "../r05/loeb.jpg"
+    ]
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "evidence": [
+        "ea_1336",
+        "ea_1324",
+        "pced_stew_clean",
+        "pmu_stewart_1_se_drone"
+      ],
+      "views": [
+        "west_entrance.jpg",
+        "west_portals.jpg",
+        "south_pavilion.jpg",
+        "east.jpg",
+        "north.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "Loeb's six upper squares and seven lower lights are present, but the three broad lower central lights have solid aprons and the current sash, rail and opening depth do not fully match the photographed flush framed assembly."
+        },
+        {
+          "points": 0.07,
+          "reason": "South windows retain the large stacked bays and upper rows. The visible upper and lower reflection, inset and sash details around the southeast pavilion remain mechanically repetitive and approximate."
+        },
+        {
+          "points": 0.06,
+          "reason": "North service and court window and door details lack complete photographed coverage."
+        }
+      ]
+    },
+    "signature_features": {
+      "max": 2.5,
+      "evidence": [
+        "pced_stew_clean",
+        "ea_1324",
+        "ea_1326",
+        "ea_1327",
+        "ea_lib_1904"
+      ],
+      "views": [
+        "west_entrance.jpg",
+        "west_portals.jpg",
+        "southwest.jpg",
+        "east.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "The west Loeb side exit doors read at plaza level in the model. The modern photo shows a raised entry with steps and a visible landing approach. The steps and railings across adjoining West Foyer portals are visually more segmented than in the modern reference."
+        },
+        {
+          "points": 0.08,
+          "reason": "The west-wing relief is recognizable by placement but remains a shallow simplified panel instead of the tall, clearly figurative stone relief shown in ea_1327."
+        },
+        {
+          "points": 0.07,
+          "reason": "The former Library East pediment and arched ornament are simplified, and the historical photograph does not resolve which decorative elements survive."
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "evidence": [
+        "ea_2770_aerial_2005",
+        "pced_stew_clean",
+        "Indiana aerial and LiDAR reference index"
+      ],
+      "views": [
+        "roof.jpg",
+        "northeast.jpg",
+        "northwest.jpg",
+        "southeast.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "Main building phases and major roof heights read correctly. Several small roof transitions, vents and tower hardware remain generic compared with the modern aerial."
+        },
+        {
+          "points": 0.04,
+          "reason": "The exact built profile of the fly-tower skylight and northeast court deck is not corroborated by close exterior photography."
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "evidence": [
+        "pced_stew_clean",
+        "pmu_stewart_1_se_drone"
+      ],
+      "views": [
+        "south_pavilion.jpg",
+        "west_entrance.jpg",
+        "southwest.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "Red-brown brick is much closer than the earlier bright salmon appearance, but broad clay color variation, mortar and weathering remain too uniform. The oblique south view has diagonal aliasing in brick courses."
+        },
+        {
+          "points": 0.06,
+          "reason": "Terracotta and limestone are distinct, with roof tile joints, frames and segmented stone surrounds still plainer and less tonal than the photo."
+        }
+      ]
+    },
+    "consistency_and_cleanliness": {
+      "max": 1.0,
+      "evidence": [
+        "ea_1348",
+        "pced_stew_clean",
+        "pmu_stewart_1_se_drone"
+      ],
+      "views": [
+        "exterior_contact.jpg",
+        "west_portals.jpg",
+        "south_pavilion.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "All four faces and the full roof were viewed. Recently photographed matching views cover the principal sides unevenly, and north/east sightline registration is approximate."
+        }
+      ]
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "evidence": [
+        "PMU plans first through third and 1958 Loeb section ea_1946",
+        "Purdue Convocations Loeb and Fowler seating plans"
+      ],
+      "views": [
+        "plan_level1.jpg",
+        "loeb_house.jpg",
+        "loeb_proscenium.jpg",
+        "fowler.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "The Loeb and Fowler rakes are compressed inside the modeled grade to first floor height. Their seating slope, depth and visual rise do not match the photographed houses."
+        },
+        {
+          "points": 0.07,
+          "reason": "Above-grade circulation and slab transitions are only partly visible in the available saved-r05 interior and overhead views."
+        }
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "evidence": [
+        "PMU first-floor plan",
+        "HSSE 3D floor map",
+        "Purdue AED plan for the Welcome Center"
+      ],
+      "views": [
+        "plan_level1.jpg",
+        "hsse.jpg",
+        "conference.jpg",
+        "welcome.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.11,
+          "reason": "The visible HSSE study and reception partitions read as generic rectangular volumes rather than the angled rooms and central rotunda relationship documented in the plans."
+        },
+        {
+          "points": 0.07,
+          "reason": "The full above-grade Loeb lobby, fly tower and connected circulation were not independently verified from the available exact-r05 views."
+        },
+        {
+          "points": 0.06,
+          "reason": "Welcome offices and the conference room are furnished, but exact current seating and room arrangement lacks a comparable photo."
+        }
+      ]
+    },
+    "signature_interior_spaces": {
+      "max": 2.0,
+      "evidence": [
+        "Purdue Archives ea_1350",
+        "Purdue Convocations conv_loeb_house",
+        "Purdue Events Fowler photo",
+        "Workshop Architects Stewart theatre photo",
+        "Boilermaker Station pt_welcome_5114"
+      ],
+      "views": [
+        "west_foyer.jpg",
+        "loeb_house.jpg",
+        "loeb_proscenium.jpg",
+        "fowler.jpg",
+        "theatre.jpg",
+        "../r05/welcome_desk.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.14,
+          "reason": "The West Foyer Land Grant mural is a multicolor irregular polygon pattern instead of a figurative painted composition occupying the photographed height and wall field."
+        },
+        {
+          "points": 0.12,
+          "reason": "Loeb has three thin added curved light strips and two slender balcony lines. Reference has four broad cascading coves with equipment, recessed stage and balcony face apertures and much more distinct upholstered seat shapes."
+        },
+        {
+          "points": 0.11,
+          "reason": "Fowler still lacks prominent round ceiling diffusers, curved lower wall and room-specific stage wall details. The renovated theatre clouds remain plain flat shapes rather than the dense wood facets and illuminated soffit grid shown in the source."
+        },
+        {
+          "points": 0.08,
+          "reason": "The station lettering is present, but its sub-signature, video-wall content, millwork, and the reference's variety of ceiling lights remain simplified."
+        }
+      ]
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "evidence": [
+        "Purdue Archives ea_1344 and ea_1350",
+        "Purdue Events Fowler photo",
+        "Workshop Architects Admissions and theatre images",
+        "pt_welcome_5114"
+      ],
+      "views": [
+        "admissions.jpg",
+        "west_foyer.jpg",
+        "conference.jpg",
+        "loeb_house.jpg",
+        "theatre.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "The West Foyer is bright enough that panel and terrazzo relief flatten. Loeb's lower house is dark while its ceiling shows a pronounced light hotspot; the photo has softer distributed cove lighting."
+        },
+        {
+          "points": 0.09,
+          "reason": "Conference interior views retain exposed brick at window returns and indistinct light strips and wall finishes. Admissions offers recognizable clad columns and carpet, with plainer furniture and shorter finish transitions than the source."
+        },
+        {
+          "points": 0.07,
+          "reason": "Glazing and carpet are accounted for where visible, with stylized repeated screen, tile and floor treatments which do not establish full observed interior finish fidelity."
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Match the west Loeb landing, step arrangement and glazed door/transom profile to current published evidence.",
+    "Resolve north and east details with direct photographs and refine documented west relief and roof transitions.",
+    "Replace the geometric West Foyer surface with an evidence-backed figurative mural representation at the observed wall scale.",
+    "Refine the Loeb cove shapes and upholstery and the Fowler and renovated theatre ceiling treatments.",
+    "Refine HSSE canted walls, Welcome displays and the photographed public room finish transitions."
+  ],
+  "uncertainties": [
+    "The north service elevations, fly-tower roof equipment and northeast court details are incompletely photographed.",
+    "It is unclear which early-library pediment details survived later work.",
+    "Some image pairs compare historical and modern finishes. Exact current generic meeting rooms, conference furnishings and circulation areas were not photographed.",
+    "Documented below-grade floors are outside this review's modeling scope."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "The expected library, documented proportions and defining exterior/interior forms match Stewart Center."
+    },
+    "reference_coverage": {
+      "passed": true,
+      "findings": "Coverage supports all broad rubric categories, with gaps deducted in the affected categories."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "West Loeb approach details, the Land Grant mural, major auditorium details and several room-specific finishes remain visibly discrepant."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact hashed library reopened in Blender 5.3.0."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected named export in expected scene, with identity root."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "Zero external assets, libraries, or materialless meshes in the export."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "Local evaluated bounds match documented r04 extents to recorded precision. Campus placement was not inspected."
+    }
+  }
+}

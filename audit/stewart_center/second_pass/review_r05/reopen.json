@@ -1,0 +1,55 @@
+{
+  "asset_sha256": "2279e9d3809fde25a1e8af4d95c8ee3516d65f57cff1d0a0bc7d6134b8996699",
+  "blender_version": "5.3.0",
+  "saved_version": [
+    5,
+    3,
+    31
+  ],
+  "active_scene": "Building_stewart_center",
+  "named_scene_contains_export": true,
+  "export_collection": "Asset_stewart_center",
+  "objects": 1234,
+  "mesh_objects": 1212,
+  "external_libraries": [],
+  "external_image_files": [],
+  "meshes_without_materials": [],
+  "asset_root_world_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "evaluated_mesh_bounds_m": [
+    [
+      -74.30000305175781,
+      -58.025001525878906,
+      -5.960464477539063e-08
+    ],
+    [
+      64.25,
+      42.15999984741211,
+      24.0
+    ]
+  ]
+}
