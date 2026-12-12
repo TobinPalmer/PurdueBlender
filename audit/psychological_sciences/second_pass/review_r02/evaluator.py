@@ -1,0 +1,111 @@
+"""Record the independent Psychological Sciences r02 assessment of the frozen asset."""
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+review_dir = Path(__file__).resolve().parent
+asset = Path(sys.argv[1]) if len(sys.argv)>1 else review_dir.parent / "modular/buildings/psychological_sciences.blend"
+base = Path(sys.argv[2]) if len(sys.argv)>2 else review_dir.parent / "audit/psychological_sciences/second_pass/r02"
+digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+saved = json.loads((review_dir / "fresh_open.json").read_text())
+inspection = json.loads((base / "inspection.json").read_text())
+matched = json.loads((base / "matched/render_meta_matched.json").read_text())
+own = json.loads((review_dir / "render_meta.json").read_text())
+assert digest == "8b07c1d8472ff3cd128ec1f0864dbb97a918b193c6f734d3d6812e77ba7c2be8"
+assert all(m["asset_sha256"] == digest for m in (saved, inspection, matched)) and own["sha256"] == digest
+assert saved["collection"] == "Asset_psychological_sciences" and saved["root_identity"]
+assert saved["active_bounds"][0][2] == 0
+assert not any(saved[k] for k in ("linked_libraries", "unpacked_images", "unrooted_meshes", "active_lights"))
+z = [saved["geometry"][f"PSYC_Interior_Floor_S{i}"]["bounds"][0][2] for i in range(5)]
+assert z == [.28, 3.24, 6.2, 9.16, 12.12]
+
+audit = "audit/psychological_sciences/second_pass/"
+src, ext, match, review = audit+"sources/", audit+"r02/", audit+"r02/matched/", audit+"review_r02/"
+e = src+"EVENTS-PSYC-2022_east_face_750px.jpg"
+n = src+"wayback_2001_psych_dept_building2_w004_x3.jpg"
+s = src+"EARCH-2617_psyc_south_courtyard_crop_x3.jpg"
+aerial = src+"EARCH-2621_psyc_ne_crop_x2.jpg"
+ortho = src+"IND-ORT-2023_psyc_crop.jpg"
+west = src+"CAPS-NW-2024_west_wing_leafoff.jpg"
+stem = src+"CAPS-BANNER-2024_stem_west_vestibule_passthrough.jpg"
+front = src+"CAPS-FRONT-2013_north_entrance_through_glass.jpg"
+sign = src+"PSYC-V1_door_lettering_2014_1600.jpg"
+aed = src+"OEP-2026_psyc_2f_corridor_aed_1600.jpg"
+clinic = src+"CLINIC-70TH-2018_psyc_1f_corridor_doors.jpg"
+corr = src+"DEBRIS-2003_psyc_1120_sign_and_corridor.jpg"
+layout = "research/second_pass/buildings/psychological_sciences/interior_layout.md"
+
+def criterion(maximum, citations, deductions):
+    return {
+        "max":maximum, "awarded":round(maximum - math.fsum(d[0] for d in deductions),2),
+        "citations":citations,
+        "deductions":[{"points":points,"reason":reason,"citations":refs,"reviewed_views":views}
+                      for points,reason,refs,views in deductions],
+    }
+
+exterior = {
+    "windows_and_openings": criterion(3, [e,n,s,west], [
+        (.47,"The upper west elevation is blank brick across the photographed two-row precast window inset and brick side piers.",[west],[review+"west_upper.jpg",match+"c_nw_corner.png"]),
+        (.16,"The eye-level west stem entry is a three-lite screen at the front of a brick rectangle. The camera records a recessed passage and two grouped banks of framed doors separated by a brick pier.",[stem],[review+"west_stem_entry.jpg"]),
+        (.10,"East narrow windows and coffer rhythm align. Concrete joint contrast is too high and some lower stem and west-wing slots remain unverified.",[e,west],[match+"m_events_e.png",match+"c_west_wing.png"]),
+    ]),
+    "signature_architecture": criterion(2.5, [n,sign,front,aerial], [
+        (.18,"The recessed north storefront and gold slash are present. The three-line letters read smaller, thinner and dimmer than the white vinyl reference, and door hardware and internal screen remain indistinct.",[sign,front],[match+"c_n_door_lettering.png",review+"north_entry.jpg"]),
+        (.12,"The brick-pier west inset and west stem passage need articulation beyond opening counts.",[west,stem],[review+"west_upper.jpg",review+"west_stem_entry.jpg"]),
+    ]),
+    "proportions_and_roof": criterion(2, [s,aerial,ortho], [
+        (.22,"The split-color fourth floor and north-east roof link align broadly. Groups of photographed vents, curbs and equipment footprints are missing or simplified, and the membranes read uniformly flat.",[aerial,ortho],[ext+"roof.png",match+"m_earch2621.png",match+"m_earch2618.png"]),
+    ]),
+    "materials_colour_and_depth": criterion(1.5, [e,n,stem,sign], [
+        (.22,"Principal precast faces are smoother and colder than their buff exposed-aggregate references. The brick bond resolves as bright repetitive mortar and sometimes strong aliasing, and storefront glass loses reflection and visibility.",[e,n,stem,sign],[match+"m_events_e.png",review+"west_upper.jpg",review+"west_stem_entry.jpg",review+"north_entry.jpg"]),
+    ]),
+    "whole_building_consistency": criterion(1,[aerial,ortho,west], [
+        (.12,"Massing reads consistently from all four cardinal directions, with the large west wall gap and finer vestibule, areaway and ground-level opening details still unresolved.",[aerial,ortho,west],[ext+"north.png",ext+"south.png",ext+"east.png",ext+"west.png"]),
+    ]),
+}
+interior = {
+    "floor_levels_and_slabs": criterion(3, [layout,e], [
+        (1.82,"Five planes lie between z=0.28 and 12.12 m. The surveyed four above-grade storeys require roughly z=0.15/4.16/8.33/12.60 m. The extra west-wing slab, middle window interception, absent fourth-floor plate and missing circulation through the stack remain.",[layout,e],[review+"interior_stack.jpg",review+"fresh_open.json"]),
+    ]),
+    "layout_follows_evidence": criterion(3, [layout,front,stem,aed], [
+        (1.58,"Reused room and furniture groups are clipped to the shell. They provide generic subdivisions; they do not establish the vestibule-to-corridor route, core relationships and pass-through transitions described by the operational and photographic evidence.",[layout,front,stem,aed],[review+"interior_f2_plan.jpg",review+"interior_stack.jpg",review+"north_entry.jpg"]),
+    ]),
+    "signature_spaces": criterion(2,[aed,clinic,corr,layout],[
+        (1.52,"The modeled second-floor level fails to identify the photographed AED/restroom alcove or the documented clinical suite entrances and core transitions; inaccessible room configurations remain unverified.",[aed,clinic,corr,layout],[review+"interior_f2_plan.jpg",review+"interior_f2_diagnostic.jpg"]),
+    ]),
+    "materials_ceilings_and_lighting": criterion(2,[aed,clinic,corr],[
+        (1.32,"Warm partitions exist. The reopened asset has no lights, ceiling-grid lights or a separate ceiling system. Charcoal floor finishes contrast with the lighting, warm ivory resilient tile, brown corner guards and suspended acoustic grid in the source views.",[aed,clinic,corr],[review+"interior_f2.jpg",review+"interior_f2_diagnostic.jpg",review+"fresh_open.json"]),
+    ]),
+}
+def total(items):
+    assert math.isclose(sum(v["max"] for v in items.values()),10)
+    return round(math.fsum(v["awarded"] for v in items.values()),2)
+
+ext_score, int_score = total(exterior),total(interior)
+gates = {
+    "identity":{"result":"pass","evidence":"Distinct precast main block, stem, narrow NE tower, west wing and split upper mass."},
+    "reference_coverage":{"result":"fail","evidence":"Principal exterior orientations are covered. Upper interior room-by-room plans, central stair flights and locked fourth-floor photos are unavailable, and several exterior small opening details remain occluded."},
+    "no_unresolved_material_discrepancy":{"result":"fail","evidence":"Plain west wall misses its precast opening group. Interior story stack, circulation, ceiling and illumination differ materially from evidence."},
+    "reopen":{"result":"pass","evidence":"Exact SHA independently reopened in Blender 5.3.0."},
+    "collection":{"result":"pass","evidence":"Expected scene and Asset collection, identity root, all active meshes root-parented."},
+    "portability":{"result":"pass","evidence":"No external libraries or unpacked file images."},
+    "no_footprint_regression":{"result":"pass","evidence":"Roof-top orthophoto and current 77.826 m east-west bounds show the principal ring is retained while detail at the north and Peirce boundary differs. No active geometry extends below reference grade."},
+}
+accepted = ext_score >= 10 and int_score >= 10 and all(g["result"]=="pass" for g in gates.values())
+principals = json.loads((base/"render_settings.json").read_text())["cameras"]
+assert len(principals)==13 and len(own["views"])==7
+paths = [base/(n+".png") for n in principals]+[base/"matched"/(n+".png") for n in matched["cameras"]]+[review_dir/(n+".jpg") for n in own["views"]]
+assert all(p.is_file() and p.stat().st_size>0 for p in paths)
+record = {
+    "building_id":"psychological_sciences","revision":"r02","asset_path":"modular/buildings/psychological_sciences.blend","asset_sha256":digest,
+    "reviewer":"Independent visual reviewer","mode":"exterior_and_interior","score":ext_score,
+    "exterior_score":ext_score,"interior_score":int_score,"max_score":10,"criteria":exterior,
+    "interior":{"score":int_score,"max_score":10,"criteria":interior,"scope_exclusions":["Below-grade geometry"],"accepted":int_score>=10},
+    "evidence":[e,n,s,aerial,ortho,west,stem,front,sign,aed,clinic,corr,layout],
+    "reviewed_views":[ext+n+".png" for n in principals]+[match+n+".png" for n in matched["cameras"]]+[review+n+".jpg" for n in own["views"]],
+    "gates":gates,"acceptance_threshold":10,"threshold_approval":None,"accepted":accepted,"overall_accepted":accepted,"valid":True,
+}
+(review_dir/"result.json").write_text(json.dumps(record,indent=2)+"\n")
+print(f"PSYC r02 exterior {ext_score:.2f}/10, interior {int_score:.2f}/10, accepted {accepted}")
