@@ -1,0 +1,92 @@
+{
+  "asset_sha256": "08ef4266b2e4855a2dc61f63e077969a793dce27f3687c3e06c6418d63b5c147",
+  "exterior_score": 4.5,
+  "interior_score": 3.4,
+  "score": 3.4,
+  "score_definition": "lower of exterior and interior",
+  "target_score": 7.0,
+  "passed_7": false,
+  "accepted": false,
+  "criteria": {
+    "exterior": {
+      "massing_and_roof": {
+        "score": 1.1,
+        "max": 2.5,
+        "reason": "Main and low wing recognizable, but eaves too high, dormers reduced and wrong, bulkhead missing."
+      },
+      "openings_and_architecture": {
+        "score": 1.2,
+        "max": 3,
+        "reason": "Porch and some openings present; upper glazing overlays solid gable, dormer windows absent; doors and porch details crude."
+      },
+      "materials_and_detail": {
+        "score": 0.4,
+        "max": 2,
+        "reason": "Gray roof and beige walls contradict reddish roof and blue-gray gable seen in S01; surfaces lack siding and trim."
+      },
+      "footprint_and_identity": {
+        "score": 1.2,
+        "max": 1.5,
+        "reason": "House plus rear wing and porch recognizable; rectangular simplification and missing bulkhead."
+      },
+      "evidence_and_reopen": {
+        "score": 0.6,
+        "max": 1,
+        "reason": "Clean exact reopen, useful dossier, but many elevations obscured and openings estimated."
+      }
+    },
+    "interior": {
+      "layout_and_circulation": {
+        "score": 0.8,
+        "max": 3,
+        "reason": "Schematic partitioning and stair exist, but open stair and upper floor gap, lacking complete enclosed rooms and usable bath partitions."
+      },
+      "program_and_furnishings": {
+        "score": 1.1,
+        "max": 2.5,
+        "reason": "Beds, three simple kitchens and bath blocks represented; rough blocks, incomplete spatial definition and clipping."
+      },
+      "construction_and_finish": {
+        "score": 0.5,
+        "max": 2.5,
+        "reason": "No proper ceilings, doors, stair support or guardrails; opaque solid glazing and crude materials."
+      },
+      "evidence_and_uncertainty": {
+        "score": 1.0,
+        "max": 2,
+        "reason": "Assessor unit mix and comparable palette support broad program; no direct on-site floor plan or photos."
+      }
+    }
+  },
+  "findings": [
+    "Main eave 5.25 m rather than dossier LiDAR 4.34\u20134.50 m; small unglazed dormer shapes lack the observed prominent roof form.",
+    "Reddish-brown shingle roof and dark blue-gray south gable in S01 are modeled flat charcoal and beige.",
+    "North cellar bulkhead, trim, realistic porch details and evidence-backed window openings are absent; south upper panes overlay a solid gable.",
+    "Upper floor has large exposed void; floating stairs have no supports or handrail; unfinished, unenclosed rooms and block fixtures do not provide credible apartment circulation.",
+    "No direct on-site interior evidence; finishes and plan are inferred from other properties. Basement omitted by stated scope."
+  ],
+  "targeted_fixes": [
+    "Rebuild measured main eave and prominent cross-gable/dormers against S01 and S02, including north bulkhead and clean roof intersections.",
+    "Use warm brown shingle and observed dark gable with visible lap siding, fascia, rake and porch detail; cut true windows into gable and provide dormer glazing.",
+    "Rework upper landing, stair and guards; close and furnish rooms with doors, ceilings and coherent kitchen/bath circulation; eliminate fixture and wall intersections.",
+    "Obtain on-site or owner-provided interior and obscured elevation evidence; keep unverified details labeled as estimates."
+  ],
+  "evidence": {
+    "source_aerial": "../sources/s01_esri_z20_2023_ortho_clean.jpg",
+    "source_lidar": "../sources/s02_lidar_3dep_2018_elevation_sections.jpg",
+    "source_interior_comparables": "../sources/s15_weida_lutz_chauncey_interior_palette.jpg",
+    "research": "../../../../research/second_pass/buildings/massing_the_moosehead_lounge_f81529e/README.md",
+    "fresh_renders": [
+      "hero_sw.png",
+      "hero_ne.png",
+      "entrance.png",
+      "roof.png",
+      "interior_main.png",
+      "interior_wing.png",
+      "interior_upper.png",
+      "cutaway.png"
+    ],
+    "render_method": "Clean Blender 5.3 factory-startup reopen; render.py adds audit-only lights/camera, cutaway hides roof/gable and upper floors in memory. Asset never saved.",
+    "portability": "No master or alignment checks performed."
+  }
+}
