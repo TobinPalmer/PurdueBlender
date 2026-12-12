@@ -1,0 +1,33 @@
+{
+  "wold_renovation.jpg": {
+    "source": "Wold Architects & Engineers",
+    "page": "https://www.woldae.com/portfolio/purdue-university-windsor-hall-renovation",
+    "url": "https://wold.imgix.net/images/Project-Profiles/EDU/Higher-Ed/IN-Purdue-University-Windsor-Residence-Hall/Purdue-University-Windsor-Hall-Renovation-1.jpg?w=1200&auto=format",
+    "sha256": "5ca4a314e4a07ed7a2306c8931e68e62c5f07c62be9df8621b93f95ade4c42bb"
+  },
+  "windsor_double_plan.svg": {
+    "source": "Purdue University Residences",
+    "page": "https://www.housing.purdue.edu/my-housing/options/residence-halls/windsor.html",
+    "url": "https://www.housing.purdue.edu/images/measurements/layouts/svgs/windsor_rmlayout_2.svg",
+    "sha256": "dac14c8f853421229a561e5266ee0d1e790f708bfec4c5b41305bbb2ea2db266"
+  },
+  "wood_basement_renovation.jpg": {
+    "source": "RGCollaborative renovation design portfolio",
+    "page": "https://www.rgcollaborative.com/projects/Education/purdue-university-wood-hall",
+    "url": "https://www.rgcollaborative.com/projects/purdue-university-wood-hall/93/Image1-optimized.jpg",
+    "sha256": "542761d8c71d4a91def2efaed9a0756e0447b6ae0fd00c441c6828df4c73e934",
+    "subject": "Wood Hall renovated lower-level common room, based on portfolio description"
+  },
+  "wood_living_room.jpg": {
+    "source": "RGCollaborative",
+    "page": "https://www.rgcollaborative.com/projects/Education/purdue-university-wood-hall",
+    "url": "https://www.rgcollaborative.com/projects/purdue-university-wood-hall/95/Image3-optimized.jpg",
+    "sha256": "4eb607e4d796b9fc685d04ba3b725ec2ff6bec4d23791ba2c1cfe46b203e6a97",
+    "subject": "Wood Hall renovated living room and fireplace"
+  },
+  "project_documents": {
+    "housing": "https://www.housing.purdue.edu/my-housing/options/residence-halls/windsor.html",
+    "dining_design": "https://schooldesigns.com/Projects/purdue-university-windsor-dining-court-2/",
+    "dining_current": "https://dining.purdue.edu/ResidentialDining/locations/windsor.html"
+  }
+}

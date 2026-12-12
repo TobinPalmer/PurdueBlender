@@ -1,0 +1,126 @@
+{
+  "asset_sha256": "95ef156233051123f18869686305285d310ccce410482e2f24a02cd7aacef7aa",
+  "mesh_bounds_local": {
+    "Windsor_Exterior_Shell": [
+      [
+        -55.733,
+        -71.798,
+        0.0
+      ],
+      [
+        55.366,
+        71.745,
+        19.4
+      ]
+    ],
+    "Windsor_Limestone_Trim_Signage": [
+      [
+        -56.133,
+        -71.869,
+        0.0
+      ],
+      [
+        55.65,
+        75.4,
+        20.6
+      ]
+    ],
+    "Windsor_Glazing": [
+      [
+        -55.579,
+        -55.949,
+        1.22
+      ],
+      [
+        53.237,
+        71.809,
+        10.19
+      ]
+    ],
+    "Windsor_Slate_Roofs": [
+      [
+        -56.054,
+        -58.336,
+        7.34
+      ],
+      [
+        55.594,
+        71.454,
+        22.39
+      ]
+    ],
+    "Windsor_Site_Plaza_Walks": [
+      [
+        -39.2,
+        -35.9,
+        0.0
+      ],
+      [
+        52.5,
+        77.5,
+        0.44
+      ]
+    ],
+    "Windsor_Foliage_Landscaping": [
+      [
+        -91.657,
+        -49.842,
+        0.002
+      ],
+      [
+        50.148,
+        80.337,
+        11.363
+      ]
+    ],
+    "Windsor_Interior_Walls_Floors": [
+      [
+        -55.473,
+        -57.85,
+        0.305
+      ],
+      [
+        55.108,
+        71.787,
+        11.21
+      ]
+    ],
+    "Windsor_Interior_Furniture": [
+      [
+        -53.412,
+        -57.192,
+        0.32
+      ],
+      [
+        54.511,
+        70.111,
+        10.81
+      ]
+    ]
+  },
+  "packed_images": [
+    "WND_Art_Courtyard.png",
+    "WND_Dining_Banner.png",
+    "WND_Directory_Board.png",
+    "WND_Exit_Sign.png",
+    "WND_Menu_Bakery.png",
+    "WND_Menu_Harvest.png",
+    "WND_Menu_Mercado.png",
+    "WND_Menu_Pizza.png",
+    "WND_Menu_Portobello.png",
+    "WND_Monitor_Screen.png",
+    "WND_Monument_Sign.png",
+    "WND_Plaque_Dining.png",
+    "WND_Plaque_Vawter.png",
+    "WND_Plaque_Warren.png",
+    "WND_Plaque_Wood.png",
+    "WND_Purdue_Pennant.png",
+    "WND_Rug_Woven.png",
+    "WND_Study_Board.png",
+    "WND_Swipe_Screen.png",
+    "WND_Tudor_Crest.png"
+  ],
+  "unpacked_files": [],
+  "cameras": 0,
+  "fonts": 0
+}
