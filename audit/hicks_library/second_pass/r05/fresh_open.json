@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\hicks_next\\r05\\modular\\buildings\\hicks_library.blend",
+ "asset_sha256": "6778b8e563c809fb1509f6e872fc7b1c62d5d66c4bc3cc275a1fe695cace5a23",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 341,
+ "mesh_count": 332,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -20.302,
+   20.293
+  ],
+  [
+   -14.834,
+   14.983
+  ],
+  [
+   -10.05,
+   4.8
+  ]
+ ],
+ "footprint_object": "HIKS_SP_Roof_Membrane",
+ "footprint_vertex_digest": "27a746decaf6a6a9dd3bc16c11bd4aec74138f5434ea4c62a950bfda36d5c51b",
+ "footprint_vertex_count": 20,
+ "evidence_tag_counts": {}
+}
