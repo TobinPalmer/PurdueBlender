@@ -1,0 +1,36 @@
+{
+  "sha256": "4047405cb122eba36a2b4504d8a85e4585180911aba30a68dd03afb5d9330dce",
+  "scene": "Building_massing_house_301841249_f827941",
+  "collection": "Asset_massing_house_301841249_f827941",
+  "objects": 978,
+  "mesh_objects": 977,
+  "world_bounds": [
+    [
+      -301.6211853027344,
+      -270.3995056152344
+    ],
+    [
+      217.87403869628906,
+      231.99159240722656
+    ],
+    [
+      -2.7755575615628914e-17,
+      11.0600004196167
+    ]
+  ],
+  "root_identity": true,
+  "unpacked_file_images": [],
+  "unparented": [],
+  "features": {
+    "Main hip roof": 1,
+    "South dormer": 30,
+    "North dormer": 70,
+    "Eyebrow": 40,
+    "Sunroom": 64,
+    "Fire escape": 22,
+    "French door": 32,
+    "Stair tread": 28,
+    "Communal dining table": 3,
+    "Estimated dorm bunk": 20
+  }
+}
