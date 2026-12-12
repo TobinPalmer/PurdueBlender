@@ -10,8 +10,8 @@ BASE_SHA = "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f"
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 ASSET = os.path.join(REPO, "modular", "buildings", "math_sciences.blend")
-CACHE_BASE = os.environ.get("MATH_SCI_BASE_BLEND", r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\math_sciences\assets\r00_6b9b873d0f82.blend")
-REPORT = os.environ.get("MATH_SCI_REPORT", os.path.join(REPO, "audit", "math_sciences", "second_pass", "build_report.json"))
+CACHE_BASE = os.environ.get("MATH_SCI_BASE_BLEND", os.path.join(REPO, "base.blend"))
+REPORT = os.environ.get("MATH_SCI_REPORT", os.path.join(REPO, "audit", "math_sciences", "second_pass", "r02", "build_report.json"))
 REV = os.environ.get("MATH_SCI_REV", "r02")
 ASSET_OUT = os.environ.get("MATH_SCI_OUT", ASSET)  # preview builds can write to the cache instead of the asset
 

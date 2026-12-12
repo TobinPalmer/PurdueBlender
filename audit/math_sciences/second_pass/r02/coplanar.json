@@ -1,0 +1,11657 @@
+{
+ "faces": 12712,
+ "pairs_total": 541,
+ "by_object_pair": {
+  "MATH_2026_Library_2022_Plan_Partition_Bases | MATH_2026_Library_2022_Plan_Room_Boundaries": 14.511999999999981,
+  "MATH_10th_Colloquium_Board_Frame | MATH_10th_Feature_Wall_North": 13.727,
+  "MATH_SP_Windows_Precast_White | MATH_SP_Windows_Precast_White": 9.024,
+  "MATH_SP_LowWings_Precast_White | MATH_SP_LowWings_Precast_White": 4.951000000000004,
+  "MATH_SP_Tower_Brick_RedBrown | MATH_SP_Windows_Precast_White": 3.8239999999999985,
+  "MATH_2026_Library_Circulation_Inlay | MATH_2026_Third_Floor_Core_Connector": 3.388,
+  "MATH_SP_Coping_Precast_White | MATH_SP_Coping_Precast_White": 3.2680000000000007,
+  "MATH_2026_Library_Book_Spines | MATH_2026_Library_Book_Spines": 3.1319999999999943,
+  "MATH_Lib_Border_Terrazzo | MATH_Lib_Floor_Terrazzo": 2.889,
+  "MATH_SP_Penthouse_Steel_Galvanized | MATH_SP_Penthouse_Steel_Galvanized": 2.799999999999998,
+  "MATH_SP_Penthouse_Coping_Metal | MATH_SP_Penthouse_Coping_Metal": 2.16,
+  "MATH_Lib_Ceiling | MATH_Lib_Wall_East": 1.1,
+  "MATH_SP_Ground_Metal_Dark | MATH_SP_Ground_Roof_Membrane_Grey": 1.08,
+  "MATH_Lib_Ceiling | MATH_Lib_Wall_South": 0.873,
+  "MATH_10th_Sofa_Back | MATH_10th_Sofa_Base": 0.806,
+  "MATH_2026_Inferred_Group_Room_Doors | MATH_2026_Inferred_Group_Room_Glazing": 0.744,
+  "MATH_Lib_Ceiling | MATH_Lib_Wall_North": 0.528,
+  "MATH_2026_Third_Floor_Stair_Treads | MATH_2026_Third_Floor_Stair_Treads": 0.5040000000000002,
+  "MATH_SP_LowWings_Steel_Galvanized | MATH_SP_LowWings_Steel_Galvanized": 0.43100000000000016,
+  "MATH_SP_Ground_Precast_White | MATH_SP_LowWings_Precast_White": 0.347,
+  "MATH_2026_Testing_Room_352_Door | MATH_2026_Testing_Room_352_Walls": 0.314,
+  "MATH_SP_Screen35_Coping_Metal | MATH_SP_Screen35_Coping_Metal": 0.256,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_-0.9_-3.5": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_-0.9_-1.8": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_0.9_-3.5": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_0.9_-1.8": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_0.9_0.0": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_0.9_1.8": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_0.9_3.5": 0.158,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_-0.9_0.0": 0.157,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_-0.9_1.8": 0.157,
+  "MATH_10th_Conf_Table | MATH_10th_Folio_-0.9_3.5": 0.157,
+  "MATH_SP_LowWings_Metal_Dark | MATH_SP_LowWings_Metal_Dark": 0.13899999999999998,
+  "MATH_10th_Ceiling | MATH_10th_Ceiling": 0.12,
+  "MATH_SP_Ground_Precast_White | MATH_SP_LowWings_Metal_Dark": 0.095,
+  "MATH_2026_Library_2022_Plan_Partition_Bases | MATH_Lib_Book_2_0_8": 0.09,
+  "MATH_2026_Library_2022_Plan_Partition_Bases | MATH_Lib_Book_3_0_8": 0.09,
+  "MATH_10th_Conf_Table | MATH_10th_Laptop_Base_-1.8": 0.088,
+  "MATH_10th_Conf_Table | MATH_10th_Laptop_Base_1.8": 0.088,
+  "MATH_2026_Library_Book_Spines | MATH_Lib_Book_1_2_9": 0.08299999999999999,
+  "MATH_10th_Floor_Walnut_Parquet | MATH_10th_Floor_Walnut_Parquet": 0.06,
+  "MATH_2026_Library_Book_Spines | MATH_Lib_Book_1_1_9": 0.054,
+  "MATH_SP_Ground_Aluminum_Clear_Anodized | MATH_SP_Ground_Aluminum_Clear_Anodized": 0.036000000000000004,
+  "MATH_2026_Library_Book_Spines | MATH_Lib_Book_1_0_9": 0.03,
+  "MATH_2026_Testing_Room_352_Carpet | MATH_2026_Testing_Room_352_Door": 0.016,
+  "MATH_10th_Ceiling | MATH_10th_Feature_Wall_South": 0.012,
+  "MATH_10th_Ceiling | MATH_10th_Feature_Wall_North": 0.012,
+  "MATH_2026_Library_2022_Plan_Partition_Bases | MATH_Lib_Book_2_0_1": 0.011,
+  "MATH_2026_Library_2022_Plan_Partition_Bases | MATH_Lib_Book_3_0_1": 0.011
+ },
+ "pairs": [
+  {
+   "axis": "y",
+   "plane": 13.99,
+   "overlap_m2": 13.727,
+   "a": [
+    "MATH_10th_Feature_Wall_North",
+    "MATH_Dark_Walnut",
+    -1,
+    [
+     4.174,
+     14.15,
+     32.42,
+     35.52
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Colloquium_Board_Frame",
+    "MATH_Honey_Oak",
+    1,
+    [
+     4.174,
+     11.8,
+     33.07,
+     34.87
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 8.052,
+   "overlap_m2": 1.694,
+   "a": [
+    "MATH_2026_Library_Circulation_Inlay",
+    "MATH_2026_Library_Aisle_Carpet",
+    -1,
+    [
+     -4.55,
+     14.45,
+     -8.445,
+     -6.995
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Third_Floor_Core_Connector",
+    "MATH_2026_Library_Aisle_Carpet",
+    -1,
+    [
+     3.875,
+     5.125,
+     -22.71,
+     -7.09
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 8.07,
+   "overlap_m2": 1.694,
+   "a": [
+    "MATH_2026_Library_Circulation_Inlay",
+    "MATH_2026_Library_Aisle_Carpet",
+    1,
+    [
+     -4.55,
+     14.45,
+     -8.445,
+     -6.995
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Third_Floor_Core_Connector",
+    "MATH_2026_Library_Aisle_Carpet",
+    1,
+    [
+     3.875,
+     5.125,
+     -22.71,
+     -7.09
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 15.1,
+   "overlap_m2": 1.1,
+   "a": [
+    "MATH_Lib_Wall_East",
+    "Solar_Ribbon_Glass",
+    -1,
+    [
+     -13.385,
+     8.615,
+     8.055,
+     11.155
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     -13.385,
+     8.615,
+     11.105,
+     11.205
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.66,
+   "overlap_m2": 0.916,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     5.1,
+     12.73,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     5.1,
+     12.73,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.54,
+   "overlap_m2": 0.916,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     5.1,
+     12.73,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     5.1,
+     12.73,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -2.44,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -2.56,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 3.81,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 3.69,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 9.18,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 9.06,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 12.79,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 12.67,
+   "overlap_m2": 0.912,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -4.4,
+     3.2,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 15.1,
+   "overlap_m2": 0.88,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    1,
+    [
+     -13.385,
+     8.615,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    1,
+    [
+     -13.385,
+     8.615,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -13.385,
+   "overlap_m2": 0.873,
+   "a": [
+    "MATH_Lib_Wall_South",
+    "MATH_Honey_Oak",
+    1,
+    [
+     -2.361,
+     15.1,
+     8.055,
+     11.155
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Ceiling",
+    "MATH_Precast_Concrete",
+    -1,
+    [
+     -2.361,
+     15.1,
+     11.105,
+     11.205
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 4.74,
+   "overlap_m2": 0.808,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     6.0,
+     12.73,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     6.0,
+     12.73,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 4.86,
+   "overlap_m2": 0.808,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     6.0,
+     12.73,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     6.0,
+     12.73,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 32.795,
+   "overlap_m2": 0.806,
+   "a": [
+    "MATH_10th_Sofa_Back",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     0.025,
+     0.375,
+     -5.685,
+     -2.753
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_10th_Sofa_Base",
+    "MATH_Leather_Burgundy",
+    1,
+    [
+     0.1,
+     1.5,
+     -5.685,
+     -2.085
+    ],
+    0.9
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 4.74,
+   "overlap_m2": 0.756,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -2.5,
+     3.8,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -2.5,
+     3.8,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 4.86,
+   "overlap_m2": 0.756,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -2.5,
+     3.8,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -2.5,
+     3.8,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -13.385,
+   "overlap_m2": 0.698,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -2.361,
+     15.1,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -2.361,
+     15.1,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.66,
+   "overlap_m2": 0.672,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -2.5,
+     3.1,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -2.5,
+     3.1,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.54,
+   "overlap_m2": 0.672,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -2.5,
+     3.1,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -2.5,
+     3.1,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.658,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.927,
+     15.213,
+     17.973,
+     18.392
+    ],
+    0.79
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     13.642,
+     15.213,
+     17.973,
+     18.856
+    ],
+    0.27
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.658,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.927,
+     15.213,
+     17.973,
+     18.392
+    ],
+    0.79
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     13.642,
+     15.213,
+     17.973,
+     18.856
+    ],
+    0.27
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.647,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.927,
+     -1.097,
+     18.039,
+     18.61
+    ],
+    0.26
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.927,
+     15.213,
+     17.973,
+     18.392
+    ],
+    0.79
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.647,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.927,
+     -1.097,
+     18.039,
+     18.61
+    ],
+    0.26
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.927,
+     15.213,
+     17.973,
+     18.392
+    ],
+    0.79
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 8.615,
+   "overlap_m2": 0.528,
+   "a": [
+    "MATH_Lib_Wall_North",
+    "MATH_Honey_Oak",
+    -1,
+    [
+     4.546,
+     15.1,
+     8.055,
+     11.155
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     4.546,
+     15.1,
+     11.105,
+     11.205
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 8.615,
+   "overlap_m2": 0.422,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    1,
+    [
+     4.546,
+     15.1,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    1,
+    [
+     4.546,
+     15.1,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 3.65,
+   "overlap_m2": 0.42,
+   "a": [
+    "MATH_SP_Ground_Metal_Dark",
+    "MATH_SP_Metal_Dark",
+    -1,
+    [
+     -10.81,
+     -5.55,
+     11.87,
+     11.96
+    ],
+    0.99
+   ],
+   "b": [
+    "MATH_SP_Ground_Roof_Membrane_Grey",
+    "MATH_SP_Roof_Membrane_Grey",
+    1,
+    [
+     -10.8,
+     -5.55,
+     8.95,
+     11.95
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 3.65,
+   "overlap_m2": 0.42,
+   "a": [
+    "MATH_SP_Ground_Metal_Dark",
+    "MATH_SP_Metal_Dark",
+    -1,
+    [
+     -10.81,
+     -5.55,
+     8.94,
+     9.03
+    ],
+    0.99
+   ],
+   "b": [
+    "MATH_SP_Ground_Roof_Membrane_Grey",
+    "MATH_SP_Roof_Membrane_Grey",
+    1,
+    [
+     -10.8,
+     -5.55,
+     8.95,
+     11.95
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.5,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     8.22,
+     -25.62,
+     -25.1
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     4.2,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.5,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     8.22,
+     -25.62,
+     -25.1
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     7.7,
+     8.22,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.5,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     8.22,
+     7.6,
+     8.12
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     4.2,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.5,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     3.68,
+     8.22,
+     7.6,
+     8.12
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     7.7,
+     8.22,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.1,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     8.22,
+     -25.62,
+     -25.1
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     4.2,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.1,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     8.22,
+     -25.62,
+     -25.1
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     7.7,
+     8.22,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.1,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     8.22,
+     7.6,
+     8.12
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     4.2,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 40.1,
+   "overlap_m2": 0.27,
+   "a": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     3.68,
+     8.22,
+     7.6,
+     8.12
+    ],
+    0.89
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     7.7,
+     8.22,
+     -25.62,
+     8.12
+    ],
+    0.98
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.35,
+   "overlap_m2": 0.261,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.232,
+     15.392,
+     17.913,
+     18.098
+    ],
+    0.63
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     13.982,
+     15.392,
+     17.913,
+     18.88
+    ],
+    0.13
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.15,
+   "overlap_m2": 0.261,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.232,
+     15.392,
+     17.913,
+     18.098
+    ],
+    0.63
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     13.982,
+     15.392,
+     17.913,
+     18.88
+    ],
+    0.13
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 3.65,
+   "overlap_m2": 0.24,
+   "a": [
+    "MATH_SP_Ground_Metal_Dark",
+    "MATH_SP_Metal_Dark",
+    -1,
+    [
+     -10.81,
+     -10.72,
+     8.94,
+     11.96
+    ],
+    0.97
+   ],
+   "b": [
+    "MATH_SP_Ground_Roof_Membrane_Grey",
+    "MATH_SP_Roof_Membrane_Grey",
+    1,
+    [
+     -10.8,
+     -5.55,
+     8.95,
+     11.95
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.35,
+   "overlap_m2": 0.21,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.232,
+     -1.448,
+     17.98,
+     18.647
+    ],
+    0.15
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.232,
+     15.392,
+     17.913,
+     18.098
+    ],
+    0.63
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.15,
+   "overlap_m2": 0.21,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.232,
+     -1.448,
+     17.98,
+     18.647
+    ],
+    0.15
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.232,
+     15.392,
+     17.913,
+     18.098
+    ],
+    0.63
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 1.961,
+   "overlap_m2": 0.204,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -4.995,
+     0.098,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -4.995,
+     0.098,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.188,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.45,
+     17.87,
+     0.0,
+     4.35
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Ground_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     17.35,
+     17.6,
+     3.6,
+     4.35
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.178,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.927,
+     -1.097,
+     18.039,
+     18.61
+    ],
+    0.26
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.912,
+     -1.098,
+     18.392,
+     20.327
+    ],
+    0.43
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.178,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.927,
+     -1.097,
+     18.039,
+     18.61
+    ],
+    0.26
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.912,
+     -1.098,
+     18.392,
+     20.327
+    ],
+    0.43
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.4,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     14.61,
+     -28.56,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     -2.35,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.4,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     14.61,
+     -28.56,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.2,
+     14.61,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.4,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     14.61,
+     14.5,
+     14.91
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     -2.35,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.4,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.76,
+     14.61,
+     14.5,
+     14.91
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.2,
+     14.61,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.24,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     14.61,
+     -28.56,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     -2.35,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.24,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     14.61,
+     -28.56,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.2,
+     14.61,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.24,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     14.61,
+     14.5,
+     14.91
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     -2.35,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 37.24,
+   "overlap_m2": 0.168,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.76,
+     14.61,
+     14.5,
+     14.91
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.2,
+     14.61,
+     -28.56,
+     14.91
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -21.46,
+   "overlap_m2": 0.159,
+   "a": [
+    "MATH_SP_Ground_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.136,
+     -5.55,
+     3.6,
+     4.35
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.136,
+     -5.55,
+     0.0,
+     3.7
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_-0.9_-3.5",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     6.175,
+     6.625,
+     -7.56,
+     -7.21
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_-0.9_-1.8",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     6.175,
+     6.625,
+     -5.86,
+     -5.51
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_0.9_-3.5",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     7.975,
+     8.425,
+     -7.56,
+     -7.21
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_0.9_-1.8",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     7.975,
+     8.425,
+     -5.86,
+     -5.51
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_0.9_0.0",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     7.975,
+     8.425,
+     -4.06,
+     -3.71
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_0.9_1.8",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     7.975,
+     8.425,
+     -2.26,
+     -1.91
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.158,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_0.9_3.5",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     7.975,
+     8.425,
+     -0.56,
+     -0.21
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.157,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_-0.9_0.0",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     6.175,
+     6.625,
+     -4.06,
+     -3.71
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.157,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_-0.9_1.8",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     6.175,
+     6.625,
+     -2.26,
+     -1.91
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.157,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Folio_-0.9_3.5",
+    "MATH_Leather_Burgundy",
+    -1,
+    [
+     6.175,
+     6.625,
+     -0.56,
+     -0.21
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -21.435,
+   "overlap_m2": 0.157,
+   "a": [
+    "MATH_2026_Testing_Room_352_Walls",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     9.525,
+     10.435,
+     8.105,
+     11.005
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Testing_Room_352_Door",
+    "MATH_2026_Library_Oak",
+    -1,
+    [
+     10.36,
+     11.14,
+     8.105,
+     10.205
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -21.435,
+   "overlap_m2": 0.157,
+   "a": [
+    "MATH_2026_Testing_Room_352_Door",
+    "MATH_2026_Library_Oak",
+    -1,
+    [
+     10.36,
+     11.14,
+     8.105,
+     10.205
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Testing_Room_352_Walls",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     11.065,
+     11.975,
+     8.105,
+     11.005
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.1,
+   "overlap_m2": 0.15,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    1,
+    [
+     -4.9,
+     -1.141,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    1,
+    [
+     -4.9,
+     -1.141,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -8.99,
+   "overlap_m2": 0.15,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -4.9,
+     -1.159,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -4.9,
+     -1.159,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.41,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.67,
+     -2.6,
+     13.1,
+     13.47
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.67,
+     -5.3,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.41,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.67,
+     -5.3,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.67,
+     -2.6,
+     -27.17,
+     -26.8
+    ],
+    0.94
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.41,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.45,
+     17.47,
+     -27.17,
+     -26.8
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     17.1,
+     17.47,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.41,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.45,
+     17.47,
+     13.1,
+     13.47
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     17.1,
+     17.47,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 32.74,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -5.67,
+     -2.6,
+     13.1,
+     13.47
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -5.67,
+     -5.3,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 32.74,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -5.67,
+     -5.3,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -5.67,
+     -2.6,
+     -27.17,
+     -26.8
+    ],
+    0.94
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 32.74,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.45,
+     17.47,
+     -27.17,
+     -26.8
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     17.1,
+     17.47,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 32.74,
+   "overlap_m2": 0.137,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.45,
+     17.47,
+     13.1,
+     13.47
+    ],
+    0.94
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     17.1,
+     17.47,
+     -27.17,
+     13.47
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 7.6,
+   "overlap_m2": 0.129,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     2.4,
+     12.922,
+     -33.961,
+     -33.585
+    ],
+    0.65
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     12.579,
+     12.922,
+     -33.961,
+     -28.4
+    ],
+    0.71
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -0.39,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 0.49,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 5.81,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 6.69,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 10.51,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 11.39,
+   "overlap_m2": 0.124,
+   "a": [
+    "MATH_2026_Inferred_Group_Room_Glazing",
+    "MATH_2026_Group_Room_Clear_Glass",
+    -1,
+    [
+     0.11,
+     0.19,
+     8.095,
+     10.815
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Inferred_Group_Room_Doors",
+    "MATH_2026_Group_Room_Clear_Glass",
+    1,
+    [
+     0.122,
+     0.177,
+     8.2,
+     10.45
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 36.58,
+   "overlap_m2": 0.123,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     14.55,
+     -28.5,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     -2.35,
+     -28.5,
+     14.85
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 36.58,
+   "overlap_m2": 0.123,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     14.55,
+     -28.5,
+     -28.15
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.2,
+     14.55,
+     -28.5,
+     14.85
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 36.58,
+   "overlap_m2": 0.123,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     14.55,
+     14.5,
+     14.85
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     -2.35,
+     -28.5,
+     14.85
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 36.58,
+   "overlap_m2": 0.123,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.7,
+     14.55,
+     14.5,
+     14.85
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     14.2,
+     14.55,
+     -28.5,
+     14.85
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.001,
+   "overlap_m2": 0.121,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    1,
+    [
+     -1.069,
+     1.944,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    1,
+    [
+     -1.069,
+     1.944,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -4.9,
+   "overlap_m2": 0.116,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -8.993,
+     -6.082,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -8.993,
+     -6.082,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.444,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.444,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.364,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.364,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.356,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.356,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.436,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.436,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.856,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.856,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.936,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.936,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.944,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.944,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.864,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.067,
+     5.283,
+     38.358,
+     40.122
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.864,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.219,
+     6.681,
+     38.355,
+     40.125
+    ],
+    0.07
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.617,
+     7.833,
+     38.358,
+     40.122
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     13.642,
+     15.213,
+     17.973,
+     18.856
+    ],
+    0.27
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     13.642,
+     14.437,
+     18.713,
+     20.38
+    ],
+    0.45
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.113,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     13.642,
+     15.213,
+     17.973,
+     18.856
+    ],
+    0.27
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     13.642,
+     14.437,
+     18.713,
+     20.38
+    ],
+    0.45
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     4.455
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.111,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     5.1,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.099,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.912,
+     2.19,
+     20.317,
+     33.745
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     1.919,
+     10.756,
+     33.381,
+     33.745
+    ],
+    0.96
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.92,
+   "overlap_m2": 0.099,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     1.919,
+     10.756,
+     33.381,
+     33.745
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     10.481,
+     14.437,
+     20.376,
+     33.741
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.099,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.912,
+     2.19,
+     20.317,
+     33.745
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     1.919,
+     10.756,
+     33.381,
+     33.745
+    ],
+    0.96
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.55,
+   "overlap_m2": 0.099,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     1.919,
+     10.756,
+     33.381,
+     33.745
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     10.481,
+     14.437,
+     20.376,
+     33.741
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -21.46,
+   "overlap_m2": 0.095,
+   "a": [
+    "MATH_SP_Ground_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.136,
+     -5.55,
+     3.6,
+     4.35
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_LowWings_Metal_Dark",
+    "MATH_SP_Metal_Dark",
+    1,
+    [
+     -7.136,
+     -5.55,
+     3.7,
+     3.76
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 8.08,
+   "overlap_m2": 0.09,
+   "a": [
+    "MATH_Lib_Book_2_0_8",
+    "Book_Forest",
+    -1,
+    [
+     12.475,
+     12.925,
+     -1.86,
+     -1.11
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     12.67,
+     12.79,
+     -4.4,
+     3.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 8.08,
+   "overlap_m2": 0.09,
+   "a": [
+    "MATH_Lib_Book_3_0_8",
+    "Book_Gold",
+    -1,
+    [
+     12.475,
+     12.925,
+     2.34,
+     3.09
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     12.67,
+     12.79,
+     -4.4,
+     3.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.088,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Laptop_Base_-1.8",
+    "Purdue_Red_Brick",
+    -1,
+    [
+     7.125,
+     7.475,
+     -5.81,
+     -5.56
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.16,
+   "overlap_m2": 0.088,
+   "a": [
+    "MATH_10th_Conf_Table",
+    "MATH_Dark_Walnut",
+    1,
+    [
+     5.6,
+     9.0,
+     -8.785,
+     1.015
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Laptop_Base_1.8",
+    "Purdue_Red_Brick",
+    -1,
+    [
+     7.125,
+     7.475,
+     -2.21,
+     -1.96
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.62,
+   "overlap_m2": 0.084,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.59,
+     -2.6,
+     13.1,
+     13.39
+    ],
+    0.95
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.59,
+     -5.3,
+     -27.09,
+     13.39
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.62,
+   "overlap_m2": 0.084,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.59,
+     -5.3,
+     -27.09,
+     13.39
+    ],
+    0.99
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -5.59,
+     -2.6,
+     -27.09,
+     -26.8
+    ],
+    0.95
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.62,
+   "overlap_m2": 0.084,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.45,
+     17.39,
+     -27.09,
+     -26.8
+    ],
+    0.95
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     17.1,
+     17.39,
+     -27.09,
+     13.39
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 33.62,
+   "overlap_m2": 0.084,
+   "a": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     14.45,
+     17.39,
+     13.1,
+     13.39
+    ],
+    0.95
+   ],
+   "b": [
+    "MATH_SP_Coping_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     17.1,
+     17.39,
+     -27.09,
+     13.39
+    ],
+    0.99
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -21.15,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -20.28,
+     -20.16,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -19.52,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -18.65,
+     -18.53,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -15.08,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -14.21,
+     -14.09,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -13.45,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -12.58,
+     -12.46,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.99,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -8.12,
+     -8.0,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -7.36,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -6.49,
+     -6.37,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -2.91,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.04,
+     -1.92,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -1.28,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -0.41,
+     -0.29,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     3.2,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.07,
+     4.19,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     4.83,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.57,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     5.7,
+     5.82,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -21.27,
+     -21.15,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -21.27,
+     -20.16,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -20.28,
+     -20.16,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -19.64,
+     -19.52,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -19.64,
+     -18.53,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -18.65,
+     -18.53,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -15.2,
+     -15.08,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -15.2,
+     -14.09,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -14.21,
+     -14.09,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -13.57,
+     -13.45,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -13.57,
+     -12.46,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -12.58,
+     -12.46,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -9.11,
+     -8.99,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -9.11,
+     -8.0,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -8.12,
+     -8.0,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -7.48,
+     -7.36,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -7.48,
+     -6.37,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -6.49,
+     -6.37,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.03,
+     -2.91,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.03,
+     -1.92,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -2.04,
+     -1.92,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.4,
+     -1.28,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.4,
+     -0.29,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -0.41,
+     -0.29,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     3.08,
+     3.2,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     3.08,
+     4.19,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.07,
+     4.19,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.71,
+     4.83,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.37,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.71,
+     5.82,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     5.7,
+     5.82,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     4.65,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     5.52,
+     5.64,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     6.28,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.42,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     7.15,
+     7.27,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     4.53,
+     4.65,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     4.53,
+     5.64,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     5.52,
+     5.64,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     6.16,
+     6.28,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.77,
+   "overlap_m2": 0.077,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     6.16,
+     7.27,
+     4.355,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     7.15,
+     7.27,
+     4.455,
+     5.1
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -2.355,
+   "overlap_m2": 0.076,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -13.385,
+     -11.476,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -13.385,
+     -11.476,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -1.186,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_Lib_Floor_Terrazzo",
+    "MATH_2026_Library_Carpet",
+    -1,
+    [
+     -10.783,
+     -8.988,
+     8.0,
+     8.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_Lib_Border_Terrazzo",
+    "MATH_Terrazzo_Charcoal",
+    -1,
+    [
+     -10.783,
+     -8.988,
+     8.007,
+     8.047
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -2.44,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -2.56,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 3.81,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 3.69,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 9.18,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 9.06,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 12.79,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 12.67,
+   "overlap_m2": 0.072,
+   "a": [
+    "MATH_2026_Library_2022_Plan_Room_Boundaries",
+    "MATH_2026_Core_Partition",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.025,
+     11.025
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_2022_Plan_Partition_Bases",
+    "MATH_2026_Library_Partition_Base",
+    -1,
+    [
+     -6.6,
+     -6.0,
+     8.08,
+     8.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.444,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.444,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.364,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.364,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.356,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.356,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.436,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -25.436,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.856,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.856,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.936,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.936,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.944,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.944,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.864,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     4.072,
+     5.278,
+     37.071,
+     38.249
+    ],
+    0.09
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 7.864,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     5.225,
+     6.675,
+     37.069,
+     38.251
+    ],
+    0.08
+   ],
+   "b": [
+    "MATH_SP_Penthouse_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     6.622,
+     7.828,
+     37.071,
+     38.249
+    ],
+    0.09
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 7.6,
+   "overlap_m2": 0.062,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     2.4,
+     2.65,
+     -33.832,
+     -28.4
+    ],
+    0.98
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     2.4,
+     12.922,
+     -33.961,
+     -33.585
+    ],
+    0.65
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -25.02,
+     -23.92,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -24.98,
+     -23.96,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.061,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -25.02,
+     -23.92,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -24.98,
+     -23.96,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -4.59,
+     -3.51,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     -4.55,
+     -3.55,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -27.05,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     15.31,
+     16.39,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     15.35,
+     16.35,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -4.59,
+     -3.51,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     -4.55,
+     -3.55,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 13.35,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     15.31,
+     16.39,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     15.35,
+     16.35,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 4.65,
+   "overlap_m2": 0.06,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.454,
+     -2.06,
+     -33.774,
+     -28.393
+    ],
+    0.62
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -2.303,
+     2.403,
+     -33.832,
+     -33.527
+    ],
+    0.8
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -5.55,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     8.48,
+     9.52,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    -1,
+    [
+     8.52,
+     9.48,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     5.14,
+     5.2
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     4.73,
+     5.2
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     8.696,
+     8.756
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     7.11,
+     8.756
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     12.252,
+     12.312
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     10.666,
+     12.312
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     15.808,
+     15.868
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     14.222,
+     15.868
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     19.364,
+     19.424
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     17.778,
+     19.424
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     22.92,
+     22.98
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     21.334,
+     22.98
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     26.476,
+     26.536
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     24.89,
+     26.536
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 17.35,
+   "overlap_m2": 0.058,
+   "a": [
+    "MATH_SP_Windows_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     8.48,
+     9.52,
+     30.032,
+     30.092
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Tower_Brick_RedBrown",
+    "MATH_SP_Brick_RedBrown",
+    1,
+    [
+     8.52,
+     9.48,
+     28.446,
+     30.092
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.06,
+   "overlap_m2": 0.054,
+   "a": [
+    "MATH_Lib_Book_1_1_9",
+    "Book_Gold",
+    -1,
+    [
+     13.025,
+     13.475,
+     8.68,
+     9.13
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     8.73,
+     9.055
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.06,
+   "overlap_m2": 0.043,
+   "a": [
+    "MATH_Lib_Book_1_2_9",
+    "Book_Navy",
+    -1,
+    [
+     13.025,
+     13.475,
+     9.28,
+     9.73
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.06,
+   "overlap_m2": 0.04,
+   "a": [
+    "MATH_Lib_Book_1_2_9",
+    "Book_Navy",
+    -1,
+    [
+     13.025,
+     13.475,
+     9.28,
+     9.73
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.45,
+   "overlap_m2": 0.04,
+   "a": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     4.178,
+     5.352,
+     35.47,
+     35.57
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     4.95,
+     6.175,
+     35.47,
+     35.57
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.45,
+   "overlap_m2": 0.04,
+   "a": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     4.178,
+     5.352,
+     35.47,
+     35.57
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    -1,
+    [
+     4.95,
+     5.352,
+     35.47,
+     35.57
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 14.45,
+   "overlap_m2": 0.04,
+   "a": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    1,
+    [
+     4.95,
+     6.175,
+     35.47,
+     35.57
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_10th_Ceiling",
+    "MATH_Precast_Concrete",
+    -1,
+    [
+     4.95,
+     5.352,
+     35.47,
+     35.57
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.35,
+   "overlap_m2": 0.038,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -3.232,
+     -1.448,
+     17.98,
+     18.647
+    ],
+    0.15
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    1,
+    [
+     -1.974,
+     -1.448,
+     18.574,
+     20.328
+    ],
+    0.23
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 5.15,
+   "overlap_m2": 0.038,
+   "a": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -3.232,
+     -1.448,
+     17.98,
+     18.647
+    ],
+    0.15
+   ],
+   "b": [
+    "MATH_SP_LowWings_Precast_White",
+    "MATH_SP_Precast_White",
+    -1,
+    [
+     -1.974,
+     -1.448,
+     18.574,
+     20.328
+    ],
+    0.23
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 13.0,
+   "overlap_m2": 0.036,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -33.615,
+     -29.385,
+     1.067,
+     5.963
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -29.42,
+     -29.38,
+     4.95,
+     5.97
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 12.96,
+   "overlap_m2": 0.036,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -33.615,
+     -29.385,
+     1.067,
+     5.963
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -29.42,
+     -29.38,
+     4.95,
+     5.97
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 13.84,
+   "overlap_m2": 0.036,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -33.615,
+     -29.385,
+     1.067,
+     5.963
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -29.42,
+     -29.38,
+     4.95,
+     5.97
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 13.8,
+   "overlap_m2": 0.036,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -33.615,
+     -29.385,
+     1.067,
+     5.963
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -29.42,
+     -29.38,
+     4.95,
+     5.97
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": 1.4,
+   "overlap_m2": 0.035,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -31.5,
+     -30.5,
+     4.97,
+     5.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -31.435,
+     -30.565,
+     5.01,
+     5.05
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.5,
+   "overlap_m2": 0.034,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -14.613,
+     -10.587,
+     1.061,
+     4.615
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -10.62,
+     -10.58,
+     3.6,
+     4.62
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -29.39,
+   "overlap_m2": 0.034,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -14.613,
+     -10.587,
+     1.061,
+     4.615
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -10.62,
+     -10.58,
+     3.6,
+     4.62
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -29.35,
+   "overlap_m2": 0.034,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -14.613,
+     -10.587,
+     1.061,
+     4.615
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -10.62,
+     -10.58,
+     3.6,
+     4.62
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -28.46,
+   "overlap_m2": 0.034,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -14.613,
+     -10.587,
+     1.061,
+     4.615
+    ],
+    0.01
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -10.62,
+     -10.58,
+     3.6,
+     4.62
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "x",
+   "plane": -10.6,
+   "overlap_m2": 0.033,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     -29.4,
+     -28.45,
+     3.62,
+     3.7
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     -29.335,
+     -28.515,
+     3.66,
+     3.7
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.47,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     -5.14,
+     -2.6,
+     12.86,
+     13.04
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     -5.14,
+     -4.96,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.47,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     -5.14,
+     -4.96,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     -5.14,
+     -2.6,
+     -26.79,
+     -26.61
+    ],
+    0.96
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.47,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     14.45,
+     16.94,
+     -26.79,
+     -26.61
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     16.76,
+     16.94,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.47,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     14.45,
+     16.94,
+     12.86,
+     13.04
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    -1,
+    [
+     16.76,
+     16.94,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.55,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     -5.14,
+     -2.6,
+     12.86,
+     13.04
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     -5.14,
+     -4.96,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.55,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     -5.14,
+     -4.96,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     -5.14,
+     -2.6,
+     -26.79,
+     -26.61
+    ],
+    0.96
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.55,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     14.45,
+     16.94,
+     -26.79,
+     -26.61
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     16.76,
+     16.94,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "z",
+   "plane": 35.55,
+   "overlap_m2": 0.032,
+   "a": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     14.45,
+     16.94,
+     12.86,
+     13.04
+    ],
+    0.96
+   ],
+   "b": [
+    "MATH_SP_Screen35_Coping_Metal",
+    "MATH_SP_Coping_Metal",
+    1,
+    [
+     16.76,
+     16.94,
+     -26.79,
+     13.04
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -29.4,
+   "overlap_m2": 0.031,
+   "a": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    -1,
+    [
+     12.95,
+     13.85,
+     4.97,
+     5.05
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_SP_LowWings_Steel_Galvanized",
+    "MATH_SP_Steel_Galvanized",
+    1,
+    [
+     13.015,
+     13.785,
+     5.01,
+     5.05
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.06,
+   "overlap_m2": 0.03,
+   "a": [
+    "MATH_Lib_Book_1_0_9",
+    "Book_Forest",
+    -1,
+    [
+     13.025,
+     13.475,
+     8.08,
+     8.53
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     8.35,
+     8.57
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.1,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.06,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -0.5,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 3.98,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 2.7,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 3.5,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 1.46,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.5,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.1,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.1,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.62,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.22,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -0.98,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.26,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 2.86,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 2.9,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": 3.18,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.54,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.42,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.38,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.26,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -6.22,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.94,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.9,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.78,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.74,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.62,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.58,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.46,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.42,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.3,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.14,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -5.1,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.98,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.94,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.82,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.78,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.66,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.46,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.34,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.3,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.18,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.14,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -4.02,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -3.98,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -3.86,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -3.82,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -3.7,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.54,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.42,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.38,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.26,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -2.06,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.94,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Teal",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.9,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.78,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Brick",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.74,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.62,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Olive",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.58,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    -1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    -1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  },
+  {
+   "axis": "y",
+   "plane": -1.46,
+   "overlap_m2": 0.029,
+   "a": [
+    "MATH_2026_Library_Book_Spines",
+    "MATH_2026_Book_Tan",
+    1,
+    [
+     13.31,
+     13.89,
+     9.11,
+     9.54
+    ],
+    1.0
+   ],
+   "b": [
+    "MATH_2026_Library_Book_Spines",
+    null,
+    1,
+    [
+     13.31,
+     13.89,
+     9.49,
+     9.78
+    ],
+    1.0
+   ]
+  }
+ ]
+}
