@@ -1,0 +1,88 @@
+{
+  "asset_sha256": "376b89ab85b0fecd1f83e31ec336fa5be1afcf0de1abe992617a9492bed8d6ca",
+  "blender": "5.3.0",
+  "views": {
+    "hidden_bar": {
+      "location_local": [
+        8.45,
+        20.62,
+        1.65
+      ],
+      "aim_local": [
+        8.58,
+        22.9,
+        1.54
+      ],
+      "focal_length_mm": 20,
+      "resolution": [
+        850,
+        620
+      ],
+      "review_light_positions_local": [
+        [
+          8.3,
+          22.2,
+          2.54
+        ]
+      ]
+    },
+    "bay_suite": {
+      "location_local": [
+        28.75,
+        42.3,
+        1.61
+      ],
+      "aim_local": [
+        30.64,
+        45.0,
+        1.22
+      ],
+      "focal_length_mm": 20,
+      "resolution": [
+        850,
+        620
+      ],
+      "review_light_positions_local": [
+        [
+          29.87,
+          44.07,
+          2.7
+        ],
+        [
+          27.75,
+          43.13,
+          2.62
+        ]
+      ]
+    },
+    "typical_guestroom": {
+      "location_local": [
+        24.6,
+        48.23,
+        8.4
+      ],
+      "aim_local": [
+        29.41,
+        50.65,
+        7.85
+      ],
+      "focal_length_mm": 20,
+      "resolution": [
+        850,
+        620
+      ],
+      "review_light_positions_local": [
+        [
+          26.68,
+          49.72,
+          9.2
+        ],
+        [
+          28.49,
+          51.2,
+          9.2
+        ]
+      ]
+    }
+  }
+}
