@@ -1,0 +1,933 @@
+{
+  "asset_sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
+  "blender": "5.3.0",
+  "scene": "Building_massing_union_club_hotel_0d22460",
+  "collection": "Asset_massing_union_club_hotel_0d22460",
+  "root": "AssetRoot",
+  "root_is_identity": true,
+  "all_asset_objects": 246,
+  "active_meshes": 245,
+  "empty_active_meshes": [
+    "UCH_CantedBay_Walls"
+  ],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "missing_materials": [],
+  "objects_without_direct_root_parent": [],
+  "active_vertex_bounds_m": [
+    [
+      235.45091,
+      277.90549
+    ],
+    [
+      -284.94016,
+      -165.05453
+    ],
+    [
+      -0.25,
+      21.55
+    ]
+  ],
+  "standing_shell_bounds_m": [
+    [
+      235.45091,
+      277.90549
+    ],
+    [
+      -284.94016,
+      -165.05453
+    ],
+    [
+      -0.00145,
+      21.55
+    ]
+  ],
+  "footprint_vertex_count": 106,
+  "footprint_world_vertex_digest": "334d60eaa40f01eff3ef18439fc2dad790a962a16b4a1c7bd7390e196c320573",
+  "canted_bay_evaluated_vertices": 0,
+  "canted_bay_polygons": 0,
+  "interior_model_room_stamp_count": null,
+  "route_and_atrium_samples": {
+    "vestibule_to_entry": {
+      "start": [
+        31.0,
+        14.41,
+        1.55
+      ],
+      "end": [
+        28.7,
+        14.41,
+        1.55
+      ],
+      "hit": {
+        "object": "UCH_EPart_Walls",
+        "local_hit_m": [
+          30.0,
+          14.41,
+          1.55
+        ]
+      }
+    },
+    "entry_to_lobby": {
+      "start": [
+        23.55,
+        14.4,
+        1.55
+      ],
+      "end": [
+        20.4,
+        14.4,
+        1.55
+      ],
+      "hit": {
+        "object": "UCH_SBody_Walls",
+        "local_hit_m": [
+          21.35,
+          14.4,
+          1.55
+        ]
+      }
+    },
+    "bridge_south_end": {
+      "start": [
+        12.55,
+        10.2,
+        5.2
+      ],
+      "end": [
+        12.55,
+        8.75,
+        5.2
+      ],
+      "hit": {
+        "object": "UCH_SBody_Walls",
+        "local_hit_m": [
+          12.55,
+          8.76,
+          5.2
+        ]
+      }
+    },
+    "bridge_north_end": {
+      "start": [
+        12.55,
+        19.2,
+        5.2
+      ],
+      "end": [
+        12.55,
+        21.3,
+        5.2
+      ],
+      "hit": null
+    },
+    "mid_wing_connection": {
+      "start": [
+        21.7,
+        75.8,
+        5.2
+      ],
+      "end": [
+        21.7,
+        77.72,
+        5.2
+      ],
+      "hit": {
+        "object": "UCH_MidBlock_Walls",
+        "local_hit_m": [
+          21.7,
+          76.95,
+          5.2
+        ]
+      }
+    },
+    "north_wing_connection": {
+      "start": [
+        14.5,
+        81.2,
+        5.2
+      ],
+      "end": [
+        16.0,
+        81.2,
+        5.2
+      ],
+      "hit": {
+        "object": "UCH_NorthBlock_Walls",
+        "local_hit_m": [
+          15.33,
+          81.2,
+          5.2
+        ]
+      }
+    },
+    "west_atrium_glass_void": {
+      "start": [
+        7.35,
+        17.53,
+        6.24
+      ],
+      "end": [
+        7.35,
+        17.53,
+        3.05
+      ],
+      "hit": null
+    },
+    "east_atrium_void": {
+      "start": [
+        17.16,
+        14.6,
+        6.24
+      ],
+      "end": [
+        17.16,
+        14.6,
+        3.05
+      ],
+      "hit": null
+    }
+  },
+  "grand_stair_samples": [
+    {
+      "step": 1,
+      "x": 16.5,
+      "y": 9.621428571428572,
+      "target_z": 0.2285714285714286,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 1,
+      "x": 18.52,
+      "y": 9.621428571428572,
+      "target_z": 0.2285714285714286,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 2,
+      "x": 16.5,
+      "y": 9.264285714285714,
+      "target_z": 0.40714285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 2,
+      "x": 18.52,
+      "y": 9.264285714285714,
+      "target_z": 0.40714285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 3,
+      "x": 16.5,
+      "y": 8.907142857142858,
+      "target_z": 0.5857142857142857,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 3,
+      "x": 18.52,
+      "y": 8.907142857142858,
+      "target_z": 0.5857142857142857,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 4,
+      "x": 16.5,
+      "y": 8.55,
+      "target_z": 0.7642857142857143,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 4,
+      "x": 18.52,
+      "y": 8.55,
+      "target_z": 0.7642857142857143,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 5,
+      "x": 16.5,
+      "y": 8.192857142857143,
+      "target_z": 0.942857142857143,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 5,
+      "x": 18.52,
+      "y": 8.192857142857143,
+      "target_z": 0.942857142857143,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 6,
+      "x": 16.5,
+      "y": 7.835714285714286,
+      "target_z": 1.1214285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 6,
+      "x": 18.52,
+      "y": 7.835714285714286,
+      "target_z": 1.1214285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 7,
+      "x": 16.5,
+      "y": 7.4785714285714295,
+      "target_z": 1.3,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 7,
+      "x": 18.52,
+      "y": 7.4785714285714295,
+      "target_z": 1.3,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 8,
+      "x": 16.5,
+      "y": 7.121428571428572,
+      "target_z": 1.4785714285714286,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 8,
+      "x": 18.52,
+      "y": 7.121428571428572,
+      "target_z": 1.4785714285714286,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 9,
+      "x": 16.5,
+      "y": 6.764285714285715,
+      "target_z": 1.6571428571428573,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 9,
+      "x": 18.52,
+      "y": 6.764285714285715,
+      "target_z": 1.6571428571428573,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 10,
+      "x": 16.5,
+      "y": 6.407142857142858,
+      "target_z": 1.8357142857142859,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 10,
+      "x": 18.52,
+      "y": 6.407142857142858,
+      "target_z": 1.8357142857142859,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 11,
+      "x": 16.5,
+      "y": 6.050000000000001,
+      "target_z": 2.0142857142857142,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 11,
+      "x": 18.52,
+      "y": 6.050000000000001,
+      "target_z": 2.0142857142857142,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 12,
+      "x": 16.5,
+      "y": 5.692857142857144,
+      "target_z": 2.1928571428571426,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 12,
+      "x": 18.52,
+      "y": 5.692857142857144,
+      "target_z": 2.1928571428571426,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 13,
+      "x": 16.5,
+      "y": 5.335714285714286,
+      "target_z": 2.3714285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 13,
+      "x": 18.52,
+      "y": 5.335714285714286,
+      "target_z": 2.3714285714285714,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 14,
+      "x": 16.5,
+      "y": 4.9785714285714295,
+      "target_z": 2.55,
+      "tread_hit": null,
+      "headroom_hit": null
+    },
+    {
+      "step": 14,
+      "x": 18.52,
+      "y": 4.9785714285714295,
+      "target_z": 2.55,
+      "tread_hit": null,
+      "headroom_hit": null
+    }
+  ],
+  "corridor_floor_spot_samples": {
+    "L01": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": null
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": null
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": null
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": null
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": null
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": null
+        }
+      ]
+    },
+    "L02": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": null
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": null
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": null
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": null
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": null
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": null
+        }
+      ]
+    },
+    "L03": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": null
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": null
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": null
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": null
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": null
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": null
+        }
+      ]
+    },
+    "L04": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": null
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": null
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": null
+        }
+      ]
+    },
+    "L05": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": null
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": null
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": null
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": null
+        }
+      ]
+    }
+  },
+  "asset_collection_counts": {}
+}

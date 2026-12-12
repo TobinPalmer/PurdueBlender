@@ -1,0 +1,1591 @@
+{
+  "asset_sha256": "a5e103d30aaf15e20d9609808565533a9f1d77e9f4b88dd58b9dfb7a9dad25c9",
+  "blender": "5.3.0",
+  "scene": "Building_massing_union_club_hotel_0d22460",
+  "collection": "Asset_massing_union_club_hotel_0d22460",
+  "root": "AssetRoot",
+  "root_is_identity": true,
+  "all_asset_objects": 772,
+  "active_meshes": 724,
+  "empty_active_meshes": [],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "missing_materials": [],
+  "objects_without_direct_root_parent": [],
+  "active_vertex_bounds_m": [
+    [
+      235.45091,
+      277.90549
+    ],
+    [
+      -284.94016,
+      -165.05453
+    ],
+    [
+      -0.25,
+      21.55
+    ]
+  ],
+  "standing_shell_bounds_m": [
+    [
+      235.45091,
+      277.90549
+    ],
+    [
+      -284.94016,
+      -165.05453
+    ],
+    [
+      -0.00145,
+      21.55
+    ]
+  ],
+  "footprint_vertex_count": 106,
+  "footprint_world_vertex_digest": "334d60eaa40f01eff3ef18439fc2dad790a962a16b4a1c7bd7390e196c320573",
+  "canted_bay_evaluated_vertices": 1776,
+  "canted_bay_polygons": 1332,
+  "interior_model_room_stamp_count": 185,
+  "route_and_atrium_samples": {
+    "vestibule_to_entry": {
+      "start": [
+        31.0,
+        14.41,
+        1.55
+      ],
+      "end": [
+        28.7,
+        14.41,
+        1.55
+      ],
+      "hit": {
+        "object": "UCH_Vestibule_Walls",
+        "local_hit_m": [
+          30.43,
+          14.41,
+          1.55
+        ]
+      }
+    },
+    "entry_to_lobby": {
+      "start": [
+        23.55,
+        14.4,
+        1.55
+      ],
+      "end": [
+        20.4,
+        14.4,
+        1.55
+      ],
+      "hit": {
+        "object": "UCH_EPart_Walls",
+        "local_hit_m": [
+          21.84,
+          14.4,
+          1.55
+        ]
+      }
+    },
+    "bridge_south_end": {
+      "start": [
+        12.55,
+        10.2,
+        5.2
+      ],
+      "end": [
+        12.55,
+        8.75,
+        5.2
+      ],
+      "hit": {
+        "object": "Enclosed south stair landings",
+        "local_hit_m": [
+          12.55,
+          9.56,
+          5.2
+        ]
+      }
+    },
+    "bridge_north_end": {
+      "start": [
+        12.55,
+        19.2,
+        5.2
+      ],
+      "end": [
+        12.55,
+        21.3,
+        5.2
+      ],
+      "hit": null
+    },
+    "mid_wing_connection": {
+      "start": [
+        21.7,
+        75.8,
+        5.2
+      ],
+      "end": [
+        21.7,
+        77.72,
+        5.2
+      ],
+      "hit": {
+        "object": "UCH_MidBlock_Walls",
+        "local_hit_m": [
+          21.7,
+          76.49,
+          5.2
+        ]
+      }
+    },
+    "north_wing_connection": {
+      "start": [
+        14.5,
+        81.2,
+        5.2
+      ],
+      "end": [
+        16.0,
+        81.2,
+        5.2
+      ],
+      "hit": {
+        "object": "UCH_NorthBlock_Walls",
+        "local_hit_m": [
+          14.86,
+          81.2,
+          5.2
+        ]
+      }
+    },
+    "west_atrium_glass_void": {
+      "start": [
+        7.35,
+        17.53,
+        6.24
+      ],
+      "end": [
+        7.35,
+        17.53,
+        3.05
+      ],
+      "hit": null
+    },
+    "east_atrium_void": {
+      "start": [
+        17.16,
+        14.6,
+        6.24
+      ],
+      "end": [
+        17.16,
+        14.6,
+        3.05
+      ],
+      "hit": null
+    }
+  },
+  "grand_stair_samples": [
+    {
+      "step": 1,
+      "x": 16.5,
+      "y": 9.621428571428572,
+      "target_z": 0.2285714285714286,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          9.6214,
+          0.2286
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 1,
+      "x": 18.52,
+      "y": 9.621428571428572,
+      "target_z": 0.2285714285714286,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          9.6214,
+          0.2286
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 2,
+      "x": 16.5,
+      "y": 9.264285714285714,
+      "target_z": 0.40714285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          9.2643,
+          0.4071
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 2,
+      "x": 18.52,
+      "y": 9.264285714285714,
+      "target_z": 0.40714285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          9.2643,
+          0.4071
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 3,
+      "x": 16.5,
+      "y": 8.907142857142858,
+      "target_z": 0.5857142857142857,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          8.9071,
+          0.5857
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 3,
+      "x": 18.52,
+      "y": 8.907142857142858,
+      "target_z": 0.5857142857142857,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          8.9071,
+          0.5857
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 4,
+      "x": 16.5,
+      "y": 8.55,
+      "target_z": 0.7642857142857143,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          8.55,
+          0.7643
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 4,
+      "x": 18.52,
+      "y": 8.55,
+      "target_z": 0.7642857142857143,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          8.55,
+          0.7643
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 5,
+      "x": 16.5,
+      "y": 8.192857142857143,
+      "target_z": 0.942857142857143,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          8.1929,
+          0.9429
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 5,
+      "x": 18.52,
+      "y": 8.192857142857143,
+      "target_z": 0.942857142857143,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          8.1929,
+          0.9429
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 6,
+      "x": 16.5,
+      "y": 7.835714285714286,
+      "target_z": 1.1214285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          7.8357,
+          1.1214
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 6,
+      "x": 18.52,
+      "y": 7.835714285714286,
+      "target_z": 1.1214285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          7.8357,
+          1.1214
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 7,
+      "x": 16.5,
+      "y": 7.4785714285714295,
+      "target_z": 1.3,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          7.4786,
+          1.3
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 7,
+      "x": 18.52,
+      "y": 7.4785714285714295,
+      "target_z": 1.3,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          7.4786,
+          1.3
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 8,
+      "x": 16.5,
+      "y": 7.121428571428572,
+      "target_z": 1.4785714285714286,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          7.1214,
+          1.4786
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 8,
+      "x": 18.52,
+      "y": 7.121428571428572,
+      "target_z": 1.4785714285714286,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          7.1214,
+          1.4786
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 9,
+      "x": 16.5,
+      "y": 6.764285714285715,
+      "target_z": 1.6571428571428573,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          6.7643,
+          1.6571
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 9,
+      "x": 18.52,
+      "y": 6.764285714285715,
+      "target_z": 1.6571428571428573,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          6.7643,
+          1.6571
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 10,
+      "x": 16.5,
+      "y": 6.407142857142858,
+      "target_z": 1.8357142857142859,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          6.4071,
+          1.8357
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 10,
+      "x": 18.52,
+      "y": 6.407142857142858,
+      "target_z": 1.8357142857142859,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          6.4071,
+          1.8357
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 11,
+      "x": 16.5,
+      "y": 6.050000000000001,
+      "target_z": 2.0142857142857142,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          6.05,
+          2.0143
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 11,
+      "x": 18.52,
+      "y": 6.050000000000001,
+      "target_z": 2.0142857142857142,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          6.05,
+          2.0143
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 12,
+      "x": 16.5,
+      "y": 5.692857142857144,
+      "target_z": 2.1928571428571426,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          5.6929,
+          2.1929
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 12,
+      "x": 18.52,
+      "y": 5.692857142857144,
+      "target_z": 2.1928571428571426,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          5.6929,
+          2.1929
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 13,
+      "x": 16.5,
+      "y": 5.335714285714286,
+      "target_z": 2.3714285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          5.3357,
+          2.3714
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 13,
+      "x": 18.52,
+      "y": 5.335714285714286,
+      "target_z": 2.3714285714285714,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          5.3357,
+          2.3714
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 14,
+      "x": 16.5,
+      "y": 4.9785714285714295,
+      "target_z": 2.55,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          16.5,
+          4.9786,
+          2.55
+        ]
+      },
+      "headroom_hit": null
+    },
+    {
+      "step": 14,
+      "x": 18.52,
+      "y": 4.9785714285714295,
+      "target_z": 2.55,
+      "tread_hit": {
+        "object": "Grand South 14 oak risers",
+        "local_hit_m": [
+          18.52,
+          4.9786,
+          2.55
+        ]
+      },
+      "headroom_hit": null
+    }
+  ],
+  "corridor_floor_spot_samples": {
+    "L01": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": {
+            "object": "L1 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              83.8,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": {
+            "object": "L1 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              92.5,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": {
+            "object": "L1 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              103.2,
+              0.05
+            ]
+          }
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": {
+            "object": "L1 north bar finish",
+            "local_hit_m": [
+              9.2,
+              111.8,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": {
+            "object": "L1 north bar finish",
+            "local_hit_m": [
+              22.0,
+              111.8,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": {
+            "object": "L1 north bar finish",
+            "local_hit_m": [
+              30.6,
+              111.8,
+              0.05
+            ]
+          }
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": {
+            "object": "L1 north fire-stair landings finish",
+            "local_hit_m": [
+              33.4,
+              109.5,
+              0.05
+            ]
+          }
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": {
+            "object": "L1 south wing finish",
+            "local_hit_m": [
+              12.65,
+              25.5,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": {
+            "object": "L1 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              35.4,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": {
+            "object": "L1 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              41.0,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": {
+            "object": "L1 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              43.0,
+              0.05
+            ]
+          }
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": {
+            "object": "L1 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              45.5,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": {
+            "object": "L1 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              57.5,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": {
+            "object": "L1 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              76.5,
+              0.025
+            ]
+          }
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": {
+            "object": "L1 connector finish",
+            "local_hit_m": [
+              21.7,
+              77.6,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": {
+            "object": "L1 connector finish",
+            "local_hit_m": [
+              20.3,
+              80.22,
+              0.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": {
+            "object": "L1 connector finish",
+            "local_hit_m": [
+              15.73,
+              81.22,
+              0.025
+            ]
+          }
+        }
+      ]
+    },
+    "L02": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": {
+            "object": "L2 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              83.8,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": {
+            "object": "L2 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              92.5,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": {
+            "object": "L2 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              103.2,
+              3.65
+            ]
+          }
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": {
+            "object": "L2 north west wing finish",
+            "local_hit_m": [
+              9.2,
+              111.8,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": {
+            "object": "L2 north bar finish",
+            "local_hit_m": [
+              22.0,
+              111.8,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": {
+            "object": "L2 north bar finish",
+            "local_hit_m": [
+              30.6,
+              111.8,
+              3.65
+            ]
+          }
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": {
+            "object": "L2 north fire-stair landings finish",
+            "local_hit_m": [
+              33.4,
+              109.5,
+              3.65
+            ]
+          }
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": {
+            "object": "L2 south wing finish",
+            "local_hit_m": [
+              12.65,
+              25.5,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": {
+            "object": "L2 south wing finish",
+            "local_hit_m": [
+              12.65,
+              35.4,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": {
+            "object": "L2 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              41.0,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": {
+            "object": "L2 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              43.0,
+              3.65
+            ]
+          }
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": {
+            "object": "L2 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              45.5,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": {
+            "object": "L2 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              57.5,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": {
+            "object": "L2 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              76.5,
+              3.625
+            ]
+          }
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": {
+            "object": "L2 connector finish",
+            "local_hit_m": [
+              21.7,
+              77.6,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": {
+            "object": "L2 connector finish",
+            "local_hit_m": [
+              20.3,
+              80.22,
+              3.65
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": {
+            "object": "L2 connector finish",
+            "local_hit_m": [
+              15.73,
+              81.22,
+              3.625
+            ]
+          }
+        }
+      ]
+    },
+    "L03": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": {
+            "object": "L3 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              83.8,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": {
+            "object": "L3 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              92.5,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": {
+            "object": "L3 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              103.2,
+              6.85
+            ]
+          }
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": {
+            "object": "L3 north west wing finish",
+            "local_hit_m": [
+              9.2,
+              111.8,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": {
+            "object": "L3 north bar finish",
+            "local_hit_m": [
+              22.0,
+              111.8,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": {
+            "object": "L3 north bar finish",
+            "local_hit_m": [
+              30.6,
+              111.8,
+              6.85
+            ]
+          }
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": {
+            "object": "L3 north fire-stair landings finish",
+            "local_hit_m": [
+              33.4,
+              109.5,
+              6.85
+            ]
+          }
+        }
+      ],
+      "south_gallery": [
+        {
+          "xy_m": [
+            12.65,
+            25.5
+          ],
+          "result": {
+            "object": "L3 south wing finish",
+            "local_hit_m": [
+              12.65,
+              25.5,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            35.4
+          ],
+          "result": {
+            "object": "L3 south wing finish",
+            "local_hit_m": [
+              12.65,
+              35.4,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            41.0
+          ],
+          "result": {
+            "object": "L3 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              41.0,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            12.65,
+            43.0
+          ],
+          "result": {
+            "object": "L3 south wing corridor finish",
+            "local_hit_m": [
+              12.65,
+              43.0,
+              6.85
+            ]
+          }
+        }
+      ],
+      "middle_gallery": [
+        {
+          "xy_m": [
+            21.74,
+            45.5
+          ],
+          "result": {
+            "object": "L3 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              45.5,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            57.5
+          ],
+          "result": {
+            "object": "L3 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              57.5,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            21.74,
+            76.5
+          ],
+          "result": {
+            "object": "L3 middle wing finish",
+            "local_hit_m": [
+              21.74,
+              76.5,
+              6.85
+            ]
+          }
+        }
+      ],
+      "connector": [
+        {
+          "xy_m": [
+            21.7,
+            77.6
+          ],
+          "result": {
+            "object": "L3 connector finish",
+            "local_hit_m": [
+              21.7,
+              77.6,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            20.3,
+            80.22
+          ],
+          "result": {
+            "object": "L3 connector finish",
+            "local_hit_m": [
+              20.3,
+              80.22,
+              6.85
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            15.73,
+            81.22
+          ],
+          "result": {
+            "object": "L3 connector finish",
+            "local_hit_m": [
+              15.73,
+              81.22,
+              6.85
+            ]
+          }
+        }
+      ]
+    },
+    "L04": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": {
+            "object": "L4 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              83.8,
+              9.95
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": {
+            "object": "L4 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              92.5,
+              9.95
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": {
+            "object": "L4 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              103.2,
+              9.95
+            ]
+          }
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": {
+            "object": "L4 north west wing finish",
+            "local_hit_m": [
+              9.2,
+              111.8,
+              9.95
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": {
+            "object": "L4 north bar finish",
+            "local_hit_m": [
+              22.0,
+              111.8,
+              9.95
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": {
+            "object": "L4 north bar finish",
+            "local_hit_m": [
+              30.6,
+              111.8,
+              9.95
+            ]
+          }
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": {
+            "object": "L4 north fire-stair landings finish",
+            "local_hit_m": [
+              33.4,
+              109.5,
+              9.95
+            ]
+          }
+        }
+      ]
+    },
+    "L05": {
+      "north_west_gallery": [
+        {
+          "xy_m": [
+            6.8,
+            83.8
+          ],
+          "result": {
+            "object": "L5 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              83.8,
+              13.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            92.5
+          ],
+          "result": {
+            "object": "L5 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              92.5,
+              13.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            6.8,
+            103.2
+          ],
+          "result": {
+            "object": "L5 north west wing finish",
+            "local_hit_m": [
+              6.8,
+              103.2,
+              13.05
+            ]
+          }
+        }
+      ],
+      "north_cross_gallery": [
+        {
+          "xy_m": [
+            9.2,
+            111.8
+          ],
+          "result": {
+            "object": "L5 north west wing finish",
+            "local_hit_m": [
+              9.2,
+              111.8,
+              13.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            22.0,
+            111.8
+          ],
+          "result": {
+            "object": "L5 north bar finish",
+            "local_hit_m": [
+              22.0,
+              111.8,
+              13.05
+            ]
+          }
+        },
+        {
+          "xy_m": [
+            30.6,
+            111.8
+          ],
+          "result": {
+            "object": "L5 north bar finish",
+            "local_hit_m": [
+              30.6,
+              111.8,
+              13.05
+            ]
+          }
+        }
+      ],
+      "north_east_stair_approach": [
+        {
+          "xy_m": [
+            33.4,
+            109.5
+          ],
+          "result": {
+            "object": "L5 north fire-stair landings finish",
+            "local_hit_m": [
+              33.4,
+              109.5,
+              13.05
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "asset_collection_counts": {
+    "UCH 01 Vestibule and vaulted fireplace lounge": 94,
+    "UCH 02 Main atrium, bridge, desk and hidden bar": 102,
+    "UCH 03 PMU junction, grand stair, and fitness center": 41,
+    "UCH L01 guest floors and corridors": 62,
+    "UCH L02 guest floors and corridors": 72,
+    "UCH L03 guest floors and corridors": 72,
+    "UCH L04 guest floors and corridors": 40,
+    "UCH L05 guest floors and corridors": 40
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "building_name": "Union Club Hotel",
+  "rank": 32,
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+  "asset_sha256": "a5e103d30aaf15e20d9609808565533a9f1d77e9f4b88dd58b9dfb7a9dad25c9",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T04:52:47+00:00",
+  "score": 8.23,
+  "exterior_score": 8.23,
+  "exterior_accepted_10": false,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.36,
+      "deducted": 0.64,
+      "finding": "The canted openings and C-link divisions return. North and courtyard schedules are not fully photo-verified. Inherited masonry remains behind some vision glazing, altering depth and appearance.",
+      "source_ids": [
+        "MARR-EXT-01",
+        "SHIEL-EXT",
+        "PFL-PATIO-360",
+        "PUR-BOT-2019"
+      ],
+      "model_views": [
+        "renders/02_entrance.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/06_canted_bay.jpg"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.13,
+      "deducted": 0.37,
+      "finding": "The portico, landmark tower/oriel and reconstructed limestone canted bay are identifiable. South-beam letters now clear their lanterns and the surplus entrance gable band is gone. The modeled canted frieze has black breaks at the returns and carved ornament remains simplified.",
+      "source_ids": [
+        "SHIEL-EXT",
+        "SHIEL-EXT-2",
+        "MARR-EXT-01",
+        "PFL-PATIO-360"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/02_entrance.jpg",
+        "renders/06_canted_bay.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.76,
+      "deducted": 0.24,
+      "finding": "The source-aligned linked wings, gables, stepped crowns and overall roof extent are coherent. Mansard transitions, roof equipment and small roof details remain approximate.",
+      "source_ids": [
+        "ESRI-Z20",
+        "LIDAR-2018",
+        "CDG-EXT-01"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/05_roof.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.24,
+      "deducted": 0.26,
+      "finding": "Brick, limestone, slate and bronze read as the source material families. Repeated brick patterns, broad gray glass, slate variegation and the canted bay breaks still differ from the referenced close views.",
+      "source_ids": [
+        "SHIEL-EXT",
+        "PFL-PATIO-360",
+        "CDG-EXT-01"
+      ],
+      "model_views": [
+        "renders/02_entrance.jpg",
+        "renders/06_canted_bay.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.74,
+      "deducted": 0.26,
+      "finding": "The bounds repair restores usable roof and oblique coverage. The standard exterior set lacks matched direct North/South elevation views and the back-of-house fa\u00e7ades have limited photographic checks.",
+      "source_ids": [
+        "PUR-BOT-2019",
+        "ESRI-Z20",
+        "PFL-PATIO-360",
+        "SHIEL-EXT"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/03_west_and_canted_bay.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/05_roof.jpg"
+      ]
+    }
+  },
+  "interior_score": 6.82,
+  "interior_status": "partial",
+  "interior": {
+    "score": 6.82,
+    "max_score": 10,
+    "status": "partial",
+    "scored": true,
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.14,
+        "deducted": 0.86,
+        "finding": "Five above-grade datums, two atrium voids and 28 stair tread samples are present. The footprint includes solid inherited shell caps and four tested vestibule/wing portals hit masonry.",
+        "source_ids": [
+          "PUR-BOT-2019",
+          "PFL-ENTRYWAY-360"
+        ],
+        "model_views": [
+          "renders/07_fireplace_lounge.jpg",
+          "renders/09_west_atrium.jpg",
+          "renders/11_grand_south_stair.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2.08,
+        "deducted": 0.92,
+        "finding": "The lobby, library bridge, wings and guest floors broadly follow the plans. The 185 repeated room stamps are schematic relative to the property's documented 182 keys. Basement and much service space remain absent. The south junction is obstructed.",
+        "source_ids": [
+          "PUR-BOT-2019",
+          "PUR-NEWS",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/09_west_atrium.jpg",
+          "renders/11_grand_south_stair.jpg",
+          "renders/13_guestroom_cutaway.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.44,
+        "deducted": 0.56,
+        "finding": "The reception casework, bar and bridge are recognizable. The inherited mesh blocks the fireplace vault and visually blanks the Bay Suite camera.",
+        "source_ids": [
+          "PFL-ENTRYWAY-360",
+          "MARR-INT-LOBBY",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/07_fireplace_lounge.jpg",
+          "renders/08_reception_and_bookcase.jpg",
+          "renders/10_hidden_bar.jpg",
+          "renders/12_bay_suite.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.16,
+        "deducted": 0.84,
+        "finding": "Interior material families are readable around the desk and bar, but solid masonry behind glass and the false roof ceiling obscure characteristic lighting, glazing and finishes.",
+        "source_ids": [
+          "PFL-ENTRYWAY-360",
+          "MARR-INT-LOBBY",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/07_fireplace_lounge.jpg",
+          "renders/08_reception_and_bookcase.jpg",
+          "renders/09_west_atrium.jpg",
+          "renders/13_guestroom_cutaway.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Independent exact-file SHA-256 and correct scene and collection."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Unobstructed modern eye-level North street side, lower Middle west and north courtyard views are missing. Exact service, basement and guestroom detail also remains incomplete."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Masonry caps obscure the entry vault and Bay Suite and obstruct four tested portals. Canted-bay frieze has visible gaps."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent reopen in Blender 5.3.0."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected exported collection, campus coordinate convention and identity root."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external image or library paths. No active materialless or empty meshes."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Identical r02 retained footprint digest and active world bounds."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "renders/01_grant_st_hero.jpg",
+    "renders/02_entrance.jpg",
+    "renders/03_west_and_canted_bay.jpg",
+    "renders/04_north_courtyard.jpg",
+    "renders/05_roof.jpg",
+    "renders/06_canted_bay.jpg",
+    "renders/07_fireplace_lounge.jpg",
+    "renders/08_reception_and_bookcase.jpg",
+    "renders/09_west_atrium.jpg",
+    "renders/10_hidden_bar.jpg",
+    "renders/11_grand_south_stair.jpg",
+    "renders/12_bay_suite.jpg",
+    "renders/13_guestroom_cutaway.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false
+}
