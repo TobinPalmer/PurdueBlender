@@ -1,0 +1,147 @@
+{
+  "building_id": "hicks_library",
+  "building_name": "Hicks Undergraduate Library",
+  "rank": 28,
+  "revision": "r04",
+  "asset_path": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "632112f0b9d6f914b7e8ebeba76d799e8f4c0f869e7a9285423060ca438c4dce",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T02:00:04+00:00",
+  "score": 9.39,
+  "exterior_score": 9.39,
+  "max_score": 10.0,
+  "exterior_accepted_10": false,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.72,
+      "deducted": 0.28,
+      "finding": "Uniform East bays improved; East knee wall omitted and coverage gaps remain."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.43,
+      "deducted": 0.07,
+      "finding": "Flush soldier header and toe integration verified, flashing estimated."
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "finding": "Envelope and low profile preserved; fine roof and hardscape details remain."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.36,
+      "deducted": 0.14,
+      "finding": "Improved brick and pavers; finish detail and comparative light vary."
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.93,
+      "deducted": 0.07,
+      "finding": "All 13 exact captures coherent except East opening geometry."
+    }
+  },
+  "interior_score": 6.5,
+  "interior_status": "partial",
+  "interior": {
+    "score": 6.5,
+    "max_score": 10.0,
+    "scored": true,
+    "status": "partial",
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 1.93,
+        "deducted": 1.07,
+        "finding": "112 tread and overhead poses and six turns pass; lower door shoulders and inherited flight obstruction fail."
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 1.54,
+        "deducted": 1.46,
+        "finding": "Pavilion convincingly organized; majority of both underground documented footprints absent."
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.57,
+        "deducted": 0.43,
+        "finding": "Twin switchbacks and foyer detailing present; modern stacks and commons incomplete."
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.46,
+        "deducted": 0.54,
+        "finding": "Pavilion details improved; underground finish and lighting remain schematic."
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Independent hash and fresh reopen."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "Photo and plan sources across reviewed faces and levels, with deductions for unresolved coverage."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "East fixed lights reach 0.10 m instead of the photographed 0.66 m knee wall."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent Blender 5.3 reopen."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Asset and identity root present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external images or linked libraries."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Active exterior bounds and pavilion footprint retained."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "exterior_final/east.png",
+    "exterior_final/west.png",
+    "exterior_final/north.png",
+    "exterior_final/south.png",
+    "exterior_final/northeast.png",
+    "exterior_final/northwest.png",
+    "exterior_final/southeast.png",
+    "exterior_final/southwest.png",
+    "exterior_final/roof.png",
+    "exterior_final/east_storefront.png",
+    "exterior_final/west_entrance.png",
+    "exterior_final/northeast_toe.png",
+    "exterior_final/phys23.png",
+    "interior_final/foyer_east.png",
+    "interior_final/foyer_west.png",
+    "interior_final/bridge.png",
+    "interior_final/east_stair_from_g.png",
+    "interior_final/west_stair_from_1f.png",
+    "interior_final/south_vestibule.png",
+    "interior_final/ground_entry.png",
+    "supplemental/ground_legacy_commons.jpg",
+    "supplemental/partial_basement.jpg",
+    "supplemental/stair_shell_detail.jpg"
+  ],
+  "reopen": "reopen.json",
+  "notes": "review.md",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "Campus acceptance requires both independently verified 10.0 exterior and 10.0 interior.",
+  "accepted": false,
+  "overall_accepted": false
+}
