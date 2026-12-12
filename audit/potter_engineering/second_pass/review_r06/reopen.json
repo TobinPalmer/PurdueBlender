@@ -1,0 +1,162 @@
+{
+  "asset_sha256": "2bbfb6f826ffec17d876d42d813537371b4b4954dfa79d80065bc54ab221d346",
+  "blender_version": "5.3.0",
+  "saved_version": [
+    5,
+    3,
+    31
+  ],
+  "active_scene": "Building_potter_engineering",
+  "named_scene_contains_export": true,
+  "export_collection": "Asset_potter_engineering",
+  "objects": 166,
+  "mesh_objects": 164,
+  "external_libraries": [],
+  "external_image_files": [],
+  "meshes_without_materials": [],
+  "asset_root_world_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "evaluated_mesh_bounds_m": [
+    [
+      0.36,
+      58.8
+    ],
+    [
+      -8.185,
+      59.3717
+    ],
+    [
+      0.0,
+      18.98
+    ]
+  ],
+  "upper_glass_faces_by_row": {
+    "North": [
+      {
+        "center_z_m": 5.885,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 18
+      },
+      {
+        "center_z_m": 10.135,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 18
+      }
+    ],
+    "East": [
+      {
+        "center_z_m": 5.885,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 30
+      },
+      {
+        "center_z_m": 10.135,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 30
+      }
+    ],
+    "South": [
+      {
+        "center_z_m": 5.885,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 14
+      },
+      {
+        "center_z_m": 10.135,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 14
+      }
+    ],
+    "West": [
+      {
+        "center_z_m": 5.885,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 14
+      },
+      {
+        "center_z_m": 10.135,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 14
+      }
+    ],
+    "SouthProj_Strip": [
+      {
+        "center_z_m": 5.885,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 2
+      },
+      {
+        "center_z_m": 10.135,
+        "width_m": 0.79,
+        "height_m": 0.64,
+        "pane_count": 2
+      }
+    ],
+    "Tower_NE": [
+      {
+        "center_z_m": 7.015,
+        "width_m": 0.42,
+        "height_m": 1.02,
+        "pane_count": 1
+      },
+      {
+        "center_z_m": 11.275,
+        "width_m": 0.42,
+        "height_m": 1.02,
+        "pane_count": 1
+      }
+    ],
+    "Tower_SE": [
+      {
+        "center_z_m": 7.015,
+        "width_m": 0.42,
+        "height_m": 1.02,
+        "pane_count": 1
+      },
+      {
+        "center_z_m": 11.275,
+        "width_m": 0.42,
+        "height_m": 1.02,
+        "pane_count": 1
+      }
+    ]
+  },
+  "south_ramp_separation_m": {
+    "ramp_min_x": 25.63,
+    "brick_projection_max_x": 25.43,
+    "x_gap": 0.2
+  }
+}

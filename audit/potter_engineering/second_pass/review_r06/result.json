@@ -1,0 +1,337 @@
+{
+  "building_id": "potter_engineering",
+  "revision": "r06",
+  "asset_path": "modular/buildings/potter_engineering.blend",
+  "asset_sha256": "2bbfb6f826ffec17d876d42d813537371b4b4954dfa79d80065bc54ab221d346",
+  "reviewer": "Independent Potter Engineering reviewer (separate from r06 builder)",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T01:17:57+00:00",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "evidence": [
+    "../reference_index.json",
+    "../coverage_matrix.md",
+    "../sources/",
+    "../../../../research/second_pass/buildings/potter_engineering/sources/",
+    "reopen.json",
+    "review_views.json",
+    "../r06/exterior/inspection.json",
+    "../r06/details/render_meta.json"
+  ],
+  "reviewed_views": {
+    "principal_and_oblique": [
+      "../r06/exterior/north.png",
+      "../r06/exterior/east.png",
+      "../r06/exterior/south.png",
+      "../r06/exterior/west.png",
+      "../r06/exterior/northeast.png",
+      "../r06/exterior/northwest.png",
+      "../r06/exterior/southeast.png",
+      "../r06/exterior/southwest.png",
+      "../r06/exterior/roof.png"
+    ],
+    "independent_details": [
+      "north_precise.jpg",
+      "southeast_approach.jpg",
+      "south_terrace_oblique.jpg",
+      "stair_4s04_arrival.jpg",
+      "lab_254.jpg",
+      "lab_256.jpg",
+      "south_ramp_clearance.jpg"
+    ],
+    "builder_details": [
+      "../r06/details/int_malott_commons_F1.png",
+      "../r06/details/int_room141_pool_arena_F1.png",
+      "../r06/details/int_tower_NE_stair.png",
+      "../r06/details/int_penthouse_4S04.png",
+      "../r06/details/int_room254_waffle.png",
+      "../r06/details/ent_SE_entrance.png",
+      "../r06/details/ent_South_Ramp.png",
+      "../r06/details/north_archives_166.png",
+      "../r06/details/north_panels_registration.png"
+    ]
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "evidence": [
+        "Purdue Archives 166",
+        "2017 NW Street View",
+        "2016 study opening area",
+        "ECN cam18 (2015)"
+      ],
+      "views": [
+        "north_precise.jpg",
+        "southeast_approach.jpg",
+        "reopen.json",
+        "../r06/exterior/west.png",
+        "../r06/exterior/southwest.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "Current rear and SW projections are not fully photographed. The exposed dark doorway of SW stair 1S05 in the model cannot be reconciled with the dossier's exterior opening schedule."
+        }
+      ],
+      "awarded": 2.92
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "evidence": [
+        "Purdue POTR-DSCF1157",
+        "2017 SE Street View",
+        "2016 study south ramp and terrace photographs",
+        "Purdue Archives 166",
+        "2016 study NW dock photograph"
+      ],
+      "views": [
+        "southeast_approach.jpg",
+        "south_terrace_oblique.jpg",
+        "north_precise.jpg",
+        "../r06/exterior/northwest.png",
+        "south_ramp_clearance.jpg",
+        "reopen.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.14,
+          "reason": "The south ramp no longer intersects the wing. Its lower end faces the brick projection across a measured 0.20 m gap, while both raised cheeks block side access. The SE stair and forecourt still read lower and shallower than the photographed approach."
+        },
+        {
+          "points": 0.03,
+          "reason": "Now-correct continuous cream sills sit beneath the upper glazing, but fin feet still join the lower band with a simpler termination than the archive photo."
+        },
+        {
+          "points": 0.05,
+          "reason": "The south terrace is abbreviated and loses capped retaining-wall and planting-bed offsets visible in the 2016 facade photo."
+        }
+      ],
+      "awarded": 2.28
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "evidence": [
+        "IndianaMap leaf-off ortho",
+        "2018 LiDAR",
+        "ECN cam18 (2015)"
+      ],
+      "views": [
+        "../r06/exterior/roof.png",
+        "../r06/exterior/northeast.png",
+        "../r06/exterior/southwest.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "The north and east penthouse facade finishes lack a direct source view. West source shows darker continuous recessed runs below the precast cornice than the model."
+        },
+        {
+          "points": 0.04,
+          "reason": "Orthophoto supports overall rooftop clusters and parapet arrangement. Fine vent profiles, low roof transitions and roof surface joints remain simplified."
+        }
+      ],
+      "awarded": 1.91
+    },
+    "materials_color_depth": {
+      "max": 1.5,
+      "evidence": [
+        "Purdue POTR-DSCF1157",
+        "Purdue Archives 166",
+        "ECN cam68 (2020)",
+        "2016 terrace photo"
+      ],
+      "views": [
+        "north_precise.jpg",
+        "southeast_approach.jpg",
+        "south_terrace_oblique.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "Red brick looks uniformly clean and pale under direct light. The surveyed photos show darker mortar and distinct surface mottling across the towers and panels."
+        },
+        {
+          "points": 0.05,
+          "reason": "Precast hue is improved but the finish remains too uniform and dry against the photographed aggregation, shadows and edge variation."
+        }
+      ],
+      "awarded": 1.38
+    },
+    "whole_building_consistency": {
+      "max": 1.0,
+      "evidence": [
+        "Purdue Archives 166",
+        "ECN cam18 and cam68",
+        "2017 SE Street View"
+      ],
+      "views": [
+        "../r06/exterior/northeast.png",
+        "../r06/exterior/northwest.png",
+        "../r06/exterior/southeast.png",
+        "../r06/exterior/southwest.png",
+        "north_precise.jpg",
+        "southeast_approach.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "Closeups improve the comparison, but archival photos and obliques are only approximately registered, with gaps in the west ground-level sightline."
+        }
+      ],
+      "awarded": 0.94
+    }
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "evidence": [
+        "2016 registered plans and documented floor elevations",
+        "2016 penthouse plan"
+      ],
+      "views": [
+        "stair_4s04_arrival.jpg",
+        "../r06/details/int_penthouse_4S04.png",
+        "reopen.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.03,
+          "reason": "The independent camera now shows tread, railing and adjacent landing clearly, but it does not establish the entire 4S04 circulation path or all mechanical-suite interfaces."
+        }
+      ],
+      "awarded": 2.97
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "evidence": [
+        "2016 second-floor plan and laboratory assessment",
+        "2016 penthouse plan",
+        "Purdue 2023 area 160 teaching lab announcement"
+      ],
+      "views": [
+        "lab_254.jpg",
+        "lab_256.jpg",
+        "stair_4s04_arrival.jpg",
+        "../r06/details/int_malott_commons_F1.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "Several room fit-outs and penthouse equipment layouts remain approximate. The plan and room program substantiate the uses, but the bench and equipment locations lack a photographic check."
+        },
+        {
+          "points": 0.05,
+          "reason": "The model mixes the 2016 survey layout, later SMART configuration and 2023 teaching lab use. Building-wide present conditions have not been verified as one dated configuration."
+        }
+      ],
+      "awarded": 2.87
+    },
+    "signature_interior_spaces": {
+      "max": 2.0,
+      "evidence": [
+        "SMART Lab POTR 141 photo sheet",
+        "2016 Potter lab photo sheet",
+        "2016 Malott Commons and K.S. Fu room documentation"
+      ],
+      "views": [
+        "../r06/details/int_room141_pool_arena_F1.png",
+        "../r06/details/int_malott_commons_F1.png",
+        "lab_254.jpg",
+        "lab_256.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "The Room 141 pool now has the correct gray skirt, clipped corners, tubular rim and patterned liner. The arena net remains taut and fully straight in places where the source has loose edging and lighter flexible supports."
+        },
+        {
+          "points": 0.1,
+          "reason": "The exposed waffle structure is visible in rooms 254 and 256. Visible study-photo conduits, hanging services and room-specific lab equipment are still largely absent."
+        },
+        {
+          "points": 0.03,
+          "reason": "Malott sofas now have defined cushions, arms and legs. Exact Malott and Fu room furnishings are unverified due to missing photo documentation."
+        }
+      ],
+      "awarded": 1.82
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "evidence": [
+        "2016 Potter laboratory finish assessment",
+        "2016 Potter lab photo sheet",
+        "SMART Lab POTR 141 photo sheet"
+      ],
+      "views": [
+        "../r06/details/int_tower_NE_stair.png",
+        "stair_4s04_arrival.jpg",
+        "lab_254.jpg",
+        "lab_256.jpg",
+        "../r06/details/int_room141_pool_arena_F1.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "Neutral stair aggregate and the 4S04 light improve visibility. The tower aggregate still reads coarse at render scale and the most direct fixture creates a bright patch with comparatively dark lower stair surfaces."
+        },
+        {
+          "points": 0.06,
+          "reason": "The waffle-room strips and bare nearby surfaces differ from the study's darker concrete with exposed pipes, trays and fixtures."
+        },
+        {
+          "points": 0.04,
+          "reason": "Door hardware and room markers are simplified and the available exact-r06 views do not confirm all corridors."
+        }
+      ],
+      "awarded": 1.84
+    }
+  },
+  "findings": [
+    "Orient or relocate the ramp lower approach to produce a continuous usable route. The 0.20 m separation is a mesh clearance, and the brick cheeks still block the approach.",
+    "Verify actual southeast grade and model the photographed broad steps and terraced approach at the documented elevations.",
+    "Supply appropriate remaining roof and west facade source viewpoints, especially the 1S05 exterior door and penthouse north/east finishes.",
+    "Refine documented lab-room services, equipment, door hardware and finish scale, and verify the complete penthouse circulation route."
+  ],
+  "uncertainties": [
+    "No on-site access or full current photo coverage of the penthouse north/east, southwest stair enclosure, west ground level, Malott Commons or K.S. Fu room.",
+    "2016 study grading and 2017 construction photographs do not measure current SE elevations. The asset deliberately represents the pre-renovation building.",
+    "No below-grade spaces scored under the documented Potter second-pass scope exclusion for basement, mezzanine and below-grade runs."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "The saved stable ID, named scene, window rhythm and tower forms match Potter Engineering."
+    },
+    "reference_coverage": {
+      "passed": true,
+      "findings": "Available documents support all broad rubric categories. Coverage gaps reduce individual scores."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "The south ramp remains physically inaccessible from its lower end, the SE approach remains visually inconsistent with the documented grading, and documented lab details remain missing."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact hashed asset reopened independently in Blender 5.3.0."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected export collection exists in expected scene with an identity root."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "No external image files or libraries and no materialless meshes."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "Identity asset frame and evaluated bounds match r05 and r04 to reported precision. The adjusted ramp no longer overlaps the SW building wall."
+    }
+  },
+  "max_score": 10,
+  "score": 9.43,
+  "score_unrounded": 9.43,
+  "interior_score": 9.5,
+  "interior_score_unrounded": 9.5,
+  "accepted": false
+}

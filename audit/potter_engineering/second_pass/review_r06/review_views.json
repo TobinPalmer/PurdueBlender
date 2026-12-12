@@ -1,0 +1,109 @@
+{
+  "asset_sha256": "2bbfb6f826ffec17d876d42d813537371b4b4954dfa79d80065bc54ab221d346",
+  "blender_version": "5.3.0",
+  "size_px": [
+    680,
+    440
+  ],
+  "samples": 5,
+  "views": {
+    "north_precise": {
+      "location_m": [
+        58.0,
+        75.0,
+        1.85
+      ],
+      "target_m": [
+        40.0,
+        51.75,
+        6.15
+      ],
+      "lens_mm": 42,
+      "exposure": 0.6
+    },
+    "southeast_approach": {
+      "location_m": [
+        72.0,
+        -18.0,
+        1.65
+      ],
+      "target_m": [
+        52.5,
+        0.0,
+        6.2
+      ],
+      "lens_mm": 30,
+      "exposure": 0.4
+    },
+    "south_ramp_clearance": {
+      "location_m": [
+        25.7,
+        -10.45,
+        2.8
+      ],
+      "target_m": [
+        28.1,
+        -6.15,
+        0.48
+      ],
+      "lens_mm": 24,
+      "exposure": 0.4
+    },
+    "south_terrace_oblique": {
+      "location_m": [
+        21.5,
+        -12.7,
+        1.7
+      ],
+      "target_m": [
+        29.0,
+        2.15,
+        5.6
+      ],
+      "lens_mm": 25,
+      "exposure": 0.35
+    },
+    "stair_4s04_arrival": {
+      "location_m": [
+        20.7,
+        35.65,
+        14.98
+      ],
+      "target_m": [
+        16.25,
+        33.9,
+        13.2
+      ],
+      "lens_mm": 18,
+      "exposure": 2.7
+    },
+    "lab_256": {
+      "location_m": [
+        30.5,
+        32.0,
+        6.5
+      ],
+      "target_m": [
+        23.0,
+        27.8,
+        7.3
+      ],
+      "lens_mm": 19,
+      "exposure": 2.25
+    },
+    "lab_254": {
+      "location_m": [
+        37.6,
+        30.6,
+        6.5
+      ],
+      "target_m": [
+        33.0,
+        28.0,
+        7.6
+      ],
+      "lens_mm": 16,
+      "exposure": 2.05
+    }
+  }
+}
