@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\psyc04/modular/buildings/psychological_sciences.blend",
+  "asset_sha256": "23ed03716dbf23ffcd236b83c64579ab5221ad16015bb99672017d5468ed1e43",
+  "collection": "Asset_psychological_sciences",
+  "object_count": 194,
+  "mesh_objects": 120,
+  "bounds_min": [
+    -38.91814041137695,
+    -24.396596908569336,
+    0.0
+  ],
+  "bounds_max": [
+    38.90809631347656,
+    24.84089469909668,
+    20.309999465942383
+  ],
+  "size_m": [
+    77.82623291015625,
+    49.237491607666016,
+    20.309999465942383
+  ],
+  "blender": "5.3.0"
+}

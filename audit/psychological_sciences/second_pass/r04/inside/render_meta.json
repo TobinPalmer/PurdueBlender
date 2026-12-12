@@ -1,0 +1,86 @@
+{
+  "sha256": "23ed03716dbf23ffcd236b83c64579ab5221ad16015bb99672017d5468ed1e43",
+  "blender": "5.3.0",
+  "views": {
+    "cross_corridor": {
+      "eye": [
+        -7.53,
+        17.84,
+        5.73
+      ],
+      "target": [
+        11.8,
+        17.84,
+        5.49
+      ],
+      "lens": 23,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "aed_corner": {
+      "eye": [
+        -8.32,
+        14.43,
+        5.73
+      ],
+      "target": [
+        -6.52,
+        16.48,
+        5.49
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "stem": {
+      "eye": [
+        -7.84,
+        -4.4,
+        5.75
+      ],
+      "target": [
+        -7.75,
+        -20,
+        5.65
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "north_screen": {
+      "eye": [
+        -8.3,
+        22.96,
+        1.7
+      ],
+      "target": [
+        -7.8,
+        19.5,
+        1.44
+      ],
+      "lens": 18,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "west_upper": {
+      "eye": [
+        -55,
+        41,
+        2.5
+      ],
+      "target": [
+        -11.2,
+        17,
+        9.5
+      ],
+      "lens": 41,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    }
+  }
+}
