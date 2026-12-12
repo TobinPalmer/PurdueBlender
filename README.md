@@ -249,7 +249,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | **[10.0/10 (r02)](audit/northwest_chiller_plant/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/northwest_chiller_plant/) |
 | 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | **[10.0/10 (r02)](audit/convergence_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/convergence_center/) |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841603_654031c/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841603_654031c/) |
-| 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Rossen | Remaining |
+| 210 | [Alpha Epsilon Pi](modular/buildings/alpha_epsilon_pi.blend) | Rossen | Remaining |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841609_c6c9ac4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841609_c6c9ac4/) |
 | 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | **[10.0/10 (r02)](audit/gamma_phi_beta/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/gamma_phi_beta/) |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | **[10.0/10 (r02)](audit/massing_phi_kappa_tau_139b9d7/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_phi_kappa_tau_139b9d7/) |
