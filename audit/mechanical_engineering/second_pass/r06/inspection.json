@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\mechanical_engineering_r06\\mechanical_engineering.blend",
+  "asset_sha256": "331263918bb10ef60ff0d5cb66a1e245838536f5faf46af43a4b15975c1a6d79",
+  "collection": "Asset_mechanical_engineering",
+  "object_count": 312,
+  "mesh_objects": 302,
+  "bounds_min": [
+    -55.175865173339844,
+    -33.89518737792969,
+    0.0
+  ],
+  "bounds_max": [
+    62.784996032714844,
+    58.600364685058594,
+    23.299999237060547
+  ],
+  "size_m": [
+    117.96086120605469,
+    92.49555206298828,
+    23.299999237060547
+  ],
+  "blender": "5.3.0"
+}
