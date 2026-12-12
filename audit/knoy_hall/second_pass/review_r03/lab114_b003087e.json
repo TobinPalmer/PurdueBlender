@@ -1,0 +1,170 @@
+[
+  {
+    "image_panel": "left",
+    "pixel": [
+      280,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.198,
+      -20.1412,
+      1.8859
+    ],
+    "polygon_index": 2293
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      281,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1925,
+      -20.1427,
+      1.8856
+    ],
+    "polygon_index": 2293
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      282,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1871,
+      -20.1442,
+      1.8853
+    ],
+    "polygon_index": 2293
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      283,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1816,
+      -20.1457,
+      1.8849
+    ],
+    "polygon_index": 2293
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      284,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1735,
+      -20.36,
+      1.8611
+    ],
+    "polygon_index": 2049
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      285,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1674,
+      -20.36,
+      1.8609
+    ],
+    "polygon_index": 2049
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      286,
+      270
+    ],
+    "object": "KNOY3_114_TrainerBays",
+    "xyz_m": [
+      5.1613,
+      -20.36,
+      1.8608
+    ],
+    "polygon_index": 2049
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      550,
+      270
+    ],
+    "object": "KNOY2_L1_Rooms_Walls",
+    "xyz_m": [
+      -3.03,
+      -27.1452,
+      0.8995
+    ],
+    "polygon_index": 319
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      557,
+      270
+    ],
+    "object": "KNOY2_L1_Rooms_Walls",
+    "xyz_m": [
+      -3.03,
+      -26.8705,
+      0.9298
+    ],
+    "polygon_index": 319
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      567,
+      270
+    ],
+    "object": "KNOY2_L1_Rooms_Walls",
+    "xyz_m": [
+      -3.03,
+      -26.5012,
+      0.9705
+    ],
+    "polygon_index": 319
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      575,
+      270
+    ],
+    "object": "KNOY2_L1_Rooms_Walls",
+    "xyz_m": [
+      -3.03,
+      -26.2239,
+      1.0011
+    ],
+    "polygon_index": 319
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      585,
+      270
+    ],
+    "object": "KNOY2_L1_Rooms_Walls",
+    "xyz_m": [
+      -3.03,
+      -25.8976,
+      1.0371
+    ],
+    "polygon_index": 319
+  }
+]

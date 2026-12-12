@@ -1,0 +1,166 @@
+{
+ "views": {
+  "verify_lab114": {
+   "group": "int",
+   "loc": [
+    5.2,
+    -18.2,
+    2.1
+   ],
+   "target": [
+    2.3,
+    -30.5,
+    1.62
+   ],
+   "lens": 17,
+   "file": "verify_lab114.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.3499999940395355,
+   "seconds": 11.2
+  },
+  "verify_lab106": {
+   "group": "int",
+   "loc": [
+    -8.1,
+    -28.1,
+    2.1
+   ],
+   "target": [
+    -6.4,
+    -38,
+    1.55
+   ],
+   "lens": 17,
+   "file": "verify_lab106.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.3499999940395355,
+   "seconds": 11.8
+  },
+  "verify_lab346": {
+   "group": "int",
+   "loc": [
+    1.5,
+    -15.7,
+    10.9
+   ],
+   "target": [
+    0.0,
+    -19.0,
+    10.65
+   ],
+   "lens": 17,
+   "file": "verify_lab346.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.3499999940395355,
+   "seconds": 12.1
+  },
+  "verify_stairB": {
+   "group": "int",
+   "loc": [
+    -13.55,
+    3.8,
+    6.4
+   ],
+   "target": [
+    -14.55,
+    -1.4,
+    6.4
+   ],
+   "lens": 16,
+   "file": "verify_stairB.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.6000000238418579,
+   "seconds": 12.0
+  },
+  "verify_corridor": {
+   "group": "int",
+   "loc": [
+    -11.13,
+    -36.8,
+    2.05
+   ],
+   "target": [
+    -11.04,
+    -26.5,
+    1.85
+   ],
+   "lens": 18,
+   "file": "verify_corridor.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.3499999940395355,
+   "seconds": 10.3
+  },
+  "verify_lobby": {
+   "group": "int",
+   "loc": [
+    4.4,
+    -7.1,
+    1.62
+   ],
+   "target": [
+    2.3,
+    -14.2,
+    1.35
+   ],
+   "lens": 19,
+   "file": "verify_lobby.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.3499999940395355,
+   "seconds": 8.7
+  },
+  "verify_346_partition_overlap": {
+   "group": "int",
+   "loc": [
+    -2.15,
+    -16.35,
+    11.05
+   ],
+   "target": [
+    -0.5,
+    -19.85,
+    10.65
+   ],
+   "lens": 16,
+   "file": "verify_346_partition_overlap.jpg",
+   "res": [
+    760,
+    517
+   ],
+   "samples": 6,
+   "exposure": 0.550000011920929,
+   "seconds": 8.2
+  }
+ },
+ "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final\\knoy_hall.blend",
+ "asset_sha256": "b003087ec7dd04dddf2668775c0585bda5b135d784375cdc01080a98ac4d1291",
+ "renderer": "Cycles CPU",
+ "blender": "5.3.0",
+ "lighting": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 (angle 2 deg) at rotation (50,0,35) deg = elevation 40 deg from azimuth 145 deg; Standard view; max_bounces 4; OIDN; ground (0.32,0.33,0.30) at asset min z - 0.02 (as sp_render.py)",
+ "script": "audit/knoy_hall/second_pass/tools/render_knoy_extra.py",
+ "viewfile": "independent_cameras.json",
+ "cut_rule": "cut [n, p] removes points with (x - p).n > 0, asset-local frame"
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "image_panel": "left",
+    "pixel": [
+      280,
+      270
+    ],
+    "object": "KNOY2_LabBench_L1_08",
+    "xyz_m": [
+      5.1887,
+      -28.925,
+      0.9169
+    ],
+    "polygon_index": 3
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      281,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_12",
+    "xyz_m": [
+      5.1825,
+      -22.7419,
+      1.5987
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        5.1375,
+        5.1825
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      282,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_12",
+    "xyz_m": [
+      5.1728,
+      -22.28,
+      1.6493
+    ],
+    "polygon_index": 0,
+    "shell_bounds_m": [
+      [
+        5.1375,
+        5.1825
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      283,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_12",
+    "xyz_m": [
+      5.1614,
+      -22.28,
+      1.649
+    ],
+    "polygon_index": 0,
+    "shell_bounds_m": [
+      [
+        5.1375,
+        5.1825
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      284,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_12",
+    "xyz_m": [
+      5.1499,
+      -22.28,
+      1.6487
+    ],
+    "polygon_index": 0,
+    "shell_bounds_m": [
+      [
+        5.1375,
+        5.1825
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      285,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_12",
+    "xyz_m": [
+      5.1384,
+      -22.28,
+      1.6484
+    ],
+    "polygon_index": 0,
+    "shell_bounds_m": [
+      [
+        5.1375,
+        5.1825
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "left",
+    "pixel": [
+      286,
+      270
+    ],
+    "object": "KNOY2_LabBench_L1_08",
+    "xyz_m": [
+      5.008,
+      -28.925,
+      0.9122
+    ],
+    "polygon_index": 3
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      550,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_11",
+    "xyz_m": [
+      0.7725,
+      -23.0123,
+      1.4542
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        0.7275,
+        0.7725
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      557,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_11",
+    "xyz_m": [
+      0.7725,
+      -22.8645,
+      1.4705
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        0.7275,
+        0.7725
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      567,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_11",
+    "xyz_m": [
+      0.7725,
+      -22.6658,
+      1.4924
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        0.7275,
+        0.7725
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      575,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_11",
+    "xyz_m": [
+      0.7725,
+      -22.5166,
+      1.5088
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        0.7275,
+        0.7725
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  },
+  {
+    "image_panel": "right",
+    "pixel": [
+      585,
+      270
+    ],
+    "object": "KNOY_Illustrative_Door_11",
+    "xyz_m": [
+      0.7725,
+      -22.3411,
+      1.5282
+    ],
+    "polygon_index": 1,
+    "shell_bounds_m": [
+      [
+        0.7275,
+        0.7725
+      ],
+      [
+        -23.18,
+        -22.28
+      ],
+      [
+        0.17,
+        2.27
+      ]
+    ]
+  }
+]

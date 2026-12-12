@@ -1,0 +1,110 @@
+{
+  "defaults": {
+    "res": 760,
+    "aspect": 0.68,
+    "samples": 6,
+    "exposure": 0.35
+  },
+  "views": {
+    "verify_lab114": {
+      "group": "int",
+      "loc": [
+        5.2,
+        -18.2,
+        2.1
+      ],
+      "target": [
+        2.3,
+        -30.5,
+        1.62
+      ],
+      "lens": 17
+    },
+    "verify_lab106": {
+      "group": "int",
+      "loc": [
+        -8.1,
+        -28.1,
+        2.1
+      ],
+      "target": [
+        -6.4,
+        -38,
+        1.55
+      ],
+      "lens": 17
+    },
+    "verify_lab346": {
+      "group": "int",
+      "loc": [
+        1.5,
+        -15.7,
+        10.9
+      ],
+      "target": [
+        0.0,
+        -19.0,
+        10.65
+      ],
+      "lens": 17
+    },
+    "verify_stairB": {
+      "group": "int",
+      "loc": [
+        -13.55,
+        3.8,
+        6.4
+      ],
+      "target": [
+        -14.55,
+        -1.4,
+        6.4
+      ],
+      "lens": 16,
+      "exposure": 0.6
+    },
+    "verify_corridor": {
+      "group": "int",
+      "loc": [
+        -11.13,
+        -36.8,
+        2.05
+      ],
+      "target": [
+        -11.04,
+        -26.5,
+        1.85
+      ],
+      "lens": 18
+    },
+    "verify_lobby": {
+      "group": "int",
+      "loc": [
+        4.4,
+        -7.1,
+        1.62
+      ],
+      "target": [
+        2.3,
+        -14.2,
+        1.35
+      ],
+      "lens": 19
+    },
+    "verify_346_partition_overlap": {
+      "group": "int",
+      "loc": [
+        -2.15,
+        -16.35,
+        11.05
+      ],
+      "target": [
+        -0.5,
+        -19.85,
+        10.65
+      ],
+      "lens": 16,
+      "exposure": 0.55
+    }
+  }
+}
