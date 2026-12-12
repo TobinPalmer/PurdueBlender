@@ -1,0 +1,208 @@
+{
+  "asset_path": "modular/buildings/american_railway_building.blend",
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "blender": "5.3.0",
+  "scene": "Building_american_railway_building",
+  "collection": "Asset_american_railway_building",
+  "root_is_identity": true,
+  "active_meshes": 32,
+  "all_meshes": 326,
+  "archive_hidden": true,
+  "archived_objects": 294,
+  "linked_libraries": [],
+  "external_images": [],
+  "active_bounds": [
+    [
+      -9.9487,
+      -9.1693,
+      0.0
+    ],
+    [
+      11.4472,
+      9.8981,
+      9.66
+    ]
+  ],
+  "first_floor_samples": [
+    {
+      "x": 2.12,
+      "y": 3.82,
+      "start_z": 0.44,
+      "distance": 0.42,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 0.084
+    },
+    {
+      "x": 8.2,
+      "y": 3.92,
+      "start_z": 0.44,
+      "distance": 0.42,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 0.08
+    },
+    {
+      "x": 12.3,
+      "y": 5.91,
+      "start_z": 0.44,
+      "distance": 0.42,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 0.08
+    }
+  ],
+  "second_floor_samples": [
+    {
+      "x": 2.12,
+      "y": 3.82,
+      "start_z": 3.13,
+      "distance": 0.6,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 2.84
+    },
+    {
+      "x": 8.2,
+      "y": 3.92,
+      "start_z": 3.13,
+      "distance": 0.6,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 2.84
+    },
+    {
+      "x": 12.3,
+      "y": 5.91,
+      "start_z": 3.13,
+      "distance": 0.6,
+      "hit": "RAIL3_alternating_carpet_and_vinyl",
+      "z": 2.84
+    }
+  ],
+  "stair_tread_samples": [
+    {
+      "x": 3.4187499999999997,
+      "y": 5.89,
+      "start_z": 0.3925,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 0.2565
+    },
+    {
+      "x": 3.15625,
+      "y": 5.89,
+      "start_z": 0.565,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 0.429
+    },
+    {
+      "x": 2.89375,
+      "y": 5.89,
+      "start_z": 0.7374999999999999,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 0.6015
+    },
+    {
+      "x": 2.6312499999999996,
+      "y": 5.89,
+      "start_z": 0.9099999999999999,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 0.774
+    },
+    {
+      "x": 2.3687499999999995,
+      "y": 5.89,
+      "start_z": 1.0825,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 0.9465
+    },
+    {
+      "x": 2.1062499999999997,
+      "y": 5.89,
+      "start_z": 1.255,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.119
+    },
+    {
+      "x": 1.8437499999999998,
+      "y": 5.89,
+      "start_z": 1.4275000000000002,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.2915
+    },
+    {
+      "x": 1.5812499999999998,
+      "y": 5.89,
+      "start_z": 1.6,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.464
+    },
+    {
+      "x": 1.59375,
+      "y": 7.2,
+      "start_z": 1.7725,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.6365
+    },
+    {
+      "x": 1.8812499999999999,
+      "y": 7.2,
+      "start_z": 1.9449999999999998,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.809
+    },
+    {
+      "x": 2.16875,
+      "y": 7.2,
+      "start_z": 2.1175,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 1.9815
+    },
+    {
+      "x": 2.45625,
+      "y": 7.2,
+      "start_z": 2.29,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 2.154
+    },
+    {
+      "x": 2.74375,
+      "y": 7.2,
+      "start_z": 2.4625,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 2.3265
+    },
+    {
+      "x": 3.03125,
+      "y": 7.2,
+      "start_z": 2.6350000000000002,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 2.499
+    },
+    {
+      "x": 3.3187499999999996,
+      "y": 7.2,
+      "start_z": 2.8075,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 2.6715
+    },
+    {
+      "x": 3.60625,
+      "y": 7.2,
+      "start_z": 2.98,
+      "distance": 0.18,
+      "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+      "z": 2.844
+    }
+  ]
+}
