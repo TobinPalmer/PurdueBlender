@@ -1,0 +1,184 @@
+[
+  {
+    "path": "frozen r01 library",
+    "sha256": "a47b46f38f6098e4a24cc9bf478531bbd5e9a359ee68d607d7e76da406021dea",
+    "scene": "Building_massing_house_301841328_39f169f",
+    "collection": true,
+    "root": true,
+    "root_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "objects": 29,
+    "meshes": 16,
+    "materials": 52,
+    "images": [
+      {
+        "name": "TC_Address_Plaque.png",
+        "path": "//textures/TC_Address_Plaque.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Atrium_Banner.png",
+        "path": "//textures/TC_Atrium_Banner.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Chapter_Charter.png",
+        "path": "//textures/TC_Chapter_Charter.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Chapter_Composite.png",
+        "path": "//textures/TC_Chapter_Composite.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Clock_Dial.png",
+        "path": "//textures/TC_Clock_Dial.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Coat_Of_Arms.png",
+        "path": "//textures/TC_Coat_Of_Arms.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Exit_Sign.png",
+        "path": "//textures/TC_Exit_Sign.png",
+        "packed": true
+      },
+      {
+        "name": "TC_GameRoom_TV.png",
+        "path": "//textures/TC_GameRoom_TV.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Historical_Photo.png",
+        "path": "//textures/TC_Historical_Photo.png",
+        "packed": true
+      },
+      {
+        "name": "TC_House_Board.png",
+        "path": "//textures/TC_House_Board.png",
+        "packed": true
+      }
+    ],
+    "external_libraries": 0,
+    "specular": 0.5,
+    "roof_mix": 0.1599999964237213
+  },
+  {
+    "path": "modular/buildings/massing_house_301841328_39f169f.blend",
+    "sha256": "33bfc056959ba422b51d882a85458357a56c3bcdd7a0353e7e6a55abb6d2b309",
+    "scene": "Building_massing_house_301841328_39f169f",
+    "collection": true,
+    "root": true,
+    "root_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "objects": 29,
+    "meshes": 16,
+    "materials": 52,
+    "images": [
+      {
+        "name": "TC_Address_Plaque.png",
+        "path": "//textures/TC_Address_Plaque.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Atrium_Banner.png",
+        "path": "//textures/TC_Atrium_Banner.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Chapter_Charter.png",
+        "path": "//textures/TC_Chapter_Charter.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Chapter_Composite.png",
+        "path": "//textures/TC_Chapter_Composite.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Clock_Dial.png",
+        "path": "//textures/TC_Clock_Dial.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Coat_Of_Arms.png",
+        "path": "//textures/TC_Coat_Of_Arms.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Exit_Sign.png",
+        "path": "//textures/TC_Exit_Sign.png",
+        "packed": true
+      },
+      {
+        "name": "TC_GameRoom_TV.png",
+        "path": "//textures/TC_GameRoom_TV.png",
+        "packed": true
+      },
+      {
+        "name": "TC_Historical_Photo.png",
+        "path": "//textures/TC_Historical_Photo.png",
+        "packed": true
+      },
+      {
+        "name": "TC_House_Board.png",
+        "path": "//textures/TC_House_Board.png",
+        "packed": true
+      }
+    ],
+    "external_libraries": 0,
+    "specular": 0.0,
+    "roof_mix": 0.1599999964237213
+  }
+]
