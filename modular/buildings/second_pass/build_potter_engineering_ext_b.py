@@ -295,11 +295,13 @@ def build_south_ramp():
     # The ramp photo establishes brick cheeks, light coping, and the center rail.
     ramp = bucket("POTR_SP_Ext_South_Terrace_Ramp", "M")
     rail = bucket("POTR_SP_Ext_Entrance_Rails", "Est")
-    # The southwest projection runs to x = 25.4 in this y interval.
-    # Leave enough clearance for the west shoulder and cheek-wall coping.
-    x0, x1, y0, y1 = 25.63, 31.73, -7.18, -5.44
-    deck = 0.46
-    shape = [(x0, y0, 0.0), (x1, y0, 0.0), (x1, y0, deck), (x0, y0, 0.025)]
+    # The approach must turn clear of the projection which ends at x = 25.4.
+    x0, x1, y0, y1 = 27.20, 33.30, -7.30, -5.22
+    foot, deck = 0.025, 0.46
+    # The low landing opens directly to the south with clear space for the
+    # turn from the walkway. The level upper landing opens into the terrace.
+    box(ramp, 25.62, -8.12, 0.0, x0, y1, foot, CONC)
+    shape = [(x0, y0, 0.0), (x1, y0, 0.0), (x1, y0, deck), (x0, y0, foot)]
     prism(ramp, shape, (0, y1 - y0, 0), CONC)
     for y in (y0 - 0.25, y1):
         cheek = [(x0, y, 0.0), (x1, y, 0.0), (x1, y, deck + 0.29), (x0, y, 0.31)]
@@ -308,9 +310,9 @@ def build_south_ramp():
                (x1, y - 0.025, deck + 0.35), (x0, y - 0.025, 0.37)]
         prism(ramp, cap, (0, 0.30, 0), COP)
     ym = (y0 + y1) / 2
-    rail_run(rail, (x0 + 0.12, ym, 0.03), (x1 - 0.13, ym, deck - 0.01), posts=4)
-    box(ramp, x1, y0, 0.0, 33.0, -4.75, deck, CONC)
-    box(ramp, 33.0, -6.25, 0.0, 49.2, -4.75, deck, CONC)
+    rail_run(rail, (x0 + 0.12, ym, foot + 0.01), (x1 - 0.13, ym, deck - 0.01), posts=4)
+    box(ramp, x1, y0, 0.0, 35.05, -4.75, deck, CONC)
+    box(ramp, 35.05, -6.25, 0.0, 49.2, -4.75, deck, CONC)
 
 
 def build_dock():

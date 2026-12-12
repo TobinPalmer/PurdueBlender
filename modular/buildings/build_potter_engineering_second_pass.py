@@ -31,7 +31,7 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix
 
-REVISION = "r06"
+REVISION = "r07"
 BUILDING = "potter_engineering"
 SCENE, COLL, ROOT = "Building_potter_engineering", "Asset_potter_engineering", "AssetRoot_potter_engineering"
 KEEP_PREFIXES = ("POTR_Historic2016_Lab205_", "POTR_R205_")
