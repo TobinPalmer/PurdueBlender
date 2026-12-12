@@ -12,7 +12,7 @@ import json
 import math
 import sys
 
-REV = "r02"
+REV = "r03"
 T_WALL = 0.40          # wall thickness, outer face on the footprint line
 GLASS_SET = 0.15       # glass plane behind the outer face
 PITCH = 0.9144         # strip-window pane module, 3 ft (research Round 3: pane counts / lengths)

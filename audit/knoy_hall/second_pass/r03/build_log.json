@@ -1,0 +1,6747 @@
+{
+ "deleted": [
+  {
+   "name": "KNOY_Exterior_Masonry_Walls",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Fenestration_Ribbon_Glass",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Fenestration_Bronze_Mullions",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_Basement",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_L1_Ground",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_L2",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_L3",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_L4",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_L5",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_FloorSlab_RoofDeck",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Entrances_And_Canopies",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Roof_Mechanical_Penthouse",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Roof_PV_28Panel_Array_R6",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Roof_PV_Racking_R6",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Entrance_Sign_Lettering",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Facade_Brick_Spandrels_R17",
+   "reason": "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_00",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: inside Liu's south corridor (y -42.1..-39.8)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_01",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: rebuilt on the same line with door gaps (r02 L1 rows)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_02",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: rebuilt on the same line with door gaps (r02 L1 rows)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_04",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: inside the ANSWER 12 SE corridor (walls x+y = -4.2 / -7.6)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_05",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: rebuilt on the same line with door gaps (r02 L1 rows)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_06",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: rebuilt on the same line with door gaps (r02 L1 rows)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_08",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_08_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_09",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_09_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_10",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_10_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_11",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_11_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_12",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_12_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_13",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_13_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_14",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_14_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_15",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_15_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_16",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_17",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: duplicate of trace 05 (0.1 m apart)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_17_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: duplicate of trace 05 (0.1 m apart)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_23",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: 1.15 m off Liu's inner-block wall u 10.90: rebuilt at u 10.90"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_23_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: 1.15 m off Liu's inner-block wall u 10.90: rebuilt at u 10.90"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_25",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: 0.4-0.75 m beside trace 06 (sliver); Liu shows one wall (E2 SW wall)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_25_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: 0.4-0.75 m beside trace 06 (sliver); Liu shows one wall (E2 SW wall)"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_26",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: runs through the NE-strip room labels in Liu; no Liu wall within 1.5 m"
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_26_AccessSide",
+   "reason": "L1 trace piece replaced by the r02 L1 rooms: runs through the NE-strip room labels in Liu; no Liu wall within 1.5 m"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_08",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_10",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_11",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_12",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_14",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_15",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_19",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_21",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_22",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_23",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_25",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_Illustrative_Door_26",
+   "reason": "superseded by the ground floor doors traced to the new partitions"
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_13",
+   "reason": "outside the L3 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_14",
+   "reason": "outside the L3 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_01",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_03",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_10",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_12",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_13",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_14",
+   "reason": "outside the L4 footprint (NE setbacks)"
+  }
+ ],
+ "missing": [],
+ "orphaned_children": [],
+ "dropped": [
+  {
+   "object": "KNOY_Structural_Columns_And_Core",
+   "centre": [
+    2.61,
+    -6.12
+   ],
+   "reason": "overlaps the porch/lobby or the elevator shaft"
+  },
+  {
+   "object": "KNOY_Structural_Columns_And_Core",
+   "centre": [
+    -11.39,
+    31.88
+   ],
+   "reason": "within 0.6 m of the facade (would show in the glazing)"
+  },
+  {
+   "object": "KNOY_Structural_Columns_And_Core",
+   "centre": [
+    2.61,
+    -8.12
+   ],
+   "reason": "overlaps the porch/lobby or the elevator shaft"
+  },
+  {
+   "object": "KNOY_Structural_Columns_And_Core",
+   "centre": [
+    9.61,
+    -8.12
+   ],
+   "reason": "within 0.6 m of the facade (would show in the glazing)"
+  },
+  {
+   "object": "KNOY_Structural_Columns_And_Core",
+   "centre": [
+    9.61,
+    31.88
+   ],
+   "reason": "within 0.6 m of the facade (would show in the glazing)"
+  }
+ ],
+ "warnings": [],
+ "replaced": [
+  "KNOY_Ground_TracePartition_03",
+  "KNOY_Ground_TracePartition_07",
+  "KNOY_Ground_TracePartition_18",
+  "KNOY_Ground_TracePartition_18_AccessSide",
+  "KNOY_Ground_TracePartition_19",
+  "KNOY_Ground_TracePartition_19_AccessSide",
+  "KNOY_Ground_TracePartition_20",
+  "KNOY_Ground_TracePartition_20_AccessSide",
+  "KNOY_Ground_TracePartition_21",
+  "KNOY_Ground_TracePartition_21_AccessSide",
+  "KNOY_Ground_TracePartition_22",
+  "KNOY_Ground_TracePartition_22_AccessSide",
+  "KNOY_Ground_TracePartition_24",
+  "KNOY_Ground_TracePartition_24_AccessSide",
+  "KNOY_L2_TypicalPlan_InteriorPartitions",
+  "KNOY_L3_TypicalPlan_InteriorPartitions",
+  "KNOY_L4_TypicalPlan_InteriorPartitions"
+ ],
+ "created": [
+  "KNOY_Stair_L1_L2_Core_A (linked duplicate of KNOY_Stair_L2_L3_Core_A)",
+  "KNOY_Stair_L1_L2_Core_B (linked duplicate of KNOY_Stair_L2_L3_Core_B)",
+  "KNOY_Stair_L1_L2_Core_C (linked duplicate of KNOY_Stair_L2_L3_Core_C)",
+  "KNOY2_L1_StairB_Hall_Walls",
+  "KNOY2_L1_Rooms_Walls",
+  "KNOY2_L1_Doors",
+  "KNOY2_Exterior_Brick_Walls",
+  "KNOY2_Parapet_Copings",
+  "KNOY2_Glazing_Glass",
+  "KNOY2_Glazing_Bronze_Frames",
+  "KNOY2_Doors_Exterior",
+  "KNOY2_Brick_Apron_SoldierCourses",
+  "KNOY2_West_Entrance_Alcove",
+  "KNOY2_Entrance_Porch",
+  "KNOY2_Entrance_Storefront_Glass",
+  "KNOY2_Entrance_Storefront_Frames",
+  "KNOY2_Recess_Walls_Soffit",
+  "KNOY2_Entrance_Letters",
+  "KNOY2_Entrance_Ramp_And_Walls",
+  "KNOY2_Entrance_Pipe_Rails",
+  "KNOY2_Roof_Slabs_Membrane",
+  "KNOY2_Roof_PV_28_Modules",
+  "KNOY2_Roof_PV_AFrame_Racking",
+  "KNOY2_Roof_SolarThermal_And_Pavers",
+  "KNOY2_Roof_Mechanical_Units",
+  "KNOY2_Flags_US_Indiana",
+  "KNOY2_Roof_Hood_Duct_Curbs_Ladder",
+  "KNOY_FloorSlab_L1_Ground",
+  "KNOY_FloorSlab_L2",
+  "KNOY_FloorSlab_L3",
+  "KNOY_FloorSlab_L4",
+  "KNOY_FloorSlab_L5_Penthouse_Tower",
+  "KNOY2_Ceiling_L1",
+  "KNOY2_Ceiling_Troffers_L1",
+  "KNOY2_Ceiling_L2",
+  "KNOY2_Ceiling_Troffers_L2",
+  "KNOY2_Ceiling_L3",
+  "KNOY2_Ceiling_Troffers_L3",
+  "KNOY2_Ceiling_L4",
+  "KNOY2_Ceiling_Troffers_L4",
+  "KNOY2_Elevator_Shaft_CMU",
+  "KNOY2_Elevator_Doors",
+  "KNOY2_Freight_Hoistway_2E02",
+  "KNOY2_Lobby_Terrazzo_Floor",
+  "KNOY2_Lobby_Brick_Walls_And_Piers",
+  "KNOY2_Lobby_Lockers_Blue",
+  "KNOY2_Lobby_Rail_Blue",
+  "KNOY2_Lobby_Furniture",
+  "KNOY2_LabBench_L1_01",
+  "KNOY2_LabBench_L1_02",
+  "KNOY2_LabBench_L1_03",
+  "KNOY2_LabBench_L1_04",
+  "KNOY2_LabBench_L1_05",
+  "KNOY2_LabBench_L1_06",
+  "KNOY2_LabBench_L1_07",
+  "KNOY2_LabBench_L1_08",
+  "KNOY2_LabBench_L2_01",
+  "KNOY2_LabBench_L2_02",
+  "KNOY2_LabBench_L2_03",
+  "KNOY2_LabBench_L2_04",
+  "KNOY2_LabBench_L2_05",
+  "KNOY2_LabBench_L2_06",
+  "KNOY2_LabBench_L2_07",
+  "KNOY2_LabBench_L2_08",
+  "KNOY2_LabBench_L2_09",
+  "KNOY2_LabBench_L2_10",
+  "KNOY2_LabBench_L2_11",
+  "KNOY2_LabBench_L2_12",
+  "KNOY2_LabBench_L2_13",
+  "KNOY2_LabBench_L3_01",
+  "KNOY2_LabBench_L3_02",
+  "KNOY2_LabBench_L3_03",
+  "KNOY2_LabBench_L3_04",
+  "KNOY2_LabBench_L3_05",
+  "KNOY2_LabBench_L3_06",
+  "KNOY2_LabBench_L3_07",
+  "KNOY2_LabBench_L3_08",
+  "KNOY2_LabBench_L3_09",
+  "KNOY2_LabBench_L3_10",
+  "KNOY2_LabBench_L3_11",
+  "KNOY2_LabBench_L3_12",
+  "KNOY2_LabBench_L3_13",
+  "KNOY2_LabBench_L4_01",
+  "KNOY2_LabBench_L4_02",
+  "KNOY2_LabBench_L4_03",
+  "KNOY2_LabBench_L4_04",
+  "KNOY2_LabBench_L4_05",
+  "KNOY2_LabBench_L4_06",
+  "KNOY2_LabBench_L4_07",
+  "KNOY2_LabBench_L4_08",
+  "KNOY3_InteriorPanel",
+  "KNOY3_InteriorPanel.001",
+  "KNOY3_InteriorPanel.002",
+  "KNOY3_InteriorPanel.003",
+  "KNOY3_InteriorPanel.004",
+  "KNOY3_InteriorPanel.005",
+  "KNOY3_InteriorPanel.006",
+  "KNOY3_InteriorPanel.007",
+  "KNOY3_InteriorPanel.008",
+  "KNOY3_InteriorPanel.009",
+  "KNOY3_InteriorPanel.010",
+  "KNOY3_106_Mechanics",
+  "KNOY3_114_TrainerBays",
+  "KNOY3_InteriorPanel.011",
+  "KNOY3_InteriorPanel.012",
+  "KNOY3_InteriorPanel.013",
+  "KNOY3_346_Cyclorama",
+  "KNOY3_InteriorPanel.014",
+  "KNOY3_InteriorPanel.015",
+  "KNOY3_InteriorPanel.016",
+  "KNOY3_StairB_Carriages",
+  "KNOY2_Penthouse_AirHandlers"
+ ],
+ "counts": {
+  "objects": 215,
+  "mesh_objects": 197,
+  "unique_meshes": 153,
+  "verts_unique": 54807,
+  "faces_unique": 41774,
+  "verts_instanced": 60735,
+  "materials": 47
+ },
+ "old_ffl": {
+  "1": 0.15,
+  "2": 4.481,
+  "3": 8.961,
+  "4": 13.442
+ },
+ "partition_stats": {
+  "L1": {
+   "components": 14,
+   "complex": 0,
+   "complex_kept": 0,
+   "complex_dropped": 0,
+   "degenerate": 0,
+   "short": 0,
+   "hug": 0,
+   "pieces": 14,
+   "added": 178,
+   "objects": 45
+  },
+  "L2": {
+   "components": 179,
+   "complex": 0,
+   "complex_kept": 0,
+   "complex_dropped": 0,
+   "degenerate": 0,
+   "short": 7,
+   "hug": 3,
+   "pieces": 143,
+   "drop_hoistway": 1,
+   "drop_core_diag": 4,
+   "drop_symbol": 10,
+   "added": 12
+  },
+  "L3": {
+   "components": 179,
+   "complex": 0,
+   "complex_kept": 0,
+   "complex_dropped": 0,
+   "degenerate": 0,
+   "short": 7,
+   "hug": 1,
+   "pieces": 121,
+   "drop_hoistway": 1,
+   "drop_core_diag": 4,
+   "drop_symbol": 10,
+   "added": 12
+  },
+  "L4": {
+   "components": 179,
+   "complex": 0,
+   "complex_kept": 0,
+   "complex_dropped": 0,
+   "degenerate": 0,
+   "short": 8,
+   "hug": 0,
+   "pieces": 95,
+   "drop_hoistway": 1,
+   "drop_core_diag": 4,
+   "drop_symbol": 10,
+   "added": 9,
+   "added_short": 1
+  }
+ },
+ "untouched": [],
+ "holes": [
+  {
+   "slab": "KNOY_FloorSlab_L1_Ground",
+   "holes": []
+  },
+  {
+   "slab": "KNOY_FloorSlab_L2",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "slab": "KNOY_FloorSlab_L3",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "slab": "KNOY_FloorSlab_L4",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "slab": "KNOY_FloorSlab_L5_Penthouse_Tower",
+   "holes": []
+  },
+  {
+   "slab": "KNOY_FloorSlab_L5_Penthouse_Tower",
+   "holes": [
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "ceiling": "L1",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "ceiling": "L2",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "ceiling": "L3",
+   "holes": [
+    [
+     4.33,
+     39.73,
+     6.77,
+     44.11
+    ],
+    [
+     -16.53,
+     -2.26,
+     -12.38,
+     3.1
+    ],
+    [
+     13.09,
+     -45.33,
+     15.53,
+     -40.95
+    ],
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  },
+  {
+   "ceiling": "L4",
+   "holes": [
+    [
+     -8.92,
+     -0.58,
+     -7.2,
+     1.58
+    ],
+    [
+     [
+      -10.31,
+      30.86
+     ],
+     [
+      -12.34,
+      32.79
+     ],
+     [
+      -13.99,
+      31.25
+     ],
+     [
+      -11.88,
+      29.21
+     ]
+    ]
+   ]
+  }
+ ],
+ "old_slab_tops": {
+  "1": [
+   0.15
+  ],
+  "2": [
+   4.481
+  ],
+  "3": [
+   8.961
+  ],
+  "4": [
+   13.442
+  ],
+  "5": [
+   17.922
+  ]
+ },
+ "door_fixture_min_z": {
+  "2": 4.481,
+  "3": 8.961,
+  "4": 13.442
+ },
+ "stair_b_map": [
+  {
+   "mesh": "KNOY_Stair_L2_L3_Core_B_Mesh",
+   "lo": [
+    -16.539,
+    -0.952,
+    4.92
+   ],
+   "hi": [
+    -12.389,
+    3.528,
+    9.39
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L3_L4_Core_B_Mesh",
+   "lo": [
+    -16.539,
+    -0.952,
+    9.39
+   ],
+   "hi": [
+    -12.389,
+    3.528,
+    13.86
+   ]
+  }
+ ],
+ "stair_landing_fix": [
+  {
+   "mesh": "KNOY_Stair_L2_L3_Core_A_Mesh",
+   "mid_landing_shift_m": 2.029,
+   "pads_lowered": [
+    -0.1
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L2_L3_Core_B_Mesh",
+   "mid_landing_shift_m": -2.03,
+   "pads_lowered": [
+    -0.1
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L2_L3_Core_C_Mesh",
+   "mid_landing_shift_m": 2.029,
+   "pads_lowered": [
+    -0.1
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L3_L4_Core_A_Mesh",
+   "mid_landing_shift_m": 2.029,
+   "pads_lowered": [
+    -0.1
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L3_L4_Core_B_Mesh",
+   "mid_landing_shift_m": -2.03,
+   "pads_lowered": [
+    -0.1
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L3_L4_Core_C_Mesh",
+   "mid_landing_shift_m": 2.029,
+   "pads_lowered": [
+    -0.1
+   ]
+  }
+ ],
+ "stair_b_fix": [
+  {
+   "mesh": "KNOY_Stair_L2_L3_Core_B_Mesh",
+   "mid_landing_y": [
+    -2.26,
+    -0.532
+   ],
+   "mid_verts_moved": 4,
+   "pads_deleted_z": [
+    4.92,
+    9.39
+   ]
+  },
+  {
+   "mesh": "KNOY_Stair_L3_L4_Core_B_Mesh",
+   "mid_landing_y": [
+    -2.26,
+    -0.532
+   ],
+   "mid_verts_moved": 4,
+   "pads_deleted_z": [
+    9.39,
+    13.86
+   ]
+  }
+ ],
+ "l1_trace_dropped": [
+  [
+   "KNOY_Ground_TracePartition_00",
+   "inside Liu's south corridor (y -42.1..-39.8)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_01",
+   "rebuilt on the same line with door gaps (r02 L1 rows)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_02",
+   "rebuilt on the same line with door gaps (r02 L1 rows)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_04",
+   "inside the ANSWER 12 SE corridor (walls x+y = -4.2 / -7.6)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_05",
+   "rebuilt on the same line with door gaps (r02 L1 rows)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_06",
+   "rebuilt on the same line with door gaps (r02 L1 rows)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_08",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_08_AccessSide",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_09",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_09_AccessSide",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_10",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_10_AccessSide",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_11",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_11_AccessSide",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_12",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_12_AccessSide",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_13",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_13_AccessSide",
+   "contradicts RESEARCH ANSWER 12 lab rooms 106 / 114 (first-pass generic lab grid)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_14",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_14_AccessSide",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_15",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_15_AccessSide",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_16",
+   "contradicts RESEARCH ANSWER 12 core walls (y -12.0 / -6.8 / -1.85, x -2.0) or the concourse"
+  ],
+  [
+   "KNOY_Ground_TracePartition_17",
+   "duplicate of trace 05 (0.1 m apart)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_17_AccessSide",
+   "duplicate of trace 05 (0.1 m apart)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_23",
+   "1.15 m off Liu's inner-block wall u 10.90: rebuilt at u 10.90"
+  ],
+  [
+   "KNOY_Ground_TracePartition_23_AccessSide",
+   "1.15 m off Liu's inner-block wall u 10.90: rebuilt at u 10.90"
+  ],
+  [
+   "KNOY_Ground_TracePartition_25",
+   "0.4-0.75 m beside trace 06 (sliver); Liu shows one wall (E2 SW wall)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_25_AccessSide",
+   "0.4-0.75 m beside trace 06 (sliver); Liu shows one wall (E2 SW wall)"
+  ],
+  [
+   "KNOY_Ground_TracePartition_26",
+   "runs through the NE-strip room labels in Liu; no Liu wall within 1.5 m"
+  ],
+  [
+   "KNOY_Ground_TracePartition_26_AccessSide",
+   "runs through the NE-strip room labels in Liu; no Liu wall within 1.5 m"
+  ]
+ ],
+ "l1_rooms": {
+  "walls_in": 178,
+  "wall_pieces": 175,
+  "doors_in": 84,
+  "doors_placed": 81,
+  "doors_skipped": 3,
+  "source": "estimate: Liu 2016 Fig. 3.19(d) 1st-floor plan (rms 0.15 m, walls +-0.3-0.5 m) and RESEARCH ANSWER 12; dividers snapped to L1 mullions"
+ },
+ "glass_fix": [
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -15.41,
+    23.22,
+    -12.41,
+    23.27
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 18.22"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -15.39,
+    19.93,
+    -12.35,
+    19.98
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 15.48"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -12.29,
+    16.65,
+    -15.37,
+    16.6
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 11.82"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -15.35,
+    13.31,
+    -12.24,
+    13.36
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 8.16"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -15.33,
+    10.02,
+    -12.18,
+    10.08
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 5.42"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -12.13,
+    6.79,
+    -15.31,
+    6.73
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 1.76"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    16.26,
+    -22.44,
+    12.89,
+    -22.5
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 2.16"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    12.94,
+    -25.79,
+    16.3,
+    -25.73
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 5.82"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.0,
+    -29.08,
+    16.34,
+    -29.02
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 8.57"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.06,
+    -32.41,
+    16.38,
+    -32.35
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 12.22"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.11,
+    -35.7,
+    16.42,
+    -35.64
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 15.88"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.17,
+    -38.99,
+    16.46,
+    -38.93
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 18.63"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    0.46,
+    41.1,
+    3.15,
+    38.42
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 14.31"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -1.79,
+    38.77,
+    0.94,
+    36.05
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 11.57"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -4.08,
+    36.41,
+    -1.37,
+    33.72
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 7.91"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    -12.56,
+    27.44,
+    -12.51,
+    24.6
+   ],
+   "NW_9_10: cut at 1.65 m, square to the mullion at u 3.41"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.1,
+    -18.18,
+    11.03,
+    -20.39
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 4.91"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    7.6,
+    -18.84,
+    10.57,
+    -15.66
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 0.98"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    5.21,
+    -16.47,
+    8.19,
+    -13.29
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 25.71"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    3.17,
+    -14.2,
+    5.98,
+    -11.21
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 22.06"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    15.87,
+    21.7,
+    13.38,
+    19.05
+   ],
+   "NE18: cut at 1.65 m, square to the mullion at u 6.28"
+  ],
+  [
+   "KNOY_L2_TypicalPlan_InteriorPartitions",
+   2,
+   [
+    13.62,
+    23.62,
+    11.29,
+    21.13
+   ],
+   "NE18: cut at 1.65 m, square to the mullion at u 3.54"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -15.41,
+    23.22,
+    -12.41,
+    23.27
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 18.22"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -15.39,
+    19.93,
+    -12.35,
+    19.98
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 15.48"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -12.29,
+    16.65,
+    -15.37,
+    16.6
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 11.82"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -15.35,
+    13.31,
+    -12.24,
+    13.36
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 8.16"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -15.33,
+    10.02,
+    -12.18,
+    10.08
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 5.42"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -12.13,
+    6.79,
+    -15.31,
+    6.73
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 1.76"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -0.26,
+    -6.16,
+    1.07,
+    -6.14
+   ],
+   "D: dropped (both ends within 1.5 m of the glass)"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -0.2,
+    -9.49,
+    3.68,
+    -9.42
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 18.40"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -11.89,
+    -16.45,
+    -15.12,
+    -16.51
+   ],
+   "W3: cut at 1.65 m, square to the mullion at u 30.29"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -15.11,
+    -19.55,
+    -11.67,
+    -19.48
+   ],
+   "W3: cut at 1.65 m, square to the mullion at u 26.63"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -14.05,
+    -22.48,
+    -11.62,
+    -22.44
+   ],
+   "W3: cut at 1.65 m, square to the mullion at u 23.89"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    16.26,
+    -22.44,
+    12.89,
+    -22.5
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 2.16"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    12.94,
+    -25.79,
+    16.3,
+    -25.73
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 5.82"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    13.0,
+    -29.08,
+    16.34,
+    -29.02
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 8.57"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -11.45,
+    -32.47,
+    -15.08,
+    -32.54
+   ],
+   "W3: cut at 1.65 m, square to the mullion at u 13.83"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    13.06,
+    -32.41,
+    16.38,
+    -32.35
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 12.22"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    13.11,
+    -35.7,
+    16.42,
+    -35.64
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 15.88"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    13.17,
+    -38.99,
+    16.46,
+    -38.93
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 18.63"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    0.46,
+    41.1,
+    3.15,
+    38.42
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 14.31"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -1.79,
+    38.77,
+    0.94,
+    36.05
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 11.57"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -4.08,
+    36.41,
+    -1.37,
+    33.72
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 7.91"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    3.75,
+    -8.82,
+    3.77,
+    -9.75
+   ],
+   "D: dropped (both ends within 1.5 m of the glass)"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -0.2,
+    -4.87,
+    -0.17,
+    -6.57
+   ],
+   "D: cut at the strip edge u 27.84"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -12.56,
+    27.44,
+    -12.51,
+    24.6
+   ],
+   "NW_9_10: cut at 1.65 m, square to the mullion at u 3.41"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    13.1,
+    -18.18,
+    11.03,
+    -20.39
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 4.91"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    7.6,
+    -18.84,
+    10.57,
+    -15.66
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 0.98"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    5.21,
+    -16.47,
+    8.19,
+    -13.29
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 25.71"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    3.17,
+    -14.2,
+    5.98,
+    -11.21
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 22.06"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    0.81,
+    -11.86,
+    3.45,
+    -9.05
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 19.31"
+  ],
+  [
+   "KNOY_L3_TypicalPlan_InteriorPartitions",
+   3,
+   [
+    -9.86,
+    -4.03,
+    -2.62,
+    -3.92
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 11.08"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -15.41,
+    23.22,
+    -12.41,
+    23.27
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 18.22"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -15.39,
+    19.93,
+    -12.35,
+    19.98
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 15.48"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -12.29,
+    16.65,
+    -15.37,
+    16.6
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 11.82"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -15.35,
+    13.31,
+    -12.24,
+    13.36
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 8.16"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -15.33,
+    10.02,
+    -12.18,
+    10.08
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 5.42"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -12.13,
+    6.79,
+    -15.31,
+    6.73
+   ],
+   "W_N: cut at 1.65 m, square to the mullion at u 1.76"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -0.26,
+    -6.16,
+    1.07,
+    -6.14
+   ],
+   "D: dropped (both ends within 1.5 m of the glass)"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -0.2,
+    -9.49,
+    3.68,
+    -9.42
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 18.40"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    16.26,
+    -22.44,
+    12.89,
+    -22.5
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 2.16"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -8.42,
+    -22.88,
+    0.43,
+    -22.72
+   ],
+   "RS4S_e: cut at 1.65 m, square to the mullion at u 23.83"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    12.94,
+    -25.79,
+    16.3,
+    -25.73
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 5.82"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    13.0,
+    -29.08,
+    16.34,
+    -29.02
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 8.57"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    13.06,
+    -32.41,
+    16.38,
+    -32.35
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 12.22"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    13.11,
+    -35.7,
+    16.42,
+    -35.64
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 15.88"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -8.42,
+    -36.25,
+    -0.47,
+    -36.11
+   ],
+   "RS4S_e: cut at 1.65 m, square to the mullion at u 10.13"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    13.17,
+    -38.99,
+    16.46,
+    -38.93
+   ],
+   "SB_E: cut at 1.65 m, square to the mullion at u 18.63"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -8.42,
+    -43.23,
+    -1.0,
+    -43.09
+   ],
+   "RS4S_e: cut at 1.65 m, square to the mullion at u 2.83"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    0.46,
+    41.1,
+    3.15,
+    38.42
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 14.31"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -1.79,
+    38.77,
+    0.94,
+    36.05
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 11.57"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -4.08,
+    36.41,
+    -1.37,
+    33.72
+   ],
+   "NW_13_14: cut at 1.65 m, square to the mullion at u 7.91"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    3.75,
+    -8.82,
+    3.77,
+    -9.75
+   ],
+   "D: dropped (both ends within 1.5 m of the glass)"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -0.2,
+    -4.87,
+    -0.17,
+    -6.57
+   ],
+   "D: cut at the strip edge u 27.84"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -12.56,
+    27.44,
+    -12.51,
+    24.6
+   ],
+   "NW_9_10: cut at 1.65 m, square to the mullion at u 3.41"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    13.1,
+    -18.18,
+    11.03,
+    -20.39
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 4.91"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    7.6,
+    -18.84,
+    10.57,
+    -15.66
+   ],
+   "CH_A: cut at 1.65 m, square to the mullion at u 0.98"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    5.21,
+    -16.47,
+    8.19,
+    -13.29
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 25.71"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    3.17,
+    -14.2,
+    5.98,
+    -11.21
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 22.06"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    0.81,
+    -11.86,
+    3.45,
+    -9.05
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 19.31"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -9.9,
+    -1.76,
+    -3.4,
+    -1.67
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 7.43"
+  ],
+  [
+   "KNOY_L4_TypicalPlan_InteriorPartitions",
+   4,
+   [
+    -9.86,
+    -4.03,
+    -2.62,
+    -3.92
+   ],
+   "D: cut at 1.65 m, square to the mullion at u 11.08"
+  ]
+ ],
+ "glass_clearance": {
+  "min_clear": 1.5,
+  "panes": 554,
+  "close": [],
+  "open": [
+   [
+    "SB_E_L1",
+    20.91,
+    32.3
+   ],
+   [
+    "SED_L1",
+    5.18,
+    36.75
+   ],
+   [
+    "NW_13_14_L2",
+    6.54,
+    29.3
+   ],
+   [
+    "NW_13_14_L2",
+    15.68,
+    9.68
+   ],
+   [
+    "NW_13_14_L2",
+    16.6,
+    9.66
+   ],
+   [
+    "NW_13_14_L2",
+    17.51,
+    9.64
+   ],
+   [
+    "NW_13_14_L3",
+    6.54,
+    20.22
+   ],
+   [
+    "NW_13_14_L3",
+    7.46,
+    20.23
+   ],
+   [
+    "NW_13_14_L3",
+    15.68,
+    9.68
+   ],
+   [
+    "NW_13_14_L3",
+    16.6,
+    9.66
+   ],
+   [
+    "NW_13_14_L3",
+    17.51,
+    9.64
+   ],
+   [
+    "NW_13_14_L4",
+    6.54,
+    11.16
+   ],
+   [
+    "NW_13_14_L4",
+    7.46,
+    11.18
+   ],
+   [
+    "NW_13_14_L4",
+    15.68,
+    9.68
+   ],
+   [
+    "NW_13_14_L4",
+    16.6,
+    9.66
+   ],
+   [
+    "NW_13_14_L4",
+    17.51,
+    9.64
+   ],
+   [
+    "S_L2",
+    26.57,
+    60.42
+   ],
+   [
+    "S_L2",
+    27.48,
+    60.42
+   ],
+   [
+    "S_L3",
+    26.57,
+    60.42
+   ],
+   [
+    "S_L3",
+    27.48,
+    60.42
+   ],
+   [
+    "RS4S_e_L4",
+    1.46,
+    25.72
+   ],
+   [
+    "RS4S_e_L4",
+    2.38,
+    25.7
+   ]
+  ],
+  "by_face": {
+   "SB_E_L1": {
+    "panes": 24,
+    "close": 0,
+    "open": 1,
+    "min": 3.72
+   },
+   "SB_E_L2": {
+    "panes": 24,
+    "close": 0,
+    "open": 0,
+    "min": 3.53
+   },
+   "SB_E_L3": {
+    "panes": 24,
+    "close": 0,
+    "open": 0,
+    "min": 3.53
+   },
+   "SB_E_L4": {
+    "panes": 24,
+    "close": 0,
+    "open": 0,
+    "min": 3.53
+   },
+   "CH_A_L1": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 3.25
+   },
+   "CH_A_L2": {
+    "panes": 8,
+    "close": 0,
+    "open": 0,
+    "min": 2.95
+   },
+   "CH_A_L3": {
+    "panes": 8,
+    "close": 0,
+    "open": 0,
+    "min": 2.95
+   },
+   "CH_A_L4": {
+    "panes": 8,
+    "close": 0,
+    "open": 0,
+    "min": 2.95
+   },
+   "D_L2": {
+    "panes": 8,
+    "close": 0,
+    "open": 0,
+    "min": 1.65
+   },
+   "D_L3": {
+    "panes": 18,
+    "close": 0,
+    "open": 0,
+    "min": 1.65
+   },
+   "D_L4": {
+    "panes": 28,
+    "close": 0,
+    "open": 0,
+    "min": 1.65
+   },
+   "SED_L1": {
+    "panes": 16,
+    "close": 0,
+    "open": 1,
+    "min": 3.81
+   },
+   "ENT_L1": {
+    "panes": 4,
+    "close": 0,
+    "open": 0,
+    "min": 3.12
+   },
+   "NE16_L1": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 6.67
+   },
+   "NE16_L2": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 2.78
+   },
+   "NE16_L3": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 2.78
+   },
+   "NE18_L1": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 4.92
+   },
+   "NE18_L2": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 2.56
+   },
+   "NE20_L1": {
+    "panes": 6,
+    "close": 0,
+    "open": 0,
+    "min": 3.25
+   },
+   "NW_9_10_L1": {
+    "panes": 4,
+    "close": 0,
+    "open": 0,
+    "min": 3.87
+   },
+   "NW_9_10_L2": {
+    "panes": 4,
+    "close": 0,
+    "open": 0,
+    "min": 1.61
+   },
+   "NW_9_10_L3": {
+    "panes": 4,
+    "close": 0,
+    "open": 0,
+    "min": 1.61
+   },
+   "NW_9_10_L4": {
+    "panes": 4,
+    "close": 0,
+    "open": 0,
+    "min": 1.61
+   },
+   "NW_13_14_L1": {
+    "panes": 15,
+    "close": 0,
+    "open": 0,
+    "min": 4.08
+   },
+   "NW_13_14_L2": {
+    "panes": 19,
+    "close": 0,
+    "open": 4,
+    "min": 1.65
+   },
+   "NW_13_14_L3": {
+    "panes": 19,
+    "close": 0,
+    "open": 5,
+    "min": 1.65
+   },
+   "NW_13_14_L4": {
+    "panes": 19,
+    "close": 0,
+    "open": 5,
+    "min": 1.65
+   },
+   "W_N_L2": {
+    "panes": 18,
+    "close": 0,
+    "open": 0,
+    "min": 3.24
+   },
+   "W_N_L3": {
+    "panes": 18,
+    "close": 0,
+    "open": 0,
+    "min": 3.24
+   },
+   "W_N_L4": {
+    "panes": 18,
+    "close": 0,
+    "open": 0,
+    "min": 3.24
+   },
+   "S_L1": {
+    "panes": 27,
+    "close": 0,
+    "open": 0,
+    "min": 3.96
+   },
+   "S_L2": {
+    "panes": 27,
+    "close": 0,
+    "open": 2,
+    "min": 3.16
+   },
+   "S_L3": {
+    "panes": 27,
+    "close": 0,
+    "open": 2,
+    "min": 3.16
+   },
+   "S_L4": {
+    "panes": 19,
+    "close": 0,
+    "open": 0,
+    "min": 3.16
+   },
+   "RS4S_e_L4": {
+    "panes": 28,
+    "close": 0,
+    "open": 2,
+    "min": 1.65
+   },
+   "W3_L1": {
+    "panes": 20,
+    "close": 0,
+    "open": 0,
+    "min": 3.11
+   },
+   "W3_L3": {
+    "panes": 28,
+    "close": 0,
+    "open": 0,
+    "min": 1.65
+   }
+  }
+ },
+ "fixture_stair_check": {
+  "fixtures_checked": 39,
+  "clashes": []
+ },
+ "troffers": {
+  "L1": {
+   "total": 207,
+   "gap_filler": 67
+  },
+  "L2": {
+   "total": 192,
+   "gap_filler": 60
+  },
+  "L3": {
+   "total": 166,
+   "gap_filler": 49
+  },
+  "L4": {
+   "total": 117,
+   "gap_filler": 33
+  }
+ },
+ "elevator": {
+  "rect": [
+   -9.14,
+   -0.8,
+   -6.98,
+   1.8
+  ],
+  "door_y": [
+   0.25,
+   1.31
+  ],
+  "z": [
+   0.45,
+   18.029999999999998
+  ],
+  "hole": [
+   -8.97,
+   -0.63,
+   -7.15,
+   1.6300000000000001
+  ]
+ },
+ "freight_hoistway": {
+  "hole": [
+   [
+    -11.88,
+    29.21
+   ],
+   [
+    -13.99,
+    31.25
+   ],
+   [
+    -12.34,
+    32.79
+   ],
+   [
+    -10.31,
+    30.86
+   ]
+  ],
+  "door_u": [
+   0.6,
+   1.8
+  ],
+  "z": [
+   0.45,
+   22.0
+  ],
+  "wall": [
+   [
+    -12.016,
+    28.708
+   ],
+   [
+    -9.818,
+    31.011
+   ]
+  ]
+ },
+ "lab_benches": {
+  "L1": {
+   "placed": 8,
+   "skipped": 17,
+   "xy": [
+    [
+     -7.2,
+     -37.1
+    ],
+    [
+     -7.2,
+     -34.5
+    ],
+    [
+     -7.2,
+     -31.9
+    ],
+    [
+     -7.2,
+     -29.3
+    ],
+    [
+     0.8,
+     -37.1
+    ],
+    [
+     0.8,
+     -34.5
+    ],
+    [
+     0.8,
+     -29.3
+    ],
+    [
+     4.8,
+     -29.3
+    ]
+   ]
+  },
+  "L2": {
+   "placed": 13,
+   "skipped": 12,
+   "xy": [
+    [
+     -7.2,
+     -39.7
+    ],
+    [
+     -7.2,
+     -37.1
+    ],
+    [
+     -7.2,
+     -34.5
+    ],
+    [
+     -7.2,
+     -31.9
+    ],
+    [
+     -7.2,
+     -29.3
+    ],
+    [
+     -3.2,
+     -37.1
+    ],
+    [
+     -3.2,
+     -34.5
+    ],
+    [
+     -3.2,
+     -29.3
+    ],
+    [
+     4.8,
+     -39.7
+    ],
+    [
+     4.8,
+     -37.1
+    ],
+    [
+     4.8,
+     -34.5
+    ],
+    [
+     4.8,
+     -31.9
+    ],
+    [
+     8.8,
+     -37.1
+    ]
+   ]
+  },
+  "L3": {
+   "placed": 13,
+   "skipped": 12,
+   "xy": [
+    [
+     -7.2,
+     -39.7
+    ],
+    [
+     -7.2,
+     -37.1
+    ],
+    [
+     -7.2,
+     -34.5
+    ],
+    [
+     -7.2,
+     -31.9
+    ],
+    [
+     -7.2,
+     -29.3
+    ],
+    [
+     -3.2,
+     -37.1
+    ],
+    [
+     -3.2,
+     -34.5
+    ],
+    [
+     -3.2,
+     -29.3
+    ],
+    [
+     4.8,
+     -39.7
+    ],
+    [
+     4.8,
+     -37.1
+    ],
+    [
+     4.8,
+     -34.5
+    ],
+    [
+     4.8,
+     -31.9
+    ],
+    [
+     8.8,
+     -37.1
+    ]
+   ]
+  },
+  "L4": {
+   "placed": 8,
+   "skipped": 17,
+   "xy": [
+    [
+     -3.2,
+     -37.1
+    ],
+    [
+     -3.2,
+     -34.5
+    ],
+    [
+     -3.2,
+     -29.3
+    ],
+    [
+     4.8,
+     -39.7
+    ],
+    [
+     4.8,
+     -37.1
+    ],
+    [
+     4.8,
+     -34.5
+    ],
+    [
+     4.8,
+     -31.9
+    ],
+    [
+     8.8,
+     -37.1
+    ]
+   ]
+  }
+ },
+ "portability": {
+  "packed": [],
+  "removed_images": [],
+  "removed_libraries": [],
+  "url_custom_props": [
+   "AssetRoot_knoy_hall[evidence_primary_plan_url]",
+   "AssetRoot_knoy_hall[evidence_interior_source_urls_r14]",
+   "KNOY_L2_PlanFixture_Basin_A01[source_url]",
+   "KNOY_L2_PlanFixture_Basin_A02[source_url]",
+   "KNOY_L2_PlanFixture_Basin_A03[source_url]",
+   "KNOY_L2_PlanFixture_Basin_A04[source_url]",
+   "KNOY_L2_PlanFixture_Basin_B01[source_url]",
+   "KNOY_L2_PlanFixture_Basin_B02[source_url]",
+   "KNOY_L2_PlanFixture_Basin_B03[source_url]",
+   "KNOY_L2_PlanFixture_WC_A05[source_url]",
+   "KNOY_L2_PlanFixture_WC_A06[source_url]",
+   "KNOY_L2_PlanFixture_WC_A07[source_url]",
+   "KNOY_L2_PlanFixture_WC_A08[source_url]",
+   "KNOY_L2_PlanFixture_WC_B04[source_url]",
+   "KNOY_L2_PlanFixture_WC_B05[source_url]",
+   "KNOY_L2_TypicalPlan_Door_01[source]",
+   "KNOY_L2_TypicalPlan_Door_02[source]",
+   "KNOY_L2_TypicalPlan_Door_03[source]",
+   "KNOY_L2_TypicalPlan_Door_04[source]",
+   "KNOY_L2_TypicalPlan_Door_05[source]",
+   "KNOY_L2_TypicalPlan_Door_06[source]",
+   "KNOY_L2_TypicalPlan_Door_07[source]",
+   "KNOY_L2_TypicalPlan_Door_08[source]",
+   "KNOY_L2_TypicalPlan_Door_09[source]",
+   "KNOY_L2_TypicalPlan_Door_10[source]",
+   "KNOY_L2_TypicalPlan_Door_11[source]",
+   "KNOY_L2_TypicalPlan_Door_12[source]",
+   "KNOY_L2_TypicalPlan_Door_13[source]",
+   "KNOY_L2_TypicalPlan_Door_14[source]",
+   "KNOY_L2_TypicalPlan_Door_15[source]",
+   "KNOY_L2_TypicalPlan_InteriorPartitions[source_url]",
+   "KNOY_L3_PlanFixture_Basin_A01[source_url]",
+   "KNOY_L3_PlanFixture_Basin_A02[source_url]",
+   "KNOY_L3_PlanFixture_Basin_A03[source_url]",
+   "KNOY_L3_PlanFixture_Basin_A04[source_url]",
+   "KNOY_L3_PlanFixture_Basin_B01[source_url]",
+   "KNOY_L3_PlanFixture_Basin_B02[source_url]",
+   "KNOY_L3_PlanFixture_Basin_B03[source_url]",
+   "KNOY_L3_PlanFixture_WC_A05[source_url]",
+   "KNOY_L3_PlanFixture_WC_A06[source_url]",
+   "KNOY_L3_PlanFixture_WC_A07[source_url]",
+   "KNOY_L3_PlanFixture_WC_A08[source_url]",
+   "KNOY_L3_PlanFixture_WC_B04[source_url]",
+   "KNOY_L3_PlanFixture_WC_B05[source_url]",
+   "KNOY_L3_TypicalPlan_Door_01[source]",
+   "KNOY_L3_TypicalPlan_Door_02[source]",
+   "KNOY_L3_TypicalPlan_Door_03[source]",
+   "KNOY_L3_TypicalPlan_Door_04[source]",
+   "KNOY_L3_TypicalPlan_Door_05[source]",
+   "KNOY_L3_TypicalPlan_Door_06[source]",
+   "KNOY_L3_TypicalPlan_Door_07[source]",
+   "KNOY_L3_TypicalPlan_Door_08[source]",
+   "KNOY_L3_TypicalPlan_Door_09[source]",
+   "KNOY_L3_TypicalPlan_Door_10[source]",
+   "KNOY_L3_TypicalPlan_Door_11[source]",
+   "KNOY_L3_TypicalPlan_Door_12[source]",
+   "KNOY_L3_TypicalPlan_Door_15[source]",
+   "KNOY_L3_TypicalPlan_InteriorPartitions[source_url]",
+   "KNOY_L4_PlanFixture_Basin_A01[source_url]",
+   "KNOY_L4_PlanFixture_Basin_A02[source_url]"
+  ]
+ },
+ "purged": {
+  "materials": 12,
+  "fonts": 1
+ },
+ "final_objects": [
+  {
+   "name": "AssetRoot_knoy_hall",
+   "type": "EMPTY",
+   "bbox": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Brick_Apron_SoldierCourses",
+   "type": "MESH",
+   "verts": 296,
+   "mesh": "KNOY2_Brick_Apron_SoldierCourses",
+   "bbox": [
+    [
+     -15.791,
+     -46.57,
+     1.109
+    ],
+    [
+     21.09,
+     43.935,
+     15.06
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_L1",
+   "type": "MESH",
+   "verts": 63,
+   "mesh": "KNOY2_Ceiling_L1",
+   "bbox": [
+    [
+     -16.605,
+     -46.174,
+     3.45
+    ],
+    [
+     21.882,
+     46.013,
+     4.62
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_L2",
+   "type": "MESH",
+   "verts": 56,
+   "mesh": "KNOY2_Ceiling_L2",
+   "bbox": [
+    [
+     -16.605,
+     -46.174,
+     7.92
+    ],
+    [
+     17.59,
+     46.013,
+     9.09
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_L3",
+   "type": "MESH",
+   "verts": 54,
+   "mesh": "KNOY2_Ceiling_L3",
+   "bbox": [
+    [
+     -16.605,
+     -46.174,
+     12.39
+    ],
+    [
+     16.523,
+     46.013,
+     13.56
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_L4",
+   "type": "MESH",
+   "verts": 30,
+   "mesh": "KNOY2_Ceiling_L4",
+   "bbox": [
+    [
+     -16.605,
+     -46.054,
+     16.86
+    ],
+    [
+     16.523,
+     46.013,
+     16.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_Troffers_L1",
+   "type": "MESH",
+   "verts": 828,
+   "mesh": "KNOY2_Ceiling_Troffers_L1",
+   "bbox": [
+    [
+     -15.6,
+     -44.65,
+     3.44
+    ],
+    [
+     18.278,
+     42.1,
+     3.44
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_Troffers_L2",
+   "type": "MESH",
+   "verts": 768,
+   "mesh": "KNOY2_Ceiling_Troffers_L2",
+   "bbox": [
+    [
+     -15.6,
+     -45.095,
+     7.91
+    ],
+    [
+     15.6,
+     40.224,
+     7.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_Troffers_L3",
+   "type": "MESH",
+   "verts": 664,
+   "mesh": "KNOY2_Ceiling_Troffers_L3",
+   "bbox": [
+    [
+     -15.6,
+     -45.095,
+     12.38
+    ],
+    [
+     15.6,
+     40.224,
+     12.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Ceiling_Troffers_L4",
+   "type": "MESH",
+   "verts": 468,
+   "mesh": "KNOY2_Ceiling_Troffers_L4",
+   "bbox": [
+    [
+     -15.6,
+     -44.8,
+     16.85
+    ],
+    [
+     15.6,
+     40.224,
+     16.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Doors_Exterior",
+   "type": "MESH",
+   "verts": 96,
+   "mesh": "KNOY2_Doors_Exterior",
+   "bbox": [
+    [
+     -15.332,
+     -45.926,
+     0.45
+    ],
+    [
+     15.526,
+     38.05,
+     21.25
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Elevator_Doors",
+   "type": "MESH",
+   "verts": 144,
+   "mesh": "KNOY2_Elevator_Doors",
+   "bbox": [
+    [
+     -9.16,
+     0.17,
+     0.45
+    ],
+    [
+     -9.06,
+     1.39,
+     16.07
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Elevator_Shaft_CMU",
+   "type": "MESH",
+   "verts": 60,
+   "mesh": "KNOY2_Elevator_Shaft_CMU",
+   "bbox": [
+    [
+     -9.14,
+     -0.8,
+     0.45
+    ],
+    [
+     -6.98,
+     1.8,
+     18.03
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Letters",
+   "type": "MESH",
+   "verts": 16976,
+   "mesh": "KNOY2_Entrance_Letters",
+   "bbox": [
+    [
+     10.017,
+     -12.573,
+     4.265
+    ],
+    [
+     10.13,
+     -2.954,
+     4.595
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Pipe_Rails",
+   "type": "MESH",
+   "verts": 192,
+   "mesh": "KNOY2_Entrance_Pipe_Rails",
+   "bbox": [
+    [
+     10.223,
+     -19.467,
+     0.565
+    ],
+    [
+     21.435,
+     -8.08,
+     1.45
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Porch",
+   "type": "MESH",
+   "verts": 98,
+   "mesh": "KNOY2_Entrance_Porch",
+   "bbox": [
+    [
+     5.288,
+     -14.813,
+     0.0
+    ],
+    [
+     10.118,
+     -6.617,
+     3.44
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Ramp_And_Walls",
+   "type": "MESH",
+   "verts": 316,
+   "mesh": "KNOY2_Entrance_Ramp_And_Walls",
+   "bbox": [
+    [
+     -18.742,
+     -48.164,
+     -0.05
+    ],
+    [
+     21.678,
+     38.31,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Storefront_Frames",
+   "type": "MESH",
+   "verts": 192,
+   "mesh": "KNOY2_Entrance_Storefront_Frames",
+   "bbox": [
+    [
+     5.449,
+     -12.236,
+     0.455
+    ],
+    [
+     7.358,
+     -6.938,
+     3.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Entrance_Storefront_Glass",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY2_Entrance_Storefront_Glass",
+   "bbox": [
+    [
+     5.489,
+     -12.236,
+     0.455
+    ],
+    [
+     7.277,
+     -6.938,
+     3.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Exterior_Brick_Walls",
+   "type": "MESH",
+   "verts": 1618,
+   "mesh": "KNOY2_Exterior_Brick_Walls",
+   "bbox": [
+    [
+     -17.005,
+     -46.581,
+     -0.05
+    ],
+    [
+     22.463,
+     46.581,
+     23.45
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Flags_US_Indiana",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY2_Flags_US_Indiana",
+   "bbox": [
+    [
+     -6.69,
+     25.7,
+     26.17
+    ],
+    [
+     -5.19,
+     25.75,
+     28.15
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Freight_Hoistway_2E02",
+   "type": "MESH",
+   "verts": 188,
+   "mesh": "KNOY2_Freight_Hoistway_2E02",
+   "bbox": [
+    [
+     -11.954,
+     28.925,
+     0.45
+    ],
+    [
+     -10.025,
+     30.932,
+     22.0
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Glazing_Bronze_Frames",
+   "type": "MESH",
+   "verts": 5644,
+   "mesh": "KNOY2_Glazing_Bronze_Frames",
+   "bbox": [
+    [
+     -15.823,
+     -46.603,
+     0.45
+    ],
+    [
+     21.111,
+     43.957,
+     21.25
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Glazing_Glass",
+   "type": "MESH",
+   "verts": 200,
+   "mesh": "KNOY2_Glazing_Glass",
+   "bbox": [
+    [
+     -15.638,
+     -46.417,
+     0.455
+    ],
+    [
+     20.988,
+     43.828,
+     20.63
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_L1_Doors",
+   "type": "MESH",
+   "verts": 648,
+   "mesh": "KNOY2_L1_Doors",
+   "bbox": [
+    [
+     -13.523,
+     -42.125,
+     0.45
+    ],
+    [
+     16.67,
+     35.485,
+     2.55
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_L1_Rooms_Walls",
+   "type": "MESH",
+   "verts": 1712,
+   "mesh": "KNOY2_L1_Rooms_Walls",
+   "bbox": [
+    [
+     -16.582,
+     -46.121,
+     0.45
+    ],
+    [
+     19.27,
+     41.985,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_L1_StairB_Hall_Walls",
+   "type": "MESH",
+   "verts": 24,
+   "mesh": "KNOY2_L1_StairB_Hall_Walls",
+   "bbox": [
+    [
+     -16.583,
+     -2.455,
+     0.45
+    ],
+    [
+     -12.17,
+     5.15,
+     4.92
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_01",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -38.04,
+     0.45
+    ],
+    [
+     -5.68,
+     -36.7,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_02",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -35.44,
+     0.45
+    ],
+    [
+     -5.68,
+     -34.1,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_03",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -32.84,
+     0.45
+    ],
+    [
+     -5.68,
+     -31.5,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_04",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -30.24,
+     0.45
+    ],
+    [
+     -5.68,
+     -28.9,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_05",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -0.72,
+     -38.04,
+     0.45
+    ],
+    [
+     2.32,
+     -36.7,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_06",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -0.72,
+     -35.44,
+     0.45
+    ],
+    [
+     2.32,
+     -34.1,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_07",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -0.72,
+     -30.24,
+     0.45
+    ],
+    [
+     2.32,
+     -28.9,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L1_08",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -30.24,
+     0.45
+    ],
+    [
+     6.32,
+     -28.9,
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_01",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -40.64,
+     4.92
+    ],
+    [
+     -5.68,
+     -39.3,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_02",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -38.04,
+     4.92
+    ],
+    [
+     -5.68,
+     -36.7,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_03",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -35.44,
+     4.92
+    ],
+    [
+     -5.68,
+     -34.1,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_04",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -32.84,
+     4.92
+    ],
+    [
+     -5.68,
+     -31.5,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_05",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -30.24,
+     4.92
+    ],
+    [
+     -5.68,
+     -28.9,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_06",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -38.04,
+     4.92
+    ],
+    [
+     -1.68,
+     -36.7,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_07",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -35.44,
+     4.92
+    ],
+    [
+     -1.68,
+     -34.1,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_08",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -30.24,
+     4.92
+    ],
+    [
+     -1.68,
+     -28.9,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_09",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -40.64,
+     4.92
+    ],
+    [
+     6.32,
+     -39.3,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_10",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -38.04,
+     4.92
+    ],
+    [
+     6.32,
+     -36.7,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_11",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -35.44,
+     4.92
+    ],
+    [
+     6.32,
+     -34.1,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_12",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -32.84,
+     4.92
+    ],
+    [
+     6.32,
+     -31.5,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L2_13",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     7.28,
+     -38.04,
+     4.92
+    ],
+    [
+     10.32,
+     -36.7,
+     5.82
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_01",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -40.64,
+     9.39
+    ],
+    [
+     -5.68,
+     -39.3,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_02",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -38.04,
+     9.39
+    ],
+    [
+     -5.68,
+     -36.7,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_03",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -35.44,
+     9.39
+    ],
+    [
+     -5.68,
+     -34.1,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_04",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -32.84,
+     9.39
+    ],
+    [
+     -5.68,
+     -31.5,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_05",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -8.72,
+     -30.24,
+     9.39
+    ],
+    [
+     -5.68,
+     -28.9,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_06",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -38.04,
+     9.39
+    ],
+    [
+     -1.68,
+     -36.7,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_07",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -35.44,
+     9.39
+    ],
+    [
+     -1.68,
+     -34.1,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_08",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -30.24,
+     9.39
+    ],
+    [
+     -1.68,
+     -28.9,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_09",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -40.64,
+     9.39
+    ],
+    [
+     6.32,
+     -39.3,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_10",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -38.04,
+     9.39
+    ],
+    [
+     6.32,
+     -36.7,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_11",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -35.44,
+     9.39
+    ],
+    [
+     6.32,
+     -34.1,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_12",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -32.84,
+     9.39
+    ],
+    [
+     6.32,
+     -31.5,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L3_13",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     7.28,
+     -38.04,
+     9.39
+    ],
+    [
+     10.32,
+     -36.7,
+     10.29
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_01",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -38.04,
+     13.86
+    ],
+    [
+     -1.68,
+     -36.7,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_02",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -35.44,
+     13.86
+    ],
+    [
+     -1.68,
+     -34.1,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_03",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     -4.72,
+     -30.24,
+     13.86
+    ],
+    [
+     -1.68,
+     -28.9,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_04",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -40.64,
+     13.86
+    ],
+    [
+     6.32,
+     -39.3,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_05",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -38.04,
+     13.86
+    ],
+    [
+     6.32,
+     -36.7,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_06",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -35.44,
+     13.86
+    ],
+    [
+     6.32,
+     -34.1,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_07",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     3.28,
+     -32.84,
+     13.86
+    ],
+    [
+     6.32,
+     -31.5,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_LabBench_L4_08",
+   "type": "MESH",
+   "verts": 128,
+   "mesh": "KNOY2_LabBench_Unit",
+   "bbox": [
+    [
+     7.28,
+     -38.04,
+     13.86
+    ],
+    [
+     10.32,
+     -36.7,
+     14.76
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Lobby_Brick_Walls_And_Piers",
+   "type": "MESH",
+   "verts": 48,
+   "mesh": "KNOY2_Lobby_Brick_Walls_And_Piers",
+   "bbox": [
+    [
+     1.029,
+     -15.004,
+     0.45
+    ],
+    [
+     7.301,
+     -6.638,
+     3.45
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Lobby_Furniture",
+   "type": "MESH",
+   "verts": 472,
+   "mesh": "KNOY2_Lobby_Furniture",
+   "bbox": [
+    [
+     1.232,
+     -13.999,
+     0.45
+    ],
+    [
+     3.036,
+     -7.004,
+     1.33
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Lobby_Lockers_Blue",
+   "type": "MESH",
+   "verts": 112,
+   "mesh": "KNOY2_Lobby_Lockers_Blue",
+   "bbox": [
+    [
+     3.494,
+     -14.683,
+     0.45
+    ],
+    [
+     7.1,
+     -14.197,
+     2.28
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Lobby_Rail_Blue",
+   "type": "MESH",
+   "verts": 120,
+   "mesh": "KNOY2_Lobby_Rail_Blue",
+   "bbox": [
+    [
+     1.244,
+     -14.282,
+     0.45
+    ],
+    [
+     3.117,
+     -11.021,
+     1.455
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Lobby_Terrazzo_Floor",
+   "type": "MESH",
+   "verts": 4,
+   "mesh": "KNOY2_Lobby_Terrazzo_Floor",
+   "bbox": [
+    [
+     1.029,
+     -15.004,
+     0.456
+    ],
+    [
+     7.301,
+     -6.638,
+     0.456
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Parapet_Copings",
+   "type": "MESH",
+   "verts": 216,
+   "mesh": "KNOY2_Parapet_Copings",
+   "bbox": [
+    [
+     -17.015,
+     -46.591,
+     6.1
+    ],
+    [
+     22.521,
+     46.595,
+     23.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Penthouse_AirHandlers",
+   "type": "MESH",
+   "verts": 48,
+   "mesh": "KNOY2_Penthouse_AirHandlers",
+   "bbox": [
+    [
+     -15.5,
+     -3.0,
+     18.33
+    ],
+    [
+     -5.0,
+     3.6,
+     21.53
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Recess_Walls_Soffit",
+   "type": "MESH",
+   "verts": 36,
+   "mesh": "KNOY2_Recess_Walls_Soffit",
+   "bbox": [
+    [
+     9.079,
+     -5.022,
+     -0.05
+    ],
+    [
+     20.46,
+     10.052,
+     3.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_Hood_Duct_Curbs_Ladder",
+   "type": "MESH",
+   "verts": 846,
+   "mesh": "KNOY2_Roof_Hood_Duct_Curbs_Ladder",
+   "bbox": [
+    [
+     -12.75,
+     -43.6,
+     14.27
+    ],
+    [
+     -4.8,
+     29.149,
+     24.55
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_Mechanical_Units",
+   "type": "MESH",
+   "verts": 84,
+   "mesh": "KNOY2_Roof_Mechanical_Units",
+   "bbox": [
+    [
+     -13.65,
+     -25.4,
+     5.32
+    ],
+    [
+     8.2,
+     25.83,
+     28.56
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_PV_28_Modules",
+   "type": "MESH",
+   "verts": 224,
+   "mesh": "KNOY2_Roof_PV_28_Modules",
+   "bbox": [
+    [
+     -5.79,
+     -41.99,
+     19.198
+    ],
+    [
+     8.19,
+     -39.889,
+     21.75
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_PV_AFrame_Racking",
+   "type": "MESH",
+   "verts": 336,
+   "mesh": "KNOY2_Roof_PV_AFrame_Racking",
+   "bbox": [
+    [
+     -5.8,
+     -42.2,
+     18.73
+    ],
+    [
+     8.2,
+     -39.679,
+     21.748
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_Slabs_Membrane",
+   "type": "MESH",
+   "verts": 120,
+   "mesh": "KNOY2_Roof_Slabs_Membrane",
+   "bbox": [
+    [
+     -16.805,
+     -46.377,
+     4.62
+    ],
+    [
+     22.172,
+     46.297,
+     22.4
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_Roof_SolarThermal_And_Pavers",
+   "type": "MESH",
+   "verts": 328,
+   "mesh": "KNOY2_Roof_SolarThermal_And_Pavers",
+   "bbox": [
+    [
+     -5.0,
+     -39.4,
+     18.73
+    ],
+    [
+     8.6,
+     -35.6,
+     20.457
+    ]
+   ]
+  },
+  {
+   "name": "KNOY2_West_Entrance_Alcove",
+   "type": "MESH",
+   "verts": 36,
+   "mesh": "KNOY2_West_Entrance_Alcove",
+   "bbox": [
+    [
+     -15.868,
+     12.382,
+     0.0
+    ],
+    [
+     -13.975,
+     16.33,
+     3.46
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_106_Mechanics",
+   "type": "MESH",
+   "verts": 2512,
+   "mesh": "KNOY3_106_Mechanics",
+   "bbox": [
+    [
+     -8.73,
+     -37.51,
+     0.59
+    ],
+    [
+     2.33,
+     -28.88,
+     2.395
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_114_TrainerBays",
+   "type": "MESH",
+   "verts": 3168,
+   "mesh": "KNOY3_114_TrainerBays",
+   "bbox": [
+    [
+     -2.1,
+     -26.62,
+     0.45
+    ],
+    [
+     5.8,
+     -19.98,
+     2.468
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_346_Cyclorama",
+   "type": "MESH",
+   "verts": 674,
+   "mesh": "KNOY3_346_Cyclorama",
+   "bbox": [
+    [
+     -2.65,
+     -19.9,
+     9.39
+    ],
+    [
+     3.15,
+     -14.9,
+     12.33
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -7.0,
+     -36.0,
+     3.39
+    ],
+    [
+     -7.0,
+     -36.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.001",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -6.0,
+     -29.0,
+     3.39
+    ],
+    [
+     -6.0,
+     -29.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.002",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     1.0,
+     -36.0,
+     3.39
+    ],
+    [
+     1.0,
+     -36.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.003",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     1.0,
+     -29.0,
+     3.39
+    ],
+    [
+     1.0,
+     -29.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.004",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     2.0,
+     -23.0,
+     3.39
+    ],
+    [
+     2.0,
+     -23.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.005",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     2.0,
+     -18.0,
+     3.39
+    ],
+    [
+     2.0,
+     -18.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.006",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -11.1,
+     -37.0,
+     3.39
+    ],
+    [
+     -11.1,
+     -37.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.007",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -11.1,
+     -31.0,
+     3.39
+    ],
+    [
+     -11.1,
+     -31.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.008",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -11.1,
+     -25.0,
+     3.39
+    ],
+    [
+     -11.1,
+     -25.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.009",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     3.0,
+     -9.0,
+     3.39
+    ],
+    [
+     3.0,
+     -9.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.010",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     2.0,
+     -13.0,
+     3.39
+    ],
+    [
+     2.0,
+     -13.0,
+     3.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.011",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -1.6,
+     -18.0,
+     11.83
+    ],
+    [
+     -1.6,
+     -18.0,
+     11.83
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.012",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     0.25,
+     -18.0,
+     11.83
+    ],
+    [
+     0.25,
+     -18.0,
+     11.83
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.013",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     2.0,
+     -18.0,
+     11.83
+    ],
+    [
+     2.0,
+     -18.0,
+     11.83
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.014",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -14.45,
+     -1.35,
+     9.83
+    ],
+    [
+     -14.45,
+     -1.35,
+     9.83
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.015",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -14.45,
+     -1.35,
+     14.3
+    ],
+    [
+     -14.45,
+     -1.35,
+     14.3
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_InteriorPanel.016",
+   "type": "LIGHT",
+   "bbox": [
+    [
+     -14.45,
+     -1.35,
+     5.36
+    ],
+    [
+     -14.45,
+     -1.35,
+     5.36
+    ]
+   ]
+  },
+  {
+   "name": "KNOY3_StairB_Carriages",
+   "type": "MESH",
+   "verts": 2160,
+   "mesh": "KNOY3_StairB_Carriages",
+   "bbox": [
+    [
+     -16.533,
+     -0.532,
+     0.176
+    ],
+    [
+     -12.395,
+     3.108,
+     14.921
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_FloorSlab_L1_Ground",
+   "type": "MESH",
+   "verts": 62,
+   "mesh": "KNOY_FloorSlab_L1_Ground",
+   "bbox": [
+    [
+     -16.805,
+     -46.377,
+     0.15
+    ],
+    [
+     22.172,
+     46.297,
+     0.45
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_FloorSlab_L2",
+   "type": "MESH",
+   "verts": 88,
+   "mesh": "KNOY_FloorSlab_L2",
+   "bbox": [
+    [
+     -16.805,
+     -46.377,
+     4.62
+    ],
+    [
+     17.879,
+     46.297,
+     4.92
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_FloorSlab_L3",
+   "type": "MESH",
+   "verts": 86,
+   "mesh": "KNOY_FloorSlab_L3",
+   "bbox": [
+    [
+     -16.805,
+     -46.377,
+     9.09
+    ],
+    [
+     16.726,
+     46.297,
+     9.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_FloorSlab_L4",
+   "type": "MESH",
+   "verts": 84,
+   "mesh": "KNOY_FloorSlab_L4",
+   "bbox": [
+    [
+     -16.805,
+     -46.258,
+     13.56
+    ],
+    [
+     16.726,
+     46.297,
+     13.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_FloorSlab_L5_Penthouse_Tower",
+   "type": "MESH",
+   "verts": 30,
+   "mesh": "KNOY_FloorSlab_L5_Penthouse_Tower",
+   "bbox": [
+    [
+     -16.805,
+     -3.55,
+     18.03
+    ],
+    [
+     -1.261,
+     33.134,
+     18.33
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Footprint_Reference_Wire",
+   "type": "MESH",
+   "verts": 30,
+   "mesh": "KNOY_Footprint_Reference_Wire",
+   "bbox": [
+    [
+     -22.462,
+     -46.581,
+     0.15
+    ],
+    [
+     22.463,
+     46.581,
+     0.15
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_03",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_03",
+   "bbox": [
+    [
+     9.379,
+     -22.34,
+     0.45
+    ],
+    [
+     9.509,
+     -15.119,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_07",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_07",
+   "bbox": [
+    [
+     1.081,
+     29.485,
+     0.45
+    ],
+    [
+     8.987,
+     37.765,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_18",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_18",
+   "bbox": [
+    [
+     0.199,
+     3.225,
+     0.45
+    ],
+    [
+     5.156,
+     8.333,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_18_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_18_AccessSide",
+   "bbox": [
+    [
+     5.794,
+     8.997,
+     0.45
+    ],
+    [
+     10.751,
+     14.105,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_19",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_19",
+   "bbox": [
+    [
+     -2.699,
+     6.475,
+     0.45
+    ],
+    [
+     2.261,
+     11.646,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_19_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_19_AccessSide",
+   "bbox": [
+    [
+     2.893,
+     12.314,
+     0.45
+    ],
+    [
+     7.853,
+     17.485,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_20",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_20",
+   "bbox": [
+    [
+     -5.597,
+     9.465,
+     0.45
+    ],
+    [
+     -0.637,
+     14.636,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_20_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_20_AccessSide",
+   "bbox": [
+    [
+     -0.005,
+     15.304,
+     0.45
+    ],
+    [
+     4.955,
+     20.475,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_21",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_21",
+   "bbox": [
+    [
+     -8.494,
+     12.974,
+     0.45
+    ],
+    [
+     -3.54,
+     18.021,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_21_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_21_AccessSide",
+   "bbox": [
+    [
+     -2.898,
+     18.679,
+     0.45
+    ],
+    [
+     2.056,
+     23.726,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_22",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_22",
+   "bbox": [
+    [
+     -0.632,
+     2.575,
+     0.45
+    ],
+    [
+     5.459,
+     8.853,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_22_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_22_AccessSide",
+   "bbox": [
+    [
+     -7.361,
+     9.517,
+     0.45
+    ],
+    [
+     -1.27,
+     15.795,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_24",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_24",
+   "bbox": [
+    [
+     5.29,
+     8.425,
+     0.45
+    ],
+    [
+     11.381,
+     14.703,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Ground_TracePartition_24_AccessSide",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_Ground_TracePartition_24_AccessSide",
+   "bbox": [
+    [
+     -1.439,
+     15.367,
+     0.45
+    ],
+    [
+     4.652,
+     21.645,
+     3.47
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_A01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_A01_Mesh",
+   "bbox": [
+    [
+     -15.954,
+     -5.357,
+     5.69
+    ],
+    [
+     -15.454,
+     -4.857,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_A02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_A02_Mesh",
+   "bbox": [
+    [
+     -15.935,
+     -6.44,
+     5.69
+    ],
+    [
+     -15.435,
+     -5.94,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_A03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_A03_Mesh",
+   "bbox": [
+    [
+     -15.916,
+     -7.522,
+     5.69
+    ],
+    [
+     -15.416,
+     -7.022,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_A04",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_A04_Mesh",
+   "bbox": [
+    [
+     -15.898,
+     -8.605,
+     5.69
+    ],
+    [
+     -15.398,
+     -8.105,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_B01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_B01_Mesh",
+   "bbox": [
+    [
+     -14.283,
+     -13.157,
+     5.69
+    ],
+    [
+     -13.783,
+     -12.657,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_B02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_B02_Mesh",
+   "bbox": [
+    [
+     -13.717,
+     -13.147,
+     5.69
+    ],
+    [
+     -13.217,
+     -12.647,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_Basin_B03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L2_PlanFixture_Basin_B03_Mesh",
+   "bbox": [
+    [
+     -13.151,
+     -13.137,
+     5.69
+    ],
+    [
+     -12.651,
+     -12.637,
+     5.91
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_A05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_A05_Mesh",
+   "bbox": [
+    [
+     -13.504,
+     -5.433,
+     5.13
+    ],
+    [
+     -12.754,
+     -4.853,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_A06",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_A06_Mesh",
+   "bbox": [
+    [
+     -13.566,
+     -6.517,
+     5.13
+    ],
+    [
+     -12.816,
+     -5.937,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_A07",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_A07_Mesh",
+   "bbox": [
+    [
+     -13.548,
+     -7.599,
+     5.13
+    ],
+    [
+     -12.798,
+     -7.019,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_A08",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_A08_Mesh",
+   "bbox": [
+    [
+     -13.529,
+     -8.682,
+     5.13
+    ],
+    [
+     -12.779,
+     -8.102,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_B04",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_B04_Mesh",
+   "bbox": [
+    [
+     -13.192,
+     -14.173,
+     5.13
+    ],
+    [
+     -12.442,
+     -13.593,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_PlanFixture_WC_B05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L2_PlanFixture_WC_B05_Mesh",
+   "bbox": [
+    [
+     -13.172,
+     -15.339,
+     5.13
+    ],
+    [
+     -12.422,
+     -14.759,
+     5.79
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_01",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_1_Mesh",
+   "bbox": [
+    [
+     3.794,
+     27.856,
+     4.92
+    ],
+    [
+     4.524,
+     28.583,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_02",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_2_Mesh",
+   "bbox": [
+    [
+     -7.458,
+     22.867,
+     4.92
+    ],
+    [
+     -6.786,
+     23.535,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_03",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_3_Mesh",
+   "bbox": [
+    [
+     -5.084,
+     11.913,
+     4.92
+    ],
+    [
+     -4.355,
+     12.638,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_04",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_4_Mesh",
+   "bbox": [
+    [
+     -9.157,
+     16.017,
+     4.92
+    ],
+    [
+     -8.483,
+     16.687,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_05",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_5_Mesh",
+   "bbox": [
+    [
+     5.6,
+     -17.405,
+     4.92
+    ],
+    [
+     6.273,
+     -16.736,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_06",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_6_Mesh",
+   "bbox": [
+    [
+     3.01,
+     -18.245,
+     4.92
+    ],
+    [
+     3.799,
+     -17.46,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_07",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_7_Mesh",
+   "bbox": [
+    [
+     10.671,
+     -25.287,
+     4.92
+    ],
+    [
+     10.731,
+     -24.37,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_08",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_8_Mesh",
+   "bbox": [
+    [
+     -0.19,
+     -7.491,
+     4.92
+    ],
+    [
+     -0.129,
+     -6.574,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_09",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_9_Mesh",
+   "bbox": [
+    [
+     -9.941,
+     4.661,
+     4.92
+    ],
+    [
+     -9.882,
+     5.494,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_10",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_10_Mesh",
+   "bbox": [
+    [
+     -9.404,
+     -24.482,
+     4.92
+    ],
+    [
+     -9.342,
+     -23.483,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_11",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_11_Mesh",
+   "bbox": [
+    [
+     -12.534,
+     23.605,
+     4.92
+    ],
+    [
+     -12.472,
+     24.605,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_12",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_12_Mesh",
+   "bbox": [
+    [
+     -11.679,
+     -26.19,
+     4.92
+    ],
+    [
+     -11.618,
+     -25.273,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_13",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_13_Mesh",
+   "bbox": [
+    [
+     4.995,
+     11.036,
+     4.92
+    ],
+    [
+     5.645,
+     11.726,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_14",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_14_Mesh",
+   "bbox": [
+    [
+     1.625,
+     7.442,
+     4.92
+    ],
+    [
+     2.331,
+     8.191,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_Door_15",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L2_PlanDoor_15_Mesh",
+   "bbox": [
+    [
+     3.136,
+     35.224,
+     4.92
+    ],
+    [
+     3.73,
+     35.854,
+     7.02
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L2_TypicalPlan_InteriorPartitions",
+   "type": "MESH",
+   "verts": 1576,
+   "mesh": "KNOY_L2_TypicalPlan_InteriorPartitions",
+   "bbox": [
+    [
+     -16.583,
+     -44.215,
+     4.92
+    ],
+    [
+     16.46,
+     43.041,
+     9.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_A01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_A01_Mesh",
+   "bbox": [
+    [
+     -15.954,
+     -5.357,
+     10.16
+    ],
+    [
+     -15.454,
+     -4.857,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_A02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_A02_Mesh",
+   "bbox": [
+    [
+     -15.935,
+     -6.44,
+     10.16
+    ],
+    [
+     -15.435,
+     -5.94,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_A03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_A03_Mesh",
+   "bbox": [
+    [
+     -15.916,
+     -7.522,
+     10.16
+    ],
+    [
+     -15.416,
+     -7.022,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_A04",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_A04_Mesh",
+   "bbox": [
+    [
+     -15.898,
+     -8.605,
+     10.16
+    ],
+    [
+     -15.398,
+     -8.105,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_B01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_B01_Mesh",
+   "bbox": [
+    [
+     -14.283,
+     -13.157,
+     10.16
+    ],
+    [
+     -13.783,
+     -12.657,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_B02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_B02_Mesh",
+   "bbox": [
+    [
+     -13.717,
+     -13.147,
+     10.16
+    ],
+    [
+     -13.217,
+     -12.647,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_Basin_B03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L3_PlanFixture_Basin_B03_Mesh",
+   "bbox": [
+    [
+     -13.151,
+     -13.137,
+     10.16
+    ],
+    [
+     -12.651,
+     -12.637,
+     10.38
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_A05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_A05_Mesh",
+   "bbox": [
+    [
+     -13.504,
+     -5.433,
+     9.6
+    ],
+    [
+     -12.754,
+     -4.853,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_A06",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_A06_Mesh",
+   "bbox": [
+    [
+     -13.566,
+     -6.517,
+     9.6
+    ],
+    [
+     -12.816,
+     -5.937,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_A07",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_A07_Mesh",
+   "bbox": [
+    [
+     -13.548,
+     -7.599,
+     9.6
+    ],
+    [
+     -12.798,
+     -7.019,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_A08",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_A08_Mesh",
+   "bbox": [
+    [
+     -13.529,
+     -8.682,
+     9.6
+    ],
+    [
+     -12.779,
+     -8.102,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_B04",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_B04_Mesh",
+   "bbox": [
+    [
+     -13.192,
+     -14.173,
+     9.6
+    ],
+    [
+     -12.442,
+     -13.593,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_PlanFixture_WC_B05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L3_PlanFixture_WC_B05_Mesh",
+   "bbox": [
+    [
+     -13.172,
+     -15.339,
+     9.6
+    ],
+    [
+     -12.422,
+     -14.759,
+     10.26
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_01",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_1_Mesh",
+   "bbox": [
+    [
+     3.794,
+     27.856,
+     9.39
+    ],
+    [
+     4.524,
+     28.583,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_02",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_2_Mesh",
+   "bbox": [
+    [
+     -7.458,
+     22.867,
+     9.39
+    ],
+    [
+     -6.786,
+     23.535,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_03",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_3_Mesh",
+   "bbox": [
+    [
+     -5.084,
+     11.913,
+     9.39
+    ],
+    [
+     -4.355,
+     12.638,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_04",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_4_Mesh",
+   "bbox": [
+    [
+     -9.157,
+     16.017,
+     9.39
+    ],
+    [
+     -8.483,
+     16.687,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_05",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_5_Mesh",
+   "bbox": [
+    [
+     5.6,
+     -17.405,
+     9.39
+    ],
+    [
+     6.273,
+     -16.736,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_06",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_6_Mesh",
+   "bbox": [
+    [
+     3.01,
+     -18.245,
+     9.39
+    ],
+    [
+     3.799,
+     -17.46,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_07",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_7_Mesh",
+   "bbox": [
+    [
+     10.671,
+     -25.287,
+     9.39
+    ],
+    [
+     10.731,
+     -24.37,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_08",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_8_Mesh",
+   "bbox": [
+    [
+     -0.19,
+     -7.491,
+     9.39
+    ],
+    [
+     -0.129,
+     -6.574,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_09",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_9_Mesh",
+   "bbox": [
+    [
+     -9.941,
+     4.661,
+     9.39
+    ],
+    [
+     -9.882,
+     5.494,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_10",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_10_Mesh",
+   "bbox": [
+    [
+     -9.404,
+     -24.482,
+     9.39
+    ],
+    [
+     -9.342,
+     -23.483,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_11",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_11_Mesh",
+   "bbox": [
+    [
+     -12.534,
+     23.605,
+     9.39
+    ],
+    [
+     -12.472,
+     24.605,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_12",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_12_Mesh",
+   "bbox": [
+    [
+     -11.679,
+     -26.19,
+     9.39
+    ],
+    [
+     -11.618,
+     -25.273,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_Door_15",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L3_PlanDoor_15_Mesh",
+   "bbox": [
+    [
+     3.136,
+     35.224,
+     9.39
+    ],
+    [
+     3.73,
+     35.854,
+     11.49
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L3_TypicalPlan_InteriorPartitions",
+   "type": "MESH",
+   "verts": 1480,
+   "mesh": "KNOY_L3_TypicalPlan_InteriorPartitions",
+   "bbox": [
+    [
+     -16.583,
+     -44.215,
+     9.39
+    ],
+    [
+     16.46,
+     43.041,
+     13.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_A01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_A01_Mesh",
+   "bbox": [
+    [
+     -15.954,
+     -5.357,
+     14.63
+    ],
+    [
+     -15.454,
+     -4.857,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_A02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_A02_Mesh",
+   "bbox": [
+    [
+     -15.935,
+     -6.44,
+     14.63
+    ],
+    [
+     -15.435,
+     -5.94,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_A03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_A03_Mesh",
+   "bbox": [
+    [
+     -15.916,
+     -7.522,
+     14.63
+    ],
+    [
+     -15.416,
+     -7.022,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_A04",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_A04_Mesh",
+   "bbox": [
+    [
+     -15.898,
+     -8.605,
+     14.63
+    ],
+    [
+     -15.398,
+     -8.105,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_B01",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_B01_Mesh",
+   "bbox": [
+    [
+     -14.283,
+     -13.157,
+     14.63
+    ],
+    [
+     -13.783,
+     -12.657,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_B02",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_B02_Mesh",
+   "bbox": [
+    [
+     -13.717,
+     -13.147,
+     14.63
+    ],
+    [
+     -13.217,
+     -12.647,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_Basin_B03",
+   "type": "MESH",
+   "verts": 108,
+   "mesh": "KNOY_L4_PlanFixture_Basin_B03_Mesh",
+   "bbox": [
+    [
+     -13.151,
+     -13.137,
+     14.63
+    ],
+    [
+     -12.651,
+     -12.637,
+     14.85
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_A05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_A05_Mesh",
+   "bbox": [
+    [
+     -13.504,
+     -5.433,
+     14.07
+    ],
+    [
+     -12.754,
+     -4.853,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_A06",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_A06_Mesh",
+   "bbox": [
+    [
+     -13.566,
+     -6.517,
+     14.07
+    ],
+    [
+     -12.816,
+     -5.937,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_A07",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_A07_Mesh",
+   "bbox": [
+    [
+     -13.548,
+     -7.599,
+     14.07
+    ],
+    [
+     -12.798,
+     -7.019,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_A08",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_A08_Mesh",
+   "bbox": [
+    [
+     -13.529,
+     -8.682,
+     14.07
+    ],
+    [
+     -12.779,
+     -8.102,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_B04",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_B04_Mesh",
+   "bbox": [
+    [
+     -13.192,
+     -14.173,
+     14.07
+    ],
+    [
+     -12.442,
+     -13.593,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_PlanFixture_WC_B05",
+   "type": "MESH",
+   "verts": 154,
+   "mesh": "KNOY_L4_PlanFixture_WC_B05_Mesh",
+   "bbox": [
+    [
+     -13.172,
+     -15.339,
+     14.07
+    ],
+    [
+     -12.422,
+     -14.759,
+     14.73
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_02",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_2_Mesh",
+   "bbox": [
+    [
+     -7.458,
+     22.867,
+     13.86
+    ],
+    [
+     -6.786,
+     23.535,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_04",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_4_Mesh",
+   "bbox": [
+    [
+     -9.157,
+     16.017,
+     13.86
+    ],
+    [
+     -8.483,
+     16.687,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_05",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_5_Mesh",
+   "bbox": [
+    [
+     5.6,
+     -17.405,
+     13.86
+    ],
+    [
+     6.273,
+     -16.736,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_06",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_6_Mesh",
+   "bbox": [
+    [
+     3.01,
+     -18.245,
+     13.86
+    ],
+    [
+     3.799,
+     -17.46,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_07",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_7_Mesh",
+   "bbox": [
+    [
+     10.671,
+     -25.287,
+     13.86
+    ],
+    [
+     10.731,
+     -24.37,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_08",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_8_Mesh",
+   "bbox": [
+    [
+     -0.19,
+     -7.491,
+     13.86
+    ],
+    [
+     -0.129,
+     -6.574,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_09",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_9_Mesh",
+   "bbox": [
+    [
+     -9.941,
+     4.661,
+     13.86
+    ],
+    [
+     -9.882,
+     5.494,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_11",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_11_Mesh",
+   "bbox": [
+    [
+     -12.534,
+     23.605,
+     13.86
+    ],
+    [
+     -12.472,
+     24.605,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_Door_15",
+   "type": "MESH",
+   "verts": 8,
+   "mesh": "KNOY_L4_PlanDoor_15_Mesh",
+   "bbox": [
+    [
+     3.136,
+     35.224,
+     13.86
+    ],
+    [
+     3.73,
+     35.854,
+     15.96
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_L4_TypicalPlan_InteriorPartitions",
+   "type": "MESH",
+   "verts": 1248,
+   "mesh": "KNOY_L4_TypicalPlan_InteriorPartitions",
+   "bbox": [
+    [
+     -16.583,
+     -43.693,
+     13.86
+    ],
+    [
+     16.46,
+     43.041,
+     18.33
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Plaza_Paving_And_Site",
+   "type": "MESH",
+   "verts": 4,
+   "mesh": "KNOY_Plaza_Paving_And_Site",
+   "bbox": [
+    [
+     -28.462,
+     -52.581,
+     -0.05
+    ],
+    [
+     28.463,
+     52.581,
+     -0.05
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_A",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L2_L3_Core_A_Mesh",
+   "bbox": [
+    [
+     4.283,
+     39.682,
+     0.35
+    ],
+    [
+     6.823,
+     44.162,
+     4.92
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_B",
+   "type": "MESH",
+   "verts": 216,
+   "mesh": "KNOY_Stair_L2_L3_Core_B_Mesh",
+   "bbox": [
+    [
+     -16.539,
+     -2.26,
+     0.532
+    ],
+    [
+     -12.389,
+     3.1,
+     4.92
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_C",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L2_L3_Core_C_Mesh",
+   "bbox": [
+    [
+     13.041,
+     -45.378,
+     0.35
+    ],
+    [
+     15.581,
+     -40.898,
+     4.92
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L2_L3_Core_A",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L2_L3_Core_A_Mesh",
+   "bbox": [
+    [
+     4.283,
+     39.682,
+     4.82
+    ],
+    [
+     6.823,
+     44.162,
+     9.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L2_L3_Core_B",
+   "type": "MESH",
+   "verts": 216,
+   "mesh": "KNOY_Stair_L2_L3_Core_B_Mesh",
+   "bbox": [
+    [
+     -16.539,
+     -2.26,
+     5.002
+    ],
+    [
+     -12.389,
+     3.1,
+     9.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L2_L3_Core_C",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L2_L3_Core_C_Mesh",
+   "bbox": [
+    [
+     13.041,
+     -45.378,
+     4.82
+    ],
+    [
+     15.581,
+     -40.898,
+     9.39
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_A",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L3_L4_Core_A_Mesh",
+   "bbox": [
+    [
+     4.283,
+     39.682,
+     9.29
+    ],
+    [
+     6.823,
+     44.162,
+     13.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_B",
+   "type": "MESH",
+   "verts": 216,
+   "mesh": "KNOY_Stair_L3_L4_Core_B_Mesh",
+   "bbox": [
+    [
+     -16.539,
+     -2.26,
+     9.472
+    ],
+    [
+     -12.389,
+     3.1,
+     13.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_C",
+   "type": "MESH",
+   "verts": 232,
+   "mesh": "KNOY_Stair_L3_L4_Core_C_Mesh",
+   "bbox": [
+    [
+     13.041,
+     -45.378,
+     9.29
+    ],
+    [
+     15.581,
+     -40.898,
+     13.86
+    ]
+   ]
+  },
+  {
+   "name": "KNOY_Structural_Columns_And_Core",
+   "type": "MESH",
+   "verts": 288,
+   "mesh": "KNOY_Structural_Columns_And_Core",
+   "bbox": [
+    [
+     -11.639,
+     -40.37,
+     0.15
+    ],
+    [
+     9.861,
+     32.13,
+     22.05
+    ]
+   ]
+  }
+ ],
+ "stair_rects": [
+  {
+   "name": "KNOY_Stair_L2_L3_Core_A",
+   "k0": 2,
+   "k1": 3,
+   "rect": [
+    4.282533168792725,
+    39.68233108520508,
+    6.822533130645752,
+    44.16233444213867
+   ],
+   "z": [
+    4.920000018656253,
+    9.390000551606931
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L2_L3_Core_B",
+   "k0": 2,
+   "k1": 3,
+   "rect": [
+    -16.58,
+    -2.31,
+    -12.33,
+    3.15
+   ],
+   "z": [
+    4.91999954288346,
+    9.390000551606931
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L2_L3_Core_C",
+   "k0": 2,
+   "k1": 3,
+   "rect": [
+    13.041211128234863,
+    -45.37763285636902,
+    15.58121109008789,
+    -40.89763331413269
+   ],
+   "z": [
+    4.920000018656253,
+    9.390000551606931
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_A",
+   "k0": 3,
+   "k1": 4,
+   "rect": [
+    4.282533168792725,
+    39.68233108520508,
+    6.822533130645752,
+    44.16233444213867
+   ],
+   "z": [
+    9.39000017623755,
+    13.86000008666366
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_B",
+   "k0": 3,
+   "k1": 4,
+   "rect": [
+    -16.58,
+    -2.31,
+    -12.33,
+    3.15
+   ],
+   "z": [
+    9.39000017623755,
+    13.85999913533044
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L3_L4_Core_C",
+   "k0": 3,
+   "k1": 4,
+   "rect": [
+    13.041211128234863,
+    -45.37763285636902,
+    15.58121109008789,
+    -40.89763331413269
+   ],
+   "z": [
+    9.39000017623755,
+    13.86000008666366
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_A",
+   "k0": 1,
+   "k1": 2,
+   "rect": [
+    4.282533168792725,
+    39.68233108520508,
+    6.822533130645752,
+    44.16233444213867
+   ],
+   "z": [
+    0.3502233272450317,
+    4.920000551606932
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_B",
+   "k0": 1,
+   "k1": 2,
+   "rect": [
+    -16.58,
+    -2.31,
+    -12.33,
+    3.15
+   ],
+   "z": [
+    0.5321236363334938,
+    4.920000551606932
+   ]
+  },
+  {
+   "name": "KNOY_Stair_L1_L2_Core_C",
+   "k0": 1,
+   "k1": 2,
+   "rect": [
+    13.041211128234863,
+    -45.37763285636902,
+    15.58121109008789,
+    -40.89763331413269
+   ],
+   "z": [
+    0.3502233272450317,
+    4.920000551606932
+   ]
+  }
+ ],
+ "column_rects": 36,
+ "partition_rects": {
+  "1": 192,
+  "2": 197,
+  "3": 185,
+  "4": 156
+ },
+ "log": [
+  "base: C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final\\base.blend 45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
+  "flatten: 157 objects re-parented to AssetRoot_knoy_hall with identity parent inverse",
+  "old levels: {'1': 0.15, '2': 4.481, '3': 8.961, '4': 13.442} door/fixture min z: {'2': 4.481, '3': 8.961, '4': 13.442}",
+  "deleted 16 first-pass shell objects; names not found: []",
+  "plaza: material -> KNOY2_Plaza_Concrete_MidGrey",
+  "stair landings: [{'mesh': 'KNOY_Stair_L2_L3_Core_A_Mesh', 'mid_landing_shift_m': 2.029, 'pads_lowered': [-0.1]}, {'mesh': 'KNOY_Stair_L2_L3_Core_B_Mesh', 'mid_landing_shift_m': -2.03, 'pads_lowered': [-0.1]}, {'mesh': 'KNOY_Stair_L2_L3_Core_C_Mesh', 'mid_landing_shift_m': 2.029, 'pads_lowered': [-0.1]}, {'mesh': 'KNOY_Stair_L3_L4_Core_A_Mesh', 'mid_landing_shift_m': 2.029, 'pads_lowered': [-0.1]}, {'mesh': 'KNOY_Stair_L3_L4_Core_B_Mesh', 'mid_landing_shift_m': -2.03, 'pads_lowered': [-0.1]}, {'mesh': 'KNOY_Stair_L3_L4_Core_C_Mesh', 'mid_landing_shift_m': 2.029, 'pads_lowered': [-0.1]}]",
+  "stair B: [{'mesh': 'KNOY_Stair_L2_L3_Core_B_Mesh', 'mid_landing_y': [-2.26, -0.532], 'mid_verts_moved': 4, 'pads_deleted_z': [4.92, 9.39]}, {'mesh': 'KNOY_Stair_L3_L4_Core_B_Mesh', 'mid_landing_y': [-2.26, -0.532], 'mid_verts_moved': 4, 'pads_deleted_z': [9.39, 13.86]}]",
+  "stairs: 6 kept, 9 stair rectangles",
+  "L1 rooms: 175 wall pieces, 81 doors placed, 3 skipped",
+  "partitions: {'L1': {'components': 14, 'complex': 0, 'complex_kept': 0, 'complex_dropped': 0, 'degenerate': 0, 'short': 0, 'hug': 0, 'pieces': 14, 'added': 178, 'objects': 45}, 'L2': {'components': 179, 'complex': 0, 'complex_kept': 0, 'complex_dropped': 0, 'degenerate': 0, 'short': 7, 'hug': 3, 'pieces': 143, 'drop_hoistway': 1, 'drop_core_diag': 4, 'drop_symbol': 10, 'added': 12}, 'L3': {'components': 179, 'complex': 0, 'complex_kept': 0, 'complex_dropped': 0, 'degenerate': 0, 'short': 7, 'hug': 1, 'pieces': 121, 'drop_hoistway': 1, 'drop_core_diag': 4, 'drop_symbol': 10, 'added': 12}, 'L4': {'components': 179, 'complex': 0, 'complex_kept': 0, 'complex_dropped': 0, 'degenerate': 0, 'short': 8, 'hug': 0, 'pieces': 95, 'drop_hoistway': 1, 'drop_core_diag': 4, 'drop_symbol': 10, 'added': 9, 'added_short': 1}}",
+  "glass clearance: 554 panes, 0 closer than 1.5 m, 22 open (no partition before the far wall)",
+  "doors/fixtures re-levelled: 76; fixtures checked against stair halls: 39, clashes: 0",
+  "columns: 36 kept, 5 dropped (of 41)",
+  "walls: 119 panels, 56 holes",
+  "build_walls: 2 objects",
+  "entrance alcove W_N u 7.65..11.35, depth 1.35, head 2.70 (estimate)",
+  "windows: 554 strip panes, 78 soldier-course bands",
+  "build_windows: 5 objects",
+  "entrance: porch u 5.73..13.44, storefront 5.73..11.03 (6 bays of 0.88 m), vestibule u 6.61..10.14, diagonal to (7.28, -12.24), walk axis u 9.42",
+  "build_entrance: 3 objects",
+  "recess: depth 0.50, SED u 2.85.., ENT u ..3.83, glass z 2.50..3.29",
+  "build_recess: 1 objects",
+  "letters: font times.ttf, cap 0.33 m, length 9.620 m (natural 6.86 m, space_character 1.392), u 1.77..11.39, z mid 4.43",
+  "build_letters: 1 objects",
+  "site: walk bearing 35 deg, walk axis at the face (10.06, -10.60), walls end at (21.62, -15.89) / (18.98, -19.65)",
+  "site: west walk and 5 seats from u 12.35 on W_N",
+  "build_site: 2 objects",
+  "build_roofs: 1 objects",
+  "build_roof_equipment: 6 objects",
+  "build_slabs: 5 objects",
+  "ceiling L1: 207 troffers (67 gap-filler)",
+  "ceiling L2: 192 troffers (60 gap-filler)",
+  "ceiling L3: 166 troffers (49 gap-filler)",
+  "ceiling L4: 117 troffers (33 gap-filler)",
+  "build_ceilings: 8 objects",
+  "build_elevator: 3 objects",
+  "build_lobby: 5 objects",
+  "lab benches: {'L1': {'placed': 8, 'skipped': 17, 'xy': [[-7.2, -37.1], [-7.2, -34.5], [-7.2, -31.9], [-7.2, -29.3], [0.8, -37.1], [0.8, -34.5], [0.8, -29.3], [4.8, -29.3]]}, 'L2': {'placed': 13, 'skipped': 12, 'xy': [[-7.2, -39.7], [-7.2, -37.1], [-7.2, -34.5], [-7.2, -31.9], [-7.2, -29.3], [-3.2, -37.1], [-3.2, -34.5], [-3.2, -29.3], [4.8, -39.7], [4.8, -37.1], [4.8, -34.5], [4.8, -31.9], [8.8, -37.1]]}, 'L3': {'placed': 13, 'skipped': 12, 'xy': [[-7.2, -39.7], [-7.2, -37.1], [-7.2, -34.5], [-7.2, -31.9], [-7.2, -29.3], [-3.2, -37.1], [-3.2, -34.5], [-3.2, -29.3], [4.8, -39.7], [4.8, -37.1], [4.8, -34.5], [4.8, -31.9], [8.8, -37.1]]}, 'L4': {'placed': 8, 'skipped': 17, 'xy': [[-3.2, -37.1], [-3.2, -34.5], [-3.2, -29.3], [4.8, -39.7], [4.8, -37.1], [4.8, -34.5], [4.8, -31.9], [8.8, -37.1]]}}",
+  "build_lab_benches: 42 objects",
+  "build_specialties: 21 objects",
+  "build_penthouse: 1 objects",
+  "flatten: 0 objects re-parented to AssetRoot_knoy_hall with identity parent inverse",
+  "portability: packed 0, removed images 0, libraries 0, url props 90",
+  "purged orphans: {'materials': 12, 'fonts': 1}",
+  "counts: {'objects': 215, 'mesh_objects': 197, 'unique_meshes': 153, 'verts_unique': 54807, 'faces_unique': 41774, 'verts_instanced': 60735, 'materials': 47}",
+  "saved: C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final/knoy_hall.blend b003087ec7dd04dddf2668775c0585bda5b135d784375cdc01080a98ac4d1291 1263512"
+ ],
+ "out": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final/knoy_hall.blend",
+ "out_sha256": "b003087ec7dd04dddf2668775c0585bda5b135d784375cdc01080a98ac4d1291",
+ "out_bytes": 1263512,
+ "revision": "r03",
+ "base_sha256": "45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
+ "base_file": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy03final\\base.blend"
+}

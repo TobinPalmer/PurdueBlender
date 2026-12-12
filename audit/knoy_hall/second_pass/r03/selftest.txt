@@ -1,0 +1,178 @@
+PASS R1 polygon clockwise (area 2563.6)
+PASS R2 polygon clockwise (area 2358.5)
+PASS R3 polygon clockwise (area 2090.1)
+PASS R4 polygon clockwise (area 1592.8)
+PASS R5 polygon clockwise (area 102.4)
+PASS R5 polygon clockwise (area 31.7)
+PASS roof R1_NE clockwise
+PASS roof R2_terr clockwise
+PASS roof R3_terrNE clockwise
+PASS roof R3_strip clockwise
+PASS roof R4_south clockwise
+PASS roof R4_north clockwise
+PASS roof R5_PH clockwise
+PASS roof R5_T clockwise
+PASS roof polygons tile R1: 2563.56 vs 2563.56
+PASS storey 1 roofs = R1 - R2: 205.07 vs 205.07
+PASS storey 2 roofs = R2 - R3: 268.36 vs 268.36
+PASS storey 3 roofs = R3 - R4: 497.28 vs 497.28
+PASS storey 4 roofs = R4 - R5: 1458.73 vs 1458.73
+PASS S1 on D
+PASS T32 on D
+PASS T43 on D
+PASS PH_n on D
+PASS PH_se on D
+PASS all panels have height (119 panels)
+PASS every panel matched to a face ()
+PASS every opening lands in a panel ([])
+PASS SB_E k1 strip pane 0.915 m on the PITCH module
+PASS SB_E k1 strip u 1.25..23.20 within face
+PASS SB_E k2 strip pane 0.915 m on the PITCH module
+PASS SB_E k2 strip u 1.25..23.20 within face
+PASS SB_E k3 strip pane 0.915 m on the PITCH module
+PASS SB_E k3 strip u 1.25..23.20 within face
+PASS SB_E k4 strip pane 0.915 m on the PITCH module
+PASS SB_E k4 strip u 1.25..23.20 within face
+PASS CH_A k1 strip pane 0.914 m on the PITCH module
+PASS CH_A k1 strip u 1.52..7.01 within face
+PASS CH_A k2 strip pane 0.981 m on the PITCH module
+PASS CH_A k2 strip u 0.00..7.85 within face
+PASS CH_A k3 strip pane 0.981 m on the PITCH module
+PASS CH_A k3 strip u 0.00..7.85 within face
+PASS CH_A k4 strip pane 0.981 m on the PITCH module
+PASS CH_A k4 strip u 0.00..7.85 within face
+PASS D k2 strip pane 0.914 m on the PITCH module
+PASS D k2 strip u 20.23..27.54 within face
+PASS D k3 strip pane 0.914 m on the PITCH module
+PASS D k3 strip u 11.08..27.54 within face
+PASS D k4 strip pane 0.914 m on the PITCH module
+PASS D k4 strip u 1.94..27.54 within face
+PASS SED k1 recess u 2.85..17.76 within face
+PASS SED k1 strip pane 0.932 m on the PITCH module
+PASS SED k1 strip u 2.85..17.76 within face
+PASS ENT k1 recess u 0.00..3.83 within face
+PASS ENT k1 strip pane 0.958 m on the PITCH module
+PASS ENT k1 strip u 0.00..3.83 within face
+PASS ENT k1 porch u 5.73..13.44 within face
+PASS J15 k1 door u 2.68..4.48 within face
+PASS NE16 k1 strip pane 0.914 m on the PITCH module
+PASS NE16 k1 strip u 1.73..7.21 within face
+PASS NE16 k2 strip pane 0.914 m on the PITCH module
+PASS NE16 k2 strip u 1.73..7.21 within face
+PASS NE16 k3 strip pane 0.914 m on the PITCH module
+PASS NE16 k3 strip u 1.73..7.21 within face
+PASS NE18 k1 strip pane 0.914 m on the PITCH module
+PASS NE18 k1 strip u 1.71..7.20 within face
+PASS NE18 k2 strip pane 0.914 m on the PITCH module
+PASS NE18 k2 strip u 1.71..7.20 within face
+PASS NE20 k1 strip pane 0.914 m on the PITCH module
+PASS NE20 k1 strip u 1.84..7.32 within face
+PASS NW_9_10 k1 strip pane 0.915 m on the PITCH module
+PASS NW_9_10 k1 strip u 0.66..4.32 within face
+PASS NW_9_10 k2 strip pane 0.915 m on the PITCH module
+PASS NW_9_10 k2 strip u 0.66..4.32 within face
+PASS NW_9_10 k3 strip pane 0.915 m on the PITCH module
+PASS NW_9_10 k3 strip u 0.66..4.32 within face
+PASS NW_9_10 k4 strip pane 0.915 m on the PITCH module
+PASS NW_9_10 k4 strip u 0.66..4.32 within face
+PASS NW_13_14 k1 door u 1.00..2.80 within face
+PASS NW_13_14 k1 strip pane 0.915 m on the PITCH module
+PASS NW_13_14 k1 strip u 4.25..17.97 within face
+PASS NW_13_14 k2 strip pane 0.914 m on the PITCH module
+PASS NW_13_14 k2 strip u 0.60..17.97 within face
+PASS NW_13_14 k3 strip pane 0.914 m on the PITCH module
+PASS NW_13_14 k3 strip u 0.60..17.97 within face
+PASS NW_13_14 k4 strip pane 0.914 m on the PITCH module
+PASS NW_13_14 k4 strip u 0.60..17.97 within face
+PASS W_N k1 entrance u 7.65..11.35 within face
+PASS W_N k2 strip pane 0.914 m on the PITCH module
+PASS W_N k2 strip u 1.76..18.22 within face
+PASS W_N k3 strip pane 0.914 m on the PITCH module
+PASS W_N k3 strip u 1.76..18.22 within face
+PASS W_N k4 strip pane 0.914 m on the PITCH module
+PASS W_N k4 strip u 1.76..18.22 within face
+PASS S k1 door u 1.40..3.20 within face
+PASS S k1 strip pane 0.914 m on the PITCH module
+PASS S k1 strip u 6.91..31.60 within face
+PASS S k2 strip pane 0.914 m on the PITCH module
+PASS S k2 strip u 6.91..31.60 within face
+PASS S k3 strip pane 0.914 m on the PITCH module
+PASS S k3 strip u 6.91..31.60 within face
+PASS S k4 strip pane 0.914 m on the PITCH module
+PASS S k4 strip u 6.91..24.28 within face
+PASS RS4S_e k4 strip pane 0.917 m on the PITCH module
+PASS RS4S_e k4 strip u 1.00..6.50 within face
+PASS RS4S_e k4 door u 6.50..8.30 within face
+PASS RS4S_e k4 strip pane 0.914 m on the PITCH module
+PASS RS4S_e k4 strip u 8.30..28.40 within face
+PASS W3 k1 strip pane 0.917 m on the PITCH module
+PASS W3 k1 strip u 5.80..11.30 within face
+PASS W3 k1 door u 13.80..15.80 within face
+PASS W3 k1 strip pane 0.914 m on the PITCH module
+PASS W3 k1 strip u 18.20..31.00 within face
+PASS W3 k3 strip pane 0.914 m on the PITCH module
+PASS W3 k3 strip u 5.60..31.20 within face
+PASS PH_S k5 door u 10.07..11.02 within face
+PASS PH_S k5 louver u 7.57..8.22 within face
+PASS TW_sw_10 k5 door u 0.50..1.45 within face
+PASS CH_A k1 openings do not overlap
+PASS CH_A k2 openings do not overlap
+PASS CH_A k3 openings do not overlap
+PASS CH_A k4 openings do not overlap
+PASS D k2 openings do not overlap
+PASS D k3 openings do not overlap
+PASS D k4 openings do not overlap
+PASS ENT k1 openings do not overlap
+PASS J15 k1 openings do not overlap
+PASS NE16 k1 openings do not overlap
+PASS NE16 k2 openings do not overlap
+PASS NE16 k3 openings do not overlap
+PASS NE18 k1 openings do not overlap
+PASS NE18 k2 openings do not overlap
+PASS NE20 k1 openings do not overlap
+PASS NW_13_14 k1 openings do not overlap
+PASS NW_13_14 k2 openings do not overlap
+PASS NW_13_14 k3 openings do not overlap
+PASS NW_13_14 k4 openings do not overlap
+PASS NW_9_10 k1 openings do not overlap
+PASS NW_9_10 k2 openings do not overlap
+PASS NW_9_10 k3 openings do not overlap
+PASS NW_9_10 k4 openings do not overlap
+PASS PH_S k5 openings do not overlap
+PASS RS4S_e k4 openings do not overlap
+PASS S k1 openings do not overlap
+PASS S k2 openings do not overlap
+PASS S k3 openings do not overlap
+PASS S k4 openings do not overlap
+PASS SB_E k1 openings do not overlap
+PASS SB_E k2 openings do not overlap
+PASS SB_E k3 openings do not overlap
+PASS SB_E k4 openings do not overlap
+PASS TW_sw_10 k5 openings do not overlap
+PASS W3 k1 openings do not overlap
+PASS W3 k3 openings do not overlap
+PASS W_N k1 openings do not overlap
+PASS W_N k2 openings do not overlap
+PASS W_N k3 openings do not overlap
+PASS W_N k4 openings do not overlap
+PASS PH_nw flush with the west step W_s1
+PASS D order PH_n, T43, T32, PH_se, S1
+PASS W_s1 on v4->P_w (off 0.0000 m)
+PASS v8 on W_s2->v9 (off 0.0000 m)
+PASS v27 on v26->v2 (off 0.0004 m)
+PASS v1 on v26->v2 (off 0.0010 m)
+PASS S4c on v26->v2 (off 0.0001 m)
+PASS WA0 on W_s2->v9 (off 0.0000 m)
+PASS WA1 on W_s2->v9 (off 0.0000 m)
+PASS riser S1->B21 runs north
+PASS riser T32->B32 runs north
+PASS riser T43->B43 runs north
+PASS riser B21->N1 at 45 degrees
+PASS riser B32->N3a at 45 degrees
+PASS riser B43->N4a at 45 degrees
+PASS flagpole inside tower
+PASS uv() round trip
+PASS L1 room walls >= 0.25 m (178 walls)
+PASS L1 door centres >= 0.4 m from every wall (84 doors; near [])
+PASS l1_trace_drop keys
+PASS L1_FACES holds storey-1 faces only (23 faces; bad [])
