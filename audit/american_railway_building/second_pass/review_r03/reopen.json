@@ -1,0 +1,334 @@
+{
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "version": "5.3.0",
+  "scene": "Building_american_railway_building",
+  "collection": "Asset_american_railway_building",
+  "root_is_identity": true,
+  "visible_mesh_count": 32,
+  "archive_hidden_in_viewport_and_render": true,
+  "archived_objects": 294,
+  "evaluated_bounds_m": [
+    [
+      -9.9487,
+      11.4472
+    ],
+    [
+      -9.1693,
+      9.8981
+    ],
+    [
+      0.0,
+      9.66
+    ]
+  ],
+  "linked_libraries": [],
+  "external_images": [],
+  "materialless_visible_meshes": [],
+  "floor_probes": {
+    "ground": [
+      {
+        "x": 0.7,
+        "y": 4.18,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.093
+      },
+      {
+        "x": 2.9,
+        "y": 4.18,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.084
+      },
+      {
+        "x": 6.3,
+        "y": 4.1,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      },
+      {
+        "x": 8.1,
+        "y": 3.75,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      },
+      {
+        "x": 11.7,
+        "y": 3.5,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      }
+    ],
+    "upper": [
+      {
+        "x": 1.2,
+        "y": 2.0,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 3.98,
+        "y": 7.21,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 4.45,
+        "y": 6.6,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 9.35,
+        "y": 6.5,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 12.75,
+        "y": 1.02,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      }
+    ]
+  },
+  "stair_landing_probes": {
+    "ground_entry": [
+      {
+        "x": 3.58,
+        "y": 5.7,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      },
+      {
+        "x": 3.68,
+        "y": 5.7,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      },
+      {
+        "x": 3.78,
+        "y": 5.7,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 0.08
+      }
+    ],
+    "turn": [
+      {
+        "x": 1.08,
+        "y": 5.68,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.46
+      },
+      {
+        "x": 1.08,
+        "y": 6.46,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.46
+      },
+      {
+        "x": 1.08,
+        "y": 7.17,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.46
+      }
+    ],
+    "upper_exit": [
+      {
+        "x": 3.76,
+        "y": 7.15,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 3.89,
+        "y": 7.15,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      },
+      {
+        "x": 4.05,
+        "y": 7.15,
+        "hit": "RAIL3_alternating_carpet_and_vinyl",
+        "z": 2.84
+      }
+    ]
+  },
+  "overhead_probe_distance_m_above_tread": 3.725,
+  "stair_treads_and_headroom_probe": [
+    {
+      "step": 1,
+      "tread": {
+        "x": 3.4187,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 0.2565
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 2,
+      "tread": {
+        "x": 3.1562,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 0.429
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 3,
+      "tread": {
+        "x": 2.8937,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 0.6015
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 4,
+      "tread": {
+        "x": 2.6313,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 0.774
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 5,
+      "tread": {
+        "x": 2.3687,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 0.9465
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 6,
+      "tread": {
+        "x": 2.1063,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.119
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 7,
+      "tread": {
+        "x": 1.8438,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.2915
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 8,
+      "tread": {
+        "x": 1.5813,
+        "y": 5.64,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.464
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 9,
+      "tread": {
+        "x": 1.5938,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.6365
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 10,
+      "tread": {
+        "x": 1.8812,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.809
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 11,
+      "tread": {
+        "x": 2.1688,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 1.9815
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 12,
+      "tread": {
+        "x": 2.4562,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 2.154
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 13,
+      "tread": {
+        "x": 2.7437,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 2.3265
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 14,
+      "tread": {
+        "x": 3.0312,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 2.499
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 15,
+      "tread": {
+        "x": 3.3187,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 2.6715
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    },
+    {
+      "step": 16,
+      "tread": {
+        "x": 3.6063,
+        "y": 7.15,
+        "hit": "RAIL3_Corner_D_stair_8_plus_8_and_guard",
+        "z": 2.844
+      },
+      "ceiling_hit": null,
+      "ceiling_clearance_m": null
+    }
+  ]
+}

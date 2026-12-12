@@ -1,0 +1,194 @@
+{
+  "building_id": "american_railway_building",
+  "building_name": "American Railway Building",
+  "rank": 22,
+  "revision": "r03",
+  "asset_path": "modular/buildings/american_railway_building.blend",
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "reviewed_at": "2026-12-12T01:44:47+00:00",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "review_type": "primary",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "score": 9.62,
+  "exterior_score": 9.62,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.89,
+      "deducted": 0.11,
+      "citations": [
+        "S05",
+        "S11",
+        "exterior_comparison.jpg"
+      ],
+      "finding": "SW upper light glazing improved; pale shade/reads and lower NE and NW 1\u20134 coverage remain."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.45,
+      "deducted": 0.05,
+      "citations": [
+        "S03",
+        "S11",
+        "exterior_comparison.jpg"
+      ],
+      "finding": "Compact lamps, tablet joints and continuous friezes verified; SW inner surround and coverage remain."
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "citations": [
+        "S14",
+        "reopen.json",
+        "exterior_all_views.jpg"
+      ],
+      "finding": "GIS footprint and coping retained; roof vent heights and concealed yard detail inferred."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.39,
+      "deducted": 0.11,
+      "citations": [
+        "S05",
+        "S11",
+        "exterior_comparison.jpg"
+      ],
+      "finding": "Better flash range; lighter/salmon brick in diffuse view and muted limestone weathering/joints."
+    },
+    "whole_building_consistency": {
+      "max": 1.0,
+      "awarded": 0.94,
+      "deducted": 0.06,
+      "citations": [
+        "exterior_all_views.jpg",
+        "exterior_comparison.jpg"
+      ],
+      "finding": "Coherent elevations, but partial yard evidence and bright shade/light coherence through arches."
+    }
+  },
+  "exterior_accepted_10": false,
+  "interior_score": 9.1,
+  "interior_status": "scored_pending_refinement",
+  "interior": {
+    "scored": true,
+    "score": 9.1,
+    "max_score": 10.0,
+    "status": "scored_pending_refinement",
+    "criteria": {
+      "floor_levels_slabs_and_stairs": {
+        "max": 3.0,
+        "awarded": 2.95,
+        "deducted": 0.05,
+        "citations": [
+          "S21d",
+          "S24",
+          "reopen.json"
+        ],
+        "finding": "Checked both slab heights and the entire sampled switchback; hidden slab build-up inferred."
+      },
+      "evidence_based_layout": {
+        "max": 3.0,
+        "awarded": 2.73,
+        "deducted": 0.27,
+        "citations": [
+          "S21c",
+          "S22",
+          "S24",
+          "S25",
+          "interior_layout_comparison.jpg"
+        ],
+        "finding": "Confirmed visible zones and desk count; F2 two-bank center break and internally hidden allocations remain."
+      },
+      "signature_interior": {
+        "max": 2.0,
+        "awarded": 1.78,
+        "deducted": 0.22,
+        "citations": [
+          "S21",
+          "S22",
+          "interior_comparison.jpg",
+          "supplemental/upper_stair_arrival.jpg"
+        ],
+        "finding": "Confirmed shaft, stair rails, pods and caf\u00e9; fixture, glazing slider and furniture elaboration remains."
+      },
+      "materials_ceilings_glazing": {
+        "max": 2.0,
+        "awarded": 1.64,
+        "deducted": 0.36,
+        "citations": [
+          "S21",
+          "S22",
+          "interior_comparison.jpg"
+        ],
+        "finding": "Verified main palette and ceiling types; glazing, baffles, services, light and carpet visibly differ."
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Hash independently verified against exact r03 reopen and checked capture manifest."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "S03, S05, S11 and S14 exterior; S21, S22, S24 and S25 interior. Coverage gaps are quantified in both scores."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "pass",
+      "evidence": "Required frieze and storefront topology are retained and reviewed, with finish residuals deducted."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent Blender 5.3 reopen, all floor and stair ray samples verified."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected scene and collection, identity AssetRoot and no active mesh without a material assignment."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external images or linked libraries."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Checked matching bounds and builder comparison of inherited exterior geometry."
+    }
+  },
+  "failed_gates": [],
+  "reviewed_views": [
+    "interior/S21a_graduate_studio.jpg",
+    "interior/S21b_graduate_studio.jpg",
+    "interior/S21c_from_teaming_room.jpg",
+    "interior/S21d_cafe_and_stair.jpg",
+    "interior/S22a_glass_pods.jpg",
+    "interior/S22b_northwest_aisle.jpg",
+    "interior/first_floor_cut.jpg",
+    "interior/second_floor_cut.jpg",
+    "exterior/north.png",
+    "exterior/south.png",
+    "exterior/east.png",
+    "exterior/west.png",
+    "exterior/northeast.png",
+    "exterior/northwest.png",
+    "exterior/southeast.png",
+    "exterior/southwest.png",
+    "exterior/roof.png",
+    "exterior/eye_south.png",
+    "exterior/eye_north.png",
+    "exterior/eye_east.png",
+    "exterior/eye_west.png",
+    "supplemental/SW_tablet_detail.jpg",
+    "supplemental/SE_six_arches.jpg",
+    "supplemental/first_floor_stair_and_cafe.jpg",
+    "supplemental/upper_stair_arrival.jpg"
+  ],
+  "reopen": "reopen.json",
+  "notes": "review.md",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "Campus model acceptance requires both exterior and interior to earn independently verified 10.0.",
+  "accepted": false,
+  "overall_accepted": false
+}
