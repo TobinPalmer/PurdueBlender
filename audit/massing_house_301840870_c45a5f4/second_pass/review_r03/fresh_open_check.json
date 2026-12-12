@@ -1,0 +1,239 @@
+{
+  "asset_id": "massing_house_301840870_c45a5f4",
+  "revision": "r03",
+  "blend_sha256": "093a8feaf55d6633c986df90cc148a25808bcd5118938f9c60609f794348ca5a",
+  "blend_size_mb": 7.886,
+  "objects": [
+    "ATO_Exterior_Glass",
+    "ATO_Exterior_Shell",
+    "ATO_Exterior_Trim",
+    "ATO_Floor1_Ceil",
+    "ATO_Floor1_Main",
+    "ATO_Floor2_Ceil",
+    "ATO_Floor2_Main",
+    "ATO_Floor3_Ceil",
+    "ATO_Floor3_Main",
+    "ATO_Light_F1_Billiards",
+    "ATO_Light_F1_Dining",
+    "ATO_Light_F1_Foyer",
+    "ATO_Light_F1_Kitchen",
+    "ATO_Light_F1_Library",
+    "ATO_Light_F1_LivingN",
+    "ATO_Light_F1_LivingW",
+    "ATO_Light_F1_Restroom",
+    "ATO_Light_F2_Bath",
+    "ATO_Light_F2_HallN",
+    "ATO_Light_F2_HallS",
+    "ATO_Light_F2_Oriel",
+    "ATO_Light_F2_SuiteNE",
+    "ATO_Light_F2_SuiteNW",
+    "ATO_Light_F2_SuiteSE",
+    "ATO_Light_F2_SuiteSW",
+    "ATO_Light_F3_Hall",
+    "ATO_Light_F3_Ritual",
+    "ATO_Light_F3_SuiteE",
+    "ATO_Light_F3_SuiteW",
+    "ATO_Manor_Floor1",
+    "ATO_Revive_FourthLevel",
+    "ATO_Revive_GardenLevel",
+    "ATO_Site_Foliage",
+    "ATO_Site_Ground",
+    "AssetRoot_massing_house_301840870_c45a5f4"
+  ],
+  "shell_bounds_world": {
+    "x": [
+      -447.542,
+      -412.988
+    ],
+    "y": [
+      45.176,
+      84.813
+    ],
+    "z": [
+      -1.6,
+      15.1
+    ]
+  },
+  "full_asset_xy_world": [
+    -449.925,
+    -407.926,
+    41.438,
+    91.921
+  ],
+  "neighbor_collisions": [],
+  "images_count": 20,
+  "images_packed": 20,
+  "lights_count": 20,
+  "bad_lights": [],
+  "leaked_cameras": [],
+  "leaked_fonts": [],
+  "external_libraries": [],
+  "stray_objects": [],
+  "nan_verts": 0,
+  "glazing": {
+    "panes": 808,
+    "blocked": 3,
+    "details": [
+      {
+        "pane": 130,
+        "side": "outward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.369,
+        "center": [
+          -434.969,
+          69.837,
+          5.3
+        ]
+      },
+      {
+        "pane": 131,
+        "side": "inward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.369,
+        "center": [
+          -434.979,
+          70.253,
+          5.3
+        ]
+      },
+      {
+        "pane": 508,
+        "side": "inward",
+        "blocker": "ATO_Floor2_Main",
+        "dist_m": 0.455,
+        "center": [
+          -428.148,
+          46.263,
+          5.34
+        ]
+      }
+    ]
+  },
+  "sat": {
+    "sat_inter_count": 125,
+    "sat_intra_count": 513,
+    "inter_samples": [
+      {
+        "a": "ATO_Exterior_Trim:18422",
+        "b": "ATO_Floor1_Main:2361",
+        "area_m2": 0.0344
+      },
+      {
+        "a": "ATO_Exterior_Shell:595",
+        "b": "ATO_Manor_Floor1:333",
+        "area_m2": 0.0348
+      },
+      {
+        "a": "ATO_Exterior_Shell:601",
+        "b": "ATO_Manor_Floor1:339",
+        "area_m2": 0.1325
+      },
+      {
+        "a": "ATO_Exterior_Shell:66",
+        "b": "ATO_Exterior_Trim:414",
+        "area_m2": 0.364
+      },
+      {
+        "a": "ATO_Exterior_Trim:414",
+        "b": "ATO_Floor1_Main:12",
+        "area_m2": 0.2704
+      },
+      {
+        "a": "ATO_Exterior_Shell:2387",
+        "b": "ATO_Exterior_Trim:15808",
+        "area_m2": 0.1237
+      },
+      {
+        "a": "ATO_Exterior_Shell:2429",
+        "b": "ATO_Exterior_Trim:15862",
+        "area_m2": 0.1237
+      },
+      {
+        "a": "ATO_Exterior_Shell:2471",
+        "b": "ATO_Exterior_Trim:15916",
+        "area_m2": 0.1237
+      },
+      {
+        "a": "ATO_Exterior_Shell:2513",
+        "b": "ATO_Exterior_Trim:15970",
+        "area_m2": 0.1237
+      },
+      {
+        "a": "ATO_Exterior_Shell:625",
+        "b": "ATO_Floor2_Main:1411",
+        "area_m2": 0.196
+      }
+    ],
+    "intra_samples": [
+      {
+        "a": "ATO_Floor1_Main:1821",
+        "b": "ATO_Floor1_Main:1838",
+        "area_m2": 0.0029
+      },
+      {
+        "a": "ATO_Floor2_Main:909",
+        "b": "ATO_Floor2_Main:926",
+        "area_m2": 0.0029
+      },
+      {
+        "a": "ATO_Floor3_Main:939",
+        "b": "ATO_Floor3_Main:956",
+        "area_m2": 0.0029
+      },
+      {
+        "a": "ATO_Revive_FourthLevel:873",
+        "b": "ATO_Revive_FourthLevel:890",
+        "area_m2": 0.0029
+      },
+      {
+        "a": "ATO_Revive_GardenLevel:873",
+        "b": "ATO_Revive_GardenLevel:890",
+        "area_m2": 0.0029
+      },
+      {
+        "a": "ATO_Floor2_Main:1399",
+        "b": "ATO_Floor2_Main:1410",
+        "area_m2": 0.0142
+      },
+      {
+        "a": "ATO_Floor2_Main:1405",
+        "b": "ATO_Floor2_Main:1410",
+        "area_m2": 0.0142
+      },
+      {
+        "a": "ATO_Floor2_Main:1417",
+        "b": "ATO_Floor2_Main:1428",
+        "area_m2": 0.0078
+      },
+      {
+        "a": "ATO_Floor2_Main:1423",
+        "b": "ATO_Floor2_Main:1428",
+        "area_m2": 0.0078
+      },
+      {
+        "a": "ATO_Floor2_Main:1194",
+        "b": "ATO_Floor2_Main:1411",
+        "area_m2": 0.2156
+      }
+    ]
+  },
+  "checks": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": false,
+    "height_lidar_ok": true,
+    "zero_neighbor_collisions": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": false,
+    "sat_zero_inter": false,
+    "sat_zero_intra": false
+  },
+  "PASS_ALL": false
+}

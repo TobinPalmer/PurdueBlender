@@ -1,0 +1,104 @@
+{
+  "building_id": "massing_house_301840870_c45a5f4",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_house_301840870_c45a5f4.blend",
+  "asset_sha256": "093a8feaf55d6633c986df90cc148a25808bcd5118938f9c60609f794348ca5a",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "reviewed_at": "2026-12-12T04:58:00Z",
+  "review_mode": "Current-era exterior and interior",
+  "score": 8.7,
+  "max_score": 10.0,
+  "exterior_score": 8.7,
+  "interior_score": 7.0,
+  "interior": {
+    "score": 7.0,
+    "status": "partial",
+    "criteria": {
+      "layout_and_circulation": {
+        "max": 2.0,
+        "awarded": 1.3,
+        "finding": "The historic circulation is recognizable and the addition includes floors and stair runs. Actual apartment plans, separating walls, and complete circulation are absent from much of the new wing."
+      },
+      "enclosure": {
+        "max": 2.0,
+        "awarded": 1.45,
+        "finding": "The manor has visible rooms, plaster, trim and separate floors. Exact views show large open addition cells instead of enclosed residential units."
+      },
+      "signature_spaces": {
+        "max": 2.5,
+        "awarded": 1.8,
+        "finding": "The real oriel opening, staged foyer, and hearth make the manor recognizable. Newel/turned stairwork, fireplace and paneling remain simplified compared with the historic documentation, and the current Revive apartment fit-out is not modeled."
+      },
+      "furniture_and_props": {
+        "max": 1.5,
+        "awarded": 0.8,
+        "finding": "Representative manor furniture is visible. The present rental unit kitchens, cabinetry, seating, bedroom ensembles, and baths evident in the listing are largely absent."
+      },
+      "lighting_and_materials": {
+        "max": 1.0,
+        "awarded": 0.85,
+        "finding": "Several historic rooms have coherent lighting and expressive materials. The blank daylight-filled modern volumes do not reproduce the photographed rental finish or fixture palette."
+      },
+      "interior_exterior_coherence": {
+        "max": 1.0,
+        "awarded": 0.8,
+        "finding": "The north bay now opens to a genuinely glazed recess. The detailed modern exterior encloses underdeveloped interiors, and three floor/glazing ray hits remain."
+      }
+    }
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.58,
+      "finding": "North oriel and dormer are glazed and the new wing sash rhythm is recognizable. Three pane-side probes hit nearby floor geometry; exact alley rhythm and several heritage glazing profiles remain approximate."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 2.35,
+      "finding": "Historic tower, entrance arch, projecting north bay, chimney, stone surrounds and modern block/parking read distinctly. Entry trim, window inset and accessory details differ in the current views."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.75,
+      "finding": "Revive 314's flat-roof addition replaces the earlier obsolete wings. Current-era footprint registration and exact alley and roof equipment details remain insufficiently verified."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.24,
+      "finding": "Masonry and limestone are legible, but the bright orange-toned new brick and flat trim/weathering still read differently from the deeper brown-red photographed facade."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.78,
+      "finding": "The project now represents a coherent exterior era. The geometry audit flags near-coplanar surfaces and local floor/glass interference requiring cleanup or disposition."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "technical_check_results": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": false,
+    "height_lidar_ok": true,
+    "zero_neighbor_collisions": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": false,
+    "sat_zero_inter": false,
+    "sat_zero_intra": false
+  },
+  "evidence": {
+    "technical": "fresh_open_check.json",
+    "independent_exact_views": "exact_views/",
+    "comparisons": "comparisons/"
+  }
+}
