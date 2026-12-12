@@ -1,0 +1,146 @@
+{
+  "revision": "R05",
+  "asset_sha256": "9ee7bbc8c2b506d77d5ee90563b861f12eb12bb221fefbc3219b4effb8b83636",
+  "artifacts": [
+    {
+      "path": "massing_ralph_bettye_bailey_hall_406c4db.blend",
+      "bytes": 658791,
+      "sha256": "9ee7bbc8c2b506d77d5ee90563b861f12eb12bb221fefbc3219b4effb8b83636"
+    },
+    {
+      "path": "build_exterior.py",
+      "bytes": 649,
+      "sha256": "1c96f778929da2807c1347d2442f90593a6d62f557be53f893a273e0e44058c5"
+    },
+    {
+      "path": "build_interior.py",
+      "bytes": 24827,
+      "sha256": "864efd67893506867d398dceb97cbf49680d1760fe2d7e4f69a531ab5bee357d"
+    },
+    {
+      "path": "geom.py",
+      "bytes": 20709,
+      "sha256": "fa7a65223394e6263b64f78802a24b81e9a5f9b88fd07b65ceaee50c23baa0c3"
+    },
+    {
+      "path": "part2.py",
+      "bytes": 15818,
+      "sha256": "4fb302e78e3b57e73337f22e029b34d27351e18e28ee411ac58a57b25e3e2d75"
+    },
+    {
+      "path": "part3.py",
+      "bytes": 14128,
+      "sha256": "8c17fddeb56dff2ae6d63aac4727c57acc29542fc981908c71da5868ae343715"
+    },
+    {
+      "path": "part4.py",
+      "bytes": 10470,
+      "sha256": "6b242f08019c97e542d0a82fe4267f971da44fff959d36fc11b0838317cb8c72"
+    },
+    {
+      "path": "sp_kit.py",
+      "bytes": 30740,
+      "sha256": "237e2c6af7ce1a803dad8f857659c8f5f7db2158f10ae64c7dbf9a65dc9c9afe"
+    },
+    {
+      "path": "reopen_render.py",
+      "bytes": 9600,
+      "sha256": "5e74b46919df92a80006bccb42b8248133cd4091b16ab0f1822dd970da7e7e8c"
+    },
+    {
+      "path": "reopen_report.json",
+      "bytes": 6239,
+      "sha256": "804152d36abe4f943d0b7723d8f2cb7e93ba98e10e516b5cbd00947c977c0a0e"
+    },
+    {
+      "path": "evidence_notes.md",
+      "bytes": 3136,
+      "sha256": "cb7d546fc9e4243d3888ce126fbf64a312a5ede6fbf4f8d8a923bc2a15dfb316"
+    },
+    {
+      "path": "purdue_oep_exterior_current.jpg",
+      "bytes": 288501,
+      "sha256": "c95308f4e4c196cb3b7082f15df61941e2c91afe5812d3123ab8cb1eba01d7ab"
+    },
+    {
+      "path": "purdue_oep_first_floor_current.jpg",
+      "bytes": 115584,
+      "sha256": "bbbe7e239431cd8ddbbe7ff4acbfc8f6b24a4224be26e9ad63da7e95c53db731"
+    },
+    {
+      "path": "renders/01_northwest_hero.jpg",
+      "bytes": 68205,
+      "sha256": "439f696e4943d5a6f0528fa2a4e1457ccd1fd62b9e1052f42fd4b88fc63eab38"
+    },
+    {
+      "path": "renders/02_west_entrance.jpg",
+      "bytes": 132283,
+      "sha256": "fdc976500615659ca79957b2b1bbb2029d3b2b1908368887b3c9f1874b7b2c97"
+    },
+    {
+      "path": "renders/03_north_curtainwall.jpg",
+      "bytes": 122983,
+      "sha256": "ef881ce71634e78d14fff627151715719b6971fbf8aae59c4d25f9ed4287b1af"
+    },
+    {
+      "path": "renders/04_south_canopy.jpg",
+      "bytes": 121578,
+      "sha256": "9996e86ea61c5f958a864363e1063c2208b282891890f03d71ed643b9b33245d"
+    },
+    {
+      "path": "renders/05_east_high_bay.jpg",
+      "bytes": 82570,
+      "sha256": "8632132137b74d917e36f7e14854a27f922e5fa1b507dc8c5597bf78628d0445"
+    },
+    {
+      "path": "renders/06_roof_and_ahu.jpg",
+      "bytes": 73451,
+      "sha256": "1911fb1239b1056b5c9cd69e5ce170f23e710609e0071a23218f901f4a1ec05b"
+    },
+    {
+      "path": "renders/07_deufel_lobby.jpg",
+      "bytes": 73848,
+      "sha256": "29b070b5a2287b8167f6bdb8cfc81bf9039fb286c16d86a21d816b11df3dbe32"
+    },
+    {
+      "path": "renders/07a_reception_desk.jpg",
+      "bytes": 56775,
+      "sha256": "9600c96a29e83f08952b64d4b907eaa6479aca33ffd311b65cce50601429c11e"
+    },
+    {
+      "path": "renders/08_hazleton_stair.jpg",
+      "bytes": 88605,
+      "sha256": "862f72218e7a8c823bbc0f993c2eeb95b150c3d34ccf15b4503445c0d97fee8c"
+    },
+    {
+      "path": "renders/09_smith_rehearsal.jpg",
+      "bytes": 55980,
+      "sha256": "57f4dec7586451f01327816d479000f8b873c4240e64b0297f09b0eee17bb959"
+    },
+    {
+      "path": "renders/10_rohrman_rehearsal.jpg",
+      "bytes": 53984,
+      "sha256": "e5797cb7eb2260b22c287ab331ea8798e608a8a1a3c37ebac91840efbd41df6e"
+    },
+    {
+      "path": "renders/11_luhman_handbells.jpg",
+      "bytes": 49006,
+      "sha256": "c287210d5818f7604df4974a40e1c39559ff8fdfb2bb06bb1972aa95cac82f38"
+    },
+    {
+      "path": "renders/12_stewart_lounge.jpg",
+      "bytes": 66347,
+      "sha256": "e963645d3818f04a7fe77c387fb955c6e30ffe04a775269913766422ced86280"
+    },
+    {
+      "path": "renders/13_history_gallery.jpg",
+      "bytes": 83853,
+      "sha256": "06b5bc3d9341009e2dfbc3ecece58f44990a429a249ca30343ea78e444ece6a9"
+    },
+    {
+      "path": "renders/14_first_floor_cutaway.jpg",
+      "bytes": 126719,
+      "sha256": "0d1640dede2e71a897b6bd5fc89a0b3bc33eb76311e56801433fe1aff73484b5"
+    }
+  ]
+}
