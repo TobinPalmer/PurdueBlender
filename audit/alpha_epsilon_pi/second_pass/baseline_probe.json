@@ -1,0 +1,35 @@
+{
+  "asset": "/tmp/purdue-five/210/input.blend",
+  "sha256": "8074f7c27f1b0ba25e0699f056db21611249679335d2796a035db4b40673a961",
+  "scene": "Building_alpha_epsilon_pi",
+  "asset_collection": "Asset_alpha_epsilon_pi",
+  "object_count": 710,
+  "root_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dependencies": [],
+  "hidden_asset_objects": []
+}

@@ -1,0 +1,105 @@
+{
+  "AEPi_Foundation_GIS_754": {
+    "vertices": 120,
+    "mesh_sha256": "5a82ccc70ff9f1725f5630867fdc299b9de6c69cba9cc5ff1dc65eb5df5eb69c",
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "AEPi_Continuous_Exterior_And_Interior_Walls": {
+    "vertices": 252,
+    "mesh_sha256": "caabb8fe20e48fcbf8d4f823c64787a2e89b123ec452f043731e90caab7270f7",
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "AEPi_Ground_Floor_GIS_754": {
+    "vertices": 120,
+    "mesh_sha256": "bdd9eee3ddccd929df057ea8d98f160bca43d559163ad4d95229cb79a4b09a7d",
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "root_props": {
+    "building_id": "alpha_epsilon_pi",
+    "coordinate_frame": "Local XY meters, east/north; origin is FID 754 polygon centroid",
+    "placement_origin_xy_m": "<bpy id property array [2]>",
+    "source_feature_id": "754",
+    "source_feature_name_conflict": "Purdue GIS labels FID 754 Chi Phi; Purdue BoilerLink lists AEPi at the same 1051 David Ross Road address."
+  },
+  "collection_props": {
+    "building_id": "alpha_epsilon_pi",
+    "local_coordinates": "True",
+    "coordinate_frame": "Local XY meters, east/north; collection instance translates to placement_origin_xy_m",
+    "placement_origin_xy_m": "<bpy id property array [2]>"
+  }
+}

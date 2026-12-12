@@ -1,0 +1,35 @@
+{
+  "asset": "/tmp/purdue-five/210/build/modular/buildings/alpha_epsilon_pi.blend",
+  "sha256": "1a975f85a27231fe4d6071f5f15cb552c3e4def0d15a69f0b3354df2120feea5",
+  "scene": "Building_alpha_epsilon_pi",
+  "asset_collection": "Asset_alpha_epsilon_pi",
+  "object_count": 874,
+  "root_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dependencies": [],
+  "hidden_asset_objects": []
+}
