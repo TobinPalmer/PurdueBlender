@@ -1,0 +1,8 @@
+00:00.515  blend            | Read blend: "C:\Users\Tobin\Documents\Blender\PurdueMap\tmp\university_church\r04\massing_university_church_84b2a1b.blend"
+C:\Users\Tobin\Documents\Blender\PurdueMap\tmp\university_church\review_r04\inspect_and_render.py:92: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:07.859  render           | Saved: 'C:\Users\Tobin\Documents\Blender\PurdueMap\tmp\university_church\review_r04\daylight_street.jpg'
+00:17.531  render           | Saved: 'C:\Users\Tobin\Documents\Blender\PurdueMap\tmp\university_church\review_r04\east_entrance.jpg'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,97 @@
+{
+  "building_id": "massing_university_church_84b2a1b",
+  "revision": "r04",
+  "readme_rank": 52,
+  "asset_path": "modular/buildings/massing_university_church_84b2a1b.blend",
+  "asset_sha256": "63dd0cb91811c089fac5549087f9daa2f2c56b518c7ed0a944eb7eb0cdc3a81b",
+  "reviewed_at": "2026-12-12T06:00:00Z",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "score": 9.26,
+  "exterior_score": 9.26,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.75,
+      "finding": "Three east arches, five west arches, tower windows, portico portals and upper sash, and the lower loggia and secondary Palladian openings are distinct. Multipane proportions, some casings and unseen opening details are simplified."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.32,
+      "finding": "The Greek Revival portico, single spire and six-bay loggia are legible. Palladian cream infill, ornament, finer portico volutes and repeated lower stairs and rail details remain simplified."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.91,
+      "finding": "The distinct LiDAR-backed masses and steeple silhouette agree with archive and current view. The protruding r03 chancel sliver is resolved; minor junction geometry and facade projections remain approximations."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.39,
+      "finding": "Red brick, pale stone, charcoal roofs, green copper and glazed muntins compare well. Brick variation, copper panel courses, sash depth and shade are simplified."
+    },
+    "cross_view_consistency": {
+      "max": 1.0,
+      "awarded": 0.89,
+      "finding": "Readable primary public views and coherent side and rear assets. Full current close coverage of the secondary elevations is incomplete."
+    }
+  },
+  "interior_score": 7.99,
+  "interior": {
+    "score": 7.99,
+    "status": "partial",
+    "criteria": {
+      "spatial_layout_levels": {
+        "max": 3.0,
+        "awarded": 2.53,
+        "finding": "OEP plan and the wide nave, north chancel, gallery, loggia parlor and east wing align in outline, with split-level floors and 273 fixed seats. Leased F2 layout remains inferred and the basement is omitted."
+      },
+      "structure_and_circulation": {
+        "max": 2.5,
+        "awarded": 1.99,
+        "finding": "The gallery stairs, primary narthex and sampled nave-to-tower and tower-to-connector portals are present. The expected connector-to-east split-level doorway is blocked by both modeled shells."
+      },
+      "signature_spaces_and_furniture": {
+        "max": 2.0,
+        "awarded": 1.64,
+        "finding": "The 2026 seat totals, AV screen, preserved sanctuary curve and gallery are recognizable. The 2021 modern photos show rounded common-rail seating, different lectern and fixture appearance, and more refined altar-area trim."
+      },
+      "materials_and_lighting": {
+        "max": 1.5,
+        "awarded": 1.17,
+        "finding": "The pale vault, timber chancel, dark seating and carpet create the correct broad color relationships. Exact modern photos show patterns, window recess finishes and lighting different from the model."
+      },
+      "interior_completeness": {
+        "max": 1.0,
+        "awarded": 0.66,
+        "finding": "The main occupied above-grade spaces are represented. The second floor, private room furniture, documented below-grade study lounge and complete retained architectural detail are incomplete."
+      }
+    }
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "gates": {
+    "identity": "pass",
+    "reopen": "pass",
+    "collection": "pass",
+    "portability": "pass",
+    "sampled_shell_manifold": "pass",
+    "above_grade_datum": "pass",
+    "chancel_roof_clearance": "pass",
+    "seat_counts": "pass",
+    "north_connector_to_east_wing": "fail",
+    "interior_completeness": "fail"
+  },
+  "evidence": {
+    "fresh_reopen": "fresh_open.json",
+    "prior_qa": "prior_r03/fresh_open.json",
+    "exterior": "comparisons/exterior.jpg",
+    "interior": "comparisons/interior.jpg",
+    "modern_lecture_room": "comparisons/modern_uc114.jpg",
+    "plans": "comparisons/plans.jpg",
+    "modern_2021_source": "https://www.math.purdue.edu/academic/courses/semester/202210/ma16500/resources/MA16500-EX1-F21-ROOM-LAYOUTS.pdf#page=7"
+  }
+}
