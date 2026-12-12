@@ -1,0 +1,79 @@
+{
+  "sha256": "9021cad91bf2678bab76a605856231fb5892b3136ed8fb77e001e0f83739850b",
+  "scene_name": "Building_massing_matthews_hall_mthw_9326885",
+  "collection_name": "Asset_massing_matthews_hall_mthw_9326885",
+  "collection_reachable": true,
+  "collections": {
+    "Interior_Matthews_Hall": 202
+  },
+  "blender_version": "5.3.0",
+  "objects": 245,
+  "types": {
+    "EMPTY": 1,
+    "MESH": 135,
+    "LIGHT": 105,
+    "FONT": 4
+  },
+  "bounds_min": [
+    -241.3401,
+    -333.8016,
+    0.0
+  ],
+  "bounds_max": [
+    -214.0065,
+    -255.916,
+    19.3483
+  ],
+  "root_identity": true,
+  "orphaned_members": [],
+  "unmaterialled_meshes": [],
+  "external_libraries": [],
+  "external_images": [],
+  "hidden_members": [],
+  "masonry_shell_topology": {
+    "Matthews Hall (MTHW)": {
+      "faces": 762,
+      "nonmanifold_edges": 0
+    },
+    "MTHW_NorthWing_Walls": {
+      "faces": 153,
+      "nonmanifold_edges": 0
+    },
+    "MTHW_NEProjection_Walls": {
+      "faces": 18,
+      "nonmanifold_edges": 0
+    }
+  },
+  "hollow_shell_ray_hits_m": {
+    "east_daylight_opening": null,
+    "east_masonry_pier": 5.3527,
+    "centre_open_to_attic_in_outer_shell": null
+  },
+  "auditorium_seat_pans_by_elevation_m": {
+    "5.39": 22,
+    "5.51": 22,
+    "5.63": 22,
+    "5.75": 22,
+    "5.87": 22,
+    "5.99": 22,
+    "6.11": 22,
+    "6.23": 22,
+    "6.35": 22,
+    "6.47": 15,
+    "6.59": 7
+  },
+  "auditorium_seat_backs_by_elevation_m": {
+    "5.47": 22,
+    "5.59": 22,
+    "5.72": 22,
+    "5.84": 22,
+    "5.95": 22,
+    "6.07": 22,
+    "6.2": 22,
+    "6.32": 22,
+    "6.43": 22,
+    "6.55": 15,
+    "6.68": 7
+  },
+  "auditorium_fixed_seats_verified": 220
+}

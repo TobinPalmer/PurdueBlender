@@ -1,0 +1,92 @@
+{
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+  "asset_sha256": "9021cad91bf2678bab76a605856231fb5892b3136ed8fb77e001e0f83739850b",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "reviewed_at": "2026-12-12T05:05:00Z",
+  "score": 9.28,
+  "exterior_score": 9.28,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.78,
+      "finding": "The model retains the five south upper bays and east opening rhythm and now opens the masonry. Some sash hierarchy and glazing variation differ from photos; current western and north wing coverage is incomplete."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 2.3,
+      "finding": "The two limestone portals, east arch and bracketed eaves identify the building. Full relief profiles, dark diamond grilles, column capitals and the fine patterned soffit read more simply than the south photographs."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.92,
+      "finding": "Orthos and LiDAR support the hip envelope, shorter wing and roof deck. Smaller roof equipment forms and heights remain estimated."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.35,
+      "finding": "Brick, warm limestone, timber and tile are differentiated. The masonry and glazing are more uniform, and eave shadows and east portal glazing differ from the photographed facade."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.93,
+      "finding": "A coherent solid-to-hollow conversion; three wall mesh checks and sampled aperture/pier agree. Extremely bright East portal reflections and insufficient modern close western/rear comparisons limit verification."
+    }
+  },
+  "interior_score": 8.15,
+  "interior": {
+    "score": 8.15,
+    "status": "partial",
+    "criteria": {
+      "spatial_layout_and_levels": {
+        "max": 3.0,
+        "awarded": 2.55,
+        "finding": "The F2 corridor, instructor rooms, cores and auditorium location agree topologically with the authentic schematic event plan. F1/F3 dimensions, stair riser specifications, and some F2 details remain inferred. Basement omitted."
+      },
+      "architectural_structure_and_circulation": {
+        "max": 2.5,
+        "awarded": 2.03,
+        "finding": "Real door openings, the glazed east stair foreground, stairs and lift cores give the interior continuity. Exact landings, accessibility geometry, partitions and below-grade connections remain incomplete or unverified."
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 1.56,
+        "finding": "The actual mesh contains 220 auditorium seats with the documented row counts. Room 302 lettering compares well; room fit-out and auditorium finishes are inferred, and the entrance portrait is an original silhouette."
+      },
+      "materials_and_lighting": {
+        "max": 1.5,
+        "awarded": 1.28,
+        "finding": "Warm walls, grid ceiling, terrazzo/oak cues and interior lighting are present. Rooms have generic finishes and the portrait corner is dark in the independent eye-level view."
+      },
+      "completeness": {
+        "max": 1.0,
+        "awarded": 0.73,
+        "finding": "Three occupied modeled floors and key room groups are present. Numerous sparse or shell rooms, missing below-grade spaces, and limited room-specific interior source coverage prevent whole-building verification."
+      }
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "gates": {
+    "identity": "pass",
+    "reopen": "pass",
+    "collection": "pass",
+    "portable_dependencies": "pass",
+    "sampled_hollow_shell": "pass",
+    "floor_plan_authentic": "pass",
+    "plan_reuse_license": "unverified",
+    "complete_visual_reference_coverage": "fail",
+    "full_interior_coverage": "fail"
+  },
+  "sources": {
+    "road_school_official": "https://roadschool.purdue.edu/maps/2024%20Matthew%20Hall.pdf",
+    "conference_program_page": "https://roadschool.purdue.edu/pdf/2024_RS_Program.pdf#page=142",
+    "registrar": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/mthw-210/",
+    "emergency_preparedness": "https://www.purdue.edu/operations/emergency-preparedness/mthw/",
+    "plan_document_sha256": "703128ab2014c88cc6579bda8216d87745e396a75910ee4c7cbb28f31453c041"
+  }
+}
