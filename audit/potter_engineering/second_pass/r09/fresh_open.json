@@ -1,0 +1,73 @@
+{
+  "file": "modular/buildings/potter_engineering.blend",
+  "sha256": "25497dfc6de2b674fdf25adffb8809514e4a397fd01dc9fdf2dfaaab30d0b608",
+  "blender": "5.3.0",
+  "collection": "Asset_potter_engineering",
+  "objects": 176,
+  "roots": [
+    {
+      "name": "AssetRoot_potter_engineering",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "libraries": [],
+  "external_images": [],
+  "cross_bounds": [
+    [
+      35.505001068115234,
+      35.59499740600586
+    ],
+    [
+      27.0,
+      32.54999923706055
+    ],
+    [
+      6.775000095367432,
+      6.865000247955322
+    ]
+  ],
+  "cross_intersections": [],
+  "service_clearance": {
+    "POTR_r08_254_dark_main": {
+      "vertical_aabb_gap_m": 0.19,
+      "sampled_vertex_surface_distance_m": 0.270786,
+      "triangle_intersections": 0
+    },
+    "POTR_r08_254_pale_main": {
+      "vertical_aabb_gap_m": 0.159999,
+      "sampled_vertex_surface_distance_m": 0.564421,
+      "triangle_intersections": 0
+    },
+    "POTR_r08_254_conduit": {
+      "vertical_aabb_gap_m": 0.279,
+      "sampled_vertex_surface_distance_m": 0.858658,
+      "triangle_intersections": 0
+    }
+  },
+  "method": "Evaluated world meshes, triangle intersections with all overlapping AABBs; separate vertical AABB gap proves disjoint crossing versus named services. Vertex-to-surface values are samples, not global minimum distances."
+}
