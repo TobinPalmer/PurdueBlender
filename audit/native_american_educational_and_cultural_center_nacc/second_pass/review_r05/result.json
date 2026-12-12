@@ -1,0 +1,100 @@
+{
+  "building_id": "native_american_educational_and_cultural_center_nacc",
+  "revision": "r05",
+  "asset_path": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+  "asset_sha256": "47869e33eeb142ebd6085cc45397634ba6acce8ef3824766e379cb58b9ed1304",
+  "reviewed_at": "2026-12-12T05:54:00Z",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "score": 8.91,
+  "exterior_score": 8.91,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.7,
+      "finding": "The photographed northern four-wide lower sash, three upper sash and eastern wraparound banks are represented. Sash subdivisions, depth and tone vary, and the private elevations are inferred."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.31,
+      "finding": "The gabled Fifth Street bay, arched door, main steps and glazed wing capture the front photo. Door molding, light and grade details are simplified."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.84,
+      "finding": "The foundation matches the Purdue GIS outline. The east gable slab and rake now read correctly, with a dark under-rake band and simplified junction detail remaining."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.3,
+      "finding": "Pale lap siding now fills the east gable and dark shingles, trim and foundation remain differentiated. The source shows more variation in the siding, roof and shade contrasts."
+    },
+    "cross_view_consistency": {
+      "max": 1.0,
+      "awarded": 0.76,
+      "finding": "Registered wings, parking ramp and three physical entrance zones are present. South and west opening details, garage placement and the site grade are incomplete or uncertain."
+    }
+  },
+  "interior_score": 7.95,
+  "interior": {
+    "score": 7.95,
+    "status": "partial",
+    "criteria": {
+      "spatial_layout_levels": {
+        "max": 3.0,
+        "awarded": 2.4,
+        "finding": "Two occupied levels and a basement carry the directory’s main functions. The relocated conference room matches the tour’s perpendicular tall sash arrangement. The new placement, map room location and private partitions remain inferred."
+      },
+      "structure_and_circulation": {
+        "max": 2.5,
+        "awarded": 2.1,
+        "finding": "The main entrance, kitchen-side basement stair and left arched living-room opening suit the sources. Private door layouts and the adjoining rooms remain representative."
+      },
+      "signature_spaces_and_furniture": {
+        "max": 2.0,
+        "awarded": 1.7,
+        "finding": "The exposed TV, open dark firebox, right arched shelves and conference table reproduce distinctive source details. Fireplace insert, cultural objects, wall art, and period furniture profiles remain partial."
+      },
+      "materials_and_lighting": {
+        "max": 1.5,
+        "awarded": 1.13,
+        "finding": "Running-bond hearth masonry and timber conference sash trim improve the comparison. A duplicated ceiling globe, missing blinds and the map room’s pale wall and timber ceiling remain clear deltas."
+      },
+      "interior_completeness": {
+        "max": 1.0,
+        "awarded": 0.62,
+        "finding": "Multiple public rooms, representative private rooms and a basement furnace are modeled. The smaller closets, artwork and room-by-room dimensions and finishes remain incomplete or unverified."
+      }
+    }
+  },
+  "acceptance_threshold": 10,
+  "threshold_approval": null,
+  "previous_revision": {
+    "revision": "r04",
+    "exterior_score": 8.66,
+    "interior_score": 7.26
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "gates": {
+    "identity": "pass",
+    "reopen": "pass",
+    "collection": "pass",
+    "portability": "pass",
+    "footprint": "pass",
+    "sampled_wall_and_foundation_manifold": "pass",
+    "roof_and_gable_manifold": "fail",
+    "sampled_openings": "pass",
+    "exterior_source_fidelity": "fail",
+    "interior_completeness": "fail"
+  },
+  "evidence": {
+    "fresh_reopen": "reopen_report.json",
+    "fresh_reopen_log": "fresh_open.log",
+    "exterior": "comparisons/exterior.jpg",
+    "interior": "comparisons/interior.jpg",
+    "tour": "https://www.youtube.com/watch?v=DDTBffO3YEo",
+    "purdue_directory": "https://www.purdue.edu/operations/emergency-preparedness/nacc/"
+  }
+}

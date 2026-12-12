@@ -1,0 +1,224 @@
+{
+  "asset": "native_american_educational_and_cultural_center_nacc.blend",
+  "sha256": "47869e33eeb142ebd6085cc45397634ba6acce8ef3824766e379cb58b9ed1304",
+  "revision": "R05",
+  "blender": "5.3.0",
+  "collection": "Asset_native_american_educational_and_cultural_center_nacc",
+  "geometry_count": 340,
+  "collection_reachable": true,
+  "main_shell_topology": {
+    "NACC exact FID927 foundation perimeter": {
+      "faces": 28,
+      "nonmanifold_edges": 0
+    },
+    "NACC Fifth Street main north wall": {
+      "faces": 54,
+      "nonmanifold_edges": 0
+    },
+    "NACC parking side south wall": {
+      "faces": 46,
+      "nonmanifold_edges": 0
+    },
+    "NACC West alley wall": {
+      "faces": 30,
+      "nonmanifold_edges": 0
+    },
+    "NACC East University wall": {
+      "faces": 24,
+      "nonmanifold_edges": 0
+    },
+    "NACC Fifth Street gabled entry wall": {
+      "faces": 35,
+      "nonmanifold_edges": 0
+    },
+    "University Street white siding gable end": {
+      "faces": 1,
+      "nonmanifold_edges": 3
+    },
+    "Broad long-ridge dark roof": {
+      "faces": 10,
+      "nonmanifold_edges": 6
+    },
+    "Living-room arched side passage": {
+      "faces": 37,
+      "nonmanifold_edges": 0
+    }
+  },
+  "local_origin": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bounds": [
+    [
+      -16.351694107055664,
+      -6.928500175476074,
+      -2.3499999046325684
+    ],
+    [
+      8.180000305175781,
+      8.038000106811523,
+      9.449999809265137
+    ]
+  ],
+  "empty_geometry": [],
+  "external_links": [],
+  "unpacked_images": [],
+  "footprint_baseline_ring_count": 20,
+  "footprint_max_nearest_vertex_m": 6.377690157464433e-06,
+  "interior_zones": {
+    "NACC basement, steps and structural floors": 21,
+    "NACC first floor welcome, map room and kitchen": 75,
+    "NACC second floor library, meeting room and offices": 60
+  },
+  "room_and_threshold_probes": {
+    "Fifth Street arched portal clearance": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Fifth Street wall above arch present": {
+      "hit": true,
+      "local_hit": [
+        -2.244999885559082,
+        6.072999954223633,
+        3.177000045776367
+      ]
+    },
+    "Fifth Street to living room rough opening": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Photographic north sash bank openings": [
+      {
+        "hit": false,
+        "local_hit": null
+      },
+      {
+        "hit": false,
+        "local_hit": null
+      },
+      {
+        "hit": false,
+        "local_hit": null
+      },
+      {
+        "hit": false,
+        "local_hit": null
+      }
+    ],
+    "Photographic north upper sash openings": [
+      {
+        "hit": false,
+        "local_hit": null
+      },
+      {
+        "hit": false,
+        "local_hit": null
+      },
+      {
+        "hit": false,
+        "local_hit": null
+      }
+    ],
+    "Parking door external aperture": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Parking door inner aperture": {
+      "hit": false,
+      "local_hit": null
+    },
+    "West alley kitchen aperture": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Upper east projected conference opening": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Feed the east projection floor present": {
+      "hit": true,
+      "local_hit": [
+        6.429999828338623,
+        0.03999999910593033,
+        3.5899999141693115
+      ]
+    },
+    "Basement stair rough opening clearance": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Upper stair rough opening clearance": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Ramp low point present": {
+      "hit": true,
+      "local_hit": [
+        7.96999979019165,
+        -6.170000076293945,
+        0.06519055366516113
+      ]
+    },
+    "Ramp high point present": {
+      "hit": true,
+      "local_hit": [
+        0.5600000023841858,
+        -6.170000076293945,
+        0.7516622543334961
+      ]
+    },
+    "Arched side passage lower clear": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Arched side passage fill present": {
+      "hit": true,
+      "local_hit": [
+        2.190000057220459,
+        0.9210000038146973,
+        2.75
+      ]
+    },
+    "University Street tall conference sash east rough opening": {
+      "hit": false,
+      "local_hit": null
+    },
+    "University Street white gable present": {
+      "hit": true,
+      "local_hit": [
+        5.008999824523926,
+        1.090000033378601,
+        7.300000190734863
+      ]
+    },
+    "Dark firebox backing present": {
+      "hit": true,
+      "local_hit": [
+        0.18000000715255737,
+        0.9480000138282776,
+        1.2899999618530273
+      ]
+    },
+    "Open firebox mouth clearance": {
+      "hit": false,
+      "local_hit": null
+    },
+    "Visible monitor face over mantel present": {
+      "hit": true,
+      "local_hit": [
+        0.03999999910593033,
+        1.0329999923706055,
+        2.619999885559082
+      ]
+    },
+    "West back porch threshold present": {
+      "hit": true,
+      "local_hit": [
+        -4.949999809265137,
+        -3.680000066757202,
+        0.7599999904632568
+      ]
+    }
+  }
+}
