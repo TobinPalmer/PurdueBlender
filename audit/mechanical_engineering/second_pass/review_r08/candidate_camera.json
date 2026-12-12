@@ -1,0 +1,59 @@
+{
+  "views": {
+    "probe_nw": {
+      "camera": [
+        -75,
+        55,
+        12
+      ],
+      "target": [
+        -25,
+        -5,
+        8
+      ],
+      "lens_mm": 38
+    },
+    "probe_e": {
+      "camera": [
+        40,
+        -65,
+        12
+      ],
+      "target": [
+        -20,
+        -5,
+        8
+      ],
+      "lens_mm": 38
+    },
+    "probe_ne": {
+      "camera": [
+        30,
+        55,
+        12
+      ],
+      "target": [
+        -20,
+        -5,
+        8
+      ],
+      "lens_mm": 38
+    }
+  },
+  "resolution": [
+    960,
+    640
+  ],
+  "samples": 16,
+  "engine": "CYCLES",
+  "world_strength": 0.8,
+  "sun_energy": 2,
+  "area_energy": 400,
+  "area_position": [
+    -19,
+    -5,
+    11.5
+  ],
+  "view_transform": "AgX",
+  "note": "Approximate photo analogues; no solved camera calibration. Both files use identical settings."
+}

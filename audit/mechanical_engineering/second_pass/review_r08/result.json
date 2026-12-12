@@ -1,0 +1,243 @@
+{
+  "building_id": "mechanical_engineering",
+  "revision": "r08",
+  "asset_path": "modular/buildings/mechanical_engineering.blend",
+  "asset_sha256": "6373312ecb0852bad399a8e8e3dd73fd26928e238e5ca7ffc297a62463972070",
+  "baseline_path": "frozen r07 library",
+  "baseline_sha256": "8199925d3460870e50ce2b1517477050aebc071cb3d72d5159797ff98e62681a",
+  "reviewer": "independent reviewer (did not build r08)",
+  "reviewed_at": "2026-12-12T05:09:21.759467+00:00",
+  "score": "9.12",
+  "exterior_score": "9.12",
+  "interior_score": "9.06",
+  "max_score": "10.00",
+  "criteria": {
+    "windows_openings": {
+      "max": "3.00",
+      "awarded": "2.75",
+      "citations": [
+        "source_M24.jpg",
+        "comparison_M24.jpg",
+        "coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": "0.14",
+          "reason": "Unseen rear, court and return openings remain unverified."
+        },
+        {
+          "points": "0.11",
+          "reason": "Gatewood frames and mullions appear heavy against M24; camera and reflections limit comparison."
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": "2.50",
+      "awarded": "2.35",
+      "citations": [
+        "M20",
+        "source_M24.jpg",
+        "r07_rv_m21_portal_frontal.png"
+      ],
+      "deductions": [
+        {
+          "points": "0.09",
+          "reason": "1932 relief and incised carving are simplified."
+        },
+        {
+          "points": "0.06",
+          "reason": "Doorhead and Gatewood capital details remain approximate."
+        }
+      ]
+    },
+    "proportions_roof": {
+      "max": "2.00",
+      "awarded": "1.90",
+      "citations": [
+        "M16",
+        "M17",
+        "r07 review and baseline mesh comparison"
+      ],
+      "deductions": [
+        {
+          "points": "0.06",
+          "reason": "Roof plant and edges simplified in earlier roof views."
+        },
+        {
+          "points": "0.04",
+          "reason": "Rear roof and bridge junctions remain estimated."
+        }
+      ]
+    },
+    "materials_depth": {
+      "max": "1.50",
+      "awarded": "1.25",
+      "citations": [
+        "comparison_M24.jpg",
+        "r07_rv_m24_return_matched.png",
+        "M16",
+        "M17"
+      ],
+      "deductions": [
+        {
+          "points": "0.13",
+          "reason": "Gatewood masonry remains smoother and more uniform than M24; exposure and angle differ."
+        },
+        {
+          "points": "0.12",
+          "reason": "Roof texture and glazing reflection/visible fixtures remain uncertain."
+        }
+      ]
+    },
+    "whole_building": {
+      "max": "1.00",
+      "awarded": "0.87",
+      "citations": [
+        "coverage_matrix.md",
+        "r07 review"
+      ],
+      "deductions": [
+        {
+          "points": "0.13",
+          "reason": "No current detailed ground photography for several rear/court faces and junctions."
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": "9.06",
+    "max_score": "10.00",
+    "criteria": {
+      "floor_levels_slabs": {
+        "max": "3.00",
+        "awarded": "2.80",
+        "citations": [
+          "source_I27.jpg",
+          "source_I39.jpg",
+          "r07_rv_stair_landing_matched.png",
+          "r07_rv_1023_up_steps.png"
+        ],
+        "deductions": [
+          {
+            "points": "0.10",
+            "reason": "Historic stair geometry and daylight are not established by a matched view/section."
+          },
+          {
+            "points": "0.10",
+            "reason": "Gatewood connector ramp and landing remain unresolved."
+          }
+        ]
+      },
+      "layout_evidence": {
+        "max": "3.00",
+        "awarded": "2.78",
+        "citations": [
+          "source_I28.jpg",
+          "r07_rv_i28_1929_corridor.png",
+          "I10-I13"
+        ],
+        "deductions": [
+          {
+            "points": "0.09",
+            "reason": "Exact partitions and fit-out remain estimated."
+          },
+          {
+            "points": "0.13",
+            "reason": "I28 1932-vs-1929 location conflict prevents using prior pairing to certify layout."
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": "2.00",
+        "awarded": "1.78",
+        "citations": [
+          "comparison_I14.jpg",
+          "source_I27.jpg",
+          "r07_rv_stair_landing_matched.png",
+          "I15",
+          "I18"
+        ],
+        "deductions": [
+          {
+            "points": "0.10",
+            "reason": "Atrium occupied storefront edge and displays are simplified."
+          },
+          {
+            "points": "0.08",
+            "reason": "Portal stair appears less open but camera mismatch limits geometric inference."
+          },
+          {
+            "points": "0.04",
+            "reason": "Classroom and unphotographed details remain simplified."
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "max": "2.00",
+        "awarded": "1.70",
+        "citations": [
+          "comparison_I14.jpg",
+          "I18",
+          "I31",
+          "I34"
+        ],
+        "deductions": [
+          {
+            "points": "0.17",
+            "reason": "I14 atrium is brighter and more naturally daylit than the fresh render; different exposure and reviewer lighting limit interpretation."
+          },
+          {
+            "points": "0.13",
+            "reason": "Shop, display and furniture detailing remains indicative."
+          }
+        ]
+      }
+    }
+  },
+  "evidence": [
+    "comparison_M24.jpg",
+    "comparison_I14.jpg",
+    "candidate.json",
+    "baseline.json",
+    "artifact_sha256.json",
+    "r07 targeted review and source index"
+  ],
+  "reviewed_views": [
+    "candidate_probe_nw.png",
+    "candidate_i14.png",
+    "baseline_probe_nw.png",
+    "baseline_i14.png",
+    "r07_rv_m21_portal_frontal.png",
+    "r07_rv_stair_landing_matched.png",
+    "r07_rv_i28_1929_corridor.png",
+    "r07_rv_1023_up_steps.png"
+  ],
+  "findings": [
+    "Acquire rear and court elevations and verify masonry, glazing and roof details.",
+    "Obtain plan or corroborating image to locate I28; do not infer a 1929 corridor error from this pair.",
+    "Obtain matched stair photographs and section; resolve Gatewood ramp/landing independently.",
+    "Compare atrium under documented exposure/daylighting before calibrating materials."
+  ],
+  "uncertainties": [
+    "Source-to-camera comparisons are approximate, not calibrated; source exposure and lighting unknown.",
+    "Prior r07 views are historical, not fresh r08 renders; baseline comparison covers mesh coordinates, topology and transforms only, not all modifiers or shader nodes.",
+    "Principal elevation and roof views were not independently re-rendered in this review."
+  ],
+  "gates": {
+    "identity": "pass: Gatewood entrance and atrium agree with M24 and I14",
+    "reference_coverage": "fail: rear and court photographs insufficient",
+    "no_unresolved_exterior_discrepancies": "fail: masonry and mullion fidelity remain uncertain or visibly simplified",
+    "interior_discrepancies": "fail: stair, connector, corridor provenance and atrium lighting remain open",
+    "fresh_open": "pass: Blender 5.3 independently reopened both files",
+    "collection_export": "pass: expected collection contains 312 objects",
+    "portability": "pass: no libraries or unpacked FILE images in direct check; procedural dependencies not exhaustively audited",
+    "footprint_orientation_scale_regression": "partial: mesh-coordinate and world-matrix comparisons pass; modifiers and evaluated footprint were not independently compared",
+    "master_integration": "not checked; Tobin only"
+  },
+  "acceptance_threshold": "10.00",
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "grade_scope": "Provisional independent scores: constrained source and render coverage; no 10/10 acceptance."
+}
