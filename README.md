@@ -67,11 +67,11 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | **[10.0/10 (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/) |
 | 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | [8.73/10 ext · 8.25/10 int (r05)](audit/lawson_hall/second_pass/review_r05/result.json) |
 | 27 | [Grissom Hall](modular/buildings/grissom_hall_01fd0e0.blend) | Tobin | **[10.0/10 (r05)](audit/grissom_hall_01fd0e0/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/grissom_hall_01fd0e0/) |
-| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.59/10 ext · 8.13/10 int (r06)](audit/hicks_library/second_pass/review_r06/result.json) |
+| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | [9.59/10 ext · 8.52/10 int (r07)](audit/hicks_library/second_pass/review_r07/result.json) |
 | 29 | [Helen B. Schleman Hall](modular/buildings/schleman_hall_schm_ad4b05b.blend) | Tobin | **[10.0/10 (r05)](audit/schleman_hall_schm_ad4b05b/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/schleman_hall_schm_ad4b05b/) |
 | 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | [8.98/10 ext · 8.16/10 int (r03)](audit/math_sciences/second_pass/review_r03/result.json) |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | **[10.0/10 (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/) |
-| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [6.6/10 ext (r02)](audit/massing_union_club_hotel_0d22460/second_pass/review_r02/result.json) |
+| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | [8.35/10 ext · 7.89/10 int (r04)](audit/massing_union_club_hotel_0d22460/second_pass/review_r04/result.json) |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | **[10.0/10 (r05)](audit/hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/hampton_hall_of_civil_engineering_hamp_9715f0e/) |
 | 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | [9.75/10 ext · 8.8/10 int (r03)](audit/peirce_hall/second_pass/review_r03/result.json) |
 | 35 | [Wang Hall](modular/buildings/wang_hall_wang_0dac5ab.blend) | Tobin | **[10.0/10 (r02)](audit/wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/wang_hall_wang_0dac5ab/) |
