@@ -1,0 +1,20 @@
+{
+  "collection": "Asset_kappa_delta",
+  "interior": "Schematic_Interior_kappa_delta",
+  "objects": 1216,
+  "mesh_objects": 1215,
+  "bounds_min": [
+    -19.88482093811035,
+    -20.749887466430664,
+    -1.5
+  ],
+  "bounds_max": [
+    19.88482093811035,
+    20.749887466430664,
+    15.819999694824219
+  ],
+  "external_images": [],
+  "render_engine": "Workbench studio material colors",
+  "orthographic_scale": 50,
+  "note": "Review renders created after reopening; no render rig saved into asset."
+}
