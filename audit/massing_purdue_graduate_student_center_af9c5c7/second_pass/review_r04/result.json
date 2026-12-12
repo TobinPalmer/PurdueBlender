@@ -1,0 +1,223 @@
+{
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "building_name": "Purdue Graduate Student Center",
+  "rank": 42,
+  "revision": "r04",
+  "asset_path": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+  "asset_sha256": "e0390b53083f491005a41c60758b29ff76d6dc31335aa6a37daf1943782807d1",
+  "review_type": "primary",
+  "mode": "exterior_and_interior",
+  "review_mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T05:33:36+00:00",
+  "score": 8.72,
+  "exterior_score": 8.72,
+  "exterior_accepted_10": false,
+  "max_score": 10.0,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.61,
+      "deducted": 0.39,
+      "finding": "The two-by-four entrance grid, double doors, corner glazing, narrow sidelight and two second-bay slit windows align visually. The NW rear opening treatment is schematic. Modern close South detail remains unresolved and the garage plan only supports the hidden faces at the outline level.",
+      "source_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-11",
+        "REF-12",
+        "PRIOR-SV"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg",
+        "exterior/north.png",
+        "exterior/south.png"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.37,
+      "deducted": 0.13,
+      "finding": "The four colored 2025 words now show in order. The corresponding image panels remain plain, and part of the shared arcade continues beyond the model.",
+      "source_ids": [
+        "REF-01",
+        "REF-02",
+        "REF-03",
+        "REF-13",
+        "REF-14"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.87,
+      "deducted": 0.13,
+      "finding": "The low flat profile and front parapet are coherent against imagery and LiDAR. The visible fascia datum is retained and the recessed wall keeps its documented photo-based shift against GIS. Garage-side surfaces and membrane junctions remain estimates.",
+      "source_ids": [
+        "REF-02",
+        "REF-06",
+        "REF-09",
+        "GIS-01"
+      ],
+      "model_views": [
+        "exterior/southwest.png",
+        "exterior/east.png",
+        "r01_extent_only/top.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.14,
+      "deducted": 0.36,
+      "finding": "The glazing now reads the source graphics more clearly, while the model\u2019s bright mortar and saturated brick and plain alternating panels remain different.",
+      "source_ids": [
+        "REF-02",
+        "REF-06",
+        "REF-11",
+        "REF-13"
+      ],
+      "model_views": [
+        "detail/front_ref02.jpg",
+        "detail/front_eyelevel.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.73,
+      "deducted": 0.27,
+      "finding": "The exact four cardinal views and measured shell are coherent. The three additional shared arcade bays and garage upper structure are outside the supplied asset. South and garage-edge finish details have weak evidence.",
+      "source_ids": [
+        "REF-03",
+        "REF-04",
+        "REF-06",
+        "REF-12",
+        "GIS-02"
+      ],
+      "model_views": [
+        "exterior/north.png",
+        "exterior/south.png",
+        "exterior/east.png",
+        "exterior/west.png",
+        "exterior/southwest.png"
+      ]
+    }
+  },
+  "interior_score": 7.32,
+  "interior_status": "partial",
+  "interior": {
+    "score": 7.32,
+    "max_score": 10.0,
+    "scored": true,
+    "status": "partial",
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.4,
+        "deducted": 0.6,
+        "finding": "Estimated basement datum and 20-tread stair now exist. Sixty tread and headroom samples, upper and lower approaches, study floor and door clearance pass. The return beside the lower stair is only about 0.40 m wide in the modeled geometry.",
+        "source_ids": [
+          "Purdue OGSPS PGSC building page",
+          "GIS-01",
+          "Purdue OGSPS basement study area photos"
+        ],
+        "model_views": [
+          "inside/stair.jpg",
+          "inside/study_area.jpg",
+          "inside/study_exit.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2.16,
+        "deducted": 0.84,
+        "finding": "The documented windowless study room is now represented. Its precise depth, size, location and staircase remain estimated, and present-day room layout sources are incomplete.",
+        "source_ids": [
+          "Purdue OGSPS PGSC building page",
+          "REF-12",
+          "Purdue OGSPS basement study area photos"
+        ],
+        "model_views": [
+          "inside/study_area.jpg",
+          "inside/study_exit.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.53,
+        "deducted": 0.47,
+        "finding": "Study tables, teal chairs, painted Purdue lettering and exposed linear lighting capture some visible lower-room features. The large train mural and exact study fittings are absent.",
+        "source_ids": [
+          "Purdue OGSPS room 105, 108, 112, kitchen, lounge and basement photographs",
+          "Purdue OGSPS basement study area photos"
+        ],
+        "model_views": [
+          "inside/study_area.jpg",
+          "inside/study_exit.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.23,
+        "deducted": 0.77,
+        "finding": "The slate-colored floor, darker beams and pale walls approximate the broad palette. The real room\u2019s tracked carpet pattern, masonry joints, gold cove details and wall equipment remain simplified.",
+        "source_ids": [
+          "Purdue OGSPS room 105, 108, 112, kitchen and lounge photographs",
+          "Purdue OGSPS basement study area photos"
+        ],
+        "model_views": [
+          "inside/study_area.jpg",
+          "inside/study_exit.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Exact SHA, GIS FID 526 and expected scene and collection verified."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "No current room-scale plan or documented Basement dimensions, stair geometry, or current detailed south and garage-side exterior appearances."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Basement study and stair are now represented, but the roughly 0.40 m modeled return path, omitted mural and simplified above-grade room fit-out remain unresolved."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent exact Blender 5.3.0 reopen with 84 active material-assigned meshes."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected collection and identity root present."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No unpacked file images, linked Blender libraries, missing materials or empty active meshes."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "All exterior fingerprints, retained FID 526 samples and horizontal bounds match r03. Below-grade bounds expand for the study and stair."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "inside/study_area.jpg",
+    "inside/study_exit.jpg",
+    "inside/stair.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false,
+  "inherited_exterior_review": "All 24 r03 exterior geometry, UV and material fingerprints match, and the XY envelope is retained.",
+  "inherited_ground_review": "R03 exact interior renders and photo comparisons carry forward for the unchanged ground-floor room fit-outs."
+}
