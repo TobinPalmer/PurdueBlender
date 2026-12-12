@@ -1,0 +1,7 @@
+# Theta Chi roof material diagnostic
+
+The dated [chapter photograph](https://web.ics.purdue.edu/~thetachi/index_files/image316.jpg) shows a dark charcoal roof. The r01 library has a much paler rendered roof. This experiment reduced the light noise contribution in the existing shingle color mix from 0.16 to 0.03 while preserving the roughness range and geometry. The visible roof remained pale. [Baseline render](base_asset_nw.png) · [Experiment render](candidate_roof_nw.png) · [r01 review](../review_r01/review.md)
+
+A Blender 5.3 camera-ray probe of the exact r01 asset hit `TC_Ext_Roofs` and the intended `TC_Roof_Shingle` material at all five sampled points in the pale roof. The trim control hit limestone. The same five pixels shifted by at most one 8-bit channel value between the matched renders. These checks rule out an accidental mesh/material mismatch at the sampled roof points. The next test should isolate shader output and lighting. [Sampled ray hits](ray_hits.json)
+
+The r01 asset SHA-256 is `a47b46f38f6098e4a24cc9bf478531bbd5e9a359ee68d607d7e76da406021dea`. The experimental saved file SHA-256 is `a0d63b2f3711a32a35da575969c8fb191b0b1d4fe0083a90f722c26fa1f938eb`. Run [revision_roof.py](revision_roof.py) in Blender 5.3 with the exact r01 file and a separate experimental output after `--`, then run [render_roof.py](render_roof.py) with those two paths after `--`. Open the r01 file and run [roof_probe.py](roof_probe.py) for the visible-face samples. The published r01 library remains the baseline. Facade and interior work remains open.

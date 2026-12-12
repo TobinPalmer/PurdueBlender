@@ -1,0 +1,62 @@
+[
+  {
+    "pixel": [
+      380,
+      130
+    ],
+    "object": "TC_Ext_Roofs",
+    "polygon": 5,
+    "material": "TC_Roof_Shingle",
+    "z_m": 11.276
+  },
+  {
+    "pixel": [
+      435,
+      123
+    ],
+    "object": "TC_Ext_Roofs",
+    "polygon": 5,
+    "material": "TC_Roof_Shingle",
+    "z_m": 11.932
+  },
+  {
+    "pixel": [
+      490,
+      133
+    ],
+    "object": "TC_Ext_Roofs",
+    "polygon": 5,
+    "material": "TC_Roof_Shingle",
+    "z_m": 11.499
+  },
+  {
+    "pixel": [
+      550,
+      142
+    ],
+    "object": "TC_Ext_Roofs",
+    "polygon": 5,
+    "material": "TC_Roof_Shingle",
+    "z_m": 11.157
+  },
+  {
+    "pixel": [
+      635,
+      147
+    ],
+    "object": "TC_Ext_Roofs",
+    "polygon": 5,
+    "material": "TC_Roof_Shingle",
+    "z_m": 11.15
+  },
+  {
+    "pixel": [
+      380,
+      154
+    ],
+    "object": "TC_Ext_LimestoneTrim",
+    "polygon": 478,
+    "material": "TC_Limestone_Trim",
+    "z_m": 10.396
+  }
+]
