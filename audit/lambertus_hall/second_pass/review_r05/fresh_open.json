@@ -1,0 +1,442 @@
+{
+  "asset_sha256": "eb394e18632ce5e4b7fc4d41894e88c52a58a36ee1bc1b0cf9f334df3c4d49ad",
+  "blender": "5.3.0",
+  "scene": "Building_lambertus_hall",
+  "collection": "Asset_lambertus_hall",
+  "objects": 770,
+  "bounds": [
+    [
+      -4.371246337890625,
+      -34.196922302246094,
+      0.0
+    ],
+    [
+      24.649999618530273,
+      35.735897064208984,
+      22.799999237060547
+    ]
+  ],
+  "root_transforms": {
+    "AssetRoot": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "linked_libraries": [],
+  "external_images": [],
+  "catwalk_objects": [],
+  "west_recess_slab_checks": [
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -13,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12.5,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        8.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        12.4
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -2.6,
+        -12,
+        16.2
+      ],
+      "hit": null
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -13,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12.5,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        8.4
+      ],
+      "hit": "Interior | carpet tile areas"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        12.4
+      ],
+      "hit": "Interior | teaching lab graphite finish"
+    },
+    {
+      "xyz": [
+        -1.8,
+        -12,
+        16.2
+      ],
+      "hit": "Interior | carpet tile areas"
+    }
+  ],
+  "lights": {
+    "LMBS high bay pendant": 460.0,
+    "LMBS high bay pendant.001": 460.0,
+    "LMBS high bay pendant.002": 460.0,
+    "LMBS high bay pendant.003": 460.0,
+    "LMBS high bay pendant.004": 460.0,
+    "LMBS high bay pendant.005": 460.0,
+    "LMBS high bay pendant.006": 460.0,
+    "LMBS high bay pendant.007": 460.0,
+    "LMBS high bay pendant.008": 460.0,
+    "LMBS high bay pendant.009": 460.0,
+    "LMBS high bay pendant.010": 460.0,
+    "LMBS high bay pendant.011": 460.0,
+    "LMBS high bay pendant.012": 460.0,
+    "LMBS high bay pendant.013": 460.0,
+    "LMBS high bay pendant.014": 460.0,
+    "LMBS high bay pendant.015": 460.0,
+    "LMBS high bay pendant.016": 460.0,
+    "LMBS high bay pendant.017": 460.0,
+    "LMBS high bay pendant.018": 460.0,
+    "LMBS high bay pendant.019": 460.0,
+    "LMBS high bay pendant.020": 460.0,
+    "LMBS high bay pendant.021": 460.0,
+    "LMBS high bay pendant.022": 460.0,
+    "LMBS high bay pendant.023": 460.0,
+    "LMBS high bay pendant.024": 460.0,
+    "LMBS high bay pendant.025": 460.0,
+    "LMBS high bay pendant.026": 460.0,
+    "LMBS north commons": 410.0,
+    "LMBS north commons.001": 410.0,
+    "LMBS north commons.002": 410.0,
+    "LMBS north commons.003": 410.0,
+    "LMBS alcove task": 62.0,
+    "LMBS alcove wash": 275.0,
+    "LMBS alcove task.001": 62.0,
+    "LMBS alcove wash.001": 275.0,
+    "LMBS NE stair landing": 90.0,
+    "LMBS circulation": 115.0,
+    "LMBS circulation.001": 115.0,
+    "LMBS circulation.002": 115.0,
+    "LMBS circulation.003": 115.0,
+    "LMBS circulation.004": 115.0,
+    "LMBS circulation.005": 115.0,
+    "LMBS circulation.006": 115.0,
+    "LMBS circulation.007": 115.0,
+    "LMBS circulation.008": 115.0,
+    "LMBS east rooms": 245.0,
+    "LMBS east rooms.001": 245.0,
+    "LMBS east rooms.002": 245.0,
+    "LMBS east rooms.003": 245.0,
+    "LMBS east rooms.004": 245.0,
+    "LMBS east rooms.005": 245.0,
+    "LMBS east rooms.006": 245.0,
+    "LMBS east rooms.007": 245.0,
+    "LMBS NE stair landing.001": 90.0,
+    "LMBS circulation.009": 115.0,
+    "LMBS circulation.010": 115.0,
+    "LMBS circulation.011": 115.0,
+    "LMBS circulation.012": 115.0,
+    "LMBS circulation.013": 115.0,
+    "LMBS circulation.014": 115.0,
+    "LMBS circulation.015": 115.0,
+    "LMBS circulation.016": 115.0,
+    "LMBS circulation.017": 115.0,
+    "LMBS east rooms.008": 245.0,
+    "LMBS east rooms.009": 245.0,
+    "LMBS east rooms.010": 245.0,
+    "LMBS east rooms.011": 245.0,
+    "LMBS east rooms.012": 245.0,
+    "LMBS east rooms.013": 245.0,
+    "LMBS east rooms.014": 245.0,
+    "LMBS east rooms.015": 245.0,
+    "LMBS NE stair landing.002": 90.0,
+    "LMBS circulation.018": 115.0,
+    "LMBS circulation.019": 115.0,
+    "LMBS circulation.020": 115.0,
+    "LMBS circulation.021": 115.0,
+    "LMBS circulation.022": 115.0,
+    "LMBS circulation.023": 115.0,
+    "LMBS circulation.024": 115.0,
+    "LMBS circulation.025": 115.0,
+    "LMBS circulation.026": 115.0,
+    "LMBS upper rooms": 255.0,
+    "LMBS upper rooms.001": 255.0,
+    "LMBS upper rooms.002": 255.0,
+    "LMBS upper rooms.003": 255.0,
+    "LMBS upper rooms.004": 255.0,
+    "LMBS upper rooms.005": 255.0,
+    "LMBS upper rooms.006": 255.0,
+    "LMBS upper rooms.007": 255.0,
+    "LMBS upper rooms.008": 255.0,
+    "LMBS upper rooms.009": 255.0,
+    "LMBS upper rooms.010": 255.0,
+    "LMBS upper rooms.011": 255.0,
+    "LMBS upper rooms.012": 255.0,
+    "LMBS upper rooms.013": 255.0,
+    "LMBS upper rooms.014": 255.0,
+    "LMBS upper rooms.015": 255.0,
+    "LMBS upper rooms.016": 255.0,
+    "LMBS upper rooms.017": 255.0,
+    "LMBS upper rooms.018": 255.0,
+    "LMBS upper rooms.019": 255.0,
+    "LMBS upper rooms.020": 255.0,
+    "LMBS upper rooms.021": 255.0,
+    "LMBS upper rooms.022": 255.0,
+    "LMBS upper rooms.023": 255.0,
+    "LMBS upper rooms.024": 255.0,
+    "LMBS upper rooms.025": 255.0,
+    "LMBS upper rooms.026": 255.0,
+    "LMBS upper rooms.027": 255.0,
+    "LMBS upper rooms.028": 255.0,
+    "LMBS upper rooms.029": 255.0,
+    "LMBS upper rooms.030": 255.0,
+    "LMBS upper rooms.031": 255.0,
+    "LMBS upper rooms.032": 255.0,
+    "LMBS upper rooms.033": 255.0,
+    "LMBS upper rooms.034": 255.0,
+    "LMBS upper rooms.035": 255.0,
+    "LMBS upper rooms.036": 255.0,
+    "LMBS upper rooms.037": 255.0,
+    "LMBS upper rooms.038": 255.0,
+    "LMBS east rooms.016": 245.0,
+    "LMBS east rooms.017": 245.0,
+    "LMBS east rooms.018": 245.0,
+    "LMBS east rooms.019": 245.0,
+    "LMBS east rooms.020": 245.0,
+    "LMBS east rooms.021": 245.0,
+    "LMBS east rooms.022": 245.0,
+    "LMBS east rooms.023": 245.0,
+    "LMBS NE stair landing.003": 90.0,
+    "LMBS circulation.027": 115.0,
+    "LMBS circulation.028": 115.0,
+    "LMBS circulation.029": 115.0,
+    "LMBS circulation.030": 115.0,
+    "LMBS circulation.031": 115.0,
+    "LMBS circulation.032": 115.0,
+    "LMBS circulation.033": 115.0,
+    "LMBS circulation.034": 115.0,
+    "LMBS circulation.035": 115.0,
+    "LMBS upper rooms.039": 255.0,
+    "LMBS upper rooms.040": 255.0,
+    "LMBS upper rooms.041": 255.0,
+    "LMBS upper rooms.042": 255.0,
+    "LMBS upper rooms.043": 255.0,
+    "LMBS upper rooms.044": 255.0,
+    "LMBS upper rooms.045": 255.0,
+    "LMBS upper rooms.046": 255.0,
+    "LMBS upper rooms.047": 255.0,
+    "LMBS upper rooms.048": 255.0,
+    "LMBS upper rooms.049": 255.0,
+    "LMBS upper rooms.050": 255.0,
+    "LMBS upper rooms.051": 255.0,
+    "LMBS upper rooms.052": 255.0,
+    "LMBS upper rooms.053": 255.0,
+    "LMBS upper rooms.054": 255.0,
+    "LMBS upper rooms.055": 255.0,
+    "LMBS upper rooms.056": 255.0,
+    "LMBS upper rooms.057": 255.0,
+    "LMBS upper rooms.058": 255.0,
+    "LMBS upper rooms.059": 255.0,
+    "LMBS upper rooms.060": 255.0,
+    "LMBS upper rooms.061": 255.0,
+    "LMBS upper rooms.062": 255.0,
+    "LMBS upper rooms.063": 255.0,
+    "LMBS upper rooms.064": 255.0,
+    "LMBS upper rooms.065": 255.0,
+    "LMBS upper rooms.066": 255.0,
+    "LMBS upper rooms.067": 255.0,
+    "LMBS upper rooms.068": 255.0,
+    "LMBS upper rooms.069": 255.0,
+    "LMBS upper rooms.070": 255.0,
+    "LMBS upper rooms.071": 255.0,
+    "LMBS upper rooms.072": 255.0,
+    "LMBS upper rooms.073": 255.0,
+    "LMBS upper rooms.074": 255.0,
+    "LMBS upper rooms.075": 255.0,
+    "LMBS upper rooms.076": 255.0,
+    "LMBS upper rooms.077": 255.0,
+    "LMBS east rooms.024": 245.0,
+    "LMBS east rooms.025": 245.0,
+    "LMBS east rooms.026": 245.0,
+    "LMBS east rooms.027": 245.0,
+    "LMBS east rooms.028": 245.0,
+    "LMBS east rooms.029": 245.0,
+    "LMBS east rooms.030": 245.0,
+    "LMBS east rooms.031": 245.0,
+    "LMBS NE stair landing.004": 90.0,
+    "LMBS circulation.036": 115.0,
+    "LMBS circulation.037": 115.0,
+    "LMBS circulation.038": 115.0,
+    "LMBS circulation.039": 115.0,
+    "LMBS circulation.040": 115.0,
+    "LMBS circulation.041": 115.0,
+    "LMBS circulation.042": 115.0,
+    "LMBS circulation.043": 115.0,
+    "LMBS circulation.044": 115.0,
+    "LMBS upper rooms.078": 255.0,
+    "LMBS upper rooms.079": 255.0,
+    "LMBS upper rooms.080": 255.0,
+    "LMBS upper rooms.081": 255.0,
+    "LMBS upper rooms.082": 255.0,
+    "LMBS upper rooms.083": 255.0,
+    "LMBS upper rooms.084": 255.0,
+    "LMBS upper rooms.085": 255.0,
+    "LMBS upper rooms.086": 255.0,
+    "LMBS upper rooms.087": 255.0,
+    "LMBS upper rooms.088": 255.0,
+    "LMBS upper rooms.089": 255.0,
+    "LMBS upper rooms.090": 255.0,
+    "LMBS upper rooms.091": 255.0,
+    "LMBS upper rooms.092": 255.0,
+    "LMBS upper rooms.093": 255.0,
+    "LMBS upper rooms.094": 255.0,
+    "LMBS upper rooms.095": 255.0,
+    "LMBS upper rooms.096": 255.0,
+    "LMBS upper rooms.097": 255.0,
+    "LMBS upper rooms.098": 255.0,
+    "LMBS upper rooms.099": 255.0,
+    "LMBS upper rooms.100": 255.0,
+    "LMBS upper rooms.101": 255.0,
+    "LMBS upper rooms.102": 255.0,
+    "LMBS upper rooms.103": 255.0,
+    "LMBS upper rooms.104": 255.0,
+    "LMBS upper rooms.105": 255.0,
+    "LMBS upper rooms.106": 255.0,
+    "LMBS upper rooms.107": 255.0,
+    "LMBS upper rooms.108": 255.0,
+    "LMBS upper rooms.109": 255.0,
+    "LMBS upper rooms.110": 255.0,
+    "LMBS upper rooms.111": 255.0,
+    "LMBS upper rooms.112": 255.0,
+    "LMBS upper rooms.113": 255.0,
+    "LMBS upper rooms.114": 255.0,
+    "LMBS upper rooms.115": 255.0,
+    "LMBS upper rooms.116": 255.0,
+    "LMBS east rooms.032": 245.0,
+    "LMBS east rooms.033": 245.0,
+    "LMBS east rooms.034": 245.0,
+    "LMBS east rooms.035": 245.0,
+    "LMBS east rooms.036": 245.0,
+    "LMBS east rooms.037": 245.0,
+    "LMBS east rooms.038": 245.0,
+    "LMBS east rooms.039": 245.0,
+    "LMBS meeting room": 88.0,
+    "LMBS meeting room.001": 88.0
+  }
+}

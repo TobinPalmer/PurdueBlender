@@ -1,0 +1,400 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r05",
+  "asset_path": "modular/buildings/lambertus_hall.blend",
+  "asset_sha256": "eb394e18632ce5e4b7fc4d41894e88c52a58a36ee1bc1b0cf9f334df3c4d49ad",
+  "reviewer": "Independent visual reviewer",
+  "reviewed_at": "2026-12-12T01:21:44+00:00",
+  "mode": "exterior_and_interior",
+  "score": 8.83,
+  "exterior_score": 8.83,
+  "interior_score": 9.14,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.57,
+      "citations": [
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/sources/cs_eastM_BDEF.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.31,
+          "reason": "Five separated stair-side windows and a nearly uninterrupted seven-lite upper curtain wall appear in the ECN north image. The saved asset models a full-height narrow strip and separates the upper curtain wall with a broad masonry band.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/review_r05/north_webcam_pose.jpg",
+            "audit/lambertus_hall/second_pass/r05/renders/n.jpg"
+          ]
+        },
+        {
+          "points": 0.12,
+          "reason": "The east punched window heads and one of the east slots still lack comparable as-built outside photography. The three six-window office bays and two slot locations broadly follow plan evidence.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+            "audit/lambertus_hall/second_pass/sources/cs_eastM_BDEF.jpg",
+            "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/review_r05/east_cycles.jpg"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.23,
+      "citations": [
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.2,
+          "reason": "The photographed north vestibule is framed by a projecting light metal surround with a separate black projecting entrance and a visible Lambertus Hall name. The model has exposed brick sides, dark cap, and no comparable entrance name.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/r05/renders/entry.jpg",
+            "audit/lambertus_hall/second_pass/r05/renders/n.jpg"
+          ]
+        },
+        {
+          "points": 0.07,
+          "reason": "The west fins and recess rhythm are recognizable, though the oblique metal/glass silhouette and narrow reveals read flatter than the photographed recesses.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg",
+            "audit/lambertus_hall/second_pass/sources/zoom_ded_west.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/r05/renders/sw.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/west_cycles.jpg"
+          ]
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.91,
+      "citations": [
+        "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "The roof's major equipment positions and setbacks align in broad terms. The photographed membrane has darker patches and additional fittings, and the bright exposed duct is too prominent in the direct north comparison.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/r05/renders/top.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/north_webcam_pose.jpg"
+          ]
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.22,
+      "citations": [
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "The east office facade shows repeat bright white illumination on the exterior brick at two banks of windows. This persists in independently rendered Cycles views.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+            "audit/lambertus_hall/second_pass/sources/brickworks_160m.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/review_r05/east_cycles.jpg",
+            "audit/lambertus_hall/second_pass/r05/renders/e.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "North and west glass transmit bright partitions, workstations and luminaires much more strongly than the darker reflections in the Purdue webcam photographs.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/review_r05/north_webcam_pose.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/west_cycles.jpg"
+          ]
+        },
+        {
+          "points": 0.06,
+          "reason": "The warmer masonry color is plausible, but dark units are more heavily peppered across the face than in the photo crop.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg",
+            "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/r05/renders/recess.jpg"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1.0,
+      "awarded": 0.9,
+      "citations": [
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg",
+        "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Most massing holds across the eight views. The east approach and punched details remain partly undocumented by current outdoor photos.",
+          "citations": [
+            "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+            "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+            "audit/lambertus_hall/second_pass/sources/plan_B_cores_canopy_grid.jpg"
+          ],
+          "reviewed_views": [
+            "audit/lambertus_hall/second_pass/r05/renders/ne.jpg",
+            "audit/lambertus_hall/second_pass/r05/renders/se.jpg"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": [
+    "audit/lambertus_hall/second_pass/review_r05/purdue_webcam_2023_06_20.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/purdue_webcam67_2023_06_20.jpg",
+    "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+    "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+    "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+    "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg"
+  ],
+  "reviewed_views": [
+    "audit/lambertus_hall/second_pass/r05/renders/n.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/e.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/s.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/w.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/ne.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/nw.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/sw.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/se.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/top.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/recess.jpg",
+    "audit/lambertus_hall/second_pass/r05/renders/entry.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/high_bay_length.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/high_bay_cross.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/north_commons.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/east_alcove.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/teaching_lab.jpg",
+    "audit/lambertus_hall/second_pass/r05/interior/stair.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/north_webcam_pose.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/east_cycles.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/west_cycles.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/floor_1.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/floor_2.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/floor_3.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/floor_4.jpg",
+    "audit/lambertus_hall/second_pass/review_r05/floor_5.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "North elevation",
+      "required_correction": "Rebuild the wide, continuous seven-lite upper curtain wall, five discrete stair windows, metal vestibule surround and named secondary doorway to match ECN cam68."
+    },
+    {
+      "facade_or_feature": "East lighting and exterior glass",
+      "required_correction": "Stop the model's interior area lights illuminating east brick. Calibrate exterior glass against the darker north and west photographed reflections."
+    },
+    {
+      "facade_or_feature": "Interior layout and finish",
+      "required_correction": "Verify the commons grade change and improve ceiling service density, lighting balance and fit-out fidelity."
+    }
+  ],
+  "uncertainties": [
+    "The east punched elevation remains partly verified by plans and overhead imagery.",
+    "Exact reflectance and exposure cannot be recovered from the photographs.",
+    "The EEVEE plan script's supplemental sign picture reports a full shadow buffer. Exterior visual judgments use Cycles instead."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Purdue FID 433, Lambertus Hall west bar, distinct from Dudley FID 432."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "Two ECN webcam viewpoints now substantiate north and west. East ground photography remains partial."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "North windows and vestibule diverge from the as-built photographs. Independent Cycles renders confirm unwanted east light spill."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Freshly opened in Blender 5.3.0. The reopened file and all Cycles view metadata have the same SHA-256."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Preserved expected asset collection, 770 objects and identity root."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "No linked libraries or unpacked external image dependencies."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Reopened local envelope matches r04; recess control rays reproduce the last revision and roof footprint corresponds to the Purdue GIS footprint and orthophoto."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "interior": {
+    "score": 9.14,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3.0,
+        "awarded": 2.9,
+        "citations": [
+          "audit/lambertus_hall/second_pass/sources/plan_B_level1.jpg",
+          "audit/lambertus_hall/second_pass/sources/plan_C_level2.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.1,
+            "reason": "The north commons passage slope and end steps remain unverified in geometry. The five broad floor levels and west slab edges agree with the plan sections.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/plan_BC_north_lobby_grid.jpg",
+              "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/north_commons.jpg",
+              "audit/lambertus_hall/second_pass/review_r05/floor_1.jpg"
+            ]
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 2.82,
+        "citations": [
+          "audit/lambertus_hall/second_pass/sources/plan_B_level1.jpg",
+          "audit/lambertus_hall/second_pass/sources/plan_C_level2.jpg",
+          "audit/lambertus_hall/second_pass/sources/plan_D_level3.jpg",
+          "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+          "audit/lambertus_hall/second_pass/sources/plan_F_level5.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.18,
+            "reason": "The five cut plans confirm the large high bay and adjacent offices, but multiple upper room fits and contents use approximate plan symbols with little direct photographic support.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/plan_D_level3.jpg",
+              "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+              "audit/lambertus_hall/second_pass/sources/plan_F_level5.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/review_r05/floor_3.jpg",
+              "audit/lambertus_hall/second_pass/review_r05/floor_4.jpg",
+              "audit/lambertus_hall/second_pass/review_r05/floor_5.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 1.71,
+        "citations": [
+          "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+          "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+          "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.13,
+            "reason": "The high bay has crane runways and ducts, but the smooth light deck and sparse overhead service density remain materially simpler than the exposed deck and dense services in the photograph.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+              "audit/lambertus_hall/second_pass/sources/purdue_ie_lightsout.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/high_bay_cross.jpg"
+            ]
+          },
+          {
+            "points": 0.08,
+            "reason": "The alcove seating and blue recess read correctly. The model's heavy pale mullions and dark outside context differ from the finer glazing and bright brick beyond.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/east_alcove.jpg"
+            ]
+          },
+          {
+            "points": 0.08,
+            "reason": "Typical lab equipment and bench layout are visible, with limited individual service drops, cable detailing and equipment variety.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/teaching_lab.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2.0,
+        "awarded": 1.71,
+        "citations": [
+          "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+          "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+          "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.17,
+            "reason": "Lights now reach the main surfaces. The distribution remains flatter and whiter than the photographed pools and skylight-side contrast, especially on high bay floors and commons walls.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+              "audit/lambertus_hall/second_pass/sources/purdue_ie_lightsout.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/high_bay_cross.jpg",
+              "audit/lambertus_hall/second_pass/r05/interior/north_commons.jpg"
+            ]
+          },
+          {
+            "points": 0.12,
+            "reason": "The teaching lab's short separated fixtures and muted window light differ from photographed linear luminaires and strong daylight. Floor and bench finishes retain limited variation.",
+            "citations": [
+              "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg",
+              "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg"
+            ],
+            "reviewed_views": [
+              "audit/lambertus_hall/second_pass/r05/interior/teaching_lab.jpg",
+              "audit/lambertus_hall/second_pass/r05/interior/east_alcove.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "scope_exclusions": [
+      "Dudley Hall",
+      "Below grade basement"
+    ],
+    "accepted": false
+  },
+  "valid": true,
+  "overall_accepted": false
+}
