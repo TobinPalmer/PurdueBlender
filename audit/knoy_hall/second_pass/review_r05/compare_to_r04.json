@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "aabd52525c5fa9fc619c0b339d6036d9f297a9d254d90383f479388743bde7de",
+  "baseline_sha256": "7e1c9d68590a087f4db8deb7fff8097933af243843823279ce39b5ba10010473",
+  "different_objects": [
+    "KNOY_L3_TypicalPlan_InteriorPartitions"
+  ],
+  "different_materials": []
+}

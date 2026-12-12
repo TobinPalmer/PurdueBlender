@@ -1,0 +1,310 @@
+{
+  "building_id": "knoy_hall",
+  "revision": "r05",
+  "asset_path": "modular/buildings/knoy_hall.blend",
+  "asset_sha256": "aabd52525c5fa9fc619c0b339d6036d9f297a9d254d90383f479388743bde7de",
+  "reviewer": "Independent Knoy Hall visual reviewer (separate from r05 builder)",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "reviewed_at": "2026-12-12T01:44:51+00:00",
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "evidence": [
+        "../sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+        "../sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "../sources/ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
+        "../sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+        "../sources/gateway2018_p24_vector_gis_overlay.jpg"
+      ],
+      "views": [
+        "../r04/exterior/e.jpg",
+        "../r04/exterior/n.jpg",
+        "../r04/exterior/ne.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.08,
+          "reason": "The diagonal strips match the broad stepping, but exposed historical imagery and the vector-derived schedule differ on one to two panes on the lower runs. The r03 pane schedule was confirmed in the saved geometry."
+        },
+        {
+          "points": 0.1,
+          "reason": "Northeast step ends and long north ribbon bands match the measured plan rhythm, with insufficient unobstructed close photography to verify each sill and jamb alignment."
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "evidence": [
+        "../sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+        "../sources/purdue_polytechnic_knoy_featured.jpg",
+        "../sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+        "../sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg"
+      ],
+      "views": [
+        "../r03/details/close_letters.jpg",
+        "../r03/details/close_south.jpg",
+        "../r03/details/close_west_entrance.jpg",
+        "../r03/details/match_featured.jpg",
+        "../r03/details/match_p38.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.09,
+          "reason": "The six-bay porch and projecting fascia are recognizable. The light soffit edge reads as a separate continuous white trim and the metal letters are darker and less legible from the photographed approach."
+        },
+        {
+          "points": 0.07,
+          "reason": "Photographed porch and west approach hardware have more varied wall cap and sconce details. The recessed west door and changed connector era are credible, but the exact adjacent west retaining-wall arrangement cannot be established from the older entrance photo."
+        },
+        {
+          "points": 0.05,
+          "reason": "The south exit has its intended pier and door, with visibly simpler rail and wall-light detail than the photographed exit."
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "evidence": [
+        "../sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "../sources/ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
+        "../sources/knoy_roof_pv_lidar_ortho_calibrated.jpg"
+      ],
+      "views": [
+        "../r03/details/close_r3_strip.jpg",
+        "../r04/exterior/top.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.13,
+          "reason": "Terrace steps, tower, panels, curbs and broad equipment positions align. White roof membranes read uniform, and duct supports and small penetrations remain simpler than the ortho and webcam views."
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "evidence": [
+        "../sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+        "../sources/purdue_polytechnic_knoy_featured.jpg",
+        "../sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "../sources/flickr_69087768_knoy_west_nw_entrance.jpg"
+      ],
+      "views": [
+        "../r03/details/close_letters.jpg",
+        "../r03/details/close_r3_strip.jpg",
+        "../r03/details/close_west_entrance.jpg",
+        "../r03/details/match_featured.jpg",
+        "../r03/details/match_p38.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.17,
+          "reason": "The photographs show more varied red-brown fired brick and less evenly bright mortar. The procedural joint contrast and repetitive horizontal texture stand out at the near entrance."
+        },
+        {
+          "points": 0.11,
+          "reason": "Ribbons and entrance glass are markedly darker and more opaque than the photographed mixture of dark recesses, sky reflections and intermittent interior visibility."
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1.0,
+      "evidence": [
+        "../sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+        "../sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "../sources/ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
+        "../sources/knoy_roof_pv_lidar_ortho_calibrated.jpg"
+      ],
+      "views": [
+        "../r04/exterior/n.jpg",
+        "../r04/exterior/ne.jpg",
+        "../r04/exterior/nw.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Principal views are coherent after the west repairs and south schedule revisions. Direct current photography remains incomplete for several north/northeast elevations, and nearby context limits verification of the west approach."
+        }
+      ]
+    }
+  },
+  "evidence": [
+    "reopen.json",
+    "render_meta.json",
+    "studio_camera_probe.json",
+    "studio_entry.json",
+    "compare_to_r04.json",
+    "../r05/labs/render_meta.json",
+    "../sources/"
+  ],
+  "reviewed_views": {
+    "independent": [
+      "verify_346_partition_overlap.jpg",
+      "verify_lab346.jpg"
+    ],
+    "verified_unchanged_r03_details": [
+      "../r03/details/match_p38.jpg",
+      "../r03/details/match_featured.jpg",
+      "../r03/details/close_letters.jpg",
+      "../r03/details/close_west_entrance.jpg",
+      "../r03/details/close_south.jpg",
+      "../r03/details/close_r3_strip.jpg"
+    ],
+    "verified_unchanged_r04_exterior": [
+      "../r04/exterior/n.jpg",
+      "../r04/exterior/e.jpg",
+      "../r04/exterior/s.jpg",
+      "../r04/exterior/w.jpg",
+      "../r04/exterior/ne.jpg",
+      "../r04/exterior/nw.jpg",
+      "../r04/exterior/se.jpg",
+      "../r04/exterior/sw.jpg",
+      "../r04/exterior/top.jpg"
+    ],
+    "verified_unchanged_r04_lab_details": [
+      "../r04/labs/inspect_lab_106.jpg",
+      "../r04/labs/inspect_lab_114.jpg",
+      "../r04/labs/inspect_corridor.jpg"
+    ],
+    "current_stage_builder": [
+      "../r05/labs/inspect_lab_346.jpg"
+    ]
+  },
+  "interior_criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "evidence": [
+        "../sources/p24_liu_cores_and_labs_calibrated.jpg",
+        "../sources/gateway2018_p24_vector_gis_overlay.jpg"
+      ],
+      "views": [
+        "../review_r04/verify_stairB.jpg",
+        "reopen.json",
+        "studio_entry.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.03,
+          "reason": "Stair B has visible risers, rails and support now. Some end finishes and upper connections are still insufficiently documented."
+        },
+        {
+          "points": 0.09,
+          "reason": "The 4.47 m occupied story rhythm remains consistent; the L5 continuation and service-level fit are approximate."
+        }
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "evidence": [
+        "../sources/p24_liu_cores_and_labs_calibrated.jpg",
+        "../sources/polytechnic_knoy_interior_labs_sheet.jpg"
+      ],
+      "views": [
+        "verify_lab346.jpg",
+        "verify_346_partition_overlap.jpg",
+        "studio_camera_probe.json",
+        "studio_entry.json",
+        "../r04/labs/inspect_lab_114.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.16,
+          "reason": "Upper rooms and diagonal lab boundaries generally track the plan, with incomplete room-specific layouts and furnishings. Both r02 stray Lab 114 doors are removed."
+        }
+      ]
+    },
+    "signature_spaces": {
+      "max": 2.0,
+      "evidence": [
+        "../sources/polytechnic_knoy_interior_labs_sheet.jpg",
+        "../sources/psd4198_knoy_hallway_2009.jpg"
+      ],
+      "views": [
+        "../r04/labs/inspect_lab_106.jpg",
+        "../r04/labs/inspect_lab_114.jpg",
+        "verify_lab346.jpg",
+        "../review_r03/verify_lobby.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "The source-specific blue mechanical test rigs and tall power trainer stands are recognizable, with fixtures, plumbing and equipment scale still simplified."
+        },
+        {
+          "points": 0.03,
+          "reason": "The unobstructed cyclorama has green cove, monitor cart and suspended lights. The photographed ceiling equipment grid, tripods and larger documented fit-out still need corroboration and refinement."
+        },
+        {
+          "points": 0.09,
+          "reason": "Lobby furniture and interior masonry texture remain simpler than the real room."
+        }
+      ]
+    },
+    "materials_ceilings_and_lighting": {
+      "max": 2.0,
+      "evidence": [
+        "../sources/polytechnic_knoy_interior_labs_sheet.jpg",
+        "../sources/psd4198_knoy_hallway_2009.jpg"
+      ],
+      "views": [
+        "../review_r04/verify_stairB.jpg",
+        "../r04/labs/inspect_corridor.jpg",
+        "verify_lab346.jpg",
+        "../r04/labs/inspect_lab_106.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "The clear studio no longer shows bright lamp spill on the removed internal partition. Stair and corridor exposures are unchanged from r04, with remaining hotspots and dark transitions."
+        },
+        {
+          "points": 0.12,
+          "reason": "Paler surfaces and more homogeneous ACT, equipment and hardware details reduce fidelity to the lab and corridor photos."
+        }
+      ]
+    }
+  },
+  "findings": [
+    "The residual partition no longer interrupts the studio. All 288 sampled interior rays avoided partition geometry, and both independent views show the unobstructed green stage.",
+    "The studio north doorway and threshold are continuous in the sampled area. Finish the photographed ceiling rig and room-specific equipment where evidence supports them.",
+    "Exterior source gaps and unchanged approach, masonry, glazing and hardware discrepancies keep the building below the requested fidelity."
+  ],
+  "uncertainties": [
+    "The west retaining wall and courtyard archaeology are era-dependent.",
+    "Current close north/northeast images are incomplete.",
+    "Some historical interior photographs have incomplete orientation or room coverage.",
+    "The complete current studio, upper-level interior and Stair B finish profiles are not documented in public photography."
+  ],
+  "gates": {
+    "identity": {
+      "passed": true,
+      "findings": "Recognizable Knoy Hall shape and exterior architecture."
+    },
+    "collection": {
+      "passed": true,
+      "findings": "Expected scene and collection, identity root, 215 objects and 197 meshes."
+    },
+    "portability": {
+      "passed": true,
+      "findings": "No linked libraries, external image files or unassigned material slots for meshes with faces."
+    },
+    "reopen": {
+      "passed": true,
+      "findings": "Exact final SHA reopened in Blender 5.3.0."
+    },
+    "no_footprint_regression": {
+      "passed": true,
+      "findings": "All 30 footprint wire vertices match base. Exterior geometry and materials match r04; only the interior L3 partition mesh changed."
+    },
+    "reference_coverage": {
+      "passed": false,
+      "findings": "Current N and NE close external sources and several room-specific interiors are incomplete."
+    },
+    "no_unresolved_material_discrepancy": {
+      "passed": false,
+      "findings": "Room 346 partition defect resolved. Photographed exterior approach and interior equipment and finish discrepancies remain."
+    }
+  }
+}
