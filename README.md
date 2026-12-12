@@ -27,7 +27,7 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 + reassigned even ranks 78–130), **Tobin Mac** (48: even ranks 132–230 excluding unavailable 180/210, **building upgrades only**), and **Rossen** (41: even ranks 2–76, unavailable 180/210, plus Rank 232 Felix Haas Hall). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-10 — **176 / 232 buildings verified 10/10 (56 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-11 — **176 / 232 buildings verified 10/10 (56 remaining).** Tobin: **128 / 143** (15 remaining, incl. user-handled R1 WALC). Tobin Mac: **44 / 48** (4 remaining). Rossen: **4 / 41** (37 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | **[10.0/10 (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/) |
 | 14 | [Forney Hall of Chemical Engineering](modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | **[10.0/10 (r05)](audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/) |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
-| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.18/10 ext · 8.88/10 int (r05)](audit/stewart_center/second_pass/review_r05/result.json) |
+| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.18/10 ext · 8.91/10 int (r06)](audit/stewart_center/second_pass/review_r06/result.json) |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [8.97/10 ext · 8.42/10 int (r12)](audit/neil_armstrong_hall/second_pass/review_r12/result.json) |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | **[10.0/10 (r06)](audit/stone_hall_ston_d3f479a/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/stone_hall_ston_d3f479a/) |
@@ -91,11 +91,11 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/pi_kappa_phi_50e4645.blend) | Tobin | **[10.0/10 (r03)](audit/pi_kappa_phi_50e4645/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/pi_kappa_phi_50e4645/) |
 | 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | [7.83/10 ext · 6.26/10 int (r04)](audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/review_r04/result.json) |
 | 51 | [Delta Tau Delta](modular/buildings/delta_tau_delta_e06b0b5.blend) | Tobin | **[10.0/10 (r07)](audit/delta_tau_delta_e06b0b5/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/delta_tau_delta_e06b0b5/) |
-| 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | In progress |
+| 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | [9.26/10 ext · 7.99/10 int (r04)](audit/massing_university_church_84b2a1b/second_pass/review_r04/result.json) |
 | 53 | [Shoemaker Cooperative](modular/buildings/shoemaker_cooperative_2159ea4.blend) | Tobin | **[10.0/10 (r02)](audit/shoemaker_cooperative_2159ea4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/shoemaker_cooperative_2159ea4/) |
 | 54 | [Zeta Tau Alpha](modular/buildings/zeta_tau_alpha.blend) | Rossen | Remaining |
 | 55 | [Phi Delta Theta](modular/buildings/phi_delta_theta_258cddd.blend) | Tobin | **[10.0/10 (r02)](audit/phi_delta_theta_258cddd/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/phi_delta_theta_258cddd/) |
-| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [8.81/10 ext · 7.63/10 int (r03)](audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r03/result.json) |
+| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | [8.81/10 ext · 7.74/10 int (r04)](audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/review_r04/result.json) |
 | 57 | [Delta Sigma Phi](modular/buildings/house_860826641_2c90f97.blend) | Tobin | **[10.0/10 (r02)](audit/house_860826641_2c90f97/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_860826641_2c90f97/) |
 | 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | Remaining |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/lilly_hall_e7fc13e.blend) | Tobin | **[10.0/10 (r02)](audit/lilly_hall_e7fc13e/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lilly_hall_e7fc13e/) |
@@ -284,7 +284,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-10 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
+**Last updated:** 2026-12-11 — **81 / 232 building positions verified in `purdue_campus_master.blend` (151 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
