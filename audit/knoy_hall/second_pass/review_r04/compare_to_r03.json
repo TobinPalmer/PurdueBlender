@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "7e1c9d68590a087f4db8deb7fff8097933af243843823279ce39b5ba10010473",
+  "baseline_sha256": "b003087ec7dd04dddf2668775c0585bda5b135d784375cdc01080a98ac4d1291",
+  "different_objects": [
+    "KNOY2_Ceiling_Troffers_L3",
+    "KNOY3_InteriorPanel.011",
+    "KNOY3_InteriorPanel.012",
+    "KNOY3_InteriorPanel.013",
+    "KNOY3_InteriorPanel.014",
+    "KNOY3_InteriorPanel.015",
+    "KNOY3_InteriorPanel.016",
+    "KNOY4_346_MonitorCart",
+    "KNOY_L3_TypicalPlan_Door_06",
+    "KNOY_L3_TypicalPlan_InteriorPartitions"
+  ],
+  "different_materials": []
+}

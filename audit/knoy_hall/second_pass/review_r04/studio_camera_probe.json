@@ -1,0 +1,2519 @@
+{
+  "asset_sha256": "7e1c9d68590a087f4db8deb7fff8097933af243843823279ce39b5ba10010473",
+  "studio_object_bounds_m": [
+    [
+      -2.6500000953674316,
+      3.1500000953674316
+    ],
+    [
+      -19.899999618530273,
+      -14.899999618530273
+    ],
+    [
+      9.390000343322754,
+      12.329999923706055
+    ]
+  ],
+  "sampled": [
+    {
+      "position": [
+        -2.200000047683716,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.589
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.113
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.538
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.032
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.467
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.781
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.497
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.863
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.069
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.972
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.287
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.392
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.552
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.82
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.812
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.942
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.185
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.107
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.235
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.463
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.334
+        ]
+      ]
+    },
+    {
+      "position": [
+        -2.200000047683716,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.726
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.931
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.721
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.437
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.806
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.141
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.915
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.208
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.409
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.402
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.642
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.721
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.893
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.096
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.061
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.486
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.656
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.497
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.882
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.036
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.799
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.18
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.323
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.029
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.75,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.677
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.805
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.42
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.407
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.612
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.84
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.892
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.051
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.128
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.384
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.512
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.454
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.878
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.985
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.804
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.473
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.563
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.245
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.871
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.951
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.547
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.169
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.244
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.776
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.399999976158142,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.667
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.735
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.163
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.475
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.461
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.503
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.944
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.933
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.807
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.425
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.416
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.139
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.912
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.905
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.487
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.502
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.496
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.917
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.896
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.891
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.207
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.193
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.188
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.427
+        ]
+      ]
+    },
+    {
+      "position": [
+        -1.0,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.688
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.684
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.795
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          1.689
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.41
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.047
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.112
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.894
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.326
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          2.563
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.385
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.614
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.028
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.879
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.906
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.599
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.474
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.255
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          3.984
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.872
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.487
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.275
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.17
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.659
+        ]
+      ]
+    },
+    {
+      "position": [
+        -0.5,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY3_346_Cyclorama",
+          4.762
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.668
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.943
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.039
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.07
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.652
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.059
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.116
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.826
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.085
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.175
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.979
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.116
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.245
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.104
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.161
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.345
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.212
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.194
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.419
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.254
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.222
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.48
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.268
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.0,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.272
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.588
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.253
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.6
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.759
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.448
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.682
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.928
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.923
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.778
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.116
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.408
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          0.886
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.315
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.898
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.025
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.566
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.49
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.124
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.739
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.886
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.2
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.871
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.184
+        ]
+      ]
+    },
+    {
+      "position": [
+        0.6000000238418579,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.332
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.096
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.68
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.133
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.285
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.637
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.243
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.487
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.07
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.373
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.717
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.528
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.52
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.966
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.999
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.714
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.283
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.574
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.851
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.502
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.962
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.957
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.67
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.254
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.100000023841858,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.14
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.954
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.743
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.541
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.672
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          1.87
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.658
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.874
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.26
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.801
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.11
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.686
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          1.963
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.371
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.134
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.179
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.707
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.689
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.332
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.941
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.065
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.452
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.121
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.351
+        ]
+      ]
+    },
+    {
+      "position": [
+        1.5,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.659
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.427
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.83
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.04
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.146
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.225
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.16
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.338
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.564
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.307
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.568
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.948
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.477
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.827
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.362
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.706
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.167
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.884
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.87
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.406
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.244
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.999
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.592
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.518
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.0,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.223
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.909
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.982
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.535
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.62
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.626
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.652
+        ],
+        [
+          "KNOY4_346_MonitorCart",
+          0.701
+        ],
+        [
+          "KNOY4_346_MonitorCart",
+          0.568
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.798
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.017
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.265
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.969
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.266
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.643
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.201
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.598
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.131
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.196
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.224
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.279
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.502
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.212
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.194
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.5,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.733
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.338
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          5.177
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -18.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.88
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          2.954
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          2.923
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -18.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY4_346_MonitorCart",
+          0.906
+        ],
+        [
+          "KNOY4_346_MonitorCart",
+          0.759
+        ],
+        [
+          "KNOY4_346_MonitorCart",
+          0.621
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -17.5,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.138
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.331
+        ],
+        [
+          "KNOY4_346_MonitorCart",
+          1.285
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -17.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.307
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.571
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          3.866
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -16.399999618530273,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.538
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          3.895
+        ],
+        [
+          "KNOY3_346_Cyclorama",
+          4.329
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -16.0,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.554
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.497
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.447
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -15.699999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.245
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.221
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.201
+        ]
+      ]
+    },
+    {
+      "position": [
+        2.8499999046325684,
+        -15.199999809265137,
+        11.050000190734863
+      ],
+      "target": [
+        -0.6000000238418579,
+        -19.8700008392334,
+        10.649999618530273
+      ],
+      "hits": [
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.073
+        ],
+        [
+          "KNOY_L3_TypicalPlan_InteriorPartitions",
+          4.624
+        ],
+        [
+          "KNOY_Structural_Columns_And_Core",
+          0.769
+        ]
+      ]
+    }
+  ],
+  "original_camera": [
+    "KNOY3_346_Cyclorama",
+    3.49
+  ]
+}
