@@ -1,0 +1,12 @@
+{
+  "source_sha256": "47869e33eeb142ebd6085cc45397634ba6acce8ef3824766e379cb58b9ed1304",
+  "asset_sha256": "9dbd269c104a044022b2f11a0243b93829e7c48a0483e736906a7d2258121049",
+  "open_edges_before": [
+    6,
+    3
+  ],
+  "nonmanifold_edges_after": {
+    "Broad long-ridge dark roof": 0,
+    "University Street white siding gable end": 0
+  }
+}
