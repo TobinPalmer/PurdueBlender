@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "936a81ef714e4bf24e5eb2f85dcae6e2e4b4da61cb9e7d3617bd7494bfd7c2ac",
+  "baseline_sha256": "2bbfb6f826ffec17d876d42d813537371b4b4954dfa79d80065bc54ab221d346",
+  "different_objects": [
+    "POTR_SP_Ext_Entrance_Rails",
+    "POTR_SP_Ext_South_Terrace_Ramp"
+  ],
+  "different_materials": []
+}
