@@ -1,0 +1,5 @@
+# Extract from r06 independent review
+
+Read directly from `origin/master:audit/lambertus_hall/second_pass/review_r06/review.md`. The review reported r06 SHA-256 `3670518ac2beec4b62dda4c8a6470a1eeb6434546e175333677ebc90a606fe30`, exterior 9.38 (openings 2.83/3, signature 2.37/2.5, proportions 1.91/2, materials 1.37/1.5, consistency 0.90/1) and interior 9.14 (floor levels and slabs 2.90/3, layout follows evidence 2.82/3, signature spaces 1.71/2, materials, ceilings and lighting 1.71/2).
+
+The prior reviewer found the portal roof darker and the return heavier than the webcam, and west glazing less reflective than daylight photos; comprehensive current east outdoor photography remained missing. Interior outstanding findings included commons passage level change, upper room fit-outs, high-bay deck and service density, alcove glazing weight, and teaching lab fixtures and daylight. These are prior findings, not independent verification of r07. Current r07 scores use the same criterion weights but are provisional given the current review's narrower coverage; they are not directly comparable as a measured change.

@@ -1,0 +1,496 @@
+{
+  "version": "5.3.0",
+  "filepath": "modular/buildings/lambertus_hall.blend",
+  "scene": "Building_lambertus_hall",
+  "collections": [
+    "Asset_lambertus_hall"
+  ],
+  "libraries": [],
+  "external_images": [],
+  "objects": [
+    {
+      "name": "Exterior | curtain wall and window glass",
+      "materials": [
+        "LMBS exterior glass",
+        "LMBS north neutral reflective glass"
+      ],
+      "raw": [
+        [
+          -3.9097,
+          -33.6508,
+          0.0
+        ],
+        [
+          21.7587,
+          35.2565,
+          19.6
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.9097,
+          -33.6508,
+          0.0
+        ],
+        [
+          21.7587,
+          35.2565,
+          19.6
+        ]
+      ],
+      "vertices": 396
+    },
+    {
+      "name": "Exterior | northwest silver entrance surround",
+      "materials": [
+        "LMBS satin silver entrance rainscreen",
+        "LMBS metal sill, aluminium",
+        "LMBS frames and fins, dark bronze",
+        "LMBS canopy and door frames, dark metal"
+      ],
+      "raw": [
+        [
+          -2.33,
+          35.02,
+          0.0
+        ],
+        [
+          8.395,
+          35.734,
+          8.9
+        ]
+      ],
+      "evaluated": [
+        [
+          -2.33,
+          35.02,
+          0.0
+        ],
+        [
+          8.395,
+          35.734,
+          8.9
+        ]
+      ],
+      "vertices": 192
+    },
+    {
+      "name": "High-bay | crane columns",
+      "materials": [
+        "LMBS int structural steel, grey"
+      ],
+      "raw": [
+        [
+          -2.175,
+          -27.175,
+          0.0
+        ],
+        [
+          10.775,
+          25.775,
+          8.05
+        ]
+      ],
+      "evaluated": [
+        [
+          -2.175,
+          -27.175,
+          0.0
+        ],
+        [
+          10.775,
+          25.775,
+          8.05
+        ]
+      ],
+      "vertices": 160
+    },
+    {
+      "name": "High-bay | exposed deck ribs",
+      "materials": [
+        "LMBS int structural steel, grey"
+      ],
+      "raw": [
+        [
+          -3.08,
+          -27.222,
+          7.89
+        ],
+        [
+          10.4,
+          25.8,
+          8.04
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.08,
+          -27.222,
+          7.89
+        ],
+        [
+          10.4,
+          25.8,
+          8.04
+        ]
+      ],
+      "vertices": 760
+    },
+    {
+      "name": "High-bay | exposed roof beams",
+      "materials": [
+        "LMBS int structural steel, grey"
+      ],
+      "raw": [
+        [
+          -3.1,
+          -27.09,
+          7.75
+        ],
+        [
+          10.42,
+          25.69,
+          8.05
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.1,
+          -27.09,
+          7.75
+        ],
+        [
+          10.42,
+          25.69,
+          8.05
+        ]
+      ],
+      "vertices": 240
+    },
+    {
+      "name": "High-bay | hanging crane trolley",
+      "materials": [
+        "LMBS int crane and safety yellow",
+        "LMBS int dark metal (legs, frames)"
+      ],
+      "raw": [
+        [
+          3.4,
+          1.55,
+          3.98
+        ],
+        [
+          4.4,
+          2.45,
+          7.35
+        ]
+      ],
+      "evaluated": [
+        [
+          3.4,
+          1.55,
+          3.98
+        ],
+        [
+          4.4,
+          2.45,
+          7.35
+        ]
+      ],
+      "vertices": 48
+    },
+    {
+      "name": "High-bay | overhead crane runway beam",
+      "materials": [
+        "LMBS int crane and safety yellow"
+      ],
+      "raw": [
+        [
+          -2.17,
+          -27.3,
+          6.85
+        ],
+        [
+          10.77,
+          25.9,
+          7.3
+        ]
+      ],
+      "evaluated": [
+        [
+          -2.17,
+          -27.3,
+          6.85
+        ],
+        [
+          10.77,
+          25.9,
+          7.3
+        ]
+      ],
+      "vertices": 16
+    },
+    {
+      "name": "High-bay | round high-bay pendants",
+      "materials": [
+        "LMBS int dark metal (legs, frames)",
+        "LMBS int machine casing, grey-white",
+        "LMBS int round high-bay LED lens"
+      ],
+      "raw": [
+        [
+          0.36,
+          -24.24,
+          7.795
+        ],
+        [
+          8.14,
+          23.04,
+          8.05
+        ]
+      ],
+      "evaluated": [
+        [
+          0.36,
+          -24.24,
+          7.795
+        ],
+        [
+          8.14,
+          23.04,
+          8.05
+        ]
+      ],
+      "vertices": 2484
+    },
+    {
+      "name": "High-bay | spiral duct and pipes",
+      "materials": [
+        "LMBS int spiral duct, galvanised",
+        "LMBS int structural steel, grey",
+        "LMBS int white guard rail"
+      ],
+      "raw": [
+        [
+          8.7,
+          -27.3,
+          6.47
+        ],
+        [
+          10.425,
+          25.9,
+          7.17
+        ]
+      ],
+      "evaluated": [
+        [
+          8.7,
+          -27.3,
+          6.47
+        ],
+        [
+          10.425,
+          25.9,
+          7.17
+        ]
+      ],
+      "vertices": 1416
+    },
+    {
+      "name": "High-bay | yellow overhead bridge crane",
+      "materials": [
+        "LMBS int crane and safety yellow",
+        "LMBS int dark metal (legs, frames)"
+      ],
+      "raw": [
+        [
+          -2.3,
+          0.9,
+          7.3
+        ],
+        [
+          10.8,
+          3.1,
+          7.72
+        ]
+      ],
+      "evaluated": [
+        [
+          -2.3,
+          0.9,
+          7.3
+        ],
+        [
+          10.8,
+          3.1,
+          7.72
+        ]
+      ],
+      "vertices": 32
+    },
+    {
+      "name": "Interior | high-bay east partition",
+      "materials": [
+        "LMBS interior glass",
+        "LMBS int partition mullions, clear anodised",
+        "LMBS int light wood (slats, panels)"
+      ],
+      "raw": [
+        [
+          13.75,
+          -27.6,
+          0.0
+        ],
+        [
+          13.85,
+          26.45,
+          4.05
+        ]
+      ],
+      "evaluated": [
+        [
+          13.75,
+          -27.6,
+          0.0
+        ],
+        [
+          13.85,
+          26.45,
+          4.05
+        ]
+      ],
+      "vertices": 488
+    },
+    {
+      "name": "Interior | high-bay north partition",
+      "materials": [
+        "LMBS int painted wall, white",
+        "LMBS int white guard rail",
+        "LMBS interior glass",
+        "LMBS frames and fins, dark bronze"
+      ],
+      "raw": [
+        [
+          -3.8282,
+          26.34,
+          0.0
+        ],
+        [
+          8.07,
+          26.56,
+          8.05
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.8282,
+          26.34,
+          0.0
+        ],
+        [
+          8.07,
+          26.56,
+          8.05
+        ]
+      ],
+      "vertices": 108
+    },
+    {
+      "name": "Interior | high-bay south partition",
+      "materials": [
+        "LMBS interior glass",
+        "LMBS int partition mullions, clear anodised",
+        "LMBS int light wood (slats, panels)"
+      ],
+      "raw": [
+        [
+          -3.616,
+          -27.65,
+          0.0
+        ],
+        [
+          13.8,
+          -27.55,
+          8.05
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.616,
+          -27.65,
+          0.0
+        ],
+        [
+          13.8,
+          -27.55,
+          8.05
+        ]
+      ],
+      "vertices": 276
+    },
+    {
+      "name": "Roof | main roof deck",
+      "materials": [
+        "LMBS roof membrane, dark grey",
+        "LMBS int exposed ceiling, light grey"
+      ],
+      "raw": [
+        [
+          -3.8494,
+          -33.6751,
+          19.95
+        ],
+        [
+          21.5005,
+          32.4008,
+          20.3
+        ]
+      ],
+      "evaluated": [
+        [
+          -3.8494,
+          -33.6751,
+          19.95
+        ],
+        [
+          21.5005,
+          32.4008,
+          20.3
+        ]
+      ],
+      "vertices": 44
+    },
+    {
+      "name": "Roof | NW projection roof",
+      "materials": [
+        "LMBS satin silver entrance rainscreen",
+        "LMBS int exposed ceiling, light grey"
+      ],
+      "raw": [
+        [
+          -2.05,
+          32.81,
+          7.95
+        ],
+        [
+          8.12,
+          35.09,
+          8.3
+        ]
+      ],
+      "evaluated": [
+        [
+          -2.05,
+          32.81,
+          7.95
+        ],
+        [
+          8.12,
+          35.09,
+          8.3
+        ]
+      ],
+      "vertices": 16
+    }
+  ]
+}

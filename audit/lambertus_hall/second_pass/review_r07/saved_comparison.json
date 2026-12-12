@@ -1,0 +1,23 @@
+{
+  "blender": "5.3.0",
+  "r06_sha256": "3670518ac2beec4b62dda4c8a6470a1eeb6434546e175333677ebc90a606fe30",
+  "r07_sha256": "8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6",
+  "added_meshes": [
+    "High-bay | exposed deck ribs"
+  ],
+  "removed_meshes": [],
+  "changed_raw_mesh_geometry": [
+    "Exterior | northwest silver entrance surround"
+  ],
+  "changed_evaluated_mesh_geometry": [
+    "Exterior | northwest silver entrance surround"
+  ],
+  "changed_material_slots": [
+    "Roof | NW projection roof"
+  ],
+  "deck_surface_overlap_pairs": {
+    "High-bay | exposed roof beams": 516,
+    "High-bay | round high-bay pendants": 234
+  },
+  "limits": "Mesh signatures use world-space vertices rounded to six decimals and polygon indices. Material values, shader nodes and lighting are outside the comparison. Surface contacts indicate intersecting faces among tested objects. They do not establish design intent or exclude complete containment."
+}

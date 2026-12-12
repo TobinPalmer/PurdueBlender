@@ -1,0 +1,158 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r07",
+  "asset_path": "modular/buildings/lambertus_hall.blend",
+  "asset_sha256": "8ca98ad1bf8d2ee2c8aa38497a43d2869b921c6b20f61d00485a099fbe47e1c6",
+  "reviewer": "independent review sub-agent",
+  "reviewed_at": "2026-12-12T05:22:01.027741+00:00",
+  "max_score": "10.0",
+  "exterior": {
+    "score": "8.75",
+    "criteria": [
+      {
+        "name": "Openings",
+        "maximum": "3.0",
+        "awarded": "2.65",
+        "citations": [
+          "east.jpg",
+          "north.jpg",
+          "west.jpg"
+        ],
+        "deductions": "East current outdoor coverage incomplete; other elevations require complete source-matched recheck."
+      },
+      {
+        "name": "Signature architecture",
+        "maximum": "2.5",
+        "awarded": "2.20",
+        "citations": [
+          "north.jpg"
+        ],
+        "deductions": "Portal roof remains dark and return depth/shape differs from webcam."
+      },
+      {
+        "name": "Proportions and silhouette",
+        "maximum": "2.0",
+        "awarded": "1.85",
+        "citations": [
+          "north.jpg",
+          "west.jpg"
+        ],
+        "deductions": "Full roof and other elevations not independently verified."
+      },
+      {
+        "name": "Materials and depth",
+        "maximum": "1.5",
+        "awarded": "1.25",
+        "citations": [
+          "north.jpg",
+          "west.jpg",
+          "east.jpg"
+        ],
+        "deductions": "Glass is changed globally; roof appears dark; neutral illumination cannot reproduce surrounding reflections."
+      },
+      {
+        "name": "Whole-building consistency",
+        "maximum": "1.0",
+        "awarded": "0.80",
+        "citations": [
+          "north.jpg",
+          "west.jpg",
+          "east.jpg"
+        ],
+        "deductions": "South and complete obliques not reviewed from exact revision."
+      }
+    ]
+  },
+  "interior": {
+    "score": "8.05",
+    "criteria": [
+      {
+        "name": "Floor levels and slabs",
+        "maximum": "3.0",
+        "awarded": "2.70",
+        "citations": [
+          "r06_review_reference.md",
+          "interior.jpg"
+        ],
+        "deductions": "Prior review identified commons level change; current floor views not independently checked."
+      },
+      {
+        "name": "Layout follows evidence",
+        "maximum": "3.0",
+        "awarded": "2.35",
+        "citations": [
+          "r06_review_reference.md",
+          "interior.jpg"
+        ],
+        "deductions": "Unseen rooms, alcove and teaching lab require source-supported matching."
+      },
+      {
+        "name": "Signature spaces",
+        "maximum": "2.0",
+        "awarded": "1.55",
+        "citations": [
+          "interior.jpg",
+          "inspection.json"
+        ],
+        "deductions": "Estimated regular deck grid; source does not establish sections, spacing or all intersections."
+      },
+      {
+        "name": "Materials, ceilings and lighting",
+        "maximum": "2.0",
+        "awarded": "1.45",
+        "citations": [
+          "interior.jpg"
+        ],
+        "deductions": "Fixtures and equipment simplified; source and render lighting differ; room reference coverage incomplete."
+      }
+    ]
+  },
+  "score_status": "provisional: incomplete evidence; current room and floor views not comprehensively inspected",
+  "acceptance_threshold": "10.0",
+  "threshold_approval": null,
+  "accepted": false,
+  "reviewed_views": [
+    "north webcam pose",
+    "west",
+    "east",
+    "high-bay cross",
+    "east alcove supplied render"
+  ],
+  "evidence": [
+    "north.jpg",
+    "west.jpg",
+    "east.jpg",
+    "interior.jpg",
+    "inspection.json",
+    "r06_review_reference.md"
+  ],
+  "findings": [
+    "Portal roof appears dark and entrance returns still too broad/deep.",
+    "Deck members overlap roof beams and fixture bounding volumes; exact collision and design need checking.",
+    "Shared glass change visible east and west; north uses a separate material on part of glazing."
+  ],
+  "uncertainties": [
+    "Frozen r06 asset not obtained; cannot compare actual raw/evaluated geometry across revisions.",
+    "High-bay before supplied is r04, not r06.",
+    "East outdoor photographs and room coverage incomplete.",
+    "Controlled render differs in lighting and reflection environment; before/after not a measurement."
+  ],
+  "gates": {
+    "candidate_hash": "pass",
+    "saved_file_reopen_blender_5_3": "pass",
+    "expected_collection": "pass",
+    "portable_dependencies": "pass for libraries and unpacked FILE images",
+    "correct_identity": "provisional pass",
+    "reference_coverage": "fail",
+    "no_material_exterior_discrepancies": "fail",
+    "interior_reference_coverage": "fail",
+    "no_material_interior_discrepancies": "fail",
+    "raw_evaluated_comparison_to_frozen_r06": "not verified",
+    "footprint_orientation_scale_regression": "not verified; master and alignment not inspected",
+    "master_integration": "not checked"
+  },
+  "review_scope": "Partial independent review; visual scores are provisional and are not acceptance.",
+  "score": "8.75",
+  "exterior_score": "8.75",
+  "interior_score": "8.05"
+}
