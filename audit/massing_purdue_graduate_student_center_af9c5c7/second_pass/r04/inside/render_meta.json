@@ -1,0 +1,54 @@
+{
+  "sha256": "e0390b53083f491005a41c60758b29ff76d6dc31335aa6a37daf1943782807d1",
+  "blender": "5.3.0",
+  "views": {
+    "study_area": {
+      "eye": [
+        -5.9,
+        7.1,
+        -1.8
+      ],
+      "target": [
+        -3.55,
+        0.35,
+        -1.95
+      ],
+      "lens": 20,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "study_exit": {
+      "eye": [
+        -4.15,
+        3.65,
+        -1.8
+      ],
+      "target": [
+        -1.95,
+        6.8,
+        -1.88
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    },
+    "stair": {
+      "eye": [
+        -0.88,
+        2.25,
+        1.52
+      ],
+      "target": [
+        -0.89,
+        7.42,
+        -2.7
+      ],
+      "lens": 19,
+      "ortho": null,
+      "diagnostic_fill": false,
+      "cutaway": false
+    }
+  }
+}

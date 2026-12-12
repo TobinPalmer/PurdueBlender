@@ -1,0 +1,11 @@
+{
+  "base_sha256": "d77f90a9a807fa37bd0232d9c74539d07a068e23449f129a5b9ed031bec388ac",
+  "asset_sha256": "e0390b53083f491005a41c60758b29ff76d6dc31335aa6a37daf1943782807d1",
+  "study_room_dimensions_m": [
+    4.48,
+    9.75
+  ],
+  "floor_z_m": -3.4,
+  "stair_treads": 20,
+  "datum_is_estimate": true
+}
