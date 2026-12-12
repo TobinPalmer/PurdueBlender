@@ -1,0 +1,531 @@
+{
+  "revision": "r04",
+  "baseline_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
+  "removed": [
+    "HIKS_Atrium_Bronze_Guardrails",
+    "HIKS_Central_Spiral_Staircase",
+    "HIKS_SP_Berm_Cheek_Walls",
+    "HIKS_SP_Berm_Hip_Bands",
+    "HIKS_SP_Berm_Hip_Stones",
+    "HIKS_SP_Berm_Pavers",
+    "HIKS_SP_Berm_Toe_Curbs",
+    "HIKS_SP_Brick_Details",
+    "HIKS_SP_Brick_Walls",
+    "HIKS_SP_Lobby_Backing_Core",
+    "HIKS_SP_Lobby_Bulkheads",
+    "HIKS_SP_Lobby_Ceiling",
+    "HIKS_SP_Lobby_Floor",
+    "HIKS_SP_Recess_Fascia_Soffit",
+    "HIKS_SP_Storefront_Frames",
+    "HIKS_SP_Storefront_Glass",
+    "HIKS_R2_Bistro_Table_Top.004",
+    "HIKS_R2_Bistro_Table_Pedestal.004",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.012",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.013",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.014",
+    "HIKS_R2_Bistro_Table_Top.005",
+    "HIKS_R2_Bistro_Table_Pedestal.005",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.015",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.016",
+    "HIKS_R2_Bistro_Table_Tripod_Foot.017"
+  ],
+  "created": [
+    {
+      "name": "HIKS_SP_Brick_Walls",
+      "verts": 560,
+      "faces": 140,
+      "materials": [
+        "HIKS_SP_Brick_Wall",
+        "HIKS_SP_Interior_Plaster",
+        "HIKS_SP_Brick_Berm_Pavers"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Storefront_Frames",
+      "verts": 1988,
+      "faces": 497,
+      "materials": [
+        "HIKS_SP_Dark_Bronze_Metal",
+        "HIKS_SP_Brick_Wall",
+        "HIKS_SP_Brick_Soldier_Course"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Storefront_Glass",
+      "verts": 80,
+      "faces": 20,
+      "materials": [
+        "HIKS_SP_Storefront_Glass",
+        "HIKS_SP_Slot_Glass"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Recess_Soffits",
+      "verts": 16,
+      "faces": 4,
+      "materials": [
+        "HIKS_SP_Soffit_Panel"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Berm_Pavers",
+      "verts": 32,
+      "faces": 8,
+      "materials": [
+        "HIKS_SP_Brick_Berm_Pavers"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Berm_Hip_Bands",
+      "verts": 32,
+      "faces": 8,
+      "materials": [
+        "HIKS_SP_Brick_Hip_Band"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Berm_Toe_Curbs",
+      "verts": 96,
+      "faces": 24,
+      "materials": [
+        "HIKS_SP_Brick_Curb_Soldier",
+        "HIKS_SP_Brick_Curb_Face"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Berm_Cheek_Walls",
+      "verts": 224,
+      "faces": 56,
+      "materials": [
+        "HIKS_SP_Brick_Wall"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Berm_Hip_Stones",
+      "verts": 88,
+      "faces": 24,
+      "materials": [
+        "HIKS_SP_Limestone"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Brick_Details",
+      "verts": 312,
+      "faces": 78,
+      "materials": [
+        "HIKS_SP_Brick_Soldier_Course",
+        "HIKS_SP_Control_Joint_Sealant"
+      ]
+    },
+    {
+      "name": "HIKS_SP_Lobby_Bulkheads",
+      "verts": 32,
+      "faces": 8,
+      "materials": [
+        "HIKS_SP_Interior_Plaster",
+        "HIKS_SP_Dark_Interior_Backing"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Quarry_Tile",
+      "verts": 51772,
+      "faces": 12943,
+      "materials": [
+        "HIKS_R04_Quarry_Tile_2",
+        "HIKS_R04_Quarry_Tile_1",
+        "HIKS_R04_Quarry_Tile_3",
+        "HIKS_R04_Quarry_Tile_5",
+        "HIKS_R04_Quarry_Tile_4"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Pavilion_Slab",
+      "verts": 144,
+      "faces": 36,
+      "materials": [
+        "HIKS_R04_Quarry_Grout"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Vestibule_Runners",
+      "verts": 216,
+      "faces": 54,
+      "materials": [
+        "HIKS_R04_Cocoa_Runners",
+        "HIKS_R04_Brushed_Aluminium"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Foyer_Stair_Walls",
+      "verts": 864,
+      "faces": 216,
+      "materials": [
+        "HIKS_SP_Interior_Plaster",
+        "HIKS_SP_Dark_Interior_Backing",
+        "HIKS_SP_Brick_Wall"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Vestibule_Inner_Glazing",
+      "verts": 68,
+      "faces": 17,
+      "materials": [
+        "HIKS_R04_Interior_Clear_Glass"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Vestibule_Bronze_Doors",
+      "verts": 1968,
+      "faces": 492,
+      "materials": [
+        "HIKS_R04_Foyer_Bronze",
+        "HIKS_R04_Exit_Box",
+        "HIKS_R04_Brushed_Aluminium",
+        "HIKS_R04_Elevator_Bronze_Panels"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Acoustic_Grid",
+      "verts": 2088,
+      "faces": 522,
+      "materials": [
+        "HIKS_SP_Dark_Interior_Backing",
+        "HIKS_R04_Acoustic_Tiles",
+        "HIKS_R04_Acoustic_Tee_Grid",
+        "HIKS_R04_Taupe_Beams"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Linear_Troffers",
+      "verts": 2256,
+      "faces": 564,
+      "materials": [
+        "HIKS_R04_Acoustic_Tee_Grid",
+        "HIKS_R04_Troffer_Lens"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Four_Switchback_Flights",
+      "verts": 3024,
+      "faces": 756,
+      "materials": [
+        "HIKS_R04_Brown_Composition_Treads",
+        "HIKS_R04_Stair_Nosings",
+        "HIKS_R04_Foyer_Bronze",
+        "HIKS_R04_Quarry_Tile_2"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Oak_Bronze_Guards",
+      "verts": 12528,
+      "faces": 3132,
+      "materials": [
+        "HIKS_R04_Foyer_Bronze",
+        "HIKS_R04_Oak"
+      ]
+    },
+    {
+      "name": "HIKS_R04_Foyer_Urns",
+      "verts": 1344,
+      "faces": 296,
+      "materials": [
+        "HIKS_R04_Foyer_Bronze",
+        "HIKS_R04_Brushed_Aluminium",
+        "HIKS_SP_Dark_Interior_Backing"
+      ]
+    }
+  ],
+  "berms": [
+    {
+      "berm": "EN",
+      "F1": [
+        8.503,
+        6.35
+      ],
+      "F2": [
+        13.13,
+        4.76
+      ],
+      "CI": [
+        15.543,
+        8.47
+      ],
+      "run1": 2.154,
+      "run2": 2.396,
+      "ZCi": 0.2195
+    },
+    {
+      "berm": "ES",
+      "F1": [
+        13.13,
+        -2.42
+      ],
+      "F2": [
+        3.376,
+        -7.55
+      ],
+      "CI": [
+        15.407,
+        -9.654
+      ],
+      "run1": 2.282,
+      "run2": 2.097,
+      "ZCi": 0.2244
+    },
+    {
+      "berm": "WS",
+      "F1": [
+        -3.72,
+        -7.55
+      ],
+      "F2": [
+        -13.08,
+        -2.406
+      ],
+      "CI": [
+        -15.091,
+        -9.786
+      ],
+      "run1": 2.25,
+      "run2": 2.006,
+      "ZCi": 0.228
+    },
+    {
+      "berm": "WN",
+      "F1": [
+        -13.08,
+        4.674
+      ],
+      "F2": [
+        -8.567,
+        6.35
+      ],
+      "CI": [
+        -15.288,
+        8.597
+      ],
+      "run1": 2.196,
+      "run2": 2.272,
+      "ZCi": 0.2218
+    }
+  ],
+  "brick_details": {
+    "soldiers": [
+      [
+        "N",
+        -8.667,
+        8.603,
+        2.5
+      ],
+      [
+        "S",
+        -3.82,
+        3.476,
+        2.5
+      ],
+      [
+        "E",
+        -2.52,
+        4.855,
+        2.5
+      ],
+      [
+        "W",
+        -2.505,
+        4.775,
+        2.5
+      ],
+      [
+        "E",
+        -6.12,
+        -3.46,
+        2.48
+      ],
+      [
+        "W",
+        -5.91,
+        -2.93,
+        2.48
+      ],
+      [
+        "S",
+        -11.29,
+        -5.74,
+        2.48
+      ],
+      [
+        "S",
+        5.46,
+        11.21,
+        2.48
+      ]
+    ],
+    "joints": [
+      [
+        "E",
+        -6.02,
+        2.683
+      ],
+      [
+        "E",
+        -2.72,
+        1.75
+      ],
+      [
+        "E",
+        4.763,
+        1.75
+      ],
+      [
+        "W",
+        -5.81,
+        2.683
+      ],
+      [
+        "W",
+        -2.7,
+        1.75
+      ],
+      [
+        "W",
+        4.683,
+        1.75
+      ],
+      [
+        "S",
+        -11.4,
+        1.75
+      ],
+      [
+        "S",
+        -5.55,
+        1.75
+      ],
+      [
+        "S",
+        -3.95,
+        1.75
+      ],
+      [
+        "S",
+        3.6,
+        1.75
+      ],
+      [
+        "S",
+        5.25,
+        1.75
+      ],
+      [
+        "S",
+        11.35,
+        1.75
+      ],
+      [
+        "N",
+        -8.575,
+        1.75
+      ],
+      [
+        "N",
+        8.511,
+        1.75
+      ]
+    ]
+  },
+  "storefront_layout": {
+    "E": [
+      [
+        "door",
+        -2.42,
+        0.0
+      ],
+      [
+        "bays",
+        0.0,
+        4.755,
+        4,
+        0.1
+      ]
+    ],
+    "W": [
+      [
+        "door",
+        -2.405,
+        -0.185
+      ],
+      [
+        "bays",
+        -0.185,
+        4.675,
+        4,
+        0.66
+      ]
+    ],
+    "N": [
+      [
+        "bays",
+        -8.567,
+        -4.48,
+        3,
+        0.66
+      ],
+      [
+        "pier",
+        -4.48,
+        -3.06
+      ],
+      [
+        "bays",
+        -3.06,
+        2.99,
+        4,
+        0.66
+      ],
+      [
+        "pier",
+        2.99,
+        4.41
+      ],
+      [
+        "bays",
+        4.41,
+        8.503,
+        3,
+        0.66
+      ]
+    ],
+    "S": [
+      [
+        "bays",
+        -3.72,
+        -0.96,
+        2,
+        0.1
+      ],
+      [
+        "door",
+        -0.96,
+        0.96
+      ],
+      [
+        "bays",
+        0.96,
+        3.376,
+        2,
+        0.1
+      ]
+    ]
+  },
+  "pavilion_FFL_m": 0.03,
+  "ground_FFL_m": -5.304,
+  "intermediate_landing_m": -2.637,
+  "risers_per_flight": 15,
+  "riser_height_m": 0.1778,
+  "stair_clear_lane_m": [
+    1.7,
+    1.85
+  ],
+  "archival_murals_in_today_asset": false,
+  "asset_sha256": "632112f0b9d6f914b7e8ebeba76d799e8f4c0f869e7a9285423060ca438c4dce"
+}

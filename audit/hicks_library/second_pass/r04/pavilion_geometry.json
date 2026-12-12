@@ -1,0 +1,169 @@
+{
+  "asset_sha256": "632112f0b9d6f914b7e8ebeba76d799e8f4c0f869e7a9285423060ca438c4dce",
+  "blender": "5.3.0",
+  "object_count": 347,
+  "asset_members_without_root_parent": [],
+  "legacy_spiral_absent": true,
+  "east_fixed_mullion_edge_coordinates_m": [
+    1.1638,
+    1.2138,
+    2.3525,
+    2.4025,
+    3.5412,
+    3.5413,
+    3.5912,
+    3.5913
+  ],
+  "east_fixed_bay_nominal_width_m": 1.1887,
+  "old_fascia_object_absent": true,
+  "maximum_stair_riser_m": 0.1778,
+  "flight_station_count": 168,
+  "flights": {
+    "west_lower": {
+      "stations": 42,
+      "tread_failures": [],
+      "headroom_hits": []
+    },
+    "west_upper": {
+      "stations": 42,
+      "tread_failures": [],
+      "headroom_hits": []
+    },
+    "east_lower": {
+      "stations": 42,
+      "tread_failures": [],
+      "headroom_hits": []
+    },
+    "east_upper": {
+      "stations": 42,
+      "tread_failures": [],
+      "headroom_hits": []
+    }
+  },
+  "bridge_floor_hits": [
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      0.028
+    ]
+  ],
+  "intermediate_landing_hits": {
+    "-8.15:2.1": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ],
+    "-8.15:3.5": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ],
+    "-8.15:4.9": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ],
+    "8.15:2.1": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ],
+    "8.15:3.5": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ],
+    "8.15:4.9": [
+      "HIKS_R04_Four_Switchback_Flights",
+      -2.637
+    ]
+  },
+  "ground_vestibule_hits": [
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ],
+    [
+      "HIKS_R04_Pavilion_Slab",
+      -5.301
+    ]
+  ]
+}
