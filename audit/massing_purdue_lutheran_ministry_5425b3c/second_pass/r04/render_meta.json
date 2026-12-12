@@ -1,0 +1,48 @@
+{
+  "sha256": "78442a805f97c755233a5d162b41b2c3384f116b518e67e05edcfc8240b78d96",
+  "blender": "5.3.0",
+  "views": {
+    "southwest_fowler": {
+      "eye": [
+        -15,
+        -22,
+        6.6
+      ],
+      "target": [
+        0,
+        -1.4,
+        4.25
+      ],
+      "lens": 38,
+      "cutaway": false
+    },
+    "dining": {
+      "eye": [
+        -0.38,
+        0.37,
+        2.63
+      ],
+      "target": [
+        -2.58,
+        2.66,
+        2.29
+      ],
+      "lens": 19,
+      "cutaway": false
+    },
+    "student_lounge": {
+      "eye": [
+        3.36,
+        2.98,
+        2.66
+      ],
+      "target": [
+        1.1,
+        -0.6,
+        2.19
+      ],
+      "lens": 18,
+      "cutaway": false
+    }
+  }
+}

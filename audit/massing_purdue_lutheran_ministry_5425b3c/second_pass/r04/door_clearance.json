@@ -1,0 +1,133 @@
+{
+  "source_sha256": "ddfdd16f67453ab9c1dcf98bc69bd7e2b82c3f403441ee6a903a3846400fa923",
+  "asset_sha256": "78442a805f97c755233a5d162b41b2c3384f116b518e67e05edcfc8240b78d96",
+  "finished_floor_z": 1.08,
+  "ray_checks": [
+    {
+      "door": "pantry",
+      "x": -2.0149999999999997,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -2.0149999999999997,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -2.0149999999999997,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.64,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.64,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.64,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.265,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.265,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "pantry",
+      "x": -1.265,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 2.875,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 2.875,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 2.875,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.23,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.23,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.23,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.585,
+      "z": 1.31,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.585,
+      "z": 2.08,
+      "clear": true,
+      "object": null
+    },
+    {
+      "door": "lounge south door",
+      "x": 3.585,
+      "z": 2.8600000000000003,
+      "clear": true,
+      "object": null
+    }
+  ]
+}
