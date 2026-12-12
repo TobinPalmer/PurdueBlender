@@ -1,0 +1,26 @@
+{
+  "asset_sha256": "43c9d5deca832504d8c49775ebc70642f02ccccc9d36fbb7ae4fbdfaa395c6d3",
+  "scene": "Building_lambertus_hall",
+  "objects": 526,
+  "external_libraries": 0,
+  "downward_slab_probes": {
+    "(-2.6, -13, 8.4)": null,
+    "(-2.6, -13, 12.4)": null,
+    "(-2.6, -13, 16.2)": null,
+    "(-2.6, -12.5, 8.4)": null,
+    "(-2.6, -12.5, 12.4)": null,
+    "(-2.6, -12.5, 16.2)": null,
+    "(-2.6, -12, 8.4)": null,
+    "(-2.6, -12, 12.4)": null,
+    "(-2.6, -12, 16.2)": null,
+    "(-1.8, -13, 8.4)": "Interior | carpet tile areas",
+    "(-1.8, -13, 12.4)": "Interior | teaching lab graphite finish",
+    "(-1.8, -13, 16.2)": "Interior | carpet tile areas",
+    "(-1.8, -12.5, 8.4)": "Interior | carpet tile areas",
+    "(-1.8, -12.5, 12.4)": "Interior | teaching lab graphite finish",
+    "(-1.8, -12.5, 16.2)": "Interior | carpet tile areas",
+    "(-1.8, -12, 8.4)": "Interior | carpet tile areas",
+    "(-1.8, -12, 12.4)": "Interior | teaching lab graphite finish",
+    "(-1.8, -12, 16.2)": "Interior | carpet tile areas"
+  }
+}

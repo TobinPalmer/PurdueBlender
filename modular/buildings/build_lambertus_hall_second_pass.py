@@ -15,7 +15,7 @@ Heights: the west bay transoms, the coping, the L5 band and ribbon, the sign, th
 entrance and the roof plant footprints follow the research lead's measured answers (commit
 2042dca8); the other heights are estimates (+-0.5 m). The north and east faces are plan- and
 photo-derived. Interior: five floor plates with slabs at the facade floor lines; the west high bay
-(L1-L2) with catwalk, benching and the east strip rooms; double-height east notch alcoves (L1-L2)
+(L1-L2) with machine tools, benching and the east strip rooms; double-height east notch alcoves (L1-L2)
 open to the corridor, glazed on the ring line, with a teal end wall, a banquette set and a round
 table (bsa_n292, plan B, research 3777ce19); two L4 west teaching labs with butcher-block
 benches, instrument shelves and cord drops (ennead_dsc6339); L1-L5 rooms, corridors, service cores
@@ -37,12 +37,12 @@ import os
 import sys
 from mathutils import Vector, Matrix
 
-REVISION = "r03"
+REVISION = "r04"
 BUILDING_ID = "lambertus_hall"
 COLLECTION = "Asset_lambertus_hall"
 SCENE = "Building_lambertus_hall"
 SHELL_NAME = "Lambertus Hall | GIS perimeter shell"
-BASE_SHA = "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4"
+BASE_SHA = "2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2"
 
 
 def find_root():
@@ -460,8 +460,8 @@ def mat_brick(name):
     cr = ramp.color_ramp
     cr.interpolation = "CONSTANT"
     # r03: warmer, brighter terracotta; the dark header stop is rarer and lighter (review r02)
-    stops = [(0.0, (0.200, 0.085, 0.055)), (0.03, (0.360, 0.120, 0.065)), (0.28, (0.450, 0.155, 0.085)),
-             (0.55, (0.520, 0.200, 0.110)), (0.78, (0.400, 0.140, 0.080)), (0.93, (0.300, 0.100, 0.060))]
+    stops = [(0.0, (0.145, 0.050, 0.028)), (0.14, (0.365, 0.113, 0.050)), (0.28, (0.450, 0.155, 0.085)),
+             (0.55, (0.550, 0.183, 0.077)), (0.78, (0.430, 0.125, 0.048)), (0.93, (0.300, 0.100, 0.060))]
     cr.elements[0].position = stops[0][0]
     cr.elements[0].color = (*stops[0][1], 1.0)
     cr.elements[1].position = stops[1][0]
@@ -475,7 +475,7 @@ def mat_brick(name):
     mix.blend_type = "MIX"
     L.new(br.outputs["Fac"], sock(mix, "Factor_Float"))
     L.new(ramp.outputs["Color"], sock(mix, "A_Color"))
-    sock(mix, "B_Color").default_value = (0.47, 0.45, 0.42, 1.0)
+    sock(mix, "B_Color").default_value = (0.39, 0.345, 0.29, 1.0)
     b = principled(nt, (0.36, 0.13, 0.08), rough=0.86, spec=0.3)
     L.new(sock(mix, "Result_Color", True), b.inputs["Base Color"])
     bump = N.new("ShaderNodeBump")
@@ -565,7 +565,7 @@ def make_materials():
     M = {}
     M["brick"] = mat_brick("LMBS brick (Glen-Gery 160-M blend, procedural)")
     M["coping"] = mat_basic("LMBS coping, dark metal", (0.030, 0.030, 0.032), 0.45, 0.5)
-    M["glass"] = mat_glass("LMBS exterior glass", (0.40, 0.44, 0.45), (0.55, 0.58, 0.60), 0.30, 0.70)
+    M["glass"] = mat_glass("LMBS exterior glass", (0.32, 0.37, 0.39), (0.55, 0.58, 0.60), 0.30, 0.70)
     M["glass_int"] = mat_glass("LMBS interior glass", (0.86, 0.89, 0.89), (0.60, 0.62, 0.62), 0.10, 0.60)
     M["spandrel"] = mat_basic("LMBS spandrel panel, reflective blue-grey glass", (0.090, 0.105, 0.120), 0.08, 0.35,
                               0.8)
@@ -573,8 +573,8 @@ def make_materials():
     M["frame_int"] = mat_basic("LMBS int partition mullions, clear anodised", (0.62, 0.62, 0.61), 0.35, 0.8)
     M["frame"] = mat_basic("LMBS frames and fins, dark bronze", (0.035, 0.032, 0.030), 0.40, 0.6)
     M["sill"] = mat_basic("LMBS metal sill, aluminium", (0.42, 0.42, 0.41), 0.35, 0.8)
-    M["letters"] = mat_basic("LMBS letters, brushed aluminium", (0.72, 0.72, 0.70), 0.30, 1.0)
-    M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.105, 0.105, 0.11), 0.90, 0.0, 0.3, 0.25, 2.0)
+    M["letters"] = mat_basic("LMBS letters, patinated bronze", (0.105, 0.072, 0.043), 0.43, 0.67)
+    M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.042, 0.044, 0.047), 0.90, 0.0, 0.3, 0.25, 2.0)
     M["cricket"] = mat_basic("LMBS roof cricket strip, membrane seam", (0.16, 0.16, 0.16), 0.85)
     M["curb"] = mat_basic("LMBS rooftop equipment enclosure, white", (0.78, 0.78, 0.76), 0.6, 0.1)
     M["screen"] = mat_basic("LMBS mechanical screen louvres", (0.50, 0.51, 0.51), 0.50, 0.3)
@@ -591,8 +591,7 @@ def make_materials():
     M["carpet_alc"] = mat_basic("LMBS int alcove inset carpet, blue", (0.025, 0.085, 0.25), 1.0, 0.0, 0.2, 0.3, 6.0)
     M["wood"] = mat_basic("LMBS int light wood (slats, panels)", (0.46, 0.31, 0.17), 0.6, 0.0, 0.5, 0.25, 9.0)
     M["yellow"] = mat_basic("LMBS int crane and safety yellow", (0.85, 0.55, 0.03), 0.45, 0.1)
-    M["green"] = mat_basic("LMBS int catwalk green steel", (0.06, 0.20, 0.11), 0.5, 0.2)
-    M["grating"] = mat_grating("LMBS int catwalk bar grating, green (open)", (0.06, 0.20, 0.11))
+    M["lab_floor"] = mat_basic("LMBS teaching lab graphite flooring", (0.068, 0.071, 0.076), 0.45)
     M["tile_ceil"] = mat_tile_ceiling("LMBS int acoustic lay-in ceiling, white grid")
     M["duct_int"] = mat_basic("LMBS int spiral duct, galvanised", (0.60, 0.61, 0.62), 0.3, 0.9)
     M["rail_white"] = mat_basic("LMBS int white guard rail", (0.80, 0.80, 0.78), 0.5)
@@ -616,7 +615,7 @@ def make_materials():
     M["accent"] = mat_basic("LMBS int classroom accent wall, blue", (0.07, 0.15, 0.34), 0.8)
     M["stair"] = mat_basic("LMBS int stair concrete", (0.44, 0.43, 0.41), 0.7)
     M["screen_av"] = mat_basic("LMBS int display screen, black", (0.01, 0.01, 0.012), 0.2)
-    M["led"] = mat_emit("LMBS int linear LED fixture", (1.0, 0.93, 0.84), 3.5)
+    M["led"] = mat_emit("LMBS int linear LED fixture", (1.0, 0.93, 0.84), 1.8)
     M["cord_white"] = mat_basic("LMBS int cord-drop reel, white", (0.80, 0.80, 0.78), 0.5)
     M["led_hb"] = mat_emit("LMBS int round high-bay LED lens", (1.0, 0.95, 0.88), 14.0)
     return M
@@ -843,14 +842,22 @@ def coping(p, pts, closed, T_, z, s=-1.0, h=0.09, over=0.04):
 
 
 def strips(poly, extra_y=()):
-    ys = sorted(set([round(q[1], 4) for q in poly] + [round(y, 4) for y in extra_y]))
+    # Between successive vertex heights the boundary edges are linear. Intersect
+    # them in pairs to avoid clipping a concave ring into a self-crossing n-gon.
+    ys = sorted({p[1] for p in poly}.union(extra_y))
     out = []
-    for y0, y1 in zip(ys[:-1], ys[1:]):
-        if y1 - y0 < 1e-4:
-            continue
-        q = clip_box(poly, y0=y0, y1=y1)
-        if q:
-            out.append(q)
+    for y0, y1 in zip(ys, ys[1:]):
+        ym = (y0 + y1) / 2
+        crossings = []
+        for (x, y), (xx, yy) in zip(poly, poly[1:] + poly[:1]):
+            if min(y, yy) < ym < max(y, yy):
+                slope = (xx - x) / (yy - y)
+                crossings.append((x + (ym-y)*slope, x + (y0-y)*slope, x + (y1-y)*slope))
+        crossings.sort()
+        assert len(crossings) % 2 == 0
+        for left, right in zip(crossings[::2], crossings[1::2]):
+            out.append([(left[1], y0), (right[1], y0), (right[2], y1), (left[2], y1)])
+    assert abs(sum(area2(q) for q in out) - abs(area2(poly))) < 1e-4
     return out
 
 
@@ -933,7 +940,8 @@ def build_exterior():
         w0, w1 = w0 + 0.25, w1 - 0.25
         ops[ei].append((w0, w1, 0.3, 19.6))
         glazing(pg, pf, e, w0, w1, [(0.3, 19.6, n, False)], hbars=[(2.9, 0.06)],
-                spandrels=spandrel_bands([8.4, 12.4, 16.2]), g=G_NB if ei in EAST_NB else G_CW)
+                spandrels=spandrel_bands([8.4, 12.4, 16.2]), g=G_NB if ei in EAST_NB else G_CW,
+                frame=MAT["frame_int"] if ei in EAST_NB else MAT["frame"])
     # steel shelf angles in the west brick (8.02 and 12.17), outside the glazed bays
     psa = part("Exterior | west brick shelf angles")
     for ei in (11, 12, 14, 15, 16, 18, 19):
@@ -1417,6 +1425,8 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
         q = clip_box(IN, x0=None if ext == "w" else x0, x1=None if ext == "e" else x1, y0=y0, y1=y1) \
             if ext else [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         if q:
+            part("Interior | teaching lab graphite finish").face(
+                [(x, y, z + .003) for x, y in q], MAT["lab_floor"], normal=(0, 0, 1))
             part("Interior | acoustic lay-in ceilings").face([(x, y, zt_) for x, y in reversed(q)],
                                                             MAT["tile_ceil"], normal=(0, 0, -1))
     gx0, gx1, gy0, gy1 = x0, x1, y0, y1
@@ -1547,6 +1557,18 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
         s = spot(lv, xm, -11.55 if south else 10.25, 0.89, 0.89, (x0, x1, y0, y1), gap=0.0)
         if s:
             place("lounge group, 4 chairs", "Interior | %s lounge group" % tag, s[0], s[1], z)
+        # bsa_n292: rectangular duct with seamed sections and a high return grille.
+        duct = part("Interior | alcove ceiling services")
+        dx = XV + .46
+        box(duct, MAT["duct_int"], dx-.23, y0+.02, zt-.48, dx+.23, y1-.02, zt-.11)
+        for i in range(5):
+            yy = y0 + (i+.5)*(y1-y0)/5
+            box(duct, MAT["steel"], dx-.245, yy-.015, zt-.50, dx+.245, yy+.015, zt)
+        gy = ya + (.021 if south else -.021)
+        box(duct, MAT["dark"], dx+.35, gy-.014, zt-.84, dx+1.02, gy+.014, zt-.50)
+        for i in range(8):
+            zz = zt-.82+i*.04
+            box(duct, MAT["duct_int"], dx+.36, gy-.019, zz, dx+1.01, gy+.019, zz+.012)
         pp = part("Interior | notch alcove pendants")
         yp, zp = yb + (0.07 if south else -0.07), z + 3.30     # over the banquette table (bsa_n292)
         box(pp, MAT["dark"], xm - 0.60, yp - 0.04, zp + 0.01, xm + 0.60, yp + 0.04, zp + 0.07, skip=("-z",))
@@ -1786,13 +1808,12 @@ def build_high_bay():
     for y in HB_COLS_Y:
         box(pc, MAT["steel"], -2.175, y - 0.175, 0.0, -1.825, y + 0.175, 7.3)
         box(pc, MAT["steel"], 10.425, y - 0.175, 0.0, 10.775, y + 0.175, 8.05)
-        bar(part("High-bay | catwalk platform"), MAT["green"], (10.42, y, 3.3), (9.1, y, 4.2), 0.12)
     pp = part("Structure | west perimeter columns")
     for y in (26.171, 2.186, -22.4625):
         box(pp, MAT["steel"], -3.55, y - 0.2, 0.0, -3.15, y + 0.2, ROOF - SLAB)
     pr = part("High-bay | overhead crane runway beam")
     for x in (-2.0, 10.6):
-        box(pr, MAT["steel"], x - 0.17, -27.3, 6.85, x + 0.17, 25.9, 7.3)
+        box(pr, MAT["yellow"], x - 0.17, -27.3, 6.85, x + 0.17, 25.9, 7.3)
     pb = part("High-bay | yellow overhead bridge crane")
     yb = 2.0
     box(pb, MAT["yellow"], -1.85, yb - 0.30, 7.35, 10.45, yb + 0.30, 7.70)   # r03: girder top below the beams
@@ -1806,23 +1827,12 @@ def build_high_bay():
         bar(pt, MAT["dark"], (3.9 + dx, yb, 6.55), (3.9 + dx, yb, 4.62), 0.025)
     box(pt, MAT["yellow"], 3.72, yb - 0.12, 4.25, 4.08, yb + 0.12, 4.62)
     box(pt, MAT["dark"], 3.86, yb - 0.03, 3.98, 3.94, yb + 0.03, 4.25)
-    pk = part("High-bay | catwalk platform")
-    # r03: open green bar-grating deck on two side stringers and cross bearers (review r02: was a solid slab)
-    pk.face([(9.16, -27.6, 4.40), (10.44, -27.6, 4.40), (10.44, 26.4, 4.40), (9.16, 26.4, 4.40)], MAT["grating"],
-            normal=(0, 0, 1))
-    for xa, xb in ((9.0, 9.16), (10.44, 10.6)):
-        box(pk, MAT["green"], xa, -27.6, 4.02, xb, 26.4, 4.40)
-    y = -27.0
-    while y < 26.3:
-        box(pk, MAT["green"], 9.16, y - 0.03, 4.30, 10.44, y + 0.03, 4.39)
-        y += 1.2
-    pg = part("High-bay | catwalk guard rail")
-    y = -27.6
-    while y <= 26.41:
-        box(pg, MAT["green"], 9.03, y - 0.025, 4.40, 9.08, y + 0.025, 5.47)
-        y += 1.5
-    for z, h in ((5.42, 0.05), (4.90, 0.04), (4.40, 0.12)):
-        box(pg, MAT["green"], 9.02, -27.6, z, 9.09, 26.4, z + h)
+    # Plan C and ennead_int0028 show the void extending to the office wall.
+    # Machine locations are estimates. Leave the crane drop zone and east aisle clear.
+    for i, y in enumerate((-15.5, -4.5, 0.0, 11.5, 16.0, 21.5)):
+        place("engine lathe", "Build@Scale | spindle row %02d" % i, 0.6, y, 0, math.pi / 2)
+        if y != 0:
+            place("knee mill", "Build@Scale | milling row %02d" % i, 4.0, y, 0)
     for k, (x, y, pr_, rot) in enumerate(((1.0, -24.4, "engine lathe", math.pi / 2),
                                           (1.0, -20.6, "engine lathe", math.pi / 2),
                                           (4.2, -24.2, "knee mill", 0.0), (4.2, -21.2, "knee mill", 0.0))):
@@ -1847,7 +1857,7 @@ def build_high_bay():
     ROOMS.append((1, "service core", 10.94, 13.95, 5.45, 8.95))
     ROOMS.append((1, "service core", 10.85, 13.95, -10.55, -6.45))
     # r03 (review r02): exposed roof beams on the column lines, a silver spiral duct and pipes along the east
-    # side above the catwalk, round high-bay pendants instead of linear rows (beam depth / duct size estimated;
+    # side above the benches, round high-bay pendants instead of linear rows (beam depth / duct size estimated;
     # beams stay above the crane end trucks, z 7.72)
     zc_ = LV[2] - SLAB
     pbm = part("High-bay | exposed roof beams")
@@ -1856,14 +1866,20 @@ def build_high_bay():
         box(pbm, MAT["steel"], -3.10, y - 0.006, zc_ - 0.28, 10.42, y + 0.006, zc_ - 0.02)
         box(pbm, MAT["steel"], -3.10, y - 0.09, zc_ - 0.02, 10.42, y + 0.09, zc_)
     pdu = part("High-bay | spiral duct and pipes")
-    # duct above catwalk headroom (deck 4.40 + 2.1) and below the crane bridge (7.30), carried on brackets off
+    # duct along the east edge and below the crane bridge (7.30), carried on brackets off
     # the east columns so nothing hangs into the crane's travel path
     cyl(pdu, MAT["duct_int"], (9.70, -27.3, 6.85), (9.70, 25.9, 6.85), 0.30, seg=20)
     for y in HB_COLS_Y:
-        box(pdu, MAT["steel"], 9.40, y - 0.04, 6.47, 10.425, y + 0.04, 6.55)
+        box(pdu, MAT["steel"], 8.70, y - 0.04, 6.47, 10.425, y + 0.04, 6.55)
         cyl(pdu, MAT["duct_int"], (9.70, y - 0.03, 6.85), (9.70, y + 0.03, 6.85), 0.32, seg=20)
     for zz, rr, mat in ((6.66, 0.05, MAT["steel"]), (6.80, 0.04, MAT["rail_white"])):
         cyl(pdu, mat, (10.20, -27.3, zz), (10.20, 25.9, zz), rr, seg=8)
+    # Parallel overhead services on cantilever supports, below bridge travel.
+    for x, r in ((8.86, .115), (9.16, .082)):
+        cyl(pdu, MAT["duct_int"], (x, -27.3, 6.75), (x, 25.9, 6.75), r, seg=16)
+        for y in HB_COLS_Y:
+            cyl(pdu, MAT["steel"], (x, y-.025, 6.75), (x, y+.025, 6.75), r+.015, seg=16)
+            bar(pdu, MAT["steel"], (x, y, 6.55), (x, y, 6.75-r-.015), .028)
     plt = part("High-bay | round high-bay pendants")
     for i in range(len(HB_COLS_Y) - 1):
         yc = (HB_COLS_Y[i] + HB_COLS_Y[i + 1]) / 2
@@ -1879,7 +1895,7 @@ def build_high_bay():
     north_partition()
     p = part("Interior | high-bay south partition")
     gpart(p, p, "x", -27.6, W(-27.6), 13.8, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-1.0, 0.8), (7.6, 8.6)])
-    gpart(p, p, "x", -27.6, W(-27.6), 9.0, LV[1], LV[2] - SLAB, step=1.6, base=0.0)
+    gpart(p, p, "x", -27.6, W(-27.6), 10.6, LV[1], LV[2] - SLAB, step=1.6, base=0.0)
     p = part("Interior | high-bay east partition")
     for a0, a1, dd in ((-27.6, -10.55, [(-16.4, -15.5), (-12.0, -10.8)]), (-6.45, 5.45, []),
                        (8.95, YG, [(12.0, 13.2), (20.0, 20.9), (21.6, 22.5)])):   # broken by the cores
@@ -1982,7 +1998,7 @@ def build_l1_commons():
     pwall(pw, "x", -4.05, 10.94, 13.87, 0.0, z1, doors=[(11.6, 12.5)])
     pwall(pw, "y", 10.94, -6.45, -4.05, 0.0, z1)
     fill("office", 11.01, 13.73, -6.38, -4.12, 0, side="y0", zc=False)
-    # plan B benching: four-seat clusters under the catwalk (x 8.2..10.4, clear of the crane columns)
+    # plan B benching: four-seat clusters below the east duct (x 8.2..10.4, clear of the crane columns)
     # and a block of four south of the south office
     pb = [(9.3, y) for y in (24.15, 21.7, 19.25, 16.8, 14.35, -16.3, -18.75)]
     pb += [(x, y) for x in (9.5, 12.1) for y in (-23.0, -25.45)]
@@ -2034,7 +2050,7 @@ def centre_lounge(lv, cys, cx=12.37):
 
 
 def build_l2():
-    """L2 (plan C): glass-fronted strip over the high-bay catwalk (offices, benching rooms, a conference
+    """L2 (plan C): glass-fronted strip facing the high-bay void (offices, benching rooms, a conference
     room and a service core between solid dividers; corridor wall x 14.45), north meeting room and
     huddle room, a south collaboration room open to a cross corridor, two offices and a store"""
     lv, z0, z1 = 1, LV[1], ceil_of(1)
@@ -2422,7 +2438,17 @@ def make_protos():
     cyl(p, D, (0.0, -0.07, 0.03), (0.0, -0.07, 0.72), 0.04, seg=8)
     box(p, D, -0.30, -0.30, 0.0, 0.30, 0.16, 0.03)
     for sx in (-0.40, 0.40):
-        chair(p, MAT["rail_white"], sx, -0.62, -1)
+        # Open white backs and bent tubular legs in bsa_n292.
+        white = MAT["rail_white"]
+        box(p, white, sx-.20, -.82, .43, sx+.20, -.42, .46)
+        for side in (-1,1):
+            for y, foot in ((-.79,-.86),(-.45,-.39)):
+                cyl(p, white, (sx+.185*side,foot,.008), (sx+.16*side,y,.43), .012, seg=8)
+            bar(p, white, (sx+.19*side,-.81,.46), (sx+.19*side,-.89,.86), .018)
+        for i in range(13):
+            z = .49+.029*i
+            y = -.81-.2*(z-.46)
+            bar(p, white, (sx-.19,y,z), (sx+.19,y,z), .016)
     p = proto("lounge group, 4 chairs")        # notch alcove (Plan B): four lounge chairs round a side table
     cyl(p, MAT["table"], (0.0, 0.0, 0.50), (0.0, 0.0, 0.53), 0.22, seg=16)
     cyl(p, D, (0.0, 0.0, 0.02), (0.0, 0.0, 0.50), 0.025, seg=8)
@@ -2456,7 +2482,11 @@ def make_protos():
         box(p, WH, sx - 0.025, 0.33, 0.93, sx + 0.025, 0.38, 1.62)
     box(p, WH, -1.45, 0.18, 1.40, 1.45, 0.44, 1.43)
     for bx, bw, bh in ((-0.95, 0.42, 0.17), (-0.25, 0.36, 0.14), (0.55, 0.44, 0.19)):
-        box(p, D, bx - bw / 2, 0.20, 1.43, bx + bw / 2, 0.42, 1.43 + bh, skip=("-z",))
+        box(p, MAT["machine"], bx - bw/2, .20, 1.43, bx + bw/2, .42, 1.43 + bh, skip=("-z",))
+        box(p, MAT["screen_av"], bx-bw*.44, .193, 1.45, bx+.02, .20, 1.41+bh)
+        for k in range(3):
+            x = bx + .065 + k*.035
+            cyl(p, D, (x,.179,1.49), (x,.20,1.49), .012, seg=10)
     for mx in (-0.55, 0.65):
         box(p, MAT["screen_av"], mx - 0.27, 0.10, 1.02, mx + 0.27, 0.13, 1.34)
         box(p, D, mx - 0.02, 0.13, 0.93, mx + 0.02, 0.16, 1.10)
