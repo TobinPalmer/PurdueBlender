@@ -141,6 +141,13 @@ def find_verified_10_of_10() -> dict[str, dict]:
                     try:
                         data = json.loads(res.read_text(encoding="utf-8"))
                         score = _to_float(data.get("score")) or 0.0
+                        # A gallery can also mark a lower-target pass. Explicit
+                        # exterior and interior grades take precedence over acceptance.
+                        _, ext, inte, mode = _extract_scores(data)
+                        if _is_exterior_only_mode(mode) or any(
+                            grade is not None and grade < 9.99 for grade in (ext, inte)
+                        ):
+                            continue
                         if data.get("accepted") or score >= 9.99:
                             rev_label = _normalize_rev_label(data, rev.name)
                             chosen = {
@@ -355,7 +362,13 @@ def update_upgrades_section(
             status_cell = "User-handled (remaining)"
         elif bid and bid in latest_reviews:
             graded_in_progress[owner] += 1
-            status_cell = format_latest_review_cell(latest_reviews[bid])
+            review = latest_reviews[bid]
+            status_cell = format_latest_review_cell(review)
+            gallery = f"finished_buildings/{bid}"
+            if (gallery in git_dirs or (ROOT / gallery).is_dir()) and all(
+                (review.get(key) or 0) >= 7.0 for key in ("exterior_score", "interior_score")
+            ):
+                status_cell += f" · [Gallery]({gallery}/)"
         elif bid and detect_in_progress(bid):
             status_cell = "In progress"
         elif prev_status == "In progress" or (prev_status.startswith("[") and "](" in prev_status):
