@@ -1,0 +1,107 @@
+{
+  "building_id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
+  "revision": "r04",
+  "asset_sha256": "1ee4b5ee8527973f7f672ba4a439e86b8543cfc3bd419bf477ff5f1799e338ba",
+  "asset_path": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+  "blender_version": "5.3.0",
+  "reviewed_views": [
+    "exterior/northeast.jpg",
+    "exterior/northwest_portal.jpg",
+    "exterior/roof.jpg",
+    "exterior/southwest_street.jpg",
+    "inside/faculty_room.jpg",
+    "inside/northwest_stair.jpg",
+    "inside/sim_1.jpg",
+    "inside/sim_2.jpg",
+    "inside/sim_3.jpg"
+  ],
+  "exterior_score": 7.83,
+  "interior_score": 6.26,
+  "exterior": {
+    "score": 7.83,
+    "criteria": {
+      "massing_and_proportions": {
+        "awarded": 2.36,
+        "maximum": 2.5,
+        "deducted": 0.14,
+        "finding": "The 12-point GIS footprint and main one- and two-story masses are retained."
+      },
+      "roof_and_silhouette": {
+        "awarded": 1.77,
+        "maximum": 2,
+        "deducted": 0.23,
+        "finding": "Major roof and parapet arrangement reads, with generic equipment in LiDAR-documented locations."
+      },
+      "facade_and_openings": {
+        "awarded": 1.78,
+        "maximum": 2.5,
+        "deducted": 0.72,
+        "finding": "The main fins and glazing band read. The southeast end and entrance opening geometry and masonry approaches remain only partially matched."
+      },
+      "material_and_detail": {
+        "awarded": 1.25,
+        "maximum": 2,
+        "deducted": 0.75,
+        "finding": "Brickwork and precast gain joint and aggregate detail in r04; continuous light stringcourses and simplified returns remain."
+      },
+      "site_and_approaches": {
+        "awarded": 0.67,
+        "maximum": 1,
+        "deducted": 0.33,
+        "finding": "Entry and grade transition details remain generalized and the independent views have minimal site context."
+      }
+    }
+  },
+  "interior": {
+    "score": 6.26,
+    "criteria": {
+      "layout_and_program": {
+        "awarded": 2.24,
+        "maximum": 3,
+        "deducted": 0.76,
+        "finding": "Simulation bays and faculty rooms are present. Purdue's documented six patient rooms, three control rooms and ancillary teaching spaces cannot all be accounted for."
+      },
+      "floor_levels_slabs_stairs": {
+        "awarded": 1.6,
+        "maximum": 2.5,
+        "deducted": 0.9,
+        "finding": "All 36 independent sampled tread and clearance rays pass. The below-grade level and exact floor plan are unverified."
+      },
+      "finishes_and_fixed_furnishings": {
+        "awarded": 1.33,
+        "maximum": 2.5,
+        "deducted": 1.17,
+        "finding": "Model bedside casework, rails and monitors are more plausible in r04. Equipment, lighting and service geometry remain generalized."
+      },
+      "room_detail_and_evidence": {
+        "awarded": 1.09,
+        "maximum": 2,
+        "deducted": 0.91,
+        "finding": "The official clinical photographs substantiate some finishes and furniture. Repeat room placements and exact faculty and clinical configurations remain unverified."
+      }
+    }
+  },
+  "accepted": false,
+  "gates": {
+    "exact_native_asset_reopens": {
+      "pass": true,
+      "evidence": "SHA, Blender 5.3.0, root and expected active asset collection independently verified."
+    },
+    "no_footprint_regression": {
+      "pass": true,
+      "evidence": "GIS FID 218, 12 points, maximum symmetric XY deviation 0.00000982 m."
+    },
+    "representative_stair_checks": {
+      "pass": true,
+      "evidence": "Independent 36 tread and headroom samples pass across both above-grade stairs."
+    },
+    "reference_coverage": {
+      "pass": false,
+      "evidence": "No complete verified interior survey or dimensional room plan. Northeast, southeast entry, site grade and roof details have limited current or comparable evidence."
+    },
+    "no_unresolved_material_discrepancy": {
+      "pass": false,
+      "evidence": "Known source mismatches persist at the brick belts, southeast opening set and clinical headwall and supporting rooms."
+    }
+  }
+}
