@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\railway_next\\american_railway_building.blend",
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "collection": "Asset_american_railway_building",
+  "object_count": 339,
+  "mesh_objects": 326,
+  "bounds_min": [
+    -9.948731422424316,
+    -9.565105438232422,
+    -2.4168684482574463
+  ],
+  "bounds_max": [
+    11.454967498779297,
+    9.912215232849121,
+    9.65999984741211
+  ],
+  "size_m": [
+    21.403697967529297,
+    19.47732162475586,
+    12.076868057250977
+  ],
+  "blender": "5.3.0"
+}

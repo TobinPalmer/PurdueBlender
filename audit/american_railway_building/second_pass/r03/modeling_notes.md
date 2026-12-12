@@ -1,0 +1,9 @@
+# American Railway Building r03
+
+Blender 5.3.0 saved the modular asset at SHA-256 `251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6`. The base asset was the committed r02 at `d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d`.
+
+The 2017 as-built sheet establishes the two occupied floors at the existing envelope, the stair opening and circulation, and the visible room relationships. The 2018 Purdue and American Structurepoint photographs establish the open studio, pod seating, work café, six-cable stair guard, exposed structure, light fixtures, and staged layering of furniture and partitions. [As-built floor plans](../sources/diagram_asbuilt_2017_interior_floorplans.jpg) [Interior source index and photographs](../sources/reference_index.json)
+
+The model places the second floor at 2.84 m, adds the returning stair and cutout, reconstructs both occupied floors, and adds masonry, glazed partitions, lockers, studio furniture, suspended lighting and ceiling systems. The room subdivision inside concealed support suites, the desk allocation outside photographed views, the exact finishes, fixture dimensions and lighting intensities are reconstructions. The 294 prior interior objects are retained in a render-hidden archive. Fresh-open testing found all six sampled finished floor surfaces and 16 ascending stair tread locations, and no external libraries or image dependencies. [Fresh-open checks](fresh_open_r03.json)
+
+The exterior retains the r02 shell geometry and modular frame. The revision desaturates the brick, reduces limestone grain and lamp dome size, refines the upper entrance side glazing and models one visible fine horizontal limestone joint at the southwest corner. [Southwest detail image](../sources/photo_flickr_2018_sw_nw_4k_details.jpg) [Material reference](../sources/material_brick_limestone_calibration.jpg)
