@@ -1,0 +1,50 @@
+{
+ "asset_id": "massing_purdue_graduate_student_center_af9c5c7",
+ "revision": "r02",
+ "out": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\pgsc/modular/buildings/massing_purdue_graduate_student_center_af9c5c7_r02_final.blend",
+ "footprint_source": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\pgsc\\research\\second_pass\\buildings\\massing_purdue_graduate_student_center_af9c5c7\\sources\\purdue_gis_pgsc_fid526_2026-10-26.geojson",
+ "fid_vertex_deviation_m": [
+  0.0005,
+  0.0012,
+  0.0011,
+  0.0007,
+  0.0001,
+  0.0008,
+  0.0008,
+  0.0003,
+  0.02
+ ],
+ "objects": 84,
+ "meshes": 49,
+ "vertices": 14401,
+ "faces": 9481,
+ "materials": 34,
+ "bounds_min": [
+  -17.0437,
+  -13.9625,
+  0.0
+ ],
+ "bounds_max": [
+  15.6343,
+  13.5772,
+  4.0585
+ ],
+ "inside_manifest_xy": true,
+ "meshes_without_material": [],
+ "constants": {
+  "VF": -13.555,
+  "Z_SOFFIT": 2.6415999999999995,
+  "Z_SLAB0": 2.7115999999999993,
+  "Z_BRICK_TOP": 3.9285333333333328,
+  "Z_COPING": 4.058533333333333,
+  "U_C": -7.5,
+  "V_NWG": -9.75,
+  "V_JAMB": -7.85,
+  "SIGN": [
+   -9.4,
+   5.29,
+   0.2032,
+   2.8547999999999996
+  ]
+ }
+}
