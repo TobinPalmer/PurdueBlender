@@ -391,7 +391,8 @@ def add_tudor_arch_portal(mb_t: MeshBuilder, a_door, zs, rise, A, z_top, d_front
     dface = max(door_d) if facing_plus_d else min(door_d)
     for k in range(1, 6):
         x = -a_l + 2 * a_l * k / 6.0
-        mb_t.add_box(x - 0.008, x + 0.008, min(dface, dface + s * 0.008), max(dface, dface + s * 0.008), z_base + 0.06, zs - 0.05, mats["walnut"], fr=fr)
+        # r03: dark recessed plank joints (were lighter walnut strips that read as tan stripes on the dark-oak leaf)
+        mb_t.add_box(x - 0.006, x + 0.006, min(dface, dface + s * 0.004), max(dface, dface + s * 0.004), z_base + 0.06, zs - 0.05, mats["iron_black"], fr=fr)
     for zh in (z_base + 0.45, zs - 0.35):
         mb_t.add_box(-a_l + 0.04, -a_l * 0.15, min(dface, dface + s * 0.014), max(dface, dface + s * 0.014), zh, zh + 0.06, mats["iron_black"], fr=fr)
     lz0, lz1 = zs - 0.55, zs - 0.12
@@ -485,7 +486,7 @@ def add_dining_chair(mb: MeshBuilder, cu, cv, z0, yaw_deg, mat_wood, mat_pad, fr
 
 def add_sofa(mb: MeshBuilder, a1, a2, a3, a4, a5, a6, a7=None, mat_pillow=None, pillow_mat=None, fr: Frame = IDENTITY):
     """Supports centered (cx, cy, z0, yaw_deg, mat_fab, mat_wood) or box (u0, u1, v0, v1, z0, facing, mat_fab, mat_wood)."""
-    if not isinstance(a5, str):
+    if not isinstance(a6, str):
         cx, cy, z0, yaw_deg, mat_fab, mat_wood = a1, a2, a3, a4, a5, a6
         fsub = fr.child(cx, cy, yaw_deg)
         u0, u1, v0, v1, facing = -0.98, +0.98, -0.44, +0.44, "+v"
@@ -532,12 +533,12 @@ def add_shrub(mb: MeshBuilder, cu, cv, z0, h=None, rad=None, mat_bark=None, mat_
     mb_m = mat_bark if mat_bark is not None else ml
     mb.add_cyl_z(cu, cv, z0 + GAP, z0 + 0.030, rad * 0.84, mb_m, segs=9, fr=fr)
     mb.add_cyl_z(cu, cv, z0 + 0.034, z0 + h * 0.40, rad * 0.07, mb_m, segs=6, fr=fr)
-    for k in range(90):
-        ang = seed * 2.17 + k * 2.39996; frac = k / 89.0
+    for k in range(210):
+        ang = seed * 2.17 + k * 2.39996; frac = k / 209.0
         rr = rad * (0.10 + 0.88 * math.sqrt(frac))
         zf = z0 + 0.04 + h * (0.12 + 0.88 * (1.0 - 0.50 * frac) * (0.76 + 0.24 * math.sin(k * 1.9 + seed)))
         ca, sa = math.cos(ang), math.sin(ang); px, py = -sa, ca
-        L = rad * (0.38 + 0.15 * math.sin(k * 2.7)); W = rad * (0.22 + 0.08 * math.cos(k * 1.7))
+        L = rad * (0.24 + 0.09 * math.sin(k * 2.7)); W = rad * (0.13 + 0.05 * math.cos(k * 1.7))
         fmat = mat_bloom if (mat_bloom is not None and k % 3 != 0) else ml
         mb.add_quad((cu + rr * 0.45 * ca, cv + rr * 0.45 * sa, zf),
                     (cu + (rr * 0.45 + L * 0.5) * ca + W * px, cv + (rr * 0.45 + L * 0.5) * sa + W * py, zf + h * 0.18),
@@ -559,7 +560,7 @@ def _add_branch(mb: MeshBuilder, p0, p1, r0, r1, mat, segs=6, fr: Frame = IDENTI
 
 
 def add_campus_tree(mb: MeshBuilder, cu, cv, z0, mats=None, scale=1.35, height=None, crown_r=None,
-                    mat_bark=None, mat_fol=None, seed=1, fr: Frame = IDENTITY):
+                    mat_bark=None, mat_fol=None, seed=1, n_cards=480, fr: Frame = IDENTITY):
     """Mature deciduous campus shade tree: tapered trunk, 5 scaffold limbs with forks, and ~14 irregular ellipsoidal
     foliage clumps of randomly oriented leaf cards (3 tonal leaf materials) -> volumetric, non-blobby canopy."""
     import random
@@ -596,7 +597,7 @@ def add_campus_tree(mb: MeshBuilder, cu, cv, z0, mats=None, scale=1.35, height=N
         f = 0.72 / k if k > 0.72 else 1.0
         cx, cy, cz = crown_c[0] + dx * f, crown_c[1] + dy * f, crown_c[2] + dz * f
         rx = rng.uniform(1.05, 1.45) * scale; rz = rx * rng.uniform(0.62, 0.8)
-        for k2 in range(170):
+        for k2 in range(n_cards):
             # point biased towards the clump surface
             while True:
                 x, y, z = rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)
@@ -608,7 +609,7 @@ def add_campus_tree(mb: MeshBuilder, cu, cv, z0, mats=None, scale=1.35, height=N
             th = rng.uniform(0, 2 * math.pi); ph = rng.uniform(-0.9, 0.9)
             t1 = (math.cos(th), math.sin(th), 0.0)
             t2 = (-math.sin(th) * math.sin(ph), math.cos(th) * math.sin(ph), math.cos(ph))
-            sz = rng.uniform(0.20, 0.30) * scale
+            sz = rng.uniform(0.10, 0.16) * scale
             a, b = sz * 0.5, sz * 0.32
             mat = lm[0] if lz < cz - rz * 0.3 else lm[(k2 + ci) % 3] if lz < cz + rz * 0.3 else lm[2 if k2 % 3 else 1]
             mb.add_quad((lx - t1[0] * a, ly - t1[1] * a, lz - t1[2] * a),
@@ -720,18 +721,18 @@ def build_materials(tex_dir=None):
         mats[key] = m
 
     # 3. Architectural, Tudor Interior, Dining Court & Site PBR Materials
-    mats["limestone"]    = make_pbr("WND_Indiana_Limestone", (0.68, 0.64, 0.56), rough=0.76, noise=18.0, bump=0.06, spec=0.20)
+    mats["limestone"]    = make_pbr("WND_Indiana_Limestone", (0.60, 0.565, 0.49), rough=0.76, noise=18.0, bump=0.06, spec=0.20)
     mats["bronze_frame"] = make_pbr("WND_Dark_Bronze",       (0.092, 0.070, 0.048), rough=0.36, metal=0.70)
     mats["copper_dk"]    = make_pbr("WND_Copper_Weathered_Brown", (0.13, 0.078, 0.050), rough=0.48, metal=0.62, noise=22.0, bump=0.05)
     mats["glass_dark_lite"] = make_pbr("WND_Door_Lite_DarkGlass", (0.020, 0.024, 0.028), rough=0.06, spec=0.6)
     mats["copper_pat"]   = make_pbr("WND_Copper_Patina",     (0.18, 0.36, 0.29), rough=0.52, metal=0.55, noise=20.0, bump=0.06)
-    mats["door_oak_dk"]  = make_pbr("WND_Door_DarkOak",      (0.11, 0.062, 0.032), rough=0.34, coat=0.25)
+    mats["door_oak_dk"]  = make_pbr("WND_Door_DarkOak",      (0.030, 0.017, 0.009), rough=0.62, noise=22.0, bump=0.02, spec=0.30)
     mats["roof_tpo"]     = make_pbr("WND_Roof_TPO_Gray",     (0.54, 0.55, 0.56), rough=0.86, noise=16.0, bump=0.04, spec=0.14)
     mats["concrete"]     = make_pbr("WND_Concrete_Plaza",    (0.58, 0.56, 0.52), rough=0.82, noise=18.0, bump=0.06, spec=0.18)
     mats["asphalt"]      = make_pbr("WND_Asphalt_Drive",     (0.12, 0.125, 0.13), rough=0.90, noise=32.0, bump=0.12)
     mats["petunia_pink"] = make_pbr("WND_Petunia_Pink",      (0.68, 0.045, 0.24), rough=0.72, noise=42.0, bump=0.22)
-    mats["bronze_stat"]  = make_pbr("WND_Sculpture_Bronze",  (0.16, 0.12, 0.08), rough=0.32, metal=0.88)
-    mats["bark"]         = make_pbr("WND_Bark",              (0.11, 0.078, 0.052), rough=0.90, noise=22.0, bump=0.16)
+    mats["bronze_stat"]  = make_pbr("WND_Sculpture_Bronze",  (0.070, 0.058, 0.042), rough=0.50, metal=0.72, noise=24.0, bump=0.04)
+    mats["bark"]         = make_pbr("WND_Bark",              (0.055, 0.045, 0.036), rough=0.90, noise=22.0, bump=0.16)
     mats["leaf_green"]   = make_pbr("WND_Leaf_Green",        (0.042, 0.145, 0.036), rough=0.62)
     mats["leaf_mid"]     = make_pbr("WND_Leaf_Mid",          (0.072, 0.195, 0.048), rough=0.62)
     mats["leaf_sun"]     = make_pbr("WND_Leaf_Sun",          (0.105, 0.235, 0.058), rough=0.64)

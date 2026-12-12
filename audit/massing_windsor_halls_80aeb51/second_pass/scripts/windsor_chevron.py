@@ -354,7 +354,7 @@ def _intervals_minus(lo, hi, cuts):
 def _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_w: Frame, u0, u1, w_wing,
                       z_f1, z_f2, z_f3, z_eave, z_ridge, mats, is_right: bool, n_bays=8,
                       bay_win=(), frosted_2f_in_bays=(), omit_1f_in=False, omit_1f_out_bays=(), subway_2f_in_u=None,
-                      omit_1f_end=False, gables_out=(1, 3, 5, 7), gables_in=(1, 4), big_gables_in=(4,), chimney=True):
+                      omit_1f_end=False, end_v_cols=(-6.6, -4.2), end_1f_cols=None, gables_out=(1, 3, 5, 7), gables_in=(1, 4), big_gables_in=(4,), chimney=True):
     """One rectangular 45-deg chevron arm (u in [u0,u1], v in [-w_wing, 0]); outer face v=0, courtyard face v=-w."""
     L = u1 - u0
     margin = 1.8
@@ -406,9 +406,10 @@ def _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_w: Frame, u0, u1, w_
 
     # outer end wall (+ garden skin), limestone-coped full-width end gable
     ue0, ue1 = (u_end - WT, u_end) if is_right else (u_end, u_end + WT)
-    v_cols = (-6.6, -4.2)
+    v_cols = tuple(end_v_cols)
+    cols_1f = () if omit_1f_end else (tuple(end_1f_cols) if end_1f_cols is not None else v_cols)
     rows = [(z_f1 + 0.80, z_f1 + 2.85), (z_f2 + 0.82, z_f2 + 2.38), (z_f3 + 0.80, z_f3 + 2.32)]
-    end_ops = [(vc - HW, vc + HW, za, zb) for (za, zb) in rows for vc in v_cols if not (omit_1f_end and za < z_f2)]
+    end_ops = [(vc - HW, vc + HW, za, zb) for (za, zb) in rows for vc in (cols_1f if za < z_f2 else v_cols)]
     add_wall_v(mb_sh, ue0, ue1, -w_wing + WT + GAP, -WT - GAP, z_f1 + 0.084, z_eave, mats["brick_tudor"], openings=end_ops, fr=fr_w)
     for (va, vb, za, zb) in end_ops:
         add_tudor_win_v(mb_tr, mb_gl, va, vb, u_end, ue0 if is_right else ue1, za, zb, is_right, mats, n_cols=2,
@@ -419,7 +420,7 @@ def _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_w: Frame, u0, u1, w_
     fr_e = fr_w.child(u_end, 0.0, -90.0) if is_right else fr_w.child(u_end, 0.0, 90.0)
     es = 1.0 if is_right else -1.0          # end-frame a = -v (right) or a = v (left)
     e_lo, e_hi = sorted((-es * (-w_wing + SKIN), -es * (-SKIN)))
-    g_cols = [] if omit_1f_end else [-es * vc for vc in v_cols]
+    g_cols = [-es * vc for vc in cols_1f]
     add_wall_u(mb_sh, -SKIN, 0.0, e_lo, e_hi, 0.0, z_f1 + 0.084, mats["brick_tudor"],
                openings=[(a - 0.5, a + 0.5, 0.24, 0.84) for a in g_cols], fr=fr_e)
     for a in g_cols:
@@ -732,7 +733,11 @@ def build_chevron_hall(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_hall: Frame, cfg: d
         bay_r, bay_l = [("out", 0)], [("out", nl - 1)]
     _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_right, +0.02, L_right, w_wing,
                       z_f1, z_f2, z_f3, z_eave, z_ridge, mats, True, n_bays=nr,
-                      bay_win=bay_r, omit_1f_in=is_warren, omit_1f_end=is_wood)
+                      bay_win=bay_r, omit_1f_in=is_warren, omit_1f_end=is_warren,
+                      # Wood: the SW dining connector abuts the end wall from x=-25.2 (v<-4.9) -> only the
+                      # outer 1F end column stays open; columns re-centred symmetrically on the gable (vm=-5.65)
+                      end_v_cols=((-7.6, -3.7) if is_wood else (-6.6, -4.2)),
+                      end_1f_cols=((-3.7,) if is_wood else None))
     _add_wing_section(mb_sh, mb_tr, mb_gl, mb_rf, mb_in, fr_left, -L_left, -0.02, w_wing,
                       z_f1, z_f2, z_f3, z_eave, z_ridge, mats, False, n_bays=nl,
                       bay_win=bay_l,

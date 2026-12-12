@@ -230,12 +230,26 @@ def setup_render_env(sc):
     sky.sun_rotation = math.radians(135.0)
     sky.air_density = 1.1
     out = nt.nodes.new("ShaderNodeOutputWorld")
-    nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
+    # r03: below-horizon rays get a neutral campus-ground colour instead of the sky texture's blue lower hemisphere
+    # (removes the blue horizon band seen in r02 between the ground edge and the horizon)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = -0.015
+    mr.inputs["From Max"].default_value = 0.02
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs[6].default_value = (0.34, 0.44, 0.27, 1.0)
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], mix.inputs["Factor"])
+    nt.links.new(sky.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Temporary render-only campus ground surround (NEVER saved to .blend!)
+    # Temporary render-only campus ground surround (NEVER saved to .blend!) — 4 km so it reaches the horizon
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=240.0)
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=60000.0)
     for v in bm.verts:
         v.co.z = -0.015
     me = bpy.data.meshes.new("_RenderGround"); bm.to_mesh(me); bm.free()
@@ -265,7 +279,7 @@ def point_cam(cam, loc, tgt, lens=28.0, ortho_scale=None):
         cam.data.type = "PERSP"
         cam.data.lens = lens
     cam.data.clip_start = 0.08
-    cam.data.clip_end = 1000.0
+    cam.data.clip_end = 200000.0
 
 
 def add_cutaway_planes(z_cut):
@@ -322,6 +336,20 @@ def render_suite(out_dir, only_prefixes=None):
         ("ext_08_se_complex_aerial.png",         (+92.0, -78.0, 52.0), (-4.0, +6.0, 6.0),  26.0, None, 135.0),
         ("ext_09_top_down_roof_plan.png",        (-2.0, +4.0, 150.0),  (-2.0, +4.0, 0.0),  35.0, 228.0, 135.0),
         ("ext_10_monument_and_portal_closeup.png",(+31.5, -33.5, 2.3), (+28.2, -16.5, 2.5), 23.0, None, 145.0),
+        # ---- r03 photo-matched + detail views (camera stations georeferenced from sources/gsv_metadata.json) ----
+        ("ext_11_hero_photomatch_wood_plaza_sculpture.png", (-9.5, -24.5, 1.75), (-45.0, -24.5, 7.4), 24.0, None, 70.0),
+        ("ext_12_sv04_photomatch_vawter_north_portal.png", (+21.24, +86.46, 1.9), (+21.70, +66.0, 6.8), 18.0, None, -35.0),
+        ("ext_13_sv01_photomatch_warren_south_portal.png", (+23.10, -26.83, 1.9), (+22.45, -6.0, 6.6), 18.0, None, 145.0),
+        ("ext_14_sv05_photomatch_vawter_nw.png",          (-19.83, +87.97, 1.9), (-0.5, +72.1, 5.6), 24.0, None, -35.0),
+        ("ext_15_sv07_photomatch_wood_west.png",          (-116.83, -24.39, 1.9), (-56.0, -27.3, 6.5), 22.0, None, 235.0),
+        ("ext_16_sv06_photomatch_wood_sw_annex.png",      (-105.58, -92.39, 1.9), (-55.0, -71.0, 5.0), 40.0, None, 235.0),
+        ("ext_17_sv02_photomatch_warren_east.png",        (+64.01, -28.34, 1.9), (+24.4, +2.2, 6.0), 24.0, None, 145.0),
+        ("ext_18_sv03_photomatch_vawter_east.png",        (+73.44, +89.04, 1.9), (+32.2, +60.6, 6.0), 24.0, None, -35.0),
+        ("ext_19_sv08_photomatch_wood_nw_wing.png",       (-103.08, +12.06, 1.9), (-54.0, +3.0, 6.0), 30.0, None, 235.0),
+        ("ext_20_garden_level_windows_closeup.png",          (+48.2, -6.7, 1.5), (+42.0, +2.2, 2.6), 26.0, None, 145.0),
+        ("ext_21_wood_pavilion_closeup.png",             (-31.0, -21.0, 2.0), (-42.4, -24.4, 6.2), 22.0, None, 70.0),
+        ("ext_22_sw_wedge_annex_aerial.png",             (-10.0, -95.0, 38.0), (-36.0, -50.0, 2.0), 26.0, None, 200.0),
+        ("ext_23_dining_west_lobe_aerial.png",           (-60.0, +60.0, 30.0), (-18.0, +28.0, 2.0), 26.0, None, -45.0),
     ]
     sc.cycles.samples = 48
     for fname, loc, tgt, lens, ortho, sun_rot in ext_views:
@@ -329,7 +357,7 @@ def render_suite(out_dir, only_prefixes=None):
             continue
         sky.sun_rotation = math.radians(sun_rot)
         w_bg.inputs["Strength"].default_value = 0.16
-        sc.view_settings.exposure = 0.0
+        sc.view_settings.exposure = -0.40
         point_cam(cam, loc, tgt, lens=lens, ortho_scale=ortho)
         sc.render.filepath = os.path.join(out_dir, fname)
         bpy.ops.render.render(write_still=True)
@@ -345,6 +373,8 @@ def render_suite(out_dir, only_prefixes=None):
     wr_ox, wr_oy, _ = fr_pt(-55.70, -24.40, 90.29, +11.22, -4.72, 0.0)
     # Wood Left Wing (2F Showcase Suites & 3-Sink Community Bath): origin at (-11.22,-4.72), yaw = +135.29°
     wl_ox, wl_oy, _ = fr_pt(-55.70, -24.40, 90.29, -11.22, -4.72, 0.0)
+    # Warren Right Wing: origin at Warren core child(+11.22,-4.72), yaw = 180.29 - 45 = 135.29
+    wv_ox, wv_oy, _ = fr_pt(+22.15, -13.59, 180.29, +11.22, -4.72, 0.0)
 
     int_views = [
         ("int_01_dining_grand_marketplace.png", (+11.2, 23.8, 2.8), (-4.0, 29.8, 2.2), 20.0),
@@ -354,18 +384,24 @@ def render_suite(out_dir, only_prefixes=None):
         ("int_05_dining_ada_restroom.png",      (-17.0, 36.85, 1.85), (-24.3, 37.10, 1.15), 18.0),
         ("int_06_wood_f1_grand_parlor.png",     fr_pt(-55.70, -24.40, 90.29, +2.0, -4.8, 2.85),
                                                 fr_pt(-55.70, -24.40, 90.29, -5.2, -7.8, 2.25), 20.0),
-        ("int_07_wood_f1_reception_stair.png",  fr_pt(-55.70, -24.40, 90.29, -2.5, -5.0, 2.85),
-                                                fr_pt(-55.70, -24.40, 90.29, +4.2, -7.5, 2.40), 20.0),
-        ("int_08_wood_f1_study_hall.png",       fr_pt(wr_ox, wr_oy, 45.29, +2.0, -3.2, 2.85),
-                                                fr_pt(wr_ox, wr_oy, 45.29, +18.0, -6.2, 2.10), 20.0),
-        ("int_09_wood_f2_oriel_lounge.png",     fr_pt(-55.70, -24.40, 90.29, -2.4, -3.6, 6.25),
-                                                fr_pt(-55.70, -24.40, 90.29, +0.4, -12.5, 5.80), 20.0),
-        ("int_10_wood_f2_student_suite.png",    fr_pt(wl_ox, wl_oy, 135.29, -7.8, -3.8, 6.20),
-                                                fr_pt(wl_ox, wl_oy, 135.29, -2.5, -1.8, 5.45), 18.0),
-        ("int_11_wood_f2_community_bath.png",   fr_pt(wl_ox, wl_oy, 135.29, -16.4, -8.3, 6.15),
-                                                fr_pt(wl_ox, wl_oy, 135.29, -22.8, -9.1, 5.50), 16.0),
-        ("int_12_warren_vawter_f1_lobby.png",   fr_pt(+22.15, -13.59, 180.29, +2.2, -4.6, 2.85),
-                                                fr_pt(+22.15, -13.59, 180.29, -5.2, -7.6, 2.30), 20.0),
+        ("int_07_wood_f1_reception_stair.png",  fr_pt(-55.70, -24.40, 90.29, -0.6, -3.2, 2.85),
+                                                fr_pt(-55.70, -24.40, 90.29, +4.6, -7.8, 2.20), 20.0),
+        ("int_08_wood_f1_study_hall.png",       fr_pt(wr_ox, wr_oy, 45.29, +8.0, -2.6, 2.85),
+                                                fr_pt(wr_ox, wr_oy, 45.29, +31.6, -6.5, 2.10), 20.0),
+        ("int_09_wood_f2_pavilion_bay_lounge.png", fr_pt(-55.70, -24.40, 90.29, -1.5, -7.0, 6.22),
+                                                fr_pt(-55.70, -24.40, 90.29, +0.3, -13.9, 5.82), 18.0),
+        ("int_10_wood_f2_student_suite.png",    fr_pt(wl_ox, wl_oy, 135.29, -1.1, -4.0, 6.22),
+                                                fr_pt(wl_ox, wl_oy, 135.29, -7.6, -1.9, 5.80), 16.0),
+        ("int_11_wood_f2_community_bath.png",   fr_pt(wl_ox, wl_oy, 135.29, -19.45, -7.90, 6.15),
+                                                fr_pt(wl_ox, wl_oy, 135.29, -19.60, -10.70, 5.00), 16.0),
+        ("int_15_wood_f2_bath_vanity_three_sinks.png", fr_pt(wl_ox, wl_oy, 135.29, -23.25, -9.0, 6.25),
+                                                fr_pt(wl_ox, wl_oy, 135.29, -16.6, -7.2, 5.35), 16.0),
+        ("int_12_warren_f1_entrance_lobby_mail_desk.png", fr_pt(+22.15, -13.59, 180.29, +5.5, -3.2, 2.75),
+                                                fr_pt(+22.15, -13.59, 180.29, -5.8, -7.8, 1.90), 16.0),
+        ("int_13_warren_f2_oriel_lounge.png",   fr_pt(+22.15, -13.59, 180.29, 0.0, -6.2, 4.68 + 1.55),
+                                                fr_pt(+22.15, -13.59, 180.29, 0.0, +0.5, 4.68 + 1.15), 18.0),
+        ("int_14_warren_f2_residential_corridor.png", fr_pt(wv_ox, wv_oy, 135.29, +2.0, -5.65, 4.68 + 1.60),
+                                                fr_pt(wv_ox, wv_oy, 135.29, +28.0, -5.65, 4.68 + 1.25), 20.0),
     ]
     sc.cycles.samples = 56
     sky.sun_rotation = math.radians(135.0)

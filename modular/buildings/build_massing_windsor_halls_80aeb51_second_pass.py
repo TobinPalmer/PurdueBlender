@@ -36,7 +36,7 @@ HALL_CFGS = {
         "z_f1": 1.20, "z_f2": 4.68, "z_f3": 7.76, "z_eave": 10.80,
         "z_ridge": 17.85, "z_gable": 18.70,   # LiDAR NDHM p95=18.21, max=18.77 m
         "L_left": 31.30, "L_right": 31.30, "w_wing": 11.30,
-        "n_bays_l": 5, "n_bays_r": 5,
+        "n_bays_l": 8, "n_bays_r": 8,
         "portal_on_courtyard": False,
         "plaque_key": "tex_plaque_warren",
     },
@@ -46,7 +46,7 @@ HALL_CFGS = {
         "z_f1": 1.22, "z_f2": 4.74, "z_f3": 7.88, "z_eave": 11.00,
         "z_ridge": 18.45, "z_gable": 19.40,   # LiDAR NDHM p95=18.59, max=19.48 m
         "L_left": 31.30, "L_right": 31.30, "w_wing": 11.30,
-        "n_bays_l": 5, "n_bays_r": 5,
+        "n_bays_l": 8, "n_bays_r": 8,
         "portal_on_courtyard": False,
         "plaque_key": "tex_plaque_vawter",
     },
@@ -56,7 +56,7 @@ HALL_CFGS = {
         "z_f1": 1.18, "z_f2": 4.62, "z_f3": 7.66, "z_eave": 10.65,
         "z_ridge": 17.50, "z_gable": 18.65,   # LiDAR NDHM p95=17.51, max=18.78 m
         "L_left": 32.00, "L_right": 32.00, "w_wing": 11.30,
-        "n_bays_l": 5, "n_bays_r": 5,
+        "n_bays_l": 8, "n_bays_r": 8,
         "portal_on_courtyard": True,          # Soaring 3-story East Limestone Oriel Portal facing 3rd St. Circular Plaza!
         "plaque_key": "tex_plaque_wood",
     },
