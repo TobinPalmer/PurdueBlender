@@ -1,0 +1,14 @@
+{
+  "Windsor_Interior_Walls_Floors": {
+    "baseline_faces": 17694,
+    "retained_deleted_faces": 0,
+    "remaining_faces": 17694,
+    "r05_faces": 17046
+  },
+  "Windsor_Interior_Furniture": {
+    "baseline_faces": 100970,
+    "retained_deleted_faces": 12588,
+    "remaining_faces": 88382,
+    "r05_faces": 87768
+  }
+}

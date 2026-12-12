@@ -1,0 +1,47 @@
+{
+  "version": "5.3.0",
+  "asset": "C:\\Users\\Tobin\\AppData\\Local\\Temp\\windsor_r06_checkpoint\\massing_windsor_halls_80aeb51.blend",
+  "collection": true,
+  "libraries": [],
+  "unpacked": [],
+  "glass": {
+    "WND_Glass_Clear": {
+      "diffuse": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "nodes": [
+        {
+          "Base Color": "<bpy_float[4], NodeSocketColor.default_value>",
+          "Roughness": "0.03999999910593033",
+          "Alpha": "0.23999999463558197",
+          "Transmission Weight": "0.0"
+        },
+        {
+          "Base Color": "<bpy_float[4], NodeSocketColor.default_value>",
+          "Roughness": "0.550000011920929",
+          "Alpha": "1.0",
+          "Transmission Weight": "0.0"
+        }
+      ]
+    },
+    "WND_Glass_Plain": {
+      "diffuse": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "nodes": [
+        {
+          "Base Color": "<bpy_float[4], NodeSocketColor.default_value>",
+          "Roughness": "0.019999999552965164",
+          "Alpha": "0.1599999964237213",
+          "Transmission Weight": "0.0"
+        }
+      ]
+    }
+  }
+}
