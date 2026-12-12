@@ -57,9 +57,9 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [9.18/10 ext · 8.88/10 int (r05)](audit/stewart_center/second_pass/review_r05/result.json) |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |
-| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [6.2/10 ext · 7.25/10 int (r09)](audit/neil_armstrong_hall/second_pass/review_r09/result.json) |
+| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | [8.97/10 ext · 8.42/10 int (r12)](audit/neil_armstrong_hall/second_pass/review_r12/result.json) |
 | 19 | [Stone Hall (STON)](modular/buildings/stone_hall_ston_d3f479a.blend) | Tobin | **[10.0/10 (r06)](audit/stone_hall_ston_d3f479a/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/stone_hall_ston_d3f479a/) |
-| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [6.2/10 ext · 6.75/10 int (r01)](audit/knoy_hall/second_pass/review_r01/result.json) |
+| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | [9.08/10 ext · 8.29/10 int (r02)](audit/knoy_hall/second_pass/review_r02/result.json) |
 | 21 | [Hall of Data Science and AI](modular/buildings/hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | **[10.0/10 (r03)](audit/hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hall_of_data_science_and_ai_dsai_c8a41cc/) |
 | 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | [9.5/10 ext (r02)](audit/american_railway_building/second_pass/review_r02/result.json) |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | **[10.0/10 (r04)](audit/brown_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/brown_laboratory_of_chemistry/) |
@@ -141,7 +141,7 @@ All **232** campus buildings are split across **Tobin** (143: odd ranks 1–231 
 | 99 | [Pi Beta Phi](modular/buildings/house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/house_301838781_891384f/) |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | **[10.0/10 (r02)](audit/massing_our_saviour_lutheran_church_118afa2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_our_saviour_lutheran_church_118afa2/) |
 | 101 | [McDonald's](modular/buildings/mcdonald_s_ab77b70.blend) | Tobin | **[10.0/10 (r02)](audit/mcdonald_s_ab77b70/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/mcdonald_s_ab77b70/) |
-| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [8.35/10 ext · 8.1/10 int (r01)](audit/massing_windsor_halls_80aeb51/second_pass/review_r01/result.json) |
+| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | [7.3/10 ext · 8.6/10 int (r02)](audit/massing_windsor_halls_80aeb51/second_pass/review_r02/result.json) |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | **[10.0/10 (r02)](audit/frieda_parker_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/frieda_parker_hall/) |
 | 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | [9.25/10 ext · 8.2/10 int (r01)](audit/massing_house_301840870_c45a5f4/second_pass/review_r01/result.json) |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | **[10.0/10 (r02)](audit/horticulture_building/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/horticulture_building/) |
