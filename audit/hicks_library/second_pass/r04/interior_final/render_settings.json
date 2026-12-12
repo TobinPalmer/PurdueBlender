@@ -1,0 +1,134 @@
+{
+  "asset_sha256": "632112f0b9d6f914b7e8ebeba76d799e8f4c0f869e7a9285423060ca438c4dce",
+  "blender": "5.3.0",
+  "group": "interior",
+  "views": {
+    "foyer_east": {
+      "location": [
+        0.949999988079071,
+        -0.9800000190734863,
+        1.5700000524520874
+      ],
+      "aim": [
+        8.4,
+        1.9,
+        1.37
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 24,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "foyer_west": {
+      "location": [
+        -0.800000011920929,
+        -0.8999999761581421,
+        1.5700000524520874
+      ],
+      "aim": [
+        -8.45,
+        1.97,
+        1.39
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 24,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "bridge": {
+      "location": [
+        0.05000000074505806,
+        -0.23999999463558197,
+        1.5499999523162842
+      ],
+      "aim": [
+        0.05,
+        5.58,
+        1.4
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 21,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "east_stair_from_g": {
+      "location": [
+        0.8500000238418579,
+        2.640000104904175,
+        -3.7300000190734863
+      ],
+      "aim": [
+        6.45,
+        3.12,
+        -2.27
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 19,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "west_stair_from_1f": {
+      "location": [
+        -0.9200000166893005,
+        4.619999885559082,
+        1.4800000190734863
+      ],
+      "aim": [
+        -7.54,
+        3.56,
+        -2.36
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 24,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "south_vestibule": {
+      "location": [
+        0.46000000834465027,
+        -5.960000038146973,
+        1.5700000524520874
+      ],
+      "aim": [
+        0,
+        -0.3,
+        1.49
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 21,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "ground_entry": {
+      "location": [
+        0.0,
+        -4.800000190734863,
+        -3.700000047683716
+      ],
+      "aim": [
+        0,
+        1.8,
+        -3.84
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 18,
+      "resolution": [
+        960,
+        600
+      ]
+    }
+  },
+  "samples": 8
+}
