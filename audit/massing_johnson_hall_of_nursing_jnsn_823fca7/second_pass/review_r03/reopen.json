@@ -1,0 +1,872 @@
+{
+  "asset_sha256": "230c12dc33ff0dcc31f544c600d20d7defa1285d39aa230ada25fbf492e4cf9a",
+  "blender": "5.3.0",
+  "scene": "Building_massing_johnson_hall_of_nursing_jnsn_823fca7",
+  "collection": "Asset_massing_johnson_hall_of_nursing_jnsn_823fca7",
+  "root_identity": true,
+  "active_meshes": 1116,
+  "bounds_m": [
+    [
+      -176.708572,
+      -133.656433
+    ],
+    [
+      201.392609,
+      244.169174
+    ],
+    [
+      0.0,
+      9.085
+    ]
+  ],
+  "gis_fid218": {
+    "vertices": 12,
+    "max_symmetric_xy_offset_m": 9.817300596121065e-06
+  },
+  "empty": [],
+  "missing_materials": [],
+  "external_images": [],
+  "linked_libraries": [],
+  "stair_stations": {
+    "northwest_1": [
+      {
+        "nominal_z": 0.21055555555555555,
+        "uv": [
+          -1.011566666666667,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread",
+          "hit_m": [
+            -169.99524,
+            232.92403,
+            0.21056
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.40111111111111114,
+        "uv": [
+          -0.6749000000000002,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.001",
+          "hit_m": [
+            -169.78242,
+            232.66315,
+            0.40111
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.5916666666666668,
+        "uv": [
+          -0.3382333333333334,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.002",
+          "hit_m": [
+            -169.56963,
+            232.40227,
+            0.59167
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.7822222222222223,
+        "uv": [
+          -0.0015666666666667162,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.003",
+          "hit_m": [
+            -169.35681,
+            232.1414,
+            0.78222
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.972777777777778,
+        "uv": [
+          0.33509999999999995,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.004",
+          "hit_m": [
+            -169.144,
+            231.88052,
+            0.97278
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.1633333333333336,
+        "uv": [
+          0.6717666666666666,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.005",
+          "hit_m": [
+            -168.9312,
+            231.61964,
+            1.16333
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.353888888888889,
+        "uv": [
+          1.0084333333333333,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.006",
+          "hit_m": [
+            -168.71838,
+            231.35876,
+            1.35389
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.5444444444444445,
+        "uv": [
+          1.3451000000000002,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.007",
+          "hit_m": [
+            -168.50557,
+            231.09789,
+            1.54444
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.735,
+        "uv": [
+          1.6817666666666666,
+          9.07
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.008",
+          "hit_m": [
+            -168.29277,
+            230.83701,
+            1.735
+          ]
+        },
+        "overhead": null
+      }
+    ],
+    "northwest_2": [
+      {
+        "nominal_z": 1.9255555555555557,
+        "uv": [
+          1.6615666666666664,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.009",
+          "hit_m": [
+            -167.12772,
+            231.81346,
+            1.92556
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.116111111111111,
+        "uv": [
+          1.3249,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.010",
+          "hit_m": [
+            -167.34052,
+            232.07434,
+            2.11611
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.3066666666666666,
+        "uv": [
+          0.9882333333333331,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.011",
+          "hit_m": [
+            -167.55333,
+            232.33522,
+            2.30667
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.4972222222222222,
+        "uv": [
+          0.6515666666666664,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.012",
+          "hit_m": [
+            -167.76613,
+            232.5961,
+            2.49722
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.687777777777778,
+        "uv": [
+          0.31489999999999974,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.013",
+          "hit_m": [
+            -167.97894,
+            232.85698,
+            2.68778
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.878333333333334,
+        "uv": [
+          -0.021766666666666934,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.014",
+          "hit_m": [
+            -168.19176,
+            233.11784,
+            2.87833
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.068888888888889,
+        "uv": [
+          -0.3584333333333336,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.015",
+          "hit_m": [
+            -168.40456,
+            233.37872,
+            3.06889
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.2594444444444446,
+        "uv": [
+          -0.6951000000000005,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.016",
+          "hit_m": [
+            -168.61737,
+            233.6396,
+            3.25944
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.45,
+        "uv": [
+          -1.031766666666667,
+          10.59
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.017",
+          "hit_m": [
+            -168.83018,
+            233.90048,
+            3.45
+          ]
+        },
+        "overhead": null
+      }
+    ],
+    "southeast_1": [
+      {
+        "nominal_z": 0.21055555555555555,
+        "uv": [
+          30.181433333333334,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.018",
+          "hit_m": [
+            -143.63727,
+            214.17023,
+            0.21056
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.40111111111111114,
+        "uv": [
+          30.6181,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.019",
+          "hit_m": [
+            -143.36125,
+            213.83186,
+            0.40111
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.5916666666666668,
+        "uv": [
+          31.054766666666666,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.020",
+          "hit_m": [
+            -143.08524,
+            213.4935,
+            0.59167
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.7822222222222223,
+        "uv": [
+          31.491433333333333,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.021",
+          "hit_m": [
+            -142.80922,
+            213.15514,
+            0.78222
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 0.972777777777778,
+        "uv": [
+          31.9281,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.022",
+          "hit_m": [
+            -142.53319,
+            212.81677,
+            0.97278
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.1633333333333336,
+        "uv": [
+          32.36476666666667,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.023",
+          "hit_m": [
+            -142.25717,
+            212.47841,
+            1.16333
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.353888888888889,
+        "uv": [
+          32.801433333333335,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.024",
+          "hit_m": [
+            -141.98116,
+            212.14005,
+            1.35389
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.5444444444444445,
+        "uv": [
+          33.2381,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.025",
+          "hit_m": [
+            -141.70514,
+            211.80168,
+            1.54444
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 1.735,
+        "uv": [
+          33.67476666666667,
+          17.64
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.026",
+          "hit_m": [
+            -141.42912,
+            211.4633,
+            1.735
+          ]
+        },
+        "overhead": null
+      }
+    ],
+    "southeast_2": [
+      {
+        "nominal_z": 1.9255555555555557,
+        "uv": [
+          33.64856666666667,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.027",
+          "hit_m": [
+            -140.12837,
+            212.55818,
+            1.92556
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.116111111111111,
+        "uv": [
+          33.2119,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.028",
+          "hit_m": [
+            -140.40439,
+            212.89655,
+            2.11611
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.3066666666666666,
+        "uv": [
+          32.77523333333333,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.029",
+          "hit_m": [
+            -140.6804,
+            213.23491,
+            2.30667
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.4972222222222222,
+        "uv": [
+          32.338566666666665,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.030",
+          "hit_m": [
+            -140.95644,
+            213.57327,
+            2.49722
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.687777777777778,
+        "uv": [
+          31.9019,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.031",
+          "hit_m": [
+            -141.23245,
+            213.91165,
+            2.68778
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 2.878333333333334,
+        "uv": [
+          31.465233333333334,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.032",
+          "hit_m": [
+            -141.50847,
+            214.25,
+            2.87833
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.068888888888889,
+        "uv": [
+          31.028566666666666,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.033",
+          "hit_m": [
+            -141.78448,
+            214.58838,
+            3.06889
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.2594444444444446,
+        "uv": [
+          30.5919,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.034",
+          "hit_m": [
+            -142.0605,
+            214.92674,
+            3.25944
+          ]
+        },
+        "overhead": null
+      },
+      {
+        "nominal_z": 3.45,
+        "uv": [
+          30.15523333333333,
+          19.340000000000003
+        ],
+        "tread": {
+          "object": "JNSN stair concrete tread.035",
+          "hit_m": [
+            -142.33652,
+            215.26511,
+            3.45
+          ]
+        },
+        "overhead": null
+      }
+    ]
+  },
+  "floor_spots": {
+    "ground": [
+      {
+        "uv": [
+          1.5,
+          16.0
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -163.03772,
+            235.35834,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          3.15,
+          23.45
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -156.22186,
+            238.78896,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          7.75,
+          4.8
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -167.76576,
+            223.43576,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          12.8,
+          24.25
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -149.50217,
+            231.81702,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          21.1,
+          10.2
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -155.14281,
+            216.50443,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          25.9,
+          23.52
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -141.78726,
+            221.20461,
+            0.02
+          ]
+        }
+      },
+      {
+        "uv": [
+          31.2,
+          18.45
+        ],
+        "slab": {
+          "object": "JNSN Ground slab",
+          "hit_m": [
+            -142.36577,
+            213.89297,
+            0.02
+          ]
+        }
+      }
+    ],
+    "upper": [
+      {
+        "uv": [
+          1.5,
+          16.0
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -163.03772,
+            235.35834,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          3.15,
+          23.45
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -156.22186,
+            238.78896,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          7.75,
+          4.8
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -167.76576,
+            223.43576,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          12.8,
+          24.25
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -149.50217,
+            231.81702,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          21.1,
+          10.2
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -155.14281,
+            216.50443,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          25.9,
+          23.52
+        ],
+        "slab": {
+          "object": "JNSN L2 slab",
+          "hit_m": [
+            -141.78726,
+            221.20461,
+            3.45
+          ]
+        }
+      },
+      {
+        "uv": [
+          31.2,
+          18.45
+        ],
+        "slab": null
+      }
+    ]
+  },
+  "route_spots": {
+    "sim_one_door": {
+      "start_uvz": [
+        3.96,
+        25.16,
+        1.56
+      ],
+      "end_uvz": [
+        3.96,
+        24.06,
+        1.56
+      ],
+      "hit": null
+    },
+    "sim_two_door": {
+      "start_uvz": [
+        3.44,
+        18.62,
+        1.56
+      ],
+      "end_uvz": [
+        3.44,
+        17.58,
+        1.56
+      ],
+      "hit": null
+    },
+    "northwest_upper_floor_transition": {
+      "start_uvz": [
+        -1.74,
+        8.99,
+        5.02
+      ],
+      "end_uvz": [
+        -2.55,
+        8.99,
+        5.02
+      ],
+      "hit": {
+        "object": "JNSN raised brick core.001",
+        "hit_m": [
+          -170.79092,
+          233.7729,
+          5.02
+        ]
+      }
+    },
+    "southeast_upper_floor_transition": {
+      "start_uvz": [
+        29.35,
+        19.62,
+        5.02
+      ],
+      "end_uvz": [
+        28.53,
+        19.62,
+        5.02
+      ],
+      "hit": null
+    }
+  }
+}
