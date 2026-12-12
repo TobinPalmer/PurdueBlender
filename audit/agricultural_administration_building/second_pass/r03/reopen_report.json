@@ -1,0 +1,119 @@
+{
+  "asset": "agricultural_administration_building.blend",
+  "revision": "R03 exterior and interior",
+  "sha256": "525f4060458bbfe6273c035e632e208dc6b2e99e101f14aa3aa6015963daf52d",
+  "blender": "5.3.0",
+  "asset_collection": "Asset_agricultural_administration_building",
+  "asset_basis": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bounds": [
+    [
+      -34.479888916015625,
+      -25.88571548461914,
+      -0.08320271223783493
+    ],
+    [
+      29.57671356201172,
+      16.883907318115234,
+      21.799999237060547
+    ]
+  ],
+  "external_libraries": [],
+  "external_images": [],
+  "asset_meshes": 248,
+  "empty_evaluated_meshes": [],
+  "footprint": {
+    "count": 24,
+    "source_count": 24,
+    "max_m": 1.4668292244451573e-06
+  },
+  "no_opaque_glazing_backup": true,
+  "probes": {
+    "east_storefront_base": {
+      "hit": false,
+      "coord": null
+    },
+    "east_storefront_head": {
+      "hit": false,
+      "coord": null
+    },
+    "north_arch": {
+      "hit": false,
+      "coord": null
+    },
+    "n_portal_raise_stone": {
+      "hit": false,
+      "coord": null
+    },
+    "east_stair_f01_void": {
+      "hit": false,
+      "coord": null
+    },
+    "east_stair_f02_void": {
+      "hit": false,
+      "coord": null
+    },
+    "west_stair_f02_void": {
+      "hit": false,
+      "coord": null
+    },
+    "attic_central_stair_void": {
+      "hit": false,
+      "coord": null
+    },
+    "hageman_entry": {
+      "hit": false,
+      "coord": null
+    },
+    "upper_slab_present": {
+      "hit": true,
+      "coord": [
+        12.430000305175781,
+        9.600000381469727,
+        7.53000020980835
+      ]
+    },
+    "upper_shell_solid_caps_removed": {
+      "hit": false,
+      "coord": null
+    }
+  },
+  "structural_floors": {
+    "B lower-level walking surface": 0.02500000037252903,
+    "AGAD floor 01 structural slab": 2.5,
+    "AGAD floor 02 structural slab": 7.53000020980835,
+    "AGAD floor 03 structural slab": 12.479999542236328
+  },
+  "interior_collections": {
+    "AGAD B raised basement and terrace": 79,
+    "AGAD F01 administration and advising": 75,
+    "AGAD F02 extension and ceremonial room": 80,
+    "AGAD F03 storage attic": 7,
+    "AGAD Vertical circulation and formal entry": 50,
+    "AGAD Named administrative and ceremonial spaces": 60
+  }
+}
