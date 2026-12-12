@@ -1,0 +1,110 @@
+{
+  "asset_sha256": "3670518ac2beec4b62dda4c8a6470a1eeb6434546e175333677ebc90a606fe30",
+  "engine": "CYCLES",
+  "samples": 5,
+  "lighting": "Saved asset lights, daylight world and sun",
+  "cameras": {
+    "high_bay_length": {
+      "location": [
+        9.4,
+        25.2,
+        1.7
+      ],
+      "target": [
+        4.5,
+        1.0,
+        4.2
+      ],
+      "lens_mm": 19,
+      "resolution": [
+        950,
+        650
+      ]
+    },
+    "high_bay_cross": {
+      "location": [
+        9.8,
+        12,
+        1.75
+      ],
+      "target": [
+        0,
+        1,
+        4.6
+      ],
+      "lens_mm": 17,
+      "resolution": [
+        950,
+        630
+      ]
+    },
+    "north_commons": {
+      "location": [
+        1.7,
+        29.5,
+        1.6
+      ],
+      "target": [
+        10,
+        26.6,
+        3.0
+      ],
+      "lens_mm": 17,
+      "resolution": [
+        850,
+        570
+      ]
+    },
+    "east_alcove": {
+      "location": [
+        17.3,
+        11.2,
+        1.45
+      ],
+      "target": [
+        25.1,
+        40.2,
+        1.45
+      ],
+      "lens_mm": 16,
+      "resolution": [
+        650,
+        850
+      ]
+    },
+    "teaching_lab": {
+      "location": [
+        7.0,
+        -6.0,
+        13.9
+      ],
+      "target": [
+        -20.8,
+        -17.2,
+        12.9
+      ],
+      "lens_mm": 22,
+      "resolution": [
+        900,
+        580
+      ]
+    },
+    "stair": {
+      "location": [
+        17.4,
+        26.6,
+        10.0
+      ],
+      "target": [
+        19.3,
+        30.4,
+        6.5
+      ],
+      "lens_mm": 16,
+      "resolution": [
+        700,
+        550
+      ]
+    }
+  }
+}
