@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\arms_r12\\modular\\buildings\\neil_armstrong_hall.blend",
+  "asset_sha256": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+  "collection": "Asset_neil_armstrong_hall",
+  "object_count": 1808,
+  "mesh_objects": 1772,
+  "bounds_min": [
+    -93.80796813964844,
+    -42.3197135925293,
+    -0.10000000149011612
+  ],
+  "bounds_max": [
+    89.69499206542969,
+    21.631999969482422,
+    22.9105167388916
+  ],
+  "size_m": [
+    183.50296020507812,
+    63.95171356201172,
+    23.010517120361328
+  ],
+  "blender": "5.3.0"
+}

@@ -1,0 +1,214 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\arms_r12\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+ "engine": "CYCLES CPU",
+ "samples": 10,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -0.12000000149011612,
+ "run_complete": true,
+ "cameras": [
+  {
+   "name": "atrium_sw",
+   "loc": [
+    -24.5,
+    -1.8,
+    1.65
+   ],
+   "look": [
+    -40.0,
+    -11.5,
+    1.65
+   ],
+   "lens": 16,
+   "shift": [
+    0,
+    0.18
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "atrium_sw.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "atrium_balcony",
+   "loc": [
+    -46.6,
+    -3.2,
+    7.55
+   ],
+   "look": [
+    -24.0,
+    -9.5,
+    7.0
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.05
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "atrium_balcony.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "nw_lobby",
+   "loc": [
+    -55.5,
+    2.5,
+    1.65
+   ],
+   "look": [
+    -67.0,
+    11.0,
+    1.65
+   ],
+   "lens": 16,
+   "shift": [
+    0,
+    0.2
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "nw_lobby.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "arms1010",
+   "loc": [
+    -53.554,
+    -28.825,
+    4.0
+   ],
+   "look": [
+    -62.097,
+    -18.894,
+    2.2
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.05
+   ],
+   "exposure": 0.3,
+   "res": [
+    850,
+    535
+   ],
+   "file": "arms1010.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "high_bay",
+   "loc": [
+    9.0,
+    0.5,
+    3.0
+   ],
+   "look": [
+    25.0,
+    -11.0,
+    3.0
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.2
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "high_bay.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "classroom_e",
+   "loc": [
+    40.0,
+    0.7,
+    1.6
+   ],
+   "look": [
+    35.8,
+    -12.0,
+    1.3
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.1
+   ],
+   "exposure": 0.3,
+   "res": [
+    850,
+    535
+   ],
+   "file": "classroom_e.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "w3_office",
+   "loc": [
+    -49.74,
+    -14.86,
+    13.55
+   ],
+   "look": [
+    -75.97,
+    -24.23,
+    13.8
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.08
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "w3_office.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "east_lobby",
+   "loc": [
+    66.0,
+    1.0,
+    1.65
+   ],
+   "look": [
+    81.0,
+    -10.0,
+    1.65
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.2
+   ],
+   "exposure": 0.3,
+   "res": [
+    850,
+    535
+   ],
+   "file": "east_lobby.png",
+   "hidden_objects": 0
+  }
+ ]
+}

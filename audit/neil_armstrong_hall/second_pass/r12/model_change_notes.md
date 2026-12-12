@@ -1,0 +1,16 @@
+# Neil Armstrong Hall r12
+
+Saved asset SHA-256 `3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974`. Built and reopened in Blender 5.3.0. The collection, root identity and evaluated bounds match the r11 reference. The build reported zero window openings crossed by a slab or ceiling. [R12 fresh-open checks](fresh_open.json).
+
+- The thin post beside the southwest entrance pier came from the interior stair hall partition extending past the west wall. The interior builder now clips that partition at the inner line of the wing. Three image rays that intersected the r11 plaster partition now hit the exterior brick, and the control ray still hits the photographed limestone pier. West-wing shell, curve and orientation remain based on the user's approved geometry. [Southwest source photo](../sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg).
+- Rebuilt atrium vestibule 1036's inner face as an angled assembly with glazed paired doors, individual push rails and a low silver-grey head. Seven internal curtain-wall piers follow the published plan; the portion above the rear entrance starts above the vestibule. The plan supports the angle and placement qualitatively, with opening spreads and frame dimensions estimated. [Purdue first-floor plan](../sources/purdue_engr_vibrant_arts_l1_plan.jpg) and [2025 atrium photograph](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_Hall_of_Engineering_interior_with_capsule.jpg).
+- The west second-floor lab corridor now has a glass-and-aluminum storefront, with a lower panel band, slim transoms, ochre piers, exposed concrete and polished terrazzo. The camera is placed in the west corridor from the source coverage. [Purdue 360 tour](https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html).
+- Darkened the suspended Apollo replica and reduced its direct spotlight energy to bring back the charcoal color in the 2025 photograph. Replaced the flat collar appearance with a deep rounded heat-shield profile. Archived legacy dome and compass pieces remain hidden in the model. Reduced fixture emission in the glazed W3 rooms for a closer daytime facade appearance. [2025 atrium photograph](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_Hall_of_Engineering_interior_with_capsule.jpg) and [2016 daylight exterior](../sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg).
+
+## Remaining evidence limits
+
+The r11 user-approved west wing has an existing discrepancy against Purdue GIS. The project records the comparison variant separately. The tower/wing geometry, smooth red canopy and existing local coordinate frame are preserved. [R11 GIS comparison](../variants/r11_gis_west_wall/README.md).
+
+Purdue places Amelia's Cafe on the lower level rather than on the modeled first floor. The basement and partial sub-basement remain within the documented below-grade exclusions. Exact upper pavilion office partitions, complete contemporary display contents and some rear vestibule dimensions remain unverified. [Purdue Amelia's Cafe publication](https://engineering.purdue.edu/AAE/spotlights/2023/2023-0131-amelias-reopens) and [Purdue emergency preparedness building overview](https://www.purdue.edu/operations/emergency-preparedness/arms/).
+
+Pending independent visual review.

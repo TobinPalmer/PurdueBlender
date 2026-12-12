@@ -1,0 +1,229 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\arms_r12\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+ "engine": "CYCLES CPU",
+ "samples": 10,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -0.12000000149011612,
+ "run_complete": true,
+ "cameras": [
+  {
+   "name": "close_SW_wing_curve",
+   "loc": [
+    -105,
+    -50,
+    5
+   ],
+   "look": [
+    -68,
+    -15,
+    10
+   ],
+   "lens": 35,
+   "sun": [
+    55,
+    -100
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "close_SW_wing_curve.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "drone_NW",
+   "loc": [
+    -112,
+    72,
+    46
+   ],
+   "look": [
+    -22,
+    2,
+    6
+   ],
+   "lens": 28,
+   "sun": [
+    60,
+    160
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "drone_NW.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_2016_02_courtyard",
+   "loc": [
+    -19,
+    -16,
+    1.7
+   ],
+   "look": [
+    -45,
+    -6,
+    9
+   ],
+   "lens": 20,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "match_2016_02_courtyard.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_rear_doors",
+   "loc": [
+    -36,
+    -34,
+    1.7
+   ],
+   "look": [
+    -34,
+    -12,
+    6
+   ],
+   "lens": 28,
+   "sun": [
+    50,
+    20
+   ],
+   "res": [
+    850,
+    535
+   ],
+   "file": "close_rear_doors.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "ecn_east_SE",
+   "loc": [
+    118,
+    -84,
+    20
+   ],
+   "look": [
+    66,
+    -18,
+    8
+   ],
+   "lens": 30,
+   "sun": [
+    45,
+    200
+   ],
+   "sun_energy": 1.2,
+   "sky": 0.8,
+   "res": [
+    850,
+    535
+   ],
+   "file": "ecn_east_SE.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "l2_west_lab_corridor",
+   "loc": [
+    -26.2,
+    10.38,
+    7.58
+   ],
+   "look": [
+    -45.0,
+    10.05,
+    7.56
+   ],
+   "lens": 18,
+   "res": [
+    850,
+    535
+   ],
+   "sky": 0.65,
+   "exposure": 0.35,
+   "file": "l2_west_lab_corridor.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "vestibule_r1036_inside",
+   "loc": [
+    -35.6,
+    -7.6,
+    1.6
+   ],
+   "look": [
+    -26.0,
+    -10.7,
+    1.62
+   ],
+   "lens": 20,
+   "res": [
+    850,
+    535
+   ],
+   "sky": 0.65,
+   "exposure": 0.25,
+   "file": "vestibule_r1036_inside.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "vestibule_r1036_atrium",
+   "loc": [
+    -34.0,
+    -4.0,
+    1.8
+   ],
+   "look": [
+    -25.5,
+    -10.25,
+    1.82
+   ],
+   "lens": 18,
+   "res": [
+    850,
+    535
+   ],
+   "sky": 0.65,
+   "exposure": 0.25,
+   "file": "vestibule_r1036_atrium.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "apollo_2025_view",
+   "loc": [
+    -42.8,
+    -4.0,
+    1.72
+   ],
+   "look": [
+    -35.5,
+    -5.8,
+    7.5
+   ],
+   "lens": 20,
+   "res": [
+    850,
+    535
+   ],
+   "sky": 0.65,
+   "exposure": -0.4,
+   "file": "apollo_2025_view.png",
+   "hidden_objects": 0
+  }
+ ]
+}

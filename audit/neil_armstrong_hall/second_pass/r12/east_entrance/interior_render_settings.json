@@ -1,0 +1,45 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\arms_r12\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+ "engine": "CYCLES CPU",
+ "samples": 10,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -0.12000000149011612,
+ "run_complete": true,
+ "cameras": [
+  {
+   "name": "dbwm_east_entrance_approx",
+   "loc": [
+    91,
+    -34,
+    1.65
+   ],
+   "look": [
+    75,
+    -11.2,
+    8.8
+   ],
+   "lens": 32,
+   "res": [
+    650,
+    850
+   ],
+   "sun": [
+    50,
+    170
+   ],
+   "sun_energy": 2.3,
+   "sky": 0.75,
+   "file": "dbwm_east_entrance_approx.png",
+   "hidden_objects": 0
+  }
+ ]
+}
