@@ -1,0 +1,154 @@
+{
+  "building_id": "massing_windsor_halls_80aeb51",
+  "revision": "r06",
+  "asset_path": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+  "asset_sha256": "19916292c2d07189e650b8d2d730f376dad66b07ba075849db773ca13915c67b",
+  "reviewer": "independent reviewer (did not build candidate)",
+  "reviewed_at": "2026-12-12 UTC",
+  "max_score": 10,
+  "score": 8.67,
+  "exterior_score": 8.67,
+  "interior_score": 7.54,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.62,
+      "evidence": [
+        "review_r04/source_comparisons.jpg",
+        "r04/ext_11_hero_photomatch_wood_plaza_sculpture.png",
+        "sources/purdue_housing_windsor_hero.jpg"
+      ],
+      "deductions": "Repeated similar casements and bright raised surrounds do not match variation; garden-level and courtyard windows unresolved."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.1,
+      "evidence": [
+        "review_r04/source_comparisons.jpg",
+        "r04/ext_11_hero_photomatch_wood_plaza_sculpture.png",
+        "sources/purdue_housing_windsor_hero.jpg"
+      ],
+      "deductions": "Oriel relief, entrances, terrace and sculpture remain simplified."
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "awarded": 1.8,
+      "evidence": [
+        "r04/ext_07_nw_complex_aerial.png",
+        "sources/indiana_2023_6in_windsor_overlay.jpg",
+        "sources/ndhm_heights_windsor_2018.json"
+      ],
+      "deductions": "Dining north lobe and roof transitions incomplete; high narrow trim lacks measurement."
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.28,
+      "evidence": [
+        "review_r04/source_comparisons.jpg",
+        "sources/purdue_housing_windsor_hero.jpg"
+      ],
+      "deductions": "Model brick and limestone are more uniform and flatter than photographed."
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.87,
+      "evidence": [
+        "r04/ext_14_sv05_photomatch_vawter_nw.png",
+        "sources/sv_05_vawter_nw_zoom.jpg"
+      ],
+      "deductions": "Obstructed source and missing close courtyard and dining facades prevent full verification."
+    }
+  },
+  "interior": {
+    "score": 7.54,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3,
+        "awarded": 2.35,
+        "evidence": [
+          "contact.jpg: r04/r05/r06 upper_lobby and upper_close",
+          "inspection.json",
+          "https://schooldesigns.com/Projects/purdue-university-windsor-dining-court-2/"
+        ],
+        "deductions": "Restored upper enclosure reverses r05 deletion; the lower dining datum, connections and residential level plans remain unverified."
+      },
+      "layout_follows_evidence": {
+        "max": 3,
+        "awarded": 1.86,
+        "evidence": [
+          "contact.jpg: photo_b, photo_c, photo_e and candidate daylight",
+          "inspection.json",
+          "review_r04/result.json"
+        ],
+        "deductions": "The Scholer program and photographed rooms do not establish the modeled zoning, circulation or capacity; residence sequence is inferred."
+      },
+      "signature_spaces": {
+        "max": 2,
+        "awarded": 1.6,
+        "evidence": [
+          "contact.jpg: photo_d and daylight",
+          "review_r04/source_comparisons.jpg",
+          "review_r04/result.json"
+        ],
+        "deductions": "Fireplace placement and dining room mapping are unknown; Wood parlor remains simplified compared with photograph."
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2,
+        "awarded": 1.73,
+        "evidence": [
+          "contact.jpg: photo_b, photo_e, daylight",
+          "review_r04/source_comparisons.jpg"
+        ],
+        "deductions": "Broad coffer/tile/oak vocabulary is present, but photographed dining service, window row, furnishings and parlor detailing are not matched; present-day appearance unknown."
+      }
+    },
+    "accepted": false
+  },
+  "evidence": {
+    "source_root": "..",
+    "direct_photos": "../../../../research/second_pass/buildings/massing_windsor_halls_80aeb51/r05_research/README.md",
+    "same_camera_contact": "contact.jpg",
+    "inspection": "inspection.json",
+    "r05_recovered_evaluator_result": "../review_r05/result.json"
+  },
+  "reviewed_views": [
+    "contact.jpg",
+    "review_r04/source_comparisons.jpg",
+    "r04/ext_07_nw_complex_aerial.png",
+    "r04/ext_11_hero_photomatch_wood_plaza_sculpture.png",
+    "r04/ext_14_sv05_photomatch_vawter_nw.png"
+  ],
+  "findings": [
+    "Acquire dated mapped plans/sections and identified present-day photographs, then establish level, window and room mapping.",
+    "Match the documented dining zones, service, windows, furniture and circulation once mapped; verify collisions and lobby/upper rooms.",
+    "Correct inherited exterior window, portal, terrace, material, and north lobe discrepancies with better references.",
+    "Reconcile r06 changes with the dedicated builder and re-open the saved result."
+  ],
+  "uncertainties": [
+    "Scholer photographs document a 2005 design, not proven current conditions.",
+    "Daylight is a temporary sky test, not measured illumination, a verified real sightline, or room match.",
+    "Furniture removal equals builder sections B/C, but their present-day obsolescence and spatial correspondence are not established.",
+    "Exterior evaluation carries forward some r04 views; geometry-coordinate comparison does not establish unchanged materials, transforms or every evaluated appearance."
+  ],
+  "gates": {
+    "identity": "pass, based on inherited sources",
+    "exterior_reference_coverage": "fail: obscured courtyard and dining facades",
+    "exterior_discrepancies": "fail: fa\u00e7ade, north lobe and trim differences",
+    "interior_reference_coverage": "fail: dated photographs without mapped plans/current views",
+    "interior_discrepancies": "fail: layout, datum, room mapping and details",
+    "fresh_reopen": "pass: Blender 5.3.0, all three exact files; inspection.json",
+    "expected_collection": "pass: Asset_massing_windsor_halls_80aeb51 present",
+    "portable_dependencies": "pass: no linked libraries or unpacked file images",
+    "material_slots": "pass: no polygon references empty or out-of-range slots in saved meshes",
+    "r04_wall_floor_recovery": "pass: face-coordinate multiset identical at 0.0001 m; same-camera visuals restore roof liner and truss",
+    "component_subtraction": "pass limited to generated B/C furniture face multiset; mapping to actual historic demolition is unproven",
+    "obstruction_and_furniture": "unverified globally: limited views show old fragments removed, no room-matched camera or comprehensive collision analysis",
+    "no_structural_footprint_regression": "pass limited to identical shell/roof local face coordinates; placement and alignment not checked",
+    "builder_reproducibility": "fail for integrated dedicated builder: r06 uses separate scratch snapshots",
+    "master_integration": "not assessed; Tobin/coordinator only"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}

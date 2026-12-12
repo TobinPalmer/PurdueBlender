@@ -1,0 +1,242 @@
+{
+  "r04": {
+    "file": "frozen r04 asset",
+    "sha256": "d62f137c5170d21b3edeb5441a416f079180104f54052661e5e2f8b5e00e4187",
+    "version": "5.3.0",
+    "libraries": 0,
+    "unpacked_images": [],
+    "collections": [
+      "Asset_massing_windsor_halls_80aeb51"
+    ],
+    "meshes": {
+      "Windsor_Exterior_Shell": {
+        "faces": 7015,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Foliage_Landscaping": {
+        "faces": 146732,
+        "slots": 6,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Glazing": {
+        "faces": 1066,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Furniture": {
+        "faces": 100970,
+        "slots": 53,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Walls_Floors": {
+        "faces": 17694,
+        "slots": 12,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Limestone_Trim_Signage": {
+        "faces": 101416,
+        "slots": 20,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Site_Plaza_Walks": {
+        "faces": 292,
+        "slots": 5,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Slate_Roofs": {
+        "faces": 1030,
+        "slots": 4,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      }
+    },
+    "bad_material_meshes": []
+  },
+  "r05": {
+    "file": "frozen r05 asset",
+    "sha256": "f563066547134fbcb063ea8e47458c84499e14c2d784b0a13acd34acfc418176",
+    "version": "5.3.0",
+    "libraries": 0,
+    "unpacked_images": [],
+    "collections": [
+      "Asset_massing_windsor_halls_80aeb51"
+    ],
+    "meshes": {
+      "R05_Dining_Photo_Informed": {
+        "faces": 2442,
+        "slots": 10,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Exterior_Shell": {
+        "faces": 7015,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Foliage_Landscaping": {
+        "faces": 146732,
+        "slots": 6,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Glazing": {
+        "faces": 1056,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Furniture": {
+        "faces": 87768,
+        "slots": 53,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Walls_Floors": {
+        "faces": 17046,
+        "slots": 12,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Limestone_Trim_Signage": {
+        "faces": 101416,
+        "slots": 20,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Site_Plaza_Walks": {
+        "faces": 292,
+        "slots": 5,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Slate_Roofs": {
+        "faces": 1030,
+        "slots": 4,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      }
+    },
+    "bad_material_meshes": []
+  },
+  "r06": {
+    "file": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+    "sha256": "19916292c2d07189e650b8d2d730f376dad66b07ba075849db773ca13915c67b",
+    "version": "5.3.0",
+    "libraries": 0,
+    "unpacked_images": [],
+    "collections": [
+      "Asset_massing_windsor_halls_80aeb51"
+    ],
+    "meshes": {
+      "R05_Dining_Photo_Informed": {
+        "faces": 2442,
+        "slots": 10,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Exterior_Shell": {
+        "faces": 7015,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Foliage_Landscaping": {
+        "faces": 146732,
+        "slots": 6,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Glazing": {
+        "faces": 1056,
+        "slots": 3,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Furniture": {
+        "faces": 88207,
+        "slots": 53,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Interior_Walls_Floors": {
+        "faces": 17694,
+        "slots": 12,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Limestone_Trim_Signage": {
+        "faces": 101416,
+        "slots": 20,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Site_Plaza_Walks": {
+        "faces": 292,
+        "slots": 5,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      },
+      "Windsor_Slate_Roofs": {
+        "faces": 1030,
+        "slots": 4,
+        "invalid_face_materials": 0,
+        "empty_slots": []
+      }
+    },
+    "bad_material_meshes": []
+  },
+  "diff_r04_r06": {
+    "R05_Dining_Photo_Informed": {
+      "removed": 0,
+      "added": 2442
+    },
+    "Windsor_Exterior_Shell": {
+      "removed": 0,
+      "added": 0
+    },
+    "Windsor_Foliage_Landscaping": {
+      "removed": 0,
+      "added": 0
+    },
+    "Windsor_Glazing": {
+      "removed": 10,
+      "added": 0
+    },
+    "Windsor_Interior_Furniture": {
+      "removed": 12763,
+      "added": 0
+    },
+    "Windsor_Interior_Walls_Floors": {
+      "removed": 0,
+      "added": 0
+    },
+    "Windsor_Limestone_Trim_Signage": {
+      "removed": 0,
+      "added": 0
+    },
+    "Windsor_Site_Plaza_Walks": {
+      "removed": 0,
+      "added": 0
+    },
+    "Windsor_Slate_Roofs": {
+      "removed": 0,
+      "added": 0
+    }
+  },
+  "component_check": {
+    "generated_faces": 12763,
+    "removed_faces": 12763,
+    "generated_not_removed": 0,
+    "removed_not_generated": 0,
+    "basis": "B/C builder furniture face multiset, vertex coordinates rounded 0.0001 m; not proof of real-world obsolescence"
+  }
+}
