@@ -1,0 +1,130 @@
+{
+  "building_id": "massing_alpha_kappa_lambda_88dda6c",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend",
+  "asset_sha256": "c2f1ae603aa30e226a0593fd7cc0edd161af1696308ecee9e875d487f8bdb545",
+  "reviewer": "independent review agent",
+  "reviewed_at": "2026-12-12T20:15:27.590506+00:00",
+  "exterior_score": 6.3,
+  "interior_score": 4.7,
+  "score": 4.7,
+  "max_score": 10,
+  "target_score": 7.0,
+  "passed_7": false,
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "User requested 7.0 pass target separately; accepted reserved for 10/10",
+  "accepted": false,
+  "criteria": [
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.6,
+      "sources": "A1, A2, D1",
+      "views": "hero_ne.png, roof.png",
+      "deduction": "Three-volume mass and roof steps recognizable; details and exact dimensions not verified."
+    },
+    {
+      "category": "exterior",
+      "maximum": 3,
+      "awarded": 1.9,
+      "sources": "P1, P2, H2, A1",
+      "views": "east.png, west.png, entrance.png",
+      "deduction": "Spandrel stacks added; portico, entrance, sign and chimney remain simplified; glazing looks opaque."
+    },
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.2,
+      "sources": "P1, A2, D1",
+      "views": "south.png, roof.png",
+      "deduction": "Cross-gable added but pitched roof reads smooth and glossy; rooftop detail is sparse."
+    },
+    {
+      "category": "exterior",
+      "maximum": 2,
+      "awarded": 1.0,
+      "sources": "P1, P2, H2",
+      "views": "entrance.png, hero_ne.png",
+      "deduction": "Brick bond and color variation, shingles, CMU and rail proportions lack photographic fidelity."
+    },
+    {
+      "category": "exterior",
+      "maximum": 1,
+      "awarded": 0.6,
+      "sources": "P1, P2, H2, A1, A2",
+      "views": "north.png, south.png, east.png, west.png",
+      "deduction": "Useful broad coverage but north and rear sources remain limited, historical or oblique."
+    },
+    {
+      "category": "interior",
+      "maximum": 3,
+      "awarded": 1.6,
+      "sources": "I1, P3",
+      "views": "foyer.png",
+      "deduction": "Door, sidelights and clerestory now suggested; real trim, door and surrounding openings remain simplified, with slab edges intruding visually."
+    },
+    {
+      "category": "interior",
+      "maximum": 3,
+      "awarded": 1.5,
+      "sources": "I2",
+      "views": "reception.png",
+      "deduction": "Ceiling grid and wainscot added but bare walls, sparse furniture and finish differ materially from photograph; location inferred."
+    },
+    {
+      "category": "interior",
+      "maximum": 2,
+      "awarded": 0.8,
+      "sources": "I3, I4, I5, I6",
+      "views": "living.png, cutaway.png",
+      "deduction": "Interior is sparse, furniture appears to float, and basement and historic functions are absent; present plan unverified."
+    },
+    {
+      "category": "interior",
+      "maximum": 2,
+      "awarded": 0.8,
+      "sources": "I3, interior_layout.md",
+      "views": "study.png, cutaway.png",
+      "deduction": "Study furniture and rooms are block-like; private room layout and circulation are inferred, not verified."
+    }
+  ],
+  "findings": [
+    "Rebuild the entrance, monument and terrace details against P1/P2, including legible sign and correct white railings.",
+    "Improve brick bond, shingle roughness, CMU texture and glazing against P1/P2.",
+    "Refine reception and foyer geometry, openings, trim and finishes against I1/I2.",
+    "Correct floating furniture and develop furnished, connected rooms; label unsupported layout as inferred.",
+    "Investigate whether historic basement functions can be modeled from reliable evidence."
+  ],
+  "evidence": [
+    "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/",
+    "research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/README.md",
+    "research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/interior_layout.md",
+    "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/review_r01/review.md"
+  ],
+  "reviewed_views": [
+    "hero_se.png",
+    "hero_ne.png",
+    "east.png",
+    "west.png",
+    "north.png",
+    "south.png",
+    "entrance.png",
+    "roof.png",
+    "foyer.png",
+    "reception.png",
+    "living.png",
+    "study.png",
+    "cutaway.png"
+  ],
+  "uncertainties": [
+    "Northern and west-return elevations are poorly documented; several exterior references are historical or aerial.",
+    "Private-room layout and reception location are inferred; historic basement configuration and present use are unknown.",
+    "No placement, master integration, dimensional survey or asset portability validation was performed.",
+    "Cameras are approximate rather than matched source camera positions; lighting is artificial."
+  ],
+  "gates": {
+    "hash_before_after_match": true,
+    "factory_startup_reopen": "Windows Blender 5.3.1",
+    "master_and_alignment": "not evaluated"
+  }
+}
