@@ -1,0 +1,18 @@
+00:00.880  blend            | Read blend: "/tmp/purdue-five/210/build/modular/buildings/alpha_epsilon_pi.blend"
+00:06.641  render           | Saved: '/tmp/purdue-five/210/review_r01/south.png'
+00:12.006  render           | Saved: '/tmp/purdue-five/210/review_r01/north.png'
+00:17.509  render           | Saved: '/tmp/purdue-five/210/review_r01/east.png'
+00:23.067  render           | Saved: '/tmp/purdue-five/210/review_r01/west.png'
+00:27.749  render           | Saved: '/tmp/purdue-five/210/review_r01/roof.png'
+00:32.093  render           | Saved: '/tmp/purdue-five/210/review_r01/oblique.png'
+Traceback (most recent call last):
+  File "/tmp/purdue-five/210/review_r01/inspect.py", line 18, in <module>
+    o.hide_render=not any(t in o.name for t in ('Interior','Partition','Lounge','Lobby','Dining','Kitchen','Bedroom','Stair','SecondPass_Interior'))
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/purdue-five/210/review_r01/inspect.py", line 18, in <genexpr>
+    o.hide_render=not any(t in o.name for t in ('Interior','Partition','Lounge','Lobby','Dining','Kitchen','Bedroom','Stair','SecondPass_Interior'))
+                               ^^^^^^
+AttributeError: 'NoneType' object has no attribute 'name'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

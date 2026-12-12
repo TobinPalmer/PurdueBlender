@@ -1,0 +1,55 @@
+{
+  "sha256": "1a975f85a27231fe4d6071f5f15cb552c3e4def0d15a69f0b3354df2120feea5",
+  "scene": "Building_alpha_epsilon_pi",
+  "collection": "Asset_alpha_epsilon_pi",
+  "objects": 874,
+  "images": [],
+  "libraries": [],
+  "hidden_render": [],
+  "root_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "counts": {
+    "AEPi_Facade_07_Bay_": 272,
+    "AEPi_Interior_": 3,
+    "AEPi_Ground_Partition_": 6,
+    "AEPi_SecondPass_Interior_": 60
+  },
+  "bay_bodies": [
+    "AEPi_Facade_07_Bay_1_L1_BayBody",
+    "AEPi_Facade_07_Bay_1_L2_BayBody",
+    "AEPi_Facade_07_Bay_1_L3_BayBody",
+    "AEPi_Facade_07_Bay_2_L1_BayBody",
+    "AEPi_Facade_07_Bay_2_L2_BayBody",
+    "AEPi_Facade_07_Bay_2_L3_BayBody",
+    "AEPi_Facade_07_Bay_3_L1_BayBody",
+    "AEPi_Facade_07_Bay_3_L2_BayBody",
+    "AEPi_Facade_07_Bay_3_L3_BayBody",
+    "AEPi_Facade_07_Bay_4_L1_BayBody",
+    "AEPi_Facade_07_Bay_4_L2_BayBody",
+    "AEPi_Facade_07_Bay_4_L3_BayBody"
+  ]
+}
