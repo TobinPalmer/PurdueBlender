@@ -1,0 +1,7 @@
+# Windsor Halls r05 dining checkpoint
+
+The r05 postprocess replaces the tall trussed dining room with lower seating and service ceilings, tile, oak dividers, guarded counters and seating. A provisional oak and stone fireplace vignette illustrates the 2005 renovation photographs. Window glazing in the dining preview is opaque. The exact room arrangement, floor datum, fireplace location, and present-day finishes still require evidence. The Vawter entry, Warren terrace, exterior window counts, roof and dining lobe remain open. [Research and source photographs](../../../../research/second_pass/buildings/massing_windsor_halls_80aeb51/r05_research/README.md)
+
+The saved library SHA-256 is `f563066547134fbcb063ea8e47458c84499e14c2d784b0a13acd34acfc418176`. The Blender 5.3 reopen report records the library contract and dependencies. Cycles CPU rendered the scenes at 16 samples and 960 × 600 pixels after reopening the asset. Cameras approximate the photo angles. [Reopen report](fresh_open.json) · [Seating](int_seating.png) · [Service](int_service.png) · [Fireplace](int_fireplace.png) · [Vawter exterior](ext_vawter.png)
+
+Rebuild by running [revision.py](revision.py) in Blender 5.3 with the frozen r04 asset and a separate output path after `--`. The original dedicated builder produces the building before this postprocess. To reproduce the review renders, open the saved r05 asset and run [verify_render.py](verify_render.py) with the output directory after `--`. Independent review is pending.
