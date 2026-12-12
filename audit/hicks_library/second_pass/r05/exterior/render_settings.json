@@ -1,0 +1,238 @@
+{
+  "asset_sha256": "6778b8e563c809fb1509f6e872fc7b1c62d5d66c4bc3cc275a1fe695cace5a23",
+  "blender": "5.3.0",
+  "group": "exterior",
+  "views": {
+    "east_storefront": {
+      "location": [
+        20.899999618530273,
+        -1.399999976158142,
+        1.5800000429153442
+      ],
+      "aim": [
+        12.35,
+        1.2,
+        1.6
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 26,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "east": {
+      "location": [
+        40.0,
+        0.0,
+        3.700000047683716
+      ],
+      "aim": [
+        0,
+        0,
+        1.85
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        455
+      ]
+    },
+    "west": {
+      "location": [
+        -40.0,
+        0.0,
+        3.700000047683716
+      ],
+      "aim": [
+        0,
+        0,
+        1.85
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        455
+      ]
+    },
+    "north": {
+      "location": [
+        0.0,
+        40.0,
+        3.700000047683716
+      ],
+      "aim": [
+        0,
+        0,
+        1.85
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        455
+      ]
+    },
+    "south": {
+      "location": [
+        0.0,
+        -40.0,
+        3.700000047683716
+      ],
+      "aim": [
+        0,
+        0,
+        1.85
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        455
+      ]
+    },
+    "northeast": {
+      "location": [
+        36.0,
+        28.0,
+        13.0
+      ],
+      "aim": [
+        0,
+        0,
+        1.4
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "northwest": {
+      "location": [
+        -36.0,
+        28.0,
+        13.0
+      ],
+      "aim": [
+        0,
+        0,
+        1.4
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "southeast": {
+      "location": [
+        36.0,
+        -28.0,
+        13.0
+      ],
+      "aim": [
+        0,
+        0,
+        1.4
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "southwest": {
+      "location": [
+        -36.0,
+        -28.0,
+        13.0
+      ],
+      "aim": [
+        0,
+        0,
+        1.4
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 40,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "roof": {
+      "location": [
+        0.0,
+        0.0,
+        44.0
+      ],
+      "aim": [
+        0,
+        0,
+        0
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 45,
+      "resolution": [
+        960,
+        720
+      ]
+    },
+    "west_entrance": {
+      "location": [
+        -20.5,
+        -1.2200000286102295,
+        1.6399999856948853
+      ],
+      "aim": [
+        -12.3,
+        1.2,
+        1.62
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 25,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "northeast_toe": {
+      "location": [
+        18.399999618530273,
+        11.600000381469727,
+        2.049999952316284
+      ],
+      "aim": [
+        14.97,
+        7.45,
+        0.82
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 26,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "phys23": {
+      "location": [
+        16.681276321411133,
+        9.907698631286621,
+        0.7764999866485596
+      ],
+      "aim": null,
+      "projection": "MATCH",
+      "size_or_lens": 0,
+      "resolution": [
+        924,
+        614
+      ]
+    }
+  },
+  "samples": 7
+}
