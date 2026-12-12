@@ -1,0 +1,70 @@
+{
+  "asset_sha256": "2279e9d3809fde25a1e8af4d95c8ee3516d65f57cff1d0a0bc7d6134b8996699",
+  "blender": "5.3.0",
+  "scene": "Building_stewart_center",
+  "collection": "Asset_stewart_center",
+  "objects": 1234,
+  "bounds": [
+    [
+      -74.30000305175781,
+      -58.025001525878906,
+      -5.960464477539063e-08
+    ],
+    [
+      64.25,
+      42.15999984741211,
+      24.0
+    ]
+  ],
+  "root_transforms": {
+    "AssetRoot_stewart_center": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "linked_libraries": [],
+  "external_images": [],
+  "lights": {
+    "Loeb_Stage_Key": 5500.0,
+    "Loeb_House_Wash": 3800.0,
+    "HSSE_Main_Light": 300.0,
+    "Ringel_Light_1": 40.0,
+    "Ringel_Light_2": 40.0,
+    "Ringel_Light_3": 40.0,
+    "Ringel_Light_4": 40.0,
+    "STEW_Lantern_Light_60.0": 80.0,
+    "STEW_Lantern_Light_85.0": 80.0,
+    "STEW_Lantern_Light_110.0": 80.0,
+    "STW2_Foyer_Coffer_Light_1": 360.0,
+    "STW2_Foyer_Coffer_Light_2": 360.0,
+    "STW2_Foyer_Coffer_Light_3": 360.0,
+    "STW5_Welcome overhead": 170.0,
+    "STW5_Welcome overhead.001": 170.0,
+    "STW5_Welcome overhead.002": 170.0,
+    "STW5_Welcome overhead.003": 170.0,
+    "STW5_Welcome overhead.004": 170.0,
+    "STW5_Welcome overhead.005": 170.0
+  }
+}

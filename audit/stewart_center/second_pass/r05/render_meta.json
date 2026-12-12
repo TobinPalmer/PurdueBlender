@@ -1,0 +1,76 @@
+{
+  "asset_sha256": "2279e9d3809fde25a1e8af4d95c8ee3516d65f57cff1d0a0bc7d6134b8996699",
+  "engine": "CYCLES",
+  "samples": 8,
+  "lighting": "Saved asset lights, daylight world and sun",
+  "cameras": {
+    "welcome_desk": {
+      "location": [
+        47.35,
+        -40.61,
+        2.65
+      ],
+      "target": [
+        50.55,
+        -38.5,
+        1.96
+      ],
+      "lens_mm": 20,
+      "resolution": [
+        1200,
+        740
+      ]
+    },
+    "conference": {
+      "location": [
+        55.18,
+        -40.09,
+        2.65
+      ],
+      "target": [
+        57.75,
+        -43.6,
+        1.74
+      ],
+      "lens_mm": 19,
+      "resolution": [
+        1100,
+        720
+      ]
+    },
+    "loeb": {
+      "location": [
+        -41,
+        22,
+        2.8
+      ],
+      "target": [
+        -61,
+        22,
+        6.4
+      ],
+      "lens_mm": 20,
+      "resolution": [
+        1200,
+        750
+      ]
+    },
+    "west": {
+      "location": [
+        -93,
+        22,
+        2.3
+      ],
+      "target": [
+        -74,
+        22,
+        4.3
+      ],
+      "lens_mm": 29,
+      "resolution": [
+        1200,
+        750
+      ]
+    }
+  }
+}
