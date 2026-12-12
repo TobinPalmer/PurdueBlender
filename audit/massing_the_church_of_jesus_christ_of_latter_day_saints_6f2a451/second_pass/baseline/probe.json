@@ -1,0 +1,19 @@
+{
+  "sha256": "415a63df6bdbc6cd6f345eb712bde19167f20e4db88d3b0fe383ceb140fdceef",
+  "vertex_count": 264,
+  "polygon_count": 183,
+  "bounds_min": [
+    -342.5260925292969,
+    -306.7158203125,
+    -0.25119999051094055
+  ],
+  "bounds_max": [
+    -319.1072998046875,
+    -273.77447509765625,
+    5.900000095367432
+  ],
+  "collections": [
+    "Asset_massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451"
+  ],
+  "external_images": []
+}
