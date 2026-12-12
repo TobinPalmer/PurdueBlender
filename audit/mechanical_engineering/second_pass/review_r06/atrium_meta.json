@@ -1,0 +1,40 @@
+{
+ "asset_sha256": "331263918bb10ef60ff0d5cb66a1e245838536f5faf46af43a4b15975c1a6d79",
+ "engine": "CYCLES CPU",
+ "denoiser": "OIDN",
+ "view_transform": "AgX",
+ "views": [
+  {
+   "name": "rv_atrium_f2_matched",
+   "eye": [
+    -30.62621307373047,
+    -6.57861328125,
+    9.5
+   ],
+   "target": [
+    -5.4768218994140625,
+    -9.495452880859375,
+    9.0
+   ],
+   "lens": 20,
+   "exposure": 1.5,
+   "samples": 10
+  },
+  {
+   "name": "rv_stair_landing_matched",
+   "eye": [
+    15.110864639282227,
+    41.260799407958984,
+    5.099999904632568
+   ],
+   "target": [
+    8.104268074035645,
+    47.28388977050781,
+    5.0
+   ],
+   "lens": 22,
+   "exposure": 1.5,
+   "samples": 10
+  }
+ ]
+}
