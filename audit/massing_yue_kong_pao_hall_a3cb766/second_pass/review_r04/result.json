@@ -1,0 +1,90 @@
+{
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "revision": "r04",
+  "asset_path": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
+  "asset_sha256": "57ac9e572c0a8450ec638e731befa0e4e065e903633111ab82e124dd57fb6042",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "reviewed_at": "2026-12-12T05:25:00Z",
+  "score": 9.36,
+  "exterior_score": 9.36,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.82,
+      "finding": "The seven tall south bays, door groups, rear loading openings and tower glazing are recognizable. Visible interior lighting, mullion and reflectance details and current coverage on minor facades leave uncertainty."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.33,
+      "finding": "Curved perimeter, projecting box volumes, tall fly tower and south inscription read clearly. Some jamb, brick movement-joint, entry, and finish transitions appear more schematic than the photographed building."
+    },
+    "proportions_roof_and_mass": {
+      "max": 2.0,
+      "awarded": 1.94,
+      "finding": "Multiple roof volumes and loading structures agree broadly with the imagery, LiDAR, and floor composites. Small rooftop equipment shapes and several fine transitions are estimated."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.36,
+      "finding": "The photographed tan-brown brick, gray volumes and blue-green facade are present. Modeled masonry and glazing are more uniform and reflective brightness is stronger in places."
+    },
+    "whole_exterior_consistency": {
+      "max": 1.0,
+      "awarded": 0.91,
+      "finding": "No sampled shell manifold issues or interior envelope overrun beyond 75 mm. Curtainwall transmission and some rear/east close detailing remain visually simplified."
+    }
+  },
+  "max_score": 10,
+  "interior_score": 8.33,
+  "interior": {
+    "score": 8.33,
+    "status": "partial",
+    "criteria": {
+      "layout_elevations_and_partitions": {
+        "max": 3.0,
+        "awarded": 2.52,
+        "finding": "The main above-grade hall organization, vertical double-height spaces and theatre position are recognizable against Purdue plans. Most backstage/private detailed partitions and the basement programme remain incomplete."
+      },
+      "architecture_and_circulation": {
+        "max": 2.5,
+        "awarded": 2.09,
+        "finding": "Both shell dividers are absent at the sampled Mallett and scene-shop room points. The Mallett floor and seating are visible across the continuous room."
+      },
+      "signature_spaces_and_furnishings": {
+        "max": 2.0,
+        "awarded": 1.67,
+        "finding": "Hansen tiers, rear booth and red chairs, Mallett thrust arrangement, blue drum and Rueff galleries are recognizable. Seat upholstery, technical rigging, bust and displays are simplified or substitutes."
+      },
+      "materials_and_lighting": {
+        "max": 1.5,
+        "awarded": 1.36,
+        "finding": "The bright full-height partition has disappeared, restoring the black-box character. Stage and lighting hardware remain representative, and a narrow light strip interrupts the rendered finish."
+      },
+      "whole_interior_completeness": {
+        "max": 1.0,
+        "awarded": 0.69,
+        "finding": "Major public rooms and their main clear volumes are modeled. Below-grade spaces, backstage and technical fit-out, and room-specific photographic coverage remain incomplete."
+      }
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "gates": {
+    "identity": "pass",
+    "collection": "pass",
+    "reopen": "pass",
+    "portability": "pass",
+    "masonry_manifold": "pass",
+    "interior_envelope_75mm": "pass",
+    "no_material_interior_discrepancies": "partial",
+    "interior_completeness": "fail"
+  },
+  "evidence": {
+    "independent_exact_inspection": "r04/fresh_open.json",
+    "independent_baseline_inspection": "r03/fresh_open.json",
+    "same_camera_comparison": "mallett_seam_before_after.jpg"
+  }
+}
