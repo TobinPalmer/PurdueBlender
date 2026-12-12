@@ -1295,7 +1295,7 @@ def relocate():
         ob.location = Vector(ob["sp_orig"]) + off
 
 
-INTERIOR_MODULE = "build_neil_armstrong_hall_interior"
+INTERIOR_MODULE = "build_neil_armstrong_hall_interior_r12"
 
 
 def load_interior():
@@ -1362,7 +1362,11 @@ def main():
     for m in list(bpy.data.materials):
         if m.users == 0:
             bpy.data.materials.remove(m)
-    bpy.ops.wm.save_mainfile(compress=True)
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if argv:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(argv[0]), compress=True)
+    else:
+        bpy.ops.wm.save_mainfile(compress=True)
     print("ARMS_SP_DONE", len(bpy.data.collections[COLL].objects))
 
 

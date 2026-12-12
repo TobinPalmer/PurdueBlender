@@ -27,7 +27,7 @@ ROOT = None
 SLABS = []      # (outer, holes, ztop, thickness, label) for the window check
 INST = []       # instanced furniture objects
 LOG = []
-RELEASE = "dev"  # the frozen per-revision copy gets its tag here (cache scratch mk_release.py)
+RELEASE = "r12 a 2026-12-11"  # the frozen per-revision copy gets its tag here (cache scratch mk_release.py)
 
 
 # ---------------------------------------------------------------- first-pass capture
@@ -179,7 +179,10 @@ def add_materials(MM):
     M["ceiling"] = m
     M["lamp"] = _mat(P + "Lamp_Panel", (0.95, 0.95, 0.92), 0.5, emit=3.0, ecol=(1.0, 0.95, 0.86))[0]
     # r11: dimmer panels for the glass top floors (review_r09: W3 light grids glare through the ribbon glazing)
-    M["lamp_dim"] = _mat(P + "Lamp_Panel_Dim", (0.90, 0.90, 0.88), 0.5, emit=0.8, ecol=(1.0, 0.95, 0.86))[0]
+    M["lamp_dim"] = _mat(P + "Lamp_Panel_Dim", (0.90, 0.90, 0.88), 0.5, emit=0.22, ecol=(1.0, 0.95, 0.86))[0]
+    M["ochre"] = _mat(P + "Corridor_Ochre", (0.54, 0.36, 0.11), 0.70)[0]
+    M["corridor_sill"] = _mat(P + "Corridor_Sill_Brush_Champagne", (0.48, 0.43, 0.34), 0.55, 0.20)[0]
+    M["exit_red"] = _mat(P + "Interior_Equipment_Red", (0.37, 0.027, 0.016), 0.55)[0]
     M["oak"] = _mat(P + "Oak_Door", (0.45, 0.30, 0.17), 0.5)[0]
     M["whitepanel"] = _mat(P + "White_Panel", (0.82, 0.82, 0.80), 0.4)[0]
     M["whitesteel"] = _mat(P + "White_Steel", (0.86, 0.86, 0.85), 0.35, 0.3)[0]
@@ -207,8 +210,8 @@ def add_materials(MM):
     _speckle(nt, b, (0.33, 0.33, 0.32), (0.21, 0.21, 0.205), 45.0)
     M["stone_grey"] = m
     # int3: darker and less metallic; the int2 renders showed the capsule near-white under its four spots
-    M["capsule"] = _mat(P + "Capsule_Grey", (0.16, 0.165, 0.17), 0.5, 0.1)[0]
-    M["capsule_base"] = _mat(P + "Capsule_Base", (0.11, 0.11, 0.115), 0.6, 0.05)[0]
+    M["capsule"] = _mat(P + "Capsule_Grey", (0.066, 0.071, 0.076), 0.43, 0.26)[0]
+    M["capsule_base"] = _mat(P + "Capsule_Base", (0.030, 0.033, 0.038), 0.61, 0.12)[0]
     M["flag_red"] = _mat(P + "Flag_Red", (0.45, 0.04, 0.05), 0.6)[0]
     M["flag_blue"] = _mat(P + "Flag_Blue", (0.05, 0.07, 0.24), 0.6)[0]
     # atrium east wall: large cream stone-look panels in stack bond (Commons 2025 photo)
@@ -1238,6 +1241,28 @@ def hole_rails(mb, h, z, open_side):
                 rail(mb, [p0, p1], z)
 
 
+def west_lab_corridor(mb, z, zt):
+    """Purdue OFE north-lab corridor, polished terrazzo and aluminum storefront."""
+    y, y_far = COR_W
+    head = min(z + 2.72, CEIL[z])
+    for xa, xb in ((-48.0, -40.0), (-40.0, -32.0), (-32.0, -22.0)):
+        # Solid ochre piers carry the visual break between separate labs.
+        bx(mb, "ochre", xa, y - 0.09, xa + 0.42, y + 0.09, z, head)
+        x_door = xa + 1.45
+        glasswall(mb, (xa + 0.42, y), (x_door - 0.48, y), z, head, pitch=1.05, sill=0.07)
+        glasswall(mb, (x_door + 0.48, y), (xb - 0.05, y), z, head, pitch=1.25, sill=0.07)
+        glasswall(mb, (x_door - 0.48, y), (x_door + 0.48, y), z, z + 2.17, pitch=1.0, sill=0.13)
+        for x0, x1 in ((xa + 0.42, x_door - 0.48), (x_door + 0.48, xb - 0.05)):
+            bx(mb, "corridor_sill", x0, y - 0.05, x1, y + 0.05, z + 0.60, z + 0.66)
+            bx(mb, "frame", x0, y - 0.04, x1, y + 0.04, z + 2.16, z + 2.21)
+            bx(mb, "whitepanel", x0, y - 0.055, x1, y - 0.04, z + 0.09, z + 0.60)
+        bx(mb, "stainless", x_door + 0.29, y - 0.10, x_door + 0.33, y - 0.037, z + 0.88, z + 1.13)
+        bx(mb, "plaster", xa, y - 0.075, xb, y + 0.075, head, zt)
+    for x in (-43.5, -35.5, -26.0):
+        bx(mb, "column", x, y_far - 0.17, x + 0.44, y_far + 0.07, z, head)
+    rug(mb, rect(-48.0, y + 0.02, -22.0, y_far - 0.02), z, mat="terrazzo")
+
+
 def bar_level(mb, z):
     zt, out, n = wall_top(z), piece(G["BAR"]), 0
     T = G["T"]
@@ -1245,7 +1270,13 @@ def bar_level(mb, z):
     cuts = list(G.get("NORTH_CUTS_W") or [-48.0] + sorted(53.0 - 3.6667 * k for k in range(14, 28) if 53.0 - 3.6667 * k > -45.0))
     n += rooms(mb, XY, cuts, COR_W[1], 16.75, z, zt, kind="office", door_v=COR_W[1], out=out)
     iwall(mb, (-48.0, COR_W[1]), (-48.0, 16.75), z, zt)
-    iwall(mb, (-48.0, COR_W[0]), (-2.5, COR_W[0]), z, zt, doors=((1.5, 1.0), (9.5, 1.0), (17.5, 1.0), (27.5, 1.8), (39.0, 1.0)))
+    if z == L2:
+        west_lab_corridor(mb, z, zt)
+        iwall(mb, (-22.0, COR_W[0]), (-2.5, COR_W[0]), z, zt,
+              doors=((1.5, 1.8), (13.0, 1.0)))
+    else:
+        iwall(mb, (-48.0, COR_W[0]), (-2.5, COR_W[0]), z, zt,
+              doors=((1.5, 1.0), (9.5, 1.0), (17.5, 1.0), (27.5, 1.8), (39.0, 1.0)))
     for x in (-48.0, -40.0, -32.0, -22.0):
         iwall(mb, (x, ATR_N), (x, COR_W[0]), z, zt)
     for x0, x1, y0 in ((-48.0, -40.0, ATR_N), (-40.0, -32.0, ATR_N), (-32.0, -22.0, ATR_N), (-22.0, -12.0, -2.6)):
@@ -1403,11 +1434,34 @@ def atrium(mb):
     # curved L2 balcony and L3 edge guards
     rail(mb, G["bezier"](BALC[2], BALC[1], BALC[0], 14), L2)
     rail(mb, [(bar_line_x(ATR_N) + 0.3, ATR_N), (-48.0, ATR_N)], L3)
-    # grey vestibule inside the rear doors (Commons 2025 photo), glass door pairs on its north side
-    iwall(mb, (-31.4, -12.25), (-31.4, -8.3), L1, 3.6, t=0.2, mat="seawolf")
-    iwall(mb, (-31.4, -8.3), (ATR_X[1], -8.3), L1, 3.6, t=0.2, mat="seawolf", doors=((2.8, 2.0, 2.6), (6.6, 2.0, 2.6)),
-          leaf="intglass")
-    bx(mb, "seawolf", -31.5, -12.25, ATR_X[1] - 0.08, -8.2, 3.6, 3.75)
+    # Room 1036: angled inner door line and silver-grey enclosure, from
+    # the registered first-floor atrium plan and the 2025 Commons photo.
+    outer_y = -12.25
+    A, inner_east = V2((-31.45, -7.45)), V2((ATR_X[1], -10.08))
+    t = (inner_east - A).normalized()
+    n = Vector((-t.y, t.x))
+    length = (inner_east - A).length
+    iwall(mb, (-31.45, outer_y), A, L1, 3.52, t=0.2, mat="seawolf")
+    for s0, s1 in ((0.0, 0.65), (3.05, 4.70), (7.10, length)):
+        glasswall(mb, A + t * s0, A + t * s1, L1, 3.03, pitch=1.1, sill=0.20)
+    for anchor in (0.65, 4.70):
+        for i in range(2):
+            p0 = A + t * (anchor + 1.20 * i)
+            p1 = p0 + t * 1.20
+            glasswall(mb, p0, p1, L1, 2.72, pitch=1.2, sill=0.20)
+            mb.box("stainless", p0 + t * 0.26 + n * 0.055, t, n, 0.68, 0.034, 1.0, 1.06)
+        glasswall(mb, A + t * anchor, A + t * (anchor + 2.40), 2.72, 3.03, pitch=2.4)
+    mb.box("seawolf", A - n * 0.12, t, n, length, 0.22, 3.02, 3.57)
+    cap = [(-31.45, outer_y), (ATR_X[1], outer_y), tuple(inner_east), tuple(A)]
+    mb.quad("seawolf", [Vector((x, y, 3.57)) for x, y in cap])
+    mb.quad("seawolf", [Vector((x, y, 3.51)) for x, y in reversed(cap)])
+    # Seven pale structural columns just inboard of the sunshade glazing.
+    # Keep the two eastern door routes free.
+    for x in (-44.55, -41.30, -38.05, -34.80, -31.55, -28.3, -25.05):
+        if x < -31.6:
+            bx(mb, "whitepanel", x, -11.82, x + 0.27, -11.45, L1, zred(-11.45))
+        else:
+            bx(mb, "whitepanel", x, -11.82, x + 0.27, -11.45, 3.60, zred(-11.45))
     # polished grey stone over the atrium floor (Commons 2025 photo)
     rug(mb, xyclip(B, x0=-48.0, x1=ATR_X[1], y1=ATR_N), L1, mat="stone_grey")
     # benches along the lab wall and by the curtain wall
@@ -1502,7 +1556,9 @@ def place_atrium_fp(mb):
     it); its four cables re-rigged from the hatch ring up to the red ceiling; the four RCS blocks re-used as spot-light
     cans hung from the truss bottom chords and aimed at the capsule (with the four first-pass spots); one lounge group."""
     C = CAP_C
-    place(fp("ARMS_Terrazzo_Inlay_Ring_", "ARMS_Compass_Radial_"), C, z0=L1 + 0.016, s=(0.4, 0.4, 1.0), tag="inlay")
+    for piece in fp("ARMS_Terrazzo_Inlay_Ring_", "ARMS_Compass_Radial_"):
+        piece.hide_render = True
+        piece.hide_set(True)
     vis = fp("ARMS_Apollo_Command_Module", "ARMS_Apollo_HeatShield", "ARMS_Apollo_Docking_Probe")
     cm = [o for o in vis if o.name.startswith("ARMS_Apollo_Command_Module")]
     if cm:
@@ -1521,7 +1577,11 @@ def place_atrium_fp(mb):
         hs = [o for o in vis if "HeatShield" in o.name]
         if hs:
             l2, h2 = r8box(hs)
-            dome(mb, "capsule_base", C, 0.49 * min(h2.x - l2.x, h2.y - l2.y), 0.32, CAP_Z + 0.003)
+            for piece in hs:
+                piece.hide_render = True
+                piece.hide_set(True)
+            dome(mb, "capsule_base", C, 0.49 * min(h2.x - l2.x, h2.y - l2.y),
+                 0.55, CAP_Z + 0.15, n=64, rings=10)
         mw = r8m(cm[0])
         ws = [mw @ v.co for v in cm[0].data.vertices]
         ztop = max(p.z for p in ws)
@@ -1565,6 +1625,7 @@ def place_atrium_fp(mb):
                                         Matrix.Translation(-c0))
             if k < len(spots):
                 spots[k].matrix_world = Matrix.Translation(F + (aim - F).normalized() * 0.17) @ q
+                spots[k].data.energy *= 0.28
         LOG.append("capsule: grey CM at (%.1f, %.1f) z %.2f-%.2f, hatch ring r %.2f; %d cables, %d cans, %d spots" % (
             C.x, C.y, CAP_Z - 0.32, zt, rt, len(fp("ARMS_Suspension_Cable_")), len(cans), len(spots)))
     place(fp("ARMS_Lounge_Sofa_1", "ARMS_Coffee_Table_1"), (-38.0, -10.5), z0=L1, tag="lounge1")
@@ -1751,7 +1812,10 @@ def west_wing(mb):
             inst(T["stall"], "wc", wpt(a0 + 0.9 * i, WLOB_B - 0.85), phi, L1)
     for a in (22.18, 26.98):
         inst(T["sink"], "wc", wpt(a, 26.3), phi + math.pi / 2, L1)
-    iwall(mb, wpt(-2.6, WLOB_B), wpt(WST_A, WLOB_B), L1, zt1, doors=((4.1, 1.0),))
+    # Clip the stair-hall partition to the west wing inner line. Its outer
+    # end projected through the west brick facade and read as a second pier.
+    iwall(mb, wpt(-2.6, WLOB_B), wpt(WST_A, WLOB_B), L1, zt1,
+          doors=((4.1, 1.0),), poly=wo)
     n += furnish(T, "class", wing_cell(-2.0, 33.2, 3.1, 41.2), L1, ax=U)
     for r in (wrect(-1.5, 0.25, 32.5, 3.35), wrect(-1.5, 3.35, 5.925, WCOR_B[0]), wrect(26.075, 3.35, 33.0, WCOR_B[0]),
               wrect(-2.5, WCOR_B[0], 32.5, WCOR_B[1]), wrect(-3.0, WLOB_B, WST_A, 41.45)):

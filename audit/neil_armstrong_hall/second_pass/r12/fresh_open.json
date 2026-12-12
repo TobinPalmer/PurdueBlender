@@ -1,0 +1,33 @@
+{
+  "asset_path": "modular/buildings/neil_armstrong_hall.blend",
+  "asset_sha256": "3d2723e40aaed84d6f4eacb1f8476d798be6694f1cf8a02dbda340904e41a974",
+  "version": "5.3.0",
+  "scene": "Building_neil_armstrong_hall",
+  "collection": "Asset_neil_armstrong_hall",
+  "root": "AssetRoot_neil_armstrong_hall",
+  "root_is_identity": true,
+  "bounds_m": [
+    [
+      -93.808,
+      89.695
+    ],
+    [
+      -42.32,
+      21.632
+    ],
+    [
+      -0.1,
+      22.911
+    ]
+  ],
+  "mesh_count": 1772,
+  "object_count": 1808,
+  "external_images": [],
+  "materialless_meshes": [],
+  "southwest_view_probe": {
+    "284,400": "ARMS_SP_SW_Wing_brick",
+    "284,443": "ARMS_SP_SW_Wing_brick",
+    "284,492": "ARMS_SP_SW_Wing_brick",
+    "316,480": "ARMS_SP_SW_Wing_lime"
+  }
+}
