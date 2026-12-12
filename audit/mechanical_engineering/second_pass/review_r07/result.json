@@ -1,0 +1,498 @@
+{
+  "building_id": "mechanical_engineering",
+  "revision": "r07",
+  "asset_path": "modular/buildings/mechanical_engineering.blend",
+  "asset_sha256": "8199925d3460870e50ce2b1517477050aebc071cb3d72d5159797ff98e62681a",
+  "reviewer": "independent visual reviewer",
+  "reviewed_at": "2026-12-12T01:22:07+00:00",
+  "review_mode": "exterior_and_interior",
+  "score": 9.22,
+  "exterior_score": 9.22,
+  "interior_score": 9.18,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.78,
+      "strength": "The 1932 bar has the visible 14-bay and 3-bay wings flanking the pavilion, four bays on the NE end and the distinct F3 triple. The Gatewood front has four repeated bays and two upper windows over the porch. Its photographed return has four windows per row. The 1942 stair glass block is eight by twelve.",
+      "citations": [
+        "I17",
+        "M02",
+        "M16",
+        "M17",
+        "M24",
+        "coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "Current ground-level observations remain incomplete for 1932 SE, the 1929 light court and ends, parts of 1942 SE, and the Gatewood courtyard and south returns.",
+          "source_evidence": [
+            "M16",
+            "M17",
+            "coverage_matrix.md"
+          ],
+          "model_views": [
+            "principal/se.jpg",
+            "principal/s.jpg"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "Gatewood lower pairs now have the documented widths, but the central band and upper mullion profiles are still heavier and simpler than the reflective aluminum units in M02 and I17.",
+          "source_evidence": [
+            "M02",
+            "I17",
+            "M24"
+          ],
+          "model_views": [
+            "rv_m02_gatewood.png",
+            "rv_m24_return_matched.png"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.37,
+      "strength": "The 1932 crest is wide and chamfered, and the fanlight sits inside a continuous limestone intrados. The Gatewood plaque and 1942 parapet diamonds remain present.",
+      "citations": [
+        "M02",
+        "M20",
+        "M21",
+        "M22",
+        "M23"
+      ],
+      "deductions": [
+        {
+          "points": 0.07,
+          "reason": "Rounded raised rosettes and thick, shallow surface lettering approximate the original fine relief and incised lettering.",
+          "source_evidence": [
+            "M20",
+            "M22"
+          ],
+          "model_views": [
+            "rv_m20_portal_up.png",
+            "rv_m21_portal_frontal.png"
+          ]
+        },
+        {
+          "points": 0.06,
+          "reason": "Arch/vestibule profiles retain small differences, including the less articulated historic door head and Gatewood capital molding.",
+          "source_evidence": [
+            "M02",
+            "M21",
+            "M23"
+          ],
+          "model_views": [
+            "rv_m02_gatewood.png",
+            "rv_m21_portal_frontal.png"
+          ]
+        }
+      ]
+    },
+    "proportions_and_roof": {
+      "max": 2,
+      "awarded": 1.91,
+      "strength": "Five connected wings and principal roof profiles agree with the orthophoto. A narrower muted brown 1929 gable with flanking decks is closer to M16 and M17.",
+      "citations": [
+        "I11",
+        "M16",
+        "M17"
+      ],
+      "deductions": [
+        {
+          "points": 0.06,
+          "reason": "Additional louvers and equipment are useful, but the penthouse assemblies, vent pedestals and roof-edge fittings read more regular and simplified than M16 and M17.",
+          "source_evidence": [
+            "M16",
+            "M17"
+          ],
+          "model_views": [
+            "rv_roof_1929_close.png",
+            "principal/top.jpg"
+          ]
+        },
+        {
+          "points": 0.03,
+          "reason": "Some rear roof and bridge junctions remain estimated from the aerials and plans.",
+          "source_evidence": [
+            "M16",
+            "M17",
+            "I11"
+          ],
+          "model_views": [
+            "principal/se.jpg",
+            "principal/top.jpg"
+          ]
+        }
+      ]
+    },
+    "materials_colour_and_depth": {
+      "max": 1.5,
+      "awarded": 1.28,
+      "strength": "The darker warm brick, subdued gable and graphite flat roofs improve the wing materials in daylight.",
+      "citations": [
+        "M02",
+        "M05",
+        "M16",
+        "M17",
+        "M24"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "The 1942 and Gatewood glass reveal prominent white fixture rectangles at daytime exposure; the corresponding architectural photos are dominated by darker reflections and interiors appear subtler.",
+          "source_evidence": [
+            "M02",
+            "M24",
+            "M05"
+          ],
+          "model_views": [
+            "rv_m24_return_matched.png",
+            "principal/n.jpg",
+            "rv_east_1942.png"
+          ]
+        },
+        {
+          "points": 0.1,
+          "reason": "The flat decks read as a high-contrast repeating mottled pattern and the 1929 flanks are lighter under neutral sky than the weathered dark surfaces in the orthophoto.",
+          "source_evidence": [
+            "M16",
+            "M17"
+          ],
+          "model_views": [
+            "rv_roof_1929_close.png",
+            "principal/top.jpg"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.88,
+      "strength": "The principal elevations, corner views and overhead render show a consistent multi-wing composition with no visible placement regression.",
+      "citations": [
+        "M16",
+        "M17",
+        "coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.12,
+          "reason": "The complete modeled complex exceeds what current photo angles verify. Aerial and plan coverage cannot verify rear-window reveals and terrace details.",
+          "source_evidence": [
+            "M16",
+            "M17",
+            "coverage_matrix.md"
+          ],
+          "model_views": [
+            "principal/s.jpg",
+            "principal/e.jpg",
+            "principal/top.jpg"
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "source_index": "audit/mechanical_engineering/second_pass/reference_index.json",
+    "reference_ids": [
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I17",
+      "I18",
+      "I27",
+      "I28",
+      "I31",
+      "I34",
+      "I39",
+      "M02",
+      "M05",
+      "M16",
+      "M17",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "coverage_matrix.md"
+    ],
+    "facade_coverage": "audit/mechanical_engineering/second_pass/coverage_matrix.md",
+    "fresh_open": "fresh_open.json",
+    "prior_comparisons": [
+      "audit/mechanical_engineering/second_pass/review_r05/",
+      "audit/mechanical_engineering/second_pass/review_r06/"
+    ],
+    "connector_continuity": "connector_probe.json"
+  },
+  "reviewed_views": [
+    "rv_1023_down_steps.png",
+    "rv_1023_up_steps.png",
+    "rv_atrium_f2_matched.png",
+    "rv_atrium_storefront.png",
+    "rv_cut_ground.png",
+    "rv_cut_plan_z6_5.png",
+    "rv_cut_second.png",
+    "rv_cut_third.png",
+    "rv_east_1942.png",
+    "rv_i28_1929_corridor.png",
+    "rv_int_1929_shop.png",
+    "rv_int_atrium.png",
+    "rv_int_bar_f1.png",
+    "rv_int_classroom.png",
+    "rv_m02_gatewood.png",
+    "rv_m20_portal_up.png",
+    "rv_m21_portal_frontal.png",
+    "rv_m24_return_matched.png",
+    "rv_roof_1929_close.png",
+    "rv_stair_landing_matched.png",
+    "principal/e.jpg",
+    "principal/n.jpg",
+    "principal/ne.jpg",
+    "principal/nw.jpg",
+    "principal/s.jpg",
+    "principal/se.jpg",
+    "principal/sw.jpg",
+    "principal/top.jpg",
+    "principal/w.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Gatewood connector and 1932 small rooms",
+      "required_correction": "Resolve the photo-documented Gatewood ramp and landing and obtain further as-built sources for exact minor partitions and finishes."
+    },
+    {
+      "facade_or_feature": "Historic portal stair and Hollander Atrium",
+      "required_correction": "Check the landings, two levels of daylight glazing, atrium storefront exposure and lighting from photo-matched positions."
+    },
+    {
+      "facade_or_feature": "Rear and court elevations",
+      "required_correction": "Obtain current elevations or photographs to verify openings, recesses and junctions."
+    }
+  ],
+  "uncertainties": [
+    "Rear elevation, courtyard and narrow light court photography remains incomplete.",
+    "Some roof equipment and internal room finishes are approximate.",
+    "Basements were excluded from the above-grade model scope."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Named 1932 portal, Gatewood porch, four eras, LiDAR roof heights and footprint match."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "Rear and court face photographs remain incomplete. Plans and aerials confirm their broad positions only."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "I27 stair has materially less openness and diffuse daylight than photographed. The Gatewood inter-wing grade change and remaining interior details are still open. The prior r06 portal intrados discrepancy is resolved."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Exact r07 reopened in new Blender 5.3 process. Compare fresh_open.json and SHA in each independent render metadata file."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Asset_mechanical_engineering has 312 objects, 302 meshes and a single identity root."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "No linked libraries, external images or mesh objects with missing materials."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Independently measured visible bounds match the r05 independent implementation using visible world vertices: x -55.176..62.785, y -30.772..58.600, z 0.0..23.300. The top view preserves the four-era envelope."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "interior": {
+    "score": 9.18,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3,
+        "awarded": 2.82,
+        "strength": "Separate cuts show aligned room bands and the open atrium. The lower 1932 F1 and raised 1929 F1 levels now join through a clear stepped connector at 1023.",
+        "citations": [
+          "I10",
+          "I11",
+          "I27",
+          "I39"
+        ],
+        "deductions": [
+          {
+            "points": 0.08,
+            "reason": "The Gatewood ramp and landing appearance remain unverified and incompletely represented; the new 1023 detail dims are plan-fitted estimates.",
+            "source_evidence": [
+              "I10",
+              "I11",
+              "I39"
+            ],
+            "model_views": [
+              "rv_cut_ground.png",
+              "rv_1023_up_steps.png"
+            ]
+          },
+          {
+            "points": 0.1,
+            "reason": "The ground stair glass opens up part of the switchback, but the landing-to-upper stair relationship remains tight and does not reproduce the open bright volume in I27.",
+            "source_evidence": [
+              "I27",
+              "I10",
+              "I11"
+            ],
+            "model_views": [
+              "rv_stair_open.png",
+              "rv_stair_landing_matched.png"
+            ]
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3,
+        "awarded": 2.84,
+        "strength": "The main wing zoning, corridor and pod topology, atrium and classroom follow the plans. The 1932 major room sequence across G through F3 has been revised against the 2025 plans.",
+        "citations": [
+          "I10",
+          "I11",
+          "I12",
+          "I13",
+          "I28",
+          "I31",
+          "I34"
+        ],
+        "deductions": [
+          {
+            "points": 0.05,
+            "reason": "The major room groups agree with the 2025 diagrams, while exact partition offsets, smaller subdivided rooms and core finish details remain fitted approximations.",
+            "source_evidence": [
+              "I10",
+              "I11",
+              "I12",
+              "I13"
+            ],
+            "model_views": [
+              "rv_cut_ground.png",
+              "rv_cut_plan_z6_5.png",
+              "rv_cut_second.png",
+              "rv_cut_third.png"
+            ]
+          },
+          {
+            "points": 0.11,
+            "reason": "The 1929 F1 corridor has the correct single-loaded window wall, pods and inlay, but the near pier occludes the documented glazed lab frontage. Machine placement is indicative.",
+            "source_evidence": [
+              "I28",
+              "I31",
+              "I34"
+            ],
+            "model_views": [
+              "rv_i28_1929_corridor.png",
+              "rv_int_1929_shop.png"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2,
+        "awarded": 1.8,
+        "strength": "The Hollander Atrium has the Heavilon clock, new storefront and display cases, the lecture room has stepped rows and linear lighting, and the shop now distinguishes mills and lathes.",
+        "citations": [
+          "I14",
+          "I15",
+          "I18",
+          "I27"
+        ],
+        "deductions": [
+          {
+            "points": 0.1,
+            "reason": "The new display frontage reads as a row of isolated display boxes and narrowly framed openings; the real atrium has broader lab transoms, active visible rooms and a continuous occupied edge.",
+            "source_evidence": [
+              "I18",
+              "I14"
+            ],
+            "model_views": [
+              "rv_int_atrium.png",
+              "rv_atrium_storefront.png"
+            ]
+          },
+          {
+            "points": 0.07,
+            "reason": "The historic portal stair remains more compressed than the open two-level stair with large daylight glazing in the renovation photograph.",
+            "source_evidence": [
+              "I27"
+            ],
+            "model_views": [
+              "rv_stair_landing_matched.png"
+            ]
+          },
+          {
+            "points": 0.03,
+            "reason": "The classroom reproduces the broad envelope and fixture pattern, while side exit and small furniture details remain simplified.",
+            "source_evidence": [
+              "I15"
+            ],
+            "model_views": [
+              "rv_int_classroom.png"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_and_lighting": {
+        "max": 2,
+        "awarded": 1.72,
+        "strength": "Linear classroom fixtures and timber-topped clear balcony rails improve on r05. Shop lighting is sufficient to identify the new machines.",
+        "citations": [
+          "I14",
+          "I15",
+          "I18",
+          "I31",
+          "I34"
+        ],
+        "deductions": [
+          {
+            "points": 0.15,
+            "reason": "The Hollander Atrium still renders flatter and dimmer than reference, with little illuminated spill from the ceiling and case lights and lower roof-well brightness.",
+            "source_evidence": [
+              "I14",
+              "I18"
+            ],
+            "model_views": [
+              "rv_int_atrium.png",
+              "rv_atrium_f2_matched.png"
+            ]
+          },
+          {
+            "points": 0.13,
+            "reason": "Case contents, shop fixtures and lab furniture remain schematic; the real spaces show a richer finish and more identifiable display and equipment detailing.",
+            "source_evidence": [
+              "I18",
+              "I15",
+              "I31",
+              "I34"
+            ],
+            "model_views": [
+              "rv_atrium_storefront.png",
+              "rv_int_classroom.png",
+              "rv_int_1929_shop.png"
+            ]
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "scope_exclusions": [
+      "Below-grade basements"
+    ]
+  },
+  "valid": true,
+  "overall_accepted": false
+}

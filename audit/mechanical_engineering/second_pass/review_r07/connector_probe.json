@@ -1,0 +1,262 @@
+{
+  "asset_sha256": "8199925d3460870e50ce2b1517477050aebc071cb3d72d5159797ff98e62681a",
+  "modeled_rise_m": 1.55,
+  "floor_samples": [
+    {
+      "v": 11.7,
+      "floor": {
+        "z": 3.458,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo_check"
+      }
+    },
+    {
+      "v": 12.6,
+      "floor": {
+        "z": 3.794,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 13.3,
+      "floor": {
+        "z": 4.139,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 14.2,
+      "floor": {
+        "z": 4.483,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 14.9,
+      "floor": {
+        "z": 4.828,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 15.8,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 18.9,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "v": 19.7,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "v": 20.5,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    }
+  ],
+  "opening_rays": [
+    {
+      "u": 40.8,
+      "z": 5.4,
+      "collision": null
+    },
+    {
+      "u": 40.8,
+      "z": 6.35,
+      "collision": null
+    },
+    {
+      "u": 40.8,
+      "z": 6.9,
+      "collision": null
+    },
+    {
+      "u": 42.4,
+      "z": 5.4,
+      "collision": null
+    },
+    {
+      "u": 42.4,
+      "z": 6.35,
+      "collision": null
+    },
+    {
+      "u": 42.4,
+      "z": 6.9,
+      "collision": null
+    },
+    {
+      "u": 42.95,
+      "z": 5.4,
+      "collision": null
+    },
+    {
+      "u": 42.95,
+      "z": 6.35,
+      "collision": null
+    },
+    {
+      "u": 42.95,
+      "z": 6.9,
+      "collision": null
+    }
+  ],
+  "doorway_seam_samples": [
+    {
+      "u": 40.8,
+      "v": 19.4,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 40.8,
+      "v": 19.48,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 40.8,
+      "v": 19.52,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 40.8,
+      "v": 19.55,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 40.8,
+      "v": 19.58,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 40.8,
+      "v": 19.62,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.4,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.48,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.52,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.55,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.58,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.35,
+      "v": 19.62,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.4,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.48,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_int_wall"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.52,
+      "floor": {
+        "z": 5.0,
+        "object": "ME_SP_Interior_1932_Bar_terrazzo"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.55,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.58,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    },
+    {
+      "u": 42.95,
+      "v": 19.62,
+      "floor": {
+        "z": 5.008,
+        "object": "ME_SP_Interior_1929_terrazzo"
+      }
+    }
+  ]
+}
