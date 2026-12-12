@@ -1,0 +1,378 @@
+{
+ "blend": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy04/knoy_hall.blend",
+ "sha256": "7e1c9d68590a087f4db8deb7fff8097933af243843823279ce39b5ba10010473",
+ "bytes": 1269069,
+ "objects": 215,
+ "mesh_objects": 197,
+ "min_z": [
+  "KNOY2_Entrance_Ramp_And_Walls",
+  -0.05
+ ],
+ "volumes": {
+  "alcove_W_N": [
+   "W_N",
+   7.7001,
+   11.300199999999998,
+   0.05,
+   1.3,
+   0.5,
+   2.6500000000000004
+  ],
+  "porch_ENT": [
+   "ENT",
+   6.08,
+   10.7,
+   0.05,
+   2.7199999999999998,
+   0.5,
+   3.33
+  ],
+  "recess_SED": [
+   "SED",
+   2.9,
+   17.157182265213137,
+   0.05,
+   0.45,
+   0.05,
+   3.33
+  ],
+  "recess_ENT": [
+   "ENT",
+   0.6,
+   3.7800000000000002,
+   0.05,
+   0.45,
+   0.05,
+   3.33
+  ]
+ },
+ "inside": {
+  "alcove_W_N": {
+   "KNOY2_Doors_Exterior": 16
+  },
+  "porch_ENT": {
+   "KNOY2_Entrance_Storefront_Frames": 16,
+   "KNOY2_Entrance_Ramp_And_Walls": 6
+  },
+  "recess_SED": {},
+  "recess_ENT": {}
+ },
+ "rays": {
+  "alcove_W_N": [
+   {
+    "u": 8.02011,
+    "z": 0.8,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 8.02011,
+    "z": 1.6,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 8.02011,
+    "z": 2.4,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 8.76013,
+    "z": 0.8,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 8.76013,
+    "z": 1.6,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 8.76013,
+    "z": 2.4,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 9.50015,
+    "z": 0.8,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 1.31
+   },
+   {
+    "u": 9.50015,
+    "z": 1.6,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 1.31
+   },
+   {
+    "u": 9.50015,
+    "z": 2.4,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 1.31
+   },
+   {
+    "u": 10.240169999999999,
+    "z": 0.8,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 10.240169999999999,
+    "z": 1.6,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 10.240169999999999,
+    "z": 2.4,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 10.98019,
+    "z": 0.8,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 10.98019,
+    "z": 1.6,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   },
+   {
+    "u": 10.98019,
+    "z": 2.4,
+    "hit": "KNOY2_Glazing_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 1.35
+   }
+  ],
+  "porch_ENT": [
+   {
+    "u": 6.3,
+    "z": 1.3,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 6.3,
+    "z": 2.2,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 6.3,
+    "z": 3.1,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 7.4,
+    "z": 1.3,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 7.4,
+    "z": 2.2,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 7.4,
+    "z": 3.1,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 8.5,
+    "z": 1.3,
+    "hit": "KNOY2_Entrance_Pipe_Rails",
+    "mat": "KNOY2_Rail_Black",
+    "depth": -2.446
+   },
+   {
+    "u": 8.5,
+    "z": 2.2,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 8.5,
+    "z": 3.1,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 9.6,
+    "z": 1.3,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 9.6,
+    "z": 2.2,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 9.6,
+    "z": 3.1,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 10.5,
+    "z": 1.3,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 10.5,
+    "z": 2.2,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   },
+   {
+    "u": 10.5,
+    "z": 3.1,
+    "hit": "KNOY2_Entrance_Storefront_Glass",
+    "mat": "KNOY2_Glass_BronzeTint",
+    "depth": 2.8
+   }
+  ],
+  "recess_SED": [
+   {
+    "u": 3.5,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 3.5,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   },
+   {
+    "u": 6.5,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 6.5,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   },
+   {
+    "u": 9.5,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 9.5,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   },
+   {
+    "u": 12.5,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 12.5,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   }
+  ],
+  "recess_ENT": [
+   {
+    "u": 0.8,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 0.8,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   },
+   {
+    "u": 2.0,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 2.0,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   },
+   {
+    "u": 3.3,
+    "z": 1.2,
+    "hit": "KNOY2_Recess_Walls_Soffit",
+    "mat": "KNOY2_Brick_RedBrown",
+    "depth": 0.5
+   },
+   {
+    "u": 3.3,
+    "z": 2.5,
+    "hit": "KNOY2_Glazing_Bronze_Frames",
+    "mat": "KNOY2_Metal_DarkBronze",
+    "depth": 0.465
+   }
+  ]
+ }
+}
