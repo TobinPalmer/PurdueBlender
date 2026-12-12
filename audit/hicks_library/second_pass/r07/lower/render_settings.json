@@ -1,0 +1,45 @@
+{
+  "asset_sha256": "a577ede67cce93496b18b42a4679877ad8f06cd91e9fdaa9736022c94e5ebde1",
+  "blender": "5.3.0",
+  "group": "lower",
+  "grade_section_z": -0.014,
+  "views": {
+    "ground_commons": {
+      "location": [
+        10.0,
+        -13.0,
+        -3.690000057220459
+      ],
+      "aim": [
+        -12,
+        -11,
+        -4.02
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 22,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "ground_plan": {
+      "location": [
+        -9.0,
+        0.0,
+        64.0
+      ],
+      "aim": [
+        -9,
+        0.001,
+        -5.304
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 127,
+      "resolution": [
+        960,
+        600
+      ]
+    }
+  },
+  "samples": 7
+}
