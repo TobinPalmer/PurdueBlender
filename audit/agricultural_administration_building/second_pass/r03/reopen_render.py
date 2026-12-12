@@ -133,8 +133,8 @@ for key,(pos,aim,lens,scale,px,py) in (outside|inside).items():
     if mode not in ("all","ext","int") and key not in opts:
         continue
     if key=="13_upper_floor_cutaway":
-        for ob in asset.all_objects:
-            if any(tag in ob.name for tag in ("Roof","roof","floor 03","ceiling","diffuser","troffers",
+        for ob in list(asset.all_objects):
+            if ob is not None and any(tag in ob.name for tag in ("Roof","roof","floor 03","ceiling","diffuser","troffers",
                                               "Attic","AGAD_Cornice","AGAD_Limestone_Trim","AGAD_Brick_Walls","AGAD_Glass","AGAD_Blinds")):
                 ob.hide_render=True
     cam.location=pos

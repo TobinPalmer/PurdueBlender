@@ -1,0 +1,111 @@
+{
+  "revision": "R03",
+  "asset_sha256": "525f4060458bbfe6273c035e632e208dc6b2e99e101f14aa3aa6015963daf52d",
+  "artifacts": [
+    {
+      "path": "agricultural_administration_building.blend",
+      "bytes": 1057717,
+      "sha256": "525f4060458bbfe6273c035e632e208dc6b2e99e101f14aa3aa6015963daf52d"
+    },
+    {
+      "path": "build_exterior.py",
+      "bytes": 65861,
+      "sha256": "1c880aaea8af861ce270075f302a0575103dbf06f1bbad6d09fd8c968d9b4fba"
+    },
+    {
+      "path": "build_interior.py",
+      "bytes": 23240,
+      "sha256": "0389689d3eeefe7f60a7de8e1e783867d1e7f40646174823f258a355240c7a47"
+    },
+    {
+      "path": "sp_kit.py",
+      "bytes": 30740,
+      "sha256": "237e2c6af7ce1a803dad8f857659c8f5f7db2158f10ae64c7dbf9a65dc9c9afe"
+    },
+    {
+      "path": "reopen_render.py",
+      "bytes": 7846,
+      "sha256": "959c5dc72c9de1b2d0afdb504e91155b1f768d2d9145d8bc93ddea988eb3dc41"
+    },
+    {
+      "path": "reopen_report.json",
+      "bytes": 2586,
+      "sha256": "529a369d90c8412eb664111e2da33c3e9ee11b8828b1aff66a8c339fe806f72c"
+    },
+    {
+      "path": "evidence_notes.md",
+      "bytes": 2886,
+      "sha256": "9dafbe026fa803f0b1d3bae040ed45d11b42abc78601e3af42fd3c357f483e85"
+    },
+    {
+      "path": "renders/01_north_hero.jpg",
+      "bytes": 92006,
+      "sha256": "26cb2573ab49b71ccf19055a741468f95fb482032adbcb8e0a19091aac94fa8b"
+    },
+    {
+      "path": "renders/02_north_elevation.jpg",
+      "bytes": 75473,
+      "sha256": "7971b109660d1e72d476ea9f8a51466eb1b5abeb57f3412014aaca7664991cba"
+    },
+    {
+      "path": "renders/03_north_portal.jpg",
+      "bytes": 138151,
+      "sha256": "24708e825fdbc2ac71ce813600e993ee158f4e7dd6108221a0a02a1cb0125338"
+    },
+    {
+      "path": "renders/04_east_AGAD3.jpg",
+      "bytes": 147070,
+      "sha256": "f1be43e31e01aac1155bed3455a41e897c7d384203a2594b9f9306e2effaeb8a"
+    },
+    {
+      "path": "renders/05_south_courtyard.jpg",
+      "bytes": 104344,
+      "sha256": "7b248892c56eb835eb7e3d40deaa31c6c7e5cf15e326950f3da909fd7c14c791"
+    },
+    {
+      "path": "renders/06_west_terrace.jpg",
+      "bytes": 122691,
+      "sha256": "24279fefceb489ea31c1aae3761c2d0f146b86927b7ae540839d846373ec48a9"
+    },
+    {
+      "path": "renders/07_roof.jpg",
+      "bytes": 67496,
+      "sha256": "0bb3b94bae9ab5b40acf1b161de2e1282034de79f6e36a619f55a8960556e84d"
+    },
+    {
+      "path": "renders/08_formal_vestibule.jpg",
+      "bytes": 81327,
+      "sha256": "1c1d9df1ee21e2128c7689788546c475c1ba796de84659970a2b2c56808f45c1"
+    },
+    {
+      "path": "renders/08a_formal_gallery.jpg",
+      "bytes": 65541,
+      "sha256": "837cacb8d1b65489024144c0efc270fc47190fe98f5e3989c9ef1c1c0637227c"
+    },
+    {
+      "path": "renders/09_arched_conference_room.jpg",
+      "bytes": 74260,
+      "sha256": "8cca5afad1fcfb058eb968ca3ed5cd854b0981d9ea5a5c55526fb248d93a5da1"
+    },
+    {
+      "path": "renders/10_hageman_center.jpg",
+      "bytes": 76781,
+      "sha256": "98d51f90d6bc6fdcf318739df1865bb73e7df5ba268fd621382b252aeea9e217"
+    },
+    {
+      "path": "renders/11_east_stair.jpg",
+      "bytes": 53260,
+      "sha256": "0ca1d9024fe659083e2f3ba0ce8a14d365303e65969b2a2b603908aca7cc4866"
+    },
+    {
+      "path": "renders/12_dean_suite.jpg",
+      "bytes": 75405,
+      "sha256": "f54de03304e65ae779d3170d6567735515fd8711865b008fe35425177f3672fd"
+    },
+    {
+      "path": "renders/13_upper_floor_cutaway.jpg",
+      "bytes": 112767,
+      "sha256": "b3afea4c74863dfaccfba1d0dd59784b0225ed47df4fb0d1079daf24406708c9"
+    }
+  ]
+}
