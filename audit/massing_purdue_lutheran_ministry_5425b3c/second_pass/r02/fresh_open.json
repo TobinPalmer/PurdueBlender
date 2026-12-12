@@ -1,0 +1,470 @@
+{
+  "sha256": "62025910b0fb1be509807ee069ebf00b274c222ffa2cea3941631ff72e939c8f",
+  "blender": "5.3.0",
+  "objects": 195,
+  "bounds": [
+    [
+      -4.574999809265137,
+      -8.949999809265137,
+      0.0
+    ],
+    [
+      4.574999809265137,
+      7.300000190734863,
+      9.916000366210938
+    ]
+  ],
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "linked_libraries": [],
+  "external_images": [],
+  "unmaterialled_meshes": [],
+  "main_stair_samples": [
+    {
+      "tread": 1,
+      "x": 0.25,
+      "expected_z": 1.2575,
+      "actual_z": 1.2575000524520874,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 1,
+      "x": 0.5,
+      "expected_z": 1.2575,
+      "actual_z": 1.2575000524520874,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 1,
+      "x": 0.75,
+      "expected_z": 1.2575,
+      "actual_z": 1.2575000524520874,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 2,
+      "x": 0.25,
+      "expected_z": 1.435,
+      "actual_z": 1.434999942779541,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 2,
+      "x": 0.5,
+      "expected_z": 1.435,
+      "actual_z": 1.434999942779541,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 2,
+      "x": 0.75,
+      "expected_z": 1.435,
+      "actual_z": 1.434999942779541,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 3,
+      "x": 0.25,
+      "expected_z": 1.6125,
+      "actual_z": 1.6124999523162842,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 3,
+      "x": 0.5,
+      "expected_z": 1.6125,
+      "actual_z": 1.6124999523162842,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 3,
+      "x": 0.75,
+      "expected_z": 1.6125,
+      "actual_z": 1.6124999523162842,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 4,
+      "x": 0.25,
+      "expected_z": 1.79,
+      "actual_z": 1.7899999618530273,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 4,
+      "x": 0.5,
+      "expected_z": 1.79,
+      "actual_z": 1.7899999618530273,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 4,
+      "x": 0.75,
+      "expected_z": 1.79,
+      "actual_z": 1.7899999618530273,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 5,
+      "x": 0.25,
+      "expected_z": 1.9675,
+      "actual_z": 1.9674999713897705,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 5,
+      "x": 0.5,
+      "expected_z": 1.9675,
+      "actual_z": 1.9674999713897705,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 5,
+      "x": 0.75,
+      "expected_z": 1.9675,
+      "actual_z": 1.9674999713897705,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 6,
+      "x": 0.25,
+      "expected_z": 2.145,
+      "actual_z": 2.1449999809265137,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 6,
+      "x": 0.5,
+      "expected_z": 2.145,
+      "actual_z": 2.1449999809265137,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 6,
+      "x": 0.75,
+      "expected_z": 2.145,
+      "actual_z": 2.1449999809265137,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 7,
+      "x": 0.25,
+      "expected_z": 2.3225,
+      "actual_z": 2.322499990463257,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 7,
+      "x": 0.5,
+      "expected_z": 2.3225,
+      "actual_z": 2.322499990463257,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 7,
+      "x": 0.75,
+      "expected_z": 2.3225,
+      "actual_z": 2.322499990463257,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 8,
+      "x": 0.25,
+      "expected_z": 2.5,
+      "actual_z": 2.5,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 8,
+      "x": 0.5,
+      "expected_z": 2.5,
+      "actual_z": 2.5,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 8,
+      "x": 0.75,
+      "expected_z": 2.5,
+      "actual_z": 2.5,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 9,
+      "x": 0.25,
+      "expected_z": 2.6775,
+      "actual_z": 2.677500009536743,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 9,
+      "x": 0.5,
+      "expected_z": 2.6775,
+      "actual_z": 2.677500009536743,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 9,
+      "x": 0.75,
+      "expected_z": 2.6775,
+      "actual_z": 2.677500009536743,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 10,
+      "x": 0.25,
+      "expected_z": 2.855,
+      "actual_z": 2.8550000190734863,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 10,
+      "x": 0.5,
+      "expected_z": 2.855,
+      "actual_z": 2.8550000190734863,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 10,
+      "x": 0.75,
+      "expected_z": 2.855,
+      "actual_z": 2.8550000190734863,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 11,
+      "x": 0.25,
+      "expected_z": 3.0324999999999998,
+      "actual_z": 3.0325000286102295,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 11,
+      "x": 0.5,
+      "expected_z": 3.0324999999999998,
+      "actual_z": 3.0325000286102295,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 11,
+      "x": 0.75,
+      "expected_z": 3.0324999999999998,
+      "actual_z": 3.0325000286102295,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 12,
+      "x": 0.25,
+      "expected_z": 3.21,
+      "actual_z": 3.2100000381469727,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 12,
+      "x": 0.5,
+      "expected_z": 3.21,
+      "actual_z": 3.2100000381469727,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 12,
+      "x": 0.75,
+      "expected_z": 3.21,
+      "actual_z": 3.2100000381469727,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 13,
+      "x": 0.25,
+      "expected_z": 3.3875,
+      "actual_z": 3.387500047683716,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 13,
+      "x": 0.5,
+      "expected_z": 3.3875,
+      "actual_z": 3.387500047683716,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 13,
+      "x": 0.75,
+      "expected_z": 3.3875,
+      "actual_z": 3.387500047683716,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 14,
+      "x": 0.25,
+      "expected_z": 3.565,
+      "actual_z": 3.565000057220459,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 14,
+      "x": 0.5,
+      "expected_z": 3.565,
+      "actual_z": 3.565000057220459,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 14,
+      "x": 0.75,
+      "expected_z": 3.565,
+      "actual_z": 3.565000057220459,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 15,
+      "x": 0.25,
+      "expected_z": 3.7424999999999997,
+      "actual_z": 3.742500066757202,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 15,
+      "x": 0.5,
+      "expected_z": 3.7424999999999997,
+      "actual_z": 3.742500066757202,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 15,
+      "x": 0.75,
+      "expected_z": 3.7424999999999997,
+      "actual_z": 3.742500066757202,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 16,
+      "x": 0.25,
+      "expected_z": 3.92,
+      "actual_z": 3.9200000762939453,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 16,
+      "x": 0.5,
+      "expected_z": 3.92,
+      "actual_z": 3.9200000762939453,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    },
+    {
+      "tread": 16,
+      "x": 0.75,
+      "expected_z": 3.92,
+      "actual_z": 3.9200000762939453,
+      "surface": "Interior main staircase",
+      "head_clear": true,
+      "ok": true
+    }
+  ],
+  "main_stair_pass_count": 48
+}

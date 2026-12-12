@@ -1,0 +1,160 @@
+{
+  "sha256": "62025910b0fb1be509807ee069ebf00b274c222ffa2cea3941631ff72e939c8f",
+  "blender": "5.3.0",
+  "views": {
+    "southwest_fowler": {
+      "eye": [
+        -15,
+        -22,
+        6.6
+      ],
+      "target": [
+        0,
+        -1.4,
+        4.25
+      ],
+      "lens": 38,
+      "cutaway": false
+    },
+    "south_entry": {
+      "eye": [
+        1,
+        -19,
+        3.25
+      ],
+      "target": [
+        0,
+        -5.6,
+        2.98
+      ],
+      "lens": 47,
+      "cutaway": false
+    },
+    "northwest_deck": {
+      "eye": [
+        -13,
+        14,
+        7.4
+      ],
+      "target": [
+        0,
+        1,
+        4.1
+      ],
+      "lens": 32,
+      "cutaway": false
+    },
+    "northeast": {
+      "eye": [
+        15,
+        15,
+        5.9
+      ],
+      "target": [
+        0.5,
+        0,
+        3.95
+      ],
+      "lens": 38,
+      "cutaway": false
+    },
+    "roof": {
+      "eye": [
+        9,
+        -13,
+        20
+      ],
+      "target": [
+        0,
+        -1,
+        4
+      ],
+      "lens": 39,
+      "cutaway": false
+    },
+    "vestibule": {
+      "eye": [
+        3.36,
+        -6.73,
+        2.59
+      ],
+      "target": [
+        -2.38,
+        -6.41,
+        2.14
+      ],
+      "lens": 17,
+      "cutaway": false
+    },
+    "dining": {
+      "eye": [
+        -0.38,
+        0.37,
+        2.63
+      ],
+      "target": [
+        -2.58,
+        2.66,
+        2.29
+      ],
+      "lens": 19,
+      "cutaway": false
+    },
+    "student_lounge": {
+      "eye": [
+        3.36,
+        2.98,
+        2.66
+      ],
+      "target": [
+        1.1,
+        -0.6,
+        2.19
+      ],
+      "lens": 18,
+      "cutaway": false
+    },
+    "pantry": {
+      "eye": [
+        0.63,
+        4.01,
+        2.64
+      ],
+      "target": [
+        -2.97,
+        5.11,
+        2.22
+      ],
+      "lens": 17,
+      "cutaway": false
+    },
+    "main_stair": {
+      "eye": [
+        0.49,
+        -5.54,
+        2.5
+      ],
+      "target": [
+        0.51,
+        -2.67,
+        3.58
+      ],
+      "lens": 18,
+      "cutaway": false
+    },
+    "upper_kitchen": {
+      "eye": [
+        -1.8,
+        0.97,
+        5.6
+      ],
+      "target": [
+        -3.14,
+        2.71,
+        4.94
+      ],
+      "lens": 17,
+      "cutaway": false
+    }
+  }
+}
