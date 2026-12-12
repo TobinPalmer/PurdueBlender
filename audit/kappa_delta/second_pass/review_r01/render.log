@@ -1,0 +1,13 @@
+00:00.958  blend            | Read blend: "/tmp/purdue-five/62/build/modular/buildings/kappa_delta.blend"
+00:07.005  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_sw.png'
+00:12.233  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_nw.png'
+00:18.869  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_ne.png'
+00:23.625  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_se.png'
+00:28.002  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_sw_nw.png'
+00:32.574  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_sw_se.png'
+00:37.047  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_roof.png'
+00:38.264  render           | Saved: '/tmp/purdue-five/62/review_r01/independent_interior.png'
+PROBE {"collection": "Asset_kappa_delta", "interior": "Schematic_Interior_kappa_delta", "objects": 1265, "mesh_objects": 1265, "bounds_min": [-20.39488983154297, -21.261072158813477, 0.0], "bounds_max": [20.317541122436523, 22.07268524169922, 16.18000030517578], "external_images": [], "render_engine": "Workbench studio material colors", "orthographic_scale": 50, "note": "Review renders created after reopening; no render rig saved into asset."}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

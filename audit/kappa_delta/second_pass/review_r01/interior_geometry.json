@@ -1,0 +1,332 @@
+[
+  {
+    "name": "F1 west floor",
+    "min_z": 0.87,
+    "max_z": 1.03,
+    "vertices": 8
+  },
+  {
+    "name": "F1 east floor",
+    "min_z": 0.87,
+    "max_z": 1.03,
+    "vertices": 8
+  },
+  {
+    "name": "F2 floor west",
+    "min_z": 5.52,
+    "max_z": 5.68,
+    "vertices": 8
+  },
+  {
+    "name": "F2 floor east",
+    "min_z": 5.52,
+    "max_z": 5.68,
+    "vertices": 8
+  },
+  {
+    "name": "F2 floor behind stair",
+    "min_z": 5.52,
+    "max_z": 5.68,
+    "vertices": 8
+  },
+  {
+    "name": "F3 floor",
+    "min_z": 9.02,
+    "max_z": 9.18,
+    "vertices": 8
+  },
+  {
+    "name": "F1 sage dining wall",
+    "min_z": 0.95,
+    "max_z": 4.25,
+    "vertices": 8
+  },
+  {
+    "name": "Dining table",
+    "min_z": 1.7,
+    "max_z": 1.8,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.001",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.002",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.003",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining table.001",
+    "min_z": 1.7,
+    "max_z": 1.8,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.004",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.005",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.006",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.007",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining table.002",
+    "min_z": 1.7,
+    "max_z": 1.8,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.008",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.009",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.010",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Dining chair.011",
+    "min_z": 0.95,
+    "max_z": 1.75,
+    "vertices": 8
+  },
+  {
+    "name": "Formal parlor fireplace",
+    "min_z": 0.95,
+    "max_z": 3.25,
+    "vertices": 8
+  },
+  {
+    "name": "Parlor hearth",
+    "min_z": 0.975,
+    "max_z": 2.025,
+    "vertices": 8
+  },
+  {
+    "name": "Living room sofa",
+    "min_z": 0.975,
+    "max_z": 1.825,
+    "vertices": 8
+  },
+  {
+    "name": "Living room table",
+    "min_z": 1.44,
+    "max_z": 1.56,
+    "vertices": 8
+  },
+  {
+    "name": "Kitchen island",
+    "min_z": 0.95,
+    "max_z": 2.05,
+    "vertices": 8
+  },
+  {
+    "name": "Kitchen counter",
+    "min_z": 0.95,
+    "max_z": 2.05,
+    "vertices": 8
+  },
+  {
+    "name": "Stainless kitchen hood",
+    "min_z": 3.75,
+    "max_z": 4.25,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer elevator",
+    "min_z": 0.95,
+    "max_z": 4.45,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread",
+    "min_z": 0.89,
+    "max_z": 1.01,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.001",
+    "min_z": 1.1,
+    "max_z": 1.22,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.002",
+    "min_z": 1.31,
+    "max_z": 1.43,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.003",
+    "min_z": 1.52,
+    "max_z": 1.64,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.004",
+    "min_z": 1.73,
+    "max_z": 1.85,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.005",
+    "min_z": 1.94,
+    "max_z": 2.06,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.006",
+    "min_z": 2.15,
+    "max_z": 2.27,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.007",
+    "min_z": 2.36,
+    "max_z": 2.48,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.008",
+    "min_z": 2.57,
+    "max_z": 2.69,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.009",
+    "min_z": 2.78,
+    "max_z": 2.9,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.010",
+    "min_z": 2.99,
+    "max_z": 3.11,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.011",
+    "min_z": 3.2,
+    "max_z": 3.32,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.012",
+    "min_z": 3.41,
+    "max_z": 3.53,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.013",
+    "min_z": 3.62,
+    "max_z": 3.74,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.014",
+    "min_z": 3.83,
+    "max_z": 3.95,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.015",
+    "min_z": 4.04,
+    "max_z": 4.16,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.016",
+    "min_z": 4.25,
+    "max_z": 4.37,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.017",
+    "min_z": 4.46,
+    "max_z": 4.58,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.018",
+    "min_z": 4.67,
+    "max_z": 4.79,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.019",
+    "min_z": 4.88,
+    "max_z": 5.0,
+    "vertices": 8
+  },
+  {
+    "name": "Foyer stair tread.020",
+    "min_z": 5.09,
+    "max_z": 5.21,
+    "vertices": 8
+  },
+  {
+    "name": "Tower lounge sofa",
+    "min_z": 5.6,
+    "max_z": 6.5,
+    "vertices": 8
+  },
+  {
+    "name": "Tower lounge table",
+    "min_z": 5.99,
+    "max_z": 6.11,
+    "vertices": 8
+  },
+  {
+    "name": "Tower lounge sofa.001",
+    "min_z": 9.1,
+    "max_z": 10.0,
+    "vertices": 8
+  },
+  {
+    "name": "Tower lounge table.001",
+    "min_z": 9.49,
+    "max_z": 9.61,
+    "vertices": 8
+  }
+]
