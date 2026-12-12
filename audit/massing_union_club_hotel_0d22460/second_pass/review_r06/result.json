@@ -1,0 +1,226 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "building_name": "Union Club Hotel",
+  "rank": 32,
+  "revision": "r06",
+  "asset_path": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+  "asset_sha256": "5af4d915467d1fda0839eed275cb2bdee8f37e8e5b298d8cc1a30a6662bd6444",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "mode": "exterior_and_interior",
+  "reviewer": "Independent Codex second-pass reviewer",
+  "reviewed_at": "2026-12-12T05:00:16+00:00",
+  "score": 8.67,
+  "exterior_score": 8.67,
+  "exterior_accepted_10": false,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3,
+      "awarded": 2.49,
+      "deducted": 0.51,
+      "finding": "Street window families, the divided C-link light, reconstructed canted bay and vision glass are readable. The North model shows 12 lights over five storeys, but North lower openings and Middle west lack eye-level confirmation. The patio glazing remains simplified.",
+      "source_ids": [
+        "MARR-EXT-01",
+        "SHIEL-EXT",
+        "PFL-PATIO-360",
+        "PUR-BOT-2019"
+      ],
+      "model_views": [
+        "renders/02_entrance.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/06_canted_bay.jpg",
+        "cardinal/north.jpg",
+        "renders/06_west_patio.jpg"
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.27,
+      "deducted": 0.23,
+      "finding": "The portico, landmark tower/oriel and reconstructed limestone canted bay are identifiable. South-beam letters now clear their lanterns and the surplus entrance gable band is gone. The canted frieze has continuous returns. Its carved spandrel ornament and fine stone courses remain simplified.",
+      "source_ids": [
+        "SHIEL-EXT",
+        "SHIEL-EXT-2",
+        "MARR-EXT-01",
+        "PFL-PATIO-360"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/02_entrance.jpg",
+        "renders/06_canted_bay.jpg"
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2,
+      "awarded": 1.76,
+      "deducted": 0.24,
+      "finding": "The source-aligned linked wings, gables, stepped crowns and overall roof extent are coherent. Mansard transitions, roof equipment and small roof details remain approximate.",
+      "source_ids": [
+        "ESRI-Z20",
+        "LIDAR-2018",
+        "CDG-EXT-01"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/05_roof.jpg"
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.32,
+      "deducted": 0.18,
+      "finding": "Brick, limestone, slate and bronze read as the source material families. Repeated brick patterns, glass and slate variegation still differ from the referenced close views.",
+      "source_ids": [
+        "SHIEL-EXT",
+        "PFL-PATIO-360",
+        "CDG-EXT-01"
+      ],
+      "model_views": [
+        "renders/02_entrance.jpg",
+        "renders/06_canted_bay.jpg",
+        "renders/06_west_patio.jpg"
+      ]
+    },
+    "whole_building_consistency": {
+      "max": 1,
+      "awarded": 0.83,
+      "deducted": 0.17,
+      "finding": "The building reads coherently across four independently rendered elevations, roof and obliques. The protected West/North lower openings and courtyard remain underphotographed.",
+      "source_ids": [
+        "PUR-BOT-2019",
+        "ESRI-Z20",
+        "PFL-PATIO-360",
+        "SHIEL-EXT"
+      ],
+      "model_views": [
+        "renders/01_grant_st_hero.jpg",
+        "renders/03_west_and_canted_bay.jpg",
+        "renders/04_north_courtyard.jpg",
+        "renders/05_roof.jpg",
+        "cardinal/east.jpg",
+        "cardinal/west.jpg",
+        "cardinal/north.jpg",
+        "cardinal/south.jpg"
+      ]
+    }
+  },
+  "interior_score": 8.7,
+  "interior_status": "partial",
+  "interior": {
+    "score": 8.7,
+    "max_score": 10,
+    "status": "partial",
+    "scored": true,
+    "criteria": {
+      "floor_levels_slabs_stairs": {
+        "max": 3,
+        "awarded": 2.61,
+        "deducted": 0.39,
+        "finding": "Five room-floor datums, atrium voids, representative corridor floors and four key portals are visible or sampled. The Grand South ascending line and upper landing now clear, and all 28 stair tread probes pass. One sampled path from the bridge still hits an enclosed stair landing. Basement circulation remains absent.",
+        "source_ids": [
+          "PUR-BOT-2019",
+          "PFL-ENTRYWAY-360"
+        ],
+        "model_views": [
+          "renders/07_fireplace_lounge.jpg",
+          "renders/09_west_atrium.jpg",
+          "renders/11_grand_south_stair.jpg"
+        ]
+      },
+      "evidence_based_layout": {
+        "max": 3,
+        "awarded": 2.4,
+        "deducted": 0.6,
+        "finding": "The original hotel lobby-to-bar camera line now clears. Above-grade wings and 185 representative room stamps broadly follow the plans. Some room-by-room detail, service spaces and Basement remain incomplete.",
+        "source_ids": [
+          "PUR-BOT-2019",
+          "PUR-NEWS",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/09_west_atrium.jpg",
+          "renders/10_hidden_bar.jpg"
+        ]
+      },
+      "signature_interior": {
+        "max": 2,
+        "awarded": 1.93,
+        "deducted": 0.07,
+        "finding": "The open bifold-bar sightline is restored while the lounge, bookcase, vaulted ceiling, atrium bridge and curtain wall remain recognizable. Bar furniture and joinery remain simplified.",
+        "source_ids": [
+          "PFL-ENTRYWAY-360",
+          "MARR-INT-LOBBY",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/09_west_atrium.jpg",
+          "renders/10_hidden_bar.jpg"
+        ]
+      },
+      "materials_ceilings_and_glazing": {
+        "max": 2,
+        "awarded": 1.76,
+        "deducted": 0.24,
+        "finding": "Glazing reads through the corrected shell, and the fit-out evokes the dark timber, pale marble and brass. Finish patterns, casework, ambient lighting and guest furnishings stay stylized.",
+        "source_ids": [
+          "PFL-ENTRYWAY-360",
+          "MARR-INT-LOBBY",
+          "MARR-INT-ROOMS"
+        ],
+        "model_views": [
+          "renders/07_fireplace_lounge.jpg",
+          "renders/08_reception_and_bookcase.jpg",
+          "renders/09_west_atrium.jpg",
+          "renders/13_guestroom_cutaway.jpg"
+        ]
+      }
+    }
+  },
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Independent exact-file SHA-256 and correct scene and collection."
+    },
+    "reference_coverage": {
+      "status": "fail",
+      "evidence": "Unobstructed modern eye-level North street side, lower Middle west and north courtyard views are missing. Exact service, basement and guestroom detail also remains incomplete."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "The hidden-bar obstruction is resolved. Basement and some service circulation remain absent, and guestroom finish and layout details are representative."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Independent Blender 5.3.0 reopen with 740 active meshes and expected portable dependencies."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Expected exported collection, campus coordinate convention and identity root."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No external image or library paths. No active materialless or empty meshes."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "The r05 footprint digest, active bounds and 249 direct asset mesh fingerprints all match r06."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "reviewed_views": [
+    "renders/09_west_atrium.jpg",
+    "renders/10_hidden_bar.jpg"
+  ],
+  "notes": "review.md",
+  "reopen": "reopen.json",
+  "acceptance_threshold": 10.0,
+  "accepted": false,
+  "overall_accepted": false,
+  "inherited_exterior_review": "Union Club r05. All 249 direct asset mesh fingerprints match exact r06.",
+  "inherited_interior_evidence": "Unchanged views and source comparisons carry forward from r05; r06 exact renders supplement the hidden-bar repair."
+}
