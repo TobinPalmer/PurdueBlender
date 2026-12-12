@@ -1,0 +1,10 @@
+# Union Club Hotel R05
+
+R05 applies a focused refinement to exact R04 SHA-256 `49b0597aeefe8bbc5342cdcbf9505c61b44eff7199943031aadb4ac26913a046`. The exact R05 save is `376b89ab85b0fecd1f83e31ec336fa5be1afcf0de1abe992617a9492bed8d6ca`.
+
+- Clears the measured Grand South Stair at both faces of the inherited S-body/C-link partition and at the split-level landing. Four horizontal or inclined probe segments pass in the reopened asset.
+- Trims only the vestibule roof material below the intersecting lounge vault. A fresh ray through the former low obstruction clears and another ray hits the retained exterior roof. Lowers the plaster lining beneath the exterior slate and adds finished gable linings.
+- Removes the diffuse coating from vision glazing, preserving the physical reflection behavior and the separate opaque ventilation and blind-bay geometry. Recesses the split-level canted-bay slab edges to eliminate the visible dark courses and adds a limestone closure at the return.
+- Adds the dark curtain-wall pilaster finishes and patterned rugs documented in the west atrium. Rounds seat, cushion and bedding edges.
+
+The model depicts above-grade rooms using the trustees' wing and circulation layout, photographed public interiors, and representative guestroom fit-outs. Sources do not establish the underground room layout, room-by-room furnishing, concealed wall construction, or detailed geometries of all northern and western elevations. See the R04 evidence notes for the retained inputs, including the Purdue Alumnus west patio photograph. [Purdue trustees' floor plans, February 2019](https://www.purdue.edu/bot/meetings/past-meetings/2019/01.%20feb/pfc/uch%20renovation.pdf#page=9) · [Purdue for Life virtual tour](https://www.purdueforlife.org/union-club-hotel-virtual-tour/) · [Marriott photo gallery](https://www.marriott.com/en-us/hotels/indwk-the-union-club-hotel-at-purdue-university-autograph-collection/photos/) · [Purdue Alumnus west patio photograph](https://www.purduealumnus.org/a-new-era-of-hospitality/features/)
