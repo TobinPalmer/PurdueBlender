@@ -1,0 +1,125 @@
+{
+  "building_id": "massing_purdue_lutheran_ministry_5425b3c",
+  "revision": "r02",
+  "asset_sha256": "62025910b0fb1be509807ee069ebf00b274c222ffa2cea3941631ff72e939c8f",
+  "blender_version": "5.3.0",
+  "exterior_score": 8.18,
+  "interior_score": 7.02,
+  "exterior": {
+    "score": 8.18,
+    "criteria": {
+      "proportions_massing_roof": {
+        "awarded": 1.89,
+        "maximum": 2,
+        "deducted": 0.11,
+        "finding": "The volume splits, eave, ridge, chimney and rear deck match the documented dimensions. Main hip slopes are 32.81\u201333.90 degrees against 34.1\u201334.8 degrees in the LiDAR interpretation."
+      },
+      "signature_architecture": {
+        "awarded": 2.0,
+        "maximum": 2.5,
+        "deducted": 0.5,
+        "finding": "The raised glazed vestibule, four-light box, six-riser entry and raised rear deck read. Both boards lack the source graphics, and two sides of the rear stair landing lack rails."
+      },
+      "windows_and_openings": {
+        "awarded": 2.46,
+        "maximum": 3,
+        "deducted": 0.54,
+        "finding": "West one-over-one sash schedule and shutters, front bay and sidelight read. Both upper south sashes lack shutters visible across multiple sources, and a full north and upper east opening survey is absent."
+      },
+      "materials_and_colour": {
+        "awarded": 0.99,
+        "maximum": 1.5,
+        "deducted": 0.51,
+        "finding": "Butter-yellow siding, pale trim and charcoal base read. The shingle field and mortar are weak, the chimney appears light against direct red-brown evidence, and the blinds read densely patterned and opaque."
+      },
+      "consistency": {
+        "awarded": 0.84,
+        "maximum": 1,
+        "deducted": 0.16,
+        "finding": "Forms read across the principal sides. Staged ground plane is presentation only. Front patio detail and rear approaches remain incomplete."
+      }
+    }
+  },
+  "interior": {
+    "score": 7.02,
+    "criteria": {
+      "layout_and_program": {
+        "awarded": 2.3,
+        "maximum": 3,
+        "deducted": 0.7,
+        "finding": "Floor 1 public room groupings read, with observable lounge and dining relationships. The pantry doorway is offset, the office and restroom fit-outs are schematic, and Floor 2 partitions remain estimated."
+      },
+      "elevations_slabs_and_stairs": {
+        "awarded": 1.83,
+        "maximum": 2.5,
+        "deducted": 0.67,
+        "finding": "Raised floors at 1.08 and 3.92 m, drop ceilings and sampled circulation are present. The upper stair has a bare west edge and its route and dimensions are architectural estimates."
+      },
+      "finishes_and_fixtures": {
+        "awarded": 1.58,
+        "maximum": 2.5,
+        "deducted": 0.92,
+        "finding": "Room grids, some boards, casework and carpet are recognizable. Exposed yellow horizontal shell facing inside rooms, weak light panels and schematic fittings differ from reference."
+      },
+      "room_detail_and_evidence": {
+        "awarded": 1.31,
+        "maximum": 2,
+        "deducted": 0.69,
+        "finding": "Public room views show source anchors. Layout, furniture density, media wall detail and finishing vary from IN4 and IN8. The unfinished cellar is intentionally outside the above-grade scope."
+      }
+    }
+  },
+  "accepted": false,
+  "reviewed_views": {
+    "independent": [
+      "independent_dining",
+      "independent_lounge",
+      "independent_rear_access",
+      "independent_street",
+      "independent_upper_landing"
+    ],
+    "builder": [
+      "dining",
+      "main_stair",
+      "northeast",
+      "northwest_deck",
+      "pantry",
+      "roof",
+      "south_entry",
+      "southwest_fowler",
+      "student_lounge",
+      "upper_kitchen",
+      "vestibule"
+    ]
+  },
+  "gates": {
+    "exact_native_asset_reopens": {
+      "pass": true,
+      "evidence": "SHA, Blender 5.3.0, expected scene/collection, root identity and material assignment independently verified."
+    },
+    "self_contained": {
+      "pass": true,
+      "evidence": "No unpacked external file images or linked libraries."
+    },
+    "no_footprint_regression": {
+      "pass": true,
+      "evidence": "No unexplained footprint change. Documented volume corrections keep main width 8.31 m and local root; front toe gain to -8.95 m and north stair landing to +7.30 m are explicit measured-evidence-related changes outside the original rectangle."
+    },
+    "representative_stair_checks": {
+      "pass": true,
+      "evidence": "18 entry, 48 interior and 60 rear modeled tread and overhead samples pass."
+    },
+    "complete_modeled_circulation": {
+      "pass": false,
+      "evidence": "Two free edges of rear landing and west edge of upper stair void lack guard geometry."
+    },
+    "reference_coverage": {
+      "pass": false,
+      "evidence": "Rear and upper east openings, Floor 1 enclosed rooms and complete Floor 2 fit-out remain incompletely photographed. IN2 and IN7 unavailable for independent inspection."
+    },
+    "no_unresolved_material_discrepancy": {
+      "pass": false,
+      "evidence": "South shutters, sign graphics, chimney and room finishes differ from evidence."
+    }
+  }
+}

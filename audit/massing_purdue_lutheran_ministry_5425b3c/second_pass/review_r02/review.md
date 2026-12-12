@@ -1,0 +1,21 @@
+# Purdue Lutheran Ministry r02 independent review
+
+**Exterior 8.18/10 · Interior 7.02/10 · Acceptance pending**
+
+The exact Blender asset with SHA-256 `62025910b0fb1be509807ee069ebf00b274c222ffa2cea3941631ff72e939c8f` independently reopened in Blender 5.3.0 with 178 active meshes, an identity root and no external image or library dependencies. It contains an 8.31 m wide main block, enclosed south porch and lower north wing. The main hip measures 6.35 m at the eave and 9.30 m at the ridge. The chimney and flue top reach 9.916 m. Individual hip faces incline 32.81–33.90°, short of the 34.1–34.8° interpretation in the discrepancy checklist. The above-grade asset spans −8.95 m to +7.30 m north–south, including the modeled stair runs. [D1 LiDAR analysis](sources/D1_lidar_2018_roof_planes_and_zones.jpg) · [Source discrepancy checklist](../checklist.md)
+
+## Exterior
+
+The steep hip silhouette, projecting four-light front bay, six-riser entry, glazed door with sidelight, rear deck and west sash schedule register well. V1–V3 and P1 show dark shutters on both upper south windows, which r02 omits. The current south sign has a yellow house outline and multicolor heart, and the west board has a rose seal. Both modeled boards use plain lettering. The roof reads as a smooth sheet and the chimney as light gray in the available exact views. The sources show shingles and red-brown brick. The current upper east and full rear opening schedules remain incompletely observed. [Archived front photograph](https://web.archive.org/web/20240212095923im_/https://plm.org/wp-content/uploads/2017/06/cropped-PLM-House-resized-1536x922.jpg) · [West Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.42780,-86.90982) · [Exterior evidence contact sheet](exterior_evidence.jpg)
+
+## Interior
+
+The visible dining, lounge and front vestibule anchor the first-floor organization. The two finished floors are modeled at 1.08 m and 3.92 m. The dining photograph supports the pine furniture, coffee station and signed wall. The modeled pantry opening is west of the position inferred in the dossier, and the lettering crosses the opening in the exact renders. The lounge has a recognizable grid, tables and wall boards, with visible differences in its sofa and chair arrangement, room lighting and media wall. Interior faces show yellow horizontal siding in rooms where the photographs support lighter vertical paneling. The pantry units and restroom fixtures are schematic. [IN4 dining photograph](sources/IN4_plm_nw_dining_united_by_faith_north_view_2024.jpg) · [IN8 lounge photograph](sources/IN8_plm_east_lounge_south_view_grid_ceiling_2024.jpg)
+
+The current source package supports the broad program but leaves the first-floor offices, restroom orientation and stair position estimated. The second-floor room arrangement, dimensions and finishes are estimates guided by historical occupancy and the measured exterior. IN12 is a reconstruction diagram, and the unfinished below-grade cellar is omitted. IN2 and IN7 were referenced in the interior dossier but their standalone photos were unavailable for this review. [Interior evidence brief](../interior.md) · [IN12 plan and section interpretation](sources/IN12_plm_interior_floorplans_and_section_diagram.jpg) · [Purdue Lutheran Ministry](https://www.plm.org/)
+
+## Circulation
+
+The independent Blender probes passed all 126 sampled tread and overhead checks across the six-step front entry, 16 interior risers and 20 rear tread positions. Rays confirm clear horizontal passages at the selected vestibule, dining and stair transitions. The modeled upper deck door is a closed leaf. The rear stair landing has unguarded north and west edges and the interior upper stairwell has an unguarded west edge. The rear lower tread ends 0.196 m above grade, with site ground supplied by the review scene. These are model-level checks for the exact candidate. [Rear landing render](independent_rear_access.jpg) · [Upper stairwell render](independent_upper_landing.jpg) · [Ray results](reopen.json)
+
+[Source comparison](source_comparison.jpg) · [Model contact sheet](model_contact.jpg) · [Independent Blender script](independent.py) · [Evaluator](evaluate.py) · [Scores and gates](result.json)
