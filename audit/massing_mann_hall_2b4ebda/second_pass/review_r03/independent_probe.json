@@ -1,0 +1,70 @@
+{
+  "version": "5.3.0",
+  "sha256": "93809e79ddf51e46b13df4d979af58fa493d566af3db67c6f80bae3f6c1b5324",
+  "sample_count": 1377,
+  "misses": 0,
+  "z_values": [
+    4.58
+  ],
+  "hits": {
+    "Mann_Int_Architecture": 1377
+  },
+  "obstructions": [
+    [
+      -759.9,
+      5.0,
+      "Mann_Int_Rotunda_Stairs_Bridge",
+      -477.43
+    ]
+  ],
+  "collections": [
+    "Asset_massing_mann_hall_2b4ebda"
+  ],
+  "images": [
+    {
+      "name": "MANN_Elev_Directory.png",
+      "path": "//..\\textures\\MANN_Elev_Directory.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_Exit_Sign.png",
+      "path": "//..\\textures\\MANN_Exit_Sign.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_F1_Blue_Carpet.png",
+      "path": "//..\\textures\\MANN_F1_Blue_Carpet.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_F2_Geo_Carpet.png",
+      "path": "//..\\textures\\MANN_F2_Geo_Carpet.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_Lobby_Plaque.png",
+      "path": "//..\\textures\\MANN_Lobby_Plaque.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_PARI_Screen.png",
+      "path": "//..\\textures\\MANN_PARI_Screen.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_Telemetry_Screen.png",
+      "path": "//..\\textures\\MANN_Telemetry_Screen.png",
+      "packed": true
+    },
+    {
+      "name": "MANN_Whiteboard.png",
+      "path": "//..\\textures\\MANN_Whiteboard.png",
+      "packed": true
+    }
+  ],
+  "libraries": [],
+  "frame_object": {
+    "exists": true,
+    "vertices": 256
+  }
+}
