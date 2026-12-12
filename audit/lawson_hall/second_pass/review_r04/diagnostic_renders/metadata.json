@@ -1,0 +1,39 @@
+{
+  "sha256": "e063728774fe387af1d406f0c36f83754301dc9e8b32fb38006c4a65d784b175",
+  "blender": "5.3.0",
+  "samples": 5,
+  "views": {
+    "commons_floor_unobstructed": {
+      "location": [
+        9.4,
+        -7.5,
+        2.45
+      ],
+      "target": [
+        0.6,
+        -11.75,
+        4.4
+      ],
+      "lens_mm": 17,
+      "exposure": 1.1,
+      "name": "commons_floor_unobstructed.jpg",
+      "diagnostic_fill_used": false
+    },
+    "bow_3102_diagnostic": {
+      "location": [
+        -8.3,
+        -37.1,
+        11.48
+      ],
+      "target": [
+        -6.2,
+        -41.75,
+        11.5
+      ],
+      "lens_mm": 19,
+      "exposure": 1.02,
+      "name": "bow_3102_diagnostic.jpg",
+      "diagnostic_fill_used": true
+    }
+  }
+}
