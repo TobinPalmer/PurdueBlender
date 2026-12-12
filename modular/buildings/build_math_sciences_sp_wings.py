@@ -77,7 +77,7 @@ def build_support():
     s = MB("GlazingSupport")
     IW, IC, BL = M["int_wall"], M["int_ceiling"], M["blind"]
     side_floors = FL[:8]
-    lo = [min(a, b) for a, b in zip(FL, FL_GIS)]  # r02: rooms span the kept GIS-level plates and the new frame levels
+    lo = list(FL)  # r02: rooms span the kept GIS-level plates and the new frame levels
     tops_side = lo[1:8] + [min(SZ_DECK - 0.40, FL_GIS[8])]
     tops_cb = lo[1:9] + [CB_DECK - 0.40]
     for i, f in enumerate(side_floors):
@@ -91,18 +91,8 @@ def build_support():
             Fb.rect(s, IW, 0.0, Fb.L, fb - 0.02, zc)
             for py in MODB:  # partitions on the piers between window groups
                 s.face(IW, [(xa, py, fb), (xb, py, fb), (xb, py, zc), (xa, py, zc)])
-    # central south / north perimeter rooms (F02..F09; north skips F03; F10 has its own ceiling)
-    for i, f in enumerate(FL[:8]):
-        zc = tops_cb[i] - 0.20
-        fb = lo[i]
-        for (ya, yb, yback, north) in [(CB_S + 0.18, CB_S + 3.1, CB_S + 3.1, False), (CB_N - 3.1, CB_N - 0.18, CB_N - 3.1, True)]:
-            if north and abs(f - FL[1]) < 1e-6:
-                continue
-            s.hrect(IC, CB_W + 0.15, CB_E - 0.15, ya, yb, zc, up=False)
-            s.face(IW, [(CB_W + 0.15, yback, fb), (CB_E - 0.15, yback, fb), (CB_E - 0.15, yback, zc), (CB_W + 0.15, yback, zc)])
-            for px in (3.0, 8.85):
-                s.face(IW, [(px, ya, fb), (px, yb, fb), (px, yb, zc), (px, ya, zc)])
-    s.hrect(IC, SZ_W + 0.18, SZ_E - 0.18, SZ_S + 0.18, SZ_N - 0.18, lo[2] - 0.19, up=False)  # F03 plate ceiling
+    # CAD stair and elevator cores supersede solid end-wall backdrops.
+    s.hrect(IC, SZ_W+.18, SZ_E-.18, -25.08, 11.58, FL[2]-.25, up=False)
     # F10 ceiling below the kept GIS roof level (36.48) so no legacy roof slab shows through the F10 vision panes
     s.hrect(IC, CB_W + 0.18, CB_E - 0.18, CB_S + 0.18, CB_N - 0.18, 36.10, up=False)
 

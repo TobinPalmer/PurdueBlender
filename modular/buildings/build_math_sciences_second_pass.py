@@ -11,8 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() els
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 ASSET = os.path.join(REPO, "modular", "buildings", "math_sciences.blend")
 CACHE_BASE = os.environ.get("MATH_SCI_BASE_BLEND", os.path.join(REPO, "base.blend"))
-REPORT = os.environ.get("MATH_SCI_REPORT", os.path.join(REPO, "audit", "math_sciences", "second_pass", "r02", "build_report.json"))
-REV = os.environ.get("MATH_SCI_REV", "r02")
+REPORT = os.environ.get("MATH_SCI_REPORT", os.path.join(REPO, "audit", "math_sciences", "second_pass", "r03", "build_report.json"))
+REV = os.environ.get("MATH_SCI_REV", "r03")
 ASSET_OUT = os.environ.get("MATH_SCI_OUT", ASSET)  # preview builds can write to the cache instead of the asset
 
 
@@ -116,7 +116,7 @@ def move_set(key, regex, delta):
     rep["moved"][key] = {"delta_m": list(delta), "regex": regex, "top_level_moved": moved, "set_size": len(objs)}
 
 
-move_set("third_floor_library_set", r"^(MATH_Lib_|MATH_2026_Library_|MATH_2026_Inferred_Group_Room_|MATH_2026_Testing_Room_352_|MATH_2026_Third_Floor_)", (4.6, -18.0, 1.47))
+move_set("third_floor_library_set", r"^(MATH_Lib_|MATH_2026_Library_|MATH_2026_Inferred_Group_Room_|MATH_2026_Testing_Room_352_|MATH_2026_Third_Floor_)", (4.6, -18.0, 1.599))
 move_set("tenth_floor_set", r"^MATH_10th_", (6.8, -3.5, 2.57))
 # coincident (coplanar overlapping) faces render black in Cycles; these two pairs can be seen through the glazing
 # (coplanar_audit.py): nudge one member of each pair by a few millimetres
@@ -171,6 +171,10 @@ VL.update()
 
 # r02: the ground floor between y -21.46 and -4.59 is an open breezeway (PURDUE_EVENTS_EAST); the first-pass lecture
 # hall 175 set stood in it, so it is hidden (kept in the file, logged) before the hidden-object bake below.
+for ob in list(bpy.data.objects):
+    if ob.name.startswith("MATH_10th_"):
+        ob.hide_render=ob.hide_viewport=True
+rep["hidden"].append("Superseded tenth-floor lounge replaced with graduate offices")
 h175 = [o for o in bpy.data.objects if re.match(r"^MATH_175_", o.name)]
 for o in h175:
     o.hide_render = True
@@ -285,6 +289,145 @@ FL.append(33.31)
 for _f in ("tower", "roof", "ground", "wings"):
     _exec("build_math_sciences_sp_%s.py" % _f)
 new_objs = build_tower() + build_roof() + build_ground() + build_wings() + build_support()
+# Circulation extents from BOT2022_EXB. F10 is a walk-up office floor.
+_m("textile",principled("Math175_Seat",(.105,.14,.175),.72))
+_m("maple",principled("Math175_Desk",(.49,.29,.12),.45))
+_m("board",principled("Math175_Board",(.032,.064,.052),.86))
+_m("lens",principled("Math175_Lens",(.9,.9,.84),.35,0,.5,(1,.93,.82),3.0))
+def lamp(x,y,z,power,width=1.2):
+    d=bpy.data.lights.new("MATH_SP_Panel","AREA")
+    d.size,d.energy,d.color=width,power,(1,.94,.84)
+    o=bpy.data.objects.new(d.name,d)
+    COLL.objects.link(o)
+    o.parent=ROOT
+    o.location=(x,y,z)
+def build_routes():
+    mb=MB("VerticalCirculation")
+    staircores=[(6.35,13.55,-28.1,-25.15,1),(-1.4,5.65,11.65,14.45,-1),(6.1,13.25,11.65,14.45,1)]
+    lift=(-1.65,6.05,-28.10,-25.15)
+    levels=[.10]+FL
+    for k,z in enumerate(levels):
+        end=levels[k+1] if k<9 else 36.04
+        if k:
+            ob=bpy.data.objects['MATH_2026_Typical_Floor_%02d'%(k+1)]
+            slab=MB('Floor')
+            holes=[c[:4] for c in staircores]
+            if k<9: holes.append(lift)
+            for a,b,c,d in rect_fill(-2.30,14.15,-28.10,14.45,holes):
+                slab.box(M['terrazzo'],a,b,c,d,z-.22,z)
+            if k<9:
+                for a,b in [(-5.25,-2.30),(14.15,17.05)]:
+                    slab.box(M['terrazzo'],a,b,-26.75,13.05,z-.22,z)
+            verts,faces=slab.d[M['terrazzo']]
+            me=bpy.data.meshes.new(ob.name+'_CAD')
+            me.from_pydata(verts,[],faces)
+            me.materials.append(MATS[M['terrazzo']])
+            ob.data=me
+        for x0,x1,y0,y1,direction in staircores:
+            x=x0 if direction==1 else x1
+            start=x+1.55*direction
+            stop=x+5.56*direction
+            mid=(y0+y1)*.5
+            wall=y1 if y0<0 else y0
+            for xx in (x0,x1):
+                mb.box(M['int_wall'],xx-.04,xx+.04,y0,y1,z,end)
+            dl,dr=sorted((x+.26*direction,x+1.32*direction))
+            for a,b in [(x0,dl),(dr,x1)]:
+                mb.box(M['int_wall'],a,b,wall-.045,wall+.045,z,end)
+            mb.box(M['int_wall'],dl,dr,wall-.045,wall+.045,z+2.19,end)
+            mb.box(M['paving'],min(x,start),max(x,start),y0,y1,max(0,z-.15),z)
+            if k==9:
+                mb.box(M['metal'],min(start,stop),max(start,stop),y0,y0+.08,z,z+.94)
+                continue
+            h=(z+end)*.5
+            far=x1 if direction==1 else x0
+            mb.box(M['paving'],min(stop,far),max(stop,far),y0,y1,h-.16,h)
+            for a,b,c,d,f,g in [(start,stop,y0+.06,mid-.03,z,h),(stop,start,mid+.03,y1-.06,h,end)]:
+                stair(mb,M['metal'],'x',a,b,c,d,f,g)
+                count=round((g-f)/.18)
+                for i in range(count):
+                    v=a+(b-a)*i/count
+                    rise=(g-f)/count
+                    mb.box(M['paving'],v-.013,v+.013,c+.07,d-.07,f+i*rise,f+(i+1)*rise-.04)
+            lamp(stop,mid,end+.16,55)
+        if k<9:
+            for n in range(4):
+                x=-1.65+n*7.7/3
+                mb.box(M['int_wall'],x-.04,x+.04,-28.10,-25.15,z,end)
+                if n==3: continue
+                c=x+7.7/6
+                mb.box(M['int_wall'],x,x+7.7/3,-25.21,-25.12,z+2.23,end)
+                for a,b in [(x,c-.65),(c+.65,x+7.7/3)]:
+                    mb.box(M['int_wall'],a,b,-25.21,-25.12,z,z+2.23)
+                for a in (c-.65,c+.005):
+                    mb.box(M['metal'],a,a+.645,-25.22,-25.17,z,z+2.23)
+                mb.box(M['bronze'],c+.73,c+.85,-25.12,-25.09,z+.92,z+1.27)
+            lamp(2,-24,end-.41,90)
+    return mb.build(COLL,ROOT)
+def build_offices():
+    mb=MB("GraduateOffices")
+    z=FL[-1]
+    for x,outer in ((4.95,-2.15),(6.85,14)):
+        for i in range(9):
+            y=-24.55+i*3.95
+            for a,b in [(y,y+.45),(y+1.44,y+3.95)]:
+                mb.box(M['int_wall'],x-.05,x+.05,a,b,z,z+2.74)
+            mb.box(M['int_wall'],x-.05,x+.05,y+.45,y+1.44,z+2.1,z+2.74)
+            mb.box(M['maple'],x-.025,x+.025,y+.45,y+1.44,z,z+2.1)
+            mb.box(M['metal'],x-.12,x+.12,y+1.25,y+1.3,z+.96,z+1.02)
+            mb.box(M['int_wall'],min(x,outer),max(x,outer),y,y+.09,z,z+2.74)
+            for j in (1,3.4):
+                a=outer+j if outer<x else outer-j-1.65
+                mb.box(M['maple'],a,a+1.65,y+2.91,y+3.65,z+.73,z+.78)
+                for u in (a+.07,a+1.51):
+                    mb.box(M['metal'],u,u+.05,y+3,y+3.58,z,z+.73)
+                mb.box(M['bronze'],a+.71,a+.77,y+3.28,y+3.38,z+.78,z+1.13)
+                mb.box(M['board'],a+.41,a+1.07,y+3.26,y+3.32,z+.93,z+1.32)
+            if outer<x:
+                mb.box(M['lens'],5.54,6.26,y+.7,y+1.94,z+2.725,z+2.74)
+                lamp(5.9,y+1.3,z+2.70,56)
+    return mb.build(COLL,ROOT)
+def build_175():
+    mb=MB("Lecture175")
+    schedule=[(2,5),(2,5),(3,6),(3,6),(4,6),(4,7),(4,7),(4,8),(4,8),(5,8),(5,8),(5,9),(1,6)]
+    count=0
+    cx=6.28
+    for i,(side,centre) in enumerate(schedule):
+        y,z=30.48-i*.91,.10+i*.17
+        width=4.18+(33.4-y-.46)*.27
+        mb.box(M['paving'],cx-width,cx+width,y-.455,y+.455,.005,z)
+        xs=[cx+.54*(n-(centre-1)/2) for n in range(centre)]
+        for sign in (-1,1):
+            xs.extend(cx+sign*(.27*centre+(1.11 if i!=12 else 3.8)+n*.54) for n in range(side))
+        for x in xs:
+            count+=1
+            mb.box(M['bronze'],x-.15,x+.15,y-.15,y+.15,z,z+.045)
+            mb.box(M['metal'],x-.045,x+.045,y-.065,y+.065,z+.045,z+.41)
+            mb.box(M['textile'],x-.232,x+.232,y-.20,y+.18,z+.41,z+.48)
+            mb.box(M['textile'],x-.232,x+.232,y-.26,y-.19,z+.44,z+.92)
+            mb.box(M['metal'],x+.19,x+.222,y+.085,y+.259,z+.46,z+.72)
+            mb.box(M['maple'],x-.18,x+.24,y+.135,y+.37,z+.72,z+.755)
+    assert count==181
+    rep['lecture_175']={'fixed_seats':count,'banks':[2*a+b for a,b in schedule]}
+    mb.box(M['terrazzo'],2.36,10.24,30.935,33.31,.001,.10)
+    mb.box(M['int_wall'],2.38,10.25,33.16,33.31,.1,5.4)
+    for i in range(3):
+        z=.78+1.02*i
+        mb.box(M['metal'],3.78,8.78,33.08,33.16,z,z+1.015)
+        mb.box(M['board'],3.84,8.72,33.06,33.08,z+.05,z+.965)
+    mb.box(M['maple'],3,4.12,31.58,32.25,.1,1.19)
+    mb.box(M['bronze'],3.18,3.76,31.87,31.98,1.19,1.50)
+    for j in range(5):
+        y=20+j*2.8
+        for x in (3.4,6.28,9.16):
+            mb.box(M['lens'],x-.35,x+.35,y-.64,y+.64,5.38,5.45)
+            lamp(x,y,5.34,125,1.45)
+    for x in (1.8,10.76):
+        stair(mb,M['metal'],'x',x+(-2.65 if x<5 else 2.65),x,18.28,19.09,.10,2.14)
+        mb.box(M['paving'],x-.44,x+.44,18.25,19.11,1.98,2.14)
+    return mb.build(COLL,ROOT)
+new_objs+=build_routes()+build_offices()+build_175()
+
 rep["new_objects"] = sorted(o.name for o in new_objs)
 
 for o in COLL.all_objects:

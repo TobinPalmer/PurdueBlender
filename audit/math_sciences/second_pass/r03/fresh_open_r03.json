@@ -1,0 +1,41 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\math03\\modular\\buildings\\math_sciences.blend",
+ "asset_sha256": "5b2fc66c6dacbc0372364236841c4bf06b3faced1d9f030fa14aa4d5e5a8c64a",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 681,
+ "mesh_count": 577,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -18.815,
+   18.58
+  ],
+  [
+   -33.961,
+   33.805
+  ],
+  [
+   0.0,
+   40.5
+  ]
+ ],
+ "evidence_tag_counts": {
+  "GIS FID 227 + LIDAR2018 heights + BOT2022_EXB window schedule + PURDUE_EVENTS_EAST + FLICKR_4062109632 (brick, strips, singles, belt)": 2,
+  "BOT2022_EXB strip/single positions + FLICKR_4062109632 1:1 + PURDUE_EVENTS_EAST (hopper/vision/spandrel, feet, drops)": 6,
+  "LIDAR2018 heights + PURDUE_EVENTS_EAST + FLICKR_4062109632 (0.50 m cornice with relief blocks, central coping, base belt)": 1,
+  "LIDAR2018 heightmap + AERIAL_Z20 + GIO_ORTHO_2023 (decks, cross bands, plant)": 4,
+  "FLICKR_4062109632 + PURDUE_EVENTS_EAST + BRNG_DJI_0527 + AERIAL_Z20 (ribbed metal screen wall, pilaster panels, trim, tie-backs)": 6,
+  "FLICKR_4062109632 + BRNG_DJI_0527 + LIDAR2018 (brick penthouse, pilasters, metal coping, steel-braced end frames)": 3,
+  "GIS FID 227 + BOT2022_EXB + PURDUE_EVENTS_EAST + FLICKR_4062109632 + RCAC2024_NEWS (canopies, lobby, vestibule, neck)": 13,
+  "PURDUE_EVENTS_EAST + PURDUE_ALUMNUS_2019 + OEP_MATH (open passage y -21.46..-4.59, columns, soffit downlights)": 5,
+  "GIS FID 227 + LIDAR2018 + BRNG_DJI_0529 + GIO_ORTHO_2023 + PURDUE_EVENTS_EAST (SW block, south projection, north wing)": 11,
+  "glazing support behind windows (exterior work, not an interior model)": 3,
+  "second pass exterior (see reference_index.json)": 19
+ }
+}
