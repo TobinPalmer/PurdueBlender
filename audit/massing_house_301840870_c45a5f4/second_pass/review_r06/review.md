@@ -1,0 +1,7 @@
+# Alpha Tau Omega r06 independent follow-up
+
+**Exterior 8.70/10, up from 8.62. Interior 7.85/10, up from 7.75.** Neither reaches 10.0. Blender 5.3.0 independently reopened SHA-256 `e5218f8b84f452c4e2423d5e6ec121298fdd0fc79124c100d04fe49fd4c7db20`. Shell bounds and all five exterior mesh fingerprints match r05. The file has 20 packed images and no linked libraries. [Fresh reopen](fresh_open_check.json) · [Geometry fingerprint](fingerprints_r06.json)
+
+Relocating the representative corner-unit bathroom away from the east windows restores visible room depth. The independent same-camera renders show the difference through all four levels of the two corner window columns. The current street reference supports the glazing rhythm, and the representative bedroom retains the apartment fit-out. Measured unit plans and room-specific finishes remain unverified. [East glazing before and after](comparisons/east_glazing_before_after.jpg) · [Street comparison](comparisons/current_east_exterior.jpg) · [Bedroom comparison](comparisons/current_bedroom.jpg)
+
+The independent scan records **three pane-side hits across 808 pane polygons**, down from 17 in r05. Its exact hit records match r03 and all point to inherited second-floor geometry. Near-coplanar candidates changed from 320 to 333 inter-object and from 1,433 to 1,377 intra-object. Current footprint registration and older source gaps remain open. [Scored result](result.json) · [Evaluator](evaluate.py) · [Prior review](../../ato05/review_r05/review.md)

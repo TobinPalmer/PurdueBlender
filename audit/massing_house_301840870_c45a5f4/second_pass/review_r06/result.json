@@ -1,0 +1,105 @@
+{
+  "building_id": "massing_house_301840870_c45a5f4",
+  "revision": "r06",
+  "asset_path": "modular/buildings/massing_house_301840870_c45a5f4.blend",
+  "asset_sha256": "e5218f8b84f452c4e2423d5e6ec121298fdd0fc79124c100d04fe49fd4c7db20",
+  "reviewer": "Independent visual reviewer (Codex availability agent)",
+  "reviewed_at": "2026-12-12T05:28:00Z",
+  "review_mode": "Current-era exterior and interior",
+  "score": 8.7,
+  "max_score": 10.0,
+  "exterior_score": 8.7,
+  "interior_score": 7.85,
+  "interior": {
+    "score": 7.85,
+    "status": "partial",
+    "criteria": {
+      "layout_and_circulation": {
+        "max": 2.0,
+        "awarded": 1.52,
+        "finding": "Four above-grade levels receive representative units and demising walls. Exact current boundaries and service circulation remain unverified; some rendered circulation still adjoins open space."
+      },
+      "enclosure": {
+        "max": 2.0,
+        "awarded": 1.61,
+        "finding": "Renders confirm enclosed furnished unit examples, but continuous room and circulation fit-out remain incomplete."
+      },
+      "signature_spaces": {
+        "max": 2.5,
+        "awarded": 1.96,
+        "finding": "Added kitchens, living areas, bedrooms and bathroom geometry improve current-era representation. Exact unit arrangements remain unknown."
+      },
+      "furniture_and_props": {
+        "max": 1.5,
+        "awarded": 1.02,
+        "finding": "Beds, cabinets, appliances, seating and tables distinguish units. Furniture shapes, placement and styling still simplify the listing photographs."
+      },
+      "lighting_and_materials": {
+        "max": 1.0,
+        "awarded": 0.9,
+        "finding": "Pale walls and new laminate, wood and cabinetry cues are recognizable. Finishes, floor texture and fixture detail differ from the photographed units."
+      },
+      "interior_exterior_coherence": {
+        "max": 1.0,
+        "awarded": 0.84,
+        "finding": "East corner glazing now reads clear of the representative bath partitions, and the furnished interior is retained. Exact apartment plans remain unavailable and inherited F2 interference persists."
+      }
+    }
+  },
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.58,
+      "finding": "The same camera shows recovered depth through the east corner windows. All 14 Revive fit-out ray hits from r05 have cleared. Three inherited second-floor hits and reference-fidelity gaps remain."
+    },
+    "signature_features": {
+      "max": 2.5,
+      "awarded": 2.35,
+      "finding": "Historic tower, entrance arch, projecting north bay, chimney, stone surrounds and modern block/parking read distinctly. Entry trim, window inset and accessory details differ in the current views."
+    },
+    "proportions_and_roof": {
+      "max": 2.0,
+      "awarded": 1.75,
+      "finding": "Revive 314's flat-roof addition replaces the earlier obsolete wings. Current-era footprint registration and exact alley and roof equipment details remain insufficiently verified."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.24,
+      "finding": "Masonry and limestone are legible, but the bright orange-toned new brick and flat trim/weathering still read differently from the deeper brown-red photographed facade."
+    },
+    "consistency": {
+      "max": 1.0,
+      "awarded": 0.78,
+      "finding": "Comparative renders confirm the east corner correction. Near-coplanar candidates remain high at 333 inter-object and 1377 intra-object; current footprint registration and eye-level alley details remain open."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true,
+  "technical_check_results": {
+    "scene_name_ok": true,
+    "collection_ok": true,
+    "root_at_origin": true,
+    "shell_bounds_world_ok": false,
+    "height_lidar_ok": true,
+    "zero_neighbor_collisions": true,
+    "all_images_packed": true,
+    "all_lights_invisible": true,
+    "zero_leaked_cameras": true,
+    "zero_leaked_fonts": true,
+    "zero_external_libraries": true,
+    "zero_stray_objects": true,
+    "zero_nan_verts": true,
+    "glazing_zero_blocked": false,
+    "sat_zero_inter": false,
+    "sat_zero_intra": false
+  },
+  "evidence": {
+    "technical": "fresh_open_check.json",
+    "same_angle_external": "comparisons/east_glazing_before_after.jpg",
+    "room_photo_comparison": "comparisons/current_bedroom.jpg",
+    "mesh_fingerprints": "fingerprints_r06.json"
+  }
+}
