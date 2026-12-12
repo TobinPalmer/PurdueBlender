@@ -1,0 +1,167 @@
+{
+ "views": {
+  "inspect_lab_106": {
+   "group": "int",
+   "loc": [
+    -8.4,
+    -25.8,
+    2.05
+   ],
+   "target": [
+    -6.2,
+    -37.5,
+    1.48
+   ],
+   "lens": 17,
+   "file": "inspect_lab_106.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 7.1
+  },
+  "inspect_lab_114": {
+   "group": "int",
+   "loc": [
+    5.2,
+    -18.2,
+    2.1
+   ],
+   "target": [
+    2.3,
+    -30.5,
+    1.62
+   ],
+   "lens": 17,
+   "file": "inspect_lab_114.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 11.2
+  },
+  "inspect_lab_346": {
+   "group": "int",
+   "loc": [
+    0.6,
+    -16.4,
+    11.05
+   ],
+   "target": [
+    0.2,
+    -19.5,
+    10.8
+   ],
+   "lens": 17,
+   "file": "inspect_lab_346.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 12.8
+  },
+  "inspect_lab_155": {
+   "group": "int",
+   "loc": [
+    10.2,
+    7.4,
+    2.1
+   ],
+   "target": [
+    10.2,
+    2.4,
+    1.58
+   ],
+   "lens": 17,
+   "file": "inspect_lab_155.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 15.0
+  },
+  "investigate_west_site": {
+   "group": "close",
+   "loc": [
+    -55,
+    -61,
+    23
+   ],
+   "target": [
+    -8,
+    -12,
+    9
+   ],
+   "lens": 35,
+   "file": "investigate_west_site.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": -0.3499999940395355,
+   "seconds": 7.6
+  },
+  "inspect_corridor": {
+   "group": "int",
+   "loc": [
+    -11.15,
+    -39.4,
+    2.1
+   ],
+   "target": [
+    -11.04,
+    -27.0,
+    2.0
+   ],
+   "lens": 19,
+   "file": "inspect_corridor.jpg",
+   "res": [
+    720,
+    490
+   ],
+   "samples": 8,
+   "exposure": 0.4000000059604645,
+   "seconds": 15.1
+  },
+  "inspect_roof": {
+   "group": "close",
+   "loc": [
+    2.8,
+    -34.5,
+    55.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "ortho": 43,
+   "aspect": 1.0,
+   "file": "inspect_roof.jpg",
+   "res": [
+    720,
+    720
+   ],
+   "samples": 8,
+   "exposure": -0.3499999940395355,
+   "seconds": 9.4
+  }
+ },
+ "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\knoy02\\knoy_hall.blend",
+ "asset_sha256": "a719f0b58c2cca41310bb8bc60e07807102ceeff9f0997b07a004c64cff982c2",
+ "renderer": "Cycles CPU",
+ "blender": "5.3.0",
+ "lighting": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 (angle 2 deg) at rotation (50,0,35) deg = elevation 40 deg from azimuth 145 deg; Standard view; max_bounces 4; OIDN; ground (0.32,0.33,0.30) at asset min z - 0.02 (as sp_render.py)",
+ "script": "audit/knoy_hall/second_pass/tools/render_knoy_extra.py",
+ "viewfile": "cameras.json",
+ "cut_rule": "cut [n, p] removes points with (x - p).n > 0, asset-local frame"
+}
