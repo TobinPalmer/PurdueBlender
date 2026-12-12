@@ -1,0 +1,13 @@
+# Yue-Kong Pao Hall r03 independent review
+
+**Exterior 9.36/10. Interior 8.05/10.** Neither reaches 10.0. Blender 5.3.0 independently reopened the exact file with SHA-256 `9c4e63cd6d162bd1f1473e74c74249f0d860ae8087c4e6b3685c56adcb58e130`. The expected collection is reachable, the root is at identity, and the file has no external libraries or unpacked file images. Five masonry shell meshes have zero nonmanifold edges. No tested interior mesh vertices fall more than 75 mm outside the architectural envelope. [Independent inspection](fresh_open.json)
+
+The curved south frontage, seven tall glazing bays, entry groups, raised fly tower and stepped loading/service volumes are recognizable. Glazing reflection and interior light contrast, masonry joints and smaller profile and rooftop details are more schematic than in the source. [South photo comparison](comparisons/south_plaza.jpg) · [Northeast oblique](northeast.jpg)
+
+The composite plans support the main above-grade circulation, F2 voids and theatre placement. The model includes the concourse and split stair, both theatres, Mennen Lobby and the Rueff galleries. The saved geometry independently counted **287 Hansen and 120 Mallett seat pans and backs**. Purdue publishes a 300-seat Hansen and a flexible 100–150-seat Mallett. The 287 modeled Hansen chairs trace the retained seating chart rather than certifying the published capacity. [Purdue venue descriptions](https://cla.purdue.edu/academic/rueffschool/theatre/visit/index.html) · [F2 plan comparison](comparisons/f2_composite.jpg) · [Hansen comparison](comparisons/hansen_theatre.jpg) · [Rueff exhibition resources](https://www.cla.purdue.edu/academic/rueffschool/rueffgalleries/Requests/index.html)
+
+The saved Mallett view shows a bright full-height internal wall with a cutout that interrupts the black-box arrangement documented by Purdue. The building's two interior shell volumes retain a divider in the region of Mallett and the scene shop. The auditorium catwalks, rigging and fittings are schematic. The lower-level program is omitted, and public art and private-room fit-out are representative. The independently repositioned concourse view confirms the stair and substitute bust. [Mallett comparison](comparisons/mallett_theatre.jpg) · [Concourse](south_concourse.jpg) · [Ground floor cut](floor_1_north_up.jpg)
+
+The retained Purdue theatre monograph images and composite plans were used for comparison. The supplied legacy PDF URL currently redirects to a Purdue 404 page. [Legacy Purdue facilities URL](https://www.cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf)
+
+[Scored result](result.json) · [Evaluator](evaluate.py)
