@@ -1,0 +1,111 @@
+{
+  "revision": "R05",
+  "asset_sha256": "376b89ab85b0fecd1f83e31ec336fa5be1afcf0de1abe992617a9492bed8d6ca",
+  "artifacts": [
+    {
+      "path": "massing_union_club_hotel_0d22460.blend",
+      "bytes": 2412785,
+      "sha256": "376b89ab85b0fecd1f83e31ec336fa5be1afcf0de1abe992617a9492bed8d6ca"
+    },
+    {
+      "path": "refine_union.py",
+      "bytes": 7570,
+      "sha256": "fdb2ad0a040c6161d93a4286794ce202bb9e80cc30f06a2e27d58af1f96bf350"
+    },
+    {
+      "path": "reopen_render.py",
+      "bytes": 9312,
+      "sha256": "023e6ae02504140321e7e3a3bd2aa6615c1d5b9af229d9ef8b2f94fc5c0c074e"
+    },
+    {
+      "path": "reopen_report.json",
+      "bytes": 2946,
+      "sha256": "71b7b2f75b69219240e81358cc0e5048c9376fa047b94ed4a2531d735c561388"
+    },
+    {
+      "path": "footprint_preservation.json",
+      "bytes": 559,
+      "sha256": "e1c2fac4af2904cb6c0bfb6b3af33a0a471ffc65834866564b6a0542fbe17d6e"
+    },
+    {
+      "path": "evidence_notes.md",
+      "bytes": 2046,
+      "sha256": "3054335a7a3c401ce28657733d6616d5c7acf7c178676006f3bc503714c8c881"
+    },
+    {
+      "path": "renders/01_grant_st_hero.jpg",
+      "bytes": 61821,
+      "sha256": "8f78b720d2e32e148b51bad22e7d58c7e41daf92dd0dcddb2b212b7e3c81eda0"
+    },
+    {
+      "path": "renders/02_entrance.jpg",
+      "bytes": 143062,
+      "sha256": "6f658fd21f07943de90c439a792f82f0af1e29668f92eb96038d17d89c405956"
+    },
+    {
+      "path": "renders/03_west_and_canted_bay.jpg",
+      "bytes": 64732,
+      "sha256": "3d7aff98d71e95639c956048421f4bbda75a017c457fa52426a782532d2666e0"
+    },
+    {
+      "path": "renders/04_north_courtyard.jpg",
+      "bytes": 117621,
+      "sha256": "5692d12fc554173dd0490a2f6589d8f86e779379486f1b6f2dcc649d62cff74d"
+    },
+    {
+      "path": "renders/05_roof.jpg",
+      "bytes": 42187,
+      "sha256": "6497fdfef869788290af4890e689ea775a6a1ee8bdc50f633cfdf6540cfd63db"
+    },
+    {
+      "path": "renders/06_canted_bay.jpg",
+      "bytes": 98834,
+      "sha256": "e4feb606eb455407bcc4bcfa8dca293e6c3df1bca8bb8174f4febdebfe6f85ac"
+    },
+    {
+      "path": "renders/06_west_patio.jpg",
+      "bytes": 138768,
+      "sha256": "6767f1b6232219462289d61db764b6036160bd2b5c0b415a91b7e95232acbf0a"
+    },
+    {
+      "path": "renders/07_fireplace_lounge.jpg",
+      "bytes": 117065,
+      "sha256": "4e812a3085332876bb9a70d0cd2ce7c395d718c4e684c390804d5b8aeaa07bc2"
+    },
+    {
+      "path": "renders/07a_lounge_skylight.jpg",
+      "bytes": 100598,
+      "sha256": "f9a8b1f4b92eb0ee632b14d75dfa8d65d4127f3c8a3bb78685bc14bbf78469cf"
+    },
+    {
+      "path": "renders/08_reception_and_bookcase.jpg",
+      "bytes": 129074,
+      "sha256": "a972881b1f46db0d8125800e2a64f3e44a9a9884a961e4f334334385c017494a"
+    },
+    {
+      "path": "renders/09_west_atrium.jpg",
+      "bytes": 100907,
+      "sha256": "1aa10809039a8aaae09bd9dc0aa548182449621e6eed8049cbc8ec2bb0afe7c5"
+    },
+    {
+      "path": "renders/10_hidden_bar.jpg",
+      "bytes": 24374,
+      "sha256": "c7d1ac920370ea21294f50dcc2367ba884d62c8b1fa37dbb72500317d60e7aaa"
+    },
+    {
+      "path": "renders/11_grand_south_stair.jpg",
+      "bytes": 81784,
+      "sha256": "9cf5ca6aa68d953557c6582ee3d0cb0d225f16c7f118b9af2d14ed803436c332"
+    },
+    {
+      "path": "renders/12_bay_suite.jpg",
+      "bytes": 23826,
+      "sha256": "906266e48d253b199e731f2b813273d7f62d2358b4f4d16d9aa1353187a0bb80"
+    },
+    {
+      "path": "renders/13_guestroom_cutaway.jpg",
+      "bytes": 163268,
+      "sha256": "2172ce037ff524b88d9760c8f996e8b80e157265f7045f9462495528a4a03137"
+    }
+  ]
+}

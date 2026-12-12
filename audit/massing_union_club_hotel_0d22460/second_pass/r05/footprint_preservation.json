@@ -1,0 +1,18 @@
+{
+  "footprint_object": "Union Club Hotel",
+  "digests": {
+    "r02": {
+      "asset": "massing_union_club_hotel_0d22460.blend",
+      "vertex_count": 106,
+      "polygon_count": 55,
+      "geometry_and_transform_sha256": "0b768265d780ad3d17462580c0e8b016c21d3d76b1bb6bb8d0cb78e31fc134ef"
+    },
+    "r05": {
+      "asset": "massing_union_club_hotel_0d22460.blend",
+      "vertex_count": 106,
+      "polygon_count": 55,
+      "geometry_and_transform_sha256": "0b768265d780ad3d17462580c0e8b016c21d3d76b1bb6bb8d0cb78e31fc134ef"
+    }
+  },
+  "unchanged": true
+}
