@@ -1,0 +1,58 @@
+{
+  "asset_sha256": "9ae0dfdc844e99be9ba3cb94e65171713970dd78a3e82c40ffefcaa4dbc42491",
+  "version": "5.3.0",
+  "views": {
+    "exterior_southeast": {
+      "eye": [
+        47,
+        -77,
+        26
+      ],
+      "target": [
+        0,
+        -8,
+        6
+      ],
+      "lens_mm": 42
+    },
+    "exterior_east_commons": {
+      "eye": [
+        49,
+        -12,
+        18
+      ],
+      "target": [
+        2,
+        -8,
+        7
+      ],
+      "lens_mm": 38
+    },
+    "exterior_northwest": {
+      "eye": [
+        -49,
+        79,
+        29
+      ],
+      "target": [
+        0,
+        9,
+        7
+      ],
+      "lens_mm": 43
+    },
+    "exterior_roof": {
+      "eye": [
+        -9,
+        -16,
+        137
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "lens_mm": 38
+    }
+  }
+}
