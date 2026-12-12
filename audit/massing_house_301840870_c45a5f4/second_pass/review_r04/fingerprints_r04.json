@@ -1,0 +1,10 @@
+{
+  "sha256": "da5f90564fc41b86c29248da3e58cd17b02343c318926088103e3d37edd48aed",
+  "mesh_fingerprints": {
+    "ATO_Exterior_Glass": "15b9600ad6c40958dca022c80d16089a1a193e549d42630a6b0f7fdb17bd6e31",
+    "ATO_Exterior_Shell": "a6471dfb8b8a214e75dbca25b254c4689ea313a14a03cfcfecb2fb4f6a22c96f",
+    "ATO_Exterior_Trim": "9ad67ef58df640e9b6cdf38b9ee5ab86f5d559eaf7f6b127900545aceadae71d",
+    "ATO_Site_Ground": "1ccb5651455ffc029dd90559eacc5a419f03f9e5a8683e01ab1e27743c78953c",
+    "ATO_Site_Foliage": "efd6b577a32f319bd3400f9245abc3e7049771e02c3898ee09f2a5425554ad8f"
+  }
+}
