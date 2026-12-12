@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\potter_r07\\modular\\buildings\\potter_engineering.blend",
+  "asset_sha256": "936a81ef714e4bf24e5eb2f85dcae6e2e4b4da61cb9e7d3617bd7494bfd7c2ac",
+  "collection": "Asset_potter_engineering",
+  "object_count": 166,
+  "mesh_objects": 164,
+  "bounds_min": [
+    0.36000001430511475,
+    -8.184999465942383,
+    0.0
+  ],
+  "bounds_max": [
+    58.79999923706055,
+    59.371681213378906,
+    18.979999542236328
+  ],
+  "size_m": [
+    58.439998626708984,
+    67.55667877197266,
+    18.979999542236328
+  ],
+  "blender": "5.3.0"
+}

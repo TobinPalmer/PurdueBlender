@@ -1,0 +1,10 @@
+# Potter Engineering r07
+
+Asset `modular/buildings/potter_engineering.blend`, SHA-256 `936a81ef714e4bf24e5eb2f85dcae6e2e4b4da61cb9e7d3617bd7494bfd7c2ac`. Built and fresh-opened with Blender 5.3.0. [Build report](build_report.json) and [fresh-open route measurements](fresh_open.json).
+
+- Joined the lower end of the south terrace ramp to an open landing, 1.58 m wide east–west, with its entrance open to the south. It provides a turning space east of the southwest projection's brick wall. The upper landing is 1.75 m across and connects continuously to the terrace. The brick cheeks, pale coping and center rail follow the 2016 study photograph. Route position and apron geometry are estimates informed by the civil plan. [2016 civil plan](../sources/study2016_p067_civil_and_p271_minutes.jpg) and [2016 renovation study](https://engineering.purdue.edu/~frosch/Renderings/Masterplans/POTR%20Study.pdf#page=60).
+- A fresh-open ray probe sampled 290 centerline stations with side probes across a 0.82 m path, at longitudinal spacing of at most 0.08 m. It traced the low landing from z = +0.025 m to the upper terrace at z = +0.46 m. The maximum sampled longitudinal slope was 7.13%. The probe found zero crossfall on the tested sections. [Overview](details/ent_South_Ramp_Approach_Overview.png), [lower approach](details/ent_South_Ramp.png) and [upper landing](details/ent_South_Ramp_Upper_Landing.png).
+- The 4S04 camera uses the independently reproduced sightline through the penthouse equipment aisle and shows the modeled upper flight and guard. [Penthouse arrival](details/int_penthouse_4S04.png).
+- The 2018 LiDAR grade analysis finds median heights of about +0.33 m on the west side of the southeast approach and −0.60 m in the east roadway sample window, relative to the dossier's median ground. Post-renovation grade, precise step tread elevations and the exterior tie-in remain unverified. This revision addresses the open ramp route and preserves the existing standalone building grade. [LiDAR method and sample distributions](south_grade_lidar.json).
+
+Pending independent visual review.

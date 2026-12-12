@@ -1,0 +1,143 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\tmp\\potter_r07\\modular\\buildings\\potter_engineering.blend",
+ "asset_sha256": "936a81ef714e4bf24e5eb2f85dcae6e2e4b4da61cb9e7d3617bd7494bfd7c2ac",
+ "engine": "CYCLES CPU",
+ "samples": 10,
+ "denoiser": "OpenImageDenoise",
+ "world": "uniform sky 0.6 + sun 2.6 (as sp_render), Standard view",
+ "ground": "plane at z=-0.02 (real grade)",
+ "never_saved": true,
+ "views": {
+  "int_penthouse_4S04": {
+   "group": "interior",
+   "target": [
+    16.25,
+    33.9,
+    13.2
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    760,
+    471
+   ],
+   "exposure": 2.7,
+   "cam_loc": [
+    20.7,
+    35.65,
+    14.98
+   ],
+   "cam_rot_deg": [
+    69.58,
+    0.0,
+    111.47
+   ],
+   "lens_mm": 18.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_SE_entrance": {
+   "group": "glazing/entrance",
+   "target": [
+    53.7,
+    -1.0,
+    4.3
+   ],
+   "res": [
+    760,
+    471
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    63.2,
+    -12.4,
+    1.75
+   ],
+   "cam_rot_deg": [
+    99.75,
+    0.0,
+    39.81
+   ],
+   "lens_mm": 23.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_South_Ramp": {
+   "group": "glazing/entrance",
+   "target": [
+    30.4,
+    -6.15,
+    0.45
+   ],
+   "res": [
+    760,
+    471
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    26.41,
+    -8.08,
+    1.58
+   ],
+   "cam_rot_deg": [
+    75.7,
+    0.0,
+    -64.19
+   ],
+   "lens_mm": 23.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_South_Ramp_Upper_Landing": {
+   "group": "glazing/entrance",
+   "target": [
+    28.3,
+    -6.4,
+    0.33
+   ],
+   "res": [
+    760,
+    471
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    34.55,
+    -5.41,
+    2.01
+   ],
+   "cam_rot_deg": [
+    75.13,
+    -0.0,
+    99.0
+   ],
+   "lens_mm": 22.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_South_Ramp_Approach_Overview": {
+   "group": "glazing/entrance",
+   "target": [
+    30.5,
+    -5.9,
+    0.3
+   ],
+   "res": [
+    760,
+    471
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    26.15,
+    -10.6,
+    2.1
+   ],
+   "cam_rot_deg": [
+    74.3,
+    0.0,
+    -42.79
+   ],
+   "lens_mm": 28.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  }
+ }
+}

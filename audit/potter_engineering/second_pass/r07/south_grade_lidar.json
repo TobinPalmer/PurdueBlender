@@ -1,0 +1,78 @@
+{
+  "source_tile": "in2018_30001885_12",
+  "source_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+  "source_provider": "State of Indiana, Indiana Geographic Information Office",
+  "capture_date": "2018-04-20",
+  "original_retrieval_date": "2026-12-08",
+  "analysis_date": "2026-12-11",
+  "clip_sha256": "aaa0c7237760690a482ee7af0c29dc38844372bf3a9a331253a1e7720977dd33",
+  "source_crs": "EPSG:2968 horizontal + EPSG:6360 NAVD88 vertical, US survey feet",
+  "method": "Transform EPSG:2968 to EPSG:4326, project with repository local approximation and subtract Potter placement origin 77.4,-10 m. For height subtract the 622.11 ft US non-building ground median previously estimated from this clip, then convert to meters. Summarize class-2 ground returns within fixed local windows.",
+  "selected_area_statistics": {
+    "south_terrace_lower_band": {
+      "rectangle_xy_m": [
+        30,
+        38,
+        -8,
+        -6
+      ],
+      "count": 52,
+      "min_p10_median_p90_max_m": [
+        0.283,
+        0.29,
+        0.311,
+        0.329,
+        0.421
+      ]
+    },
+    "south_terrace_upper_band": {
+      "rectangle_xy_m": [
+        30,
+        38,
+        -4,
+        -2
+      ],
+      "count": 76,
+      "min_p10_median_p90_max_m": [
+        0.369,
+        0.43,
+        0.459,
+        0.495,
+        0.533
+      ]
+    },
+    "west_side_of_SE_approach": {
+      "rectangle_xy_m": [
+        47,
+        55,
+        -9,
+        -7
+      ],
+      "count": 85,
+      "min_p10_median_p90_max_m": [
+        0.296,
+        0.308,
+        0.326,
+        0.338,
+        0.387
+      ]
+    },
+    "east_side_SE_roadway": {
+      "rectangle_xy_m": [
+        58,
+        59,
+        -9,
+        -6
+      ],
+      "count": 6,
+      "min_p10_median_p90_max_m": [
+        -0.884,
+        -0.768,
+        -0.599,
+        -0.431,
+        -0.378
+      ]
+    }
+  },
+  "limitation": "Class-2 hits contain a mixture of walks and adjacent grade within each window. Canopy, occlusion, point density and platform differences preclude a surveyed stair/datum fit. The reported grade is relative to the dossier median ground."
+}
