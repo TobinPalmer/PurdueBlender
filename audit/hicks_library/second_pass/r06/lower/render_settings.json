@@ -1,0 +1,99 @@
+{
+  "asset_sha256": "6d80cb7a800f68d5ed7f95d20b41a8cfc39d25acef2052de5c55813071615c8b",
+  "blender": "5.3.0",
+  "group": "lower",
+  "grade_section_z": -0.014,
+  "views": {
+    "ground_commons": {
+      "location": [
+        -19.0,
+        -9.0,
+        -3.680000066757202
+      ],
+      "aim": [
+        -43,
+        -14,
+        -4.15
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 22,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "ground_from_west": {
+      "location": [
+        -54.0,
+        -15.0,
+        -3.6600000858306885
+      ],
+      "aim": [
+        -23,
+        -7,
+        -4.14
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 24,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "basement_stacks": {
+      "location": [
+        -59.0,
+        -13.0,
+        -7.820000171661377
+      ],
+      "aim": [
+        -30,
+        -14,
+        -8.25
+      ],
+      "projection": "PERSP",
+      "size_or_lens": 21,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "ground_plan": {
+      "location": [
+        -9.0,
+        0.0,
+        64.0
+      ],
+      "aim": [
+        -9,
+        0.001,
+        -5.304
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 127,
+      "resolution": [
+        960,
+        600
+      ]
+    },
+    "basement_plan": {
+      "location": [
+        -9.0,
+        0.0,
+        64.0
+      ],
+      "aim": [
+        -9,
+        0.001,
+        -9.449
+      ],
+      "projection": "ORTHO",
+      "size_or_lens": 137,
+      "resolution": [
+        960,
+        600
+      ]
+    }
+  },
+  "samples": 7
+}
