@@ -1,0 +1,120 @@
+{
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "blender": "5.3.0",
+  "engine": "CYCLES",
+  "samples": 16,
+  "views": {
+    "S21a_graduate_studio": {
+      "eye_building_frame": [
+        14.2,
+        6.8,
+        4.43
+      ],
+      "target_building_frame": [
+        4.85,
+        3.1,
+        4.5
+      ],
+      "lens_mm": 16,
+      "cut_z": null
+    },
+    "S21b_graduate_studio": {
+      "eye_building_frame": [
+        13.8,
+        1.46,
+        4.43
+      ],
+      "target_building_frame": [
+        4.15,
+        5.9,
+        4.57
+      ],
+      "lens_mm": 15,
+      "cut_z": null
+    },
+    "S21c_from_teaming_room": {
+      "eye_building_frame": [
+        14.25,
+        6.1,
+        1.62
+      ],
+      "target_building_frame": [
+        3.5,
+        4.0,
+        1.59
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "S21d_cafe_and_stair": {
+      "eye_building_frame": [
+        8.75,
+        3.49,
+        1.6
+      ],
+      "target_building_frame": [
+        2.54,
+        6.0,
+        1.46
+      ],
+      "lens_mm": 16,
+      "cut_z": null
+    },
+    "S22a_glass_pods": {
+      "eye_building_frame": [
+        9.12,
+        4.69,
+        1.57
+      ],
+      "target_building_frame": [
+        13.68,
+        4.65,
+        1.52
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "S22b_northwest_aisle": {
+      "eye_building_frame": [
+        9.59,
+        6.57,
+        4.39
+      ],
+      "target_building_frame": [
+        3.49,
+        5.9,
+        4.31
+      ],
+      "lens_mm": 17,
+      "cut_z": null
+    },
+    "first_floor_cut": {
+      "eye_building_frame": [
+        7.9275,
+        4.141,
+        23.0
+      ],
+      "target_building_frame": [
+        7.9275,
+        4.141,
+        0
+      ],
+      "lens_mm": null,
+      "cut_z": 2.05
+    },
+    "second_floor_cut": {
+      "eye_building_frame": [
+        7.9275,
+        4.141,
+        23.0
+      ],
+      "target_building_frame": [
+        7.9275,
+        4.141,
+        0
+      ],
+      "lens_mm": null,
+      "cut_z": 4.85
+    }
+  }
+}

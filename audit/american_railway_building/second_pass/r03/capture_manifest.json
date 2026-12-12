@@ -1,0 +1,155 @@
+{
+  "asset_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "blender": "5.3.0",
+  "captures": {
+    "interior/S21a_graduate_studio.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "957b3326169449b57c052854b176780891b43d482fcee8e836865dbde8597604"
+    },
+    "interior/S21b_graduate_studio.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "6974d27f91a8db418dd2fa79c2973866dd150cedd00470bb22f41a2e32b18809"
+    },
+    "interior/S21c_from_teaming_room.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "49ae9c327532186e9ba050c2f80a1584cb436b729875a35fcefd7c07ff4766ac"
+    },
+    "interior/S21d_cafe_and_stair.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "f0d96cf3e0b7aab3b6c67e15aef4879c67677342f32916354f930104a2de2b45"
+    },
+    "interior/S22a_glass_pods.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "8dfdc784e3e0985521a73fcafcad0c2ec2803ef3d3ad6f9a4c2d904c79b6f054"
+    },
+    "interior/S22b_northwest_aisle.jpg": {
+      "dimensions_px": [
+        1000,
+        680
+      ],
+      "sha256": "a44be201b25fa89be3086e01e1d4dbc34e9b5bbb24c75c90fbded178cd5bb3b0"
+    },
+    "interior/first_floor_cut.jpg": {
+      "dimensions_px": [
+        1150,
+        720
+      ],
+      "sha256": "6ecc1d2196f944787e4a6e3e7ad32c6009ded51df81a80abf74f709019a93503"
+    },
+    "interior/second_floor_cut.jpg": {
+      "dimensions_px": [
+        1150,
+        720
+      ],
+      "sha256": "9aef998e5cdc09d98ed2fbc17d1e15ae5ce5ada4b327a71006637c2aadcc30c6"
+    },
+    "exterior/north.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "b74bf6c00b8df4d717c5845b96429f6711a1acf4f0baf24869f0d1bd0cca6873"
+    },
+    "exterior/south.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "426ac0d18604a56ddcabdfe3e3e8f58744cd370b7a545bc40d9744bf5198f2d2"
+    },
+    "exterior/east.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "ff6a358494919a51d051fe10c4bb8835b9ad3bacd43bda2ea6400a3078339712"
+    },
+    "exterior/west.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "e2b523408d341be28e618ad02defb6fa369c60249d39943ca7bfd11018ff9f64"
+    },
+    "exterior/northeast.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "57ccebe878a7a0b2ed2c0fb5f4e06b7594b1098c7f733db391b0fe84297d4b0d"
+    },
+    "exterior/northwest.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "1beeacde81c34eaad4d1f9cfa9a3e9a97b28a094cc67a75d6b4dcbe9e110ddc6"
+    },
+    "exterior/southeast.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "104e1c4af9ec1bc686c43338f196a45026066b6a016b4fd591cd104243583e70"
+    },
+    "exterior/southwest.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "c7b751bf5a655e3cdd47dd64dac749308fe78fd6ceca3cce25860eefdb5a7eae"
+    },
+    "exterior/roof.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "f4ada90ddb4e84329d032cc8e35631e7f9b7c093739029ad87b1c26327ff7cff"
+    },
+    "exterior/eye_south.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "5ad2eea2b6f4400f7697ed2776c51e186730b0a47f0690734f0bb61469048d71"
+    },
+    "exterior/eye_north.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "829b8f0cecf92259274acdbe228a20e337c3ea2aa7d51a1210bb5d20e622568a"
+    },
+    "exterior/eye_east.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "ecf7f16aac1398237abf15f3c3e4bfd5c6f344a49224eb9309f7d255bef850c9"
+    },
+    "exterior/eye_west.png": {
+      "dimensions_px": [
+        950,
+        589
+      ],
+      "sha256": "1687baee6b1af8bab7e2df7fb02d635e793c8bc6ce0b77cf3980e7a5a936b4a7"
+    }
+  },
+  "fresh_open": "fresh_open_r03.json",
+  "shell_comparison": "shell_comparison.json"
+}

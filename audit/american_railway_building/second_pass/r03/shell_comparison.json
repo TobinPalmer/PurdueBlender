@@ -1,0 +1,33 @@
+{
+  "base_sha256": "d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d",
+  "candidate_sha256": "251a77eeff4cdc24998bf82407be5add852a080e6f7bdf20cc519907b9c65ab6",
+  "unchanged_exterior_meshes": [
+    "RAILX_Base_WaterTable",
+    "RAILX_Date_1926_L",
+    "RAILX_Date_1926_R",
+    "RAILX_Equipment_Yard_Estimate",
+    "RAILX_Frieze_Belts",
+    "RAILX_Glazing",
+    "RAILX_Limestone_Trim",
+    "RAILX_NW_Frieze_Louver",
+    "RAILX_Roof_Membrane_Vents",
+    "RAILX_Rowlock_Arch_Rings",
+    "RAILX_SE_Landing_Pad_Mat",
+    "RAILX_SW_Stoop_Mat",
+    "RAILX_Shell_Brick",
+    "RAILX_Soldier_Lintels",
+    "RAILX_Tablet_Inscription_1",
+    "RAILX_Tablet_Inscription_2",
+    "RAILX_Tablet_Inscription_3",
+    "RAILX_Window_Door_Frames"
+  ],
+  "changed_exterior_meshes": [
+    "RAILX_Lights_CardReader"
+  ],
+  "exterior_meshes_reclassified_to_archived_interior": [
+    "RAILX_Pendant_Cords",
+    "RAILX_SW_Arch_Curtain",
+    "RAILX_Upper_Ceiling"
+  ],
+  "new_meshes_with_inherited_prefix": []
+}
