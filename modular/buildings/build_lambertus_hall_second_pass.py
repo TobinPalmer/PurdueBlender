@@ -37,12 +37,12 @@ import os
 import sys
 from mathutils import Vector, Matrix
 
-REVISION = "r04"
+REVISION = "r05"
 BUILDING_ID = "lambertus_hall"
 COLLECTION = "Asset_lambertus_hall"
 SCENE = "Building_lambertus_hall"
 SHELL_NAME = "Lambertus Hall | GIS perimeter shell"
-BASE_SHA = "2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2"
+BASE_SHA = "43c9d5deca832504d8c49775ebc70642f02ccccc9d36fbb7ae4fbdfaa395c6d3"
 
 
 def find_root():
@@ -2562,6 +2562,49 @@ def fresh_scene():
     return sc
 
 
+def task_lights(coll, root):
+    """Estimated fixture output. Cluster adjacent strip lights for the campus scene."""
+    def area(zone, x, y, z, power, width, length=None):
+        lamp = bpy.data.lights.new("LMBS " + zone, "AREA")
+        lamp.energy = power
+        lamp.color = (1.0, .943, .865)
+        lamp.shape = "RECTANGLE" if length else "DISK"
+        lamp.size = width
+        if length:
+            lamp.size_y = length
+        lamp.use_custom_distance = True
+        lamp.cutoff_distance = 14
+        obj = bpy.data.objects.new(lamp.name, lamp)
+        coll.objects.link(obj)
+        obj.parent = root
+        obj.location = x, y, z
+
+    for a, b in zip(HB_COLS_Y, HB_COLS_Y[1:]):
+        y = (a+b)/2
+        if not .4 < y < 3.6:
+            for x in (.6, 4.3, 7.9):
+                area("high bay pendant", x, y, ceil_of(1)-.27, 460, .43)
+    for x in (-.6, 4.7):
+        for y in (27.8, 30.7):
+            area("north commons", x, y, ceil_of(1)-.10, 410, 2.2, 1.3)
+    for y in (-14.3, 13.2):
+        area("alcove task", 17.6, y, 3.27, 62, 1.18, .08)
+        area("alcove wash", 18, y+(-2.3 if y>0 else 2.3), ceil_of(1)-.14, 275, 1.25, 1.25)
+    for i in range(5):
+        z = ceil_of(i)-.11
+        area("NE stair landing", 18.3, 29.85, z, 90, 1.1, .45)
+        for y in (-29,-22,-15,-8,-1,6,13,20,25):
+            area("circulation", 15.5, y, z, 115, .5, 2.4)
+        if i >= 2:
+            for y in (-30,-25,-20,-16.5,-12.5,-7,-2,3.8,9,14.8,20,25,30):
+                for x in (1.2,5.2,10.1):
+                    area("upper rooms", x, y, z, 255, 1.4, 1.4)
+        for y in (-30,-24,-18,-6,0,6,17,23):
+            area("east rooms", 20.6, y, z, 245, 1.25, 1.25)
+    for x in (1,5):
+        area("meeting room", x, 34, 3.56, 88, 1.4, .4)
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = fresh_scene()
@@ -2623,6 +2666,7 @@ def main():
         coll.objects.link(ob)
         ob.parent = root
     build_letters(root, coll)
+    task_lights(coll, root)
     for lib in list(bpy.data.libraries):
         bpy.data.libraries.remove(lib)
     for br in list(bpy.data.brushes):
