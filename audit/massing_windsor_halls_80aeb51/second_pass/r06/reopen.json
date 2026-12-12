@@ -1,0 +1,24 @@
+{
+  "filepath": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+  "version": "5.3.0",
+  "asset_collections": [
+    "Asset_massing_windsor_halls_80aeb51"
+  ],
+  "linked_libraries": 0,
+  "unpacked_file_images": [],
+  "comparison": {
+    "Windsor_Interior_Walls_Floors": {
+      "r04_faces": 17694,
+      "candidate_faces": 17694,
+      "missing_from_candidate": 0,
+      "added_to_candidate": 0
+    },
+    "Windsor_Interior_Furniture": {
+      "r04_faces": 100970,
+      "candidate_faces": 88207,
+      "missing_from_candidate": 12763,
+      "added_to_candidate": 0
+    }
+  },
+  "asset_sha256": "19916292c2d07189e650b8d2d730f376dad66b07ba075849db773ca13915c67b"
+}
