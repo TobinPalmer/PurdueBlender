@@ -3,7 +3,7 @@
 All furnishing is an estimate [Est] except where interior_layout.md names the use (K.S. Fu Room 234 seats 50,
 Malott Commons, room 141 POTR lab with 12 workstations and a meeting table). Runs after int_b (uses int_b.WALLS).
 """
-from build_potter_engineering_lib import Frame, box, bucket, quad_down, quad_up
+from build_potter_engineering_lib import Frame, box, bucket, fbox, fprism_sz, prism, quad_down, quad_up
 from build_potter_engineering_ext_a import ZB, Z1, Z2, Z3, WALL
 from build_potter_engineering_int_b import WAFFLE, WALLS, hits_wall, inside
 from build_potter_engineering_int_a import CEIL_H, plates
@@ -32,17 +32,19 @@ def desk(a, x0, y0, x1, y1, z, top=WOOD, h=0.74):
 
 def chair(a, x, y, z, face, mat=UB):
     fx, fy = face
-    s = 0.23
-    box(a, x - s, y - s, z + 0.43, x + s, y + s, z + 0.49, mat)
-    box(a, x - 0.03, y - 0.03, z + 0.04, x + 0.03, y + 0.03, z + 0.43, MGREY)
-    box(a, x - 0.24, y - 0.03, z, x + 0.24, y + 0.03, z + 0.04, MGREY)
-    box(a, x - 0.03, y - 0.24, z, x + 0.03, y + 0.24, z + 0.04, MGREY)
-    if fx:
-        bx = x - fx * 0.21
-        box(a, bx - 0.03, y - s, z + 0.49, bx + 0.03, y + s, z + 0.92, mat)
-    else:
-        by = y - fy * 0.21
-        box(a, x - s, by - 0.03, z + 0.49, x + s, by + 0.03, z + 0.92, mat)
+    frame = Frame(x, y, fx, fy)
+    # Rounded upholstery and an inclined back on four distinct steel legs.
+    plan = [(-0.21, -0.15), (-0.16, -0.21), (0.16, -0.21), (0.22, -0.15),
+            (0.22, 0.15), (0.16, 0.21), (-0.16, 0.21), (-0.21, 0.15)]
+    prism(a, [frame.P(u, v, z + 0.43) for u, v in plan], (0, 0, 0.055), mat)
+    for u in (-0.15, 0.15):
+        for v in (-0.16, 0.16):
+            fbox(a, frame, u - 0.012, u + 0.012, v - 0.012, v + 0.012, z, z + 0.43, MGREY)
+    back = [(-0.19, z + 0.52), (-0.21, z + 0.73), (-0.225, z + 0.9),
+            (-0.27, z + 0.895), (-0.24, z + 0.72), (-0.23, z + 0.52)]
+    fprism_sz(a, frame, back, -0.18, 0.18, mat)
+    for v in (-0.14, 0.14):
+        fbox(a, frame, -0.225, -0.195, v - 0.012, v + 0.012, z + 0.46, z + 0.66, MGREY)
 
 
 def monitor(a, x, y, z, along_x=True):
@@ -349,7 +351,9 @@ def room_141_lab():
     box(a, 14.23, 34.1, z + 2.1, 15.32, 34.125, z + 2.13, MGREY)
     box(a, 14.25, 34.05, z + 0.86, 15.3, 34.125, z + 0.9, MGREY)
     for (x0w, x1w) in ((21.2, 24.2), (25.0, 28.0)):  # r03: NE part, workbenches on the corridor wall [Est]
-        workbench(a, x0w, 38.2, x1w, 38.88, z, "N")  # r03c: corridor wall y 39.0
+        workbench(a, x0w, 38.2, x1w, 38.88, z, "N")
+    for x in (21.5, 25.5, 29.5):
+        workbench(a, x - 1.05, 33.3, x + 1.05, 34.0, z, "N")  # r03c: corridor wall y 39.0
     box(a, 17.2, 27.0, z + 0.71, 20.4, 29.0, z + 0.75, WOOD)
     for (lx, ly) in ((17.4, 27.2), (20.2, 27.2), (17.4, 28.8), (20.2, 28.8)):
         box(a, lx - 0.03, ly - 0.03, z, lx + 0.03, ly + 0.03, z + 0.71, MGREY)
@@ -390,6 +394,18 @@ def area_160():
     for (x0, y0, x1, y1, h) in ((27.0, 11.0, 29.0, 12.6, 1.6), (32.5, 11.2, 34.0, 12.4, 1.3), (37.5, 10.8, 40.0, 12.8, 1.9)):
         box(a, x0, y0, z, x1, y1, z + h, EQUIP)
         box(a, x0 + 0.2, y0 - 0.02, z + h * 0.55, x1 - 0.2, y0, z + h * 0.85, MON)
+    for x, y in ((11.6, 0.2), (14.8, 0.2), (11.6, 5.1), (14.8, 5.1),
+                 (11.6, 10.2), (14.8, 10.2), (23.0, 9.2), (22.0, 12.4),
+                 (30.8, 16.6), (43.6, 16.8)):
+        if ok("F1", (x - 1.1, y - 0.95, x + 1.1, y + 0.45)):
+            bench(a, x - 1.1, y - 0.38, x + 1.1, y + 0.38, z, shelf=True)
+            stool(a, x - 0.52, y - 0.75, z)
+            stool(a, x + 0.52, y - 0.75, z)
+    north = bucket("POTR_SP_Interior_F1_North_Room_Casework", "Est")
+    for x, y in ((24.25, 44.2), (24.25, 49.9), (28.0, 49.8), (32.2, 50.4),
+                 (36.2, 50.4), (40.3, 50.4), (40.3, 45.0)):
+        if ok("F1", (x - 0.85, y - 0.45, x + 0.85, y + 0.45)):
+            bench(north, x - 0.82, y - 0.41, x + 0.82, y + 0.41, z, shelf=True)
     for x in (43.0, 44.4):
         box(a, x, 13.6, z, x + 1.2, 14.2, z + 1.9, SHELF)
 
@@ -419,7 +435,9 @@ def central_rooms():
                             monitor(a, x, y + 0.15, z)
                             chair(a, x, y - 0.75, z, (0, 1))
                         else:
-                            bench(a, x - 1.2, y - 0.375, x + 1.2, y + 0.375, z, shelf=True)
+                            casework = REDCAB if lv == "F3" and 21.4 < x < 31.75 else CAB
+                            bench(a, x - 1.2, y - 0.375, x + 1.2, y + 0.375, z,
+                                  shelf=True, cab=casework)
                             for k in (-0.6, 0.6):
                                 stool(a, x + k, y - 0.75, z)
                     y += 3.0
@@ -430,7 +448,7 @@ def waffle_ceilings():
     """r04: exposed grey two-way concrete waffle slab with suspended 2-lamp strip fluorescents in the rooms listed in
     int_b.WAFFLE [E: interior_layout.md, study2016 p. 242; Est: 0.9 m rib pitch, 0.15 m ribs, 0.33 m deep]. The soffit
     sits 3 mm under the tile ceiling plane so the tile is hidden; int_b leaves these rooms without troffers."""
-    conc, lt = "POTR_SP_Concrete", "POTR_SP_Interior_LightPanel"
+    conc, lt = "POTR_SP_Concrete", "POTR_SP_Interior_StripLight"
     for lv, rooms in WAFFLE.items():
         zc = {"F1": Z1, "F2": Z2, "F3": Z3}[lv] + CEIL_H
         a = bucket(f"POTR_SP_Interior_{lv}_Waffle_Slab", "E")

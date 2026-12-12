@@ -1,0 +1,104 @@
+{
+  "asset_path": "modular/buildings/potter_engineering.blend",
+  "asset_sha256": "bee1935bb2efa02d2a965f70baf7417666ca0ea8afb93f3603bd135f1576d7ee",
+  "blender": "5.3.0",
+  "scene": "Building_potter_engineering",
+  "collection": "Asset_potter_engineering",
+  "root": "AssetRoot_potter_engineering",
+  "root_transform": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "object_count": 166,
+  "mesh_count": 164,
+  "bpy_library_count": 0,
+  "external_images": [],
+  "materialless_meshes": [],
+  "bounds_m": [
+    [
+      0.36,
+      58.8
+    ],
+    [
+      -8.185,
+      59.372
+    ],
+    [
+      0.0,
+      18.98
+    ]
+  ],
+  "walkup_window_glazing": {
+    "North": {
+      "clear_glazing_m": [
+        0.79,
+        0.64
+      ],
+      "count": 36
+    },
+    "East": {
+      "clear_glazing_m": [
+        0.79,
+        0.64
+      ],
+      "count": 60
+    },
+    "South": {
+      "clear_glazing_m": [
+        0.79,
+        0.64
+      ],
+      "count": 28
+    },
+    "West": {
+      "clear_glazing_m": [
+        0.79,
+        0.64
+      ],
+      "count": 28
+    },
+    "SouthProj_Strip": {
+      "clear_glazing_m": [
+        0.79,
+        0.64
+      ],
+      "count": 4
+    },
+    "Tower NE": {
+      "clear_glazing_m": [
+        0.42,
+        1.02
+      ],
+      "count": 2
+    },
+    "Tower SE": {
+      "clear_glazing_m": [
+        0.42,
+        1.02
+      ],
+      "count": 2
+    }
+  }
+}

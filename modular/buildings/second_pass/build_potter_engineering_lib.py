@@ -286,13 +286,13 @@ def aggregate(name, matrix, scale=70.0):
     vo = nt.nodes.new("ShaderNodeTexVoronoi")
     vo.inputs["Scale"].default_value = scale
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.55
-    mix.inputs[6].default_value = (*matrix, 1.0)
-    nt.links.new(vo.outputs["Color"], mix.inputs[7])
-    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    grey = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(vo.outputs["Color"], grey.inputs[0])
+    stones = nt.nodes.new("ShaderNodeValToRGB")
+    stones.color_ramp.elements[0].color = (0.33, 0.31, 0.28, 1.0)
+    stones.color_ramp.elements[1].color = (0.59, 0.56, 0.51, 1.0)
+    nt.links.new(grey.outputs[0], stones.inputs["Fac"])
+    nt.links.new(stones.outputs["Color"], b.inputs["Base Color"])
     bp = nt.nodes.new("ShaderNodeBump")
     bp.invert = True
     bp.inputs["Strength"].default_value = 0.35
@@ -321,7 +321,8 @@ def precast(name, color):
     nz2.inputs["Scale"].default_value = 45.0
     nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.06
+    bp.inputs["Strength"].default_value = 0.21
+    bp.inputs["Distance"].default_value = 0.005
     nt.links.new(nz2.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     nt.links.new(b.outputs[0], out.inputs[0])
@@ -391,13 +392,42 @@ def checker(name, c1, c2, scale, rough):
     return m
 
 
+def striped_carpet(name):
+    """Alternate the grain direction on 0.50 m quarter-turned carpet tiles."""
+    _, nt, out = _mat(name)
+    uv = nt.nodes.new("ShaderNodeTexCoord").outputs["UV"]
+    tile = nt.nodes.new("ShaderNodeTexChecker")
+    tile.inputs["Scale"].default_value = 2.0
+    nt.links.new(uv, tile.inputs["Vector"])
+    grain = []
+    for direction in ("X", "Y"):
+        stripes = nt.nodes.new("ShaderNodeTexWave")
+        stripes.bands_direction = direction
+        stripes.inputs["Scale"].default_value = 15.0
+        stripes.inputs["Distortion"].default_value = 0.55
+        nt.links.new(uv, stripes.inputs["Vector"])
+        grain.append(stripes.outputs["Fac"])
+    rotate = nt.nodes.new("ShaderNodeMix")
+    nt.links.new(tile.outputs["Fac"], rotate.inputs[0])
+    for i, socket in enumerate(grain, 2):
+        nt.links.new(socket, rotate.inputs[i])
+    colors = nt.nodes.new("ShaderNodeValToRGB")
+    colors.color_ramp.elements[0].color = (0.23, 0.17, 0.11, 1.0)
+    colors.color_ramp.elements[1].color = (0.33, 0.25, 0.17, 1.0)
+    nt.links.new(rotate.outputs[0], colors.inputs["Fac"])
+    bsdf = _bsdf(nt, (0.28, 0.21, 0.14), 0.96)
+    nt.links.new(colors.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs[0], out.inputs[0])
+
+
 def make_materials():
     # r03 (~23:15Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
     # 2 x msize. The old 0.012 gave 24 mm joints (43 % mortar) and r02 rendered the brick mauve-grey (lit S face sRGB
     # 123,105,99, hue 13 deg, sat 0.19). 0.0048 gives a 9.6 mm (3/8 in) joint on the 203 x 67.7 mm modular grid; the
     # orange-red colours are fitted to archives_166 (brick hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38).
     brick_like("POTR_SP_Brick_RedBrown", (0.31, 0.125, 0.062), (0.26, 0.103, 0.052), (0.38, 0.36, 0.32), 0.203, 0.0677, 0.0048, 0.85)
-    precast("POTR_SP_Precast_Cream", (0.60, 0.56, 0.47))
+    precast("POTR_SP_Precast_Cream", (0.61, 0.53, 0.40))
+    plain("POTR_SP_Brick_Course_Mortar", (0.42, 0.37, 0.30), 0.95)
     precast("POTR_SP_Precast_Coping", (0.56, 0.53, 0.45))
     glass("POTR_SP_Glass_Window")
     glass("POTR_SP_Glass_Storefront", (0.50, 0.53, 0.53), 0.25, 0.6)
@@ -441,7 +471,10 @@ def make_materials():
     plain("POTR_SP_Interior_DonorWall", (0.20, 0.13, 0.07), 0.4)
     plain("POTR_SP_Interior_Plant", (0.04, 0.12, 0.03), 0.8)
     # r03 materials (interior_layout.md: smartlab_potr141 sheet, study2016 lab photos/CAD notes)
-    checker("POTR_SP_Interior_Carpet_TanTile", (0.30, 0.24, 0.17), (0.25, 0.20, 0.14), 1.64, 1.0)  # 24-inch tiles, quarter-turn
+    striped_carpet("POTR_SP_Interior_Carpet_TanTile")
+    plain("POTR_SP_Interior_SMART_Wall", (0.70, 0.63, 0.49), 0.90)
+    plain("POTR_SP_Interior_DoorVision", (0.055, 0.057, 0.054), 0.19, 0.25)
+    emission("POTR_SP_Interior_StripLight", (1.0, 0.96, 0.90), 4.0)
     plain("POTR_SP_Interior_CoveBase_Dark", (0.03, 0.025, 0.02), 0.5)
     plain("POTR_SP_Interior_Pegboard", (0.50, 0.50, 0.48), 0.7, 0, 0.6, 120)
     plain("POTR_SP_Interior_Whiteboard", (0.86, 0.86, 0.85), 0.15)

@@ -141,6 +141,9 @@ def tower_stairs(tag, tw, y_mouth):
     d0, d1 = (0.0, 0.15) if sgn > 0 else (-0.15, 0.0)
     L = 2 * rin + 0.1
     for z in ((ZB,) if BELOW_GRADE else ()) + (Z1, Z2, Z3):
+        # Wall-mounted linear fixture at each main landing, on the flight side.
+        fbox(lights, F, 2.15, 3.25, hw - 0.15, hw - 0.025, z + 2.27, z + 2.36,
+             "POTR_SP_Interior_StripLight")
         top = (Z1 - 0.4) if z == ZB else z + 3.87
         holes_wall(walls, M, 0.0, L, d0, d1, z, top, [(L / 2 - 0.5, L / 2 + 0.5, z, z + 2.1)], WALL)
         fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, "POTR_SP_Interior_Metal_DarkFrame")

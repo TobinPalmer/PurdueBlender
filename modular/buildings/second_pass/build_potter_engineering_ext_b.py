@@ -266,11 +266,44 @@ def build_entrances():
     paneled(can, Frame(52.6, -2.0, 1, 0), 0.0, 6.2, -0.2, 0.0, 3.1, 4.0, 2.1)
     paneled(can, Frame(58.8, -2.0, 0, 1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0, 2.3)
     box(can, 58.3, -1.98, 0.0, 58.75, -1.5, 3.1, BRICK)
-    box(site, 52.7, -0.6, 0.0, 58.8, 2.67, 0.61, CONC)
-    steps_down(site, 52.7, 58.8, -0.6, -1, n=4)
-    for x in (53.2, 55.75, 57.95):
-        rail_run(rail, (x, -0.6, 0.61), (x, -1.5, 0.15), posts=2)
-    rail_run(rail, (58.75, -0.5, 0.61), (58.75, 2.5, 0.61), posts=3)
+    # Public SE approach: full-width south flight into a raised terrace, with
+    # a shorter upper flight under the canopy (2017 SE Street View; DSCF1157).
+    box(site, 52.7, -2.5, 0.0, 58.8, 2.67, 0.61, CONC)
+    box(site, 49.2, -4.75, 0.0, 58.1, -2.5, 0.46, CONC)
+    box(site, 49.2, -2.5, 0.0, 52.7, -1.8, 0.46, CONC)
+    steps_down(site, 49.75, 57.55, -4.75, -1, top=0.46, n=4, g=0.36)
+    for x0, x1 in ((49.3, 49.75), (57.55, 58.0)):
+        prism(site, [(x0, -6.0, 0.0), (x0, -4.0, 0.0),
+                     (x0, -4.0, 0.63), (x0, -6.0, 0.12)],
+              (x1 - x0, 0, 0), BRICK)
+        prism(site, [(x0 - 0.025, -6.0, 0.12), (x0 - 0.025, -4.0, 0.63),
+                     (x0 - 0.025, -4.0, 0.68), (x0 - 0.025, -6.0, 0.17)],
+              (x1 - x0 + 0.05, 0, 0), COP)
+    for x in (49.88, 53.5, 57.42):
+        rail_run(rail, (x, -5.82, 0.11), (x, -4.68, 0.46), posts=3)
+    rail_run(rail, (58.70, -2.4, 0.61), (58.70, 2.5, 0.61), posts=3)
+    rail_run(rail, (49.31, -4.0, 0.46), (49.31, -2.51, 0.46), posts=2)
+
+
+def build_south_ramp():
+    # Civil study p. 67 registers the west end of the south terrace.
+    # The ramp photo establishes brick cheeks, light coping, and the center rail.
+    ramp = bucket("POTR_SP_Ext_South_Terrace_Ramp", "M")
+    rail = bucket("POTR_SP_Ext_Entrance_Rails", "Est")
+    x0, x1, y0, y1 = 23.15, 29.25, -7.18, -5.44
+    deck = 0.46
+    shape = [(x0, y0, 0.0), (x1, y0, 0.0), (x1, y0, deck), (x0, y0, 0.025)]
+    prism(ramp, shape, (0, y1 - y0, 0), CONC)
+    for y in (y0 - 0.25, y1):
+        cheek = [(x0, y, 0.0), (x1, y, 0.0), (x1, y, deck + 0.29), (x0, y, 0.31)]
+        prism(ramp, cheek, (0, 0.25, 0), BRICK)
+        cap = [(x0, y - 0.025, 0.31), (x1, y - 0.025, deck + 0.29),
+               (x1, y - 0.025, deck + 0.35), (x0, y - 0.025, 0.37)]
+        prism(ramp, cap, (0, 0.30, 0), COP)
+    ym = (y0 + y1) / 2
+    rail_run(rail, (x0 + 0.12, ym, 0.03), (x1 - 0.13, ym, deck - 0.01), posts=4)
+    box(ramp, x1, y0, 0.0, 33.0, -4.75, deck, CONC)
+    box(ramp, 33.0, -6.25, 0.0, 49.2, -4.75, deck, CONC)
 
 
 def build_dock():
@@ -304,10 +337,11 @@ def build_dock():
     rp = bucket("POTR_SP_Ext_Dock_Ramp", "Est")
     prism(rp, [(16.9, 44.5, 0.0), (16.9, 49.0, 0.0), (16.9, 49.0, 0.02), (16.9, 44.5, 0.61)], (1.35, 0, 0), CONC)
     rail_run(rp, (16.95, 44.6, 0.6), (16.95, 48.9, 0.03), posts=4)
-    for y in (45.2, 46.6, 48.0):
-        cyl(rp, 16.75, y, 0.12, 0.0, 1.1, BOLL, 12)
-    for (x, y) in ((8.45, 44.8), (12.0, 44.9), (15.0, 44.9)):
-        cyl(bucket("POTR_SP_Ext_Dock_Bollards", "E"), x, y, 0.14, 0.0, 1.1, BOLL, 12)
+    posts = bucket("POTR_SP_Ext_Dock_Bollards", "E")
+    for y in (44.67, 45.52, 46.42, 47.35):
+        cyl(posts, 8.78, y, 0.10, 0.0, 1.03, BOLL, 12)
+    for x, y in ((16.78, 46.6), (16.78, 48.0)):
+        cyl(posts, x, y, 0.10, 0.0, 1.03, BOLL, 12)
 
 
 def red_uv(p, n):
@@ -418,6 +452,7 @@ def build_ext_b():
     build_roof()
     build_penthouse()
     build_entrances()
+    build_south_ramp()
     build_dock()
     build_leanto()
     build_plaza()

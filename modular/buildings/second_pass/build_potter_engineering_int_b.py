@@ -148,7 +148,11 @@ WALLS = {}
 # r04: rooms with an exposed two-way concrete waffle-slab soffit and suspended strip lights instead of the tile ceiling
 # and recessed troffers [E: interior_layout.md, study2016 p. 242 room 337; M: room 337 = F3 central north x 21.4-31.75,
 # y 26.8-39.0 between the traced walls]. Rooms 254/256 (pp. 231-233) are not located on the plans -> not applied.
-WAFFLE = {"F3": [(21.4, 26.8, 31.75, 39.0)]}
+# F2 256 and 254 are identified on the registered second-floor plan (p. 55).
+WAFFLE = {
+    "F2": [(21.4, 26.8, 31.8, 32.95), (34.95, 26.8, 38.3, 31.2)],
+    "F3": [(21.4, 26.8, 31.75, 39.0)],
+}
 
 
 def clip(ax, c, a, b, lv):
@@ -175,7 +179,12 @@ def partition(acc, dacc, spec, z, lv):
     F, sg = (Frame(c, a, 0, 1), side) if ax == "x" else (Frame(a, c, 1, 0), -side)
     L = b - a
     holes = [(p - a - 0.475, p - a + 0.475, z, z + 2.1) for p in doors if 0.6 < p - a < L - 0.6]
-    holes_wall(acc, F, 0.0, L, -t / 2, t / 2, z, z + h, holes, WALL)
+    finish = WALL
+    if lv == "F1" and ((ax == "y" and c == 22.5 and a < 31.4)
+                       or (ax == "x" and c == 31.4)
+                       or (ax == "y" and c in (34.2, 35.3) and a < 15.5)):
+        finish = "POTR_SP_Interior_SMART_Wall"
+    holes_wall(acc, F, 0.0, L, -t / 2, t / 2, z, z + h, holes, finish)
     WALLS.setdefault(lv, []).append((ax, c, a, b))
     for (sa, sb, za, zb) in holes:
         e = t / 2 + 0.012
@@ -183,7 +192,22 @@ def partition(acc, dacc, spec, z, lv):
         fbox(dacc, F, sb, sb + 0.05, -e, e, za, zb + 0.05, DFRAME)
         fbox(dacc, F, sa, sb, -e, e, zb, zb + 0.05, DFRAME)
         d0 = t / 2 if sg > 0 else -t / 2 - 0.88
-        fbox(dacc, F, sb - 0.045, sb, d0, d0 + 0.88, za + 0.01, zb - 0.01, DOOR)
+        if lv in ("F1", "F2", "F3") and (c in (CS, CN, CW, CE)):
+            # Inset narrow vision lite within the projecting open leaf.
+            d_center = d0 + (0.69 if sg > 0 else 0.19)
+            lite_bottom, lite_top = za + 1.15, za + 1.94
+            lite_a, lite_b = d_center - 0.06, d_center + 0.06
+            for da, db, low, high in (
+                (d0, d0 + 0.88, za + 0.01, lite_bottom),
+                (d0, d0 + 0.88, lite_top, zb - 0.01),
+                (d0, lite_a, lite_bottom, lite_top),
+                (lite_b, d0 + 0.88, lite_bottom, lite_top),
+            ):
+                fbox(dacc, F, sb - 0.045, sb, da, db, low, high, DOOR)
+            fbox(dacc, F, sb - 0.029, sb - 0.016, lite_a, lite_b, lite_bottom, lite_top,
+                 "POTR_SP_Interior_DoorVision")
+        else:
+            fbox(dacc, F, sb - 0.045, sb, d0, d0 + 0.88, za + 0.01, zb - 0.01, DOOR)
         fbox(dacc, F, sb - 0.11, sb - 0.045, d0 + 0.74 if sg > 0 else d0 + 0.06, d0 + 0.82 if sg > 0 else d0 + 0.14, za + 1.0, za + 1.03, MGREY)
 
 

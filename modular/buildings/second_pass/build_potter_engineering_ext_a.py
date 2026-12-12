@@ -12,11 +12,15 @@ ZTOP = 14.2  # brick wall top under the coping (coping to 14.3)
 BRICK, PRE, COP = "POTR_SP_Brick_RedBrown", "POTR_SP_Precast_Cream", "POTR_SP_Precast_Coping"
 GL, GLS, FR = "POTR_SP_Glass_Window", "POTR_SP_Glass_Storefront", "POTR_SP_Frame_DarkBronze"
 WALL, FOUND, CONC = "POTR_SP_Interior_Wall", "POTR_SP_Concrete_Foundation", "POTR_SP_Concrete"
-WIN_ROWS = [(5.65, 6.25), (9.90, 10.50)]
+WIN_ROWS = [(5.52, 6.25), (9.77, 10.50)]
 EXPAGG = "POTR_SP_Interior_ExposedAggregate"  # r03: D-tower stairwell walls (interior_layout.md, study2016 pp. 159, 188)
 HOODS = [(6.30, 6.45), (10.55, 10.70)]
 HOOD_D = 0.15  # r04: brows project 0.15 m beyond the fin faces (review_r03 item 4; E: purdue_exterior, sv_east 2017)
-WIN_W = 1.20  # r04: F2/F3 precast window width, nearly the clear bay between fins (review_r03 item 4; E: photos)
+# Outer frame from Purdue Archives 166. The 45 mm frame makes the clear pane
+# 0.79 × 0.64 m (5.44 ft²), consistent with the 5.4 ft² reported in the study.
+WIN_W, WIN_FRAME = 0.88, 0.045
+PANEL_FACE, WINDOW_PLANE = -0.56, -0.65
+COURSE_HEIGHTS = (4.43, 8.70)
 
 
 def window_unit(acc_f, acc_g, acc_s, F, c, w, za, zb, dglass, sill=True, fw=0.04):
@@ -29,7 +33,7 @@ def window_unit(acc_f, acc_g, acc_s, F, c, w, za, zb, dglass, sill=True, fw=0.04
     fbox(acc_f, F, c + h - fw, c + h, d0, d1, za, zb, FR)
     fquad(acc_g, F, c - h + fw, c + h - fw, dglass, za + fw, zb - fw, GL)
     if sill:
-        fprism_dz(acc_s, F, [(dglass - 0.01, za - 0.07), (-0.34, za - 0.07), (-0.34, za - 0.04), (dglass - 0.01, za + 0.015)],
+        fprism_dz(acc_s, F, [(dglass - 0.01, za - 0.07), (dglass + 0.17, za - 0.07), (dglass + 0.17, za - 0.04), (dglass - 0.01, za + 0.015)],
                   c - h - 0.04, c + h + 0.04, PRE)
 
 
@@ -59,18 +63,22 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
     fbox(ap, F, s0, s1, -0.6 - t, 0.0, 13.2, ZTOP, PRE)
     fbox(ap, F, s0, s1, -0.63 - t, 0.03, ZTOP, ZTOP + 0.1, COP)
     # panels with window holes
+    # Keep the independently measured west wall line. The other faces can
+    # gain the visual depth inside the original exterior fin-tip envelope.
+    face = -0.406 if thick else PANEL_FACE
+    glass = WINDOW_PLANE + face - PANEL_FACE
     holes = [(c - WIN_W / 2, c + WIN_W / 2, za, zb) for c in cents for (za, zb) in WIN_ROWS]
-    holes_wall(ap, F, s0, s1, -0.71 - t, -0.406, 3.5, 13.2, holes, PRE, mat_in=WALL)
+    holes_wall(ap, F, s0, s1, -0.74 - t, face, 3.5, 13.2, holes, PRE, mat_in=WALL)
     # fins
     for k in range(nmod + 1):
         s = sa + k * m
         a, b = max(s0, s - 0.1), min(s1, s + 0.1)
-        fbox(af, F, a, b, -0.406, 0.0, 3.5, 13.2, PRE)
+        fbox(af, F, a, b, face, 0.0, 3.5, 13.2, PRE)
     for za, zb in HOODS:
-        fbox(af, F, s0, s1, -0.406, HOOD_D, za, zb, PRE)
+        fbox(af, F, s0, s1, face, HOOD_D, za, zb, PRE)
     for c in cents:
         for za, zb in WIN_ROWS:
-            window_unit(afr, ag, asl, F, c, WIN_W, za, zb, -0.51)
+            window_unit(afr, ag, asl, F, c, WIN_W, za, zb, glass, fw=WIN_FRAME)
     # first floor
     ab = bucket(f"POTR_SP_Ext_{tag}_F1_Brick_Piers", "M")
     dw = f1.get("wall", -0.25) if f1 else -0.25
@@ -211,6 +219,9 @@ def build_facades():
     F = Frame(58.3, 51.19, -1, 0)
     # r04: solid red brick to the NE corner (review_r03 item 1; E: north/NE Street View 2017)
     brick_face("NE_Bay", F, 0.0, 5.6, [(1.8, 3.25, Z1, 3.3, "door"), (3.35, 4.8, Z1, 3.3, "door")])
+    for height in COURSE_HEIGHTS:
+        course = bucket("POTR_SP_Ext_NE_Bay_Brick_Wall", "E")
+        fquad(course, F, 0.0, 5.6, 0.0015, height, height + 0.027, "POTR_SP_Brick_Course_Mortar")
     # NW block west face x 18.3, y 51.75 -> 42 (blank brick, above the dock canopy)
     brick_face("NW_Block_West", Frame(18.3, 51.75, 0, -1), 0.0, 9.75)
     # North face of the NW part y 42, x 18.3 -> 8.7: dock doors + 3 small windows on F2/F3
@@ -292,7 +303,7 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
         holes_e.append((door_y[0], Z1, door_y[1], Z1 + 2.25))
     if slot_y is not None:
         # r04: shorter, wider slots ~0.3 x 1.1 m (review_r03 item 5; E: cam68, DSCF1157; Est size)
-        holes_e += [(slot_y - 0.15, c - 0.55, slot_y + 0.15, c + 0.55) for c in slot_c[1:]]
+        holes_e += [(slot_y - 0.24, c - 0.55, slot_y + 0.24, c + 0.55) for c in slot_c[1:]]
 
     def uvr(p, n):
         return (p.x, p.z) if abs(n.y) > 0.7 else uvf(p, n)
@@ -326,6 +337,17 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
             for za, zb in ivs:
                 prism(acc, [(x, y, za) for x, y in quad_o], (0, 0, zb - za), BRICK, uvfn=uvf)
                 prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), EXPAGG)
+        if i < len(P0) - 2 or not holes_e:
+            for height in COURSE_HEIGHTS:
+                p0, p1 = [tuple(a + 0.014 * (a - b) for a, b in zip(P0[j], P1[j]))
+                          for j in (i, i + 1)]
+                add_poly(acc, [(*p0, height), (*p1, height), (*p1, height + 0.027),
+                               (*p0, height + 0.027)], "POTR_SP_Brick_Course_Mortar", uvfn=uvf)
+        else:
+            for height in COURSE_HEIGHTS:
+                for a, _, b, _ in rects_minus((ylo, height, yhi, height + 0.027), holes_e):
+                    add_poly(acc, [(xo + 0.0015, a, height), (xo + 0.0015, b, height),
+                                   (xo + 0.0015, b, height + 0.027), (xo + 0.0015, a, height + 0.027)], "POTR_SP_Brick_Course_Mortar", uvfn=uvr)
         full = [(P0[i][0], P0[i][1]), (P0[i + 1][0], P0[i + 1][1]), (P2[i + 1][0], P2[i + 1][1]), (P2[i][0], P2[i][1])]
         prism(acc, [(x, y, ZR) for x, y in full], (0, 0, ZTOP - ZR), BRICK, uvfn=uvf)
         if ZF < -1e-6:
@@ -346,7 +368,7 @@ def tower_openings(tag, xo, holes, accg):
     b724f5c8): opaque flush dark-bronze hollow-metal leaves with vertical pulls, no glass; Est: hardware size]."""
     afr = bucket(f"POTR_SP_Ext_Tower_{tag}_Door_Frames", "E")
     for (ya, za, yb, zb) in holes:
-        if yb - ya < 0.5:
+        if za > Z1 + 2.25:
             xg = xo - 0.10
             for (a, b, c, d) in ((ya, yb, za, za + 0.04), (ya, yb, zb - 0.04, zb), (ya, ya + 0.03, za, zb), (yb - 0.03, yb, za, zb)):
                 box(afr, xg - 0.03, a, c, xg + 0.03, b, d, FR)
