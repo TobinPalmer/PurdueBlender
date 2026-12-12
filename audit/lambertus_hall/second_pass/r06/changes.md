@@ -1,0 +1,5 @@
+# Lambertus Hall r06
+
+The [June 2023 ECN view](../sources/ecn68_20230620.md) resolves the earlier north-wall ambiguity. Five paired windows now occupy a shaft of textured brick. The larger seven-light curtain wall runs continuously from the projection to the top floor. Silver returns enclose the glazed vestibule, with a raised name above the door pairs. Compare the [entrance](renders/entry.jpg) and [north elevation](renders/n.jpg) with the source. The canopy projection, glass transmission and relief depth remain estimates.
+
+The r05 east lights were centred on the exterior wall in two bays. Moving them inside and reducing their size eliminates the repeating bright patches on the [east elevation](renders/e.jpg). The revised EEVEE shadow resolution and light cutoffs allowed all eleven exterior images to render on the default shadow pool without the r05 overflow. A row of bright reflections remains above the entrance. The east side still lacks a matched exterior photograph. Pending independent review.

@@ -37,12 +37,12 @@ import os
 import sys
 from mathutils import Vector, Matrix
 
-REVISION = "r05"
+REVISION = "r06"
 BUILDING_ID = "lambertus_hall"
 COLLECTION = "Asset_lambertus_hall"
 SCENE = "Building_lambertus_hall"
 SHELL_NAME = "Lambertus Hall | GIS perimeter shell"
-BASE_SHA = "43c9d5deca832504d8c49775ebc70642f02ccccc9d36fbb7ae4fbdfaa395c6d3"
+BASE_SHA = "eb394e18632ce5e4b7fc4d41894e88c52a58a36ee1bc1b0cf9f334df3c4d49ad"
 
 
 def find_root():
@@ -565,7 +565,7 @@ def make_materials():
     M = {}
     M["brick"] = mat_brick("LMBS brick (Glen-Gery 160-M blend, procedural)")
     M["coping"] = mat_basic("LMBS coping, dark metal", (0.030, 0.030, 0.032), 0.45, 0.5)
-    M["glass"] = mat_glass("LMBS exterior glass", (0.32, 0.37, 0.39), (0.55, 0.58, 0.60), 0.30, 0.70)
+    M["glass"] = mat_glass("LMBS exterior glass", (0.14, 0.17, 0.19), (0.26, 0.29, 0.32), 0.48, 0.52)
     M["glass_int"] = mat_glass("LMBS interior glass", (0.86, 0.89, 0.89), (0.60, 0.62, 0.62), 0.10, 0.60)
     M["spandrel"] = mat_basic("LMBS spandrel panel, reflective blue-grey glass", (0.090, 0.105, 0.120), 0.08, 0.35,
                               0.8)
@@ -576,6 +576,8 @@ def make_materials():
     M["letters"] = mat_basic("LMBS letters, patinated bronze", (0.105, 0.072, 0.043), 0.43, 0.67)
     M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.042, 0.044, 0.047), 0.90, 0.0, 0.3, 0.25, 2.0)
     M["cricket"] = mat_basic("LMBS roof cricket strip, membrane seam", (0.16, 0.16, 0.16), 0.85)
+    M["silver"] = mat_basic("LMBS satin silver entrance rainscreen", (.53, .58, .61), .41, .34)
+    M["vision"] = mat_glass("LMBS north neutral reflective glass", (.095,.115,.135), (.23,.26,.29), .54, .46)
     M["curb"] = mat_basic("LMBS rooftop equipment enclosure, white", (0.78, 0.78, 0.76), 0.6, 0.1)
     M["screen"] = mat_basic("LMBS mechanical screen louvres", (0.50, 0.51, 0.51), 0.50, 0.3)
     M["ahu"] = mat_basic("LMBS rooftop unit casing", (0.60, 0.61, 0.60), 0.45, 0.2)
@@ -995,17 +997,25 @@ def build_exterior():
         fbox(po, ed, ub - 0.22, ub - 0.19, 0.90, 1.20, 0.13, 0.17, MAT["sill"])
     solid_door(5, EAST_M_SD[0], EAST_M_SD[1], 2.25)
     solid_door(1, EAST_N_EGRESS[0], EAST_N_EGRESS[1], 2.25)
-    # north: corridor-end glazed slot (no door, research 2042dca8); band over the projection with
-    # the west bay's transom and spandrel heights and the L5 ribbon
+    # ECN cam68, 2023-06-20. A recessed, five-window shaft with corbelled
+    # brick between floors. The photographed gap above the metal hood is glazed.
     e = E[0]
-    ops[0].append((12.6, 15.75, 0.0, 19.6))
-    glazing(pg, pf, e, 12.6, 15.75, [(0.0, 19.6, 2, False)], spandrels=spandrel_bands([4.4, 8.4, 12.4, 16.2]),
-            hbars=[(2.5, 0.08)])
+    pnb = part("Exterior | north shaft relief brick")
+    for bottom, top in ((.6,2.79), (4.63,6.72), (8.67,10.78), (12.68,14.82), (16.70,18.95)):
+        ops[0].append((12.60,15.75,bottom,top))
+        glazing(pg,pf,e,12.60,15.75,[(bottom,top,2,False)],g=.24,glass=MAT["vision"])
+        a,b = sorted((e.u(12.60),e.u(15.75)))
+        fbox(pnb,e,a,b,bottom-.05,bottom,-.055,.24,MAT["sill"])
+        for row in range(1, int((min(top+1.65,PARAPET)-top)/.135)):
+            z = top + row*.135
+            for j in range(7):
+                u = a+.025+(row%2)*.16+j*.416
+                fbox(pnb,e,u,u+.198,z,z+.067,-.048,0,MAT["brick"])
     e = E[21]
-    ops[21] += [(-2.30, 8.33, 9.0, 15.01), (-2.30, 8.33, 16.56, 19.13)]
-    glazing(pg, pf, e, -2.30, 8.33, [(9.0, 15.01, 7, True)], hbars=[(10.76, 0.06), (13.03, 0.06)],
-            spandrels=[(10.76, 13.03)])
-    glazing(pg, pf, e, -2.30, 8.33, [(16.56, 19.13, 7, False)], hbars=[(17.15, 0.05)], mdep=0.14)
+    ops[21].append((-2.30,8.33,8.48,19.13))
+    glazing(pg,pf,e,-2.30,8.33,[(8.48,19.13,7,False)],
+            hbars=[(z,.055) for z in (9.02,10.76,12.85,14.93,17.06)],
+            spandrels=[(10.79,12.82),(14.96,17.03)],glass=MAT["vision"])
 
     # main walls (the wall over the projection starts on a painted transfer beam at 7.4)
     for i, e in enumerate(E):
@@ -1021,21 +1031,32 @@ def build_exterior():
         wall(shell, e, 0.0, PARAPET, ops[i], z_roof=ROOF, ends=ends)
     coping(part("Exterior | parapet coping"), MAIN, True, main_t(), PARAPET, h=0.32)
 
-    # NW projection: brick sides, glazed north fronts on both storeys, brick parapet band
+    # Projecting entrance. Preserve surveyed steps in plan under the metal returns.
     pops = {i: [] for i in range(len(PE))}
-    e = PE[3]
-    pops[3].append((-1.90, 2.20, 0.45, 7.8))
-    glazing(pg, pf, e, -1.90, 2.20, [(0.45, 4.0, 3, False), (4.4, 7.8, 3, False)],
-            hbars=[(2.6, 0.06), (4.2, 0.40), (6.1, 0.06)], g=0.15)
-    e = PE[5]
-    pops[5].append((2.42, 6.90, 0.0, 7.8))
-    # vestibule front: sidelite and two pairs of doors x 3.10-6.90 (research 2042dca8)
-    glazing(pg, pf, e, 2.42, 6.90, [(0.0, 4.0, 1, False), (4.4, 7.8, 4, False)],
-            hbars=[(2.45, 0.08), (4.2, 0.40), (6.1, 0.06)], g=0.15,
-            doors=[(3.10, 4.98, 2.4), (5.02, 6.90, 2.4)])
+    pops[3].append((-1.94,2.25,.42,8.32))
+    glazing(pg,pf,PE[3],-1.94,2.25,[(.42,8.32,3,False)],
+            hbars=[(z,.06) for z in (2.38,4.08,6.52,7.46)], g=.13,glass=MAT["vision"])
+    pops[5].append((2.33,7.00,0,8.32))
+    glazing(pg,pf,PE[5],2.33,7.00,[(0,3.12,1,False),(3.12,8.32,3,False)],
+            hbars=[(z,.065) for z in (3.12,4.08,6.52,7.46)], g=.10,
+            doors=[(3.10,4.98,2.4),(5.02,6.90,2.4)],glass=MAT["vision"])
     for i, e in enumerate(PE):
-        wall(pj, e, 0.0, PJ_TOP, pops[i], z_roof=PJ_ROOF)
-    coping(part("Exterior | parapet coping"), PJ, False, T_PJ, PJ_TOP)
+        wall(pj,e,0,PJ_TOP,pops[i],m_out=MAT["silver"],m_rev=MAT["silver"],z_roof=PJ_ROOF)
+    trim = part("Exterior | northwest silver entrance surround")
+    for x0,x1 in ((-2.33,-1.94),(7.87,8.395)):
+        box(trim,MAT["silver"],x0,35.70,0,x1,35.73,8.34)
+        for z in (1.2,2.4,3.6,4.8,6.0,7.2,8.32):
+            box(trim,MAT["sill"],x0,35.73,z,x1,35.734,z+.018)
+    box(trim,MAT["silver"],-2.33,35.41,8.32,8.395,35.73,8.90)
+    box(trim,MAT["silver"],-1.94,35.25,8.30,2.29,35.41,8.33)
+    box(trim,MAT["silver"],2.29,35.02,8.30,7.87,35.41,8.33)
+    for x in (1.12,4.60):
+        box(trim,MAT["frame"],x,35.73,8.32,x+.018,35.734,8.90)
+    for x in (2.80,7.0):
+        box(trim,MAT["frame"],x,35.09,0,x+.13,35.66,3.30)
+    box(trim,MAT["canopy"],2.80,35.09,3.30,7.13,35.67,3.49)
+    box(trim,MAT["frame"],2.80,35.64,3.49,7.13,35.67,3.80)
+    coping(part("Exterior | parapet coping"),PJ,False,T_PJ,PJ_TOP)
     pr = part("Roof | NW projection roof")
     proj_in = [(-2.05, 32.81), (8.12, 32.85), (8.12, 34.89), (7.04, 34.89), (7.04, 34.78), (2.28, 34.78),
                (2.28, 35.09), (-2.05, 35.09)]
@@ -1129,6 +1150,13 @@ def build_letters(asset_root, coll):
     cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
     # measured sign: 3.63 m x 0.294 m, z 2.37-2.66, y -34.05..-30.42 (research 2042dca8)
     me.transform(Matrix.Diagonal((3.63 / w, 0.294 / h, 1.0, 1.0)) @ Matrix.Translation((-cx, -cy, 0.0)))
+    # Face north (+Y), with baseline toward -X when seen from the walkway.
+    front = me.copy()
+    front.transform(Matrix((( -1,0,0,4.96),(0,0,1,35.68),(0,1,0,3.61),(0,0,0,1))))
+    front.materials.append(MATS[MAT["rail_white"]])
+    sign = bpy.data.objects.new("Exterior | north entry raised lettering", front)
+    coll.objects.link(sign)
+    sign.parent = asset_root
     yc = -32.235
     e = Edge(V[27], V[28], "w", T)
     xf = e.a.x + (e.b.x - e.a.x) * (yc - e.a.y) / (e.b.y - e.a.y)
@@ -2566,6 +2594,8 @@ def task_lights(coll, root):
     """Estimated fixture output. Cluster adjacent strip lights for the campus scene."""
     def area(zone, x, y, z, power, width, length=None):
         lamp = bpy.data.lights.new("LMBS " + zone, "AREA")
+        # Keep EEVEE virtual shadow maps proportional to fixture footprint.
+        lamp.shadow_maximum_resolution = .20
         lamp.energy = power
         lamp.color = (1.0, .943, .865)
         lamp.shape = "RECTANGLE" if length else "DISK"
@@ -2573,7 +2603,7 @@ def task_lights(coll, root):
         if length:
             lamp.size_y = length
         lamp.use_custom_distance = True
-        lamp.cutoff_distance = 14
+        lamp.cutoff_distance = 11 if z > 7 and zone in ("north commons", "high bay pendant") else 7
         obj = bpy.data.objects.new(lamp.name, lamp)
         coll.objects.link(obj)
         obj.parent = root
@@ -2586,7 +2616,7 @@ def task_lights(coll, root):
                 area("high bay pendant", x, y, ceil_of(1)-.27, 460, .43)
     for x in (-.6, 4.7):
         for y in (27.8, 30.7):
-            area("north commons", x, y, ceil_of(1)-.10, 410, 2.2, 1.3)
+            area("north commons", x, y, ceil_of(1)-.10, 275, 1.65, 1.1)
     for y in (-14.3, 13.2):
         area("alcove task", 17.6, y, 3.27, 62, 1.18, .08)
         area("alcove wash", 18, y+(-2.3 if y>0 else 2.3), ceil_of(1)-.14, 275, 1.25, 1.25)
@@ -2596,13 +2626,13 @@ def task_lights(coll, root):
         for y in (-29,-22,-15,-8,-1,6,13,20,25):
             area("circulation", 15.5, y, z, 115, .5, 2.4)
         if i >= 2:
-            for y in (-30,-25,-20,-16.5,-12.5,-7,-2,3.8,9,14.8,20,25,30):
+            for y in (-30,-25,-20,-16.5,-12.5,-7,-2,3.8,9,14.8,20,25,29):
                 for x in (1.2,5.2,10.1):
-                    area("upper rooms", x, y, z, 255, 1.4, 1.4)
+                    area("upper rooms", x, y, z, 175, 1.15, 1.15)
         for y in (-30,-24,-18,-6,0,6,17,23):
-            area("east rooms", 20.6, y, z, 245, 1.25, 1.25)
+            area("east rooms", 18.78, y, z, 165, 1.05, 1.05)
     for x in (1,5):
-        area("meeting room", x, 34, 3.56, 88, 1.4, .4)
+        area("meeting room", x, 33.94, 3.56, 60, 1.4, .4)
 
 
 def main():
