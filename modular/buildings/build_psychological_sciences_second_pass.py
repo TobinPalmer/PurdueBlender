@@ -96,7 +96,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'scripts' / 'second_pass'))
 import sp_kit as K  # noqa: E402
 
-REV = 'r03'
+REV = 'r04'
 BASE_SHA = 'd7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909'
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 BASE, OUT = argv[0], argv[1]
@@ -646,8 +646,11 @@ for lo,hi in ((0,start),(end,wl)):
     brick_face(B2,*W_FACE,WW_TOP,DECK,u0=lo,u1=hi,bands=False)
 for u in (start,end):
     lo,hi=(u-1.35,u) if u==start else (u,u+1.35)
-    K.bm_box_oriented(B2.part('brick'),wa,wt,wn,lo,hi,WW_TOP,DECK+.12,.025,.64)
-    K.bm_box_oriented(B2.part('stone'),wa,wt,wn,lo-.04,hi+.04,DECK+.12,DECK+.19,.014,.68)
+    south=(wa[1]+wt[1]*u)<10
+    pier_top=F4_TOP+.28 if south else DECK+.12
+    depth=1.02 if south else .64
+    K.bm_box_oriented(B2.part('brick'),wa,wt,wn,lo,hi,WW_TOP,pier_top,.025,depth)
+    K.bm_box_oriented(B2.part('stone'),wa,wt,wn,lo-.04,hi+.04,pier_top,pier_top+.07,.014,depth+.04)
 # NE corner east face: full-height brick with recessed bands (w004); the pier below covers u > 1.84
 brick_face(B2, *NE_CORNER_E, PC_BOT - 0.02, DECK + PAR, u0=0.0, u1=1.84, bands=True)
 for j in (1, 11):           # two lanterns, ten bay spacings apart, above F1 windows 1 and 11 (w004)
@@ -902,7 +905,8 @@ fix = {'floors': {}, 'meshes': {}, 'fonts_hidden': [], 'hidden_objects': []}
 # each group together. Retire the fifth above-grade level and schematic text.
 levels=(.15,4.16,8.33,12.60)
 for o in list(kept):
-    if o.type=="FONT" or o.name.endswith("_S4"):
+    if (o.type=="FONT" or o.name.endswith("_S4") or
+        (o.name.endswith(("_S1","_S2")) and o.name.startswith("PSYC_Corridor_Wall_Return"))):
         kept.remove(o)
         bpy.data.objects.remove(o,do_unlink=True)
         continue
@@ -949,6 +953,11 @@ for o in kept:
                     stack.append(w)
         comps.append(comp)
     bad = [c for c in comps if not all(inside_any(mw @ v.co) for v in c)]
+    if o.name.endswith(("_S1","_S2")):
+        def crosses_walk(c):
+            xy=[mw@v.co for v in c]
+            return any((-9.05<p.x<-6.3 or 27.5<p.x<30.2 or 1.60<p.y<4.25 or 16.53<p.y<19.18) for p in xy)
+        bad=[c for c in comps if c in bad or crosses_walk(c)]
     rec = {'parts': len(comps), 'parts_removed_outside_massing': len(bad)}
     if comps and len(bad) == len(comps):
         o.hide_render = True
@@ -969,6 +978,116 @@ for o in kept:
             o.hide_viewport = True
             o['psyc_hidden_reason'] = f'{REV}: label lies outside the second-pass massing'
             fix['fonts_hidden'].append(o.name)
+# OEP north cross-corridor and central core. Repeated bay spacing and room
+# boundaries between documented circulation anchors are working estimates.
+paint=K.mat_plain('PSYC_Eggshell',(.72,.64,.52),.65)
+base=K.mat_plain('PSYC_Umber',(.043,.029,.022),.42)
+oak=K.mat_plain('PSYC_DoorOak',(.28,.145,.067),.51)
+tile=mat_precast('PSYC_Warm_VCT',(.66,.61,.49),.033,.31)
+grid=K.mat_plain('PSYC_Grid',(.45,.44,.4),.69)
+white=K.mat_plain('PSYC_Acoustic',(.78,.75,.67),.85)
+panel=K.mat_plain('PSYC_Lens',(.98,.98,.94))
+shader=panel.node_tree.nodes.get('Principled BSDF')
+shader.inputs['Emission Color'].default_value=(1,.92,.78,1)
+shader.inputs['Emission Strength'].default_value=3.5
+steel=K.mat_plain('PSYC_Satin',(.48,.49,.50),.32,.67)
+red=K.mat_plain('PSYC_Red',(.58,.024,.012))
+navy=K.mat_plain('PSYC_Plaque',(.02,.043,.098))
+mats=[paint,base,oak,tile,grid,white,panel,steel,red,navy]
+def box(x0,x1,y0,y1,z0,z1,mi):
+    K.bm_prism(bm,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],f+z0,f+z1,mat_index=mi)
+def light(x,y,watts=48):
+    d=bpy.data.lights.new('PSYC_Troffer','AREA')
+    d.shape='RECTANGLE'
+    d.size,d.size_y=1.12,.58
+    d.energy=watts
+    d.color=(1,.94,.84)
+    ob=bpy.data.objects.new(d.name,d)
+    A.col.objects.link(ob)
+    ob.parent=root
+    ob.location=(x,y,f+2.595)
+def cross_wall(x0,x1,y,doors):
+    x=x0
+    for a in doors:
+        box(x,a,y-.06,y+.06,0,2.69,0)
+        box(x,a,y-.069,y+.069,0,.1,1)
+        box(a,a+.97,y-.06,y+.06,2.12,2.69,0)
+        box(a,a+.97,y-.048,y+.048,0,2.12,2)
+        for v in (a,a+.94):
+            box(v,v+.032,y-.074,y+.074,0,2.12,1)
+        box(a,a+.97,y-.074,y+.074,2.09,2.14,1)
+        box(a+.67,a+.84,y-.1,y+.1,.98,1.01,7)
+        box(a+1.05,a+1.25,y-.08,y+.08,1.4,1.55,9)
+        x=a+.97
+    box(x,x1,y-.06,y+.06,0,2.69,0)
+    box(x,x1,y-.068,y+.068,0,.10,1)
+for k in (1,2):
+    f=levels[k]
+    bm=bmesh.new()
+    # Measured corridor limits, estimated double-loaded offices and teaching core.
+    cross_wall(-11,28,18.97,[-9.7,-4.5,.4,5.3,10.2,15.1,20,24.9])
+    cross_wall(-6.54,27.74,16.73,[-5.6,3.2,9.5,16,22.8])
+    cross_wall(-6.54,27.74,4.07,[-4.3,2.2,8.7,15.2,21.7])
+    cross_wall(-6.54,30,1.83,[-5.3,.9,7.3,13.7,20.1,26.5])
+    for x in (-6.53,27.73):
+        box(x-.06,x+.06,4.13,16.67,0,2.69,0)
+        box(x-.07,x+.07,4.13,16.67,0,.1,1)
+    for x in (-6.7,-1.8,3.1,8.,12.9,17.8,22.7,27.6):
+        box(x-.06,x+.06,19.03,23.50,0,2.7,0)
+    for x in (-.4,6.1,12.6,19.1):
+        box(x-.06,x+.06,4.13,16.67,0,2.7,0)
+    # Connect the slab joints at the stem. Both floors have paired connector doors.
+    box(-9,-6.4,-3.61,-2.89,-.285,-.002,3)
+    for x in (-8.87,-6.53):
+        for i in range(5):
+            a=-23.94+5.07*i
+            box(x-.06,x+.06,a,a+4,0,2.66,0)
+            box(x-.06,x+.06,a+4,a+5.07,2.14,2.66,0)
+            box(x-.04,x+.04,a+4,a+5.07,0,2.14,2)
+        box(x-.06,x+.06,1.41,1.77,0,2.66,0)
+    for x in (-8.8,-7.7):
+        box(x,x+1.095,-23.94,-23.88,0,2.17,2)
+        box(x+.25,x+.85,-23.88,-23.84,1.12,1.84,9)
+        box(x+.08,x+1.01,-23.84,-23.80,.96,1,7)
+    for x,y,w,h in [(-10.98,16.8,38.98,2.10),(-8.8,-23.92,2.2,40.72),(-6.6,1.9,36.56,2.10),(27.8,4,2.16,12.8)]:
+        box(x,x+w,y,y+h,.002,.009,3)
+        box(x,x+w,y,y+h,2.644,2.674,4)
+        nx,ny=max(1,round(w/1.22)),max(1,round(h/.61))
+        for i in range(nx):
+            for j in range(ny):
+                bx,by=x+i*w/nx,y+j*h/ny
+                lit=(i%3==1 and j==ny//2) if w>h else (i==0 and j%6==2)
+                box(bx+.009,bx+w/nx-.009,by+.009,by+h/ny-.009,2.628,2.644,6 if lit else 5)
+                if lit:
+                    light(bx+w/nx/2,by+h/ny/2)
+    # Frame and bulletin field facing north.
+    box(5,7.6,16.792,16.84,.88,2.08,1)
+    box(5.04,7.56,16.84,16.854,.92,2.04,2)
+    for x in (5.2,5.6,6.2,6.54,7.01):
+        box(x,x+.27,16.854,16.858,1.43,1.79,5)
+    if k==1:
+        # White recessed cabinet, glazed aperture, red beacon and corner protector.
+        box(-6.615,-6.55,16.68,16.81,0,2.632,1)
+        box(-6.715,-6.589,15.53,16.04,.87,1.4,5)
+        box(-6.725,-6.715,15.60,15.97,.94,1.30,9)
+        box(-6.728,-6.725,15.69,15.88,.96,1.12,7)
+        box(-6.679,-6.616,15.74,15.83,1.4,1.48,8)
+        box(-6.86,-6.60,16.49,16.51,2.23,2.51,5)
+        box(-6.79,-6.67,16.48,16.52,2.30,2.40,8)
+    A.add_mesh('PSYC_CoreCorridors_S%d'%k,bm,mats)
+# Bronze second screen and warm lobby, estimated from CAPS-FRONT.
+f=.15
+bm=bmesh.new()
+for x in (-9.82,-8.2,-7.25,-6.3):
+    box(x-.033,x+.033,21.15,21.25,0,2.57,1)
+box(-9.86,-6.26,21.15,21.25,2.53,2.64,1)
+box(-9.86,-6.26,21.15,21.25,2.10,2.17,1)
+for x in (-7.39,-7.11):
+    box(x-.016,x+.016,21.08,21.33,.86,1.37,7)
+box(-10,-6.15,20.3,22,.004,.023,1)
+light(-8,19,85)
+A.add_mesh('PSYC_InnerEntry_S0',bm,mats)
+
 report['interior_fix'] = fix
 report['facade_counts'] = COUNTS
 
