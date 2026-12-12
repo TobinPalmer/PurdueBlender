@@ -27,21 +27,25 @@ def build_interior_f1(mb_f1: MeshBuilder, mb_c1: MeshBuilder) -> None:
     # 1. FLOOR 1 SLABS & SEPARATE CEILING OBJECT (for multi-floor cutaways!)
     # =========================================================================
     # Iconic NRHP polygonal Indiana limestone flagstone Grand Entry Foyer (nrhp_photo_05!)
-    mb_f1.add_box_uv(-11.24, -1.62, -0.572, 3.592, z0 - 0.014, z0, "flagstone_foyer")
+    mb_f1.add_box_uv(-11.24, -2.42, -0.572, 3.592, z0 - 0.014, z0, "flagstone_foyer")
     mb_f1.add_box_uv(-9.38, 5.36, 3.62, 18.50, z0 - 0.014, z0, "oak_floor")       # 1920 Formal Living Room & Inglenook
-    mb_f1.add_box_uv(-1.60, 4.26, -4.85, 3.60, z0 - 0.014, z0, "oak_floor")       # Billiards & Trophy Lounge
-    mb_f1.add_box_uv(-7.90, -1.62, -4.85, -0.60, z0 - 0.014, z0, "oak_floor")     # South Foyer Parlor
+    mb_f1.add_box_uv(-2.40, 4.26, -4.85, 3.60, z0 - 0.014, z0, "oak_floor")       # Billiards & Trophy Lounge
+    mb_f1.add_box_uv(-7.90, -2.42, -4.85, -0.60, z0 - 0.014, z0, "oak_floor")     # South Foyer Stair Hall
     mb_f1.add_box_uv(-7.90, 4.26, -13.65, -4.87, z0 - 0.014, z0, "oak_floor")     # Formal Chapter Dining Hall
     mb_f1.add_box_uv(-7.90, -1.62, -18.45, -13.67, z0 - 0.014, z0, "oak_floor")   # SW Chapter Study Library
     mb_f1.add_box_uv(-1.60, 1.48, -18.45, -13.67, z0 - 0.014, z0, "subway_tile")  # 1F 4-Wall ADA Guest Restroom
     mb_f1.add_box_uv(1.50, 4.26, -18.45, -13.67, z0 - 0.014, z0, "oak_floor")     # SE Alumni Parlor
     mb_f1.add_box_uv(5.38, 11.56, 10.20, 17.24, z0 - 0.014, z0, "subway_tile")    # 1940s Commercial Kitchen
 
-    # Separate Floor 1 Ceilings + Coffered Dark-Oak Beams (7 cm thick -> 16 mm clear below 2F floor slab!)
+    # Separate Floor 1 Ceilings w/ TRUE OPEN STAIRWELL CUT-OUT (u ∈ [-4.08, -2.48], v ∈ [-4.02, -0.46]!) & Coffered Oak Beams!
     mb_c1.add_box_uv(-11.22, -8.16, -0.56, 3.58, zc, zc + 0.07, "ceiling_white")
-    mb_c1.add_box_uv(-9.36, 5.34, 3.62, 18.48, zc, zc + 0.07, "ceiling_white")
-    mb_c1.add_box_uv(-7.88, 4.24, -18.43, 3.60, zc, zc + 0.07, "ceiling_white")
-    mb_c1.add_box_uv(5.38, 11.56, 10.20, 17.24, zc, zc + 0.07, "ceiling_white")
+    mb_c1.add_box_uv(-9.36, 5.44, 3.62, 18.51, zc, zc + 0.07, "ceiling_white")
+    # Split mid-south ceiling cleanly around the Grand Stairwell shaft (ZERO solid ceiling blocking stairs!)
+    mb_c1.add_box_uv(-7.88, 4.24, -18.43, -4.03, zc, zc + 0.07, "ceiling_white")
+    mb_c1.add_box_uv(-7.88, 4.24, -0.45, 3.60, zc, zc + 0.07, "ceiling_white")
+    mb_c1.add_box_uv(-7.88, -4.09, -4.02, -0.46, zc, zc + 0.07, "ceiling_white")
+    mb_c1.add_box_uv(-2.47, 4.24, -4.02, -0.46, zc, zc + 0.07, "ceiling_white")
+    mb_c1.add_box_uv(5.52, 11.56, 10.20, 17.24, zc, zc + 0.07, "ceiling_white")
     # Coffered dark-oak beams across Formal Living Room & Formal Dining Hall (strictly clear of all ceiling drums! nrhp_photo_04!)
     for bv in (6.5, 10.5, 14.5):
         mb_c1.add_box_uv(-9.34, 5.32, bv - 0.10, bv + 0.10, zc - 0.15, zc - 0.012, "walnut_dark")
@@ -53,8 +57,8 @@ def build_interior_f1(mb_f1: MeshBuilder, mb_c1: MeshBuilder) -> None:
     # =========================================================================
     # Foyer/Billiards <-> 1920 Formal Living Room grand arched cased opening (v = +3.70)
     add_partition_with_doors_uv(mb_f1, "v", 3.70, -9.36, 4.24, z0, zc, [(-6.40, -3.20, 2.55), (0.60, 2.80, 2.55)], "plaster_warm")
-    # Foyer <-> Billiards Lounge divider (u = -1.60, wide cased archway v = +0.10..+2.80! 13+ mm clear of baseboards at both ends!)
-    add_partition_with_doors_uv(mb_f1, "u", -1.60, -4.750, 3.600, z0, zc, [(0.10, 2.80, 2.55)], "plaster_warm")
+    # Foyer <-> Billiards Lounge structural divider aligned vertically with 2F/3F West corridor wall (u = -2.40! 0 SAT!)
+    add_partition_with_doors_uv(mb_f1, "u", -2.40, -4.750, 3.600, z0, zc, [(0.10, 2.80, 2.55)], "plaster_warm")
     # Billiards/Foyer <-> Formal Dining Hall divider (v = -4.85, twin wide openings clearly offset from East staircase!)
     add_partition_with_doors_uv(mb_f1, "v", -4.85, -7.88, 4.24, z0, zc, [(-7.20, -5.00, 2.55), (0.20, 2.60, 2.55)], "plaster_warm")
     # Formal Dining Hall <-> SW Library, 1F ADA Restroom & SE Alumni Parlor (v = -13.65)
@@ -114,61 +118,59 @@ def build_interior_f1(mb_f1: MeshBuilder, mb_c1: MeshBuilder) -> None:
     mb_f1.add_box_uv(-9.05, -6.55, 3.54, 3.60, z0 + 1.15, z0 + 2.38, "walnut_dark")
     mb_f1.add_sign_quad_uv(-7.80, 3.528, z0 + 1.765, 2.34, 1.08, "-v", "tex_heritage_wall")
     # Framed Azure & Gold Maltese Cross Chapter Crest mounted on SOLID South Foyer wall beside Dining archway!
-    mb_f1.add_box_uv(-4.65, -3.45, -4.75, -4.69, z0 + 1.25, z0 + 2.35, "walnut_dark")
-    mb_f1.add_sign_quad_uv(-4.05, -4.678, z0 + 1.80, 1.04, 0.96, "+v", "tex_maltese_crest")
-    # Articulated Walnut & Brass Chapter Trophy Cabinet on North Foyer wall (sculpted stepped trophies + framed memorabilia!)
-    mb_f1.add_box_uv(-2.95, -1.78, 3.22, 3.60, z0 + 0.010, z0 + 0.72, "walnut_dark")
-    for tu0, tu1 in ((-2.88, -2.38), (-2.34, -1.84)):
+    mb_f1.add_box_uv(-4.90, -3.70, -4.75, -4.69, z0 + 1.25, z0 + 2.35, "walnut_dark")
+    mb_f1.add_sign_quad_uv(-4.30, -4.678, z0 + 1.80, 1.04, 0.96, "+v", "tex_maltese_crest")
+    # Articulated Walnut & Brass Chapter Trophy Cabinet on North Foyer wall west of Billiards wall (u = -3.75..-2.58!)
+    mb_f1.add_box_uv(-3.75, -2.58, 3.22, 3.60, z0 + 0.010, z0 + 0.72, "walnut_dark")
+    for tu0, tu1 in ((-3.68, -3.18), (-3.14, -2.64)):
         mb_f1.add_box_uv(tu0, tu1, 3.195, 3.210, z0 + 0.10, z0 + 0.64, "oak_warm")
         mb_f1.add_box_uv(0.5 * (tu0 + tu1) - 0.015, 0.5 * (tu0 + tu1) + 0.015, 3.178, 3.190, z0 + 0.48, z0 + 0.58, "brass_metal")
-    mb_f1.add_box_uv(-2.95, -1.78, 3.52, 3.60, z0 + 0.728, z0 + 2.15, "walnut_dark")
-    mb_f1.add_box_uv(-2.95, -2.90, 3.22, 3.51, z0 + 0.728, z0 + 2.15, "walnut_dark")
-    mb_f1.add_box_uv(-1.83, -1.78, 3.22, 3.51, z0 + 0.728, z0 + 2.15, "walnut_dark")
+    mb_f1.add_box_uv(-3.75, -2.58, 3.52, 3.60, z0 + 0.728, z0 + 2.15, "walnut_dark")
+    mb_f1.add_box_uv(-3.75, -3.70, 3.22, 3.51, z0 + 0.728, z0 + 2.15, "walnut_dark")
+    mb_f1.add_box_uv(-2.63, -2.58, 3.22, 3.51, z0 + 0.728, z0 + 2.15, "walnut_dark")
     for sz in (1.18, 1.66, 2.15):
-        mb_f1.add_box_uv(-2.89, -1.84, 3.24, 3.51, z0 + sz, z0 + sz + 0.032, "walnut_dark")
-    for idx, tu in enumerate((-2.66, -2.36, -2.06)):
+        mb_f1.add_box_uv(-3.69, -2.64, 3.24, 3.51, z0 + sz, z0 + sz + 0.032, "walnut_dark")
+    for idx, tu in enumerate((-3.46, -3.16, -2.86)):
         mb_f1.add_box_uv(tu - 0.06, tu + 0.06, 3.31, 3.43, z0 + 0.728, z0 + 0.79, "walnut_dark")
         mb_f1.add_cyl_uv(tu, 3.37, z0 + 0.798, z0 + 0.87, 0.02, 0.015, "brass_metal", segs=12)
         mb_f1.add_cyl_uv(tu, 3.37, z0 + 0.878, z0 + 1.09 + (idx % 2) * 0.05, 0.03, 0.072, "ato_gold", segs=14)
         mb_f1.add_box_uv(tu - 0.055, tu + 0.055, 3.32, 3.42, z0 + 1.22, z0 + 1.27, "walnut_dark")
         mb_f1.add_sphere_uv(tu, 3.37, z0 + 1.40, 0.042, "ato_gold", segs=12, rings=8)
     # Top shelf memorabilia plaques flanking central cup!
-    mb_f1.add_box_uv(-2.46, -2.26, 3.30, 3.44, z0 + 1.70, z0 + 1.77, "walnut_dark")
-    mb_f1.add_cyl_uv(-2.36, 3.37, z0 + 1.778, z0 + 2.08, 0.038, 0.095, "ato_gold", segs=16)
-    mb_f1.add_box_uv(-2.86, -2.52, 3.44, 3.49, z0 + 1.70, z0 + 2.09, "walnut_dark")
-    mb_f1.add_sign_quad_uv(-2.69, 3.428, z0 + 1.895, 0.28, 0.30, "-v", "tex_maltese_crest")
-    mb_f1.add_box_uv(-2.20, -1.86, 3.44, 3.49, z0 + 1.70, z0 + 2.09, "walnut_dark")
-    mb_f1.add_sign_quad_uv(-2.03, 3.428, z0 + 1.895, 0.28, 0.30, "-v", "tex_art_purdue")
+    mb_f1.add_box_uv(-3.26, -3.06, 3.30, 3.44, z0 + 1.70, z0 + 1.77, "walnut_dark")
+    mb_f1.add_cyl_uv(-3.16, 3.37, z0 + 1.778, z0 + 2.08, 0.038, 0.095, "ato_gold", segs=16)
+    mb_f1.add_box_uv(-3.66, -3.32, 3.44, 3.49, z0 + 1.70, z0 + 2.09, "walnut_dark")
+    mb_f1.add_sign_quad_uv(-3.49, 3.428, z0 + 1.895, 0.28, 0.30, "-v", "tex_maltese_crest")
+    mb_f1.add_box_uv(-3.00, -2.66, 3.44, 3.49, z0 + 1.70, z0 + 2.09, "walnut_dark")
+    mb_f1.add_sign_quad_uv(-2.83, 3.428, z0 + 1.895, 0.28, 0.30, "-v", "tex_art_purdue")
 
     # ICONIC NRHP FULL-HEIGHT OCTAGONAL DARK-OAK NEWEL POST STAIRCASE + 6 ASCENDING WALNUT ATO PADDLES! (nrhp_photo_06!)
-    # Staircase hugs solid East Foyer/Billiards wall (u = -3.05..-1.76) ascending NORTH-TO-SOUTH facing the Flagstone Foyer!
-    for st in range(12):
-        sv1 = -0.58 - st * 0.280
-        sv0 = sv1 - 0.268
-        sz1 = z0 + (st + 1) * 0.240
-        mb_f1.add_box_uv(-3.05, -1.76, sv0, sv1, z0 + 0.010, sz1, "oak_warm")
-        mb_f1.add_box_uv(-2.90, -1.91, sv0 + 0.02, sv1 - 0.02, sz1 + 0.006, sz1 + 0.018, "ato_azure")  # Azure stair runner!
-    # Iconic FULL-HEIGHT OCTAGONAL Carved Dark-Oak Newel Column rising floor-to-ceiling at the open Foyer stair foot! (nrhp_photo_06!)
-    mb_f1.add_cyl_uv(-3.16, -0.45, z0 + 0.010, z0 + 0.26, 0.17, 0.14, "walnut_dark", segs=8)
-    mb_f1.add_cyl_uv(-3.16, -0.45, z0 + 0.268, zc - 0.24, 0.125, 0.125, "walnut_dark", segs=8)
-    mb_f1.add_cyl_uv(-3.16, -0.45, zc - 0.232, zc - 0.012, 0.16, 0.18, "walnut_dark", segs=8)
-    # Sloped dark-oak stair handrail & 10 turned oak balusters facing open Foyer (strictly below zc so ZERO poke into 2F floor!)
-    mb_f1.add_prism_vz([(-0.62, z0 + 0.96), (-3.85, zc - 0.14), (-3.85, zc - 0.04), (-0.62, z0 + 1.06)], -3.22, -3.10, "walnut_dark")
-    for bk in range(10):
-        bv = -0.82 - bk * 0.30
-        bz0 = z0 + 0.28 + bk * 0.240
-        bz1 = min(bz0 + 0.68, zc - 0.14)
-        if bz1 > bz0 + 0.12:
-            mb_f1.add_cyl_uv(-3.16, bv, bz0, bz1, 0.022, 0.016, "walnut_dark", segs=8)
-    # 6 Ascending Framed Dark-Walnut ATO Fraternity Paddles on the SOLID East stair wall (u = -1.72, facing -u! nrhp_photo_06!)
+    # Staircase rises cleanly up through the OPEN 1F/2F STAIRWELL SHAFT (u ∈ [-3.86, -2.54], v ∈ [-3.92, -0.56]) to 2F floor (4.25 m)!
+    for st in range(13):
+        sv1 = -0.56 - st * 0.258
+        sv0 = sv1 - 0.248
+        sz1 = z0 + (st + 1) * 0.238
+        mb_f1.add_box_uv(-3.86, -2.54, sv0, sv1, z0 + 0.010, sz1, "oak_warm")
+        mb_f1.add_box_uv(-3.72, -2.68, sv0 + 0.02, sv1 - 0.02, sz1 + 0.006, sz1 + 0.018, "ato_azure")  # Azure stair runner!
+    # Iconic FULL-HEIGHT OCTAGONAL Carved Dark-Oak Newel Column rising cleanly from Foyer floor into the open 2F Landing! (nrhp_photo_06!)
+    mb_f1.add_cyl_uv(-3.98, -0.45, z0 + 0.010, z0 + 0.26, 0.165, 0.135, "walnut_dark", segs=8)
+    mb_f1.add_cyl_uv(-3.98, -0.45, z0 + 0.268, 5.02, 0.118, 0.118, "walnut_dark", segs=8)
+    mb_f1.add_cyl_uv(-3.98, -0.45, 5.028, 5.20, 0.145, 0.155, "walnut_dark", segs=8)
+    # Sloped dark-oak stair handrail & 11 turned oak balusters rising smoothly into the open 2F stairwell guardrail!
+    mb_f1.add_prism_vz([(-0.62, z0 + 0.96), (-3.95, 5.10), (-3.95, 5.18), (-0.62, z0 + 1.05)], -4.04, -3.92, "walnut_dark")
+    for bk in range(11):
+        bv = -0.82 - bk * 0.285
+        bz0 = z0 + 0.26 + bk * 0.265
+        mb_f1.add_cyl_uv(-3.98, bv, bz0, bz0 + 0.72, 0.022, 0.016, "walnut_dark", segs=8)
+    # 6 Ascending Framed Dark-Walnut ATO Fraternity Paddles on SOLID structural stair wall (u = -2.51, rising into bright open stairwell! nrhp_photo_06!)
     for pk in range(6):
-        pv = -0.88 - pk * 0.50
-        pz = z0 + 0.90 + pk * 0.30
-        mb_f1.add_box_uv(-1.73, -1.69, pv - 0.072, pv + 0.072, pz, pz + 0.62, "walnut_dark")
-        mb_f1.add_box_uv(-1.73, -1.69, pv - 0.028, pv + 0.028, pz + 0.628, pz + 0.86, "walnut_dark")
-        mb_f1.add_box_uv(-1.744, -1.736, pv - 0.036, pv + 0.036, pz + 0.42, pz + 0.50, "ato_gold")
+        pv = -0.86 - pk * 0.48
+        pz = z0 + 0.88 + pk * 0.28
+        mb_f1.add_box_uv(-2.53, -2.49, pv - 0.072, pv + 0.072, pz, pz + 0.62, "walnut_dark")
+        mb_f1.add_box_uv(-2.53, -2.49, pv - 0.028, pv + 0.028, pz + 0.628, pz + 0.84, "walnut_dark")
+        mb_f1.add_box_uv(-2.544, -2.536, pv - 0.036, pv + 0.036, pz + 0.42, pz + 0.50, "ato_gold")
     add_ceiling_drum_uv(mb_c1, -6.80, 1.50, zc, r=0.28)
-    add_ceiling_drum_uv(mb_c1, -3.40, 1.50, zc, r=0.26)
+    add_ceiling_drum_uv(mb_c1, -4.10, 1.50, zc, r=0.26)
 
     # =========================================================================
     # 4. 1920 FORMAL LIVING ROOM & MONUMENTAL LIMESTONE TUDOR-ARCH INGLENOOK FIREPLACE! (nrhp_photo_04!)
@@ -222,17 +224,17 @@ def build_interior_f1(mb_f1: MeshBuilder, mb_c1: MeshBuilder) -> None:
     # =========================================================================
     # 5. BILLIARDS LOUNGE, FORMAL CHAPTER DINING HALL & 1940s COMMERCIAL KITCHEN!
     # =========================================================================
-    add_billiards_table_uv(mb_f1, 1.35, -0.75, z0, zc)
-    # Walnut Wall-Mounted Billiard Cue Rack w/ 5 Tapered Oak Cues on West Billiards divider (u = -1.50, v = -3.4..-2.4!)
-    mb_f1.add_box_uv(-1.51, -1.46, -3.45, -2.55, z0 + 0.62, z0 + 0.68, "walnut_dark")
-    mb_f1.add_box_uv(-1.51, -1.46, -3.45, -2.55, z0 + 1.88, z0 + 1.94, "walnut_dark")
-    mb_f1.add_box_uv(-1.51, -1.48, -3.41, -2.59, z0 + 0.69, z0 + 1.87, "walnut_dark")
+    add_billiards_table_uv(mb_f1, 1.15, -0.75, z0, zc)
+    # Walnut Wall-Mounted Billiard Cue Rack w/ 5 Tapered Oak Cues on West Billiards divider (u = -2.30, v = -3.4..-2.5!)
+    mb_f1.add_box_uv(-2.31, -2.26, -3.45, -2.55, z0 + 0.62, z0 + 0.68, "walnut_dark")
+    mb_f1.add_box_uv(-2.31, -2.26, -3.45, -2.55, z0 + 1.88, z0 + 1.94, "walnut_dark")
+    mb_f1.add_box_uv(-2.31, -2.28, -3.41, -2.59, z0 + 0.69, z0 + 1.87, "walnut_dark")
     for k in range(5):
         cv = -3.32 + k * 0.16
-        mb_f1.add_cyl_uv(-1.43, cv, z0 + 0.69, z0 + 1.48, 0.015, 0.011, "walnut_dark", segs=10)
-        mb_f1.add_cyl_uv(-1.43, cv, z0 + 1.488, z0 + 2.12, 0.011, 0.007, "oak_warm", segs=10)
-    add_bookcase_uv(mb_f1, -0.55, -4.40, z0, width=1.40, depth=0.36, height=2.05, face_dir="+v", seed=1042)
-    add_ceiling_drum_uv(mb_c1, 1.35, -2.80, zc, r=0.26)
+        mb_f1.add_cyl_uv(-2.23, cv, z0 + 0.69, z0 + 1.48, 0.015, 0.011, "walnut_dark", segs=10)
+        mb_f1.add_cyl_uv(-2.23, cv, z0 + 1.488, z0 + 2.12, 0.011, 0.007, "oak_warm", segs=10)
+    add_bookcase_uv(mb_f1, -1.10, -4.40, z0, width=1.40, depth=0.36, height=2.05, face_dir="+v", seed=1042)
+    add_ceiling_drum_uv(mb_c1, 1.15, -2.80, zc, r=0.26)
 
     # Formal Chapter Dining Hall (u ∈ [-7.85, +4.22], v ∈ [-13.60, -4.90]): 3 Walnut Banquet Tables + 24 Chairs!
     for tv in (-11.60, -7.20):
