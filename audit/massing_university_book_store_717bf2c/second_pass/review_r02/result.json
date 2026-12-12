@@ -1,0 +1,109 @@
+{
+  "asset_sha256": "0c45ab23f27e142424911e23620b95470d040283984e88d598658c5592c5ad75",
+  "exterior_score": 5.3,
+  "interior_score": 5.1,
+  "score": 5.1,
+  "score_definition": "minimum of exterior and interior",
+  "target_score": 7.0,
+  "passed_7": false,
+  "accepted": false,
+  "criteria": {
+    "exterior": [
+      {
+        "criterion": "Identity, silhouette and footprint",
+        "score": 1.4,
+        "max_score": 2,
+        "evidence": "Recognizable corner lantern and stepped wings; simplified outline relative to dossier."
+      },
+      {
+        "criterion": "Facades and openings",
+        "score": 1.1,
+        "max_score": 3,
+        "evidence": "S01-S03, S06-S08 versus entrance and northwest: west rhythm approximate; south entry is shallow with straight returns, dark panes and undersized sign."
+      },
+      {
+        "criterion": "Details and materials",
+        "score": 0.8,
+        "max_score": 2,
+        "evidence": "S02-S08 versus hero and entrance: seams improved but overscale; brick appears broad vertical stripes, signage and lantern framing simplified."
+      },
+      {
+        "criterion": "Roof and rear",
+        "score": 1.0,
+        "max_score": 1.5,
+        "evidence": "Roof tiers, chimney and additional equipment present; details approximate and rear poorly observed."
+      },
+      {
+        "criterion": "Integrity and evidence",
+        "score": 1.0,
+        "max_score": 1.5,
+        "evidence": "Clean reopen, hash, collection and packed image check; no master/alignment review; remaining source gaps."
+      }
+    ],
+    "interior": [
+      {
+        "criterion": "Spatial layout and circulation",
+        "score": 1.4,
+        "max_score": 2.5,
+        "evidence": "Hall, spine, annex and stair are present; upper and service spaces are sparse, stair is an estimate."
+      },
+      {
+        "criterion": "Furnishing and functions",
+        "score": 1.4,
+        "max_score": 3,
+        "evidence": "S17/S22-S27 versus eye-level views: more fixtures but repeated block merchandise and sparse, schematic racks; checkout and totem not convincing."
+      },
+      {
+        "criterion": "Openings and exterior connection",
+        "score": 0.7,
+        "max_score": 1.5,
+        "evidence": "Corner glazing exists; dark entrance glass and straight shallow vestibule do not match S06-S07."
+      },
+      {
+        "criterion": "Surfaces and lighting",
+        "score": 0.7,
+        "max_score": 1.5,
+        "evidence": "Plain floor and ceiling, weak tile/grid and troffer detail versus S17/S22-S25; review lights supplement saved scene."
+      },
+      {
+        "criterion": "Evidence and unresolved spaces",
+        "score": 0.9,
+        "max_score": 1.5,
+        "evidence": "Interior photographs support main hall; annex, upper floor, stair and back of house remain unverified."
+      }
+    ]
+  },
+  "findings": [
+    "R01 canopy seams are now generally attached and roof plant, retail fixtures, a stair and a corner display have been added.",
+    "S01-S03 and S06-S08 show finer masonry and larger legible dimensional serif lettering. Rendered masonry presents conspicuous vertical bands and signage is small and dark; west opening rhythm remains approximate. Sun direction makes the entrance dark and limits material assessment.",
+    "The south entry remains shallow and straight-sided, with less apparent porch depth and framing than the photographed splayed entry. Glazing is dark in these views; the corner window does show some interior.",
+    "S17 and S22-S27 show varied merchandise, garments, signs, lighting and checkout; the model is dominated by repeated simple boxes and near-identical shelving, without a convincing photographed totem or retail atmosphere.",
+    "The stair and annex fixtures are plausible inventions, not verified layouts. The upper/service room remains bare; no claim of historical accuracy is justified.",
+    "Bounding-box min Z is -0.005 m, slightly below the dossier ground constraint; evaluated mesh vertices were not measured. Footprint and master placement were not verified."
+  ],
+  "targeted_fixes": [
+    "Rebuild west openings and south vestibule to S01-S08 bay schedule, including splayed returns, porch and transparent readable entry.",
+    "Correct brick mapping and scale to running bond; improve sign size, placement and legibility, awning rib proportions, cupola framing and trim against sources.",
+    "Develop source-matched merchandise variety, clothing, signs, checkout, totem and ceiling/floor details; use the photographs to place them.",
+    "Check stair clearance and landing, ground minimum and actual footprint; keep stair, annex and hidden service areas clearly labeled estimates until sources establish them."
+  ],
+  "evidence": {
+    "sources": "../sources/ and research/second_pass/buildings/massing_university_book_store_717bf2c/README.md and interior_layout.md",
+    "prior_review": "../review_r01/result.json",
+    "renders": [
+      "cutaway.png",
+      "entrance.png",
+      "exterior_northwest.png",
+      "exterior_southeast.png",
+      "exterior_southwest.png",
+      "interior_annex.png",
+      "interior_checkout.png",
+      "interior_main.png",
+      "interior_stair.png",
+      "interior_textbooks.png",
+      "roof.png"
+    ],
+    "geometry": "geometry.json",
+    "method": "Fresh factory-startup Windows Blender 5.3.1 reopen; review cameras and lights added in memory; roof/ceiling hidden only for cutaway; no save. Scores are visual judgments, not geometry certification. Rear lower walls, eastern frontage, annex and stair lack adequate direct views."
+  }
+}
