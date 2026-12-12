@@ -23,7 +23,7 @@ def gable(n,x1,x2,y1,y2,e,r,axis='y'):
  if axis=='y':
   xm=(x1+x2)/2; vs=[(x1,y1,e),(x2,y1,e),(xm,y1,r),(x1,y2,e),(x2,y2,e),(xm,y2,r)]; fs=[(0,1,2),(3,5,4),(0,2,5,3),(2,1,4,5)]
  else:
-  ym=(y1+y2)/2; vs=[(x1,y1,e),(x1,y2,e),(x1,ym,r),(x2,y1,e),(x2,y2,e),(x2,ym,r)]; fs=[(0,3,5,2),(2,5,4,1)]
+  ym=(y1+y2)/2; vs=[(x1,y1,e),(x1,y2,e),(x1,ym,r),(x2,y1,e),(x2,y2,e),(x2,ym,r)]; fs=[(0,2,1),(3,4,5),(0,3,5,2),(2,5,4,1)]
  mesh(n+' roof',vs,fs,roof)
  # gable ends filled with masonry
  if axis=='y':
@@ -198,8 +198,9 @@ blue=mat('residential slate blue trim',(.27,.31,.36)); pine=mat('library knotty 
 glass.diffuse_color=(.28,.38,.40,1); bs=glass.node_tree.nodes.get('Principled BSDF'); bs.inputs['Roughness'].default_value=.19; bs.inputs['Transmission Weight'].default_value=.68
 # Procedural brick courses in real building coordinates; no external texture dependency.
 bs=brick.node_tree.nodes.get('Principled BSDF'); nodes=brick.node_tree.nodes; links=brick.node_tree.links
-tex=nodes.new('ShaderNodeTexBrick'); tex.inputs['Color1'].default_value=(.28,.12,.085,1); tex.inputs['Color2'].default_value=(.42,.23,.17,1); tex.inputs['Mortar'].default_value=(.37,.31,.27,1); tex.inputs['Scale'].default_value=3.2; tex.inputs['Mortar Size'].default_value=.025; tex.inputs['Brick Width'].default_value=.72; tex.inputs['Row Height'].default_value=.22
-coord=nodes.new('ShaderNodeTexCoord'); links.new(coord.outputs['Generated'],tex.inputs['Vector']); links.new(tex.outputs['Color'],bs.inputs['Base Color'])
+tex=nodes.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value=18; tex.inputs['Detail'].default_value=2
+coord=nodes.new('ShaderNodeTexCoord'); ramp=nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position=.18; ramp.color_ramp.elements[0].color=(.24,.11,.08,1); ramp.color_ramp.elements[1].position=.82; ramp.color_ramp.elements[1].color=(.39,.20,.15,1)
+links.new(coord.outputs['Generated'],tex.inputs['Vector']); links.new(tex.outputs['Fac'],ramp.inputs[0]); links.new(ramp.outputs['Color'],bs.inputs['Base Color'])
 # Portal fanlight with a true half-round opening in front of door.
 mesh('portal fanlight',[(28.72,.04,2.91),(29.78,.04,2.91)]+[(29.25+.53*math.cos(math.pi*i/16),.04,2.91+.48*math.sin(math.pi*i/16)) for i in range(17)], [tuple(range(19))],glass)
 for i in range(9):
@@ -234,11 +235,13 @@ box('commercial exhaust hood',17.3,18.2,2.6,2.5,1.0,.4,metal)
 box('theatre floor',12.5,5.25,7.10,4.25,10.1,.12,tile)
 # Interior vault follows connector ridge; boards run longitudinally across the roof.
 for side in [-1,1]:
- for i in range(24):
-  v=5.25+side*(i+.5)*.205; z=13.30-(abs(v-5.25)/5.25)*4.50
-  box('theatre wood ceiling plank',12.55,v,z,4.25,.20,.045,vault)
+ v0=5.25; v1=5.25+side*5.0
+ mesh('theatre solid timber vault',[(10.45,v0,13.05),(14.55,v0,13.05),(14.55,v1,8.78),(10.45,v1,8.78)],[(0,1,2,3)],vault)
+ for i in range(1,24):
+  v=5.25+side*i*.205; z=13.04-(abs(v-5.25)/5.25)*4.50
+  beam('theatre plank seam',(10.46,v,z),(14.54,v,z),.018,pine)
 for x in [10.65,11.55,12.45,13.35,14.25]:
- beam('theatre white rafter',(x,.2,8.92),(x,5.25,13.29),.12,ceiling); beam('theatre white rafter',(x,5.25,13.29),(x,10.3,8.92),.12,ceiling)
+ beam('theatre white rafter',(x,.2,8.73),(x,5.25,13.03),.12,ceiling); beam('theatre white rafter',(x,5.25,13.03),(x,10.3,8.73),.12,ceiling)
  beam('theatre collar tie',(x,.65,9.55),(x,9.85,9.55),.14,ceiling)
 for y in [3.2,7.1]:
  beam('suspended theatre light',(10.75,y,9.22),(14.35,y,9.22),.08,ceiling)
