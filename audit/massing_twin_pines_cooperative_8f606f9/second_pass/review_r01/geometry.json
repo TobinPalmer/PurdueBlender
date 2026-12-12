@@ -1,0 +1,47 @@
+{
+  "asset": "/home/tobin/purdue-upgrades.8wt01X/publish/modular/buildings/massing_twin_pines_cooperative_8f606f9.blend",
+  "collection": "Asset_massing_twin_pines_cooperative_8f606f9",
+  "object_count": 1236,
+  "mesh_count": 1235,
+  "bounds": {
+    "min": [
+      -343.2749938964844,
+      66.43500518798828,
+      -0.05729275569319725
+    ],
+    "max": [
+      -316.8500061035156,
+      79.4000015258789,
+      10.630000114440918
+    ]
+  },
+  "root_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "unparented_meshes": [],
+  "unpacked_images": [],
+  "render_path": "//"
+}

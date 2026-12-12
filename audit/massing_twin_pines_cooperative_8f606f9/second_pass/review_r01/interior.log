@@ -1,0 +1,12 @@
+00:00.667  blend            | Read blend: "/home/tobin/purdue-upgrades.8wt01X/publish/modular/buildings/massing_twin_pines_cooperative_8f606f9.blend"
+/tmp/purdue-five/60/review_r01/interior.py:3: DeprecationWarning: 'Scene.use_nodes' is expected to be removed in Blender 6.0
+  s=bpy.context.scene;s.use_nodes=False;s.render.engine='CYCLES';s.cycles.samples=8;s.render.resolution_x=1000;s.render.resolution_y=700;s.render.resolution_percentage=100
+/tmp/purdue-five/60/review_r01/interior.py:4: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=s.world;world.use_nodes=True;bg=world.node_tree.nodes.get('Background');bg.inputs['Strength'].default_value=.45
+00:26.475  render           | Saved: '/tmp/purdue-five/60/review_r01/interior_dining.png'
+00:52.169  render           | Saved: '/tmp/purdue-five/60/review_r01/interior_kitchen.png'
+01:16.704  render           | Saved: '/tmp/purdue-five/60/review_r01/interior_stair.png'
+01:36.956  render           | Saved: '/tmp/purdue-five/60/review_r01/interior_lounge.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
